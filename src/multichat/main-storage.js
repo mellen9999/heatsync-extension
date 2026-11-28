@@ -877,9 +877,13 @@ function listenForSettingsChanges() {
       } catch (_) {}
     }
 
-    // 7TV emote add/remove — surface as an inline stream-event in the
+    // 7TV emote add/remove/rename — surface as an inline stream-event in the
     // matching channel tab (and live tab if it IS the live channel).
-    if (msg.type === 'channel_emote_added' || msg.type === 'channel_emote_removed') {
+    if (
+      msg.type === 'channel_emote_added' ||
+      msg.type === 'channel_emote_removed' ||
+      msg.type === 'channel_emote_renamed'
+    ) {
       log('7TV emote change:', msg.message)
       const channel = (msg.channel || '').toLowerCase()
       if (!channel) return
@@ -961,6 +965,8 @@ function listenForSettingsChanges() {
       let action
       if (msg.type === 'channel_emote_added') {
         action = msg.emote?.name ? `added 7TV emote ${msg.emote.name}` : msg.message || '7TV emote set updated'
+      } else if (msg.type === 'channel_emote_renamed') {
+        action = msg.message || '7TV emote set updated'
       } else {
         action = msg.emoteName ? `removed 7TV emote ${msg.emoteName}` : msg.message || '7TV emote set updated'
       }

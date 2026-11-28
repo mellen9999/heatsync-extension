@@ -146,7 +146,10 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
       platform,
       stale: channelEmotesStale[key] || [],
     })
-    if (age < ttl) return
+    if (age < ttl) {
+      revalidate7TVChannel(key)
+      return
+    }
   }
   channelEmotesMap[key] = 'loading'
 
@@ -391,6 +394,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
         seventvEmoteSetIds.delete(old)
         release7TVEmoteSet(evictedSetId)
         seventvPolledChannels.delete(old)
+        stvRevalidatedAt.delete(old)
         const evictedRoom = bttvRoomIds.get(old)
         if (evictedRoom) {
           bttvRoomIds.delete(old)
@@ -1346,6 +1350,29 @@ function apply7TVEmoteSetUpdate(key, updateData) {
     }
   }
 
+  // Handle renamed emotes: the same id under a new alias. A rename is the one edit that changes what
+  // a viewer has to TYPE, so it patches the list in place (same picture, new word) and says so once.
+  for (const r of stvRenamesOf(updateData.updated)) {
+    let emote = { name: r.name, hash: r.id }
+    if (chEmotes) {
+      const hit = chEmotes.find((e) => e.source === '7tv' && e.hash === r.id)
+      if (!hit || hit.name === r.name) continue
+      hit.name = r.name
+      emote = hit
+      updated = true
+    }
+    log(' 7TV: Renamed emote:', r.from, '→', r.name, 'on', channelName)
+    broadcastToTabs({
+      type: 'channel_emote_renamed',
+      from: r.from,
+      emote,
+      channel: channelName,
+      platform,
+      actor: actor || null,
+      message: actor ? `${actor} renamed 7TV emote ${r.from} → ${r.name}` : `renamed 7TV emote ${r.from} → ${r.name}`,
+    })
+  }
+
   if (!loaded) {
     // 'loading' lands on its own; a missing list is rebuilt from the source
     if (channelEmotesMap[key] !== 'loading') fetchChannelOwnerEmotes(channelName, null, platform).catch(() => {})
@@ -1363,6 +1390,21 @@ function apply7TVEmoteSetUpdate(key, updateData) {
     bgPersistChannelEmotes(key)
     log(' 7TV: Channel emotes updated for', channelName, '(now', chEmotes.length, 'total)')
   }
+}
+
+// What an `updated` list says was renamed: an emote id that now has another alias. The list also
+// carries the set's own fields (a set rename is {key:'name', old_value:'a', value:'b'}), so both
+// sides must be emotes of one valid id, with two different names, before it is a rename.
+function stvRenamesOf(updated) {
+  const out = []
+  for (const { key, value: to, old_value: from } of Array.isArray(updated) ? updated.slice(0, 200) : []) {
+    const id = to?.id
+    const name = String(to?.name || '').slice(0, 100)
+    const was = String(from?.name || '').slice(0, 100)
+    if (key === 'emotes' && from?.id === id && /^[0-9A-HJKMNP-TV-Z]{26}$/.test(id) && name && was && name !== was)
+      out.push({ id, name, from: was })
+  }
+  return out
 }
 
 // ========== BTTV Live Socket ==========
@@ -1770,17 +1812,36 @@ function stop7TVPolling() {
 let seventvUnhealthySince = 0
 const SEVENTV_UNHEALTHY_GRACE_MS = 60000
 
-async function poll7TVEmoteSet() {
+// A rename or edit the live socket never carried (the worker slept, the socket was mid-reconnect) is in
+// 7TV's copy and not in ours, and a saved list inside its 30 minute TTL used to be handed out
+// untouched: a reload kept the old names for up to half an hour. A join of a saved list now asks
+// 7TV about that one channel, at most once in five minutes, and patches what moved.
+const SEVENTV_REVALIDATE_MS = 5 * 60 * 1000
+const stvRevalidatedAt = new Map()
+function revalidate7TVChannel(key) {
+  if (!seventvEmoteSetIds.has(key)) return
+  const last = Math.max(channelEmotesFetchedAt[key] || 0, stvRevalidatedAt.get(key) || 0)
+  if (Date.now() - last < SEVENTV_REVALIDATE_MS) return
+  stvRevalidatedAt.set(key, Date.now())
+  poll7TVEmoteSet(key).catch(() => {})
+}
+
+// One channel (`only`, a "platform/channel" key) is looked at now, whatever the live socket says;
+// no argument is the timer's pass over every channel, which stands down while the socket is healthy.
+async function poll7TVEmoteSet(only) {
   // Poll ALL channels that have an active 7TV emote set ID
-  const channels = Array.from(seventvEmoteSetIds.keys())
+  const one = typeof only === 'string'
+  const channels = one ? (seventvEmoteSetIds.has(only) ? [only] : []) : Array.from(seventvEmoteSetIds.keys())
   if (channels.length === 0) return
-  const eventApiHealthy = isSeventvEventApiHealthy()
-  if (eventApiHealthy) {
-    seventvUnhealthySince = 0
-  } else {
-    if (!seventvUnhealthySince) seventvUnhealthySince = Date.now()
-    // Within the grace window, skip the entire poll — reconnect is in progress.
-    if (Date.now() - seventvUnhealthySince < SEVENTV_UNHEALTHY_GRACE_MS) return
+  const eventApiHealthy = !one && isSeventvEventApiHealthy()
+  if (!one) {
+    if (eventApiHealthy) {
+      seventvUnhealthySince = 0
+    } else {
+      if (!seventvUnhealthySince) seventvUnhealthySince = Date.now()
+      // Within the grace window, skip the entire poll — reconnect is in progress.
+      if (Date.now() - seventvUnhealthySince < SEVENTV_UNHEALTHY_GRACE_MS) return
+    }
   }
 
   for (const key of channels) {
@@ -1851,22 +1912,38 @@ async function poll7TVEmoteSet() {
         if (e.source === '7tv') existing7TV.set(e.hash, e)
       }
 
-      // Diff: find added and removed
+      // Diff: find added, removed and renamed (the same id under another alias)
       const added = []
       const removed = []
+      const renamed = []
       for (const [id, emote] of fetchedEmotes) {
-        if (!existing7TV.has(id)) added.push(emote)
+        const had = existing7TV.get(id)
+        if (!had) added.push(emote)
+        else if (emote.name && had.name !== emote.name) renamed.push({ from: had.name, emote })
       }
       for (const [id, emote] of existing7TV) {
         if (!fetchedEmotes.has(id)) removed.push(emote)
       }
 
-      if (added.length === 0 && removed.length === 0) continue
+      if (added.length === 0 && removed.length === 0 && renamed.length === 0) continue
 
-      log(' 7TV Poll: Detected changes for', channelName, '— added:', added.length, 'removed:', removed.length)
+      log(
+        ' 7TV Poll: Detected changes for',
+        channelName,
+        '— added:',
+        added.length,
+        'removed:',
+        removed.length,
+        'renamed:',
+        renamed.length,
+      )
 
       // Apply changes to channelEmotesMap
       const updatedEmotes = chEmotes.filter((e) => e.source !== '7tv' || fetchedEmotes.has(e.hash))
+      for (const { emote } of renamed) {
+        const hit = updatedEmotes.find((e) => e.source === '7tv' && e.hash === emote.hash)
+        if (hit) hit.name = emote.name
+      }
       updatedEmotes.push(...added)
       channelEmotesMap[key] = updatedEmotes
 
@@ -1925,6 +2002,18 @@ async function poll7TVEmoteSet() {
               message: `${emote.name} removed from channel (7TV)`,
             })
           }
+        }
+        // a handful by name; a set-wide reshuffle patches the list and posts only the first few
+        for (const { from, emote } of renamed.slice(0, 3)) {
+          log(' 7TV Poll: Renamed emote:', from, '→', emote.name, 'on', channelName)
+          broadcastToTabs({
+            type: 'channel_emote_renamed',
+            from,
+            emote,
+            channel: channelName,
+            platform,
+            message: `renamed 7TV emote ${from} → ${emote.name}`,
+          })
         }
       } else {
         log(

@@ -65,6 +65,7 @@ function world(payload, { status = 200 } = {}) {
     tabChannels: new Map(),
     seventvEmoteSetIds: new Map(),
     seventvPolledChannels: new Set(),
+    stvRevalidatedAt: new Map(),
     bttvRoomIds: new Map(),
     DEBUG: false,
     browser: { storage: { local: { set: async () => {} } }, alarms: { create() {} } },

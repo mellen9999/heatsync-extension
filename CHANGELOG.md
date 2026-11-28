@@ -1,5 +1,29 @@
 # changelog
 
+## [1.7.156] — 2026-11-28
+
+### added
+- **mod buttons when you hover a line** — in a room you mod, hovering someone's line shows your mod buttons again. they were missing when twitch's own lookup failed; your mod badge in the room now counts.
+- **key help from anywhere** — `?`, ctrl+/ or f1 opens the list of keys.
+- **visual and hint mode** — in row mode (alt+r), `v` selects lines to copy, quote or mute, and `f` puts a letter on every link, name and button to press it from the keyboard.
+- **long-press a line on a touch screen** to open its menu.
+- **add and rename from the emote menu** — shift+right-click an emote to add it to your emotes, or rename one you have.
+- **a send that didn't land says so** — a line twitch or kick refused stays in the chat with a red ✗ and the reason; one that never came back gets a yellow ?.
+
+### fixed
+- **your own lines show once** — lines sent from the desktop app could show twice after a reload.
+- **emotes sit on the text line** — they sat up to 27px high; they now centre on the words at every size.
+- **a stretched emote stays inside the message box** — `LICK w!` drew past the edge and hid the cursor.
+- **names without a colour get one** — a twitch or kick name, @mention or whisper with no colour of its own draws its palette colour, the same one the site and the desktop app give it.
+- **every emote add, remove, rename and block says the same words** as the site and the apps, and a refusal says why.
+- **a kick name with an underscore gets its picture.**
+- **a tap on the selected follow opens it**, like enter.
+
+### changed
+- **the tab menu is edit and remove** — move earlier / later now lives in the tab's edit panel.
+- **mod actions come first** in a line's menu when you mod the room.
+- **no quote button on hover** — quote and copy link stay in the line's menu.
+
 ## [1.7.155] — 2026-11-27
 
 ### fixed

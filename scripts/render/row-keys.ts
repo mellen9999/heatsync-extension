@@ -292,23 +292,14 @@ export async function rowKeysCheck() {
       )
     }
     if ((await order()).join() !== 'probechan,otherchan') fail(`unexpected starting tab order: ${await order()}`)
-    const firstMenu = await tabMenu('probechan')
-    if (firstMenu.join('|') !== 'edit|move right|remove') {
-      fail(`the first tab's menu offers edit, move right (it has nowhere left to go), remove: ${firstMenu.join('|')}`)
+    // the tab menu is edit + remove on every tab (settled 11-04); moving lives in the edit panel
+    for (const tab of ['probechan', 'otherchan']) {
+      const menu = await tabMenu(tab)
+      if (menu.join('|') !== 'edit|remove') fail(`${tab}'s menu must be exactly edit, remove — got ${menu.join('|')}`)
+      await p.keyboard.press('Escape')
     }
-    await p.click('#hs-mc-ctx-menu [role="menuitem"]:nth-child(2)')
-    await until(p, async () => (await order()).join() === 'otherchan,probechan', 5000)
-    if ((await order()).join() !== 'otherchan,probechan') {
-      fail(`"move right" should put probechan after otherchan: ${await order()}`)
-    }
-    const lastMenu = await tabMenu('probechan')
-    if (lastMenu.join('|') !== 'edit|move left|remove') {
-      fail(`now the last tab: edit, move left, remove — got ${lastMenu.join('|')}`)
-    }
-    await p.click('#hs-mc-ctx-menu [role="menuitem"]:nth-child(2)')
-    await until(p, async () => (await order()).join() === 'probechan,otherchan', 5000)
-    if ((await order()).join() !== 'probechan,otherchan') fail(`"move left" should undo it: ${await order()}`)
-    ok('right-click a tab: "move right" / "move left" reorder the strip; an end tab is only offered its one way')
+    if ((await order()).join() !== 'probechan,otherchan') fail(`opening the menus moved a tab: ${await order()}`)
+    ok('right-click a tab: the menu is edit and remove, on the first tab and the last')
 
     // ── 6. screen reader modes ──────────────────────────────────────────────
     await setSetting('hs_sr_announce', 'mentions')

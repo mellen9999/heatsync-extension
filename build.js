@@ -959,6 +959,7 @@ const MULTICHAT_MODULES = [
   'cross-follow.js',
   'sent-history.js',
   'composer-attrs.js',
+  'composer-chip-fit.js',
   'ctx-menu.js',
   'set-command.js',
   'input.js',

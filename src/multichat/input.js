@@ -1344,6 +1344,13 @@ function initInput() {
   try {
     installUndoManager(input, { max: 100 })
   } catch (_) {}
+  // A modified chip paints a box other than the one it lays out; the width of the composer is part of
+  // what that box may be. The panel is dragged wider and narrower, so the chips are fitted again then.
+  if (wysiwygEnabled && typeof ResizeObserver !== 'undefined') {
+    const fitObs = new ResizeObserver(() => cleanup.raf(() => hsFitComposerChips(input)))
+    fitObs.observe(input)
+    cleanup.trackObserver(fitObs)
+  }
   // Tab clears emote :hover highlight in chat — mouse stuck over an emote
   // would otherwise hold the green rect lit while the user cycles autocomplete.
   // Body class restored on mousemove. Single global install via window flag.
@@ -4910,6 +4917,7 @@ function scanAndApplyModifiersInInput(input, opts) {
       if (child === caretNode) _sel.collapse(child, Math.min(Math.max(caretOffset - cut, 0), child.textContent.length))
     }
   }
+  if (appliedAny) hsFitComposerChips(input)
   if (appliedAny && typeof pendingMessage !== 'undefined') pendingMessage = getInputText()
   return appliedAny
 }

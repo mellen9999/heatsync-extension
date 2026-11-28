@@ -61,6 +61,7 @@ function makeSweep({ caretNode = null, caretOffset = -1 } = {}) {
     'hsModAnchorEl',
     'hsModNextEl',
     'hsModApplyToImg',
+    'hsFitComposerChips',
     `${SWEEP_SRC}; return scanAndApplyModifiersInInput`,
   )(
     NodeStub,
@@ -73,6 +74,7 @@ function makeSweep({ caretNode = null, caretOffset = -1 } = {}) {
       applied.push(...(words || []))
       for (const w of words || []) onto.push(`${w}>${img.name}`)
     },
+    () => {},
   )
   return { sweep, applied, onto, caret }
 }

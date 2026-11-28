@@ -28,6 +28,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { composerAndPickerCheck } from './render/composer'
+import { composerChipCheck } from './render/composer-chip'
 import { diagQuietCheck } from './render/diag-quiet'
 import { emoteEffectsCheck } from './render/emote-effects'
 import { gateCheck } from './render/gate'
@@ -149,6 +150,9 @@ try {
   // list as an ARIA combobox, and the picker's arrow-key cursor on both the
   // main grid and search results.
   await composerAndPickerCheck()
+
+  // a modified chip (`LICK w!`) stays inside the composer and the caret stays after it
+  await composerChipCheck()
 
   if (errors.length) fail(`runtime errors:\n  ${errors.join('\n  ')}`)
   console.log(`\n✓ render checks passed — ${checks.length} assertions`)

@@ -4046,6 +4046,7 @@ function hsSnapEmoteBox(img) {
         it.modH = mw.offsetHeight
       }
     }
+    let fitBox = null
     for (const it of items) {
       // Skip a mid-flight / fallback-swapping image: measuring + caching its box
       // now would pin a width from a transitional (or not-yet-decoded) asset under
@@ -4053,6 +4054,8 @@ function hsSnapEmoteBox(img) {
       if (!it.w || !it.im.complete || !it.im.naturalWidth) continue
       const px = `${it.w}px`
       if (it.box.style.width !== px) it.box.style.width = px
+      // a modified chip's room is its painted box, known now that its picture has a size
+      if (it.im.dataset.hsMods && it.im.classList.contains('hs-input-emote')) fitBox = it.im.closest('#hs-mc-input')
       // Accurate modifier space reservation: the static margins in
       // hsModBuildStyleAttr assume a 28px base, so a natively-wide emote scaled
       // by w!/ffzW overflows + overlaps. Now that the emote is loaded we know its
@@ -4100,6 +4103,7 @@ function hsSnapEmoteBox(img) {
         if (_hsEmoteBoxW.size > 2000) _hsEmoteBoxW.delete(_hsEmoteBoxW.keys().next().value)
       }
     }
+    if (fitBox) hsFitComposerChips(fitBox)
   })
 }
 // hsSnapEmoteBox skips enqueuing entirely while hidden (no layout to fix), so

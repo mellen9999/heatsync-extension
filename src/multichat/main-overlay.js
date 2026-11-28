@@ -1098,6 +1098,8 @@ function createOverlay() {
     wireModToolbarHover(msgsEl)
     watchPaneTaken(msgsEl)
     watchFillTouch(msgsEl)
+    // every emote <img> a row gets, however it got there, is handed to the shared clock (emotes.js)
+    watchHsEmoteRows(msgsEl)
 
     // Retry broken emote imgs — 7TV/BTTV/FFZ CDNs occasionally 503 and
     // surface as broken (naturalWidth=0). Capture phase since 'error' doesn't

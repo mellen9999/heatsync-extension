@@ -155,3 +155,57 @@ if (typeof document !== 'undefined' && typeof cleanup?.addEventListener === 'fun
     }
   })
 }
+
+// ── the pane watcher: the one road from a row to the shared clock ─────────────────────────────────
+//
+// The idle gate (emotes.js) is what puts a row's emote on a strip, and it was asked about a row on two
+// occasions only: a `scroll` anywhere, and the setting turning back on. Rows reach the pane from a dozen
+// call sites (initial render, live append, history, redraw, tab restore) and the in-place reprocess
+// rewrites a live row's text; none of them scrolls anything. So a pane that did not overflow never
+// handed a row to the gate at all (24 copies, 0 strips, until something scrolled), and a row the gate
+// already held kept the <img>s rebuilt under it raw, because an IntersectionObserver only speaks when
+// visibility CHANGES. A raw <img> runs on the browser's own clock and a strip on the wall clock, so the
+// two beside each other are out of step (2026-11-28, nl_kripp, IHaveAHotdog).
+//
+// What every one of those paths does is add nodes to the pane, so the pane is what is watched, once,
+// where it is built (main-overlay.js): whoever puts an emote <img> in a row, the gate hears of it.
+
+/** Rows the gate already holds whose emote <img>s were rebuilt under it. */
+const hsIdleEmoteRegate = new Set()
+
+/** Ask the observer about a held row again: observe() says where the row is NOW. */
+function regateHsEmoteRows(io) {
+  for (const row of hsIdleEmoteRegate) {
+    if (!row.isConnected) continue
+    hsIdleEmoteRows.add(row)
+    io.unobserve(row)
+    io.observe(row)
+  }
+  hsIdleEmoteRegate.clear()
+}
+
+/** What the pane gained, as far as the gate cares. A strip layer we mounted ourselves is not news (no
+ * feedback loop); a row is (discovery finds it); an emote wrapper, a stack or an emote <img> inside a
+ * row is (that row is asked about again). Nothing here reads layout. */
+function noteHsEmoteRowsAdded(records) {
+  if (emoteAnimationMode !== 'always') return
+  let wake = false
+  for (const rec of records) {
+    for (const n of rec.addedNodes) {
+      if (n.nodeType !== 1 || n.classList.contains('hs-sprite')) continue
+      if (n.classList.contains('hs-mc-msg')) wake = true
+      else if (n.matches('.hs-mc-emote-wrapper, .hs-mc-emote-stack') || n.querySelector('img.hs-mc-emote')) {
+        wake = true
+        const row = n.closest('.hs-mc-msg')
+        if (row) hsIdleEmoteRegate.add(row)
+      }
+    }
+  }
+  if (wake) scheduleHsEmoteIdleSweep(true)
+}
+
+/** Watch one pane. main-overlay.js arms it on the pane it builds, once. */
+function watchHsEmoteRows(msgsEl) {
+  if (!msgsEl || typeof MutationObserver !== 'function') return
+  cleanup.trackObserver(new MutationObserver(noteHsEmoteRowsAdded)).observe(msgsEl, { childList: true, subtree: true })
+}

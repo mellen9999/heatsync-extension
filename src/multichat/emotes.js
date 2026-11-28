@@ -479,11 +479,10 @@ function staticEmoteSrc(url, animated) {
 // from the animated url while it's off-screen and swapping it back with
 // enough runway (rootMargin) that a scroll never uncovers a frozen frame.
 //
-// Reuses the render path's own primitives instead of forking a second
-// static-url deriver or a second stash convention: data-emote-url on the
-// wrapper (set at render time, see hsPaintRender-style templates above) is
-// already the stable ORIGINAL animated url, so there is nothing to stash —
-// restoring is just writing that same url back.
+// Reuses the render path's own primitives instead of forking a second static-url deriver or stash
+// convention: data-emote-url on the wrapper (set at render time) is already the stable ORIGINAL
+// animated url, so there is nothing to stash — restoring is just writing that same url back.
+// The pane watcher (emote-sprite.js) is what asks this gate about a row; a scroll no longer has to.
 const hsIdleEmoteRows = new Set()
 let hsIdleEmoteObserver = null
 let hsIdleEmoteSweepScheduled = false
@@ -564,6 +563,7 @@ function sweepHsEmoteIdleRows(force) {
   if (!io) return
   reapHsIdleEmoteRows(io)
   if (force || Date.now() - hsIdleEmoteLastDiscoverAt >= HS_EMOTE_IDLE_DISCOVER_MIN_MS) discoverHsIdleEmoteRows(io)
+  regateHsEmoteRows(io)
 }
 
 /** One sweep per frame — see paints.js's identical scheduler for why. */

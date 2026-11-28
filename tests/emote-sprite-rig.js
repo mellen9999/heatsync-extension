@@ -35,6 +35,8 @@ export function makeRig() {
     hidden: false,
     frame: 500,
     warned: [],
+    observed: new Set(),
+    offscreen: new Set(),
   }
 
   // MATCHES THE REAL API, INCLUDING THE PART THAT BIT THE SITE: `completed` answers "have the bytes
@@ -129,6 +131,7 @@ export function makeRig() {
   const gate = new Function(
     'document',
     'IntersectionObserver',
+    'MutationObserver',
     'requestAnimationFrame',
     'hsSpriteTexture',
     'cleanup',
@@ -136,23 +139,39 @@ export function makeRig() {
     `${EMOTES.slice(sliceStart, sliceEnd)}\n${SPRITE}
     return {
       hsSwapRowEmotesForIdle, teardownHsEmoteIdleGate, hsSpriteDropAll,
+      watchHsEmoteRows: typeof watchHsEmoteRows === 'function' ? watchHsEmoteRows : null,
       setMode: (m) => { emoteAnimationMode = m },
     }`,
   )(
     doc,
+    // An IntersectionObserver that does what the real one does on observe(): says, once, where the
+    // target is now. `s.offscreen` holds the rows the test has put out of view.
     class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
+      constructor(cb) {
+        this.cb = cb
+      }
+      observe(el) {
+        s.observed.add(el)
+        setTimeout(() => {
+          if (s.observed.has(el)) this.cb([{ target: el, isIntersecting: !s.offscreen.has(el) }])
+        }, 0)
+      }
+      unobserve(el) {
+        s.observed.delete(el)
+      }
+      disconnect() {
+        s.observed.clear()
+      }
     },
+    win.MutationObserver,
     (fn) => setTimeout(fn, 0),
     texture,
-    { addEventListener: (t, e, f) => t.addEventListener(e, f) },
+    { addEventListener: (t, e, f) => t.addEventListener(e, f), trackObserver: (o) => o },
     (els) => s.anchored.push(...els),
   )
 
   /** One emote row, shaped the way the renderer builds it (emotes.js: wrapper span + img). */
-  function emote(url = ANIM, { wrapCls = '', wrapAttrs = {}, imgCls = '', animated = true } = {}) {
+  function emote(url = ANIM, { wrapCls = '', wrapAttrs = {}, imgCls = '', animated = true, into = null } = {}) {
     const row = doc.createElement('div')
     row.className = 'hs-mc-msg'
     const wrap = doc.createElement('span')
@@ -166,8 +185,17 @@ export function makeRig() {
     img.setAttribute('src', url)
     wrap.appendChild(img)
     row.appendChild(wrap)
-    doc.body.appendChild(row)
+    ;(into || doc.body).appendChild(row)
     return { row, wrap, img }
+  }
+
+  /** The messages pane, armed the way main-overlay.js arms the real one: watched, never scrolled. */
+  function pane() {
+    const el = doc.createElement('div')
+    el.id = 'hs-mc-messages'
+    doc.body.appendChild(el)
+    gate.watchHsEmoteRows?.(el)
+    return el
   }
 
   const flush = async () => {
@@ -182,6 +210,7 @@ export function makeRig() {
     gate,
     swap: gate.hsSwapRowEmotesForIdle,
     emote,
+    pane,
     flush,
     visibility(hidden) {
       s.hidden = hidden
@@ -191,6 +220,8 @@ export function makeRig() {
     delayOf: (wrap) => wrap.querySelector('.hs-sprite > i').style.getPropertyValue('--hs-sp-delay'),
     reset() {
       texture._resetForTests()
+      s.observed.clear()
+      s.offscreen.clear()
       doc.body.innerHTML = ''
     },
   }

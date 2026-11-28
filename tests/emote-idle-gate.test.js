@@ -60,11 +60,12 @@ function loadIdleGateModule({ IntersectionObserver, documentImpl, raf } = {}) {
     'IntersectionObserver',
     'document',
     'requestAnimationFrame',
-    // emote-sprite.js's three hooks, stood in as no-ops: this file tests the gate's own src swap and
-    // restore; the sprite wiring has its own suite (emote-sprite-wiring.test.js).
+    // emote-sprite.js's four hooks, stood in as no-ops: this file tests the gate's own src swap and
+    // restore; the sprite wiring has its own suites (emote-sprite.test.js, emote-pane-adoption.test.js).
     'hsSpriteDrop',
     'hsSpriteTry',
     'hsSpriteDropAll',
+    'regateHsEmoteRows',
     `${body}
     return {
       deriveStaticEmoteSrc, staticEmoteSrc, hsSwapRowEmotesForIdle,
@@ -80,6 +81,7 @@ function loadIdleGateModule({ IntersectionObserver, documentImpl, raf } = {}) {
     raf,
     () => {},
     () => false,
+    () => {},
     () => {},
   )
 }

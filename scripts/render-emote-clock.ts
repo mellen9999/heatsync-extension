@@ -1,0 +1,201 @@
+/**
+ * One clock for every copy of an animated emote, in a real browser, against the BUILT extension
+ * (twitch is never contacted: raw lines come over a local wss mock, every picture is a local stand-in).
+ *
+ *   bun run build.js chrome --minify && bun scripts/render-emote-clock.ts
+ *
+ * 2026-11-28, nl_kripp, `IHaveAHotdog`: copies played out of step. The shared clock is the sprite
+ * (emote-sprite.js); a row only gets one when the idle gate is asked about it, and the gate was asked on
+ * a scroll and nothing else. Neither case below scrolls anything:
+ *
+ *   a. a pane that does not overflow: every copy (one per line, three in one line, a big line, a copy
+ *      that lands seconds later) is a sprite on the same frame at the same instant, sampled while it plays
+ *   b. the word arrives as plain text and the room's set lands after: the rows are rebuilt IN PLACE,
+ *      inside rows the gate already holds, and every copy is still a sprite on that same frame
+ *   c. no copy is left on a raw <img> beside the strips
+ */
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { launchWithExtension } from './lib/chromium'
+import { startMockIrc } from './lib/mock-irc'
+
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+// four 16x16 frames, 250ms each: the strip the sprite rung plays
+const GIF = Buffer.from(
+  'R0lGODlhEAAQAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAGQAAACwAAAAAEAAQAAAIHQABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFgQEBACH5BAEZAAEALAAAAAAQABAAgQD/AAAAAAAAAAAAAAgdAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWBAQEAIfkEARkAAQAsAAAAABAAEACBAAD/AAAAAAAAAAAACB0AAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYEBAQAh+QQBGQABACwAAAAAEAAQAIH//wAAAAAAAAAAAAAIHQABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFgQEBADs=',
+  'base64',
+)
+const CORS = { 'access-control-allow-origin': '*' }
+const html =
+  '<!doctype html><html><head><title>fixture</title></head><body style="margin:0"><div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div></body></html>'
+const E = (id: string, rung = '1x') => `https://cdn.7tv.app/emote/${id}/${rung}.webp`
+
+const failures: string[] = []
+const check = (cond: boolean, msg: string) => {
+  console.log(`${cond ? '✓' : '✗'} ${msg}`)
+  if (!cond) failures.push(msg)
+}
+async function until(p: any, f: () => Promise<boolean>, ms = 20_000) {
+  for (let w = 0; w < ms; w += 300) {
+    if (await f()) return true
+    await p.waitForTimeout(300)
+  }
+  return false
+}
+
+const irc = startMockIrc()
+if (!irc) {
+  console.log('SKIPPED — openssl missing, no cert for the mock irc server')
+  process.exit(0)
+}
+const prof = mkdtempSync(join(tmpdir(), 'hs-ext-clock-'))
+const c = await launchWithExtension(prof, [
+  '--window-size=1500,1100',
+  `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,
+  '--ignore-certificate-errors',
+  '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests',
+])
+const errors: string[] = []
+try {
+  await c.route('https://heatsync.org/**', (r: any) => r.abort())
+  for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**'])
+    await c.route(h, (r: any) => r.abort())
+  await c.route('https://cdn.7tv.app/**', (r: any) => {
+    const u = r.request().url()
+    if (u.includes('/SPIN')) return r.fulfill({ status: 200, contentType: 'image/gif', body: GIF, headers: CORS })
+    return r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: CORS })
+  })
+  await c.route('https://www.twitch.tv/**', (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await c.addCookies([
+    { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
+    { name: 'login', value: 'probeuser', domain: '.twitch.tv', path: '/', secure: true },
+  ])
+  let sw = c.serviceWorkers()[0]
+  if (!sw) sw = await c.waitForEvent('serviceworker', { timeout: 20_000 })
+  const id = sw.url().match(/chrome-extension:\/\/([a-p]+)\//)?.[1]
+  const store = await c.newPage()
+  await store.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
+  await store.evaluate(async () => {
+    // @ts-ignore — extension page
+    await chrome.storage.local.set({
+      heatsync_multichat: { channels: [{ id: 'probechan', twitch: 'probechan', kick: '', youtube: '' }] },
+      user_info: { username: 'probeuser' },
+      global_emotes: [],
+    })
+  })
+  const SPIN = { name: 'Spin', url: E('SPIN01'), source: '7tv', hash: 'spin', animated: true }
+  const SPIN2 = { name: 'Spin2', url: E('SPIN02'), source: '7tv', hash: 'spin2', animated: true }
+  const seedRoom = (emotes: unknown[], tell: boolean) =>
+    sw.evaluate(async ([emotes, tell]: [unknown[], boolean]) => {
+      // @ts-ignore — service worker globals
+      channelEmotesMap['twitch/probechan'] = emotes
+      // @ts-ignore
+      channelEmotesFetchedAt['twitch/probechan'] = Date.now()
+      // @ts-ignore
+      await bgPersistChannelEmotes('twitch/probechan')
+      // @ts-ignore
+      if (tell) broadcastToTabs({ type: 'channel_emotes_update', channelOwner: 'probechan', platform: 'twitch', emotes })
+    }, [emotes, tell] as [unknown[], boolean])
+  await seedRoom([SPIN], false)
+
+  const p = await c.newPage()
+  p.on('pageerror', (e: unknown) => errors.push(String(e).slice(0, 300)))
+  await p.goto('https://www.twitch.tv/probechan', { waitUntil: 'domcontentloaded' })
+  await p.waitForSelector('#hs-mc-messages', { timeout: 30_000 })
+  await until(p, async () => irc.frames.some((f) => f.startsWith('JOIN')))
+  // every provider fetch is refused, so the background settles on an empty set: hand it the room again
+  await p.waitForTimeout(2500)
+  await seedRoom([SPIN], true)
+  await p.waitForTimeout(1500)
+
+  let n = 0
+  const line = (who: string, text: string) =>
+    irc.push(
+      `@badges=;color=#00FF00;display-name=${who};id=${who}-${++n};room-id=1;tmi-sent-ts=${Date.now()};user-id=${100 + n} :${who.toLowerCase()}!${who.toLowerCase()}@${who.toLowerCase()}.tmi.twitch.tv PRIVMSG #probechan :${text}\r\n`,
+    )
+
+  // every copy of the emote in the pane: is it a strip, and which frame is it on right now
+  const copies = () =>
+    p.evaluate(() => {
+      const msgs = document.querySelector('#hs-mc-messages') as HTMLElement
+      const out: { sprite: boolean; frame: number }[] = []
+      for (const wrap of msgs.querySelectorAll('.hs-mc-emote-wrapper[data-animated="1"]')) {
+        const i = wrap.querySelector('.hs-sprite > i') as HTMLElement | null
+        if (!i) {
+          out.push({ sprite: false, frame: -1 })
+          continue
+        }
+        const cols = +i.style.getPropertyValue('--hs-sp-cols')
+        const tx = new DOMMatrixReadOnly(getComputedStyle(i).transform === 'none' ? undefined : getComputedStyle(i).transform).m41
+        out.push({ sprite: true, frame: Math.round((-tx / i.offsetWidth) * cols) })
+      }
+      return { out, overflowing: msgs.scrollHeight > msgs.clientHeight + 1 }
+    })
+  const settled = (want: number) =>
+    until(
+      p,
+      async () => {
+        const r = await copies()
+        return r.out.length === want && r.out.every((x) => x.sprite)
+      },
+      25_000,
+    )
+  const sampleSameFrame = async (what: string, want: number) => {
+    const seen = new Set<number>()
+    let same = 0
+    const SAMPLES = 20
+    for (let k = 0; k < SAMPLES; k++) {
+      const r = await copies()
+      const frames = new Set(r.out.map((x) => x.frame))
+      seen.add(r.out[0]?.frame ?? -1)
+      if (r.out.length === want && frames.size === 1 && r.out.every((x) => x.sprite)) same++
+      await p.waitForTimeout(110)
+    }
+    check(same === SAMPLES, `${what}: all ${want} copies are strips on the same frame at the same instant (${same} of ${SAMPLES} samples)`)
+    check(seen.size >= 3, `${what}: and the frame moves: ${seen.size} different frames over ${SAMPLES} samples`)
+  }
+
+  // a. a pane that never scrolls
+  line('Alice', 'Spin')
+  line('Bob', 'hi Spin')
+  line('Carol', 'Spin Spin Spin')
+  await p.waitForTimeout(1200)
+  line('Dave', 'lol Spin')
+  const early = await copies()
+  check(!early.overflowing, 'a. the pane does not overflow, so nothing scrolls (the case that used to leave every copy raw)')
+  check(await settled(6), `a. every copy of the emote is playing a strip with no scroll at all (${JSON.stringify((await copies()).out.map((x) => x.sprite))})`)
+  await sampleSameFrame('a', 6)
+  // a copy that lands seconds after the rest
+  await p.waitForTimeout(2500)
+  line('Erin', 'Spin Spin')
+  check(await settled(8), 'a. a copy that lands seconds later joins the strips too')
+  await sampleSameFrame('a (late)', 8)
+
+  // b. an emote reaches the rows after they were drawn: they are rebuilt IN PLACE, inside rows the gate
+  // already holds (the sender's set arriving, the room's set changing)
+  line('Frank', 'Spin2 lol Spin2')
+  line('Gina', 'Spin2')
+  await p.waitForTimeout(1500)
+  check((await copies()).out.length === 8, 'b. before its set lands the new word is plain text (8 copies of the old emote only)')
+  await seedRoom([SPIN, SPIN2], true)
+  check(await settled(11), `b. the set lands and the rebuilt copies are strips (${JSON.stringify((await copies()).out.map((x) => x.sprite))})`)
+  await sampleSameFrame('b', 11)
+
+  // c. nothing is left raw beside the strips
+  const last = await copies()
+  check(last.out.every((x) => x.sprite), 'c. no copy is a raw <img> beside the strips')
+  check(errors.length === 0, `no page errors (${errors.join(' | ')})`)
+} finally {
+  try {
+    await Promise.race([c.close(), new Promise((r) => setTimeout(r, 8000))])
+  } catch (_) {}
+  irc.stop()
+  rmSync(prof, { recursive: true, force: true })
+}
+if (failures.length) {
+  console.error(`\n✗ ${failures.length} emote clock check(s) failed`)
+  process.exit(1)
+}
+console.log('\n✓ emote clock checks passed')
+process.exit(0)

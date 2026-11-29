@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "hidup: semakan kemas kini turut menghantar id rawak yang bertukar setiap hari, versi, bahagian yang anda buka dan anggaran umur pemasangan. mati: tiada satu pun."
+  },
+  "mc_send_again_item": {
+    "message": "menghantar semula ke $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

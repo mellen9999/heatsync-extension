@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "開啟：檢查更新時還會傳送每天更換的隨機 id、版本、開啟過的部分與大約的安裝時間。關閉：以上都不傳送。"
+  },
+  "mc_send_again_item": {
+    "message": "正在重送到 $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

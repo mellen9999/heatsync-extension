@@ -7534,5 +7534,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "on: the update check also sends a random id that changes every day, the version, which parts you opened and a rough install age. off: none of that."
+  },
+  "mc_send_again_item": {
+    "message": "sending again to $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

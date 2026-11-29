@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "be: a frissítésellenőrzés egy naponta változó véletlen azonosítót, a verziót, a megnyitott részeket és a telepítés hozzávetőleges korát is elküldi. ki: ezek közül semmit."
+  },
+  "mc_send_again_item": {
+    "message": "újraküldés ide: $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

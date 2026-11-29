@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "开启：检查更新时还会发送每天更换的随机 id、版本、打开过的部分和大致的安装时长。关闭：以上都不发送。"
+  },
+  "mc_send_again_item": {
+    "message": "正在重发到 $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

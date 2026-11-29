@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "ligado: a checagem de atualização também envia um id aleatório que muda todo dia, a versão, quais partes você abriu e uma idade aproximada da instalação. desligado: nada disso."
+  },
+  "mc_send_again_item": {
+    "message": "reenviando para $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

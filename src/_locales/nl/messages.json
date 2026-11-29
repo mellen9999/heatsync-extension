@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "aan: de updatecontrole stuurt ook een willekeurig id dat elke dag wisselt, de versie, welke onderdelen je opende en een grove leeftijd van de installatie mee. uit: niets daarvan."
+  },
+  "mc_send_again_item": {
+    "message": "opnieuw versturen naar $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

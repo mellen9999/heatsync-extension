@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "zapnuté: kontrola aktualizácií pošle aj náhodné id, ktoré sa mení každý deň, verziu, ktoré časti ste otvorili a hrubý vek inštalácie. vypnuté: nič z toho."
+  },
+  "mc_send_again_item": {
+    "message": "posielam znova na $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

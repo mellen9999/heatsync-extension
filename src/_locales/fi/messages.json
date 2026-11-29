@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "päällä: päivitystarkistus lähettää myös satunnaisen tunnuksen, joka vaihtuu joka päivä, version, mitä osia avasit ja asennuksen likimääräisen iän. pois: ei mitään näistä."
+  },
+  "mc_send_again_item": {
+    "message": "lähetetään uudelleen: $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "naka-on: kasama sa pag-check ng update ang random na id na nagbabago araw-araw, ang bersyon, anong mga bahagi ang binuksan mo at tantiyang edad ng install. naka-off: wala sa mga iyon."
+  },
+  "mc_send_again_item": {
+    "message": "ipinapadala ulit sa $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

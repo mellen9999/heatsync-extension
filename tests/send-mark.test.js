@@ -19,11 +19,15 @@ let removed
 let irc
 let kickBuf
 let api
+let pending
+let retried
 
 beforeEach(() => {
   win = new Window()
   heard = []
   removed = []
+  pending = new Map()
+  retried = []
   const store = []
   irc = {
     channels: new Map([['chan', {}]]),
@@ -43,8 +47,19 @@ beforeEach(() => {
     'document',
     'CSS',
     'removeRow',
-    `${MARK}\nreturn { sendMarkKind, sendFailWhy, injectSendMark, retireSendMark }`,
-  )(t, irc, kickChat, win.document, { escape: (s) => s }, (el) => removed.push(el))
+    'pendingSends',
+    'retryPendingSend',
+    `${MARK}\nreturn { sendMarkKind, sendFailWhy, injectSendMark, retireSendMark, sendMarkMenu }`,
+  )(
+    t,
+    irc,
+    kickChat,
+    win.document,
+    { escape: (s) => s },
+    (el) => removed.push(el),
+    pending,
+    (id) => retried.push(id),
+  )
 })
 
 const entry = (over = {}) => ({
@@ -119,6 +134,70 @@ describe('retire', () => {
 
   test('nothing to retire is fine', () => {
     expect(() => api.retireSendMark(entry())).not.toThrow()
+  })
+})
+
+describe('the leg shows on the line (C24)', () => {
+  test('a merged send names the leg that did not land', () => {
+    api.injectSendMark(entry({ platforms: ['twitch', 'kick'], awaiting: new Set(['kick']) }), 'kick_not_logged_in')
+    expect(heard[0].text.startsWith('✗ kick · ')).toBe(true)
+  })
+
+  test('a no-echo names only the leg still waiting, not the one that posted', () => {
+    api.injectSendMark(entry({ platforms: ['twitch', 'kick'], awaiting: new Set(['kick']) }), 'no_echo')
+    expect(heard[0].text).toContain(t('mc_notif_r_no_echo', ['kick']))
+    expect(heard[0].text).not.toContain('twitch')
+  })
+
+  test('a one-platform send keeps the plain row', () => {
+    api.injectSendMark(entry(), 'send_failed')
+    expect(heard[0].text.startsWith('✗ ')).toBe(true)
+    expect(heard[0].text.startsWith('✗ twitch')).toBe(false)
+  })
+})
+
+describe('the row menu resends that leg (C24)', () => {
+  const rowFor = (id) => {
+    const row = win.document.createElement('div')
+    row.className = 'hs-mc-msg'
+    row.dataset.msgId = id
+    return row
+  }
+  const failed = (over = {}) => ({
+    synthId: 's1',
+    state: 'failed',
+    platforms: ['kick'],
+    awaiting: new Set(['kick']),
+    merged: true,
+    ...over,
+  })
+
+  test('a failed-send row offers one item, naming the leg; picking it resends that send', () => {
+    pending.set('s1', failed())
+    const menu = api.sendMarkMenu(rowFor('hs-synth-send-refused-s1'))
+    expect(menu.items).toHaveLength(1)
+    expect(menu.items[0].label).toBe(t('mc_send_again_item', ['kick']))
+    menu.items[0].fn()
+    expect(retried).toEqual(['s1'])
+  })
+
+  test('a yt leg is named youtube, several legs are joined', () => {
+    pending.set('s1', failed({ awaiting: new Set(['kick', 'yt']) }))
+    const menu = api.sendMarkMenu(rowFor('hs-synth-send-unconfirmed-s1'))
+    expect(menu.items[0].label).toBe(t('mc_send_again_item', ['kick, youtube']))
+  })
+
+  test('an ordinary row, an unknown send, or one that already posted has no menu of its own', () => {
+    expect(api.sendMarkMenu(rowFor('abc123'))).toBe(null)
+    expect(api.sendMarkMenu(rowFor('hs-synth-send-refused-gone'))).toBe(null)
+    pending.set('s1', failed({ state: 'pending' }))
+    expect(api.sendMarkMenu(rowFor('hs-synth-send-refused-s1'))).toBe(null)
+  })
+
+  test('the right-click and the keyboard menu both reach it, and no hover button does', () => {
+    const INPUT = ml('input.js')
+    expect(INPUT).toContain('sendMarkMenu(msg)')
+    expect(INPUT).toContain('markLegFailed(')
   })
 })
 

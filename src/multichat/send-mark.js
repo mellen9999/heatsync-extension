@@ -54,9 +54,20 @@ function sendMarkKind(reason) {
 }
 
 /** the row's own words: its mark, then why, then what you said */
-function sendMarkText(kind, why, text) {
+function sendMarkText(kind, why, text, legs) {
   const snippet = String(text || '').slice(0, 60) + (String(text || '').length > 60 ? '…' : '')
-  return `${kind === 'refused' ? '✗' : '?'} ${t('mc_notif_pending_line', [why, snippet])}`
+  const where = legs ? `${legs} · ` : ''
+  return `${kind === 'refused' ? '✗' : '?'} ${where}${t('mc_notif_pending_line', [why, snippet])}`
+}
+
+/** "kick, youtube": the legs of a send, the way the rows and the menu name them */
+function sendLegNames(legs) {
+  return [...legs].map((p) => (p === 'yt' ? 'youtube' : p)).join(', ')
+}
+
+/** the legs a send still owes: the ones that never confirmed, else all it went to */
+function sendOwedLegs(entry) {
+  return entry.awaiting?.size ? [...entry.awaiting] : [...(entry.platforms || [])]
 }
 
 /**
@@ -74,9 +85,12 @@ function injectSendMark(entry, reason) {
       .replace(/^#/, '')
     if (!ch) return ''
     const kind = sendMarkKind(reason)
-    const why = sendFailWhy(reason, [...(entry.platforms || [])])
+    const owed = sendOwedLegs(entry)
+    const why = sendFailWhy(reason, owed)
+    // a merged line names the leg that did not land; a one-platform line has only one it could be
+    const legs = entry.merged || (entry.platforms?.length || 0) > 1 ? sendLegNames(owed) : ''
     const id = `hs-synth-send-${kind}-${entry.synthId}`
-    const text = sendMarkText(kind, why, entry.text)
+    const text = sendMarkText(kind, why, entry.text, legs)
     const m = {
       type: 'notice',
       noticeType: kind === 'refused' ? 'hs_send_refused' : 'hs_send_unconfirmed',
@@ -124,4 +138,29 @@ function retireSendMark(entry) {
     const el = document.querySelector(`.hs-mc-msg[data-msg-id="${safe}"]`)
     if (el) removeRow(el)
   } catch (_) {}
+}
+
+/**
+ * The row menu of a failed-send row: one item that sends the line again to the leg(s) that never
+ * landed, and only those (retryPendingSend: the legs that posted are not asked again, the same send
+ * id keeps the relay claim). null for any other row, so the ordinary menu logic is untouched.
+ * @param {HTMLElement} row
+ * @returns {{ header: string, items: { label: string, fn: () => void }[] } | null}
+ */
+function sendMarkMenu(row) {
+  const m = /^hs-synth-send-(?:refused|unconfirmed)-(.+)$/.exec(row?.dataset?.msgId || '')
+  if (!m) return null
+  const synthId = m[1]
+  const entry = pendingSends.get(synthId)
+  if (!entry || entry.state !== 'failed') return null
+  const where = sendLegNames(sendOwedLegs(entry))
+  return {
+    header: where,
+    items: [
+      {
+        label: t('mc_send_again_item', [where]),
+        fn: () => retryPendingSend(synthId),
+      },
+    ],
+  }
 }

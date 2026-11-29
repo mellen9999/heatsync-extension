@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "włączone: sprawdzanie aktualizacji wysyła też losowe id zmieniane co dzień, wersję, które części otwarto i przybliżony wiek instalacji. wyłączone: nic z tego."
+  },
+  "mc_send_again_item": {
+    "message": "wysyłam ponownie do $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

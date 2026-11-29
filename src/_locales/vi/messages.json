@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "bật: lần kiểm tra cập nhật còn gửi một id ngẫu nhiên đổi mỗi ngày, phiên bản, những phần bạn đã mở và tuổi cài đặt ước chừng. tắt: không gửi gì trong số đó."
+  },
+  "mc_send_again_item": {
+    "message": "đang gửi lại tới $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

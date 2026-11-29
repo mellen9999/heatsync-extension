@@ -628,7 +628,7 @@ try {
   globalThis.__hsPendingTextByChannel = pendingTextByChannel
 } catch (_) {}
 
-function markPendingFailed(synthId, reason) {
+function markPendingFailed(synthId, reason, { quiet = false } = {}) {
   const entry = pendingSends.get(synthId)
   if (!entry) return
   if (entry.timer) cleanup.clearTimeout(entry.timer)
@@ -651,17 +651,18 @@ function markPendingFailed(synthId, reason) {
   }
   // Surface the persistent retry notif. dedupeKey=synthId so retry-then-fail-
   // again replaces in place rather than stacking.
-  try {
-    HsNotifs.emit('send-pending', {
-      synthId,
-      text: entry.text,
-      channel: entry.channel,
-      reason,
-      // Unconfirmed platforms at failure time — lets the notif name WHICH
-      // platform didn't confirm instead of always blaming twitch.
-      platforms: [...entry.awaiting],
-    })
-  } catch (_) {}
+  if (!quiet)
+    try {
+      HsNotifs.emit('send-pending', {
+        synthId,
+        text: entry.text,
+        channel: entry.channel,
+        reason,
+        // Unconfirmed platforms at failure time — lets the notif name WHICH
+        // platform didn't confirm instead of always blaming twitch.
+        platforms: [...entry.awaiting],
+      })
+    } catch (_) {}
   // and a row in the chat itself: the toast goes, the row stays (send-mark.js)
   retireSendMark(entry)
   entry.markId = injectSendMark(entry, reason)
@@ -738,6 +739,18 @@ function retryPendingSend(synthId) {
   }
   // only the platforms that never confirmed: a leg that did is on the platform already
   sendMessage({ only: new Set(entry.awaiting), sendId: entry.sendId })
+}
+
+// C24: one leg of a merged send was refused while the other posted. The refused leg stays on the line as
+// a failed send of its own (same send id, quiet: the row is the cue), so its row menu sends that leg alone.
+function markLegFailed(synthId, leg, result) {
+  const src = pendingSends.get(synthId)
+  if (!src) return
+  const { sendId, text, channel, replyParentId, replyUser } = src
+  const id = registerPendingSend({ sendId, text, channel, platforms: [leg], replyParentId, replyUser })
+  pendingSends.get(id).merged = true
+  const why = result === 'queued' ? 'auth_failed' : typeof result === 'string' && result ? result : 'send_failed'
+  markPendingFailed(id, why, { quiet: true })
 }
 
 // Expose for the notif action handler
@@ -2305,6 +2318,14 @@ function initInput() {
           )
         )
           return
+        // a failed-send row has no author: its own menu, one item, sends the line to the leg that missed
+        const sendMark = msg && !userEl && !feedDiv ? sendMarkMenu(msg) : null
+        if (sendMark) {
+          e.preventDefault()
+          e.stopPropagation()
+          showHsCtxMenu(e.clientX, e.clientY, sendMark.header, sendMark.items, { keyboard: e.hsKeyboard === true })
+          return
+        }
         const norm = (el) => (el.dataset.username || el.textContent || '').replace(/^@/, '').trim().toLowerCase()
         let username = null,
           platform = null,
@@ -8856,11 +8877,13 @@ async function sendMessage(retry) {
           // use-case (one platform open at a time, kick/yt mirror as bonus).
           if (isDualSend && !twitchOk) {
             try {
+              markLegFailed(_synthId, 'twitch', twitchResult)
               confirmPending(_synthId, 'twitch')
             } catch (_) {}
           }
           if (isDualSend && !kickOk) {
             try {
+              markLegFailed(_synthId, 'kick', kickResult)
               confirmPending(_synthId, 'kick')
             } catch (_) {}
           }

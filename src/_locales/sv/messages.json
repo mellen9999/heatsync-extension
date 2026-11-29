@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "på: uppdateringskollen skickar också ett slumpmässigt id som byts varje dag, versionen, vilka delar du öppnade och en grov ålder på installationen. av: inget av det."
+  },
+  "mc_send_again_item": {
+    "message": "skickar igen till $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

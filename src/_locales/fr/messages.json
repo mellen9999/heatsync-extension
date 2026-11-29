@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "activé : la vérification de mise à jour envoie aussi un id aléatoire qui change chaque jour, la version, les parties ouvertes et un âge approximatif de l'installation. désactivé : rien de tout ça."
+  },
+  "mc_send_again_item": {
+    "message": "nouvel envoi vers $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

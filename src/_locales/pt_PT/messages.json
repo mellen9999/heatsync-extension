@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "ligado: a verificação de atualizações envia também um id aleatório que muda todos os dias, a versão, que partes abriu e uma idade aproximada da instalação. desligado: nada disso."
+  },
+  "mc_send_again_item": {
+    "message": "a reenviar para $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

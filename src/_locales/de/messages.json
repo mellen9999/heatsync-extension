@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "an: die update-abfrage sendet zusätzlich eine zufällige id, die sich täglich ändert, die version, welche bereiche du geöffnet hast und ein grobes installationsalter. aus: nichts davon."
+  },
+  "mc_send_again_item": {
+    "message": "sende erneut an $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "aktif: pengecekan pembaruan juga mengirim id acak yang berganti tiap hari, versi, bagian yang kamu buka, dan perkiraan usia instalasi. nonaktif: tidak ada yang dikirim."
+  },
+  "mc_send_again_item": {
+    "message": "mengirim ulang ke $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

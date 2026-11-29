@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "açık: güncelleme kontrolü ayrıca her gün değişen rastgele bir id, sürüm, hangi bölümleri açtığın ve kabaca kurulum yaşını da gönderir. kapalı: bunların hiçbiri."
+  },
+  "mc_send_again_item": {
+    "message": "$WHERE$ için yeniden gönderiliyor",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

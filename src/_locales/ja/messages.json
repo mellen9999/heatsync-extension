@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "オン: 更新チェックが、毎日変わるランダムなid、バージョン、開いた画面、おおよそのインストール期間も送ります。オフ: どれも送りません。"
+  },
+  "mc_send_again_item": {
+    "message": "$WHERE$ へ再送します",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

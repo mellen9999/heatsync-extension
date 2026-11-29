@@ -250,6 +250,60 @@ describe('retry sends only what did not confirm', () => {
   })
 })
 
+describe('one leg refused while the other posted (C24)', () => {
+  const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
+
+  test('the refused leg stays on the line as its own failed send, the posted one does not', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    await r.submit('gm')
+    await flush()
+    const failed = [...r.pendingSends.values()].filter((e) => e.state === 'failed')
+    expect(failed).toHaveLength(1)
+    expect([...failed[0].awaiting]).toEqual(['kick'])
+    expect(failed[0].merged).toBe(true)
+    expect(failed[0].sendId).toBe('send-1')
+  })
+
+  test('the row says it, and no toast joins it (the settled quiet of a mirror leg)', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    const marks = []
+    r.scope.injectSendMark = (e, reason) => (marks.push([e, reason]), 'm1')
+    await r.submit('gm')
+    await flush()
+    expect(marks).toHaveLength(1)
+    expect(marks[0][1]).toBe('kick_not_logged_in')
+    expect(r.notices.filter((n) => n[0] === 'send-pending')).toEqual([])
+  })
+
+  test('one resend goes to that leg only, under the same send id: twitch never gets a second copy', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('1/1/0')
+    r.scope.sendKickMessage = (_s, text) => (r.wire.kick.push(text), Promise.resolve(true))
+    const id = [...r.pendingSends].find(([, e]) => e.state === 'failed')[0]
+    r.retryPendingSend(id)
+    await flush()
+    expect(total(r.wire)).toBe('1/2/0')
+    expect(r.tracked).toEqual(['send-1', 'send-1'])
+  })
+
+  test('twitch refused while kick posted works the same way', async () => {
+    const r = rig({ channel: merged, results: { twitch: 'send_failed' } })
+    await r.submit('gm')
+    await flush()
+    const failed = [...r.pendingSends.values()].filter((e) => e.state === 'failed')
+    expect(failed.map((e) => [...e.awaiting])).toEqual([['twitch']])
+  })
+
+  test('both legs landing leaves no failed send', async () => {
+    const r = rig({ channel: merged })
+    await r.submit('gm')
+    await flush()
+    expect([...r.pendingSends.values()].filter((e) => e.state === 'failed')).toEqual([])
+  })
+})
+
 describe('a twitch line queued for the reconnect', () => {
   test('a retry replaces the queued copy, so the socket coming back posts it once', async () => {
     const r = rig({ channel: { id: 'chan1', twitch: 'chan1' } })

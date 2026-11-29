@@ -7516,5 +7516,13 @@
   },
   "mc_settings_checkin_desc": {
     "message": "activado: la comprobación de actualizaciones envía también un id aleatorio que cambia cada día, la versión, qué partes abriste y una antigüedad aproximada. desactivado: nada de eso."
+  },
+  "mc_send_again_item": {
+    "message": "enviando de nuevo a $WHERE$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      }
+    }
   }
 }

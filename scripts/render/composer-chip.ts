@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
-import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until, within } from './lib'
 
 /** A solid w x h picture: the box lays an emote out by its own shape, so the shape is the fixture. */
 const solidPng = (w: number, h: number) => {
@@ -164,7 +164,7 @@ export async function composerChipCheck() {
       for (let i = 0; i < 4; i++) {
         await clear()
         await type(head)
-        if (await settle(1, 6000)) return true
+        if (await settle(1, 2500)) return true
       }
       return false
     }
@@ -275,14 +275,38 @@ export async function composerChipCheck() {
     ]
     let swept = 0
     const unsettled: string[] = []
+    let streak = 0
+    // what the page looked like when a line would not draw: a run of misses is a page that stopped chipping, and
+    // it fails at once with this in hand instead of spending four tries a line on a hundred lines
+    const pageState = async () => {
+      const st = await within(
+        'chip check: reading the page after a miss',
+        p.evaluate(() => {
+          const input = document.getElementById('hs-mc-input')
+          return {
+            url: location.href,
+            html: (input?.innerHTML || '').slice(0, 500),
+            imgs: [...document.querySelectorAll('#hs-mc-input img')].map((i) => {
+              const m = i as HTMLImageElement
+              return [m.complete, m.naturalWidth, m.offsetWidth, m.src.slice(-24)]
+            }),
+          }
+        }),
+        5000,
+      ).catch((e: Error) => ({ unreadable: e.message }))
+      return JSON.stringify(st)
+    }
     for (const pic of ['LICK', 'SQUARE', 'SLIM']) {
       for (const [where, line] of places) {
         for (const w of pic === 'LICK' ? WORDS : WORDS.slice(0, 4)) {
           const [head, tail] = line(pic, w)
           if (!(await tryLine(head))) {
+            streak++
+            if (streak >= 4) fail(`${streak} lines in a row never drew a chip, the last ${JSON.stringify(head)}: ${await pageState()} errors=${JSON.stringify(errors)}`)
             unsettled.push(head) // the page never drew this chip: not a verdict on the box, counted and capped below
             continue
           }
+          streak = 0
           if (tail) await type(tail)
           await p.waitForTimeout(120)
           l = await fitted()

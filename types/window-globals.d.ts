@@ -9,6 +9,12 @@ type HsCleanup = {
   /** callers pass a diagnostic label as a 3rd argument; it is ignored */
   setTimeout(fn: () => void, ms: number, label?: string): ReturnType<typeof setTimeout>
   clearTimeout(id: ReturnType<typeof setTimeout>): void
+  /** keep a module-load interval across SPA reinit's drain (multichat/bootstrap.js) */
+  persistInterval(id: ReturnType<typeof setInterval>): void
+  /** timers of page-lifetime work (storage, network, sockets): they survive a channel switch */
+  setPageTimeout(fn: () => void, ms: number): ReturnType<typeof setTimeout>
+  setPageInterval(fn: () => void, ms: number): ReturnType<typeof setInterval>
+  setPageIntervalIfVisible(fn: () => void, ms: number): ReturnType<typeof setInterval>
   trackObserver<T extends { disconnect(): void }>(observer: T): T
   untrackObserver(observer: { disconnect(): void } | null | undefined): void
   /** a string among `a`/`b` is a label, not options — see lib/cleanup.js */

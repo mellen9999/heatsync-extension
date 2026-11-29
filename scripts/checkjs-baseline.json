@@ -1,9 +1,9 @@
 {
-  "total": 2853,
+  "total": 2803,
   "dirs": {
     "background": 236,
     "content": 726,
-    "lib": 99,
-    "multichat": 1792
+    "lib": 100,
+    "multichat": 1741
   }
 }

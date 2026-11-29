@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "alertas"
+  },
+  "mc_set_push": {
+    "message": "alertas push"
+  },
+  "mc_set_push_desc": {
+    "message": "alertas mesmo com o navegador fechado. desligado até você ligar"
+  },
+  "mc_set_golive": {
+    "message": "avisos de live"
+  },
+  "mc_set_golive_desc": {
+    "message": "quais canais mostram um aviso quando entram ao vivo. escolha na edição de cada aba"
+  },
+  "mc_set_golive_all": {
+    "message": "todos os canais"
+  },
+  "mc_set_golive_picked": {
+    "message": "só os canais escolhidos"
+  },
+  "mc_cfg_golive": {
+    "message": "aviso de live"
+  },
+  "mc_cfg_golive_on": {
+    "message": "escolhido"
+  },
+  "mc_cfg_golive_off": {
+    "message": "não escolhido"
+  },
+  "mc_set_alert_failed": {
+    "message": "não salvou. tente de novo"
   }
 }

@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "提醒"
+  },
+  "mc_set_push": {
+    "message": "推播提醒"
+  },
+  "mc_set_push_desc": {
+    "message": "瀏覽器關閉時也能提醒。開啟前預設關閉"
+  },
+  "mc_set_golive": {
+    "message": "開台提示"
+  },
+  "mc_set_golive_desc": {
+    "message": "哪些頻道開台時彈出提示。在每個分頁的編輯面板中選擇"
+  },
+  "mc_set_golive_all": {
+    "message": "所有頻道"
+  },
+  "mc_set_golive_picked": {
+    "message": "僅選中的頻道"
+  },
+  "mc_cfg_golive": {
+    "message": "開台提示"
+  },
+  "mc_cfg_golive_on": {
+    "message": "已選"
+  },
+  "mc_cfg_golive_off": {
+    "message": "未選"
+  },
+  "mc_set_alert_failed": {
+    "message": "未儲存，請重試"
   }
 }

@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "upozornenia"
+  },
+  "mc_set_push": {
+    "message": "push upozornenia"
+  },
+  "mc_set_push_desc": {
+    "message": "upozornenia aj pri zatvorenom prehliadači. vypnuté, kým to nezapneš"
+  },
+  "mc_set_golive": {
+    "message": "upozornenia na štart"
+  },
+  "mc_set_golive_desc": {
+    "message": "ktoré kanály ukážu upozornenie pri štarte streamu. vyber ich v úprave každej karty"
+  },
+  "mc_set_golive_all": {
+    "message": "všetky kanály"
+  },
+  "mc_set_golive_picked": {
+    "message": "iba vybrané kanály"
+  },
+  "mc_cfg_golive": {
+    "message": "upozornenie na štart"
+  },
+  "mc_cfg_golive_on": {
+    "message": "vybrané"
+  },
+  "mc_cfg_golive_off": {
+    "message": "nevybrané"
+  },
+  "mc_set_alert_failed": {
+    "message": "neuložilo sa. skús znova"
   }
 }

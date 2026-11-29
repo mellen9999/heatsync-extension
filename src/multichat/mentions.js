@@ -297,7 +297,7 @@ function notifyMention(msg, viaRule) {
   )
 }
 
-function notifyStreamEvent(channel, eventType, game, platform) {
+async function notifyStreamEvent(channel, eventType, game, platform) {
   if (!notificationsEnabled) return
   if (document.hasFocus()) return
   let title, body
@@ -310,10 +310,20 @@ function notifyStreamEvent(channel, eventType, game, platform) {
   } else {
     return
   }
+  // The one gate at delivery lives in the background (claimGoLiveToast): all channels or only
+  // the picked ones, and one toast per channel per broadcast across every tab and the
+  // background's own toast. Nothing shows without its yes.
+  const gate = await safeSendMessage({
+    type: 'golive_toast',
+    platform: platform || 'twitch',
+    channel,
+    kind: eventType === 'stream:online' ? 'online' : 'update',
+  }).catch(() => null)
+  if (!gate?.ok) return
   // The event is about the streamer — show their pfp, not the logo.
   resolveNotifIcon(channel, platform, null).then((icon) =>
     // Click lands on the streamer's page: their tab if one is open, else a new one.
-    fireNotification(title, body, `hs-stream-${channel}-${Date.now()}`, icon, () =>
+    fireNotification(title, body, `hs-stream-${channel}`, icon, () =>
       safeSendMessage({ type: 'focus_channel_tab', platform: platform || 'twitch', channel }),
     ),
   )

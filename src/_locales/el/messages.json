@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "ειδοποιήσεις"
+  },
+  "mc_set_push": {
+    "message": "ειδοποιήσεις push"
+  },
+  "mc_set_push_desc": {
+    "message": "ειδοποιήσεις ακόμα και με κλειστό πρόγραμμα περιήγησης. ανενεργό μέχρι να το ενεργοποιήσεις"
+  },
+  "mc_set_golive": {
+    "message": "ειδοποιήσεις έναρξης"
+  },
+  "mc_set_golive_desc": {
+    "message": "ποια κανάλια εμφανίζουν ειδοποίηση όταν ξεκινούν live. διάλεξέ τα στην επεξεργασία κάθε καρτέλας"
+  },
+  "mc_set_golive_all": {
+    "message": "όλα τα κανάλια"
+  },
+  "mc_set_golive_picked": {
+    "message": "μόνο επιλεγμένα κανάλια"
+  },
+  "mc_cfg_golive": {
+    "message": "ειδοποίηση έναρξης"
+  },
+  "mc_cfg_golive_on": {
+    "message": "επιλεγμένο"
+  },
+  "mc_cfg_golive_off": {
+    "message": "μη επιλεγμένο"
+  },
+  "mc_set_alert_failed": {
+    "message": "δεν αποθηκεύτηκε. δοκίμασε ξανά"
   }
 }

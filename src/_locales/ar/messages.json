@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "التنبيهات"
+  },
+  "mc_set_push": {
+    "message": "تنبيهات الدفع"
+  },
+  "mc_set_push_desc": {
+    "message": "تنبيهات حتى عند إغلاق المتصفح. متوقفة حتى تفعّلها"
+  },
+  "mc_set_golive": {
+    "message": "إشعارات البث"
+  },
+  "mc_set_golive_desc": {
+    "message": "أي القنوات تُظهر إشعارًا عند بدء البث. اخترها من لوحة تعديل كل تبويب"
+  },
+  "mc_set_golive_all": {
+    "message": "كل القنوات"
+  },
+  "mc_set_golive_picked": {
+    "message": "القنوات المختارة فقط"
+  },
+  "mc_cfg_golive": {
+    "message": "إشعار البث"
+  },
+  "mc_cfg_golive_on": {
+    "message": "مختارة"
+  },
+  "mc_cfg_golive_off": {
+    "message": "غير مختارة"
+  },
+  "mc_set_alert_failed": {
+    "message": "لم يُحفظ. حاول مجددًا"
   }
 }

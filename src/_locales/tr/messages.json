@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "uyarılar"
+  },
+  "mc_set_push": {
+    "message": "push uyarıları"
+  },
+  "mc_set_push_desc": {
+    "message": "tarayıcı kapalıyken bile uyarılar. sen açana kadar kapalı"
+  },
+  "mc_set_golive": {
+    "message": "yayın bildirimleri"
+  },
+  "mc_set_golive_desc": {
+    "message": "hangi kanallar yayına başlayınca bildirim gösterir. her sekmenin düzenleme panelinden seç"
+  },
+  "mc_set_golive_all": {
+    "message": "tüm kanallar"
+  },
+  "mc_set_golive_picked": {
+    "message": "yalnızca seçilen kanallar"
+  },
+  "mc_cfg_golive": {
+    "message": "yayın bildirimi"
+  },
+  "mc_cfg_golive_on": {
+    "message": "seçili"
+  },
+  "mc_cfg_golive_off": {
+    "message": "seçili değil"
+  },
+  "mc_set_alert_failed": {
+    "message": "kaydedilmedi. tekrar dene"
   }
 }

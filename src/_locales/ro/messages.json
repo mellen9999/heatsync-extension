@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "alerte"
+  },
+  "mc_set_push": {
+    "message": "alerte push"
+  },
+  "mc_set_push_desc": {
+    "message": "alerte chiar și cu browserul închis. oprit până le pornești"
+  },
+  "mc_set_golive": {
+    "message": "notificări de live"
+  },
+  "mc_set_golive_desc": {
+    "message": "ce canale arată o notificare când intră live. alege-le în editarea fiecărui tab"
+  },
+  "mc_set_golive_all": {
+    "message": "toate canalele"
+  },
+  "mc_set_golive_picked": {
+    "message": "doar canalele alese"
+  },
+  "mc_cfg_golive": {
+    "message": "notificare de live"
+  },
+  "mc_cfg_golive_on": {
+    "message": "ales"
+  },
+  "mc_cfg_golive_off": {
+    "message": "nealeș"
+  },
+  "mc_set_alert_failed": {
+    "message": "nu s-a salvat. încearcă din nou"
   }
 }

@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "amaran"
+  },
+  "mc_set_push": {
+    "message": "amaran push"
+  },
+  "mc_set_push_desc": {
+    "message": "amaran walaupun pelayar ditutup. mati sehingga anda menghidupkannya"
+  },
+  "mc_set_golive": {
+    "message": "pemberitahuan siaran"
+  },
+  "mc_set_golive_desc": {
+    "message": "saluran mana yang paparkan pemberitahuan apabila mula siaran. pilih dalam panel edit setiap tab"
+  },
+  "mc_set_golive_all": {
+    "message": "semua saluran"
+  },
+  "mc_set_golive_picked": {
+    "message": "hanya saluran dipilih"
+  },
+  "mc_cfg_golive": {
+    "message": "pemberitahuan siaran"
+  },
+  "mc_cfg_golive_on": {
+    "message": "dipilih"
+  },
+  "mc_cfg_golive_off": {
+    "message": "tidak dipilih"
+  },
+  "mc_set_alert_failed": {
+    "message": "tidak disimpan. cuba lagi"
   }
 }

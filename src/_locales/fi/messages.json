@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "ilmoitukset"
+  },
+  "mc_set_push": {
+    "message": "push-ilmoitukset"
+  },
+  "mc_set_push_desc": {
+    "message": "ilmoituksia myös selaimen ollessa kiinni. pois, kunnes otat käyttöön"
+  },
+  "mc_set_golive": {
+    "message": "lähetysilmoitukset"
+  },
+  "mc_set_golive_desc": {
+    "message": "mitkä kanavat näyttävät ilmoituksen aloittaessaan. valitse ne kunkin välilehden muokkauksessa"
+  },
+  "mc_set_golive_all": {
+    "message": "kaikki kanavat"
+  },
+  "mc_set_golive_picked": {
+    "message": "vain valitut kanavat"
+  },
+  "mc_cfg_golive": {
+    "message": "lähetysilmoitus"
+  },
+  "mc_cfg_golive_on": {
+    "message": "valittu"
+  },
+  "mc_cfg_golive_off": {
+    "message": "ei valittu"
+  },
+  "mc_set_alert_failed": {
+    "message": "ei tallentunut. yritä uudelleen"
   }
 }

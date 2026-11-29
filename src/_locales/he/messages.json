@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "התראות"
+  },
+  "mc_set_push": {
+    "message": "התראות push"
+  },
+  "mc_set_push_desc": {
+    "message": "התראות גם כשהדפדפן סגור. כבוי עד שתפעיל"
+  },
+  "mc_set_golive": {
+    "message": "התראות שידור"
+  },
+  "mc_set_golive_desc": {
+    "message": "אילו ערוצים מציגים התראה כשהם עולים לשידור. בחר אותם בעריכת כל לשונית"
+  },
+  "mc_set_golive_all": {
+    "message": "כל הערוצים"
+  },
+  "mc_set_golive_picked": {
+    "message": "רק ערוצים נבחרים"
+  },
+  "mc_cfg_golive": {
+    "message": "התראת שידור"
+  },
+  "mc_cfg_golive_on": {
+    "message": "נבחר"
+  },
+  "mc_cfg_golive_off": {
+    "message": "לא נבחר"
+  },
+  "mc_set_alert_failed": {
+    "message": "לא נשמר. נסה שוב"
   }
 }

@@ -696,10 +696,34 @@ const _APPLIERS = {
     // replace the old one-shot toast
     if (currentTab === 'settings') renderSettingsTab()
   },
+  // the push switch: a click subscribes (or unsubscribes, server row too) in the background; a no
+  // puts the pill back and says why. A remote echo (another tab, the background's own write) does nothing.
+  pushToggle: (v, def, _local, isRemote) => {
+    if (isRemote) return
+    _bgSettingCall(def, { type: 'push_set', on: v === true }, v, !v)
+  },
+  // went-live mode saves to the account like the site's: a no puts the old mode back
+  goLiveMode: (v, def, _local, isRemote) => {
+    if (isRemote) return
+    _bgSettingCall(def, { type: 'golive_mode', mode: v }, v, v === 'picked' ? 'all' : 'picked')
+  },
   cwServerPatch: (v, def) => {
     _cwPatch(def, v, false)
     _cwRepaintOwnFlagged()
   },
+}
+
+// One setting that lives in the background (push switch, going-live mode): ask it, and on a no
+// put `back` in place (silent: no second apply) and repaint the panel so the control agrees.
+async function _bgSettingCall(def, message, _attempted, back) {
+  let resp = null
+  try {
+    resp = await safeSendMessage(message)
+  } catch (_) {}
+  if (resp?.ok) return
+  setSetting(def.key, back, { silent: true })
+  if (currentTab === 'settings') renderSettingsTab()
+  showToast(t(resp?.error === 'auth_required' ? 'mc_main_cw_signin' : 'mc_set_alert_failed'), 'error')
 }
 
 // Own flagged emotes flip visibility instantly on a cw toggle: their rows

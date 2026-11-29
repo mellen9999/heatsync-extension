@@ -2601,6 +2601,35 @@ async function handleMessage(message, sender, sendResponse) {
       .catch(() => {})
     sendResponse({ ok: true })
     return
+  } else if (message.type === 'golive_toast') {
+    // the one gate at delivery for the page's went-live toast (see claimGoLiveToast)
+    claimGoLiveToast(message.platform, message.channel, message.kind === 'online' ? 'online' : 'update')
+      .then((ok) => sendResponse({ ok }))
+      .catch(() => sendResponse({ ok: false }))
+    return true
+  } else if (message.type === 'push_set') {
+    setPushSwitch(message.on === true)
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false, error: 'failed' }))
+    return true
+  } else if (message.type === 'golive_mode') {
+    goLiveSetMode(message.mode)
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false, error: 'failed' }))
+    return true
+  } else if (message.type === 'golive_pick') {
+    const keys = (Array.isArray(message.keys) ? message.keys : [])
+      .map(String)
+      .filter((k) => /^(twitch|kick|youtube)\/[^/\s]{1,100}$/.test(k))
+      .slice(0, 3)
+    if (!keys.length) {
+      sendResponse({ ok: false, error: 'bad_keys' })
+      return true
+    }
+    goLivePick(keys, message.on === true)
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false, error: 'failed' }))
+    return true
   } else if (message.type === 'resolve_avatar') {
     // Avatar lookup for the multichat panel's own Web Notification toasts.
     // Returns a data URL (resolve → inline) so panel toasts render reliably too.

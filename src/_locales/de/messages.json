@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "benachrichtigungen"
+  },
+  "mc_set_push": {
+    "message": "push-meldungen"
+  },
+  "mc_set_push_desc": {
+    "message": "meldungen auch bei geschlossenem browser. aus, bis du es einschaltest"
+  },
+  "mc_set_golive": {
+    "message": "live-hinweise"
+  },
+  "mc_set_golive_desc": {
+    "message": "welche kanäle beim livegang einen hinweis zeigen. wähle sie im bearbeiten-fenster jedes tabs"
+  },
+  "mc_set_golive_all": {
+    "message": "alle kanäle"
+  },
+  "mc_set_golive_picked": {
+    "message": "nur gewählte kanäle"
+  },
+  "mc_cfg_golive": {
+    "message": "live-hinweis"
+  },
+  "mc_cfg_golive_on": {
+    "message": "gewählt"
+  },
+  "mc_cfg_golive_off": {
+    "message": "nicht gewählt"
+  },
+  "mc_set_alert_failed": {
+    "message": "nicht gespeichert. versuch es nochmal"
   }
 }

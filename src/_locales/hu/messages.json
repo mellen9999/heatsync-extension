@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "értesítések"
+  },
+  "mc_set_push": {
+    "message": "push értesítések"
+  },
+  "mc_set_push_desc": {
+    "message": "értesítések zárt böngészőnél is. kikapcsolva, amíg be nem kapcsolod"
+  },
+  "mc_set_golive": {
+    "message": "adásindítási értesítések"
+  },
+  "mc_set_golive_desc": {
+    "message": "mely csatornák jeleznek, ha adásba kezdenek. válaszd ki őket az egyes fülek szerkesztésében"
+  },
+  "mc_set_golive_all": {
+    "message": "minden csatorna"
+  },
+  "mc_set_golive_picked": {
+    "message": "csak a kiválasztott csatornák"
+  },
+  "mc_cfg_golive": {
+    "message": "adásindítási értesítés"
+  },
+  "mc_cfg_golive_on": {
+    "message": "kiválasztva"
+  },
+  "mc_cfg_golive_off": {
+    "message": "nincs kiválasztva"
+  },
+  "mc_set_alert_failed": {
+    "message": "nem mentődött. próbáld újra"
   }
 }

@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "mga alerto"
+  },
+  "mc_set_push": {
+    "message": "mga push alert"
+  },
+  "mc_set_push_desc": {
+    "message": "mga alerto kahit sarado ang browser. patay hanggang buksan mo"
+  },
+  "mc_set_golive": {
+    "message": "abiso ng live"
+  },
+  "mc_set_golive_desc": {
+    "message": "aling mga channel ang magpapakita ng abiso kapag nag-live. piliin sa edit panel ng bawat tab"
+  },
+  "mc_set_golive_all": {
+    "message": "lahat ng channel"
+  },
+  "mc_set_golive_picked": {
+    "message": "piniling channel lang"
+  },
+  "mc_cfg_golive": {
+    "message": "abiso ng live"
+  },
+  "mc_cfg_golive_on": {
+    "message": "napili"
+  },
+  "mc_cfg_golive_off": {
+    "message": "hindi napili"
+  },
+  "mc_set_alert_failed": {
+    "message": "hindi na-save. subukan ulit"
   }
 }

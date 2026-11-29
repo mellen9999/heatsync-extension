@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "avvisi"
+  },
+  "mc_set_push": {
+    "message": "avvisi push"
+  },
+  "mc_set_push_desc": {
+    "message": "avvisi anche a browser chiuso. spenti finché non li accendi"
+  },
+  "mc_set_golive": {
+    "message": "avvisi di diretta"
+  },
+  "mc_set_golive_desc": {
+    "message": "quali canali mostrano un avviso quando vanno in diretta. sceglili nella modifica di ogni scheda"
+  },
+  "mc_set_golive_all": {
+    "message": "tutti i canali"
+  },
+  "mc_set_golive_picked": {
+    "message": "solo i canali scelti"
+  },
+  "mc_cfg_golive": {
+    "message": "avviso di diretta"
+  },
+  "mc_cfg_golive_on": {
+    "message": "scelto"
+  },
+  "mc_cfg_golive_off": {
+    "message": "non scelto"
+  },
+  "mc_set_alert_failed": {
+    "message": "non salvato. riprova"
   }
 }

@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "peringatan"
+  },
+  "mc_set_push": {
+    "message": "peringatan push"
+  },
+  "mc_set_push_desc": {
+    "message": "peringatan walau browser tertutup. mati sampai kamu menyalakannya"
+  },
+  "mc_set_golive": {
+    "message": "notifikasi siaran"
+  },
+  "mc_set_golive_desc": {
+    "message": "kanal mana yang menampilkan notifikasi saat mulai siaran. pilih di panel edit tiap tab"
+  },
+  "mc_set_golive_all": {
+    "message": "semua kanal"
+  },
+  "mc_set_golive_picked": {
+    "message": "hanya kanal terpilih"
+  },
+  "mc_cfg_golive": {
+    "message": "notifikasi siaran"
+  },
+  "mc_cfg_golive_on": {
+    "message": "dipilih"
+  },
+  "mc_cfg_golive_off": {
+    "message": "tidak dipilih"
+  },
+  "mc_set_alert_failed": {
+    "message": "tidak tersimpan. coba lagi"
   }
 }

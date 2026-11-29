@@ -14,6 +14,9 @@ browser.cookies.onChanged.addListener((changeInfo) => {
     // 'set' event that re-establishes auth.
     if (changeInfo.removed && changeInfo.cause !== 'overwrite') {
       log(' Auth cookie removed — logging out')
+      // a sign-out ends the subscription AND the switch: the next sign-in (this account or
+      // another) starts off and subscribes only if the person clicks it on again
+      browser.storage.local.set({ hs_push_on: false }).catch(() => {})
       unsubscribeFromPush(authToken).catch((err) => log(' unsubscribeFromPush failed:', err?.message))
       authToken = null
       emoteInventory = []
@@ -53,7 +56,8 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       fetchUserInfo().catch((err) => log(' fetchUserInfo failed:', err?.message))
       fetchViewerSettings().catch((err) => log(' fetchViewerSettings failed:', err?.message))
       connectWebSocket().catch((err) => log(' connectWebSocket failed:', err?.message))
-      subscribeToPush(c.value).catch((err) => log(' subscribeToPush failed:', err?.message))
+      confirmPushIfOn(c.value).catch((err) => log(' push confirm failed:', err?.message))
+      refreshGoLive(c.value).catch((err) => log(' going-live refresh failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: true })
     }
   } catch (err) {
@@ -1440,7 +1444,9 @@ async function pollFollowedLive() {
     // currently-live followed users instead of growing across all ever-followed
     // accounts. Off-transition is implicit (no longer in lastSeenLive == not live).
     for (const k of Object.keys(_liveStatusState.lastSeenLive)) {
-      if (!seen.has(k)) delete _liveStatusState.lastSeenLive[k]
+      if (seen.has(k)) continue
+      delete _liveStatusState.lastSeenLive[k]
+      endGoLiveBroadcast(k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)).catch(() => {})
     }
     // Prune lastNotifiedAt entries older than throttle window so memory doesn't grow
     const cutoff = Date.now() - LIVE_NOTIFY_THROTTLE_MS
@@ -1466,8 +1472,11 @@ async function pollFollowedLive() {
     // the Twitch push gives — not just a desktop toast.
     for (const t of transitions) announceWentLive(t.username, t.platform, t.stream)
 
-    if (transitions.length >= 3) fireLiveCoalescedNotification(transitions)
-    else for (const t of transitions) fireLiveNotificationFromStream(t.stream, t.username, t.platform)
+    // the one gate at delivery: only the channels it lets through get a toast
+    const toasts = []
+    for (const t of transitions) if (await claimGoLiveToast(t.platform, t.username, 'online')) toasts.push(t)
+    if (toasts.length >= 3) fireLiveCoalescedNotification(toasts)
+    else for (const t of toasts) fireLiveNotificationFromStream(t.stream, t.username, t.platform)
   } catch (e) {
     console.warn('[heatsync] pollFollowedLive failed:', e?.message || e)
   } finally {
@@ -1596,15 +1605,20 @@ function handleFollowStreamEvent(msg) {
     // storm for everything, same guard as pollFollowedLive's wasFirstPoll.
     if (_liveStatusInitialized && push.notify) {
       for (const k of push.person) _liveStatusState.lastNotifiedAt[k] = now
-      fireLiveNotificationFromStream({ title: msg.title || '', game: msg.game || '' }, channel, platform).catch(
-        () => {},
-      )
+      claimGoLiveToast(platform, channel, 'online')
+        .then((ok) =>
+          ok
+            ? fireLiveNotificationFromStream({ title: msg.title || '', game: msg.game || '' }, channel, platform)
+            : null,
+        )
+        .catch(() => {})
     }
   } else if (msg.type === 'follow:stream:offline') {
     if (_liveStatusState.lastSeenLive?.[liveKey]) {
       delete _liveStatusState.lastSeenLive[liveKey]
       saveLiveStatusState().catch(() => {})
     }
+    endGoLiveBroadcast(platform, channel).catch(() => {})
     removeLiveSnapshotEntry(platform, channel)
     recomputeBadge()
     updateLiveBadgeTooltip()

@@ -7542,5 +7542,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "alerts"
+  },
+  "mc_set_push": {
+    "message": "push alerts"
+  },
+  "mc_set_push_desc": {
+    "message": "alerts even when the browser is closed. off until you turn it on"
+  },
+  "mc_set_golive": {
+    "message": "went-live toasts"
+  },
+  "mc_set_golive_desc": {
+    "message": "which channels pop a toast when they go live. pick them in each tab's edit panel"
+  },
+  "mc_set_golive_all": {
+    "message": "all channels"
+  },
+  "mc_set_golive_picked": {
+    "message": "only picked channels"
+  },
+  "mc_cfg_golive": {
+    "message": "go-live toast"
+  },
+  "mc_cfg_golive_on": {
+    "message": "picked"
+  },
+  "mc_cfg_golive_off": {
+    "message": "not picked"
+  },
+  "mc_set_alert_failed": {
+    "message": "didn't save. try again"
   }
 }

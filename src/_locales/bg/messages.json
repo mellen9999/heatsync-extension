@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "известия"
+  },
+  "mc_set_push": {
+    "message": "push известия"
+  },
+  "mc_set_push_desc": {
+    "message": "известия дори при затворен браузър. изключено, докато не го включиш"
+  },
+  "mc_set_golive": {
+    "message": "известия за стартиране"
+  },
+  "mc_set_golive_desc": {
+    "message": "кои канали показват известие при стартиране. избери ги в панела за редакция на всеки раздел"
+  },
+  "mc_set_golive_all": {
+    "message": "всички канали"
+  },
+  "mc_set_golive_picked": {
+    "message": "само избрани канали"
+  },
+  "mc_cfg_golive": {
+    "message": "известие за стартиране"
+  },
+  "mc_cfg_golive_on": {
+    "message": "избран"
+  },
+  "mc_cfg_golive_off": {
+    "message": "неизбран"
+  },
+  "mc_set_alert_failed": {
+    "message": "не се запази. опитай пак"
   }
 }

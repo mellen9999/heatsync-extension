@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "сповіщення"
+  },
+  "mc_set_push": {
+    "message": "push-сповіщення"
+  },
+  "mc_set_push_desc": {
+    "message": "сповіщення навіть із закритим браузером. вимкнено, доки не ввімкнеш"
+  },
+  "mc_set_golive": {
+    "message": "сповіщення про старт"
+  },
+  "mc_set_golive_desc": {
+    "message": "які канали показують сповіщення, коли починають стрім. вибери їх у редагуванні кожної вкладки"
+  },
+  "mc_set_golive_all": {
+    "message": "усі канали"
+  },
+  "mc_set_golive_picked": {
+    "message": "лише вибрані канали"
+  },
+  "mc_cfg_golive": {
+    "message": "сповіщення про старт"
+  },
+  "mc_cfg_golive_on": {
+    "message": "вибрано"
+  },
+  "mc_cfg_golive_off": {
+    "message": "не вибрано"
+  },
+  "mc_set_alert_failed": {
+    "message": "не збережено. спробуй ще раз"
   }
 }

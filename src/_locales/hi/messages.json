@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "अलर्ट"
+  },
+  "mc_set_push": {
+    "message": "पुश अलर्ट"
+  },
+  "mc_set_push_desc": {
+    "message": "ब्राउज़र बंद होने पर भी अलर्ट। जब तक चालू न करें, बंद रहता है"
+  },
+  "mc_set_golive": {
+    "message": "लाइव सूचनाएँ"
+  },
+  "mc_set_golive_desc": {
+    "message": "कौन-से चैनल लाइव आने पर सूचना दिखाएँ। हर टैब के संपादन पैनल में चुनें"
+  },
+  "mc_set_golive_all": {
+    "message": "सभी चैनल"
+  },
+  "mc_set_golive_picked": {
+    "message": "केवल चुने हुए चैनल"
+  },
+  "mc_cfg_golive": {
+    "message": "लाइव सूचना"
+  },
+  "mc_cfg_golive_on": {
+    "message": "चुना हुआ"
+  },
+  "mc_cfg_golive_off": {
+    "message": "न चुना हुआ"
+  },
+  "mc_set_alert_failed": {
+    "message": "सहेजा नहीं गया। फिर कोशिश करें"
   }
 }

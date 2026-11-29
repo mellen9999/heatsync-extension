@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "varsler"
+  },
+  "mc_set_push": {
+    "message": "push-varsler"
+  },
+  "mc_set_push_desc": {
+    "message": "varsler selv med lukket nettleser. av til du slår det på"
+  },
+  "mc_set_golive": {
+    "message": "live-varsler"
+  },
+  "mc_set_golive_desc": {
+    "message": "hvilke kanaler som viser et varsel når de går live. velg dem i redigeringen av hver fane"
+  },
+  "mc_set_golive_all": {
+    "message": "alle kanaler"
+  },
+  "mc_set_golive_picked": {
+    "message": "bare valgte kanaler"
+  },
+  "mc_cfg_golive": {
+    "message": "live-varsel"
+  },
+  "mc_cfg_golive_on": {
+    "message": "valgt"
+  },
+  "mc_cfg_golive_off": {
+    "message": "ikke valgt"
+  },
+  "mc_set_alert_failed": {
+    "message": "ikke lagret. prøv igjen"
   }
 }

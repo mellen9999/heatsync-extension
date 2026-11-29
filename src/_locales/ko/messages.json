@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "알림"
+  },
+  "mc_set_push": {
+    "message": "푸시 알림"
+  },
+  "mc_set_push_desc": {
+    "message": "브라우저를 닫아도 알림. 켜기 전까지 꺼져 있음"
+  },
+  "mc_set_golive": {
+    "message": "방송 시작 알림"
+  },
+  "mc_set_golive_desc": {
+    "message": "방송 시작 시 알림을 띄울 채널. 각 탭의 편집 패널에서 고르세요"
+  },
+  "mc_set_golive_all": {
+    "message": "모든 채널"
+  },
+  "mc_set_golive_picked": {
+    "message": "고른 채널만"
+  },
+  "mc_cfg_golive": {
+    "message": "방송 시작 알림"
+  },
+  "mc_cfg_golive_on": {
+    "message": "선택됨"
+  },
+  "mc_cfg_golive_off": {
+    "message": "선택 안 됨"
+  },
+  "mc_set_alert_failed": {
+    "message": "저장되지 않았습니다. 다시 시도하세요"
   }
 }

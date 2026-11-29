@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "aviseringar"
+  },
+  "mc_set_push": {
+    "message": "push-aviseringar"
+  },
+  "mc_set_push_desc": {
+    "message": "aviseringar även med stängd webbläsare. av tills du slår på det"
+  },
+  "mc_set_golive": {
+    "message": "live-aviseringar"
+  },
+  "mc_set_golive_desc": {
+    "message": "vilka kanaler som visar en avisering när de går live. välj dem i redigeringen av varje flik"
+  },
+  "mc_set_golive_all": {
+    "message": "alla kanaler"
+  },
+  "mc_set_golive_picked": {
+    "message": "bara valda kanaler"
+  },
+  "mc_cfg_golive": {
+    "message": "live-avisering"
+  },
+  "mc_cfg_golive_on": {
+    "message": "vald"
+  },
+  "mc_cfg_golive_off": {
+    "message": "inte vald"
+  },
+  "mc_set_alert_failed": {
+    "message": "sparades inte. försök igen"
   }
 }

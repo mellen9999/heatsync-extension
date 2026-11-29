@@ -67,6 +67,7 @@ import { namePaintsOn } from './utils.js'
 //              shows a [reload] chip when current differs from boot
 //   hosts      ['twitch'|'kick'|'youtube'] — the sites the row affects; the
 //              settings page shows it only there (absent = every site)
+//   chromeOnly row shows only where the extension has a service worker (chrome); firefox has no push
 //   cw         {stateKey, serverBody, noun} — per-viewer content-warning
 //              filter: local bool + server PATCH /api/user/settings with
 //              rollback; main.js derives CW_CATS from these
@@ -118,6 +119,7 @@ import { namePaintsOn } from './utils.js'
  * @property {boolean} [reloadApply]
  * @property {number} [displayScale]
  * @property {('twitch'|'kick'|'youtube')[]} [hosts] sites the row affects
+ * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
  * @property {{stateKey:string,serverBody:string,noun:string}} [cw]
  */
 
@@ -1225,6 +1227,45 @@ const SETTINGS = [
     tipKey: 'mc_settings_browser_notification_desc',
     control: 'pill',
     apply: 'notifPermission',
+  },
+  // push + went-live toasts: opt-in and pickable, the site's model (see background/08-diag-push.js).
+  // the push switch is the click that subscribes; nothing else ever does
+  {
+    key: 'hs_push_on',
+    basic: true,
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_push',
+    tipKey: 'mc_set_push_desc',
+    control: 'pill',
+    alias: 'push notifications subscribe',
+    apply: 'pushToggle',
+    chromeOnly: true, // firefox has no push api in an extension; its live socket covers it
+  },
+  // went-live toasts: every channel, or only the ones picked in each tab's edit panel
+  // (the same list the site's going-live push uses: hs_golive_picks is a cache of it)
+  {
+    key: 'hs_golive_mode',
+    basic: true,
+    type: 'enum',
+    default: 'all',
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_golive',
+    tipKey: 'mc_set_golive_desc',
+    control: 'select',
+    alias: 'went live toast going live pick channels',
+    apply: 'goLiveMode',
+    options: [
+      { value: 'all', label: 'all channels', labelKey: 'mc_set_golive_all' },
+      { value: 'picked', label: 'only picked channels', labelKey: 'mc_set_golive_picked' },
+    ],
   },
   {
     key: 'mentionTitleFlash',

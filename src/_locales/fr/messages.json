@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "alertes"
+  },
+  "mc_set_push": {
+    "message": "alertes push"
+  },
+  "mc_set_push_desc": {
+    "message": "alertes même navigateur fermé. désactivées jusqu'à ce que tu les actives"
+  },
+  "mc_set_golive": {
+    "message": "avis de live"
+  },
+  "mc_set_golive_desc": {
+    "message": "quelles chaînes affichent un avis au lancement du live. choisis-les dans l'édition de chaque onglet"
+  },
+  "mc_set_golive_all": {
+    "message": "toutes les chaînes"
+  },
+  "mc_set_golive_picked": {
+    "message": "seulement les chaînes choisies"
+  },
+  "mc_cfg_golive": {
+    "message": "avis de live"
+  },
+  "mc_cfg_golive_on": {
+    "message": "choisie"
+  },
+  "mc_cfg_golive_off": {
+    "message": "non choisie"
+  },
+  "mc_set_alert_failed": {
+    "message": "non enregistré. réessaie"
   }
 }

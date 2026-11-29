@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "оповещения"
+  },
+  "mc_set_push": {
+    "message": "push-оповещения"
+  },
+  "mc_set_push_desc": {
+    "message": "оповещения даже при закрытом браузере. выключены, пока не включишь"
+  },
+  "mc_set_golive": {
+    "message": "уведомления о старте"
+  },
+  "mc_set_golive_desc": {
+    "message": "какие каналы показывают уведомление при старте эфира. выбери их в правке каждой вкладки"
+  },
+  "mc_set_golive_all": {
+    "message": "все каналы"
+  },
+  "mc_set_golive_picked": {
+    "message": "только выбранные каналы"
+  },
+  "mc_cfg_golive": {
+    "message": "уведомление о старте"
+  },
+  "mc_cfg_golive_on": {
+    "message": "выбран"
+  },
+  "mc_cfg_golive_off": {
+    "message": "не выбран"
+  },
+  "mc_set_alert_failed": {
+    "message": "не сохранилось. попробуй ещё раз"
   }
 }

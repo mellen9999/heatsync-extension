@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "alertas"
+  },
+  "mc_set_push": {
+    "message": "alertas push"
+  },
+  "mc_set_push_desc": {
+    "message": "alertas incluso con el navegador cerrado. apagado hasta que lo actives"
+  },
+  "mc_set_golive": {
+    "message": "avisos de directo"
+  },
+  "mc_set_golive_desc": {
+    "message": "qué canales muestran un aviso al empezar directo. elígelos en la edición de cada pestaña"
+  },
+  "mc_set_golive_all": {
+    "message": "todos los canales"
+  },
+  "mc_set_golive_picked": {
+    "message": "solo canales elegidos"
+  },
+  "mc_cfg_golive": {
+    "message": "aviso de directo"
+  },
+  "mc_cfg_golive_on": {
+    "message": "elegido"
+  },
+  "mc_cfg_golive_off": {
+    "message": "no elegido"
+  },
+  "mc_set_alert_failed": {
+    "message": "no se guardó. prueba otra vez"
   }
 }

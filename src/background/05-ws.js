@@ -2109,6 +2109,7 @@ function handleWSMessage(msg) {
             if (streamNow - t > 60000) wsStreamEventDedup.delete(k)
           }
         }
+        if (msg.type === 'stream:offline') endGoLiveBroadcast(msg.platform, msg.channel).catch(() => {})
         broadcastToTabs({
           type: 'stream_event',
           eventType: msg.type,

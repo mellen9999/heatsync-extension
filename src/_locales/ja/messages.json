@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "通知"
+  },
+  "mc_set_push": {
+    "message": "プッシュ通知"
+  },
+  "mc_set_push_desc": {
+    "message": "ブラウザを閉じていても通知します。オンにするまでオフ"
+  },
+  "mc_set_golive": {
+    "message": "配信開始のトースト"
+  },
+  "mc_set_golive_desc": {
+    "message": "配信開始でトーストを出すチャンネル。各タブの編集パネルで選べます"
+  },
+  "mc_set_golive_all": {
+    "message": "すべてのチャンネル"
+  },
+  "mc_set_golive_picked": {
+    "message": "選んだチャンネルだけ"
+  },
+  "mc_cfg_golive": {
+    "message": "配信開始トースト"
+  },
+  "mc_cfg_golive_on": {
+    "message": "選択中"
+  },
+  "mc_cfg_golive_off": {
+    "message": "未選択"
+  },
+  "mc_set_alert_failed": {
+    "message": "保存できませんでした。もう一度"
   }
 }

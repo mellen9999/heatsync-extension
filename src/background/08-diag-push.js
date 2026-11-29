@@ -422,13 +422,14 @@ async function initialize() {
     })
     .catch((err) => log(' Fetch error:', err.message))
 
-  // Re-register push subscription after MV3 service worker restart.
-  // The cookie-onChanged path only fires on login/logout; on cold SW wake
-  // with an existing valid token, push must be re-confirmed against the server
-  // so the endpoint stays active.
-  if (authToken) {
-    subscribeToPush(authToken).catch((err) => log(' subscribeToPush retry failed:', err?.message))
-  }
+  // Re-register push after an MV3 service worker restart, but ONLY for someone who
+  // turned it on (hs_push_on). A build before the switch subscribed everyone silently:
+  // migratePushSwitch reads those once as "on" so nobody loses alerts, and a fresh
+  // sign-in is never subscribed by anything but the switch.
+  migratePushSwitch()
+    .then(() => (authToken ? confirmPushIfOn(authToken) : undefined))
+    .catch((err) => log(' push confirm failed:', err?.message))
+  if (authToken) refreshGoLive(authToken).catch(() => {})
 
   // Inventory refresh driven by chrome.alarms 'refresh-emote-inventory' (MV3 setInterval dies with SW)
 
@@ -525,14 +526,14 @@ async function subscribeToPush(token) {
   try {
     if (!self.registration?.pushManager) {
       log(' PushManager not available — skipping push subscription')
-      return
+      return false
     }
     // Fast-path: storage marker means we already confirmed a subscription this
     // browser session — skip the getSubscription() call entirely. Cleared on
     // logout / unsubscribe paths. Cuts SW-wake noise across 100k clients.
     try {
       const m = await browser.storage.session?.get?.('hs_push_ok')
-      if (m?.hs_push_ok) return
+      if (m?.hs_push_ok) return true
     } catch {}
     const existing = await self.registration.pushManager.getSubscription()
     if (existing) {
@@ -540,20 +541,20 @@ async function subscribeToPush(token) {
       try {
         chrome.storage.session?.set?.({ hs_push_ok: 1 })
       } catch {}
-      return
+      return true
     }
     const keyRes = await fetchWithTimeout(`${API_URL}/api/push/vapid-key`, {
       headers: { Authorization: `Bearer ${token}` },
     })
     if (!keyRes.ok) {
       log(' VAPID key fetch failed:', keyRes.status)
-      return
+      return false
     }
     const keyData = await keyRes.json()
     const vapidKey = keyData.key
     if (!vapidKey) {
       log(' VAPID key missing in response')
-      return
+      return false
     }
     const sub = await self.registration.pushManager.subscribe({
       userVisibleOnly: true,
@@ -573,14 +574,16 @@ async function subscribeToPush(token) {
     })
     if (!subRes.ok) {
       log(' Push subscribe POST failed:', subRes.status)
-      return
+      return false
     }
     log(' Push subscription registered')
     try {
       chrome.storage.session?.set?.({ hs_push_ok: 1 })
     } catch {}
+    return true
   } catch (err) {
     log(' subscribeToPush error:', err?.message)
+    return false
   }
 }
 
@@ -612,6 +615,190 @@ async function unsubscribeFromPush(token) {
   } catch (err) {
     log(' unsubscribeFromPush error:', err?.message)
   }
+}
+
+// ============================================
+// PUSH SWITCH + WENT-LIVE GATE
+// ============================================
+// Push is opt-in, the way the site's is: nothing subscribes until the person clicks the
+// switch (settings › alerts, hs_push_on). Off unsubscribes here AND deletes the server row
+// through the same DELETE /api/push/unsubscribe the site uses.
+//
+// Went-live toasts copy the site's going-live model: hs_golive_mode 'all' | 'picked' and the
+// picked channels (hs_golive_picks, "platform/login"). The site keeps them on the account
+// (preferences.going_live_mode + /api/push/picks), so this is one list for the site, the
+// server push and these toasts; hs_* here is a cache of it. claimGoLiveToast is the ONE
+// gate at delivery: the page toast and the background toast both ask it.
+
+const GOLIVE_BROADCAST_MS = 12 * 3600 * 1000 // a missed offline can't silence a channel longer than this
+const GOLIVE_TOASTED_MAX = 200
+
+let _goLiveToasted = null // key → ms of the toast this broadcast; loaded once from session storage
+let _goLiveToastedLoad = null
+let _goLiveSerial = Promise.resolve() // pick edits run one at a time: each reads, changes, replaces the server's set
+
+function goLiveKey(platform, channel) {
+  return `${String(platform || 'twitch').toLowerCase()}/${String(channel || '').toLowerCase()}`
+}
+
+function goLivePasses(gate, key) {
+  return gate.mode !== 'picked' || gate.picks.has(key)
+}
+
+async function readGoLiveGate() {
+  let d = {}
+  try {
+    d = await browser.storage.local.get(['hs_golive_mode', 'hs_golive_picks'])
+  } catch {}
+  const picks = Array.isArray(d.hs_golive_picks) ? d.hs_golive_picks.filter((k) => typeof k === 'string') : []
+  return { mode: d.hs_golive_mode === 'picked' ? 'picked' : 'all', picks: new Set(picks) }
+}
+
+async function loadGoLiveToasted() {
+  if (_goLiveToasted) return _goLiveToasted
+  _goLiveToastedLoad ||= (async () => {
+    let saved = {}
+    try {
+      saved = (await browser.storage.session?.get?.('hs_golive_toasted'))?.hs_golive_toasted || {}
+    } catch {}
+    _goLiveToasted = new Map(Object.entries(saved).filter(([, at]) => Number.isFinite(at)))
+  })()
+  await _goLiveToastedLoad
+  return _goLiveToasted
+}
+
+function saveGoLiveToasted() {
+  try {
+    browser.storage.session?.set?.({ hs_golive_toasted: Object.fromEntries(_goLiveToasted) })?.catch?.(() => {})
+  } catch {}
+}
+
+// May this channel pop a went-live toast now? kind: 'online' (the go-live: once per
+// broadcast) or 'update' (a game switch: only the pick applies). A channel the pick
+// refuses spends nothing, so picking it later still toasts the broadcast in progress.
+async function claimGoLiveToast(platform, channel, kind) {
+  if (!channel) return false
+  const key = goLiveKey(platform, channel)
+  const gate = await readGoLiveGate()
+  const toasted = await loadGoLiveToasted()
+  if (!goLivePasses(gate, key)) return false
+  if (kind !== 'online') return true
+  const now = Date.now()
+  const at = toasted.get(key)
+  if (at !== undefined && now - at < GOLIVE_BROADCAST_MS) return false
+  toasted.set(key, now)
+  for (const [k, t] of toasted) if (now - t >= GOLIVE_BROADCAST_MS) toasted.delete(k)
+  while (toasted.size > GOLIVE_TOASTED_MAX) toasted.delete(toasted.keys().next().value)
+  saveGoLiveToasted()
+  return true
+}
+
+// The broadcast is over: its next go-live toasts again.
+async function endGoLiveBroadcast(platform, channel) {
+  const toasted = await loadGoLiveToasted()
+  if (toasted.delete(goLiveKey(platform, channel))) saveGoLiveToasted()
+}
+
+// Once: a build before the switch subscribed everyone on sign-in. Whoever still holds a
+// subscription is kept and shown as on; everyone else starts off. Never overrides a choice.
+async function migratePushSwitch() {
+  const cur = (await browser.storage.local.get('hs_push_on')).hs_push_on
+  if (typeof cur === 'boolean') return
+  let sub = null
+  try {
+    sub = (await self.registration?.pushManager?.getSubscription?.()) || null
+  } catch {}
+  await browser.storage.local.set({ hs_push_on: !!sub })
+}
+
+// The wake / sign-in path: keep an ON switch's subscription alive, never create one for an OFF one.
+async function confirmPushIfOn(token) {
+  if (!token) return false
+  const on = (await browser.storage.local.get('hs_push_on')).hs_push_on === true
+  return on ? subscribeToPush(token) : false
+}
+
+// The click. on: browser subscribe + register with the server. off: the reverse, server row included.
+async function setPushSwitch(on) {
+  const token = authToken || (await getAuthCookie())
+  if (on) {
+    if (!token) return { ok: false, error: 'auth_required' }
+    const ok = await subscribeToPush(token)
+    await browser.storage.local.set({ hs_push_on: ok })
+    return ok ? { ok: true } : { ok: false, error: 'subscribe_failed' }
+  }
+  await browser.storage.local.set({ hs_push_on: false }) // first: nothing below may bring it back
+  await unsubscribeFromPush(token)
+  return { ok: true }
+}
+
+async function goLiveApi(token, method, path, body) {
+  const res = await fetchWithTimeout(`${API_URL}${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  })
+  if (!res.ok) throw new Error(`${method} ${path} ${res.status}`)
+  return res.json().catch(() => ({}))
+}
+
+const goLiveKeysOf = (picks) =>
+  (Array.isArray(picks) ? picks : []).map((p) => goLiveKey(p?.platform, p?.channel)).filter((k) => !k.endsWith('/'))
+
+// Copy the account's mode + picks into the cache the gate reads.
+async function refreshGoLive(token) {
+  if (!token) return
+  const [prefs, picks] = await Promise.all([
+    goLiveApi(token, 'GET', '/api/push/preferences'),
+    goLiveApi(token, 'GET', '/api/push/picks'),
+  ])
+  await browser.storage.local.set({
+    hs_golive_mode: prefs?.going_live_mode === 'picked' ? 'picked' : 'all',
+    hs_golive_picks: goLiveKeysOf(picks?.picks),
+  })
+}
+
+async function goLiveSetMode(mode) {
+  const token = authToken || (await getAuthCookie())
+  if (!token) return { ok: false, error: 'auth_required' }
+  const next = mode === 'picked' ? 'picked' : 'all'
+  try {
+    await goLiveApi(token, 'PUT', '/api/push/preferences', { going_live_mode: next })
+    await browser.storage.local.set({ hs_golive_mode: next })
+    return { ok: true }
+  } catch (err) {
+    log(' going-live mode save failed:', err?.message)
+    return { ok: false, error: 'save_failed' }
+  }
+}
+
+// keys: ['twitch/shroud', …] — pick (on) or unpick (off). The server's set is replaced whole,
+// so it is read first: a pick made on the site since the last refresh survives this one.
+function goLivePick(keys, on) {
+  const run = async () => {
+    const token = authToken || (await getAuthCookie())
+    if (!token) return { ok: false, error: 'auth_required' }
+    try {
+      const saved = goLiveKeysOf((await goLiveApi(token, 'GET', '/api/push/picks'))?.picks)
+      const set = new Set(saved)
+      for (const k of keys.map((x) => String(x).toLowerCase())) {
+        if (on) set.add(k)
+        else set.delete(k)
+      }
+      const list = [...set]
+      await goLiveApi(token, 'PUT', '/api/push/picks', {
+        picks: list.map((k) => ({ platform: k.slice(0, k.indexOf('/')), channel: k.slice(k.indexOf('/') + 1) })),
+      })
+      await browser.storage.local.set({ hs_golive_picks: list })
+      return { ok: true }
+    } catch (err) {
+      log(' going-live pick save failed:', err?.message)
+      return { ok: false, error: 'save_failed' }
+    }
+  }
+  const p = _goLiveSerial.then(run, run)
+  _goLiveSerial = p.catch(() => {})
+  return p
 }
 
 // Receive a push message and show a notification

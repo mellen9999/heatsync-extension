@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "meldingen"
+  },
+  "mc_set_push": {
+    "message": "pushmeldingen"
+  },
+  "mc_set_push_desc": {
+    "message": "meldingen ook bij gesloten browser. uit tot je het aanzet"
+  },
+  "mc_set_golive": {
+    "message": "livemeldingen"
+  },
+  "mc_set_golive_desc": {
+    "message": "welke kanalen een melding tonen als ze live gaan. kies ze in het bewerkpaneel van elk tabblad"
+  },
+  "mc_set_golive_all": {
+    "message": "alle kanalen"
+  },
+  "mc_set_golive_picked": {
+    "message": "alleen gekozen kanalen"
+  },
+  "mc_cfg_golive": {
+    "message": "livemelding"
+  },
+  "mc_cfg_golive_on": {
+    "message": "gekozen"
+  },
+  "mc_cfg_golive_off": {
+    "message": "niet gekozen"
+  },
+  "mc_set_alert_failed": {
+    "message": "niet opgeslagen. probeer opnieuw"
   }
 }

@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "alerty"
+  },
+  "mc_set_push": {
+    "message": "alerty push"
+  },
+  "mc_set_push_desc": {
+    "message": "alerty nawet przy zamkniętej przeglądarce. wyłączone, dopóki ich nie włączysz"
+  },
+  "mc_set_golive": {
+    "message": "powiadomienia o starcie"
+  },
+  "mc_set_golive_desc": {
+    "message": "które kanały pokazują powiadomienie, gdy wystartują. wybierz je w edycji każdej karty"
+  },
+  "mc_set_golive_all": {
+    "message": "wszystkie kanały"
+  },
+  "mc_set_golive_picked": {
+    "message": "tylko wybrane kanały"
+  },
+  "mc_cfg_golive": {
+    "message": "powiadomienie o starcie"
+  },
+  "mc_cfg_golive_on": {
+    "message": "wybrany"
+  },
+  "mc_cfg_golive_off": {
+    "message": "niewybrany"
+  },
+  "mc_set_alert_failed": {
+    "message": "nie zapisano. spróbuj ponownie"
   }
 }

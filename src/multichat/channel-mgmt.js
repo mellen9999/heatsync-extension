@@ -1017,6 +1017,67 @@ function makeMoveRow(ch) {
   return row
 }
 
+// The keys a tab's went-live pick covers: one per leg, "platform/login" as the site's picks are.
+function goLiveKeysForTab(ch) {
+  const keys = []
+  const tw = String(ch.twitch || '').toLowerCase()
+  const ki = String(ch.kick || '').toLowerCase()
+  const yt = tabYtHandle(ch)
+  if (tw) keys.push(`twitch/${tw}`)
+  if (ki) keys.push(`kick/${ki}`)
+  if (yt) keys.push(`youtube/${yt}`)
+  if (!keys.length && ch.id) keys.push(`twitch/${String(ch.id).toLowerCase()}`)
+  return keys
+}
+
+// "go-live toast" row: is this channel one of the picked ones? Only matters while settings
+// says "only picked channels", but it can be set any time. Saved to the account through the
+// background (the site's own picks), so it shows on the site and in the server push too.
+function makeGoLiveRow(ch) {
+  const keys = goLiveKeysForTab(ch)
+  if (!keys.length) return null
+  const row = document.createElement('div')
+  row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
+  const lbl = document.createElement('span')
+  lbl.textContent = t('mc_cfg_golive')
+  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  row.appendChild(lbl)
+  const btn = makeMcBtn(t('mc_cfg_golive_off'), false)
+  btn.style.padding = '4px 10px'
+  btn.style.minWidth = '0'
+  btn.style.fontSize = '13px'
+  row.appendChild(btn)
+  let picked = new Set()
+  const paint = () => {
+    const on = keys.every((k) => picked.has(k))
+    btn.textContent = t(on ? 'mc_cfg_golive_on' : 'mc_cfg_golive_off')
+  }
+  paint()
+  browser.storage.local
+    .get('hs_golive_picks')
+    .then((d) => {
+      picked = new Set(Array.isArray(d.hs_golive_picks) ? d.hs_golive_picks : [])
+      paint()
+    })
+    .catch(() => {})
+  btn.addEventListener('click', async () => {
+    const on = !keys.every((k) => picked.has(k))
+    btn.disabled = true
+    const r = await safeSendMessage({ type: 'golive_pick', keys, on }).catch(() => null)
+    btn.disabled = false
+    if (!r?.ok) {
+      showToast(t(r?.error === 'auth_required' ? 'mc_main_cw_signin' : 'mc_set_alert_failed'), 'error')
+      return
+    }
+    for (const k of keys) {
+      if (on) picked.add(k)
+      else picked.delete(k)
+    }
+    paint()
+  })
+  return row
+}
+
 // One button per sub link (twitch / kick / youtube sub pages) — they lived in
 // the tab menu; the menu is edit + remove now.
 function makeSubLinksRow(ch) {
@@ -1065,6 +1126,8 @@ function showEditChannelForm(tabId) {
   if (sendRow) wrapper.appendChild(sendRow)
   const moveRow = makeMoveRow(ch)
   if (moveRow) wrapper.appendChild(moveRow)
+  const goLiveRow = makeGoLiveRow(ch)
+  if (goLiveRow) wrapper.appendChild(goLiveRow)
   const subRow = makeSubLinksRow(ch)
   if (subRow) wrapper.appendChild(subRow)
 

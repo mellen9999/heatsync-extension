@@ -133,8 +133,21 @@ function _setLabelSpan(def, extraHtml) {
 
 // Is the row shown at all? Only on the sites it affects, and only while the
 // setting it depends on allows it.
+// push needs a service worker: chrome only (firefox's background page has no push api)
+function _hasPushWorker() {
+  try {
+    return !!browser.runtime.getManifest().background?.service_worker
+  } catch {
+    return false
+  }
+}
+
 function _rowApplies(def) {
-  return settingShowsOnHost(def, typeof hostPlatform !== 'undefined' ? hostPlatform : undefined) && _depSatisfied(def)
+  return (
+    (!def.chromeOnly || _hasPushWorker()) &&
+    settingShowsOnHost(def, typeof hostPlatform !== 'undefined' ? hostPlatform : undefined) &&
+    _depSatisfied(def)
+  )
 }
 
 function _depSatisfied(def) {

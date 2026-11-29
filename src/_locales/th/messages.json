@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "การแจ้งเตือน"
+  },
+  "mc_set_push": {
+    "message": "แจ้งเตือนแบบพุช"
+  },
+  "mc_set_push_desc": {
+    "message": "แจ้งเตือนแม้ปิดเบราว์เซอร์ ปิดอยู่จนกว่าคุณจะเปิด"
+  },
+  "mc_set_golive": {
+    "message": "แจ้งเตือนเริ่มสตรีม"
+  },
+  "mc_set_golive_desc": {
+    "message": "ช่องที่จะแจ้งเตือนเมื่อเริ่มสตรีม เลือกได้ในแผงแก้ไขของแต่ละแท็บ"
+  },
+  "mc_set_golive_all": {
+    "message": "ทุกช่อง"
+  },
+  "mc_set_golive_picked": {
+    "message": "เฉพาะช่องที่เลือก"
+  },
+  "mc_cfg_golive": {
+    "message": "แจ้งเตือนเริ่มสตรีม"
+  },
+  "mc_cfg_golive_on": {
+    "message": "เลือกแล้ว"
+  },
+  "mc_cfg_golive_off": {
+    "message": "ไม่ได้เลือก"
+  },
+  "mc_set_alert_failed": {
+    "message": "บันทึกไม่สำเร็จ ลองอีกครั้ง"
   }
 }

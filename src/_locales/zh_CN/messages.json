@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "提醒"
+  },
+  "mc_set_push": {
+    "message": "推送提醒"
+  },
+  "mc_set_push_desc": {
+    "message": "浏览器关闭时也能提醒。开启前默认关闭"
+  },
+  "mc_set_golive": {
+    "message": "开播提示"
+  },
+  "mc_set_golive_desc": {
+    "message": "哪些频道开播时弹出提示。在每个标签的编辑面板里选择"
+  },
+  "mc_set_golive_all": {
+    "message": "所有频道"
+  },
+  "mc_set_golive_picked": {
+    "message": "仅选中的频道"
+  },
+  "mc_cfg_golive": {
+    "message": "开播提示"
+  },
+  "mc_cfg_golive_on": {
+    "message": "已选"
+  },
+  "mc_cfg_golive_off": {
+    "message": "未选"
+  },
+  "mc_set_alert_failed": {
+    "message": "未保存，请重试"
   }
 }

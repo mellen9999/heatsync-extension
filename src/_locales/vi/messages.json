@@ -7524,5 +7524,38 @@
         "content": "$1"
       }
     }
+  },
+  "lib_sec_alerts": {
+    "message": "cảnh báo"
+  },
+  "mc_set_push": {
+    "message": "cảnh báo đẩy"
+  },
+  "mc_set_push_desc": {
+    "message": "cảnh báo cả khi đóng trình duyệt. tắt cho đến khi bạn bật"
+  },
+  "mc_set_golive": {
+    "message": "thông báo lên sóng"
+  },
+  "mc_set_golive_desc": {
+    "message": "kênh nào hiện thông báo khi lên sóng. chọn trong bảng sửa của từng tab"
+  },
+  "mc_set_golive_all": {
+    "message": "tất cả kênh"
+  },
+  "mc_set_golive_picked": {
+    "message": "chỉ kênh đã chọn"
+  },
+  "mc_cfg_golive": {
+    "message": "thông báo lên sóng"
+  },
+  "mc_cfg_golive_on": {
+    "message": "đã chọn"
+  },
+  "mc_cfg_golive_off": {
+    "message": "chưa chọn"
+  },
+  "mc_set_alert_failed": {
+    "message": "chưa lưu được. thử lại"
   }
 }

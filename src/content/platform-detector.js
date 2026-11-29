@@ -43,7 +43,7 @@
 
   /**
    * Detect which platform the user is on
-   * @returns {string|null} 'twitch' | 'kick' | null
+   * @returns {'twitch'|'kick'|'youtube'|null}
    */
   function detectPlatform() {
     const hostname = window.location.hostname

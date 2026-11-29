@@ -25,9 +25,8 @@
    * Create a lifecycle controller — abort() tears down ALL listeners, timers, observers.
    * Each consumer file gets its own isolated lifecycle.
    *
-   * @param {Object} opts
-   * @param {Function} opts.onAbort - extra cleanup to run on abort
-   * @returns {{ signal, cleanup, abort }}
+   * @param {{ onAbort?: Function }} [opts] onAbort: extra cleanup to run on abort
+   * @returns {{ signal: AbortSignal, cleanup: any, abort: () => void }}
    */
   function createLifecycle(opts = {}) {
     const controller = new AbortController()

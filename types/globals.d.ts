@@ -10,7 +10,6 @@ declare var browser: typeof chrome | undefined
 
 interface Window {
   heatsyncApi?: unknown
-  heatsyncCleanup?: unknown
   heatsyncConfig?: unknown
   heatsyncSettingsSchema?: unknown
   heatsyncUtils?: unknown

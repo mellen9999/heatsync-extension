@@ -54,10 +54,10 @@ export interface Emote {
   /**
    * the picture this copy shows, when a client reads it from an address and it is another's:
    * a saved copy of a 7tv emote at another size has its own `key` and the picture's `pic`
-   * (`7tv:<id>`). Absent = `key`. Read by shared/emote-mark.ts only.
+   * (`7tv:<id>`). Absent = `key`. Read by `samePicture`: the offer, and shared/emote-mark.ts.
    */
   pic?: string
-  /** one of our own uploads is the same picture under any host: its hash. Read by shared/emote-mark.ts only. */
+  /** one of our own uploads is the same picture under any host: its hash. Read by `samePicture`. */
   hash?: string
 }
 
@@ -87,6 +87,10 @@ export interface OwnSets {
 export type Ref = Emote | { gone: true }
 
 export const emoteKey = (provider: string, id: string): EmoteKey => `${provider}:${id}`
+
+/** one picture: the same `pic` (default `key`), or the same upload by its hash */
+export const samePicture = (a: Emote, b: Emote): boolean =>
+  (a.pic ?? a.key) === (b.pic ?? b.key) || (!!a.hash && a.hash === b.hash)
 
 // ── order ────────────────────────────────────────────────────────────────────
 
@@ -498,6 +502,7 @@ function gather(ctx: OfferCtx): Cand[] {
  *   the room · yours · globals · not loaded yet · emoji
  * Inside a tier: starts-with, word-start, inside; then ones you use, more carried, shorter, a-z.
  * Copies of one name always sit in send order wherever they land.
+ * Copies of one name that show one picture (`samePicture`) are one candidate: the first in send order.
  * The `:` list's "emoji first" setting puts every emoji ahead of every emote; each part keeps this order.
  */
 export function offer(typed: string, ctx: OfferCtx, limit?: number): Candidate[] {
@@ -515,7 +520,7 @@ export interface Offered { list: Candidate[]; exact: number; room: number }
 export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offered {
   const q = typed.toLowerCase()
   if (!q) return { list: [], exact: 0, room: 0 }
-  const pool: Cand[] = []
+  let pool: Cand[] = []
   for (const c of gather(ctx)) {
     c.match = matchBucket(c.emote.name, q)
     // a search may answer by tag, so its copy needs no name match; a favorite no search asked for does
@@ -555,11 +560,25 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   // copies of one name keep the slots they earned, but stand in send order within them
   const slots = new Map<string, number[]>()
   pool.forEach((c, i) => { const l = slots.get(c.emote.name); if (l) l.push(i); else slots.set(c.emote.name, [i]) })
+  // one name, one picture, one candidate: a copy that shows the picture an earlier copy of its name does (your
+  // saved copy of the room's emote, kept at another address) is no second offer. the copy that stays is the one
+  // a typed word ships, in the first slot its name earned
+  const twin = new Set<number>()
   for (const idx of slots.values()) {
     if (idx.length < 2) continue
     const copies = idx.map(i => pool[i]).sort((a, b) => a.copy - b.copy || cmpCp(a.emote.key, b.emote.key))
     const native = copies[0].copy === 0 && ctx.room?.platform !== 'kick'
-    idx.forEach((i, n) => { pool[i] = copies[n]; if (native && n > 0) pool[i].shadowed = true })
+    idx.forEach((i, n) => {
+      pool[i] = copies[n]
+      if (native && n > 0) pool[i].shadowed = true
+      if (idx.slice(0, n).some(j => samePicture(pool[j].emote, pool[i].emote))) twin.add(i)
+    })
+  }
+  if (twin.size) {
+    // the groups end where their slots do: a slot taken out shortens whatever it stood in
+    exact -= [...twin].filter(i => i < exact).length
+    room -= [...twin].filter(i => i < room).length
+    pool = pool.filter((_, i) => !twin.has(i))
   }
   // "emoji first" (the `:` list only): every emoji leads, then the emotes, each part in the order above.
   // an emoji is never the exact name or the room's, so the seams move down by the emoji ahead of them
@@ -585,7 +604,11 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
 export function extendOffer(prev: readonly Candidate[], cursor: number, typed: string, ctx: OfferCtx, limit?: number): Candidate[] {
   const head = prev.slice(0, Math.max(0, cursor + 1))
   const have = new Set(head.map(c => c.emote.key))
-  const tail = offer(typed, ctx).filter(c => !have.has(c.emote.key))
+  // a picture the cursor already passed is not offered again when its other copy arrives (your saved copy
+  // under the cursor, then the room's set lands)
+  const passed = new Map<string, Emote[]>()
+  for (const c of head) { const l = passed.get(c.emote.name); if (l) l.push(c.emote); else passed.set(c.emote.name, [c.emote]) }
+  const tail = offer(typed, ctx).filter(c => !have.has(c.emote.key) && !passed.get(c.emote.name)?.some(e => samePicture(e, c.emote)))
   const out = [...head, ...tail]
   return limit && limit > 0 ? out.slice(0, limit) : out
 }

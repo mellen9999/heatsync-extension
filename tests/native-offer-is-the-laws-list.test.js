@@ -67,6 +67,21 @@ describe("a native box's list is the law's", () => {
     expect(names(rows(rig, 'cat', src))).toEqual(['catJAM'])
   })
 
+  test("your saved copy of the room's own picture is not a second offer (hug listed HUGG and hugahomie twice)", () => {
+    const rig = lawOfferRig()
+    const seven = (id) => `https://cdn.7tv.app/emote/${id}/2x.webp`
+    const room = (id) => ({ url: seven(id), source: '7tv', id })
+    const saved = (id) => ({ url: seven(id), source: 'heatsync', hash: `h-${id}` })
+    const src = page({
+      platform: 'twitch',
+      room: m({ HUGG: room('01HUGG'), hugahomie: room('01HOMIE') }),
+      own: m({ HUGG: saved('01HUGG'), hugahomie: saved('01HOMIE') }),
+    })
+    const list = rows(rig, 'hug', src)
+    expect(names(list)).toEqual(['HUGG', 'hugahomie'])
+    expect(list.map((r) => r.tier)).toEqual([0, 0])
+  })
+
   test('the `:` list: emotes first, or every emoji first when the setting says so; Tab never moves emoji', () => {
     const rig = lawOfferRig()
     rig.emoji.push({ name: 'cat', emoji: '🐱' })

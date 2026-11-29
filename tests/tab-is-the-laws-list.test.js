@@ -225,6 +225,79 @@ describe('one picture under two names', () => {
   })
 })
 
+describe("your copy of the room's emote", () => {
+  // tab-completing "hug" in a room listed HUGG and hugahomie twice: the channel's copy and the copy in
+  // your inventory are one picture, but a saved copy is filed under another provider and id, so the law
+  // took them for two. one picture under one name is one offer: the one typing the name sends
+  const seven = (id, size = '2x.webp') => `https://cdn.7tv.app/emote/${id}/${size}`
+  const chan = {
+    HUGG: e('HUGG', '7tv', { url: seven('01HUGG') }),
+    hugahomie: e('HOMIE', '7tv', { url: seven('01HOMIE') }),
+  }
+  const saved = (id, more = {}) => ({ url: seven(id), source: 'heatsync', hash: `h-${id}`, state: 'owned', ...more })
+  const both = (copy) => world({ room: chan, own: { HUGG: copy('01HUGG'), hugahomie: copy('01HOMIE') } })
+  const pairs = (list) => list.map((x) => [x.name, x.source])
+  const ONCE = [
+    ['HUGG', '7tv'],
+    ['hugahomie', '7tv'],
+  ]
+
+  test('Tab on "hug" offers each name once, the room\'s copy', () => {
+    expect(pairs(both(saved).findEmoteMatches('hug'))).toEqual(ONCE)
+  })
+
+  test('the same for a copy filed under the 7tv provider, or kept at another size', () => {
+    expect(pairs(both((id) => saved(id, { source: '7tv' })).findEmoteMatches('hug'))).toEqual(ONCE)
+    const big = both((id) => saved(id, { url: seven(id, '4x.webp') }))
+    expect(pairs(big.findEmoteMatches('hug'))).toEqual(ONCE)
+  })
+
+  test('the ":" list is the same list', () => {
+    expect(pairs(both(saved).findEmoteMatches(':hug'))).toEqual(ONCE)
+  })
+
+  test("the copy offered is the one typing the name sends: the room's", () => {
+    const rig = both(saved)
+    for (const m of rig.findEmoteMatches('hug')) {
+      expect(m.url).toBe(rig.lawChip(m.name).e.url)
+      expect(m.tier).toBe(0)
+    }
+  })
+
+  test('the name typed in full is offered once, and its twin by case stays', () => {
+    const rig = world({ room: { ...chan, hugg: e('lower', 'bttv') }, own: { HUGG: saved('01HUGG') } })
+    expect(names(rig.findEmoteMatches('HUGG'))).toEqual(['HUGG', 'hugg'])
+  })
+
+  test('a name only you hold is still offered, and another picture under a room name is not', () => {
+    const rig = world({ room: chan, own: { HUGG: saved('01HUGG'), hugahomie: mine('else'), hugme: mine('mine') } })
+    expect(pairs(rig.findEmoteMatches('hug'))).toEqual([...ONCE, ['hugme', 'heatsync']])
+  })
+
+  test("a favorite pinned from your copy leads once, as the room's", () => {
+    const rig = both(saved)
+    expect(rig.hsToggleFavorite('hugahomie', rig.viewerPersonalEmotes.get('hugahomie'))).toBe('added')
+    expect(pairs(rig.findEmoteMatches('hug'))).toEqual([ONCE[1], ONCE[0]])
+  })
+
+  test('the room set landing mid-cycle never offers the picture under the cursor again', () => {
+    const rig = both(saved)
+    const room = rig.channelEmoteCaches['chan-a']
+    rig.channelEmoteCaches['chan-a'] = new Map()
+    const before = rig.findEmoteMatches('hug')
+    expect(pairs(before)).toEqual([
+      ['HUGG', 'heatsync'],
+      ['hugahomie', 'heatsync'],
+    ])
+    rig.channelEmoteCaches['chan-a'] = room
+    const after = rig.findEmoteMatches('hug', { prev: before, cursor: 0 })
+    expect(pairs(after)).toEqual([
+      ['HUGG', 'heatsync'],
+      ['hugahomie', '7tv'],
+    ])
+  })
+})
+
 describe("the picker's search", () => {
   const seven = (id, size = '2x.webp') => `https://cdn.7tv.app/emote/${id}/${size}`
   const hit = (name, id, more = {}) => ({ name, url: seven(id, '1x.avif'), id, provider: '7tv', ...more })

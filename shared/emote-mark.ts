@@ -16,7 +16,7 @@
  *
  * Pure: no DOM, no clock, no I/O, no module state. It reads the law's own send context.
  */
-import { sendWord, type Emote, type SendCtx } from './emote-law'
+import { sendWord, samePicture, type Emote, type SendCtx } from './emote-law'
 
 export const MARK_VERSION = 1
 
@@ -67,9 +67,8 @@ export function audience(provider: string | undefined, tier?: string): Audience 
   return { kind: 'ext', mark: ADDON.get(p) ?? '', as: p || 'ext' }
 }
 
-/** one picture: the same `pic` (default `key`), or the same upload by its hash */
-export const samePicture = (a: Emote, b: Emote): boolean =>
-  (a.pic ?? a.key) === (b.pic ?? b.key) || (!!a.hash && a.hash === b.hash)
+// one picture is the law's: the offer drops a second copy of it, the tile says whether the room answers with it
+export { samePicture }
 
 /**
  * where the answer to a typed word sits, as a tier. A platform's own emote you may use (native) sits

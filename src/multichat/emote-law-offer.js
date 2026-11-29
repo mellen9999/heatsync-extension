@@ -209,7 +209,12 @@ function lawTabList(typed, { catalog, emoji, people, prev, cursor = -1, emojiFir
   if (!prev) return all
   const head = prev.slice(0, cursor + 1)
   const have = new Set(head.map(lawMatchKey))
-  return [...head, ...all.filter((m) => !have.has(lawMatchKey(m)))]
+  // a picture the cursor already passed is not offered again when its other copy arrives (your saved copy
+  // under the cursor, then the room's set lands): the law's extendOffer rule
+  const passed = (m) =>
+    !!m._c &&
+    head.some((h) => h._c && h._c.emote.name === m._c.emote.name && hsEmoteLaw.samePicture(h._c.emote, m._c.emote))
+  return [...head, ...all.filter((m) => !have.has(lawMatchKey(m)) && !passed(m))]
 }
 
 // the picker with nothing typed, after favorites and recents: yours, the room's, the globals by provider

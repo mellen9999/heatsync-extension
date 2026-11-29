@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
-import { ONE_PX_PNG, PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+import { ONE_PX_PNG, PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until, within } from './lib'
 
 /**
  * The chat, for someone who never touches the mouse or can't see the screen.
@@ -285,10 +285,14 @@ export async function rowKeysCheck() {
           .filter((t) => t === 'probechan' || t === 'otherchan'),
       )
     const tabMenu = async (tab: string) => {
-      await p.click(`.hs-mc-tab[data-tab="${tab}"]`, { button: 'right' })
+      await p.click(`.hs-mc-tab[data-tab="${tab}"]`, { button: 'right', timeout: 5000 })
       await p.waitForSelector('#hs-mc-ctx-menu', { timeout: 5000 })
-      return p.evaluate(() =>
-        [...document.querySelectorAll('#hs-mc-ctx-menu [role="menuitem"]')].map((i) => (i.textContent || '').trim()),
+      return within(
+        `tab menu: reading ${tab}'s items`,
+        p.evaluate(() =>
+          [...document.querySelectorAll('#hs-mc-ctx-menu [role="menuitem"]')].map((i) => (i.textContent || '').trim()),
+        ),
+        5000,
       )
     }
     if ((await order()).join() !== 'probechan,otherchan') fail(`unexpected starting tab order: ${await order()}`)
@@ -296,7 +300,7 @@ export async function rowKeysCheck() {
     for (const tab of ['probechan', 'otherchan']) {
       const menu = await tabMenu(tab)
       if (menu.join('|') !== 'edit|remove') fail(`${tab}'s menu must be exactly edit, remove — got ${menu.join('|')}`)
-      await p.keyboard.press('Escape')
+      await within(`tab menu: Escape on ${tab}`, p.keyboard.press('Escape'), 5000)
     }
     if ((await order()).join() !== 'probechan,otherchan') fail(`opening the menus moved a tab: ${await order()}`)
     ok('right-click a tab: the menu is edit and remove, on the first tab and the last')

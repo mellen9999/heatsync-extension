@@ -164,7 +164,7 @@ export async function composerChipCheck() {
       for (let i = 0; i < 4; i++) {
         await clear()
         await type(head)
-        if (await settle(1, 2500)) return true
+        if (await settle(1, 6000)) return true
       }
       return false
     }
@@ -236,11 +236,27 @@ export async function composerChipCheck() {
       return bad
     }
 
+    // the fit lands a frame or more after the keystroke (it is asked by the box, not run inside the key handler), and
+    // on a loaded machine that is later than a fixed sleep: wait for the verdict to be clean, up to a bound, and
+    // let the caller judge what is left. A real overflow stays overflowing for the whole bound.
+    const fitted = async () => {
+      let last = await look()
+      await until(
+        p,
+        async () => {
+          last = await look()
+          return verdict(last).length === 0
+        },
+        5000,
+      )
+      return last
+    }
+
     await p.waitForTimeout(2500)
 
     // ── 1. the reported line ────────────────────────────────────────────────
     await typeLine('LICK w! ')
-    let l = await look()
+    let l = await fitted()
     if (!l.chips[0]?.mods.split(',').includes('wide')) {
       fail(`"LICK w! " never widened the chip (mods ${JSON.stringify(l.chips[0]?.mods)}, ${JSON.stringify(l.chips[0]?.words)})`)
     }
@@ -269,7 +285,7 @@ export async function composerChipCheck() {
           }
           if (tail) await type(tail)
           await p.waitForTimeout(120)
-          l = await look()
+          l = await fitted()
           const k = l.chips[0]
           if (!k || !k.words) {
             const html = await p.evaluate(() => document.getElementById('hs-mc-input')?.innerHTML.slice(0, 700))
@@ -287,7 +303,7 @@ export async function composerChipCheck() {
     // ── 3. a picture too wide to be twice as wide ───────────────────────────
     for (const w of ['w!', 'w!w!', 'l!']) {
       await typeLine(`GIANT ${w} `)
-      l = await look()
+      l = await fitted()
       bad = verdict(l)
       if (bad.length) fail(`GIANT ${w} — ${bad.join('; ')}`)
     }
@@ -323,6 +339,8 @@ export async function composerChipCheck() {
     if (bad.length) fail(`LICK w!w! after the box narrowed to ${(l.box.right - l.box.left).toFixed(0)}px — ${bad.join('; ')}`)
     ok('the box narrowed under a wide chip: the chip fitted again with no keystroke')
   } finally {
+    // the mock's listener keeps the process alive: without this the run printed its verdict and never exited
+    irc.stop()
     await closeContext(c, 'composer chip', prof)
   }
 }

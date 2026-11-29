@@ -36,7 +36,7 @@ import { gifsTabCheck } from './render/gifs'
 import { kickModCheck } from './render/kick-mod'
 import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
-import { closeContext, errors, fail, checks } from './render/lib'
+import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
 import { rowKeysCheck } from './render/row-keys'
@@ -50,6 +50,9 @@ import { youtubeDeleteCheck } from './render/youtube-delete'
 import { ytInsertCheck } from './render/youtube-insert'
 import { youtubeSendCheck } from './render/youtube-send'
 
+// the whole run takes about 6 min on the CI runner; 25 is for a loaded box, and past it something is stuck
+watchdog(25 * 60_000)
+
 const profile = mkdtempSync(join(tmpdir(), 'hs-ext-render-'))
 let ctx: any = null
 
@@ -61,10 +64,10 @@ try {
   // extension is live, or there is no content-script injection to wait for.
   if (!ctx.serviceWorkers()[0]) await ctx.waitForEvent('serviceworker', { timeout: 20_000 })
 
-  await platformsGeometry(ctx)
-  await emoteEffectsCheck(ctx)
-  await youtubeDeleteCheck(ctx)
-  await diagQuietCheck(ctx)
+  await section('platformsGeometry', () => platformsGeometry(ctx))
+  await section('emoteEffectsCheck', () => emoteEffectsCheck(ctx))
+  await section('youtubeDeleteCheck', () => youtubeDeleteCheck(ctx))
+  await section('diagQuietCheck', () => diagQuietCheck(ctx))
 
   // ── the chat kill-switches, in both directions ───────────────────────────
   // Every source test around subsystem gates is a grep. This is the only check
@@ -76,27 +79,27 @@ try {
   // Both polarities, because a gate fix that only proves the OFF half is
   // indistinguishable from having broken chat. Runs in its own contexts —
   // the subsystem map has to be seeded before the content script boots.
-  await gateCheck()
+  await section('gateCheck', () => gateCheck())
 
   // ── the youtube picker's emote insert ────────────────────────────────────
   // Proves the transport, with a control, against the real listener: the same
   // message sent both ways in one run. runtime.sendMessage — what the picker
   // used — never arrives at a content script, and nothing reports that.
-  await ytInsertCheck()
+  await section('ytInsertCheck', () => ytInsertCheck())
 
   // ── and the same thing through the actual UI, on every platform ──────────
   // The check above drives the message by hand. This one clicks the button,
   // opens the panel and clicks a tile — the path a person takes. Reverting the
   // youtube fix and re-running it leaves that input empty, which is what the
   // bug was; twitch and kick are here because nothing had ever driven them.
-  await pickerClickCheck()
+  await section('pickerClickCheck', () => pickerClickCheck())
 
   // ── the gifs tab, in a real browser ──────────────────────────────────────
   // The grid PAINTS STILLS and animates exactly the tile under the pointer.
   // Nothing about that is visible to a source test, and getting it wrong is
   // 24 gif decoders running over a live video player.
-  await gifsTabCheck()
-  await emoteUploadCheck()
+  await section('gifsTabCheck', () => gifsTabCheck())
+  await section('emoteUploadCheck', () => emoteUploadCheck())
 
   // ── the whole point of the product, end to end ───────────────────────────
   // Compose a message, press Enter, watch it leave on the IRC wire, echo it
@@ -104,55 +107,55 @@ try {
   // twitch is never contacted.
   // Twice, because `dim timed-out messages` picks between two treatments and
   // the OFF one — hide — did not exist in the overlay until today.
-  await twitchIrcCheck({ dim: true, full: true })
-  await twitchIrcCheck({ dim: false, full: false })
+  await section('twitchIrcCheck', () => twitchIrcCheck({ dim: true, full: true }))
+  await section('twitchIrcCheck', () => twitchIrcCheck({ dim: false, full: false }))
 
   // ── the other two send paths ─────────────────────────────────────────────
   // Three platforms, three completely different transports. Twitch is a socket
   // (above), kick is an authenticated POST relayed through a kick.com tab, and
   // youtube drives youtube's own composer. Only the first was covered.
-  await kickSendCheck()
-  await kickModCheck()
-  await modHoverCheck()
-  await youtubeSendCheck()
+  await section('kickSendCheck', () => kickSendCheck())
+  await section('kickModCheck', () => kickModCheck())
+  await section('modHoverCheck', () => modHoverCheck())
+  await section('youtubeSendCheck', () => youtubeSendCheck())
 
   // ── one send on three platforms is one row; a mod removes ONE copy ───────
   // Often a copy folded into another platform's row, with no row of its own.
   // Both treatments, since "hide" drops the line before the fold ever sees it.
-  await simulcastModCheck({ dim: true })
-  await simulcastModCheck({ dim: false })
+  await section('simulcastModCheck', () => simulcastModCheck({ dim: true }))
+  await section('simulcastModCheck', () => simulcastModCheck({ dim: false }))
 
   // ── the most-pressed key in the composer ─────────────────────────────────
   // Tab-complete carries four recorded incidents in its ranking alone and had
   // never been pressed by a test — every existing check reads the comparator's
   // source and confirms it still says what it used to. This one types, presses
   // Tab, and reads what came out.
-  await tabCompleteCheck()
+  await section('tabCompleteCheck', () => tabCompleteCheck())
 
   // ── the chat rows, for someone who never touches the mouse ───────────────
   // Row mode (alt+r), the row's right-click menu as a real ARIA menu, reply by
   // key, a tab's "move" items, and the screen reader modes. All of it is focus,
   // paint and key handling — nothing a grep of the source can vouch for.
-  await rowKeysCheck()
+  await section('rowKeysCheck', () => rowKeysCheck())
 
   // ── the first-run tour card ───────────────────────────────────────────────
   // A fresh profile is a first run: the card must be there, change the real
   // chat through the real settings, and never come back once it is closed.
-  await tourCheck()
+  await section('tourCheck', () => tourCheck())
 
   // ── highlight rule sounds: a picked file, a volume, one rate limit ───────
   // A rule's own audio file through the real Web Audio, the real autoplay
   // policy and the real settings form, and an export that stays small.
-  await soundCheck()
+  await section('soundCheck', () => soundCheck())
 
   // ── the composer and the picker, for someone who never touches the mouse ──
   // Sent history across a reload, the live spellcheck setting, the autocomplete
   // list as an ARIA combobox, and the picker's arrow-key cursor on both the
   // main grid and search results.
-  await composerAndPickerCheck()
+  await section('composerAndPickerCheck', () => composerAndPickerCheck())
 
   // a modified chip (`LICK w!`) stays inside the composer and the caret stays after it
-  await composerChipCheck()
+  await section('composerChipCheck', () => composerChipCheck())
 
   if (errors.length) fail(`runtime errors:\n  ${errors.join('\n  ')}`)
   console.log(`\n✓ render checks passed — ${checks.length} assertions`)
@@ -166,4 +169,6 @@ try {
   // left to do.
   if (ctx) await closeContext(ctx, 'main harness', profile)
   rmSync(profile, { recursive: true, force: true })
+  // a leaked listener or child must never keep a finished run alive
+  process.exit(process.exitCode ?? 0)
 }

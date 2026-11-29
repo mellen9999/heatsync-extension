@@ -113,6 +113,7 @@ jobs:
       # composer, per-site off switch). Off CI it sat red for six days while
       # three fixtures drifted from deliberate product changes — nobody ran it.
       - name: render (overlay geometry + behaviour in a real browser)
+        timeout-minutes: 30
         run: bun scripts/render-extension.ts
 
       # Same-name emote collisions (heatsync vs 7tv vs bttv vs ffz, overlay and
@@ -121,6 +122,7 @@ jobs:
       # animation clock (the desync guard) and tab cycling in the same browser. `bun run
       # test:emotes` locally; off CI these were the browser suites nobody ran.
       - name: emote collisions + favorites (overlay, native twitch, native kick)
+        timeout-minutes: 15
         run: |
           bun scripts/render-emote-collisions.ts
           bun scripts/render-emote-collisions-native.ts

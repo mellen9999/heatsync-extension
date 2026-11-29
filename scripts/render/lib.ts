@@ -70,6 +70,56 @@ export function fail(msg: string): never {
   throw new Error(msg)
 }
 
+/** The section the run is in right now, so a stuck wait can say whose it is. */
+export let current = 'startup'
+
+/**
+ * Reject if \`work\` has not settled in \`ms\`, naming \`what\` and the section. Playwright's own timeouts cover
+ * click / waitForSelector, but not evaluate or keyboard.press on a page whose main thread is stuck, and an
+ * await with no bound is how this suite sat in CI for five hours with nothing to read.
+ */
+export async function within<T>(what: string, work: Promise<T>, ms = 15_000): Promise<T> {
+  let t: ReturnType<typeof setTimeout> | undefined
+  try {
+    return await Promise.race([
+      work,
+      new Promise<never>((_, rej) => {
+        t = setTimeout(() => rej(new Error(`${what} did not settle in ${ms / 1000}s (section: ${current})`)), ms)
+      }),
+    ])
+  } finally {
+    clearTimeout(t)
+  }
+}
+
+/**
+ * Run one check with a ceiling. On expiry the run fails and says which section was in flight. The ceiling is
+ * generous against the measured time of a section (see ci.yml) — it exists so a stuck one is a red line, not a hang.
+ */
+export async function section(name: string, run: () => Promise<unknown>, ms = 600_000) {
+  current = name
+  const t0 = Date.now()
+  try {
+    await within(`section "${name}"`, run(), ms)
+  } finally {
+    // the measured time of each section: what the ceilings and the ci timeout are sized from
+    console.log(`  · ${name}: ${((Date.now() - t0) / 1000).toFixed(0)}s`)
+  }
+}
+
+/**
+ * Whole-run watchdog. A section's ceiling cannot fire if the event loop is what is stuck, and nothing awaited
+ * can end a process that will not exit; this exits it, non-zero, naming the section it was in. unref'd so a run
+ * that finishes is never held up by it.
+ */
+export function watchdog(ms: number) {
+  const t = setTimeout(() => {
+    console.error(`\n✗ render run exceeded ${ms / 60_000} min in section "${current}" — killed by the watchdog`)
+    process.exit(124)
+  }, ms)
+  t.unref()
+}
+
 
 /**
  * A 1x1 transparent png. Every seeded emote resolves to a real image, so the
@@ -85,7 +135,7 @@ export const ONE_PX_PNG = Buffer.from(
 export async function until(p: any, check: () => boolean | Promise<boolean>, ms = 20_000) {
   const step = 400
   for (let waited = 0; waited < ms; waited += step) {
-    if (await check()) return true
+    if (await within('until: the condition', Promise.resolve(check()), 30_000)) return true
     await p.waitForTimeout(step)
   }
   return false

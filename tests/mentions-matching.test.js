@@ -136,9 +136,8 @@ describe('names in any script, cut the way the site cuts them', () => {
     expect(ping('cat', 'concatenate cat')).toBe(true)
     expect(ping('cat', 'concatenate')).toBe(false)
   })
-  // the site's rule (server/lib/alert-match.ts matchesWord) only treats ASCII word chars as joining,
-  // so a name inside a longer cyrillic/accented word pings there too, and here the same
-  test.failing('a name inside a longer non-ascii word does not ping', () => {
+  // the one rule (shared/mention-match.vectors.json): any script's letters join, on the site too
+  test('a name inside a longer non-ascii word does not ping', () => {
     expect(ping('кир', 'кирилл')).toBe(false)
   })
 })

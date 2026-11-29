@@ -63,6 +63,7 @@ const FILES = [
   ['shared/emote-only.ts', 'shared/emote-only.ts'],
   ['shared/emote-only.vectors.json', 'shared/emote-only.vectors.json'],
   ['shared/filter-rules.vectors.json', 'shared/filter-rules.vectors.json'],
+  ['shared/mention-match.vectors.json', 'shared/mention-match.vectors.json'],
   ['shared/settings-sync.vectors.json', 'shared/settings-sync.vectors.json'],
   ['shared/emote-notice.vectors.json', 'shared/emote-notice.vectors.json'],
   ['tests/helpers/emote-world.ts', 'tests/helpers/emote-world.ts'],

@@ -72,6 +72,8 @@
 #
 # shared/filter-rules.vectors.json is the chat filter rules' engine as data (the setting chatFilterRules):
 # tests/filter-rules-vectors.test.js runs every case through src/multichat/filter-rules.js.
+# shared/mention-match.vectors.json is the whole-word mention rule as data: tests/mention-match-vectors.test.js
+# runs every case through mentionWordHit (src/multichat/mentions.js).
 # shared/settings-sync.vectors.json is the account-synced settings catalog, written FROM this repo's
 # registry (bun scripts/dump-settings-sync-vectors.js), copied to the site, and back here by this script;
 # tests/settings-sync-vectors.test.js fails when the registry and the file differ.
@@ -115,6 +117,7 @@ for pair in \
   shared/emote-only.ts:shared/emote-only.ts \
   shared/emote-only.vectors.json:shared/emote-only.vectors.json \
   shared/filter-rules.vectors.json:shared/filter-rules.vectors.json \
+  shared/mention-match.vectors.json:shared/mention-match.vectors.json \
   shared/settings-sync.vectors.json:shared/settings-sync.vectors.json \
   shared/emote-notice.vectors.json:shared/emote-notice.vectors.json \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts

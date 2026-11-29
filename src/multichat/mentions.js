@@ -5,12 +5,18 @@
 // handlers dead until hard refresh
 const _onceGuardsMentions = {}
 
-// whole word as the site cuts it (server/lib/alert-match.ts matchesWord): every hit is walked, and
-// the chars beside it must not be ascii word chars, so a name in any script pings as a bare word
+// whole word, the one rule (shared/mention-match.vectors.json): a neighbour joins the name when it is a letter,
+// digit, mark or underscore in any script (han / hiragana / katakana have no spaces, so they never join);
+// every hit is walked, neighbours read by code point
 function mentionWordHit(hay, name) {
   const n = name.toLowerCase()
+  if (!n) return false
+  const joins = (c) => /[\p{L}\p{N}\p{M}_]/u.test(c) && !/[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]/u.test(c)
   for (let i = hay.indexOf(n); i !== -1; i = hay.indexOf(n, i + 1)) {
-    if (/\W/.test(hay[i - 1] ?? ' ') && /\W/.test(hay[i + n.length] ?? ' ')) return true
+    const e = i + n.length
+    const before = i ? [...hay.slice(Math.max(0, i - 2), i)].pop() : ''
+    const after = e < hay.length ? String.fromCodePoint(hay.codePointAt(e)) : ''
+    if (!joins(before) && !joins(after)) return true
   }
   return false
 }

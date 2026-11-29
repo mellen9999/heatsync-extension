@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "Tab-Hervorhebung bei Events"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "ein Stream-Event (live gegangen, Raid, Spielwechsel) färbt einen Tab, den du nicht ansiehst, gelb"
-  },
   "mc_dm_delete_ask": {
     "message": "diese dm für beide Seiten löschen?"
   },

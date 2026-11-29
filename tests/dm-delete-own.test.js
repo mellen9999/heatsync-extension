@@ -113,6 +113,12 @@ describe('the delete', () => {
     expect(await t.deleteOwnDm('1')).toBe(false)
     expect(t.calls).toEqual(['GET /api/dm/threads'])
   })
+  test('only your own message id is ever sent: theirs, a twitch whisper and an unsent row never reach the server', async () => {
+    const t = load({ answers: { 'GET /api/dm/threads': THREADS } })
+    for (const id of ['2', '9', '']) expect(await t.deleteOwnDm(id)).toBe(false)
+    expect(t.calls).toEqual([])
+    expect(t.whisperTimeline.length).toBe(5)
+  })
   test('a row that is not there is a no-op', async () => {
     const t = load()
     expect(await t.deleteOwnDm('404')).toBe(false)

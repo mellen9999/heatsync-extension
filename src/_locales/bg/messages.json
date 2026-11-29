@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "подчертаване на таб при събития"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "събитие в стрийма (започна на живо, raid, смяна на игра) оцветява в жълто таб, който не гледаш"
-  },
   "mc_dm_delete_ask": {
     "message": "да изтрия ли този dm и за двете страни?"
   },

@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "podświetlanie karty przy zdarzeniach"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "zdarzenie streamu (start live, raid, zmiana gry) podświetla na żółto kartę, której nie oglądasz"
-  },
   "mc_dm_delete_ask": {
     "message": "usunąć ten dm u obu stron?"
   },

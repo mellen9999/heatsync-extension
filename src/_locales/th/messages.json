@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "เน้นแท็บเมื่อมีอีเวนต์"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "อีเวนต์ของสตรีม (เริ่มไลฟ์, raid, เปลี่ยนเกม) จะทำให้แท็บที่คุณไม่ได้ดูเป็นสีเหลือง"
-  },
   "mc_dm_delete_ask": {
     "message": "ลบ dm นี้ทั้งสองฝั่ง?"
   },

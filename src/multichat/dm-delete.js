@@ -25,7 +25,7 @@ function dmDeleteMenu(row, e, open = showHsCtxMenu) {
 
 /** take the dm out of the timeline now, ask the site to delete it, put it back if that fails */
 async function deleteOwnDm(id) {
-  const at = whisperTimeline.findIndex((w) => w.id === id && w.self && w.platform === 'heatsync')
+  const at = !id ? -1 : whisperTimeline.findIndex((w) => w.id === id && w.self && w.platform === 'heatsync')
   if (at < 0) return false
   const [w] = whisperTimeline.splice(at, 1)
   const redraw = () => {

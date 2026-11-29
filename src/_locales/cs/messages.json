@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "zvýraznění tabu při událostech"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "událost streamu (začal živě, raid, změna hry) obarví žlutě tab, na který se nedíváš"
-  },
   "mc_dm_delete_ask": {
     "message": "smazat tento dm pro obě strany?"
   },

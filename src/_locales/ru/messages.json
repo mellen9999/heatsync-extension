@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "подсветка вкладки при событиях"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "событие стрима (начал эфир, рейд, смена игры) окрашивает в жёлтый вкладку, которую ты не смотришь"
-  },
   "mc_dm_delete_ask": {
     "message": "удалить этот лс у обоих?"
   },

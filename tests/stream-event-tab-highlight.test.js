@@ -52,7 +52,7 @@ describe('the switch', () => {
   test('the setting is the site key, a bool, on by default, synced between the ext installs', () => {
     const d = SETTINGS.find((s) => s.key === 'streamEventTabHighlight')
     expect(d).toMatchObject({ type: 'bool', default: true, scope: 'sync', runtimeVar: 'streamEventTabHighlight' })
-    expect(d.labelKey && d.tipKey).toBeTruthy()
+    expect(d.labelKey).toBeTruthy()
   })
 })
 

@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "destacar separador em eventos"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "um evento da stream (entrou em direto, raid, troca de jogo) deixa amarelo um separador que não estás a ver"
-  },
   "mc_dm_delete_ask": {
     "message": "apagar este dm para os dois lados?"
   },

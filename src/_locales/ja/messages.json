@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "イベント時にタブを強調"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "配信のイベント(配信開始、raid、ゲーム切り替え)があると、見ていないタブが黄色になります"
-  },
   "mc_dm_delete_ask": {
     "message": "この dm を両側から削除しますか?"
   },

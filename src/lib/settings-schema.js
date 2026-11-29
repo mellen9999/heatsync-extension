@@ -1050,7 +1050,6 @@ const SETTINGS = [
     category: 'notifs',
     sectionKey: 'mc_settings_twitch_events',
     labelKey: 'mc_settings_stream_tab_highlight',
-    tipKey: 'mc_settings_stream_tab_highlight_desc',
     control: 'pill',
     runtimeVar: 'streamEventTabHighlight',
   },

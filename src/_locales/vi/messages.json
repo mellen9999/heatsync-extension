@@ -7659,9 +7659,6 @@
   "mc_settings_stream_tab_highlight": {
     "message": "làm nổi tab khi có sự kiện"
   },
-  "mc_settings_stream_tab_highlight_desc": {
-    "message": "sự kiện của stream (lên sóng, raid, đổi game) sẽ tô vàng tab bạn không xem"
-  },
   "mc_dm_delete_ask": {
     "message": "xóa dm này ở cả hai phía?"
   },

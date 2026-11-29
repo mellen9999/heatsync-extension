@@ -1,8 +1,10 @@
 // Ambient declarations for the cross-module globals heatsync attaches to `window`.
 
-// Firefox WebExtensions API — present in Firefox content scripts, absent in Chrome.
-// Declared as optional so `typeof browser !== 'undefined'` guards work correctly.
-declare var browser: typeof chrome | undefined
+// The `browser` every extension file binds: Firefox's own, else `chrome`
+// (`globalThis.browser || chrome`, src/lib/browser-api.js, background/01-core.js).
+// A file that reads it bare has bound it first, so it is never undefined there;
+// the `typeof browser !== 'undefined'` guards still compile.
+declare var browser: typeof chrome
 // The build concatenates src/lib/*.js into each content-script IIFE; these files
 // publish their public surface on `window.*` so multichat/chrome layers can reach
 // them without ESM imports. Typed loosely on purpose — tightening to the real

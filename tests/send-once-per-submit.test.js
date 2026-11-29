@@ -322,7 +322,7 @@ describe('a leg signed out of its platform (quiet-unlinked-leg)', () => {
   test('kick signed out, 3 sends: one notice, zero failed rows, twitch posts all three', async () => {
     const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
     const marks = []
-    r.scope.injectSendMark = (e, reason) => {
+    r.scope.injectSendMark = (_e, reason) => {
       marks.push(reason)
       return 'm'
     }

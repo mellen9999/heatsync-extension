@@ -104,7 +104,7 @@
    * link yet). Never guesses: a wrong key would hand one channel's volume to
    * another.
    * @param {{hostname:string, pathname:string, search:string}} loc
-   * @param {(sel:string)=>string|null} [ytChannelHref] reads the youtube channel link off the DOM
+   * @param {()=>string|null} [ytChannelHref] reads the youtube channel link off the DOM
    */
   function channelKey(loc, ytChannelHref) {
     const host = clean(loc.hostname)

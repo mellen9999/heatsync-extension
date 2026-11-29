@@ -515,6 +515,7 @@ function siteOverlayMerge(ui, gate, on) {
 // Resolves to {ok} — never rejects, so a failed write can't poison the chain
 // for every write queued behind it. Callers that surface failures (the
 // ui_settings_rmw message handler → content-script quota toast) read .ok.
+/** @type {Promise<{ ok: boolean, error?: string }>} */
 let _uiSettingsRmwChain = Promise.resolve({ ok: true })
 function uiSettingsRmw(mergeFn) {
   _uiSettingsRmwChain = _uiSettingsRmwChain

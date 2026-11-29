@@ -237,7 +237,9 @@ describe('phase comes from the wall clock', () => {
     })
     const a = make(-200)
     const b = make(300)
-    e.wrap.getAnimations = () => [a, b]
+    // a row rebuilt before the animation started cancels it: `ready` rejects with AbortError, which must not escape
+    const gone = { ...make(-200), ready: Promise.reject(new DOMException('The user aborted a request.', 'AbortError')) }
+    e.wrap.getAnimations = () => [a, b, gone]
     rig.swap(e.row, false)
     await rig.flush()
     expect(a.currentTime).toBe(800)

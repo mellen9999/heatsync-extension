@@ -135,7 +135,7 @@ function hsSpriteTry(img, wrap, orig) {
  */
 function hsSpriteLiftSeek(wrap) {
   const anims = wrap.getAnimations?.({ subtree: true }) || []
-  Promise.all(anims.map((a) => a.ready)).then(() => {
+  Promise.all(anims.map((a) => a.ready.catch(() => {}))).then(() => {
     for (const a of anims) {
       const d = a.effect?.getTiming().duration
       if (d > 0 && a.currentTime < 0) a.currentTime += d * Math.ceil(-a.currentTime / d)

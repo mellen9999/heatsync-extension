@@ -1,5 +1,18 @@
 # changelog
 
+## [1.7.157] — 2026-11-28
+
+### added
+- **push alerts are your choice** (chrome, edge, opera) — nothing turns on by itself any more. settings › notifs › alerts has a "push alerts" switch, off until you click it; off also removes you from the server. if you already had push, it stays on and the switch shows it.
+- **pick who gets a went-live alert** — "all channels" or "only picked channels"; pick a channel in its tab's edit panel. one alert per stream, even with several tabs open. the site uses the same list.
+- **send again to the platform that refused** — in a merged tab, a line kick (or youtube) refused while twitch took it stays on the line as failed; its menu sends it again to that platform only.
+
+### fixed
+- **copies of an animated emote play in step** — every copy of the same emote is on the same frame, even when the chat doesn't scroll, after a chatter's emotes load, and for a copy that arrives late.
+- **tab offers an emote once** — your saved copy of the room's emote no longer shows up beside the room's (HUGG, hugahomie).
+- **a renamed 7tv emote shows its new name** and the room says so.
+- **a lapsed sign-in keeps your push alerts** — only pressing sign out turns them off; the same account signing back in gets them back.
+
 ## [1.7.156] — 2026-11-28
 
 ### added

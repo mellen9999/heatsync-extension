@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "megemlítettek egy posztban"
   },
+  "mc_mention_go": {
+    "message": "ugrás a sorra"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ nincs megnyitva tabként",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "az a sor kigördült a tabjából"
+  },
   "mc_tabmode_fixed": {
     "message": "ez a lap fix"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k mozgás · enter ugrás a sorra · r válasz · esc kilépés",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "vizuális · $N$ kijelölve · j k bővít · y másol · a linkek · q idéz · b könyvjelző · m némít · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "műveleti menü"
+  },
+  "mc_set_h_row_mention": {
+    "message": "említések: ugrás a sorra"
   },
   "mc_set_h_row_reply": {
     "message": "válasz"

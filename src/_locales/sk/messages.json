@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "spomenuli ťa v príspevku"
   },
+  "mc_mention_go": {
+    "message": "na riadok"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ nie je otvorený ako karta",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "ten riadok sa vyrolovala zo svojej karty"
+  },
   "mc_tabmode_fixed": {
     "message": "táto karta sa nedá meniť"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k posun · enter na riadok · r odpovedať · esc odísť",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "vizuálny · vybraných $N$ · j k rozšíriť · y kopírovať · a odkazy · q citovať · b záložka · m stlmiť · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "ponuka akcií"
+  },
+  "mc_set_h_row_mention": {
+    "message": "zmienky: na riadok"
   },
   "mc_set_h_row_reply": {
     "message": "odpovedať"

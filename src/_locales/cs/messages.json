@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "zmínili tě v příspěvku"
   },
+  "mc_mention_go": {
+    "message": "na řádek"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ není otevřen jako tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "ten řádek už odrolovaný ze svého tabu"
+  },
   "mc_tabmode_fixed": {
     "message": "ten tab nejde změnit"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k pohyb · enter na řádek · r odpovědět · esc opustit",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "vizuální · vybráno $N$ · j k rozšířit · y kopírovat · a odkazy · q citovat · b záložka · m ztlumit · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu akcí"
+  },
+  "mc_set_h_row_mention": {
+    "message": "zmínky: na řádek"
   },
   "mc_set_h_row_reply": {
     "message": "odpovědět"

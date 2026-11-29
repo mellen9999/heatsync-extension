@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "kamu di-mention di sebuah postingan"
   },
+  "mc_mention_go": {
+    "message": "ke baris"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ tidak dibuka sebagai tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "baris itu sudah tergulir keluar dari tab-nya"
+  },
   "mc_tabmode_fixed": {
     "message": "tab itu bawaan"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k pindah · enter ke baris · r balas · esc keluar",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visual · $N$ dipilih · j k perluas · y salin · a tautan · q kutip · b markah · m bisukan · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu aksi"
+  },
+  "mc_set_h_row_mention": {
+    "message": "mention: ke baris"
   },
   "mc_set_h_row_reply": {
     "message": "balas"

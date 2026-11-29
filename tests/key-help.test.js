@@ -68,6 +68,7 @@ describe('the help pane', () => {
       ['j k', 'move'],
       ['g G', 'first / last'],
       ['enter', 'actions menu'],
+      ['enter', 'mentions: go to line'],
       ['r', 'reply'],
       ['esc', 'leave'],
     ])
@@ -135,6 +136,7 @@ describe('in every language', () => {
     'mc_set_h_tab_cycle',
     'mc_set_h_rows',
     'mc_set_h_row_menu',
+    'mc_set_h_row_mention',
     'mc_set_h_row_reply',
     'mc_set_h_row_leave',
     'cs_vi_cheatsheet_rows',

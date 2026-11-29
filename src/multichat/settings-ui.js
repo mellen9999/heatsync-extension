@@ -991,6 +991,7 @@ const _SET_HELP_ROWS = [
   ['j k', 'mc_set_h_move'],
   ['g G', 'mc_set_h_first_last'],
   ['enter', 'mc_set_h_row_menu'],
+  ['enter', 'mc_set_h_row_mention'],
   ['r', 'mc_set_h_row_reply'],
   ['esc', 'mc_set_h_row_leave'],
 ]

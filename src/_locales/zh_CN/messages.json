@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "你在帖子中被提及"
   },
+  "mc_mention_go": {
+    "message": "转到该消息"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ 未作为标签页打开",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "该消息已滚出其标签页"
+  },
   "mc_tabmode_fixed": {
     "message": "该标签页为内置标签页"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k 移动 · enter 转到该消息 · r 回复 · esc 退出",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "可视 · 已选 $N$ · j k 扩展 · y 复制 · a 链接 · q 引用 · b 书签 · m 静音 · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "操作菜单"
+  },
+  "mc_set_h_row_mention": {
+    "message": "提及: 转到该消息"
   },
   "mc_set_h_row_reply": {
     "message": "回复"

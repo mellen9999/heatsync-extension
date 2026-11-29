@@ -483,8 +483,11 @@
        black text), the same token as the tab-mode rover and the picker cursor.
        Reverse video over the WHOLE row: every colour inside it (names, paints,
        links, badges' text) goes black, or a cyan or yellow name would vanish on
-       the cyan plate. Emotes and badge images are pictures and keep theirs. */
+       the cyan plate. Emotes and badge images are pictures and keep theirs.
+       The line a mentions jump lands on (mention-jump.js) wears the same invert for a moment:
+       one look, no colour of its own, no motion. */
     .hs-mc-msg.hs-mc-row-cursor,
+    .hs-mc-msg.hs-mc-jumped,
     .hs-feed-msg.hs-mc-row-cursor {
       background: var(--hs-sel) !important;
       color: var(--hs-sel-fg) !important;
@@ -502,12 +505,16 @@
     .hs-hint .hs-hint-typed { text-decoration: underline; }
     .hs-mc-row-cursor *,
     .hs-mc-row-cursor *::before,
-    .hs-mc-row-cursor *::after {
+    .hs-mc-row-cursor *::after,
+    .hs-mc-jumped *,
+    .hs-mc-jumped *::before,
+    .hs-mc-jumped *::after {
       color: var(--hs-sel-fg) !important;
       -webkit-text-fill-color: var(--hs-sel-fg) !important;
       text-shadow: none !important;
     }
-    .hs-mc-row-cursor .hs-mc-user { background-image: none !important; }
+    .hs-mc-row-cursor .hs-mc-user,
+    .hs-mc-jumped .hs-mc-user { background-image: none !important; }
     /* Cleared (timed out / banned / msg deleted) — grey but READABLE, no
        strikethrough. That is the third-party convention (ffz/bttv/7tv): a mod
        needs to see what was actually said, and a line through it fights the

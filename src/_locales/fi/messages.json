@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "sinut mainittiin postauksessa"
   },
+  "mc_mention_go": {
+    "message": "siirry riville"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ ei ole auki välilehtenä",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "tuo rivi on vieriytynyt pois välilehdeltä"
+  },
   "mc_tabmode_fixed": {
     "message": "tämä välilehti on kiinteä"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k liiku · enter siirry riville · r vastaa · esc poistu",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visuaalinen · $N$ valittu · j k laajenna · y kopioi · a linkit · q lainaa · b kirjanmerkki · m mykistä · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "toimintovalikko"
+  },
+  "mc_set_h_row_mention": {
+    "message": "maininnat: siirry riville"
   },
   "mc_set_h_row_reply": {
     "message": "vastaa"

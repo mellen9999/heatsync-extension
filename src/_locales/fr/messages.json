@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "tu as été mentionné dans un post"
   },
+  "mc_mention_go": {
+    "message": "aller à la ligne"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ n'est pas ouvert en onglet",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "cette ligne est sortie de son onglet"
+  },
   "mc_tabmode_fixed": {
     "message": "cet onglet est fixe"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k déplacer · enter aller à la ligne · r répondre · esc quitter",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visuel · $N$ sélectionnées · j k étendre · y copier · a liens · q citer · b favori · m masquer · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu d'actions"
+  },
+  "mc_set_h_row_mention": {
+    "message": "mentions: aller à la ligne"
   },
   "mc_set_h_row_reply": {
     "message": "répondre"

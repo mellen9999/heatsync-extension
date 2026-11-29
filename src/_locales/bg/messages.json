@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "спомениха те в пост"
   },
+  "mc_mention_go": {
+    "message": "към реда"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ не е отворен като таб",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "този ред е излязъл от своя таб"
+  },
   "mc_tabmode_fixed": {
     "message": "този таб не може да се променя"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k движение · enter към реда · r отговори · esc излез",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "визуално · избрани $N$ · j k разшири · y копирай · a връзки · q цитирай · b отметка · m заглуши · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "меню с действия"
+  },
+  "mc_set_h_row_mention": {
+    "message": "споменавания: към реда"
   },
   "mc_set_h_row_reply": {
     "message": "отговори"

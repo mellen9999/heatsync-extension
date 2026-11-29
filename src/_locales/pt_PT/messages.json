@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "mencionaram-te numa publicação"
   },
+  "mc_mention_go": {
+    "message": "ir para a linha"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ não está aberto como separador",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "essa linha já saiu do seu separador"
+  },
   "mc_tabmode_fixed": {
     "message": "esse separador é fixo"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k mover · enter ir para a linha · r responder · esc sair",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visual · $N$ selecionadas · j k estender · y copiar · a ligações · q citar · b marcador · m silenciar · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu de ações"
+  },
+  "mc_set_h_row_mention": {
+    "message": "menções: ir para a linha"
   },
   "mc_set_h_row_reply": {
     "message": "responder"

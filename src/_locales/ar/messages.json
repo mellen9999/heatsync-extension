@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "تمت الإشارة إليك في منشور"
   },
+  "mc_mention_go": {
+    "message": "اذهب إلى السطر"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ غير مفتوح كتبويب",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "خرج هذا السطر من تبويبه"
+  },
   "mc_tabmode_fixed": {
     "message": "هذا التبويب ثابت"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k تحريك · enter اذهب إلى السطر · r رد · esc خروج",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "تحديد · $N$ محدد · j k تمديد · y نسخ · a روابط · q اقتباس · b إشارة مرجعية · m كتم · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "قائمة الإجراءات"
+  },
+  "mc_set_h_row_mention": {
+    "message": "إشارات: اذهب إلى السطر"
   },
   "mc_set_h_row_reply": {
     "message": "رد"

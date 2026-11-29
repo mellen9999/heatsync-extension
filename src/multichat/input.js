@@ -2763,6 +2763,8 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     })
   }
   if (modLead.length) items.unshift(...modLead, 'sep')
+  const jumpItem = mentionJumpItem(msg) // a mentions row: go to where it was said
+  if (jumpItem) items.unshift(jumpItem, 'sep')
   showHsCtxMenu(x, y, username, items, { keyboard })
   // Async warm-up: cache miss or stale → fetch fresh and patch the menu's
   // follow/block labels in place. Survives the typical case where the user's

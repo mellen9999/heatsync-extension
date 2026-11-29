@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "na-mention ka sa isang post"
   },
+  "mc_mention_go": {
+    "message": "pumunta sa linya"
+  },
+  "mc_mention_not_open": {
+    "message": "hindi bukas bilang tab ang $ROOM$",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "nawala na sa tab nito ang linyang iyon"
+  },
   "mc_tabmode_fixed": {
     "message": "built-in ang tab na iyon"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k lipat · enter pumunta sa linya · r sagot · esc umalis",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visual · $N$ napili · j k palawakin · y kopyahin · a mga link · q sipi · b bookmark · m i-mute · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu ng aksyon"
+  },
+  "mc_set_h_row_mention": {
+    "message": "mentions: pumunta sa linya"
   },
   "mc_set_h_row_reply": {
     "message": "sagot"

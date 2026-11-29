@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "te mencionaron en una publicación"
   },
+  "mc_mention_go": {
+    "message": "ir a la línea"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ no está abierto como pestaña",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "esa línea ya salió de su pestaña"
+  },
   "mc_tabmode_fixed": {
     "message": "esa pestaña es fija"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k mover · enter ir a la línea · r responder · esc salir",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visual · $N$ seleccionadas · j k extender · y copiar · a enlaces · q citar · b marcador · m silenciar · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menú de acciones"
+  },
+  "mc_set_h_row_mention": {
+    "message": "menciones: ir a la línea"
   },
   "mc_set_h_row_reply": {
     "message": "responder"

@@ -911,6 +911,7 @@ const MULTICHAT_MODULES = [
   'overlay-keys.js',
   'row-mode.js',
   'row-vim.js',
+  'mention-jump.js',
   'sr-announce.js',
   'filter-rules.js',
   'filter-rules-legacy.js',

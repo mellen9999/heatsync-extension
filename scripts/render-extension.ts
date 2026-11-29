@@ -36,6 +36,7 @@ import { gifsTabCheck } from './render/gifs'
 import { kickModCheck } from './render/kick-mod'
 import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
+import { mentionJumpCheck } from './render/mention-jump'
 import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
@@ -137,6 +138,11 @@ try {
   // key, a tab's "move" items, and the screen reader modes. All of it is focus,
   // paint and key handling — nothing a grep of the source can vouch for.
   await section('rowKeysCheck', () => rowKeysCheck())
+
+  // ── a mention goes to the line it was said in ────────────────────────────
+  // Click, Enter in row mode and the row menu each open the room's tab with the line scrolled
+  // into view and marked in reverse video. Where it sits and what paints it are layout.
+  await section('mentionJumpCheck', () => mentionJumpCheck())
 
   // ── the first-run tour card ───────────────────────────────────────────────
   // A fresh profile is a first run: the card must be there, change the real

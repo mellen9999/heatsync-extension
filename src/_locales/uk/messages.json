@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "тебе згадали в пості"
   },
+  "mc_mention_go": {
+    "message": "до рядка"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ не відкрито як вкладку",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "цей рядок уже прокрутився з вкладки"
+  },
   "mc_tabmode_fixed": {
     "message": "цю вкладку не можна змінити"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k перехід · enter до рядка · r відповісти · esc вийти",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "виділення · вибрано $N$ · j k розширити · y копіювати · a посилання · q цитата · b закладка · m заглушити · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "меню дій"
+  },
+  "mc_set_h_row_mention": {
+    "message": "згадки: до рядка"
   },
   "mc_set_h_row_reply": {
     "message": "відповісти"

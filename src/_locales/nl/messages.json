@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "je bent vermeld in een post"
   },
+  "mc_mention_go": {
+    "message": "naar de regel"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ is niet geopend als tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "die regel is uit zijn tab weggescrold"
+  },
   "mc_tabmode_fixed": {
     "message": "die tab is vast"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k verplaatsen · enter naar de regel · r reageren · esc verlaten",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visueel · $N$ geselecteerd · j k uitbreiden · y kopiëren · a links · q citeren · b bladwijzer · m dempen · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "actiemenu"
+  },
+  "mc_set_h_row_mention": {
+    "message": "vermeldingen: naar de regel"
   },
   "mc_set_h_row_reply": {
     "message": "reageren"

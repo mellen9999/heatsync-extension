@@ -49,7 +49,7 @@ beforeEach(() => {
     '<div id="hs-mc-overlay"><div id="hs-mc-messages"></div><textarea id="hs-mc-input"></textarea></div><a id="elsewhere" href="#">x</a>'
   // happy-dom lays nothing out: say the list is on screen
   doc.getElementById('hs-mc-messages').getClientRects = () => [{}]
-  calls = { status: [], dismissed: [], replied: [], detached: [], menu: [] }
+  calls = { status: [], dismissed: [], replied: [], detached: [], menu: [], jumped: [] }
   ctl = new AbortController()
   win.__hsViDetachNow = (el) => calls.detached.push(el)
   api = new Function(
@@ -61,10 +61,12 @@ beforeEach(() => {
     'HsNotifs',
     'rowReplyState',
     'setReplyState',
+    'mentionLineOf',
+    'mentionJump',
     `
     let currentTab = 'chan' // the bundle's live tab name; tests move it through setTab
     ${SRC}
-    return { setTab: (v) => { currentTab = v }, enterRowMode, exitRowMode, rowModeActive, toggleRowMode, handleRowModeKey, initRowMode, initOverlayKeys, initOwnedKeyups, rowModeRows }
+    return { setTab: (v) => { currentTab = v }, tab: () => currentTab, enterRowMode, exitRowMode, rowModeActive, toggleRowMode, handleRowModeKey, initRowMode, initOverlayKeys, initOwnedKeyups, rowModeRows }
     `,
   )(
     doc,
@@ -80,6 +82,12 @@ beforeEach(() => {
     (s) => {
       calls.replied.push(s)
       doc.getElementById('hs-mc-input').focus() // what the real one does
+    },
+    // mention-jump.js: a row is a mention when the test says so and the tab is the mentions tab
+    (row) => (api?.tab() === 'mentions' && row?.dataset?.mention ? { id: row.dataset.msgKey } : null),
+    (row) => {
+      calls.jumped.push(row.dataset.msgKey)
+      return Promise.resolve(true)
     },
   )
   api.initOverlayKeys(ctl.signal)
@@ -229,6 +237,47 @@ describe('the actions', () => {
     api.enterRowMode()
     press('Enter')
     expect(lastStatus()).toBe('nothing to do on this row')
+  })
+
+  test('enter on a mention goes to the line it was said in, not to its menu', () => {
+    api.setTab('mentions')
+    const rows = [addRow('a'), addRow('b')]
+    rows[0].dataset.mention = '1'
+    rows[1].dataset.mention = '1'
+    doc.getElementById('hs-mc-messages').addEventListener('contextmenu', (e) => {
+      calls.menu.push(e.target)
+      e.preventDefault()
+    })
+    api.enterRowMode()
+    press('k')
+    press('Enter')
+    expect(calls.jumped).toEqual(['a'])
+    expect(calls.menu).toEqual([])
+  })
+
+  test('the mentions tab says what enter does there; every other tab keeps the menu line', () => {
+    addRow('a')
+    api.setTab('mentions')
+    api.enterRowMode()
+    expect(lastStatus()).toBe('1/1 · j k move · enter go to line · r reply · v select · f hints · esc leave')
+    api.exitRowMode()
+    api.setTab('chan')
+    api.enterRowMode()
+    expect(lastStatus()).toBe('1/1 · j k move · enter actions · r reply · v select · f hints · esc leave')
+  })
+
+  test('enter on a chat row of a channel tab still opens its menu', () => {
+    const row = addRow('a')
+    row.dataset.mention = '1' // a row that would jump on the mentions tab
+    let opened = 0
+    doc.getElementById('hs-mc-messages').addEventListener('contextmenu', (e) => {
+      opened++
+      e.preventDefault()
+    })
+    api.enterRowMode()
+    press('Enter')
+    expect(opened).toBe(1)
+    expect(calls.jumped).toEqual([])
   })
 
   test('while the menu is open, the menu owns the keys: j does not move the cursor', () => {

@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "bir gönderide senden bahsedildi"
   },
+  "mc_mention_go": {
+    "message": "satıra git"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ sekme olarak açık değil",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "o satır kendi sekmesinden kayıp gitti"
+  },
   "mc_tabmode_fixed": {
     "message": "bu sekme sabit"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k git · enter satıra git · r yanıtla · esc çık",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "görsel · $N$ seçili · j k genişlet · y kopyala · a bağlantılar · q alıntıla · b yer imi · m sessize al · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "işlem menüsü"
+  },
+  "mc_set_h_row_mention": {
+    "message": "bahsetmeler: satıra git"
   },
   "mc_set_h_row_reply": {
     "message": "yanıtla"

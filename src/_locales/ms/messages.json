@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "anda disebut dalam hantaran"
   },
+  "mc_mention_go": {
+    "message": "ke baris"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ tidak dibuka sebagai tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "baris itu telah tergulung keluar dari tabnya"
+  },
   "mc_tabmode_fixed": {
     "message": "tab itu terbina dalam"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k gerak · enter ke baris · r balas · esc keluar",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visual · $N$ dipilih · j k panjang · y salin · a pautan · q petik · b penanda · m senyap · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu tindakan"
+  },
+  "mc_set_h_row_mention": {
+    "message": "sebutan: ke baris"
   },
   "mc_set_h_row_reply": {
     "message": "balas"

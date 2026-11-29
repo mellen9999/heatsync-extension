@@ -558,6 +558,23 @@ let editingChannel = false
 
 // Track scroll state for "new messages" button
 let isScrolledUp = false
+// The reader's own pause: the list stops following the tail and the pill says how to get back. The
+// scroll listeners come here, and so does a jump to a line (mention-jump.js).
+function pauseFollow() {
+  if (hoverHeld) {
+    hoverHeld = false
+    isScrolledUp = false
+  }
+  if (isScrolledUp) return
+  isScrolledUp = true
+  const pill = document.getElementById('hs-mc-new-msgs')
+  if (!pill) return
+  pill.innerHTML =
+    newMessageCount > 0
+      ? `<span class="hs-arrow-down">▼</span> ${t('mc_new_messages', [String(Number(newMessageCount) || 0)])}`
+      : `<span class="hs-arrow-down">▼</span> ${t('mc_resume')}`
+  pill.style.display = 'flex'
+}
 // Pointer resting on an emote/name/badge: the feed is frozen (isScrolledUp) but this is
 // not a reader's scroll-up, so renders during it never raise the "N new" button.
 let hoverHeld = false
@@ -1148,18 +1165,7 @@ function createOverlay() {
     let _hoverRelease = null
     const setPaused = (paused) => {
       if (paused) {
-        if (hoverHeld) {
-          hoverHeld = false
-          isScrolledUp = false
-        }
-        if (!isScrolledUp) {
-          isScrolledUp = true
-          newBtn.innerHTML =
-            newMessageCount > 0
-              ? `<span class="hs-arrow-down">▼</span> ${t('mc_new_messages', [String(Number(newMessageCount) || 0)])}`
-              : `<span class="hs-arrow-down">▼</span> ${t('mc_resume')}`
-          newBtn.style.display = 'flex'
-        }
+        pauseFollow()
       } else {
         if (isScrolledUp) {
           isScrolledUp = false
@@ -2434,6 +2440,7 @@ function cycleTab(fwd) {
 initOverlayKeys(mcSignal)
 initOwnedKeyups(mcSignal)
 initRowMode(mcSignal)
+initMentionJump(mcSignal)
 registerOverlayKey('f', () => openFollowsView())
 document.addEventListener('keydown', followsKeyHandler, { capture: true, signal: mcSignal })
 registerOverlayKey('/', () => focusLiveSearch())

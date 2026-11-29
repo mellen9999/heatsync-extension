@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "ai primit o mențiune într-o postare"
   },
+  "mc_mention_go": {
+    "message": "la linie"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ nu e deschis ca tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "linia aceea a ieșit din tabul ei"
+  },
   "mc_tabmode_fixed": {
     "message": "acel tab e fix"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k mutare · enter la linie · r răspunde · esc ieșire",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "vizual · $N$ selectate · j k extinde · y copiază · a linkuri · q citează · b semn de carte · m dezactivează sunetul · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "meniu de acțiuni"
+  },
+  "mc_set_h_row_mention": {
+    "message": "mențiuni: la linie"
   },
   "mc_set_h_row_reply": {
     "message": "răspunde"

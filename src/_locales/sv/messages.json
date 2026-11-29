@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "du omnämndes i ett inlägg"
   },
+  "mc_mention_go": {
+    "message": "gå till raden"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ är inte öppen som flik",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "den raden har scrollat ut ur sin flik"
+  },
   "mc_tabmode_fixed": {
     "message": "den fliken är fast"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k flytta · enter gå till raden · r svara · esc lämna",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visuell · $N$ markerade · j k utöka · y kopiera · a länkar · q citera · b bokmärke · m tysta · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "åtgärdsmeny"
+  },
+  "mc_set_h_row_mention": {
+    "message": "omnämnanden: gå till raden"
   },
   "mc_set_h_row_reply": {
     "message": "svara"

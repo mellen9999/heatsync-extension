@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "पोस्ट में तुम्हारा मेन्शन"
   },
+  "mc_mention_go": {
+    "message": "लाइन पर जाएँ"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ टैब के रूप में खुला नहीं है",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "वो लाइन अपने टैब से स्क्रॉल होकर निकल गई"
+  },
   "mc_tabmode_fixed": {
     "message": "यह टैब स्थायी है"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k हिलाओ · enter लाइन पर जाएँ · r जवाब · esc बाहर",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "विज़ुअल · $N$ चुनी गईं · j k बढ़ाएँ · y कॉपी · a लिंक · q उद्धरण · b बुकमार्क · m म्यूट · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "एक्शन मेनू"
+  },
+  "mc_set_h_row_mention": {
+    "message": "मेन्शन: लाइन पर जाएँ"
   },
   "mc_set_h_row_reply": {
     "message": "जवाब"

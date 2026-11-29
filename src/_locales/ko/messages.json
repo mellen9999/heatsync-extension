@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "게시물에서 나를 멘션함"
   },
+  "mc_mention_go": {
+    "message": "해당 줄로 이동"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$은(는) 탭으로 열려 있지 않음",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "그 줄은 탭에서 스크롤로 밀려남"
+  },
   "mc_tabmode_fixed": {
     "message": "이 탭은 변경할 수 없음"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k 이동 · enter 해당 줄로 이동 · r 답글 · esc 나가기",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "비주얼 · $N$개 선택 · j k 확장 · y 복사 · a 링크 · q 인용 · b 북마크 · m 음소거 · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "작업 메뉴"
+  },
+  "mc_set_h_row_mention": {
+    "message": "멘션: 해당 줄로 이동"
   },
   "mc_set_h_row_reply": {
     "message": "답글"

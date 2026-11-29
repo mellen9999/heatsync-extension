@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "投稿でメンションされた"
   },
+  "mc_mention_go": {
+    "message": "その行へ移動"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ はタブとして開いていません",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "その行はタブからスクロールアウトしました"
+  },
   "mc_tabmode_fixed": {
     "message": "このタブは変更できない"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k 移動 · enter その行へ移動 · r 返信 · esc 終了",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "ビジュアル · $N$ 件選択 · j k 範囲拡大 · y コピー · a リンク · q 引用 · b ブックマーク · m ミュート · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "操作メニュー"
+  },
+  "mc_set_h_row_mention": {
+    "message": "メンション: その行へ移動"
   },
   "mc_set_h_row_reply": {
     "message": "返信"

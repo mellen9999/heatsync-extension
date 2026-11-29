@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "הוזכרת בפוסט"
   },
+  "mc_mention_go": {
+    "message": "עבור לשורה"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ לא פתוח כלשונית",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "השורה הזו גללה אל מחוץ ללשונית שלה"
+  },
   "mc_tabmode_fixed": {
     "message": "הלשונית הזו קבועה"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k הזזה · enter עבור לשורה · r השב · esc יציאה",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "חזותי · $N$ נבחרו · j k הרחב · y העתק · a קישורים · q ציטוט · b סימנייה · m השתק · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "תפריט פעולות"
+  },
+  "mc_set_h_row_mention": {
+    "message": "אזכורים: עבור לשורה"
   },
   "mc_set_h_row_reply": {
     "message": "השב"

@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "bạn được nhắc đến trong một bài đăng"
   },
+  "mc_mention_go": {
+    "message": "đến dòng"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ chưa mở thành tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "dòng đó đã trôi khỏi tab của nó"
+  },
   "mc_tabmode_fixed": {
     "message": "tab này là tab có sẵn"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k di chuyển · enter đến dòng · r trả lời · esc thoát",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "trực quan · đã chọn $N$ · j k mở rộng · y sao chép · a liên kết · q trích dẫn · b đánh dấu · m tắt tiếng · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu thao tác"
+  },
+  "mc_set_h_row_mention": {
+    "message": "nhắc đến: đến dòng"
   },
   "mc_set_h_row_reply": {
     "message": "trả lời"

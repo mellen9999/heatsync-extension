@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "wspomniano o tobie w poście"
   },
+  "mc_mention_go": {
+    "message": "do linii"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ nie jest otwarty jako karta",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "ta linia wyszła poza swoją kartę"
+  },
   "mc_tabmode_fixed": {
     "message": "tej karty nie można zmienić"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k przesuń · enter do linii · r odpowiedz · esc wyjdź",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "wizualny · zaznaczono $N$ · j k rozszerz · y kopiuj · a linki · q cytuj · b zakładka · m wycisz · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "menu akcji"
+  },
+  "mc_set_h_row_mention": {
+    "message": "wzmianki: do linii"
   },
   "mc_set_h_row_reply": {
     "message": "odpowiedz"

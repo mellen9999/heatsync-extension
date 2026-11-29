@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "你在貼文中被提及"
   },
+  "mc_mention_go": {
+    "message": "前往該行"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ 未以分頁開啟",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "該行已捲出其分頁"
+  },
   "mc_tabmode_fixed": {
     "message": "該分頁為內建分頁"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k 移動 · enter 前往該行 · r 回覆 · esc 離開",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "視覺 · 已選 $N$ · j k 延伸 · y 複製 · a 連結 · q 引用 · b 書籤 · m 靜音 · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "操作選單"
+  },
+  "mc_set_h_row_mention": {
+    "message": "提及: 前往該行"
   },
   "mc_set_h_row_reply": {
     "message": "回覆"

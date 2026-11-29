@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "คุณถูกกล่าวถึงในโพสต์"
   },
+  "mc_mention_go": {
+    "message": "ไปที่ข้อความ"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ ไม่ได้เปิดเป็นแท็บ",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "ข้อความนั้นเลื่อนพ้นแท็บของมันแล้ว"
+  },
   "mc_tabmode_fixed": {
     "message": "แท็บนี้แก้ไขไม่ได้"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k เลื่อน · enter ไปที่ข้อความ · r ตอบกลับ · esc ออก",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "ภาพ · เลือก $N$ · j k ขยาย · y คัดลอก · a ลิงก์ · q อ้างอิง · b บุ๊กมาร์ก · m ปิดเสียง · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "เมนูการกระทำ"
+  },
+  "mc_set_h_row_mention": {
+    "message": "การกล่าวถึง: ไปที่ข้อความ"
   },
   "mc_set_h_row_reply": {
     "message": "ตอบกลับ"

@@ -6766,6 +6766,20 @@
   "mc_mention_in_post": {
     "message": "σε ανέφεραν σε μια ανάρτηση"
   },
+  "mc_mention_go": {
+    "message": "μετάβαση στη γραμμή"
+  },
+  "mc_mention_not_open": {
+    "message": "το $ROOM$ δεν είναι ανοιχτό ως καρτέλα",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "αυτή η γραμμή βγήκε από την καρτέλα της"
+  },
   "mc_tabmode_fixed": {
     "message": "αυτή η καρτέλα είναι σταθερή"
   },
@@ -7054,6 +7068,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k μετακίνηση · enter μετάβαση στη γραμμή · r απάντηση · esc έξοδος",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "οπτική · $N$ επιλεγμένα · j k επέκταση · y αντιγραφή · a συνδέσμοι · q παράθεση · b σελιδοδείκτης · m σίγαση · esc",
     "placeholders": {
@@ -7158,6 +7183,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "μενού ενεργειών"
+  },
+  "mc_set_h_row_mention": {
+    "message": "αναφορές: μετάβαση στη γραμμή"
   },
   "mc_set_h_row_reply": {
     "message": "απάντηση"

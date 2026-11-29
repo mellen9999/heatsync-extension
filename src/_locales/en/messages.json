@@ -6784,6 +6784,20 @@
   "mc_mention_in_post": {
     "message": "you were mentioned in a post"
   },
+  "mc_mention_go": {
+    "message": "go to line"
+  },
+  "mc_mention_not_open": {
+    "message": "$ROOM$ is not open as a tab",
+    "placeholders": {
+      "room": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mention_gone": {
+    "message": "that line has scrolled out of its tab"
+  },
   "mc_tabmode_fixed": {
     "message": "that tab is fixed"
   },
@@ -7072,6 +7086,17 @@
       }
     }
   },
+  "mc_rowmode_status_mentions": {
+    "message": "$POS$/$TOTAL$ · j k move · enter go to line · r reply · v select · f hints · esc leave",
+    "placeholders": {
+      "pos": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_vis_status": {
     "message": "visual · $N$ selected · j k stretch · y copy · a links · q quote · b bookmark · m mute · esc",
     "placeholders": {
@@ -7176,6 +7201,9 @@
   },
   "mc_set_h_row_menu": {
     "message": "actions menu"
+  },
+  "mc_set_h_row_mention": {
+    "message": "mentions: go to line"
   },
   "mc_set_h_row_reply": {
     "message": "reply"

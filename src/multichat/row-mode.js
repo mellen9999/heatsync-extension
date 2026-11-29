@@ -5,7 +5,8 @@
 //   <Space> r (vi) or alt+r     enter from the composer, or from anywhere
 //   j k  ↓ ↑                    move the cursor one row
 //   g G  home end               first / last row
-//   enter                       that row's action menu (the right-click menu)
+//   enter                       that row's action menu (the right-click menu); on a mention,
+//                               the line it was said in (mention-jump.js)
 //   r                           reply to that row
 //   esc, alt+r                  leave
 //
@@ -100,7 +101,8 @@ function _rowModeLand(row, rows, { focus = true } = {}) {
     } catch (_) {}
   }
   row.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
-  _rowModeStatus(t('mc_rowmode_status', [String(_rowMode.index + 1), String(rows ? rows.length : 1)]))
+  const status = currentTab === 'mentions' ? 'mc_rowmode_status_mentions' : 'mc_rowmode_status' // Enter goes to the line there
+  _rowModeStatus(t(status, [String(_rowMode.index + 1), String(rows ? rows.length : 1)]))
 }
 
 // The list was re-rendered or trimmed under the cursor: find the row again.
@@ -295,7 +297,9 @@ function handleRowModeKey(e) {
     return true
   }
   if (k === 'Enter') {
-    _rowModeOpenMenu(_rowMode.row)
+    // a mention goes where it was said (mention-jump.js); its menu is the right-click one
+    if (mentionLineOf(_rowMode.row)) mentionJump(_rowMode.row)
+    else _rowModeOpenMenu(_rowMode.row)
     return true
   }
   if (k === 'r') {

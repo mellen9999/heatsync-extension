@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.158] — 2026-11-29
+
+### fixed
+- **no "kick not logged in" on every send** — a merged tab with a platform you're not logged in to says so once, then sends to the others quietly; log in and it's back on the next send. a line a platform really refused still stays on the line with "send again".
+
 ## [1.7.157] — 2026-11-28
 
 ### added

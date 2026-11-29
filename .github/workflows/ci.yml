@@ -79,6 +79,11 @@ jobs:
       # output (the concatenation is what actually has to resolve) and holds
       # the crash-class errors at zero. `build` above already produced
       # dist/chrome, so this only runs tsc.
+      # checkJs over all of src/ (multichat included), counted per dir against
+      # scripts/checkjs-baseline.json. The count only falls; lower the file when it does.
+      - name: checkJs error ratchet
+        run: node scripts/check-checkjs-ratchet.mjs
+
       - name: Built-extension crash-class typecheck
         run: node scripts/type-signal.mjs
 

@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "checkJs": true, "noEmit": true, "strict": false },
+  "include": ["types/**/*.d.ts", "src/**/*.js"],
+  "exclude": ["node_modules/**", "chrome/**", "dist/**"]
+}

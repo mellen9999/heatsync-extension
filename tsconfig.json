@@ -22,6 +22,7 @@
     "tools/**/*.js"
   ],
   "exclude": [
+    "types/checkjs/**",
     "dist/**",
     "node_modules/**",
     "src/multichat/**",

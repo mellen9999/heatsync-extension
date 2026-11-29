@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes types/bundle-globals.d.ts: build.js strips `export` from src/lib,
+ * Writes types/checkjs/bundle-globals.d.ts: build.js strips `export` from src/lib,
  * multichat, content and background and concatenates them into each bundle, so
  * every named export is a bare global to its siblings. tsc sees the files as
  * separate modules and reports each use as "cannot find name". This declares
@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import ts from 'typescript'
 
-const OUT = 'types/bundle-globals.d.ts'
+const OUT = 'types/checkjs/bundle-globals.d.ts'
 const DIRS = ['lib', 'multichat', 'content', 'background']
 const files = DIRS.flatMap((d) => readdirSync(`src/${d}`).filter((f) => f.endsWith('.js')).sort().map((f) => `${d}/${f}`))
 const program = ts.createProgram(files.map((f) => `src/${f}`), { allowJs: true, checkJs: false, noEmit: true, skipLibCheck: true })
@@ -35,7 +35,7 @@ for (const f of files) {
     // two files exporting one name never share a bundle, so neither is the global
     if (seen.has(name)) { dupes.add(name); continue }
     seen.set(name, f)
-    lines.push(`declare const ${name}: typeof import('../src/${f}').${name}`)
+    lines.push(`declare const ${name}: typeof import('../../src/${f}').${name}`)
   }
 }
 for (const d of dupes) lines.splice(lines.findIndex((l) => l.startsWith(`declare const ${d}:`)), 1)

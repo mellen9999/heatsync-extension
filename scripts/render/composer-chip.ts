@@ -97,7 +97,12 @@ export async function composerChipCheck() {
     await c.route(PLATFORMS[0].glob, (r: any) =>
       r.fulfill({ status: 200, contentType: 'text/html', body: fixtureHtml(PLATFORMS[0].body) }),
     )
+    // Signed in to heatsync.org too. Without that cookie the background's once-a-minute inventory poll finds no
+    // account twice running, clears the owned set and tells every tab, and the seeded names stop turning into
+    // chips: the sweep below outlasts two polls on a loaded runner, which is the whole of the CI wedge. With it,
+    // the poll's request is aborted by the route above and the warm set is kept, as it is for a real signed-in user.
     await c.addCookies([
+      { name: 'auth', value: 'harnesstoken0000', domain: 'heatsync.org', path: '/', secure: true },
       { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
       { name: 'login', value: 'probeuser', domain: '.twitch.tv', path: '/', secure: true },
     ])
@@ -294,7 +299,22 @@ export async function composerChipCheck() {
         }),
         5000,
       ).catch((e: Error) => ({ unreadable: e.message }))
-      return JSON.stringify(st)
+      // the owned set the box turns names into chips from lives in storage: is it still there
+      const inv = await within(
+        'chip check: reading the stored inventory',
+        (async () => {
+          const q = await c.newPage()
+          try {
+            await q.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
+            // @ts-ignore — extension page
+            return await q.evaluate(async () => ((await chrome.storage.local.get('emote_inventory')).emote_inventory || []).map((e: any) => e.name))
+          } finally {
+            await q.close()
+          }
+        })(),
+        10_000,
+      ).catch((e: Error) => `unreadable: ${e.message}`)
+      return JSON.stringify({ ...st, inventory: inv })
     }
     for (const pic of ['LICK', 'SQUARE', 'SLIM']) {
       for (const [where, line] of places) {

@@ -3302,7 +3302,11 @@ function updateSendTag() {
   if (!tag) return
   const ch = quoteState ? null : config.channels.find((c) => c.id === currentTab)
   const plats = ch
-    ? sendTagPlatforms(ch.sendTargets, { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube })
+    ? sendTagPlatforms(
+        ch.sendTargets,
+        { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
+        legsKnownUnlinked(),
+      )
     : []
   tag.textContent = ''
   tag.hidden = !plats.length
@@ -8579,8 +8583,24 @@ async function sendMessage(retry) {
   // keeps the unconditional host-platform-only behavior above untouched.
   // Absent ch.sendTargets resolves every linked platform ON, so an
   // unconfigured channel fans out exactly as before this feature existed.
+  // a leg signed out earlier comes back the moment you log in: asked here, before the legs are chosen
+  // (a repeat of Enter or a click meanwhile is this same submit: the composer is not clear yet, so it waits out)
+  if (ch && !only && legsKnownUnlinked().size) {
+    if (sendProbing) return
+    sendProbing = true
+    try {
+      if (await probeUnlinkedLegs(legLoggedIn)) updateSendTag()
+    } finally {
+      sendProbing = false
+    }
+  }
   const sendTargets = ch
-    ? resolveSendTargets(ch.sendTargets, { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl })
+    ? resolveSendTargets(
+        ch.sendTargets,
+        { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl },
+        // a leg known signed out sits it out quietly; a retry of one leg is the user asking for it
+        only ? null : legsKnownUnlinked(),
+      )
     : null
 
   const sendToKick =
@@ -8877,13 +8897,14 @@ async function sendMessage(retry) {
           // use-case (one platform open at a time, kick/yt mirror as bonus).
           if (isDualSend && !twitchOk) {
             try {
-              markLegFailed(_synthId, 'twitch', twitchResult)
+              if (!quietUnlinkedLeg('twitch', twitchResult, targetChannel))
+                markLegFailed(_synthId, 'twitch', twitchResult)
               confirmPending(_synthId, 'twitch')
             } catch (_) {}
           }
           if (isDualSend && !kickOk) {
             try {
-              markLegFailed(_synthId, 'kick', kickResult)
+              if (!quietUnlinkedLeg('kick', kickResult, targetChannel)) markLegFailed(_synthId, 'kick', kickResult)
               confirmPending(_synthId, 'kick')
             } catch (_) {}
           }

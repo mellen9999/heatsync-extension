@@ -14,9 +14,10 @@
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
  *   Which platforms are actually linked to this channel (sendTargets can't
  *   turn on a platform that isn't linked).
+ * @param {Set<string>} [skip] platforms known signed out (legsKnownUnlinked)
  * @returns {{twitch: boolean, kick: boolean, youtube: boolean}}
  */
-function resolveSendTargets(sendTargets, linkedPlatforms) {
+function resolveSendTargets(sendTargets, linkedPlatforms, skip) {
   const linked = ['twitch', 'kick', 'youtube'].filter((p) => !!linkedPlatforms?.[p])
   const out = { twitch: false, kick: false, youtube: false }
   for (const p of linked) {
@@ -26,6 +27,11 @@ function resolveSendTargets(sendTargets, linkedPlatforms) {
   // send — fall back to "all linked" rather than a message that goes nowhere.
   if (linked.length && !linked.some((p) => out[p])) {
     for (const p of linked) out[p] = true
+  }
+  // a leg known signed out sits the send out, only while another leg is left to carry it
+  // (leg-unlinked.js); a tab with every leg signed out still sends and says the one log-in line
+  if (skip?.size && linked.some((p) => out[p] && !skip.has(p))) {
+    for (const p of linked) if (skip.has(p)) out[p] = false
   }
   return out
 }
@@ -39,10 +45,10 @@ function resolveSendTargets(sendTargets, linkedPlatforms) {
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
  * @returns {Array<'twitch'|'kick'|'youtube'>}
  */
-function sendTagPlatforms(sendTargets, linkedPlatforms) {
+function sendTagPlatforms(sendTargets, linkedPlatforms, skip) {
   const all = ['twitch', 'kick', 'youtube']
   if (all.filter((p) => linkedPlatforms?.[p]).length < 2) return []
-  const resolved = resolveSendTargets(sendTargets, linkedPlatforms)
+  const resolved = resolveSendTargets(sendTargets, linkedPlatforms, skip)
   return all.filter((p) => resolved[p])
 }
 

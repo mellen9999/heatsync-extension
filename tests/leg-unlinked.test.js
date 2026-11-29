@@ -1,0 +1,137 @@
+/**
+ * A leg you cannot send on because you are not logged in over there is a known state, not a refused
+ * send: said once per tab per session, then skipped quietly, named by the send tag no more, and back
+ * the moment you log in. A real refusal keeps its failed row. Runs the real leg-unlinked.js and
+ * send-targets.js; the wiring into the send path is read from input.js / notifs.js.
+ */
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const ml = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
+const INPUT = ml('input.js')
+
+// a fresh module per test: the state is the session's
+function load() {
+  return new Function(
+    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, sendTagPlatforms, isUnlinkedResult, legsKnownUnlinked, noteLegUnlinked, probeUnlinkedLegs }`,
+  )()
+}
+
+const linked = { twitch: true, kick: true, youtube: false }
+
+// the dual-send tail of input.js, as the wiring does it: a leg's answer is quiet or a failed row
+function sendOnce(m, kickAnswer, tab, out) {
+  const skip = m.legsKnownUnlinked()
+  const targets = m.resolveSendTargets(null, linked, skip)
+  if (targets.kick) {
+    if (m.isUnlinkedResult('kick', kickAnswer)) m.noteLegUnlinked('kick', tab, (p) => out.notices.push(p))
+    else if (kickAnswer !== true) out.rows.push(kickAnswer)
+    else out.kickSent++
+  }
+}
+
+describe('kick signed out on a merged tab', () => {
+  test('3 sends: one notice, zero failed rows, the kick leg skipped after the first', () => {
+    const m = load()
+    const out = { notices: [], rows: [], kickSent: 0 }
+    const attempts = []
+    for (let i = 0; i < 3; i++) {
+      attempts.push(m.resolveSendTargets(null, linked, m.legsKnownUnlinked()).kick)
+      sendOnce(m, 'kick_not_logged_in', 'chan', out)
+    }
+    expect(out.notices).toEqual(['kick'])
+    expect(out.rows).toEqual([])
+    expect(attempts).toEqual([true, false, false])
+  })
+
+  test('the send tag stops naming kick; twitch stays', () => {
+    const m = load()
+    expect(m.sendTagPlatforms(null, linked, m.legsKnownUnlinked())).toEqual(['twitch', 'kick'])
+    m.noteLegUnlinked('kick', 'chan', () => {})
+    expect(m.sendTagPlatforms(null, linked, m.legsKnownUnlinked())).toEqual(['twitch'])
+  })
+
+  test('another tab is told once of its own', () => {
+    const m = load()
+    const said = []
+    m.noteLegUnlinked('kick', 'a', (p) => said.push(`a:${p}`))
+    m.noteLegUnlinked('kick', 'a', (p) => said.push(`a:${p}`))
+    m.noteLegUnlinked('kick', 'b', (p) => said.push(`b:${p}`))
+    expect(said).toEqual(['a:kick', 'b:kick'])
+  })
+
+  test('logging in brings the leg back, no reload: the next send sends kick', async () => {
+    const m = load()
+    const out = { notices: [], rows: [], kickSent: 0 }
+    sendOnce(m, 'kick_not_logged_in', 'chan', out)
+    expect(await m.probeUnlinkedLegs(async () => false)).toBe(false) // still signed out: stays skipped
+    expect(m.resolveSendTargets(null, linked, m.legsKnownUnlinked()).kick).toBe(false)
+    expect(await m.probeUnlinkedLegs(async (p) => p === 'kick')).toBe(true) // logged in
+    sendOnce(m, true, 'chan', out)
+    expect(out.kickSent).toBe(1)
+    // and signing out again is told again, once
+    sendOnce(m, 'kick_not_logged_in', 'chan', out)
+    expect(out.notices).toEqual(['kick', 'kick'])
+  })
+
+  test('a probe that throws or answers not-true keeps the leg skipped', async () => {
+    const m = load()
+    m.noteLegUnlinked('kick', 'chan', () => {})
+    await m.probeUnlinkedLegs(async () => {
+      throw new Error('worker gone')
+    })
+    await m.probeUnlinkedLegs(async () => null)
+    expect(m.legsKnownUnlinked().has('kick')).toBe(true)
+  })
+})
+
+describe('what is quiet and what is not', () => {
+  test('only the not-logged-in answers go quiet; a refusal of this line keeps its row', () => {
+    const m = load()
+    expect(m.isUnlinkedResult('kick', 'kick_not_logged_in')).toBe(true)
+    expect(m.isUnlinkedResult('twitch', 'auth_failed')).toBe(true)
+    for (const r of ['send_failed', 'no_channel', 'kick_unconfirmed', 'timeout', 'queued', 'rejected', false, null])
+      expect(m.isUnlinkedResult('kick', r)).toBe(false)
+    const out = { notices: [], rows: [], kickSent: 0 }
+    sendOnce(m, 'send_failed', 'chan', out)
+    sendOnce(m, 'send_failed', 'chan', out)
+    expect(out.rows).toEqual(['send_failed', 'send_failed'])
+    expect(out.notices).toEqual([])
+  })
+
+  test('signed out of every leg: nothing is skipped, the send goes and says the one log-in line', () => {
+    const m = load()
+    m.noteLegUnlinked('kick', 'chan', () => {})
+    m.noteLegUnlinked('twitch', 'chan', () => {})
+    const t = m.resolveSendTargets(null, linked, m.legsKnownUnlinked())
+    expect(t.kick && t.twitch).toBe(true)
+  })
+
+  test('a retry of one leg is asked for, so it is never skipped', () => {
+    expect(INPUT).toContain('only ? null : legsKnownUnlinked()')
+  })
+})
+
+describe('wiring', () => {
+  test('a refused leg of a merged send goes through the quiet check before it gets a row', () => {
+    expect(INPUT).toMatch(/!quietUnlinkedLeg\('kick', kickResult, targetChannel\)\s*\)?\s*markLegFailed\(/)
+    expect(INPUT).toMatch(/!quietUnlinkedLeg\('twitch', twitchResult, targetChannel\)\s*\)?\s*markLegFailed\(/)
+  })
+  test('the one line is a toast with the way in, in strings that already exist', () => {
+    const notifs = ml('notifs.js')
+    expect(notifs).toContain('leg-unlinked-${platform}')
+    const en = JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', 'en', 'messages.json'), 'utf8'))
+    for (const k of [
+      'mc_notif_r_kick_not_logged_in',
+      'mc_input_auth_failed',
+      'mc_notif_open_kick',
+      'mc_notif_open_twitch',
+    ])
+      expect(en[k]).toBeTruthy()
+  })
+  test('the probe runs before the legs are chosen, and on window focus', () => {
+    expect(INPUT).toContain('await probeUnlinkedLegs(legLoggedIn)')
+    expect(ml('main.js')).toContain('probeUnlinkedLegs(legLoggedIn, 2000)')
+  })
+})

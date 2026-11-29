@@ -906,6 +906,37 @@ const HsNotifs = (() => {
     },
   })
 
+  // A leg of a merged tab that is signed out: said once per tab per session (leg-unlinked.js), with
+  // the way in. After it the leg is skipped quietly, so there is no row and no repeat.
+  const LEG_LOGIN = {
+    kick: { text: 'mc_notif_r_kick_not_logged_in', label: 'mc_notif_open_kick', url: 'https://kick.com/' },
+    twitch: { text: 'mc_input_auth_failed', label: 'mc_notif_open_twitch', url: 'https://www.twitch.tv/' },
+  }
+  for (const [platform, login] of Object.entries(LEG_LOGIN)) {
+    registerType(`leg-unlinked-${platform}`, {
+      layer: 'toast-stack',
+      dedupeKey: ({ tab }) => `leg-unlinked:${platform}:${tab}`,
+      render: () => {
+        const el = document.createElement('span')
+        el.className = 'hs-notif-toast-text hs-notif-toast-warn'
+        el.textContent = t(login.text)
+        return el
+      },
+      actions: {
+        primary: {
+          label: t(login.label),
+          onClick: () => {
+            try {
+              window.open(login.url, '_blank', 'noopener')
+            } catch (_) {}
+            return true
+          },
+        },
+        dismiss: {},
+      },
+    })
+  }
+
   // Twitch auth required — fires from cross-platform tabs (kick.com/youtube.com)
   // when the user attempts to send to a Twitch channel without a valid
   // twitch.tv auth-token cookie. Replaces the 2s placeholder-flash that users

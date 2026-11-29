@@ -895,6 +895,7 @@ const MULTICHAT_MODULES = [
   'tab-registry.js',
   'kick-native-tap.js',
   'send-targets.js',
+  'leg-unlinked.js',
   'chat-lock.js',
   'emoji-tab.js',
   'follows-view.js',

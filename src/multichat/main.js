@@ -2004,6 +2004,16 @@ async function init() {
     { signal: mcSignal },
   )
 
+  // 3b. Back from logging in to a platform a merged tab had skipped: its leg returns to the send tag
+  // (leg-unlinked.js), no reload
+  window.addEventListener(
+    'focus',
+    () => {
+      probeUnlinkedLegs(legLoggedIn, 2000).then((back) => back && updateSendTag())
+    },
+    { signal: mcSignal },
+  )
+
   // 4. Reconnect EventSub whispers on tab focus
   document.addEventListener(
     'visibilitychange',

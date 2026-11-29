@@ -27,6 +27,8 @@ const INPUT = read('input.js')
 const IRC = read('irc.js')
 const KICK = read('kick-send.js')
 const AUTH = read('auth-irc.js')
+// the real quiet-leg state and the real target resolver run inside the rig, not stand-ins
+const QUIET = `${read('send-targets.js')}\n${read('leg-unlinked.js')}`
 
 function between(src, a, b) {
   const s = src.indexOf(a)
@@ -83,7 +85,9 @@ function rig({
     config: { channels: [channel] },
     getLiveChannel: () => null,
     hostPlatform: 'twitch',
-    resolveSendTargets: (_st, linked) => linked,
+    updateSendTag: () => {},
+    safeSendMessage: async () => ({ loggedIn: false }),
+    getTwitchLoginAsync: async () => ({ loggedIn: false }),
     chatLockFor: () => null,
     chatLockHoldsSend: () => false,
     chatLockLabel: () => '',
@@ -151,7 +155,7 @@ function rig({
   }
   const api = new Function(
     'scope',
-    `with (scope) { ${WORDS}\n${TRACKER}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends } }`,
+    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends, legsKnownUnlinked } }`,
   )(scope)
   const submit = (text) => {
     input.value = text
@@ -254,7 +258,7 @@ describe('one leg refused while the other posted (C24)', () => {
   const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
 
   test('the refused leg stays on the line as its own failed send, the posted one does not', async () => {
-    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    const r = rig({ channel: merged, results: { kick: 'send_failed' } })
     await r.submit('gm')
     await flush()
     const failed = [...r.pendingSends.values()].filter((e) => e.state === 'failed')
@@ -265,7 +269,7 @@ describe('one leg refused while the other posted (C24)', () => {
   })
 
   test('the row says it, and no toast joins it (the settled quiet of a mirror leg)', async () => {
-    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    const r = rig({ channel: merged, results: { kick: 'send_failed' } })
     const marks = []
     r.scope.injectSendMark = (e, reason) => {
       marks.push([e, reason])
@@ -274,12 +278,12 @@ describe('one leg refused while the other posted (C24)', () => {
     await r.submit('gm')
     await flush()
     expect(marks).toHaveLength(1)
-    expect(marks[0][1]).toBe('kick_not_logged_in')
+    expect(marks[0][1]).toBe('send_failed')
     expect(r.notices.filter((n) => n[0] === 'send-pending')).toEqual([])
   })
 
   test('one resend goes to that leg only, under the same send id: twitch never gets a second copy', async () => {
-    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    const r = rig({ channel: merged, results: { kick: 'send_failed' } })
     await r.submit('gm')
     await flush()
     expect(total(r.wire)).toBe('1/1/0')
@@ -307,6 +311,83 @@ describe('one leg refused while the other posted (C24)', () => {
     await r.submit('gm')
     await flush()
     expect([...r.pendingSends.values()].filter((e) => e.state === 'failed')).toEqual([])
+  })
+})
+
+describe('a leg signed out of its platform (quiet-unlinked-leg)', () => {
+  const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
+  const failedRows = (r) => [...r.pendingSends.values()].filter((e) => e.state === 'failed')
+  const kickNotices = (r) => r.notices.filter((n) => n[0] === 'leg-unlinked-kick')
+
+  test('kick signed out, 3 sends: one notice, zero failed rows, twitch posts all three', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    const marks = []
+    r.scope.injectSendMark = (e, reason) => {
+      marks.push(reason)
+      return 'm'
+    }
+    for (const w of ['one', 'two', 'three']) {
+      await r.submit(w)
+      await flush()
+    }
+    expect(kickNotices(r)).toHaveLength(1)
+    expect(failedRows(r)).toEqual([])
+    expect(marks).toEqual([])
+    expect(r.notices.filter((n) => n[0] === 'send-pending')).toEqual([])
+    expect(total(r.wire)).toBe('3/1/0') // kick was only asked the first time, quietly skipped after
+  })
+
+  test('logging in to kick brings the leg back with no reload: the next send reaches kick', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    await r.submit('one')
+    await flush()
+    await r.submit('two')
+    await flush()
+    expect(total(r.wire)).toBe('2/1/0')
+    r.scope.safeSendMessage = async () => ({ loggedIn: true })
+    r.scope.sendKickMessage = (_s, text) => {
+      r.wire.kick.push(text)
+      return Promise.resolve(true)
+    }
+    await r.submit('three')
+    await flush()
+    expect(total(r.wire)).toBe('3/2/0')
+    expect(r.legsKnownUnlinked().has('kick')).toBe(false)
+    expect(failedRows(r)).toEqual([])
+  })
+
+  test('Enter held down while a signed-out leg is probed is still one submit', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    await r.submit('one')
+    await flush()
+    const first = r.submit('two')
+    const repeat = r.sendMessage()
+    const click = r.sendMessage({ type: 'click' })
+    await Promise.all([first, repeat, click])
+    await flush()
+    expect(total(r.wire)).toBe('2/1/0')
+  })
+
+  test('a real refusal of the line still gets its failed row, every time', async () => {
+    const r = rig({ channel: merged, results: { kick: 'send_failed' } })
+    await r.submit('one')
+    await flush()
+    await r.submit('two')
+    await flush()
+    expect(failedRows(r)).toHaveLength(2)
+    expect(kickNotices(r)).toEqual([])
+    expect(total(r.wire)).toBe('2/2/0')
+  })
+
+  test('a retry of the kick leg is asked for, so it is not skipped', async () => {
+    const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
+    await r.submit('one')
+    await flush()
+    expect(r.legsKnownUnlinked().has('kick')).toBe(true)
+    r.input.value = 'one'
+    await r.sendMessage({ only: new Set(['kick']), sendId: 'send-1' })
+    await flush()
+    expect(r.wire.kick).toHaveLength(2)
   })
 })
 

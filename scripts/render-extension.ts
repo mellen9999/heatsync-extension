@@ -37,6 +37,7 @@ import { kickModCheck } from './render/kick-mod'
 import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
 import { mentionJumpCheck } from './render/mention-jump'
+import { mentionRulesPreviewCheck } from './render/mention-rules'
 import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
@@ -143,6 +144,11 @@ try {
   // Click, Enter in row mode and the row menu each open the room's tab with the line scrolled
   // into view and marked in reverse video. Where it sits and what paints it are layout.
   await section('mentionJumpCheck', () => mentionJumpCheck())
+
+  // ── a word alert previews its last 24h before it is armed ────────────────
+  // The site shows what a word would have caught before you save it. The editor's button, enter in
+  // its pattern box, the site's own words, one request each, and a failed preview never blocks the save.
+  await section('mentionRulesPreviewCheck', () => mentionRulesPreviewCheck())
 
   // ── the first-run tour card ───────────────────────────────────────────────
   // A fresh profile is a first run: the card must be there, change the real

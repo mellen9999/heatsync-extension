@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "pausen må være 5–3600 sekunder"
   },
+  "mc_mr_preview": {
+    "message": "forhåndsvis"
+  },
+  "mc_mr_preview_busy": {
+    "message": "søker i arkivet…"
+  },
+  "mc_mr_preview_none": {
+    "message": "ingen har sagt det siste $HOURS$t — å slå den på overvåker likevel fra nå av",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ treff siste $HOURS$t",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ treff siste $HOURS$t",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "minst $HITS$ treff siste $HOURS$t",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "minst $HITS$ treff siste $HOURS$t",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "forhåndsvisning feilet — prøv igjen om litt"
+  },
   "mc_tagcard_posts": {
     "message": "innlegg"
   },

@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "wachttijd moet 5–3600 seconden zijn"
   },
+  "mc_mr_preview": {
+    "message": "voorbeeld"
+  },
+  "mc_mr_preview_busy": {
+    "message": "archief doorzoeken…"
+  },
+  "mc_mr_preview_none": {
+    "message": "niemand zei dat in de laatste $HOURS$u — activeren let vanaf nu wel mee",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ treffer in de laatste $HOURS$u",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ treffers in de laatste $HOURS$u",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "minstens $HITS$ treffer in de laatste $HOURS$u",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "minstens $HITS$ treffers in de laatste $HOURS$u",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "voorbeeld mislukt — probeer zo opnieuw"
+  },
   "mc_tagcard_posts": {
     "message": "berichten"
   },

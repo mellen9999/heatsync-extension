@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "thời gian chờ phải từ 5–3600 giây"
   },
+  "mc_mr_preview": {
+    "message": "xem thử"
+  },
+  "mc_mr_preview_busy": {
+    "message": "đang tìm trong kho lưu trữ…"
+  },
+  "mc_mr_preview_none": {
+    "message": "không ai nói câu này trong $HOURS$h qua — bật lên vẫn sẽ theo dõi từ bây giờ",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ lần khớp trong $HOURS$h qua",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ lần khớp trong $HOURS$h qua",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "ít nhất $HITS$ lần khớp trong $HOURS$h qua",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "ít nhất $HITS$ lần khớp trong $HOURS$h qua",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "xem thử thất bại — thử lại sau chút"
+  },
   "mc_tagcard_posts": {
     "message": "bài đăng"
   },

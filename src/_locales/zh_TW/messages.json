@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "冷卻時間須為 5–3600 秒"
   },
+  "mc_mr_preview": {
+    "message": "預覽"
+  },
+  "mc_mr_preview_busy": {
+    "message": "搜尋封存中…"
+  },
+  "mc_mr_preview_none": {
+    "message": "最近 $HOURS$ 小時沒人說過——啟用後仍會從現在開始監看",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "最近 $HOURS$ 小時有 $HITS$ 次符合",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "最近 $HOURS$ 小時有 $HITS$ 次符合",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "最近 $HOURS$ 小時至少有 $HITS$ 次符合",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "最近 $HOURS$ 小時至少有 $HITS$ 次符合",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "預覽失敗——稍後再試"
+  },
   "mc_tagcard_posts": {
     "message": "貼文"
   },

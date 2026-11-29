@@ -6,6 +6,7 @@
 //   mrDraftToBody(draft)   form → request body, mirroring the route's zod bounds
 //   mrRuleRowHtml / mrHitsHtml / mrFormHtml / mrGroupHtml   settings-ui markup
 //   mrHandleAction(el)     the data-mr-action click dispatcher (settings-ui)
+//   mrPreview(form)        the 24h preview: what the rule on screen would have caught
 //
 // Every call goes through apiFetch → the background api_fetch proxy. Signed
 // out: one sign-in line, no form. The bounds below must match the route.
@@ -31,6 +32,7 @@ const mrState = {
   draft: null,
   testMsg: '',
   testResult: null, // true | false | null
+  preview: null, // { busy } | { key, hits, samples, hours, exact } | { key, error }
   error: '',
   failedAt: 0,
   unauthed: false,
@@ -110,6 +112,15 @@ function mrDraftToBody(d) {
   return { ok: true, body }
 }
 
+// The preview takes only what the site's does (type, pattern, channels, platforms, case):
+// the notify and cooldown fields are the save's business, and a bad one never blocks it.
+function mrPreviewQuery(d) {
+  const built = mrDraftToBody({ ...d, notify_via: ['web'], cooldown_seconds: '' })
+  if (!built.ok) return built
+  const { rule_type, pattern, channels, platforms, case_sensitive } = built.body
+  return { ok: true, body: { rule_type, pattern, channels, platforms, case_sensitive } }
+}
+
 function mrHitUrl(h) {
   const when = new Date(h.matched_at)
   if (Number.isNaN(+when)) return ''
@@ -176,6 +187,35 @@ function mrTabChannels() {
   return [ch.twitch, ch.kick].filter(Boolean).map((c) => String(c).toLowerCase())
 }
 
+// The site's preview box: a count in the site's words, then a few lines it would have caught.
+function mrPreviewHtml() {
+  const p = mrState.preview
+  if (!p) return ''
+  const line = (color, text) =>
+    `<div class="hs-mc-mr-preview" style="font-size:13px;margin-top:4px;color:${color}">${text}</div>`
+  if (p.busy) return line('#ffffff', escapeHtml(t('mc_mr_preview_busy')))
+  if (p.error) return line('#ffff00', escapeHtml(p.error))
+  const n = p.hits
+  const head =
+    n === 0
+      ? t('mc_mr_preview_none', [p.hours])
+      : p.exact
+        ? n === 1
+          ? t('mc_mr_preview_hits_one', [n, p.hours])
+          : t('mc_mr_preview_hits_many', [n, p.hours])
+        : n === 1
+          ? t('mc_mr_preview_atleast_one', [n, p.hours])
+          : t('mc_mr_preview_atleast_many', [n, p.hours])
+  const rows = p.samples
+    .map(
+      (m) =>
+        '<div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffffff">' +
+        `[${MR_PLAT_TAG[m.platform] || '?'}] #${escapeHtml(m.channel || '')} ${escapeHtml(m.display_name || m.username || '')}: ${escapeHtml(String(m.message || '').slice(0, 140))}</div>`,
+    )
+    .join('')
+  return `<div class="hs-mc-mr-preview" style="margin-top:4px;border:1px solid #ffffff;padding:4px 6px"><div style="font-size:13px;color:var(--hs-ok)">${escapeHtml(head)}</div>${rows}</div>`
+}
+
 function mrFormHtml(d, editing) {
   const opt = (v, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${v}</option>`
   const box = (field, value, label, on, title) =>
@@ -204,9 +244,11 @@ function mrFormHtml(d, editing) {
     '<span style="color:#ffffff">|</span>' +
     MR_NOTIFY_VIA.map((v) => box('via', v, v, d.notify_via.includes(v))).join('') +
     `<input type="text" inputmode="numeric" data-mr-field="cd" value="${escapeHtml(d.cooldown_seconds)}" placeholder="${escapeHtml(t('mc_mr_cooldown_ph'))}" title="${MR_COOLDOWN_MIN}–${MR_COOLDOWN_MAX}" style="${FR_INPUT};width:64px;flex:none">` +
+    `<button data-mr-action="preview" style="${FR_BTN}"${mrState.preview?.busy ? ' disabled' : ''}>${escapeHtml(t('mc_mr_preview'))}</button>` +
     `<button data-mr-action="save" style="${FR_BTN};background:#000000">${escapeHtml(t('mc_mr_save'))}</button>` +
     (editing ? `<button data-mr-action="cancel" style="${FR_BTN}">${escapeHtml(t('mc_mr_cancel'))}</button>` : '') +
     '</div>' +
+    mrPreviewHtml() +
     '<div style="display:flex;gap:4px;align-items:center;margin-top:4px">' +
     `<input type="text" data-mr-field="testmsg" value="${escapeHtml(mrState.testMsg)}" placeholder="${escapeHtml(t('mc_mr_test_ph'))}" style="${FR_INPUT}">` +
     `<button data-mr-action="test" style="${FR_BTN}">${escapeHtml(t('mc_mr_test'))}</button>` +
@@ -232,6 +274,7 @@ function mrGroupHtml() {
     mrState.loaded = false
     mrState.rules = []
     mrState.hits = []
+    mrState.preview = null
     return `<div class="hs-mc-settings-group">${title}<div class="hs-mc-setting-row hs-mc-setting-note" style="color:#ffffff;font-size:13px">${escapeHtml(t('mc_mr_signin'))}</div></div>`
   }
   if (!mrState.loaded && !mrState.loading && Date.now() - mrState.failedAt > MR_RETRY_MS) mrLoad()
@@ -309,6 +352,9 @@ function mrReadForm(form) {
       .map((e) => e.value),
     cooldown_seconds: f('cd')?.value || '',
   }
+  // a preview belongs to the rule it was asked for: change the rule and it goes
+  const p = mrState.preview
+  if (p?.key && p.key !== JSON.stringify(mrPreviewQuery(mrState.draft).body)) mrState.preview = null
   return mrState.draft
 }
 
@@ -335,6 +381,7 @@ async function mrSave(form) {
   mrState.editId = null
   mrState.draft = null
   mrState.testResult = null
+  mrState.preview = null
   await mrLoad()
 }
 
@@ -359,12 +406,42 @@ async function mrTest(form) {
   renderSettingsTab()
 }
 
+// A server refusal reads in the server's own words; a bare status, a rate limit or a
+// dead connection is the one plain line. Never an exception, never a blocked save.
+function mrPreviewError(r) {
+  if (r?.status === 401) return t('mc_social_login_first')
+  const said = r?.status && r.status !== 429 && r.error !== String(r.status) ? r.error : ''
+  return said || t('mc_mr_preview_failed')
+}
+
+// The 24h preview, on the user's say-so only (button, or enter in the pattern box): each
+// call is a real archive query behind the route's own rate limit, so a keystroke never
+// fires one and a click while one is out sends nothing. Signed out: nothing, like the site.
+async function mrPreview(form) {
+  if (!hsAuthToken || mrState.preview?.busy) return
+  const built = mrPreviewQuery(mrReadForm(form))
+  if (!built.ok) {
+    mrState.error = t(built.error)
+    return renderSettingsTab()
+  }
+  mrState.error = ''
+  mrState.preview = { busy: true }
+  renderSettingsTab()
+  const r = await apiFetch('/api/mention-rules/preview', { method: 'POST', body: built.body })
+  const d = r?.data
+  const ok = r?.ok && d && Number.isFinite(d.hits) && Array.isArray(d.samples)
+  mrState.preview = { key: JSON.stringify(built.body), ...(ok ? d : { error: mrPreviewError(r) }) }
+  mrReadForm(document.querySelector('.hs-mc-mr-form')) // typed while it searched: the answer drops if it no longer fits
+  if (currentTab === 'settings') renderSettingsTab()
+}
+
 async function mrHandleAction(el) {
   const act = el.dataset.mrAction
   const id = el.dataset.mrId
   const form = el.closest('.hs-mc-mr-form') || document.querySelector('.hs-mc-mr-form')
   if (act === 'save') return mrSave(form)
   if (act === 'test') return mrTest(form)
+  if (act === 'preview') return mrPreview(form)
   if (act === 'chip') {
     const d = mrReadForm(form)
     const have = mrParseChannels(d.channels)
@@ -377,6 +454,7 @@ async function mrHandleAction(el) {
     mrState.draft = null
     mrState.error = ''
     mrState.testResult = null
+    mrState.preview = null
     return renderSettingsTab()
   }
   const rule = mrState.rules.find((r) => String(r.id) === id)
@@ -388,6 +466,7 @@ async function mrHandleAction(el) {
     mrState.draft = mrRuleToDraft(rule)
     mrState.error = ''
     mrState.testResult = null
+    mrState.preview = null
     return renderSettingsTab()
   }
   if (act === 'toggle') {

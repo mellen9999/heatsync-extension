@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "คูลดาวน์ต้องอยู่ระหว่าง 5–3600 วินาที"
   },
+  "mc_mr_preview": {
+    "message": "พรีวิว"
+  },
+  "mc_mr_preview_busy": {
+    "message": "กำลังค้นหาในคลังเก็บ…"
+  },
+  "mc_mr_preview_none": {
+    "message": "ไม่มีใครพูดแบบนั้นใน $HOURS$ ชม.ที่ผ่านมา — เปิดใช้แล้วก็ยังเฝ้าตั้งแต่ตอนนี้เป็นต้นไป",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "เจอ $HITS$ ครั้งใน $HOURS$ ชม.ที่ผ่านมา",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "เจอ $HITS$ ครั้งใน $HOURS$ ชม.ที่ผ่านมา",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "เจออย่างน้อย $HITS$ ครั้งใน $HOURS$ ชม.ที่ผ่านมา",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "เจออย่างน้อย $HITS$ ครั้งใน $HOURS$ ชม.ที่ผ่านมา",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "พรีวิวไม่สำเร็จ — ลองใหม่อีกสักครู่"
+  },
   "mc_tagcard_posts": {
     "message": "โพสต์"
   },

@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "ang cooldown ay dapat 5–3600 segundo"
   },
+  "mc_mr_preview": {
+    "message": "silipin"
+  },
+  "mc_mr_preview_busy": {
+    "message": "hinahanap sa archive…"
+  },
+  "mc_mr_preview_none": {
+    "message": "walang nagsabi niyan sa nakaraang $HOURS$h — babantayan pa rin ito mula ngayon kapag in-arm",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ hit sa nakaraang $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ hits sa nakaraang $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "hindi bababa sa $HITS$ hit sa nakaraang $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "hindi bababa sa $HITS$ hits sa nakaraang $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "pumalya ang preview — subukan ulit mamaya"
+  },
   "mc_tagcard_posts": {
     "message": "mga post"
   },

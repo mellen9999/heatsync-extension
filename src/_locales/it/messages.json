@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "l’attesa deve essere di 5–3600 secondi"
   },
+  "mc_mr_preview": {
+    "message": "anteprima"
+  },
+  "mc_mr_preview_busy": {
+    "message": "cerco nell'archivio…"
+  },
+  "mc_mr_preview_none": {
+    "message": "nessuno l'ha detto nelle ultime $HOURS$h — armarlo lo tiene d'occhio da adesso in poi",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ risultato nelle ultime $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ risultati nelle ultime $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "almeno $HITS$ risultato nelle ultime $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "almeno $HITS$ risultati nelle ultime $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "anteprima fallita — riprova tra poco"
+  },
   "mc_tagcard_posts": {
     "message": "post"
   },

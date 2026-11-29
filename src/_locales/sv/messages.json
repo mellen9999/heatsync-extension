@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "pausen måste vara 5–3600 sekunder"
   },
+  "mc_mr_preview": {
+    "message": "förhandsgranska"
+  },
+  "mc_mr_preview_busy": {
+    "message": "söker i arkivet…"
+  },
+  "mc_mr_preview_none": {
+    "message": "ingen har sagt det de senaste $HOURS$h — om du aktiverar bevakas det ändå från och med nu",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ träff de senaste $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ träffar de senaste $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "minst $HITS$ träff de senaste $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "minst $HITS$ träffar de senaste $HOURS$h",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "förhandsgranskningen misslyckades — försök igen snart"
+  },
   "mc_tagcard_posts": {
     "message": "inlägg"
   },

@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "odstęp musi wynosić 5–3600 sekund"
   },
+  "mc_mr_preview": {
+    "message": "podgląd"
+  },
+  "mc_mr_preview_busy": {
+    "message": "przeszukuję archiwum…"
+  },
+  "mc_mr_preview_none": {
+    "message": "nikt tego nie powiedział w ostatnich $HOURS$h — uzbrojenie i tak wypatruje od teraz",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "trafień w ostatnich $HOURS$h: $HITS$",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "trafień w ostatnich $HOURS$h: $HITS$",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "co najmniej trafień w ostatnich $HOURS$h: $HITS$",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "co najmniej trafień w ostatnich $HOURS$h: $HITS$",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "podgląd nie wyszedł — spróbuj za chwilę"
+  },
   "mc_tagcard_posts": {
     "message": "wpisy"
   },

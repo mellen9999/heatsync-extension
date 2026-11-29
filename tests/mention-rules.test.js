@@ -11,7 +11,7 @@ import { join } from 'node:path'
 const ROOT = join(import.meta.dir, '..')
 const SRC = readFileSync(join(ROOT, 'src', 'multichat', 'mention-rules.js'), 'utf8')
 
-function load({ auth = true, replies = () => ({ ok: true, data: {} }), channels = [], tab = 'a' } = {}) {
+function load({ auth = true, replies = () => ({ ok: true, data: {} }), channels = [], tab = 'a', t = (k) => k } = {}) {
   const calls = []
   const renders = []
   const toasts = []
@@ -23,7 +23,7 @@ function load({ auth = true, replies = () => ({ ok: true, data: {} }), channels 
     },
     renderSettingsTab: () => renders.push(1),
     showToast: (m, k) => toasts.push([m, k]),
-    t: (k) => k,
+    t,
     escapeHtml: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
     formatRelativeTime: () => '5m',
     hsXButtonHtml: (_c, _l, attrs) => `<button ${attrs}>x</button>`,
@@ -38,7 +38,7 @@ function load({ auth = true, replies = () => ({ ok: true, data: {} }), channels 
   }
   const api = new Function(
     ...Object.keys(g),
-    `${SRC}\nreturn { mrState, mrDraftToBody, mrRuleToDraft, mrBlankDraft, mrParseChannels, mrHitsHtml, mrHitUrl, mrRuleRowHtml, mrFormHtml, mrGroupHtml, mrSave, mrTest, mrHandleAction, mrLoad }`,
+    `${SRC}\nreturn { mrState, mrDraftToBody, mrRuleToDraft, mrBlankDraft, mrParseChannels, mrHitsHtml, mrHitUrl, mrRuleRowHtml, mrFormHtml, mrGroupHtml, mrSave, mrTest, mrPreview, mrHandleAction, mrLoad }`,
   )(...Object.values(g))
   return { ...api, calls, renders, toasts, g }
 }
@@ -317,6 +317,180 @@ describe('actions', () => {
   })
 })
 
+// The site's alert form shows what a word would have caught in the last 24h before you
+// arm it (client/settings/sections/alerts.js, POST /api/mention-rules/preview). Same
+// endpoint, same wording, same rule: nothing fires until the user asks.
+describe('24h preview', () => {
+  const formOf = (over = {}) => {
+    const v = { type: 'word', pattern: 'pog', channels: '', cs: false, cd: '', testmsg: '', ...over }
+    return {
+      querySelector: (s) => {
+        const k = s.match(/"(.+)"/)[1]
+        return k in v ? (k === 'cs' ? { checked: v.cs } : { value: v[k] }) : null
+      },
+      querySelectorAll: (s) => (s.includes('"via"') ? [{ checked: true, value: 'web' }] : []),
+    }
+  }
+  const sample = (o = {}) => ({
+    platform: 'twitch',
+    channel: 'chan',
+    username: 'u',
+    display_name: 'U',
+    message: 'pog <b>',
+    ...o,
+  })
+  const ok = (over = {}) => ({ ok: true, data: { hits: 3, samples: [sample()], hours: 24, exact: true, ...over } })
+  const tt = (k, a = []) => `${k}${a.length ? `|${a.join(',')}` : ''}`
+
+  test('the form has a preview button, and a keystroke fires nothing', () => {
+    const e = load()
+    const html = e.mrFormHtml(e.mrBlankDraft(), false)
+    expect(html).toContain('data-mr-action="preview"')
+    expect(html).toContain('mc_mr_preview')
+    expect(e.calls.length).toBe(0)
+  })
+  test('preview posts the rule to the site endpoint and nothing else', async () => {
+    const e = load({ replies: () => ok() })
+    await e.mrPreview(formOf({ type: 'phrase', pattern: ' pog champ ', channels: '#Chan', cs: true }))
+    expect(e.calls).toEqual([
+      {
+        path: '/api/mention-rules/preview',
+        method: 'POST',
+        body: { rule_type: 'phrase', pattern: 'pog champ', channels: ['chan'], platforms: null, case_sensitive: true },
+      },
+    ])
+  })
+  test('it asks for the same window the site does: no notify or cooldown fields ride along', async () => {
+    const e = load({ replies: () => ok() })
+    await e.mrPreview(formOf({ cd: '30' }))
+    expect(Object.keys(e.calls[0].body).sort()).toEqual([
+      'case_sensitive',
+      'channels',
+      'pattern',
+      'platforms',
+      'rule_type',
+    ])
+  })
+  test('hits and samples render with the site wording, escaped', async () => {
+    const e = load({ t: tt, replies: () => ok() })
+    await e.mrPreview(formOf())
+    const html = e.mrFormHtml(e.mrState.draft, false)
+    expect(html).toContain('mc_mr_preview_hits_many|3,24')
+    expect(html).toContain('[T] #chan')
+    expect(html).toContain('U')
+    expect(html).toContain('pog &#60;b&#62;')
+    expect(html).not.toContain('<b>')
+  })
+  test('one hit, none, and "at least" each use their own sentence', async () => {
+    const cases = [
+      [{ hits: 1, exact: true }, 'mc_mr_preview_hits_one|1,24'],
+      [{ hits: 1, exact: false }, 'mc_mr_preview_atleast_one|1,24'],
+      [{ hits: 40, exact: false }, 'mc_mr_preview_atleast_many|40,24'],
+      [{ hits: 0, samples: [], exact: true }, 'mc_mr_preview_none|24'],
+    ]
+    for (const [data, want] of cases) {
+      const e = load({ t: tt, replies: () => ok(data) })
+      await e.mrPreview(formOf())
+      expect(e.mrFormHtml(e.mrState.draft, false)).toContain(want)
+    }
+  })
+  test('a long sample line is cut at 140 like the site', async () => {
+    const e = load({ replies: () => ok({ samples: [sample({ message: `${'a'.repeat(140)}ZZZ` })] }) })
+    await e.mrPreview(formOf())
+    const html = e.mrFormHtml(e.mrState.draft, false)
+    expect(html).toContain('a'.repeat(140))
+    expect(html).not.toContain('ZZZ')
+  })
+  test('while it is searching: the status line shows and a second click sends nothing', async () => {
+    let release
+    const gate = new Promise((r) => (release = r))
+    const e = load({
+      t: tt,
+      replies: async () => {
+        await gate
+        return ok()
+      },
+    })
+    const first = e.mrPreview(formOf())
+    expect(e.mrFormHtml(e.mrState.draft, false)).toContain('mc_mr_preview_busy')
+    await e.mrPreview(formOf())
+    expect(e.calls.length).toBe(1)
+    release()
+    await first
+    expect(e.mrFormHtml(e.mrState.draft, false)).not.toContain('mc_mr_preview_busy')
+  })
+  test('an invalid draft never reaches the network and says why', async () => {
+    const e = load()
+    await e.mrPreview(formOf({ pattern: '   ' }))
+    expect(e.mrState.error).toBe('mc_mr_err_pattern')
+    await e.mrPreview(formOf({ type: 'regex', pattern: '(' }))
+    expect(e.mrState.error).toBe('mc_mr_err_regex')
+    expect(e.calls.length).toBe(0)
+  })
+  test('preview does not need a notify channel ticked', async () => {
+    const e = load({ replies: () => ok() })
+    const f = formOf()
+    f.querySelectorAll = () => []
+    await e.mrPreview(f)
+    expect(e.calls.length).toBe(1)
+  })
+  test('signed out: no request, like the site (which shows its login line instead of the form)', async () => {
+    const e = load({ auth: false })
+    await e.mrPreview(formOf())
+    expect(e.calls.length).toBe(0)
+  })
+  test('a failure is one plain inline line and never blocks saving the rule', async () => {
+    const e = load({
+      t: tt,
+      replies: (p) =>
+        p.endsWith('/preview') ? { ok: false, status: 500, error: '500' } : { ok: true, data: { rules: [] } },
+    })
+    await e.mrPreview(formOf())
+    const html = e.mrFormHtml(e.mrState.draft, false)
+    expect(html).toContain('mc_mr_preview_failed')
+    expect(html).not.toContain('>500<')
+    expect(html).toContain('data-mr-action="save"')
+    expect(html).not.toMatch(/data-mr-action="save"[^>]*disabled/)
+    await e.mrSave(formOf())
+    expect(e.calls.some((c) => c.path === '/api/mention-rules' && c.method === 'POST')).toBe(true)
+  })
+  test('a rate limit reads as the same plain failure, not a bare status', async () => {
+    const e = load({ t: tt, replies: () => ({ ok: false, status: 429, error: 'too many requests, slow down' }) })
+    await e.mrPreview(formOf())
+    expect(e.mrFormHtml(e.mrState.draft, false)).toContain('mc_mr_preview_failed')
+    expect(e.mrFormHtml(e.mrState.draft, false)).not.toContain('slow down')
+  })
+  test('the server’s own words show when it gave some (a regex it refused)', async () => {
+    const e = load({ replies: () => ({ ok: false, status: 400, error: 'invalid regex: nope' }) })
+    await e.mrPreview(formOf())
+    expect(e.mrFormHtml(e.mrState.draft, false)).toContain('invalid regex: nope')
+  })
+  test('a lapsed session asks to sign in', async () => {
+    const e = load({ t: tt, replies: () => ({ ok: false, status: 401, error: '401' }) })
+    await e.mrPreview(formOf())
+    expect(e.mrFormHtml(e.mrState.draft, false)).toContain('mc_social_login_first')
+  })
+  test('the result is dropped when the rule on screen is no longer the one previewed', async () => {
+    const e = load({ t: tt, replies: () => ok() })
+    await e.mrPreview(formOf())
+    expect(e.mrFormHtml(e.mrState.draft, false)).toContain('mc_mr_preview_hits_many')
+    const f = formOf({ pattern: 'kappa' })
+    await e.mrTest(f)
+    expect(e.mrFormHtml(e.mrState.draft, false)).not.toContain('mc_mr_preview_hits_many')
+  })
+  test('saving the rule clears the preview, as the site does after arming', async () => {
+    const e = load({ t: tt, replies: () => ok() })
+    await e.mrPreview(formOf())
+    await e.mrSave(formOf())
+    expect(e.mrFormHtml(e.mrBlankDraft(), false)).not.toContain('mc_mr_preview_hits_many')
+  })
+  test('a click on the preview button runs it through the settings dispatcher', async () => {
+    const e = load({ replies: () => ok() })
+    await e.mrHandleAction({ dataset: { mrAction: 'preview' }, closest: () => formOf() })
+    expect(e.calls[0].path).toBe('/api/mention-rules/preview')
+  })
+})
+
 describe('wiring', () => {
   test('bundled after settings-ui, dispatched from its click handler, shown in the notifs pane', () => {
     const build = readFileSync(join(ROOT, 'build.js'), 'utf8')
@@ -324,5 +498,9 @@ describe('wiring', () => {
     const ui = readFileSync(join(ROOT, 'src', 'multichat', 'settings-ui.js'), 'utf8')
     expect(ui).toContain('mrHandleAction(mrEl)')
     expect(ui).toContain("cat === 'notifs'")
+  })
+  test('enter in the pattern box previews, like the site', () => {
+    const ui = readFileSync(join(ROOT, 'src', 'multichat', 'settings-ui.js'), 'utf8')
+    expect(ui).toMatch(/mrField === 'pattern'[\s\S]{0,200}mrPreview\(/)
   })
 })

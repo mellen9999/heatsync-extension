@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "कूलडाउन 5–3600 सेकंड होना चाहिए"
   },
+  "mc_mr_preview": {
+    "message": "प्रीव्यू"
+  },
+  "mc_mr_preview_busy": {
+    "message": "आर्काइव में खोज रहे हैं…"
+  },
+  "mc_mr_preview_none": {
+    "message": "पिछले $HOURS$h में किसी ने यह नहीं कहा — चालू करने पर भी अब से नज़र रहेगी",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "पिछले $HOURS$h में $HITS$ हिट",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "पिछले $HOURS$h में $HITS$ हिट",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "पिछले $HOURS$h में कम से कम $HITS$ हिट",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "पिछले $HOURS$h में कम से कम $HITS$ हिट",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "प्रीव्यू नहीं बना — थोड़ी देर में फिर कोशिश करो"
+  },
   "mc_tagcard_posts": {
     "message": "पोस्ट"
   },

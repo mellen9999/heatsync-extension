@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "jeda mesti 5–3600 saat"
   },
+  "mc_mr_preview": {
+    "message": "pratonton"
+  },
+  "mc_mr_preview_busy": {
+    "message": "mencari dalam arkib…"
+  },
+  "mc_mr_preview_none": {
+    "message": "tiada sesiapa sebut itu dalam $HOURS$j lepas — mengaktifkannya tetap memantau mulai sekarang",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "$HITS$ padanan dalam $HOURS$j lepas",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "$HITS$ padanan dalam $HOURS$j lepas",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "sekurang-kurangnya $HITS$ padanan dalam $HOURS$j lepas",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "sekurang-kurangnya $HITS$ padanan dalam $HOURS$j lepas",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "pratonton gagal — cuba lagi sebentar"
+  },
   "mc_tagcard_posts": {
     "message": "hantaran"
   },

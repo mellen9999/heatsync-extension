@@ -1136,6 +1136,12 @@ function _bindSettingsKeyboard() {
         }
         return // everything else is query text
       }
+      // enter in a mention rule's pattern box previews it, as on the site
+      if (e.key === 'Enter' && !e.isComposing && t.dataset?.mrField === 'pattern') {
+        e.preventDefault()
+        mrPreview(t.closest('.hs-mc-mr-form'))
+        return
+      }
       if (typing) return // free typing in textareas / inputs / selects
 
       const vim = viModeEnabled

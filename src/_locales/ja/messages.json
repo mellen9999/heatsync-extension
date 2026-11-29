@@ -3288,6 +3288,67 @@
   "mc_mr_err_cooldown": {
     "message": "クールダウンは5〜3600秒"
   },
+  "mc_mr_preview": {
+    "message": "プレビュー"
+  },
+  "mc_mr_preview_busy": {
+    "message": "アーカイブを検索中…"
+  },
+  "mc_mr_preview_none": {
+    "message": "直近$HOURS$時間は誰も言っていません — セットすればこれから先は監視します",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_mr_preview_hits_one": {
+    "message": "直近$HOURS$時間で$HITS$件",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_hits_many": {
+    "message": "直近$HOURS$時間で$HITS$件",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_one": {
+    "message": "直近$HOURS$時間で$HITS$件以上",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_atleast_many": {
+    "message": "直近$HOURS$時間で$HITS$件以上",
+    "placeholders": {
+      "hits": {
+        "content": "$1"
+      },
+      "hours": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_mr_preview_failed": {
+    "message": "プレビューに失敗 — 少し待ってもう一度"
+  },
   "mc_tagcard_posts": {
     "message": "投稿"
   },

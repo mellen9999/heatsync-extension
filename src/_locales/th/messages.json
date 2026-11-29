@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "วาด emotes จากคลัง heatsync — ของคุณหรือของคนอื่น ปิดจะแสดงเป็นคำเฉยๆ emotes ของช่องและส่วนกลางไม่กระทบ"
   },
+  "mc_settings_personal_emotes": {
+    "message": "อีโมตส่วนตัว 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "แสดงอีโมตส่วนตัวที่ผู้ซับ 7tv เลือกไว้ ในข้อความของเขาเอง ถาม 7tv เรื่องผู้แชทในช่องที่เปิดอยู่ ไม่ส่งข้อมูลของคุณไปด้วย"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "แนะนำ emotes จากคลัง"
   },

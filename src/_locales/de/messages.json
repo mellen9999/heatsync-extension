@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "zeichnet Emotes aus einem heatsync-Inventar — deinem oder dem eines anderen Chatters. aus zeigt stattdessen das nackte Wort. Kanal- und globale Emotes bleiben unberührt"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv-Persönliche-Emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "die persönlichen Emotes zeichnen, die 7tv-Abonnenten gewählt haben, in ihren eigenen Zeilen. fragt 7tv nach Chattern in deinen offenen Kanälen; nichts über dich wird mitgeschickt"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "inventar-Emotes vorschlagen"
   },

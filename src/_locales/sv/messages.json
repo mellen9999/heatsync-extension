@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "rita emotes från ett heatsync-inventarie — ditt eller någon annans. av visar bara ordet. kanal- och globala emotes påverkas inte"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv-personliga emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "rita de personliga emotes 7tv-prenumeranter valt, i deras egna rader. frågar 7tv om chattare i dina öppna kanaler; inget om dig skickas med"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "föreslå inventarie-emotes"
   },

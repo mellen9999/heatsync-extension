@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "piirrä heatsync-reppuun kuuluvat emotet — omasi tai toisen chattaajan. pois päältä näkyy pelkkä sana. kanavan ja globaalit emotet eivät muutu"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv-henkilökohtaiset emotet"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "piirrä 7tv-tilaajien valitsemat henkilökohtaiset emotet heidän omilla riveillään. kysyy 7tv:ltä avoimien kanavien chattaajista; sinusta ei lähde mitään"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "ehdota reppuemoteja"
   },

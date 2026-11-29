@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "lukis emote daripada inventori heatsync — milik kau atau pengsembang lain. mati tunjuk perkataan biasa. emote saluran dan global tak terkesan"
   },
+  "mc_settings_personal_emotes": {
+    "message": "emote peribadi 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "lukis emote peribadi yang dipilih pelanggan 7tv, dalam baris mereka sendiri. bertanya 7tv tentang pensembang di saluran terbuka anda; tiada apa tentang anda dihantar bersama"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "cadangkan emote inventori"
   },

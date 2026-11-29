@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "рисува emotes от heatsync инвентар — твоя или на друг чатър. изключено показва простата дума. канални и глобални emotes не се засягат"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv лични emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "рисува личните emotes, избрани от 7tv абонатите, в техните редове. пита 7tv за чатъри в отворените ти канали; нищо за теб не отива с това"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "предлагай emotes от инвентара"
   },

@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "vẽ emote đến từ kho heatsync — của bạn hoặc của người chat khác. tắt thì hiện chữ thường. emote kênh và toàn cục không đổi"
   },
+  "mc_settings_personal_emotes": {
+    "message": "emote cá nhân 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "vẽ emote cá nhân mà người đăng ký 7tv đã chọn, trong chính dòng của họ. hỏi 7tv về người chat trong các kênh bạn đang mở; không gửi gì về bạn"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "gợi ý emote trong kho"
   },

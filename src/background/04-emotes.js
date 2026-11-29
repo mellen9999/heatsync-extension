@@ -887,7 +887,7 @@ function ensure7TVConnection() {
             // Bust the cache for that user so next lookup refetches fresh.
             handle7TVUserUpdate(eventData.body)
             // EMOTE_SET entitlements carry the chatter's PERSONAL set
-            if (eventData.type === 'entitlement.create') capture7TVPersonalEntitlement(eventData.body)
+            if (eventData.type === 'entitlement.create' && personal7tvOn) capture7TVPersonalEntitlement(eventData.body)
           }
         } else if (message.op === 1) {
           if (message.d?.subscription_limit > 0) seventvSubLimit = message.d.subscription_limit
@@ -1081,6 +1081,28 @@ async function ensureSelfCosmeticSub(twitchId) {
 // render for other people's messages.
 const seventvPersonalSets = new Map() // twitch uid -> { name: emoteData }
 const _stvSetFetchAt = new Map() // set id -> ts (6h TTL)
+// the "7tv personal emotes" switch (ui_settings.personalEmotes, default on). off: no entitlement is
+// captured (no 7tv set lookup), nothing is held, and senders resolve without their personal set
+let personal7tvOn = true
+function drop7tvPersonal() {
+  seventvPersonalSets.clear()
+  _stvSetFetchAt.clear()
+  globalThis.__senderEmoteCache?.clear()
+}
+browser.storage.sync
+  .get(['ui_settings'])
+  .then((d) => {
+    personal7tvOn = d?.ui_settings?.personalEmotes !== false
+    if (!personal7tvOn) drop7tvPersonal()
+  })
+  .catch(() => {})
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'sync' || !changes.ui_settings) return
+  const on = changes.ui_settings.newValue?.personalEmotes !== false
+  if (on === personal7tvOn) return
+  personal7tvOn = on
+  drop7tvPersonal() // off: free it; on: the cached sets lacked it, so ask again
+})
 async function capture7TVPersonalEntitlement(body) {
   try {
     const obj = body?.object || body

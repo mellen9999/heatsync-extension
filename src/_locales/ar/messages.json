@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "ارسم emotes القادمة من مخزون heatsync — مخزونك أو مخزون مستخدم آخر. الإيقاف يعرض الكلمة العادية بدلها. emotes القناة والعامة لا تتأثر"
   },
+  "mc_settings_personal_emotes": {
+    "message": "إيموتات 7tv الشخصية"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "رسم الإيموتات الشخصية التي اختارها مشتركو 7tv، في أسطرهم. يسأل 7tv عن المتحدثين في قنواتك المفتوحة؛ ولا يُرسل عنك شيء"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "اقتراح emotes المخزون"
   },

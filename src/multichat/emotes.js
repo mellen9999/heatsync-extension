@@ -4334,7 +4334,10 @@ function processEmotes(
   // no stamps (7TV/BTTV personal sets, pre-stamp caches) and messages with
   // no timestamp render ungated. The skew pad absorbs server-vs-platform
   // clock drift on the collect→send fast path.
+  const _personalOn = getSetting('personalEmotes') !== false
   const _sGate = (entry) => {
+    // the 7tv personal-emotes switch: off, a sender's 7tv personal set is plain text
+    if (entry?.personal && entry.source === '7tv' && !_personalOn) return null
     if (!entry || typeof msgTime !== 'number') return entry || null
     if (
       entry.addedAt &&

@@ -729,6 +729,23 @@ const SETTINGS = [
     rerender: true,
   },
   {
+    // A 7tv subscriber's personal emotes (the per-user set they carry) draw in their own lines.
+    // Off = plain words, and the ext stops asking 7tv for those sets at all. Same label and default
+    // as the desktop app's personal_emotes; heatsync/channel/global emotes are unaffected.
+    key: 'personalEmotes',
+    type: 'bool',
+    default: true,
+    scope: 'sync',
+    category: 'display',
+    section: 'cosmetics',
+    sectionKey: 'btn_settings_cosmetics',
+    labelKey: 'mc_settings_personal_emotes',
+    tipKey: 'mc_settings_personal_emotes_desc',
+    control: 'pill',
+    alias: 'personal emote set seventv 7tv subscriber',
+    rerender: true,
+  },
+  {
     key: 'hs_show_pronouns',
     basic: true,
     type: 'bool',

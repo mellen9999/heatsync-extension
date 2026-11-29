@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "tegn emotes fra et heatsync-inventar — ditt eller en annen chatters. av viser ordet i vanlig tekst. kanal- og globale emotes påvirkes ikke"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv personlige emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "tegn de personlige emotene 7tv-abonnenter valgte, i linjene deres. spør 7tv om chattere i kanalene du har åpne; ingenting om deg følger med"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "foreslå inventar-emotes"
   },

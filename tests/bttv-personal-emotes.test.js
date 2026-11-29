@@ -48,6 +48,7 @@ function world(extra = {}) {
     globalThis: {},
     bttvRoomToKey: () => null,
     seventvPersonalSets: new Map(),
+    personal7tvOn: true,
     bttvRoomIds: new Map(),
     channelEmotesMap: {},
     splitChKey: () => ({}),

@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "heatsync envanterinden gelen emotes'ları çiz — seninki ya da başka bir sohbetçininki. kapalıyken düz kelime görünür. kanal ve genel emotes etkilenmez"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv kişisel emote'lar"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "7tv abonelerinin seçtiği kişisel emote'ları kendi satırlarında çiz. açık kanallarındaki sohbetçileri 7tv'ye sorar; senin hakkında hiçbir şey gitmez"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "envanter emotes'larını öner"
   },

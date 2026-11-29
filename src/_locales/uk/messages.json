@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "малює emotes з інвентарю heatsync — твого чи іншого чатера. вимкнено — показується просте слово. канальні та глобальні emotes не змінюються"
   },
+  "mc_settings_personal_emotes": {
+    "message": "особисті emotes 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "малювати особисті emotes, які обрали підписники 7tv, у їхніх рядках. питає 7tv про чатерів у твоїх відкритих каналах; нічого про тебе не передається"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "пропонувати emotes з інвентарю"
   },

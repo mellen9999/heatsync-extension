@@ -2478,7 +2478,7 @@ async function handleMessage(message, sender, sendResponse) {
           // BTTV Pro personal set first, so the same name from 7TV or heatsync wins
           const bttvPersonal = uid ? bttvPersonalSets.get(uid) : null
           if (bttvPersonal) Object.assign(collected, bttvPersonal)
-          const personal = uid ? seventvPersonalSets.get(uid) : null
+          const personal = uid && personal7tvOn ? seventvPersonalSets.get(uid) : null
           if (personal) Object.assign(collected, personal)
           // HeatSync personal set — overrides provider entries because it's the
           // sender's curated set (and what they actually post via heatsync). URLs

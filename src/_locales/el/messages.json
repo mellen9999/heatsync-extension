@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "ζωγραφίζει emotes από inventory του heatsync — δικό σου ή άλλου χρήστη. off δείχνει απλή λέξη. τα emotes καναλιού και τα global δεν αλλάζουν"
   },
+  "mc_settings_personal_emotes": {
+    "message": "προσωπικά emotes 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "σχεδιάζει τα προσωπικά emotes που διάλεξαν οι subscribers του 7tv, στις δικές τους γραμμές. ρωτά το 7tv για chatters στα ανοιχτά κανάλια σου· τίποτα για σένα δεν στέλνεται"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "πρότεινε emotes inventory"
   },

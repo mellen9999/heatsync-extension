@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "kirajzolja a heatsync készletből jövő emote-okat — a tieidet és másokét is. kikapcsolva sima szó látszik helyette. a csatorna és globális emote-okat nem érinti"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv személyes emote-ok"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "a 7tv subscriberek által választott személyes emote-ok megjelenítése a soraikban. a megnyitott csatornáid csevegőiről kérdez a 7tv-nél; rólad semmi sem megy vele"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "készlet-emote-ok javaslata"
   },

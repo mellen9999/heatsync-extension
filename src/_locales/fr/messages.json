@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "dessine les emotes venant d'un inventaire heatsync — le tien ou celui d'un autre chatteur. désactivé, le mot brut s'affiche. les emotes de chaîne et globaux ne changent pas"
   },
+  "mc_settings_personal_emotes": {
+    "message": "emotes perso 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "affiche les emotes perso choisies par les abonnés 7tv, dans leurs propres lignes. interroge 7tv sur les chatteurs de tes chaînes ouvertes ; rien sur toi n'est envoyé"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "suggérer les emotes d'inventaire"
   },

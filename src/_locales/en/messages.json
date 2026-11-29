@@ -1084,6 +1084,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "draw emotes that come from a heatsync inventory — yours or another chatter's. off shows the plain word instead. channel and global emotes are unaffected"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv personal emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "draw the personal emotes 7tv subscribers picked, in their own lines. asks 7tv about chatters in your open channels; nothing about you goes with it"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "suggest inventory emotes"
   },

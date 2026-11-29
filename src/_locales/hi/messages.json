@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "heatsync इन्वेंटरी से आने वाले emotes बनाओ — तुम्हारे या किसी और चैटर के। बंद करने पर सादा शब्द दिखता है। चैनल और ग्लोबल emotes पर असर नहीं"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv निजी इमोट"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "7tv सब्सक्राइबरों के चुने निजी इमोट उनकी अपनी लाइनों में दिखाओ। तुम्हारे खुले चैनलों के चैटरों के बारे में 7tv से पूछता है; तुम्हारे बारे में कुछ नहीं जाता"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "इन्वेंटरी emotes सुझाओ"
   },

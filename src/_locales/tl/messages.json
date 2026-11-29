@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "iguhit ang mga emote mula sa heatsync inventory — sa iyo o sa ibang chatter. kapag off, salita lang ang ipapakita. hindi apektado ang channel at global emotes"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv personal emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "iguhit ang mga personal emote na pinili ng mga 7tv subscriber, sa sarili nilang linya. nagtatanong sa 7tv tungkol sa mga chatter sa mga bukas mong channel; walang impormasyon tungkol sa iyo ang kasama"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "imungkahi ang inventory emotes"
   },

@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "heatsync インベントリ由来の emote を描画 — 自分のも他のチャッターのも。オフだと単なる文字で表示。チャンネル emote とグローバル emote は影響なし"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv パーソナルエモート"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "7tv サブスクライバーが選んだパーソナルエモートをその人の行に表示。開いているチャンネルのチャッターを 7tv に問い合わせるが、あなたの情報は送らない"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "インベントリ emote を提案"
   },

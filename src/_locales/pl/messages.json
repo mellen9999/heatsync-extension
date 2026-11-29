@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "rysuj emotki z ekwipunku heatsync — twojego lub innego czatującego. wyłączone pokazuje zwykłe słowo. emotki kanałowe i globalne bez zmian"
   },
+  "mc_settings_personal_emotes": {
+    "message": "osobiste emotki 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "rysuj osobiste emotki wybrane przez subskrybentów 7tv, w ich własnych liniach. pyta 7tv o czatujących w twoich otwartych kanałach; nic o tobie nie jest wysyłane"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "podpowiadaj emotki z ekwipunku"
   },

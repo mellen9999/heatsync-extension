@@ -51,6 +51,7 @@
     "messageDensity": {"type":"enum","scope":"sync","default":"compact","options":["compact","cozy"]},
     "modBanReasons": {"type":"text","scope":"sync","default":""},
     "modConfirmBan": {"type":"bool","scope":"sync","default":false},
+    "personalEmotes": {"type":"bool","scope":"sync","default":true},
     "renderInventoryEmotes": {"type":"bool","scope":"sync","default":true},
     "scrollWheelVolume": {"type":"bool","scope":"sync","default":false},
     "sevenTvPaints": {"type":"bool","scope":"sync","default":true},

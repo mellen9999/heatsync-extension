@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "desenează emote-uri dintr-un inventar heatsync — al tău sau al altui chatter. oprit arată cuvântul simplu. emote-urile de canal și globale nu sunt afectate"
   },
+  "mc_settings_personal_emotes": {
+    "message": "emote-uri personale 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "desenează emote-urile personale alese de abonații 7tv, în liniile lor. întreabă 7tv despre chatterii din canalele tale deschise; nimic despre tine nu merge cu asta"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "sugerează emote-uri din inventar"
   },

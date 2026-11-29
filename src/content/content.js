@@ -2366,16 +2366,20 @@
     showClearedMessages: false,
     showPredictionsChip: true,
     anonChat: false,
+    personalEmotes: true,
   }
 
   function applyUiSettings(settings) {
     if (!settings) return
+    const wasPersonal = _uiPrefs.personalEmotes
 
     log(' Applying UI hiding settings:', settings)
     // Update cached UI prefs (default-on if absent in settings)
     for (const k of Object.keys(_uiPrefs)) {
       if (settings[k] !== undefined) _uiPrefs[k] = !!settings[k]
     }
+    // the 7tv personal-emotes switch: off drops the held personal sets, on asks for them again
+    if (_uiPrefs.personalEmotes !== wasPersonal) setPersonalEmotes(_uiPrefs.personalEmotes)
     // These native chat-column elements live inside chat-room__content, which the
     // overlay hides entirely — so their per-element toggles were dead UI clutter and
     // were removed from the settings schema. Force-hide them unconditionally: this
@@ -7801,6 +7805,16 @@
     }
   }
 
+  function setPersonalEmotes(on) {
+    if (on) return senderEmoteFetchedAt.clear()
+    for (const [key, inner] of senderHeatsyncEmotes) {
+      if (!inner) continue
+      for (const [name, e] of inner) if (e.personal && e.source === '7tv') inner.delete(name)
+      if (!hsPersonalOf(inner)) inner.hsPersonal = false
+      senderEmoteFetchedAt.delete(key)
+    }
+  }
+
   async function flushSenderEmoteBatch() {
     if (senderEmotePending.size === 0) return
     const batch = [...senderEmotePending].slice(0, SENDER_EMOTE_PENDING_MAX)
@@ -7819,7 +7833,7 @@
         const nameToData = emotes[key] || {}
         let inner = null
         for (const [name, data] of Object.entries(nameToData)) {
-          if (!data?.url) continue
+          if (!data?.url || (data.personal === true && data.source === '7tv' && !_uiPrefs.personalEmotes)) continue
           if (!inner) inner = new Map()
           inner.set(name, {
             name,

@@ -181,6 +181,7 @@
   "mc_settings_mod_btn_ban": ["da", "no", "sv"],
   "mc_settings_mod_btn_timeout_10m": ["fr"],
   "mc_settings_mod_btn_timeout_1m": ["fr"],
+  "mc_settings_personal_emotes": ["tl"],
   "mc_settings_poll_banner": ["nl", "no", "sv"],
   "mc_settings_prediction_banner": ["da", "no", "sv"],
   "mc_settings_raids": ["da", "el", "es", "fr", "ms", "nl", "no", "pt_BR", "pt_PT", "ro", "sv", "tl"],

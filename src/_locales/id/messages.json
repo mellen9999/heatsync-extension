@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "gambar emote dari inventaris heatsync — milikmu atau chatter lain. kalau mati, yang tampil kata biasa. emote channel dan global tidak terpengaruh"
   },
+  "mc_settings_personal_emotes": {
+    "message": "emote pribadi 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "gambar emote pribadi pilihan pelanggan 7tv, di baris mereka sendiri. menanyakan 7tv soal chatter di channel terbukamu; tidak ada data tentangmu yang ikut"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "sarankan emote inventaris"
   },

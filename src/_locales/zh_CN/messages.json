@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "绘制来自 heatsync 库存的 emote — 你的或其他用户的。关闭则显示纯文字。频道和全局 emote 不受影响"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv 个人表情"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "在 7tv 订阅者的消息中显示其选择的个人表情。会向 7tv 查询你已打开频道中的聊天者；不会带上你的任何信息"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "建议库存 emote"
   },

@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "צייר אימוטים שמגיעים ממלאי heatsync — שלך או של צ'אטר אחר. כבוי מציג את המילה הרגילה. אימוטי ערוץ ואימוטים גלובליים לא מושפעים"
   },
+  "mc_settings_personal_emotes": {
+    "message": "אימוג'ים אישיים של 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "הצג את האימוג'ים האישיים שמנויי 7tv בחרו, בשורות שלהם. שואל את 7tv על צ'אטרים בערוצים הפתוחים שלך; שום דבר עליך לא נשלח"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "הצע אימוטים ממלאי"
   },

@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "рисовать emotes из инвентаря heatsync — твоего или чужого. выкл показывает просто слово. emotes канала и глобальные не затрагиваются"
   },
+  "mc_settings_personal_emotes": {
+    "message": "личные эмоуты 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "рисовать личные эмоуты, выбранные подписчиками 7tv, в их строках. спрашивает 7tv о чаттерах в ваших открытых каналах; ничего о вас не отправляется"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "подсказывать emotes из инвентаря"
   },

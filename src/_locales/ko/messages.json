@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "heatsync 인벤토리에서 온 emote를 그려 — 내 것도 다른 채터 것도. 끄면 일반 글자로 표시. 채널 emote와 글로벌 emote는 그대로"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv 개인 이모트"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "7tv 구독자가 고른 개인 이모트를 각자의 줄에 표시. 열린 채널의 채팅러를 7tv에 물어봄; 내 정보는 전달되지 않음"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "인벤토리 emote 추천"
   },

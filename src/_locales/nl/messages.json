@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "teken emotes uit een heatsync-inventaris — die van jou of van een andere chatter. uit toont het kale woord. kanaal- en globale emotes blijven zoals ze zijn"
   },
+  "mc_settings_personal_emotes": {
+    "message": "7tv persoonlijke emotes"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "toon de persoonlijke emotes die 7tv-abonnees kozen, in hun eigen regels. vraagt 7tv naar chatters in je geopende kanalen; er gaat niets over jou mee"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "inventaris-emotes voorstellen"
   },

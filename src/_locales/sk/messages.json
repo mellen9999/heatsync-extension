@@ -1083,6 +1083,12 @@
   "mc_settings_render_inventory_emotes_desc": {
     "message": "kresli emotes z inventára heatsync — tvoje alebo cudzie. vypnuté ukáže obyčajné slovo. emotes kanála a globálne to neovplyvní"
   },
+  "mc_settings_personal_emotes": {
+    "message": "osobné emotky 7tv"
+  },
+  "mc_settings_personal_emotes_desc": {
+    "message": "kresliť osobné emotky, ktoré si vybrali 7tv subscriberi, v ich vlastných riadkoch. pýta sa 7tv na chatterov vo tvojich otvorených kanáloch; nič o tebe sa neodosiela"
+  },
   "mc_settings_suggest_inventory_emotes": {
     "message": "navrhovať emotes z inventára"
   },

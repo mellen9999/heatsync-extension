@@ -27,9 +27,12 @@ type HsCleanup = {
   destroyAll(): void
 }
 
+/** what src/lib/cleanup.js publishes: no page-lifetime timers (multichat/bootstrap.js adds those) */
+type HsLibCleanup = Omit<HsCleanup, 'persistInterval' | 'setPageTimeout' | 'setPageInterval' | 'setPageIntervalIfVisible'>
+
 interface Window {
   /** src/lib/cleanup.js */
-  heatsyncCleanup: HsCleanup
+  heatsyncCleanup: HsLibCleanup
   /** src/content/shared-utils.js */
   HS: {
     createLifecycle(opts?: { onAbort?: Function }): { signal: AbortSignal; cleanup: any; abort: () => void }

@@ -255,4 +255,5 @@
 // native chat died at init, the button lost its SPA-nav/retry timers, all
 // silent behind DEBUG-gated catches. Nested bundles (content.js, multichat
 // bootstrap) legally shadow this with their own `const cleanup`.
-const cleanup = window.heatsyncCleanup
+// typed as multichat's superset: in a multichat bundle this name is bootstrap.js's own (see its NOTE)
+const cleanup = /** @type {HsCleanup} */ (/** @type {unknown} */ (window.heatsyncCleanup))

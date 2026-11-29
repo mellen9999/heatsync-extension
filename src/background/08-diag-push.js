@@ -522,7 +522,8 @@ function urlB64ToUint8Array(base64String) {
   return out
 }
 
-async function subscribeToPush(token) {
+// force: a restored session re-registers the endpoint it holds, skipping the already-confirmed shortcuts
+async function subscribeToPush(token, force = false) {
   try {
     if (!self.registration?.pushManager) {
       log(' PushManager not available — skipping push subscription')
@@ -533,10 +534,10 @@ async function subscribeToPush(token) {
     // logout / unsubscribe paths. Cuts SW-wake noise across 100k clients.
     try {
       const m = await browser.storage.session?.get?.('hs_push_ok')
-      if (m?.hs_push_ok) return true
+      if (m?.hs_push_ok && !force) return true
     } catch {}
     const existing = await self.registration.pushManager.getSubscription()
-    if (existing) {
+    if (existing && !force) {
       log(' Push already subscribed:', `${existing.endpoint.slice(0, 40)}...`)
       try {
         chrome.storage.session?.set?.({ hs_push_ok: 1 })
@@ -556,10 +557,12 @@ async function subscribeToPush(token) {
       log(' VAPID key missing in response')
       return false
     }
-    const sub = await self.registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlB64ToUint8Array(vapidKey),
-    })
+    const sub =
+      existing ||
+      (await self.registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlB64ToUint8Array(vapidKey),
+      }))
     const subJson = sub.toJSON()
     const subRes = await fetchWithTimeout(`${API_URL}/api/push/subscribe`, {
       method: 'POST',
@@ -711,11 +714,63 @@ async function migratePushSwitch() {
   await browser.storage.local.set({ hs_push_on: !!sub })
 }
 
+// The account behind a token, from the server (the stored identity can still be the last person's).
+async function pushAccountId(token) {
+  const me = await goLiveApi(token, 'GET', '/api/auth/me')
+  return me?.id != null ? String(me.id) : ''
+}
+
 // The wake / sign-in path: keep an ON switch's subscription alive, never create one for an OFF one.
+// The switch belongs to the account that turned it on (hs_push_acct): a lapsed session that signs
+// back in as the same account is restored (re-registered); another account starts off.
 async function confirmPushIfOn(token) {
   if (!token) return false
-  const on = (await browser.storage.local.get('hs_push_on')).hs_push_on === true
-  return on ? subscribeToPush(token) : false
+  const d = await browser.storage.local.get(['hs_push_on', 'hs_push_acct'])
+  if (d.hs_push_on !== true) return false
+  let checked = false
+  try {
+    checked = !!(await browser.storage.session?.get?.('hs_push_acct_ok'))?.hs_push_acct_ok
+  } catch {}
+  if (checked) return subscribeToPush(token)
+  let id = ''
+  try {
+    id = await pushAccountId(token)
+  } catch {
+    return false // can't tell whose it is: keep it as it is, try at the next wake
+  }
+  if (!id) return false
+  if (d.hs_push_acct && d.hs_push_acct !== id) {
+    await browser.storage.local.set({ hs_push_on: false })
+    await browser.storage.local.remove('hs_push_acct')
+    await unsubscribeFromPush(token)
+    return false
+  }
+  if (d.hs_push_acct !== id) await browser.storage.local.set({ hs_push_acct: id })
+  const ok = await subscribeToPush(token, true)
+  if (ok) {
+    try {
+      browser.storage.session?.set?.({ hs_push_acct_ok: 1 })
+    } catch {}
+  }
+  return ok
+}
+
+// A session cookie went away. An explicit sign-out (the site's logout overwrites the cookie as
+// already expired; or it was removed on purpose) ends the switch and the subscription. A lapse
+// (the cookie ran out, or the browser evicted it) changes nothing: the switch stays on, the
+// subscription stays, and the same account signing back in carries on.
+function pushSignOutIsExplicit(cause) {
+  return cause === 'explicit' || cause === 'expired_overwrite'
+}
+
+async function pushSignedOut(cause, token) {
+  try {
+    browser.storage.session?.remove?.('hs_push_acct_ok')
+  } catch {}
+  if (!pushSignOutIsExplicit(cause)) return
+  await browser.storage.local.set({ hs_push_on: false })
+  await browser.storage.local.remove('hs_push_acct')
+  await unsubscribeFromPush(token)
 }
 
 // The click. on: browser subscribe + register with the server. off: the reverse, server row included.
@@ -725,9 +780,16 @@ async function setPushSwitch(on) {
     if (!token) return { ok: false, error: 'auth_required' }
     const ok = await subscribeToPush(token)
     await browser.storage.local.set({ hs_push_on: ok })
+    if (ok) {
+      try {
+        await browser.storage.local.set({ hs_push_acct: await pushAccountId(token) })
+        browser.storage.session?.set?.({ hs_push_acct_ok: 1 })
+      } catch {} // adopted by the next confirm
+    }
     return ok ? { ok: true } : { ok: false, error: 'subscribe_failed' }
   }
   await browser.storage.local.set({ hs_push_on: false }) // first: nothing below may bring it back
+  await browser.storage.local.remove('hs_push_acct')
   await unsubscribeFromPush(token)
   return { ok: true }
 }

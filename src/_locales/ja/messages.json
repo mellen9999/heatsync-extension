@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "保存できませんでした。もう一度"
+  },
+  "mc_set_push_signin": {
+    "message": "通知を続けるにはサインインしてください"
   }
 }

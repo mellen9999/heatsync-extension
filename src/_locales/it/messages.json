@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "non salvato. riprova"
+  },
+  "mc_set_push_signin": {
+    "message": "accedi per tenere gli avvisi"
   }
 }

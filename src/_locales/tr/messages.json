@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "kaydedilmedi. tekrar dene"
+  },
+  "mc_set_push_signin": {
+    "message": "uyarıları korumak için giriş yap"
   }
 }

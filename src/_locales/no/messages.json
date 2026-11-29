@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "ikke lagret. prøv igjen"
+  },
+  "mc_set_push_signin": {
+    "message": "logg inn for å beholde varsler"
   }
 }

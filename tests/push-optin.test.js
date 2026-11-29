@@ -37,6 +37,7 @@ const NAMES = [
   'endGoLiveBroadcast',
   'migratePushSwitch',
   'confirmPushIfOn',
+  'pushSignedOut',
   'setPushSwitch',
   'goLiveSetMode',
   'goLivePick',
@@ -46,7 +47,7 @@ const NAMES = [
 const BLOCK = BG.slice(BG.indexOf('const GOLIVE_BROADCAST_MS'), BG.indexOf('// Receive a push message'))
 
 // a tiny storage area + fake server; `sub` is the browser-side push subscription
-function rig({ local = {}, sub = null, token = 'tok', server = {} } = {}) {
+function rig({ local = {}, sub = null, token = 'tok', server = {}, me = 'acct-a' } = {}) {
   const calls = []
   const store = { ...local }
   const session = {}
@@ -58,9 +59,11 @@ function rig({ local = {}, sub = null, token = 'tok', server = {} } = {}) {
       return out
     },
     set: async (o) => Object.assign(obj, o),
-    remove: async () => {},
+    remove: async (k) => {
+      for (const x of [].concat(k)) delete obj[x]
+    },
   })
-  const state = { sub, mode: server.mode ?? 'all', picks: server.picks ?? [], failPut: false }
+  const state = { me, sub, mode: server.mode ?? 'all', picks: server.picks ?? [], failPut: false }
   const browser = { storage: { local: area(store), session: area(session) } }
   const self = {
     registration: {
@@ -83,6 +86,10 @@ function rig({ local = {}, sub = null, token = 'tok', server = {} } = {}) {
     const method = opts.method || 'GET'
     calls.push(`${method} ${url.replace('https://heatsync.org', '')}`)
     const ok = (body) => ({ ok: true, status: 200, json: async () => body })
+    if (url.endsWith('/api/auth/me')) {
+      if (state.meFails) return { ok: false, status: 503, json: async () => ({}) }
+      return ok({ id: state.me })
+    }
     if (url.endsWith('/api/push/vapid-key')) return ok({ key: 'AAAA' })
     if (url.endsWith('/api/push/subscribe')) return ok({})
     if (url.endsWith('/api/push/unsubscribe')) return ok({})
@@ -128,7 +135,7 @@ function rig({ local = {}, sub = null, token = 'tok', server = {} } = {}) {
     () => new Uint8Array(4),
     now,
   )
-  return { api, store, state, calls, now }
+  return { api, store, state, calls, now, session }
 }
 
 describe('the push switch', () => {
@@ -200,18 +207,20 @@ describe('the push switch', () => {
 
   test('no call site subscribes except through the switch', () => {
     const calls = [...BG.matchAll(/\bsubscribeToPush\(/g)].length
-    // the definition, setPushSwitch and confirmPushIfOn: nothing else
-    expect(calls).toBe(3)
+    // the definition, setPushSwitch and confirmPushIfOn (twice): nothing else
+    expect(calls).toBe(4)
     const auth = read('background/02-auth-live.js')
     expect(auth).not.toContain('subscribeToPush(')
     expect(auth).toContain('confirmPushIfOn(')
     expect(read('background/08-diag-push.js')).toContain('confirmPushIfOn(authToken)')
   })
 
-  test('a sign-out turns the switch off with the unsubscribe', () => {
+  test('the sign-out path asks pushSignedOut with the cookie cause, nothing else touches the switch', () => {
     const auth = read('background/02-auth-live.js')
     const out = auth.slice(auth.indexOf('Auth cookie removed'), auth.indexOf('Auth cookie set'))
-    expect(out).toContain('hs_push_on')
+    expect(out).toContain('pushSignedOut(changeInfo.cause')
+    expect(out).not.toContain('unsubscribeFromPush(')
+    expect(out).not.toContain('hs_push_on')
   })
 })
 
@@ -396,6 +405,7 @@ describe('settings + edit panel + locales', () => {
     'mc_cfg_golive_on',
     'mc_cfg_golive_off',
     'mc_set_alert_failed',
+    'mc_set_push_signin',
   ]
 
   test('two registry rows: the push switch (off by default) and the went-live mode (all by default)', async () => {
@@ -423,5 +433,84 @@ describe('settings + edit panel + locales', () => {
       expect(m).toBe(m.toLowerCase())
       expect(m.length).toBeLessThan(90)
     }
+  })
+})
+
+describe('the switch outlives a lapsed session, not a sign-out', () => {
+  const ON = { hs_push_on: true, hs_push_acct: 'acct-a' }
+  const live = () => ({
+    endpoint: 'https://push.example/old',
+    toJSON: () => ({ endpoint: 'e', keys: { p256dh: 'a', auth: 'b' } }),
+    unsubscribe: async () => {},
+  })
+
+  test('a cookie that expired or was evicted keeps the switch on and the subscription', async () => {
+    for (const cause of ['expired', 'evicted']) {
+      const r = rig({ local: { ...ON }, sub: live() })
+      await r.api.pushSignedOut(cause, 'tok')
+      expect(r.store.hs_push_on).toBe(true)
+      expect(r.store.hs_push_acct).toBe('acct-a')
+      expect(r.state.sub).not.toBe(null)
+      expect(r.calls).toEqual([])
+    }
+  })
+
+  test('an explicit sign-out (the site clears the cookie, or it is removed) clears the switch and unsubscribes', async () => {
+    for (const cause of ['expired_overwrite', 'explicit']) {
+      const r = rig({ local: { ...ON }, sub: live() })
+      r.state.sub.unsubscribe = async () => {
+        r.state.sub = null
+      }
+      await r.api.pushSignedOut(cause, 'tok')
+      expect(r.store.hs_push_on).toBe(false)
+      expect(r.store.hs_push_acct).toBeUndefined()
+      expect(r.state.sub).toBe(null)
+      expect(r.calls).toContain('DELETE /api/push/unsubscribe')
+    }
+  })
+
+  test('the same account signing back in is restored: switch still on, registered on the server again', async () => {
+    const r = rig({ local: { ...ON }, sub: live(), me: 'acct-a' })
+    await r.api.pushSignedOut('expired', 'tok')
+    expect(await r.api.confirmPushIfOn('tok')).toBe(true)
+    expect(r.store.hs_push_on).toBe(true)
+    expect(r.calls).toContain('POST /api/push/subscribe')
+  })
+
+  test('another account starts off: nothing subscribed, the old subscription dropped', async () => {
+    const r = rig({ local: { ...ON }, sub: live(), me: 'acct-b' })
+    r.state.sub.unsubscribe = async () => {
+      r.state.sub = null
+    }
+    await r.api.pushSignedOut('expired', 'tok')
+    expect(await r.api.confirmPushIfOn('tok')).toBe(false)
+    expect(r.store.hs_push_on).toBe(false)
+    expect(r.store.hs_push_acct).toBeUndefined()
+    expect(r.state.sub).toBe(null)
+    expect(r.calls).not.toContain('POST /api/push/subscribe')
+  })
+
+  test('turning it on records whose switch it is; a migrated switch adopts the first account that confirms it', async () => {
+    const r = rig({ local: { hs_push_on: false }, me: 'acct-a' })
+    await r.api.setPushSwitch(true)
+    expect(r.store.hs_push_acct).toBe('acct-a')
+    const m = rig({ local: { hs_push_on: true }, sub: live(), me: 'acct-c' })
+    await m.api.confirmPushIfOn('tok')
+    expect(m.store.hs_push_acct).toBe('acct-c')
+    expect(m.store.hs_push_on).toBe(true)
+  })
+
+  test('an account lookup that fails changes nothing: the switch is kept for the next try', async () => {
+    const r = rig({ local: { ...ON }, sub: live() })
+    r.state.meFails = true
+    expect(await r.api.confirmPushIfOn('tok')).toBe(false)
+    expect(r.store.hs_push_on).toBe(true)
+  })
+
+  test('the settings pill shows on but disabled, with the sign-in line, while signed out', () => {
+    const ui = read('multichat/settings-ui.js')
+    expect(ui).toContain('mc_set_push_signin')
+    expect(ui).toContain('hsAuthToken')
+    expect(JSON.parse(read('_locales/en/messages.json')).mc_set_push_signin.message).toBe('sign in to keep alerts')
   })
 })

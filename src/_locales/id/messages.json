@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "tidak tersimpan. coba lagi"
+  },
+  "mc_set_push_signin": {
+    "message": "masuk untuk tetap menerima peringatan"
   }
 }

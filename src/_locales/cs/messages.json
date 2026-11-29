@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "neuloženo. zkus to znovu"
+  },
+  "mc_set_push_signin": {
+    "message": "přihlas se, ať upozornění zůstanou"
   }
 }

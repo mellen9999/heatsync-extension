@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "не се запази. опитай пак"
+  },
+  "mc_set_push_signin": {
+    "message": "влез, за да запазиш известията"
   }
 }

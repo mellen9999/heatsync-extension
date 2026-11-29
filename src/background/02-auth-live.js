@@ -14,10 +14,9 @@ browser.cookies.onChanged.addListener((changeInfo) => {
     // 'set' event that re-establishes auth.
     if (changeInfo.removed && changeInfo.cause !== 'overwrite') {
       log(' Auth cookie removed — logging out')
-      // a sign-out ends the subscription AND the switch: the next sign-in (this account or
-      // another) starts off and subscribes only if the person clicks it on again
-      browser.storage.local.set({ hs_push_on: false }).catch(() => {})
-      unsubscribeFromPush(authToken).catch((err) => log(' unsubscribeFromPush failed:', err?.message))
+      // only an explicit sign-out ends the push switch and its subscription; a lapsed session
+      // keeps both, and the same account signing back in carries on (see pushSignedOut)
+      pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
       authToken = null
       emoteInventory = []
       blockedEmotes = new Set()
@@ -56,6 +55,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       fetchUserInfo().catch((err) => log(' fetchUserInfo failed:', err?.message))
       fetchViewerSettings().catch((err) => log(' fetchViewerSettings failed:', err?.message))
       connectWebSocket().catch((err) => log(' connectWebSocket failed:', err?.message))
+      browser.storage.session?.remove?.('hs_push_acct_ok')
       confirmPushIfOn(c.value).catch((err) => log(' push confirm failed:', err?.message))
       refreshGoLive(c.value).catch((err) => log(' going-live refresh failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: true })

@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "non enregistré. réessaie"
+  },
+  "mc_set_push_signin": {
+    "message": "connecte-toi pour garder les alertes"
   }
 }

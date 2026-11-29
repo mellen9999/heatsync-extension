@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "hindi na-save. subukan ulit"
+  },
+  "mc_set_push_signin": {
+    "message": "mag-sign in para manatili ang mga alerto"
   }
 }

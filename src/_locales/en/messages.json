@@ -7575,5 +7575,8 @@
   },
   "mc_set_alert_failed": {
     "message": "didn't save. try again"
+  },
+  "mc_set_push_signin": {
+    "message": "sign in to keep alerts"
   }
 }

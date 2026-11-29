@@ -7557,5 +7557,8 @@
   },
   "mc_set_alert_failed": {
     "message": "未儲存，請重試"
+  },
+  "mc_set_push_signin": {
+    "message": "登入以保留提醒"
   }
 }

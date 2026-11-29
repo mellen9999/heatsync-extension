@@ -326,13 +326,18 @@ function _rowsForDef(def) {
 
   if (def.type === 'bool') {
     split = false
+    // the push switch outlives a lapsed session: shown on but disabled until they sign back in
+    var lapsed = def.key === 'hs_push_on' && val && typeof hsAuthToken !== 'undefined' && hsAuthToken === false
     inner =
       '<button class="hs-mc-toggle-pill' +
       (val ? ' active' : '') +
       '" data-set-key="' +
       def.key +
-      '"><span class="hs-mc-toggle-knob"></span></button>' +
-      _setLabelSpan(def)
+      '"' +
+      (lapsed ? ' disabled' : '') +
+      '><span class="hs-mc-toggle-knob"></span></button>' +
+      _setLabelSpan(def) +
+      (lapsed ? '<span> ' + escapeHtml(t('mc_set_push_signin')) + '</span>' : '')
   } else if (def.type === 'enum' && (def.control === 'sizebtns' || resolveOptions(def, getSetting).length <= 3)) {
     var sizeOpts = resolveOptions(def, getSetting)
     inner =

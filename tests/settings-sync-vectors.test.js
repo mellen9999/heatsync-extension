@@ -26,11 +26,14 @@ describe('settings-sync vectors', () => {
   test('the file says what it must: the synced keys, and the lists an app must not touch', () => {
     expect(Object.keys(file).sort()).toEqual([
       'about',
+      'bridged',
       'deviceLocal',
+      'extOnly',
       'largeKeyMax',
       'largeKeys',
       'local',
       'retired',
+      'siteOnly',
       'synced',
     ])
     expect(Object.keys(file.synced).length).toBeGreaterThanOrEqual(60)

@@ -5,6 +5,7 @@
     "local: settings that stay on one device and never ride the account (a per-device switch such as the install check-in). an app must not send or adopt one.",
     "retired: keys the ext cut. old builds and old account blobs still carry them; an app must never adopt one from the account and must not write one.",
     "deviceLocal: keys the account refuses outright (the server rejects a patch that holds one). largeKeys: keys over the browser sync quota that ride the account alone, each capped at largeKeyMax characters; a bigger value stays on the device.",
+    "bridged: the settings the site's server carries between the extension's store and the site's: the extension key, the site key, and the values the wire carries for it (each must arrive as the same value, both ways). extOnly and siteOnly: the synced keys the bridge does not carry, grouped by why; a key on one side only must be in one of them.",
     "an app carries a subset: each key it syncs must be in synced with the type and shape it writes, with the default it assumes, and never in local, retired or deviceLocal. a runner that meets a type it does not know must fail, never skip."
   ],
   "synced": {
@@ -79,5 +80,46 @@
   "retired": ["automodAllCaps","automodRegex","bigEmoteLines","bttvBadges","channelVolumeKick","channelVolumeTwitch","channelVolumeYouTube","chatterinoBadges","compactChatInput","crashTelemetry","crossFollowTwitchNotify","customPresets","debugLogging","emoteProviderPriority","emoteSpaceAfter","emoteWysiwyg","ffzBadges","hideChatHeader","highlightMentions","keywordHighlights","lineHeight","nativeVisible","partialLinksEnabled","rightClickBlockMode","showCosmetics","ytFeedShelves"],
   "deviceLocal": ["platformFilters"],
   "largeKeys": ["chatFilterRules"],
-  "largeKeyMax": 32768
+  "largeKeyMax": 32768,
+  "bridged": [
+    {"ext":"bigEmoteLinesOptIn","site":"bigEmoteLinesOptIn","samples":[true,false]},
+    {"ext":"chatFilterRules","site":"chatFilterRules","samples":["[]","[{\"match\":\"x\"}]"]},
+    {"ext":"colonListOrder","site":"colonListOrder","samples":["emotes","emoji"]},
+    {"ext":"firstChatterGlow","site":"firstChatterGlow","samples":[true,false]},
+    {"ext":"flame","site":"flame","samples":[true,false]},
+    {"ext":"heatBars","site":"heatBars","samples":[true,false]},
+    {"ext":"hiddenPaintUsers","site":"hiddenPaintUsers","samples":[[],["a","b"]]},
+    {"ext":"hideBots","site":"hideBots","samples":[true,false]},
+    {"ext":"hideCommands","site":"hideCommands","samples":[true,false]},
+    {"ext":"hideDuplicates","site":"hideDuplicates","samples":[true,false]},
+    {"ext":"hoverReply","site":"hoverReply","samples":[true,false]},
+    {"ext":"linksEnabled","site":"clickableLinks","samples":[true,false]},
+    {"ext":"mentionSound","site":"mentionSound","samples":["ping","blip","knock","chime","custom"]},
+    {"ext":"mentionSoundName","site":"mentionSoundName","samples":["","my ping.mp3"]},
+    {"ext":"mentionSoundWhen","site":"mentionSoundWhen","samples":["away","always"]},
+    {"ext":"messageDensity","site":"messageDensity","samples":["compact","cozy"]},
+    {"ext":"renderInventoryEmotes","site":"renderInventoryEmotes","samples":[true,false]},
+    {"ext":"sevenTvPaints","site":"sevenTvPaints","samples":[true,false]},
+    {"ext":"subFlair","site":"subFlair","samples":[true,false]},
+    {"ext":"suggestInventoryEmotes","site":"suggestInventoryEmotes","samples":[true,false]},
+    {"ext":"textBadges","site":"textBadges","samples":[true,false]},
+    {"ext":"thirdPartyBadges","site":"thirdPartyBadges","samples":[true,false]},
+    {"ext":"timestampFormat","site":"timestampFormat","samples":["24h","12h"]},
+    {"ext":"timestamps","site":"chatTimestamps","samples":[true,false]},
+    {"ext":"viMode","site":"viMode","samples":[true,false]},
+    {"ext":"whisperToast","site":"whisperToast","samples":[true,false]},
+    {"ext":"zebra","site":"alternatingLines","samples":[true,false]}
+  ],
+  "extOnly": {
+    "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","caseInsensitiveEmotes","customFontName","fontFamily","fontSize","hiddenTabs","mentionSoundVolume","mentionTitleFlash","showNamePaints","tabCounter"],
+    "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["modBanReasons","modConfirmBan","showPlatformBadges"],
+    "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","personalEmotes","scrollWheelVolume","startChatHidden","subsystems","tabOpensEmoteList","tabPosition","wysiwygEnabled","ytChatOnNonLive","ytShowSuggestions"]
+  },
+  "siteOnly": {
+    "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints","tabCounter"],
+    "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["banReasons","confirmBan","dimTimeouts","emojiScale","emoteScale","platformBadges"],
+    "the site's own pages, nav and live-grid state": ["liveGridSort","navChromeCollapsed","navTabOrder","navTabsHidden","platformFilters"],
+    "the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state": ["emoteFavorites"],
+    "account privacy switches the server holds; the extension has no such rows": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","public_cross_platform"]
+  }
 }

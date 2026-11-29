@@ -20,6 +20,136 @@ function entry(d) {
   return e
 }
 
+// The settings the site's server carries between the two stores (server/lib/settings-bridge.ts PAIRS), as
+// [extension key, site key]. The site's own test holds this list to the bridge and to the site's registry, so
+// a rename or a new pair on either side turns a test red in the other repo.
+const BRIDGED = [
+  ['bigEmoteLinesOptIn', 'bigEmoteLinesOptIn'],
+  ['chatFilterRules', 'chatFilterRules'],
+  ['colonListOrder', 'colonListOrder'],
+  ['firstChatterGlow', 'firstChatterGlow'],
+  ['flame', 'flame'],
+  ['heatBars', 'heatBars'],
+  ['hiddenPaintUsers', 'hiddenPaintUsers'],
+  ['hideBots', 'hideBots'],
+  ['hideCommands', 'hideCommands'],
+  ['hideDuplicates', 'hideDuplicates'],
+  ['hoverReply', 'hoverReply'],
+  ['linksEnabled', 'clickableLinks'],
+  ['mentionSound', 'mentionSound'],
+  ['mentionSoundName', 'mentionSoundName'],
+  ['mentionSoundWhen', 'mentionSoundWhen'],
+  ['messageDensity', 'messageDensity'],
+  ['renderInventoryEmotes', 'renderInventoryEmotes'],
+  ['sevenTvPaints', 'sevenTvPaints'],
+  ['subFlair', 'subFlair'],
+  ['suggestInventoryEmotes', 'suggestInventoryEmotes'],
+  ['textBadges', 'textBadges'],
+  ['thirdPartyBadges', 'thirdPartyBadges'],
+  ['timestampFormat', 'timestampFormat'],
+  ['timestamps', 'chatTimestamps'],
+  ['viMode', 'viMode'],
+  ['whisperToast', 'whisperToast'],
+  ['zebra', 'alternatingLines'],
+]
+// values the wire carries for the types whose options are not a short list
+const WIRE_SAMPLES = {
+  chatFilterRules: ['[]', '[{"match":"x"}]'],
+  mentionSoundName: ['', 'my ping.mp3'],
+  hiddenPaintUsers: [[], ['a', 'b']],
+}
+const SAME_KEY_OTHER_SHAPE =
+  'same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first'
+const CLASS_3 = 'the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)'
+// A synced key the bridge does not carry must say why; one that is in neither place fails the dump.
+const EXT_ONLY = {
+  [SAME_KEY_OTHER_SHAPE]: [
+    'animateEmotes',
+    'caseInsensitiveEmotes',
+    'customFontName',
+    'fontFamily',
+    'fontSize',
+    'hiddenTabs',
+    'mentionSoundVolume',
+    'mentionTitleFlash',
+    'showNamePaints',
+    'tabCounter',
+  ],
+  [CLASS_3]: ['modBanReasons', 'modConfirmBan', 'showPlatformBadges'],
+  "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": [
+    'activeTab',
+    'animatePaints',
+    'anonChat',
+    'autoHideEmpty',
+    'avatars',
+    'channelVolumeDefault',
+    'channelVolumeMemory',
+    'chatPosition',
+    'chatPositionPrevious',
+    'crossFollowKick',
+    'crossFollowTwitch',
+    'hermesEvents',
+    'hs_show_pronouns',
+    'inlineNotifs',
+    'linkPreviewsEnabled',
+    'liveChannel',
+    'mediaEmbedsEnabled',
+    'personalEmotes',
+    'scrollWheelVolume',
+    'startChatHidden',
+    'subsystems',
+    'tabOpensEmoteList',
+    'tabPosition',
+    'wysiwygEnabled',
+    'ytChatOnNonLive',
+    'ytShowSuggestions',
+  ],
+}
+// The site's synced keys with no extension twin, with why. The site's test holds this to its registry.
+const SITE_ONLY = {
+  [SAME_KEY_OTHER_SHAPE]: ['hiddenTabs', 'showNamePaints', 'tabCounter'],
+  [CLASS_3]: ['banReasons', 'confirmBan', 'dimTimeouts', 'emojiScale', 'emoteScale', 'platformBadges'],
+  "the site's own pages, nav and live-grid state": [
+    'liveGridSort',
+    'navChromeCollapsed',
+    'navTabOrder',
+    'navTabsHidden',
+    'platformFilters',
+  ],
+  'the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state': ['emoteFavorites'],
+  'account privacy switches the server holds; the extension has no such rows': [
+    'delist_channel_logs',
+    'hide_chat_logs',
+    'hide_chatter_stats',
+    'public_cross_platform',
+  ],
+}
+
+function wireSamples(key, e) {
+  if (e.type === 'bool') return [true, false]
+  if (e.type === 'enum') return [...e.options]
+  const s = WIRE_SAMPLES[key]
+  if (!s) throw new Error(`bridged key ${key} (${e.type}) has no wire samples: add them to WIRE_SAMPLES`)
+  return s
+}
+
+function bridgedCatalog(synced) {
+  return BRIDGED.map(([ext, site]) => {
+    if (!synced[ext]) throw new Error(`bridged key ${ext} is not a synced key`)
+    return { ext, site, samples: wireSamples(ext, synced[ext]) }
+  })
+}
+
+function extOnlyCatalog(synced) {
+  const bridged = new Set(BRIDGED.map((p) => p[0]))
+  const listed = Object.values(EXT_ONLY).flat()
+  const missing = Object.keys(synced).filter((k) => !bridged.has(k) && !listed.includes(k))
+  if (missing.length) throw new Error(`synced keys the bridge does not carry need a reason in EXT_ONLY: ${missing.join(', ')}`)
+  const stale = listed.filter((k) => !synced[k] || bridged.has(k))
+  if (stale.length) throw new Error(`EXT_ONLY names keys that are bridged or not synced: ${stale.join(', ')}`)
+  return EXT_ONLY
+}
+
 export function syncCatalog() {
   const synced = {}
   for (const d of [...SETTINGS].filter((d) => d.scope !== 'local').sort((a, b) => byKey(a.key, b.key))) {
@@ -32,6 +162,9 @@ export function syncCatalog() {
     deviceLocal: [...DEVICE_LOCAL_KEYS].sort(byKey),
     largeKeys: [...UI_SYNC_BLOCKLIST].filter((k) => !DEVICE_LOCAL_KEYS.has(k)).sort(byKey),
     largeKeyMax: LARGE_KEY_SYNC_MAX,
+    bridged: bridgedCatalog(synced),
+    extOnly: extOnlyCatalog(synced),
+    siteOnly: SITE_ONLY,
   }
 }
 
@@ -41,6 +174,7 @@ const ABOUT = [
   'local: settings that stay on one device and never ride the account (a per-device switch such as the install check-in). an app must not send or adopt one.',
   'retired: keys the ext cut. old builds and old account blobs still carry them; an app must never adopt one from the account and must not write one.',
   'deviceLocal: keys the account refuses outright (the server rejects a patch that holds one). largeKeys: keys over the browser sync quota that ride the account alone, each capped at largeKeyMax characters; a bigger value stays on the device.',
+  "bridged: the settings the site's server carries between the extension's store and the site's: the extension key, the site key, and the values the wire carries for it (each must arrive as the same value, both ways). extOnly and siteOnly: the synced keys the bridge does not carry, grouped by why; a key on one side only must be in one of them.",
   'an app carries a subset: each key it syncs must be in synced with the type and shape it writes, with the default it assumes, and never in local, retired or deviceLocal. a runner that meets a type it does not know must fail, never skip.',
 ]
 
@@ -56,7 +190,10 @@ export function catalogText() {
     `  "retired": ${line(c.retired)},`,
     `  "deviceLocal": ${line(c.deviceLocal)},`,
     `  "largeKeys": ${line(c.largeKeys)},`,
-    `  "largeKeyMax": ${c.largeKeyMax}`,
+    `  "largeKeyMax": ${c.largeKeyMax},`,
+    `  "bridged": [\n${c.bridged.map((b) => `    ${line(b)}`).join(',\n')}\n  ],`,
+    `  "extOnly": {\n${Object.entries(c.extOnly).map(([r, ks]) => `    ${line(r)}: ${line(ks)}`).join(',\n')}\n  },`,
+    `  "siteOnly": {\n${Object.entries(c.siteOnly).map(([r, ks]) => `    ${line(r)}: ${line(ks)}`).join(',\n')}\n  }`,
     '}',
     '',
   ].join('\n')

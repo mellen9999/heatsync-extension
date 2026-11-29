@@ -1013,7 +1013,7 @@ function listenForSettingsChanges() {
           if (!appendMessage(evt, activeTab)) renderMessages(activeTab)
         } else {
           const liveTab = tabBarElement?.querySelector('[data-tab="live"]')
-          if (liveTab && channel === liveChannel) liveTab.classList.add('has-stream-event')
+          if (channel === liveChannel) litStreamTab(liveTab)
         }
       } else {
         const tabCh = getChannelById(activeTab)
@@ -1028,7 +1028,7 @@ function listenForSettingsChanges() {
             )
             if (matchTab) {
               const tabEl = tabBarElement?.querySelector(`[data-tab="${CSS.escape(matchTab.id)}"]`)
-              if (tabEl) tabEl.classList.add('has-stream-event')
+              litStreamTab(tabEl)
             }
           }
         }

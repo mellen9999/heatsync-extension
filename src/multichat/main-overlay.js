@@ -688,6 +688,9 @@ let zebraEnabled = true
 // whispers entirely).
 let whisperToastEnabled = true
 
+// A stream event turns a tab you are not viewing yellow (default on; the site's streamEventTabHighlight)
+let streamEventTabHighlight = true
+
 // Scroll-wheel volume on the player (classic BTTV behavior, default off) —
 // read live by the document-level wheel listener (see setupScrollWheelVolume).
 let scrollWheelVolumeEnabled = false

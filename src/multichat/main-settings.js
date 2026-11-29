@@ -369,6 +369,12 @@ const _RUNTIME_BRIDGE = {
       whisperToastEnabled = v
     },
   },
+  streamEventTabHighlight: {
+    get: () => streamEventTabHighlight,
+    set: (v) => {
+      streamEventTabHighlight = v
+    },
+  },
   scrollWheelVolumeEnabled: {
     get: () => scrollWheelVolumeEnabled,
     set: (v) => {

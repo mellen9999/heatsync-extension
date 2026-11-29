@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "התחבר כדי לשמור על ההתראות"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "הדגשת לשונית באירועים"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "אירוע בסטרים (עלה לאוויר, raid, החלפת משחק) צובע בצהוב לשונית שאתה לא צופה בה"
+  },
+  "mc_dm_delete_ask": {
+    "message": "למחוק את ה-dm הזה אצל שני הצדדים?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "המחיקה נכשלה"
   }
 }

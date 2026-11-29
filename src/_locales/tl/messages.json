@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "mag-sign in para manatili ang mga alerto"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "i-highlight ang tab sa events"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "ang event ng stream (nag-live, raid, palit ng game) ay magpapadilaw sa tab na hindi mo tinitingnan"
+  },
+  "mc_dm_delete_ask": {
+    "message": "burahin ang dm na ito para sa dalawang panig?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "hindi nabura"
   }
 }

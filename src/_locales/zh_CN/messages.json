@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "登录以保留提醒"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "事件时高亮标签页"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "直播事件(开播、raid、换游戏)会让你没在看的标签页变黄"
+  },
+  "mc_dm_delete_ask": {
+    "message": "为双方删除这条 dm?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "删除失败"
   }
 }

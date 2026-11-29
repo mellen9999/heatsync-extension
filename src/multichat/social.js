@@ -868,10 +868,7 @@ function dispatchYtStreamEvent(targetChannelId, msg) {
   // dot via updateTabIndicator on a non-active tab; this adds the
   // banner-specific highlight alongside it.
   const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : targetChannelId
-  if (currentTab !== tabId) {
-    const tab = tabBarElement?.querySelector(`[data-tab="${tabId}"]`)
-    if (tab) tab.classList.add('has-stream-event')
-  }
+  if (currentTab !== tabId) litStreamTab(tabBarElement?.querySelector(`[data-tab="${tabId}"]`))
 }
 
 // Buffer-insert + visible render for ONE paced (live) YT message. Critical:

@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "log ind for at beholde beskeder"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "fremhæv fane ved events"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "en stream-event (gik live, raid, spilskift) farver en fane, du ikke ser på, gul"
+  },
+  "mc_dm_delete_ask": {
+    "message": "slet denne dm for begge sider?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "sletning fejlede"
   }
 }

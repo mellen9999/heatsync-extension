@@ -2319,7 +2319,7 @@ function initInput() {
         )
           return
         // a failed-send row has no author: its own menu, one item, sends the line to the leg that missed
-        const sendMark = msg && !userEl && !feedDiv ? sendMarkMenu(msg) : null
+        const sendMark = msg && !userEl && !feedDiv ? sendMarkMenu(msg) || dmDeleteMenu(msg, e) : null
         if (sendMark) {
           e.preventDefault()
           e.stopPropagation()

@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "سجّل الدخول للإبقاء على التنبيهات"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "تمييز التبويب عند الأحداث"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "حدث في البث (بدأ البث، raid، تغيير اللعبة) يحوّل تبويبًا لا تشاهده إلى الأصفر"
+  },
+  "mc_dm_delete_ask": {
+    "message": "حذف هذا dm للطرفين؟"
+  },
+  "mc_dm_delete_failed": {
+    "message": "فشل الحذف"
   }
 }

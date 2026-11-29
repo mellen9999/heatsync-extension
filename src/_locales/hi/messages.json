@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "अलर्ट बनाए रखने के लिए साइन इन करें"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "इवेंट पर टैब हाइलाइट"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "स्ट्रीम का इवेंट (लाइव आया, raid, गेम बदला) होने पर जो टैब तुम नहीं देख रहे वो पीला हो जाता है"
+  },
+  "mc_dm_delete_ask": {
+    "message": "यह dm दोनों तरफ से हटाओ?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "हटाना नहीं हुआ"
   }
 }

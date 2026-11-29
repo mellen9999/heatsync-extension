@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "kirjaudu sisään pitääksesi ilmoitukset"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "välilehden korostus tapahtumissa"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "streamin tapahtuma (aloitti livenä, raid, pelin vaihto) värjää keltaiseksi välilehden, jota et katso"
+  },
+  "mc_dm_delete_ask": {
+    "message": "poistetaanko tämä dm molemmilta puolilta?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "poisto epäonnistui"
   }
 }

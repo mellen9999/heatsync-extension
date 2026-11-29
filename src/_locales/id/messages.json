@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "masuk untuk tetap menerima peringatan"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "sorot tab saat ada event"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "event stream (mulai live, raid, ganti game) membuat tab yang tidak kamu lihat jadi kuning"
+  },
+  "mc_dm_delete_ask": {
+    "message": "hapus dm ini untuk kedua pihak?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "gagal menghapus"
   }
 }

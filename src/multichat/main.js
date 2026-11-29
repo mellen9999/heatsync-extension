@@ -1457,9 +1457,10 @@ async function init() {
         }
         pushActivityEvent(evt)
 
-        // Yellow tab highlight only for game changes, and only when not viewing that channel
-        // (live tab and its matching channel tab are equivalent — viewing either counts)
-        if (msg.eventType === 'stream:update') {
+        // The site's lights (game switch, went live, offline, raid, hype start): yellow on the
+        // channel's tab(s), only when not viewing that channel (live tab and its matching channel
+        // tab are equivalent — viewing either counts)
+        if (streamEventLightsTab(msg.eventType)) {
           const viewingChannel =
             currentTab === 'live' ||
             config.channels.some((ch) => {
@@ -1468,20 +1469,10 @@ async function init() {
               return currentTab === ch.id && (tw === channel || ki === channel)
             })
           if (!viewingChannel) {
-            // Only yellow the live tab if this event is for the live channel
-            const isLiveEvent = isLiveChannelMessage({ channel })
-            if (isLiveEvent) {
-              const liveTab = tabBarElement?.querySelector('[data-tab="live"]')
-              if (liveTab) liveTab.classList.add('has-stream-event')
-            }
-            // Yellow the matching channel tab
+            if (isLiveChannelMessage({ channel })) litStreamTab(tabBarElement?.querySelector('[data-tab="live"]'))
             for (const ch of config.channels) {
-              const twName = ch.twitch
-              const kickName = ch.kick
-              const tabId = ch.id
-              if ((twName === channel || kickName === channel) && currentTab !== tabId) {
-                const tab = tabBarElement?.querySelector(`[data-tab="${tabId}"]`)
-                if (tab) tab.classList.add('has-stream-event')
+              if ((ch.twitch === channel || ch.kick === channel) && currentTab !== ch.id) {
+                litStreamTab(tabBarElement?.querySelector(`[data-tab="${ch.id}"]`))
               }
             }
           }
@@ -1740,8 +1731,7 @@ async function init() {
 
         // Yellow tab highlight only for game changes on the live channel, only when not viewing live
         if (msg.eventType === 'stream:update' && currentTab !== 'live' && isLiveChannelMessage({ channel })) {
-          const tab = tabBarElement?.querySelector('[data-tab="live"]')
-          if (tab) tab.classList.add('has-stream-event')
+          litStreamTab(tabBarElement?.querySelector('[data-tab="live"]'))
         }
 
         // A followed streamer going live / switching game is for whichever chat

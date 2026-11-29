@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "登入以保留提醒"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "事件時標示分頁"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "直播事件(開播、raid、換遊戲)會讓你沒在看的分頁變黃"
+  },
+  "mc_dm_delete_ask": {
+    "message": "為雙方刪除這則 dm?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "刪除失敗"
   }
 }

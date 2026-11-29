@@ -76,6 +76,9 @@ const EXT_ONLY = {
     'tabCounter',
   ],
   [CLASS_3]: ['modBanReasons', 'modConfirmBan', 'showPlatformBadges'],
+  'the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it': [
+    'streamEventTabHighlight',
+  ],
   "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": [
     'activeTab',
     'animatePaints',

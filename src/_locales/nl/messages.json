@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "log in om meldingen te houden"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "tabblad markeren bij events"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "een stream-event (live gegaan, raid, spelwissel) kleurt een tabblad dat je niet bekijkt geel"
+  },
+  "mc_dm_delete_ask": {
+    "message": "deze dm voor beide kanten verwijderen?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "verwijderen mislukt"
   }
 }

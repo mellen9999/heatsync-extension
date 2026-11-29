@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "알림을 유지하려면 로그인하세요"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "이벤트 시 탭 강조"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "방송 이벤트(라이브 시작, raid, 게임 전환)가 생기면 보고 있지 않은 탭이 노란색으로 바뀜"
+  },
+  "mc_dm_delete_ask": {
+    "message": "이 dm을 양쪽 모두에서 삭제할까요?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "삭제 실패"
   }
 }

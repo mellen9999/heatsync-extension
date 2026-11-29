@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "logg inn for å beholde varsler"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "fremhev fane ved events"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "en stream-event (gikk live, raid, spillbytte) farger en fane du ikke ser på gul"
+  },
+  "mc_dm_delete_ask": {
+    "message": "slette denne dm for begge sider?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "sletting feilet"
   }
 }

@@ -7655,5 +7655,17 @@
   },
   "mc_set_push_signin": {
     "message": "entre para manter os alertas"
+  },
+  "mc_settings_stream_tab_highlight": {
+    "message": "destacar aba em eventos"
+  },
+  "mc_settings_stream_tab_highlight_desc": {
+    "message": "um evento da stream (entrou ao vivo, raid, troca de jogo) deixa amarela uma aba que você não está vendo"
+  },
+  "mc_dm_delete_ask": {
+    "message": "apagar este dm para os dois lados?"
+  },
+  "mc_dm_delete_failed": {
+    "message": "falha ao apagar"
   }
 }

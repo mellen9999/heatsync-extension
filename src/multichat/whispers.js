@@ -800,6 +800,7 @@ function renderWhispersTab() {
     else if (m.status === 'failed') cls += ' hs-whisper-failed'
     div.className = cls
     if (m.sendId) div.dataset.sendId = m.sendId
+    if (m.self && m.platform === 'heatsync' && m.id) div.dataset.dmId = m.id
     if (zebraEnabled && ++zebraCount % 2 === 0) div.classList.add('hs-mc-zebra', 'hs-zebra')
 
     const ts = formatTimeFromTs(m.time)

@@ -60,6 +60,30 @@ describe('store retry', () => {
 describe('store retry failure log', () => {
   test('a failure with no summary line still logs why', () => {
     expect(RETRY).toContain(`[ -n "$why" ] || why=$(grep -v '^[[:space:]]*$' <<<"$out" | tail -3`)
-    expect(RETRY).toContain('say "FAILED (rc=$rc): ${why:-no output}"')
+    expect(RETRY).toContain('say "FAILED: $1"')
+  })
+})
+
+describe('store retry ships the released artifact', () => {
+  // the retry once rebuilt the tag and re-ran the whole suite days later: the changelog and the
+  // site checkout's shared files had moved, so it failed 15 hours running on a good release
+  test('the retry uploads the release asset and never builds or tests', () => {
+    expect(RETRY).toContain('gh release download "$TAG"')
+    expect(RETRY).toContain('sha256sum -c')
+    expect(RETRY).toContain('--zip "$ZIP"')
+    expect(RETRY).not.toMatch(/worktree add|bun install|build\.js/)
+  })
+
+  test('publish.js --zip skips the bump, the build and the suite', () => {
+    const main = PUBLISH.slice(PUBLISH.indexOf('  let ver\n'), PUBLISH.indexOf('  const legs = {'))
+    const zipBranch = main.slice(main.indexOf('if (opts.zip) {'), main.indexOf('} else {'))
+    expect(zipBranch).not.toMatch(/runBuild|bumpVersion|verifyCheckVersions/)
+    expect(main.slice(main.indexOf('} else {'))).toMatch(/runBuild[\s\S]*verifyCheckVersions/)
+    expect(PUBLISH).toContain("if (opts.zip && (!['chrome', 'edge'].includes(opts.only) || !opts.version))")
+  })
+
+  test('a failure pings the owner through the alert rail, not just the log', () => {
+    expect(RETRY).toContain('sync-bin/alert')
+    expect(RETRY).toContain('fail "(rc=$rc) ${why:-no output}"')
   })
 })

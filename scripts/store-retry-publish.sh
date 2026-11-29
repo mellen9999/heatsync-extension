@@ -9,7 +9,7 @@
 # store takes the version.
 #
 # The other legs and the tag are done by publish.js; this only ever runs
-# --<store>-only, built from the version's tag (a worktree it makes once).
+# --<store>-only, uploading the release's own chrome zip (checked against its checksums).
 #
 # Usage: store-retry-publish.sh chrome|edge [version]
 #   version: the one publish.js armed it for (store-retry-<store>.version beside the log), else main's package.json
@@ -31,9 +31,10 @@ done_now() {
   say "$1 — disabling $TIMER"
   systemctl --user disable --now "$TIMER" 2>>"$LOG"
   command -v notify-send >/dev/null && notify-send "heatsync" "$STORE: $1"
-  # the build checkout goes once no other store still waits on it
+  rm -f "$FAILS"
+  # the downloaded assets go once no other store still waits on them
   systemctl --user list-units 'heatsync-store-retry@*.timer' --state=active --no-legend | grep -q . \
-    || git -C "$REPO" worktree remove "$SRC" 2>>"$LOG"
+    || rm -rf "$ASSETS"
   exit 0
 }
 cd "$REPO" || { say "repo missing"; exit 1; }
@@ -43,27 +44,38 @@ VERSION="${2:-$(cat "$ARMED" 2>/dev/null)}"
 VERSION="${VERSION:-$(git show origin/main:package.json 2>/dev/null | grep -m1 '"version"' | cut -d'"' -f4)}"
 VERSION="${VERSION:-$(grep -m1 '"version"' package.json | cut -d'"' -f4)}"
 
-# Build from the release tag, never from main: the retry can fire days later, after main has
-# moved, and publish.js builds the tree it runs in under the version it is given.
+# Upload the zip the release already shipped (the github release asset), never a rebuild: the
+# retry fires days later, and a rebuild re-runs the whole suite against a moving world (the site
+# checkout's shared files, the changelog) — it went red for 15 hours on a version that was fine.
 TAG="v$VERSION"
-SRC="$REPO/.worktrees/release-$TAG"
-# chrome and edge can fire together on one tag: one builds at a time in the shared checkout
+ASSETS="$(dirname "$LOG")/store-retry-assets/$TAG"
+ZIP="$ASSETS/heatsync-chrome-$VERSION.zip"
+fail() {
+  say "FAILED: $1"
+  # first failure, then every 6th hour: one ping, not an hourly drumbeat
+  n=$(( $(cat "$FAILS" 2>/dev/null || echo 0) + 1 )); echo "$n" >"$FAILS"
+  if [ "$n" -eq 1 ] || [ $(( n % 6 )) -eq 0 ]; then
+    "$HOME/.local/bin/sync-bin/alert" "heatsync $STORE retry" "$VERSION failed x$n — see $LOG" high 2>>"$LOG"
+    command -v notify-send >/dev/null && notify-send "heatsync" "$STORE publish retry failed — see $LOG"
+  fi
+  exit 1
+}
+FAILS="$(dirname "$LOG")/store-retry-$STORE.fails"
+# chrome and edge can fire together on one tag: one fetches at a time
 exec 9>"$REPO/.worktrees/.release-$TAG.lock"
 flock 9
-if [ ! -d "$SRC" ]; then
-  if ! { git fetch -q origin tag "$TAG" && git worktree add -q --detach "$SRC" "$TAG" && (cd "$SRC" && bun install --frozen-lockfile >/dev/null 2>&1); } 2>>"$LOG"; then
-    say "FAILED: no checkout of $TAG to build from (is the tag pushed?)"
-    command -v notify-send >/dev/null && notify-send "heatsync" "$STORE publish retry failed — see $LOG"
-    exit 1
-  fi
+if [ ! -f "$ZIP" ]; then
+  mkdir -p "$ASSETS" || fail "cannot make $ASSETS"
+  gh release download "$TAG" -R mellen9999/heatsync-extension -D "$ASSETS" --clobber \
+    -p checksums.txt -p "heatsync-chrome-$VERSION.zip" >/dev/null 2>>"$LOG" \
+    || { rm -rf "$ASSETS"; fail "no release assets for $TAG (is the github release published?)"; }
 fi
-cd "$SRC" || { say "FAILED: $SRC missing"; exit 1; }
-[ "$(git rev-parse HEAD)" = "$(git rev-parse "$TAG^{commit}")" ] || { say "FAILED: $SRC is not at $TAG"; exit 1; }
-# a tag older than its store's leg has a publish.js that would ignore --$STORE-only and run every
-# store: refuse it, the next release carries the leg
-grep -q -- "--$STORE-only" scripts/publish.js || done_now "$TAG predates the $STORE leg — nothing to retry; the next release publishes there"
+# the zip must be the one the release recorded
+(cd "$ASSETS" && grep " heatsync-chrome-$VERSION.zip\$" checksums.txt | sha256sum -c --status) \
+  || { rm -rf "$ASSETS"; fail "$ZIP does not match the release checksums"; }
 
-out=$(bun scripts/publish.js --version "$VERSION" "--$STORE-only" --publish 2>&1)
+# publish.js runs from the main checkout (it knows --zip); the zip and the tag give it everything else
+out=$(bun "$REPO/scripts/publish.js" --version "$VERSION" "--$STORE-only" --zip "$ZIP" --publish 2>&1)
 rc=$?
 
 # the store's own summary line, not the whole output
@@ -75,6 +87,7 @@ if grep -qE "^  $STORE *: already holds this version" <<<"$out"; then
 fi
 
 if grep -q "$LOCKED" <<<"$out"; then
+  rm -f "$FAILS"
   say "$VERSION: still locked (last version under review) — will retry"
   exit 0
 fi
@@ -91,6 +104,4 @@ fi
 # lines so the reason is in the log, not lost
 why=$(grep -E "^  $STORE *:" <<<"$out" | tail -1 | tr -s ' ')
 [ -n "$why" ] || why=$(grep -v '^[[:space:]]*$' <<<"$out" | tail -3 | tr -s ' ' | tr '\n' '|')
-say "FAILED (rc=$rc): ${why:-no output}"
-command -v notify-send >/dev/null && notify-send "heatsync" "$STORE publish retry failed — see $LOG"
-exit 1
+fail "(rc=$rc) ${why:-no output}"

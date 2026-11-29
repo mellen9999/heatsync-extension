@@ -7,6 +7,7 @@
 //   bun scripts/publish.js --chrome-only --publish
 //   bun scripts/publish.js --firefox-only --publish
 //   bun scripts/publish.js --edge-only --publish     # edge takes the chrome build as-is
+//   bun scripts/publish.js --version 1.7.24 --edge-only --zip <chrome.zip> --publish   # retry: upload the released zip, no rebuild
 //   bun scripts/publish.js --cws-auth                # one-time: mint a CWS_REFRESH_TOKEN
 //   bun scripts/publish.js --sync-summaries --publish   # push _locales summaries to AMO only
 //   bun scripts/publish.js --sync-previews <dir> --publish  # replace AMO screenshots with <dir>/*.png
@@ -70,6 +71,7 @@ function parseArgs(argv) {
     setCreds: flags.has('--set-creds'),
     syncSummaries: flags.has('--sync-summaries'),
     syncPreviews: value('sync-previews'),
+    zip: value('zip'),
   }
   const only = ['chrome', 'firefox', 'edge'].filter((s) => opts[`${s}Only`])
   if (only.length > 1) {
@@ -77,6 +79,11 @@ function parseArgs(argv) {
     process.exit(1)
   }
   opts.only = only[0] || null
+  // a retry of a released version ships the artifact already released: no bump, no build, no tests
+  if (opts.zip && (!['chrome', 'edge'].includes(opts.only) || !opts.version)) {
+    console.error('error: --zip needs --edge-only or --chrome-only, and --version (it uploads a released zip as-is)')
+    process.exit(1)
+  }
   if (opts.version && !/^\d+\.\d+\.\d+$/.test(opts.version)) {
     console.error(`error: --version must be X.Y.Z, got "${opts.version}"`)
     process.exit(1)
@@ -341,7 +348,7 @@ function zipPaths(ver) {
 
 // ── release notes / approval notes ──────────────────────────────────────────
 
-function composeReleaseNotes() {
+function composeReleaseNotes(ref = 'HEAD') {
   const placeholder = '(edit release notes before approving — see git log for changes in this version)'
   try {
     const tags = execFileSync('git', ['tag', '--sort=-v:refname'], { cwd: ROOT })
@@ -355,7 +362,7 @@ function composeReleaseNotes() {
     // points at HEAD would make the range empty and ship the placeholder as the
     // public release notes, which is what happened on the first release that
     // followed that order.
-    const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT }).toString().trim()
+    const head = execFileSync('git', ['rev-parse', `${ref}^{commit}`], { cwd: ROOT }).toString().trim()
     const atHead = (tag) => {
       try {
         return execFileSync('git', ['rev-list', '-n', '1', tag], { cwd: ROOT }).toString().trim() === head
@@ -365,7 +372,7 @@ function composeReleaseNotes() {
     }
     const prevTag = tags.find((t) => !atHead(t))
     if (!prevTag) return placeholder
-    const log = execFileSync('git', ['log', `${prevTag}..HEAD`, '--oneline', '--no-merges'], { cwd: ROOT })
+    const log = execFileSync('git', ['log', `${prevTag}..${ref}`, '--oneline', '--no-merges'], { cwd: ROOT })
       .toString()
       .trim()
     if (!log) return placeholder
@@ -739,6 +746,16 @@ async function doFirefox(zipPath, sourceZipPath, creds, willPublish, ver) {
 
 // ── edge add-ons ─────────────────────────────────────────────────────────────
 
+// a retry runs long after release, on a checkout that has moved: notes come from the version's own tag
+function zipRef(ver) {
+  try {
+    execFileSync('git', ['rev-parse', '--verify', '-q', `v${ver}^{commit}`], { cwd: ROOT, stdio: 'ignore' })
+    return `v${ver}`
+  } catch {
+    return 'HEAD'
+  }
+}
+
 // notes for edge's reviewers (not public). edge takes the chrome build byte for byte
 function composeEdgeNotes(ver) {
   return [
@@ -747,7 +764,7 @@ function composeEdgeNotes(ver) {
     `source: https://github.com/mellen9999/heatsync-extension/tree/v${ver}`,
     '',
     'changes:',
-    composeReleaseNotes(),
+    composeReleaseNotes(zipRef(ver)),
   ]
     .join('\n')
     .slice(0, 2000)
@@ -880,14 +897,21 @@ async function main() {
       (!opts.publish && !opts.dryRun ? ' (pass --publish for a real release)' : ''),
   )
 
-  if (opts.version) bumpVersion(opts.version)
+  let ver
+  let zips
+  if (opts.zip) {
+    ver = opts.version
+    zips = { chrome: opts.zip }
+  } else {
+    if (opts.version) bumpVersion(opts.version)
 
-  // edge ships the chrome build; a firefox-only run builds only firefox
-  runBuild(opts.only === 'firefox' ? 'firefox' : opts.only ? 'chrome' : null)
-  verifyCheckVersions()
+    // edge ships the chrome build; a firefox-only run builds only firefox
+    runBuild(opts.only === 'firefox' ? 'firefox' : opts.only ? 'chrome' : null)
+    verifyCheckVersions()
 
-  const ver = getCurrentVersion()
-  const zips = zipPaths(ver)
+    ver = getCurrentVersion()
+    zips = zipPaths(ver)
+  }
   const legs = {
     chrome: () => doChrome(zips.chrome, creds, willPublish),
     firefox: () => doFirefox(zips.firefox, zips.source, creds, willPublish, ver),

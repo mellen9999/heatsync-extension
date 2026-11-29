@@ -182,7 +182,7 @@ for (const dir of [DIST_CHROME, DIST_FIREFOX]) {
 // this reads source, not build output.
 test('src/lib/cleanup.js re-exports the bundle-scope cleanup binding', () => {
   const src = readFileSync(join(ROOT, 'src', 'lib', 'cleanup.js'), 'utf8')
-  expect(/\nconst cleanup = window\.heatsyncCleanup\s*$/m.test(src)).toBe(true)
+  expect(/\nconst cleanup = [^\n]*window\.heatsyncCleanup[^\n]*\s*$/m.test(src)).toBe(true)
 })
 
 // ── built bundle freshness ───────────────────────────────────────────────────

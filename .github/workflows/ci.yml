@@ -117,7 +117,8 @@ jobs:
 
       # Same-name emote collisions (heatsync vs 7tv vs bttv vs ffz, overlay and
       # native twitch + kick chat) against stand-in pages, then favorites (pin,
-      # unpin, the picker's section, Tab) in the same browser. `bun run
+      # unpin, the picker's section, Tab), big opt-in lines, the one shared
+      # animation clock (the desync guard) and tab cycling in the same browser. `bun run
       # test:emotes` locally; off CI these were the browser suites nobody ran.
       - name: emote collisions + favorites (overlay, native twitch, native kick)
         run: |
@@ -125,6 +126,10 @@ jobs:
           bun scripts/render-emote-collisions-native.ts
           bun scripts/render-emote-collisions-kick.ts
           bun scripts/render-emote-favorites.ts
+          bun scripts/render-emote-big.ts
+          bun scripts/render-emote-clock.ts
+          bun scripts/render-tab-cycle.ts
+          bun scripts/render-tab-cycle-kick.ts
 
   # Dependencies with a known high/critical advisory, and secrets in the commits
   # a push brings. The nightly runs the same two over the whole history.

@@ -183,6 +183,28 @@ try {
   await readAll()
   for (const k of Object.keys(ids)) if (!R[k]) check(false, `${k}: the row never arrived`)
 
+  // the setting a user flips: ui_settings.bigEmoteLinesOptIn in synced storage (off until turned on)
+  const setIt = async (on: boolean) => {
+    await store.evaluate(async (on: boolean) => {
+      // @ts-ignore — extension page
+      const cur = (await chrome.storage.sync.get('ui_settings')).ui_settings || {}
+      // @ts-ignore
+      await chrome.storage.sync.set({ ui_settings: { ...cur, bigEmoteLinesOptIn: on } })
+    }, on)
+  }
+
+  // 0. opt-in: with nothing set, no line is big, whatever it holds
+  await readAll()
+  check(
+    ['one', 'five', 'reply', 'me', 'wide', 'emoji'].every((k) => R[k] && !R[k].big && R[k].scale === '') && R.one.imgH === 32 && R.five.imgH === 32,
+    `0. by default every line is drawn at one size (one-emote line big ${R.one.big}, img ${R.one.imgH}px)`,
+  )
+  await setIt(true)
+  const turnedOn = await until(p, async () => !!(await read('one'))?.big && !!(await read('spinBig'))?.big, 15_000)
+  check(turnedOn, '0. turning the setting on marks the rows already on screen')
+  await p.waitForTimeout(2500)
+  await readAll()
+
   // a. one emote on a plain line vs the same emote beside a word
   const one = R.one
   const word = R.word
@@ -256,14 +278,6 @@ try {
   if (process.env.SHOT) await p.locator('#hs-mc-messages').screenshot({ path: process.env.SHOT })
 
   // g. the setting off: every line drawn as it was
-  const setIt = async (on: boolean) => {
-    await store.evaluate(async (on: boolean) => {
-      // @ts-ignore — extension page
-      const cur = (await chrome.storage.sync.get('ui_settings')).ui_settings || {}
-      // @ts-ignore
-      await chrome.storage.sync.set({ ui_settings: { ...cur, bigEmoteLinesOptIn: on } })
-    }, on)
-  }
   await setIt(false)
   const settled = await until(p, async () => !(await read('one'))?.big, 15_000)
   check(settled, 'g. turning the setting off takes the mark off the rows already on screen')

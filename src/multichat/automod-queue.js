@@ -324,7 +324,8 @@ function handleAutomodActionClick(rowEl, action) {
   const broadcasterLogin = (rowEl?.dataset.msgChannel || '').toLowerCase()
   if (!msgId || !broadcasterLogin) return
   const row = findAutomodRow(broadcasterLogin, msgId)
-  if (!row) return
+  // one call per hold: only an open row (or one that failed) takes a click
+  if (!row || (row.status !== 'pending' && row.status !== 'error')) return
   row.status = 'resolving'
   row.errorText = null
   patchAutomodRowDom(row)

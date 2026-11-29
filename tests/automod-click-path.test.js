@@ -119,17 +119,24 @@ describe('automod allow/deny', () => {
     r.click(r.el('m1', 'chan'), 'allow')
     expect(r.sent.length).toBe(1)
   })
-  test.failing('a second click while the first is still out sends nothing more', async () => {
+  test('a second click while the first is still out sends nothing more', async () => {
     const r = load({ answer: () => new Promise(() => {}) })
     r.click(r.el(), 'allow')
     r.click(r.el(), 'deny')
     expect(r.sent.length).toBe(1)
   })
-  test.failing('a click on a hold already approved sends nothing', async () => {
+  test('a click on a hold already approved sends nothing', async () => {
     const r = load()
     r.click(r.el(), 'allow')
     await flush()
     r.click(r.el(), 'deny')
+    expect(r.sent.length).toBe(1)
+  })
+  test('a click on an expired hold sends nothing', async () => {
+    const r = load({ answer: { ok: false, error: 'gone' } })
+    r.click(r.el(), 'allow')
+    await flush()
+    r.click(r.el(), 'allow')
     expect(r.sent.length).toBe(1)
   })
 })

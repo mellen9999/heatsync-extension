@@ -58,7 +58,7 @@ what it does:
 ## when a leg fails
 
 - **each store is its own leg.** one that fails never keeps the others from the version; the summary says `FAILED` for that store and the run exits 1. finish it alone with `--chrome-only`, `--firefox-only` or `--edge-only` plus `--publish`.
-- **a store still reviewing the last version** (chrome `ITEM_NOT_UPDATABLE`, edge `InProgressSubmission`) — chrome and edge hold one review at a time. publish.js starts `heatsync-store-retry@<store>.timer` for you: every hour `scripts/store-retry-publish.sh <store>` builds the version main's `package.json` holds from its tag, in its own worktree, publishes once the store takes it, and switches itself off. its log is `~/.local/state/heatsync/store-retry.log`. the units live in `scripts/systemd/`; on a fresh box, once:
+- **a store still reviewing the last version** (chrome `ITEM_NOT_UPDATABLE`, edge `InProgressSubmission`) — chrome and edge hold one review at a time. publish.js starts `heatsync-store-retry@<store>.timer` for you: every hour `scripts/store-retry-publish.sh <store>` downloads that version's released chrome zip from the github release (checked against its checksums, never rebuilt or re-tested), publishes once the store takes it, and switches itself off. its log is `~/.local/state/heatsync/store-retry.log`. the units live in `scripts/systemd/`; on a fresh box, once:
   ```bash
   cp scripts/systemd/heatsync-store-retry@.* ~/.config/systemd/user/ && systemctl --user daemon-reload
   ```

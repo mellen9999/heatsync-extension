@@ -14,6 +14,13 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 
+// a stale generated d.ts hides new "cannot find name" errors, so it fails first
+const gen = spawnSync('node', ['scripts/gen-bundle-globals.mjs', '--check'], { encoding: 'utf8' })
+if (gen.status !== 0) {
+  console.error(gen.stderr || gen.stdout)
+  process.exit(1)
+}
+
 const BASELINE = 'scripts/checkjs-baseline.json'
 // tsc recurses per nesting level; node's default stack overflows on the big multichat files
 const r = spawnSync('node', ['--stack-size=8000', '--max-old-space-size=6144', 'node_modules/typescript/lib/tsc.js', '-p', 'tsconfig.checkjs.json', '--pretty', 'false'], {

@@ -75,6 +75,7 @@ async function _trySendMessageOnce(message, attempt) {
 }
 
 // State
+/** @type {{ channels: Array<{ id: string, twitch?: string, kick?: string, youtube?: string, [k: string]: any }>, enabled: boolean, [k: string]: any }} */
 let config = { channels: [], enabled: true }
 // 'live' is the only tab that can never be hidden — the pre-restore default
 // must be one you can actually see, or the window before boot's switchTab

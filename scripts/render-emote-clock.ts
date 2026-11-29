@@ -119,7 +119,7 @@ try {
   const copies = () =>
     p.evaluate(() => {
       const msgs = document.querySelector('#hs-mc-messages') as HTMLElement
-      const out: { sprite: boolean; frame: number }[] = []
+      const out: { sprite: boolean; frame: number; st?: string }[] = []
       for (const wrap of msgs.querySelectorAll('.hs-mc-emote-wrapper[data-animated="1"]')) {
         const i = wrap.querySelector('.hs-sprite > i') as HTMLElement | null
         if (!i) {
@@ -128,7 +128,7 @@ try {
         }
         const cols = +i.style.getPropertyValue('--hs-sp-cols')
         const tx = new DOMMatrixReadOnly(getComputedStyle(i).transform === 'none' ? undefined : getComputedStyle(i).transform).m41
-        out.push({ sprite: true, frame: Math.round((-tx / i.offsetWidth) * cols) })
+        out.push({ sprite: true, frame: Math.round((-tx / i.offsetWidth) * cols), st: i.getAnimations().map((a) => `${a.playState}${a.pending ? '/pending' : ''}@${a.currentTime === null ? 'null' : Math.round(Number(a.currentTime))}d${Math.round(Number((a.effect as any).getTiming().delay))}`).join('+') })
       }
       return { out, overflowing: msgs.scrollHeight > msgs.clientHeight + 1 }
     })
@@ -150,6 +150,7 @@ try {
       const frames = new Set(r.out.map((x) => x.frame))
       seen.add(r.out[0]?.frame ?? -1)
       if (r.out.length === want && frames.size === 1 && r.out.every((x) => x.sprite)) same++
+      else console.log(`  ${what} sample ${k} (${Date.now() % 100000}): frames ${r.out.map((x) => (x.sprite ? `${x.frame}[${x.st}]` : 'raw')).join(' ')}`)
       await p.waitForTimeout(110)
     }
     check(same === SAMPLES, `${what}: all ${want} copies are strips on the same frame at the same instant (${same} of ${SAMPLES} samples)`)

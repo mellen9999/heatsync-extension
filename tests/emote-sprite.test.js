@@ -197,6 +197,57 @@ describe('phase comes from the wall clock', () => {
     }
   })
 
+  test('asking again about a copy that is already playing does not move its phase', async () => {
+    // The pane watcher re-asks the gate about a row whenever an emote lands in it. A copy already on a
+    // sprite must be left alone: its delay was exact only when its animation started, and writing a new one
+    // under a running animation shifts it by the difference (a late copy sat on frame 0 for ~0.8s on a
+    // starved box, 2026-11-28, until the clock caught up).
+    const real = Date.now
+    try {
+      const e = rig.emote()
+      await show(e)
+      rig.s.frame = 6000
+      Date.now = () => 7_000_030
+      rig.swap(e.row, true)
+      rig.s.frame = 6016
+      Date.now = () => 7_000_050
+      rig.swap(e.row, false)
+      expect(rig.delayOf(e.wrap)).toBe('-50ms')
+      const sprite = rig.spriteOf(e.wrap)
+      rig.s.frame = 6032
+      Date.now = () => 7_000_900
+      rig.swap(e.row, false)
+      expect(rig.delayOf(e.wrap)).toBe('-50ms')
+      expect(rig.spriteOf(e.wrap)).toBe(sprite)
+    } finally {
+      Date.now = real
+    }
+  })
+
+  test('an adopted copy is never left on a negative currentTime', async () => {
+    // The anchor can write `delay + clock % cycle`, below zero when the clock is early in the cycle;
+    // Chromium then holds frame 0 until zero is crossed. One cycle later is the same picture.
+    const e = rig.emote()
+    await show(e)
+    rig.swap(e.row, true)
+    const make = (ct, direction = 'normal', iterations = Infinity) => ({
+      currentTime: ct,
+      ready: Promise.resolve(),
+      effect: { getTiming: () => ({ duration: 1000, delay: -900, iterations, direction }) },
+    })
+    const a = make(-200)
+    const b = make(300)
+    const c = make(-1200, 'alternate')
+    const d = make(-200, 'normal', 1)
+    e.wrap.getAnimations = () => [a, b, c, d]
+    rig.swap(e.row, false)
+    await rig.flush()
+    expect(a.currentTime).toBe(800)
+    expect(b.currentTime).toBe(300)
+    expect(c.currentTime).toBe(800)
+    expect(d.currentTime).toBe(-200)
+  })
+
   test('copies mounted in one frame share one clock read, whatever the loop costs', async () => {
     const real = Date.now
     try {

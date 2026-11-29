@@ -82,6 +82,12 @@ function hsSpriteDropAll() {
   hsSpriteWaiting.clear()
 }
 
+/** True when `wrap` already carries a sprite of exactly this strip. */
+function hsSpriteIsPlaying(wrap, strip) {
+  const i = wrap.querySelector(':scope > .hs-sprite > i')
+  return !!i && i.style.getPropertyValue('--hs-sp-dur') === `${strip.durationMs}ms` && i.style.backgroundImage.includes(strip.src)
+}
+
 /**
  * Put a sprite over `img` if one may play there NOW. True when it is playing, so the caller leaves
  * the img on its static frame; false leaves the img to the caller (today's animated <img>). A
@@ -100,6 +106,11 @@ function hsSpriteTry(img, wrap, orig) {
     hsSpriteTexture.spriteFor(orig)
     return false
   }
+  // Already playing here: leave it. The delay mountSprite writes is exact only for an animation that STARTS
+  // now; written under a running one it shifts the phase by the difference, and nothing re-anchors it (the pane
+  // watcher asks again about every row an emote lands in, so on a starved box that was a copy parked on frame 0
+  // for ~0.8s, tests/emote-sprite.test.js).
+  if (hsSpriteLive.has(img) && hsSpriteIsPlaying(wrap, strip)) return true
   const fresh = !hsSpriteLive.has(img)
   hsSpriteTexture.mountSprite(wrap, strip)
   hsSpriteLive.add(img)
@@ -110,9 +121,43 @@ function hsSpriteTry(img, wrap, orig) {
   if (still !== orig && !still.includes('/api/emote-proxy') && img.src !== still) img.src = still
   // The delay mountSprite writes is exact only if the animation starts in the frame it was read in;
   // this seeks it onto the clock once it really exists (lib/animation-phase.js).
-  if (fresh && typeof anchorWhenStarted === 'function') anchorWhenStarted([wrap])
+  if (fresh && typeof anchorWhenStarted === 'function') {
+    anchorWhenStarted([wrap])
+    hsSpriteLiftSeek(wrap)
+  }
   if (hsSpriteLive.size > 600) hsSpritePrune()
   return true
+}
+
+/**
+ * The seek anchorWhenStarted lands is `delay + (clock mod cycle)`, which is NEGATIVE whenever the clock sits
+ * earlier in the cycle than the sprite's delay reaches back; Chromium holds an animation with a negative
+ * currentTime on its first frame until the time crosses zero, so a copy adopted at the wrong moment sat on
+ * frame 0 for up to a whole cycle beside siblings that played (2026-11-28, starved box: 5 copies at -164ms,
+ * one at +73ms, one phase on paper, two pictures). One cycle later is the same picture. Queued behind the
+ * anchor's own `ready` wait, so it reads what the anchor wrote. (The anchor is the site's byte-mirrored
+ * lib/animation-phase.js; the same lift belongs upstream.)
+ */
+function hsSpriteLiftSeek(wrap) {
+  let anims
+  try {
+    anims = wrap.getAnimations({ subtree: true })
+  } catch (_) {
+    return
+  }
+  if (!anims?.length) return
+  Promise.all(anims.map((a) => a.ready?.catch?.(() => {}))).then(() => {
+    for (const a of anims) {
+      const t = a.effect?.getTiming?.()
+      const d = t?.duration
+      const ct = a.currentTime
+      if (typeof ct !== 'number' || ct >= 0 || t.iterations !== Infinity || typeof d !== 'number' || !(d > 0)) continue
+      const cycle = /^alternate/.test(String(t.direction)) ? d * 2 : d
+      try {
+        a.currentTime = ct + cycle * Math.ceil(-ct / cycle)
+      } catch (_) {}
+    }
+  })
 }
 
 /** Rows trimmed from the pane leave their imgs behind in the sets; forget them. */

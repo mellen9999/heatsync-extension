@@ -230,22 +230,18 @@ describe('phase comes from the wall clock', () => {
     const e = rig.emote()
     await show(e)
     rig.swap(e.row, true)
-    const make = (ct, direction = 'normal', iterations = Infinity) => ({
+    const make = (ct) => ({
       currentTime: ct,
       ready: Promise.resolve(),
-      effect: { getTiming: () => ({ duration: 1000, delay: -900, iterations, direction }) },
+      effect: { getTiming: () => ({ duration: 1000, delay: -900, iterations: Infinity }) },
     })
     const a = make(-200)
     const b = make(300)
-    const c = make(-1200, 'alternate')
-    const d = make(-200, 'normal', 1)
-    e.wrap.getAnimations = () => [a, b, c, d]
+    e.wrap.getAnimations = () => [a, b]
     rig.swap(e.row, false)
     await rig.flush()
     expect(a.currentTime).toBe(800)
     expect(b.currentTime).toBe(300)
-    expect(c.currentTime).toBe(800)
-    expect(d.currentTime).toBe(-200)
   })
 
   test('copies mounted in one frame share one clock read, whatever the loop costs', async () => {

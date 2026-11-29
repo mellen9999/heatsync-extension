@@ -267,7 +267,10 @@ describe('one leg refused while the other posted (C24)', () => {
   test('the row says it, and no toast joins it (the settled quiet of a mirror leg)', async () => {
     const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
     const marks = []
-    r.scope.injectSendMark = (e, reason) => (marks.push([e, reason]), 'm1')
+    r.scope.injectSendMark = (e, reason) => {
+      marks.push([e, reason])
+      return 'm1'
+    }
     await r.submit('gm')
     await flush()
     expect(marks).toHaveLength(1)
@@ -280,7 +283,10 @@ describe('one leg refused while the other posted (C24)', () => {
     await r.submit('gm')
     await flush()
     expect(total(r.wire)).toBe('1/1/0')
-    r.scope.sendKickMessage = (_s, text) => (r.wire.kick.push(text), Promise.resolve(true))
+    r.scope.sendKickMessage = (_s, text) => {
+      r.wire.kick.push(text)
+      return Promise.resolve(true)
+    }
     const id = [...r.pendingSends].find(([, e]) => e.state === 'failed')[0]
     r.retryPendingSend(id)
     await flush()

@@ -21,7 +21,7 @@ const MENTIONS = readFileSync(join(ROOT, 'src', 'multichat', 'mentions.js'), 'ut
 // Everything from escapeRegex through the end of isMention — the matcher and
 // the two helpers it leans on, verbatim from source.
 const MATCHER_SRC = MENTIONS.slice(
-  MENTIONS.indexOf('function escapeRegex('),
+  MENTIONS.indexOf('function mentionWordHit('),
   MENTIONS.indexOf('// Browser notifications'),
 )
 

@@ -18,6 +18,7 @@ function load({ replies = [], resolve = { channelId: 7 }, unkick } = {}) {
       if (m.type !== 'kick_send_message') return Promise.resolve({ ok: true })
       sent.push(m)
       const r = replies[Math.min(n++, replies.length - 1)]
+      if (r === 'sync-throw') throw new Error('extension context invalidated')
       if (r === 'hang') return new Promise(() => {})
       if (r === 'throw') return Promise.reject(new Error('port closed'))
       return Promise.resolve(typeof r === 'function' ? r(m) : r)
@@ -118,6 +119,13 @@ describe('kick send answers', () => {
     const { api, sent } = load({ replies: ['throw'] })
     expect(await api.sendKickMessage('c', 'hi')).toBe('kick_unconfirmed')
     expect(sent.length).toBe(1)
+  })
+
+  test('a send that throws before it starts retries on the backoff, then says send_failed', async () => {
+    const { api, sent, waits } = load({ replies: ['sync-throw'] })
+    expect(await api.sendKickMessage('c', 'hi')).toBe('send_failed')
+    expect(sent.length).toBe(3)
+    expect(waits).toEqual([750, 1500])
   })
 
   test('the 30s sentinel answers unconfirmed and never resends', async () => {

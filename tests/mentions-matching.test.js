@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'mentions.js'), 'utf8')
-const CODE = SRC.slice(SRC.indexOf('function escapeRegex('), SRC.indexOf('// Browser notifications'))
+const CODE = SRC.slice(SRC.indexOf('function mentionWordHit('), SRC.indexOf('// Browser notifications'))
 
 function make({ me = 'mellen', kick = '', nick = null, blocked = [], on = true, ui = null } = {}) {
   const selfSet = []
@@ -106,12 +106,39 @@ describe('what pings', () => {
   })
 })
 
-describe('known edge', () => {
-  // \b is ascii-only: a name made of non-ascii letters never matches as a bare word (only as @name)
-  test.failing('a non-ascii name pings as a bare word, not only with @', () => {
-    expect(make({ me: 'ünal' }).isMention(m('hey ünal'))).toBe(true)
+describe('names in any script, cut the way the site cuts them', () => {
+  const ping = (name, text) => make({ me: name }).isMention(m(text))
+  test('latin with a diacritic, bare and @', () => {
+    expect(ping('ünal', 'hey ünal')).toBe(true)
+    expect(ping('ünal', 'hey @ünal')).toBe(true)
+    expect(ping('ünal', 'ÜNAL!')).toBe(true)
   })
-  test('with @ it does', () => {
-    expect(make({ me: 'ünal' }).isMention(m('hey @ünal'))).toBe(true)
+  test('cyrillic, case folded', () => {
+    expect(ping('Кирилл', 'привет кирилл, как дела')).toBe(true)
+    expect(ping('кирилл', 'привет @КИРИЛЛ')).toBe(true)
+  })
+  test('cjk has no spaces: a name inside a run of cjk pings, as on the site', () => {
+    expect(ping('太郎', 'こんにちは太郎さん')).toBe(true)
+    expect(ping('太郎', 'hello')).toBe(false)
+  })
+  test('emoji beside a name is a boundary', () => {
+    expect(ping('mellen', '🔥mellen🔥')).toBe(true)
+    expect(ping('ünal', '🎉ünal🎉')).toBe(true)
+  })
+  test('a name inside a longer ascii word does not ping, digits and underscore join', () => {
+    expect(ping('ünal', 'xünal')).toBe(false)
+    expect(ping('ünal', 'ünalx')).toBe(false)
+    expect(ping('mellen', 'mellen2')).toBe(false)
+    expect(ping('mellen', '9mellen')).toBe(false)
+    expect(ping('mellen', 'x_mellen')).toBe(false)
+  })
+  test('a later standalone hit is found past a mid-word one', () => {
+    expect(ping('cat', 'concatenate cat')).toBe(true)
+    expect(ping('cat', 'concatenate')).toBe(false)
+  })
+  // the site's rule (server/lib/alert-match.ts matchesWord) only treats ASCII word chars as joining,
+  // so a name inside a longer cyrillic/accented word pings there too, and here the same
+  test.failing('a name inside a longer non-ascii word does not ping', () => {
+    expect(ping('кир', 'кирилл')).toBe(false)
   })
 })

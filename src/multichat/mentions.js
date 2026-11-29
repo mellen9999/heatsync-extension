@@ -5,15 +5,19 @@
 // handlers dead until hard refresh
 const _onceGuardsMentions = {}
 
-function escapeRegex(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// whole word as the site cuts it (server/lib/alert-match.ts matchesWord): every hit is walked, and
+// the chars beside it must not be ascii word chars, so a name in any script pings as a bare word
+function mentionWordHit(hay, name) {
+  const n = name.toLowerCase()
+  for (let i = hay.indexOf(n); i !== -1; i = hay.indexOf(n, i + 1)) {
+    if (/\W/.test(hay[i - 1] ?? ' ') && /\W/.test(hay[i + n.length] ?? ' ')) return true
+  }
+  return false
 }
 
 // Aliases — kick + youtube usernames in addition to currentUsername (twitch).
 // Populated by loadHsUsername() in social.js from user_info.kick_username etc.
 let mentionAliases = new Set()
-let _mentionReList = null
-let _mentionReKey = ''
 
 // user_info → alias set + the per-platform self names (self-identity.js)
 function setMentionAliases(ui) {
@@ -73,13 +77,8 @@ function isMention(msg) {
   for (const t of targets) {
     if (text.includes(`@${t}`)) return true
   }
-  const key = targets.join('|')
-  if (_mentionReKey !== key) {
-    _mentionReList = targets.map((t) => new RegExp(`\\b${escapeRegex(t)}\\b`, 'i'))
-    _mentionReKey = key
-  }
-  for (const re of _mentionReList) {
-    if (re.test(text)) return true
+  for (const t of targets) {
+    if (mentionWordHit(text, t)) return true
   }
   return false
 }
@@ -343,7 +342,6 @@ function scanExistingMentions() {
   const messages = document.querySelectorAll('[data-a-target="chat-line-message"], #chatroom-messages [data-index]')
 
   let found = 0
-  const mentionRes = targets.map((t) => new RegExp(`\\b${escapeRegex(t)}\\b`, 'i'))
   messages.forEach((msgEl) => {
     // Only check message text, not the full element (which includes sender name)
     const messageEl = msgEl.querySelector('[data-a-target="chat-message-text"], span.font-normal')
@@ -357,8 +355,8 @@ function scanExistingMentions() {
       }
     }
     if (!matched) {
-      for (const re of mentionRes) {
-        if (re.test(textLower)) {
+      for (const t of targets) {
+        if (mentionWordHit(textLower, t)) {
           matched = true
           break
         }

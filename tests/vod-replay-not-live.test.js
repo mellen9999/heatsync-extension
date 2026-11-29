@@ -207,7 +207,7 @@ describe('isMention', () => {
       'isUserBlocked',
       'authState',
       'selfKickName',
-      `${MENTIONS.slice(MENTIONS.indexOf('function escapeRegex('), MENTIONS.indexOf('// Browser notifications'))}
+      `${MENTIONS.slice(MENTIONS.indexOf('function mentionWordHit('), MENTIONS.indexOf('// Browser notifications'))}
        mentionAliases = new Set(_aliases)
        return isMention`,
     )(

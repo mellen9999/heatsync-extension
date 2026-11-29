@@ -1,5 +1,12 @@
 # changelog
 
+## [1.7.159] — 2026-11-29
+
+### added
+- **7tv personal emotes switch** — settings has a switch for 7tv personal emotes, on by default; off asks 7tv for none of them.
+- **a mention jumps to its line** — click a mention, press enter on it in row mode, or pick "go to line" in its menu. the room's tab opens, scrolls to the line and marks it for a moment; if the room isn't a tab or the line has scrolled out, it says so.
+- **word alerts preview** — a word alert shows what it would have caught in the last 24h before you save it: a preview button, or enter in the pattern box. a failure is one plain line and never blocks the save.
+
 ## [1.7.158] — 2026-11-29
 
 ### fixed

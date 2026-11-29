@@ -117,30 +117,9 @@ function hsSpriteTry(img, wrap, orig) {
   // this seeks it onto the clock once it really exists (lib/animation-phase.js).
   if (fresh && typeof anchorWhenStarted === 'function') {
     anchorWhenStarted([wrap])
-    hsSpriteLiftSeek(wrap)
   }
   if (hsSpriteLive.size > 600) hsSpritePrune()
   return true
-}
-
-/**
- * The seek anchorWhenStarted lands is `delay + (clock mod cycle)`, which is NEGATIVE whenever the clock sits
- * earlier in the cycle than the sprite's delay reaches back; Chromium holds an animation with a negative
- * currentTime on its first frame until the time crosses zero, so a copy adopted at the wrong moment sat on
- * frame 0 for up to a whole cycle beside siblings that played (2026-11-28, starved box: 5 copies at -164ms,
- * one at +73ms, one phase on paper, two pictures). One cycle later is the same picture (sprites loop forever,
- * never alternate). Queued behind the
- * anchor's own `ready` wait, so it reads what the anchor wrote. (The anchor is the site's byte-mirrored
- * lib/animation-phase.js; the same lift belongs upstream.)
- */
-function hsSpriteLiftSeek(wrap) {
-  const anims = wrap.getAnimations?.({ subtree: true }) || []
-  Promise.all(anims.map((a) => a.ready.catch(() => {}))).then(() => {
-    for (const a of anims) {
-      const d = a.effect?.getTiming().duration
-      if (d > 0 && a.currentTime < 0) a.currentTime += d * Math.ceil(-a.currentTime / d)
-    }
-  })
 }
 
 /** Rows trimmed from the pane leave their imgs behind in the sets; forget them. */

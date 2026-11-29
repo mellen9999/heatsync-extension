@@ -424,7 +424,13 @@ function seekToWallClock(anims, now, stamp = null) {
 function phaseFor(t, d, now, stamp) {
     if (stamp !== null && Number.isFinite(stamp) && now >= stamp) return now - stamp
     const delay = Number.isFinite(t.delay) ? t.delay : 0
-    return delay + (now % visualCycle(t, d))
+    const cycle = visualCycle(t, d)
+    const at = delay + (now % cycle)
+    // Never behind zero. A negative currentTime on a live animation is held on its first frame
+    // until it crosses zero (Chromium, up to the whole delay), so the copy sits still beside
+    // siblings that play. One cycle on is the same picture, and it is always a whole cycle:
+    // sprites and paints loop forever.
+    return at < 0 ? at + cycle * Math.ceil(-at / cycle) : at
 }
 
 /**

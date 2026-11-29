@@ -224,26 +224,30 @@ describe('phase comes from the wall clock', () => {
     }
   })
 
-  test('an adopted copy is never left on a negative currentTime', async () => {
-    // The anchor can write `delay + clock % cycle`, below zero when the clock is early in the cycle;
-    // Chromium then holds frame 0 until zero is crossed. One cycle later is the same picture.
-    const e = rig.emote()
-    await show(e)
-    rig.swap(e.row, true)
-    const make = (ct) => ({
-      currentTime: ct,
-      ready: Promise.resolve(),
-      effect: { getTiming: () => ({ duration: 1000, delay: -900, iterations: Infinity }) },
-    })
-    const a = make(-200)
-    const b = make(300)
-    // a row rebuilt before the animation started cancels it: `ready` rejects with AbortError, which must not escape
-    const gone = { ...make(-200), ready: Promise.reject(new DOMException('The user aborted a request.', 'AbortError')) }
-    e.wrap.getAnimations = () => [a, b, gone]
-    rig.swap(e.row, false)
-    await rig.flush()
-    expect(a.currentTime).toBe(800)
-    expect(b.currentTime).toBe(300)
+  test('the real phase anchor never seeks an adopted copy behind zero', async () => {
+    // `delay + clock % cycle` is below zero when the clock is early in the cycle, and Chromium holds
+    // frame 0 until zero is crossed. phaseFor (the site's math, mirrored) now adds the cycle itself.
+    const { anchorWhenStarted } = await import('../src/lib/animation-phase.js')
+    const real = Date.now
+    try {
+      Date.now = () => 7_000_100
+      const mk = (delay) => ({
+        currentTime: 0,
+        ready: Promise.resolve(),
+        effect: { getTiming: () => ({ duration: 1000, delay, iterations: Infinity }) },
+      })
+      const a = mk(-900)
+      const b = mk(-50)
+      // a row rebuilt before the animation started cancels it: `ready` rejects with AbortError, which must not escape
+      const gone = { ...mk(-900), ready: Promise.reject(new DOMException('The user aborted a request.', 'AbortError')) }
+      const wrap = { getAnimations: () => [a, b, gone] }
+      anchorWhenStarted([wrap])
+      await rig.flush()
+      expect(a.currentTime).toBe(200)
+      expect(b.currentTime).toBe(50)
+    } finally {
+      Date.now = real
+    }
   })
 
   test('copies mounted in one frame share one clock read, whatever the loop costs', async () => {

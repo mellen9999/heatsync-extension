@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "off: pinapatahimik ng streamer mode ang lahat ng tunog ng chat"
+  },
+  "mc_feed_report": {
+    "message": "i-report"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "panliligalig"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "panggagaya"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "iba pa"
+  },
+  "mc_feed_reported": {
+    "message": "na-report"
+  },
+  "mc_feed_report_failed": {
+    "message": "hindi na-report — subukan ulit"
+  },
+  "mc_feed_report_slow": {
+    "message": "dahan-dahan, subukan ulit pagkalipas ng isang minuto"
   }
 }

@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "關閉：實況模式會靜音所有聊天聲音"
+  },
+  "mc_feed_report": {
+    "message": "檢舉"
+  },
+  "mc_feed_report_spam": {
+    "message": "垃圾訊息"
+  },
+  "mc_feed_report_harassment": {
+    "message": "騷擾"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "冒充"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "人肉搜索"
+  },
+  "mc_feed_report_other": {
+    "message": "其他"
+  },
+  "mc_feed_reported": {
+    "message": "已檢舉"
+  },
+  "mc_feed_report_failed": {
+    "message": "檢舉失敗 — 請再試一次"
+  },
+  "mc_feed_report_slow": {
+    "message": "慢一點，一分鐘後再試"
   }
 }

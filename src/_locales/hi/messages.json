@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "बंद: स्ट्रीमर मोड चैट की सभी आवाज़ें म्यूट कर देता है"
+  },
+  "mc_feed_report": {
+    "message": "रिपोर्ट"
+  },
+  "mc_feed_report_spam": {
+    "message": "स्पैम"
+  },
+  "mc_feed_report_harassment": {
+    "message": "उत्पीड़न"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "नकल"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "डॉक्सिंग"
+  },
+  "mc_feed_report_other": {
+    "message": "अन्य"
+  },
+  "mc_feed_reported": {
+    "message": "रिपोर्ट हुआ"
+  },
+  "mc_feed_report_failed": {
+    "message": "रिपोर्ट फ़ेल — दोबारा कोशिश करो"
+  },
+  "mc_feed_report_slow": {
+    "message": "धीरे, एक मिनट बाद फिर कोशिश करो"
   }
 }

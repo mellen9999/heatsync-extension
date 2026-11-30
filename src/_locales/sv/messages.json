@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "av: streamerläge tystar alla chattljud"
+  },
+  "mc_feed_report": {
+    "message": "anmäl"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "trakasserier"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "identitetsbedrägeri"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "annat"
+  },
+  "mc_feed_reported": {
+    "message": "anmäld"
+  },
+  "mc_feed_report_failed": {
+    "message": "anmälan misslyckades — försök igen"
+  },
+  "mc_feed_report_slow": {
+    "message": "ta det lugnt, försök igen om en minut"
   }
 }

@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "av: streamermodus demper alle chatlyder"
+  },
+  "mc_feed_report": {
+    "message": "rapporter"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "trakassering"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "etterligning"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "annet"
+  },
+  "mc_feed_reported": {
+    "message": "rapportert"
+  },
+  "mc_feed_report_failed": {
+    "message": "rapportering feilet — prøv igjen"
+  },
+  "mc_feed_report_slow": {
+    "message": "ta det rolig, prøv igjen om et minutt"
   }
 }

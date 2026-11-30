@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "off: la modalità streamer silenzia tutti i suoni della chat"
+  },
+  "mc_feed_report": {
+    "message": "segnala"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "molestie"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "furto d'identità"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "altro"
+  },
+  "mc_feed_reported": {
+    "message": "segnalato"
+  },
+  "mc_feed_report_failed": {
+    "message": "segnalazione fallita — riprova"
+  },
+  "mc_feed_report_slow": {
+    "message": "rallenta, riprova tra un minuto"
   }
 }

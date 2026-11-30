@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "mati: mod streamer menyenyapkan semua bunyi sembang"
+  },
+  "mc_feed_report": {
+    "message": "laporkan"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "gangguan"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "penyamaran"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "lain-lain"
+  },
+  "mc_feed_reported": {
+    "message": "dilaporkan"
+  },
+  "mc_feed_report_failed": {
+    "message": "lapor gagal — cuba lagi"
+  },
+  "mc_feed_report_slow": {
+    "message": "perlahankan, cuba lagi seminit lagi"
   }
 }

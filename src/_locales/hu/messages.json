@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "ki: a streamer mód elnémít minden csevegőhangot"
+  },
+  "mc_feed_report": {
+    "message": "bejelentés"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "zaklatás"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "megszemélyesítés"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxolás"
+  },
+  "mc_feed_report_other": {
+    "message": "egyéb"
+  },
+  "mc_feed_reported": {
+    "message": "bejelentve"
+  },
+  "mc_feed_report_failed": {
+    "message": "a bejelentés nem sikerült — próbáld újra"
+  },
+  "mc_feed_report_slow": {
+    "message": "lassíts, próbáld újra egy perc múlva"
   }
 }

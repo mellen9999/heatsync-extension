@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "オフ: 配信モードはチャットの音をすべてミュートします"
+  },
+  "mc_feed_report": {
+    "message": "報告"
+  },
+  "mc_feed_report_spam": {
+    "message": "スパム"
+  },
+  "mc_feed_report_harassment": {
+    "message": "嫌がらせ"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "なりすまし"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "晒し"
+  },
+  "mc_feed_report_other": {
+    "message": "その他"
+  },
+  "mc_feed_reported": {
+    "message": "報告済み"
+  },
+  "mc_feed_report_failed": {
+    "message": "報告に失敗 — もう一度"
+  },
+  "mc_feed_report_slow": {
+    "message": "多すぎる、1分後にもう一度"
   }
 }

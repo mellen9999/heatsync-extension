@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "pois: streamer-tila mykistää kaikki chatin äänet"
+  },
+  "mc_feed_report": {
+    "message": "ilmoita"
+  },
+  "mc_feed_report_spam": {
+    "message": "spämmi"
+  },
+  "mc_feed_report_harassment": {
+    "message": "häirintä"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "esiintyminen toisena"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxaus"
+  },
+  "mc_feed_report_other": {
+    "message": "muu"
+  },
+  "mc_feed_reported": {
+    "message": "ilmoitettu"
+  },
+  "mc_feed_report_failed": {
+    "message": "ilmoitus epäonnistui — yritä uudelleen"
+  },
+  "mc_feed_report_slow": {
+    "message": "hidasta, yritä minuutin päästä uudelleen"
   }
 }

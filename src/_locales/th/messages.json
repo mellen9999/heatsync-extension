@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "ปิด: โหมดสตรีมเมอร์ปิดเสียงแชททั้งหมด"
+  },
+  "mc_feed_report": {
+    "message": "รายงาน"
+  },
+  "mc_feed_report_spam": {
+    "message": "สแปม"
+  },
+  "mc_feed_report_harassment": {
+    "message": "การคุกคาม"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "การแอบอ้างตัวตน"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "การเปิดเผยข้อมูลส่วนตัว"
+  },
+  "mc_feed_report_other": {
+    "message": "อื่นๆ"
+  },
+  "mc_feed_reported": {
+    "message": "รายงานแล้ว"
+  },
+  "mc_feed_report_failed": {
+    "message": "รายงานไม่สำเร็จ — ลองอีกครั้ง"
+  },
+  "mc_feed_report_slow": {
+    "message": "ช้าลงหน่อย ลองใหม่ในอีกหนึ่งนาที"
   }
 }

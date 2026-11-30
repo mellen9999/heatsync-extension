@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "выкл.: режим стримера отключает все звуки чата"
+  },
+  "mc_feed_report": {
+    "message": "пожаловаться"
+  },
+  "mc_feed_report_spam": {
+    "message": "спам"
+  },
+  "mc_feed_report_harassment": {
+    "message": "травля"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "выдача себя за другого"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "доксинг"
+  },
+  "mc_feed_report_other": {
+    "message": "другое"
+  },
+  "mc_feed_reported": {
+    "message": "жалоба отправлена"
+  },
+  "mc_feed_report_failed": {
+    "message": "не удалось отправить жалобу — попробуй снова"
+  },
+  "mc_feed_report_slow": {
+    "message": "помедленнее, попробуй через минуту"
   }
 }

@@ -959,6 +959,7 @@ const MULTICHAT_MODULES = [
   'platform-tabs.js',
   'feed-embed.js',
   'feed-engage.js',
+  'feed-report.js',
   'polled-tab.js',
   'auth-state.js',
   'social.js',

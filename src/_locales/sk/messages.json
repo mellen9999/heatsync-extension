@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "vypnuté: streamer režim stlmí všetky zvuky chatu"
+  },
+  "mc_feed_report": {
+    "message": "nahlásiť"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "obťažovanie"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "vydávanie sa za iného"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "iné"
+  },
+  "mc_feed_reported": {
+    "message": "nahlásené"
+  },
+  "mc_feed_report_failed": {
+    "message": "nahlásenie zlyhalo — skús znova"
+  },
+  "mc_feed_report_slow": {
+    "message": "spomaľ, skús o minútu"
   }
 }

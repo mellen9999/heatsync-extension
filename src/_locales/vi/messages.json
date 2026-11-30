@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "tắt: chế độ streamer tắt mọi âm thanh chat"
+  },
+  "mc_feed_report": {
+    "message": "báo cáo"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "quấy rối"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "mạo danh"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "khác"
+  },
+  "mc_feed_reported": {
+    "message": "đã báo cáo"
+  },
+  "mc_feed_report_failed": {
+    "message": "báo cáo thất bại — thử lại"
+  },
+  "mc_feed_report_slow": {
+    "message": "chậm lại, thử lại sau một phút"
   }
 }

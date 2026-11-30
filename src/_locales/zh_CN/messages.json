@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "关闭：主播模式会静音所有聊天声音"
+  },
+  "mc_feed_report": {
+    "message": "举报"
+  },
+  "mc_feed_report_spam": {
+    "message": "垃圾信息"
+  },
+  "mc_feed_report_harassment": {
+    "message": "骚扰"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "冒充"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "人肉搜索"
+  },
+  "mc_feed_report_other": {
+    "message": "其他"
+  },
+  "mc_feed_reported": {
+    "message": "已举报"
+  },
+  "mc_feed_report_failed": {
+    "message": "举报失败 — 请重试"
+  },
+  "mc_feed_report_slow": {
+    "message": "太快了，请一分钟后再试"
   }
 }

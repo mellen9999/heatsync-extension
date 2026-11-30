@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "oprit: modul streamer reduce la tăcere toate sunetele chatului"
+  },
+  "mc_feed_report": {
+    "message": "raportează"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "hărțuire"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "uzurpare de identitate"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "altceva"
+  },
+  "mc_feed_reported": {
+    "message": "raportat"
+  },
+  "mc_feed_report_failed": {
+    "message": "raportarea a eșuat — încearcă din nou"
+  },
+  "mc_feed_report_slow": {
+    "message": "mai încet, încearcă din nou într-un minut"
   }
 }

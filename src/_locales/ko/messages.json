@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "끔: 스트리머 모드가 모든 채팅 소리를 음소거합니다"
+  },
+  "mc_feed_report": {
+    "message": "신고"
+  },
+  "mc_feed_report_spam": {
+    "message": "스팸"
+  },
+  "mc_feed_report_harassment": {
+    "message": "괴롭힘"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "사칭"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "신상 공개"
+  },
+  "mc_feed_report_other": {
+    "message": "기타"
+  },
+  "mc_feed_reported": {
+    "message": "신고됨"
+  },
+  "mc_feed_report_failed": {
+    "message": "신고 실패 — 다시 시도해"
+  },
+  "mc_feed_report_slow": {
+    "message": "천천히 해, 1분 뒤에 다시 시도해"
   }
 }

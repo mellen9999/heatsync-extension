@@ -7715,5 +7715,38 @@
   },
   "mc_settings_streamer_sounds_desc": {
     "message": "uit: streamermodus dempt alle chatgeluiden"
+  },
+  "mc_feed_report": {
+    "message": "melden"
+  },
+  "mc_feed_report_spam": {
+    "message": "spam"
+  },
+  "mc_feed_report_harassment": {
+    "message": "intimidatie"
+  },
+  "mc_feed_report_csam": {
+    "message": "csam"
+  },
+  "mc_feed_report_ncii": {
+    "message": "ncii"
+  },
+  "mc_feed_report_impersonation": {
+    "message": "imitatie"
+  },
+  "mc_feed_report_doxxing": {
+    "message": "doxxing"
+  },
+  "mc_feed_report_other": {
+    "message": "anders"
+  },
+  "mc_feed_reported": {
+    "message": "gemeld"
+  },
+  "mc_feed_report_failed": {
+    "message": "melden mislukt — probeer opnieuw"
+  },
+  "mc_feed_report_slow": {
+    "message": "rustig aan, probeer het over een minuut opnieuw"
   }
 }

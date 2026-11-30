@@ -79,7 +79,6 @@ afterAll(() => {
   }
 })
 
-const T0 = 1_795_880_948_000
 let n = 0
 const row = (platform, user, text, at, extra) => ({
   platform: platform === 'twitch' ? undefined : platform,

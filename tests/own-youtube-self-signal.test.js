@@ -246,7 +246,6 @@ describe('an empty chip and a changed account', () => {
 })
 
 describe('a stranger is never stamped or folded', () => {
-  const T0 = 1_795_880_948_000
   const row = (platform, user, text, at, extra) => ({
     platform: platform === 'twitch' ? undefined : platform,
     user,

@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.163] — 2026-11-30
+
+### added
+- **streamer mode** — one switch in settings › chat › privacy (or `/set streamer on`) for when the panel is on your stream: whisper and dm words are held behind a "show", popups name who but not what, sounds go quiet, link previews and inline pictures stay off. a green ● streamer mark in the panel says it is on and turns it off. kept on this browser only; until your settings have loaded it holds, then lets go by itself.
+- **mute one tab's sound and alerts** — in the tab's edit panel; its @s and word alerts still land in mentions.
+
 ## [1.7.162] — 2026-11-30
 
 ### fixed

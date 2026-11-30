@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k 移動 · enter 開啟 · x 取消儲存 · esc 關閉"
   },
+  "mc_saved_removed": {
+    "message": "已移除 · u 復原"
+  },
+  "mc_saved_err_offline": {
+    "message": "離線 · r 重試"
+  },
+  "mc_saved_err_busy": {
+    "message": "請求太多 · r 重試"
+  },
+  "mc_saved_err_load": {
+    "message": "載入失敗 · r 重試"
+  },
   "mc_emo_tab_emoji": {
     "message": "表情"
   },

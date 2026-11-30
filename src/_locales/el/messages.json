@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k κίνηση · enter άνοιγμα · x αφαίρεση · esc κλείσιμο"
   },
+  "mc_saved_removed": {
+    "message": "αφαιρέθηκε · u αναίρεση"
+  },
+  "mc_saved_err_offline": {
+    "message": "εκτός σύνδεσης · r επανάληψη"
+  },
+  "mc_saved_err_busy": {
+    "message": "πολλά αιτήματα · r επανάληψη"
+  },
+  "mc_saved_err_load": {
+    "message": "αποτυχία φόρτωσης · r επανάληψη"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

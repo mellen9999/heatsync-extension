@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k mover · enter abrir · x quitar · esc cerrar"
   },
+  "mc_saved_removed": {
+    "message": "quitado · u deshacer"
+  },
+  "mc_saved_err_offline": {
+    "message": "sin conexión · r reintentar"
+  },
+  "mc_saved_err_busy": {
+    "message": "demasiadas peticiones · r reintentar"
+  },
+  "mc_saved_err_load": {
+    "message": "no se pudo cargar · r reintentar"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

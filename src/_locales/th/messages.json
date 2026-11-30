@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k เลื่อน · enter เปิด · x เอาออก · esc ปิด"
   },
+  "mc_saved_removed": {
+    "message": "เอาออกแล้ว · u เลิกทำ"
+  },
+  "mc_saved_err_offline": {
+    "message": "ออฟไลน์ · r ลองใหม่"
+  },
+  "mc_saved_err_busy": {
+    "message": "คำขอมากเกินไป · r ลองใหม่"
+  },
+  "mc_saved_err_load": {
+    "message": "โหลดไม่ได้ · r ลองใหม่"
+  },
   "mc_emo_tab_emoji": {
     "message": "อีโมจิ"
   },

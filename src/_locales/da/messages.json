@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k flyt · enter åbn · x fjern · esc luk"
   },
+  "mc_saved_removed": {
+    "message": "fjernet · u fortryd"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r prøv igen"
+  },
+  "mc_saved_err_busy": {
+    "message": "for mange forespørgsler · r prøv igen"
+  },
+  "mc_saved_err_load": {
+    "message": "kunne ikke indlæse · r prøv igen"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

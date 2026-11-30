@@ -3,7 +3,7 @@
 // pages of 50). The bookmark toggle itself lives in feed-engage.js.
 //
 //   <Space>b (vi normal mode) or Alt+B   open · j/k or arrows move (the end loads the next page)
-//   enter  open the post   x  unsave   esc  close
+//   enter  open the post   x  unsave (u  undo, until the panel closes or another row goes)   r  retry   esc  close
 //
 // No import/export: concatenated into the multichat bundle (build.js).
 
@@ -39,108 +39,120 @@ function savedAge(at, now = Date.now()) {
   return `${Math.floor(m / 1440)}d`
 }
 
+// which plain-words line a failed load reads as: the answer's status, none at all = offline
+function savedErr(r) {
+  if (r?.status === 401) return 'mc_social_login_first'
+  if (r?.status === 429) return 'mc_saved_err_busy'
+  return r?.status ? 'mc_saved_err_load' : 'mc_saved_err_offline'
+}
+
 function openSavedView() {
   if (!hsAuthToken) {
     showToast(t('mc_social_login_first'), 'error')
     return false
   }
-  const page = document.createElement('div')
-  page.className = 'hs-fl hs-sv'
-  const head = document.createElement('div')
-  head.className = 'hs-fl-head'
-  const title = document.createElement('span')
-  title.className = 'hs-fl-title'
-  title.textContent = t('mc_saved_title')
-  const count = document.createElement('span')
-  count.className = 'hs-fl-count'
-  head.append(title, count)
-  const list = document.createElement('div')
-  list.className = 'hs-fl-list'
-  const hint = document.createElement('div')
-  hint.className = 'hs-fl-hint'
-  hint.textContent = t('mc_saved_hint')
-  page.append(head, list, hint)
-
   let rows = []
   let cursor = null
   let busy = false
   let loaded = false
-  let sel = 0
-  const cell = (cls, text) => {
-    const s = document.createElement('span')
-    s.className = cls
-    s.textContent = text
-    return s
-  }
-  const render = () => {
-    count.textContent = loaded ? String(rows.length) : ''
-    sel = Math.min(sel, Math.max(0, rows.length - 1))
-    if (!rows.length) {
-      list.replaceChildren(cell('hs-fl-note', loaded ? t('mc_saved_empty') : ''))
-      return
-    }
-    list.replaceChildren(
-      ...rows.map((r, i) => {
-        const row = document.createElement('div')
-        row.className = `hs-fl-row${i === sel ? ' hs-fl-sel' : ''}`
-        row.append(cell('hs-fl-name', r.author), cell('hs-fl-game', r.text), cell('hs-fl-up', savedAge(r.at)))
-        row.addEventListener('click', () => {
-          if (i === sel) return openIt(r)
-          sel = i
-          render()
-        })
-        return row
-      }),
-    )
-    list.children[sel]?.scrollIntoView?.({ block: 'nearest' })
-  }
+  let err = ''
+  let pending = null // the one row shown as removed: its DELETE waits for undo to lapse
+  const removed = new Set() // ids gone or going: a page that lands late never brings one back
+  const inflight = new Set()
+  let lp = null
+
   const more = async () => {
     if (busy || (loaded && !cursor)) return
     busy = true
+    err = ''
     const q = cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
     const r = await apiFetch(`/api/bookmarks?limit=50${q}`)
     busy = false
     if (!activePanePanel) return
-    if (!r?.ok)
-      return void showToast(r?.status === 401 ? t('mc_social_login_first') : t('mc_feed_action_failed'), 'error')
+    if (!r?.ok) {
+      err = savedErr(r)
+      if (rows.length) showToast(t(err), 'error')
+      return void lp.render()
+    }
     const have = new Set(rows.map((x) => x.id))
-    rows = rows.concat(savedNormalize(r.data?.bookmarks).filter((x) => !have.has(x.id))).slice(0, SAVED_MAX)
+    const fresh = savedNormalize(r.data?.bookmarks).filter((x) => !have.has(x.id) && !removed.has(x.id))
+    rows = rows.concat(fresh).slice(0, SAVED_MAX)
     cursor = r.data?.nextCursor || null
     loaded = true
-    render()
+    lp.render()
   }
-  const openIt = (r) => {
-    const url = buildPostPermalink(r.id)
-    if (url) window.open(url, '_blank', 'noopener,noreferrer')
-  }
-  const unsave = async (r) => {
+  // the DELETE, once undo has lapsed; a failure puts the row back
+  const commit = async (r) => {
+    if (inflight.has(r.id)) return
+    inflight.add(r.id)
+    if (pending === r) pending = null
     const res = await apiFetch(`/api/bookmarks/${encodeURIComponent(r.id)}`, { method: 'DELETE' })
-    if (!res?.ok) return void showToast(res?.error || t('mc_feed_action_failed'), 'error')
-    feedBookmarkSet(r.id, false)
-    rows = rows.filter((x) => x.id !== r.id)
-    render()
+    inflight.delete(r.id)
+    if (res?.ok) {
+      feedBookmarkSet(r.id, false)
+      rows = rows.filter((x) => x !== r)
+    } else {
+      r.gone = false
+      removed.delete(r.id)
+      showToast(res?.error || t('mc_feed_action_failed'), 'error')
+    }
+    lp.render()
   }
-  const onKey = (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey) return
-    const move = e.key === 'j' || e.key === 'ArrowDown' ? 1 : e.key === 'k' || e.key === 'ArrowUp' ? -1 : 0
-    if (move) {
-      sel = Math.max(0, Math.min(rows.length - 1, sel + move))
-      render()
-      if (sel >= rows.length - 1) more()
-    } else if (e.key === 'Enter' && rows[sel]) openIt(rows[sel])
-    else if (e.key === 'x' && rows[sel]) unsave(rows[sel])
-    else return
-    e.preventDefault()
-    e.stopPropagation()
+  const unsave = (r) => {
+    if (!r || r.gone || inflight.has(r.id)) return
+    if (pending) commit(pending)
+    r.gone = true
+    removed.add(r.id)
+    pending = r
+    lp.render()
   }
-  if (!hsPanePanelOpenWith({ label: t('mc_saved_title'), body: page, buttons: [], onKey, onDone: null })) return false
-  render()
+  const undo = () => {
+    if (!pending) return
+    pending.gone = false
+    removed.delete(pending.id)
+    pending = null
+    lp.render()
+  }
+  lp = hsListPanel({
+    title: t('mc_saved_title'),
+    hint: t('mc_saved_hint'),
+    cls: 'hs-sv',
+    rows: () => rows,
+    count: () => (loaded ? String(rows.length) : ''),
+    note: () => (err ? t(err) : loaded ? t('mc_saved_empty') : ''),
+    row: (r) =>
+      r.gone
+        ? [hsListCell('hs-fl-name hs-sv-gone', r.author), hsListCell('hs-fl-game', t('mc_saved_removed'))]
+        : [
+            hsListCell('hs-fl-name', r.author),
+            hsListCell('hs-fl-game', r.text),
+            hsListCell('hs-fl-up', savedAge(r.at)),
+          ],
+    onEnter: (r) => {
+      const url = r.gone ? null : buildPostPermalink(r.id)
+      if (url) window.open(url, '_blank', 'noopener,noreferrer')
+    },
+    onMove: (sel, len) => {
+      if (sel >= len - 1) more()
+    },
+    onKey: (e, r) => {
+      if (e.key === 'x') unsave(r)
+      else if (e.key === 'u') undo()
+      else if (e.key === 'r') more()
+      else return false
+      return true
+    },
+    onDone: () => {
+      if (pending) commit(pending)
+    },
+  })
+  if (!lp) return false
   more()
   return true
 }
 
 function savedKeyHandler(e) {
-  if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.key.toLowerCase() !== 'b') return
+  if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.code !== 'KeyB') return
   const a = /** @type {any} */ (document.activeElement)
   if (a && a.id !== 'hs-mc-input' && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return
   if (!document.getElementById('hs-mc-messages')) return

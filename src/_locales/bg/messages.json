@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k движение · enter отвори · x премахни · esc затвори"
   },
+  "mc_saved_removed": {
+    "message": "премахнато · u отмяна"
+  },
+  "mc_saved_err_offline": {
+    "message": "офлайн · r отново"
+  },
+  "mc_saved_err_busy": {
+    "message": "твърде много заявки · r отново"
+  },
+  "mc_saved_err_load": {
+    "message": "не се зареди · r отново"
+  },
   "mc_emo_tab_emoji": {
     "message": "емоджи"
   },

@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k ruch · enter otwórz · x usuń · esc zamknij"
   },
+  "mc_saved_removed": {
+    "message": "usunięto · u cofnij"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r ponów"
+  },
+  "mc_saved_err_busy": {
+    "message": "za dużo zapytań · r ponów"
+  },
+  "mc_saved_err_load": {
+    "message": "nie udało się wczytać · r ponów"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

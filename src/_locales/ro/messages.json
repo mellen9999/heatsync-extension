@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k mută · enter deschide · x elimină · esc închide"
   },
+  "mc_saved_removed": {
+    "message": "eliminat · u anulează"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r reîncearcă"
+  },
+  "mc_saved_err_busy": {
+    "message": "prea multe cereri · r reîncearcă"
+  },
+  "mc_saved_err_load": {
+    "message": "nu s-a putut încărca · r reîncearcă"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

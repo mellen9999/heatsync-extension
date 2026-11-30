@@ -6561,6 +6561,18 @@
   "mc_saved_hint": {
     "message": "j/k move · enter open · x unsave · esc close"
   },
+  "mc_saved_removed": {
+    "message": "removed · u undo"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r retry"
+  },
+  "mc_saved_err_busy": {
+    "message": "too many requests · r retry"
+  },
+  "mc_saved_err_load": {
+    "message": "couldn't load · r retry"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k mozgás · enter megnyit · x töröl · esc bezár"
   },
+  "mc_saved_removed": {
+    "message": "eltávolítva · u visszavon"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r újra"
+  },
+  "mc_saved_err_busy": {
+    "message": "túl sok kérés · r újra"
+  },
+  "mc_saved_err_load": {
+    "message": "nem sikerült betölteni · r újra"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

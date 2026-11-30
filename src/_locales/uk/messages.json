@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k рух · enter відкрити · x прибрати · esc закрити"
   },
+  "mc_saved_removed": {
+    "message": "прибрано · u скасувати"
+  },
+  "mc_saved_err_offline": {
+    "message": "немає мережі · r повтор"
+  },
+  "mc_saved_err_busy": {
+    "message": "забагато запитів · r повтор"
+  },
+  "mc_saved_err_load": {
+    "message": "не вдалося завантажити · r повтор"
+  },
   "mc_emo_tab_emoji": {
     "message": "емодзі"
   },

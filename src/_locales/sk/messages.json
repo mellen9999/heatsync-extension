@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k pohyb · enter otvoriť · x odobrať · esc zavrieť"
   },
+  "mc_saved_removed": {
+    "message": "odobrané · u späť"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r znova"
+  },
+  "mc_saved_err_busy": {
+    "message": "príliš veľa požiadaviek · r znova"
+  },
+  "mc_saved_err_load": {
+    "message": "nepodarilo sa načítať · r znova"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

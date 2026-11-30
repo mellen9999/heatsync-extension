@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k bewegen · enter openen · x verwijderen · esc sluiten"
   },
+  "mc_saved_removed": {
+    "message": "verwijderd · u ongedaan"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r opnieuw"
+  },
+  "mc_saved_err_busy": {
+    "message": "te veel verzoeken · r opnieuw"
+  },
+  "mc_saved_err_load": {
+    "message": "laden mislukt · r opnieuw"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

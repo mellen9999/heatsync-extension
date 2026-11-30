@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k pindah · enter buka · x hapus · esc tutup"
   },
+  "mc_saved_removed": {
+    "message": "dihapus · u urungkan"
+  },
+  "mc_saved_err_offline": {
+    "message": "offline · r coba lagi"
+  },
+  "mc_saved_err_busy": {
+    "message": "terlalu banyak permintaan · r coba lagi"
+  },
+  "mc_saved_err_load": {
+    "message": "gagal memuat · r coba lagi"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

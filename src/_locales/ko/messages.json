@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k 이동 · enter 열기 · x 삭제 · esc 닫기"
   },
+  "mc_saved_removed": {
+    "message": "삭제됨 · u 실행 취소"
+  },
+  "mc_saved_err_offline": {
+    "message": "오프라인 · r 다시"
+  },
+  "mc_saved_err_busy": {
+    "message": "요청이 너무 많아요 · r 다시"
+  },
+  "mc_saved_err_load": {
+    "message": "불러오지 못했어요 · r 다시"
+  },
   "mc_emo_tab_emoji": {
     "message": "이모지"
   },

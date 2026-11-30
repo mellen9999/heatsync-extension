@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k 移动 · enter 打开 · x 取消保存 · esc 关闭"
   },
+  "mc_saved_removed": {
+    "message": "已移除 · u 撤销"
+  },
+  "mc_saved_err_offline": {
+    "message": "离线 · r 重试"
+  },
+  "mc_saved_err_busy": {
+    "message": "请求太多 · r 重试"
+  },
+  "mc_saved_err_load": {
+    "message": "加载失败 · r 重试"
+  },
   "mc_emo_tab_emoji": {
     "message": "表情"
   },

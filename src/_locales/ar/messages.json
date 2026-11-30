@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k تنقل · enter فتح · x إزالة · esc إغلاق"
   },
+  "mc_saved_removed": {
+    "message": "تمت الإزالة · u تراجع"
+  },
+  "mc_saved_err_offline": {
+    "message": "غير متصل · r إعادة"
+  },
+  "mc_saved_err_busy": {
+    "message": "طلبات كثيرة جدًا · r إعادة"
+  },
+  "mc_saved_err_load": {
+    "message": "تعذّر التحميل · r إعادة"
+  },
   "mc_emo_tab_emoji": {
     "message": "إيموجي"
   },

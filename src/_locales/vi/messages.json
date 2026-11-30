@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k di chuyển · enter mở · x bỏ lưu · esc đóng"
   },
+  "mc_saved_removed": {
+    "message": "đã bỏ lưu · u hoàn tác"
+  },
+  "mc_saved_err_offline": {
+    "message": "ngoại tuyến · r thử lại"
+  },
+  "mc_saved_err_busy": {
+    "message": "quá nhiều yêu cầu · r thử lại"
+  },
+  "mc_saved_err_load": {
+    "message": "không tải được · r thử lại"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

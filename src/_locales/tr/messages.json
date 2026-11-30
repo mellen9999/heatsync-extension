@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k git · enter aç · x kaldır · esc kapat"
   },
+  "mc_saved_removed": {
+    "message": "kaldırıldı · u geri al"
+  },
+  "mc_saved_err_offline": {
+    "message": "çevrimdışı · r yeniden"
+  },
+  "mc_saved_err_busy": {
+    "message": "çok fazla istek · r yeniden"
+  },
+  "mc_saved_err_load": {
+    "message": "yüklenemedi · r yeniden"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

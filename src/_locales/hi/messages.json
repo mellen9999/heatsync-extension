@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k हिलाएँ · enter खोलें · x हटाएँ · esc बंद करें"
   },
+  "mc_saved_removed": {
+    "message": "हटाया गया · u पूर्ववत"
+  },
+  "mc_saved_err_offline": {
+    "message": "ऑफ़लाइन · r फिर से"
+  },
+  "mc_saved_err_busy": {
+    "message": "बहुत ज़्यादा अनुरोध · r फिर से"
+  },
+  "mc_saved_err_load": {
+    "message": "लोड नहीं हो सका · r फिर से"
+  },
   "mc_emo_tab_emoji": {
     "message": "इमोजी"
   },

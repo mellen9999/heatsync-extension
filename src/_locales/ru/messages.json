@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k движение · enter открыть · x убрать · esc закрыть"
   },
+  "mc_saved_removed": {
+    "message": "убрано · u отмена"
+  },
+  "mc_saved_err_offline": {
+    "message": "нет сети · r повтор"
+  },
+  "mc_saved_err_busy": {
+    "message": "слишком много запросов · r повтор"
+  },
+  "mc_saved_err_load": {
+    "message": "не удалось загрузить · r повтор"
+  },
   "mc_emo_tab_emoji": {
     "message": "эмодзи"
   },

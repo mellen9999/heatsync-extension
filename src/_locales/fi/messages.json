@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k liiku · enter avaa · x poista · esc sulje"
   },
+  "mc_saved_removed": {
+    "message": "poistettu · u kumoa"
+  },
+  "mc_saved_err_offline": {
+    "message": "ei yhteyttä · r uudelleen"
+  },
+  "mc_saved_err_busy": {
+    "message": "liikaa pyyntöjä · r uudelleen"
+  },
+  "mc_saved_err_load": {
+    "message": "lataus epäonnistui · r uudelleen"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

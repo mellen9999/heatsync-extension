@@ -18,3 +18,4 @@
     .hs-fl-views { min-width: 4ch; }
     .hs-fl-note { color: var(--hs-muted); padding: 8px 0; }
     .hs-fl-hint { margin-top: 8px; color: var(--hs-muted); }
+    .hs-sv-gone { text-decoration: line-through; }

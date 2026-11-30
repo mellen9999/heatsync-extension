@@ -6543,6 +6543,18 @@
   "mc_saved_hint": {
     "message": "j/k הזזה · enter פתיחה · x הסרה · esc סגירה"
   },
+  "mc_saved_removed": {
+    "message": "הוסר · u ביטול"
+  },
+  "mc_saved_err_offline": {
+    "message": "לא מקוון · r שוב"
+  },
+  "mc_saved_err_busy": {
+    "message": "יותר מדי בקשות · r שוב"
+  },
+  "mc_saved_err_load": {
+    "message": "הטעינה נכשלה · r שוב"
+  },
   "mc_emo_tab_emoji": {
     "message": "אימוג׳י"
   },

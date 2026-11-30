@@ -30,6 +30,8 @@ describe('wide emotes keep their ratio', () => {
         const w = /(?:^|[;\s])width\s*:\s*([^;]+)/.exec(b)?.[1].trim()
         expect(w === undefined || /^auto/.test(w)).toBe(true)
         expect(b).toMatch(/(?:^|[;\s])height\s*:/)
+        // a list slot is clamped, so an absurdly wide file cannot blow out its row
+        if (!/hs-mc-emote$|hs-mc-picker-emote/.test(sel)) expect(b).toMatch(/max-width\s*:\s*\d+px/)
       })
     }
   }
@@ -64,5 +66,18 @@ describe('a stale pinned box heals to the picture', () => {
     expect(hsEmoteBoxWidth(crop, { parentElement: crop, offsetWidth: 45 })).toBe(60)
     const inner = box(60)
     expect(hsEmoteBoxWidth(stack, { parentElement: inner, offsetWidth: 45 })).toBe(60)
+  })
+})
+
+describe('the row picture draws at its true width, and every load re-snaps', () => {
+  test('.hs-mc-emote clears the host page max-width and sets width auto', () => {
+    const b = body(read('multichat/styles/10-emotes.css'), '.hs-mc-emote')
+    expect(b).toMatch(/max-width\s*:\s*none/)
+    expect(b).toMatch(/(?:^|[;\s])width\s*:\s*auto/)
+  })
+  test('the chip snap listener is not once: a swapped src (avif to webp) snaps again', () => {
+    const src = readFileSync(join(SRC, 'multichat', 'emotes.js'), 'utf8')
+    const fn = src.slice(src.indexOf('function hsAttachInputEmoteSnap'))
+    expect(fn.slice(0, 400)).toMatch(/addEventListener\('load', \(\) => hsSnapEmoteBox\(img\)\)/)
   })
 })

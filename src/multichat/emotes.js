@@ -3976,7 +3976,7 @@ let _hsSnapScheduled = false
 const HS_SNAP_QUEUE_CAP = 200
 function hsAttachInputEmoteSnap(img) {
   if (!img) return
-  img.addEventListener('load', () => hsSnapEmoteBox(img), { once: true })
+  img.addEventListener('load', () => hsSnapEmoteBox(img))
   // A cached image fires no load event — that path stayed blurry without this.
   if (img.complete && img.naturalWidth) hsSnapEmoteBox(img)
 }

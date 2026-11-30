@@ -102,7 +102,9 @@
     {"ext":"renderInventoryEmotes","site":"renderInventoryEmotes","samples":[true,false]},
     {"ext":"sevenTvPaints","site":"sevenTvPaints","samples":[true,false]},
     {"ext":"subFlair","site":"subFlair","samples":[true,false]},
+    {"ext":"personalEmotes","site":"personalEmotes","samples":[true,false]},
     {"ext":"suggestInventoryEmotes","site":"suggestInventoryEmotes","samples":[true,false]},
+    {"ext":"tabOpensEmoteList","site":"tabOpensEmoteList","samples":[true,false]},
     {"ext":"textBadges","site":"textBadges","samples":[true,false]},
     {"ext":"thirdPartyBadges","site":"thirdPartyBadges","samples":[true,false]},
     {"ext":"timestampFormat","site":"timestampFormat","samples":["24h","12h"]},
@@ -115,7 +117,7 @@
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","caseInsensitiveEmotes","customFontName","fontFamily","fontSize","hiddenTabs","mentionSoundVolume","mentionTitleFlash","showNamePaints","tabCounter"],
     "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["modBanReasons","modConfirmBan","showPlatformBadges"],
     "the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it": ["streamEventTabHighlight"],
-    "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","personalEmotes","scrollWheelVolume","startChatHidden","subsystems","tabOpensEmoteList","tabPosition","wysiwygEnabled","ytChatOnNonLive","ytShowSuggestions"]
+    "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","scrollWheelVolume","startChatHidden","subsystems","tabPosition","wysiwygEnabled","ytChatOnNonLive","ytShowSuggestions"]
   },
   "siteOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints","tabCounter"],

@@ -504,7 +504,7 @@ const _APPLIERS = {
   rebuildInput: () => rebuildInput(),
   spellcheck: (v) => hsApplySpellcheck(v),
   srAnnounce: (v) => srApplyMode(v),
-  streamer: () => streamerApply(),
+  streamer: () => streamerSet(),
   // Repaint every tab and start/stop the heat ticker to match the new mode.
   tabCounter: () => {
     refreshTabCounters()
@@ -990,7 +990,12 @@ async function loadAllSettings() {
   const localKeys = SETTINGS.filter((d) => d.scope === 'local').map((d) => d.key)
   const [synced, local, overflow] = await Promise.all([
     cachedUiSettings().catch(() => ({})),
-    localKeys.length ? browser.storage.local.get(localKeys).catch(() => ({})) : {},
+    localKeys.length
+      ? browser.storage.local.get(localKeys).catch(() => {
+          streamerLost() // the switch is unknown, not off: held until a read answers
+          return {}
+        })
+      : {},
     cachedUiOverflow().catch(() => ({})),
   ])
   const ui = synced?.ui_settings || {}
@@ -1088,6 +1093,7 @@ async function loadAllSettings() {
 
   _settingsHydrated = true
   streamerApply() // held until now (unknown = held); the real answer repaints every drawn row
+  streamerRetry() // a failed read of the switch stays held and is read again
 }
 
 // The settings pass retired keys (RETIRED_UI_KEYS). Runs after the boot seed

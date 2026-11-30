@@ -26,8 +26,23 @@ function carve(src, head) {
 }
 const run = (code, scope, ret) => new Function(...Object.keys(scope), `${code}\nreturn ${ret}`)(...Object.values(scope))
 
+/** storage.onChanged for panels that share one browser: a write in one reaches the others' listeners */
+function makeBus() {
+  const listeners = []
+  return {
+    onChanged: { addListener: (fn) => listeners.push(fn) },
+    emit: (changes) => {
+      for (const fn of listeners) fn(changes, 'local')
+    },
+  }
+}
+const cleanupStub = {
+  addListener: (ev, fn) => ev.addListener(fn),
+  setTimeout: (fn) => queueMicrotask(fn),
+}
+
 /** the real streamer.js plus a settings stand-in that runs the setting's applier the way setSetting does */
-function world(prefs = {}) {
+function world(prefs = {}, bus = makeBus()) {
   const win = new Window()
   const doc = win.document
   doc.body.innerHTML = '<div id="hs-mc-statusbar"><button type="button" id="hs-mc-streamer-mark" hidden></button></div>'
@@ -40,9 +55,13 @@ function world(prefs = {}) {
     t,
     escapeHtml,
     getSetting: (k) => prefs[k] ?? false,
+    _settingsCache: prefs,
+    browser: { storage: { onChanged: bus.onChanged } },
+    cleanup: cleanupStub,
+    warn() {},
     setSetting: (k, v) => {
       prefs[k] = v
-      if (k === KEY) box.applier()
+      bus.emit({ [k]: { newValue: v } }) // storage.local.set tells every panel, this one included
       return true
     },
     bumpRenderEpoch: () => painted.epoch++,
@@ -53,10 +72,10 @@ function world(prefs = {}) {
     `let currentTab = 'live'; ${ML('streamer.js')}`,
     env,
     `{ streamerOn, streamerHidesWords, streamerSoundMuted, streamerPopupBody, streamerHeldText, streamerHeldHtml,
-        streamerReveal, setStreamer, streamerRenderMark, streamerApply, tab: (v) => { currentTab = v } }`,
+        streamerReveal, setStreamer, streamerRenderMark, streamerApply, streamerSet, tab: (v) => { currentTab = v } }`,
   )
-  box.applier = mod.streamerApply
-  return { ...mod, env, prefs, doc, win, painted, stop: () => ac.abort() }
+  box.applier = mod.streamerSet
+  return { ...mod, env, prefs, doc, win, painted, bus, stop: () => ac.abort() }
 }
 
 describe('1 · one decision point', () => {
@@ -370,6 +389,7 @@ describe('6 · popups and the title', () => {
         api: { runtime: { getURL: () => 'icon' } },
         cleanup: { setTimeout() {} },
         srAnnounceMention() {},
+        isPingMuted: () => false,
         playMentionPing() {},
         mentionSoundWhen: 'away',
         mentionSoundVolume: 0.3,
@@ -586,51 +606,59 @@ describe('9 · nothing is lost while it is on', () => {
   })
 })
 
-describe('10 · before the settings hydrate, unknown is held', () => {
-  /** streamer.js, getSetting and the real loadAllSettings in one scope, so they share _settingsHydrated */
-  function boot(stored) {
-    const win = new Window()
-    const doc = win.document
-    doc.body.innerHTML = '<div id="hs-mc-streamer-mark" hidden></div>'
-    const painted = { rows: 0 }
-    const cache = {}
-    const ac = new AbortController()
-    const env = {
-      document: doc,
-      mcSignal: ac.signal,
-      t,
-      escapeHtml,
-      SETTINGS,
-      coerceSettingValue,
-      validateSettingValue,
-      _settingsCache: cache,
-      _SETTINGS_BY_KEY: new Map(SETTINGS.map((d) => [d.key, d])),
-      _bridgeFor: () => null,
-      _bootVals: {},
-      _APPLIERS: {},
-      cachedUiSettings: async () => ({}),
-      cachedUiOverflow: async () => ({}),
-      browser: { storage: { local: { get: async () => stored, set: async () => {} } } },
-      localStorage: { getItem: () => null, removeItem() {} },
-      saveUiSetting() {},
-      warn() {},
-      bumpRenderEpoch() {},
-      renderMessages: () => painted.rows++,
-      renderWhispersTab() {},
-      setSetting: () => true,
-    }
-    const src = ML('main-settings.js')
-    const api = run(
-      `let _settingsHydrated = false; let currentTab = 'live'
+/** streamer.js, getSetting and the real loadAllSettings in one scope, so they share _settingsHydrated */
+function boot(local) {
+  const stored = { get: typeof local === 'function' ? local : async () => local }
+  const win = new Window()
+  const doc = win.document
+  doc.body.innerHTML = '<div id="hs-mc-streamer-mark" hidden></div>'
+  const painted = { rows: 0 }
+  const cache = {}
+  const box = {}
+  const ac = new AbortController()
+  const env = {
+    document: doc,
+    mcSignal: ac.signal,
+    t,
+    escapeHtml,
+    SETTINGS,
+    coerceSettingValue,
+    validateSettingValue,
+    _settingsCache: cache,
+    _SETTINGS_BY_KEY: new Map(SETTINGS.map((d) => [d.key, d])),
+    _bridgeFor: () => null,
+    _bootVals: {},
+    _APPLIERS: {},
+    cachedUiSettings: async () => ({}),
+    cachedUiOverflow: async () => ({}),
+    browser: { storage: { local: { get: stored.get, set: async () => {} }, onChanged: makeBus().onChanged } },
+    cleanup: cleanupStub,
+    localStorage: { getItem: () => null, removeItem() {} },
+    saveUiSetting() {},
+    warn() {},
+    bumpRenderEpoch() {},
+    renderMessages: () => painted.rows++,
+    renderWhispersTab() {},
+    setSetting: (k, v) => {
+      cache[k] = v
+      box.set?.() // the setting's applier, as setSetting runs it
+      return true
+    },
+  }
+  const src = ML('main-settings.js')
+  const api = run(
+    `let _settingsHydrated = false; let currentTab = 'live'
        ${ML('streamer.js')}
        ${carve(src, 'function getSetting(')}
        ${carve(src, 'async function loadAllSettings(')}`,
-      env,
-      '{ streamerHidesWords, streamerSoundMuted, streamerPopupBody, streamerOn, loadAllSettings }',
-    )
-    return { ...api, doc, painted, stop: () => ac.abort() }
-  }
+    env,
+    '{ streamerHidesWords, streamerSoundMuted, streamerPopupBody, streamerOn, loadAllSettings, setStreamer, streamerSet, streamerRenderMark }',
+  )
+  box.set = api.streamerSet
+  return { ...api, doc, painted, cache, stop: () => ac.abort() }
+}
 
+describe('10 · before the settings hydrate, unknown is held', () => {
   test('before hydrate: words, popups and sounds are held, and the mark does not claim a mode', () => {
     const b = boot({})
     expect(b.streamerHidesWords()).toBe(true)
@@ -661,5 +689,159 @@ describe('10 · before the settings hydrate, unknown is held', () => {
     const src = read('src/background/07-handle-message.js')
     expect(src).toContain("'hs_streamer_mode'")
     expect(src).toContain("data.hs_streamer_mode === true ? '' :")
+  })
+})
+
+describe('11 · a read that fails is unknown, never off', () => {
+  const flush = async () => {
+    for (let i = 0; i < 20; i++) await Promise.resolve()
+  }
+  const rejecting = (then) => {
+    let n = 0
+    return async () => {
+      n++
+      if (n === 1) throw new Error('storage unavailable')
+      return then ? then(n) : {}
+    }
+  }
+  const markOf = (b) => b.doc.getElementById('hs-mc-streamer-mark')
+
+  test('a failed read at boot: words, popups and sounds stay held and the mark says ?', async () => {
+    const b = boot(async () => {
+      throw new Error('storage unavailable')
+    })
+    await b.loadAllSettings()
+    await flush()
+    expect(b.streamerHidesWords()).toBe(true)
+    expect(b.streamerPopupBody(SECRET)).toBe('')
+    expect(b.streamerSoundMuted()).toBe(true)
+    expect(markOf(b).hidden).toBe(false)
+    expect(markOf(b).textContent).toBe('● streamer ?')
+    b.stop()
+  })
+  test('a later good read with the mode off lets go by itself', async () => {
+    const b = boot(rejecting(() => ({ [KEY]: false })))
+    await b.loadAllSettings()
+    await flush()
+    expect(b.streamerHidesWords()).toBe(false)
+    expect(b.streamerSoundMuted()).toBe(false)
+    expect(markOf(b).hidden).toBe(true)
+    b.stop()
+  })
+  test('a later good read with the mode on stays held, the mark loses its ?', async () => {
+    const b = boot(rejecting(() => ({ [KEY]: true })))
+    await b.loadAllSettings()
+    await flush()
+    expect(b.streamerHidesWords()).toBe(true)
+    expect(markOf(b).textContent).toBe('● streamer')
+    b.stop()
+  })
+  test('while it keeps failing it keeps holding; the mark, once activated, writes off and is known', async () => {
+    const b = boot(async () => {
+      throw new Error('storage unavailable')
+    })
+    await b.loadAllSettings()
+    await flush()
+    expect(b.streamerHidesWords()).toBe(true)
+    markOf(b).dispatchEvent(new b.doc.defaultView.Event('click', { bubbles: true }))
+    expect(b.cache[KEY]).toBe(false)
+    expect(b.streamerHidesWords()).toBe(false)
+    expect(markOf(b).hidden).toBe(true)
+    b.stop()
+  })
+})
+
+describe('12 · two panels share one switch', () => {
+  test('flipped in one, the other holds and reveals through storage.onChanged, no reload', () => {
+    const bus = makeBus()
+    const a = world({}, bus)
+    const b = world({}, bus)
+    a.streamerApply()
+    b.streamerApply()
+    expect(b.streamerHidesWords()).toBe(false)
+    a.setStreamer(true)
+    expect(b.prefs[KEY]).toBe(true)
+    expect(b.streamerHidesWords()).toBe(true)
+    expect(b.doc.getElementById('hs-mc-streamer-mark').hidden).toBe(false)
+    a.setStreamer(false)
+    expect(b.streamerHidesWords()).toBe(false)
+    expect(b.doc.getElementById('hs-mc-streamer-mark').hidden).toBe(true)
+    a.stop()
+    b.stop()
+  })
+  test('the sounds switch crosses too', () => {
+    const bus = makeBus()
+    const a = world({ [KEY]: true }, bus)
+    const b = world({ [KEY]: true }, bus)
+    expect(b.streamerSoundMuted()).toBe(true)
+    a.env.setSetting(SOUNDS, true)
+    expect(b.streamerSoundMuted()).toBe(false)
+    a.stop()
+    b.stop()
+  })
+})
+
+describe('13 · the background popup never falls open', () => {
+  test('a rejecting storage read fires no popup at all (no body, and the notification switch is unknown too)', async () => {
+    const src = read('src/background/07-handle-message.js')
+    const i = src.indexOf("message.type === 'mention_detected'")
+    const block = src.slice(src.indexOf('{', i) + 1, src.indexOf("} else if (message.type === 'golive_toast'"))
+    const made = []
+    const fn = new Function(
+      'message',
+      'sendResponse',
+      'blockedUsers',
+      'userSetMatches',
+      'browser',
+      'resolveAvatarUrl',
+      'toNotifIconDataUrl',
+      '_goLiveSerial',
+      block,
+    )
+    fn(
+      { username: 'zed', platform: 'twitch', text: SECRET },
+      () => {},
+      new Set(),
+      () => false,
+      {
+        storage: { local: { get: () => Promise.reject(new Error('storage unavailable')) } },
+        notifications: {
+          create: (_id, o) => {
+            made.push(o)
+            return Promise.resolve()
+          },
+        },
+        runtime: { getURL: () => 'icon' },
+      },
+      async () => '',
+      async () => '',
+      Promise.resolve(),
+    )
+    for (let i = 0; i < 20; i++) await Promise.resolve()
+    expect(JSON.stringify(made)).not.toContain(SECRET)
+    expect(made).toEqual([])
+  })
+})
+
+describe('14 · copy and search over a held row', () => {
+  test('"copy message" reads the drawn row: a held row copies the held line, not the words', () => {
+    const w = world({ [KEY]: true })
+    const src = ML('input.js')
+    const copy = run(carve(src, 'function _extractMcMsgText('), { MC_ROW_FURNITURE: '.nothing' }, '_extractMcMsgText')
+    const row = w.doc.createElement('div')
+    row.innerHTML = `<span class="hs-mc-dm-label">[DM]</span><span class="hs-dm-name">zed</span>: ${w.streamerHeldHtml()}`
+    const copied = copy(row)
+    expect(copied).not.toContain(SECRET)
+    expect(copied).toContain('held in streamer mode')
+    w.stop()
+  })
+  test('the search bar is not on the whispers tab, and a live-tab filter draws rows through the same held draw', () => {
+    const f = run(
+      `const _SERVER_TABS = new Set(['mentions', 'feed', 'whispers', 'discover', 'pinned', 'settings', 'add']); ${carve(ML('main-messages.js'), 'function isLiveSearchTab(')}`,
+      {},
+      'isLiveSearchTab',
+    )
+    expect(f('whispers')).toBe(false)
+    expect(f('some-channel')).toBe(true)
   })
 })

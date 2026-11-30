@@ -11,9 +11,14 @@ let streamerShown = false
 // Until the local settings have hydrated the switch is unknown, and unknown = on: a whisper replayed
 // at a reload on stream must not draw once before the answer lands. Hydration then repaints
 // (streamerApply), so a mode that turns out off reveals by itself and a mode that is on stays held.
+// A read that FAILED is unknown too, never off: it stays held, shows "● streamer ?", and is read
+// again (streamerRetry) and on any storage change, until an answer or the person's own click.
+let streamerUnknown = false
+const STREAMER_RETRY_MS = [500, 1500, 4500]
+
 function streamerOn() {
   if (typeof _settingsHydrated !== 'undefined' && !_settingsHydrated) return true
-  return getSetting('hs_streamer_mode') === true
+  return streamerUnknown || getSetting('hs_streamer_mode') === true
 }
 function streamerHidesWords() {
   return streamerOn() && !streamerShown
@@ -59,16 +64,60 @@ function setStreamer(on) {
 function streamerRenderMark() {
   const el = document.getElementById('hs-mc-streamer-mark')
   if (!el) return
-  el.hidden = getSetting('hs_streamer_mode') !== true
-  el.textContent = `● ${t('mc_streamer_mark')}`
+  el.hidden = !streamerUnknown && getSetting('hs_streamer_mode') !== true
+  el.textContent = `● ${t('mc_streamer_mark')}${streamerUnknown ? ' ?' : ''}`
   el.title = t('mc_streamer_mark_tip')
 }
 
-/** the setting's applier: a new mode starts held again, and every drawn row follows */
+/** the panel repaints to the current answer; a new answer starts held again */
 function streamerApply() {
   streamerShown = false
   streamerRenderMark()
   streamerRepaint()
+}
+
+/** the setting's applier: it runs on a write (the person's own, or another panel's), so the answer is known */
+function streamerSet() {
+  streamerUnknown = false
+  streamerApply()
+}
+
+/** loadAllSettings could not read the switch: held, with the ? mark, until an answer comes */
+function streamerLost() {
+  streamerUnknown = true
+}
+
+/** a good read of the two keys: absent is a real "off" (a read that answered), only a failure is unknown */
+function streamerLearn(got) {
+  _settingsCache.hs_streamer_mode = got?.hs_streamer_mode === true
+  _settingsCache.hs_streamer_sounds = got?.hs_streamer_sounds === true
+  streamerSet()
+}
+
+/** read the two keys again, a few times with a growing wait; the storage listener below is the last way out */
+async function streamerRetry() {
+  for (const ms of STREAMER_RETRY_MS) {
+    if (!streamerUnknown) return
+    await new Promise((r) => cleanup.setTimeout(() => r(undefined), ms))
+    if (!streamerUnknown) return
+    try {
+      streamerLearn(await browser.storage.local.get(['hs_streamer_mode', 'hs_streamer_sounds']))
+      return
+    } catch {} // still unknown: the next try, then the storage listener
+  }
+  warn('streamer mode: could not read the switch, holding')
+}
+
+// the other panels: a flip in one reaches every open panel without a reload
+if (typeof browser !== 'undefined' && browser.storage?.onChanged) {
+  // @ts-expect-error HsCleanup's d.ts lacks addListener, as for every other storage listener here
+  cleanup.addListener(browser.storage.onChanged, (changes, area) => {
+    if (area !== 'local' || !(changes.hs_streamer_mode || changes.hs_streamer_sounds)) return
+    for (const k of ['hs_streamer_mode', 'hs_streamer_sounds']) {
+      if (changes[k]) _settingsCache[k] = changes[k].newValue === true
+    }
+    streamerSet()
+  })
 }
 
 // one delegated door for every `show` button, wherever held words were drawn

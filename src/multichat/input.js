@@ -2508,7 +2508,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // re-scan needed.
   const rowPaintUid = msg?.dataset?.hsPaintUid || ''
   const followIds = rowPaintUid.startsWith('yt_') ? { youtubeChannelId: rowPaintUid.slice(3) } : {}
-  const items = [
+  /** @type {HsCtxItem[]} */ const items = [
     {
       key: 'follow',
       label: youFollow ? t('content_card_unfollow') : t('content_card_follow'),

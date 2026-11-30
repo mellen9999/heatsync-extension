@@ -50,10 +50,14 @@ async function feedSharePost(id, copy = mcCopyToClipboard) {
   return (await copy(url, t('mc_input_url_copied'))) ? 'copied' : 'blocked'
 }
 
-/** the row-menu items: copy link, and share where the page can */
+/**
+ * the row-menu items: copy link, and share where the page can
+ * @returns {HsCtxItem[]}
+ */
 function feedLinkItems(m, copy = mcCopyToClipboard) {
   if (!feedLinkable(m)) return []
   const id = m.base36_id
+  /** @type {HsCtxItem[]} */
   const items = [{ label: t('mc_input_copy_link'), fn: () => feedCopyLink(id, copy) }]
   if (feedHasShareSheet(feedPostLink(id))) items.push({ label: t('mc_feed_share'), fn: () => feedSharePost(id, copy) })
   return items

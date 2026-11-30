@@ -12,6 +12,7 @@
 
 const MOD_LOG_RUN_ACTIONS = new Set(['timeout', 'ban'])
 
+/** @returns {{ type: 'run', entries: any[], people: number, bans: number }} */
 function _modLogRun(entries) {
   const names = new Set()
   let bans = 0
@@ -23,8 +24,12 @@ function _modLogRun(entries) {
   return { type: 'run', entries, people: names.size, bans }
 }
 
-/** entries oldest first → items, same order: { type: 'line', entry } | { type: 'run', entries, people, bans } */
+/**
+ * entries oldest first → items, same order: { type: 'line', entry } | { type: 'run', entries, people, bans }
+ * @returns {({ type: 'line', entry: any } | ReturnType<typeof _modLogRun>)[]}
+ */
 function foldModLogRuns(entries) {
+  /** @type {ReturnType<typeof foldModLogRuns>} */
   const out = []
   let group = []
   const flush = () => {

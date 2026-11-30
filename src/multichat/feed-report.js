@@ -17,7 +17,10 @@ function feedReportable(m) {
   return !!(hsAuthToken && m?.base36_id && !m.removed && !isOwnFeedPost(m))
 }
 
-/** the row-menu item: the reasons list, or a settled "reported" once this post has one */
+/**
+ * the row-menu item: the reasons list, or a settled "reported" once this post has one
+ * @returns {HsCtxItem}
+ */
 function feedReportItem(m, x, y, keyboard, open = showHsCtxMenu) {
   if (feedReported.has(m.base36_id)) return { label: t('mc_feed_reported'), disabled: true }
   return { label: t('mc_feed_report'), fn: () => feedReportMenu(m, x, y, keyboard, open) }

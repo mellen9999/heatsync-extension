@@ -3875,7 +3875,7 @@ function renderModLogTab() {
   const msgsEl = document.getElementById('hs-mc-messages')
   if (!msgsEl) return
   // the run the keyboard sits on: the redraw below puts focus back on it
-  const held = document.activeElement?.closest?.('.hs-modlog-run')?.dataset.run
+  const held = /** @type {HTMLElement | null} */ (document.activeElement?.closest?.('.hs-modlog-run'))?.dataset.run
   msgsEl.textContent = ''
   const connect = typeof modlogConnectRow === 'function' ? modlogConnectRow() : null
   if (connect) msgsEl.appendChild(connect)
@@ -3930,7 +3930,8 @@ function renderModLogTab() {
   // a run that left the log (trimmed away) is forgotten, so its id cannot reopen a different run
   for (const id of modLogOpenRuns) if (!runIds.has(id)) modLogOpenRuns.delete(id)
   msgsEl.appendChild(frag)
-  if (held !== undefined) msgsEl.querySelector(`.hs-modlog-run[data-run="${CSS.escape(held)}"]`)?.focus()
+  if (held !== undefined)
+    /** @type {HTMLElement | null} */ (msgsEl.querySelector(`.hs-modlog-run[data-run="${CSS.escape(held)}"]`))?.focus()
 }
 
 // ============================================

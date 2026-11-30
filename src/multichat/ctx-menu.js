@@ -1,6 +1,7 @@
 // ctx-menu — the ONE right-click menu every surface uses (chat rows, feed posts,
 // emotes, emoji). `items` is an array of the string 'sep' or
 // { label, fn, danger, good, disabled, key }.
+/** @typedef {{ label: string, fn?: () => unknown, danger?: boolean, good?: boolean, disabled?: boolean, key?: string } | 'sep'} HsCtxItem */
 //
 // KEYBOARD AND SCREEN READER
 // The menu is a real ARIA menu: role=menu with a name, role=menuitem rows (the

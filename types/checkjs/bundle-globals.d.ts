@@ -238,6 +238,7 @@ declare const firstPartialTweetUrl: typeof import('../../src/lib/utils.js').firs
 declare const firstPartialYtUrl: typeof import('../../src/lib/utils.js').firstPartialYtUrl
 declare const fnv1a: typeof import('../../src/lib/paint-core.js').fnv1a
 declare const foldLegacyFilters: typeof import('../../src/multichat/filter-rules-legacy.js').foldLegacyFilters
+declare const foldModLogRuns: typeof import('../../src/multichat/mod-log-runs.js').foldModLogRuns
 declare const foldSimulcastLegs: typeof import('../../src/multichat/merged-tab.js').foldSimulcastLegs
 declare const foldedLegsOf: typeof import('../../src/multichat/merged-tab.js').foldedLegsOf
 declare const forgetPickedEmote: typeof import('../../src/lib/emote-refs.js').forgetPickedEmote
@@ -448,6 +449,7 @@ declare const modLogBy: typeof import('../../src/multichat/mod-log.js').modLogBy
 declare const modLogChannelKey: typeof import('../../src/multichat/mod-log.js').modLogChannelKey
 declare const modLogEntryFromNotice: typeof import('../../src/multichat/mod-log.js').modLogEntryFromNotice
 declare const modLogLine: typeof import('../../src/multichat/mod-log.js').modLogLine
+declare const modLogRunHeader: typeof import('../../src/multichat/mod-log-runs.js').modLogRunHeader
 declare const motionGroupKey: typeof import('../../src/lib/paint-spec.js').motionGroupKey
 declare const mountFillLayers: typeof import('../../src/lib/fill-layers.js').mountFillLayers
 declare const mountSprite: typeof import('../../src/lib/animated-texture.js').mountSprite

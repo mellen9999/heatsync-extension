@@ -258,11 +258,11 @@ describe('saved view: a failed load', () => {
 })
 
 describe('saved view: wired', () => {
-  test('bundle list, leader key b, alt+b by physical key', () => {
+  test('bundle list, leader key b only (no alt+b)', () => {
     expect(readFileSync(new URL('../build.js', import.meta.url), 'utf8')).toContain("'saved-view.js'")
     const ov = rd('main-overlay.js')
     expect(ov).toContain("registerOverlayKey('b', () => openSavedView())")
-    expect(ov).toContain('savedKeyHandler')
-    expect(rd('saved-view.js')).toContain("e.code !== 'KeyB'")
+    expect(ov).not.toContain('savedKeyHandler')
+    expect(rd('saved-view.js')).not.toContain('KeyB')
   })
 })

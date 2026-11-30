@@ -2,7 +2,7 @@
 // the site's /profile/saved (client/features/bookmarks), over the same GET /api/bookmarks (cursor
 // pages of 50). The bookmark toggle itself lives in feed-engage.js.
 //
-//   <Space>b (vi normal mode) or Alt+B   open · j/k or arrows move (the end loads the next page)
+//   <Space>b (vi normal mode)   open · j/k or arrows move (the end loads the next page)
 //   enter  open the post   x  unsave (at once; u  puts it back)   r  retry   esc  close
 //
 // No import/export: concatenated into the multichat bundle (build.js).
@@ -158,14 +158,4 @@ function openSavedView() {
   if (!lp) return false
   more()
   return true
-}
-
-function savedKeyHandler(e) {
-  if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.code !== 'KeyB') return
-  const a = /** @type {any} */ (document.activeElement)
-  if (a && a.id !== 'hs-mc-input' && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return
-  if (!document.getElementById('hs-mc-messages')) return
-  e.preventDefault()
-  e.stopPropagation()
-  openSavedView()
 }

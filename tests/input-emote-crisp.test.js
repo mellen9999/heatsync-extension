@@ -94,7 +94,9 @@ describe('horizontal: the chip must occupy a whole number of pixels', () => {
       EMOTES.indexOf('function hsSnapEmoteBox'),
       EMOTES.indexOf('function hsSnapEmoteBox') + 4000,
     )
-    expect(body).toContain('it.box.offsetWidth')
+    expect(body).toContain('hsEmoteBoxWidth(it.box, it.im)')
+    const RUNGS = readFileSync(join(ROOT, 'src', 'multichat', 'emote-rungs.js'), 'utf8')
+    expect(RUNGS.slice(RUNGS.indexOf('function hsEmoteBoxWidth'))).toContain('box.offsetWidth')
     expect(body).not.toContain('getBoundingClientRect().width')
   })
 })

@@ -34,3 +34,35 @@ describe('wide emotes keep their ratio', () => {
     }
   }
 })
+
+// nl_kripp's `classic` (7tv 01GBPSCGR00007Q17796BDN5AJ): animated, 41x32 at 1x. At the 32px row it
+// is a 45x36 box (2px padding a side). A wrapper pinned to a width learned at another emote size
+// (31, say) read back as itself, never healed, and the animated strip's window (the wrapper's box)
+// drew it 27x32, squeezed 34%. The pin must be the picture's own width.
+import { hsEmoteBoxWidth } from './emote-rungs-src.js'
+
+const box = (w, cls = 'hs-mc-emote-wrapper', data = {}) => ({
+  offsetWidth: w,
+  classList: { contains: (c) => cls.split(' ').includes(c) },
+  dataset: data,
+})
+describe('a stale pinned box heals to the picture', () => {
+  test('wide animated emote: pin 31 reads as the picture 45', () => {
+    const wrap = box(31)
+    expect(hsEmoteBoxWidth(wrap, { parentElement: wrap, offsetWidth: 45 })).toBe(45)
+  })
+  test('a picture with no width yet keeps the box width', () => {
+    const wrap = box(36)
+    expect(hsEmoteBoxWidth(wrap, { parentElement: wrap, offsetWidth: 0 })).toBe(36)
+  })
+  test('a stack, a modifier scale and a kick crop keep their own box', () => {
+    const stack = box(60, 'hs-mc-emote-stack')
+    expect(hsEmoteBoxWidth(stack, { parentElement: stack, offsetWidth: 45 })).toBe(60)
+    const mod = box(60, 'hs-mc-emote-wrapper', { hsModSx: '2' })
+    expect(hsEmoteBoxWidth(mod, { parentElement: mod, offsetWidth: 45 })).toBe(60)
+    const crop = box(60, 'hs-mc-emote-wrapper hs-kick-crop')
+    expect(hsEmoteBoxWidth(crop, { parentElement: crop, offsetWidth: 45 })).toBe(60)
+    const inner = box(60)
+    expect(hsEmoteBoxWidth(stack, { parentElement: inner, offsetWidth: 45 })).toBe(60)
+  })
+})

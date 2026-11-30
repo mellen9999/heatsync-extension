@@ -4029,7 +4029,7 @@ function hsSnapEmoteBox(img) {
     // which is also what the following text actually flows after (transforms don't
     // move siblings), so it's the correct measure for the box-reservation too.
     for (const it of items) {
-      it.w = it.box.offsetWidth
+      it.w = hsEmoteBoxWidth(it.box, it.im)
       // The img's own wrapper — inside a stack it's a grid item under
       // place-items:center (shrink-to-fit), so its width IS the emote's solo
       // width. Read it here for the stack-member caching below.

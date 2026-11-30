@@ -117,6 +117,22 @@ function hsEmoteDimAttr(emote) {
 }
 
 /**
+ * The width a row's emote box must be pinned to. A plain wrapper is as wide as its picture, so
+ * read the picture: a wrapper pinned to a width learned at another emote size (the cache is saved
+ * by url, 30 days) reads back as itself, so the wrong pin never healed, and the animated strip's
+ * window (the wrapper's box) drew the emote squeezed into it. Stacks, modifier scales, kick crops
+ * and any wrapper with no picture width yet keep the box's own width.
+ */
+function hsEmoteBoxWidth(box, img) {
+  const plain =
+    box === img.parentElement &&
+    box.classList.contains('hs-mc-emote-wrapper') &&
+    !box.dataset.hsModSx &&
+    !box.classList.contains('hs-kick-crop')
+  return (plain && img.offsetWidth) || box.offsetWidth
+}
+
+/**
  * A chat emote <img> that failed on one of our own smaller copies — the cdn
  * mirror has not synced it yet (a new upload is advertised seconds before the
  * mirror has it). The 128px original is always there, so go straight to it

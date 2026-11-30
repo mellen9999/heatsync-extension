@@ -319,3 +319,39 @@ describe('keys the menu takes never reach the page', () => {
     expect(page).toEqual(['keyup:k'])
   })
 })
+
+describe('the first key after the menu opens', () => {
+  const keyOn = (el, key) => {
+    const ev = new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+    el.dispatchEvent(ev)
+    return ev
+  }
+  const focused = () => rows().indexOf(doc.activeElement)
+
+  test('a key pressed before the timer ran is heard', () => {
+    doc.getElementById('opener').focus()
+    api.showHsCtxMenu(10, 10, 'alice', items(), { keyboard: true })
+    expect(focused()).toBe(0)
+    keyOn(doc.activeElement, 'ArrowDown')
+    expect(focused()).toBe(1)
+  })
+
+  test('after the timer one arrow still moves one row, not two', async () => {
+    doc.getElementById('opener').focus()
+    api.showHsCtxMenu(10, 10, 'alice', items(), { keyboard: true })
+    await tick()
+    keyOn(doc.activeElement, 'ArrowDown')
+    expect(focused()).toBe(1)
+  })
+
+  test('escape closes the menu and the page never hears it', async () => {
+    doc.getElementById('opener').focus()
+    api.showHsCtxMenu(10, 10, 'alice', items(), { keyboard: true })
+    const page = []
+    doc.addEventListener('keydown', (e) => page.push(e.key))
+    keyOn(doc.activeElement, 'Escape')
+    expect(menu()).toBeNull()
+    await tick()
+    expect(page).toEqual([])
+  })
+})

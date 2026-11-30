@@ -137,6 +137,7 @@ function showHsCtxMenu(x, y, header, items, opts = {}) {
   function dismiss(restoreFocus = true) {
     menu.remove()
     document.removeEventListener('mousedown', outside, true)
+    menu.removeEventListener('keydown', keyHandler, true)
     document.removeEventListener('keydown', keyHandler, true)
     document.removeEventListener('contextmenu', outside, true)
     if (hsCtxOpen === handle) hsCtxOpen = null
@@ -158,6 +159,8 @@ function showHsCtxMenu(x, y, header, items, opts = {}) {
     const k = ev.key
     if (k === 'Escape' || k === 'Tab') {
       ev.preventDefault()
+      ev.stopPropagation()
+      ownKeyup(ev)
       dismiss()
       return
     }
@@ -174,9 +177,13 @@ function showHsCtxMenu(x, y, header, items, opts = {}) {
     ownKeyup(ev) // and its keyup — youtube toggles play on Space's keyup (overlay-keys.js)
     step()
   }
+  // heard on the menu itself until the page-wide listener exists: the menu holds focus and the gesture that
+  // opened it never passes through it (a browser runs a waiting key before a waiting timer)
+  menu.addEventListener('keydown', keyHandler, true)
   setTimeout(() => {
     // dismissed (or replaced) inside the tick it opened in: nothing to listen for
     if (hsCtxOpen !== handle) return
+    menu.removeEventListener('keydown', keyHandler, true)
     document.addEventListener('mousedown', outside, true)
     document.addEventListener('keydown', keyHandler, true)
     document.addEventListener('contextmenu', outside, true)

@@ -276,6 +276,7 @@ declare const hsGifEmptyHtml: typeof import('../../src/multichat/gifs.js').hsGif
 declare const hsGifStatusHtml: typeof import('../../src/multichat/gifs.js').hsGifStatusHtml
 declare const hsGifTabHtml: typeof import('../../src/multichat/gifs.js').hsGifTabHtml
 declare const hsGifTileHtml: typeof import('../../src/multichat/gifs.js').hsGifTileHtml
+declare const hsKickSendAck: typeof import('../../src/multichat/hs-origins.js').hsKickSendAck
 declare const hsLeaveGifTab: typeof import('../../src/multichat/gifs.js').hsLeaveGifTab
 declare const hsListboxHide: typeof import('../../src/multichat/composer-attrs.js').hsListboxHide
 declare const hsListboxReuse: typeof import('../../src/multichat/composer-attrs.js').hsListboxReuse

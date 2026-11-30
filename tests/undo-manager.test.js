@@ -22,10 +22,13 @@ import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 
 // installDomStubs() sets globalThis.window = globalThis to simulate a browser.
 // Restore the original so this file doesn't pollute later test files.
-const ORIGINAL_WINDOW = Object.getOwnPropertyDescriptor(globalThis, 'window')
+const BORROWED = ['window', 'document', 'Node', 'NodeFilter', 'Event']
+const ORIGINAL = Object.fromEntries(BORROWED.map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]))
 afterAll(() => {
-  if (ORIGINAL_WINDOW) Object.defineProperty(globalThis, 'window', ORIGINAL_WINDOW)
-  else delete globalThis.window
+  for (const k of BORROWED) {
+    if (ORIGINAL[k]) Object.defineProperty(globalThis, k, ORIGINAL[k])
+    else delete globalThis[k]
+  }
 })
 
 // ── minimal DOM stubs ────────────────────────────────────────────────────────

@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "यहाँ आवाज़ और अलर्ट म्यूट करें"
+  },
+  "mc_streamer_held": {
+    "message": "स्ट्रीमर मोड में छिपा है"
+  },
+  "mc_streamer_show": {
+    "message": "दिखाएँ"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "स्ट्रीमर मोड चालू है · बंद करने के लिए क्लिक करें"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "स्ट्रीमर मोड"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "लाइव हैं? व्हिस्पर और डीएम के शब्द, लिंक प्रीव्यू और तस्वीरें, पॉपअप का टेक्स्ट और आवाज़ें छिपाता है। सिर्फ़ यह ब्राउज़र, कभी सिंक नहीं होता"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "स्ट्रीमर मोड में आवाज़ें रखें"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "बंद: स्ट्रीमर मोड चैट की सभी आवाज़ें म्यूट कर देता है"
   }
 }

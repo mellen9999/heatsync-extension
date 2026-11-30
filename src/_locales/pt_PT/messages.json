@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "silenciar som e avisos aqui"
+  },
+  "mc_streamer_held": {
+    "message": "oculto no modo streamer"
+  },
+  "mc_streamer_show": {
+    "message": "mostrar"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "o modo streamer está ligado · clique para desligar"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "modo streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "está em direto? esconde as palavras de sussurros e dms, pré-visualizações de ligações e imagens, texto de avisos e sons. só este navegador, nunca sincroniza"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "manter sons no modo streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "desligado: o modo streamer silencia todos os sons do chat"
   }
 }

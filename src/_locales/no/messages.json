@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "demp lyd og varsler her"
+  },
+  "mc_streamer_held": {
+    "message": "skjult i streamermodus"
+  },
+  "mc_streamer_show": {
+    "message": "vis"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamermodus er på · klikk for å slå av"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamermodus"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "strømmer du? skjuler ord i hviskinger og dm, lenkeforhåndsvisninger og bilder, tekst i varsler og lyder. kun denne nettleseren, synkroniseres aldri"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "behold lyder i streamermodus"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "av: streamermodus demper alle chatlyder"
   }
 }

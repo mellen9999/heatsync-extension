@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "oprește sunetul și alertele aici"
+  },
+  "mc_streamer_held": {
+    "message": "ascuns în modul streamer"
+  },
+  "mc_streamer_show": {
+    "message": "arată"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "modul streamer este pornit · clic pentru a-l opri"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "mod streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "ești live? ascunde cuvintele din șoapte și dm, previzualizările de linkuri și imaginile, textul notificărilor și sunetele. doar acest browser, nu se sincronizează"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "păstrează sunetele în modul streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "oprit: modul streamer reduce la tăcere toate sunetele chatului"
   }
 }

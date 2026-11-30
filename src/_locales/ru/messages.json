@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "отключить звук и оповещения здесь"
+  },
+  "mc_streamer_held": {
+    "message": "скрыто в режиме стримера"
+  },
+  "mc_streamer_show": {
+    "message": "показать"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "режим стримера включён · нажмите, чтобы выключить"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "режим стримера"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "в эфире? скрывает слова шёпотов и лс, превью ссылок и картинки, текст уведомлений и звуки. только этот браузер, не синхронизируется"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "оставить звуки в режиме стримера"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "выкл.: режим стримера отключает все звуки чата"
   }
 }

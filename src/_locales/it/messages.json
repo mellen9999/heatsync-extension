@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "silenzia suono e avvisi qui"
+  },
+  "mc_streamer_held": {
+    "message": "nascosto in modalità streamer"
+  },
+  "mc_streamer_show": {
+    "message": "mostra"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "la modalità streamer è attiva · clic per spegnerla"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "modalità streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "sei in diretta? nasconde le parole di sussurri e dm, anteprime di link e immagini, testo dei popup e suoni. solo questo browser, mai sincronizzato"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "tieni i suoni in modalità streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "off: la modalità streamer silenzia tutti i suoni della chat"
   }
 }

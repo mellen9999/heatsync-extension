@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "bisukan suara dan peringatan di sini"
+  },
+  "mc_streamer_held": {
+    "message": "disembunyikan di mode streamer"
+  },
+  "mc_streamer_show": {
+    "message": "tampilkan"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "mode streamer aktif · klik untuk mematikan"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "mode streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "sedang siaran? menyembunyikan isi bisikan dan dm, pratinjau tautan dan gambar, teks popup, dan suara. hanya peramban ini, tidak pernah disinkronkan"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "pertahankan suara di mode streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "mati: mode streamer membisukan semua suara chat"
   }
 }

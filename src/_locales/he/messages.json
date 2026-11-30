@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "השתק צליל והתראות כאן"
+  },
+  "mc_streamer_held": {
+    "message": "מוסתר במצב סטרימר"
+  },
+  "mc_streamer_show": {
+    "message": "הצג"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "מצב סטרימר פעיל · לחצו לכיבוי"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "מצב סטרימר"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "בשידור? מסתיר מילים מלחישות והודעות פרטיות, תצוגות מקדימות של קישורים ותמונות, טקסט התראות וצלילים. הדפדפן הזה בלבד, לא מסתנכרן"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "השאר צלילים במצב סטרימר"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "כבוי: מצב סטרימר משתיק את כל צלילי הצ'אט"
   }
 }

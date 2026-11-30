@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "在此靜音聲音和提醒"
+  },
+  "mc_streamer_held": {
+    "message": "實況模式已隱藏"
+  },
+  "mc_streamer_show": {
+    "message": "顯示"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "實況模式已開啟 · 點擊關閉"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "實況模式"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "正在直播？隱藏私語和私訊的內容、連結預覽和圖片、彈出視窗文字和聲音。僅限此瀏覽器，不會同步"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "實況模式下保留聲音"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "關閉：實況模式會靜音所有聊天聲音"
   }
 }

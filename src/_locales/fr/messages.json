@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "couper le son et les alertes ici"
+  },
+  "mc_streamer_held": {
+    "message": "masqué en mode streamer"
+  },
+  "mc_streamer_show": {
+    "message": "afficher"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "le mode streamer est actif · clic pour l'éteindre"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "mode streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "en direct ? masque les mots des chuchotements et mp, aperçus de liens et images, texte des alertes et sons. ce navigateur seulement, jamais synchronisé"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "garder les sons en mode streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "off : le mode streamer coupe tous les sons du chat"
   }
 }

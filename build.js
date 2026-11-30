@@ -917,6 +917,7 @@ const MULTICHAT_MODULES = [
   'row-vim.js',
   'mention-jump.js',
   'sr-announce.js',
+  'streamer.js',
   'filter-rules.js',
   'filter-rules-legacy.js',
   'user-notes.js',

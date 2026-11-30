@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "geluid en meldingen hier dempen"
+  },
+  "mc_streamer_held": {
+    "message": "verborgen in streamermodus"
+  },
+  "mc_streamer_show": {
+    "message": "toon"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamermodus staat aan · klik om uit te zetten"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamermodus"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "live bezig? verbergt woorden uit fluisteren en dm's, linkvoorbeelden en plaatjes, tekst van meldingen en geluiden. alleen deze browser, nooit gesynchroniseerd"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "geluiden houden in streamermodus"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "uit: streamermodus dempt alle chatgeluiden"
   }
 }

@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "tắt âm thanh và cảnh báo ở đây"
+  },
+  "mc_streamer_held": {
+    "message": "đã ẩn trong chế độ streamer"
+  },
+  "mc_streamer_show": {
+    "message": "hiện"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "chế độ streamer đang bật · bấm để tắt"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "chế độ streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "đang phát trực tiếp? ẩn nội dung thì thầm và dm, xem trước liên kết và hình ảnh, nội dung thông báo và âm thanh. chỉ trình duyệt này, không đồng bộ"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "giữ âm thanh trong chế độ streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "tắt: chế độ streamer tắt mọi âm thanh chat"
   }
 }

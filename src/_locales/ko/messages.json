@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "여기서 소리와 알림 끄기"
+  },
+  "mc_streamer_held": {
+    "message": "스트리머 모드에서 숨김"
+  },
+  "mc_streamer_show": {
+    "message": "보기"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "스트리머 모드 켜짐 · 클릭하면 끕니다"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "스트리머 모드"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "방송 중이신가요? 귓속말과 dm 내용, 링크 미리보기와 이미지, 팝업 텍스트, 소리를 숨깁니다. 이 브라우저에서만, 동기화되지 않음"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "스트리머 모드에서 소리 유지"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "끔: 스트리머 모드가 모든 채팅 소리를 음소거합니다"
   }
 }

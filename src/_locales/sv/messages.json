@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "tysta ljud och aviseringar här"
+  },
+  "mc_streamer_held": {
+    "message": "dolt i streamerläge"
+  },
+  "mc_streamer_show": {
+    "message": "visa"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamerläge är på · klicka för att stänga av"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamerläge"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "sänder du? döljer orden i viskningar och dm, länkförhandsvisningar och bilder, text i aviseringar och ljud. bara den här webbläsaren, synkas aldrig"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "behåll ljud i streamerläge"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "av: streamerläge tystar alla chattljud"
   }
 }

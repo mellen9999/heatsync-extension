@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "ปิดเสียงและการแจ้งเตือนที่นี่"
+  },
+  "mc_streamer_held": {
+    "message": "ซ่อนไว้ในโหมดสตรีมเมอร์"
+  },
+  "mc_streamer_show": {
+    "message": "แสดง"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "โหมดสตรีมเมอร์เปิดอยู่ · คลิกเพื่อปิด"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "โหมดสตรีมเมอร์"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "กำลังไลฟ์? ซ่อนข้อความกระซิบและดีเอ็ม ตัวอย่างลิงก์และรูป ข้อความแจ้งเตือน และเสียง เฉพาะเบราว์เซอร์นี้ ไม่ซิงก์"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "คงเสียงไว้ในโหมดสตรีมเมอร์"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "ปิด: โหมดสตรีมเมอร์ปิดเสียงแชททั้งหมด"
   }
 }

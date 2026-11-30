@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "burada sesi ve uyarıları sustur"
+  },
+  "mc_streamer_held": {
+    "message": "yayıncı modunda gizli"
+  },
+  "mc_streamer_show": {
+    "message": "göster"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "yayıncı modu açık · kapatmak için tıkla"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "yayıncı modu"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "yayında mısın? fısıltı ve dm sözlerini, bağlantı önizlemelerini ve resimleri, bildirim metnini ve sesleri gizler. yalnızca bu tarayıcı, asla eşitlenmez"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "yayıncı modunda sesleri koru"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "kapalı: yayıncı modu tüm sohbet seslerini kapatır"
   }
 }

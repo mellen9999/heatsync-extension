@@ -18,7 +18,21 @@
       overflow: hidden;
     }
     /* No toast → no bar at all. Reclaims the row; never a reserved gap. */
-    #hs-mc-statusbar:not(:has(.hs-notif)):not(:has(#hs-mc-emote-outage:not([hidden]))) { display: none; }
+    #hs-mc-statusbar:not(:has(.hs-notif)):not(:has(#hs-mc-emote-outage:not([hidden]))):not(:has(#hs-mc-streamer-mark:not([hidden]))) { display: none; }
+    /* streamer mode's standing mark: green = on, a real button (tab, enter) that switches it off. */
+    #hs-mc-streamer-mark {
+      flex: 0 0 auto;
+      margin-left: auto;
+      padding: 2px 8px;
+      border: none;
+      background: #000000;
+      color: #00ff00;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #hs-mc-streamer-mark[hidden] { display: none; }
+    #hs-mc-streamer-mark:hover, #hs-mc-streamer-mark:focus-visible { background: #ffffff; color: #000000; }
     /* Standing line while a room draws saved emotes (a provider is down): yellow = warn, no motion. */
     #hs-mc-emote-outage {
       flex: 1 1 0;

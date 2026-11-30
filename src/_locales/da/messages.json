@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "sluk lyd og alarmer her"
+  },
+  "mc_streamer_held": {
+    "message": "skjult i streamertilstand"
+  },
+  "mc_streamer_show": {
+    "message": "vis"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamertilstand er slået til · klik for at slå fra"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamertilstand"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "streamer du? skjuler ord i hvisken og dm, linkvisninger og billeder, tekst i pop op og lyde. kun denne browser, synkroniseres aldrig"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "behold lyde i streamertilstand"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "fra: streamertilstand dæmper alle chatlyde"
   }
 }

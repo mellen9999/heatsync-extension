@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "hang és értesítések némítása itt"
+  },
+  "mc_streamer_held": {
+    "message": "streamer módban rejtve"
+  },
+  "mc_streamer_show": {
+    "message": "mutat"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "a streamer mód be van kapcsolva · kattints a kikapcsoláshoz"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamer mód"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "élőben vagy? elrejti a suttogások és dm-ek szavait, a linkelőnézeteket és képeket, az értesítések szövegét és a hangokat. csak ez a böngésző, soha nem szinkronizál"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "hangok megtartása streamer módban"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "ki: a streamer mód elnémít minden csevegőhangot"
   }
 }

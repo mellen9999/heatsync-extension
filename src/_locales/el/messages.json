@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "σίγαση ήχου και ειδοποιήσεων εδώ"
+  },
+  "mc_streamer_held": {
+    "message": "κρυμμένο σε λειτουργία streamer"
+  },
+  "mc_streamer_show": {
+    "message": "εμφάνιση"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "η λειτουργία streamer είναι ενεργή · κλικ για απενεργοποίηση"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "λειτουργία streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "κάνεις stream; κρύβει τα λόγια από ψιθύρους και dm, προεπισκοπήσεις συνδέσμων και εικόνες, κείμενο ειδοποιήσεων και ήχους. μόνο αυτό το πρόγραμμα περιήγησης, δεν συγχρονίζεται"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "διατήρηση ήχων σε λειτουργία streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "off: η λειτουργία streamer σιγάζει όλους τους ήχους του chat"
   }
 }

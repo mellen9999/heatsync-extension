@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "ztlumit zvuk a upozornění tady"
+  },
+  "mc_streamer_held": {
+    "message": "skryto ve streamer režimu"
+  },
+  "mc_streamer_show": {
+    "message": "ukázat"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamer režim je zapnutý · klikni pro vypnutí"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamer režim"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "vysíláš? skryje text šepotů a zpráv, náhledy odkazů a obrázky, text oznámení a zvuky. jen tento prohlížeč, nesynchronizuje se"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "ponechat zvuky ve streamer režimu"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "vypnuto: streamer režim ztlumí všechny zvuky chatu"
   }
 }

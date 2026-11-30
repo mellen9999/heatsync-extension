@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "ここの音と通知をミュート"
+  },
+  "mc_streamer_held": {
+    "message": "配信モードで非表示"
+  },
+  "mc_streamer_show": {
+    "message": "表示"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "配信モードがオンです · クリックでオフ"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "配信モード"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "配信中? ささやき・dmの本文、リンクのプレビューと画像、通知の本文、音を隠します。このブラウザだけ、同期されません"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "配信モードでも音を鳴らす"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "オフ: 配信モードはチャットの音をすべてミュートします"
   }
 }

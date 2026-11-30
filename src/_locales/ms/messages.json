@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "senyapkan bunyi dan amaran di sini"
+  },
+  "mc_streamer_held": {
+    "message": "disembunyikan dalam mod streamer"
+  },
+  "mc_streamer_show": {
+    "message": "tunjuk"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "mod streamer dihidupkan · klik untuk matikan"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "mod streamer"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "sedang siaran? menyembunyikan isi bisikan dan dm, pratonton pautan dan gambar, teks popup dan bunyi. pelayar ini sahaja, tidak disegerakkan"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "kekalkan bunyi dalam mod streamer"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "mati: mod streamer menyenyapkan semua bunyi sembang"
   }
 }

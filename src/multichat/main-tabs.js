@@ -771,6 +771,7 @@ function ensureUIElements() {
     container.appendChild(overlayElement)
     log('Injected overlay into container')
   }
+  streamerRenderMark()
 
   // Ensure emote picker panel exists (between overlay and inputbar)
   let pickerEl = document.getElementById('hs-mc-emote-picker')

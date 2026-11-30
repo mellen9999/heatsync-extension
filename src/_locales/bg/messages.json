@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "заглуши звука и известията тук"
+  },
+  "mc_streamer_held": {
+    "message": "скрито в стрийм режим"
+  },
+  "mc_streamer_show": {
+    "message": "покажи"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "стрийм режимът е включен · щракни за изключване"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "стрийм режим"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "на стрийм си? скрива думите на шепотите и лс, прегледите на връзки и картинките, текста на известията и звуците. само този браузър, не се синхронизира"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "звуци в стрийм режим"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "изкл.: стрийм режимът заглушава всички звуци на чата"
   }
 }

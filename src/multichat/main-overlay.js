@@ -1095,6 +1095,7 @@ function createOverlay() {
       </div>
       <div id="hs-mc-statusbar">
         <div id="hs-notif-layer-statusbar" class="hs-notif-layer hs-notif-layer-statusbar"></div>
+        <button type="button" id="hs-mc-streamer-mark" hidden></button>
       </div>
       <div id="hs-mc-multistream-banner" hidden></div>
       <div id="hs-mc-pinbar" hidden></div>

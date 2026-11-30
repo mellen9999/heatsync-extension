@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "كتم الصوت والتنبيهات هنا"
+  },
+  "mc_streamer_held": {
+    "message": "محجوب في وضع البث"
+  },
+  "mc_streamer_show": {
+    "message": "إظهار"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "وضع البث يعمل · انقر للإيقاف"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "وضع البث"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "تبث الآن؟ يخفي كلمات الهمسات والرسائل الخاصة ومعاينات الروابط والصور ونص الإشعارات والأصوات. هذا المتصفح فقط، لا يُزامَن"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "إبقاء الأصوات في وضع البث"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "إيقاف: وضع البث يكتم كل أصوات الدردشة"
   }
 }

@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "mykistä äänet ja hälytykset täällä"
+  },
+  "mc_streamer_held": {
+    "message": "piilotettu streamer-tilassa"
+  },
+  "mc_streamer_show": {
+    "message": "näytä"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamer-tila on päällä · napsauta sammuttaaksesi"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamer-tila"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "lähetyksessä? piilottaa kuiskausten ja dm-viestien sanat, linkkien esikatselut ja kuvat, ilmoitusten tekstin ja äänet. vain tämä selain, ei synkronoidu"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "pidä äänet streamer-tilassa"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "pois: streamer-tila mykistää kaikki chatin äänet"
   }
 }

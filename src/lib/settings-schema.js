@@ -1021,6 +1021,40 @@ const SETTINGS = [
     tipKey: 'mc_settings_anon_chat_desc',
     control: 'pill',
   },
+  {
+    // streamer.js: whisper and dm words, previews, pictures, popup text and sounds held back. This
+    // browser only (a phone must not go quiet because the desktop is live), so scope:'local' and
+    // never in the settings sync. noReset: a reset of preferences must never un-hold a live stream.
+    key: 'hs_streamer_mode',
+    basic: true,
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'chat',
+    section: 'privacy',
+    sectionKey: 'welcome_privacy',
+    labelKey: 'mc_settings_streamer_mode',
+    tipKey: 'mc_settings_streamer_mode_desc',
+    control: 'pill',
+    alias: 'streamer',
+    apply: 'streamer',
+    applyOnLoad: true,
+    noReset: true,
+  },
+  {
+    key: 'hs_streamer_sounds',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'chat',
+    section: 'privacy',
+    sectionKey: 'welcome_privacy',
+    labelKey: 'mc_settings_streamer_sounds',
+    tipKey: 'mc_settings_streamer_sounds_desc',
+    control: 'pill',
+    alias: 'streamersounds',
+    noReset: true,
+  },
 
   // ── chat / native chat — the platform's own chat input + messages ─────
   // Consumed by heatsync-button.js + autocomplete-hook.js (via the

@@ -7709,5 +7709,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "mute sound and alerts here"
+  },
+  "mc_streamer_held": {
+    "message": "held in streamer mode"
+  },
+  "mc_streamer_show": {
+    "message": "show"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamer mode is on · click to switch off"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamer mode"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "on stream? holds back whisper and dm words, link previews and pictures, popup text and sounds. this browser only, never synced"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "keep sounds in streamer mode"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "off: streamer mode mutes every chat sound"
   }
 }

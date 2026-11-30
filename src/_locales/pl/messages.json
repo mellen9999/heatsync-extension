@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "wycisz dźwięk i alerty tutaj"
+  },
+  "mc_streamer_held": {
+    "message": "ukryte w trybie streamera"
+  },
+  "mc_streamer_show": {
+    "message": "pokaż"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "tryb streamera jest włączony · kliknij, by wyłączyć"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "tryb streamera"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "na żywo? ukrywa słowa szeptów i dm, podglądy linków i obrazy, tekst powiadomień i dźwięki. tylko ta przeglądarka, nigdy nie jest synchronizowane"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "zostaw dźwięki w trybie streamera"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "wył.: tryb streamera wycisza wszystkie dźwięki czatu"
   }
 }

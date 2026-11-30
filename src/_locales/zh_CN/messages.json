@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "在此静音声音和提醒"
+  },
+  "mc_streamer_held": {
+    "message": "主播模式已隐藏"
+  },
+  "mc_streamer_show": {
+    "message": "显示"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "主播模式已开启 · 点击关闭"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "主播模式"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "正在直播？隐藏私语和私信的内容、链接预览和图片、弹窗文字和声音。仅限此浏览器，不会同步"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "主播模式下保留声音"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "关闭：主播模式会静音所有聊天声音"
   }
 }

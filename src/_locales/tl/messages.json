@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "i-mute ang tunog at alerto dito"
+  },
+  "mc_streamer_held": {
+    "message": "nakatago sa streamer mode"
+  },
+  "mc_streamer_show": {
+    "message": "ipakita"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "naka-on ang streamer mode · i-click para patayin"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamer mode"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "nagla-live? itinatago ang mga salita sa bulong at dm, preview ng link at larawan, teksto ng popup, at tunog. ang browser na ito lang, hindi nagsi-sync"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "panatilihin ang tunog sa streamer mode"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "off: pinapatahimik ng streamer mode ang lahat ng tunog ng chat"
   }
 }

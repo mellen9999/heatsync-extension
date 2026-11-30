@@ -7691,5 +7691,29 @@
   },
   "mc_cfg_ping_mute": {
     "message": "ton und hinweise hier stummschalten"
+  },
+  "mc_streamer_held": {
+    "message": "im streamer-modus verborgen"
+  },
+  "mc_streamer_show": {
+    "message": "zeigen"
+  },
+  "mc_streamer_mark": {
+    "message": "streamer"
+  },
+  "mc_streamer_mark_tip": {
+    "message": "streamer-modus ist an · klicken zum ausschalten"
+  },
+  "mc_settings_streamer_mode": {
+    "message": "streamer-modus"
+  },
+  "mc_settings_streamer_mode_desc": {
+    "message": "du streamst? hält worte aus flüstern und dms, linkvorschauen und bilder, text von hinweisen und töne zurück. nur dieser browser, nie synchronisiert"
+  },
+  "mc_settings_streamer_sounds": {
+    "message": "töne im streamer-modus behalten"
+  },
+  "mc_settings_streamer_sounds_desc": {
+    "message": "aus: der streamer-modus schaltet alle chat-töne stumm"
   }
 }

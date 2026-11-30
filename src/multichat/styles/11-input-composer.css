@@ -265,8 +265,10 @@
     /* Emote row preview image — same 24px slot the emoji preview reserves so
        columns line up whether a row renders a unicode emoji or an emote. */
     .hs-mc-emote-preview {
-      width: 24px;
       height: 20px;
+      width: auto;
+      min-width: 24px;
+      max-width: 72px;
       object-fit: contain;
       flex-shrink: 0;
     }

@@ -1106,8 +1106,10 @@
         background: #000000;
       }
       .heatsync-history-thumb {
-        width: 18px;
         height: 18px;
+        width: auto;
+        min-width: 18px;
+        max-width: 54px;
         object-fit: contain;
         flex-shrink: 0;
         image-rendering: pixelated;
@@ -1233,8 +1235,10 @@
       }
 
       .heatsync-import-preview img {
-        width: 28px;
         height: 28px;
+        width: auto;
+        min-width: 28px;
+        max-width: 84px;
         object-fit: contain;
         border-radius: 0;
         cursor: pointer;
@@ -1617,8 +1621,10 @@
       .hs-discover-item:hover { background: #fff; color: #000; }
       .hs-discover-item:hover * { color: #000 !important; }
       .hs-discover-thumb {
-        width: 18px;
         height: 18px;
+        width: auto;
+        min-width: 18px;
+        max-width: 54px;
         object-fit: contain;
         flex-shrink: 0;
       }

@@ -156,8 +156,10 @@
       #${EMOTE_DROPDOWN_ID} .hs-ac-item.selected .hs-ac-vis,
       #${EMOTE_DROPDOWN_ID} .hs-ac-item:hover .hs-ac-vis { color: #000; }
       #${EMOTE_DROPDOWN_ID} .hs-ac-img {
-        width: 28px;
         height: 28px;
+        width: auto;
+        min-width: 28px;
+        max-width: 84px;
         object-fit: contain;
         flex-shrink: 0;
       }

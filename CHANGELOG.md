@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.164] — 2026-11-30
+
+### fixed
+- **an offline youtube channel no longer says "relay is full"** — the panel asked for every youtube channel at once and the server answered the extra ones with "full, retrying later". asks now leave a few at a time, and a channel that is not live clears the line.
+
 ## [1.7.163] — 2026-11-30
 
 ### added

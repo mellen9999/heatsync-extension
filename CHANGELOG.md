@@ -1,5 +1,17 @@
 # changelog
 
+## [1.7.160] — 2026-11-29
+
+### added
+- **a stream event lights the channel's tab** — a raid, went live, offline, hype start or game switch marks that channel's tab; one switch in settings turns it off.
+- **delete your own dm** — from its row menu, asked once.
+
+### fixed
+- **your own twitch + kick send shows once** — kick's own message id folds the two legs into one row; if kick gives no id, the old text match still applies.
+- **wide and animated emotes keep their shape** — pickers and lists no longer squeeze a wide emote into a square slot or an animated one into a stale box; a composer chip re-fits when its picture swaps to the fallback.
+- **a name in any script pings as a bare word** — mentions cut the name the way the site does.
+- **automod takes one allow or deny at a time** — a second click on a resolved hold sends nothing.
+
 ## [1.7.159] — 2026-11-29
 
 ### added

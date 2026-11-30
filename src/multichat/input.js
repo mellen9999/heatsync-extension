@@ -2717,6 +2717,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
       label: t(bm ? 'mc_feed_bookmark_remove' : 'mc_feed_bookmark'),
       fn: () => feedBookmarkToggle(feedMsg.base36_id),
     })
+    items.push(...feedLinkItems(feedMsg))
     if (feedReportable(feedMsg)) items.push(feedReportItem(feedMsg, x, y, keyboard))
   }
   // Hide / show this chatter's heatsync name paint — only for a row whose name

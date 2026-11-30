@@ -7766,5 +7766,8 @@
   },
   "mc_feed_report_slow": {
     "message": "slow down, try again in a minute"
+  },
+  "mc_feed_share": {
+    "message": "share"
   }
 }

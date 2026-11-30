@@ -7748,5 +7748,8 @@
   },
   "mc_feed_report_slow": {
     "message": "zwolnij, spróbuj za minutę"
+  },
+  "mc_feed_share": {
+    "message": "udostępnij"
   }
 }

@@ -7748,5 +7748,8 @@
   },
   "mc_feed_report_slow": {
     "message": "ta det lugnt, försök igen om en minut"
+  },
+  "mc_feed_share": {
+    "message": "dela"
   }
 }

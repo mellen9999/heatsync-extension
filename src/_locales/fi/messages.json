@@ -7748,5 +7748,8 @@
   },
   "mc_feed_report_slow": {
     "message": "hidasta, yritä minuutin päästä uudelleen"
+  },
+  "mc_feed_share": {
+    "message": "jaa"
   }
 }

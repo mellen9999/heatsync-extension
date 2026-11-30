@@ -207,6 +207,48 @@ function legSendVerdict(row, m) {
   if (!row.hsSendId || !m.hsSendId) return null
   return row.hsSendId === m.hsSendId
 }
+// Your own send, claimed by what this client did rather than by who the echo says sent it. The
+// client knows the words, the platforms it sent to and when; a row of one of those platforms with
+// those words inside the window is that leg, whatever name it reads (twitch `mellen`, kick
+// `mellenpvp`) and with or without a send id. One echo per platform per send: a claim is kept per
+// send, so a second identical send takes the next pair and a stranger's copy of the words, who is
+// provably not you, never takes one.
+const OWN_LEG_WINDOW_MS = 30000
+const _ownClaims = new WeakMap() // send entry -> Map(platform -> the message that claimed it)
+function legIsKnownNotYou(m, entry) {
+  const p = legPlatform(m)
+  const user = String(m.user || '').toLowerCase()
+  if (!user || (typeof selfNamesFor !== 'function' && !entry.kickName)) return false
+  const names = typeof selfNamesFor === 'function' ? selfNamesFor(p) : []
+  if (p === 'kick' && entry.kickName) names.push(String(entry.kickName).toLowerCase())
+  return names.length > 0 && !names.includes(user)
+}
+function ownSendLeg(row, m, g) {
+  const sends = typeof recentOwnSends === 'function' ? recentOwnSends() : null
+  if (!sends?.length) return false
+  const rp = legPlatform(row)
+  const mp = legPlatform(m)
+  const words = legText(row)
+  for (const e of sends) {
+    if (!e?.legs?.includes(rp) || !e.legs.includes(mp)) continue
+    if (Math.abs((e.time || 0) - m.time) > OWN_LEG_WINDOW_MS || Math.abs((e.time || 0) - row.time) > OWN_LEG_WINDOW_MS)
+      continue
+    if (legText({ text: e.text }) !== words) continue
+    const claims = _ownClaims.get(e) || new Map()
+    const rc = claims.get(rp)
+    const mc = claims.get(mp)
+    if ((rc && rc !== row) || (mc && mc !== m)) continue
+    // the row that stands is yours by any name known for it, or by the account both names share
+    const sameAccount = !!m._uidTwitch && !!row.userId && String(m._uidTwitch) === String(row.userId)
+    if (!(g.self || sameAccount) && legIsKnownNotYou(row, e)) continue
+    if (!legIsSelf(m) && !sameAccount && legIsKnownNotYou(m, e)) continue
+    claims.set(rp, row)
+    claims.set(mp, m)
+    _ownClaims.set(e, claims)
+    return true
+  }
+  return false
+}
 // Is `m` another platform's copy of `row`? One sender: a name one of its legs
 // was sent under, or you under whatever name each platform knows you by.
 // `legs` (row → legGroup) is the caller's, so a real repeat on a platform the
@@ -232,7 +274,7 @@ function isSimulcastLeg(row, m, legs) {
   if (g.plats.has(p)) return false
   const name = String(m.user || '').toLowerCase()
   const self = legIsSelf(m)
-  if (!(name && g.names.has(name)) && !(self && g.self)) return false
+  if (!(name && g.names.has(name)) && !(self && g.self) && !ownSendLeg(row, m, g)) return false
   g.plats.add(p)
   g.names.add(name)
   g.self ||= self

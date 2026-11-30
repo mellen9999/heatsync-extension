@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "dihapus · u urungkan"
   },
+  "mc_saved_restore_failed": {
+    "message": "gagal memulihkan · u coba lagi"
+  },
   "mc_saved_err_offline": {
     "message": "offline · r coba lagi"
   },

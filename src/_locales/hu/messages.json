@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "eltávolítva · u visszavon"
   },
+  "mc_saved_restore_failed": {
+    "message": "nem sikerült visszaállítani · u újra"
+  },
   "mc_saved_err_offline": {
     "message": "offline · r újra"
   },

@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "đã bỏ lưu · u hoàn tác"
   },
+  "mc_saved_restore_failed": {
+    "message": "không khôi phục được · u thử lại"
+  },
   "mc_saved_err_offline": {
     "message": "ngoại tuyến · r thử lại"
   },

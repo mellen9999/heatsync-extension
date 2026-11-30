@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "已移除 · u 撤销"
   },
+  "mc_saved_restore_failed": {
+    "message": "恢复失败 · u 重试"
+  },
   "mc_saved_err_offline": {
     "message": "离线 · r 重试"
   },

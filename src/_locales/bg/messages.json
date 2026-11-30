@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "премахнато · u отмяна"
   },
+  "mc_saved_restore_failed": {
+    "message": "не се възстанови · u отново"
+  },
   "mc_saved_err_offline": {
     "message": "офлайн · r отново"
   },

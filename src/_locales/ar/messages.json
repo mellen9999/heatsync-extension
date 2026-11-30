@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "تمت الإزالة · u تراجع"
   },
+  "mc_saved_restore_failed": {
+    "message": "تعذّرت الاستعادة · u إعادة"
+  },
   "mc_saved_err_offline": {
     "message": "غير متصل · r إعادة"
   },

@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "fjernet · u angre"
   },
+  "mc_saved_restore_failed": {
+    "message": "kunne ikke gjenopprettes · u prøv igjen"
+  },
   "mc_saved_err_offline": {
     "message": "frakoblet · r prøv igjen"
   },

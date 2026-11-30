@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "αφαιρέθηκε · u αναίρεση"
   },
+  "mc_saved_restore_failed": {
+    "message": "αποτυχία επαναφοράς · u επανάληψη"
+  },
   "mc_saved_err_offline": {
     "message": "εκτός σύνδεσης · r επανάληψη"
   },

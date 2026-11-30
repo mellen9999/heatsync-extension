@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "kaldırıldı · u geri al"
   },
+  "mc_saved_restore_failed": {
+    "message": "geri getirilemedi · u yeniden"
+  },
   "mc_saved_err_offline": {
     "message": "çevrimdışı · r yeniden"
   },

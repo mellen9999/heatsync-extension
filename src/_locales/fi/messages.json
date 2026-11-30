@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "poistettu · u kumoa"
   },
+  "mc_saved_restore_failed": {
+    "message": "palautus epäonnistui · u uudelleen"
+  },
   "mc_saved_err_offline": {
     "message": "ei yhteyttä · r uudelleen"
   },

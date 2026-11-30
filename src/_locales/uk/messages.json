@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "прибрано · u скасувати"
   },
+  "mc_saved_restore_failed": {
+    "message": "не вдалося повернути · u повтор"
+  },
   "mc_saved_err_offline": {
     "message": "немає мережі · r повтор"
   },

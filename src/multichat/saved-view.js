@@ -3,7 +3,7 @@
 // pages of 50). The bookmark toggle itself lives in feed-engage.js.
 //
 //   <Space>b (vi normal mode) or Alt+B   open · j/k or arrows move (the end loads the next page)
-//   enter  open the post   x  unsave (u  undo, until the panel closes or another row goes)   r  retry   esc  close
+//   enter  open the post   x  unsave (at once; u  puts it back)   r  retry   esc  close
 //
 // No import/export: concatenated into the multichat bundle (build.js).
 
@@ -55,8 +55,9 @@ function openSavedView() {
   let cursor = null
   let busy = false
   let loaded = false
+  let alive = true // this panel is still the one open
   let err = ''
-  let pending = null // the one row shown as removed: its DELETE waits for undo to lapse
+  const trail = [] // rows struck so far, the last one first to come back
   const removed = new Set() // ids gone or going: a page that lands late never brings one back
   const inflight = new Set()
   let lp = null
@@ -68,7 +69,7 @@ function openSavedView() {
     const q = cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
     const r = await apiFetch(`/api/bookmarks?limit=50${q}`)
     busy = false
-    if (!activePanePanel) return
+    if (!alive) return
     if (!r?.ok) {
       err = savedErr(r)
       if (rows.length) showToast(t(err), 'error')
@@ -81,37 +82,42 @@ function openSavedView() {
     loaded = true
     lp.render()
   }
-  // the DELETE, once undo has lapsed; a failure puts the row back
-  const commit = async (r) => {
-    if (inflight.has(r.id)) return
+  // the DELETE goes at once; the row stays struck so u can put it back. A failure puts it back for you.
+  const unsave = async (r) => {
+    if (!r || r.gone || inflight.has(r.id)) return
     inflight.add(r.id)
-    if (pending === r) pending = null
+    r.gone = true
+    r.failed = false
+    removed.add(r.id)
+    trail.push(r)
+    lp.render()
     const res = await apiFetch(`/api/bookmarks/${encodeURIComponent(r.id)}`, { method: 'DELETE' })
     inflight.delete(r.id)
-    if (res?.ok) {
-      feedBookmarkSet(r.id, false)
-      rows = rows.filter((x) => x !== r)
-    } else {
+    if (res?.ok) feedBookmarkSet(r.id, false)
+    else {
       r.gone = false
       removed.delete(r.id)
+      trail.splice(trail.indexOf(r), 1)
       showToast(res?.error || t('mc_feed_action_failed'), 'error')
     }
-    lp.render()
+    if (alive) lp.render()
   }
-  const unsave = (r) => {
-    if (!r || r.gone || inflight.has(r.id)) return
-    if (pending) commit(pending)
-    r.gone = true
-    removed.add(r.id)
-    pending = r
-    lp.render()
-  }
-  const undo = () => {
-    if (!pending) return
-    pending.gone = false
-    removed.delete(pending.id)
-    pending = null
-    lp.render()
+  // u: the struck row under the cursor, else the last one struck; saved again with the same POST the
+  // row menu uses. A failure leaves it struck, saying why
+  const undo = async (sel) => {
+    const r = sel?.gone ? sel : trail.at(-1)
+    if (!r || inflight.has(r.id)) return
+    inflight.add(r.id)
+    const res = await apiFetch(`/api/bookmarks/${encodeURIComponent(r.id)}`, { method: 'POST' })
+    inflight.delete(r.id)
+    r.failed = !res?.ok
+    if (res?.ok) {
+      r.gone = false
+      removed.delete(r.id)
+      trail.splice(trail.indexOf(r), 1)
+      feedBookmarkSet(r.id, true)
+    }
+    if (alive) lp.render()
   }
   lp = hsListPanel({
     title: t('mc_saved_title'),
@@ -122,7 +128,10 @@ function openSavedView() {
     note: () => (err ? t(err) : loaded ? t('mc_saved_empty') : ''),
     row: (r) =>
       r.gone
-        ? [hsListCell('hs-fl-name hs-sv-gone', r.author), hsListCell('hs-fl-game', t('mc_saved_removed'))]
+        ? [
+            hsListCell('hs-fl-name hs-sv-gone', r.author),
+            hsListCell('hs-fl-game', t(r.failed ? 'mc_saved_restore_failed' : 'mc_saved_removed')),
+          ]
         : [
             hsListCell('hs-fl-name', r.author),
             hsListCell('hs-fl-game', r.text),
@@ -137,13 +146,13 @@ function openSavedView() {
     },
     onKey: (e, r) => {
       if (e.key === 'x') unsave(r)
-      else if (e.key === 'u') undo()
+      else if (e.key === 'u') undo(r)
       else if (e.key === 'r') more()
       else return false
       return true
     },
     onDone: () => {
-      if (pending) commit(pending)
+      alive = false
     },
   })
   if (!lp) return false

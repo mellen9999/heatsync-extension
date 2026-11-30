@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "हटाया गया · u पूर्ववत"
   },
+  "mc_saved_restore_failed": {
+    "message": "वापस नहीं लाया जा सका · u फिर से"
+  },
   "mc_saved_err_offline": {
     "message": "ऑफ़लाइन · r फिर से"
   },

@@ -53,6 +53,15 @@ function hsListPanel({ title, hint, rows, row, note, count, onEnter, onKey, onMo
   }
   const keys = (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey) return
+    // typing is not the list's: a letter in a text box, or half a composed character, goes where it was meant
+    const el = e.target
+    if (
+      e.isComposing ||
+      e.keyCode === 229 ||
+      el?.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName || '')
+    )
+      return
     const items = rows()
     const move = e.key === 'j' || e.key === 'ArrowDown' ? 1 : e.key === 'k' || e.key === 'ArrowUp' ? -1 : 0
     if (move) {

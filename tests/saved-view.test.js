@@ -17,6 +17,7 @@ const page = (ids, nextCursor = null) => ({ ok: true, data: { bookmarks: ids.map
 // the real list-panel + saved-view, the pane panel and the network stubbed.
 // api(path, method) answers each call; `pages` feeds GETs in order, `del` answers DELETEs
 function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
+  const failing = new Set()
   const win = new Window({ url: 'https://www.twitch.tv/x' })
   const doc = win.document
   const calls = { api: [], opened: [], toasts: [], unset: [], closed: 0 }
@@ -38,7 +39,9 @@ function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
     },
     apiFetch: (path, o = {}) => {
       calls.api.push([path, o.method || 'GET'])
+      if (failing.has(o.method)) return Promise.resolve({ ok: false, status: 500 })
       if (o.method === 'DELETE') return Promise.resolve(del(path))
+      if (o.method === 'POST') return Promise.resolve({ ok: true })
       const next = pages.shift()
       return Promise.resolve(typeof next === 'function' ? next() : next || { ok: true, data: { bookmarks: [] } })
     },
@@ -49,7 +52,15 @@ function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
   )(scope)
   const key = async (k, extra = {}) => {
     let stopped = false
-    h.onKey({ key: k, repeat: false, preventDefault() {}, stopPropagation: () => (stopped = true), ...extra })
+    h.onKey({
+      key: k,
+      repeat: false,
+      preventDefault() {},
+      stopPropagation() {
+        stopped = true
+      },
+      ...extra,
+    })
     await tick()
     return stopped
   }
@@ -60,7 +71,7 @@ function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
     await tick()
     return ok
   }
-  return { ...run, calls, key, lines, note, open, done: () => h.onDone?.(), doc }
+  return { ...run, calls, key, fail: (method) => failing.add(method), lines, note, open, done: () => h.onDone?.(), doc }
 }
 
 describe('saved view: data', () => {
@@ -117,14 +128,14 @@ describe('saved view: list', () => {
 })
 
 describe('saved view: unsave and undo', () => {
-  test('x strikes the row and waits; u puts it back with no request', async () => {
+  const dels = (m, method) => m.calls.api.filter((c) => c[1] === method).map((c) => c[0])
+  test('x sends the DELETE at once and strikes the row', async () => {
     const m = load({ pages: [page(['a', 'b'])] })
     await m.open()
     await m.key('x')
+    expect(dels(m, 'DELETE')).toEqual(['/api/bookmarks/a'])
+    expect(m.calls.unset).toEqual([['a', false]])
     expect(m.lines()[0]).toContain('mc_saved_removed')
-    await m.key('u')
-    expect(m.lines()[0]).toContain('post a')
-    expect(m.calls.api.filter((c) => c[1] === 'DELETE').length).toBe(0)
   })
   test('a held x removes one row, not row after row', async () => {
     const m = load({ pages: [page(['a', 'b', 'c'])] })
@@ -132,48 +143,97 @@ describe('saved view: unsave and undo', () => {
     await m.key('x')
     await m.key('x', { repeat: true })
     await m.key('x', { repeat: true })
-    expect(m.lines().filter((l) => l.includes('mc_saved_removed')).length).toBe(1)
-    expect(m.calls.api.filter((c) => c[1] === 'DELETE').length).toBe(0)
+    expect(dels(m, 'DELETE').length).toBe(1)
   })
-  test('removing a second row sends the first one for real; closing sends the last', async () => {
+  test('x twice on a row in flight sends one DELETE', async () => {
+    let finish
+    const m = load({ pages: [page(['a'])], del: () => new Promise((r) => (finish = r)) })
+    await m.open()
+    await m.key('x')
+    await m.key('x')
+    expect(dels(m, 'DELETE').length).toBe(1)
+    finish({ ok: true })
+  })
+  test('u saves it again with a POST, no matter how many rows went since', async () => {
     const m = load({ pages: [page(['a', 'b'])] })
     await m.open()
     await m.key('x')
     await m.key('j')
     await m.key('x')
-    expect(m.calls.api.filter((c) => c[1] === 'DELETE')).toEqual([['/api/bookmarks/a', 'DELETE']])
+    await m.key('u') // the cursor is on a struck row: that one
+    expect(dels(m, 'POST')).toEqual(['/api/bookmarks/b'])
+    expect(m.lines()[1]).toContain('post b')
+    expect(m.calls.unset.at(-1)).toEqual(['b', true])
+    await m.key('k') // off it: the last one struck is a
+    await m.key('u')
+    expect(dels(m, 'POST')).toEqual(['/api/bookmarks/b', '/api/bookmarks/a'])
+    expect(m.lines()[0]).toContain('post a')
+  })
+  test('u on an unstruck row undoes the most recent removal', async () => {
+    const m = load({ pages: [page(['a', 'b'])] })
+    await m.open()
+    await m.key('x')
+    await m.key('j') // b, not struck
+    await m.key('u')
+    expect(dels(m, 'POST')).toEqual(['/api/bookmarks/a'])
+  })
+  test('a failed undo leaves the row struck and says it could not restore', async () => {
+    const m = load({ pages: [page(['a'])] })
+    await m.open()
+    await m.key('x')
+    m.fail('POST')
+    await m.key('u')
+    expect(m.lines()[0]).toContain('mc_saved_restore_failed')
     expect(m.calls.unset).toEqual([['a', false]])
-    m.done()
-    await tick()
-    expect(m.calls.api.filter((c) => c[1] === 'DELETE').map((c) => c[0])).toEqual([
-      '/api/bookmarks/a',
-      '/api/bookmarks/b',
-    ])
+  })
+  test('a failed delete brings the row back and says so', async () => {
+    const m = load({ pages: [page(['a'])], del: () => ({ ok: false, error: 'nope' }) })
+    await m.open()
+    await m.key('x')
+    expect(m.calls.unset).toEqual([])
+    expect(m.calls.toasts.at(-1)).toEqual(['nope', 'error'])
+    expect(m.lines()[0]).toContain('post a')
   })
   test('a page landing while a row is removed does not bring it back', async () => {
     let land
-    const m = load({
-      pages: [page(['a', 'b'], 'CUR'), () => new Promise((r) => (land = r))],
-    })
+    const m = load({ pages: [page(['a', 'b'], 'CUR'), () => new Promise((r) => (land = r))] })
     await m.open()
     await m.key('j') // end → asks page two, held
     await m.key('k')
-    await m.key('x') // a removed while page two is in flight
+    await m.key('x')
     land(page(['a', 'c']))
     await tick()
     await tick()
     expect(m.lines().filter((l) => l.includes('post a')).length).toBe(0)
     expect(m.lines().length).toBe(3) // a (struck), b, c
   })
-  test('a failed delete brings the row back and says so', async () => {
-    const m = load({ pages: [page(['a'])], del: () => ({ ok: false, error: 'nope' }) })
+  test('a page that lands after the panel closed touches nothing', async () => {
+    let land
+    const m = load({ pages: [() => new Promise((r) => (land = r))] })
     await m.open()
-    await m.key('x')
     m.done()
+    land(page(['a']))
     await tick()
-    expect(m.calls.unset).toEqual([])
-    expect(m.calls.toasts.at(-1)).toEqual(['nope', 'error'])
-    expect(m.lines()[0]).toContain('post a')
+    expect(m.lines()).toEqual([])
+  })
+})
+
+describe('saved view: typing', () => {
+  test('letters typed in a text box reach the box and do nothing to the list', async () => {
+    const m = load({ pages: [page(['a', 'b'])] })
+    await m.open()
+    const box = m.doc.createElement('input')
+    for (const k of ['x', 'u', 'r', 'j', 'k', 'w', 'Enter']) {
+      expect(await m.key(k, { target: box })).toBe(false)
+    }
+    const ed = m.doc.createElement('div')
+    Object.defineProperty(ed, 'isContentEditable', { value: true })
+    expect(await m.key('x', { target: ed })).toBe(false)
+    expect(await m.key('x', { isComposing: true })).toBe(false)
+    expect(await m.key('x', { keyCode: 229 })).toBe(false)
+    expect(m.calls.api.filter((c) => c[1] !== 'GET').length).toBe(0)
+    expect(m.calls.opened.length).toBe(0)
+    expect(await m.key('x')).toBe(true) // the list still takes its own keys
   })
 })
 

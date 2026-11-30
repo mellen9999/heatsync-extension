@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "убрано · u отмена"
   },
+  "mc_saved_restore_failed": {
+    "message": "не удалось вернуть · u повтор"
+  },
   "mc_saved_err_offline": {
     "message": "нет сети · r повтор"
   },

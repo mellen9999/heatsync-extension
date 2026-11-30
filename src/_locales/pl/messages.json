@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "usunięto · u cofnij"
   },
+  "mc_saved_restore_failed": {
+    "message": "nie udało się przywrócić · u ponów"
+  },
   "mc_saved_err_offline": {
     "message": "offline · r ponów"
   },

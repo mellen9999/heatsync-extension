@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "삭제됨 · u 실행 취소"
   },
+  "mc_saved_restore_failed": {
+    "message": "복원하지 못했어요 · u 다시"
+  },
   "mc_saved_err_offline": {
     "message": "오프라인 · r 다시"
   },

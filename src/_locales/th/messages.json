@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "เอาออกแล้ว · u เลิกทำ"
   },
+  "mc_saved_restore_failed": {
+    "message": "กู้คืนไม่ได้ · u ลองใหม่"
+  },
   "mc_saved_err_offline": {
     "message": "ออฟไลน์ · r ลองใหม่"
   },

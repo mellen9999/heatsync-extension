@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "entfernt · u rückgängig"
   },
+  "mc_saved_restore_failed": {
+    "message": "wiederherstellen fehlgeschlagen · u nochmal"
+  },
   "mc_saved_err_offline": {
     "message": "offline · r nochmal"
   },

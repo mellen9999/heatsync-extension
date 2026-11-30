@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "dibuang · u buat asal"
   },
+  "mc_saved_restore_failed": {
+    "message": "gagal dipulihkan · u cuba lagi"
+  },
   "mc_saved_err_offline": {
     "message": "luar talian · r cuba lagi"
   },

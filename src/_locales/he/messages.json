@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "הוסר · u ביטול"
   },
+  "mc_saved_restore_failed": {
+    "message": "השחזור נכשל · u שוב"
+  },
   "mc_saved_err_offline": {
     "message": "לא מקוון · r שוב"
   },

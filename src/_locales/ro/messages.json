@@ -6546,6 +6546,9 @@
   "mc_saved_removed": {
     "message": "eliminat · u anulează"
   },
+  "mc_saved_restore_failed": {
+    "message": "nu s-a putut restaura · u reîncearcă"
+  },
   "mc_saved_err_offline": {
     "message": "offline · r reîncearcă"
   },

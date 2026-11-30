@@ -113,7 +113,7 @@ function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, sh
     // make another tab suppress its FIRST (only rendered) copy of the message.
     chrome.storage.local.set({
       [RECENT_SENT_KEY]: _recentSentMessages.map(
-        ({ suppressed, seenPlatforms, rendered, hydratedPlatforms, ...rest }) => rest,
+        ({ suppressed, seenPlatforms, rendered, hydratedPlatforms, claimedBy, ...rest }) => rest,
       ),
     })
   } catch (_) {}
@@ -350,16 +350,21 @@ function peekSentHost(msgText) {
 // device has no id (only the device that sent records the origin), and an echo older than
 // the dedup window is not the echo of a send but a line typed since, natively, with the
 // same words — it must not inherit the old send's id (it would fold into that old row)
-function peekSentId(msgText, at) {
+function peekSentId(msgText, at, echoId) {
   const cutoff = Date.now() - SENT_DEDUP_WINDOW
   // an echo that says when it happened (youtube's poll lags the send by seconds) is matched on that
-  // time, the nearest send of those words within a minute, so a late own echo still finds its id
+  // time: the nearest send of those words from 5s before to a minute after, each send taken by ONE
+  // echo id (the same id asking again gets the same answer), so two quick identical sends pair 1:1
   if (at) {
     let best = null
     for (const e of _recentSentMessages) {
-      if (!e.sendId || Math.abs(at - e.time) > SENT_REFS_WINDOW || !_echoTextMatches(e, msgText)) continue
-      if (!best || Math.abs(at - e.time) < Math.abs(at - best.time)) best = e
+      const d = at - e.time
+      if (!e.sendId || d < -5000 || d > SENT_REFS_WINDOW || !_echoTextMatches(e, msgText)) continue
+      if (echoId && e.claimedBy === echoId) return e.sendId
+      if (e.claimedBy && echoId) continue
+      if (!best || Math.abs(d) < Math.abs(at - best.time)) best = e
     }
+    if (best && echoId) best.claimedBy = echoId
     return best?.sendId || ''
   }
   for (let i = _recentSentMessages.length - 1; i >= 0; i--) {
@@ -9126,7 +9131,7 @@ async function sendYoutubeMessage(text, videoId) {
   try {
     const resp = await safeSendMessage({ type: 'youtube_send_message', text, videoId: videoId || undefined })
     if (resp?.ok) {
-      if (resp.ytUsername) setSelfYtName(resp.ytUsername) // the chat list's own word for who posted it
+      if (resp.ytSelf) setSelfYtName(resp.ytSelf) // only a row youtube shows as the signed-in account's
       return true
     }
     log('YouTube send failed:', resp?.error, resp?.reason || '')

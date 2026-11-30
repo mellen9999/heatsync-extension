@@ -20,6 +20,7 @@ function setSelfHsNames(ui) {
   const low = (v) => (v ? String(v).toLowerCase() : '')
   selfHsNames = { twitch: low(ui?.twitch_username), kick: low(ui?.kick_username), youtube: low(ui?.youtube_username) }
   selfHsAccount = ui?.username ? String(ui.username) : ''
+  selfYtName = '' // another account, another youtube name: a send confirms it again
 }
 
 function setSelfYtName(name) {
@@ -38,6 +39,7 @@ function _selfYtChip() {
     name = ytSelfName().toLowerCase()
   } catch (_) {} // not defined yet (pre-init): no chip to read
   _ytChip = { at: now, name }
+  if (name && selfYtName && name.replace(/^@/, '') !== selfYtName.replace(/^@/, '')) selfYtName = '' // the page's account changed
   return _ytChip.name
 }
 

@@ -2021,6 +2021,13 @@
 
     // Pre-arm the chat-list observer BEFORE we click send — otherwise a fast
     // YT roundtrip can append the message before we start watching.
+    const norm = (n) =>
+      String(n || '')
+        .replace(/^@/, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase()
+    const selfChip = document.querySelector('yt-live-chat-message-input-renderer yt-live-chat-author-chip')?.textContent
     const itemList =
       document.querySelector('yt-live-chat-item-list-renderer #items') ||
       document.querySelector('#items.yt-live-chat-item-list-renderer')
@@ -2056,7 +2063,9 @@
             ) {
               const authorEl = node.querySelector?.('#author-name')
               const ytUsername = (authorEl?.textContent || '').trim()
-              seenResolve(ytUsername || '')
+              // the account name is learned only from a row youtube itself shows as the signed-in
+              // account's: the author named in the box's own chip, never a row that merely says our words
+              seenResolve({ name: ytUsername, own: !!selfChip && norm(ytUsername) === norm(selfChip) })
               return
             }
           }
@@ -2105,10 +2114,10 @@
     }
 
     const timeout = new Promise((resolve) => setTimeout(() => resolve(null), 4000))
-    const ytUsername = await Promise.race([seenPromise, timeout])
+    const seen = await Promise.race([seenPromise, timeout])
     observer?.disconnect()
-    if (ytUsername === null) return { ok: false, error: 'send_not_confirmed' }
-    return { ok: true, ytUsername: ytUsername || undefined }
+    if (seen === null) return { ok: false, error: 'send_not_confirmed' }
+    return { ok: true, ytUsername: seen.name || undefined, ytSelf: seen.own ? seen.name : undefined }
   }
 
   // ─── Moderation Relay ───────────────────────────────────────────────────────────

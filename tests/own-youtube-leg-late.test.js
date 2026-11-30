@@ -104,7 +104,7 @@ beforeEach(() => {
 })
 
 test("the social handler asks for the id on the echo's own time", () => {
-  expect(read('social.js')).toContain('peekSentId(ytMsg.text, ytMsg.time)')
+  expect(read('social.js')).toContain('peekSentId(ytMsg.text, ytMsg.time, ytMsg.id)')
 })
 
 describe('a youtube echo that comes back late', () => {

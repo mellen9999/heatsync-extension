@@ -203,8 +203,7 @@ function _notOurLine(msg, platform, entry) {
 let _kickReplyHadId = null
 function noteKickReply(sendId, had) {
   _kickReplyHadId = had
-  const e = sendId && _recentSentMessages.findLast((x) => x.sendId === sendId)
-  if (e) e.kickIdKnown = had
+  for (const e of _recentSentMessages) if (e.sendId === sendId) e.kickIdKnown = had
 }
 
 // msg (the echo itself, when the caller has it) lets a stranger's identical line pass through without

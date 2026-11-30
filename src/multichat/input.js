@@ -350,8 +350,18 @@ function peekSentHost(msgText) {
 // device has no id (only the device that sent records the origin), and an echo older than
 // the dedup window is not the echo of a send but a line typed since, natively, with the
 // same words — it must not inherit the old send's id (it would fold into that old row)
-function peekSentId(msgText) {
+function peekSentId(msgText, at) {
   const cutoff = Date.now() - SENT_DEDUP_WINDOW
+  // an echo that says when it happened (youtube's poll lags the send by seconds) is matched on that
+  // time, the nearest send of those words within a minute, so a late own echo still finds its id
+  if (at) {
+    let best = null
+    for (const e of _recentSentMessages) {
+      if (!e.sendId || Math.abs(at - e.time) > SENT_REFS_WINDOW || !_echoTextMatches(e, msgText)) continue
+      if (!best || Math.abs(at - e.time) < Math.abs(at - best.time)) best = e
+    }
+    return best?.sendId || ''
+  }
   for (let i = _recentSentMessages.length - 1; i >= 0; i--) {
     const e = _recentSentMessages[i]
     if (e.sendId && e.time >= cutoff && _echoTextMatches(e, msgText)) return e.sendId
@@ -9115,7 +9125,10 @@ function currentYoutubeVideoId(ytUrl) {
 async function sendYoutubeMessage(text, videoId) {
   try {
     const resp = await safeSendMessage({ type: 'youtube_send_message', text, videoId: videoId || undefined })
-    if (resp?.ok) return true
+    if (resp?.ok) {
+      if (resp.ytUsername) setSelfYtName(resp.ytUsername) // the chat list's own word for who posted it
+      return true
+    }
     log('YouTube send failed:', resp?.error, resp?.reason || '')
     // chat_restricted carries YT's human reason ("Subscribers-only mode") —
     // ride it on the code string so the toast can show WHY instead of a

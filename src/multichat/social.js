@@ -1238,7 +1238,8 @@ function handleYoutubeChatMsg(msg) {
   // reflects where the user actually typed FROM.
   // Recorded before the dual-send drop (which only keeps one copy on screen): the server
   // still needs THIS leg's message id, or every other viewer sees it as a second line.
-  if (isSelf(ytMsg, 'youtube')) hsWitnessOwnEcho('youtube', ytMsg.originKey, ytMsg.id, peekSentId(ytMsg.text))
+  if (isSelf(ytMsg, 'youtube'))
+    hsWitnessOwnEcho('youtube', ytMsg.originKey, ytMsg.id, peekSentId(ytMsg.text, ytMsg.time))
   if (isSentEcho(ytMsg.text, 'youtube', ytMsg)) return
   claimYtSendingRow(ytMsg.text) // the real line is about to render: its optimistic twin leaves
   // Gated on peekSentHost alone — currentUsername is null on cross-origin

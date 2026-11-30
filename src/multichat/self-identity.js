@@ -10,6 +10,7 @@
 //   kick     the kick session's username (kick_session_status), heatsync kick_username
 //   youtube  heatsync youtube_username, the author chip in youtube's own chat frame
 
+let selfYtName = '' // the youtube name a send of ours was confirmed under (the page's own chat list)
 let selfKickName = '' // set from kick_session_status; no heatsync login needed
 let selfHsNames = { twitch: '', kick: '', youtube: '' } // heatsync account's per-platform names
 let selfHsAccount = '' // the heatsync account's own name, for messages that name it
@@ -19,6 +20,10 @@ function setSelfHsNames(ui) {
   const low = (v) => (v ? String(v).toLowerCase() : '')
   selfHsNames = { twitch: low(ui?.twitch_username), kick: low(ui?.kick_username), youtube: low(ui?.youtube_username) }
   selfHsAccount = ui?.username ? String(ui.username) : ''
+}
+
+function setSelfYtName(name) {
+  selfYtName = name ? String(name).toLowerCase() : ''
 }
 
 function setSelfKickName(name) {
@@ -46,7 +51,7 @@ function selfNamesFor(platform) {
     platform === 'kick'
       ? [selfKickName, selfHsNames.kick]
       : platform === 'youtube'
-        ? [selfHsNames.youtube, _selfYtChip()]
+        ? [selfHsNames.youtube, _selfYtChip(), selfYtName]
         : [
             typeof currentUsername === 'string' ? currentUsername : '',
             typeof authState !== 'undefined' && authState?.nick ? authState.nick : '',

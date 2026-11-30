@@ -168,7 +168,11 @@ function hsWitnessRefs(platform, text) {
   return refs ? { refs, text: sent.text } : null
 }
 function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
-  if (!messageId || !channel || !sendId || hsWitnessed.has(messageId)) return
+  if (!messageId || !sendId || hsWitnessed.has(messageId)) return
+  // known here the moment the line is proven ours: the fold does not wait for the server's word
+  hsOriginNote(platform, messageId, sendId)
+  hsOriginRepaint()
+  if (!channel) return
   hsWitnessed.add(messageId)
   if (hsWitnessed.size > 500) hsWitnessed.delete(hsWitnessed.values().next().value)
   safeSendMessage({

@@ -1161,6 +1161,7 @@ async function connectWebSocket() {
 
         // Re-subscribe to YouTube channels (global + per-channel)
         log('[hs-bg] WS connected, re-subscribing YouTube channels...')
+        ytAsks.fresh()
         browser.storage.local
           .get(['youtube_url'])
           .then((data) => {
@@ -1172,14 +1173,14 @@ async function connectWebSocket() {
                 data.youtube_url.match(/\/live\/([^?&/]+)/) ||
                 data.youtube_url.match(/youtu\.be\/([^?&]+)/)
               if (vidMatch) setYtVideoChannel(vidMatch[1], 'global')
-              wsSend({ type: 'youtube:subscribe', url: data.youtube_url })
+              ytAsk(data.youtube_url)
             }
             // Per-channel YouTube URLs from in-memory map
             for (const [channelId, url] of Object.entries(youtubeChannelUrls)) {
               const vidMatch =
                 url.match(/[?&]v=([^&]+)/) || url.match(/\/live\/([^?&/]+)/) || url.match(/youtu\.be\/([^?&]+)/)
               if (vidMatch) setYtVideoChannel(vidMatch[1], channelId)
-              wsSend({ type: 'youtube:subscribe', url, channelId })
+              ytAsk(url, channelId)
             }
           })
           .catch(() => {})
@@ -1275,11 +1276,77 @@ function wsSend(msg) {
   // just replays the dead cookie and loops authenticate → authentication_failed.
   // Only a fresh login (cookies.onChanged 'set' / set_auth_token) clears the
   // block. Same guard the ws watchdog uses.
+  wsWake()
+
+  return false
+}
+function wsWake() {
   if (wsState === WS_STATE.DISCONNECTED && !authFailedBlock) {
     connectWebSocket().catch((err) => log(' WS connect failed:', err?.message))
   }
+}
 
-  return false
+// The server takes five youtube asks at once from one socket, then one every 12s, and answers the
+// rest "no-slot". A wake or a reconnect replays every tab's youtube leg in one go, so with six legs
+// the sixth was refused every time and its tab said "relay is full" about a channel that was merely
+// offline. So asks leave at the server's pace, a little under it. One leg has one ask waiting (the
+// newest url wins), an ask from a page goes ahead of the replays, and nothing is sent on a closed
+// socket: the reconnect replays every leg. A sleeping worker loses the line; its wake replays too.
+function makeYtAskPacer({ send, isOpen, now, later, burst = 4, everyMs = 13000 }) {
+  let waiting = new Map() // leg (channelId) -> { url, channelId }
+  let tokens = burst
+  let stamp = now()
+  let timer = false
+  const drain = () => {
+    const t = now()
+    tokens = Math.min(burst, tokens + (t - stamp) / everyMs)
+    stamp = t
+    for (const [leg, ask] of waiting) {
+      if (tokens < 1 || !isOpen()) break
+      tokens -= 1
+      waiting.delete(leg)
+      send(ask)
+    }
+    if (!waiting.size || timer || !isOpen()) return
+    timer = true
+    later(
+      () => {
+        timer = false
+        drain()
+      },
+      Math.ceil((1 - tokens) * everyMs),
+    )
+  }
+  return {
+    ask(url, channelId, first = false) {
+      const leg = channelId || 'global'
+      const ask = { url, channelId }
+      if (first && !waiting.has(leg)) waiting = new Map([[leg, ask], ...waiting])
+      else waiting.set(leg, ask)
+      drain()
+    },
+    drop(channelId) {
+      waiting.delete(channelId || 'global')
+    },
+    // a new socket is a new bucket on the server
+    fresh() {
+      tokens = burst
+      stamp = now()
+      drain()
+    },
+  }
+}
+const ytAsks = makeYtAskPacer({
+  send: (ask) => wsSend({ type: 'youtube:subscribe', ...ask }),
+  isOpen: () => isSocketOpen(),
+  now: () => Date.now(),
+  later: (fn, ms) => setTimeout(fn, ms),
+})
+// The one way a youtube subscribe leaves this worker. Closed socket: the ask waits and the connect is
+// started, as wsSend would have.
+function ytAsk(url, channelId, first = false) {
+  ytAsks.ask(url, channelId, first)
+  if (!isSocketOpen()) wsWake()
 }
 
 // Set on a worker's first ws auth; every later one is a reconnect.

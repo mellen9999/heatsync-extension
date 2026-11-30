@@ -600,10 +600,10 @@ async function handleMessage(message, sender, sendResponse) {
         pendingYtSubscribes.push({ channelId, url, ts: Date.now() })
         if (pendingYtSubscribes.length > 20) pendingYtSubscribes.shift()
       }
-      // wsSend handles both immediate send and queue-on-reconnect; previous
+      // ytAsk sends now, or holds the ask for the pace and the socket; previous
       // gating let subscribes silently drop when the socket was closing.
       log('[hs-bg] youtube:subscribe (open?', isSocketOpen(), '):', { url, channelId })
-      wsSend({ type: 'youtube:subscribe', url, channelId })
+      ytAsk(url, channelId, true)
       // Always persist for reconnect (even if socket is currently down)
       if (channelId === 'global') {
         browser.storage.local.set({ youtube_url: url })
@@ -642,6 +642,7 @@ async function handleMessage(message, sender, sendResponse) {
   // YouTube unsubscribe
   if (message.type === 'youtube_ws_unsubscribe') {
     const channelId = message.channelId || 'global'
+    ytAsks.drop(channelId) // an ask still waiting must not subscribe a leg that just left
     // Try videoId from message first, then extract from stored URL
     let videoId = message.videoId
     if (!videoId && message.url) {
@@ -722,7 +723,7 @@ async function handleMessage(message, sender, sendResponse) {
       'channel:join',
       'channel:leave',
       'emote:used',
-      'youtube:subscribe',
+      // youtube:subscribe is not here: it leaves through youtube_ws_subscribe and ytAsk only, paced
       'youtube:unsubscribe',
       'multichat:sync',
       'ui-state:sync',

@@ -1666,11 +1666,11 @@ function listenForSocialEvents() {
             msgsEl.appendChild(el)
             trimChildren(msgsEl, 150)
           }
-          if (msg.status === 'connected' || msg.status === 'ended') {
-            // Live or ended → drop any stale yt-status notice. No "stream
-            // ended" pin: it's not actionable (the stream's just over) and it
-            // never auto-cleared (the clearing 'connected' event never arrives
-            // for an ended stream), so it lingered until trimmed by volume or a
+          if (msg.status === 'connected' || msg.status === 'ended' || msg.status === 'not-live') {
+            // Live, ended or not live → drop any stale yt-status notice: an
+            // offline channel must not keep saying "relay is full". No "stream
+            // ended" pin: it's not actionable and it never auto-cleared (no
+            // 'connected' arrives for an ended stream), so it lingered until a
             // tab switch — read as a bug. The live-dot going dark already
             // signals the stream ended; error notices below stay (actionable).
             if (msgsEl) {

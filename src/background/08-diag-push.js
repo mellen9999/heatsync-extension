@@ -183,12 +183,12 @@ async function initialize() {
       // may have already opened, iterating an empty youtubeChannelUrls in its
       // onopen handler — losing every YT subscription on SW wake. Replay them
       // explicitly now (mirrors the joined_extra_channels pattern below).
-      // wsSend queues if not yet open, sends if open.
+      // ytAsk holds them for the socket and paces them.
       for (const [channelId, url] of Object.entries(youtubeChannelUrls)) {
         const vidMatch =
           url.match(/[?&]v=([^&]+)/) || url.match(/\/live\/([^?&/]+)/) || url.match(/youtu\.be\/([^?&]+)/)
         if (vidMatch) setYtVideoChannel(vidMatch[1], channelId)
-        wsSend({ type: 'youtube:subscribe', url, channelId })
+        ytAsk(url, channelId)
       }
       // Also replay the global YT subscription if one was set
       browser.storage.local
@@ -200,7 +200,7 @@ async function initialize() {
               d.youtube_url.match(/\/live\/([^?&/]+)/) ||
               d.youtube_url.match(/youtu\.be\/([^?&]+)/)
             if (vidMatch) setYtVideoChannel(vidMatch[1], 'global')
-            wsSend({ type: 'youtube:subscribe', url: d.youtube_url })
+            ytAsk(d.youtube_url)
           }
         })
         .catch(() => {})

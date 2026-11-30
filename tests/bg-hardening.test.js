@@ -35,7 +35,7 @@ test('reconnect timer: connectWebSocket failure is caught and logged', () => {
 test('ws queue: _queuedAt never reaches the wire and the caller object is untouched', () => {
   const ws = part('05-ws.js')
   const sent = []
-  const body = `${fn(ws, 'function flushMessageQueue(')}\n${fn(ws, 'function wsSend(')}\nreturn { wsSend, flushMessageQueue, setOpen: (v) => { open = v } }`
+  const body = `${fn(ws, 'function flushMessageQueue(')}\n${fn(ws, 'function wsSend(')}\n${fn(ws, 'function wsWake(')}\nreturn { wsSend, flushMessageQueue, setOpen: (v) => { open = v } }`
   const make = new Function(
     'log',
     'socket',

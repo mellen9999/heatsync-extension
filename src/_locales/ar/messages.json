@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k تنقل · enter دردشة · w مشاهدة · esc إغلاق"
   },
+  "mc_saved_title": {
+    "message": "المحفوظات"
+  },
+  "mc_saved_empty": {
+    "message": "لا شيء محفوظ بعد"
+  },
+  "mc_saved_hint": {
+    "message": "j/k تنقل · enter فتح · x إزالة · esc إغلاق"
+  },
   "mc_emo_tab_emoji": {
     "message": "إيموجي"
   },

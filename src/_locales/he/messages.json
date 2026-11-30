@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k הזזה · enter צ׳אט · w צפייה · esc סגירה"
   },
+  "mc_saved_title": {
+    "message": "שמורים"
+  },
+  "mc_saved_empty": {
+    "message": "עדיין לא נשמר דבר"
+  },
+  "mc_saved_hint": {
+    "message": "j/k הזזה · enter פתיחה · x הסרה · esc סגירה"
+  },
   "mc_emo_tab_emoji": {
     "message": "אימוג׳י"
   },

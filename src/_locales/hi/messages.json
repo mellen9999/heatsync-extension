@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k चलें · enter चैट · w देखें · esc बंद"
   },
+  "mc_saved_title": {
+    "message": "सहेजे गए"
+  },
+  "mc_saved_empty": {
+    "message": "अभी कुछ सहेजा नहीं गया"
+  },
+  "mc_saved_hint": {
+    "message": "j/k हिलाएँ · enter खोलें · x हटाएँ · esc बंद करें"
+  },
   "mc_emo_tab_emoji": {
     "message": "इमोजी"
   },

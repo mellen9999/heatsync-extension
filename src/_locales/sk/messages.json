@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k pohyb · enter chat · w pozerať · esc zavrieť"
   },
+  "mc_saved_title": {
+    "message": "uložené"
+  },
+  "mc_saved_empty": {
+    "message": "zatiaľ nič uložené"
+  },
+  "mc_saved_hint": {
+    "message": "j/k pohyb · enter otvoriť · x odobrať · esc zavrieť"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

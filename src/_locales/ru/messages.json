@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k двигаться · enter чат · w смотреть · esc закрыть"
   },
+  "mc_saved_title": {
+    "message": "сохранённые"
+  },
+  "mc_saved_empty": {
+    "message": "пока ничего не сохранено"
+  },
+  "mc_saved_hint": {
+    "message": "j/k движение · enter открыть · x убрать · esc закрыть"
+  },
   "mc_emo_tab_emoji": {
     "message": "эмодзи"
   },

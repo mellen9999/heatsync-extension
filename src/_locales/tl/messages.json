@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k galaw · enter chat · w panoorin · esc isara"
   },
+  "mc_saved_title": {
+    "message": "naka-save"
+  },
+  "mc_saved_empty": {
+    "message": "wala pang naka-save"
+  },
+  "mc_saved_hint": {
+    "message": "j/k galaw · enter buksan · x alisin · esc isara"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

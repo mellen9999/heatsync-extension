@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k рух · enter чат · w дивитись · esc закрити"
   },
+  "mc_saved_title": {
+    "message": "збережені"
+  },
+  "mc_saved_empty": {
+    "message": "поки нічого не збережено"
+  },
+  "mc_saved_hint": {
+    "message": "j/k рух · enter відкрити · x прибрати · esc закрити"
+  },
   "mc_emo_tab_emoji": {
     "message": "емодзі"
   },

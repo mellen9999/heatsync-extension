@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k mover · enter chat · w ver · esc cerrar"
   },
+  "mc_saved_title": {
+    "message": "guardados"
+  },
+  "mc_saved_empty": {
+    "message": "nada guardado todavía"
+  },
+  "mc_saved_hint": {
+    "message": "j/k mover · enter abrir · x quitar · esc cerrar"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

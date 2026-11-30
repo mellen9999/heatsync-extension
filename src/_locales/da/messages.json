@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k flyt · enter chat · w se · esc luk"
   },
+  "mc_saved_title": {
+    "message": "gemt"
+  },
+  "mc_saved_empty": {
+    "message": "intet gemt endnu"
+  },
+  "mc_saved_hint": {
+    "message": "j/k flyt · enter åbn · x fjern · esc luk"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

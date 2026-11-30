@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k 移動 · enter 聊天 · w 觀看 · esc 關閉"
   },
+  "mc_saved_title": {
+    "message": "已儲存"
+  },
+  "mc_saved_empty": {
+    "message": "還沒有儲存任何內容"
+  },
+  "mc_saved_hint": {
+    "message": "j/k 移動 · enter 開啟 · x 取消儲存 · esc 關閉"
+  },
   "mc_emo_tab_emoji": {
     "message": "表情"
   },

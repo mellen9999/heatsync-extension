@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k 이동 · enter 채팅 · w 시청 · esc 닫기"
   },
+  "mc_saved_title": {
+    "message": "저장됨"
+  },
+  "mc_saved_empty": {
+    "message": "아직 저장한 게 없어요"
+  },
+  "mc_saved_hint": {
+    "message": "j/k 이동 · enter 열기 · x 삭제 · esc 닫기"
+  },
   "mc_emo_tab_emoji": {
     "message": "이모지"
   },

@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k flytt · enter chat · w se · esc lukk"
   },
+  "mc_saved_title": {
+    "message": "lagret"
+  },
+  "mc_saved_empty": {
+    "message": "ingenting lagret ennå"
+  },
+  "mc_saved_hint": {
+    "message": "j/k flytt · enter åpne · x fjern · esc lukk"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

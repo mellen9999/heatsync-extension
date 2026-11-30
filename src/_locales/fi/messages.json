@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k liiku · enter chat · w katso · esc sulje"
   },
+  "mc_saved_title": {
+    "message": "tallennetut"
+  },
+  "mc_saved_empty": {
+    "message": "ei vielä mitään tallennettu"
+  },
+  "mc_saved_hint": {
+    "message": "j/k liiku · enter avaa · x poista · esc sulje"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

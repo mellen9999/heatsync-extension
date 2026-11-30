@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k 移动 · enter 聊天 · w 观看 · esc 关闭"
   },
+  "mc_saved_title": {
+    "message": "已保存"
+  },
+  "mc_saved_empty": {
+    "message": "还没有保存任何内容"
+  },
+  "mc_saved_hint": {
+    "message": "j/k 移动 · enter 打开 · x 取消保存 · esc 关闭"
+  },
   "mc_emo_tab_emoji": {
     "message": "表情"
   },

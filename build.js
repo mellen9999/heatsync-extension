@@ -901,6 +901,7 @@ const MULTICHAT_MODULES = [
   'chat-lock.js',
   'emoji-tab.js',
   'follows-view.js',
+  'saved-view.js',
   'self-identity.js',
   'x-glyph.js',
   'pane-panel.js',

@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k git · enter sohbet · w izle · esc kapat"
   },
+  "mc_saved_title": {
+    "message": "kaydedilenler"
+  },
+  "mc_saved_empty": {
+    "message": "henüz kaydedilen yok"
+  },
+  "mc_saved_hint": {
+    "message": "j/k git · enter aç · x kaldır · esc kapat"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k di chuyển · enter chat · w xem · esc đóng"
   },
+  "mc_saved_title": {
+    "message": "đã lưu"
+  },
+  "mc_saved_empty": {
+    "message": "chưa lưu gì"
+  },
+  "mc_saved_hint": {
+    "message": "j/k di chuyển · enter mở · x bỏ lưu · esc đóng"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

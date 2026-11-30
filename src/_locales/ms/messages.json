@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k gerak · enter sembang · w tonton · esc tutup"
   },
+  "mc_saved_title": {
+    "message": "disimpan"
+  },
+  "mc_saved_empty": {
+    "message": "belum ada yang disimpan"
+  },
+  "mc_saved_hint": {
+    "message": "j/k gerak · enter buka · x buang · esc tutup"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

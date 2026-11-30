@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k bewegen · enter chat · w kijken · esc sluiten"
   },
+  "mc_saved_title": {
+    "message": "opgeslagen"
+  },
+  "mc_saved_empty": {
+    "message": "nog niets opgeslagen"
+  },
+  "mc_saved_hint": {
+    "message": "j/k bewegen · enter openen · x verwijderen · esc sluiten"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

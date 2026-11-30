@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k déplacer · enter chat · w regarder · esc fermer"
   },
+  "mc_saved_title": {
+    "message": "enregistrés"
+  },
+  "mc_saved_empty": {
+    "message": "rien d’enregistré pour l’instant"
+  },
+  "mc_saved_hint": {
+    "message": "j/k déplacer · enter ouvrir · x retirer · esc fermer"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

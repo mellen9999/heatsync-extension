@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k κίνηση · enter chat · w προβολή · esc κλείσιμο"
   },
+  "mc_saved_title": {
+    "message": "αποθηκευμένα"
+  },
+  "mc_saved_empty": {
+    "message": "δεν υπάρχει τίποτα αποθηκευμένο"
+  },
+  "mc_saved_hint": {
+    "message": "j/k κίνηση · enter άνοιγμα · x αφαίρεση · esc κλείσιμο"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

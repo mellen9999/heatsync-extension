@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k 移動 · enter チャット · w 視聴 · esc 閉じる"
   },
+  "mc_saved_title": {
+    "message": "保存済み"
+  },
+  "mc_saved_empty": {
+    "message": "まだ何も保存されていません"
+  },
+  "mc_saved_hint": {
+    "message": "j/k 移動 · enter 開く · x 解除 · esc 閉じる"
+  },
   "mc_emo_tab_emoji": {
     "message": "絵文字"
   },

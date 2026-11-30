@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k muovi · enter chat · w guarda · esc chiudi"
   },
+  "mc_saved_title": {
+    "message": "salvati"
+  },
+  "mc_saved_empty": {
+    "message": "ancora niente di salvato"
+  },
+  "mc_saved_hint": {
+    "message": "j/k muovi · enter apri · x rimuovi · esc chiudi"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

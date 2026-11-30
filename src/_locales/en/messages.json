@@ -6552,6 +6552,15 @@
   "mc_follows_hint": {
     "message": "j/k move · enter chat · w watch · esc close"
   },
+  "mc_saved_title": {
+    "message": "saved"
+  },
+  "mc_saved_empty": {
+    "message": "nothing saved yet"
+  },
+  "mc_saved_hint": {
+    "message": "j/k move · enter open · x unsave · esc close"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

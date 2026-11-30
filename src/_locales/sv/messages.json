@@ -6534,6 +6534,15 @@
   "mc_follows_hint": {
     "message": "j/k flytta · enter chatt · w titta · esc stäng"
   },
+  "mc_saved_title": {
+    "message": "sparade"
+  },
+  "mc_saved_empty": {
+    "message": "inget sparat ännu"
+  },
+  "mc_saved_hint": {
+    "message": "j/k flytta · enter öppna · x ta bort · esc stäng"
+  },
   "mc_emo_tab_emoji": {
     "message": "emoji"
   },

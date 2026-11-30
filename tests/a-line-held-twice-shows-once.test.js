@@ -45,7 +45,8 @@ const T0 = 1_795_880_948_000 // a whole second, as kick stamps it
 let n = 0
 /** one platform message; `copy` is the same message delivered again (a fresh object, same id) */
 const line = (platform, user, text, dt, sendId) => {
-  const id = `${platform}-${++n}`
+  // ids no other test file makes: what this notes in hs-origins.js outlives the file
+  const id = `held-${platform}-${++n}`
   if (sendId) origins.hsOriginNote(platform, id, sendId)
   return {
     platform,

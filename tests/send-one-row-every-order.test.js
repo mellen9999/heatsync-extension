@@ -255,8 +255,11 @@ async function run({ kind, host, plats, events, sendId = 'S', noSendId = false, 
   wire(d)
   const base = Date.now()
   const sid = noSendId ? '' : `${sendId}-${n}`
-  for (const p of plats) d.legs[p] = msgFor(p, `${p}-${n}`, WHO[p], TEXT, OFFSET[p], base)
-  for (const p of strangers) d.legs[`other:${p}`] = msgFor(p, `x${p}-${n}`, WHO_ELSE[p], TEXT, OFFSET[p] + 40, base)
+  // ids no other test file makes: hs-origins.js keeps what it was told per message id for the whole
+  // test process, so a file that noted `kick-1` under its own send id would hand that id to this row
+  for (const p of plats) d.legs[p] = msgFor(p, `sweep-${p}-${n}`, WHO[p], TEXT, OFFSET[p], base)
+  for (const p of strangers)
+    d.legs[`other:${p}`] = msgFor(p, `sweep-x${p}-${n}`, WHO_ELSE[p], TEXT, OFFSET[p] + 40, base)
   d.serverOrigins = plats.map((p) => ({ platform: p, message_id: d.legs[p].id, origin: 'heatsync', send_id: sid }))
   if (kind === 'sender') d.inp.trackSentMessage(TEXT, host, 'synth', plats.length, false, sid, undefined, plats)
   for (const ev of events) {

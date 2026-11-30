@@ -3,8 +3,18 @@
  * gate would hold it back, from the same stores processEmotes reads.
  */
 
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
+
+// bun runs every test file in one process: put back what this file borrowed
+const BORROWED_DOC = Object.getOwnPropertyDescriptor(globalThis, 'document')
+const BORROWED_WIN = Object.getOwnPropertyDescriptor(globalThis, 'window')
+afterAll(() => {
+  if (BORROWED_DOC) Object.defineProperty(globalThis, 'document', BORROWED_DOC)
+  else delete globalThis.document
+  if (BORROWED_WIN) Object.defineProperty(globalThis, 'window', BORROWED_WIN)
+  else delete globalThis.window
+})
 
 globalThis.cleanup = { setIntervalIfVisible: () => {}, persistInterval: () => {} }
 globalThis.HS_MOD_TOKENS = mods.HS_MOD_TOKENS

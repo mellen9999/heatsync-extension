@@ -12,7 +12,7 @@
  * Same bundle-global stub pattern as emote-inventory-gate.test.js.
  */
 
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
 import { escapeHtml, unescapeHtml } from '../src/lib/utils.js'
 import './emote-rungs-globals.js'
@@ -50,6 +50,14 @@ const {
 
 const URL = 'https://cdn.7tv.app/emote/01J6R1MC200004C8HA5QGJ27J8/1x.webp'
 const stranger = () => new Map()
+
+// emotes.js is one module for every file in the run: leave its tables empty, as found
+afterAll(() => {
+  blockedEmoteFallback.clear()
+  blockedEmoteNames.clear()
+  emoteCache.clear()
+  viewerPersonalEmotes.clear()
+})
 
 beforeEach(() => {
   blockedEmoteFallback.clear()

@@ -6,7 +6,7 @@
  * but never marked fresh, so each uid still re-resolves and a paint that went
  * away comes off. These pin both halves.
  */
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { compilePaintCss, hashPaintSpec, paintNeedsSpans } from '../src/lib/paint-spec.js'
 import {
   getHsPaintSpec,
@@ -15,6 +15,16 @@ import {
   hydrateHsCosmetics,
   isHsCosmeticFreshForTests,
 } from '../src/multichat/paints.js'
+
+// bun runs every test file in one process: put back what this file borrowed
+const BORROWED_DOC = Object.getOwnPropertyDescriptor(globalThis, 'document')
+const BORROWED_WIN = Object.getOwnPropertyDescriptor(globalThis, 'window')
+afterAll(() => {
+  if (BORROWED_DOC) Object.defineProperty(globalThis, 'document', BORROWED_DOC)
+  else delete globalThis.document
+  if (BORROWED_WIN) Object.defineProperty(globalThis, 'window', BORROWED_WIN)
+  else delete globalThis.window
+})
 
 const SPEC = {
   v: 1,

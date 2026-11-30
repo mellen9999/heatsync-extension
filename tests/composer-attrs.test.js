@@ -12,11 +12,21 @@
  * an id that exists in that list), and each row says whether it is selected.
  * Tab-complete draws no list, so its candidate rides a polite live region.
  */
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
+
+// bun runs every test file in one process: put back what this file borrowed
+const BORROWED_DOC = Object.getOwnPropertyDescriptor(globalThis, 'document')
+const BORROWED_WIN = Object.getOwnPropertyDescriptor(globalThis, 'window')
+afterAll(() => {
+  if (BORROWED_DOC) Object.defineProperty(globalThis, 'document', BORROWED_DOC)
+  else delete globalThis.document
+  if (BORROWED_WIN) Object.defineProperty(globalThis, 'window', BORROWED_WIN)
+  else delete globalThis.window
+})
 
 const ROOT = join(import.meta.dir, '..')
 const EN = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))

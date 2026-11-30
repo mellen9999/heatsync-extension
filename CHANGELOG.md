@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.161] — 2026-11-29
+
+### added
+- **a keyboard list of your saved posts** — space b opens it; x removes a post, u puts it back, r retries a load that failed.
+
+### fixed
+- **your own youtube send shows once** — a late youtube echo folds into the line you sent instead of showing a second row.
+
 ## [1.7.160] — 2026-11-29
 
 ### added

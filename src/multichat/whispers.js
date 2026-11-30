@@ -558,6 +558,20 @@ async function sendTwitchWhisper(toUserId, message) {
   }
 }
 
+// One id per dm line (the server runs a send carrying it once, site: server/lib/dm-send-once.ts). The id belongs to
+// the line until it goes up: a refused or lost send, sent again, reuses it; other words or another person get their own.
+const hsDmPending = new Map()
+const HS_DM_PENDING_MAX = 20
+function hsDmSendId(line) {
+  let id = hsDmPending.get(line)
+  if (!id) {
+    id = crypto.randomUUID()
+    hsDmPending.set(line, id)
+    if (hsDmPending.size > HS_DM_PENDING_MAX) hsDmPending.delete(hsDmPending.keys().next().value)
+  }
+  return id
+}
+
 async function sendWhisperMessage(key, text) {
   const userInfo = whisperUsers.get(key)
   if (!userInfo) {
@@ -620,8 +634,13 @@ async function sendWhisperMessage(key, text) {
       errorKind = resp.errorKind || ''
     } else if (key.startsWith('hs:')) {
       const toUserId = key.slice(3)
-      const resp = await apiFetch('/api/dm', { method: 'POST', body: { toUserId, content: text } })
+      const line = `${toUserId}\n${text}`
+      const resp = await apiFetch('/api/dm', {
+        method: 'POST',
+        body: { toUserId, content: text, sendId: hsDmSendId(line) },
+      })
       ok = !!resp.ok
+      if (ok) hsDmPending.delete(line)
       errMsg = resp.error || (ok ? '' : t('mc_misc_unknown_error'))
       if (!ok && resp?.status === 401) errorKind = 'auth'
       // DMs need a follow in BOTH directions. Being told that with no way to

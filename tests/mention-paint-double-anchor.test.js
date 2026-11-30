@@ -45,10 +45,11 @@
 import { describe, expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
 import { userKey } from '../src/lib/user-key.js'
-import { escapeHtml, outsideTags } from '../src/lib/utils.js'
+import { escapeHtml, outsideTags, unescapeHtml } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
 globalThis.escapeHtml = escapeHtml
+globalThis.unescapeHtml = unescapeHtml
 // these transforms skip whole <a>…</a> spans via the shared helper
 globalThis.outsideTags = outsideTags
 // emotes.js's tokenizer (and its module-level scanDomForEmotes scheduler)

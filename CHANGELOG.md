@@ -1,5 +1,12 @@
 # changelog
 
+## [1.7.162] — 2026-11-30
+
+### fixed
+- **a one-letter name no longer lights every line** — your name pings at 2 to 64 characters, as a whole word in any script; an @ in front of a longer word is not you.
+- **the row menu hears the first key** — a key pressed the instant the menu opens moves the row; esc or tab closes the menu and never reaches the page under it.
+- **a dm sent again is stored once** — when the answer got lost and you send the same dm again, it lands once.
+
 ## [1.7.161] — 2026-11-29
 
 ### added

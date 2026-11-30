@@ -72,7 +72,7 @@ function _kickSendOnce(channelId, text, reply = null) {
   })
 }
 
-async function sendKickMessage(kickSlug, text, reply = null, sendId = '') {
+async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed = text) {
   const channelId = await resolveKickChannelId(kickSlug)
   if (!channelId) return 'no_channel'
   let lastErr = 'send_failed'
@@ -83,7 +83,7 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '') {
     try {
       const resp = await _kickSendOnce(channelId, body, replyRef)
       if (resp?.ok) {
-        if (typeof hsKickSendAck === 'function') hsKickSendAck(kickSlug, resp, sendId, text)
+        if (typeof hsKickSendAck === 'function') hsKickSendAck(kickSlug, resp, sendId, typed)
         return true
       }
       const err = resp?.error || 'send_failed'

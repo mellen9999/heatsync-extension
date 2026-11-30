@@ -148,6 +148,13 @@ describe("the fold, by the stamp kick's answer gives the echo", () => {
 })
 
 describe("kick's answer to the send", () => {
+  test('an echo drawn before the answer is asked to fold the moment the stamp exists', () => {
+    let asked = 0
+    globalThis.scheduleMergedRender = () => asked++
+    origins.hsKickSendAck('nl_kripp', { messageId: 'kick-late', username: null }, 's-i', 'late')
+    delete globalThis.scheduleMergedRender
+    expect(asked).toBe(1)
+  })
   test('stamps the message, posts the origin now and teaches the kick login', () => {
     origins.hsKickSendAck('NL_Kripp', { messageId: 'kick-uuid-1', username: 'mellenpvp' }, 's-d', 'ARENA')
     expect(kickNameSet).toBe('mellenpvp')
@@ -177,6 +184,15 @@ describe('the live drop', () => {
     origins.hsOriginNote('kick', 'k-mine', 's-f')
     const mine = echo('kick', 'mellenpvp', 'hello there', 'k-mine')
     expect(d.isSentEcho('hello there', 'kick', mine)).toBe(true)
+  })
+  test('the send id beats a stale kick name: the stamped echo is ours', () => {
+    SELF.kick = ['oldaccount']
+    const d = mk(globalThis)
+    d.trackSentMessage('account switch', 'twitch', 'syn-3', 2, false, 's-h')
+    d.isSentEcho('account switch', 'twitch', echo('twitch', 'mellen', 'account switch', 'tw-h'))
+    origins.hsOriginNote('kick', 'k-h', 's-h')
+    expect(d.isSentEcho('account switch', 'kick', echo('kick', 'mellenpvp', 'account switch', 'k-h'))).toBe(true)
+    expect(d.isSentEcho('account switch', 'kick', echo('kick', 'mellenpvp', 'account switch', 'k-other'))).toBe(false)
   })
   test('a known name that is not the sender is still never dropped', () => {
     SELF.kick = ['mellenpvp']

@@ -24,7 +24,7 @@ function extractFn(src, name) {
 // this file keeps what only the overlay can get wrong: which text reaches kick, and the echo
 describe('wiring', () => {
   test('only the kick leg is rewritten, from the law', () => {
-    expect(INPUT).toContain('sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId)')
+    expect(INPUT).toContain('sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId, restText)')
     // twitch keeps the bare body (wrapped in CTCP ACTION for /me)
     expect(INPUT).toContain('const twitchText = meMatch ? `\\x01ACTION ${restText}\\x01` : text')
   })

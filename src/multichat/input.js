@@ -187,11 +187,13 @@ function _echoPlatformKey(p) {
 // closed: the row is ours only when its message id carries this send's id, so a stranger is never hidden.
 function _notOurLine(msg, platform, entry) {
   if (platform !== 'twitch' && platform !== 'kick') return false
+  if (entry?.sendId && typeof hsOriginStamp === 'function') {
+    hsOriginStamp(msg)
+    if (msg?.hsSendId === entry.sendId) return false // the send's own id beats any name, a stale one included
+  }
   const names = selfNamesFor(platform)
   if (names.length) return !!(msg?.user && !names.includes(String(msg.user).toLowerCase()))
-  if (!entry) return false
-  if (typeof hsOriginStamp === 'function') hsOriginStamp(msg)
-  return !entry.sendId || msg?.hsSendId !== entry.sendId
+  return !!entry
 }
 
 // msg (the echo itself, when the caller has it) lets a stranger's identical line pass through without
@@ -8835,7 +8837,7 @@ async function sendMessage(retry) {
     // Kick-native emotes need their [emote:id:name] wire form — see
     // the law's kick wire. Only the kick leg gets rewritten; twitchText/ytText
     // below still carry the bare words.
-    const kickPromise = sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId)
+    const kickPromise = sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId, restText)
     const twitchPromise = sendToTwitch
       ? getTwitchAuthTokenAsync().then(({ token: tok, username: twitchNick }) =>
           sendIrcMessage(twitchName, twitchText, tok, twitchReplyId, twitchNick),

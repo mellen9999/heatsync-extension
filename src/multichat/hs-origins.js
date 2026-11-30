@@ -196,6 +196,8 @@ function hsKickSendAck(slug, ack, sendId, text) {
   hsOriginNote('kick', ack.messageId, sendId)
   hsWitnessOwnEcho('kick', String(slug).toLowerCase(), ack.messageId, sendId, text)
   hsOriginRepaint()
+  // the echo may have landed first and been drawn: ask for the render that folds it now the stamp exists
+  if (typeof scheduleMergedRender === 'function') scheduleMergedRender()
 }
 
 // the one DOM patch for "this row is [H] now": the mark span's class, colour, text

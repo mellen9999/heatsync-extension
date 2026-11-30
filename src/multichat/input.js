@@ -87,9 +87,10 @@ function _echoTextMatches(entry, msgText) {
   return !!entry.reply && b.replace(/^@\S+\s+/, '') === a
 }
 
-function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, shipped) {
+function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, shipped, legs) {
   _recentSentMessages.push({
     text,
+    ...(legs ? { legs } : null), // the platforms it went to: a native line elsewhere pairs with nothing here
     sendId: sendId || '',
     // what the line shipped for its emotes: kick's echo files the refs, and its own echo draws the
     // picked ones (a pick is the one answer the row cannot read back from the room or your set)
@@ -350,19 +351,22 @@ function peekSentHost(msgText) {
 // device has no id (only the device that sent records the origin), and an echo older than
 // the dedup window is not the echo of a send but a line typed since, natively, with the
 // same words — it must not inherit the old send's id (it would fold into that old row)
-function peekSentId(msgText, at, echoId) {
+function peekSentId(msgText, arrivedAt, echoId, serverTime) {
   const cutoff = Date.now() - SENT_DEDUP_WINDOW
-  // an echo that says when it happened (youtube's poll lags the send by seconds) is matched on that
-  // time: the nearest send of those words from 5s before to a minute after, each send taken by ONE
-  // echo id (the same id asking again gets the same answer), so two quick identical sends pair 1:1
-  if (at) {
+  // youtube's poll lags the send by seconds. An echo that says when the pane first saw it pairs with a
+  // send that went to youtube, 0..60s before, on the pane's own clock (both ends local, so a skewed clock
+  // cannot hide it); youtube's own timestamp only keeps history out (a line 30s older than the send is
+  // a backfilled one). Each send is taken by ONE echo id: the same id asking again gets the same answer
+  if (arrivedAt) {
     let best = null
     for (const e of _recentSentMessages) {
-      const d = at - e.time
-      if (!e.sendId || d < -5000 || d > SENT_REFS_WINDOW || !_echoTextMatches(e, msgText)) continue
+      const d = arrivedAt - e.time
+      if (!e.sendId || !e.legs?.includes('youtube') || d < 0 || d > SENT_REFS_WINDOW) continue
+      if (serverTime && serverTime < e.time - 30_000) continue
+      if (!_echoTextMatches(e, msgText)) continue
       if (echoId && e.claimedBy === echoId) return e.sendId
       if (e.claimedBy && echoId) continue
-      if (!best || Math.abs(d) < Math.abs(at - best.time)) best = e
+      if (!best || d < arrivedAt - best.time) best = e
     }
     if (best && echoId) best.claimedBy = echoId
     return best?.sendId || ''
@@ -8761,7 +8765,16 @@ async function sendMessage(retry) {
               : sendToYoutube
                 ? 'yt'
                 : hostPlatform
-  trackSentMessage(restText, _echoHost, _synthId, _echoCount || 1, !!replyState?.msgId, _sendId, shipped)
+  trackSentMessage(
+    restText,
+    _echoHost,
+    _synthId,
+    _echoCount || 1,
+    !!replyState?.msgId,
+    _sendId,
+    shipped,
+    [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean),
+  )
 
   hsSentHistoryRecord(text, shipped.chosen)
 
@@ -9129,6 +9142,7 @@ function currentYoutubeVideoId(ytUrl) {
 // they're signed into YouTube in Chrome. Returns true, or an error code string.
 async function sendYoutubeMessage(text, videoId) {
   try {
+    forgetYtNameIfSignedOut()
     const resp = await safeSendMessage({ type: 'youtube_send_message', text, videoId: videoId || undefined })
     if (resp?.ok) {
       if (resp.ytSelf) setSelfYtName(resp.ytSelf) // only a row youtube shows as the signed-in account's

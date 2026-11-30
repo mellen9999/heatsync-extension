@@ -2000,6 +2000,7 @@ async function init() {
     'focus',
     () => {
       probeUnlinkedLegs(legLoggedIn, 2000).then((back) => back && updateSendTag())
+      forgetYtNameIfSignedOut()
     },
     { signal: mcSignal },
   )

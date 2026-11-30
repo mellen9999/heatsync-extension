@@ -258,7 +258,7 @@ async function run({ kind, host, plats, events, sendId = 'S', noSendId = false, 
   for (const p of plats) d.legs[p] = msgFor(p, `${p}-${n}`, WHO[p], TEXT, OFFSET[p], base)
   for (const p of strangers) d.legs[`other:${p}`] = msgFor(p, `x${p}-${n}`, WHO_ELSE[p], TEXT, OFFSET[p] + 40, base)
   d.serverOrigins = plats.map((p) => ({ platform: p, message_id: d.legs[p].id, origin: 'heatsync', send_id: sid }))
-  if (kind === 'sender') d.inp.trackSentMessage(TEXT, host, 'synth', plats.length, false, sid)
+  if (kind === 'sender') d.inp.trackSentMessage(TEXT, host, 'synth', plats.length, false, sid, undefined, plats)
   for (const ev of events) {
     const [what, p] = ev.split(':')
     if (what === 'echo' || what === 'other') {

@@ -104,14 +104,14 @@ beforeEach(() => {
 })
 
 test("the social handler asks for the id on the echo's own time", () => {
-  expect(read('social.js')).toContain('peekSentId(ytMsg.text, ytMsg.time, ytMsg.id)')
+  expect(read('social.js')).toContain('peekSentId(ytMsg.text, Date.now(), ytMsg.id, ytMsg.time)')
 })
 
 describe('a youtube echo that comes back late', () => {
   test('18s after the send, youtube name learned: stamped, one row', () => {
     SELF.youtube = ['mellenpvp']
     const d = mk(globalThis)
-    d.trackSentMessage('ya just hit 40', 'twitch', 'syn-1', 2, false, 's-y1')
+    d.trackSentMessage('ya just hit 40', 'twitch', 'syn-1', 2, false, 's-y1', undefined, ['twitch', 'youtube'])
     const entryTime = Date.now()
     const t = row('twitch', 'mellen', 'ya just hit 40', entryTime + 200)
     origins.hsOriginNote('twitch', t.id, 's-y1')
@@ -123,7 +123,7 @@ describe('a youtube echo that comes back late', () => {
   test('a tab with no origins key still folds locally (a watch?v= url has none)', () => {
     SELF.youtube = ['mellenpvp']
     const d = mk(globalThis)
-    d.trackSentMessage('no key', 'twitch', 'syn-2', 2, false, 's-y2')
+    d.trackSentMessage('no key', 'twitch', 'syn-2', 2, false, 's-y2', undefined, ['twitch', 'youtube'])
     const at = Date.now()
     const t = row('twitch', 'mellen', 'no key', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y2')
@@ -136,19 +136,19 @@ describe('a youtube echo that comes back late', () => {
     SELF.youtube = ['mellenpvp']
     const d = mk(globalThis)
     const at = Date.now()
-    d.trackSentMessage('gm', 'twitch', 'syn-3', 2, false, 's-y3')
-    const e1 = d.peekSentId('gm', at + 15_000)
+    d.trackSentMessage('gm', 'twitch', 'syn-3', 2, false, 's-y3', undefined, ['twitch', 'youtube'])
+    const e1 = d.peekSentId('gm', at + 15_000, undefined, at + 15_000)
     expect(e1).toBe('s-y3')
   })
   test('a line of the same words long after any send gets no id', () => {
     SELF.youtube = ['mellenpvp']
     const d = mk(globalThis)
-    d.trackSentMessage('old words', 'twitch', 'syn-4', 2, false, 's-y4')
-    expect(d.peekSentId('old words', Date.now() + 5 * 60_000)).toBe('')
+    d.trackSentMessage('old words', 'twitch', 'syn-4', 2, false, 's-y4', undefined, ['twitch', 'youtube'])
+    expect(d.peekSentId('old words', Date.now() + 5 * 60_000, undefined, Date.now() + 5 * 60_000)).toBe('')
   })
   test('your youtube name unknown and nothing stamped: two rows, never a guess', () => {
     const d = mk(globalThis)
-    d.trackSentMessage('who am i', 'twitch', 'syn-5', 2, false, 's-y5')
+    d.trackSentMessage('who am i', 'twitch', 'syn-5', 2, false, 's-y5', undefined, ['twitch', 'youtube'])
     const at = Date.now()
     const t = row('twitch', 'mellen', 'who am i', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y5')
@@ -159,7 +159,7 @@ describe('a youtube echo that comes back late', () => {
   test('a stranger with the same words and no stamp stays visible', () => {
     SELF.youtube = ['mellenpvp']
     const d = mk(globalThis)
-    d.trackSentMessage('lol', 'twitch', 'syn-6', 2, false, 's-y6')
+    d.trackSentMessage('lol', 'twitch', 'syn-6', 2, false, 's-y6', undefined, ['twitch', 'youtube'])
     const at = Date.now()
     const t = row('twitch', 'mellen', 'lol', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y6')

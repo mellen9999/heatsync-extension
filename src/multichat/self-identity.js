@@ -31,6 +31,18 @@ function setSelfKickName(name) {
   selfKickName = name ? String(name).toLowerCase() : ''
 }
 
+// An empty chip is no verdict (the box goes away in slow mode and members-only between sends, and a
+// name must survive that), so it never clears and never matches. Signed OUT is told apart from it by the
+// session itself: no youtube cookie. Asked only while a name is held and the chip is empty.
+function forgetYtNameIfSignedOut() {
+  if (!selfYtName || _selfYtChip()) return
+  safeSendMessage({ type: 'yt_session_status' })
+    .then((r) => {
+      if (r?.loggedIn === false) selfYtName = ''
+    })
+    .catch(() => {})
+}
+
 function _selfYtChip() {
   const now = Date.now()
   if (now - _ytChip.at < 5000) return _ytChip.name

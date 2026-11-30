@@ -5,6 +5,9 @@
 ### added
 - **streamer mode** — one switch in settings › chat › privacy (or `/set streamer on`) for when the panel is on your stream: whisper and dm words are held behind a "show", popups name who but not what, sounds go quiet, link previews and inline pictures stay off. a green ● streamer mark in the panel says it is on and turns it off. kept on this browser only; until your settings have loaded it holds, then lets go by itself.
 - **mute one tab's sound and alerts** — in the tab's edit panel; its @s and word alerts still land in mentions.
+- **report a post** — the row menu of someone else's feed post has "report": pick one of the site's reasons and it is sent; you are told when it went through, when it was refused or limited, and when you need to sign in.
+- **copy link and share on a post** — the row menu copies the post's own heatsync page, also when signed out, and shows "share" where your browser has a share sheet; closing the sheet does nothing, and a clipboard that refuses says so.
+- **a run of timeouts folds into one line** — in the mod log, "▸ 5 people timed out" opens by click or enter to every original line.
 
 ## [1.7.162] — 2026-11-30
 

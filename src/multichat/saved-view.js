@@ -133,7 +133,7 @@ function openSavedView() {
     e.preventDefault()
     e.stopPropagation()
   }
-  if (!hsPanePanelOpenWith({ label: t('mc_saved_title'), body: page, buttons: [], onKey })) return false
+  if (!hsPanePanelOpenWith({ label: t('mc_saved_title'), body: page, buttons: [], onKey, onDone: null })) return false
   render()
   more()
   return true
@@ -141,7 +141,7 @@ function openSavedView() {
 
 function savedKeyHandler(e) {
   if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.key.toLowerCase() !== 'b') return
-  const a = document.activeElement
+  const a = /** @type {any} */ (document.activeElement)
   if (a && a.id !== 'hs-mc-input' && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return
   if (!document.getElementById('hs-mc-messages')) return
   e.preventDefault()

@@ -9,7 +9,14 @@ import { join } from 'node:path'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emote-rungs.js'), 'utf8')
 
-export const { hsRungUrl, hsEmoteFileUrl, hsOwnRungUrl, hsEmoteDimAttr, hsOwnCopyFallback, hsOwnCanonicalUrl, hsEmoteBoxWidth } =
-  new Function(
-    `${SRC}\nreturn { hsRungUrl, hsEmoteFileUrl, hsOwnRungUrl, hsEmoteDimAttr, hsOwnCopyFallback, hsOwnCanonicalUrl, hsEmoteBoxWidth }`,
-  )()
+export const {
+  hsRungUrl,
+  hsEmoteFileUrl,
+  hsOwnRungUrl,
+  hsEmoteDimAttr,
+  hsOwnCopyFallback,
+  hsOwnCanonicalUrl,
+  hsEmoteBoxWidth,
+} = new Function(
+  `${SRC}\nreturn { hsRungUrl, hsEmoteFileUrl, hsOwnRungUrl, hsEmoteDimAttr, hsOwnCopyFallback, hsOwnCanonicalUrl, hsEmoteBoxWidth }`,
+)()

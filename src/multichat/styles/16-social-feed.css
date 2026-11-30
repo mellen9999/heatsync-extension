@@ -1244,6 +1244,11 @@
     .hs-modlog-unban .hs-modlog-body,
     .hs-modlog-untimeout .hs-modlog-body { color: var(--hs-ok); }
     .hs-modlog-delete .hs-modlog-body { color: #ffffff; }
+    /* a folded run: one button that opens to every original line */
+    .hs-modlog-run { width: 100%; border: 0; background: #000000; font-family: inherit; text-align: start; cursor: pointer; color: #ffffff; }
+    .hs-modlog-run:hover, .hs-modlog-run:active, .hs-modlog-run:focus-visible { background: #ffffff; color: #000000; outline: none; }
+    .hs-modlog-run:hover .hs-modlog-body, .hs-modlog-run:active .hs-modlog-body, .hs-modlog-run:focus-visible .hs-modlog-body { color: #000000; }
+    .hs-modlog-sub { padding-inline-start: 24px; }
 
     /* Quoted chat line (the post↔log bridge). A post that cites a chat message
        resolves the /logs permalink back into the real line: who said it, when,

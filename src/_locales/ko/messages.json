@@ -7751,5 +7751,38 @@
   },
   "mc_feed_share": {
     "message": "공유"
+  },
+  "mc_modlog_run_one_timed_out": {
+    "message": "1명 타임아웃"
+  },
+  "mc_modlog_run_many_timed_out": {
+    "message": "$COUNT$명 타임아웃",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_modlog_run_one_banned": {
+    "message": "1명 밴됨"
+  },
+  "mc_modlog_run_many_banned": {
+    "message": "$COUNT$명 밴됨",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_modlog_run_one_timed_out_or_banned": {
+    "message": "1명 타임아웃 또는 밴"
+  },
+  "mc_modlog_run_many_timed_out_or_banned": {
+    "message": "$COUNT$명 타임아웃 또는 밴",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

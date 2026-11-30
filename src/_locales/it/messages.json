@@ -7751,5 +7751,38 @@
   },
   "mc_feed_share": {
     "message": "condividi"
+  },
+  "mc_modlog_run_one_timed_out": {
+    "message": "1 persona in timeout"
+  },
+  "mc_modlog_run_many_timed_out": {
+    "message": "$COUNT$ persone in timeout",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_modlog_run_one_banned": {
+    "message": "1 persona bannata"
+  },
+  "mc_modlog_run_many_banned": {
+    "message": "$COUNT$ persone bannate",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_modlog_run_one_timed_out_or_banned": {
+    "message": "1 persona in timeout o bannata"
+  },
+  "mc_modlog_run_many_timed_out_or_banned": {
+    "message": "$COUNT$ persone in timeout o bannate",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

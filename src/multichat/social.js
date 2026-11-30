@@ -3834,10 +3834,48 @@ function renderPinnedTab() {
 // irc/kick message chokepoints. Render: safe createElement + textContent only
 // (no innerHTML), mirroring renderPinnedTab; display strings from mod-log.js's
 // unit-tested modLogLine().
+// one logged action as a row: its time, the channel, what happened, and who did it when that is known
+// (only actions taken through heatsync say). createElement + textContent only, never innerHTML.
+function modLogRowEl(e) {
+  const row = document.createElement('div')
+  row.className = `hs-modlog-row hs-modlog-${e.action || 'action'}`
+  const time = document.createElement('span')
+  time.className = 'hs-modlog-time'
+  try {
+    time.textContent = new Date(e.time || 0).toLocaleTimeString()
+  } catch {
+    time.textContent = ''
+  }
+  row.appendChild(time)
+  if (e.channel) {
+    const ch = document.createElement('span')
+    ch.className = 'hs-modlog-channel'
+    ch.textContent = e.channel
+    row.appendChild(ch)
+  }
+  const body = document.createElement('span')
+  body.className = 'hs-modlog-body'
+  body.textContent = modLogLine(e, t)
+  row.appendChild(body)
+  const by = modLogBy(e, t)
+  if (by) {
+    const who = document.createElement('span')
+    who.className = 'hs-modlog-actor'
+    who.textContent = by
+    row.appendChild(who)
+  }
+  return row
+}
+
+// the runs the person opened, by the id of each run's first entry
+const modLogOpenRuns = new Set()
+
 function renderModLogTab() {
   if ((typeof activeProfileCard !== 'undefined' && activeProfileCard) || hsPanePanelOpen()) return
   const msgsEl = document.getElementById('hs-mc-messages')
   if (!msgsEl) return
+  // the run the keyboard sits on: the redraw below puts focus back on it
+  const held = document.activeElement?.closest?.('.hs-modlog-run')?.dataset.run
   msgsEl.textContent = ''
   const connect = typeof modlogConnectRow === 'function' ? modlogConnectRow() : null
   if (connect) msgsEl.appendChild(connect)
@@ -3849,40 +3887,50 @@ function renderModLogTab() {
     msgsEl.appendChild(empty)
     return
   }
+  // timeouts and bans in a row fold into one line that opens to every original line (mod-log-runs.js);
+  // oldest first in, newest first on screen
+  const items = foldModLogRuns(log)
+  const runIds = new Set()
   const frag = document.createDocumentFragment()
-  for (let i = log.length - 1; i >= 0; i--) {
-    const e = log[i]
-    const row = document.createElement('div')
-    row.className = `hs-modlog-row hs-modlog-${e.action || 'action'}`
-    const time = document.createElement('span')
-    time.className = 'hs-modlog-time'
-    try {
-      time.textContent = new Date(e.time || 0).toLocaleTimeString()
-    } catch {
-      time.textContent = ''
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i]
+    if (it.type === 'line') {
+      frag.appendChild(modLogRowEl(it.entry))
+      continue
     }
-    row.appendChild(time)
-    if (e.channel) {
-      const ch = document.createElement('span')
-      ch.className = 'hs-modlog-channel'
-      ch.textContent = e.channel
-      row.appendChild(ch)
+    const id = String(it.entries[0].id)
+    runIds.add(id)
+    const open = modLogOpenRuns.has(id)
+    const { key, n } = modLogRunHeader(it)
+    const head = document.createElement('button')
+    head.type = 'button'
+    head.className = `hs-modlog-row hs-modlog-run ${it.bans ? 'hs-modlog-ban' : 'hs-modlog-timeout'}`
+    head.dataset.run = id
+    head.setAttribute('aria-expanded', String(open))
+    const mark = document.createElement('span')
+    mark.setAttribute('aria-hidden', 'true')
+    mark.textContent = open ? '▾' : '▸'
+    const label = document.createElement('span')
+    label.className = 'hs-modlog-body'
+    label.textContent = t(key, [n])
+    head.append(mark, label)
+    head.addEventListener('click', () => {
+      head.focus()
+      if (!modLogOpenRuns.delete(id)) modLogOpenRuns.add(id)
+      renderModLogTab()
+    })
+    frag.appendChild(head)
+    if (!open) continue
+    for (let j = it.entries.length - 1; j >= 0; j--) {
+      const sub = modLogRowEl(it.entries[j])
+      sub.classList.add('hs-modlog-sub')
+      frag.appendChild(sub)
     }
-    const body = document.createElement('span')
-    body.className = 'hs-modlog-body'
-    body.textContent = modLogLine(e, t)
-    row.appendChild(body)
-    // who did it, when it is known (only actions taken through heatsync say)
-    const by = modLogBy(e, t)
-    if (by) {
-      const who = document.createElement('span')
-      who.className = 'hs-modlog-actor'
-      who.textContent = by
-      row.appendChild(who)
-    }
-    frag.appendChild(row)
   }
+  // a run that left the log (trimmed away) is forgotten, so its id cannot reopen a different run
+  for (const id of modLogOpenRuns) if (!runIds.has(id)) modLogOpenRuns.delete(id)
   msgsEl.appendChild(frag)
+  if (held !== undefined) msgsEl.querySelector(`.hs-modlog-run[data-run="${CSS.escape(held)}"]`)?.focus()
 }
 
 // ============================================

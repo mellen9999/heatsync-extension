@@ -7751,5 +7751,38 @@
   },
   "mc_feed_share": {
     "message": "مشاركة"
+  },
+  "mc_modlog_run_one_timed_out": {
+    "message": "شخص واحد في timeout"
+  },
+  "mc_modlog_run_many_timed_out": {
+    "message": "$COUNT$ أشخاص في timeout",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_modlog_run_one_banned": {
+    "message": "شخص واحد محظور"
+  },
+  "mc_modlog_run_many_banned": {
+    "message": "$COUNT$ أشخاص محظورون",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_modlog_run_one_timed_out_or_banned": {
+    "message": "شخص واحد في timeout أو محظور"
+  },
+  "mc_modlog_run_many_timed_out_or_banned": {
+    "message": "$COUNT$ أشخاص في timeout أو محظورون",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -922,6 +922,7 @@ const MULTICHAT_MODULES = [
   'filter-rules-legacy.js',
   'user-notes.js',
   'mod-log.js',
+  'mod-log-runs.js',
   'live-search.js',
   'hs-origins.js',
   'gif-lines.js',

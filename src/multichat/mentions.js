@@ -56,6 +56,14 @@ function getMentionTargets() {
   return out
 }
 
+// a name pings only at 2 to 64 code points; shorter lands in every line, longer is not a name
+function pingNames(targets) {
+  return targets.filter((t) => {
+    const n = [...t].length
+    return n >= 2 && n <= 64
+  })
+}
+
 function isMention(msg) {
   if (!isEnabled('mentions')) return false // live subsystem gate
   if (msg.replay) return false // a vod's replayed chat names nobody to you: no row mark, no ping, no list
@@ -81,7 +89,7 @@ function isMention(msg) {
 
   const text = msg.text.toLowerCase()
   // an @ is a boundary, so the word rule covers `@name` too
-  for (const t of targets) {
+  for (const t of pingNames(targets)) {
     if (mentionWordHit(text, t)) return true
   }
   return false
@@ -351,7 +359,7 @@ function scanExistingMentions() {
     const messageEl = msgEl.querySelector('[data-a-target="chat-message-text"], span.font-normal')
     const text = messageEl?.textContent || ''
     const textLower = text.toLowerCase()
-    const matched = targets.some((t) => mentionWordHit(textLower, t))
+    const matched = pingNames(targets).some((t) => mentionWordHit(textLower, t))
     if (matched) {
       const usernameEl = msgEl.querySelector('[data-a-target="chat-message-username"], button.inline.font-bold')
       const username = usernameEl?.textContent || 'unknown'

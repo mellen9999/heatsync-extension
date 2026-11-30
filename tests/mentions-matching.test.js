@@ -50,6 +50,26 @@ describe('who counts as you', () => {
   })
 })
 
+describe('a name needs 2 to 64 code points to ping', () => {
+  test.each(['a', 'w', '1', '李', 'あ', 'ㅋ', '😀'])('%s pings nothing', (n) => {
+    const r = make({ me: n })
+    for (const t of ['w', 'W', 'is this a bug', '1 2', '今日は李さん', 'あした', 'ㅋㅋㅋ', 'ok 😀 ok', `@${n}`])
+      expect(r.isMention(m(t))).toBe(false)
+  })
+  test('two characters or more still ping as whole words', () => {
+    expect(make({ me: '太郎' }).isMention(m('こんにちは太郎さん'))).toBe(true)
+    expect(make({ me: 'ab' }).isMention(m('hi ab'))).toBe(true)
+    expect(make({ me: 'ab' }).isMention(m('cab'))).toBe(false)
+  })
+  test('64 code points ping, 65 are dropped', () => {
+    expect(make({ me: '😀'.repeat(64) }).isMention(m(`x ${'😀'.repeat(64)} x`))).toBe(true)
+    expect(make({ me: '😀'.repeat(65) }).isMention(m(`x ${'😀'.repeat(65)} x`))).toBe(false)
+  })
+  test("a short name still tells your own line from a stranger's", () => {
+    expect(make({ me: 'w', kick: 'mellen' }).isMention(m('mellen', { user: 'w' }))).toBe(false)
+  })
+})
+
 describe('what pings', () => {
   const { isMention } = make({ ui: { kick_username: 'mk' } })
   test('whole word, any case', () => {

@@ -78,7 +78,13 @@ describe('share', () => {
   test('opens the sheet with the link and copies nothing', async () => {
     const share = async () => {}
     const calls = []
-    const a = load({ sheet: { share: (d) => (calls.push(d), share()) } })
+    const sheet = {
+      share: (d) => {
+        calls.push(d)
+        return share()
+      },
+    }
+    const a = load({ sheet })
     expect(await a.feedSharePost('abc12')).toBe('shared')
     expect(calls).toEqual([{ url: `${ORIGIN}/thread/abc12` }])
     expect(a.copied).toEqual([])

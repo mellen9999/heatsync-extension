@@ -1087,6 +1087,7 @@ async function loadAllSettings() {
   }
 
   _settingsHydrated = true
+  streamerApply() // held until now (unknown = held); the real answer repaints every drawn row
 }
 
 // The settings pass retired keys (RETIRED_UI_KEYS). Runs after the boot seed

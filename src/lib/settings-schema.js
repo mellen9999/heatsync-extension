@@ -1037,8 +1037,7 @@ const SETTINGS = [
     tipKey: 'mc_settings_streamer_mode_desc',
     control: 'pill',
     alias: 'streamer',
-    apply: 'streamer',
-    applyOnLoad: true,
+    apply: 'streamer', // run once by loadAllSettings after hydration, not in its applier pass
     noReset: true,
   },
   {

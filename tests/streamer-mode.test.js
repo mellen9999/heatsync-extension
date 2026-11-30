@@ -159,7 +159,7 @@ describe('4 · the switch is this browser only and survives a reload', () => {
     }
     expect(def.alias).toBe('streamer') // runSetCommand matches key or alias exactly
     expect(def.apply).toBe('streamer')
-    expect(def.applyOnLoad).toBe(true)
+    expect(def.applyOnLoad).toBeUndefined()
   })
   test('the switch round trip: setSetting writes storage.local only, a fresh load reads it back', () => {
     const src = ML('main-settings.js')
@@ -583,5 +583,83 @@ describe('9 · nothing is lost while it is on', () => {
     for (const f of ['whispers.js', 'notifs.js', 'main-messages.js', 'sounds.js', 'mentions.js', 'tooltips.js']) {
       expect(ML(f)).not.toMatch(/\.text\s*=\s*streamer/)
     }
+  })
+})
+
+describe('10 · before the settings hydrate, unknown is held', () => {
+  /** streamer.js, getSetting and the real loadAllSettings in one scope, so they share _settingsHydrated */
+  function boot(stored) {
+    const win = new Window()
+    const doc = win.document
+    doc.body.innerHTML = '<div id="hs-mc-streamer-mark" hidden></div>'
+    const painted = { rows: 0 }
+    const cache = {}
+    const ac = new AbortController()
+    const env = {
+      document: doc,
+      mcSignal: ac.signal,
+      t,
+      escapeHtml,
+      SETTINGS,
+      coerceSettingValue,
+      validateSettingValue,
+      _settingsCache: cache,
+      _SETTINGS_BY_KEY: new Map(SETTINGS.map((d) => [d.key, d])),
+      _bridgeFor: () => null,
+      _bootVals: {},
+      _APPLIERS: {},
+      cachedUiSettings: async () => ({}),
+      cachedUiOverflow: async () => ({}),
+      browser: { storage: { local: { get: async () => stored, set: async () => {} } } },
+      localStorage: { getItem: () => null, removeItem() {} },
+      saveUiSetting() {},
+      warn() {},
+      bumpRenderEpoch() {},
+      renderMessages: () => painted.rows++,
+      renderWhispersTab() {},
+      setSetting: () => true,
+    }
+    const src = ML('main-settings.js')
+    const api = run(
+      `let _settingsHydrated = false; let currentTab = 'live'
+       ${ML('streamer.js')}
+       ${carve(src, 'function getSetting(')}
+       ${carve(src, 'async function loadAllSettings(')}`,
+      env,
+      '{ streamerHidesWords, streamerSoundMuted, streamerPopupBody, streamerOn, loadAllSettings }',
+    )
+    return { ...api, doc, painted, stop: () => ac.abort() }
+  }
+
+  test('before hydrate: words, popups and sounds are held, and the mark does not claim a mode', () => {
+    const b = boot({})
+    expect(b.streamerHidesWords()).toBe(true)
+    expect(b.streamerPopupBody(SECRET)).toBe('')
+    expect(b.streamerSoundMuted()).toBe(true)
+    expect(b.doc.getElementById('hs-mc-streamer-mark').hidden).toBe(true)
+    b.stop()
+  })
+  test('hydrate with the mode off: shown by itself, one repaint, no click', async () => {
+    const b = boot({ [KEY]: false })
+    await b.loadAllSettings()
+    expect(b.streamerHidesWords()).toBe(false)
+    expect(b.streamerPopupBody(SECRET)).toBe(SECRET)
+    expect(b.streamerSoundMuted()).toBe(false)
+    expect(b.painted.rows).toBeGreaterThan(0)
+    expect(b.doc.getElementById('hs-mc-streamer-mark').hidden).toBe(true)
+    b.stop()
+  })
+  test('hydrate with the mode on: still held, mark shown', async () => {
+    const b = boot({ [KEY]: true })
+    await b.loadAllSettings()
+    expect(b.streamerHidesWords()).toBe(true)
+    expect(b.streamerPopupBody(SECRET)).toBe('')
+    expect(b.doc.getElementById('hs-mc-streamer-mark').hidden).toBe(false)
+    b.stop()
+  })
+  test('the background popup has no such window: it reads storage.local at the moment it fires', () => {
+    const src = read('src/background/07-handle-message.js')
+    expect(src).toContain("'hs_streamer_mode'")
+    expect(src).toContain("data.hs_streamer_mode === true ? '' :")
   })
 })

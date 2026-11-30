@@ -8,7 +8,11 @@
 // "show" was pressed: words stay on screen until the mode goes off and on again
 let streamerShown = false
 
+// Until the local settings have hydrated the switch is unknown, and unknown = on: a whisper replayed
+// at a reload on stream must not draw once before the answer lands. Hydration then repaints
+// (streamerApply), so a mode that turns out off reveals by itself and a mode that is on stays held.
 function streamerOn() {
+  if (typeof _settingsHydrated !== 'undefined' && !_settingsHydrated) return true
   return getSetting('hs_streamer_mode') === true
 }
 function streamerHidesWords() {
@@ -55,7 +59,7 @@ function setStreamer(on) {
 function streamerRenderMark() {
   const el = document.getElementById('hs-mc-streamer-mark')
   if (!el) return
-  el.hidden = !streamerOn()
+  el.hidden = getSetting('hs_streamer_mode') !== true
   el.textContent = `● ${t('mc_streamer_mark')}`
   el.title = t('mc_streamer_mark_tip')
 }

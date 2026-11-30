@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "η διαγραφή απέτυχε"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "σίγαση ήχου και ειδοποιήσεων εδώ"
   }
 }

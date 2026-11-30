@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "silme başarısız"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "burada sesi ve uyarıları sustur"
   }
 }

@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "verwijderen mislukt"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "geluid en meldingen hier dempen"
   }
 }

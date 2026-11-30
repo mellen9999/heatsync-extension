@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "sletning fejlede"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "sluk lyd og alarmer her"
   }
 }

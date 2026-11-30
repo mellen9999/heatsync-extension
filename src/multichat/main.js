@@ -1120,7 +1120,12 @@ async function init() {
     }
     // Highlight-rule audio cue — once, on live arrival (this path is live-only;
     // history replay doesn't reach here). Own/hidden already returned above.
-    if (_frTw?.sound && typeof playFilterRuleSound === 'function') playFilterRuleSound(_frTw)
+    if (
+      _frTw?.sound &&
+      !isPingMuted({ platform: 'twitch', channel: msg.channel }) &&
+      typeof playFilterRuleSound === 'function'
+    )
+      playFilterRuleSound(_frTw)
     // a highlight rule's "also notify me" lands in the mentions tab too, no login needed
     const _mentReal = isMention(msg)
     const _mentRule = !_mentReal && ruleAlertsMention(msg, _frTw)
@@ -1230,7 +1235,12 @@ async function init() {
       if (_frKi.hide) return
     }
     // Highlight-rule audio cue — once, on live kick arrival.
-    if (_frKi?.sound && typeof playFilterRuleSound === 'function') playFilterRuleSound(_frKi)
+    if (
+      _frKi?.sound &&
+      !isPingMuted({ platform: 'kick', channel: msg.channel }) &&
+      typeof playFilterRuleSound === 'function'
+    )
+      playFilterRuleSound(_frKi)
     // a highlight rule's "also notify me" lands in the mentions tab too, no login needed
     const _mentReal = isMention(msg)
     const _mentRule = !_mentReal && ruleAlertsMention(msg, _frKi)

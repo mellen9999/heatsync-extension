@@ -928,6 +928,7 @@ const MULTICHAT_MODULES = [
   'stream-stats.js',
   'player-guard.js',
   'sounds.js',
+  'ping-mute.js',
   'mentions.js',
   'irc.js',
   'native-tap.js',

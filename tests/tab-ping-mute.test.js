@@ -1,0 +1,172 @@
+/**
+ * Per-tab ping mute (the site's tab-ping-mute.js, the desktop app's tab mute): a muted tab still highlights and
+ * lands in the mentions list, but its @s and word alerts make no sound, title flash, desktop notice or
+ * screen-reader line. Every ping path asks the one isPingMuted (src/multichat/ping-mute.js). The real files,
+ * cut out of the shipped source and run against stubs.
+ */
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const read = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
+const PING_MUTE = read('ping-mute.js')
+const MENTIONS = read('mentions.js')
+const MGMT = read('channel-mgmt.js')
+const slice = (src, name) => {
+  const at = src.indexOf(`function ${name}(`)
+  expect(at, `${name} not found`).toBeGreaterThan(-1)
+  return src.slice(at, src.indexOf('\n}\n', at) + 3)
+}
+
+const tab = (over) => ({ id: 'a', twitch: 'alice', kick: '', youtube: '', ...over })
+const muted = (config, where) =>
+  new Function('config', `${PING_MUTE}\nreturn isPingMuted(${JSON.stringify(where)})`)(config)
+
+describe('which lines a muted tab silences', () => {
+  test('a muted tab is silent, an unmuted one is not', () => {
+    expect(muted({ channels: [tab({ pingMuted: true })] }, { platform: 'twitch', channel: 'alice' })).toBe(true)
+    expect(muted({ channels: [tab({ pingMuted: false })] }, { platform: 'twitch', channel: 'alice' })).toBe(false)
+    expect(muted({ channels: [tab()] }, { platform: 'twitch', channel: 'alice' })).toBe(false)
+  })
+  test('another channel is not affected, and the name is read in any case', () => {
+    const config = { channels: [tab({ pingMuted: true }), tab({ id: 'b', twitch: 'bob' })] }
+    expect(muted(config, { platform: 'twitch', channel: 'bob' })).toBe(false)
+    expect(muted(config, { platform: 'twitch', channel: 'ALICE' })).toBe(true)
+  })
+  test('a merged tab is muted on every platform it holds', () => {
+    const config = { channels: [tab({ kick: 'alicek', youtube: '@aliceyt', pingMuted: true })] }
+    expect(muted(config, { platform: 'twitch', channel: 'alice' })).toBe(true)
+    expect(muted(config, { platform: 'kick', channel: 'alicek' })).toBe(true)
+    expect(muted(config, { tabId: 'a', platform: 'youtube', channel: 'youtube' })).toBe(true)
+  })
+  test('the same channel in two tabs is quiet only when both are muted', () => {
+    const two = (a, b) => ({ channels: [tab({ pingMuted: a }), tab({ id: 'a2', pingMuted: b })] })
+    expect(muted(two(true, true), { platform: 'twitch', channel: 'alice' })).toBe(true)
+    expect(muted(two(true, false), { platform: 'twitch', channel: 'alice' })).toBe(false)
+  })
+  test('no tab, no channel or a broken list never mutes', () => {
+    expect(muted({ channels: [] }, { platform: 'twitch', channel: 'alice' })).toBe(false)
+    expect(muted({ channels: [tab({ pingMuted: true })] }, {})).toBe(false)
+    expect(muted({ channels: null }, { platform: 'twitch', channel: 'alice' })).toBe(false)
+    expect(muted({ channels: [tab({ pingMuted: 'yes' })] }, { platform: 'twitch', channel: 'alice' })).toBe(false)
+  })
+})
+
+describe('notifyMention', () => {
+  function load(config) {
+    const fired = { sound: 0, flash: 0, notice: 0, sr: 0 }
+    const g = {
+      config,
+      srAnnounceMention: () => fired.sr++,
+      document: { hasFocus: () => false },
+      mentionSoundWhen: 'away',
+      mentionSoundVolume: 0.3,
+      mentionTitleFlash: true,
+      notificationsEnabled: true,
+      playMentionPing: () => fired.sound++,
+      _titleFlashStart: () => fired.flash++,
+      truncateSafe: (s) => s,
+      resolveNotifIcon: () => Promise.resolve(''),
+      fireNotification: () => fired.notice++,
+    }
+    const names = Object.keys(g)
+    const notifyMention = new Function(
+      ...names,
+      `${PING_MUTE}\n${slice(MENTIONS, 'notifyMention')}\nreturn notifyMention`,
+    )(...names.map((n) => g[n]))
+    return { notifyMention, fired }
+  }
+  const line = { user: 'bob', text: 'hi @me', platform: 'twitch', channel: 'alice' }
+  const settle = () => new Promise((r) => setTimeout(r, 0))
+
+  test('an unmuted tab plays the sound, flashes the title, shows the notice, tells the screen reader', async () => {
+    const { notifyMention, fired } = load({ channels: [tab()] })
+    notifyMention(line)
+    await settle()
+    expect(fired).toEqual({ sound: 1, flash: 1, notice: 1, sr: 1 })
+  })
+  test('a muted tab plays no sound, flashes nothing, shows no notice (the screen-reader mode still says it)', async () => {
+    const { notifyMention, fired } = load({ channels: [tab({ pingMuted: true })] })
+    notifyMention(line)
+    await settle()
+    expect(fired).toEqual({ sound: 0, flash: 0, notice: 0, sr: 1 })
+  })
+  test("a merged tab's kick line, and a youtube line by its tab id, are muted too", async () => {
+    const { notifyMention, fired } = load({ channels: [tab({ kick: 'alicek', youtube: '@aliceyt', pingMuted: true })] })
+    notifyMention({ ...line, platform: 'kick', channel: 'alicek' })
+    notifyMention({ ...line, platform: 'youtube', channel: 'youtube' }, false, 'a')
+    await settle()
+    expect(fired).toEqual({ sound: 0, flash: 0, notice: 0, sr: 2 })
+  })
+  test('a line from an unmuted tab still pings while another tab is muted', async () => {
+    const { notifyMention, fired } = load({ channels: [tab({ pingMuted: true }), tab({ id: 'b', twitch: 'bob2' })] })
+    notifyMention({ ...line, channel: 'bob2' })
+    await settle()
+    expect(fired.sound).toBe(1)
+  })
+})
+
+describe('the edit panel row and keeping it', () => {
+  function row(ch) {
+    const saved = []
+    const el = () => {
+      const e = { style: {}, children: [], listeners: {}, attrs: {} }
+      e.appendChild = (c) => e.children.push(c)
+      e.addEventListener = (n, f) => (e.listeners[n] = f)
+      e.setAttribute = (k, v) => (e.attrs[k] = v)
+      return e
+    }
+    const g = {
+      document: { createElement: el },
+      t: (k) => k,
+      makeMcBtn: (text) => ({ ...el(), textContent: text }),
+      saveConfig: () => saved.push(JSON.stringify(ch)),
+    }
+    const names = Object.keys(g)
+    const make = new Function(...names, `${slice(MGMT, 'makePingMuteRow')}\nreturn makePingMuteRow`)(
+      ...names.map((n) => g[n]),
+    )
+    const r = make(ch)
+    return { btn: r.children[1], label: r.children[0], saved }
+  }
+  test('one row, worded like the site, off until pressed', () => {
+    const ch = tab()
+    const { btn, label } = row(ch)
+    expect(label.textContent).toBe('mc_cfg_ping_mute')
+    expect(btn.textContent).toBe('mc_cm_off')
+  })
+  test('pressing it saves the tab muted, again unmuted (false is kept so an unmute beats a stale copy)', () => {
+    const ch = tab()
+    const { btn, saved } = row(ch)
+    btn.listeners.click()
+    expect(ch.pingMuted).toBe(true)
+    expect(btn.textContent).toBe('mc_cm_on')
+    btn.listeners.click()
+    expect(ch.pingMuted).toBe(false)
+    expect(saved.length).toBe(2)
+  })
+  test('it survives a reload: the saved tab list says muted, and the matcher reads it', () => {
+    const ch = tab()
+    const { btn, saved } = row(ch)
+    btn.listeners.click()
+    const reloaded = { channels: [JSON.parse(saved[0])] }
+    expect(muted(reloaded, { platform: 'twitch', channel: 'alice' })).toBe(true)
+  })
+  test('the tab edit form carries the row, and the tab menu does not', () => {
+    expect(slice(MGMT, 'showEditChannelForm')).toContain('makePingMuteRow(ch)')
+    expect(MGMT.match(/makePingMuteRow\(/g).length).toBe(2)
+  })
+})
+
+describe('every ping path asks the one question', () => {
+  test('the rule sounds, on twitch, kick and youtube', () => {
+    const main = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main.js'), 'utf8')
+    const social = read('social.js')
+    expect(main).toMatch(/_frTw\?\.sound &&\s+!isPingMuted\(\{ platform: 'twitch'/)
+    expect(main).toMatch(/_frKi\?\.sound &&\s+!isPingMuted\(\{ platform: 'kick'/)
+    expect(social).toMatch(/_frYt\?\.sound &&\s+!isPingMuted\(\{ tabId: targetChannelId/)
+  })
+  test('the youtube handler hands notifyMention its tab', () => {
+    expect(read('social.js')).toContain('notifyMention(ytMsg, _mentRule, targetChannelId)')
+  })
+})

@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "삭제 실패"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "여기서 소리와 알림 끄기"
   }
 }

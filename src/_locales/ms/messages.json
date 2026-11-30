@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "gagal padam"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "senyapkan bunyi dan amaran di sini"
   }
 }

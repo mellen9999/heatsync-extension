@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "削除に失敗しました"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "ここの音と通知をミュート"
   }
 }

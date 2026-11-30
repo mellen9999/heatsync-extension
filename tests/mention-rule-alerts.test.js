@@ -121,6 +121,7 @@ describe('notifyMention + the mention sound setting', () => {
       resolveNotifIcon: () => Promise.resolve('icon'),
       fireNotification: (title, body) => calls.fired.push([title, body]),
       srAnnounceMention: (m) => calls.sr.push(m),
+      isPingMuted: () => false,
     }
     const api = new Function(
       ...Object.keys(g),
@@ -213,7 +214,7 @@ describe('the three chat handlers (twitch + kick in main, youtube in social)', (
   test('each asks ruleAlertsMention, and a rule alert goes to the mentions tab and the notice', () => {
     expect(count('ruleAlertsMention(')).toBe(3)
     expect(count('const isMent = _mentReal || _mentRule')).toBe(3)
-    expect(count(', _mentRule)')).toBe(3) // notifyMention(msg, _mentRule): the ping stays out of it
+    expect(count(', _mentRule')).toBe(3) // notifyMention(msg, _mentRule[, tab]): the ping stays out of it
   })
 
   test('only a real @you counts toward the stream stats mention total', () => {

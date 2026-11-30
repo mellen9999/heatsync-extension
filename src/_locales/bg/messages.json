@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "изтриването не успя"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "заглуши звука и известията тук"
   }
 }

@@ -1078,6 +1078,33 @@ function makeGoLiveRow(ch) {
   return row
 }
 
+// "mute sound and alerts here": this tab's @s and word alerts still land in mentions and highlight, but make
+// no sound, title flash or desktop notice (ping-mute.js). Saved on the tab, so it follows the synced tab list.
+function makePingMuteRow(ch) {
+  const row = document.createElement('div')
+  row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
+  const lbl = document.createElement('span')
+  lbl.textContent = t('mc_cfg_ping_mute')
+  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  row.appendChild(lbl)
+  const btn = makeMcBtn(t('mc_cm_off'), false)
+  btn.style.padding = '4px 10px'
+  btn.style.minWidth = '0'
+  btn.style.fontSize = '13px'
+  const paint = () => {
+    btn.textContent = t(ch.pingMuted === true ? 'mc_cm_on' : 'mc_cm_off')
+    btn.setAttribute('aria-pressed', ch.pingMuted === true ? 'true' : 'false')
+  }
+  paint()
+  btn.addEventListener('click', () => {
+    ch.pingMuted = ch.pingMuted !== true
+    saveConfig()
+    paint()
+  })
+  row.appendChild(btn)
+  return row
+}
+
 // One button per sub link (twitch / kick / youtube sub pages) — they lived in
 // the tab menu; the menu is edit + remove now.
 function makeSubLinksRow(ch) {
@@ -1128,6 +1155,7 @@ function showEditChannelForm(tabId) {
   if (moveRow) wrapper.appendChild(moveRow)
   const goLiveRow = makeGoLiveRow(ch)
   if (goLiveRow) wrapper.appendChild(goLiveRow)
+  wrapper.appendChild(makePingMuteRow(ch))
   const subRow = makeSubLinksRow(ch)
   if (subRow) wrapper.appendChild(subRow)
 

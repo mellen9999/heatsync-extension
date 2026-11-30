@@ -1274,7 +1274,12 @@ function handleYoutubeChatMsg(msg) {
   // handlers (tests/handler-parity.test.js).
   if (!msg.replay) {
     // Highlight-rule audio cue — once, on live youtube arrival.
-    if (_frYt?.sound && typeof playFilterRuleSound === 'function') playFilterRuleSound(_frYt)
+    if (
+      _frYt?.sound &&
+      !isPingMuted({ tabId: targetChannelId, platform: 'youtube', channel: ytMsg.channel }) &&
+      typeof playFilterRuleSound === 'function'
+    )
+      playFilterRuleSound(_frYt)
     // a highlight rule's "also notify me" lands in the mentions tab too, no login needed
     const _mentReal = isMention(ytMsg)
     const _mentRule = !_mentReal && ruleAlertsMention(ytMsg, _frYt)
@@ -1284,7 +1289,7 @@ function handleYoutubeChatMsg(msg) {
       mentionsBuffer.push(ytMsg)
       if (mentionsBuffer.length > MAX_BUFFER + 50) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
       persistMentions()
-      notifyMention(ytMsg, _mentRule)
+      notifyMention(ytMsg, _mentRule, targetChannelId)
       noteSeenEvent('mentions', ytMsg.time || Date.now())
       if (currentTab === 'mentions') {
         bumpSeen('mentions')

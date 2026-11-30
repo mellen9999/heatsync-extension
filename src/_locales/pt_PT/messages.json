@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "falha ao apagar"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "silenciar som e avisos aqui"
   }
 }

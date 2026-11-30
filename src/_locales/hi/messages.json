@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "हटाना नहीं हुआ"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "यहाँ आवाज़ और अलर्ट म्यूट करें"
   }
 }

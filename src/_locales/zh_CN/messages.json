@@ -7688,5 +7688,8 @@
   },
   "mc_dm_delete_failed": {
     "message": "删除失败"
+  },
+  "mc_cfg_ping_mute": {
+    "message": "在此静音声音和提醒"
   }
 }

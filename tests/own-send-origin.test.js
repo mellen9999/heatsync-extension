@@ -87,8 +87,20 @@ const INPUT = read('input.js')
 
 test('the composer mints one send id and every leg shares it', () => {
   expect((INPUT.match(/hsNewSendId\(\)/g) || []).length).toBe(1)
+  // the same send id goes to the tracker with the platforms the send went to (a youtube echo pairs only with those)
   expect(INPUT).toContain(
-    'trackSentMessage(restText, _echoHost, _synthId, _echoCount || 1, !!replyState?.msgId, _sendId, shipped)',
+    [
+      'trackSentMessage(',
+      '    restText,',
+      '    _echoHost,',
+      '    _synthId,',
+      '    _echoCount || 1,',
+      '    !!replyState?.msgId,',
+      '    _sendId,',
+      '    shipped,',
+      "    [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean),",
+      '  )',
+    ].join('\n'),
   )
 })
 

@@ -188,6 +188,7 @@ describe('who is offered it', () => {
       feedBookmarks: new Map(),
       feedReportable: a.feedReportable,
       feedReportItem: a.feedReportItem,
+      feedLinkItems: () => [],
       isModForSync: () => false,
       isKickModForSync: () => false,
       isYtModForSync: () => false,

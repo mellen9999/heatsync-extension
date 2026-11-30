@@ -105,7 +105,7 @@ function openSavedView() {
   // u: the struck row under the cursor, else the last one struck; saved again with the same POST the
   // row menu uses. A failure leaves it struck, saying why
   const undo = async (sel) => {
-    const r = sel?.gone ? sel : trail.at(-1)
+    const r = sel?.gone ? sel : trail[trail.length - 1]
     if (!r || inflight.has(r.id)) return
     inflight.add(r.id)
     const res = await apiFetch(`/api/bookmarks/${encodeURIComponent(r.id)}`, { method: 'POST' })

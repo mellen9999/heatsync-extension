@@ -193,7 +193,18 @@ function _notOurLine(msg, platform, entry) {
   }
   const names = selfNamesFor(platform)
   if (names.length) return !!(msg?.user && !names.includes(String(msg.user).toLowerCase()))
+  // kick's reply gave no message id (a shape we did not expect): nothing can stamp the echo, so this
+  // leg keeps the text match it always had. Until a reply is read, the strict rule stands
+  if (entry && platform === 'kick' && (entry.kickIdKnown ?? _kickReplyHadId) === false) return false
   return !!entry
+}
+
+// whether kick's last send reply carried the posted message's id, and the send's own entry of it
+let _kickReplyHadId = null
+function noteKickReply(sendId, had) {
+  _kickReplyHadId = had
+  const e = sendId && _recentSentMessages.findLast((x) => x.sendId === sendId)
+  if (e) e.kickIdKnown = had
 }
 
 // msg (the echo itself, when the caller has it) lets a stranger's identical line pass through without

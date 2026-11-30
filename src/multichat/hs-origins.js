@@ -192,6 +192,7 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
 // only source the kick self name is learned from. The same origin POST an echo would make goes now.
 function hsKickSendAck(slug, ack, sendId, text) {
   if (ack?.username) setSelfKickName(ack.username)
+  if (sendId && typeof noteKickReply === 'function') noteKickReply(sendId, !!ack?.messageId)
   if (!ack?.messageId || !sendId) return
   hsOriginNote('kick', ack.messageId, sendId)
   hsWitnessOwnEcho('kick', String(slug).toLowerCase(), ack.messageId, sendId, text)

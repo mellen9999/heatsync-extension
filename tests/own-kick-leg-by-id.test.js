@@ -68,7 +68,7 @@ beforeAll(async () => {
       const _onceGuardsInput = {}
       ${STRIP}
       ${ECHO_DEDUP}
-      return { trackSentMessage, isSentEcho, entries: () => _recentSentMessages }
+      return { trackSentMessage, isSentEcho, noteKickReply, entries: () => _recentSentMessages }
     }`,
   )
 })
@@ -169,6 +169,38 @@ describe("kick's answer to the send", () => {
     origins.hsKickSendAck('x', { username: null }, 's-e', 'hi')
     expect(kickNameSet).toBeUndefined()
     expect(posted).toEqual([])
+  })
+})
+
+describe("kick's reply gave no message id", () => {
+  const echo = (platform, user, text, id) => ({ platform, user, text, id, channel: 'nl_kripp', time: Date.now() })
+  const sendTwoLegs = (d, text, sid) => {
+    globalThis.noteKickReply = d.noteKickReply
+    d.trackSentMessage(text, 'twitch', `syn-${sid}`, 2, false, sid)
+    d.isSentEcho(text, 'twitch', echo('twitch', 'mellen', text, `tw-${sid}`))
+  }
+  test('an unknown self name keeps the old text match for that kick leg', () => {
+    const d = mk(globalThis)
+    sendTwoLegs(d, 'no id here', 's-j')
+    origins.hsKickSendAck('nl_kripp', { messageId: null, username: null }, 's-j', 'no id here')
+    expect(d.isSentEcho('no id here', 'kick', echo('kick', 'mellenpvp', 'no id here', 'k-j'))).toBe(true)
+    delete globalThis.noteKickReply
+  })
+  test('a reply with an id is strict: a stranger is never dropped', () => {
+    const d = mk(globalThis)
+    sendTwoLegs(d, 'has id', 's-k')
+    origins.hsKickSendAck('nl_kripp', { messageId: 'k-mine-k', username: null }, 's-k', 'has id')
+    expect(d.isSentEcho('has id', 'kick', echo('kick', 'randomguy', 'has id', 'k-str'))).toBe(false)
+    expect(d.isSentEcho('has id', 'kick', echo('kick', 'mellenpvp', 'has id', 'k-mine-k'))).toBe(true)
+    delete globalThis.noteKickReply
+  })
+  test('a known name that is not the sender is unchanged: shown', () => {
+    SELF.kick = ['someoneelse']
+    const d = mk(globalThis)
+    sendTwoLegs(d, 'known name', 's-l')
+    origins.hsKickSendAck('nl_kripp', { messageId: null, username: null }, 's-l', 'known name')
+    expect(d.isSentEcho('known name', 'kick', echo('kick', 'mellenpvp', 'known name', 'k-l'))).toBe(false)
+    delete globalThis.noteKickReply
   })
 })
 

@@ -87,12 +87,9 @@ function _echoTextMatches(entry, msgText) {
   return !!entry.reply && b.replace(/^@\S+\s+/, '') === a
 }
 
-const recentOwnSends = () => _recentSentMessages // the pane's fold reads the legs each send went to
-
-function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, shipped, legs) {
+function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, shipped) {
   _recentSentMessages.push({
     text,
-    ...(legs?.length ? { legs, kickName: selfKickName || '' } : null),
     sendId: sendId || '',
     // what the line shipped for its emotes: kick's echo files the refs, and its own echo draws the
     // picked ones (a pick is the one answer the row cannot read back from the room or your set)
@@ -8733,8 +8730,7 @@ async function sendMessage(retry) {
               : sendToYoutube
                 ? 'yt'
                 : hostPlatform
-  const _legs = [sendToTwitch && 'twitch', sendToKick && 'kick'].filter(Boolean)
-  trackSentMessage(restText, _echoHost, _synthId, _echoCount || 1, !!replyState?.msgId, _sendId, shipped, _legs)
+  trackSentMessage(restText, _echoHost, _synthId, _echoCount || 1, !!replyState?.msgId, _sendId, shipped)
 
   hsSentHistoryRecord(text, shipped.chosen)
 

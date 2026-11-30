@@ -66,6 +66,12 @@ describe('what pings', () => {
     expect(isMention(m('@mellen'))).toBe(true)
     expect(isMention(m('hi@mellen'))).toBe(true)
   })
+  test('an @ before a longer word is not you, in any script', () => {
+    expect(isMention(m('@mellenx'))).toBe(false)
+    expect(isMention(m('@mellen2 hi'))).toBe(false)
+    expect(make({ me: 'кир' }).isMention(m('@кирилл'))).toBe(false)
+    expect(isMention(m('@mellen, hi'))).toBe(true)
+  })
   test('a linked kick name pings too', () => {
     expect(isMention(m('yo @mk'))).toBe(true)
   })

@@ -80,9 +80,7 @@ function isMention(msg) {
   if (repliedTo && targets.includes(repliedTo)) return true
 
   const text = msg.text.toLowerCase()
-  for (const t of targets) {
-    if (text.includes(`@${t}`)) return true
-  }
+  // an @ is a boundary, so the word rule covers `@name` too
   for (const t of targets) {
     if (mentionWordHit(text, t)) return true
   }
@@ -353,21 +351,7 @@ function scanExistingMentions() {
     const messageEl = msgEl.querySelector('[data-a-target="chat-message-text"], span.font-normal')
     const text = messageEl?.textContent || ''
     const textLower = text.toLowerCase()
-    let matched = false
-    for (const t of targets) {
-      if (textLower.includes(`@${t}`)) {
-        matched = true
-        break
-      }
-    }
-    if (!matched) {
-      for (const t of targets) {
-        if (mentionWordHit(textLower, t)) {
-          matched = true
-          break
-        }
-      }
-    }
+    const matched = targets.some((t) => mentionWordHit(textLower, t))
     if (matched) {
       const usernameEl = msgEl.querySelector('[data-a-target="chat-message-username"], button.inline.font-bold')
       const username = usernameEl?.textContent || 'unknown'

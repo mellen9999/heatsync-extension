@@ -1,7 +1,7 @@
 /**
  * Per-tab ping mute (the site's tab-ping-mute.js, the desktop app's tab mute): a muted tab still highlights and
- * lands in the mentions list, but its @s and word alerts make no sound, title flash, desktop notice or
- * screen-reader line. Every ping path asks the one isPingMuted (src/multichat/ping-mute.js). The real files,
+ * lands in the mentions list, but its @s and word alerts make no sound, title flash or desktop notice (the
+ * screen-reader line still speaks). Every ping path asks the one isPingMuted (src/multichat/ping-mute.js). The real files,
  * cut out of the shipped source and run against stubs.
  */
 import { describe, expect, test } from 'bun:test'
@@ -12,6 +12,12 @@ const read = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat',
 const PING_MUTE = read('ping-mute.js')
 const MENTIONS = read('mentions.js')
 const MGMT = read('channel-mgmt.js')
+// the ext's own youtube handle reader, cut out of the shipped source
+const STATE = read('main-state.js')
+const YT_HANDLE = STATE.slice(
+  STATE.indexOf('const tabYtHandle ='),
+  STATE.indexOf('\n', STATE.indexOf('const tabYtHandle =')),
+)
 const slice = (src, name) => {
   const at = src.indexOf(`function ${name}(`)
   expect(at, `${name} not found`).toBeGreaterThan(-1)
@@ -20,7 +26,7 @@ const slice = (src, name) => {
 
 const tab = (over) => ({ id: 'a', twitch: 'alice', kick: '', youtube: '', ...over })
 const muted = (config, where) =>
-  new Function('config', `${PING_MUTE}\nreturn isPingMuted(${JSON.stringify(where)})`)(config)
+  new Function('config', `${YT_HANDLE}\n${PING_MUTE}\nreturn isPingMuted(${JSON.stringify(where)})`)(config)
 
 describe('which lines a muted tab silences', () => {
   test('a muted tab is silent, an unmuted one is not', () => {
@@ -43,6 +49,17 @@ describe('which lines a muted tab silences', () => {
     const two = (a, b) => ({ channels: [tab({ pingMuted: a }), tab({ id: 'a2', pingMuted: b })] })
     expect(muted(two(true, true), { platform: 'twitch', channel: 'alice' })).toBe(true)
     expect(muted(two(true, false), { platform: 'twitch', channel: 'alice' })).toBe(false)
+  })
+  test('one youtube channel stored in two shapes is one channel', () => {
+    const yt = (id, youtube, pingMuted) => ({ id, twitch: '', kick: '', youtube, pingMuted })
+    const where = { tabId: 'a', platform: 'youtube', channel: 'youtube' }
+    const mixed = { channels: [yt('a', '@Name', true), yt('b', 'https://youtube.com/@name', false)] }
+    expect(muted(mixed, where)).toBe(false)
+    const both = { channels: [yt('a', '@Name', true), yt('b', 'https://www.youtube.com/@name', true)] }
+    expect(muted(both, where)).toBe(true)
+  })
+  test.each([['false'], [1], [null], ['true'], [0]])('a synced pingMuted of %p is not muted', (v) => {
+    expect(muted({ channels: [tab({ pingMuted: v })] }, { platform: 'twitch', channel: 'alice' })).toBe(false)
   })
   test('no tab, no channel or a broken list never mutes', () => {
     expect(muted({ channels: [] }, { platform: 'twitch', channel: 'alice' })).toBe(false)
@@ -72,7 +89,7 @@ describe('notifyMention', () => {
     const names = Object.keys(g)
     const notifyMention = new Function(
       ...names,
-      `${PING_MUTE}\n${slice(MENTIONS, 'notifyMention')}\nreturn notifyMention`,
+      `${YT_HANDLE}\n${PING_MUTE}\n${slice(MENTIONS, 'notifyMention')}\nreturn notifyMention`,
     )(...names.map((n) => g[n]))
     return { notifyMention, fired }
   }
@@ -134,6 +151,14 @@ describe('the edit panel row and keeping it', () => {
     const { btn, label } = row(ch)
     expect(label.textContent).toBe('mc_cfg_ping_mute')
     expect(btn.textContent).toBe('mc_cm_off')
+  })
+  test('the button has a name of its own and says whether it is pressed', () => {
+    const ch = tab()
+    const { btn } = row(ch)
+    expect(btn.attrs['aria-label']).toBe('mc_cfg_ping_mute')
+    expect(btn.attrs['aria-pressed']).toBe('false')
+    btn.listeners.click()
+    expect(btn.attrs['aria-pressed']).toBe('true')
   })
   test('pressing it saves the tab muted, again unmuted (false is kept so an unmute beats a stale copy)', () => {
     const ch = tab()

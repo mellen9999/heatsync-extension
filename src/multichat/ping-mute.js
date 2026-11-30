@@ -1,8 +1,9 @@
 // Per-tab ping mute — the one place that answers "should this tab ping?" (the site's tab-ping-mute.js).
 //
 // A muted tab (config.channels[].pingMuted, set in its edit panel, synced with the tab list) still highlights
-// the row and still lands the line in the mentions list; it raises no sound, no title flash, no desktop
-// notice and no screen-reader line. A merged tab is one entry, so a line from any of its platforms is muted.
+// the row and still lands the line in the mentions list; it raises no sound, no title flash and no desktop
+// notice. The screen-reader "mentions only" line still speaks (it is that mode's only output, same as the site).
+// A merged tab is one entry, so a line from any of its platforms is muted.
 //
 // The same channel can sit in two tabs. It is muted only when every tab holding it is muted: one unmuted tab
 // keeps the channel loud, whichever of the two the line happened to arrive in.
@@ -13,7 +14,7 @@ function _pmLegs(ch) {
   return [
     ['twitch', _pmLow(ch.twitch)],
     ['kick', _pmLow(ch.kick)],
-    ['youtube', _pmLow(ch.youtube)],
+    ['youtube', tabYtHandle(ch) || _pmLow(ch.youtube)], // a handle, a full url and "@name" are one channel
   ].filter(([, c]) => c)
 }
 

@@ -1093,6 +1093,7 @@ function makePingMuteRow(ch) {
   btn.style.fontSize = '13px'
   const paint = () => {
     btn.textContent = t(ch.pingMuted === true ? 'mc_cm_on' : 'mc_cm_off')
+    btn.setAttribute('aria-label', t('mc_cfg_ping_mute'))
     btn.setAttribute('aria-pressed', ch.pingMuted === true ? 'true' : 'false')
   }
   paint()

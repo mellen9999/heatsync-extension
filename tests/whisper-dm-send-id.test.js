@@ -28,7 +28,7 @@ function harness(answers) {
     injectInlineNotif: () => {},
     whisperSaveDebounced: () => {},
     sendTwitchWhisper: async () => ({ ok: true }),
-    apiFetch: async (path, o) => {
+    apiFetch: async (_path, o) => {
       sent.push(o.body)
       const a = answers.shift()
       if (a instanceof Error) throw a

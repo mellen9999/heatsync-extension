@@ -72,7 +72,7 @@ function _kickSendOnce(channelId, text, reply = null) {
   })
 }
 
-async function sendKickMessage(kickSlug, text, reply = null) {
+async function sendKickMessage(kickSlug, text, reply = null, sendId = '') {
   const channelId = await resolveKickChannelId(kickSlug)
   if (!channelId) return 'no_channel'
   let lastErr = 'send_failed'
@@ -82,7 +82,10 @@ async function sendKickMessage(kickSlug, text, reply = null) {
   for (let attempt = 0; attempt <= KICK_SEND_RETRY_BACKOFF_MS.length; attempt++) {
     try {
       const resp = await _kickSendOnce(channelId, body, replyRef)
-      if (resp?.ok) return true
+      if (resp?.ok) {
+        if (typeof hsKickSendAck === 'function') hsKickSendAck(kickSlug, resp, sendId, text)
+        return true
+      }
       const err = resp?.error || 'send_failed'
       lastErr = err
       // Reply-shaped send rejected by kick (4xx) → the message itself is fine,

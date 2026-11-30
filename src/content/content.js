@@ -3595,7 +3595,13 @@
     })
       .then((r) => {
         if (r.ok) {
-          sendResponse({ ok: true })
+          // kick answers the POST with the posted message: its id and who sent it. Both are kick's own
+          // word for OUR send (an id to stamp the echo with, the login we post as), never a guess
+          r.json()
+            .then((b) =>
+              sendResponse({ ok: true, messageId: b?.data?.id || null, username: b?.data?.sender?.username || null }),
+            )
+            .catch(() => sendResponse({ ok: true }))
           return
         }
         r.text()

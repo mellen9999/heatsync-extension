@@ -187,6 +187,17 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
   })
 }
 
+// Kick answered our own POST with the posted message: its id (so the echo is stamped with this send's
+// id the moment it lands, whoever kick says sent it) and the login we post as, kick's own word and the
+// only source the kick self name is learned from. The same origin POST an echo would make goes now.
+function hsKickSendAck(slug, ack, sendId, text) {
+  if (ack?.username) setSelfKickName(ack.username)
+  if (!ack?.messageId || !sendId) return
+  hsOriginNote('kick', ack.messageId, sendId)
+  hsWitnessOwnEcho('kick', String(slug).toLowerCase(), ack.messageId, sendId, text)
+  hsOriginRepaint()
+}
+
 // the one DOM patch for "this row is [H] now": the mark span's class, colour, text
 function hsMarkBadgeHeatsync(pb) {
   const hm = platformMark('heatsync')
@@ -228,6 +239,7 @@ function hsOriginLive(msg) {
 }
 
 export {
+  hsKickSendAck,
   hsMarkBadgeHeatsync,
   hsNewSendId,
   hsOriginLive,

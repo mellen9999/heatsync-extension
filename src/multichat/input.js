@@ -182,12 +182,16 @@ function _echoPlatformKey(p) {
   return s || 'unknown'
 }
 
-// Is this row provably someone else's? When this platform's own name is known and the sender is
-// another name, the words matching one of our sends is a coincidence ("gm", "LUL"), not our echo.
-// Unknown self name (cross-origin popout) proves nothing: the text match stands, as it always did.
-function _notOurLine(msg, platform) {
-  const names = platform === 'twitch' || platform === 'kick' ? selfNamesFor(platform) : []
-  return !!(names.length && msg?.user && !names.includes(String(msg.user).toLowerCase()))
+// Is this row provably someone else's? A known self name that is not the sender's says so ("gm" or
+// "LUL" typed by a stranger is a coincidence, not our echo). With an `entry` an UNKNOWN name fails
+// closed: the row is ours only when its message id carries this send's id, so a stranger is never hidden.
+function _notOurLine(msg, platform, entry) {
+  if (platform !== 'twitch' && platform !== 'kick') return false
+  const names = selfNamesFor(platform)
+  if (names.length) return !!(msg?.user && !names.includes(String(msg.user).toLowerCase()))
+  if (!entry) return false
+  if (typeof hsOriginStamp === 'function') hsOriginStamp(msg)
+  return !entry.sendId || msg?.hsSendId !== entry.sendId
 }
 
 // msg (the echo itself, when the caller has it) lets a stranger's identical line pass through without
@@ -195,7 +199,6 @@ function _notOurLine(msg, platform) {
 function isSentEcho(msgText, msgPlatform, msg) {
   const cutoff = Date.now() - SENT_DEDUP_WINDOW
   const platform = _echoPlatformKey(msgPlatform)
-  if (msg && _notOurLine(msg, platform)) return false
   // FIFO oldest-first: each echo is claimed by the OLDEST send that hasn't
   // already taken an echo from THIS platform. The old newest-first scan locked
   // two same-text sends onto one entry, so the 2nd send's only echo was counted
@@ -206,6 +209,7 @@ function isSentEcho(msgText, msgPlatform, msg) {
     // of time order, so one stale entry doesn't mean the rest are stale too.
     if (entry.time < cutoff) continue
     if (!_echoTextMatches(entry, msgText)) continue
+    if (msg && _notOurLine(msg, platform, entry)) continue
     // Claim by PLATFORM, not by a count of expected echoes.
     //
     // The count came from the send targets the extension knew about
@@ -263,7 +267,7 @@ function retroFoldOwnEchoes() {
     if (!_echoTextMatches(entry, m.text)) continue
     // the chat it came from (m.platform is always the origin; the host a send was typed on is m.sentHost)
     const plat = _echoPlatformKey(m.platform || 'twitch')
-    if (_notOurLine(m, plat)) continue // somebody else saying the same words is not a leg of this send
+    if (_notOurLine(m, plat, entry)) continue // somebody else saying the same words is not a leg of this send
     const seen = entry.seenPlatforms || (entry.seenPlatforms = [])
     if (seen.includes(plat)) continue
     seen.push(plat)
@@ -8831,7 +8835,7 @@ async function sendMessage(retry) {
     // Kick-native emotes need their [emote:id:name] wire form — see
     // the law's kick wire. Only the kick leg gets rewritten; twitchText/ytText
     // below still carry the bare words.
-    const kickPromise = sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply)
+    const kickPromise = sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId)
     const twitchPromise = sendToTwitch
       ? getTwitchAuthTokenAsync().then(({ token: tok, username: twitchNick }) =>
           sendIrcMessage(twitchName, twitchText, tok, twitchReplyId, twitchNick),

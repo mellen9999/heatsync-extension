@@ -232,7 +232,9 @@ function isSimulcastLeg(row, m, legs) {
   if (g.plats.has(p)) return false
   const name = String(m.user || '').toLowerCase()
   const self = legIsSelf(m)
-  if (!(name && g.names.has(name)) && !(self && g.self)) return false
+  // one account under two names: kick's row resolves to the twitch id the standing row carries
+  const sameAccount = g.self && !!m._uidTwitch && String(m._uidTwitch) === String(row.userId)
+  if (!(name && g.names.has(name)) && !(self && g.self) && !sameAccount) return false
   g.plats.add(p)
   g.names.add(name)
   g.self ||= self

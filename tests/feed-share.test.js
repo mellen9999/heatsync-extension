@@ -130,7 +130,7 @@ describe('the rows', () => {
     expect(a.feedLinkItems({})).toEqual([])
   })
 
-  function menuLabels(m, sheet) {
+  function menuLabels(m, sheet, auth = true) {
     const a = load({ sheet })
     let shown = null
     const over = {
@@ -138,10 +138,11 @@ describe('the rows', () => {
       showHsCtxMenu: (_x, _y, _h, items) => {
         shown = items
       },
-      hsAuthToken: true,
+      hsAuthToken: auth,
       isOwnFeedPost: () => false,
       feedBookmarks: new Map(),
-      feedReportable: () => false,
+      feedReportable: (p) => auth && !!p.base36_id,
+      feedReportItem: () => ({ label: 'report' }),
       feedLinkItems: a.feedLinkItems,
       isModForSync: () => false,
       isKickModForSync: () => false,
@@ -168,6 +169,17 @@ describe('the rows', () => {
   test("a feed post's menu carries them, after bookmark", () => {
     const l = menuLabels(post, { share: async () => {} })
     expect(l.slice(l.indexOf('bookmark'), l.indexOf('bookmark') + 3)).toEqual(['bookmark', 'copy link', 'share'])
+  })
+  test('signed out: copy link and share stay, report and bookmark go', () => {
+    const l = menuLabels(post, { share: async () => {} }, false)
+    expect(l).toContain('copy link')
+    expect(l).toContain('share')
+    expect(l).not.toContain('report')
+    expect(l).not.toContain('bookmark')
+  })
+  test('signed in: report comes after the link rows', () => {
+    const l = menuLabels(post, { share: async () => {} })
+    expect(l.slice(l.indexOf('bookmark'))).toEqual(['bookmark', 'copy link', 'share', 'report'])
   })
   test('a removed post carries neither', () => {
     const l = menuLabels({ ...post, removed: {} }, { share: async () => {} })

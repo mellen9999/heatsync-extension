@@ -11,6 +11,8 @@ import { join } from 'node:path'
 const read = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
 const PING_MUTE = read('ping-mute.js')
 const MENTIONS = read('mentions.js')
+const STREAMER = read('streamer.js')
+const SOUNDS = read('sounds.js')
 const MGMT = read('channel-mgmt.js')
 // the ext's own youtube handle reader, cut out of the shipped source
 const STATE = read('main-state.js')
@@ -70,28 +72,52 @@ describe('which lines a muted tab silences', () => {
 })
 
 describe('notifyMention', () => {
-  function load(config) {
+  // streamer mode is the real decision (streamer.js carved in), settings hydrated, the mode as given
+  function load(config, { streamerMode = false } = {}) {
     const fired = { sound: 0, flash: 0, notice: 0, sr: 0 }
+    const seen = { audio: 0, body: null }
     const g = {
       config,
+      _settingsHydrated: true,
+      getSetting: (k) => (k === 'hs_streamer_mode' ? streamerMode : false),
+      SFX_CUSTOM: 'custom',
+      SFX_PRESETS: { ping: {} },
+      SFX_THROTTLE_MS: 0,
+      _sfxLast: { mention: 0, rule: 0 },
+      _sfxGetCtx: () => {
+        seen.audio++
+        return null
+      },
       srAnnounceMention: () => fired.sr++,
       document: { hasFocus: () => false },
       mentionSoundWhen: 'away',
       mentionSoundVolume: 0.3,
       mentionTitleFlash: true,
       notificationsEnabled: true,
-      playMentionPing: () => fired.sound++,
+      playMentionPing: () => {
+        fired.sound++
+        return g.sfxPlay({ name: 'ping', volume: 0.3 }, 'mention', false)
+      },
       _titleFlashStart: () => fired.flash++,
       truncateSafe: (s) => s,
       resolveNotifIcon: () => Promise.resolve(''),
-      fireNotification: () => fired.notice++,
+      fireNotification: (_title, body) => {
+        fired.notice++
+        seen.body = body
+      },
     }
     const names = Object.keys(g)
-    const notifyMention = new Function(
+    const real = new Function(
       ...names,
-      `${YT_HANDLE}\n${PING_MUTE}\n${slice(MENTIONS, 'notifyMention')}\nreturn notifyMention`,
+      `let streamerUnknown = false\n${slice(STREAMER, 'streamerOn')}${slice(STREAMER, 'streamerPopupBody')}${slice(STREAMER, 'streamerSoundMuted')}${SOUNDS.slice(SOUNDS.indexOf('async function sfxPlay('), SOUNDS.indexOf('\n}\n', SOUNDS.indexOf('async function sfxPlay(')) + 3)}\nreturn { streamerOn, streamerPopupBody, streamerSoundMuted, sfxPlay }`,
     )(...names.map((n) => g[n]))
-    return { notifyMention, fired }
+    Object.assign(g, real)
+    const names2 = Object.keys(g)
+    const notifyMention = new Function(
+      ...names2,
+      `${YT_HANDLE}\n${PING_MUTE}\n${slice(MENTIONS, 'notifyMention')}\nreturn notifyMention`,
+    )(...names2.map((n) => g[n]))
+    return { notifyMention, fired, seen }
   }
   const line = { user: 'bob', text: 'hi @me', platform: 'twitch', channel: 'alice' }
   const settle = () => new Promise((r) => setTimeout(r, 0))
@@ -120,6 +146,21 @@ describe('notifyMention', () => {
     notifyMention({ ...line, channel: 'bob2' })
     await settle()
     expect(fired.sound).toBe(1)
+  })
+  test('streamer mode on: an unmuted tab makes no sound and its popup has no body', async () => {
+    const { notifyMention, fired, seen } = load({ channels: [tab()] }, { streamerMode: true })
+    notifyMention(line)
+    await settle()
+    expect(seen.audio).toBe(0)
+    expect(fired.notice).toBe(1)
+    expect(seen.body).toBe('')
+  })
+  test('streamer mode off: the same mention reaches the audio engine and its popup carries the words', async () => {
+    const { notifyMention, seen } = load({ channels: [tab()] })
+    notifyMention(line)
+    await settle()
+    expect(seen.audio).toBe(1)
+    expect(seen.body).toBe('hi @me')
   })
 })
 

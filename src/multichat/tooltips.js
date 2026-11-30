@@ -1797,7 +1797,7 @@ function ensureLinkTooltip() {
 let _linkTargetEl = null
 
 function showLinkTooltip(e, url) {
-  if (!linksEnabled || !linkPreviewsEnabled || !url) return
+  if (!linksEnabled || !linkPreviewsEnabled || !url || streamerOn()) return
   _linkHoverUrl = url
   _linkTargetEl = e.target.closest('.hs-mc-link') || e.target
   const tip = ensureLinkTooltip()

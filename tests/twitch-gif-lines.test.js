@@ -78,9 +78,10 @@ return { extractChatEmbed, chatEmbedForUrl }`,
     'chatEmbedForUrl',
     'hsChatGifs',
     'hsGifsOf',
+    'streamerOn',
     `${sliceFn(MESSAGES, 'appendRowMedia')}${sliceFn(MESSAGES, 'foldEmbeddedMediaUrl')}
 return { appendRowMedia }`,
-  )(doc, images, true, embed.extractChatEmbed, embed.chatEmbedForUrl, hsChatGifs, gifs.hsGifsOf)
+  )(doc, images, true, embed.extractChatEmbed, embed.chatEmbedForUrl, hsChatGifs, gifs.hsGifsOf, () => false)
   // hsGifPaint is the module's own: the late event calls it through the scope that holds appendRowMedia
   const rig = { doc, pane, ring, ...gifs, appendRowMedia: lines.appendRowMedia }
 

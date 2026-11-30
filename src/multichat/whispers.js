@@ -890,12 +890,15 @@ function renderWhispersTab() {
     // — route through highlightMentionsInHtml (skipMentions=true avoids the
     // double-anchor bug) exactly like the live sender path, so its HS-paint →
     // 7TV → color precedence + twitch-space id-guard are reused, not duplicated.
-    const whisperBody = highlightHashtagsInHtml(
-      highlightMentionsInHtml(
-        processEmotes(escapeHtml(m.text), null, null, undefined, undefined, true, null, hsAnyChannelEmotes()),
-        m.platform,
-      ),
-    )
+    // streamer mode: who and when stay, the words are held (m.text stays whole)
+    const whisperBody = streamerHidesWords()
+      ? streamerHeldHtml()
+      : highlightHashtagsInHtml(
+          highlightMentionsInHtml(
+            processEmotes(escapeHtml(m.text), null, null, undefined, undefined, true, null, hsAnyChannelEmotes()),
+            m.platform,
+          ),
+        )
     // Reply affordance — clicking arms /r at the input so nobody has to
     // remember the command ("I keep forgetting to type /r"). Keyed per row:
     // replying to an older conversation retargets lastWhisperKey to it.

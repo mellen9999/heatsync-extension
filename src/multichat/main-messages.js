@@ -312,7 +312,8 @@ function buildMessageDiv(m, tabId) {
     const failMark = m.failed
       ? ` <span class="hs-cmd-mark hs-cmd-fail">${escapeHtml(`✗${m.error ? ` ${m.error}` : ''}`)}</span>`
       : ''
-    div.innerHTML = `${tsSpan}${label}${platBadge}${dirPair}: ${m._renderedHtml}${failMark}`
+    // streamer mode: who and when stay, the words do not (drawn here, so m._renderedHtml keeps them)
+    div.innerHTML = `${tsSpan}${label}${platBadge}${dirPair}: ${streamerHidesWords() ? streamerHeldHtml() : m._renderedHtml}${failMark}`
     // Clickable rows must obey the universal hover invert like every other
     // control. role="button" isn't an option — the row contains anchors
     // (@mentions), so it'd nest interactive-in-interactive; the data attribute
@@ -320,7 +321,7 @@ function buildMessageDiv(m, tabId) {
     div.dataset.hsClickable = ''
     div.style.cursor = 'pointer'
     div.addEventListener('click', (e) => {
-      if (e.target.closest('a, .hs-mc-emote')) return
+      if (e.target.closest('a, .hs-mc-emote, .hs-streamer-show')) return
       switchTab('whispers')
     })
     return div
@@ -1067,6 +1068,7 @@ function buildMessageDiv(m, tabId) {
 function appendRowMedia(div, m) {
   if (
     !mediaEmbedsEnabled ||
+    streamerOn() ||
     m.cleared ||
     !m.text ||
     m.type === 'usernotice' ||

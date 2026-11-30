@@ -560,8 +560,10 @@ const HsNotifs = (() => {
       who.textContent = data.user || '?'
       if (data.color) who.style.color = data.color
       const count = data._count | 0
+      // streamer mode: who it is from, never the words
       const snippet = String(data.text || '').slice(0, 80)
-      el.append(who, ` ${t('mc_notif_whispered', [snippet])}${count > 1 ? ` ×${count}` : ''}`)
+      const said = streamerHidesWords() ? ` · ${streamerHeldText()}` : ` ${t('mc_notif_whispered', [snippet])}`
+      el.append(who, `${said}${count > 1 ? ` ×${count}` : ''}`)
       el.addEventListener('click', () => {
         try {
           if (typeof switchTab === 'function') switchTab('whispers')

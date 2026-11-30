@@ -2582,7 +2582,7 @@ async function handleMessage(message, sender, sendResponse) {
     // Fire a browser notification if the user has hs_notifications enabled.
     // Show the mention author's pfp (their face), falling back to the logo.
     browser.storage.local
-      .get('hs_notifications')
+      .get(['hs_notifications', 'hs_streamer_mode'])
       .then(async (data) => {
         if (!data.hs_notifications) return
         if (!browser.notifications) return
@@ -2594,7 +2594,8 @@ async function handleMessage(message, sender, sendResponse) {
             type: 'basic',
             iconUrl,
             title: message.username || 'mention',
-            message: message.text || '',
+            // streamer mode (hs_streamer_mode, this browser only): who said it, never the words
+            message: data.hs_streamer_mode === true ? '' : message.text || '',
           })
           .catch(() => {})
       })

@@ -348,6 +348,8 @@ async function sfxPlay(spec, bucket, preview) {
   if (!(volume > 0)) return 'silent'
   const custom = spec.name === SFX_CUSTOM
   if (!custom && !SFX_PRESETS[spec.name]) return 'silent'
+  // streamer mode holds every chat sound unless kept; a preview is a person pressing play
+  if (!preview && streamerSoundMuted()) return 'silent'
   if (!preview) {
     const now = Date.now()
     if (now - _sfxLast[bucket] < SFX_THROTTLE_MS) return 'throttled'

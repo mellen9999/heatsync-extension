@@ -114,6 +114,7 @@ let importN = 0
 async function fresh() {
   // a new module instance each time: the context, rate limits and decoded-file
   // cache are module state, and a test must not inherit the last one's
+  globalThis.streamerSoundMuted = () => false // streamer mode is its own file (tests/streamer-mode.test.js)
   return import(`../src/multichat/sounds.js?case=${++importN}`)
 }
 

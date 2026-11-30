@@ -122,6 +122,7 @@ describe('notifyMention + the mention sound setting', () => {
       fireNotification: (title, body) => calls.fired.push([title, body]),
       srAnnounceMention: (m) => calls.sr.push(m),
       isPingMuted: () => false,
+      streamerPopupBody: (b) => b,
     }
     const api = new Function(
       ...Object.keys(g),

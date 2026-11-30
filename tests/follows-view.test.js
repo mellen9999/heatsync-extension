@@ -4,7 +4,7 @@ import { mainSource } from './main-src.js'
 
 const rd = (f) => readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')
 const F = new Function(
-  `${rd('follows-view.js')}\nreturn { followsAbbrev, followsUptime, followsNormalize, followsWatchUrl }`,
+  `${rd('list-panel.js')}\n${rd('follows-view.js')}\nreturn { followsAbbrev, followsUptime, followsNormalize, followsWatchUrl }`,
 )()
 
 describe('follows view', () => {

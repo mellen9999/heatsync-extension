@@ -74,95 +74,34 @@ function followsWatch(f) {
 }
 
 function openFollowsView() {
-  const page = document.createElement('div')
-  page.className = 'hs-fl'
-  const head = document.createElement('div')
-  head.className = 'hs-fl-head'
-  const title = document.createElement('span')
-  title.className = 'hs-fl-title'
-  title.textContent = t('mc_follows_title')
-  const count = document.createElement('span')
-  count.className = 'hs-fl-count'
-  head.append(title, count)
-  const list = document.createElement('div')
-  list.className = 'hs-fl-list'
-  const hint = document.createElement('div')
-  hint.className = 'hs-fl-hint'
-  hint.textContent = t('mc_follows_hint')
-  page.append(head, list, hint)
-
-  let sel = 0
-  const render = () => {
-    count.textContent = t('mc_follows_count', [String(followsSnap.length)])
-    sel = Math.min(sel, Math.max(0, followsSnap.length - 1))
-    if (!followsSnap.length) {
-      const none = document.createElement('div')
-      none.className = 'hs-fl-note'
-      none.textContent = t('mc_follows_empty')
-      list.replaceChildren(none)
-      return
-    }
-    list.replaceChildren(
-      ...followsSnap.map((f, i) => {
-        const row = document.createElement('div')
-        row.className = `hs-fl-row${i === sel ? ' hs-fl-sel' : ''}`
-        const cell = (cls, text) => {
-          const s = document.createElement('span')
-          s.className = cls
-          s.textContent = text
-          return s
-        }
-        row.append(
-          cell(`hs-fl-plat hs-fl-${f.platform}`, f.platform === 'youtube' ? 'y' : f.platform[0]),
-          cell('hs-fl-name', f.name),
-          cell('hs-fl-game', f.game),
-          cell('hs-fl-up', followsUptime(f.startedAt)),
-          cell('hs-fl-views', followsAbbrev(f.viewers)),
-        )
-        // a click selects; a click on the selected row opens it, like Enter. Not a dblclick: a finger has
-        // none (a second tap in a beat is a zoom), and a double-click is these two clicks anyway.
-        row.addEventListener('click', () => {
-          if (i === sel) {
-            closeIt(true)
-            followsOpenChat(f)
-            return
-          }
-          sel = i
-          render()
-        })
-        return row
-      }),
-    )
-    list.children[sel]?.scrollIntoView?.({ block: 'nearest' })
-  }
-  const onKey = (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey) return
-    const move = e.key === 'j' || e.key === 'ArrowDown' ? 1 : e.key === 'k' || e.key === 'ArrowUp' ? -1 : 0
-    if (move) {
-      sel = Math.max(0, Math.min(followsSnap.length - 1, sel + move))
-      render()
-    } else if (e.key === 'Enter' && followsSnap[sel]) {
-      closeIt(true)
-      followsOpenChat(followsSnap[sel])
-    } else if (e.key === 'w' && followsSnap[sel]) {
-      followsWatch(followsSnap[sel])
-    } else return
-    e.preventDefault()
-    e.stopPropagation()
-  }
-  const panel = hsPanePanelOpenWith({
-    label: t('mc_follows_title'),
-    body: page,
-    buttons: [],
-    onKey,
+  const lp = hsListPanel({
+    title: t('mc_follows_title'),
+    hint: t('mc_follows_hint'),
+    rows: () => followsSnap,
+    count: () => t('mc_follows_count', [String(followsSnap.length)]),
+    note: () => t('mc_follows_empty'),
+    row: (f) => [
+      hsListCell(`hs-fl-plat hs-fl-${f.platform}`, f.platform === 'youtube' ? 'y' : f.platform[0]),
+      hsListCell('hs-fl-name', f.name),
+      hsListCell('hs-fl-game', f.game),
+      hsListCell('hs-fl-up', followsUptime(f.startedAt)),
+      hsListCell('hs-fl-views', followsAbbrev(f.viewers)),
+    ],
+    onEnter: (f) => {
+      lp?.close(true)
+      followsOpenChat(f)
+    },
+    onKey: (e, f) => {
+      if (e.key !== 'w' || !f) return false
+      followsWatch(f)
+      return true
+    },
     onDone: () => {
       followsRefresh = null
     },
   })
-  if (!panel) return false
-  const closeIt = (restoreRow) => activePanePanel?.finish(false, restoreRow)
-  followsRefresh = render
-  render()
+  if (!lp) return false
+  followsRefresh = lp.render
   return true
 }
 

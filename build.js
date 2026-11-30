@@ -900,6 +900,7 @@ const MULTICHAT_MODULES = [
   'dm-delete.js',
   'chat-lock.js',
   'emoji-tab.js',
+  'list-panel.js',
   'follows-view.js',
   'saved-view.js',
   'self-identity.js',

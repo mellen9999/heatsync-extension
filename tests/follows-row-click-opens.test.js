@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { Window } from 'happy-dom'
 
 const SRC = readFileSync(new URL('../src/multichat/follows-view.js', import.meta.url), 'utf8')
+const LIST = readFileSync(new URL('../src/multichat/list-panel.js', import.meta.url), 'utf8')
 const any = new Proxy(() => {}, { get: (_t, k) => (k === Symbol.toPrimitive ? () => '' : any), apply: () => undefined })
 const scopeOf = (own) =>
   new Proxy(own, {
@@ -42,7 +43,9 @@ function open(snapshot) {
       },
     },
   }
-  const run = new Function('scope', `with (scope) { ${SRC}\nreturn { openFollowsView, followsSet } }`)(scopeOf(own))
+  const run = new Function('scope', `with (scope) { ${LIST}\n${SRC}\nreturn { openFollowsView, followsSet } }`)(
+    scopeOf(own),
+  )
   run.followsSet(snapshot)
   run.openFollowsView()
   const rows = () => [...doc.querySelectorAll('.hs-fl-row')]

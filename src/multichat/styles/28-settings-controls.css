@@ -1,0 +1,52 @@
+    /* one law for the whole family of settings controls, the same as the site's settings page: a black cell, white
+       border and ink; hover, press, keyboard focus and the chosen one are a white plate with black ink; disabled is
+       #808080 ink on a #444444 border, no fill. A select is the same cell. */
+    .hs-mc-set-scope-btn:focus-visible,
+    .hs-mc-set-scope-btn:active,
+    .hs-mc-pagedefaults-btn:focus-visible,
+    .hs-mc-pagedefaults-btn:active,
+    .hs-mc-set-subtab:focus-visible,
+    .hs-mc-set-subtab:active,
+    .hs-mc-size-btn:focus-visible,
+    .hs-mc-size-btn:active {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #fff !important;
+      outline: none;
+    }
+    .hs-mc-settings-btn:disabled,
+    .hs-mc-defaults-btn:disabled,
+    .hs-mc-set-scope-btn:disabled,
+    .hs-mc-pagedefaults-btn:disabled,
+    .hs-mc-set-subtab:disabled,
+    .hs-mc-size-btn:disabled,
+    .hs-mc-set-subtab-body :is(button, select):disabled,
+    .hs-mc-locale-select:disabled,
+    .hs-mc-chform :is(button, select):disabled {
+      background: #000 !important;
+      color: var(--hs-dim) !important;
+      border: 1px solid var(--hs-zebra) !important;
+      cursor: not-allowed;
+    }
+    .hs-mc-set-subtab-body select,
+    .hs-mc-locale-select {
+      background: #000 !important; /* the filter editors' inline style is a white plate */
+      color: #fff !important;
+      border: 1px solid #fff;
+      border-radius: 0;
+    }
+    .hs-mc-set-subtab-body select:hover,
+    .hs-mc-set-subtab-body select:focus,
+    .hs-mc-set-subtab-body select:active,
+    .hs-mc-locale-select:hover,
+    .hs-mc-locale-select:focus,
+    .hs-mc-locale-select:active {
+      background: #fff !important;
+      color: #000 !important;
+      outline: none;
+    }
+    .hs-mc-set-subtab-body select option,
+    .hs-mc-locale-select option {
+      background: #000;
+      color: #fff;
+    }

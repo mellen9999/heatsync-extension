@@ -10,7 +10,7 @@ const ROOT = join(import.meta.dir, '..')
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '')
 const read = (...p) => strip(readFileSync(join(ROOT, ...p), 'utf8'))
 const styles = read('src', 'multichat', 'styles', '14-interactive-controls.css')
-const law = read('src', 'multichat', 'styles', '27-send-status.css')
+const law = read('src', 'multichat', 'styles', '28-settings-controls.css')
 const popup = read('chrome', 'popup.html')
 
 // the declaration block of the rule whose selector list is exactly `sel`

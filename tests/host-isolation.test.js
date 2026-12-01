@@ -114,3 +114,12 @@ describe('what a host reset flattens inside the panel is said again', () => {
     expect(css).toMatch(/#hs-mc-container :is\(em, i\) \{\s*font-style:\s*italic;/)
   })
 })
+
+describe('our own labels carry no colour emoji', () => {
+  test('the highlighted-message label uses a text glyph, not U+2728 (it drew as a colour emoji)', () => {
+    const m = readFileSync(join(SRC, 'multichat', 'main-messages.js'), 'utf8')
+    const line = /hs-mc-highlight-label">([^<]*)</.exec(m)?.[1] ?? ''
+    expect(line).not.toMatch(/\\u2728|✨/)
+    expect(line).toMatch(/\\u2605/)
+  })
+})

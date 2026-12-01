@@ -929,7 +929,7 @@ function buildMessageDiv(m, tabId) {
       ? `<span class="hs-mc-system-text hs-row-label hs-mc-redeem-label">\u25C6 ${escapeHtml(reward.title)} \u00B7 ${t('mc_main_redeem_pts', [Number(reward.cost).toLocaleString()])}</span>`
       : `<span class="hs-mc-system-text hs-row-label hs-mc-redeem-label">\u25C6 ${t('mc_main_redeem_label')}</span>`
   } else if (m.isHighlighted) {
-    redeemLabel = `<span class="hs-mc-system-text hs-row-label hs-mc-highlight-label">\u2728 ${t('mc_main_highlighted')}</span>`
+    redeemLabel = `<span class="hs-mc-system-text hs-row-label hs-mc-highlight-label">\u2605 ${t('mc_main_highlighted')}</span>`
   }
   // First-message rows said what they were with COLOUR ALONE — a magenta bar
   // for a channel-first, a faint inset glow for a session-first. Nobody can

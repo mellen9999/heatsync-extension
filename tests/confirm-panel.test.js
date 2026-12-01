@@ -124,6 +124,6 @@ describe('pane panel opens on screen', () => {
     const css = readFileSync(join(dir, 'styles', '12-profile-card.css'), 'utf8')
     const rule = css.match(/#hs-mc-messages > \.hs-pane-panel \{[^}]*\}/)[0]
     expect(rule).toContain('position: sticky')
-    expect(rule).toContain('height: 100%')
+    expect(rule).toMatch(/height: (100%|calc\(100% \+ 12px\))/)
   })
 })

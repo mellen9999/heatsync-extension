@@ -553,7 +553,7 @@
       display: inline-block;
       color: var(--hs-gold);
       font-size: 13px;
-      border: 1px solid var(--hs-gold);
+      background: #000000;
       padding: 0 4px;
     }
     .hs-mc-automod-body {
@@ -564,19 +564,23 @@
     .hs-mc-automod-sender { font-weight: 700; color: #fff; }
     .hs-mc-automod-text { color: #ffffff; }
     .hs-mc-automod-actions { margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+    /* a black cutout on the filled row, no outline; the word wears its meaning's colour */
     .hs-mc-automod-btn {
       background: #000;
-      color: #fff;
-      border: 1px solid var(--hs-gold);
+      color: var(--hs-ok);
+      border: 0;
       font: 13px/18px monospace;
       padding: 1px 8px;
       cursor: pointer;
       user-select: none;
     }
+    .hs-mc-automod-deny { color: var(--hs-danger); }
     .hs-mc-automod-btn:hover,
-    .hs-mc-automod-btn:active { background: #fff; color: #000; }
+    .hs-mc-automod-btn:active,
+    .hs-mc-automod-btn:focus-visible { background: #fff; color: #000; outline: none; }
+    @media (pointer: coarse) { .hs-mc-automod-btn { min-height: 32px; padding: 0 12px; } }
     .hs-mc-automod-status { font-size: 13px; color: var(--hs-gold); }
-    .hs-mc-automod-status.hs-mc-automod-err { color: var(--hs-danger); }
+    .hs-mc-automod-status.hs-mc-automod-err { color: var(--hs-danger); background: #000000; padding: 0 4px; }
     .hs-mc-redeem-label {
       color: var(--hs-plat-twitch);
       font-size: 13px;

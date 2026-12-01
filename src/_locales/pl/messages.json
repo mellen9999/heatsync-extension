@@ -4399,7 +4399,7 @@
     "message": "eksportuj jako .json"
   },
   "mc_logs_public": {
-    "message": "archiwum publiczne ↗"
+    "message": "archiwum publiczne ↗︎"
   },
   "mc_logs_public_title": {
     "message": "otwórz publiczny log czatu #$CHANNEL$ na heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "wyczyść"
   },
   "cs_poll": {
-    "message": "📊 ankieta · "
+    "message": "ankieta · "
   },
   "cs_prediction": {
-    "message": "🎯 predykcja · "
+    "message": "predykcja · "
   },
   "cs_active": {
     "message": "(aktywna)"
@@ -6589,13 +6589,13 @@
     "message": "pokazuje godzinę przy każdej wiadomości"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "wskaż wiadomość i kliknij ↪, by odpowiedzieć"
+    "message": "wskaż wiadomość i kliknij ↪︎, by odpowiedzieć"
   },
   "mc_tour_vi_tip": {
     "message": "klawisze vim dla pola wiadomości: esc porusza, i znów pisze. pomiń, jeśli vim jest dla ciebie nowy"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m i ⛔ pojawiają się, gdy wskażesz wiadomość. więcej przycisków wybierzesz w ustawieniach"
+    "message": "x, 10m i ⊘ pojawiają się, gdy wskażesz wiadomość. więcej przycisków wybierzesz w ustawieniach"
   },
   "mc_tour_more": {
     "message": "więcej w ustawieniach →"
@@ -7435,7 +7435,7 @@
     "message": "ustawienia"
   },
   "mc_tour_settings_d": {
-    "message": "przycisk ⚙. pod ? jest pomoc, sprawdzanie logowania i ta wycieczka jeszcze raz"
+    "message": "przycisk ⚙︎. pod ? jest pomoc, sprawdzanie logowania i ta wycieczka jeszcze raz"
   },
   "mc_tour_switches_t": {
     "message": "te są na początku wyłączone. kliknij, żeby włączyć"

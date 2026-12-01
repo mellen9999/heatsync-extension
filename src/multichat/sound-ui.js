@@ -100,7 +100,7 @@ function sfxRuleFormHtml(vol, keptName) {
     `<input type="range" class="hs-mc-set-range" data-fr-field="vol" min="0" max="100" step="5" value="${shown}" style="width:70px" title="${escapeHtml(t('mc_sfx_volume'))}">` +
     `<span class="hs-mc-set-range-val">${shown}</span>` +
     `<button data-fr-action="pick" style="${FR_BTN};max-width:${SFX_PICK_CH}ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(t('mc_sfx_note'))}">${escapeHtml(sfxPickLabel(keptName))}</button>` +
-    `<button data-fr-action="preview" style="${FR_BTN};padding:1px 4px" title="${escapeHtml(t('mc_sfx_play'))}">▶</button>`
+    `<button data-fr-action="preview" style="${FR_BTN};padding:1px 4px" title="${escapeHtml(t('mc_sfx_play'))}">▶︎</button>`
   )
 }
 
@@ -179,7 +179,7 @@ function sfxMentionRow(def) {
       // a file name can be any length and is cut to fit; "no file yet" is ours and never is
       `<span class="hs-mc-set-range-val" style="min-width:0;${name ? 'max-width:110px;' : ''}overflow:hidden;text-overflow:ellipsis;white-space:nowrap"${name ? ` title="${escapeHtml(name)}"` : ''}>${escapeHtml(name || t('mc_sfx_none'))}</span>` +
       `<button data-sfx-action="pick" style="${FR_BTN}">${escapeHtml(t('mc_sfx_pick'))}</button>` +
-      `<button data-sfx-action="play" style="${FR_BTN};padding:1px 4px" title="${escapeHtml(t('mc_sfx_play'))}">▶</button>` +
+      `<button data-sfx-action="play" style="${FR_BTN};padding:1px 4px" title="${escapeHtml(t('mc_sfx_play'))}">▶︎</button>` +
       (name
         ? hsXButtonHtml(
             'hs-x-inline',

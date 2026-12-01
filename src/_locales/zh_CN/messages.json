@@ -4399,7 +4399,7 @@
     "message": "导出为 .json"
   },
   "mc_logs_public": {
-    "message": "公开存档 ↗"
+    "message": "公开存档 ↗︎"
   },
   "mc_logs_public_title": {
     "message": "在 heatsync.org 打开 #$CHANNEL$ 的公开聊天记录",
@@ -6010,10 +6010,10 @@
     "message": "清除"
   },
   "cs_poll": {
-    "message": "📊 投票 · "
+    "message": "投票 · "
   },
   "cs_prediction": {
-    "message": "🎯 预测 · "
+    "message": "预测 · "
   },
   "cs_active": {
     "message": "（进行中）"
@@ -6589,13 +6589,13 @@
     "message": "在每条消息旁显示时间"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "把鼠标指向消息，点 ↪ 即可回复"
+    "message": "把鼠标指向消息，点 ↪︎ 即可回复"
   },
   "mc_tour_vi_tip": {
     "message": "消息框的 vim 按键：esc 移动，i 继续输入。不熟悉 vim 就跳过"
   },
   "mc_tour_mod_tip": {
-    "message": "指向消息时会出现 x、10m 和 ⛔。更多按钮可在设置里选"
+    "message": "指向消息时会出现 x、10m 和 ⊘。更多按钮可在设置里选"
   },
   "mc_tour_more": {
     "message": "更多在设置里 →"
@@ -7435,7 +7435,7 @@
     "message": "设置"
   },
   "mc_tour_settings_d": {
-    "message": "⚙ 按钮。里面的 ? 有帮助、登录检查和再看一遍这个导览"
+    "message": "⚙︎ 按钮。里面的 ? 有帮助、登录检查和再看一遍这个导览"
   },
   "mc_tour_switches_t": {
     "message": "这些一开始是关的。点一下就能打开"

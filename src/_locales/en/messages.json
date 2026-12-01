@@ -4416,7 +4416,7 @@
     "message": "export as .json"
   },
   "mc_logs_public": {
-    "message": "public archive ↗"
+    "message": "public archive ↗︎"
   },
   "mc_logs_public_title": {
     "message": "open #$CHANNEL$'s public chat log on heatsync.org",
@@ -6028,10 +6028,10 @@
     "message": "clear"
   },
   "cs_poll": {
-    "message": "📊 poll · "
+    "message": "poll · "
   },
   "cs_prediction": {
-    "message": "🎯 prediction · "
+    "message": "prediction · "
   },
   "cs_active": {
     "message": "(active)"
@@ -6607,13 +6607,13 @@
     "message": "show the time next to every message"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "point at a message, then click ↪ to reply to it"
+    "message": "point at a message, then click ↪︎ to reply to it"
   },
   "mc_tour_vi_tip": {
     "message": "vim keys for the message box: esc moves around, i types again. skip it if vim is new to you"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m and ⛔ pop up when you point at a message. pick more in settings"
+    "message": "x, 10m and ⊘ pop up when you point at a message. pick more in settings"
   },
   "mc_tour_more": {
     "message": "more in settings →"
@@ -7454,7 +7454,7 @@
     "message": "settings"
   },
   "mc_tour_settings_d": {
-    "message": "the ⚙ button. ? inside has help, your sign-in checks and this tour again"
+    "message": "the ⚙︎ button. ? inside has help, your sign-in checks and this tour again"
   },
   "mc_tour_switches_t": {
     "message": "these start off. click one to turn it on"

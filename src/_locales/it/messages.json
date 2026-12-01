@@ -4399,7 +4399,7 @@
     "message": "esporta come .json"
   },
   "mc_logs_public": {
-    "message": "archivio pubblico ↗"
+    "message": "archivio pubblico ↗︎"
   },
   "mc_logs_public_title": {
     "message": "apri il log chat pubblico di #$CHANNEL$ su heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "cancella"
   },
   "cs_poll": {
-    "message": "📊 sondaggio · "
+    "message": "sondaggio · "
   },
   "cs_prediction": {
-    "message": "🎯 predizione · "
+    "message": "predizione · "
   },
   "cs_active": {
     "message": "(attivo)"
@@ -6589,13 +6589,13 @@
     "message": "mostra l'ora accanto a ogni messaggio"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "punta un messaggio e clicca ↪ per rispondere"
+    "message": "punta un messaggio e clicca ↪︎ per rispondere"
   },
   "mc_tour_vi_tip": {
     "message": "tasti vim per la casella del messaggio: esc ti sposta, i scrive di nuovo. salta se vim è nuovo per te"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m e ⛔ compaiono quando punti un messaggio. altri pulsanti nelle impostazioni"
+    "message": "x, 10m e ⊘ compaiono quando punti un messaggio. altri pulsanti nelle impostazioni"
   },
   "mc_tour_more": {
     "message": "altro nelle impostazioni →"
@@ -7435,7 +7435,7 @@
     "message": "impostazioni"
   },
   "mc_tour_settings_d": {
-    "message": "il pulsante ⚙. dentro, ? ha l'aiuto, i controlli degli accessi e di nuovo questo tour"
+    "message": "il pulsante ⚙︎. dentro, ? ha l'aiuto, i controlli degli accessi e di nuovo questo tour"
   },
   "mc_tour_switches_t": {
     "message": "questi partono spenti. clicca su uno per accenderlo"

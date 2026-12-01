@@ -4399,7 +4399,7 @@
     "message": ".json으로 내보내기"
   },
   "mc_logs_public": {
-    "message": "공개 아카이브 ↗"
+    "message": "공개 아카이브 ↗︎"
   },
   "mc_logs_public_title": {
     "message": "heatsync.org에서 #$CHANNEL$의 공개 채팅 로그 열기",
@@ -6010,10 +6010,10 @@
     "message": "지우기"
   },
   "cs_poll": {
-    "message": "📊 투표 · "
+    "message": "투표 · "
   },
   "cs_prediction": {
-    "message": "🎯 예측 · "
+    "message": "예측 · "
   },
   "cs_active": {
     "message": "(진행 중)"
@@ -6589,13 +6589,13 @@
     "message": "모든 메시지 옆에 시간을 보여줘요"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "메시지에 마우스를 올리고 ↪ 를 클릭하면 답장해요"
+    "message": "메시지에 마우스를 올리고 ↪︎ 를 클릭하면 답장해요"
   },
   "mc_tour_vi_tip": {
     "message": "메시지 입력칸용 vim 키: esc로 이동, i로 다시 입력. vim이 낯설면 건너뛰세요"
   },
   "mc_tour_mod_tip": {
-    "message": "메시지에 마우스를 올리면 x, 10m, ⛔ 가 나타나요. 더 많은 버튼은 설정에서 고르세요"
+    "message": "메시지에 마우스를 올리면 x, 10m, ⊘ 가 나타나요. 더 많은 버튼은 설정에서 고르세요"
   },
   "mc_tour_more": {
     "message": "설정에서 더 보기 →"
@@ -7435,7 +7435,7 @@
     "message": "설정"
   },
   "mc_tour_settings_d": {
-    "message": "⚙ 버튼이에요. 안의 ? 에 도움말, 로그인 확인, 이 투어가 있어요"
+    "message": "⚙︎ 버튼이에요. 안의 ? 에 도움말, 로그인 확인, 이 투어가 있어요"
   },
   "mc_tour_switches_t": {
     "message": "이 스위치들은 꺼져 있어요. 눌러서 켜요"

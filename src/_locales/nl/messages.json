@@ -4399,7 +4399,7 @@
     "message": "exporteren als .json"
   },
   "mc_logs_public": {
-    "message": "openbaar archief ↗"
+    "message": "openbaar archief ↗︎"
   },
   "mc_logs_public_title": {
     "message": "open het openbare chatlog van #$CHANNEL$ op heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "wissen"
   },
   "cs_poll": {
-    "message": "📊 poll · "
+    "message": "poll · "
   },
   "cs_prediction": {
-    "message": "🎯 voorspelling · "
+    "message": "voorspelling · "
   },
   "cs_active": {
     "message": "(actief)"
@@ -6589,13 +6589,13 @@
     "message": "toont de tijd naast elk bericht"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "wijs naar een bericht en klik op ↪ om te antwoorden"
+    "message": "wijs naar een bericht en klik op ↪︎ om te antwoorden"
   },
   "mc_tour_vi_tip": {
     "message": "vim-toetsen voor het berichtvak: esc beweegt, i typt weer. sla over als vim nieuw voor je is"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m en ⛔ verschijnen als je naar een bericht wijst. meer knoppen vind je in instellingen"
+    "message": "x, 10m en ⊘ verschijnen als je naar een bericht wijst. meer knoppen vind je in instellingen"
   },
   "mc_tour_more": {
     "message": "meer in instellingen →"
@@ -7435,7 +7435,7 @@
     "message": "instellingen"
   },
   "mc_tour_settings_d": {
-    "message": "de ⚙-knop. de ? daarin heeft hulp, je inlogcontroles en deze rondleiding nog eens"
+    "message": "de ⚙︎-knop. de ? daarin heeft hulp, je inlogcontroles en deze rondleiding nog eens"
   },
   "mc_tour_switches_t": {
     "message": "deze staan eerst uit. klik op een schakelaar om hem aan te zetten"

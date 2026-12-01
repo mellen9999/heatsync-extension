@@ -17,7 +17,9 @@ test('allow / deny are black cutouts with no outline, the word in its meaning co
 })
 
 test('hover, focus and press invert to white with black text', () => {
-  const m = css.match(/\.hs-mc-automod-btn:hover,\s*\.hs-mc-automod-btn:active,\s*\.hs-mc-automod-btn:focus-visible\s*\{([^}]*)\}/)
+  const m = css.match(
+    /\.hs-mc-automod-btn:hover,\s*\.hs-mc-automod-btn:active,\s*\.hs-mc-automod-btn:focus-visible\s*\{([^}]*)\}/,
+  )
   expect(m).not.toBeNull()
   expect(m[1]).toMatch(/background:\s*#fff/)
   expect(m[1]).toMatch(/color:\s*#000/)

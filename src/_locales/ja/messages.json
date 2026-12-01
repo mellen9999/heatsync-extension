@@ -4399,7 +4399,7 @@
     "message": ".json でエクスポート"
   },
   "mc_logs_public": {
-    "message": "公開アーカイブ ↗"
+    "message": "公開アーカイブ ↗︎"
   },
   "mc_logs_public_title": {
     "message": "heatsync.org で #$CHANNEL$ の公開チャットログを開く",
@@ -6010,10 +6010,10 @@
     "message": "クリア"
   },
   "cs_poll": {
-    "message": "📊 投票 · "
+    "message": "投票 · "
   },
   "cs_prediction": {
-    "message": "🎯 予測 · "
+    "message": "予測 · "
   },
   "cs_active": {
     "message": "(進行中)"
@@ -6589,13 +6589,13 @@
     "message": "各メッセージの横に時刻を表示します"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "メッセージにカーソルを合わせて ↪ をクリックすると返信できます"
+    "message": "メッセージにカーソルを合わせて ↪︎ をクリックすると返信できます"
   },
   "mc_tour_vi_tip": {
     "message": "メッセージ欄用の vim キー：esc で移動、i でまた入力。vim を知らなければスキップしてOK"
   },
   "mc_tour_mod_tip": {
-    "message": "メッセージにカーソルを合わせると x、10m、⛔ が出ます。ほかのボタンは設定で選べます"
+    "message": "メッセージにカーソルを合わせると x、10m、⊘ が出ます。ほかのボタンは設定で選べます"
   },
   "mc_tour_more": {
     "message": "設定でもっと見る →"
@@ -7435,7 +7435,7 @@
     "message": "設定"
   },
   "mc_tour_settings_d": {
-    "message": "⚙ ボタン。中の ? にヘルプ、ログインの確認、このツアーがあります"
+    "message": "⚙︎ ボタン。中の ? にヘルプ、ログインの確認、このツアーがあります"
   },
   "mc_tour_switches_t": {
     "message": "これらは最初オフ。押すとオンになります"

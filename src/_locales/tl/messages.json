@@ -4399,7 +4399,7 @@
     "message": "i-export bilang .json"
   },
   "mc_logs_public": {
-    "message": "pampublikong archive ↗"
+    "message": "pampublikong archive ↗︎"
   },
   "mc_logs_public_title": {
     "message": "buksan ang public chat log ng #$CHANNEL$ sa heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "burahin"
   },
   "cs_poll": {
-    "message": "📊 poll · "
+    "message": "poll · "
   },
   "cs_prediction": {
-    "message": "🎯 prediction · "
+    "message": "prediction · "
   },
   "cs_active": {
     "message": "(aktibo)"
@@ -6589,13 +6589,13 @@
     "message": "ipinapakita ang oras sa tabi ng bawat mensahe"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "ituro ang mensahe, tapos i-click ang ↪ para sagutin ito"
+    "message": "ituro ang mensahe, tapos i-click ang ↪︎ para sagutin ito"
   },
   "mc_tour_vi_tip": {
     "message": "vim keys para sa message box: esc para gumalaw, i para mag-type ulit. laktawan kung bago sa iyo ang vim"
   },
   "mc_tour_mod_tip": {
-    "message": "lalabas ang x, 10m at ⛔ kapag itinuro mo ang mensahe. mas maraming button sa settings"
+    "message": "lalabas ang x, 10m at ⊘ kapag itinuro mo ang mensahe. mas maraming button sa settings"
   },
   "mc_tour_more": {
     "message": "higit pa sa settings →"
@@ -7435,7 +7435,7 @@
     "message": "settings"
   },
   "mc_tour_settings_d": {
-    "message": "ang ⚙ button. may tulong ang ? sa loob, mga check ng sign-in mo, at ang tour na ito ulit"
+    "message": "ang ⚙︎ button. may tulong ang ? sa loob, mga check ng sign-in mo, at ang tour na ito ulit"
   },
   "mc_tour_switches_t": {
     "message": "naka-off ang mga ito sa simula. i-click ang isa para i-on"

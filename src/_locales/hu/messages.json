@@ -4399,7 +4399,7 @@
     "message": "exportálás .json-ként"
   },
   "mc_logs_public": {
-    "message": "nyilvános archívum ↗"
+    "message": "nyilvános archívum ↗︎"
   },
   "mc_logs_public_title": {
     "message": "#$CHANNEL$ nyilvános chatnaplójának megnyitása a heatsync.org-on",
@@ -6010,10 +6010,10 @@
     "message": "töröl"
   },
   "cs_poll": {
-    "message": "📊 szavazás · "
+    "message": "szavazás · "
   },
   "cs_prediction": {
-    "message": "🎯 előrejelzés · "
+    "message": "előrejelzés · "
   },
   "cs_active": {
     "message": "(aktív)"
@@ -6589,13 +6589,13 @@
     "message": "megmutatja az időt minden üzenet mellett"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "mutass egy üzenetre, és kattints a ↪-ra a válaszhoz"
+    "message": "mutass egy üzenetre, és kattints a ↪︎-ra a válaszhoz"
   },
   "mc_tour_vi_tip": {
     "message": "vim billentyűk az üzenetmezőhöz: az esc mozgat, az i újra ír. hagyd ki, ha a vim új neked"
   },
   "mc_tour_mod_tip": {
-    "message": "az x, 10m és ⛔ megjelennek, ha egy üzenetre mutatsz. több gomb a beállításokban"
+    "message": "az x, 10m és ⊘ megjelennek, ha egy üzenetre mutatsz. több gomb a beállításokban"
   },
   "mc_tour_more": {
     "message": "több a beállításokban →"
@@ -7435,7 +7435,7 @@
     "message": "beállítások"
   },
   "mc_tour_settings_d": {
-    "message": "a ⚙ gomb. benne a ? súgót, a bejelentkezés-ellenőrzést és ezt a túrát mutatja újra"
+    "message": "a ⚙︎ gomb. benne a ? súgót, a bejelentkezés-ellenőrzést és ezt a túrát mutatja újra"
   },
   "mc_tour_switches_t": {
     "message": "ezek alapból ki vannak kapcsolva. kattints egyre a bekapcsoláshoz"

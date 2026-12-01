@@ -4399,7 +4399,7 @@
     "message": "eksport sebagai .json"
   },
   "mc_logs_public": {
-    "message": "arkib awam ↗"
+    "message": "arkib awam ↗︎"
   },
   "mc_logs_public_title": {
     "message": "buka log sembang awam #$CHANNEL$ di heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "kosongkan"
   },
   "cs_poll": {
-    "message": "📊 undian · "
+    "message": "undian · "
   },
   "cs_prediction": {
-    "message": "🎯 ramalan · "
+    "message": "ramalan · "
   },
   "cs_active": {
     "message": "(aktif)"
@@ -6589,13 +6589,13 @@
     "message": "tunjukkan masa di sebelah setiap mesej"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "halakan ke mesej, kemudian klik ↪ untuk membalasnya"
+    "message": "halakan ke mesej, kemudian klik ↪︎ untuk membalasnya"
   },
   "mc_tour_vi_tip": {
     "message": "kekunci vim untuk kotak mesej: esc untuk bergerak, i untuk menaip semula. langkau jika vim baharu bagi anda"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m dan ⛔ muncul apabila anda menghalakan ke mesej. lebih banyak butang ada dalam tetapan"
+    "message": "x, 10m dan ⊘ muncul apabila anda menghalakan ke mesej. lebih banyak butang ada dalam tetapan"
   },
   "mc_tour_more": {
     "message": "lagi dalam tetapan →"
@@ -7435,7 +7435,7 @@
     "message": "tetapan"
   },
   "mc_tour_settings_d": {
-    "message": "butang ⚙. ? di dalamnya ada bantuan, semakan log masuk anda dan lawatan ini sekali lagi"
+    "message": "butang ⚙︎. ? di dalamnya ada bantuan, semakan log masuk anda dan lawatan ini sekali lagi"
   },
   "mc_tour_switches_t": {
     "message": "ini bermula dalam keadaan mati. klik satu untuk hidupkan"

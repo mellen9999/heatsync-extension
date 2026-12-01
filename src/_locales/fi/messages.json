@@ -4399,7 +4399,7 @@
     "message": "vie .json-tiedostona"
   },
   "mc_logs_public": {
-    "message": "julkinen arkisto ↗"
+    "message": "julkinen arkisto ↗︎"
   },
   "mc_logs_public_title": {
     "message": "avaa kanavan #$CHANNEL$ julkinen chat-loki osoitteessa heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "tyhjennä"
   },
   "cs_poll": {
-    "message": "📊 äänestys · "
+    "message": "äänestys · "
   },
   "cs_prediction": {
-    "message": "🎯 ennuste · "
+    "message": "ennuste · "
   },
   "cs_active": {
     "message": "(aktiivinen)"
@@ -6589,13 +6589,13 @@
     "message": "näyttää kellonajan jokaisen viestin vieressä"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "osoita viestiä ja napsauta ↪ vastataksesi siihen"
+    "message": "osoita viestiä ja napsauta ↪︎ vastataksesi siihen"
   },
   "mc_tour_vi_tip": {
     "message": "vim-näppäimet viestikenttään: esc liikuttaa, i kirjoittaa taas. ohita, jos vim on sinulle uusi"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m ja ⛔ ilmestyvät, kun osoitat viestiä. lisää nappeja löytyy asetuksista"
+    "message": "x, 10m ja ⊘ ilmestyvät, kun osoitat viestiä. lisää nappeja löytyy asetuksista"
   },
   "mc_tour_more": {
     "message": "lisää asetuksissa →"
@@ -7435,7 +7435,7 @@
     "message": "asetukset"
   },
   "mc_tour_settings_d": {
-    "message": "⚙-nappi. sen sisällä ? näyttää ohjeen, kirjautumistarkistukset ja tämän esittelyn uudestaan"
+    "message": "⚙︎-nappi. sen sisällä ? näyttää ohjeen, kirjautumistarkistukset ja tämän esittelyn uudestaan"
   },
   "mc_tour_switches_t": {
     "message": "nämä ovat aluksi pois päältä. napsauta yhtä laittaaksesi sen päälle"

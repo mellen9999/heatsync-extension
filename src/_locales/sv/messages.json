@@ -4399,7 +4399,7 @@
     "message": "exportera som .json"
   },
   "mc_logs_public": {
-    "message": "publikt arkiv ↗"
+    "message": "publikt arkiv ↗︎"
   },
   "mc_logs_public_title": {
     "message": "öppna #$CHANNEL$s publika chattlogg på heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "rensa"
   },
   "cs_poll": {
-    "message": "📊 omröstning · "
+    "message": "omröstning · "
   },
   "cs_prediction": {
-    "message": "🎯 prediktion · "
+    "message": "prediktion · "
   },
   "cs_active": {
     "message": "(aktiv)"
@@ -6589,13 +6589,13 @@
     "message": "visar klockslaget bredvid varje meddelande"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "peka på ett meddelande och klicka på ↪ för att svara"
+    "message": "peka på ett meddelande och klicka på ↪︎ för att svara"
   },
   "mc_tour_vi_tip": {
     "message": "vim-tangenter för meddelanderutan: esc flyttar dig, i skriver igen. hoppa över om vim är nytt för dig"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m och ⛔ dyker upp när du pekar på ett meddelande. fler knappar finns i inställningar"
+    "message": "x, 10m och ⊘ dyker upp när du pekar på ett meddelande. fler knappar finns i inställningar"
   },
   "mc_tour_more": {
     "message": "mer i inställningar →"
@@ -7435,7 +7435,7 @@
     "message": "inställningar"
   },
   "mc_tour_settings_d": {
-    "message": "⚙-knappen. ? där inne har hjälp, kontroll av din inloggning och den här rundturen igen"
+    "message": "⚙︎-knappen. ? där inne har hjälp, kontroll av din inloggning och den här rundturen igen"
   },
   "mc_tour_switches_t": {
     "message": "de här är avstängda från start. klicka på en för att slå på den"

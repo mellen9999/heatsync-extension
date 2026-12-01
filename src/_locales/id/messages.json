@@ -4399,7 +4399,7 @@
     "message": "ekspor sebagai .json"
   },
   "mc_logs_public": {
-    "message": "arsip publik ↗"
+    "message": "arsip publik ↗︎"
   },
   "mc_logs_public_title": {
     "message": "buka log chat publik #$CHANNEL$ di heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "hapus"
   },
   "cs_poll": {
-    "message": "📊 poll · "
+    "message": "poll · "
   },
   "cs_prediction": {
-    "message": "🎯 prediksi · "
+    "message": "prediksi · "
   },
   "cs_active": {
     "message": "(aktif)"
@@ -6589,13 +6589,13 @@
     "message": "tampilkan jam di samping setiap pesan"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "arahkan ke pesan, lalu klik ↪ untuk membalasnya"
+    "message": "arahkan ke pesan, lalu klik ↪︎ untuk membalasnya"
   },
   "mc_tour_vi_tip": {
     "message": "tombol vim untuk kotak pesan: esc untuk berpindah, i untuk mengetik lagi. lewati jika vim baru bagimu"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m, dan ⛔ muncul saat kamu mengarah ke pesan. tombol lain ada di pengaturan"
+    "message": "x, 10m, dan ⊘ muncul saat kamu mengarah ke pesan. tombol lain ada di pengaturan"
   },
   "mc_tour_more": {
     "message": "lainnya di pengaturan →"
@@ -7435,7 +7435,7 @@
     "message": "pengaturan"
   },
   "mc_tour_settings_d": {
-    "message": "tombol ⚙. di dalamnya, ? berisi bantuan, cek masuk akunmu, dan tur ini lagi"
+    "message": "tombol ⚙︎. di dalamnya, ? berisi bantuan, cek masuk akunmu, dan tur ini lagi"
   },
   "mc_tour_switches_t": {
     "message": "ini mati dulu. klik salah satu untuk menyalakannya"

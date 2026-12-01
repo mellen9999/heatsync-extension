@@ -4399,7 +4399,7 @@
     "message": ".json olarak dışa aktar"
   },
   "mc_logs_public": {
-    "message": "herkese açık arşiv ↗"
+    "message": "herkese açık arşiv ↗︎"
   },
   "mc_logs_public_title": {
     "message": "#$CHANNEL$ kanalının herkese açık sohbet günlüğünü heatsync.org'da aç",
@@ -6010,10 +6010,10 @@
     "message": "temizle"
   },
   "cs_poll": {
-    "message": "📊 anket · "
+    "message": "anket · "
   },
   "cs_prediction": {
-    "message": "🎯 tahmin · "
+    "message": "tahmin · "
   },
   "cs_active": {
     "message": "(aktif)"
@@ -6589,13 +6589,13 @@
     "message": "her mesajın yanında saati gösterir"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "bir mesajın üzerine gel ve yanıtlamak için ↪ simgesine tıkla"
+    "message": "bir mesajın üzerine gel ve yanıtlamak için ↪︎ simgesine tıkla"
   },
   "mc_tour_vi_tip": {
     "message": "mesaj kutusu için vim tuşları: esc ile gezinirsin, i ile yine yazarsın. vim sana yeniyse atla"
   },
   "mc_tour_mod_tip": {
-    "message": "bir mesajın üzerine gelince x, 10m ve ⛔ çıkar. daha fazla düğme ayarlarda"
+    "message": "bir mesajın üzerine gelince x, 10m ve ⊘ çıkar. daha fazla düğme ayarlarda"
   },
   "mc_tour_more": {
     "message": "ayarlarda daha fazlası →"
@@ -7435,7 +7435,7 @@
     "message": "ayarlar"
   },
   "mc_tour_settings_d": {
-    "message": "⚙ düğmesi. içindeki ? yardımı, giriş kontrollerini ve bu turu tekrar gösterir"
+    "message": "⚙︎ düğmesi. içindeki ? yardımı, giriş kontrollerini ve bu turu tekrar gösterir"
   },
   "mc_tour_switches_t": {
     "message": "bunlar başta kapalı. açmak için birine tıkla"

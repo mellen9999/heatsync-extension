@@ -21,7 +21,7 @@ function hsFacadeIframes(html) {
       host = new URL(src.replace(/&amp;/g, '&')).hostname.replace(/^www\./, '')
     } catch {}
     const label = escapeHtml(t('mc_feed_embed_load', [host]))
-    return `<button type="button" class="hs-embed-facade" data-hs-embed-load>▶ ${label}</button><iframe${pre} data-hs-src="${src}"`
+    return `<button type="button" class="hs-embed-facade" data-hs-embed-load>▶︎ ${label}</button><iframe${pre} data-hs-src="${src}"`
   })
 }
 
@@ -75,7 +75,7 @@ function ytEmbed(videoId) {
   if (/(^|\.)youtube\.com$/i.test(location.hostname)) {
     return `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="hs-feed-embed-yt-thumb">
       <img src="${hsProxyImg(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}" alt="" loading="lazy" data-fb="hide">
-      <span class="hs-feed-embed-yt-play">▶</span>
+      <span class="hs-feed-embed-yt-play">▶︎</span>
     </a>`
   }
   return `<div class="hs-feed-embed-container hs-feed-embed-youtube">
@@ -520,7 +520,7 @@ function chatEmbedForUrl(rawUrl) {
       const thumb = isShort ? `https://i.ytimg.com/vi/${id}/oar2.jpg` : `https://i.ytimg.com/vi/${id}/mqdefault.jpg`
       return `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" class="hs-mc-media hs-mc-playable hs-feed-embed-yt-thumb${isShort ? ' hs-yt-portrait' : ''}">
       <img src="${hsProxyImg(thumb)}" alt="" loading="lazy" decoding="async" data-fb="hide">
-      <span class="hs-feed-embed-yt-play">▶</span>
+      <span class="hs-feed-embed-yt-play">▶︎</span>
     </a>`
     }
   }
@@ -1181,7 +1181,7 @@ function _hsTransportEl(provider) {
   if (provider.video) {
     const out = document.createElement('a')
     out.className = 'hs-mc-transport-toggle hs-mc-transport-out'
-    out.textContent = '↗'
+    out.textContent = '↗︎'
     out.title = t('mc_feed_open_new_tab')
     out.target = '_blank'
     out.rel = 'noopener'
@@ -1549,7 +1549,7 @@ function _hsPlayerDockOpen(url, label) {
     `<div class="hs-mc-player-dock-bar">` +
       `<span class="hs-mc-player-dock-title">${escapeHtml(String(label || '').slice(0, 60))}</span>` +
       (safeu
-        ? `<a class="hs-mc-player-dock-out" href="${attr(safeu)}" target="_blank" rel="noopener" title="${escapeHtml(t('mc_feed_open_new_tab_short'))}">↗</a>`
+        ? `<a class="hs-mc-player-dock-out" href="${attr(safeu)}" target="_blank" rel="noopener" title="${escapeHtml(t('mc_feed_open_new_tab_short'))}">↗︎</a>`
         : '') +
       hsXButtonHtml(
         'hs-mc-player-close',

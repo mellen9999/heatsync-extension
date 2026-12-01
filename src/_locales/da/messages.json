@@ -4399,7 +4399,7 @@
     "message": "eksportér som .json"
   },
   "mc_logs_public": {
-    "message": "offentligt arkiv ↗"
+    "message": "offentligt arkiv ↗︎"
   },
   "mc_logs_public_title": {
     "message": "åbn #$CHANNEL$s offentlige chatlog på heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "ryd"
   },
   "cs_poll": {
-    "message": "📊 afstemning · "
+    "message": "afstemning · "
   },
   "cs_prediction": {
-    "message": "🎯 prediction · "
+    "message": "prediction · "
   },
   "cs_active": {
     "message": "(aktiv)"
@@ -6589,13 +6589,13 @@
     "message": "vis klokkeslættet ved siden af hver besked"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "peg på en besked og klik på ↪ for at svare"
+    "message": "peg på en besked og klik på ↪︎ for at svare"
   },
   "mc_tour_vi_tip": {
     "message": "vim-taster til beskedfeltet: esc flytter rundt, i skriver igen. spring over, hvis vim er nyt for dig"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m og ⛔ dukker op, når du peger på en besked. flere knapper findes i indstillinger"
+    "message": "x, 10m og ⊘ dukker op, når du peger på en besked. flere knapper findes i indstillinger"
   },
   "mc_tour_more": {
     "message": "mere i indstillinger →"
@@ -7435,7 +7435,7 @@
     "message": "indstillinger"
   },
   "mc_tour_settings_d": {
-    "message": "⚙-knappen. ? indeni har hjælp, dine login-tjek og denne rundvisning igen"
+    "message": "⚙︎-knappen. ? indeni har hjælp, dine login-tjek og denne rundvisning igen"
   },
   "mc_tour_switches_t": {
     "message": "disse er slået fra. klik på en for at slå den til"

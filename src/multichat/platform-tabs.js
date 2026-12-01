@@ -3,7 +3,7 @@
 // stickers, polls, emoji are YouTube's own flows), so its first row brings the native chat up in
 // place of ours until you go back.
 
-const _ptGlyph = { link: '↗', chat: '▤' }
+const _ptGlyph = { link: '↗︎', chat: '▤' }
 
 function _ptRow(label, glyph, onClick) {
   const el = document.createElement('div')

@@ -4399,7 +4399,7 @@
     "message": "匯出為 .json"
   },
   "mc_logs_public": {
-    "message": "公開封存 ↗"
+    "message": "公開封存 ↗︎"
   },
   "mc_logs_public_title": {
     "message": "在 heatsync.org 開啟 #$CHANNEL$ 的公開聊天紀錄",
@@ -6010,10 +6010,10 @@
     "message": "清除"
   },
   "cs_poll": {
-    "message": "📊 投票 · "
+    "message": "投票 · "
   },
   "cs_prediction": {
-    "message": "🎯 預測 · "
+    "message": "預測 · "
   },
   "cs_active": {
     "message": "（進行中）"
@@ -6589,13 +6589,13 @@
     "message": "在每則訊息旁顯示時間"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "把滑鼠指向訊息，點 ↪ 即可回覆"
+    "message": "把滑鼠指向訊息，點 ↪︎ 即可回覆"
   },
   "mc_tour_vi_tip": {
     "message": "訊息框的 vim 按鍵：esc 移動，i 繼續輸入。不熟悉 vim 就跳過"
   },
   "mc_tour_mod_tip": {
-    "message": "指向訊息時會出現 x、10m 和 ⛔。更多按鈕可在設定裡選"
+    "message": "指向訊息時會出現 x、10m 和 ⊘。更多按鈕可在設定裡選"
   },
   "mc_tour_more": {
     "message": "更多在設定裡 →"
@@ -7435,7 +7435,7 @@
     "message": "設定"
   },
   "mc_tour_settings_d": {
-    "message": "⚙ 按鈕。裡面的 ? 有說明、登入檢查和再看一次這個導覽"
+    "message": "⚙︎ 按鈕。裡面的 ? 有說明、登入檢查和再看一次這個導覽"
   },
   "mc_tour_switches_t": {
     "message": "這些一開始是關的。點一下就能開啟"

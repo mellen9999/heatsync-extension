@@ -2026,7 +2026,7 @@
         !isLoggedIn
           ? `
       <div class="heatsync-auth-banner">
-        <span>🔑</span>
+        <span>▸</span>
         <span><a href="https://heatsync.org/login" target="_blank" rel="noopener noreferrer">${t('btn_auth_login')}</a> ${t('btn_auth_save_emotes')}</span>
       </div>
       `
@@ -2511,7 +2511,7 @@
         _virtualRecentCount = 0
         grid.innerHTML = `
         <div class="heatsync-error-state">
-          <div class="heatsync-error-icon">⚠️</div>
+          <div class="heatsync-error-icon">⚠︎</div>
           <div class="heatsync-error-msg">${escapeHtml(currentError)}</div>
           <button class="heatsync-retry-btn" type="button">
             ${t('common_retry')}

@@ -4399,7 +4399,7 @@
     "message": "ייצא כ-.json"
   },
   "mc_logs_public": {
-    "message": "ארכיון ציבורי ↗"
+    "message": "ארכיון ציבורי ↗︎"
   },
   "mc_logs_public_title": {
     "message": "פתח את לוג הצ'אט הציבורי של #$CHANNEL$ ב-heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "נקה"
   },
   "cs_poll": {
-    "message": "📊 סקר · "
+    "message": "סקר · "
   },
   "cs_prediction": {
-    "message": "🎯 ניבוי · "
+    "message": "ניבוי · "
   },
   "cs_active": {
     "message": "(פעיל)"
@@ -6589,13 +6589,13 @@
     "message": "מציג את השעה ליד כל הודעה"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "הצבע על הודעה ולחץ על ↪ כדי להגיב לה"
+    "message": "הצבע על הודעה ולחץ על ↪︎ כדי להגיב לה"
   },
   "mc_tour_vi_tip": {
     "message": "מקשי vim לתיבת ההודעה: esc לזוז, i לכתוב שוב. דלג אם vim חדש לך"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m ו-⛔ מופיעים כשמצביעים על הודעה. עוד כפתורים בהגדרות"
+    "message": "x, 10m ו-⊘ מופיעים כשמצביעים על הודעה. עוד כפתורים בהגדרות"
   },
   "mc_tour_more": {
     "message": "עוד בהגדרות ←"
@@ -7435,7 +7435,7 @@
     "message": "הגדרות"
   },
   "mc_tour_settings_d": {
-    "message": "כפתור ⚙. בפנים, ? מראה עזרה, בדיקות התחברות ואת הסיור הזה שוב"
+    "message": "כפתור ⚙︎. בפנים, ? מראה עזרה, בדיקות התחברות ואת הסיור הזה שוב"
   },
   "mc_tour_switches_t": {
     "message": "אלה כבויים בהתחלה. לחץ על אחד כדי להדליק אותו"

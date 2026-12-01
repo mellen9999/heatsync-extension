@@ -4399,7 +4399,7 @@
     "message": "xuất .json"
   },
   "mc_logs_public": {
-    "message": "kho lưu trữ công khai ↗"
+    "message": "kho lưu trữ công khai ↗︎"
   },
   "mc_logs_public_title": {
     "message": "mở nhật ký chat công khai của #$CHANNEL$ trên heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "xóa"
   },
   "cs_poll": {
-    "message": "📊 bình chọn · "
+    "message": "bình chọn · "
   },
   "cs_prediction": {
-    "message": "🎯 dự đoán · "
+    "message": "dự đoán · "
   },
   "cs_active": {
     "message": "(đang diễn ra)"
@@ -6589,13 +6589,13 @@
     "message": "hiện thời gian cạnh mỗi tin nhắn"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "trỏ vào tin nhắn rồi bấm ↪ để trả lời"
+    "message": "trỏ vào tin nhắn rồi bấm ↪︎ để trả lời"
   },
   "mc_tour_vi_tip": {
     "message": "phím vim cho ô tin nhắn: esc để di chuyển, i để gõ tiếp. bỏ qua nếu bạn chưa biết vim"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m và ⛔ hiện ra khi bạn trỏ vào tin nhắn. thêm nút khác trong cài đặt"
+    "message": "x, 10m và ⊘ hiện ra khi bạn trỏ vào tin nhắn. thêm nút khác trong cài đặt"
   },
   "mc_tour_more": {
     "message": "thêm trong cài đặt →"
@@ -7435,7 +7435,7 @@
     "message": "cài đặt"
   },
   "mc_tour_settings_d": {
-    "message": "nút ⚙. bên trong, ? có phần trợ giúp, kiểm tra đăng nhập và hướng dẫn này một lần nữa"
+    "message": "nút ⚙︎. bên trong, ? có phần trợ giúp, kiểm tra đăng nhập và hướng dẫn này một lần nữa"
   },
   "mc_tour_switches_t": {
     "message": "mấy cái này lúc đầu đang tắt. bấm vào một cái để bật"

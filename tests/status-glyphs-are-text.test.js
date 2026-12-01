@@ -33,7 +33,9 @@ describe('the mod toolbar faces are text marks', () => {
   test('no mod button face is a colour emoji', () => {
     const toolbar = [...src('multichat/mod-toolbar.js').matchAll(/\blabel: '([^']*)'/g)].map((m) => m[1])
     // the picker's tags: only the mod-button rows (value + tag)
-    const picker = [...src('lib/settings-schema.js').matchAll(/\{ value: '[a-z_0-9]+', tag: '([^']*)'/g)].map((m) => m[1])
+    const picker = [...src('lib/settings-schema.js').matchAll(/\{ value: '[a-z_0-9]+', tag: '([^']*)'/g)].map(
+      (m) => m[1],
+    )
     expect(toolbar.length).toBeGreaterThan(3)
     for (const face of [...toolbar, ...picker]) expect(EMOJI.test(face), face).toBe(false)
   })

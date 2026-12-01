@@ -284,7 +284,7 @@ function _renderFilterRuleRow(r) {
     '">' +
     val +
     '</span>' +
-    '<span style="color:#ffffff;font-size:13px;flex-shrink:0">▶' +
+    '<span style="color:#ffffff;font-size:13px;flex-shrink:0">▶︎' +
     escapeHtml(aLabel) +
     '</span>' +
     (aColor

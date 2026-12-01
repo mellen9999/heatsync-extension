@@ -865,7 +865,7 @@
        Excluded: the yt-thumb card (already has its own centred mark) and the
        pending card (no artwork yet to sit on). */
     .hs-mc-media.hs-mc-playable:not(.hs-feed-embed-yt-thumb):not(.hs-feed-embed-pending)::before {
-      content: '▶';
+      content: '▶︎';
       position: absolute;
       /* centre of the 36px thumb: 4px card padding + half of 36. */
       left: 22px;

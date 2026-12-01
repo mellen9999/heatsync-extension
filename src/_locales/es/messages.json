@@ -4399,7 +4399,7 @@
     "message": "exportar como .json"
   },
   "mc_logs_public": {
-    "message": "archivo público ↗"
+    "message": "archivo público ↗︎"
   },
   "mc_logs_public_title": {
     "message": "abrir el log público del chat de #$CHANNEL$ en heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "quitar"
   },
   "cs_poll": {
-    "message": "📊 encuesta · "
+    "message": "encuesta · "
   },
   "cs_prediction": {
-    "message": "🎯 predicción · "
+    "message": "predicción · "
   },
   "cs_active": {
     "message": "(activa)"
@@ -6589,13 +6589,13 @@
     "message": "muestra la hora junto a cada mensaje"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "apunta a un mensaje y haz clic en ↪ para responderlo"
+    "message": "apunta a un mensaje y haz clic en ↪︎ para responderlo"
   },
   "mc_tour_vi_tip": {
     "message": "teclas vim para el cuadro de mensaje: esc te mueve, i vuelve a escribir. sáltalo si vim es nuevo para ti"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m y ⛔ aparecen al apuntar a un mensaje. hay más botones en ajustes"
+    "message": "x, 10m y ⊘ aparecen al apuntar a un mensaje. hay más botones en ajustes"
   },
   "mc_tour_more": {
     "message": "más en ajustes →"
@@ -7435,7 +7435,7 @@
     "message": "ajustes"
   },
   "mc_tour_settings_d": {
-    "message": "el botón ⚙. el ? de dentro tiene ayuda, tus comprobaciones de inicio de sesión y este recorrido otra vez"
+    "message": "el botón ⚙︎. el ? de dentro tiene ayuda, tus comprobaciones de inicio de sesión y este recorrido otra vez"
   },
   "mc_tour_switches_t": {
     "message": "estos empiezan apagados. haz clic en uno para encenderlo"

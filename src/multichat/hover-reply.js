@@ -47,7 +47,7 @@ function initHoverReply() {
         b.className = 'hs-mc-hover-reply'
         b.type = 'button'
         b.tabIndex = -1
-        b.textContent = '↪'
+        b.textContent = '↪︎'
         b.title = t('mc_input_reply')
         b.setAttribute('aria-label', t('mc_input_reply'))
         _hoverReplyBtn = b

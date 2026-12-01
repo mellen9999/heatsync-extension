@@ -2366,7 +2366,7 @@ function buildFeedMessageDiv(m, opUsername) {
   // toggled the thread closed just dumped you back on the feed.
   const repliesSpan =
     replies > 0 && !inThread
-      ? `<span class="hs-feed-stat hs-feed-replies" title="${escapeHtml(t('mc_social_replies_title'))}">💬${replies}</span>`
+      ? `<span class="hs-feed-stat hs-feed-replies" title="${escapeHtml(t('mc_social_replies_title'))}">↪︎${replies}</span>`
       : ''
   const stats = [heatSpan, feedUpvoteHtml(m), repliesSpan].filter(Boolean).join(' ')
   const statsHtml = stats ? ` ${stats}` : ''

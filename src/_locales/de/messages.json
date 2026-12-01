@@ -4399,7 +4399,7 @@
     "message": "als .json exportieren"
   },
   "mc_logs_public": {
-    "message": "öffentliches archiv ↗"
+    "message": "öffentliches archiv ↗︎"
   },
   "mc_logs_public_title": {
     "message": "öffentliches chat-log von #$CHANNEL$ auf heatsync.org öffnen",
@@ -6010,10 +6010,10 @@
     "message": "leeren"
   },
   "cs_poll": {
-    "message": "📊 umfrage · "
+    "message": "umfrage · "
   },
   "cs_prediction": {
-    "message": "🎯 vorhersage · "
+    "message": "vorhersage · "
   },
   "cs_active": {
     "message": "(aktiv)"
@@ -6589,13 +6589,13 @@
     "message": "zeigt die Uhrzeit neben jeder Nachricht"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "zeig auf eine Nachricht und klick auf ↪, um zu antworten"
+    "message": "zeig auf eine Nachricht und klick auf ↪︎, um zu antworten"
   },
   "mc_tour_vi_tip": {
     "message": "vim-Tasten für das Nachrichtenfeld: esc bewegt dich, i schreibt wieder. lass es aus, wenn Vim neu für dich ist"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m und ⛔ erscheinen, wenn du auf eine Nachricht zeigst. mehr Buttons gibt es in den Einstellungen"
+    "message": "x, 10m und ⊘ erscheinen, wenn du auf eine Nachricht zeigst. mehr Buttons gibt es in den Einstellungen"
   },
   "mc_tour_more": {
     "message": "mehr in den Einstellungen →"
@@ -7435,7 +7435,7 @@
     "message": "einstellungen"
   },
   "mc_tour_settings_d": {
-    "message": "der ⚙-Button. ? darin hat Hilfe, den Anmelde-Check und diese Tour noch einmal"
+    "message": "der ⚙︎-Button. ? darin hat Hilfe, den Anmelde-Check und diese Tour noch einmal"
   },
   "mc_tour_switches_t": {
     "message": "diese sind am Anfang aus. klick auf einen zum Einschalten"

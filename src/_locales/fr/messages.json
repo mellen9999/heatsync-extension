@@ -4399,7 +4399,7 @@
     "message": "exporter en .json"
   },
   "mc_logs_public": {
-    "message": "archive publique ↗"
+    "message": "archive publique ↗︎"
   },
   "mc_logs_public_title": {
     "message": "ouvrir le log public du chat de #$CHANNEL$ sur heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "effacer"
   },
   "cs_poll": {
-    "message": "📊 sondage · "
+    "message": "sondage · "
   },
   "cs_prediction": {
-    "message": "🎯 prédiction · "
+    "message": "prédiction · "
   },
   "cs_active": {
     "message": "(actif)"
@@ -6589,13 +6589,13 @@
     "message": "affiche l'heure à côté de chaque message"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "pointe un message, puis clique sur ↪ pour y répondre"
+    "message": "pointe un message, puis clique sur ↪︎ pour y répondre"
   },
   "mc_tour_vi_tip": {
     "message": "touches vim pour la zone de message : esc te déplace, i réécrit. passe si vim est nouveau pour toi"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m et ⛔ apparaissent quand tu pointes un message. d'autres boutons dans les réglages"
+    "message": "x, 10m et ⊘ apparaissent quand tu pointes un message. d'autres boutons dans les réglages"
   },
   "mc_tour_more": {
     "message": "plus dans les réglages →"
@@ -7435,7 +7435,7 @@
     "message": "paramètres"
   },
   "mc_tour_settings_d": {
-    "message": "le bouton ⚙. dedans, ? montre l'aide, l'état de tes connexions et cette visite"
+    "message": "le bouton ⚙︎. dedans, ? montre l'aide, l'état de tes connexions et cette visite"
   },
   "mc_tour_switches_t": {
     "message": "ceux-ci sont éteints au départ. clique sur un pour l'allumer"

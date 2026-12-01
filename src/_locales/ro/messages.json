@@ -4399,7 +4399,7 @@
     "message": "exportă ca .json"
   },
   "mc_logs_public": {
-    "message": "arhivă publică ↗"
+    "message": "arhivă publică ↗︎"
   },
   "mc_logs_public_title": {
     "message": "deschide logul public de chat al lui #$CHANNEL$ pe heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "șterge"
   },
   "cs_poll": {
-    "message": "📊 sondaj · "
+    "message": "sondaj · "
   },
   "cs_prediction": {
-    "message": "🎯 predicție · "
+    "message": "predicție · "
   },
   "cs_active": {
     "message": "(activ)"
@@ -6589,13 +6589,13 @@
     "message": "arată ora lângă fiecare mesaj"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "arată spre un mesaj și dă clic pe ↪ ca să răspunzi"
+    "message": "arată spre un mesaj și dă clic pe ↪︎ ca să răspunzi"
   },
   "mc_tour_vi_tip": {
     "message": "taste vim pentru caseta de mesaj: esc te mută, i scrie din nou. sari peste dacă vim e nou pentru tine"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m și ⛔ apar când arăți spre un mesaj. mai multe butoane găsești în setări"
+    "message": "x, 10m și ⊘ apar când arăți spre un mesaj. mai multe butoane găsești în setări"
   },
   "mc_tour_more": {
     "message": "mai multe în setări →"
@@ -7435,7 +7435,7 @@
     "message": "setări"
   },
   "mc_tour_settings_d": {
-    "message": "butonul ⚙. ? dinăuntru are ajutor, verificările conectării tale și acest tur din nou"
+    "message": "butonul ⚙︎. ? dinăuntru are ajutor, verificările conectării tale și acest tur din nou"
   },
   "mc_tour_switches_t": {
     "message": "astea pornesc oprite. dă clic pe una ca s-o pornești"

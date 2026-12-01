@@ -4399,7 +4399,7 @@
     "message": "eksporter som .json"
   },
   "mc_logs_public": {
-    "message": "offentlig arkiv ↗"
+    "message": "offentlig arkiv ↗︎"
   },
   "mc_logs_public_title": {
     "message": "åpne den offentlige chatloggen til #$CHANNEL$ på heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "fjern"
   },
   "cs_poll": {
-    "message": "📊 avstemning · "
+    "message": "avstemning · "
   },
   "cs_prediction": {
-    "message": "🎯 prediksjon · "
+    "message": "prediksjon · "
   },
   "cs_active": {
     "message": "(aktiv)"
@@ -6589,13 +6589,13 @@
     "message": "viser klokkeslettet ved siden av hver melding"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "pek på en melding og klikk på ↪ for å svare"
+    "message": "pek på en melding og klikk på ↪︎ for å svare"
   },
   "mc_tour_vi_tip": {
     "message": "vim-taster for meldingsfeltet: esc flytter deg, i skriver igjen. hopp over hvis vim er nytt for deg"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m og ⛔ dukker opp når du peker på en melding. flere knapper finner du i innstillinger"
+    "message": "x, 10m og ⊘ dukker opp når du peker på en melding. flere knapper finner du i innstillinger"
   },
   "mc_tour_more": {
     "message": "mer i innstillinger →"
@@ -7435,7 +7435,7 @@
     "message": "innstillinger"
   },
   "mc_tour_settings_d": {
-    "message": "⚙-knappen. ? der inne har hjelp, innloggingssjekkene dine og denne omvisningen igjen"
+    "message": "⚙︎-knappen. ? der inne har hjelp, innloggingssjekkene dine og denne omvisningen igjen"
   },
   "mc_tour_switches_t": {
     "message": "disse er av til å begynne med. klikk på en for å slå den på"

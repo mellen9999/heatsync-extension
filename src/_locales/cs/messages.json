@@ -4399,7 +4399,7 @@
     "message": "exportovat jako .json"
   },
   "mc_logs_public": {
-    "message": "veřejný archiv ↗"
+    "message": "veřejný archiv ↗︎"
   },
   "mc_logs_public_title": {
     "message": "otevřít veřejný chatlog #$CHANNEL$ na heatsync.org",
@@ -6010,10 +6010,10 @@
     "message": "vymazat"
   },
   "cs_poll": {
-    "message": "📊 anketa · "
+    "message": "anketa · "
   },
   "cs_prediction": {
-    "message": "🎯 předpověď · "
+    "message": "předpověď · "
   },
   "cs_active": {
     "message": "(aktivní)"
@@ -6589,13 +6589,13 @@
     "message": "zobrazí čas u každé zprávy"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "ukaž na zprávu a klikni na ↪ pro odpověď"
+    "message": "ukaž na zprávu a klikni na ↪︎ pro odpověď"
   },
   "mc_tour_vi_tip": {
     "message": "klávesy vimu pro pole zprávy: esc pohybuje, i zase píše. přeskoč, pokud vim neznáš"
   },
   "mc_tour_mod_tip": {
-    "message": "x, 10m a ⛔ se objeví, když na zprávu ukážeš. víc tlačítek najdeš v nastavení"
+    "message": "x, 10m a ⊘ se objeví, když na zprávu ukážeš. víc tlačítek najdeš v nastavení"
   },
   "mc_tour_more": {
     "message": "víc v nastavení →"
@@ -7435,7 +7435,7 @@
     "message": "nastavení"
   },
   "mc_tour_settings_d": {
-    "message": "tlačítko ⚙. ? uvnitř má nápovědu, kontrolu přihlášení a tuto prohlídku znovu"
+    "message": "tlačítko ⚙︎. ? uvnitř má nápovědu, kontrolu přihlášení a tuto prohlídku znovu"
   },
   "mc_tour_switches_t": {
     "message": "tyhle jsou vypnuté. klikni na jeden a zapneš ho"

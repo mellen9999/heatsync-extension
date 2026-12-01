@@ -60,7 +60,7 @@ const MOD_BUTTON_CATALOG = {
     notKick: true, // kick's shortest timeout is a minute: a "purge" there would mute for 60s
     notYt: true, // youtube's timeout is one fixed length, not a 1s clear
   },
-  ban: { label: '⛔', titleKey: 'mc_mtb_t_ban', action: 'ban', durationSec: null, needsMsgId: false },
+  ban: { label: '⊘', titleKey: 'mc_mtb_t_ban', action: 'ban', durationSec: null, needsMsgId: false },
   unban: { label: '✓', titleKey: 'mc_mtb_t_unban', action: 'unban', durationSec: null, needsMsgId: false },
   // opens the channel's blocked-terms panel; twitch rows only (kick has no such list)
   blocked_terms: {

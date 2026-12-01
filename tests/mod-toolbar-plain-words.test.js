@@ -1,7 +1,7 @@
 /**
  * The mod hover toolbar's faces used to be "bt", "mt" and "purge": a 9-year-old (or a new mod) cannot
  * guess any of them. The faces are now plain, translated words ("words", "tools", "clear"); the
- * short glyph/duration faces (x, 1m, 10m, 1h, 24h, 7d, ⛔, ✓) stay because their tooltip and the settings
+ * short glyph/duration faces (x, 1m, 10m, 1h, 24h, 7d, ⊘, ✓) stay because their tooltip and the settings
  * list spell them out. Run for real: the toolbar is built from the real catalog with a happy-dom document,
  * and the settings list is read from the real registry.
  */
@@ -76,7 +76,7 @@ describe('mod toolbar: plain-word faces', () => {
       '1h',
       '24h',
       '7d',
-      '⛔',
+      '⊘',
       '✓',
     ])
   })

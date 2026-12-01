@@ -10,7 +10,7 @@ const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emotes
 describe('emote picker, a search with no results', () => {
   test('hands the renderer no section, so the empty line draws', () => {
     expect(src).toMatch(/const flatSection = flatEntries\.length \? \[[^\]]*\] : \[\]/)
-    expect(src).toContain("renderEmoteSections(flatSection, t('common_no_matches'), { noHeaders: true })")
+    expect(src).toContain('renderEmoteSections(flatSection, mcEmptyMsg(query, mcPickerSources), { noHeaders: true })')
   })
   test('the renderer draws the empty message for zero sections without headers', () => {
     const fn = src.slice(src.indexOf('function renderEmoteSections'))

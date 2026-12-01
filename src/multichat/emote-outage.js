@@ -53,3 +53,18 @@ function renderEmoteOutage() {
   el.textContent = text
   el.hidden = false
 }
+
+// the query each remote emote search has ANSWERED (hits, none, or failed): an empty picker grid says "searching" until
+// every enabled provider has, and "no matches" only after
+const mcProviderDone = { '7tv': '', ffz: '', hs: '' }
+const mcEmptyMsg = (q, enabled) =>
+  t(
+    Object.keys(mcProviderDone).some((p) => enabled.has(p) && mcProviderDone[p] !== q)
+      ? 'mc_gif_searching'
+      : 'common_no_matches',
+  )
+/** the event's provider has answered: returns its query, for the redraw */
+function mcSearchAnswered({ provider, query }) {
+  mcProviderDone[provider] = query
+  return query
+}

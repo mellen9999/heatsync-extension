@@ -138,7 +138,7 @@ function mcRerenderSearch(query) {
   const sameQuery = query === _mcSearchRenderedQuery
   const prevScroll = grid.scrollTop
   _mcSearchRenderedQuery = query
-  grid.innerHTML = renderEmoteSections(flatSection, t('common_no_matches'), { noHeaders: true })
+  grid.innerHTML = renderEmoteSections(flatSection, mcEmptyMsg(query, mcPickerSources), { noHeaders: true })
   // `[ load more ]` tile while any enabled provider still has pages to fetch.
   // Suppressed in exact mode: deeper pages only yield more same-name dups that
   // collapse to the tiles already shown, so paging would just burn round-trips
@@ -274,7 +274,7 @@ function mcResetProvider(p) {
   mcProviderPage[p] = 0
   mcProviderExhausted[p] = false
   mcProviderInFlight[p] = false
-  mcProviderLastQuery[p] = ''
+  mcProviderLastQuery[p] = mcProviderDone[p] = ''
 }
 
 // Fetch the next page for one provider and APPEND (dedup by id) to its
@@ -1463,7 +1463,7 @@ function showEmotePicker(tab = null) {
       'hs-mc-search-results-ready',
       (ev) => {
         if (ev.detail?.query !== mcCurrentQuery) return
-        mcRerenderSearch(mcCurrentQuery)
+        mcRerenderSearch(mcSearchAnswered(ev.detail))
       },
       'mc-search-results-ready',
     )

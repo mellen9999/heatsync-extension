@@ -331,6 +331,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
   /* Bio emotes render via the same .emote-hover-wrapper system as chat
    * (renderBio → parseInlineText) — its own height comes from the GLOBAL
    * --emote-max-height (32px), not a card-scoped size. Scoped override,
@@ -442,7 +443,8 @@
      action buttons (profile/ennortix, 2026-10-23). */
   align-items: center;
   gap: 5px;
-  height: 20px;
+  min-height: 20px;
+  max-width: 100%;
   white-space: nowrap;
   /* a row wraps whole to the next line; it never squeezes its own value */
   flex-shrink: 0;
@@ -450,12 +452,19 @@
 .hs-card-sheet-row dt {
   color: var(--hs-card-dim);
   font-size: 15px;
+  flex-shrink: 0;
+  align-self: flex-start;
 }
 /* label: value — the colon ties a number to its label, so "age 10y followers 2"
    cannot be read as "age 10y followers" + "2". */
 .hs-card-sheet-row dt::after { content: ":"; }
+/* a value wider than the card (a long word, a long line count) wraps inside the
+   row instead of running off the edge */
 .hs-card-sheet-row dd {
   margin: 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   color: var(--hs-card-fg);
   font-size: 15px;
   font-weight: 700;

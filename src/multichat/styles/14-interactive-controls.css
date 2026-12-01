@@ -980,6 +980,9 @@
     }
     .hs-mc-size-btns {
       display: flex;
+      flex-wrap: wrap;
+      max-width: 100%;
+      box-sizing: border-box;
       gap: 2px;
       background: #000;
       padding: 2px;

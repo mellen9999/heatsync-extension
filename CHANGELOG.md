@@ -1,5 +1,18 @@
 # changelog
 
+## [1.7.168] — 2026-12-01
+
+### fixed
+- **menus, toasts and tooltips no longer take the page's font** — the tab menu, the row menu, the settings tip, the update toast and 20 other pieces that sit on the twitch, kick or youtube page were drawn in that page's font with its rounded focus ring. they use the panel's font now, square, with a plain white focus ring.
+- **bold and italic show on twitch** — twitch's page styles flattened them, so the command names in help and the bold or italic in a post read as plain text.
+- **the tab menu lights the row you are on** — hover and keyboard focus are a white plate with black text; the channel links menu lit its row black on black.
+- **the emote tooltip's source chip stays inside the tooltip** — it stuck out 6px on each side.
+- **poll, prediction and hype train banners use text marks** — ≡ ◇ ↑ instead of colour emoji off the palette.
+- **the highlighted-message label is a ★** — it was a colour emoji.
+
+### changed
+- **settings buttons and selects match the site** — a black cell with a white border; hover, press, focus and the chosen one are a white plate; a control that cannot be used is dim on a dark border. the popup's buttons too.
+
 ## [1.7.167] — 2026-12-01
 
 ### added

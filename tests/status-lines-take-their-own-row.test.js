@@ -36,6 +36,64 @@ describe('hint line', () => {
   test('the mode line is rendered one span per hint', () => {
     expect(src).toContain('function hsHintSpan(')
   })
+  test('a hint dropped at one width comes back when the panel is widened', () => {
+    const parts = [{ w: 40 }, { w: 60 }, { w: 60 }, { w: 30 }].map((p) => ({ ...p, hidden: false }))
+    const at = (room) => hsHintFit(parts, () => parts.reduce((a, p) => a + (p.hidden ? 0 : p.w), 0) <= room)
+    at(100)
+    expect(parts.map((p) => !p.hidden)).toEqual([true, false, false, true])
+    at(200)
+    expect(parts.map((p) => !p.hidden)).toEqual([true, true, true, true])
+  })
+  test('a resize of the panel refits the line, and the observer lets go once the line is gone', () => {
+    const fn = new Function(
+      'document',
+      'requestAnimationFrame',
+      'ResizeObserver',
+      `${src.slice(src.indexOf('function hsHintFit'), src.indexOf('const HsNotifs'))}\nreturn hsHintSpan`,
+    )
+    const mk = () => {
+      const el = {
+        children: [],
+        hidden: false,
+        append(...c) {
+          this.children.push(...c)
+        },
+      }
+      return el
+    }
+    let cb
+    let disconnected = false
+    const body = { scrollWidth: 300, clientWidth: 200 }
+    const doc = { createElement: mk }
+    class RO {
+      constructor(f) {
+        cb = f
+      }
+      observe() {}
+      disconnect() {
+        disconnected = true
+      }
+    }
+    // the frame callback runs after the line is attached: wire the parents the way the app does
+    const span2 = fn(doc, (f) => setTimeout(f, 0), RO)('a · b · c · d')
+    span2.parentElement = { parentElement: body }
+    span2.isConnected = true
+    return new Promise((done) =>
+      setTimeout(() => {
+        // wide panel at first: every hint shows; then it narrows
+        body.scrollWidth = 300
+        cb()
+        expect(span2.children.map((c) => !c.hidden)).toEqual([true, false, false, true])
+        body.scrollWidth = 100
+        cb()
+        expect(span2.children.map((c) => !c.hidden)).toEqual([true, true, true, true])
+        span2.isConnected = false
+        cb()
+        expect(disconnected).toBe(true)
+        done()
+      }, 5),
+    )
+  })
 })
 
 describe('standing lines', () => {

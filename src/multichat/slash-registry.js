@@ -536,19 +536,31 @@ export function slashAliasMap(surface) {
 }
 
 /**
- * The help as data: per section its title and its [usage, description] pairs, in the host's language when `tr` is
- * given (command names and argument hints never are). The settings help pane reads this.
+ * Plain-text help, column-aligned by padEnd rather than by hand. The old
+ * hand-counted version is why nobody maintained it: it advertised a debug-only
+ * command and omitted fourteen shipped ones.
+ * `tr` is optional: { title(section), desc(command) } put a host's language on the text; the command names and
+ * argument hints are never translated.
  */
-export function slashHelpRows(surface, tr = {}) {
+export function slashHelpText(surface, tr = {}) {
   const cmds = slashCommandsFor(surface)
-  const out = []
+  const usage = (c) => `/${c.cmd}${c.args ? ' ' + c.args : ''}`
+  const lines = []
   for (const sec of SLASH_SECTIONS) {
-    const rows = sec.cmds.flatMap((n) => cmds.find((c) => c.cmd === n) ?? [])
+    const rows = sec.cmds.map((n) => cmds.find((c) => c.cmd === n)).filter(Boolean)
     if (!rows.length) continue
-    out.push({
-      title: tr.title ? tr.title(sec) : sec.title,
-      rows: rows.map((c) => [`/${c.cmd}${c.args ? ' ' + c.args : ''}`, tr.desc ? tr.desc(c) : c.desc]),
-    })
+    // per-section width: one global column makes /prediction's long signature
+    // pad every short row in the list out to nothing
+    const width = Math.min(34, Math.max(...rows.map((c) => usage(c).length)) + 2)
+    if (lines.length) lines.push('')
+    lines.push(`── ${tr.title ? tr.title(sec) : sec.title}`)
+    for (const c of rows) {
+      const u = usage(c)
+      const d = tr.desc ? tr.desc(c) : c.desc
+      // a usage wider than the column (/poll, /prediction) ran into its words: they go under it
+      if (u.length + 2 > width) lines.push(u, `${' '.repeat(width)}${d}`)
+      else lines.push(`${u.padEnd(width)}${d}`)
+    }
   }
-  return out
+  return lines.join('\n')
 }

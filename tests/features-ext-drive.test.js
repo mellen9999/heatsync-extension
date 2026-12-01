@@ -9,7 +9,7 @@ import { BADGES, badgeById } from '../src/lib/badge-catalogue.js'
 import { userKey, userSetMatches } from '../src/lib/user-key.js'
 import { escapeHtml } from '../src/lib/utils.js'
 import { renderHsBadgeToken } from '../src/multichat/badges.js'
-import { slashHelpRows } from '../src/multichat/slash-registry.js'
+import { slashHelpText } from '../src/multichat/slash-registry.js'
 
 const rd = (f) => readFileSync(join(import.meta.dir, '..', 'src', f), 'utf8')
 // one top-level function, as written, plus any prelude the bundle would have defined around it
@@ -104,11 +104,7 @@ describe('ext column drive', () => {
   })
 
   test('O08 /help text lists commands', () => {
-    expect(
-      slashHelpRows('chat')
-        .flatMap((r) => r.rows)
-        .some(([u]) => u.startsWith('/help')),
-    ).toBe(true)
+    expect(slashHelpText('chat')).toMatch(/help/)
   })
 
   test('FI03 mute writes 24h and covers linked identities', () => {

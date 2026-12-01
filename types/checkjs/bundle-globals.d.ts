@@ -572,7 +572,7 @@ declare const sizesFor: typeof import('../../src/lib/font-grid.js').sizesFor
 declare const slashAliasMap: typeof import('../../src/multichat/slash-registry.js').slashAliasMap
 declare const slashAvailableOn: typeof import('../../src/multichat/slash-registry.js').slashAvailableOn
 declare const slashCommandsFor: typeof import('../../src/multichat/slash-registry.js').slashCommandsFor
-declare const slashHelpRows: typeof import('../../src/multichat/slash-registry.js').slashHelpRows
+declare const slashHelpText: typeof import('../../src/multichat/slash-registry.js').slashHelpText
 declare const snapSize: typeof import('../../src/lib/font-grid.js').snapSize
 declare const sortedInsert: typeof import('../../src/lib/utils.js').sortedInsert
 declare const splitLettersHtml: typeof import('../../src/lib/paint-spec.js').splitLettersHtml

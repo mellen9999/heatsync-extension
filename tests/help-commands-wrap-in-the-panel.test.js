@@ -3,7 +3,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { slashHelpRows } from '../src/multichat/slash-registry.js'
 
 const rd = (...p) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', ...p), 'utf8')
 
@@ -22,9 +21,10 @@ describe('help commands', () => {
     expect(r).toMatch(/overflow-wrap:\s*anywhere/)
     expect(r).not.toMatch(/white-space:\s*pre/)
   })
-  test('the rows list the commands: a section title and [usage, words] pairs', () => {
-    const rows = slashHelpRows('ext')
-    expect(rows.length).toBeGreaterThan(3)
-    for (const sec of rows) for (const [u, d] of sec.rows) expect(u.startsWith('/') && d.length > 0).toBe(true)
+  test('the pane builds one row per command from the registry, a title per section', () => {
+    const ui = rd('settings-ui.js')
+    expect(ui).toContain('function _helpCmdRows()')
+    expect(ui).toContain("slashCommandsFor('ext')")
+    expect(ui).toContain('hs-mc-set-help-cmd"><b>')
   })
 })

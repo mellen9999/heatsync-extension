@@ -995,6 +995,22 @@ const _SET_HELP_ROWS = [
   ['r', 'mc_set_h_row_reply'],
   ['esc', 'mc_set_h_row_leave'],
 ]
+/** the commands of the help pane: per section its title, then one row per command (usage in bold, its words after) */
+function _helpCmdRows() {
+  const cmds = slashCommandsFor('ext')
+  return SLASH_SECTIONS.map((sec) => {
+    const rows = sec.cmds
+      .flatMap((n) => cmds.find((c) => c.cmd === n) ?? [])
+      .map(
+        (c) =>
+          `<div class="hs-mc-set-help-cmd"><b>${escapeHtml(`/${c.cmd}${c.args ? ` ${c.args}` : ''}`)}</b> ${escapeHtml(slashDesc(c))}</div>`,
+      )
+    return rows.length
+      ? `<div class="hs-mc-set-help-title">${escapeHtml(t(`slash_sec_${sec.key}`))}</div>${rows.join('')}`
+      : ''
+  }).join('')
+}
+
 function _renderHelpPane() {
   function grid(pairs) {
     return pairs
@@ -1024,12 +1040,7 @@ function _renderHelpPane() {
     '<div class="hs-mc-set-help-title">' +
     t('mc_set_h_commands') +
     '</div>' +
-    `<div class="hs-mc-set-help-cmds">${slashHelpRows('ext', { title: (s) => t(`slash_sec_${s.key}`), desc: slashDesc })
-      .map(
-        (sec) =>
-          `<div class="hs-mc-set-help-title">${escapeHtml(sec.title)}</div>${sec.rows.map(([u, d]) => `<div class="hs-mc-set-help-cmd"><b>${escapeHtml(u)}</b> ${escapeHtml(d)}</div>`).join('')}`,
-      )
-      .join('')}<div class="hs-mc-set-help-cmd">${escapeHtml(t('mc_set_h_full_list'))}</div></div>` +
+    `<div class="hs-mc-set-help-cmds">${_helpCmdRows()}<div class="hs-mc-set-help-cmd">${escapeHtml(t('mc_set_h_full_list'))}</div></div>` +
     '</div>'
   )
 }

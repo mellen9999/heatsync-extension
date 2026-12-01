@@ -47,10 +47,11 @@
 // CSS vars. Animations are CSS, not JS.
 
 /**
- * Hide hints, whole, right to left, until `fits()`: the first (where you are) and the last (esc, the way out)
- * always stay.
+ * Show every hint, then hide whole ones right to left until `fits()`: the first (where you are) and the last (esc,
+ * the way out) always stay. It runs again when the panel is resized.
  */
 function hsHintFit(parts, fits) {
+  for (const p of parts) p.hidden = false
   for (let i = parts.length - 2; i > 0 && !fits(); i--) parts[i].hidden = true
 }
 
@@ -65,7 +66,13 @@ function hsHintSpan(text) {
   )
   requestAnimationFrame(() => {
     const body = rest.parentElement?.parentElement
-    if (body) hsHintFit([...rest.children], () => body.scrollWidth <= body.clientWidth)
+    if (!body) return
+    const refit = () => {
+      if (rest.isConnected) hsHintFit([...rest.children], () => body.scrollWidth <= body.clientWidth)
+      else ro.disconnect()
+    }
+    const ro = new ResizeObserver(refit)
+    ro.observe(body)
   })
   return rest
 }

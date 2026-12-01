@@ -5,6 +5,7 @@
 ### fixed
 - **a saved youtube tab with just a name now connects** — a tab saved with a bare name, an @handle or a channel id (the way the website syncs them) never opened youtube chat and never got its red live dot; it only worked for a full link. it now connects, shows the chat and lights the dot.
 - **a youtube stream's pinned message shows in the pin bar** — like twitch and kick; × hides it for you, and nobody can pin or unpin it from heatsync.
+- **reset all no longer switches went-live alerts to picked channels** — when the server said no to a save (signed out, for one), the went-live choice was put back to the opposite of what you asked for instead of what it was; the push switch had the same slip. a refused save now puts back exactly what was there.
 
 ## [1.7.164] — 2026-11-30
 

@@ -6,10 +6,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const read = (f) =>
-  readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', f), 'utf8').replace(
-    /\/\*[\s\S]*?\*\//g,
-    '',
-  )
+  readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 // the build joins the sheets in name order: brand-rows first, then fill-touch, so the later hover rule wins
 const css = read('21-brand-rows.css') + read('21-fill-touch.css')
 

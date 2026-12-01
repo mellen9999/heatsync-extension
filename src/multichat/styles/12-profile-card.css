@@ -56,6 +56,8 @@
     #hs-mc-overlay.hs-pane-taken > #hs-mc-statusbar,
     #hs-mc-overlay.hs-pane-taken > #hs-mc-multistream-banner { display: none !important; }
     #hs-mc-messages > .hs-card-panel .hs-card-actions { margin-top: auto; }
+    /* the no-profile view's retry is one button, not a stretched action cell: it never fills the pane */
+    #hs-mc-messages > .hs-card-empty .hs-card-action { flex: none; align-self: flex-start; }
 
     /* The panel's address row (#hs-mc-subrow while a card is open): the card's
      * only links, subcell-shaped. */

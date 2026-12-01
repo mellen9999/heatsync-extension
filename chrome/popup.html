@@ -46,14 +46,16 @@
       width: 100%;
       margin-top: 10px;
       padding: 10px 12px;
-      background: #fff;
-      color: #000;
-      border: none;
+      background: #000;
+      color: #fff;
+      border: 1px solid #fff;
       font-size: 13px;
       font-weight: 400;
       font-family: inherit;
       cursor: pointer;
     }
+    .btn:hover, .btn:active, .btn:focus-visible, .plat:focus-visible { background: #fff; color: #000; outline: none; }
+    .btn:disabled, .plat:disabled { background: #000; color: #808080; border-color: #444444; cursor: not-allowed; }
 
     .plat-pick {
       display: flex;

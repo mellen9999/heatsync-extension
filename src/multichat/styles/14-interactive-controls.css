@@ -963,12 +963,6 @@
       flex-shrink: 0;
       max-width: 60%;
     }
-    .hs-mc-locale-select:hover, .hs-mc-locale-select:focus {
-      background: #fff;
-      color: #000;
-      outline: none;
-      border-color: #fff;
-    }
     .hs-mc-setting-row .hs-mc-toggle-pill,
     .hs-mc-setting-row .hs-mc-size-btns {
       flex-shrink: 0;
@@ -988,9 +982,9 @@
       max-width: 100%;
       box-sizing: border-box;
       padding: 4px 10px !important;
-      background: var(--hs-dim) !important;
-      color: #000 !important;
-      border: none !important;
+      background: #000 !important;
+      color: #fff !important;
+      border: 1px solid #fff !important;
       border-radius: 0 !important;
       font-size: 13px !important;
       cursor: pointer !important;
@@ -1062,9 +1056,9 @@
     }
     .hs-mc-set-scope-btn,
     .hs-mc-pagedefaults-btn {
-      background: var(--hs-dim);
-      color: #000;
-      border: 1px solid var(--hs-dim);
+      background: #000;
+      color: #fff;
+      border: 1px solid #fff;
       font-family: inherit;
       font-size: 13px;
       padding: 3px 8px;
@@ -1091,7 +1085,7 @@
        chip white-with-black-text, instead of the row's forced black text
        vanishing into the strip. */
     .hs-mc-setting-row.hs-mc-set-row-focus .hs-mc-size-btn {
-      color: #000 !important;
+      color: #fff !important;
     }
     .hs-mc-setting-row.hs-mc-set-row-focus .hs-mc-size-btn.active,
     .hs-mc-setting-row.hs-mc-set-row-focus .hs-mc-size-btn:hover {
@@ -1260,9 +1254,9 @@
       width: 34px;
       height: 34px;
       padding: 0;
-      background: var(--hs-dim);
-      color: #000;
-      border: 1px solid var(--hs-dim);
+      background: #000;
+      color: #fff;
+      border: 1px solid #fff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;

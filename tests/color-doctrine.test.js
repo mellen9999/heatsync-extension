@@ -35,7 +35,8 @@ const TWITCH = 'c8a8ff'
 // per layer: the CSS token, and (mod green) the JS constant.
 const SINGLE = new Map([
   ['00ad03', new Set(['src/multichat/styles/00-palette.css', 'src/lib/palette.js'])],
-  ['808080', new Set(['src/multichat/styles/00-palette.css'])],
+  // the popup is its own document and cannot read the panel's token: its disabled button is the same #808080 on #444444
+  ['808080', new Set(['src/multichat/styles/00-palette.css', 'chrome/popup.html'])],
   ['bcbcbc', new Set(['src/multichat/styles/00-palette.css'])],
 ])
 const TWITCH_FILES = new Set([
@@ -73,6 +74,7 @@ const EXEMPT_FILES = new Map([
 const EXEMPT_HEX = new Map([
   // the name-contrast lift measures against the stripe; pinned to --hs-zebra by tests/utils-extra.test.js
   ['src/lib/utils.js', new Set(['444444'])],
+  ['chrome/popup.html', new Set(['444444'])], // its disabled button's border, the panel's --hs-zebra
   [
     'src/background/05-ws.js',
     new Set([
@@ -453,17 +455,16 @@ describe('single-definition colours', () => {
     // settings panel: inactive buttons + scrollbar track, active/hover go white
     const expected = [
       '.hs-cl-ch',
+      // disabled settings controls: the dim ink of the one law (the roles of the grey plates are gone)
+      '.hs-mc-settings-btn:disabled, .hs-mc-defaults-btn:disabled, .hs-mc-set-scope-btn:disabled, .hs-mc-pagedefaults-btn:disabled, .hs-mc-set-subtab:disabled, .hs-mc-size-btn:disabled',
       '.hs-mc-emote-stack.expanded .hs-mc-emote-wrapper.hs-state-blocked::before',
       '.hs-mc-msg.hs-mc-msg-cleared .hs-mc-text, .hs-mc-msg.hs-mc-msg-cleared .hs-mc-text *',
-      '.hs-mc-set-scope-btn, .hs-mc-pagedefaults-btn',
       '.hs-mc-msg:is(.hs-mc-notice-ban, .hs-mc-notice-timeout, .hs-mc-notice-unban, .hs-mc-notice-untimeout, .hs-mc-notice-mod-add, .hs-mc-notice-mod-remove, .hs-mc-notice-vip-add, .hs-mc-notice-vip-remove, .hs-mc-notice-delete, .hs-mc-notice-mode) .hs-mc-system-text',
       '.hs-mc-reply-ctx',
       '.hs-mc-set-range',
       '.hs-mc-set-range::-moz-range-track',
-      '.hs-mc-set-subtab',
       '.hs-mc-set-subtab-body, .hs-mc-set-subtabs',
       '.hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track',
-      '.hs-mc-size-btn',
       '.hs-mc-tab',
       '.hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions):not(.active):not(:hover), .hs-mc-tab[data-tab="whispers"].has-new:not(.has-whispers):not(.active):not(:hover)',
     ]

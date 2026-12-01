@@ -124,20 +124,14 @@ function hsEmoteDimAttr(emote) {
  * and any wrapper with no picture width yet keep the box's own width.
  */
 function hsEmoteBoxWidth(box, img) {
+  // a bare composer chip is its own box and its pin is its width at the height it was measured at (a
+  // size change, a placeholder square): drop it, the snap pins what the picture draws now
+  if (box === img) img.style.width = ''
   const plain =
     box === img.parentElement &&
     box.classList.contains('hs-mc-emote-wrapper') &&
     !box.dataset.hsModSx &&
     !box.classList.contains('hs-kick-crop')
-  if (box === img) {
-    // a bare composer chip is its own box: its pin is its width at the height it was pinned at (a size
-    // change, a placeholder square before the picture), so read what the picture draws unpinned
-    const pin = box.style.width
-    box.style.width = ''
-    const free = box.offsetWidth
-    box.style.width = pin
-    return free
-  }
   return (plain && img.offsetWidth) || box.offsetWidth
 }
 

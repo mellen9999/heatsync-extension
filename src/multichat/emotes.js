@@ -3982,9 +3982,8 @@ function hsAttachInputEmoteSnap(img) {
 }
 
 function hsSnapEmoteBox(img) {
-  // Input-composer chips are bare IMGs with no wrapper/stack, but they sit
-  // inline with typed text and so contribute the same fractional advance that
-  // smeared post-emote text in chat rows.
+  // Input-composer chips are bare IMGs (no wrapper/stack) that sit inline with typed text, so they
+  // contribute the same fractional advance that smeared post-emote text in chat rows.
   if (!img?.classList) return
   if (!img.classList.contains('hs-mc-emote') && !img.classList.contains('hs-input-emote')) return
   // A hidden tab has no layout to fix — enqueuing here would leak every emote
@@ -5025,6 +5024,7 @@ export {
   getEmoteState,
   getSenderEmotes,
   hsAnyChannelEmotes,
+  hsSnapEmoteBox,
   hsSwapRowEmotesForIdle,
   hydrateEmoteBoxWidths,
   inventoryEmotes,

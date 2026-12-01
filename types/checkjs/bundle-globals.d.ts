@@ -359,6 +359,7 @@ declare const hsSentHistoryPicks: typeof import('../../src/multichat/sent-histor
 declare const hsSentHistoryRecord: typeof import('../../src/multichat/sent-history.js').hsSentHistoryRecord
 declare const hsSentHistoryStep: typeof import('../../src/multichat/sent-history.js').hsSentHistoryStep
 declare const hsSetGifAnimated: typeof import('../../src/multichat/gifs.js').hsSetGifAnimated
+declare const hsSnapEmoteBox: typeof import('../../src/multichat/emotes.js').hsSnapEmoteBox
 declare const hsSpellcheckOn: typeof import('../../src/multichat/composer-attrs.js').hsSpellcheckOn
 declare const hsSwapRowEmotesForIdle: typeof import('../../src/multichat/emotes.js').hsSwapRowEmotesForIdle
 declare const hsTagTwitchSend: typeof import('../../src/multichat/hs-origins.js').hsTagTwitchSend

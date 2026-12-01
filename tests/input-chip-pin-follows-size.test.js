@@ -21,6 +21,6 @@ describe('a chip pin follows the picture', () => {
 
   test('a bare chip is measured unpinned, so a stale pin heals', () => {
     const body = fn(src('emote-rungs.js'), 'function hsEmoteBoxWidth')
-    expect(body).toMatch(/box === img[\s\S]*style\.width = ''[\s\S]*offsetWidth[\s\S]*style\.width = pin/)
+    expect(body).toMatch(/box === img\) img\.style\.width = ''/)
   })
 })

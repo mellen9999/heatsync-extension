@@ -223,7 +223,9 @@
        color: var(--hs-muted);
       z-index: 2;
     }
-    #hs-mc-emote-search {
+    #hs-mc-emote-search,
+    #hs-mc-emoji-search,
+    #hs-mc-gif-search {
       flex: 1;
       min-width: 0;
       width: auto;
@@ -238,9 +240,13 @@
       box-sizing: border-box;
       transition: none;
     }
-    #hs-mc-emote-search:focus {
+    #hs-mc-emote-search:focus,
+    #hs-mc-emoji-search:focus,
+    #hs-mc-gif-search:focus {
       border-color: #fff;
     }
+    /* the emoji tab's search has no magnifier in front of it */
+    #hs-mc-emoji-search { padding-inline: 8px; }
     .hs-mc-src-chips {
       display: flex;
       align-items: center;

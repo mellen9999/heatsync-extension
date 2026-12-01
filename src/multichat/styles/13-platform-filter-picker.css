@@ -213,12 +213,15 @@
     .hs-mc-search-wrap {
       position: relative;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
     .hs-mc-search-icon {
       position: absolute;
       inset-inline-start: 10px;
+      inset-block-start: 0;
+      line-height: 28px;
       pointer-events: none;
        color: var(--hs-muted);
       z-index: 2;
@@ -226,7 +229,7 @@
     #hs-mc-emote-search,
     #hs-mc-emoji-search,
     #hs-mc-gif-search {
-      flex: 1;
+      flex: 1 1 9em;
       min-width: 0;
       width: auto;
       padding-block: 4px;

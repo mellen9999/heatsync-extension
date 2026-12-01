@@ -989,7 +989,9 @@
     }
     .hs-mc-size-btn {
       font-family: inherit;
-      white-space: nowrap !important;
+      white-space: normal !important;
+      max-width: 100%;
+      box-sizing: border-box;
       padding: 4px 10px !important;
       background: var(--hs-dim) !important;
       color: #000 !important;

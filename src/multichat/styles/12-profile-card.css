@@ -27,8 +27,9 @@
      * box, wherever the scroller is. */
     #hs-mc-messages > .hs-pane-panel {
       position: sticky;
-      top: 0;
-      height: 100%;
+      top: -6px; /* the scroller's own 6px top padding: stuck at 0 the panel left a strip the oldest row showed through */
+      height: calc(100% + 12px);
+      margin-block: -6px;
       width: auto;
       max-width: none;
       box-sizing: border-box;

@@ -132,7 +132,7 @@ function mcRerenderSearch(query) {
   // owned and remote results. Click handler routes remote emotes through
   // add-to-inventory transparently.
   const flatEntries = entries.map((e) => [e.name, e.emote])
-  const flatSection = [{ key: 'search', label: '', emotes: flatEntries }]
+  const flatSection = flatEntries.length ? [{ key: 'search', label: '', emotes: flatEntries }] : []
   // Preserve scroll position only when re-rendering the SAME query (load-more
   // appends below the fold — don't snap to top). A new query resets to top.
   const sameQuery = query === _mcSearchRenderedQuery

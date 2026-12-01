@@ -729,6 +729,10 @@
       word-break: break-all;
       position: relative;
     }
+    /* a link in a chat row is underlined at rest, as on the site (.chat-link): blue alone reads as a coloured word */
+    .hs-mc-msg .hs-mc-link {
+      text-decoration: underline;
+    }
     .hs-mc-link:hover {
       text-decoration: underline;
     }

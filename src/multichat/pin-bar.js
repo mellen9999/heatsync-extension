@@ -22,6 +22,9 @@ const PIN_RELINK_URLS = {
 }
 const PIN_REFRESH_MS = 30000
 
+// youtube pins ride the socket only (no /api/pin): the frame lands on attach, maybe before the tab is on screen
+const pinYt = new Map()
+const pinIsYt = (room) => room.startsWith('youtube/')
 const pinState = { pins: new Map(), rooms: [], cur: null, sig: '', at: 0, gen: 0, node: null }
 
 const pinDismissKey = (id) => `hs_pin_x:${id}`
@@ -49,7 +52,7 @@ function pinEl(tag, cls, text) {
 
 // 'twitch/name' rooms of the tab on screen: a channel tab's own twitch + kick
 // rooms, the live tab's picked channel (and the tab it is paired with). Kick
-// slugs keep their dashes; only twitch/kick have pins.
+// slugs keep their dashes. youtube's room is the tab's own id: the key its subscribe gave the server.
 function pinRoomsFor(tabId) {
   const out = []
   const add = (platform, channel) => {
@@ -60,11 +63,13 @@ function pinRoomsFor(tabId) {
     if (!ch) return
     add('twitch', ch.twitch)
     add('kick', ch.kick)
+    if (ytSlotUrl(ch.youtube)) add('youtube', ch.id)
   }
   if (tabId === 'live') {
     const live = String(getLiveChannel() || '').toLowerCase()
     // the live channel is a name on the PAGE's platform: a kick slug is not a twitch room
     const hp = hostPlatform === 'kick' ? 'kick' : hostPlatform === 'twitch' ? 'twitch' : ''
+    if (hostPlatform === 'yt') add('youtube', '__live_yt_auto__')
     if (!live || !hp) return out
     let paired = false
     for (const ch of config.channels || []) {
@@ -84,7 +89,7 @@ function pinRoomsFor(tabId) {
 // kick_mod_status) plus the channel's own broadcaster; the server re-checks it
 function pinCanAct(platform, channel) {
   const c = String(channel || '').toLowerCase()
-  if (!c) return false
+  if (!c || platform === 'youtube') return false // youtube's pin is not ours to move
   const slug = (n) => (platform === 'kick' ? n.replace(/_/g, '-') : n)
   // your own channel: any of your names on that platform matches the room
   if (selfNamesFor(platform).some((me) => slug(me) === slug(c))) return true
@@ -232,6 +237,7 @@ function pinRender() {
 }
 
 function pinApply(room, pin) {
+  if (pinIsYt(room)) pinYt.set(room, pin)
   if (!pinState.pins.has(room)) return
   pinState.pins.set(room, pin || null)
   pinRender()
@@ -321,7 +327,7 @@ async function pinSync(tabId) {
     const [platform, channel] = room.split('/')
     if (platform === 'kick') {
       if (typeof prefetchKickModFor === 'function') prefetchKickModFor(channel)
-    } else if (typeof prefetchModFor === 'function') prefetchModFor(channel)
+    } else if (platform === 'twitch' && typeof prefetchModFor === 'function') prefetchModFor(channel)
   }
   if (sig === pinState.sig && Date.now() - pinState.at < PIN_REFRESH_MS) return
   const same = sig === pinState.sig
@@ -330,13 +336,14 @@ async function pinSync(tabId) {
   pinState.rooms = rooms
   const gen = ++pinState.gen
   if (!same) {
-    pinState.pins = new Map(rooms.map((r) => [r, null]))
+    pinState.pins = new Map(rooms.map((r) => [r, pinYt.get(r) || null]))
     pinRender()
   }
   if (!rooms.length) return
-  const res = await Promise.all(rooms.map((r) => pinCall('get', r)))
+  const res = await Promise.all(rooms.map((r) => !pinIsYt(r) && pinCall('get', r)))
   if (gen !== pinState.gen) return // another tab won the race
-  pinState.pins = new Map(rooms.map((r, i) => [r, res[i]?.ok ? res[i].pin || null : pinState.pins.get(r) || null]))
+  const got = (r, i) => (pinIsYt(r) ? pinYt.get(r) : res[i]?.ok ? res[i].pin : pinState.pins.get(r))
+  pinState.pins = new Map(rooms.map((r, i) => [r, got(r, i) || null]))
   pinRender()
 }
 

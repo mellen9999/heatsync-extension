@@ -20,6 +20,7 @@ const BUILD = read('build.js')
 const EN = JSON.parse(read('src', '_locales', 'en', 'messages.json'))
 
 import { Window } from 'happy-dom'
+import { ytSlotUrl } from '../src/lib/utils.js'
 
 const flush = () => new Promise((r) => setTimeout(r, 0))
 
@@ -50,9 +51,15 @@ function mount(opts = {}) {
   const channels = {
     chan: { id: 'chan', twitch: 'somechan', kick: 'some-kick' },
     other: { id: 'other', twitch: 'otherchan' },
+    'yt-1': { id: 'yt-1', youtube: 'streamer', youtubeExplicit: true },
+    'yt-2': { id: 'yt-2', youtube: '@Streamer' },
+    'yt-3': { id: 'yt-3', youtube: 'https://www.youtube.com/@streamer/live' },
+    'yt-4': { id: 'yt-4', youtube: 'a b' },
   }
   const stubs = {
     t: (k) => k,
+    ytSlotUrl,
+    hostPlatform: 'twitch',
     showToast: (m, kind) => toasts.push([m, kind]),
     safeSendMessage: async (m) => {
       sent.push(m)
@@ -133,6 +140,48 @@ afterEach(() => {
   globalThis.document = prevDocument
   globalThis.window = prevWindow
   win.close()
+})
+
+describe('a youtube pin', () => {
+  const YT = { ...PIN, id: 'yt:1', username: 'host' }
+  test('a bare handle, an @handle and a url tab all take the room of their own tab id, and none fetches', async () => {
+    for (const id of ['yt-1', 'yt-2', 'yt-3']) {
+      sent = []
+      const p = mount()
+      p.setTab(id)
+      await p.pinSync(id)
+      expect(p.pinState.rooms).toEqual([`youtube/${id}`])
+      expect(sent).toEqual([])
+      p.pinApply(`youtube/${id}`, YT)
+      expect(bar().hidden).toBe(false)
+      expect(bar().querySelector('.x').textContent).toBe('hello <b>there</b>')
+    }
+  })
+  test('a slot that is no youtube link has no room', async () => {
+    const p = mount()
+    p.setTab('yt-4')
+    await p.pinSync('yt-4')
+    expect(p.pinState.rooms).toEqual([])
+  })
+  test('a pin that landed before the tab was on screen shows when it is, and the refetch tick keeps it', async () => {
+    const p = mount()
+    p.pinApply('youtube/yt-1', YT)
+    p.setTab('yt-1')
+    await p.pinSync('yt-1')
+    expect(bar().hidden).toBe(false)
+    p.pinState.at = 0
+    await p.pinSync('yt-1')
+    expect(bar().hidden).toBe(false)
+    p.pinApply('youtube/yt-1', null)
+    expect(bar().hidden).toBe(true)
+  })
+  test('nobody can pin or unpin it from heatsync', async () => {
+    const p = mount({ me: 'yt-1' })
+    expect(p.pinCanAct('youtube', 'yt-1')).toBe(false)
+    p.setTab('yt-1')
+    await p.pinSync('yt-1')
+    expect(p.pinRoomOfRow(row('m1', 'yt-1', 'youtube'))).toBe(null)
+  })
 })
 
 describe('pin bar', () => {

@@ -1,5 +1,24 @@
 # changelog
 
+## [1.7.167] — 2026-12-01
+
+### added
+- **a card for someone we know nothing about says so** — it was a blank card. it now says "nothing here yet", in all 34 languages.
+
+### fixed
+- **the row and tab mode line never cuts a hint in half** — at the narrow panel widths it dropped whole hints from the right until the line fits, and esc, the way out, is the last to go.
+- **a standing line no longer paints over chat** — the mode line, the emote outage line and the streamer mark each take their own row, so the oldest chat row is no longer hidden under them. the outage line wraps instead of being cut.
+- **the edit panel lines up** — the go-live and mute controls start where the twitch, kick and youtube boxes start.
+- **help › commands wraps inside the panel** — a command and its words wrap under each other at the narrowest width instead of scrolling sideways.
+- **a long word or bio line in a card wraps** — it ran off the edge of the card.
+- **the ban button and every other mark the panel draws is plain text** — no more colour emoji off the palette; this covers the ban mark, the reply count and the rest.
+- **automod allow and deny are black buttons in their own colour** — no outline on the filled row.
+- **the popup footer fits** — the four links sit in two rows of two instead of one row wider than the popup.
+- **small text is 13px** — notifications, the row and tab mode line and the three strips under the tab bar were 11 to 12px.
+- **a pane panel no longer shows the oldest chat row above its title** — it reaches over the scroller's padding.
+- **a link in a chat row is underlined** — at rest, like on the site.
+- **selected text in the panel is the white plate** — the vi block cursor too, not the browser's blue.
+
 ## [1.7.166] — 2026-11-30
 
 ### fixed

@@ -2349,6 +2349,8 @@ function applyEmoteSize() {
   for (const el of targets) {
     for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v)
   }
+  // a chip in the box is pinned to its width at the old height: measure it again at the new one
+  for (const chip of document.querySelectorAll('img.hs-input-emote')) hsSnapEmoteBox(chip)
   // Already-posted messages cache their rendered HTML (m._renderedHtml) built
   // with the previous size's emote-res URLs, so a plain renderMessages would
   // re-serve the old low-res <img> (box grows, image can't). reloadEmotesInPlace

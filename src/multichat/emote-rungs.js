@@ -120,7 +120,7 @@ function hsEmoteDimAttr(emote) {
  * The width a row's emote box must be pinned to. A plain wrapper is as wide as its picture, so
  * read the picture: a wrapper pinned to a width learned at another emote size (the cache is saved
  * by url, 30 days) reads back as itself, so the wrong pin never healed, and the animated strip's
- * window (the wrapper's box) drew the emote squeezed into it. Stacks, modifier scales, kick crops
+ * window (the wrapper's box) drew the emote squeezed into it. A bare chip heals the same way. Stacks, modifier scales, kick crops
  * and any wrapper with no picture width yet keep the box's own width.
  */
 function hsEmoteBoxWidth(box, img) {
@@ -129,6 +129,15 @@ function hsEmoteBoxWidth(box, img) {
     box.classList.contains('hs-mc-emote-wrapper') &&
     !box.dataset.hsModSx &&
     !box.classList.contains('hs-kick-crop')
+  if (box === img) {
+    // a bare composer chip is its own box: its pin is its width at the height it was pinned at (a size
+    // change, a placeholder square before the picture), so read what the picture draws unpinned
+    const pin = box.style.width
+    box.style.width = ''
+    const free = box.offsetWidth
+    box.style.width = pin
+    return free
+  }
   return (plain && img.offsetWidth) || box.offsetWidth
 }
 

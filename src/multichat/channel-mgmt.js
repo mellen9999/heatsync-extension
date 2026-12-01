@@ -492,7 +492,7 @@ function cmgPlatformRow(label, placeholder, value) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = label
-  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
   const input = document.createElement('input')
   input.type = 'text'
   input.className = 'hs-mc-ch-input'
@@ -904,7 +904,7 @@ function makeSendTargetsRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_send_to')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
   row.appendChild(lbl)
   const group = document.createElement('span')
   group.style.cssText = 'display:flex;gap:2px;'
@@ -950,7 +950,7 @@ function makePlatformFilterRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_show')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
   row.appendChild(lbl)
   const group = document.createElement('span')
   group.style.cssText = 'display:flex;gap:2px;'
@@ -995,7 +995,7 @@ function makeMoveRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_move')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
   row.appendChild(lbl)
   const group = document.createElement('span')
   group.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;'
@@ -1040,7 +1040,7 @@ function makeGoLiveRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_golive')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
   row.appendChild(lbl)
   const btn = makeMcBtn(t('mc_cfg_golive_off'), false)
   btn.style.padding = '4px 10px'
@@ -1085,7 +1085,7 @@ function makePingMuteRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_ping_mute')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;min-width:56px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
   row.appendChild(lbl)
   const btn = makeMcBtn(t('mc_cm_off'), false)
   btn.style.padding = '4px 10px'

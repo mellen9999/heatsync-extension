@@ -5,3 +5,8 @@
 /* the reply-chain popups: a handful of rows that are not rows of the list (the subject names them,
    so a list row never gets as far as the +) */
 .hs-filled + .hs-filled.hs-mc-reply-stack-row { border-top: var(--brand-row-gap) solid #000000; }
+/* hover is white ground, black text (everywhere): brand-rows forces a mention or reply line white on a filled row, which would leave it white on white. lives here, not in brand-rows, which is a byte copy of the site's */
+:is(.hs-filled, .hs-row-mention) :is(.hs-mention:hover, .hs-reply-ctx:hover, .hs-reply-ctx:hover *):not(.hs-name-cut *, .hs-row-label) {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}

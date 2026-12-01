@@ -1135,6 +1135,7 @@ function showEditChannelForm(tabId) {
   msgsEl.textContent = ''
 
   const wrapper = document.createElement('div')
+  wrapper.className = 'hs-mc-chform'
   wrapper.style.cssText = MC_FORM_PANE_CSS
 
   const title = document.createElement('div')

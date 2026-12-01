@@ -49,7 +49,10 @@
     .hs-mc-set-scope-btn:disabled,
     .hs-mc-pagedefaults-btn:disabled,
     .hs-mc-set-subtab:disabled,
-    .hs-mc-size-btn:disabled {
+    .hs-mc-size-btn:disabled,
+    .hs-mc-set-subtab-body :is(button, select):disabled,
+    .hs-mc-locale-select:disabled,
+    .hs-mc-chform :is(button, select):disabled {
       background: #000 !important;
       color: var(--hs-dim) !important;
       border: 1px solid var(--hs-zebra) !important;

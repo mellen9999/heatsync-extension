@@ -456,7 +456,7 @@ describe('single-definition colours', () => {
     const expected = [
       '.hs-cl-ch',
       // disabled settings controls: the dim ink of the one law (the roles of the grey plates are gone)
-      '.hs-mc-settings-btn:disabled, .hs-mc-defaults-btn:disabled, .hs-mc-set-scope-btn:disabled, .hs-mc-pagedefaults-btn:disabled, .hs-mc-set-subtab:disabled, .hs-mc-size-btn:disabled',
+      '.hs-mc-settings-btn:disabled, .hs-mc-defaults-btn:disabled, .hs-mc-set-scope-btn:disabled, .hs-mc-pagedefaults-btn:disabled, .hs-mc-set-subtab:disabled, .hs-mc-size-btn:disabled, .hs-mc-set-subtab-body :is(button, select):disabled, .hs-mc-locale-select:disabled, .hs-mc-chform :is(button, select):disabled',
       '.hs-mc-emote-stack.expanded .hs-mc-emote-wrapper.hs-state-blocked::before',
       '.hs-mc-msg.hs-mc-msg-cleared .hs-mc-text, .hs-mc-msg.hs-mc-msg-cleared .hs-mc-text *',
       '.hs-mc-msg:is(.hs-mc-notice-ban, .hs-mc-notice-timeout, .hs-mc-notice-unban, .hs-mc-notice-untimeout, .hs-mc-notice-mod-add, .hs-mc-notice-mod-remove, .hs-mc-notice-vip-add, .hs-mc-notice-vip-remove, .hs-mc-notice-delete, .hs-mc-notice-mode) .hs-mc-system-text',

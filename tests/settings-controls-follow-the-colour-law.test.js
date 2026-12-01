@@ -46,7 +46,9 @@ describe('hover, press and keyboard focus are the white plate; disabled is dim i
     }
   })
   test('the disabled rule', () => {
-    const b = /\.hs-mc-size-btn:disabled\s*\{([^}]*)\}/.exec(law)?.[1]
+    const b = /\.hs-mc-size-btn:disabled,[^{]*\{([^}]*)\}/.exec(law)?.[1]
+    expect(law).toContain('.hs-mc-chform :is(button, select):disabled')
+    expect(law).toContain('.hs-mc-set-subtab-body :is(button, select):disabled')
     expect(b).toMatch(/background:\s*#000/)
     expect(b).toMatch(/color:\s*var\(--hs-dim\)/)
     expect(b).toMatch(/border:\s*1px solid var\(--hs-zebra\)/)

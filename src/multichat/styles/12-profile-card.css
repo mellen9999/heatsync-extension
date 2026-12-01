@@ -27,16 +27,12 @@
      * box, wherever the scroller is. */
     #hs-mc-messages > .hs-pane-panel {
       position: sticky;
-      top: -6px; /* the scroller's own 6px top padding: stuck at 0 the panel left a strip the oldest row showed through */
+      top: -6px;
       height: calc(100% + 12px);
       margin-block: -6px;
-      width: auto;
-      max-width: none;
       box-sizing: border-box;
       overflow-y: auto;
       background: #000;
-      border: 0;
-      border-radius: 0;
       z-index: 2;
     }
     #hs-mc-messages > .hs-card-panel {

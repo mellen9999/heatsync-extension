@@ -105,7 +105,6 @@
       cursor: pointer;
       border-radius: 0;
       white-space: nowrap;
-      transition: background 80ms linear, color 80ms linear;
     }
     .hs-notif-action:hover { background: #fff; color: #000; }
     .hs-notif-action:focus-visible { outline: 1px solid #fff; outline-offset: -2px; }
@@ -120,7 +119,7 @@
       margin: 0 8px;
     }
     .hs-notif-action-primary:hover,
-    .hs-notif-action-primary:active { background: #fff; color: #000; border-color: #fff; }
+    .hs-notif-action-primary:active { background: #fff; color: #000; }
 
     /* Toast-stack — every notif on this layer gets the toast aesthetic:
        icon prefix, level accent, click-to-dismiss cursor. Applies to the

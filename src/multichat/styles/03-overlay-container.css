@@ -1,6 +1,4 @@
-    /* Selected text — the vi normal-mode block cursor is a real selection of one character, and the browser paints
-       that blue. The panel's palette has no blue plate: a selection is the white plate, black text, like a hover. */
-    #hs-mc-container ::selection { background: #ffffff; color: #000000; -webkit-text-fill-color: #000000; }
+    #hs-mc-container ::selection { background: #ffffff; color: #000000; }
 
     /* Overlay - fills chat container (below tab bar, above input bar) */
     #hs-mc-overlay {

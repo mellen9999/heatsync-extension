@@ -104,6 +104,11 @@ describe('every mark the extension draws is a text glyph', () => {
     expect(badIn("label = '\\u2699\\ufe0e'", false).length).toBe(0)
   })
   test('every exception names its reason', () => {
-    for (const r of [...Object.values(ALLOW_FILES), ...Object.values(ALLOW_CHARS), ...Object.values(ALLOW_LINES).map((x) => x[1])]) expect(r.length).toBeGreaterThan(10)
+    for (const r of [
+      ...Object.values(ALLOW_FILES),
+      ...Object.values(ALLOW_CHARS),
+      ...Object.values(ALLOW_LINES).map((x) => x[1]),
+    ])
+      expect(r.length).toBeGreaterThan(10)
   })
 })

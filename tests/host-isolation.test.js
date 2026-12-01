@@ -20,8 +20,9 @@ const css = (() => {
 const ROOTS = 'body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"])'
 
 describe('the host-isolation rules', () => {
-  test('roots take the panel font and size, at zero specificity so their own rules win', () => {
-    expect(css).toContain(`:where(${ROOTS}) {`)
+  test('roots take the panel font and size over a host element reset (0,0,1), under their own class and id rules', () => {
+    // twitch ships `html, body, div, span … { font: inherit }`: a zero-specificity rule loses to it on every div root
+    expect(css).toContain(`html > body > :where(${ROOTS.slice('body > '.length)}) {`)
     expect(css).toMatch(/font-family:\s*var\(--hs-mc-font, monospace\);\s*font-size:\s*var\(--hs-mc-base-size, 15px\)/)
   })
   test('a form control inside takes the root font and a square corner', () => {

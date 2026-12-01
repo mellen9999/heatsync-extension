@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "bigo ang paghahanap"
   },
+  "mc_card_l_nothing_here": {
+    "message": "wala pang laman dito"
+  },
   "mc_held_media": {
     "message": "[nakatago ang media — $WHY$]",
     "placeholders": {

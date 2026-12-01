@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "не удалось загрузить"
   },
+  "mc_card_l_nothing_here": {
+    "message": "здесь пока ничего нет"
+  },
   "mc_held_media": {
     "message": "[медиа скрыто — $WHY$]",
     "placeholders": {

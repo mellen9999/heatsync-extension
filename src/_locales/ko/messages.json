@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "조회 실패"
   },
+  "mc_card_l_nothing_here": {
+    "message": "아직 아무것도 없어요"
+  },
   "mc_held_media": {
     "message": "[미디어 숨김 — $WHY$]",
     "placeholders": {

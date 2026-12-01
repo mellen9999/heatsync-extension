@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "načtení selhalo"
   },
+  "mc_card_l_nothing_here": {
+    "message": "zatím tu nic není"
+  },
   "mc_held_media": {
     "message": "[skrytá média — $WHY$]",
     "placeholders": {

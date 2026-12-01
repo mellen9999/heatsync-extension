@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "जानकारी नहीं मिली"
   },
+  "mc_card_l_nothing_here": {
+    "message": "यहाँ अभी कुछ नहीं है"
+  },
   "mc_held_media": {
     "message": "[मीडिया छिपा — $WHY$]",
     "placeholders": {

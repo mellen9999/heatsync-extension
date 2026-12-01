@@ -181,6 +181,7 @@ function renderChatter(model, { esc, variant, navInBar }) {
     ? `<div class="hs-card-identity"><img class="hs-card-avatar" src="${esc(model.avatarUrl)}" alt="${esc(model.displayName)}" data-imgerr-src="/anon.webp">${name}</div>`
     : name)
   if (model.corpus) parts.push(renderCorpusRow(model.corpus, esc))
+  else if (!model.avatarUrl) parts.push('<div class="hs-card-meta">nothing here yet</div>')
   if (!navInBar) parts.push(renderNavRow(model, esc, variant, false))
   return `<div class="hs-card hs-card-${esc(variant)} hs-card-chatter">${parts.join('')}</div>`
 }

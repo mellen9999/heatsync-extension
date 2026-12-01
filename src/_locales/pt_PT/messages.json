@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "falha ao procurar"
   },
+  "mc_card_l_nothing_here": {
+    "message": "ainda não há nada aqui"
+  },
   "mc_held_media": {
     "message": "[multimédia oculta — $WHY$]",
     "placeholders": {

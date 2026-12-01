@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "החיפוש נכשל"
   },
+  "mc_card_l_nothing_here": {
+    "message": "אין כאן כלום עדיין"
+  },
   "mc_held_media": {
     "message": "[מדיה מוסתרת — $WHY$]",
     "placeholders": {

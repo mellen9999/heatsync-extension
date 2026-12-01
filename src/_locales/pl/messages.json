@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "nie udało się wczytać"
   },
+  "mc_card_l_nothing_here": {
+    "message": "jeszcze nic tu nie ma"
+  },
   "mc_held_media": {
     "message": "[media ukryte — $WHY$]",
     "placeholders": {

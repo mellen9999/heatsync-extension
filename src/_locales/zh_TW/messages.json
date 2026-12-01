@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "查詢失敗"
   },
+  "mc_card_l_nothing_here": {
+    "message": "這裡還沒有內容"
+  },
   "mc_held_media": {
     "message": "[媒體已隱藏 — $WHY$]",
     "placeholders": {

@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "αποτυχία αναζήτησης"
   },
+  "mc_card_l_nothing_here": {
+    "message": "τίποτα εδώ ακόμα"
+  },
   "mc_held_media": {
     "message": "[κρυμμένο πολυμέσο — $WHY$]",
     "placeholders": {

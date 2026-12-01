@@ -6783,6 +6783,10 @@
   "mc_card_l_lookup_failed": {
     "message": "lookup failed"
   },
+  "mc_card_l_nothing_here": {
+    "message": "nothing here yet",
+    "description": "the card of a chatter we know nothing about"
+  },
   "mc_held_media": {
     "message": "[media hidden — $WHY$]",
     "placeholders": {

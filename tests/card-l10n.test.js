@@ -86,7 +86,9 @@ const alsoOnly = hsCardModel(
   { channel: 'chan', hint: { platform: 'twitch', login: 'tester' } },
   DEPS,
 )
-const allModels = [...models, notFollowing, chatter, alsoOnly]
+// a chatter nothing is known about: no face, no logs row — the card says so in one line
+const unknown = hsCardModel({}, { channel: 'chan', hint: { platform: 'twitch', login: 'tester' } }, DEPS)
+const allModels = [...models, notFollowing, chatter, alsoOnly, unknown]
 const opts = (variant) => ({ variant, escapeHtml })
 
 describe('in english the wrapper is the bare renderer', () => {

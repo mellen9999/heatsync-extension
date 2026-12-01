@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "error al buscar"
   },
+  "mc_card_l_nothing_here": {
+    "message": "aún no hay nada"
+  },
   "mc_held_media": {
     "message": "[archivo oculto — $WHY$]",
     "placeholders": {

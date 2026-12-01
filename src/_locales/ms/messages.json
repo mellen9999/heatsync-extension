@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "gagal mencari"
   },
+  "mc_card_l_nothing_here": {
+    "message": "belum ada apa-apa di sini"
+  },
   "mc_held_media": {
     "message": "[media disorok — $WHY$]",
     "placeholders": {

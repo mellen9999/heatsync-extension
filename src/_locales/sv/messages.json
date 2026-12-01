@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "kunde inte hämta info"
   },
+  "mc_card_l_nothing_here": {
+    "message": "inget här ännu"
+  },
   "mc_held_media": {
     "message": "[mediefil dold — $WHY$]",
     "placeholders": {

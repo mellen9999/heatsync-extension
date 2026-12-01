@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "查询失败"
   },
+  "mc_card_l_nothing_here": {
+    "message": "这里还没有内容"
+  },
   "mc_held_media": {
     "message": "[媒体已隐藏 — $WHY$]",
     "placeholders": {

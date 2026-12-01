@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "tra cứu thất bại"
   },
+  "mc_card_l_nothing_here": {
+    "message": "chưa có gì ở đây"
+  },
   "mc_held_media": {
     "message": "[đã ẩn media — $WHY$]",
     "placeholders": {

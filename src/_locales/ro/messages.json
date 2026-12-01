@@ -6765,6 +6765,9 @@
   "mc_card_l_lookup_failed": {
     "message": "căutare eșuată"
   },
+  "mc_card_l_nothing_here": {
+    "message": "încă nimic aici"
+  },
   "mc_held_media": {
     "message": "[media ascunsă — $WHY$]",
     "placeholders": {

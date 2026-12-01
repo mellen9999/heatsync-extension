@@ -47,6 +47,11 @@ const CARD_HTML_LITERALS = [
     'mc_card_l_lookup_failed',
     (s) => `<div class="hs-card-meta">${escapeHtml(s)}</div>`,
   ],
+  [
+    '<div class="hs-card-meta">nothing here yet</div>',
+    'mc_card_l_nothing_here',
+    (s) => `<div class="hs-card-meta">${escapeHtml(s)}</div>`,
+  ],
   [' not following</dd>', 'mc_tagcard_not_following', (s) => ` ${escapeHtml(s)}</dd>`],
   [' · also ', 'mc_card_l_also', (s) => ` · ${escapeHtml(s)} `],
   ['<dd>also ', 'mc_card_l_also', (s) => `<dd>${escapeHtml(s)} `],

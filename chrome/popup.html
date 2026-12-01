@@ -122,11 +122,12 @@
     }
 
     .footer {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       border-top: 1px solid #ffffff;
     }
     .footer a {
-      flex: 1;
+      min-width: 0;
       padding: 10px 12px;
       color: #ffffff;
       font-size: 13px;
@@ -134,7 +135,8 @@
       text-align: center;
       cursor: pointer;
     }
-    .footer a + a { border-inline-start: 1px solid #ffffff; }
+    .footer a:nth-child(even) { border-inline-start: 1px solid #ffffff; }
+    .footer a:nth-child(n+3) { border-top: 1px solid #ffffff; }
     .footer a:hover { background: #fff; color: #000; }
 
     .inv-line {

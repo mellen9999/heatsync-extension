@@ -98,3 +98,12 @@ describe('every body-level creator names its element', () => {
     expect(bad, 'name it hs-… so 29-host-isolation.css covers it, or list it with a reason').toEqual([])
   })
 })
+
+describe('the emote tooltip source chip stays inside the tooltip', () => {
+  test('its width is the box plus the 8px side margins it pulls, so it is border-box (content-box ran 12px wide)', () => {
+    const c = readFileSync(join(SRC, 'multichat', 'styles', '10-emotes.css'), 'utf8')
+    const b = /#hs-emote-tooltip \.tooltip-source \{([^}]*)\}/.exec(c)?.[1] ?? ''
+    expect(b).toMatch(/width:\s*calc\(100% \+ 16px\)/)
+    expect(b).toMatch(/box-sizing:\s*border-box/)
+  })
+})

@@ -638,6 +638,7 @@
       border-radius: 0;
       color: #fff;
       width: calc(100% + 16px);
+      box-sizing: border-box; /* padding + border sit inside the 100% + 16px, or the chip pokes 6px out of each side */
       text-align: center;
     }
     /* 2-state tooltip source chip: pasteable states use the project's

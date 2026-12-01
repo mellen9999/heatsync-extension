@@ -445,7 +445,7 @@ function createTabBar() {
       const menu = document.createElement('div')
       menu.id = 'hs-mc-ctx-menu'
       menu.style.cssText =
-        'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;font-size:13px;font-family:inherit;'
+        'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;'
       const addItem = (label, fn) => {
         const item = document.createElement('div')
         item.textContent = label
@@ -488,7 +488,7 @@ function createTabBar() {
     const menu = document.createElement('div')
     menu.id = 'hs-mc-ctx-menu'
     menu.style.cssText =
-      'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;font-size:13px;font-family:inherit;'
+      'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;'
 
     const mkItem = (label, color, fn) => {
       const item = document.createElement('div')

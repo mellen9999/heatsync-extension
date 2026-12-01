@@ -197,7 +197,7 @@ function openSubForCurrentTab(anchorEl) {
   const menu = document.createElement('div')
   menu.id = 'hs-mc-ctx-menu'
   menu.style.cssText =
-    'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;font-size:13px;font-family:inherit;'
+    'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;'
   for (const l of links) {
     const item = document.createElement('div')
     item.textContent = l.label

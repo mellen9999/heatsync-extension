@@ -871,17 +871,17 @@ function renderWhispersTab() {
         // relink can't auto-retry (retryAuthFailedWhispers only fires on a
         // logged-out→logged-in transition; this happens while already
         // authed) — keep manual retry available alongside the re-link link
-        statusHtml = ` <a href="https://heatsync.org/api/auth/login?scopes=whispers&return_to=%2Fhome%2Fhot" target="_blank" rel="noopener noreferrer" class="hs-whisper-status hs-whisper-relogin" title="${escapeHtml(t('mc_misc_relink_title', [errText]))}">⚠ ${escapeHtml(t('mc_misc_relink'))}</a> <span class="hs-whisper-status hs-whisper-retry" title="${escapeHtml(t('mc_misc_click_retry'))}" data-retry="${idSafe}">${escapeHtml(t('common_retry'))}</span>`
+        statusHtml = ` <a href="https://heatsync.org/api/auth/login?scopes=whispers&return_to=%2Fhome%2Fhot" target="_blank" rel="noopener noreferrer" class="hs-whisper-status hs-whisper-relogin" title="${escapeHtml(t('mc_misc_relink_title', [errText]))}">⚠︎ ${escapeHtml(t('mc_misc_relink'))}</a> <span class="hs-whisper-status hs-whisper-retry" title="${escapeHtml(t('mc_misc_click_retry'))}" data-retry="${idSafe}">${escapeHtml(t('common_retry'))}</span>`
       } else if (m.errorKind === 'follow') {
         // hs: keys carry the recipient's heatsync id — the only thing the
         // follow call needs. Non-hs keys can never reach this branch (the
         // code only comes from /api/dm), so there's no id to miss.
         const followIdSafe = escapeHtml(m.key?.startsWith('hs:') ? m.key.slice(3) : '')
-        statusHtml = ` <span class="hs-whisper-status hs-whisper-follow" title="${escapeHtml(t('mc_misc_follow_title', [errText, them]))}" data-follow="${followIdSafe}" data-retry="${idSafe}">⚠ ${escapeHtml(t('mc_whisper_follow_to_dm', [them]))}</span>`
+        statusHtml = ` <span class="hs-whisper-status hs-whisper-follow" title="${escapeHtml(t('mc_misc_follow_title', [errText, them]))}" data-follow="${followIdSafe}" data-retry="${idSafe}">⚠︎ ${escapeHtml(t('mc_whisper_follow_to_dm', [them]))}</span>`
       } else if (m.errorKind === 'auth') {
-        statusHtml = ` <a href="${HS_LOGIN_URL}" target="_blank" rel="noopener noreferrer" class="hs-whisper-status hs-whisper-relogin" title="${escapeHtml(t('mc_misc_login_title', [errText]))}">⚠ ${escapeHtml(t('mc_misc_login_send'))}</a>`
+        statusHtml = ` <a href="${HS_LOGIN_URL}" target="_blank" rel="noopener noreferrer" class="hs-whisper-status hs-whisper-relogin" title="${escapeHtml(t('mc_misc_login_title', [errText]))}">⚠︎ ${escapeHtml(t('mc_misc_login_send'))}</a>`
       } else {
-        statusHtml = ` <span class="hs-whisper-status hs-whisper-retry" title="${escapeHtml(t('mc_misc_click_retry'))}" data-retry="${idSafe}">⚠ ${escapeHtml(t('mc_misc_err_retry', [errText]))}</span>`
+        statusHtml = ` <span class="hs-whisper-status hs-whisper-retry" title="${escapeHtml(t('mc_misc_click_retry'))}" data-retry="${idSafe}">⚠︎ ${escapeHtml(t('mc_misc_err_retry', [errText]))}</span>`
       }
     }
 
@@ -902,7 +902,7 @@ function renderWhispersTab() {
     // Reply affordance — clicking arms /r at the input so nobody has to
     // remember the command ("I keep forgetting to type /r"). Keyed per row:
     // replying to an older conversation retargets lastWhisperKey to it.
-    const replyBtn = `<button class="hs-mc-reply-btn hs-whisper-reply" data-wkey="${escapeHtml(m.key)}" title="${escapeHtml(t('mc_misc_reply_to', [them]))}">↩</button>`
+    const replyBtn = `<button class="hs-mc-reply-btn hs-whisper-reply" data-wkey="${escapeHtml(m.key)}" title="${escapeHtml(t('mc_misc_reply_to', [them]))}">↩︎</button>`
     const dirColor = m.self ? 'var(--hs-brand)' : 'var(--hs-reply)'
     const arrow = `<span class="hs-whisper-arrow" style="color:${dirColor}">→</span>`
     div.innerHTML = `${tsHtml}<span style="color:${wmark.color};font-size:13px;font-weight:700">${wmark.label}</span> ${senderLink}${arrow}${recipientLink}: ${whisperBody}${statusHtml}${replyBtn}`

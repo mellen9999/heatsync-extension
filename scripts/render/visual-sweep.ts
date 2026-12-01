@@ -245,6 +245,17 @@ try {
     log(`frames ${samples.length}, distinct states ${uniq.length}`)
     for (const u of uniq) log(`  row${u.k} t=${u.t}ms h=${u.h} x=${u.x} textline-dy=${u.dy}`)
   }
+  if (process.env.PH7) {
+    // which status glyphs draw as a colour picture inside the overlay's own font stack: one row per glyph, coloured pixels counted
+    const gl = ['\u26a0', '\u26a0\ufe0e', '\u2713', '\u2717', '\u25b6', '\u23f8', '\u2605', '\u2764', '\u2699', '\u2699\ufe0e', '\u21a9', '\u2715', '\u2606', '\u2714', '\u2716']
+    await p.evaluate((g: string[]) => { const m = document.getElementById('hs-mc-messages')!; m.append(...g.map((x, i) => { const d = document.createElement('div'); d.className = 'hs-mc-msg'; d.id = `gl${i}`; d.innerHTML = `<span class="hs-mc-text">${x}</span>`; return d })) }, gl)
+    for (let i = 0; i < gl.length; i++) {
+      const el = await p.$(`#gl${i}`); if (!el) { log(`gone ${i}`); continue }
+      const buf = await el.screenshot()
+      writeFileSync(`${OUT}/gl${i}.png`, buf)
+    }
+    log(gl.map((g, i) => `${i}=${[...g].map((c) => c.codePointAt(0)!.toString(16)).join('+')}`).join(' '))
+  }
   if (process.env.PH2) {
     await step('reply-bar', async () => { await p.click('#hs-mc-messages .hs-mc-msg:nth-child(3) .hs-mc-text', { button: 'right' }); await p.waitForTimeout(400); await p.keyboard.press('5') })
     await p.keyboard.press('Escape')
@@ -266,7 +277,7 @@ try {
       } catch (e) { log(`!! hover ${sel}: ${String(e).slice(0, 100)}`) }
     }
   }
-  if (!process.env.PH2 && !process.env.PH3 && !process.env.PH4 && !process.env.PH5 && !process.env.PH6) {
+  if (!process.env.PH2 && !process.env.PH3 && !process.env.PH4 && !process.env.PH5 && !process.env.PH6 && !process.env.PH7) {
   await step('composer-long', async () => { await p.click('#hs-mc-input'); await p.keyboard.type('this is a very long draft line that keeps going and going so the composer has to wrap and grow and maybe scroll inside its box '.repeat(3), { delay: 1 }) })
   await step('composer-chips', async () => { await wipe(); await p.click('#hs-mc-input'); await p.keyboard.type('kekA kekB kekC kekZ and text ', { delay: 30 }) })
   await step('composer-colon', async () => { await wipe(); await p.click('#hs-mc-input'); await p.keyboard.type(':kek', { delay: 60 }) })

@@ -50,7 +50,7 @@ function renderQuickLinks() {
     popout: '⧉',
     shield: '⛨',
     dashboard: '▦',
-    settings: '⚙',
+    settings: '⚙︎',
     people: '☰',
     cash: '$',
     video: '▶',

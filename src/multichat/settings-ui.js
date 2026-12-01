@@ -17,7 +17,7 @@ const _SET_SUBTAB_ICONS = {
   mod: '<span class="hs-glyph" aria-hidden="true">⛨</span>',
   help: '<span class="hs-glyph" aria-hidden="true">?</span>',
   filters: '<span class="hs-glyph" aria-hidden="true">▿</span>',
-  system: '<span class="hs-glyph" aria-hidden="true">⚙</span>',
+  system: '<span class="hs-glyph" aria-hidden="true">⚙︎</span>',
 }
 // One list: the registry's settings cells (tab-registry.js), `help` last.
 const _SET_SUBTAB_ORDER = mcSubCells('settings').map((c) => c.id)

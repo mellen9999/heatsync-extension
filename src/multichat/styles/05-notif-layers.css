@@ -57,7 +57,7 @@
       padding: 0;
       background: #000000;
       color: #ffffff;
-      font: 12px/1.35 monospace;
+      font: 13px/1.35 monospace;
       /* container-type lives on the statusbar layer's notifs only (06-…css).
          On a shrink-to-fit layer (toast-stack) inline-size containment zeroes
          the content's width contribution — every toast collapsed to the 180px
@@ -101,7 +101,7 @@
       border: none;
       border-inline-start: 1px solid #ffffff;
       padding: 0 12px;
-      font: 600 11px/1 inherit;
+      font: 600 13px/1 inherit;
       cursor: pointer;
       border-radius: 0;
       white-space: nowrap;

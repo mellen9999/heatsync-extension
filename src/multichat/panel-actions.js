@@ -249,7 +249,7 @@ function _insertPanelCallout(el) {
 
 // the white strip the panel's banners share (api down, sign in again): one string, three banners
 const MC_BANNER_CSS =
-  'background:#fff;color:#000;font:600 11px/1.4 monospace;padding:6px 10px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;'
+  'background:#fff;color:#000;font:600 13px/1.4 monospace;padding:6px 10px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;'
 
 // Render a small banner inside the multichat panel when an upstream API is unreachable.
 // Auto-removes when state flips back to 'up'. Only renders when our panel is mounted.

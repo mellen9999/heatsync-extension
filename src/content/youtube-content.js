@@ -952,7 +952,7 @@
       .heatsync-emote-preview img { display: block !important; image-rendering: pixelated !important; }
       .heatsync-emote-preview .name {
         color: #ffffff !important;
-        font: 600 11px monospace !important;
+        font: 600 13px monospace !important;
         margin-top: 4px !important;
       }
       .heatsync-emote-yt {

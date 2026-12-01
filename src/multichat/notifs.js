@@ -46,6 +46,64 @@
 // once per layout change. The manager iterates layers and re-publishes their
 // CSS vars. Animations are CSS, not JS.
 
+/**
+ * Which hints of a mode line stay when `room` px is all there is: the first (where you are) and the last (esc, the
+ * way out) always, the rest drop whole, right to left, until it fits. `widths` = each part's px, its separator in.
+ * @param {number[]} widths
+ * @param {number} room
+ */
+function hsHintKeep(widths, room) {
+  const keep = widths.map(() => true)
+  let used = widths.reduce((a, b) => a + b, 0)
+  for (let i = widths.length - 2; i > 0 && used > room; i--) {
+    keep[i] = false
+    used -= widths[i]
+  }
+  return keep
+}
+
+/** the hint text of a mode line as one span per ' · ' part, so a narrow panel drops whole hints, never half a word */
+function hsHintSpan(text) {
+  const rest = document.createElement('span')
+  rest.className = 'hs-mc-tabmode-hint'
+  const parts = typeof text === 'string' ? text.split(' · ') : ['']
+  parts.forEach((part, i) => {
+    const sp = document.createElement('span')
+    sp.className = 'hs-mc-hint-part'
+    sp.textContent = i ? ` · ${part}` : part
+    rest.appendChild(sp)
+  })
+  requestAnimationFrame(hsFitHintLines)
+  hsWatchHintRoom()
+  return rest
+}
+
+/** show every part, then hide from the right what the line has no room for */
+function hsFitHintLines() {
+  for (const line of document.querySelectorAll('.hs-mc-tabmode-line')) {
+    const body = line.parentElement
+    const parts = [...line.querySelectorAll('.hs-mc-hint-part')]
+    if (!body || !parts.length) continue
+    for (const p of parts) p.hidden = false
+    const widths = parts.map((p) => p.getBoundingClientRect().width)
+    const lead = line.getBoundingClientRect().width - widths.reduce((a, b) => a + b, 0)
+    const cs = getComputedStyle(body)
+    const room = body.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight) - lead
+    hsHintKeep(widths, room).forEach((k, i) => {
+      parts[i].hidden = !k
+    })
+  }
+}
+
+let hsHintRoomWatch = null
+function hsWatchHintRoom() {
+  if (hsHintRoomWatch) return
+  const bar = document.getElementById('hs-mc-statusbar')
+  if (!bar || typeof ResizeObserver === 'undefined') return
+  hsHintRoomWatch = new ResizeObserver(() => hsFitHintLines())
+  hsHintRoomWatch.observe(bar)
+}
+
 const HsNotifs = (() => {
   const layers = new Map() // name -> { def, current: [], _container }
   const types = new Map() // name -> def
@@ -605,10 +663,7 @@ const HsNotifs = (() => {
       tag.className = 'hs-mc-tabmode-tag'
       tag.textContent = t('mc_notif_tabs_tag')
       el.appendChild(tag)
-      const rest = document.createElement('span')
-      rest.className = 'hs-mc-tabmode-hint'
-      rest.textContent = typeof data?.text === 'string' ? data.text : ''
-      el.appendChild(rest)
+      el.appendChild(hsHintSpan(data?.text))
       return el
     },
   })
@@ -627,10 +682,7 @@ const HsNotifs = (() => {
       tag.className = 'hs-mc-tabmode-tag'
       tag.textContent = t('mc_notif_rows_tag')
       el.appendChild(tag)
-      const rest = document.createElement('span')
-      rest.className = 'hs-mc-tabmode-hint'
-      rest.textContent = typeof data?.text === 'string' ? data.text : ''
-      el.appendChild(rest)
+      el.appendChild(hsHintSpan(data?.text))
       return el
     },
   })

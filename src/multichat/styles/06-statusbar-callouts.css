@@ -17,6 +17,9 @@
       border-bottom: none;
       overflow: hidden;
     }
+    /* a standing line (a mode line, the emote outage, the streamer mark) is a real row of the overlay, not a strip over
+       the oldest chat row: it takes its own height and the list is that much shorter. A toast stays the overlay. */
+    #hs-mc-statusbar:has(.hs-mc-tabmode-line, #hs-mc-emote-outage:not([hidden]), #hs-mc-streamer-mark:not([hidden])) { position: static; flex: none; }
     /* No toast → no bar at all. Reclaims the row; never a reserved gap. */
     #hs-mc-statusbar:not(:has(.hs-notif)):not(:has(#hs-mc-emote-outage:not([hidden]))):not(:has(#hs-mc-streamer-mark:not([hidden]))) { display: none; }
     /* streamer mode's standing mark: green = on, a real button (tab, enter) that switches it off. */
@@ -40,9 +43,6 @@
       padding: 2px 8px;
       font-size: 13px;
       color: #ffff00;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
     #hs-mc-emote-outage[hidden] { display: none; }
 

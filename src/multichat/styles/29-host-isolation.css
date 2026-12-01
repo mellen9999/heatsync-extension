@@ -18,3 +18,12 @@
       outline-offset: -2px;
       border-radius: 0;
     }
+    /* a host reset (twitch's `html, body, div, span, b, strong, em, i … { font: inherit }`) flattens the bold and
+       italic the browser gives <b>, <strong>, <em> and <i>: the help pane's command names and a social post's **bold**
+       and *italic* went plain. Every one of them is inside the panel, which says it again over any element reset. */
+    #hs-mc-container :is(b, strong) {
+      font-weight: 700;
+    }
+    #hs-mc-container :is(em, i) {
+      font-style: italic;
+    }

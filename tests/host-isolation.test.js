@@ -107,3 +107,10 @@ describe('the emote tooltip source chip stays inside the tooltip', () => {
     expect(b).toMatch(/box-sizing:\s*border-box/)
   })
 })
+
+describe('what a host reset flattens inside the panel is said again', () => {
+  test('b / strong are bold and em / i italic under the panel (twitch resets them to font: inherit)', () => {
+    expect(css).toMatch(/#hs-mc-container :is\(b, strong\) \{\s*font-weight:\s*700;/)
+    expect(css).toMatch(/#hs-mc-container :is\(em, i\) \{\s*font-style:\s*italic;/)
+  })
+})

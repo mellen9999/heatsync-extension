@@ -883,9 +883,9 @@ function ytSameVideoSearch(a, b) {
 }
 
 /**
- * Canonical YouTube live URL from a resolveIdentity() result. config.channels
- * youtube slots hold full URLs, never bare handles/ids — a bare value breaks
- * youtube_ws_subscribe and the tab-label handle parse. Prefer the profile's
+ * Canonical YouTube live URL from a resolveIdentity() result (what we STORE is
+ * a url; what we READ goes through ytSlotUrl, since the site syncs bare handles).
+ * Prefer the profile's
  * @handle, then channel id, then whichever form identity.youtube holds.
  * @param {{identity?: object|null, profile?: object|null}|null} res
  * @returns {string} live URL or ''
@@ -899,6 +899,23 @@ function identityYtLiveUrl(res) {
   if (!yt) return ''
   if (/^UC[\w-]{20,}$/.test(yt)) return `https://www.youtube.com/channel/${yt}/live`
   return `https://www.youtube.com/@${String(yt).replace(/^@/, '')}/live`
+}
+
+/**
+ * A saved youtube slot, read as the url youtube_ws_subscribe takes. The site syncs
+ * bare handles into the list, so a slot is a youtube url (passes untouched), an
+ * @handle or bare handle, or a bare UC channel id (the site's rule: UC + 22).
+ * Anything else, a non-youtube url or whitespace/CR/LF included, is ''.
+ * Read-side only: the stored value is never rewritten.
+ * @param {unknown} v
+ * @returns {string} url or ''
+ */
+function ytSlotUrl(v) {
+  if (typeof v !== 'string') return ''
+  if (/^https:\/\/(www\.)?youtube\.com\/\S*$/i.test(v)) return v
+  if (/^UC[\w-]{22}$/.test(v)) return `https://www.youtube.com/channel/${v}/live`
+  const h = v.replace(/^@/, '')
+  return /^[\w.-]{1,100}$/.test(h) ? `https://www.youtube.com/@${h}/live` : ''
 }
 
 /**
@@ -1349,6 +1366,7 @@ const utils = {
   resolveYtLiveLabel,
   composerNeedsLogin,
   identityYtLiveUrl,
+  ytSlotUrl,
   streamEventPlatform,
   streamEventUrl,
   hsLiveChannelEntry,
@@ -1461,5 +1479,6 @@ export {
   ytMatchModAction,
   ytResolveModAction,
   ytSameVideoSearch,
+  ytSlotUrl,
 }
 export default utils

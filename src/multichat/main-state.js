@@ -222,8 +222,8 @@ function isChannelLive(name, plat) {
   if (!name) return false
   return liveSetHas(_swLiveSet, name, plat) || liveSetHas(liveChannelSet, name, plat)
 }
-/** youtube @handle of a channel tab's youtube link ('' when it holds none) */
-const tabYtHandle = (ch) => (String(ch?.youtube || '').match(/@([^/?#]+)/)?.[1] || '').toLowerCase()
+/** youtube @handle of a channel tab's youtube slot, url / @x / bare x alike ('' when it holds none) */
+const tabYtHandle = (ch) => (ytSlotUrl(ch?.youtube).match(/@([^/?#]+)/)?.[1] || '').toLowerCase()
 /** is this saved tab live per the keyed sets — each leg judged on its own platform */
 function tabIsLiveFromSets(ch) {
   const tw = ch.twitch?.toLowerCase()

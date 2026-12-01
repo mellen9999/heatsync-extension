@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { ytSlotUrl } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
 // The live-dot helpers sit inside main.js's closure — slice their source and run it for real.
@@ -9,10 +10,11 @@ if (a < 0 || b < a) throw new Error('live helper markers moved')
 
 function make(sw, polled) {
   return new Function(
+    'ytSlotUrl',
     '_swLiveSet',
     'liveChannelSet',
     `${MAIN.slice(a, b)}; return { liveKey, liveSetHas, liveNames, isChannelLive, tabIsLiveFromSets }`,
-  )(sw, polled)
+  )(ytSlotUrl, sw, polled)
 }
 
 test('a live twitch name does not light the same-named kick channel', () => {

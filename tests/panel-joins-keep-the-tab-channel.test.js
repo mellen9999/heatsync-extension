@@ -7,6 +7,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { ytSlotUrl } from '../src/lib/utils.js'
 
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const src = (f) => readFileSync(join(MC, f), 'utf8')
@@ -21,6 +22,7 @@ function sliceFn(text, name) {
 function ytSubscribeOn(host) {
   const sent = []
   const fn = new Function(
+    'ytSlotUrl',
     'gateAtBoot',
     'browser',
     'chrome',
@@ -32,6 +34,7 @@ function ytSubscribeOn(host) {
     'location',
     `${sliceFn(src('social.js'), 'ytSubscribe')}; return ytSubscribe`,
   )(
+    ytSlotUrl,
     () => true,
     { runtime: { sendMessage: () => Promise.resolve() } },
     { runtime: { sendMessage: () => Promise.resolve() } },

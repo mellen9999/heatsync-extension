@@ -7,6 +7,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { ytSlotUrl } from '../src/lib/utils.js'
 
 const read = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
 const PING_MUTE = read('ping-mute.js')
@@ -28,7 +29,10 @@ const slice = (src, name) => {
 
 const tab = (over) => ({ id: 'a', twitch: 'alice', kick: '', youtube: '', ...over })
 const muted = (config, where) =>
-  new Function('config', `${YT_HANDLE}\n${PING_MUTE}\nreturn isPingMuted(${JSON.stringify(where)})`)(config)
+  new Function('ytSlotUrl', 'config', `${YT_HANDLE}\n${PING_MUTE}\nreturn isPingMuted(${JSON.stringify(where)})`)(
+    ytSlotUrl,
+    config,
+  )
 
 describe('which lines a muted tab silences', () => {
   test('a muted tab is silent, an unmuted one is not', () => {
@@ -88,6 +92,7 @@ describe('notifyMention', () => {
         seen.audio++
         return null
       },
+      ytSlotUrl,
       srAnnounceMention: () => fired.sr++,
       document: { hasFocus: () => false },
       mentionSoundWhen: 'away',

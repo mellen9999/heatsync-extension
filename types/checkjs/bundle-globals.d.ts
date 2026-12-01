@@ -639,4 +639,5 @@ declare const ytItemText: typeof import('../../src/lib/utils.js').ytItemText
 declare const ytMatchModAction: typeof import('../../src/lib/utils.js').ytMatchModAction
 declare const ytResolveModAction: typeof import('../../src/lib/utils.js').ytResolveModAction
 declare const ytSameVideoSearch: typeof import('../../src/lib/utils.js').ytSameVideoSearch
+declare const ytSlotUrl: typeof import('../../src/lib/utils.js').ytSlotUrl
 declare const zeroWidthFromAnyCache: typeof import('../../src/multichat/emotes.js').zeroWidthFromAnyCache

@@ -62,14 +62,14 @@ function feedCachedCopies(id) {
 // modules sent this message raw and only three of them checked the switch, so
 // turning youtube chat off still opened a relay subscription for every saved
 // channel and pulled its emote set — proven live, not read from the source.
-// A gate that every caller has to remember is not a gate; this is the
-// chokepoint, so no future caller can forget it.
+// A gate every caller must remember is not a gate; this chokepoint also makes a saved slot (a bare handle) a url.
 //
 // `emoteChannel` is the bucket the channel's 7TV/BTTV youtube emotes load
 // under. Omit it where the caller never fetched them.
 const _ytHistoryAsked = new Set()
-function ytSubscribe(channelId, url, emoteChannel) {
-  if (gateAtBoot('chat-youtube') === false) return false
+function ytSubscribe(channelId, slot, emoteChannel) {
+  const url = ytSlotUrl(slot)
+  if (!url || gateAtBoot('chat-youtube') === false) return false
   const emit = (u) => {
     try {
       browser.runtime.sendMessage({ type: 'youtube_ws_subscribe', url: u, channelId }).catch(() => {})

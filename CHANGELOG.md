@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.166] — 2026-11-30
+
+### fixed
+- **an emote search that finds nothing says so** — the grid went blank. it now says "searching..." until every emote source you have on has answered, then "no matches".
+- **the warning, gear and reply marks are plain text again** — on some systems they were drawn as colour emoji (a yellow warning sign, a grey cog in the tab bar), off the palette and a different size from the text around them.
+- **a hovered @mention or reply line on a filled row stays readable** — it turned white on the white hover plate.
+- **the emoji and gif search boxes match the emote one** — same black square box, and at the narrowest panel width the search box keeps a real width with the source chips under it.
+- **settings rows stay inside the panel** — the font and size button rows wrap instead of scrolling sideways, and a long button label wraps inside its row.
+- **the retry in a card that could not load is one button** — it was stretched to the height of the pane.
+
 ## [1.7.165] — 2026-11-30
 
 ### fixed

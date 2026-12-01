@@ -928,7 +928,6 @@
       max-width: 260px;
       pointer-events: none;
       display: none;
-      font-family: inherit;
     }
     #hs-settings-tip.visible { display: block; }
     .hs-mc-setting-row.hs-mc-setting-row-block {

@@ -3794,6 +3794,7 @@
     // answer to anything that fails there, in place of a line about the emote.
     function showExtensionUpdated() {
       const toast = document.createElement('div')
+      toast.className = 'hs-toast'
       toast.textContent = t('common_extension_updated')
       toast.style.cssText =
         'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#000000; border: 1px solid #ff0000;color:#ff0000;padding:8px 16px;border-radius:0;z-index:99999;font-size:14px;'

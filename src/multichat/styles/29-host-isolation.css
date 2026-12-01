@@ -1,0 +1,20 @@
+    /* everything the extension puts on the host page OUTSIDE its panel (a menu, tooltip, toast, card, osd, ghost,
+       preview) sits on <body> under a host that ships global font, button, input, link and focus-ring rules. One list
+       covers all of it by name: every such element is id'd or classed hs-… / heatsync-… (tests/host-isolation.test.js
+       fails on a new one that is not). The roots take the panel's font (a :where, so their own rules still win); a
+       form control inside takes the root's font and a square corner over the host's element rules; a focused one
+       gets a plain white ring and a square corner over the host's *:focus-visible, under any focus rule of ours. */
+    :where(body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"])) {
+      font-family: var(--hs-mc-font, monospace);
+      font-size: var(--hs-mc-base-size, 15px);
+    }
+    body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"]) :is(button, input, select, textarea) {
+      font-family: inherit;
+      border-radius: 0;
+    }
+    :where(body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"])):is(button, a, div, span):focus-visible,
+    :where(body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"])) :is(button, a, input, select, textarea, div, span):focus-visible {
+      outline: 1px solid #fff;
+      outline-offset: -2px;
+      border-radius: 0;
+    }

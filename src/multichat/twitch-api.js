@@ -1605,7 +1605,7 @@ function updateChatBanners(predResult, pollData) {
     row.addEventListener('click', openPredictions)
 
     // Build: 🔮 title · outcome1 45% vs outcome2 55% · [your bet: 100] · 2:30
-    row.innerHTML = '<span class="hs-mc-chat-banner-icon">\u{1F52E}</span>'
+    row.innerHTML = '<span class="hs-mc-chat-banner-icon">\u25C7</span>'
 
     const info = document.createElement('span')
     info.className = 'hs-mc-chat-banner-title'
@@ -1646,7 +1646,7 @@ function updateChatBanners(predResult, pollData) {
     row.style.cursor = 'pointer'
     row.addEventListener('click', openPredictions)
 
-    row.innerHTML = '<span class="hs-mc-chat-banner-icon">\u{1F4CA}</span>'
+    row.innerHTML = '<span class="hs-mc-chat-banner-icon">\u2261</span>'
 
     const info = document.createElement('span')
     info.className = 'hs-mc-chat-banner-title'
@@ -1677,7 +1677,7 @@ function updateChatBanners(predResult, pollData) {
   if (hasHype) {
     const row = document.createElement('div')
     row.className = 'hs-mc-chat-banner-item hs-mc-chat-banner-hype'
-    row.innerHTML = `<span class="hs-mc-chat-banner-icon">\u{1F682}</span><span class="hs-mc-chat-banner-title">${t('mc_chat_hype_train')}</span>`
+    row.innerHTML = `<span class="hs-mc-chat-banner-icon">\u2191</span><span class="hs-mc-chat-banner-title">${t('mc_chat_hype_train')}</span>`
     const badge = document.createElement('span')
     badge.className = 'hs-mc-chat-banner-badge'
     badge.textContent = t('mc_chat_hype_level', [String(_hypeTrainActive.level || 1)])

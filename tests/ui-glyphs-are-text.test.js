@@ -17,7 +17,18 @@ const ALLOW_FILES = {
     'one fallback alt text of an emote picture (the picture is what shows), not a mark we draw',
   'multichat/emoji-tab.js': 'the emoji picker tab: emoji are what it offers',
 }
+// a line allowed inside one file, with its reason
+const ALLOW_LINES = {
+  'multichat/tour.js': [
+    /TOUR_GLYPH = /,
+    'the tour arrow is drawn in Cozette (tour-arrow.test.js pins the four glyphs it has), so the text form is the only one on offer',
+  ],
+}
 const ALLOW_CHARS = { '🔥': 'the heat flame: the product mark, it has no text form' }
+
+// a line that spells out the emoji property is a regex that READS a person's typed emoji (the picker's "is this only
+// emoji" test, the space after one), not a mark we draw; its \uFE0F is part of the pattern
+const READS_EMOJI = /\\p\{(?:Extended_Pictographic|Emoji_Presentation)\}/
 
 const BAD = /\p{Emoji_Presentation}|\p{Extended_Pictographic}(?!︎)|️/gu
 const CONSOLE_ARG = /^\s*[`'"]\s*\p{Extended_Pictographic}/u // ' 🔍 Result element:' — a debug line's prefix
@@ -32,7 +43,11 @@ function walk(dir, out = []) {
   return out
 }
 
-function badIn(text, filter) {
+// a mark written as a js escape (✨, a surrogate pair, \\u{1F525}) is the same mark: decode before the scan
+const ESCAPE = /\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4})/g
+const decode = (line) => line.replace(ESCAPE, (_, cp, u4) => String.fromCodePoint(parseInt(cp || u4, 16)))
+
+function badIn(text, filter, rel) {
   const found = []
   let block = false
   text.split('\n').forEach((line, i) => {
@@ -53,7 +68,9 @@ function badIn(text, filter) {
         return
       line = line.replace(/\s\/\/.*$/, '').replace(/\/\*.*?\*\//g, '')
     }
-    for (const m of line.matchAll(BAD))
+    if (READS_EMOJI.test(line)) return
+    if (rel && ALLOW_LINES[rel]?.[0].test(line)) return
+    for (const m of decode(line).matchAll(BAD))
       if (!ALLOW_CHARS[m[0]]) found.push(`${i + 1}: ${m[0]} (U+${m[0].codePointAt(0).toString(16)})`)
   })
   return found
@@ -65,7 +82,7 @@ describe('every mark the extension draws is a text glyph', () => {
     for (const p of walk(SRC)) {
       const rel = p.slice(SRC.length + 1)
       if (ALLOW_FILES[rel]) continue
-      const hits = badIn(readFileSync(p, 'utf8'), true)
+      const hits = badIn(readFileSync(p, 'utf8'), true, rel)
       if (hits.length) bad.push(`${rel} ${hits.slice(0, 3).join(', ')}`)
     }
     expect(bad).toEqual([])
@@ -79,7 +96,14 @@ describe('every mark the extension draws is a text glyph', () => {
     }
     expect(bad).toEqual([])
   })
+  test('a mark written as a js escape is the same mark: \\u2728, \\u{1F682} and a surrogate pair are caught, a text-form gear is not', () => {
+    expect(badIn("label = '\\u2728 x'", false).length).toBe(1)
+    expect(badIn("label = '\\u{1F682}'", false).length).toBe(1)
+    expect(badIn("label = '\\ud83d\\ude82'", false).length).toBe(1)
+    expect(badIn("label = '\\u2694'", false).length).toBe(1)
+    expect(badIn("label = '\\u2699\\ufe0e'", false).length).toBe(0)
+  })
   test('every exception names its reason', () => {
-    for (const r of [...Object.values(ALLOW_FILES), ...Object.values(ALLOW_CHARS)]) expect(r.length).toBeGreaterThan(10)
+    for (const r of [...Object.values(ALLOW_FILES), ...Object.values(ALLOW_CHARS), ...Object.values(ALLOW_LINES).map((x) => x[1])]) expect(r.length).toBeGreaterThan(10)
   })
 })

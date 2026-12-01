@@ -583,7 +583,7 @@ function buildMessageDiv(m, tabId) {
         // Text fallback for owner/mod without image
         const ytBadgeStyles = {
           owner: { bg: '#000000', fg: '#ffff00', label: '\u2606' },
-          moderator: { bg: '#000000', fg: '#8888ff', label: '\u2694' },
+          moderator: { bg: '#000000', fg: '#8888ff', label: '\u2694\ufe0e' },
         }
         const style = ytBadgeStyles[b.type]
         if (style)

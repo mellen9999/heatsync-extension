@@ -552,27 +552,3 @@ export function slashHelpRows(surface, tr = {}) {
   }
   return out
 }
-
-/**
- * Plain-text help, column-aligned by padEnd rather than by hand. The old
- * hand-counted version is why nobody maintained it: it advertised a debug-only
- * command and omitted fourteen shipped ones.
- * `tr` is optional: { title(section), desc(command) } put a host's language on the text; the command names and
- * argument hints are never translated.
- */
-export function slashHelpText(surface, tr = {}) {
-  const lines = []
-  for (const sec of slashHelpRows(surface, tr)) {
-    // per-section width: one global column makes /prediction's long signature
-    // pad every short row in the list out to nothing
-    const width = Math.min(34, Math.max(...sec.rows.map(([u]) => u.length)) + 2)
-    if (lines.length) lines.push('')
-    lines.push(`── ${sec.title}`)
-    for (const [u, d] of sec.rows) {
-      // a usage wider than the column (/poll, /prediction) ran into its words: they go under it
-      if (u.length + 2 > width) lines.push(u, `${' '.repeat(width)}${d}`)
-      else lines.push(`${u.padEnd(width)}${d}`)
-    }
-  }
-  return lines.join('\n')
-}

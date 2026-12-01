@@ -3,7 +3,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { slashHelpRows, slashHelpText } from '../src/multichat/slash-registry.js'
+import { slashHelpRows } from '../src/multichat/slash-registry.js'
 
 const rd = (...p) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', ...p), 'utf8')
 
@@ -22,10 +22,9 @@ describe('help commands', () => {
     expect(r).toMatch(/overflow-wrap:\s*anywhere/)
     expect(r).not.toMatch(/white-space:\s*pre/)
   })
-  test('the rows and the plain text help say the same commands', () => {
+  test('the rows list the commands: a section title and [usage, words] pairs', () => {
     const rows = slashHelpRows('ext')
     expect(rows.length).toBeGreaterThan(3)
-    const text = slashHelpText('ext')
-    for (const sec of rows) for (const [u, d] of sec.rows) expect(text).toContain(u) && expect(text).toContain(d)
+    for (const sec of rows) for (const [u, d] of sec.rows) expect(u.startsWith('/') && d.length > 0).toBe(true)
   })
 })

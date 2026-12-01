@@ -56,7 +56,7 @@
          (see 03-overlay-container.css row rule) */
       unicode-bidi: plaintext;
     }
-    .hs-feed-msg, .hs-mc-search-content, .hs-mc-post-body {
+    .hs-feed-msg, .hs-mc-search-content {
       unicode-bidi: plaintext;
     }
     .hs-mc-msg.hs-mc-zebra, .hs-feed-msg.hs-mc-zebra {
@@ -221,14 +221,6 @@
       outline: 2px solid #ffff00;
       outline-offset: -2px;
     }
-    /* Brief flash on the message that the overflow chip scrolled to */
-    .hs-mc-msg.hs-mc-thread-flash {
-      animation: hs-mc-thread-flash 1.2s ease-out;
-    }
-    @keyframes hs-mc-thread-flash {
-      0% { background: var(--hs-warn-bg); }
-      100% { background: transparent; }
-    }
     .hs-mc-feed-inline, .hs-mc-stream-event {
       /* interleave in the same chat list as .hs-mc-msg — match its containment
          (layout style, NO paint) so they can't stale-paint over each other on
@@ -298,9 +290,6 @@
        left edge of the thread chip. Shared 1px #808080 dividers between
        buttons; last button's right border drops out to merge with the thread
        button's left border. Matches heatsync.org spec exactly. */
-    .hs-mc-msg[data-msg-id] {
-      position: relative;
-    }
     .hs-mod-toolbar {
       position: absolute;
       top: 1px;
@@ -363,7 +352,7 @@
       background: none !important;
       -webkit-text-fill-color: var(--hs-muted) !important;
     }
-    .hs-mc-muted > :not(.hs-mc-user):not(.hs-mc-badge-img):not(.hs-mc-timestamp) {
+    .hs-mc-muted > :not(.hs-mc-user):not(.hs-mc-badge-img) {
       display: none !important;
     }
     .hs-mc-msg.hs-mc-system:not(.hs-filled) {
@@ -1181,9 +1170,6 @@
 
     /* Reply pill is a control — the leading arrow already says it's a reply,
        and clicking it opens the thread stack. No caret, no transition. */
-    .hs-mc-reply-ctx {
-      cursor: pointer;
-    }
     /* rtl ui: the pill takes the direction of what it quotes, like the row under it,
        or an english quote clips its first letters off the wrong end */
     .hs-mc-reply-ctx:dir(rtl) {

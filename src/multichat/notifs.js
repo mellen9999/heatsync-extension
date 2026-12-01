@@ -8,7 +8,7 @@
 // THREE ABSTRACTIONS
 //
 //   1. Layer  — positioned region of the page (toast-stack, chat-docked-bottom,
-//               chat-docked-top, modal, …). Owns its container element + a
+//               modal, …). Owns its container element + a
 //               geometry function that returns top/left/right/bottom from the
 //               current overlay/inputbar/tabbar rects. The manager publishes
 //               those values as --hs-layer-{name}-{prop} CSS vars; CSS in
@@ -27,7 +27,7 @@
 // HOW TO ADD A NEW TYPE (worked example)
 //
 //     HsNotifs.registerType('twitch-raid', {
-//       layer: 'chat-docked-top',
+//       layer: 'chat-docked-bottom',
 //       dedupeKey: ({ raidFrom }) => `raid:${raidFrom}`,
 //       timeout: 30000,
 //       render: ({ data }) => {
@@ -47,61 +47,27 @@
 // CSS vars. Animations are CSS, not JS.
 
 /**
- * Which hints of a mode line stay when `room` px is all there is: the first (where you are) and the last (esc, the
- * way out) always, the rest drop whole, right to left, until it fits. `widths` = each part's px, its separator in.
- * @param {number[]} widths
- * @param {number} room
+ * Hide hints, whole, right to left, until `fits()`: the first (where you are) and the last (esc, the way out)
+ * always stay.
  */
-function hsHintKeep(widths, room) {
-  const keep = widths.map(() => true)
-  let used = widths.reduce((a, b) => a + b, 0)
-  for (let i = widths.length - 2; i > 0 && used > room; i--) {
-    keep[i] = false
-    used -= widths[i]
-  }
-  return keep
+function hsHintFit(parts, fits) {
+  for (let i = parts.length - 2; i > 0 && !fits(); i--) parts[i].hidden = true
 }
 
 /** the hint text of a mode line as one span per ' · ' part, so a narrow panel drops whole hints, never half a word */
 function hsHintSpan(text) {
   const rest = document.createElement('span')
   rest.className = 'hs-mc-tabmode-hint'
-  const parts = typeof text === 'string' ? text.split(' · ') : ['']
-  parts.forEach((part, i) => {
-    const sp = document.createElement('span')
-    sp.className = 'hs-mc-hint-part'
-    sp.textContent = i ? ` · ${part}` : part
-    rest.appendChild(sp)
+  rest.append(
+    ...String(text ?? '')
+      .split(' · ')
+      .map((part, i) => Object.assign(document.createElement('span'), { textContent: i ? ` · ${part}` : part })),
+  )
+  requestAnimationFrame(() => {
+    const body = rest.parentElement?.parentElement
+    if (body) hsHintFit([...rest.children], () => body.scrollWidth <= body.clientWidth)
   })
-  requestAnimationFrame(hsFitHintLines)
-  hsWatchHintRoom()
   return rest
-}
-
-/** show every part, then hide from the right what the line has no room for */
-function hsFitHintLines() {
-  for (const line of document.querySelectorAll('.hs-mc-tabmode-line')) {
-    const body = line.parentElement
-    const parts = [...line.querySelectorAll('.hs-mc-hint-part')]
-    if (!body || !parts.length) continue
-    for (const p of parts) p.hidden = false
-    const widths = parts.map((p) => p.getBoundingClientRect().width)
-    const lead = line.getBoundingClientRect().width - widths.reduce((a, b) => a + b, 0)
-    const cs = getComputedStyle(body)
-    const room = body.clientWidth - Number.parseFloat(cs.paddingLeft) - Number.parseFloat(cs.paddingRight) - lead
-    hsHintKeep(widths, room).forEach((k, i) => {
-      parts[i].hidden = !k
-    })
-  }
-}
-
-let hsHintRoomWatch = null
-function hsWatchHintRoom() {
-  if (hsHintRoomWatch) return
-  const bar = document.getElementById('hs-mc-statusbar')
-  if (!bar || typeof ResizeObserver === 'undefined') return
-  hsHintRoomWatch = new ResizeObserver(() => hsFitHintLines())
-  hsHintRoomWatch.observe(bar)
 }
 
 const HsNotifs = (() => {
@@ -503,26 +469,6 @@ const HsNotifs = (() => {
       const box = clampDockedBox(horRect.left, horRect.width)
       return {
         bottom: window.innerHeight - bottomY,
-        left: box.left,
-        right: box.right,
-      }
-    },
-  })
-
-  // Chat-docked-top — top of overlay (or below tabbar in top-tabs mode).
-  // For raid alerts, "stream went live" inline notifications, etc.
-  registerLayer('chat-docked-top', {
-    stack: 'queue',
-    maxVisible: 1,
-    geometry: ({ overlayElement, tabBarElement, tabPosition }) => {
-      if (!overlayElement) return null
-      const ovRect = overlayElement.getBoundingClientRect()
-      const tbVisible = tabBarElement && !tabBarElement.classList.contains('hs-hidden')
-      const tbRect = tbVisible ? tabBarElement.getBoundingClientRect() : null
-      const topY = tabPosition === 'top' && tbRect && tbRect.height > 0 ? tbRect.bottom : ovRect.top
-      const box = clampDockedBox(ovRect.left, ovRect.width)
-      return {
-        top: topY,
         left: box.left,
         right: box.right,
       }

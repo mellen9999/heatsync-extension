@@ -182,9 +182,6 @@
     /* The title is the part that must survive a narrow panel — it ellipsises
        while the timer, badge and ▸ keep their space. */
     .hs-mc-chat-banner-title {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
       min-width: 0;
     }
     .hs-mc-chat-banner-item:hover {
@@ -203,11 +200,6 @@
       background: #000000;
       border-bottom: 1px solid #00ff00;
       color: #00ff00;
-    }
-    .hs-mc-chat-banner-pin {
-      background: #000000;
-      border-bottom: 1px solid #ff00ff;
-      color: #ffffff;
     }
     .hs-mc-chat-banner-hype {
       background: #000000;

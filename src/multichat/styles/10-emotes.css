@@ -43,18 +43,9 @@
       margin-left: -4px;
     }
     .hs-mc-picker-emote {
-      height: auto;
-      max-height: 32px;
-      max-width: 96px;
-      width: auto;
       vertical-align: middle;
       margin: 0;
-      padding: 4px;
-      border-radius: 0;
-      transition: none;
-      cursor: pointer;
       box-sizing: content-box;
-      object-fit: contain;
     }
     /* Picker emote wrap — 2 states:
        - normal → white ::before rect on hover (emote stays visible on top

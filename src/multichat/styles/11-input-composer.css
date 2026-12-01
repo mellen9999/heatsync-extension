@@ -342,7 +342,6 @@
     /* Wrapper to position overlay over the input */
     #hs-mc-input-wrap {
       position: relative;
-      flex: 1;
       display: flex;
     }
     #hs-mc-input-wrap #hs-mc-input { flex: 1; }
@@ -524,9 +523,6 @@
       background: #fff;
       color: #000;
     }
-    .hs-mc-cheer-panel .hs-mc-cheer-custom::-webkit-outer-spin-button,
-    .hs-mc-cheer-panel .hs-mc-cheer-msg::placeholder,
-    .hs-mc-cheer-panel .hs-mc-cheer-cancel,
     .hs-mc-cheer-panel .hs-mc-cheer-send {
       padding: 6px 14px;
       background: #000;
@@ -535,7 +531,6 @@
       cursor: pointer;
       font: inherit;
     }
-    .hs-mc-cheer-panel .hs-mc-cheer-cancel:hover,
     .hs-mc-cheer-panel .hs-mc-cheer-send:hover:not(:disabled) {
       background: #fff;
       color: #000;

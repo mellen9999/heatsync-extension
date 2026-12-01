@@ -32,11 +32,6 @@
       left: var(--hs-layer-chat-docked-bottom-left, 0px);
       right: var(--hs-layer-chat-docked-bottom-right, 0px);
     }
-    .hs-notif-layer-chat-docked-top {
-      top: var(--hs-layer-chat-docked-top-top, 0px);
-      left: var(--hs-layer-chat-docked-top-left, 0px);
-      right: var(--hs-layer-chat-docked-top-right, 0px);
-    }
 
     /* Animations — opacity-only appear, fade out on dismiss. */
     @keyframes hs-notif-fade-out {

@@ -8,10 +8,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'notifs.js'), 'utf8')
-const dock = SRC.slice(
-  SRC.indexOf("registerLayer('chat-docked-bottom'"),
-  SRC.indexOf("registerLayer('chat-docked-top'"),
-)
+const dock = SRC.slice(SRC.indexOf("registerLayer('chat-docked-bottom'"), SRC.indexOf("registerLayer('statusbar'"))
 
 describe('chat-docked-bottom geometry', () => {
   test('falls back to the overlay bottom when the input bar is hidden', () => {

@@ -362,11 +362,6 @@
     .hs-mc-cold-start-title { color: #fff; font-size: 14px; font-weight: 700; }
     .hs-mc-cold-start-sub { color: var(--hs-muted); font-size: 13px; max-width: 260px; line-height: 1.4; }
     .hs-mc-cold-start .hs-mc-load-more { width: auto; margin: 0; padding: 7px 14px; text-transform: none; letter-spacing: 0; }
-    .hs-mc-picker-divider {
-      height: 1px;
-      background: #000000;
-      margin: 4px 0;
-    }
 
     /* Emote sizing default */
     :root {

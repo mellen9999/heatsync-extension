@@ -55,11 +55,6 @@
     .hs-mc-menu-item:hover .hs-mc-menu-arrow {
       color: #000;
     }
-    .hs-mc-menu-divider {
-      height: 1px;
-      background: #000000;
-      margin: 4px 20px;
-    }
 
     /* ═══ Predictions ═══ */
     .hs-mc-pred-loading {

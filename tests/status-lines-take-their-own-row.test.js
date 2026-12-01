@@ -8,26 +8,33 @@ import { join } from 'node:path'
 const rd = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
 const css = rd('styles/06-statusbar-callouts.css').replace(/\/\*[\s\S]*?\*\//g, '')
 const src = rd('notifs.js')
-const hsHintKeep = new Function(
-  `${src.slice(src.indexOf('function hsHintKeep'), src.indexOf('/** the hint text'))}\nreturn hsHintKeep`,
+const hsHintFit = new Function(
+  `${src.slice(src.indexOf('function hsHintFit'), src.indexOf('/** the hint text'))}\nreturn hsHintFit`,
 )()
+
+// a line of parts [first, ..., esc] with widths; it "fits" when the visible ones sum to `room`
+const line = (widths, room) => {
+  const parts = widths.map((w) => ({ w, hidden: false }))
+  hsHintFit(parts, () => parts.reduce((a, p) => a + (p.hidden ? 0 : p.w), 0) <= room)
+  return parts.map((p) => !p.hidden)
+}
 
 describe('hint line', () => {
   test('fits: everything stays', () => {
-    expect(hsHintKeep([40, 60, 60, 30], 200)).toEqual([true, true, true, true])
+    expect(line([40, 60, 60, 30], 200)).toEqual([true, true, true, true])
   })
   test('drops whole hints from the right, never the first or the last (esc)', () => {
-    expect(hsHintKeep([40, 60, 60, 30], 170)).toEqual([true, true, false, true])
-    expect(hsHintKeep([40, 60, 60, 30], 100)).toEqual([true, false, false, true])
+    expect(line([40, 60, 60, 30], 170)).toEqual([true, true, false, true])
+    expect(line([40, 60, 60, 30], 100)).toEqual([true, false, false, true])
   })
   test('when even first + esc do not fit, those two still stay', () => {
-    expect(hsHintKeep([40, 60, 60, 30], 10)).toEqual([true, false, false, true])
+    expect(line([40, 60, 60, 30], 10)).toEqual([true, false, false, true])
   })
   test('one part has nothing to drop', () => {
-    expect(hsHintKeep([90], 10)).toEqual([true])
+    expect(line([90], 10)).toEqual([true])
   })
   test('the mode line is rendered one span per hint', () => {
-    expect(src).toContain('hs-mc-hint-part')
+    expect(src).toContain('function hsHintSpan(')
   })
 })
 

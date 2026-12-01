@@ -82,12 +82,12 @@ describe('clampDockedBox', () => {
   })
 })
 
-describe('both docked layers actually use it', () => {
-  test('chat-docked-bottom and chat-docked-top clamp their box', () => {
+describe('the docked layer actually uses it', () => {
+  test('chat-docked-bottom clamps its box', () => {
     const uses = [...SRC.matchAll(/clampDockedBox\(/g)]
-    // one definition + one call per docked layer
-    expect(uses.length).toBeGreaterThanOrEqual(3)
-    for (const layer of ['chat-docked-bottom', 'chat-docked-top']) {
+    // one definition + one call
+    expect(uses.length).toBeGreaterThanOrEqual(2)
+    for (const layer of ['chat-docked-bottom']) {
       const i = SRC.indexOf(`registerLayer('${layer}'`)
       expect(i, `${layer} missing`).toBeGreaterThan(-1)
       const block = SRC.slice(i, SRC.indexOf('registerLayer(', i + 10))

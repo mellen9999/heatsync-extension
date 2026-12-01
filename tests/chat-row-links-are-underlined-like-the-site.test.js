@@ -4,7 +4,10 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const css = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', '08-message-rows.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+const css = readFileSync(
+  join(import.meta.dir, '..', 'src', 'multichat', 'styles', '08-message-rows.css'),
+  'utf8',
+).replace(/\/\*[\s\S]*?\*\//g, '')
 
 describe('a link in a chat row', () => {
   test('is underlined at rest', () => {

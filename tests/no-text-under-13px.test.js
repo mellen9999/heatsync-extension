@@ -1,7 +1,7 @@
 // The house floor is 13px for text. The notification layer (every toast, the row/tab mode line, banners) was
 // 12px, its action buttons 11px, and three inline strips 11-12px, so a toast read smaller than the chat beside it.
 import { describe, expect, test } from 'bun:test'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dir, '..')

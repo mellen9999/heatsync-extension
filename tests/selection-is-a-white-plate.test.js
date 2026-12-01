@@ -4,7 +4,10 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const css = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', '03-overlay-container.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+const css = readFileSync(
+  join(import.meta.dir, '..', 'src', 'multichat', 'styles', '03-overlay-container.css'),
+  'utf8',
+).replace(/\/\*[\s\S]*?\*\//g, '')
 
 describe('selected text in the panel', () => {
   test('is black on white', () => {

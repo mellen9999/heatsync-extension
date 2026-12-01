@@ -24,3 +24,13 @@ describe('a chip pin follows the picture', () => {
     expect(body).toMatch(/box === img\) img\.style\.width = ''/)
   })
 })
+
+// the profile card's log draws emotes at 24px; snapped there, a width of ~28 was cached under the url the
+// 32px chat row reads, and the next row of that emote was pinned 28 wide: its animated strip (the box
+// minus 4px) drew squeezed until the picture loaded. Measured: 24x32 strip for a 32x32 emote.
+describe('a width learned at another height never reaches the chat row cache', () => {
+  test('the snap leaves the card log out', () => {
+    const body = fn(src('emotes.js'), 'function hsSnapEmoteBox')
+    expect(body).toMatch(/closest\('\.hs-emote-big, \.hs-card-log-body'\)/)
+  })
+})

@@ -4015,8 +4015,8 @@ function hsSnapEmoteBox(img) {
         im.closest('.hs-mc-emote-stack') ||
         im.closest('.hs-mc-emote-wrapper') ||
         (im.classList.contains('hs-input-emote') ? im : null)
-      // a big emote-only line has no text after its pictures to smear, and its widths are not the normal ones
-      if (box?.isConnected && !im.closest('.hs-emote-big')) items.push({ box, im })
+      // a big line has no text to smear and a card's log draws at 24px: neither's width is the chat row's for this url
+      if (box?.isConnected && !im.closest('.hs-emote-big, .hs-card-log-body')) items.push({ box, im })
     }
     _hsSnapQueue.clear()
     // Read every width first, then write — one layout pass per frame. Use

@@ -1024,7 +1024,12 @@ function _renderHelpPane() {
     '<div class="hs-mc-set-help-title">' +
     t('mc_set_h_commands') +
     '</div>' +
-    `<pre class="hs-mc-set-help-cmds">${escapeHtml(`${slashHelpText('ext', { title: (s) => t(`slash_sec_${s.key}`), desc: slashDesc })}\n\n${t('mc_set_h_full_list')}`)}</pre>` +
+    `<div class="hs-mc-set-help-cmds">${slashHelpRows('ext', { title: (s) => t(`slash_sec_${s.key}`), desc: slashDesc })
+      .map(
+        (sec) =>
+          `<div class="hs-mc-set-help-title">${escapeHtml(sec.title)}</div>${sec.rows.map(([u, d]) => `<div class="hs-mc-set-help-cmd"><b>${escapeHtml(u)}</b> ${escapeHtml(d)}</div>`).join('')}`,
+      )
+      .join('')}<div class="hs-mc-set-help-cmd">${escapeHtml(t('mc_set_h_full_list'))}</div></div>` +
     '</div>'
   )
 }

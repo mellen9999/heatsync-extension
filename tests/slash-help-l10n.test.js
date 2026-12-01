@@ -46,7 +46,7 @@ describe('slashHelpText', () => {
   })
 
   test('the settings help pane passes its own t() lookups', () => {
-    expect(SETTINGS_UI).toContain("slashHelpText('ext', { title: (s) => t(`slash_sec_${s.key}`), desc: slashDesc })")
+    expect(SETTINGS_UI).toContain("slashHelpRows('ext', { title: (s) => t(`slash_sec_${s.key}`), desc: slashDesc })")
   })
 })
 

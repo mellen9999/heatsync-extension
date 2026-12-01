@@ -1186,12 +1186,11 @@
       padding: 8px 10px;
       font-size: 13px;
     }
-    .hs-mc-set-help-cmds {
-      margin: 0;
-      white-space: pre;
-      overflow-x: auto;
+    .hs-mc-set-help-cmd {
+      padding-inline-start: 3ch;
+      text-indent: -3ch;
+      overflow-wrap: anywhere;
       color: #ffffff;
-      font: inherit;
     }
     .hs-mc-set-help-grid {
       display: grid;
@@ -1297,13 +1296,13 @@
     /* Settings scrollbars: the stock thumb is black on this black body, and a
        horizontal one with no track gives no sense of how long the row is. White
        thumb on a dim gray track, on every settings scroller. */
-    .hs-mc-set-subtab-body, .hs-mc-set-subtabs, .hs-mc-set-help-cmds {
+    .hs-mc-set-subtab-body, .hs-mc-set-subtabs {
       scrollbar-width: thin;
       scrollbar-color: #ffffff var(--hs-dim);
     }
-    .hs-mc-set-subtab-body::-webkit-scrollbar, .hs-mc-set-subtabs::-webkit-scrollbar, .hs-mc-set-help-cmds::-webkit-scrollbar { width: 8px; height: 8px; }
-    .hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track, .hs-mc-set-help-cmds::-webkit-scrollbar-track { background: var(--hs-dim); }
-    .hs-mc-set-subtab-body::-webkit-scrollbar-thumb, .hs-mc-set-subtabs::-webkit-scrollbar-thumb, .hs-mc-set-help-cmds::-webkit-scrollbar-thumb { background: #ffffff; border-radius: 0; }
+    .hs-mc-set-subtab-body::-webkit-scrollbar, .hs-mc-set-subtabs::-webkit-scrollbar { width: 8px; height: 8px; }
+    .hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track-track { background: var(--hs-dim); }
+    .hs-mc-set-subtab-body::-webkit-scrollbar-thumb, .hs-mc-set-subtabs::-webkit-scrollbar-thumb-thumb { background: #ffffff; border-radius: 0; }
     /* Settings text inputs (custom font name, etc.) */
     .hs-mc-set-text-input {
       background: #000;

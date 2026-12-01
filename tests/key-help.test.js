@@ -25,7 +25,7 @@ beforeEach(() => {
     't',
     'escapeHtml',
     '_setHelpActionRows',
-    'slashHelpText',
+    'slashHelpRows',
     'slashDesc',
     `let viModeEnabled = false
      ${SLICE}
@@ -34,7 +34,7 @@ beforeEach(() => {
     t,
     (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'),
     () => [],
-    () => '',
+    () => [],
     () => '',
   )
 })

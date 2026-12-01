@@ -705,14 +705,14 @@ const _APPLIERS = {
   },
   // the push switch: a click subscribes (or unsubscribes, server row too) in the background; a no
   // puts the pill back and says why. A remote echo (another tab, the background's own write) does nothing.
-  pushToggle: (v, def, _local, isRemote) => {
+  pushToggle: (v, def, _local, isRemote, prev) => {
     if (isRemote) return
-    _bgSettingCall(def, { type: 'push_set', on: v === true }, v, !v)
+    _bgSettingCall(def, { type: 'push_set', on: v === true }, v, prev)
   },
   // went-live mode saves to the account like the site's: a no puts the old mode back
-  goLiveMode: (v, def, _local, isRemote) => {
+  goLiveMode: (v, def, _local, isRemote, prev) => {
     if (isRemote) return
-    _bgSettingCall(def, { type: 'golive_mode', mode: v }, v, v === 'picked' ? 'all' : 'picked')
+    _bgSettingCall(def, { type: 'golive_mode', mode: v }, v, prev)
   },
   cwServerPatch: (v, def) => {
     _cwPatch(def, v, false)
@@ -721,8 +721,12 @@ const _APPLIERS = {
 }
 
 // One setting that lives in the background (push switch, going-live mode): ask it, and on a no
-// put `back` in place (silent: no second apply) and repaint the panel so the control agrees.
-async function _bgSettingCall(def, message, _attempted, back) {
+// put `back` (the value it had before this write) in place (silent: no second apply) and repaint
+// the panel so the control agrees. A write that changes nothing (a reset on the default) is not sent:
+// a refusal must never turn it into the opposite value.
+async function _bgSettingCall(def, message, attempted, back) {
+  if (back === undefined) back = def.default
+  if (back === attempted) return
   let resp = null
   try {
     resp = await safeSendMessage(message)
@@ -874,6 +878,7 @@ function setSetting(key, value, opts) {
     warn('setSetting: invalid value for', key, value)
     return false
   }
+  const prev = _settingsCache[key]
   _settingsCache[key] = v
   const bridge = _bridgeFor(def)
   if (bridge) bridge.set(v)
@@ -896,7 +901,7 @@ function setSetting(key, value, opts) {
     const applier = def.apply && _APPLIERS[def.apply]
     if (applier) {
       try {
-        applier(v, def, false)
+        applier(v, def, false, false, prev)
       } catch (e) {
         warn('applier failed:', def.apply, e)
       }

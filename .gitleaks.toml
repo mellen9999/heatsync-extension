@@ -35,3 +35,7 @@ regexes = ['''twitch/probechan''']
 [[allowlists]]
 description = "test fixtures: fake session-shaped jwts (header.payload.'signature1'), the worker only signs in with a jwt-looking value"
 paths = ['''tests/sw-ws-reconnect\.test\.js''', '''tests/a-placeholder-token-is-not-a-login\.test\.js''']
+
+[[allowlists]]
+description = "render harness: a made-up 30-letter channel name for the long-tab-label shots ('twitch:' beside a 30-letter word reads as a token to the rule), not a credential"
+regexes = ['''longchannelnamethatgoesonandon''']

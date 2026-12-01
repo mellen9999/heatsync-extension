@@ -301,7 +301,7 @@ async function loadChatPosition() {
     }
     // Load saved width + height BEFORE first applyChatPosition. Without this,
     // applyChatPosition runs with default chatHeight (35% innerHeight) and
-    // positions the orange handle there. loadChatHeight then updates the
+    // positions the resize handle there. loadChatHeight then updates the
     // variable but not the handle's screen position, so first click captures
     // the saved value and the bar instantly snaps to it — looks like a
     // mouse teleport from the user's POV.
@@ -539,7 +539,7 @@ function applyChatPosition({ settled = false } = {}) {
   // Apply inline-style overrides on platform-native elements that set
   // width/height with inline !important (CSS alone can't beat that).
   applyPlatformPositionOverrides()
-  // Bulletproof orange resize handle — covers all 4 chat positions.
+  // Bulletproof resize handle — covers all 4 chat positions.
   positionChatResizeHandle()
   // Hide platform handles when chat is non-right OR when on YT (where
   // unified handle now owns chat-right too since YT uses position:fixed).

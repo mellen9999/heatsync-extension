@@ -474,7 +474,7 @@
        distinct from the routine info-blue grant-mod notice) */
     /* Errors / rejections = dim maroon */
     /* Filled rows (fills, labels, name cutout, gap) are the shared layer: styles/21-brand-rows.css. */
-    /* n/N search-match cursor (live-tab filter) — HeatSync orange left-accent,
+    /* n/N search-match cursor (live-tab filter) — yellow (--hs-mention) 2px left edge,
        no animation, wins over notice-type coloring (same specificity, later
        in source order) so the current match is always identifiable. */
     .hs-mc-msg.hs-mc-search-current { border-left: 2px solid var(--hs-mention) !important; background: var(--hs-warn-tint) !important; }

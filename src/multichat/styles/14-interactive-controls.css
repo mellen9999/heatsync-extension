@@ -1072,7 +1072,7 @@
     }
     /* Keyboard focus inverts the row like hover — white bg, black text —
        but children keep their own backgrounds (pills stay green/red, the
-       size-btn group stays a black chip strip, range thumb stays orange). */
+       size-btn group stays a black chip strip, range thumb stays white). */
     .hs-mc-setting-row.hs-mc-set-row-focus {
       background: #fff !important;
     }
@@ -1105,7 +1105,7 @@
       background: #fff;
       color: #000;
     }
-    /* Modified-from-default — 3px orange inset edge, zero layout shift,
+    /* Modified-from-default — 3px white inset edge, zero layout shift,
        survives zebra/hover/focus backgrounds */
     .hs-mc-setting-row.hs-mc-set-mod {
       box-shadow: inset 3px 0 0 #fff;

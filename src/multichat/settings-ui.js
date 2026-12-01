@@ -184,7 +184,7 @@ function _reloadPending(def, opt) {
   return false
 }
 
-// In-place update of the modified edge + the section's orange counter
+// In-place update of the modified edge + the section's white counter
 // after a control change (no full re-render needed for plain pills).
 function _syncRowModEdge(el, def, opt) {
   const row = el.closest('.hs-mc-setting-row')

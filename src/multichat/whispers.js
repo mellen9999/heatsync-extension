@@ -809,8 +809,8 @@ function renderWhispersTab() {
 
   for (const m of toRender) {
     const div = document.createElement('div')
-    // Direction class drives the color-coded left border + arrow: out = orange
-    // (self/brand), in = cyan (--hs-reply whisper accent). hs-whisper-self kept
+    // Direction class drives the color-coded left border + arrow: out = white
+    // (self, --hs-brand is #fff), in = cyan (--hs-reply whisper accent). hs-whisper-self kept
     // for existing hooks (no longer dims — direction is the signal now).
     let cls = m.self
       ? 'hs-mc-msg hs-whisper-msg hs-whisper-self hs-whisper-out'
@@ -853,7 +853,7 @@ function renderWhispersTab() {
 
     // Self side is a plain "you" token (matches the inline-dm row) — in a mixed
     // inbox "you → tidolar" / "tidolar → you" reads direction instantly, and the
-    // orange/cyan border + arrow reinforce it. The OTHER party keeps their
+    // white/cyan border + arrow reinforce it. The OTHER party keeps their
     // painted, clickable link.
     const themUid = target?.userId || ''
     const youTok = `<span class="hs-whisper-you">${escapeHtml(t('mc_tagcard_you'))}</span>`

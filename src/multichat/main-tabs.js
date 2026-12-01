@@ -1000,7 +1000,7 @@ function ensureUIElements() {
   // Platform-specific handles are only used when chatPosition === 'right'.
   // hidePlatformResizeHandles ran earlier from applyChatPosition before
   // these setup* calls created the handle elements, so any non-right mode
-  // would leave a stray handle (e.g. the orange vertical bar on the left
+  // would leave a stray handle (e.g. the vertical resize bar on the left
   // of chat-bottom). Re-apply now with the freshly-created handles in DOM.
   if (chatPosition && chatPosition !== 'right') hidePlatformResizeHandles(true)
 

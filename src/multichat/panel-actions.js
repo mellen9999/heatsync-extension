@@ -48,7 +48,7 @@ function toggleChatHidden() {
   log('[chat-toggle] →', chatPosition, 'local-only:', chatHiddenLocal, 'prev:', chatPositionPrevious)
 }
 
-// Edge-pill: orange strip pinned to the edge where chat last lived. Click to
+// Edge-pill: white strip pinned to the edge where chat last lived. Click to
 // restore (not a resize bar) — kept visible/thick on purpose, #fff, no text.
 function ensureChatRestorePill(show) {
   let pill = document.getElementById('hs-chat-restore-pill')

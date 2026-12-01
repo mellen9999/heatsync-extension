@@ -1239,9 +1239,8 @@ function showEmotePicker(tab = null) {
       btn.type = 'button'
       chipBar.appendChild(btn)
     }
-    // Exact-match filter chip — precision toggle (exact name only). Orange
-    // accent marks it as a HeatSync filter, distinct from the brand-colored
-    // provider chips.
+    // Exact-match filter chip — precision toggle (exact name only). White
+    // outline sets it apart from the brand-colored provider chips.
     const exactBtn = document.createElement('button')
     exactBtn.className = `hs-mc-exact-chip${mcExactMatch ? ' active' : ''}`
     exactBtn.textContent = t('mc_emote_exact')

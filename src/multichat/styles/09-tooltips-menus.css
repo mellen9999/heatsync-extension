@@ -18,7 +18,7 @@
     /* Right-click emote action menu (multichat panel) */
     .hs-mc-ctx {
       position: fixed;
-      /* Match max-int + !important so the menu sits above the orange resize
+      /* Match max-int + !important so the menu sits above the white resize
          bar (#hs-c-resize-handle, also max-int). Menu is created on right-
          click after the bar exists, so later DOM order tie-breaks above. */
       z-index: 2147483647 !important;

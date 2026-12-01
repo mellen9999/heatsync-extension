@@ -929,7 +929,7 @@ function keepComposerOpen(ms) {
 const autoHideEligible = () => autoHideInput && !isYtPopout
 const canAutoHideInput = () => autoHideEligible() && performance.now() >= _keepComposerOpenUntil
 
-// First-time chatter highlight — orange edge on first message from a user this session (default on)
+// First-time chatter highlight — the first-message fill and label on first message from a user this session (default on)
 let firstChatterGlow = true
 // channelLower → Set<usernameLower> seen this session
 const seenChattersByChannel = new Map()

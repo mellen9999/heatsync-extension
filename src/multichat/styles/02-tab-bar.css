@@ -331,8 +331,8 @@
       border-color: #fff !important;
     }
     /* Direction color-coding — an in/out whisper must be unmistakable. cyan
-       (--hs-reply, whisper accent) = came IN to you; orange (--hs-brand, self)
-       = went OUT from you. Left border scans down the column; the arrow + label
+       (--hs-reply, whisper accent) = came IN to you; white (--hs-brand is #fff,
+       self) = went OUT from you. Left border scans down the column; the arrow + label
        repeat it inline. (Self rows used to dim to 0.7 opacity, which made your
        OWN sends the hardest to read — removed; direction is the signal now.) */
     .hs-whisper-msg.hs-whisper-out { border-left: 3px solid var(--hs-brand); }

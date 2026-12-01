@@ -277,7 +277,7 @@
     .hs-mc-src-chip.active[data-src="ffz"]  { background: #ffffff; color: #000000; border-color: #8888ff; }
     .hs-mc-src-chip.active[data-src="hs"]   { background: #ffffff; color: #000000; border-color: var(--hs-plat-hs); }
     .hs-mc-src-chip:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; }
-    /* Exact-match filter chip — orange (HeatSync) accent, distinct from the
+    /* Exact-match filter chip — plain white outline, distinct from the
        brand-colored provider chips. Same square metrics. */
     .hs-mc-exact-chip,
     .hs-mc-here-chip {

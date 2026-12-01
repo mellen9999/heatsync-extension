@@ -104,7 +104,7 @@
        hs-twitch-no-channel) and .chat-shell mounting (which gives the panel
        its real flex slot). Without this, mid-transition the body-mounted
        container has no positioning rules and collapses to default block flow
-       — orange bar stays anchored, chat disappears until reparent finishes
+       — the white resize bar stays anchored, chat disappears until reparent finishes
        (the miniplayer→fullscreen bug). */
     body.hs-mc-navigating.hs-platform-twitch.hs-chat-right > #hs-mc-container {
       position: fixed !important;
@@ -155,7 +155,7 @@
        so Twitch's native collapse/expand arrow is redundant — hide it bulletproof.
        Pure CSS survives React re-renders (a one-shot JS removal wouldn't), and
        display:none !important beats Twitch's inline non-important display. Restore
-       when hidden is handled by our orange #hs-chat-restore-pill + the \ key. */
+       when hidden is handled by our white #hs-chat-restore-pill + the \ key. */
     body.hs-platform-twitch .right-column__toggle-visibility { display: none !important; }
     /* If the right column still ends up collapsed (Twitch auto-collapses on
        narrow viewports), keep our container hidden and zero the column width.

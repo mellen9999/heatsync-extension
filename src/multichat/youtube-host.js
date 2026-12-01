@@ -77,7 +77,7 @@ function watchYtViewportClamp() {
       } catch {}
       // Re-run full layout reflow — viewport change (WM fullscreen, devtools
       // toggle, browser zoom) needs every position-dependent piece updated.
-      // The orange resize bar uses inline px from container.getBoundingClientRect
+      // The resize bar uses inline px from container.getBoundingClientRect
       // and goes stale; the tab/input bars follow via _updateMcLayout's
       // ResizeObserver but only when the bars themselves resize, which doesn't
       // fire on pure viewport changes. Cheap calls — all early-bail when nothing
@@ -115,7 +115,7 @@ function setupYouTubeResizeHandle(_tries) {
   handle.style.touchAction = 'none'
   // YT now uses the unified #hs-c-resize-handle for ALL chat positions
   // (because chat-right is position:fixed, not in YT's flex tree). Hide
-  // this platform handle on creation so we don't render two orange bars.
+  // this platform handle on creation so we don't render two bars.
   handle.dataset._hsCHidden = '1'
   handle.style.setProperty('display', 'none', 'important')
   secondary.style.position = 'relative'

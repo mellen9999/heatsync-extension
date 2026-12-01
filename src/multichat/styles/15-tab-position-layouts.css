@@ -270,7 +270,7 @@
       display: none !important;
     }
     /* Popout chat fills the window — there's no host video next to it to
-       reclaim space from. The orange resize handles just shrink the chat
+       reclaim space from. The white resize handles just shrink the chat
        and leave dead space. Hide them; the user resizes via OS window
        edges. (#hs-c-resize-handle is the chat-container handle that
        actually renders in popout; the others belong to in-page layouts.) */

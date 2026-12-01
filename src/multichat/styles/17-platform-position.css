@@ -499,7 +499,7 @@
        thin horizontal strip, regardless of the container's flex direction
        (column for chat-right, row for tabs-left/right). Without this the
        banner stretches to the cross-axis full size in flex-row layouts and
-       fills the panel as a giant orange column. Container reserves 28px
+       fills the panel as a giant white column. Container reserves 28px
        border-top so abs-positioned children (tabbar/messages/inputbar) shift
        down and don't sit under the banner. The banner itself uses top:-28px
        to land in the border zone (= container's outer top edge). */
@@ -520,7 +520,7 @@
     }
 
     /* Resize bar reservation (dwl tile rule) — chat content reserves border
-       on the player-facing edge so the orange resize bar never overlays the
+       on the player-facing edge so the white resize bar never overlays the
        tabbar, input bar, T/K/Y filter buttons, or any other panel content.
        Border (not padding) shrinks the padding box, which is the containing
        block for abs-positioned children — without this the inputbar/tabbar/
@@ -657,7 +657,7 @@
        100% (not 100vw) — vw includes the page scrollbar (~15px); the
        chat panel is position:fixed and respects the inner viewport that
        excludes the scrollbar, so 100vw caps were 15px too wide.
-       The chat-side padding is the orange resize bar's gutter. */
+       The chat-side padding is the white resize bar's gutter. */
     body.hs-platform-yt:not(.hs-yt-watch):not(.hs-offline):not(.hs-yt-shorts).hs-chat-right ytd-app {
       width: calc(100% - var(--hs-chat-w, 340px)) !important;
       max-width: calc(100% - var(--hs-chat-w, 340px)) !important;
@@ -1491,7 +1491,7 @@
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
     }
-    /* links stay heatsync-orange — out-specify the #description * rule above */
+    /* links stay white — out-specify the #description * rule above */
     body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-left ytd-watch-flexy:not([theater]):not([fullscreen]) #below a,
     body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-left ytd-watch-flexy:not([theater]):not([fullscreen]) #below #description a,
     body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-right ytd-watch-flexy:not([theater]):not([fullscreen]) #below a,

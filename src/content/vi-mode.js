@@ -621,7 +621,7 @@
     } else {
       activeEl.classList.remove('hs-vi-normal')
     }
-    // The normal-mode outline goes orange while the leader is armed — the
+    // The normal-mode outline goes yellow while the leader is armed — the
     // border is already the mode indicator, so the pending state costs no
     // extra chrome and no motion.
     activeEl.classList.toggle('hs-vi-leader', enabled && mode === 'normal' && leaderPending)

@@ -59,7 +59,7 @@
       color: var(--hs-plat-twitch) !important;
       font-weight: 700 !important;
     }
-    /* Watch-streak share mode — orange glow signals heat/streak, distinct
+    /* Watch-streak share mode — a 2px yellow inset ring (--hs-heat) signals heat/streak, distinct
        from resub purple. Same input mechanism, different brand color. */
     #hs-mc-inputbar.hs-mc-watchstreak-share {
       box-shadow: 0 0 0 2px var(--hs-heat) inset;
@@ -78,7 +78,7 @@
     }
     /* Quote mode — one-click "»" quotes a live chat row into a new heatsync
        thread. Flat 1px inset border, no glow: watch-streak share already owns
-       brand-orange-with-glow, and this needs to read as a distinct state, not
+       the yellow ring, and this needs to read as a distinct state, not
        a re-skin of it. */
     #hs-mc-inputbar.hs-mc-quote {
       box-shadow: 0 0 0 1px var(--hs-brand) inset;

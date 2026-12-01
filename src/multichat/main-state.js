@@ -271,11 +271,11 @@ let _updateMcLayout = () => {} // Set by ensureUIElements; callable from rotateT
 let _mcStorageListener = null
 
 // Resize-drag safety net. Each resize handler (right-edge, content-region,
-// YT, Kick) sets document.body.style.cursor + appends an orange #hs-*-ghost
+// YT, Kick) sets document.body.style.cursor + appends a #hs-*-ghost
 // bar + a full-viewport overlay with cursor:ew-resize. If pointer capture
 // is lost (release-outside-window, captured-element removed mid-drag, tab
 // hidden), the per-handler endDrag never fires and the user is stuck with
-// a permanent ew-resize / col-resize cursor system-wide + an orange bar
+// a permanent ew-resize / col-resize cursor system-wide + a drag bar
 // floating in chat. Wire window-level abort on blur / hidden / focus-loss
 // so any orphaned drag artifacts get cleared even when pointerup is lost.
 // Tiny semver comparator for server-driven version-floor checks. Pads to

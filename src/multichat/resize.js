@@ -86,7 +86,7 @@ function fitChatWidth(max) {
  * giving the player and Twitch's React tree exactly one reflow.
  */
 // Shared drag-ghost style — identical across the twitch/kick/yt resize
-// handles. One spec to keep in sync (orange tint, 3px left edge, z 99998).
+// handles. One spec to keep in sync (black fill, 3px white left edge, z 99998).
 const buildGhostCss = (rect, w0) =>
   `position:fixed;top:${rect.top}px;right:0;height:${rect.height}px;width:${w0}px;background:#000000;border-left:3px solid #fff;pointer-events:none;z-index:99998;will-change:width;`
 function setupResizeHandle() {
@@ -138,7 +138,7 @@ function setupResizeHandle() {
       document.body.style.userSelect = 'none'
 
       // Live boundary preview — fixed-positioned, pointer-events:none, will-change:width
-      // for the compositor. Visual: subtle orange tint with a 3px left edge.
+      // for the compositor. Visual: black fill with a 3px white left edge.
       ghost = document.createElement('div')
       ghost.id = 'hs-resize-ghost'
       ghost.style.cssText = buildGhostCss(rect, w0)
@@ -320,7 +320,7 @@ async function loadChatHeight() {
     if (data.hs_chat_height) {
       chatHeight = Math.max(MIN_CHAT_HEIGHT, Math.min(getMaxChatHeight(), data.hs_chat_height))
       // Mirror loadChatWidth: push CSS var + reposition the unified handle so
-      // the panel + orange bar render at the saved height on first paint.
+      // the panel + resize bar render at the saved height on first paint.
       document.documentElement.style.setProperty('--hs-chat-h', `${chatHeight}px`)
       try {
         positionChatResizeHandle()
@@ -398,7 +398,7 @@ function ensureChatResizeHandle() {
   // Window-level reflow: WM fullscreen (dwl mod-e, sway/i3 fullscreen),
   // browser zoom, devtools toggle all change viewport without firing the
   // platform-internal layout signals (Twitch theatre attr, YT flexy attr).
-  // Without this the orange bar's inline px from getBoundingClientRect goes
+  // Without this the resize bar's inline px from getBoundingClientRect goes
   // stale and floats over wrong pixels until the user moves the cursor.
   // Suppressed during the live drag (drag dispatches resize itself for the
   // player to re-layout — we don't want recursion).
@@ -530,7 +530,7 @@ function ensureChatResizeHandle() {
         pendingH = Math.max(MIN_CHAT_HEIGHT, Math.min(getMaxChatHeight(), startH + (startY - e.clientY)))
       }
       // Compositor-only update during drag — no layout, no React reconcile,
-      // no inline-style writes on player wrappers. Just move the orange bar
+      // no inline-style writes on player wrappers. Just move the resize bar
       // and resize the ghost preview. Final commit happens on pointerup.
       if (!liveRaf) {
         liveRaf = requestAnimationFrame(() => {
@@ -670,7 +670,7 @@ function positionChatResizeHandle() {
   const r = cont ? cont.getBoundingClientRect() : null
   // No chat panel (e.g. logged out → the platform's login modal): a null
   // rect would strand the bar at the viewport fallback (a full-height
-  // orange line with no chat). Hide it until a real chat panel exists.
+  // white line with no chat). Hide it until a real chat panel exists.
   if (!r || r.width < 2 || r.height < 2) {
     handle.style.display = 'none'
     _armCHandleMountRetry() // panel missing or pre-layout — re-check shortly
@@ -821,7 +821,7 @@ function applyYouTubeChatWidth() {
   // Note: NOT setting handle.style.display — the unified resize handle
   // (#hs-c-resize-handle) owns ALL chat positions on YT, so the platform
   // handle stays hidden by hidePlatformResizeHandles. Clearing display
-  // here would un-hide it and render two orange bars.
+  // here would un-hide it and render two resize bars.
   // Full freedom — only clamp to viewport so the chat can't escape it.
   const ytMax = Math.max(MIN_CHAT_WIDTH, window.innerWidth - 10)
   fitChatWidth(ytMax)

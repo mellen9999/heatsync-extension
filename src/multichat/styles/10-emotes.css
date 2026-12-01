@@ -118,7 +118,7 @@
       background: #fff;
     }
     /* Blocked: persistent dashed rect via ::before (not outline on the
-       wrap) so it tracks emote content size like the green/orange hover
+       wrap) so it tracks emote content size like the hover plate
        does, instead of sitting 4px outside on the wrap's padding-box. */
     .hs-mc-picker-emote-wrap.blocked::before {
       opacity: 1;
@@ -418,7 +418,7 @@
     img.hs-input-emote.hs-state-nsfw[data-cw="hate"]   { border-color: var(--hs-border) !important; }
 
     /* Stale ghost: emote was in the channel set when the message posted but
-       has since been removed. Dim + desaturate the cached IMG; muted-orange
+       has since been removed. Dim + desaturate the cached IMG; a dim
        marker on the wrap ::before signals "stale, channel removed it". */
     .hs-mc-emote-wrapper.hs-state-stale > img {
        filter: saturate(0.45);

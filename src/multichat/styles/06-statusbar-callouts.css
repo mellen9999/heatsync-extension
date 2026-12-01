@@ -118,7 +118,7 @@
 
     /* Chat-docked-bottom callouts (resub-share, sub-anniversary, raid alert)
        use a full-width band — reset the toast accent strip and edge borders
-       in favor of an orange top edge that visually anchors the bar to the
+       in favor of a 1px border-colour top edge that visually anchors the bar to the
        inputbar below. */
     .hs-notif-layer-chat-docked-bottom > .hs-notif {
       border: none;
@@ -166,7 +166,7 @@
       .hs-rt-months { display: none; }
       .hs-rt-mo { display: inline; }
     }
-    /* Watch-streak notif — same skeleton as resub, orange-themed, shorter text. */
+    /* Watch-streak notif — same skeleton as resub, shorter text. */
     .hs-notif-watchstreak-body {
       display: flex;
       align-items: center;

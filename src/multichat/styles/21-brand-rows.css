@@ -36,6 +36,11 @@
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
 }
+/* hover is white ground, black text (everywhere): the forced white above would leave a hovered mention or reply line white on white */
+:is(.hs-filled, .hs-row-mention) :is(.hs-mention:hover, .hs-reply-ctx:hover, .hs-reply-ctx:hover *):not(.hs-name-cut *, .hs-row-label) {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
 :is(.hs-filled, .hs-row-mention) .hs-link:not(.hs-name-cut *, .hs-row-label) { text-decoration: underline !important; }
 :is(.hs-filled, .hs-row-mention) .hs-mention:not(.hs-name-cut *) { font-weight: 700; }
 .hs-name-cut {

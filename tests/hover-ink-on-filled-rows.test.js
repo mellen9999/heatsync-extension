@@ -1,0 +1,22 @@
+// A @mention (and the reply line) in a filled or mention row is forced white so it reads on the fill
+// (21-brand-rows.css), and hover paints the plate white: the hovered @probeuser was white on white and
+// vanished (measured in chromium: hover rgb(255,255,255) on rgb(255,255,255)). Hover is white ground, black text.
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const css = readFileSync(
+  join(import.meta.dir, '..', 'src', 'multichat', 'styles', '21-brand-rows.css'),
+  'utf8',
+).replace(/\/\*[\s\S]*?\*\//g, '')
+
+describe('a hovered mention on a filled row', () => {
+  test('is black, after the rule that forces it white', () => {
+    const force = css.indexOf('color: #ffffff !important')
+    const m = /:is\(\.hs-mention:hover[^{]*\{([^}]*)\}/.exec(css)
+    expect(m).not.toBeNull()
+    expect(m[1]).toMatch(/color:\s*#000000\s*!important/)
+    expect(m[1]).toMatch(/-webkit-text-fill-color:\s*#000000\s*!important/)
+    expect(css.indexOf(m[0])).toBeGreaterThan(force)
+  })
+})

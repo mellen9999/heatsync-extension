@@ -3,6 +3,7 @@
 // dev only, not shipped. run (build first: bun run build.js chrome --no-test):
 //   nice -n 19 bun scripts/render/visual-sweep.ts                 rows + composer + card + settings (default)
 //   PH2=1 ...  picker tabs, reply bar, hover   PH3=1 ...  hover audit of every clickable
+//   PH5=1 ...  whisper rows (seeded timeline)   PH6=1 ...  row height + text x per frame while emotes load (DELAY=ms slows the cdn)
 //   PH4=1 ...  tab edit panel, whispers, pin bar, picker empty, settings in 400px steps (events dispatched, no pointer)
 // env: W=panel width (340)  DPR=device scale (1)  TAG=shot prefix  OUT=shot dir (/tmp/claude-1000/vs)
 // needs /tmp/claude-1000/fx/{anim,static}_{32x32,38x32,128x32}.webp for the animated emote fixtures
@@ -28,8 +29,9 @@ try {
   await c.route('https://cdn.7tv.app/emote/**', (r: any) => {
     const u = r.request().url(); const shape = SHAPE[u.split('/')[4]]
     if (!shape) return r.fulfill({ status: 404, body: '' })
-    r.fulfill({ status: 200, contentType: 'image/webp', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(`${FX}/${/_static/.test(u) ? 'static' : 'anim'}_${shape}.webp`) })
+    void (async () => { if (process.env.DELAY) await new Promise((ok) => setTimeout(ok, Number(process.env.DELAY))); r.fulfill({ status: 200, contentType: 'image/webp', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(`${FX}/${/_static/.test(u) ? 'static' : 'anim'}_${shape}.webp`) }) })() 
   })
+  if (process.env.PROBE) c.on('request', (rq: any) => { if (/cdn\.7tv/.test(rq.url())) log('REQ ' + rq.url()) })
   await c.route(PLATFORMS[0].glob, (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: fixtureHtml(PLATFORMS[0].body) }))
   await c.addCookies([{ name: 'auth', value: 'harnesstoken0000', domain: 'heatsync.org', path: '/', secure: true }, { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true }, { name: 'login', value: 'probeuser', domain: '.twitch.tv', path: '/', secure: true }])
   let sw = c.serviceWorkers()[0]; if (!sw) sw = await c.waitForEvent('serviceworker', { timeout: 20_000 })
@@ -204,6 +206,45 @@ try {
       }
     })
   }
+  if (process.env.PH5) {
+    // a whisper per kind in the stored timeline (in, out, pending, failed, long, emote), then the whispers tab
+    const now = Date.now()
+    const w = (user: string, text: string, self: boolean, extra: Record<string, unknown> = {}, ago = 0) => ({ user: self ? 'you' : user, text, color: self ? '#ffffff' : '#FF4500', time: now - ago, self, platform: 'twitch', key: `twitch:${user}`, id: `w${ago}`, ...extra })
+    await store({ hs_whispers_v2: { timeline: [w('mockuser', 'a plain whisper in', false, {}, 60000), w('mockuser', 'my answer out', true, {}, 50000), w('mockuser', 'sending now', true, { status: 'pending' }, 40000), w('mockuser', 'this one failed to send', true, { status: 'failed' }, 30000), w('mockuser', 'long ' + 'whisper '.repeat(25), false, {}, 20000), w('mockuser', 'with kekA and kekB in it', false, {}, 10000), w('mockuser', 'https://example.com/a/very/long/link/that/goes/on/and/on/and/on/forever', false, {}, 5000)], users: { 'twitch:mockuser': { platform: 'twitch', displayName: 'mockuser', color: '#FF4500' } }, lastKey: 'twitch:mockuser' } })
+    await open(Number(process.env.W || 340))
+    await p.evaluate(() => (document.querySelector('.hs-mc-tab[data-tab="whispers"]') as HTMLElement)?.click())
+    await p.waitForTimeout(1200)
+    await snap('whisper-rows'); await scan2('whisper-rows')
+    if (process.env.PROBE) await p.waitForTimeout(3000)
+    if (process.env.PROBE) { log('EAGER ' + await p.evaluate(async () => { const i: any = document.querySelector('#hs-mc-messages img.hs-mc-emote'); i.loading = 'eager'; await new Promise((r) => setTimeout(r, 800)); return i.complete + ' ' + i.naturalWidth + ' src=' + i.getAttribute('src') + ' cur=' + i.currentSrc + ' outer=' + i.outerHTML.slice(0, 300) })) }
+    if (process.env.PROBE) log(await p.evaluate(() => { const i: any = document.querySelector('#hs-mc-messages img.hs-mc-emote'); if (!i) return 'no img'; const cs = getComputedStyle(i.closest('#hs-mc-messages')); const ch = i.closest('.hs-mc-msg'); const cc = ch ? getComputedStyle(ch) : null; return `attrloading=${i.loading} src=${i.currentSrc} cv=${cc?.contentVisibility} disp=${cc?.display} msgs-cv=${cs.contentVisibility} inDoc=${document.contains(i)} rect=${JSON.stringify(i.getBoundingClientRect())}` }))
+    if (process.env.PROBE) log(await p.evaluate(() => [...document.querySelectorAll('#hs-mc-messages img.hs-mc-emote')].map((i: any) => i.alt + ' ' + i.complete + ' ' + i.naturalWidth + ' ' + i.getBoundingClientRect().width + 'x' + i.getBoundingClientRect().height + ' op' + getComputedStyle(i).opacity + ' vis' + getComputedStyle(i).visibility).join('\n')))
+  }
+  if (process.env.PH6) {
+    // cold cache (fresh profile): sample row height + x of the text after the emote every frame for 1s
+    await p.evaluate(() => {
+      const out: any[] = []; (window as any).__shift = out
+      const t0 = performance.now()
+      const tick = () => {
+        const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')]
+        for (const [k, row] of rows.filter((r) => /after text/.test(r.textContent || '')).entries()) {
+          const w = document.createTreeWalker(row, NodeFilter.SHOW_TEXT); let n: any; let x = -1; let y = -1
+          while ((n = w.nextNode())) { const i = n.textContent.indexOf('after text'); if (i >= 0) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 5); const b = r.getBoundingClientRect(); x = Math.round(b.left * 10) / 10; y = Math.round(b.top * 10) / 10; break } }
+          const rb = row.getBoundingClientRect()
+          out.push({ k, t: Math.round(performance.now() - t0), h: Math.round(rb.height * 10) / 10, x, dy: Math.round((y - rb.top) * 10) / 10 })
+        }
+        if (performance.now() - t0 < 1400) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    })
+    priv('sh1', 'hello kekC after text')
+    priv('sh2', 'hello kekA kekB after text')
+    await p.waitForTimeout(1800)
+    const samples: any[] = await p.evaluate(() => (window as any).__shift)
+    const last: Record<number, any> = {}; const uniq = samples.filter((s) => { const l = last[s.k]; last[s.k] = s; return !l || s.h !== l.h || s.x !== l.x || s.dy !== l.dy })
+    log(`frames ${samples.length}, distinct states ${uniq.length}`)
+    for (const u of uniq) log(`  row${u.k} t=${u.t}ms h=${u.h} x=${u.x} textline-dy=${u.dy}`)
+  }
   if (process.env.PH2) {
     await step('reply-bar', async () => { await p.click('#hs-mc-messages .hs-mc-msg:nth-child(3) .hs-mc-text', { button: 'right' }); await p.waitForTimeout(400); await p.keyboard.press('5') })
     await p.keyboard.press('Escape')
@@ -225,7 +266,7 @@ try {
       } catch (e) { log(`!! hover ${sel}: ${String(e).slice(0, 100)}`) }
     }
   }
-  if (!process.env.PH2 && !process.env.PH3 && !process.env.PH4) {
+  if (!process.env.PH2 && !process.env.PH3 && !process.env.PH4 && !process.env.PH5 && !process.env.PH6) {
   await step('composer-long', async () => { await p.click('#hs-mc-input'); await p.keyboard.type('this is a very long draft line that keeps going and going so the composer has to wrap and grow and maybe scroll inside its box '.repeat(3), { delay: 1 }) })
   await step('composer-chips', async () => { await wipe(); await p.click('#hs-mc-input'); await p.keyboard.type('kekA kekB kekC kekZ and text ', { delay: 30 }) })
   await step('composer-colon', async () => { await wipe(); await p.click('#hs-mc-input'); await p.keyboard.type(':kek', { delay: 60 }) })

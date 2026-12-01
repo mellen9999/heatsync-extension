@@ -43,6 +43,8 @@
       margin-left: -4px;
     }
     .hs-mc-picker-emote {
+      height: auto;
+      width: auto;
       vertical-align: middle;
       margin: 0;
       box-sizing: content-box;

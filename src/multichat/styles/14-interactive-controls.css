@@ -1296,7 +1296,7 @@
       scrollbar-color: #ffffff var(--hs-dim);
     }
     .hs-mc-set-subtab-body::-webkit-scrollbar, .hs-mc-set-subtabs::-webkit-scrollbar { width: 8px; height: 8px; }
-    .hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track-track { background: var(--hs-dim); }
+    .hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track { background: var(--hs-dim); }
     .hs-mc-set-subtab-body::-webkit-scrollbar-thumb, .hs-mc-set-subtabs::-webkit-scrollbar-thumb-thumb { background: #ffffff; border-radius: 0; }
     /* Settings text inputs (custom font name, etc.) */
     .hs-mc-set-text-input {

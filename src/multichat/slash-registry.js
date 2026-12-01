@@ -537,13 +537,13 @@ export function slashAliasMap(surface) {
 
 /**
  * The help as data: per section its title and its [usage, description] pairs, in the host's language when `tr` is
- * given (command names and argument hints never are). The text help and the settings pane both read this.
+ * given (command names and argument hints never are). The settings help pane reads this.
  */
 export function slashHelpRows(surface, tr = {}) {
   const cmds = slashCommandsFor(surface)
   const out = []
   for (const sec of SLASH_SECTIONS) {
-    const rows = sec.cmds.map((n) => cmds.find((c) => c.cmd === n)).filter(Boolean)
+    const rows = sec.cmds.flatMap((n) => cmds.find((c) => c.cmd === n) ?? [])
     if (!rows.length) continue
     out.push({
       title: tr.title ? tr.title(sec) : sec.title,

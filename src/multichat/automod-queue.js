@@ -21,12 +21,12 @@ const _onceGuardsAutomod = {}
 // ── pure mappers (unit-tested; no chrome.*/DOM) ─────────────────────────────
 
 const AUTOMOD_HOLD_DEDUPE_TTL_MS = 10 * 60 * 1000
-// Twitch auto-denies a held message 60 minutes after it holds it, and that is
-// the only clock that decides whether allow/deny still works. This was 6
-// minutes, which greyed out rows twitch would still have accepted — the queue
-// expired messages the mod could have released. The server's pending backfill
-// uses the same 60, and a 404 from the action route ('gone') still overrides
-// both the moment twitch says otherwise.
+// An hour is our assumption, not twitch's word: twitch publishes no duration
+// for a hold and no lapse event is confirmed. This timer only tidies a row
+// nobody touched; a failed allow/deny (the action route's 404 'gone') is the
+// real answer and retires the row at once. Do not shorten it: it was 6
+// minutes once, which greyed out rows twitch would still have accepted. The
+// server's pending backfill assumes the same 60.
 const AUTOMOD_EXPIRE_MS = 60 * 60 * 1000
 const AUTOMOD_SWEEP_INTERVAL_MS = 25 * 60 * 1000
 
@@ -211,10 +211,10 @@ function clearAutomodExpiry(msgId) {
   }
 }
 
-// Twitch expires an unresolved hold server-side; if the automod:update never
-// arrives (dropped WS frame, server hiccup) this local fallback still moves
-// the row out of "pending" instead of leaving stale allow/deny buttons on a
-// message twitch already discarded.
+// A hold twitch let lapse may never send an automod:update (and a dropped WS
+// frame or server hiccup loses one that did), so this local fallback still
+// moves a long-untouched row out of "pending" instead of leaving allow/deny
+// buttons on a message twitch has probably discarded.
 function scheduleAutomodExpiry(row) {
   clearAutomodExpiry(row.msgId)
   // Measured from when TWITCH held the message, not from when this tab heard

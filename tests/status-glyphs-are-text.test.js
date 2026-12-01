@@ -15,6 +15,12 @@ describe('status and chrome glyphs ask for the text form', () => {
     expect(bare(s, '⚠')).toBe(0)
     expect(bare(s, '↩')).toBe(0)
   })
+  test('the reply bar hook and the tab bar gear, written as escapes', () => {
+    const esc = (src, code) => [...src.matchAll(new RegExp(`\\\\u${code}(?!\\\\ufe0e)`, 'g'))].length
+    expect(esc(read('input.js'), '21a9')).toBe(0)
+    expect(esc(read('main-overlay.js'), '2699')).toBe(0)
+    expect(esc(read('main-tabs.js'), '2699')).toBe(0)
+  })
   test('the settings gear', () => {
     expect(bare(read('settings-ui.js'), '⚙')).toBe(0)
     expect(bare(read('twitch-api.js'), '⚙')).toBe(0)

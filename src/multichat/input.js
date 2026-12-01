@@ -6134,7 +6134,7 @@ function setReplyState(state) {
   const indicator = document.createElement('div')
   indicator.id = 'hs-mc-reply-indicator'
   const label = document.createElement('span')
-  label.textContent = `\u21a9 ${t('mc_input_replying_to', [String(state.user || '').replace(/^@+/, '')])}`
+  label.textContent = `\u21a9\ufe0e ${t('mc_input_replying_to', [String(state.user || '').replace(/^@+/, '')])}`
   const cancel = hsXButton('hs-x-inline', t('mc_input_cancel_reply'), () => {
     clearReplyState()
     hideInputBar() // explicit cancel — ok to re-hide an empty composer

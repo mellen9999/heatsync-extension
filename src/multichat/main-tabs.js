@@ -1117,7 +1117,7 @@ function switchTab(id, sub, subOpts) {
       const open = id === 'settings'
       settingsBtn.classList.toggle('hs-x', open)
       if (open) settingsBtn.innerHTML = HS_X_SVG
-      else settingsBtn.textContent = '\u2699'
+      else settingsBtn.textContent = '\u2699\ufe0e'
     }
   }
   updatePopoutBtnVisibility()

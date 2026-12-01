@@ -124,6 +124,7 @@ const SITE_ONLY = {
     'delist_channel_logs',
     'hide_chat_logs',
     'hide_chatter_stats',
+    'ownNameAlerts',
     'public_cross_platform',
   ],
 }

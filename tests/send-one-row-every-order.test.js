@@ -28,221 +28,14 @@
  */
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { platformMark } from '../src/lib/palette.js'
-import { mainSource } from './main-src.js'
+import {
+  H, OFFSET, TEXT, WHO, WHO_ELSE, append, device, msgFor, render, setupDevices, settle, teardownDevices, wire,
+} from './helpers/send-fold-device.js'
 
-const MC = join(import.meta.dir, '..', 'src', 'multichat')
-const read = (f) => readFileSync(join(MC, f), 'utf8')
-const INPUT = read('input.js')
-const IRC = read('irc.js')
-const SOCIAL = read('social.js')
-const MAIN = mainSource()
+beforeAll(setupDevices)
+afterAll(teardownDevices)
 
-function between(src, a, b) {
-  const s = src.indexOf(a)
-  if (s === -1) throw new Error(`carve start not found: ${a}`)
-  const e = src.indexOf(b, s + a.length)
-  if (e === -1) throw new Error(`carve end not found: ${b}`)
-  return src.slice(s, e)
-}
-const fn = (src, name) => {
-  const start = src.indexOf(`function ${name}(`)
-  if (start === -1) throw new Error(`"${name}" not found`)
-  return src.slice(start, src.indexOf('\n}\n', start) + 2)
-}
-
-// ── the real code, carved ───────────────────────────────────────────────────
-const ECHO_DEDUP = between(INPUT, '// Echo dedup — suppress own message echoes', '// Own-reply echo bar.')
-const STRIP_DUP = `const DUP_BYPASS_CHAR = '\\u{E0000}'\n${fn(IRC, 'stripDupBypass')}`
-// each handler's own-echo block: drop the dual-send copy, mark the line ours, record it
-const TWITCH_OWN = between(
-  MAIN,
-  "// Suppress echo of own sent messages (dedup dual-send). Pass 'twitch'",
-  '// Filter rules: drop',
-)
-const KICK_OWN = between(
-  MAIN,
-  '// kick is sent browser → kick, never seen by the server: record our own echo.',
-  'const _frOwnKi',
-)
-const YT_OWN = between(SOCIAL, '// Recorded before the dual-send drop', '// Same pipeline as Twitch/Kick handlers')
-
-let origins
-let merged
-let cur = null // the device under test: the bundle's globals read it
-const saved = {}
-const GLOBALS = [
-  'platformMark',
-  'safeSendMessage',
-  'document',
-  'isSelf',
-  'scheduleMergedRender',
-  'hsOriginStamp',
-  '_unkickEmotes',
-  'stripDupBypass',
-]
-
-beforeAll(async () => {
-  for (const k of GLOBALS) saved[k] = globalThis[k]
-  globalThis.platformMark = platformMark
-  globalThis.safeSendMessage = (m) => Promise.resolve(cur?.api(m) ?? { ok: true })
-  globalThis.document = { getElementById: (id) => (id === 'hs-mc-messages' ? cur?.pane : null) }
-  globalThis.isSelf = (m, p) => cur.isSelf(m, p)
-  globalThis.scheduleMergedRender = () => {
-    cur.renderAsked = true
-  }
-  const { _unkickEmotes, stripDupBypass } = new Function(
-    `${STRIP_DUP}\nconst _unkickEmotes = (s) => String(s ?? '').replace(/\\[emote:\\d+:([^\\]]+)\\]/g, '$1')\nreturn { stripDupBypass, _unkickEmotes }`,
-  )()
-  globalThis._unkickEmotes = _unkickEmotes
-  globalThis.stripDupBypass = stripDupBypass
-  origins = await import('../src/multichat/hs-origins.js')
-  globalThis.hsOriginStamp = origins.hsOriginStamp
-  merged = await import('../src/multichat/merged-tab.js')
-  // the first row of a channel asks for its seed; ask now, with nothing to say, so no run is that one
-  cur = { api: () => ({ data: { origins: [] } }), pane: { children: [] } }
-  for (const p of ['twitch', 'kick', 'youtube'])
-    origins.hsOriginStamp({ id: 'warm', platform: p, channel: 'room', originKey: 'room' })
-  await new Promise((r) => setImmediate(r))
-})
-afterAll(() => {
-  for (const k of GLOBALS) {
-    if (saved[k] === undefined) delete globalThis[k]
-    else globalThis[k] = saved[k]
-  }
-})
-
-// ── the pane model ──────────────────────────────────────────────────────────
-const SELF = { twitch: ['mellen'], kick: ['mellen_k'], youtube: ['@mellen_yt'] }
-const WHO = { twitch: 'mellen', kick: 'mellen_k', youtube: '@mellen_yt' }
-const WHO_ELSE = { twitch: 'rando_t', kick: 'rando_k', youtube: '@rando_y' }
-const OFFSET = { twitch: 0, kick: 150, youtube: 800 }
-const TEXT = 'gm chat'
 let runNo = 0
-
-const makeInput = new Function(
-  'scope',
-  `with (scope) {
-    const _onceGuardsInput = {}
-    ${STRIP_DUP}
-    ${ECHO_DEDUP}
-    return { trackSentMessage, isSentEcho, retroFoldOwnEchoes, claimHydratedEcho, peekSentHost, peekSentId, peekOwnSentHost, entries: () => _recentSentMessages }
-  }`,
-)
-
-function device({ kind, host }) {
-  const self = kind !== 'viewer'
-  const d = {
-    kind,
-    pane: { children: [] },
-    bufs: { twitch: [], kick: [], youtube: [] },
-    renderAsked: false,
-    witnessed: [], // [platform, messageId, sendId] posted to the server
-    legs: {},
-    isSelf: (m, p) => {
-      const plat = p || m.platform || 'twitch'
-      return self && (SELF[plat === 'yt' ? 'youtube' : plat] || []).includes(String(m.user || '').toLowerCase())
-    },
-    api: (m) => {
-      if (m.type === 'api_fetch' && m.method === 'POST') {
-        d.witnessed.push([m.body.platform, m.body.message_id, m.body.send_id])
-        return { ok: true }
-      }
-      if (m.type === 'api_fetch') {
-        const plat = new URL(`http://x${m.path}`).searchParams.get('platform')
-        return { data: { origins: d.serverOrigins.filter((o) => o.platform === plat) } }
-      }
-      return { ok: true }
-    },
-    serverOrigins: [],
-  }
-  d.inp = makeInput({
-    chrome: { storage: { local: { set() {}, get: () => Promise.resolve({}) }, onChanged: {} } },
-    cleanup: { addListener() {} },
-    document: globalThis.document,
-    hostPlatform: host || 'twitch',
-    hsMarkBadgeHeatsync: origins.hsMarkBadgeHeatsync,
-    removeRow: (div) => div?.remove(),
-    selfNamesFor: (p) => (self ? SELF[p] || [] : []),
-    platformMark,
-  })
-  return d
-}
-
-function buildRow(d, m) {
-  const badge = { className: '', style: {}, textContent: '' }
-  const mk = platformMark(origins.hsOriginStamp(m) ? 'heatsync' : m.sentHost || m.platform || 'twitch')
-  badge.textContent = mk.label
-  const row = {
-    _hsMsg: m,
-    badge,
-    querySelector: (sel) => (sel === '.hs-mc-platform-badge' ? badge : null),
-    remove() {
-      const i = d.pane.children.indexOf(row)
-      if (i >= 0) d.pane.children.splice(i, 1)
-    },
-  }
-  return row
-}
-
-// renderMessages for a merged tab: every buffer, what is not hidden, folded, diffed into the pane
-function render(d) {
-  const all = [...d.bufs.twitch, ...d.bufs.kick, ...d.bufs.youtube].sort((a, b) => a.time - b.time)
-  const toRender = merged.foldSimulcastLegs(all.filter((m) => !m.hidden))
-  const keep = new Set(toRender)
-  d.pane.children = d.pane.children.filter((r) => keep.has(r._hsMsg))
-  for (const m of toRender) if (!d.pane.children.some((r) => r._hsMsg === m)) d.pane.children.push(buildRow(d, m))
-}
-// appendMessage for a merged tab: a line that may be another leg of one on screen waits for the render
-function append(d, m) {
-  if (merged.mayBeSimulcastLeg(m, d.pane.children)) d.renderAsked = true
-  else d.pane.children.push(buildRow(d, m))
-}
-async function settle(d, seeded) {
-  if (seeded) await new Promise((r) => setImmediate(r)) // a seed answers through a promise chain: let it finish
-  for (let n = 0; d.renderAsked && n < 5; n++) {
-    d.renderAsked = false
-    render(d)
-  }
-}
-
-const HANDLERS = {
-  twitch: new Function('scope', `with (scope) { return (msg) => { ${TWITCH_OWN}\n return true } }`),
-  kick: new Function('scope', `with (scope) { return (msg) => { ${KICK_OWN}\n return true } }`),
-  youtube: new Function('scope', `with (scope) { return (ytMsg) => { ${YT_OWN}\n return true } }`),
-}
-
-function wire(d) {
-  const i = d.inp
-  const scope = {
-    isSentEcho: i.isSentEcho,
-    peekOwnSentHost: i.peekOwnSentHost,
-    stampSentHost: origins.stampSentHost,
-    peekSentHost: i.peekSentHost,
-    peekSentId: i.peekSentId,
-    isSelf: d.isSelf,
-    hsWitnessOwnEcho: origins.hsWitnessOwnEcho,
-    restoreOwnReplyBar() {},
-    claimYtSendingRow() {},
-    authState: { nick: d.kind === 'viewer' ? '' : SELF.twitch[0] },
-    currentUsername: d.kind === 'viewer' ? '' : SELF.twitch[0],
-  }
-  d.ingest = {
-    twitch: HANDLERS.twitch(scope),
-    kick: HANDLERS.kick(scope),
-    youtube: HANDLERS.youtube(scope),
-  }
-}
-
-function msgFor(plat, id, user, text, dt, base) {
-  const m = { id, user, text, time: base + dt, channel: 'room' }
-  if (plat !== 'twitch') m.platform = plat
-  if (plat === 'youtube') m.originKey = 'room'
-  return m
-}
-
 /**
  * One scenario: `plats` are the legs of the send, `events` an order. Event
  * forms: 'echo:<plat>', 'origin:<plat>', 'seed', 'notice', 'other:<plat>'
@@ -251,11 +44,11 @@ function msgFor(plat, id, user, text, dt, base) {
 async function run({ kind, host, plats, events, sendId = 'S', noSendId = false, strangers = [] }) {
   const n = ++runNo
   const d = device({ kind, host })
-  cur = d
+  H.cur = d
   wire(d)
   const base = Date.now()
   const sid = noSendId ? '' : `${sendId}-${n}`
-  // ids no other test file makes: hs-origins.js keeps what it was told per message id for the whole
+  // ids no other test file makes: hs-H.origins.js keeps what it was told per message id for the whole
   // test process, so a file that noted `kick-1` under its own send id would hand that id to this row
   for (const p of plats) d.legs[p] = msgFor(p, `sweep-${p}-${n}`, WHO[p], TEXT, OFFSET[p], base)
   for (const p of strangers)
@@ -271,9 +64,9 @@ async function run({ kind, host, plats, events, sendId = 'S', noSendId = false, 
       buf.sort((a, b) => a.time - b.time)
       if (d.ingest[p](m)) append(d, m)
     } else if (what === 'origin') {
-      origins.hsOriginLive({ platform: p, channel: 'room', id: d.legs[p].id, sendId: sid })
+      H.origins.hsOriginLive({ platform: p, channel: 'room', id: d.legs[p].id, sendId: sid })
     } else if (what === 'seed') {
-      origins.hsOriginsReseed()
+      H.origins.hsOriginsReseed()
     } else if (what === 'notice') {
       d.inp.trackSentMessage(TEXT, 'heatsync')
       d.inp.retroFoldOwnEchoes()
@@ -572,7 +365,7 @@ describe('the duplicate paths, named', () => {
 
   test('a line typed natively after the dedup window does not inherit the old send id', async () => {
     const d = device({ kind: 'sender', host: 'twitch' })
-    cur = d
+    H.cur = d
     wire(d)
     d.inp.trackSentMessage(TEXT, 'twitch', 'synth', 1, false, 'old-send')
     d.inp.entries()[0].time -= 60_000
@@ -586,16 +379,16 @@ describe('the duplicate paths, named', () => {
 
   test('an [H] row that learned no send id takes it when it arrives, and keeps it', () => {
     // the desktop client's bug: marked [H] early, then skipped when the id came
-    origins.hsOriginNote('kick', 'late-1', '')
+    H.origins.hsOriginNote('kick', 'late-1', '')
     const row = { platform: 'kick', id: 'late-1', channel: 'room', text: 'hi' }
-    expect(origins.hsOriginStamp(row)).toBe(true)
+    expect(H.origins.hsOriginStamp(row)).toBe(true)
     expect(row.hsSendId).toBeUndefined()
-    origins.hsOriginNote('kick', 'late-1', 'send-late')
-    origins.hsOriginStamp(row)
+    H.origins.hsOriginNote('kick', 'late-1', 'send-late')
+    H.origins.hsOriginStamp(row)
     expect(row.hsSendId).toBe('send-late')
-    origins.hsOriginNote('kick', 'late-1', '')
+    H.origins.hsOriginNote('kick', 'late-1', '')
     const again = { platform: 'kick', id: 'late-1', channel: 'room', text: 'hi' }
-    origins.hsOriginStamp(again)
+    H.origins.hsOriginStamp(again)
     expect(again.hsSendId).toBe('send-late')
   })
 })

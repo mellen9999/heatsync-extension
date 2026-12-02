@@ -1,0 +1,219 @@
+/**
+ * The device the one-send-one-row tests drive: the real echo dedup (input.js), each handler's own-echo block
+ * (main, social), hs-origins.js and merged-tab.js, carved or imported, never re-implemented. The pane is the
+ * model: a fake row list, the buffers every leg lands in before a handler may drop it, and a render that folds
+ * the buffers the way renderMessages does. `H.cur` is the device under test; the bundle's globals read it.
+ */
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { platformMark } from '../../src/lib/palette.js'
+import { mainSource } from '../main-src.js'
+
+const MC = join(import.meta.dir, '..', '..', 'src', 'multichat')
+const read = (f) => readFileSync(join(MC, f), 'utf8')
+const INPUT = read('input.js')
+const IRC = read('irc.js')
+const SOCIAL = read('social.js')
+const MAIN = mainSource()
+
+export const H = { cur: null, origins: null, merged: null }
+
+function between(src, a, b) {
+  const s = src.indexOf(a)
+  if (s === -1) throw new Error(`carve start not found: ${a}`)
+  const e = src.indexOf(b, s + a.length)
+  if (e === -1) throw new Error(`carve end not found: ${b}`)
+  return src.slice(s, e)
+}
+const fn = (src, name) => {
+  const start = src.indexOf(`function ${name}(`)
+  if (start === -1) throw new Error(`"${name}" not found`)
+  return src.slice(start, src.indexOf('\n}\n', start) + 2)
+}
+
+// ── the real code, carved ───────────────────────────────────────────────────
+const ECHO_DEDUP = between(INPUT, '// Echo dedup — suppress own message echoes', '// Own-reply echo bar.')
+const STRIP_DUP = `const DUP_BYPASS_CHAR = '\\u{E0000}'\n${fn(IRC, 'stripDupBypass')}`
+// each handler's own-echo block: drop the dual-send copy, mark the line ours, record it
+const TWITCH_OWN = between(
+  MAIN,
+  "// Suppress echo of own sent messages (dedup dual-send). Pass 'twitch'",
+  '// Filter rules: drop',
+)
+const KICK_OWN = between(
+  MAIN,
+  '// kick is sent browser → kick, never seen by the server: record our own echo.',
+  'const _frOwnKi',
+)
+const YT_OWN = between(SOCIAL, '// Recorded before the dual-send drop', '// Same pipeline as Twitch/Kick handlers')
+
+
+const saved = {}
+const GLOBALS = [
+  'platformMark',
+  'safeSendMessage',
+  'document',
+  'isSelf',
+  'scheduleMergedRender',
+  'hsOriginStamp',
+  '_unkickEmotes',
+  'stripDupBypass',
+]
+
+export async function setupDevices() {
+  for (const k of GLOBALS) saved[k] = globalThis[k]
+  globalThis.platformMark = platformMark
+  globalThis.safeSendMessage = (m) => Promise.resolve(H.cur?.api(m) ?? { ok: true })
+  globalThis.document = { getElementById: (id) => (id === 'hs-mc-messages' ? H.cur?.pane : null) }
+  globalThis.isSelf = (m, p) => H.cur.isSelf(m, p)
+  globalThis.scheduleMergedRender = () => {
+    H.cur.renderAsked = true
+  }
+  const { _unkickEmotes, stripDupBypass } = new Function(
+    `${STRIP_DUP}\nconst _unkickEmotes = (s) => String(s ?? '').replace(/\\[emote:\\d+:([^\\]]+)\\]/g, '$1')\nreturn { stripDupBypass, _unkickEmotes }`,
+  )()
+  globalThis._unkickEmotes = _unkickEmotes
+  globalThis.stripDupBypass = stripDupBypass
+  H.origins = await import('../../src/multichat/hs-origins.js')
+  globalThis.hsOriginStamp = H.origins.hsOriginStamp
+  H.merged = await import('../../src/multichat/merged-tab.js')
+  // the first row of a channel asks for its seed; ask now, with nothing to say, so no run is that one
+  H.cur = { api: () => ({ data: { origins: [] } }), pane: { children: [] } }
+  for (const p of ['twitch', 'kick', 'youtube'])
+    H.origins.hsOriginStamp({ id: 'warm', platform: p, channel: 'room', originKey: 'room' })
+  await new Promise((r) => setImmediate(r))
+}
+export function teardownDevices() {
+  for (const k of GLOBALS) {
+    if (saved[k] === undefined) delete globalThis[k]
+    else globalThis[k] = saved[k]
+  }
+}
+
+// ── the pane model ──────────────────────────────────────────────────────────
+export const SELF = { twitch: ['mellen'], kick: ['mellen_k'], youtube: ['@mellen_yt'] }
+export const WHO = { twitch: 'mellen', kick: 'mellen_k', youtube: '@mellen_yt' }
+export const WHO_ELSE = { twitch: 'rando_t', kick: 'rando_k', youtube: '@rando_y' }
+export const OFFSET = { twitch: 0, kick: 150, youtube: 800 }
+export const TEXT = 'gm chat'
+
+const makeInput = new Function(
+  'scope',
+  `with (scope) {
+    const _onceGuardsInput = {}
+    ${STRIP_DUP}
+    ${ECHO_DEDUP}
+    return { trackSentMessage, isSentEcho, retroFoldOwnEchoes, claimHydratedEcho, peekSentHost, peekSentId, peekOwnSentHost, entries: () => _recentSentMessages }
+  }`,
+)
+
+export function device({ kind, host }) {
+  const self = kind !== 'viewer'
+  const d = {
+    kind,
+    pane: { children: [] },
+    bufs: { twitch: [], kick: [], youtube: [] },
+    renderAsked: false,
+    witnessed: [], // [platform, messageId, sendId] posted to the server
+    legs: {},
+    isSelf: (m, p) => {
+      const plat = p || m.platform || 'twitch'
+      return self && (SELF[plat === 'yt' ? 'youtube' : plat] || []).includes(String(m.user || '').toLowerCase())
+    },
+    api: (m) => {
+      if (m.type === 'api_fetch' && m.method === 'POST') {
+        d.witnessed.push([m.body.platform, m.body.message_id, m.body.send_id])
+        return { ok: true }
+      }
+      if (m.type === 'api_fetch') {
+        const plat = new URL(`http://x${m.path}`).searchParams.get('platform')
+        return { data: { origins: d.serverOrigins.filter((o) => o.platform === plat) } }
+      }
+      return { ok: true }
+    },
+    serverOrigins: [],
+  }
+  d.inp = makeInput({
+    chrome: { storage: { local: { set() {}, get: () => Promise.resolve({}) }, onChanged: {} } },
+    cleanup: { addListener() {} },
+    document: globalThis.document,
+    hostPlatform: host || 'twitch',
+    hsMarkBadgeHeatsync: H.origins.hsMarkBadgeHeatsync,
+    removeRow: (div) => div?.remove(),
+    selfNamesFor: (p) => (self ? SELF[p] || [] : []),
+    platformMark,
+  })
+  return d
+}
+
+export function buildRow(d, m) {
+  const badge = { className: '', style: {}, textContent: '' }
+  const mk = platformMark(H.origins.hsOriginStamp(m) ? 'heatsync' : m.sentHost || m.platform || 'twitch')
+  badge.textContent = mk.label
+  const row = {
+    _hsMsg: m,
+    badge,
+    querySelector: (sel) => (sel === '.hs-mc-platform-badge' ? badge : null),
+    remove() {
+      const i = d.pane.children.indexOf(row)
+      if (i >= 0) d.pane.children.splice(i, 1)
+    },
+  }
+  return row
+}
+
+// renderMessages for a merged tab: every buffer, what is not hidden, folded, diffed into the pane
+export function render(d) {
+  const all = [...d.bufs.twitch, ...d.bufs.kick, ...d.bufs.youtube].sort((a, b) => a.time - b.time)
+  const toRender = H.merged.foldSimulcastLegs(all.filter((m) => !m.hidden))
+  const keep = new Set(toRender)
+  d.pane.children = d.pane.children.filter((r) => keep.has(r._hsMsg))
+  for (const m of toRender) if (!d.pane.children.some((r) => r._hsMsg === m)) d.pane.children.push(buildRow(d, m))
+}
+// appendMessage for a merged tab: a line that may be another leg of one on screen waits for the render
+export function append(d, m) {
+  if (H.merged.mayBeSimulcastLeg(m, d.pane.children)) d.renderAsked = true
+  else d.pane.children.push(buildRow(d, m))
+}
+export async function settle(d, seeded) {
+  if (seeded) await new Promise((r) => setImmediate(r)) // a seed answers through a promise chain: let it finish
+  for (let n = 0; d.renderAsked && n < 5; n++) {
+    d.renderAsked = false
+    render(d)
+  }
+}
+
+const HANDLERS = {
+  twitch: new Function('scope', `with (scope) { return (msg) => { ${TWITCH_OWN}\n return true } }`),
+  kick: new Function('scope', `with (scope) { return (msg) => { ${KICK_OWN}\n return true } }`),
+  youtube: new Function('scope', `with (scope) { return (ytMsg) => { ${YT_OWN}\n return true } }`),
+}
+
+export function wire(d) {
+  const i = d.inp
+  const scope = {
+    isSentEcho: i.isSentEcho,
+    peekOwnSentHost: i.peekOwnSentHost,
+    stampSentHost: H.origins.stampSentHost,
+    peekSentHost: i.peekSentHost,
+    peekSentId: i.peekSentId,
+    isSelf: d.isSelf,
+    hsWitnessOwnEcho: H.origins.hsWitnessOwnEcho,
+    restoreOwnReplyBar() {},
+    claimYtSendingRow() {},
+    authState: { nick: d.kind === 'viewer' ? '' : SELF.twitch[0] },
+    currentUsername: d.kind === 'viewer' ? '' : SELF.twitch[0],
+  }
+  d.ingest = {
+    twitch: HANDLERS.twitch(scope),
+    kick: HANDLERS.kick(scope),
+    youtube: HANDLERS.youtube(scope),
+  }
+}
+
+export function msgFor(plat, id, user, text, dt, base) {
+  const m = { id, user, text, time: base + dt, channel: 'room' }
+  if (plat !== 'twitch') m.platform = plat
+  if (plat === 'youtube') m.originKey = 'room'
+  return m
+}

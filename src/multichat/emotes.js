@@ -3446,13 +3446,12 @@ function _buildChannelEmoteCache(ch, emotes, platform) {
       hashToName.set(e.hash, e.name)
     }
   }
-  // Ceiling on a platform's list — every other cache in this file has one,
-  // this (the authoritative path) trusted upstream response size. Real
-  // channels combine to a few hundred names; 2000 only ever bites a
-  // malformed/hostile payload. Oldest-inserted evicts first.
+  // Ceiling on a platform's list — every other cache in this file has one, this (the
+  // authoritative path) trusted upstream response size. Real channels combine to a few hundred
+  // names; 2000 only ever bites a malformed/hostile payload. Oldest-inserted evicts first.
   while (leg.size > 2000) leg.delete(leg.keys().next().value)
   channelLegPut(chCache, platform, leg)
-  lawWarmChannel(ch, platform)
+  if (typeof lawWarmChannel === 'function') lawWarmChannel(ch, platform)
   // Self-heal the stale-emote ghost registry: any name back in this channel's
   // live set was re-added (perhaps while we missed the event) — drop it so old
   // messages stop rendering ghosted. The render path also guards on the live

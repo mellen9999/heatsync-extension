@@ -20,17 +20,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, setSystemTime, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  append,
-  device,
-  H,
-  msgFor,
-  render,
-  settle,
-  setupDevices,
-  teardownDevices,
-  wire,
-} from './helpers/send-fold-device.js'
+import { append, device, H, msgFor, settle, setupDevices, teardownDevices, wire } from './helpers/send-fold-device.js'
 
 const DIR = join(import.meta.dir, '..', 'shared')
 const file = JSON.parse(readFileSync(join(DIR, 'send-fold.vectors.json'), 'utf8'))
@@ -221,7 +211,7 @@ function seen(d, wordsToo) {
   })
 }
 
-function check(c, d, rows, where) {
+function check(_c, d, rows, where) {
   for (const r of rows) known(r, ROW, `${where} row`)
   // an unanswered send stands for no leg yet: the site draws a placeholder row for it, the extension shows
   // it in the composer (the pending send) and draws no row until a leg comes back

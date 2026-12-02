@@ -214,8 +214,11 @@ function lawOneCopy(o) {
  * One Tab cycle's matches for `typed`. With `prev` + `cursor` it is a late arrival (a catalog
  * answer): everything up to the cursor stays where it is, the rest is the fresh ranking minus it.
  */
-function lawTabList(typed, { catalog, emoji, people, prev, cursor = -1, emojiFirst = false, src } = {}) {
-  const offered = hsEmoteLaw.offerSeams(typed, { ...lawOfferCtx({ catalog, emoji, src }), emojiFirst })
+function lawTabList(
+  typed,
+  { catalog, emoji, people, prev, cursor = -1, emojiFirst = false, emojiExact = false, src } = {},
+) {
+  const offered = hsEmoteLaw.offerSeams(typed, { ...lawOfferCtx({ catalog, emoji, src }), emojiFirst, emojiExact })
   // one name = one candidate: a copy this room answers its name with another picture of is not offered
   // (a native page's holdings are its own room's: nothing to drop there). the seams move with the list
   const fresh = src ? offered : lawOneCopy(offered)
@@ -328,7 +331,8 @@ function findEmoteMatches(search, more, src) {
       const name = `:${entry.name}:`
       emoji.push({
         key: `emoji:${entry.name}`,
-        name,
+        // the law matches the bare word typed after the colon, so `:cat` names the emoji `cat`
+        name: entry.name,
         provider: 'emoji',
         id: entry.name,
         raw: { name, url: null, priority: entry.name.startsWith(q) ? 0 : 1, type: 'emoji', emoji: entry.emoji },
@@ -339,7 +343,8 @@ function findEmoteMatches(search, more, src) {
   const emojiFirst = isColonSearch && (src ? src.emojiFirst : getSetting('colonListOrder') === 'emoji')
   // a native box keeps its own recent-talker lead (people are not emotes); the emotes are this list
   const people = isColonSearch || src ? null : lawPeople(q)
-  const list = lawTabList(term, { ...more, emoji, emojiFirst, people, src })
+  // an emoji named exactly what was typed leads the `:` list too (emojiExact); Tab never asks
+  const list = lawTabList(term, { ...more, emoji, emojiFirst, emojiExact: isColonSearch, people, src })
   // "TriHard0" + Tab confirms TriHard as an overlay though nothing is named TriHard0; an emote that
   // IS literally named that is standalone and is already in the list
   const isEmote = (m, n) => m.type === 'emote' && m.name.toLowerCase() === n

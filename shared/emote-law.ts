@@ -33,7 +33,7 @@
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
 import { isSeasonal, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 2
+export const LAW_VERSION = 3
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -431,6 +431,8 @@ export interface OfferCtx {
   favorites?: readonly Emote[] | null
   /** the `:` list's own setting, "emoji first": every emoji ahead of every emote. Tab and the picker never set it */
   emojiFirst?: boolean
+  /** the `:` list only: an emoji named exactly what was typed stands with the exact name, after nothing — it is sorted inside group 0 by the existing group-0 comparator. Tab and the picker never set it */
+  emojiExact?: boolean
   /** the season in force (the client reads its local month, the law never reads a clock): its emotes lead their bucket. Absent = no change */
   season?: Season | null
 }
@@ -540,10 +542,11 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   for (const c of pool) bestCopy.set(c.emote.name, Math.min(bestCopy.get(c.emote.name) ?? 99, c.copy))
   // the exact name leads only where typing it sends it: a copy held here (the room, yours, a global).
   // a search answer or an emoji of that exact name is not what the typed word sends, so it leads its
-  // own tier (the match bucket orders it first there), and a favorite or a name you use counts its
+  // own tier (the match bucket orders it first there) unless the `:` list asks for the exact emoji
+  // (`emojiExact`: chatterino's order), and a favorite or a name you use counts its
   // exact name as starting with what you typed
   const group = (c: Cand) =>
-    c.match === BUCKET_EXACT && LOCAL[c.tier] ? 0
+    c.match === BUCKET_EXACT && (LOCAL[c.tier] || (ctx.emojiExact && c.tier === 'emoji')) ? 0
       : c.match === BUCKET_NONE ? 9
         : (c.use > 0 || c.pin >= 0) && c.match <= BUCKET_PREFIX ? 1
           : 2 + TIER_RANK[c.tier]
@@ -588,7 +591,7 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
     pool = pool.filter((_, i) => !twin.has(i))
   }
   // "emoji first" (the `:` list only): every emoji leads, then the emotes, each part in the order above.
-  // an emoji is never the exact name or the room's, so the seams move down by the emoji ahead of them
+  // an emoji is not the room's, and the exact name only under `emojiExact`; the seams count the emoji ahead and the rest as they stand
   if (ctx.emojiFirst) {
     const emoji = pool.filter(c => c.tier === 'emoji')
     const rest = pool.filter(c => c.tier !== 'emoji')

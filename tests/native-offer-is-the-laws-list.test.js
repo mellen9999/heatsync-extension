@@ -86,10 +86,22 @@ describe("a native box's list is the law's", () => {
     const rig = lawOfferRig()
     rig.emoji.push({ name: 'cat', emoji: '🐱' })
     const room = m({ catJAM: e('jam') })
-    expect(names(rows(rig, ':cat', page({ room })))).toEqual(['catJAM', ':cat:'])
+    expect(names(rows(rig, ':cat', page({ room })))).toEqual([':cat:', 'catJAM'])
+    expect(names(rows(rig, ':catj', page({ room })))).toEqual(['catJAM'])
     expect(names(rows(rig, ':cat', page({ room, emojiFirst: true })))).toEqual([':cat:', 'catJAM'])
     expect(names(rows(rig, 'cat', page({ room, emojiFirst: true })))).toEqual(['catJAM'])
-    expect(rows(rig, ':cat', page({ room }))[1]).toEqual({ name: ':cat:', emoji: '🐱' })
+    expect(rows(rig, ':cat', page({ room }))[0]).toEqual({ name: ':cat:', emoji: '🐱' })
+  })
+
+  test('an emoji named exactly what you typed leads the `:` list, and Tab never asks for it', () => {
+    const rig = lawOfferRig()
+    rig.emoji.push({ name: 'cat', emoji: '🐱' })
+    expect(names(rows(rig, ':cat', page({ room: m({ catJAM: e('jam') }) })))[0]).toBe(':cat:')
+    const src = readFileSync('src/multichat/emote-law-offer.js', 'utf8')
+    expect(src).toMatch(/emojiExact: isColonSearch/)
+    const tabCalls = src.match(/lawTabList\(term\.slice[^)]*\)/g) || []
+    expect(tabCalls.length).toBeGreaterThan(0)
+    for (const c of tabCalls) expect(c).not.toMatch(/emojiFirst|emojiExact/)
   })
 
   test('@ is not an emote: a native box keeps its own people', () => {

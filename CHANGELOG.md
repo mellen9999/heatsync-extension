@@ -1,5 +1,10 @@
 # changelog
 
+## [unreleased]
+
+### changed
+- **the `:` list puts an emoji named exactly what you typed first** — type `:cat` and the cat emoji leads, then the emotes, as in chatterino. tab and the picker are unchanged.
+
 ## [1.7.169] — 2026-12-01
 
 ### added

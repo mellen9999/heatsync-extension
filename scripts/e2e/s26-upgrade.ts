@@ -44,6 +44,7 @@ const VOLATILE: Record<string, string> = {
   'local.hs_emote_boxw_v1': 'cache of measured emote widths, re-stamped `at` on every write (multichat/emotes.js:4113)',
   'local.hs_diag_page': 'the page\'s own health note, rewritten with a timestamp on every page (background/08-diag-push.js:439)',
   'local.hs_health_at': 'timestamp of the last health write (background/01-core.js:1103)',
+  'local.hs_stream_events': 'ring of the live channels\' stream events (went live, switched game), gains a line whenever one happens mid-run (multichat/main-settings.js STREAM_EVENTS_KEY)',
   'local.hs_tab_seen_v1': 'last-seen time per tab, a timestamp that moves every visit (multichat/main-state.js:1262-1271)',
   'local.hs_user_color_cache': 'name → colour cache that gains a chatter per row (multichat/input.js:5524-5543)',
   'local.hs_ws_debug': 'ring of the last socket connect lines (background/05-ws.js:682)',

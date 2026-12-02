@@ -56,7 +56,9 @@ const PLACEHOLDER = '\\$\\d\\b|\\$[A-Z][A-Z0-9_]*\\$|\\{\\d+\\}|%s|%\\d\\$s'
 // the profile card's action and nav buttons stay english in every language on purpose: the
 // underlined letter teaches the keyboard hotkey (src/multichat/card-l10n.js header, "Deliberately
 // left english"). Exempt from the english-leak oracle only; they are counted as info.
-const CARD_ENGLISH = '.hs-card-action, .hs-card-label, .hs-mc-dest'
+// the help pane's usage in bold (/note <user> <text>) is the registry's literal: command names and
+// argument hints are never translated there (slash-registry.js slashHelpText), only the words after it
+const CARD_ENGLISH = '.hs-card-action, .hs-card-label, .hs-mc-dest, .hs-mc-set-help-cmd > b'
 
 const EXEMPT: [string, string][] = [
   ['.hs-mc-tabs-scroll', 'the channel tabs scroll sideways on purpose'],
@@ -330,7 +332,7 @@ async function oneLocale(lang: string, tw: string) {
         bad(`${where}: ${r.overlap.length} buttons on top of each other`, r.overlap.slice(0, 6))
       }
       if (clean) ok(`${where}: ${r.texts.length} strings, no raw key, nothing cut, nothing past the edge`)
-      if (r.byDesign) info(`${where}: ${r.byDesign} card button label(s) english on purpose (card-l10n.js)`)
+      if (r.byDesign) info(`${where}: ${r.byDesign} button label(s) and command usage english on purpose (card-l10n.js, slash-registry.js)`)
       if (r.exempted) info(`${where}: ${r.exempted} clip(s) in an exempt scroller`)
       if (lang === 'ar' && r.align) info(`${where}: first text ${r.align.sel} text-align=${r.align.textAlign}, gap to the start ${r.align.gapStart}px, to the end ${r.align.gapEnd}px`)
       for (const s of r.texts) {

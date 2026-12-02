@@ -39,8 +39,9 @@ type Def = { key: string; type: string; scope?: string; default: unknown; apply?
 const DEFS = new Map((SETTINGS as Def[]).map((d) => [d.key, d]))
 // choices that need something outside the page (a font or sound file to pick)
 const SKIP_VALUES: Record<string, string[]> = { fontFamily: ['custom'], mentionSound: ['custom'] }
-// the content toggles save to the heatsync account; this browser is signed out, so each click
-// must roll back and say to sign in (never a "try again" that can't work)
+// the content toggles, the push switch and the went-live mode save to the heatsync account; this
+// browser is signed out, so each click must roll back and say to sign in (never a "try again" that can't work)
+const ACCOUNT_APPLY = new Set(['cwServerPatch', 'pushToggle', 'goLiveMode'])
 const SIGNIN = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8')).mc_main_cw_signin.message
 
 export async function s15SettingsUi() {
@@ -153,7 +154,7 @@ export async function s15SettingsUi() {
         if (seen.has(id)) continue
         seen.add(id)
         const before = await value(c.key)
-        const account = def.apply === 'cwServerPatch'
+        const account = ACCOUNT_APPLY.has(def.apply || '')
         const sel = c.tag === 'SELECT' ? `select[data-set-key="${c.key}"]` : c.val ? `[data-set-key="${c.key}"][data-set-value="${c.val}"]` : `[data-set-key="${c.key}"]`
         // what this click should save
         let want: unknown

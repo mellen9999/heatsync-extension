@@ -241,7 +241,7 @@ export async function s28SettingsRest() {
     }
     await p.bringToFront()
     await openSettings()
-    const eligible = DEFS.filter((d) => ['sync', 'local'].includes(d.scope || 'sync') && d.type !== 'bool' && d.type !== 'json' && d.control !== 'custom' && !d.noReset && !SKIP_KEYS.has(d.key))
+    const eligible = DEFS.filter((d) => ['sync', 'local'].includes(d.scope || 'sync') && d.type !== 'bool' && d.type !== 'json' && d.control !== 'custom' && !d.noReset && !SKIP_KEYS.has(d.key) && d.apply !== 'goLiveMode')
     const cats = [...new Set(eligible.map((d) => d.category))]
     info(`non-bool settings to drive: ${eligible.length} in ${cats.length} categories`)
     for (const cat of cats) {

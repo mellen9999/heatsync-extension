@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.169] — 2026-12-01
+
+### added
+- **holiday emotes first** — settings › cosmetics. in october and december, halloween and christmas emotes come up first in tab, the `:` list and the picker. the name you typed still comes first, and a word always shows as the same emote. off by default, and the setting syncs with heatsync.org.
+
 ## [1.7.168] — 2026-12-01
 
 ### fixed

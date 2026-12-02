@@ -88,7 +88,9 @@ function build(c) {
   return d
 }
 
-// a youtube line the server tagged carries its send id as `_sendId` (the youtube:chat relay's field)
+// a youtube line the poller tagged carries its send id as `_sendId` on the youtube:chat relay (the server also
+// announces it as chat:origin: yt-relay.ts witnessYoutubeOrigin -> record-chat-origin.ts recordChatOrigin ->
+// announceOrigin). Both name the poller's own message id, the id the relay hands the page as `id`
 const msgOf = (leg, l, time, tagged) => {
   const m = msgFor(leg, l.id, l.user, l.words, time - T0, T0)
   if (tagged && leg === 'youtube') m._sendId = l.sid

@@ -304,6 +304,24 @@ describe('a send with no send id', () => {
 describe('the duplicate paths, named', () => {
   const rows = (r) => r.strict.map((m) => `${m.user}:${r.marks[r.strict.indexOf(m)]}`)
 
+  // words and names never fold two legs (the send fold law); the id does, the moment it is known. What a
+  // guessed fold used to show at once now shows a moment later, never wrongly and never twice
+  for (const kind of ['viewer', 'other']) {
+    test(`${kind}: two legs with no id yet are two lines, and the origin or the origins answer makes them one`, async () => {
+      const plats = ['twitch', 'kick']
+      const early = await run({ kind, plats, events: ['echo:twitch', 'echo:kick'] })
+      expect(early.strict).toHaveLength(2)
+      const byOrigin = await run({
+        kind,
+        plats,
+        events: ['echo:twitch', 'echo:kick', 'origin:twitch', 'origin:kick'],
+      })
+      expect(rows(byOrigin)).toEqual(['mellen:[H]'])
+      const bySeed = await run({ kind, plats, events: ['echo:twitch', 'echo:kick', 'seed'] })
+      expect(rows(bySeed)).toEqual(['mellen:[H]'])
+    })
+  }
+
   test('late origins: both legs already on screen, the origins fold them without another chat line', async () => {
     const r = await run({
       kind: 'viewer',

@@ -11,9 +11,9 @@
  *   history  twitch / kick: the hydration path (peekOwnSentHost, claimHydratedEcho, stampSentHost)
  *   replay   youtube's backlog: ingestReplayYtMsg's id dedup, no own-echo block
  *   look     the pane now
- * `sid` on an echo is the platform carrying the send id on the wire (a twitch client-nonce, the poller's
- * tag on a youtube line); the extension reads neither, it learns the id from chat:origin and its own
- * tracked entry, so the field is checked and not forwarded.
+ * `sid` on an echo is the platform carrying the send id on the wire. A youtube line carries it as the
+ * server relay's `_sendId`. A twitch client-nonce is not read: the extension learns a twitch leg's id
+ * from chat:origin and its own tracked send, so the field is checked and not forwarded.
  *
  * A kind, a field, a persona or a value this runner does not know is a failure, never a skip.
  */
@@ -48,21 +48,6 @@ const ACCOUNTS = {
 }
 const STRANGER = { twitch: 'viewer', kick: 'viewer', youtube: '@viewer' }
 const MINE = new Set(['mellen', 'mellen_k', 'mellen_yt'])
-
-// The extension's youtube feed is the page's own chat read: no poller tags a line with its send id. The
-// tag is what lets the site fold a youtube leg that lands past the 60s window the sender's own tracked
-// send can claim it in (peekSentId), so a tagged leg that late, with no origin ever naming it, is a gap
-const lateTagged = (c) => {
-  const place = c.steps.find((s) => s.in === 'place')
-  return c.steps.some(
-    (s) =>
-      s.in === 'echo' &&
-      s.leg === 'youtube' &&
-      s.sid &&
-      s.at - (place?.at ?? 0) > 60_000 &&
-      !c.steps.some((o) => o.in === 'origin' && o.leg === 'youtube'),
-  )
-}
 
 const known = (obj, allowed, where) => {
   for (const k of Object.keys(obj))
@@ -103,8 +88,10 @@ function build(c) {
   return d
 }
 
-const msgOf = (leg, l, time) => {
+// a youtube line the server tagged carries its send id as `_sendId` (the youtube:chat relay's field)
+const msgOf = (leg, l, time, tagged) => {
   const m = msgFor(leg, l.id, l.user, l.words, time - T0, T0)
+  if (tagged && leg === 'youtube') m._sendId = l.sid
   return m
 }
 
@@ -135,7 +122,7 @@ async function step(c, no, d, s) {
     }
     case 'echo': {
       const l = line(c, no, s)
-      const m = msgOf(s.leg, l, T0 + (s.said ?? s.at))
+      const m = msgOf(s.leg, l, T0 + (s.said ?? s.at), s.sid)
       if (d.seen.has(`${s.leg}:${l.id}`)) return
       d.seen.add(`${s.leg}:${l.id}`)
       const buf = d.bufs[s.leg]
@@ -170,7 +157,7 @@ async function step(c, no, d, s) {
       for (const r of s.rows) known(r, LINE, `${c.name} ${s.in} row`)
       for (const r of s.rows) {
         const l = line(c, no, r)
-        const m = msgOf(r.leg, l, T0 + (r.said ?? s.at))
+        const m = msgOf(r.leg, l, T0 + (r.said ?? s.at), r.sid)
         if (s.in === 'replay' && r.leg !== 'youtube') throw new Error(`${c.name}: a replay is youtube's backlog`)
         if (s.in === 'history' && r.leg === 'youtube') throw new Error(`${c.name}: youtube's backlog is a replay`)
         if (d.seen.has(`${r.leg}:${l.id}`)) continue
@@ -182,6 +169,7 @@ async function step(c, no, d, s) {
             H.origins.stampSentHost(m, host)
           }
         }
+        if (s.in === 'replay') d.ingest.youtube(m) // the backlog passes the same own-echo block a live line does
         d.bufs[r.leg].push(m)
         d.bufs[r.leg].sort((a, b) => a.time - b.time)
       }
@@ -213,9 +201,6 @@ function seen(d, wordsToo) {
 
 function check(_c, d, rows, where) {
   for (const r of rows) known(r, ROW, `${where} row`)
-  // an unanswered send stands for no leg yet: the site draws a placeholder row for it, the extension shows
-  // it in the composer (the pending send) and draws no row until a leg comes back
-  rows = rows.filter((r) => r.legs.length)
   const wordsToo = rows.some((r) => 'words' in r)
   const want = rows.map((r) => ({ ...r, legs: [...r.legs].sort() }))
   // as a set: the extension draws live lines in the order they arrive (a display ord), the vectors by the platform's own clock
@@ -248,7 +233,7 @@ describe('send-fold.vectors.json', () => {
   test('is a version this runner knows', () => expect(file.version).toBe(1))
   test('has the cases the law needs', () => expect(file.cases.length).toBeGreaterThanOrEqual(60))
   test('names every case once', () => expect(new Set(file.cases.map((c) => c.name)).size).toBe(file.cases.length))
-  for (const c of file.cases) (lateTagged(c) ? test.failing : test)(c.name, () => runCase(c))
+  for (const c of file.cases) test(c.name, () => runCase(c))
 })
 
 // the runner must go red when the fold is broken, or a green run says nothing

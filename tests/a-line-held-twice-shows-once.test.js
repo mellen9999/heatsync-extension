@@ -80,10 +80,10 @@ describe('the pane folds a line held twice into one row', () => {
     expect(shown([k, t])).toEqual([`kick:${k.id}`])
   })
 
-  test('no send id known yet, folded by name: still one row', () => {
+  test('no send id known yet: two lines (words prove nothing), the twitch line held twice still once', () => {
     const k = line('kick', 'mellen', 'deadcock', 0)
     const t = line('twitch', 'mellen', 'deadcock', 300)
-    expect(shown([k, t, copy(t)])).toEqual([`kick:${k.id}`])
+    expect(shown([k, t, copy(t)])).toEqual([`kick:${k.id}`, `twitch:${t.id}`])
   })
 
   test("somebody else's line held twice: one row", () => {

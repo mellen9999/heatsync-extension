@@ -39,6 +39,7 @@ const line = (platform, badges, dt = 0) => ({
   text: 'gm chat',
   time: T0 + dt,
   badges,
+  hsSendId: 'send-1',
 })
 
 test('the kick leg stands; the twitch leg folded into it lends its badges, with their platform', () => {

@@ -153,78 +153,44 @@ function mtNoteAppend() {
   }
 }
 
-// One send to several platforms arrives once per platform: the twitch copy and
-// the kick copy of the same line. The pane shows it once, by the site's rule:
-// the same sender, the same words, on a platform that row does not stand for
-// yet, within LEG_WINDOW_MS. Folding used to hang on the send being announced
-// live (chat:origin_broadcast, then isSentEcho), so a pane opened after the
-// send, or filled from history, never heard of it and showed every leg.
-// A view-level fold: the buffers keep every leg, so a kick-only view still
-// shows its own copy.
-const LEG_WINDOW_MS = 5000
-// How far up the list a leg is looked for. By TIME, never by adjacency or an early stop: the list is
-// ordered by display ord, and a leg a relay delivered late (kick stamps whole seconds, its relay
-// lags) is parked at the visual now, far below its twin and past rows with later clocks. A cheap
-// time test gates every row, so the long reach costs one subtraction each.
-const LEG_SCAN_ROWS = 600
+// One send to several platforms arrives once per platform: the twitch copy and the kick copy of the
+// same line. The pane shows it once, by the send's id: two copies that carry the same one are one
+// send, at any distance. Words and names prove nothing (the site's law, shared/send-fold.vectors.json:
+// two lines with the same words stay two rows, and a stranger's same words are never folded into
+// yours); the sending device folds its own untagged echoes as they land (isSentEcho, input.js).
+// A view-level fold: the buffers keep every leg, so a kick-only view still shows its own copy.
 function legPlatform(m) {
   const p = m.platform || 'twitch'
   return p === 'yt' ? 'youtube' : p
 }
-// Who a row stands for so far: the platforms its legs came from, the names
-// they were sent under, and whether any of them is you.
+// The platforms a row stands for so far
 function legGroup(legs, row) {
   let g = legs.get(row)
   if (!g) {
-    g = {
-      plats: new Set([legPlatform(row)]),
-      names: new Set([String(row.user || '').toLowerCase()]),
-      self: legIsSelf(row),
-    }
+    g = { plats: new Set([legPlatform(row)]) }
     legs.set(row, g)
   }
   return g
 }
-function legIsSelf(m) {
-  return typeof isSelf === 'function' && isSelf(m, legPlatform(m))
-}
-// the words as typed: kick's emote markup, twitch's duplicate-bypass mark and a
-// reply's leading @name are what one platform adds and another doesn't
-function legText(m) {
-  let t = String(m.text || '')
-  try {
-    t = _unkickEmotes(stripDupBypass(t))
-  } catch (_) {}
-  if (m.replyTo?.user) t = t.replace(/^@\S+\s+/, '')
-  return t.replace(/\s+/g, ' ').trim()
-}
-// true: same send id; false: both carry one and they differ; null: no verdict
+// true: both carry the same send id. false: they differ, or one has none
 function legSendVerdict(row, m) {
   if (typeof hsOriginStamp === 'function') {
     hsOriginStamp(row)
     hsOriginStamp(m)
   }
-  if (!row.hsSendId || !m.hsSendId) return null
-  return row.hsSendId === m.hsSendId
+  return !!row.hsSendId && row.hsSendId === m.hsSendId
 }
-// Is `m` another platform's copy of `row`? One sender: a name one of its legs
-// was sent under, or you under whatever name each platform knows you by.
-// `legs` (row → legGroup) is the caller's, so a real repeat on a platform the
-// row already stands for stays its own line.
+// Is `m` another platform's copy of `row`? Only when both carry the same send id, and `row` does not
+// stand for that platform yet: `legs` (row -> legGroup) is the caller's, so a real repeat on a platform
+// the row already stands for stays its own line.
 function isSimulcastLeg(row, m, legs) {
   if (!row || row.type || m.type) return false
-  // one send id = one send, at any distance; two different ids never fold. Only
-  // rows with no id on one side fall back to the by-name rule below.
-  const sid = legSendVerdict(row, m)
-  if (sid != null) {
-    if (!sid) return false
-    const g = legGroup(legs, row)
-    const p = legPlatform(m)
-    if (g.plats.has(p)) return false
-    g.plats.add(p)
-    return true
-  }
-  return false
+  if (!legSendVerdict(row, m)) return false
+  const g = legGroup(legs, row)
+  const p = legPlatform(m)
+  if (g.plats.has(p)) return false
+  g.plats.add(p)
+  return true
 }
 // The kept leg is the earliest, and kick's copy (it relays through this extension) usually is:
 // your own line from the site then showed kick's badges, none, and lost its twitch mod and sub
@@ -327,7 +293,6 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
       carryCleared(placed, m)
       continue
     }
-    let folded = false
     if (typeof hsOriginStamp === 'function') hsOriginStamp(m)
     const standing = m.hsSendId ? bySend.get(m.hsSendId) : null
     if (standing && isSimulcastLeg(standing, m, legs)) {
@@ -337,35 +302,15 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
       if (key) byMessage.set(key, standing)
       continue
     }
-    for (let j = out.length - 1, n = 0; j >= 0 && n < LEG_SCAN_ROWS; j--, n++) {
-      const row = out[j]
-      if (!row?.time || Math.abs(m.time - row.time) > LEG_WINDOW_MS) continue
-      if (isSimulcastLeg(row, m, legs)) {
-        carryCleared(row, m)
-        lendBadges(row, m, lent, prev)
-        noteFoldedLeg(folds, row, m)
-        if (key) byMessage.set(key, row)
-        folded = true
-        break
-      }
-    }
-    if (!folded) {
-      out.push(m)
-      if (m.hsSendId) bySend.set(m.hsSendId, m)
-      if (key) byMessage.set(key, m)
-    }
+    out.push(m)
+    if (m.hsSendId) bySend.set(m.hsSendId, m)
+    if (key) byMessage.set(key, m)
   }
   for (const m of hiddenLegs || []) {
     if (!m || m.type || typeof m.text !== 'string' || !m.time) continue
     if (typeof hsOriginStamp === 'function') hsOriginStamp(m)
-    for (let j = out.length - 1, n = 0; j >= 0 && n < LEG_SCAN_ROWS; j--, n++) {
-      const row = out[j]
-      if (!row || row === m || !row.time || Math.abs(m.time - row.time) > LEG_WINDOW_MS) continue
-      if (isSimulcastLeg(row, m, legs)) {
-        lendBadges(row, m, lent, prev)
-        break
-      }
-    }
+    const row = m.hsSendId ? bySend.get(m.hsSendId) : null
+    if (row && row !== m && isSimulcastLeg(row, m, legs)) lendBadges(row, m, lent, prev)
   }
   _legBadges = lent
   _foldedLegs = folds
@@ -387,17 +332,10 @@ function refoldSimulcastRows(msgsEl) {
 function mayBeSimulcastLeg(m, rowEls) {
   if (m.type || typeof m.text !== 'string' || !m.time) return false
   if (typeof hsOriginStamp === 'function') hsOriginStamp(m)
-  if (m.hsSendId) {
-    // any distance, same send id
-    for (let i = rowEls.length - 1, n = 0; i >= 0 && n < 600; i--, n++) {
-      const r = rowEls[i]?._hsMsg
-      if (r && !r.type && isSimulcastLeg(r, m, new Map())) return true
-    }
-  }
-  for (let i = rowEls.length - 1, n = 0; i >= 0 && n < LEG_SCAN_ROWS; i--, n++) {
-    const row = rowEls[i]?._hsMsg
-    if (!row?.time || Math.abs(m.time - row.time) > LEG_WINDOW_MS) continue
-    if (isSimulcastLeg(row, m, new Map())) return true
+  if (!m.hsSendId) return false
+  for (let i = rowEls.length - 1, n = 0; i >= 0 && n < 600; i--, n++) {
+    const r = rowEls[i]?._hsMsg
+    if (r && !r.type && isSimulcastLeg(r, m, new Map())) return true
   }
   return false
 }
@@ -406,7 +344,6 @@ export {
   clearLegBadges,
   foldedLegsOf,
   foldSimulcastLegs,
-  LEG_WINDOW_MS,
   legBadgesChanged,
   legBadgesOf,
   MT_OVERSHOOT,

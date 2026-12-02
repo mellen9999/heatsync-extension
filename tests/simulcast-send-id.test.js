@@ -50,8 +50,11 @@ test('different send ids never fold, even same words, same name, same second', (
   ])
 })
 
-test('rows with no send id keep the by-name rule', () => {
-  expect(shown([row('twitch', 'mellen', 'yo', 0), row('kick', 'mellen_k', 'yo', 500)])).toEqual(['twitch:yo'])
+test('rows with no send id are separate lines, whoever says them', () => {
+  expect(shown([row('twitch', 'mellen', 'yo', 0), row('kick', 'mellen_k', 'yo', 500)])).toEqual([
+    'twitch:yo',
+    'kick:yo',
+  ])
   expect(shown([row('twitch', 'mellen', 'yo', 0), row('kick', 'stranger', 'yo', 500)])).toEqual([
     'twitch:yo',
     'kick:yo',
@@ -68,9 +71,10 @@ test('one send id on three platforms is one row', () => {
   ).toEqual(['kick:hey'])
 })
 
-test('a row with an id and one without fall back to the by-name rule', () => {
+test('a row with an id and one without are two lines: words and names prove nothing', () => {
   expect(shown([row('twitch', 'mellen', 'mix', 0, 'send_5'), row('kick', 'mellen_k', 'mix', 400)])).toEqual([
     'twitch:mix',
+    'kick:mix',
   ])
 })
 

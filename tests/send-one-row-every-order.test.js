@@ -29,7 +29,19 @@
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import {
-  H, OFFSET, TEXT, WHO, WHO_ELSE, append, device, msgFor, render, setupDevices, settle, teardownDevices, wire,
+  append,
+  device,
+  H,
+  msgFor,
+  OFFSET,
+  render,
+  settle,
+  setupDevices,
+  TEXT,
+  teardownDevices,
+  WHO,
+  WHO_ELSE,
+  wire,
 } from './helpers/send-fold-device.js'
 
 beforeAll(setupDevices)
@@ -270,7 +282,7 @@ describe('a send with no send id', () => {
     expect(count).toBe(720)
     expect(report(bad, count)).toBe(`0 of ${count} orders break:\n`)
   })
-  test("the sender's other device still folds its own legs by name, and keeps a stranger's line", async () => {
+  test("the sender's other device with no send id never loses a stranger's line (its own legs stay apart until something names them one send)", async () => {
     const events = ['echo:twitch', 'echo:kick', 'other:twitch', 'origin:twitch', 'origin:kick', 'notice']
     const bad = []
     for (const order of permutations(events)) {
@@ -282,7 +294,7 @@ describe('a send with no send id', () => {
         noSendId: true,
       })
       const who = r.healed.map((m) => m.user).sort()
-      if (who.length !== 2 || !who.includes('rando_t')) bad.push(`${label(order)} => rows ${who.join(', ')}`)
+      if (who.filter((u) => u === 'rando_t').length !== 1) bad.push(`${label(order)} => rows ${who.join(', ')}`)
     }
     expect(report(bad, 720)).toBe('0 of 720 orders break:\n')
   })

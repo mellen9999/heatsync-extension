@@ -21,6 +21,7 @@ afterAll(() => {
 
 const T = 1_795_794_078_000
 const kick = {
+  hsSendId: 's-1',
   platform: 'kick',
   user: 'mellen',
   text: 'dongblob how you doin',
@@ -28,12 +29,19 @@ const kick = {
   id: 'k-a9495cd8',
   channel: 'nl_kripp',
 }
-const twitch = { user: 'mellen', text: 'dongblob how you doin', time: T + 391, id: 't-bf2e207f', channel: 'nl_kripp' }
+const twitch = {
+  hsSendId: 's-1',
+  user: 'mellen',
+  text: 'dongblob how you doin',
+  time: T + 391,
+  id: 't-bf2e207f',
+  channel: 'nl_kripp',
+}
 const chatter = (i) => ({ user: `u${i}`, text: `msg ${i}`, time: T + 100 + i, id: `c-${i}`, channel: 'nl_kripp' })
 const crowd = (n) => Array.from({ length: n }, (_, i) => chatter(i))
 const count = (rows) => rows.filter((m) => m.text === 'dongblob how you doin').length
 
-test('kick leg parked far below the twitch leg still folds (no send id known yet)', () => {
+test('kick leg parked far below the twitch leg still folds (the one send id)', () => {
   expect(count(lib.foldSimulcastLegs([twitch, ...crowd(150), kick]))).toBe(1)
 })
 
@@ -42,12 +50,12 @@ test('same, twitch leg parked far below the kick leg', () => {
 })
 
 test('a stranger typing the same words still shows', () => {
-  const stranger = { ...kick, user: 'someone', id: 'k-s' }
+  const stranger = { ...kick, hsSendId: undefined, user: 'someone', id: 'k-s' }
   expect(count(lib.foldSimulcastLegs([twitch, ...crowd(150), stranger]))).toBe(2)
 })
 
 test('the same words long after are a new line', () => {
-  const later = { ...kick, time: T + 60_000, id: 'k-later' }
+  const later = { ...kick, hsSendId: undefined, time: T + 60_000, id: 'k-later' }
   expect(count(lib.foldSimulcastLegs([twitch, ...crowd(150), later]))).toBe(2)
 })
 

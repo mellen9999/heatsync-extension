@@ -127,23 +127,17 @@ describe("the fold, by the stamp kick's answer gives the echo", () => {
     expect(users([t, stranger, mine])).toEqual(['mellen', 'randomguy'])
     expect(users([t, mine, stranger])).toEqual(['mellen', 'randomguy'])
   })
-  test('your account on both rows (the twitch id kick resolved) folds with no stamp', () => {
+  test('your account on both rows (the twitch id kick resolved) is still two lines with no stamp', () => {
     expect(
       users([
         row('twitch', 'mellen', 'gm3', 100, { userId: '42' }),
         row('kick', 'mellenpvp', 'gm3', 1000, { _uidTwitch: '42' }),
       ]),
-    ).toEqual(['mellen'])
-    expect(
-      users([
-        row('twitch', 'mellen', 'gm4', 100, { userId: '42' }),
-        row('kick', 'randomguy', 'gm4', 1000, { _uidTwitch: '77' }),
-      ]),
     ).toHaveLength(2)
   })
-  test('a known kick name still folds by name', () => {
+  test('a known kick name does not fold by name either: only the stamp joins legs', () => {
     SELF.kick = ['mellenpvp']
-    expect(users([row('twitch', 'mellen', 'gm5', 100), row('kick', 'mellenpvp', 'gm5', 1000)])).toEqual(['mellen'])
+    expect(users([row('twitch', 'mellen', 'gm5', 100), row('kick', 'mellenpvp', 'gm5', 1000)])).toHaveLength(2)
   })
 })
 

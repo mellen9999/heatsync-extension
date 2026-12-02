@@ -71,7 +71,7 @@ describe('hydration fold', () => {
   })
 
   test('per-tab bookkeeping is stripped before persist', () => {
-    expect(INPUT_SRC).toContain('hydratedPlatforms, claimedBy, ...rest }')
+    expect(INPUT_SRC).toContain('hydratedPlatforms, claimedBy, legClaims, ...rest }')
   })
 })
 

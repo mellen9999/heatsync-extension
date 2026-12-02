@@ -14,6 +14,7 @@ interface Window {
   __heatsyncKickChatTap?: any
   __heatsyncKickNav?: any
   heatsyncLawOffer?: any
+  heatsyncLawWarm?: any
   __heatsyncMcLifecycle?: any
   heatsyncNativeOffer?: any
   __heatsyncPCardEarly?: any

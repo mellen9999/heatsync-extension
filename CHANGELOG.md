@@ -1,6 +1,6 @@
 # changelog
 
-## [unreleased]
+## [1.7.171] — 2026-12-02
 
 ### changed
 - **holiday emotes first leads with the holiday version of the name you typed** — with the setting on, typing `pepe` in december offers `pepeXmas` first when the room has it.

@@ -946,6 +946,7 @@ const MULTICHAT_MODULES = [
   'emote-law-send.js',
   'emote-law-usage.js',
   'emote-favorites.js',
+  'season-variants.js',
   'emote-law-offer.js',
   'emotes.js',
   'emote-rename.js',

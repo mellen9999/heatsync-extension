@@ -41,6 +41,7 @@ const scope = {
   pinPickedEmote,
   refOf,
   normalizeEmoteRefsForSend,
+  getSetting: () => undefined,
   rig,
 }
 const names = Object.keys(scope)

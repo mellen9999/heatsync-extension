@@ -21,7 +21,7 @@ test('the law bundles to a single global holding the whole api', () => {
     'seasonOfTags',
   ])
     expect(typeof law[fn], fn).toBe('function')
-  expect(law.LAW_VERSION).toBe(4)
+  expect(law.LAW_VERSION).toBe(5)
 })
 
 test('the bundled source declares no top-level name but its own global', () => {

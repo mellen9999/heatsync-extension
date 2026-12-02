@@ -9,18 +9,6 @@ const LAW_TIER_NO = { room: 0, own: 1, global: 2 }
 const LAW_PEOPLE_MAX = 50
 
 /**
- * The season in force, or null: the setting `holidayEmotesFirst` is on and the device's local month
- * is a season's (shared/emote-seasons.ts). The law never reads a clock, so this is its one source.
- * @param {unknown} on
- * @returns {{season: 'christmas'|'halloween'}|null} the ctx field to spread, or nothing
- */
-function lawSeason(on) {
-  // @ts-expect-error — multichat global (the law bundle)
-  const season = on === true ? hsEmoteLaw.seasonOf(new Date().getMonth() + 1) : null
-  return season ? { season } : null
-}
-
-/**
  * What an offer reads against: the room the open tab's send reaches first, your sets, the globals.
  * @param {object} [o]
  * @param {Array|null} [o.catalog] law emotes no cache holds yet (lawCatalogEmote)
@@ -39,6 +27,7 @@ function lawOfferCtx({ catalog, emoji, src } = {}) {
     : lawCtx(lawOpenLegs(), null)
   const isBlocked = src ? src.blocked : _hsAcEmoteBlocked
   const frec = loadEmoteFrecency()
+  const sv = lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst'))
   // inventory's `at` reads your whole set, the platform emotes in it too
   const views = [s.room?.names, s.own.inventory, s.globals]
   return {
@@ -61,13 +50,28 @@ function lawOfferCtx({ catalog, emoji, src } = {}) {
     },
     suggestOwn: src ? src.suggestOwn : getSetting('suggestInventoryEmotes') !== false,
     // a native page hands over the setting (it reads ui_settings itself), the overlay reads its own
-    ...lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst')),
+    ...sv,
+    // the season's fetched picture of a name (season-variants.js); none known = the law is handed none
+    ...(sv &&
+      lawHasVariants(sv.season) && {
+        variants: (name) => {
+          const v = lawVariantOf(sv.season, name)
+          return v ? lawCatalogEmote(v, isBlocked) : null
+        },
+      }),
   }
 }
 
+/** the names the law's browse holds for the room an offer reads (what the season's pictures are asked for) */
+function lawRoomNames(src) {
+  // @ts-expect-error — multichat global (the law bundle)
+  const b = hsEmoteLaw.browse({ ...lawOfferCtx({ src }), favorites: null, blocked: null, suggestOwn: true }, [])
+  return b.room.map((c) => c.emote.name)
+}
+
 /** a catalog search hit as the law's emote; null when it must never be offered */
-function lawCatalogEmote(it) {
-  if (!it?.name || !it.url || _hsAcEmoteBlocked(it.name, null)) return null
+function lawCatalogEmote(it, blocked = _hsAcEmoteBlocked) {
+  if (!it?.name || !it.url || blocked(it.name, null)) return null
   const provider = it.provider || '7tv'
   const id = String(it.id || _acPicKey(it.url))
   const zeroWidth = !!it.zeroWidth
@@ -79,7 +83,9 @@ function lawCatalogEmote(it) {
     url: it.url,
     zeroWidth,
     pop: it.uses || 0,
-    raw: { url: it.url, source: provider, id: it.id, zeroWidth },
+    // the season's fetched picture of a name says its season (the law's `Emote.season`); a search hit has none
+    ...(it.season && { season: it.season }),
+    raw: { url: it.url, source: provider, id: it.id, zeroWidth, ...(it.season && { season: it.season }) },
   }
 }
 
@@ -249,6 +255,9 @@ const LAW_BROWSE_ORDER = ['set', 'channel', '7tv', 'bttv', 'ffz', 'twitch', 'kic
  */
 function lawBrowseSections(pools, labels) {
   const b = hsEmoteLaw.browse({ ...lawOfferCtx(), favorites: null, blocked: null, suggestOwn: true }, [])
+  lawWantVariants(lawSeason(getSetting('holidayEmotesFirst')), '', [], JSON.stringify(lawOpenLegs()), () =>
+    b.room.map((c) => c.emote.name),
+  )
   const groups = {}
   const have = new Set()
   const file = (key, name, raw) => {
@@ -258,15 +267,34 @@ function lawBrowseSections(pools, labels) {
     if (!groups[key]) groups[key] = []
     groups[key].push([name, raw])
   }
-  for (const c of b.room) file('channel', c.emote.name, c.emote.raw)
+  // the season's fetched picture of a name (a catalog tile, the only one here) is filed with the plain copy it stands before
+  // and picked like a search answer
+  const tile = (c) => {
+    const r = c.emote.raw
+    if (c.tier !== 'catalog') return r
+    // @ts-expect-error — emotes.js global
+    mcRemoteEmoteIndex.set(`${c.emote.name}#${r.id}`, {
+      url: r.url,
+      provider: r.source,
+      id: r.id,
+      zeroWidth: r.zeroWidth,
+    })
+    return { source: r.source, state: 'remote', url: r.url, provider: r.source, variant: r.id, zeroWidth: r.zeroWidth }
+  }
+  const home = (list, i, of) => (list[i].tier === 'catalog' ? list[i + 1] && of(list[i + 1]) : of(list[i]))
+  b.room.forEach((c, i) => {
+    if (home(b.room, i, () => 'channel')) file('channel', c.emote.name, tile(c))
+  })
   const more = []
   for (const m of pools || []) for (const [n, e] of m) more.push([n, e])
   more.sort((x, y) => hsEmoteLaw.cmpCp(x[0].toLowerCase(), y[0].toLowerCase()) || hsEmoteLaw.cmpCp(x[0], y[0]))
   for (const [n, e] of more) file('channel', n, e)
-  for (const c of [...b.own, ...b.global]) {
-    const raw = c.emote.raw
-    file(raw.state === 'owned' ? 'set' : raw.source || 'heatsync', c.emote.name, raw)
-  }
+  const held = [...b.own, ...b.global]
+  const kind = (c) => (c.emote.raw.state === 'owned' ? 'set' : c.emote.raw.source || 'heatsync')
+  held.forEach((c, i) => {
+    const key = home(held, i, kind)
+    if (key) file(key, c.emote.name, tile(c))
+  })
   return LAW_BROWSE_ORDER.filter((k) => groups[k]?.length).map((k) => ({
     key: k,
     label: labels[k] || k,
@@ -301,7 +329,16 @@ function lawPickerSearch(typed, found, exact) {
     have.add(pic)
     out.push({ name: e.name, raw: e.raw, remote })
   }
-  for (const c of hsEmoteLaw.offer(typed, lawOfferCtx({ catalog }))) add(c.emote, c.tier === 'catalog')
+  // @ts-expect-error — multichat global (the law bundle)
+  const offered = hsEmoteLaw.offer(typed, lawOfferCtx({ catalog }))
+  lawWantVariants(
+    lawSeason(getSetting('holidayEmotesFirst')),
+    typed,
+    offered.map((c) => ({ name: c.emote.name, _c: c })),
+    JSON.stringify(lawOpenLegs()),
+    () => [],
+  )
+  for (const c of offered) add(c.emote, c.tier === 'catalog')
   for (const e of catalog) add(e, true)
   return out
 }
@@ -345,6 +382,14 @@ function findEmoteMatches(search, more, src) {
   const people = isColonSearch || src ? null : lawPeople(q)
   // an emoji named exactly what was typed leads the `:` list too (emojiExact); Tab never asks
   const list = lawTabList(term, { ...more, emoji, emojiFirst, emojiExact: isColonSearch, people, src })
+  // a late answer re-offers (lawFoldVariants), it does not ask again
+  if (!more?.prev) {
+    const sv = lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst'))
+    if (sv)
+      lawWantVariants(sv, term, list, src ? `${src.platform}:${src.channel}` : JSON.stringify(lawOpenLegs()), () =>
+        lawRoomNames(src),
+      )
+  }
   // "TriHard0" + Tab confirms TriHard as an overlay though nothing is named TriHard0; an emote that
   // IS literally named that is standalone and is already in the list
   const isEmote = (m, n) => m.type === 'emote' && m.name.toLowerCase() === n

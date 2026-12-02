@@ -1,0 +1,122 @@
+// The season's own picture of an emote name, fetched: the santa-hat KEKW that 7tv also calls KEKW. Mirror of
+// the site's client/emotes/season-variants.js. Asked only while "holiday emotes first" is on and a season is in
+// force, kept for the session, never waited for: an answer that lands late joins the open list the way a catalog
+// answer does (the `hs-season-variants` event, heard at the bottom). The law reads what is kept here through its
+// `variants` ctx field (emote-law-offer.js lawOfferCtx). The ask goes through the background
+// (fetch_season_variants): a content script's own fetch of heatsync.org is a cross-origin one.
+
+const SV_BATCH = 100
+const SV_COOL = 60000
+const SV_WARM_NAMES = 300
+const SV_NAME = /^[A-Za-z0-9_\-:.]{1,50}$/
+// a picture the overlay draws comes from 7tv's cdn and nowhere else
+const SV_CDN = /^https:\/\/cdn\.7tv\.app\//
+// `${season}\n${name}` -> the emote record, or null (this name has none)
+const svKnown = new Map()
+// `${season}\n${name}` -> when it may be asked again: set while a name is on its way, kept when its ask failed
+const svCooling = new Map()
+const svWithOne = new Set()
+const svWarmed = new Set()
+
+/** the season's picture of `name` as the server answered it, or null (none, or not asked yet) */
+const lawVariantOf = (season, name) => svKnown.get(`${season}\n${name}`) ?? null
+
+/** has anything been learned for this season: the law is handed no `variants` before that, so nothing changes */
+const lawHasVariants = (season) => svWithOne.has(season)
+
+/**
+ * Ask for the names nothing is known about yet, in batches of 100. Resolves true when something new was
+ * learned. Never throws: an ask that failed is logged and tried again a minute later.
+ * @param {string} season
+ * @param {Iterable<string>} names
+ * @returns {Promise<boolean>}
+ */
+async function lawAskVariants(season, names) {
+  const now = Date.now()
+  const todo = []
+  for (const n of new Set(names)) {
+    const k = `${season}\n${n}`
+    if (SV_NAME.test(n) && !svKnown.has(k) && !(svCooling.get(k) > now)) {
+      svCooling.set(k, now + SV_COOL)
+      todo.push(n)
+    }
+  }
+  let learned = false
+  for (let i = 0; i < todo.length; i += SV_BATCH) {
+    const batch = todo.slice(i, i + SV_BATCH)
+    try {
+      const resp = await safeSendMessage({ type: 'fetch_season_variants', season, names: batch })
+      const variants = resp?.variants
+      if (!variants || typeof variants !== 'object') throw new Error(resp?.error || 'no answer')
+      for (const n of batch) {
+        if (!Object.hasOwn(variants, n)) continue
+        const v = variants[n]
+        const ok = v && v.name === n && v.season === season && typeof v.url === 'string' && SV_CDN.test(v.url)
+        svKnown.set(`${season}\n${n}`, ok ? v : null)
+        svCooling.delete(`${season}\n${n}`)
+        if (ok) {
+          learned = true
+          svWithOne.add(season)
+        }
+      }
+    } catch (err) {
+      log('season-variants ask failed:', err?.message)
+    }
+  }
+  return learned
+}
+
+/**
+ * An offer about to be shown asks for the season's pictures of what it is about: the word typed and the
+ * names the list holds for it, and (once per room) the room's busiest names. A fresh answer re-offers.
+ * @param {{season:string}|null} sv lawSeason()
+ * @param {string} term the word typed (bare, no colon or at sign)
+ * @param {Array} list the offer's matches (lawMatchOf)
+ * @param {string} where the room asked about, any stable string
+ * @param {() => string[]} room the room's names, read once per room
+ */
+function lawWantVariants(sv, term, list, where, room) {
+  if (!sv) return
+  const names = [term]
+  for (const m of list)
+    if (m._c && m._c.tier !== 'emoji' && m._c.tier !== 'catalog' && names.length < SV_BATCH) names.push(m.name)
+  const done = (learned) => learned && document.dispatchEvent(new Event('hs-season-variants'))
+  const near = lawAskVariants(sv.season, term ? names : room().slice(0, SV_BATCH))
+  near.then(done)
+  const wk = `${sv.season}:${where}`
+  if (!svWarmed.has(wk)) {
+    svWarmed.add(wk)
+    near.then(() => lawAskVariants(sv.season, room().slice(0, SV_WARM_NAMES))).then(done)
+  }
+}
+
+/** a late answer joins what is on screen: nothing up to the cursor moves (the law's extendOffer) */
+function lawFoldVariants() {
+  if (acState.active && acState.search && !acState.search.startsWith('@')) {
+    const merged = findEmoteMatches(acState.search, {
+      catalog: acState._catalog || null,
+      prev: acState.matches,
+      cursor: acState.matches.length ? acState.index : -1,
+    }).slice(0, AC_REMOTE_MAX_MATCHES)
+    if (merged.length > acState.matches.length) {
+      acState.matches = merged
+      showCycleTooltip()
+    }
+  }
+  if (emojiAcState.active) {
+    const word = emojiAcState.plain ? emojiAcState.query : `:${emojiAcState.query}`
+    const merged = findEmoteMatches(word, { prev: emojiAcState.matches, cursor: emojiAcState.index }).slice(
+      0,
+      EMOJI_DROPDOWN_MAX,
+    )
+    if (merged.length > emojiAcState.matches.length) {
+      emojiAcState.matches = merged
+      showEmojiDropdown(merged, emojiAcState.index)
+    }
+  }
+  // the picker, unless it was scrolled: it would jump
+  const grid = document.getElementById('hs-mc-emote-grid')
+  // @ts-expect-error — emotes.js globals
+  if (grid?.offsetParent && !grid.scrollTop) mcRerenderSearch(_mcSearchRenderedQuery)
+}
+if (typeof document !== 'undefined') document.addEventListener('hs-season-variants', lawFoldVariants)

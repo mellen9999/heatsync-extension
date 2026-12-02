@@ -28,6 +28,18 @@ function lawEmote(name, e) {
   }
 }
 
+/**
+ * The season in force, or null: the setting `holidayEmotesFirst` is on and the device's local month
+ * is a season's (shared/emote-seasons.ts). The law never reads a clock, so this is its one source.
+ * @param {unknown} on
+ * @returns {{season: 'christmas'|'halloween'}|null} the ctx field to spread, or nothing
+ */
+function lawSeason(on) {
+  // @ts-expect-error — multichat global (the law bundle)
+  const season = on === true ? hsEmoteLaw.seasonOf(new Date().getMonth() + 1) : null
+  return season ? { season } : null
+}
+
 const LAW_NO_NAMES = new Map()
 const LAW_ALL = new WeakMap()
 /**
@@ -194,7 +206,10 @@ const lawCtx = (legs, picks) =>
  * click can never pin a picture the room would override. Read per microtask, like the law ctx.
  */
 let tileCtx = null
-const lawTileCtx = () => (tileCtx ||= (queueMicrotask(() => (tileCtx = null)), lawCtx(lawOpenLegs(), null)))
+const lawTileCtx = () =>
+  (tileCtx ||=
+    (queueMicrotask(() => (tileCtx = null)),
+    { ...lawCtx(lawOpenLegs(), null), ...lawSeason(getSetting('holidayEmotesFirst')) }))
 
 /**
  * What a picker tile (or a Tab candidate) says if sent from the open tab: who sees it (`mark`, `kind`,

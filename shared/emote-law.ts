@@ -33,7 +33,7 @@
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
 import { isSeasonal, isSeasonTwin, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 4
+export const LAW_VERSION = 5
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -288,6 +288,8 @@ export interface SendCtx {
   /** picks made in THIS draft only (Tab, picker, chip), one per name. Gone once sent. */
   picks?: ReadonlyMap<string, Emote> | null
   fold?: boolean
+  /** the season in force. Read by the tile mark alone (shared/emote-mark.ts): a send never reads it */
+  season?: Season | null
 }
 
 export interface SendHit { emote: Emote; from: SendFrom; overlay: boolean; key: string }
@@ -435,6 +437,13 @@ export interface OfferCtx {
   emojiExact?: boolean
   /** the season in force (the client reads its local month, the law never reads a clock): its emotes lead their bucket. Absent = no change */
   season?: Season | null
+  /**
+   * with `season` set: the season's own picture of a name, fetched (a 7tv emote of that exact name its uploader tagged
+   * with a season word), or null. A client answers from what it has fetched; the law never waits for one. It stands
+   * in the offer right before the plain copy of its name (behind a seasonal copy this room, yours or the globals hold),
+   * and never changes what typing the word sends
+   */
+  variants?: ((name: string) => Emote | null) | null
 }
 
 export interface Candidate {
@@ -451,10 +460,12 @@ const TIER_RANK: Record<Tier, number> = { room: 0, own: 1, global: 2, catalog: 3
 const LOCAL: Record<Tier, boolean> = { room: true, own: true, global: true, catalog: false, emoji: false }
 
 /** pin: place in the person's favorites, -1 none. hit: a search answered with this name (a catalog copy only) */
-interface Cand extends Candidate { copy: number; use: number; pop: number; pin: number; hit: boolean; sea: number; twin: boolean }
+interface Cand extends Candidate { copy: number; use: number; pop: number; pin: number; hit: boolean; sea: number; twin: boolean; alt: boolean; rank: number; variant: boolean }
 const NOT_PINNED = 1e9
 /** 0 = belongs to the season in force, 1 = anything else (and always 1 with no season): sorts ahead inside its bucket */
-const inSeason = (e: Emote, season: Season | null | undefined) => (season && (e.season === season || isSeasonal(e.name, season)) ? 0 : 1)
+/** a copy of the season in force: by its 7tv tag or by its name */
+export const seasonalCopy = (e: Emote, season: Season | null | undefined): boolean => !!season && (e.season === season || isSeasonal(e.name, season))
+const inSeason = (e: Emote, season: Season | null | undefined) => (seasonalCopy(e, season) ? 0 : 1)
 
 function gather(ctx: OfferCtx): Cand[] {
   const seen = new Set<string>()
@@ -472,7 +483,7 @@ function gather(ctx: OfferCtx): Cand[] {
       // a name you can reach here is held even when its emote is blocked: blocking hides, it never lets a search look-alike in
       if (local) names.add(e.name)
       if (ctx.blocked?.(e.key)) continue
-      out.push({ emote: e, tier, match: BUCKET_NONE, copy, use: 0, pop: 0, pin: pins.get(e.key) ?? -1, hit: local || hits.has(e.name), sea: inSeason(e, ctx.season), twin: false })
+      out.push({ emote: e, tier, match: BUCKET_NONE, copy, use: 0, pop: 0, pin: pins.get(e.key) ?? -1, hit: local || hits.has(e.name), sea: inSeason(e, ctx.season), twin: false, alt: seasonalCopy(e, ctx.season), rank: TIER_RANK[tier], variant: false })
     }
   }
   // copy order = send order, so the copy a hand-typed word would ship is the one a name keeps first
@@ -500,6 +511,18 @@ function gather(ctx: OfferCtx): Cand[] {
     best.set(e.name, e)
   }
   add(best.values(), 'catalog', 5, false)
+  // the season's picture of a name sits beside the name's other copies, never in place of one: a name already
+  // showing that picture (the room's own 7tv copy) needs none
+  if (ctx.season && ctx.variants) {
+    const byName = new Map<string, Cand[]>()
+    for (const c of out) { const l = byName.get(c.emote.name); if (l) l.push(c); else byName.set(c.emote.name, [c]) }
+    for (const [name, copies] of byName) {
+      const v = ctx.variants(name)
+      if (!v?.name || v.name !== name || seen.has(v.key) || ctx.blocked?.(v.key) || copies.some(c => samePicture(c.emote, v))) continue
+      seen.add(v.key)
+      out.push({ emote: v, tier: 'catalog', match: BUCKET_NONE, copy: 5, use: 0, pop: 0, pin: -1, hit: false, sea: 0, twin: false, alt: true, rank: Math.min(...copies.map(c => c.rank)), variant: true })
+    }
+  }
   add(ctx.emoji, 'emoji', 6, false)
   return out
 }
@@ -533,7 +556,9 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   let pool: Cand[] = []
   for (const c of gather(ctx)) {
     c.match = matchBucket(c.emote.name, q)
-    c.twin = !!ctx.season && c.tier !== 'emoji' && c.match !== BUCKET_NONE && isSeasonTwin(c.emote.name, typed, ctx.season)
+    // the season's twin of the typed word: `pepeXmas` for `pepe`, or the season's own copy of that very name (a fetched `KEKW` in a santa hat)
+    c.twin = !!ctx.season && c.tier !== 'emoji' && c.match !== BUCKET_NONE
+      && (isSeasonTwin(c.emote.name, typed, ctx.season) || (c.alt && c.emote.name.toLowerCase() === q))
     // a search may answer by tag, so its copy needs no name match; a favorite no search asked for does
     if (c.match === BUCKET_NONE && !(c.tier === 'catalog' && c.hit)) continue
     c.use = Math.max(0, ctx.usage?.(c.emote.name) || 0)
@@ -552,8 +577,8 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
     c.twin ? 0 : c.match === BUCKET_EXACT && (LOCAL[c.tier] || (ctx.emojiExact && c.tier === 'emoji')) ? 0
       : c.match === BUCKET_NONE ? 9
         : (c.use > 0 || c.pin >= 0) && c.match <= BUCKET_PREFIX ? 1
-          : 2 + TIER_RANK[c.tier]
-  const tail = (a: Cand, b: Cand) => a.emote.name.length - b.emote.name.length || cmpCp(a.emote.name, b.emote.name) || a.copy - b.copy || cmpCp(a.emote.key, b.emote.key)
+          : 2 + c.rank
+  const tail = (a: Cand, b: Cand) => a.emote.name.length - b.emote.name.length || cmpCp(a.emote.name, b.emote.name) || Number(!a.variant) - Number(!b.variant) || a.copy - b.copy || cmpCp(a.emote.key, b.emote.key)
   pool.sort((a, b) => {
     const ga = group(a), gb = group(b)
     if (ga !== gb) return ga - gb
@@ -564,7 +589,7 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
         || (bestCopy.get(a.emote.name) as number) - (bestCopy.get(b.emote.name) as number)
         || cmpCp(a.emote.name, b.emote.name) || a.copy - b.copy || cmpCp(a.emote.key, b.emote.key)
     }
-    if (ga === 1) return (a.pin < 0 ? NOT_PINNED : a.pin) - (b.pin < 0 ? NOT_PINNED : b.pin) || b.use - a.use || TIER_RANK[a.tier] - TIER_RANK[b.tier] || b.pop - a.pop || tail(a, b)
+    if (ga === 1) return (a.pin < 0 ? NOT_PINNED : a.pin) - (b.pin < 0 ? NOT_PINNED : b.pin) || b.use - a.use || a.rank - b.rank || b.pop - a.pop || tail(a, b)
     if (ga === 9) return b.pop - a.pop || tail(a, b)
     // the spelling typed leads its case twin in every tier, the way it does as the exact name
     return a.match - b.match || a.sea - b.sea || Number(a.emote.name !== typed) - Number(b.emote.name !== typed) || b.use - a.use || b.pop - a.pop || tail(a, b)
@@ -581,11 +606,15 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   const twin = new Set<number>()
   for (const idx of slots.values()) {
     if (idx.length < 2) continue
-    const copies = idx.map(i => pool[i]).sort((a, b) => a.copy - b.copy || cmpCp(a.emote.key, b.emote.key))
-    const native = copies[0].copy === 0 && ctx.room?.platform !== 'kick'
-    idx.forEach((i, n) => {
+    // the season's copies of a name keep the slots they earned: they lead the plain copies, whatever their send order
+    const free = idx.filter(i => !pool[i].alt)
+    const copies = free.map(i => pool[i]).sort((a, b) => a.copy - b.copy || cmpCp(a.emote.key, b.emote.key))
+    const native = copies[0]?.copy === 0 && ctx.room?.platform !== 'kick'
+    free.forEach((i, n) => {
       pool[i] = copies[n]
       if (native && n > 0) pool[i].shadowed = true
+    })
+    idx.forEach((i, n) => {
       if (idx.slice(0, n).some(j => samePicture(pool[j].emote, pool[i].emote))) twin.add(i)
     })
   }
@@ -644,6 +673,14 @@ export function browse(ctx: OfferCtx, recents: readonly EmoteKey[] = []): Browse
     || cmpCp(a.emote.name.toLowerCase(), b.emote.name.toLowerCase()) || cmpCp(a.emote.name, b.emote.name) || cmpCp(a.emote.key, b.emote.key)
   const plain = (c: Cand): Candidate => ({ emote: c.emote, tier: c.tier, match: BUCKET_NONE })
   const of = (t: Tier) => all.filter(c => c.tier === t).sort(order).map(plain)
+  const room = of('room'), own = of('own'), global = of('global')
+  // the season's picture of a name (the only catalog copies in here) stands right before the first plain copy of its name
+  for (const v of all.filter(c => c.tier === 'catalog').sort(order)) {
+    for (const section of [room, own, global]) {
+      const at = section.findIndex(c => c.emote.name === v.emote.name)
+      if (at >= 0) { section.splice(at, 0, plain(v)); break }
+    }
+  }
   const seen = new Set<string>()
   const recent: Candidate[] = []
   for (const k of recents) {
@@ -658,5 +695,5 @@ export function browse(ctx: OfferCtx, recents: readonly EmoteKey[] = []): Browse
     const c = byKey.get(e.key)
     favorite.push(c ? plain(c) : { emote: e, tier: 'catalog', match: BUCKET_NONE })
   }
-  return { favorite, recent, room: of('room'), own: of('own'), global: of('global') }
+  return { favorite, recent, room, own, global }
 }

@@ -4,6 +4,7 @@
 
 ### changed
 - **holiday emotes first leads with the holiday version of the name you typed** — with the setting on, typing `pepe` in december offers `pepeXmas` first when the room has it.
+- **holiday emotes first now offers the holiday picture of the same emote** — santa KEKW ahead of KEKW in december; heatsync viewers see it, others see the room's own.
 
 ## [1.7.170] — 2026-12-02
 

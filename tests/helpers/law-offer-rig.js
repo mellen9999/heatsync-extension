@@ -22,7 +22,9 @@ const RUNGS = readFileSync(join(dir, 'emote-rungs.js'), 'utf8')
 const CANON = RUNGS.slice(RUNGS.indexOf('function hsOwnCanonicalUrl'))
 const hsOwnCanonicalUrl = new Function(`${CANON.slice(0, CANON.indexOf('\n}\n') + 3)}; return hsOwnCanonicalUrl`)()
 const FAVS = readFileSync(join(dir, 'emote-favorites.js'), 'utf8')
-const SRC = `${readFileSync(join(dir, 'emote-law-send.js'), 'utf8')}\n${readFileSync(join(dir, 'emote-law-offer.js'), 'utf8')}`
+const SRC = ['emote-law-send.js', 'season-variants.js', 'emote-law-offer.js']
+  .map((f) => readFileSync(join(dir, f), 'utf8'))
+  .join('\n')
 const USAGE = readFileSync(join(dir, 'emote-law-usage.js'), 'utf8')
 
 export function lawOfferRig({
@@ -48,6 +50,10 @@ export function lawOfferRig({
     dirty: 0,
     toasts: [],
     remote: new Map(),
+    // the background's answer to a season-variants ask (every ask is kept in `rig.asked`); a late answer is an `hs-season-variants` event in `rig.events`
+    variants: () => ({ variants: {} }),
+    asked: [],
+    events: 0,
     pools: () => [],
     viewerPersonalEmotes,
     emoteCache,
@@ -63,7 +69,18 @@ export function lawOfferRig({
     pinPickedEmote,
     refOf,
     normalizeEmoteRefsForSend,
-    document: { getElementById: () => rig.box },
+    document: {
+      getElementById: () => rig.box,
+      addEventListener: () => {},
+      dispatchEvent: () => void rig.events++,
+    },
+    acState: { active: false },
+    emojiAcState: { active: false },
+    safeSendMessage: async (msg) => {
+      rig.asked.push(msg)
+      return rig.variants(msg)
+    },
+    log: () => {},
     ...(usage
       ? {
           localStorage: {

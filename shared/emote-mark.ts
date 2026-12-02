@@ -16,9 +16,9 @@
  *
  * Pure: no DOM, no clock, no I/O, no module state. It reads the law's own send context.
  */
-import { sendWord, samePicture, type Emote, type SendCtx } from './emote-law'
+import { sendWord, samePicture, seasonalCopy, type Emote, type SendCtx } from './emote-law'
 
-export const MARK_VERSION = 1
+export const MARK_VERSION = 2
 
 export type Mark = '' | 'T' | 'K' | 'Y' | '7' | 'B' | 'F' | 'H'
 /** everyone: a platform's own emote, emoji, chatters · ext: an addon's users · heatsync: heatsync users only */
@@ -82,7 +82,8 @@ const sits = (from: string, tier: string) => (from === 'native' ? (tier === 'cat
  * What a tile says. `ctx` is the law's send context for the box the line is written in (its room,
  * every leg, your sets, the globals; picks are never read: a tile is judged by what its word sends).
  * `tier` is where the law's offer found the tile.
- *   offered   no room, or the room's answer for the word is this very picture (or the word has no answer)
+ *   offered   no room, or the room's answer for the word is this very picture (or the word has no answer), or
+ *             (with `ctx.season`) the tile is that season's own copy of its word: a pin, and a pin is heatsync-only (H)
  *   mark      that answer's class, never the copy the tile happens to be: your copy of the room's own
  *             picture is the room's; an answer from your own set ships as yours (H)
  *   a platform's own emote is drawn only on that platform: where the send reaches none of its legs
@@ -93,6 +94,9 @@ export function tileSays(ctx: SendCtx, e: Emote, tier: string): TileSays {
   const legs = ctx.legs?.length ? ctx.legs : ctx.room ? [ctx.room] : []
   const hit = ctx.room && e.name ? sendWord(e.name, ctx.picks ? { ...ctx, picks: null } : ctx) : null
   const same = !!hit && samePicture(hit.emote, e)
+  // the season's own picture of a word (a santa-hat KEKW) is a tile even where the room answers the word with
+  // another: it is picked as a pin, so heatsync users see it and everyone else sees the room's own
+  if (hit && !same && seasonalCopy(e, ctx.season)) return { offered: true, tier, ...audience(e.provider, 'catalog') }
   let says: Audience
   let at = tier
   if (hit && same) {

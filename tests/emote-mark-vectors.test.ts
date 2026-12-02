@@ -25,7 +25,7 @@ const file = JSON.parse(readFileSync(resolve(process.cwd(), 'shared/emote-mark.v
 }
 
 const SHUFFLES = [1, 7, 1337, 90210, 424242]
-const CASE = ['kind', 'name', 'world', 'room', 'legs', 'who', 'tile', 'tier', 'fold', 'expect']
+const CASE = ['kind', 'name', 'world', 'room', 'legs', 'who', 'tile', 'tier', 'fold', 'season', 'expect']
 const EXPECT = ['offered', 'mark', 'kind', 'as', 'tier']
 const KINDS = ['tile']
 
@@ -42,7 +42,7 @@ function run(c: Record<string, any>, seed: number) {
   const w = buildWorld(file.emotes, raw, rng(seed))
   const own = w.person(c.who)
   if (!own) throw new Error('a tile is read for a person')
-  const ctx: SendCtx = { room: w.room(c.room), legs: c.legs ? (c.legs as string[]).map(id => w.room(id)!) : undefined, own, globals: w.globals, picks: null, fold: !!c.fold }
+  const ctx: SendCtx = { room: w.room(c.room), legs: c.legs ? (c.legs as string[]).map(id => w.room(id)!) : undefined, own, globals: w.globals, picks: null, fold: !!c.fold, season: c.season }
   const got = tileSays(ctx, w.emote(c.tile), c.tier)
   return { offered: got.offered, mark: got.mark, kind: got.kind, as: got.as, tier: got.tier }
 }

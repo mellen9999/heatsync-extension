@@ -639,6 +639,7 @@
       source: r.source,
       tier: r.tier ?? 2,
       sub: r.sub,
+      ...(r.remote && { remote: true, zeroWidth: !!r.zeroWidth }),
     }
   }
 

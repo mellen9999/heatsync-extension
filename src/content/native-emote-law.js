@@ -200,6 +200,15 @@ export function hsNativeRows(matches) {
   return matches.map((m) =>
     m.type === 'emoji'
       ? { name: m.name, emoji: m.emoji }
-      : { name: m.name, url: m.url, hash: m.hash, source: m.source, tier: m.tier, sub: !!m.sub },
+      : {
+          name: m.name,
+          url: m.url,
+          hash: m.hash,
+          source: m.source,
+          tier: m.tier,
+          sub: !!m.sub,
+          // the season's fetched picture of a name is a catalog answer: picked like a search hit
+          ...(m.remote && { remote: true, zeroWidth: !!m.zeroWidth }),
+        },
   )
 }

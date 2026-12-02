@@ -120,6 +120,32 @@ async function handleMessage(message, sender, sendResponse) {
     return true
   }
 
+  // the season's own picture of emote names (holiday emotes first): a public, cached route, asked from the SW
+  // because a content script's own fetch of heatsync.org is a cross-origin one. The answer is passed on as is.
+  if (message.type === 'fetch_season_variants') {
+    const names = Array.isArray(message.names) ? message.names : []
+    if (
+      (message.season !== 'christmas' && message.season !== 'halloween') ||
+      !names.length ||
+      names.length > 100 ||
+      !names.every((n) => typeof n === 'string' && /^[A-Za-z0-9_\-:.]{1,50}$/.test(n))
+    ) {
+      sendResponse(null)
+      return true
+    }
+    fetch(
+      `https://heatsync.org/api/emotes/season-variants?season=${message.season}&names=${encodeURIComponent(names.join(','))}`,
+      {
+        signal: AbortSignal.timeout(8000),
+        credentials: 'omit',
+      },
+    )
+      .then((r) => (r.ok ? r.json() : { error: `season-variants ${r.status}` }))
+      .then((data) => sendResponse(data))
+      .catch((e) => sendResponse({ error: e?.message || 'failed' }))
+    return true
+  }
+
   // Proxy /api/embed/resolve through SW — content-script fetches in MV3 still
   // get blocked by CORS even with host_permissions; SW bypasses it.
   // 1hr in-memory cache keyed by URL so re-renders (tab switch, scrollback)

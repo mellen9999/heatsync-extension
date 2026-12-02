@@ -15,6 +15,7 @@
  * server relay's `_sendId`. A twitch client-nonce is not read: the extension learns a twitch leg's id
  * from chat:origin and its own tracked send, so the field is checked and not forwarded.
  *
+ * Declared differences: see PENDING_IN_COMPOSER and ARRIVAL_ORDER below.
  * A kind, a field, a persona or a value this runner does not know is a failure, never a skip.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, setSystemTime, test } from 'bun:test'
@@ -24,6 +25,12 @@ import { append, device, H, msgFor, settle, setupDevices, teardownDevices, wire 
 
 const DIR = join(import.meta.dir, '..', 'shared')
 const file = JSON.parse(readFileSync(join(DIR, 'send-fold.vectors.json'), 'utf8'))
+
+// The two differences this client declares (docs/send-fold.md, "declared differences"), applied only in check():
+// the extension shows an unanswered send in the composer and draws no row for it, and draws live lines in the
+// order they arrived. Every row with a leg must still match, and the count must too.
+const PENDING_IN_COMPOSER = true
+const ARRIVAL_ORDER = true
 
 const T0 = 1_800_000_000_000
 const PERSONAS = ['sender', 'other-device', 'viewer', 'anon']
@@ -203,14 +210,16 @@ function seen(d, wordsToo) {
 
 function check(_c, d, rows, where) {
   for (const r of rows) known(r, ROW, `${where} row`)
+  if (PENDING_IN_COMPOSER) rows = rows.filter((r) => r.legs.length)
   const wordsToo = rows.some((r) => 'words' in r)
   const want = rows.map((r) => ({ ...r, legs: [...r.legs].sort() }))
-  // as a set: the extension draws live lines in the order they arrive (a display ord), the vectors by the platform's own clock
-  const key = (r) => JSON.stringify(r)
-  expect(
-    seen(d, wordsToo).sort((a, b) => key(a).localeCompare(key(b))),
-    where,
-  ).toEqual(want.sort((a, b) => key(a).localeCompare(key(b))))
+  const got = seen(d, wordsToo)
+  if (ARRIVAL_ORDER) {
+    const key = (r) => JSON.stringify(r)
+    got.sort((a, b) => key(a).localeCompare(key(b)))
+    want.sort((a, b) => key(a).localeCompare(key(b)))
+  }
+  expect(got, where).toEqual(want)
 }
 
 export async function runCase(c) {

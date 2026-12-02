@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "строка только из emotes (до 5) рисуется вдвое крупнее. выкл: каждый emote остаётся одного размера"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "праздничные эмоуты первыми"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "октябрь и декабрь: эмоуты хэллоуина и рождества идут первыми, когда ты печатаешь или открываешь выбор"
+  },
   "mc_settings_input_preview_desc": {
     "message": "изображения эмотов в поле при вводе"
   },

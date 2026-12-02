@@ -256,6 +256,23 @@ const SETTINGS = [
     alias: 'emote only lines large giant pictures twice size',
   },
   {
+    // October and December: the emote law (shared/emote-law.ts, seasons in emote-seasons.ts) leads
+    // halloween / christmas emotes inside their match bucket in Tab, the `:` list and the picker.
+    // Only what is OFFERED changes, never what a typed word draws as. Off = the law's order untouched.
+    // Same account setting as heatsync.org's holidayEmotesFirst.
+    key: 'holidayEmotesFirst',
+    type: 'bool',
+    default: false,
+    scope: 'sync',
+    category: 'display',
+    section: 'cosmetics',
+    sectionKey: 'btn_settings_cosmetics',
+    labelKey: 'mc_settings_holiday_emotes_first',
+    tipKey: 'mc_settings_holiday_emotes_first_desc',
+    control: 'pill',
+    alias: 'christmas halloween xmas santa pumpkin season seasonal holiday emotes first',
+  },
+  {
     key: 'timestamps',
     basic: true, // day-one row — shows in the default (basic) settings view
     type: 'bool',

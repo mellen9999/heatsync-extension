@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "μια γραμμή μόνο με emotes (έως 5) σχεδιάζεται διπλάσια σε μέγεθος. κλειστό: κάθε emote μένει σε ένα μέγεθος"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "γιορτινά emotes πρώτα"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "οκτώβριο και δεκέμβριο: τα emotes του χαλοουίν και των χριστουγέννων εμφανίζονται πρώτα όταν γράφεις ή ανοίγεις την επιλογή"
+  },
   "mc_settings_input_preview_desc": {
     "message": "εικόνες emote στο πεδίο κατά την πληκτρολόγηση"
   },

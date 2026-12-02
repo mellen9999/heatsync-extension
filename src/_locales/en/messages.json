@@ -430,6 +430,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "a line of only emotes (up to 5) is drawn twice as big. off: every emote keeps one size"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "holiday emotes first"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "october and december: halloween and christmas emotes come up first when you type or open the picker"
+  },
   "mc_settings_input_preview_desc": {
     "message": "emote images in input as you type"
   },

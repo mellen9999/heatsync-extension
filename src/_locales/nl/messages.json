@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "een regel met alleen emotes (maximaal 5) wordt twee keer zo groot getekend. uit: elke emote houdt één grootte"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "feestdag-emotes eerst"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "oktober en december: halloween- en kerst-emotes komen eerst als je typt of de kiezer opent"
+  },
   "mc_settings_input_preview_desc": {
     "message": "emote-afbeeldingen in veld tijdens typen"
   },

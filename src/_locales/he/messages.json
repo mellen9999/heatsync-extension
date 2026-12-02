@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "שורה שכולה אימוטים (עד 5) מצוירת בגודל כפול. כבוי: כל אימוט נשאר בגודל אחד"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "אימוטים של חגים קודם"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "באוקטובר ובדצמבר: אימוטים של ליל כל הקדושים וכריסמס מופיעים ראשונים כשמקלידים או פותחים את הבורר"
+  },
   "mc_settings_input_preview_desc": {
     "message": "תמונות אמוט בשדה בזמן הקלדה"
   },

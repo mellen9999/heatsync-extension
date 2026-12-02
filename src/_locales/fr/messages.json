@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "une ligne faite uniquement d'emotes (5 au plus) est dessinée deux fois plus grande. désactivé : chaque emote garde une seule taille"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "emotes de fête d'abord"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "octobre et décembre : les emotes d'halloween et de noël passent en premier quand tu écris ou ouvres le sélecteur"
+  },
   "mc_settings_input_preview_desc": {
     "message": "images d'emotes dans le champ en tapant"
   },

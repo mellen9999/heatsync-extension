@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "řádek jen z emotek (nejvýše 5) se kreslí dvakrát větší. vypnuto: každá emotka má jednu velikost"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "sváteční emotikony první"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "říjen a prosinec: emotikony halloweenu a vánoc se nabízejí první, když píšeš nebo otevřeš výběr"
+  },
   "mc_settings_input_preview_desc": {
     "message": "obrázky emotů v poli při psaní"
   },

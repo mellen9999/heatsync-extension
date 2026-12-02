@@ -164,6 +164,13 @@ function bttvOversize(e) {
   const h = Number(e?.height)
   return h > 28 ? Math.min(2, +(h / 28).toFixed(3)) : undefined
 }
+// a 7tv emote's `season`, from the season words in its uploader tags only (shared/emote-seasons.ts):
+// spread into the emote object, so an untagged emote carries no field at all
+function sevenTvSeason(tags) {
+  // @ts-ignore — build.js puts shared/emote-seasons.ts ahead of the parts as hsSeasons
+  const season = hsSeasons.seasonOfTags(tags)
+  return season ? { season } : null
+}
 function sanitizeEmote(e) {
   if (!e || typeof e.name !== 'string' || typeof e.url !== 'string') return null
   if (e.name.length > MAX_EMOTE_NAME_LEN || e.name.length === 0) return null
@@ -1038,6 +1045,7 @@ async function fetch7TVChannelEmotes(channelName, channelId = null, platform = '
         flags: e.flags || e.data?.flags || 0,
         zeroWidth: !!(e.flags & 257 || e.data?.flags & 257),
         animated: !!e.data?.animated,
+        ...sevenTvSeason(e.data?.tags),
       })),
     )
     const cosmeticIds = extract7TVCosmeticIds(data)

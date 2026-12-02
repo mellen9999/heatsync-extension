@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "en linje med bare emotes (opptil 5) tegnes dobbelt så stor. av: hver emote beholder én størrelse"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "høytidsemotes først"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "oktober og desember: halloween- og juleemotes kommer først når du skriver eller åpner velgeren"
+  },
   "mc_settings_input_preview_desc": {
     "message": "emote-bilder i feltet mens du skriver"
   },

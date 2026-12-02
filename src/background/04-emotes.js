@@ -579,6 +579,7 @@ async function fetch7TVEmotes() {
         animated: !!e.data?.animated,
         flags: e.flags || e.data?.flags || 0,
         zeroWidth: !!(e.flags & 257 || e.data?.flags & 257),
+        ...sevenTvSeason(e.data?.tags),
       })),
     )
     try {
@@ -1303,6 +1304,7 @@ function apply7TVEmoteSetUpdate(key, updateData) {
         // emote pushed live rendered inline until the next full refetch
         flags: emote.flags || emote.data?.flags || 0,
         zeroWidth: !!(emote.flags & 257 || emote.data?.flags & 257),
+        ...sevenTvSeason(emote.data?.tags),
       }
 
       if (chEmotes?.some((e) => e.hash === emote.id)) continue

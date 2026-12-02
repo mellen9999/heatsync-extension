@@ -9,6 +9,18 @@ const LAW_TIER_NO = { room: 0, own: 1, global: 2 }
 const LAW_PEOPLE_MAX = 50
 
 /**
+ * The season in force, or null: the setting `holidayEmotesFirst` is on and the device's local month
+ * is a season's (shared/emote-seasons.ts). The law never reads a clock, so this is its one source.
+ * @param {unknown} on
+ * @returns {{season: 'christmas'|'halloween'}|null} the ctx field to spread, or nothing
+ */
+function lawSeason(on) {
+  // @ts-expect-error — multichat global (the law bundle)
+  const season = on === true ? hsEmoteLaw.seasonOf(new Date().getMonth() + 1) : null
+  return season ? { season } : null
+}
+
+/**
  * What an offer reads against: the room the open tab's send reaches first, your sets, the globals.
  * @param {object} [o]
  * @param {Array|null} [o.catalog] law emotes no cache holds yet (lawCatalogEmote)
@@ -48,6 +60,8 @@ function lawOfferCtx({ catalog, emoji, src } = {}) {
       return false
     },
     suggestOwn: src ? src.suggestOwn : getSetting('suggestInventoryEmotes') !== false,
+    // a native page hands over the setting (it reads ui_settings itself), the overlay reads its own
+    ...lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst')),
   }
 }
 

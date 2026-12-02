@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "只有 emote 的一行（最多 5 个）会画成两倍大。关闭：每个 emote 保持同一大小"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "节日表情优先"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "十月和十二月：输入或打开选择器时，万圣节和圣诞表情排在最前"
+  },
   "mc_settings_input_preview_desc": {
     "message": "输入时在框内显示表情图片"
   },

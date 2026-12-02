@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "рядок лише з emotes (до 5) малюється вдвічі більшим. вимк.: кожен emote лишається одного розміру"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "святкові емоути першими"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "жовтень і грудень: емоути геловіну та різдва йдуть першими, коли ти друкуєш або відкриваєш вибір"
+  },
   "mc_settings_input_preview_desc": {
     "message": "зображення емотів у полі при введенні"
   },

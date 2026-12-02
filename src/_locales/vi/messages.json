@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "dòng chỉ có emote (tối đa 5) được vẽ to gấp đôi. tắt: mọi emote giữ một cỡ"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "emote ngày lễ lên đầu"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "tháng 10 và tháng 12: emote halloween và giáng sinh hiện lên đầu khi bạn gõ hoặc mở bộ chọn"
+  },
   "mc_settings_input_preview_desc": {
     "message": "hình ảnh emote trong ô khi gõ"
   },

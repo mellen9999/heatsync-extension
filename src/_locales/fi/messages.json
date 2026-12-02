@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "rivi, jossa on vain emoteja (enintään 5), piirretään kaksi kertaa isompana. pois: jokainen emote pysyy yhden kokoisena"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "juhlapyhien emotet ensin"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "lokakuussa ja joulukuussa: halloween- ja joulu-emotet tulevat ensin, kun kirjoitat tai avaat valitsimen"
+  },
   "mc_settings_input_preview_desc": {
     "message": "emote-kuvat kentässä kirjoitettaessa"
   },

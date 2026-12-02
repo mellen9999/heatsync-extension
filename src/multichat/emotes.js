@@ -3428,6 +3428,8 @@ function _buildChannelEmoteCache(ch, emotes, platform) {
       // our own uploads: smaller copies + natural size (emote-rungs.js)
       ...(source === 'heatsync' ? { variants: e.variants, width: e.width, height: e.height } : null),
       nsfw: !!(e.flags & 65536),
+      // the law's season (7tv tag, set where the emote is parsed): only a tagged emote carries one
+      ...(e.season ? { season: e.season } : null),
       // heatsync's own scan (weapons/drugs/gore/hate/sexual), stamped on by the
       // background from /api/channel/:c/emotes — the render gate hides the
       // category the viewer turned off, same as an own-inventory annotation
@@ -3587,6 +3589,7 @@ async function loadEmotes() {
             hash: e.hash || undefined,
             nsfw: !!e.nsfw,
             os: e.os,
+            ...(e.season ? { season: e.season } : null),
           }
           hsNoteAnimated(entry)
           // See _buildChannelEmoteCache — same 7tv/bttv/ffz collision rule

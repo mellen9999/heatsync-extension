@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "en rad med bara emotes (upp till 5) ritas dubbelt så stor. av: varje emote behåller en storlek"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "högtidsemotes först"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "oktober och december: halloween- och julemotes kommer först när du skriver eller öppnar väljaren"
+  },
   "mc_settings_input_preview_desc": {
     "message": "emote-bilder i fältet vid skrivning"
   },

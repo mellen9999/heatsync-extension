@@ -8,9 +8,20 @@ const ROOT = join(import.meta.dir, '..')
 test('the law bundles to a single global holding the whole api', () => {
   const src = emoteLawSource(ROOT)
   const law = new Function(`${src}\nreturn ${LAW_GLOBAL}`)()
-  for (const fn of ['readWord', 'readLine', 'sendWord', 'sendLine', 'editLine', 'offer', 'extendOffer', 'browse'])
+  for (const fn of [
+    'readWord',
+    'readLine',
+    'sendWord',
+    'sendLine',
+    'editLine',
+    'offer',
+    'extendOffer',
+    'browse',
+    'seasonOf',
+    'seasonOfTags',
+  ])
     expect(typeof law[fn], fn).toBe('function')
-  expect(law.LAW_VERSION).toBe(1)
+  expect(law.LAW_VERSION).toBe(2)
 })
 
 test('the bundled source declares no top-level name but its own global', () => {

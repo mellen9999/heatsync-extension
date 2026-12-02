@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "emote だけの行（最大5つ）を2倍の大きさで表示。オフ：すべての emote が同じ大きさのまま"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "季節のエモートを先に"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "10月と12月：入力中やピッカーを開いたとき、ハロウィンとクリスマスのエモートを先に表示します"
+  },
   "mc_settings_input_preview_desc": {
     "message": "入力中にエモート画像を表示"
   },

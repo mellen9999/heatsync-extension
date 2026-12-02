@@ -55,6 +55,7 @@ const FILES = [
   ['shared/gif-links.ts', 'shared/gif-links.ts'],
   ['shared/emote-law.ts', 'shared/emote-law.ts'],
   ['shared/emote-rank.ts', 'shared/emote-rank.ts'],
+  ['shared/emote-seasons.ts', 'shared/emote-seasons.ts'],
   ['shared/emote-usage.ts', 'shared/emote-usage.ts'],
   ['shared/emote-mark.ts', 'shared/emote-mark.ts'],
   ['shared/emote-law.vectors.json', 'shared/emote-law.vectors.json'],

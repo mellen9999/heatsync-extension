@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "ang linyang emotes lang (hanggang 5) ay dalawang beses ang laki. patay: bawat emote ay isang laki lang"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "holiday emotes muna"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "oktubre at disyembre: unang lalabas ang halloween at pasko na emotes kapag nag-type ka o nagbukas ng picker"
+  },
   "mc_settings_input_preview_desc": {
     "message": "mga larawan ng emote sa field habang nagta-type"
   },

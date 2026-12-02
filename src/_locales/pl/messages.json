@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "linia z samych emotek (do 5) jest rysowana dwa razy większa. wyłączone: każda emotka ma jeden rozmiar"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "świąteczne emotki na górze"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "październik i grudzień: emotki halloween i bożego narodzenia pojawiają się pierwsze, gdy piszesz lub otwierasz wybór"
+  },
   "mc_settings_input_preview_desc": {
     "message": "obrazki emotek w polu podczas pisania"
   },

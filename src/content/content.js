@@ -9172,10 +9172,11 @@
   // `heatsyncLawOffer` is a plain call). Read over THIS page's channel, the room the box sends to, and what
   // this page holds. Twitch's hook is MAIN world: it names its own emotes (what twitch lets you use) in the
   // bridge, fires `heatsync-law-offer` with the typed word in it, and reads the answer back, all in one tick.
-  const offerSet = { emojiFirst: false, suggestOwn: true }
+  const offerSet = { emojiFirst: false, suggestOwn: true, holidayEmotesFirst: false }
   function readOfferSettings(ui) {
     offerSet.emojiFirst = ui?.colonListOrder === 'emoji'
     offerSet.suggestOwn = ui?.suggestInventoryEmotes !== false
+    offerSet.holidayEmotesFirst = ui?.holidayEmotesFirst === true
   }
   const pageChannel = () => location.pathname.match(/^\/(?:(?:popout|embed)\/)?([^/?#]+)/)?.[1]?.toLowerCase() || 'page'
   let _offerOwn = null

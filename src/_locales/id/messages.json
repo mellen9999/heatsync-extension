@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "baris yang hanya berisi emote (maksimal 5) digambar dua kali lebih besar. mati: setiap emote tetap satu ukuran"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "emote hari raya duluan"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "oktober dan desember: emote halloween dan natal muncul lebih dulu saat mengetik atau membuka pemilih"
+  },
   "mc_settings_input_preview_desc": {
     "message": "gambar emote di kolom saat mengetik"
   },

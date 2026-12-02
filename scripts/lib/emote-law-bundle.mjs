@@ -24,7 +24,7 @@ export function emoteLawSource(root) {
   const out = buildSync({
     stdin: {
       contents:
-        "export * from './emote-law.ts'\nexport { matchBucket } from './emote-rank.ts'\nexport * from './emote-usage.ts'\nexport * from './emote-mark.ts'\nexport * from './emote-only.ts'\n",
+        "export * from './emote-law.ts'\nexport { matchBucket } from './emote-rank.ts'\nexport * from './emote-seasons.ts'\nexport * from './emote-usage.ts'\nexport * from './emote-mark.ts'\nexport * from './emote-only.ts'\n",
       resolveDir: join(root, 'shared'),
       loader: 'ts',
     },
@@ -32,6 +32,24 @@ export function emoteLawSource(root) {
     write: false,
     format: 'iife',
     globalName: LAW_GLOBAL,
+    target: 'es2020',
+    legalComments: 'none',
+  })
+  return out.outputFiles[0].text
+}
+
+/**
+ * The seasons leaf alone, as `var hsSeasons`: the service worker cannot import and has to read a 7tv
+ * emote's tags (seasonOfTags) at parse time, so build.js puts this ahead of its parts.
+ */
+export function seasonsSource(root) {
+  const out = buildSync({
+    // only seasonOfTags: the rest of the leaf is the law's, and a bundle drops what nothing names
+    stdin: { contents: "export { seasonOfTags } from './emote-seasons.ts'\n", resolveDir: join(root, 'shared'), loader: 'ts' },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    globalName: 'hsSeasons',
     target: 'es2020',
     legalComments: 'none',
   })

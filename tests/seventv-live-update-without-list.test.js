@@ -26,6 +26,7 @@ function load(map, setIds) {
     splitChKey: (k) =>
       k.includes('/') ? { platform: k.split('/')[0], channel: k.split('/')[1] } : { platform: 'twitch', channel: k },
     log: () => {},
+    sevenTvSeason: () => null,
     broadcastToTabs: (m) => sent.push(m),
     fetchChannelOwnerEmotes: async (ch, _id, platform) => {
       refetched.push(`${platform}/${ch}`)

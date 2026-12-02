@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "baris yang hanya ada emote (hingga 5) dilukis dua kali ganda besar. mati: setiap emote kekal satu saiz"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "emote musim perayaan dahulu"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "oktober dan disember: emote halloween dan krismas muncul dahulu apabila anda menaip atau membuka pemilih"
+  },
   "mc_settings_input_preview_desc": {
     "message": "gambar emot dalam medan semasa menaip"
   },

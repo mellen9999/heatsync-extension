@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "una riga di sole emote (fino a 5) viene disegnata grande il doppio. disattivato: ogni emote resta di una sola dimensione"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "emote delle feste per prime"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "ottobre e dicembre: le emote di halloween e natale compaiono per prime quando scrivi o apri il selettore"
+  },
   "mc_settings_input_preview_desc": {
     "message": "immagini emote nel campo durante la digitazione"
   },

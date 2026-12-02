@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "a csak emote-okból álló sor (legfeljebb 5) kétszer akkorára rajzolódik. ki: minden emote egy méretű marad"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "ünnepi emote-ok előre"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "október és december: a halloween és karácsony emote-ok kerülnek előre, amikor gépelsz vagy megnyitod a választót"
+  },
   "mc_settings_input_preview_desc": {
     "message": "emote képek a mezőben gépelés közben"
   },

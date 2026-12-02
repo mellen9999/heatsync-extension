@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { seasonsSource } from '../scripts/lib/emote-law-bundle.mjs'
 
 const BG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'background')
 
@@ -40,7 +41,10 @@ export const BG_PART_PATHS = BG_PART_FILES.map((f) => join(BG_DIR, f))
 
 /** the shared lib files as build.js writes them ahead of part 1 */
 export function bgLibSource() {
-  return BG_LIB_FILES.map((f) => `${readFileSync(join(LIB_DIR, f), 'utf8').replace(/^export\s+/gm, '')}\n`).join('')
+  return (
+    seasonsSource(join(BG_DIR, '..', '..')) +
+    BG_LIB_FILES.map((f) => `${readFileSync(join(LIB_DIR, f), 'utf8').replace(/^export\s+/gm, '')}\n`).join('')
+  )
 }
 
 let cached = null

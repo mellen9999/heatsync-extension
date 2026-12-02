@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "o linie doar cu emote-uri (cel mult 5) se desenează de două ori mai mare. oprit: fiecare emote rămâne la o singură dimensiune"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "emoticoane de sărbători primele"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "octombrie și decembrie: emoticoanele de halloween și crăciun apar primele când scrii sau deschizi selectorul"
+  },
   "mc_settings_input_preview_desc": {
     "message": "imagini emote în câmp la tastare"
   },

@@ -34,6 +34,7 @@ const BRIDGED = [
   ['hideBots', 'hideBots'],
   ['hideCommands', 'hideCommands'],
   ['hideDuplicates', 'hideDuplicates'],
+  ['holidayEmotesFirst', 'holidayEmotesFirst'],
   ['hoverReply', 'hoverReply'],
   ['linksEnabled', 'clickableLinks'],
   ['mentionSound', 'mentionSound'],

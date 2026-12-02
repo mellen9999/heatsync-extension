@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "แถวที่มีแต่ emotes (ไม่เกิน 5 ตัว) จะวาดใหญ่เป็นสองเท่า ปิด: ทุก emote คงขนาดเดียว"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "อีโมตเทศกาลมาก่อน"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "ตุลาคมและธันวาคม: อีโมตฮาโลวีนและคริสต์มาสจะขึ้นก่อนเมื่อพิมพ์หรือเปิดตัวเลือก"
+  },
   "mc_settings_input_preview_desc": {
     "message": "แสดงรูปอีโมตในช่องขณะพิมพ์"
   },

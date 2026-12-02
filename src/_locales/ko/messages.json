@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "emote만 있는 줄(최대 5개)을 2배 크기로 그립니다. 끄면 모든 emote가 한 가지 크기로 유지됩니다"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "시즌 이모트 먼저"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "10월과 12월: 입력하거나 선택기를 열 때 할로윈과 크리스마스 이모트가 먼저 나옵니다"
+  },
   "mc_settings_input_preview_desc": {
     "message": "입력 중 이모트 이미지 표시"
   },

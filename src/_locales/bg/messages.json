@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "ред само с emotes (до 5) се рисува два пъти по-голям. изкл.: всеки emote остава в един размер"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "празнични емотикони първи"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "октомври и декември: емотиконите за хелоуин и коледа излизат първи, когато пишеш или отвориш избора"
+  },
   "mc_settings_input_preview_desc": {
     "message": "изображения на емотикони в полето при писане"
   },

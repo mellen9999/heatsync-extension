@@ -16,6 +16,8 @@
  */
 
 import { describe, expect, test } from 'bun:test'
+import { join } from 'node:path'
+import { seasonsSource } from '../scripts/lib/emote-law-bundle.mjs'
 import { bgSource } from './bg-src.js'
 
 const SRC = bgSource()
@@ -37,6 +39,7 @@ function between(from, to) {
 const CANARY = between('const STV_CANARY_KEY', 'async function fetchWithTimeout(')
 const NET = between('let sevenTVApiBlocked = false', '// ── kick.com token bucket')
 const PARSE = [
+  seasonsSource(join(import.meta.dir, '..')),
   CANARY,
   between('const EMOTE_CDN_PATTERN', '// Fetch BTTV channel emotes'),
   fn('resolve7TVEmoteSet'),

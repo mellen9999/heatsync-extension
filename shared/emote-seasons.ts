@@ -1,0 +1,77 @@
+/**
+ * Seasons for the emote law: which month a holiday lives in, and which emote names belong to it.
+ *
+ * A pure leaf: no imports, no clock, no I/O. The law reads the active season from its ctx and the
+ * client picks it from the device's local month; nothing here reads a Date. Adding easter or
+ * valentines later is one row in SEASONS.
+ *
+ * Name rule. A season word counts in a name when it sits at a word edge:
+ *   - it starts the name, or follows a non-letter, or starts a camelCase hump  (xmasPepe, pepe_santa, PepeSanta)
+ *   - or it ends the name, the way a variant is named after its base            (pepexmas)
+ * A word buried mid-lowercase (`pepesantahat`) is not matched: a miss costs one slot in a list,
+ * a false hit costs a wrong emote at the top of it. `witch` is start-edge only, because it ends
+ * `twitch` and `switch`. A 7tv tag counts only when it IS a season word, whole.
+ * Left out on purpose: ghost, skeleton, zombie, boo — year-round emotes.
+ */
+
+export type Season = 'christmas' | 'halloween'
+
+export interface SeasonRow {
+  /** local months 1-12 the season is on */
+  months: readonly number[]
+  /** lowercase words */
+  words: readonly string[]
+}
+
+export const SEASONS: Readonly<Record<Season, SeasonRow>> = {
+  christmas: { months: [12], words: ['xmas', 'christmas', 'santa', 'holiday', 'festive', 'snowman', 'reindeer', 'grinch', 'jingle', 'candycane', 'mistletoe'] },
+  halloween: { months: [10], words: ['halloween', 'spooky', 'pumpkin', 'witch', 'vampire', 'candycorn', 'trickortreat'] },
+}
+
+/** words that may not match as the tail of a longer name: they end real, unrelated names */
+const START_ONLY: ReadonlySet<string> = new Set(['witch'])
+
+const ORDER = Object.keys(SEASONS) as Season[]
+
+/** the season a local month (1-12) is in, or null */
+export function seasonOf(month: number): Season | null {
+  for (const s of ORDER) if (SEASONS[s].months.includes(month)) return s
+  return null
+}
+
+const isLetter = (c: string | undefined) => !!c && c.toLowerCase() !== c.toUpperCase()
+const isUpper = (c: string) => c !== c.toLowerCase()
+const isLower = (c: string) => c !== c.toUpperCase()
+
+function hasWord(name: string, lower: string, word: string): boolean {
+  let pos = lower.indexOf(word)
+  while (pos !== -1) {
+    const prev = name[pos - 1]
+    if (pos === 0 || !isLetter(prev)) return true
+    if (isUpper(name[pos]) && isLower(prev)) return true
+    if (pos + word.length === lower.length && !START_ONLY.has(word)) return true
+    pos = lower.indexOf(word, pos + 1)
+  }
+  return false
+}
+
+/** does this name, or one of its 7tv tags, belong to this season */
+export function isSeasonal(name: string, season: Season, tags?: readonly string[] | null): boolean {
+  const lower = name.toLowerCase()
+  const row = SEASONS[season]
+  if (tags) for (const t of tags) if (typeof t === 'string' && row.words.includes(t.toLowerCase())) return true
+  return row.words.some(w => hasWord(name, lower, w))
+}
+
+/** the first season a name or its tags belong to, or null */
+export function seasonOfName(name: string, tags?: readonly string[] | null): Season | null {
+  for (const s of ORDER) if (isSeasonal(name, s, tags)) return s
+  return null
+}
+
+/** a 7tv emote's `season` field: only season words in its tags count, anything else is no season */
+export function seasonOfTags(tags: readonly string[] | null | undefined): Season | null {
+  if (!tags) return null
+  for (const s of ORDER) if (tags.some(t => typeof t === 'string' && SEASONS[s].words.includes(t.toLowerCase()))) return s
+  return null
+}

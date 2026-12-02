@@ -429,6 +429,12 @@
   "mc_settings_big_emote_lines_desc": {
     "message": "सिर्फ़ emotes वाली लाइन (5 तक) दोगुनी बड़ी बनती है। बंद: हर emote एक ही साइज़ में रहता है"
   },
+  "mc_settings_holiday_emotes_first": {
+    "message": "त्योहार वाले इमोट पहले"
+  },
+  "mc_settings_holiday_emotes_first_desc": {
+    "message": "अक्टूबर और दिसंबर: टाइप करते या पिकर खोलते समय हैलोवीन और क्रिसमस के इमोट पहले आते हैं"
+  },
   "mc_settings_input_preview_desc": {
     "message": "टाइप करते समय इनपुट में इमोट छवियाँ"
   },

@@ -369,16 +369,18 @@ export async function composerChipCheck() {
       box.style.setProperty('width', '170px', 'important')
       box.style.setProperty('flex', '0 0 170px', 'important')
     })
-    await until(
+    const narrowed = await until(
       p,
       async () => {
         const n = await look()
         return n.box.right - n.box.left < w0.right - w0.left - 20
       },
-      4000,
+      8000,
     )
-    await p.waitForTimeout(400)
-    l = await look()
+    if (!narrowed) fail('LICK w!w! — the box never narrowed')
+    // the refit is a resize callback and then a frame: a loaded runner paints it late, so wait for the
+    // chip to fit (fitted polls) rather than read once after a fixed sleep; a refit that never comes still fails
+    l = await fitted()
     bad = verdict(l)
     if (bad.length) fail(`LICK w!w! after the box narrowed to ${(l.box.right - l.box.left).toFixed(0)}px — ${bad.join('; ')}`)
     ok('the box narrowed under a wide chip: the chip fitted again with no keystroke')

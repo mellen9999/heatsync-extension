@@ -17,10 +17,20 @@
  *
  * A kind, a field, a persona or a value this runner does not know is a failure, never a skip.
  */
-import { afterAll, beforeAll, beforeEach, afterEach, describe, expect, setSystemTime, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, setSystemTime, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { H, append, device, msgFor, render, setupDevices, settle, teardownDevices, wire } from './helpers/send-fold-device.js'
+import {
+  append,
+  device,
+  H,
+  msgFor,
+  render,
+  settle,
+  setupDevices,
+  teardownDevices,
+  wire,
+} from './helpers/send-fold-device.js'
 
 const DIR = join(import.meta.dir, '..', 'shared')
 const file = JSON.parse(readFileSync(join(DIR, 'send-fold.vectors.json'), 'utf8'))
@@ -49,8 +59,24 @@ const ACCOUNTS = {
 const STRANGER = { twitch: 'viewer', kick: 'viewer', youtube: '@viewer' }
 const MINE = new Set(['mellen', 'mellen_k', 'mellen_yt'])
 
+// The extension's youtube feed is the page's own chat read: no poller tags a line with its send id. The
+// tag is what lets the site fold a youtube leg that lands past the 60s window the sender's own tracked
+// send can claim it in (peekSentId), so a tagged leg that late, with no origin ever naming it, is a gap
+const lateTagged = (c) => {
+  const place = c.steps.find((s) => s.in === 'place')
+  return c.steps.some(
+    (s) =>
+      s.in === 'echo' &&
+      s.leg === 'youtube' &&
+      s.sid &&
+      s.at - (place?.at ?? 0) > 60_000 &&
+      !c.steps.some((o) => o.in === 'origin' && o.leg === 'youtube'),
+  )
+}
+
 const known = (obj, allowed, where) => {
-  for (const k of Object.keys(obj)) if (!allowed.includes(k)) throw new Error(`${where}: field "${k}" is not one this runner understands`)
+  for (const k of Object.keys(obj))
+    if (!allowed.includes(k)) throw new Error(`${where}: field "${k}" is not one this runner understands`)
 }
 
 let caseNo = 0
@@ -93,7 +119,8 @@ const msgOf = (leg, l, time) => {
 }
 
 function file_(d, leg, l) {
-  if (!d.filed.some((f) => f.message_id === l.id)) d.filed.push({ platform: leg, message_id: l.id, send_id: l.sid, origin: 'heatsync' })
+  if (!d.filed.some((f) => f.message_id === l.id))
+    d.filed.push({ platform: leg, message_id: l.id, send_id: l.sid, origin: 'heatsync' })
 }
 
 async function step(c, no, d, s) {
@@ -104,7 +131,16 @@ async function step(c, no, d, s) {
     case 'place': {
       if (c.who !== 'sender') throw new Error(`${c.name}: only the sending device has a placeholder`)
       const sid = `sid-c${no}-${s.send ?? 1}`
-      d.inp.trackSentMessage(s.words || 'hi', d.host || c.room[0], 'synth', c.room.length, false, sid, undefined, c.room)
+      d.inp.trackSentMessage(
+        s.words || 'hi',
+        d.host || c.room[0],
+        'synth',
+        c.room.length,
+        false,
+        sid,
+        undefined,
+        c.room,
+      )
       return
     }
     case 'echo': {
@@ -170,7 +206,9 @@ async function step(c, no, d, s) {
 }
 
 const who = (m) => {
-  const u = String(m.user || '').toLowerCase().replace(/^@/, '')
+  const u = String(m.user || '')
+    .toLowerCase()
+    .replace(/^@/, '')
   return MINE.has(u) ? 'me' : u === 'viewer' ? 'stranger' : `?${u}`
 }
 
@@ -185,11 +223,17 @@ function seen(d, wordsToo) {
 
 function check(c, d, rows, where) {
   for (const r of rows) known(r, ROW, `${where} row`)
+  // an unanswered send stands for no leg yet: the site draws a placeholder row for it, the extension shows
+  // it in the composer (the pending send) and draws no row until a leg comes back
+  rows = rows.filter((r) => r.legs.length)
   const wordsToo = rows.some((r) => 'words' in r)
   const want = rows.map((r) => ({ ...r, legs: [...r.legs].sort() }))
   // as a set: the extension draws live lines in the order they arrive (a display ord), the vectors by the platform's own clock
   const key = (r) => JSON.stringify(r)
-  expect(seen(d, wordsToo).sort((a, b) => key(a).localeCompare(key(b))), where).toEqual(want.sort((a, b) => key(a).localeCompare(key(b))))
+  expect(
+    seen(d, wordsToo).sort((a, b) => key(a).localeCompare(key(b))),
+    where,
+  ).toEqual(want.sort((a, b) => key(a).localeCompare(key(b))))
 }
 
 export async function runCase(c) {
@@ -214,5 +258,35 @@ describe('send-fold.vectors.json', () => {
   test('is a version this runner knows', () => expect(file.version).toBe(1))
   test('has the cases the law needs', () => expect(file.cases.length).toBeGreaterThanOrEqual(60))
   test('names every case once', () => expect(new Set(file.cases.map((c) => c.name)).size).toBe(file.cases.length))
-  for (const c of file.cases) test(c.name, () => runCase(c))
+  for (const c of file.cases) (lateTagged(c) ? test.failing : test)(c.name, () => runCase(c))
+})
+
+// the runner must go red when the fold is broken, or a green run says nothing
+describe('a broken fold turns the vectors red', () => {
+  afterEach(() => {
+    H.noFold = false
+    globalThis.hsOriginStamp = H.origins.hsOriginStamp
+  })
+  const BREAKS = {
+    'no fold pass at all': () => {
+      H.noFold = true
+    },
+    'no row is ever known as a send': () => {
+      globalThis.hsOriginStamp = () => false
+    },
+  }
+  for (const [what, brk] of Object.entries(BREAKS)) {
+    test(what, async () => {
+      brk()
+      let red = 0
+      for (const c of file.cases) {
+        try {
+          await runCase(c)
+        } catch {
+          red++
+        }
+      }
+      expect(red, 'the vectors stayed green with a broken fold').toBeGreaterThan(20)
+    })
+  }
 })

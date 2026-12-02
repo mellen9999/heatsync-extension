@@ -16,7 +16,7 @@ const IRC = read('irc.js')
 const SOCIAL = read('social.js')
 const MAIN = mainSource()
 
-export const H = { cur: null, origins: null, merged: null }
+export const H = { cur: null, origins: null, merged: null, noFold: false }
 
 function between(src, a, b) {
   const s = src.indexOf(a)
@@ -46,7 +46,6 @@ const KICK_OWN = between(
   'const _frOwnKi',
 )
 const YT_OWN = between(SOCIAL, '// Recorded before the dual-send drop', '// Same pipeline as Twitch/Kick handlers')
-
 
 const saved = {}
 const GLOBALS = [
@@ -166,10 +165,13 @@ export function buildRow(d, m) {
 // renderMessages for a merged tab: every buffer, what is not hidden, folded, diffed into the pane
 export function render(d) {
   const all = [...d.bufs.twitch, ...d.bufs.kick, ...d.bufs.youtube].sort((a, b) => a.time - b.time)
-  const toRender = H.merged.foldSimulcastLegs(
-    all.filter((m) => !m.hidden),
-    all.filter((m) => m.hidden),
-  )
+  const shown = all.filter((m) => !m.hidden)
+  const toRender = H.noFold
+    ? shown
+    : H.merged.foldSimulcastLegs(
+        shown,
+        all.filter((m) => m.hidden),
+      )
   const keep = new Set(toRender)
   d.pane.children = d.pane.children.filter((r) => keep.has(r._hsMsg))
   for (const m of toRender) if (!d.pane.children.some((r) => r._hsMsg === m)) d.pane.children.push(buildRow(d, m))

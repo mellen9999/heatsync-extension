@@ -1,0 +1,218 @@
+/**
+ * Runs shared/send-fold.vectors.json (the site's docs/send-fold.md): one send is one row on every
+ * client, for every viewer, on twitch + kick + youtube. The file's header (`about`) is the contract.
+ *
+ * Every step is mapped onto the extension's own ingestion path and runs the real code, carved or
+ * imported, never re-implemented (tests/helpers/send-fold-device.js):
+ *   place    trackSentMessage (the sender's tracked entry; the extension draws no placeholder row)
+ *   echo     twitch / kick / youtube: the handler's own-echo block, then the pane's append
+ *   origin   hsOriginLive (the chat:origin frame)         seed  hsOriginsReseed (GET /api/chat/origins)
+ *   tag      trackSentMessage + retroFoldOwnEchoes (chat:origin_broadcast to the account's other devices)
+ *   history  twitch / kick: the hydration path (peekOwnSentHost, claimHydratedEcho, stampSentHost)
+ *   replay   youtube's backlog: ingestReplayYtMsg's id dedup, no own-echo block
+ *   look     the pane now
+ * `sid` on an echo is the platform carrying the send id on the wire (a twitch client-nonce, the poller's
+ * tag on a youtube line); the extension reads neither, it learns the id from chat:origin and its own
+ * tracked entry, so the field is checked and not forwarded.
+ *
+ * A kind, a field, a persona or a value this runner does not know is a failure, never a skip.
+ */
+import { afterAll, beforeAll, beforeEach, afterEach, describe, expect, setSystemTime, spyOn, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { H, append, device, msgFor, render, setupDevices, settle, teardownDevices, wire } from './helpers/send-fold-device.js'
+
+const DIR = join(import.meta.dir, '..', 'shared')
+const file = JSON.parse(readFileSync(join(DIR, 'send-fold.vectors.json'), 'utf8'))
+
+const T0 = 1_800_000_000_000
+const PERSONAS = ['sender', 'other-device', 'viewer', 'anon']
+const LEGS = ['twitch', 'kick', 'youtube']
+const MARKS = { '[H]': 'H', '[T]': 'T', '[K]': 'K', '[Y]': 'Y' }
+const CASE = ['name', 'about', 'room', 'who', 'account', 'steps', 'rows']
+const STEP = {
+  place: ['at', 'in', 'send', 'words'],
+  echo: ['at', 'in', 'leg', 'send', 'by', 'sid', 'said', 'words'],
+  origin: ['at', 'in', 'leg', 'send', 'by'],
+  tag: ['at', 'in', 'send', 'by', 'words'],
+  seed: ['at', 'in', 'send', 'by', 'sees'],
+  history: ['at', 'in', 'rows'],
+  replay: ['at', 'in', 'rows'],
+  look: ['at', 'in', 'rows'],
+}
+const LINE = ['leg', 'send', 'by', 'sid', 'said', 'words']
+const ROW = ['mark', 'legs', 'who', 'words']
+const ACCOUNTS = {
+  merged: { twitch: ['mellen'], kick: ['mellen_k'], youtube: ['@mellen_yt'] },
+  plain: { twitch: ['mellen'], kick: ['mellen'], youtube: ['@mellen'] },
+}
+const STRANGER = { twitch: 'viewer', kick: 'viewer', youtube: '@viewer' }
+const MINE = new Set(['mellen', 'mellen_k', 'mellen_yt'])
+
+const known = (obj, allowed, where) => {
+  for (const k of Object.keys(obj)) if (!allowed.includes(k)) throw new Error(`${where}: field "${k}" is not one this runner understands`)
+}
+
+let caseNo = 0
+
+function line(c, no, s) {
+  const by = s.by || 'me'
+  if (by !== 'me' && by !== 'stranger') throw new Error(`${c.name}: by "${by}"`)
+  if (!LEGS.includes(s.leg)) throw new Error(`${c.name}: leg "${s.leg}"`)
+  if (!c.room.includes(s.leg)) throw new Error(`${c.name}: the room does not carry ${s.leg}`)
+  const n = s.send ?? 1
+  const pre = by === 'me' ? '' : 's'
+  const names = ACCOUNTS[c.account || 'merged']
+  return {
+    id: `${s.leg}-c${no}-${pre}${n}`,
+    sid: `sid-c${no}-${pre}${n}`,
+    user: by === 'me' ? names[s.leg][0] : STRANGER[s.leg],
+    words: s.words || 'hi',
+  }
+}
+
+function build(c) {
+  known(c, CASE, c.name)
+  if (!PERSONAS.includes(c.who)) throw new Error(`${c.name}: persona "${c.who}" is not one this runner understands`)
+  if (c.account && !(c.account in ACCOUNTS)) throw new Error(`${c.name}: account "${c.account}"`)
+  for (const p of c.room) if (!LEGS.includes(p)) throw new Error(`${c.name}: room platform "${p}"`)
+  const kind = c.who === 'sender' ? 'sender' : c.who === 'other-device' ? 'other' : 'viewer'
+  const host = c.room.find((p) => LEGS.includes(p))
+  const d = device({ kind, host, names: ACCOUNTS[c.account || 'merged'] })
+  H.cur = d
+  wire(d)
+  d.filed = []
+  d.seen = new Set() // `${leg}:${id}`: a line delivered twice is one line (irc _seenId, youtube's replay id dedup)
+  d.serverOrigins = d.filed
+  return d
+}
+
+const msgOf = (leg, l, time) => {
+  const m = msgFor(leg, l.id, l.user, l.words, time - T0, T0)
+  return m
+}
+
+function file_(d, leg, l) {
+  if (!d.filed.some((f) => f.message_id === l.id)) d.filed.push({ platform: leg, message_id: l.id, send_id: l.sid, origin: 'heatsync' })
+}
+
+async function step(c, no, d, s) {
+  if (!STEP[s.in]) throw new Error(`${c.name}: step kind "${s.in}" is not one this runner understands`)
+  known(s, STEP[s.in], `${c.name} ${s.in}`)
+  setSystemTime(new Date(T0 + s.at))
+  switch (s.in) {
+    case 'place': {
+      if (c.who !== 'sender') throw new Error(`${c.name}: only the sending device has a placeholder`)
+      const sid = `sid-c${no}-${s.send ?? 1}`
+      d.inp.trackSentMessage(s.words || 'hi', d.host || c.room[0], 'synth', c.room.length, false, sid, undefined, c.room)
+      return
+    }
+    case 'echo': {
+      const l = line(c, no, s)
+      const m = msgOf(s.leg, l, T0 + (s.said ?? s.at))
+      if (d.seen.has(`${s.leg}:${l.id}`)) return
+      d.seen.add(`${s.leg}:${l.id}`)
+      const buf = d.bufs[s.leg]
+      buf.push(m)
+      buf.sort((a, b) => a.time - b.time)
+      if (d.ingest[s.leg](m)) append(d, m)
+      await settle(d)
+      return
+    }
+    case 'origin': {
+      const l = line(c, no, s)
+      file_(d, s.leg, l)
+      H.origins.hsOriginLive({ platform: s.leg, channel: 'room', id: l.id, sendId: l.sid })
+      await settle(d)
+      return
+    }
+    case 'tag': {
+      const l = line(c, no, { leg: c.room[0], send: s.send, by: s.by, words: s.words })
+      d.inp.trackSentMessage(l.words, 'heatsync')
+      d.inp.retroFoldOwnEchoes()
+      await settle(d)
+      return
+    }
+    case 'seed': {
+      for (const p of s.sees) file_(d, p, line(c, no, { leg: p, send: s.send, by: s.by }))
+      H.origins.hsOriginsReseed()
+      await settle(d, true)
+      return
+    }
+    case 'history':
+    case 'replay': {
+      for (const r of s.rows) known(r, LINE, `${c.name} ${s.in} row`)
+      for (const r of s.rows) {
+        const l = line(c, no, r)
+        const m = msgOf(r.leg, l, T0 + (r.said ?? s.at))
+        if (s.in === 'replay' && r.leg !== 'youtube') throw new Error(`${c.name}: a replay is youtube's backlog`)
+        if (s.in === 'history' && r.leg === 'youtube') throw new Error(`${c.name}: youtube's backlog is a replay`)
+        if (d.seen.has(`${r.leg}:${l.id}`)) continue
+        d.seen.add(`${r.leg}:${l.id}`)
+        if (s.in === 'history') {
+          const host = d.inp.peekOwnSentHost(m, r.leg)
+          if (host) {
+            if (d.inp.claimHydratedEcho(m.text, r.leg, m.time)) m.hidden = true
+            H.origins.stampSentHost(m, host)
+          }
+        }
+        d.bufs[r.leg].push(m)
+        d.bufs[r.leg].sort((a, b) => a.time - b.time)
+      }
+      d.renderAsked = true
+      await settle(d)
+      return
+    }
+    case 'look':
+      await settle(d, true)
+      check(c, d, s.rows, `${c.name} at ${s.at}`)
+  }
+}
+
+const who = (m) => {
+  const u = String(m.user || '').toLowerCase().replace(/^@/, '')
+  return MINE.has(u) ? 'me' : u === 'viewer' ? 'stranger' : `?${u}`
+}
+
+function seen(d, wordsToo) {
+  return d.pane.children.map((r) => {
+    const m = r._hsMsg
+    const legs = [...new Set([m.platform || 'twitch', ...H.merged.foldedLegsOf(m).map((l) => l.platform)])].sort()
+    const mark = MARKS[r.badge.textContent]
+    return { mark, legs, who: who(m), ...(wordsToo && { words: m.text }) }
+  })
+}
+
+function check(c, d, rows, where) {
+  for (const r of rows) known(r, ROW, `${where} row`)
+  const wordsToo = rows.some((r) => 'words' in r)
+  const want = rows.map((r) => ({ ...r, legs: [...r.legs].sort() }))
+  // as a set: the extension draws live lines in the order they arrive (a display ord), the vectors by the platform's own clock
+  const key = (r) => JSON.stringify(r)
+  expect(seen(d, wordsToo).sort((a, b) => key(a).localeCompare(key(b))), where).toEqual(want.sort((a, b) => key(a).localeCompare(key(b))))
+}
+
+export async function runCase(c) {
+  const no = ++caseNo
+  setSystemTime(new Date(T0))
+  const d = build(c)
+  let last = -1
+  for (const s of c.steps) {
+    if (s.at < last) throw new Error(`${c.name}: steps go forward in time (${s.at} after ${last})`)
+    last = s.at
+    await step(c, no, d, s)
+  }
+  await settle(d, true)
+  check(c, d, c.rows, `${c.name} at the end`)
+}
+
+beforeAll(setupDevices)
+afterAll(teardownDevices)
+afterEach(() => setSystemTime())
+
+describe('send-fold.vectors.json', () => {
+  test('is a version this runner knows', () => expect(file.version).toBe(1))
+  test('has the cases the law needs', () => expect(file.cases.length).toBeGreaterThanOrEqual(60))
+  test('names every case once', () => expect(new Set(file.cases.map((c) => c.name)).size).toBe(file.cases.length))
+  for (const c of file.cases) test(c.name, () => runCase(c))
+})

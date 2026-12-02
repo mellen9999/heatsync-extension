@@ -107,10 +107,11 @@ const makeInput = new Function(
   }`,
 )
 
-export function device({ kind, host }) {
+export function device({ kind, host, names = SELF }) {
   const self = kind !== 'viewer'
   const d = {
     kind,
+    names,
     pane: { children: [] },
     bufs: { twitch: [], kick: [], youtube: [] },
     renderAsked: false,
@@ -118,7 +119,7 @@ export function device({ kind, host }) {
     legs: {},
     isSelf: (m, p) => {
       const plat = p || m.platform || 'twitch'
-      return self && (SELF[plat === 'yt' ? 'youtube' : plat] || []).includes(String(m.user || '').toLowerCase())
+      return self && (names[plat === 'yt' ? 'youtube' : plat] || []).includes(String(m.user || '').toLowerCase())
     },
     api: (m) => {
       if (m.type === 'api_fetch' && m.method === 'POST') {
@@ -140,7 +141,7 @@ export function device({ kind, host }) {
     hostPlatform: host || 'twitch',
     hsMarkBadgeHeatsync: H.origins.hsMarkBadgeHeatsync,
     removeRow: (div) => div?.remove(),
-    selfNamesFor: (p) => (self ? SELF[p] || [] : []),
+    selfNamesFor: (p) => (self ? names[p] || [] : []),
     platformMark,
   })
   return d
@@ -165,7 +166,10 @@ export function buildRow(d, m) {
 // renderMessages for a merged tab: every buffer, what is not hidden, folded, diffed into the pane
 export function render(d) {
   const all = [...d.bufs.twitch, ...d.bufs.kick, ...d.bufs.youtube].sort((a, b) => a.time - b.time)
-  const toRender = H.merged.foldSimulcastLegs(all.filter((m) => !m.hidden))
+  const toRender = H.merged.foldSimulcastLegs(
+    all.filter((m) => !m.hidden),
+    all.filter((m) => m.hidden),
+  )
   const keep = new Set(toRender)
   d.pane.children = d.pane.children.filter((r) => keep.has(r._hsMsg))
   for (const m of toRender) if (!d.pane.children.some((r) => r._hsMsg === m)) d.pane.children.push(buildRow(d, m))
@@ -199,10 +203,12 @@ export function wire(d) {
     peekSentId: i.peekSentId,
     isSelf: d.isSelf,
     hsWitnessOwnEcho: H.origins.hsWitnessOwnEcho,
+    hsOriginNote: H.origins.hsOriginNote,
+    hsOriginRepaint: H.origins.hsOriginRepaint,
     restoreOwnReplyBar() {},
     claimYtSendingRow() {},
-    authState: { nick: d.kind === 'viewer' ? '' : SELF.twitch[0] },
-    currentUsername: d.kind === 'viewer' ? '' : SELF.twitch[0],
+    authState: { nick: d.kind === 'viewer' ? '' : d.names.twitch[0] },
+    currentUsername: d.kind === 'viewer' ? '' : d.names.twitch[0],
   }
   d.ingest = {
     twitch: HANDLERS.twitch(scope),

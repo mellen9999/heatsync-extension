@@ -120,6 +120,6 @@ test('twitch is tagged only where the socket write succeeded', () => {
 test('kick and youtube echoes are witnessed only when provably ours', () => {
   expect(read('main.js')).toMatch(/isSelf\(msg, 'kick'\)[\s\S]{0,200}hsWitnessOwnEcho\('kick'/)
   expect(read('social.js')).toMatch(
-    /isSelf\(ytMsg, 'youtube'\)[\s\S]{0,200}hsWitnessOwnEcho\('youtube', ytMsg\.originKey/,
+    /isSelf\(ytMsg, 'youtube'\)[\s\S]{0,200}hsWitnessOwnEcho\(\s*'youtube',\s*ytMsg\.originKey/,
   )
 })

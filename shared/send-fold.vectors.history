@@ -1,0 +1,5 @@
+# every version the send fold's vector file (send-fold.vectors.json) has had, oldest first.
+# one line each: <sha256 of the file>  <date>  <what changed>. the last line is the file as it is now.
+# append a line whenever the vector file changes (tests/client/send-fold-vectors.test.js fails until you do).
+# scripts/api-contract-audit.mjs reads this to judge the copy each other client holds, as it does for the emote law.
+a6d8e731ebb9a8d8f1dd50fdc5aa244cb0413427881392a1085e671e82dd922c  2026-12-01  one send is one row on every client: 3 platforms, every arrival order, youtube late, cold tab, two same-word sends, strangers, history and replay

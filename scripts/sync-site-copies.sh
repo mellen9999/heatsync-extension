@@ -84,6 +84,10 @@
 # tests/emote-notice-vectors.test.js runs every row against that lib and the en catalog; without
 # the copy the extension would word a refusal its own way again.
 #
+# shared/send-fold.vectors.{json,history} is the send fold as data (docs/send-fold.md on the site): one send
+# is one row on every client, for every viewer, on twitch + kick + youtube. tests/send-fold-vectors.test.js
+# runs every case through the extension's real echo dedup, retro-fold, origin stamp and merged-tab fold.
+#
 #   scripts/sync-site-copies.sh            # from ../heatsync (or $HS_SITE_DIR)
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -121,6 +125,8 @@ for pair in \
   shared/mention-match.vectors.json:shared/mention-match.vectors.json \
   shared/settings-sync.vectors.json:shared/settings-sync.vectors.json \
   shared/emote-notice.vectors.json:shared/emote-notice.vectors.json \
+  shared/send-fold.vectors.json:shared/send-fold.vectors.json \
+  shared/send-fold.vectors.history:shared/send-fold.vectors.history \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts
 do
   src_rel="${pair%%:*}"

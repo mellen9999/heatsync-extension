@@ -31,9 +31,9 @@
  * applies it where it folds, not here, so a row that reads another leg's room is the rule, not drift.
  */
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
-import { isSeasonal, type Season } from './emote-seasons'
+import { isSeasonal, isSeasonTwin, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 3
+export const LAW_VERSION = 4
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -451,7 +451,7 @@ const TIER_RANK: Record<Tier, number> = { room: 0, own: 1, global: 2, catalog: 3
 const LOCAL: Record<Tier, boolean> = { room: true, own: true, global: true, catalog: false, emoji: false }
 
 /** pin: place in the person's favorites, -1 none. hit: a search answered with this name (a catalog copy only) */
-interface Cand extends Candidate { copy: number; use: number; pop: number; pin: number; hit: boolean; sea: number }
+interface Cand extends Candidate { copy: number; use: number; pop: number; pin: number; hit: boolean; sea: number; twin: boolean }
 const NOT_PINNED = 1e9
 /** 0 = belongs to the season in force, 1 = anything else (and always 1 with no season): sorts ahead inside its bucket */
 const inSeason = (e: Emote, season: Season | null | undefined) => (season && (e.season === season || isSeasonal(e.name, season)) ? 0 : 1)
@@ -472,7 +472,7 @@ function gather(ctx: OfferCtx): Cand[] {
       // a name you can reach here is held even when its emote is blocked: blocking hides, it never lets a search look-alike in
       if (local) names.add(e.name)
       if (ctx.blocked?.(e.key)) continue
-      out.push({ emote: e, tier, match: BUCKET_NONE, copy, use: 0, pop: 0, pin: pins.get(e.key) ?? -1, hit: local || hits.has(e.name), sea: inSeason(e, ctx.season) })
+      out.push({ emote: e, tier, match: BUCKET_NONE, copy, use: 0, pop: 0, pin: pins.get(e.key) ?? -1, hit: local || hits.has(e.name), sea: inSeason(e, ctx.season), twin: false })
     }
   }
   // copy order = send order, so the copy a hand-typed word would ship is the one a name keeps first
@@ -506,6 +506,7 @@ function gather(ctx: OfferCtx): Cand[] {
 
 /**
  * Tab, the `:` list and picker search: one ranked list.
+ *   the season's twin of the typed word, when `ctx.season` is set (`pepeXmas` for `pepe`): room, yours, globals, then search answers
  *   the exact name, held here (the spelling typed leads its case twin): what typing it sends
  *   your favorites, in your order, then names you use — only when the name starts with what you typed
  *   the room · yours · globals · not loaded yet · emoji
@@ -532,6 +533,7 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   let pool: Cand[] = []
   for (const c of gather(ctx)) {
     c.match = matchBucket(c.emote.name, q)
+    c.twin = !!ctx.season && c.tier !== 'emoji' && c.match !== BUCKET_NONE && isSeasonTwin(c.emote.name, typed, ctx.season)
     // a search may answer by tag, so its copy needs no name match; a favorite no search asked for does
     if (c.match === BUCKET_NONE && !(c.tier === 'catalog' && c.hit)) continue
     c.use = Math.max(0, ctx.usage?.(c.emote.name) || 0)
@@ -545,8 +547,9 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   // own tier (the match bucket orders it first there) unless the `:` list asks for the exact emoji
   // (`emojiExact`: chatterino's order), and a favorite or a name you use counts its
   // exact name as starting with what you typed
+  // the season's twin of the typed word (`pepeXmas` for `pepe`) stands in group 0 ahead of the exact name
   const group = (c: Cand) =>
-    c.match === BUCKET_EXACT && (LOCAL[c.tier] || (ctx.emojiExact && c.tier === 'emoji')) ? 0
+    c.twin ? 0 : c.match === BUCKET_EXACT && (LOCAL[c.tier] || (ctx.emojiExact && c.tier === 'emoji')) ? 0
       : c.match === BUCKET_NONE ? 9
         : (c.use > 0 || c.pin >= 0) && c.match <= BUCKET_PREFIX ? 1
           : 2 + TIER_RANK[c.tier]
@@ -555,7 +558,9 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
     const ga = group(a), gb = group(b)
     if (ga !== gb) return ga - gb
     if (ga === 0) {
-      return Number(a.emote.name !== typed) - Number(b.emote.name !== typed)
+      return Number(!a.twin) - Number(!b.twin)
+        || (a.twin ? Number(!LOCAL[a.tier]) - Number(!LOCAL[b.tier]) : 0)
+        || Number(a.emote.name !== typed) - Number(b.emote.name !== typed)
         || (bestCopy.get(a.emote.name) as number) - (bestCopy.get(b.emote.name) as number)
         || cmpCp(a.emote.name, b.emote.name) || a.copy - b.copy || cmpCp(a.emote.key, b.emote.key)
     }

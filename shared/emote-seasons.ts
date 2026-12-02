@@ -43,13 +43,18 @@ const isLetter = (c: string | undefined) => !!c && c.toLowerCase() !== c.toUpper
 const isUpper = (c: string) => c !== c.toLowerCase()
 const isLower = (c: string) => c !== c.toUpperCase()
 
+/** does the word at `pos` sit at a word edge: the start, after a non-letter, a camelCase hump, or the end (unless start-only) */
+function atEdge(name: string, lower: string, word: string, pos: number): boolean {
+  const prev = name[pos - 1]
+  if (pos === 0 || !isLetter(prev)) return true
+  if (isUpper(name[pos]) && isLower(prev)) return true
+  return pos + word.length === lower.length && !START_ONLY.has(word)
+}
+
 function hasWord(name: string, lower: string, word: string): boolean {
   let pos = lower.indexOf(word)
   while (pos !== -1) {
-    const prev = name[pos - 1]
-    if (pos === 0 || !isLetter(prev)) return true
-    if (isUpper(name[pos]) && isLower(prev)) return true
-    if (pos + word.length === lower.length && !START_ONLY.has(word)) return true
+    if (atEdge(name, lower, word, pos)) return true
     pos = lower.indexOf(word, pos + 1)
   }
   return false
@@ -61,6 +66,26 @@ export function isSeasonal(name: string, season: Season, tags?: readonly string[
   const row = SEASONS[season]
   if (tags) for (const t of tags) if (typeof t === 'string' && row.words.includes(t.toLowerCase())) return true
   return row.words.some(w => hasWord(name, lower, w))
+}
+
+/**
+ * Is `name` the season's own version of the word `typed`: seasonal, and with one season word taken out at
+ * the edge the name rule matched it (and the `_`/`-` left at that seam) it spells `typed`, any case.
+ * `pepeXmas`, `XmasPepe`, `pepe_santa`, `pepexmas` are christmas twins of `pepe`; `pepeHatXmas` is not
+ * (what is left is `pepeHat`), and neither is `pepe` (not seasonal) or a name that is only the season word.
+ */
+export function isSeasonTwin(name: string, typed: string, season: Season, tags?: readonly string[] | null): boolean {
+  const want = typed.toLowerCase()
+  if (!want || !isSeasonal(name, season, tags)) return false
+  const lower = name.toLowerCase()
+  for (const word of SEASONS[season].words) {
+    for (let pos = lower.indexOf(word); pos !== -1; pos = lower.indexOf(word, pos + 1)) {
+      if (!atEdge(name, lower, word, pos)) continue
+      const rest = name.slice(0, pos).replace(/[_-]+$/, '') + name.slice(pos + word.length).replace(/^[_-]+/, '')
+      if (rest && rest.toLowerCase() === want) return true
+    }
+  }
+  return false
 }
 
 /** the first season a name or its tags belong to, or null */

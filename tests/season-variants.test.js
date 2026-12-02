@@ -157,3 +157,95 @@ describe('a pick', () => {
     expect(JSON.stringify(shipped)).toContain('santa1')
   })
 })
+
+describe('warming a room', () => {
+  test('a built room set in season with the setting on is asked for before any offer, once', async () => {
+    const r = rig()
+    r.lawWarmChannel('chan-a', 'twitch')
+    await flush()
+    expect(r.asked.flatMap((a) => a.names).sort()).toEqual(['KEKW', 'Sadge'])
+    r.lawWarmChannel('chan-a', 'twitch')
+    await flush()
+    expect(r.asked.length).toBe(1)
+  })
+
+  test('setting off, or out of season: a built room asks nothing', async () => {
+    for (const r of [rig(undefined, {}), rig('2026-07-01T12:00:00')]) {
+      r.lawWarmChannel('chan-a', 'twitch')
+      r.lawWarmNative({ platform: 'twitch', channel: 'x', holidayEmotesFirst: false })
+      await flush()
+      expect(r.asked).toEqual([])
+    }
+  })
+
+  test('the first Tab after the warm answer offers the santa copy first', async () => {
+    const r = rig()
+    r.lawWarmChannel('chan-a', 'twitch')
+    await flush()
+    expect(r.findEmoteMatches('kekw').map((x) => x.url)).toEqual([santa('KEKW').url, e('plain').url])
+  })
+
+  test('turning the setting on asks for every room already built', async () => {
+    const r = rig(undefined, {})
+    r.config.channels = [{ twitch: 'chan-a' }]
+    r.lawWarmAllRooms()
+    await flush()
+    expect(r.asked).toEqual([])
+    r.settings = { holidayEmotesFirst: true }
+    r.lawWarmAllRooms()
+    await flush()
+    expect(r.asked.flatMap((a) => a.names)).toContain('KEKW')
+  })
+
+  test('a native page warms its room from its own holdings', async () => {
+    setSystemTime(new Date('2026-12-05T12:00:00'))
+    const r = lawOfferRig()
+    r.variants = (msg) => ({ variants: Object.fromEntries(msg.names.map((n) => [n, santa(n)])) })
+    r.lawWarmNative({
+      platform: 'kick',
+      channel: 'pagechan',
+      room: m({ KEKW: e('plain') }),
+      own: m({}),
+      globals: m({}),
+      blocked: () => false,
+      suggestOwn: true,
+      emojiFirst: false,
+      holidayEmotesFirst: true,
+    })
+    await flush()
+    expect(r.asked.flatMap((a) => a.names)).toEqual(['KEKW'])
+  })
+})
+
+describe('a late answer for the first pick', () => {
+  // the Tab cycle after one Tab: the plain KEKW offered and inserted, the santa copy not yet known
+  const firstTab = async (r) => {
+    const matches = r.findEmoteMatches('kekw')
+    Object.assign(r.acState, { active: true, search: 'kekw', matches, index: 0 })
+    r.inserted.length = 0
+    r.events = 0
+    await flush()
+    return matches
+  }
+
+  test('on its first pick, the santa copy takes the first slot and the same name is inserted again', async () => {
+    const r = rig()
+    const before = await firstTab(r)
+    expect(before.map((x) => x.url)).toEqual([e('plain').url])
+    r.lawFoldVariants()
+    expect(r.acState.matches.map((x) => x.url)).toEqual([santa('KEKW').url, e('plain').url])
+    expect(r.inserted.map((x) => [x.name, x.url])).toEqual([['KEKW', santa('KEKW').url]])
+  })
+
+  test('once the cycle has moved on, or the caret left the pick, it only joins after the cursor', async () => {
+    for (const set of [(r) => (r.acState.index = 1), (r) => (r.caretOn = false)]) {
+      const r = rig()
+      const before = await firstTab(r)
+      r.acState.matches = [...before, { ...before[0], name: 'KEKW2', url: 'u2' }]
+      set(r)
+      r.lawFoldVariants()
+      expect(r.inserted).toEqual([])
+      expect(r.acState.matches[0].url).toBe(e('plain').url)
+    }
+  })
+})

@@ -3452,6 +3452,7 @@ function _buildChannelEmoteCache(ch, emotes, platform) {
   // malformed/hostile payload. Oldest-inserted evicts first.
   while (leg.size > 2000) leg.delete(leg.keys().next().value)
   channelLegPut(chCache, platform, leg)
+  lawWarmChannel(ch, platform)
   // Self-heal the stale-emote ghost registry: any name back in this channel's
   // live set was re-added (perhaps while we missed the event) — drop it so old
   // messages stop rendering ghosted. The render path also guards on the live

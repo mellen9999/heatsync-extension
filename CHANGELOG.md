@@ -1,5 +1,10 @@
 # changelog
 
+## [Unreleased]
+
+### fixed
+- **holiday emotes first offers the santa copy on the first tab** — the season's copies of a room's names are asked for as soon as the room loads, not at the first offer; a late answer swaps the first pick in place.
+
 ## [1.7.171] — 2026-12-02
 
 ### changed

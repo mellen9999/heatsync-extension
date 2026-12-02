@@ -14,8 +14,9 @@ const LAW_PEOPLE_MAX = 50
  * @param {Array|null} [o.catalog] law emotes no cache holds yet (lawCatalogEmote)
  * @param {Array|null} [o.emoji]
  * @param {object|null} [o.src] a native page's holdings (lawNativeMatches): its room, not the open tab's
+ * @param {object|null} [o.legs] the rooms to read in place of the open tab's (lawWarmChannel)
  */
-function lawOfferCtx({ catalog, emoji, src } = {}) {
+function lawOfferCtx({ catalog, emoji, src, legs } = {}) {
   const s = src
     ? lawSendCtx({
         legs: { [src.platform]: src.channel },
@@ -24,7 +25,7 @@ function lawOfferCtx({ catalog, emoji, src } = {}) {
         caches: { [src.channel]: src.room },
         picks: null,
       })
-    : lawCtx(lawOpenLegs(), null)
+    : lawCtx(legs || lawOpenLegs(), null)
   const isBlocked = src ? src.blocked : _hsAcEmoteBlocked
   const frec = loadEmoteFrecency()
   const sv = lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst'))
@@ -63,10 +64,29 @@ function lawOfferCtx({ catalog, emoji, src } = {}) {
 }
 
 /** the names the law's browse holds for the room an offer reads (what the season's pictures are asked for) */
-function lawRoomNames(src) {
+function lawRoomNames(src, legs) {
   // @ts-expect-error — multichat global (the law bundle)
-  const b = hsEmoteLaw.browse({ ...lawOfferCtx({ src }), favorites: null, blocked: null, suggestOwn: true }, [])
+  const b = hsEmoteLaw.browse({ ...lawOfferCtx({ src, legs }), favorites: null, blocked: null, suggestOwn: true }, [])
   return b.room.map((c) => c.emote.name)
+}
+
+/**
+ * A channel's emote set was just built: ask for its season copies now, not at the first offer.
+ * @param {string} ch the cache key
+ * @param {string} platform twitch | kick | youtube
+ */
+function lawWarmChannel(ch, platform) {
+  if (!ch) return
+  lawWarmRoom(getSetting('holidayEmotesFirst'), `${platform}:${ch}`, () => lawRoomNames(null, { [platform]: ch }))
+}
+
+/** the setting was turned on: every room whose set is already built is asked for now */
+function lawWarmAllRooms() {
+  for (const c of config.channels) {
+    if (c.twitch) lawWarmChannel(c.twitch, 'twitch')
+    if (c.kick) lawWarmChannel(c.kick, 'kick')
+    if (c.youtube) lawWarmChannel(lawYtKey(c.youtube), 'youtube')
+  }
 }
 
 /** a catalog search hit as the law's emote; null when it must never be offered */
@@ -412,4 +432,13 @@ function lawNativeMatches(search, src) {
   hsInitFavorites()
   return findEmoteMatches(search, undefined, src)
 }
-if (typeof window !== 'undefined') window.heatsyncLawOffer = lawNativeMatches
+
+/** a native page's room set is in: its season copies are asked for before the first Tab (lawWarmRoom) */
+function lawWarmNative(src) {
+  hsInitFavorites()
+  lawWarmRoom(src.holidayEmotesFirst, `${src.platform}:${src.channel}`, () => lawRoomNames(src))
+}
+if (typeof window !== 'undefined') {
+  window.heatsyncLawOffer = lawNativeMatches
+  window.heatsyncLawWarm = lawWarmNative
+}

@@ -503,6 +503,8 @@ const _RUNTIME_BRIDGE = {
 const _APPLIERS = {
   rebuildInput: () => rebuildInput(),
   spellcheck: (v) => hsApplySpellcheck(v),
+  // turned on: the season's copies of every built room's names are asked for now
+  holidayWarm: (v) => v && lawWarmAllRooms(),
   srAnnounce: (v) => srApplyMode(v),
   streamer: () => streamerSet(),
   // Repaint every tab and start/stop the heat ticker to match the new mode.

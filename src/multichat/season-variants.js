@@ -66,6 +66,8 @@ async function lawAskVariants(season, names) {
   return learned
 }
 
+const svDone = (learned) => learned && document.dispatchEvent(new Event('hs-season-variants'))
+
 /**
  * An offer about to be shown asks for the season's pictures of what it is about: the word typed and the
  * names the list holds for it, and (once per room) the room's busiest names. A fresh answer re-offers.
@@ -80,19 +82,57 @@ function lawWantVariants(sv, term, list, where, room) {
   const names = [term]
   for (const m of list)
     if (m._c && m._c.tier !== 'emoji' && m._c.tier !== 'catalog' && names.length < SV_BATCH) names.push(m.name)
-  const done = (learned) => learned && document.dispatchEvent(new Event('hs-season-variants'))
   const near = lawAskVariants(sv.season, term ? names : room().slice(0, SV_BATCH))
-  near.then(done)
+  near.then(svDone)
   const wk = `${sv.season}:${where}`
   if (!svWarmed.has(wk)) {
     svWarmed.add(wk)
-    near.then(() => lawAskVariants(sv.season, room().slice(0, SV_WARM_NAMES))).then(done)
+    near.then(() => lawAskVariants(sv.season, room().slice(0, SV_WARM_NAMES))).then(svDone)
   }
+}
+
+/**
+ * Ask for a room's busiest names the moment its emote set is ready, before any offer: the first Tab
+ * then already knows the season's copies. Once per room; nothing when the setting is off or no season
+ * is in force. A room with no names yet is not counted as asked.
+ * @param {unknown} on the setting `holidayEmotesFirst`
+ * @param {string} where the room, any stable string
+ * @param {() => string[]} room the room's names, busiest first
+ */
+function lawWarmRoom(on, where, room) {
+  const sv = lawSeason(on)
+  const wk = sv && `${sv.season}:${where}`
+  if (!sv || svWarmed.has(wk)) return
+  const names = room().slice(0, SV_WARM_NAMES)
+  if (!names.length) return
+  svWarmed.add(wk)
+  lawAskVariants(sv.season, names).then(svDone)
+}
+
+/**
+ * The cycle is still on its first pick, the box still holds it, and the season's copy of that very
+ * name now leads the list: it takes the first slot, so the name inserted stays the same and only its
+ * picture changes. Anything else keeps the rule below: nothing up to the cursor moves.
+ */
+function lawSwapFirstPick() {
+  if (acState.index !== 0 || !acState.matches.length) return false
+  const input = document.getElementById('hs-mc-input')
+  if (!caretOnActiveCompletion(input)) return false
+  const fresh = findEmoteMatches(acState.search, { catalog: acState._catalog || null }).slice(0, AC_REMOTE_MAX_MATCHES)
+  const [head] = fresh
+  const was = acState.matches[0]
+  // the season's own copy of the word typed (the law's twin: it leads group 0), same name, a different picture
+  if (!head?._c?.emote?.season || head.name.toLowerCase() !== acState.search.toLowerCase()) return false
+  if (head.name !== was.name || head.url === was.url) return false
+  acState.matches = fresh
+  insertCompletionKeepOpen(head)
+  showCycleTooltip()
+  return true
 }
 
 /** a late answer joins what is on screen: nothing up to the cursor moves (the law's extendOffer) */
 function lawFoldVariants() {
-  if (acState.active && acState.search && !acState.search.startsWith('@')) {
+  if (acState.active && acState.search && !acState.search.startsWith('@') && !lawSwapFirstPick()) {
     const merged = findEmoteMatches(acState.search, {
       catalog: acState._catalog || null,
       prev: acState.matches,

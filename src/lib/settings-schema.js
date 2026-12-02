@@ -261,6 +261,7 @@ const SETTINGS = [
     // Only what is OFFERED changes, never what a typed word draws as. Off = the law's order untouched.
     // Same account setting as heatsync.org's holidayEmotesFirst.
     key: 'holidayEmotesFirst',
+    apply: 'holidayWarm',
     type: 'bool',
     default: false,
     scope: 'sync',

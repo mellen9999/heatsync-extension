@@ -54,6 +54,11 @@ export function lawOfferRig({
     variants: () => ({ variants: {} }),
     asked: [],
     events: 0,
+    // the Tab cycle a late answer folds into (input.js): its state, whether the caret is on its pick, what it inserted
+    acState: { active: false },
+    caretOn: true,
+    inserted: [],
+    config: { channels: [] },
     pools: () => [],
     viewerPersonalEmotes,
     emoteCache,
@@ -74,7 +79,12 @@ export function lawOfferRig({
       addEventListener: () => {},
       dispatchEvent: () => void rig.events++,
     },
-    acState: { active: false },
+    acState: rig.acState,
+    AC_REMOTE_MAX_MATCHES: 200,
+    caretOnActiveCompletion: () => rig.caretOn,
+    insertCompletionKeepOpen: (m) => void rig.inserted.push(m),
+    showCycleTooltip: () => {},
+    config: rig.config,
     emojiAcState: { active: false },
     safeSendMessage: async (msg) => {
       rig.asked.push(msg)
@@ -138,7 +148,7 @@ export function lawOfferRig({
   const api = new Function(
     ...names,
     'rig',
-    `let hsAuthToken = true, hsCurrentUserId = '7'\n${SRC}\n${FAVS}\n${usage ? USAGE : ''}\nlawOpenLegs = () => rig.legs\nreturn { findEmoteMatches, lawNativeMatches, lawCatalogEmote, lawPickerSearch, lawBrowseSections, lawChip, lawPin, lawBox, lawShip, hsToggleFavorite, hsIsFavorite, hsFavClean, hsFavTiles, hsFavSection, hsRemoteTile, hsFavMenuItems, hsLoadFavorites, hsFavStorageChanged, lawFavorites, favorites: () => hsFavList, sign: (on, id = null) => { hsAuthToken = on; hsCurrentUserId = id }${usage ? ', lawNoteSent, lawRecentTiles, loadRecentEmotes, loadEmoteFrecency' : ''} }`,
+    `let hsAuthToken = true, hsCurrentUserId = '7'\n${SRC}\n${FAVS}\n${usage ? USAGE : ''}\nlawOpenLegs = () => rig.legs\nreturn { findEmoteMatches, lawFoldVariants, lawWarmChannel, lawWarmAllRooms, lawWarmNative, lawNativeMatches, lawCatalogEmote, lawPickerSearch, lawBrowseSections, lawChip, lawPin, lawBox, lawShip, hsToggleFavorite, hsIsFavorite, hsFavClean, hsFavTiles, hsFavSection, hsRemoteTile, hsFavMenuItems, hsLoadFavorites, hsFavStorageChanged, lawFavorites, favorites: () => hsFavList, sign: (on, id = null) => { hsAuthToken = on; hsCurrentUserId = id }${usage ? ', lawNoteSent, lawRecentTiles, loadRecentEmotes, loadEmoteFrecency' : ''} }`,
   )(...names.map((k) => scope[k]), rig)
   // a line leaves the composer: shipped against the open tab's rooms, its emotes noted, the box cleared
   rig.send = (text) => {

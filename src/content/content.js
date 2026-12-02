@@ -502,6 +502,8 @@
   //   inventory the viewer's own heatsync emotes: on the viewer's own rows, below the room
   //   global    the fallback everyone shares
   let cachedRoomEmotes = null
+  // set where the native offer is built (below): asks for the room's season copies once its set is in
+  let warmOfferRoom = null
   let cachedInventoryEmotes = null
   let cachedGlobalEmotes = null
   // everything you hold here, the platform's own emotes you can use too (the offer's `own`)
@@ -2804,6 +2806,7 @@
         if (v.hash) cachedEmotesByHash.set(v.hash, v)
       }
     }
+    warmOfferRoom?.()
   }
 
   // Toast — use shared-utils if available, inline fallback
@@ -9177,6 +9180,7 @@
     offerSet.emojiFirst = ui?.colonListOrder === 'emoji'
     offerSet.suggestOwn = ui?.suggestInventoryEmotes !== false
     offerSet.holidayEmotesFirst = ui?.holidayEmotesFirst === true
+    warmOfferRoom?.()
   }
   const pageChannel = () => location.pathname.match(/^\/(?:(?:popout|embed)\/)?([^/?#]+)/)?.[1]?.toLowerCase() || 'page'
   let _offerOwn = null
@@ -9193,21 +9197,23 @@
     _offerOwn = { base: cachedOfferOwn, raw, map }
     return map
   }
+  const offerSrc = (own) => ({
+    platform: isKick ? 'kick' : 'twitch',
+    channel: pageChannel(),
+    room: cachedRoomEmotes,
+    own,
+    globals: cachedGlobalEmotes,
+    blocked: (name, raw) => localBlockedEmoteNames.has(name) || !!(raw?.hash && blockedEmotes.has(raw.hash)),
+    ...offerSet,
+  })
+  warmOfferRoom = () => {
+    if (offerSet.holidayEmotesFirst && cachedRoomEmotes?.size) window.heatsyncLawWarm?.(offerSrc(cachedOfferOwn))
+  }
   function nativeOfferRows(search) {
     const law = window.heatsyncLawOffer
     if (typeof law !== 'function' || !search) return []
     const own = offerOwn(document.getElementById('heatsync-emote-bridge'))
-    return hsNativeRows(
-      law(search, {
-        platform: isKick ? 'kick' : 'twitch',
-        channel: pageChannel(),
-        room: cachedRoomEmotes,
-        own,
-        globals: cachedGlobalEmotes,
-        blocked: (name, raw) => localBlockedEmoteNames.has(name) || !!(raw?.hash && blockedEmotes.has(raw.hash)),
-        ...offerSet,
-      }),
-    )
+    return hsNativeRows(law(search, offerSrc(own)))
   }
   window.heatsyncNativeOffer = nativeOfferRows
   document.addEventListener(

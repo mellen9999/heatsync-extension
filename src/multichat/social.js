@@ -1240,7 +1240,8 @@ function handleYoutubeChatMsg(msg) {
   // still needs THIS leg's message id, or every other viewer sees it as a second line.
   if (isSelf(ytMsg, 'youtube'))
     hsWitnessOwnEcho('youtube', ytMsg.originKey, ytMsg.id, peekSentId(ytMsg.text, Date.now(), ytMsg.id, ytMsg.time))
-  if (isSentEcho(ytMsg.text, 'youtube', ytMsg)) return
+  // the buffer keeps the dropped copy: a render folds it into the row on screen (twitch and kick ask the same)
+  if (isSentEcho(ytMsg.text, 'youtube', ytMsg)) return scheduleMergedRender()
   claimYtSendingRow(ytMsg.text) // the real line is about to render: its optimistic twin leaves
   // Gated on peekSentHost alone — currentUsername is null on cross-origin
   // tabs (youtube.com/kick.com popout), matching the IRC/kick handlers.

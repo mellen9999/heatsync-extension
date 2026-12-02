@@ -224,21 +224,7 @@ function isSimulcastLeg(row, m, legs) {
     g.plats.add(p)
     return true
   }
-  if (!row.time || !m.time) return false
-  if (Math.abs(m.time - row.time) > LEG_WINDOW_MS) return false
-  if (legText(row) !== legText(m)) return false
-  const g = legGroup(legs, row)
-  const p = legPlatform(m)
-  if (g.plats.has(p)) return false
-  const name = String(m.user || '').toLowerCase()
-  const self = legIsSelf(m)
-  // one account under two names: kick's row resolves to the twitch id the standing row carries
-  const sameAccount = g.self && !!m._uidTwitch && String(m._uidTwitch) === String(row.userId)
-  if (!(name && g.names.has(name)) && !(self && g.self) && !sameAccount) return false
-  g.plats.add(p)
-  g.names.add(name)
-  g.self ||= self
-  return true
+  return false
 }
 // The kept leg is the earliest, and kick's copy (it relays through this extension) usually is:
 // your own line from the site then showed kick's badges, none, and lost its twitch mod and sub

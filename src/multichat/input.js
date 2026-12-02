@@ -344,8 +344,8 @@ function claimHydratedEcho(msgText, msgPlatform, msgTime) {
 // host platform string ('twitch' | 'kick' | 'yt') or null if no tracked send
 // matches — letting echoes from elsewhere (e.g. heatsync.org website sends)
 // keep whatever platform tag the server attached.
-function peekSentHost(msgText) {
-  return _peekSent(msgText)?.host || null
+function peekSentHost(msgText, live) {
+  return _peekSent(msgText, live)?.host || null
 }
 // the send id of OUR send of these words, '' when there is none: an entry from another
 // device has no id (only the device that sent records the origin), and an echo older than
@@ -403,11 +403,12 @@ function peekSentRefs(msgText, at) {
   }
   return null
 }
-function _peekSent(msgText) {
+function _peekSent(msgText, live) {
   // Use the longer SENT_HOST_WINDOW (24h) — badge attribution must survive
   // page refresh, BG buffer replay, and channel-switch hydration. The dedup
-  // path (isSentEcho) uses the tighter 10s window separately.
-  const cutoff = Date.now() - SENT_HOST_WINDOW
+  // path (isSentEcho) uses the tighter 10s window separately, and so does a LIVE echo (`live`): a
+  // line that lands long after the send is a line typed since, whatever words it shares with it
+  const cutoff = Date.now() - (live ? SENT_DEDUP_WINDOW : SENT_HOST_WINDOW)
   for (let i = _recentSentMessages.length - 1; i >= 0; i--) {
     const entry = _recentSentMessages[i]
     // continue (not break): cross-tab storage merges can leave entries out of
@@ -423,9 +424,9 @@ function _peekSent(msgText) {
 // line said these words", so when this platform's own name is known and the
 // sender is someone else, it is not our send and keeps its own platform's mark.
 // Unknown self name (cross-origin popout) keeps the text-match proof as before.
-function peekOwnSentHost(msg, platform) {
+function peekOwnSentHost(msg, platform, live) {
   if (_notOurLine(msg, platform)) return null
-  return peekSentHost(msg.text)
+  return peekSentHost(msg.text, live)
 }
 
 // Own-reply echo bar. A reply we send is echoed back by whichever read transport

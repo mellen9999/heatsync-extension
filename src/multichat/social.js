@@ -1246,7 +1246,7 @@ function handleYoutubeChatMsg(msg) {
   // Gated on peekSentHost alone — currentUsername is null on cross-origin
   // tabs (youtube.com/kick.com popout), matching the IRC/kick handlers.
   {
-    const sentHost = peekSentHost(ytMsg.text)
+    const sentHost = peekSentHost(ytMsg.text, true)
     if (sentHost) {
       // the row stays a youtube row; sentHost only picks its visible tag
       stampSentHost(ytMsg, sentHost)

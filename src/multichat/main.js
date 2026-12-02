@@ -1111,7 +1111,7 @@ async function init() {
     {
       const _twNickRt = typeof authState !== 'undefined' && authState?.nick ? authState.nick.toLowerCase() : ''
       const notOwn = _twNickRt && msg.user && msg.user.toLowerCase() !== _twNickRt
-      const sentHost = notOwn ? null : peekOwnSentHost(msg, 'twitch')
+      const sentHost = notOwn ? null : peekOwnSentHost(msg, 'twitch', true)
       if (sentHost) {
         stampSentHost(msg, sentHost)
         // Restore the reply bar on our own echo when the winning transport
@@ -1229,7 +1229,7 @@ async function init() {
     // which already renders as [K]. Gated on peekSentHost alone — same
     // cross-origin-null currentUsername reasoning as the IRC handler.
     {
-      const sentHost = peekOwnSentHost(msg, 'kick')
+      const sentHost = peekOwnSentHost(msg, 'kick', true)
       if (sentHost) {
         stampSentHost(msg, sentHost)
         // Kick's echo of our own send carries no reply payload, so the bar

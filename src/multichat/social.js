@@ -1228,6 +1228,7 @@ function handleYoutubeChatMsg(msg) {
     // Server-enriched third-party emote refs — render sender inventory
     // emotes without a per-sender fetch. Server-fed only. See emote-enrich.ts.
     hsEmotes: msg.hsEmotes || undefined,
+    _sendId: msg._sendId || undefined,
   }
   if (ytMsg.hsPaintUid && typeof queuePaintLookup === 'function') queuePaintLookup(ytMsg.hsPaintUid)
 
@@ -1238,8 +1239,18 @@ function handleYoutubeChatMsg(msg) {
   // reflects where the user actually typed FROM.
   // Recorded before the dual-send drop (which only keeps one copy on screen): the server
   // still needs THIS leg's message id, or every other viewer sees it as a second line.
+  // The server's own tag names the send for every viewer, however late the line lands
+  if (ytMsg._sendId) {
+    hsOriginNote('youtube', ytMsg.id, ytMsg._sendId)
+    hsOriginRepaint()
+  }
   if (isSelf(ytMsg, 'youtube'))
-    hsWitnessOwnEcho('youtube', ytMsg.originKey, ytMsg.id, peekSentId(ytMsg.text, Date.now(), ytMsg.id, ytMsg.time))
+    hsWitnessOwnEcho(
+      'youtube',
+      ytMsg.originKey,
+      ytMsg.id,
+      ytMsg._sendId || peekSentId(ytMsg.text, Date.now(), ytMsg.id, ytMsg.time),
+    )
   // the buffer keeps the dropped copy: a render folds it into the row on screen (twitch and kick ask the same)
   if (isSentEcho(ytMsg.text, 'youtube', ytMsg)) return scheduleMergedRender()
   claimYtSendingRow(ytMsg.text) // the real line is about to render: its optimistic twin leaves

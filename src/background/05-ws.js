@@ -2546,6 +2546,9 @@ function handleYoutubeChatBatch(msg, { fromTap = false } = {}) {
       // sender inventory resolved server-side; renders without a per-sender
       // fetch. Server-fed only (absent on the innertube fallback tap).
       hsEmotes: ytMsg.hsEmotes || undefined,
+      // the send this line is a leg of, when the server matched it to a heatsync send: the leg folds into
+      // that send's row at any distance (set on the broadcast; never a user id)
+      _sendId: ytMsg._sendId || undefined,
     })
     const items = sorted.map(buildItem)
     // ONE batch payload per bound channel, not one per message — a 20-msg

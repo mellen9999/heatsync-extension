@@ -53,7 +53,6 @@ declare const IMAGE_PAINT_WEIGHT: typeof import('../../src/lib/paint-spec.js').I
 declare const LARGE_KEY_SYNC_MAX: typeof import('../../src/lib/utils.js').LARGE_KEY_SYNC_MAX
 declare const LEGACY_LOCAL_KEYS: typeof import('../../src/multichat/filter-rules-legacy.js').LEGACY_LOCAL_KEYS
 declare const LEGACY_UI_KEYS: typeof import('../../src/multichat/filter-rules-legacy.js').LEGACY_UI_KEYS
-declare const LEG_WINDOW_MS: typeof import('../../src/multichat/merged-tab.js').LEG_WINDOW_MS
 declare const LIVE_WEAVE_SKEW_MS: typeof import('../../src/lib/utils.js').LIVE_WEAVE_SKEW_MS
 declare const MASKED_CLASS: typeof import('../../src/lib/paint-spec.js').MASKED_CLASS
 declare const MAX_ANIMATED_LAYERS: typeof import('../../src/lib/paint-spec.js').MAX_ANIMATED_LAYERS

@@ -284,7 +284,12 @@ try {
   const colon = await typeIn(':catj')
   check(colon[0] === 'catJAM', `n. the \`:\` list offers emotes, the room's first (got ${JSON.stringify(colon)})`)
   const colonAll = await typeIn(':cat')
-  check(colonAll[0] === 'catJAM' && colonAll.some((x) => x.startsWith(':emoji:')), `n. the \`:\` list holds emoji after the emotes by default (got ${JSON.stringify(colonAll)})`)
+  const isEmoji = (x: string) => x.startsWith(':emoji:')
+  const firstOther = colonAll.findIndex((x, i) => i > 0 && isEmoji(x))
+  check(
+    colonAll[0] === ':emoji::cat:' && colonAll[1] === 'catJAM' && firstOther > 1 && colonAll.slice(firstOther).every(isEmoji),
+    `n. the \`:\` list leads with the emoji named exactly what was typed, then the emotes, then the other emoji (got ${JSON.stringify(colonAll)})`,
+  )
   const sy = await c.newPage()
   await sy.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
   await sy.evaluate(async () => {

@@ -1,9 +1,9 @@
 # changelog
 
-## [unreleased]
+## [1.7.170] — 2026-12-02
 
 ### changed
-- **the `:` list puts an emoji named exactly what you typed first** — type `:cat` and the cat emoji leads, then the emotes, as in chatterino. tab and the picker are unchanged.
+- **the `:` list puts an emoji named exactly what you typed first** — type `:cat` and the cat emoji leads, then the emotes, then the other emoji. a room emote named exactly `cat` still comes before it. tab and the picker are unchanged.
 
 ## [1.7.169] — 2026-12-01
 

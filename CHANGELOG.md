@@ -5,6 +5,13 @@
 ### added
 - **holiday emotes first** — settings › cosmetics. in october and december, halloween and christmas emotes come up first in tab, the `:` list and the picker. the name you typed still comes first, and a word always shows as the same emote. off by default, and the setting syncs with heatsync.org.
 
+### fixed
+- **one line sent to twitch, kick and youtube is one row** — from any heatsync app, for you and for everyone watching. a youtube copy that came in late got its own row; now it joins the post at any delay.
+- **two posts with the same words stay two posts** — each one keeps its own tag, so the second no longer took the first one's copies.
+- **your twitch line shows [H] straight away** on a freshly opened tab, without waiting for the server.
+- **a line typed later keeps its own mark** — a native youtube or twitch line that came well after your post could take its [H].
+- **strangers are never merged into one row** — two different people typing the same words on different platforms used to be folded together by name. only lines that carry the same send tag are one post now.
+
 ## [1.7.168] — 2026-12-01
 
 ### fixed

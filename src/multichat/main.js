@@ -1084,6 +1084,15 @@ async function init() {
     // explicitly — IRC msgs leave m.platform unset so the host-platform
     // preference in isSentEcho can compare against it. msg lets a stranger's
     // identical line through instead of eating the credit of our own echo.
+    // our own line, and a send of these words is tracked with its id: the line is that send, known now.
+    // The fold does not wait for the server's chat:origin (kick and youtube note theirs the same way)
+    if (isSelf(msg, 'twitch')) {
+      const sid = peekSentId(msg.text)
+      if (sid) {
+        hsOriginNote('twitch', msg.id, sid)
+        hsOriginRepaint()
+      }
+    }
     // the buffer keeps the dropped copy: a render folds it into the row on screen, which takes its
     // badges when it has none (merged-tab.js). A quiet chat has no render coming, so ask for one
     if (isSentEcho(msg.text, 'twitch', msg)) return scheduleMergedRender()

@@ -114,7 +114,7 @@ function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, sh
     // make another tab suppress its FIRST (only rendered) copy of the message.
     chrome.storage.local.set({
       [RECENT_SENT_KEY]: _recentSentMessages.map(
-        ({ suppressed, seenPlatforms, rendered, hydratedPlatforms, claimedBy, ...rest }) => rest,
+        ({ suppressed, seenPlatforms, rendered, hydratedPlatforms, claimedBy, legClaims, ...rest }) => rest,
       ),
     })
   } catch (_) {}
@@ -351,7 +351,7 @@ function peekSentHost(msgText) {
 // device has no id (only the device that sent records the origin), and an echo older than
 // the dedup window is not the echo of a send but a line typed since, natively, with the
 // same words — it must not inherit the old send's id (it would fold into that old row)
-function peekSentId(msgText, arrivedAt, echoId, serverTime) {
+function peekSentId(msgText, arrivedAt, echoId, serverTime, platform) {
   const cutoff = Date.now() - SENT_DEDUP_WINDOW
   // youtube's poll lags the send by seconds. An echo that says when the pane first saw it pairs with a
   // send that went to youtube, 0..60s before, on the pane's own clock (both ends local, so a skewed clock
@@ -366,10 +366,24 @@ function peekSentId(msgText, arrivedAt, echoId, serverTime) {
       if (!_echoTextMatches(e, msgText)) continue
       if (echoId && e.claimedBy === echoId) return e.sendId
       if (e.claimedBy && echoId) continue
-      if (!best || d < arrivedAt - best.time) best = e
+      if (!best || d > arrivedAt - best.time) best = e
     }
     if (best && echoId) best.claimedBy = echoId
     return best?.sendId || ''
+  }
+  // an echo that names itself (id + platform) takes the OLDEST send of these words that platform has not
+  // answered yet, as isSentEcho does: two sends of the same words answer in the order they were sent, so
+  // the newest-first scan below gave the first send's echo the second send's id
+  if (echoId && platform) {
+    for (const e of _recentSentMessages) {
+      if (!e.sendId || e.time < cutoff || !_echoTextMatches(e, msgText)) continue
+      const took = e.legClaims || (e.legClaims = {})
+      if (took[platform] === echoId) return e.sendId
+      if (took[platform]) continue
+      took[platform] = echoId
+      return e.sendId
+    }
+    return ''
   }
   for (let i = _recentSentMessages.length - 1; i >= 0; i--) {
     const e = _recentSentMessages[i]

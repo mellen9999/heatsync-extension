@@ -371,6 +371,8 @@ declare const hsWitnessOwnEcho: typeof import('../../src/multichat/hs-origins.js
 declare const hsYtOriginKeyOf: typeof import('../../src/multichat/hs-origins.js').hsYtOriginKeyOf
 declare const hsYtOriginRoom: typeof import('../../src/multichat/hs-origins.js').hsYtOriginRoom
 declare const hsYtOriginsKey: typeof import('../../src/multichat/hs-origins.js').hsYtOriginsKey
+declare const hsYtRealId: typeof import('../../src/multichat/hs-origins.js').hsYtRealId
+declare const hsYtSupersedes: typeof import('../../src/multichat/hs-origins.js').hsYtSupersedes
 declare const hydrateEmoteBoxWidths: typeof import('../../src/multichat/emotes.js').hydrateEmoteBoxWidths
 declare const hydrateHsCosmetics: typeof import('../../src/multichat/paints.js').hydrateHsCosmetics
 declare const hydrateI18n: typeof import('../../src/lib/browser-api.js').hydrateI18n

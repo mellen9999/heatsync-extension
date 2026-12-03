@@ -164,10 +164,11 @@ function legPlatform(m) {
   return p === 'yt' ? 'youtube' : p
 }
 // The platforms a row stands for so far
+const isYtRealId = (id) => typeof hsYtRealId === 'function' && hsYtRealId(id)
 function legGroup(legs, row) {
   let g = legs.get(row)
   if (!g) {
-    g = { plats: new Set([legPlatform(row)]) }
+    g = { plats: new Set([legPlatform(row)]), ytPlaceholder: legPlatform(row) === 'youtube' && !isYtRealId(row.id) }
     legs.set(row, g)
   }
   return g
@@ -188,8 +189,15 @@ function isSimulcastLeg(row, m, legs) {
   if (!legSendVerdict(row, m)) return false
   const g = legGroup(legs, row)
   const p = legPlatform(m)
-  if (g.plats.has(p)) return false
+  if (g.plats.has(p)) {
+    // youtube shows a send under a placeholder id, then delivers the same line under its real one: that
+    // pair is one leg, not a repeat (a real id after a real id stays its own line)
+    if (p !== 'youtube' || !g.ytPlaceholder || !isYtRealId(m.id)) return false
+    g.ytPlaceholder = false
+    return true
+  }
   g.plats.add(p)
+  if (p === 'youtube') g.ytPlaceholder = !isYtRealId(m.id)
   return true
 }
 // The kept leg is the earliest, and kick's copy (it relays through this extension) usually is:

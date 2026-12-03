@@ -365,7 +365,8 @@ function peekSentId(msgText, arrivedAt, echoId, serverTime, platform) {
       if (serverTime && serverTime < e.time - 30_000) continue
       if (!_echoTextMatches(e, msgText)) continue
       if (echoId && e.claimedBy === echoId) return e.sendId
-      if (e.claimedBy && echoId) continue
+      if (e.claimedBy && echoId && !(typeof hsYtSupersedes === 'function' && hsYtSupersedes(e.claimedBy, echoId)))
+        continue
       if (!best || d > arrivedAt - best.time) best = e
     }
     if (best && echoId) best.claimedBy = echoId

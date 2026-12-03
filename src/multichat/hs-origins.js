@@ -15,6 +15,17 @@ function hsOriginPlat(p) {
   return s === 'yt' ? 'youtube' : s
 }
 
+// youtube's own message id (the innertube one the poller delivers). The page shows a fresh send at
+// once under a short placeholder id of its own, so a line can arrive twice: placeholder, then this.
+function hsYtRealId(id) {
+  return /^Ch[\w-]{30,}$/.test(String(id || ''))
+}
+
+// the real id takes over a send claimed by a placeholder (the same line, seen again)
+function hsYtSupersedes(claimedBy, echoId) {
+  return !hsYtRealId(claimedBy) && hsYtRealId(echoId)
+}
+
 function hsOriginNote(platform, id, sendId) {
   if (!id) return
   const key = `${hsOriginPlat(platform)}:${id}`
@@ -259,6 +270,8 @@ export {
   hsYtOriginKeyOf,
   hsYtOriginRoom,
   hsYtOriginsKey,
+  hsYtRealId,
+  hsYtSupersedes,
   normalizeLegacyRetag,
   stampSentHost,
 }

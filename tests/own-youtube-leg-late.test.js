@@ -36,6 +36,8 @@ const GLOBALS = [
   'isSelf',
   'selfNamesFor',
   'hsOriginStamp',
+  'hsYtRealId',
+  'hsYtSupersedes',
   'safeSendMessage',
   'document',
 ]
@@ -61,6 +63,8 @@ beforeAll(async () => {
   globalThis.document = { getElementById: () => null }
   origins = await import('../src/multichat/hs-origins.js')
   globalThis.hsOriginStamp = origins.hsOriginStamp
+  globalThis.hsYtRealId = origins.hsYtRealId
+  globalThis.hsYtSupersedes = origins.hsYtSupersedes
   lib = await import('../src/multichat/merged-tab.js')
   mk = new Function(
     'scope',
@@ -165,5 +169,25 @@ describe('a youtube echo that comes back late', () => {
     const stranger = row('youtube', '@somebody', 'lol', at + 9000, { originKey: 'nl_kripp' })
     witness(d, stranger)
     expect(users([t, stranger])).toHaveLength(2)
+  })
+
+  // 12-03: youtube's page shows a send under a short placeholder id at once, then the poller delivers the
+  // line under youtube's real id (40-char "Ch..."). The placeholder took the send's claim, so the real
+  // echo got no id and drew as a second bare [H] row beside the twitch one.
+  test('a placeholder id then the real id: the real echo takes the send too, one row', () => {
+    SELF.youtube = ['mellenpvp']
+    const d = mk(globalThis)
+    d.trackSentMessage('lets get it', 'twitch', 'syn-7', 2, false, 's-y7', undefined, ['twitch', 'youtube'])
+    const at = Date.now()
+    const t = row('twitch', 'mellen', 'lets get it', at + 100)
+    origins.hsOriginNote('twitch', t.id, 's-y7')
+    const mkY = (id, ms) => row('youtube', '@mellenpvp', 'lets get it', at + ms, { id, originKey: 'nl_kripp' })
+    const early = mkY('pending_local_echo_id_27ch', 50)
+    const real = mkY(`ChwKGkNOe${'a'.repeat(31)}`, 5000)
+    for (const y of [early, real]) {
+      const sid = d.peekSentId(y.text, y.time, y.id, y.time)
+      origins.hsWitnessOwnEcho('youtube', y.originKey, y.id, sid)
+    }
+    expect(users([t, early, real])).toEqual(['mellen'])
   })
 })

@@ -58,7 +58,8 @@ what it does:
 ## when a leg fails
 
 - **each store is its own leg.** one that fails never keeps the others from the version; the summary says `FAILED` for that store and the run exits 1. finish it alone with `--chrome-only`, `--firefox-only` or `--edge-only` plus `--publish`.
-- **a store still reviewing the last version** (chrome `ITEM_NOT_UPDATABLE`, edge `InProgressSubmission`) — chrome and edge hold one review at a time. publish.js starts `heatsync-store-retry@<store>.timer` for you: every hour `scripts/store-retry-publish.sh <store>` downloads that version's released chrome zip from the github release (checked against its checksums, never rebuilt or re-tested), publishes once the store takes it, and switches itself off. its log is `~/.local/state/heatsync/store-retry.log`. the units live in `scripts/systemd/`; on a fresh box, once:
+- **chrome still reviewing the last version** (`ITEM_NOT_UPDATABLE`) — publish.js cancels that review (chrome web store api v2 `cancelSubmission`) and sends the new version once more; it never waits behind the old one. needs `CWS_PUBLISHER_ID=<Publisher ID>` in `publish.env` (the id on the developer dashboard account page); without it, or if the cancel or resend fails, it says so and falls back to the hourly retry below. amo takes a new listed version while an older one awaits review, so it never blocks.
+- **edge still reviewing the last version** (`InProgressSubmission`) — the edge api has no cancel, so the version waits. publish.js starts `heatsync-store-retry@<store>.timer` for you: every hour `scripts/store-retry-publish.sh <store>` downloads that version's released chrome zip from the github release (checked against its checksums, never rebuilt or re-tested), publishes once the store takes it, and switches itself off. its log is `~/.local/state/heatsync/store-retry.log`. the units live in `scripts/systemd/`; on a fresh box, once:
   ```bash
   cp scripts/systemd/heatsync-store-retry@.* ~/.config/systemd/user/ && systemctl --user daemon-reload
   ```
@@ -76,6 +77,7 @@ CWS_CLIENT_SECRET=...
 CWS_REFRESH_TOKEN=...
 EDGE_CLIENT_ID=...
 EDGE_API_KEY=...
+CWS_PUBLISHER_ID=...   # optional: lets a release cancel the chrome review still pending
 ```
 
 1. **amo (firefox) api keys** — [addons.mozilla.org → Developer Hub → Manage API Keys](https://addons.mozilla.org/en-US/developers/addon/api/key/). generate credentials; keep the tab open, the secret is shown once.

@@ -28,6 +28,7 @@ import { basename, dirname, join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
 import { amoFetchWithRetry, amoHealthy } from './lib/amo-retry.js'
+import { publishChrome } from './lib/chrome-store.js'
 import { EDGE_LOCKED, EDGE_SAME, edgeClient } from './lib/edge-addons.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -416,93 +417,17 @@ function composeApprovalNotes(ver) {
 
 // ── chrome web store ─────────────────────────────────────────────────────────
 
-async function refreshChromeAccessToken(creds) {
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'refresh_token',
-      client_id: creds.CWS_CLIENT_ID,
-      client_secret: creds.CWS_CLIENT_SECRET,
-      refresh_token: creds.CWS_REFRESH_TOKEN,
-    }),
-  })
-  const data = await res.json()
-  if (!res.ok || !data.access_token) {
-    // invalid_grant on a token that used to work = google expired it. Refresh
-    // tokens live only 7 days while the OAuth consent screen is in "Testing";
-    // publishing the consent screen to production makes them permanent.
-    if (data.error === 'invalid_grant') {
-      throw new Error(
-        'chrome token refresh failed: refresh token expired or revoked.\n' +
-          '  re-mint it:  bun scripts/publish.js --cws-auth\n' +
-          '  permanent fix: set the OAuth consent screen to "In production" (Testing expires tokens every 7 days)',
-      )
-    }
-    throw new Error(
-      `chrome token refresh failed: ${res.status} ${data.error || ''} ${data.error_description || ''}`.trim(),
-    )
-  }
-  return data.access_token
-}
-
-async function uploadChromeZip(token, zipPath) {
-  const res = await fetch(
-    `https://www.googleapis.com/upload/chromewebstore/v1.1/items/${CWS_ITEM_ID}?uploadType=media`,
-    {
-      method: 'PUT',
-      headers: { Authorization: `Bearer ${token}`, 'x-goog-api-version': '2' },
-      body: readFileSync(zipPath),
-    },
-  )
-  const data = await res.json()
-  if (data.uploadState !== 'SUCCESS') {
-    const errs = (data.itemError || []).map((e) => `${e.error_code}: ${e.error_detail}`).join('; ')
-    throw new Error(`chrome upload failed (${data.uploadState || res.status}): ${errs || JSON.stringify(data)}`)
-  }
-}
-
-// CWS needs a beat between "upload accepted" and "publishable" — publishing
-// immediately after the PUT answers 400 with an empty body (hit on the 1.7.43
-// release; the identical call succeeded a minute later). Retry rather than
-// failing a release that only needed to wait, and print the raw body when it
-// really is broken — an empty "400 — " told us nothing.
-async function publishChromeItem(token) {
-  const ATTEMPTS = 5
-  const WAIT_MS = 8000
-  let lastErr = ''
-  for (let i = 1; i <= ATTEMPTS; i++) {
-    const res = await fetch(`https://www.googleapis.com/chromewebstore/v1.1/items/${CWS_ITEM_ID}/publish`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'x-goog-api-version': '2', 'Content-Length': '0' },
-    })
-    const raw = await res.text()
-    let data = {}
-    try {
-      data = JSON.parse(raw)
-    } catch {}
-    if ((data.status || []).includes('OK')) return
-    lastErr = `${(data.status || []).join(',') || res.status} — ${(data.statusDetail || []).join('; ') || raw.trim() || '(empty body)'}`
-    if (i < ATTEMPTS) {
-      console.log(`  chrome: publish not ready (${lastErr}); retrying in ${WAIT_MS / 1000}s [${i}/${ATTEMPTS - 1}]`)
-      await new Promise((r) => setTimeout(r, WAIT_MS))
-    }
-  }
-  throw new Error(`chrome publish failed after ${ATTEMPTS} attempts: ${lastErr}`)
-}
-
 async function doChrome(zipPath, creds, willPublish) {
   if (!existsSync(zipPath)) throw new Error(`missing ${zipPath} — build failed?`)
   if (!willPublish) {
-    console.log(`  [dry-run] chrome: would refresh token, upload ${basename(zipPath)}, publish item ${CWS_ITEM_ID}`)
+    console.log(
+      `  [dry-run] chrome: would refresh token, upload ${basename(zipPath)}, publish item ${CWS_ITEM_ID}; ` +
+        'if the store still reviews the last version, would cancel that review (v2 cancelSubmission) and resend once',
+    )
     return { status: 'dry-run' }
   }
   console.log('  chrome: refreshing access token…')
-  const token = await refreshChromeAccessToken(creds)
-  console.log(`  chrome: uploading ${basename(zipPath)}…`)
-  await uploadChromeZip(token, zipPath)
-  console.log('  chrome: publishing…')
-  await publishChromeItem(token)
+  await publishChrome({ zipPath, creds, itemId: CWS_ITEM_ID })
   return { status: 'published' }
 }
 
@@ -925,7 +850,10 @@ async function main() {
     } catch (e) {
       console.error(`  ${store}: ${e.message}`)
       results[store] = { status: 'failed', error: e.message.split('\n')[0] }
-      if (willPublish && STORE_LOCKED[store] && e.message.includes(STORE_LOCKED[store])) armRetry(store, ver)
+      if (willPublish && STORE_LOCKED[store] && (e.locked || e.message.includes(STORE_LOCKED[store]))) {
+        if (store === 'edge') console.log('  edge: a review in progress cannot be cancelled by api (none exists), so it waits on the retry')
+        armRetry(store, ver)
+      }
     }
   }
   printSummary(ver, results, willPublish)

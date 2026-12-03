@@ -63,7 +63,10 @@ function load({ local = fakeArea(), session = fakeArea(), platform = {}, env = {
     },
   }
   const readYoutubeSignedIn = async () => env.ytSignedIn ?? true
-  const readKickSession = async () => ({ cookie: env.kickCookie === false ? null : { value: 'x' } })
+  const readKickSession = async () => {
+    const on = env.kickCookie !== false
+    return { cookie: null, session: on ? { value: 'x' } : null, signedIn: on }
+  }
   const stubs = {
     sendYoutubeChat:
       platform.yt ||

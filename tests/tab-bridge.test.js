@@ -43,6 +43,7 @@ function matches(pattern, url) {
  */
 function world({
   loggedIn = true,
+  xsrf = true, // kick dropped the XSRF cookie: the login is session_token alone
   tabs: initial = [],
   bridgePage = { readyAfter: 1 },
   createFails = false,
@@ -78,7 +79,8 @@ function world({
 
   const browser = {
     cookies: {
-      get: async ({ name }) => (name === 'XSRF-TOKEN' ? (loggedIn ? { value: 'xsrf' } : null) : { value: 'sess' }),
+      get: async ({ name }) =>
+        name === 'XSRF-TOKEN' ? (loggedIn && xsrf ? { value: 'xsrf' } : null) : loggedIn ? { value: 'sess' } : null,
     },
     tabs: {
       onRemoved: { addListener: (fn) => removedListeners.push(fn) },
@@ -194,6 +196,28 @@ describe('kick send with no kick tab', () => {
       xsrfToken: 'xsrf',
       sessionToken: 'sess',
     })
+  })
+
+  test('session_token alone is signed in: the send goes, with no xsrf on the message', async () => {
+    const w = world({ xsrf: false })
+    let seen
+    w.addTab({
+      id: 7,
+      url: 'https://kick.com/xqc',
+      active: true,
+      onMessage: (m) => {
+        seen = m
+        return { ok: true }
+      },
+    })
+    expect((await w.sendKickMessageViaTab(555, 'yo')).ok).toBe(true)
+    expect(seen).toMatchObject({ type: 'kick_send_relay', xsrfToken: '', sessionToken: 'sess' })
+    expect((await w.setKickChatModeViaTab(9, { slow_mode: true })).error).toBeUndefined()
+  })
+
+  test('neither cookie is still not logged in', async () => {
+    const w = world({ loggedIn: false })
+    expect(await w.setKickChatModeViaTab(9, {})).toEqual({ ok: false, error: 'kick_not_logged_in' })
   })
 
   test('chat-mode relay gets the same bridge', async () => {

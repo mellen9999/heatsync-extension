@@ -926,8 +926,8 @@ async function relayPostability(platform, target) {
     if (!hasTab && (await readYoutubeSignedIn()) === false) return { reason: 'no_youtube_tab', hasTab }
     return { reason: null, hasTab }
   }
-  const { cookie } = await readKickSession().catch(() => ({}))
-  if (!cookie?.value) return { reason: 'kick_not_logged_in', hasTab: false }
+  const { signedIn } = await readKickSession().catch(() => ({}))
+  if (!signedIn) return { reason: 'kick_not_logged_in', hasTab: false }
   const tabs = await browser.tabs.query({ url: '*://*.kick.com/*' }).catch(() => [])
   return { reason: null, hasTab: tabs.length > 0 }
 }

@@ -369,15 +369,17 @@ function rankKickRelayTabs(tabs) {
   )
 }
 
-// The kick login, as two cookies: XSRF-TOKEN (present = signed in) and the
-// non-httpOnly session_token kick now wants as a Bearer. One read, shared by
-// every kick relay and the logged-in probe.
+// The kick login: the session_token cookie, the Bearer kick's api wants. It IS
+// the login (kick dropped the XSRF-TOKEN cookie, so its absence says nothing).
+// XSRF-TOKEN stays an optional extra, sent only when kick still sets it. One
+// read, shared by every kick relay and the logged-in probe; `signedIn` is the
+// one answer to "is this browser signed in to kick".
 async function readKickSession() {
   const [cookie, session] = await Promise.all([
     browser.cookies.get({ url: 'https://kick.com', name: 'XSRF-TOKEN' }),
     browser.cookies.get({ url: 'https://kick.com', name: 'session_token' }),
   ])
-  return { cookie, session }
+  return { cookie, session, signedIn: !!session?.value }
 }
 
 // Is this browser signed in to youtube? One boolean for the "sending" checklist, from the presence of
@@ -456,16 +458,16 @@ async function relayViaKickTab(message, { prefer = null, deadlineMs = 0 } = {}) 
 async function sendKickMessageViaTab(channelId, content, reply = null) {
   if (!channelId || !content) return { ok: false, error: 'missing params' }
   // Kick's send API demands Authorization: Bearer <session_token> (2026-07);
-  // the laravel session cookie + XSRF alone 403s. Absent XSRF = logged out —
+  // the laravel session cookie + XSRF alone 403s. No session_token = logged out —
   // answered here, before any tab is opened for a send that cannot land.
-  const { cookie, session } = await readKickSession()
-  if (!cookie?.value) return { ok: false, error: 'kick_not_logged_in' }
+  const { cookie, session, signedIn } = await readKickSession()
+  if (!signedIn) return { ok: false, error: 'kick_not_logged_in' }
   return relayViaKickTab({
     type: 'kick_send_relay',
     channelId,
     content,
     reply: reply || null,
-    xsrfToken: cookie.value,
+    xsrfToken: cookie?.value || '',
     sessionToken: session?.value || '',
   })
 }
@@ -476,13 +478,13 @@ async function sendKickMessageViaTab(channelId, content, reply = null) {
 // must run inside a kick.com tab.
 async function setKickChatModeViaTab(chatroomId, body) {
   if (!chatroomId || !body) return { ok: false, error: 'missing params' }
-  const { cookie, session } = await readKickSession()
-  if (!cookie?.value) return { ok: false, error: 'kick_not_logged_in' }
+  const { cookie, session, signedIn } = await readKickSession()
+  if (!signedIn) return { ok: false, error: 'kick_not_logged_in' }
   return relayViaKickTab({
     type: 'kick_chatmode_relay',
     chatroomId,
     body,
-    xsrfToken: cookie.value,
+    xsrfToken: cookie?.value || '',
     sessionToken: session?.value || '',
   })
 }

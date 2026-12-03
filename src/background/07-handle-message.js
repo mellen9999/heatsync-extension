@@ -1460,8 +1460,8 @@ async function handleMessage(message, sender, sendResponse) {
     // identity, never the login state).
     ;(async () => {
       try {
-        const { cookie, session } = await readKickSession()
-        if (!cookie?.value) {
+        const { session, signedIn } = await readKickSession()
+        if (!signedIn) {
           sendResponse({ loggedIn: false })
           return
         }
@@ -1525,19 +1525,18 @@ async function handleMessage(message, sender, sendResponse) {
           sendResponse({ ok: false, error: 'missing slug' })
           return
         }
-        const cookie = await browser.cookies.get({ url: 'https://kick.com', name: 'XSRF-TOKEN' })
-        if (!cookie?.value) {
+        // session_token is the login; XSRF is optional now (see readKickSession)
+        const { cookie, session, signedIn } = await readKickSession()
+        if (!signedIn) {
           sendResponse({ ok: false, error: 'kick_not_logged_in' })
           return
         }
-        // Bearer required since kick's 2026-07 auth change (see sendKickMessageViaTab)
-        const session = await browser.cookies.get({ url: 'https://kick.com', name: 'session_token' })
         const url = `https://kick.com/api/v2/channels/${encodeURIComponent(slug)}/follow`
         const followHeaders = {
           Accept: 'application/json',
           'Content-Type': 'application/json',
-          'X-XSRF-TOKEN': decodeURIComponent(cookie.value),
         }
+        if (cookie?.value) followHeaders['X-XSRF-TOKEN'] = decodeURIComponent(cookie.value)
         if (session?.value) followHeaders.Authorization = `Bearer ${decodeURIComponent(session.value)}`
         const resp = await fetchWithTimeout(url, {
           method: follow ? 'POST' : 'DELETE',
@@ -1582,13 +1581,12 @@ async function handleMessage(message, sender, sendResponse) {
           return
         }
         const webOp = KICK_WEB_MOD_OPS.has(action)
-        const cookie = await browser.cookies.get({ url: 'https://kick.com', name: 'XSRF-TOKEN' })
-        if (!cookie?.value) {
+        // session_token is the login; XSRF is optional now (see readKickSession)
+        const { cookie, session, signedIn } = await readKickSession()
+        if (!signedIn) {
           sendResponse({ ok: false, error: 'kick_not_logged_in' })
           return
         }
-        // Bearer required since kick's 2026-07 auth change (see sendKickMessageViaTab)
-        const session = await browser.cookies.get({ url: 'https://kick.com', name: 'session_token' })
         // For delete we need the chatroomId — resolve once per slug, cached.
         let chatroomId = null
         if (action === 'delete') {
@@ -1657,7 +1655,7 @@ async function handleMessage(message, sender, sendResponse) {
               durationMin: message.durationMin || 0,
               reason: message.reason || '',
               messageId: message.messageId || '',
-              xsrfToken: cookie.value,
+              xsrfToken: cookie?.value || '',
               sessionToken: session?.value || '',
             },
             { prefer: (t) => (t.url || '').toLowerCase().includes(`/${slug}`), deadlineMs: 12000 },
@@ -1685,15 +1683,14 @@ async function handleMessage(message, sender, sendResponse) {
           sendResponse({ ok: true, isMod: false })
           return
         }
-        const cookie = await browser.cookies.get({ url: 'https://kick.com', name: 'XSRF-TOKEN' })
-        if (!cookie?.value) {
-          sendResponse({ ok: true, isMod: false })
-          return
-        } // not logged in
         // Bearer so the response carries the VIEWER's chatroom_user role —
         // without it kick treats the request as anon (2026-07 auth change)
-        // and mod status permanently fails closed.
-        const session = await browser.cookies.get({ url: 'https://kick.com', name: 'session_token' })
+        // and mod status permanently fails closed. No session_token = not logged in.
+        const { session, signedIn } = await readKickSession()
+        if (!signedIn) {
+          sendResponse({ ok: true, isMod: false })
+          return
+        }
         const statusHeaders = { Accept: 'application/json' }
         if (session?.value) statusHeaders.Authorization = `Bearer ${decodeURIComponent(session.value)}`
         const resp = await fetchWithTimeout(

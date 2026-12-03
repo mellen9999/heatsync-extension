@@ -3532,10 +3532,9 @@
   // the tab's own cookies alongside the XSRF + bearer pair.
   function _onMessageKickChatMode(message, _sender, sendResponse) {
     if (message.type !== 'kick_chatmode_relay') return
-    const headers = {
-      'Content-Type': 'application/json',
-      'X-XSRF-TOKEN': decodeURIComponent(message.xsrfToken),
-    }
+    const headers = { 'Content-Type': 'application/json' }
+    // kick dropped the XSRF cookie; send the header only when the cookie came along
+    if (message.xsrfToken) headers['X-XSRF-TOKEN'] = decodeURIComponent(message.xsrfToken)
     if (message.sessionToken) headers.Authorization = `Bearer ${decodeURIComponent(message.sessionToken)}`
     fetch(`https://kick.com/api/v1/chatrooms/${encodeURIComponent(message.chatroomId)}`, {
       method: 'PUT',
@@ -3582,10 +3581,9 @@
           },
         }
       : { content: message.content, type: 'message' }
-    const _kickSendHeaders = {
-      'Content-Type': 'application/json',
-      'X-XSRF-TOKEN': decodeURIComponent(message.xsrfToken),
-    }
+    const _kickSendHeaders = { 'Content-Type': 'application/json' }
+    // kick dropped the XSRF cookie; send the header only when the cookie came along
+    if (message.xsrfToken) _kickSendHeaders['X-XSRF-TOKEN'] = decodeURIComponent(message.xsrfToken)
     // Kick requires Authorization: Bearer <session_token> on sends now —
     // cookies+XSRF alone 403 "User is not authenticated" (2026-07).
     if (message.sessionToken) _kickSendHeaders.Authorization = `Bearer ${decodeURIComponent(message.sessionToken)}`
@@ -3683,12 +3681,12 @@
   // Runs on kick.com tab so X-XSRF-TOKEN + session cookies are same-origin.
   function _onMessageKickModRelay(message, _sender, sendResponse) {
     if (message.type !== 'kick_mod_relay') return
-    const xsrf = decodeURIComponent(message.xsrfToken || '')
     const baseHeaders = {
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      'X-XSRF-TOKEN': xsrf,
     }
+    // kick dropped the XSRF cookie; send the header only when the cookie came along
+    if (message.xsrfToken) baseHeaders['X-XSRF-TOKEN'] = decodeURIComponent(message.xsrfToken)
     // Same bearer requirement as kick_send_relay (2026-07 kick auth change).
     if (message.sessionToken) baseHeaders.Authorization = `Bearer ${decodeURIComponent(message.sessionToken)}`
     let url, method, body

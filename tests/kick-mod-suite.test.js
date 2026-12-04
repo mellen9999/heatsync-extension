@@ -26,11 +26,9 @@ const PANEL_SRC = [
   .join('\n')
 const PANEL_FILE = read('src', 'multichat', 'kick-mod-suite.js')
 const BG = bgSource()
-const CONTENT = read('src', 'content', 'content.js')
 const INPUT = read('src', 'multichat', 'input.js')
 
 // the request builder, carved out of the service worker the way other tests do
-const carve = (src, from, to) => src.slice(src.indexOf(from), src.indexOf(to))
 const BUILD_SRC = BG.slice(
   BG.indexOf('const KICK_WEB_MOD_OPS'),
   BG.indexOf('\n}\n', BG.indexOf('function kickWebModRequest(')) + 3,

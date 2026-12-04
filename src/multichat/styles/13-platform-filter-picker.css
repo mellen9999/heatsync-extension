@@ -21,9 +21,9 @@
        two T K Y clusters used to be styled differently on purpose (fill =
        send, outline = see), but two visual languages for one control shape
        reads as inconsistency, not as meaning. A solid platform block is also
-       the loudest thing in a dense terminal UI, and a filled red youtube
-       chip reads as an error state rather than a platform. Colored glyph on
-       black is the house treatment; the clusters are told apart by WHERE
+       the loudest thing in a dense terminal UI. Colored glyph on
+       black is the house treatment (youtube's is plain white: its red is
+       its trade dress, never ours to wear); the clusters are told apart by WHERE
        they sit plus the → marker on the send cluster. */
     .hs-mc-st-btn.hs-mc-st-twitch { border-color: var(--hs-plat-twitch) !important; background: transparent !important; color: var(--hs-plat-twitch) !important; }
     .hs-mc-st-btn.hs-mc-st-kick { border-color: var(--hs-plat-kick) !important; background: transparent !important; color: var(--hs-plat-kick) !important; }

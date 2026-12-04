@@ -60,7 +60,8 @@
       /* platform tags — scope: adjacent to a platform glyph only */
       --hs-plat-twitch: #c8a8ff;
       --hs-plat-kick: #00ff00;
-      --hs-plat-youtube: #ff0000;
+      /* youtube is named in plain white: its red is its trade dress (the api branding rules allow only the official unmodified logo), so never red here */
+      --hs-plat-youtube: #ffffff;
       --hs-plat-hs: #ff8700;
       /* moderator green: Twitch's real mod badge colour (twin of HS_MOD_GREEN in lib/palette.js) */
       --hs-mod: #00ad03;

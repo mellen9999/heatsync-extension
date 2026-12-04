@@ -464,7 +464,7 @@ function mapRecentArchiveRow(platform, row) {
   } else if (platform === 'youtube') {
     // reply_to intentionally dropped — the YT message pipeline (social.js's
     // youtube_chat_message handler) has no reply-context field at all.
-    base.color = '#ff0000'
+    base.color = ''
     base.badges = Array.isArray(row.badges) ? row.badges : []
     base.platform = 'youtube'
     base.msgType = 'text'

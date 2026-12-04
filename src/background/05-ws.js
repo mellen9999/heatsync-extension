@@ -2528,7 +2528,7 @@ function handleYoutubeChatBatch(msg, { fromTap = false } = {}) {
       id: ytMsg.id || undefined, // innertube id — end-to-end yt dedup key
       user: ytMsg.user,
       text: ytMsg.text,
-      color: ytMsg.color || '#ff0000',
+      color: ytMsg.color || '',
       time: ytMsg.timestamp || Date.now(),
       emotes: ytMsg.emotes || [],
       msgType: ytMsg.type,

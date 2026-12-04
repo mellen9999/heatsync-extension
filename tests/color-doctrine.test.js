@@ -408,18 +408,18 @@ describe('colour doctrine — 8 colours', () => {
     expect(bad).toEqual([])
   })
 
-  test('platform tags: [T] twitch purple, [K] green, [Y] red, [H] orange', () => {
+  test('platform tags: [T] twitch purple, [K] green, [Y] plain white (youtube red is its trade dress), [H] orange', () => {
     const css = readFileSync(join(STYLES, '00-palette.css'), 'utf8')
     const tok = (n) => css.match(new RegExp(`${n}:\\s*(#[0-9a-fA-F]+)`))?.[1].toLowerCase()
     expect(tok('--hs-plat-twitch')).toBe('#c8a8ff')
     expect(tok('--hs-plat-kick')).toBe('#00ff00')
-    expect(tok('--hs-plat-youtube')).toBe('#ff0000')
+    expect(tok('--hs-plat-youtube')).toBe('#ffffff')
     expect(tok('--hs-plat-hs')).toBe('#ff8700')
     const js = readFileSync(join(ROOT, 'src', 'lib', 'palette.js'), 'utf8')
     for (const [k, v] of [
       ['twitch', '#c8a8ff'],
       ['kick', '#00ff00'],
-      ['youtube', '#ff0000'],
+      ['youtube', '#ffffff'],
       ['heatsync', '#ff8700'],
     ])
       expect(js).toMatch(new RegExp(`${k}:\\s*'${v}'`))

@@ -344,7 +344,7 @@ async function handleMessage(message, sender, sendResponse) {
           handle({
             bannerUrl: banner,
             offlineUrl: null,
-            accent: '#ff0000', // doctrine: --hs-plat-youtube
+            accent: '#ffffff', // doctrine: --hs-plat-youtube (plain white, never youtube red)
             profileUrl: avatar,
             sourcePlatform: 'youtube',
           })

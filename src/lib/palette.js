@@ -15,8 +15,8 @@ export const HS_MOD_GREEN = '#00ad03'
 export const HS_PLAT_COLORS = {
   twitch: '#c8a8ff',
   kick: '#00ff00',
-  yt: '#ff0000',
-  youtube: '#ff0000',
+  yt: '#ffffff', // youtube is named in plain white: its red is its trade dress, never ours to wear
+  youtube: '#ffffff',
   heatsync: '#ff8700',
 }
 

@@ -409,7 +409,7 @@
 }
 .hs-card-nav-cell[data-tone="ttv"] { color: var(--hs-card-twitch); }
 .hs-card-nav-cell[data-tone="kick"] { color: #00ff00; }
-.hs-card-nav-cell[data-tone="yt"] { color: #ff0000; }
+.hs-card-nav-cell[data-tone="yt"] { color: #ffffff; }
 /* The white plate swallows the body text of a card with no banner — name,
  * stat labels and values are white (or a tone colour) on nothing. A banner card
  * puts every one of those on its own black chip, so it is left alone. The ember

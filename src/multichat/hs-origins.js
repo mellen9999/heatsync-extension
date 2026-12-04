@@ -176,7 +176,7 @@ const hsWitnessed = new Set()
 // after the echo: either echo is a place the line's refs can be filed from (the server re-checks them
 // against `text`, and the first writer wins). youtube's are filed by the poller only.
 function hsWitnessRefs(platform, text) {
-  if (platform === 'youtube' || !text) return null
+  if (platform === 'youtube' || !text || typeof peekSentRefs !== 'function') return null
   const sent = peekSentRefs(text)
   const refs = sent && lawStored(sent.refs)
   return refs ? { refs, text: sent.text } : null

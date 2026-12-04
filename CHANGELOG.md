@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.175] — 2026-12-04
+
+### fixed
+- **a line sent to twitch and kick shows as one row after a reload** — the twitch half of a send is now recorded when you send it, so a reload folds both halves instead of drawing two rows.
+- **your own row keeps the emote you picked** — a holiday emote you chose in the box no longer turns plain once the line is sent.
+
 ## [1.7.174] — 2026-12-04
 
 ### fixed

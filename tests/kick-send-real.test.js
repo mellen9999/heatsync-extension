@@ -212,8 +212,9 @@ describe('kick chat modes', () => {
     expect(await mk({})('s', 'slow', 5)).toEqual({ ok: false, error: 'kick chatroom not found' })
     const base = { kick_chatroom_id: () => ({ id: 3 }) }
     expect(
-      (await mk({ ...base, kick_set_chat_mode: () => ({ ok: false, error: 'no_kick_tab' }) })('s', 'slow', 5)).error,
-    ).toBe('T:mc_notif_r_no_kick_tab')
+      (await mk({ ...base, kick_set_chat_mode: () => ({ ok: false, error: 'kick_not_logged_in' }) })('s', 'slow', 5))
+        .error,
+    ).toBe('T:mc_notif_r_kick_not_logged_in')
     expect(
       (await mk({ ...base, kick_set_chat_mode: () => ({ ok: true, row: { slow_mode: false } }) })('s', 'slow', 5))
         .error,

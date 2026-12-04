@@ -199,9 +199,14 @@ describe('kick chat modes', () => {
     expect(fn).toContain('kickChatModeMatches(mode, value, resp.row)')
     expect(fn).toContain('kick did not apply it')
   })
-  test('the relay hands the row back', () => {
+  test('the answer hands the row back (tab relay and worker share kickChatModeAnswer)', async () => {
+    const W = readFileSync(join(ROOT, 'src', 'lib', 'kick-mod-wire.js'), 'utf8').replace(/^export\s+/gm, '')
+    const { kickChatModeAnswer } = new Function(`${W}\nreturn { kickChatModeAnswer }`)()
+    const row = { slow_mode: true }
+    const r = await kickChatModeAnswer({ ok: true, status: 200, text: async () => JSON.stringify(row) })
+    expect(r).toEqual({ ok: true, row })
     const C = readFileSync(join(ROOT, 'src', 'content', 'content.js'), 'utf8')
-    expect(C).toContain('sendResponse({ ok: true, row })')
+    expect(C).toContain('kickChatModeAnswer')
   })
   test('composer refuses unique-chat on a kick-only channel instead of no-oping', () => {
     expect(INPUT).toContain('mc_input_mode_kick_unsupported')

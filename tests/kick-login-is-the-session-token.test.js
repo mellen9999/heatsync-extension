@@ -10,6 +10,7 @@ import { bgSource } from './bg-src.js'
  */
 const BG = bgSource()
 const WIRE = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'kick-send-wire.js'), 'utf8')
+const MOD_WIRE = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'kick-mod-wire.js'), 'utf8')
 const CONTENT = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.js'), 'utf8')
 const carve = (from, to) => BG.slice(BG.indexOf(from), BG.indexOf(to, BG.indexOf(from)))
 
@@ -45,8 +46,9 @@ describe('no gate reads the XSRF cookie as the login', () => {
   })
   test('the X-XSRF-TOKEN header is set only when the cookie came along', () => {
     expect(CONTENT).not.toMatch(/'X-XSRF-TOKEN': decodeURIComponent/)
-    // chat mode + mod relays here; the send's headers are built in the shared wire file
-    expect(CONTENT.match(/if \(message\.xsrfToken\) \S+\['X-XSRF-TOKEN'\]/g).length).toBe(2)
+    // every kick call's headers are built in the shared wire files, none in the page relay
+    expect(CONTENT.match(/if \(message\.xsrfToken\) \S+\['X-XSRF-TOKEN'\]/g)).toBeNull()
+    expect(MOD_WIRE.match(/if \(message\.xsrfToken\) \S+\['X-XSRF-TOKEN'\]/g).length).toBe(2)
     expect(WIRE.match(/if \(message\.xsrfToken\) \S+\['X-XSRF-TOKEN'\]/g).length).toBe(1)
     expect(BG).toMatch(/if \(cookie\?\.value\) followHeaders\['X-XSRF-TOKEN'\]/)
   })

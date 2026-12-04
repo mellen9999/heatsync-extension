@@ -104,7 +104,12 @@ export function explainKickSendError(status, raw) {
   if (/subscri/.test(msg) && /only/.test(msg)) return 'subscribers-only — sub to chat here'
   if (/slow/.test(msg)) return 'slow mode — please wait a moment'
   if (status === 429 || /rate.?limit/.test(msg)) return 'kick rate limited — wait a moment'
-  if (status === 401 || status === 403 || /not authenticated|not logged in|unauthenticated|unauthorized/.test(msg)) {
+  if (
+    status === 401 ||
+    status === 403 ||
+    status === 419 ||
+    /not authenticated|not logged in|unauthenticated|unauthorized/.test(msg)
+  ) {
     return "you're not logged into kick (or your session expired)"
   }
   if (status >= 500) return `kick server error (${status})`

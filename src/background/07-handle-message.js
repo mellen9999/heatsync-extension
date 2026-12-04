@@ -1640,26 +1640,28 @@ async function handleMessage(message, sender, sendResponse) {
         // relevant session) over an arbitrary kick.com tab. The API call is
         // slug-parameterized and cookie-authed so any logged-in kick tab CAN
         // execute it, but a frozen/unrelated tab is a worse bet. Then the rest,
-        // health-ranked, then the hidden bridge tab when none can hear it
-        // (relayViaKickTab). The 12s deadline keeps a hung renderer from
+        // health-ranked, then this worker's own call when none can hear it
+        // (relayViaKickTab, never a kick window). The 12s deadline keeps a hung renderer from
         // hanging the mod command with no feedback: fail loud.
+        const relayMessage = {
+          type: 'kick_mod_relay',
+          action,
+          slug,
+          chatroomId,
+          web: webReq,
+          username: message.username || '',
+          durationMin: message.durationMin || 0,
+          reason: message.reason || '',
+          messageId: message.messageId || '',
+          xsrfToken: cookie?.value || '',
+          sessionToken: session?.value || '',
+        }
         sendResponse(
-          await relayViaKickTab(
-            {
-              type: 'kick_mod_relay',
-              action,
-              slug,
-              chatroomId,
-              web: webReq,
-              username: message.username || '',
-              durationMin: message.durationMin || 0,
-              reason: message.reason || '',
-              messageId: message.messageId || '',
-              xsrfToken: cookie?.value || '',
-              sessionToken: session?.value || '',
-            },
-            { prefer: (t) => (t.url || '').toLowerCase().includes(`/${slug}`), deadlineMs: 12000 },
-          ),
+          await relayViaKickTab(relayMessage, {
+            prefer: (t) => (t.url || '').toLowerCase().includes(`/${slug}`),
+            deadlineMs: 12000,
+            direct: () => kickModDirect(relayMessage),
+          }),
         )
       } catch (e) {
         log('kick_mod_action error:', e.message)

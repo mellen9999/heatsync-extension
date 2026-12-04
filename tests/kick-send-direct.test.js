@@ -1,83 +1,34 @@
 /**
- * A kick send with no kick tab open goes straight from the service worker, not
- * through the hidden bridge window (a kick.com/privacy-policy popup per send).
- * The bridge stays as the fallback, and only for a send that provably did not
- * land: a fetch that threw before any answer, or a 401/403/419. A 2xx, a 429,
- * a slow-mode or any other 4xx/5xx answer is returned as is: retrying a send
- * that may have landed would post it twice.
+ * A kick send with no kick tab open goes straight from the service worker.
+ * Kick has no bridge window any more (it used to be a kick.com/privacy-policy
+ * popup per send): whatever the direct call meets, nothing is opened. One fetch,
+ * never repeated: a 2xx, a 429, slow mode, a 400, a 5xx and a timeout are the
+ * answer (the post may be in chat); a 401/403/419 is kick's own sign-in answer;
+ * only a fetch that threw a TypeError (no answer at all) reads as "sign in".
  *
- * The real send code is carved out of the background parts (with the shared
- * wire helpers) and run against a fake browser + a scripted fetch. Tokens here
- * are placeholders.
+ * The real send code is carved out of the background parts (tests/kick-direct-world.js)
+ * and run against a fake browser + a scripted fetch.
  */
 
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bgLibSource, bgSource } from './bg-src.js'
-
-const SRC = bgSource()
-function carve(from, to) {
-  const a = SRC.indexOf(from)
-  const b = SRC.indexOf(to, a)
-  if (a < 0 || b < a) throw new Error(`carve: ${from} … ${to} not found — a part moved`)
-  return SRC.slice(a, b)
-}
-const KICK = carve('function rankKickRelayTabs', 'const kickChatroomIdCache')
-const PROGRAM = `${bgLibSource()}\nconst TAB_BRIDGE_MARK = '#hs-bridge'\nconst KICK_BRIDGE_KEY = 'kick'\n${KICK}\nreturn { sendKickMessageViaTab }`
-
-/**
- * A world with no kick tab (or the tabs given). `fetchFn(url, init)` answers the
- * direct post; `bridge.deliver` answers when the bridge opens.
- */
-function world({ tabs = [], fetchFn, xsrf = true } = {}) {
-  const bridgeCalls = []
-  const fetches = []
-  const tabMessages = []
-  const browser = {
-    cookies: {
-      get: async ({ name }) => (name === 'XSRF-TOKEN' ? (xsrf ? { value: 'x%20s' } : null) : { value: 's%20t' }),
-    },
-    tabs: {
-      query: async () => tabs.map((t) => ({ status: 'complete', ...t })),
-      sendMessage: async (id, msg) => {
-        tabMessages.push({ id, msg })
-        const t = tabs.find((x) => x.id === id)
-        return t.onMessage ? t.onMessage(msg) : undefined
-      },
-    },
-  }
-  const kickBridge = {
-    adopt() {},
-    deliver: async (_key, message) => {
-      bridgeCalls.push(message)
-      return { answer: { ok: true, via: 'bridge' } }
-    },
-  }
-  const fakeFetch = async (url, init) => {
-    fetches.push({ url, init })
-    return fetchFn(url, init)
-  }
-  const api = new Function('browser', 'kickBridge', 'fetch', 'log', PROGRAM)(browser, kickBridge, fakeFetch, () => {})
-  return { ...api, bridgeCalls, fetches, tabMessages }
-}
-
-const reply = (status, body) => async () =>
-  new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
+import { bgLibSource } from './bg-src.js'
+import { reply, world } from './kick-direct-world.js'
 
 describe('kick send, no kick tab: straight from the service worker', () => {
-  test('a 2xx is the answer: ok, the posted id + login, bridge never opened', async () => {
+  test('a 2xx is the answer: ok, the posted id + login, nothing opened', async () => {
     const w = world({ fetchFn: reply(200, { data: { id: 'm1', sender: { username: 'me' } } }) })
     const r = await w.sendKickMessageViaTab(555, 'hello')
     expect(r).toEqual({ ok: true, messageId: 'm1', username: 'me' })
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.opened.length).toBe(0)
     expect(w.fetches.length).toBe(1)
   })
 
   test('a 2xx with an unreadable body is still ok', async () => {
     const w = world({ fetchFn: reply(200, 'not json') })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: true })
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.opened.length).toBe(0)
   })
 
   test('same url, method, headers and body the page relay sends', async () => {
@@ -115,53 +66,54 @@ describe('kick send, no kick tab: straight from the service worker', () => {
     })
   })
 
-  test('logged out: answered before any fetch or bridge', async () => {
-    const w = world({ fetchFn: reply(200, {}) })
-    const noLogin = new Function('browser', 'kickBridge', 'fetch', 'log', PROGRAM)(
-      { cookies: { get: async () => null }, tabs: { query: async () => [] } },
-      {},
-      w.fetches.push.bind(w.fetches),
-      () => {},
-    )
-    expect(await noLogin.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: false, error: 'kick_not_logged_in' })
-    expect(w.fetches.length).toBe(0)
+  test('logged out: answered before any fetch or window', async () => {
+    const bare = world({ fetchFn: reply(200, {}) })
+    bare.browser.cookies.get = async () => null
+    expect(await bare.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: false, error: 'kick_not_logged_in' })
+    expect(bare.fetches.length).toBe(0)
+    expect(bare.opened.length).toBe(0)
   })
 })
 
-describe('kick send: the bridge is used only when the send provably did not land', () => {
+describe('kick send: never a window, never a second post', () => {
   for (const status of [401, 403, 419]) {
-    test(`${status} → the bridge carries it once`, async () => {
+    test(`${status} → kick's own sign-in answer, one fetch, nothing opened`, async () => {
       const w = world({ fetchFn: reply(status, '{"message":"nope"}') })
       const r = await w.sendKickMessageViaTab(555, 'hello')
-      expect(r).toEqual({ ok: true, via: 'bridge' })
+      expect(r).toEqual({
+        ok: false,
+        error: "you're not logged into kick (or your session expired)",
+        status,
+        code: null,
+      })
       expect(w.fetches.length).toBe(1)
-      expect(w.bridgeCalls.length).toBe(1)
-      expect(w.bridgeCalls[0]).toMatchObject({ type: 'kick_send_relay', channelId: 555, content: 'hello' })
+      expect(w.opened.length).toBe(0)
     })
   }
 
-  test('fetch threw before any answer (network / cors) → the bridge carries it once', async () => {
+  test('fetch threw before any answer (network / cors) → the sign-in prompt, nothing opened', async () => {
     const w = world({
       fetchFn: async () => {
         throw new TypeError('Failed to fetch')
       },
     })
-    expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: true, via: 'bridge' })
+    expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: false, error: 'kick_not_logged_in' })
     expect(w.fetches.length).toBe(1)
-    expect(w.bridgeCalls.length).toBe(1)
+    expect(w.opened.length).toBe(0)
   })
 
-  test('a timeout may have landed: answered "timeout", bridge NOT used', async () => {
+  test('a timeout may have landed: answered "timeout", one fetch, nothing opened', async () => {
     const w = world({
       fetchFn: async () => {
         throw new DOMException('timed out', 'TimeoutError')
       },
     })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: false, error: 'timeout' })
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.fetches.length).toBe(1)
+    expect(w.opened.length).toBe(0)
   })
 
-  test('429 / slow mode → the error comes back, bridge NOT used', async () => {
+  test('429 / slow mode → the error comes back, one fetch', async () => {
     const w = world({ fetchFn: reply(429, '{"message":"Slow mode is enabled, please wait"}') })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({
       ok: false,
@@ -169,10 +121,11 @@ describe('kick send: the bridge is used only when the send provably did not land
       status: 429,
       code: null,
     })
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.fetches.length).toBe(1)
+    expect(w.opened.length).toBe(0)
   })
 
-  test('a 400 with a kick error body is mapped like the tab path, bridge NOT used', async () => {
+  test('a 400 with a kick error body is mapped like the tab path', async () => {
     const w = world({ fetchFn: reply(400, '{"message":"INVALID_EMOTE_ERROR"}') })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({
       ok: false,
@@ -180,10 +133,10 @@ describe('kick send: the bridge is used only when the send provably did not land
       status: 400,
       code: 'invalid_emote',
     })
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.fetches.length).toBe(1)
   })
 
-  test('a 5xx may have landed: returned, bridge NOT used', async () => {
+  test('a 5xx may have landed: returned as is', async () => {
     const w = world({ fetchFn: reply(502, 'bad gateway') })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({
       ok: false,
@@ -191,14 +144,8 @@ describe('kick send: the bridge is used only when the send provably did not land
       status: 502,
       code: null,
     })
-    expect(w.bridgeCalls.length).toBe(0)
-  })
-
-  test('a landed send is never repeated: one fetch, one answer, however many sends', async () => {
-    const w = world({ fetchFn: reply(200, { data: { id: 'm1' } }) })
-    await w.sendKickMessageViaTab(555, 'one')
     expect(w.fetches.length).toBe(1)
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.opened.length).toBe(0)
   })
 })
 
@@ -210,7 +157,7 @@ describe('kick send with a kick tab open: unchanged, the tab does it', () => {
     })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: true, via: 'tab' })
     expect(w.fetches.length).toBe(0)
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.opened.length).toBe(0)
   })
 
   test('a tab that took the message and failed: no direct send, no bridge (it may have landed)', async () => {
@@ -229,7 +176,7 @@ describe('kick send with a kick tab open: unchanged, the tab does it', () => {
     const r = await w.sendKickMessageViaTab(555, 'hello')
     expect(r.ok).toBe(false)
     expect(w.fetches.length).toBe(0)
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.opened.length).toBe(0)
   })
 
   test('a tab that never saw it (no listener): the direct send takes over', async () => {
@@ -247,7 +194,7 @@ describe('kick send with a kick tab open: unchanged, the tab does it', () => {
     })
     expect((await w.sendKickMessageViaTab(555, 'hello')).ok).toBe(true)
     expect(w.fetches.length).toBe(1)
-    expect(w.bridgeCalls.length).toBe(0)
+    expect(w.opened.length).toBe(0)
   })
 })
 

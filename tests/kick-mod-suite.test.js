@@ -99,17 +99,18 @@ describe('background request builder', () => {
   })
 })
 
-describe('relay guard (the kick.com tab)', () => {
-  const relay = carve(CONTENT, 'if (message.web) {', "if (message.action === 'ban') {")
+describe('relay guard (kick-mod-wire.js, shared by the kick.com tab and the service worker)', () => {
+  const WIRE = read('src', 'lib', 'kick-mod-wire.js')
+  const wire = new Function(`${WIRE.replace(/^export\s+/gm, '')}; return { kickModRequest, explainKickMod }`)()
+  const SESSION = { sessionToken: 's%20t', xsrfToken: 'x' }
+  const ok = (url, method = 'GET', session = SESSION) =>
+    !('error' in wire.kickModRequest({ action: 'words_get', web: { method, url }, ...session }))
   test('only GET/PUT to the three web.kick.com chat routes, and only with a bearer', () => {
-    expect(relay).toContain("(w.method !== 'GET' && w.method !== 'PUT')")
-    expect(relay).toContain('!message.sessionToken')
-    const re = relay.match(/!\/(\^https[^\n]+\$)\/\.test/)?.[1]
-    const rx = new RegExp(re.replace(/\\\//g, '/'))
-    const ok = (u) => rx.test(u)
     expect(ok('https://web.kick.com/api/v1/channels/668/chat/banned-words')).toBe(true)
-    expect(ok('https://web.kick.com/api/v1/channels/668/chat/moderation-rules')).toBe(true)
+    expect(ok('https://web.kick.com/api/v1/channels/668/chat/moderation-rules', 'PUT')).toBe(true)
     expect(ok('https://web.kick.com/api/v1/channels/668/chat/active-chatters')).toBe(true)
+    expect(ok('https://web.kick.com/api/v1/channels/668/chat/banned-words', 'POST')).toBe(false)
+    expect(ok('https://web.kick.com/api/v1/channels/668/chat/banned-words', 'GET', {})).toBe(false)
     expect(ok('https://evil.example/api/v1/channels/668/chat/banned-words')).toBe(false)
     expect(ok('https://web.kick.com.evil.example/api/v1/channels/668/chat/banned-words')).toBe(false)
     expect(ok('https://web.kick.com/api/v1/channels/668/settings')).toBe(false)
@@ -117,16 +118,22 @@ describe('relay guard (the kick.com tab)', () => {
   })
 
   test('it sends the bearer only, no cookies, and keeps 401/403/429 plain', () => {
-    expect(relay).toContain("'x-app-platform': 'web'")
-    expect(relay).not.toContain("credentials: 'include'")
-    expect(relay).not.toContain('X-XSRF-TOKEN')
-    const fn = carve(CONTENT, 'function explainKickMod(status)', '// Kick mod relay')
-    const explain = new Function(`${fn}; return explainKickMod`)()
-    expect(explain(401)).toContain('not a mod')
-    expect(explain(403)).toContain('not a mod')
-    expect(explain(429)).toContain('rate limited')
-    expect(explain(503)).toContain('server error')
-    expect(explain(400)).toBe('')
+    const req = wire.kickModRequest({
+      action: 'words_get',
+      web: { method: 'GET', url: 'https://web.kick.com/api/v1/channels/668/chat/banned-words' },
+      ...SESSION,
+    })
+    expect(req.init.headers).toEqual({
+      Accept: 'application/json',
+      Authorization: 'Bearer s t',
+      'x-app-platform': 'web',
+    })
+    expect(req.init.credentials).toBeUndefined()
+    expect(wire.explainKickMod(401)).toContain('not a mod')
+    expect(wire.explainKickMod(403)).toContain('not a mod')
+    expect(wire.explainKickMod(429)).toContain('rate limited')
+    expect(wire.explainKickMod(503)).toContain('server error')
+    expect(wire.explainKickMod(400)).toBe('')
   })
 })
 

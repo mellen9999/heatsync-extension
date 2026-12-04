@@ -2,9 +2,10 @@
  * The page side of the tab bridge (see tab-bridge.test.js for the background
  * side). Background opens a hidden tab at `<page>#hs-bridge` to ride a send on:
  *
- *   - the kick content script must answer `kick_bridge_ping` once its relays are
- *     listening (that is the ready signal background waits for);
- *   - nothing else may wake up there — no prepaint black bar (early-layout), no
+ *   - kick has no bridge any more (its calls go from an open tab or the service
+ *     worker), so the kick content script answers no ping; a leftover kick bridge
+ *     window from an older build still stays silent until the sweep closes it;
+ *   - nothing may wake up on a bridge page — no prepaint black bar (early-layout), no
  *     multichat boot (main.js), because nobody is meant to see that tab and a
  *     booted overlay rebinds the real tab's live feed.
  *
@@ -89,55 +90,10 @@ describe('early-layout on a bridge tab', () => {
   })
 })
 
-describe('kick content script ping', () => {
-  function extractFn(src, name) {
-    const start = src.indexOf(`function ${name}(`)
-    if (start === -1) throw new Error(`extractFn: "${name}" not found — source drifted`)
-    return src.slice(start, src.indexOf('\n  }', start) + 4)
-  }
-  const block = CONTENT.slice(
-    CONTENT.indexOf('function _onMessageKickPing('),
-    CONTENT.indexOf('// Debounce reprocessing so rapid emote updates'),
-  )
-  const mount = (hostname) => {
-    const listeners = []
-    const chrome = {
-      runtime: {
-        onMessage: {
-          addListener: (fn) => listeners.push(fn),
-          removeListener: (fn) => listeners.splice(listeners.indexOf(fn) >>> 0, 1),
-        },
-      },
-    }
-    new Function('chrome', 'window', block)(chrome, { location: { hostname } })
-    return listeners
-  }
-  const ask = (listeners, message) => {
-    const out = []
-    for (const fn of listeners) fn(message, {}, (r) => out.push(r))
-    return out
-  }
-
-  test('answers the ready ping on kick, and only that message', () => {
-    const l = mount('kick.com')
-    expect(l.length).toBe(1)
-    expect(ask(l, { type: 'kick_bridge_ping' })).toEqual([{ ok: true }])
-    expect(ask(l, { type: 'kick_send_relay' })).toEqual([])
-  })
-
-  test('a non-kick page never listens', () => {
-    expect(mount('www.twitch.tv').length).toBe(0)
-  })
-
-  test('registered after every relay it vouches for', () => {
-    const at = (name) => CONTENT.indexOf(`chrome.runtime.onMessage.addListener(${name})`)
-    const ping = at('_onMessageKickPing')
-    expect(ping).toBeGreaterThan(0)
-    for (const relay of ['_onMessageKickRelay', '_onMessageKickChatMode', '_onMessageKickModRelay']) {
-      expect(at(relay)).toBeGreaterThan(0)
-      expect(at(relay)).toBeLessThan(ping)
-    }
-    expect(extractFn(CONTENT, '_onMessageKickPing')).toContain("'kick_bridge_ping'")
+describe('kick has no bridge page to wake', () => {
+  test('the kick content script answers no ready ping: nothing opens a kick bridge any more', () => {
+    expect(CONTENT).not.toContain('kick_bridge_ping')
+    expect(CONTENT).not.toContain('_onMessageKickPing')
   })
 })
 

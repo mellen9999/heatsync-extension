@@ -3,9 +3,10 @@
 const kickChannelIdCache = new Map()
 const KICK_CHANNEL_ID_CACHE_MAX = 200
 
-// Failures we never retry — they're user-actionable, not transient. A bridge tab
-// that never answered already waited its full window; the toast's retry is the
-// user's call, not three more silent waits.
+// Failures we never retry — they're user-actionable, not transient; the toast's
+// retry is the user's call, not three more silent waits. (no_kick_tab and
+// kick_bridge_timeout are codes of the kick bridge window that no longer exists;
+// kept so an older worker's answer still stops cleanly.)
 const KICK_FATAL_SEND_ERRORS = new Set([
   'no_channel',
   'no_kick_tab',
@@ -25,11 +26,9 @@ const KICK_FATAL_SEND_ERRORS = new Set([
 // the first attempt "dead"; it doesn't, and the guarantee was fiction. A
 // timeout now returns unconfirmed and stops, and the user decides.
 //
-// Sized for the cold path too: with no kick tab open background opens a hidden
-// one and waits for its page (up to 9s, twice if the user closes it mid-wait)
-// BEFORE the 10s POST starts. A sentinel under that sum would call a send that
-// is still on its way "unconfirmed". Background answers long before this on every
-// normal path — it only fires if the service worker itself went away.
+// Background answers long before this on every normal path (an open tab or the
+// worker's own post, 10s at most) — it only fires if the service worker itself
+// went away.
 const KICK_SEND_TIMEOUT_MS = 30000
 const KICK_SEND_RETRY_BACKOFF_MS = [750, 1500]
 // what a fetch that never reached kick says (chrome, firefox, safari); see sendKickMessage
@@ -208,7 +207,7 @@ async function setKickChatMode(slug, mode, value) {
   const resp = await safeSendMessage({ type: 'kick_set_chat_mode', chatroomId, body })
   if (!resp?.ok) {
     // the toast shows this text as is — a relay code gets its words here
-    const words = { kick_bridge_timeout: 'mc_notif_r_kick_bridge_timeout', no_kick_tab: 'mc_notif_r_no_kick_tab' }
+    const words = { kick_not_logged_in: 'mc_notif_r_kick_not_logged_in' }
     return { ok: false, error: (words[resp?.error] && t(words[resp.error])) || resp?.error || 'kick_set_failed' }
   }
   // Confirm against the row kick echoed back. A 200 alone proves nothing — the

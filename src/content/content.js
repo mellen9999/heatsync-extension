@@ -163,7 +163,6 @@
     } catch (_) {}
     try {
       chrome.runtime.onMessage.removeListener(_onMessageKickRelay)
-      chrome.runtime.onMessage.removeListener(_onMessageKickPing)
     } catch (_) {}
     try {
       chrome.storage.onChanged.removeListener(_onStorageChanged)
@@ -3532,30 +3531,10 @@
   // the tab's own cookies alongside the XSRF + bearer pair.
   function _onMessageKickChatMode(message, _sender, sendResponse) {
     if (message.type !== 'kick_chatmode_relay') return
-    const headers = { 'Content-Type': 'application/json' }
-    // kick dropped the XSRF cookie; send the header only when the cookie came along
-    if (message.xsrfToken) headers['X-XSRF-TOKEN'] = decodeURIComponent(message.xsrfToken)
-    if (message.sessionToken) headers.Authorization = `Bearer ${decodeURIComponent(message.sessionToken)}`
-    fetch(`https://kick.com/api/v1/chatrooms/${encodeURIComponent(message.chatroomId)}`, {
-      method: 'PUT',
-      headers,
-      credentials: 'include',
-      body: JSON.stringify(message.body || {}),
-      signal: AbortSignal.timeout(10000),
-    })
-      .then((r) =>
-        r.text().then((t) => {
-          let row = null
-          try {
-            row = JSON.parse(t)
-          } catch {}
-          // The PUT echoes the authoritative chatroom row — hand it back so the
-          // caller can confirm without a second (cached, stale) read.
-          if (r.ok) sendResponse({ ok: true, row })
-          else sendResponse({ ok: false, error: `${r.status}: ${t.slice(0, 160)}` })
-        }),
-      )
-      .catch((e) => sendResponse({ ok: false, error: e.message }))
+    // request and answer both come from kick-mod-wire.js, the file the service
+    // worker's direct call uses
+    const { url, init } = kickChatModeRequest(message)
+    fetch(url, init).then(kickChatModeAnswer, kickChatModeThrown).then(sendResponse)
     return true // async sendResponse
   }
   chrome.runtime.onMessage.removeListener(_onMessageKickChatMode)
@@ -3579,146 +3558,25 @@
     chrome.runtime.onMessage.addListener(_onMessageKickRelay)
   }
 
-  // A refused kick mod call in words a mod can act on; '' for anything else.
-  function explainKickMod(status) {
-    if (status === 401 || status === 403) return "you're not a mod on kick here (or your kick session expired)"
-    if (status === 404) return 'user or message not found on kick'
-    if (status === 429) return 'kick rate limited — wait a moment'
-    if (status >= 500) return `kick server error (${status})`
-    return ''
-  }
-
-  // Kick mod relay — ban / timeout / unban / delete-message.
-  // Runs on kick.com tab so X-XSRF-TOKEN + session cookies are same-origin.
+  // Kick mod relay — ban / timeout / unban / delete-message, and the web.kick.com
+  // routes. Runs on a kick.com tab so X-XSRF-TOKEN + session cookies are same-origin.
+  // Request, whitelist and answer all come from kick-mod-wire.js, the same file the
+  // service worker's direct call uses.
   function _onMessageKickModRelay(message, _sender, sendResponse) {
     if (message.type !== 'kick_mod_relay') return
-    const baseHeaders = {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    }
-    // kick dropped the XSRF cookie; send the header only when the cookie came along
-    if (message.xsrfToken) baseHeaders['X-XSRF-TOKEN'] = decodeURIComponent(message.xsrfToken)
-    // Same bearer requirement as kick_send_relay (2026-07 kick auth change).
-    if (message.sessionToken) baseHeaders.Authorization = `Bearer ${decodeURIComponent(message.sessionToken)}`
-    let url, method, body
-    const slug = encodeURIComponent(String(message.slug || ''))
-    const username = String(message.username || '').replace(/^@/, '')
-    if (message.web) {
-      // web.kick.com moderation (banned words, message-moderation levels,
-      // chatters). The background built this from a whitelist; the relay still
-      // refuses anything that is not that host + route. Kick's own client sends
-      // the bearer only (no xsrf, no cookies) to web.kick.com.
-      const w = message.web
-      if (
-        !message.sessionToken ||
-        (w.method !== 'GET' && w.method !== 'PUT') ||
-        !/^https:\/\/web\.kick\.com\/api\/v1\/channels\/\d+\/chat\/(?:banned-words|moderation-rules|active-chatters)$/.test(
-          w.url,
-        )
-      ) {
-        sendResponse({ ok: false, error: message.sessionToken ? 'unknown action' : 'kick_not_logged_in' })
-        return true
-      }
-      const headers = {
-        Accept: 'application/json',
-        Authorization: baseHeaders.Authorization,
-        'x-app-platform': 'web',
-      }
-      if (w.body) headers['Content-Type'] = 'application/json'
-      fetch(w.url, {
-        method: w.method,
-        headers,
-        body: w.body ? JSON.stringify(w.body) : undefined,
-        signal: AbortSignal.timeout(8000),
-      })
-        .then(async (r) => {
-          if (r.ok) {
-            const data = await r.json().catch(() => null)
-            sendResponse({ ok: true, data: data?.data ?? data ?? {} })
-          } else {
-            sendResponse({
-              ok: false,
-              status: r.status,
-              error: explainKickMod(r.status) || `kick refused it (${r.status})`,
-            })
-          }
-        })
-        .catch((e) =>
-          sendResponse({ ok: false, error: e.name === 'TimeoutError' ? 'kick request timed out' : e.message }),
-        )
+    const req = kickModRequest(message)
+    if ('error' in req) {
+      sendResponse({ ok: false, error: req.error })
       return true
     }
-    if (message.action === 'ban') {
-      url = `https://kick.com/api/v2/channels/${slug}/bans`
-      method = 'POST'
-      body = { banned_username: username, permanent: true }
-      if (message.reason) body.reason = message.reason
-    } else if (message.action === 'timeout') {
-      url = `https://kick.com/api/v2/channels/${slug}/bans`
-      method = 'POST'
-      body = {
-        banned_username: username,
-        permanent: false,
-        duration: Math.max(1, Math.floor(Number(message.durationMin) || 10)),
-      }
-      if (message.reason) body.reason = message.reason
-    } else if (message.action === 'unban') {
-      url = `https://kick.com/api/v2/channels/${slug}/bans/${encodeURIComponent(username)}`
-      method = 'DELETE'
-      body = null
-    } else if (message.action === 'delete') {
-      if (!message.chatroomId || !message.messageId) {
-        sendResponse({ ok: false, error: 'missing params' })
-        return true
-      }
-      url = `https://kick.com/api/v2/chatrooms/${encodeURIComponent(message.chatroomId)}/messages/${encodeURIComponent(message.messageId)}`
-      method = 'DELETE'
-      body = null
-    } else {
-      sendResponse({ ok: false, error: 'unknown action' })
-      return true
-    }
-    const init = {
-      method,
-      headers: baseHeaders,
-      credentials: 'include',
-      signal: AbortSignal.timeout(8000),
-    }
-    if (body) init.body = JSON.stringify(body)
-    // Translate the raw HTTP status into something a moderator can act on, instead
-    // of surfacing "403: {json blob}" in the toast.
-    const explain = (status, raw) => explainKickMod(status) || `${status}: ${String(raw || '').slice(0, 160)}`
-    fetch(url, init)
-      .then((r) => {
-        if (r.ok || r.status === 204) {
-          sendResponse({ ok: true })
-          return
-        }
-        r.text()
-          .then((t) => sendResponse({ ok: false, error: explain(r.status, t) }))
-          .catch(() => sendResponse({ ok: false, error: explain(r.status, '') }))
-      })
-      .catch((e) =>
-        sendResponse({ ok: false, error: e.name === 'TimeoutError' ? 'kick request timed out' : e.message }),
-      )
-    return true
+    fetch(req.url, req.init)
+      .then((r) => kickModAnswer(r, req.web), kickModThrown)
+      .then(sendResponse)
+    return true // async sendResponse
   }
   if (window.location.hostname.includes('kick.com')) {
     chrome.runtime.onMessage.removeListener(_onMessageKickModRelay)
     chrome.runtime.onMessage.addListener(_onMessageKickModRelay)
-  }
-
-  // Kick bridge ready signal. background opens a hidden kick.com tab when a send
-  // has none to ride and polls this until it answers. Registered AFTER the three
-  // relay listeners above, in the same synchronous pass, so an answer means send,
-  // chat-mode and mod relays are all listening.
-  function _onMessageKickPing(message, _sender, sendResponse) {
-    if (message.type !== 'kick_bridge_ping') return
-    sendResponse({ ok: true })
-  }
-  if (window.location.hostname.includes('kick.com')) {
-    chrome.runtime.onMessage.removeListener(_onMessageKickPing)
-    chrome.runtime.onMessage.addListener(_onMessageKickPing)
   }
 
   // Debounce reprocessing so rapid emote updates only trigger one pass

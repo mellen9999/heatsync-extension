@@ -398,7 +398,7 @@ const BG_PARTS = [
 ]
 // lib files the service worker shares with the page scripts, stripExports'd and put ahead of
 // the parts (one scope, so every part may read them). tests/bg-src.js mirrors this list.
-const BG_LIB = ['emote-tier.js', 'kick-send-wire.js']
+const BG_LIB = ['emote-tier.js', 'kick-send-wire.js', 'kick-mod-wire.js']
 let bgSourceCache = null
 function readBackgroundSource() {
   if (bgSourceCache != null) return bgSourceCache
@@ -842,6 +842,7 @@ const ENTRY_MODULES = {
   ],
   'content.js': [
     'lib/kick-send-wire.js',
+    'lib/kick-mod-wire.js',
     'multichat/filter-rules.js',
     'multichat/filter-rules-legacy.js',
     'content/native-filter-rules.js',

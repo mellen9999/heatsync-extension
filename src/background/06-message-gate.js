@@ -1,16 +1,16 @@
-// background part 6 of 11 — the tab bridge (yt + kick sends), the onMessage gate.
+// background part 6 of 11 — the tab bridge (youtube sends), the onMessage gate.
 // build.js concatenates src/background/* in BG_PARTS order into background.js (the service worker cannot import);
 // one scope, so a later part may read an earlier part's constants, never the reverse.
 
-// ========== TAB BRIDGE (youtube + kick sends) ==========
+// ========== TAB BRIDGE (youtube sends) ==========
 //
-// Some sends have no API usable at scale: YouTube's Data API is ~50 messages a
-// day per project, and kick's send route wants the cookies of a real kick.com
-// page. So a send drives a real, logged-in tab of that platform. When the user
-// has none open we silently open one in its own tiny popup window (never among
-// their tabs), wait for its content script to answer a ping, send, and keep it
-// for the next send: it inherits their login cookies, so a send "just works"
-// whenever they are signed in to that site in this browser. Idle bridges are
+// YouTube's Data API is ~50 messages a day per project, so a youtube send
+// drives a real, logged-in tab of youtube. When the user has none open we
+// silently open one in its own tiny popup window (never among their tabs), wait
+// for its content script to answer a ping, send, and keep it for the next send:
+// it inherits their login cookies, so a send "just works" whenever they are
+// signed in to youtube in this browser. Kick has no bridge: an open kick tab
+// takes the call, else the service worker makes it (03-identity-cosmetics.js). Idle bridges are
 // reaped by a sweep alarm.
 //
 // Why a small corner window and not a minimized one: a minimized window is
@@ -20,9 +20,9 @@
 // of the tab strip. If the window path cannot be made, or its page never
 // answers, we fall back ONCE to the old inactive pinned tab: never worse than before.
 //
-// One implementation, two configs (ytBridge, kickBridge). Per bridge:
-//   * the tab is keyed (yt: one per videoId, so a send can never land on the
-//     wrong stream; kick: one, any kick.com page carries any channel's send);
+// One implementation (ytBridge; kick has none, its calls go from the worker). Per bridge:
+//   * the tab is keyed (one per videoId, so a send can never land on the
+//     wrong stream);
 //   * concurrent callers for one key share ONE creation (racing creates each
 //     opened a bridge and orphaned the loser);
 //   * a tab the user closes mid-wait is replaced once, then we give up loudly;
@@ -36,7 +36,7 @@ const BRIDGE_WINDOW = { type: 'popup', focused: false, width: 280, height: 200, 
 
 // cfg: valid(key) → bool; urlFor(key); probe(tabId) → null (keep waiting) or a
 // verdict ({} = ready, { error, reason? } = present but not sendable);
-// query = the tabs.query url pattern the orphan sweep scans; readyMs; the three
+// query = the tabs.query url pattern the orphan sweep scans; the three
 // error codes callers already map to copy (invalidError, closedError, timeoutError).
 function createTabBridge(cfg) {
   const tabs = new Map() // key → tabId
@@ -103,7 +103,7 @@ function createTabBridge(cfg) {
   // the user closed it while we waited (say so rather than poll a corpse), or
   // null when it never answered in time.
   async function waitReady(tabId) {
-    const deadline = Date.now() + (cfg.readyMs || 12000)
+    const deadline = Date.now() + 12000
     while (Date.now() < deadline) {
       const verdict = await cfg.probe(tabId)
       if (verdict) return { tabId, ...verdict }
@@ -229,30 +229,19 @@ const ytBridge = createTabBridge({
   },
 })
 
-// Kick: any kick.com page can carry any channel's send (the relay fetches from
-// the page's own origin, with its cookies), so there is one bridge tab. A static
-// legal page: no player, no chat socket, nothing for kick's own app to boot.
-// Ready = its content script answered kick_bridge_ping, i.e. every kick relay
-// listener is registered. Logged-out is checked by the caller from cookies
-// before a tab is ever opened.
-const KICK_BRIDGE_KEY = 'kick'
-const kickBridge = createTabBridge({
-  valid: (key) => key === KICK_BRIDGE_KEY,
-  urlFor: () => `https://kick.com/privacy-policy${TAB_BRIDGE_MARK}`,
-  query: '*://*.kick.com/*',
-  invalidError: 'no_kick_tab',
-  closedError: 'no_kick_tab',
-  timeoutError: 'kick_bridge_timeout',
-  readyMs: 9000,
-  async probe(tabId) {
-    const ping = await browser.tabs.sendMessage(tabId, { type: 'kick_bridge_ping' }).catch(() => null)
-    return ping?.ok ? {} : null
-  },
-})
-
 // The alarm's one call: reap every idle bridge.
-function sweepBridgeTabs() {
-  return Promise.all([ytBridge.sweep(), kickBridge.sweep()])
+async function sweepBridgeTabs() {
+  await ytBridge.sweep()
+  await reapKickBridgeLeftovers()
+}
+
+// Kick has no bridge any more (its calls go from this worker, 03-identity-cosmetics.js);
+// a window an older build left open is closed on sight, never replaced.
+async function reapKickBridgeLeftovers() {
+  const left = await browser.tabs.query({ url: '*://kick.com/privacy-policy*' }).catch(() => [])
+  for (const t of left) {
+    if (t.id != null && (t.url || '').includes(TAB_BRIDGE_MARK)) await browser.tabs.remove(t.id).catch(() => {})
+  }
 }
 
 const YT_VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/

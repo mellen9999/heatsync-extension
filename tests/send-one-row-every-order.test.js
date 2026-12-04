@@ -349,7 +349,10 @@ describe('the duplicate paths, named', () => {
       plats: ['twitch', 'kick'],
       events: ['echo:twitch', 'echo:kick'],
     })
-    expect(r.d.witnessed).toEqual([['kick', r.d.legs.kick.id, expect.stringMatching(/^S-/)]])
+    expect(r.d.witnessed).toEqual([
+      ['twitch', r.d.legs.twitch.id, expect.stringMatching(/^S-/)],
+      ['kick', r.d.legs.kick.id, expect.stringMatching(/^S-/)],
+    ])
   })
 
   test('same for youtube, and a youtube echo that beats the twitch one is still the youtube leg', async () => {
@@ -359,7 +362,7 @@ describe('the duplicate paths, named', () => {
       plats: ['twitch', 'youtube'],
       events: ['echo:twitch', 'echo:youtube'],
     })
-    expect(a.d.witnessed.map((w) => w[0])).toEqual(['youtube'])
+    expect(a.d.witnessed.map((w) => w[0])).toEqual(['twitch', 'youtube'])
     const b = await run({
       kind: 'sender',
       host: 'twitch',

@@ -8896,9 +8896,11 @@ async function sendMessage(retry) {
     // below still carry the bare words.
     const kickPromise = sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId, restText)
     const twitchPromise = sendToTwitch
-      ? getTwitchAuthTokenAsync().then(({ token: tok, username: twitchNick }) =>
-          sendIrcMessage(twitchName, twitchText, tok, twitchReplyId, twitchNick),
-        )
+      ? getTwitchAuthTokenAsync().then(async ({ token: tok, username: twitchNick }) => {
+          const r = await sendIrcMessage(twitchName, twitchText, tok, twitchReplyId, twitchNick)
+          if (r === true) hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))
+          return r
+        })
       : Promise.resolve(null)
 
     // Best-effort YouTube — fire alongside Kick/Twitch so a triple-link
@@ -8928,7 +8930,6 @@ async function sendMessage(retry) {
         // silently (no red border, no retry notif, just a no_echo warning
         // 20s later).
         const twitchSent = twitchResult === true
-        if (twitchSent) hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))
         const twitchOk = twitchSent || twitchResult === null
         // 'queued' = IRC was offline, message stuffed in send-queue for next
         // reconnect (could be never). Treat as a visible yellow cue, not silent

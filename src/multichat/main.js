@@ -1086,12 +1086,11 @@ async function init() {
     // identical line through instead of eating the credit of our own echo.
     // our own line, and a send of these words is tracked with its id: the line is that send, known now.
     // The fold does not wait for the server's chat:origin (kick and youtube note theirs the same way)
+    // and filed with the server like kick's: the server's own witness needs the send's tag to beat the
+    // echo, and a late one (a slow kick leg) left the twitch leg with no durable origin at all
     if (isSelf(msg, 'twitch')) {
       const sid = peekSentId(msg.text, 0, msg.id, 0, 'twitch')
-      if (sid) {
-        hsOriginNote('twitch', msg.id, sid)
-        hsOriginRepaint()
-      }
+      if (sid) hsWitnessOwnEcho('twitch', msg.channel, msg.id, sid, msg.text)
     }
     // the buffer keeps the dropped copy: a render folds it into the row on screen, which takes its
     // badges when it has none (merged-tab.js). A quiet chat has no render coming, so ask for one

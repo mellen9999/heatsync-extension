@@ -111,8 +111,8 @@ test('twitch is tagged only where the socket write succeeded', () => {
     'restText, twitchName, _sendId, lawStored(shipped.refs)',
     'restText, targetChannel, _sendId, lawStored(shipped.refs)',
   ])
-  // dual path: inside `if (twitchSent)`; twitch-only path: inside `if (result === true)`
-  expect(INPUT).toContain('if (twitchSent) hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))')
+  // dual path: inside the twitch leg's own `if (r === true)` (it does not wait for kick); twitch-only path: inside `if (result === true)`
+  expect(INPUT).toContain('if (r === true) hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))')
   const only = INPUT.indexOf('hsTagTwitchSend(restText, targetChannel, _sendId, lawStored(shipped.refs))')
   expect(INPUT.slice(only - 200, only)).toContain('if (result === true) {')
 })

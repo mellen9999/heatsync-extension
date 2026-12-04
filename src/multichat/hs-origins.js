@@ -166,14 +166,15 @@ function hsTagTwitchSend(text, channel, sendId, refs) {
   })
 }
 
-// Kick and youtube are sent browser → platform, also unseen by the server. Their own echo
-// carries the real message id: record it (the same POST the site makes). Callers pass only
-// an echo that is provably ours; once per message id.
+// Kick and youtube are sent browser → platform, also unseen by the server, and twitch's server witness
+// needs the send's tag to arrive first. Their own echo carries the real message id: record it (the same
+// POST the site makes). Callers pass only an echo that is provably ours; once per message id.
 const hsWitnessed = new Set()
-// kick has no server witness for a browser send: its echo is the one place the line's refs can be
-// filed from (the server re-checks them against `text`). youtube's are filed by the poller only.
+// kick has no server witness for a browser send, and twitch's own witness can miss when the tag lands
+// after the echo: either echo is a place the line's refs can be filed from (the server re-checks them
+// against `text`, and the first writer wins). youtube's are filed by the poller only.
 function hsWitnessRefs(platform, text) {
-  if (platform !== 'kick' || !text || typeof peekSentRefs !== 'function') return null
+  if (platform === 'youtube' || !text || typeof peekSentRefs !== 'function') return null
   const sent = peekSentRefs(text)
   const refs = sent && lawStored(sent.refs)
   return refs ? { refs, text: sent.text } : null
@@ -209,9 +210,7 @@ function hsKickSendAck(slug, ack, sendId, text) {
   if (ack?.username) setSelfKickName(ack.username)
   if (sendId && typeof noteKickReply === 'function') noteKickReply(sendId, !!ack?.messageId)
   if (!ack?.messageId || !sendId) return
-  hsOriginNote('kick', ack.messageId, sendId)
-  hsWitnessOwnEcho('kick', String(slug).toLowerCase(), ack.messageId, sendId, text)
-  hsOriginRepaint()
+  hsWitnessOwnEcho('kick', slug, ack.messageId, sendId, text) // lowercases the room, notes the stamp, repaints
   // the echo may have landed first and been drawn: ask for the render that folds it now the stamp exists
   if (typeof scheduleMergedRender === 'function') scheduleMergedRender()
 }

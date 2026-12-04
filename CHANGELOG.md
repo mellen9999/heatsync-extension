@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.177] — 2026-12-04
+
+### fixed
+- **kick commands never open kick's privacy page** — `/unban`, `/ban`, timeouts, deletes, chat modes and sends now go straight out from the extension, with or without a kick tab open. If kick won't take one, you get a plain message to sign in at kick.com, not a popup.
+
 ## [1.7.176] — 2026-12-04
 
 ### changed

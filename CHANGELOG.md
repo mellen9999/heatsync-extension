@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.176] — 2026-12-04
+
+### changed
+- **youtube is drawn in plain white, not red** — the [Y] mark, the send tag and the youtube buttons follow the site's neutral look; a youtube chatter's name no longer defaults to red.
+
 ## [1.7.175] — 2026-12-04
 
 ### fixed

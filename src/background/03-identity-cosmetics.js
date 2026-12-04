@@ -424,7 +424,14 @@ async function askKickTab(tabId, message, deadlineMs) {
 // saw it (discarded, pre-reload, signed-in-elsewhere pages) — the bridge tab
 // carries it, opened on demand. A tab that took the message and then failed
 // is NOT retried through the bridge: the post may be done.
-async function relayViaKickTab(message, { prefer = null, deadlineMs = 0 } = {}) {
+//
+// direct (optional) is the route before the bridge: an async () => answer, or
+// null when it provably did not deliver. Only then does the bridge open.
+/**
+ * @param {any} message
+ * @param {{prefer?: ((tab: any) => boolean) | null, deadlineMs?: number, direct?: (() => Promise<any>) | null}} [opts]
+ */
+async function relayViaKickTab(message, { prefer = null, deadlineMs = 0, direct = null } = {}) {
   let ranked = rankKickRelayTabs(await browser.tabs.query({ url: '*://*.kick.com/*' }).catch(() => []))
   const first = prefer ? ranked.find(prefer) : null
   if (first) ranked = [first, ...ranked.filter((t) => t !== first)]
@@ -440,6 +447,10 @@ async function relayViaKickTab(message, { prefer = null, deadlineMs = 0 } = {}) 
     if (!r.unreached) mayHaveLanded = true
   }
   if (mayHaveLanded) return { ok: false, error: lastError }
+  if (direct) {
+    const answer = await direct()
+    if (answer) return answer
+  }
   try {
     const sent = await kickBridge.deliver(KICK_BRIDGE_KEY, message)
     if (sent.bridge) return { ok: false, error: sent.bridge.error || 'no_kick_tab' }
@@ -452,9 +463,12 @@ async function relayViaKickTab(message, { prefer = null, deadlineMs = 0 } = {}) 
 // Send a Kick chat message via a kick.com tab's session cookies. Any kick.com
 // tab works as the messaging origin — the send is parameterized by channelId
 // + XSRF token, not by which channel the tab happens to be viewing. With none
-// open the hidden bridge tab (kickBridge, 06-message-gate.js) stands in. Shared
-// by the kick_send_message runtime-message handler and the kick:relay_send ws
-// path.
+// open the send goes straight from here (same request, same answer mapping as
+// the tab: kick-send-wire.js); only a send that provably did not land (a throw
+// before any answer, or 401/403/419) falls back to the hidden bridge tab
+// (kickBridge, 06-message-gate.js). Any other answer, a slow-mode 429 included,
+// is final: the post may be in chat. Shared by the kick_send_message
+// runtime-message handler and the kick:relay_send ws path.
 async function sendKickMessageViaTab(channelId, content, reply = null) {
   if (!channelId || !content) return { ok: false, error: 'missing params' }
   // Kick's send API demands Authorization: Bearer <session_token> (2026-07);
@@ -462,14 +476,33 @@ async function sendKickMessageViaTab(channelId, content, reply = null) {
   // answered here, before any tab is opened for a send that cannot land.
   const { cookie, session, signedIn } = await readKickSession()
   if (!signedIn) return { ok: false, error: 'kick_not_logged_in' }
-  return relayViaKickTab({
+  const message = {
     type: 'kick_send_relay',
     channelId,
     content,
     reply: reply || null,
     xsrfToken: cookie?.value || '',
     sessionToken: session?.value || '',
-  })
+  }
+  return relayViaKickTab(message, { direct: () => sendKickDirect(message) })
+}
+
+// The send from the service worker. null = it provably did not land (a fetch
+// that threw before any answer, or kick refusing the login): the caller may
+// try the bridge. Anything else is the answer, final.
+async function sendKickDirect(message) {
+  const { url, init } = kickSendRequest(message)
+  let r
+  try {
+    r = await fetch(url, init)
+  } catch (e) {
+    // a TypeError is a network/cors failure with no answer: never sent. A timeout or abort is not.
+    return e?.name === 'TypeError' ? null : kickSendThrown(e)
+  }
+  const answer = await kickSendAnswer(r)
+  // kick refusing the login (401/403/419) is the only answer that provably means not delivered; a
+  // 2xx, a 429, slow mode or any other body may mean it is already in chat
+  return !answer.ok && [401, 403, 419].includes(Number(answer.status)) ? null : answer
 }
 
 // Kick chat modes — PUT /api/v1/chatrooms/<chatroomId>. Route discovered

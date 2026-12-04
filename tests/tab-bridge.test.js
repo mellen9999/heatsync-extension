@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, test } from 'bun:test'
-import { bgSource } from './bg-src.js'
+import { bgLibSource, bgSource } from './bg-src.js'
 
 const SRC = bgSource()
 function carve(from, to) {
@@ -20,7 +20,7 @@ function carve(from, to) {
 }
 const BRIDGE = carve('const TAB_BRIDGE_MARK', '// ========== COSMETICS')
 const KICK = carve('function rankKickRelayTabs', 'const kickChatroomIdCache')
-const PROGRAM = `${BRIDGE}\n${KICK}\nreturn { kickBridge, ytBridge, sendKickMessageViaTab, setKickChatModeViaTab, relayViaKickTab, sendYoutubeChat, sweepBridgeTabs, TAB_BRIDGE_MARK }`
+const PROGRAM = `${bgLibSource()}\n${BRIDGE}\n${KICK}\nreturn { kickBridge, ytBridge, sendKickMessageViaTab, setKickChatModeViaTab, relayViaKickTab, sendYoutubeChat, sweepBridgeTabs, TAB_BRIDGE_MARK }`
 
 const realSetTimeout = globalThis.setTimeout
 const KICK_URL = 'https://kick.com/privacy-policy#hs-bridge'
@@ -164,7 +164,18 @@ function world({
     return realSetTimeout(fn, 0)
   }
   const FakeDate = { now: () => clock.t }
-  const api = new Function('browser', 'log', 'setTimeout', 'Date', PROGRAM)(browser, () => {}, fakeSetTimeout, FakeDate)
+  // no direct route here: the service worker's own post fails like a blocked origin, so these
+  // bridge tests keep exercising the bridge (kick-send-direct.test.js covers the direct send)
+  const noDirect = async () => {
+    throw new TypeError('Failed to fetch')
+  }
+  const api = new Function('browser', 'log', 'setTimeout', 'Date', 'fetch', PROGRAM)(
+    browser,
+    () => {},
+    fakeSetTimeout,
+    FakeDate,
+    noDirect,
+  )
   return { ...api, browser, tabs, created, removed, sent, clock, addTab, wins, focusLog, onCreate }
 }
 

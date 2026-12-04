@@ -12,19 +12,11 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const CONTENT = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.js'), 'utf8')
-
-function extractFn(src, name) {
-  const marker = `function ${name}(`
-  const start = src.indexOf(marker)
-  if (start === -1) throw new Error(`extractFn: "${name}" not found — source drifted`)
-  const end = src.indexOf('\n  }', start)
-  return src.slice(start, end + 4)
-}
+// the one wire file both the page relay and the service worker carry (build.js)
+const WIRE = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'kick-send-wire.js'), 'utf8')
 
 const { explainKickSendError, kickSendErrorCode } = new Function(
-  `${extractFn(CONTENT, 'explainKickSendError')}
-   ${extractFn(CONTENT, 'kickSendErrorCode')}
+  `${WIRE.replace(/^export\s+/gm, '')}
    return { explainKickSendError, kickSendErrorCode }`,
 )()
 

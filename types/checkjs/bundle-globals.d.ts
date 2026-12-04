@@ -222,6 +222,7 @@ declare const escapeHtml: typeof import('../../src/lib/utils.js').escapeHtml
 declare const estimateSettingSize: typeof import('../../src/lib/utils.js').estimateSettingSize
 declare const evaluateFilterRules: typeof import('../../src/multichat/filter-rules.js').evaluateFilterRules
 declare const evictOldestPaintEntry: typeof import('../../src/multichat/paints.js').evictOldestPaintEntry
+declare const explainKickSendError: typeof import('../../src/lib/kick-send-wire.js').explainKickSendError
 declare const fetchGifs: typeof import('../../src/lib/gif-search-remote.js').fetchGifs
 declare const fillContrast: typeof import('../../src/lib/paint-authoring.js').fillContrast
 declare const fillDrawLayers: typeof import('../../src/lib/paint-spec.js').fillDrawLayers
@@ -403,6 +404,10 @@ declare const isValidBadgeChoice: typeof import('../../src/lib/badge-catalogue.j
 declare const isViewerEmote: typeof import('../../src/multichat/emotes.js').isViewerEmote
 declare const isViewerEmoteUrl: typeof import('../../src/multichat/emotes.js').isViewerEmoteUrl
 declare const keepPicksIn: typeof import('../../src/lib/emote-refs.js').keepPicksIn
+declare const kickSendAnswer: typeof import('../../src/lib/kick-send-wire.js').kickSendAnswer
+declare const kickSendErrorCode: typeof import('../../src/lib/kick-send-wire.js').kickSendErrorCode
+declare const kickSendRequest: typeof import('../../src/lib/kick-send-wire.js').kickSendRequest
+declare const kickSendThrown: typeof import('../../src/lib/kick-send-wire.js').kickSendThrown
 declare const legBadgesChanged: typeof import('../../src/multichat/merged-tab.js').legBadgesChanged
 declare const legBadgesOf: typeof import('../../src/multichat/merged-tab.js').legBadgesOf
 declare const legacyFilterRules: typeof import('../../src/multichat/filter-rules-legacy.js').legacyFilterRules

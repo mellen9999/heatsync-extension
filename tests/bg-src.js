@@ -29,7 +29,7 @@ export const BG_PART_FILES = [
 ]
 
 /** lib files build.js puts ahead of the parts (BG_LIB), exports stripped */
-export const BG_LIB_FILES = ['emote-tier.js']
+export const BG_LIB_FILES = ['emote-tier.js', 'kick-send-wire.js']
 const LIB_DIR = join(BG_DIR, '..', 'lib')
 
 /** the line build.js writes above part 1 (pinned to build.js by bg-parts-match-build.test.js) */

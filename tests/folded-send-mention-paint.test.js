@@ -159,5 +159,5 @@ test('a kick-only view keeps kick as the platform: the same name carries no twit
 test('a late id lands on the anchor by its own platform, not the folded row it sits in', () => {
   const start = SRC.indexOf('function resolveMentionColor(lower) {')
   const body = SRC.slice(start, start + 4200)
-  expect(body).toContain("(a.dataset.platform || row?._hsMsg?.platform || 'twitch') !== 'twitch'")
+  expect(body).toContain("(a.getAttribute('data-platform') || row?._hsMsg?.platform || 'twitch') !== 'twitch'")
 })

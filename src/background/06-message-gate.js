@@ -7,21 +7,32 @@
 // Some sends have no API usable at scale: YouTube's Data API is ~50 messages a
 // day per project, and kick's send route wants the cookies of a real kick.com
 // page. So a send drives a real, logged-in tab of that platform. When the user
-// has none open we silently open a hidden (inactive, pinned) one, wait for its
-// content script to answer a ping, send, and keep it for the next send: it
-// inherits their login cookies, so a send "just works" whenever they are signed
-// in to that site in this browser. Idle bridges are reaped by a sweep alarm.
+// has none open we silently open one in its own tiny popup window (never among
+// their tabs), wait for its content script to answer a ping, send, and keep it
+// for the next send: it inherits their login cookies, so a send "just works"
+// whenever they are signed in to that site in this browser. Idle bridges are
+// reaped by a sweep alarm.
+//
+// Why a small corner window and not a minimized one: a minimized window is
+// hidden to the page, so the browser freezes its rendering and slows its timers,
+// and youtube only shows a sent line (what the send waits to see) on a drawn
+// frame. A tiny unfocused window stays "visible" to the page and still keeps out
+// of the tab strip. If the window path cannot be made, or its page never
+// answers, we fall back ONCE to the old inactive pinned tab: never worse than before.
 //
 // One implementation, two configs (ytBridge, kickBridge). Per bridge:
 //   * the tab is keyed (yt: one per videoId, so a send can never land on the
 //     wrong stream; kick: one, any kick.com page carries any channel's send);
-//   * concurrent callers for one key share ONE creation (racing tabs.create
-//     calls each opened a pinned tab and orphaned the loser);
+//   * concurrent callers for one key share ONE creation (racing creates each
+//     opened a bridge and orphaned the loser);
 //   * a tab the user closes mid-wait is replaced once, then we give up loudly;
 //   * the url carries #hs-bridge so the overlay bundle skips its whole boot
 //     there (see main.js / early-layout.js) and the orphan sweep can find it.
 const TAB_BRIDGE_MARK = '#hs-bridge'
 const BRIDGE_IDLE_MS = 20 * 60 * 1000
+// The bridge window: small, parked past the screen corner (the browser pulls it
+// back on screen if it must), never focused.
+const BRIDGE_WINDOW = { type: 'popup', focused: false, width: 280, height: 200, left: 10000, top: 10000 }
 
 // cfg: valid(key) → bool; urlFor(key); probe(tabId) → null (keep waiting) or a
 // verdict ({} = ready, { error, reason? } = present but not sendable);
@@ -60,27 +71,73 @@ function createTabBridge(cfg) {
     touch(key)
   }
 
-  // One attempt: find or create the tab, then poll until it answers.
-  async function open(key) {
-    let tabId = await live(key)
-    if (tabId == null) {
-      const created = await browser.tabs.create({ url: cfg.urlFor(key), active: false, pinned: true }).catch(() => null)
-      if (!created?.id) return { error: cfg.closedError }
-      tabId = created.id
-      adopt(key, tabId)
+  // The bridge's own popup window → its one tab's id, or null (no windows API, the
+  // browser refused it). Bounds and `focused` are not honoured everywhere
+  // (firefox, some platforms), so a refused first try is retried with only
+  // what every browser takes. A browser that steals focus gives it back.
+  async function openWindow(url) {
+    if (!browser.windows?.create) return null
+    const before = await browser.windows.getLastFocused?.().catch(() => null)
+    const { width, height, type } = BRIDGE_WINDOW
+    const make = async (opts) => {
+      try {
+        return await browser.windows.create(opts)
+      } catch {
+        return null
+      }
     }
+    const win = (await make({ url, ...BRIDGE_WINDOW })) || (await make({ url, type, width, height }))
+    if (!win) return null
+    const tab = win.tabs?.[0]
+    if (!tab?.id) {
+      if (win.id != null) await browser.windows.remove(win.id).catch(() => {})
+      return null
+    }
+    if (win.focused && before?.id != null && before.id !== win.id) {
+      await browser.windows.update(before.id, { focused: true }).catch(() => {})
+    }
+    return tab.id
+  }
+
+  // Poll until the page answers: { tabId, ...verdict }, { closed: true } when
+  // the user closed it while we waited (say so rather than poll a corpse), or
+  // null when it never answered in time.
+  async function waitReady(tabId) {
     const deadline = Date.now() + (cfg.readyMs || 12000)
     while (Date.now() < deadline) {
       const verdict = await cfg.probe(tabId)
       if (verdict) return { tabId, ...verdict }
-      // The user closed it while we waited: say so rather than polling a corpse.
       if (!(await browser.tabs.get(tabId).catch(() => null))) {
         forget(tabId)
         return { closed: true }
       }
       await new Promise((r) => setTimeout(r, 400))
     }
-    return { tabId, error: cfg.timeoutError }
+    return null
+  }
+
+  // One attempt: find or create the bridge, then poll until it answers. A new
+  // bridge is a window first; one whose page never answers is closed and
+  // replaced by the pinned tab, once.
+  async function open(key) {
+    let tabId = await live(key)
+    if (tabId == null) {
+      const url = cfg.urlFor(key)
+      const winTabId = await openWindow(url)
+      if (winTabId != null) {
+        adopt(key, winTabId)
+        const r = await waitReady(winTabId)
+        if (r) return r
+        // Closing a popup's only tab closes the window with it.
+        forget(winTabId)
+        await browser.tabs.remove(winTabId).catch(() => {})
+      }
+      const created = await browser.tabs.create({ url, active: false, pinned: true }).catch(() => null)
+      if (!created?.id) return { error: cfg.closedError }
+      tabId = created.id
+      adopt(key, tabId)
+    }
+    return (await waitReady(tabId)) || { tabId, error: cfg.timeoutError }
   }
 
   // Resolves { tabId } when ready, { tabId, error, reason? } when present but
@@ -104,7 +161,7 @@ function createTabBridge(cfg) {
       if (now - (used.get(key) || 0) < BRIDGE_IDLE_MS) continue
       tabs.delete(key)
       used.delete(key)
-      await browser.tabs.remove(id).catch(() => {})
+      await browser.tabs.remove(id).catch(() => {}) // a popup's only tab: the window goes with it
     }
     // Orphans: marked tabs the map doesn't know (SW restarted since creation).
     // An actively-used one is re-adopted by the send path before the next

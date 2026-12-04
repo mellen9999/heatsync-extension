@@ -48,21 +48,30 @@ function world({
   bridgePage = { readyAfter: 1 },
   createFails = false,
   slowTimers = false,
+  windows: hasWindows = true, // false = a browser with no windows API
+  windowCreateFails = false,
+  windowPage = null, // what a bridge WINDOW's page does, when it differs from a tab's
+  windowStealsFocus = false,
 } = {}) {
   const clock = { t: 1_700_000_000_000 }
   const tabs = new Map()
   const created = []
   const removed = []
   const sent = []
+  const wins = new Map() // windowId → tabId, for the popup windows we opened
+  const focusLog = []
+  const onCreate = { fn: null } // a test's hook on every bridge tab, window or not
   const removedListeners = []
   let nextId = 100
+  let nextWin = 900
   let closesLeft = bridgePage.closeOnPing || 0 // how many bridge tabs the user closes on their first ping
 
   const answerLikeKick = (tab, msg) => {
     const notYet = () => new Error('Could not establish connection. Receiving end does not exist.')
+    const page = tab.page || bridgePage
     if (msg.type === 'kick_bridge_ping') {
       tab.pings = (tab.pings || 0) + 1
-      if (bridgePage.neverReady || tab.pings < (bridgePage.readyAfter ?? 1)) throw notYet()
+      if (page.neverReady || tab.pings < (page.readyAfter ?? 1)) throw notYet()
       tab.ready = true
       return { ok: true }
     }
@@ -94,11 +103,13 @@ function world({
         created.push(opts)
         if (createFails) throw new Error('cannot create')
         const tab = addTab({ id: nextId++, url: opts.url, active: opts.active, pinned: opts.pinned, bridge: true })
+        onCreate.fn?.(tab)
         return tab
       },
       remove: async (id) => {
         tabs.delete(id)
         removed.push(id)
+        for (const [wid, tid] of wins) if (tid === id) wins.delete(wid) // a popup's only tab closes its window
         for (const f of removedListeners) f(id)
       },
       update: async () => {},
@@ -124,6 +135,28 @@ function world({
       },
     },
   }
+  if (hasWindows) {
+    browser.windows = {
+      getLastFocused: async () => ({ id: 1 }),
+      create: async (opts) => {
+        created.push(opts)
+        if (createFails || windowCreateFails) throw new Error('cannot create window')
+        const id = nextWin++
+        const tab = addTab({ id: nextId++, url: opts.url, bridge: true, windowId: id, page: windowPage || undefined })
+        wins.set(id, tab.id)
+        onCreate.fn?.(tab)
+        return { id, focused: windowStealsFocus, tabs: [tab] }
+      },
+      update: async (id, props) => {
+        focusLog.push({ id, ...props })
+      },
+      remove: async (id) => {
+        const tid = wins.get(id)
+        wins.delete(id)
+        if (tid != null) await browser.tabs.remove(tid)
+      },
+    }
+  }
   // virtual time for the readiness poll; long timers (a relay deadline) run on a short real one
   const fakeSetTimeout = (fn, ms) => {
     if (slowTimers && ms >= 5000) return realSetTimeout(fn, 15)
@@ -132,9 +165,11 @@ function world({
   }
   const FakeDate = { now: () => clock.t }
   const api = new Function('browser', 'log', 'setTimeout', 'Date', PROGRAM)(browser, () => {}, fakeSetTimeout, FakeDate)
-  return { ...api, browser, tabs, created, removed, sent, clock, addTab }
+  return { ...api, browser, tabs, created, removed, sent, clock, addTab, wins, focusLog, onCreate }
 }
 
+// what the bridge asks of the browser for its window: a small unfocused popup, not a tab and not minimized
+const WINDOW_OPTS = { type: 'popup', focused: false, width: 280, height: 200, left: 10000, top: 10000 }
 const relays = (w, type = 'kick_send_relay') => w.sent.filter((s) => s.type === type)
 
 describe('tab bridge: carve markers', () => {
@@ -145,11 +180,11 @@ describe('tab bridge: carve markers', () => {
 })
 
 describe('kick send with no kick tab', () => {
-  test('opens one hidden bridge tab, waits for it to answer, sends through it', async () => {
+  test('opens one bridge window, waits for it to answer, sends through it', async () => {
     const w = world({ bridgePage: { readyAfter: 3 } })
     const r = await w.sendKickMessageViaTab(555, 'hello')
     expect(r).toEqual({ ok: true, via: 100 })
-    expect(w.created).toEqual([{ url: KICK_URL, active: false, pinned: true }])
+    expect(w.created).toEqual([{ url: KICK_URL, ...WINDOW_OPTS }])
     // three pings (two refused while the page loaded), then the one send
     expect(w.sent.map((s) => s.type)).toEqual([
       'kick_bridge_ping',
@@ -318,11 +353,9 @@ describe('kick bridge failures are loud', () => {
 
   test('closed between ready and delivery: the payload never landed, so one fresh tab is safe', async () => {
     const w = world()
-    w.browser.tabs.create = ((orig) => async (o) => {
-      const t = await orig(o)
+    w.onCreate.fn = (t) => {
       if (t.id === 100) t.dieOnRelay = 1
-      return t
-    })(w.browser.tabs.create)
+    }
     const r = await w.sendKickMessageViaTab(555, 'hi')
     expect(r).toEqual({ ok: true, via: 101 })
     expect(w.created.length).toBe(2)
@@ -428,23 +461,18 @@ describe('youtube rides the same bridge', () => {
     }
   function ytWorld(opts) {
     const w = world({ bridgePage: { neverReady: true } })
-    const orig = w.browser.tabs.create
-    w.browser.tabs.create = async (o) => {
-      const t = await orig(o)
+    w.onCreate.fn = (t) => {
       t.bridge = false
       t.onMessage = ytPage(opts)
-      return t
     }
     return w
   }
 
-  test('no yt tab: a hidden live_chat bridge for that exact stream', async () => {
+  test('no yt tab: a bridge window on the live_chat for that exact stream', async () => {
     const w = ytWorld()
     const r = await w.sendYoutubeChat({ videoId: VID, text: 'hi' })
     expect(r).toEqual({ ok: true, ytUsername: 'mellen' })
-    expect(w.created).toEqual([
-      { url: `https://www.youtube.com/live_chat?v=${VID}#hs-bridge`, active: false, pinned: true },
-    ])
+    expect(w.created).toEqual([{ url: `https://www.youtube.com/live_chat?v=${VID}#hs-bridge`, ...WINDOW_OPTS }])
   })
 
   test('closed while we wait: one fresh tab', async () => {
@@ -480,5 +508,133 @@ describe('youtube rides the same bridge', () => {
     w.clock.t += 21 * 60 * 1000
     await w.sweepBridgeTabs()
     expect(w.removed).toEqual([100])
+  })
+})
+
+describe('the bridge lives in its own window, not the tab strip', () => {
+  const PINNED = { url: KICK_URL, active: false, pinned: true }
+
+  test('the window is tried first and no pinned tab is made', async () => {
+    const w = world()
+    expect((await w.sendKickMessageViaTab(555, 'hi')).ok).toBe(true)
+    expect(w.created).toEqual([{ url: KICK_URL, ...WINDOW_OPTS }])
+    expect(w.wins.size).toBe(1)
+    expect(WINDOW_OPTS.type).toBe('popup')
+  })
+
+  test('the window is reused across sends: one window', async () => {
+    const w = world()
+    await w.sendKickMessageViaTab(555, 'one')
+    await w.sendKickMessageViaTab(555, 'two')
+    expect(w.created.length).toBe(1)
+    expect(relays(w).length).toBe(2)
+  })
+
+  test('concurrent sends share ONE window', async () => {
+    const w = world({ bridgePage: { readyAfter: 4 } })
+    const out = await Promise.all([1, 2, 3].map((i) => w.sendKickMessageViaTab(555, `m${i}`)))
+    expect(out.every((r) => r.ok)).toBe(true)
+    expect(w.created.length).toBe(1)
+    expect(w.wins.size).toBe(1)
+  })
+
+  test('the idle sweep closes the bridge window', async () => {
+    const w = world()
+    await w.sendKickMessageViaTab(555, 'hi')
+    expect(w.wins.size).toBe(1)
+    w.clock.t += 21 * 60 * 1000
+    await w.sweepBridgeTabs()
+    expect(w.removed).toEqual([100])
+    expect(w.wins.size).toBe(0)
+  })
+
+  test('an orphaned bridge window (worker restarted) is swept too', async () => {
+    const w = world()
+    const win = await w.browser.windows.create({ url: KICK_URL })
+    await w.sweepBridgeTabs()
+    expect(w.wins.has(win.id)).toBe(false)
+  })
+
+  test('a page that never answers in the window: window closed, ONE pinned tab takes over', async () => {
+    const w = world({ windowPage: { neverReady: true }, bridgePage: { readyAfter: 1 } })
+    const r = await w.sendKickMessageViaTab(555, 'hi')
+    expect(r).toEqual({ ok: true, via: 101 })
+    expect(w.created).toEqual([{ url: KICK_URL, ...WINDOW_OPTS }, PINNED])
+    expect(w.wins.size).toBe(0)
+    // the fallback tab is the bridge now: the next send does not open a window again
+    await w.sendKickMessageViaTab(555, 'two')
+    expect(w.created.length).toBe(2)
+  })
+
+  test('neither answers: kick_bridge_timeout, and only the one fallback was tried', async () => {
+    const w = world({ bridgePage: { neverReady: true } })
+    expect(await w.sendKickMessageViaTab(555, 'hi')).toEqual({ ok: false, error: 'kick_bridge_timeout' })
+    expect(w.created.length).toBe(2)
+    expect(relays(w).length).toBe(0)
+  })
+
+  test('the browser refuses the window: the pinned tab, as before', async () => {
+    const w = world({ windowCreateFails: true })
+    expect((await w.sendKickMessageViaTab(555, 'hi')).ok).toBe(true)
+    expect(w.created.at(-1)).toEqual(PINNED)
+  })
+
+  test('no windows API at all (or no minimal bounds): the pinned tab, as before', async () => {
+    const w = world({ windows: false })
+    expect((await w.sendKickMessageViaTab(555, 'hi')).ok).toBe(true)
+    expect(w.created).toEqual([PINNED])
+  })
+
+  test('a browser that rejects bounds gets a second try with only url, type and size', async () => {
+    const w = world()
+    const orig = w.browser.windows.create
+    w.browser.windows.create = async (o) => {
+      if ('left' in o) throw new Error('bounds must be on screen')
+      return orig(o)
+    }
+    expect((await w.sendKickMessageViaTab(555, 'hi')).ok).toBe(true)
+    expect(w.wins.size).toBe(1)
+    expect(w.created.at(-1)).toEqual({ url: KICK_URL, type: 'popup', width: 280, height: 200 })
+  })
+
+  test('a browser that focuses the new window hands focus back to where the user was', async () => {
+    const w = world({ windowStealsFocus: true })
+    await w.sendKickMessageViaTab(555, 'hi')
+    expect(w.focusLog).toEqual([{ id: 1, focused: true }])
+  })
+
+  test('closed while we wait: replaced once, window first again', async () => {
+    const w = world({ bridgePage: { readyAfter: 1, closeOnPing: 1 } })
+    expect((await w.sendKickMessageViaTab(555, 'hi')).ok).toBe(true)
+    expect(w.created.length).toBe(2)
+    expect(w.wins.size).toBe(1)
+  })
+
+  test("the user's own kick tab is still preferred: no window", async () => {
+    const w = world()
+    w.addTab({ id: 7, url: 'https://kick.com/xqc', active: true, onMessage: () => ({ ok: true, via: 7 }) })
+    expect((await w.sendKickMessageViaTab(555, 'hi')).via).toBe(7)
+    expect(w.created.length).toBe(0)
+  })
+
+  test('youtube: the bridge is a window; a page that never answers falls back to the pinned tab', async () => {
+    const VID = '0sfDth4lMLc'
+    const w = world({ windowPage: { neverReady: true } })
+    w.onCreate.fn = (t) => {
+      t.bridge = false
+      // only the pinned tab answers; a window-hosted page stays silent
+      t.onMessage = (msg) =>
+        t.windowId
+          ? undefined
+          : msg.type === 'youtube_bridge_ping'
+            ? { ok: true, hasInput: true, disabled: false }
+            : { ok: true }
+    }
+    expect((await w.sendYoutubeChat({ videoId: VID, text: 'hi' })).ok).toBe(true)
+    const url = `https://www.youtube.com/live_chat?v=${VID}#hs-bridge`
+    expect(w.created).toEqual([
+      { url, ...WINDOW_OPTS },
+      { url, active: false, pinned: true },
+    ])
   })
 })

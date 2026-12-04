@@ -1275,8 +1275,9 @@ function resolveMentionColor(lower) {
         // profile API), so only stamp anchors that belong to a twitch-platform
         // message — a same-named Kick/YouTube chatter must never inherit a
         // Twitch stranger's uid/cosmetics.
+        // The anchor's own platform: a folded send's kick copy names twitch chatters in twitch's room.
         const row = a.closest('.hs-mc-msg')
-        if ((row?._hsMsg?.platform || 'twitch') !== 'twitch') continue
+        if ((a.dataset.platform || row?._hsMsg?.platform || 'twitch') !== 'twitch') continue
         a.dataset.uid = resolvedUid
         let ms = _mentionIndex.get(resolvedUid)
         if (!ms) {

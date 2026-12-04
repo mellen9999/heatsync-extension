@@ -1634,7 +1634,7 @@ function computeMessageText(m, big) {
     processedText = processedText.replace(/&lt;img\b[^<]*/g, '')
   }
   // Highlight mentions AFTER emote processing so emote-name <img> tags aren't touched.
-  processedText = highlightMentionsInHtml(processedText, m.platform)
+  processedText = highlightMentionsInHtml(processedText, room.platform) // the room's, not the copy's: a folded kick copy names twitch chatters
   // Magenta #hashtags — mirrors the feed (renderFeedContent) so tags read the same everywhere.
   processedText = highlightHashtagsInHtml(processedText)
   // Yellow >>id thread references — links a HeatSync thread from inside platform

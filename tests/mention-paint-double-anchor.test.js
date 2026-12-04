@@ -220,6 +220,6 @@ describe('computeMessageText call-site guard — structural invariant', () => {
   test('highlightMentionsInHtml still runs right after, in the same function (mention rendering is not silently dropped)', () => {
     const idx = MAIN_SRC.indexOf('let processedText = processEmotes(')
     const nextChunk = MAIN_SRC.slice(idx, idx + 800)
-    expect(nextChunk).toContain('highlightMentionsInHtml(processedText, m.platform)')
+    expect(nextChunk).toContain('highlightMentionsInHtml(processedText, room.platform)')
   })
 })

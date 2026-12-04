@@ -1,5 +1,12 @@
 # changelog
 
+## [1.7.174] — 2026-12-04
+
+### fixed
+- **a kick send no longer opens kick's privacy page** — with no kick tab open the send now goes straight out; the stand-in page opens only if kick turned the send away before it landed.
+- **the youtube/kick send window stays out of the way** — the helper page the extension drives lives in its own small window, not a pinned tab in yours.
+- **a twitch chatter you name in a twitch and kick send keeps their paint** — the kept copy of your line looked the name up as a kick user and found nothing.
+
 ## [1.7.173] — 2026-12-03
 
 ### fixed

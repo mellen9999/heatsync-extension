@@ -115,7 +115,6 @@ const SITE_ONLY = {
   [CLASS_3]: ['banReasons', 'confirmBan', 'dimTimeouts', 'emojiScale', 'emoteScale', 'platformBadges'],
   "the site's own pages, nav and live-grid state": [
     'liveGridSort',
-    'navChromeCollapsed',
     'navTabOrder',
     'navTabsHidden',
     'platformFilters',

@@ -124,7 +124,7 @@
   "siteOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints","tabCounter"],
     "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["banReasons","confirmBan","dimTimeouts","emojiScale","emoteScale","platformBadges"],
-    "the site's own pages, nav and live-grid state": ["liveGridSort","navChromeCollapsed","navTabOrder","navTabsHidden","platformFilters"],
+    "the site's own pages, nav and live-grid state": ["liveGridSort","navTabOrder","navTabsHidden","platformFilters"],
     "the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state": ["emoteFavorites"],
     "account privacy switches the server holds; the extension has no such rows": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","ownNameAlerts","public_cross_platform"]
   }

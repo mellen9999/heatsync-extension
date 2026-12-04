@@ -37,6 +37,8 @@ const GLOBALS = [
   'hsOriginStamp',
   'safeSendMessage',
   'setSelfKickName',
+  'stampSentHost',
+  'peekSentRefs',
   'document',
 ]
 let origins
@@ -61,6 +63,8 @@ beforeAll(async () => {
   globalThis.document = { getElementById: () => null }
   origins = await import('../src/multichat/hs-origins.js')
   globalThis.hsOriginStamp = origins.hsOriginStamp
+  globalThis.stampSentHost = origins.stampSentHost
+  globalThis.peekSentRefs = () => null
   lib = await import('../src/multichat/merged-tab.js')
   mk = new Function(
     'scope',

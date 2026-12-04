@@ -57,11 +57,14 @@ const GLOBALS = [
   'hsOriginStamp',
   '_unkickEmotes',
   'stripDupBypass',
+  'peekSentRefs',
 ]
 
 export async function setupDevices() {
   for (const k of GLOBALS) saved[k] = globalThis[k]
   globalThis.platformMark = platformMark
+  // the tracker's own lookup, of whichever device is under test (hs-origins.js reads it as a bundle global)
+  globalThis.peekSentRefs = (...a) => H.cur?.inp?.peekSentRefs(...a)
   globalThis.safeSendMessage = (m) => Promise.resolve(H.cur?.api(m) ?? { ok: true })
   globalThis.document = { getElementById: (id) => (id === 'hs-mc-messages' ? H.cur?.pane : null) }
   globalThis.isSelf = (m, p) => H.cur.isSelf(m, p)
@@ -102,7 +105,7 @@ const makeInput = new Function(
     const _onceGuardsInput = {}
     ${STRIP_DUP}
     ${ECHO_DEDUP}
-    return { trackSentMessage, isSentEcho, retroFoldOwnEchoes, claimHydratedEcho, peekSentHost, peekSentId, peekOwnSentHost, entries: () => _recentSentMessages }
+    return { trackSentMessage, isSentEcho, retroFoldOwnEchoes, claimHydratedEcho, peekSentHost, peekSentId, peekOwnSentHost, peekSentRefs, entries: () => _recentSentMessages }
   }`,
 )
 
@@ -139,6 +142,7 @@ export function device({ kind, host, names = SELF }) {
     document: globalThis.document,
     hostPlatform: host || 'twitch',
     hsMarkBadgeHeatsync: H.origins.hsMarkBadgeHeatsync,
+    stampSentHost: H.origins.stampSentHost,
     removeRow: (div) => div?.remove(),
     selfNamesFor: (p) => (self ? names[p] || [] : []),
     platformMark,

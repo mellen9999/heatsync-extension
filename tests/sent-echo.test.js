@@ -42,7 +42,11 @@ function loadIsSentEcho() {
   const body = `const DUP_BYPASS_CHAR = '\\u{E0000}'\n${carve(irc, 'stripDupBypass')}\n${carve(src, '_unkickEmotes')}\n${carve(src, '_echoTextMatches')}\n${carve(src, '_echoPlatformKey')}\n${carve(src, 'isSentEcho')}`
   // Bind the module-scoped state the function closes over.
   return (entries) =>
-    new Function('_recentSentMessages', 'SENT_DEDUP_WINDOW', `${body}; return isSentEcho`)(entries, 10000)
+    new Function('_recentSentMessages', 'SENT_DEDUP_WINDOW', 'stampSentHost', `${body}; return isSentEcho`)(
+      entries,
+      10000,
+      () => {},
+    )
 }
 
 const makeIsSentEcho = loadIsSentEcho()

@@ -38,10 +38,12 @@ function hsOriginNote(platform, id, sendId) {
 // A send's echo keeps the chat it came from in m.platform; the host the user typed on is
 // m.sentHost and picks ONLY the visible [T]/[K]/[Y]/[H] tag.
 function stampSentHost(m, host) {
-  m.sentHost = host === 'yt' ? 'youtube' : host
+  // no host: the copy a dual-send drop keeps in the buffer, which the fold may stand for the row (the
+  // EARLIEST leg stands, not the first to arrive): it takes the send's picks and no tag of its own
+  if (host) m.sentHost = host === 'yt' ? 'youtube' : host
   // Your own row draws what the send shipped. Room, own and global words read back the same from
   // the row itself; a pick is the one that cannot, so the echo of that send is handed its picks.
-  const sent = typeof peekSentRefs === 'function' ? peekSentRefs(m.text, m.time) : null
+  const sent = peekSentRefs(m.text, m.time)
   if (!sent?.picked?.length) return
   const mine = { ...m.hsEmotes }
   // a name can be anything, __proto__ included: by definition, never by `=`
@@ -174,7 +176,7 @@ const hsWitnessed = new Set()
 // after the echo: either echo is a place the line's refs can be filed from (the server re-checks them
 // against `text`, and the first writer wins). youtube's are filed by the poller only.
 function hsWitnessRefs(platform, text) {
-  if (platform === 'youtube' || !text || typeof peekSentRefs !== 'function') return null
+  if (platform === 'youtube' || !text) return null
   const sent = peekSentRefs(text)
   const refs = sent && lawStored(sent.refs)
   return refs ? { refs, text: sent.text } : null

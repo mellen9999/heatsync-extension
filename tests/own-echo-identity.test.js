@@ -15,6 +15,9 @@ import { platformMark } from '../src/lib/palette.js'
 import { normalizeLegacyRetag, stampSentHost } from '../src/multichat/hs-origins.js'
 import { mainSource } from './main-src.js'
 
+// the tracker's lookup is a bundle global (input.js): no send is tracked here, so none carries picks
+globalThis.peekSentRefs = () => null
+
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const read = (f) => readFileSync(join(MC, f), 'utf8')
 const MSG = read('main-messages.js')

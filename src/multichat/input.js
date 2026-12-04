@@ -244,7 +244,8 @@ function isSentEcho(msgText, msgPlatform, msg) {
     // First echo of a send displays; every other platform's copy of that same
     // send is suppressed. The entry is kept (pruned at the 24h window) so
     // peekSentHost can still attribute badges.
-    if (entry.rendered) return true
+    // the dropped copy stays in the buffer and may be the leg the fold stands: it takes the send's picks, no tag
+    if (entry.rendered) return (stampSentHost(msg, 0), true)
     entry.rendered = true
     return false
   }

@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.173] — 2026-12-03
+
+### fixed
+- **a line sent to twitch and youtube shows as one row** — youtube shows a fresh send under a stand-in id, then again under its real one; the two copies now fold into the send's one row instead of drawing a second.
+- **kick no longer says "not logged in" when you are** — kick stopped setting the cookie the extension read as the login; it now reads the session kick's own api uses.
+
 ## [1.7.172] — 2026-12-02
 
 ### fixed

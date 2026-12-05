@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.178] — 2026-12-05
+
+### changed
+- **the number after a tab's name is off by default** — more channel names fit on the line. It is cleared once for everyone; turn it back on in settings (tab number) if you like it.
+
 ## [1.7.177] — 2026-12-04
 
 ### fixed

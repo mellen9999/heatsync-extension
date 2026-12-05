@@ -159,9 +159,9 @@ describe('rendered text', () => {
     expect(t._tabCountText('a', 'heat', true)).toBe('3')
   })
 
-  test('mode defaults to unread when the setting is unset', () => {
+  test('mode defaults to off when the setting is unset', () => {
     const build = new Function('getSetting', 'tabBarElement', 'currentTab', 'cleanup', `${SRC}\nreturn tabCounterMode`)
-    expect(build(() => undefined, null, 'x', {})()).toBe('unread')
+    expect(build(() => undefined, null, 'x', {})()).toBe('off')
   })
 })
 
@@ -208,7 +208,8 @@ describe('wiring', () => {
     expect(i).toBeGreaterThan(-1)
     const entry = SCHEMA.slice(i, SCHEMA.indexOf('\n  },', i))
     for (const v of ['off', 'unread', 'heat']) expect(entry).toContain(`value: '${v}'`)
-    expect(entry).toContain("default: 'unread'")
+    expect(entry).toContain("default: 'off'")
+    expect(entry).toContain("migrate: 'tabCounterOff_v1'")
     expect(EN.mc_settings_tab_counter?.message).toBeTruthy()
     expect(EN.mc_settings_tab_counter_desc?.message).toBeTruthy()
   })

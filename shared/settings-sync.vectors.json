@@ -64,7 +64,7 @@
     "subFlair": {"type":"bool","scope":"sync","default":true},
     "subsystems": {"type":"boolmap","scope":"sync","default":{"overlay-twitch":true,"overlay-kick":true,"overlay-youtube":true},"options":["overlay-twitch","overlay-kick","overlay-youtube"]},
     "suggestInventoryEmotes": {"type":"bool","scope":"sync","default":true},
-    "tabCounter": {"type":"enum","scope":"sync","default":"unread","options":["off","unread","heat"]},
+    "tabCounter": {"type":"enum","scope":"sync","default":"off","options":["off","unread","heat"]},
     "tabOpensEmoteList": {"type":"bool","scope":"sync","default":false},
     "tabPosition": {"type":"enum","scope":"sync","default":"top","options":["top","right","bottom","left"]},
     "textBadges": {"type":"bool","scope":"sync","default":false},

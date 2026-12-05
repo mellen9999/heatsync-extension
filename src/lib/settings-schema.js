@@ -436,7 +436,7 @@ const SETTINGS = [
     key: 'tabCounter',
     basic: true,
     type: 'enum',
-    default: 'unread',
+    default: 'off',
     scope: 'sync',
     category: 'display',
     section: 'chat messages',
@@ -451,6 +451,9 @@ const SETTINGS = [
       { value: 'heat', label: 'heat', labelKey: 'lib_opt_heat' },
     ],
     apply: 'tabCounter',
+    // the default moved unread → off; every install holds a seeded 'unread' nobody typed, so the
+    // flip runs once for everyone (a deliberate pick is re-picked in one tap)
+    migrate: 'tabCounterOff_v1',
   },
 
   // ── display / layout ──────────────────────────────────────────────────

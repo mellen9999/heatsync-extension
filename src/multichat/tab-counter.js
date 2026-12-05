@@ -112,7 +112,7 @@ function tabHeatCount(tabId) {
 
 /** The active `tabCounter` mode, defaulting the way the schema does. */
 function tabCounterMode() {
-  return (typeof getSetting === 'function' && getSetting('tabCounter')) || 'unread'
+  return (typeof getSetting === 'function' && getSetting('tabCounter')) || 'off'
 }
 
 /** Counts belong to channel tabs; "watching" and the other built-ins never get one. */

@@ -310,7 +310,8 @@ describe('the duplicate paths, named', () => {
     test(`${kind}: two legs with no id yet are two lines, and the origin or the origins answer makes them one`, async () => {
       const plats = ['twitch', 'kick']
       const early = await run({ kind, plats, events: ['echo:twitch', 'echo:kick'] })
-      expect(early.strict).toHaveLength(2)
+      // another device of yours holds your own unexplained lines for the origin (tests/own-line-waits-for-its-origin.test.js)
+      expect(early.strict).toHaveLength(kind === 'other' ? 0 : 2)
       const byOrigin = await run({
         kind,
         plats,

@@ -248,7 +248,53 @@ function hsOriginRepaint() {
       sends.add(m.hsSendId)
     }
   }
-  if (twice && typeof scheduleMergedRender === 'function') scheduleMergedRender()
+  // a waiting line has no row for this scan to find: the render is the way it comes out, once its origin is known
+  if ((twice || hsHeld.size) && typeof scheduleMergedRender === 'function') scheduleMergedRender()
+}
+
+// A line of yours that no tracked send explains (typed on another device, the phone, the site) is not drawn the
+// moment its echo lands. Its [H], and the twin the other platform sends back, are one server round trip behind, and
+// drawing it first meant a [T] row, a [K] row, then one taking the mark and the other leaving. It waits up to
+// HS_HOLD_MS for that word (an origin for it, or the send's notice, retroFoldOwnEchoes) and is drawn once, as
+// what it is; isMsgFiltered keeps the pane from drawing it meanwhile. Past the wait it draws as it always did.
+const HS_HOLD_MS = 450
+const hsHeld = new Set()
+
+function hsReleaseHeld(m) {
+  if (m) m.heldUntil = 0
+  hsHeld.delete(m)
+}
+
+function hsHoldOwnEcho(m) {
+  if (!m || m.type || m.hidden || m.sentHost) return
+  m.heldUntil = Date.now() + HS_HOLD_MS
+  hsHeld.add(m)
+  setTimeout(() => {
+    for (const h of [...hsHeld]) hsEchoHeld(h)
+    if (typeof scheduleMergedRender === 'function') scheduleMergedRender()
+  }, HS_HOLD_MS + 20)
+}
+
+// true while the line waits; the check itself lets go once its origin is known or the wait is over. The EARLIEST
+// leg of a send is the row that stands, so a leg whose origin is known still waits while an earlier leg of the same
+// words has none yet: they draw together, earliest first, and the standing row is never swapped for another
+function hsEchoHeld(m) {
+  if (!m?.heldUntil) return false
+  const now = Date.now()
+  if (now < m.heldUntil) {
+    if (!hsOriginStamp(m)) return true
+    for (const o of hsHeld) {
+      if (o !== m && now < o.heldUntil && o.text === m.text && (o.time || 0) < (m.time || 0) && !hsOriginStamp(o))
+        return true
+    }
+  }
+  hsReleaseHeld(m)
+  return false
+}
+
+// the lines still waiting, shaped like the pane's rows (no element yet), for the retro-fold
+function hsHeldRows() {
+  return [...hsHeld].filter(hsEchoHeld).map((m) => ({ div: null, m }))
 }
 
 // a live `chat:origin` (relayed by the background)
@@ -258,6 +304,10 @@ function hsOriginLive(msg) {
 }
 
 export {
+  HS_HOLD_MS,
+  hsEchoHeld,
+  hsHeldRows,
+  hsHoldOwnEcho,
   hsKickSendAck,
   hsMarkBadgeHeatsync,
   hsNewSendId,
@@ -266,6 +316,7 @@ export {
   hsOriginRepaint,
   hsOriginStamp,
   hsOriginsReseed,
+  hsReleaseHeld,
   hsTagTwitchSend,
   hsWitnessOwnEcho,
   hsYtOriginKeyOf,

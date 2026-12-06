@@ -269,10 +269,11 @@ function retroFoldOwnEchoes() {
   if (!msgsEl) return
   const cutoff = Date.now() - SENT_DEDUP_WINDOW
   // Recent tail only — an echo that beat the broadcast is seconds old, but a busy chat piles hundreds of rows on it in that time.
-  const rows = Array.from(msgsEl.children).slice(-400)
+  const live = Array.from(msgsEl.children).slice(-400)
+  // plus your lines still waiting for the server's word (hs-origins.js): legs of this send with no row yet
+  const rows = [...live.map((div) => ({ div, m: div._hsMsg })), ...hsHeldRows()]
   const legs = []
-  for (const div of rows) {
-    const m = div._hsMsg
+  for (const { div, m } of rows) {
     if (!m || m.hidden || !m.text) continue
     if ((m.time || 0) < cutoff) continue
     // Already-[H] rows were claimed at ingest (or by an earlier send's fold) —
@@ -302,16 +303,17 @@ function retroFoldOwnEchoes() {
     // (keyed by platform + message id) must be found to join the fold
     m.platform = m.platform || 'twitch'
     m.sentHost = 'heatsync'
-    const pb = survivor.div.querySelector('.hs-mc-platform-badge')
+    const pb = survivor.div?.querySelector('.hs-mc-platform-badge')
     if (pb) {
       hsMarkBadgeHeatsync(pb)
     }
   }
   for (const leg of legs) {
+    hsReleaseHeld(leg.m) // the send explains a line that was waiting: it draws now, as the send says
     if (leg === survivor && leg.m.sentHost === 'heatsync') continue
     // Every non-survivor leg is the dual-send duplicate.
     leg.m.hidden = true
-    removeRow(leg.div)
+    if (leg.div) removeRow(leg.div)
   }
   // the standing row may take the dropped leg's twitch badges: that is a render's job
   if (typeof scheduleMergedRender === 'function') scheduleMergedRender()

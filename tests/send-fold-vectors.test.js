@@ -31,6 +31,10 @@ const file = JSON.parse(readFileSync(join(DIR, 'send-fold.vectors.json'), 'utf8'
 // order they arrived. Every row with a leg must still match, and the count must too.
 const PENDING_IN_COMPOSER = true
 const ARRIVAL_ORDER = true
+// A third: a line of yours that nothing explains yet, on another device of yours, waits up to HS_HOLD_MS for the
+// server's word before it is drawn (hs-origins.js, tests/own-line-waits-for-its-origin.test.js). The contract's
+// rows are what is on screen once that wait is over, so a look on such a device is taken after it.
+const OWN_LINE_WAITS = true
 
 const T0 = 1_800_000_000_000
 const PERSONAS = ['sender', 'other-device', 'viewer', 'anon']
@@ -107,6 +111,12 @@ const msgOf = (leg, l, time, tagged) => {
 function file_(d, leg, l) {
   if (!d.filed.some((f) => f.message_id === l.id))
     d.filed.push({ platform: leg, message_id: l.id, send_id: l.sid, origin: 'heatsync' })
+}
+
+// the wait is over: its timer asks the pane for a render
+function waitOver(d, at) {
+  setSystemTime(new Date(at + H.origins.HS_HOLD_MS + 1))
+  d.renderAsked = true
 }
 
 async function step(c, no, d, s) {
@@ -187,6 +197,7 @@ async function step(c, no, d, s) {
       return
     }
     case 'look':
+      if (OWN_LINE_WAITS && d.kind === 'other') waitOver(d, T0 + s.at)
       await settle(d, true)
       check(c, d, s.rows, `${c.name} at ${s.at}`)
   }
@@ -232,6 +243,7 @@ export async function runCase(c) {
     last = s.at
     await step(c, no, d, s)
   }
+  if (OWN_LINE_WAITS && d.kind === 'other') waitOver(d, T0 + last)
   await settle(d, true)
   check(c, d, c.rows, `${c.name} at the end`)
 }

@@ -1119,6 +1119,8 @@ async function init() {
         if (typeof restoreOwnReplyBar === 'function') restoreOwnReplyBar(msg)
       }
     }
+    // your own line that nothing here explains: it waits for the server to say where it came from (hs-origins.js)
+    if (isSelf(msg, 'twitch') && !msg.sentHost && isMultiPlatformTab(currentTab)) hsHoldOwnEcho(msg)
     // Filter rules: drop messages a hide rule matches. Own msgs exempt.
     const _frOwnTw = isSelf(msg, 'twitch')
     let _frTw = null
@@ -1237,6 +1239,8 @@ async function init() {
         if (typeof restoreOwnReplyBar === 'function') restoreOwnReplyBar(msg)
       }
     }
+    // the same wait as twitch's: kick's copy of a line from another device is not drawn before its origin
+    if (isSelf(msg, 'kick') && !msg.sentHost && isMultiPlatformTab(currentTab)) hsHoldOwnEcho(msg)
     const _frOwnKi = isSelf(msg, 'kick')
     let _frKi = null
     if (!_frOwnKi) {

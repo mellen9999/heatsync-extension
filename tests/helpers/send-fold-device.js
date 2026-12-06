@@ -145,6 +145,8 @@ export function device({ kind, host, names = SELF }) {
     stampSentHost: H.origins.stampSentHost,
     removeRow: (div) => div?.remove(),
     selfNamesFor: (p) => (self ? names[p] || [] : []),
+    hsHeldRows: H.origins.hsHeldRows,
+    hsReleaseHeld: H.origins.hsReleaseHeld,
     platformMark,
   })
   return d
@@ -169,7 +171,8 @@ export function buildRow(d, m) {
 // renderMessages for a merged tab: every buffer, what is not hidden, folded, diffed into the pane
 export function render(d) {
   const all = [...d.bufs.twitch, ...d.bufs.kick, ...d.bufs.youtube].sort((a, b) => a.time - b.time)
-  const shown = all.filter((m) => !m.hidden)
+  // a line waiting for its origin is not drawn (isMsgFiltered)
+  const shown = all.filter((m) => !m.hidden && !H.origins.hsEchoHeld(m))
   const toRender = H.noFold
     ? shown
     : H.merged.foldSimulcastLegs(
@@ -182,6 +185,7 @@ export function render(d) {
 }
 // appendMessage for a merged tab: a line that may be another leg of one on screen waits for the render
 export function append(d, m) {
+  if (H.origins.hsEchoHeld(m)) return
   if (H.merged.mayBeSimulcastLeg(m, d.pane.children)) d.renderAsked = true
   else d.pane.children.push(buildRow(d, m))
 }
@@ -209,6 +213,9 @@ export function wire(d) {
     peekSentId: i.peekSentId,
     isSelf: d.isSelf,
     hsWitnessOwnEcho: H.origins.hsWitnessOwnEcho,
+    hsHoldOwnEcho: H.origins.hsHoldOwnEcho,
+    isMultiPlatformTab: () => true,
+    currentTab: 'live',
     hsOriginNote: H.origins.hsOriginNote,
     hsOriginRepaint: H.origins.hsOriginRepaint,
     restoreOwnReplyBar() {},

@@ -123,3 +123,27 @@ test('kick and youtube echoes are witnessed only when provably ours', () => {
     /isSelf\(ytMsg, 'youtube'\)[\s\S]{0,200}hsWitnessOwnEcho\(\s*'youtube',\s*ytMsg\.originKey/,
   )
 })
+
+// dongblob, 2026-12-06: the ext held no session, every origin POST came back 401 (77 of them), his own screen said
+// [H] and the room saw plain twitch lines. A refused witness says so once, in the panels' own log-in words.
+test('a witness refused with 401 shows the log-in notice once, a different failure shows nothing', async () => {
+  const toasts = []
+  const keep = [globalThis.safeSendMessage, globalThis.showToast, globalThis.t]
+  globalThis.showToast = (msg, type) => toasts.push([msg, type])
+  globalThis.t = (k) => k
+  try {
+    globalThis.safeSendMessage = () => Promise.resolve({ ok: false, status: 500, error: '500' })
+    lib.hsWitnessOwnEcho('kick', 'Room', 'k-5xx', 'send-5xx')
+    await new Promise((r) => setImmediate(r))
+    expect(toasts).toEqual([])
+    globalThis.safeSendMessage = () => Promise.resolve({ ok: false, status: 401, error: 'Unauthorized' })
+    lib.hsWitnessOwnEcho('kick', 'Room', 'k-401-a', 'send-401-a')
+    lib.hsWitnessOwnEcho('kick', 'Room', 'k-401-b', 'send-401-b')
+    await new Promise((r) => setImmediate(r))
+    expect(toasts).toEqual([['mc_social_home_login', 'info']])
+  } finally {
+    ;[globalThis.safeSendMessage, globalThis.showToast, globalThis.t] = keep
+    if (keep[1] === undefined) delete globalThis.showToast
+    if (keep[2] === undefined) delete globalThis.t
+  }
+})

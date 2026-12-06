@@ -189,20 +189,37 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
   if (!channel) return
   hsWitnessed.add(messageId)
   if (hsWitnessed.size > 500) hsWitnessed.delete(hsWitnessed.values().next().value)
-  safeSendMessage({
-    type: 'api_fetch',
-    path: '/api/chat/origins',
-    method: 'POST',
-    auth: true,
-    body: {
-      platform,
-      channel: String(channel).toLowerCase(),
-      message_id: String(messageId),
-      origin: 'heatsync',
-      send_id: sendId,
-      ...hsWitnessRefs(platform, text),
-    },
-  })
+  Promise.resolve(
+    safeSendMessage({
+      type: 'api_fetch',
+      path: '/api/chat/origins',
+      method: 'POST',
+      auth: true,
+      body: {
+        platform,
+        channel: String(channel).toLowerCase(),
+        message_id: String(messageId),
+        origin: 'heatsync',
+        send_id: sendId,
+        ...hsWitnessRefs(platform, text),
+      },
+    }),
+  )
+    .then((res) => {
+      if (res?.ok === false && res.status === 401) hsSignedOutNotice()
+    })
+    .catch(() => {})
+}
+
+// The server refused the origin of a line you sent (401): this extension holds no session. Your own screen already
+// marked the line [H], so nothing looked wrong, but the room sees a plain twitch line and your emote picks never reach
+// it (dongblob, 2026-12-06: 77 refusals, three hours of lines). Say it, once an hour, in the words the panels use.
+let hsSignedOutAt = 0
+function hsSignedOutNotice() {
+  const now = Date.now()
+  if (now - hsSignedOutAt < 3_600_000) return
+  hsSignedOutAt = now
+  if (typeof showToast === 'function' && typeof t === 'function') showToast(t('mc_social_home_login'), 'info')
 }
 
 // Kick answered our own POST with the posted message: its id (so the echo is stamped with this send's

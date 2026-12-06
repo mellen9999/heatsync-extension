@@ -337,12 +337,12 @@ describe('guard: no kick window or tab can be opened as a bridge', () => {
     expect(BG).not.toMatch(/kickBridge|KICK_BRIDGE/)
     expect(BG).not.toContain('kick_bridge_ping')
     expect(read('src', 'content', 'content.js')).not.toContain('kick_bridge_ping')
-    // the one bridge left is youtube's
-    expect(BG.match(/createTabBridge\(\{/g)?.length).toBe(1)
-    // the only kick privacy-policy mention is the leftover reaper, which can only query + remove
+    // youtube's bridge is gone too (12-06): nothing builds one, nothing creates a window or tab to send
+    expect(BG).not.toMatch(/createTabBridge|BRIDGE_WINDOW/)
+    // the only kick privacy-policy mention is the leftover sweep, which can only query + remove
     const spots = [...BG.matchAll(/privacy-policy/g)].length
     expect(spots).toBe(1)
-    expect(body('reapKickBridgeLeftovers')).not.toMatch(/\.create\(|\.update\(|deliver|ensure/)
+    expect(body('sweepBridgeTabs')).not.toMatch(/\.create\(|\.update\(|deliver|ensure/)
   })
 
   test('the kick relay and its three callers open nothing', () => {

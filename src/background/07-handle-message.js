@@ -1764,7 +1764,9 @@ async function handleMessage(message, sender, sendResponse) {
           sendResponse({ ok: false, error: 'missing params' })
           return
         }
-        sendResponse(await sendYoutubeChat({ videoId, text, senderTabId: sender?.tab?.id }))
+        const viaTab = await sendYoutubeChat({ videoId, text, senderTabId: sender?.tab?.id })
+        // no tab on the stream: heatsync's own route, when the account has linked youtube
+        sendResponse(viaTab.error === 'no_youtube_tab' ? (await sendYoutubeViaApi(videoId, text)) || viaTab : viaTab)
       } catch (e) {
         log('youtube_send_message error:', e.message)
         sendResponse({ ok: false, error: e.message })

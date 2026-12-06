@@ -57,7 +57,7 @@ function load({
   }
   const fn = new Function('browser', 'log', `${CARVED}\nreturn { sendYoutubeChat, driveYoutubeChat }`)
   const { sendYoutubeChat, driveYoutubeChat } = fn(browser, () => {})
-  return { send: sendYoutubeChat, drive: driveYoutubeChat, sent }
+  return { send: sendYoutubeChat, drive: driveYoutubeChat, sent, tabs }
 }
 
 describe('a youtube send finds a chat frame', () => {
@@ -66,11 +66,11 @@ describe('a youtube send finds a chat frame', () => {
     expect(end).toBeGreaterThan(start)
   })
 
-  test('a watch tab with no chat frame hands the send to a bridge tab', async () => {
-    const { send, sent } = load()
-    const r = await send({ videoId: VID, text: 'hi' })
-    expect(r).toEqual({ ok: true, ytUsername: 'mellenpvp' })
-    expect(sent.filter((s) => s.type === 'youtube_send_relay').map((s) => s.id)).toEqual([1, 100])
+  test('a watch tab with no chat frame is named, and no tab is opened to get round it', async () => {
+    const { send, sent, tabs } = load()
+    expect(await send({ videoId: VID, text: 'hi' })).toEqual({ ok: false, error: 'no_chat_frame' })
+    expect(sent.filter((s) => s.type === 'youtube_send_relay').map((s) => s.id)).toEqual([1])
+    expect([...tabs.keys()]).toEqual([1])
   })
 
   test('a chat frame that answered is final, even when it says no', async () => {
@@ -88,17 +88,18 @@ describe('a youtube send finds a chat frame', () => {
   })
 
   test('a failure always says why', async () => {
-    const { send } = load({ bridgeAnswers: null })
+    const { send } = load()
     const r = await send({ videoId: VID, text: 'hi' })
     expect(r.ok).toBe(false)
     expect(r.error).toBeTruthy()
   })
 
-  test('a mod action on a watch tab with no chat frame reaches the bridge tab too', async () => {
-    const { drive, sent } = load({ bridgeAnswers: { ok: true } })
+  test('a mod action on a watch tab with no chat frame says so, and opens nothing either', async () => {
+    const { drive, sent, tabs } = load()
     const r = await drive({ videoId: VID, payload: { type: 'youtube_mod_relay', action: 'delete', msgId: 'x' } })
-    expect(r).toEqual({ ok: true })
-    expect(sent.filter((s) => s.type === 'youtube_mod_relay').map((s) => s.id)).toEqual([1, 100])
+    expect(r).toEqual({ ok: false, error: 'no_chat_frame' })
+    expect(sent.filter((s) => s.type === 'youtube_mod_relay').map((s) => s.id)).toEqual([1])
+    expect([...tabs.keys()]).toEqual([1])
   })
 
   test('no video id and no youtube sender tab is refused, never guessed', async () => {

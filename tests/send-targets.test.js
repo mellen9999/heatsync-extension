@@ -18,7 +18,7 @@ import { join } from 'node:path'
 function loadSendTargets() {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'send-targets.js'), 'utf8')
   const fn = new Function(
-    `${src}; return { resolveSendTargets, nextSendTargets, extractYoutubeVideoId, youtubeSendErrorMessage, ytReplyText, composerCharLimit, sendTagPlatforms }`,
+    `${src}; return { resolveSendTargets, nextSendTargets, extractYoutubeVideoId, youtubeSendErrorMessage, ytReplyText, composerCharLimit, sendTagLegs }`,
   )
   return fn()
 }
@@ -30,7 +30,7 @@ const {
   youtubeSendErrorMessage,
   ytReplyText,
   composerCharLimit,
-  sendTagPlatforms,
+  sendTagLegs,
 } = loadSendTargets()
 
 const enMessages = JSON.parse(
@@ -46,7 +46,7 @@ afterEach(() => {
   globalThis.log = undefined
 })
 
-test('resolveSendTargets defaults every linked platform on when absent', () => {
+test('resolveSendTargets defaults twitch and kick on when absent', () => {
   expect(resolveSendTargets(undefined, { twitch: true, kick: true, youtube: false })).toEqual({
     twitch: true,
     kick: true,
@@ -54,8 +54,18 @@ test('resolveSendTargets defaults every linked platform on when absent', () => {
   })
 })
 
-test('resolveSendTargets defaults every linked platform on when null', () => {
-  expect(resolveSendTargets(null, { twitch: true, kick: false, youtube: true })).toEqual({
+test('resolveSendTargets keeps youtube OFF unless it was chosen (12-06)', () => {
+  const all = { twitch: true, kick: true, youtube: true }
+  expect(resolveSendTargets(null, all)).toEqual({ twitch: true, kick: true, youtube: false })
+  expect(resolveSendTargets(undefined, all)).toEqual({ twitch: true, kick: true, youtube: false })
+  expect(resolveSendTargets({}, all).youtube).toBe(false)
+  expect(resolveSendTargets({ youtube: true }, all)).toEqual({ twitch: true, kick: true, youtube: true })
+  expect(resolveSendTargets({ youtube: false }, all).youtube).toBe(false)
+})
+
+test('resolveSendTargets: a youtube-only tab still sends (never all off)', () => {
+  expect(resolveSendTargets(undefined, { youtube: true })).toEqual({ twitch: false, kick: false, youtube: true })
+  expect(resolveSendTargets({ twitch: false }, { twitch: true, youtube: true })).toEqual({
     twitch: true,
     kick: false,
     youtube: true,
@@ -86,11 +96,20 @@ test('resolveSendTargets falls back to all-linked-on if resolution would disable
   })
 })
 
-test('nextSendTargets seeds from linked platforms on first toggle', () => {
+test('nextSendTargets seeds from what each platform does now on first toggle', () => {
   expect(nextSendTargets(undefined, { twitch: true, kick: true, youtube: false }, 'twitch', false)).toEqual({
     twitch: false,
     kick: true,
+    youtube: false,
   })
+})
+
+test('nextSendTargets: flipping one leg never flips youtube on or another leg off', () => {
+  const all = { twitch: true, kick: true, youtube: true }
+  expect(nextSendTargets(undefined, all, 'twitch', false)).toEqual({ twitch: false, kick: true, youtube: false })
+  expect(nextSendTargets(undefined, all, 'youtube', true)).toEqual({ twitch: true, kick: true, youtube: true })
+  const t = nextSendTargets(undefined, all, 'youtube', true)
+  expect(nextSendTargets(t, all, 'youtube', false)).toEqual({ twitch: true, kick: true, youtube: false })
 })
 
 test('nextSendTargets refuses to disable the last active linked target', () => {
@@ -111,6 +130,7 @@ test('nextSendTargets allows re-enabling a previously disabled platform', () => 
   ).toEqual({
     twitch: true,
     kick: true,
+    youtube: false,
   })
 })
 
@@ -232,39 +252,34 @@ test('composerCharLimit: youtube leg caps at 200, twitch/kick and unknown stay 5
   expect(composerCharLimit(null)).toBe(500)
 })
 
-test('sendTagPlatforms: every linked combo x sendTargets, T K Y order', () => {
+test('sendTagLegs: every linked combo x sendTargets lists linked platforms only, T K Y order, on = what a send reaches', () => {
   const names = ['twitch', 'kick', 'youtube']
   for (let m = 0; m < 8; m++) {
     const linked = Object.fromEntries(names.map((p, i) => [p, !!(m & (1 << i))]))
-    const on = names.filter((p) => linked[p])
-    // absent / null / empty sendTargets: all linked on (none if <2 linked)
-    for (const st of [undefined, null, {}]) {
-      expect(sendTagPlatforms(st, linked)).toEqual(on.length < 2 ? [] : on)
-    }
-    // every on/off assignment, incl. targets for unlinked platforms
-    for (let s = 0; s < 8; s++) {
-      const st = Object.fromEntries(names.map((p, i) => [p, !!(s & (1 << i))]))
-      const got = sendTagPlatforms(st, linked)
-      const exp = on.length < 2 ? [] : resolveSendTargets(st, linked)
-      expect(got).toEqual(on.length < 2 ? [] : names.filter((p) => exp[p]))
-      for (const p of got) expect(linked[p]).toBe(true)
-      expect(got.length).toBeGreaterThan(on.length < 2 ? -1 : 0)
+    const isLinked = names.filter((p) => linked[p])
+    for (const st of [
+      undefined,
+      null,
+      {},
+      ...Array.from({ length: 8 }, (_, s) => Object.fromEntries(names.map((p, i) => [p, !!(s & (1 << i))]))),
+    ]) {
+      const legs = sendTagLegs(st, linked)
+      expect(legs.map((l) => l.platform)).toEqual(isLinked.length < 2 ? [] : isLinked)
+      const exp = resolveSendTargets(st, linked)
+      for (const l of legs) expect(l.on).toBe(exp[l.platform])
     }
   }
 })
 
-test('sendTagPlatforms: concrete cases', () => {
-  const tk = { twitch: true, kick: true }
-  expect(sendTagPlatforms(undefined, { twitch: true, kick: true, youtube: true })).toEqual([
-    'twitch',
-    'kick',
-    'youtube',
+test('sendTagLegs: every linked platform in T K Y order, each with whether a send reaches it', () => {
+  const all = { twitch: true, kick: true, youtube: true }
+  expect(sendTagLegs(undefined, all)).toEqual([
+    { platform: 'twitch', on: true },
+    { platform: 'kick', on: true },
+    { platform: 'youtube', on: false },
   ])
-  expect(sendTagPlatforms({ kick: false }, { twitch: true, kick: true, youtube: true })).toEqual(['twitch', 'youtube'])
-  expect(sendTagPlatforms({ youtube: true }, tk)).toEqual(['twitch', 'kick'])
-  expect(sendTagPlatforms({ twitch: false }, tk)).toEqual(['kick'])
-  expect(sendTagPlatforms({ twitch: false, kick: false }, tk)).toEqual(['twitch', 'kick'])
-  expect(sendTagPlatforms(undefined, { twitch: true })).toEqual([])
-  expect(sendTagPlatforms(undefined, {})).toEqual([])
-  expect(sendTagPlatforms(undefined, null)).toEqual([])
+  expect(sendTagLegs({ youtube: true, twitch: false }, all).map((l) => l.on)).toEqual([false, true, true])
+  expect(sendTagLegs(undefined, { twitch: true, youtube: true }).map((l) => l.platform)).toEqual(['twitch', 'youtube'])
+  expect(sendTagLegs(undefined, { twitch: true })).toEqual([])
+  expect(sendTagLegs(undefined, null)).toEqual([])
 })

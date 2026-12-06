@@ -4,243 +4,23 @@
 
 // ========== TAB BRIDGE (youtube sends) ==========
 //
-// YouTube's Data API is ~50 messages a day per project, so a youtube send
-// drives a real, logged-in tab of youtube. When the user has none open we
-// silently open one in its own tiny popup window (never among their tabs), wait
-// for its content script to answer a ping, send, and keep it for the next send:
-// it inherits their login cookies, so a send "just works" whenever they are
-// signed in to youtube in this browser. Kick has no bridge: an open kick tab
-// takes the call, else the service worker makes it (03-identity-cosmetics.js). Idle bridges are
-// reaped by a sweep alarm.
+// A youtube send through the page drives a real, logged-in tab of youtube that is ALREADY OPEN on that stream.
+// The extension never opens a window or a tab of its own to send (12-06): a window appears on a tiling desktop
+// as a tile, on Windows it is pulled into view, and a pinned tab double-sent. With no tab on the stream the
+// send goes through heatsync's own youtube route when the account has linked youtube (07-handle-message.js), and
+// otherwise says plainly what it needs. Kick has no bridge either: an open kick tab takes the call, else the
+// service worker makes it (03-identity-cosmetics.js).
 //
-// Why a small corner window and not a minimized one: a minimized window is
-// hidden to the page, so the browser freezes its rendering and slows its timers,
-// and youtube only shows a sent line (what the send waits to see) on a drawn
-// frame. A tiny unfocused window stays "visible" to the page and still keeps out
-// of the tab strip. If the window path cannot be made, or its page never
-// answers, we fall back ONCE to the old inactive pinned tab: never worse than before.
-//
-// One implementation (ytBridge; kick has none, its calls go from the worker). Per bridge:
-//   * the tab is keyed (one per videoId, so a send can never land on the
-//     wrong stream);
-//   * concurrent callers for one key share ONE creation (racing creates each
-//     opened a bridge and orphaned the loser);
-//   * a tab the user closes mid-wait is replaced once, then we give up loudly;
-//   * the url carries #hs-bridge so the overlay bundle skips its whole boot
-//     there (see main.js / early-layout.js) and the orphan sweep can find it.
+// What is left is a sweep: nothing makes a bridge tab (its url carries #hs-bridge) any more, so any found is a
+// leftover of an older build and the alarm closes it.
 const TAB_BRIDGE_MARK = '#hs-bridge'
-const BRIDGE_IDLE_MS = 20 * 60 * 1000
-// The bridge window: small, parked past the screen corner (the browser pulls it
-// back on screen if it must), never focused.
-const BRIDGE_WINDOW = { type: 'popup', focused: false, width: 280, height: 200, left: 10000, top: 10000 }
 
-// cfg: valid(key) → bool; urlFor(key); probe(tabId) → null (keep waiting) or a
-// verdict ({} = ready, { error, reason? } = present but not sendable);
-// query = the tabs.query url pattern the orphan sweep scans; the three
-// error codes callers already map to copy (invalidError, closedError, timeoutError).
-function createTabBridge(cfg) {
-  const tabs = new Map() // key → tabId
-  const used = new Map() // key → ms of last use; map loss on SW restart is fine, the sweep then closes on sight
-  const inflight = new Map() // key → Promise
-  const touch = (key) => used.set(key, Date.now())
-  function forget(tabId) {
-    for (const [key, id] of tabs) {
-      if (id !== tabId) continue
-      tabs.delete(key)
-      used.delete(key)
-    }
-  }
-  browser.tabs.onRemoved.addListener(forget)
-
-  // The tracked tab for key, if it still exists (stamps use); else forgets it.
-  async function live(key) {
-    const id = tabs.get(key)
-    if (id == null) return null
-    if (await browser.tabs.get(id).catch(() => null)) {
-      touch(key)
-      return id
-    }
-    tabs.delete(key)
-    used.delete(key)
-    return null
-  }
-  // Take a bridge tab the map forgot (SW restart) back under management —
-  // without it the orphan sweep would close the tab mid-use.
-  function adopt(key, tabId) {
-    tabs.set(key, tabId)
-    touch(key)
-  }
-
-  // The bridge's own popup window → its one tab's id, or null (no windows API, the
-  // browser refused it). Bounds and `focused` are not honoured everywhere
-  // (firefox, some platforms), so a refused first try is retried with only
-  // what every browser takes. A browser that steals focus gives it back.
-  async function openWindow(url) {
-    if (!browser.windows?.create) return null
-    const before = await browser.windows.getLastFocused?.().catch(() => null)
-    const { width, height, type } = BRIDGE_WINDOW
-    const make = async (opts) => {
-      try {
-        return await browser.windows.create(opts)
-      } catch {
-        return null
-      }
-    }
-    const win = (await make({ url, ...BRIDGE_WINDOW })) || (await make({ url, type, width, height }))
-    if (!win) return null
-    const tab = win.tabs?.[0]
-    if (!tab?.id) {
-      if (win.id != null) await browser.windows.remove(win.id).catch(() => {})
-      return null
-    }
-    if (win.focused && before?.id != null && before.id !== win.id) {
-      await browser.windows.update(before.id, { focused: true }).catch(() => {})
-    }
-    return tab.id
-  }
-
-  // Poll until the page answers: { tabId, ...verdict }, { closed: true } when
-  // the user closed it while we waited (say so rather than poll a corpse), or
-  // null when it never answered in time.
-  async function waitReady(tabId) {
-    const deadline = Date.now() + 12000
-    while (Date.now() < deadline) {
-      const verdict = await cfg.probe(tabId)
-      if (verdict) return { tabId, ...verdict }
-      if (!(await browser.tabs.get(tabId).catch(() => null))) {
-        forget(tabId)
-        return { closed: true }
-      }
-      await new Promise((r) => setTimeout(r, 400))
-    }
-    return null
-  }
-
-  // One attempt: find or create the bridge, then poll until it answers. A new
-  // bridge is a window first; one whose page never answers is closed and
-  // replaced by the pinned tab, once.
-  async function open(key) {
-    let tabId = await live(key)
-    if (tabId == null) {
-      const url = cfg.urlFor(key)
-      const winTabId = await openWindow(url)
-      if (winTabId != null) {
-        adopt(key, winTabId)
-        const r = await waitReady(winTabId)
-        if (r) return r
-        // Closing a popup's only tab closes the window with it.
-        forget(winTabId)
-        await browser.tabs.remove(winTabId).catch(() => {})
-      }
-      const created = await browser.tabs.create({ url, active: false, pinned: true }).catch(() => null)
-      if (!created?.id) return { error: cfg.closedError }
-      tabId = created.id
-      adopt(key, tabId)
-    }
-    return (await waitReady(tabId)) || { tabId, error: cfg.timeoutError }
-  }
-
-  // Resolves { tabId } when ready, { tabId, error, reason? } when present but
-  // not sendable (e.g. logged out), or { error }.
-  function ensure(key) {
-    if (!cfg.valid(key)) return Promise.resolve({ error: cfg.invalidError })
-    const shared = inflight.get(key)
-    if (shared) return shared
-    const p = (async () => {
-      let r = await open(key)
-      if (r.closed) r = await open(key) // closed under us once: one fresh tab
-      return r.closed ? { error: cfg.closedError } : r
-    })().finally(() => inflight.delete(key))
-    inflight.set(key, p)
-    return p
-  }
-
-  async function sweep() {
-    const now = Date.now()
-    for (const [key, id] of [...tabs]) {
-      if (now - (used.get(key) || 0) < BRIDGE_IDLE_MS) continue
-      tabs.delete(key)
-      used.delete(key)
-      await browser.tabs.remove(id).catch(() => {}) // a popup's only tab: the window goes with it
-    }
-    // Orphans: marked tabs the map doesn't know (SW restarted since creation).
-    // An actively-used one is re-adopted by the send path before the next
-    // sweep; anything still untracked is dead. Checked live, per tab, so one
-    // adopted while the query was in flight is left alone.
-    const marked = await browser.tabs.query({ url: cfg.query }).catch(() => [])
-    for (const t of marked) {
-      if ((t.url || '').includes(TAB_BRIDGE_MARK) && ![...tabs.values()].includes(t.id)) {
-        await browser.tabs.remove(t.id).catch(() => {})
-      }
-    }
-  }
-
-  // A page that never heard the payload: no listener, or no such tab any more.
-  const UNDELIVERED = /Receiving end does not exist|Could not establish connection|No tab with id/i
-
-  // ensure + hand the payload over. Resolves { tabId, answer } (answer null =
-  // nothing in the page answered) or { bridge } carrying ensure's not-ready
-  // verdict. A tab that vanished between ready and delivery never saw the
-  // payload, so it is replaced once; any other failure (a "message port closed"
-  // means the page took it and died mid-way, the send may already be done)
-  // throws, and is never re-driven.
-  async function deliver(key, payload) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const b = await ensure(key)
-      if (!b.tabId || b.error) return { bridge: b }
-      try {
-        const answer = await browser.tabs.sendMessage(b.tabId, payload)
-        touch(key)
-        return { tabId: b.tabId, answer: answer || null }
-      } catch (e) {
-        if (!UNDELIVERED.test(e?.message || '')) throw e
-        forget(b.tabId)
-      }
-    }
-    return { bridge: { error: cfg.closedError } }
-  }
-
-  return { ensure, deliver, live, adopt, touch, sweep }
-}
-
-// YouTube: a live_chat tab for the EXACT stream, ready when its chat input is
-// present AND enabled. A logged-out / restricted box is present-but-not-sendable.
-// We only ever open a tab for a concrete videoId (never a guess).
-const ytBridge = createTabBridge({
-  valid: (videoId) => /^[a-zA-Z0-9_-]{11}$/.test(videoId || ''),
-  // #hs-bridge also stops the bundle rebinding the single __live_yt_auto__ slot
-  // to the bridge's videoId (killing the watch tab's feed on WS reconnect) and
-  // its popout overlay hiding the native chat, which left the "sign in here" tab
-  // we surface on chat_disabled with no visible login UI.
-  urlFor: (videoId) => `https://www.youtube.com/live_chat?v=${videoId}${TAB_BRIDGE_MARK}`,
-  query: '*://www.youtube.com/live_chat*',
-  invalidError: 'no_video',
-  closedError: 'no_youtube_tab',
-  timeoutError: 'bridge_timeout',
-  async probe(tabId) {
-    const ping = await browser.tabs.sendMessage(tabId, { type: 'youtube_bridge_ping' }).catch(() => null)
-    if (ping?.ok && ping.hasInput) return ping.disabled ? { error: 'chat_disabled' } : {} // disabled = logged out / restricted
-    // No input + a restricted-participation banner = a terminal state
-    // (subscribers-only / members-only), not "still loading" — fail fast with
-    // the human reason instead of burning the full wait into bridge_timeout.
-    if (ping?.ok && !ping.hasInput && ping.restrictedMsg)
-      return { error: 'chat_restricted', reason: ping.restrictedMsg }
-    return null
-  },
-})
-
-// The alarm's one call: reap every idle bridge.
+// The alarm's one call: close every bridge tab an older build left open (youtube's live_chat, kick's privacy page).
 async function sweepBridgeTabs() {
-  await ytBridge.sweep()
-  await reapKickBridgeLeftovers()
-}
-
-// Kick has no bridge any more (its calls go from this worker, 03-identity-cosmetics.js);
-// a window an older build left open is closed on sight, never replaced.
-async function reapKickBridgeLeftovers() {
-  const left = await browser.tabs.query({ url: '*://kick.com/privacy-policy*' }).catch(() => [])
-  for (const t of left) {
-    if (t.id != null && (t.url || '').includes(TAB_BRIDGE_MARK)) await browser.tabs.remove(t.id).catch(() => {})
+  for (const url of ['*://www.youtube.com/live_chat*', '*://kick.com/privacy-policy*']) {
+    for (const t of await browser.tabs.query({ url }).catch(() => [])) {
+      if (t.id != null && (t.url || '').includes(TAB_BRIDGE_MARK)) await browser.tabs.remove(t.id).catch(() => {})
+    }
   }
 }
 
@@ -250,67 +30,31 @@ const YT_VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/
 // composer, a send relayed from heatsync.org, and a mod action alike.
 // Resolves the frame's answer ({ ok, error?, reason?, ... }); never throws.
 //
-// With a videoId, only ever drive a tab on THAT stream (a cached bridge tab →
-// a matching open tab → an auto-opened bridge tab), so a send can't land in
+// With a videoId, only ever drive an open tab on THAT stream, so a send can't land in
 // the wrong stream's chat. Without one, only the sender's own youtube tab —
 // the old active-tab / any-tab fallbacks leaked messages into unrelated
-// streams. Never guess a tab; fail loud instead.
+// streams. Never guess a tab, never open one (12-06): no tab = 'no_youtube_tab', and the caller decides.
 async function driveYoutubeChat({ videoId, senderTabId, payload }) {
   try {
-    const vidOk = YT_VIDEO_ID.test(videoId || '')
-    let targetTabId = null
-    let bridgedTabId = null // the target, when it is our own bridge tab
-    if (vidOk) {
-      bridgedTabId = await ytBridge.live(videoId)
-      targetTabId = bridgedTabId
-      if (!targetTabId) {
-        const ytTabs = await browser.tabs.query({ url: '*://www.youtube.com/*' }).catch(() => [])
-        const match = ytTabs.find((t) => (t.url || '').includes(videoId))
-        if (match) {
-          targetTabId = match.id
-          // Re-adopt a bridge tab the map forgot (SW restart) — without
-          // this the orphan sweep would close it mid-use.
-          if ((match.url || '').includes(TAB_BRIDGE_MARK)) {
-            ytBridge.adopt(videoId, match.id)
-            bridgedTabId = match.id
-          }
-        }
-      }
+    let tabId = null
+    if (YT_VIDEO_ID.test(videoId || '')) {
+      const ytTabs = await browser.tabs.query({ url: '*://www.youtube.com/*' }).catch(() => [])
+      tabId = ytTabs.find((t) => (t.url || '').includes(videoId))?.id ?? null
     } else if (senderTabId != null) {
       const t = await browser.tabs.get(senderTabId).catch(() => null)
-      if (t && /youtube\.com/.test(t.url || '')) targetTabId = senderTabId
+      if (t && /youtube\.com/.test(t.url || '')) tabId = senderTabId
     }
-    if (!targetTabId && !vidOk) return { ok: false, error: 'no_youtube_tab' }
-
-    if (targetTabId) {
-      try {
-        const result = await browser.tabs.sendMessage(targetTabId, payload)
-        // youtube-content.js always answers. Nothing back means no chat frame
-        // in that tab heard it: the overlay collapses native chat on a watch
-        // tab, which unloads the live_chat iframe, and the page's other
-        // scripts listen without answering — so it resolves empty, no error.
-        if (result) return result
-      } catch (e) {
-        // Bridge only when it provably never reached a chat frame. A "message
-        // port closed" means the frame got it and died mid-way — the post (or
-        // the ban) may already be done, and re-driving a bridge would repeat it.
-        if (!/Receiving end does not exist|Could not establish connection/i.test(e?.message || '')) {
-          return { ok: false, error: e?.message || 'tab_send_failed' }
-        }
-      }
-      if (!vidOk || targetTabId === bridgedTabId) return { ok: false, error: 'no_chat_frame' }
+    if (tabId == null) return { ok: false, error: 'no_youtube_tab' }
+    // youtube-content.js always answers. Nothing back means no chat frame in that tab heard it: the overlay
+    // collapses native chat on a watch tab, which unloads the live_chat iframe, and the page's other scripts
+    // listen without answering — so it resolves empty, no error.
+    try {
+      return (await browser.tabs.sendMessage(tabId, payload)) || { ok: false, error: 'no_chat_frame' }
+    } catch (e) {
+      // "message port closed" means the frame got it and died mid-way: the post (or the ban) may already be done
+      const unheard = /Receiving end does not exist|Could not establish connection/i.test(e?.message || '')
+      return { ok: false, error: unheard ? 'no_chat_frame' : e?.message || 'tab_send_failed' }
     }
-    const sent = await ytBridge.deliver(videoId, payload)
-    if (sent.bridge) {
-      // Provisioned but not sendable (usually logged-out) — surface the tab
-      // so the user can sign in, and report why.
-      const b = sent.bridge
-      if (b.tabId && b.error === 'chat_disabled') {
-        await browser.tabs.update(b.tabId, { active: true }).catch(() => {})
-      }
-      return { ok: false, error: b.error || 'no_youtube_tab', reason: b.reason }
-    }
-    return sent.answer || { ok: false, error: 'no_chat_frame' }
   } catch (e) {
     log('driveYoutubeChat error:', e?.message)
     return { ok: false, error: e?.message || 'send_failed' }
@@ -321,6 +65,34 @@ async function driveYoutubeChat({ videoId, senderTabId, payload }) {
 // rate-limit / slow-mode / disabled button is reported, not called sent.
 function sendYoutubeChat({ videoId, text, senderTabId }) {
   return driveYoutubeChat({ videoId, senderTabId, payload: { type: 'youtube_send_relay', text, awaitConfirm: true } })
+}
+
+// With no youtube tab on the stream, a send goes through heatsync's own route when the account has linked youtube
+// (server/routes/youtube-chat.ts: the account's own grant, one shared daily quota). null = it cannot, the caller
+// keeps its plain "open the stream" answer: not linked or no permission (403), no session (401), the day's quota
+// spent (503), not live (409). Anything else is youtube refusing, said as a failed send.
+async function sendYoutubeViaApi(videoId, text) {
+  if (!YT_VIDEO_ID.test(videoId || '')) return null
+  const post = async (token) =>
+    fetchWithTimeout(`${API_URL}/api/youtube/chat/send`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ videoId, text }),
+    })
+  try {
+    const token = authToken || (await getAuthCookie())
+    if (!token) return null
+    let resp = await post(token)
+    if (resp.status === 401) {
+      const live = await tokenAfterRejection(token)
+      if (live) resp = await post(live)
+    }
+    if (resp.ok) return { ok: true }
+    return [401, 403, 409, 503].includes(resp.status) ? null : { ok: false, error: 'send_failed' }
+  } catch (e) {
+    log('youtube send via heatsync failed:', e?.message)
+    return null
+  }
 }
 
 // ========== COSMETICS ==========

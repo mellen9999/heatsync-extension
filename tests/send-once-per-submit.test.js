@@ -62,7 +62,13 @@ const flush = async () => {
  */
 function rig({
   results = {},
-  channel = { id: 'chan1', twitch: 'chan1', kick: 'chan1k', youtube: 'https://youtube.com/@chan1' },
+  channel = {
+    id: 'chan1',
+    twitch: 'chan1',
+    kick: 'chan1k',
+    youtube: 'https://youtube.com/@chan1',
+    sendTargets: { youtube: true },
+  },
   self = [],
 } = {}) {
   const wire = { twitch: [], kick: [], youtube: [] }

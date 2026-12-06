@@ -8,9 +8,9 @@
 
 /**
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} sendTargets
- *   Per-channel override, as persisted on config.channels[].sendTargets. A
- *   platform key that is absent/undefined defaults to ON — a channel with no
- *   sendTargets config behaves identically to before this feature existed.
+ *   Per-channel override, as persisted on config.channels[].sendTargets. Twitch and kick absent/undefined
+ *   default to ON. YouTube defaults to OFF (12-06): a youtube post costs a page or a shared daily quota, and the
+ *   people who chat with you are mostly on twitch; it goes only where `youtube: true` was chosen (the tag's Y).
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
  *   Which platforms are actually linked to this channel (sendTargets can't
  *   turn on a platform that isn't linked).
@@ -21,7 +21,7 @@ function resolveSendTargets(sendTargets, linkedPlatforms, skip) {
   const linked = ['twitch', 'kick', 'youtube'].filter((p) => !!linkedPlatforms?.[p])
   const out = { twitch: false, kick: false, youtube: false }
   for (const p of linked) {
-    out[p] = sendTargets?.[p] !== false
+    out[p] = p === 'youtube' ? sendTargets?.[p] === true : sendTargets?.[p] !== false
   }
   // Bulletproof: a corrupted/emptied config can't silently swallow every
   // send — fall back to "all linked" rather than a message that goes nowhere.
@@ -37,27 +37,22 @@ function resolveSendTargets(sendTargets, linkedPlatforms, skip) {
 }
 
 /**
- * The composer's send tag: which platforms a send from this channel reaches,
- * in T, K, Y order. Built on resolveSendTargets (the same call sendMessage
- * makes) so the tag can never disagree with where the send goes. Fewer than
- * two linked platforms → [] (nothing to disambiguate, no tag).
- * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} sendTargets
- * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
- * @returns {Array<'twitch'|'kick'|'youtube'>}
+ * The composer tag's letters: every linked platform in T, K, Y order with whether a send reaches it now. Fewer
+ * than two linked platforms → [] (nothing to choose between). The tag shows an off leg in lower case and a click
+ * on a letter flips it (nextSendTargets).
+ * @returns {Array<{platform: 'twitch'|'kick'|'youtube', on: boolean}>}
  */
-function sendTagPlatforms(sendTargets, linkedPlatforms, skip) {
-  const all = ['twitch', 'kick', 'youtube']
-  if (all.filter((p) => linkedPlatforms?.[p]).length < 2) return []
+function sendTagLegs(sendTargets, linkedPlatforms, skip) {
+  const all = ['twitch', 'kick', 'youtube'].filter((p) => linkedPlatforms?.[p])
+  if (all.length < 2) return []
   const resolved = resolveSendTargets(sendTargets, linkedPlatforms, skip)
-  return all.filter((p) => resolved[p])
+  return all.map((platform) => ({ platform, on: resolved[platform] }))
 }
 
 /**
  * Compute the next sendTargets object after toggling one platform on/off.
- * Seeds from "all currently linked platforms" the first time a channel's
- * sendTargets is touched, so flipping one platform never implicitly turns
- * off a platform the user hasn't interacted with (including one linked
- * later). Refuses to produce a config that disables every linked platform —
+ * Seeds from what every linked platform does now, so flipping one platform
+ * never flips another. Refuses to produce a config that disables every linked platform —
  * returns null in that case, which callers must treat as a no-op.
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} currentSendTargets
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
@@ -67,12 +62,15 @@ function sendTagPlatforms(sendTargets, linkedPlatforms, skip) {
  */
 function nextSendTargets(currentSendTargets, linkedPlatforms, platform, enabled) {
   if (!linkedPlatforms?.[platform]) return currentSendTargets || null
-  const seeded = currentSendTargets
-    ? { ...currentSendTargets }
-    : Object.fromEntries(['twitch', 'kick', 'youtube'].filter((p) => linkedPlatforms[p]).map((p) => [p, true]))
-  const next = { ...seeded, [platform]: enabled }
-  const anyOn = ['twitch', 'kick', 'youtube'].some((p) => linkedPlatforms[p] && next[p] !== false)
-  return anyOn ? next : null
+  // seed with what each linked platform does NOW (youtube off unless chosen), so flipping one never flips another
+  const next = { ...resolveSendTargets(currentSendTargets, linkedPlatforms), [platform]: enabled }
+  return ['twitch', 'kick', 'youtube'].some((p) => linkedPlatforms[p] && next[p]) ? next : null
+}
+
+/** A click on a letter of the composer tag: that channel's sendTargets with the leg flipped, null when the last leg on would go off. */
+function flipSendLeg(ch, platform, skip) {
+  const linked = { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube }
+  return nextSendTargets(ch.sendTargets, linked, platform, !resolveSendTargets(ch.sendTargets, linked, skip)[platform])
 }
 
 /**

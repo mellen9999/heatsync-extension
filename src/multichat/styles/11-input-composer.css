@@ -335,6 +335,8 @@
     #hs-mc-send-tag .hs-mc-tag-twitch { color: var(--hs-plat-twitch); }
     #hs-mc-send-tag .hs-mc-tag-kick { color: var(--hs-plat-kick); }
     #hs-mc-send-tag .hs-mc-tag-youtube { color: var(--hs-plat-youtube); }
+    #hs-mc-send-tag [data-leg] { cursor: pointer; }
+    #hs-mc-send-tag [data-leg]:hover { background: #fff; color: #000; }
     #hs-mc-charcount[data-level="over"] { color: #f00; }
     #hs-mc-input.over-limit {
       /* text color handled by highlight overlay */

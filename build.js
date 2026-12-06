@@ -898,6 +898,7 @@ const MULTICHAT_MODULES = [
   'tab-registry.js',
   'kick-native-tap.js',
   'send-targets.js',
+  'send-tag.js',
   'leg-unlinked.js',
   'stream-tab-light.js',
   'dm-delete.js',

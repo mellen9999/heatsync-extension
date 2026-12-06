@@ -3353,28 +3353,6 @@ function _composerLoginHint() {
     : t('mc_social_login_first')
 }
 
-// "[TKY] " before the input on a merged channel tab: which platforms a send
-// reaches. Letters come from sendTagPlatforms (resolveSendTargets underneath,
-// same as sendMessage). Channel tabs only; nothing elsewhere. DOM setters only.
-function updateSendTag() {
-  const tag = document.getElementById('hs-mc-send-tag')
-  if (!tag) return
-  const ch = quoteState ? null : config.channels.find((c) => c.id === currentTab)
-  const plats = ch
-    ? sendTagPlatforms(
-        ch.sendTargets,
-        { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
-        legsKnownUnlinked(),
-      )
-    : []
-  tag.textContent = ''
-  tag.hidden = !plats.length
-  if (!plats.length) return
-  const span = (text, cls) => Object.assign(document.createElement('span'), { textContent: text, className: cls || '' })
-  tag.append('[', ...plats.map((p) => span(p[0].toUpperCase(), `hs-mc-tag-${p}`)), ']')
-  tag.title = t('mc_input_send_tag_title', [plats.join(' + ')])
-}
-
 function updateInputPlaceholder() {
   updateSendTag()
   const input = document.getElementById('hs-mc-input')
@@ -8670,7 +8648,9 @@ async function sendMessage(retry) {
     (!!twitchName || (anonLive && hostPlatform === 'twitch')) &&
     (!sendTargets || sendTargets.twitch) &&
     (!only || only.has('twitch'))
-  const ytWanted = (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube) && (!only || only.has('yt'))
+  // a reply to a youtube row goes to youtube for that one send, whatever the tab's switch says
+  const replyOnYt = /^(youtube|yt)$/.test(replyState?.platform || '')
+  const ytWanted = (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube || replyOnYt) && (!only || only.has('yt'))
   // Exact stream video id (or '' if not concretely known) — lets background
   // auto-open a login-inheriting live_chat bridge tab when no YT tab is open.
   const ytVideoId = ytWanted ? currentYoutubeVideoId(ytUrl) : ''
@@ -8913,7 +8893,7 @@ async function sendMessage(retry) {
     if (sendToYoutube) {
       sendYoutubeMessage(ytText, ytVideoId)
         .then((result) => {
-          if (result !== true && result !== 'no_youtube_tab') {
+          if (result !== true) {
             // The mirror leg used to flatten every reason into "youtube send
             // failed" while the yt-only path surfaced the real one — same
             // failure, two different truths depending on which leg you were on.
@@ -9050,9 +9030,7 @@ async function sendMessage(retry) {
   if (sendToYoutube && sendToTwitch && !sendToKick) {
     ytLeg = sendYoutubeMessage(ytText, ytVideoId)
       .then((result) => {
-        if (result !== true && result !== 'no_youtube_tab') {
-          showToast(youtubeSendErrorMessage(result), 'error')
-        }
+        if (result !== true) showToast(youtubeSendErrorMessage(result), 'error')
         return result
       })
       .catch(() => {

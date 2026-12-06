@@ -14,7 +14,7 @@ const INPUT = ml('input.js')
 // a fresh module per test: the state is the session's
 function load() {
   return new Function(
-    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, sendTagPlatforms, isUnlinkedResult, legsKnownUnlinked, noteLegUnlinked, probeUnlinkedLegs }`,
+    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, sendTagLegs, isUnlinkedResult, legsKnownUnlinked, noteLegUnlinked, probeUnlinkedLegs }`,
   )()
 }
 
@@ -47,9 +47,14 @@ describe('kick signed out on a merged tab', () => {
 
   test('the send tag stops naming kick; twitch stays', () => {
     const m = load()
-    expect(m.sendTagPlatforms(null, linked, m.legsKnownUnlinked())).toEqual(['twitch', 'kick'])
+    const on = () =>
+      m
+        .sendTagLegs(null, linked, m.legsKnownUnlinked())
+        .filter((l) => l.on)
+        .map((l) => l.platform)
+    expect(on()).toEqual(['twitch', 'kick'])
     m.noteLegUnlinked('kick', 'chan', () => {})
-    expect(m.sendTagPlatforms(null, linked, m.legsKnownUnlinked())).toEqual(['twitch'])
+    expect(on()).toEqual(['twitch'])
   })
 
   test('another tab is told once of its own', () => {

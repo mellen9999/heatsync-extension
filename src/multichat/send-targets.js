@@ -43,10 +43,12 @@ function resolveSendTargets(sendTargets, linkedPlatforms, skip) {
  * @returns {Array<{platform: 'twitch'|'kick'|'youtube', on: boolean}>}
  */
 function sendTagLegs(sendTargets, linkedPlatforms, skip) {
-  const all = ['twitch', 'kick', 'youtube'].filter((p) => linkedPlatforms?.[p])
+  const all = /** @type {Array<'twitch'|'kick'|'youtube'>} */ (['twitch', 'kick', 'youtube']).filter(
+    (p) => linkedPlatforms?.[p],
+  )
   if (all.length < 2) return []
   const resolved = resolveSendTargets(sendTargets, linkedPlatforms, skip)
-  return all.map((platform) => ({ platform, on: resolved[platform] }))
+  return all.map((platform) => ({ platform, on: !!resolved[platform] }))
 }
 
 /**

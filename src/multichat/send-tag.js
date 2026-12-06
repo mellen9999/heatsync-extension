@@ -19,10 +19,12 @@ function updateSendTag() {
   // each letter switches its leg for this tab (the edit-channel form shows the same state); off reads lower case
   if (!tag.dataset.wired) {
     tag.dataset.wired = '1'
-    tag.addEventListener('mousedown', (e) => e.target.dataset?.leg && e.preventDefault()) // the box keeps focus
+    const legOf = (e) => /** @type {HTMLElement} */ (e.target)?.dataset?.leg
+    tag.addEventListener('mousedown', (e) => legOf(e) && e.preventDefault()) // the box keeps focus
     tag.addEventListener('click', (e) => {
       const cur = config.channels.find((c) => c.id === currentTab)
-      const next = cur && e.target.dataset?.leg && flipSendLeg(cur, e.target.dataset.leg, legsKnownUnlinked())
+      const leg = legOf(e)
+      const next = cur && leg && flipSendLeg(cur, leg, legsKnownUnlinked())
       if (!next) return
       cur.sendTargets = next
       saveConfig()

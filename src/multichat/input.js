@@ -8650,9 +8650,10 @@ async function sendMessage(retry) {
     (!only || only.has('twitch'))
   // a reply to a youtube row goes to youtube for that one send, whatever the tab's switch says
   const replyOnYt = /^(youtube|yt)$/.test(replyState?.platform || '')
-  const ytWanted = (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube || replyOnYt) && (!only || only.has('yt'))
+  const ytWanted =
+    (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube || replyOnYt) && (!only || only.has('yt'))
   // Exact stream video id (or '' if not concretely known) — lets background
-  // auto-open a login-inheriting live_chat bridge tab when no YT tab is open.
+  // a send reaches youtube through an open tab or the api route, never a window of its own.
   const ytVideoId = ytWanted ? currentYoutubeVideoId(ytUrl) : ''
   // FORT KNOX: only actually fan out to YouTube when we can target the EXACT
   // stream — the Live tab (the sender page IS the stream you're on) or a

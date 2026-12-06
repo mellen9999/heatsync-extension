@@ -599,6 +599,8 @@ function buildMessageDiv(m, tabId) {
   // one send folded into this row from another platform: its badges when this copy has none
   const lent = typeof legBadgesOf === 'function' ? legBadgesOf(m) : null
   if (lent?.badges && !badges) badges = renderBadges(lent.badges, lent.channel, lent.platform)
+  // a leg of this send that is a reply carries the context the standing copy lacks (kick's copy of a reply to a twitch chatter)
+  const replyTo = m.replyTo || (typeof legReplyOf === 'function' ? legReplyOf(m) : null)
   // YT messages don't carry a Twitch ID — resolve via heatsync profile
   // lookup keyed by the YT @handle. If cached, hoist into m.userId so the
   // existing badge + cosmetics pipeline applies; if not, queue a lookup
@@ -875,16 +877,15 @@ function buildMessageDiv(m, tabId) {
     div.style.setProperty('--hs-rule-bg', ruleFillVar(_frHL.highlight))
   }
   // Reply context bar (Chatterino-style) — all values escaped via escapeHtml
-  const replyLower = m.replyTo?.user ? m.replyTo.user.toLowerCase() : ''
+  const replyLower = replyTo?.user ? replyTo.user.toLowerCase() : ''
   // Paint the reply target's name with their 7TV cosmetic — same person, same
   // paint as their own messages. Twitch carries reply-parent-user-id; Kick
   // (no parent id) falls back to the name→uid map. data-uid lets
   // updateCosmeticsInPlace repaint it once the cosmetic batch lands.
-  const replyUid =
-    (m.replyTo && (m.replyTo.userId || knownUserIds.get(userKey(replyLower, m.platform || 'twitch')))) || ''
+  const replyUid = (replyTo && (replyTo.userId || knownUserIds.get(userKey(replyLower, m.platform || 'twitch')))) || ''
   // HeatSync paint wins over 7TV here too — same precedence rule as the
   // sender username above.
-  const replyHsPaint = replyUid ? hsPaintRender(replyUid, `@${m.replyTo?.user || ''}`) : null
+  const replyHsPaint = replyUid ? hsPaintRender(replyUid, `@${replyTo?.user || ''}`) : null
   const replyPaint = replyHsPaint ? '' : replyUid ? userPaintStyle(replyUid, replyLower, m.platform) : ''
   // Mount stamp (not a color decl) when painted — phase-locks this copy to
   // the same wall-clock frame as every other copy of the paint.
@@ -894,7 +895,7 @@ function buildMessageDiv(m, tabId) {
   const replyUidAttr = replyUid ? ` data-uid="${escapeHtml(replyUid)}"` : ''
   const replyUserCls = `hs-mc-user hs-mc-reply-user${replyHsPaint ? ` ${replyHsPaint.cls}` : ''}`
   const replyUserSplitAttr = replyHsPaint ? replyHsPaint.splitAttr : ''
-  const replyUserHtml = replyHsPaint ? replyHsPaint.html : `@${escapeHtml(m.replyTo?.user || '')}`
+  const replyUserHtml = replyHsPaint ? replyHsPaint.html : `@${escapeHtml(replyTo?.user || '')}`
   // Plus tenure ("+5mo"/"+3y") — identity signal, resolves regardless of
   // the paint setting. Same replyUid the reply-bar paint already resolved.
   let replyPlusHtml = ''
@@ -906,20 +907,20 @@ function buildMessageDiv(m, tabId) {
   // A blocked user's name + message snippet must not leak through a reply
   // context bar when someone else replies to them. Show a neutral marker
   // with no name, no text, no profile link.
-  const replyBlocked = m.replyTo?.user && isUserBlocked(m.replyTo.user, m.platform || 'twitch')
+  const replyBlocked = replyTo?.user && isUserBlocked(replyTo.user, m.platform || 'twitch')
   // The quoted line is plain text, and kick sends its emotes as [emote:<id>:<name>]: by name,
   // like every other emote in a quoted line (the raw token showed, real kick e2e s25, 11-17).
-  const replyText = _unkickEmotes(m.replyTo?.text || '')
+  const replyText = _unkickEmotes(replyTo?.text || '')
   const replyBar = replyBlocked
     ? `<span class="hs-mc-reply-ctx hs-reply-ctx">&#8618;${t('mc_reply_blocked')}</span> `
-    : m.replyTo?.user
+    : replyTo?.user
       ? // role/tabindex/aria make the pill the control it always was. Clicking
         // it has opened the thread stack for a long time, but nothing SAID so:
         // it read as static text, so the feature was invisible unless you
         // already knew. The trailing caret is the affordance, aria-expanded is
         // the state, and both the universal hover invert and keyboard
         // activation come free once it is a button.
-        `<span class="hs-mc-reply-ctx hs-reply-ctx" role="button" tabindex="0" aria-expanded="false" title="${escapeHtml(m.replyTo.user)}: ${escapeHtml(replyText)}">&#8618;<a href="https://heatsync.org/user/${encodeURIComponent(m.replyTo.user)}" target="_blank" rel="noopener noreferrer" class="${replyUserCls}" data-username="${escapeHtml(replyLower)}" data-platform="${escapeHtml(m.platform || 'twitch')}"${replyUidAttr}${replyUserSplitAttr} style="${escapeHtml(replyStyle)}">${replyUserHtml}</a>${replyPlusHtml}${replyText ? `<span class="hs-mc-reply-snippet">: ${escapeHtml(replyText)}</span>` : ''}</span> `
+        `<span class="hs-mc-reply-ctx hs-reply-ctx" role="button" tabindex="0" aria-expanded="false" title="${escapeHtml(replyTo.user)}: ${escapeHtml(replyText)}">&#8618;<a href="https://heatsync.org/user/${encodeURIComponent(replyTo.user)}" target="_blank" rel="noopener noreferrer" class="${replyUserCls}" data-username="${escapeHtml(replyLower)}" data-platform="${escapeHtml(m.platform || 'twitch')}"${replyUidAttr}${replyUserSplitAttr} style="${escapeHtml(replyStyle)}">${replyUserHtml}</a>${replyPlusHtml}${replyText ? `<span class="hs-mc-reply-snippet">: ${escapeHtml(replyText)}</span>` : ''}</span> `
       : ''
   // Redeem label — look up reward title from Hermes cache
   let redeemLabel = ''
@@ -1050,9 +1051,9 @@ function buildMessageDiv(m, tabId) {
     }
   }
   // Reply-thread linkage for hover highlight
-  if (m.replyTo) {
-    if (m.replyTo.id) div.dataset.replyId = m.replyTo.id
-    if (m.replyTo.threadId) div.dataset.replyThreadId = m.replyTo.threadId
+  if (replyTo) {
+    if (replyTo.id) div.dataset.replyId = replyTo.id
+    if (replyTo.threadId) div.dataset.replyThreadId = replyTo.threadId
   }
   appendRowMedia(div, m)
   return div

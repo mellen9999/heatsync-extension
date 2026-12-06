@@ -251,6 +251,17 @@ function lendBadges(row, m, lent, prev) {
   })
   if (!prev.has(row) || (room && !prev.get(row).room)) _legBadgesFresh.add(row)
 }
+// a leg that is a reply carries its context; the row standing for the send draws it when the standing copy has
+// none (kick's copy of a reply to a twitch chatter, which paints first half the time). Per render, like the badges
+let _legReplies = new WeakMap()
+function lendReply(row, m, replies) {
+  if (row.replyTo || replies.has(row) || !m.replyTo?.user) return
+  replies.set(row, m.replyTo)
+  if (!_legReplies.has(row)) _legBadgesFresh.add(row)
+}
+function legReplyOf(m) {
+  return _legReplies.get(m) || null
+}
 function legBadgesOf(m) {
   return _legBadges.get(m) || null
 }
@@ -260,6 +271,7 @@ function legBadgesChanged(m) {
 }
 function clearLegBadges() {
   _legBadges = new WeakMap()
+  _legReplies = new WeakMap()
   _legBadgesFresh = new Set()
 }
 // A moderator removes ONE platform's copy, and the copy may be a leg that folded into
@@ -286,6 +298,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
   const prev = _legBadges
   const lent = new WeakMap()
   const folds = new WeakMap()
+  const replies = new WeakMap()
   _legBadgesFresh = new Set()
   for (const m of msgs) {
     if (!m || m.type || typeof m.text !== 'string' || !m.time) {
@@ -306,6 +319,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
     if (standing && isSimulcastLeg(standing, m, legs)) {
       carryCleared(standing, m)
       lendBadges(standing, m, lent, prev)
+      lendReply(standing, m, replies)
       noteFoldedLeg(folds, standing, m)
       if (key) byMessage.set(key, standing)
       continue
@@ -318,9 +332,13 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
     if (!m || m.type || typeof m.text !== 'string' || !m.time) continue
     if (typeof hsOriginStamp === 'function') hsOriginStamp(m)
     const row = m.hsSendId ? bySend.get(m.hsSendId) : null
-    if (row && row !== m && isSimulcastLeg(row, m, legs)) lendBadges(row, m, lent, prev)
+    if (row && row !== m && isSimulcastLeg(row, m, legs)) {
+      lendBadges(row, m, lent, prev)
+      lendReply(row, m, replies)
+    }
   }
   _legBadges = lent
+  _legReplies = replies
   _foldedLegs = folds
   return out
 }
@@ -354,6 +372,7 @@ export {
   foldSimulcastLegs,
   legBadgesChanged,
   legBadgesOf,
+  legReplyOf,
   MT_OVERSHOOT,
   MT_RECONCILE_MS,
   mayBeSimulcastLeg,

@@ -393,12 +393,13 @@ async function initI18n() {
       const data = await storage.local.get(I18N_STORAGE_KEY)
       const loc = data?.[I18N_STORAGE_KEY]
       if (!loc) {
-        // chrome reports Filipino as fil but the catalog ships as tl, so chrome.i18n never matches it
+        // no choice made: a browser in a language no person has read yet gets english (REVIEWED_LOCALES in the
+        // site's shared/locale.ts says which; none but en today), not chrome's machine-quality pick of it
         let ui = ''
         try {
           ui = rawApi?.i18n?.getUILanguage?.() || ''
         } catch {}
-        if (/^fil([-_]|$)/.test(ui)) _i18nOverride = await _i18nFetchLocale('tl')
+        if (!/^en([-_]|$)/i.test(ui)) _i18nOverride = await _i18nFetchLocale('en')
         return
       }
       const catalog = await _i18nFetchLocale(loc)
@@ -415,7 +416,7 @@ function getI18nLocale() {
 }
 
 const I18N_LOCALE_NAMES = {
-  '': 'Auto (browser language)',
+  '': 'Auto (english until yours is reviewed)',
   ar: 'العربية',
   bg: 'Български',
   cs: 'Čeština',

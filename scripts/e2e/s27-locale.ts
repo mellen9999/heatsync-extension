@@ -302,6 +302,9 @@ async function oneLocale(lang: string, tw: string) {
       return
     }
     ok(`${tag}: browser ui language is ${ui}`)
+    // nobody chose a language shows english since 12-06 (the ext reads a language only once a person has reviewed it);
+    // this run is "a person in that country", so the choice is made, as the settings picker makes it
+    await w0.evaluate((l: string) => (globalThis as any).chrome.storage.local.set({ hs_ui_locale: l }), lang)
 
     // ── one look at a surface ──
     const surfacesDone: string[] = []

@@ -132,9 +132,7 @@ const SETTINGS = [
     key: 'fontFamily',
     basic: true,
     type: 'enum',
-    // the platform's own face: on twitch and kick the page already loads Inter, so this is no download and looks
-    // like the chat people came from (dongblob 2026-12-06). system monospace stays one pick away
-    default: 'twitch',
+    default: 'monospace',
     coerce: (v) => (v === 'CozetteVector' || v === 'GohuFont' || v === 'DepartureMono' ? 'monospace' : undefined),
     scope: 'sync',
     category: 'display',

@@ -130,9 +130,8 @@ function mcRerenderSearch(query) {
     }
   })
   // Filed the way the untyped picker is (channel, inventory, then by provider), so what the room already has reads
-  // apart from what is only a search result. The section of the law's first tile leads, keeping it first. Click
-  // handler routes remote emotes through add-to-inventory transparently. No result = no section, so the empty
-  // line draws.
+  // apart from what is only a search result; the law's first tile's section leads. A click routes remote emotes
+  // through add-to-inventory. No result = no section, so the empty line draws.
   const sections = lawSearchSections(
     entries.map((e) => ({ group: e.group, pair: [e.name, e.emote] })),
     { ...SECTION_LABELS, channel: t('btn_tab_channel') },

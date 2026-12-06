@@ -38,7 +38,7 @@
     "hideCommands": {"type":"bool","scope":"sync","default":false},
     "hideDuplicates": {"type":"bool","scope":"sync","default":false},
     "holidayEmotesFirst": {"type":"bool","scope":"sync","default":false},
-    "hoverReply": {"type":"bool","scope":"sync","default":false},
+    "hoverReply": {"type":"bool","scope":"sync","default":true},
     "hs_show_pronouns": {"type":"bool","scope":"sync","default":true},
     "inlineNotifs": {"type":"boolmap","scope":"sync","default":{"op":true,"mop":true,"re":true,"dm":false,"moment":true},"options":["op","mop","re","dm","moment"]},
     "linkPreviewsEnabled": {"type":"bool","scope":"sync","default":true},

@@ -416,7 +416,7 @@ function getI18nLocale() {
 }
 
 const I18N_LOCALE_NAMES = {
-  '': 'Auto (english until yours is reviewed)',
+  '': 'Auto (english for now)',
   ar: 'العربية',
   bg: 'Български',
   cs: 'Čeština',

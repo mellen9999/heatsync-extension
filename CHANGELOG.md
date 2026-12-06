@@ -1,5 +1,19 @@
 # changelog
 
+## [1.7.179] — 2026-12-06
+
+### changed
+- **sending to youtube never opens a window or tab** — a youtube send goes through a youtube tab you already have open on that stream; with none open it goes through heatsync when you linked youtube, else it says what it needs. No popup ever.
+- **youtube is off until you choose it** — on a tab with twitch, kick and youtube, a plain send goes to twitch and kick. Click the letters in the tag next to the box (`[TKy]`) to turn a platform on or off for that tab; a lower-case letter is off. A reply to a youtube line still goes to youtube.
+- **the reply button on hover is on by default** — point at a line with a mouse and a reply arrow shows. Turn it off in settings (reply button on hover); it never shows on touch or on the mentions tab.
+- **emote search is sorted into sections** — what the room already has (channel, yours) reads apart from what is only a search result (7TV, BTTV, FFZ), under the same headers as the picker.
+- **english until your language is reviewed** — nobody who has not picked a language sees machine-made translations any more; pick yours in settings (it stays one pick away).
+
+### fixed
+- **a line you send from another device draws once** — the app or a second browser no longer shows it twice for a moment before it folds into one.
+- **signed out of heatsync? it says so** — if heatsync does not recognise your session, a send now says "log in" once, instead of silently showing [H] marks other people never see.
+- **a reply's context and /me stay on the one row** when the same line was sent to twitch and kick.
+
 ## [1.7.178] — 2026-12-05
 
 ### changed

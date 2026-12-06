@@ -330,7 +330,7 @@ function lawBrowseSections(pools, labels) {
  * @param {string} typed the query as spelled
  * @param {Array} found provider hits ({ name, url, id, provider, zeroWidth, uses })
  * @param {boolean} exact keep only names equal to the query (any case)
- * @returns {Array<{name:string, raw:object, remote:boolean}>} `raw` is the cache's own entry, or
+ * @returns {Array<{name:string, raw:object, remote:boolean, group:string}>} `raw` is the cache's own entry, or
  *   the hit ({ url, source, id, zeroWidth }) when `remote`
  */
 function lawPickerSearch(typed, found, exact) {

@@ -157,6 +157,13 @@ describe('bare-word mentions — everyday words are never a mention', () => {
     expect(anchorsFor(out, 'you')).toHaveLength(0)
   })
 
+  test('a name with a possessive or a quote after it is still the person (the html is escaped by now: wollip&#x27;s)', () => {
+    const { fn } = makeHighlighter({ colors: ['wollip'], spoke: ['wollip'] })
+    expect(anchorsFor(fn('wollip&#x27;s plan is bad', 'twitch'), 'wollip')).toHaveLength(1)
+    expect(anchorsFor(fn('&quot;wollip&quot; said so', 'twitch'), 'wollip')).toHaveLength(1)
+    expect(anchorsFor(fn('hey @wollip&#x27;s', 'twitch'), 'wollip')).toHaveLength(1)
+  })
+
   test('the stopword list is lowercase-only — it is matched against a lowercased name', () => {
     const { fn } = makeHighlighter({ colors: ['what'], spoke: ['what'] })
     expect(anchorsFor(fn('What is that', 'twitch'), 'what')).toHaveLength(0)

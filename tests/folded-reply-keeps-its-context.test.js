@@ -30,7 +30,7 @@ test('the kick leg stands; the twitch leg folded into it lends the reply it carr
   const kick = line('kick', 0)
   const twitch = line('twitch', 40, { replyTo: REPLY })
   expect(lib.foldSimulcastLegs([kick, twitch])).toEqual([kick])
-  expect(lib.legReplyOf(kick)).toEqual(REPLY)
+  expect(lib.legTraitsOf(kick)?.replyTo).toEqual(REPLY)
   expect(kick.replyTo).toBeUndefined() // the buffer's copy is not touched
 })
 
@@ -38,14 +38,14 @@ test('the twitch leg stands with its own reply: nothing is lent', () => {
   const twitch = line('twitch', 0, { replyTo: REPLY })
   const kick = line('kick', 40)
   expect(lib.foldSimulcastLegs([twitch, kick])).toEqual([twitch])
-  expect(lib.legReplyOf(twitch)).toBeNull()
+  expect(lib.legTraitsOf(twitch)).toBeNull()
 })
 
 test('a line that is no reply lends none, and a leg of another send lends nothing', () => {
   const kick = line('kick', 0)
   const twitch = line('twitch', 40)
   lib.foldSimulcastLegs([kick, twitch])
-  expect(lib.legReplyOf(kick)).toBeNull()
+  expect(lib.legTraitsOf(kick)).toBeNull()
   const other = line('twitch', 60, { hsSendId: 'send-2', replyTo: REPLY })
   expect(lib.foldSimulcastLegs([line('kick', 0), other])).toHaveLength(2)
 })
@@ -54,5 +54,13 @@ test('a leg already dropped from the pane (hidden) still lends its reply', () =>
   const kick = line('kick', 0)
   const dropped = line('twitch', 40, { replyTo: REPLY, hidden: true })
   expect(lib.foldSimulcastLegs([kick], [dropped])).toEqual([kick])
-  expect(lib.legReplyOf(kick)).toEqual(REPLY)
+  expect(lib.legTraitsOf(kick)?.replyTo).toEqual(REPLY)
+})
+
+test("a /me on the twitch leg keeps its action look when kick's plain copy stands", () => {
+  const kick = line('kick', 0)
+  const twitch = line('twitch', 40, { isAction: true })
+  expect(lib.foldSimulcastLegs([kick, twitch])).toEqual([kick])
+  expect(lib.legTraitsOf(kick)?.isAction).toBe(true)
+  expect(kick.isAction).toBeUndefined()
 })

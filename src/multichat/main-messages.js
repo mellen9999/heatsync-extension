@@ -600,7 +600,9 @@ function buildMessageDiv(m, tabId) {
   const lent = typeof legBadgesOf === 'function' ? legBadgesOf(m) : null
   if (lent?.badges && !badges) badges = renderBadges(lent.badges, lent.channel, lent.platform)
   // a leg of this send that is a reply carries the context the standing copy lacks (kick's copy of a reply to a twitch chatter)
-  const replyTo = m.replyTo || (typeof legReplyOf === 'function' ? legReplyOf(m) : null)
+  const leg = typeof legTraitsOf === 'function' ? legTraitsOf(m) : null
+  const replyTo = m.replyTo || leg?.replyTo
+  const isAction = m.isAction || leg?.isAction
   // YT messages don't carry a Twitch ID — resolve via heatsync profile
   // lookup keyed by the YT @handle. If cached, hoist into m.userId so the
   // existing badge + cosmetics pipeline applies; if not, queue a lookup
@@ -985,7 +987,7 @@ function buildMessageDiv(m, tabId) {
       ? `${tsHtml}${systemLine}`
       : m.type === 'notice'
         ? `${tsHtml}<span class="hs-mc-text">${processedText}</span>${m.noticeType === 'msg_rejected' ? hsXButtonHtml('hs-x-inline hs-mc-held-x', t('mc_main_dismiss'), `title="${t('mc_main_dismiss')}"`) : ''}`
-        : m.isAction
+        : isAction
           ? `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan} <span class="hs-mc-text" style="color:${sanitizeColor(m.color || '#fff')}">${processedText}</span>${stickerHtml}`
           : `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan}: <span class="hs-mc-text">${processedText}</span>${stickerHtml}`
   div.innerHTML = `${replyBar}${msgBody}`
@@ -1368,7 +1370,7 @@ function highlightMentionsInHtml(html, platform) {
   // the link (see highlightHashtagsInHtml for the same bug, reported live).
   return outsideTags(
     html,
-    /(^|[\s.,!?;:()[\]"'])(@?)([A-Za-z0-9_]{3,25})(?=$|[\s.,!?;:()[\]"'])/g,
+    /(^|[\s.,!?;:()[\]"'])(@?)([A-Za-z0-9_]{3,25})(?=$|[\s.,!?;:()[\]"']|&#x27;|&quot;)/g,
     (m, lead, at, name) => {
       const lower = at ? taggedName(name.toLowerCase()) : name.toLowerCase()
       // A bare word only becomes a mention when the name belongs to someone

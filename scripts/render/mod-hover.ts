@@ -10,7 +10,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from '.
  * timeout / ban); never on your own line, never in a room you do not moderate.
  * Twitch is a real socket (mock irc). Standing is told two ways: the twitch
  * graphql answer, and the viewer's own USERSTATE badge (graphql down).
- * Also: hovering a row shows no » / permalink / reply button (hoverReply is off).
+ * Also: hovering a row draws the reply button and nothing else (hoverReply is on by default since 12-06).
  */
 const CH = 'modroom'
 
@@ -88,7 +88,7 @@ async function scenario(name: string, { gqlMod, userstateBadge }: { gqlMod: bool
     else fail(`mod bar on a viewer's line: expected ${expectMod ? 'shown' : 'absent'}, got ${got ? 'shown' : 'absent'}`)
     if (await shown('my own line')) fail('the mod bar shows on your own line')
     ok('no mod bar on your own line')
-    // no hover-only » / permalink / reply button on a row (hoverReply is off by default)
+    // the one hover button on a row is the reply button (hoverReply is on by default); no » or permalink
     await p.mouse.move(5, 5)
     await p.hover(rowOf('hello from a viewer'))
     await p.waitForTimeout(300)
@@ -97,8 +97,8 @@ async function scenario(name: string, { gqlMod, userstateBadge }: { gqlMod: bool
         .filter((b) => !b.closest('.hs-mod-toolbar') && getComputedStyle(b).display !== 'none')
         .map((b) => b.className),
     )
-    if (btns.length) fail(`hovering a row draws a button (hoverReply is off): ${JSON.stringify(btns)}`)
-    ok('hover draws no » / permalink / reply button')
+    if (btns.join() !== 'hs-mc-hover-reply') fail(`hovering a row should draw just the reply button: ${JSON.stringify(btns)}`)
+    ok('hover draws the reply button and no » / permalink')
   } finally {
     await closeContext(c, 'mod-hover', prof)
     irc.stop()

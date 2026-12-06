@@ -205,9 +205,11 @@ export async function tourCheck() {
       fail(`the card should offer timestamps, reply button and vi keys to a non-mod, got: ${rows.join()}`)
     }
     for (const k of rows) {
-      if ((await state(k)) !== 'false') fail(`"${k}" should start off — the defaults are unchanged`)
+      // the reply button on hover has been on by default since 12-06; the other two start off
+      const want = k === 'hoverReply' ? 'true' : 'false'
+      if ((await state(k)) !== want) fail(`"${k}" should start ${want === 'true' ? 'on' : 'off'} — the defaults are unchanged`)
     }
-    ok('the last card offers three switches to a non-mod (the mod row stays hidden), all starting off')
+    ok('the last card offers three switches to a non-mod (the mod row stays hidden), each at its default')
 
     // ── it covers nothing and takes nothing ──────────────────────────────
     const g = await p.evaluate(() => {
@@ -269,15 +271,15 @@ export async function tourCheck() {
     await p.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
     await p.focus('#hs-mc-tour [data-tour-key="hoverReply"]')
     await p.keyboard.press('Space')
-    if (!(await until(p, async () => (await state('hoverReply')) === 'true', 4000))) {
-      fail('Space on a focused switch did not turn it on')
+    if (!(await until(p, async () => (await state('hoverReply')) === 'false', 4000))) {
+      fail('Space on a focused switch did not turn it off')
     }
-    if (!(await until(p, async () => (await readSynced('hoverReply')) === true, 8000))) {
+    if (!(await until(p, async () => (await readSynced('hoverReply')) === false, 8000))) {
       fail('the reply switch did not write ui_settings.hoverReply')
     }
     await p.keyboard.press('Enter')
-    if (!(await until(p, async () => (await state('hoverReply')) === 'false', 4000))) {
-      fail('Enter on a focused switch did not turn it back off')
+    if (!(await until(p, async () => (await state('hoverReply')) === 'true', 4000))) {
+      fail('Enter on a focused switch did not turn it back on')
     }
     const typed = await p.evaluate(() => (document.getElementById('hs-mc-input')?.textContent || '').length)
     if (typed !== 0) fail('Space meant for a switch was typed into the composer')

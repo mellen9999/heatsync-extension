@@ -37,6 +37,8 @@ function mount() {
     'state',
     `${SRC}
     var hoverReplyEnabled = false
+    var currentTab = 'live'
+    Object.defineProperty(state, 'tab', { get: () => currentTab, set: (v) => { currentTab = v } })
     Object.defineProperty(state, 'enabled', { get: () => hoverReplyEnabled, set: (v) => { hoverReplyEnabled = v; if (!v) hoverReplyOff() } })
     return { initHoverReply, rowReplyState, state }`,
   )
@@ -89,6 +91,17 @@ describe('hoverReply', () => {
     btn.dispatchEvent(new win.MouseEvent('click', { bubbles: true }))
     expect(replies).toEqual([{ msgId: 'm1', user: 'alice', channel: 'chan', platform: 'twitch' }])
     expect(replies[0]).toEqual(api.rowReplyState(d.querySelector('.hs-mc-msg')))
+  })
+
+  test('the mentions tab gets none: a click on that line is "go to it", reply stays in the row menu', () => {
+    const d = mount()
+    api.state.enabled = true
+    api.state.tab = 'mentions'
+    over(d.querySelector('.x'))
+    expect(d.querySelector('.hs-mc-hover-reply')).toBeNull()
+    api.state.tab = 'live'
+    over(d.querySelector('.x'))
+    expect(d.querySelector('.hs-mc-hover-reply')).not.toBeNull()
   })
 
   test('touch never summons it', () => {

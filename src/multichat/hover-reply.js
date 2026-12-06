@@ -38,7 +38,8 @@ function initHoverReply() {
   document.addEventListener(
     'pointerover',
     (e) => {
-      if (e.pointerType !== 'mouse' || !hoverReplyEnabled) return
+      // a mentions line is one big "go to it" click; its reply stays in the row menu
+      if (e.pointerType !== 'mouse' || !hoverReplyEnabled || currentTab === 'mentions') return
       const row = e.target.closest?.('.hs-mc-msg[data-msg-id]')
       if (!row || row.closest('#hs-mc-reply-stack, #hs-mc-reply-stack-down') || !rowReplyState(row)) return
       if (_hoverReplyBtn?.parentElement === row) return

@@ -482,7 +482,8 @@ export async function composerAndPickerCheck() {
       fail(`searching "nav01" never narrowed the grid to its matches: ${JSON.stringify((await grid()).names.slice(0, 12))}`)
     }
     const found = await grid()
-    if (found.groups !== 0) fail('search results should be one flat list, not the sectioned set')
+    // results carry the same section headers as the browse view (12-06): what is the room's and what is a category
+    if (found.groups < 1) fail('search results should be sectioned, each under its header')
     if (found.selCount !== 0) fail('typing a query should have released the cursor')
     // text is in the box, so Left/Right/Home/End still edit it until the cursor is engaged
     await key('ArrowLeft')

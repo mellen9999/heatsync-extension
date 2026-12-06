@@ -1,4 +1,4 @@
-// hover reply — opt-in ↪ on the hovered chat row (hoverReply, default OFF).
+// hover reply — ↪ on the hovered chat row (hoverReply, default ON since 12-06; one switch in settings turns it off).
 //
 //   rowReplyState(msg, fallbackUser)   the reply target of a row, or null — the
 //                                      ONE definition the row menu and this

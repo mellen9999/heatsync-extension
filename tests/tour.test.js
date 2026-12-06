@@ -37,9 +37,9 @@ describe('tour: the switches are the real settings', () => {
     for (const key of ROWS.slice(0, 3)) expect(named).toContain(`'${key}'`)
   })
 
-  test('nothing the tour offers had its default changed: all four ship off', () => {
+  test('the tour offers three opt-ins that ship off, and hover reply, which ships on (12-06) and is one tap to turn off', () => {
     expect(def('timestamps').default).toBe(false)
-    expect(def('hoverReply').default).toBe(false)
+    expect(def('hoverReply').default).toBe(true)
     expect(def('viMode').default).toBe(false)
     expect(def('hs_mod_toolbar_buttons').default).toEqual([])
   })

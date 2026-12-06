@@ -5,7 +5,7 @@ import { SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
 
 /**
- * hoverReply: opt-in ↪ on the hovered row, default OFF. hover-reply.js runs for
+ * hoverReply: ↪ on the hovered row, default ON (12-06; off by the setting). hover-reply.js runs for
  * real against a happy-dom document; wiring checks read the source. The row
  * menu and the button share rowReplyState, so they reach the same rows.
  */
@@ -63,16 +63,16 @@ describe('hoverReply', () => {
     win.close()
   })
 
-  test('schema: a synced bool, default off, bridged to hoverReplyEnabled, no host filter', () => {
+  test('schema: a synced bool, default on, bridged to hoverReplyEnabled, no host filter', () => {
     const def = SETTINGS.find((s) => s.key === 'hoverReply')
     expect(def.type).toBe('bool')
-    expect(def.default).toBe(false)
+    expect(def.default).toBe(true)
     expect(def.scope).toBe('sync')
     expect(def.hosts).toBeUndefined()
     expect(MAIN).toContain('hoverReplyEnabled: {')
   })
 
-  test('off by default: hovering a row puts no button in the DOM', () => {
+  test('with the setting off: hovering a row puts no button in the DOM', () => {
     const d = mount()
     over(d.querySelector('.x'))
     expect(d.querySelector('.hs-mc-hover-reply')).toBeNull()

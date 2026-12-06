@@ -42,6 +42,7 @@ declare const HS_FX_ANIM_CLASSES: typeof import('../../src/lib/modifiers.js').HS
 declare const HS_GIF_CAP: typeof import('../../src/multichat/gifs.js').HS_GIF_CAP
 declare const HS_GIF_EAGER: typeof import('../../src/multichat/gifs.js').HS_GIF_EAGER
 declare const HS_GIF_RECENT_KEY: typeof import('../../src/multichat/gifs.js').HS_GIF_RECENT_KEY
+declare const HS_HOLD_MS: typeof import('../../src/multichat/hs-origins.js').HS_HOLD_MS
 declare const HS_MOD_CLASS_TO_TOKEN: typeof import('../../src/lib/modifiers.js').HS_MOD_CLASS_TO_TOKEN
 declare const HS_MOD_GREEN: typeof import('../../src/lib/palette.js').HS_MOD_GREEN
 declare const HS_MOD_MAX_SCALE: typeof import('../../src/lib/modifiers.js').HS_MOD_MAX_SCALE
@@ -274,10 +275,13 @@ declare const hsCardPickIdentity: typeof import('../../src/lib/card-model.js').h
 declare const hsCardRelativeTime: typeof import('../../src/lib/card-time.js').hsCardRelativeTime
 declare const hsCardTenureMonths: typeof import('../../src/lib/card-time.js').hsCardTenureMonths
 declare const hsComposerCombobox: typeof import('../../src/multichat/composer-attrs.js').hsComposerCombobox
+declare const hsEchoHeld: typeof import('../../src/multichat/hs-origins.js').hsEchoHeld
 declare const hsGifEmptyHtml: typeof import('../../src/multichat/gifs.js').hsGifEmptyHtml
 declare const hsGifStatusHtml: typeof import('../../src/multichat/gifs.js').hsGifStatusHtml
 declare const hsGifTabHtml: typeof import('../../src/multichat/gifs.js').hsGifTabHtml
 declare const hsGifTileHtml: typeof import('../../src/multichat/gifs.js').hsGifTileHtml
+declare const hsHeldRows: typeof import('../../src/multichat/hs-origins.js').hsHeldRows
+declare const hsHoldOwnEcho: typeof import('../../src/multichat/hs-origins.js').hsHoldOwnEcho
 declare const hsKickSendAck: typeof import('../../src/multichat/hs-origins.js').hsKickSendAck
 declare const hsLeaveGifTab: typeof import('../../src/multichat/gifs.js').hsLeaveGifTab
 declare const hsListboxHide: typeof import('../../src/multichat/composer-attrs.js').hsListboxHide
@@ -354,6 +358,7 @@ declare const hsPicksOf: typeof import('../../src/content/native-emote-law.js').
 declare const hsQuery: typeof import('../../src/lib/diag.js').hsQuery
 declare const hsQueryAll: typeof import('../../src/lib/diag.js').hsQueryAll
 declare const hsRecordRecentGif: typeof import('../../src/multichat/gifs.js').hsRecordRecentGif
+declare const hsReleaseHeld: typeof import('../../src/multichat/hs-origins.js').hsReleaseHeld
 declare const hsRowNameColour: typeof import('../../src/multichat/paints.js').hsRowNameColour
 declare const hsSentHistoryClear: typeof import('../../src/multichat/sent-history.js').hsSentHistoryClear
 declare const hsSentHistoryPicks: typeof import('../../src/multichat/sent-history.js').hsSentHistoryPicks

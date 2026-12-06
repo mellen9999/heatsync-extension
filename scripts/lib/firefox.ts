@@ -45,7 +45,7 @@ export type Firefox = Awaited<ReturnType<typeof launchFirefox>>
  * includes every console.* call the extension's pages make.
  * FIREFOX_BIN picks a binary other than the one geckodriver finds on PATH.
  */
-export async function launchFirefox() {
+export async function launchFirefox(opts: { profile?: string; headed?: boolean } = {}) {
   let log = ''
   const driver: ChildProcess = spawn(findDriver(), ['--port', '0', '--websocket-port', '0', '--allow-system-access'], {
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -94,7 +94,8 @@ export async function launchFirefox() {
         alwaysMatch: {
           browserName: 'firefox',
           'moz:firefoxOptions': {
-            args: ['-headless'],
+            // a kept profile (opts.profile) holds a sign-in between runs; headed is for a person at a screen
+            args: [...(opts.headed ? [] : ['-headless']), ...(opts.profile ? ['-profile', opts.profile] : [])],
             ...(process.env.FIREFOX_BIN ? { binary: process.env.FIREFOX_BIN } : {}),
             // console.* from extension pages go to stdout, so a console.error the
             // extension logs is seen here. chrome off: firefox's own modules log

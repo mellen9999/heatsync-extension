@@ -110,6 +110,9 @@ const makeInput = new Function(
 )
 
 export function device({ kind, host, names = SELF }) {
+  // a device is a fresh page: the last run's still-waiting lines are not this one's (they live in the module, and a
+  // fast run reached the next before the 450ms wait ran out, so an earlier run's leg held this run's legs)
+  for (const { m } of H.origins.hsHeldRows()) H.origins.hsReleaseHeld(m)
   const self = kind !== 'viewer'
   const d = {
     kind,

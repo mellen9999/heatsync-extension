@@ -422,7 +422,7 @@ declare const kickSendRequest: typeof import('../../src/lib/kick-send-wire.js').
 declare const kickSendThrown: typeof import('../../src/lib/kick-send-wire.js').kickSendThrown
 declare const legBadgesChanged: typeof import('../../src/multichat/merged-tab.js').legBadgesChanged
 declare const legBadgesOf: typeof import('../../src/multichat/merged-tab.js').legBadgesOf
-declare const legReplyOf: typeof import('../../src/multichat/merged-tab.js').legReplyOf
+declare const legTraitsOf: typeof import('../../src/multichat/merged-tab.js').legTraitsOf
 declare const legacyFilterRules: typeof import('../../src/multichat/filter-rules-legacy.js').legacyFilterRules
 declare const legacyShadowOf: typeof import('../../src/lib/paint-authoring.js').legacyShadowOf
 declare const lineIsOnlyCaption: typeof import('../../src/lib/chat-gifs.js').lineIsOnlyCaption

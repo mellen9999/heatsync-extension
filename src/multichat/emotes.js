@@ -113,7 +113,7 @@ function mcRerenderSearch(query) {
   // the spelling as typed leads its case twin; provider caches stay keyed by the lowercased query
   const typed = mcCurrentTyped.toLowerCase() === query ? mcCurrentTyped : query
   const entries = lawPickerSearch(typed, found, mcExactMatch).map((e) => {
-    if (!e.remote) return { name: e.name, emote: e.raw }
+    if (!e.remote) return { name: e.name, emote: e.raw, group: e.group }
     // state='remote': an unowned result. A click picks it for this message; the send adds it to
     // your set. Every upload is its own tile, told apart by id.
     const r = e.raw
@@ -126,19 +126,23 @@ function mcRerenderSearch(query) {
     return {
       name: e.name,
       emote: { source: r.source, state: 'remote', url: r.url, provider: r.source, variant: r.id || '' },
+      group: e.group,
     }
   })
-  // One unified flat feed — no section headers, no visual distinction between
-  // owned and remote results. Click handler routes remote emotes through
-  // add-to-inventory transparently.
-  const flatEntries = entries.map((e) => [e.name, e.emote])
-  const flatSection = flatEntries.length ? [{ key: 'search', label: '', emotes: flatEntries }] : []
+  // Filed the way the untyped picker is (channel, inventory, then by provider), so what the room already has reads
+  // apart from what is only a search result. The section of the law's first tile leads, keeping it first. Click
+  // handler routes remote emotes through add-to-inventory transparently. No result = no section, so the empty
+  // line draws.
+  const sections = lawSearchSections(
+    entries.map((e) => ({ group: e.group, pair: [e.name, e.emote] })),
+    { ...SECTION_LABELS, channel: t('btn_tab_channel') },
+  )
   // Preserve scroll position only when re-rendering the SAME query (load-more
   // appends below the fold — don't snap to top). A new query resets to top.
   const sameQuery = query === _mcSearchRenderedQuery
   const prevScroll = grid.scrollTop
   _mcSearchRenderedQuery = query
-  grid.innerHTML = renderEmoteSections(flatSection, mcEmptyMsg(query, mcPickerSources), { noHeaders: true })
+  grid.innerHTML = renderEmoteSections(sections, mcEmptyMsg(query, mcPickerSources), { search: true })
   // `[ load more ]` tile while any enabled provider still has pages to fetch.
   // Suppressed in exact mode: deeper pages only yield more same-name dups that
   // collapse to the tiles already shown, so paging would just burn round-trips
@@ -921,7 +925,7 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
   clearChunkStore()
   if (!sections.length) {
     // Cold-start: personal + channel + global caches are all empty. Not the
-    // "no search matches" case (that passes opts.noHeaders + its own emptyMsg)
+    // "no search matches" case (that passes opts.search + its own emptyMsg)
     // — point the user at the one-click channel import instead of a dead end.
     // On a youtube /watch page getCurrentChannel() is the VIDEO id — the
     // channel is not known until the page resolves it, and an import button
@@ -929,11 +933,10 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
     const onVideo =
       location.hostname.includes('youtube.com') &&
       parseYoutubeChannelType(location.pathname, location.search) === 'video'
-    const channel = !opts?.noHeaders && !onVideo && getCurrentChannel()
+    const channel = !opts?.search && !onVideo && getCurrentChannel()
     if (channel) return renderEmoteColdStart(channel)
     return `<div class="hs-mc-picker-empty">${escapeHtml(emptyMsg)}</div>`
   }
-  const noHeaders = !!opts?.noHeaders
   const rows = sections
     .map((s, si) => {
       const chunks = []
@@ -954,11 +957,9 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
           )
         })
         .join('')
-      const header = noHeaders
-        ? ''
-        : `<div class="hs-mc-picker-section-header">${escapeHtml(s.label)} <span class="hs-mc-picker-section-count">${s.emotes.length}</span></div>`
+      const header = `<div class="hs-mc-picker-section-header">${escapeHtml(s.label)} <span class="hs-mc-picker-section-count">${s.emotes.length}</span></div>`
       return `
-      <div class="hs-mc-picker-section"${noHeaders ? '' : ` role="group" aria-label="${escapeHtml(s.label)}"`} data-section-key="${escapeHtml(s.key)}">
+      <div class="hs-mc-picker-section" role="group" aria-label="${escapeHtml(s.label)}" data-section-key="${escapeHtml(s.key)}">
         ${header}
         ${chunksHtml}
       </div>`

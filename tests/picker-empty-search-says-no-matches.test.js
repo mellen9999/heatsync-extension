@@ -1,4 +1,4 @@
-// An emote search that matched nothing drew a blank grid: the flat result was handed to renderEmoteSections as
+// An emote search that matched nothing drew a blank grid: the result was handed to renderEmoteSections as
 // ONE section with zero emotes, so its "no matches" line (only drawn for zero sections) never showed. The emoji
 // and gif tabs already say it; the emote tab hands over no section when there is nothing to show.
 import { describe, expect, test } from 'bun:test'
@@ -9,8 +9,9 @@ const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emotes
 
 describe('emote picker, a search with no results', () => {
   test('hands the renderer no section, so the empty line draws', () => {
-    expect(src).toMatch(/const flatSection = flatEntries\.length \? \[[^\]]*\] : \[\]/)
-    expect(src).toContain('renderEmoteSections(flatSection, mcEmptyMsg(query, mcPickerSources), { noHeaders: true })')
+    // sections are built from the tiles found: none found, none handed over (lawSearchSections of an empty list is [])
+    expect(src).toContain('const sections = lawSearchSections(')
+    expect(src).toContain('renderEmoteSections(sections, mcEmptyMsg(query, mcPickerSources), { search: true })')
   })
   test('the renderer draws the empty message for zero sections without headers', () => {
     const fn = src.slice(src.indexOf('function renderEmoteSections'))

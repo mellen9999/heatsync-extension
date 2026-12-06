@@ -336,6 +336,45 @@ describe("the picker's search", () => {
     rig.blocked = (n) => n === 'KEKW'
     expect(rig.lawPickerSearch('kekw', [hit('KEKW', 'B')], false)).toEqual([])
   })
+
+  // mellen 12-06: a search lumped the room's emotes with yours and with every provider's results
+  test("each tile is filed as the untyped picker files it: the room's, yours, or its provider's", () => {
+    const rig = world({
+      room: { KEKW: e('room') },
+      own: { KEKWait: mine('mine') },
+      globals: { KEKWho: e('glob', 'bttv') },
+    })
+    const list = rig.lawPickerSearch('kekw', [hit('kekwow', 'D'), hit('kekwf', 'F', { provider: 'ffz' })], false)
+    const group = Object.fromEntries(list.map((x) => [x.name, x.group]))
+    expect(group).toEqual({ KEKW: 'channel', KEKWait: 'set', KEKWho: 'bttv', kekwow: '7tv', kekwf: 'ffz' })
+  })
+
+  test("the sections lead with the law's first tile's section, then the browse order, keeping each section's order", () => {
+    const rig = world({ room: { KEKW: e('room') }, own: { KEKWait: mine('mine') } })
+    const list = rig.lawPickerSearch('kekw', [hit('kekwow', 'D'), hit('kekwf', 'F', { provider: 'ffz' })], false)
+    const entries = list.map((x) => ({ group: x.group, pair: [x.name, x.raw] }))
+    const sections = rig.lawSearchSections(entries, { set: 'inventory', channel: 'channel', '7tv': '7TV', ffz: 'FFZ' })
+    // the first tile is the room's KEKW, so its section leads (the untyped picker would open on inventory)
+    expect(sections.map((s) => [s.key, s.label, s.emotes.map(([n]) => n)])).toEqual([
+      ['channel', 'channel', ['KEKW']],
+      ['set', 'inventory', ['KEKWait']],
+      ['7tv', '7TV', ['kekwow']],
+      ['ffz', 'FFZ', ['kekwf']],
+    ])
+    expect(sections[0].emotes[0][0]).toBe(list[0].name)
+  })
+
+  test('when the first tile is yours, your section leads; nothing found is no section', () => {
+    const rig = world({ own: { Mine1: mine('m1') } })
+    const sections = rig.lawSearchSections(
+      rig
+        .lawPickerSearch('mine', [hit('minecraft', 'M')], false)
+        .map((x) => ({ group: x.group, pair: [x.name, x.raw] })),
+      { set: 'inventory' },
+    )
+    expect(sections.map((s) => s.key)).toEqual(['set', '7tv'])
+    expect(rig.lawSearchSections([], {})).toEqual([])
+  })
 })
 
 describe('a search result clicked in the picker', () => {

@@ -112,6 +112,8 @@ describe('the answer', () => {
       [santa('KEKW').url, true],
       [e('plain').url, false],
     ])
+    // and the typed search files it with the plain copy it stands before: the room's section, not its provider's
+    expect(hit.map((x) => x.group)).toEqual(['channel', 'channel'])
     const tiles = r.lawBrowseSections([], { channel: 'channel' }).find((s) => s.key === 'channel').emotes
     expect(tiles.map(([n, t]) => [n, t.url, t.state])).toEqual([
       ['KEKW', santa('KEKW').url, 'remote'],

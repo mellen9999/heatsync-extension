@@ -343,11 +343,11 @@ function lawPickerSearch(typed, found, exact) {
   const out = []
   // one tile per word and picture, whatever size or format the picture came in
   const have = new Set()
-  const add = (e, remote) => {
+  const add = (e, remote, group) => {
     const pic = `${e.name}\n${_acPicKey(e.raw.url)}`
     if (have.has(pic) || (exact && e.name.toLowerCase() !== q) || lawTileHidden(e.name, e.raw)) return
     have.add(pic)
-    out.push({ name: e.name, raw: e.raw, remote })
+    out.push({ name: e.name, raw: e.raw, remote, group })
   }
   // @ts-expect-error — multichat global (the law bundle)
   const offered = hsEmoteLaw.offer(typed, lawOfferCtx({ catalog }))
@@ -358,9 +358,34 @@ function lawPickerSearch(typed, found, exact) {
     JSON.stringify(lawOpenLegs()),
     () => [],
   )
-  for (const c of offered) add(c.emote, c.tier === 'catalog')
-  for (const e of catalog) add(e, true)
+  // the section each tile files under, as the untyped picker files it (lawBrowseSections): the room's, yours, or its
+  // provider's. a season's fetched picture (a catalog tile standing before the copy it replaces) files with that copy
+  const kind = (c) =>
+    c.tier === 'room' ? 'channel' : c.emote.raw.state === 'owned' ? 'set' : c.emote.raw.source || 'heatsync'
+  offered.forEach((c, i) => {
+    const next = offered[i + 1]
+    const home = c.tier === 'catalog' && next && next.tier !== 'catalog' && next.emote.name === c.emote.name ? next : c
+    add(c.emote, c.tier === 'catalog', kind(home))
+  })
+  for (const e of catalog) add(e, true, e.raw.source || 'heatsync')
   return out
+}
+
+/**
+ * The typed search drawn in sections, so what is already the room's reads apart from what is only a search
+ * result: the same sections and order as the untyped picker (LAW_BROWSE_ORDER), except that the section of the
+ * law's first tile leads, which keeps that tile first, the one typing the word sends.
+ * @param {Array<{group:string, pair:[string, object]}>} entries lawPickerSearch's tiles, in its order
+ * @param {Record<string,string>} labels section key -> heading
+ * @returns {Array<{key:string, label:string, emotes:Array<[string, object]>}>}
+ */
+function lawSearchSections(entries, labels) {
+  const groups = {}
+  for (const e of entries) (groups[e.group] ||= []).push(e.pair)
+  const order = [entries[0]?.group, ...LAW_BROWSE_ORDER, ...Object.keys(groups)]
+  return order
+    .filter((k, i) => k && groups[k] && order.indexOf(k) === i)
+    .map((k) => ({ key: k, label: labels[k] || k, emotes: groups[k] }))
 }
 
 /**

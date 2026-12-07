@@ -99,6 +99,35 @@ async function scenario(name: string, { gqlMod, userstateBadge }: { gqlMod: bool
     )
     if (btns.join() !== 'hs-mc-hover-copy,hs-mc-hover-reply') fail(`hovering a row should draw just copy then reply: ${JSON.stringify(btns)}`)
     ok('hover draws the copy and reply buttons and no » / permalink')
+    // a busy room scrolls under a resting mouse: copy + reply stay on whichever row is there
+    if (gqlMod === true) {
+      const line = (i: number) =>
+        push(`@display-name=chatterbox;color=#00FFFF;user-id=900;id=busy-${i} :chatterbox!s@s.tmi.twitch.tv PRIVMSG #${CH} :busy line ${i}\r\n`)
+      for (let i = 0; i < 80; i++) line(i) // overflow the pane so it pins to the bottom
+      await p.waitForSelector(rowOf('busy line 79'), { timeout: 15_000 })
+      await p.waitForTimeout(500)
+      await p.mouse.move(5, 5)
+      const box = (await p.locator(rowOf('busy line 77')).boundingBox())!
+      const x = box.x + box.width * 0.6 // plain row space: an emote, name or badge under the mouse freezes the feed, which is a different thing
+      const y = box.y + box.height / 2
+      await p.mouse.move(x, y - 3)
+      await p.mouse.move(x, y)
+      await p.waitForTimeout(300)
+      const before = await p.evaluate(([px, py]: number[]) => (document.elementFromPoint(px, py)?.closest('.hs-mc-msg') as HTMLElement | null)?.dataset.msgId, [x, y])
+      for (let i = 80; i < 140; i++) {
+        line(i)
+        await p.waitForTimeout(100)
+      }
+      await p.waitForTimeout(400)
+      const under = await p.evaluate(([px, py]: number[]) => {
+        const row = document.elementFromPoint(px, py)?.closest('.hs-mc-msg')
+        const names = row ? [...row.querySelectorAll('button')].map((b) => b.className) : []
+        return { row: !!row, id: (row as HTMLElement | null)?.dataset.msgId, copy: names.includes('hs-mc-hover-copy'), reply: names.includes('hs-mc-hover-reply'), all: document.querySelectorAll('.hs-mc-hover-copy').length }
+      }, [x, y])
+      if (!before || under.id === before) fail(`the room never scrolled under the mouse, so this proves nothing: ${before} -> ${under.id}`)
+      if (!under.row || !under.copy || !under.reply || under.all !== 1) fail(`a resting mouse in a busy room lost the hover buttons: ${JSON.stringify(under)}`)
+      ok('hover buttons follow a resting mouse through a streaming room')
+    }
   } finally {
     await closeContext(c, 'mod-hover', prof)
     irc.stop()

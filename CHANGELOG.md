@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.184] — 2026-12-07
+
+### fixed
+- **saving a tab edit just saves** — no more "already added" for the tab you're editing after your tabs sync from another device.
+
 ## [1.7.183] — 2026-12-07
 
 ### added

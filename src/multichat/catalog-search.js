@@ -86,5 +86,5 @@ async function catalogPage(p, q, signal, page) {
 /** a page is the last when it is short, or the server's single page */
 /** @param {any} items */
 function catalogPageIsLast(items, pageSize) {
-  return items?.exhausted === true || !Array.isArray(items) || items.length < pageSize
+  return !!items?.exhausted || !Array.isArray(items) || items.length < pageSize
 }

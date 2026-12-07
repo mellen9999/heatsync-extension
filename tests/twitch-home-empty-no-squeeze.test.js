@@ -15,8 +15,9 @@ const CSS = readFileSync(new URL('../src/multichat/styles/17-platform-position.c
 const rules = [...CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }))
 const squeeze = rules.filter(
   (r) =>
-    /body\.hs-platform-twitch\.hs-twitch-no-channel[^,]*\.hs-chat-(right|left|top|bottom)(:has\([^)]*\))?\s*(,|$)/.test(r.sel) &&
-    /(\bwidth|margin-left|margin-top|\bheight|padding-top)\s*:/.test(r.body),
+    /body\.hs-platform-twitch\.hs-twitch-no-channel[^,]*\.hs-chat-(right|left|top|bottom)(:has\([^)]*\))?\s*(,|$)/.test(
+      r.sel,
+    ) && /(\bwidth|margin-left|margin-top|\bheight|padding-top)\s*:/.test(r.body),
 )
 
 describe('twitch no-channel squeeze vs empty panel', () => {

@@ -55,7 +55,7 @@ every build runs the unit tests first (`--no-test` skips them, never with `--pac
 
 ## contributing
 
-`bun test`, `bun run lint` and `bun run typecheck` are the gates. `git config core.hooksPath .githooks` runs them, plus the build and bundle budget, before every push. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has what runs where, and [CHANGELOG.md](CHANGELOG.md) has what changed in each version.
+`bun test`, `bun run lint` and `bun run typecheck` are the gates. `bun run test:render` (chromium) and `bun run test:render:firefox` (real firefox, needs geckodriver + certutil, ~30s) load the built add-on onto fixture pages for the checks no unit test can make — both opt-in. `git config core.hooksPath .githooks` runs them, plus the build and bundle budget, before every push. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has what runs where, and [CHANGELOG.md](CHANGELOG.md) has what changed in each version.
 
 some files are byte-for-byte copies of heatsync.org's own code — the user card, the stream event wording, gif search, emote refs, the emote law, the brand tokens, the name-paint compiler. `scripts/sync-site-copies.sh` and `scripts/sync-paint-compiler.sh` list them, and a parity test fails in ci if one drifts. the site repo is private, so don't edit them here: say what you need in an issue or your pr, and the change lands on the site first.
 

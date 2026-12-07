@@ -4,6 +4,31 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 /**
+ * What the mock twitch says back to one client line: the handshake, the join, and the echo of your own PRIVMSG to
+ * every socket (that echo is what puts a sent line on screen). Shared by startMockIrc and the firefox rig's web mock.
+ */
+export function ircRespond(line: string, ws: any, sockets: Iterable<any>, nextEcho: () => number) {
+  if (line.startsWith('NICK')) {
+    ws.send(`:tmi.twitch.tv 001 ${line.slice(5).trim() || 'probeuser'} :Welcome, GLOBALUSERSTATE\r\n`)
+  } else if (line.startsWith('JOIN')) {
+    ws.send(`:probeuser!p@p.tmi.twitch.tv JOIN ${line.slice(5).trim()}\r\n`)
+  } else if (line.startsWith('PRIVMSG')) {
+    // Twitch echoes your own PRIVMSG back; that echo is what renders it.
+    const m = line.match(/^PRIVMSG (#\S+) :(.*)$/)
+    if (m) {
+      const echo =
+        `@display-name=probeuser;color=#FF8700;user-id=1;id=echo-${nextEcho()} ` +
+        `:probeuser!p@p.tmi.twitch.tv PRIVMSG ${m[1]} :${m[2]}\r\n`
+      for (const c of sockets) {
+        try {
+          c.send(echo)
+        } catch (_) {}
+      }
+    }
+  }
+}
+
+/**
  * A local wss server that speaks just enough IRC for the extension's twitch
  * transport: the handshake, the join, and — the part that matters — echoing
  * your own PRIVMSG back the way twitch does, which is what actually puts a
@@ -59,24 +84,7 @@ export function startMockIrc(): {
         for (const line of String(msg).split('\r\n')) {
           if (!line) continue
           frames.push(line)
-          if (line.startsWith('NICK')) {
-            ws.send(`:tmi.twitch.tv 001 ${line.slice(5).trim() || 'probeuser'} :Welcome, GLOBALUSERSTATE\r\n`)
-          } else if (line.startsWith('JOIN')) {
-            ws.send(`:probeuser!p@p.tmi.twitch.tv JOIN ${line.slice(5).trim()}\r\n`)
-          } else if (line.startsWith('PRIVMSG')) {
-            // Twitch echoes your own PRIVMSG back; that echo is what renders it.
-            const m = line.match(/^PRIVMSG (#\S+) :(.*)$/)
-            if (m) {
-              const echo =
-                `@display-name=probeuser;color=#FF8700;user-id=1;id=echo-${++echoes} ` +
-                `:probeuser!p@p.tmi.twitch.tv PRIVMSG ${m[1]} :${m[2]}\r\n`
-              for (const c of sockets) {
-                try {
-                  c.send(echo)
-                } catch (_) {}
-              }
-            }
-          }
+          ircRespond(line, ws, sockets, () => ++echoes)
         }
       },
     },

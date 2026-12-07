@@ -17,8 +17,8 @@ const SETTLE_MS = 800
 
 export type Tab = Awaited<ReturnType<typeof startSession>>['main']
 
-export async function startSession(extDir: string) {
-  const ff = await launchFirefox()
+export async function startSession(extDir: string, launch: Parameters<typeof launchFirefox>[0] = {}) {
+  const ff = await launchFirefox(launch)
   const base = ff.asPage()
   let cur = ''
   try {
@@ -173,6 +173,8 @@ export async function startSession(extDir: string) {
 
     return {
       ff,
+      /** Run an async function body on the add-on's own page (`browser.*` is there); `a` is its argument. */
+      ext: extRun,
       main: tab(mainHandle),
       newTab,
       closeTab,

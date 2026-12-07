@@ -43,9 +43,10 @@ export type Firefox = Awaited<ReturnType<typeof launchFirefox>>
  * Start geckodriver + a fresh headless Firefox profile. `log()` is everything
  * either process printed so far: with devtools.console.stdout.content on, that
  * includes every console.* call the extension's pages make.
- * FIREFOX_BIN picks a binary other than the one geckodriver finds on PATH.
+ * FIREFOX_BIN picks a binary other than the one geckodriver finds on PATH. `prefs` are set on top (the fixture rig
+ * points every host the add-on talks to at a local server with them).
  */
-export async function launchFirefox(opts: { profile?: string; headed?: boolean } = {}) {
+export async function launchFirefox(opts: { profile?: string; headed?: boolean; prefs?: Record<string, string | number | boolean> } = {}) {
   let log = ''
   const driver: ChildProcess = spawn(findDriver(), ['--port', '0', '--websocket-port', '0', '--allow-system-access'], {
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -101,7 +102,7 @@ export async function launchFirefox(opts: { profile?: string; headed?: boolean }
             // extension logs is seen here. chrome off: firefox's own modules log
             // console.error noise of their own (nimbus, remote settings), and with
             // no web page loaded every remaining line is the extension's.
-            prefs: { 'devtools.console.stdout.content': true, 'devtools.console.stdout.chrome': false },
+            prefs: { 'devtools.console.stdout.content': true, 'devtools.console.stdout.chrome': false, ...opts.prefs },
           },
         },
       },

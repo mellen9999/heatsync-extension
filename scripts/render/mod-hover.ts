@@ -118,12 +118,21 @@ async function scenario(name: string, { gqlMod, userstateBadge }: { gqlMod: bool
         line(i)
         await p.waitForTimeout(100)
       }
-      await p.waitForTimeout(400)
-      const under = await p.evaluate(([px, py]: number[]) => {
-        const row = document.elementFromPoint(px, py)?.closest('.hs-mc-msg')
-        const names = row ? [...row.querySelectorAll('button')].map((b) => b.className) : []
-        return { row: !!row, id: (row as HTMLElement | null)?.dataset.msgId, copy: names.includes('hs-mc-hover-copy'), reply: names.includes('hs-mc-hover-reply'), all: document.querySelectorAll('.hs-mc-hover-copy').length }
-      }, [x, y])
+      // the browser tells the page a resting mouse is over another row on its own schedule (a synthesized move after
+      // layout, a frame or more behind on a busy runner), so the buttons are given a few seconds to arrive
+      const look = () =>
+        p.evaluate(([px, py]: number[]) => {
+          const row = document.elementFromPoint(px, py)?.closest('.hs-mc-msg')
+          const names = row ? [...row.querySelectorAll('button')].map((b) => b.className) : []
+          return { row: !!row, id: (row as HTMLElement | null)?.dataset.msgId, copy: names.includes('hs-mc-hover-copy'), reply: names.includes('hs-mc-hover-reply'), all: document.querySelectorAll('.hs-mc-hover-copy').length }
+        }, [x, y])
+      let under = await look()
+      const t1 = Date.now()
+      for (let i = 0; i < 30 && !(under.copy && under.reply && under.all === 1); i++) {
+        await p.waitForTimeout(200)
+        under = await look()
+      }
+      console.log(`  · hover buttons settled ${Date.now() - t1}ms after the last line: ${JSON.stringify(under)}`)
       if (!before || under.id === before) fail(`the room never scrolled under the mouse, so this proves nothing: ${before} -> ${under.id}`)
       if (!under.row || !under.copy || !under.reply || under.all !== 1) fail(`a resting mouse in a busy room lost the hover buttons: ${JSON.stringify(under)}`)
       ok('hover buttons follow a resting mouse through a streaming room')

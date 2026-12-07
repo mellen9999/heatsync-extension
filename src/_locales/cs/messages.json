@@ -6276,7 +6276,7 @@
     "message": "systémový monospace"
   },
   "lib_opt_platform_default": {
-    "message": "výchozí podle platformy (Inter — twitch + kick)"
+    "message": "výchozí podle platformy"
   },
   "lib_opt_custom": {
     "message": "vlastní..."

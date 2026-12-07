@@ -6276,7 +6276,7 @@
     "message": "monospace συστήματος"
   },
   "lib_opt_platform_default": {
-    "message": "προεπιλογή πλατφόρμας (Inter — twitch + kick)"
+    "message": "προεπιλογή πλατφόρμας"
   },
   "lib_opt_custom": {
     "message": "προσαρμοσμένο..."

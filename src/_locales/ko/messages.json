@@ -6276,7 +6276,7 @@
     "message": "시스템 고정폭"
   },
   "lib_opt_platform_default": {
-    "message": "플랫폼 기본 (Inter — twitch + kick)"
+    "message": "플랫폼 기본"
   },
   "lib_opt_custom": {
     "message": "직접 지정..."

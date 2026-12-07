@@ -6276,7 +6276,7 @@
     "message": "monospace de sistem"
   },
   "lib_opt_platform_default": {
-    "message": "implicit platformă (Inter — twitch + kick)"
+    "message": "implicit platformă"
   },
   "lib_opt_custom": {
     "message": "personalizat..."

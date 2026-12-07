@@ -6276,7 +6276,7 @@
     "message": "järjestelmän monospace"
   },
   "lib_opt_platform_default": {
-    "message": "alustan oletus (Inter — twitch + kick)"
+    "message": "alustan oletus"
   },
   "lib_opt_custom": {
     "message": "oma..."

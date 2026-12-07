@@ -140,7 +140,12 @@ function settleCmdReceipt(msg, ok, reason) {
 // Apply via CSS vars on #hs-mc-container so storage.onChanged can flip
 // it live without rebuilding the panel.
 function resolveFontStack(family, customName) {
-  if (family === 'twitch') return "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  // 'twitch' is the page's own font: youtube draws chat in Roboto, twitch and kick in Inter
+  if (family === 'twitch') {
+    return /(^|\.)youtube\.com$/.test(location.hostname)
+      ? "Roboto, Arial, sans-serif"
+      : "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+  }
   if (family === 'custom') {
     const name = (customName || '').trim()
     if (name) return `'${name.replace(/'/g, '')}', monospace`

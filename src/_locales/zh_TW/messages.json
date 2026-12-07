@@ -6276,7 +6276,7 @@
     "message": "系統等寬字型"
   },
   "lib_opt_platform_default": {
-    "message": "平台預設（Inter — twitch + kick）"
+    "message": "平台預設"
   },
   "lib_opt_custom": {
     "message": "自訂…"

@@ -6276,7 +6276,7 @@
     "message": "system monospace"
   },
   "lib_opt_platform_default": {
-    "message": "default ng platform (Inter — twitch + kick)"
+    "message": "default ng platform"
   },
   "lib_opt_custom": {
     "message": "custom..."

@@ -58,9 +58,9 @@ describe('fontSize schema entry agrees with the grid', () => {
     expect(def.control).toBe('sizebtns')
   })
 
-  it('defaults to 15px on the system monospace', () => {
+  it('defaults to 15px on the platform font', () => {
     const famDef = SETTINGS.find((d) => d.key === 'fontFamily')
-    expect(famDef.default).toBe('monospace')
+    expect(famDef.default).toBe('twitch')
     expect(def.default).toBe(15)
     expect(sizesFor(famDef.default)).toContain(def.default)
   })

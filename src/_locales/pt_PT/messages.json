@@ -6276,7 +6276,7 @@
     "message": "monoespaçada do sistema"
   },
   "lib_opt_platform_default": {
-    "message": "predefinição da plataforma (Inter — twitch + kick)"
+    "message": "predefinição da plataforma"
   },
   "lib_opt_custom": {
     "message": "personalizado..."

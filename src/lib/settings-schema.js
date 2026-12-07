@@ -132,7 +132,8 @@ const SETTINGS = [
     key: 'fontFamily',
     basic: true,
     type: 'enum',
-    default: 'monospace',
+    // the site's own font (twitch / kick: Inter, youtube: Roboto) reads as part of the page; monospace is one pick away
+    default: 'twitch',
     coerce: (v) => (v === 'CozetteVector' || v === 'GohuFont' || v === 'DepartureMono' ? 'monospace' : undefined),
     scope: 'sync',
     category: 'display',
@@ -147,7 +148,7 @@ const SETTINGS = [
     rerenderSettings: true,
     options: [
       { value: 'monospace', label: 'system monospace', labelKey: 'lib_opt_system_monospace' },
-      { value: 'twitch', label: 'platform default (Inter — twitch + kick)', labelKey: 'lib_opt_platform_default' },
+      { value: 'twitch', label: 'platform default', labelKey: 'lib_opt_platform_default' },
       { value: 'custom', label: 'custom...', labelKey: 'lib_opt_custom' },
     ],
   },

@@ -6276,7 +6276,7 @@
     "message": "monospace النظام"
   },
   "lib_opt_platform_default": {
-    "message": "افتراضي المنصة (Inter — twitch + kick)"
+    "message": "افتراضي المنصة"
   },
   "lib_opt_custom": {
     "message": "مخصص..."

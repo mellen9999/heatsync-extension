@@ -28,7 +28,7 @@
     "customFontName": {"type":"text","scope":"sync","default":"","maxLen":64},
     "firstChatterGlow": {"type":"bool","scope":"sync","default":true},
     "flame": {"type":"bool","scope":"sync","default":true},
-    "fontFamily": {"type":"enum","scope":"sync","default":"monospace","options":["monospace","twitch","custom"]},
+    "fontFamily": {"type":"enum","scope":"sync","default":"twitch","options":["monospace","twitch","custom"]},
     "fontSize": {"type":"enum","scope":"sync","default":15,"options":[10,11,12,13,14,15,16,18,20,22]},
     "heatBars": {"type":"bool","scope":"sync","default":true},
     "hermesEvents": {"type":"boolmap","scope":"sync","default":{"online":true,"offline":false,"gameSwitch":true,"raid":true,"hype":false,"sub":true,"redeem":true,"pred":true,"poll":true,"ytSuperchat":true,"ytSupersticker":true,"ytMembership":true,"ytMilestone":true,"ytGiftMemberships":true},"options":["online","offline","gameSwitch","raid","hype","sub","redeem","pred","poll","ytSuperchat","ytSupersticker","ytMembership","ytMilestone","ytGiftMemberships"]},

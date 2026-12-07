@@ -20,8 +20,8 @@ describe('the popup version line', () => {
   })
   test('beta is reverse video: white background, black text, no radius, no new colour', () => {
     const r = rule('.beta')
-    expect(r).toMatch(/background:\s*#ffffff/)
-    expect(r).toMatch(/color:\s*#000000/)
+    expect(r).toMatch(/background:\s*#fff\b/)
+    expect(r).toMatch(/color:\s*#000\b/)
     expect(r).not.toMatch(/radius|gradient|shadow/)
   })
   test('the version comes from the manifest, as text', () => {

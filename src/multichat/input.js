@@ -8644,7 +8644,7 @@ async function sendMessage(retry) {
   // in", the same line goes to the next joined leg, once
   const defaultLeg =
     ch && !only && !replyState && !sendLegsChosen(ch.sendTargets, joinedLegs)
-      ? (SEND_LEGS.filter((p) => sendTargets[p]).length === 1 && SEND_LEGS.find((p) => sendTargets[p])) || null
+      ? (SEND_LEGS.filter((p) => sendTargets?.[p]).length === 1 && SEND_LEGS.find((p) => sendTargets?.[p])) || null
       : null
 
   const sendToKick =

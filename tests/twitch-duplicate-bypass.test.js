@@ -40,6 +40,11 @@ const send = (ch, text) => {
 }
 
 describe('dupBypassWire', () => {
+  test('a /me repeat carries the char inside its wrapper, never after the closing \\x01', () => {
+    const me = '\x01ACTION waves\x01'
+    expect(lib.dupBypassWire(me, me)).toBe(`\x01ACTION waves ${T}\x01`)
+    expect(lib.stripDupBypass(lib.dupBypassWire(me, me).replace(/\x01$/, ''))).toBe('\x01ACTION waves')
+  })
   test('toggles on identical repeats', () => {
     expect(lib.dupBypassWire(undefined, 'hi')).toBe('hi')
     expect(lib.dupBypassWire('hi', 'hi')).toBe(`hi ${T}`)
@@ -91,7 +96,7 @@ describe('own echo of a suffixed send still folds', () => {
 
 describe('wiring', () => {
   test('parseIrcLine strips before render; both PRIVMSG sends use the helper', () => {
-    expect(IRC).toContain('flatStr(stripDupBypass(privmsg[2]))')
+    expect(IRC).toContain('flatStr(wired.text)')
     expect(AUTH.match(/twitchWireText\(channel, text\)/g).length).toBe(3)
     expect(AUTH).toContain("'mc_irc_notice_duplicate'")
   })

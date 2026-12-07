@@ -1203,7 +1203,9 @@ function handleYoutubeChatMsg(msg) {
     // (whose time gets rewritten per pace-commit, defeating render dedup)
     id: msg.id || undefined,
     user: msg.user,
-    text: msg.text,
+    // the line as a person wrote it: the emote ticket comes off and rides on its own
+    text: stripWireMarks(msg.text).text,
+    ticket: ticketIdOf(msg.text),
     // feeds sanitizeColor()/COLOR_RE downstream — must stay literal hex, no var()
     color: msg.color || '#ff0000',
     channel: ytChannelHint || 'youtube',

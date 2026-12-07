@@ -17,6 +17,7 @@ import { Window } from 'happy-dom'
 import { chatGifsSource, GIFS_GLOBAL } from '../scripts/lib/chat-gifs-bundle.mjs'
 import utils from '../src/lib/utils.js'
 import { bgSource } from './bg-src.js'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
 import { mainSource } from './main-src.js'
 
 const ROOT = join(import.meta.dir, '..')
@@ -328,7 +329,7 @@ describe('the wires', () => {
     const bg = bgSource()
     const { bgIrcRecordToExt } = new Function(
       'bgIrcNameColor',
-      `${sliceFn(bg, 'bgIrcRecordToExt')}\nreturn { bgIrcRecordToExt }`,
+      `${TICKET_LIB}\n${sliceFn(bg, 'bgIrcRecordToExt')}\nreturn { bgIrcRecordToExt }`,
     )((c) => c)
     const rec = { type: 'privmsg', id: 'r1', username: 'viewer', content: CAPTION, timestamp: 1 }
     expect(bgIrcRecordToExt({ ...rec, gifs: [{ text: CAPTION, url: GIPHY }] }, 'xqc').gifs).toEqual([

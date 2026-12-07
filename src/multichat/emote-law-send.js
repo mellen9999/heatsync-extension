@@ -286,7 +286,7 @@ function lawChip(word, legs) {
  * ones your own row cannot read back from the room or your set, so the echo is handed them. `used`
  * is every emote the line carries, by name and picture: what a send counts as used (lawNoteSent).
  * `chosen` is the picks a recall of this line brings back (sent-history.js).
- * @returns {{wire:object, refs:object|undefined, picked:string[]|undefined, used:Array<{name:string,url:string}>, chosen:Array<[string, object]>|undefined}}
+ * @returns {{wire:object, refs:object|undefined, picked:string[]|undefined, used:Array<{name:string,url:string}>, chosen:Array<[string, object]>|undefined, draft:object}}
  */
 function lawShip(text, legs, box) {
   const held = draftPicks(box)

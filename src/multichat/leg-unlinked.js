@@ -86,7 +86,7 @@ function legsNeedReady(ch, joined) {
  * Before the legs are chosen for a send: ask about the joined legs not asked yet (a tab on its default sends to the
  * first one it can send on) and bring back the legs that are logged in again. Resolves false when this same submit is
  * already being asked (a repeat of Enter or a click: the caller returns), true to go on.
- * @param {{sendTargets?: object}} ch the channel tab
+ * @param {any} ch the channel tab (its sendTargets)
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} joined
  */
 async function readyLegsForSend(ch, joined) {

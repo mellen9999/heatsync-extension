@@ -31,6 +31,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { bgSource } from './bg-src.js'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
 
 const BG_SRC = bgSource()
 
@@ -224,7 +225,7 @@ describe('sanitizeEmoteList', () => {
 // as parseIrcLine already does.
 
 const { bgIrcParseLine, bgIrcRecordToExt } = new Function(
-  `${extractConstLine('BG_IRC_COLOR_RE')}\n${extractFn('bgIrcTagUnescape')}\n${extractFn('bgIrcParseTags')}\n${extractFn('bgIrcNameColor')}\n${extractFn('bgIrcParseEmotesTag')}\n${extractFn('bgIrcParseLine')}\n${extractFn('bgIrcRecordToExt')}\nreturn { bgIrcParseLine, bgIrcRecordToExt }`,
+  `${TICKET_LIB}\n${extractConstLine('BG_IRC_COLOR_RE')}\n${extractFn('bgIrcTagUnescape')}\n${extractFn('bgIrcParseTags')}\n${extractFn('bgIrcNameColor')}\n${extractFn('bgIrcParseEmotesTag')}\n${extractFn('bgIrcParseLine')}\n${extractFn('bgIrcRecordToExt')}\nreturn { bgIrcParseLine, bgIrcRecordToExt }`,
 )()
 
 describe('bgIrcParseLine — reply-parent-user-id threading (background.js live IRC path)', () => {

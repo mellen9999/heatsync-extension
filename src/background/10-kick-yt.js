@@ -287,9 +287,10 @@ function bgKickIngest(data) {
     bgKickFetchArchive(ch).catch(() => {})
   }
   // Build a serializable msg matching what content's KickChat constructs
+  const wired = stripWireMarks(data.content || data.message || data.text || '')
   const msg = {
     user: data.username || data.user || 'unknown',
-    text: data.content || data.message || data.text || '',
+    text: wired.text,
     color: data.color || '',
     // kick numeric USER id → userId so hydrated history rows thread replies
     // and resolve kick_<id> identity like live rows do (irc.js maps
@@ -308,12 +309,13 @@ function bgKickIngest(data) {
     replyTo: data.replyTo
       ? {
           user: data.replyTo.username || 'unknown',
-          text: data.replyTo.content || '',
+          text: stripWireMarks(data.replyTo.content || '').text,
           id: data.replyTo.id || data.replyTo.message_id || '',
           threadId: data.replyTo.thread_id || data.replyTo.id || data.replyTo.message_id || '',
         }
       : null,
   }
+  if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
   BG_KICK.channels.get(ch).push(msg)
   bgKickPersistChannel(ch)
 }

@@ -15,6 +15,9 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
+
+const { stripWireMarks, ticketIdOf } = new Function(`${TICKET_LIB}\nreturn { stripWireMarks, ticketIdOf }`)()
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')
 const from = SRC.indexOf('function handleYoutubeChatMsg(msg) {')
@@ -62,6 +65,8 @@ function run(msg, { mention = true, verdict = { hide: false, sound: 'ping', noti
         return mentionsBuffer.length
       },
     },
+    stripWireMarks,
+    ticketIdOf,
     isYtDuplicate: () => false,
     isSentEcho: () => false,
     peekSentHost: () => null,

@@ -13,6 +13,9 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
+
+const { stripWireMarks, ticketIdOf } = new Function(`${TICKET_LIB}\nreturn { stripWireMarks, ticketIdOf }`)()
 
 const lift = (file, head) => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', ...file.split('/')), 'utf8')
@@ -53,6 +56,8 @@ function onWatchPage(msg) {
     currentTab: 'live',
     ytSubscribedUrls: new Map([['__live_yt_auto__', `https://youtube.com/watch?v=${VOD}`]]),
     _autoYtVideoId: VOD,
+    stripWireMarks,
+    ticketIdOf,
     isYtDuplicate: () => false,
     isSentEcho: () => false,
     peekSentHost: () => null,

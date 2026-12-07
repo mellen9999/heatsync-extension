@@ -101,7 +101,10 @@ function bgIrcParseLine(raw, channelHint) {
       // display.toLowerCase() ≠ login). Format: :user!user@user.tmi.twitch.tv
       const loginMatch = raw.match(/^@[^ ]+ :([^!]+)!/)
       const login = loginMatch ? loginMatch[1] : ''
-      let text = privmsg[2]
+      // the line as a person wrote it: the dup-bypass char and the emote ticket (emote-ticket.js) come off, and
+      // the ticket stays on the row for the reader that resolves it
+      const wired = stripWireMarks(privmsg[2])
+      let text = wired.text
       let isAction = false
       if (text.charCodeAt(0) === 1 && text.startsWith('\x01ACTION ')) {
         text = text.slice(8, text.endsWith('\x01') ? -1 : undefined)
@@ -123,7 +126,9 @@ function bgIrcParseLine(raw, channelHint) {
           tags['reply-parent-display-name'] || tags['reply-parent-user-login']
             ? {
                 user: bgIrcTagUnescape(tags['reply-parent-display-name'] || tags['reply-parent-user-login']),
-                text: tags['reply-parent-msg-body'] ? bgIrcTagUnescape(tags['reply-parent-msg-body']) : '',
+                text: tags['reply-parent-msg-body']
+                  ? stripWireMarks(bgIrcTagUnescape(tags['reply-parent-msg-body'])).text
+                  : '',
                 id: tags['reply-parent-msg-id'] || '',
                 // Twitch-resolved id — lets the multichat renderer paint the reply
                 // target with their own cosmetic synchronously, without waiting on
@@ -134,6 +139,7 @@ function bgIrcParseLine(raw, channelHint) {
               }
             : null,
       }
+      if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
       const twitchEmotes = bgIrcParseEmotesTag(tags.emotes, text)
       if (twitchEmotes) msg.twitchEmotes = twitchEmotes
       if (isAction) msg.isAction = true
@@ -1236,7 +1242,8 @@ function bgIrcRecordToExt(rec, channelHint) {
     // isAction, and slice the STRIPPED text for emote names so positions align
     // exactly as on the live IRC path. A record that arrives already-stripped
     // just no-ops the guard.
-    let content = rec.content || ''
+    const wired = stripWireMarks(rec.content || '')
+    let content = wired.text
     let isAction = false
     if (content.charCodeAt(0) === 1 && content.startsWith('\x01ACTION ')) {
       content = content.slice(8, content.endsWith('\x01') ? -1 : undefined)
@@ -1255,7 +1262,7 @@ function bgIrcRecordToExt(rec, channelHint) {
       replyTo: rec.replyTo
         ? {
             user: rec.replyTo.username || '',
-            text: rec.replyTo.content || '',
+            text: stripWireMarks(rec.replyTo.content || '').text,
             id: rec.replyTo.messageId || '',
             // Twitch-resolved id, mirroring rec.userId's convention above — the
             // server relays reply-parent-user-id under this same camelCase field.
@@ -1266,6 +1273,7 @@ function bgIrcRecordToExt(rec, channelHint) {
           }
         : null,
     }
+    if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
     if (rec.emotes) {
       const twitchEmotes = {}
       for (const part of String(rec.emotes).split('/')) {

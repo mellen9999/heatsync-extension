@@ -2015,9 +2015,10 @@ function handleWSMessage(msg) {
                 const badgeStr = Array.isArray(data.badges)
                   ? data.badges.map((b) => `${b.type || b.name || 'badge'}/${b.version || b.count || '1'}`).join(',')
                   : ''
+                const wired = stripWireMarks(data.content || data.message || data.text || '')
                 const m = {
                   user: data.username || data.displayName || data.user || 'unknown',
-                  text: data.content || data.message || data.text || '',
+                  text: wired.text,
                   color: data.color || '',
                   userId: data.senderId != null ? String(data.senderId) : '',
                   badges: badgeStr,
@@ -2029,12 +2030,13 @@ function handleWSMessage(msg) {
                   replyTo: data.replyTo
                     ? {
                         user: data.replyTo.username || 'unknown',
-                        text: data.replyTo.content || '',
+                        text: stripWireMarks(data.replyTo.content || '').text,
                         id: data.replyTo.id || data.replyTo.message_id || '',
                         threadId: data.replyTo.thread_id || data.replyTo.id || data.replyTo.message_id || '',
                       }
                     : null,
                 }
+                if (wired.ticket !== null) m.ticket = ticketId(wired.ticket)
                 if (m.id) {
                   if (existingIds.has(m.id)) continue
                   existingIds.add(m.id)
@@ -2527,7 +2529,9 @@ function handleYoutubeChatBatch(msg, { fromTap = false } = {}) {
     const buildItem = (ytMsg) => ({
       id: ytMsg.id || undefined, // innertube id — end-to-end yt dedup key
       user: ytMsg.user,
-      text: ytMsg.text,
+      // the line as a person wrote it: the emote ticket comes off and rides on its own
+      text: stripWireMarks(ytMsg.text).text,
+      ticket: ticketIdOf(ytMsg.text),
       color: ytMsg.color || '',
       time: ytMsg.timestamp || Date.now(),
       emotes: ytMsg.emotes || [],

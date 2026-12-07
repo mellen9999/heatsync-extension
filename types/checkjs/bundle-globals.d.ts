@@ -134,6 +134,8 @@ declare const STV_PAINT_IMG: typeof import('../../src/lib/stv-paint-css.js').STV
 declare const SUBSYSTEMS_ALWAYS_ON: typeof import('../../src/lib/settings-schema.js').SUBSYSTEMS_ALWAYS_ON
 declare const SettingDef: typeof import('../../src/lib/settings-schema.js').SettingDef
 declare const SettingOption: typeof import('../../src/lib/settings-schema.js').SettingOption
+declare const TICKET_SPACE: typeof import('../../src/lib/emote-ticket.js').TICKET_SPACE
+declare const TICKET_UNITS: typeof import('../../src/lib/emote-ticket.js').TICKET_UNITS
 declare const UI_SYNC_BLOCKLIST: typeof import('../../src/lib/utils.js').UI_SYNC_BLOCKLIST
 declare const UNDERLAY_NAME_FLOOR_GREY: typeof import('../../src/lib/paint-core.js').UNDERLAY_NAME_FLOOR_GREY
 declare const UNDERLAY_NAME_MIN_LUM: typeof import('../../src/lib/paint-core.js').UNDERLAY_NAME_MIN_LUM
@@ -216,6 +218,7 @@ declare const emoteNotice: typeof import('../../src/lib/emote-notice.js').emoteN
 declare const emoteNoticeId: typeof import('../../src/lib/emote-notice.js').emoteNoticeId
 declare const emoteNoticeOf: typeof import('../../src/lib/emote-notice.js').emoteNoticeOf
 declare const emoteProviderOrder: typeof import('../../src/lib/utils.js').emoteProviderOrder
+declare const encodeTicket: typeof import('../../src/lib/emote-ticket.js').encodeTicket
 declare const endDraftPicks: typeof import('../../src/lib/emote-refs.js').endDraftPicks
 declare const ensureHsEmoteIdleObserver: typeof import('../../src/multichat/emotes.js').ensureHsEmoteIdleObserver
 declare const error: typeof import('../../src/lib/utils.js').error
@@ -498,6 +501,7 @@ declare const paintPhaseNow: typeof import('../../src/lib/paint-spec.js').paintP
 declare const parseChatGifFrame: typeof import('../../src/lib/chat-gifs.js').parseChatGifFrame
 declare const parseIrcLine: typeof import('../../src/multichat/irc.js').parseIrcLine
 declare const parseTags: typeof import('../../src/multichat/irc.js').parseTags
+declare const parseTicketId: typeof import('../../src/lib/emote-ticket.js').parseTicketId
 declare const parseTwitchEmotesTag: typeof import('../../src/multichat/irc.js').parseTwitchEmotesTag
 declare const parseYoutubeChannel: typeof import('../../src/lib/utils.js').parseYoutubeChannel
 declare const parseYoutubeChannelType: typeof import('../../src/lib/utils.js').parseYoutubeChannelType
@@ -607,6 +611,7 @@ declare const streamEventBody: typeof import('../../src/lib/stream-event-text.js
 declare const streamEventPlatform: typeof import('../../src/lib/utils.js').streamEventPlatform
 declare const streamEventUrl: typeof import('../../src/lib/utils.js').streamEventUrl
 declare const streamEventUserId: typeof import('../../src/multichat/stream-line-ids.js').streamEventUserId
+declare const stripWireMarks: typeof import('../../src/lib/emote-ticket.js').stripWireMarks
 declare const stvHex: typeof import('../../src/lib/stv-paint-css.js').stvHex
 declare const stvPaintCss: typeof import('../../src/lib/stv-paint-css.js').stvPaintCss
 declare const stvRgba: typeof import('../../src/lib/stv-paint-css.js').stvRgba
@@ -620,6 +625,8 @@ declare const t: typeof import('../../src/lib/browser-api.js').t
 declare const tabs: typeof import('../../src/lib/browser-api.js').tabs
 declare const teardownHsEmoteIdleGate: typeof import('../../src/multichat/emotes.js').teardownHsEmoteIdleGate
 declare const throttle: typeof import('../../src/lib/utils.js').throttle
+declare const ticketId: typeof import('../../src/lib/emote-ticket.js').ticketId
+declare const ticketIdOf: typeof import('../../src/lib/emote-ticket.js').ticketIdOf
 declare const tierTimings: typeof import('../../src/lib/scene-spec.js').tierTimings
 declare const toggleHsPaintHidden: typeof import('../../src/multichat/paints.js').toggleHsPaintHidden
 declare const truncateSafe: typeof import('../../src/lib/utils.js').truncateSafe
@@ -652,6 +659,7 @@ declare const withLegacyFallback: typeof import('../../src/lib/paint-authoring.j
 declare const withLegacyGlow: typeof import('../../src/lib/paint-authoring.js').withLegacyGlow
 declare const withLegacyProjections: typeof import('../../src/lib/paint-authoring.js').withLegacyProjections
 declare const withLegacyShadow: typeof import('../../src/lib/paint-authoring.js').withLegacyShadow
+declare const withTicket: typeof import('../../src/lib/emote-ticket.js').withTicket
 declare const ytHandleLiveUrl: typeof import('../../src/lib/utils.js').ytHandleLiveUrl
 declare const ytHasModItems: typeof import('../../src/lib/utils.js').ytHasModItems
 declare const ytItemModEndpoint: typeof import('../../src/lib/utils.js').ytItemModEndpoint

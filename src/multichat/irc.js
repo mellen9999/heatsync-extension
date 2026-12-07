@@ -1,5 +1,8 @@
 // IRC - read-only IRC client, message parsing, CircularBuffer
 
+// (the bundle strips this line: the lib is concatenated in, so stripWireMarks and ticketId are globals there)
+import { stripWireMarks, ticketId } from '../lib/emote-ticket.js'
+
 // A saved channel's emote set and server room, held by the worker as an extra
 // channel (joinedExtraChannels): in use, so never evicted, and rejoined on a
 // reconnect. Never `join_channel` for these: that names the TAB's own channel
@@ -139,7 +142,9 @@ function parseIrcLine(raw, channel) {
       privmsg[2] = privmsg[2] ?? privmsg[3]
       const displayName = tags['display-name'] || 'anonymous'
       // /me sends as \x01ACTION text\x01
-      let text = flatStr(stripDupBypass(privmsg[2]))
+      // the line as a person wrote it: the dup-bypass char and the emote ticket come off, the ticket stays on the row
+      const wired = stripWireMarks(privmsg[2])
+      let text = flatStr(wired.text)
       let isAction = false
       if (text.charCodeAt(0) === 1 && text.startsWith('\x01ACTION ')) {
         text = text.slice(8, text.endsWith('\x01') ? -1 : undefined)
@@ -168,13 +173,16 @@ function parseIrcLine(raw, channel) {
           tags['reply-parent-display-name'] || tags['reply-parent-user-login']
             ? {
                 user: ircTagUnescape(tags['reply-parent-display-name'] || tags['reply-parent-user-login']),
-                text: tags['reply-parent-msg-body'] ? ircTagUnescape(tags['reply-parent-msg-body']) : '',
+                text: tags['reply-parent-msg-body']
+                  ? stripWireMarks(ircTagUnescape(tags['reply-parent-msg-body'])).text
+                  : '',
                 id: tags['reply-parent-msg-id'] || '',
                 userId: tags['reply-parent-user-id'] || '',
                 threadId: tags['reply-thread-parent-msg-id'] || tags['reply-parent-msg-id'] || '',
               }
             : null,
       }
+      if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
       const twitchEmotes = parseTwitchEmotesTag(tags.emotes, text)
       if (twitchEmotes) msg.twitchEmotes = twitchEmotes
       if (isAction) msg.isAction = true
@@ -431,7 +439,12 @@ function flatStr(s) {
 const DUP_BYPASS_CHAR = '\u{E0000}'
 const DUP_BYPASS_SUFFIX = ` ${DUP_BYPASS_CHAR}`
 function dupBypassWire(lastWire, text) {
-  return text === lastWire ? text + DUP_BYPASS_SUFFIX : text
+  if (text !== lastWire) return text
+  // inside a /me wrapper, never after its closing \x01 (the repeat went out as "\x01ACTION x\x01 <char>", and twitch
+  // read the char as a second, different message)
+  return text.length > 1 && text.charCodeAt(0) === 1 && text.endsWith('\x01')
+    ? text.slice(0, -1) + DUP_BYPASS_SUFFIX + '\x01'
+    : text + DUP_BYPASS_SUFFIX
 }
 // drops one trailing " <U+E0000>" (or a bare trailing <U+E0000>) so an echo
 // never shows a tofu glyph and still matches the text we typed
@@ -1275,10 +1288,12 @@ class KickChat extends ChatClient {
     const badgeStr = Array.isArray(d.badges)
       ? d.badges.map((b) => `${b.type || b.name || 'badge'}/${b.version || b.count || '1'}`).join(',')
       : ''
+    // the line as a person wrote it (dup-bypass char and emote ticket off); the ticket stays on the row
+    const wired = stripWireMarks(d.content || '')
     const msg = {
       id: d.id || '',
       user: d.username || 'unknown',
-      text: d.content || '',
+      text: wired.text,
       color: d.color || '',
       badges: badgeStr,
       channel,
@@ -1291,7 +1306,7 @@ class KickChat extends ChatClient {
       replyTo: d.replyTo
         ? {
             user: d.replyTo.username || 'unknown',
-            text: d.replyTo.content || '',
+            text: stripWireMarks(d.replyTo.content || '').text,
             // `messageId` first — that is what the heatsync server actually
             // sends for kick (kick-chat-webhooks builds {messageId, content,
             // username}). Reading only .id/.message_id matched neither, so the
@@ -1309,6 +1324,7 @@ class KickChat extends ChatClient {
     // a per-sender fetch. Absent on native-tap payloads (server-only). See
     // emote-enrich.ts.
     if (d.hsEmotes && typeof d.hsEmotes === 'object') msg.hsEmotes = d.hsEmotes
+    if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
     if (fromNativeTap) msg.fromNativeTap = true
     // Display position, decided once (see liveOrd in src/lib/utils.js). Every
     // caller of this method is a LIVE transport — the webhook relay, the BG

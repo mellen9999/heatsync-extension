@@ -1,7 +1,10 @@
-    /* Send-target toggles — one square per linked platform, in the edit-channel
-       form (showEditChannelForm). Outline look: platform color on black. */
+    /* T K Y squares: one per linked platform, in the edit-channel form (showEditChannelForm), for send to and
+       show alike. FULL COLOUR (mellen 12-06, reversing the old outline-only call): ON = a solid block of the
+       platform's colour with a black capital letter; OFF = the same colour as an outline with its lower case
+       letter on black (channel-mgmt.js sets the letter), so on and off differ by fill AND case and never by
+       colour alone (off used to be the border colour, which IS youtube's white: its Y read the same either way).
+       Hover and active are the house white block with black text. */
     .hs-mc-st-btn {
-      background: transparent;
       border: 1px solid;
       font-size: 13px;
       font-weight: 700;
@@ -16,31 +19,21 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      background: var(--st) !important;
+      border-color: var(--st) !important;
+      color: #000 !important;
     }
-    /* ON state — OUTLINE, identical to the tab-strip filter buttons. These
-       two T K Y clusters used to be styled differently on purpose (fill =
-       send, outline = see), but two visual languages for one control shape
-       reads as inconsistency, not as meaning. A solid platform block is also
-       the loudest thing in a dense terminal UI. Colored glyph on
-       black is the house treatment (youtube's is plain white: its red is
-       its trade dress, never ours to wear); the clusters are told apart by WHERE
-       they sit plus the → marker on the send cluster. */
-    .hs-mc-st-btn.hs-mc-st-twitch { border-color: var(--hs-plat-twitch) !important; background: transparent !important; color: var(--hs-plat-twitch) !important; }
-    .hs-mc-st-btn.hs-mc-st-kick { border-color: var(--hs-plat-kick) !important; background: transparent !important; color: var(--hs-plat-kick) !important; }
-    .hs-mc-st-btn.hs-mc-st-youtube { border-color: var(--hs-plat-youtube) !important; background: transparent !important; color: var(--hs-plat-youtube) !important; }
+    .hs-mc-st-btn.hs-mc-st-twitch { --st: var(--hs-plat-twitch); }
+    .hs-mc-st-btn.hs-mc-st-kick { --st: var(--hs-plat-kick); }
+    .hs-mc-st-btn.hs-mc-st-youtube { --st: var(--hs-plat-youtube); }
     .hs-mc-st-btn.off {
       background: transparent !important;
-      color: var(--hs-border) !important;
-      border-color: var(--hs-border) !important;
+      color: var(--st) !important;
     }
     .hs-mc-st-btn:hover,
-    .hs-mc-st-btn:active { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+    .hs-mc-st-btn:active,
     .hs-mc-st-btn.off:hover,
-    .hs-mc-st-btn.off:active {
-      background: #fff !important;
-      color: #000 !important;
-      border-color: #fff !important;
-    }
+    .hs-mc-st-btn.off:active { background: #fff !important; color: #000 !important; border-color: #fff !important; }
 
     /* Emote picker panel — covers the whole chat body (tab bar + composer stay
        visible). top/height are measured onto it by syncPickerBox() so it lands

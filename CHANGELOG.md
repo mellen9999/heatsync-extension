@@ -1,5 +1,14 @@
 # changelog
 
+## [1.7.180] — 2026-12-06
+
+### changed
+- **your emotes reach everyone without a heatsync login** — signed out of heatsync, emotes you pick (tab or the picker) still show as pictures to everyone reading with heatsync: the extension, the site and the desktop app, on twitch and kick.
+- **a tab sends to one platform until you choose more** — a tab with twitch and kick sends to twitch alone; click the letters in the tag next to the box (`[Tk]`) or the squares in tab edit to add one. A reply goes where the line came from. If you are not logged in on the first platform, the line goes to the next one.
+- **the t k y squares are solid colour** — on is a filled block with a capital letter, off is an outline with a lower-case one, so youtube on and off no longer look the same.
+- **tab and the picker search heatsync's catalog** — 7TV, BTTV and FFZ in one ask; BTTV results are back.
+- **heatsync is in beta** — the popup says so next to the version.
+
 ## [1.7.179] — 2026-12-06
 
 ### changed

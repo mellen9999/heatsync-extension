@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.182] — 2026-12-07
+
+### fixed
+- **no blank strip on twitch's home page** — with no chat tabs open, the space kept for chat on the right is gone.
+- **no kick login nag unless you chose kick** — a tab you never set sends on twitch and stays quiet about kick; you're told to log in to a platform only when you turned it on or replied to one of its lines.
+
 ## [1.7.181] — 2026-12-06
 
 ### changed

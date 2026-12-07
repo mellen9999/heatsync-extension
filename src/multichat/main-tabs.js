@@ -143,7 +143,7 @@ function resolveFontStack(family, customName) {
   // 'twitch' is the page's own font: youtube draws chat in Roboto, twitch and kick in Inter
   if (family === 'twitch') {
     return /(^|\.)youtube\.com$/.test(location.hostname)
-      ? "Roboto, Arial, sans-serif"
+      ? 'Roboto, Arial, sans-serif'
       : "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
   }
   if (family === 'custom') {

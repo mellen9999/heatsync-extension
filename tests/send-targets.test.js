@@ -266,3 +266,28 @@ test('sendTagLegs: every linked platform in T K Y order, each with whether a sen
   expect(sendTagLegs(undefined, { twitch: true })).toEqual([])
   expect(sendTagLegs(undefined, null)).toEqual([])
 })
+
+test('an untouched tab opened for a live kick stream with an offline twitch namesake sends kick (liveLegsOf feeds live)', () => {
+  const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'send-targets.js'), 'utf8')
+  const live = new Set(['kick:xqc'])
+  const m = new Function(
+    'isChannelLive',
+    'tabYtHandle',
+    `${src}; return { liveLegsOf, resolveSendTargets, sendTagLegs }`,
+  )(
+    (name, p) => live.has(`${p}:${name}`),
+    () => '',
+  )
+  const ch = { twitch: 'xqc', kick: 'xqc' }
+  const linked = { twitch: true, kick: true }
+  expect([...m.liveLegsOf(ch)]).toEqual(['kick'])
+  expect(m.resolveSendTargets(undefined, linked, { live: m.liveLegsOf(ch) })).toEqual({
+    twitch: false,
+    kick: true,
+    youtube: false,
+  })
+  expect(m.sendTagLegs(undefined, linked, null, m.liveLegsOf(ch)).map((l) => l.on)).toEqual([false, true])
+  // where the live sets are not loaded, nothing is live and the order decides
+  const bare = new Function(`${src}; return { liveLegsOf }`)()
+  expect(bare.liveLegsOf(ch).size).toBe(0)
+})

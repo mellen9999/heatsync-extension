@@ -2,9 +2,10 @@
   "about": [
     "where a line typed in a tab goes, one rule for every app (mellen 12-06: multisends off by default). linked = the",
     "platforms the tab is joined to; targets = the tab's synced sendTargets; a leg is on only when true there. nothing",
-    "chosen -> the first joined of twitch, kick, youtube you can send on (skip = cannot send there); a reply also goes where",
-    "the answered line came from; a line never goes nowhere. toggle = the choice after one switch: every joined leg written",
-    "out, null when it would switch the last one off. want lists legs in twitch, kick, youtube order."
+    "chosen -> the first joined of twitch, kick, youtube that is live (live = streams live now) and you can send on, else",
+    "the first you can send on (skip = cannot send there); a reply also goes where the answered line came from; a line",
+    "never goes nowhere. toggle = the choice after one switch: every joined leg written out, null when it would switch",
+    "the last one off. want lists legs in twitch, kick, youtube order."
   ],
   "resolve": [
     {
@@ -267,6 +268,113 @@
       "want": [
         "kick"
       ]
+    },
+    {
+      "name": "an untouched twitch + kick tab with only kick live sends to kick",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "kick"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "an untouched tab with twitch and kick both live sends to twitch",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "live": [
+        "twitch",
+        "kick"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "an untouched tab with only youtube live sends to youtube",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "live": [
+        "youtube"
+      ],
+      "want": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "a live leg you cannot send on is passed over for the first one you can",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "kick"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "live never overrides a choice",
+      "targets": {
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "kick"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply on an untouched tab still goes where the answered line came from, live or not",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "kick"
+      ],
+      "replyTo": "twitch",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a live platform the tab is not joined to changes nothing",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "youtube"
+      ],
+      "want": [
+        "twitch"
+      ]
     }
   ],
   "toggle": [
@@ -396,6 +504,37 @@
         "twitch": true,
         "kick": false
       }
+    },
+    {
+      "name": "turning twitch on in an untouched tab sending to live kick keeps kick and adds twitch",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "kick"
+      ],
+      "platform": "twitch",
+      "on": true,
+      "want": {
+        "twitch": true,
+        "kick": true
+      }
+    },
+    {
+      "name": "turning off the live leg an untouched tab sends to is refused",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "live": [
+        "kick"
+      ],
+      "platform": "kick",
+      "on": false,
+      "want": null
     }
   ]
 }

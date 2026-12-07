@@ -59,6 +59,7 @@ function rig(autoAdds) {
     hostPlatform: 'twitch',
     resolveSendTargets: (_st, linked) => linked,
     legsKnownUnlinked: () => new Set(),
+    liveLegsOf: () => new Set(),
     probeUnlinkedLegs: async () => false,
     signedOutTicketRefs: () => undefined,
     registerEmoteTicket: async () => null,

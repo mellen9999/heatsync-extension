@@ -13,8 +13,8 @@ const { resolveSendTargets, nextSendTargets } = new Function(`${src}; return { r
 
 const ORDER = ['twitch', 'kick', 'youtube']
 const joined = (linked) => Object.fromEntries(linked.map((p) => [p, true]))
-const RESOLVE_FIELDS = ['name', 'targets', 'linked', 'skip', 'replyTo', 'want']
-const TOGGLE_FIELDS = ['name', 'targets', 'linked', 'skip', 'platform', 'on', 'want']
+const RESOLVE_FIELDS = ['name', 'targets', 'linked', 'skip', 'live', 'replyTo', 'want']
+const TOGGLE_FIELDS = ['name', 'targets', 'linked', 'skip', 'live', 'platform', 'on', 'want']
 const unknown = (c, fields) => Object.keys(c).filter((k) => !fields.includes(k))
 
 describe('send targets: the shared vectors', () => {
@@ -29,6 +29,7 @@ describe('send targets: the shared vectors', () => {
       expect(unknown(c, RESOLVE_FIELDS), 'field(s) this runner does not understand').toEqual([])
       const got = resolveSendTargets(c.targets, joined(c.linked), {
         skip: c.skip ? new Set(c.skip) : null,
+        live: c.live ? new Set(c.live) : null,
         replyTo: c.replyTo ?? null,
       })
       expect(ORDER.filter((p) => got[p])).toEqual(c.want)
@@ -40,6 +41,7 @@ describe('send targets: the shared vectors', () => {
       expect(unknown(c, TOGGLE_FIELDS), 'field(s) this runner does not understand').toEqual([])
       const got = nextSendTargets(c.targets, joined(c.linked), c.platform, c.on, {
         skip: c.skip ? new Set(c.skip) : null,
+        live: c.live ? new Set(c.live) : null,
       })
       expect(got).toEqual(c.want)
     })

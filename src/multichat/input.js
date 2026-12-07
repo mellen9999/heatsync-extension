@@ -4593,7 +4593,7 @@ function composerLegs() {
   const st = resolveSendTargets(
     ch.sendTargets,
     { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
-    { replyTo: replyLegOf(replyState) },
+    { skip: legsKnownUnlinked(), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
   )
   return { twitch: !!ch.twitch && st.twitch, kick: !!ch.kick && st.kick, youtube: !!ch.youtube && st.youtube }
 }
@@ -8636,7 +8636,11 @@ async function sendMessage(retry) {
         only ? { twitch: true, kick: true, youtube: true } : ch.sendTargets,
         joinedLegs,
         // a leg known signed out sits it out quietly; a retry of one leg is the user asking for it
-        { skip: only ? null : legsKnownUnlinked(), replyTo: only ? null : replyLegOf(replyState) },
+        {
+          skip: only ? null : legsKnownUnlinked(),
+          live: liveLegsOf(ch),
+          replyTo: only ? null : replyLegOf(replyState),
+        },
       )
     : null
   // the one leg an untouched tab chose by default (not a chosen leg, not a reply's): when it answers "not logged

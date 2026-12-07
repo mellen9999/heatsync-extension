@@ -12,11 +12,12 @@ const SEND_LEGS = /** @type {const} */ (['twitch', 'kick', 'youtube'])
  * Where a line typed in a tab goes: one rule for every app (shared/send-targets.vectors.json, run by
  * tests/send-targets-vectors.test.js). A tab joined to several platforms sends to ONE until you choose more
  * (mellen 12-06): a leg is on only when `sendTargets[p] === true`. Nothing chosen → the first joined of twitch,
- * kick, youtube you can send on. A reply also goes where the line it answers came from. Never nowhere.
+ * kick, youtube that is live and you can send on, else the first you can send on. A reply also goes where the line
+ * it answers came from. Never nowhere.
  * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} sendTargets the tab's synced choice
  * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} linkedPlatforms the platforms joined
- * @param {{skip?: Set<string>|null, replyTo?: string|null}} [opts] skip = known unable (legsKnownUnlinked); replyTo
- *   = the platform of the line being answered
+ * @param {{skip?: Set<string>|null, live?: Set<string>|null, replyTo?: string|null}} [opts] skip = known unable
+ *   (legsKnownUnlinked); live = legs streaming now (liveLegsOf); replyTo = the platform of the line being answered
  * @returns {{twitch: boolean, kick: boolean, youtube: boolean}}
  */
 function resolveSendTargets(sendTargets, linkedPlatforms, opts) {
@@ -29,10 +30,27 @@ function resolveSendTargets(sendTargets, linkedPlatforms, opts) {
   const able = on.filter((p) => !skip?.has(p))
   if (able.length) on = able
   const reply = joined.find((p) => p === opts?.replyTo)
-  if (!on.length) on = [reply ?? joined.find((p) => !skip?.has(p)) ?? joined[0]]
+  // an untouched tab: a live leg you can send on, else one you can send on
+  const live = opts?.live
+  if (!on.length)
+    on = [reply ?? joined.find((p) => !skip?.has(p) && live?.has(p)) ?? joined.find((p) => !skip?.has(p)) ?? joined[0]]
   else if (reply && !on.includes(reply)) on.push(reply)
   for (const p of on) out[p] = true
   return out
+}
+
+/**
+ * The legs of a tab streaming live now, for resolveSendTargets' `live` (an untouched tab talks to a live leg first).
+ * Reads the bundle's live sets (isChannelLive, main-state.js); where they are not loaded, nothing is live.
+ * @returns {Set<string>}
+ */
+function liveLegsOf(ch) {
+  const live = new Set()
+  if (!ch || typeof isChannelLive !== 'function') return live
+  if (isChannelLive(ch.twitch?.toLowerCase(), 'twitch')) live.add('twitch')
+  if (isChannelLive(ch.kick?.toLowerCase(), 'kick')) live.add('kick')
+  if (ch.youtube && typeof tabYtHandle === 'function' && isChannelLive(tabYtHandle(ch), 'youtube')) live.add('youtube')
+  return live
 }
 
 /** the send leg a reply answers ('twitch' | 'kick' | 'youtube'), '' when this is no reply */
@@ -52,10 +70,10 @@ function sendLegsChosen(sendTargets, linkedPlatforms) {
  * on a letter flips it (nextSendTargets).
  * @returns {Array<{platform: 'twitch'|'kick'|'youtube', on: boolean}>}
  */
-function sendTagLegs(sendTargets, linkedPlatforms, skip) {
+function sendTagLegs(sendTargets, linkedPlatforms, skip, live) {
   const all = SEND_LEGS.filter((p) => linkedPlatforms?.[p])
   if (all.length < 2) return []
-  const resolved = resolveSendTargets(sendTargets, linkedPlatforms, { skip })
+  const resolved = resolveSendTargets(sendTargets, linkedPlatforms, { skip, live })
   return all.map((platform) => ({ platform, on: !!resolved[platform] }))
 }
 
@@ -70,7 +88,7 @@ function nextSendTargets(sendTargets, linkedPlatforms, platform, enabled, opts) 
   // leg it was sending to
   const now = sendLegsChosen(sendTargets, linkedPlatforms)
     ? null
-    : resolveSendTargets(sendTargets, linkedPlatforms, { skip: opts?.skip })
+    : resolveSendTargets(sendTargets, linkedPlatforms, { skip: opts?.skip, live: opts?.live })
   /** @type {{twitch?: boolean, kick?: boolean, youtube?: boolean}} */
   const next = {}
   for (const p of SEND_LEGS)
@@ -79,15 +97,16 @@ function nextSendTargets(sendTargets, linkedPlatforms, platform, enabled, opts) 
 }
 
 /** A click on a letter of the composer tag: that channel's sendTargets with the leg flipped, null when the last leg on would go off. */
-function flipSendLeg(ch, platform, skip) {
+function flipSendLeg(ch, platform, skip, live) {
   const linked = { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube }
   return nextSendTargets(
     ch.sendTargets,
     linked,
     platform,
-    !resolveSendTargets(ch.sendTargets, linked, { skip })[platform],
+    !resolveSendTargets(ch.sendTargets, linked, { skip, live })[platform],
     {
       skip,
+      live,
     },
   )
 }

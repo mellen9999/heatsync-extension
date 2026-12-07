@@ -1,8 +1,8 @@
 // Emotes - cache, lookup, processing, picker, block/inventory
 
-// Multichat picker provider toggles \u2014 three filter chips that only show
-// when the user focuses the search input. Local matches are always
-// included; the chips control which provider APIs contribute.
+// Multichat picker provider toggles \u2014 the 7tv / bttv / ffz / hs filter chips that only show when the user
+// focuses the search input. A chip that is off hides every search tile of that provider (the room's, yours and
+// the remote results alike, lawPickerSearch) and stops its API; native emotes and emoji have no chip.
 const mcPickerSources = (() => {
   try {
     const raw = localStorage.getItem('hs-mc-picker-sources')
@@ -112,7 +112,7 @@ function mcRerenderSearch(query) {
   }
   // the spelling as typed leads its case twin; provider caches stay keyed by the lowercased query
   const typed = mcCurrentTyped.toLowerCase() === query ? mcCurrentTyped : query
-  const entries = lawPickerSearch(typed, found, mcExactMatch).map((e) => {
+  const entries = lawPickerSearch(typed, found, mcExactMatch, mcPickerSources).map((e) => {
     if (!e.remote) return { name: e.name, emote: e.raw, group: e.group }
     // state='remote': an unowned result. A click picks it for this message; the send adds it to
     // your set. Every upload is its own tile, told apart by id.

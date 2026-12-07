@@ -323,6 +323,17 @@ function lawBrowseSections(pools, labels) {
 }
 
 /**
+ * Whether a picker source chip lets a provider's tile show: its chip is on, or the provider has none.
+ * heatsync's own emotes ('heatsync', or the directory's 'hs') are the hs chip.
+ * @param {string|undefined} source
+ * @param {Set<string>} chips
+ */
+function lawChipOn(source, chips) {
+  const chip = source === 'heatsync' ? 'hs' : source
+  return !['7tv', 'bttv', 'ffz', 'hs'].includes(chip ?? '') || chips.has(chip ?? '')
+}
+
+/**
  * The picker's search. The law's list leads, so its first tile is what typing the word sends. The
  * law keeps one search result per name and none for a name you already reach (right for Tab, which
  * must not offer a look-alike); the picker is also where a picture is found, so every other picture
@@ -330,10 +341,12 @@ function lawBrowseSections(pools, labels) {
  * @param {string} typed the query as spelled
  * @param {Array} found provider hits ({ name, url, id, provider, zeroWidth, uses })
  * @param {boolean} exact keep only names equal to the query (any case)
+ * @param {Set<string>|null} [chips] the source chips that are ON (7tv/bttv/ffz/hs); a tile whose provider has a chip
+ *   that is off is hidden, local or remote, any section. no chip (twitch, kick, youtube, emoji) always shows; null = no chips
  * @returns {Array<{name:string, raw:object, remote:boolean, group:string}>} `raw` is the cache's own entry, or
  *   the hit ({ url, source, id, zeroWidth }) when `remote`
  */
-function lawPickerSearch(typed, found, exact) {
+function lawPickerSearch(typed, found, exact, chips = null) {
   const q = typed.toLowerCase()
   const catalog = []
   for (const it of found) {
@@ -346,6 +359,7 @@ function lawPickerSearch(typed, found, exact) {
   const add = (e, remote, group) => {
     const pic = `${e.name}\n${_acPicKey(e.raw.url)}`
     if (have.has(pic) || (exact && e.name.toLowerCase() !== q) || lawTileHidden(e.name, e.raw)) return
+    if (chips && !lawChipOn(e.raw.source, chips)) return
     have.add(pic)
     out.push({ name: e.name, raw: e.raw, remote, group })
   }

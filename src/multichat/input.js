@@ -3398,11 +3398,8 @@ function updateInputPlaceholder() {
   } else {
     // Channel tab — resolve display name for placeholder
     const ch = config.channels.find((c) => c.id === currentTab)
-    const chanName =
-      ch?.twitch ||
-      ch?.kick ||
-      ch?.youtube?.replace(/^https?:\/\/(www\.)?youtube\.com\/@?/, '').replace(/\/.*/, '') ||
-      ch?.id
+    // a youtube-only tab reads its channel name, never the url or the video id it was found by
+    const chanName = ch?.twitch || ch?.kick || (ch?.youtube ? ytTabNameOf(ch) : ch?.id)
     // chanName can come back undefined for a half-built channel entry (all four
     // fallbacks empty). The no-channel copy is the honest thing to show then —
     // t() no longer leaks the raw key either way, but don't render "send to #".

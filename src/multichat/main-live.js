@@ -1268,6 +1268,17 @@ async function getWatchingChannels() {
  * Auto-adds the channel to config.channels so 'live' is a launcher, never the sticky tab.
  */
 async function resolveLiveCandidateToTab({ name, platform, youtubeUrl, _videoId }) {
+  // a stream with no handle yet (an upcoming broadcast has no youtube_status): a tab is named for its channel, so ask
+  // for the owner's handle first, and keep no tab at all while it stays unknown (the temp live tab shows the stream)
+  if (platform === 'youtube' && _videoId) {
+    let handle = ''
+    try {
+      handle = (await safeSendMessage({ type: 'yt_channel_handle', videoId: _videoId }))?.handle || ''
+    } catch {}
+    if (!handle) return
+    name = handle.replace(/^@/, '')
+    _videoId = ''
+  }
   const lower = name.toLowerCase()
   const reserved = mcReservedTabIds()
 

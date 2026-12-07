@@ -1092,7 +1092,7 @@ function handleYoutubeChatMsg(msg) {
     targetChannelId &&
     targetChannelId !== '__live_yt_auto__' &&
     hostPlatform === 'yt' &&
-    !config.channels.some((c) => c.id === targetChannelId) && // a tab of its own for it keeps it
+    !config.channels.some((c) => ytTabHoldsVideo(c, targetChannelId)) && // a tab of its own for it keeps it
     targetChannelId ===
       (location.href.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || location.href.match(/\/live\/([a-zA-Z0-9_-]{11})/))?.[1]
   ) {
@@ -1205,7 +1205,7 @@ function handleYoutubeChatMsg(msg) {
     user: msg.user,
     // the line as a person wrote it: the emote ticket comes off and rides on its own
     text: stripWireMarks(msg.text).text,
-    ticket: ticketIdOf(msg.text),
+    ticket: ytRowTicket(msg),
     // feeds sanitizeColor()/COLOR_RE downstream — must stay literal hex, no var()
     color: msg.color || '#ff0000',
     channel: ytChannelHint || 'youtube',

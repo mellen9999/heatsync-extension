@@ -418,10 +418,12 @@ function mapRecentArchiveRow(platform, row) {
   if (!row || typeof row !== 'object') return null
   const id = row.id != null ? String(row.id) : ''
   const user = row.display_name || row.sender || 'unknown'
-  let text = typeof row.text === 'string' ? stripWireMarks(row.text).text : ''
+  const wired = stripWireMarks(typeof row.text === 'string' ? row.text : '')
+  let text = wired.text
   const time = row.ts ? new Date(row.ts).getTime() || Date.now() : Date.now()
   if (!text) return null
   const base = { id, user, text, time, isHistory: true }
+  if (wired.ticket !== null) base.ticket = ticketId(wired.ticket)
   if (platform === 'kick') {
     // Kick's native emotes render as literal [emote:ID:NAME] tokens inline in
     // text (see src/multichat/emotes.js) — the existing /api/archive/search
@@ -610,6 +612,7 @@ function ytReplayMessageFor(channelId, m) {
     scColor: '',
     sticker: null,
     badges: m.badges,
+    ticket: m.ticket,
     source: 'server',
     replay: true,
   }
@@ -2198,6 +2201,8 @@ function bgYtIngest(payload) {
     avatar: payload.avatar,
     badges: payload.badges,
     systemMsg: payload.systemMsg,
+    // the emote ticket rides the row so a replay into a later page draws its picks too
+    ticket: payload.ticket || ticketIdOf(payload.text || ''),
   }
   BG_YT.channels.get(channelId).push(msg)
   bgYtPersistChannel(channelId)

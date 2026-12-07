@@ -106,3 +106,9 @@ function ticketHeld(m) {
   }
   return m.ticketHeldUntil > now
 }
+
+// the background's relay strips the line and hands the ticket over on its own; the page's own tap still carries it
+// in the text. Either way it rides the row (emote-ticket-read.js resolves it).
+function ytRowTicket(msg) {
+  return typeof msg.ticket === 'string' && msg.ticket ? msg.ticket : ticketIdOf(msg.text)
+}

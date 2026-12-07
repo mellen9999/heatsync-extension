@@ -265,6 +265,32 @@ function resolveYtTabLabel(chId, videoId) {
     .catch(() => {})
 }
 
+/**
+ * A youtube tab's channel name, or '' when it has none yet: the resolved name (youtube_status, oEmbed), the @handle in
+ * its url (or a bare handle), the id when a person named it. Never a url or a video id: the label and the send
+ * placeholder both read this, so neither shows "watch?v=…".
+ */
+function ytTabNameOf(ch) {
+  const linked = youtubeLinks.get(ch.id)
+  const m = String(ch.youtube || '').match(/@([^/?]+)/) || String(ch.youtube || '').match(/^([\w.-]+)$/)
+  const looksAuto = !ch.id || /^(linked|yt|kick|twitch|tab)[-_]\d+/.test(ch.id)
+  const idIsVideo =
+    /^[\w-]{11}$/.test(ch.id || '') &&
+    String(ch.youtube || '')
+      .toLowerCase()
+      .includes(String(ch.id).toLowerCase())
+  if (linked?.channelName) return linked.channelName
+  if (m) return m[1]
+  if (!looksAuto && !idIsVideo) return ch.id
+  return ''
+}
+
+// a saved tab is the stream's own when its id is the video id, or its youtube url is the stream (a tab named for
+// the channel, saved from a watch url): the page's tap rows for that video belong to it, not to the temp live tab
+function ytTabHoldsVideo(c, videoId) {
+  return c.id === videoId || (typeof c.youtube === 'string' && c.youtube.includes(videoId))
+}
+
 function updateTabBar() {
   if (!tabBarElement) return
 
@@ -314,14 +340,8 @@ function updateTabBar() {
     if (ch.twitch) label = ch.twitch
     else if (ch.kick) label = ch.kick
     else if (ch.youtube) {
-      const linked = youtubeLinks.get(ch.id)
-      // A bare handle ("lofigirl") is what the website syncs; a pasted url
-      // carries it after an @.
-      const m = ch.youtube.match(/@([^/?]+)/) || ch.youtube.match(/^([\w.-]+)$/)
-      const looksAuto = !ch.id || /^(linked|yt|kick|twitch|tab)[-_]\d+/.test(ch.id)
-      if (linked?.channelName) label = linked.channelName
-      else if (m) label = m[1]
-      else if (!looksAuto) label = ch.id
+      const named = ytTabNameOf(ch)
+      if (named) label = named
       else {
         // Adding a channel by pasting a /watch?v= link lands here: no
         // @handle in the URL, and channelName only ever gets filled by a

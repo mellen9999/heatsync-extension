@@ -169,7 +169,7 @@ describe('the other readers carry the same strip (sources)', () => {
     expect(read('multichat', 'social.js')).toContain('text: stripWireMarks(msg.text).text')
     // kick's archive reads (the worker's backfill and the recent-rows mapper)
     expect(read('background', '10-kick-yt.js')).toContain("stripWireMarks(r.message || r.content || '').text")
-    expect(read('background', '10-kick-yt.js')).toContain('stripWireMarks(row.text).text')
+    expect(read('background', '10-kick-yt.js')).toContain('stripWireMarks(typeof row.text')
   })
   test('the lib is in both bundles', () => {
     expect(read('..', 'build.js')).toMatch(/LIB_ORDER = \[[\s\S]*'emote-ticket\.js'/)

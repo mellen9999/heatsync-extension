@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.183] — 2026-12-07
+
+### added
+- **copy + reply on hover** — point at a chat row and ⧉ copies the message, ↪︎ replies. on by default; one switch in settings turns both off.
+
+### fixed
+- **holiday emotes show for everyone** — a santa or xmas copy someone picks now draws as that copy in your chat too, live, not the room's plain one.
+- **youtube tabs** — signed-out emote picks draw on youtube lines, the tab is named for the channel, and it shows messages.
+- **badge tooltips** — hovering a badge no longer shows an empty white bar.
+
 ## [1.7.182] — 2026-12-07
 
 ### fixed

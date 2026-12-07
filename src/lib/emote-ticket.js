@@ -113,3 +113,40 @@ export function withTicket(wire, n) {
   }
   return `${s}${t}${dup}${action ? '\x01' : ''}`
 }
+
+/**
+ * A ticket's answer ({ [word]: { p, id, url?, z?, a? } }) as a row's hsEmotes, for the words the line really holds:
+ * `{ url, provider, zeroWidth }` named as each provider names its 1x file, an `hs` one by the url the server
+ * resolved. No `nm`: a ticket's refs are picks, they read above the room. Anything malformed is skipped; null when
+ * nothing is left.
+ * @param {unknown} refs
+ * @param {string} text the line the ticket came on (clean: marks already stripped)
+ * @returns {Record<string, {url: string, provider: string, zeroWidth: boolean}>|null}
+ */
+export function ticketRefsToEmotes(refs, text) {
+  if (!refs || typeof refs !== 'object' || Array.isArray(refs) || typeof text !== 'string') return null
+  const words = new Set(text.split(/\s+/))
+  let out = null
+  let n = 0
+  for (const name of Object.keys(refs)) {
+    const r = refs[name]
+    if (!words.has(name) || !r || typeof r !== 'object' || typeof r.id !== 'string') continue
+    let url = ''
+    if (r.p === 'hs') {
+      if (typeof r.url === 'string') url = r.url.startsWith('/') ? `https://heatsync.org${r.url}` : r.url
+    } else if (r.p === '7tv' && /^[A-Za-z0-9]{1,40}$/.test(r.id)) url = `https://cdn.7tv.app/emote/${r.id}/1x.webp`
+    else if (r.p === 'bttv' && /^[A-Za-z0-9]{1,40}$/.test(r.id)) url = `https://cdn.betterttv.net/emote/${r.id}/1x.webp`
+    else if (r.p === 'ffz' && /^\d{1,12}$/.test(r.id))
+      url = `https://cdn.frankerfacez.com/emote/${r.id}/${r.a === true ? 'animated/' : ''}1`
+    if (!/^https:\/\/[^\s"'<>]+$/.test(url) || url.length > 2048) continue
+    // a word can be anything, __proto__ included: defined, never assigned
+    Object.defineProperty((out ||= {}), name, {
+      value: { url, provider: r.p === 'hs' ? 'heatsync' : r.p, zeroWidth: r.z === true },
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    })
+    if (++n >= 50) break
+  }
+  return out
+}

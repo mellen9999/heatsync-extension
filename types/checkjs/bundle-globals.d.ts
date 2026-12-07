@@ -627,6 +627,7 @@ declare const teardownHsEmoteIdleGate: typeof import('../../src/multichat/emotes
 declare const throttle: typeof import('../../src/lib/utils.js').throttle
 declare const ticketId: typeof import('../../src/lib/emote-ticket.js').ticketId
 declare const ticketIdOf: typeof import('../../src/lib/emote-ticket.js').ticketIdOf
+declare const ticketRefsToEmotes: typeof import('../../src/lib/emote-ticket.js').ticketRefsToEmotes
 declare const tierTimings: typeof import('../../src/lib/scene-spec.js').tierTimings
 declare const toggleHsPaintHidden: typeof import('../../src/multichat/paints.js').toggleHsPaintHidden
 declare const truncateSafe: typeof import('../../src/lib/utils.js').truncateSafe

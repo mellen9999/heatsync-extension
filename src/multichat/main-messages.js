@@ -1803,6 +1803,7 @@ function ruleHides(m, tabId) {
 function isMsgFiltered(m, f) {
   if (m?.type === 'notice' && m.resolved) return true // a held send that has since posted
   if (hsEchoHeld(m)) return true // your own line, waiting for the server to say where it came from (hs-origins.js)
+  if (m?.ticket && ticketHeld(m)) return true // a line with a ticket, waiting for the picks it files (emote-ticket-read.js)
   if (!m || m.type === 'stream-event' || m.type === 'automod-hold' || m.inlineNotifType) return false
   const u = m.user ? m.user.toLowerCase() : ''
   if (isSelf(m)) return false // never hide own messages

@@ -58,7 +58,7 @@ function rig(autoAdds) {
     getLiveChannel: () => null,
     hostPlatform: 'twitch',
     resolveSendTargets: (_st, linked) => linked,
-    legsKnownUnlinked: () => new Set(),
+    legsSkipFor: () => new Set(),
     liveLegsOf: () => new Set(),
     probeUnlinkedLegs: async () => false,
     signedOutTicketRefs: () => undefined,

@@ -26,7 +26,7 @@ function rig(channel) {
     'config',
     'quoteState',
     't',
-    'legsKnownUnlinked',
+    'legsSkipFor',
     'saveConfig',
     `${TARGETS}\nvar currentTab = ${JSON.stringify(channel.id)}\n${UPDATE}\nreturn { updateSendTag }`,
   )

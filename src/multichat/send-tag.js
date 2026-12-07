@@ -12,7 +12,7 @@ function updateSendTag() {
   if (!tag) return
   const ch = quoteState ? null : config.channels.find((c) => c.id === currentTab)
   const linked = ch ? { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube } : {}
-  const legs = ch ? sendTagLegs(ch.sendTargets, linked, legsKnownUnlinked(), liveLegsOf(ch)) : []
+  const legs = ch ? sendTagLegs(ch.sendTargets, linked, legsSkipFor(ch), liveLegsOf(ch)) : []
   tag.textContent = ''
   tag.hidden = !legs.length
   if (!legs.length) return
@@ -24,7 +24,7 @@ function updateSendTag() {
     tag.addEventListener('click', (e) => {
       const cur = config.channels.find((c) => c.id === currentTab)
       const leg = legOf(e)
-      const next = cur && leg && flipSendLeg(cur, leg, legsKnownUnlinked(), liveLegsOf(cur))
+      const next = cur && leg && flipSendLeg(cur, leg, legsSkipFor(cur), liveLegsOf(cur))
       if (!next) return
       cur.sendTargets = next
       saveConfig()

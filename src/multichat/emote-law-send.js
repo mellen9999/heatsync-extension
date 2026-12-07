@@ -163,7 +163,7 @@ function lawOpenLegs() {
   const st = resolveSendTargets(
     ch.sendTargets,
     { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
-    { skip: legsKnownUnlinked(), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
+    { skip: legsSkipFor(ch), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
   )
   return {
     twitch: ch.twitch && st.twitch ? ch.twitch : '',

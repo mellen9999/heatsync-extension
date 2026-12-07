@@ -27,7 +27,7 @@ function rows(channel, filter = { twitch: true, kick: true, youtube: true }) {
     'document',
     't',
     'saveConfig',
-    'legsKnownUnlinked',
+    'legsSkipFor',
     'getPlatformFilter',
     'togglePlatformFilter',
     'renderMessages',

@@ -13,6 +13,7 @@ const UNLINKED_RESULTS = {
 }
 
 const unlinkedLegs = new Set() // platforms known signed out, this session
+const linkedLegs = new Set() // platforms proven logged in, this page (seedUnlinkedLegs)
 const saidUnlinked = new Set() // `${tab}|${platform}` already told
 let unlinkedProbeAt = 0
 let sendProbing = false // a send is waiting on the probe: its repeats (Enter held, a click) are the same submit
@@ -34,6 +35,7 @@ function legsKnownUnlinked() {
  */
 function noteLegUnlinked(platform, tab, say) {
   unlinkedLegs.add(platform)
+  linkedLegs.delete(platform)
   const key = `${tab}|${platform}`
   if (saidUnlinked.has(key)) return false
   saidUnlinked.add(key)
@@ -52,8 +54,9 @@ const seededLegs = new Set() // platforms asked once this page (seedUnlinkedLegs
  * Youtube has no login to ask about and is never seeded. Silent: the leg is skipped, nothing is said.
  * @param {string[]} platforms
  * @param {(platform: string) => Promise<boolean>} loggedOut
+ * @param {(platform: string) => Promise<boolean>} [loggedIn] true only on proof; a proven leg is kept in linkedLegs
  */
-async function seedUnlinkedLegs(platforms, loggedOut) {
+async function seedUnlinkedLegs(platforms, loggedOut, loggedIn) {
   for (const p of platforms) {
     if (p === 'youtube' || seededLegs.has(p)) continue
     seededLegs.add(p)
@@ -62,8 +65,39 @@ async function seedUnlinkedLegs(platforms, loggedOut) {
     try {
       out = (await loggedOut(p)) === true
     } catch (_) {}
-    if (out) unlinkedLegs.add(p)
+    if (out) {
+      unlinkedLegs.add(p)
+      continue
+    }
+    try {
+      if (loggedIn && (await loggedIn(p)) === true) linkedLegs.add(p)
+    } catch (_) {}
   }
+}
+
+/**
+ * The legs a send skips. Known signed out, plus: an untouched tab joined to twitch and kick never lands on a kick leg
+ * that is not proven logged in while twitch is (a person who never chose kick is not sent there on a guess, a live
+ * kick room or a failed login probe included). Chosen tabs keep only the known signed out.
+ * @param {any} ch the channel tab
+ * @returns {Set<string>}
+ */
+function legsSkipFor(ch) {
+  const joined = { twitch: !!ch?.twitch, kick: !!ch?.kick, youtube: !!ch?.youtube }
+  const skip = new Set(unlinkedLegs)
+  if (!joined.twitch || !joined.kick || sendLegsChosen(ch.sendTargets, joined)) return skip
+  if (skip.has('twitch') || linkedLegs.has('kick')) return skip
+  const twitchIn = linkedLegs.has('twitch') || (typeof getTwitchAuthToken === 'function' && !!getTwitchAuthToken())
+  if (twitchIn) skip.add('kick')
+  return skip
+}
+
+/**
+ * Did the person turn this leg on themselves (chosen on the tab) or answer a line from that platform? Only then is
+ * "not logged in" said out loud; a default or a handoff leg is skipped without a word.
+ */
+function legWasAsked(ch, leg, replyState) {
+  return ch?.sendTargets?.[leg] === true || replyLegOf(replyState) === leg
 }
 
 /** the joined platforms still to ask about before this page's first send (none once asked) */
@@ -94,7 +128,7 @@ async function readyLegsForSend(ch, joined) {
   if (sendProbing) return false
   sendProbing = true
   try {
-    await seedUnlinkedLegs(ask, legLoggedOut)
+    await seedUnlinkedLegs(ask, legLoggedOut, legLoggedIn)
     if ((await probeUnlinkedLegs(legLoggedIn)) || ask.length) updateSendTag()
   } finally {
     sendProbing = false
@@ -139,9 +173,11 @@ async function probeUnlinkedLegs(loggedIn, minGapMs = 0) {
 // A leg that answered "not logged in" while the other posted: said once on this tab (notifs.js
 // leg-unlinked), skipped on every later send, named by the send tag no more.
 // Returns true when it was that, so no failed row is made for it.
-function quietUnlinkedLeg(leg, result, tab) {
+// `asked` false (a leg the person never chose): skipped and remembered, never said.
+function quietUnlinkedLeg(leg, result, tab, asked = true) {
   if (!isUnlinkedResult(leg, result)) return false
   noteLegUnlinked(leg, tab, (p) => {
+    if (!asked) return
     try {
       HsNotifs.emit(`leg-unlinked-${p}`, { tab })
     } catch (_) {}

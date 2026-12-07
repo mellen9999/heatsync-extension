@@ -4593,7 +4593,7 @@ function composerLegs() {
   const st = resolveSendTargets(
     ch.sendTargets,
     { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
-    { skip: legsKnownUnlinked(), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
+    { skip: legsSkipFor(ch), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
   )
   return { twitch: !!ch.twitch && st.twitch, kick: !!ch.kick && st.kick, youtube: !!ch.youtube && st.youtube }
 }
@@ -8637,7 +8637,7 @@ async function sendMessage(retry) {
         joinedLegs,
         // a leg known signed out sits it out quietly; a retry of one leg is the user asking for it
         {
-          skip: only ? null : legsKnownUnlinked(),
+          skip: only ? null : legsSkipFor(ch),
           live: liveLegsOf(ch),
           replyTo: only ? null : replyLegOf(replyState),
         },
@@ -8987,14 +8987,15 @@ async function sendMessage(retry) {
           // use-case (one platform open at a time, kick/yt mirror as bonus).
           if (isDualSend && !twitchOk) {
             try {
-              if (!quietUnlinkedLeg('twitch', twitchResult, targetChannel))
+              if (!quietUnlinkedLeg('twitch', twitchResult, targetChannel, legWasAsked(ch, 'twitch', replyState)))
                 markLegFailed(_synthId, 'twitch', twitchResult)
               confirmPending(_synthId, 'twitch')
             } catch (_) {}
           }
           if (isDualSend && !kickOk) {
             try {
-              if (!quietUnlinkedLeg('kick', kickResult, targetChannel)) markLegFailed(_synthId, 'kick', kickResult)
+              if (!quietUnlinkedLeg('kick', kickResult, targetChannel, legWasAsked(ch, 'kick', replyState)))
+                markLegFailed(_synthId, 'kick', kickResult)
               confirmPending(_synthId, 'kick')
             } catch (_) {}
           }

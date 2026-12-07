@@ -232,11 +232,11 @@
       z-index: 1500 !important;
       top: var(--hs-twitch-topnav-h, 50px) !important;
     }
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-right {
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-right {
       width: calc(100vw - var(--hs-chat-w, 340px)) !important;
       overflow-x: hidden !important;
     }
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-left {
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-left {
       width: calc(100vw - var(--hs-chat-w, 340px)) !important;
       margin-left: var(--hs-chat-w, 340px) !important;
       overflow-x: hidden !important;
@@ -251,9 +251,9 @@
        Bottom leaves the nav at y0 untouched, so it's excluded. nav stays above
        the panel so its in-DOM dropdowns (search) clear the chat; portaled popups
        clear it via the lowered panel z above. */
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-right [data-a-target="top-nav-container"],
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-left [data-a-target="top-nav-container"],
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-top [data-a-target="top-nav-container"] {
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-right [data-a-target="top-nav-container"],
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-left [data-a-target="top-nav-container"],
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-top [data-a-target="top-nav-container"] {
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
@@ -267,19 +267,19 @@
        lifted). Pages with a non-standard header (e.g. creator dashboard) have
        no top-nav-container; without this :has() gate they'd get an orphan
        navH-tall gap at the top. */
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-right:has([data-a-target="top-nav-container"]),
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-left:has([data-a-target="top-nav-container"]) {
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-right:has([data-a-target="top-nav-container"]),
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-left:has([data-a-target="top-nav-container"]) {
       padding-top: var(--hs-twitch-topnav-h, 50px) !important;
     }
     /* chat-top: panel slots under top-nav at y=navH and extends chatH down.
        Body must clear (navH + chatH) AND shrink to fit the remaining viewport,
        otherwise twitch content overflows into the area covered by the panel. */
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-top {
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-top {
       margin-top: calc(var(--hs-twitch-topnav-h, 50px) + var(--hs-chat-h, 35vh)) !important;
       height: calc(100vh - var(--hs-twitch-topnav-h, 50px) - var(--hs-chat-h, 35vh)) !important;
       overflow-y: hidden !important;
     }
-    body.hs-platform-twitch.hs-twitch-no-channel.hs-chat-bottom {
+    body.hs-platform-twitch.hs-twitch-no-channel:not(.hs-twitch-no-channel-empty).hs-chat-bottom {
       height: calc(100vh - var(--hs-chat-h, 35vh)) !important;
       overflow-y: hidden !important;
     }

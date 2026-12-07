@@ -1,5 +1,12 @@
 # changelog
 
+## [1.7.181] — 2026-12-06
+
+### changed
+- **the font matches the page** — chat reads in the platform's own font by default (inter on twitch and kick, roboto on youtube); system monospace is one pick away in settings.
+- **a tab sends to the platform that is live** — on a tab with twitch and kick, an untouched tab sends to whichever one is streaming, not always the first.
+- **search chips hide what you already have too** — turning off hs (or 7tv, bttv, ffz) in the picker search now hides that source's emotes you hold and the room's, not only new results.
+
 ## [1.7.180] — 2026-12-06
 
 ### changed

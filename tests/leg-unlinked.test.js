@@ -121,8 +121,12 @@ describe('what is quiet and what is not', () => {
 
 describe('wiring', () => {
   test('a refused leg of a merged send goes through the quiet check before it gets a row', () => {
-    expect(INPUT).toMatch(/!quietUnlinkedLeg\('kick', kickResult, targetChannel, legWasAsked\(ch, 'kick', replyState\)\)\s*\)?\s*markLegFailed\(/)
-    expect(INPUT).toMatch(/!quietUnlinkedLeg\('twitch', twitchResult, targetChannel, legWasAsked\(ch, 'twitch', replyState\)\)\s*\)?\s*markLegFailed\(/)
+    expect(INPUT).toMatch(
+      /!quietUnlinkedLeg\('kick', kickResult, targetChannel, legWasAsked\(ch, 'kick', replyState\)\)\s*\)?\s*markLegFailed\(/,
+    )
+    expect(INPUT).toMatch(
+      /!quietUnlinkedLeg\('twitch', twitchResult, targetChannel, legWasAsked\(ch, 'twitch', replyState\)\)\s*\)?\s*markLegFailed\(/,
+    )
   })
   test('the one line is a toast with the way in, in strings that already exist', () => {
     const notifs = ml('notifs.js')

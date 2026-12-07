@@ -15,12 +15,17 @@ const piece = (src, from, to) => src.slice(src.indexOf(from), src.indexOf(to, sr
 const code = [
   piece(mgmt, 'function channelAddError(', '\n/**\n * Add many'),
   piece(mgmt, 'function parseTwitchLoginValue(', '\n// One "<platform>'),
-  piece(storage, 'function mcKeepChannelObjects(', '\n}\n') + '\n}',
+  `${piece(storage, 'function mcKeepChannelObjects(', '\n}\n')}\n}`,
 ].join('\n')
 
 function load(channels) {
   const cfg = { channels }
-  const api = new Function('config', 'mcIsReservedTab', 'normalizeYtUrl', `${code}\nreturn { mcChannelInputs, mcKeepChannelObjects }`)(
+  const api = new Function(
+    'config',
+    'mcIsReservedTab',
+    'normalizeYtUrl',
+    `${code}\nreturn { mcChannelInputs, mcKeepChannelObjects }`,
+  )(
     cfg,
     (id) => ['live', 'feed', 'settings', 'add'].includes(id),
     (u) => (u.includes('youtube.com') ? u : ''),
@@ -28,7 +33,13 @@ function load(channels) {
   return { ...api, cfg }
 }
 
-const merged = () => ({ id: 'xqc', twitch: 'xqc', kick: 'xqc', youtube: 'https://youtube.com/@xqc', sendTargets: { twitch: true } })
+const merged = () => ({
+  id: 'xqc',
+  twitch: 'xqc',
+  kick: 'xqc',
+  youtube: 'https://youtube.com/@xqc',
+  sendTargets: { twitch: true },
+})
 const single = () => ({ id: 'kripp', twitch: 'nl_kripp', kick: '', youtube: '' })
 
 test('save unchanged: a merged tab and a single-leg tab are not duplicates of themselves', () => {
@@ -60,7 +71,10 @@ test('a sync keeps the objects an open panel holds, carrying the new values', ()
   const a = merged()
   const b = single()
   const old = [a, b]
-  const next = mcKeepChannelObjects(old, [{ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }, { id: 'new', twitch: 'new', kick: '', youtube: '' }])
+  const next = mcKeepChannelObjects(old, [
+    { id: 'xqc', twitch: 'xqc', kick: '', youtube: '' },
+    { id: 'new', twitch: 'new', kick: '', youtube: '' },
+  ])
   expect(next[0]).toBe(a)
   expect(a).toEqual({ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }) // sendTargets gone with the sync
   expect(next[1]).toEqual({ id: 'new', twitch: 'new', kick: '', youtube: '' })

@@ -130,7 +130,9 @@ describe('what the tab knew before its first write', () => {
   test('loadConfig and the cross-tab handler both take the snapshot', () => {
     const load = slice('async function loadConfig()', 'config = {')
     expect(load).toContain('_rememberPersisted(_raw?.channels)')
-    expect(slice('config.channels = newChannels', 'updateTabBar()')).toContain('_rememberPersisted(newChannels)')
+    expect(slice('config.channels = mcKeepChannelObjects', 'updateTabBar()')).toContain(
+      '_rememberPersisted(newChannels)',
+    )
   })
 })
 

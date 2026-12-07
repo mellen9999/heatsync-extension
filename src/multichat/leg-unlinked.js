@@ -43,6 +43,74 @@ function noteLegUnlinked(platform, tab, say) {
   return true
 }
 
+const seededLegs = new Set() // platforms asked once this page (seedUnlinkedLegs)
+
+/**
+ * Before the first send of a page from a tab that sends to ONE leg until you choose more (send-targets.js), find
+ * out which joined legs are provably not logged in, so the default is one you can send on. Asked once per
+ * platform per page; `loggedOut(platform)` answers true only on proof (an unknown answer leaves the leg alone).
+ * Youtube has no login to ask about and is never seeded. Silent: the leg is skipped, nothing is said.
+ * @param {string[]} platforms
+ * @param {(platform: string) => Promise<boolean>} loggedOut
+ */
+async function seedUnlinkedLegs(platforms, loggedOut) {
+  for (const p of platforms) {
+    if (p === 'youtube' || seededLegs.has(p)) continue
+    seededLegs.add(p)
+    if (unlinkedLegs.has(p)) continue
+    let out = false
+    try {
+      out = (await loggedOut(p)) === true
+    } catch (_) {}
+    if (out) unlinkedLegs.add(p)
+  }
+}
+
+/** the joined platforms still to ask about before this page's first send (none once asked) */
+function unseededLegs(platforms) {
+  return platforms.filter((p) => p !== 'youtube' && !seededLegs.has(p))
+}
+
+/** the joined legs of an untouched tab (it sends to one) not yet asked about this page */
+function legsToAsk(ch, joined) {
+  const legs = SEND_LEGS.filter((p) => joined[p])
+  return legs.length > 1 && !sendLegsChosen(ch.sendTargets, joined) ? unseededLegs(legs) : []
+}
+
+/** a send has something to ask or bring back first (sync, so a send with nothing to ask never yields before it clears the box) */
+function legsNeedReady(ch, joined) {
+  return unlinkedLegs.size > 0 || legsToAsk(ch, joined).length > 0
+}
+
+/**
+ * Before the legs are chosen for a send: ask about the joined legs not asked yet (a tab on its default sends to the
+ * first one it can send on) and bring back the legs that are logged in again. Resolves false when this same submit is
+ * already being asked (a repeat of Enter or a click: the caller returns), true to go on.
+ * @param {{sendTargets?: object}} ch the channel tab
+ * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} joined
+ */
+async function readyLegsForSend(ch, joined) {
+  const ask = legsToAsk(ch, joined)
+  if (sendProbing) return false
+  sendProbing = true
+  try {
+    await seedUnlinkedLegs(ask, legLoggedOut)
+    if ((await probeUnlinkedLegs(legLoggedIn)) || ask.length) updateSendTag()
+  } finally {
+    sendProbing = false
+  }
+  return true
+}
+
+/**
+ * The leg that takes a line its default leg could not send ("not logged in"): the first other joined leg, in twitch,
+ * kick, youtube order, not known signed out (youtube only when its stream is known), or undefined.
+ * @returns {'twitch'|'kick'|'youtube'|undefined}
+ */
+function nextHandoffLeg(joined, from, ytKnown) {
+  return SEND_LEGS.find((p) => joined[p] && p !== from && !unlinkedLegs.has(p) && (p !== 'youtube' || ytKnown))
+}
+
 /**
  * Bring back the legs that are logged in again. `loggedIn(platform)` answers true only on proof.
  * @param {(platform: string) => Promise<boolean>} loggedIn
@@ -80,6 +148,16 @@ function quietUnlinkedLeg(leg, result, tab) {
   })
   updateSendTag()
   return true
+}
+
+// proof a platform is NOT logged in right now: only a real answer of "no" counts, never a failed ask
+async function legLoggedOut(platform) {
+  if (platform === 'kick') return (await safeSendMessage({ type: 'kick_session_status' }))?.loggedIn === false
+  if (platform === 'twitch') {
+    if (getTwitchAuthToken()) return false
+    return (await safeSendMessage({ type: 'twitch_auth_status' }))?.loggedIn === false
+  }
+  return false
 }
 
 // proof a platform is logged in right now (the probe in leg-unlinked.js); false when not or unknown

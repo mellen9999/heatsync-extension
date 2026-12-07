@@ -87,6 +87,10 @@
 # shared/send-fold.vectors.{json,history} is the send fold as data (docs/send-fold.md on the site): one send
 # is one row on every client, for every viewer, on twitch + kick + youtube. tests/send-fold-vectors.test.js
 # runs every case through the extension's real echo dedup, retro-fold, origin stamp and merged-tab fold.
+# shared/send-targets.vectors.json is where a line typed in a tab goes (one leg until you choose more; a reply also goes
+# where its line came from): tests/send-targets-vectors.test.js runs every case through src/multichat/send-targets.js.
+# shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
+# runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
 #   scripts/sync-site-copies.sh            # from ../heatsync (or $HS_SITE_DIR)
 set -euo pipefail
@@ -127,6 +131,8 @@ for pair in \
   shared/emote-notice.vectors.json:shared/emote-notice.vectors.json \
   shared/send-fold.vectors.json:shared/send-fold.vectors.json \
   shared/send-fold.vectors.history:shared/send-fold.vectors.history \
+  shared/send-targets.vectors.json:shared/send-targets.vectors.json \
+  shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts
 do
   src_rel="${pair%%:*}"

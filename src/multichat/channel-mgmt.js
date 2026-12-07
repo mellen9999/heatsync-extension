@@ -911,7 +911,7 @@ function makeSendTargetsRow(ch) {
   row.appendChild(group)
   const render = () => {
     group.textContent = ''
-    const resolved = resolveSendTargets(ch.sendTargets, linked)
+    const resolved = resolveSendTargets(ch.sendTargets, linked, { skip: legsKnownUnlinked() })
     for (const [key, label] of [
       ['twitch', 'T'],
       ['kick', 'K'],
@@ -923,10 +923,10 @@ function makeSendTargetsRow(ch) {
       btn.type = 'button'
       btn.className = `hs-mc-st-btn hs-mc-st-${key}`
       btn.classList.toggle('off', !on)
-      btn.textContent = label
+      btn.textContent = on ? label : label.toLowerCase() // on = a solid capital, off = an outlined lower case letter
       btn.title = t('mc_cfg_send_to_title', [key, t(on ? 'mc_cm_on' : 'mc_cm_off')])
       btn.addEventListener('click', () => {
-        const next = nextSendTargets(ch.sendTargets, linked, key, !on)
+        const next = flipSendLeg(ch, key, legsKnownUnlinked())
         if (!next) return // refuse to disable the last active target
         ch.sendTargets = next
         saveConfig()
@@ -968,7 +968,7 @@ function makePlatformFilterRow(ch) {
       btn.type = 'button'
       btn.className = `hs-mc-st-btn hs-mc-st-${key}`
       btn.classList.toggle('off', !f[key])
-      btn.textContent = label
+      btn.textContent = f[key] ? label : label.toLowerCase()
       btn.title = t('mc_cfg_show_title', [key, t(f[key] ? 'mc_cm_on' : 'mc_cm_off')])
       btn.addEventListener('click', () => {
         const cur = getPlatformFilter(tabId)

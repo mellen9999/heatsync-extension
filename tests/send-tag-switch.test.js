@@ -1,6 +1,6 @@
 // 12-06: the [TKY] tag in the composer is the switch for each leg. A click on a letter flips that leg for this
 // tab and saves it (the same sendTargets the edit-channel form writes); an off leg reads lower case; youtube
-// starts off; the last leg on cannot be turned off; the box keeps focus (mousedown is not let through).
+// is off until chosen; the last leg on cannot be turned off; the box keeps focus (mousedown is not let through).
 // updateSendTag (send-tag.js) runs against send-targets.js, never re-implemented.
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -52,30 +52,33 @@ afterEach(() => win?.close())
 beforeEach(() => {})
 
 describe('the send tag is the switch', () => {
-  test('youtube starts off: [TKy], twitch and kick on', () => {
-    expect(rig({ ...TKY }).text()).toBe('[TKy]')
+  test('an untouched tab sends to one leg: [Tky], twitch only', () => {
+    expect(rig({ ...TKY }).text()).toBe('[Tky]')
   })
 
-  test('a click on y turns youtube on and saves it; a second click turns it off', () => {
+  test('a click on k adds kick (twitch stays), then y; the first click writes every leg out and saves', () => {
     const r = rig({ ...TKY })
+    r.click('kick')
+    expect(r.text()).toBe('[TKy]')
+    expect(cfg.channels[0].sendTargets).toEqual({ twitch: true, kick: true, youtube: false })
+    expect(saved).toBe(1)
     r.click('youtube')
     expect(r.text()).toBe('[TKY]')
     expect(cfg.channels[0].sendTargets).toEqual({ twitch: true, kick: true, youtube: true })
-    expect(saved).toBe(1)
     r.click('youtube')
     expect(r.text()).toBe('[TKy]')
-    expect(saved).toBe(2)
+    expect(saved).toBe(3)
   })
 
-  test('turning twitch off never turns youtube on', () => {
+  test('turning twitch off on an untouched tab is the last leg: nothing changes, nothing saved', () => {
     const r = rig({ ...TKY })
     r.click('twitch')
-    expect(r.text()).toBe('[tKy]')
-    expect(cfg.channels[0].sendTargets).toEqual({ twitch: false, kick: true, youtube: false })
+    expect(r.text()).toBe('[Tky]')
+    expect(saved).toBe(0)
   })
 
   test('the last leg on stays on: nothing changes, nothing saved', () => {
-    const r = rig({ id: 'c', twitch: 'c', kick: 'ck' })
+    const r = rig({ id: 'c', twitch: 'c', kick: 'ck', sendTargets: { twitch: true, kick: true } })
     r.click('twitch')
     expect(r.text()).toBe('[tK]')
     r.click('kick')
@@ -109,8 +112,8 @@ describe('the sources keep the rules', () => {
   test("the site's relay ask (yt:relay_send) never falls back to the api route: the server already tried it", () => {
     expect(read('background', '05-ws.js')).not.toContain('sendYoutubeViaApi')
   })
-  test('a reply to a youtube row sends to youtube for that send', () => {
-    expect(INPUT).toContain("const replyOnYt = /^(youtube|yt)$/.test(replyState?.platform || '')")
-    expect(INPUT).toMatch(/sendTargets\.youtube \|\| replyOnYt/)
+  test('a reply sends to the platform of the line it answers, for every platform (one rule, no youtube special case)', () => {
+    expect(INPUT).not.toContain('replyOnYt')
+    expect(INPUT).toContain('replyTo: only ? null : replyLegOf(replyState)')
   })
 })

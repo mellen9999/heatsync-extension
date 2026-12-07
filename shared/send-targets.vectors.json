@@ -1,0 +1,401 @@
+{
+  "about": [
+    "where a line typed in a tab goes, one rule for every app (mellen 12-06: multisends off by default). linked = the",
+    "platforms the tab is joined to; targets = the tab's synced sendTargets; a leg is on only when true there. nothing",
+    "chosen -> the first joined of twitch, kick, youtube you can send on (skip = cannot send there); a reply also goes where",
+    "the answered line came from; a line never goes nowhere. toggle = the choice after one switch: every joined leg written",
+    "out, null when it would switch the last one off. want lists legs in twitch, kick, youtube order."
+  ],
+  "resolve": [
+    {
+      "name": "an untouched tab joined to twitch, kick and youtube sends to twitch only",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "an untouched tab joined to kick and youtube sends to kick only",
+      "targets": null,
+      "linked": [
+        "kick",
+        "youtube"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "an untouched youtube-only tab sends to youtube",
+      "targets": {},
+      "linked": [
+        "youtube"
+      ],
+      "want": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "a tab joined to nothing sends nowhere (nothing to send on)",
+      "targets": null,
+      "linked": [],
+      "want": []
+    },
+    {
+      "name": "an untouched tab whose first leg you cannot send on uses the next",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "twitch"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "an untouched tab where you can send on none still sends to the first",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "twitch",
+        "kick"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "chosen legs are the legs",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "want": [
+        "twitch",
+        "kick"
+      ]
+    },
+    {
+      "name": "youtube chosen alone",
+      "targets": {
+        "youtube": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "want": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "false is the same as not chosen",
+      "targets": {
+        "twitch": false,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "every leg false falls back to the first, never nowhere",
+      "targets": {
+        "twitch": false,
+        "kick": false,
+        "youtube": false
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "only true counts as chosen (a stray value is not)",
+      "targets": {
+        "twitch": "yes",
+        "kick": 1
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a chosen leg that is not joined is ignored",
+      "targets": {
+        "youtube": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a chosen leg you cannot send on sits out while another chosen one carries the line",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "twitch"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "a lone chosen leg you cannot send on still gets the line (it says how to sign in)",
+      "targets": {
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "twitch"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply on an untouched tab goes where the answered line came from, instead of the default",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "a reply adds the answered line's platform to a chosen set",
+      "targets": {
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "replyTo": "youtube",
+      "want": [
+        "twitch",
+        "youtube"
+      ]
+    },
+    {
+      "name": "a reply to a platform already chosen changes nothing",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "twitch",
+        "kick"
+      ]
+    },
+    {
+      "name": "a reply to a platform the tab is not joined to changes nothing",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "replyTo": "youtube",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply on an untouched tab goes to the answered platform even when you cannot send there (it says how to sign in)",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "kick"
+      ]
+    }
+  ],
+  "toggle": [
+    {
+      "name": "turning kick on in an untouched tab keeps twitch and adds kick",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "platform": "kick",
+      "on": true,
+      "want": {
+        "twitch": true,
+        "kick": true,
+        "youtube": false
+      }
+    },
+    {
+      "name": "turning twitch off in an untouched tab is refused (it is the only leg on)",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "platform": "twitch",
+      "on": false,
+      "want": null
+    },
+    {
+      "name": "turning youtube on in an untouched tab whose first leg you cannot send on starts from the leg it used",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "platform": "youtube",
+      "on": true,
+      "skip": [
+        "twitch"
+      ],
+      "want": {
+        "twitch": false,
+        "kick": true,
+        "youtube": true
+      }
+    },
+    {
+      "name": "turning twitch off when kick is chosen too leaves kick",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "platform": "twitch",
+      "on": false,
+      "want": {
+        "twitch": false,
+        "kick": true,
+        "youtube": false
+      }
+    },
+    {
+      "name": "a chosen leg that sits out for now stays chosen through another switch",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "platform": "youtube",
+      "on": true,
+      "skip": [
+        "twitch"
+      ],
+      "want": {
+        "twitch": true,
+        "kick": true,
+        "youtube": true
+      }
+    },
+    {
+      "name": "turning off the last chosen leg is refused",
+      "targets": {
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "platform": "kick",
+      "on": false,
+      "want": null
+    },
+    {
+      "name": "switching a platform the tab is not joined to is refused",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "platform": "youtube",
+      "on": true,
+      "want": null
+    },
+    {
+      "name": "turning on a leg already on writes the same choice out",
+      "targets": {
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "platform": "twitch",
+      "on": true,
+      "want": {
+        "twitch": true,
+        "kick": false
+      }
+    }
+  ]
+}

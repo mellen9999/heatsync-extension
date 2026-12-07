@@ -160,7 +160,11 @@ function lawOpenLegs() {
     ch = config.channels.find((c) => c.id === currentTab) || null
   }
   if (!ch) return {}
-  const st = resolveSendTargets(ch.sendTargets, { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube })
+  const st = resolveSendTargets(
+    ch.sendTargets,
+    { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
+    { replyTo: replyLegOf(replyState) },
+  )
   return {
     twitch: ch.twitch && st.twitch ? ch.twitch : '',
     kick: ch.kick && st.kick ? ch.kick : '',
@@ -338,7 +342,9 @@ function lawShip(text, legs, box) {
     [...draft.remote, ...draft.picked].filter(
       ([k, e]) => (words.has(k) || words.has(`${k}0`)) && hsEmoteLaw.sendWord(k, plain)?.emote.url !== e.url,
     )
-  return { wire: sent.wire, refs, picked, used, chosen }
+  // draft: the picks this line shipped with, so the same line can be shipped again after the box is clear (a handoff to
+  // the next leg when the first answers "not logged in")
+  return { wire: sent.wire, refs, picked, used, chosen, draft: { picked: shown ?? held.picked, remote: held.remote } }
 }
 
 /**

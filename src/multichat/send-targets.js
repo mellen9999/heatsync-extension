@@ -6,34 +6,44 @@
 // (see build.js MULTICHAT_MODULES) — plain top-level function declarations
 // are shared globals across the whole bundle.
 
+const SEND_LEGS = /** @type {const} */ (['twitch', 'kick', 'youtube'])
+
 /**
- * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} sendTargets
- *   Per-channel override, as persisted on config.channels[].sendTargets. Twitch and kick absent/undefined
- *   default to ON. YouTube defaults to OFF (12-06): a youtube post costs a page or a shared daily quota, and the
- *   people who chat with you are mostly on twitch; it goes only where `youtube: true` was chosen (the tag's Y).
- * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
- *   Which platforms are actually linked to this channel (sendTargets can't
- *   turn on a platform that isn't linked).
- * @param {Set<string>} [skip] platforms known signed out (legsKnownUnlinked)
+ * Where a line typed in a tab goes: one rule for every app (shared/send-targets.vectors.json, run by
+ * tests/send-targets-vectors.test.js). A tab joined to several platforms sends to ONE until you choose more
+ * (mellen 12-06): a leg is on only when `sendTargets[p] === true`. Nothing chosen → the first joined of twitch,
+ * kick, youtube you can send on. A reply also goes where the line it answers came from. Never nowhere.
+ * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} sendTargets the tab's synced choice
+ * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} linkedPlatforms the platforms joined
+ * @param {{skip?: Set<string>|null, replyTo?: string|null}} [opts] skip = known unable (legsKnownUnlinked); replyTo
+ *   = the platform of the line being answered
  * @returns {{twitch: boolean, kick: boolean, youtube: boolean}}
  */
-function resolveSendTargets(sendTargets, linkedPlatforms, skip) {
-  const linked = ['twitch', 'kick', 'youtube'].filter((p) => !!linkedPlatforms?.[p])
+function resolveSendTargets(sendTargets, linkedPlatforms, opts) {
+  const joined = SEND_LEGS.filter((p) => !!linkedPlatforms?.[p])
   const out = { twitch: false, kick: false, youtube: false }
-  for (const p of linked) {
-    out[p] = p === 'youtube' ? sendTargets?.[p] === true : sendTargets?.[p] !== false
-  }
-  // Bulletproof: a corrupted/emptied config can't silently swallow every
-  // send — fall back to "all linked" rather than a message that goes nowhere.
-  if (linked.length && !linked.some((p) => out[p])) {
-    for (const p of linked) out[p] = true
-  }
-  // a leg known signed out sits the send out, only while another leg is left to carry it
-  // (leg-unlinked.js); a tab with every leg signed out still sends and says the one log-in line
-  if (skip?.size && linked.some((p) => out[p] && !skip.has(p))) {
-    for (const p of linked) if (skip.has(p)) out[p] = false
-  }
+  if (!joined.length) return out
+  const skip = opts?.skip
+  let on = joined.filter((p) => sendTargets?.[p] === true)
+  // a chosen leg you can't send on sits out, while another chosen one is left to carry the line
+  const able = on.filter((p) => !skip?.has(p))
+  if (able.length) on = able
+  const reply = joined.find((p) => p === opts?.replyTo)
+  if (!on.length) on = [reply ?? joined.find((p) => !skip?.has(p)) ?? joined[0]]
+  else if (reply && !on.includes(reply)) on.push(reply)
+  for (const p of on) out[p] = true
   return out
+}
+
+/** the send leg a reply answers ('twitch' | 'kick' | 'youtube'), '' when this is no reply */
+function replyLegOf(rs) {
+  const p = rs?.platform || ''
+  return /^(youtube|yt)$/.test(p) ? 'youtube' : p
+}
+
+/** true when a tab has made a choice of its own (some joined leg is `true`), so its default does not apply */
+function sendLegsChosen(sendTargets, linkedPlatforms) {
+  return SEND_LEGS.some((p) => linkedPlatforms?.[p] && sendTargets?.[p] === true)
 }
 
 /**
@@ -43,36 +53,43 @@ function resolveSendTargets(sendTargets, linkedPlatforms, skip) {
  * @returns {Array<{platform: 'twitch'|'kick'|'youtube', on: boolean}>}
  */
 function sendTagLegs(sendTargets, linkedPlatforms, skip) {
-  const all = /** @type {Array<'twitch'|'kick'|'youtube'>} */ (['twitch', 'kick', 'youtube']).filter(
-    (p) => linkedPlatforms?.[p],
-  )
+  const all = SEND_LEGS.filter((p) => linkedPlatforms?.[p])
   if (all.length < 2) return []
-  const resolved = resolveSendTargets(sendTargets, linkedPlatforms, skip)
+  const resolved = resolveSendTargets(sendTargets, linkedPlatforms, { skip })
   return all.map((platform) => ({ platform, on: !!resolved[platform] }))
 }
 
 /**
- * Compute the next sendTargets object after toggling one platform on/off.
- * Seeds from what every linked platform does now, so flipping one platform
- * never flips another. Refuses to produce a config that disables every linked platform —
- * returns null in that case, which callers must treat as a no-op.
- * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} currentSendTargets
- * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} linkedPlatforms
- * @param {'twitch'|'kick'|'youtube'} platform
- * @param {boolean} enabled
+ * The tab's choice after one platform is switched (toggleSendTarget in the shared vectors): every joined leg written
+ * out, what you saw is what is kept; null when it would switch the last one off or the platform is not joined.
  * @returns {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null}
  */
-function nextSendTargets(currentSendTargets, linkedPlatforms, platform, enabled) {
-  if (!linkedPlatforms?.[platform]) return currentSendTargets || null
-  // seed with what each linked platform does NOW (youtube off unless chosen), so flipping one never flips another
-  const next = { ...resolveSendTargets(currentSendTargets, linkedPlatforms), [platform]: enabled }
-  return ['twitch', 'kick', 'youtube'].some((p) => linkedPlatforms[p] && next[p]) ? next : null
+function nextSendTargets(sendTargets, linkedPlatforms, platform, enabled, opts) {
+  if (!linkedPlatforms?.[platform]) return null
+  // a tab already chosen keeps its choice (a leg sitting out for now stays chosen); an untouched one starts from the
+  // leg it was sending to
+  const now = sendLegsChosen(sendTargets, linkedPlatforms)
+    ? null
+    : resolveSendTargets(sendTargets, linkedPlatforms, { skip: opts?.skip })
+  /** @type {{twitch?: boolean, kick?: boolean, youtube?: boolean}} */
+  const next = {}
+  for (const p of SEND_LEGS)
+    if (linkedPlatforms[p]) next[p] = p === platform ? enabled : now ? now[p] : sendTargets?.[p] === true
+  return SEND_LEGS.some((p) => next[p]) ? next : null
 }
 
 /** A click on a letter of the composer tag: that channel's sendTargets with the leg flipped, null when the last leg on would go off. */
 function flipSendLeg(ch, platform, skip) {
   const linked = { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube }
-  return nextSendTargets(ch.sendTargets, linked, platform, !resolveSendTargets(ch.sendTargets, linked, skip)[platform])
+  return nextSendTargets(
+    ch.sendTargets,
+    linked,
+    platform,
+    !resolveSendTargets(ch.sendTargets, linked, { skip })[platform],
+    {
+      skip,
+    },
+  )
 }
 
 /**

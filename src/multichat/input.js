@@ -4593,7 +4593,11 @@ function composerLegs() {
     ch = config.channels.find((c) => c.id === currentTab)
   }
   if (!ch) return null
-  const st = resolveSendTargets(ch.sendTargets, { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube })
+  const st = resolveSendTargets(
+    ch.sendTargets,
+    { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
+    { replyTo: replyLegOf(replyState) },
+  )
   return { twitch: !!ch.twitch && st.twitch, kick: !!ch.kick && st.kick, youtube: !!ch.youtube && st.youtube }
 }
 
@@ -8457,6 +8461,9 @@ async function sendQuoteThread(words) {
 // send button hands in its click event) is a plain send to every leg.
 async function sendMessage(retry) {
   const only = retry?.only instanceof Set && retry.only.size ? retry.only : null
+  // handoff: the default leg answered "not logged in", so this is the same line, from the same send, to the next
+  // joined leg. It runs once (it never hands off again) and leaves the composer alone: it holds whatever was typed since.
+  const handoff = retry?.handoff === true && !!only && typeof retry.text === 'string'
   const input = document.getElementById('hs-mc-input')
   if (!input) return
 
@@ -8468,11 +8475,11 @@ async function sendMessage(retry) {
     return
   }
 
-  let text = convertEmojiShortcodes(getInputText().trim())
+  let text = convertEmojiShortcodes((handoff ? retry.text : getInputText()).trim())
   if (!text) return
 
   // Remote-searched emotes in the outgoing message get added to the set on send.
-  const autoAdded = autoAddInputEmotes(text)
+  const autoAdded = handoff ? null : autoAddInputEmotes(text)
 
   // Resub-share mode — typed text becomes the celebration BODY via Twitch's
   // Chat_ShareResub_UseResubToken GQL mutation. consume() fires that mutation
@@ -8480,7 +8487,7 @@ async function sendMessage(retry) {
   // when the text was consumed AS the celebration body (don't send again as
   // plain PRIVMSG — would duplicate); returns false in the no-token fallback
   // path so the typed text still lands as a normal chat message.
-  if (window.__hsResubShare?.active?.()) {
+  if (!handoff && window.__hsResubShare?.active?.()) {
     try {
       if (window.__hsResubShare.consume(text) === true) {
         clearInput(document.getElementById('hs-mc-input'))
@@ -8491,7 +8498,7 @@ async function sendMessage(retry) {
   // Watch-streak share mode — same contract as resub-share. consume() fires
   // the native broadcast + injects a local synth, then we fall through so the
   // user's typed body also lands as a normal PRIVMSG (visible to everyone).
-  if (window.__hsWatchstreakShare?.active?.()) {
+  if (!handoff && window.__hsWatchstreakShare?.active?.()) {
     try {
       window.__hsWatchstreakShare.consume(text)
     } catch (_) {}
@@ -8501,7 +8508,7 @@ async function sendMessage(retry) {
   //   true   -> consumed, exit
   //   string -> rewrite outgoing text and continue normal send
   //   else   -> not ours, pass raw text through to platform
-  if (text.startsWith('/')) {
+  if (!handoff && text.startsWith('/')) {
     // A throw inside any command handler must never silently swallow the send
     // (an unguarded ReferenceError once made /highlight fail with no toast, no
     // send). Surface it and stop — passing the raw "/cmd" through to the
@@ -8615,30 +8622,30 @@ async function sendMessage(retry) {
   const ytUrl = ch?.youtube
   const isLiveYt = currentTab === 'live' && hostPlatform === 'yt'
 
-  // Per-channel sendTargets override (edit-channel form toggles). Only applies to
-  // configured channels — anonLive has no persisted config to read, so it
-  // keeps the unconditional host-platform-only behavior above untouched.
-  // Absent ch.sendTargets resolves every linked platform ON, so an
-  // unconfigured channel fans out exactly as before this feature existed.
-  // a leg signed out earlier comes back the moment you log in: asked here, before the legs are chosen
-  // (a repeat of Enter or a click meanwhile is this same submit: the composer is not clear yet, so it waits out)
-  if (ch && !only && legsKnownUnlinked().size) {
-    if (sendProbing) return
-    sendProbing = true
-    try {
-      if (await probeUnlinkedLegs(legLoggedIn)) updateSendTag()
-    } finally {
-      sendProbing = false
-    }
-  }
+  // Per-channel sendTargets (edit-channel form, the composer tag). Only applies to configured channels — anonLive
+  // has no persisted config to read, so it keeps the unconditional host-platform-only behavior above untouched.
+  // A tab sends to ONE joined leg until legs are chosen (send-targets.js, the shared vectors); a reply also goes
+  // to the platform of the line it answers.
+  const joinedLegs = { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl }
+  // before the first send of a page the legs that are provably not logged in are found, so the default is one you can
+  // send on, and a leg signed out earlier comes back the moment you log in. A repeat of Enter or a click meanwhile
+  // is this same submit: the composer is not clear yet, so it waits out.
+  if (ch && !only && legsNeedReady(ch, joinedLegs) && !(await readyLegsForSend(ch, joinedLegs))) return
   const sendTargets = ch
     ? resolveSendTargets(
-        ch.sendTargets,
-        { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl },
+        // a retry names its legs: every joined leg is on and `only` picks among them
+        only ? { twitch: true, kick: true, youtube: true } : ch.sendTargets,
+        joinedLegs,
         // a leg known signed out sits it out quietly; a retry of one leg is the user asking for it
-        only ? null : legsKnownUnlinked(),
+        { skip: only ? null : legsKnownUnlinked(), replyTo: only ? null : replyLegOf(replyState) },
       )
     : null
+  // the one leg an untouched tab chose by default (not a chosen leg, not a reply's): when it answers "not logged
+  // in", the same line goes to the next joined leg, once
+  const defaultLeg =
+    ch && !only && !replyState && !sendLegsChosen(ch.sendTargets, joinedLegs)
+      ? (SEND_LEGS.filter((p) => sendTargets[p]).length === 1 && SEND_LEGS.find((p) => sendTargets[p])) || null
+      : null
 
   const sendToKick =
     (!!kickSlug || (anonLive && hostPlatform === 'kick')) &&
@@ -8648,10 +8655,7 @@ async function sendMessage(retry) {
     (!!twitchName || (anonLive && hostPlatform === 'twitch')) &&
     (!sendTargets || sendTargets.twitch) &&
     (!only || only.has('twitch'))
-  // a reply to a youtube row goes to youtube for that one send, whatever the tab's switch says
-  const replyOnYt = /^(youtube|yt)$/.test(replyState?.platform || '')
-  const ytWanted =
-    (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube || replyOnYt) && (!only || only.has('yt'))
+  const ytWanted = (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube) && (!only || only.has('yt'))
   // Exact stream video id (or '' if not concretely known) — lets background
   // a send reaches youtube through an open tab or the api route, never a window of its own.
   const ytVideoId = ytWanted ? currentYoutubeVideoId(ytUrl) : ''
@@ -8710,10 +8714,11 @@ async function sendMessage(retry) {
       // a youtube-only line still has a room: the chip was judged against it (lawOpenLegs)
       youtube: sendToYoutube ? (ytUrl ? lawYtKey(ytUrl) : targetChannel) : '',
     },
-    input,
+    // a handoff: the box is clear, the line's own picks come back with it
+    handoff ? retry.box || input : input,
   )
   // the line is leaving: its emotes are what you used (Tab's second tier, the picker's recents)
-  lawNoteSent(shipped.used)
+  if (!handoff) lawNoteSent(shipped.used)
 
   // Register pending-send tracker — echo confirmation is our ground truth
   // for "did the platform deliver?", separate from sendIrc/Kick's "did we
@@ -8779,7 +8784,7 @@ async function sendMessage(retry) {
     [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean),
   )
 
-  hsSentHistoryRecord(text, shipped.chosen)
+  if (!handoff) hsSentHistoryRecord(text, shipped.chosen)
 
   const replyParentId = replyState?.msgId || null
   // A parent id belongs to the platform its row came from: twitch and kick each only
@@ -8837,16 +8842,37 @@ async function sendMessage(retry) {
   // Clear input immediately, then settle: auto-hide users get the instant
   // hide (Enter = done), everyone else keeps focus through the sticky-focus
   // window so rapid-fire chatting never retypes into a dead cursor.
-  if (wysiwygEnabled) input.textContent = ''
-  else input.value = ''
-  endComposerPicks(input) // shipped above: a name typed by hand in the next message is a hand-typed word
-  pendingMessage = ''
-  updateCharCount()
-  // Settle the composer: auto-hide → instant hide, otherwise open the
-  // sticky-focus window so a blur at ANY latency in the send tail (network
-  // echo + own-echo DOM rebuild, often past a few hundred ms) can't drop the
-  // cursor on the visible composer.
-  settleComposerAfterSend(input)
+  if (!handoff) {
+    if (wysiwygEnabled) input.textContent = ''
+    else input.value = ''
+    endComposerPicks(input) // shipped above: a name typed by hand in the next message is a hand-typed word
+    pendingMessage = ''
+    updateCharCount()
+    // Settle the composer: auto-hide → instant hide, otherwise open the
+    // sticky-focus window so a blur at ANY latency in the send tail (network
+    // echo + own-echo DOM rebuild, often past a few hundred ms) can't drop the
+    // cursor on the visible composer.
+    settleComposerAfterSend(input)
+  }
+
+  // The default leg answered "not logged in": say nothing, skip it from now on, and give this same line to the next
+  // joined leg, once. True when it did, so the caller makes no failed row for it.
+  const handOff = (result) => {
+    if (!defaultLeg || !isUnlinkedResult(defaultLeg, result)) return false
+    noteLegUnlinked(defaultLeg, targetChannel)
+    const next = nextHandoffLeg(joinedLegs, defaultLeg, isLiveYt || !!currentYoutubeVideoId(ytUrl))
+    updateSendTag()
+    if (!next) return false
+    confirmPending(_synthId) // this attempt's wait ends; the next leg registers its own under the same send id
+    sendMessage({
+      only: new Set([next === 'youtube' ? 'yt' : next]),
+      sendId: _sendId,
+      text,
+      handoff: true,
+      box: shipped.draft,
+    })
+    return true
+  }
 
   // The composer is already clear and settled; only the platform legs wait for a
   // pending emote add (bounded), so Enter again can't resend this line.
@@ -8906,6 +8932,7 @@ async function sendMessage(retry) {
 
     Promise.all([kickPromise, twitchPromise])
       .then(([kickResult, twitchResult]) => {
+        if (handOff(kickResult)) return
         const kickOk = kickResult === true
         // twitchResult null = no twitch leg on this send. It still counts as
         // "not failed" (twitchOk) for the queued/partial logic below, but it
@@ -9053,6 +9080,7 @@ async function sendMessage(retry) {
       showToast(t('mc_send_twitch_skipped'), 'info')
       return
     }
+    if (handOff('auth_failed')) return
     markPendingFailed(_synthId, 'auth_failed')
     try {
       HsNotifs.emit('twitch-auth-required', { text: t('mc_input_not_logged_in') || 'log into twitch.tv to chat' })
@@ -9064,6 +9092,7 @@ async function sendMessage(retry) {
   log(`IRC SEND → #${targetChannel} ws=${wsState} ready=${authState.ready} queue=${authState.sendQueue.length}`)
   sendIrcMessage(targetChannel, twitchText, token, twitchReplyId, twitchNick)
     .then((result) => {
+      if (handOff(result)) return
       if (result === true) {
         hsTagTwitchSend(restText, targetChannel, _sendId, lawStored(shipped.refs))
         keepTempTabAfterSend()

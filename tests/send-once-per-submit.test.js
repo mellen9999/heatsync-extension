@@ -67,7 +67,7 @@ function rig({
     twitch: 'chan1',
     kick: 'chan1k',
     youtube: 'https://youtube.com/@chan1',
-    sendTargets: { youtube: true },
+    sendTargets: { twitch: true, kick: true, youtube: true },
   },
   self = [],
 } = {}) {
@@ -94,6 +94,7 @@ function rig({
     updateSendTag: () => {},
     safeSendMessage: async () => ({ loggedIn: false }),
     getTwitchLoginAsync: async () => ({ loggedIn: false }),
+    getTwitchAuthToken: () => null,
     chatLockFor: () => null,
     chatLockHoldsSend: () => false,
     chatLockLabel: () => '',
@@ -196,7 +197,9 @@ describe('one submit, one message per platform', () => {
 
 describe('retry sends only what did not confirm', () => {
   test('kick echoed, twitch never did: retry goes to twitch alone, under the same send', async () => {
-    const r = rig({ channel: { id: 'chan1', twitch: 'chan1', kick: 'chan1k' } })
+    const r = rig({
+      channel: { id: 'chan1', twitch: 'chan1', kick: 'chan1k', sendTargets: { twitch: true, kick: true } },
+    })
     await r.submit('gm')
     await flush()
     const [id] = [...r.pendingSends.keys()]
@@ -212,7 +215,7 @@ describe('retry sends only what did not confirm', () => {
 
   test('nothing confirmed (both written off): retry sends both again', async () => {
     const r = rig({
-      channel: { id: 'chan1', twitch: 'chan1', kick: 'chan1k' },
+      channel: { id: 'chan1', twitch: 'chan1', kick: 'chan1k', sendTargets: { twitch: true, kick: true } },
       results: { kick: 'send_failed', twitch: 'send_error' },
     })
     await r.submit('gm')
@@ -238,7 +241,7 @@ describe('retry sends only what did not confirm', () => {
   })
 
   test('a leg that is no longer linked leaves nothing to send, and never falls back to twitch', async () => {
-    const channel = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
+    const channel = { id: 'chan1', twitch: 'chan1', kick: 'chan1k', sendTargets: { twitch: true, kick: true } }
     const r = rig({ channel })
     await r.submit('gm')
     await flush()
@@ -252,7 +255,9 @@ describe('retry sends only what did not confirm', () => {
   })
 
   test('the send button is a plain send: its click event is not a retry', async () => {
-    const r = rig({ channel: { id: 'chan1', twitch: 'chan1', kick: 'chan1k' } })
+    const r = rig({
+      channel: { id: 'chan1', twitch: 'chan1', kick: 'chan1k', sendTargets: { twitch: true, kick: true } },
+    })
     r.input.value = 'gm'
     await r.sendMessage({ type: 'click', only: 'kick' })
     await flush()
@@ -261,7 +266,7 @@ describe('retry sends only what did not confirm', () => {
 })
 
 describe('one leg refused while the other posted (C24)', () => {
-  const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
+  const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k', sendTargets: { twitch: true, kick: true } }
 
   test('the refused leg stays on the line as its own failed send, the posted one does not', async () => {
     const r = rig({ channel: merged, results: { kick: 'send_failed' } })
@@ -321,7 +326,7 @@ describe('one leg refused while the other posted (C24)', () => {
 })
 
 describe('a leg signed out of its platform (quiet-unlinked-leg)', () => {
-  const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
+  const merged = { id: 'chan1', twitch: 'chan1', kick: 'chan1k', sendTargets: { twitch: true, kick: true } }
   const failedRows = (r) => [...r.pendingSends.values()].filter((e) => e.state === 'failed')
   const kickNotices = (r) => r.notices.filter((n) => n[0] === 'leg-unlinked-kick')
 
@@ -394,6 +399,84 @@ describe('a leg signed out of its platform (quiet-unlinked-leg)', () => {
     await r.sendMessage({ only: new Set(['kick']), sendId: 'send-1' })
     await flush()
     expect(r.wire.kick).toHaveLength(2)
+  })
+})
+
+describe('an untouched tab sends to ONE leg (12-06): the first one you can send on', () => {
+  const untouched = { id: 'chan1', twitch: 'chan1', kick: 'chan1k' }
+  const loggedIn = async () => ({ loggedIn: true })
+
+  test('twitch + kick, nothing chosen: twitch only', async () => {
+    const r = rig({ channel: { ...untouched } })
+    r.scope.safeSendMessage = loggedIn
+    r.scope.getTwitchAuthToken = () => 'tok'
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('1/0/0')
+  })
+
+  test('twitch not logged in (asked before the first send): the line goes to kick, nothing said', async () => {
+    const r = rig({ channel: { ...untouched } })
+    r.scope.safeSendMessage = async (m) => (m.type === 'kick_session_status' ? { loggedIn: true } : { loggedIn: false })
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('0/1/0')
+    expect(r.notices.filter((n) => n[0].startsWith('leg-unlinked'))).toEqual([])
+  })
+
+  test('an ask that fails is not proof: the default leg stays twitch', async () => {
+    const r = rig({ channel: { ...untouched } })
+    r.scope.safeSendMessage = async () => null
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('1/0/0')
+  })
+
+  test('the default leg answers "not logged in" on send: the same line goes to the next leg, once, no failed row', async () => {
+    const r = rig({ channel: { ...untouched }, results: { twitch: 'auth_failed' } })
+    r.scope.safeSendMessage = async () => null // the ask could not tell
+    await r.submit('gm')
+    await flush()
+    expect(r.wire.twitch).toEqual(['gm'])
+    expect(r.wire.kick).toEqual(['gm'])
+    expect([...r.pendingSends.values()].filter((e) => e.state === 'failed')).toEqual([])
+    expect(r.tracked).toEqual(['send-1', 'send-1']) // one send, both attempts under its id
+    expect(r.input.value).toBe('') // the composer was left alone
+    // and the next line skips twitch without asking again
+    await r.submit('two')
+    await flush()
+    expect(r.wire.twitch).toEqual(['gm'])
+    expect(r.wire.kick).toEqual(['gm', 'two'])
+  })
+
+  test('the handoff never loops: the next leg answers "not logged in" too, and that is a failed send', async () => {
+    const r = rig({ channel: { ...untouched }, results: { twitch: 'auth_failed', kick: 'kick_not_logged_in' } })
+    r.scope.safeSendMessage = async () => null
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('1/1/0')
+    expect([...r.pendingSends.values()].filter((e) => e.state === 'failed')).toHaveLength(1)
+  })
+
+  test('a CHOSEN leg that is not logged in is not handed off: it keeps its failed send', async () => {
+    const r = rig({
+      channel: { ...untouched, sendTargets: { twitch: true } },
+      results: { twitch: 'auth_failed' },
+    })
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('1/0/0')
+    expect([...r.pendingSends.values()].filter((e) => e.state === 'failed')).toHaveLength(1)
+  })
+
+  test('a reply goes where its line came from, in place of the default', async () => {
+    const r = rig({ channel: { ...untouched } })
+    r.scope.safeSendMessage = loggedIn
+    r.scope.getTwitchAuthToken = () => 'tok'
+    r.scope.replyState = { msgId: 'm1', user: 'bob', platform: 'kick' }
+    await r.submit('gm')
+    await flush()
+    expect(total(r.wire)).toBe('0/1/0')
   })
 })
 

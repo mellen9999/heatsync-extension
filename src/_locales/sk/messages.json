@@ -6583,10 +6583,10 @@
     "message": "youtube: relay je plné, skúsime neskôr"
   },
   "mc_settings_hover_reply": {
-    "message": "tlačidlo odpovede pri nabehnutí"
+    "message": "kopírovať + odpovedať pri nabehnutí"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "zobrazí tlačidlo odpovede na riadku pod myšou. odpoveď je vždy v ponuke riadku (pravé tlačidlo, dlhé stlačenie na dotyku)"
+    "message": "zobrazí tlačidlá kopírovania a odpovede na riadku pod myšou. obe sú vždy v ponuke riadku (pravé tlačidlo, dlhé stlačenie na dotyku)"
   },
   "mc_tour_aria": {
     "message": "uvítacia prehliadka"
@@ -6595,7 +6595,7 @@
     "message": "zobrazí čas pri každej správe"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "ukáž na správu a klikni na ↪︎ pre odpoveď"
+    "message": "ukáž na správu a klikni na ⧉ pre skopírovanie alebo na ↪︎ pre odpoveď"
   },
   "mc_tour_vi_tip": {
     "message": "klávesy vimu pre pole správy: esc posúva, i znova píše. preskoč, ak vim nepoznáš"

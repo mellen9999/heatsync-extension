@@ -6583,10 +6583,10 @@
     "message": "youtube: 中继已满，稍后重试"
   },
   "mc_settings_hover_reply": {
-    "message": "悬停显示回复按钮"
+    "message": "悬停显示复制 + 回复"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "在鼠标所在的聊天行显示回复按钮。回复始终在行菜单中（右键，触屏长按）"
+    "message": "在鼠标所在的聊天行显示复制和回复按钮。两者始终在行菜单中（右键，触屏长按）"
   },
   "mc_tour_aria": {
     "message": "欢迎导览"
@@ -6595,7 +6595,7 @@
     "message": "在每条消息旁显示时间"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "把鼠标指向消息，点 ↪︎ 即可回复"
+    "message": "把鼠标指向消息，点 ⧉ 复制，点 ↪︎ 回复"
   },
   "mc_tour_vi_tip": {
     "message": "消息框的 vim 按键：esc 移动，i 继续输入。不熟悉 vim 就跳过"

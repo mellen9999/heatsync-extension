@@ -827,7 +827,11 @@ describe('14 · copy and search over a held row', () => {
   test('"copy message" reads the drawn row: a held row copies the held line, not the words', () => {
     const w = world({ [KEY]: true })
     const src = ML('input.js')
-    const copy = run(carve(src, 'function _extractMcMsgText('), { MC_ROW_FURNITURE: '.nothing' }, '_extractMcMsgText')
+    const copy = run(
+      carve(src, 'function _extractMcMsgText('),
+      { MC_ROW_FURNITURE: '.nothing', stripWireMarks: (s) => ({ text: s }) },
+      '_extractMcMsgText',
+    )
     const row = w.doc.createElement('div')
     row.innerHTML = `<span class="hs-mc-dm-label">[DM]</span><span class="hs-dm-name">zed</span>: ${w.streamerHeldHtml()}`
     const copied = copy(row)

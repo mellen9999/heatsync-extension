@@ -6583,10 +6583,10 @@
     "message": "youtube: relay penuh, coba lagi nanti"
   },
   "mc_settings_hover_reply": {
-    "message": "tombol balas saat hover"
+    "message": "salin + balas saat hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "tampilkan tombol balas pada baris chat di bawah mouse. balas selalu ada di menu baris (klik kanan, tekan lama di layar sentuh)"
+    "message": "tampilkan tombol salin dan balas pada baris chat di bawah mouse. keduanya selalu ada di menu baris (klik kanan, tekan lama di layar sentuh)"
   },
   "mc_tour_aria": {
     "message": "tur sambutan"
@@ -6595,7 +6595,7 @@
     "message": "tampilkan jam di samping setiap pesan"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "arahkan ke pesan, lalu klik ↪︎ untuk membalasnya"
+    "message": "arahkan ke pesan, lalu klik ⧉ untuk menyalin atau ↪︎ untuk membalas"
   },
   "mc_tour_vi_tip": {
     "message": "tombol vim untuk kotak pesan: esc untuk berpindah, i untuk mengetik lagi. lewati jika vim baru bagimu"

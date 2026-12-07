@@ -6583,10 +6583,10 @@
     "message": "youtube: puno ang relay, susubukan ulit mamaya"
   },
   "mc_settings_hover_reply": {
-    "message": "reply button kapag nag-hover"
+    "message": "kopya + reply kapag nag-hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "magpakita ng reply button sa chat row sa ilalim ng mouse. laging nasa row menu ang reply (right-click, matagal na pindot sa touch)"
+    "message": "magpakita ng mga button na kopya at reply sa chat row sa ilalim ng mouse. laging nasa row menu ang dalawa (right-click, matagal na pindot sa touch)"
   },
   "mc_tour_aria": {
     "message": "maikling tour"
@@ -6595,7 +6595,7 @@
     "message": "ipinapakita ang oras sa tabi ng bawat mensahe"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "ituro ang mensahe, tapos i-click ang ↪︎ para sagutin ito"
+    "message": "ituro ang mensahe, tapos i-click ang ⧉ para kopyahin o ang ↪︎ para sagutin"
   },
   "mc_tour_vi_tip": {
     "message": "vim keys para sa message box: esc para gumalaw, i para mag-type ulit. laktawan kung bago sa iyo ang vim"

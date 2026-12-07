@@ -6583,10 +6583,10 @@
     "message": "youtube: relay är full, försöker igen senare"
   },
   "mc_settings_hover_reply": {
-    "message": "svarsknapp vid hover"
+    "message": "kopiera + svara vid hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "visa en svarsknapp på chattraden under musen. svar finns alltid i radmenyn (högerklick, långt tryck på touch)"
+    "message": "visa knappar för kopiera och svara på chattraden under musen. båda finns alltid i radmenyn (högerklick, långt tryck på touch)"
   },
   "mc_tour_aria": {
     "message": "kort rundtur"
@@ -6595,7 +6595,7 @@
     "message": "visar klockslaget bredvid varje meddelande"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "peka på ett meddelande och klicka på ↪︎ för att svara"
+    "message": "peka på ett meddelande och klicka på ⧉ för att kopiera eller ↪︎ för att svara"
   },
   "mc_tour_vi_tip": {
     "message": "vim-tangenter för meddelanderutan: esc flyttar dig, i skriver igen. hoppa över om vim är nytt för dig"

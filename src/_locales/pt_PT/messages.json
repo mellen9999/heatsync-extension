@@ -6583,10 +6583,10 @@
     "message": "youtube: o relay está cheio, a tentar de novo mais tarde"
   },
   "mc_settings_hover_reply": {
-    "message": "botão de responder ao passar o rato"
+    "message": "copiar + responder ao passar o rato"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "mostra um botão de responder na linha do chat sob o rato. responder está sempre no menu da linha (clique direito, toque longo)"
+    "message": "mostra botões de copiar e responder na linha do chat sob o rato. os dois estão sempre no menu da linha (clique direito, toque longo)"
   },
   "mc_tour_aria": {
     "message": "visita de boas-vindas"
@@ -6595,7 +6595,7 @@
     "message": "mostra a hora ao lado de cada mensagem"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "aponta para uma mensagem e clica em ↪︎ para responder"
+    "message": "aponta para uma mensagem e clica em ⧉ para copiar ou em ↪︎ para responder"
   },
   "mc_tour_vi_tip": {
     "message": "teclas vim para a caixa de mensagem: esc move, i volta a escrever. salta se o vim for novidade para ti"

@@ -6583,10 +6583,10 @@
     "message": "youtube: relay-ul e plin, reîncerc mai târziu"
   },
   "mc_settings_hover_reply": {
-    "message": "buton de răspuns la hover"
+    "message": "copiază + răspunde la hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "afișează un buton de răspuns pe rândul de chat de sub mouse. răspunsul e mereu în meniul rândului (clic dreapta, apăsare lungă pe touch)"
+    "message": "afișează butoane de copiere și răspuns pe rândul de chat de sub mouse. ambele sunt mereu în meniul rândului (clic dreapta, apăsare lungă pe touch)"
   },
   "mc_tour_aria": {
     "message": "tur de bun venit"
@@ -6595,7 +6595,7 @@
     "message": "arată ora lângă fiecare mesaj"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "arată spre un mesaj și dă clic pe ↪︎ ca să răspunzi"
+    "message": "arată spre un mesaj și dă clic pe ⧉ ca să-l copiezi sau pe ↪︎ ca să răspunzi"
   },
   "mc_tour_vi_tip": {
     "message": "taste vim pentru caseta de mesaj: esc te mută, i scrie din nou. sari peste dacă vim e nou pentru tine"

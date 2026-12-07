@@ -202,10 +202,10 @@ export async function tourCheck() {
         .map((b) => (b as HTMLElement).dataset.tourKey || ''),
     )
     if (rows.join() !== 'timestamps,hoverReply,viMode') {
-      fail(`the card should offer timestamps, reply button and vi keys to a non-mod, got: ${rows.join()}`)
+      fail(`the card should offer timestamps, copy + reply buttons and vi keys to a non-mod, got: ${rows.join()}`)
     }
     for (const k of rows) {
-      // the reply button on hover has been on by default since 12-06; the other two start off
+      // the copy + reply buttons on hover have been on by default since 12-06; the other two start off
       const want = k === 'hoverReply' ? 'true' : 'false'
       if ((await state(k)) !== want) fail(`"${k}" should start ${want === 'true' ? 'on' : 'off'} — the defaults are unchanged`)
     }
@@ -275,7 +275,7 @@ export async function tourCheck() {
       fail('Space on a focused switch did not turn it off')
     }
     if (!(await until(p, async () => (await readSynced('hoverReply')) === false, 8000))) {
-      fail('the reply switch did not write ui_settings.hoverReply')
+      fail('the copy + reply switch did not write ui_settings.hoverReply')
     }
     await p.keyboard.press('Enter')
     if (!(await until(p, async () => (await state('hoverReply')) === 'true', 4000))) {

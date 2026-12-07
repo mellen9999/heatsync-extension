@@ -6583,10 +6583,10 @@
     "message": "youtube: relay penuh, cuba lagi nanti"
   },
   "mc_settings_hover_reply": {
-    "message": "butang balas semasa hover"
+    "message": "salin + balas semasa hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "papar butang balas pada baris sembang di bawah tetikus. balas sentiasa ada dalam menu baris (klik kanan, tekan lama pada skrin sentuh)"
+    "message": "papar butang salin dan balas pada baris sembang di bawah tetikus. kedua-duanya sentiasa ada dalam menu baris (klik kanan, tekan lama pada skrin sentuh)"
   },
   "mc_tour_aria": {
     "message": "lawatan alu-aluan"
@@ -6595,7 +6595,7 @@
     "message": "tunjukkan masa di sebelah setiap mesej"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "halakan ke mesej, kemudian klik ↪︎ untuk membalasnya"
+    "message": "halakan ke mesej, kemudian klik ⧉ untuk menyalin atau ↪︎ untuk membalas"
   },
   "mc_tour_vi_tip": {
     "message": "kekunci vim untuk kotak mesej: esc untuk bergerak, i untuk menaip semula. langkau jika vim baharu bagi anda"

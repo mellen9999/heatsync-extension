@@ -6583,10 +6583,10 @@
     "message": "youtube: relay đã đầy, sẽ thử lại sau"
   },
   "mc_settings_hover_reply": {
-    "message": "nút trả lời khi rê chuột"
+    "message": "sao chép + trả lời khi rê chuột"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "hiện nút trả lời trên dòng chat dưới con trỏ. trả lời luôn có trong menu dòng (chuột phải, nhấn giữ trên cảm ứng)"
+    "message": "hiện nút sao chép và trả lời trên dòng chat dưới con trỏ. cả hai luôn có trong menu dòng (chuột phải, nhấn giữ trên cảm ứng)"
   },
   "mc_tour_aria": {
     "message": "tour chào mừng"
@@ -6595,7 +6595,7 @@
     "message": "hiện thời gian cạnh mỗi tin nhắn"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "trỏ vào tin nhắn rồi bấm ↪︎ để trả lời"
+    "message": "trỏ vào tin nhắn rồi bấm ⧉ để sao chép hoặc ↪︎ để trả lời"
   },
   "mc_tour_vi_tip": {
     "message": "phím vim cho ô tin nhắn: esc để di chuyển, i để gõ tiếp. bỏ qua nếu bạn chưa biết vim"

@@ -6583,10 +6583,10 @@
     "message": "youtube: a relay tele van, később újrapróbáljuk"
   },
   "mc_settings_hover_reply": {
-    "message": "válasz gomb ráhúzáskor"
+    "message": "másolás + válasz ráhúzáskor"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "válasz gombot mutat az egér alatti chatsoron. a válasz mindig elérhető a sormenüben (jobb klikk, hosszú érintés)"
+    "message": "másolás és válasz gombot mutat az egér alatti chatsoron. mindkettő mindig elérhető a sormenüben (jobb klikk, hosszú érintés)"
   },
   "mc_tour_aria": {
     "message": "üdvözlő túra"
@@ -6595,7 +6595,7 @@
     "message": "megmutatja az időt minden üzenet mellett"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "mutass egy üzenetre, és kattints a ↪︎-ra a válaszhoz"
+    "message": "mutass egy üzenetre, és kattints a ⧉-ra a másoláshoz vagy a ↪︎-ra a válaszhoz"
   },
   "mc_tour_vi_tip": {
     "message": "vim billentyűk az üzenetmezőhöz: az esc mozgat, az i újra ír. hagyd ki, ha a vim új neked"

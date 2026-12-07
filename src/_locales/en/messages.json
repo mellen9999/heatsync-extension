@@ -6601,10 +6601,10 @@
     "message": "youtube: relay is full, retrying later"
   },
   "mc_settings_hover_reply": {
-    "message": "reply button on hover"
+    "message": "copy + reply on hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "show a reply button on the chat row under your mouse. reply is always in the row menu (right-click, long-press on touch)"
+    "message": "show copy and reply buttons on the chat row under your mouse. both are always in the row menu (right-click, long-press on touch)"
   },
   "mc_tour_aria": {
     "message": "welcome tour"
@@ -6613,7 +6613,7 @@
     "message": "show the time next to every message"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "point at a message, then click ↪︎ to reply to it"
+    "message": "point at a message, then click ⧉ to copy it or ↪︎ to reply"
   },
   "mc_tour_vi_tip": {
     "message": "vim keys for the message box: esc moves around, i types again. skip it if vim is new to you"

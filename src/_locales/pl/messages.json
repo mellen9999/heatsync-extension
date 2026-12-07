@@ -6583,10 +6583,10 @@
     "message": "youtube: relay pełny, spróbujemy później"
   },
   "mc_settings_hover_reply": {
-    "message": "przycisk odpowiedzi po najechaniu"
+    "message": "kopiuj + odpowiedz po najechaniu"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "pokazuje przycisk odpowiedzi na wierszu czatu pod myszą. odpowiedź jest zawsze w menu wiersza (prawy przycisk, długie przytrzymanie na dotyku)"
+    "message": "pokazuje przyciski kopiowania i odpowiedzi na wierszu czatu pod myszą. oba są zawsze w menu wiersza (prawy przycisk, długie przytrzymanie na dotyku)"
   },
   "mc_tour_aria": {
     "message": "wycieczka powitalna"
@@ -6595,7 +6595,7 @@
     "message": "pokazuje godzinę przy każdej wiadomości"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "wskaż wiadomość i kliknij ↪︎, by odpowiedzieć"
+    "message": "wskaż wiadomość i kliknij ⧉, by skopiować, lub ↪︎, by odpowiedzieć"
   },
   "mc_tour_vi_tip": {
     "message": "klawisze vim dla pola wiadomości: esc porusza, i znów pisze. pomiń, jeśli vim jest dla ciebie nowy"

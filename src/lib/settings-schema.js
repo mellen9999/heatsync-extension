@@ -352,7 +352,7 @@ const SETTINGS = [
     labelKey: 'mc_settings_hover_reply',
     tipKey: 'mc_settings_hover_reply_desc',
     control: 'pill',
-    alias: 'reply button hover',
+    alias: 'reply copy button hover',
     runtimeVar: 'hoverReplyEnabled',
   },
   {

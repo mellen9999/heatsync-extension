@@ -6583,10 +6583,10 @@
     "message": "youtube: relay je plné, zkusíme to později"
   },
   "mc_settings_hover_reply": {
-    "message": "tlačítko odpovědi při najetí"
+    "message": "kopírovat + odpovědět při najetí"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "zobrazí tlačítko odpovědi na řádku pod myší. odpověď je vždy v nabídce řádku (pravé tlačítko, dlouhý stisk na dotyku)"
+    "message": "zobrazí tlačítka kopírování a odpovědi na řádku pod myší. obojí je vždy v nabídce řádku (pravé tlačítko, dlouhý stisk na dotyku)"
   },
   "mc_tour_aria": {
     "message": "uvítací prohlídka"
@@ -6595,7 +6595,7 @@
     "message": "zobrazí čas u každé zprávy"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "ukaž na zprávu a klikni na ↪︎ pro odpověď"
+    "message": "ukaž na zprávu a klikni na ⧉ pro zkopírování nebo na ↪︎ pro odpověď"
   },
   "mc_tour_vi_tip": {
     "message": "klávesy vimu pro pole zprávy: esc pohybuje, i zase píše. přeskoč, pokud vim neznáš"

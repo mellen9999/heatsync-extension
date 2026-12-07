@@ -6583,10 +6583,10 @@
     "message": "youtube: relay dolu, sonra tekrar denenecek"
   },
   "mc_settings_hover_reply": {
-    "message": "üzerine gelince yanıt düğmesi"
+    "message": "üzerine gelince kopyala + yanıtla"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "fare altındaki sohbet satırında yanıt düğmesi gösterir. yanıt her zaman satır menüsünde (sağ tık, dokunmatikte uzun basma)"
+    "message": "fare altındaki sohbet satırında kopyala ve yanıtla düğmelerini gösterir. ikisi de her zaman satır menüsünde (sağ tık, dokunmatikte uzun basma)"
   },
   "mc_tour_aria": {
     "message": "hoş geldin turu"
@@ -6595,7 +6595,7 @@
     "message": "her mesajın yanında saati gösterir"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "bir mesajın üzerine gel ve yanıtlamak için ↪︎ simgesine tıkla"
+    "message": "bir mesajın üzerine gel; kopyalamak için ⧉, yanıtlamak için ↪︎ simgesine tıkla"
   },
   "mc_tour_vi_tip": {
     "message": "mesaj kutusu için vim tuşları: esc ile gezinirsin, i ile yine yazarsın. vim sana yeniyse atla"

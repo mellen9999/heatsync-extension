@@ -6583,10 +6583,10 @@
     "message": "youtube: 릴레이가 가득 찼어요, 나중에 다시 시도해요"
   },
   "mc_settings_hover_reply": {
-    "message": "호버 시 답장 버튼"
+    "message": "호버 시 복사 + 답장"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "마우스 아래의 채팅 줄에 답장 버튼을 표시합니다. 답장은 항상 줄 메뉴에 있습니다 (오른쪽 클릭, 터치는 길게 누르기)"
+    "message": "마우스 아래의 채팅 줄에 복사와 답장 버튼을 표시합니다. 둘 다 항상 줄 메뉴에 있습니다 (오른쪽 클릭, 터치는 길게 누르기)"
   },
   "mc_tour_aria": {
     "message": "환영 투어"
@@ -6595,7 +6595,7 @@
     "message": "모든 메시지 옆에 시간을 보여줘요"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "메시지에 마우스를 올리고 ↪︎ 를 클릭하면 답장해요"
+    "message": "메시지에 마우스를 올리고 ⧉ 로 복사, ↪︎ 로 답장해요"
   },
   "mc_tour_vi_tip": {
     "message": "메시지 입력칸용 vim 키: esc로 이동, i로 다시 입력. vim이 낯설면 건너뛰세요"

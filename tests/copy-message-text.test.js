@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
+import { encodeTicket, stripWireMarks } from '../src/lib/emote-ticket.js'
 
 /**
  * "copy message" and "quote" read a row's text by walking what follows the name. Row furniture (mod bar, stack collapse) sits there too and must stay out of the copy. The walker runs for real on a row built the way the renderer does.
@@ -9,8 +10,9 @@ import { Window } from 'happy-dom'
 const INPUT = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
 const s = INPUT.indexOf('const MC_ROW_FURNITURE =')
 const { _extractMcMsgText } = new Function(
+  'stripWireMarks',
   `${INPUT.slice(s, INPUT.indexOf('\nfunction _prefillMcInput(text) {', s))}\nreturn { _extractMcMsgText }`,
-)()
+)(stripWireMarks)
 
 function row(build) {
   const doc = new Window().document
@@ -36,4 +38,28 @@ test('emotes copy as their names, in place, and row furniture stays out', () => 
     m.append(': ', text, el('span', 'hs-mod-toolbar', 'ban'), el('button', 'hs-mc-stack-collapse', '-'))
   })
   expect(_extractMcMsgText(msg)).toBe('Kappa nice one')
+})
+
+test('a line that still carries its emote ticket and the dup-bypass char copies clean', () => {
+  const msg = row((m, el) => m.append(': ', el('span', 'hs-mc-text', `hello there${encodeTicket(12345)} \u{E0000}`)))
+  const out = _extractMcMsgText(msg)
+  expect(out).toBe('hello there')
+  expect([...out].every((c) => c.codePointAt(0) < 0xe0000)).toBe(true)
+})
+
+test('the hover buttons never end up in a copied line, name link or not', () => {
+  const msg = row((m, el) =>
+    m.append(
+      ': ',
+      el('span', 'hs-mc-text', 'gg'),
+      el('button', 'hs-mc-hover-copy', '⧉'),
+      el('button', 'hs-mc-hover-reply', '↪︎'),
+    ),
+  )
+  expect(_extractMcMsgText(msg)).toBe('gg')
+  const doc = new Window().document
+  const bare = doc.createElement('div')
+  bare.className = 'hs-mc-msg'
+  bare.innerHTML = '<span class="x">sub gift</span><button class="hs-mc-hover-copy">⧉</button>'
+  expect(_extractMcMsgText(bare)).toBe('sub gift')
 })

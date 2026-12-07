@@ -6583,10 +6583,10 @@
     "message": "youtube: relay is vol, later opnieuw proberen"
   },
   "mc_settings_hover_reply": {
-    "message": "antwoordknop bij hover"
+    "message": "kopiëren + antwoorden bij hover"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "toon een antwoordknop op de chatregel onder je muis. antwoorden zit altijd in het regelmenu (rechtsklik, lang drukken op touch)"
+    "message": "toon knoppen voor kopiëren en antwoorden op de chatregel onder je muis. beide zitten altijd in het regelmenu (rechtsklik, lang drukken op touch)"
   },
   "mc_tour_aria": {
     "message": "korte rondleiding"
@@ -6595,7 +6595,7 @@
     "message": "toont de tijd naast elk bericht"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "wijs naar een bericht en klik op ↪︎ om te antwoorden"
+    "message": "wijs naar een bericht en klik op ⧉ om te kopiëren of ↪︎ om te antwoorden"
   },
   "mc_tour_vi_tip": {
     "message": "vim-toetsen voor het berichtvak: esc beweegt, i typt weer. sla over als vim nieuw voor je is"

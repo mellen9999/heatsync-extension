@@ -6583,10 +6583,10 @@
     "message": "youtube: relay on täynnä, yritetään myöhemmin"
   },
   "mc_settings_hover_reply": {
-    "message": "vastauspainike osoitettaessa"
+    "message": "kopioi + vastaa osoitettaessa"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "näytä vastauspainike hiiren alla olevalla chat-rivillä. vastaus on aina rivivalikossa (oikea klikkaus, pitkä painallus kosketuksella)"
+    "message": "näytä kopioi- ja vastaa-painikkeet hiiren alla olevalla chat-rivillä. molemmat ovat aina rivivalikossa (oikea klikkaus, pitkä painallus kosketuksella)"
   },
   "mc_tour_aria": {
     "message": "tervetuloesittely"
@@ -6595,7 +6595,7 @@
     "message": "näyttää kellonajan jokaisen viestin vieressä"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "osoita viestiä ja napsauta ↪︎ vastataksesi siihen"
+    "message": "osoita viestiä ja napsauta ⧉ kopioidaksesi tai ↪︎ vastataksesi"
   },
   "mc_tour_vi_tip": {
     "message": "vim-näppäimet viestikenttään: esc liikuttaa, i kirjoittaa taas. ohita, jos vim on sinulle uusi"

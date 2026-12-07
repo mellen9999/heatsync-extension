@@ -660,7 +660,7 @@ let linkPreviewsEnabled = true
 // the message (never live iframes; see extractChatEmbed). Default on.
 let mediaEmbedsEnabled = true
 
-// Opt-in hover reply button on chat rows (default off) — hover-reply.js
+// Hover copy + reply buttons on chat rows (schema default on) — hover-reply.js
 let hoverReplyEnabled = false
 
 // Vi mode for chat input (default off)

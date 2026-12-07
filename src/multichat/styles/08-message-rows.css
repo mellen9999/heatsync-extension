@@ -249,10 +249,12 @@
       color: #000;
       background: #fff;
     }
-    /* hoverReply (opt-in): one ↪ moved into the hovered row by hover-reply.js.
-       Absolute at the right edge, so no row shift; the mod bar
-       slides left to make room. hover/active = white bg, black text. */
-    .hs-mc-hover-reply {
+    /* hoverReply: ⧉ copy + ↪ reply, moved into the hovered row by hover-reply.js ([⧉][↪︎], reply far right;
+       a row with no reply target keeps ⧉ alone far right). Absolute at the right edge, so no row shift; the mod
+       bar slides left to make room (data-hs-hover = how many buttons the row has). hover/active = white bg,
+       black text. */
+    .hs-mc-hover-reply,
+    .hs-mc-hover-copy {
       position: absolute;
       top: 1px;
       right: 2px;
@@ -269,13 +271,21 @@
       text-align: center;
       z-index: 10;
     }
+    .hs-mc-msg[data-hs-hover='2'] > .hs-mc-hover-copy {
+      right: 22px;
+    }
     .hs-mc-hover-reply:hover,
-    .hs-mc-hover-reply:active {
+    .hs-mc-hover-reply:active,
+    .hs-mc-hover-copy:hover,
+    .hs-mc-hover-copy:active {
       color: #000;
       background: #fff;
     }
-    .hs-mc-msg[data-hs-hover-reply] > .hs-mod-toolbar {
+    .hs-mc-msg[data-hs-hover='1'] > .hs-mod-toolbar {
       right: 42px;
+    }
+    .hs-mc-msg[data-hs-hover='2'] > .hs-mod-toolbar {
+      right: 62px;
     }
     /* whisper rows have no data-msg-id, so the rule above never matches —
        mirror it for the whisper-row marker class instead */

@@ -37,7 +37,7 @@ describe('tour: the switches are the real settings', () => {
     for (const key of ROWS.slice(0, 3)) expect(named).toContain(`'${key}'`)
   })
 
-  test('the tour offers three opt-ins that ship off, and hover reply, which ships on (12-06) and is one tap to turn off', () => {
+  test('the tour offers three opt-ins that ship off, and hover copy + reply, which ships on (12-06) and is one tap to turn off', () => {
     expect(def('timestamps').default).toBe(false)
     expect(def('hoverReply').default).toBe(true)
     expect(def('viMode').default).toBe(false)
@@ -325,7 +325,7 @@ describe('tour: behavior', () => {
     expect(card()).toBeNull()
   })
 
-  test('four rows: timestamps, reply, vim, and the mod row only for mods', async () => {
+  test('four rows: timestamps, copy + reply, vim, and the mod row only for mods', async () => {
     api = await bootSwitches()
     const keys = [...card().querySelectorAll('.hs-mc-tour-row')].map((b) => b.dataset.tourKey)
     expect(keys).toEqual(['timestamps', 'hoverReply', 'viMode', 'hs_mod_toolbar_buttons'])

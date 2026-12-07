@@ -6583,10 +6583,10 @@
     "message": "youtube: relay ist voll, neuer versuch später"
   },
   "mc_settings_hover_reply": {
-    "message": "antwort-button beim hovern"
+    "message": "kopieren + antworten beim hovern"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "zeigt einen antwort-button an der chatzeile unter der maus. antworten geht immer im zeilenmenü (rechtsklick, langes drücken am touchscreen)"
+    "message": "zeigt kopieren- und antwort-buttons an der chatzeile unter der maus. beides geht immer im zeilenmenü (rechtsklick, langes drücken am touchscreen)"
   },
   "mc_tour_aria": {
     "message": "kurze tour"
@@ -6595,7 +6595,7 @@
     "message": "zeigt die Uhrzeit neben jeder Nachricht"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "zeig auf eine Nachricht und klick auf ↪︎, um zu antworten"
+    "message": "zeig auf eine Nachricht und klick auf ⧉ zum Kopieren oder ↪︎ zum Antworten"
   },
   "mc_tour_vi_tip": {
     "message": "vim-Tasten für das Nachrichtenfeld: esc bewegt dich, i schreibt wieder. lass es aus, wenn Vim neu für dich ist"

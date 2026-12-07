@@ -6583,10 +6583,10 @@
     "message": "youtube: 中繼已滿，稍後重試"
   },
   "mc_settings_hover_reply": {
-    "message": "懸停顯示回覆按鈕"
+    "message": "懸停顯示複製 + 回覆"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "在滑鼠所在的聊天列顯示回覆按鈕。回覆一律在列選單中（右鍵，觸控長按）"
+    "message": "在滑鼠所在的聊天列顯示複製和回覆按鈕。兩者一律在列選單中（右鍵，觸控長按）"
   },
   "mc_tour_aria": {
     "message": "歡迎導覽"
@@ -6595,7 +6595,7 @@
     "message": "在每則訊息旁顯示時間"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "把滑鼠指向訊息，點 ↪︎ 即可回覆"
+    "message": "把滑鼠指向訊息，點 ⧉ 複製，點 ↪︎ 回覆"
   },
   "mc_tour_vi_tip": {
     "message": "訊息框的 vim 按鍵：esc 移動，i 繼續輸入。不熟悉 vim 就跳過"

@@ -2,8 +2,8 @@
 //
 // The overlay replaces the site's own chat, so a new viewer could not see what it
 // does: the row menu, the commands, the search box, the tabs, where settings are,
-// and four useful switches that ship OFF (timestamps, the hover reply button, vi
-// keys, the mod hover buttons). The card walks through them one card at a time,
+// and three useful switches that ship OFF (timestamps, vi
+// keys, the mod hover buttons; the hover copy + reply buttons ship ON, the card still offers the switch). The card walks through them one card at a time,
 // one idea each, one or two short lines; the last card holds the switches.
 //
 //   initTour()          read the seen flag + saved step, listen for changes (once)

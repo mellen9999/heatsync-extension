@@ -6583,10 +6583,10 @@
     "message": "youtube: le relais est plein, nouvel essai plus tard"
   },
   "mc_settings_hover_reply": {
-    "message": "bouton répondre au survol"
+    "message": "copier + répondre au survol"
   },
   "mc_settings_hover_reply_desc": {
-    "message": "affiche un bouton répondre sur la ligne du chat sous la souris. répondre reste toujours dans le menu de la ligne (clic droit, appui long au toucher)"
+    "message": "affiche des boutons copier et répondre sur la ligne du chat sous la souris. les deux restent toujours dans le menu de la ligne (clic droit, appui long au toucher)"
   },
   "mc_tour_aria": {
     "message": "visite de bienvenue"
@@ -6595,7 +6595,7 @@
     "message": "affiche l'heure à côté de chaque message"
   },
   "mc_tour_hover_reply_tip": {
-    "message": "pointe un message, puis clique sur ↪︎ pour y répondre"
+    "message": "pointe un message, puis clique sur ⧉ pour le copier ou sur ↪︎ pour y répondre"
   },
   "mc_tour_vi_tip": {
     "message": "touches vim pour la zone de message : esc te déplace, i réécrit. passe si vim est nouveau pour toi"

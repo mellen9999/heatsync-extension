@@ -2572,7 +2572,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   if (msg) {
     items.push({
       label: t('mc_input_copy_message'),
-      fn: () => mcCopyToClipboard(_extractMcMsgText(msg), t('mc_input_message_copied')),
+      fn: () => copyRowMessage(msg),
     })
     const link = msg.dataset?.msgId && !replay ? buildRowPermalink(msg) : null // a replay line has no archived twin
     if (link) {
@@ -3081,13 +3081,16 @@ function mcQuoteToInput(text) {
 // What sits in a row beside the message and is never part of its text. The row's own buttons
 // belong here: the thread button was missing and every copied message ended in " »".
 const MC_ROW_FURNITURE =
-  '.hs-mc-platform-badge, .hs-mc-badge, .hs-mc-time, .hs-mc-reply-ctx, .hs-mod-toolbar, .hs-mc-stack-collapse, .hs-mc-stack-block-all'
+  '.hs-mc-platform-badge, .hs-mc-badge, .hs-mc-time, .hs-mc-reply-ctx, .hs-mod-toolbar, .hs-mc-hover-reply, .hs-mc-hover-copy, .hs-mc-stack-collapse, .hs-mc-stack-block-all'
+// "copy message": the row menu and the hover ⧉ both run this (one text; the ticket marks are stripped in its walk)
+function copyRowMessage(msg) {
+  return mcCopyToClipboard(_extractMcMsgText(msg), t('mc_input_message_copied'))
+}
 function _extractMcMsgText(msg) {
-  // Walk siblings after the username link, gathering text nodes + emote alts.
+  // Walk siblings after the username link (a row with none: the whole row), gathering text nodes + emote alts.
   // textContent on the whole row leaks badge/timestamp/username junk; this
   // gives the readable body a user would expect "copy message" to produce.
   const userEl = msg.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
-  if (!userEl) return (msg.textContent || '').trim()
   const parts = []
   // Recursive walk: a node may interleave emotes and text (e.g.
   // "<emote> Kripp, when...") inside .hs-mc-text. querySelectorAll grabbed
@@ -3112,16 +3115,16 @@ function _extractMcMsgText(msg) {
     }
     for (const child of node.childNodes) walk(child)
   }
-  let node = userEl.nextSibling
+  let node = userEl ? userEl.nextSibling : msg.firstChild
   while (node) {
     walk(node)
     node = node.nextSibling
   }
-  return parts
+  const text = parts
     .join(' ')
     .replace(/\s+/g, ' ')
     .replace(/^\s*:\s*/, '')
-    .trim()
+  return stripWireMarks(text.trim()).text
 }
 
 function _prefillMcInput(text) {

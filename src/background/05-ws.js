@@ -1933,6 +1933,7 @@ function handleWSMessage(msg) {
           const ext = msg.message ? bgIrcRecordToExt(msg.message, ch) : null
           if (ch && ext && !bgIrcDupModNotice(BG_IRC.channels.get(ch), ext)) {
             if (!(ext.id && bgIrcSeenLiveId(`${ch}:${ext.id}`))) {
+              bgIrcHeldPick(ext)
               const buf = BG_IRC.channels.get(ch)
               if (buf) {
                 buf.push(ext)
@@ -2072,6 +2073,17 @@ function handleWSMessage(msg) {
             id: msg.messageId,
             sendId: msg.sendId,
           })
+        }
+        break
+
+      case 'chat:refs':
+        // What a line was sent with (the sender's picks), filed by the server the moment it saw the line.
+        // Same room and id-keyed shape as chat:origin, sent to a viewer signed in or not: a pick outranks the
+        // room's own emote of that name, so it is read here, never left to a reload's history.
+        try {
+          bgIrcLivePick(msg)
+        } catch (e) {
+          log('chat:refs err:', e?.message)
         }
         break
 

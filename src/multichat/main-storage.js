@@ -404,6 +404,12 @@ function listenForSettingsChanges() {
         }
       } catch (_) {}
     }
+    // a sender's pick, told live by the server (live-picks.js)
+    if (msg.type === 'bg_irc_pick') {
+      try {
+        hsLivePick(msg)
+      } catch (_) {}
+    }
     if (msg.type === 'signed_out_notice') {
       try {
         HsNotifs.emit('signed-out', {})

@@ -953,6 +953,7 @@ function bgIrcHandleLine(line) {
   // Plain chat with an id marks the cross-source dedupe set (server
   // irc:message fanout may deliver the same message).
   if ((!msg.type || msg.type === 'usernotice') && msg.id && bgIrcSeenLiveId(`${msg.channel}:${msg.id}`)) return
+  bgIrcHeldPick(msg)
   if (buf && (!msg.type || msg.type === 'usernotice' || msg.type === 'notice')) {
     buf.push(msg)
     bgIrcPersistChannel(msg.channel)
@@ -1081,6 +1082,55 @@ function bgIrcAdoptHistoryRefs(m, hs) {
     changed = true
   }
   return changed
+}
+
+// A sender's pick, told to the room live (`chat:refs`, filed the moment the server witnesses the line): the
+// record outranks whatever the row holds under that name (a server name-match of the sender's inventory, nothing),
+// because it is what the sender's app really shipped. true when the row changed.
+function bgIrcAdoptPicks(m, hs) {
+  let changed = false
+  for (const n of Object.keys(hs)) {
+    const have = m.hsEmotes && Object.hasOwn(m.hsEmotes, n) ? m.hsEmotes[n] : null
+    if (have && have.url === hs[n].url && !!have.gone === !!hs[n].gone && !have.nm) continue
+    if (!m.hsEmotes) m.hsEmotes = {}
+    Object.defineProperty(m.hsEmotes, n, { value: hs[n], enumerable: true, writable: true, configurable: true })
+    changed = true
+  }
+  return changed
+}
+
+// picks that arrived before their line did (the room event and the line travel apart): by channel + id, never text
+const bgPicksHeld = new Map()
+const BG_PICKS_HELD_MAX = 300
+
+// the line is arriving now: it is born with the pick the room already told us
+function bgIrcHeldPick(msg) {
+  if (!msg?.id || !msg.channel || !bgPicksHeld.size) return
+  const hs = bgPicksHeld.get(`${msg.channel}:${msg.id}`)
+  if (hs) bgIrcAdoptPicks(msg, hs)
+}
+
+// One `chat:refs` {platform, channel, messageId, refs}: the row in the ring takes the pick, the open chats are
+// told (they redraw that one row), and a line that has not come yet is born with it.
+function bgIrcLivePick(msg) {
+  if (!msg || msg.platform !== 'twitch' || typeof msg.messageId !== 'string' || !msg.messageId) return
+  const ch = bgIrcSafeChannel(msg.channel)
+  const hs = ch && bgIrcHistoryRefs(msg.refs)
+  if (!hs) return
+  const key = `${ch}:${msg.messageId}`
+  if (bgPicksHeld.size >= BG_PICKS_HELD_MAX && !bgPicksHeld.has(key))
+    bgPicksHeld.delete(bgPicksHeld.keys().next().value)
+  bgPicksHeld.set(key, hs)
+  const buf = BG_IRC.channels.get(ch)
+  if (buf) {
+    for (const m of buf.getAll()) {
+      if (m && m.id === msg.messageId) {
+        if (bgIrcAdoptPicks(m, hs)) bgIrcPersistChannel(ch)
+        break
+      }
+    }
+  }
+  bgIrcBroadcast({ type: 'bg_irc_pick', channel: ch, id: msg.messageId, hsEmotes: hs })
 }
 
 function bgIrcFetchRobotty(ch) {

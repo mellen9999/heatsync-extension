@@ -786,9 +786,11 @@ function retryPendingSend(synthId) {
   // it (both would post when the socket is back).
   if (entry.awaiting.has('twitch')) {
     const chan = String(entry.channel).toLowerCase()
-    const i = authState.sendQueue.findIndex(
-      (q) => q.channel === chan && (q.text === entry.text || q.text === `\x01ACTION ${entry.text}\x01`),
-    )
+    // (the queued text may end with the line's emote ticket: compare what a person wrote)
+    const i = authState.sendQueue.findIndex((q) => {
+      const said = stripWireMarks(q.text).text
+      return q.channel === chan && (said === entry.text || said === `\x01ACTION ${entry.text}\x01`)
+    })
     if (i >= 0) authState.sendQueue.splice(i, 1)
   }
   // only the platforms that never confirmed: a leg that did is on the platform already
@@ -8239,7 +8241,9 @@ async function openWhisperConversation(platform, username, input) {
 // name, so the old one is removed first (swapEmoteInInventory). Only a deliberate
 // catalog pick swaps — tabbing onto the channel's own IDK never replaces yours.
 function autoAddInputEmotes(text, { relayed = false } = {}) {
-  if (!text || !recentRemoteCompletions.size) return null
+  // signed out: the add can only be refused with "log in" (once per pick). The line's picks ride its ticket instead.
+  if (!text || !recentRemoteCompletions.size || (typeof hsAuthToken !== 'undefined' && hsAuthToken === false))
+    return null
   const adds = []
   const seen = new Set()
   const box = relayed ? null : lawBox()
@@ -8870,6 +8874,7 @@ async function sendMessage(retry) {
       text,
       handoff: true,
       box: shipped.draft,
+      ticket,
     })
     return true
   }
@@ -8878,6 +8883,15 @@ async function sendMessage(retry) {
   // pending emote add (bounded), so Enter again can't resend this line.
   const addHold = emoteAddHold(autoAdded)
   if (addHold) await addHold
+
+  // Signed out of heatsync: the line's picks are filed with the server first (capped, never blocking the composer, which
+  // is clear already) and each leg's line ends with the ticket it hands back; every reader draws the picks from it. A
+  // refusal or a timeout sends the line plain. Signed in, nothing here runs. The tracked and echo text stay clean.
+  const ticketRefs = handoff ? undefined : signedOutTicketRefs(shipped)
+  const ticket = handoff ? (retry.ticket ?? null) : ticketRefs ? await registerEmoteTicket(ticketRefs) : null
+  const twitchWire = ticketedWire(twitchText, ticket, 'twitch')
+  const kickWire = ticketedWire(shipped.wire.kick ?? restText, ticket, 'kick')
+  const ytWire = ticketedWire(ytText, ticket, 'youtube')
 
   // --- Kick send path (single, dual, or triple including YT) ---
   if (sendToKick) {
@@ -8904,10 +8918,10 @@ async function sendMessage(retry) {
     // Kick-native emotes need their [emote:id:name] wire form — see
     // the law's kick wire. Only the kick leg gets rewritten; twitchText/ytText
     // below still carry the bare words.
-    const kickPromise = sendKickMessage(slug, shipped.wire.kick ?? restText, kickReply, _sendId, restText)
+    const kickPromise = sendKickMessage(slug, kickWire, kickReply, _sendId, restText)
     const twitchPromise = sendToTwitch
       ? getTwitchAuthTokenAsync().then(async ({ token: tok, username: twitchNick }) => {
-          const r = await sendIrcMessage(twitchName, twitchText, tok, twitchReplyId, twitchNick)
+          const r = await sendIrcMessage(twitchName, twitchWire, tok, twitchReplyId, twitchNick)
           if (r === true) hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))
           return r
         })
@@ -8918,7 +8932,7 @@ async function sendMessage(retry) {
     // tab's videoId like the other two yt legs — without it the BG falls back
     // to "any youtube tab" and can post into an unrelated stream's chat.
     if (sendToYoutube) {
-      sendYoutubeMessage(ytText, ytVideoId)
+      sendYoutubeMessage(ytWire, ytVideoId)
         .then((result) => {
           if (result !== true) {
             // The mirror leg used to flatten every reason into "youtube send
@@ -9026,7 +9040,7 @@ async function sendMessage(retry) {
   // --- YouTube-only send path (no Twitch, no Kick) ---
   if (sendToYoutube && !sendToKick && !sendToTwitch) {
     showYtSendingRow(_synthId, restText)
-    sendYoutubeMessage(ytText, ytVideoId)
+    sendYoutubeMessage(ytWire, ytVideoId)
       .then((result) => {
         if (result !== true) clearYtSendingRow(_synthId)
         if (result === true) {
@@ -9056,7 +9070,7 @@ async function sendMessage(retry) {
   // tell "youtube delivered" (success) from "nothing went out" (failure).
   let ytLeg = null
   if (sendToYoutube && sendToTwitch && !sendToKick) {
-    ytLeg = sendYoutubeMessage(ytText, ytVideoId)
+    ytLeg = sendYoutubeMessage(ytWire, ytVideoId)
       .then((result) => {
         if (result !== true) showToast(youtubeSendErrorMessage(result), 'error')
         return result
@@ -9090,7 +9104,7 @@ async function sendMessage(retry) {
 
   const wsState = authState.ws ? ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'][authState.ws.readyState] : 'null'
   log(`IRC SEND → #${targetChannel} ws=${wsState} ready=${authState.ready} queue=${authState.sendQueue.length}`)
-  sendIrcMessage(targetChannel, twitchText, token, twitchReplyId, twitchNick)
+  sendIrcMessage(targetChannel, twitchWire, token, twitchReplyId, twitchNick)
     .then((result) => {
       if (handOff(result)) return
       if (result === true) {

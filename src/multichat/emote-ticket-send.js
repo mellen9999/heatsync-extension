@@ -1,0 +1,79 @@
+// emote-ticket-send.js — a send from an extension signed out of heatsync files its picks with the server first, and
+// every leg's line ends with the ticket it hands back (src/lib/emote-ticket.js: the wire form, the shared vectors).
+// Anyone reading the line (the extension, the site, the desktop app) asks the server for the picks and draws them,
+// so a signed-out sender's emotes reach everyone, with no inventory and no origin POST (those need a login).
+//
+// Never blocks and never fails a send: the register is capped at TICKET_REGISTER_MS, and a refusal, a timeout or a
+// 429 sends the line plain, as it went before. Signed in is untouched (no ticket: the server stamps the line).
+//
+// No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); hsAuthToken, lawStored,
+// safeSendMessage and CHAT_MAX_LEN (send-targets.js) are bundle globals, as are the lib's parseTicketId,
+// withTicket and TICKET_UNITS.
+
+const TICKET_REGISTER_MS = 800
+const TICKET_MAX_REFS = 40
+
+/** true only when the login is KNOWN gone (hsAuthToken === false), never while it is still being read (null) */
+function hsSignedOutKnown() {
+  return typeof hsAuthToken !== 'undefined' && hsAuthToken === false
+}
+
+/**
+ * The refs a ticket carries: this line's picks (the emotes a viewer cannot read back from the room), as the server
+ * stores them ({name: {p, id, a?}}), or undefined when the line has none.
+ * @param {{refs?: object, picked?: string[]}} shipped what lawShip made of the line
+ */
+function ticketRefsOf(shipped) {
+  if (!shipped?.refs || !shipped.picked?.length) return undefined
+  // a name can be anything, __proto__ included: entries in, never `=`
+  const picks = Object.fromEntries(
+    shipped.picked
+      .filter((n) => shipped.refs[n])
+      .slice(0, TICKET_MAX_REFS)
+      .map((n) => [n, shipped.refs[n]]),
+  )
+  return lawStored(picks)
+}
+
+/**
+ * File picks with the server (through the background: heatsync.org has no CORS for a page). Resolves to the ticket
+ * number, or null when the server said no, did not answer in time, or answered with something that is no ticket.
+ * @returns {Promise<number|null>}
+ */
+async function registerEmoteTicket(refs) {
+  let timer
+  try {
+    const res = await Promise.race([
+      safeSendMessage({ type: 'api_fetch', path: '/api/emote-tickets', method: 'POST', auth: false, body: { refs } }),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve(null), TICKET_REGISTER_MS)
+      }),
+    ])
+    if (!res || res.ok === false) return null
+    return parseTicketId(res.data?.id ?? res.id)
+  } catch (_) {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/**
+ * The refs to file for this send, or undefined: only when signed out (known), and only when the line has picks.
+ * Sync, so a send with nothing to file never waits.
+ */
+function signedOutTicketRefs(shipped) {
+  return hsSignedOutKnown() ? ticketRefsOf(shipped) : undefined
+}
+
+/**
+ * `wire` as one platform's line with the ticket on its end (before a dup-bypass char, inside a /me wrapper), or `wire`
+ * as it is when there is no ticket or the line has no room for it under the platform's cap.
+ * @param {string} wire
+ * @param {number|null} ticket
+ * @param {'twitch'|'kick'|'youtube'} platform
+ */
+function ticketedWire(wire, ticket, platform) {
+  if (ticket === null || ticket === undefined) return wire
+  return wire.length + TICKET_UNITS <= CHAT_MAX_LEN[platform] ? withTicket(wire, ticket) : wire
+}

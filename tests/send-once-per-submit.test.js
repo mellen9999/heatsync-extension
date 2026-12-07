@@ -20,6 +20,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { encodeTicket, ticketId, withTicket } from '../src/lib/emote-ticket.js'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
 
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const read = (f) => readFileSync(join(MC, f), 'utf8')
@@ -28,7 +30,7 @@ const IRC = read('irc.js')
 const KICK = read('kick-send.js')
 const AUTH = read('auth-irc.js')
 // the real quiet-leg state and the real target resolver run inside the rig, not stand-ins
-const QUIET = `${read('send-targets.js')}\n${read('leg-unlinked.js')}`
+const QUIET = `${read('send-targets.js')}\n${read('leg-unlinked.js')}\n${TICKET_LIB}\n${read('emote-ticket-send.js')}`
 
 function between(src, a, b) {
   const s = src.indexOf(a)
@@ -477,6 +479,219 @@ describe('an untouched tab sends to ONE leg (12-06): the first one you can send 
     await r.submit('gm')
     await flush()
     expect(total(r.wire)).toBe('0/1/0')
+  })
+})
+
+describe('signed out of heatsync: the line ends with its emote ticket on every leg', () => {
+  const N = 12345
+  const SEL = encodeTicket(N) // " " + three variation selectors
+  const all = {
+    id: 'chan1',
+    twitch: 'chan1',
+    kick: 'chan1k',
+    youtube: 'https://youtube.com/@chan1',
+    sendTargets: { twitch: true, kick: true, youtube: true },
+  }
+  const picks = {
+    okayga: {
+      name: 'okayga',
+      url: 'https://cdn.7tv.app/emote/01ABCDEFGHJKMNPQRSTVWXYZ01/2x.webp',
+      provider: '7tv',
+      id: '01ABCDEFGHJKMNPQRSTVWXYZ01',
+    },
+  }
+
+  // signed out, a catalog pick in the line; the register answers `register`
+  const rigOut = (register, channel = all) => {
+    const calls = []
+    const r = rig({ channel })
+    r.scope.hsAuthToken = false
+    r.scope.runSlashCommandWithReceipt = async (_t, run) => run()
+    r.scope.handleSlashCommand = () => false
+    r.scope.lawShip = (text) => ({
+      wire: { kick: text.replace('okayga', '[emote:7:okayga]') },
+      refs: picks,
+      picked: ['okayga'],
+      used: [],
+    })
+    r.scope.lawStored = (refs) =>
+      Object.fromEntries(Object.entries(refs).map(([k, v]) => [k, { p: v.provider, id: v.id }]))
+    r.scope.safeSendMessage = async (m) => {
+      calls.push(m)
+      return m.type === 'api_fetch' ? await register(m) : { loggedIn: true }
+    }
+    return { r, calls, registers: () => calls.filter((m) => m.path === '/api/emote-tickets') }
+  }
+  const ok = async () => ({ ok: true, data: { id: ticketId(N) } })
+
+  test('twitch, kick and youtube each end with the ticket; the picks were filed once, as {p,id}', async () => {
+    const { r, registers } = rigOut(ok)
+    await r.submit('gg okayga')
+    await flush()
+    expect(r.wire.twitch).toEqual([`gg okayga${SEL}`])
+    expect(r.wire.kick).toEqual([`gg [emote:7:okayga]${SEL}`])
+    expect(r.wire.youtube).toEqual([`gg okayga${SEL}`])
+    expect(registers()).toHaveLength(1)
+    expect(registers()[0]).toMatchObject({
+      method: 'POST',
+      auth: false,
+      body: { refs: { okayga: { p: '7tv', id: '01ABCDEFGHJKMNPQRSTVWXYZ01' } } },
+    })
+  })
+
+  test('what is tracked and tagged stays clean: the echo and the origin match the words typed', async () => {
+    const { r } = rigOut(ok)
+    await r.submit('gg okayga')
+    await flush()
+    expect(r.tagged).toEqual([['gg okayga', 'send-1']])
+  })
+
+  test('/me: the ticket sits inside the wrapper; kick and youtube get the bare body with it', async () => {
+    const { r } = rigOut(ok)
+    await r.submit('/me waves okayga')
+    await flush()
+    expect(r.wire.twitch).toEqual([`\x01ACTION waves okayga${SEL}\x01`])
+    expect(r.wire.kick[0].endsWith(SEL)).toBe(true)
+    expect(r.wire.youtube).toEqual([`waves okayga${SEL}`])
+  })
+
+  test('youtube only gets it when the line leaves room under its 200 (7 units)', async () => {
+    const { r } = rigOut(ok)
+    const fits = `${'a'.repeat(192)} okayga`.slice(0, 200 - 7) // exactly room
+    await r.submit(`${fits.slice(0, -6)}okayga`)
+    await flush()
+    expect(r.wire.youtube[0].endsWith(SEL)).toBe(true)
+    const { r: r2 } = rigOut(ok)
+    await r2.submit(`${'b'.repeat(190)} okayga`) // 197 chars: no room for 7 more
+    await flush()
+    expect(r2.wire.youtube[0].endsWith(SEL)).toBe(false)
+    expect(r2.wire.twitch[0].endsWith(SEL)).toBe(true) // twitch and kick have 500
+  })
+
+  test('a line over twitch and kick caps with the ticket goes plain on those', async () => {
+    const { r } = rigOut(ok, { ...all, youtube: undefined, sendTargets: { twitch: true, kick: true } })
+    await r.submit(`${'c'.repeat(493)} okayga`.slice(0, 498)) // 498 + 7 > 500
+    await flush()
+    expect(r.wire.twitch[0].endsWith(SEL)).toBe(false)
+    expect(r.wire.kick[0].endsWith(SEL)).toBe(false)
+  })
+
+  test('the register answers no (429, 5xx, a stranger), or takes too long: every leg goes out plain, nothing lost', async () => {
+    for (const answer of [
+      async () => ({ ok: false, status: 429, error: 'rate' }),
+      async () => ({ ok: false, status: 500, error: '500' }),
+      async () => ({ ok: true, data: { id: 'not a ticket!' } }),
+      async () => {
+        throw new Error('worker gone')
+      },
+    ]) {
+      const { r } = rigOut(answer)
+      await r.submit('gg okayga')
+      await flush()
+      expect(total(r.wire)).toBe('1/1/1')
+      expect(r.wire.twitch).toEqual(['gg okayga'])
+      expect(r.wire.kick).toEqual(['gg [emote:7:okayga]'])
+    }
+    const slow = rigOut(() => new Promise(() => {}))
+    slow.r.scope.setTimeout = (fn) => {
+      fn() // the 800ms cap, reached
+      return 1
+    }
+    await slow.r.submit('gg okayga')
+    await flush()
+    expect(slow.r.wire.twitch).toEqual(['gg okayga'])
+  })
+
+  test('the composer is clear before the register is asked: Enter again sends nothing more', async () => {
+    let release
+    const { r, registers } = rigOut(
+      () => new Promise((res) => (release = () => res({ ok: true, data: { id: ticketId(N) } }))),
+    )
+    const first = r.submit('gg okayga')
+    await flush()
+    expect(r.input.value).toBe('')
+    await r.sendMessage() // Enter again: the box is empty
+    release()
+    await first
+    await flush()
+    expect(registers()).toHaveLength(1)
+    expect(total(r.wire)).toBe('1/1/1')
+  })
+
+  test('signed in: no register, no ticket, the line goes as before', async () => {
+    const { r, calls } = rigOut(ok)
+    r.scope.hsAuthToken = true
+    await r.submit('gg okayga')
+    await flush()
+    expect(calls.filter((m) => m.type === 'api_fetch')).toEqual([])
+    expect(r.wire.twitch).toEqual(['gg okayga'])
+  })
+
+  test('login not read yet (null) is not signed out: no ticket', async () => {
+    const { r, calls } = rigOut(ok)
+    r.scope.hsAuthToken = null
+    await r.submit('gg okayga')
+    await flush()
+    expect(calls.filter((m) => m.type === 'api_fetch')).toEqual([])
+    expect(r.wire.twitch).toEqual(['gg okayga'])
+  })
+
+  test('a line with no picks files nothing and carries no ticket', async () => {
+    const { r, calls } = rigOut(ok)
+    r.scope.lawShip = (text) => ({ wire: { kick: text }, refs: undefined })
+    await r.submit('just words')
+    await flush()
+    expect(calls.filter((m) => m.type === 'api_fetch')).toEqual([])
+    expect(r.wire.twitch).toEqual(['just words'])
+  })
+
+  test('the handoff to the next leg keeps the line and its ticket', async () => {
+    const out = rigOut(ok, { id: 'chan1', twitch: 'chan1', kick: 'chan1k' })
+    out.r.scope.safeSendMessage = async (m) => (m.type === 'api_fetch' ? ok() : null)
+    out.r.scope.sendIrcMessage = (_c, text) => {
+      out.r.wire.twitch.push(text)
+      return Promise.resolve('auth_failed')
+    }
+    await out.r.submit('gg okayga')
+    await flush()
+    expect(out.r.wire.twitch).toEqual([`gg okayga${SEL}`])
+    expect(out.r.wire.kick).toEqual([`gg [emote:7:okayga]${SEL}`]) // the pick came with the line, the ticket was not asked twice
+  })
+
+  test('autoAddInputEmotes is skipped signed out (no "log in to add emotes" toast per pick), and not signed in', () => {
+    const src = INPUT.slice(
+      INPUT.indexOf('function autoAddInputEmotes('),
+      INPUT.indexOf('function autoAddInputEmotes(') + 400,
+    )
+    expect(src).toContain("typeof hsAuthToken !== 'undefined' && hsAuthToken === false")
+  })
+})
+
+describe("the ticket survives kick's INVALID_EMOTE resend", () => {
+  const KICK_SRC = [
+    between(KICK, 'const KICK_FATAL_SEND_ERRORS', '// Exceeds the relay POST'),
+    between(KICK, 'const KICK_SEND_TIMEOUT_MS', 'async function resolveKickChannelId'),
+    between(KICK, 'function _kickSendOnce', '// ─── Kick chat modes'),
+  ].join('\n')
+  test('the tokens go back to words, the ticket stays on the end', async () => {
+    const posts = []
+    const answers = [{ ok: false, status: 400, code: 'invalid_emote', error: 'bad emote' }, { ok: true }]
+    const scope = {
+      safeSendMessage: (m) => {
+        posts.push(m.content)
+        return Promise.resolve(answers[posts.length - 1])
+      },
+      kickChannelIdCache: new Map([['chan', 99]]),
+      resolveKickChannelId: async () => 99,
+      log: () => {},
+      _unkickEmotes: new Function(`${fn(INPUT, '_unkickEmotes')}\nreturn _unkickEmotes`)(),
+      setTimeout: (cb, ms) => (ms < 5000 ? setImmediate(cb) : 0),
+      clearTimeout: () => {},
+    }
+    const { sendKickMessage } = new Function('scope', `with (scope) { ${KICK_SRC}\nreturn { sendKickMessage } }`)(scope)
+    const wired = withTicket('gg [emote:7:okayga]', 12345)
+    expect(await sendKickMessage('chan', wired, null, '', 'gg okayga')).toBe(true)
+    expect(posts).toEqual([wired, withTicket('gg okayga', 12345)])
   })
 })
 

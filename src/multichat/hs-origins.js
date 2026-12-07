@@ -187,6 +187,8 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
   hsOriginNote(platform, messageId, sendId)
   hsOriginRepaint()
   if (!channel) return
+  // known signed out: the server would only answer 401, and there is nothing to say (the line's picks ride its ticket)
+  if (typeof hsAuthToken !== 'undefined' && hsAuthToken === false) return
   hsWitnessed.add(messageId)
   if (hsWitnessed.size > 500) hsWitnessed.delete(hsWitnessed.values().next().value)
   Promise.resolve(
@@ -206,7 +208,9 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
     }),
   )
     .then((res) => {
-      if (res?.ok === false && res.status === 401) hsSignedOutNotice()
+      // told only to a session that was signed in and was refused: the one who is signed out already knows
+      if (res?.ok === false && res.status === 401 && typeof hsAuthToken !== 'undefined' && hsAuthToken)
+        hsSignedOutNotice()
     })
     .catch(() => {})
 }

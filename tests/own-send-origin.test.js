@@ -131,6 +131,7 @@ test('a witness refused with 401 shows the log-in notice once, a different failu
   const keep = [globalThis.safeSendMessage, globalThis.showToast, globalThis.t]
   globalThis.showToast = (msg, type) => toasts.push([msg, type])
   globalThis.t = (k) => k
+  globalThis.hsAuthToken = true // the notice is for a session that was signed in and got refused
   try {
     globalThis.safeSendMessage = () => Promise.resolve({ ok: false, status: 500, error: '500' })
     lib.hsWitnessOwnEcho('kick', 'Room', 'k-5xx', 'send-5xx')
@@ -145,5 +146,37 @@ test('a witness refused with 401 shows the log-in notice once, a different failu
     ;[globalThis.safeSendMessage, globalThis.showToast, globalThis.t] = keep
     if (keep[1] === undefined) delete globalThis.showToast
     if (keep[2] === undefined) delete globalThis.t
+    delete globalThis.hsAuthToken
+  }
+})
+
+// 12-06: signed out, the extension makes no origin POST at all (it can only be refused) and says nothing: the line's
+// picks ride its ticket instead. Not yet read (null) is not signed out: the POST still goes.
+test('signed out: no origin POST and no notice; the stamp stays local; not-yet-read still posts', async () => {
+  const posts = []
+  const toasts = []
+  const keep = [globalThis.safeSendMessage, globalThis.showToast, globalThis.t]
+  globalThis.showToast = (msg) => toasts.push(msg)
+  globalThis.t = (k) => k
+  globalThis.safeSendMessage = (m) => {
+    posts.push(m.path)
+    return Promise.resolve({ ok: false, status: 401, error: 'Unauthorized' })
+  }
+  try {
+    globalThis.hsAuthToken = false
+    lib.hsWitnessOwnEcho('kick', 'Room', 'k-out-1', 'send-out-1')
+    await new Promise((r) => setImmediate(r))
+    expect(posts).toEqual([])
+    expect(toasts).toEqual([])
+    globalThis.hsAuthToken = null
+    lib.hsWitnessOwnEcho('kick', 'Room', 'k-null-1', 'send-null-1')
+    await new Promise((r) => setImmediate(r))
+    expect(posts).toEqual(['/api/chat/origins'])
+    expect(toasts).toEqual([]) // refused, but never believed signed in: nothing to say
+  } finally {
+    ;[globalThis.safeSendMessage, globalThis.showToast, globalThis.t] = keep
+    if (keep[1] === undefined) delete globalThis.showToast
+    if (keep[2] === undefined) delete globalThis.t
+    delete globalThis.hsAuthToken
   }
 })

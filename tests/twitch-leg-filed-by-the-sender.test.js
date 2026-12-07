@@ -85,7 +85,7 @@ test("the send's twitch tag leaves with the twitch line, not after the kick leg 
   const start = src.indexOf('const twitchPromise = sendToTwitch')
   const chain = src.slice(start, src.indexOf('Promise.resolve(null)', start))
   expect(start).toBeGreaterThan(-1)
-  expect(chain).toContain('sendIrcMessage(twitchName, twitchText, tok, twitchReplyId, twitchNick)')
+  expect(chain).toContain('sendIrcMessage(twitchName, twitchWire, tok, twitchReplyId, twitchNick)')
   expect(chain).toContain('hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))')
   // and nothing re-sends it behind Promise.all
   const gate = src.slice(src.indexOf('Promise.all([kickPromise, twitchPromise])'))

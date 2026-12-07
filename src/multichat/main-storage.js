@@ -218,6 +218,17 @@ const BUILTIN_TABS = mcRestorableTabs()
 function tabRemovedBySync(tab, newIds) {
   return !mcChromeTabIds().includes(tab) && !newIds.has(tab)
 }
+/** A sync hands over fresh channel objects, but an open edit panel holds the ones it started
+ *  with: it would save into a copy nobody reads. Keep each tab's object and give it the new values. */
+function mcKeepChannelObjects(oldChannels, newChannels) {
+  const byId = new Map(oldChannels.map((c) => [c.id, c]))
+  return newChannels.map((n) => {
+    const o = byId.get(n.id)
+    if (!o) return n
+    for (const k of Object.keys(o)) if (!(k in n)) delete o[k]
+    return Object.assign(o, n)
+  })
+}
 /** The channel a twitch/kick popout window is locked to, from its path. */
 function popoutUrlChannel() {
   return location.pathname.match(/^\/(?:popout|embed)\/([a-zA-Z0-9_-]+)/)?.[1] || null
@@ -1255,7 +1266,7 @@ function listenForSettingsChanges() {
         }
 
         // Update config and UI
-        config.channels = newChannels
+        config.channels = mcKeepChannelObjects(oldChannels, newChannels)
         _rememberPersisted(newChannels)
         _channelLookup = null
         config.enabled = newConfig.enabled !== undefined ? newConfig.enabled : config.enabled

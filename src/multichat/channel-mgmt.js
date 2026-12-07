@@ -40,8 +40,9 @@ function makeMcBtn(text, primary) {
  */
 function channelAddError(twitchVal, kickVal, ytVal, self = null) {
   const id = twitchVal || kickVal || ''
-  // the edit form checks its own tab against everyone else's
-  const others = self ? config.channels.filter((c) => c !== self) : config.channels
+  // the edit form checks its own tab against everyone else's — by id: a sync can swap
+  // the tab's object under an open panel, and a reference check then finds the tab itself
+  const others = self ? config.channels.filter((c) => c.id !== self.id) : config.channels
   if (id && id !== self?.id && mcIsReservedTab(id)) return 'mc_reserved_name'
   if (id && others.some((c) => c.id === id)) return 'mc_channel_exists'
   if (twitchVal && others.some((c) => c.twitch === twitchVal)) return 'mc_twitch_exists'
@@ -1184,6 +1185,11 @@ function showEditChannelForm(tabId) {
 
   const doSave = () => {
     errEl.style.display = 'none'
+    // removed by a sync while the panel was open: nothing left to save into
+    if (!getChannelById(tabId)) {
+      switchTab(liveTarget())
+      return
+    }
     // the add form's rules, checked against every tab but this one: a pasted link
     // saved as-is was a dead tab, and a new name could take a reserved or used id
     const { twitchVal, kickVal, ytVal, err } = mcChannelInputs(twitch.input.value, kick.input.value, yt.input.value, ch)

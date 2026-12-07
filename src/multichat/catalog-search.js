@@ -58,6 +58,7 @@ function catalogAsk(q) {
  * @param {number} page
  */
 async function catalogPage(p, q, signal, page) {
+  /** @type {any} */
   let items = null
   if (page > 1) {
     if (catalogServed.get(q)?.has(p)) items = []
@@ -83,6 +84,7 @@ async function catalogPage(p, q, signal, page) {
 }
 
 /** a page is the last when it is short, or the server's single page */
+/** @param {any} items */
 function catalogPageIsLast(items, pageSize) {
-  return !Array.isArray(items) || items.exhausted === true || items.length < pageSize
+  return items?.exhausted === true || !Array.isArray(items) || items.length < pageSize
 }

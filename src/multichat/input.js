@@ -1063,7 +1063,7 @@ async function fetchRemoteEmoteMatches(search) {
         return []
       }
       // a short page is the tail; so is the catalog's single page (catalog-search.js)
-      if (s.value.exhausted === true || s.value.length < pageSize) ex[key] = true
+      if (/** @type {any} */ (s.value).exhausted === true || s.value.length < pageSize) ex[key] = true
       return s.value
     }
     const rf = drain(0, 'ffz', sizes.ffz || 200)

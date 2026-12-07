@@ -30,7 +30,8 @@ function ticketKeep(id, value) {
 function ticketAdopt(m, refs) {
   const got = ticketRefsToEmotes(refs, m.text || '')
   let gained = false
-  for (const n of Object.keys(got || {})) {
+  if (!got) return false
+  for (const n of Object.keys(got)) {
     if (m.hsEmotes && Object.hasOwn(m.hsEmotes, n)) continue
     m.hsEmotes ||= {}
     Object.defineProperty(m.hsEmotes, n, { value: got[n], enumerable: true, writable: true, configurable: true })

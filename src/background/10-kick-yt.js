@@ -362,7 +362,7 @@ async function bgKickFetchArchive(ch, beforeIso) {
     const toAdd = []
     for (const r of rows) {
       const id = r.message_id || r.id || ''
-      const text = r.message || r.content || ''
+      const text = stripWireMarks(r.message || r.content || '').text
       const user = r.display_name || r.username || 'unknown'
       const ts = r.timestamp ? new Date(r.timestamp).getTime() : Date.now()
       const badgeStr = Array.isArray(r.badges)
@@ -418,7 +418,7 @@ function mapRecentArchiveRow(platform, row) {
   if (!row || typeof row !== 'object') return null
   const id = row.id != null ? String(row.id) : ''
   const user = row.display_name || row.sender || 'unknown'
-  let text = typeof row.text === 'string' ? row.text : ''
+  let text = typeof row.text === 'string' ? stripWireMarks(row.text).text : ''
   const time = row.ts ? new Date(row.ts).getTime() || Date.now() : Date.now()
   if (!text) return null
   const base = { id, user, text, time, isHistory: true }

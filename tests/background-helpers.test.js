@@ -30,6 +30,7 @@
 
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { encodeTicket } from '../src/lib/emote-ticket.js'
 import { bgSource } from './bg-src.js'
 import { TICKET_LIB } from './helpers/ticket-lib.js'
 
@@ -706,7 +707,7 @@ describe('kpModeChanges', () => {
 // fetchRecentArchiveRows below for the fail-soft fetch wrapper.
 
 const { mapRecentArchiveRow, mergeRecentArchiveRows } = new Function(
-  `${extractConstLine('ARCHIVE_FP_BUCKET_MS')}\n${extractFn('archiveFpAt')}\n${extractFn('mapRecentArchiveRow')}\n${extractFn('mergeRecentArchiveRows')}\nreturn { mapRecentArchiveRow, mergeRecentArchiveRows }`,
+  `${TICKET_LIB}\n${extractConstLine('ARCHIVE_FP_BUCKET_MS')}\n${extractFn('archiveFpAt')}\n${extractFn('mapRecentArchiveRow')}\n${extractFn('mergeRecentArchiveRows')}\nreturn { mapRecentArchiveRow, mergeRecentArchiveRows }`,
 )()
 
 describe('mapRecentArchiveRow', () => {
@@ -729,6 +730,10 @@ describe('mapRecentArchiveRow', () => {
       color: '',
       isHistory: true,
     })
+  })
+  test('kick: an archived line that still carries a ticket and the dup-bypass char reads as what was written', () => {
+    const m = mapRecentArchiveRow('kick', { sender: 'x', text: `gg okayga${encodeTicket(77)} \u{E0000}` })
+    expect(m.text).toBe('gg okayga')
   })
   test('kick: falls back to sender when display_name is absent', () => {
     expect(mapRecentArchiveRow('kick', { sender: 'onlysender', text: 'hi' }).user).toBe('onlysender')

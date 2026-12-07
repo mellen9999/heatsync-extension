@@ -585,11 +585,13 @@
       padding: 2px 6px;
       margin: 2px -8px -8px;
       border-radius: 0;
-      color: #fff;
+      color: #000;
       width: calc(100% + 16px);
       text-align: center;
-      background: var(--hs-border);
+      background: #fff;
     }
+    /* a badge from a source we do not name draws no chip (it was an empty white bar) */
+    #hs-badge-tooltip .tooltip-source:empty { display: none; }
 
     /* Emote hover tooltip - 4x preview */
     /* Max z-index so it beats the reply-stack overlay (also at max int);

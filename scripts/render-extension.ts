@@ -27,6 +27,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
+import { badgeTipCheck } from './render/badge-tip'
 import { composerAndPickerCheck } from './render/composer'
 import { composerChipCheck } from './render/composer-chip'
 import { diagQuietCheck } from './render/diag-quiet'
@@ -119,6 +120,7 @@ try {
   await section('kickSendCheck', () => kickSendCheck())
   await section('kickModCheck', () => kickModCheck())
   await section('modHoverCheck', () => modHoverCheck())
+  await section('badgeTipCheck', () => badgeTipCheck())
   await section('youtubeSendCheck', () => youtubeSendCheck())
 
   // ── one send on three platforms is one row; a mod removes ONE copy ───────

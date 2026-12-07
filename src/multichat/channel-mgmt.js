@@ -37,6 +37,7 @@ function makeMcBtn(text, primary) {
  * One copy on purpose. The add form, the follow-import picker and the paste
  * list all have to agree about what a duplicate is; a guard enforced at only
  * one of three entry points is not a guard.
+ * @param {{id?: string}|null} [self] the tab being edited, if any
  */
 function channelAddError(twitchVal, kickVal, ytVal, self = null) {
   const id = twitchVal || kickVal || ''

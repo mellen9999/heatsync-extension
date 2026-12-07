@@ -14,7 +14,7 @@ const mcPickerSources = (() => {
       }
     }
   } catch (_) {}
-  return new Set(['7tv', 'ffz', 'hs'])
+  return new Set(['7tv', 'bttv', 'ffz', 'hs'])
 })()
 function mcSaveSources() {
   try {
@@ -23,9 +23,9 @@ function mcSaveSources() {
 }
 // Remote search providers, in one place so the fetch/render loops can't drift.
 // 'hs' is the native HeatSync emote directory (heatsync.org/api/emote-search).
-// No 'bttv': their shared-search API went auth-only (403, 2026-08). Cached
-// endpoints still serve already-added bttv emotes; there's just no search.
-const MC_REMOTE_SOURCES = ['7tv', 'ffz', 'hs']
+// 'bttv' has no search of its own to call (their shared-search API went auth-only, 2026-08): it is answered by
+// heatsync's catalog search (catalog-search.js) and by nothing else.
+const MC_REMOTE_SOURCES = ['7tv', 'bttv', 'ffz', 'hs']
 function mcHasExternalSource() {
   return MC_REMOTE_SOURCES.some((s) => mcPickerSources.has(s))
 }
@@ -183,6 +183,8 @@ const MC_SEVEN_TV_V4_GQL = `query SearchEmotes($query: String!, $page: Int!, $pe
 async function mcSearch7tvApi(q, signal, opts) {
   const perPage = opts && Number.isFinite(opts.perPage) ? opts.perPage : MC_PAGE_SIZE['7tv']
   const page = opts && Number.isFinite(opts.page) ? opts.page : 1
+  const served = await catalogPage('7tv', q, signal, page) // heatsync's catalog first; direct when it cannot answer
+  if (served) return served
   const resp = await fetch('https://api.7tv.app/v4/gql', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -208,6 +210,8 @@ async function mcSearch7tvApi(q, signal, opts) {
 
 async function mcSearchFfzApi(q, signal, opts) {
   const page = opts && Number.isFinite(opts.page) ? opts.page : 1
+  const served = await catalogPage('ffz', q, signal, page)
+  if (served) return served
   const r = await fetch(
     `https://api.frankerfacez.com/v1/emotes?q=${encodeURIComponent(q)}&sort=count-desc&per_page=${MC_PAGE_SIZE.ffz}&page=${page}`,
     { signal },
@@ -228,6 +232,12 @@ async function mcSearchFfzApi(q, signal, opts) {
       uses: Number(e.usage_count || 0),
     }
   })
+}
+
+// BTTV: heatsync's catalog search only (BTTV's own went auth-only). No answer = no hits, exhausted at once.
+async function mcSearchBttvApi(q, signal, opts) {
+  const page = opts && Number.isFinite(opts.page) ? opts.page : 1
+  return (await catalogPage('bttv', q, signal, page)) || []
 }
 
 // Native HeatSync emote directory. Unlike the third-party providers this hits
@@ -264,6 +274,7 @@ async function mcSearchHsApi(q, signal, opts) {
 // loop below picks it up — no scattered ternaries to update.
 const MC_PROVIDER_FETCHERS = {
   '7tv': mcSearch7tvApi,
+  bttv: mcSearchBttvApi,
   ffz: mcSearchFfzApi,
   hs: mcSearchHsApi,
 }
@@ -306,7 +317,7 @@ function mcFetchProviderPage(p, q) {
       mcProviderPage[p] = page
       mcProviderLastQuery[p] = q
       // A short page means the tail — stop offering more for this provider.
-      if (!Array.isArray(items) || items.length < MC_PAGE_SIZE[p]) mcProviderExhausted[p] = true
+      if (catalogPageIsLast(items, MC_PAGE_SIZE[p])) mcProviderExhausted[p] = true
       const seen = mcProviderSeenIds[p]
       let newNames = 0
       for (const it of items || []) {

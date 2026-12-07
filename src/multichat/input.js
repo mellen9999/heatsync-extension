@@ -1034,15 +1034,9 @@ async function fetchRemoteEmoteMatches(search) {
       !ex.ffz && typeof mcSearchFfzApi === 'function'
         ? mcSearchFfzApi(search, ac.signal, { page })
         : Promise.resolve(null),
-      // mcSearchBttvApi does not exist, deliberately: BTTV closed its shared-
-      // emote search (api.betterttv.net/3/emotes/shared/search answers 403
-      // {"message":"unauthorized"} without credentials we do not have). The
-      // typeof guard resolves null, drain() sees a non-array and flips
-      // ex.bttv on the first page, so the cycle still terminates. Do NOT just
-      // delete this arm — ex.bttv would then stay false forever and the
-      // "everything exhausted" check below would never fire, so Tab-cycling
-      // would never wrap back to 1. BTTV emotes themselves are unaffected;
-      // only catalog SEARCH is unavailable.
+      // BTTV has no search of its own (api.betterttv.net/3/emotes/shared/search answers 403 without credentials we do
+      // not have): mcSearchBttvApi asks heatsync's catalog (catalog-search.js) and is exhausted at once without it.
+      // A non-array still flips ex.bttv on the first page, so the cycle terminates either way.
       !ex.bttv && typeof mcSearchBttvApi === 'function'
         ? mcSearchBttvApi(search, ac.signal, { page })
         : Promise.resolve(null),
@@ -1068,7 +1062,8 @@ async function fetchRemoteEmoteMatches(search) {
         ex[key] = true
         return []
       }
-      if (s.value.length < pageSize) ex[key] = true
+      // a short page is the tail; so is the catalog's single page (catalog-search.js)
+      if (s.value.exhausted === true || s.value.length < pageSize) ex[key] = true
       return s.value
     }
     const rf = drain(0, 'ffz', sizes.ffz || 200)

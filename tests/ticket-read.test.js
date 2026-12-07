@@ -68,6 +68,7 @@ test('a live row waits for its answer, then draws once with the pick (no nm), an
   expect(m.hsEmotes.gachitip.nm).toBeUndefined()
   expect(m._renderedHtml).toBeNull()
   expect(reprocess).toBe(1)
+  expect(renders).toBeGreaterThan(0) // the held row is let out to draw
 })
 
 test('the pick beats the room copy of the same word (law pick tier)', async () => {

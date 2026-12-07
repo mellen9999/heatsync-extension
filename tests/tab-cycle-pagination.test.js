@@ -126,6 +126,22 @@ describe('catalog pagination — the 20/20 dead-end', () => {
     expect(acState._remotePage).toBe(8) // resumed from page 5
   })
 
+  test("the catalog's single page is the end, however full it is: no second page is asked", async () => {
+    const calls = []
+    const full = fullPage('kapNew')
+    full.exhausted = true // what catalog-search.js sets on a page served by heatsync's search
+    const { acState, fetch } = build({
+      locals: [local('kappa')],
+      stv: async (_q, _signal, opts) => {
+        calls.push(opts.page)
+        return full
+      },
+    })
+    await fetch('kap')
+    expect(calls).toEqual([1])
+    expect(acState.remoteDone).toBe(true) // ffz and bttv answer empty, 7tv's page is the whole answer
+  })
+
   test('provider error marks it exhausted instead of retrying forever', async () => {
     const { acState, fetch } = build({
       stv: async () => {

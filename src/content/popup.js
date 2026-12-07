@@ -341,6 +341,9 @@ const browser = globalThis.browser || chrome
     input.select()
   })
 
+  // the version, with the beta mark beside it (popup.html .ver)
+  const verEl = document.getElementById('ver-n')
+  if (verEl) verEl.textContent = chrome.runtime.getManifest().version
   // Errors footer: left-click → copy last 50 to clipboard, right-click → clear.
   // Stored as ring-buffer in chrome.storage.local key 'hs_errors' by lib/error-reporter.js
   // (content scripts) and inline reporter in background.js (service worker).

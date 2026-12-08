@@ -79,6 +79,7 @@ export function startFixtureWeb() {
   const requests: string[] = []
   const posted: Array<{ path: string; body: any }> = []
   const irc = new Set<any>()
+  const hs = new Set<any>()
   const tickets = new Map<string, TicketRefs>()
   /** what the FFZ emote search knows (a Tab's catalog answer): {id, name}; a pick from here is one a room cannot read back */
   const ffz: Array<{ id: number; name: string }> = []
@@ -136,9 +137,11 @@ export function startFixtureWeb() {
     websocket: {
       open(ws: any) {
         if (ws.data.host === IRC_HOST) irc.add(ws)
+        else if (ws.data.host === 'heatsync.org') hs.add(ws)
       },
       close(ws: any) {
         irc.delete(ws)
+        hs.delete(ws)
       },
       message(ws: any, msg: any) {
         if (ws.data.host !== IRC_HOST) return
@@ -169,11 +172,21 @@ export function startFixtureWeb() {
     /** tickets the stand-in holds: id -> refs. Set one to have a line's ticket answer. */
     tickets,
     ffz,
-    /** a line from the room to every connected add-on */
+    /** a line from the room (twitch irc) to every connected add-on */
     push(raw: string) {
       for (const c of irc) {
         try {
           c.send(raw)
+        } catch (_) {}
+      }
+    },
+    /** how many add-on sockets are open on the stand-in heatsync.org */
+    hsSockets: () => hs.size,
+    /** a push from heatsync.org's socket (what the server tells a room live: chat:refs, chat:origin) */
+    pushHeatsync(frame: unknown) {
+      for (const c of hs) {
+        try {
+          c.send(JSON.stringify(frame))
         } catch (_) {}
       }
     },

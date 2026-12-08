@@ -16,6 +16,7 @@
  * heatsync (the profile has no login) files its pick, puts the ticket on the wire, and the echo draws the pick.
  * Add-on errors are counted at the end of each leg.
  */
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { OUT, sleep } from './e2e/lib'
 import { KEY, type Session, startSession } from './e2e/s30-driver'
@@ -24,6 +25,7 @@ import { assertFirefoxBuilt, FF_EXT_DIR } from './lib/firefox'
 import { encodeTicket, stripWireMarks, ticketId } from '../src/lib/emote-ticket.js'
 
 const EL = 'element-6066-11e4-a52e-4f735466cecf'
+const EN = JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const CH = 'probechan'
 const failures: string[] = []
 const ok = (m: string) => console.log(`✓ ${m}`)
@@ -229,6 +231,21 @@ await leg(
     const copied2 = await until(async () => (await clipboard(s)) || undefined, 8000)
     check(copied2 === 'look PICKME', 'twitch: a ticketed line copies clean', 'twitch: a ticketed line copied with the ticket on it', copied2)
 
+    // a sender's pick told live: the server files what a line was sent with and tells the room over its socket
+    // (chat:refs); the line on screen redraws with it, signed in or not
+    say('chatterbox', 900, 'lp-1', 'yo LIVEPICK')
+    await row('yo LIVEPICK')
+    check(await until(() => web.hsSockets() > 0, 20_000), 'twitch: the add-on is connected to the heatsync socket', 'twitch: the add-on never connected to the heatsync socket')
+    web.pushHeatsync({ type: 'chat:refs', platform: 'twitch', channel: CH, messageId: 'lp-1', refs: { LIVEPICK: { p: 'hs', id: 'lp1', url: '/emote/livepick.png' } } })
+    const live = await until(
+      () => s.main.evaluate(() => {
+        const r = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].find((x) => /yo/.test(x.textContent || ''))
+        return [...(r?.querySelectorAll('img') || [])].some((i) => (i as HTMLImageElement).src.endsWith('/emote/livepick.png'))
+      }),
+      10_000,
+    )
+    check(live, 'twitch: a live pick (chat:refs) redraws the line with the picked emote', 'twitch: the live pick never reached the line on screen')
+
     // a send from a signed-out heatsync: the pick is filed, the ticket rides the line, the echo draws it
     await s.main.click('#hs-mc-input')
     await s.main.type('hi SENDP')
@@ -255,6 +272,21 @@ await leg(
       check(echoed, 'twitch: your own echo draws the picked emote', 'twitch: your echo did not draw the picked emote')
     }
     await pickerOpens(s, 'twitch')
+
+    // a tab's edit panel saved after a sync swapped the tab's object under it (another device saving its tabs):
+    // the save goes through and says nothing about "already added" (it once found the tab itself as the duplicate)
+    await s.main.click(`.hs-mc-tab[data-tab="${CH}"]`, { right: true })
+    await s.main.click('#hs-mc-ctx-menu [role="menuitem"]', { text: `^${EN.mc_ctx_edit.message}$` })
+    check(await s.main.has('#hs-mc-messages input.hs-mc-ch-input'), 'twitch: the tab menu opens the edit panel', 'twitch: the edit panel never opened')
+    await s.store({ heatsync_multichat: { channels: [{ id: CH, twitch: CH, kick: '', youtube: '' }] } })
+    await sleep(800)
+    await s.main.click('#hs-mc-messages button', { text: '^save$' })
+    await sleep(1200)
+    const err = await s.main.evaluate(() => {
+      const e = document.querySelector('#hs-mc-messages [role="alert"]') as HTMLElement | null
+      return e && e.style.display !== 'none' ? e.textContent || '' : ''
+    })
+    check(!err, 'twitch: saving the edit panel after a sync is accepted', `twitch: saving the edit panel was refused: ${err}`)
   },
   channels,
 )

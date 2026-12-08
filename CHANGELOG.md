@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.185] — 2026-12-07
+
+### fixed
+- **7tv emotes appear the moment they're added** — after a dropped 7tv connection comes back, a live add in a channel shows up in your chat again.
+- **signed-out emote picks draw natively** — a pick made on twitch's own chat draws right away, no stuck ticket.
+
 ## [1.7.184] — 2026-12-07
 
 ### fixed

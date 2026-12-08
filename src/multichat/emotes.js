@@ -941,13 +941,7 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
     // Cold-start: personal + channel + global caches are all empty. Not the
     // "no search matches" case (that passes opts.search + its own emptyMsg)
     // — point the user at the one-click channel import instead of a dead end.
-    // On a youtube /watch page getCurrentChannel() is the VIDEO id — the
-    // channel is not known until the page resolves it, and an import button
-    // pointed at a video id imports nothing.
-    const onVideo =
-      location.hostname.includes('youtube.com') &&
-      parseYoutubeChannelType(location.pathname, location.search) === 'video'
-    const channel = !opts?.search && !onVideo && getCurrentChannel()
+    const channel = emoteColdStartChannel(opts)
     if (channel) return renderEmoteColdStart(channel)
     return `<div class="hs-mc-picker-empty">${escapeHtml(emptyMsg)}</div>`
   }
@@ -980,6 +974,20 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
     })
     .join('')
   return `<div id="hs-mc-emote-list" role="listbox" aria-label="${escapeHtml(t('mc_emo_tab_emotes'))}">${rows}</div>`
+}
+
+/**
+ * The channel whose import the empty picker offers, or '' for the plain empty message. Not while
+ * searching, not on a youtube /watch page (getCurrentChannel() is the VIDEO id there: the channel is
+ * not known until the page resolves it, and an import pointed at a video id imports nothing), and not
+ * signed out: the import fills an account's inventory, which signed out there is none of.
+ */
+function emoteColdStartChannel(opts) {
+  if (opts?.search || hsAuthToken === false) return ''
+  const onVideo =
+    location.hostname.includes('youtube.com') &&
+    parseYoutubeChannelType(location.pathname, location.search) === 'video'
+  return (!onVideo && getCurrentChannel()) || ''
 }
 
 // Empty-inventory cold-start: point a fresh/logged-out-of-emotes user straight

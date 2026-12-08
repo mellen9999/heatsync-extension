@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.186] — 2026-12-07
+
+### fixed
+- **twitch theatre mode** — with the chat panel hidden, the video fills the window, and leaving theatre mode is noticed at once.
+
 ## [1.7.185] — 2026-12-07
 
 ### fixed

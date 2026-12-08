@@ -963,6 +963,7 @@ const MULTICHAT_MODULES = [
   'emote-upload.js',
   'gifs.js',
   'picker-nav.js',
+  'picker-room-only.js',
   'card-l10n.js',
   'tooltips.js',
   'tag-card.js',

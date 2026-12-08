@@ -39,7 +39,7 @@ describe('emote picker, an empty search', () => {
     expect(m.msg('abc')).toBe('common_no_matches')
   })
   test('the picker draws through it and a reset forgets the answer', () => {
-    expect(emotes).toContain('renderEmoteSections(sections, mcEmptyMsg(query, mcPickerSources), { search: true })')
+    expect(emotes).toContain('renderEmoteSections(sections, mcEmptyMsg(query, asked), { search: true })')
     expect(emotes).toContain('mcRerenderSearch(mcSearchAnswered(ev.detail))')
     expect(emotes).toMatch(/mcProviderLastQuery\[p\] = mcProviderDone\[p\] = ''/)
   })

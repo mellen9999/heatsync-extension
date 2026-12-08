@@ -113,7 +113,7 @@ describe('exact still means the exact name, with the chips', () => {
 describe('the picker hands its chips to the search', () => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emotes.js'), 'utf8')
   test('mcRerenderSearch passes the chips that are on', () => {
-    expect(src).toContain('lawPickerSearch(typed, found, mcExactMatch, mcPickerSources)')
+    expect(src).toContain('lawPickerSearch(typed, found, mcExactMatch, roomOnly ? null : mcPickerSources, roomOnly)')
   })
   test('the untyped picker is not filtered by the chips', () => {
     const untyped = src.slice(src.indexOf('if (!query) {'), src.indexOf('// The emote law'))

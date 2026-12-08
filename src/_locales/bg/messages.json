@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "точно"
   },
+  "mc_emote_here": {
+    "message": "тук"
+  },
   "mc_emote_in_set": {
     "message": "в сета ти"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab върху дума показва подходящите emotes в списък над полето за писане. стрелките избират, tab или enter вмъква, esc затваря. изключено допълва направо в текста"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "избор: само емотикони на тази стая"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "изборът на емотикони показва само тези на стаята, глобалните и твоите, без резултати от търсене в 7tv, bttv или ffz. допълването с tab не се променя"
   },
   "mc_settings_colon_list": {
     "message": "списъкът с `:` показва"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "само точно съвпадение на името"
+  },
+  "mc_emo_here_title": {
+    "message": "само емотикони, които работят в тази стая (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "разгъни"

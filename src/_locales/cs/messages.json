@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "přesně"
   },
+  "mc_emote_here": {
+    "message": "tady"
+  },
   "mc_emote_in_set": {
     "message": "v tvém setu"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab na slově ukáže odpovídající emoty v seznamu nad polem pro psaní. šipky vybírají, tab nebo enter vloží, esc zavře. vypnuto doplňuje přímo v textu"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "výběr: jen emotikony této místnosti"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "výběr emotikonů ukáže jen emotikony této místnosti, globální a tvoje, bez výsledků hledání z 7tv, bttv a ffz. doplňování tabem se nemění"
   },
   "mc_settings_colon_list": {
     "message": "seznam `:` ukazuje"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "jen přesná shoda názvu"
+  },
+  "mc_emo_here_title": {
+    "message": "jen emotikony, které fungují v této místnosti (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "rozbalit"

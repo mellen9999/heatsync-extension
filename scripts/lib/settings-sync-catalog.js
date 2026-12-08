@@ -79,6 +79,9 @@ const EXT_ONLY = {
     'tabCounter',
   ],
   [CLASS_3]: ['modBanReasons', 'modConfirmBan', 'showPlatformBadges'],
+  "the emote picker's here switch: the site and desktop pickers have the same search, but their registries do not carry it yet": [
+    'pickerRoomOnly',
+  ],
   'the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it': [
     'streamEventTabHighlight',
   ],

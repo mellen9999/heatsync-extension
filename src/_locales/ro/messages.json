@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "exact"
   },
+  "mc_emote_here": {
+    "message": "aici"
+  },
   "mc_emote_in_set": {
     "message": "în setul tău"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab pe un cuvânt arată emote-urile potrivite într-o listă deasupra câmpului. săgețile aleg, tab sau enter inserează, esc închide. oprit completează direct în text"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "selector: doar emote-urile camerei"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "selectorul de emote-uri arată doar emote-urile camerei, cele globale și ale tale, fără rezultate de căutare din 7tv, bttv sau ffz. completarea cu tab rămâne la fel"
   },
   "mc_settings_colon_list": {
     "message": "lista `:` arată"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "doar potrivire exactă a numelui"
+  },
+  "mc_emo_here_title": {
+    "message": "doar emote-uri care merg în această cameră (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "extinde"

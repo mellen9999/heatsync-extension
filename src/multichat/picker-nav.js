@@ -12,6 +12,7 @@
 //   Enter              insert the tile, exactly as a click does; with a query
 //                      typed and nothing engaged, the best match
 //   typing, blur       let go of the cursor
+//   alt+h              the "here" switch: only emotes that work in this room, no search results
 //   Escape             close the panel and hand focus back to the composer
 //
 // It is the same grid for the main set and for search results (the search just
@@ -144,6 +145,12 @@ function hsPickerSelect(tile) {
 }
 
 function hsPickerKey(e) {
+  // alt+h: the "here" switch, only what works in this room (a layout-proof code, not the letter it types)
+  if (e.altKey && e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.isComposing) {
+    e.preventDefault()
+    mcToggleRoomOnly()
+    return
+  }
   if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
   const grid = document.getElementById('hs-mc-emote-grid')
   const input = e.currentTarget

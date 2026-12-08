@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "exact"
   },
+  "mc_emote_here": {
+    "message": "ici"
+  },
   "mc_emote_in_set": {
     "message": "dans ton set"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab sur un mot affiche les emotes correspondants dans une liste au-dessus du champ. les flèches choisissent, tab ou entrée insère, échap ferme. désactivé complète directement dans le texte"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "sélecteur : seulement les emotes de ce salon"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "le sélecteur d'emotes montre seulement celles de ce salon, les globales et les tiennes, sans résultats de recherche 7tv, bttv ou ffz. la complétion avec tab ne change pas"
   },
   "mc_settings_colon_list": {
     "message": "la liste `:` montre"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "nom exact seulement"
+  },
+  "mc_emo_here_title": {
+    "message": "seulement les emotes qui marchent dans ce salon (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "agrandir"

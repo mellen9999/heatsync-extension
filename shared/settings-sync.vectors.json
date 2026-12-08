@@ -54,6 +54,7 @@
     "modBanReasons": {"type":"text","scope":"sync","default":""},
     "modConfirmBan": {"type":"bool","scope":"sync","default":false},
     "personalEmotes": {"type":"bool","scope":"sync","default":true},
+    "pickerRoomOnly": {"type":"bool","scope":"sync","default":false},
     "renderInventoryEmotes": {"type":"bool","scope":"sync","default":true},
     "scrollWheelVolume": {"type":"bool","scope":"sync","default":false},
     "sevenTvPaints": {"type":"bool","scope":"sync","default":true},
@@ -118,6 +119,7 @@
   "extOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","caseInsensitiveEmotes","customFontName","fontFamily","fontSize","hiddenTabs","mentionSoundVolume","mentionTitleFlash","showNamePaints","tabCounter"],
     "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["modBanReasons","modConfirmBan","showPlatformBadges"],
+    "the emote picker's here switch: the site and desktop pickers have the same search, but their registries do not carry it yet": ["pickerRoomOnly"],
     "the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it": ["streamEventTabHighlight"],
     "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","scrollWheelVolume","startChatHidden","subsystems","tabPosition","wysiwygEnabled","ytChatOnNonLive","ytShowSuggestions"]
   },

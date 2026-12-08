@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "ตรงเป๊ะ"
   },
+  "mc_emote_here": {
+    "message": "ที่นี่"
+  },
   "mc_emote_in_set": {
     "message": "ในเซ็ตของคุณ"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "กด tab บนคำจะแสดงอีโมตที่ตรงกันในรายการเหนือช่องพิมพ์ ลูกศรเลือก tab หรือ enter แทรก esc ปิด ปิดไว้จะเติมคำในข้อความทันที"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "ตัวเลือก: เฉพาะอีโมตของห้องนี้"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "ตัวเลือกอีโมตแสดงเฉพาะอีโมตของห้องนี้ อีโมตส่วนกลาง และของคุณ ไม่มีผลค้นหาจาก 7tv, bttv หรือ ffz การเติมด้วย tab ไม่เปลี่ยน"
   },
   "mc_settings_colon_list": {
     "message": "รายการ `:` แสดง"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "ตรงชื่อเป๊ะเท่านั้น"
+  },
+  "mc_emo_here_title": {
+    "message": "เฉพาะอีโมตที่ใช้ได้ในห้องนี้ (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "ขยาย"

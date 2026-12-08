@@ -11,7 +11,7 @@ describe('emote picker, a search with no results', () => {
   test('hands the renderer no section, so the empty line draws', () => {
     // sections are built from the tiles found: none found, none handed over (lawSearchSections of an empty list is [])
     expect(src).toContain('const sections = lawSearchSections(')
-    expect(src).toContain('renderEmoteSections(sections, mcEmptyMsg(query, mcPickerSources), { search: true })')
+    expect(src).toContain('renderEmoteSections(sections, mcEmptyMsg(query, asked), { search: true })')
   })
   test('the renderer draws the empty message for zero sections without headers', () => {
     const fn = src.slice(src.indexOf('function renderEmoteSections'))

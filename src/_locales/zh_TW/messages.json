@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "精確"
   },
+  "mc_emote_here": {
+    "message": "本頻道"
+  },
   "mc_emote_in_set": {
     "message": "在你的 set 內"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "在單字上按 tab 會在輸入框上方的清單中顯示相符的表情。方向鍵選擇，tab 或 enter 插入，esc 關閉。關閉時直接在文字中補全"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "選擇器：只顯示本頻道表情"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "表情選擇器只顯示本頻道、全域和你自己的表情，不顯示 7tv、bttv、ffz 的搜尋結果。tab 補全不變"
   },
   "mc_settings_colon_list": {
     "message": "`:` 清單顯示"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "僅完全符合名稱"
+  },
+  "mc_emo_here_title": {
+    "message": "只顯示在此頻道能用的表情 (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "展開"

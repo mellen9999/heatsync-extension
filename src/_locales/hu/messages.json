@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "pontos"
   },
+  "mc_emote_here": {
+    "message": "itt"
+  },
   "mc_emote_in_set": {
     "message": "a setedben"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "a tab egy szón a beviteli mező fölötti listában mutatja az egyező emote-okat. a nyilak választanak, a tab vagy enter beszúr, az esc bezár. kikapcsolva közvetlenül a szövegben egészít ki"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "választó: csak e szoba emote-jai"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "az emote-választó csak e szoba, a globális és a saját emote-jaidat mutatja, 7tv, bttv vagy ffz keresési találatok nélkül. a tab-kiegészítés nem változik"
   },
   "mc_settings_colon_list": {
     "message": "a `:` lista mutatja"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "csak pontos névegyezés"
+  },
+  "mc_emo_here_title": {
+    "message": "csak az ebben a szobában működő emote-ok (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "kinyit"

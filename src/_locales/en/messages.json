@@ -937,6 +937,9 @@
   "mc_emote_exact": {
     "message": "exact"
   },
+  "mc_emote_here": {
+    "message": "here"
+  },
   "mc_emote_in_set": {
     "message": "inventory"
   },
@@ -1146,6 +1149,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab on a word shows matching emotes in a list above the input. arrows pick, tab or enter inserts, esc closes. off completes in place"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "picker: only this room's emotes"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "the emote picker shows only this room's emotes, globals and yours, with no 7tv, bttv or ffz search results. tab completion is unchanged"
   },
   "mc_settings_colon_list": {
     "message": "`:` list shows"
@@ -5467,6 +5476,9 @@
   },
   "mc_emo_exact_title": {
     "message": "exact name match only"
+  },
+  "mc_emo_here_title": {
+    "message": "only emotes that work in this room (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "expand"

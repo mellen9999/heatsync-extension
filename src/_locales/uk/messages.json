@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "точно"
   },
+  "mc_emote_here": {
+    "message": "тут"
+  },
   "mc_emote_in_set": {
     "message": "у твоєму сеті"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab на слові показує відповідні емоути у списку над полем вводу. стрілки вибирають, tab або enter вставляє, esc закриває. вимкнено — доповнює просто в тексті"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "вибір: лише емоути цієї кімнати"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "вибір емоутів показує лише емоути цієї кімнати, глобальні та твої, без результатів пошуку з 7tv, bttv чи ffz. автодоповнення tab не змінюється"
   },
   "mc_settings_colon_list": {
     "message": "список `:` показує"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "лише точний збіг назви"
+  },
+  "mc_emo_here_title": {
+    "message": "лише емоути, що працюють у цій кімнаті (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "розгорнути"

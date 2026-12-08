@@ -275,6 +275,23 @@ const SETTINGS = [
     alias: 'christmas halloween xmas santa pumpkin season seasonal holiday emotes first',
   },
   {
+    // The emote picker's "here" switch (emotes.js mcRoomOnly, alt+h in the picker): only what works in this
+    // room without a pick, the room's emotes, the globals and yours. No 7tv/bttv/ffz/hs search result is asked
+    // for or drawn, and typing still filters the local ones. Tab completion does not read it. Off = as before.
+    key: 'pickerRoomOnly',
+    apply: 'pickerRoomOnly',
+    type: 'bool',
+    default: false,
+    scope: 'sync',
+    category: 'chat',
+    section: 'input',
+    sectionKey: 'btn_settings_input',
+    labelKey: 'mc_settings_picker_room_only',
+    tipKey: 'mc_settings_picker_room_only_desc',
+    control: 'pill',
+    alias: 'emote picker here room only channel globals hide search results 7tv bttv ffz catalog',
+  },
+  {
     key: 'timestamps',
     basic: true, // day-one row — shows in the default (basic) settings view
     type: 'bool',

@@ -27,7 +27,7 @@ function mcSaveSources() {
 // heatsync's catalog search (catalog-search.js) and by nothing else.
 const MC_REMOTE_SOURCES = ['7tv', 'bttv', 'ffz', 'hs']
 function mcHasExternalSource() {
-  return MC_REMOTE_SOURCES.some((s) => mcPickerSources.has(s))
+  return !mcRoomOnly() && MC_REMOTE_SOURCES.some((s) => mcPickerSources.has(s))
 }
 
 // Which third-party provider (7tv/bttv/ffz) wins a same-name collision within
@@ -103,7 +103,8 @@ function mcRerenderSearch(query) {
   // what typing the word sends. Every other picture the providers returned follows in their own
   // order (the provider setting first, 'hs' last): the picker is where another KEKW is picked.
   const found = []
-  for (const p of [...emoteProviderOrder(emoteProviderPriority), 'hs']) {
+  const roomOnly = mcRoomOnly()
+  for (const p of roomOnly ? [] : [...emoteProviderOrder(emoteProviderPriority), 'hs']) {
     if (!mcPickerSources.has(p)) continue
     if (mcProviderLastQuery[p] !== query) continue
     // source tracks the emote's real provider (r.provider), which equals the bucket key p for
@@ -112,7 +113,7 @@ function mcRerenderSearch(query) {
   }
   // the spelling as typed leads its case twin; provider caches stay keyed by the lowercased query
   const typed = mcCurrentTyped.toLowerCase() === query ? mcCurrentTyped : query
-  const entries = lawPickerSearch(typed, found, mcExactMatch, mcPickerSources).map((e) => {
+  const entries = lawPickerSearch(typed, found, mcExactMatch, roomOnly ? null : mcPickerSources, roomOnly).map((e) => {
     if (!e.remote) return { name: e.name, emote: e.raw, group: e.group }
     // state='remote': an unowned result. A click picks it for this message; the send adds it to
     // your set. Every upload is its own tile, told apart by id.
@@ -141,7 +142,9 @@ function mcRerenderSearch(query) {
   const sameQuery = query === _mcSearchRenderedQuery
   const prevScroll = grid.scrollTop
   _mcSearchRenderedQuery = query
-  grid.innerHTML = renderEmoteSections(sections, mcEmptyMsg(query, mcPickerSources), { search: true })
+  // "no matches" never waits on a provider that here has switched off
+  const asked = roomOnly ? new Set() : mcPickerSources
+  grid.innerHTML = renderEmoteSections(sections, mcEmptyMsg(query, asked), { search: true })
   // `[ load more ]` tile while any enabled provider still has pages to fetch.
   // Suppressed in exact mode: deeper pages only yield more same-name dups that
   // collapse to the tiles already shown, so paging would just burn round-trips
@@ -149,6 +152,7 @@ function mcRerenderSearch(query) {
   const canLoadMore =
     entries.length > 0 &&
     !mcExactMatch &&
+    !roomOnly &&
     MC_REMOTE_SOURCES.some((p) => mcPickerSources.has(p) && !mcProviderExhausted[p])
   if (canLoadMore) {
     const more = document.createElement('button')
@@ -296,7 +300,7 @@ function mcResetProvider(p) {
 // the provider is exhausted, so a load-more burst or rapid clicks can't pile
 // up duplicate requests.
 function mcFetchProviderPage(p, q) {
-  if (!q || !mcPickerSources.has(p) || mcProviderExhausted[p] || mcProviderInFlight[p]) return
+  if (!q || mcRoomOnly() || !mcPickerSources.has(p) || mcProviderExhausted[p] || mcProviderInFlight[p]) return
   const page = mcProviderPage[p] + 1
   const ac = new AbortController()
   _mcProviderAborts[p] = ac
@@ -1272,9 +1276,18 @@ function showEmotePicker(tab = null) {
     exactBtn.title = t('mc_emo_exact_title')
     exactBtn.type = 'button'
     chipBar.appendChild(exactBtn)
+    // "here": only what works in this room without a pick (setting pickerRoomOnly, alt+h). It takes the
+    // provider chips away while it is on, so what it hides has no switch left to look broken
+    const hereBtn = document.createElement('button')
+    hereBtn.className = 'hs-mc-here-chip'
+    hereBtn.textContent = t('mc_emote_here')
+    hereBtn.title = t('mc_emo_here_title')
+    hereBtn.type = 'button'
+    chipBar.appendChild(hereBtn)
+    mcPaintRoomOnly(chipBar)
     // Clicking a chip blurs the search input; preventDefault keeps focus.
     chipBar.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.hs-mc-src-chip, .hs-mc-exact-chip')) e.preventDefault()
+      if (e.target.closest('.hs-mc-src-chip, .hs-mc-exact-chip, .hs-mc-here-chip')) e.preventDefault()
     })
     searchWrap.appendChild(chipBar)
   }
@@ -1296,6 +1309,11 @@ function showEmotePicker(tab = null) {
       if (mcHasExternalSource()) mcTriggerProviderSearches(q)
       rerenderSearch(q)
     })
+  })
+
+  picker.querySelector('.hs-mc-here-chip')?.addEventListener('click', (e) => {
+    e.stopPropagation()
+    mcToggleRoomOnly()
   })
 
   // Exact-match chip — client-side filter, no refetch (results already cached).

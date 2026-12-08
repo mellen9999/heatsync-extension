@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "exakt"
   },
+  "mc_emote_here": {
+    "message": "här"
+  },
   "mc_emote_in_set": {
     "message": "i ditt set"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "tab på ett ord visar matchande emotes i en lista ovanför inmatningsfältet. pilarna väljer, tab eller enter infogar, esc stänger. av fyller i direkt i texten"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "väljare: bara det här rummets emotes"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "emote-väljaren visar bara rummets emotes, globala och dina egna, utan sökresultat från 7tv, bttv eller ffz. tab-komplettering är oförändrad"
   },
   "mc_settings_colon_list": {
     "message": "`:`-listan visar"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "bara exakt namnträff"
+  },
+  "mc_emo_here_title": {
+    "message": "bara emotes som fungerar i det här rummet (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "expandera"

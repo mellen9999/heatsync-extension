@@ -279,7 +279,8 @@
     .hs-mc-src-chip:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; }
     /* Exact-match filter chip — orange (HeatSync) accent, distinct from the
        brand-colored provider chips. Same square metrics. */
-    .hs-mc-exact-chip {
+    .hs-mc-exact-chip,
+    .hs-mc-here-chip {
       background: transparent;
       border: 1px solid #ffffff;
       color: #fff;
@@ -294,8 +295,12 @@
       letter-spacing: 1px;
       transition: none;
     }
-    .hs-mc-exact-chip.active { background: #fff; color: #000; border-color: #fff; }
-    .hs-mc-exact-chip:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; }
+    .hs-mc-exact-chip.active,
+    .hs-mc-here-chip.active { background: #fff; color: #000; border-color: #fff; }
+    /* "here" is on: the provider chips have nothing left to filter */
+    .hs-mc-room-only .hs-mc-src-chip { display: none; }
+    .hs-mc-exact-chip:hover,
+    .hs-mc-here-chip:hover { background: #fff !important; color: #000 !important; border-color: #fff !important; }
     /* Load-more tile — full-width square action at the tail of search results
        to fetch the next page from each provider. */
     .hs-mc-load-more {

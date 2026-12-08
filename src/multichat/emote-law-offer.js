@@ -343,10 +343,12 @@ function lawChipOn(source, chips) {
  * @param {boolean} exact keep only names equal to the query (any case)
  * @param {Set<string>|null} [chips] the source chips that are ON (7tv/bttv/ffz/hs); a tile whose provider has a chip
  *   that is off is hidden, local or remote, any section. no chip (twitch, kick, youtube, emoji) always shows; null = no chips
+ * @param {boolean} [roomOnly] the picker's "here" switch: only what works in this room without a pick (the room's,
+ *   the globals, yours); every catalog tile (a search result, a season's fetched picture) is dropped
  * @returns {Array<{name:string, raw:object, remote:boolean, group:string}>} `raw` is the cache's own entry, or
  *   the hit ({ url, source, id, zeroWidth }) when `remote`
  */
-function lawPickerSearch(typed, found, exact, chips = null) {
+function lawPickerSearch(typed, found, exact, chips = null, roomOnly = false) {
   const q = typed.toLowerCase()
   const catalog = []
   for (const it of found) {
@@ -359,6 +361,7 @@ function lawPickerSearch(typed, found, exact, chips = null) {
   const add = (e, remote, group) => {
     const pic = `${e.name}\n${_acPicKey(e.raw.url)}`
     if (have.has(pic) || (exact && e.name.toLowerCase() !== q) || lawTileHidden(e.name, e.raw)) return
+    if (roomOnly && remote) return
     if (chips && !lawChipOn(e.raw.source, chips)) return
     have.add(pic)
     out.push({ name: e.name, raw: e.raw, remote, group })

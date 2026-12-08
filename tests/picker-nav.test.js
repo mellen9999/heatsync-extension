@@ -34,6 +34,7 @@ const STUBBED = [
   'stopPredictionPoll',
   'resizeWatched',
   'resizeFired',
+  'mcToggleRoomOnly',
 ]
 const realGlobals = new Map(STUBBED.filter((k) => k in globalThis).map((k) => [k, globalThis[k]]))
 afterAll(() => {
@@ -733,5 +734,51 @@ describe('picker markup and wiring', () => {
 
   test('the module is in the bundle', () => {
     expect(read('build.js')).toMatch(/'picker-nav\.js'/)
+  })
+})
+
+// ---------------------------------------------------------------- alt+h, the "here" switch
+
+describe('alt+h in the search box', () => {
+  beforeEach(() => {
+    standardGrid()
+    globalThis.mcToggleRoomOnly = () => calls.push('toggle-room-only')
+  })
+
+  test('flips the switch and swallows the key', () => {
+    const e = key(input, 'h', { altKey: true, code: 'KeyH' })
+    hsPickerKey(e)
+    expect(calls).toEqual(['toggle-room-only'])
+    expect(e.defaultPrevented).toBe(true)
+  })
+
+  test('the layout does not matter: the key is the physical H', () => {
+    hsPickerKey(key(input, '˙', { altKey: true, code: 'KeyH' }))
+    expect(calls).toEqual(['toggle-room-only'])
+  })
+
+  test('plain h types, and h with ctrl / meta / shift is not the switch', () => {
+    for (const extra of [
+      {},
+      { ctrlKey: true },
+      { metaKey: true },
+      { altKey: true, shiftKey: true },
+      { altKey: true, ctrlKey: true },
+    ]) {
+      const e = key(input, 'h', { code: 'KeyH', ...extra })
+      hsPickerKey(e)
+      expect(e.defaultPrevented).toBe(false)
+    }
+    expect(calls).toEqual([])
+  })
+
+  test('another alt key is not it', () => {
+    hsPickerKey(key(input, 'e', { altKey: true, code: 'KeyE' }))
+    expect(calls).toEqual([])
+  })
+
+  test('mid-composition it does nothing', () => {
+    hsPickerKey(key(input, 'h', { altKey: true, code: 'KeyH', isComposing: true }))
+    expect(calls).toEqual([])
   })
 })

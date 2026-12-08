@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "정확히"
   },
+  "mc_emote_here": {
+    "message": "여기"
+  },
   "mc_emote_in_set": {
     "message": "내 세트에 있음"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "단어에서 tab을 누르면 일치하는 이모트를 입력창 위 목록으로 보여줘요. 화살표로 고르고, tab이나 enter로 넣고, esc로 닫아요. 끄면 그 자리에서 바로 완성해요"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "선택기: 이 방의 이모트만"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "이모트 선택기에 이 방의 이모트, 글로벌, 내 이모트만 보입니다. 7tv, bttv, ffz 검색 결과는 나오지 않습니다. tab 자동완성은 그대로입니다"
   },
   "mc_settings_colon_list": {
     "message": "`:` 목록 표시"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "이름이 정확히 같은 것만"
+  },
+  "mc_emo_here_title": {
+    "message": "이 방에서 쓸 수 있는 이모트만 (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "펼치기"

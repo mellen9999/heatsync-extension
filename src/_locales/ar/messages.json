@@ -936,6 +936,9 @@
   "mc_emote_exact": {
     "message": "مطابق"
   },
+  "mc_emote_here": {
+    "message": "هنا"
+  },
   "mc_emote_in_set": {
     "message": "في مجموعتك"
   },
@@ -1145,6 +1148,12 @@
   },
   "mc_settings_tab_list_desc": {
     "message": "الضغط على tab فوق كلمة يعرض الإيموتات المطابقة في قائمة فوق حقل الكتابة. الأسهم للاختيار، tab أو enter للإدراج، esc للإغلاق. عند الإيقاف يكمل الكلمة مباشرة"
+  },
+  "mc_settings_picker_room_only": {
+    "message": "المحدد: إيموجي هذه الغرفة فقط"
+  },
+  "mc_settings_picker_room_only_desc": {
+    "message": "يعرض محدد الإيموجي إيموجي هذه الغرفة والعامة وإيموجيك فقط، بدون نتائج بحث 7tv أو bttv أو ffz. إكمال tab لا يتغير"
   },
   "mc_settings_colon_list": {
     "message": "قائمة `:` تعرض"
@@ -5449,6 +5458,9 @@
   },
   "mc_emo_exact_title": {
     "message": "تطابق الاسم تمامًا فقط"
+  },
+  "mc_emo_here_title": {
+    "message": "الإيموجي التي تعمل في هذه الغرفة فقط (alt+h)"
   },
   "mc_emo_stack_expand": {
     "message": "توسيع"

@@ -3,11 +3,14 @@
 // (`chat:origin`) when a new one lands; the background relays it here and seeds a
 // channel's last 24h. A line whose id is in the set wears [H]: born [H] when it
 // renders after the origin is known, flipped in place when the origin arrives
-// after the row is on screen ([T]/[K]/[Y] -> [H] is the only legal mark change).
+// after the row is on screen. [H] means the same to the sender as to everyone else: the server will
+// record it. A line of yours whose claim the server refused (signed out, or a 401 on the POST) keeps
+// its platform tag, and one already marked [H] takes the mark back; only its send id stays, for the fold.
 // Keyed by id, NEVER by text: someone else's "gm" is not yours.
 
 const HS_ORIGIN_CAP = 20000
 const hsOriginIds = new Map() // `${platform}:${id}` -> sendId ('' when none)
+const hsOriginLocal = new Set() // keys of lines only THIS screen knows are ours: they fold by send id, never wear [H]
 const hsOriginSeeded = {} // platform -> Map(channel -> time it may be asked again; Infinity once seeded or in flight)
 
 function hsOriginPlat(p) {
@@ -26,9 +29,11 @@ function hsYtSupersedes(claimedBy, echoId) {
   return !hsYtRealId(claimedBy) && hsYtRealId(echoId)
 }
 
-function hsOriginNote(platform, id, sendId) {
+function hsOriginNote(platform, id, sendId, local) {
   if (!id) return
   const key = `${hsOriginPlat(platform)}:${id}`
+  // the server's own word (seed, live origin) clears a local-only claim
+  hsOriginLocal[local ? 'add' : 'delete'](key)
   const had = hsOriginIds.get(key)
   if (had === undefined && hsOriginIds.size >= HS_ORIGIN_CAP) hsOriginIds.delete(hsOriginIds.keys().next().value)
   // a send id once known is never lost to a later word of the same origin that carries none
@@ -82,6 +87,7 @@ function hsOriginStamp(m) {
       if (sid) m.hsSendId = sid
     }
   }
+  if (m.hsOrigin && hsOriginLocal.has(`${plat}:${m.id}`)) m.hsOrigin = false // refused or signed out: folds, wears no [H]
   // a youtube row's `channel` is a twitch/kick hint or a literal: its origins key rides on originKey
   const rawCh = plat === 'youtube' ? m.originKey : m.channel
   const ch = rawCh ? String(rawCh).toLowerCase().replace(/^@/, '') : ''
@@ -183,12 +189,13 @@ function hsWitnessRefs(platform, text) {
 }
 function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
   if (!messageId || !sendId || hsWitnessed.has(messageId)) return
-  // known here the moment the line is proven ours: the fold does not wait for the server's word
-  hsOriginNote(platform, messageId, sendId)
+  // known here the moment the line is proven ours: the fold does not wait for the server's word.
+  // Known signed out, the server will only answer 401 and record nothing: the line folds but wears no [H]
+  // (and there is nothing to say: the line's picks ride its ticket)
+  const out = typeof hsAuthToken !== 'undefined' && hsAuthToken === false
+  hsOriginNote(platform, messageId, sendId, out)
   hsOriginRepaint()
-  if (!channel) return
-  // known signed out: the server would only answer 401, and there is nothing to say (the line's picks ride its ticket)
-  if (typeof hsAuthToken !== 'undefined' && hsAuthToken === false) return
+  if (!channel || out) return
   hsWitnessed.add(messageId)
   if (hsWitnessed.size > 500) hsWitnessed.delete(hsWitnessed.values().next().value)
   Promise.resolve(
@@ -208,6 +215,8 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
     }),
   )
     .then((res) => {
+      // a refused claim is taken back: the line goes on wearing its platform tag, as everyone else sees it
+      if (res?.ok === false) hsOriginNote(platform, messageId, sendId, true), hsOriginRepaint()
       // told only to a session that was signed in and was refused: the one who is signed out already knows
       if (res?.ok === false && res.status === 401 && typeof hsAuthToken !== 'undefined' && hsAuthToken)
         hsSignedOutNotice()
@@ -239,8 +248,8 @@ function hsKickSendAck(slug, ack, sendId, text) {
 }
 
 // the one DOM patch for "this row is [H] now": the mark span's class, colour, text
-function hsMarkBadgeHeatsync(pb) {
-  const hm = platformMark('heatsync')
+function hsMarkBadgeHeatsync(pb, plat = 'heatsync') {
+  const hm = platformMark(plat)
   pb.className = `hs-mc-platform-badge hs-mc-pb-${hm.cls}`
   pb.style.color = hm.color
   pb.textContent = hm.label
@@ -260,9 +269,9 @@ function hsOriginRepaint() {
     if (!m) continue
     const was = m.hsOrigin
     hsOriginStamp(m)
-    if (m.hsOrigin && !was) {
+    if (!m.hsOrigin !== !was) {
       const pb = div.querySelector('.hs-mc-platform-badge')
-      if (pb) hsMarkBadgeHeatsync(pb)
+      if (pb) hsMarkBadgeHeatsync(pb, m.hsOrigin ? 'heatsync' : m.sentHost || m.platform || 'twitch')
     }
     if (m.hsSendId) {
       if (sends.has(m.hsSendId)) twice = true

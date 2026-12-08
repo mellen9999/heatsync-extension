@@ -9,6 +9,7 @@
 - **zebra stripes are off by default** — turn them on in settings if you want them.
 
 ### fixed
+- **[H] only when it is true** — signed out, your own lines no longer show [H] on your screen when nobody else sees it.
 - **catalog picks ship** — a 7tv, bttv or ffz pick sent through tab, the picker or an overlay keeps its emote.
 - **signed-out picks survive a slow answer** — a late reply still lands on your next line.
 - **a dropped login says so at once** — you get the log-in button right away, not after a quiet wait.

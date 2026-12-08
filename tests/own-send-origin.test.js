@@ -180,3 +180,45 @@ test('signed out: no origin POST and no notice; the stamp stays local; not-yet-r
     delete globalThis.hsAuthToken
   }
 })
+
+// dongblob, 2026-12-07: signed out, his own screen wore [H] for lines the server never recorded. [H] means the
+// same to the sender as to everyone else: the server will record it.
+test('signed out: the own echo keeps its platform tag but still carries the send id for the fold', () => {
+  const keep = globalThis.hsAuthToken
+  globalThis.hsAuthToken = false
+  try {
+    lib.hsWitnessOwnEcho('twitch', 'room', 'so-1', 'send-so')
+    const m = { id: 'so-1', platform: 'twitch', text: 'gm' }
+    expect(lib.hsOriginStamp(m)).toBe(false)
+    expect(m.hsOrigin).toBeFalsy()
+    expect(m.hsSendId).toBe('send-so')
+    expect(sent).toEqual([])
+    // the server's own word later (another device, a seed) makes it [H] for real
+    lib.hsOriginNote('twitch', 'so-1', 'send-so')
+    expect(lib.hsOriginStamp(m)).toBe(true)
+  } finally {
+    globalThis.hsAuthToken = keep
+  }
+})
+
+test('signed in: an accepted claim wears [H]; a refused one (401) takes it back', async () => {
+  const keep = [globalThis.safeSendMessage, globalThis.hsAuthToken]
+  globalThis.hsAuthToken = true
+  try {
+    globalThis.safeSendMessage = () => Promise.resolve({ ok: true })
+    lib.hsWitnessOwnEcho('kick', 'room', 'si-ok', 'send-ok')
+    await new Promise((r) => setImmediate(r))
+    const ok = { id: 'si-ok', platform: 'kick', text: 'gm' }
+    expect(lib.hsOriginStamp(ok)).toBe(true)
+
+    globalThis.safeSendMessage = () => Promise.resolve({ ok: false, status: 401, error: 'Unauthorized' })
+    lib.hsWitnessOwnEcho('kick', 'room', 'si-401', 'send-401')
+    expect(lib.hsOriginStamp({ id: 'si-401', platform: 'kick' })).toBe(true) // claimed until the server answers
+    await new Promise((r) => setImmediate(r))
+    const no = { id: 'si-401', platform: 'kick', text: 'gm' }
+    expect(lib.hsOriginStamp(no)).toBe(false)
+    expect(no.hsSendId).toBe('send-401') // still folds by send id
+  } finally {
+    ;[globalThis.safeSendMessage, globalThis.hsAuthToken] = keep
+  }
+})

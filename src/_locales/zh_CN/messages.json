@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "交替行背景色"
   },
+  "mc_settings_page_bg": {
+    "message": "页面背景"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "聊天背后显示 twitch、kick 或 youtube 自带的背景，而不是黑色"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "空闲时隐藏输入栏"
   },

@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "alternating na row shading"
   },
+  "mc_settings_page_bg": {
+    "message": "background ng pahina"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "ipakita ang sariling background ng twitch, kick o youtube sa likod ng chat sa halip na itim"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "itinatago ang input bar kapag idle"
   },

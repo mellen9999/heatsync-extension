@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "skiftende række-skyggelægning"
   },
+  "mc_settings_page_bg": {
+    "message": "sidebaggrund"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "vis twitch, kick eller youtubes egen baggrund bag chatten i stedet for sort"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "skjuler inputlinjen ved inaktivitet"
   },

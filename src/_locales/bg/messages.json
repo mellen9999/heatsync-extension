@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "редуващо се засенчване на редове"
   },
+  "mc_settings_page_bg": {
+    "message": "фон на страницата"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "показвай собствения фон на twitch, kick или youtube зад чата вместо черен"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "скрива лентата при бездействие"
   },

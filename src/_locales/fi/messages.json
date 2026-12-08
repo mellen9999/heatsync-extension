@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "vuorotteleva rivien varjostus"
   },
+  "mc_settings_page_bg": {
+    "message": "sivun tausta"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "näytä twitchin, kickin tai youtuben oma tausta chatin takana mustan sijaan"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "piilottaa syöttöpalkin käyttämättömänä"
   },

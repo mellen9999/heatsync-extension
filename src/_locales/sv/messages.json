@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "växlande radskuggning"
   },
+  "mc_settings_page_bg": {
+    "message": "sidbakgrund"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "visa twitchs, kicks eller youtubes egen bakgrund bakom chatten i stället för svart"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "döljer inmatningsfältet vid inaktivitet"
   },

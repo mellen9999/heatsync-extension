@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "交互の行シェーディング"
   },
+  "mc_settings_page_bg": {
+    "message": "ページの背景"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "黒の代わりに、twitch・kick・youtube自身の背景をチャットの後ろに表示"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "非アクティブ時に入力バーを隠す"
   },

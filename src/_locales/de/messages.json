@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "wechselnde Zeilenschattierung"
   },
+  "mc_settings_page_bg": {
+    "message": "seitenhintergrund"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "zeig statt schwarz den eigenen hintergrund von twitch, kick oder youtube hinter dem chat"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "blendet Eingabeleiste bei Inaktivität aus"
   },

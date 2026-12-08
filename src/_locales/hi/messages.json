@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "वैकल्पिक पंक्ति छायांकन"
   },
+  "mc_settings_page_bg": {
+    "message": "पेज की पृष्ठभूमि"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "काले की जगह चैट के पीछे twitch, kick या youtube की अपनी पृष्ठभूमि दिखाओ"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "निष्क्रिय होने पर इनपुट बार छुपाता है"
   },

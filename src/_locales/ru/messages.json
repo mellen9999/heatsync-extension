@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "чередующаяся заливка строк"
   },
+  "mc_settings_page_bg": {
+    "message": "фон страницы"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "показывать за чатом собственный фон twitch, kick или youtube вместо чёрного"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "скрывает строку ввода при бездействии"
   },

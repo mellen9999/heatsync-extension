@@ -448,6 +448,12 @@
   "mc_settings_zebra_desc": {
     "message": "alternating row shading"
   },
+  "mc_settings_page_bg": {
+    "message": "page background"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "show twitch, kick or youtube's own background behind chat instead of black"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "hides input bar when idle"
   },

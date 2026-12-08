@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "교번 행 음영"
   },
+  "mc_settings_page_bg": {
+    "message": "페이지 배경"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "검정 대신 twitch, kick, youtube 자체 배경을 채팅 뒤에 표시"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "비활성 시 입력 바 숨김"
   },

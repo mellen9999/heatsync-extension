@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "striedajúce sa tieňovanie riadkov"
   },
+  "mc_settings_page_bg": {
+    "message": "pozadie stránky"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "za chatom ukáž vlastné pozadie twitchu, kicku alebo youtube namiesto čiernej"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "skryje vstupnú lištu pri nečinnosti"
   },

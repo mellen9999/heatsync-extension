@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "εναλλακτική σκίαση γραμμών"
   },
+  "mc_settings_page_bg": {
+    "message": "φόντο σελίδας"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "δείξε το δικό του φόντο του twitch, kick ή youtube πίσω από το chat αντί για μαύρο"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "αποκρύπτει τη γραμμή εισαγωγής σε αδράνεια"
   },

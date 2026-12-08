@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "bayangan baris bergantian"
   },
+  "mc_settings_page_bg": {
+    "message": "latar halaman"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "tampilkan latar twitch, kick, atau youtube sendiri di belakang chat, bukan hitam"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "menyembunyikan bilah masukan saat tidak aktif"
   },

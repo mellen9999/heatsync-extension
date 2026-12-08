@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "naprzemienne cieniowanie wierszy"
   },
+  "mc_settings_page_bg": {
+    "message": "tło strony"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "pokazuj za czatem własne tło twitcha, kicka lub youtube zamiast czerni"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "ukrywa pasek wprowadzania przy bezczynności"
   },

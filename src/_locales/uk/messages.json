@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "чергуване затінення рядків"
   },
+  "mc_settings_page_bg": {
+    "message": "тло сторінки"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "показувати за чатом власне тло twitch, kick або youtube замість чорного"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "ховає рядок введення при бездіяльності"
   },

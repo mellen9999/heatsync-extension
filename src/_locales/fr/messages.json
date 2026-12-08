@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "ombrage alterné des lignes"
   },
+  "mc_settings_page_bg": {
+    "message": "fond de la page"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "affiche le fond propre de twitch, kick ou youtube derrière le chat au lieu du noir"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "masque la barre de saisie en inactivité"
   },

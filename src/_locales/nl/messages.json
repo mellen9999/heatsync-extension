@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "afwisselende rijschaduw"
   },
+  "mc_settings_page_bg": {
+    "message": "paginaachtergrond"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "toon de eigen achtergrond van twitch, kick of youtube achter de chat in plaats van zwart"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "verbergt invoerbalk bij inactiviteit"
   },

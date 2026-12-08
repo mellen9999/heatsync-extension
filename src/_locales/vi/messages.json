@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "tô màu xen kẽ các hàng"
   },
+  "mc_settings_page_bg": {
+    "message": "nền trang"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "hiện nền riêng của twitch, kick hoặc youtube sau khung chat thay vì màu đen"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "ẩn thanh nhập khi không hoạt động"
   },

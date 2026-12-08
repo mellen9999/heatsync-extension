@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "felváltva sorárnyékolás"
   },
+  "mc_settings_page_bg": {
+    "message": "oldal háttere"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "fekete helyett a twitch, kick vagy youtube saját hátterét mutatja a chat mögött"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "inaktivitáskor elrejti a beviteli sávot"
   },

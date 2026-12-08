@@ -1,0 +1,12 @@
+    /* hs_page_bg on (html.hs-page-bg, worn only over a dark host): the chat surfaces stop painting black so the host's
+       own background shows. Only the backdrops: menus, cards, popovers, filled rows and name cutouts keep their
+       solid black. A composer bar or field in a state (resub, quote, watch streak) keeps its own fill. */
+    html.hs-page-bg #hs-mc-container,
+    html.hs-page-bg #hs-mc-overlay,
+    html.hs-page-bg #hs-mc-messages,
+    html.hs-page-bg #hs-mc-tabbar,
+    html.hs-page-bg #hs-mc-inputbar:not([class*="hs-mc-"]),
+    html.hs-page-bg #hs-mc-input:not([class*="hs-mc-"]),
+    html.hs-page-bg .hs-native-hidden {
+      background: transparent !important;
+    }

@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "הצללת שורות לסירוגין"
   },
+  "mc_settings_page_bg": {
+    "message": "רקע העמוד"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "הצג את הרקע של twitch, kick או youtube מאחורי הצ'אט במקום שחור"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "מסתיר את שורת הקלט בחוסר פעילות"
   },

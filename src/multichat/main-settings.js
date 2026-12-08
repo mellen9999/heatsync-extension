@@ -503,6 +503,7 @@ const _RUNTIME_BRIDGE = {
 const _APPLIERS = {
   rebuildInput: () => rebuildInput(),
   spellcheck: (v) => hsApplySpellcheck(v),
+  pageBg: (v) => hsApplyPageBg(v),
   // turned on: the season's copies of every built room's names are asked for now
   holidayWarm: (v) => v && lawWarmAllRooms(),
   pickerRoomOnly: () => mcApplyRoomOnly(),

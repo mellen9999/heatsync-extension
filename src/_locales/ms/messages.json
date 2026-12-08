@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "bayangan baris bergilir"
   },
+  "mc_settings_page_bg": {
+    "message": "latar halaman"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "tunjuk latar twitch, kick atau youtube sendiri di belakang sembang, bukan hitam"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "menyembunyikan bar input ketika tidak aktif"
   },

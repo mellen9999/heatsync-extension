@@ -264,8 +264,10 @@ declare const hashPaintSpec: typeof import('../../src/lib/paint-spec.js').hashPa
 declare const heldPick: typeof import('../../src/lib/emote-refs.js').heldPick
 declare const historyWentLiveEvent: typeof import('../../src/multichat/stream-line-ids.js').historyWentLiveEvent
 declare const hsAnyChannelEmotes: typeof import('../../src/multichat/emotes.js').hsAnyChannelEmotes
+declare const hsApplyPageBg: typeof import('../../src/multichat/page-bg.js').hsApplyPageBg
 declare const hsApplySpellcheck: typeof import('../../src/multichat/composer-attrs.js').hsApplySpellcheck
 declare const hsBadgeTitle: typeof import('../../src/multichat/badges.js').hsBadgeTitle
+declare const hsBgLuma: typeof import('../../src/multichat/page-bg.js').hsBgLuma
 declare const hsCardAccountAge: typeof import('../../src/lib/card-time.js').hsCardAccountAge
 declare const hsCardErrorModel: typeof import('../../src/lib/card-model.js').hsCardErrorModel
 declare const hsCardHotkeySplit: typeof import('../../src/lib/card-time.js').hsCardHotkeySplit
@@ -285,6 +287,7 @@ declare const hsGifTabHtml: typeof import('../../src/multichat/gifs.js').hsGifTa
 declare const hsGifTileHtml: typeof import('../../src/multichat/gifs.js').hsGifTileHtml
 declare const hsHeldRows: typeof import('../../src/multichat/hs-origins.js').hsHeldRows
 declare const hsHoldOwnEcho: typeof import('../../src/multichat/hs-origins.js').hsHoldOwnEcho
+declare const hsHostIsDark: typeof import('../../src/multichat/page-bg.js').hsHostIsDark
 declare const hsKickSendAck: typeof import('../../src/multichat/hs-origins.js').hsKickSendAck
 declare const hsLeaveGifTab: typeof import('../../src/multichat/gifs.js').hsLeaveGifTab
 declare const hsListboxHide: typeof import('../../src/multichat/composer-attrs.js').hsListboxHide

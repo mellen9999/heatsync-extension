@@ -4,6 +4,7 @@
 
 ### added
 - **follow people without an account** — kept on this browser, moved to your account when you sign in. your feed shows their posts either way.
+- settings › page background: chat shows the site's own background instead of black
 
 ### fixed
 - **the feed holds your place** — scrolling up past a video or link in the feed no longer snaps you back to the top when a post, a heat change or a refresh lands.

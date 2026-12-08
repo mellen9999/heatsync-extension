@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "เงาแถวสลับกัน"
   },
+  "mc_settings_page_bg": {
+    "message": "พื้นหลังหน้าเว็บ"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "แสดงพื้นหลังของ twitch, kick หรือ youtube เองหลังแชทแทนสีดำ"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "ซ่อนแถบป้อนข้อความเมื่อไม่ได้ใช้งาน"
   },

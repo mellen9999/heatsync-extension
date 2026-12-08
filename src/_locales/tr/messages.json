@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "dönüşümlü satır gölgelendirme"
   },
+  "mc_settings_page_bg": {
+    "message": "sayfa arka planı"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "siyah yerine twitch, kick veya youtube'un kendi arka planını sohbetin arkasında göster"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "boştayken giriş çubuğunu gizler"
   },

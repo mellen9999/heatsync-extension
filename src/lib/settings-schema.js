@@ -362,6 +362,25 @@ const SETTINGS = [
     migrate: 'zebraOff_v1',
   },
   {
+    // Off: the chat paints ANSI black, as always. On: the overlay stops painting its own backdrop so
+    // the host page's own dark theme shows through (no gray of ours). A light host falls back to
+    // black. Per browser: a look for this screen, not a preference the other clients carry.
+    key: 'hs_page_bg',
+    basic: true,
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'display',
+    section: 'chat messages',
+    sectionKey: 'lib_sec_chat_messages',
+    labelKey: 'mc_settings_page_bg',
+    tipKey: 'mc_settings_page_bg_desc',
+    control: 'pill',
+    alias: 'background bg gray grey black twitch color oled',
+    apply: 'pageBg',
+    applyOnLoad: true,
+  },
+  {
     key: 'hoverReply',
     type: 'bool',
     default: true,

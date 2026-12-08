@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "vekslende radskygge"
   },
+  "mc_settings_page_bg": {
+    "message": "sidebakgrunn"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "vis twitch, kick eller youtubes egen bakgrunn bak chatten i stedet for svart"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "skjuler inndatalinjen ved inaktivitet"
   },

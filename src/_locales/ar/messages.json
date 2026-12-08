@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "تظليل صفوف متناوب"
   },
+  "mc_settings_page_bg": {
+    "message": "خلفية الصفحة"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "اعرض خلفية تويتش أو كيك أو يوتيوب نفسها خلف الدردشة بدل الأسود"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "يخفي شريط الإدخال عند الخمول"
   },

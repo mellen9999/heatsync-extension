@@ -447,6 +447,12 @@
   "mc_settings_zebra_desc": {
     "message": "sombreado alternado de filas"
   },
+  "mc_settings_page_bg": {
+    "message": "fondo de la página"
+  },
+  "mc_settings_page_bg_desc": {
+    "message": "muestra el fondo propio de twitch, kick o youtube detrás del chat en vez de negro"
+  },
   "mc_settings_auto_hide_desc": {
     "message": "oculta la barra de entrada al estar inactivo"
   },

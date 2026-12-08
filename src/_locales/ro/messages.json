@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "asta cere un cont heatsync: conectează-te la heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "fără cont limita este de 200 de urmăriri"
   }
 }

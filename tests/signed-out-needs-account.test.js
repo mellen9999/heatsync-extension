@@ -26,7 +26,7 @@ function followRig(resp, auth = true) {
   const drawn = []
   const fn = new Function(
     'env',
-    `const { apiFetch, showToast, t, hsAuthToken, renderProfileCardView, _patchProfileCacheRel, safeSendMessage } = env
+    `const { apiFetch, showToast, t, hsAuthToken, renderProfileCardView, _patchProfileCacheRel, safeSendMessage, hsLocalFollowMode } = env
 let activeProfileCard = env.card
 ${HELPERS}
 ${FOLLOW}
@@ -43,6 +43,7 @@ return pcToggleFollow`,
     renderProfileCardView: () => drawn.push(card.data.relationship.youFollow),
     _patchProfileCacheRel: () => {},
     safeSendMessage: () => {},
+    hsLocalFollowMode: () => false,
   })
   return { follow: fn, toasts, asked, card, drawn }
 }

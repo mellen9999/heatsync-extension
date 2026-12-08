@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "việc này cần tài khoản heatsync: đăng nhập tại heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "không có tài khoản, giới hạn là 200 lượt theo dõi"
   }
 }

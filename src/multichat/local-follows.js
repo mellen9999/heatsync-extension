@@ -1,0 +1,63 @@
+// Signed out, a follow lives on this browser (lib/local-follows.js). This is the page's side: a copy of the
+// list held in memory so a card or a menu can ask "do I follow them" without waiting on storage, and the one
+// place a follow or an unfollow is written when there is no account.
+let hsLocalFollows = []
+let _hsLocalFollowsWatching = false
+
+/** true only when the login is known gone: null (still being read) keeps the account path */
+function hsLocalFollowMode() {
+  return typeof hsAuthToken !== 'undefined' && hsAuthToken === false
+}
+
+function hsLocalFollowing(id) {
+  return !!id && hsLocalFollows.some((e) => e.id === id)
+}
+
+async function hsLocalFollowsLoad() {
+  hsLocalFollows = await lfRead(api.storage.local)
+  return hsLocalFollows
+}
+
+/** start keeping the copy fresh: a follow made in another tab shows here, and the feed asks again */
+function hsLocalFollowsInit() {
+  hsLocalFollowsLoad().catch(() => {})
+  if (_hsLocalFollowsWatching) return
+  _hsLocalFollowsWatching = true
+  const c = /** @type {any} */ (cleanup)
+  c.addListener(api.storage.onChanged, (changes, area) => {
+    if (area !== 'local' || !changes[LF_KEY]) return
+    hsLocalFollows = lfClean(changes[LF_KEY].newValue)
+    feedLoaded = false
+  })
+}
+
+/** a card's profile, with its follow state read from the local list when signed out (the server answers none) */
+function hsLocalFollowOverlay(profile) {
+  if (!hsLocalFollowMode() || !profile?.id) return profile
+  const on = hsLocalFollowing(profile.id)
+  profile.relationship = { ...(profile.relationship || {}), youFollow: on, isFollowing: on }
+  return profile
+}
+
+/** follow or unfollow with no account. 'ok' | 'full' | 'error' */
+async function hsLocalFollowSet(id, username, want) {
+  const store = api.storage.local
+  if (!want) {
+    const ok = await lfRemove(store, id)
+    if (ok) hsLocalFollows = hsLocalFollows.filter((e) => e.id !== id)
+    return ok ? 'ok' : 'error'
+  }
+  const r = await lfAdd(store, id, username)
+  if (r === 'added') hsLocalFollows = [...hsLocalFollows, { id, username: String(username || '') }]
+  return r === 'added' || r === 'have' ? 'ok' : r
+}
+
+/** the feed signed out: the followed authors' posts by time, no login. Nobody followed: an empty page, so
+ *  the caller's hot fallback fills the tab. */
+async function hsLocalFeedFetch(cursor) {
+  if (!cursor) await hsLocalFollowsLoad()
+  if (!hsLocalFollows.length) return { ok: true, data: { messages: [] } }
+  const authors = hsLocalFollows.map((e) => encodeURIComponent(e.id)).join(',')
+  const more = cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
+  return apiFetch(`/api/messages?authors=${authors}&sort=time&limit=30${more}`, { auth: false })
+}

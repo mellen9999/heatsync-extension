@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "serve un account heatsync: accedi su heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "il limite senza account è 200 seguiti"
   }
 }

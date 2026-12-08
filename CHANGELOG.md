@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### added
+- **follow people without an account** — kept on this browser, moved to your account when you sign in. your feed shows their posts either way.
+
 ### fixed
 - **the feed holds your place** — scrolling up past a video or link in the feed no longer snaps you back to the top when a post, a heat change or a refresh lands.
 - **signed out, account things say to sign in** — follow, posting, importing emotes and the like show "that needs a heatsync account: log in at heatsync.org" instead of the server's raw error.

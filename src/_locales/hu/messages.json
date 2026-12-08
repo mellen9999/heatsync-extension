@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "ehhez heatsync-fiók kell: jelentkezz be a heatsync.org oldalon"
+  },
+  "mc_local_follow_full": {
+    "message": "fiók nélkül a határ 200 követés"
   }
 }

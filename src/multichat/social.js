@@ -412,6 +412,7 @@ let feedMessages = []
 let feedLoaded = false
 let feedLoading = false
 let feedPage = 1
+let feedCursor = null // signed out: where the next page of the followed authors starts
 // Rows on screen: a fresh feed paints one screenful, the rest of the buffer is built when
 // the reader scrolls to it (a channel-less page opens on the feed and nobody asked for 30 posts)
 const FEED_FIRST_PAINT = 8
@@ -626,6 +627,7 @@ async function loadHsAuth() {
   } catch (_) {
     hsAuthToken = false
   }
+  hsLocalFollowsInit()
   if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
   if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
   loadHsUsername()
@@ -1875,7 +1877,11 @@ async function fetchFeed(append = false) {
   // refresh (feedLoaded already true); first load can't race (handler bails
   // when !feedLoaded), and append doesn't replace.
   const preIds = feedLoaded && !append ? new Set(feedMessages.map((m) => m.base36_id)) : null
-  const resp = await apiFetch(`/api/messages?sort=time&limit=30&page=${page}&following=true`, { auth: true })
+  // signed out the follows live on this device: their authors by time, paged by cursor (local-follows.js)
+  const local = hsLocalFollowMode()
+  const resp = local
+    ? await hsLocalFeedFetch(append ? feedCursor : null)
+    : await apiFetch(`/api/messages?sort=time&limit=30&page=${page}&following=true`, { auth: true })
   feedLoading = false
   if (!resp.ok) {
     // 429 means the user has multichat open in many tabs hitting /api/messages
@@ -1943,6 +1949,7 @@ async function fetchFeed(append = false) {
     const held = new Set(feedMessages.map((m) => m.base36_id))
     feedMessages.push(...msgs.filter((m) => !held.has(m.base36_id)))
     feedPage = page
+    feedCursor = resp.data?.pagination?.nextCursor || null
   } else {
     if (preIds) {
       // Posts unshifted during the await that aren't in the server snapshot —
@@ -1953,6 +1960,7 @@ async function fetchFeed(append = false) {
     } else {
       feedMessages = msgs
     }
+    feedCursor = usedHotFallback ? null : resp.data?.pagination?.nextCursor || null
     feedPage = 1
     feedRendered = 0
     feedFromHotFallback = usedHotFallback
@@ -1965,7 +1973,11 @@ async function fetchFeed(append = false) {
   // the clamp above discards everything further fetches return, so hasMore
   // must go false with it or the scroll sentinel fetches-and-drops forever.
   feedHasMore =
-    usedHotFallback || feedMessages.length >= 150 ? false : (resp.data?.pagination?.hasMore ?? msgs.length >= 30)
+    usedHotFallback || feedMessages.length >= 150
+      ? false
+      : local
+        ? !!feedCursor
+        : (resp.data?.pagination?.hasMore ?? msgs.length >= 30)
   feedLoaded = true
   feedLastFetch = Date.now()
   // Seed latestAt.live from the newest post we just got. Without this, the

@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "tohle chce účet heatsync: přihlas se na heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "bez účtu je limit 200 sledovaných"
   }
 }

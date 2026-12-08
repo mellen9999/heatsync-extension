@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "heatsync のアカウントが必要です: heatsync.org でログイン"
+  },
+  "mc_local_follow_full": {
+    "message": "アカウントなしの上限は200フォローです"
   }
 }

@@ -908,7 +908,7 @@ async function resolveIdentity(name, opts = {}) {
         const transient = status !== 404 && status !== 400
         return { ok: false, error: resp?.error || 'not found', notFound: !transient, transient, status }
       }
-      const profile = resp.data.profile
+      const profile = hsLocalFollowOverlay(resp.data.profile)
       _profileCache.set(cacheKey, { profile, ts: Date.now() })
       while (_profileCache.size > PROFILE_CACHE_MAX) _profileCache.delete(_profileCache.keys().next().value)
       return shapeIdentity(profile)
@@ -1095,6 +1095,7 @@ async function fetchCardPayload(platform, login, channel) {
         return { profile: null, followage: null, corpus: null, note: null, recent: null, failed: true }
       }
       const payload = resp.data
+      hsLocalFollowOverlay(payload.profile)
       _cardCache.set(key, { payload, ts: Date.now() })
       if (_cardCache.size > 300) _cardCache.delete(_cardCache.keys().next().value)
       return payload

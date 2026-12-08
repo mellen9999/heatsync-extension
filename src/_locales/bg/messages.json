@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "това иска акаунт в heatsync: влез от heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "лимитът е 200 последвания без акаунт"
   }
 }

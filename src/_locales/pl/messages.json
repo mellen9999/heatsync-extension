@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "to wymaga konta heatsync: zaloguj się na heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "bez konta limit to 200 obserwowanych"
   }
 }

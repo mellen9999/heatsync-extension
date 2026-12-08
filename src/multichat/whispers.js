@@ -877,7 +877,7 @@ function renderWhispersTab() {
         // follow call needs. Non-hs keys can never reach this branch (the
         // code only comes from /api/dm), so there's no id to miss.
         const followIdSafe = escapeHtml(m.key?.startsWith('hs:') ? m.key.slice(3) : '')
-        statusHtml = ` <span class="hs-whisper-status hs-whisper-follow" title="${escapeHtml(t('mc_misc_follow_title', [errText, them]))}" data-follow="${followIdSafe}" data-retry="${idSafe}">⚠︎ ${escapeHtml(t('mc_whisper_follow_to_dm', [them]))}</span>`
+        statusHtml = ` <span class="hs-whisper-status hs-whisper-follow" title="${escapeHtml(t('mc_misc_follow_title', [errText, them]))}" data-follow="${followIdSafe}" data-name="${escapeHtml(them)}" data-retry="${idSafe}">⚠︎ ${escapeHtml(t('mc_whisper_follow_to_dm', [them]))}</span>`
       } else if (m.errorKind === 'auth') {
         statusHtml = ` <a href="${HS_LOGIN_URL}" target="_blank" rel="noopener noreferrer" class="hs-whisper-status hs-whisper-relogin" title="${escapeHtml(t('mc_misc_login_title', [errText]))}">⚠︎ ${escapeHtml(t('mc_misc_login_send'))}</a>`
       } else {
@@ -929,6 +929,14 @@ function renderWhispersTab() {
       const userId = el.getAttribute('data-follow')
       const sendId = el.getAttribute('data-retry')
       if (!userId) return
+      if (hsLocalFollowMode()) {
+        // no account: kept on this device; a whisper needs the account, so there is nothing to retry
+        const name = el.getAttribute('data-name') || ''
+        const r = await hsLocalFollowSet(userId, name, true)
+        if (r === 'ok') showToast(t('mc_profile_following', [name]), 'success')
+        else showToast(t(r === 'full' ? 'mc_local_follow_full' : 'mc_common_unknown'), 'error')
+        return
+      }
       el.dataset.busy = '1'
       const resp = await apiFetch(`/api/follow/${encodeURIComponent(userId)}`, { method: 'POST', auth: true })
       // 'already following' is the server's no-op answer, not a failure — the

@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "kailangan nito ng heatsync account: mag-log in sa heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "ang limitasyon nang walang account ay 200 follow"
   }
 }

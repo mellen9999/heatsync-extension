@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "heatsync 계정이 필요해요: heatsync.org에서 로그인하세요"
+  },
+  "mc_local_follow_full": {
+    "message": "계정 없이는 최대 200명까지 팔로우할 수 있어요"
   }
 }

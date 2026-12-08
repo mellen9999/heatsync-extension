@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "для цього потрібен акаунт heatsync: увійди на heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "без акаунта ліміт 200 підписок"
   }
 }

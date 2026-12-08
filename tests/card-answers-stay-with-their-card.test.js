@@ -28,6 +28,7 @@ function cards() {
     expandUserAliasKeys: async () => [],
     _toggleMcBlock: async () => {},
     t: (k) => k,
+    hsLocalFollowMode: () => false,
   }
   const src = `${HINT}\n${fn('pcToggleFollow')}\n${fn('pcToggleBlock')}`
   Object.assign(d, new Function('scope', `with (scope) { ${src}\n return { pcToggleFollow, pcToggleBlock } }`)(d.scope))

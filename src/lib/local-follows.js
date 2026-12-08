@@ -1,0 +1,85 @@
+// Follows kept on this browser for someone who is signed out of heatsync: [{ id, username }] under one
+// chrome.storage.local key (every tab and the background read the same list). Mirrors the site's
+// heatsync_local_follows. When the person signs in, lfMerge moves each one to the account.
+// Bundled into the multichat and background scripts like the rest of src/lib (build.js LIB_ORDER, BG_LIB).
+// Every function takes the storage area, so a tab and the worker share the code and a test can fake it.
+
+const LF_KEY = 'heatsync_local_follows'
+const LF_CAP = 200
+const LF_ID = /^[a-zA-Z0-9_-]{1,50}$/
+
+/** @param {unknown} raw whatever storage held: only well-formed, unique entries survive */
+function lfClean(raw) {
+  const out = []
+  const seen = new Set()
+  if (!Array.isArray(raw)) return out
+  for (const e of raw) {
+    const id = typeof e?.id === 'string' ? e.id : ''
+    if (!LF_ID.test(id) || seen.has(id)) continue
+    seen.add(id)
+    out.push({ id, username: typeof e.username === 'string' ? e.username.slice(0, 100) : '' })
+    if (out.length >= LF_CAP) break
+  }
+  return out
+}
+
+/** the list, or [] when storage cannot be read */
+async function lfRead(store) {
+  try {
+    return lfClean((await store.get(LF_KEY))?.[LF_KEY])
+  } catch (_) {
+    return []
+  }
+}
+
+/** 'added' | 'have' | 'full' | 'error' */
+async function lfAdd(store, id, username) {
+  if (!LF_ID.test(String(id))) return 'error'
+  try {
+    const list = await lfRead(store)
+    if (list.some((e) => e.id === id)) return 'have'
+    if (list.length >= LF_CAP) return 'full'
+    list.push({ id, username: String(username || '') })
+    await store.set({ [LF_KEY]: list })
+    return 'added'
+  } catch (_) {
+    return 'error'
+  }
+}
+
+/** true when the entry is gone (or never was) */
+async function lfRemove(store, id) {
+  try {
+    const list = await lfRead(store)
+    const next = list.filter((e) => e.id !== id)
+    if (next.length !== list.length) await store.set({ [LF_KEY]: next })
+    return true
+  } catch (_) {
+    return false
+  }
+}
+
+/** the path that follows `e` on the account; a kick id also names the person, the server cannot look one up */
+function lfFollowPath(e) {
+  const hint = e.username && /^kick_\d+$/.test(e.id) ? `?kickUsername=${encodeURIComponent(e.username)}` : ''
+  return `/api/follow/${encodeURIComponent(e.id)}${hint}`
+}
+
+/**
+ * Move the local follows to the account, one at a time. post(entry) answers the HTTP status (throws when
+ * offline). 200/409 done and 400/404 can never work: both leave the list. 429/5xx/throw keep the entry for
+ * next time, and 429 (or 401: not really signed in) ends the run. The list is re-read after every step, so a
+ * follow added meanwhile is never overwritten. Answers how many left the list.
+ */
+async function lfMerge(store, post) {
+  let moved = 0
+  for (const e of await lfRead(store)) {
+    let status = 0
+    try {
+      status = await post(e)
+    } catch (_) {}
+    if (status === 429 || status === 401) break
+    if ((status === 200 || status === 409 || status === 400 || status === 404) && (await lfRemove(store, e.id))) moved++
+  }
+  return moved
+}

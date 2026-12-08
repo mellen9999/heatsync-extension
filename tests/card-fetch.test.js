@@ -50,11 +50,13 @@ describe('fetchCardPayload — one POST /api/card, 60s LRU + in-flight dedupe', 
 
   function makeFn(apiFetch, config = { channels: [] }) {
     const canonPlatform = (p) => (p === 'yt' ? 'youtube' : p)
-    return new Function('apiFetch', 'config', 'canonPlatform', `${src}\nreturn fetchCardPayload`)(
-      apiFetch,
-      config,
-      canonPlatform,
-    )
+    return new Function(
+      'apiFetch',
+      'config',
+      'canonPlatform',
+      'hsLocalFollowOverlay',
+      `${src}\nreturn fetchCardPayload`,
+    )(apiFetch, config, canonPlatform, (p) => p)
   }
 
   test('a yt row is sent to the strict card route as youtube', () => {

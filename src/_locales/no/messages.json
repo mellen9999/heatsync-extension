@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "det krever en heatsync-konto: logg inn på heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "grensen uten konto er 200 følgere"
   }
 }

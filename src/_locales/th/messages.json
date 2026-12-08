@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "ต้องมีบัญชี heatsync ก่อน: เข้าสู่ระบบที่ heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "ไม่มีบัญชีติดตามได้สูงสุด 200"
   }
 }

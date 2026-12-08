@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "αυτό θέλει λογαριασμό heatsync: συνδέσου στο heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "το όριο είναι 200 ακολουθήσεις χωρίς λογαριασμό"
   }
 }

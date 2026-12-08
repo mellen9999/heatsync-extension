@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "这需要 heatsync 账号:请到 heatsync.org 登录"
+  },
+  "mc_local_follow_full": {
+    "message": "没有账号最多关注 200 个"
   }
 }

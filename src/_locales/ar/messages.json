@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "هذا يحتاج حساب heatsync: سجّل الدخول من heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "الحد 200 متابعة بدون حساب"
   }
 }

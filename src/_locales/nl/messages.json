@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "daar heb je een heatsync-account voor nodig: log in op heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "zonder account is de limiet 200 volgers"
   }
 }

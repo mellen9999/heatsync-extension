@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "tähän tarvitaan heatsync-tili: kirjaudu sisään osoitteessa heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "ilman tiliä raja on 200 seurattavaa"
   }
 }

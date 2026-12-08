@@ -1238,14 +1238,52 @@ async function saveLocalBlockedEmotes() {
   }
 }
 
+// Follows made while signed out move to the account the first time a login is seen (every path to a login
+// ends in fetchFollowedUsers). One run at a time; what could not move stays for the next one.
+let _mergingLocalFollows = false
+async function mergeLocalFollows(token) {
+  if (_mergingLocalFollows) return
+  _mergingLocalFollows = true
+  try {
+    const moved = await lfMerge(browser.storage.local, async (e) => {
+      const r = await fetchWithTimeout(`${API_URL}${lfFollowPath(e)}`, {
+        method: 'POST',
+        credentials: 'omit', // Bearer-only → CSRF-exempt
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      r.body?.cancel()
+      return r.status
+    })
+    if (moved) log(' Local follows moved to the account:', moved)
+  } catch (error) {
+    log(' mergeLocalFollows failed:', error?.message)
+  } finally {
+    _mergingLocalFollows = false
+  }
+}
+
+// signed out, a follow made in any tab updates the inline-row filter at once (and a worker waking with a
+// list on the device reads it, so the first live post is not dropped)
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes[LF_KEY] && !authToken) fetchFollowedUsers().catch(() => {})
+})
+lfRead(browser.storage.local)
+  .then((l) => {
+    if (l.length) fetchFollowedUsers().catch(() => {})
+  })
+  .catch(() => {})
+
 // Fetch followed users
 async function fetchFollowedUsers() {
   try {
     const authToken = await getAuthCookie()
     if (!authToken) {
-      followedUsers = []
+      // signed out the follows live on this browser: the inline [OP]/[RE] rows filter on their names
+      followedUsers = (await lfRead(browser.storage.local)).map((e) => e.username).filter(Boolean)
+      broadcastToTabs({ type: 'followed_users_updated', users: followedUsers })
       return
     }
+    await mergeLocalFollows(authToken)
 
     const response = await fetchWithTimeout(`${API_URL}/api/user/following`, {
       headers: {

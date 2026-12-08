@@ -30,6 +30,7 @@ function feed(count, { saysMore = true } = {}) {
     feedFallbackIsCold: false,
     currentTab: 'feed',
     isOpMsg: () => true,
+    hsLocalFollowMode: () => false,
     log() {},
     noteSeenEvent() {},
     feedBookmarksLoad() {},

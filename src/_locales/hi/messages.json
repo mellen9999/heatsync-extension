@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "इसके लिए heatsync खाता चाहिए: heatsync.org पर लॉग इन करो"
+  },
+  "mc_local_follow_full": {
+    "message": "बिना अकाउंट के सीमा 200 फ़ॉलो है"
   }
 }

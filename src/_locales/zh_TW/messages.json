@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "這需要 heatsync 帳號:請到 heatsync.org 登入"
+  },
+  "mc_local_follow_full": {
+    "message": "沒有帳號最多追蹤 200 個"
   }
 }

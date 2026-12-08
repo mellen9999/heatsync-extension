@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "bunun için heatsync hesabı lazım: heatsync.org'dan giriş yap"
+  },
+  "mc_local_follow_full": {
+    "message": "hesapsız sınır 200 takip"
   }
 }

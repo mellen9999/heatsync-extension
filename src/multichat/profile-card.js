@@ -1455,6 +1455,26 @@ async function pcToggleFollow(profileId, username, currentlyFollowing) {
     renderProfileCardView()
   }
   _patchProfileCacheRel(username, { youFollow: targetFollowing, isFollowing: targetFollowing })
+  // no account: the follow is kept on this device, nothing is sent
+  if (hsLocalFollowMode()) {
+    const r = await hsLocalFollowSet(profileId, username, targetFollowing)
+    if (r !== 'ok') {
+      if (activeProfileCard === card && card?.data?.relationship) {
+        activeProfileCard.data.relationship.youFollow = currentlyFollowing
+        renderProfileCardView()
+      }
+      _patchProfileCacheRel(username, { youFollow: currentlyFollowing, isFollowing: currentlyFollowing })
+      if (typeof showToast === 'function')
+        showToast(
+          r === 'full' ? t('mc_local_follow_full') : t('mc_profile_follow_failed', [t('mc_common_unknown')]),
+          'error',
+        )
+      return
+    }
+    if (typeof showToast === 'function')
+      showToast(t(targetFollowing ? 'mc_profile_following' : 'mc_profile_unfollowed', [username]), 'success')
+    return
+  }
   try {
     const hint = method === 'POST' ? pcKickNameHint(profileId, username) : ''
     const resp = await apiFetch(`/api/follow/${encodeURIComponent(profileId)}${hint}`, { method, auth: true })

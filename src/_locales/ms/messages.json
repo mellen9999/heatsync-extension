@@ -7805,5 +7805,8 @@
   },
   "mc_needs_account": {
     "message": "itu perlukan akaun heatsync: log masuk di heatsync.org"
+  },
+  "mc_local_follow_full": {
+    "message": "had tanpa akaun ialah 200 ikutan"
   }
 }

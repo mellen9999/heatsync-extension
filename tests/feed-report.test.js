@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { t } from './en-t.js'
+import { needsAccountGlobals } from './needs-account-globals.js'
 
 const SRC = join(import.meta.dir, '..', 'src', 'multichat')
 const read = (f) => readFileSync(join(SRC, f), 'utf8')
@@ -45,6 +46,7 @@ function load({ auth = true } = {}) {
       return reply(path)
     },
   }
+  Object.assign(g, needsAccountGlobals(g.showToast, g.t, auth))
   const names =
     '{ showHsCtxMenu, initOwnedKeyups, FEED_REPORT_REASONS, feedReportable, feedReportItem, feedReportMenu, feedReportSend }'
   const api = new Function(...Object.keys(g), `${MENU}\n${REPORT}\nreturn ${names}`)(...Object.values(g))
@@ -131,14 +133,14 @@ describe('the answer is one plain line, and "reported" only when the site took i
     const a = load()
     reply = () => ({ ok: false, status: 401, error: 'x' })
     await a.feedReportSend('abc12', 'spam')
-    expect(toasts).toEqual([[t('mc_social_login_first'), 'error']])
+    expect(toasts).toEqual([[t('mc_needs_account'), 'info']])
   })
 
   test('signed out: the login line and nothing goes out', async () => {
     const a = load({ auth: false })
     await a.feedReportSend('abc12', 'spam')
     expect(calls).toEqual([])
-    expect(toasts).toEqual([[t('mc_social_login_first'), 'error']])
+    expect(toasts).toEqual([[t('mc_needs_account'), 'info']])
     expect(a.feedReportable(post())).toBe(false)
   })
 

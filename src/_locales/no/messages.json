@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "kunne ikke laste feed"
   },
-  "mc_social_log_in_first": {
-    "message": "logg først inn"
-  },
   "mc_social_slow_down": {
     "message": "ro deg ned"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "det krever en heatsync-konto: logg inn på heatsync.org"
   }
 }

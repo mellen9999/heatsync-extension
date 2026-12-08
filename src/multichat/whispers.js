@@ -941,6 +941,7 @@ function renderWhispersTab() {
           .includes('already following')
       if (!followed) {
         el.dataset.busy = ''
+        if (hsNeedsAccount(resp)) return
         showToast(t('mc_profile_follow_failed', [resp?.error || t('mc_common_unknown')]), 'error')
         return
       }

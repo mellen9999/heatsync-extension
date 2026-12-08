@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "не вдалося завантажити feed"
   },
-  "mc_social_log_in_first": {
-    "message": "спочатку увійди"
-  },
   "mc_social_slow_down": {
     "message": "повільніше"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "для цього потрібен акаунт heatsync: увійди на heatsync.org"
   }
 }

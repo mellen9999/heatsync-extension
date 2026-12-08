@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "gagal muat feed"
   },
-  "mc_social_log_in_first": {
-    "message": "log masuk dahulu"
-  },
   "mc_social_slow_down": {
     "message": "perlahan"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "itu perlukan akaun heatsync: log masuk di heatsync.org"
   }
 }

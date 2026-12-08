@@ -1467,6 +1467,7 @@ async function pcToggleFollow(profileId, username, currentlyFollowing) {
           renderProfileCardView()
         }
         _patchProfileCacheRel(username, { youFollow: currentlyFollowing, isFollowing: currentlyFollowing })
+        if (hsNeedsAccount(resp)) return
         if (typeof showToast === 'function')
           showToast(t('mc_profile_follow_failed', [resp?.error || t('mc_common_unknown')]), 'error')
         return
@@ -1873,13 +1874,18 @@ async function pcDoClip(username, platform, btn) {
     window.open(safeUrl(btn.dataset.editUrl), '_blank', 'noopener')
     return
   }
-  if (btn.disabled) return
+  if (btn.disabled || hsSignedOutGate()) return
   const channelLogin =
     (typeof getTooltipChannelContext === 'function' ? getTooltipChannelContext(platform) : null) || username
   btn.disabled = true
   pcSetLabel(btn, t('content_card_clipping'))
   try {
     const resp = await apiFetch('/api/twitch/clip', { method: 'POST', auth: true, body: { channel: channelLogin } })
+    if (hsNeedsAccount(resp)) {
+      pcSetLabel(btn, 'clip')
+      btn.disabled = false
+      return
+    }
     if (!resp?.ok) throw new Error(resp?.error || t('mc_common_unknown'))
     const editUrl = resp.data?.edit_url || resp.data?.editUrl || null
     const clipUrl = resp.data?.clip_url || resp.data?.clipUrl || null

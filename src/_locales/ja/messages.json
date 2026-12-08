@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "フィード読み込み失敗"
   },
-  "mc_social_log_in_first": {
-    "message": "先にログイン"
-  },
   "mc_social_slow_down": {
     "message": "ゆっくりしてください"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "heatsync のアカウントが必要です: heatsync.org でログイン"
   }
 }

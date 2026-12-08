@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { Window } from 'happy-dom'
+import { needsAccountGlobals } from './needs-account-globals.js'
 
 const rd = (f) => readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')
 const SRC = `${rd('list-panel.js')}\n${rd('saved-view.js')}`
@@ -46,6 +47,7 @@ function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
       return Promise.resolve(typeof next === 'function' ? next() : next || { ok: true, data: { bookmarks: [] } })
     },
   }
+  Object.assign(scope, needsAccountGlobals(scope.showToast, scope.t, scope.hsAuthToken))
   const run = new Function(
     'scope',
     `with (scope) { ${SRC}\nreturn { savedNormalize, savedAge, savedErr, openSavedView } }`,
@@ -104,7 +106,7 @@ describe('saved view: list', () => {
   test('signed out: says log in, loads nothing', async () => {
     const m = load({ authed: false })
     expect(await m.open()).toBe(false)
-    expect(m.calls.toasts[0][0]).toBe('mc_social_login_first')
+    expect(m.calls.toasts[0]).toEqual(['mc_needs_account', 'info'])
     expect(m.calls.api.length).toBe(0)
   })
   test('page one on open; the end of the list pulls the next by cursor, once', async () => {

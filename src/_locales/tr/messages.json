@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "feed yüklenemedi"
   },
-  "mc_social_log_in_first": {
-    "message": "önce giriş yap"
-  },
   "mc_social_slow_down": {
     "message": "yavaşla"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "bunun için heatsync hesabı lazım: heatsync.org'dan giriş yap"
   }
 }

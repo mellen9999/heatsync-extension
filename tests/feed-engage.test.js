@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { needsAccountGlobals } from './needs-account-globals.js'
 
 /**
  * feed-engage.js — upvote / bookmark / reaction state for feed posts. The
@@ -29,6 +30,7 @@ function load({ auth = true, replies = () => ({ ok: true, data: {} }), copies = 
     CSS: { escape: (s) => s },
     document: { querySelectorAll: () => [] },
   }
+  Object.assign(g, needsAccountGlobals(g.showToast, g.t, auth))
   const api = new Function(
     ...Object.keys(g),
     `${SRC}\nreturn { feedBookmarks, feedBookmarkSet, feedVoteOptimistic, feedVoteReconcile, feedVoteRollback, feedReactionApply, feedBookmarkUnknown, feedBookmarksLoad, feedBookmarkToggle, feedUpvote, feedReactionToggle, feedReactionsHtml, feedUpvoteHtml }`,
@@ -67,7 +69,7 @@ describe('upvote state', () => {
     expect(e.toasts).toEqual([['slow down', 'error']])
     e = load({ replies: () => ({ ok: false, status: 401, error: 'x' }) })
     await e.feedUpvote(m)
-    expect(e.toasts).toEqual([['mc_social_login_first', 'error']])
+    expect(e.toasts).toEqual([['mc_needs_account', 'info']])
     expect(e.calls[0]).toEqual({ path: '/api/messages/a/vote', method: 'POST', body: { vote_type: 1 } })
   })
 })

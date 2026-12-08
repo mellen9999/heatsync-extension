@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "فشل تحميل الفيد"
   },
-  "mc_social_log_in_first": {
-    "message": "سجّل دخول أولًا"
-  },
   "mc_social_slow_down": {
     "message": "أبطئ"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "هذا يحتاج حساب heatsync: سجّل الدخول من heatsync.org"
   }
 }

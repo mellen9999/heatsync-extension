@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "피드 로드 실패"
   },
-  "mc_social_log_in_first": {
-    "message": "먼저 로그인"
-  },
   "mc_social_slow_down": {
     "message": "천천히"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "heatsync 계정이 필요해요: heatsync.org에서 로그인하세요"
   }
 }

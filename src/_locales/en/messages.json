@@ -783,9 +783,6 @@
   "mc_social_failed_feed": {
     "message": "failed to load feed"
   },
-  "mc_social_log_in_first": {
-    "message": "log in first"
-  },
   "mc_social_slow_down": {
     "message": "slow down"
   },
@@ -7824,5 +7821,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "that needs a heatsync account: log in at heatsync.org"
   }
 }

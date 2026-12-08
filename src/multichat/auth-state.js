@@ -17,3 +17,24 @@ function hsAuthRead(data) {
     auth_token: { newValue: data?.auth_token },
   })
 }
+
+// An account action asked of someone who is not signed in. Signed out is a supported way to use the
+// extension, so it gets one plain info toast saying what to do, never the server's raw "Authentication
+// required" in red. hsAuthToken is false once the read says no login, null until it has been read.
+function hsNeedsAccountToast() {
+  if (typeof showToast === 'function') showToast(t('mc_needs_account'), 'info')
+}
+
+/** known signed out before asking: toast and true, so the caller sends nothing and flips nothing */
+function hsSignedOutGate() {
+  if (typeof hsAuthToken === 'undefined' || hsAuthToken !== false) return false
+  hsNeedsAccountToast()
+  return true
+}
+
+/** the server refused for want of a login (401): toast and true, so the caller can undo and stop */
+function hsNeedsAccount(resp) {
+  if (resp?.status !== 401) return false
+  hsNeedsAccountToast()
+  return true
+}

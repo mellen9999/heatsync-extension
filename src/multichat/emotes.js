@@ -999,7 +999,7 @@ function renderEmoteColdStart(channel) {
 // One-click "import all of a channel's 7TV/BTTV/FFZ emotes into your set" —
 // same server endpoint as src/content/heatsync-button.js's hsImportChannel.
 async function hsMcImportChannelEmotes(btn, channel) {
-  if (!channel || btn.disabled) return
+  if (!channel || btn.disabled || hsSignedOutGate()) return
   btn.disabled = true
   const label = btn.textContent
   btn.textContent = t('mc_emote_cold_start_importing')
@@ -1018,7 +1018,7 @@ async function hsMcImportChannelEmotes(btn, channel) {
       showEmotePicker(pickerTab)
     } else {
       btn.textContent = t('mc_emote_cold_start_failed')
-      showToast(resp?.error || t('mc_emote_cold_start_failed'), 'error')
+      if (!hsNeedsAccount(resp)) showToast(resp?.error || t('mc_emote_cold_start_failed'), 'error')
       setTimeout(() => {
         btn.textContent = label
         btn.disabled = false

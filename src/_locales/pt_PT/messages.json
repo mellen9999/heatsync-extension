@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "falha ao carregar feed"
   },
-  "mc_social_log_in_first": {
-    "message": "inicia sessão primeiro"
-  },
   "mc_social_slow_down": {
     "message": "abranda"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "isto precisa de uma conta heatsync: inicia sessão em heatsync.org"
   }
 }

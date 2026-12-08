@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "載入動態失敗"
   },
-  "mc_social_log_in_first": {
-    "message": "請先登入"
-  },
   "mc_social_slow_down": {
     "message": "慢一點"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "這需要 heatsync 帳號:請到 heatsync.org 登入"
   }
 }

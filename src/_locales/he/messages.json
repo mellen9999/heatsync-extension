@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "טעינת פיד נכשלה"
   },
-  "mc_social_log_in_first": {
-    "message": "התחבר תחילה"
-  },
   "mc_social_slow_down": {
     "message": "לאט יותר"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "זה דורש חשבון heatsync: התחבר ב-heatsync.org"
   }
 }

@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "syötteen lataus epäonnistui"
   },
-  "mc_social_log_in_first": {
-    "message": "kirjaudu ensin"
-  },
   "mc_social_slow_down": {
     "message": "hiljennä"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "tähän tarvitaan heatsync-tili: kirjaudu sisään osoitteessa heatsync.org"
   }
 }

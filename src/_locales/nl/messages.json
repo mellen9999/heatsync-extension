@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "feed laden mislukt"
   },
-  "mc_social_log_in_first": {
-    "message": "log eerst in"
-  },
   "mc_social_slow_down": {
     "message": "rustig aan"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "daar heb je een heatsync-account voor nodig: log in op heatsync.org"
   }
 }

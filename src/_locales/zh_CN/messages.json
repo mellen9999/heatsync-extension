@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "加载动态失败"
   },
-  "mc_social_log_in_first": {
-    "message": "请先登录"
-  },
   "mc_social_slow_down": {
     "message": "慢一点"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "这需要 heatsync 账号:请到 heatsync.org 登录"
   }
 }

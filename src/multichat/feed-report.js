@@ -37,7 +37,7 @@ function feedReportMenu(m, x, y, keyboard, open = showHsCtxMenu) {
 }
 
 async function feedReportSend(id, reason) {
-  if (!hsAuthToken) return showToast(t('mc_social_login_first'), 'error')
+  if (!hsAuthToken) return hsNeedsAccountToast()
   if (feedReported.has(id) || feedReporting.has(id) || !FEED_REPORT_REASONS.includes(reason)) return
   feedReporting.add(id)
   try {
@@ -49,8 +49,8 @@ async function feedReportSend(id, reason) {
       feedReported.add(id)
       return showToast(t('mc_feed_reported'), 'success')
     }
-    if (r?.status === 401) showToast(t('mc_social_login_first'), 'error')
-    else showToast(t(r?.status === 429 ? 'mc_feed_report_slow' : 'mc_feed_report_failed'), 'error')
+    if (hsNeedsAccount(r)) return
+    showToast(t(r?.status === 429 ? 'mc_feed_report_slow' : 'mc_feed_report_failed'), 'error')
   } finally {
     feedReporting.delete(id)
   }

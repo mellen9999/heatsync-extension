@@ -48,7 +48,7 @@ function savedErr(r) {
 
 function openSavedView() {
   if (!hsAuthToken) {
-    showToast(t('mc_social_login_first'), 'error')
+    hsNeedsAccountToast()
     return false
   }
   let rows = []

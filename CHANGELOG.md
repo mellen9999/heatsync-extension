@@ -1,5 +1,10 @@
 # changelog
 
+## [Unreleased]
+
+### fixed
+- **signed out, account things say to sign in** — follow, posting, importing emotes and the like show "that needs a heatsync account: log in at heatsync.org" instead of the server's raw error.
+
 ## [1.7.188] — 2026-12-08
 
 ### added

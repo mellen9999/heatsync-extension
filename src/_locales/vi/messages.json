@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "không tải được feed"
   },
-  "mc_social_log_in_first": {
-    "message": "đăng nhập trước"
-  },
   "mc_social_slow_down": {
     "message": "từ từ thôi"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "việc này cần tài khoản heatsync: đăng nhập tại heatsync.org"
   }
 }

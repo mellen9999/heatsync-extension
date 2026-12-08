@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "не удалось загрузить ленту"
   },
-  "mc_social_log_in_first": {
-    "message": "сначала войдите"
-  },
   "mc_social_slow_down": {
     "message": "помедленнее"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "для этого нужен аккаунт heatsync: войди на heatsync.org"
   }
 }

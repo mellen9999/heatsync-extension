@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "αποτυχία φόρτωσης feed"
   },
-  "mc_social_log_in_first": {
-    "message": "συνδέσου πρώτα"
-  },
   "mc_social_slow_down": {
     "message": "πιο αργά"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "αυτό θέλει λογαριασμό heatsync: συνδέσου στο heatsync.org"
   }
 }

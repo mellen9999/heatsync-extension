@@ -3103,15 +3103,14 @@ async function postFeedMessage(text, { topLevel = false, replyTo = null } = {}) 
     }
     return posted || true
   } else {
+    if (hsNeedsAccount(resp)) return false
     input.style.borderColor = 'var(--hs-danger)'
     const errMsg =
-      resp.status === 401
-        ? t('mc_social_log_in_first')
-        : resp.status === 429
-          ? t('mc_social_slow_down')
-          : resp.status === 409
-            ? t('mc_social_duplicate')
-            : t('mc_social_failed_post')
+      resp.status === 429
+        ? t('mc_social_slow_down')
+        : resp.status === 409
+          ? t('mc_social_duplicate')
+          : t('mc_social_failed_post')
     showToast(errMsg, 'error')
     cleanup.setTimeout(() => {
       input.style.borderColor = ''

@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "échec du chargement du feed"
   },
-  "mc_social_log_in_first": {
-    "message": "connecte-toi d'abord"
-  },
   "mc_social_slow_down": {
     "message": "ralentis"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "il faut un compte heatsync pour ça : connecte-toi sur heatsync.org"
   }
 }

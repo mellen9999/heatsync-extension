@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "gagal memuat feed"
   },
-  "mc_social_log_in_first": {
-    "message": "login dulu"
-  },
   "mc_social_slow_down": {
     "message": "santai"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "itu butuh akun heatsync: masuk di heatsync.org"
   }
 }

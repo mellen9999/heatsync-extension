@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "hindi na-load ang feed"
   },
-  "mc_social_log_in_first": {
-    "message": "mag-login muna"
-  },
   "mc_social_slow_down": {
     "message": "dahan-dahan"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "kailangan nito ng heatsync account: mag-log in sa heatsync.org"
   }
 }

@@ -2452,7 +2452,7 @@
           if (onSuccess) onSuccess(n)
           else setTimeout(reset, 2000)
         } else {
-          fail(resp?.error)
+          fail(acctErr(resp))
         }
       } catch (_err) {
         fail()
@@ -3161,7 +3161,7 @@
           auth: true,
         })
         if (!resp || resp.ok === false) {
-          loadErrors.sets = resp?.error || t('hsbtn_err_sets')
+          loadErrors.sets = acctErr(resp, 'hsbtn_err_sets')
           savedSetsCache = []
           return
         }
@@ -3352,7 +3352,7 @@
           auth: true,
         })
         if (!resp || resp.ok === false) {
-          loadErrors.history = resp?.error || t('hsbtn_err_history')
+          loadErrors.history = acctErr(resp, 'hsbtn_err_history')
           removedEmotesCache = []
           return
         }
@@ -3916,6 +3916,11 @@
       _ctxMenu = null
     }
 
+    // a refused account call: signed out says to log in, else the server's words, else the plain fallback
+    function acctErr(resp, fallbackKey) {
+      return resp?.status === 401 ? t('mc_needs_account') : resp?.error || (fallbackKey ? t(fallbackKey) : undefined)
+    }
+
     function showPickerToast(msg) {
       // Prefer dropping the toast into multichat's message stream when it's open,
       // but always show SOMETHING so users get feedback for context-menu actions
@@ -4250,7 +4255,7 @@
                 renderEmoteGrid()
                 fetchHistoryStatus()
               } else {
-                showPickerToast(resp?.error || t('hsbtn_move_failed'))
+                showPickerToast(acctErr(resp, 'hsbtn_move_failed'))
               }
             } catch (_) {
               showPickerToast(t('hsbtn_move_failed'))
@@ -4304,7 +4309,7 @@
                   showPickerToast(t('hsbtn_share_failed'))
                 }
               } else {
-                showPickerToast(resp?.error || t('hsbtn_share_failed'))
+                showPickerToast(acctErr(resp, 'hsbtn_share_failed'))
               }
             } catch (_) {
               showPickerToast(t('hsbtn_share_failed'))

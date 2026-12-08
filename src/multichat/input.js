@@ -3167,7 +3167,7 @@ function _prefillMcInput(text) {
 // coupled to the chat input and would clear the user's draft).
 async function _quickOpToFeed(username, msg) {
   if (!hsAuthToken) {
-    showToast(t('mc_social_login_first') || 'log in at heatsync.org first to post', 'error')
+    hsNeedsAccountToast()
     return
   }
   const raw = (_extractMcMsgText(msg) || '').trim()
@@ -3181,6 +3181,7 @@ async function _quickOpToFeed(username, msg) {
     const emoteRefs = buildFeedEmoteRefs(content, null, true)
     if (emoteRefs) body.emote_refs = emoteRefs
     const resp = await apiFetch('/api/messages', { method: 'POST', auth: true, body })
+    if (hsNeedsAccount(resp)) return
     showToast(resp?.ok ? t('mc_input_posted_to_feed') : t('mc_input_post_failed'), resp?.ok ? 'success' : 'error')
   } catch {
     showToast(t('mc_input_post_failed'), 'error')

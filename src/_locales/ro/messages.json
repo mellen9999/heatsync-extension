@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "încărcare feed eșuată"
   },
-  "mc_social_log_in_first": {
-    "message": "autentifică-te mai întâi"
-  },
   "mc_social_slow_down": {
     "message": "încet"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "asta cere un cont heatsync: conectează-te la heatsync.org"
   }
 }

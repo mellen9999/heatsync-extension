@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "โหลดฟีดล้มเหลว"
   },
-  "mc_social_log_in_first": {
-    "message": "เข้าสู่ระบบก่อน"
-  },
   "mc_social_slow_down": {
     "message": "ช้าๆ หน่อย"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "ต้องมีบัญชี heatsync ก่อน: เข้าสู่ระบบที่ heatsync.org"
   }
 }

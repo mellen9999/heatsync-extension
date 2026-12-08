@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "feed se nepodařilo načíst"
   },
-  "mc_social_log_in_first": {
-    "message": "nejdřív se přihlas"
-  },
   "mc_social_slow_down": {
     "message": "zpomal"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "tohle chce účet heatsync: přihlas se na heatsync.org"
   }
 }

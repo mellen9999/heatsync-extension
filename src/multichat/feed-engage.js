@@ -120,8 +120,8 @@ async function feedBookmarksLoad(msgs) {
 }
 
 function feedFail(r) {
-  if (r?.status === 401) showToast(t('mc_social_login_first'), 'error')
-  else showToast(r?.error || t('mc_feed_action_failed'), 'error')
+  if (hsNeedsAccount(r)) return
+  showToast(r?.error || t('mc_feed_action_failed'), 'error')
 }
 
 function feedPostRows(id) {
@@ -149,7 +149,7 @@ function feedPaintVote(m) {
 }
 
 async function feedUpvote(m) {
-  if (!hsAuthToken) return showToast(t('mc_social_login_first'), 'error')
+  if (!hsAuthToken) return hsNeedsAccountToast()
   // One request per post at a time — two fast clicks would stack stale rollback
   // snapshots and the server toggle would land the opposite of what's shown.
   if (feedVoting.has(m.base36_id)) return
@@ -177,7 +177,7 @@ async function feedUpvote(m) {
 }
 
 async function feedBookmarkToggle(id) {
-  if (!hsAuthToken) return showToast(t('mc_social_login_first'), 'error')
+  if (!hsAuthToken) return hsNeedsAccountToast()
   const was = feedBookmarks.get(id) === true
   const r = await apiFetch(`/api/bookmarks/${encodeURIComponent(id)}`, { method: was ? 'DELETE' : 'POST' })
   if (!r?.ok) return feedFail(r)
@@ -209,7 +209,7 @@ function feedPaintReactions(m) {
 }
 
 async function feedReactionToggle(m, emoteId) {
-  if (!hsAuthToken) return showToast(t('mc_social_login_first'), 'error')
+  if (!hsAuthToken) return hsNeedsAccountToast()
   const had = !!(m.reactions || []).find((r) => r.emote_id === emoteId)?.reacted
   const prev = feedReactionApply(m, emoteId, !had)
   feedPaintReactions(m)

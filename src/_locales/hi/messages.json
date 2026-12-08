@@ -782,9 +782,6 @@
   "mc_social_failed_feed": {
     "message": "फ़ीड लोड विफल"
   },
-  "mc_social_log_in_first": {
-    "message": "पहले लॉगिन करें"
-  },
   "mc_social_slow_down": {
     "message": "धीमे"
   },
@@ -7805,5 +7802,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_needs_account": {
+    "message": "इसके लिए heatsync खाता चाहिए: heatsync.org पर लॉग इन करो"
   }
 }

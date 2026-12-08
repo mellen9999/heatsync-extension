@@ -159,6 +159,11 @@ export function setOnReady(fn) { onReady = fn }
  *  RetryLater). */
 const refused = new Set()
 
+/** What decodeToStrip answers with for an image with nothing to animate (one frame, or
+ *  a track that is not animated). A verdict, not a fault: kick's api never says
+ *  which emotes move, so most of a kick room asks and is told no. */
+const STILL = 1
+
 /** A build that failed for a reason that may not hold next time — the network
  *  dropped, the cdn answered 5xx, a decode broke part-way. Every other way a
  *  build ends (a null, any other throw) is about the source itself and final.
@@ -224,12 +229,13 @@ export function spriteFor(url) {
         // it did. The quiet half was decodeToStrip resolving null (single
         // frame, tainted canvas, no decoder) — the same permanent refusal, with
         // nothing said about it at all.
-        if (!strip) {
+        if (!strip || strip === STILL) {
             // A bad moment is not a verdict: cool down and let the next ask retry.
             if (why instanceof RetryLater && coolDown(url, why)) return null
             retries.delete(url)
             refused.add(url)
-            logger.warn('[sprite] refusing url — this emote stays raster and counts against the animation budget', url, why || '(no strip produced)')
+            // STILL is a verdict, not a fault: no warning. Anything else is loud.
+            if (strip !== STILL) logger.warn('[sprite] refusing url — this emote stays raster and counts against the animation budget', url, why || '(no strip produced)')
             return null
         }
         retries.delete(url)
@@ -283,7 +289,10 @@ async function decodeToStrip(url) {
         const track = dec.tracks.selectedTrack
         // A single-frame image is already free — it has nothing to animate and
         // wrapping it would only add a layer.
-        if (!track || !track.animated || track.frameCount < 2) return null
+        // No track at all is NOT this verdict (it is how `tracks.ready` went
+        // missing for months): only a track that was read and has nothing to
+        // animate is quiet. Anything else stays a loud refusal.
+        if (!track?.animated || track.frameCount < 2) return track && STILL
 
         if (track.frameCount > MAX_SOURCE_FRAMES) {
             logger.warn(`[sprite] ${track.frameCount} frames is past the ${MAX_SOURCE_FRAMES} we will decode — this emote stays raster`)

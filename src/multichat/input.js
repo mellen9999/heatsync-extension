@@ -846,12 +846,9 @@ const REMOTE_COMPLETION_CAP = 300
 // owned/blocked/pending are filtered later in autoAddInputEmotes.
 function trackCompletionForAutoAdd(match) {
   if (match?.type !== 'emote' || !match.name || !match.url) return
-  // A synthesized "name0" overlay carries the BASE emote's url — auto-adding it
-  // persisted a bogus literal "name0" emote server-side, burning an inventory
-  // slot. The base emote is tracked on its own; the "0" is a render convention.
+  // this message's pick of the name, whatever the emote is. A synthesized "name0" carries the BASE's url: it picks the base, never auto-adds
+  lawPin(match._synthOverlay ? match.name.slice(0, -1) : match.name, match)
   if (match._synthOverlay) return
-  // this message's pick of the name, whatever the emote is (the channel's, yours, a catalog one)
-  lawPin(match.name, match)
   // The latest pick for a name is the only one that counts: cycling from a
   // catalog IDK back onto the channel's IDK (or onto a native twitch/kick one
   // that never registers below) must un-pick the catalog one, or the send
@@ -5029,12 +5026,13 @@ function _hsAcEmoteBlocked(name, emote) {
 // the step pins; the cycle's last step is the one that stays (hideAutocomplete forgets the step).
 function acPinStep(match, box) {
   const step = acState._pinStep
-  if (step && step.name !== match.name) {
+  const name = match._synthOverlay ? match.name.slice(0, -1) : match.name // an overlay (`name0`) picks its base word
+  if (step && step.name !== name) {
     putBackPick(step.name, step.held, box)
     followPicks()
   }
-  if (match.type !== 'emote' || !match.name) acState._pinStep = null
-  else if (step?.name !== match.name) acState._pinStep = { name: match.name, held: heldPick(match.name, box) }
+  if (match.type !== 'emote' || !name) acState._pinStep = null
+  else if (step?.name !== name) acState._pinStep = { name, held: heldPick(name, box) }
 }
 
 /** the message left its box: its picks go with it, and so does the Tab step that was looking at one */

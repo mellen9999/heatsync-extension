@@ -1428,6 +1428,7 @@ function handleWSMessage(msg) {
               authFailedBlock = false
               return connectWebSocket()
             }
+            noteSignedOut(true)
             authToken = null
             authFailedBlock = true
             _serverMutesFetched = false // reset so re-login triggers a fresh sync

@@ -30,6 +30,7 @@ async function fetchUserInfo(retried = false) {
       if (response.status === 401 || response.status === 403) {
         // a retired copy, not a logout — see tokenAfterRejection
         if (!retried && (await tokenAfterRejection(authToken))) return fetchUserInfo(true)
+        noteSignedOut(true) // before the identity goes: it is the proof there was a sign-in
         await browser.storage.local.remove(['user_info', 'auth_token_encrypted', 'auth_token'])
         try {
           broadcastToTabs({ type: 'auth_changed', loggedIn: false, reason: 'session_expired' })

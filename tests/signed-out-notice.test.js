@@ -115,3 +115,50 @@ describe('noteSignedIn', () => {
     expect(local.hs_was_signed_in).toBe(true)
   })
 })
+
+describe('a token the extension drops itself is a lapse that is said (dongblob, 2026-12-08: signed out, no word)', () => {
+  test('the caller that dropped a token is the prior sign-in, even with nothing else stored', async () => {
+    const { api, sent } = mk()
+    await api.noteSignedOut(true)
+    await api.noteSignedOut(true)
+    expect(sent).toEqual([{ type: 'signed_out_notice' }])
+  })
+  test('an unknown caller with no history still stays silent', async () => {
+    const { api, sent } = mk()
+    await api.noteSignedOut(false)
+    expect(sent).toEqual([])
+  })
+
+  // each place that wipes the stored login says so first (before the wipe, which takes the identity and the warm cache)
+  const at = (needle, from = 0) => {
+    const i = SRC.indexOf(needle, from)
+    if (i === -1) throw new Error(`not found: ${needle}`)
+    return i
+  }
+  test.each([
+    [
+      'the socket refuses the token',
+      "browser.storage.local.remove(['auth_token_encrypted', 'auth_token']).catch(",
+      'noteSignedOut(true)',
+    ],
+    [
+      '/api/user/me answers 401',
+      "await browser.storage.local.remove(['user_info', 'auth_token_encrypted', 'auth_token'])",
+      'noteSignedOut(true)',
+    ],
+    [
+      'the stored token cannot be opened',
+      "await browser.storage.local.remove(['auth_token_encrypted', 'encryption_salt'])\n      noteSignedOut(true)",
+      'noteSignedOut(true)',
+    ],
+  ])('%s', (_n, wipe, say) => {
+    const w = at(wipe)
+    expect(SRC.lastIndexOf(say, w + wipe.length)).toBeGreaterThan(w - 600)
+  })
+  test('the auth cookie lapsing says it; a sign-out you chose does not', () => {
+    const i = at("log(' Auth cookie removed — logging out')")
+    const block = SRC.slice(i, i + 400)
+    expect(block).toContain("changeInfo.cause !== 'explicit'")
+    expect(block).toContain('noteSignedOut()')
+  })
+})

@@ -14,6 +14,8 @@ browser.cookies.onChanged.addListener((changeInfo) => {
     // 'set' event that re-establishes auth.
     if (changeInfo.removed && changeInfo.cause !== 'overwrite') {
       log(' Auth cookie removed — logging out')
+      // a lapse (expired, evicted) is said; a sign-out you chose is not
+      if (changeInfo.cause !== 'explicit') noteSignedOut()
       // only an explicit sign-out ends the push switch and its subscription; a lapsed session
       // keeps both, and the same account signing back in carries on (see pushSignedOut)
       pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
@@ -749,6 +751,7 @@ async function retrieveToken() {
       // claiming a login that no longer exists; the next sign-in writes a new one.
       log(' Stored token is unreadable — dropping it, sign-in will replace it')
       await browser.storage.local.remove(['auth_token_encrypted', 'encryption_salt'])
+      noteSignedOut(true)
     }
   }
   // Fallback to unencrypted (migration) and re-encrypt
@@ -999,7 +1002,8 @@ function signedOutNoticeDue(hadPrior, alreadyShown) {
 }
 let _signedOutShown = false
 let _signInNoted = false
-async function noteSignedOut() {
+// `known`: the caller dropped a token it held, which is the prior sign-in (the clear that follows may take the other proof)
+async function noteSignedOut(known = false) {
   _signInNoted = false
   try {
     if (_signedOutShown) return
@@ -1009,7 +1013,7 @@ async function noteSignedOut() {
       return
     }
     const l = await browser.storage.local.get(['hs_was_signed_in', 'user_info'])
-    const hadPrior = l.hs_was_signed_in || l.user_info || emoteInventory.length > 0
+    const hadPrior = known || l.hs_was_signed_in || l.user_info || emoteInventory.length > 0
     if (!signedOutNoticeDue(hadPrior, false)) return
     // Mark shown only once a tab actually received it. No tab (or a content
     // script not up yet) = not shown; the next inventory poll retries.

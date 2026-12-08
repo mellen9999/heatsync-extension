@@ -24,10 +24,11 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
 
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const BOOT = readFileSync(join(MC, 'bootstrap.js'), 'utf8')
-const TAP = readFileSync(join(MC, 'native-tap.js'), 'utf8').replace(/^export .*$/gm, '')
+const TAP = `${TICKET_LIB}\n${readFileSync(join(MC, 'native-tap.js'), 'utf8')}`.replace(/^(export|import) .*$/gm, '')
 const SPA = readFileSync(join(MC, 'spa-nav.js'), 'utf8')
 
 function block(src, head) {

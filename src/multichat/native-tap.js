@@ -15,6 +15,9 @@
 // Scope: the page's current channel only (background channels have no native
 // DOM to tap — they need the server EventSub migration).
 
+// (the bundle strips this line: the lib is concatenated in, so stripWireMarks and ticketId are globals there)
+import { stripWireMarks, ticketId } from '../lib/emote-ticket.js'
+
 let _tapObserver = null
 let _tapContainer = null
 let _tapChannel = ''
@@ -167,6 +170,10 @@ function _tapToMsg(m, channel) {
   }
   if (!text && typeof m.messageBody === 'string') text = m.messageBody
   if (!text) return null
+  // the line as a person wrote it: the dup-bypass char and the emote ticket come off (twitch's page shows them),
+  // the ticket stays on the row for the reader that resolves it. This row can reach the panel before the reader's.
+  const wired = stripWireMarks(text)
+  text = wired.text
 
   const badges = m.badges || u.badges || null
   let badgeStr = ''
@@ -212,6 +219,7 @@ function _tapToMsg(m, channel) {
     fromNativeTap: true,
   }
   if (Object.keys(emotes).length) msg.twitchEmotes = emotes
+  if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
   if (m.messageType === 1 || m.isAction) msg.isAction = true
   // shared-chat provenance (fiber + intercept relay both carry room ids;
   // names drift across twitch builds — check both casings)

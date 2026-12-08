@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { encodeTicket, ticketId, withTicket } from '../src/lib/emote-ticket.js'
 import { parseIrcLine } from '../src/multichat/irc.js'
+import { _tapToMsg } from '../src/multichat/native-tap.js'
 import { TICKET_LIB } from './helpers/ticket-lib.js'
 
 const SRC = join(import.meta.dir, '..', 'src')
@@ -157,6 +158,35 @@ describe('kick (irc.js ingestChatPayload)', () => {
   test('a plain kick line has no ticket', () => {
     const m = run({ id: 'k2', channel: 'chan', username: 'bob', content: 'hi' })
     expect(m.text).toBe('hi')
+    expect('ticket' in m).toBe(false)
+  })
+})
+
+describe("twitch, the page's own row (native-tap.js _tapToMsg)", () => {
+  const tap = (content, extra = {}) =>
+    _tapToMsg(
+      {
+        id: 'm1',
+        user: { userDisplayName: 'Bob', userLogin: 'bob', userID: '7' },
+        messageParts: [{ content }],
+        ...extra,
+      },
+      'chan',
+    )
+  test('a ticketed line: clean text, the ticket on the row (the tap can reach the panel before the reader does)', () => {
+    const m = tap(`gg okayga${T}`)
+    expect(m.text).toBe('gg okayga')
+    expect(m.ticket).toBe(ID)
+  })
+  test('a /me with a ticket and the dup-bypass char: clean body, still an action', () => {
+    const m = tap(withTicket(`waves${DUP}`, N), { isAction: true })
+    expect(m.text).toBe('waves')
+    expect(m.isAction).toBe(true)
+    expect(m.ticket).toBe(ID)
+  })
+  test('a plain line carries no ticket field', () => {
+    const m = tap('gg okayga')
+    expect(m.text).toBe('gg okayga')
     expect('ticket' in m).toBe(false)
   })
 })

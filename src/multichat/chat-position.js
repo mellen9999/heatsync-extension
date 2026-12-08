@@ -446,7 +446,8 @@ function setupTheatreObserver() {
         return
       }
       const c = m.target?.className
-      const s = typeof c === 'string' ? c : c?.baseVal || ''
+      // the class it HAD too: leaving theatre removes the token, so the new class alone never names it
+      const s = `${typeof c === 'string' ? c : c?.baseVal || ''} ${m.oldValue || ''}`
       if (s.indexOf('theat') !== -1 || s.indexOf('fullscreen') !== -1) {
         detectTheatreMode()
         return
@@ -457,6 +458,7 @@ function setupTheatreObserver() {
     _theatreObserver.observe(t, {
       attributes: true,
       attributeFilter: ['class', 'data-theatre', 'theater', 'fullscreen'],
+      attributeOldValue: true,
       subtree: true,
     })
   }

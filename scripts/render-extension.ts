@@ -48,6 +48,7 @@ import { soundCheck } from './render/sounds'
 import { tabCompleteCheck } from './render/tab-complete'
 import { tourCheck } from './render/tour'
 import { twitchIrcCheck } from './render/twitch-send'
+import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
 import { emoteUploadCheck } from './render/upload'
 import { youtubeDeleteCheck } from './render/youtube-delete'
 import { ytInsertCheck } from './render/youtube-insert'
@@ -68,6 +69,7 @@ try {
   if (!ctx.serviceWorkers()[0]) await ctx.waitForEvent('serviceworker', { timeout: 20_000 })
 
   await section('platformsGeometry', () => platformsGeometry(ctx))
+  await section('twitchTheatreHiddenCheck', () => twitchTheatreHiddenCheck(ctx))
   await section('emoteEffectsCheck', () => emoteEffectsCheck(ctx))
   await section('youtubeDeleteCheck', () => youtubeDeleteCheck(ctx))
   await section('diagQuietCheck', () => diagQuietCheck(ctx))

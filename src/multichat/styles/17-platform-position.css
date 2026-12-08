@@ -868,6 +868,18 @@
       height: auto !important;
       max-height: none !important;
     }
+    /* Collapsed panel in theatre: nothing to leave room for, so the player is the whole window. The
+       hidden pass in applyPlatformPositionOverrides strips twitch's inline height like the right dock
+       does, and with no rule here the fixed player fell back to its 16:9 content height: in a window
+       taller than 16:9 the channel page's brand purple showed under it. */
+    body:not(.hs-player-safe).hs-platform-twitch.hs-mode-theatre.hs-chat-hidden .persistent-player,
+    body:not(.hs-player-safe).hs-platform-twitch.hs-mode-theatre.hs-chat-hidden .video-player--theatre {
+      inset: 0 !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: none !important;
+    }
 
     /* Twitch sizes .persistent-player by writing explicit pixel width/height
        inline via React. With position:absolute and our inline insets set

@@ -10,7 +10,11 @@
 // safeSendMessage and CHAT_MAX_LEN (send-targets.js) are bundle globals, as are the lib's parseTicketId,
 // withTicket and TICKET_UNITS.
 
-const TICKET_REGISTER_MS = 800
+const TICKET_REGISTER_MS = 1500 // the add wait's own cap (input.js EMOTE_ADD_SEND_WAIT_MS): a cold catalog lookup is ~0.6s, plus the background hop
+const TICKET_KEEP_MS = 90 * 60_000 // under the server's 2h
+const TICKET_ASKS_MAX = 20
+/** refs (as JSON) -> { at, ask: Promise<number|null> } */
+const ticketAsks = new Map()
 const TICKET_MAX_REFS = 40
 
 /** true only when the login is KNOWN gone (hsAuthToken === false), never while it is still being read (null) */
@@ -41,18 +45,37 @@ function ticketRefsOf(shipped) {
  * @returns {Promise<number|null>}
  */
 async function registerEmoteTicket(refs) {
+  // The ask is kept past the cap: a late answer is still a good ticket (the server holds it 2h), so the next line with
+  // these very picks takes it at once, and a repeat while it is in flight joins it, never asks twice.
+  const key = JSON.stringify(refs)
+  let held = ticketAsks.get(key)
+  if (!held || Date.now() - held.at > TICKET_KEEP_MS) {
+    const ask = safeSendMessage({
+      type: 'api_fetch',
+      path: '/api/emote-tickets',
+      method: 'POST',
+      auth: false,
+      body: { refs },
+    })
+      .then((res) => (!res || res.ok === false ? null : parseTicketId(res.data?.id ?? res.id)))
+      .catch(() => null)
+      .then((id) => {
+        if (id === null && ticketAsks.get(key)?.ask === ask) ticketAsks.delete(key) // a refusal is asked again next time
+        return id
+      })
+    held = { at: Date.now(), ask }
+    ticketAsks.delete(key) // re-filed last: the oldest is the first dropped
+    ticketAsks.set(key, held)
+    if (ticketAsks.size > TICKET_ASKS_MAX) ticketAsks.delete(ticketAsks.keys().next().value)
+  }
   let timer
   try {
-    const res = await Promise.race([
-      safeSendMessage({ type: 'api_fetch', path: '/api/emote-tickets', method: 'POST', auth: false, body: { refs } }),
+    return await Promise.race([
+      held.ask,
       new Promise((resolve) => {
         timer = setTimeout(() => resolve(null), TICKET_REGISTER_MS)
       }),
     ])
-    if (!res || res.ok === false) return null
-    return parseTicketId(res.data?.id ?? res.id)
-  } catch (_) {
-    return null
   } finally {
     clearTimeout(timer)
   }

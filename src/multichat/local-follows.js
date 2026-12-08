@@ -61,3 +61,14 @@ async function hsLocalFeedFetch(cursor) {
   const more = cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
   return apiFetch(`/api/messages?authors=${authors}&sort=time&limit=30${more}`, { auth: false })
 }
+
+/** "sync twitch follows" with no account: the background reads the browser's own twitch login and keeps the
+ *  heatsync people among your follows on this device. Answers { ok, text } (text: the button's next words). */
+async function hsImportTwitchFollowsLocal() {
+  let r = null
+  try {
+    r = await safeSendMessage({ type: 'import_twitch_follows_local' })
+  } catch (_) {}
+  if (r?.ok) return { ok: true, text: r.full ? t('mc_local_follow_full') : t('mc_social_synced', [String(r.added)]) }
+  return { ok: false, text: t(r?.error === 'twitch_login' ? 'mc_local_import_twitch_login' : 'mc_social_try_again') }
+}

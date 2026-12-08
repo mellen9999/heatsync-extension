@@ -6,9 +6,13 @@
 - **follow people without an account** — kept on this browser, moved to your account when you sign in. your feed shows their posts either way.
 - settings › page background: chat shows the site's own background instead of black
 - the welcome tour starts with your look: background, stripes, text size
+- **went-live toasts and the live badge without an account** — the people you follow on this browser are checked for live, same toasts and same picks as signed in.
+- **import your twitch follows without an account** — "import follows from twitch" uses the twitch login already in your browser and keeps the people who are on heatsync (up to 200).
 
 ### fixed
 - **the ▼ new messages button no longer stays on screen while chat is at the bottom** — it shows only while you are scrolled up, and reaching the bottom (scroll, keys, resize, switching back to a tab) hides it and follows chat again.
+- **favourite emotes work signed out** — pin them on this browser; they join your account's list when you sign in.
+- **no import button when signed out** — the empty emote picker no longer offers an import that needs an account.
 - **the feed holds your place** — scrolling up past a video or link in the feed no longer snaps you back to the top when a post, a heat change or a refresh lands.
 - **picker remembers where you were** — close it to look at chat, open it again: same tab, same search, same scroll, search box focused with the text selected so typing starts a fresh one. Picking emotes keeps the search. Per page session, nothing stored.
 - **signed out, account things say to sign in** — follow, posting, importing emotes and the like show "that needs a heatsync account: log in at heatsync.org" instead of the server's raw error.

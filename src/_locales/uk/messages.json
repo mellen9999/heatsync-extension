@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "без акаунта ліміт 200 підписок"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "спершу увійди в twitch у цьому браузері"
   }
 }

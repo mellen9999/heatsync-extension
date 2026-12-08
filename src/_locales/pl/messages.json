@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "bez konta limit to 200 obserwowanych"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "najpierw zaloguj się w twitchu w tej przeglądarce"
   }
 }

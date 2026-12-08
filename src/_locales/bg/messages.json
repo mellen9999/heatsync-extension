@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "лимитът е 200 последвания без акаунт"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "първо влез в twitch в този браузър"
   }
 }

@@ -1262,6 +1262,120 @@ async function mergeLocalFollows(token) {
   }
 }
 
+// Signed out: "sync twitch follows" through the browser's own twitch login, onto the device list. The
+// account's route (/api/sync-twitch-follows) holds a twitch token the server owns; here the page twitch
+// itself draws the following list from is read with the cookie, the same query its web client sends
+// (ChannelFollows: follows(first, after, order) { edges { node { id } } pageInfo { hasNextPage } }).
+// Only people who already have a heatsync account are kept: the public /api/users/ids answers who, and
+// its answer must name the SAME twitch id (a heatsync handle that equals somebody else's twitch login
+// is a different person). Nobody gets a heatsync account made for them by this.
+const TWITCH_FOLLOWS_QUERY =
+  'query($limit: Int, $cursor: Cursor, $order: SortOrder) { currentUser { follows(first: $limit, after: $cursor, order: $order) { edges { node { id login } } pageInfo { hasNextPage } } } }'
+const TWITCH_FOLLOW_PAGE = 100
+const TWITCH_FOLLOW_MAX_PAGES = 20 // 2000 follows looked at; the device list takes 200
+const USERS_IDS_BATCH = 50 // names per call the public route takes
+const TWITCH_LOGIN = /^[a-z0-9_]{1,25}$/
+
+// One page of the follow list, newest first. null = twitch said no / not signed in / down.
+async function twitchFollowsPage(token, cursor) {
+  try {
+    const resp = await fetchWithTimeout(
+      'https://gql.twitch.tv/gql',
+      {
+        method: 'POST',
+        credentials: 'omit',
+        headers: {
+          'Content-Type': 'application/json',
+          'Client-Id': TWITCH_WEB_CLIENT_ID,
+          Authorization: `OAuth ${token}`,
+        },
+        body: JSON.stringify({
+          query: TWITCH_FOLLOWS_QUERY,
+          variables: { limit: TWITCH_FOLLOW_PAGE, cursor, order: 'DESC' },
+        }),
+      },
+      10000,
+    )
+    if (!resp.ok) return null
+    const follows = (await resp.json())?.data?.currentUser?.follows
+    if (!follows || !Array.isArray(follows.edges)) return null
+    const people = []
+    for (const e of follows.edges) {
+      const id = String(e?.node?.id ?? '')
+      const login = String(e?.node?.login ?? '').toLowerCase()
+      if (/^\d{1,20}$/.test(id) && TWITCH_LOGIN.test(login)) people.push({ id, login })
+    }
+    const last = follows.edges[follows.edges.length - 1]
+    return { people, cursor: follows.pageInfo?.hasNextPage ? last?.cursor || null : null }
+  } catch (e) {
+    console.warn('[heatsync] twitch follows page failed:', e?.message)
+    return null
+  }
+}
+
+// Which of these twitch people have a heatsync account: { keep: [{ id, username }], stopped } (stopped: the
+// route said no, rate limited or down, so the rest of the list was not asked about).
+async function heatsyncAmong(people) {
+  const keep = []
+  for (let i = 0; i < people.length; i += USERS_IDS_BATCH) {
+    const chunk = people.slice(i, i + USERS_IDS_BATCH)
+    let ids = null
+    try {
+      const resp = await fetchWithTimeout(
+        `${API_URL}/api/users/ids?names=${encodeURIComponent(chunk.map((p) => p.login).join(','))}`,
+        { credentials: 'omit' },
+        LIVE_FETCH_TIMEOUT_MS,
+      )
+      if (!resp.ok) {
+        resp.body?.cancel()
+        return { keep, stopped: true }
+      }
+      ids = (await resp.json())?.ids
+    } catch {
+      return { keep, stopped: true }
+    }
+    for (const p of chunk) {
+      const hit = ids?.[p.login]
+      if (hit && hit.uid === p.id && !hit.paintUid) keep.push({ id: p.id, username: p.login })
+    }
+  }
+  return { keep, stopped: false }
+}
+
+/**
+ * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage'}>}
+ */
+async function importTwitchFollowsToDevice() {
+  const { token } = await readTwitchSession()
+  if (!token) return { ok: false, error: 'twitch_login' }
+  let cursor = null
+  let added = 0
+  let have = 0
+  let full = false
+  let partial = false
+  for (let page = 0; page < TWITCH_FOLLOW_MAX_PAGES && !full; page++) {
+    const got = await twitchFollowsPage(token, cursor)
+    if (!got) {
+      if (page === 0) return { ok: false, error: 'twitch_unavailable' }
+      partial = true
+      break
+    }
+    const mine = await heatsyncAmong(got.people)
+    const r = await lfAddMany(browser.storage.local, mine.keep)
+    if (!r) return { ok: false, error: 'storage' }
+    added += r.added
+    have += r.have
+    full = r.full
+    if (mine.stopped) {
+      partial = true
+      break
+    }
+    if (!got.cursor) break
+    cursor = got.cursor
+  }
+  return { ok: true, added, have, full, partial }
+}
+
 // signed out, a follow made in any tab updates the inline-row filter at once (and a worker waking with a
 // list on the device reads it, so the first live post is not dropped)
 // and the live badge follows the list: a channel followed while live is not announced (quiet)

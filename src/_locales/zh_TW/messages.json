@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "沒有帳號最多追蹤 200 個"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "請先在此瀏覽器登入 twitch"
   }
 }

@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "ilman tiliä raja on 200 seurattavaa"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "kirjaudu ensin twitchiin tässä selaimessa"
   }
 }

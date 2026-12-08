@@ -47,6 +47,39 @@ async function lfAdd(store, id, username) {
   }
 }
 
+/**
+ * Add many in ONE write (an import): the new ones up to the cap, the rest counted. The list is re-read
+ * first, so a follow made meanwhile is kept. Answers { added, have, full } (full: some did not fit) or
+ * null when storage failed.
+ */
+async function lfAddMany(store, entries) {
+  try {
+    const list = await lfRead(store)
+    const known = new Set(list.map((e) => e.id))
+    let added = 0
+    let have = 0
+    let full = false
+    for (const e of entries) {
+      if (!LF_ID.test(String(e?.id))) continue
+      if (known.has(e.id)) {
+        have++
+        continue
+      }
+      if (list.length >= LF_CAP) {
+        full = true
+        break
+      }
+      known.add(e.id)
+      list.push({ id: e.id, username: String(e.username || '').slice(0, 100) })
+      added++
+    }
+    if (added) await store.set({ [LF_KEY]: list })
+    return { added, have, full }
+  } catch (_) {
+    return null
+  }
+}
+
 /** true when the entry is gone (or never was) */
 async function lfRemove(store, id) {
   try {

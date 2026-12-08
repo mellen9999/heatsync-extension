@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "το όριο είναι 200 ακολουθήσεις χωρίς λογαριασμό"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "συνδέσου πρώτα στο twitch σε αυτό το πρόγραμμα περιήγησης"
   }
 }

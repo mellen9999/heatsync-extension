@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "ohne konto sind maximal 200 follows möglich"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "melde dich zuerst in diesem browser bei twitch an"
   }
 }

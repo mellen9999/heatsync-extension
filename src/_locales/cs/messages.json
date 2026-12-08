@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "bez účtu je limit 200 sledovaných"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "nejdřív se v tomto prohlížeči přihlas na twitch"
   }
 }

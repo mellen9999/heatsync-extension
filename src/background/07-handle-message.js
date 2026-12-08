@@ -571,6 +571,20 @@ async function handleMessage(message, sender, sendResponse) {
     return true // async sendResponse
   }
 
+  // Signed out, "sync twitch follows": the browser's twitch login reads the follow list, the heatsync
+  // accounts among it land on the device list. Runs as the twitch login, so only the overlay's top frame
+  // on a twitch / kick / youtube tab may ask (same rule as twitch_gql_authed).
+  if (message.type === 'import_twitch_follows_local') {
+    if (!twitchSessionSenderOk(sender)) {
+      sendResponse({ ok: false, error: 'unauthorized sender' })
+      return true
+    }
+    importTwitchFollowsToDevice()
+      .then(sendResponse)
+      .catch(() => sendResponse({ ok: false, error: 'twitch_unavailable' }))
+    return true
+  }
+
   if (message.type === 'fetch_live_status') {
     const channels = message.channels || []
     const kickChannels = message.kickChannels || []

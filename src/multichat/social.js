@@ -2025,6 +2025,27 @@ function _renderFeedEmptyCard() {
     loginBtn.rel = 'noopener noreferrer'
     actions.appendChild(loginBtn)
 
+    // no account: the follows can still come from the browser's twitch login, kept on this device
+    if (hsLocalFollowMode()) {
+      const syncBtn = document.createElement('button')
+      syncBtn.className = 'hs-mc-empty-btn'
+      syncBtn.textContent = t('mc_social_import_follows')
+      syncBtn.addEventListener('click', async () => {
+        if (syncBtn.disabled) return
+        syncBtn.disabled = true
+        syncBtn.textContent = t('mc_social_syncing')
+        const r = await hsImportTwitchFollowsLocal()
+        syncBtn.textContent = r.text.slice(0, 40)
+        if (!r.ok) syncBtn.disabled = false
+        else
+          cleanup.setTimeout(() => {
+            feedLoaded = false
+            if (currentTab === 'feed') renderFeed()
+          }, 1200)
+      })
+      actions.appendChild(syncBtn)
+    }
+
     const note = document.createElement('div')
     note.className = 'hs-mc-empty-note'
     note.textContent = t('mc_social_home_note')
@@ -3677,6 +3698,12 @@ function renderDiscoverTab() {
             a.addEventListener('click', async (e) => {
               e.preventDefault()
               a.textContent = t('mc_social_syncing')
+              if (hsLocalFollowMode()) {
+                const local = await hsImportTwitchFollowsLocal()
+                a.textContent = local.text.slice(0, 30)
+                if (local.ok) cleanup.setTimeout(() => renderDiscoverTab(), 1500)
+                return
+              }
               try {
                 const r = await apiFetch('/api/sync-twitch-follows', { method: 'POST', auth: true })
                 if (r?.ok && r?.data?.success) {

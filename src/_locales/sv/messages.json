@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "gränsen utan konto är 200 följda"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "logga in på twitch i den här webbläsaren först"
   }
 }

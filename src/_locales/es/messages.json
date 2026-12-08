@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "el límite sin cuenta es de 200 seguidos"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "inicia sesión en twitch en este navegador primero"
   }
 }

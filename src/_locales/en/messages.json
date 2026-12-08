@@ -7845,5 +7845,8 @@
   },
   "mc_local_follow_full": {
     "message": "200 follows is the limit without an account"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "log in to twitch in this browser first"
   }
 }

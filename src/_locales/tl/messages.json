@@ -7826,5 +7826,8 @@
   },
   "mc_local_follow_full": {
     "message": "ang limitasyon nang walang account ay 200 follow"
+  },
+  "mc_local_import_twitch_login": {
+    "message": "mag-log in muna sa twitch sa browser na ito"
   }
 }

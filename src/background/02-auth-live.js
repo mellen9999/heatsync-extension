@@ -1264,12 +1264,17 @@ async function mergeLocalFollows(token) {
 
 // signed out, a follow made in any tab updates the inline-row filter at once (and a worker waking with a
 // list on the device reads it, so the first live post is not dropped)
+// and the live badge follows the list: a channel followed while live is not announced (quiet)
 browser.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes[LF_KEY] && !authToken) fetchFollowedUsers().catch(() => {})
+  if (area !== 'local' || !changes[LF_KEY] || authToken) return
+  fetchFollowedUsers().catch(() => {})
+  if (typeof pollFollowedLive === 'function') pollFollowedLive({ quiet: true }).catch(() => {})
 })
 lfRead(browser.storage.local)
   .then((l) => {
-    if (l.length) fetchFollowedUsers().catch(() => {})
+    if (!l.length) return
+    fetchFollowedUsers().catch(() => {})
+    if (typeof pollFollowedLive === 'function') pollFollowedLive().catch(() => {})
   })
   .catch(() => {})
 
@@ -1425,12 +1430,101 @@ function pushedGoLive(liveKey, state, now) {
   return { person, peerLive, notify: !peerLive && !recent }
 }
 
-async function pollFollowedLive() {
+// The account's live follows: ONE call to /api/live/following replaces the per-user /api/profile loop.
+// null = the call failed (keep what is shown); [] = nobody live (or the server said no).
+async function fetchAccountLiveStreams(authToken) {
+  try {
+    const resp = await fetchWithTimeout(
+      `${API_URL}/api/live/following`,
+      { headers: { Authorization: `Bearer ${authToken}` } },
+      LIVE_FETCH_TIMEOUT_MS,
+    )
+    if (!resp.ok) {
+      resp.body?.cancel()
+      return []
+    }
+    const body = await resp.json()
+    const streams = body?.streams || body?.data?.streams || []
+    return Array.isArray(streams) ? streams : []
+  } catch (e) {
+    console.warn('[heatsync] /api/live/following failed:', e?.message)
+    return null
+  }
+}
+
+// What the public live-status route takes per platform per call (server getLiveStatusBatch)
+const LIVE_STATUS_BATCH = 20
+
+// Which channel on which platform a device follow is: a twitch id is all digits and its username is the
+// login; a kick_<n> id names a kick channel by its slug (the username, `_` written `-`); a youtube id has
+// no public live check. null = nothing to ask about.
+function deviceFollowChannel(e) {
+  const name = String(e?.username || '').toLowerCase()
+  if (/^\d+$/.test(e?.id) && /^[a-z0-9_]{1,25}$/.test(name)) return { platform: 'twitch', name, display: e.username }
+  const slug = name.replace(/_/g, '-')
+  if (/^kick_\d+$/.test(e?.id) && /^[a-z0-9_-]{1,25}$/.test(slug))
+    return { platform: 'kick', name: slug, display: e.username }
+  return null
+}
+
+// Signed out: who among the follows kept on this device is live, from the public /api/platform/live-status
+// (no login). Shaped like the account's cards, with only what that route knows (no viewers, no title).
+// null = a call failed, so what is shown stays; the route answers [] for an upstream failure it cannot tell
+// from "offline", which the 30-minute re-notify throttle absorbs.
+async function fetchDeviceLiveStreams(follows) {
+  const chans = follows.map(deviceFollowChannel).filter(Boolean)
+  const byPlat = { twitch: new Map(), kick: new Map() }
+  for (const c of chans) byPlat[c.platform].set(c.name, c.display)
+  const streams = []
+  const tw = [...byPlat.twitch.keys()]
+  const kk = [...byPlat.kick.keys()]
+  for (let i = 0; i < Math.max(tw.length, kk.length); i += LIVE_STATUS_BATCH) {
+    const t = tw.slice(i, i + LIVE_STATUS_BATCH)
+    const k = kk.slice(i, i + LIVE_STATUS_BATCH)
+    const q = []
+    if (t.length) q.push(`channels=${encodeURIComponent(t.join(','))}`)
+    if (k.length) q.push(`kick_channels=${encodeURIComponent(k.join(','))}`)
+    let body = null
+    try {
+      const resp = await fetchWithTimeout(
+        `${API_URL}/api/platform/live-status?${q.join('&')}`,
+        {},
+        LIVE_FETCH_TIMEOUT_MS,
+      )
+      if (!resp.ok) {
+        resp.body?.cancel()
+        return null
+      }
+      body = await resp.json()
+    } catch (e) {
+      console.warn('[heatsync] /api/platform/live-status failed:', e?.message)
+      return null
+    }
+    for (const [list, platform] of [
+      [body?.live, 'twitch'],
+      [body?.kickLive, 'kick'],
+    ]) {
+      if (!Array.isArray(list)) continue
+      for (const n of list) {
+        const name = String(n || '').toLowerCase()
+        if (byPlat[platform].has(name))
+          streams.push({ username: name, platform, displayName: byPlat[platform].get(name) })
+      }
+    }
+  }
+  return streams
+}
+
+// quiet: adopt who is live now without announcing anyone (the device list just changed: following a
+// channel that is already live, or importing fifty, is not news)
+async function pollFollowedLive({ quiet = false } = {}) {
   if (_livePollInflight) return
   _livePollInflight = true
   try {
     const authToken = await getAuthCookie()
-    if (!authToken) {
+    // signed out the follows live on this device (lib/local-follows.js); none = nothing to watch
+    const device = authToken ? null : await lfRead(browser.storage.local)
+    if (device && !device.some(deviceFollowChannel)) {
       _liveFollowedCount = 0
       _liveFollowedSnapshot = []
       recomputeBadge()
@@ -1439,28 +1533,10 @@ async function pollFollowedLive() {
     }
 
     if (!_liveStatusInitialized) await loadLiveStatusState()
-    const wasFirstPoll = !_liveStatusInitialized
+    const wasFirstPoll = !_liveStatusInitialized || quiet
 
-    // ONE call to /api/live/following replaces the per-user /api/profile loop.
-    let streams = []
-    try {
-      const resp = await fetchWithTimeout(
-        `${API_URL}/api/live/following`,
-        { headers: { Authorization: `Bearer ${authToken}` } },
-        LIVE_FETCH_TIMEOUT_MS,
-      )
-      if (resp.ok) {
-        const body = await resp.json()
-        streams = body?.streams || body?.data?.streams || []
-      } else {
-        resp.body?.cancel()
-      }
-    } catch (e) {
-      console.warn('[heatsync] /api/live/following failed:', e?.message)
-      return
-    }
-
-    if (!Array.isArray(streams)) streams = []
+    const streams = device ? await fetchDeviceLiveStreams(device) : await fetchAccountLiveStreams(authToken)
+    if (!streams) return
     const { transitions, seen } = liveTransitions(streams, _liveStatusState, Date.now(), wasFirstPoll)
     const snapshot = []
 

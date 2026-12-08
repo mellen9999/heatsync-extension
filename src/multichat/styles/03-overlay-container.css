@@ -117,6 +117,10 @@
          (isolation/clip, harmful); this is layer promotion. Reversible. */
       will-change: transform;
     }
+    /* The feed list is read from the top and nothing pins it, so here the browser keeps the reader's row
+       while a card resolves or a picture lands above it (anchoring is off only for the chat's own tail). */
+    #hs-mc-messages.hs-feed-anchor { overflow-anchor: auto; }
+
     /* Per-message rows: layout+style containment only — NO paint. content-
        visibility:auto was dropped 2026-07-14 for stale-paint smear (rows drawn
        over each other on scroll), but per-row paint containment reproduced the

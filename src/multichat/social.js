@@ -2098,6 +2098,30 @@ function _feedVirtualTeardown(msgsEl) {
   _feedFillObserver = null
 }
 
+// The reader's place in the feed list: the first row in view and how far down the pane it sits. A
+// full rebuild (a heat beat, a live post, an edit, a refresh) used to write scrollTop = 0, so a
+// reader who had scrolled up from a tall embed was thrown back to the top every few seconds. At the
+// top there is nothing to keep: a list that sits at the top follows it. Only taken while the pane
+// still holds the list this file built (_feedListProbe), never from a thread, a chat tab or a card.
+let _feedListProbe = null
+function feedPlaceTake(msgsEl) {
+  if (!_feedListProbe || _feedListProbe.parentNode !== msgsEl || msgsEl.scrollTop <= 2) return null
+  const top = msgsEl.getBoundingClientRect().top
+  for (const row of msgsEl.children) {
+    if (!row.dataset?.msgId) continue
+    const b = row.getBoundingClientRect()
+    if (b.bottom > top) return { id: row.dataset.msgId, dy: b.top - top, top: msgsEl.scrollTop }
+  }
+  return null
+}
+function feedPlaceRestore(msgsEl, p) {
+  const row = [...msgsEl.children].find((r) => r.dataset?.msgId === p.id)
+  if (row) {
+    const d = row.getBoundingClientRect().top - msgsEl.getBoundingClientRect().top - p.dy // layout settles here
+    msgsEl.scrollTop = msgsEl.scrollTop + d
+  } else msgsEl.scrollTop = p.top
+}
+
 function renderFeed() {
   if (currentTab !== 'feed') return // a late answer (saved edit, thread fetch) must not paint over another tab
   if (hsPaneTaken()) return // a card, a panel, a picture or a form owns the pane
@@ -2123,8 +2147,12 @@ function renderFeed() {
   // Feed list view
   const isStale = feedLoaded && Date.now() - feedLastFetch > FEED_STALE_MS
   if ((!feedLoaded || isStale) && !feedLoading) {
-    _feedVirtualTeardown(msgsEl)
-    msgsEl.textContent = ''
+    // a refresh of a list being read happens behind its rows: wiping them for a loading line threw the place away
+    const behind = feedLoaded && _feedListProbe?.parentNode === msgsEl
+    if (!behind) {
+      _feedVirtualTeardown(msgsEl)
+      msgsEl.textContent = ''
+    }
     // a pane with no height (hidden, collapsed) is not being looked at: the first fetch waits
     // for it to open, so a channel-less page that lands here costs nothing until then
     if (!msgsEl.clientHeight && typeof ResizeObserver === 'function') {
@@ -2132,6 +2160,10 @@ function renderFeed() {
         if (msgsEl.clientHeight && currentTab === 'feed' && !mcSignal?.aborted) renderFeed()
       })
       _feedFillObserver.observe(msgsEl)
+      return
+    }
+    if (behind) {
+      fetchFeed()
       return
     }
     const loading = document.createElement('div')
@@ -2161,6 +2193,10 @@ function renderFeed() {
   // per-item height measurement (cumulative offsets, not i*h).
   _feedVirtualTeardown(msgsEl)
 
+  const place = feedPlaceTake(msgsEl)
+  const placeIdx = place ? feedMessages.findIndex((m) => m.base36_id === place.id) : -1
+  // the row being read, and a screenful under it, are always built
+  if (placeIdx >= 0) feedRendered = Math.max(feedRendered, placeIdx + FEED_FIRST_PAINT)
   const items = feedMessages.slice(0, Math.max(feedRendered, FEED_FIRST_PAINT))
   feedRendered = items.length
   isProgrammaticScroll = true
@@ -2193,6 +2229,8 @@ function renderFeed() {
     frag.appendChild(div)
   }
   msgsEl.appendChild(frag)
+  _feedListProbe = msgsEl.querySelector('.hs-feed-msg')
+  msgsEl.classList.add('hs-feed-anchor')
 
   if (feedHasMore || feedRendered < feedMessages.length) {
     const loader = document.createElement('div')
@@ -2201,7 +2239,8 @@ function renderFeed() {
     msgsEl.appendChild(loader)
   }
 
-  msgsEl.scrollTop = 0
+  if (place) feedPlaceRestore(msgsEl, place)
+  else msgsEl.scrollTop = 0
   requestAnimationFrame(() => {
     isProgrammaticScroll = false
   })

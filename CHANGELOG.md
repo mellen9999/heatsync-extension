@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### fixed
+- **the feed holds your place** — scrolling up past a video or link in the feed no longer snaps you back to the top when a post, a heat change or a refresh lands.
 - **signed out, account things say to sign in** — follow, posting, importing emotes and the like show "that needs a heatsync account: log in at heatsync.org" instead of the server's raw error.
 
 ## [1.7.188] — 2026-12-08

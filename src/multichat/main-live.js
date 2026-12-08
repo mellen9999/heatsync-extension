@@ -88,6 +88,8 @@ function _renderMessagesImpl(id, opts) {
   }
   // A full-size picture stays put; nothing repaints over it (← back closes it)
   if (typeof imgViewOpen === 'function' && imgViewOpen()) return
+  // the feed list lets the browser keep a reader's row (renderFeed sets this); no other pane does
+  document.getElementById('hs-mc-messages')?.classList.remove('hs-feed-anchor')
   // Social tabs have their own renderers — banner doesn't apply there
   if (id === 'feed') {
     hideMultistreamBanner()

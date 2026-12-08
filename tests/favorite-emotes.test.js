@@ -263,18 +263,78 @@ describe("the list is the account's", () => {
     expect(rig.calls.map((c) => c.method)).toEqual(['PUT'])
   })
 
-  test('signed out there is no list: nothing shown, nothing pinned, no menu row, nothing asked', async () => {
+  test('signed out the list lives on this device: the menu row is there, a pin is kept unowned and unsent, nothing is asked', async () => {
     const rig = world({ globals: { Wlol: stv('W') } })
-    rig.kv.set('emote_favorites', [{ name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' }])
     rig.kv.delete('auth_token')
     rig.sign(false)
     await rig.hsLoadFavorites()
     expect(rig.favorites()).toEqual([])
-    expect(rig.hsToggleFavorite('Wlol', stv('W'))).toBe(null)
-    expect(
-      rig.hsFavMenuItems({ emoteName: 'Wlol', emoteUrl: stv('W').url, source: '7tv', wrapper: { dataset: {} } }),
-    ).toEqual([])
+    const info = { emoteName: 'Wlol', emoteUrl: stv('W').url, source: '7tv', wrapper: { dataset: {} } }
+    expect(rig.hsFavMenuItems(info)[0].label).toBe('mc_fav_add')
+    expect(rig.hsToggleFavorite('Wlol', stv('W'))).toBe('added')
+    await tick()
+    expect(rig.kv.get('emote_favorites')).toEqual([{ name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' }])
+    expect(rig.kv.get('emote_favorites_unsent')).toBe(true)
+    expect(rig.kv.has('emote_favorites_owner')).toBe(false)
+    expect(rig.hsFavMenuItems(info)[0].label).toBe('mc_fav_remove')
+    // a reload still shows it
+    rig.favorites().length = 0
+    await rig.hsLoadFavorites()
+    expect(rig.favorites()).toHaveLength(1)
+    expect(rig.hsToggleFavorite('Wlol', stv('W'))).toBe('removed')
     expect(rig.calls).toEqual([])
+  })
+
+  test('a list an account left on a signed-out device is not shown, and a new pin replaces it', async () => {
+    const rig = world({ globals: { Wlol: stv('W') } })
+    rig.kv.set('emote_favorites', [{ name: 'Theirs', url: stv('T').url, provider: '7tv', id: 'T' }])
+    rig.kv.set('emote_favorites_owner', '99')
+    rig.kv.delete('auth_token')
+    rig.sign(false)
+    await rig.hsLoadFavorites()
+    expect(rig.favorites()).toEqual([])
+    rig.hsToggleFavorite('Wlol', stv('W'))
+    await tick()
+    await tick()
+    expect(rig.kv.get('emote_favorites').map((f) => f.name)).toEqual(['Wlol'])
+    expect(rig.kv.has('emote_favorites_owner')).toBe(false)
+  })
+
+  test('signing in merges the device pins into the account list: both kept, then sent', async () => {
+    const rig = world({ globals: { Wlol: stv('W') } })
+    const acct = [{ name: 'Kept', url: stv('K').url, provider: '7tv', id: 'K' }]
+    const dev = [
+      { name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' },
+      { name: 'Kept', url: stv('K').url, provider: '7tv', id: 'K' },
+    ]
+    rig.kv.set('emote_favorites', dev)
+    rig.kv.set('emote_favorites_unsent', true)
+    let sent = null
+    rig.fetch = (_p, o) => {
+      if (o.method === 'PUT') {
+        sent = o.body.patches.emoteFavorites
+        return TOOK
+      }
+      return { ok: true, data: { settings: { emoteFavorites: acct } } }
+    }
+    await rig.hsLoadFavorites()
+    expect(sent.map((f) => f.name)).toEqual(['Kept', 'Wlol'])
+    expect(rig.favorites().map((f) => f.name)).toEqual(['Kept', 'Wlol'])
+    expect(rig.kv.get('emote_favorites_owner')).toBe('7')
+    expect(rig.kv.has('emote_favorites_unsent')).toBe(false)
+  })
+
+  test('the account not answering at sign-in leaves the device pins unowned and unsent for the next load', async () => {
+    const rig = world()
+    const dev = [{ name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' }]
+    rig.kv.set('emote_favorites', dev)
+    rig.kv.set('emote_favorites_unsent', true)
+    rig.fetch = () => ({ ok: false, error: 'Failed to fetch' })
+    await rig.hsLoadFavorites()
+    expect(rig.calls.every((c) => c.method === 'GET')).toBe(true)
+    expect(rig.kv.has('emote_favorites_owner')).toBe(false)
+    expect(rig.kv.get('emote_favorites_unsent')).toBe(true)
+    expect(rig.kv.get('emote_favorites')).toEqual(dev)
   })
 
   test('a pin made on the site or another device lands here: the stored list changing is the list changing', () => {

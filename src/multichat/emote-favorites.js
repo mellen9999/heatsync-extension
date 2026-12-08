@@ -134,13 +134,13 @@ async function hsFavPush() {
 
 /**
  * Pin or unpin a picture. A new favorite goes last: the order is the order you pinned in.
- * Signed out there is no list to pin to.
+ * Signed out the pin stays on this device (no owner, unsent) and is merged into the account at sign-in.
  * @param {string} name
  * @param {{url:string, source?:string, provider?:string, id?:string, hash?:string, zeroWidth?:boolean, animated?:boolean}} e
  * @returns {'added'|'removed'|'full'|null} null = nothing to pin
  */
 function hsToggleFavorite(name, e) {
-  if (!hsAuthToken || !name || typeof e?.url !== 'string' || !e.url.startsWith('https://')) return null
+  if (!name || typeof e?.url !== 'string' || !e.url.startsWith('https://')) return null
   const at = hsFavAt(name, e)
   const next = hsFavList.slice()
   if (at === -1) {
@@ -151,6 +151,14 @@ function hsToggleFavorite(name, e) {
   } else next.splice(at, 1)
   hsFavList = next
   if (typeof markPickerDirty === 'function') markPickerDirty()
+  if (hsAuthToken === false) {
+    // no account: the list is this device's. Nobody owns it, so sign-in knows to merge it, never replace
+    api.storage.local
+      .remove(HS_FAV_OWNER)
+      .then(() => api.storage.local.set({ [HS_FAV_KEY]: next, [HS_FAV_UNSENT]: true }))
+      .catch(() => {})
+    return at === -1 ? 'added' : 'removed'
+  }
   // the mark, the list and whose it is land together: a load that sees one sees them all
   const own = hsCurrentUserId ? { [HS_FAV_OWNER]: hsCurrentUserId } : {}
   api.storage.local
@@ -158,6 +166,30 @@ function hsToggleFavorite(name, e) {
     .then(hsFavPush)
     .catch(() => {})
   return at === -1 ? 'added' : 'removed'
+}
+
+/** the account's list with this device's pins added after it: nothing either side pinned is lost */
+function hsFavUnion(account, device) {
+  const out = account.slice()
+  for (const e of device) {
+    if (out.some((f) => f.name === e.name && hsFavSame(f, e))) continue
+    const next = [...out, e]
+    if (hsFavFits(next)) out.push(e)
+  }
+  return out
+}
+
+/**
+ * Pins made while signed out meet the account's list: both kept, then sent. The account not
+ * answering leaves them as they are (unowned, unsent) for the next load.
+ */
+async function hsFavMergeDevice(device, me) {
+  const r = await apiFetch('/api/settings')
+  if (!r?.ok) return
+  const merged = hsFavUnion(hsFavClean(r.data?.settings?.emoteFavorites), device)
+  hsFavAdopt(merged)
+  await api.storage.local.set({ [HS_FAV_KEY]: hsFavList, [HS_FAV_OWNER]: me, [HS_FAV_UNSENT]: true })
+  await hsFavPush()
 }
 
 /**
@@ -175,12 +207,18 @@ async function hsLoadFavorites() {
       'auth_token_encrypted',
       'auth_token',
     ])
+    const owner = d[HS_FAV_OWNER] || null
     if (!(d.auth_token_encrypted || d.auth_token)) {
-      hsFavAdopt([])
+      // signed out: the device's own list; one an account left behind is not shown to the next person
+      hsFavAdopt(owner ? [] : d[HS_FAV_KEY])
       return
     }
     const me = d.user_info?.id ? String(d.user_info.id) : null
-    const owner = d[HS_FAV_OWNER] || null
+    if (me && !owner && d[HS_FAV_UNSENT]) {
+      const device = hsFavClean(d[HS_FAV_KEY])
+      if (device.length) return await hsFavMergeDevice(device, me)
+      await api.storage.local.remove(HS_FAV_UNSENT)
+    }
     const theirs = !!me && !!owner && owner !== me
     if (theirs) await api.storage.local.remove([HS_FAV_KEY, HS_FAV_UNSENT])
     hsFavAdopt(theirs ? [] : d[HS_FAV_KEY])
@@ -294,12 +332,12 @@ function hsFavTarget({ emoteName, emoteUrl, source, wrapper, targetEl }) {
 }
 
 /**
- * The favorites row of an emote's menu: pin it, or unpin it. None signed out (there is no list),
- * none for a picture that cannot be named.
+ * The favorites row of an emote's menu: pin it, or unpin it (signed out too: the list stays on this
+ * device). None for a picture that cannot be named.
  * @returns {Array} menu items, ending in a separator
  */
 function hsFavMenuItems(info) {
-  if (!hsAuthToken || !info?.emoteName) return []
+  if (!info?.emoteName) return []
   const e = hsFavTarget(info)
   if (!e?.url?.startsWith('https://')) return []
   const name = info.emoteName

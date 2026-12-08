@@ -12,7 +12,6 @@
 
 const TICKET_REGISTER_MS = 1500 // the add wait's own cap (input.js EMOTE_ADD_SEND_WAIT_MS): a cold catalog lookup is ~0.6s, plus the background hop
 const TICKET_KEEP_MS = 90 * 60_000 // under the server's 2h
-const TICKET_ASKS_MAX = 20
 /** refs (as JSON) -> { at, ask: Promise<number|null> } */
 const ticketAsks = new Map()
 const TICKET_MAX_REFS = 40
@@ -45,8 +44,8 @@ function ticketRefsOf(shipped) {
  * @returns {Promise<number|null>}
  */
 async function registerEmoteTicket(refs) {
-  // The ask is kept past the cap: a late answer is still a good ticket (the server holds it 2h), so the next line with
-  // these very picks takes it at once, and a repeat while it is in flight joins it, never asks twice.
+  // The ask outlives the wait: its late answer is the next line's ticket for these picks (the server holds it 2h), and a
+  // repeat while it is in flight joins it. A refusal is dropped, so the next line asks again.
   const key = JSON.stringify(refs)
   let held = ticketAsks.get(key)
   if (!held || Date.now() - held.at > TICKET_KEEP_MS) {
@@ -57,25 +56,18 @@ async function registerEmoteTicket(refs) {
       auth: false,
       body: { refs },
     })
-      .then((res) => (!res || res.ok === false ? null : parseTicketId(res.data?.id ?? res.id)))
+      .then((res) => (res?.ok === false ? null : parseTicketId(res?.data?.id ?? res?.id)))
       .catch(() => null)
       .then((id) => {
-        if (id === null && ticketAsks.get(key)?.ask === ask) ticketAsks.delete(key) // a refusal is asked again next time
+        if (id === null) ticketAsks.delete(key)
         return id
       })
-    held = { at: Date.now(), ask }
-    ticketAsks.delete(key) // re-filed last: the oldest is the first dropped
-    ticketAsks.set(key, held)
-    if (ticketAsks.size > TICKET_ASKS_MAX) ticketAsks.delete(ticketAsks.keys().next().value)
+    ticketAsks.set(key, (held = { at: Date.now(), ask }))
+    if (ticketAsks.size > 20) ticketAsks.delete(ticketAsks.keys().next().value)
   }
   let timer
   try {
-    return await Promise.race([
-      held.ask,
-      new Promise((resolve) => {
-        timer = setTimeout(() => resolve(null), TICKET_REGISTER_MS)
-      }),
-    ])
+    return await Promise.race([held.ask, new Promise((r) => (timer = setTimeout(r, TICKET_REGISTER_MS, null)))])
   } finally {
     clearTimeout(timer)
   }

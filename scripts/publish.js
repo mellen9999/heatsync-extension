@@ -28,6 +28,7 @@ import { basename, dirname, join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { fileURLToPath } from 'node:url'
 import { amoFetchWithRetry, amoHealthy } from './lib/amo-retry.js'
+import { disableOlderPending } from './lib/amo-supersede.js'
 import { publishChrome } from './lib/chrome-store.js'
 import { EDGE_LOCKED, EDGE_SAME, edgeClient } from './lib/edge-addons.js'
 
@@ -665,6 +666,8 @@ async function doFirefox(zipPath, sourceZipPath, creds, willPublish, ver) {
         `attach dist/${basename(sourceZipPath)} manually at https://addons.mozilla.org/developers/addon/${AMO_SLUG}/versions/`,
     )
   }
+
+  await disableOlderPending((m, u, o) => amoRequest(m, u, creds, o), AMO_SLUG, versionData.id)
 
   return { status: 'submitted', versionId: versionData.id, versionNumber: versionData.version }
 }

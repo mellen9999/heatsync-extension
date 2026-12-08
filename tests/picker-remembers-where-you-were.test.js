@@ -1,6 +1,7 @@
 /**
  * The picker remembers where you were (picker-memory.js): close it, open it again, and the tab, the
- * search text and the scroll are back, with the search box focused and its text selected.
+ * search text and the scroll are back. A mouse open moves no focus; a keyboard open (hsPickerMemFocus)
+ * puts the search box in focus with its text selected.
  *
  * The multichat files share one scope and have no exports, so the module is carved out and run
  * against a fake panel that holds the boxes, the grids and the listeners.
@@ -20,6 +21,7 @@ function world() {
       value: '',
       focus: () => log.focused.push(id),
       select: () => log.selected.push(id),
+      getClientRects: () => [{}],
     })
   const grid = (id) => (els[id] = { id, scrollTop: 0 })
   for (const id of ['hs-mc-emote-search', 'hs-mc-emoji-search', 'hs-mc-gif-search']) box(id)
@@ -46,7 +48,7 @@ function world() {
   const mem = new Function(
     ...Object.keys(g),
     `${src}
-    return { hsWirePickerMem, hsPickerMemFill, hsPickerMemLand, hsPickerMem,
+    return { hsWirePickerMem, hsPickerMemFill, hsPickerMemLand, hsPickerMemFocus, hsPickerMem,
       get tab() { return pickerTab }, set tab(v) { pickerTab = v },
       get typed() { return mcCurrentTyped }, get query() { return mcCurrentQuery } }`,
   )(...Object.values(g))
@@ -70,11 +72,11 @@ function world() {
     mem.hsPickerMemFill(picker)
     mem.hsPickerMemLand(picker)
   }
-  return { els, log, mem, type, scroll, rebuild, reopen }
+  return { els, log, mem, picker, type, scroll, rebuild, reopen }
 }
 
 describe('picker memory', () => {
-  test('close then reopen on a rebuilt panel: query, scroll back; box focused, text selected', () => {
+  test('close then reopen on a rebuilt panel: query, scroll back; no focus moved', () => {
     const w = world()
     w.type('hs-mc-emote-search', 'Kappa')
     w.scroll('hs-mc-emote-grid', 340)
@@ -85,8 +87,9 @@ describe('picker memory', () => {
     expect(w.log.rendered).toEqual(['kappa'])
     expect(w.log.searched).toEqual(['kappa'])
     expect(w.mem.typed).toBe('Kappa')
-    expect(w.log.focused).toContain('hs-mc-emote-search')
-    expect(w.log.selected).toContain('hs-mc-emote-search')
+    // a mouse open restores everything and moves no focus
+    expect(w.log.focused).toEqual([])
+    expect(w.log.selected).toEqual([])
   })
 
   test('a kept panel is not re-rendered, scroll still comes back', () => {
@@ -113,11 +116,27 @@ describe('picker memory', () => {
     expect(w.els['hs-mc-gif-search'].value).toBe('cat')
     expect(w.els['hs-mc-emoji-grid'].scrollTop).toBe(200)
     expect(w.els['hs-mc-gif-grid'].scrollTop).toBe(0)
+    w.mem.hsPickerMemFocus(w.picker)
     expect(w.log.selected.at(-1)).toBe('hs-mc-emoji-search')
     w.mem.tab = 'gifs'
     w.reopen()
     expect(w.els['hs-mc-gif-grid'].scrollTop).toBe(500)
+    w.mem.hsPickerMemFocus(w.picker)
     expect(w.log.selected.at(-1)).toBe('hs-mc-gif-search')
+    expect(w.log.focused).toEqual(['hs-mc-emoji-search', 'hs-mc-gif-search'])
+  })
+
+  test('a keyboard open focuses the box and selects its text; a box not laid out takes nothing', () => {
+    const w = world()
+    w.type('hs-mc-emote-search', 'Kappa')
+    w.reopen()
+    expect(w.log.focused).toEqual([])
+    w.mem.hsPickerMemFocus(w.picker)
+    expect(w.log.focused).toEqual(['hs-mc-emote-search'])
+    expect(w.log.selected).toEqual(['hs-mc-emote-search'])
+    w.els['hs-mc-emote-search'].getClientRects = () => []
+    w.mem.hsPickerMemFocus(w.picker)
+    expect(w.log.focused).toEqual(['hs-mc-emote-search'])
   })
 
   test('typing replaces the selected query; a pick between does not clear it', () => {

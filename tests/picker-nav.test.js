@@ -155,7 +155,7 @@ function key(input, k, extra = {}) {
 }
 
 const mod = await import(`../src/multichat/picker-nav.js?t=${Date.now()}`)
-const { hsPickerNavTarget, hsPickerKey, hsPickerSelect, hsPickerGridChanged, hsWirePickerNav, hsPickerFocusSearch } =
+const { hsPickerNavTarget, hsPickerKey, hsPickerSelect, hsPickerGridChanged, hsWirePickerNav } =
   mod
 const { attachPickerCloseHandler, closeEmotePickerPanel, detachPickerCloseHandlers } = mod
 
@@ -617,30 +617,6 @@ describe('the grid being replaced under the cursor', () => {
 
 // ------------------------------------------------------- opening and closing
 
-describe('opening from the keyboard', () => {
-  test('lands in the search box when the emotes tab is showing', () => {
-    standardGrid()
-    let focused = 0
-    input.focus = () => focused++
-    input.getClientRects = () => [{}]
-    hsPickerFocusSearch()
-    expect(focused).toBe(1)
-  })
-
-  test('does nothing on another tab, or when the box is not laid out', () => {
-    standardGrid()
-    let focused = 0
-    input.focus = () => focused++
-    input.getClientRects = () => [{}]
-    globalThis.pickerTab = 'gifs'
-    hsPickerFocusSearch()
-    globalThis.pickerTab = 'emotes'
-    input.getClientRects = () => []
-    hsPickerFocusSearch()
-    expect(focused).toBe(0)
-  })
-})
-
 describe('escape', () => {
   let picker
   let composer
@@ -722,7 +698,7 @@ describe('picker markup and wiring', () => {
 
   test('the keyboard model is wired at build, and the button hands a keyboard reader the box', () => {
     expect(emotes).toMatch(/hsWirePickerNav\(picker\)/)
-    expect(read('src/multichat/input.js')).toMatch(/if \(e\.detail === 0\) hsPickerFocusSearch\(\)/)
+    expect(read('src/multichat/input.js')).toMatch(/if \(e\.detail === 0\) hsPickerMemFocus\(/)
   })
 
   test('the cursor is drawn in the keyboard colour, not the pointer white', () => {

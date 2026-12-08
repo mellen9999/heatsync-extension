@@ -1,7 +1,8 @@
 // picker-memory.js — the picker remembers where you were.
 //
-// Close it to look at chat, open it again: same tab, same search text, same scroll, and the search box
-// is focused with its text selected — type to replace it, arrows/Enter pick from the restored results.
+// Close it to look at chat, open it again: same tab, same search text, same scroll. Opened from the keyboard (Enter/Space on the button) the
+// search box is also focused with its text selected — type to replace it, arrows/Enter pick from the
+// restored results; a mouse open moves no focus.
 // Kept in memory for the page session only (no storage). A pick does not clear it (people pick several
 // in a row); only emptying the box does, because the box's value is what is remembered.
 //
@@ -74,14 +75,19 @@ function hsPickerMemScroll(picker) {
   if (grid && top) grid.scrollTop = top
 }
 
-/** Everything that needs the picker laid out: scroll back, search box focused with its text selected. */
+/** Everything that needs the picker laid out: scroll back. Focus is not moved: a mouse open leaves the reader mid-sentence. */
 function hsPickerMemLand(picker) {
   hsPickerMemScroll(picker)
   // chunks and images settle a frame later and can move the clamp
   requestAnimationFrame(() => hsPickerMemScroll(picker))
   // @ts-expect-error — emotes.js globals
-  const box = picker.querySelector(`#${HS_PICKER_MEM_BOXES[pickerTab] || '_'}`)
-  if (!box) return
+}
+
+/** A keyboard open only: the active tab's search box takes focus, its remembered text selected (type to replace it). */
+function hsPickerMemFocus(picker) {
+  // @ts-expect-error — emotes.js globals
+  const box = picker?.querySelector(`#${HS_PICKER_MEM_BOXES[pickerTab] || '_'}`)
+  if (!box?.getClientRects().length) return
   box.focus()
   box.select()
 }

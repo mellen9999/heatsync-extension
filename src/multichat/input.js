@@ -1611,7 +1611,7 @@ function initInput() {
       } else {
         showEmotePicker()
         // detail 0 = Enter/Space on the button: a keyboard reader, who lands in the search box
-        if (e.detail === 0) hsPickerFocusSearch()
+        if (e.detail === 0) hsPickerMemFocus(document.getElementById('hs-mc-emote-picker'))
       }
     })
   }

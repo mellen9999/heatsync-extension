@@ -227,12 +227,6 @@ function hsWirePickerNav(picker) {
   hsPickerGridChanged()
 }
 
-/** Opened from the keyboard: the reader is at the button, so put them in the box. */
-function hsPickerFocusSearch() {
-  const input = document.getElementById('hs-mc-emote-search')
-  if (pickerTab === 'emotes' && input?.getClientRects().length) input.focus()
-}
-
 // ── close handlers ─────────────────────────────────────────────────────────
 // cleanup.addEventListener wraps a handler, so the handler itself is not what
 // sits on the document: taking it down means calling the remover
@@ -306,7 +300,6 @@ export {
   attachPickerCloseHandler,
   closeEmotePickerPanel,
   detachPickerCloseHandlers,
-  hsPickerFocusSearch,
   hsPickerGridChanged,
   hsPickerKey,
   hsPickerNavTarget,

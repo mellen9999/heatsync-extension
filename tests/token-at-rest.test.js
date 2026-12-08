@@ -49,10 +49,17 @@ function load({ idb = fakeIndexedDB(), storage = fakeStorage() } = {}) {
     'browser',
     'indexedDB',
     'log',
+    'noteSignedOut',
     `let authToken = null\n${SECTION}\nreturn { encryptToken, decryptToken, storeToken, retrieveToken, tokenKey }`,
   )
-  const api = make(browser, idb, (...a) => logs.push(a.join(' ')))
-  return { ...api, idb, storage, logs }
+  const told = []
+  const api = make(
+    browser,
+    idb,
+    (...a) => logs.push(a.join(' ')),
+    (known) => told.push(known),
+  )
+  return { ...api, idb, storage, logs, told }
 }
 
 // The retired scheme, as it was written: PBKDF2(extension id) + a salt kept in storage.
@@ -223,8 +230,11 @@ describe('when it cannot be read, the user signs in again — nothing crashes or
     const h = load({ storage })
     expect(await h.retrieveToken()).toBeNull()
     expect(Object.keys(storage.data)).toEqual([])
+    // the user is told once that the login is gone (the notice itself is once per browser session)
+    expect(h.told).toEqual([true])
     // a second call is the same quiet answer, not a retry loop
     expect(await h.retrieveToken()).toBeNull()
+    expect(h.told).toEqual([true])
   })
 
   test('a legacy blob whose salt is gone: dropped, null', async () => {

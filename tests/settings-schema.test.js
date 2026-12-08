@@ -220,3 +220,10 @@ test('zebra: off by default, flipped once for installs that carry the seeded tru
   expect(boolDef.default).toBe(false)
   expect(boolDef.migrate).toBe('zebraOff_v1')
 })
+
+// the mention sound is silent until someone turns it up, like twitch / 7tv / ffz. ui_settings holds only what
+// a person set (the defaults are never written back), so a stored volume is a choice: no one-shot clear
+test('mentionSoundVolume: silent by default, no default-flip migration (nothing seeded to clear)', () => {
+  expect(rangeDef.default).toBe(0)
+  expect(rangeDef.migrate).toBeUndefined()
+})

@@ -1433,7 +1433,7 @@ const SETTINGS = [
     key: 'mentionSoundVolume',
     basic: true, // day-one row — shows in the default (basic) settings view
     type: 'range',
-    default: 0.3,
+    default: 0,
     scope: 'sync',
     category: 'notifs',
     section: 'when you get @mentioned',
@@ -1446,6 +1446,8 @@ const SETTINGS = [
     displayScale: 100,
     syncSilent: true,
     options: { min: 0, max: 1, step: 0.05 },
+    // silent until someone turns it up (it was 0.3), like twitch, 7tv and ffz. no migrate: ui_settings only holds
+    // a volume someone moved the slider to, so a stored value is a choice and stays; nothing is seeded
   },
   {
     // The @mention sound only ever played while this window was in the background;

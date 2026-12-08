@@ -47,7 +47,7 @@
     "mediaEmbedsEnabled": {"type":"bool","scope":"sync","default":true},
     "mentionSound": {"type":"enum","scope":"sync","default":"ping","options":["ping","blip","knock","chime","custom"]},
     "mentionSoundName": {"type":"text","scope":"sync","default":"","maxLen":60},
-    "mentionSoundVolume": {"type":"range","scope":"sync","default":0.3,"min":0,"max":1},
+    "mentionSoundVolume": {"type":"range","scope":"sync","default":0,"min":0,"max":1},
     "mentionSoundWhen": {"type":"enum","scope":"sync","default":"away","options":["away","always"]},
     "mentionTitleFlash": {"type":"bool","scope":"sync","default":true},
     "messageDensity": {"type":"enum","scope":"sync","default":"compact","options":["compact","cozy"]},

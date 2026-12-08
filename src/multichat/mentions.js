@@ -170,8 +170,8 @@ async function resolveNotifIcon(name, platform, knownAvatar) {
 // raid of matching messages is rate-limited there, once.
 //
 // @mention sound: ui_settings.mentionSound (a preset, or 'custom' = the file in
-// hs_sfx_mention) at ui_settings.mentionSoundVolume (0..1, default 0.3, 0 =
-// silent). `preview` plays it now, unthrottled — the settings controls use it.
+// hs_sfx_mention) at ui_settings.mentionSoundVolume (0..1, default 0 = silent,
+// turn it up to hear it). `preview` plays it now, unthrottled — the settings controls use it.
 function playMentionPing(volume, opts) {
   // junk in storage must never mute a mention: anything unknown plays the ping
   const picked = opts?.name || mentionSound
@@ -250,9 +250,9 @@ if (!_onceGuardsMentions.titleFlashFocusWired) {
 
 // User-tunable settings — sound, volume, when the sound plays + flash toggle.
 // Hydrated from sync ui_settings; sync onChanged keeps them current cross-tab.
-// Defaults: ping, 0.3, only when away, flash on.
+// Defaults: ping, silent (0), only when away, flash on.
 let mentionSound = 'ping'
-let mentionSoundVolume = 0.3
+let mentionSoundVolume = 0
 let mentionTitleFlash = true
 // 'away' = the mention sound only plays while this window is not focused (how it
 // always worked); 'always' = every mention, focused or not

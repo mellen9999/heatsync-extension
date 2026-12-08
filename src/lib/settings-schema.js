@@ -346,7 +346,7 @@ const SETTINGS = [
     key: 'zebra',
     basic: true,
     type: 'bool',
-    default: true,
+    default: false,
     scope: 'sync',
     category: 'display',
     section: 'chat messages',
@@ -357,6 +357,9 @@ const SETTINGS = [
     alias: 'zebra',
     runtimeVar: 'zebraEnabled',
     rerender: true,
+    // the default moved on -> off; every install holds a seeded true nobody typed, so the flip runs
+    // once for everyone (a stripe someone wants is one tap to bring back)
+    migrate: 'zebraOff_v1',
   },
   {
     key: 'hoverReply',

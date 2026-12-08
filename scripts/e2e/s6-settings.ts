@@ -50,8 +50,8 @@ const CASES: Case[] = [
   { key: 'timestamps', from: false, to: true, probe: share('.hs-mc-ts'), what: 'rows with a timestamp' },
   {
     key: 'zebra',
-    from: true,
-    to: false,
+    from: false,
+    to: true,
     // every other row: 'striped' when roughly half carry the stripe
     probe: `(() => {
       const rows = document.querySelectorAll('#hs-mc-messages .hs-mc-msg')

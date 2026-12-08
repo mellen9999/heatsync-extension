@@ -680,8 +680,8 @@ let textBadgesEnabled = false
 // tooltip (default on)
 let pronounsEnabled = true
 
-// Zebra striping — alternate row backgrounds (default on)
-let zebraEnabled = true
+// Zebra striping — alternate row backgrounds (default off)
+let zebraEnabled = false
 
 // Toast on incoming whisper/DM while not on the whispers tab (default on) —
 // the has-whispers tab badge alone was easy to miss (wollip kept missing

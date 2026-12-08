@@ -213,3 +213,10 @@ test('basic rows are renderable and never gated behind another setting', () => {
     expect(def.labelKey || def.label).toBeTruthy()
   }
 })
+
+// chat reads like twitch / 7tv / ffz out of the box: no stripe until someone turns it on. every install
+// holds a seeded true nobody typed, so the flip runs once for everyone (the guard is stamped after)
+test('zebra: off by default, flipped once for installs that carry the seeded true', () => {
+  expect(boolDef.default).toBe(false)
+  expect(boolDef.migrate).toBe('zebraOff_v1')
+})

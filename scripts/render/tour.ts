@@ -6,7 +6,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, stable
 
 /**
  * The first-run tour card, as a person meets it: a fresh profile opens a chat, the card is there
- * on its first of six cards; next walks them; it remembers where the viewer stopped across a
+ * on its first of seven cards; next walks them; it remembers where the viewer stopped across a
  * reload; the last card's switches change the real chat; it closes for good. Then settings › ?
  * shows the "sending" checklist (which sites are signed in) and the sign-in button opens the site.
  *
@@ -164,37 +164,103 @@ export async function tourCheck() {
     if (dark.length) fail(`the tour card took the host page's dark ink: ${dark.join(', ')}`)
     ok("the tour card stays white on a host page with dark ink (twitch's light theme)")
 
-    // ── six cards, one idea each ─────────────────────────────────────────
+    // ── seven cards, one idea each ───────────────────────────────────────
     const first = await reading()
-    if (first.n !== '1/6' || !/right-click/.test(first.title)) fail(`card 1 should be the row menu, got ${JSON.stringify(first)}`)
-    const wanted = [/right-click/, /\//, /find/, /channel/, /settings/, /start off/]
-    for (let i = 0; i < 6; i++) {
-      const r = await reading()
-      if (r.n !== `${i + 1}/6`) fail(`card ${i + 1} reads "${r.n}"`)
-      if (!wanted[i].test(r.title)) fail(`card ${i + 1} title is "${r.title}"`)
-      if (i < 5 && r.line.length < 20) fail(`card ${i + 1} has no line of words under its title`)
-      if (i < 5) await next()
+    if (first.n !== '1/7' || !/your look/.test(first.title)) fail(`card 1 should be the look card, got ${JSON.stringify(first)}`)
+    const wanted = [/your look/, /right-click/, /\//, /find/, /channel/, /settings/, /start off/]
+    const lookRows = () =>
+      p.evaluate(() =>
+        [...document.querySelectorAll('#hs-mc-tour .hs-mc-tour-row')]
+          .filter((b) => !(b as HTMLElement).hidden)
+          .map((b) => (b as HTMLElement).dataset.tourKey || ''),
+      )
+    const arrowUp = () => p.evaluate(() => !!document.getElementById('hs-mc-tour-arrow'))
+    const backHidden = () => p.evaluate(() => (document.querySelector('#hs-mc-tour .hs-mc-tour-back') as HTMLElement).hidden)
+    // ── the look card's three switches act on the real chat ──────────────
+    {
+      for (let i = 0; i < 20 && (await sendRow('TOUR2', 'tour probe row two')) !== 'sent'; i++) await p.waitForTimeout(500)
+      if (!(await until(p, async () => (await rowCount()) >= 2))) fail('no second chat row for the look checks')
+      const zebraCount = () => p.evaluate(() => document.querySelectorAll('#hs-mc-messages .hs-mc-msg.hs-mc-zebra').length)
+      const rowPx = () => p.evaluate(() => getComputedStyle(document.querySelector('#hs-mc-messages .hs-mc-msg') as Element).fontSize)
+      const pageBg = () => p.evaluate(() => document.documentElement.classList.contains('hs-page-bg'))
+      const flip = async (key: string, want: 'true' | 'false') => {
+        await p.click(`#hs-mc-tour [data-tour-key="${key}"]`)
+        if (!(await until(p, async () => (await state(key)) === want, 4000))) fail(`the "${key}" switch did not show ${want}`)
+      }
+
+      // zebra stripes: off by default, on stripes the rows already there, off clears them
+      if ((await state('zebra')) !== 'false') fail('zebra should start off')
+      if ((await zebraCount()) !== 0) fail('rows were striped before zebra was switched on')
+      await flip('zebra', 'true')
+      if (!(await until(p, async () => (await zebraCount()) > 0, 8000))) fail('switching zebra on striped none of the existing rows')
+      if (!(await until(p, async () => (await readSynced('zebra')) === true, 8000))) fail('the zebra switch never wrote ui_settings.zebra')
+      await flip('zebra', 'false')
+      if (!(await until(p, async () => (await zebraCount()) === 0, 8000))) fail('switching zebra off left stripes on the rows')
+      ok('the zebra switch stripes the existing rows and clears them again')
+
+      // font size: 15 by default (off), on = 13, and back to 15
+      if ((await state('fontSize')) !== 'false') fail('font size should start at 15 (switch off)')
+      if ((await rowPx()) !== '15px') fail(`rows should start at 15px, they are ${await rowPx()}`)
+      await flip('fontSize', 'true')
+      if (!(await until(p, async () => (await rowPx()) === '13px', 8000))) fail(`the font size switch on did not make rows 13px, they are ${await rowPx()}`)
+      if (!(await until(p, async () => (await readSynced('fontSize')) === 13, 8000))) fail('the font size switch never wrote ui_settings.fontSize = 13')
+      await flip('fontSize', 'false')
+      if (!(await until(p, async () => (await rowPx()) === '15px', 8000))) fail(`the font size switch off did not return rows to 15px, they are ${await rowPx()}`)
+      ok('the font size switch makes the rows 13px and back to 15px')
+
+      // page background: worn only while the host behind the chat is dark. The fixture host paints
+      // nothing (browser white = a light host), so the first half must stay off; then the host is
+      // painted dark and the same switch must put the class on, and off again.
+      if (await pageBg()) fail('hs-page-bg was on before the switch was touched')
+      await flip('hs_page_bg', 'true')
+      await p.waitForTimeout(400)
+      if (await pageBg()) fail('hs-page-bg went on over a LIGHT host: the chat would show white behind white text')
+      await flip('hs_page_bg', 'false')
+      await p.evaluate(() => {
+        document.body.style.background = '#18181b'
+      })
+      await flip('hs_page_bg', 'true')
+      if (!(await until(p, pageBg, 4000))) fail('switching page background on over a dark host did not add html.hs-page-bg')
+      await flip('hs_page_bg', 'false')
+      if (!(await until(p, async () => !(await pageBg()), 4000))) fail('switching page background off left html.hs-page-bg on')
+      await p.evaluate(() => {
+        document.body.style.background = ''
+      })
+      ok('page background stays off over the light fixture host, and adds/removes html.hs-page-bg over a dark one')
     }
-    ok('next walks all six cards in order, each with its own title and plain line')
+
+    for (let i = 0; i < 7; i++) {
+      const r = await reading()
+      if (r.n !== `${i + 1}/7`) fail(`card ${i + 1} reads "${r.n}"`)
+      if (!wanted[i].test(r.title)) fail(`card ${i + 1} title is "${r.title}"`)
+      if (i === 0) {
+        if (r.line) fail(`the look card has a line of words, its switches are its body: "${r.line}"`)
+        if ((await lookRows()).join() !== 'hs_page_bg,zebra,fontSize') fail(`the look card should hold page background, zebra and font size, got: ${(await lookRows()).join()}`)
+        if (!(await backHidden())) fail('the look card is the first: it must have no back button')
+        if (await arrowUp()) fail('the look card points at nothing: no arrow expected')
+      } else if (i < 6 && r.line.length < 20) fail(`card ${i + 1} has no line of words under its title`)
+      if (i < 6) await next()
+    }
+    ok('next walks all seven cards in order, each with its own title and plain line (the look and last cards hold switches instead)')
 
     // a reload in the middle comes back to where the viewer stopped
     await p.click('#hs-mc-tour .hs-mc-tour-back')
     await p.click('#hs-mc-tour .hs-mc-tour-back')
     await p.click('#hs-mc-tour .hs-mc-tour-back')
-    if ((await reading()).n !== '3/6') fail('back did not return to card 3')
-    if (!(await until(p, async () => (await readLocal('hs_tour_step')) === 2, 4000))) {
-      fail('the step was never saved, so a reload would start the tour over')
+    if ((await reading()).n !== '4/7') fail('back did not return to card 4')
+    if (!(await until(p, async () => (await readLocal('hs_tour_card')) === 'find', 4000))) {
+      fail('the card was never saved, so a reload would start the tour over')
     }
     await p.reload({ waitUntil: 'domcontentloaded' })
     await p.waitForSelector('#hs-mc-messages', { timeout: 25_000 })
     if (!(await until(p, cardShown, 15_000))) fail('the tour card did not come back after a reload mid-tour')
-    if ((await reading()).n !== '3/6') fail(`after a reload the tour should resume on card 3, it shows "${(await reading()).n}"`)
+    if ((await reading()).n !== '4/7') fail(`after a reload the tour should resume on card 4, it shows "${(await reading()).n}"`)
     ok('a reload mid-tour resumes on the card the viewer stopped at')
     // the reload cleared the chat: put a row back for the switch checks below
     for (let i = 0; i < 20 && (await sendRow('TOUR1', 'tour probe row')) !== 'sent'; i++) await p.waitForTimeout(500)
     if (!(await until(p, async () => (await rowCount()) > 0))) fail('no chat row after the reload')
     for (let i = 0; i < 3; i++) await next()
-    if ((await reading()).n !== '6/6') fail('could not reach the last card')
+    if ((await reading()).n !== '7/7') fail('could not reach the last card')
 
     const rows: string[] = await p.evaluate(() =>
       [...document.querySelectorAll('#hs-mc-tour .hs-mc-tour-row')]
@@ -310,14 +376,14 @@ export async function tourCheck() {
     if (!(await until(p, cardShown, 4000))) fail('"show the tour again" did not bring the card back')
     const focusedCls = await p.evaluate(() => (document.activeElement as HTMLElement | null)?.className || '')
     if (!/hs-mc-tour-next/.test(focusedCls)) fail(`reopening should put focus on the next button, it is on "${focusedCls}"`)
-    if ((await reading()).n !== '1/6') fail('reopening should start over on card 1')
+    if ((await reading()).n !== '1/7') fail('reopening should start over on card 1')
     ok('settings › ? › "show the tour again" brings the card back on card 1, focus on its next button')
 
     // the arrow keys move between cards from inside the card
     await p.keyboard.press('ArrowRight')
-    if ((await reading()).n !== '2/6') fail('ArrowRight did not go to the next card')
+    if ((await reading()).n !== '2/7') fail('ArrowRight did not go to the next card')
     await p.keyboard.press('ArrowLeft')
-    if ((await reading()).n !== '1/6') fail('ArrowLeft did not go back')
+    if ((await reading()).n !== '1/7') fail('ArrowLeft did not go back')
     ok('← → move between cards from the keyboard')
 
     await p.click('#hs-mc-tour .hs-mc-tour-done')
@@ -325,7 +391,7 @@ export async function tourCheck() {
     if (!(await until(p, async () => (await readLocal('hs_tour_seen')) === true, 4000))) {
       fail('"skip" on the reopened card did not record it as seen')
     }
-    if ((await readLocal('hs_tour_step')) !== undefined) fail('skipping left a saved step behind')
+    if ((await readLocal('hs_tour_card')) !== undefined) fail('skipping left a saved card behind')
     ok('"skip" on any card closes it again for good and forgets the step')
 
     // ── settings › ?: the sending checklist ──────────────────────────────

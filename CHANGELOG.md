@@ -1,5 +1,18 @@
 # changelog
 
+## [1.7.188] — 2026-12-08
+
+### added
+- **picker "here" switch** — alt+h shows only the emotes that work in this room.
+
+### changed
+- **zebra stripes are off by default** — turn them on in settings if you want them.
+
+### fixed
+- **catalog picks ship** — a 7tv, bttv or ffz pick sent through tab, the picker or an overlay keeps its emote.
+- **signed-out picks survive a slow answer** — a late reply still lands on your next line.
+- **a dropped login says so at once** — you get the log-in button right away, not after a quiet wait.
+
 ## [1.7.187] — 2026-12-08
 
 ### fixed

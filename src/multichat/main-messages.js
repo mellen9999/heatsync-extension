@@ -263,13 +263,12 @@ function buildMessageDiv(m, tabId) {
   // Inline DM/whisper notification
   if (m.type === 'inline-dm') {
     const div = document.createElement('div')
-    // Direction color-codes the whole row so an inbound/outbound whisper is
-    // unmistakable at a glance: cyan (--hs-reply, the whisper accent) = came
-    // IN to you, orange (--hs-brand, self) = went OUT from you. Border, label
-    // and the big arrow all share it.
+    // A whisper is cyan (--hs-reply, the whisper accent) sent or received, on
+    // every client: the "you → name" / "name → you" pair carries the direction.
+    // Border, label and the big arrow share it.
     div.className = `hs-mc-feed-inline hs-mc-dm-inline ${m.outgoing ? 'hs-whisper-out' : 'hs-whisper-in'}${m.failed ? ' hs-whisper-failed' : ''}`
     if (m.sendId) div.dataset.sendId = m.sendId
-    const dirColor = m.outgoing ? 'var(--hs-brand)' : 'var(--hs-reply)'
+    const dirColor = 'var(--hs-reply)'
     div.style.borderLeftColor = dirColor
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''

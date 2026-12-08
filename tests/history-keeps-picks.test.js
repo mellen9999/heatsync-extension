@@ -9,6 +9,7 @@
 
 import { describe, expect, test } from 'bun:test'
 import { bgSource } from './bg-src.js'
+import { CW_LIB } from './helpers/ticket-lib.js'
 
 const SRC = bgSource()
 function fn(name) {
@@ -18,7 +19,7 @@ function fn(name) {
 }
 const { bgIrcHistoryRefs, bgIrcAdoptHistoryRefs } = new Function(
   'API_URL',
-  `${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptHistoryRefs')}\nreturn { bgIrcHistoryRefs, bgIrcAdoptHistoryRefs }`,
+  `${CW_LIB}\n${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptHistoryRefs')}\nreturn { bgIrcHistoryRefs, bgIrcAdoptHistoryRefs }`,
 )('https://heatsync.org')
 
 describe("the server's record of a line's emotes, as the row's refs", () => {
@@ -122,5 +123,36 @@ describe('the history merge reads the record', () => {
     expect(body).toMatch(
       /if \(adopted\) \{\n\s+bgIrcPersistChannel\(ch\)\n\s+bgIrcBroadcast\(\{ type: 'bg_irc_history_merged', channel: ch, count: 0 \}\)/,
     )
+  })
+})
+
+// the server attaches each stored ref's content warning (its scan and 7tv's own flag); a scrolled-back pick keeps it,
+// so the row's gate boxes it for a viewer who has not opted in instead of drawing the sender's picture
+describe("a scrolled-back pick's content warning", () => {
+  test('rides the ref: cw_cats, or 7tv nsfw as sexual; a clean ref carries none', () => {
+    expect(
+      bgIrcHistoryRefs({
+        Lewd: { p: '7tv', id: '01LEWD', cw_cats: ['sexual'] },
+        Flag: { p: '7tv', id: '01FLAG', nsfw: true },
+        Drug: { p: 'bttv', id: '5f1b0186cf6d2144653d2970', cwCats: ['drugs', 'drugs', 'x y', 7] },
+        Fine: { p: '7tv', id: '01FINE', cw_cats: [] },
+      }),
+    ).toEqual({
+      Lewd: { url: 'https://cdn.7tv.app/emote/01LEWD/1x.webp', provider: '7tv', zeroWidth: false, cw_cats: ['sexual'] },
+      Flag: { url: 'https://cdn.7tv.app/emote/01FLAG/1x.webp', provider: '7tv', zeroWidth: false, cw_cats: ['sexual'] },
+      Drug: {
+        url: 'https://cdn.betterttv.net/emote/5f1b0186cf6d2144653d2970/1x.webp',
+        provider: 'bttv',
+        zeroWidth: false,
+        cw_cats: ['drugs'],
+      },
+      Fine: { url: 'https://cdn.7tv.app/emote/01FINE/1x.webp', provider: '7tv', zeroWidth: false },
+    })
+  })
+
+  test('a stub the server sent in its place has no picture at all', () => {
+    expect(bgIrcHistoryRefs({ Hid: { p: '7tv', id: '01HID', cw: 'gore' } })).toEqual({
+      Hid: { url: '', provider: '7tv', zeroWidth: false, cw: 'gore' },
+    })
   })
 })

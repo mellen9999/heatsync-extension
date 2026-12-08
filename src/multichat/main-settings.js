@@ -774,7 +774,9 @@ async function _cwPatch(def, v, retried) {
       path: '/api/user/settings',
       method: 'PATCH',
       auth: true,
-      body: { [def.cw.serverBody]: v },
+      // both halves of the category at once, as the site's safety row writes them: the account reads a category
+      // as on only when both are (lib/emote-cw.js), so the emote half alone would be switched back off
+      body: Object.fromEntries((CW_ACCOUNT_HALVES[def.key] || [def.cw.serverBody]).map((k) => [k, v])),
     })
   } catch (_) {
     resp = null

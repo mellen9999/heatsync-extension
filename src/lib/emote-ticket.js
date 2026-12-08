@@ -17,6 +17,8 @@
 // Bundled into the multichat and background scripts like the rest of src/lib (build.js LIB_ORDER, BG_LIB): the
 // functions are shared globals there, exports are stripped.
 
+import { cwRefOf } from './emote-cw.js'
+
 const TICKET_BASE = 0xe0100
 const TICKET_RADIX = 240
 
@@ -115,13 +117,14 @@ export function withTicket(wire, n) {
 }
 
 /**
- * A ticket's answer ({ [word]: { p, id, url?, z?, a? } }) as a row's hsEmotes, for the words the line really holds:
- * `{ url, provider, zeroWidth }` named as each provider names its 1x file, an `hs` one by the url the server
- * resolved. No `nm`: a ticket's refs are picks, they read above the room. Anything malformed is skipped; null when
- * nothing is left.
+ * A ticket's answer ({ [word]: { p, id, url?, z?, a?, cw_cats?, cw? } }) as a row's hsEmotes, for the words the line
+ * really holds: `{ url, provider, zeroWidth }` named as each provider names its 1x file, an `hs` one by the url the
+ * server resolved, with its content warning (`cw_cats`) when it carries one; a `{ cw }` stub the server sent in a
+ * picture's place stays a stub (the row draws the box). No `nm`: a ticket's refs are picks, they read above the room.
+ * Anything malformed is skipped; null when nothing is left.
  * @param {unknown} refs
  * @param {string} text the line the ticket came on (clean: marks already stripped)
- * @returns {Record<string, {url: string, provider: string, zeroWidth: boolean}>|null}
+ * @returns {Record<string, {url: string, provider: string, zeroWidth: boolean, cw_cats?: string[], cw?: string}>|null}
  */
 export function ticketRefsToEmotes(refs, text) {
   if (!refs || typeof refs !== 'object' || Array.isArray(refs) || typeof text !== 'string') return null
@@ -131,6 +134,7 @@ export function ticketRefsToEmotes(refs, text) {
   for (const name of Object.keys(refs)) {
     const r = refs[name]
     if (!words.has(name) || !r || typeof r !== 'object' || typeof r.id !== 'string') continue
+    const cw = cwRefOf(r)
     let url = ''
     if (r.p === 'hs') {
       if (typeof r.url === 'string') url = r.url.startsWith('/') ? `https://heatsync.org${r.url}` : r.url
@@ -138,10 +142,15 @@ export function ticketRefsToEmotes(refs, text) {
     else if (r.p === 'bttv' && /^[A-Za-z0-9]{1,40}$/.test(r.id)) url = `https://cdn.betterttv.net/emote/${r.id}/1x.webp`
     else if (r.p === 'ffz' && /^\d{1,12}$/.test(r.id))
       url = `https://cdn.frankerfacez.com/emote/${r.id}/${r.a === true ? 'animated/' : ''}1`
-    if (!/^https:\/\/[^\s"'<>]+$/.test(url) || url.length > 2048) continue
+    const provider = r.p === 'hs' ? 'heatsync' : r.p
+    let value = null
+    if (cw && 'cw' in cw) value = { url: '', provider, zeroWidth: false, cw: cw.cw }
+    else if (/^https:\/\/[^\s"'<>]+$/.test(url) && url.length <= 2048)
+      value = { url, provider, zeroWidth: r.z === true, ...cw }
+    if (!value) continue
     // a word can be anything, __proto__ included: defined, never assigned
     Object.defineProperty((out ||= {}), name, {
-      value: { url, provider: r.p === 'hs' ? 'heatsync' : r.p, zeroWidth: r.z === true },
+      value,
       enumerable: true,
       writable: true,
       configurable: true,

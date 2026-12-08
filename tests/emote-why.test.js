@@ -5,6 +5,7 @@
 
 import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
+import './emote-rungs-globals.js'
 
 // bun runs every test file in one process: put back what this file borrowed
 const BORROWED_DOC = Object.getOwnPropertyDescriptor(globalThis, 'document')

@@ -14,6 +14,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emotes.js'), 'utf8')
 function carve(startAnchor) {
@@ -24,7 +25,10 @@ function carve(startAnchor) {
 
 // the search goes through the background proxy (apiFetch), never a page fetch
 const searchHs = (apiFetch) =>
-  new Function('apiFetch', `${carve('async function mcSearchHsApi(')}\nreturn mcSearchHsApi`)(apiFetch)
+  new Function('apiFetch', 'cwCatsOf', `${carve('async function mcSearchHsApi(')}\nreturn mcSearchHsApi`)(
+    apiFetch,
+    cwCatsOf,
+  )
 const deriveStatic = new Function(`${carve('function deriveStaticEmoteSrc(')}\nreturn deriveStaticEmoteSrc`)()
 
 const reply = (hs) => async () => ({ ok: true, data: { results: { hs } } })
@@ -45,7 +49,7 @@ describe('heatsync search results', () => {
 
   test('the rest of the entry is what the picker needs', async () => {
     const [e] = await searchHs(reply([{ name: 'Dance', url: `${CDN}/aaa.webp`, id: 'a', animated: false }]))('dance')
-    expect(e).toEqual({ name: 'Dance', url: `${CDN}/aaa.webp`, provider: 'heatsync', id: 'a' })
+    expect(e).toEqual({ name: 'Dance', url: `${CDN}/aaa.webp`, provider: 'heatsync', id: 'a', cwCats: null })
   })
 })
 

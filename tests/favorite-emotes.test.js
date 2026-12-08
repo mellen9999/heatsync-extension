@@ -5,6 +5,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwHiddenCat } from '../src/lib/emote-cw.js'
 import { lawOfferRig } from './helpers/law-offer-rig.js'
 
 const stv = (id, more) => ({ url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', state: 'global', ...more })
@@ -124,6 +125,7 @@ describe('a favorite this tab does not hold', () => {
       provider: '7tv',
       id: 'AWAY',
       zeroWidth: false,
+      cwCats: null,
     })
     const hit = rig.findEmoteMatches('Aw')[0]
     expect(hit).toMatchObject({ name: 'Away', url: stv('AWAY').url, remote: true })
@@ -496,5 +498,98 @@ describe('the background', () => {
     const wipe = auth.slice(auth.indexOf('Auth cookie removed'), auth.indexOf("type: 'auth_changed', loggedIn: false"))
     for (const k of ['emote_favorites', 'emote_favorites_unsent', 'emote_favorites_owner'])
       expect(wipe).toContain(`'${k}'`)
+  })
+})
+
+// A favorite nothing here holds draws from its record, where no gate that reads the room's maps can see it: the content
+// warning it carried when pinned rides the record, and the catalog is asked once a session what it says now.
+describe('a content-warning favorite nothing here holds', () => {
+  // the picker cell's own question (emotes.js emoteImgHtml -> hsOwnCwHiddenCat over lib/emote-cw.js)
+  const hidden = (rig, e) => cwHiddenCat(e?.cwCats, (k) => rig.settings[k])
+  const awayTile = (rig) => rig.hsFavTiles(rig.where()).find(([n]) => n === 'Lewd')?.[1]
+
+  test('pinned while opted in, it keeps its warning: boxed and never offered by Tab once the toggle is off', () => {
+    const rig = world({ globals: { Lewd: stv('LEWD', { cwCats: ['sexual'] }) } })
+    rig.settings.viewer_show_sexual = true
+    rig.hsToggleFavorite('Lewd', rig.emoteCache.get('Lewd'))
+    expect(rig.favorites()[0].cw).toEqual(['sexual'])
+    // the globals move on: the favorite is now only its record
+    rig.emoteCache.delete('Lewd')
+    expect(hidden(rig, awayTile(rig))).toBe('')
+    rig.settings.viewer_show_sexual = false
+    expect(hidden(rig, awayTile(rig))).toBe('sexual')
+    expect(rig.findEmoteMatches('Lew').map((x) => x.name)).not.toContain('Lewd')
+    rig.settings.viewer_show_sexual = true
+    expect(rig.findEmoteMatches('Lew').map((x) => x.name)).toContain('Lewd')
+  })
+
+  test('7tv flagging it after the pin: the catalog answer hides it, and the picker redraws', async () => {
+    const rig = world()
+    const asked = []
+    rig.catalogAsk = async (q) => {
+      asked.push(q)
+      return { '7tv': [{ id: 'LEWD', name: 'Lewd', url: stv('LEWD').url, nsfw: true }] }
+    }
+    rig.hsFavStorageChanged(
+      { emote_favorites: { newValue: [{ name: 'Lewd', url: stv('LEWD').url, provider: '7tv', id: 'LEWD' }] } },
+      'local',
+    )
+    const dirty = rig.dirty
+    expect(hidden(rig, awayTile(rig))).toBe('') // asked, not answered yet
+    await tick()
+    expect(asked).toEqual(['Lewd'])
+    expect(rig.dirty).toBeGreaterThan(dirty)
+    expect(hidden(rig, awayTile(rig))).toBe('sexual')
+    // asked once a session, however often the picker draws
+    rig.hsFavTiles(rig.where())
+    await tick()
+    expect(asked).toEqual(['Lewd'])
+  })
+
+  test("the scanner's categories count too, and a catalog that says clean now outranks the pin's old warning", async () => {
+    const rig = world()
+    let answer = [{ id: 'X', name: 'Lewd', url: stv('X').url, cw_cats: ['drugs'] }]
+    rig.catalogAsk = async () => ({ '7tv': answer })
+    rig.hsFavStorageChanged(
+      { emote_favorites: { newValue: [{ name: 'Lewd', url: stv('X').url, provider: '7tv', id: 'X' }] } },
+      'local',
+    )
+    awayTile(rig)
+    await tick()
+    expect(hidden(rig, awayTile(rig))).toBe('drugs')
+
+    const later = world()
+    answer = [{ id: 'Y', name: 'Lewd', url: stv('Y').url, cw_cats: [] }]
+    later.catalogAsk = async () => ({ '7tv': answer })
+    later.hsFavStorageChanged(
+      { emote_favorites: { newValue: [{ name: 'Lewd', url: stv('Y').url, provider: '7tv', id: 'Y', cw: ['gore'] }] } },
+      'local',
+    )
+    expect(hidden(later, awayTile(later))).toBe('gore')
+    await tick()
+    expect(hidden(later, awayTile(later))).toBe('')
+  })
+
+  test('no answer, or one that does not hold it: the record decides, and nothing is marked clean', async () => {
+    const rig = world()
+    rig.catalogAsk = async () => {
+      throw new Error('offline')
+    }
+    rig.hsFavStorageChanged(
+      { emote_favorites: { newValue: [{ name: 'Lewd', url: stv('Z').url, provider: '7tv', id: 'Z', cw: ['hate'] }] } },
+      'local',
+    )
+    awayTile(rig)
+    await tick()
+    expect(hidden(rig, awayTile(rig))).toBe('hate')
+  })
+
+  test('a stored warning is cleaned like the rest of the record', () => {
+    const rig = world()
+    expect(rig.hsFavClean([{ name: 'a', url: stv('A').url, cw: ['sexual', 7, 'Bad Word', 'gore'] }])[0].cw).toEqual([
+      'sexual',
+      'gore',
+    ])
+    expect(rig.hsFavClean([{ name: 'a', url: stv('A').url, cw: 'sexual' }])[0].cw).toBeUndefined()
   })
 })

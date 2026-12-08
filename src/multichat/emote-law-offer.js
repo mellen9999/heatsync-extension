@@ -89,9 +89,14 @@ function lawWarmAllRooms() {
   }
 }
 
-/** a catalog search hit as the law's emote; null when it must never be offered */
+/**
+ * a catalog search hit as the law's emote; null when it must never be offered: blocked, or carrying a content warning
+ * the viewer has not opted in to (a search answer is not in any map the room's gates read, so it is asked here)
+ */
 function lawCatalogEmote(it, blocked = _hsAcEmoteBlocked) {
   if (!it?.name || !it.url || blocked(it.name, null)) return null
+  const cwCats = Array.isArray(it.cwCats) && it.cwCats.length ? it.cwCats : null
+  if (cwCats && hsOwnCwHiddenCat({ cwCats })) return null
   const provider = it.provider || '7tv'
   const id = String(it.id || _acPicKey(it.url))
   const zeroWidth = !!it.zeroWidth
@@ -105,7 +110,14 @@ function lawCatalogEmote(it, blocked = _hsAcEmoteBlocked) {
     pop: it.uses || 0,
     // the season's fetched picture of a name says its season (the law's `Emote.season`); a search hit has none
     ...(it.season && { season: it.season }),
-    raw: { url: it.url, source: provider, id: it.id, zeroWidth, ...(it.season && { season: it.season }) },
+    raw: {
+      url: it.url,
+      source: provider,
+      id: it.id,
+      zeroWidth,
+      ...(it.season && { season: it.season }),
+      ...(cwCats && { cwCats }),
+    },
   }
 }
 
@@ -299,7 +311,15 @@ function lawBrowseSections(pools, labels) {
       id: r.id,
       zeroWidth: r.zeroWidth,
     })
-    return { source: r.source, state: 'remote', url: r.url, provider: r.source, variant: r.id, zeroWidth: r.zeroWidth }
+    return {
+      source: r.source,
+      state: 'remote',
+      url: r.url,
+      provider: r.source,
+      variant: r.id,
+      zeroWidth: r.zeroWidth,
+      cwCats: r.cwCats || null,
+    }
   }
   const home = (list, i, of) => (list[i].tier === 'catalog' ? list[i + 1] && of(list[i + 1]) : of(list[i]))
   b.room.forEach((c, i) => {

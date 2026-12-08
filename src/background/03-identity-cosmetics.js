@@ -91,16 +91,18 @@ async function fetchUserInfo(retried = false) {
   }
 }
 
-// v1.6 — load the viewer's content filter settings. Falls back to stored
-// value if the network call fails, then to defaults. Flags flow into every
-// emote-fetch via withNsfwParam() below.
+// The viewer's content filters live on the account. A category is ONE choice
+// stored as two halves (the emote half, users.show_*_emotes, and the media half,
+// user_settings.allow_*), and it is on only when both are: the server's foldAllow
+// and the site's foldToCategories read it that way, so this does too
+// (lib/emote-cw.js). Signed out, or unread, every category is hidden.
 async function fetchViewerSettings() {
   try {
     const authToken = await getAuthCookie()
     if (!authToken) {
-      viewerShowSexual = false
-      viewerShowGore = false
-      browser.storage.local.set({ viewer_show_sexual: false, viewer_show_gore: false, hs_age_blocked: false })
+      cwAccount = null
+      for (const key of Object.keys(CW_ACCOUNT_HALVES)) setViewerShow(key, false)
+      browser.storage.local.set({ ...cwFoldAccount({}), hs_age_blocked: false })
       return
     }
     const resp = await fetchWithTimeout(`${API_URL}/api/user/settings`, {
@@ -112,32 +114,57 @@ async function fetchViewerSettings() {
       return
     }
     const data = await resp.json().catch(() => null)
-    if (data && typeof data.show_sexual_emotes === 'boolean') {
-      viewerShowSexual = data.show_sexual_emotes
-      browser.storage.local.set({ viewer_show_sexual: viewerShowSexual })
-    }
-    if (data && typeof data.age_blocked === 'boolean') {
+    if (!data || typeof data !== 'object') return
+    if (typeof data.age_blocked === 'boolean') {
       browser.storage.local.set({ hs_age_blocked: data.age_blocked })
     }
-    if (data && typeof data.show_gore_emotes === 'boolean') {
-      viewerShowGore = data.show_gore_emotes
-      browser.storage.local.set({ viewer_show_gore: viewerShowGore })
-    }
-    if (data && typeof data.show_weapon_emotes === 'boolean') {
-      viewerShowWeapon = data.show_weapon_emotes
-      browser.storage.local.set({ viewer_show_weapon: viewerShowWeapon })
-    }
-    if (data && typeof data.show_drug_emotes === 'boolean') {
-      viewerShowDrug = data.show_drug_emotes
-      browser.storage.local.set({ viewer_show_drug: viewerShowDrug })
-    }
-    if (data && typeof data.show_hate_emotes === 'boolean') {
-      viewerShowHate = data.show_hate_emotes
-      browser.storage.local.set({ viewer_show_hate: viewerShowHate })
-    }
+    // the emote halves ride the top level, the media halves `settings`
+    applyCwAccount({ ...cwAccountPick(data), ...cwAccountPick(data.settings) }, true)
   } catch (error) {
     log(' fetchViewerSettings failed:', error?.message)
   }
+}
+
+/** the background's copy of one viewer_show_* setting */
+function viewerShowOf(key) {
+  if (key === 'viewer_show_sexual') return viewerShowSexual
+  if (key === 'viewer_show_gore') return viewerShowGore
+  if (key === 'viewer_show_weapon') return viewerShowWeapon
+  if (key === 'viewer_show_drug') return viewerShowDrug
+  if (key === 'viewer_show_hate') return viewerShowHate
+  return false
+}
+function setViewerShow(key, on) {
+  if (key === 'viewer_show_sexual') viewerShowSexual = on
+  else if (key === 'viewer_show_gore') viewerShowGore = on
+  else if (key === 'viewer_show_weapon') viewerShowWeapon = on
+  else if (key === 'viewer_show_drug') viewerShowDrug = on
+  else if (key === 'viewer_show_hate') viewerShowHate = on
+}
+
+/**
+ * Take the account's halves: a full read (`full`) replaces what is held, a push
+ * (`user_settings:update`, only what changed) is merged on. Each category is then
+ * on only where both halves are. Before the account was read once, a push can
+ * only switch a category off (its other half is unknown) and the account is read.
+ * true when a category changed.
+ */
+function applyCwAccount(halves, full = false) {
+  const read = full || cwAccount !== null
+  if (read) cwAccount = full ? { ...halves } : { ...cwAccount, ...halves }
+  else fetchViewerSettings().catch(() => {})
+  const fold = cwFoldAccount(cwAccount || {})
+  const store = {}
+  for (const [key, [emote, media]] of Object.entries(CW_ACCOUNT_HALVES)) {
+    const on = read ? fold[key] : halves[emote] === false || halves[media] === false ? false : null
+    if (on === null || viewerShowOf(key) === on) continue
+    setViewerShow(key, on)
+    store[key] = on
+  }
+  if (!Object.keys(store).length) return false
+  log(' content filters →', store)
+  browser.storage.local.set(store).catch(() => {})
+  return true
 }
 
 // Append content-filter params to an emote-fetch URL. URL may already have a query.
@@ -1079,7 +1106,7 @@ async function fetch7TVChannelEmotes(channelName, channelId = null, platform = '
         url: `https://cdn.7tv.app/emote/${e.id}/1x.avif`,
         source: '7tv',
         hash: e.id,
-        flags: e.flags || e.data?.flags || 0,
+        flags: (e.flags || 0) | (e.data?.flags || 0), // the set's (zero-width) and the emote's own (sexual: 65536)
         zeroWidth: !!(e.flags & 257 || e.data?.flags & 257),
         animated: !!e.data?.animated,
         ...sevenTvSeason(e.data?.tags),
@@ -1348,30 +1375,55 @@ function broadcastBadgeMaps() {
 // The channel's 7tv/bttv/ffz sets come straight from the providers, so they
 // carry none of what heatsync's own scan knows (weapons, drugs, gore, hate, and
 // its sexual verdicts beyond 7tv's flag). The site's public, edge-cached
-// /api/channel/:c/emotes answers exactly that per emote as `cw_cats`; stamp it
-// on by (provider, name) so the render gate can hide the category the viewer
-// turned off. Best effort by design: a failed lookup leaves the sets exactly as
-// the providers sent them — it never costs a channel its emotes.
-async function stampThirdPartyFlags(emotes, channelName, platform) {
-  if (platform !== 'twitch' && platform !== 'kick') return
+// /api/channel/:c/emotes answers exactly that per emote as `cw_cats`, keyed here
+// by (provider, name). Asked as the join starts, beside the providers, so the
+// set is stamped before a tab first draws it. null = the lookup failed: that is
+// "not known", never "clean" (stampThirdPartyFlags). An empty map is a real
+// answer: nothing flagged, or a platform the lookup does not cover (youtube).
+async function fetchThirdPartyFlags(channelName, platform) {
+  const flagged = new Map()
+  if (platform !== 'twitch' && platform !== 'kick') return flagged
   try {
     const q = platform === 'kick' ? '?platform=kick' : ''
     const r = await fetchWithTimeout(`${API_URL}/api/channel/${encodeURIComponent(channelName)}/emotes${q}`, {
       credentials: 'omit',
       noBackoff: true,
     })
-    if (!r.ok) return
+    if (!r.ok) {
+      r.body?.cancel?.()
+      return null
+    }
     const body = await r.json()
-    const flagged = new Map()
-    for (const e of body?.emotes || []) {
-      if (Array.isArray(e?.cw_cats) && e.cw_cats.length) flagged.set(`${e.provider}:${e.name}`, e.cw_cats)
+    if (!Array.isArray(body?.emotes)) return null
+    for (const e of body.emotes) {
+      const cats = cwCatsOf(e)
+      if (cats) flagged.set(`${e.provider}:${e.name}`, cats)
     }
-    if (!flagged.size) return
-    for (const e of emotes) {
-      const cats = e && flagged.get(`${e.source}:${e.name}`)
-      if (cats) e.cw_cats = cats
-    }
+    return flagged
   } catch (err) {
     log(' ⚠️ third-party emote flags unavailable for', channelName, err?.message || err)
+    return null
   }
+}
+
+// Stamp the answer on so the render gate can hide the category the viewer
+// turned off. A failed lookup never costs a channel its emotes, and never makes a
+// flagged one clean: every flag the last good answer stamped (`prev`, the set this
+// one replaces) stays on, and false tells the caller to ask again soon.
+function stampThirdPartyFlags(emotes, flagged, prev) {
+  let known = flagged
+  if (!known) {
+    known = new Map()
+    for (const e of prev || []) {
+      const cats = cwCatsOf(e)
+      if (cats && e.source) known.set(`${e.source}:${e.name}`, cats)
+    }
+  }
+  if (known.size) {
+    for (const e of emotes) {
+      const cats = e && known.get(`${e.source}:${e.name}`)
+      if (cats) e.cw_cats = cats
+    }
+  }
+  return !!flagged
 }

@@ -413,6 +413,19 @@ describe('channel emote loading with a good and a broken v3', () => {
     expect(w.rec.records).toEqual([])
   })
 
+  // the set's own flags (1 = zero-width here) used to win over the emote's: a zero-width emote 7tv flags sexual lost
+  // its flag, and the room drew it for a viewer who never opted in
+  test("an emote's own sexual flag survives the set's zero-width flag", async () => {
+    const w = mk()
+    const lewd = { id: 'EMOTE0000000000000000CCCC', name: 'LewdZ', flags: 1, data: { flags: 65536 } }
+    const user = { ...USER, emote_set: { ...SET, emotes: [lewd] } }
+    const { fetch7TVChannelEmotes } = world(w, { fetchWithTimeout: async () => answer(200, user) })
+    const [e] = (await fetch7TVChannelEmotes('someone', '1', 'twitch')).emotes
+    await settle()
+    expect(e.flags & 65536).toBe(65536)
+    expect(e.zeroWidth).toBe(true)
+  })
+
   test('a user payload in a shape nobody reads: the same soft empty as before, and a record', async () => {
     const w = mk()
     const { fetch7TVChannelEmotes } = world(w, {

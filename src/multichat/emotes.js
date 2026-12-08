@@ -123,10 +123,18 @@ function mcRerenderSearch(query) {
       provider: r.source,
       id: r.id,
       zeroWidth: r.zeroWidth,
+      cwCats: r.cwCats || null,
     })
     return {
       name: e.name,
-      emote: { source: r.source, state: 'remote', url: r.url, provider: r.source, variant: r.id || '' },
+      emote: {
+        source: r.source,
+        state: 'remote',
+        url: r.url,
+        provider: r.source,
+        variant: r.id || '',
+        cwCats: r.cwCats || null,
+      },
       group: e.group,
     }
   })
@@ -179,7 +187,7 @@ const MC_SEVEN_TV_V4_GQL = `query SearchEmotes($query: String!, $page: Int!, $pe
     emotes {
       search(query: $query, sort: { sortBy: TOP_ALL_TIME, order: DESCENDING }, page: $page, perPage: $perPage) {
         totalCount
-        items { id defaultName flags { animated defaultZeroWidth } }
+        items { id defaultName flags { animated defaultZeroWidth nsfw } }
       }
     }
   }`
@@ -209,6 +217,8 @@ async function mcSearch7tvApi(q, signal, opts) {
     id: e.id,
     animated: !!e.flags?.animated,
     zeroWidth: !!e.flags?.defaultZeroWidth,
+    // 7tv's own sexual flag, the one this fallback can know: the same gate as the catalog's answer hides it
+    cwCats: e.flags?.nsfw === true ? ['sexual'] : null,
   }))
 }
 
@@ -234,6 +244,7 @@ async function mcSearchFfzApi(q, signal, opts) {
       id: String(e.id),
       animated: !!e.animated,
       uses: Number(e.usage_count || 0),
+      cwCats: null, // ffz flags nothing: unflagged, behind the same gate as every other result
     }
   })
 }
@@ -267,6 +278,7 @@ async function mcSearchHsApi(q, signal, opts) {
     // protocol (chip + endpoint param), so the rendered emote stays consistent.
     provider: 'heatsync',
     id: e.id,
+    cwCats: cwCatsOf(e),
     // No `animated` here on purpose: the search endpoint reports false for every
     // upload, animated webp included, so the flag says nothing. Whether a heatsync
     // file moves is the file's business — deriveStaticEmoteSrc never reads the
@@ -4193,27 +4205,12 @@ if (typeof document !== 'undefined' && typeof cleanup?.addEventListener === 'fun
 //   render) must keep skipMentions=false — this function's own wrap is the
 //   only mention coloring those surfaces get.
 
-// Own-inventory emotes carry cwCats (server annotation — own sets are never
-// filtered or stubbed). At render, the OWNER's own viewer_show_* toggles
-// decide visibility: first hidden category wins and the emote paints the same
-// dashed-cyan placeholder as a cross-user cw stub. Setting keys are singular
-// for weapon/drug (settings-schema.js) while server categories are plural.
-const HS_CW_SETTING_BY_CAT = {
-  sexual: 'viewer_show_sexual',
-  gore: 'viewer_show_gore',
-  weapons: 'viewer_show_weapon',
-  drugs: 'viewer_show_drug',
-  hate: 'viewer_show_hate',
-}
+// Own-inventory emotes (never stubbed by the server), search results, favourites and refs carry cwCats. The
+// viewer's viewer_show_* toggles decide (lib/emote-cw.js: only `true` opts in): the first category not opted in to
+// wins and the emote paints the same dashed-cyan placeholder as a cross-user cw stub.
+const hsCwSetting = (key) => typeof getSetting === 'function' && getSetting(key)
 function hsOwnCwHiddenCat(emote) {
-  const cats = emote?.cwCats
-  if (!Array.isArray(cats) || cats.length === 0) return ''
-  if (typeof getSetting !== 'function') return ''
-  for (const cat of cats) {
-    const key = HS_CW_SETTING_BY_CAT[cat]
-    if (key && getSetting(key) === false) return cat
-  }
-  return ''
+  return cwHiddenCat(emote?.cwCats, hsCwSetting)
 }
 
 // Channel 7TV sets are fetched directly from 7tv.io (_buildChannelEmoteCache),
@@ -4224,8 +4221,7 @@ function hsOwnCwHiddenCat(emote) {
 // the setting is off (the server already swapped those for a cw stub), so
 // this is a no-op for them — safe to apply unconditionally.
 function hsChannelNsfwHidden(emote) {
-  if (!emote?.nsfw) return false
-  return typeof getSetting === 'function' && getSetting('viewer_show_sexual') === false
+  return !!emote?.nsfw && cwHiddenCat(['sexual'], hsCwSetting) !== ''
 }
 
 // A flagged emote the viewer's own filters hide (underage / unverified / the
@@ -5068,6 +5064,7 @@ export {
   getEmoteState,
   getSenderEmotes,
   hsAnyChannelEmotes,
+  hsOwnCwHiddenCat,
   hsSnapEmoteBox,
   hsSwapRowEmotesForIdle,
   hydrateEmoteBoxWidths,
@@ -5080,6 +5077,7 @@ export {
   lookupEmoteWithOverlay,
   lookupOwnedEmote,
   lookupPublicEmote,
+  markPickerDirty,
   mergeSenderEmotes,
   pastOwnership,
   pastOwnershipAt,

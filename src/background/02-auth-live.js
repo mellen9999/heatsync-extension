@@ -28,6 +28,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       viewerShowWeapon = false
       viewerShowDrug = false
       viewerShowHate = false
+      cwAccount = null
       browser.storage.local
         .remove([
           'emote_inventory',

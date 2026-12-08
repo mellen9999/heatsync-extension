@@ -14,6 +14,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwHiddenCat } from '../src/lib/emote-cw.js'
 import { escapeHtml, unescapeHtml } from '../src/lib/utils.js'
 import { hsEmoteDimAttr } from './emote-rungs-src.js'
 
@@ -28,9 +29,9 @@ function sliceBetween(startMarker, endMarker) {
 }
 
 const branchSrc = sliceBetween("const rawWord = word.indexOf('&')", '// Build the new item')
-// Real own-toggle helper (HS_CW_SETTING_BY_CAT + hsOwnCwHiddenCat), so the
+// Real own-toggle helper (hsOwnCwHiddenCat over lib/emote-cw.js), so the
 // own-cwCats path is tested against production logic, not a stub.
-const helperSrc = sliceBetween('const HS_CW_SETTING_BY_CAT', 'function processEmotes(')
+const helperSrc = sliceBetween('const hsCwSetting', 'function processEmotes(')
 
 const renderEmoteHtml = new Function(
   'word',
@@ -53,6 +54,7 @@ const renderEmoteHtml = new Function(
   'isViewerEmote',
   'emoteIsBlocked',
   'hsEmoteDimAttr',
+  'cwHiddenCat',
   '_big', // a big emote-only line (emote-big.js) draws the next rung up; these are normal lines
   // emoteFromInv is declared upstream of the carved slice in processEmotes
   // (provenance flag for data-inv); default false here — attribution has its
@@ -84,6 +86,7 @@ function render(word, emote, overrides = {}) {
       (overrides.blocked || new Set()).has(name) ||
       !!(e?.hash && (overrides.blockedHashes || new Set()).has(String(e.hash))),
     hsEmoteDimAttr,
+    cwHiddenCat,
     false,
   )
 }
@@ -169,9 +172,16 @@ describe('processEmotes — own emotes honor the owner cw toggles (cwCats)', () 
     expect(html).toContain('data-cw="gore"')
   })
 
-  test('unknown category never hides (forward-compat)', () => {
-    const html = render('Odd', { url: URL, state: 'owned', cwCats: ['newcat'] }, { getSetting: () => false })
-    expect(html).toContain('<img')
+  test('a category no toggle covers stays hidden, whatever the toggles say', () => {
+    const html = render('Odd', { url: URL, state: 'owned', cwCats: ['newcat'] }, { getSetting: () => true })
+    expect(html).toContain('data-cw="newcat"')
+    expect(html).not.toContain('<img')
+  })
+
+  test('a toggle not read yet hides: only true opts in', () => {
+    const html = render('Gun', { url: URL, state: 'owned', cwCats: ['weapons'] }, { getSetting: () => undefined })
+    expect(html).toContain('data-cw="weapons"')
+    expect(html).not.toContain('<img')
   })
 })
 

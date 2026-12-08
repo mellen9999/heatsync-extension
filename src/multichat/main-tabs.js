@@ -1627,9 +1627,10 @@ function computeMessageText(m, big) {
         state: isStub ? 'cw' : 'global',
         zeroWidth: !!r.zeroWidth,
         cw: isStub ? r.cw : null,
-        // own-inventory cw annotation — camelCase to match hsOwnCwHiddenCat's
-        // reader (emotes.js); the server sends cw_cats snake_case.
-        cwCats: Array.isArray(r.cw_cats) && r.cw_cats.length ? r.cw_cats : null,
+        // the content warning the ref carries (own inventory, a sender's pick from
+        // history or live, a ticket): camelCase for hsOwnCwHiddenCat (emotes.js);
+        // the server sends cw_cats snake_case, 7tv's own flag as nsfw
+        cwCats: cwCatsOf(r),
         nsfw: !!r.nsfw,
         // the flag the sender's app shipped with its pick; absent is unknown, never false
         ...(typeof r.animated === 'boolean' ? { animated: r.animated } : {}),

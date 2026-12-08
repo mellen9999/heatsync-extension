@@ -8,12 +8,12 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import * as mod from '../src/lib/emote-ticket.js'
+import { TICKET_LIB } from './helpers/ticket-lib.js'
 
 const ROOT = resolve(import.meta.dir, '..')
 const file = JSON.parse(readFileSync(join(ROOT, 'shared', 'emote-ticket.vectors.json'), 'utf8'))
-const src = readFileSync(join(ROOT, 'src', 'lib', 'emote-ticket.js'), 'utf8')
 const bundled = new Function(
-  `${src.replace(/^export\s+(const|function)\s+/gm, '$1 ')}\nreturn { TICKET_SPACE, TICKET_UNITS, encodeTicket, ticketId, parseTicketId, stripWireMarks, withTicket }`,
+  `${TICKET_LIB}\nreturn { TICKET_SPACE, TICKET_UNITS, encodeTicket, ticketId, parseTicketId, stripWireMarks, withTicket }`,
 )()
 
 const STRIP_FIELDS = ['name', 'wire', 'text', 'ticket']

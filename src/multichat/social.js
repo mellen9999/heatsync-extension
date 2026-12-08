@@ -2680,14 +2680,14 @@ function renderFeedContent(content, emoteRefs) {
   if (emoteRefs && typeof emoteRefs === 'object') {
     for (const [name, val] of Object.entries(emoteRefs)) {
       // Server-enriched refs may carry a cw stub (`cw`, string category, no
-      // url) or an own-inventory `cw_cats` array gated by the owner's own
-      // viewer_show_* toggles — same two shapes background.js's
+      // url) or a `cw_cats` array (7tv's own flag as `nsfw`) gated by the
+      // viewer's own viewer_show_* toggles — same two shapes background.js's
       // get_sender_emotes stub + emotes.js's hsOwnCwHiddenCat handle for chat.
-      // Shim the snake_case field into hsOwnCwHiddenCat's expected cwCats.
+      // cwCatsOf (lib/emote-cw.js) reads either spelling into hsOwnCwHiddenCat's cwCats.
       const cwCat =
         typeof val === 'object' && val
           ? (typeof val.cw === 'string' && val.cw) ||
-            (typeof hsOwnCwHiddenCat === 'function' ? hsOwnCwHiddenCat({ cwCats: val.cw_cats }) : '')
+            (typeof hsOwnCwHiddenCat === 'function' ? hsOwnCwHiddenCat({ cwCats: cwCatsOf(val) }) : '')
           : ''
       const url = safeUrl(typeof val === 'string' ? val : val?.url)
       if (!url && !cwCat) continue

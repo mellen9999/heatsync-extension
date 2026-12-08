@@ -1040,7 +1040,9 @@ function bgIrcRefillGap(ch, tries = 3) {
 // The server's record of what each sender's app shipped with a line (`emote_refs: { id: { word: ref } }`
 // beside the history's lines), as a row's hsEmotes: `{ p, id, z?, a? }` named as each provider names
 // its 1x file, an `hs` one by the url the server resolved, `{ gone: true }` for one taken down since
-// (the word is text: no past copy, no look-alike). No `nm`: these are picks, they read above the room.
+// (the word is text: no past copy, no look-alike). A content warning rides along (lib/emote-cw.js
+// cwRefOf): `cw_cats` on the picture, or a `{ cw }` stub in its place, so the row's gate boxes it for
+// a viewer who has not opted in. No `nm`: these are picks, they read above the room.
 function bgIrcHistoryRefs(refs) {
   if (!refs || typeof refs !== 'object' || Array.isArray(refs)) return null
   let out = null
@@ -1049,7 +1051,9 @@ function bgIrcHistoryRefs(refs) {
     const r = refs[name]
     if (!r || typeof r !== 'object' || !name || name.length > 100 || /\s/.test(name)) continue
     let ref = null
+    const cw = cwRefOf(r)
     if (r.gone === true) ref = { gone: true }
+    else if (cw && 'cw' in cw) ref = { url: '', provider: r.p === 'hs' ? 'heatsync' : r.p, zeroWidth: false, cw: cw.cw }
     else if (typeof r.id === 'string') {
       const id = r.id
       let url = ''
@@ -1059,7 +1063,7 @@ function bgIrcHistoryRefs(refs) {
       else if (r.p === 'ffz' && /^\d{1,12}$/.test(id))
         url = `https://cdn.frankerfacez.com/emote/${id}/${r.a === true ? 'animated/' : ''}1`
       if (/^https:\/\/[^\s"'<>]+$/.test(url) && url.length <= 2048) {
-        ref = { url, provider: r.p === 'hs' ? 'heatsync' : r.p, zeroWidth: r.z === true }
+        ref = { url, provider: r.p === 'hs' ? 'heatsync' : r.p, zeroWidth: r.z === true, ...cw }
       }
     }
     if (!ref) continue

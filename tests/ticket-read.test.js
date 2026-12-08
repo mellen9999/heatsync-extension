@@ -212,6 +212,27 @@ test('ticketRefsToEmotes: provider urls, heatsync urls, junk skipped, __proto__ 
   expect(read.ticketRefsToEmotes([], text)).toBeNull()
 })
 
+test("ticketRefsToEmotes: a ref's content warning rides along, and a stub stays a stub (no picture)", () => {
+  const got = read.ticketRefsToEmotes(
+    {
+      lewd: { p: '7tv', id: 'L1', cw_cats: ['sexual'] },
+      flag: { p: '7tv', id: 'F1', nsfw: true },
+      hid: { p: 'bttv', id: 'H1', cw: 'drugs' },
+      fine: { p: '7tv', id: 'C1', cw_cats: [] },
+    },
+    'lewd flag hid fine',
+  )
+  expect(got.lewd).toEqual({
+    url: 'https://cdn.7tv.app/emote/L1/1x.webp',
+    provider: '7tv',
+    zeroWidth: false,
+    cw_cats: ['sexual'],
+  })
+  expect(got.flag.cw_cats).toEqual(['sexual'])
+  expect(got.hid).toEqual({ url: '', provider: 'bttv', zeroWidth: false, cw: 'drugs' })
+  expect(got.fine).toEqual({ url: 'https://cdn.7tv.app/emote/C1/1x.webp', provider: '7tv', zeroWidth: false })
+})
+
 test('the kept answers stay under the cap', async () => {
   answer = ok({ gachitip: SANTA })
   for (let i = 0; i < read.TICKET_CACHE_MAX + 20; i++) {

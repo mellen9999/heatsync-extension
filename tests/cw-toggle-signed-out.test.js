@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { CW_ACCOUNT_HALVES } from '../src/lib/emote-cw.js'
 
 // a content toggle saves to the account; signed out the server answers 401.
 // The pill rolls back and the reader is told to sign in, never "try again"
@@ -15,6 +16,7 @@ function run(answers) {
   const saved = []
   const sent = []
   const asked = []
+  const bodies = []
   const fn = new Function(
     'safeSendMessage',
     'setSetting',
@@ -24,10 +26,12 @@ function run(answers) {
     'document',
     'browser',
     '_cwRepaintOwnFlagged',
+    'CW_ACCOUNT_HALVES',
     `${carved}\nreturn _cwPatch`,
   )(
     async (m) => {
       sent.push(m.path || m.type)
+      if (m.body) bodies.push(m.body)
       return m.type === 'refresh_all' ? {} : answers.shift()
     },
     (k, v) => saved.push([k, v]),
@@ -40,8 +44,9 @@ function run(answers) {
     { querySelectorAll: () => [] },
     { storage: { local: { get: async () => ({}) } } },
     () => {},
+    CW_ACCOUNT_HALVES,
   )
-  return { fn, toasts, saved, sent, asked }
+  return { fn, toasts, saved, sent, asked, bodies }
 }
 const def = { key: 'viewer_show_gore', cw: { serverBody: 'show_gore_emotes', noun: 'gore emotes setting' } }
 
@@ -66,6 +71,17 @@ test('a save that lands keeps the value and refreshes', async () => {
   expect(r.saved).toEqual([])
   expect(r.toasts).toEqual([])
   expect(r.sent).toEqual(['/api/user/settings', 'refresh_all'])
+})
+
+// the account reads a category as on only when both its halves are (the site's safety row writes both): a toggle that
+// saved only the emote half was switched straight back off by the next read
+test('a toggle saves both halves of its category', async () => {
+  const r = run([{ ok: true }])
+  await r.fn(def, true, false)
+  expect(r.bodies).toEqual([{ show_gore_emotes: true, allow_violent_content: true }])
+  const s = run([{ ok: true }])
+  await s.fn({ key: 'viewer_show_sexual', cw: { serverBody: 'show_sexual_emotes' } }, false, false)
+  expect(s.bodies).toEqual([{ show_sexual_emotes: false, allow_nsfw_images: false }])
 })
 
 test('every locale has the sign-in line', () => {

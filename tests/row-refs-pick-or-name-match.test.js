@@ -9,6 +9,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 import { escapeHtml } from '../src/lib/utils.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-tabs.js'), 'utf8')
@@ -17,8 +18,8 @@ const END = 'let processedText = processEmotes('
 const s = SRC.indexOf(START)
 const e = SRC.indexOf(END, s)
 if (s === -1 || e === -1) throw new Error('row refs loop markers moved in main-tabs.js')
-const refsOf = new Function('m', 'escapeHtml', `${SRC.slice(s, e)}\nreturn hsMsgRefs`)
-const run = (hsEmotes) => refsOf({ hsEmotes }, escapeHtml)
+const refsOf = new Function('m', 'escapeHtml', 'cwCatsOf', `${SRC.slice(s, e)}\nreturn hsMsgRefs`)
+const run = (hsEmotes) => refsOf({ hsEmotes }, escapeHtml, cwCatsOf)
 
 const url = 'https://cdn.7tv.app/emote/01AAAAAAAAAAAAAAAAAAAAAAAA/2x.webp'
 
@@ -39,4 +40,18 @@ test('a pick taken down since the send is kept as a marker, so the read stops at
   const refs = run({ Old: { gone: true }, KEKW: { url, provider: '7tv' } })
   expect(refs.get('Old')).toEqual({ gone: true })
   expect(refs.get('KEKW').url).toBe(url)
+})
+
+// a pick from history or live carries the server's content warning: the row's ref hands it to the render gate
+test("a pick's content warning reaches the gate: cw_cats, cwCats or 7tv's nsfw", () => {
+  const refs = run({
+    A: { url, provider: '7tv', cw_cats: ['drugs'] },
+    B: { url, provider: '7tv', cwCats: ['gore'] },
+    C: { url, provider: '7tv', nsfw: true },
+    D: { url, provider: '7tv' },
+  })
+  expect(refs.get('A').cwCats).toEqual(['drugs'])
+  expect(refs.get('B').cwCats).toEqual(['gore'])
+  expect(refs.get('C').cwCats).toEqual(['sexual'])
+  expect(refs.get('D').cwCats).toBe(null)
 })

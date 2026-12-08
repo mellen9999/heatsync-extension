@@ -162,6 +162,9 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // OWN identity system here — a Twitch username must never be looked up via
     // lookupTwitchUserId for a Kick/YouTube channelName, that's a cross-platform
     // identity bleed (wrong user's emotes/cosmetics attached to this channel).
+    // heatsync's scan of the room's third-party emotes, asked now so it is in hand
+    // when the providers answer (a tab never draws an unstamped set it can avoid)
+    const flagsAsk = fetchThirdPartyFlags(channelName, platform)
     const [heatsyncResult, resolvedChannelId] = await Promise.all([
       fetchWithTimeout(channelOwnerEmotesUrl(channelName, platform)).catch(() => null),
       platform === 'twitch' && !channelId
@@ -210,7 +213,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     const broadcastCurrent = () => {
       if (isRefresh) return
       clearTimeout(coalesceTimer)
-      coalesceTimer = setTimeout(() => {
+      coalesceTimer = setTimeout(async () => {
         coalesceTimer = null
         const partial = [
           ...heatsyncEmotes,
@@ -220,6 +223,8 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
           ...slots.twitch,
           ...slots.kick,
         ]
+        // a flag still on its way is not "clean": the partial waits for it
+        stampThirdPartyFlags(partial, await flagsAsk, prevCached)
         broadcastToTabs({ type: 'channel_emotes_update', emotes: partial, channelOwner: channelName, platform })
       }, 40)
     }
@@ -354,8 +359,10 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
       [...heatsyncEmotes, ...bttvEmotes, ...ffzEmotes, ...sevenTVEmotes, ...twitchChannelEmotes, ...kickChannelEmotes],
       'channel',
     )
-    const anyFailed = failed.bttv || failed.ffz || failed.sevenTV || failed.twitch || failed.kick
-    await stampThirdPartyFlags(emotes, channelName, platform)
+    // an unanswered flag lookup is a failure like a provider's: the last known flags stay on, and it is asked again
+    const flagsKnown = stampThirdPartyFlags(emotes, await flagsAsk, prevCached)
+    if (!flagsKnown) failed.flags = true
+    const anyFailed = failed.bttv || failed.ffz || failed.sevenTV || failed.twitch || failed.kick || !flagsKnown
     channelEmotesMap[key] = emotes
     channelEmotesStale[key] = outageProviders(salvaged)
     // If any provider had a transient failure, backdate fetchedAt so the next
@@ -577,7 +584,7 @@ async function fetch7TVEmotes() {
         source: '7tv',
         hash: e.id,
         animated: !!e.data?.animated,
-        flags: e.flags || e.data?.flags || 0,
+        flags: (e.flags || 0) | (e.data?.flags || 0), // the set's (zero-width) and the emote's own (sexual: 65536)
         zeroWidth: !!(e.flags & 257 || e.data?.flags & 257),
         ...sevenTvSeason(e.data?.tags),
       })),
@@ -1136,6 +1143,8 @@ async function capture7TVPersonalEntitlement(body) {
         hash: e.id,
         animated: !!e.data?.animated,
         personal: true,
+        // 7tv's own sexual flag: the row's gate (multichat hsChannelNsfwHidden, the native page's) hides it until opted in
+        nsfw: (flags & 65536) !== 0,
       }
     }
     if (Object.keys(out).length) {
@@ -1304,7 +1313,7 @@ function apply7TVEmoteSetUpdate(key, updateData) {
         animated: !!emote.data?.animated,
         // Same flag decode as every other 7TV ingest — without it a zero-width
         // emote pushed live rendered inline until the next full refetch
-        flags: emote.flags || emote.data?.flags || 0,
+        flags: (emote.flags || 0) | (emote.data?.flags || 0), // the set's and the emote's own (sexual: 65536)
         zeroWidth: !!(emote.flags & 257 || emote.data?.flags & 257),
         ...sevenTvSeason(emote.data?.tags),
       }
@@ -1925,7 +1934,7 @@ async function poll7TVEmoteSet(only) {
           url: `https://cdn.7tv.app/emote/${e.id}/1x.avif`,
           source: '7tv',
           hash: e.id,
-          flags: e.flags || e.data?.flags || 0,
+          flags: (e.flags || 0) | (e.data?.flags || 0), // the set's (zero-width) and the emote's own (sexual: 65536)
           zeroWidth: !!(e.flags & 257 || e.data?.flags & 257),
           animated: !!e.data?.animated,
         })

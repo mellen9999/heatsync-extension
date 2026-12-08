@@ -49,6 +49,8 @@ function hsFavClean(v) {
     if (typeof e.hash === 'string' && e.hash && e.hash.length <= 128) rec.hash = e.hash
     if (e.zeroWidth === true) rec.zeroWidth = true
     if (typeof e.animated === 'boolean') rec.animated = e.animated
+    const cw = cwCatsOf({ cw_cats: e.cw })
+    if (cw) rec.cw = cw
     out.push(rec)
   }
   return out
@@ -90,7 +92,9 @@ function hsFavRecord(name, e) {
   // "owned" says whose it was when pinned, not where the picture lives
   const provider = host ? host[1] : HS_FAV_NATIVE.has(src) ? src : 'hs'
   const id = typeof e.id === 'string' && e.id ? e.id : _AC_PIC_RE.exec(url)?.[2]
-  const rec = { name, url, provider, id, hash: e.hash, zeroWidth: e.zeroWidth === true, animated: e.animated }
+  // a content warning it carried when pinned goes with it: away from every map, the record is all that knows
+  const cw = cwCatsOf(e)
+  const rec = { name, url, provider, id, hash: e.hash, zeroWidth: e.zeroWidth === true, animated: e.animated, cw }
   return hsFavClean([rec])[0] || null
 }
 
@@ -268,6 +272,38 @@ function hsFavHeld(f, maps) {
 /** the overlay's name for where a record's picture is from (its own emotes are 'heatsync') */
 const hsFavSource = (f) => (f.provider === 'hs' ? 'heatsync' : f.provider)
 
+// A favorite nothing here holds is drawn from its record, out of reach of every gate that reads the maps: its content
+// warning is what the catalog says of it now (asked once a session: a flag can come after the pin), else what it
+// carried when pinned. picture -> categories, [] when the catalog has it clean
+const hsFavCwNow = new Map()
+const hsFavCwAsked = new Set()
+const HS_FAV_CW_ASK = new Set(['7tv', 'bttv', 'ffz'])
+
+/** the content warning an away favorite carries, null when none */
+function hsFavCw(f) {
+  const now = hsFavCwNow.get(hsFavPic(f.url))
+  if (now) return now.length ? now : null
+  return f.cw || null
+}
+
+/** ask the catalog, once a session, what it says of an away favorite; the picker redraws when the answer differs */
+function hsFavCwAsk(f) {
+  const pic = hsFavPic(f.url)
+  if (!HS_FAV_CW_ASK.has(f.provider) || hsFavCwAsked.has(pic) || typeof catalogAsk !== 'function') return
+  hsFavCwAsked.add(pic)
+  catalogAsk(f.name)
+    .then((results) => {
+      const hit = (results?.[f.provider] || []).find(
+        (e) => e && (String(e.id ?? '') === f.id || (typeof e.url === 'string' && hsFavPic(e.url) === pic)),
+      )
+      if (!hit) return
+      const was = hsFavCw(f)
+      hsFavCwNow.set(pic, cwCatsOf(hit) || [])
+      if (JSON.stringify(was) !== JSON.stringify(hsFavCw(f)) && typeof markPickerDirty === 'function') markPickerDirty()
+    })
+    .catch(() => {})
+}
+
 /** a favorite nothing here holds, as the picker tile a pick of it draws from */
 const hsFavEntry = (f, i) => ({
   url: f.url,
@@ -276,6 +312,7 @@ const hsFavEntry = (f, i) => ({
   // which favorite a click on the tile means: two can share a name
   variant: `fav${i}`,
   zeroWidth: !!f.zeroWidth,
+  cwCats: hsFavCw(f),
 })
 
 /**
@@ -290,7 +327,10 @@ function hsFavTiles(maps) {
   hsFavList.forEach((f, i) => {
     const held = hsFavHeld(f, maps)
     if (held) out.push([f.name, held])
-    else if (!HS_FAV_NATIVE.has(f.provider)) out.push([f.name, hsFavEntry(f, i)])
+    else if (!HS_FAV_NATIVE.has(f.provider)) {
+      hsFavCwAsk(f)
+      out.push([f.name, hsFavEntry(f, i)])
+    }
   })
   return out
 }
@@ -304,14 +344,14 @@ function hsFavSection(maps) {
 /**
  * The emote behind a picker tile nothing here holds: a search result (mcRemoteEmoteIndex), or a
  * favorite drawn from its record.
- * @returns {{url:string, provider:string, id?:string, zeroWidth?:boolean}|undefined}
+ * @returns {{url:string, provider:string, id?:string, zeroWidth?:boolean, cwCats?:string[]|null}|undefined}
  */
 function hsRemoteTile(name, variant) {
   const found = mcRemoteEmoteIndex.get(variant ? `${name}#${variant}` : name)
   if (found) return found
   const f = /^fav(\d+)$/.test(variant || '') ? hsFavList[Number(variant.slice(3))] : null
   if (f?.name !== name) return undefined
-  return { url: f.url, provider: hsFavSource(f), id: f.id, zeroWidth: !!f.zeroWidth }
+  return { url: f.url, provider: hsFavSource(f), id: f.id, zeroWidth: !!f.zeroWidth, cwCats: hsFavCw(f) }
 }
 
 /**
@@ -366,12 +406,14 @@ function lawFavorites(views) {
     // a view's emote is keyed by picture; an offer's row is the word and the picture
     if (here) out.push({ ...here, key: `${here.key}\n${f.name}` })
     else if (!HS_FAV_NATIVE.has(f.provider)) {
+      hsFavCwAsk(f)
       const e = lawCatalogEmote({
         name: f.name,
         url: f.url,
         id: f.id,
         provider: hsFavSource(f),
         zeroWidth: f.zeroWidth,
+        cwCats: hsFavCw(f),
       })
       if (e) out.push(e)
     }

@@ -659,6 +659,11 @@
     if (areaName === 'local' && changes.local_blocked_emote_names) {
       applyBlockedEmoteNames(changes.local_blocked_emote_names.newValue)
     }
+    if (areaName === 'local') {
+      const cw = {}
+      for (const key of Object.values(CW_SETTING_BY_CAT)) if (changes[key]) cw[key] = changes[key].newValue
+      if (Object.keys(cw).length) applyNativeCw(cw)
+    }
   }
   chrome.storage.onChanged.addListener(_onStorageChanged)
 
@@ -2588,6 +2593,35 @@
   // Names blocked locally — covers emotes we never wrap (native Twitch sub/follower/bits).
   // Right-click any img[alt] in chat to toggle. Persisted in chrome.storage.local.
   let localBlockedEmoteNames = new Set()
+  // Content-warning emotes (lib/emote-cw.js), with the overlay off: hidden on this page until the
+  // viewer opts in, read from the same viewer_show_* settings the overlay reads. Nothing is shown
+  // before they are read. A hidden emote is left out of every map a row reads, so its word stays text.
+  const nativeCwShow = {}
+  const nativeCwHidden = (e) => !!cwHiddenCat(cwCatsOf(e), (key) => nativeCwShow[key])
+  browser.storage.local
+    .get(Object.values(CW_SETTING_BY_CAT))
+    .then((d) => applyNativeCw(d))
+    .catch(() => {})
+  /** take the settings; a change rebuilds the maps, asks the senders' sets again and covers what is drawn */
+  function applyNativeCw(values) {
+    let changed = false
+    for (const key of Object.values(CW_SETTING_BY_CAT)) {
+      if (!(key in values) || nativeCwShow[key] === values[key]) continue
+      nativeCwShow[key] = values[key]
+      changed = true
+    }
+    if (!changed) return
+    allEmotesDirty = true
+    senderHeatsyncEmotes.clear()
+    senderEmoteFetchedAt.clear()
+    for (const w of /** @type {NodeListOf<HTMLElement>} */ (
+      document.querySelectorAll('.heatsync-emote-wrapper[data-hs-cw]')
+    )) {
+      if (cwHiddenCat((w.dataset.hsCw || '').split(','), (key) => nativeCwShow[key]))
+        w.replaceWith(document.createTextNode(w.dataset.emoteName || ''))
+    }
+    updateEmoteBridge()
+  }
   const NATIVE_EMOTE_IMG = 'img[src*="static-cdn.jtvnw.net/emoticons"], img[src*="files.kick.com/emotes/"]'
   /** The stored list with one name blocked or not. Always built on what storage holds now:
    *  a tab's own copy is as old as its load, and writing that back dropped every name another
@@ -2721,6 +2755,7 @@
     // go first (highest priority), then channel, then global. Dedupe by hash so
     // a single source can't list the same emote twice.
     const _addVariant = (emote, source) => {
+      if (nativeCwHidden(emote)) return
       const rawUrl = emote.url || ''
       const url = rawUrl.startsWith('http') ? rawUrl : `${API_URL}${rawUrl}`
       const norm = Object.assign({}, emote, {
@@ -3449,6 +3484,8 @@
             )
               break
             if (typeof message.username !== 'string' || !/^[a-zA-Z0-9_]{1,32}$/.test(message.username)) break
+            // a pick the viewer's content filters hide is not held: the word stays text
+            if (nativeCwHidden(message.emoteData)) break
           }
           // Another user sent an emote, store for upcoming message
           const broadcastKey = `${message.username.toLowerCase()}:${message.emoteName}`
@@ -6251,6 +6288,9 @@
     wrapper.dataset.emoteHash = emote.hash
     wrapper.dataset.emoteName = emote.name
     wrapper.dataset.inInventory = String(inInventory)
+    // drawn because its category is opted in: marked, so switching it off covers it again (applyNativeCw)
+    const cwCats = cwCatsOf(emote)
+    if (cwCats) wrapper.dataset.hsCw = cwCats.join(',')
     // Compose multiset modifier transform — repeats compound (w! w! → 4x wide).
     // Cap each axis at ±4x: chat layout breaks past 4x (line-height etc.) and
     // recipients can't reserve more vertical/horizontal space without overlap.
@@ -7610,6 +7650,7 @@
         let inner = null
         for (const [name, data] of Object.entries(nameToData)) {
           if (!data?.url || (data.personal === true && data.source === '7tv' && !_uiPrefs.personalEmotes)) continue
+          if (nativeCwHidden(data)) continue
           if (!inner) inner = new Map()
           inner.set(name, {
             name,
@@ -7619,6 +7660,7 @@
             source: data.source,
             // their 7tv / bttv personal set reads above the room, their heatsync emotes below it
             personal: data.personal === true,
+            cwCats: cwCatsOf(data),
           })
           if (data.personal === true) inner.hsPersonal = true
         }
@@ -9108,7 +9150,8 @@
     // Don't leak blocked emotes into the native tab-complete bridge. The kick/YT
     // hooks already filter blocked; twitch was the gap — a blocked emote could be
     // tab-completed and sent. Block by name (all tiers) or by specific hash.
-    const isBridgeBlocked = (e) => localBlockedEmoteNames.has(e.name) || (e.hash && blockedEmotes.has(e.hash))
+    const isBridgeBlocked = (e) =>
+      localBlockedEmoteNames.has(e.name) || (e.hash && blockedEmotes.has(e.hash)) || nativeCwHidden(e)
 
     // tier rides on each emote (0=channel, 1=own inventory, 2=global) so the MAIN-world
     // Twitch autocomplete hook can rank channel > own > global. Channel emotes are

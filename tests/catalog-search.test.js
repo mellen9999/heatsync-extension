@@ -7,6 +7,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 
 const ROOT = join(import.meta.dir, '..', 'src', 'multichat')
 const CATALOG = readFileSync(join(ROOT, 'catalog-search.js'), 'utf8')
@@ -49,8 +50,9 @@ beforeEach(() => {
     'apiFetch',
     'fetch',
     'MC_PAGE_SIZE',
+    'cwCatsOf',
     `${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { catalogPage, catalogPageIsLast, mcSearch7tvApi, mcSearchFfzApi, mcSearchBttvApi, catalogAsks, catalogServed }`,
-  )(apiFetch, fetchStub, { '7tv': 24, bttv: 100, ffz: 200 })
+  )(apiFetch, fetchStub, { '7tv': 24, bttv: 100, ffz: 200 }, cwCatsOf)
 })
 
 describe('the catalog answers first', () => {
@@ -163,5 +165,64 @@ describe('the picker', () => {
     expect(src).toContain("const MC_REMOTE_SOURCES = ['7tv', 'bttv', 'ffz', 'hs']")
     expect(src).toMatch(/MC_PROVIDER_FETCHERS = \{[^}]*bttv: mcSearchBttvApi/)
     expect(src).toContain('catalogPageIsLast(items, MC_PAGE_SIZE[p])')
+  })
+})
+
+// The server marks every search answer with its content warning (`cw_cats`, `nsfw`); the direct fallbacks carry what
+// their provider can say (7tv's own flag; ffz none). Either way it lands as `cwCats`, the field the overlay's gate reads.
+describe('a content warning rides every search answer', () => {
+  test("the catalog's cw_cats and nsfw become cwCats; a clean answer carries none", async () => {
+    server = okAnswer({
+      '7tv': [
+        hit('7tv', 'lewd', { cw_cats: ['sexual'], nsfw: true }),
+        hit('7tv', 'clean', { cw_cats: [], nsfw: false }),
+      ],
+      bttv: [hit('bttv', 'gun', { cw_cats: ['weapons'] })],
+      ffz: [hit('ffz', 'old')], // a server that predates the field: unflagged
+    })
+    const s = await rig.mcSearch7tvApi('x', undefined, { page: 1 })
+    const b = await rig.mcSearchBttvApi('x', undefined, { page: 1 })
+    const f = await rig.mcSearchFfzApi('x', undefined, { page: 1 })
+    expect(s.map((e) => e.cwCats)).toEqual([['sexual'], null])
+    expect(b[0].cwCats).toEqual(['weapons'])
+    expect(f[0].cwCats).toBe(null)
+  })
+
+  test("7tv's direct search asks for its own flag and carries it; ffz's direct search flags nothing", async () => {
+    server = { ok: false, status: 503 }
+    const bodies = []
+    const fetch7 = async (url, init) => {
+      bodies.push(init?.body || '')
+      const body = String(url).includes('7tv')
+        ? {
+            data: {
+              emotes: {
+                search: {
+                  items: [
+                    { id: 'N', defaultName: 'naughty', flags: { nsfw: true } },
+                    { id: 'C', defaultName: 'calm', flags: { nsfw: false } },
+                  ],
+                },
+              },
+            },
+          }
+        : { emoticons: [{ id: 9, name: 'ffzy', urls: { 1: 'https://cdn.frankerfacez.com/emote/9/1' } }] }
+      return { ok: true, json: async () => body }
+    }
+    const direct = new Function(
+      'apiFetch',
+      'fetch',
+      'MC_PAGE_SIZE',
+      'cwCatsOf',
+      `${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { mcSearch7tvApi, mcSearchFfzApi }`,
+    )(async () => server, fetch7, { '7tv': 24, bttv: 100, ffz: 200 }, cwCatsOf)
+    const s = await direct.mcSearch7tvApi('n', undefined, { page: 1 })
+    const f = await direct.mcSearchFfzApi('n', undefined, { page: 1 })
+    expect(JSON.parse(bodies[0]).query).toContain('nsfw')
+    expect(s.map((e) => [e.name, e.cwCats])).toEqual([
+      ['naughty', ['sexual']],
+      ['calm', null],
+    ])
+    expect(f[0].cwCats).toBe(null)
   })
 })

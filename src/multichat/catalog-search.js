@@ -76,6 +76,8 @@ async function catalogPage(p, q, signal, page) {
           id: String(e.id ?? ''),
           animated: !!e.animated,
           zeroWidth: !!e.zeroWidth,
+          // the server's content warning (its scan and 7tv's own flag): the overlay's gate hides it until opted in
+          cwCats: cwCatsOf(e),
         }))
     }
   }

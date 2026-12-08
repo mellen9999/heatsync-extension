@@ -10,6 +10,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { bgSource } from './bg-src.js'
+import { CW_LIB } from './helpers/ticket-lib.js'
 
 const SRC = bgSource()
 function fn(name, src = SRC) {
@@ -30,7 +31,7 @@ function bg() {
     'bgIrcPersistChannel',
     'bgIrcSafeChannel',
     `const bgPicksHeld = new Map(); const BG_PICKS_HELD_MAX = 300
-${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptPicks')}\n${fn('bgIrcHeldPick')}\n${fn('bgIrcLivePick')}
+${CW_LIB}\n${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptPicks')}\n${fn('bgIrcHeldPick')}\n${fn('bgIrcLivePick')}
 return { bgIrcLivePick, bgIrcHeldPick }`,
   )
   const api = make(

@@ -33,6 +33,7 @@ export const BG_LIB_FILES = [
   'emote-tier.js',
   'kick-send-wire.js',
   'kick-mod-wire.js',
+  'emote-cw.js',
   'emote-ticket.js',
   'local-follows.js',
 ]
@@ -49,7 +50,13 @@ export const BG_PART_PATHS = BG_PART_FILES.map((f) => join(BG_DIR, f))
 export function bgLibSource() {
   return (
     seasonsSource(join(BG_DIR, '..', '..')) +
-    BG_LIB_FILES.map((f) => `${readFileSync(join(LIB_DIR, f), 'utf8').replace(/^export\s+/gm, '')}\n`).join('')
+    BG_LIB_FILES.map(
+      (f) =>
+        // as build.js's stripExports: exports go, and so do relative imports (the files share one scope)
+        `${readFileSync(join(LIB_DIR, f), 'utf8')
+          .replace(/^export\s+/gm, '')
+          .replace(/^import\s*\{[\s\S]*?\}\s*from\s*['"]\.\.?\/[^'"]+['"];?\s*$/gm, '')}\n`,
+    ).join('')
   )
 }
 

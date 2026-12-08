@@ -2348,37 +2348,9 @@ function handleWSMessage(msg) {
       // local mirrors. The gate (!== current) makes this a no-op for the
       // originating tab (click handler already updated before WS round-trip).
       case 'user_settings:update': {
-        let settingsChanged = false
-        if (typeof msg.show_sexual_emotes === 'boolean' && msg.show_sexual_emotes !== viewerShowSexual) {
-          log(' user_settings:update received: show_sexual_emotes →', msg.show_sexual_emotes)
-          viewerShowSexual = msg.show_sexual_emotes
-          browser.storage.local.set({ viewer_show_sexual: viewerShowSexual }).catch(() => {})
-          settingsChanged = true
-        }
-        if (typeof msg.show_gore_emotes === 'boolean' && msg.show_gore_emotes !== viewerShowGore) {
-          log(' user_settings:update received: show_gore_emotes →', msg.show_gore_emotes)
-          viewerShowGore = msg.show_gore_emotes
-          browser.storage.local.set({ viewer_show_gore: viewerShowGore }).catch(() => {})
-          settingsChanged = true
-        }
-        if (typeof msg.show_weapon_emotes === 'boolean' && msg.show_weapon_emotes !== viewerShowWeapon) {
-          log(' user_settings:update received: show_weapon_emotes →', msg.show_weapon_emotes)
-          viewerShowWeapon = msg.show_weapon_emotes
-          browser.storage.local.set({ viewer_show_weapon: viewerShowWeapon }).catch(() => {})
-          settingsChanged = true
-        }
-        if (typeof msg.show_drug_emotes === 'boolean' && msg.show_drug_emotes !== viewerShowDrug) {
-          log(' user_settings:update received: show_drug_emotes →', msg.show_drug_emotes)
-          viewerShowDrug = msg.show_drug_emotes
-          browser.storage.local.set({ viewer_show_drug: viewerShowDrug }).catch(() => {})
-          settingsChanged = true
-        }
-        if (typeof msg.show_hate_emotes === 'boolean' && msg.show_hate_emotes !== viewerShowHate) {
-          log(' user_settings:update received: show_hate_emotes →', msg.show_hate_emotes)
-          viewerShowHate = msg.show_hate_emotes
-          browser.storage.local.set({ viewer_show_hate: viewerShowHate }).catch(() => {})
-          settingsChanged = true
-        }
+        // a category is both its halves (lib/emote-cw.js): a push of either one is folded with the other
+        const cwHalves = cwAccountPick(msg)
+        const settingsChanged = cwHalves ? applyCwAccount(cwHalves) : false
         // Plus started, lapsed or was extended (billing sync): re-read the
         // account so identity-derived state follows, and have the overlay drop
         // the paints / plus tenure it holds for you so plus-only cosmetics

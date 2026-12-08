@@ -162,11 +162,18 @@ describe('settings pushed from the server (another device changed one)', () => {
 describe('content filters (a server setting that changes what the worker asks for)', () => {
   const gets = (sw) => sw.net.callsTo('/api/emotes?').map((c) => c.url)
 
+  // a category is one choice the account stores as two halves (emote + media): on only when both are, as the
+  // server's foldAllow and the site's foldToCategories read it
+  const BOTH = { show_sexual_emotes: true, allow_nsfw_images: true }
+  const account = (body) => ({ routes: [['https://heatsync.org/api/user/settings', body]] })
+  // unset reads as hidden: only true shows
+  const shown = (sw, key) => sw.storage.local.snapshot()[key] === true
+
   test('a push flips the flag, persists it, and the next emote fetch asks for it', async () => {
     const sw = await boot()
     expect(gets(sw)[0]).toContain('include_sexual=false')
 
-    sw.socket().receive({ type: 'user_settings:update', show_sexual_emotes: true })
+    sw.socket().receive({ type: 'user_settings:update', ...BOTH })
     await sw.settle()
     expect(sw.storage.local.snapshot().viewer_show_sexual).toBe(true)
 
@@ -178,18 +185,56 @@ describe('content filters (a server setting that changes what the worker asks fo
 
   test('and it is still on after the worker is evicted and wakes up', async () => {
     const sw = await boot()
-    sw.socket().receive({ type: 'user_settings:update', show_sexual_emotes: true })
+    sw.socket().receive({ type: 'user_settings:update', ...BOTH })
     await sw.settle()
     const woken = await sw.restart()
     expect(woken.net.callsTo('/api/emotes?')[0].url).toContain('include_sexual=true')
   })
 
+  test('the account read folds both halves: the emote half alone shows nothing', async () => {
+    const half = await boot(
+      account({
+        show_sexual_emotes: true,
+        show_gore_emotes: true,
+        settings: { allow_nsfw_images: false, allow_violent_content: true },
+      }),
+    )
+    await half.settle()
+    expect(shown(half, 'viewer_show_sexual')).toBe(false)
+    expect(shown(half, 'viewer_show_gore')).toBe(true)
+    await half.send({ type: 'refresh_all' }, tab)
+    expect(gets(half).at(-1)).toContain('include_sexual=false')
+    expect(gets(half).at(-1)).toContain('include_gore=true')
+    const both = await boot(account({ show_sexual_emotes: true, settings: { allow_nsfw_images: true } }))
+    await both.settle()
+    expect(shown(both, 'viewer_show_sexual')).toBe(true)
+  })
+
+  test('a push of one half is folded with the other: the emote half alone stays hidden, the media half off hides', async () => {
+    const sw = await boot(account({ show_sexual_emotes: false, settings: { allow_nsfw_images: true } }))
+    await sw.settle()
+    sw.socket().receive({ type: 'user_settings:update', show_drug_emotes: true })
+    await sw.settle()
+    expect(shown(sw, 'viewer_show_drug')).toBe(false)
+    sw.socket().receive({ type: 'user_settings:update', show_sexual_emotes: true })
+    await sw.settle()
+    expect(shown(sw, 'viewer_show_sexual')).toBe(true)
+    sw.socket().receive({ type: 'user_settings:update', allow_nsfw_images: false })
+    await sw.settle()
+    expect(shown(sw, 'viewer_show_sexual')).toBe(false)
+  })
+
   test('a signed-out worker resets the filters to the safe default, whatever storage held', async () => {
-    const sw = await boot({ cookies: [], storage: { local: { viewer_show_sexual: true, viewer_show_gore: true } } })
+    const sw = await boot({
+      cookies: [],
+      storage: { local: { viewer_show_sexual: true, viewer_show_gore: true, viewer_show_drug: true } },
+    })
     await sw.settle()
     const stored = sw.storage.local.snapshot()
     expect(stored.viewer_show_sexual).toBe(false)
     expect(stored.viewer_show_gore).toBe(false)
+    // every category, not two of them
+    expect([stored.viewer_show_weapon, stored.viewer_show_drug, stored.viewer_show_hate]).toEqual([false, false, false])
     await sw.send({ type: 'refresh_all' }, tab)
     expect(sw.net.callsTo('/api/emotes?').at(-1).url).toContain('include_sexual=false')
   })

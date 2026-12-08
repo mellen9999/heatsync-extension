@@ -11,6 +11,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import './emote-law-globals.js'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 import { lawOfferRig } from './helpers/law-offer-rig.js'
 
 const SRC = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
@@ -87,10 +88,10 @@ const ANSWER = {
   },
 }
 
-const { catalogPage } = new Function('apiFetch', `${SRC('catalog-search.js')}\nreturn { catalogPage }`)(async () => ({
-  ok: true,
-  data: ANSWER,
-}))
+const { catalogPage } = new Function('apiFetch', 'cwCatsOf', `${SRC('catalog-search.js')}\nreturn { catalogPage }`)(
+  async () => ({ ok: true, data: ANSWER }),
+  cwCatsOf,
+)
 const hits = async (q) => (await Promise.all(['7tv', 'bttv', 'ffz'].map((p) => catalogPage(p, q, undefined, 1)))).flat()
 
 // Tab: input.js's own trackCompletionForAutoAdd, over the rig's real lawPin

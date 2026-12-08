@@ -11,6 +11,8 @@ declare const CONFIG: typeof import('../../src/lib/config.js').CONFIG
 declare const CONTRAST_EPS: typeof import('../../src/lib/paint-core.js').CONTRAST_EPS
 declare const CROWD_TIERS: typeof import('../../src/lib/paint-core.js').CROWD_TIERS
 declare const CSP_MAX_REPORTS: typeof import('../../src/lib/diag.js').CSP_MAX_REPORTS
+declare const CW_ACCOUNT_HALVES: typeof import('../../src/lib/emote-cw.js').CW_ACCOUNT_HALVES
+declare const CW_SETTING_BY_CAT: typeof import('../../src/lib/emote-cw.js').CW_SETTING_BY_CAT
 declare const CircularBuffer: typeof import('../../src/multichat/irc.js').CircularBuffer
 declare const DEVICE_LOCAL_KEYS: typeof import('../../src/lib/utils.js').DEVICE_LOCAL_KEYS
 declare const EARLY_SUPPORTER_CUTOFF: typeof import('../../src/lib/badge-catalogue.js').EARLY_SUPPORTER_CUTOFF
@@ -198,6 +200,11 @@ declare const createModLogStore: typeof import('../../src/multichat/mod-log.js')
 declare const createNativeFilterRules: typeof import('../../src/content/native-filter-rules.js').createNativeFilterRules
 declare const createSiteText: typeof import('../../src/content/site-nodes.js').createSiteText
 declare const crowdTierRules: typeof import('../../src/lib/scene-spec.js').crowdTierRules
+declare const cwAccountPick: typeof import('../../src/lib/emote-cw.js').cwAccountPick
+declare const cwCatsOf: typeof import('../../src/lib/emote-cw.js').cwCatsOf
+declare const cwFoldAccount: typeof import('../../src/lib/emote-cw.js').cwFoldAccount
+declare const cwHiddenCat: typeof import('../../src/lib/emote-cw.js').cwHiddenCat
+declare const cwRefOf: typeof import('../../src/lib/emote-cw.js').cwRefOf
 declare const debounce: typeof import('../../src/lib/utils.js').debounce
 declare const deriveStaticEmoteSrc: typeof import('../../src/multichat/emotes.js').deriveStaticEmoteSrc
 declare const detachPickerCloseHandlers: typeof import('../../src/multichat/picker-nav.js').detachPickerCloseHandlers
@@ -352,6 +359,7 @@ declare const hsOriginNote: typeof import('../../src/multichat/hs-origins.js').h
 declare const hsOriginRepaint: typeof import('../../src/multichat/hs-origins.js').hsOriginRepaint
 declare const hsOriginStamp: typeof import('../../src/multichat/hs-origins.js').hsOriginStamp
 declare const hsOriginsReseed: typeof import('../../src/multichat/hs-origins.js').hsOriginsReseed
+declare const hsOwnCwHiddenCat: typeof import('../../src/multichat/emotes.js').hsOwnCwHiddenCat
 declare const hsPaintRender: typeof import('../../src/multichat/paints.js').hsPaintRender
 declare const hsPaintUidOfMsg: typeof import('../../src/multichat/paints.js').hsPaintUidOfMsg
 declare const hsPersonalOf: typeof import('../../src/content/native-emote-law.js').hsPersonalOf
@@ -446,6 +454,7 @@ declare const lookupPickedEmote: typeof import('../../src/lib/emote-refs.js').lo
 declare const lookupPublicEmote: typeof import('../../src/multichat/emotes.js').lookupPublicEmote
 declare const lookupRemoteEmoteRef: typeof import('../../src/lib/emote-refs.js').lookupRemoteEmoteRef
 declare const markAllHsCosmeticsStale: typeof import('../../src/multichat/paints.js').markAllHsCosmeticsStale
+declare const markPickerDirty: typeof import('../../src/multichat/emotes.js').markPickerDirty
 declare const maskFor: typeof import('../../src/lib/glyph-mask.js').maskFor
 declare const maskForText: typeof import('../../src/lib/glyph-mask.js').maskForText
 declare const matchEmoteWord: typeof import('../../src/lib/emote-refs.js').matchEmoteWord

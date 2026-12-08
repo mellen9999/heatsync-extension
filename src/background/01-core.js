@@ -1661,17 +1661,19 @@ const PRONOUN_TTL = 24 * 60 * 60 * 1000
 const PRONOUN_CACHE_MAX = 500
 let followedUsers = [] // Users the current user follows
 let currentUsername = null // Logged-in user's username
-// v1.6 content filters. sexual + gore default OFF (hidden); weapons/drugs/hate
-// default ON. Flipped via the multichat panel ⚙ → Content toggles, which
-// PATCH /api/user/settings and write to storage. Every emote-fetch BG call
-// appends include_sexual/gore/weapons/drugs/hate params via withNsfwParam().
+// Content filters, one per category. Every category defaults hidden, same as the
+// server and the site; shown only after the viewer turns it on (the multichat
+// panel ⚙ → Content toggles, which PATCH /api/user/settings and write to
+// storage). Every emote-fetch BG call appends include_sexual/gore/weapons/drugs/hate
+// params via withNsfwParam().
 let viewerShowSexual = false
 let viewerShowGore = false
-// Per-category content filters. Every category defaults hidden, same as the
-// server and the site; shown only after the viewer turns it on.
 let viewerShowWeapon = false
 let viewerShowDrug = false
 let viewerShowHate = false
+// The account's two halves of each category (lib/emote-cw.js CW_ACCOUNT_HALVES)
+// as last read, with every push merged on since; null until read this session.
+let cwAccount = null
 let socket = null
 let lastBroadcastWasEmpty = false // Track to prevent spamming 0-emote broadcasts
 // Tracks the last user-initiated block/unblock per hash so late-arriving WS

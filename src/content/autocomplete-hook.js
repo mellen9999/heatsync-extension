@@ -650,7 +650,7 @@
   const SEVEN_TV_GQL = `query SearchEmotes($query: String!, $page: Int!, $perPage: Int!) {
     emotes {
       search(query: $query, sort: { sortBy: TOP_ALL_TIME, order: DESCENDING }, page: $page, perPage: $perPage) {
-        items { id defaultName flags { animated defaultZeroWidth } }
+        items { id defaultName flags { animated defaultZeroWidth nsfw } }
       }
     }
   }`
@@ -740,7 +740,9 @@
       add = []
       for (const it of items) {
         const name = it.defaultName
-        if (!name || have.has(name)) continue
+        // 7tv's own sexual flag: this page-world hook cannot read the viewer's content settings, so a flagged
+        // emote is never offered here (the overlay's Tab offers it to a viewer who opted in)
+        if (!name || have.has(name) || it.flags?.nsfw === true) continue
         have.add(name)
         const nl = name.toLowerCase()
         add.push({

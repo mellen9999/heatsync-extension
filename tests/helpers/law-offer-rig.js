@@ -7,9 +7,11 @@
 // page's localStorage, in place of the frecency field: a send (rig.send) is then what Tab reads.
 // Favorites (emote-favorites.js) always run, as in the bundle: `rig.kv` stands in for
 // chrome.storage.local, `rig.fetch(path, opts)` for the account's api (every call is kept in
-// `rig.calls`), `rig.sign(in, id)` signs a person in or out, `rig.pools` is where the picker looks.
+// `rig.calls`), `rig.sign(in, id)` signs a person in or out, `rig.pools` is where the picker looks, `rig.catalogAsk(q)` is
+// heatsync's catalog search (catalog-search.js) an away favorite's flag is asked of.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwCatsOf, cwHiddenCat } from '../../src/lib/emote-cw.js'
 import { draftPicks, endDraftPicks, pinPickedEmote, refOf } from '../../src/lib/emote-refs.js'
 import { normalizeEmoteRefsForSend } from '../../src/lib/emote-refs-normalize.js'
 
@@ -50,6 +52,8 @@ export function lawOfferRig({
     dirty: 0,
     toasts: [],
     remote: new Map(),
+    // the catalog's answer to an away favorite's content-warning check (emote-favorites.js hsFavCwAsk): query -> results
+    catalogAsk: async () => null,
     // the background's answer to a season-variants ask (every ask is kept in `rig.asked`); a late answer is an `hs-season-variants` event in `rig.events`
     variants: () => ({ variants: {} }),
     asked: [],
@@ -101,6 +105,9 @@ export function lawOfferRig({
       : { loadEmoteFrecency: () => rig.frecency }),
     getSetting: (k) => rig.settings[k],
     _hsAcEmoteBlocked: (n, e) => rig.blocked(n, e),
+    hsOwnCwHiddenCat: (e) => cwHiddenCat(e?.cwCats, (k) => rig.settings[k]),
+    cwCatsOf,
+    catalogAsk: (q) => rig.catalogAsk(q),
     _acPicKey,
     _AC_PIC_RE,
     hsOwnCanonicalUrl,

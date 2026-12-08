@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "astea pornesc oprite. dă clic pe una ca s-o pornești"
   },
+  "mc_tour_look_t": {
+    "message": "aspectul tău. dă clic ca să încerci"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "pornit: fundalul propriu al site-ului. oprit: negru"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "o dungă gri la fiecare al doilea mesaj"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "pornit: 13px ca pe twitch. oprit: 15px"
+  },
   "mc_tour_next": {
     "message": "înainte →"
   },

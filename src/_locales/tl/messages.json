@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "naka-off ang mga ito sa simula. i-click ang isa para i-on"
   },
+  "mc_tour_look_t": {
+    "message": "ang itsura mo. i-click para subukan"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "on: ang sariling background ng site. off: itim"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "kulay-abong guhit sa bawat ikalawang mensahe"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "on: 13px tulad ng twitch. off: 15px"
+  },
   "mc_tour_next": {
     "message": "susunod →"
   },

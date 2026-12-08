@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "ये पहले से बंद हैं। चालू करने के लिए किसी पर क्लिक करें"
   },
+  "mc_tour_look_t": {
+    "message": "आपका लुक। आज़माने के लिए क्लिक करें"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "चालू: साइट का अपना बैकग्राउंड। बंद: काला"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "हर दूसरे संदेश पर एक ग्रे पट्टी"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "चालू: twitch जैसा 13px। बंद: 15px"
+  },
   "mc_tour_next": {
     "message": "आगे →"
   },

@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "deze staan eerst uit. klik op een schakelaar om hem aan te zetten"
   },
+  "mc_tour_look_t": {
+    "message": "jouw look. klik om te proberen"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "aan: de eigen achtergrond van de site. uit: zwart"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "een grijze streep bij elk tweede bericht"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "aan: 13px zoals twitch. uit: 15px"
+  },
   "mc_tour_next": {
     "message": "volgende →"
   },

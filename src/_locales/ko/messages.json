@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "이 스위치들은 꺼져 있어요. 눌러서 켜요"
   },
+  "mc_tour_look_t": {
+    "message": "내 화면 스타일. 눌러서 써 보기"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "켜짐: 사이트 자체 배경. 꺼짐: 검정"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "메시지 하나씩 건너 회색 줄무늬"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "켜짐: twitch처럼 13px. 꺼짐: 15px"
+  },
   "mc_tour_next": {
     "message": "다음 →"
   },

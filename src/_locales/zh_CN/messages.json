@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "这些一开始是关的。点一下就能打开"
   },
+  "mc_tour_look_t": {
+    "message": "你的外观。点一下试试"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "开：网站自己的背景。关：黑色"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "每隔一条消息一道灰条"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "开：像 twitch 一样 13px。关：15px"
+  },
   "mc_tour_next": {
     "message": "下一步 →"
   },

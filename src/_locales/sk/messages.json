@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "tieto sú na začiatku vypnuté. klikni na jedno a zapni ho"
   },
+  "mc_tour_look_t": {
+    "message": "tvoj vzhľad. klikni a vyskúšaj"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "zap: vlastné pozadie stránky. vyp: čierna"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "sivý pruh na každej druhej správe"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "zap: 13px ako twitch. vyp: 15px"
+  },
   "mc_tour_next": {
     "message": "ďalej →"
   },

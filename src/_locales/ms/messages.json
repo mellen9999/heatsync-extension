@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "ini bermula dalam keadaan mati. klik satu untuk hidupkan"
   },
+  "mc_tour_look_t": {
+    "message": "rupa anda. klik untuk cuba"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "hidup: latar belakang asal laman. mati: hitam"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "jalur kelabu pada setiap mesej kedua"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "hidup: 13px seperti twitch. mati: 15px"
+  },
   "mc_tour_next": {
     "message": "seterusnya →"
   },

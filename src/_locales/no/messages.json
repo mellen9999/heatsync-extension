@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "disse er av til å begynne med. klikk på en for å slå den på"
   },
+  "mc_tour_look_t": {
+    "message": "ditt utseende. klikk for å prøve"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "på: sidens egen bakgrunn. av: svart"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "en grå stripe på annenhver melding"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "på: 13px som twitch. av: 15px"
+  },
   "mc_tour_next": {
     "message": "neste →"
   },

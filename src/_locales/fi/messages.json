@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "nämä ovat aluksi pois päältä. napsauta yhtä laittaaksesi sen päälle"
   },
+  "mc_tour_look_t": {
+    "message": "sinun ulkoasusi. kokeile klikkaamalla"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "päällä: sivuston oma tausta. pois: musta"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "harmaa raita joka toisessa viestissä"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "päällä: 13px kuten twitch. pois: 15px"
+  },
   "mc_tour_next": {
     "message": "seuraava →"
   },

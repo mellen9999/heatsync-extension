@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "эти выключены. нажми на нужную, чтобы включить"
   },
+  "mc_tour_look_t": {
+    "message": "твой вид. нажми, чтобы попробовать"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "вкл: собственный фон сайта. выкл: чёрный"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "серая полоса на каждом втором сообщении"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "вкл: 13px как в twitch. выкл: 15px"
+  },
   "mc_tour_next": {
     "message": "дальше →"
   },

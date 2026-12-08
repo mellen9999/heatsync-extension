@@ -5,6 +5,7 @@
 ### added
 - **follow people without an account** — kept on this browser, moved to your account when you sign in. your feed shows their posts either way.
 - settings › page background: chat shows the site's own background instead of black
+- the welcome tour starts with your look: background, stripes, text size
 
 ### fixed
 - **the ▼ new messages button no longer stays on screen while chat is at the bottom** — it shows only while you are scrolled up, and reaching the bottom (scroll, keys, resize, switching back to a tab) hides it and follows chat again.

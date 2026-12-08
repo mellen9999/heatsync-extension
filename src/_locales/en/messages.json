@@ -7480,6 +7480,18 @@
   "mc_tour_switches_t": {
     "message": "these start off. click one to turn it on"
   },
+  "mc_tour_look_t": {
+    "message": "your look. click to try it"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "on: the site's own background. off: black"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "a gray stripe on every other message"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "on: 13px like twitch. off: 15px"
+  },
   "mc_tour_next": {
     "message": "next →"
   },

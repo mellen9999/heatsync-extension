@@ -32,10 +32,14 @@
 // on the target through step / tab / resize / scroll and drops it with the card.
 
 const TOUR_SEEN_KEY = 'hs_tour_seen'
-const TOUR_STEP_KEY = 'hs_tour_step'
+// The card on screen, by id (not by index: a card added or moved later can't strand a saved place).
+// The old numeric key (hs_tour_step) is dropped on load: its indexes pointed at the pre-"look" order.
+const TOUR_STEP_KEY = 'hs_tour_card'
+const TOUR_STEP_KEY_OLD = 'hs_tour_step'
 // The cards, in order. A card's words are mc_tour_<id>_t (title) and mc_tour_<id>_d (one or
-// two short lines). The last one has no line of its own: it is the switches below.
-const TOUR_STEPS = ['menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
+// two short lines). A card that owns switches (TOUR_ROWS .card) has no line of its own: the
+// switches are its body. 'look' comes first: the chat's looks are judged in the first seconds.
+const TOUR_STEPS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
 const TOUR_LAST = TOUR_STEPS.length - 1
 const TOUR_MOD_KEY = 'hs_mod_toolbar_buttons'
 // What the mod switch turns on. The full list stays off by default on purpose
@@ -43,13 +47,31 @@ const TOUR_MOD_KEY = 'hs_mod_toolbar_buttons'
 // one tap away in settings › mod. Off clears the list, as unticking every chip does.
 const TOUR_MOD_STARTER = ['delete_message', 'timeout_10m', 'ban']
 const TOUR_MOD_RETRY_MS = 15000
-// key = the registry key, label = the SAME label settings shows for it
+// key = the registry key, label = the SAME label settings shows for it, card = the card it lives on.
+// A row with `sizes` is the font size read as a switch: on = the first size, off = the second.
 const TOUR_ROWS = [
-  { key: 'timestamps', labelKey: 'mc_settings_timestamps', tipKey: 'mc_tour_timestamps_tip' },
-  { key: 'hoverReply', labelKey: 'mc_settings_hover_reply', tipKey: 'mc_tour_hover_reply_tip' },
-  { key: 'viMode', labelKey: 'mc_settings_vi_mode', tipKey: 'mc_tour_vi_tip' },
-  { key: TOUR_MOD_KEY, labelKey: 'mc_settings_mod_toolbar_buttons', tipKey: 'mc_tour_mod_tip', mod: true },
+  { card: 'look', key: 'hs_page_bg', labelKey: 'mc_settings_page_bg', tipKey: 'mc_tour_page_bg_tip' },
+  { card: 'look', key: 'zebra', labelKey: 'mc_settings_zebra', tipKey: 'mc_tour_zebra_tip' },
+  {
+    card: 'look',
+    key: 'fontSize',
+    labelKey: 'mc_settings_font_size',
+    tipKey: 'mc_tour_font_size_tip',
+    sizes: [13, 15],
+  },
+  { card: 'switches', key: 'timestamps', labelKey: 'mc_settings_timestamps', tipKey: 'mc_tour_timestamps_tip' },
+  { card: 'switches', key: 'hoverReply', labelKey: 'mc_settings_hover_reply', tipKey: 'mc_tour_hover_reply_tip' },
+  { card: 'switches', key: 'viMode', labelKey: 'mc_settings_vi_mode', tipKey: 'mc_tour_vi_tip' },
+  {
+    card: 'switches',
+    key: TOUR_MOD_KEY,
+    labelKey: 'mc_settings_mod_toolbar_buttons',
+    tipKey: 'mc_tour_mod_tip',
+    mod: true,
+  },
 ]
+const tourRowOf = (key) => TOUR_ROWS.find((r) => r.key === key)
+const tourHasRows = (id) => TOUR_ROWS.some((r) => r.card === id)
 
 let tourSeen = null // null = flag not read yet, false = show the card, true = done for good
 let tourStep = 0 // index into TOUR_STEPS: the card on screen
@@ -177,6 +199,8 @@ function tourEl(tag, cls, text) {
 // a registry value read as a switch: bools as they are, the mod list is on when it has any button
 function tourIsOn(key) {
   const v = getSetting(key)
+  const sizes = tourRowOf(key)?.sizes
+  if (sizes) return v === sizes[0]
   return Array.isArray(v) ? v.length > 0 : !!v
 }
 
@@ -212,6 +236,7 @@ function tourNodeEnsure() {
     b.type = 'button'
     b.setAttribute('role', 'switch')
     b.dataset.tourKey = r.key
+    b.dataset.tourCard = r.card
     if (r.mod) b.dataset.tourMod = '1'
     b.hidden = true
     // the state word is for eyes; the switch role + aria-checked carry it for everything else
@@ -251,14 +276,15 @@ function tourPaint() {
   const n = tourNode
   if (!n || n.hidden) return
   const last = tourStep === TOUR_LAST
+  const id = TOUR_STEPS[tourStep]
+  const rows = tourHasRows(id)
   if (n.dataset.tourShown !== String(tourStep)) {
     n.dataset.tourShown = String(tourStep)
-    const id = TOUR_STEPS[tourStep]
     n.querySelector('.hs-mc-tour-n').textContent = `${tourStep + 1}/${TOUR_STEPS.length}`
     n.querySelector('.hs-mc-tour-t').textContent = t(`mc_tour_${id}_t`)
     const line = n.querySelector('.hs-mc-tour-d')
-    line.hidden = last
-    line.textContent = last ? '' : t(`mc_tour_${id}_d`)
+    line.hidden = rows
+    line.textContent = rows ? '' : t(`mc_tour_${id}_d`)
     n.querySelector('.hs-mc-tour-back').hidden = tourStep === 0
     n.querySelector('.hs-mc-tour-next').hidden = last
     n.querySelector('.hs-mc-tour-more').hidden = !last
@@ -266,7 +292,7 @@ function tourPaint() {
   }
   const stateOf = (on) => t(on ? 'mc_cm_on' : 'mc_cm_off')
   for (const b of n.querySelectorAll('.hs-mc-tour-row')) {
-    b.hidden = !last || (!!b.dataset.tourMod && !tourModOk)
+    b.hidden = b.dataset.tourCard !== id || (!!b.dataset.tourMod && !tourModOk)
     const on = tourIsOn(b.dataset.tourKey)
     if (b.getAttribute('aria-checked') === String(on)) continue
     b.setAttribute('aria-checked', String(on))
@@ -336,9 +362,10 @@ function tourSaveFailed() {
   } catch (_) {}
 }
 
-// a saved step is only trusted when it is a card that exists
-function tourClampStep(v) {
-  return Number.isInteger(v) && v >= 0 && v <= TOUR_LAST ? v : 0
+// a saved card is only trusted when it is one that exists (anything else starts over)
+function tourStepOf(id) {
+  const i = TOUR_STEPS.indexOf(id)
+  return i < 0 ? 0 : i
 }
 
 // seen for good. Focus that was in the card goes back to the composer, not to nowhere.
@@ -349,13 +376,13 @@ function tourDone() {
   tourHide()
   if (hadFocus) document.getElementById('hs-mc-input')?.focus()
   browser.storage.local.set({ [TOUR_SEEN_KEY]: true }).catch(tourSaveFailed)
-  browser.storage.local.remove(TOUR_STEP_KEY).catch(() => {}) // the step is a nicety, never worth a toast
+  browser.storage.local.remove([TOUR_STEP_KEY, TOUR_STEP_KEY_OLD]).catch(() => {}) // the step is a nicety, never worth a toast
 }
 
 // Go to a card. Keeps the keyboard where it was: a button that just hid itself (back on the first
 // card, next on the last) hands focus to the one that took its place.
 function tourGo(step) {
-  const next = tourClampStep(step)
+  const next = Number.isInteger(step) && step >= 0 && step <= TOUR_LAST ? step : tourStep
   const n = tourNode
   if (!n || next === tourStep) return
   const had = n.contains(document.activeElement)
@@ -367,20 +394,21 @@ function tourGo(step) {
   if (had && (!n.contains(a) || a.hidden)) {
     n.querySelector('.hs-mc-tour-next:not([hidden]), .hs-mc-tour-done')?.focus()
   }
-  browser.storage.local.set({ [TOUR_STEP_KEY]: tourStep }).catch(() => {})
+  browser.storage.local.set({ [TOUR_STEP_KEY]: TOUR_STEPS[tourStep] }).catch(() => {})
 }
 
 function tourReopen() {
   tourSeen = false
   tourStep = 0
-  browser.storage.local.remove([TOUR_SEEN_KEY, TOUR_STEP_KEY]).catch(tourSaveFailed)
+  browser.storage.local.remove([TOUR_SEEN_KEY, TOUR_STEP_KEY, TOUR_STEP_KEY_OLD]).catch(tourSaveFailed)
   tourSync(currentTab)
   tourNode?.querySelector('.hs-mc-tour-next')?.focus()
 }
 
 function tourToggle(key) {
   const on = tourIsOn(key)
-  const next = key === TOUR_MOD_KEY ? (on ? [] : TOUR_MOD_STARTER.slice()) : !on
+  const sizes = tourRowOf(key)?.sizes
+  const next = sizes ? sizes[on ? 1 : 0] : key === TOUR_MOD_KEY ? (on ? [] : TOUR_MOD_STARTER.slice()) : !on
   if (!setSetting(key, next)) tourSaveFailed()
   tourPaint()
   // the settings panel may be open underneath: its switch must flip too
@@ -424,8 +452,10 @@ function initTour() {
   browser.storage.local
     .get([TOUR_SEEN_KEY, TOUR_STEP_KEY])
     .then((d) => {
+      // a place saved by index (before the "look" card) means nothing now: forget it, start at the first card
+      browser.storage.local.remove(TOUR_STEP_KEY_OLD).catch(() => {})
       tourSeen = d?.[TOUR_SEEN_KEY] === true
-      tourStep = tourClampStep(d?.[TOUR_STEP_KEY])
+      tourStep = tourStepOf(d?.[TOUR_STEP_KEY])
       tourSync(currentTab)
     })
     .catch(() => {

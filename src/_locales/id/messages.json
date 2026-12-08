@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "ini mati dulu. klik salah satu untuk menyalakannya"
   },
+  "mc_tour_look_t": {
+    "message": "tampilanmu. klik untuk mencoba"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "nyala: latar belakang bawaan situs. mati: hitam"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "garis abu-abu di setiap pesan kedua"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "nyala: 13px seperti twitch. mati: 15px"
+  },
   "mc_tour_next": {
     "message": "lanjut →"
   },

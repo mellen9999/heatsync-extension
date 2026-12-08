@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "de här är avstängda från start. klicka på en för att slå på den"
   },
+  "mc_tour_look_t": {
+    "message": "ditt utseende. klicka för att prova"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "på: sidans egen bakgrund. av: svart"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "en grå rand på varannan meddelande"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "på: 13px som twitch. av: 15px"
+  },
   "mc_tour_next": {
     "message": "nästa →"
   },

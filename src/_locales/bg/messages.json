@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "тези са изключени. кликни един, за да го включиш"
   },
+  "mc_tour_look_t": {
+    "message": "твоят вид. кликни да пробваш"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "вкл: фонът на сайта. изкл: черен"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "сива ивица на всяко второ съобщение"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "вкл: 13px като twitch. изкл: 15px"
+  },
   "mc_tour_next": {
     "message": "напред →"
   },

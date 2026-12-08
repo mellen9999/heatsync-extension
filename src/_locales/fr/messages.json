@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "ceux-ci sont éteints au départ. clique sur un pour l'allumer"
   },
+  "mc_tour_look_t": {
+    "message": "ton look. clique pour essayer"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "oui : le fond propre du site. non : noir"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "une bande grise un message sur deux"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "oui : 13px comme twitch. non : 15px"
+  },
   "mc_tour_next": {
     "message": "suivant →"
   },

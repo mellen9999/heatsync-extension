@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "te są na początku wyłączone. kliknij, żeby włączyć"
   },
+  "mc_tour_look_t": {
+    "message": "twój wygląd. kliknij, by wypróbować"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "wł.: własne tło strony. wył.: czarne"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "szary pasek na co drugiej wiadomości"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "wł.: 13px jak na twitchu. wył.: 15px"
+  },
   "mc_tour_next": {
     "message": "dalej →"
   },

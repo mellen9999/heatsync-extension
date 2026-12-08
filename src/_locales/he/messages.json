@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "אלה כבויים בהתחלה. לחץ על אחד כדי להדליק אותו"
   },
+  "mc_tour_look_t": {
+    "message": "המראה שלך. לחץ כדי לנסות"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "פועל: הרקע של האתר עצמו. כבוי: שחור"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "פס אפור בכל הודעה שנייה"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "פועל: 13px כמו טוויץ'. כבוי: 15px"
+  },
   "mc_tour_next": {
     "message": "הבא ←"
   },

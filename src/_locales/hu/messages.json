@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "ezek alapból ki vannak kapcsolva. kattints egyre a bekapcsoláshoz"
   },
+  "mc_tour_look_t": {
+    "message": "a te kinézeted. kattints a kipróbáláshoz"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "be: az oldal saját háttere. ki: fekete"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "szürke csík minden második üzeneten"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "be: 13px, mint a twitchen. ki: 15px"
+  },
   "mc_tour_next": {
     "message": "tovább →"
   },

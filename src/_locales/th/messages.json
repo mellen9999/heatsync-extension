@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "สวิตช์เหล่านี้ปิดอยู่ตอนแรก คลิกอันที่ต้องการเพื่อเปิด"
   },
+  "mc_tour_look_t": {
+    "message": "หน้าตาของคุณ คลิกเพื่อลอง"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "เปิด: พื้นหลังของเว็บเอง ปิด: สีดำ"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "แถบสีเทาทุกข้อความที่สอง"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "เปิด: 13px แบบ twitch ปิด: 15px"
+  },
   "mc_tour_next": {
     "message": "ถัดไป →"
   },

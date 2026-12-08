@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "αυτά ξεκινούν κλειστά. κάνε κλικ σε ένα για να το ανοίξεις"
   },
+  "mc_tour_look_t": {
+    "message": "η εμφάνισή σου. κάνε κλικ για δοκιμή"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "ενεργό: το φόντο του ιστότοπου. ανενεργό: μαύρο"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "γκρι ρίγα σε κάθε δεύτερο μήνυμα"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "ενεργό: 13px όπως το twitch. ανενεργό: 15px"
+  },
   "mc_tour_next": {
     "message": "επόμενο →"
   },

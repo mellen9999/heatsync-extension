@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "estes começam desligados. clica num para o ligar"
   },
+  "mc_tour_look_t": {
+    "message": "o teu visual. clica para experimentar"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "ligado: o fundo próprio do site. desligado: preto"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "uma faixa cinzenta em mensagens alternadas"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "ligado: 13px como a twitch. desligado: 15px"
+  },
   "mc_tour_next": {
     "message": "seguinte →"
   },

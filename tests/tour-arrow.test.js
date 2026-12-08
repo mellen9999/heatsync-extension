@@ -58,7 +58,8 @@ describe('tourArrow: placement', () => {
 })
 
 describe('tour arrow: targets', () => {
-  const cards = mod.TOUR_STEPS.slice(0, -1)
+  // the look card and the switches card hold switches, not a target: no arrow
+  const cards = mod.TOUR_STEPS.slice(1, -1)
   const SEL = {
     cmd: ['hs-mc-input'],
     find: ['hs-mc-search-bar'],
@@ -66,12 +67,13 @@ describe('tour arrow: targets', () => {
     settings: ['hs-mc-tabbar', 'data-tab="settings"'],
     menu: ['hs-mc-messages', 'hs-mc-msg'],
   }
-  test('every card but the last names something the overlay really builds', () => {
+  test('every card with an arrow names something the overlay really builds', () => {
     for (const id of cards) {
       expect(SEL[id], id).toBeDefined()
       for (const k of SEL[id]) expect(MAIN, `${id}: ${k}`).toContain(k)
     }
     expect(mod.tourTargetRect(mod.TOUR_STEPS.at(-1))).toBeNull()
+    expect(mod.tourTargetRect('look')).toBeNull()
   })
 
   const build = () => {

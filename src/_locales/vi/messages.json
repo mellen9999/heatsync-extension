@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "mấy cái này lúc đầu đang tắt. bấm vào một cái để bật"
   },
+  "mc_tour_look_t": {
+    "message": "diện mạo của bạn. bấm để thử"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "bật: nền riêng của trang. tắt: đen"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "sọc xám ở mỗi tin nhắn thứ hai"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "bật: 13px như twitch. tắt: 15px"
+  },
   "mc_tour_next": {
     "message": "tiếp →"
   },

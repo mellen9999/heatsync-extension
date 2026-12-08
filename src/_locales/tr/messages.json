@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "bunlar başta kapalı. açmak için birine tıkla"
   },
+  "mc_tour_look_t": {
+    "message": "görünümün. denemek için tıkla"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "açık: sitenin kendi arka planı. kapalı: siyah"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "her ikinci mesajda gri bir şerit"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "açık: twitch gibi 13px. kapalı: 15px"
+  },
   "mc_tour_next": {
     "message": "sonraki →"
   },

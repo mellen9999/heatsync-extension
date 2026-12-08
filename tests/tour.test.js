@@ -5,7 +5,7 @@ import { SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
 
 /**
- * First-run tour card (tour.js): six cards, one idea each (the row menu, commands, search, tabs,
+ * First-run tour card (tour.js): seven cards, one idea each (your look, the row menu, commands, search, tabs,
  * settings, then four switches). The switches are a thin skin over the real settings: every one
  * writes the registry key the settings panel writes. tour.js runs for real against a happy-dom
  * document with the registry, storage and mod caches faked; wiring checks read the sources.
@@ -13,6 +13,7 @@ import { mainSource } from './main-src.js'
 const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
 const SRC = read('src', 'multichat', 'tour.js')
+const FLAT = SRC.replace(/\s+/g, ' ') // the formatter may wrap a row over lines
 const MAIN = mainSource()
 const SETTINGS_UI = read('src', 'multichat', 'settings-ui.js')
 const BUILD = read('build.js')
@@ -28,11 +29,13 @@ const STEPS = JSON.parse(/const TOUR_STEPS = (\[[^\]]*\])/.exec(SRC)[1].replace(
 
 describe('tour: the switches are the real settings', () => {
   const ROWS = ['timestamps', 'hoverReply', 'viMode', 'hs_mod_toolbar_buttons']
+  const LOOK = ['hs_page_bg', 'zebra', 'fontSize']
 
   test('every row key is a registry key, and the tour source names exactly these', () => {
     for (const key of ROWS) expect(def(key), key).toBeDefined()
     const named = [...SRC.matchAll(/key: ('[A-Za-z_]+'|TOUR_MOD_KEY)/g)].map((m) => m[1])
-    expect(named.length).toBe(ROWS.length)
+    expect(named.length).toBe(ROWS.length + LOOK.length)
+    for (const key of LOOK) expect(named).toContain(`'${key}'`)
     expect(SRC).toContain("const TOUR_MOD_KEY = 'hs_mod_toolbar_buttons'")
     for (const key of ROWS.slice(0, 3)) expect(named).toContain(`'${key}'`)
   })
@@ -47,11 +50,24 @@ describe('tour: the switches are the real settings', () => {
   test("each row wears the settings' own label, so the two places read the same", () => {
     for (const key of ROWS) {
       const label = def(key).labelKey
-      expect(SRC).toContain(
+      expect(FLAT).toContain(
         `key: ${key === 'hs_mod_toolbar_buttons' ? 'TOUR_MOD_KEY' : `'${key}'`}, labelKey: '${label}'`,
       )
       expect(EN[label], label).toBeDefined()
     }
+  })
+
+  test("the look rows wear the settings' own labels and keep the shipped defaults", () => {
+    for (const key of LOOK) {
+      expect(def(key), key).toBeDefined()
+      expect(FLAT).toContain(`key: '${key}', labelKey: '${def(key).labelKey}'`)
+    }
+    expect(def('hs_page_bg').default).toBe(false)
+    expect(def('zebra').default).toBe(false)
+    expect(def('fontSize').default).toBe(15)
+    const sizes = JSON.parse(/sizes: (\[[^\]]*\])/.exec(SRC)[1])
+    expect(sizes).toEqual([13, 15])
+    for (const px of sizes) expect(def('fontSize').options.map((o) => o.value)).toContain(px)
   })
 
   test('the mod starter set is real buttons, from the catalog and the settings options', () => {
@@ -71,13 +87,13 @@ describe('tour: the switches are the real settings', () => {
     keys.add('mc_set_tour_btn')
     for (const id of STEPS) {
       keys.add(`mc_tour_${id}_t`)
-      if (id !== STEPS.at(-1)) keys.add(`mc_tour_${id}_d`)
+      if (id !== 'look' && id !== STEPS.at(-1)) keys.add(`mc_tour_${id}_d`)
     }
     for (const k of keys) expect(EN[k], k).toBeDefined()
   })
 
   test('the cards teach what the audit said a new viewer cannot find', () => {
-    expect(STEPS).toEqual(['menu', 'cmd', 'find', 'tabs', 'settings', 'switches'])
+    expect(STEPS).toEqual(['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches'])
     const body = (id) => EN[`mc_tour_${id}_d`].message
     expect(body('menu')).toMatch(/right-click|menu/)
     expect(`${EN.mc_tour_menu_t.message} ${body('menu')}`).toContain('right-click')
@@ -90,7 +106,7 @@ describe('tour: the switches are the real settings', () => {
   })
 
   test('each teaching card is one or two short lines', () => {
-    for (const id of STEPS.slice(0, -1)) {
+    for (const id of STEPS.slice(1, -1)) {
       expect(EN[`mc_tour_${id}_t`].message.length, `${id} title`).toBeLessThanOrEqual(30)
       expect(EN[`mc_tour_${id}_d`].message.length, `${id} line`).toBeLessThanOrEqual(90)
     }
@@ -151,7 +167,7 @@ describe('tour: behavior', () => {
   // a fresh module instance, like a fresh page load, over the shared storage
   async function boot({ seen, step, getFails, setFails } = {}) {
     if (seen !== undefined) store.hs_tour_seen = seen
-    if (step !== undefined) store.hs_tour_step = step
+    if (step !== undefined) store.hs_tour_card = typeof step === 'number' ? STEPS[step] : step
     const make = new Function(
       'document',
       't',
@@ -250,6 +266,7 @@ describe('tour: behavior', () => {
   const btn = (name) => card()?.querySelector(`.hs-mc-tour-${name}`)
   const stepNow = () => Number(card()?.dataset.tourShown)
   const LAST = STEPS.length - 1
+  const LOOK_KEYS = ['hs_page_bg', 'zebra', 'fontSize']
   // the card the viewer is on, as they read it
   const reading = () => ({
     n: card().querySelector('.hs-mc-tour-n').textContent,
@@ -272,7 +289,15 @@ describe('tour: behavior', () => {
       '<div id="hs-mc-inputbar"><div id="hs-mc-input" contenteditable="true" tabindex="0"></div></div>'
     store = {}
     onChanged = []
-    values = { timestamps: false, hoverReply: false, viMode: false, hs_mod_toolbar_buttons: [] }
+    values = {
+      hs_page_bg: false,
+      zebra: false,
+      fontSize: 15,
+      timestamps: false,
+      hoverReply: false,
+      viMode: false,
+      hs_mod_toolbar_buttons: [],
+    }
     sets = []
     toasts = []
     tab = 'live'
@@ -328,24 +353,32 @@ describe('tour: behavior', () => {
   test('four rows: timestamps, copy + reply, vim, and the mod row only for mods', async () => {
     api = await bootSwitches()
     const keys = [...card().querySelectorAll('.hs-mc-tour-row')].map((b) => b.dataset.tourKey)
-    expect(keys).toEqual(['timestamps', 'hoverReply', 'viMode', 'hs_mod_toolbar_buttons'])
+    expect(keys).toEqual([
+      'hs_page_bg',
+      'zebra',
+      'fontSize',
+      'timestamps',
+      'hoverReply',
+      'viMode',
+      'hs_mod_toolbar_buttons',
+    ])
     expect(rowEl('timestamps').hidden).toBe(false)
     expect(rowEl('hs_mod_toolbar_buttons').hidden).toBe(true)
   })
 
-  test('the switches live on the last card only: every earlier card is plain words', async () => {
+  test('switches live on the look card and the last card only: every other card is plain words', async () => {
     api = await boot()
     api.initTour()
     await flush()
-    for (let i = 0; i < LAST; i++) {
+    for (let i = 0; i <= LAST; i++) {
       expect(stepNow()).toBe(i)
-      for (const b of card().querySelectorAll('.hs-mc-tour-row')) expect(b.hidden, `card ${i + 1}`).toBe(true)
-      expect(card().querySelector('.hs-mc-tour-d').hidden).toBe(false)
-      btn('next').click()
+      const own = i === 0 ? LOOK_KEYS : i === LAST ? ['timestamps', 'hoverReply', 'viMode'] : []
+      for (const b of card().querySelectorAll('.hs-mc-tour-row')) {
+        expect(b.hidden, `card ${i + 1} ${b.dataset.tourKey}`).toBe(!own.includes(b.dataset.tourKey))
+      }
+      expect(card().querySelector('.hs-mc-tour-d').hidden).toBe(own.length > 0)
+      if (i < LAST) btn('next').click()
     }
-    expect(stepNow()).toBe(LAST)
-    expect(rowEl('timestamps').hidden).toBe(false)
-    expect(card().querySelector('.hs-mc-tour-d').hidden).toBe(true)
   })
 
   test('clicking a switch writes the REAL key, both directions, and repaints', async () => {
@@ -385,15 +418,16 @@ describe('tour: behavior', () => {
   })
 
   describe('the cards', () => {
-    test('card 1 is the row menu, counted "1/6", with next and skip but no back', async () => {
+    test('card 1 is your look, counted "1/7", with next and skip but no back, and no arrow', async () => {
       api = await boot()
       api.initTour()
       await flush()
       expect(reading()).toEqual({
-        n: '1/6',
-        title: 'mc_tour_menu_t',
-        line: 'mc_tour_menu_d',
+        n: '1/7',
+        title: 'mc_tour_look_t',
+        line: '',
       })
+      expect(doc.getElementById('hs-mc-tour-arrow')).toBeNull()
       expect(btn('back').hidden).toBe(true)
       expect(btn('next').hidden).toBe(false)
       expect(btn('more').hidden).toBe(true)
@@ -408,7 +442,7 @@ describe('tour: behavior', () => {
       for (let i = 0; i < STEPS.length; i++) {
         seen.push(reading().title)
         expect(reading().n).toBe(`${i + 1}/${STEPS.length}`)
-        if (i < LAST) expect(reading().line).toBe(`mc_tour_${STEPS[i]}_d`)
+        if (i > 0 && i < LAST) expect(reading().line).toBe(`mc_tour_${STEPS[i]}_d`)
         if (i < LAST) btn('next').click()
       }
       expect(seen).toEqual(STEPS.map((id) => `mc_tour_${id}_t`))
@@ -437,19 +471,19 @@ describe('tour: behavior', () => {
       btn('next').click()
       btn('next').click()
       await flush()
-      expect(store.hs_tour_step).toBe(2)
+      expect(store.hs_tour_card).toBe('cmd')
       doc.getElementById('hs-mc-tour')?.remove()
       const again = await boot() // new module instance, same storage
       again.initTour()
       await flush()
       expect(stepNow()).toBe(2)
-      expect(reading().n).toBe('3/6')
+      expect(reading().n).toBe('3/7')
     })
 
     test('a saved step that is not a card starts over rather than showing a blank one', async () => {
-      for (const bad of [99, -1, 2.5, 'x', null]) {
+      for (const bad of [99, -1, 2.5, 'x', null, 'toString']) {
         doc.getElementById('hs-mc-tour')?.remove()
-        store = { hs_tour_step: bad }
+        store = { hs_tour_card: bad }
         const m = await boot()
         m.initTour()
         await flush()
@@ -464,11 +498,12 @@ describe('tour: behavior', () => {
       btn('next').click()
       btn('next').click()
       await flush()
-      expect(store.hs_tour_step).toBe(2)
+      expect(store.hs_tour_card).toBe('cmd')
       btn('done').click()
       await flush()
       expect(shown()).toBe(false)
       expect(store.hs_tour_seen).toBe(true)
+      expect('hs_tour_card' in store).toBe(false)
       expect('hs_tour_step' in store).toBe(false)
       doc.getElementById('hs-mc-tour')?.remove()
       const again = await boot()
@@ -560,7 +595,7 @@ describe('tour: behavior', () => {
       api = await boot()
       api.initTour()
       await flush()
-      expect(modAsks).toEqual([]) // five cards of plain words: no network for a row nobody can see
+      expect(modAsks).toEqual([]) // six cards before it: no network for a row nobody can see
       for (let i = 0; i < LAST; i++) btn('next').click()
       await flush()
       expect(modAsks).toEqual(['somechan'])
@@ -574,6 +609,102 @@ describe('tour: behavior', () => {
       expect(btn('more').hidden).toBe(true)
       for (let i = 0; i < LAST; i++) btn('next').click()
       expect(btn('more').hidden).toBe(false)
+    })
+  })
+
+  describe('the look card', () => {
+    const look = async (opts = {}) => {
+      const m = await boot(opts)
+      m.initTour()
+      await flush()
+      return m
+    }
+
+    test('opens first, with three rows and no arrow', async () => {
+      api = await look()
+      expect(stepNow()).toBe(0)
+      expect(doc.getElementById('hs-mc-tour-arrow')).toBeNull()
+      const shown = [...card().querySelectorAll('.hs-mc-tour-row')]
+        .filter((b) => !b.hidden)
+        .map((b) => b.dataset.tourKey)
+      expect(shown).toEqual(['hs_page_bg', 'zebra', 'fontSize'])
+    })
+
+    test('background and stripes write the same keys settings writes, both ways, live', async () => {
+      api = await look()
+      for (const key of ['hs_page_bg', 'zebra']) {
+        rowEl(key).click()
+        expect(sets.at(-1)).toEqual([key, true])
+        expect(rowEl(key).getAttribute('aria-checked')).toBe('true')
+        rowEl(key).click()
+        expect(sets.at(-1)).toEqual([key, false])
+        expect(rowEl(key).getAttribute('aria-checked')).toBe('false')
+      }
+    })
+
+    test('text size is one switch between 13px (on) and 15px (off) on the real fontSize key', async () => {
+      api = await look()
+      expect(rowEl('fontSize').getAttribute('aria-checked')).toBe('false') // 15 ships
+      rowEl('fontSize').click()
+      expect(sets.at(-1)).toEqual(['fontSize', 13])
+      expect(rowEl('fontSize').getAttribute('aria-checked')).toBe('true')
+      rowEl('fontSize').click()
+      expect(sets.at(-1)).toEqual(['fontSize', 15])
+      expect(rowEl('fontSize').getAttribute('aria-checked')).toBe('false')
+    })
+
+    test('a size that is neither (say 18) reads off, and one tap lands on 13', async () => {
+      values.fontSize = 18
+      api = await look()
+      expect(rowEl('fontSize').getAttribute('aria-checked')).toBe('false')
+      rowEl('fontSize').click()
+      expect(sets.at(-1)).toEqual(['fontSize', 13])
+    })
+
+    test('a change made in settings shows on the card', async () => {
+      api = await look()
+      values.zebra = true
+      fire('sync', { ui_settings: { oldValue: {}, newValue: { zebra: true } } })
+      await flush()
+      expect(rowEl('zebra').getAttribute('aria-checked')).toBe('true')
+    })
+
+    test('an old saved place (a number) is dropped: the tour starts at the look card', async () => {
+      for (const old of [0, 3, 5]) {
+        doc.getElementById('hs-mc-tour')?.remove()
+        store = { hs_tour_step: old }
+        const m = await boot()
+        m.initTour()
+        await flush()
+        expect(stepNow(), String(old)).toBe(0)
+        expect('hs_tour_step' in store).toBe(false)
+      }
+    })
+
+    test('people who finished the tour are not shown it again, new card or not', async () => {
+      store = { hs_tour_seen: true, hs_tour_step: 2 }
+      api = await look()
+      expect(card()).toBeNull()
+      expect(store.hs_tour_seen).toBe(true)
+    })
+
+    test('the card id is saved, so a reload resumes on the same card', async () => {
+      api = await look()
+      btn('next').click()
+      await flush()
+      expect(store.hs_tour_card).toBe('menu')
+    })
+
+    test('the arrow keys leave and come back to the look card', async () => {
+      api = await look()
+      const press = (k) =>
+        btn('next').dispatchEvent(new win.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))
+      press('ArrowRight')
+      expect(stepNow()).toBe(1)
+      press('ArrowLeft')
+      expect(stepNow()).toBe(0)
+      press('ArrowLeft')
+      expect(stepNow()).toBe(0)
     })
   })
 
@@ -709,6 +840,7 @@ describe('tour: behavior', () => {
       api.tourReopen()
       await flush()
       expect(stepNow()).toBe(0)
+      expect('hs_tour_card' in store).toBe(false)
       expect('hs_tour_step' in store).toBe(false)
     })
 
@@ -731,6 +863,9 @@ describe('tour: behavior', () => {
       api = await bootSwitches()
       const ctl = [...card().querySelectorAll('button')]
       expect(ctl.map((b) => b.className.split(' ')[0])).toEqual([
+        'hs-mc-tour-row',
+        'hs-mc-tour-row',
+        'hs-mc-tour-row',
         'hs-mc-tour-row',
         'hs-mc-tour-row',
         'hs-mc-tour-row',

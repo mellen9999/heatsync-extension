@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "ці спочатку вимкнені. клацни, щоб увімкнути"
   },
+  "mc_tour_look_t": {
+    "message": "твій вигляд. натисни, щоб спробувати"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "увімк: власний фон сайту. вимк: чорний"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "сіра смуга на кожному другому повідомленні"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "увімк: 13px як у twitch. вимк: 15px"
+  },
   "mc_tour_next": {
     "message": "далі →"
   },

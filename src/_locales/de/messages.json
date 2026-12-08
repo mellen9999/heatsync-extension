@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "diese sind am Anfang aus. klick auf einen zum Einschalten"
   },
+  "mc_tour_look_t": {
+    "message": "dein look. klick zum ausprobieren"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "an: der eigene hintergrund der seite. aus: schwarz"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "ein grauer streifen bei jeder zweiten nachricht"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "an: 13px wie twitch. aus: 15px"
+  },
   "mc_tour_next": {
     "message": "weiter →"
   },

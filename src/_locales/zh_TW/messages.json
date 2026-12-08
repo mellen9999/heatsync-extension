@@ -7461,6 +7461,18 @@
   "mc_tour_switches_t": {
     "message": "這些一開始是關的。點一下就能開啟"
   },
+  "mc_tour_look_t": {
+    "message": "你的外觀。點一下試試"
+  },
+  "mc_tour_page_bg_tip": {
+    "message": "開：網站自己的背景。關：黑色"
+  },
+  "mc_tour_zebra_tip": {
+    "message": "每隔一則訊息一道灰條"
+  },
+  "mc_tour_font_size_tip": {
+    "message": "開：像 twitch 一樣 13px。關：15px"
+  },
   "mc_tour_next": {
     "message": "下一步 →"
   },

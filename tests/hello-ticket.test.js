@@ -127,7 +127,12 @@ function viewRig(answer) {
     () => {},
     () => {},
     (m) => (m.userId ? `twitch:${m.userId}` : null),
-    { getElementById: () => (repainted.push(1), null) }, // hsMarksRepaint looks for the rows
+    {
+      getElementById: () => {
+        repainted.push(1)
+        return null
+      },
+    }, // hsMarksRepaint looks for the rows
     () => null,
     { addListener() {} },
   )

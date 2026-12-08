@@ -630,7 +630,7 @@ describe('settings registry', () => {
   test('the mention volume knob is the same 0-100 scale rules use', async () => {
     const { SETTINGS } = await import('../src/lib/settings-schema.js')
     const def = SETTINGS.find((d) => d.key === 'mentionSoundVolume')
-    expect(def.default).toBe(0.3)
+    expect(def.default).toBe(0)
     expect(def.displayScale).toBe(100)
   })
 })

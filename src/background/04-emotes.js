@@ -847,8 +847,10 @@ function ensure7TVConnection() {
         }, 60000),
       )
 
-      // Subscribe all pending emote sets
-      for (const setId of seventvPendingSubs) {
+      // Every set a channel maps to rides every socket. The pending queue alone is not enough: a
+      // socket revived by the watchdog or the give-up retry opens with the queue already spent,
+      // and sat open and heartbeating with no subscription, so no live emote ever reached it.
+      for (const setId of new Set([...seventvEmoteSetIds.values(), ...seventvPendingSubs])) {
         send7TVSubscribe(setId)
       }
       seventvPendingSubs.clear()
@@ -1949,6 +1951,12 @@ async function poll7TVEmoteSet(only) {
         if (!fetchedEmotes.has(id)) removed.push(emote)
       }
 
+      // The first look at a channel only arms it: a diff against a saved copy is catch-up, not news.
+      // A look that finds nothing arms it too — it used to wait for the first CHANGE, which then
+      // went by silent, so the first emote a streamer added while the live socket was down
+      // drew in chat and said nothing.
+      const announce = seventvPolledChannels.has(key)
+      seventvPolledChannels.add(key)
       if (added.length === 0 && removed.length === 0 && renamed.length === 0) continue
 
       log(
@@ -1973,7 +1981,7 @@ async function poll7TVEmoteSet(only) {
 
       // Only broadcast individual notifications after first successful poll this session
       // Prevents spammy "removed" notifications when diffing stale cache on startup
-      if (seventvPolledChannels.has(key)) {
+      if (announce) {
         const isBulk = added.length > 3 || removed.length > 3
         if (isBulk) {
           log(
@@ -2047,7 +2055,6 @@ async function poll7TVEmoteSet(only) {
           removed.length,
           'removed)',
         )
-        seventvPolledChannels.add(key)
       }
 
       // Broadcast full update

@@ -10,6 +10,7 @@
 ### fixed
 - **the ▼ new messages button no longer stays on screen while chat is at the bottom** — it shows only while you are scrolled up, and reaching the bottom (scroll, keys, resize, switching back to a tab) hides it and follows chat again.
 - **the feed holds your place** — scrolling up past a video or link in the feed no longer snaps you back to the top when a post, a heat change or a refresh lands.
+- **picker remembers where you were** — close it to look at chat, open it again: same tab, same search, same scroll, search box focused with the text selected so typing starts a fresh one. Picking emotes keeps the search. Per page session, nothing stored.
 - **signed out, account things say to sign in** — follow, posting, importing emotes and the like show "that needs a heatsync account: log in at heatsync.org" instead of the server's raw error.
 
 ## [1.7.188] — 2026-12-08

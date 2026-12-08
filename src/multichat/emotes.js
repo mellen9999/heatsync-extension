@@ -1192,6 +1192,7 @@ function showEmotePicker(tab = null) {
     syncPickerTabDisplay(picker)
     picker.classList.add('visible')
     syncPickerBox()
+    hsPickerMemFill(picker)
     // Now that the picker has layout, fill any chunks the IntersectionObserver
     // never got to (first open in a hidden/occluded tab — IO doesn't fire there).
     renderVisibleChunks(picker)
@@ -1200,6 +1201,7 @@ function showEmotePicker(tab = null) {
     if (pickerTab === 'youtube') renderYoutubeTab()
     if (pickerTab === 'emoji') hsOnEmojiTabShown()
     if (pickerTab === 'gifs') hsOnGifTabShown()
+    hsPickerMemLand(picker)
     attachPickerCloseHandler(picker)
     return
   }
@@ -1364,6 +1366,7 @@ function showEmotePicker(tab = null) {
   hsWireGifTab(picker)
   hsWireEmojiTab(picker)
   hsWirePickerNav(picker)
+  hsWirePickerMem(picker)
   mcEmoteUploadWire(picker)
 
   // Emote size controls
@@ -1507,6 +1510,7 @@ function showEmotePicker(tab = null) {
 
   picker.classList.add('visible')
   syncPickerBox()
+  hsPickerMemFill(picker)
   // Picker now has layout — force-fill the visible chunks so a first open in a
   // hidden/occluded tab (where the IntersectionObserver never fires) isn't blank.
   renderVisibleChunks(picker)
@@ -1522,6 +1526,7 @@ function showEmotePicker(tab = null) {
   if (pickerTab === 'youtube') renderYoutubeTab()
   if (pickerTab === 'emoji') hsOnEmojiTabShown()
   if (pickerTab === 'gifs') hsOnGifTabShown()
+  hsPickerMemLand(picker)
 
   attachPickerCloseHandler(picker)
 }

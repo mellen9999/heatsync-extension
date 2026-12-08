@@ -50,6 +50,7 @@ function rig({ paused = true, top = 0, atBottom = false, hover = false, short = 
      const isStaticTab = () => false
      const listIsChat = () => true
      const setPaused = (p) => { isScrolledUp = p; calls.paused.push(p) }
+     const canScrollUp = (el) => el.scrollHeight - el.clientHeight > 2
      ${PAUSE}
      const onScrollMaybeResume = () => calls.resume++
      const loadOlderScrollback = () => calls.older++

@@ -567,13 +567,63 @@ function pauseFollow() {
   }
   if (isScrolledUp) return
   isScrolledUp = true
+  _pausedAt = Date.now()
+  syncPill()
+}
+// The pill is on screen exactly while the reader is paused and not merely holding the pointer on
+// a thing. One writer for its text and its display, so no path can leave it behind.
+function syncPill() {
   const pill = document.getElementById('hs-mc-new-msgs')
   if (!pill) return
-  pill.innerHTML =
-    newMessageCount > 0
-      ? `<span class="hs-arrow-down">▼</span> ${t('mc_new_messages', [String(Number(newMessageCount) || 0)])}`
-      : `<span class="hs-arrow-down">▼</span> ${t('mc_resume')}`
+  if (!isScrolledUp || hoverHeld) {
+    pill.style.display = 'none'
+    return
+  }
+  const arrow = document.createElement('span')
+  arrow.className = 'hs-arrow-down'
+  arrow.textContent = '▼'
+  pill.replaceChildren(
+    arrow,
+    ` ${newMessageCount > 0 ? t('mc_new_messages', [String(Number(newMessageCount) || 0)]) : t('mc_resume')}`,
+  )
   pill.style.display = 'flex'
+}
+// A list within this many px of its end is at its end (fractional zoom / DPR leave a sub-pixel gap).
+const ATBOTTOM_PX = 2
+// A pause younger than this is the reader's own wheel-up that has not moved the list yet.
+const PAUSE_GRACE_MS = 400
+let _pausedAt = 0
+function staticTabId(id) {
+  return id === 'feed' || id === 'settings' || id === 'discover' || id === 'pinned' || id === 'modlog'
+}
+/** More to scroll than sub-pixel slack: a list that barely overflows has no "up" to read. */
+function canScrollUp(el) {
+  return el.scrollHeight - el.clientHeight > ATBOTTOM_PX
+}
+function nearBottom(el) {
+  return el.scrollHeight - el.scrollTop - el.clientHeight <= ATBOTTOM_PX
+}
+/** Back to following: the pill goes, the count is zero. */
+function resumeFollow() {
+  hoverHeld = false
+  isScrolledUp = false
+  newMessageCount = 0
+  const pill = document.getElementById('hs-mc-new-msgs')
+  if (pill) pill.style.display = 'none'
+}
+/** A pause the list is no longer in: it sits at its tail and the reader is not moving it. */
+function stalePause(el) {
+  return (
+    isScrolledUp &&
+    !hoverHeld &&
+    !!el &&
+    el.clientHeight > 0 &&
+    !staticTabId(currentTab) &&
+    !hsPaneTaken() &&
+    !isProgrammaticScroll &&
+    Date.now() - _pausedAt > PAUSE_GRACE_MS &&
+    nearBottom(el)
+  )
 }
 // Pointer resting on an emote/name/badge: the feed is frozen (isScrolledUp) but this is
 // not a reader's scroll-up, so renders during it never raise the "N new" button.
@@ -1148,12 +1198,7 @@ function createOverlay() {
       { capture: true },
     )
 
-    const isStaticTab = () =>
-      currentTab === 'feed' ||
-      currentTab === 'settings' ||
-      currentTab === 'discover' ||
-      currentTab === 'pinned' ||
-      currentTab === 'modlog'
+    const isStaticTab = () => staticTabId(currentTab)
 
     // The list holds the chat's own rows: not a top-anchored tab, and not a card, a prediction
     // or a picture over the pane. Scrolling inside one of those says nothing about the chat
@@ -1163,7 +1208,6 @@ function createOverlay() {
     // Bulletproof scroll-pause: ANY upward movement pauses chat sticky.
     // Resumes ONLY when user lands within 2px of true bottom OR clicks "new" button.
     // Prior 50px slop let small wheels/drags re-trigger auto-scroll, breaking pause.
-    const ATBOTTOM_PX = 2
     // Hover hold (below) rides the same pause. A real scroll-up while one is
     // active makes it a real pause: the button stays until the user resumes.
     let _hoverRelease = null
@@ -1171,18 +1215,14 @@ function createOverlay() {
       if (paused) {
         pauseFollow()
       } else {
-        if (isScrolledUp) {
-          isScrolledUp = false
-          newMessageCount = 0
-          newBtn.style.display = 'none'
-        }
+        if (isScrolledUp) resumeFollow()
       }
     }
 
     // A list with nothing to scroll has no "up" to read. One wheel notch on a new tab's five
     // lines paused it, and every line after that waited behind the pill.
     const pauseByScroll = (el) => {
-      if (el.scrollHeight > el.clientHeight) setPaused(true)
+      if (canScrollUp(el)) setPaused(true)
     }
 
     // Already at the bottom of the rows drawn, a wheel down moves nothing and no scroll event
@@ -1224,13 +1264,10 @@ function createOverlay() {
     // ever auto-scrolling.
     const onScrollMaybeResume = () => {
       if (isProgrammaticScroll || hsPaneTaken()) return
-      if (!_userInputScroll) return
       if (!isScrolledUp) return
+      if (!_userInputScroll && !stalePause(msgsEl)) return
       if (checkAtBottom()) {
-        hoverHeld = false
-        isScrolledUp = false
-        newMessageCount = 0
-        newBtn.style.display = 'none'
+        resumeFollow()
         resetScrollback() // back at the live tail — drop scrollback DOM
       }
     }
@@ -1471,6 +1508,10 @@ function createOverlay() {
     // a width-rewrap shifted scrollTop a few px and the geometric
     // wasAtBottom check in renderMessages flipped to false.
     const _stickyResizeObs = new ResizeObserver(() => {
+      if (isScrolledUp && stalePause(msgsEl)) {
+        resumeFollow()
+        resetScrollback()
+      }
       if (isScrolledUp) return
       if (isStaticTab()) return
       // Shared frame-coalesced pinner — see onImgLoadOrError. A direct

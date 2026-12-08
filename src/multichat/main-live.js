@@ -174,6 +174,8 @@ function _renderMessagesImpl(id, opts) {
   // (it anchors scroll itself afterward).
   // A hold whose pointer is gone paints instead of waiting for a mouseleave that never came.
   if (isScrolledUp && !opts?.bypassScrollPause) dropStaleHold()
+  // a pause the list is no longer in (it sits at its tail): follow again instead of counting
+  if (isScrolledUp && !opts?.bypassScrollPause && stalePause(msgsEl)) resumeFollow()
   if (isScrolledUp && !opts?.bypassScrollPause) {
     // Held by the pointer: nothing new is promised, the release re-renders and shows it all.
     if (hoverHeld) {
@@ -181,13 +183,7 @@ function _renderMessagesImpl(id, opts) {
       return
     }
     newMessageCount += opts?.added || 1 // a batch (the vod tab's frame) says how many rows it holds back
-    if (newBtn) {
-      const arrow = document.createElement('span')
-      arrow.className = 'hs-arrow-down'
-      arrow.textContent = '▼'
-      newBtn.replaceChildren(arrow, ` ${t('mc_new_messages', [String(Number(newMessageCount) || 0)])}`)
-      newBtn.style.display = 'flex'
-    }
+    syncPill()
     return
   }
 

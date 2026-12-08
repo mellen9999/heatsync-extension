@@ -153,7 +153,8 @@ describe('hover hold', () => {
     // the resume button and the End key share one jump
     expect(main).toMatch(/const jumpToTail = \(\) => \{\s*hoverHeld = false/)
     expect(main).toContain("newBtn.addEventListener('click', jumpToTail")
-    expect(main).toMatch(/if \(checkAtBottom\(\)\) \{\s*hoverHeld = false/)
+    expect(main).toMatch(/if \(checkAtBottom\(\)\) \{\s*resumeFollow\(\)/)
+    expect(main).toMatch(/function resumeFollow\(\) \{\s*hoverHeld = false/)
   })
 })
 

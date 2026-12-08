@@ -16,6 +16,7 @@ const endMark = "window.addEventListener('blur', leave, { passive: true, signal:
 const BLOCK = OV.slice(a, OV.indexOf(endMark, a) + endMark.length)
 const fa = OV.indexOf('function holdStillOver()')
 const BACKSTOP = OV.slice(fa, OV.indexOf('// A render asked', fa))
+const PILL = OV.slice(OV.indexOf('function pauseFollow() {'), OV.indexOf('// Pointer resting on an emote'))
 const LIVE = read('main-live.js')
 const la = LIVE.indexOf('  // A hold whose pointer is gone paints')
 const PAUSE = LIVE.slice(la, LIVE.indexOf('\n    return\n  }\n', la) + 16)
@@ -27,7 +28,7 @@ function pane() {
   win = new Window()
   const document = win.document
   document.body.innerHTML = `<div id="msgs"><div class="hs-mc-msg"><span class="hs-mc-user" id="who">someone</span>
-    <span id="text">hello</span></div></div><div id="new"></div>`
+    <span id="text">hello</span></div></div><div id="hs-mc-new-msgs"></div>`
   const renders = []
   const doc = {
     getElementById: (i) => document.getElementById(i),
@@ -52,6 +53,9 @@ function pane() {
      let _hoverEl = null, _hoverReleaseNow = null
      const isStaticTab = () => false
      let currentTab = 'live'
+     const hsPaneTaken = () => false
+     let isProgrammaticScroll = false
+     ${PILL}
      ${BACKSTOP}
      ${BLOCK}
      // the render's pause branch, as renderMessages runs it
@@ -68,7 +72,7 @@ function pane() {
      }`,
   )(
     document.getElementById('msgs'),
-    document.getElementById('new'),
+    document.getElementById('hs-mc-new-msgs'),
     win,
     doc,
     { setTimeout: (f) => f(), clearTimeout: () => {} },

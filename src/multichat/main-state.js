@@ -1239,23 +1239,18 @@ function restoreTabState(tabId) {
     })
   } else {
     isScrolledUp = true
+    _pausedAt = Date.now()
     newMessageCount = cache.newMessageCount || 0
-    if (newBtn) {
-      if (newMessageCount > 0) {
-        newBtn.replaceChildren()
-        const arrow = document.createElement('span')
-        arrow.className = 'hs-arrow-down'
-        arrow.textContent = '▼'
-        newBtn.append(arrow, ` ${t('mc_new_messages', [String(newMessageCount)])}`)
-        newBtn.style.display = 'flex'
-      } else {
-        newBtn.style.display = 'none'
-      }
-    }
+    syncPill()
     rafOrTimeout(() => {
       try {
         msgsEl.scrollTop = cache.scrollTop
       } catch {}
+      // the panel changed size while the tab was away: the saved place can be the tail
+      if (isScrolledUp && currentTab === tabId && msgsEl.clientHeight > 0 && nearBottom(msgsEl)) {
+        resumeFollow()
+        scrollMsgsToBottom(msgsEl)
+      }
     })
   }
   _tabCache.delete(tabId) // entry is now empty (children moved out); next snapshot rebuilds

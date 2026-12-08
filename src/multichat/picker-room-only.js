@@ -22,8 +22,11 @@ function mcApplyRoomOnly() {
   const bar = document.querySelector('.hs-mc-src-chips')
   if (!bar) return
   mcPaintRoomOnly(bar)
-  const q = (document.getElementById('hs-mc-emote-search')?.value || '').toLowerCase().trim()
+  const box = /** @type {HTMLInputElement|null} */ (document.getElementById('hs-mc-emote-search'))
+  const q = (box?.value || '').toLowerCase().trim()
   if (!q) return
+  // @ts-expect-error — emotes.js globals
   mcTriggerProviderSearches(mcHasExternalSource() ? q : '')
+  // @ts-expect-error — emotes.js global
   mcRerenderSearch(q)
 }

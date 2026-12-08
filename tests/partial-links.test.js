@@ -190,6 +190,16 @@ describe('linkifyPartialLinks — defanged domains', () => {
     expect(linkifyPartialLinks('rated 3 dot 5 stars')).toBe('rated 3 dot 5 stars')
   })
 
+  test('a sentence with the word dot is not a link to an english-word tld (red dot is → red.is)', () => {
+    for (const t of ['the red dot is enough to know a person is live', 'a dot to me', 'put the dot in it']) {
+      expect(linkifyPartialLinks(t)).toBe(t)
+    }
+    expect(defangedToHost('red dot is')).toBeNull()
+    // a curated tld still links with the bare word, and a bracketed dot is deliberate so any tld goes
+    expect(defangedToHost('heatsync dot org')).toBe('heatsync.org')
+    expect(defangedToHost('red (dot) is')).toBe('red.is')
+  })
+
   test('never crosses tags — emote img splits the phrase', () => {
     const html = 'heatsync <img src="x.png"> (dot) org'
     expect(linkifyPartialLinks(html)).toBe(html)

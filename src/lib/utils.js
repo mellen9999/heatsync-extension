@@ -1069,7 +1069,12 @@ const DEFANG_SPLIT_RE = new RegExp(DEFANG_SEP_SRC, 'gi')
 function defangedToHost(core) {
   const labels = String(core).split(DEFANG_SPLIT_RE).filter(Boolean)
   if (labels.length < 2) return null
-  if (!/^[a-z]{2,24}$/i.test(labels[labels.length - 1])) return null
+  const tail = labels[labels.length - 1]
+  if (!/^[a-z]{2,24}$/i.test(tail)) return null
+  // spelled with the bare word "dot" between plain words ("the red dot is enough"), only a curated TLD is a link:
+  // `is` is Iceland's, and a sentence is not a site. a bracketed dot is deliberate, so any TLD goes
+  const prose = (String(core).match(DEFANG_SPLIT_RE) || []).some((s) => /^\s+dot\s+$/i.test(s))
+  if (prose && !new RegExp(`^(?:${COMMON_TLDS})$`, 'i').test(tail)) return null
   return labels.join('.').toLowerCase()
 }
 

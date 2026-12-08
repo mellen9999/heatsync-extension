@@ -11,6 +11,7 @@
 - **the 🔥 shows on your name for everyone, even when you are not signed in** — your first line each day tells heatsync you are here.
 
 ### fixed
+- **copy message** — copies only the words: no name, channel tag or plus mark in front, also on rows that draw the name in a filled box.
 - **the ▼ new messages button no longer stays on screen while chat is at the bottom** — it shows only while you are scrolled up, and reaching the bottom (scroll, keys, resize, switching back to a tab) hides it and follows chat again.
 - **favourite emotes work signed out** — pin them on this browser; they join your account's list when you sign in.
 - **no import button when signed out** — the empty emote picker no longer offers an import that needs an account.

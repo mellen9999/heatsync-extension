@@ -3078,7 +3078,7 @@ function mcQuoteToInput(text) {
 // What sits in a row beside the message and is never part of its text. The row's own buttons
 // belong here: the thread button was missing and every copied message ended in " »".
 const MC_ROW_FURNITURE =
-  '.hs-mc-platform-badge, .hs-mc-badge, .hs-mc-time, .hs-mc-reply-ctx, .hs-mod-toolbar, .hs-mc-hover-reply, .hs-mc-hover-copy, .hs-mc-stack-collapse, .hs-mc-stack-block-all'
+  '.hs-mc-platform-badge, .hs-mc-badge, .hs-mc-time, .hs-mc-channel, .hs-mc-reply-ctx, .hs-mod-toolbar, .hs-mc-hover-reply, .hs-mc-hover-copy, .hs-mc-stack-collapse, .hs-mc-stack-block-all'
 // "copy message": the row menu and the hover ⧉ both run this (one text; the ticket marks are stripped in its walk)
 function copyRowMessage(msg) {
   return mcCopyToClipboard(_extractMcMsgText(msg), t('mc_input_message_copied'))
@@ -3087,7 +3087,10 @@ function _extractMcMsgText(msg) {
   // Walk siblings after the username link (a row with none: the whole row), gathering text nodes + emote alts.
   // textContent on the whole row leaks badge/timestamp/username junk; this
   // gives the readable body a user would expect "copy message" to produce.
-  const userEl = msg.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
+  // The words start at the message body when the row has one (name, channel tag, plus mark and a sub's
+  // system line all sit before it); a row with none starts after the name link, or at the row's start.
+  const bodyEl = msg.querySelector(':scope > .hs-mc-text, :scope > .hs-feed-body')
+  const userEl = bodyEl ? null : msg.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
   const parts = []
   // Recursive walk: a node may interleave emotes and text (e.g.
   // "<emote> Kripp, when...") inside .hs-mc-text. querySelectorAll grabbed
@@ -3112,7 +3115,7 @@ function _extractMcMsgText(msg) {
     }
     for (const child of node.childNodes) walk(child)
   }
-  let node = userEl ? userEl.nextSibling : msg.firstChild
+  let node = bodyEl || (userEl ? userEl.nextSibling : msg.firstChild)
   while (node) {
     walk(node)
     node = node.nextSibling

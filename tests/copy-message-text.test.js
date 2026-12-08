@@ -63,3 +63,21 @@ test('the hover buttons never end up in a copied line, name link or not', () => 
   bare.innerHTML = '<span class="x">sub gift</span><button class="hs-mc-hover-copy">⧉</button>'
   expect(_extractMcMsgText(bare)).toBe('sub gift')
 })
+
+test('the name, channel tag and plus mark stay out, even with the name inside a filled-row wrapper', () => {
+  const doc = new Window().document
+  const msg = doc.createElement('div')
+  msg.className = 'hs-mc-msg'
+  msg.innerHTML =
+    '<span class="hs-mc-time">12:01</span><span class="hs-mc-badge">M</span><span class="hs-name-cut"><a class="hs-mc-user">alice</a></span><span class="hs-plus">+</span><span class="hs-mc-channel">forsen</span>: <span class="hs-mc-text">gg <img alt="Kappa"> wp</span>'
+  expect(_extractMcMsgText(msg)).toBe('gg Kappa wp')
+})
+
+test('a stack copies as its words in order, with no name', () => {
+  const doc = new Window().document
+  const msg = doc.createElement('div')
+  msg.className = 'hs-mc-msg'
+  msg.innerHTML =
+    '<a class="hs-mc-user">bob</a>: <span class="hs-mc-text"><span class="hs-mc-emote-wrapper"><img alt="base"><img alt="over1"><img alt="over2"><button class="hs-mc-stack-collapse">x</button></span> hi</span>'
+  expect(_extractMcMsgText(msg)).toBe('base over1 over2 hi')
+})

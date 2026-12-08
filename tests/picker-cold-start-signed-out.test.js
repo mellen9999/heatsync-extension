@@ -18,7 +18,12 @@ const ask = (auth, opts, { host = 'www.twitch.tv', kind = 'channel' } = {}) =>
     'parseYoutubeChannelType',
     'getCurrentChannel',
     `${FN}\nreturn emoteColdStartChannel`,
-  )(auth, { hostname: host, pathname: '/x', search: '' }, () => kind, () => 'somechannel')(opts)
+  )(
+    auth,
+    { hostname: host, pathname: '/x', search: '' },
+    () => kind,
+    () => 'somechannel',
+  )(opts)
 
 describe('picker cold start', () => {
   test('signed in it offers the import for the room', () => expect(ask(true, {})).toBe('somechannel'))

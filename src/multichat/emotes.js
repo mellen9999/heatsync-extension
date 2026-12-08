@@ -985,8 +985,7 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
 function emoteColdStartChannel(opts) {
   if (opts?.search || hsAuthToken === false) return ''
   const onVideo =
-    location.hostname.includes('youtube.com') &&
-    parseYoutubeChannelType(location.pathname, location.search) === 'video'
+    location.hostname.includes('youtube.com') && parseYoutubeChannelType(location.pathname, location.search) === 'video'
   return (!onVideo && getCurrentChannel()) || ''
 }
 

@@ -85,7 +85,12 @@ describe('device follows asked about at the public route', () => {
     w.setInit(true)
     await w.pollFollowedLive()
     expect(w.count()).toBe(2)
-    expect(w.snap().map((s) => s.key).sort()).toEqual(['kick:foo-bar', 'twitch:shroud'])
+    expect(
+      w
+        .snap()
+        .map((s) => s.key)
+        .sort(),
+    ).toEqual(['kick:foo-bar', 'twitch:shroud'])
     expect(w.r.toasts.map((t) => t.join(':')).sort()).toEqual(['kick:foo-bar', 'twitch:shroud'])
     expect(w.r.announced.sort()).toEqual(['kick:foo-bar', 'twitch:shroud'])
   })

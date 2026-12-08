@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.187] — 2026-12-08
+
+### fixed
+- **whispers read cyan** — the inline whisper row is cyan whether you sent it or received it.
+- **"the red dot is" is a sentence** — the word dot between plain words no longer turns into a link; only real domains do.
+
 ## [1.7.186] — 2026-12-07
 
 ### fixed

@@ -155,8 +155,7 @@ function key(input, k, extra = {}) {
 }
 
 const mod = await import(`../src/multichat/picker-nav.js?t=${Date.now()}`)
-const { hsPickerNavTarget, hsPickerKey, hsPickerSelect, hsPickerGridChanged, hsWirePickerNav } =
-  mod
+const { hsPickerNavTarget, hsPickerKey, hsPickerSelect, hsPickerGridChanged, hsWirePickerNav } = mod
 const { attachPickerCloseHandler, closeEmotePickerPanel, detachPickerCloseHandlers } = mod
 
 let grid

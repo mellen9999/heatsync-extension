@@ -363,7 +363,6 @@ declare const hsOwnCwHiddenCat: typeof import('../../src/multichat/emotes.js').h
 declare const hsPaintRender: typeof import('../../src/multichat/paints.js').hsPaintRender
 declare const hsPaintUidOfMsg: typeof import('../../src/multichat/paints.js').hsPaintUidOfMsg
 declare const hsPersonalOf: typeof import('../../src/content/native-emote-law.js').hsPersonalOf
-declare const hsPickerFocusSearch: typeof import('../../src/multichat/picker-nav.js').hsPickerFocusSearch
 declare const hsPickerGridChanged: typeof import('../../src/multichat/picker-nav.js').hsPickerGridChanged
 declare const hsPickerKey: typeof import('../../src/multichat/picker-nav.js').hsPickerKey
 declare const hsPickerNavTarget: typeof import('../../src/multichat/picker-nav.js').hsPickerNavTarget

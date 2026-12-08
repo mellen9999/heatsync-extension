@@ -8882,11 +8882,11 @@ async function sendMessage(retry) {
   const addHold = emoteAddHold(autoAdded)
   if (addHold) await addHold
 
-  // Signed out of heatsync: the line's picks are filed with the server first (capped, never blocking the composer, which
-  // is clear already) and each leg's line ends with the ticket it hands back; every reader draws the picks from it. A
-  // refusal or a timeout sends the line plain. Signed in, nothing here runs. The tracked and echo text stay clean.
-  const ticketRefs = handoff ? undefined : signedOutTicketRefs(shipped)
-  const ticket = handoff ? (retry.ticket ?? null) : ticketRefs ? await registerEmoteTicket(ticketRefs) : null
+  // Signed out of heatsync: the line's picks (or, on the day's first line with none, a hello) are filed with the server
+  // first (capped, never blocking the composer, which is clear already) and each leg's line ends with the ticket it hands
+  // back; every reader draws the picks from it, and the flame for a hello. A refusal or a timeout sends the line plain. Signed in, nothing here runs. The tracked and echo text stay clean.
+  const legs = { twitch: sendToTwitch, kick: sendToKick, youtube: sendToYoutube }
+  const ticket = handoff ? (retry.ticket ?? null) : await signedOutTicket(shipped, legs)
   const twitchWire = ticketedWire(twitchText, ticket, 'twitch')
   const kickWire = ticketedWire(shipped.wire.kick ?? restText, ticket, 'kick')
   const ytWire = ticketedWire(ytText, ticket, 'youtube')

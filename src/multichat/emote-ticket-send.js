@@ -6,7 +6,12 @@
 // Never blocks and never fails a send: the register is capped at TICKET_REGISTER_MS, and a refusal, a timeout or a
 // 429 sends the line plain, as it went before. Signed in is untouched (no ticket: the server stamps the line).
 //
-// No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); hsAuthToken, lawStored,
+// The hello ticket: a person signed out who sends no pick still shows up as a heatsync user. The first line they send
+// each day (per chat identity they send as) carries a ticket with no picks (POST body {refs: {}, hello: true}); the
+// server answers it 200 {refs: {}} and every viewer draws the flame on their name. A line with picks carries a ticket
+// already, so it counts as the day's hello.
+//
+// No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); hsAuthToken, lawStored, api,
 // safeSendMessage and CHAT_MAX_LEN (send-targets.js) are bundle globals, as are the lib's parseTicketId,
 // withTicket and TICKET_UNITS.
 
@@ -15,6 +20,9 @@ const TICKET_KEEP_MS = 90 * 60_000 // under the server's 2h
 /** refs (as JSON) -> { at, ask: Promise<number|null> } */
 const ticketAsks = new Map()
 const TICKET_MAX_REFS = 40
+
+const HELLO_DAY_KEY = 'hs_hello_day' // { "<platform>:<name>": "YYYY-MM-DD" } in chrome.storage.local
+const HELLO_DAY_MAX = 12
 
 /** true only when the login is KNOWN gone (hsAuthToken === false), never while it is still being read (null) */
 function hsSignedOutKnown() {
@@ -43,10 +51,10 @@ function ticketRefsOf(shipped) {
  * number, or null when the server said no, did not answer in time, or answered with something that is no ticket.
  * @returns {Promise<number|null>}
  */
-async function registerEmoteTicket(refs) {
+async function registerEmoteTicket(refs, extra) {
   // The ask outlives the wait: its late answer is the next line's ticket for these picks (the server holds it 2h), and a
   // repeat while it is in flight joins it. A refusal is dropped, so the next line asks again.
-  const key = JSON.stringify(refs)
+  const key = JSON.stringify(refs) + (extra ? JSON.stringify(extra) : '')
   let held = ticketAsks.get(key)
   if (!held || Date.now() - held.at > TICKET_KEEP_MS) {
     const ask = safeSendMessage({
@@ -54,7 +62,7 @@ async function registerEmoteTicket(refs) {
       path: '/api/emote-tickets',
       method: 'POST',
       auth: false,
-      body: { refs },
+      body: { refs, ...extra },
     })
       .then((res) => (res?.ok === false ? null : parseTicketId(res?.data?.id ?? res?.id)))
       .catch(() => null)
@@ -74,14 +82,6 @@ async function registerEmoteTicket(refs) {
 }
 
 /**
- * The refs to file for this send, or undefined: only when signed out (known), and only when the line has picks.
- * Sync, so a send with nothing to file never waits.
- */
-function signedOutTicketRefs(shipped) {
-  return hsSignedOutKnown() ? ticketRefsOf(shipped) : undefined
-}
-
-/**
  * `wire` as one platform's line with the ticket on its end (before a dup-bypass char, inside a /me wrapper), or `wire`
  * as it is when there is no ticket or the line has no room for it under the platform's cap.
  * @param {string} wire
@@ -91,4 +91,62 @@ function signedOutTicketRefs(shipped) {
 function ticketedWire(wire, ticket, platform) {
   if (ticket === null || ticket === undefined) return wire
   return wire.length + TICKET_UNITS <= CHAT_MAX_LEN[platform] ? withTicket(wire, ticket) : wire
+}
+
+/** the chat identities a line goes out as: ['twitch:name', ...], one per leg being sent to */
+function helloIdentities(legs) {
+  const out = []
+  for (const p of ['twitch', 'kick', 'youtube']) {
+    if (legs?.[p]) out.push(`${p}:${(typeof selfNamesFor === 'function' && selfNamesFor(p)[0]) || ''}`)
+  }
+  return out
+}
+
+// the promise-returning storage (api is the browser alias: firefox's chrome.* is callback-only)
+const helloStore = () => (typeof api !== 'undefined' ? api : chrome).storage.local
+const helloToday = () => new Date().toISOString().slice(0, 10)
+
+async function helloStamps() {
+  try {
+    const got = await helloStore().get(HELLO_DAY_KEY)
+    const v = got?.[HELLO_DAY_KEY]
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {}
+  } catch (_) {
+    return {}
+  }
+}
+
+/** file a hello with the server: the ticket number, or null (refused, slow, no answer). Shares the pick path's wait. */
+const registerHelloTicket = () => registerEmoteTicket({}, { hello: true })
+
+/** the line has gone out with a ticket: every identity it went as has said hello today */
+async function noteHelloSent(ids, stamps) {
+  try {
+    const next = { ...stamps }
+    for (const id of ids) next[id] = helloToday()
+    // keep the newest few: a person sends as a handful of identities
+    const keep = Object.entries(next)
+      .sort((a, b) => (a[1] < b[1] ? 1 : -1))
+      .slice(0, HELLO_DAY_MAX)
+    await helloStore().set({ [HELLO_DAY_KEY]: Object.fromEntries(keep) })
+  } catch (_) {}
+}
+
+/**
+ * The ticket for a signed-out send (null at once when signed in or not yet known): this line's picks when it has any, else a hello
+ * when an identity it goes as has not said hello today, else null. Never throws, never waits past the register cap.
+ * @param {{refs?: object, picked?: string[]}} shipped
+ * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} legs
+ * @returns {Promise<number|null>}
+ */
+async function signedOutTicket(shipped, legs) {
+  if (!hsSignedOutKnown()) return null
+  const ids = helloIdentities(legs)
+  const stamps = await helloStamps()
+  const refs = ticketRefsOf(shipped)
+  const due = ids.some((id) => stamps[id] !== helloToday())
+  if (!refs && !due) return null
+  const ticket = refs ? await registerEmoteTicket(refs) : await registerHelloTicket()
+  if (ticket !== null) await noteHelloSent(ids, stamps)
+  return ticket
 }

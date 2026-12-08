@@ -636,9 +636,12 @@ describe('signed out of heatsync: the line ends with its emote ticket on every l
     expect(r.wire.twitch).toEqual(['gg okayga'])
   })
 
-  test('a line with no picks files nothing and carries no ticket', async () => {
+  test('a line with no picks and a hello already said today files nothing and carries no ticket', async () => {
     const { r, calls } = rigOut(ok)
     r.scope.lawShip = (text) => ({ wire: { kick: text }, refs: undefined })
+    const day = new Date().toISOString().slice(0, 10)
+    const stamp = { 'twitch:': day, 'kick:': day, 'youtube:': day }
+    r.scope.api = { storage: { local: { get: async () => ({ hs_hello_day: stamp }), set: async () => {} } } }
     await r.submit('just words')
     await flush()
     expect(calls.filter((m) => m.type === 'api_fetch')).toEqual([])

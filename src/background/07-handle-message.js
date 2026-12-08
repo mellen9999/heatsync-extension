@@ -2434,6 +2434,8 @@ async function handleMessage(message, sender, sendResponse) {
       const erroredKeys = []
       // Per-key emote-inventory version from the batch reply (absent on old servers)
       const versOut = {}
+      // Keys the server says use heatsync (present), from the batch or a fresh cache hit
+      const presentOut = {}
       // Cache hits inside this background instance (cross-tab dedupe). 6h TTL.
       // Per-name perma is enforced on the content side via mergeSenderEmotes.
       if (!globalThis.__senderEmoteCache) globalThis.__senderEmoteCache = new Map()
@@ -2470,6 +2472,7 @@ async function handleMessage(message, sender, sendResponse) {
       let hsBatch = {}
       let _hsBatchErrored = false
       let hsVers = {}
+      let hsPresent = {}
       if (_missKeys.length) {
         // Send platform-prefixed keys (e.g. twitch:12345, kick:username) so the server
         // can resolve all platforms. Response is keyed by the same prefixed strings.
@@ -2489,6 +2492,8 @@ async function handleMessage(message, sender, sendResponse) {
         // cache with an empty set) from a legit empty response.
         hsBatch = hb === SENDER_FETCH_ERR ? {} : hb?.sets || {}
         hsVers = hb === SENDER_FETCH_ERR ? {} : hb?.vers || {}
+        // keys that use heatsync, set or not (absent on old servers and when none)
+        hsPresent = hb === SENDER_FETCH_ERR ? {} : hb?.present || {}
         if (hb === SENDER_FETCH_ERR || !hb?.sets) _hsBatchErrored = true
       }
       await Promise.all(
@@ -2497,6 +2502,7 @@ async function handleMessage(message, sender, sendResponse) {
           if (cacheFresh(hit)) {
             result[key] = hit.emotes
             if (hit.ver != null) versOut[key] = hit.ver
+            if (hit.present) presentOut[key] = true
             return
           }
           const colon = key.indexOf(':')
@@ -2591,9 +2597,12 @@ async function handleMessage(message, sender, sendResponse) {
           // not) cache normally; cacheFresh picks the TTL by emptiness.
           const ver = hsVers[key]
           if (ver != null) versOut[key] = ver
+          const present = hsPresent[key] === true
+          if (present) presentOut[key] = true
           if (!_hsBatchErrored) {
             // A late stale reply must not overwrite a newer cached set
-            if (!(ver != null && cache.get(key)?.ver > ver)) cache.set(key, { emotes: collected, ts: Date.now(), ver })
+            if (!(ver != null && cache.get(key)?.ver > ver))
+              cache.set(key, { emotes: collected, ts: Date.now(), ver, present })
             // LRU evict: keep most-recent 500.
             if (cache.size > 500) cache.delete(cache.keys().next().value)
           } else {
@@ -2602,7 +2611,7 @@ async function handleMessage(message, sender, sendResponse) {
           result[key] = collected
         }),
       )
-      sendResponse({ emotes: result, errored: erroredKeys, vers: versOut })
+      sendResponse({ emotes: result, errored: erroredKeys, vers: versOut, present: presentOut })
     })()
     return true
   } else if (message.type === 'get_bulk_badges') {

@@ -8,6 +8,7 @@
 - the welcome tour starts with your look: background, stripes, text size
 - **went-live toasts and the live badge without an account** — the people you follow on this browser are checked for live, same toasts and same picks as signed in.
 - **import your twitch follows without an account** — "import follows from twitch" uses the twitch login already in your browser and keeps the people who are on heatsync (up to 200).
+- **the 🔥 shows on your name for everyone, even when you are not signed in** — your first line each day tells heatsync you are here.
 
 ### fixed
 - **the ▼ new messages button no longer stays on screen while chat is at the bottom** — it shows only while you are scrolled up, and reaching the bottom (scroll, keys, resize, switching back to a tab) hides it and follows chat again.

@@ -1,22 +1,21 @@
 # changelog
 
-## [Unreleased]
+## [1.7.192] — 2026-12-09
 
-### removed
-- **no more reading twitch whispers with your twitch.tv login** — heatsync no longer borrows your twitch web session to listen for whispers. whispers now arrive through heatsync.org: link them once at heatsync.org (settings, whispers) and they show here like before.
-
-### fixed
-- **following on twitch and kick works again, and says so when it doesn't** — the twitch follow had been silently refused since july; it now goes through. if twitch or kick says no you get one short note ("followed, but twitch said no: ..."), never a quiet "following". signed out, a follow is also sent to twitch and kick through the login your browser already has (kept on this device as before). the menu and card count someone you already follow on twitch as followed, a youtube chatter you follow can be unfollowed, and /follow in a kick room follows the kick person.
+### added
+- **the flame on kick and youtube** — a heatsync user's name wears the flame on kick and youtube rows too, matched by their own kick or youtube account (never by a same name on another platform). a picked badge still takes its place.
 
 ### changed
 - **the check-in also says whether a follow reached twitch or kick** — one closed word per outcome (worked, waiting, refused), never which channel or whose, on the check-in that already goes out. same switch as the rest of it (system, privacy, "count this install"); off, it sends nothing. it is how a broken follow gets noticed in a day, not five months.
 - **post without an account** — signed out, a feed post, /op, /re, quote mode and "op to feed" go out as Anonymous (`##secret` for a tripcode). too fast says how long to wait.
 
-### added
-- **the flame on kick and youtube** — a heatsync user's name wears the flame on kick and youtube rows too, matched by their own kick or youtube account (never by a same name on another platform). a picked badge still takes its place.
-
 ### fixed
+- **following on twitch and kick works again, and says so when it doesn't** — the twitch follow had been silently refused since july; it now goes through. if twitch or kick says no you get one short note ("followed, but twitch said no: ..."), never a quiet "following". signed out, a follow is also sent to twitch and kick through the login your browser already has (kept on this device as before). the menu and card count someone you already follow on twitch as followed, a youtube chatter you follow can be unfollowed, and /follow in a kick room follows the kick person.
 - **a reply to a line you can't send on isn't lost** — answering a kick line while signed out of kick (or any platform you can't send on) goes out on the platform you can send on, as a plain line that starts with their @name, and says where it went and why.
+- **a kick channel guessed from a twitch name is only kept if it is a real streamer** — a tab no longer talks into a parked kick name that happens to match (it has never streamed and is not verified); a kick channel you typed is always kept.
+
+### removed
+- **no more reading twitch whispers with your twitch.tv login** — heatsync no longer borrows your twitch web session to listen for whispers. whispers now arrive through heatsync.org: link them once at heatsync.org (settings, whispers) and they show here like before.
 
 ## [1.7.191] — 2026-12-09
 

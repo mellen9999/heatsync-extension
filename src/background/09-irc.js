@@ -415,9 +415,6 @@ function bgIrcRingPut(ch, value) {
 function bgIrcRingGet(ch) {
   return bgIdbGet(BG_IDB_RINGS, ch)
 }
-function bgIrcRingDelete(ch) {
-  return bgIdbDelete(BG_IDB_RINGS, ch)
-}
 
 async function bgIrcRestoreFromStorage() {
   if (BG_IRC.storageRestored) return

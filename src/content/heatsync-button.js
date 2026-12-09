@@ -50,7 +50,6 @@
       ['youtube.com', 'overlay-youtube'],
     ]
     const PANEL_ID = 'heatsync-panel'
-    const _API_URL = 'https://heatsync.org'
 
     // bidi direction for the user's locale — resolved per-mount so manual locale override applies
     function HS_BTN_DIR() {
@@ -167,7 +166,6 @@
       history: false,
       discover: false,
     }
-    const _isOffline = false
     const usingCachedData = {
       channel: false,
       global: false,
@@ -2417,9 +2415,6 @@
       return getResolutionUrl(getAnimatedUrl(e.url), size)
     }
 
-    // Render the emote grid based on current tab and search
-    const _renderBatchTimeout = null
-
     // Check if emote is in user's inventory
     function isInInventory(emote) {
       if (!inventoryEmotesCache || inventoryEmotesCache.length === 0) return false
@@ -2712,8 +2707,6 @@
       function createEmoteElement(e, index) {
         const wrap = document.createElement('div')
         const providerClass = getProviderClass(e.provider)
-        const _inInventory = isInInventory(e)
-        const _isGlobal = currentTab === 'global'
 
         wrap.className = `heatsync-emote-wrap ${providerClass}`
         wrap.style.minWidth = '32px'

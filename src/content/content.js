@@ -5592,7 +5592,6 @@
       // Find base: check if previous emote is in a stack, otherwise use it directly as base
       const existingStack = prevElement.closest('.heatsync-emote-stack')
       const baseElement = existingStack ? null : prevElement
-      const _targetStack = existingStack || null
 
       // Check adjacency - only whitespace should separate them
       const checkElement = existingStack || prevElement

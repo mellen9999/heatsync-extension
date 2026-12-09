@@ -2230,10 +2230,8 @@
     document.addEventListener(
       'click',
       (e) => {
-        // Debug: log all clicks to see structure
         const target = e.target
         const parent = target.parentElement
-        const _grandparent = parent?.parentElement
 
         // CRITICAL: Ignore clicks inside heatsync panel (import button, settings, etc)
         if (target.closest('#heatsync-panel') || target.closest('.heatsync-panel')) {

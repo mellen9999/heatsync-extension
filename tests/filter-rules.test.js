@@ -582,24 +582,59 @@ test('regex: a pattern that is slow on the first 256 characters is answered from
   expect(withClock(5, () => evaluateFilterRules(makeMsg({ text: late.slice(-200) })).hide)).toBe(true)
 })
 
-test('regex: three loops over the same characters, on the real clock: the line built for it costs what it always did', () => {
-  // gets past the compile guard (it is not exponential): 28 characters of it are quick
-  compileFilterRules([rule({ match: { type: 'regex', value: 'a*a*a*b' }, action: 'hide' })])
-  const text = 'a'.repeat(500)
+// which lengths a regex was run on while `fn` ran (the spy sees only this source)
+function lengthsRun(source, fn) {
   const ran = []
   const real = RegExp.prototype.test
   RegExp.prototype.test = function (s) {
-    if (this.source === 'a*a*a*b') ran.push(String(s).length)
+    if (this.source === source) ran.push(String(s).length)
     return real.call(this, s)
   }
-  let hide
   try {
-    hide = evaluateFilterRules(makeMsg({ text })).hide
+    fn()
   } finally {
     RegExp.prototype.test = real
   }
-  expect(hide).toBe(false)
-  expect(ran).toEqual([256])
+  return ran
+}
+
+// gets past the compile guard (it is not exponential): 28 characters of it are quick
+const THREE_LOOPS = 'a*a*a*b'
+
+test('regex: three loops over the same characters: slow on the head, so the rest is not run', () => {
+  compileFilterRules([rule({ match: { type: 'regex', value: THREE_LOOPS }, action: 'hide' })])
+  const text = 'a'.repeat(500)
+  // the clock says the head took longer than the budget: answered from it, never run on 500
+  const slow = lengthsRun(THREE_LOOPS, () => {
+    expect(withClock(5, () => evaluateFilterRules(makeMsg({ text })).hide)).toBe(false)
+  })
+  expect(slow).toEqual([256])
+  // the clock says it was quick: the whole line is read
+  const quick = lengthsRun(THREE_LOOPS, () => {
+    withClock(0, () => evaluateFilterRules(makeMsg({ text })))
+  })
+  expect(quick).toEqual([256, 500])
   // and a line it matches at once is read whole
   expect(evaluateFilterRules(makeMsg({ text: `${'x'.repeat(300)}aab` })).hide).toBe(true)
+})
+
+// The proof that the 256 head is worth having: this line's cost grows with the cube of its input
+// (doubling the text is about 8x, where linear would be 2x; 512 itself costs seconds, so 128 and
+// 256 stand in). Compared in one process against its own
+// baseline, best of several runs after a warmup, so a slow or busy runner moves both sides.
+test('regex: three loops over the same characters cost grows much faster than the line', () => {
+  const re = new RegExp(THREE_LOOPS)
+  const best = (n) => {
+    const s = 'a'.repeat(n)
+    let min = Infinity
+    for (let i = 0; i < 5; i++) {
+      const t = performance.now()
+      re.test(s)
+      min = Math.min(min, performance.now() - t)
+    }
+    return min
+  }
+  best(128)
+  best(256)
+  expect(best(256) / best(128)).toBeGreaterThan(3.5)
 })

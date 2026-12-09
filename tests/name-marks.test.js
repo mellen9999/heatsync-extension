@@ -133,7 +133,7 @@ describe('wiring', () => {
   })
   test('twitch rows carry the marks span after the badges, before the avatar', () => {
     const m = mainSource()
-    expect(m).toContain("plat === 'twitch' ? hsMarksRowHtml(")
+    expect(m).toMatch(/plat === 'twitch'\s*\?\s*hsMarksRowHtml\(/)
     expect(m).toContain('${badges}${marksHtml}${avatarHtml}')
   })
   test('three switches, on by default', () => {

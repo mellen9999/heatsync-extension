@@ -18,6 +18,10 @@ import { ONE_PX_PNG, PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, unt
  *  2. ENTER in row mode (alt+r) does the same, and the mode line says so.
  *  3. The ROW MENU leads with "go to line", and it does the same.
  */
+// the empty right end of the row, left of the hover ⧉ (20px wide, 2px in): once the hover switch has loaded the
+// button sits at the far edge and is its own click (copy), so the edge itself is not "empty"
+const GAP = 60
+
 export async function mentionJumpCheck() {
   console.log('\n── a mention goes to the line it was said in ──')
   const irc = startMockIrc()
@@ -140,12 +144,12 @@ export async function mentionJumpCheck() {
     }
 
     // ── 1. a click ──────────────────────────────────────────────────────────
-    // on the empty right end of the line: the name, the @name and a link are their own click
+    // on the empty right end of the line: the name, the @name, a link and the hover ⧉ are their own click
     const clickRowGap = async () => {
       const row = await p.waitForSelector('#hs-mc-messages > .hs-mc-msg', { timeout: 5000 })
       const box = await row.boundingBox()
       if (!box) fail('the mention row has no box to click')
-      await p.mouse.click(box.x + box.width - 14, box.y + box.height / 2)
+      await p.mouse.click(box.x + box.width - GAP, box.y + box.height / 2)
     }
     await goMentions()
     await clickRowGap()
@@ -166,7 +170,7 @@ export async function mentionJumpCheck() {
       const row = await p.waitForSelector('#hs-mc-messages > .hs-mc-msg', { timeout: 5000 })
       const box = await row.boundingBox()
       if (!box) fail('the mention row has no box to click')
-      await p.mouse.click(box.x + box.width - 14, box.y + box.height / 2, { button: 'right' })
+      await p.mouse.click(box.x + box.width - GAP, box.y + box.height / 2, { button: 'right' })
     }
     await p.waitForSelector('#hs-mc-msg-ctx', { timeout: 5000 })
     const first = await p.evaluate(

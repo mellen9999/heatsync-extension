@@ -38,6 +38,7 @@ import { kickModCheck } from './render/kick-mod'
 import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
 import { mentionJumpCheck } from './render/mention-jump'
+import { copyMessageCheck } from './render/copy-message'
 import { mentionRulesPreviewCheck } from './render/mention-rules'
 import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
@@ -143,6 +144,10 @@ try {
   // key, a tab's "move" items, and the screen reader modes. All of it is focus,
   // paint and key handling — nothing a grep of the source can vouch for.
   await section('rowKeysCheck', () => rowKeysCheck())
+
+  // ── copy message: the hover ⧉ and the row menu put a line's words on the clipboard ──
+  // Read back from the real clipboard on real rows (plain, emotes, filled, reply, kick, youtube).
+  await section('copyMessageCheck', () => copyMessageCheck())
 
   // ── a mention goes to the line it was said in ────────────────────────────
   // Click, Enter in row mode and the row menu each open the room's tab with the line scrolled

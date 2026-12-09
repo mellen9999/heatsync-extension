@@ -81,3 +81,12 @@ test('a stack copies as its words in order, with no name', () => {
     '<a class="hs-mc-user">bob</a>: <span class="hs-mc-text"><span class="hs-mc-emote-wrapper"><img alt="base"><img alt="over1"><img alt="over2"><button class="hs-mc-stack-collapse">x</button></span> hi</span>'
   expect(_extractMcMsgText(msg)).toBe('base over1 over2 hi')
 })
+
+test('what sits after the body (a media tag, reactions, a sticker) is not the words', () => {
+  const doc = new Window().document
+  const msg = doc.createElement('div')
+  msg.className = 'hs-mc-msg'
+  msg.innerHTML =
+    '<a class="hs-mc-user">bob</a>: <span class="hs-feed-body">a post</span> <span class="hs-feed-media-tag">[img]</span><span class="hs-feed-reactions">+1 3</span>'
+  expect(_extractMcMsgText(msg)).toBe('a post')
+})

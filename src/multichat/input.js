@@ -3090,7 +3090,7 @@ function _extractMcMsgText(msg) {
   // The words start at the message body when the row has one (name, channel tag, plus mark and a sub's
   // system line all sit before it); a row with none starts after the name link, or at the row's start.
   const bodyEl = msg.querySelector(':scope > .hs-mc-text, :scope > .hs-feed-body')
-  const userEl = bodyEl ? null : msg.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
+  const userEl = msg.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
   const parts = []
   // Recursive walk: a node may interleave emotes and text (e.g.
   // "<emote> Kripp, when...") inside .hs-mc-text. querySelectorAll grabbed
@@ -3103,23 +3103,20 @@ function _extractMcMsgText(msg) {
       return
     }
     if (node.nodeType !== 1) return
-    const cls = node.classList
     if (node.matches(MC_ROW_FURNITURE)) return
     if (node.tagName === 'IMG') {
       if (node.alt) parts.push(node.alt)
       return
     }
-    if (cls?.contains('hs-mc-emoji')) {
+    if (node.classList?.contains('hs-mc-emoji')) {
       parts.push(node.textContent || '')
       return
     }
     for (const child of node.childNodes) walk(child)
   }
-  let node = bodyEl || (userEl ? userEl.nextSibling : msg.firstChild)
-  while (node) {
-    walk(node)
-    node = node.nextSibling
-  }
+  // the body alone: a feed post's media tag and reactions, a sticker, sit after it and are not the words
+  if (bodyEl) walk(bodyEl)
+  else for (let node = userEl ? userEl.nextSibling : msg.firstChild; node; node = node.nextSibling) walk(node)
   const text = parts
     .join(' ')
     .replace(/\s+/g, ' ')

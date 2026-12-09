@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.7.190] — 2026-12-08
+
+### fixed
+- **kick refusals say kick's reason** — when kick turns a message down you see its own words, and "links are off in this chat" when that is why.
+- a line with an emote ticket is resent as plain text once when kick answers 400.
+- two copies of the same animated emote play in step, even when its emote list doesn't say it's animated.
+- **copy message** on a feed post copies only the post's words.
+
 ## [1.7.189] — 2026-12-08
 
 ### added

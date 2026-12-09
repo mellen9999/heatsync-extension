@@ -2451,7 +2451,17 @@ async function hsFollowFromMenu(username, platform, ids = {}) {
     showToast(msg, 'error')
     return
   }
-  pcToggleFollow(id, username, !!(p?.relationship?.youFollow || p?.relationship?.isFollowing))
+  let following = pcRelFollowing(p?.relationship) || hsFollowingPeek(username, platform)
+  // no profile (a youtube chatter nobody followed yet resolves to a bare id): read the state by id,
+  // or the toggle always says follow and the person can never be unfollowed
+  if (!p?.relationship) {
+    if (hsLocalFollowMode()) following = hsLocalFollowing(id)
+    else {
+      const fs = await apiFetch(`/api/user/${encodeURIComponent(id)}/follow-status`, { auth: true }).catch(() => null)
+      following = !!(fs?.data?.following ?? fs?.following)
+    }
+  }
+  pcToggleFollow(id, username, following)
 }
 
 async function hsBlockFromMenu(username, platform) {
@@ -2508,7 +2518,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // that posts it, answers it or acts on it in a room it is not in (reply: rowReplyState)
   const replay = !!msg?.dataset?.hsReplay
   const rel = hsRelPeek(username, platform)?.relationship || null
-  const youFollow = !!(rel?.youFollow || rel?.isFollowing)
+  const youFollow = hsFollowingPeek(username, platform)
   const youBlock =
     !!(rel?.youBlock || rel?.isBlocked) ||
     (typeof isUserBlocked === 'function'
@@ -6800,7 +6810,9 @@ async function handleSlashCommand(text, input) {
       showToast(t('mc_input_not_ready'), 'error')
       return true
     }
-    const ri = await resolveIdentity(u, {})
+    // the room's own platform: a bare name in a kick room is the kick person, not a twitch namesake
+    const roomPlat = followRoomPlatform()
+    const ri = await resolveIdentity(u, roomPlat ? { platform: roomPlat } : {})
     const p = ri?.profile
     const id = p?.id || p?.userId
     if (!id) {
@@ -6816,7 +6828,7 @@ async function handleSlashCommand(text, input) {
       }
       return true
     }
-    const yf = !!(p.relationship?.youFollow || p.relationship?.isFollowing)
+    const yf = pcRelFollowing(p.relationship) || hsFollowingPeek(u, roomPlat)
     const wantFollow = cmd === 'follow'
     if (wantFollow && yf) {
       showToast(t('mc_input_already_following', [u]), 'error')

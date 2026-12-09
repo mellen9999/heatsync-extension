@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "cofnięcie obserwacji kick w kolejce — zsynchronizuje się po zalogowaniu na kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "obserwowany, ale $PLATFORM$ odmówił: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "obserwowanie cofnięte, ale $PLATFORM$ odmówił: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "obserwacja twitch w kolejce — zsynchronizuje się przy następnym otwarciu twitch.tv"
   },

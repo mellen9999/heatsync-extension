@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "arrêt de suivi kick en file — synchro à ta connexion à kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "suivi, mais $PLATFORM$ a refusé : $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "désabonné, mais $PLATFORM$ a refusé : $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "suivi twitch en file — synchro à ta prochaine ouverture de twitch.tv"
   },

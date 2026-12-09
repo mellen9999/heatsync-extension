@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "zrušení sledování na kick ve frontě — synchronizuje se po přihlášení na kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "sledováno, ale $PLATFORM$ odmítl: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "sledování zrušeno, ale $PLATFORM$ odmítl: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "sledování na twitch ve frontě — synchronizuje se při příštím otevření twitch.tv"
   },

@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "oprire urmărire kick la coadă — se sincronizează când te conectezi pe kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "urmărit, dar $PLATFORM$ a refuzat: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "nu mai este urmărit, dar $PLATFORM$ a refuzat: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "urmărire twitch la coadă — se sincronizează data viitoare când deschizi twitch.tv"
   },

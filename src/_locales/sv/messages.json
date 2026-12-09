@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick-avföljning köad — synkas när du loggar in på kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "följd, men $PLATFORM$ sa nej: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "slutat följa, men $PLATFORM$ sa nej: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch-följning köad — synkas nästa gång du öppnar twitch.tv"
   },

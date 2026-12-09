@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "відписку kick поставлено в чергу — синхронізується, коли увійдеш на kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "підписку оформлено, але $PLATFORM$ відмовив: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "відписано, але $PLATFORM$ відмовив: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "підписку twitch поставлено в чергу — синхронізується, коли наступного разу відкриєш twitch.tv"
   },

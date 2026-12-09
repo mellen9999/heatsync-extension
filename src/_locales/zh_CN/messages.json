@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick 取消关注已排队 — 登录 kick.com 后同步"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "已关注，但 $PLATFORM$ 拒绝了：$REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "已取消关注，但 $PLATFORM$ 拒绝了：$REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch 关注已排队 — 下次打开 twitch.tv 时同步"
   },

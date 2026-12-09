@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick-Entfolgen vorgemerkt — wird synchronisiert, sobald du dich auf kick.com anmeldest"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "gefolgt, aber $PLATFORM$ hat abgelehnt: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "entfolgt, aber $PLATFORM$ hat abgelehnt: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch-Follow vorgemerkt — wird beim nächsten Öffnen von twitch.tv synchronisiert"
   },

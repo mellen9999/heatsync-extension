@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick-fjern-følg i kø — synkroniseres når du logger ind på kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "fulgt, men $PLATFORM$ sagde nej: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "ikke længere fulgt, men $PLATFORM$ sagde nej: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch-følg i kø — synkroniseres næste gang du åbner twitch.tv"
   },

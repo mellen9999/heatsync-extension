@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick-seurannan lopetus jonossa — synkronoituu kun kirjaudut kick.comiin"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "seurattu, mutta $PLATFORM$ kieltäytyi: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "seuraaminen lopetettu, mutta $PLATFORM$ kieltäytyi: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch-seuranta jonossa — synkronoituu kun avaat twitch.tv:n seuraavan kerran"
   },

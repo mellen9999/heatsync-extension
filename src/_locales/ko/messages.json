@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick 팔로우 취소 대기 중 — kick.com에 로그인하면 동기화돼"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "팔로우했지만 $PLATFORM$이(가) 거부했어요: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "언팔로우했지만 $PLATFORM$이(가) 거부했어요: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch 팔로우 대기 중 — 다음에 twitch.tv를 열면 동기화돼"
   },

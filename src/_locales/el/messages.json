@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "unfollow στο kick σε ουρά — θα συγχρονιστεί όταν συνδεθείς στο kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "ακολουθείς, αλλά το $PLATFORM$ αρνήθηκε: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "δεν ακολουθείς πια, αλλά το $PLATFORM$ αρνήθηκε: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "follow στο twitch σε ουρά — θα συγχρονιστεί την επόμενη φορά που θα ανοίξεις το twitch.tv"
   },

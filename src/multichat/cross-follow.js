@@ -108,8 +108,8 @@ async function drainPendingFollows(platform) {
   for (const item of mine) {
     let result = { error: 'unknown platform' }
     if (platform === 'twitch') {
-      // Use _twitchFollow (full chain incl. DOM-click) when slug available,
-      // otherwise fall back to id-only path which only attempts the GQL routes.
+      // _twitchFollow when a slug is known, else the id-only helper — both end
+      // in the same GQL mutation (there is no DOM-click path any more).
       if (item.username) {
         result = await _twitchFollow(item.target, item.action === 'follow', item.disableNotifications, item.username)
       } else {
@@ -226,13 +226,29 @@ async function _hasPlatformSession(platform) {
   }
 }
 
+// One honest toast for a leg the platform refused ("followed, twitch said no:
+// <why>"). The reason is the platform's own word, trimmed so the toast stays short.
+function _failToast(platform, follow, reason) {
+  if (typeof showToast !== 'function') return
+  const why = String(reason || 'unknown')
+    .replace(/_/g, ' ')
+    .toLowerCase()
+    .slice(0, 60)
+  showToast(t(follow ? 'mc_crossfollow_failed_follow' : 'mc_crossfollow_failed_unfollow', [platform, why]), 'error')
+}
+
 // ─── Main entry: called from pcToggleFollow + pcToggleBlock ─────────────────
 //
 // target shape: { twitch_id, twitch_username, kick_username, youtube_channel_id, youtube_username }
 // follow=true → propagate follow; follow=false → propagate unfollow.
 // Returns: { twitch: {...}, kick: {...} } — caller can surface diagnostics
 // in dev mode but the default UX is silent best-effort.
-async function propagateFollow(follow, target) {
+//
+// opts.resolveTwitchId (signed-out follows): the card has a twitch login but no
+// numeric id, so look it up here, and only once the toggle + session say the
+// twitch leg will actually run. A signed-in follow never does this: the server
+// withholding a private link must stay withheld.
+async function propagateFollow(follow, target, opts = {}) {
   if (!target) return { kick: { skipped: 'no target' } }
   const settings = await _crossFollowSettings()
   // Distinct skip reasons — a user-disabled toggle is not a privacy signal
@@ -242,9 +258,20 @@ async function propagateFollow(follow, target) {
     kick: { skipped: settings.kick ? 'no kick username' : 'disabled' },
   }
 
-  if (settings.twitch && target.twitch_id && !(await _hasPlatformSession('twitch'))) {
+  let runTwitch = !!(settings.twitch && (target.twitch_id || (opts.resolveTwitchId && target.twitch_username)))
+  if (runTwitch && !(await _hasPlatformSession('twitch'))) {
     out.twitch = { skipped: 'no twitch session' }
-  } else if (settings.twitch && target.twitch_id) {
+    runTwitch = false
+  }
+  if (runTwitch && !target.twitch_id) {
+    const id =
+      typeof resolveTwitchChannelId === 'function'
+        ? await resolveTwitchChannelId(target.twitch_username).catch(() => null)
+        : null
+    if (id) target = { ...target, twitch_id: id }
+    else runTwitch = false
+  }
+  if (runTwitch) {
     const verb = follow ? 'follow' : 'unfollow'
     const r = await _twitchFollow(target.twitch_id, follow, false, target.twitch_username)
     if (r?.ok) {
@@ -264,7 +291,9 @@ async function propagateFollow(follow, target) {
       // Surface 2fa requirement — user has to satisfy it on twitch.tv
       if (r?.error === '2fa_required' && typeof showToast === 'function') {
         showToast(t(verb === 'follow' ? 'mc_crossfollow_2fa_follow' : 'mc_crossfollow_2fa_unfollow'), 'info')
-      } else if (r?.queueable && typeof showToast === 'function') {
+      } else if (!r?.queueable) {
+        _failToast('twitch', follow, r?.error)
+      } else if (typeof showToast === 'function') {
         // Queued (no twitch.tv tab to relay through) — say so instead of the
         // silent enqueue; drains ~2.5s after the next twitch.tv visit.
         showToast(
@@ -275,6 +304,10 @@ async function propagateFollow(follow, target) {
     }
   }
 
+  return _propagateKick(follow, target, settings, out)
+}
+
+async function _propagateKick(follow, target, settings, out) {
   if (settings.kick && target.kick_username && !(await _hasPlatformSession('kick'))) {
     out.kick = { skipped: 'no kick session' }
   } else if (settings.kick && target.kick_username) {
@@ -292,13 +325,16 @@ async function propagateFollow(follow, target) {
           action: follow ? 'follow' : 'unfollow',
         })
       }
-      // Surface only login-needed; treat other transient kick errors as silent
-      // (heatsync follow already toasted; we don't want noise on each follow).
-      if (r?.error === 'kick_not_logged_in' && typeof showToast === 'function') {
-        showToast(
-          t(verb === 'follow' ? 'mc_crossfollow_kick_queued_follow' : 'mc_crossfollow_kick_queued_unfollow'),
-          'info',
-        )
+      // Not logged in: queued, say so. Any other refusal: say what kick said —
+      // the user must never read "following" while kick has nothing.
+      if (r?.error === 'kick_not_logged_in') {
+        if (typeof showToast === 'function')
+          showToast(
+            t(verb === 'follow' ? 'mc_crossfollow_kick_queued_follow' : 'mc_crossfollow_kick_queued_unfollow'),
+            'info',
+          )
+      } else {
+        _failToast('kick', follow, r?.error)
       }
     }
   }

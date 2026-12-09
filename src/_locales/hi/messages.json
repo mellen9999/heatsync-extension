@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick अनफ़ॉलो कतार में है — kick.com पर लॉग इन करते ही सिंक होगा"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "फ़ॉलो किया, पर $PLATFORM$ ने मना किया: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "अनफ़ॉलो किया, पर $PLATFORM$ ने मना किया: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch फ़ॉलो कतार में है — अगली बार twitch.tv खोलने पर सिंक होगा"
   },

@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick フォロー解除をキューに入れた — kick.com にログインしたとき同期"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "フォローしました。ただし $PLATFORM$ が拒否しました: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "フォロー解除しました。ただし $PLATFORM$ が拒否しました: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch フォローをキューに入れた — 次に twitch.tv を開いたとき同期"
   },

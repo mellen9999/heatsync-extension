@@ -972,7 +972,7 @@ function renderProfileCardView() {
   // (the site's own names). Same idea as pcAddAsChannel's shapeIdentity call
   // — adapting host data to the shared contract, never the other way round.
   const rel = data.relationship || {}
-  const isFollowing = !!(rel.isFollowing ?? rel.youFollow)
+  const isFollowing = pcRelFollowing(rel)
   const isBlocked = pcIsBlocked(rel, username, platform)
   const normalizedProfile =
     rel.isFollowing === isFollowing && rel.isBlocked === isBlocked
@@ -1394,9 +1394,15 @@ async function pcToggleMute(username) {
 // follow-propagation skip is "expected" (BUG 2) — never trust this for
 // anything privacy-sensitive, it's a UX heuristic, not a source of truth.
 function _pcKnownCrossLinks(username) {
-  if (activeProfileCard?.data && !activeProfileCard.data.error) return activeProfileCard.data
-  if (!username) return {}
-  const u = String(username).toLowerCase()
+  const u = String(username || '').toLowerCase()
+  // the open card only when it is this person: a menu follow on someone else must not read its links
+  if (
+    activeProfileCard?.data &&
+    !activeProfileCard.data.error &&
+    (!u || String(activeProfileCard.username || '').toLowerCase() === u)
+  )
+    return activeProfileCard.data
+  if (!u) return {}
   // _cardCache (tooltips.js — POST /api/card, what a hover/card-open reads
   // now) first, _profileCache (the older, still-live cache other surfaces
   // like resolveIdentity/the /user command use) as a fallback — either one
@@ -1441,6 +1447,43 @@ function pcKickNameHint(profileId, username) {
   return username && /^kick_\d+$/.test(String(profileId)) ? `?kickUsername=${encodeURIComponent(username)}` : ''
 }
 
+/** following on heatsync OR already following on twitch (a live check the card carries): one answer for
+ *  every label and toggle, so a click on an already-followed person unfollows instead of doubling up */
+function pcRelFollowing(rel) {
+  return !!(rel && (rel.youFollow || rel.isFollowing || rel.followsOnTwitch))
+}
+
+/** is this person already followed, as far as what we hold says: the heatsync row, the card's live twitch
+ *  check, or the device list when signed out. No network: it reads caches only. */
+function hsFollowingPeek(username, platform) {
+  if (pcRelFollowing(hsRelPeek(username, platform)?.relationship)) return true
+  if (typeof _cardCache === 'undefined') return false
+  const u = String(username).toLowerCase()
+  const hit = _cardCache.get(`${platform || 'twitch'}:${u}`)
+  return pcRelFollowing(hit?.payload?.profile?.relationship)
+}
+
+/** 'twitch' or 'kick' when the composer's tab is exactly one of them, else null (both, or no single room) */
+function followRoomPlatform() {
+  const ps = currentTabPlatforms()
+  return ps && ps.size === 1 ? [...ps][0] : null
+}
+
+/** the twitch / kick side of a person we already know, for a follow that no server answer described
+ *  (signed out, or an unfollow of someone only twitch had). Twitch gets a login, the id is looked up later. */
+function pcCrossTarget(username, platform) {
+  const lc = String(username || '').toLowerCase()
+  const known = _pcKnownCrossLinks(lc)
+  const tgt = {}
+  const twId = known.twitch_user_id || known.twitch_id
+  const twName = platform === 'twitch' ? lc : known.twitch_username || known._linked_twitch_username
+  if (twId) tgt.twitch_id = String(twId)
+  if (twName) tgt.twitch_username = String(twName).toLowerCase()
+  const kick = platform === 'kick' ? lc : known.kick_username
+  if (kick) tgt.kick_username = String(kick).toLowerCase()
+  return tgt
+}
+
 async function pcToggleFollow(profileId, username, currentlyFollowing) {
   const card = activeProfileCard // the answer is for this card: another one may be open by then
   if (!profileId) {
@@ -1473,6 +1516,12 @@ async function pcToggleFollow(profileId, username, currentlyFollowing) {
     }
     if (typeof showToast === 'function')
       showToast(t(targetFollowing ? 'mc_profile_following' : 'mc_profile_unfollowed', [username]), 'success')
+    // the browser still has its twitch / kick login: follow there too (the device list is the heatsync side)
+    if (typeof propagateFollow === 'function') {
+      propagateFollow(targetFollowing, pcCrossTarget(username, card?.platform), { resolveTwitchId: true }).catch(
+        () => {},
+      )
+    }
     return
   }
   try {
@@ -1500,9 +1549,15 @@ async function pcToggleFollow(profileId, username, currentlyFollowing) {
     safeSendMessage({ type: 'refresh_followed_users' })
     // Cross-platform propagation — server returns target.{twitch_id, kick_username}
     // on success. Fire and forget; failures queue locally for next platform tab.
-    const tgt = resp?.data?.target || resp?.target || null
+    let tgt = resp?.data?.target || resp?.target || null
+    let viaCard = false
+    // an unfollow of someone only twitch had: heatsync had no row to answer with, the card knows who they are
+    if (!tgt && !targetFollowing && resp?.ok === false) {
+      tgt = pcCrossTarget(username, card?.platform)
+      viaCard = true
+    }
     if (tgt && typeof propagateFollow === 'function') {
-      propagateFollow(targetFollowing, tgt)
+      propagateFollow(targetFollowing, tgt, viaCard ? { resolveTwitchId: true } : undefined)
         .then((res) => {
           // BUG 2 — the server redacts a private cross-platform linkage by
           // simply omitting it from `tgt`, so propagateFollow's skip is
@@ -1803,7 +1858,7 @@ function pcHandleCardAction(actionKey, btn) {
       closeProfileCard()
       break
     case 'follow':
-      pcToggleFollow(profileId, username, !!(rel.isFollowing ?? rel.youFollow))
+      pcToggleFollow(profileId, username, pcRelFollowing(rel))
       break
     case 'whisper':
       pcDoWhisper(username, platform)

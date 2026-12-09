@@ -1459,6 +1459,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick unfollow queued — will sync when you log in to kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "followed, but $PLATFORM$ said no: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "unfollowed, but $PLATFORM$ said no: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch follow queued — will sync next time you open twitch.tv"
   },

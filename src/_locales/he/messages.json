@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "הפסקת מעקב kick בתור — תסונכרן כשתתחבר ל-kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "במעקב, אבל $PLATFORM$ סירב: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "המעקב הוסר, אבל $PLATFORM$ סירב: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "מעקב twitch בתור — יסונכרן בפעם הבאה שתפתח את twitch.tv"
   },

@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "nyahikut kick beratur — disegerakkan bila kau log masuk kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "diikuti, tetapi $PLATFORM$ menolak: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "tidak lagi diikuti, tetapi $PLATFORM$ menolak: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "ikut twitch beratur — disegerakkan kali seterusnya kau buka twitch.tv"
   },

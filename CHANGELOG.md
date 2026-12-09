@@ -5,6 +5,9 @@
 ### removed
 - **no more reading twitch whispers with your twitch.tv login** — heatsync no longer borrows your twitch web session to listen for whispers. whispers now arrive through heatsync.org: link them once at heatsync.org (settings, whispers) and they show here like before.
 
+### fixed
+- **following on twitch and kick works again, and says so when it doesn't** — the twitch follow had been silently refused since july; it now goes through. if twitch or kick says no you get one short note ("followed, but twitch said no: ..."), never a quiet "following". signed out, a follow is also sent to twitch and kick through the login your browser already has (kept on this device as before). the menu and card count someone you already follow on twitch as followed, a youtube chatter you follow can be unfollowed, and /follow in a kick room follows the kick person.
+
 ### changed
 - **post without an account** — signed out, a feed post, /op, /re, quote mode and "op to feed" go out as Anonymous (`##secret` for a tripcode). too fast says how long to wait.
 

@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick takip bırakma kuyrukta — kick.com'a girince eşitlenir"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "takip edildi, ama $PLATFORM$ reddetti: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "takip bırakıldı, ama $PLATFORM$ reddetti: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch takibi kuyrukta — twitch.tv'yi bir sonraki açışında eşitlenir"
   },

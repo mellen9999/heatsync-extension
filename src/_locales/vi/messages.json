@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "bỏ theo dõi kick đã xếp hàng — sẽ đồng bộ khi bạn đăng nhập kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "đã theo dõi, nhưng $PLATFORM$ từ chối: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "đã bỏ theo dõi, nhưng $PLATFORM$ từ chối: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "theo dõi twitch đã xếp hàng — sẽ đồng bộ lần tới bạn mở twitch.tv"
   },

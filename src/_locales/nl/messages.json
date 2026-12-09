@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick-ontvolgen in wachtrij — synct zodra je inlogt op kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "gevolgd, maar $PLATFORM$ zei nee: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "ontvolgd, maar $PLATFORM$ zei nee: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch-volgen in wachtrij — synct de volgende keer dat je twitch.tv opent"
   },

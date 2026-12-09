@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "kick követés megszüntetése sorban — szinkronizál, ha bejelentkezel a kick.com-ra"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "követve, de a(z) $PLATFORM$ nemet mondott: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "követés megszüntetve, de a(z) $PLATFORM$ nemet mondott: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "twitch követés sorban — szinkronizál, amikor legközelebb megnyitod a twitch.tv-t"
   },

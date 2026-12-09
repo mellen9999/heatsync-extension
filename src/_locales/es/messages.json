@@ -1458,6 +1458,28 @@
   "mc_crossfollow_kick_queued_unfollow": {
     "message": "unfollow de kick en cola — se sincroniza cuando inicies sesión en kick.com"
   },
+  "mc_crossfollow_failed_follow": {
+    "message": "seguido, pero $PLATFORM$ dijo que no: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_crossfollow_failed_unfollow": {
+    "message": "dejado de seguir, pero $PLATFORM$ dijo que no: $REASON$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_crossfollow_twitch_queued_follow": {
     "message": "follow de twitch en cola — se sincroniza la próxima vez que abras twitch.tv"
   },

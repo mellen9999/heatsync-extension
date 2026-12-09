@@ -1128,7 +1128,7 @@ function fetchEmoteInventory() {
         // own flagged emotes at render when the owner's toggles say so.
         cw_cats: Array.isArray(emote.cw_cats) && emote.cw_cats.length ? emote.cw_cats : undefined,
         // measured when the upload was made (emotes.animated): true/false is the answer, absent is
-        // unknown and stays undefined, never "still" (emoteIsAnimated then asks the picture)
+        // unknown and stays undefined, never "still" (emoteMotion then asks the pools, and the gate the file)
         animated: typeof emote.animated === 'boolean' ? emote.animated : undefined,
       }))
       log(' 🔍 Transformed inventory length:', inventoryEmotes.length)

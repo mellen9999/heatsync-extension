@@ -178,7 +178,7 @@ export function makeRig() {
     wrap.className = `hs-mc-emote-wrapper hs-state-channel ${wrapCls}`.trim()
     wrap.dataset.emoteUrl = url
     wrap.dataset.state = 'channel'
-    if (animated) wrap.dataset.animated = '1'
+    if (animated) wrap.dataset.animated = animated === true ? '1' : animated // true, false, or the unknown stamp '?'
     for (const [k, v] of Object.entries(wrapAttrs)) wrap.setAttribute(k, v)
     const img = doc.createElement('img')
     img.className = `hs-mc-emote hs-emote-channel ${imgCls}`.trim()

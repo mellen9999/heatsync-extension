@@ -122,6 +122,35 @@ const frameAt = (delayMs, mountedAt, T, period, frames) => {
 }
 const delayMs = (str) => Number.parseFloat(str)
 
+describe('an emote nothing says is animated, and its file does', () => {
+  test('every copy stamped "?" joins one strip, off one decode, on one phase', async () => {
+    const rows = Array.from({ length: 5 }, () => rig.emote(ANIM, { animated: '?' }))
+    for (const e of rows) rig.swap(e.row, false)
+    await rig.flush()
+    for (const e of rows) rig.swap(e.row, false)
+    expect(rig.s.decodeCalls).toHaveLength(1)
+    expect(rig.s.fetchCalls).toHaveLength(1)
+    for (const e of rows) expect(rig.spriteOf(e.wrap)).toBeTruthy()
+    expect(new Set(rows.map((e) => rig.delayOf(e.wrap))).size).toBe(1)
+  })
+
+  test('the img under a proven strip is parked on the cdn static file, like any animated emote', async () => {
+    const e = rig.emote(ANIM, { animated: '?' })
+    await show(e)
+    expect(rig.spriteOf(e.wrap)).toBeTruthy()
+    expect(e.img.getAttribute('src')).toBe(ANIM.replace('/2x.webp', '/2x_static.webp'))
+  })
+
+  test('an unflagged copy that lands later joins the strip already built', async () => {
+    const first = rig.emote(ANIM, { animated: '?' })
+    await show(first)
+    const late = rig.emote(ANIM, { animated: '?' })
+    rig.swap(late.row, false)
+    expect(rig.spriteOf(late.wrap)).toBeTruthy()
+    expect(rig.s.decodeCalls).toHaveLength(1)
+  })
+})
+
 describe('phase comes from the wall clock', () => {
   test('two mounts at different times show the same frame at the same time', async () => {
     const real = Date.now
@@ -306,6 +335,21 @@ describe('what must NOT become a sprite', () => {
     await show(e)
     expect(rig.s.fetchCalls).toHaveLength(0)
     expect(rig.spriteOf(e.wrap)).toBeNull()
+  })
+
+  test('an emote stamped "?" (nothing vouches for it) is asked of its own file: a still is told no once', async () => {
+    rig.s.animated = false
+    const rows = Array.from({ length: 6 }, () => rig.emote(ANIM, { animated: '?' }))
+    for (const e of rows) rig.swap(e.row, false)
+    await rig.flush()
+    for (const e of rows) rig.swap(e.row, false)
+    await rig.flush()
+    expect(rig.s.fetchCalls).toHaveLength(1)
+    expect(rig.s.warned).toHaveLength(0)
+    for (const e of rows) {
+      expect(rig.spriteOf(e.wrap)).toBeNull()
+      expect(e.img.getAttribute('src')).toBe(ANIM)
+    }
   })
 
   test('modifier, overlay and cropped emotes keep their own <img>', async () => {

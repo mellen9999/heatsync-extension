@@ -32,7 +32,8 @@
 // someone sent, and animateEmotes is its only owner (styles/10-emotes.css says the same of the
 // hs-fx modifiers). Excluded like the site's spriteHost: modifier emotes (a filter or an hs-fx
 // class lives on the <img>, which a sprite drawn over it would not carry), overlays, stacks,
-// cropped kick art, and anything that is not stamped animated.
+// cropped kick art, and anything stamped a still. An emote stamped "?" (no record or pool says whether it
+// moves: your inventory's 7tv emotes, a sender's pick, a kick or twitch emote) is asked of its own file.
 
 const HS_SPRITE_HOSTS =
   /^https:\/\/(?:cdn\.7tv\.app|cdn\.frankerfacez\.com|cdn\.betterttv\.net|static-cdn\.jtvnw\.net|files\.kick\.com|(?:cdn\.)?heatsync\.org)\//
@@ -49,7 +50,10 @@ const hsSpriteWaiting = new Map()
 function hsSpriteWrapOf(img) {
   const wrap = img.parentElement
   if (!wrap?.classList?.contains('hs-mc-emote-wrapper')) return null
-  if (wrap.dataset.animated !== '1' || wrap.dataset.hsMods) return null
+  // "1" moves; "?" is a picture nothing could vouch for (emotes.js hsMotionAttr), and the file settles it
+  // in hsSpriteTry: a strip is built or the picture is told no, once. Anything else is a still.
+  const motion = wrap.dataset.animated
+  if ((motion !== '1' && motion !== '?') || wrap.dataset.hsMods) return null
   if (wrap.classList.contains('hs-kick-crop') || wrap.closest('.hs-mc-emote-stack')) return null
   if (img.classList.contains('hs-mc-overlay-emote') || /\bhs-fx-/.test(img.className)) return null
   // blocked and stale draw the img itself dimmed or struck (10-emotes.css); a sprite over it would not.
@@ -97,7 +101,11 @@ function hsSpriteTry(img, wrap, orig) {
     let asking = hsSpriteWaiting.get(orig)
     if (!asking) hsSpriteWaiting.set(orig, (asking = new Set()))
     asking.add(img)
-    hsSpriteTexture.spriteFor(orig)
+    // No strip for it (a still, a refusal, a cooling-down retry): nobody is waiting on one. Without this a
+    // verdict of "still" left every row that asked while it was decoded held here until its row dropped.
+    hsSpriteTexture.spriteFor(orig).then((built) => {
+      if (!built) hsSpriteWaiting.delete(orig)
+    })
     return false
   }
   // Already playing here: leave it. The delay mountSprite writes is exact only for an animation that STARTS

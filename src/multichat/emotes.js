@@ -723,13 +723,13 @@ function emoteAssetKey(url) {
   return u.replace(/\/(?:\d+x?(?:\.(?:webp|avif|png|gif))?|default|fullsize)$/i, '')
 }
 
-// Does this picture move? The flag is 7tv's / bttv's / ffz's own, on the entries of the room's and
-// the globals' pools. A record built anywhere else carries none: your inventory (the server's inventory
-// rows have no such column), a server ref, a removed copy. The shared clock (emote-sprite.js) only takes
-// an emote stamped animated, so such a copy sat out of it: the raw file on the browser's own clock, one
-// per row, beside copies of the same picture on the shared one (2026-11-25, the owner's own LICK).
-// The pools teach this set, by PICTURE and not by name (an inventory name is the owner's own rename).
-// Unknown stays unknown: a still must never ask for a `_static` file, which 7tv answers with a 404.
+// Does this picture move? The flag is 7tv's / bttv's / ffz's own, on the entries of the room's and the
+// globals' pools. A record built anywhere else carries none: your inventory (the server's rows have no
+// such column), a server ref, a removed copy, a kick or twitch emote. The shared clock (emote-sprite.js)
+// only takes an emote stamped animated, so such a copy played raw on the browser's own clock beside the
+// strips (2026-11-25 LICK; 2026-12-08 YeppersRapThis, a 7tv emote no room pool held). The pools teach
+// this set by PICTURE, not name. A picture nothing called animated is UNKNOWN, never a still: stamped
+// "?", and the gate asks the file; it must not ask for a `_static` file, which 7tv answers with a 404.
 const hsAnimatedPictures = new Set()
 function hsNoteAnimated(e) {
   if (e.animated !== true || !e.url) return
@@ -738,9 +738,11 @@ function hsNoteAnimated(e) {
     hsAnimatedPictures.delete(hsAnimatedPictures.values().next().value)
   hsAnimatedPictures.add(k)
 }
-/** The flag a row draws by: the record's own when it has one, else what its picture is known to be. */
-const emoteIsAnimated = (e) =>
-  typeof e?.animated === 'boolean' ? e.animated : !!e && hsAnimatedPictures.has(emoteAssetKey(e.url))
+/** true: it moves. false: the record says it is a still. null: nothing says, so ask the file. */
+const emoteMotion = (e, url = e?.url) =>
+  typeof e?.animated === 'boolean' ? e.animated : hsAnimatedPictures.has(emoteAssetKey(url)) || null
+/** The stamp the idle gate reads: "1" moves, "?" unknown, none a still. */
+const hsMotionAttr = (m) => (m === null ? ' data-animated="?"' : m ? ' data-animated="1"' : '')
 
 // Is this resolved emote the one the viewer owns under that name? Same name alone
 // is not enough: the room's W and your W are two emotes (rule 10).
@@ -4582,9 +4584,9 @@ function processEmotes(
       const safeName = escapeHtml(rawEmoteName)
       const chatUrl = getChatResUrl(finalUrl, cached?.variants, _big)
       const safeUrlAttr = escapeHtml(chatUrl)
-      const kickAnimated = emoteIsAnimated(cached)
-      const safeSrc = escapeHtml(staticEmoteSrc(chatUrl, kickAnimated))
-      const animAttr = kickAnimated ? ' data-animated="1"' : ''
+      const kickMotion = emoteMotion(cached, finalUrl)
+      const safeSrc = escapeHtml(staticEmoteSrc(chatUrl, kickMotion === true))
+      const animAttr = hsMotionAttr(kickMotion)
       const safeProvider = escapeHtml(provider)
       const safeHash = cached?.hash ? escapeHtml(cached.hash) : ''
       const ownerAttr = cached?.ownerDisplay ? ` data-owner="${escapeHtml(cached.ownerDisplay)}"` : ''
@@ -4777,9 +4779,9 @@ function processEmotes(
       const source = escapeHtml(emote.source || 'unknown')
       const rawChatUrl = getChatResUrl(emote.url, emote.variants, _big)
       const imgSrc = escapeHtml(rawChatUrl)
-      const animated = emoteIsAnimated(emote)
-      const staticSrc = escapeHtml(staticEmoteSrc(rawChatUrl, animated))
-      const animAttr = animated ? ' data-animated="1"' : ''
+      const motion = emoteMotion(emote)
+      const staticSrc = escapeHtml(staticEmoteSrc(rawChatUrl, motion === true))
+      const animAttr = hsMotionAttr(motion)
       const safeHash = emote.hash ? escapeHtml(emote.hash) : ''
       const displayName = escapeHtml(rawWord)
       const ownerAttr = emote.ownerDisplay ? ` data-owner="${escapeHtml(emote.ownerDisplay)}"` : ''

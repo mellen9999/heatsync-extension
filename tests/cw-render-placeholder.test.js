@@ -33,6 +33,12 @@ const branchSrc = sliceBetween("const rawWord = word.indexOf('&')", '// Build th
 // own-cwCats path is tested against production logic, not a stub.
 const helperSrc = sliceBetween('const hsCwSetting', 'function processEmotes(')
 
+// The real motion helpers (what the pools know of a picture, the three-answer stamp), carved beside them.
+const motionSrc = `${sliceBetween('function emoteAssetKey(', '// Does this picture move?')}\n${sliceBetween(
+  'const hsAnimatedPictures',
+  '// Is this resolved emote the one the viewer owns',
+)}`
+
 const renderEmoteHtml = new Function(
   'word',
   'emote',
@@ -46,7 +52,6 @@ const renderEmoteHtml = new Function(
   'escapeHtml',
   'getChatResUrl',
   'staticEmoteSrc',
-  'emoteIsAnimated',
   '_hsEmoteBoxW',
   '_hsEmoteOversize',
   'window',
@@ -59,7 +64,7 @@ const renderEmoteHtml = new Function(
   // emoteFromInv is declared upstream of the carved slice in processEmotes
   // (provenance flag for data-inv); default false here — attribution has its
   // own coverage in emote-inventory-gate.test.js.
-  `let emoteFromInv = false\n${helperSrc}\n${branchSrc}\nreturn imgHtmlRaw`,
+  `let emoteFromInv = false\n${helperSrc}\n${motionSrc}\n${branchSrc}\nreturn imgHtmlRaw`,
 )
 
 function render(word, emote, overrides = {}) {
@@ -76,7 +81,6 @@ function render(word, emote, overrides = {}) {
     escapeHtml,
     (u) => u,
     (u) => u,
-    (e) => e?.animated === true,
     new Map(),
     () => 0,
     { _hsStaleEmotes: null },

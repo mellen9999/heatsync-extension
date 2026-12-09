@@ -10,8 +10,11 @@
  *   fdf2d099  an animated upload's flag never left the server
  *   5a9aa53f  a 1x record and a 2x record of one picture were two urls (native rows)
  *   7073e660  bttv sent no cors header and a network blip refused a strip for the session
- *   (this)    rows that reached the pane without a scroll, and emotes rebuilt in place inside a
+ *   13cf29ef  rows that reached the pane without a scroll, and emotes rebuilt in place inside a
  *             row the gate already held, were never handed to the gate at all
+ *   (this)    an emote no record and no pool vouched for (a 7tv emote in your inventory that the room
+ *             does not hold: YeppersRapThis) was stamped like a still, so two copies played raw. Motion
+ *             has three answers; "unknown" is asked of the file, never read as "still"
  *
  * The overlay's rows reach the pane from a dozen call sites, so the guard is not "every producer
  * calls a helper" (a producer added next month would simply not) but "the PANE is watched": whatever
@@ -85,6 +88,32 @@ describe('the pane is what the gate listens to', () => {
 
   test('the gate stays out of every mode but always', () => {
     expect(fn('noteHsEmoteRowsAdded', SPRITE)).toContain("emoteAnimationMode !== 'always'")
+  })
+})
+
+describe('motion has three answers, and unknown is asked of the file', () => {
+  test('both row writers stamp through the one helper: "1" moves, "?" unknown, nothing a still', () => {
+    expect(fn('processEmotes')).toContain('hsMotionAttr(motion)')
+    expect(fn('processEmotes')).toContain('hsMotionAttr(kickMotion)')
+    // the stamp is written in one place: no row writer spells a bare "1" of its own
+    expect(EMOTES.match(/data-animated="1"/g)).toHaveLength(1)
+    expect(EMOTES).toContain(`data-animated="?"`)
+  })
+
+  test('a record with no flag and a picture no pool knows is unknown (null), not a still (false)', () => {
+    const body = EMOTES.slice(EMOTES.indexOf('const emoteMotion'), EMOTES.indexOf('const hsMotionAttr'))
+    expect(body).toContain('|| null')
+    expect(body).toContain("typeof e?.animated === 'boolean'")
+  })
+
+  test('the gate takes an unknown stamp and asks the file once (a still is told no, nobody waits on it)', () => {
+    const body = fn('hsSpriteWrapOf', SPRITE)
+    expect(body).toContain("motion !== '1' && motion !== '?'")
+    expect(fn('hsSpriteTry', SPRITE)).toContain('hsSpriteTexture.spriteFor(orig).then(')
+  })
+
+  test('an unknown never asks for a _static file: only a stamped "1" derives one', () => {
+    expect(fn('hsSwapRowEmotesForIdle')).toContain("wrap.dataset.animated === '1'")
   })
 })
 

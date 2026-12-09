@@ -13,6 +13,11 @@
  *   b. the word arrives as plain text and the room's set lands after: the rows are rebuilt IN PLACE,
  *      inside rows the gate already holds, and every copy is still a sprite on that same frame
  *   c. no copy is left on a raw <img> beside the strips
+ *   d. 2026-12-08, mellen, `YeppersRapThis`: an emote whose record carries NO animated flag (your own
+ *      inventory, a sender's pick, a kick emote) was never stamped animated, so the gate never took it:
+ *      two copies played as raw <img> on the browser's own clock, out of step. The file is what knows
+ *      whether it moves, so such a copy is measured (one decode per picture) and, if it moves, joins
+ *      the strip; a still is told no once and never asked again.
  */
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -98,6 +103,18 @@ try {
       if (tell) broadcastToTabs({ type: 'channel_emotes_update', channelOwner: 'probechan', platform: 'twitch', emotes })
     }, [emotes, tell] as [unknown[], boolean])
   await seedRoom([SPIN], false)
+  // your own set: the server's rows carry no animated flag, so these are pictures of unknown motion
+  const seedInventory = (rows: unknown[]) =>
+    sw.evaluate((rows: unknown[]) => {
+      // @ts-ignore — service worker globals
+      broadcastToTabs({ type: 'inventory_update', emotes: rows })
+    }, rows)
+  const mine = (name: string, id: string, slot: number) => ({ name, url: E(id), hash: `own-${id}`, slot, source: '7tv' })
+  const asked = new Map<string, number>()
+  c.on('request', (r: any) => {
+    const m = r.url().match(/\/emote\/([A-Z0-9]+)\//)
+    if (m) asked.set(m[1], (asked.get(m[1]) || 0) + 1)
+  })
 
   const p = await c.newPage()
   p.on('pageerror', (e: unknown) => errors.push(String(e).slice(0, 300)))
@@ -116,11 +133,13 @@ try {
     )
 
   // every copy of the emote in the pane: is it a strip, and which frame is it on right now
-  const copies = () =>
-    p.evaluate(() => {
+  const copies = (name = '') =>
+    p.evaluate((name: string) => {
       const msgs = document.querySelector('#hs-mc-messages') as HTMLElement
       const out: { sprite: boolean; frame: number; st?: string }[] = []
-      for (const wrap of msgs.querySelectorAll('.hs-mc-emote-wrapper[data-animated="1"]')) {
+      // by word when given (a copy of unknown motion is not stamped animated), else every stamped copy
+      const sel = name ? `.hs-mc-emote-wrapper[data-emote-name="${name}"]` : '.hs-mc-emote-wrapper[data-animated="1"]'
+      for (const wrap of msgs.querySelectorAll(sel)) {
         const i = wrap.querySelector('.hs-sprite > i') as HTMLElement | null
         if (!i) {
           out.push({ sprite: false, frame: -1 })
@@ -131,22 +150,22 @@ try {
         out.push({ sprite: true, frame: Math.round((-tx / i.offsetWidth) * cols), st: i.getAnimations().map((a) => `${a.playState}${a.pending ? '/pending' : ''}@${a.currentTime === null ? 'null' : Math.round(Number(a.currentTime))}d${Math.round(Number((a.effect as any).getTiming().delay))}`).join('+') })
       }
       return { out, overflowing: msgs.scrollHeight > msgs.clientHeight + 1 }
-    })
-  const settled = (want: number) =>
+    }, name)
+  const settled = (want: number, name = '') =>
     until(
       p,
       async () => {
-        const r = await copies()
+        const r = await copies(name)
         return r.out.length === want && r.out.every((x) => x.sprite)
       },
       25_000,
     )
-  const sampleSameFrame = async (what: string, want: number) => {
+  const sampleSameFrame = async (what: string, want: number, name = '') => {
     const seen = new Set<number>()
     let same = 0
     const SAMPLES = 20
     for (let k = 0; k < SAMPLES; k++) {
-      const r = await copies()
+      const r = await copies(name)
       const frames = new Set(r.out.map((x) => x.frame))
       seen.add(r.out[0]?.frame ?? -1)
       if (r.out.length === want && frames.size === 1 && r.out.every((x) => x.sprite)) same++
@@ -186,6 +205,27 @@ try {
   // c. nothing is left raw beside the strips
   const last = await copies()
   check(last.out.every((x) => x.sprite), 'c. no copy is a raw <img> beside the strips')
+
+  // d. a picture whose record says nothing about motion: your own set (the server's rows have no flag),
+  // a sender's pick, a kick emote. It is not in any pool, so nothing taught the by-picture memory either.
+  await seedInventory([mine('Mine', 'SPIN03', 1), mine('Rock', 'STILL01', 2)])
+  await p.waitForTimeout(1500)
+  line('Probeuser', 'Mine')
+  line('Probeuser', 'hi Mine Mine')
+  line('Probeuser', 'Rock Rock Rock')
+  await p.waitForTimeout(1200)
+  check((await copies('Mine')).out.length === 3, `d. your own word draws (3 copies of Mine: ${JSON.stringify((await copies('Mine')).out.length)})`)
+  check(await settled(3, 'Mine'), `d. copies of an emote with no animated flag are strips, not raw <img> (${JSON.stringify((await copies('Mine')).out.map((x) => x.sprite))})`)
+  await sampleSameFrame('d (unflagged)', 3, 'Mine')
+  // a copy that lands seconds later joins too
+  await p.waitForTimeout(2500)
+  line('Probeuser', 'Mine')
+  check(await settled(4, 'Mine'), 'd. a late unflagged copy joins the strips')
+  await sampleSameFrame('d (unflagged, late)', 4, 'Mine')
+  // a still is measured once and told no: it stays a plain <img>, and 3 rows did not ask 3 times
+  const rock = (await copies('Rock')).out
+  check(rock.length === 3 && rock.every((x) => !x.sprite), `d. an unflagged still stays a plain <img> (${JSON.stringify(rock.map((x) => x.sprite))})`)
+  check((asked.get('STILL01') || 0) <= 3, `d. a still is asked about once per picture, not per row (${asked.get('STILL01')} requests for 3 copies)`)
   check(errors.length === 0, `no page errors (${errors.join(' | ')})`)
 } finally {
   try {

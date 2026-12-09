@@ -6,9 +6,10 @@
 // chatter's LICK on the shared one.
 //
 // The flag is the PICTURE's, so a record with none of its own asks what the pools know about that
-// picture: by picture, not by name (an inventory name is the owner's own rename), and a picture no
-// pool has called animated stays unflagged, or a still would ask 7tv for a `_static` file that does
-// not exist.
+// picture: by picture, not by name (an inventory name is the owner's own rename). A picture no pool
+// has called animated is UNKNOWN, never a still: it is stamped "?" and the gate asks the file itself
+// (2026-12-08, YeppersRapThis, a 7tv emote in the owner's inventory that no room's pool held: two raw
+// copies, out of step). It never asks for a `_static` file, which 7tv answers with a 404 for a still.
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -93,17 +94,22 @@ describe("an owned copy of an animated emote is on the shared clock like everyon
     expect(draw('LICK', { sender: new Map(), refs })).toContain('data-animated="1"')
   })
 
-  test('a different picture under the same name is not stamped by it', () => {
+  test('a different picture under the same name is not stamped animated by it', () => {
     const other = pic()
     knownFrom('chan-a', [lick({ url: file(other), hash: other })])
     own('LICK', file(LICK))
-    expect(draw('LICK')).not.toContain('data-animated')
+    const out = draw('LICK')
+    expect(out).not.toContain('data-animated="1"')
+    expect(out).toContain('data-animated="?"')
   })
 
-  test('a picture no pool calls animated stays unflagged: a still never asks for a _static file', () => {
+  test('a picture no pool calls animated is unknown, not a still: asked of the file, never of a _static one', () => {
     knownFrom('chan-a', [lick({ animated: false })])
     own('LICK', file(LICK))
-    expect(draw('LICK')).not.toContain('data-animated')
+    const out = draw('LICK')
+    expect(out).toContain('data-animated="?"')
+    expect(out).toContain(`src="${file(LICK)}"`)
+    expect(out).not.toContain('_static')
   })
 
   test('a record that says it is still is not overruled by a look-alike', () => {
@@ -111,6 +117,12 @@ describe("an owned copy of an animated emote is on the shared clock like everyon
     inventoryEmotes.add('LICK')
     viewerPersonalEmotes.set('LICK', { url: file(LICK), source: '7tv', state: 'owned', animated: false })
     expect(draw('LICK')).not.toContain('data-animated')
+  })
+
+  test('a record that says it is animated needs no pool', () => {
+    inventoryEmotes.add('LICK')
+    viewerPersonalEmotes.set('LICK', { url: file(LICK), source: '7tv', state: 'owned', animated: true })
+    expect(draw('LICK')).toContain('data-animated="1"')
   })
 
   test('a kick token that resolves to your inventory copy is stamped too', () => {
@@ -145,12 +157,12 @@ describe("the globals' loader teaches the same set", () => {
     'resolveEmoteProviderWinner',
     'EMOTE_TIER_ORDER',
     'registerHash',
-    `${keyFn}\n${helpers}\n${block}\nreturn emoteIsAnimated`,
+    `${keyFn}\n${helpers}\n${block}\nreturn emoteMotion`,
   )
 
   test('a global 7tv emote teaches its picture: the inventory copy of it then reads as animated', () => {
     const id = pic()
-    const isAnimated = run(
+    const motion = run(
       { global_emotes: [{ name: 'GLOB', url: file(id), source: '7tv', animated: true, hash: id }] },
       new Map(),
       () => 'global',
@@ -160,8 +172,9 @@ describe("the globals' loader teaches the same set", () => {
       EMOTE_TIER_ORDER,
       () => {},
     )
-    expect(isAnimated({ url: file(id, '2x'), source: 'heatsync', state: 'owned' })).toBe(true)
-    expect(isAnimated({ url: file(pic()), source: 'heatsync', state: 'owned' })).toBe(false)
+    expect(motion({ url: file(id, '2x'), source: 'heatsync', state: 'owned' })).toBe(true)
+    // a picture no pool has called animated is unknown (null), not false
+    expect(motion({ url: file(pic()), source: 'heatsync', state: 'owned' })).toBeNull()
   })
 })
 
@@ -214,6 +227,82 @@ describe('end to end: the owned row mounts a sprite on the shared strip', () => 
     } finally {
       rig.reset()
     }
+  })
+})
+
+describe('a picture nothing vouches for is asked of its own file (YeppersRapThis, 2026-12-08)', () => {
+  // The inventory row has no flag and no room's set holds the picture, so no record and no pool can say
+  // whether it moves. It was drawn as a raw <img> and two copies played out of step. Now the row says
+  // "?", the gate decodes the file once, and the answer decides: a strip for every copy, or a still told
+  // no once. Real row writer (processEmotes) into the real gate; only the browser's decoder is faked.
+  async function lines(rig, htmls) {
+    const rows = htmls.map((html) => {
+      const row = rig.doc.createElement('div')
+      row.className = 'hs-mc-msg'
+      row.innerHTML = html
+      rig.doc.body.appendChild(row)
+      return row
+    })
+    for (const row of rows) rig.swap(row, false)
+    await rig.flush()
+    for (const row of rows) rig.swap(row, false)
+    return rows.map((row) => row.querySelector('.hs-mc-emote-wrapper'))
+  }
+
+  test('two copies of an unflagged owned emote both play the strip, off one decode', async () => {
+    const rig = makeRig()
+    try {
+      own('LICK', file(LICK))
+      const [a, b] = await lines(rig, [draw('LICK'), draw('hi LICK')])
+      expect(a.dataset.animated).toBe('?')
+      expect(rig.spriteOf(a)).toBeTruthy()
+      expect(rig.spriteOf(b)).toBeTruthy()
+      expect(rig.delayOf(a)).toBe(rig.delayOf(b))
+      expect(rig.s.decodeCalls).toHaveLength(1)
+    } finally {
+      rig.reset()
+    }
+  })
+
+  test('an unflagged still is told no once, however many rows draw it, and stays a plain img', async () => {
+    const rig = makeRig()
+    try {
+      rig.s.animated = false
+      own('LICK', file(LICK))
+      const wraps = await lines(rig, [draw('LICK'), draw('LICK LICK'), draw('x LICK')])
+      for (const w of wraps) expect(rig.spriteOf(w)).toBeNull()
+      expect(rig.s.fetchCalls).toHaveLength(1)
+      expect(rig.s.warned).toHaveLength(0)
+      for (const w of wraps) expect(w.querySelector('img').getAttribute('src')).toBe(file(LICK))
+      // told no: a later sighting does not ask again
+      await lines(rig, [draw('LICK')])
+      expect(rig.s.fetchCalls).toHaveLength(1)
+    } finally {
+      rig.reset()
+    }
+  })
+
+  test('a server ref with no flag is asked of its file too', async () => {
+    const rig = makeRig()
+    try {
+      const refs = new Map([['LICK', { url: file(LICK), source: '7tv', state: 'global', zeroWidth: false }]])
+      const [a, b] = await lines(rig, [
+        draw('LICK', { sender: new Map(), refs }),
+        draw('LICK', { sender: new Map(), refs }),
+      ])
+      expect(a.dataset.animated).toBe('?')
+      expect(rig.spriteOf(a)).toBeTruthy()
+      expect(rig.spriteOf(b)).toBeTruthy()
+    } finally {
+      rig.reset()
+    }
+  })
+
+  test("a kick emote no pool holds is stamped for the gate too (kick's api never says which move)", () => {
+    knownFrom('chan-a', [lick()])
+    const out = draw('[emote:9876543:Zork]', { ch: 'chan-a' })
+    expect(out).toContain('files.kick.com/emotes/9876543')
+    expect(out).toContain('data-animated="?"')
   })
 })
 
@@ -315,7 +404,7 @@ describe("the server's animated flag reaches the inventory and the sender sets",
     expect(mine).toContain('hs-state-owned')
     expect(mine).toContain('data-animated="1"')
     expect(draw('FLAT')).not.toContain('data-animated')
-    expect(draw('MAYBE')).not.toContain('data-animated')
+    expect(draw('MAYBE')).toContain('data-animated="?"')
     // and it mounts on the shared strip, nothing else about the row changed
     const rig = makeRig()
     try {

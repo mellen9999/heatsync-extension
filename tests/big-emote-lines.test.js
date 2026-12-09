@@ -43,6 +43,8 @@ const seven = (name, extra = {}) => [
     source: '7tv',
     state: 'channel',
     zeroWidth: false,
+    // a 7tv pool entry always carries the provider's flag; a still, so a row stamps nothing about motion
+    animated: false,
     width: 32,
     height: 32,
     ...extra,

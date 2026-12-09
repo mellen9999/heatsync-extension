@@ -195,3 +195,37 @@ export function chatGifs(raw: unknown): ChatGif[] {
   }
   return out
 }
+
+/**
+ * The IRC `gifs` tag of a PRIVMSG, as the live gifs the row draws.
+ *
+ * Twitch IRC reference: `gifs` = `<start>-<end>|<gifID>|<gifURL>`, comma
+ * separated, zero based, "must use the full url unmodified". The change-log
+ * called it `gif`; real lines (captured 2026-12-08, anonymous read-only) carry
+ * `gifs`, with `end` INCLUSIVE and counted in code points of the raw text:
+ *
+ *   gifs=0-30|laZIDKBrsr3kc1Po9o|https://media4.giphy.com/media/laZIDKBrsr3kc1Po9o/giphy.gif?cid=...
+ *   PRIVMSG #hasanabi :[Angry Music Video GIF by Korn]      (31 characters)
+ *
+ * `tag` is the value as it sits on the wire (still escaped; `\:` for `;` is
+ * undone here) and `rawText` the trailing text BEFORE any action prefix or
+ * reply "@name " is stripped, since the offsets index that. The result is the
+ * same {text, url} the EventSub fragment yields, through the same validator, so
+ * a bad entry is dropped and never half-applied.
+ */
+export function chatGifsFromTag(tag: unknown, rawText: unknown): ChatGif[] {
+  if (typeof tag !== 'string' || !tag || typeof rawText !== 'string' || !rawText) return []
+  const cps = Array.from(rawText)
+  const found: Array<{ text: string; url: string }> = []
+  const wire = tag.replace(/\\(.)/g, (_m, c: string) => (c === ':' ? ';' : c === 's' ? ' ' : c))
+  // split only where the next entry starts, so a comma inside a url survives
+  for (const entry of wire.split(/,(?=\d+-\d+\|)/)) {
+    const m = /^(\d+)-(\d+)\|[^|]*\|(.+)$/.exec(entry)
+    if (!m) continue
+    const start = Number(m[1])
+    const end = Number(m[2])
+    if (!(start <= end) || end >= cps.length) continue
+    found.push({ text: cps.slice(start, end + 1).join(''), url: m[3] })
+  }
+  return chatGifs(found)
+}

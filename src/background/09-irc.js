@@ -88,6 +88,24 @@ function bgIrcTagUnescape(v) {
   return out
 }
 
+// A twitch gif-keyboard line: the text is a caption and the IRC `gifs` tag (`start-end|id|url`, comma separated, end
+// inclusive, offsets in code points of the RAW text) names the picture. Structure only: the row validates the url
+// (https, giphy/tenor host, picture file) through hsChatGifs.chatGifs before it draws anything, so a bad one is a caption.
+function bgIrcGifsFromTag(tag, rawText) {
+  if (!tag || !rawText) return null
+  const cps = Array.from(rawText)
+  const out = []
+  for (const entry of bgIrcTagUnescape(tag).split(/,(?=\d+-\d+\|)/)) {
+    const m = /^(\d+)-(\d+)\|[^|]*\|(.+)$/.exec(entry)
+    if (!m) continue
+    const start = Number(m[1])
+    const end = Number(m[2])
+    if (!(start <= end) || end >= cps.length || out.length >= 4) continue
+    out.push({ text: cps.slice(start, end + 1).join(''), url: m[3] })
+  }
+  return out.length ? out : null
+}
+
 function bgIrcParseLine(raw, channelHint) {
   try {
     const tagsMatch = raw.match(/^@([^ ]+)/)
@@ -142,6 +160,8 @@ function bgIrcParseLine(raw, channelHint) {
       if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
       const twitchEmotes = bgIrcParseEmotesTag(tags.emotes, text)
       if (twitchEmotes) msg.twitchEmotes = twitchEmotes
+      const gifs = bgIrcGifsFromTag(tags.gifs, privmsg[2])
+      if (gifs) msg.gifs = gifs
       if (isAction) msg.isAction = true
       const bits = parseInt(tags.bits, 10) || 0
       if (bits > 0) msg.bits = bits

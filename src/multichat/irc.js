@@ -185,6 +185,11 @@ function parseIrcLine(raw, channel) {
       if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
       const twitchEmotes = parseTwitchEmotesTag(tags.emotes, text)
       if (twitchEmotes) msg.twitchEmotes = twitchEmotes
+      // a gif-keyboard line: the picture is in the `gifs` tag, the text is only its caption (gif-lines.js draws it)
+      if (tags.gifs && typeof hsChatGifs !== 'undefined') {
+        const gifs = hsChatGifs.chatGifsFromTag(tags.gifs, privmsg[2])
+        if (gifs.length) msg.gifs = gifs
+      }
       if (isAction) msg.isAction = true
       const bits = parseInt(tags.bits, 10) || 0
       if (bits > 0) msg.bits = bits

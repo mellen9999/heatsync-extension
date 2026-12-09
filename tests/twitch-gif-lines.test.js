@@ -364,6 +364,7 @@ describe('the wires', () => {
     expect(leaked).toBe('undefined,undefined,undefined')
     expect(Object.keys(hsChatGifs).sort()).toEqual([
       'chatGifs',
+      'chatGifsFromTag',
       'createGifLedger',
       'lineIsOnlyCaption',
       'parseChatGifFrame',

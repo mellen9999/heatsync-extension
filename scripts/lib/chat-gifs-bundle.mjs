@@ -23,7 +23,7 @@ export function chatGifsSource(root) {
   }
   const out = buildSync({
     stdin: {
-      contents: "export * from './chat-gifs.js'\nexport { chatGifs } from '../../shared/gif-links.ts'\n",
+      contents: "export * from './chat-gifs.js'\nexport { chatGifs, chatGifsFromTag } from '../../shared/gif-links.ts'\n",
       resolveDir: join(root, 'src', 'lib'),
       loader: 'js',
     },

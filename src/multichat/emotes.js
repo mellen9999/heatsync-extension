@@ -3594,6 +3594,8 @@ async function loadEmotes() {
             nsfw: !!e.nsfw,
             os: e.os,
             ...(e.season ? { season: e.season } : null),
+            // what heatsync says it is flagged as (/api/emotes): the render gate hides it until opted in
+            cwCats: Array.isArray(e.cw_cats) && e.cw_cats.length ? e.cw_cats : null,
           }
           hsNoteAnimated(entry)
           // See _buildChannelEmoteCache — same 7tv/bttv/ffz collision rule

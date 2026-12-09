@@ -1358,6 +1358,32 @@
         chrome.storage.local.set({ native_twitch_emotes: emotes })
       }
 
+      // Tab on twitch's own box (autocomplete-hook.js, MAIN world) asks for catalog emotes here: this world
+      // knows the viewer's content-warning opt-ins and reaches heatsync's flagged search. Only a plain word
+      // goes out; what the viewer has not opted in to never goes back, and a server that cannot answer sends
+      // null (nothing offered, never an unfiltered list).
+      if (event.data?.type === 'heatsync-remote-search' && typeof event.data.search === 'string') {
+        const { rid, search } = event.data
+        if (!Number.isSafeInteger(rid) || !/^[\w-]{2,50}$/.test(search)) return
+        let rows = null
+        try {
+          const resp = await browser.runtime.sendMessage({
+            type: 'api_fetch',
+            path: `/api/emote-search?q=${encodeURIComponent(search.toLowerCase())}&p=7tv`,
+            method: 'GET',
+            auth: false,
+          })
+          const list = (resp && resp.ok !== false ? resp.data || resp : null)?.results?.['7tv']
+          if (Array.isArray(list)) {
+            rows = list
+              .filter((e) => e && typeof e.name === 'string' && typeof e.url === 'string' && !nativeCwHidden(e))
+              .filter((e) => /^https:\/\/cdn\.7tv\.app\//.test(e.url) && e.name.length <= 64)
+              .map((e) => ({ name: e.name, url: e.url, zeroWidth: !!e.zeroWidth }))
+          }
+        } catch {}
+        window.postMessage({ type: 'heatsync-remote-search-result', rid, rows }, window.location.origin)
+      }
+
       // Predictions/polls chip from MAIN-world GQL interception
       if (event.data?.type === 'heatsync-gql-data' && _uiPrefs.showPredictionsChip) {
         const expected = window.HS?.getMainWorldNonce?.()

@@ -1309,3 +1309,84 @@ describe('isStaleConfigRev (M9: a late stale read never lays old tabs back)', ()
     expect(BG_SRC).toContain('!isStaleConfigRev(mcConfigRevSeen, currentUsername, msg.rev)')
   })
 })
+
+// ── fetchGlobalEmotes: heatsync's flags are the only source of a scanner label ─────────────────
+// A server that cannot answer (503 flags_unavailable) must not send the worker to bttv/ffz/7tv directly: those
+// carry no scan flag, so a flagged emote would draw as a picture. The labelled list keeps its labels, even
+// where the direct 7tv list wins the name.
+
+function makeGlobalsHarness({ serverResponse, twitch = [], seventv = [], direct } = {}) {
+  const broadcasts = []
+  const urls = []
+  const state = { globalEmotes: [], globalEmotesFetchPromise: null }
+  const src = sliceBetween('function fetchGlobalEmotes', '// ========== 7TV EventAPI WebSocket')
+  const run = new Function(
+    'fetchWithTimeout',
+    'withNsfwParam',
+    'API_URL',
+    'sanitizeEmoteList',
+    'fetchTwitchGlobalEmotes',
+    'fetch7TVEmotes',
+    'rankEmotePool',
+    'broadcastToTabs',
+    'log',
+    'state',
+    `let globalEmotes = state.globalEmotes
+let globalEmotesFetchPromise = null
+${src}
+return async () => { await fetchGlobalEmotes(); return globalEmotes }`,
+  )(
+    async (url) => {
+      urls.push(url)
+      return serverResponse
+    },
+    (u) => u,
+    'https://heatsync.org',
+    (l) => l.map((e) => ({ ...e, ...(e.cw_cats?.length ? {} : { cw_cats: undefined }) })),
+    async () => twitch,
+    async () => seventv,
+    (l) => l,
+    (m) => broadcasts.push(m),
+    () => {},
+    state,
+  )
+  return { run, urls, broadcasts, direct }
+}
+
+test('globals: a server that cannot answer leaves twitch only, no direct provider call', async () => {
+  const h = makeGlobalsHarness({
+    serverResponse: { ok: false, status: 503, body: { cancel() {} } },
+    twitch: [{ name: 'Kappa', source: 'twitch' }],
+    seventv: [{ name: 'lewd7', source: '7tv' }],
+  })
+  const out = await h.run()
+  expect(out.map((e) => e.name)).toEqual(['Kappa'])
+  expect(h.urls).toEqual(['https://heatsync.org/api/emotes'])
+})
+
+test("globals: the server's labels ride onto the word the direct 7tv list wins", async () => {
+  const h = makeGlobalsHarness({
+    serverResponse: {
+      ok: true,
+      json: async () => ({
+        emotes: [
+          {
+            name: 'spicy',
+            url: 'https://cdn.7tv.app/emote/B/1x.webp',
+            provider: '7tv',
+            hash: 'b',
+            cw_cats: ['sexual'],
+            nsfw: true,
+          },
+          { name: 'clean', url: 'https://cdn.7tv.app/emote/A/1x.webp', provider: '7tv', hash: 'a' },
+        ],
+      }),
+    },
+    seventv: [{ name: 'spicy', source: '7tv', hash: 'direct' }],
+  })
+  const out = await h.run()
+  const by = Object.fromEntries(out.map((e) => [e.name, e]))
+  expect(by.spicy.hash).toBe('direct')
+  expect(by.spicy.cw_cats).toEqual(['sexual'])
+  expect(by.clean.cw_cats).toBeUndefined()
+})

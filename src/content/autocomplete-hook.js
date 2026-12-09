@@ -647,13 +647,40 @@
   // search API (same source the multichat picker uses) and append to the live
   // cycle. Inserted as heatsync-style emote nodes — the name is what gets sent,
   // and renders for any recipient running the extension.
-  const SEVEN_TV_GQL = `query SearchEmotes($query: String!, $page: Int!, $perPage: Int!) {
-    emotes {
-      search(query: $query, sort: { sortBy: TOP_ALL_TIME, order: DESCENDING }, page: $page, perPage: $perPage) {
-        items { id defaultName flags { animated defaultZeroWidth nsfw } }
-      }
-    }
-  }`
+  // The catalog is asked through content.js (isolated world), never from here: it alone knows the viewer's
+  // content-warning opt-ins and can reach heatsync's /api/emote-search, which says what each emote is flagged as
+  // (the scanner and 7tv's own flag). This page-world code reads neither, so a direct 7tv call would offer a
+  // flagged emote's name. content.js leaves out what the viewer has not opted in to, and answers null when the
+  // server cannot say (then nothing is offered, never an unfiltered list).
+  const _remoteWaiters = new Map()
+  let _remoteRid = 0
+  window.addEventListener(
+    'message',
+    (e) => {
+      if (e.source !== window || e.origin !== location.origin) return
+      const d = e.data
+      if (d?.type !== 'heatsync-remote-search-result') return
+      const w = _remoteWaiters.get(d.rid)
+      if (!w) return
+      _remoteWaiters.delete(d.rid)
+      w(Array.isArray(d.rows) ? d.rows : null)
+    },
+    { signal: acSignal },
+  )
+  function askRemoteCatalog(search) {
+    return new Promise((resolve) => {
+      const rid = ++_remoteRid
+      const timer = setTimeout(() => {
+        _remoteWaiters.delete(rid)
+        resolve(null)
+      }, 5000)
+      _remoteWaiters.set(rid, (rows) => {
+        clearTimeout(timer)
+        resolve(rows)
+      })
+      window.postMessage({ type: 'heatsync-remote-search', rid, search }, location.origin)
+    })
+  }
   let _hsRemoteAbort = null
   let _hsRemoteToken = 0
   // Paged catalog cycling (mirror of the overlay's fetchRemoteEmoteMatches):
@@ -663,7 +690,6 @@
   // by all-time top is mostly emotes already loaded locally, the dedupe
   // dropped every hit, and the cycle wrapped back to 1/N as if 7TV had
   // nothing left.
-  const HS_REMOTE_PAGE = 200
   const HS_REMOTE_LOOKAHEAD = 5 // start fetching this many matches BEFORE the end
   const HS_REMOTE_MAX_MATCHES = 1000
   const HS_REMOTE_CHASE_PAGES = 4 // consecutive all-duplicate pages before giving up the trigger
@@ -698,27 +724,9 @@
     let add = []
     for (let chase = 0; chase < HS_REMOTE_CHASE_PAGES; chase++) {
       const page = (cycleState._remotePage || 0) + 1
-      let items
-      try {
-        const resp = await fetch('https://api.7tv.app/v4/gql', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: ac.signal,
-          body: JSON.stringify({
-            operationName: 'SearchEmotes',
-            query: SEVEN_TV_GQL,
-            variables: { query: search, page, perPage: HS_REMOTE_PAGE },
-          }),
-        })
-        if (!resp.ok) {
-          // Retrying a failing API on every trigger helps nobody — stop here.
-          cycleState.remoteFetched = true
-          _doneRemote()
-          return
-        }
-        const data = await resp.json()
-        items = data?.data?.emotes?.search?.items || []
-      } catch (_) {
+      const items = await askRemoteCatalog(search)
+      if (items === null) {
+        // Retrying a server that cannot answer on every trigger helps nobody: stop here.
         if (!ac.signal.aborted) cycleState.remoteFetched = true
         _doneRemote()
         return
@@ -733,25 +741,23 @@
         return
       }
       cycleState._remotePage = page
-      // Short page → the catalog has no next page for this search.
-      if (items.length < HS_REMOTE_PAGE) cycleState.remoteFetched = true
+      // The catalog answers one page: it is the whole answer.
+      cycleState.remoteFetched = true
       // Dedupe by EXACT name (casing distinguishes emotes), matching the picker.
       const have = new Set(cycleState.matches.map((m) => m.name))
       add = []
       for (const it of items) {
-        const name = it.defaultName
-        // 7tv's own sexual flag: this page-world hook cannot read the viewer's content settings, so a flagged
-        // emote is never offered here (the overlay's Tab offers it to a viewer who opted in)
-        if (!name || have.has(name) || it.flags?.nsfw === true) continue
+        const name = it.name
+        if (!name || have.has(name)) continue
         have.add(name)
         const nl = name.toLowerCase()
         add.push({
           name,
           nameLower: nl,
-          url: `https://cdn.7tv.app/emote/${it.id}/1x.webp`,
+          url: it.url,
           remote: true,
           source: '7tv',
-          zeroWidth: !!it.flags?.defaultZeroWidth,
+          zeroWidth: !!it.zeroWidth,
         })
       }
       if (add.length) break // got new content; the next page fetches as the user nears the new end

@@ -512,72 +512,6 @@ function scheduleEmoteRefetch() {
   browser.alarms?.create?.('hs-emote-refetch', { delayInMinutes: 1.5 })
 }
 
-// Fetch BTTV global emotes
-async function fetchBTTVEmotes() {
-  try {
-    const response = await fetchWithTimeout('https://api.betterttv.net/3/cached/emotes/global')
-    if (!response.ok) {
-      response.body?.cancel()
-      return []
-    }
-
-    const emotes = await response.json()
-    return sanitizeEmoteList(
-      emotes.map((e) => ({
-        name: e.code,
-        url: `https://cdn.betterttv.net/emote/${e.id}/1x.webp`,
-        animated: e.animated === true,
-        source: 'bttv',
-        hash: e.id,
-        os: bttvOversize(e),
-      })),
-    )
-  } catch (_error) {
-    return []
-  }
-}
-
-// Fetch FFZ global emotes
-async function fetchFFZEmotes() {
-  try {
-    const response = await fetchWithTimeout('https://api.frankerfacez.com/v1/set/global')
-    if (!response.ok) {
-      response.body?.cancel()
-      return []
-    }
-
-    const data = await response.json()
-    const emotes = []
-
-    const defaultSets = data?.default_sets || []
-    for (const set of Object.values(data?.sets || {})) {
-      if (defaultSets.includes(set.id)) {
-        for (const emote of set.emoticons || []) {
-          // Skip FFZ modifier emotes — see fetchFFZChannelEmotes. They're typed
-          // tokens (modifiers.js), not pool images.
-          if (emote.modifier) continue
-          // FFZ exposes animated emotes under emote.animated (animated webp);
-          // emote.urls is the static PNG first-frame. Prefer animated when present.
-          const srcs = emote.animated || emote.urls
-          if (!srcs) continue
-          const rawUrl = srcs['1'] || srcs['2'] || srcs['4']
-          if (!rawUrl) continue
-          emotes.push({
-            name: emote.name,
-            url: rawUrl.startsWith('https:') ? rawUrl : `https:${rawUrl}`,
-            source: 'ffz',
-            hash: `ffz-${emote.id}`,
-          })
-        }
-      }
-    }
-
-    return sanitizeEmoteList(emotes)
-  } catch (_error) {
-    return []
-  }
-}
-
 // Fetch 7TV global emotes — uses ETag conditional GET so 7TV can answer 304
 // when their global set hasn't changed (saves them ~30KB payload per check).
 // On 304 we reuse the previously parsed list from chrome.storage.local.
@@ -750,8 +684,13 @@ function fetchGlobalEmotes() {
             hash: e.hash,
             zeroWidth: !!e.zeroWidth,
             os: e.os > 1 ? Math.min(2, +e.os) : undefined,
+            // what heatsync says it is flagged as (the scanner, 7tv's own flag); sanitize keeps the categories
+            cw_cats: e.cw_cats,
+            nsfw: e.nsfw === true,
           })),
         )
+        // heatsync's labels, by word: the direct 7tv list below wins a name and carries none of them
+        const labelled = new Map(globalEmotes.filter((e) => e.cw_cats?.length).map((e) => [e.name, e.cw_cats]))
 
         // ALWAYS fetch Twitch + 7TV global emotes separately (server cache may be stale)
         const [twitchGlobals, seventvGlobals] = await Promise.all([fetchTwitchGlobalEmotes(), fetch7TVEmotes()])
@@ -765,7 +704,7 @@ function fetchGlobalEmotes() {
         for (const e of rankEmotePool([...seventvGlobals, ...twitchGlobals, ...globalEmotes], 'global')) {
           if (!seen.has(e.name)) {
             seen.add(e.name)
-            merged.push(e)
+            merged.push(!e.cw_cats && labelled.has(e.name) ? { ...e, cw_cats: labelled.get(e.name) } : e)
           }
         }
         globalEmotes = merged
@@ -773,17 +712,12 @@ function fetchGlobalEmotes() {
         broadcastToTabs({ type: 'global_emotes_update', emotes: globalEmotes })
         return
       }
-      log(' Server API failed, trying fallback')
-
-      // Fallback: fetch directly from APIs
-      const [bttv, ffz, sevenTV, twitchGlobal] = await Promise.all([
-        fetchBTTVEmotes(),
-        fetchFFZEmotes(),
-        fetch7TVEmotes(),
-        fetchTwitchGlobalEmotes(),
-      ])
-
-      globalEmotes = rankEmotePool([...bttv, ...ffz, ...sevenTV, ...twitchGlobal], 'global')
+      // Heatsync could not say (a 503 flags_unavailable included). Its labels are the only source for a scanner
+      // flag, so no direct provider call: bttv, ffz and 7tv would draw flagged emotes as pictures. Twitch's own
+      // globals are never flagged and stay.
+      response.body?.cancel()
+      log(' Server API failed:', response.status, '- twitch globals only')
+      globalEmotes = rankEmotePool(await fetchTwitchGlobalEmotes(), 'global')
       broadcastToTabs({ type: 'global_emotes_update', emotes: globalEmotes })
     } catch (error) {
       console.error('[heatsync] fetchGlobalEmotes failed:', error.message || error)

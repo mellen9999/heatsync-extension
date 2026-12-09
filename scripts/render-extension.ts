@@ -44,6 +44,7 @@ import { checks, closeContext, errors, fail, section, watchdog } from './render/
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
 import { rowKeysCheck } from './render/row-keys'
+import { signedOutCheck } from './render/signed-out'
 import { simulcastModCheck } from './render/simulcast-mod'
 import { soundCheck } from './render/sounds'
 import { tabCompleteCheck } from './render/tab-complete'
@@ -177,6 +178,11 @@ try {
 
   // a modified chip (`LICK w!`) stays inside the composer and the caret stays after it
   await section('composerChipCheck', () => composerChipCheck())
+
+  // ── signed out: what needs an account says so, once, in plain words ──────
+  // No login, so the feed's own nudge, a post from the feed, /op and /re and the filters reset are all
+  // driven with no token: one plain sentence each, and nothing asked of a server that would refuse.
+  await section('signedOutCheck', () => signedOutCheck())
 
   if (errors.length) fail(`runtime errors:\n  ${errors.join('\n  ')}`)
   console.log(`\n✓ render checks passed — ${checks.length} assertions`)

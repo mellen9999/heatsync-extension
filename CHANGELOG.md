@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### added
+- **twitch gifs draw** — a gif sent in twitch chat shows as the gif in the line, no waiting on heatsync (media setting still applies).
+- **follower emotes in their own room** — a twitch channel's follower emotes are yours there: picker, tab and send. everywhere else they stay plain text.
+
+### fixed
+- **kick counts length like kick does** — the box counts letters as kick does (emoji and joined glyphs as one) and 2048 bytes, so a line that fits is not turned down.
+- **emoji-heavy kick lines keep their emote** — room for the emote is counted the way kick counts, so long emoji lines no longer lose it.
+- **nsfw and content-warning emotes fail closed** — when heatsync cannot say whether an emote is flagged, it is not drawn: picker, search and rooms hold it back as words until the answer is in.
+- **personal 7tv sets are checked** — a chatter's own 7tv emotes are held against heatsync's flags before they draw.
+- **tab never offers a flagged name** — twitch's own tab completion asks heatsync's flagged list and offers only what is safe.
+- **signed out says it plainly** — a feed post, /op and /re say "that needs a heatsync account"; the feed banner stops sending readers to log in just to follow; resetting filters signed out is quiet.
+
 ## [1.7.190] — 2026-12-08
 
 ### fixed

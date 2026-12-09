@@ -7,8 +7,8 @@
 import { describe, expect, test } from 'bun:test'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, normalize, relative } from 'node:path'
-import { inGit, trackedFiles } from '../scripts/lib/tracked-files.mjs'
 import { mkTmp } from '../scripts/lib/tmp'
+import { inGit, trackedFiles } from '../scripts/lib/tracked-files.mjs'
 
 const ROOT = join(import.meta.dir, '..')
 const files = new Set(trackedFiles(ROOT))

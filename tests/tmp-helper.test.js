@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { mkTmp, cleanTmp, sweepStale } from '../scripts/lib/tmp'
+import { cleanTmp, mkTmp, sweepStale } from '../scripts/lib/tmp'
 
 // a rig that dies must not leave a chrome profile on the ram-disk /tmp
 describe('rig temp dirs', () => {
@@ -29,12 +29,16 @@ console.log(mkTmp('hs-tmp-kill-')); setInterval(() => {}, 1000)`
   test('sweepStale takes only old hs-* dirs and leaves fresh and foreign ones', () => {
     const root = mkdtempSync(join(tmpdir(), 'hs-sweep-root-'))
     try {
-      const old = join(root, 'hs-old'), fresh = join(root, 'hs-fresh'), other = join(root, 'other-old')
+      const old = join(root, 'hs-old'),
+        fresh = join(root, 'hs-fresh'),
+        other = join(root, 'other-old')
       for (const d of [old, fresh, other]) mkdirSync(d)
       const t = new Date(Date.now() - 5 * 3600_000)
       for (const d of [old, other]) utimesSync(d, t, t)
       expect(sweepStale(root)).toEqual(['hs-old'])
       expect(existsSync(fresh) && existsSync(other)).toBe(true)
-    } finally { rmSync(root, { recursive: true, force: true }) }
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 })

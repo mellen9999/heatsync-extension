@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { siteDir, siteRequired } from './site-dir.js'
 import { mkTmp } from '../scripts/lib/tmp'
+import { siteDir, siteRequired } from './site-dir.js'
 
 // the contract tests lean on this: a site that cannot be found must be loud where it is required, and
 // a HS_SITE_DIR that points at the wrong place must never turn into a quiet skip

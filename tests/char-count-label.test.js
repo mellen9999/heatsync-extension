@@ -19,7 +19,7 @@ describe('n/limit counter', () => {
     expect(charCountLabel(5, Number.NaN)).toBeNull()
   })
   test('wired: updateCharCount paints it and the css uses palette colours', () => {
-    expect(rd('input.js')).toContain('charCountLabel(text.trim().length, limit)')
+    expect(rd('input.js')).toContain('charCountLabel(len, limit)')
     const css = rd('styles/11-input-composer.css')
     expect(css).toContain('#hs-mc-charcount')
   })

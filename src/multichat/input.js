@@ -4600,11 +4600,13 @@ function updateCharCount(precomputedText) {
   const input = document.getElementById('hs-mc-input')
   if (!input) return
   const text = typeof precomputedText === 'string' ? precomputedText : getInputText()
-  const len = text.length
-  const limit = composerCharLimit(composerLegs())
+  const legs = composerLegs()
+  const limit = composerCharLimit(legs)
+  // what goes on the wire: trimmed, counted the way each platform counts (kick: graphemes + 2048 bytes)
+  const len = composerLength(legs, text.trim())
   const over = len > limit
   input.classList.toggle('over-limit', over)
-  const label = charCountLabel(text.trim().length, limit)
+  const label = charCountLabel(len, limit)
   let counter = document.getElementById('hs-mc-charcount')
   if (label) {
     if (!counter) {

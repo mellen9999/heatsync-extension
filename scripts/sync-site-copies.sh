@@ -89,6 +89,8 @@
 # runs every case through the extension's real echo dedup, retro-fold, origin stamp and merged-tab fold.
 # shared/send-targets.vectors.json is where a line typed in a tab goes (one leg until you choose more; a reply also goes
 # where its line came from): tests/send-targets-vectors.test.js runs every case through src/multichat/send-targets.js.
+# shared/send-limits.vectors.json is how long a line is against each platform's cap (kick: 500 graphemes and 2048 bytes):
+# tests/send-limits-vectors.test.js runs every case through src/multichat/send-targets.js.
 # shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
 # runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
@@ -132,6 +134,7 @@ for pair in \
   shared/send-fold.vectors.json:shared/send-fold.vectors.json \
   shared/send-fold.vectors.history:shared/send-fold.vectors.history \
   shared/send-targets.vectors.json:shared/send-targets.vectors.json \
+  shared/send-limits.vectors.json:shared/send-limits.vectors.json \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts
 do

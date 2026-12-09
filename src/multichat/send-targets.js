@@ -136,6 +136,49 @@ const YT_CHAT_MAX_LEN = 200
 /** Per-platform chat message caps (chars). Twitch and Kick both allow 500. */
 const CHAT_MAX_LEN = { twitch: 500, kick: 500, youtube: YT_CHAT_MAX_LEN }
 
+// kick (docs.kick.com/apis/chat) takes 500 grapheme clusters AND at most 2048 UTF-8 bytes
+const KICK_MAX_BYTES = 2048
+const GRAPHEME_SEGMENTER =
+  typeof Intl !== 'undefined' && /** @type {any} */ (Intl).Segmenter
+    ? new /** @type {any} */ (Intl).Segmenter(undefined, { granularity: 'grapheme' })
+    : null
+
+/** User-perceived characters: a ZWJ family or a flag is one. UTF-16 units where Segmenter is missing. */
+function graphemeCount(text) {
+  if (!GRAPHEME_SEGMENTER) return text.length
+  let n = 0
+  for (const _ of GRAPHEME_SEGMENTER.segment(text)) n++
+  return n
+}
+
+/**
+ * What a trimmed line costs against a platform's cap, in that cap's own units (shared/send-limits.vectors.json,
+ * run by tests/send-limits-vectors.test.js): twitch and youtube count UTF-16 units; kick counts graphemes, with its
+ * 2048-byte ceiling folded in as bytes*500/2048 rounded up, so cost > cap means too long for either reason.
+ * @param {'twitch'|'kick'|'youtube'} platform
+ * @param {string} text
+ * @returns {number}
+ */
+function sendCost(platform, text) {
+  if (platform !== 'kick') return text.length
+  const g = graphemeCount(text)
+  // 3 bytes per UTF-16 unit is the most there is: a short line is settled without encoding it
+  if (text.length * 3 <= KICK_MAX_BYTES && g <= CHAT_MAX_LEN.kick) return g
+  return Math.max(g, Math.ceil((new TextEncoder().encode(text).length * CHAT_MAX_LEN.kick) / KICK_MAX_BYTES))
+}
+
+/**
+ * How long the trimmed text counts against composerCharLimit(legs): the cap minus the room left on the tightest leg.
+ * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} legs
+ * @param {string} text
+ * @returns {number}
+ */
+function composerLength(legs, text) {
+  const on = SEND_LEGS.filter((p) => legs?.[p])
+  if (!on.length) return text.length
+  return composerCharLimit(legs) - Math.min(...on.map((p) => CHAT_MAX_LEN[p] - sendCost(p, text)))
+}
+
 /**
  * The "n/limit" counter: silent until the line is within 10% of the cap (the
  * site's warning band), yellow there, red once over. Counts what goes on the

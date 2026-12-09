@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.7.189] — 2026-12-08
+
 ### added
 - **follow people without an account** — kept on this browser, moved to your account when you sign in. your feed shows their posts either way.
 - settings › page background: chat shows the site's own background instead of black
@@ -11,6 +13,7 @@
 - **the 🔥 shows on your name for everyone, even when you are not signed in** — your first line each day tells heatsync you are here.
 
 ### fixed
+- **[H] only when it is true** — your own lines show [H] only when heatsync really recorded them; otherwise they show [T].
 - **copy message** — copies only the words: no name, channel tag or plus mark in front, also on rows that draw the name in a filled box.
 - **the ▼ new messages button no longer stays on screen while chat is at the bottom** — it shows only while you are scrolled up, and reaching the bottom (scroll, keys, resize, switching back to a tab) hides it and follows chat again.
 - **favourite emotes work signed out** — pin them on this browser; they join your account's list when you sign in.
@@ -29,7 +32,6 @@
 - **zebra stripes are off by default** — turn them on in settings if you want them.
 
 ### fixed
-- **[H] only when it is true** — signed out, your own lines no longer show [H] on your screen when nobody else sees it.
 - **catalog picks ship** — a 7tv, bttv or ffz pick sent through tab, the picker or an overlay keeps its emote.
 - **signed-out picks survive a slow answer** — a late reply still lands on your next line.
 - **a dropped login says so at once** — you get the log-in button right away, not after a quiet wait.

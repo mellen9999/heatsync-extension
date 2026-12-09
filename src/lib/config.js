@@ -23,7 +23,6 @@ const CONFIG = {
   API_FFZ: 'https://api.frankerfacez.com/v1',
   API_RESOLVE_TWITCH: 'https://heatsync.org/api/resolve/twitch',
   API_TWITCH_GQL: 'https://gql.twitch.tv/gql',
-  API_TWITCH_HELIX: 'https://api.twitch.tv/helix',
   API_RECENT_MSGS: 'https://heatsync.org/api/recent-messages',
   API_CHATTERINO_BADGES: 'https://heatsync.org/api/chatterino-badges',
   WS_TWITCH_IRC: 'wss://irc-ws.chat.twitch.tv:443',

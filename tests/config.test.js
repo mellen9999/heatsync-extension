@@ -52,7 +52,6 @@ describe('config: URL constants', () => {
       'API_FFZ',
       'API_RESOLVE_TWITCH',
       'API_TWITCH_GQL',
-      'API_TWITCH_HELIX',
       'API_RECENT_MSGS',
       'API_CHATTERINO_BADGES',
       'WS_TWITCH_IRC',

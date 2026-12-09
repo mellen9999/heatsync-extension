@@ -76,6 +76,7 @@ describe("twitch, the worker's two converters (09-irc.js)", () => {
       'bgIrcParseTags',
       'bgIrcNameColor',
       'bgIrcParseEmotesTag',
+      'bgIrcGifsFromTag',
       'bgIrcParseLine',
       'bgIrcRecordToExt',
     ]

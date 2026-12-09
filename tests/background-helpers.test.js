@@ -226,8 +226,22 @@ describe('sanitizeEmoteList', () => {
 // as parseIrcLine already does.
 
 const { bgIrcParseLine, bgIrcRecordToExt } = new Function(
-  `${TICKET_LIB}\n${extractConstLine('BG_IRC_COLOR_RE')}\n${extractFn('bgIrcTagUnescape')}\n${extractFn('bgIrcParseTags')}\n${extractFn('bgIrcNameColor')}\n${extractFn('bgIrcParseEmotesTag')}\n${extractFn('bgIrcParseLine')}\n${extractFn('bgIrcRecordToExt')}\nreturn { bgIrcParseLine, bgIrcRecordToExt }`,
+  `${TICKET_LIB}\n${extractConstLine('BG_IRC_COLOR_RE')}\n${extractFn('bgIrcTagUnescape')}\n${extractFn('bgIrcParseTags')}\n${extractFn('bgIrcNameColor')}\n${extractFn('bgIrcParseEmotesTag')}\n${extractFn('bgIrcGifsFromTag')}\n${extractFn('bgIrcParseLine')}\n${extractFn('bgIrcRecordToExt')}\nreturn { bgIrcParseLine, bgIrcRecordToExt }`,
 )()
+
+describe('bgIrcParseLine — the gifs tag (twitch gif keyboard, captured live 2026-12-08)', () => {
+  const url = 'https://media4.giphy.com/media/laZIDKBrsr3kc1Po9o/giphy.gif'
+  const raw = (tag) =>
+    `@display-name=A;${tag}id=m1;tmi-sent-ts=1796788183041 :a!a@a.tmi.twitch.tv PRIVMSG #hasanabi :[Angry Music Video GIF by Korn]`
+  test('a gifs tag lands on the line as [{text,url}]', () => {
+    expect(bgIrcParseLine(raw(`gifs=0-30|laZ|${url};`), 'hasanabi').gifs).toEqual([
+      { text: '[Angry Music Video GIF by Korn]', url },
+    ])
+  })
+  test('no tag, no gifs', () => {
+    expect('gifs' in bgIrcParseLine(raw(''), 'hasanabi')).toBe(false)
+  })
+})
 
 describe('bgIrcParseLine — reply-parent-user-id threading (background.js live IRC path)', () => {
   test('reply-parent tags build a replyTo object including userId', () => {

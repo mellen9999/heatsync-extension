@@ -17,7 +17,9 @@ const hsChatGifs = new Function(`${chatGifsSource(ROOT)}\nreturn ${GIFS_GLOBAL}`
 
 const URL1 = 'https://media4.giphy.com/media/laZIDKBrsr3kc1Po9o/giphy.gif'
 const CAPTION = '[Angry Music Video GIF by Korn]'
-const line = (gifs = `0-30|laZIDKBrsr3kc1Po9o|${URL1}?cid=095d7a5d03mx6i1qlweo7dvjzvq33l14ud6p93knl9vxd0wv&ep=v1_gifs_search`) =>
+const line = (
+  gifs = `0-30|laZIDKBrsr3kc1Po9o|${URL1}?cid=095d7a5d03mx6i1qlweo7dvjzvq33l14ud6p93knl9vxd0wv&ep=v1_gifs_search`,
+) =>
   `@badge-info=;badges=;color=#008000;display-name=0R4C73;emotes=;first-msg=0;flags=;${gifs ? `gifs=${gifs};` : ''}id=ecb92c46;mod=0;room-id=207813352;tmi-sent-ts=1796788183041;user-id=706063343 :0r4c73!0r4c73@0r4c73.tmi.twitch.tv PRIVMSG #hasanabi :${CAPTION}`
 
 // the background parser, carved out of the real source

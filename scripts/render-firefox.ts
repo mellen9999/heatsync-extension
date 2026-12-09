@@ -116,7 +116,7 @@ async function pickerOpens(s: Session, label: string) {
 async function leg(name: string, url: string, run: (s: Session, web: ReturnType<typeof startFixtureWeb>) => Promise<void>, seed: Record<string, unknown>) {
   console.log(`\n── firefox ${name} ──`)
   const web = startFixtureWeb()
-  // a catalog emote no room holds: Tab finds it through the FFZ search, and a send of it is a pick
+  // a catalog emote no room holds: Tab finds it through heatsync's catalog search, and a send of it is a pick
   web.ffz.push({ id: 991, name: 'SENDPICK' })
   const t0 = Date.now()
   const s = await startSession(EXT, { profile: web.profile, prefs: web.prefs })

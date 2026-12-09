@@ -81,7 +81,7 @@ export function startFixtureWeb() {
   const irc = new Set<any>()
   const hs = new Set<any>()
   const tickets = new Map<string, TicketRefs>()
-  /** what the FFZ emote search knows (a Tab's catalog answer): {id, name}; a pick from here is one a room cannot read back */
+  /** what the catalog search knows under ffz (a Tab's answer): {id, name}; a pick from here is one a room cannot read back */
   const ffz: Array<{ id: number; name: string }> = []
   let filed = 0
   let echoes = 0
@@ -110,14 +110,16 @@ export function startFixtureWeb() {
           return refs ? json({ refs }) : json({ error: 'no such ticket' }, 404)
         }
         // the cosmetics batch: only user 77 has a badge, so a row shows it and others do not
+        // the catalog search Tab and the picker ask first (and only: a provider direct call would carry no scan flag)
+        if (url.pathname === '/api/emote-search') {
+          const q = (url.searchParams.get('q') || '').toLowerCase()
+          const hits = ffz.filter((e) => e.name.toLowerCase().includes(q))
+          const rows = hits.map((e) => ({ id: e.id, name: e.name, url: `https://cdn.frankerfacez.com/emote/${e.id}/1` }))
+          return json({ results: { '7tv': [], bttv: [], ffz: rows } })
+        }
         if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'plus_12m' } })
         if (/\.(png|webp|gif)$/.test(url.pathname)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
         return json({}, 404)
-      }
-      if (host === 'api.frankerfacez.com' && url.pathname === '/v1/emotes') {
-        const q = (url.searchParams.get('q') || '').toLowerCase()
-        const hits = ffz.filter((e) => e.name.toLowerCase().includes(q))
-        return json({ emoticons: hits.map((e) => ({ ...e, urls: { '1': `https://cdn.frankerfacez.com/emote/${e.id}/1` }, usage_count: 500 })) })
       }
       if (IMAGE_HOSTS.includes(host)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
       const page = PAGE_HOSTS[host]

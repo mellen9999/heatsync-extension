@@ -175,7 +175,6 @@ try {
   if (process.env.PH4) {
     // no pointer: events are dispatched from page context so a covered control cannot time the rig out
     const fire = (sel: string, type = 'click') => p.evaluate(([s, t]: string[]) => { const e = document.querySelector(s) as HTMLElement | null; if (!e) return false; e.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, clientX: 1400, clientY: 40, button: t === 'contextmenu' ? 2 : 0 })); return true }, [sel, type])
-    const longName = 'longchannelnamethatgoesonandon'
     await step('tab-edit-long', async () => { await fire(`.hs-mc-tab[data-tab="a"]`, 'contextmenu'); await p.waitForTimeout(300); await p.evaluate(() => { const it = [...document.querySelectorAll('[role=menuitem]')].find((e) => /edit/i.test(e.textContent || '')) as HTMLElement; it?.click() }) })
     await step('tab-edit-merged', async () => { await p.keyboard.press('Escape'); await fire(`.hs-mc-tab[data-tab="probechan"]`, 'contextmenu'); await p.waitForTimeout(300); await p.evaluate(() => { const it = [...document.querySelectorAll('[role=menuitem]')].find((e) => /edit/i.test(e.textContent || '')) as HTMLElement; it?.click() }) })
     await step('whispers', async () => { await fire('.hs-mc-tab[data-tab="whispers"]') })

@@ -1066,6 +1066,46 @@ browser.storage.onChanged.addListener((changes, area) => {
   personal7tvOn = on
   drop7tvPersonal() // off: free it; on: the cached sets lacked it, so ask again
 })
+// heatsync's flags (scanner + mod) for the ids of a personal set, one batched ask per 100 (GET /api/emote-flags),
+// each id remembered 10 minutes. 7tv's own sexual flag is the only warning the set itself carries; this adds ours.
+// Returns id -> { cats, nsfw, gone }, or null when any ask failed: the caller draws the set as words, not pictures.
+const STV_PERSONAL_FLAGS_MAX = 500
+const _stvFlagMemo = new Map() // emote id -> { at, cats, nsfw, gone }
+let _stvFlagsDownUntil = 0 // a failed ask is not repeated for every chatter's set for 30s
+async function stvPersonalFlags(ids) {
+  if (Date.now() < _stvFlagsDownUntil) return null
+  const out = new Map()
+  const need = []
+  const now = Date.now()
+  for (const id of ids) {
+    const hit = _stvFlagMemo.get(id)
+    if (hit && now - hit.at < 600_000) out.set(id, hit)
+    else need.push(id)
+  }
+  for (let i = 0; i < need.length; i += 100) {
+    const chunk = need.slice(i, i + 100)
+    let body
+    try {
+      const res = await fetchWithTimeout(`${API_URL}/api/emote-flags?p=7tv&ids=${chunk.join(',')}`)
+      if (!res.ok) throw new Error(`flags ${res.status}`)
+      body = await res.json()
+      if (!body || typeof body.flags !== 'object' || !Array.isArray(body.gone)) throw new Error('flags shape')
+    } catch {
+      _stvFlagsDownUntil = Date.now() + 30_000
+      return null
+    }
+    const gone = new Set(body.gone)
+    for (const id of chunk) {
+      const f = body.flags[id]
+      const cats = Array.isArray(f?.cw_cats) ? f.cw_cats.filter((c) => typeof c === 'string') : []
+      const e = { at: now, cats, nsfw: f?.nsfw === true, gone: gone.has(id) }
+      _stvFlagMemo.set(id, e)
+      out.set(id, e)
+    }
+    while (_stvFlagMemo.size > 5000) _stvFlagMemo.delete(_stvFlagMemo.keys().next().value)
+  }
+  return out
+}
 async function capture7TVPersonalEntitlement(body) {
   try {
     const obj = body?.object || body
@@ -1085,9 +1125,18 @@ async function capture7TVPersonalEntitlement(body) {
     const data = await res.json()
     stvCheckShape('set', data)
     const out = {}
-    for (const e of data?.emotes || []) {
-      if (!e?.name || !e?.id) continue
+    const rows = (data?.emotes || []).filter((e) => e?.name && e?.id && /^[A-Za-z0-9]{8,32}$/.test(String(e.id)))
+    // heatsync's own flags first: unreadable, or a set too big to check whole, is held back as words (fail closed)
+    const ours =
+      rows.length && rows.length <= STV_PERSONAL_FLAGS_MAX
+        ? await stvPersonalFlags([...new Set(rows.map((e) => e.id))])
+        : null
+    if (rows.length && !ours) return
+    for (const e of rows) {
+      const mine = ours.get(e.id)
+      if (mine.gone) continue // always-blocked: shown to nobody
       const flags = (e.flags || 0) | (e.data?.flags || 0)
+      const sexual = (flags & 65536) !== 0
       out[e.name] = {
         url: `https://cdn.7tv.app/emote/${e.id}/1x.avif`,
         source: '7tv',
@@ -1096,8 +1145,11 @@ async function capture7TVPersonalEntitlement(body) {
         hash: e.id,
         animated: !!e.data?.animated,
         personal: true,
-        // 7tv's own sexual flag: the row's gate (multichat hsChannelNsfwHidden, the native page's) hides it until opted in
-        nsfw: (flags & 65536) !== 0,
+        // 7tv's own sexual flag and heatsync's (scanner + mod): the row's gate hides it until opted in
+        nsfw: sexual || mine.nsfw || mine.cats.length > 0,
+        ...(sexual || mine.cats.length
+          ? { cw_cats: [...new Set([...(sexual ? ['sexual'] : []), ...mine.cats])] }
+          : null),
       }
     }
     if (Object.keys(out).length) {

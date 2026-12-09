@@ -1130,11 +1130,13 @@ async function capture7TVPersonalEntitlement(body) {
     const ours =
       rows.length && rows.length <= STV_PERSONAL_FLAGS_MAX
         ? await stvPersonalFlags([...new Set(rows.map((e) => e.id))])
-        : null
-    if (rows.length && !ours) return
+        : rows.length
+          ? null
+          : new Map()
+    if (!ours) return
     for (const e of rows) {
       const mine = ours.get(e.id)
-      if (mine.gone) continue // always-blocked: shown to nobody
+      if (!mine || mine.gone) continue // always-blocked: shown to nobody
       const flags = (e.flags || 0) | (e.data?.flags || 0)
       const sexual = (flags & 65536) !== 0
       out[e.name] = {

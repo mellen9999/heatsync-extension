@@ -10,3 +10,6 @@ declare const __HS_HOST__: 'twitch' | 'kick' | 'youtube'
 // src/content/shared-utils.js assigns window.HS and the manifest loads it before
 // every consumer in the same isolated world, so the bare name resolves.
 declare const HS: any
+
+// scripts/lib/chat-gifs-bundle.mjs: the twitch gif-keyboard rules as one global in the multichat bundle
+declare const hsChatGifs: any

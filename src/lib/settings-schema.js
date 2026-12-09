@@ -67,6 +67,7 @@ import { namePaintsOn } from './utils.js'
 //              shows a [reload] chip when current differs from boot
 //   hosts      ['twitch'|'kick'|'youtube'] — the sites the row affects; the
 //              settings page shows it only there (absent = every site)
+//   noRow      no settings row at all; the key, default and stored value stay (nothing deleted)
 //   chromeOnly row shows only where the extension has a service worker (chrome); firefox has no push
 //   cw         {stateKey, serverBody, noun} — per-viewer content-warning
 //              filter: local bool + server PATCH /api/user/settings with
@@ -119,6 +120,7 @@ import { namePaintsOn } from './utils.js'
  * @property {boolean} [reloadApply]
  * @property {number} [displayScale]
  * @property {('twitch'|'kick'|'youtube')[]} [hosts] sites the row affects
+ * @property {boolean} [noRow] no settings row; the key, default and stored value stay
  * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
  * @property {{stateKey:string,serverBody:string,noun:string}} [cw]
  */
@@ -1614,7 +1616,10 @@ const SETTINGS = [
     cw: { stateKey: 'gore', serverBody: 'show_gore_emotes', noun: 'gore emotes setting' },
   },
   {
+    // noRow: the server never flags weapons (sub-score ignored, migration 360 stripped the labels), so the pill did
+    // nothing while reading as a filter. The key, its default and any stored value stay; one line back brings it.
     key: 'viewer_show_weapon',
+    noRow: true,
     basic: true,
     type: 'bool',
     default: false,

@@ -144,6 +144,7 @@ function _hasPushWorker() {
 
 function _rowApplies(def) {
   return (
+    !def.noRow &&
     (!def.chromeOnly || _hasPushWorker()) &&
     settingShowsOnHost(def, typeof hostPlatform !== 'undefined' ? hostPlatform : undefined) &&
     _depSatisfied(def)

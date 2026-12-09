@@ -227,3 +227,16 @@ test('mentionSoundVolume: silent by default, no default-flip migration (nothing 
   expect(rangeDef.default).toBe(0)
   expect(rangeDef.migrate).toBeUndefined()
 })
+
+// the server never flags weapons, so the pill did nothing while reading as a filter: no row, key and stored value stay
+test('weapons setting has no settings row but keeps its key and default', () => {
+  const def = SETTINGS.find((d) => d.key === 'viewer_show_weapon')
+  expect(def.noRow).toBe(true)
+  expect(def.default).toBe(false)
+  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual(['viewer_show_weapon'])
+})
+
+test('the settings page skips a noRow setting', async () => {
+  const src = await Bun.file(new URL('../src/multichat/settings-ui.js', import.meta.url)).text()
+  expect(src).toMatch(/function _rowApplies\(def\) \{\s*return \(\s*!def\.noRow &&/)
+})

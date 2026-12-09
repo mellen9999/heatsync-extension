@@ -7,6 +7,7 @@
 - **follower emotes in their own room** — a twitch channel's follower emotes are yours there: picker, tab and send. everywhere else they stay plain text.
 
 ### fixed
+- **weapons toggle is gone** — heatsync never flags weapons, so the switch did nothing. it is hidden; a value you saved stays.
 - **kick counts length like kick does** — the box counts letters as kick does (emoji and joined glyphs as one) and 2048 bytes, so a line that fits is not turned down.
 - **emoji-heavy kick lines keep their emote** — room for the emote is counted the way kick counts, so long emoji lines no longer lose it.
 - **nsfw and content-warning emotes fail closed** — when heatsync cannot say whether an emote is flagged, it is not drawn: picker, search and rooms hold it back as words until the answer is in.

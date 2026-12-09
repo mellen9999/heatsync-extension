@@ -31,6 +31,15 @@ const GIF = Buffer.from(
   'R0lGODlhEAAQAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAGQAAACwAAAAAEAAQAAAIHQABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFgQEBACH5BAEZAAEALAAAAAAQABAAgQD/AAAAAAAAAAAAAAgdAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWBAQEAIfkEARkAAQAsAAAAABAAEACBAAD/AAAAAAAAAAAACB0AAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYEBAQAh+QQBGQABACwAAAAAEAAQAIH//wAAAAAAAAAAAAAIHQABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFgQEBADs=',
   'base64',
 )
+// the same four frames at 100 / 300 / 100 / 300ms: a file whose frames are not evenly held (8 of the 21
+// animated emotes measured on prod are like it), so the strip is resampled and its period is the file's loop
+const VAR_DELAYS_CS = [10, 30, 10, 30]
+const VAR_GIF = Buffer.from(GIF)
+for (let i = 0, f = 0; i + 5 < VAR_GIF.length && f < VAR_DELAYS_CS.length; i++) {
+  if (VAR_GIF[i] === 0x21 && VAR_GIF[i + 1] === 0xf9 && VAR_GIF[i + 2] === 0x04) {
+    VAR_GIF.writeUInt16LE(VAR_DELAYS_CS[f++], i + 4)
+  }
+}
 const CORS = { 'access-control-allow-origin': '*' }
 const html =
   '<!doctype html><html><head><title>fixture</title></head><body style="margin:0"><div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div></body></html>'
@@ -68,6 +77,7 @@ try {
     await c.route(h, (r: any) => r.abort())
   await c.route('https://cdn.7tv.app/**', (r: any) => {
     const u = r.request().url()
+    if (u.includes('/SPINVAR')) return r.fulfill({ status: 200, contentType: 'image/gif', body: VAR_GIF, headers: CORS })
     if (u.includes('/SPIN')) return r.fulfill({ status: 200, contentType: 'image/gif', body: GIF, headers: CORS })
     return r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: CORS })
   })
@@ -208,7 +218,7 @@ try {
 
   // d. a picture whose record says nothing about motion: your own set (the server's rows have no flag),
   // a sender's pick, a kick emote. It is not in any pool, so nothing taught the by-picture memory either.
-  await seedInventory([mine('Mine', 'SPIN03', 1), mine('Rock', 'STILL01', 2)])
+  await seedInventory([mine('Mine', 'SPIN03', 1), mine('Rock', 'STILL01', 2), mine('Vary', 'SPINVAR01', 3)])
   await p.waitForTimeout(1500)
   line('Probeuser', 'Mine')
   line('Probeuser', 'hi Mine Mine')
@@ -222,6 +232,18 @@ try {
   line('Probeuser', 'Mine')
   check(await settled(4, 'Mine'), 'd. a late unflagged copy joins the strips')
   await sampleSameFrame('d (unflagged, late)', 4, 'Mine')
+  // frames held for different lengths: still one strip on one frame, and its period is the file's loop
+  line('Probeuser', 'Vary hi Vary')
+  line('Probeuser', 'Vary')
+  check(await settled(3, 'Vary'), `d. copies of an unflagged emote with uneven frame delays are strips (${JSON.stringify((await copies('Vary')).out.map((x) => x.sprite))})`)
+  await sampleSameFrame('d (uneven delays)', 3, 'Vary')
+  const periods = await p.evaluate(() =>
+    [...document.querySelectorAll('#hs-mc-messages .hs-mc-emote-wrapper[data-emote-name="Vary"] .hs-sprite > i')].map((i) =>
+      parseFloat((i as HTMLElement).style.getPropertyValue('--hs-sp-dur')),
+    ),
+  )
+  const loop = VAR_DELAYS_CS.reduce((a, b) => a + b, 0) * 10
+  check(periods.length === 3 && periods.every((x) => x === loop), `d. the strip's period is the file's loop: ${loop}ms (got ${JSON.stringify(periods)})`)
   // a still is measured once and told no: it stays a plain <img>, and 3 rows did not ask 3 times
   const rock = (await copies('Rock')).out
   check(rock.length === 3 && rock.every((x) => !x.sprite), `d. an unflagged still stays a plain <img> (${JSON.stringify(rock.map((x) => x.sprite))})`)

@@ -2,11 +2,10 @@
  * Who gets the twitch login.
  *
  * `get_twitch_auth_token` used to hand the raw twitch auth cookie to any content
- * script that asked, for four jobs — three of which never needed the value.
- * Now: presence checks ask twitch_auth_status (a yes/no), helix lookups are made
- * by the worker (twitch_helix), and the one job that does need the value (the
- * authed chat socket on a kick / youtube page) gets it only from the overlay's
- * top frame on a twitch / kick / youtube tab.
+ * script that asked, for several jobs, most of which never needed the value.
+ * Now: presence checks ask twitch_auth_status (a yes/no), and the one job that
+ * does need the value (the authed chat socket on a kick / youtube page) gets it
+ * only from the overlay's top frame on a twitch / kick / youtube tab.
  *
  * The real source runs here: the helpers are sliced out of 02-auth-live.js, and
  * the three handler branches out of 07-handle-message.js, against a fake
@@ -66,7 +65,7 @@ function load({ cookies = { 'auth-token': SECRET, name: 'Streamer' }, userInfo =
       if (message.type === '__none__') {
       ${GQL_BRANCH} }
     }
-    return { twitchGrantAllowed, twitchSessionSenderOk, readTwitchSession, twitchHelix, branch, gqlBranch }`,
+    return { twitchGrantAllowed, twitchSessionSenderOk, readTwitchSession, branch, gqlBranch }`,
   )
   return { ...make(browser, fetchWithTimeout), calls }
 }
@@ -213,115 +212,6 @@ describe('twitch_auth_status — presence without the value', () => {
   })
 })
 
-describe('twitch_helix — the worker makes the call, the token stays', () => {
-  test('self_id: asks helix with the cookie, answers the id only', async () => {
-    const h = load()
-    const r = await ask(h.branch, { type: 'twitch_helix', op: 'self_id' }, onTab('https://kick.com/x'))
-    expect(r).toEqual({ ok: true, id: '4242' })
-    expect(JSON.stringify(r)).not.toContain(SECRET)
-    expect(h.calls.fetches).toHaveLength(1)
-    expect(h.calls.fetches[0].url).toBe('https://api.twitch.tv/helix/users')
-    expect(h.calls.fetches[0].opts.headers.Authorization).toBe(`Bearer ${SECRET}`)
-    expect(h.calls.fetches[0].opts.credentials).toBe('omit')
-  })
-
-  test('self_id: a helix error is reported with its status, no token', async () => {
-    const h = load({ fetchImpl: async () => ({ ok: false, status: 401, json: async () => ({}) }) })
-    const r = await ask(h.branch, { type: 'twitch_helix', op: 'self_id' }, sender())
-    expect(r).toEqual({ ok: false, status: 401, error: 'helix 401' })
-  })
-
-  test('whisper_subscribe: posts the websocket subscription, answers the status', async () => {
-    const h = load({ fetchImpl: async () => ({ ok: true, status: 202, json: async () => ({}) }) })
-    const r = await ask(
-      h.branch,
-      { type: 'twitch_helix', op: 'whisper_subscribe', args: { sessionId: 'AQoQexample-session_id', userId: '4242' } },
-      sender(),
-    )
-    expect(r).toEqual({ ok: true, status: 202 })
-    const call = h.calls.fetches[0]
-    expect(call.url).toBe('https://api.twitch.tv/helix/eventsub/subscriptions')
-    expect(call.opts.method).toBe('POST')
-    expect(JSON.parse(call.opts.body)).toEqual({
-      type: 'user.whisper.message',
-      version: '1',
-      condition: { user_id: '4242' },
-      transport: { method: 'websocket', session_id: 'AQoQexample-session_id' },
-    })
-  })
-
-  test('whisper_subscribe: a 403 comes back as 403 (the overlay gives up on it)', async () => {
-    const h = load({ fetchImpl: async () => ({ ok: false, status: 403, json: async () => ({}) }) })
-    const r = await ask(
-      h.branch,
-      { type: 'twitch_helix', op: 'whisper_subscribe', args: { sessionId: 'AQoQexample-session_id', userId: '4242' } },
-      sender(),
-    )
-    expect(r).toEqual({ ok: false, status: 403 })
-  })
-
-  test('whisper_subscribe: malformed ids never reach helix', async () => {
-    const h = load()
-    for (const args of [
-      { sessionId: '', userId: '4242' },
-      { sessionId: 'AQoQexample-session_id', userId: 'not-a-number' },
-      { sessionId: 'x'.repeat(500), userId: '4242' },
-      { sessionId: 'a b/../c', userId: '4242' },
-      {},
-    ]) {
-      const r = await ask(h.branch, { type: 'twitch_helix', op: 'whisper_subscribe', args }, sender())
-      expect(r).toEqual({ ok: false, error: 'bad_args' })
-    }
-    expect(h.calls.fetches).toHaveLength(0)
-  })
-
-  test('only the two named ops exist: no caller-chosen url, no generic proxy', async () => {
-    const h = load()
-    for (const op of ['', 'proxy', 'fetch', '../users', 'self_id/../x']) {
-      const r = await ask(
-        h.branch,
-        { type: 'twitch_helix', op, url: 'https://evil.example/', args: { url: 'https://evil.example/' } },
-        sender(),
-      )
-      expect(r).toEqual({ ok: false, error: 'unknown_op' })
-    }
-    expect(h.calls.fetches).toHaveLength(0)
-  })
-
-  test('no login: nothing is sent to helix', async () => {
-    const h = load({ cookies: {} })
-    expect(await ask(h.branch, { type: 'twitch_helix', op: 'self_id' }, sender())).toEqual({
-      ok: false,
-      error: 'no_token',
-    })
-    expect(h.calls.fetches).toHaveLength(0)
-  })
-
-  test('a network failure answers ok:false, never an unhandled rejection', async () => {
-    const h = load({
-      fetchImpl: async () => {
-        throw new Error('offline')
-      },
-    })
-    expect(await ask(h.branch, { type: 'twitch_helix', op: 'self_id' }, sender())).toEqual({
-      ok: false,
-      error: 'offline',
-    })
-  })
-
-  test('refused for heatsync.org and subframes: nothing read, nothing sent', async () => {
-    const h = load()
-    for (const from of [onTab('https://heatsync.org/'), sender({ frameId: 4 })]) {
-      expect(await ask(h.branch, { type: 'twitch_helix', op: 'self_id' }, from)).toEqual({
-        ok: false,
-        error: 'unauthorized sender',
-      })
-    }
-    expect(h.calls.cookieReads).toBe(0)
-    expect(h.calls.fetches).toHaveLength(0)
-  })
-})
-
 describe('twitch_gql_authed (runs a query as the twitch login)', () => {
   test('refused for heatsync.org and subframes before the cookie is read', async () => {
     const h = load()
@@ -374,12 +264,6 @@ describe('the content scripts: the value is asked for by the chat socket and not
     // bootstrap.js: two dev-build-only hooks that never ship (__HS_DEV_BUILD__).
     expect(Object.keys(users).sort()).toEqual(['input.js'])
     expect(users['input.js']).toBe(3)
-  })
-
-  test('the eventsub whisper socket holds no token and sends no authorization header', () => {
-    const src = read('eventsub-whispers.js')
-    expect(src).not.toMatch(/Authorization|Bearer|getTwitchAuthToken/)
-    expect(src).not.toMatch(/api\.twitch\.tv/)
   })
 
   test('presence checks use the status call', () => {

@@ -818,11 +818,9 @@ async function getAuthCookie({ fresh = false } = {}) {
 // TWITCH SESSION — the twitch.tv login cookie stays in this worker
 // ============================================
 // `auth-token` on twitch.tv is the user's twitch login. Content scripts used to
-// ask for it by value (`get_twitch_auth_token`) for four different jobs, and
-// three of them never needed the value:
+// ask for it by value (`get_twitch_auth_token`) for several jobs, and
+// most never needed the value:
 //   - "is there a twitch login, and whose"  → twitch_auth_status (yes/no + name)
-//   - helix lookups: own user id, the whisper subscription → twitch_helix; the
-//     worker makes the call, the answer leaves, the token does not
 //   - the authed chat socket on kick/youtube pages must send `PASS oauth:<token>`
 //     from the page's own WebSocket → get_twitch_auth_token, still handed out
 //     (that one job), but only to the overlay's top frame on a twitch / kick /
@@ -937,44 +935,6 @@ async function readTwitchSession() {
       ? decodeURIComponent(nameCookie.value).toLowerCase()
       : stored?.user_info?.twitch_username || null,
   }
-}
-
-// The two helix calls the overlay needs, by name. Not a proxy: no other path, no
-// caller-chosen url or body.
-//   self_id            → { ok, id }
-//   whisper_subscribe  → { ok, status }   args: { sessionId, userId }
-async function twitchHelix(op, args = {}) {
-  const { token } = await readTwitchSession()
-  if (!token) return { ok: false, error: 'no_token' }
-  const headers = { 'Client-Id': TWITCH_WEB_CLIENT_ID, Authorization: `Bearer ${token}` }
-  if (op === 'self_id') {
-    const resp = await fetchWithTimeout('https://api.twitch.tv/helix/users', { headers, credentials: 'omit' }, 8000)
-    if (!resp.ok) return { ok: false, status: resp.status, error: `helix ${resp.status}` }
-    const id = (await resp.json().catch(() => null))?.data?.[0]?.id
-    return id ? { ok: true, id: String(id) } : { ok: false, error: 'no_id' }
-  }
-  if (op === 'whisper_subscribe') {
-    const sessionId = String(args.sessionId ?? '')
-    const userId = String(args.userId ?? '')
-    if (!/^[\w-]{8,200}$/.test(sessionId) || !/^\d{1,20}$/.test(userId)) return { ok: false, error: 'bad_args' }
-    const resp = await fetchWithTimeout(
-      'https://api.twitch.tv/helix/eventsub/subscriptions',
-      {
-        method: 'POST',
-        headers: { ...headers, 'Content-Type': 'application/json' },
-        credentials: 'omit',
-        body: JSON.stringify({
-          type: 'user.whisper.message',
-          version: '1',
-          condition: { user_id: userId },
-          transport: { method: 'websocket', session_id: sessionId },
-        }),
-      },
-      8000,
-    )
-    return { ok: resp.status === 202, status: resp.status }
-  }
-  return { ok: false, error: 'unknown_op' }
 }
 
 // Fetch user's emote inventory via HTTP

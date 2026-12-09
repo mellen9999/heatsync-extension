@@ -93,7 +93,6 @@ describe('stored timeline: twins from before the pairing are healed on load', ()
 describe('every producer names its transport', () => {
   test.each([
     ['auth-irc.js', /handleIncomingWhisper\(\{ \.\.\.msg, src: 'irc' \}\)/],
-    ['eventsub-whispers.js', /src: 'eventsub',\n\s*\}\)/],
     ['social.js', /if \(msg\.data\.platform === 'twitch'\) handleServerWhisperPush\(msg\.data\)/],
     ['whispers.js', /function handleServerWhisperPush\(data\) \{\n\s*handleIncomingWhisper\(\{[^}]*src: 'server',/],
   ])('%s', (file, re) => {

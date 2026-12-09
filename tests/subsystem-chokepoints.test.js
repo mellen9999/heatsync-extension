@@ -114,10 +114,9 @@ describe('subsystem chokepoints', () => {
     expect(fn.indexOf("gateAtBoot('whispers')")).toBeLessThan(fn.indexOf('_whisperMarkSeen'))
   })
 
-  test('whispers: all three producers really do funnel through it', () => {
+  test('whispers: every producer really do funnel through it', () => {
     for (const [file, src] of [
       ['auth-irc.js', read('src', 'multichat', 'auth-irc.js')],
-      ['eventsub-whispers.js', read('src', 'multichat', 'eventsub-whispers.js')],
       ['social.js', SOCIAL],
     ]) {
       // social.js hands the server push to handleServerWhisperPush (whispers.js), which is the chokepoint call

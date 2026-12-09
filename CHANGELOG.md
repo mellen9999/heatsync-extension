@@ -1,5 +1,10 @@
 # changelog
 
+## [Unreleased]
+
+### removed
+- **no more reading twitch whispers with your twitch.tv login** — heatsync no longer borrows your twitch web session to listen for whispers. whispers now arrive through heatsync.org: link them once at heatsync.org (settings, whispers) and they show here like before.
+
 ## [1.7.191] — 2026-12-09
 
 ### added

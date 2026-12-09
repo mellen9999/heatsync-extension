@@ -989,7 +989,6 @@ const MULTICHAT_MODULES = [
   'local-follows.js',
   'social.js',
   'whispers.js',
-  'eventsub-whispers.js',
   'cross-follow.js',
   'sent-history.js',
   'composer-attrs.js',

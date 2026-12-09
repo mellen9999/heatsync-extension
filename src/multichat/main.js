@@ -585,14 +585,6 @@ async function init() {
         initKickNativeTap()
       } catch (_) {}
     }
-    // Twitch deprecated WHISPER over IRC in Feb 2023 — receive via EventSub instead.
-    // Works on any host (the ESW socket is independent of the chat IRC).
-    // Guarded: a sync throw here used to kill every init below it silently.
-    try {
-      if (gateAtBoot('whispers')) startEventSubWhispers()
-    } catch (e) {
-      log('whispers init failed:', e?.message)
-    }
 
     // AutoMod hold-queue — works on any host (channel tabs, not the current
     // page, decide relevance). Registers unconditionally: isEnabled() is
@@ -2024,17 +2016,6 @@ async function init() {
     () => {
       probeUnlinkedLegs(legLoggedIn, 2000).then((back) => back && updateSendTag())
       forgetYtNameIfSignedOut()
-    },
-    { signal: mcSignal },
-  )
-
-  // 4. Reconnect EventSub whispers on tab focus
-  document.addEventListener(
-    'visibilitychange',
-    () => {
-      if (document.visibilityState !== 'visible') return
-      if (!isEnabled('whispers')) return
-      reconnectEventSubIfDead()
     },
     { signal: mcSignal },
   )

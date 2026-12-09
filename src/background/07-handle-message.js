@@ -1021,24 +1021,13 @@ async function handleMessage(message, sender, sendResponse) {
       .then(({ token, username }) => sendResponse({ loggedIn: !!token, username }))
       .catch(() => sendResponse({ loggedIn: false, username: null }))
     return true
-  } else if (message.type === 'twitch_helix') {
-    // A named helix call made from here, so the twitch token never reaches a
-    // content script for it (see TWITCH SESSION in 02-auth-live.js).
-    if (!twitchSessionSenderOk(sender)) {
-      sendResponse({ ok: false, error: 'unauthorized sender' })
-      return true
-    }
-    twitchHelix(String(message.op || ''), message.args || {})
-      .then((r) => sendResponse(r))
-      .catch((e) => sendResponse({ ok: false, error: e?.message || 'helix failed' }))
-    return true
   } else if (message.type === 'get_twitch_auth_token') {
     // The raw twitch login, for ONE job: the authed chat socket on a kick or
     // youtube page, which has to send `PASS oauth:<token>` from the page's own
     // WebSocket. Handed only to the overlay's top frame on a twitch / kick /
     // youtube tab; heatsync.org, subframes, the popup and anything outside the
-    // extension get nothing. Presence checks use twitch_auth_status and helix
-    // lookups use twitch_helix, so they never see the value.
+    // extension get nothing. Presence checks use twitch_auth_status, so they
+    // never see the value.
     if (!twitchSessionSenderOk(sender)) {
       sendResponse({ token: null, username: null, error: 'unauthorized sender' })
       return true

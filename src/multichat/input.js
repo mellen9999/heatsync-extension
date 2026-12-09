@@ -6258,15 +6258,6 @@ async function getTwitchLoginAsync() {
   return { loggedIn: false, username: null }
 }
 
-// A named helix call made by the background (op: self_id | whisper_subscribe); never throws.
-async function twitchHelixViaBg(op, args) {
-  const resp = await safeSendMessage({ type: 'twitch_helix', op, args: args || {} }).catch((e) => ({
-    ok: false,
-    error: e?.message || 'bridge_failed',
-  }))
-  return resp && typeof resp === 'object' ? resp : { ok: false, error: 'no_response' }
-}
-
 // Send message to current tab's channel
 // Emoji lookup map — LAZY. emoji-data.js is a sibling content script; the
 // manifest lists it before the bundle in the same entry (same-block order IS

@@ -90,6 +90,7 @@
     // Virtual scroll state
     let _virtualPickerEmotes = [] // current filtered emote list for virtual scroll
     let _virtualRecentCount = 0 // number of recent emotes rendered (non-virtualized)
+    let _virtualRecents = [] // the recent emotes drawn, in the order drawn (a flagged one is left out)
     let _virtualScrollHandler = null // scroll listener reference
     let _virtualGridDelegated = false // whether event delegation is set up
 
@@ -109,10 +110,30 @@
         isEmoji: emote.isEmoji,
         provider: emote.provider,
         hash: emote.hash,
+        cw_cats: cwCatsOf(emote) || undefined,
       })
       if (recentEmotes.length > RECENT_MAX) recentEmotes.length = RECENT_MAX
       chrome.storage.local.set({ recent_emotes: recentEmotes })
     }
+
+    // Content-warning emotes (lib/emote-cw.js): a flagged emote is in no list here until the viewer opts in to its
+    // category, read from the same viewer_show_* settings the overlay and content.js read. Nothing shows before
+    // they are read. The lists keep their flags, so an opt-in change applies at the next paint with no refetch.
+    const pickerCwShow = {}
+    const pickerCwHidden = (e) => !!cwHiddenCat(cwCatsOf(e), (key) => pickerCwShow[key])
+    const pickerShown = (list) => (Array.isArray(list) ? list.filter((e) => !pickerCwHidden(e)) : [])
+    function takePickerCw(values) {
+      let changed = false
+      for (const key of Object.values(CW_SETTING_BY_CAT)) {
+        if (!(key in values) || pickerCwShow[key] === values[key]) continue
+        pickerCwShow[key] = values[key]
+        changed = true
+      }
+      if (!changed || !panelOpen) return
+      updateTabCounts()
+      renderEmoteGrid({ preserveScroll: true })
+    }
+    chrome.storage.local.get(Object.values(CW_SETTING_BY_CAT), (r) => takePickerCw(r || {}))
 
     // Fuzzy match scorer: sequential character match
     function fuzzyScore(query, name) {
@@ -1815,6 +1836,11 @@
       // another tab's pick: adopt it, or this tab's next pick writes its stale list over it
       if (area === 'local' && Array.isArray(changes.recent_emotes?.newValue))
         recentEmotes = changes.recent_emotes.newValue
+      if (area === 'local') {
+        const cw = {}
+        for (const key of Object.values(CW_SETTING_BY_CAT)) if (changes[key]) cw[key] = changes[key].newValue
+        if (Object.keys(cw).length) takePickerCw(cw)
+      }
     }
     chrome.storage.onChanged.addListener(_onStorageChanged)
     btnSignal.addEventListener('abort', () => {
@@ -2564,14 +2590,14 @@
 
       let emotes = []
       if (currentTab === 'channel') {
-        emotes = channelEmotesCache
+        emotes = pickerShown(channelEmotesCache)
       } else if (currentTab === 'global') {
         // Channel emotes shadow globals — same name in both means channel wins.
         // Hide from the global tab so users find it under "channel".
         const channelNames = new Set(channelEmotesCache.map((e) => e.name))
-        emotes = globalEmotesCache.filter((e) => !channelNames.has(e.name))
+        emotes = pickerShown(globalEmotesCache).filter((e) => !channelNames.has(e.name))
       } else if (currentTab === 'mine') {
-        emotes = inventoryEmotesCache
+        emotes = pickerShown(inventoryEmotesCache)
       } else if (currentTab === 'emoji') {
         // Use EMOJI_DATA from emoji-data.js
         if (typeof EMOJI_DATA !== 'undefined') {
@@ -2598,7 +2624,7 @@
         _virtualRecentCount = 0
         if (currentTab === 'mine' && !isLoggedIn) {
           grid.innerHTML = `<div class="heatsync-login-msg">${t('btn_login_save_emotes')}</div>`
-        } else if (currentTab === 'mine' && isLoggedIn && !searchQuery) {
+        } else if (currentTab === 'mine' && isLoggedIn && !searchQuery && !inventoryEmotesCache.length) {
           // genuinely-empty inventory (not a no-match search) → cold-start CTA
           renderInventoryColdStart(grid)
         } else {
@@ -2837,7 +2863,7 @@
           // Determine which emote list this index refers to
           let e
           if (idx < _virtualRecentCount) {
-            e = recentEmotes[idx]
+            e = _virtualRecents[idx]
             if (!e) return
             e = {
               ...e,
@@ -2872,7 +2898,7 @@
 
           let e
           if (idx < _virtualRecentCount) {
-            e = recentEmotes[idx]
+            e = _virtualRecents[idx]
             if (!e) return
           } else {
             e = _virtualPickerEmotes[idx - _virtualRecentCount]
@@ -2889,10 +2915,15 @@
       recentContainer.style.cssText = 'display: flex; flex-wrap: wrap; gap: 4px; align-content: start;'
       let globalIndex = 0
       _virtualRecentCount = 0
+      // a pick made before its flags were kept is covered by the flags the inventory holds now
+      _virtualRecents = recentEmotes.filter(
+        (r) =>
+          !pickerCwHidden(r) && !pickerCwHidden(r.hash ? inventoryEmotesCache.find((e) => e.hash === r.hash) : null),
+      )
 
       if (
         !searchQuery &&
-        recentEmotes.length > 0 &&
+        _virtualRecents.length > 0 &&
         (currentTab === 'channel' || currentTab === 'global' || currentTab === 'mine')
       ) {
         const header = document.createElement('div')
@@ -2901,7 +2932,7 @@
         header.style.cssText = 'width: 100%; font-size: 13px; color: #ffffff; padding: 2px 4px; margin-bottom: 2px;'
         recentContainer.appendChild(header)
 
-        for (const r of recentEmotes) {
+        for (const r of _virtualRecents) {
           const recentEmote = { ...r, pickerUrl: r.url ? getResolutionUrl(getAnimatedUrl(r.url), currentSize) : null }
           const wrap = createEmoteElement(recentEmote, globalIndex)
           appendEmoteContent(wrap, recentEmote)
@@ -2909,7 +2940,7 @@
           observeImg(wrap)
           globalIndex++
         }
-        _virtualRecentCount = recentEmotes.length
+        _virtualRecentCount = _virtualRecents.length
 
         const divider = document.createElement('div')
         divider.style.cssText = 'width: 100%; border-top: 1px solid #ffffff; margin: 4px 0;'
@@ -3233,7 +3264,8 @@
         return
       }
 
-      if (!removedEmotesCache.length) {
+      const removed = pickerShown(removedEmotesCache)
+      if (!removed.length) {
         const empty = document.createElement('div')
         empty.className = 'heatsync-empty'
         empty.textContent = t('hsbtn_no_removed')
@@ -3248,7 +3280,7 @@
 
       const list = document.createElement('div')
       list.className = 'heatsync-history-list'
-      for (const e of removedEmotesCache) {
+      for (const e of removed) {
         const item = document.createElement('div')
         item.className = 'heatsync-history-item'
 
@@ -3327,7 +3359,7 @@
         const id = parseInt(btn.dataset.emoteId, 10)
         removedEmotesCache = removedEmotesCache.filter((x) => x.id !== id)
         const countEl = document.getElementById('count-history')
-        if (countEl) countEl.textContent = String(removedEmotesCache.length)
+        if (countEl) countEl.textContent = String(pickerShown(removedEmotesCache).length)
         // Refresh inventory so the emote shows up in mine tab
         loadInventoryEmotes()
         fetchHistoryStatus()
@@ -3361,7 +3393,7 @@
         historyLoaded = true
         loadErrors.history = null
         const countEl = document.getElementById('count-history')
-        if (countEl) countEl.textContent = String(removedEmotesCache.length)
+        if (countEl) countEl.textContent = String(pickerShown(removedEmotesCache).length)
       } catch (_err) {
         loadErrors.history = t('hsbtn_err_history')
         removedEmotesCache = []
@@ -3400,9 +3432,9 @@
       {
         const channelNames = new Set(channelEmotesCache.map((e) => e.name))
         const pools = [
-          channelEmotesCache,
-          globalEmotesCache.filter((e) => !channelNames.has(e.name)),
-          inventoryEmotesCache,
+          pickerShown(channelEmotesCache),
+          pickerShown(globalEmotesCache).filter((e) => !channelNames.has(e.name)),
+          pickerShown(inventoryEmotesCache),
         ]
         for (const pool of pools) {
           for (const e of pool) {
@@ -3424,6 +3456,7 @@
         if (!pickerSources.has(p)) continue
         if (providerLastQuery[p] !== q) continue
         for (const e of providerResults[p]) {
+          if (pickerCwHidden(e)) continue
           const k = keyOf(e)
           if (seen.has(k)) continue
           seen.add(k)
@@ -3437,6 +3470,7 @@
       const hsMatches = []
       if (hsIndexQuery === q && hsIndexResults.length) {
         for (const e of hsIndexResults) {
+          if (pickerCwHidden(e)) continue
           const p = (e.provider || '').toLowerCase()
           const tag =
             p.includes('7tv') || p === 'seventv'
@@ -3468,7 +3502,7 @@
         if (!pickerSources.has(p)) continue
         if (providerInFlight[p]) status.push(`${p}: …`)
         else if (providerErrors[p]) status.push(`${p}: ${t('hsbtn_provider_err')}`)
-        else if (providerLastQuery[p] === q) status.push(`${p}: ${providerResults[p].length}`)
+        else if (providerLastQuery[p] === q) status.push(`${p}: ${pickerShown(providerResults[p]).length}`)
       }
       if (hasExternalSource()) {
         if (hsIndexInFlight) status.push('hs: …')
@@ -3613,73 +3647,37 @@
       grid.appendChild(list)
     }
 
-    // ===== Provider-direct search APIs =====
-    // 7TV v4 GraphQL — the v4 endpoint is what 7tv.app uses. perPage 200 is the
-    // sweet spot for catching substring matches that appear deep in the ranked
-    // result set (7TV's search prioritizes name-prefix matches first).
-    const SEVEN_TV_V4_GQL = `query SearchEmotes($query: String!, $page: Int!, $perPage: Int!) {
-    emotes {
-      search(query: $query, sort: { sortBy: TOP_ALL_TIME, order: DESCENDING }, page: $page, perPage: $perPage) {
-        totalCount
-        items {
-          id
-          defaultName
-          flags { animated }
-        }
-      }
-    }
-  }`
-
-    async function search7tvApi(q, signal) {
-      const resp = await fetch('https://api.7tv.app/v4/gql', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal,
-        body: JSON.stringify({
-          operationName: 'SearchEmotes',
-          query: SEVEN_TV_V4_GQL,
-          variables: { query: q, page: 1, perPage: 200 },
-        }),
+    // ===== Provider search =====
+    // Heatsync's own catalog search (/api/emote-search), one provider per call: it says what each emote is flagged
+    // as (`cw_cats`, 7tv's own sexual flag folded in), which the provider's own API does not. When the server cannot
+    // answer, the chip says so and shows nothing: never a direct call to the provider, which would draw every
+    // flagged emote with no way to tell. No BTTV chip: its own search went auth-only; heatsync's answers for it,
+    // but the picker keeps to the two chips it has. perPage is the server's page (up to 300 merged).
+    async function searchCatalogApi(p, q, signal) {
+      const resp = await browser.runtime.sendMessage({
+        type: 'api_fetch',
+        path: `/api/emote-search?q=${encodeURIComponent(q)}&p=${p}`,
+        method: 'GET',
+        auth: false,
       })
-      if (!resp.ok) throw new Error(`7tv ${resp.status}`)
-      const data = await resp.json()
-      const items = data?.data?.emotes?.search?.items || []
-      return items.map((e) => ({
-        name: e.defaultName,
-        url: `https://cdn.7tv.app/emote/${e.id}/4x.webp`,
-        provider: '7tv',
-        id: e.id,
-        animated: !!e.flags?.animated,
-      }))
-    }
-
-    // No BTTV search: api.betterttv.net/3/emotes/shared/search answers 403 for
-    // anonymous callers (auth-only now). The overlay picker dropped its BTTV
-    // catalog for the same reason — see src/multichat/input.js. BTTV emotes
-    // still arrive via channel sets, globals, and inventories; only the
-    // cross-catalog SEARCH is gone.
-
-    // FFZ: REST search sorted by usage count descending.
-    async function searchFfzApi(q, signal) {
-      const url = `https://api.frankerfacez.com/v1/emotes?q=${encodeURIComponent(q)}&sort=count-desc&per_page=200`
-      const resp = await fetch(url, { signal })
-      if (!resp.ok) throw new Error(`ffz ${resp.status}`)
-      const data = await resp.json()
-      const items = Array.isArray(data?.emoticons) ? data.emoticons : []
-      return items.map((e) => {
-        // FFZ animated emotes live under e.animated (animated webp); e.urls is the
-        // static PNG first-frame. Prefer animated so added/picked emotes don't freeze.
-        const u = e.animated || e.urls || {}
-        return {
+      if (signal.aborted) throw new DOMException('aborted', 'AbortError')
+      const data = resp && resp.ok !== false ? resp.data || resp : null
+      const list = data?.results?.[p]
+      if (!Array.isArray(list)) throw new Error(`${p} ${resp?.status || 'unavailable'}`)
+      return list
+        .filter((e) => e && typeof e.name === 'string' && typeof e.url === 'string' && e.url.startsWith('https://'))
+        .map((e) => ({
           name: e.name,
-          url: u['4'] || u['2'] || u['1'] || '',
-          provider: 'ffz',
-          id: String(e.id),
+          url: e.url,
+          provider: p,
+          id: String(e.id ?? ''),
           animated: !!e.animated,
-          uses: Number(e.usage_count || 0),
-        }
-      })
+          uses: Number(e.uses || 0),
+          cw_cats: cwCatsOf(e) || undefined,
+        }))
     }
+    const search7tvApi = (q, signal) => searchCatalogApi('7tv', q, signal)
+    const searchFfzApi = (q, signal) => searchCatalogApi('ffz', q, signal)
 
     // Heatsync indexed substring search. Provider APIs are prefix-ranked which
     // means "WTFF" never returns "KEKWTFF" upstream. Heatsync's SQL ILIKE %q%
@@ -3860,13 +3858,13 @@
       const countChannel = document.getElementById('count-channel')
       const countGlobal = document.getElementById('count-global')
       const countMine = document.getElementById('count-mine')
-      if (countChannel) countChannel.textContent = channelEmotesCache.length || '0'
+      if (countChannel) countChannel.textContent = pickerShown(channelEmotesCache).length || '0'
       if (countGlobal) {
         const channelNames = new Set(channelEmotesCache.map((e) => e.name))
-        const dedupedGlobal = globalEmotesCache.filter((e) => !channelNames.has(e.name))
+        const dedupedGlobal = pickerShown(globalEmotesCache).filter((e) => !channelNames.has(e.name))
         countGlobal.textContent = dedupedGlobal.length || '0'
       }
-      if (countMine) countMine.textContent = inventoryEmotesCache.length || '0'
+      if (countMine) countMine.textContent = pickerShown(inventoryEmotesCache).length || '0'
     }
 
     // Block emote (hide from view). Says the line for the answer; resolves true when it stuck.

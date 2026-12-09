@@ -14,6 +14,7 @@
  */
 
 import { describe, expect, test } from 'bun:test'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 import { bgSource } from './bg-src.js'
 
 const SRC = bgSource()
@@ -38,6 +39,8 @@ const PROGRAM = [
   fn('absUrl'),
   between('const EMOTE_CDN_PATTERN', 'const MAX_EMOTE_NAME_LEN'),
   fn('withNsfwParam'),
+  between('const THIRD_PARTY_SOURCES', '\n\n'),
+  fn('withholdUnflagged'),
   fn('channelOwnerEmotesUrl'),
   fn('mapChannelOwnerEmote'),
   between('const OUTAGE_ORDER', '\n\n'),
@@ -85,6 +88,7 @@ function world(payload, { status = 200 } = {}) {
     fetchKickChannelEmotes: async () => [],
     fetch7TVChannelEmotes: async () => ({ emotes: [], setId: null }),
     rankEmotePool: (list) => [...list],
+    cwCatsOf,
     fetchThirdPartyFlags: async () => new Map(),
     stampThirdPartyFlags: () => true,
     getStorableChannelEmotes: () => ({}),
@@ -164,6 +168,17 @@ describe('what a channel owner emote keeps', () => {
     expect(out[0].zeroWidth).toBe(true)
     expect('zeroWidth' in out[1]).toBe(false)
     expect('zeroWidth' in out[2]).toBe(false)
+  })
+
+  test('what an emote is flagged as is kept, so a toggle turned off hides it again with no refetch', async () => {
+    const out = await run([
+      { name: 'Lewd', url: '/uploads/a.webp', hash: 'a', provider: 'upload', cw_cats: ['sexual', 'drugs'] },
+      { name: 'Bare', url: '/uploads/b.webp', hash: 'b', provider: 'upload', nsfw: true },
+      { name: 'Calm', url: '/uploads/c.webp', hash: 'c', provider: 'upload', cw_cats: [] },
+    ])
+    expect(out[0].cw_cats).toEqual(['sexual', 'drugs'])
+    expect(out[1].cw_cats).toEqual(['sexual'])
+    expect(out[2]).not.toHaveProperty('cw_cats')
   })
 
   test('variants (object) and width/height are kept when present', async () => {

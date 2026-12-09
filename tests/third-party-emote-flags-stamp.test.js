@@ -18,6 +18,7 @@ const carve = (marker) => {
 }
 const FETCH = carve('async function fetchThirdPartyFlags(')
 const STAMP = carve('function stampThirdPartyFlags(')
+const WITHHOLD = carve('function withholdUnflagged(')
 
 function load(fetchWithTimeout) {
   const logs = []
@@ -25,7 +26,7 @@ function load(fetchWithTimeout) {
     'API_URL',
     'fetchWithTimeout',
     'log',
-    `${CW_LIB}\n${FETCH}\n${STAMP}\nreturn { fetchThirdPartyFlags, stampThirdPartyFlags }`,
+    `${CW_LIB}\n${FETCH}\n${STAMP}\nconst THIRD_PARTY_SOURCES = new Set(['7tv', 'bttv', 'ffz'])\n${WITHHOLD}\nreturn { fetchThirdPartyFlags, stampThirdPartyFlags, withholdUnflagged }`,
   )
   const api = make('https://heatsync.org', fetchWithTimeout, (...a) => logs.push(a.join(' ')))
   // the join's two steps, as fetchChannelOwnerEmotes runs them
@@ -72,17 +73,22 @@ describe('stampThirdPartyFlags', () => {
     expect(asked).toContain('/api/channel/slug/emotes?platform=kick')
   })
 
-  test('youtube has no third-party lookup: no request, and nothing failed', async () => {
-    let called = false
-    const { stamp } = load(async () => {
-      called = true
-      return { ok: true, json: async () => ({}) }
+  test('youtube asks by its UC id, with its own platform; a handle not yet resolved asks nothing and nothing failed', async () => {
+    let asked = ''
+    const { stamp } = load(async (url) => {
+      asked = url
+      return { ok: true, json: async () => ({ emotes: [{ name: 'Dog', provider: '7tv', cw_cats: ['sexual'] }] }) }
     })
-    expect(await stamp([{ name: 'a', source: '7tv' }], 'UCabc', 'youtube')).toBe(true)
-    expect(called).toBe(false)
+    const emotes = [{ name: 'Dog', source: '7tv' }]
+    expect(await stamp(emotes, 'UCabcdefghijklmnopqrstuv', 'youtube')).toBe(true)
+    expect(asked).toContain('/api/channel/UCabcdefghijklmnopqrstuv/emotes?platform=youtube')
+    expect(emotes[0].cw_cats).toEqual(['sexual'])
+    asked = ''
+    expect(await stamp([{ name: 'a', source: '7tv' }], '@somehandle', 'youtube')).toBe(true)
+    expect(asked).toBe('')
   })
 
-  test('a failed lookup leaves a first set as the providers sent it, and says it failed', async () => {
+  test('a failed lookup says it failed, and a first set loses nothing but what it cannot be told of', async () => {
     for (const f of [
       async () => {
         throw new Error('offline')
@@ -90,11 +96,34 @@ describe('stampThirdPartyFlags', () => {
       async () => ({ ok: false, status: 500 }),
       async () => ({ ok: true, json: async () => ({ error: 'nope' }) }),
     ]) {
-      const { stamp } = load(f)
+      const api = load(f)
       const emotes = [{ name: 'a', source: '7tv' }]
-      expect(await stamp(emotes, 'c', 'twitch')).toBe(false)
+      const flagged = await api.fetchThirdPartyFlags('c', 'twitch')
+      expect(flagged).toBeNull()
+      expect(api.stampThirdPartyFlags(emotes, flagged, null)).toBe(false)
       expect(emotes).toEqual([{ name: 'a', source: '7tv' }])
     }
+  })
+
+  test('flags that cannot be read keep a provider emote nothing has labelled OUT of the set (never drawn as clean)', () => {
+    const { withholdUnflagged } = load(async () => ({ ok: false }))
+    const set = [
+      { name: 'catJAM', source: '7tv' },
+      { name: 'Kappa', source: 'twitch' },
+      { name: 'peepoHey', source: 'bttv' },
+      { name: 'mine' }, // a heatsync inventory emote has no source: the server already filtered it
+      { name: 'ffzFace', source: 'ffz' },
+    ]
+    // first look at the room: nothing to vouch for the providers' emotes
+    expect(withholdUnflagged(set, null, null).map((e) => e.name)).toEqual(['Kappa', 'mine'])
+    // a refresh: what the last good answer knew stays (with its stamped flags), what is new since stays out
+    const prev = [
+      { name: 'catJAM', source: '7tv' },
+      { name: 'peepoHey', source: 'bttv', cw_cats: ['drugs'] },
+    ]
+    expect(withholdUnflagged(set, null, prev).map((e) => e.name)).toEqual(['catJAM', 'Kappa', 'peepoHey', 'mine'])
+    // an answer, however empty, is the truth: nothing is withheld
+    expect(withholdUnflagged(set, new Map(), null)).toBe(set)
   })
 
   test('a failed lookup on a refresh keeps every flag the last answer stamped: unknown is never clean', async () => {
@@ -128,7 +157,12 @@ describe('the join', () => {
     expect(BG.indexOf('fetchThirdPartyFlags(channelName, platform)')).toBeLessThan(
       BG.indexOf('fetchBTTVChannelEmotes('),
     )
-    expect(BG).toMatch(/stampThirdPartyFlags\(partial, await flagsAsk, prevCached\)\n\s+broadcastToTabs/)
+    // a youtube room's set is named by its UC id, so the scan is asked of that
+    expect(BG).toContain('idAsk.then((id) => fetchThirdPartyFlags(id, platform))')
+    expect(BG).toMatch(
+      /stampThirdPartyFlags\(partial, flagsNow, prevCached\)\n\s+broadcastToTabs\(\{\n\s+type: 'channel_emotes_update',\n\s+emotes: withholdUnflagged\(partial, flagsNow, prevCached\)/,
+    )
+    expect(BG).toMatch(/const emotes = withholdUnflagged\(ranked, flagsFinal, prevCached\)/)
     expect(BG).toMatch(/const anyFailed = [^\n]*!flagsKnown/)
   })
 })

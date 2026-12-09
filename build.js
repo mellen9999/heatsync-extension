@@ -823,7 +823,7 @@ const LIB_EXTRAS = {
   ],
   'youtube-content.js': ['config.js', 'modifiers.js'],
   'autocomplete-hook.js': ['modifiers.js'],
-  'heatsync-button.js': ['reserved-paths.js', 'palette.js', 'emote-notice.js'],
+  'heatsync-button.js': ['reserved-paths.js', 'palette.js', 'emote-notice.js', 'emote-cw.js'],
   'chat-injector.js': [],
 }
 

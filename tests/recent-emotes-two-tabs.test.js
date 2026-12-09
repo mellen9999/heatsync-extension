@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { CW_SETTING_BY_CAT, cwCatsOf } from '../src/lib/emote-cw.js'
 
 /**
  * The page button's emote picker keeps its recents in memory and writes the whole
@@ -13,7 +14,7 @@ const cut = (a, b) => {
   const s = SRC.indexOf(a)
   return SRC.slice(s, SRC.indexOf(b, s))
 }
-const RECORD = cut('function recordRecentEmote(', '\n    // Fuzzy match scorer')
+const RECORD = cut('function recordRecentEmote(', '\n    // Content-warning emotes')
 const ON_CHANGE = cut('function _onStorageChanged(', '\n    chrome.storage.onChanged.addListener(_onStorageChanged)')
 
 function tab(store) {
@@ -21,8 +22,17 @@ function tab(store) {
   return new Function(
     'chrome',
     'mirrorUiSettings',
+    'cwCatsOf',
+    'CW_SETTING_BY_CAT',
+    'takePickerCw',
     `const RECENT_MAX = 30\nlet recentEmotes = []\n${RECORD}\n${ON_CHANGE}\nreturn { pick: (name) => recordRecentEmote({ name }), heard: _onStorageChanged }`,
-  )(chrome, () => {})
+  )(
+    chrome,
+    () => {},
+    cwCatsOf,
+    CW_SETTING_BY_CAT,
+    () => {},
+  )
 }
 
 test("a pick in one tab survives the other tab's next pick", () => {

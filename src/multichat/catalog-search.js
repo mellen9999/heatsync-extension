@@ -1,8 +1,9 @@
 // catalog-search.js — Tab's remote step and the picker's 7tv / bttv / ffz chips ask heatsync's own catalog search
 // first: one request for all three providers, no login, cached an hour at the edge, and BTTV answers again (its own
 // search went auth-only, so direct calls to it are dead). The answer is one page (≤300 merged, no paging), so a
-// provider served from it is EXHAUSTED at once; anything the server cannot answer falls back to today's direct
-// calls, paging included (emotes.js mcSearch7tvApi / mcSearchFfzApi).
+// provider served from it is EXHAUSTED at once. A search the server cannot answer FAILS (emotes.js mcSearch7tvApi /
+// mcSearchFfzApi throw, the picker says so): a direct call to the provider would carry no scan flag, so a flagged
+// emote would draw as a picture. Nothing is better than unfiltered.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); apiFetch is a bundle global.
 
@@ -50,8 +51,8 @@ function catalogAsk(q) {
 
 /**
  * One provider's page as the picker and Tab read it, from the server's single page: `exhausted` is set, so neither
- * asks for another. null = the server could not answer (the caller goes direct, paging as before). Page 2 of a
- * provider the server answered is empty, never a direct call: the server's page is the whole answer.
+ * asks for another. null = the server could not answer (the caller fails the search). Page 2 of a provider the
+ * server answered is empty: the server's page is the whole answer.
  * @param {'7tv'|'bttv'|'ffz'} p
  * @param {string} q
  * @param {AbortSignal|undefined} signal

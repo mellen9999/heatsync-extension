@@ -1,8 +1,9 @@
 /**
  * Tab's remote step and the picker's 7tv / bttv / ffz chips ask heatsync's catalog search first
- * (src/multichat/catalog-search.js): one request for all three providers, a page that is the whole answer, and
- * today's direct calls (paging included) when the server cannot answer. Real code: catalog-search.js and the three
- * mcSearch*Api functions of emotes.js, carved. Stubs: apiFetch (the background) and fetch (the providers).
+ * (src/multichat/catalog-search.js): one request for all three providers, a page that is the whole answer, and a
+ * FAILED search (never a direct provider call, which carries no scan flag) when the server cannot answer. Real code:
+ * catalog-search.js and the three mcSearch*Api functions of emotes.js, carved. Stubs: apiFetch (the background) and
+ * fetch (which must never be called).
  */
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -12,7 +13,7 @@ import { cwCatsOf } from '../src/lib/emote-cw.js'
 const ROOT = join(import.meta.dir, '..', 'src', 'multichat')
 const CATALOG = readFileSync(join(ROOT, 'catalog-search.js'), 'utf8')
 const EMOTES = readFileSync(join(ROOT, 'emotes.js'), 'utf8')
-const from = EMOTES.indexOf('const MC_SEVEN_TV_V4_GQL')
+const from = EMOTES.indexOf('async function mcSearch7tvApi')
 const to = EMOTES.indexOf('// Native HeatSync emote directory.')
 if (from < 0 || to < from) throw new Error('mcSearch*Api carve markers not found')
 
@@ -41,10 +42,7 @@ beforeEach(() => {
   }
   const fetchStub = async (url) => {
     direct.push(String(url))
-    const body = String(url).includes('7tv')
-      ? { data: { emotes: { search: { items: [{ id: 'D7', defaultName: 'kapD', flags: {} }] } } } }
-      : { emoticons: [{ id: 5, name: 'kapE', urls: { 1: 'https://cdn.frankerfacez.com/emote/5/1' } }] }
-    return { ok: true, json: async () => body }
+    throw new Error('a search must never go to a provider directly')
   }
   rig = new Function(
     'apiFetch',
@@ -112,50 +110,56 @@ describe('the catalog answers first', () => {
   })
 })
 
-describe("when the server cannot answer, today's direct calls stand", () => {
+describe('when the server cannot answer, the search fails and shows nothing', () => {
   for (const [label, answer] of [
     ['a refusal', { ok: false, status: 503, error: 'down' }],
     ['no answer shape', { ok: true, data: {} }],
     ['nothing back', undefined],
   ]) {
-    test(`${label}: 7tv and ffz go direct, bttv is empty and exhausted`, async () => {
+    test(`${label}: 7tv and ffz fail, bttv is empty and exhausted, no provider is called`, async () => {
       server = answer
-      const s = await rig.mcSearch7tvApi('kap', undefined, { page: 1, perPage: 60 })
-      const f = await rig.mcSearchFfzApi('kap', undefined, { page: 1 })
+      await expect(rig.mcSearch7tvApi('kap', undefined, { page: 1, perPage: 60 })).rejects.toThrow(
+        '7tv search unavailable',
+      )
+      await expect(rig.mcSearchFfzApi('kap', undefined, { page: 1 })).rejects.toThrow('ffz search unavailable')
       const b = await rig.mcSearchBttvApi('kap', undefined, { page: 1 })
-      expect(s.map((e) => e.name)).toEqual(['kapD'])
-      expect(f.map((e) => e.name)).toEqual(['kapE'])
-      expect(s.exhausted).toBeUndefined() // direct paging: only a short page ends it
       expect(b).toEqual([])
       expect(rig.catalogPageIsLast(b, 100)).toBe(true)
-      expect(direct).toHaveLength(2)
+      expect(direct).toEqual([])
     })
   }
 
   test('a failed answer is not kept: the next query asks the server again', async () => {
     server = { ok: false, status: 503 }
-    await rig.mcSearch7tvApi('kap', undefined, { page: 1 })
+    await expect(rig.mcSearch7tvApi('kap', undefined, { page: 1 })).rejects.toThrow()
     server = okAnswer({ '7tv': [hit('7tv', 'kapA')], bttv: [], ffz: [] })
     const r = await rig.mcSearch7tvApi('kap', undefined, { page: 1 })
     expect(r.exhausted).toBe(true)
     expect(asks).toHaveLength(2)
   })
 
-  test('paging stays direct once page 1 was direct (fallback paging)', async () => {
+  test('there is no fallback paging: page 2 of a search the server never answered fails too', async () => {
     server = { ok: false, status: 503 }
-    await rig.mcSearch7tvApi('kap', undefined, { page: 1 })
-    const p2 = await rig.mcSearch7tvApi('kap', undefined, { page: 2 })
-    expect(p2.map((e) => e.name)).toEqual(['kapD'])
-    expect(direct).toHaveLength(2)
+    await expect(rig.mcSearch7tvApi('kap', undefined, { page: 1 })).rejects.toThrow()
+    await expect(rig.mcSearch7tvApi('kap', undefined, { page: 2 })).rejects.toThrow()
+    expect(direct).toEqual([])
     expect(asks).toHaveLength(1) // page 2 never asks the server
   })
 
-  test('a provider the server left out falls back alone', async () => {
+  test('a provider the server left out fails alone', async () => {
     server = okAnswer({ '7tv': [hit('7tv', 'kapA')], bttv: [] }) // no ffz key
-    const f = await rig.mcSearchFfzApi('kap', undefined, { page: 1 })
-    expect(f.map((e) => e.name)).toEqual(['kapE'])
+    await expect(rig.mcSearchFfzApi('kap', undefined, { page: 1 })).rejects.toThrow('ffz search unavailable')
     const s = await rig.mcSearch7tvApi('kap', undefined, { page: 1 })
     expect(s.exhausted).toBe(true)
+  })
+
+  test('no source file calls 7tv or ffz search itself', () => {
+    expect(EMOTES).not.toContain('api.7tv.app')
+    expect(EMOTES).not.toContain('api.frankerfacez.com')
+    const picker = readFileSync(join(ROOT, '..', 'content', 'heatsync-button.js'), 'utf8')
+    expect(picker).not.toContain('api.7tv.app')
+    expect(picker).not.toContain('api.frankerfacez.com')
+    expect(picker).toContain('/api/emote-search?q=')
   })
 })
 
@@ -168,8 +172,8 @@ describe('the picker', () => {
   })
 })
 
-// The server marks every search answer with its content warning (`cw_cats`, `nsfw`); the direct fallbacks carry what
-// their provider can say (7tv's own flag; ffz none). Either way it lands as `cwCats`, the field the overlay's gate reads.
+// The server marks every search answer with its content warning (`cw_cats`, `nsfw`); it lands as `cwCats`, the field
+// the overlay's gate reads.
 describe('a content warning rides every search answer', () => {
   test("the catalog's cw_cats and nsfw become cwCats; a clean answer carries none", async () => {
     server = okAnswer({
@@ -185,44 +189,6 @@ describe('a content warning rides every search answer', () => {
     const f = await rig.mcSearchFfzApi('x', undefined, { page: 1 })
     expect(s.map((e) => e.cwCats)).toEqual([['sexual'], null])
     expect(b[0].cwCats).toEqual(['weapons'])
-    expect(f[0].cwCats).toBe(null)
-  })
-
-  test("7tv's direct search asks for its own flag and carries it; ffz's direct search flags nothing", async () => {
-    server = { ok: false, status: 503 }
-    const bodies = []
-    const fetch7 = async (url, init) => {
-      bodies.push(init?.body || '')
-      const body = String(url).includes('7tv')
-        ? {
-            data: {
-              emotes: {
-                search: {
-                  items: [
-                    { id: 'N', defaultName: 'naughty', flags: { nsfw: true } },
-                    { id: 'C', defaultName: 'calm', flags: { nsfw: false } },
-                  ],
-                },
-              },
-            },
-          }
-        : { emoticons: [{ id: 9, name: 'ffzy', urls: { 1: 'https://cdn.frankerfacez.com/emote/9/1' } }] }
-      return { ok: true, json: async () => body }
-    }
-    const direct = new Function(
-      'apiFetch',
-      'fetch',
-      'MC_PAGE_SIZE',
-      'cwCatsOf',
-      `${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { mcSearch7tvApi, mcSearchFfzApi }`,
-    )(async () => server, fetch7, { '7tv': 24, bttv: 100, ffz: 200 }, cwCatsOf)
-    const s = await direct.mcSearch7tvApi('n', undefined, { page: 1 })
-    const f = await direct.mcSearchFfzApi('n', undefined, { page: 1 })
-    expect(JSON.parse(bodies[0]).query).toContain('nsfw')
-    expect(s.map((e) => [e.name, e.cwCats])).toEqual([
-      ['naughty', ['sexual']],
-      ['calm', null],
-    ])
     expect(f[0].cwCats).toBe(null)
   })
 })

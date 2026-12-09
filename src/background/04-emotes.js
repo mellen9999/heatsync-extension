@@ -47,6 +47,10 @@ function mapChannelOwnerEmote(e) {
   }
   // an overlay emote is an overlay under any name; only a real `true` counts
   if (e.zeroWidth === true) out.zeroWidth = true
+  // what it is flagged as (the server sends a flagged one only to a viewer who opted in): the render gate hides
+  // it again by the viewer's own toggles when one is turned off, without a refetch
+  const cats = cwCatsOf(e)
+  if (cats) out.cw_cats = cats
   return out
 }
 
@@ -164,14 +168,20 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // identity bleed (wrong user's emotes/cosmetics attached to this channel).
     // heatsync's scan of the room's third-party emotes, asked now so it is in hand
     // when the providers answer (a tab never draws an unstamped set it can avoid)
-    const flagsAsk = fetchThirdPartyFlags(channelName, platform)
-    const [heatsyncResult, resolvedChannelId] = await Promise.all([
-      fetchWithTimeout(channelOwnerEmotesUrl(channelName, platform)).catch(() => null),
+    const idAsk =
       platform === 'twitch' && !channelId
         ? lookupTwitchUserId(channelName)
         : platform === 'youtube' && !/^UC[\w-]{20,}$/i.test(String(channelId || ''))
           ? resolveYtChannelId(channelName, channelId)
-          : Promise.resolve(channelId),
+          : Promise.resolve(channelId)
+    // a youtube room's third-party set is named by its UC id, so the scan is asked of that
+    const flagsAsk =
+      platform === 'youtube'
+        ? idAsk.then((id) => fetchThirdPartyFlags(id, platform)).catch(() => null)
+        : fetchThirdPartyFlags(channelName, platform)
+    const [heatsyncResult, resolvedChannelId] = await Promise.all([
+      fetchWithTimeout(channelOwnerEmotesUrl(channelName, platform)).catch(() => null),
+      idAsk,
     ])
     let heatsyncEmotes = []
     if (heatsyncResult?.status === 429) {
@@ -223,9 +233,15 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
           ...slots.twitch,
           ...slots.kick,
         ]
-        // a flag still on its way is not "clean": the partial waits for it
-        stampThirdPartyFlags(partial, await flagsAsk, prevCached)
-        broadcastToTabs({ type: 'channel_emotes_update', emotes: partial, channelOwner: channelName, platform })
+        // a flag still on its way is not "clean": the partial waits for it, and what it cannot be told of stays out
+        const flagsNow = await flagsAsk
+        stampThirdPartyFlags(partial, flagsNow, prevCached)
+        broadcastToTabs({
+          type: 'channel_emotes_update',
+          emotes: withholdUnflagged(partial, flagsNow, prevCached),
+          channelOwner: channelName,
+          platform,
+        })
       }, 40)
     }
 
@@ -355,12 +371,15 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
       })
 
     // Store emotes for this specific channel (prune old entries to bound memory)
-    const emotes = rankEmotePool(
+    const ranked = rankEmotePool(
       [...heatsyncEmotes, ...bttvEmotes, ...ffzEmotes, ...sevenTVEmotes, ...twitchChannelEmotes, ...kickChannelEmotes],
       'channel',
     )
-    // an unanswered flag lookup is a failure like a provider's: the last known flags stay on, and it is asked again
-    const flagsKnown = stampThirdPartyFlags(emotes, await flagsAsk, prevCached)
+    // an unanswered flag lookup is a failure like a provider's: the last known flags stay on, a provider emote it
+    // never labelled stays out (never drawn as clean), and it is asked again
+    const flagsFinal = await flagsAsk
+    const flagsKnown = stampThirdPartyFlags(ranked, flagsFinal, prevCached)
+    const emotes = withholdUnflagged(ranked, flagsFinal, prevCached)
     if (!flagsKnown) failed.flags = true
     const anyFailed = failed.bttv || failed.ffz || failed.sevenTV || failed.twitch || failed.kick || !flagsKnown
     channelEmotesMap[key] = emotes

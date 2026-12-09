@@ -1378,13 +1378,15 @@ function broadcastBadgeMaps() {
 // /api/channel/:c/emotes answers exactly that per emote as `cw_cats`, keyed here
 // by (provider, name). Asked as the join starts, beside the providers, so the
 // set is stamped before a tab first draws it. null = the lookup failed: that is
-// "not known", never "clean" (stampThirdPartyFlags). An empty map is a real
-// answer: nothing flagged, or a platform the lookup does not cover (youtube).
+// "not known", never "clean" (stampThirdPartyFlags, withholdUnflagged). An empty map is a real
+// answer: nothing flagged, or a room with nothing to ask about (a youtube channel not yet
+// resolved to its UC id: the room has no third-party set either).
 async function fetchThirdPartyFlags(channelName, platform) {
   const flagged = new Map()
-  if (platform !== 'twitch' && platform !== 'kick') return flagged
+  const youtube = platform === 'youtube' && /^UC[\w-]{20,}$/i.test(String(channelName || ''))
+  if (platform !== 'twitch' && platform !== 'kick' && !youtube) return flagged
   try {
-    const q = platform === 'kick' ? '?platform=kick' : ''
+    const q = platform === 'kick' ? '?platform=kick' : youtube ? '?platform=youtube' : ''
     const r = await fetchWithTimeout(`${API_URL}/api/channel/${encodeURIComponent(channelName)}/emotes${q}`, {
       credentials: 'omit',
       noBackoff: true,
@@ -1426,4 +1428,17 @@ function stampThirdPartyFlags(emotes, flagged, prev) {
     }
   }
   return !!flagged
+}
+
+// The providers' own sets: what the flags lookup is about. A native twitch/kick emote is not.
+const THIRD_PARTY_SOURCES = new Set(['7tv', 'bttv', 'ffz'])
+
+// Flags that cannot be read are not "clean": a provider emote nothing has ever labelled is left out of the set
+// until the lookup answers (its word reads as text), and the caller asks again soon. One the last good answer
+// already knew (`prev`) stays, with the flags it was stamped with. A lookup that answered changes nothing.
+function withholdUnflagged(emotes, flagged, prev) {
+  if (flagged) return emotes
+  const known = new Set()
+  for (const e of prev || []) if (e && e.source) known.add(`${e.source}:${e.name}`)
+  return emotes.filter((e) => !e || !THIRD_PARTY_SOURCES.has(e.source) || known.has(`${e.source}:${e.name}`))
 }

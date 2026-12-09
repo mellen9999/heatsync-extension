@@ -180,73 +180,22 @@ function mcRerenderSearch(query) {
   markPickerDirty()
 }
 
-// 7TV v4 GraphQL \u2014 TOP_ALL_TIME popularity. perPage 60 for the picker
-// (mcTriggerProviderSearches); Tab-complete passes a smaller perPage for
-// prefix-only quality.
-const MC_SEVEN_TV_V4_GQL = `query SearchEmotes($query: String!, $page: Int!, $perPage: Int!) {
-    emotes {
-      search(query: $query, sort: { sortBy: TOP_ALL_TIME, order: DESCENDING }, page: $page, perPage: $perPage) {
-        totalCount
-        items { id defaultName flags { animated defaultZeroWidth nsfw } }
-      }
-    }
-  }`
-
+// 7tv and ffz are searched through heatsync's catalog route only (catalog-search.js): it is the one place the
+// content warnings of a result are known (our scan, 7tv's own flag). A search the server cannot answer is a FAILED
+// search (the picker says so), never a direct call to the provider: that answer would carry no scan flag, and a
+// flagged emote would draw as a picture. Nothing is better than unfiltered.
 async function mcSearch7tvApi(q, signal, opts) {
-  const perPage = opts && Number.isFinite(opts.perPage) ? opts.perPage : MC_PAGE_SIZE['7tv']
   const page = opts && Number.isFinite(opts.page) ? opts.page : 1
-  const served = await catalogPage('7tv', q, signal, page) // heatsync's catalog first; direct when it cannot answer
-  if (served) return served
-  const resp = await fetch('https://api.7tv.app/v4/gql', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    signal,
-    body: JSON.stringify({
-      operationName: 'SearchEmotes',
-      query: MC_SEVEN_TV_V4_GQL,
-      variables: { query: q, page, perPage },
-    }),
-  })
-  if (!resp.ok) throw new Error(`7tv ${resp.status}`)
-  const data = await resp.json()
-  const items = data?.data?.emotes?.search?.items || []
-  return items.map((e) => ({
-    name: e.defaultName,
-    url: `https://cdn.7tv.app/emote/${e.id}/1x.webp`, // webp like every other 7TV url here: avif is slower to decode and missing for older emotes
-    provider: '7tv',
-    id: e.id,
-    animated: !!e.flags?.animated,
-    zeroWidth: !!e.flags?.defaultZeroWidth,
-    // 7tv's own sexual flag, the one this fallback can know: the same gate as the catalog's answer hides it
-    cwCats: e.flags?.nsfw === true ? ['sexual'] : null,
-  }))
+  const served = await catalogPage('7tv', q, signal, page)
+  if (!served) throw new Error('7tv search unavailable')
+  return served
 }
 
 async function mcSearchFfzApi(q, signal, opts) {
   const page = opts && Number.isFinite(opts.page) ? opts.page : 1
   const served = await catalogPage('ffz', q, signal, page)
-  if (served) return served
-  const r = await fetch(
-    `https://api.frankerfacez.com/v1/emotes?q=${encodeURIComponent(q)}&sort=count-desc&per_page=${MC_PAGE_SIZE.ffz}&page=${page}`,
-    { signal },
-  )
-  if (!r.ok) throw new Error(`ffz ${r.status}`)
-  const data = await r.json()
-  const items = Array.isArray(data?.emoticons) ? data.emoticons : []
-  return items.map((e) => {
-    // FFZ animated emotes live under e.animated (animated webp); e.urls is the
-    // static PNG first-frame. Prefer animated so added/picked emotes don't freeze.
-    const u = e.animated || e.urls || {}
-    return {
-      name: e.name,
-      url: u['1'] || u['2'] || u['4'] || '',
-      provider: 'ffz',
-      id: String(e.id),
-      animated: !!e.animated,
-      uses: Number(e.usage_count || 0),
-      cwCats: null, // ffz flags nothing: unflagged, behind the same gate as every other result
-    }
-  })
+  if (!served) throw new Error('ffz search unavailable')
+  return served
 }
 
 // BTTV: heatsync's catalog search only (BTTV's own went auth-only). No answer = no hits, exhausted at once.

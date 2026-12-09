@@ -5,10 +5,11 @@ import { join } from 'node:path'
 const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emotes.js'), 'utf8')
 
 describe('emote picker search', () => {
-  test('7tv results use webp, like every other 7tv url (avif is slow to decode, missing for old emotes)', () => {
+  test("7tv results are heatsync's catalog answer (webp, scan flags), never a url this file builds (avif is slow to decode)", () => {
     const fn = src.slice(src.indexOf('async function mcSearch7tvApi'), src.indexOf('async function mcSearchFfzApi'))
-    expect(fn).toContain('/1x.webp')
-    expect(fn).not.toContain('/1x.avif')
+    expect(fn).toContain("catalogPage('7tv'")
+    expect(fn).not.toContain('cdn.7tv.app')
+    expect(fn).not.toContain('.avif')
   })
 
   test('load more keeps paging when a page adds no new name — one tile per name made it look dead', () => {

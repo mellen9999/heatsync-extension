@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "tắt: trang giữ chat riêng của nó và heatsync không tải ở đó — tải lại để áp dụng"
   },
-  "mc_send_twitch_skipped": {
-    "message": "đã gửi trên youtube · bỏ qua twitch, chưa đăng nhập"
+  "mc_send_skipped": {
+    "message": "đã gửi trên $SENT$ · bỏ qua $SKIPPED$, chưa đăng nhập",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm người tin · /r tin"

@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "vypnuté: stránka si ponechá vlastný chat a heatsync sa tam nenačíta — na uplatnenie obnov stránku"
   },
-  "mc_send_twitch_skipped": {
-    "message": "odoslané na youtube · twitch preskočený, nie si prihlásený"
+  "mc_send_skipped": {
+    "message": "odoslané na $SENT$ · $SKIPPED$ preskočený, nie si prihlásený",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm používateľ správa · /r správa"

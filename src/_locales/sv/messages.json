@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "av: sidan behåller sin egen chatt och heatsync laddas inte där — ladda om för att tillämpa"
   },
-  "mc_send_twitch_skipped": {
-    "message": "skickat på youtube · twitch hoppades över, inte inloggad"
+  "mc_send_skipped": {
+    "message": "skickat på $SENT$ · $SKIPPED$ hoppades över, inte inloggad",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm användare meddelande · /r meddelande"

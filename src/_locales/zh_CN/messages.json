@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "关闭：网站保留自带聊天，heatsync 不在那里加载 — 重新加载后生效"
   },
-  "mc_send_twitch_skipped": {
-    "message": "已发送到 youtube · 跳过 twitch，未登录"
+  "mc_send_skipped": {
+    "message": "已发送到 $SENT$ · 跳过 $SKIPPED$，未登录",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm 用户 消息 · /r 消息"

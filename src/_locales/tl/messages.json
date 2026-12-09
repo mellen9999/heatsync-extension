@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "off: mananatili sa site ang sarili nitong chat at hindi magloload ang heatsync doon — i-reload para ilapat"
   },
-  "mc_send_twitch_skipped": {
-    "message": "naipadala sa youtube · nilaktawan ang twitch, hindi naka-login"
+  "mc_send_skipped": {
+    "message": "naipadala sa $SENT$ · nilaktawan ang $SKIPPED$, hindi naka-login",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm user mensahe · /r mensahe"

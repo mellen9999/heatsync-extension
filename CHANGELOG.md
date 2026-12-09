@@ -11,6 +11,9 @@
 ### added
 - **the flame on kick and youtube** — a heatsync user's name wears the flame on kick and youtube rows too, matched by their own kick or youtube account (never by a same name on another platform). a picked badge still takes its place.
 
+### fixed
+- **a reply to a line you can't send on isn't lost** — answering a kick line while signed out of kick (or any platform you can't send on) goes out on the platform you can send on, as a plain line that starts with their @name, and says where it went and why.
+
 ## [1.7.191] — 2026-12-09
 
 ### added

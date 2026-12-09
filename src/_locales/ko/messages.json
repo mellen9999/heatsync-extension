@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "끔: 사이트의 자체 채팅이 그대로 유지되며 그곳에서 heatsync가 로드되지 않음 — 적용하려면 새로고침"
   },
-  "mc_send_twitch_skipped": {
-    "message": "youtube로 전송함 · twitch는 로그인 안 돼서 건너뜀"
+  "mc_send_skipped": {
+    "message": "$SENT$로 전송함 · $SKIPPED$는 로그인 안 돼서 건너뜀",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm 유저 메시지 · /r 메시지"

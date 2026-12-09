@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "aus: die Seite behält ihren eigenen Chat und heatsync lädt dort nicht — zum Anwenden neu laden"
   },
-  "mc_send_twitch_skipped": {
-    "message": "auf youtube gesendet · twitch übersprungen, nicht angemeldet"
+  "mc_send_skipped": {
+    "message": "auf $SENT$ gesendet · $SKIPPED$ übersprungen, nicht angemeldet",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm Nutzer Nachricht · /r Nachricht"

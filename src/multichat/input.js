@@ -4587,11 +4587,7 @@ function composerLegs() {
     ch = config.channels.find((c) => c.id === currentTab)
   }
   if (!ch) return null
-  const st = resolveSendTargets(
-    ch.sendTargets,
-    { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
-    { skip: legsSkipFor(ch), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
-  )
+  const st = sendLegsOf(ch, replyLegOf(replyState))
   return { twitch: !!ch.twitch && st.twitch, kick: !!ch.kick && st.kick, youtube: !!ch.youtube && st.youtube }
 }
 
@@ -8605,27 +8601,34 @@ async function sendMessage(retry) {
   // A tab sends to ONE joined leg until legs are chosen (send-targets.js, the shared vectors); a reply also goes
   // to the platform of the line it answers.
   const joinedLegs = { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl }
-  // before the first send of a page the legs that are provably not logged in are found, so the default is one you can
-  // send on, and a leg signed out earlier comes back the moment you log in. A repeat of Enter or a click meanwhile
-  // is this same submit: the composer is not clear yet, so it waits out.
-  if (ch && !only && legsNeedReady(ch, joinedLegs) && !(await readyLegsForSend(ch, joinedLegs))) return
+  const answeredLeg = only ? '' : replyLegOf(replyState) // a retry names its legs and answers nothing
+  // before the first send of a page the legs that are provably not logged in are found (the platform of a line being
+  // answered too), so the default is one you can send on, and a leg signed out earlier comes back the moment you log
+  // in. A repeat of Enter or a click meanwhile is this same submit: the composer is not clear yet, so it waits out.
+  if (
+    ch &&
+    !only &&
+    legsNeedReady(ch, joinedLegs, answeredLeg) &&
+    !(await readyLegsForSend(ch, joinedLegs, answeredLeg))
+  )
+    return
   const sendTargets = ch
-    ? resolveSendTargets(
-        // a retry names its legs: every joined leg is on and `only` picks among them
-        only ? { twitch: true, kick: true, youtube: true } : ch.sendTargets,
-        joinedLegs,
-        // a leg known signed out sits it out quietly; a retry of one leg is the user asking for it
-        {
-          skip: only ? null : legsSkipFor(ch),
-          live: liveLegsOf(ch),
-          replyTo: only ? null : replyLegOf(replyState),
-        },
-      )
+    ? only
+      ? // a retry names its legs (every joined leg is on, `only` picks among them) and is never skipped
+        resolveSendTargets({ twitch: true, kick: true, youtube: true }, joinedLegs)
+      : // a leg known signed out sits it out quietly; a reply to one steps aside (resolveSendTargets)
+        sendLegsOf(ch, answeredLeg)
     : null
-  // the one leg an untouched tab chose by default (not a chosen leg, not a reply's): when it answers "not logged
+  // a reply to a platform you are signed out of: the legs the line does go to carry it as a plain line with the
+  // author's @name (not a reply to them), and a toast says where it went and why
+  const asideLeg = ch && sendTargets ? replyAsideLeg(sendTargets, joinedLegs, answeredLeg) : ''
+  const reply = asideLeg ? null : replyState
+  const typed = text // the sent-lines history keeps what was typed, the wire carries the @name too
+  if (asideLeg) text = replyMentionText(text, replyState?.user, sendTargets)
+  // the one leg an untouched tab chose by default or by a reply (not a chosen leg): when it answers "not logged
   // in", the same line goes to the next joined leg, once
   const defaultLeg =
-    ch && !only && !replyState && !sendLegsChosen(ch.sendTargets, joinedLegs)
+    ch && !only && !sendLegsChosen(ch.sendTargets, joinedLegs)
       ? (SEND_LEGS.filter((p) => sendTargets?.[p]).length === 1 && SEND_LEGS.find((p) => sendTargets?.[p])) || null
       : null
 
@@ -8724,8 +8727,8 @@ async function sendMessage(retry) {
     text: restText,
     channel: targetChannel,
     platforms: _pendingPlatforms,
-    replyParentId: replyState?.msgId || null,
-    replyUser: replyState?.user || null,
+    replyParentId: reply?.msgId || null,
+    replyUser: reply?.user || null,
   })
 
   // Track every send (not just dual-send). The host platform stored on each
@@ -8760,26 +8763,26 @@ async function sendMessage(retry) {
     _echoHost,
     _synthId,
     _echoCount || 1,
-    !!replyState?.msgId,
+    !!reply?.msgId,
     _sendId,
     shipped,
     [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean),
   )
 
-  if (!handoff) hsSentHistoryRecord(text, shipped.chosen)
+  if (!handoff) hsSentHistoryRecord(typed, shipped.chosen)
 
-  const replyParentId = replyState?.msgId || null
+  const replyParentId = reply?.msgId || null
   // A parent id belongs to the platform its row came from: twitch and kick each only
   // thread a reply to their OWN message, so the other legs get a plain send ('' =
   // an older caller that never named the platform: keep the old both-legs behaviour).
-  const _replyPlat = replyState?.platform || ''
+  const _replyPlat = reply?.platform || ''
   const twitchReplyId = replyParentId && (!_replyPlat || _replyPlat === 'twitch') ? replyParentId : null
   const kickReplyId = replyParentId && (!_replyPlat || _replyPlat === 'kick') ? replyParentId : null
   // YouTube has no reply-threading API — the @mention prepend is the only way
   // a reply's context survives on that leg. Capture the author BEFORE
   // clearReplyState() wipes replyState below; Twitch/Kick keep carrying the
   // real replyParentId and never see this text.
-  const replyAuthor = replyState?.user || null
+  const replyAuthor = reply?.user || null
   // Stash the parent context for the own-echo reply bar (see peekOwnReply).
   // Resolve parent text/userId from whichever buffer holds the parent —
   // best-effort, a miss still yields a correct bar from the author name alone.
@@ -8819,6 +8822,8 @@ async function sendMessage(retry) {
   // Degraded reply text for the YouTube leg only — see ytReplyText
   // (send-targets.js). Twitch/Kick below always send restText/twitchText.
   const ytText = ytReplyText(restText, replyAuthor)
+  // who the line answered, kept for the legs' answers below (clearReplyState wipes replyState)
+  const answered = replyState
   clearReplyState()
 
   // Clear input immediately, then settle: auto-hide users get the instant
@@ -8836,20 +8841,28 @@ async function sendMessage(retry) {
     // cursor on the visible composer.
     settleComposerAfterSend(input)
   }
+  if (asideLeg) {
+    const wentTo = [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean)
+    showToast(t('mc_send_skipped', [wentTo.join(', '), asideLeg]), 'info')
+  }
 
-  // The default leg answered "not logged in": say nothing, skip it from now on, and give this same line to the next
-  // joined leg, once. True when it did, so the caller makes no failed row for it.
+  // The default leg answered "not logged in": skip it from now on and give this same line to the next joined leg, once.
+  // True when it did, so the caller makes no failed row for it. Said only for a reply to that leg's platform: it goes
+  // on as a plain line with the author's @name, and a toast says where and why.
   const handOff = (result) => {
     if (!defaultLeg || !isUnlinkedResult(defaultLeg, result)) return false
     noteLegUnlinked(defaultLeg, targetChannel)
-    const next = nextHandoffLeg(joinedLegs, defaultLeg, isLiveYt || !!currentYoutubeVideoId(ytUrl))
+    const ytKnown = isLiveYt || !!currentYoutubeVideoId(ytUrl)
+    const next = nextHandoffLeg(joinedLegs, defaultLeg, ytKnown, liveLegsOf(ch))
     updateSendTag()
     if (!next) return false
+    const repliedHere = !!reply && replyLegOf(reply) === defaultLeg
     confirmPending(_synthId) // this attempt's wait ends; the next leg registers its own under the same send id
+    if (repliedHere) showToast(t('mc_send_skipped', [next, defaultLeg]), 'info')
     sendMessage({
       only: new Set([next === 'youtube' ? 'yt' : next]),
       sendId: _sendId,
-      text,
+      text: repliedHere ? replyMentionText(text, replyAuthor, { [next]: true }) : text,
       handoff: true,
       box: shipped.draft,
       ticket,
@@ -8966,14 +8979,14 @@ async function sendMessage(retry) {
           // use-case (one platform open at a time, kick/yt mirror as bonus).
           if (isDualSend && !twitchOk) {
             try {
-              if (!quietUnlinkedLeg('twitch', twitchResult, targetChannel, legWasAsked(ch, 'twitch', replyState)))
+              if (!quietUnlinkedLeg('twitch', twitchResult, targetChannel, legWasAsked(ch, 'twitch', answered)))
                 markLegFailed(_synthId, 'twitch', twitchResult)
               confirmPending(_synthId, 'twitch')
             } catch (_) {}
           }
           if (isDualSend && !kickOk) {
             try {
-              if (!quietUnlinkedLeg('kick', kickResult, targetChannel, legWasAsked(ch, 'kick', replyState)))
+              if (!quietUnlinkedLeg('kick', kickResult, targetChannel, legWasAsked(ch, 'kick', answered)))
                 markLegFailed(_synthId, 'kick', kickResult)
               confirmPending(_synthId, 'kick')
             } catch (_) {}
@@ -9070,7 +9083,7 @@ async function sendMessage(retry) {
     if (ytLeg && (await ytLeg) === true) {
       keepTempTabAfterSend()
       confirmPending(_synthId, 'twitch')
-      showToast(t('mc_send_twitch_skipped'), 'info')
+      showToast(t('mc_send_skipped', ['youtube', 'twitch']), 'info')
       return
     }
     if (handOff('auth_failed')) return

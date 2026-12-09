@@ -161,7 +161,7 @@ test('stored shape: a provider id is read from the cdn path, a hash means yours,
 })
 
 test('the send hands its refs to the tracker, and the kick echo hands the witness its text', () => {
-  expect(INPUT).toContain('!!replyState?.msgId,\n    _sendId,\n    shipped,\n')
+  expect(INPUT).toContain('!!reply?.msgId,\n    _sendId,\n    shipped,\n')
   expect(readFileSync(join(MC, 'main.js'), 'utf8')).toContain(
     "hsWitnessOwnEcho('kick', msg.channel, msg.id, peekSentId(msg.text, 0, msg.id, 0, 'kick'), msg.text)",
   )

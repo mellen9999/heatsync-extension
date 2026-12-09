@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "mati: situs tetap memakai chat bawaannya dan heatsync tidak dimuat di sana — muat ulang untuk menerapkan"
   },
-  "mc_send_twitch_skipped": {
-    "message": "terkirim di youtube · twitch dilewati, belum login"
+  "mc_send_skipped": {
+    "message": "terkirim di $SENT$ · $SKIPPED$ dilewati, belum login",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm user pesan · /r pesan"

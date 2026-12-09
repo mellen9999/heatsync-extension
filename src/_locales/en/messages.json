@@ -3400,8 +3400,17 @@
   "mc_settings_sub_overlay_desc": {
     "message": "off: the site keeps its own chat and heatsync does not load there — reload to apply"
   },
-  "mc_send_twitch_skipped": {
-    "message": "sent on youtube · twitch skipped, not logged in"
+  "mc_send_skipped": {
+    "message": "sent on $SENT$ · $SKIPPED$ skipped, not logged in",
+    "description": "status when a line went to other platforms than the one asked; $1 = platforms it went to, $2 = the one skipped (not logged in)",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm user msg · /r msg"

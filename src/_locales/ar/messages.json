@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "إيقاف: يحتفظ الموقع بدردشته الأصلية ولا يعمل heatsync هناك — أعد التحميل للتطبيق"
   },
-  "mc_send_twitch_skipped": {
-    "message": "أُرسل على youtube · تم تخطي twitch، لم تسجّل الدخول"
+  "mc_send_skipped": {
+    "message": "أُرسل على $SENT$ · تم تخطي $SKIPPED$، لم تسجّل الدخول",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm مستخدم رسالة · /r رسالة"

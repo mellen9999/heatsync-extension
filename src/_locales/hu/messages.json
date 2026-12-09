@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "ki: az oldal megtartja a saját chatjét, és a heatsync nem töltődik be ott — az érvényesítéshez töltsd újra"
   },
-  "mc_send_twitch_skipped": {
-    "message": "elküldve youtube-on · twitch kihagyva, nincs bejelentkezve"
+  "mc_send_skipped": {
+    "message": "elküldve: $SENT$ · $SKIPPED$ kihagyva, nincs bejelentkezve",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm felhasználó üzenet · /r üzenet"

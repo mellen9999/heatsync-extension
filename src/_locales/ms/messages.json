@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "mati: tapak mengekalkan sembang asalnya dan heatsync tidak dimuatkan di sana — muat semula untuk guna"
   },
-  "mc_send_twitch_skipped": {
-    "message": "dihantar di youtube · twitch dilangkau, belum log masuk"
+  "mc_send_skipped": {
+    "message": "dihantar di $SENT$ · $SKIPPED$ dilangkau, belum log masuk",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm pengguna mesej · /r mesej"

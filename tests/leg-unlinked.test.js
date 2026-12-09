@@ -115,17 +115,18 @@ describe('what is quiet and what is not', () => {
   })
 
   test('a retry of one leg is asked for, so it is never skipped', () => {
-    expect(INPUT).toContain('skip: only ? null : legsSkipFor(ch)')
+    expect(INPUT).toContain('resolveSendTargets({ twitch: true, kick: true, youtube: true }, joinedLegs)')
+    expect(INPUT).toContain('sendLegsOf(ch, answeredLeg)')
   })
 })
 
 describe('wiring', () => {
   test('a refused leg of a merged send goes through the quiet check before it gets a row', () => {
     expect(INPUT).toMatch(
-      /!quietUnlinkedLeg\('kick', kickResult, targetChannel, legWasAsked\(ch, 'kick', replyState\)\)\s*\)?\s*markLegFailed\(/,
+      /!quietUnlinkedLeg\('kick', kickResult, targetChannel, legWasAsked\(ch, 'kick', answered\)\)\s*\)?\s*markLegFailed\(/,
     )
     expect(INPUT).toMatch(
-      /!quietUnlinkedLeg\('twitch', twitchResult, targetChannel, legWasAsked\(ch, 'twitch', replyState\)\)\s*\)?\s*markLegFailed\(/,
+      /!quietUnlinkedLeg\('twitch', twitchResult, targetChannel, legWasAsked\(ch, 'twitch', answered\)\)\s*\)?\s*markLegFailed\(/,
     )
   })
   test('the one line is a toast with the way in, in strings that already exist', () => {
@@ -141,7 +142,8 @@ describe('wiring', () => {
       expect(en[k]).toBeTruthy()
   })
   test('the probe runs before the legs are chosen, and on window focus', () => {
-    expect(INPUT).toContain('legsNeedReady(ch, joinedLegs) && !(await readyLegsForSend(ch, joinedLegs))')
+    expect(INPUT).toContain('legsNeedReady(ch, joinedLegs, answeredLeg) &&')
+    expect(INPUT).toContain('!(await readyLegsForSend(ch, joinedLegs, answeredLeg))')
     expect(ml('leg-unlinked.js')).toContain('await probeUnlinkedLegs(legLoggedIn)')
     expect(ml('main.js')).toContain('probeUnlinkedLegs(legLoggedIn, 2000)')
   })

@@ -29,7 +29,11 @@ function resolveSendTargets(sendTargets, linkedPlatforms, opts) {
   // a chosen leg you can't send on sits out, while another chosen one is left to carry the line
   const able = on.filter((p) => !skip?.has(p))
   if (able.length) on = able
-  const reply = joined.find((p) => p === opts?.replyTo)
+  // a reply to a platform you cannot send on (kick, signed out) is not lost on it: it steps aside while another leg
+  // can carry the line, and with none it stays so the send says how to sign in
+  const answered = joined.find((p) => p === opts?.replyTo)
+  const reply =
+    answered && skip?.has(answered) && joined.some((p) => p !== answered && !skip.has(p)) ? undefined : answered
   // an untouched tab: a live leg you can send on, else one you can send on
   const live = opts?.live
   if (!on.length)
@@ -204,37 +208,69 @@ function composerCharLimit(legs) {
 }
 
 /**
- * YouTube live chat has no reply-threading API — sending the bare text drops
- * the reply context entirely. Degrade gracefully with the standard YT-chat
- * convention: prepend "@<author> " so the viewer sees who this was aimed at.
- * Twitch/Kick carry real reply metadata and must NEVER pass through this —
- * it's YT-leg-only.
+ * A reply that cannot carry its platform's reply id opens with the author's @name, the standing convention of chat:
+ * youtube has no reply threading at all, and a reply to a kick line that goes out on twitch (you are signed out of
+ * kick) cannot carry kick's id. Twitch/Kick replies that DO reach their own platform never pass through this.
  *
  * - No reply author → passthrough, untouched.
  * - User already typed the mention at the start (any case) → don't double it.
- * - Prepending would blow YouTube's length cap → skip the prepend rather than
- *   truncate anything; the plain text still sends.
+ * - Prepending would blow the tightest cap of the legs the line goes to → skip the prepend rather than truncate
+ *   anything; the plain text still sends.
+ * - A `/me` line keeps its `/me` in front: the name goes into the action.
  * @param {string} text
  * @param {string|null|undefined} replyAuthor
+ * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} legs the legs the line goes to
  * @returns {string}
  */
-function ytReplyText(text, replyAuthor) {
-  const body = String(text || '')
+function replyMentionText(text, replyAuthor, legs) {
+  const line = String(text || '')
   // yt authors arrive with their own @ (handle form) — strip it or the
   // prepend doubles to "@@name" (seen live 2026-07-18)
   const author = String(replyAuthor || '')
     .trim()
     .replace(/^@+/, '')
-  if (!author) return body
+  if (!author) return line
+  const me = line.match(/^(\/me\s+)([\s\S]*)$/i)
+  const body = me ? me[2] : line
   const escapedAuthor = author.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const already = new RegExp(`^@${escapedAuthor}(?:\\s|$)`, 'i').test(body)
-  if (already) return body
+  if (already) return line
   const withMention = `@${author} ${body}`
-  if (withMention.length > YT_CHAT_MAX_LEN) {
-    log(`yt reply mention skipped — @${author} would push send over ${YT_CHAT_MAX_LEN} chars`)
-    return body
+  const limit = composerCharLimit(legs)
+  if (composerLength(legs, withMention) > limit) {
+    log(`reply mention skipped — @${author} would push send over ${limit} chars`)
+    return line
   }
-  return withMention
+  return me ? me[1] + withMention : withMention
+}
+
+/**
+ * YouTube live chat has no reply-threading API — sending the bare text drops the reply context entirely, so its copy
+ * of a reply opens with "@<author> " (replyMentionText on youtube's 200-char cap). Youtube-leg-only.
+ * @param {string} text
+ * @param {string|null|undefined} replyAuthor
+ * @returns {string}
+ */
+function ytReplyText(text, replyAuthor) {
+  return replyMentionText(text, replyAuthor, { youtube: true })
+}
+
+/**
+ * The joined platform a reply answers that this send does NOT reach (you cannot send there, so resolveSendTargets
+ * sent the line where the tab sends anyway): '' when nothing is answered, the platform is not joined, or it is on.
+ * Such a line carries the author's @name (replyMentionText) and its status row says where it went.
+ * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null|undefined} resolved resolveSendTargets' answer
+ * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} linkedPlatforms
+ * @param {string|null|undefined} replyTo replyLegOf(replyState)
+ * @returns {string}
+ */
+function replyAsideLeg(resolved, linkedPlatforms, replyTo) {
+  return replyTo &&
+    SEND_LEGS.includes(/** @type {any} */ (replyTo)) &&
+    linkedPlatforms?.[replyTo] &&
+    !resolved?.[replyTo]
+    ? replyTo
+    : ''
 }
 
 /**

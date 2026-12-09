@@ -229,11 +229,7 @@ function lawOpenLegs() {
     ch = config.channels.find((c) => c.id === currentTab) || null
   }
   if (!ch) return {}
-  const st = resolveSendTargets(
-    ch.sendTargets,
-    { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
-    { skip: legsSkipFor(ch), live: liveLegsOf(ch), replyTo: replyLegOf(replyState) },
-  )
+  const st = sendLegsOf(ch, replyLegOf(replyState))
   return {
     twitch: ch.twitch && st.twitch ? ch.twitch : '',
     kick: ch.kick && st.kick ? ch.kick : '',

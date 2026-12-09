@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "כבוי: האתר שומר על הצ'אט שלו ו-heatsync לא נטען שם — טען מחדש להחלה"
   },
-  "mc_send_twitch_skipped": {
-    "message": "נשלח ב-youtube · twitch דולג, לא מחובר"
+  "mc_send_skipped": {
+    "message": "נשלח ב-$SENT$ · $SKIPPED$ דולג, לא מחובר",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm משתמש הודעה · /r הודעה"

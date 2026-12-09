@@ -78,18 +78,37 @@ async function seedUnlinkedLegs(platforms, loggedOut, loggedIn) {
 /**
  * The legs a send skips. Known signed out, plus: an untouched tab joined to twitch and kick never lands on a kick leg
  * that is not proven logged in while twitch is (a person who never chose kick is not sent there on a guess, a live
- * kick room or a failed login probe included). Chosen tabs keep only the known signed out.
+ * kick room or a failed login probe included). Chosen tabs keep only the known signed out. The leg of the line being
+ * answered is never guessed away: replying to a kick line is a choice of kick, so only proof that you are signed out
+ * of kick sets the reply aside (resolveSendTargets).
  * @param {any} ch the channel tab
+ * @param {string} [answered] replyLegOf(replyState)
  * @returns {Set<string>}
  */
-function legsSkipFor(ch) {
+function legsSkipFor(ch, answered = '') {
   const joined = { twitch: !!ch?.twitch, kick: !!ch?.kick, youtube: !!ch?.youtube }
   const skip = new Set(unlinkedLegs)
   if (!joined.twitch || !joined.kick || sendLegsChosen(ch.sendTargets, joined)) return skip
-  if (skip.has('twitch') || linkedLegs.has('kick')) return skip
+  if (skip.has('twitch') || linkedLegs.has('kick') || answered === 'kick') return skip
   const twitchIn = linkedLegs.has('twitch') || (typeof getTwitchAuthToken === 'function' && !!getTwitchAuthToken())
   if (twitchIn) skip.add('kick')
   return skip
+}
+
+/**
+ * The legs a send from this tab reaches now: the shared rule (resolveSendTargets) over what the tab joins, what is
+ * known signed out, what is live and the platform of the line being answered. Every composer reader asks this, so
+ * the tag, the counter, the emote law and the send agree.
+ * @param {any} ch the channel tab
+ * @param {string} [answered] replyLegOf(replyState)
+ * @returns {{twitch: boolean, kick: boolean, youtube: boolean}}
+ */
+function sendLegsOf(ch, answered = '') {
+  return resolveSendTargets(
+    ch.sendTargets,
+    { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
+    { skip: legsSkipFor(ch, answered), live: liveLegsOf(ch), replyTo: answered || null },
+  )
 }
 
 /**
@@ -105,15 +124,23 @@ function unseededLegs(platforms) {
   return platforms.filter((p) => p !== 'youtube' && !seededLegs.has(p))
 }
 
-/** the joined legs of an untouched tab (it sends to one) not yet asked about this page */
-function legsToAsk(ch, joined) {
+/**
+ * The joined legs not yet asked about this page that a send needs to know: those of an untouched tab (it sends to one),
+ * and the platform of a line being answered, which the send tries first (a reply to a kick line learns whether kick
+ * is signed out before it goes there, chosen tab or not).
+ */
+function legsToAsk(ch, joined, answered = '') {
   const legs = SEND_LEGS.filter((p) => joined[p])
-  return legs.length > 1 && !sendLegsChosen(ch.sendTargets, joined) ? unseededLegs(legs) : []
+  if (legs.length < 2) return []
+  /** @type {Set<string>} */
+  const ask = new Set(sendLegsChosen(ch.sendTargets, joined) ? [] : legs)
+  if (joined[answered]) ask.add(answered)
+  return unseededLegs([...ask])
 }
 
 /** a send has something to ask or bring back first (sync, so a send with nothing to ask never yields before it clears the box) */
-function legsNeedReady(ch, joined) {
-  return unlinkedLegs.size > 0 || legsToAsk(ch, joined).length > 0
+function legsNeedReady(ch, joined, answered = '') {
+  return unlinkedLegs.size > 0 || legsToAsk(ch, joined, answered).length > 0
 }
 
 /**
@@ -122,9 +149,10 @@ function legsNeedReady(ch, joined) {
  * already being asked (a repeat of Enter or a click: the caller returns), true to go on.
  * @param {any} ch the channel tab (its sendTargets)
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} joined
+ * @param {string} [answered] replyLegOf(replyState)
  */
-async function readyLegsForSend(ch, joined) {
-  const ask = legsToAsk(ch, joined)
+async function readyLegsForSend(ch, joined, answered = '') {
+  const ask = legsToAsk(ch, joined, answered)
   if (sendProbing) return false
   sendProbing = true
   try {
@@ -137,12 +165,19 @@ async function readyLegsForSend(ch, joined) {
 }
 
 /**
- * The leg that takes a line its default leg could not send ("not logged in"): the first other joined leg, in twitch,
- * kick, youtube order, not known signed out (youtube only when its stream is known), or undefined.
+ * The leg that takes a line its default leg could not send ("not logged in"): the leg an untouched tab would send to
+ * without `from` (the first live one, else the first, in twitch, kick, youtube order) among the joined legs not known
+ * signed out (youtube only when its stream is known), or undefined.
+ * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} joined
+ * @param {string} from the leg that answered unlinked
+ * @param {boolean} ytKnown the youtube stream is known (a send reaches it)
+ * @param {Set<string>|null} [live] legs streaming now (liveLegsOf)
  * @returns {'twitch'|'kick'|'youtube'|undefined}
  */
-function nextHandoffLeg(joined, from, ytKnown) {
-  return SEND_LEGS.find((p) => joined[p] && p !== from && !unlinkedLegs.has(p) && (p !== 'youtube' || ytKnown))
+function nextHandoffLeg(joined, from, ytKnown, live) {
+  const able = SEND_LEGS.filter((p) => joined[p] && p !== from && !unlinkedLegs.has(p) && (p !== 'youtube' || ytKnown))
+  const pick = resolveSendTargets(null, Object.fromEntries(able.map((p) => [p, true])), { live })
+  return able.find((p) => pick[p])
 }
 
 /**

@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "изкл.: сайтът запазва собствения си чат и heatsync не се зарежда там — презареди за прилагане"
   },
-  "mc_send_twitch_skipped": {
-    "message": "изпратено в youtube · twitch пропуснат, не си влязъл"
+  "mc_send_skipped": {
+    "message": "изпратено в $SENT$ · $SKIPPED$ пропуснат, не си влязъл",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm име текст · /r текст"

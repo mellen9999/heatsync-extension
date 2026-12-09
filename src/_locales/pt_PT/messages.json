@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "desligado: o site mantém o chat dele e o heatsync não carrega lá — recarrega para aplicar"
   },
-  "mc_send_twitch_skipped": {
-    "message": "enviado no youtube · twitch ignorado, sem sessão iniciada"
+  "mc_send_skipped": {
+    "message": "enviado no $SENT$ · $SKIPPED$ ignorado, sem sessão iniciada",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm utilizador msg · /r msg"

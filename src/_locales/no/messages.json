@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "av: siden beholder sin egen chat, og heatsync lastes ikke der — last inn på nytt for å bruke"
   },
-  "mc_send_twitch_skipped": {
-    "message": "sendt på youtube · twitch hoppet over, ikke logget inn"
+  "mc_send_skipped": {
+    "message": "sendt på $SENT$ · $SKIPPED$ hoppet over, ikke logget inn",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm bruker melding · /r melding"

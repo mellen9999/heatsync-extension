@@ -3,7 +3,9 @@
     "where a line typed in a tab goes, one rule for every app (mellen 12-06: multisends off by default). linked = the",
     "platforms the tab is joined to; targets = the tab's synced sendTargets; a leg is on only when true there. nothing",
     "chosen -> the first joined of twitch, kick, youtube that is live (live = streams live now) and you can send on, else",
-    "the first you can send on (skip = cannot send there); a reply also goes where the answered line came from; a line",
+    "the first you can send on (skip = cannot send there); a reply also goes where the answered line came from, unless you",
+    "cannot send there and another joined leg you can send on exists (12-09): then the answered platform steps aside and the",
+    "tab sends where it would anyway (a leg turned off stays off), the line carrying the answered author as an @name; a line",
     "never goes nowhere. toggle = the choice after one switch: every joined leg written out, null when it would switch",
     "the last one off. want lists legs in twitch, kick, youtube order."
   ],
@@ -255,7 +257,7 @@
       ]
     },
     {
-      "name": "a reply on an untouched tab goes to the answered platform even when you cannot send there (it says how to sign in)",
+      "name": "a reply to a platform you cannot send on is not lost: an untouched tab sends it where it would anyway",
       "targets": null,
       "linked": [
         "twitch",
@@ -263,6 +265,108 @@
       ],
       "skip": [
         "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply to a platform you cannot send on is not added to a chosen set",
+      "targets": {
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply to a platform you cannot send on never reaches a leg turned off",
+      "targets": {
+        "youtube": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "a reply to a platform you cannot send on falls to the next leg you can send on",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "skip": [
+        "twitch",
+        "kick"
+      ],
+      "replyTo": "twitch",
+      "want": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "a reply to a lone chosen leg you cannot send on still goes there (it says how to sign in)",
+      "targets": {
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "a reply to a platform you cannot send on, with no other leg you can send on, still goes there (it says how to sign in)",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "twitch",
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "a reply to a platform you can send on is unchanged by another leg you cannot",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube"
+      ],
+      "skip": [
+        "twitch"
       ],
       "replyTo": "kick",
       "want": [

@@ -95,7 +95,7 @@ test('the composer mints one send id and every leg shares it', () => {
       '    _echoHost,',
       '    _synthId,',
       '    _echoCount || 1,',
-      '    !!replyState?.msgId,',
+      '    !!reply?.msgId,',
       '    _sendId,',
       '    shipped,',
       "    [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean),",

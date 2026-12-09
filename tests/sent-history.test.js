@@ -487,7 +487,7 @@ describe('a line comes back with the copies chosen in it', () => {
     expect(input).toMatch(
       /endComposerPicks\(input\)\n\s*resumeDraftPicks\(hsSentHistoryPicks\(text\), input\)\n\s*if \(wysiwygEnabled\) restoreWysiwygText\(input, text\)/,
     )
-    expect(input).toContain('hsSentHistoryRecord(text, shipped.chosen)')
+    expect(input).toContain('hsSentHistoryRecord(typed, shipped.chosen)')
   })
 })
 

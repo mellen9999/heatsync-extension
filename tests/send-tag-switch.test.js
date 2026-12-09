@@ -114,6 +114,6 @@ describe('the sources keep the rules', () => {
   })
   test('a reply sends to the platform of the line it answers, for every platform (one rule, no youtube special case)', () => {
     expect(INPUT).not.toContain('replyOnYt')
-    expect(INPUT).toContain('replyTo: only ? null : replyLegOf(replyState)')
+    expect(INPUT).toContain("const answeredLeg = only ? '' : replyLegOf(replyState)")
   })
 })

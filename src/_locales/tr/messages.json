@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "kapalı: site kendi sohbetini korur ve heatsync orada yüklenmez — uygulamak için sayfayı yenile"
   },
-  "mc_send_twitch_skipped": {
-    "message": "youtube'da gönderildi · twitch atlandı, giriş yapılmamış"
+  "mc_send_skipped": {
+    "message": "gönderildi: $SENT$ · $SKIPPED$ atlandı, giriş yapılmamış",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm kullanıcı mesaj · /r mesaj"

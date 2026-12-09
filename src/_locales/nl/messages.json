@@ -3397,8 +3397,16 @@
   "mc_settings_sub_overlay_desc": {
     "message": "uit: de site houdt zijn eigen chat en heatsync laadt daar niet — herlaad om toe te passen"
   },
-  "mc_send_twitch_skipped": {
-    "message": "verstuurd op youtube · twitch overgeslagen, niet ingelogd"
+  "mc_send_skipped": {
+    "message": "verstuurd op $SENT$ · $SKIPPED$ overgeslagen, niet ingelogd",
+    "placeholders": {
+      "sent": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
   },
   "mc_whisper_hint_dm": {
     "message": "/dm gebruiker bericht · /r bericht"

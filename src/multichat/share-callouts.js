@@ -378,7 +378,7 @@ async function findCalloutToken(expect) {
 // Twitch's token is exactly base64("<userId>:<channelId>:<count>:cumulative")
 // — decodeCalloutToken's shape is that contract, read off a live callout. When
 // the callout's React key cannot be read, both ids are ours to know: the
-// signed-in user (helix /users) and the channel (resolveTwitchChannelId).
+// signed-in user (gql lookup of our own login) and the channel (resolveTwitchChannelId).
 // Null on any gap; never a guess, since an unknown id is a null, not a default.
 async function deriveResubToken(channel, months) {
   const gap = (what) => {
@@ -387,12 +387,8 @@ async function deriveResubToken(channel, months) {
   }
   try {
     if (!(months > 0) || !channel) return gap('no channel/months')
-    // Own id: helix when there is a twitch login (the background makes the call
-    // — the auth cookie is not readable from every window, and it never needs to
-    // be), else the same GQL lookup any channel goes through (we know our own
-    // login).
-    let selfId = await eswFetchSelfUserId()
-    if (!selfId && currentUsername) selfId = await resolveTwitchChannelId(currentUsername)
+    // Own id: the same GQL lookup any channel goes through (we know our own login).
+    const selfId = currentUsername ? await resolveTwitchChannelId(currentUsername) : null
     if (!selfId) return gap('own user id unknown')
     const channelId = await resolveTwitchChannelId(channel)
     if (!channelId) return gap('channel id unknown')

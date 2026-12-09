@@ -10,7 +10,7 @@
  * extension context is already invalid — exactly what an ext reload or store
  * auto-update does to a live tab. The bare read then threw "Cannot access
  * 'irc' before initialization", which killed the rest of the handler (leaking
- * the auth-irc + whisper sockets it exists to close) and aborted the whole
+ * the auth-irc socket it exists to close) and aborted the whole
  * bundle evaluation, leaving the tab with NO multichat until it was reopened.
  *
  * The shipped guard is `typeof x !== 'undefined' && x` wrapped in try/catch.
@@ -35,7 +35,7 @@ const LIFECYCLE_SRC = BOOT_SRC.slice(start, end)
 // Evaluate the carved lifecycle block, then abort at a chosen point, with the
 // late bindings declared AFTER the abort — reproducing the real bundle layout.
 function runWithAbort({ declareLate }) {
-  const calls = { authIrc: 0, esw: 0, sweep: 0 }
+  const calls = { authIrc: 0, sweep: 0 }
   const body = declareLate
     ? // `let irc` below the abort call = irc is in TDZ when teardown runs,
       // precisely the mid-evaluation ext-reload case.
@@ -43,7 +43,6 @@ function runWithAbort({ declareLate }) {
     : `${LIFECYCLE_SRC}\n;lifecycle.abort();\nreturn calls`
   const fn = new Function(
     'cleanupAuthIrc',
-    'eswCleanup',
     '_hsSweepInstallOnceFlags',
     'cancelAnimationFrame',
     'calls',
@@ -53,9 +52,6 @@ function runWithAbort({ declareLate }) {
     fn(
       () => {
         calls.authIrc++
-      },
-      () => {
-        calls.esw++
       },
       () => {
         calls.sweep++
@@ -72,11 +68,10 @@ describe('abort fired while the bundle is still evaluating', () => {
   })
 
   test('teardown still completes past the TDZ read — sockets get closed', () => {
-    // The subtler half: a throw mid-handler skipped cleanupAuthIrc/eswCleanup,
-    // leaking the auth-irc and whisper sockets on every reload cycle.
+    // The subtler half: a throw mid-handler skipped cleanupAuthIrc,
+    // leaking the auth-irc socket on every reload cycle.
     const calls = runWithAbort({ declareLate: true })()
     expect(calls.authIrc).toBe(1)
-    expect(calls.esw).toBe(1)
     expect(calls.sweep).toBe(1)
   })
 

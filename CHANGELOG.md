@@ -1,6 +1,6 @@
 # changelog
 
-## [Unreleased]
+## [1.7.191] — 2026-12-09
 
 ### added
 - **twitch gifs draw** — a gif sent in twitch chat shows as the gif in the line, no waiting on heatsync (media setting still applies).

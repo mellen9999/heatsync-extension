@@ -4,11 +4,11 @@
  * draws under the box took the first Tab and left the cycle nothing to step: Tab stuck on the first emote)
  * the panel's twin is render-tab-cycle.ts.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
 const E = (n: string) => `https://cdn.heatsync.org/emote/${n}.png`
@@ -21,7 +21,7 @@ const check = (cond: boolean, msg: string) => {
 }
 const irc = startMockIrc()
 if (!irc) process.exit(0)
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-tabcyk-'))
+const prof = mkTmp('hs-ext-tabcyk-')
 const c = await launchWithExtension(prof, ['--window-size=1500,900', `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`, '--ignore-certificate-errors'])
 try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())

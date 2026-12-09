@@ -10,11 +10,11 @@
  * and on a and b the typed line is body text (white), the event keeps the fill's label colour.
  * It was one long run: "Rilout watched 255 consecutive streams …![T]Rilout: soviHii".
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
 const html =
@@ -31,7 +31,7 @@ if (!irc) {
   console.log('SKIPPED — openssl missing, no cert for the mock irc server')
   process.exit(0)
 }
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-notice-'))
+const prof = mkTmp('hs-ext-notice-')
 const c = await launchWithExtension(prof, [
   '--window-size=1500,900',
   `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

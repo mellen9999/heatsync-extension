@@ -23,8 +23,7 @@
  * Opt-in, like smoke-extension.ts: it needs a real browser binary, which the
  * unit suite deliberately does not depend on.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { badgeTipCheck } from './render/badge-tip'
@@ -55,11 +54,12 @@ import { emoteUploadCheck } from './render/upload'
 import { youtubeDeleteCheck } from './render/youtube-delete'
 import { ytInsertCheck } from './render/youtube-insert'
 import { youtubeSendCheck } from './render/youtube-send'
+import { mkTmp } from './lib/tmp'
 
 // the whole run takes about 6 min on the CI runner; 25 is for a loaded box, and past it something is stuck
 watchdog(25 * 60_000)
 
-const profile = mkdtempSync(join(tmpdir(), 'hs-ext-render-'))
+const profile = mkTmp('hs-ext-render-')
 let ctx: any = null
 
 try {

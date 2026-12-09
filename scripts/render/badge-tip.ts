@@ -1,8 +1,7 @@
-import { mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { ONE_PX_PNG, PLATFORMS, closeContext, errors, fail, fixtureHtml, ok } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Hovering a badge in a row shows the 4x tooltip: picture, name, and a source chip.
@@ -25,7 +24,7 @@ const KINDS: Array<{ kind: string; src: string; cls: string; title: string; chip
 
 export async function badgeTipCheck() {
   console.log('\n── badge hover tooltip ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-badgetip-'))
+  const prof = mkTmp('hs-ext-badgetip-')
   const c = await launchWithExtension(prof, ['--window-size=1500,900'])
   try {
     await c.route('https://kick.com/**', (r: any) => r.abort())

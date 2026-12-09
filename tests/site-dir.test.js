@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { siteDir, siteRequired } from './site-dir.js'
+import { mkTmp } from '../scripts/lib/tmp'
 
 // the contract tests lean on this: a site that cannot be found must be loud where it is required, and
 // a HS_SITE_DIR that points at the wrong place must never turn into a quiet skip
 
 const made = []
 const tmp = () => {
-  const d = mkdtempSync(join(tmpdir(), 'hs-site-dir-'))
+  const d = mkTmp('hs-site-dir-')
   made.push(d)
   return d
 }

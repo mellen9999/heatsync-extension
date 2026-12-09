@@ -10,11 +10,11 @@
  * Cases: 32/28/21px emote (the emote-size setting), 64px (a big emote-only line), a youtube member
  * emoji (a bare img, as processYtEmotes writes it), a zero-width stack, a unicode emoji; at 13 and 15px text.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
 // four 16x16 frames, 250ms each: the strip the sprite rung plays
@@ -50,7 +50,7 @@ if (!irc) {
   console.log('SKIPPED — openssl missing, no cert for the mock irc server')
   process.exit(0)
 }
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-centre-'))
+const prof = mkTmp('hs-ext-centre-')
 const c = await launchWithExtension(prof, [
   '--window-size=1500,1100',
   `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

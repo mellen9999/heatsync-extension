@@ -19,15 +19,15 @@
  * why that narrowing lives in settings-schema.js rather than inline in the
  * renderer.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { assertBuilt, EXT_DIR, launchWithExtension } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 const EXT = EXT_DIR
 
-const profile = mkdtempSync(join(tmpdir(), 'hs-ext-smoke-'))
+const profile = mkTmp('hs-ext-smoke-')
 
 const errors: string[] = []
 let ctx: any = null

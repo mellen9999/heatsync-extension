@@ -5,10 +5,10 @@
  * hand (docs/RELEASING.md); this holds the parts that broke.
  */
 import { describe, expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, normalize, relative } from 'node:path'
 import { inGit, trackedFiles } from '../scripts/lib/tracked-files.mjs'
+import { mkTmp } from '../scripts/lib/tmp'
 
 const ROOT = join(import.meta.dir, '..')
 const files = new Set(trackedFiles(ROOT))
@@ -58,7 +58,7 @@ describe('source zip', () => {
   })
 
   test('with no git, the file list is the tree less install and build output', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'hs-tracked-'))
+    const dir = mkTmp('hs-tracked-')
     try {
       for (const f of ['b/c.js', 'a.js', 'node_modules/x/i.js', 'dist/chrome/m.js', 'dist/chrome.staging/s.js']) {
         mkdirSync(join(dir, dirname(f)), { recursive: true })

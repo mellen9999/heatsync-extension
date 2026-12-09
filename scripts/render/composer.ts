@@ -1,9 +1,9 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /** A 32x32 opaque tile, so picker tiles lay out like real emotes instead of 1px specks. */
 const TILE_PNG = Buffer.from(
@@ -41,7 +41,7 @@ export async function composerAndPickerCheck() {
   const { frames } = irc
 
   const E = (n: string) => `https://cdn.heatsync.org/emote/${n}.png`
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-composer-'))
+  const prof = mkTmp('hs-ext-composer-')
   const c = await launchWithExtension(prof, [
     '--window-size=1500,900',
     `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

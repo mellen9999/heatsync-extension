@@ -41,10 +41,10 @@
  * The VOD fixture is Rick Astley's "Never Gonna Give You Up" (dQw4w9WgXcQ) —
  * permanent, never goes live, this repo's canonical "real YT video id" too.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension, withTimeout } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 // Measured live against mitchjones (~9k viewers, heavy chatter churn) post-fix:
 // ~20-22 req/30s (was ~135/30s pre-fix at the audit's ~4.5 req/s figure — a
@@ -67,7 +67,7 @@ async function resolveYtLiveVideoId() {
 }
 const YT_VOD_VIDEO_ID = 'dQw4w9WgXcQ' // permanent non-live upload
 
-const profile = mkdtempSync(join(tmpdir(), 'hs-ext-e2e-live-'))
+const profile = mkTmp('hs-ext-e2e-live-')
 const checks: string[] = []
 const failures: string[] = []
 let ctx: any = null

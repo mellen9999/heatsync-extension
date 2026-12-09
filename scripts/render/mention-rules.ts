@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * A word alert shows what it would have caught in the last 24h before you save it.
@@ -19,7 +19,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, until 
  */
 export async function mentionRulesPreviewCheck() {
   console.log('\n── a word alert previews its last 24h before it is armed ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-mrprev-'))
+  const prof = mkTmp('hs-ext-mrprev-')
   const c = await launchWithExtension(prof, ['--window-size=1500,900'])
   try {
     const previews: any[] = []

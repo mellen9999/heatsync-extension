@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { closeContext, errors, fail, fixtureHtml, observe, ok, retryUntil, stable } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * A /live_chat page is the only place heatsync-button.js and youtube-content.js
@@ -11,7 +11,7 @@ import { closeContext, errors, fail, fixtureHtml, observe, ok, retryUntil, stabl
  */
 export async function ytInsertCheck() {
   console.log('\n── youtube emote insert ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-ytins-'))
+  const prof = mkTmp('hs-ext-ytins-')
   const c = await launchWithExtension(prof, ['--window-size=1200,800'])
   try {
     await c.route('https://heatsync.org/**', (r: any) => r.abort())

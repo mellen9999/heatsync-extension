@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { closeContext, errors, fail, fixtureHtml, ok, stable, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Kick mod tools: /kickmod -> panel -> background -> a kick.com tab -> web.kick.com.
@@ -15,7 +15,7 @@ import { closeContext, errors, fail, fixtureHtml, ok, stable, until } from './li
  */
 export async function kickModCheck() {
   console.log('\n── kick mod tools, for real ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-kmod-'))
+  const prof = mkTmp('hs-ext-kmod-')
   const c = await launchWithExtension(prof, ['--window-size=1400,900'])
   const calls: Array<{ method: string, url: string, body: string, headers: Record<string, string> }> = []
   const words = [{ word: 'seedword', permission: 'PUBLIC' }]

@@ -4,13 +4,13 @@
  * cancel or a failed resend all fall back to the hourly retry, loudly. Dry runs touch no network.
  */
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CWS_LOCKED, publishChrome } from '../scripts/lib/chrome-store.js'
+import { mkTmp } from '../scripts/lib/tmp'
 
 const ITEM = 'itemid123'
-const ZIP = join(mkdtempSync(join(tmpdir(), 'cwscancel-')), 'x.zip')
+const ZIP = join(mkTmp('cwscancel-'), 'x.zip')
 writeFileSync(ZIP, 'zip')
 const CREDS = { CWS_CLIENT_ID: 'a', CWS_CLIENT_SECRET: 'b', CWS_REFRESH_TOKEN: 'c', CWS_PUBLISHER_ID: 'pub456' }
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status })
@@ -90,7 +90,7 @@ describe('chrome: a new version replaces the one in review', () => {
 
 describe('publish.js dry run', () => {
   test('logs the cancel it would make and makes no store call', () => {
-    const home = mkdtempSync(join(tmpdir(), 'cwshome-'))
+    const home = mkTmp('cwshome-')
     const dir = join(home, '.config', 'heatsync')
     Bun.spawnSync(['mkdir', '-p', dir])
     const env = join(dir, 'publish.env')

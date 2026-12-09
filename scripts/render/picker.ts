@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * The picker, end to end, with no message driven by hand: mount the button on a
@@ -55,7 +55,7 @@ export async function pickerClickCheck() {
   // its emoji tab stopped being clickable. Three launches is the honest cost of
   // three independent surfaces.
   for (const plat of PICKER_SURFACES) {
-    const prof = mkdtempSync(join(tmpdir(), `hs-ext-pick-${plat.name}-`))
+    const prof = mkTmp(`hs-ext-pick-${plat.name}-`)
     const c = await launchWithExtension(prof, ['--window-size=1280,900'])
     try {
       await c.route('https://heatsync.org/**', (r: any) => r.abort())

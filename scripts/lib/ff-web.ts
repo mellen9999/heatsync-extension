@@ -14,11 +14,11 @@
  * answers one). Needs openssl and certutil (nss-tools); the caller says out loud when they are missing.
  */
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ONE_PX_PNG, PLATFORMS, fixtureHtml } from '../render/lib'
 import { ircRespond } from './mock-irc'
+import { mkTmp } from './tmp'
 
 const IRC_HOST = 'irc-ws.chat.twitch.tv'
 const PAGE_HOSTS: Record<string, (typeof PLATFORMS)[number]> = {
@@ -58,7 +58,7 @@ export function haveCertTools() {
 
 /** Start the server and make a profile dir that trusts it. `prefs` go to launchFirefox, `profile` is its kept profile. */
 export function startFixtureWeb() {
-  const dir = mkdtempSync(join(tmpdir(), 'hs-ext-ffweb-'))
+  const dir = mkTmp('hs-ext-ffweb-')
   const profile = join(dir, 'profile')
   execFileSync('mkdir', [profile])
   // a throwaway CA (the only thing the profile trusts) and a leaf for every host, signed by it: firefox will not

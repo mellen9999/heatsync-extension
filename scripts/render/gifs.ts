@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /** A 1x1 transparent gif, so a tile's fetch resolves without leaving the box. */
 const ONE_PX_GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64')
@@ -33,7 +33,7 @@ export async function gifsTabCheck() {
     uses: 10 - i,
   }))
 
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-gifs-'))
+  const prof = mkTmp('hs-ext-gifs-')
   const c = await launchWithExtension(prof, ['--window-size=1500,900'])
   try {
     // Routes match last-registered-first: the blanket heatsync.org abort goes

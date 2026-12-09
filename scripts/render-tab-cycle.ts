@@ -5,11 +5,11 @@
  * 7tv avif as its webp twin, and a chip drawn from the raw url read as a different picture, so the
  * box redrew it and the cycle lost its place: Tab once, then nothing).
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -33,7 +33,7 @@ if (!irc) {
   console.log('SKIPPED — openssl missing, no cert for the mock irc server')
   process.exit(0)
 }
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-tabcycle-'))
+const prof = mkTmp('hs-ext-tabcycle-')
 const c = await launchWithExtension(prof, [
   '--window-size=1500,900',
   `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

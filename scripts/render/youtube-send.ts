@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { closeContext, errors, fail, fixtureHtml, observe, ok, stable, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Youtube send: overlay composer -> background -> a /live_chat tab, which types
@@ -14,7 +14,7 @@ import { closeContext, errors, fail, fixtureHtml, observe, ok, stable, until } f
 export async function youtubeSendCheck() {
   console.log('\n── send on youtube, for real ──')
   const VID = 'YTSENDVIDEO'
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-ytsend-'))
+  const prof = mkTmp('hs-ext-ytsend-')
   const c = await launchWithExtension(prof, ['--window-size=1400,900'])
   try {
     const body =

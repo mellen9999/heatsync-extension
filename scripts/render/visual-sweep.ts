@@ -7,12 +7,12 @@
 //   PH4=1 ...  tab edit panel, whispers, pin bar, picker empty, settings in 400px steps (events dispatched, no pointer)
 // env: W=panel width (340)  DPR=device scale (1)  TAG=shot prefix  OUT=shot dir (/tmp/claude-1000/vs)
 // needs /tmp/claude-1000/fx/{anim,static}_{32x32,38x32,128x32}.webp for the animated emote fixtures
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, fixtureHtml, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 const OUT = process.env.OUT || '/tmp/claude-1000/vs'
 const TAG = process.env.TAG || 'before'
@@ -21,7 +21,7 @@ const WIDTHS = (process.env.WIDTHS || '700,1100,1700').split(',').map(Number)
 const SHAPE: Record<string, string> = { FX32: '32x32', FX38: '38x32', FX128: '128x32' }
 const IDS: Record<string, string> = { kekA: 'FX32', kekB: 'FX38', kekC: 'FX128', kekZ: 'FX32' }
 const irc = startMockIrc()!
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-vs-'))
+const prof = mkTmp('hs-ext-vs-')
 const c = await launchWithExtension(prof, ['--window-size=1900,1000', `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`, '--ignore-certificate-errors', '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests'], { viewport: { width: 1700, height: 900 }, deviceScaleFactor: Number(process.env.DPR || 1) })
 const log = (s: string) => console.log(s)
 try {

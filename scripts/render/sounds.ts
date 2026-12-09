@@ -1,9 +1,9 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Highlight-rule sounds: a rule's own audio file, in a real browser.
@@ -81,8 +81,8 @@ export async function soundCheck() {
     return
   }
   const { frames, push } = irc
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-sound-'))
-  const wavDir = mkdtempSync(join(tmpdir(), 'hs-ext-sound-wav-'))
+  const prof = mkTmp('hs-ext-sound-')
+  const wavDir = mkTmp('hs-ext-sound-wav-')
   const wavPath = join(wavDir, 'airhorn.wav')
   const wav = wavBytes(0.3, 880)
   writeFileSync(wavPath, wav)

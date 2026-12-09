@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, stable, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * The first-run tour card, as a person meets it: a fresh profile opens a chat, the card is there
@@ -22,7 +22,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, stable
  */
 export async function tourCheck() {
   console.log('\n── the first-run tour ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-tour-'))
+  const prof = mkTmp('hs-ext-tour-')
   const c = await launchWithExtension(prof, ['--window-size=1400,900'])
   try {
     await c.route('https://heatsync.org/**', (r: any) => r.abort())

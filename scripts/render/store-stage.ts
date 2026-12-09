@@ -1,10 +1,10 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { artOfUrl, emotePng } from './store-cast'
 import { closeContext, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * The stage the store screenshots are shot on: the BUILT extension in a real browser, its panel
@@ -60,7 +60,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 export async function bootStage(o: StageOpts) {
   const irc = startMockIrc()
   if (!irc) throw new Error('openssl is missing: the mock twitch server has no certificate to serve')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-shots-'))
+  const prof = mkTmp('hs-ext-shots-')
   // no colour fonts: the panel's icons are text glyphs (the gear, the reply arrow) and a machine
   // that has a colour emoji font draws them as little coloured pictures, outside the palette
   const fontsConf = join(prof, 'fonts.conf')

@@ -16,10 +16,10 @@
  * drives exactly the extension's hidden-tab path while twitch renders normally.
  * --visible skips that.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, CHROME_BIN, launchWithExtension, loadChromium, withTimeout } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 const args = process.argv.slice(2)
 const flag = (name: string) => args.includes(name)
@@ -39,7 +39,7 @@ const HIDE_EXT_WORLD = `(() => {
   return true
 })()`
 
-const profile = mkdtempSync(join(tmpdir(), 'hs-heap-soak-'))
+const profile = mkTmp('hs-heap-soak-')
 let ctx: any
 let code = 0
 try {

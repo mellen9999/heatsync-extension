@@ -15,11 +15,11 @@
  *   f. sending that line draws the picture on the viewer's own row, and only then asks to add it
  *   g. the favorite's own menu unpins it
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -56,7 +56,7 @@ if (!irc) {
   console.log('SKIPPED — openssl missing, no cert for the mock irc server')
   process.exit(0)
 }
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-fav-'))
+const prof = mkTmp('hs-ext-fav-')
 const c = await launchWithExtension(prof, [
   '--window-size=1500,900',
   // heatsync.org resolves nowhere: nothing in this run can reach the real site

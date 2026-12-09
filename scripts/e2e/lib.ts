@@ -14,14 +14,16 @@
  *          channel, currentTab, saved channels.
  *   sw     hs_errors, channelEmotesMap, tabChannels, __hsBootOk — read in the worker.
  */
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { CHROME_BIN, loadChromium } from '../lib/chromium'
+import { mkTmp, sweepStale } from '../lib/tmp'
 
 export const ROOT = join(import.meta.dir, '..', '..')
 export const EXT = process.env.E2E_EXT || join(ROOT, 'dist', 'chrome')
 const EXT_DEFAULT = EXT
+sweepStale()
 export const OUT = process.env.E2E_OUT || join(tmpdir(), `hs-e2e-${Date.now()}`)
 export const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
@@ -88,7 +90,7 @@ export async function launch(
   const EXT = opts.ext ?? EXT_DEFAULT
   if (!existsSync(join(EXT, 'manifest.json'))) throw new Error(`no built extension at ${EXT}`)
   const chromium = await loadChromium()
-  const profile = opts.profile ?? mkdtempSync(join(tmpdir(), 'hs-e2e-prof-'))
+  const profile = opts.profile ?? mkTmp('hs-e2e-prof-')
   const ctx = await chromium.launchPersistentContext(profile, {
     executablePath: CHROME_BIN,
     headless: false,
@@ -196,7 +198,7 @@ export async function minusHostOwn(
   const mine = errs.filter((e) => re.test(e))
   if (!mine.length) return errs
   const chromium = await loadChromium()
-  const profile = mkdtempSync(join(tmpdir(), 'hs-e2e-bare-'))
+  const profile = mkTmp('hs-e2e-bare-')
   let alone = 0
   let ran = 0
   try {

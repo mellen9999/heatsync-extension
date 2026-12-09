@@ -21,10 +21,10 @@
  * measures all three; only how rows ARRIVE differs.
  */
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 assertBuilt()
 const CPU = Number(process.argv[2] || 1)
@@ -39,7 +39,7 @@ const pct = (v: number[], q: number) => {
 const f = (n: number) => n.toFixed(1).padStart(7)
 
 function startMockIrc() {
-  const certDir = mkdtempSync(join(tmpdir(), 'hs-ext-irc-cert-'))
+  const certDir = mkTmp('hs-ext-irc-cert-')
   execFileSync(
     'openssl',
     ['req', '-x509', '-newkey', 'rsa:2048', '-keyout', join(certDir, 'key.pem'), '-out', join(certDir, 'cert.pem'), '-days', '1', '-nodes', '-subj', '/CN=irc-ws.chat.twitch.tv'],
@@ -85,7 +85,7 @@ function row(chan: string, i: number) {
 }
 
 const irc = startMockIrc()
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-interaction-'))
+const prof = mkTmp('hs-ext-interaction-')
 const ctx = await launchWithExtension(prof, [
   '--window-size=1500,900',
   `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

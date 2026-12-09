@@ -1,9 +1,9 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Send a message for real: type in the overlay composer, press Enter, assert the
@@ -29,7 +29,7 @@ export async function twitchIrcCheck({ dim, full }: { dim: boolean, full: boolea
   }
   const { frames, push } = irc
 
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-send-'))
+  const prof = mkTmp('hs-ext-send-')
   const c = await launchWithExtension(prof, [
     '--window-size=1500,900',
     `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

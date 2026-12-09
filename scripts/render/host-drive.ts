@@ -1,10 +1,10 @@
 // dev only: drives the text-bearing body-level roots for real and measures box, overflow and clipping (HOST=0 plain fixture, else hostile; TAG=before|after)
-import { mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, fixtureHtml } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 const OUT = process.env.OUT || '/tmp/claude-1000/leak'
 const TAG = process.env.TAG || 'before'
@@ -14,7 +14,7 @@ const IDS = ['hs-vol-osd', 'hs-img-peek', 'hs-resize-ghost', 'hs-resize-overlay'
 const CLS = ['hs-notif-layer', 'hs-note-editor', 'hs-mc-ctx', 'hs-event-chip', 'hs-emote-strip', 'heatsync-hover-overlay', 'heatsync-emote-hover-preview', 'heatsync-floating-toast']
 const IDS2 = ['heatsync-toast', 'heatsync-emote-tooltip', 'heatsync-cycle-tooltip', 'heatsync-emote-preview-singleton', 'heatsync-tab-preview', 'heatsync-native-back']
 const irc = startMockIrc()!
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-leak-'))
+const prof = mkTmp('hs-ext-leak-')
 const c = await launchWithExtension(prof, ['--window-size=1900,1000', `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`, '--ignore-certificate-errors'], { viewport: { width: 1700, height: 900 } })
 try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())

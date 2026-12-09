@@ -13,11 +13,11 @@
  * (the emote law: the site's docs/emote-law.md; src/content/native-emote-law.js)
  * then right-click: only that exact emote's key is stored, the viewer's own W is untouched (rules 9, 10).
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -58,7 +58,7 @@ if (!irc) {
   console.log('SKIPPED — openssl missing, no cert for the mock irc server')
   process.exit(0)
 }
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-kick-'))
+const prof = mkTmp('hs-ext-kick-')
 const c = await launchWithExtension(prof, [
   '--window-size=1500,900',
   `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

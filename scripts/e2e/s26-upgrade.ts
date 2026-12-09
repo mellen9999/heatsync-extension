@@ -20,10 +20,10 @@
  *               and chat rows all working; no reload loop, no "context invalidated"
  *   current     closed and reopened once more: snapshot C equals B (a migration runs once)
  */
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { bad, EXT, extStorage, info, launch, liveChannels, ok, panel, ringSince, rowsFlow, saveChannels, scenario, shot, sleep, swState, waitPanel, watchErrors } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 type Env = Awaited<ReturnType<typeof launch>>
 type Snap = { local: Record<string, unknown>; sync: Record<string, unknown> }
@@ -201,7 +201,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
   }
   const name = `${ver(oldDir)} → ${ver(EXT)}`
   info(`leg ${name}`)
-  const tmp = mkdtempSync(join(tmpdir(), 'hs-e2e-upg-'))
+  const tmp = mkTmp('hs-e2e-upg-')
   const profile = join(tmp, 'profile')
   const extDir = join(tmp, 'ext')
   mkdirSync(profile)

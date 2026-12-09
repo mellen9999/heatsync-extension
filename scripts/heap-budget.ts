@@ -16,11 +16,11 @@
  * the value they were set from; raise one only with the measurement that
  * justifies it. Opt-in: ~(M + 4) minutes, needs the network.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, CHROME_BIN, launchWithExtension, loadChromium, withTimeout } from './lib/chromium'
 import { procCpu, shmByRole, slopePerMin, swHeapMB, tabHeapMB } from './lib/heap'
+import { mkTmp } from './lib/tmp'
 
 const BUDGET = {
   nonChatMB: 5, // ext heap on a page with no chat
@@ -87,7 +87,7 @@ const NON_CHAT_URLS = ['https://www.twitch.tv/directory', 'https://www.youtube.c
 
 /** One probe: its own browser, one page, one number. Runs as a child (--probe). */
 async function probe(ext: boolean, url: string) {
-  const profile = mkdtempSync(join(tmpdir(), 'hs-budget-'))
+  const profile = mkTmp('hs-budget-')
   const ctx = await launch(ext, profile)
   // a browser that exits on its own must fail the probe as that, now — not as
   // "renderer unresponsive" a minute later, from calls to a corpse
@@ -197,7 +197,7 @@ process.exit(code)
 
 async function livedIn() {
   console.log(`── lived-in: walk ${seedN} channels, then soak 2 for ${minutes}min`)
-  const profile = mkdtempSync(join(tmpdir(), 'hs-budget-'))
+  const profile = mkTmp('hs-budget-')
   const ctx = await launch(true, profile, true)
   try {
     const walker = await ctx.newPage()

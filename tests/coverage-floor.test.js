@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
-import { mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { mkTmp } from '../scripts/lib/tmp'
 
-const dir = mkdtempSync(join(tmpdir(), 'cov-floor-'))
+const dir = mkTmp('cov-floor-')
 const run = (body) => {
   const f = join(dir, `${Math.random()}.info`)
   writeFileSync(f, body)

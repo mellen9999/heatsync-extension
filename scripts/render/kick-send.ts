@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { closeContext, errors, fail, fixtureHtml, ok, retryUntil, stable } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Kick send: overlay composer -> background -> a kick.com tab -> POST.
@@ -19,7 +19,7 @@ import { closeContext, errors, fail, fixtureHtml, ok, retryUntil, stable } from 
  */
 export async function kickSendCheck() {
   console.log('\n── send on kick, for real ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-ksend-'))
+  const prof = mkTmp('hs-ext-ksend-')
   const c = await launchWithExtension(prof, ['--window-size=1400,900'])
   const posts: Array<{ url: string, body: string, headers: Record<string, string> }> = []
   try {

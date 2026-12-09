@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 // a repeat inside the toast's window reads "… ×2", so a line counts when it starts with the sentence
 const NEEDS = 'that needs a heatsync account: log in at heatsync.org'
@@ -12,7 +12,7 @@ const NEEDS = 'that needs a heatsync account: log in at heatsync.org'
 // a reader to log in for what their device already does (follow).
 export async function signedOutCheck() {
   console.log('\n── signed out: what needs an account says so, once, in plain words ──')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-signedout-'))
+  const prof = mkTmp('hs-ext-signedout-')
   const c = await launchWithExtension(prof, ['--window-size=1500,900'])
   try {
     const json = (body: unknown, status = 200) => ({

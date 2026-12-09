@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Seed a subsystem map, boot a twitch page, and report what the overlay asked
@@ -10,7 +10,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, observe, ok, until 
  * neither can inherit the other's storage.
  */
 async function gatePolarity(subsystems: Record<string, boolean>) {
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-gate-'))
+  const prof = mkTmp('hs-ext-gate-')
   const c = await launchWithExtension(prof, ['--window-size=1600,900'])
   try {
     await c.route('https://heatsync.org/**', (r: any) => r.abort())

@@ -1,9 +1,9 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { ONE_PX_PNG, PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, retryUntil, until } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /**
  * Tab-complete, driven from a real keyboard.
@@ -43,7 +43,7 @@ export async function tabCompleteCheck() {
   }
 
   const E = (n: string) => `https://cdn.heatsync.org/emote/${n}.png`
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-tabc-'))
+  const prof = mkTmp('hs-ext-tabc-')
   const c = await launchWithExtension(prof, [
     '--window-size=1500,900',
     `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

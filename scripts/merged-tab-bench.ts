@@ -24,10 +24,10 @@
  * Opt-in like render-extension.ts: it needs a real browser binary. Nothing here
  * touches the network (heatsync.org is aborted) or a real profile.
  */
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 const arg = (name: string, dflt: number) => {
   const i = process.argv.indexOf(`--${name}`)
@@ -52,7 +52,7 @@ function log(msg: string) {
 }
 
 assertBuilt()
-const profile = mkdtempSync(join(tmpdir(), 'hs-ext-merged-bench-'))
+const profile = mkTmp('hs-ext-merged-bench-')
 const c = await launchWithExtension(profile, ['--window-size=1600,900'])
 const pageErrors: string[] = []
 

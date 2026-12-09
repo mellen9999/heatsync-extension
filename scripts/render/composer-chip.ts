@@ -1,10 +1,9 @@
-import { mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until, within } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 /** A solid w x h picture: the box lays an emote out by its own shape, so the shape is the fixture. */
 const solidPng = (w: number, h: number) => {
@@ -71,7 +70,7 @@ export async function composerChipCheck() {
     console.log('    where a modified chip paints is going UNVERIFIED in this run.')
     return
   }
-  const prof = mkdtempSync(join(tmpdir(), 'hs-ext-chip-'))
+  const prof = mkTmp('hs-ext-chip-')
   const c = await launchWithExtension(prof, [
     '--window-size=1500,900',
     `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

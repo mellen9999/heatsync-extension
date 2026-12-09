@@ -12,11 +12,11 @@
  * Network is dead except the fixture and the mock irc; the locale file is read
  * by the content script straight from the extension, so it is let through.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
+import { mkTmp } from './lib/tmp'
 
 const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAIAAAD9b0jDAAAAGklEQVR4nGP8z0A9wEQ9AAYGBqNhGDYMAAAhsQEEIXIdMQAAAABJRU5ErkJggg==',
@@ -36,7 +36,7 @@ async function run(locale: 'ar' | 'en') {
   const dir = rtl ? 'rtl' : 'ltr'
   const irc = startMockIrc()
   if (!irc) throw new Error('no openssl, no mock irc')
-  const prof = mkdtempSync(join(tmpdir(), 'hs-rtl-'))
+  const prof = mkTmp('hs-rtl-')
   const c = await launchWithExtension(prof, [
     '--window-size=1500,900',
     `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
+import { mkTmp } from './tmp'
 
 /**
  * What the mock twitch says back to one client line: the handshake, the join, and the echo of your own PRIVMSG to
@@ -49,7 +49,7 @@ export function startMockIrc(): {
   push: (raw: string) => void
   stop: () => void
 } | null {
-  const certDir = mkdtempSync(join(tmpdir(), 'hs-ext-irc-cert-'))
+  const certDir = mkTmp('hs-ext-irc-cert-')
   try {
     execFileSync(
       'openssl',

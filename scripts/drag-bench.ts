@@ -8,10 +8,10 @@
  * (CDP mouse), same 40-step drag as a hand, frame gaps read in-page, compared
  * against the same window of idle frames.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension, withTimeout } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 assertBuilt()
 
@@ -71,7 +71,7 @@ const CHANNEL = process.argv[2] || 'primevideo'
 const URL_ = CHANNEL.startsWith('http') ? CHANNEL : `https://www.twitch.tv/${CHANNEL}`
 const HANDLE = /kick\.com/.test(URL_) ? '#hs-kick-resize-handle' : /youtube\.com/.test(URL_) ? '#hs-c-resize-handle' : '#hs-mc-resize-handle'
 const CPU = Number(process.argv[3] || 1)
-const profile = mkdtempSync(join(tmpdir(), 'hs-drag-bench-'))
+const profile = mkTmp('hs-drag-bench-')
 const ctx = await launchWithExtension(profile, ['--window-size=1600,1000'])
 try {
   const page = ctx.pages()[0] || (await ctx.newPage())

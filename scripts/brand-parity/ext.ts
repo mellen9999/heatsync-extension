@@ -1,12 +1,12 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { writeFileSync } from 'node:fs'
 import { collect, inject } from './collect.mjs'
 import { launchWithExtension } from '../lib/chromium'
+import { mkTmp } from '../lib/tmp'
 
-const certDir = mkdtempSync(join(tmpdir(), 'hs-ext-irc-cert-'))
+const certDir = mkTmp('hs-ext-irc-cert-')
 execFileSync('openssl', ['req','-x509','-newkey','rsa:2048','-keyout',join(certDir,'key.pem'),'-out',join(certDir,'cert.pem'),'-days','1','-nodes','-subj','/CN=irc-ws.chat.twitch.tv'],{stdio:'ignore'})
 const sockets = new Set<any>()
 const frames: string[] = []
@@ -18,7 +18,7 @@ const server = Bun.serve({ port: 0, tls: { key: readFileSync(join(certDir,'key.p
       else if (line.startsWith('JOIN')) ws.send(`:probeuser!p@p.tmi.twitch.tv JOIN ${line.slice(5).trim()}\r\n`) } } } })
 const push = (raw: string) => { for (const c of sockets) { try { c.send(raw) } catch (_) {} } }
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-real-'))
+const prof = mkTmp('hs-ext-real-')
 const c = await launchWithExtension(prof, ['--window-size=1500,1000', `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${server.port}`, '--ignore-certificate-errors', '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests'])
 try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())

@@ -19,10 +19,10 @@
  * chat goes silent.
  * Any renderer crash fails the run too. Exit 1 on any.
  */
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension, withTimeout } from './lib/chromium'
+import { mkTmp } from './lib/tmp'
 
 const args = process.argv.slice(2)
 const opt = (name: string, dflt: number) => {
@@ -45,7 +45,7 @@ if (!channels.length) {
 channels = channels.slice(0, nTabs)
 if (channels.length < 2) throw new Error('need at least 2 live channels')
 
-const profile = mkdtempSync(join(tmpdir(), 'hs-heap-tabs-'))
+const profile = mkTmp('hs-heap-tabs-')
 let ctx: any
 let code = 0
 let crashes = 0

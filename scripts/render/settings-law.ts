@@ -1,16 +1,16 @@
 // dev only: shots + computed styles of every settings control, the tab menu and the popup in the built chrome ext (bun run build.js chrome --no-test first; W=340|700 TAG=x bun scripts/render/settings-law.ts, shots in /tmp/claude-1000/law)
-import { mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, fixtureHtml } from './lib'
+import { mkTmp } from '../lib/tmp'
 
 const OUT = process.env.OUT || '/tmp/claude-1000/law'
 const TAG = process.env.TAG || 'a'
 const W = Number(process.env.W || 340)
 const irc = startMockIrc()!
-const prof = mkdtempSync(join(tmpdir(), 'hs-ext-law-'))
+const prof = mkTmp('hs-ext-law-')
 const c = await launchWithExtension(prof, ['--window-size=1900,1000', `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`, '--ignore-certificate-errors'], { viewport: { width: 1700, height: 900 } })
 const rows: any[] = []
 const states: any[] = []

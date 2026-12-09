@@ -104,8 +104,8 @@ function lawView(map, only) {
 // ships them, and a word that is theirs elsewhere is plain text. Asked of the service worker once per
 // room on first use (it keeps the server's answer 5 minutes); signed out answers nothing.
 
-const FOLLOWER_FRESH_MS = 5 * 60 * 1000
-const FOLLOWER_ROOMS_MAX = 200
+const FOLLOWER_HELD_MS = 5 * 60 * 1000
+const FOLLOWER_HELD_MAX = 200
 // channel (lowercase) -> { at, map: name -> entry } | { at, map: null, asking: true }
 const followerHeld = new Map()
 // bumped when a room's list changes: the picker's built-for key reads it
@@ -116,9 +116,9 @@ function followerEmotesOf(channel) {
   const ch = String(channel || '').toLowerCase()
   if (!ch) return null
   const held = followerHeld.get(ch)
-  if (held && (held.asking || Date.now() - held.at < FOLLOWER_FRESH_MS)) return held.map
+  if (held && (held.asking || Date.now() - held.at < FOLLOWER_HELD_MS)) return held.map
   if (typeof browser === 'undefined' || !browser?.runtime?.sendMessage) return held?.map || null
-  if (!held && followerHeld.size >= FOLLOWER_ROOMS_MAX) followerHeld.delete(followerHeld.keys().next().value)
+  if (!held && followerHeld.size >= FOLLOWER_HELD_MAX) followerHeld.delete(followerHeld.keys().next().value)
   followerHeld.set(ch, { at: Date.now(), map: held?.map || null, asking: true })
   Promise.resolve(browser.runtime.sendMessage({ type: 'follower_emotes', login: ch }))
     .then((r) => {
@@ -140,6 +140,7 @@ function followerEmotesOf(channel) {
         followerRev++
         // the picker was built without them: rebuilt at the next idle, or when it next opens
         if (typeof markPickerDirty === 'function') markPickerDirty()
+        // @ts-expect-error — a bundle-scope function of emotes.js, absent in a rig that loads this file alone
         if (typeof prebuildPickerIdle === 'function') prebuildPickerIdle()
       }
     })

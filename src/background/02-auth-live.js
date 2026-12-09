@@ -1044,18 +1044,19 @@ function noteSignedIn() {
 // A twitch room's FOLLOWER emotes: the signed-in viewer's own twitch emotes, usable in that one room
 // (/api/user/emotes?room=<broadcaster id>, the server caches it). Asked per room, on first use; kept
 // for the server's freshness window, a failure for a minute. Signed out: nothing, and nothing asked.
-const FOLLOWER_FRESH_MS = 5 * 60 * 1000
-const FOLLOWER_RETRY_MS = 60 * 1000
-const FOLLOWER_ROOMS_MAX = 200
+const FOLLOWER_ROOM_FRESH_MS = 5 * 60 * 1000
+const FOLLOWER_ROOM_RETRY_MS = 60 * 1000
+const FOLLOWER_ROOM_CAP = 200
 const followerRooms = new Map() // login -> { at, ok, emotes } | { pending: Promise }
 
 function fetchFollowerEmotes(login) {
   const held = followerRooms.get(login)
   if (held?.pending) return held.pending
-  if (held && Date.now() - held.at < (held.ok ? FOLLOWER_FRESH_MS : FOLLOWER_RETRY_MS))
+  if (held && Date.now() - held.at < (held.ok ? FOLLOWER_ROOM_FRESH_MS : FOLLOWER_ROOM_RETRY_MS))
     return Promise.resolve(held.emotes)
   const prior = held?.emotes || []
   const pending = (async () => {
+    /** @type {{ at: number, ok: boolean, emotes: any[] } | null} */
     let entry = { at: Date.now(), ok: false, emotes: prior }
     try {
       const authToken = await getAuthCookie()
@@ -1090,7 +1091,7 @@ function fetchFollowerEmotes(login) {
       followerRooms.delete(login)
       return []
     }
-    if (!followerRooms.has(login) && followerRooms.size >= FOLLOWER_ROOMS_MAX)
+    if (!followerRooms.has(login) && followerRooms.size >= FOLLOWER_ROOM_CAP)
       followerRooms.delete(followerRooms.keys().next().value)
     followerRooms.set(login, entry)
     return entry.emotes

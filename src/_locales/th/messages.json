@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "ช้าๆ หน่อย"
   },
+  "mc_anon_slow_down": {
+    "message": "โพสต์โดยไม่มีบัญชีเร็วเกินไป ลองใหม่ในอีก $1"
+  },
   "mc_social_duplicate": {
     "message": "ข้อความซ้ำ"
   },

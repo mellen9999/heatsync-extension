@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "perlahan"
   },
+  "mc_anon_slow_down": {
+    "message": "terlalu laju untuk menyiarkan tanpa akaun, cuba lagi dalam $1"
+  },
   "mc_social_duplicate": {
     "message": "mesej pendua"
   },

@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "từ từ thôi"
   },
+  "mc_anon_slow_down": {
+    "message": "đăng quá nhanh khi không có tài khoản, thử lại sau $1"
+  },
   "mc_social_duplicate": {
     "message": "tin nhắn trùng"
   },

@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "rustig aan"
   },
+  "mc_anon_slow_down": {
+    "message": "te snel voor posten zonder account, probeer het over $1 opnieuw"
+  },
   "mc_social_duplicate": {
     "message": "dubbel bericht"
   },

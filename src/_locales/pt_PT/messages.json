@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "abranda"
   },
+  "mc_anon_slow_down": {
+    "message": "demasiado rápido para publicar sem conta, tenta de novo daqui a $1"
+  },
   "mc_social_duplicate": {
     "message": "mensagem duplicada"
   },

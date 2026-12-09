@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "încet"
   },
+  "mc_anon_slow_down": {
+    "message": "prea repede pentru postări fără cont, încearcă din nou peste $1"
+  },
   "mc_social_duplicate": {
     "message": "mesaj duplicat"
   },

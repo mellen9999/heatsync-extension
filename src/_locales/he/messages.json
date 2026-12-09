@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "לאט יותר"
   },
+  "mc_anon_slow_down": {
+    "message": "מהר מדי לפרסום בלי חשבון, נסה שוב בעוד $1"
+  },
   "mc_social_duplicate": {
     "message": "הודעה כפולה"
   },

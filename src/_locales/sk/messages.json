@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "spomaľ"
   },
+  "mc_anon_slow_down": {
+    "message": "príliš rýchlo na príspevky bez účtu, skús to znova o $1"
+  },
   "mc_social_duplicate": {
     "message": "duplicitná správa"
   },

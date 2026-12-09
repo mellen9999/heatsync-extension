@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "dahan-dahan"
   },
+  "mc_anon_slow_down": {
+    "message": "masyadong mabilis para mag-post nang walang account, subukan ulit sa loob ng $1"
+  },
   "mc_social_duplicate": {
     "message": "duplicate na message"
   },

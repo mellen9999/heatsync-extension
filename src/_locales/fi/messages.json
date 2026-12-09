@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "hiljennä"
   },
+  "mc_anon_slow_down": {
+    "message": "liian nopeasti tilittömään postaamiseen, yritä uudelleen $1 päästä"
+  },
   "mc_social_duplicate": {
     "message": "kaksoisviesti"
   },

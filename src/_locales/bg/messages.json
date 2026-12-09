@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "по-бавно"
   },
+  "mc_anon_slow_down": {
+    "message": "твърде бързо за публикуване без акаунт, опитай пак след $1"
+  },
   "mc_social_duplicate": {
     "message": "дублирано съобщение"
   },

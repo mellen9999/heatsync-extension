@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "ta det lugnt"
   },
+  "mc_anon_slow_down": {
+    "message": "för snabbt för att posta utan konto, försök igen om $1"
+  },
   "mc_social_duplicate": {
     "message": "dubblettmeddelande"
   },

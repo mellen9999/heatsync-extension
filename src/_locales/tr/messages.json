@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "yavaşla"
   },
+  "mc_anon_slow_down": {
+    "message": "hesapsız paylaşım için çok hızlı, $1 sonra tekrar dene"
+  },
   "mc_social_duplicate": {
     "message": "tekrar eden mesaj"
   },

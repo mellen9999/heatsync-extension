@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "πιο αργά"
   },
+  "mc_anon_slow_down": {
+    "message": "πολύ γρήγορα για αναρτήσεις χωρίς λογαριασμό, δοκίμασε ξανά σε $1"
+  },
   "mc_social_duplicate": {
     "message": "διπλότυπο μήνυμα"
   },

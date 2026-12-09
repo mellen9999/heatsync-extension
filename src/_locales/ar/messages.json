@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "أبطئ"
   },
+  "mc_anon_slow_down": {
+    "message": "سريع جدًا للنشر بدون حساب، حاول مرة أخرى بعد $1"
+  },
   "mc_social_duplicate": {
     "message": "رسالة مكرّرة"
   },

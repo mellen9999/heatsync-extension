@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "慢一點"
   },
+  "mc_anon_slow_down": {
+    "message": "無帳號發文太快了，$1 後再試"
+  },
   "mc_social_duplicate": {
     "message": "重複訊息"
   },

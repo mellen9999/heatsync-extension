@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "langsamer"
   },
+  "mc_anon_slow_down": {
+    "message": "zu schnell für posts ohne konto, versuch es in $1 nochmal"
+  },
   "mc_social_duplicate": {
     "message": "doppelte Nachricht"
   },

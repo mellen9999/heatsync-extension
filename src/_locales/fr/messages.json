@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "ralentis"
   },
+  "mc_anon_slow_down": {
+    "message": "trop rapide pour poster sans compte, réessaie dans $1"
+  },
   "mc_social_duplicate": {
     "message": "message dupliqué"
   },

@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "慢一点"
   },
+  "mc_anon_slow_down": {
+    "message": "无账号发帖太快了，$1 后再试"
+  },
   "mc_social_duplicate": {
     "message": "重复消息"
   },

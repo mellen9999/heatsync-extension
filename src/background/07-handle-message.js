@@ -1818,7 +1818,14 @@ async function handleMessage(message, sender, sendResponse) {
           if (live) ({ resp, data } = await doFetch(live))
         }
         if (!resp.ok) {
-          sendResponse({ ok: false, status: resp.status, error: data?.error || `${resp.status}`, code: data?.code })
+          // resetIn: a post with no account that came too fast says how long to wait
+          sendResponse({
+            ok: false,
+            status: resp.status,
+            error: data?.error || `${resp.status}`,
+            code: data?.code,
+            resetIn: data?.resetIn,
+          })
           return
         }
         sendResponse(data?.ok !== undefined ? data : { ok: true, data })

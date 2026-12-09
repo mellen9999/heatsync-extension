@@ -3073,16 +3073,28 @@ function buildFeedEmoteRefs(text, from, quoted) {
   return Object.keys(refs).length ? refs : null
 }
 
+// "45s", "3m": the wait a refused post with no account was given
+function hsWaitWords(seconds) {
+  const s = Math.max(1, Math.ceil(Number(seconds) || 0))
+  return s < 90 ? `${s}s` : `${Math.ceil(s / 60)}m`
+}
+
+/**
+ * Why a feed post was refused, in the reader's words. A post with no account that came too fast
+ * (server lib/anon-post-pace.ts: code anon_slow_down) says how long to wait.
+ */
+function feedPostFailText(resp, fallbackKey) {
+  if (resp?.status === 429 && resp.code === 'anon_slow_down') return t('mc_anon_slow_down', [hsWaitWords(resp.resetIn)])
+  if (resp?.status === 429) return t('mc_social_slow_down')
+  if (resp?.status === 409) return t('mc_social_duplicate')
+  return t(fallbackKey)
+}
+
 async function postFeedMessage(text, { topLevel = false, replyTo = null } = {}) {
   const input = document.getElementById('hs-mc-input')
   if (!input) return false
 
-  if (!hsAuthToken) {
-    // said in a toast: a placeholder is hidden by the very text that was just typed, so this was silence
-    hsNeedsAccountToast()
-    return false
-  }
-
+  // No account is fine: the post goes out as Anonymous (the server's pace, not a login, is the wall).
   // Extract pasted/uploaded media URL from content. The chat-tile flow
   // inserts /uploads/<file> as text into the input; the home-feed renderer
   // expects media_url as a separate field. Pull the first match out so it
@@ -3169,13 +3181,7 @@ async function postFeedMessage(text, { topLevel = false, replyTo = null } = {}) 
   } else {
     if (hsNeedsAccount(resp)) return false
     input.style.borderColor = 'var(--hs-danger)'
-    const errMsg =
-      resp.status === 429
-        ? t('mc_social_slow_down')
-        : resp.status === 409
-          ? t('mc_social_duplicate')
-          : t('mc_social_failed_post')
-    showToast(errMsg, 'error')
+    showToast(feedPostFailText(resp, 'mc_social_failed_post'), 'error')
     cleanup.setTimeout(() => {
       input.style.borderColor = ''
     }, 1500)

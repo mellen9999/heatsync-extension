@@ -3166,10 +3166,6 @@ function _prefillMcInput(text) {
 // Self-contained POST; deliberately does NOT reuse postFeedMessage (which is
 // coupled to the chat input and would clear the user's draft).
 async function _quickOpToFeed(username, msg) {
-  if (!hsAuthToken) {
-    hsNeedsAccountToast()
-    return
-  }
   const raw = (_extractMcMsgText(msg) || '').trim()
   if (!raw) {
     showToast(t('mc_input_nothing_to_post'), 'error')
@@ -3182,7 +3178,10 @@ async function _quickOpToFeed(username, msg) {
     if (emoteRefs) body.emote_refs = emoteRefs
     const resp = await apiFetch('/api/messages', { method: 'POST', auth: true, body })
     if (hsNeedsAccount(resp)) return
-    showToast(resp?.ok ? t('mc_input_posted_to_feed') : t('mc_input_post_failed'), resp?.ok ? 'success' : 'error')
+    showToast(
+      resp?.ok ? t('mc_input_posted_to_feed') : feedPostFailText(resp, 'mc_input_post_failed'),
+      resp?.ok ? 'success' : 'error',
+    )
   } catch {
     showToast(t('mc_input_post_failed'), 'error')
   }
@@ -6690,10 +6689,6 @@ async function handleSlashCommand(text, input) {
       showToast(t('mc_input_usage_op'), 'error')
       return true
     }
-    if (!hsAuthToken) {
-      hsNeedsAccountToast()
-      return true
-    }
     const ok = await postFeedMessage(rest.trim(), { topLevel: true })
     // postFeedMessage already surfaces the specific failure (401/429/409) —
     // a second generic toast on top of it just says less, twice.
@@ -6729,10 +6724,6 @@ async function handleSlashCommand(text, input) {
   if (cmd === 're') {
     if (!rest.trim()) {
       showToast(t('mc_input_usage_re'), 'error')
-      return true
-    }
-    if (!hsAuthToken) {
-      hsNeedsAccountToast()
       return true
     }
     if (!lastInlineFeedOpId) {
@@ -8409,17 +8400,13 @@ function settleComposerAfterSend(input) {
 }
 
 // Post the active quote as a new top-level thread. Mirrors the /op handler's
-// auth/result handling exactly (same login gate, same "server already
-// toasted the reason" contract on failure) — quote mode is /op with a UI.
+// result handling exactly (same "server already toasted the reason" contract
+// on failure) — quote mode is /op with a UI.
 // On success the public thread link is copied to the clipboard so the flow
 // hands the user something to paste, not just a "posted" confirmation.
 async function sendQuoteThread(words) {
   const state = quoteState
   if (!state) return
-  if (!hsAuthToken) {
-    hsNeedsAccountToast()
-    return
-  }
   // sendMessage's auto-add runs after the quote branch, so a quote post would
   // vouch a remote pick (postFeedMessage below) without ever adding it.
   autoAddInputEmotes(words)

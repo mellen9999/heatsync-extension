@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "천천히"
   },
+  "mc_anon_slow_down": {
+    "message": "계정 없이 게시하기엔 너무 빨라요, $1 후에 다시 시도하세요"
+  },
   "mc_social_duplicate": {
     "message": "중복 메시지"
   },

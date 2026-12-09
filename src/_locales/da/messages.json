@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "rolig"
   },
+  "mc_anon_slow_down": {
+    "message": "for hurtigt til at skrive uden konto, prøv igen om $1"
+  },
   "mc_social_duplicate": {
     "message": "duplikat-besked"
   },

@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "lassíts"
   },
+  "mc_anon_slow_down": {
+    "message": "túl gyors a fiók nélküli posztoláshoz, próbáld újra $1 múlva"
+  },
   "mc_social_duplicate": {
     "message": "duplikált üzenet"
   },

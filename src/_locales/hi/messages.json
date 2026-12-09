@@ -791,6 +791,9 @@
   "mc_social_slow_down": {
     "message": "धीमे"
   },
+  "mc_anon_slow_down": {
+    "message": "बिना अकाउंट पोस्ट करने के लिए बहुत तेज़, $1 में फिर कोशिश करो"
+  },
   "mc_social_duplicate": {
     "message": "डुप्लीकेट संदेश"
   },

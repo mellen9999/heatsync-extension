@@ -1041,6 +1041,64 @@ function noteSignedIn() {
   browser.storage.session?.remove('hs_signed_out_shown').catch(() => {})
 }
 
+// A twitch room's FOLLOWER emotes: the signed-in viewer's own twitch emotes, usable in that one room
+// (/api/user/emotes?room=<broadcaster id>, the server caches it). Asked per room, on first use; kept
+// for the server's freshness window, a failure for a minute. Signed out: nothing, and nothing asked.
+const FOLLOWER_FRESH_MS = 5 * 60 * 1000
+const FOLLOWER_RETRY_MS = 60 * 1000
+const FOLLOWER_ROOMS_MAX = 200
+const followerRooms = new Map() // login -> { at, ok, emotes } | { pending: Promise }
+
+function fetchFollowerEmotes(login) {
+  const held = followerRooms.get(login)
+  if (held?.pending) return held.pending
+  if (held && Date.now() - held.at < (held.ok ? FOLLOWER_FRESH_MS : FOLLOWER_RETRY_MS))
+    return Promise.resolve(held.emotes)
+  const prior = held?.emotes || []
+  const pending = (async () => {
+    let entry = { at: Date.now(), ok: false, emotes: prior }
+    try {
+      const authToken = await getAuthCookie()
+      const room = authToken ? await lookupTwitchUserId(login) : null
+      if (room && /^\d{1,20}$/.test(String(room))) {
+        const response = await fetchWithTimeout(`${API_URL}/api/user/emotes?room=${room}`, {
+          headers: { Authorization: `Bearer ${authToken}` },
+        })
+        if (response.ok) {
+          const data = await response.json()
+          const seen = new Set()
+          const emotes = []
+          for (const e of data.subscriptionEmotes || []) {
+            if (e?.source !== 'follower' || !e.custom_name || !e.url || seen.has(e.custom_name)) continue
+            if (e.source_id && String(e.source_id) !== String(room)) continue
+            seen.add(e.custom_name)
+            emotes.push({
+              name: e.custom_name,
+              url: absUrl(e.url),
+              hash: e.hash,
+              width: e.width || 28,
+              height: e.height || 28,
+            })
+          }
+          entry = { at: Date.now(), ok: true, emotes }
+        } else response.body?.cancel()
+      } else if (!authToken) entry = null // signed out: nothing held, a sign-in asks fresh
+    } catch {
+      /* the next use after the pause asks again */
+    }
+    if (!entry) {
+      followerRooms.delete(login)
+      return []
+    }
+    if (!followerRooms.has(login) && followerRooms.size >= FOLLOWER_ROOMS_MAX)
+      followerRooms.delete(followerRooms.keys().next().value)
+    followerRooms.set(login, entry)
+    return entry.emotes
+  })()
+  followerRooms.set(login, { ...(held || { at: 0, ok: false, emotes: prior }), pending })
+  return pending
+}
+
 function fetchEmoteInventory() {
   // Skip if fetched within 10s (WS events already deliver fresh data)
   if (Date.now() - lastInventoryFetch < 10000) {

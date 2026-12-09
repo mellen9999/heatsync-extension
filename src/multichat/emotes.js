@@ -1093,7 +1093,7 @@ function pickerCacheKey() {
   try {
     recent = localStorage.getItem(LAW_RECENT_KEY) || ''
   } catch (_) {}
-  return `${ch}|${emoteSize}|${emoteCache.size}|${chSize}|${_blockedRev}|${recent}`
+  return `${ch}|${emoteSize}|${emoteCache.size}|${chSize}|${_blockedRev}|${recent}|${followerRev}`
 }
 
 function markPickerDirty() {

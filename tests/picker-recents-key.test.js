@@ -23,6 +23,7 @@ test('another tab picking an emote changes the key', () => {
     'emoteCache',
     '_blockedRev',
     'LAW_RECENT_KEY',
+    'followerRev',
     `${KEY}\nreturn pickerCacheKey`,
   )(
     { getItem: (k) => store.get(k) ?? null },
@@ -33,6 +34,7 @@ test('another tab picking an emote changes the key', () => {
     new Map(),
     0,
     'hs-mc-recent-emotes',
+    0,
   )
   const before = key()
   store.set('hs-mc-recent-emotes', JSON.stringify(['Clap']))

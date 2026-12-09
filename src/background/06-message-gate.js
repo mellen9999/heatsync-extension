@@ -430,6 +430,20 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     })()
     return true
   }
+  if (message.type === 'follower_emotes') {
+    // the room's follower emotes for the signed-in viewer (02-auth-live.js): the SW asks, content never does
+    ;(async () => {
+      const login = String(message.login || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, '')
+      try {
+        sendResponse({ emotes: login ? await fetchFollowerEmotes(login) : [] })
+      } catch {
+        sendResponse({ emotes: [] })
+      }
+    })()
+    return true
+  }
   if (message.type === 'resolve_twitch_id') {
     // login → numeric twitch id for content scripts. They must not fetch
     // heatsync.org themselves — CF edge bot-checks 503 cross-origin

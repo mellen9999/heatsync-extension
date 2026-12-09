@@ -24,6 +24,7 @@ function lawOfferCtx({ catalog, emoji, src, legs } = {}) {
         globals: src.globals,
         caches: { [src.channel]: src.room },
         picks: null,
+        follower: false,
       })
     : lawCtx(legs || lawOpenLegs(), null)
   const isBlocked = src ? src.blocked : _hsAcEmoteBlocked

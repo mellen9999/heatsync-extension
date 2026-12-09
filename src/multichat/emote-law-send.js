@@ -98,6 +98,69 @@ function lawView(map, only) {
   }
 }
 
+// A twitch room's FOLLOWER emotes: yours to use in that one room while you follow the streamer. They are
+// the signed-in viewer's own twitch emotes scoped to the room (the law's own.native.twitch, widened for
+// that room by emote-law-send.js), so they are never in viewerPersonalEmotes: no other room offers or
+// ships them, and a word that is theirs elsewhere is plain text. Asked of the service worker once per
+// room on first use (it keeps the server's answer 5 minutes); signed out answers nothing.
+
+const FOLLOWER_FRESH_MS = 5 * 60 * 1000
+const FOLLOWER_ROOMS_MAX = 200
+// channel (lowercase) -> { at, map: name -> entry } | { at, map: null, asking: true }
+const followerHeld = new Map()
+// bumped when a room's list changes: the picker's built-for key reads it
+let followerRev = 0
+
+/** a name -> entry Map of this room's follower emotes, or null when none are known yet */
+function followerEmotesOf(channel) {
+  const ch = String(channel || '').toLowerCase()
+  if (!ch) return null
+  const held = followerHeld.get(ch)
+  if (held && (held.asking || Date.now() - held.at < FOLLOWER_FRESH_MS)) return held.map
+  if (typeof browser === 'undefined' || !browser?.runtime?.sendMessage) return held?.map || null
+  if (!held && followerHeld.size >= FOLLOWER_ROOMS_MAX) followerHeld.delete(followerHeld.keys().next().value)
+  followerHeld.set(ch, { at: Date.now(), map: held?.map || null, asking: true })
+  Promise.resolve(browser.runtime.sendMessage({ type: 'follower_emotes', login: ch }))
+    .then((r) => {
+      const list = Array.isArray(r?.emotes) ? r.emotes : []
+      let map = null
+      if (list.length) {
+        map = new Map()
+        for (const e of list) {
+          if (e?.name && e.url && !map.has(e.name)) {
+            map.set(e.name, { url: e.url, source: 'twitch', state: 'owned', hash: e.hash || undefined, follower: true })
+          }
+        }
+      }
+      const changed =
+        (map?.size || 0) !== (held?.map?.size || 0) ||
+        (map && [...map.keys()].some((n) => held?.map?.get(n)?.url !== map.get(n).url))
+      followerHeld.set(ch, { at: Date.now(), map })
+      if (changed) {
+        followerRev++
+        // the picker was built without them: rebuilt at the next idle, or when it next opens
+        if (typeof markPickerDirty === 'function') markPickerDirty()
+        if (typeof prebuildPickerIdle === 'function') prebuildPickerIdle()
+      }
+    })
+    .catch(() => followerHeld.set(ch, { at: Date.now(), map: held?.map || null }))
+  return held?.map || null
+}
+
+/** two law views as one, `a` first: a name `a` holds is never answered by `b`. Nothing is copied. */
+function lawJoin(a, b) {
+  if (!b?.size) return a
+  return {
+    size: a.size + b.size,
+    get: (n) => a.get(n) ?? b.get(n),
+    *values() {
+      yield* a.values()
+      for (const e of b.values()) if (!a.get(e.name)) yield e
+    },
+    at: (key) => a.at?.(key) ?? b.at?.(key),
+  }
+}
+
 /**
  * Everything a send reads against.
  * @param {object} p
@@ -106,8 +169,9 @@ function lawView(map, only) {
  * @param {Map} p.globals
  * @param {object} p.caches   channel caches by key
  * @param {{picked:Map,remote:Map}|null} p.picks this box's picks
+ * @param {boolean} [p.follower] the twitch room's follower emotes join yours (the overlay; a native page has twitch's own)
  */
-function lawSendCtx({ legs, mine, globals, caches, picks }) {
+function lawSendCtx({ legs, mine, globals, caches, picks, follower = true }) {
   const rooms = []
   for (const platform of ['twitch', 'kick', 'youtube']) {
     const key = legs?.[platform]
@@ -124,7 +188,11 @@ function lawSendCtx({ legs, mine, globals, caches, picks }) {
       inventory: lawView(mine, (e) => e.source !== 'twitch' && e.source !== 'kick'),
       personal: LAW_NO_NAMES,
       native: {
-        twitch: lawView(mine, (e) => e.source === 'twitch'),
+        // a twitch room's follower emotes are yours in that room alone (emote-follower.js)
+        twitch: lawJoin(
+          lawView(mine, (e) => e.source === 'twitch'),
+          follower ? lawView(followerEmotesOf(legs?.twitch)) : null,
+        ),
         kick: lawView(mine, (e) => e.source === 'kick'),
       },
     },

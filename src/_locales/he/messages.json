@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers קיים רק ב-twitch — פתח ערוץ twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "התחבר קודם ל-heatsync.org כדי להשתמש ב-/op"
-  },
   "mc_input_message_copied": {
     "message": "ההודעה הועתקה"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "פרסם משהו"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "פוסטים חמים · התחבר ב-heatsync.org כדי לעקוב אחרי אנשים"
   },
   "mc_social_banner_newest": {
     "message": "הפוסטים החדשים · עקוב אחרי אנשים כדי למלא את הפיד"

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers는 twitch 전용 — twitch 채널을 열어"
   },
-  "mc_input_login_first_op": {
-    "message": "/op는 먼저 heatsync.org에 로그인해"
-  },
   "mc_input_message_copied": {
     "message": "메시지 복사됨"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "글 쓰기"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "인기 글 · heatsync.org에서 로그인해 팔로우"
   },
   "mc_social_banner_newest": {
     "message": "최신 글 · 사람을 팔로우해 피드를 채워봐"

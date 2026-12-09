@@ -91,3 +91,46 @@ test('every locale has the sign-in line', () => {
     expect(m.mc_main_cw_signin?.message, l).toBeTruthy()
   }
 })
+
+// "restore defaults" on the filters page walks every category. Signed out there is no account holding another
+// answer, so a write that changes nothing is not sent and says nothing (it used to toast "sign in" once per row)
+const applier = src.slice(
+  src.indexOf('  cwServerPatch: ('),
+  src.indexOf('\n  },\n', src.indexOf('  cwServerPatch: (')) + 5,
+)
+function patchWith(hsAuthToken) {
+  const sent = []
+  const fn = new Function(
+    'hsAuthToken',
+    '_cwPatch',
+    '_cwRepaintOwnFlagged',
+    `const _A = {\n${applier}\n}\nreturn _A.cwServerPatch`,
+  )(
+    hsAuthToken,
+    (...a) => sent.push(a),
+    () => {},
+  )
+  return { fn, sent }
+}
+
+test('signed out: a reset on the default sends nothing', () => {
+  const r = patchWith(false)
+  const off = { ...def, default: false }
+  r.fn(false, off, false, false, undefined) // never set: the default is off
+  r.fn(false, off, false, false, false)
+  expect(r.sent).toEqual([])
+})
+
+test('signed out: a real flip still goes through (and is refused with the plain sign-in line)', () => {
+  const r = patchWith(false)
+  r.fn(true, { ...def, default: false }, false, false, false)
+  expect(r.sent.length).toBe(1)
+})
+
+test('signed in, or not read yet: a reset still goes to the account, which may hold another answer', () => {
+  for (const token of [true, null, undefined]) {
+    const r = patchWith(token)
+    r.fn(false, { ...def, default: false }, false, false, false)
+    expect(r.sent.length).toBe(1)
+  }
+})

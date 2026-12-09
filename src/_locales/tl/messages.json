@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "twitch lang ang /followers — buksan ang isang twitch channel"
   },
-  "mc_input_login_first_op": {
-    "message": "mag-log in muna sa heatsync.org para ma-/op"
-  },
   "mc_input_message_copied": {
     "message": "nakopya ang mensahe"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "mag-post ng kahit ano"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "mga hot post · mag-log in sa heatsync.org para mag-follow ng mga tao"
   },
   "mc_social_banner_newest": {
     "message": "pinakabagong post · mag-follow ng mga tao para mapunan ang feed mo"

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "το /followers υπάρχει μόνο στο twitch — άνοιξε κανάλι twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "συνδέσου πρώτα στο heatsync.org για /op"
-  },
   "mc_input_message_copied": {
     "message": "το μήνυμα αντιγράφηκε"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "ανάρτησε κάτι"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "δημοφιλείς αναρτήσεις · συνδέσου στο heatsync.org για να ακολουθείς άτομα"
   },
   "mc_social_banner_newest": {
     "message": "νεότερες αναρτήσεις · ακολούθησε άτομα για να γεμίσει το feed σου"

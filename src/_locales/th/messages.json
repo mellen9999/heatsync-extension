@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers ใช้ได้เฉพาะ twitch — เปิดช่อง twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "ล็อกอิน heatsync.org ก่อนเพื่อใช้ /op"
-  },
   "mc_input_message_copied": {
     "message": "คัดลอกข้อความแล้ว"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "โพสต์อะไรสักอย่าง"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "โพสต์ฮิต · ล็อกอินที่ heatsync.org เพื่อติดตามคน"
   },
   "mc_social_banner_newest": {
     "message": "โพสต์ล่าสุด · ติดตามคนเพื่อเติมฟีดของคุณ"

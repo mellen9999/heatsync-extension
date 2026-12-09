@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "a /followers csak twitchen működik — nyiss egy twitch csatornát"
   },
-  "mc_input_login_first_op": {
-    "message": "a /op-hoz előbb jelentkezz be a heatsync.org-on"
-  },
   "mc_input_message_copied": {
     "message": "üzenet másolva"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "posztolj valamit"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "felkapott posztok · jelentkezz be a heatsync.org-on a követéshez"
   },
   "mc_social_banner_newest": {
     "message": "legújabb posztok · kövess embereket a feeded megtöltéséhez"

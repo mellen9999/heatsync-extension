@@ -718,7 +718,11 @@ const _APPLIERS = {
     if (isRemote) return
     _bgSettingCall(def, { type: 'golive_mode', mode: v }, v, prev)
   },
-  cwServerPatch: (v, def) => {
+  cwServerPatch: (v, def, _local, _isRemote, prev) => {
+    // signed out there is no account holding another answer: a reset on the default changes nothing, so it
+    // asks nothing and says nothing (it used to toast "sign in" once per category)
+    if (typeof hsAuthToken !== 'undefined' && hsAuthToken === false && (prev === undefined ? def.default : prev) === v)
+      return
     _cwPatch(def, v, false)
     _cwRepaintOwnFlagged()
   },

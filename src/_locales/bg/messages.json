@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers е само за twitch — отвори twitch канал"
   },
-  "mc_input_login_first_op": {
-    "message": "първо влез в heatsync.org, за да ползваш /op"
-  },
   "mc_input_message_copied": {
     "message": "съобщението е копирано"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "публикувай нещо"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "горещи постове · влез в heatsync.org, за да следваш хора"
   },
   "mc_social_banner_newest": {
     "message": "най-нови постове · следвай хора, за да напълниш feed-а си"

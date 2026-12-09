@@ -2242,17 +2242,13 @@ function renderFeed() {
   // DOM construction (no innerHTML) — both strings are static, the hook flags
   // any innerHTML anyway.
   if (feedFromHotFallback) {
-    // One reverse-video line: reads as a section header, not a post, and the
-    // login ask rides along when there is no account to have follows on.
+    // One reverse-video line: reads as a section header, not a post.
     const banner = document.createElement('div')
     banner.className = 'hs-mc-feed-fallback-banner'
     banner.style.cssText =
       'padding:2px 10px;background:#ffffff;color:#000000;font-size:13px;margin-bottom:4px;line-height:18px'
-    banner.textContent = !hsAuthToken
-      ? t('mc_social_banner_hot_login')
-      : feedFallbackIsCold
-        ? t('mc_social_banner_newest')
-        : t('mc_social_banner_hot_month')
+    // signed out follows too: they live on this device, so the nudge is the same one
+    banner.textContent = feedFallbackIsCold ? t('mc_social_banner_newest') : t('mc_social_banner_hot_month')
     frag.appendChild(banner)
   }
   let zebraCount = 0
@@ -3082,12 +3078,8 @@ async function postFeedMessage(text, { topLevel = false, replyTo = null } = {}) 
   if (!input) return false
 
   if (!hsAuthToken) {
-    if (wysiwygEnabled) {
-      input.dataset.placeholder = t('mc_social_login_first')
-    } else {
-      input.placeholder = t('mc_social_login_first')
-    }
-    cleanup.setTimeout(() => updateInputPlaceholder(), 2000)
+    // said in a toast: a placeholder is hidden by the very text that was just typed, so this was silence
+    hsNeedsAccountToast()
     return false
   }
 

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers chỉ dùng cho twitch — mở một kênh twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "đăng nhập heatsync.org trước để dùng /op"
-  },
   "mc_input_message_copied": {
     "message": "đã sao chép tin nhắn"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "đăng gì đó"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "bài nổi bật · đăng nhập tại heatsync.org để theo dõi người dùng"
   },
   "mc_social_banner_newest": {
     "message": "bài mới nhất · theo dõi người dùng để lấp đầy bảng tin"

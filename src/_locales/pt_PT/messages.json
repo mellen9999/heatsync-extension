@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers só existe na twitch — abre um canal twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "inicia sessão em heatsync.org primeiro para usar /op"
-  },
   "mc_input_message_copied": {
     "message": "mensagem copiada"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "publicar algo"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "posts em alta · inicia sessão em heatsync.org para seguir pessoas"
   },
   "mc_social_banner_newest": {
     "message": "posts recentes · segue pessoas para encher o feed"

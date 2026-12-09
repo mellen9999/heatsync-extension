@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers hanya untuk twitch — buka saluran twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "log masuk di heatsync.org dulu untuk guna /op"
-  },
   "mc_input_message_copied": {
     "message": "mesej disalin"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "kirim sesuatu"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "kiriman hangat · log masuk di heatsync.org untuk ikut orang"
   },
   "mc_social_banner_newest": {
     "message": "kiriman terbaru · ikut orang untuk isi suapan anda"

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers 仅限 twitch — 请打开 twitch 频道"
   },
-  "mc_input_login_first_op": {
-    "message": "请先登录 heatsync.org 再使用 /op"
-  },
   "mc_input_message_copied": {
     "message": "已复制消息"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "发点什么"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "热门帖子 · 在 heatsync.org 登录以关注用户"
   },
   "mc_social_banner_newest": {
     "message": "最新帖子 · 关注用户来充实你的动态"

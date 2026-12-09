@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers sadece twitch'te var — bir twitch kanalı aç"
   },
-  "mc_input_login_first_op": {
-    "message": "/op için önce heatsync.org'a giriş yap"
-  },
   "mc_input_message_copied": {
     "message": "mesaj kopyalandı"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "bir şey paylaş"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "popüler gönderiler · insanları takip etmek için heatsync.org'da giriş yap"
   },
   "mc_social_banner_newest": {
     "message": "en yeni gönderiler · akışını doldurmak için insanları takip et"

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers on vain twitchille — avaa twitch-kanava"
   },
-  "mc_input_login_first_op": {
-    "message": "kirjaudu ensin heatsync.orgiin käyttääksesi /op"
-  },
   "mc_input_message_copied": {
     "message": "viesti kopioitu"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "postaa jotain"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "kuumat postaukset · kirjaudu osoitteessa heatsync.org seurataksesi ihmisiä"
   },
   "mc_social_banner_newest": {
     "message": "uusimmat postaukset · seuraa ihmisiä täyttääksesi feedisi"

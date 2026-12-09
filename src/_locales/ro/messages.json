@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers există doar pe twitch — deschide un canal twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "conectează-te mai întâi pe heatsync.org ca să folosești /op"
-  },
   "mc_input_message_copied": {
     "message": "mesaj copiat"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "postează ceva"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "postări populare · autentifică-te pe heatsync.org ca să urmărești oameni"
   },
   "mc_social_banner_newest": {
     "message": "cele mai noi postări · urmărește oameni ca să-ți umpli feedul"

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers 僅限 twitch — 請開啟 twitch 頻道"
   },
-  "mc_input_login_first_op": {
-    "message": "請先登入 heatsync.org 再使用 /op"
-  },
   "mc_input_message_copied": {
     "message": "已複製訊息"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "發點什麼"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "熱門貼文 · 在 heatsync.org 登入以追隨使用者"
   },
   "mc_social_banner_newest": {
     "message": "最新貼文 · 追隨使用者來充實你的動態"

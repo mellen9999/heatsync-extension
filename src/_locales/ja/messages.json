@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers は twitch 専用 — twitch のチャンネルを開いて"
   },
-  "mc_input_login_first_op": {
-    "message": "/op は先に heatsync.org にログインして"
-  },
   "mc_input_message_copied": {
     "message": "メッセージをコピーした"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "投稿する"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "人気の投稿 · heatsync.org でログインしてフォロー"
   },
   "mc_social_banner_newest": {
     "message": "新着の投稿 · フォローしてフィードを充実させよう"

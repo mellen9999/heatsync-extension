@@ -6698,7 +6698,7 @@ async function handleSlashCommand(text, input) {
       return true
     }
     if (!hsAuthToken) {
-      showToast(t('mc_input_login_first_op'), 'error')
+      hsNeedsAccountToast()
       return true
     }
     const ok = await postFeedMessage(rest.trim(), { topLevel: true })
@@ -6739,7 +6739,7 @@ async function handleSlashCommand(text, input) {
       return true
     }
     if (!hsAuthToken) {
-      showToast(t('mc_input_login_first_op'), 'error')
+      hsNeedsAccountToast()
       return true
     }
     if (!lastInlineFeedOpId) {
@@ -8424,7 +8424,7 @@ async function sendQuoteThread(words) {
   const state = quoteState
   if (!state) return
   if (!hsAuthToken) {
-    showToast(t('mc_input_login_first_op'), 'error')
+    hsNeedsAccountToast()
     return
   }
   // sendMessage's auto-add runs after the quote branch, so a quote post would

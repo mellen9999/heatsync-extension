@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers सिर्फ़ twitch पर है — twitch चैनल खोलो"
   },
-  "mc_input_login_first_op": {
-    "message": "/op के लिए पहले heatsync.org पर लॉग इन करो"
-  },
   "mc_input_message_copied": {
     "message": "मैसेज कॉपी हुआ"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "कुछ पोस्ट करो"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "हॉट पोस्ट · लोगों को फ़ॉलो करने के लिए heatsync.org पर लॉग इन करो"
   },
   "mc_social_banner_newest": {
     "message": "नई पोस्ट · फ़ीड भरने के लिए लोगों को फ़ॉलो करो"

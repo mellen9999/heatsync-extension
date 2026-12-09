@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers لـ twitch فقط — افتح قناة twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "سجّل الدخول إلى heatsync.org أولاً لاستخدام /op"
-  },
   "mc_input_message_copied": {
     "message": "تم نسخ الرسالة"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "انشر شيئًا"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "منشورات رائجة · سجّل دخول على heatsync.org لمتابعة الناس"
   },
   "mc_social_banner_newest": {
     "message": "أحدث المنشورات · تابع الناس لملء خلاصتك"

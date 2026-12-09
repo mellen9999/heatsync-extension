@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers только для twitch — открой канал twitch"
   },
-  "mc_input_login_first_op": {
-    "message": "сначала войди на heatsync.org, чтобы /op"
-  },
   "mc_input_message_copied": {
     "message": "сообщение скопировано"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "запостить что-нибудь"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "горячие посты · войди на heatsync.org, чтобы подписываться на людей"
   },
   "mc_social_banner_newest": {
     "message": "новые посты · подпишись на людей, чтобы наполнить ленту"

@@ -1614,9 +1614,6 @@
   "mc_input_followers_twitch_only": {
     "message": "/followers finnes bare på twitch — åpne en twitch-kanal"
   },
-  "mc_input_login_first_op": {
-    "message": "logg inn på heatsync.org først for å bruke /op"
-  },
   "mc_input_message_copied": {
     "message": "melding kopiert"
   },
@@ -4102,9 +4099,6 @@
   },
   "mc_social_post_something": {
     "message": "post noe"
-  },
-  "mc_social_banner_hot_login": {
-    "message": "populære innlegg · logg inn på heatsync.org for å følge folk"
   },
   "mc_social_banner_newest": {
     "message": "nyeste innlegg · følg folk for å fylle feeden din"

@@ -1620,7 +1620,6 @@ const SETTINGS = [
     // nothing while reading as a filter. The key, its default and any stored value stay; one line back brings it.
     key: 'viewer_show_weapon',
     noRow: true,
-    basic: true,
     type: 'bool',
     default: false,
     scope: 'local',
@@ -1629,7 +1628,6 @@ const SETTINGS = [
     sectionKey: 'lib_sec_content',
     labelKey: 'mc_settings_show_weapon',
     tipKey: 'mc_settings_show_weapon_desc',
-    control: 'pill',
     apply: 'cwServerPatch',
     syncSilent: true,
     cw: { stateKey: 'weapon', serverBody: 'show_weapon_emotes', noun: 'weapons setting' },

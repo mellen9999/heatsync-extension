@@ -79,13 +79,13 @@ function pageRun(reply) {
     addEventListener: (_t, fn) => listeners.push(fn),
     postMessage: (m) =>
       queueMicrotask(() =>
-        listeners.forEach((fn) =>
+        listeners.forEach((fn) => {
           fn({
             source: win,
             origin: 'https://x',
             data: { type: 'heatsync-remote-search-result', rid: m.rid, rows: reply },
-          }),
-        ),
+          })
+        }),
       ),
   }
   win.self = win

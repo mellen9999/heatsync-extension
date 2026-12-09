@@ -92,7 +92,11 @@ function kickSaid(raw) {
   try {
     body = JSON.parse(raw)
   } catch (_) {}
-  const m = body ? body.message || body.status?.message || body.error : /^[^<{[]{1,200}$/.test(String(raw || '').trim()) ? raw : ''
+  const m = body
+    ? body.message || body.status?.message || body.error
+    : /^[^<{[]{1,200}$/.test(String(raw || '').trim())
+      ? raw
+      : ''
   return typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : ''
 }
 

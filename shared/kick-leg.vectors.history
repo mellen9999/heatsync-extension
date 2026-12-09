@@ -1,0 +1,4 @@
+# every version the kick-leg vector file (kick-leg.vectors.json) has had, oldest first.
+# one line each: <sha256 of the file>  <date>  <what changed>. the last line is the file as it is now.
+# append a line whenever the vector file changes (tests/unit/kick-leg-vectors.test.ts fails until you do).
+19d507eb53e8bb9ac8878568dca2006a5d8940d961eb2ab401bb4524a3474b74  2026-12-09  the rule: a kick leg nobody typed (the twitch name, no kickExplicit) stays only if that kick channel is a streamer; dropped on a conclusive no, adopted on a yes alone

@@ -1232,6 +1232,9 @@ function showEditChannelForm(tabId) {
     ch.twitch = twitchVal
     ch.kick = kickVal
     ch.youtube = ytVal
+    // a kick leg typed into the form is asked for, not guessed (shared/kick-leg.vectors.json)
+    if (!kickVal) delete ch.kickExplicit
+    else if (kickVal !== oldKick) ch.kickExplicit = true
 
     // Update id to match primary platform
     const newId = twitchVal || kickVal || ch.id

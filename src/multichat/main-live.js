@@ -1350,6 +1350,8 @@ async function resolveLiveCandidateToTab({ name, platform, youtubeUrl, _videoId 
       id = platform === 'youtube' ? `yt_${Date.now()}` : `ch_${Date.now()}`
     }
     entry = { id, twitch: twitchName, kick: kickName, youtube: ytUrl }
+    // a leg handed to us by name (a page, an identity link) is asked for, never the seed's guess
+    if (kickName) entry.kickExplicit = true
     config.channels.push(entry)
     try {
       saveConfig()
@@ -1395,6 +1397,7 @@ async function resolveLiveCandidateToTab({ name, platform, youtubeUrl, _videoId 
     }
     if (!entry.kick && kickName) {
       entry.kick = kickName
+      entry.kickExplicit = true
       mutated = true
       try {
         trackJoin(entry.id, kickChat?.join?.(kickName))

@@ -7,17 +7,40 @@
 // EXISTS (live or offline). Never on a guess — a negative or failed probe
 // leaves the entry single-leg. twitch<->kick only; youtube has no such probe.
 // Pure and fetch-injected so it is unit-tested alone.
+//
+// "Exists" is not enough for kick: kick lets anyone hold a name, so a streamer's tab grew a leg onto an
+// empty room and every kick send went into it. A guessed kick leg (the twitch name, no kickExplicit) stays
+// only if heatsync says the kick channel is a streamer (/api/live/info `streamer`). One rule for every app:
+// shared/kick-leg.vectors.json, run by tests/kick-leg-vectors.test.js against mcKickLegVerdict.
 
 const MC_SEED_INFO_PATH = '/api/live/info'
 
-/** The missing leg's name when heatsync confirms it exists, else ''. */
+/** The kick leg nobody typed: it is the twitch name and kickExplicit is absent. */
+export function mcGuessedKickLeg(e) {
+  const kick = String(e?.kick || '').toLowerCase()
+  return !!kick && !e?.kickExplicit && kick === String(e?.twitch || '').toLowerCase()
+}
+
+/**
+ * keep | drop for a kick leg given `streamer` (true, false, or undefined = kick did not say).
+ * adopt: the leg is only proposed, taken on a yes alone. Present: dropped on a conclusive no alone.
+ */
+export function mcKickLegVerdict(e, streamer, adopt = false) {
+  if (adopt) return streamer === true ? 'keep' : 'drop'
+  if (!mcGuessedKickLeg(e)) return 'keep'
+  return streamer === false ? 'drop' : 'keep'
+}
+
+/** The missing leg's name when heatsync confirms it exists (a kick one: and is a streamer), else ''. */
 export async function mcSeedProbeLeg(platform, name, doFetch) {
   if ((platform !== 'twitch' && platform !== 'kick') || !name) return ''
   try {
     // doFetch(path) -> the parsed body or null. In the ext it is the background's
     // api_fetch relay: a content script's own fetch is blocked by CORS.
     const info = await doFetch(`${MC_SEED_INFO_PATH}?platform=${platform}&channel=${encodeURIComponent(name)}`)
-    return info?.exists || info?.isLive ? name : ''
+    if (!(info?.exists || info?.isLive)) return ''
+    if (platform === 'kick' && mcKickLegVerdict({ twitch: name }, info.streamer, true) === 'drop') return ''
+    return name
   } catch {
     return ''
   }
@@ -70,4 +93,33 @@ export async function mcHealEntries(entries, adopt, attempted, cap = 3) {
   }
   await Promise.all(Array.from({ length: Math.min(cap, todo.length) }, worker))
   return todo.length
+}
+
+/**
+ * Drop the guessed kick leg of every saved entry whose kick channel is a parked name (not a streamer): once per
+ * session per entry (`checked`), `cap` probes in flight. The entry is changed in place (kick blanked, its
+ * sendTargets.kick removed); `{entry, kick}` of each is returned so the caller saves ONCE and leaves the kick room.
+ * Anything but a conclusive no keeps the leg.
+ */
+export async function mcPruneGhostKick(entries, doFetch, checked, cap = 3) {
+  const todo = (Array.isArray(entries) ? entries : []).filter(
+    (e) => e && typeof e === 'object' && mcGuessedKickLeg(e) && !checked.has(e.id),
+  )
+  for (const e of todo) checked.add(e.id)
+  const dropped = []
+  let i = 0
+  const worker = async () => {
+    while (i < todo.length) {
+      const e = todo[i++]
+      try {
+        const info = await doFetch(`${MC_SEED_INFO_PATH}?platform=kick&channel=${encodeURIComponent(e.kick)}`)
+        if (mcKickLegVerdict(e, info?.streamer) !== 'drop') continue
+        dropped.push({ entry: e, kick: e.kick })
+        e.kick = ''
+        if (e.sendTargets && 'kick' in e.sendTargets) delete e.sendTargets.kick
+      } catch {}
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(cap, todo.length) }, worker))
+  return dropped
 }

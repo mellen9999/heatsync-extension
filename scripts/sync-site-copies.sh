@@ -91,6 +91,8 @@
 # where its line came from): tests/send-targets-vectors.test.js runs every case through src/multichat/send-targets.js.
 # shared/send-limits.vectors.json is how long a line is against each platform's cap (kick: 500 graphemes and 2048 bytes):
 # tests/send-limits-vectors.test.js runs every case through src/multichat/send-targets.js.
+# shared/kick-leg.vectors.{json,history} is which guessed kick legs survive (a kick leg nobody typed stays only if that
+# channel is a streamer): tests/kick-leg-vectors.test.js runs every case through mcKickLegVerdict (src/multichat/seed-legs.js).
 # shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
 # runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
@@ -135,6 +137,8 @@ for pair in \
   shared/send-fold.vectors.history:shared/send-fold.vectors.history \
   shared/send-targets.vectors.json:shared/send-targets.vectors.json \
   shared/send-limits.vectors.json:shared/send-limits.vectors.json \
+  shared/kick-leg.vectors.json:shared/kick-leg.vectors.json \
+  shared/kick-leg.vectors.history:shared/kick-leg.vectors.history \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts
 do

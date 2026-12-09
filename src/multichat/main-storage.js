@@ -10,12 +10,27 @@
 // confirms the channel exists (never on a guess). Fire-and-forget; a failed
 // probe leaves the entry single-leg.
 const _healAttempted = new Set()
+const _ghostChecked = new Set()
+async function _infoFetch(path) {
+  const r = await safeSendMessage({ type: 'api_fetch', path })
+  return r?.ok ? (r.data ?? r) : null
+}
+
+// A saved kick leg nobody typed (the twitch name, no kickExplicit) stays only if that kick channel is
+// a streamer (seed-legs.js). A parked name is dropped: not shown, not sent to, not joined. One save.
+async function _pruneGhostKickLegs() {
+  try {
+    const dropped = await mcPruneGhostKick(config.channels, _infoFetch, _ghostChecked)
+    if (!dropped.length) return
+    _channelLookup = null
+    saveConfig()
+    for (const d of dropped) mcLeaveUnshown('kick', d.kick, config.channels)
+  } catch (_) {}
+}
+
 async function _adoptSeedLegs(entry) {
   try {
-    const added = await mcSeedAdoptLegs(entry, async (path) => {
-      const r = await safeSendMessage({ type: 'api_fetch', path })
-      return r?.ok ? (r.data ?? r) : null
-    })
+    const added = await mcSeedAdoptLegs(entry, _infoFetch)
     if (!added.length) return
     _channelLookup = null
     saveConfig()
@@ -82,6 +97,7 @@ async function loadConfig() {
     // Heal saved single-leg entries (the old seed left every existing user
     // twitch-only or kick-only): same probe, once per session, 3 at a time.
     void mcHealEntries(config.channels, _adoptSeedLegs, _healAttempted)
+    void _pruneGhostKickLegs()
     // Subscribe per-channel YouTube links
     for (const ch of config.channels) {
       if (ch.youtube) {

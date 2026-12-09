@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mcHealEntries, mcMergeLegs, mcSeedAdoptLegs } from '../src/multichat/seed-legs.js'
+import { mcHealEntries, mcMergeLegs, mcPruneGhostKick, mcSeedAdoptLegs } from '../src/multichat/seed-legs.js'
 import { mainSource } from './main-src.js'
 
 const reply =
@@ -8,9 +8,9 @@ const reply =
     ok ? body : null
 
 describe('first-run seed adopts the same-name other leg', () => {
-  test('probe says exists: twitch seed gains kick', async () => {
+  test('probe says a streamer: twitch seed gains kick', async () => {
     const e = { id: 'x', twitch: 'x', kick: '', youtube: '' }
-    expect(await mcSeedAdoptLegs(e, reply({ exists: true }))).toEqual(['kick'])
+    expect(await mcSeedAdoptLegs(e, reply({ exists: true, streamer: true }))).toEqual(['kick'])
     expect(e.kick).toBe('x')
   })
   test('probe says live (not exists): kick seed gains twitch', async () => {
@@ -113,5 +113,36 @@ describe('heal-on-load for existing single-leg entries', () => {
   })
   test('wired into loadConfig', () => {
     expect(src).toContain('mcHealEntries(config.channels, _adoptSeedLegs, _healAttempted)')
+  })
+})
+
+describe('a parked kick name is not a leg', () => {
+  const info = (map) => async (path) => map[new URL(path, 'https://x').searchParams.get('channel')] ?? null
+
+  test('the seed does not adopt a kick channel that only exists', async () => {
+    for (const body of [{ exists: true, streamer: false }, { exists: true }]) {
+      const e = { id: 'nl_kripp', twitch: 'nl_kripp', kick: '', youtube: '' }
+      expect(await mcSeedAdoptLegs(e, reply(body))).toEqual([])
+      expect(e.kick).toBe('')
+    }
+  })
+  test('a guessed saved leg on a parked name is dropped once, with its kick send choice', async () => {
+    const ghost = { id: 'a', twitch: 'nl_kripp', kick: 'nl_kripp', sendTargets: { kick: true, twitch: true } }
+    const real = { id: 'b', twitch: 'xqc', kick: 'xqc' }
+    const checked = new Set()
+    const f = info({ nl_kripp: { exists: true, streamer: false }, xqc: { exists: true, streamer: true } })
+    const dropped = await mcPruneGhostKick([ghost, real], f, checked)
+    expect(dropped.map((d) => [d.entry.id, d.kick])).toEqual([['a', 'nl_kripp']])
+    expect(ghost).toMatchObject({ kick: '', sendTargets: { twitch: true } })
+    expect(real.kick).toBe('xqc')
+    expect(await mcPruneGhostKick([ghost, real], f, checked)).toEqual([])
+  })
+  test('typed legs, own-name legs and a kick that did not say are kept', async () => {
+    const typed = { id: 'a', twitch: 'nl_kripp', kick: 'nl_kripp', kickExplicit: true }
+    const own = { id: 'b', twitch: 'kripp', kick: 'nl_kripp' }
+    const maybe = { id: 'c', twitch: 'quiet', kick: 'quiet' }
+    const f = info({ nl_kripp: { streamer: false }, quiet: { exists: true } })
+    expect(await mcPruneGhostKick([typed, own, maybe], f, new Set())).toEqual([])
+    expect([typed.kick, own.kick, maybe.kick]).toEqual(['nl_kripp', 'nl_kripp', 'quiet'])
   })
 })

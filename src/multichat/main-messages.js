@@ -2566,12 +2566,18 @@ async function maybeShowMultistreamBanner(channelName, platform) {
     // entry for an already-tabbed streamer would duplicate their tab.
     if (matchEntry) {
       if (id.twitch && !matchEntry.twitch) matchEntry.twitch = id.twitch
-      if (id.kick && !matchEntry.kick) matchEntry.kick = id.kick
+      if (id.kick && !matchEntry.kick) {
+        matchEntry.kick = id.kick
+        matchEntry.kickExplicit = true
+      }
       if (id.youtube && !matchEntry.youtube) matchEntry.youtube = id.youtube
     } else {
       const entry = { id: `linked_${Date.now()}` }
       if (id.twitch) entry.twitch = id.twitch
-      if (id.kick) entry.kick = id.kick
+      if (id.kick) {
+        entry.kick = id.kick
+        entry.kickExplicit = true
+      }
       if (id.youtube) entry.youtube = id.youtube
       config.channels.push(entry)
     }

@@ -53,11 +53,12 @@ usage signal: a health/kill-switch poll to
 heatsync.org (every 5 min + on startup) sends a rotating install id (changes
 daily, cannot be joined across days), extension version, a rough install-age range (first day/week/month/older,
 computed on-device), and which of
-multichat/feed/dm/mentions were opened — merged server-side into a HyperLogLog
+multichat/feed/dm/mentions were opened, and whether a heatsync follow also went through on twitch or kick
+(a closed name per outcome: worked, waiting or refused; never the channel or account) — merged server-side into a HyperLogLog
 and discarded, aggregate counts kept 90 days. On Firefox the id and surfaces
-are sent only with the optional technicalAndInteraction permission; without it
+and follow results are sent only with the optional technicalAndInteraction permission; without it
 the poll still runs (the kill-switch must not depend on consent) but carries
-neither. Full detail in the privacy policy
+none of them. Full detail in the privacy policy
 (https://heatsync.org/legal/privacy, "the extension check-in"). The user's emote
 inventory, preferences, blocked-emote list and channel/tab list are stored in
 browser.storage.local and, when signed in, synced to heatsync.org; display

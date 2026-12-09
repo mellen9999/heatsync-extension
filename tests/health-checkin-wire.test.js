@@ -36,8 +36,17 @@ function sliceBetween(marker, endMarker) {
 const PRELUDE_SRC = sliceBetween('const HEALTH_URL =', 'async function fetchHealth()')
 const FETCH_HEALTH_SRC = sliceBetween('async function fetchHealth()', '\n// A cached kill/disabled')
 
-function makeHarness({ pending = [], ok = true, installType, installedDay, checkin, firefoxGranted } = {}) {
+function makeHarness({
+  pending = [],
+  follows = [],
+  ok = true,
+  installType,
+  installedDay,
+  checkin,
+  firefoxGranted,
+} = {}) {
   const store = pending.length ? { hs_surfaces_pending: [...pending] } : {}
+  if (follows.length) store.hs_follow_outcomes_pending = [...follows]
   if (checkin !== undefined) store.hs_checkin = checkin
   if (installedDay !== undefined) store.hs_installed_day = installedDay
   const urls = []
@@ -73,9 +82,9 @@ function makeHarness({ pending = [], ok = true, installType, installedDay, check
     'browser',
     'fetchWithTimeout',
     'crypto',
-    `${PRELUDE_SRC}\n${FETCH_HEALTH_SRC}\nreturn { fetchHealth, takePendingSurfaces, stampInstallDay }`,
+    `${PRELUDE_SRC}\n${FETCH_HEALTH_SRC}\nreturn { fetchHealth, takePendingSurfaces, takePending, FOLLOW_NAMES, noteFollowOutcome, stampInstallDay }`,
   )(browser, fetchWithTimeout, { randomUUID: () => 'install-fixed-id' })
-  return { ...api, urls, store }
+  return { ...api, urls, store, pendingFollows: () => api.takePending('hs_follow_outcomes_pending', api.FOLLOW_NAMES) }
 }
 
 describe('fetchHealth — surface names on the wire', () => {
@@ -158,6 +167,62 @@ describe('fetchHealth — surface names on the wire', () => {
     const h = makeHarness({ installType: 'normal' })
     await h.fetchHealth()
     expect(new URL(h.urls[0]).searchParams.get('id')).toBe('install-fixed-id')
+  })
+})
+
+// The server's own regex for `f` and its closed list (server/lib/funnel-steps.ts EXT_FOLLOW_REPORTS), copied
+// deliberately like the one above: this is the test that catches the two sides drifting apart.
+const SERVER_F_RE = /^[a-z]{2,16}(,[a-z]{2,16}){0,6}$/
+const SERVER_F_NAMES = [
+  'twitchok',
+  'twitchrefused',
+  'twitchqueued',
+  'twitchtwofa',
+  'kickok',
+  'kickrefused',
+  'kickqueued',
+]
+
+describe('fetchHealth — follow outcomes on the wire', () => {
+  test('sends buffered outcomes as f=, in the shape the server accepts, and clears them', async () => {
+    const h = makeHarness({ follows: ['twitchrefused', 'kickok'] })
+    await h.fetchHealth()
+    const f = new URL(h.urls[0]).searchParams.get('f')
+    expect(f).toBe('twitchrefused,kickok')
+    expect(SERVER_F_RE.test(f)).toBe(true)
+    await h.fetchHealth()
+    expect(new URL(h.urls[1]).searchParams.has('f')).toBe(false)
+  })
+
+  test('every name the server knows survives the buffer, and an unknown one is never buffered', async () => {
+    const h = makeHarness()
+    for (const n of [...SERVER_F_NAMES, 'evil', 'twitchok2', '']) await h.noteFollowOutcome(n)
+    await h.fetchHealth()
+    const f = new URL(h.urls[0]).searchParams.get('f')
+    expect(f.split(',').sort()).toEqual([...SERVER_F_NAMES].sort())
+    expect(SERVER_F_RE.test(f)).toBe(true)
+  })
+
+  test('a name noted twice is one name', async () => {
+    const h = makeHarness()
+    await h.noteFollowOutcome('twitchok')
+    await h.noteFollowOutcome('twitchok')
+    expect(await h.pendingFollows()).toEqual(['twitchok'])
+  })
+
+  test('a failed poll keeps them for the next one', async () => {
+    const h = makeHarness({ follows: ['twitchrefused'], ok: false })
+    await h.fetchHealth()
+    expect(await h.pendingFollows()).toEqual(['twitchrefused'])
+  })
+
+  test('never sent without an id: an unpacked install and the switch off send nothing', async () => {
+    for (const opts of [{ installType: 'development' }, { installType: 'normal', checkin: false }]) {
+      const h = makeHarness({ follows: ['twitchok'], ...opts })
+      await h.fetchHealth()
+      expect(h.urls).toEqual(['https://heatsync.org/api/extension/health'])
+      expect(await h.pendingFollows()).toEqual(['twitchok'])
+    }
   })
 })
 

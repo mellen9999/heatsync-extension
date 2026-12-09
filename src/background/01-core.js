@@ -977,33 +977,69 @@ const SURFACE_NAMES = new Set(['multichat', 'feed', 'dm', 'mentions'])
 const SURFACE_KEY = 'hs_surfaces_pending'
 
 async function noteSurfaceOpen(surface) {
-  if (!SURFACE_NAMES.has(surface)) return
-  try {
-    const { [SURFACE_KEY]: pending } = await browser.storage.local.get([SURFACE_KEY])
-    const set = new Set(Array.isArray(pending) ? pending : [])
-    if (set.has(surface)) return
-    set.add(surface)
-    await browser.storage.local.set({ [SURFACE_KEY]: [...set] })
-  } catch {}
+  return notePending(SURFACE_KEY, SURFACE_NAMES, surface)
 }
 
 async function takePendingSurfaces() {
+  return takePending(SURFACE_KEY, SURFACE_NAMES)
+}
+
+async function clearPendingSurfaces(sent) {
+  return clearPending(SURFACE_KEY, sent)
+}
+
+// The three buffer operations, shared by every closed-name report below. Stored
+// rather than held in memory (see above); a name means "happened at some point
+// since the last check-in", never a count.
+async function notePending(key, allowed, name) {
+  if (!allowed.has(name)) return
   try {
-    const { [SURFACE_KEY]: pending } = await browser.storage.local.get([SURFACE_KEY])
-    const names = (Array.isArray(pending) ? pending : []).filter((s) => SURFACE_NAMES.has(s))
-    return names.slice(0, SURFACE_NAMES.size)
+    const { [key]: pending } = await browser.storage.local.get([key])
+    const set = new Set(Array.isArray(pending) ? pending : [])
+    if (set.has(name)) return
+    set.add(name)
+    await browser.storage.local.set({ [key]: [...set] })
+  } catch {}
+}
+
+async function takePending(key, allowed) {
+  try {
+    const { [key]: pending } = await browser.storage.local.get([key])
+    return (Array.isArray(pending) ? pending : []).filter((n) => allowed.has(n)).slice(0, allowed.size)
   } catch {
     return []
   }
 }
 
-async function clearPendingSurfaces(sent) {
+async function clearPending(key, sent) {
   try {
-    const { [SURFACE_KEY]: pending } = await browser.storage.local.get([SURFACE_KEY])
-    const rest = (Array.isArray(pending) ? pending : []).filter((s) => !sent.includes(s))
-    if (rest.length) await browser.storage.local.set({ [SURFACE_KEY]: rest })
-    else await browser.storage.local.remove(SURFACE_KEY)
+    const { [key]: pending } = await browser.storage.local.get([key])
+    const rest = (Array.isArray(pending) ? pending : []).filter((n) => !sent.includes(n))
+    if (rest.length) await browser.storage.local.set({ [key]: rest })
+    else await browser.storage.local.remove(key)
   } catch {}
+}
+
+// How this install's follow legs went since the last check-in: closed names
+// (platform + outcome, see _legOutcome in multichat/cross-follow.js), never a
+// channel or an account. Same rules as the surface buffer above: it rides the
+// poll that already runs, is stored because the service worker is evicted
+// freely, is only sent alongside an id, and is checked against the closed list
+// again by the server before any of it reaches a key. A name means "had this
+// outcome at some point since the last check-in", not a count.
+const FOLLOW_NAMES = new Set([
+  'twitchok',
+  'twitchrefused',
+  'twitchqueued',
+  'twitchtwofa',
+  'kickok',
+  'kickrefused',
+  'kickqueued',
+])
+const FOLLOW_KEY = 'hs_follow_outcomes_pending'
+
+async function noteFollowOutcome(name) {
+  return notePending(FOLLOW_KEY, FOLLOW_NAMES, name)
 }
 
 // Firefox lists this check-in under the optional technicalAndInteraction
@@ -1080,6 +1116,7 @@ async function fetchHealth() {
     // kill-switch, so the poll goes out plain rather than not at all.
     let url = HEALTH_URL
     let sent = []
+    let sentFollows = []
     try {
       const id = (await mayCountInstall()) ? await getInstallId() : null
       const version = browser.runtime.getManifest()?.version
@@ -1090,6 +1127,8 @@ async function fetchHealth() {
         // about nobody, and the server drops it anyway.
         sent = await takePendingSurfaces()
         if (sent.length) q.set('s', sent.join(','))
+        sentFollows = await takePending(FOLLOW_KEY, FOLLOW_NAMES)
+        if (sentFollows.length) q.set('f', sentFollows.join(','))
         const age = await installAgeBucket()
         if (age) q.set('a', age)
         url = `${HEALTH_URL}?${q}`
@@ -1103,6 +1142,7 @@ async function fetchHealth() {
     // actually sent are removed: a surface opened while this request was in
     // flight is still pending, not silently dropped.
     if (sent.length) await clearPendingSurfaces(sent)
+    if (sentFollows.length) await clearPending(FOLLOW_KEY, sentFollows)
     const j = await resp.json().catch(() => null)
     if (!j || typeof j !== 'object' || j.v !== 1) return
     const sane = {

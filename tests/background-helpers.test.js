@@ -1128,6 +1128,9 @@ describe('getCachedHealth — stale kill-switch fails open', () => {
 const surfaceSrcs = [
   extractConstLine('SURFACE_NAMES'),
   extractConstLine('SURFACE_KEY'),
+  `async ${extractFn('notePending')}`,
+  `async ${extractFn('takePending')}`,
+  `async ${extractFn('clearPending')}`,
   `async ${extractFn('noteSurfaceOpen')}`,
   `async ${extractFn('takePendingSurfaces')}`,
   `async ${extractFn('clearPendingSurfaces')}`,

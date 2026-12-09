@@ -123,6 +123,16 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true
   }
 
+  // How a follow leg went, buffered for the next health check-in. A closed
+  // name (platform + outcome), no ids — see noteFollowOutcome.
+  if (message.type === 'hs_follow_outcome') {
+    noteFollowOutcome(String(message.name || ''))
+    try {
+      sendResponse({ ok: true })
+    } catch {}
+    return true
+  }
+
   // Health check ping from content scripts
   if (message.type === 'extension_reload') {
     // Dev hook so an automation/page can reload the extension without manual

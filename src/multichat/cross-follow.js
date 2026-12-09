@@ -237,6 +237,31 @@ function _failToast(platform, follow, reason) {
   showToast(t(follow ? 'mc_crossfollow_failed_follow' : 'mc_crossfollow_failed_unfollow', [platform, why]), 'error')
 }
 
+// ─── Outcome report ─────────────────────────────────────────────────────────
+//
+// How each leg went, as one closed name (platform + outcome, never whose or which channel). The
+// background buffers it and sends it on the health check-in the extension already makes, so it
+// works signed out, costs no request, and can never block or break a follow: it is not awaited
+// and every failure is swallowed. Until 2026-12-09 a leg that failed every time looked exactly
+// like one nobody used (twitch's was dead five months). The server alerts on a leg whose reports
+// are nearly all 'refused' (heatsync-follow-legs.sh).
+//   ok      done, or already so        queued  nowhere to send yet (no twitch tab, kick signed out)
+//   twofa   twitch wants 2fa turned on  refused anything else: the platform or the network said no
+const _QUEUED_LEG_ERRORS = ['no_twitch_tab', 'stale_twitch_tab', 'kick_not_logged_in']
+
+function _legOutcome(platform, r) {
+  if (r?.ok) return `${platform}ok`
+  if (platform === 'twitch' && r?.error === '2fa_required') return 'twitchtwofa'
+  if (_QUEUED_LEG_ERRORS.includes(r?.error)) return `${platform}queued`
+  return `${platform}refused`
+}
+
+function _reportLeg(platform, r) {
+  try {
+    safeSendMessage({ type: 'hs_follow_outcome', name: _legOutcome(platform, r) })?.catch?.(() => {})
+  } catch (_) {}
+}
+
 // ─── Main entry: called from pcToggleFollow + pcToggleBlock ─────────────────
 //
 // target shape: { twitch_id, twitch_username, kick_username, youtube_channel_id, youtube_username }
@@ -274,6 +299,7 @@ async function propagateFollow(follow, target, opts = {}) {
   if (runTwitch) {
     const verb = follow ? 'follow' : 'unfollow'
     const r = await _twitchFollow(target.twitch_id, follow, false, target.twitch_username)
+    _reportLeg('twitch', r)
     if (r?.ok) {
       out.twitch = { ok: true, idempotent: !!r.idempotent }
       await _dequeueMatching('twitch', String(target.twitch_id))
@@ -313,6 +339,7 @@ async function _propagateKick(follow, target, settings, out) {
   } else if (settings.kick && target.kick_username) {
     const verb = follow ? 'follow' : 'unfollow'
     const r = await _kickFollow(target.kick_username, follow)
+    _reportLeg('kick', r)
     if (r?.ok) {
       out.kick = { ok: true, idempotent: !!r.idempotent }
       await _dequeueMatching('kick', String(target.kick_username).toLowerCase())

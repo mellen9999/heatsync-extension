@@ -459,7 +459,9 @@ declare const maskForText: typeof import('../../src/lib/glyph-mask.js').maskForT
 declare const matchEmoteWord: typeof import('../../src/lib/emote-refs.js').matchEmoteWord
 declare const mayBeSimulcastLeg: typeof import('../../src/multichat/merged-tab.js').mayBeSimulcastLeg
 declare const mcDroppedTwitch: typeof import('../../src/multichat/rejoin.js').mcDroppedTwitch
+declare const mcGuessedKickLeg: typeof import('../../src/multichat/seed-legs.js').mcGuessedKickLeg
 declare const mcHealEntries: typeof import('../../src/multichat/seed-legs.js').mcHealEntries
+declare const mcKickLegVerdict: typeof import('../../src/multichat/seed-legs.js').mcKickLegVerdict
 declare const mcKickSaved: typeof import('../../src/multichat/rejoin.js').mcKickSaved
 declare const mcKickStillShown: typeof import('../../src/multichat/rejoin.js').mcKickStillShown
 declare const mcLayoutBuild: typeof import('../../src/multichat/layout-link.js').mcLayoutBuild
@@ -468,6 +470,7 @@ declare const mcLayoutParse: typeof import('../../src/multichat/layout-link.js')
 declare const mcLayoutYtUrl: typeof import('../../src/multichat/layout-link.js').mcLayoutYtUrl
 declare const mcMergeLegs: typeof import('../../src/multichat/seed-legs.js').mcMergeLegs
 declare const mcMessageHistory: typeof import('../../src/multichat/sent-history.js').mcMessageHistory
+declare const mcPruneGhostKick: typeof import('../../src/multichat/seed-legs.js').mcPruneGhostKick
 declare const mcSeedAdoptLegs: typeof import('../../src/multichat/seed-legs.js').mcSeedAdoptLegs
 declare const mcSeedProbeLeg: typeof import('../../src/multichat/seed-legs.js').mcSeedProbeLeg
 declare const mcSentHistoryReady: typeof import('../../src/multichat/sent-history.js').mcSentHistoryReady

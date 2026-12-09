@@ -41,13 +41,7 @@ function runWithAbort({ declareLate }) {
       // precisely the mid-evaluation ext-reload case.
       `${LIFECYCLE_SRC}\n;lifecycle.abort();\nlet irc = null; let kickChat = null;\nreturn calls`
     : `${LIFECYCLE_SRC}\n;lifecycle.abort();\nreturn calls`
-  const fn = new Function(
-    'cleanupAuthIrc',
-    '_hsSweepInstallOnceFlags',
-    'cancelAnimationFrame',
-    'calls',
-    body,
-  )
+  const fn = new Function('cleanupAuthIrc', '_hsSweepInstallOnceFlags', 'cancelAnimationFrame', 'calls', body)
   return () =>
     fn(
       () => {

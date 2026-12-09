@@ -67,11 +67,11 @@ describe('emote block rollback cannot recurse', () => {
 
 describe('kick send retry loop is bounded', () => {
   const fn = SEND.slice(SEND.indexOf('async function sendKickMessage'))
-  // Two branches do `attempt--` to avoid burning a retry slot. Each must be
+  // Three branches do `attempt--` to avoid burning a retry slot. Each must be
   // guarded by a condition it then makes false, or the loop never ends.
   test('every attempt-- is paired with a self-clearing guard', () => {
     const decrements = (fn.match(/attempt--/g) || []).length
-    expect(decrements).toBe(2)
+    expect(decrements).toBe(3)
     // reply branch: guarded on replyRef, which it nulls
     expect(fn).toMatch(/if \(replyRef && [^)]*\)/)
     expect(fn).toContain('replyRef = null')

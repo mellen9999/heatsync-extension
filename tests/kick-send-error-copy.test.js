@@ -52,8 +52,8 @@ describe('explainKickSendError', () => {
     )
     expect(explainKickSendError(403, '')).toBe("you're not logged into kick (or your session expired)")
   })
-  test('unrecognized body degrades to a clean generic line, never the raw text', () => {
-    expect(explainKickSendError(418, "i'm a teapot, definitely not json")).toBe('kick rejected the message (418)')
+  test('an unreadable body degrades to a clean generic line', () => {
+    expect(explainKickSendError(418, '<html>teapot</html>')).toBe('kick rejected the message (418)')
   })
   test('5xx → server error line with the status', () => {
     expect(explainKickSendError(503, 'upstream unavailable')).toBe('kick server error (503)')
@@ -67,5 +67,21 @@ describe('kickSendErrorCode', () => {
   test('everything else is null — never guessed from copy', () => {
     expect(kickSendErrorCode('{"message":"You have been banned"}')).toBeNull()
     expect(kickSendErrorCode('')).toBeNull()
+  })
+})
+
+describe('kick own words in the row', () => {
+  test('links refused → plain words + links_off code', () => {
+    const raw = '{"status":{"error":true,"message":"Links are not allowed in this chatroom"}}'
+    expect(explainKickSendError(400, raw)).toBe('kick: links are off in this chat')
+    expect(kickSendErrorCode(raw)).toBe('links_off')
+  })
+  test('unknown 400 keeps kick message text, lowercase, no json', () => {
+    expect(explainKickSendError(400, '{"message":"Message contains invalid characters"}')).toBe(
+      'kick: message contains invalid characters (400)',
+    )
+  })
+  test('empty body stays the bare line', () => {
+    expect(explainKickSendError(400, '')).toBe('kick rejected the message (400)')
   })
 })

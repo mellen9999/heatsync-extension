@@ -109,6 +109,18 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed 
         attempt-- // the de-tokenized resend shouldn't consume a retry slot
         continue
       }
+      // A line that carries the emote ticket (tag characters on its end) and got a 400: kick may be refusing
+      // the invisible characters, so deliver the plain words once. Not for a links-off refusal: that is policy.
+      if (resp?.status === 400 && resp?.code !== 'links_off' && typeof stripWireMarks === 'function') {
+        const plain = stripWireMarks(body)
+        if (plain.ticket !== null) {
+          body = plain.text
+          attempt--
+          continue
+        }
+      }
+      // Kick's chatroom refuses links: policy, the same words would be refused again.
+      if (resp?.code === 'links_off') return err
       // Unresolved, not failed — see KICK_SEND_TIMEOUT_MS. Never auto-retried.
       if (err === 'timeout') return 'kick_unconfirmed'
       if (KICK_FATAL_SEND_ERRORS.has(err)) return err

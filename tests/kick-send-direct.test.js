@@ -129,7 +129,7 @@ describe('kick send: never a window, never a second post', () => {
     const w = world({ fetchFn: reply(400, '{"message":"INVALID_EMOTE_ERROR"}') })
     expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({
       ok: false,
-      error: 'kick rejected the message (400)',
+      error: 'kick: invalid_emote_error (400)',
       status: 400,
       code: 'invalid_emote',
     })

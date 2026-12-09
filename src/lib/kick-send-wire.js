@@ -81,8 +81,23 @@ export function kickSendThrown(e) {
 // never depends on parsing user-facing copy.
 export function kickSendErrorCode(raw) {
   if (/INVALID_EMOTE/i.test(String(raw || ''))) return 'invalid_emote'
+  if (KICK_LINKS_OFF.test(kickSaid(raw))) return 'links_off'
   return null
 }
+
+// kick's own words for a refusal: the message text of its JSON body, or a short plain-text body, one line,
+// capped (never raw json, never markup). '' when it said nothing usable.
+function kickSaid(raw) {
+  let body = null
+  try {
+    body = JSON.parse(raw)
+  } catch (_) {}
+  const m = body ? body.message || body.status?.message || body.error : /^[^<{[]{1,200}$/.test(String(raw || '').trim()) ? raw : ''
+  return typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : ''
+}
+
+// a chatroom that refuses links says so in its own message (link / url / hyperlink)
+const KICK_LINKS_OFF = /\b(links?|urls?|hyperlinks?)\b/i
 
 // Translate kick's send-endpoint rejection into the same copy twitch's IRC
 // NOTICE handler uses for the equivalent case (src/_locales/en/messages.json
@@ -113,5 +128,8 @@ export function explainKickSendError(status, raw) {
     return "you're not logged into kick (or your session expired)"
   }
   if (status >= 500) return `kick server error (${status})`
+  if (KICK_LINKS_OFF.test(kickSaid(raw))) return 'kick: links are off in this chat'
+  const said = kickSaid(raw).toLowerCase()
+  if (said) return `kick: ${said} (${status})`
   return `kick rejected the message (${status})`
 }

@@ -12,8 +12,8 @@
 // already, so it counts as the day's hello.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); hsAuthToken, lawStored, api,
-// safeSendMessage and CHAT_MAX_LEN (send-targets.js) are bundle globals, as are the lib's parseTicketId,
-// withTicket and TICKET_UNITS.
+// safeSendMessage, CHAT_MAX_LEN and sendCost (send-targets.js) are bundle globals, as are the lib's parseTicketId
+// and withTicket.
 
 const TICKET_REGISTER_MS = 1500 // the add wait's own cap (input.js EMOTE_ADD_SEND_WAIT_MS): a cold catalog lookup is ~0.6s, plus the background hop
 const TICKET_KEEP_MS = 90 * 60_000 // under the server's 2h
@@ -90,7 +90,9 @@ async function registerEmoteTicket(refs, extra) {
  */
 function ticketedWire(wire, ticket, platform) {
   if (ticket === null || ticket === undefined) return wire
-  return wire.length + TICKET_UNITS <= CHAT_MAX_LEN[platform] ? withTicket(wire, ticket) : wire
+  const ticketed = withTicket(wire, ticket)
+  // the ticketed line is costed the way the platform counts it (send-targets.js sendCost: kick = graphemes + 2048 bytes)
+  return sendCost(platform, ticketed) <= CHAT_MAX_LEN[platform] ? ticketed : wire
 }
 
 /** the chat identities a line goes out as: ['twitch:name', ...], one per leg being sent to */

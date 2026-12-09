@@ -570,10 +570,15 @@ describe('signed out of heatsync: the line ends with its emote ticket on every l
 
   test('a line over twitch and kick caps with the ticket goes plain on those', async () => {
     const { r } = rigOut(ok, { ...all, youtube: undefined, sendTargets: { twitch: true, kick: true } })
-    await r.submit(`${'c'.repeat(493)} okayga`.slice(0, 498)) // 498 + 7 > 500
+    await r.submit('c'.repeat(499)) // twitch: 499 + 7 units > 500; kick: 499 graphemes + the ticket's space = 500, fits
     await flush()
     expect(r.wire.twitch[0].endsWith(SEL)).toBe(false)
-    expect(r.wire.kick[0].endsWith(SEL)).toBe(false)
+    expect(r.wire.kick[0].endsWith(SEL)).toBe(true)
+    const { r: r2 } = rigOut(ok, { ...all, youtube: undefined, sendTargets: { twitch: true, kick: true } })
+    await r2.submit('c'.repeat(500)) // kick: 500 graphemes + the space = 501 > 500
+    await flush()
+    expect(r2.wire.twitch[0].endsWith(SEL)).toBe(false)
+    expect(r2.wire.kick[0].endsWith(SEL)).toBe(false)
   })
 
   test('the register answers no (429, 5xx, a stranger), or takes too long: every leg goes out plain, nothing lost', async () => {

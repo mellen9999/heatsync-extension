@@ -25,8 +25,13 @@ export async function signedOutCheck() {
     await c.route('https://heatsync.org/**', (r: any) => r.abort())
     await c.route('https://heatsync.org/api/**', (r: any) => {
       const req = r.request()
-      asked.push(`${req.method()} ${new URL(req.url()).pathname}`)
-      // no account: every account route is a 401, the public reads answer
+      const authed = !!req.headers().authorization
+      asked.push(`${req.method()} ${new URL(req.url()).pathname}${authed ? ' authed' : ''}`)
+      // a post with no account goes out as anonymous (12-09); the server takes it
+      if (req.method() === 'POST' && new URL(req.url()).pathname === '/api/messages') {
+        return r.fulfill(json({ success: true, data: { base36_id: 'anon1', content: 'x', username: 'anonymous' } }, 201))
+      }
+      // no account: every other account route is a 401, the public reads answer
       if (req.method() !== 'GET') return r.fulfill(json({ error: 'Authentication required' }, 401))
       const path = new URL(req.url()).pathname
       if (path === '/api/messages/hot') {
@@ -109,28 +114,30 @@ export async function signedOutCheck() {
     if (/log in/i.test(banner)) fail(`the feed banner sends a signed-out reader to log in: ${JSON.stringify(banner)}`)
     ok(`the feed banner does not ask for a login (${JSON.stringify(banner)})`)
 
-    // a post from the feed says why it is not sent, where the reader is looking
+    // a post from the feed with no account goes out as anonymous: sent, with no token, and no login sentence
+    const posts = () => asked.filter((a) => a.startsWith('POST /api/messages'))
     await clearSaid()
     await type('a post from nobody')
-    if (!(await until(p, async () => (await said()).some((s) => s.startsWith(NEEDS)), 8000))) {
-      fail(`a signed-out post from the feed said ${JSON.stringify(await said())}`)
-    }
-    if (asked.some((a) => a.startsWith('POST /api/messages'))) fail('a signed-out feed post was sent to the server')
-    ok('a feed post with no account says what needs one, and sends nothing')
+    if (!(await until(p, async () => posts().length === 1, 8000))) fail('a signed-out feed post never reached the server')
+    if (posts().some((a) => a.endsWith(' authed'))) fail('a signed-out feed post carried a token')
+    if ((await said()).some((s) => s.startsWith(NEEDS))) fail('a signed-out feed post was told it needs an account')
+    ok('a feed post with no account goes out as anonymous, with no token')
     await clear()
 
-    // /op and /re name the real way in, not a command the reader may not have typed
-    for (const line of ['/op hello', '/re hello']) {
-      await tab('probechan')
-      await clearSaid()
-      await type(line)
-      if (!(await until(p, async () => (await said()).some((s) => s.startsWith(NEEDS)), 8000))) {
-        fail(`${line} signed out said ${JSON.stringify(await said())}`)
-      }
-      await clear()
-    }
-    if (asked.some((a) => a.startsWith('POST /api/messages'))) fail('/op or /re reached the server with no account')
-    ok('/op and /re say the same plain sentence')
+    // /op posts the same way; /re with no op on screen to answer says that, not that it needs an account
+    await tab('probechan')
+    await clearSaid()
+    await type('/op hello')
+    if (!(await until(p, async () => posts().length === 2, 8000))) fail('/op signed out never reached the server')
+    if ((await said()).some((s) => s.startsWith(NEEDS))) fail('/op signed out was told it needs an account')
+    await clear()
+    await clearSaid()
+    await type('/re hello')
+    if (!(await until(p, async () => (await said()).length > 0, 8000))) fail('/re signed out said nothing')
+    if ((await said()).some((s) => s.startsWith(NEEDS))) fail('/re signed out was told it needs an account')
+    await clear()
+    if (posts().some((a) => a.endsWith(' authed'))) fail('/op carried a token with no account')
+    ok('/op posts as anonymous, /re never asks for an account')
 
     // settings → filters → default: nothing to put back on an account that is not there, so no sign-in noise
     await tab('settings')

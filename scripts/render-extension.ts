@@ -181,7 +181,7 @@ try {
 
   // ── signed out: what needs an account says so, once, in plain words ──────
   // No login, so the feed's own nudge, a post from the feed, /op and /re and the filters reset are all
-  // driven with no token: one plain sentence each, and nothing asked of a server that would refuse.
+  // driven with no token: posts go out as anonymous, and nothing else asks for an account.
   await section('signedOutCheck', () => signedOutCheck())
 
   if (errors.length) fail(`runtime errors:\n  ${errors.join('\n  ')}`)

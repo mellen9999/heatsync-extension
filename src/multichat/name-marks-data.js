@@ -158,6 +158,22 @@ function hsMarksKnown(uid) {
   return false
 }
 
+/** the sender key of a kick or youtube row (kick slug, ytc channel id, or the twitch id the server linked to it),
+ * never a display name matched across platforms */
+function hsMarksOtherKey(m) {
+  return typeof resolveSenderEmoteKey === 'function' ? resolveSenderEmoteKey(m) : null
+}
+
+/** is this kick or youtube chatter known to use heatsync, by THEIR platform key (or the linked twitch id the
+ * server gave the row)? the same sources as a twitch row: a live emote, a `present` answer, a resolved ticket */
+function hsMarksOtherKnown(m, uidTwitch) {
+  const key = hsMarksOtherKey(m)
+  if (key && _hsmKnownKeys.has(key)) return true
+  const set = key && typeof getSenderEmotes === 'function' ? getSenderEmotes(key) : null
+  if (set?.size) for (const e of set.values()) if (!e?.removedAt) return true
+  return !!uidTwitch && hsMarksKnown(uidTwitch)
+}
+
 // name-marks.js is vendored byte for byte and prints these two titles in english; the host says them in the viewer's
 // language. anchored on the class so no escaped user text can match
 function hsMarksL10n(html) {
@@ -186,6 +202,15 @@ function hsMarksRowHtml(m, uid, mine = isSelf(m)) {
   return `<span class="hs-mc-marks">${hsMarksL10n(hsMarksHtml(flair, wear))}</span>`
 }
 
+/** the marks span of someone else's kick or youtube row: the flame only (flair and heat are twitch's), shown
+ * for a known heatsync user, and replaced by a picked badge. '' when the flame switch is off */
+function hsMarksOtherRowHtml(m, uidTwitch) {
+  if (!hsMarksOn('flame') || (m?.platform !== 'kick' && m?.platform !== 'youtube')) return ''
+  const badged = hsMarksBadged(uidTwitch) || hsMarksBadged(m?.hsPaintUid)
+  const wear = hsMarksWear(!badged, false, hsMarksOtherKnown(m, uidTwitch), false, 0)
+  return `<span class="hs-mc-marks">${hsMarksL10n(hsMarksHtml(null, wear))}</span>`
+}
+
 /** your own line on kick or youtube. a send to several chats keeps whichever echo lands first, so the row
  * standing for your send is often not the twitch copy. it wears your twitch self's marks (your twitch login
  * for the heat bar, the row's twitch-space uid for flair and badge, never a kick or youtube id), so every
@@ -206,11 +231,17 @@ function hsMarksRepaint(keys) {
       const slot = div.querySelector('.hs-mc-marks')
       if (!m || !slot) continue
       const twitchRow = !m.platform || m.platform === 'twitch'
-      if (!twitchRow && !isSelf(m)) continue
+      const self = !twitchRow && isSelf(m)
       const login = twitchRow ? String(m.user ?? '').toLowerCase() : selfNamesFor('twitch')[0] || ''
       const uid = String((twitchRow ? m.userId : m._uidTwitch) ?? '')
-      if (!keys.has(login) && !keys.has(uid)) continue
-      const html = twitchRow ? hsMarksRowHtml(m, uid) : hsMarksSelfRowHtml(uid)
+      if (twitchRow || self) {
+        if (!keys.has(login) && !keys.has(uid)) continue
+      } else {
+        // someone else's kick or youtube row: named by their own platform key, their linked twitch id, or their paint id
+        const own = hsMarksOtherKey(m)
+        if (!(own && keys.has(own)) && !(uid && keys.has(uid)) && !(m.hsPaintUid && keys.has(m.hsPaintUid))) continue
+      }
+      const html = twitchRow ? hsMarksRowHtml(m, uid) : self ? hsMarksSelfRowHtml(uid) : hsMarksOtherRowHtml(m, uid)
       const inner = html.slice('<span class="hs-mc-marks">'.length, -'</span>'.length)
       if (slot.innerHTML !== inner) {
         slot.innerHTML = inner

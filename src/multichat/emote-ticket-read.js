@@ -45,7 +45,7 @@ function ticketAdopt(m, refs) {
 function ticketMarkSender(m) {
   const key = typeof resolveSenderEmoteKey === 'function' ? resolveSenderEmoteKey(m) : null
   if (!key || !hsMarksNoteKnown(key)) return false
-  if (key.startsWith('twitch:')) hsMarksRepaint(new Set([key.slice(7)]))
+  hsMarksRepaint(new Set([key.startsWith('twitch:') ? key.slice(7) : key]))
   return true
 }
 

@@ -8,6 +8,9 @@
 ### changed
 - **post without an account** — signed out, a feed post, /op, /re, quote mode and "op to feed" go out as Anonymous (`##secret` for a tripcode). too fast says how long to wait.
 
+### added
+- **the flame on kick and youtube** — a heatsync user's name wears the flame on kick and youtube rows too, matched by their own kick or youtube account (never by a same name on another platform). a picked badge still takes its place.
+
 ## [1.7.191] — 2026-12-09
 
 ### added

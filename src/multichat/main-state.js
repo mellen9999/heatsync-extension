@@ -2035,7 +2035,7 @@ function flushSenderEmoteBatch() {
       // the server's `present`: keys that use heatsync with no emote in their set (the flame, no pictures)
       const newlyKnown = new Set()
       for (const k of Object.keys(resp?.present || {})) {
-        if (resp.present[k] === true && hsMarksNoteKnown(k) && k.startsWith('twitch:')) newlyKnown.add(k.slice(7))
+        if (resp.present[k] === true && hsMarksNoteKnown(k)) newlyKnown.add(k.startsWith('twitch:') ? k.slice(7) : k)
       }
       if (newlyKnown.size) hsMarksRepaint(newlyKnown)
       const changedKeys = []

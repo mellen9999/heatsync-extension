@@ -47,8 +47,10 @@ function allowedMutations() {
  * searchTerms the extension actually sends. Two call shapes:
  *   apolloMutate({ searchTerm: 'X', … })
  *   predictionMutation('X', 'resultField', 'mutation…', vars)
- * Both are matched literally — a searchTerm built from a variable would not be
- * checkable here, and there are none.
+ * Plus `searchTerm: someVar`: the variable is resolved to the string literals
+ * on its `const x = …` line in the same file (a ternary yields both arms).
+ * That is how FollowUser slipped: the caller passed a constant, the old
+ * literal-only match never saw it, and the list held the wrong names.
  */
 function calledSearchTerms() {
   const out = new Map()
@@ -64,6 +66,11 @@ function calledSearchTerms() {
       const src = readFileSync(p, 'utf8').replace(/\/\/[^\n]*/g, '')
       const rel = p.slice(ROOT.length + 1)
       for (const m of src.matchAll(/searchTerm:\s*'([A-Za-z_][\w]*)'/g)) out.set(m[1], rel)
+      for (const m of src.matchAll(/searchTerm:\s*([A-Za-z_$][\w$]*)\s*[,}]/g)) {
+        const decl = src.match(new RegExp(`(?:const|let)\\s+${m[1].replace(/\$/g, '\\$')}\\s*=\\s*([^\\n]+)`))
+        if (!decl) continue
+        for (const lit of decl[1].matchAll(/'([A-Za-z_][\w]*)'/g)) out.set(lit[1], rel)
+      }
       for (const m of src.matchAll(/predictionMutation\(\s*'([A-Za-z_][\w]*)'/g)) out.set(m[1], rel)
     }
   }
@@ -84,6 +91,13 @@ describe('apollo mutation allowlist', () => {
       .filter(([op]) => !allowed.has(op))
       .map(([op, where]) => `${op} (called from ${where})`)
     expect(missing).toEqual([])
+  })
+
+  test('a searchTerm passed through a variable is resolved and checked', () => {
+    // twitch-api.js _followMutation: `const operationName = follow ? 'A' : 'B'`
+    const terms = calledSearchTerms()
+    expect(terms.has('FollowButton_FollowUser')).toBe(true)
+    expect(terms.has('FollowButton_UnfollowUser')).toBe(true)
   })
 
   test("the broadcaster's prediction verbs are all there, not just the viewer's bet", () => {

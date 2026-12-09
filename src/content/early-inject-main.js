@@ -803,8 +803,11 @@
         // integrity token + auth chain attach naturally. Direct GQL fetches
         // (even with manually-minted integrity) get rejected as "failed
         // integrity check" — Apollo links are what Twitch's anti-bot trusts.
-        'FollowUser',
-        'UnfollowUser',
+        // The searchTerm must be the Document's operation NAME (the loader
+        // matches the definition name exactly), i.e. the full twitch
+        // names — the short 'FollowUser'/'UnfollowUser' never matched anything.
+        'FollowButton_FollowUser',
+        'FollowButton_UnfollowUser',
         // Whispers: same story as follow — a direct gql.twitch.tv POST gets
         // "failed integrity check", so the send must ride Twitch's own Apollo
         // link chain. SendWhisper Document is loaded from webpack by searchTerm.

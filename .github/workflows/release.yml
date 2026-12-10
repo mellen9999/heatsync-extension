@@ -138,9 +138,13 @@ jobs:
             '.version = $v | .browser_specific_settings.gecko.update_url = $u' \
             dist/firefox/manifest.json > /tmp/fxman.json
           mv /tmp/fxman.json dist/firefox/manifest.json
-          jq -n --arg v "$SIGN_VERSION" --arg link "$XPI_URL" '
+          # the floor comes from the manifest being signed: a hardcoded 128.0
+          # outlived the manifest's move to 140.0 and offered firefox 128-139 an
+          # update its own manifest then refused to install
+          MIN_FX=$(jq -er '.browser_specific_settings.gecko.strict_min_version' dist/firefox/manifest.json)
+          jq -n --arg v "$SIGN_VERSION" --arg link "$XPI_URL" --arg min "$MIN_FX" '
             {addons: {"heatsync@heatsync.org": {updates: [
-              {version: $v, update_link: $link, browser_specific_settings: {gecko: {strict_min_version: "128.0"}}}
+              {version: $v, update_link: $link, browser_specific_settings: {gecko: {strict_min_version: $min}}}
             ]}}}' > dist/updates.json
           # AMO's own heartbeat is the ONLY probe that tracked the 2026-08-20
           # outage. /addons/addon/<guid>/ came back 200 while signing was still

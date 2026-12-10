@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.193] — 2026-12-09
+
+### added
+- **a no pings list** — someone on it still shows in chat, but never pings you: no mention mark, no sound, no alert, nothing in the mentions tab or desktop notices. one login on one platform, from the row menu or settings. kept on this browser signed out, moves to your account when you sign in, and stays current on every client you use.
+
+### changed
+- **a blocked sender never pings** — a person you blocked is held by the same gate, so nothing of theirs can ring you.
+
 ## [1.7.192] — 2026-12-09
 
 ### added

@@ -1,5 +1,14 @@
 # changelog
 
+## [1.7.195] — 2026-12-10
+
+### fixed
+- **youtube hover cards show the channel banner again** — youtube moved the banner in its page and every card lost it.
+- **firefox 128-139 is no longer offered an update it can't install** — the update file now takes its minimum firefox version from the signed manifest.
+
+### changed
+- **name paint lookups go out without the site's cookie, and the answer can be cached** — fewer requests, nothing about you attached.
+
 ## [1.7.194] — 2026-12-09
 
 ### fixed

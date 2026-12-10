@@ -320,9 +320,14 @@ async function handleMessage(message, sender, sendResponse) {
             return
           }
           let banner = null
-          // First match wins — bannerExternalUrl is the desktop hero banner;
-          // banner.thumbnails[] (last entry = highest res) is the mobile path.
-          const m1 = html.match(/"bannerExternalUrl":"([^"]+)"/)
+          // First match wins. The page moved its banner into
+          // imageBannerViewModel.image.sources[] (last = widest) late 2026 and
+          // dropped the two older shapes below, which stay as fallbacks:
+          // bannerExternalUrl (desktop hero) and banner.thumbnails[] (mobile).
+          const vm = html.match(/"imageBannerViewModel":\s*\{\s*"image":\s*\{\s*"sources":\s*\[([^\]]+)\]/)
+          const vmLast = vm && [...vm[1].matchAll(/"url":"([^"]+)"/g)].pop()
+          if (vmLast) banner = vmLast[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/').replace(/\\u0026/g, '&')
+          const m1 = !banner && html.match(/"bannerExternalUrl":"([^"]+)"/)
           if (m1) banner = m1[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/')
           if (!banner) {
             const all = [...html.matchAll(/"banner":\s*\{\s*"thumbnails":\s*\[([^\]]+)\]/g)]

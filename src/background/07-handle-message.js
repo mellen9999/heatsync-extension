@@ -2041,13 +2041,12 @@ async function handleMessage(message, sender, sendResponse) {
           let proxied = null
           for (let attempt = 0; attempt < 2 && !proxied; attempt++) {
             try {
+              // GET in canonical order: the edge caches a complete answer by its literal query, and a
+              // public read sends no cookie (a POST carrying a site cookie alone hit the csrf gate)
+              const q = [...new Set(toFetch)].sort().map(encodeURIComponent).join(',')
               const resp = await fetchWithTimeout(
-                `${API_URL}/api/cosmetics/batch`,
-                {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ twitchIds: toFetch }),
-                },
+                `${API_URL}/api/cosmetics/batch?ids=${q}`,
+                { credentials: 'omit' },
                 10000,
               )
               if (resp.ok) {

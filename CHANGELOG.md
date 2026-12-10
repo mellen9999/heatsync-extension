@@ -1,5 +1,14 @@
 # changelog
 
+## [1.7.196] — 2026-12-10
+
+### added
+- **themes** — eight dark colour themes (heatsync, soft black, gruvbox, nord, dracula, solarized, tokyo night, catppuccin) or your own colours, in settings › theme. a too-light pick is darkened so text stays readable. copy a theme code to share it; your theme follows your account to the site and the desktop app.
+- **hide a followed channel's event lines** — open the row menu on a went live / switched to line and hide events from that channel. the full list, with check all / uncheck all and an only-these-games list, lives at heatsync.org settings › stream events.
+
+### fixed
+- **a scheduled youtube stream no longer shows as live** — its waiting-room chat still shows, and the live dot lights when it actually starts.
+
 ## [1.7.195] — 2026-12-10
 
 ### fixed

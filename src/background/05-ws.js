@@ -1954,7 +1954,9 @@ function handleWSMessage(msg) {
         const bound = new Set(ytChannelsFor(msg.videoId))
         if (msg.channelId) bound.add(msg.channelId)
         // Same ambiguity as youtube:chat — only fall back when exactly one pending.
-        if (!bound.size && msg.status === 'connected' && msg.videoId && pendingYtSubscribes.length === 1) {
+        // `upcoming` is chat connected with the broadcast not started: it routes exactly like `connected`
+        const feeding = msg.status === 'connected' || msg.status === 'upcoming'
+        if (!bound.size && feeding && msg.videoId && pendingYtSubscribes.length === 1) {
           const pend = pendingYtSubscribes.shift()
           bound.add(pend.channelId)
         }
@@ -1962,7 +1964,7 @@ function handleWSMessage(msg) {
         // real one would fan every broadcast out twice.
         if (bound.size > 1) bound.delete(YT_FALLBACK_CHANNEL)
         const channelIds = bound.size ? [...bound] : [YT_FALLBACK_CHANNEL]
-        if (msg.status === 'connected') {
+        if (feeding) {
           activeYoutubeVideoId = msg.videoId
           if (msg.videoId) for (const cid of channelIds) setYtVideoChannel(msg.videoId, cid)
           if (msg.videoId) ytTapMarkWanted(msg.videoId)

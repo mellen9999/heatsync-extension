@@ -1328,7 +1328,9 @@ function handleYoutubeChatMsg(msg) {
         const isYtOnly = ch && !ch.twitch && !ch.kick && ch.youtube
         if (isYtOnly) {
           const tabEl = document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${CSS.escape(targetChannelId)}"]`)
-          if (tabEl && tabEl.dataset.live !== 'true') tabEl.dataset.live = 'true'
+          // a waiting room has chat and no broadcast: its lines are not a live signal
+          if (tabEl && tabEl.dataset.live !== 'true' && !youtubeLinks.get(targetChannelId)?.wait)
+            tabEl.dataset.live = 'true'
         }
       } catch {}
     }
@@ -1579,7 +1581,11 @@ function listenForSocialEvents() {
       const targetChannelId = msg.channelId
       // Connected status touches the watchdog — server confirmed our sub,
       // so the channel is healthy even if no chat messages arrive yet.
-      if (msg.status === 'connected') {
+      // `upcoming` (link.wait): chat is connected, the broadcast has not started. It feeds a leg
+      // exactly like `connected` and differs in one thing: nothing is live yet.
+      const ytUp = msg.status === 'upcoming'
+      const ytFeeding = ytUp || msg.status === 'connected'
+      if (ytFeeding) {
         try {
           touchYtChannel(targetChannelId)
         } catch {}
@@ -1600,15 +1606,16 @@ function listenForSocialEvents() {
         } catch {}
       }
       // Track auto-YouTube videoId for cross-tab filtering
-      if (targetChannelId === '__live_yt_auto__' && msg.status === 'connected' && msg.videoId) {
+      if (targetChannelId === '__live_yt_auto__' && ytFeeding && msg.videoId) {
         _autoYtVideoId = msg.videoId
         log('Auto YouTube videoId:', msg.videoId)
       }
       if (targetChannelId && targetChannelId !== 'global') {
         // Per-channel YouTube status
         const link = youtubeLinks.get(targetChannelId) || { url: '', videoId: '', channelName: '' }
-        if (msg.status === 'connected') {
+        if (ytFeeding) {
           link.videoId = msg.videoId || ''
+          link.wait = ytUp
           link.channelName = msg.channelName || ''
           youtubeLinks.set(targetChannelId, link)
           log('YouTube connected for channel', targetChannelId, ':', link.channelName)
@@ -1643,9 +1650,9 @@ function listenForSocialEvents() {
           if (tabEl) {
             const ch = config.channels.find((c) => c.id === targetChannelId)
             const isYtOnly = ch && !ch.twitch && !ch.kick && ch.youtube
-            if (msg.status === 'connected') {
+            if (ytFeeding) {
               if (isYtOnly) {
-                tabEl.dataset.live = 'true'
+                tabEl.dataset.live = !ytUp
                 if (link.channelName && tabEl.textContent !== link.channelName) {
                   tabEl.textContent = link.channelName
                 }
@@ -1683,7 +1690,7 @@ function listenForSocialEvents() {
             msgsEl.appendChild(el)
             trimChildren(msgsEl, 150)
           }
-          if (msg.status === 'connected' || msg.status === 'ended' || msg.status === 'not-live') {
+          if (ytFeeding || msg.status === 'ended' || msg.status === 'not-live') {
             // Live, ended or not live → drop any stale yt-status notice: an
             // offline channel must not keep saying "relay is full". No "stream
             // ended" pin: it's not actionable and it never auto-cleared (no

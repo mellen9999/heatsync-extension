@@ -373,7 +373,7 @@ function updateTabBar() {
     // before the tabbar was rendered.
     if (ch.youtube && !ch.twitch && !ch.kick) {
       const ytLink = youtubeLinks.get(ch.id)
-      if (ytLink?.videoId) tab.dataset.live = 'true'
+      if (ytLink?.videoId && !ytLink.wait) tab.dataset.live = 'true'
     }
     if (addBtn) addBtn.before(tab)
     else scrollSection.appendChild(tab)

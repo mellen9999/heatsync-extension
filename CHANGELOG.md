@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.194] — 2026-12-09
+
+### fixed
+- **a went-live notification says no viewer count** — a stream that just started always reads about 20, which says nothing; the notice now names the channel and platform only.
+
 ## [1.7.193] — 2026-12-09
 
 ### added

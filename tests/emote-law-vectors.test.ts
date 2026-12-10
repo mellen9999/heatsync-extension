@@ -35,7 +35,7 @@ const KNOWN: Record<string, readonly string[]> = {
   browse: ['kind', 'name', 'world', 'room', 'who', 'recents', 'usage', 'blocked', 'suggestOwn', 'favorites', 'season', 'variants', 'expect'],
 }
 const STEP = ['room', 'legs', 'picks', 'stored', 'fold', 'text', 'textRepeat', 'expect']
-const STEP_EXPECT = ['from', 'refs', 'tokens', 'wire', 'wireIsText', 'chips']
+const STEP_EXPECT = ['from', 'refs', 'tokens', 'wire', 'legWire', 'wireIsText', 'chips']
 const OFFER_PART = ['room', 'catalog', 'emoji', 'usage', 'pop', 'blocked', 'suggestOwn', 'favorites', 'emojiFirst', 'emojiExact', 'season', 'variants']
 
 function known(obj: object, allowed: readonly string[], where: string) {
@@ -110,6 +110,7 @@ function run(c: Case, seed: number): unknown {
       got.refs = refsOut(w, shipped.refs)
       got.tokens = tokensOut(w, text, shipped.tokens)
       if (s.expect.wire) got.wire = sortKeys(shipped.wire)
+      if (s.expect.legWire) got.legWire = sortKeys(shipped.legWire)
       if (s.expect.wireIsText) got.wireIsText = (s.expect.wireIsText as string[]).filter(p => (shipped.wire as Record<string, string>)[p] === text)
       got.chips = shipped.chips.map(d => ({ word: d.word, emote: w.alias(d.emote), overlay: d.overlay }))
       return got
@@ -139,8 +140,9 @@ function expected(c: Case): unknown {
     const e: Case = { ...s.expect }
     if (e.refs) e.refs = sortKeys(e.refs)
     if (e.wire) e.wire = sortKeys(e.wire)
+    if (e.legWire) e.legWire = sortKeys(e.legWire)
     const out: Case = {}
-    for (const k of ['from', 'refs', 'tokens', 'wire', 'wireIsText', 'chips']) if (e[k] !== undefined) out[k] = e[k]
+    for (const k of ['from', 'refs', 'tokens', 'wire', 'legWire', 'wireIsText', 'chips']) if (e[k] !== undefined) out[k] = e[k]
     return out
   })
 }

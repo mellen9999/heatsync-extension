@@ -33,7 +33,7 @@
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
 import { isSeasonal, isSeasonTwin, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 5
+export const LAW_VERSION = 6
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -281,7 +281,7 @@ export type SendFrom = 'pick' | 'native' | 'personal' | 'room' | 'own' | 'global
 export interface SendCtx {
   /** the room the line goes to; for a fan-out, the first leg (twitch, else kick, else youtube). null = roomless. */
   room: Room | null
-  /** every leg of a fan-out, for the per-platform wire text */
+  /** every leg of a fan-out, for the per-platform wire text and, one entry per channel, `legWire` */
   legs?: readonly Room[]
   own: OwnSets
   globals: NameIndex
@@ -339,8 +339,14 @@ export interface Shipped {
   refs: Record<string, Ref>
   /** spans the platform will mark itself — the echo draws them before the platform's answer arrives */
   tokens: Token[]
-  /** the text each platform receives */
+  /** the text each platform receives: the first leg of that platform's */
   wire: Partial<Record<Platform, string>>
+  /**
+   * the text each leg receives, filed under `platform:channel` of its room. A tab can hold several channels of
+   * one platform and each is its own room (kick's emote tokens differ by room), so a send to two kick channels
+   * builds two texts; `wire[platform]` is the first of them. Only the line's own meaning is shared across legs.
+   */
+  legWire: Record<string, string>
   /** what the composer shows; equal to what your own row draws */
   chips: Drawn[]
 }
@@ -370,8 +376,12 @@ function rowCtx(ctx: SendCtx, refs: Record<string, Ref>): ReadCtx {
 /** One draft in, everything the send needs out. The chip, the shipped ref and your own row are this one answer. */
 export function sendLine(text: string, ctx: SendCtx): Shipped {
   const wire: Partial<Record<Platform, string>> = {}
+  const legWire: Record<string, string> = {}
   for (const leg of ctx.legs?.length ? ctx.legs : ctx.room ? [ctx.room] : []) {
-    if (wire[leg.platform] === undefined) wire[leg.platform] = leg.platform === 'kick' ? kickWire(text, leg, ctx) : text
+    const out = leg.platform === 'kick' ? kickWire(text, leg, ctx) : text
+    if (wire[leg.platform] === undefined) wire[leg.platform] = out
+    const id = `${leg.platform}:${leg.channel}`
+    if (!own(legWire, id)) put(legWire, id, out)
   }
   // kick got plain words (nothing of its own in the line, or it would not fit): nothing is marked there, so nothing is kick's to answer
   const marked = !(ctx.room?.platform === 'kick' && wire.kick === text)
@@ -384,7 +394,7 @@ export function sendLine(text: string, ctx: SendCtx): Shipped {
     if (marked && platformMarks(hit, ctx.room) && !hit.overlay) tokens.push({ start: m.index, end: m.index + m[0].length, emote: hit.emote })
     else if (!own(refs, hit.key)) put(refs, hit.key, hit.emote)
   }
-  return { refs, tokens, wire, chips: readLine(text, tokens, rowCtx(ctx, refs)) }
+  return { refs, tokens, wire, legWire, chips: readLine(text, tokens, rowCtx(ctx, refs)) }
 }
 
 /**
@@ -408,7 +418,7 @@ export function editLine(stored: Readonly<Record<string, Ref>> | null | undefine
   }
   for (const k of Object.keys(fresh.refs)) if (!own(refs, k)) put(refs, k, fresh.refs[k])
   const tokens = fresh.tokens.filter(t => !kept.has(text.slice(t.start, t.end)))
-  return { refs, tokens, wire: fresh.wire, chips: readLine(text, tokens, rowCtx(ctx, refs)) }
+  return { refs, tokens, wire: fresh.wire, legWire: fresh.legWire, chips: readLine(text, tokens, rowCtx(ctx, refs)) }
 }
 
 // ── OFFER ────────────────────────────────────────────────────────────────────

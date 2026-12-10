@@ -7,7 +7,15 @@
     "cannot send there and another joined leg you can send on exists (12-09): then the answered platform steps aside and the",
     "tab sends where it would anyway (a leg turned off stays off), the line carrying the answered author as an @name; a line",
     "never goes nowhere. toggle = the choice after one switch: every joined leg written out, null when it would switch",
-    "the last one off. want lists legs in twitch, kick, youtube order."
+    "the last one off. want lists legs in twitch, kick, youtube order.",
+    "a leg is a channel (12-10, shared/tab-legs.ts): a primary's id is its platform, an extra's is its leg key (twitch:forsen). linked, targets,",
+    "skip, live, replyTo and want use those ids; the order is the tab's (twitch, kick, youtube, then the extras as written). a platform in skip is",
+    "every leg of it, a leg key is that leg alone; live names legs. toggle's `platform` may be a leg id. cycle = the leg the target key steps to:",
+    "the next joined leg after the first one the line goes to now, wrapping, passing over a leg you cannot send on; null when nothing else can",
+    "carry it. want in a cycle is one id or null.,",
+    "12-10 (one channel by default): the default is a platform's first channel, its primary: a live extra never outranks its own platform's first",
+    "channel, and a channel added to a tab is not on until chosen. a reply in a platform that has several channels in the tab goes ONLY to the",
+    "channel of the line it answers (the legs chosen do not get a copy); with one channel per platform a reply still joins the legs chosen."
   ],
   "resolve": [
     {
@@ -479,6 +487,313 @@
       "want": [
         "twitch"
       ]
+    },
+    {
+      "name": "an untouched tab with two twitch channels sends to the first (the primary)",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "an untouched tab sends to its primary even when only an extra of the same platform is live",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "live": [
+        "twitch:forsen"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a live platform name does not make an extra live",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "live": [
+        "twitch"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a chosen extra sends to it alone",
+      "targets": {
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "want": [
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "two chosen legs of one platform both send, in the tab's order",
+      "targets": {
+        "twitch:forsen": true,
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "want": [
+        "twitch",
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "a chosen extra on a tab whose primary is the first sendable",
+      "targets": {
+        "twitch:xqc": true
+      },
+      "linked": [
+        "kick",
+        "twitch:forsen",
+        "twitch:xqc"
+      ],
+      "want": [
+        "twitch:xqc"
+      ]
+    },
+    {
+      "name": "a tab of extras alone sends to the first extra",
+      "targets": null,
+      "linked": [
+        "twitch:forsen",
+        "twitch:xqc"
+      ],
+      "want": [
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "an account with no twitch link skips every twitch leg, primary and extra",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "skip": [
+        "twitch"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "a leg key in skip skips that leg alone",
+      "targets": {
+        "twitch": true,
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "skip": [
+        "twitch:forsen"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply to an extra in an untouched tab goes to that channel alone",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch:forsen",
+      "want": [
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "a reply to an extra with the extra chosen alone stays on it",
+      "targets": {
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch:forsen",
+      "want": [
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "a reply to an extra you cannot send on steps aside while another leg can carry it",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "replyTo": "twitch:forsen",
+      "skip": [
+        "twitch:forsen"
+      ],
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply to the primary is the primary, not its platform's extras",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "an extra the tab is not joined to changes nothing",
+      "targets": null,
+      "linked": [
+        "twitch"
+      ],
+      "live": [
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch:forsen",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply to an extra goes to that channel alone, not to the legs the tab chose",
+      "targets": {
+        "twitch": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch:forsen",
+      "want": [
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "a live extra does not take the default from its platform's primary, a live other platform still does",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "live": [
+        "twitch:forsen",
+        "kick"
+      ],
+      "want": [
+        "kick"
+      ]
+    },
+    {
+      "name": "a channel added to a tab with a choice is off until it is chosen",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "twitch:forsen"
+      ],
+      "want": [
+        "twitch",
+        "kick"
+      ]
+    },
+    {
+      "name": "a reply to a channel of a platform with two channels goes there alone, whatever else is chosen",
+      "targets": {
+        "twitch": true,
+        "twitch:forsen": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "replyTo": "twitch:forsen",
+      "want": [
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "a reply to the primary of a platform with two channels goes there alone",
+      "targets": {
+        "twitch": true,
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch",
+      "want": [
+        "twitch"
+      ]
+    },
+    {
+      "name": "a reply to a platform with one channel still joins the legs chosen, even when another platform has two",
+      "targets": {
+        "twitch": true,
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "replyTo": "kick",
+      "want": [
+        "twitch",
+        "kick",
+        "twitch:forsen"
+      ]
+    },
+    {
+      "name": "a reply to an extra you cannot send on falls back to the legs chosen, not to its siblings alone",
+      "targets": {
+        "twitch": true,
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "skip": [
+        "twitch:forsen"
+      ],
+      "replyTo": "twitch:forsen",
+      "want": [
+        "twitch"
+      ]
     }
   ],
   "toggle": [
@@ -639,6 +954,206 @@
       "platform": "kick",
       "on": false,
       "want": null
+    },
+    {
+      "name": "turning an extra on in an untouched tab keeps the leg it was sending to",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "platform": "twitch:forsen",
+      "on": true,
+      "want": {
+        "twitch": true,
+        "twitch:forsen": true
+      }
+    },
+    {
+      "name": "turning the primary off once the extra is chosen leaves the extra",
+      "targets": {
+        "twitch": true,
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "platform": "twitch",
+      "on": false,
+      "want": {
+        "twitch": false,
+        "twitch:forsen": true
+      }
+    },
+    {
+      "name": "turning the last chosen extra off is refused",
+      "targets": {
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "platform": "twitch:forsen",
+      "on": false,
+      "want": null
+    },
+    {
+      "name": "a leg the tab is not joined to cannot be turned on",
+      "targets": null,
+      "linked": [
+        "twitch"
+      ],
+      "platform": "twitch:forsen",
+      "on": true,
+      "want": null
+    },
+    {
+      "name": "an untouched tab starts from its primary, a live extra of the same platform does not change that",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "live": [
+        "twitch:forsen"
+      ],
+      "platform": "kick",
+      "on": true,
+      "want": {
+        "twitch": true,
+        "twitch:forsen": false,
+        "kick": true
+      }
+    },
+    {
+      "name": "turning an extra on in a tab that chose its primary leaves the others as they were",
+      "targets": {
+        "twitch": true,
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "twitch:forsen",
+        "twitch:xqc"
+      ],
+      "platform": "twitch:xqc",
+      "on": true,
+      "want": {
+        "twitch": true,
+        "kick": true,
+        "twitch:forsen": false,
+        "twitch:xqc": true
+      }
+    }
+  ],
+  "cycle": [
+    {
+      "name": "an untouched two-channel tab steps from the primary to the extra",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "want": "twitch:forsen"
+    },
+    {
+      "name": "from the last leg it wraps to the first",
+      "targets": {
+        "twitch:forsen": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen"
+      ],
+      "want": "twitch"
+    },
+    {
+      "name": "it steps in the tab's order across platforms",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "twitch:forsen"
+      ],
+      "want": "kick"
+    },
+    {
+      "name": "it passes over a leg you cannot send on",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick",
+        "twitch:forsen"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "want": "twitch:forsen"
+    },
+    {
+      "name": "when the only legs left are a platform you cannot send on there is nothing to step to",
+      "targets": {
+        "kick": true
+      },
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "kick"
+      ],
+      "skip": [
+        "twitch"
+      ],
+      "want": null
+    },
+    {
+      "name": "a tab with one leg has nothing to step to",
+      "targets": null,
+      "linked": [
+        "twitch"
+      ],
+      "want": null
+    },
+    {
+      "name": "when no other leg can carry it there is nothing to step to",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "kick"
+      ],
+      "skip": [
+        "kick"
+      ],
+      "want": null
+    },
+    {
+      "name": "it starts from the first chosen leg",
+      "targets": {
+        "youtube": true
+      },
+      "linked": [
+        "twitch",
+        "kick",
+        "youtube",
+        "twitch:forsen"
+      ],
+      "want": "twitch:forsen"
+    },
+    {
+      "name": "an untouched tab steps from its primary, a live extra of the same platform does not move the start",
+      "targets": null,
+      "linked": [
+        "twitch",
+        "twitch:forsen",
+        "twitch:xqc"
+      ],
+      "live": [
+        "twitch:forsen"
+      ],
+      "want": "twitch:forsen"
     }
   ]
 }

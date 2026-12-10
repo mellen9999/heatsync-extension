@@ -10,37 +10,84 @@ const SEND_LEGS = /** @type {const} */ (['twitch', 'kick', 'youtube'])
 
 /**
  * Where a line typed in a tab goes: one rule for every app (shared/send-targets.vectors.json, run by
- * tests/send-targets-vectors.test.js). A tab joined to several platforms sends to ONE until you choose more
- * (mellen 12-06): a leg is on only when `sendTargets[p] === true`. Nothing chosen → the first joined of twitch,
- * kick, youtube that is live and you can send on, else the first you can send on. A reply also goes where the line
- * it answers came from. Never nowhere.
- * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} sendTargets the tab's synced choice
- * @param {{twitch?: unknown, kick?: unknown, youtube?: unknown}|null|undefined} linkedPlatforms the platforms joined
+ * tests/send-targets-vectors.test.js; the site's own port is shared/send-targets.ts). A tab joined to several
+ * legs sends to ONE until you choose more (mellen 12-06, 12-10): a leg is on only when `sendTargets[id] === true`.
+ * Nothing chosen → the default leg, a platform's first channel (its primary) that is live and you can send on, else
+ * one you can send on; a live extra channel never outranks its own platform's primary. A reply also goes where the
+ * line it answers came from, and in a platform with several channels in the tab ONLY there. Never nowhere.
+ *
+ * A leg is a channel: a primary's id is its platform (`twitch`), an extra's is its leg key (`twitch:forsen`). The
+ * tab's order is twitch, kick, youtube, then the extras as written. `skip` names a platform (every leg of it) or one
+ * leg; `live` and `replyTo` name legs. The panel has no extra channels yet, so every id it passes is a platform.
+ * @param {Record<string, unknown>|null|undefined} sendTargets the tab's synced choice
+ * @param {Record<string, unknown>|null|undefined} linkedPlatforms the legs joined (a platform, or a leg key)
  * @param {{skip?: Set<string>|null, live?: Set<string>|null, replyTo?: string|null}} [opts] skip = known unable
- *   (legsKnownUnlinked); live = legs streaming now (liveLegsOf); replyTo = the platform of the line being answered
- * @returns {{twitch: boolean, kick: boolean, youtube: boolean}}
+ *   (legsKnownUnlinked); live = legs streaming now (liveLegsOf); replyTo = the leg of the line being answered
+ * @returns {{twitch: boolean, kick: boolean, youtube: boolean} & Record<string, boolean>} every joined leg id, on or off
+ *   (the three platforms always present)
  */
 function resolveSendTargets(sendTargets, linkedPlatforms, opts) {
-  const joined = SEND_LEGS.filter((p) => !!linkedPlatforms?.[p])
+  const joined = joinedSendLegs(linkedPlatforms)
+  /** @type {{twitch: boolean, kick: boolean, youtube: boolean} & Record<string, boolean>} */
   const out = { twitch: false, kick: false, youtube: false }
+  for (const id of joined) out[id] = false
   if (!joined.length) return out
-  const skip = opts?.skip
   let on = joined.filter((p) => sendTargets?.[p] === true)
   // a chosen leg you can't send on sits out, while another chosen one is left to carry the line
-  const able = on.filter((p) => !skip?.has(p))
+  const able = on.filter((p) => !sendLegSkipped(opts?.skip, p))
   if (able.length) on = able
-  // a reply to a platform you cannot send on (kick, signed out) is not lost on it: it steps aside while another leg
-  // can carry the line, and with none it stays so the send says how to sign in
-  const answered = joined.find((p) => p === opts?.replyTo)
-  const reply =
-    answered && skip?.has(answered) && joined.some((p) => p !== answered && !skip.has(p)) ? undefined : answered
-  // an untouched tab: a live leg you can send on, else one you can send on
-  const live = opts?.live
-  if (!on.length)
-    on = [reply ?? joined.find((p) => !skip?.has(p) && live?.has(p)) ?? joined.find((p) => !skip?.has(p)) ?? joined[0]]
+  const reply = answeredSendLeg(joined, opts)
+  const alone = replyAloneLeg(joined, opts)
+  if (alone) on = [alone]
+  else if (!on.length) on = [reply ?? defaultSendLeg(joined, opts)]
   else if (reply && !on.includes(reply)) on.push(reply)
   for (const p of on) out[p] = true
   return out
+}
+
+/** the tab's joined legs in the tab's order: the primaries (twitch, kick, youtube), then the extras as written */
+function joinedSendLegs(linked) {
+  return [
+    ...SEND_LEGS.filter((p) => !!linked?.[p]),
+    ...Object.keys(linked ?? {}).filter((k) => k.includes(':') && !!linked?.[k]),
+  ]
+}
+
+/** the platform a leg id belongs to (`twitch:forsen` → `twitch`) */
+function platformOfSendLeg(id) {
+  return id.split(':', 1)[0]
+}
+
+// a platform in `skip` is every leg of it; a leg key is that leg alone
+function sendLegSkipped(skip, id) {
+  return !!skip && (skip.has(id) || (id.includes(':') && skip.has(platformOfSendLeg(id))))
+}
+
+// the one leg an untouched tab sends to: a platform's first channel that is live and sendable, else sendable, else any
+// channel you can send on, else the first joined. An extra never outranks its own platform's first channel
+function defaultSendLeg(joined, opts) {
+  const heads = joined.filter((p, i) => joined.findIndex((q) => platformOfSendLeg(q) === platformOfSendLeg(p)) === i)
+  return (
+    heads.find((p) => !sendLegSkipped(opts?.skip, p) && opts?.live?.has(p)) ??
+    heads.find((p) => !sendLegSkipped(opts?.skip, p)) ??
+    joined.find((p) => !sendLegSkipped(opts?.skip, p)) ??
+    joined[0]
+  )
+}
+
+// the joined leg a reply also goes to; not when you cannot send there and another joined leg you can send on is left
+// (it steps aside and the line carries the author as an @name, replyAsideLeg)
+function answeredSendLeg(joined, opts) {
+  const p = joined.find((l) => l === opts?.replyTo)
+  return p && sendLegSkipped(opts?.skip, p) && joined.some((l) => l !== p && !sendLegSkipped(opts?.skip, l))
+    ? undefined
+    : p
+}
+
+// the one leg a reply goes to ALONE: the answered leg, when its platform has more than one channel in the tab
+function replyAloneLeg(joined, opts) {
+  const p = answeredSendLeg(joined, opts)
+  return p && joined.filter((l) => platformOfSendLeg(l) === platformOfSendLeg(p)).length > 1 ? p : undefined
 }
 
 /**
@@ -65,7 +112,7 @@ function replyLegOf(rs) {
 
 /** true when a tab has made a choice of its own (some joined leg is `true`), so its default does not apply */
 function sendLegsChosen(sendTargets, linkedPlatforms) {
-  return SEND_LEGS.some((p) => linkedPlatforms?.[p] && sendTargets?.[p] === true)
+  return joinedSendLegs(linkedPlatforms).some((p) => sendTargets?.[p] === true)
 }
 
 /**
@@ -82,22 +129,42 @@ function sendTagLegs(sendTargets, linkedPlatforms, skip, live) {
 }
 
 /**
- * The tab's choice after one platform is switched (toggleSendTarget in the shared vectors): every joined leg written
- * out, what you saw is what is kept; null when it would switch the last one off or the platform is not joined.
- * @returns {{twitch?: boolean, kick?: boolean, youtube?: boolean}|null}
+ * The tab's choice after one leg is switched (toggleSendTarget in the shared vectors): every joined leg written
+ * out, what you saw is what is kept; null when it would switch the last one off or the leg is not joined.
+ * @returns {Record<string, boolean>|null}
  */
 function nextSendTargets(sendTargets, linkedPlatforms, platform, enabled, opts) {
   if (!linkedPlatforms?.[platform]) return null
+  const joined = joinedSendLegs(linkedPlatforms)
   // a tab already chosen keeps its choice (a leg sitting out for now stays chosen); an untouched one starts from the
   // leg it was sending to
   const now = sendLegsChosen(sendTargets, linkedPlatforms)
     ? null
     : resolveSendTargets(sendTargets, linkedPlatforms, { skip: opts?.skip, live: opts?.live })
-  /** @type {{twitch?: boolean, kick?: boolean, youtube?: boolean}} */
+  /** @type {Record<string, boolean>} */
   const next = {}
-  for (const p of SEND_LEGS)
-    if (linkedPlatforms[p]) next[p] = p === platform ? enabled : now ? now[p] : sendTargets?.[p] === true
-  return SEND_LEGS.some((p) => next[p]) ? next : null
+  for (const p of joined) next[p] = p === platform ? enabled : now ? now[p] : sendTargets?.[p] === true
+  return joined.some((p) => next[p]) ? next : null
+}
+
+/**
+ * The leg the target key steps to: the next joined leg after the first one the line goes to now, in the tab's
+ * order, wrapping, passing over a leg you cannot send on. Null when nothing else can carry the line.
+ * @returns {string|null}
+ */
+function nextSendLeg(sendTargets, linkedPlatforms, opts) {
+  const joined = joinedSendLegs(linkedPlatforms)
+  if (joined.length < 2) return null
+  const now = resolveSendTargets(sendTargets, linkedPlatforms, opts)
+  const from = Math.max(
+    0,
+    joined.findIndex((p) => now[p]),
+  )
+  for (let i = 1; i <= joined.length; i++) {
+    const id = joined[(from + i) % joined.length]
+    if (!sendLegSkipped(opts?.skip, id)) return id === joined[from] ? null : id
+  }
+  return null
 }
 
 /** A click on a letter of the composer tag: that channel's sendTargets with the leg flipped, null when the last leg on would go off. */

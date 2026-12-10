@@ -161,7 +161,12 @@ describe('the list follows storage', () => {
       ...Object.keys(g),
       `${GATE}\nreturn { senderMayPing, isPingIgnored, size: () => pingIgnores.size }`,
     )(...Object.values(g))
-    return { rig, change: (v) => listeners.forEach((f) => f({ ping_ignores: { newValue: v } }, 'local')) }
+    return {
+      rig,
+      change: (v) => {
+        for (const f of listeners) f({ ping_ignores: { newValue: v } }, 'local')
+      },
+    }
   }
 
   test('read at load, then every change the background writes', async () => {

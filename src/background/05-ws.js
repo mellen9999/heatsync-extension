@@ -502,7 +502,7 @@ function pruneExpiredMutes() {
 // so there is no broadcast and no in-memory copy for an evicted worker to lose). Signed out it is this
 // browser's list; signed in it mirrors the account's (`ping_ignores_acct`), and signing in uploads what was
 // kept here first. Every read-modify-write runs through one chain so two writes never clobber each other.
-const PING_IGNORE_PLATFORMS = ['twitch', 'kick', 'youtube']
+const SW_PING_IGNORE_PLATFORMS = ['twitch', 'kick', 'youtube']
 let _pingIgnoreChain = Promise.resolve()
 let _pingIgnoreSync = null
 
@@ -511,7 +511,7 @@ function pingIgnoreKey(username, platform) {
     .toLowerCase()
     .replace(/^@/, '')
   const p = canonPlatform(platform)
-  return /^[^\s:]{1,100}$/.test(u) && PING_IGNORE_PLATFORMS.includes(p) ? `${p}:${u}` : ''
+  return /^[^\s:]{1,100}$/.test(u) && SW_PING_IGNORE_PLATFORMS.includes(p) ? `${p}:${u}` : ''
 }
 
 // raw = the stored array. The one question every ping path asks.

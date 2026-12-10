@@ -47,6 +47,7 @@ api.storage.local
   .get('ping_ignores')
   .then((s) => _readPingIgnores(s?.ping_ignores))
   .catch(() => {})
+// @ts-expect-error HsCleanup's d.ts lacks addListener, as for every other storage listener here
 cleanup.addListener(api.storage.onChanged, (changes, area) => {
   if (area === 'local' && changes.ping_ignores) _readPingIgnores(changes.ping_ignores.newValue)
 })

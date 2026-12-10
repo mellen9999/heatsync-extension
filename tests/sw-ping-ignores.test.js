@@ -10,7 +10,6 @@ afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-abc', domain: 'heatsync.org' }
 const twitchTab = tabSender(7, 'https://www.twitch.tv/kripp')
-const URL = 'https://heatsync.org/api/ping-ignores'
 
 async function boot(opts = {}) {
   const sw = await bootSw({ tabs: [{ id: 7, url: twitchTab.tab.url }], ...opts })

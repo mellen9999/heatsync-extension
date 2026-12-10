@@ -4,3 +4,4 @@
 # (tests/unit/theme-vectors.test.ts fails until you do).
 # scripts/api-contract-audit.mjs can read this to judge the copy each other client holds, as it does for the emote law.
 b84388656eab68c4e2a9e47e9942c8ffb5db978fa5b3c048aae7018475fcbbf5  2026-12-10  v1: eight presets, clamp, hs1 code
+d5d98477e3df448be9f677d4886910d3fcc142bbb44b8044d534d683f17b255d  2026-12-10  v2: text on the zebra stripe stays >= 4.5:1 (the stripe stops short of dim text: solarized's stripe moves), clamp notes also come as codes (noteCodes)

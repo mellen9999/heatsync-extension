@@ -10,6 +10,8 @@
 //   bg  luminance <= BG_MAX_LUM (0.0375): white text lands ~12:1 and red text stays >= 3:1
 //   fg  >= 7:1 on bg
 //   each accent >= 4.5:1 on bg
+// and deriveTheme holds the rest: text on the zebra stripe stays >= 4.5:1 (the stripe stops short of the text
+// before it would pass it), the dim greys keep heatsync's own contrast on their grounds.
 // It lowers the bg's brightness (hue and saturation kept) and lifts HSL lightness of text colours (hue kept).
 //
 // The default theme "heatsync" is today's ANSI palette: every derived value equals shared/brand/tokens.json
@@ -36,6 +38,8 @@ export const ACCENT_MIN_RATIO = 4.5
 export const FILL_LABEL_MIN_RATIO = 3
 /** body text on a fill or the mention row */
 export const FILL_FG_MIN_RATIO = 4.5
+/** body text on the zebra stripe: the stripe never rises past the point where the text drops under this */
+export const FG_ON_ZEBRA_MIN_RATIO = 4.5
 /** names clear this against the zebra stripe, the lighter of the two grounds they sit on */
 export const NAME_MIN_RATIO = 3
 
@@ -212,9 +216,15 @@ function pure(hex) {
   return l > 0.5 ? fromHsl(h, s, 0.5) : hex
 }
 
-/** the zebra stripe on a bg: as far above it, in luminance, as #444444 is above black */
-function zebraOn(bg) {
-  const want = luminance(bg) + luminance(ZEBRA_ON_BLACK)
+/**
+ * The zebra stripe on a bg: as far above it, in luminance, as #444444 is above black, but never so far that the
+ * text on it falls under FG_ON_ZEBRA_MIN_RATIO. Heatsync (white text) never reaches that cap, so its stripe stays
+ * #444444 exactly; a dim-text theme gets a stripe that stops short of its text.
+ */
+function zebraOn(bg, fg) {
+  const cap = (luminance(fg) + 0.05) / FG_ON_ZEBRA_MIN_RATIO - 0.05
+  const full = luminance(bg) + luminance(ZEBRA_ON_BLACK)
+  const want = Math.min(full, cap)
   const [r, g, b] = rgb(bg)
   const at = (f) => toHex(r + (255 - r) * f, g + (255 - g) * f, b + (255 - b) * f)
   let lo = 0
@@ -224,7 +234,10 @@ function zebraOn(bg) {
     if (luminance(at(mid)) < want) lo = mid
     else hi = mid
   }
-  return at(hi)
+  let out = at(hi)
+  // capped: the search lands on or just over the cap, and rounding to a byte can tip it under the ratio: step back down
+  if (want < full) for (let f = hi; contrast(fg, out) < FG_ON_ZEBRA_MIN_RATIO && f > 0; f -= 0.001) out = at(f)
+  return out
 }
 
 /** the smallest grey from `base` up that has `ratio` on `ground` (white if none) */
@@ -259,7 +272,7 @@ function idOf(b) {
 /**
  * The eight slots in, everything the UI paints out. Assumes the eight are valid #rrggbb: run clampTheme (or
  * decodeTheme) on anything a person typed. Derived values:
- *   zebra      bg + the luminance #444444 has over black
+ *   zebra      bg + the luminance #444444 has over black, held under the point where fg stops reading on it (4.5:1)
  *   dim        smallest grey not under #808080 that keeps #808080's contrast on black (5.3) on bg
  *   dimStripe  likewise, from #bcbcbc, against the zebra stripe (5.13)
  *   hoverBg/Fg reverse video: fg on bg swapped
@@ -274,7 +287,7 @@ function idOf(b) {
  */
 export function deriveTheme(base) {
   const { bg, fg, red, green, yellow, blue, magenta, cyan } = base
-  const zebra = zebraOn(bg)
+  const zebra = zebraOn(bg, fg)
   const dim = greyOn(DIM_ON_BLACK, bg, contrast(DIM_ON_BLACK, '#000000'))
   const dimStripe = greyOn(DIM_STRIPE_ON_STRIPE, zebra, contrast(DIM_STRIPE_ON_STRIPE, ZEBRA_ON_BLACK))
   /** a fill: `accent` toward the bg by k/255 of the way, backed off while `label` can't read on it */
@@ -308,6 +321,8 @@ export function deriveTheme(base) {
 
 // ---------------------------------------------------------------- clamp
 
+/** @typedef {{code: 'slot-bad'|'bg-darkened'|'fg-lightened'|'accent-lightened', slot?: Slot}} NoteCode */
+
 /** @param {Base8} b @returns {Base8} just the eight slots */
 const pick8 = (b) => Object.fromEntries(SLOTS.map((s) => [s, b[s]]))
 
@@ -317,12 +332,22 @@ const pick8 = (b) => Object.fromEntries(SLOTS.map((s) => [s, b[s]]))
  *   bg is darkened (hue + saturation kept) to luminance <= BG_MAX_LUM
  *   fg is lifted (hue kept) to FG_MIN_RATIO on the bg, each accent to ACCENT_MIN_RATIO
  * Idempotent: clamping a clamped theme changes nothing and notes nothing.
+ * Every note comes twice, index for index: `notes` the plain lowercase english line (the fallback, and what other
+ * clients without a translation table show), and `noteCodes` the same note as data so a client can translate it:
+ *   {code: 'slot-bad', slot}         the slot was not a colour, heatsync's is used
+ *   {code: 'bg-darkened'}            the background was darkened
+ *   {code: 'fg-lightened'}           the text was lightened
+ *   {code: 'accent-lightened', slot} that accent was lightened
  * @param {Partial<Base8>|null|undefined} input
- * @returns {{theme: Theme, notes: string[]}} notes are plain lowercase lines for the picker to show, in slot order
+ * @returns {{theme: Theme, notes: string[], noteCodes: NoteCode[]}} notes are plain lowercase lines for the picker to show, in slot order
  */
 export function clampTheme(input) {
   const src = input && typeof input === 'object' ? input : {}
   const notes = []
+  /** @type {NoteCode[]} */
+  const noteCodes = []
+  /** @param {string} text @param {NoteCode} nc */
+  const note = (text, nc) => { notes.push(text); noteCodes.push(nc) }
   /** @type {Record<string, string>} */
   const out = {}
   for (const s of SLOTS) {
@@ -330,21 +355,21 @@ export function clampTheme(input) {
     if (h) out[s] = h
     else {
       out[s] = PRESETS.heatsync[s]
-      notes.push(`${LABELS[s]} was not a colour, so the default is used`)
+      note(`${LABELS[s]} was not a colour, so the default is used`, { code: 'slot-bad', slot: s })
     }
   }
   const bg = darkenBg(out.bg)
-  if (bg !== out.bg) notes.push('background darkened so text stays readable')
+  if (bg !== out.bg) note('background darkened so text stays readable', { code: 'bg-darkened' })
   out.bg = bg
   const fg = liftToContrast(out.fg, bg, FG_MIN_RATIO)
-  if (fg !== out.fg) notes.push('text lightened so it reads on the background')
+  if (fg !== out.fg) note('text lightened so it reads on the background', { code: 'fg-lightened' })
   out.fg = fg
   for (const s of ACCENTS) {
     const c = liftToContrast(out[s], bg, ACCENT_MIN_RATIO)
-    if (c !== out[s]) notes.push(`${s} lightened so it reads on the background`)
+    if (c !== out[s]) note(`${s} lightened so it reads on the background`, { code: 'accent-lightened', slot: s })
     out[s] = c
   }
-  return { theme: deriveTheme(/** @type {Base8} */ (out)), notes }
+  return { theme: deriveTheme(/** @type {Base8} */ (out)), notes, noteCodes }
 }
 
 const LABELS = { bg: 'background', fg: 'text', red: 'red', green: 'green', yellow: 'yellow', blue: 'blue', magenta: 'magenta', cyan: 'cyan' }
@@ -369,6 +394,20 @@ export function encodeTheme(theme) {
   const id = idOf(/** @type {Base8} */ (b))
   if (id !== 'custom') return id
   return CODE_PREFIX + SLOTS.map((s) => b[s].slice(1)).join('.')
+}
+
+/**
+ * Is this a theme code decodeTheme would take as written: a preset id or a well-formed `hs1:` code?
+ * (decodeTheme forgives anything else by falling back to heatsync; a paste box wants to say no instead.)
+ * @param {*} code
+ * @returns {boolean}
+ */
+export function isThemeCode(code) {
+  if (typeof code !== 'string' || code.length > CODE_MAX_LEN) return false
+  const s = code.trim().toLowerCase()
+  if (Object.hasOwn(PRESETS, s)) return true
+  const parts = s.startsWith(CODE_PREFIX) ? s.slice(CODE_PREFIX.length).split('.') : []
+  return parts.length === SLOTS.length && parts.every((p) => /^[0-9a-f]{6}$/.test(p))
 }
 
 /**

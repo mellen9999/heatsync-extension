@@ -35,6 +35,7 @@
     "accentMinRatio": 4.5,
     "fillLabelMinRatio": 3,
     "fillFgMinRatio": 4.5,
+    "fgOnZebraMinRatio": 4.5,
     "nameMinRatio": 3,
     "codePrefix": "hs1:",
     "codeMaxLen": 80
@@ -752,9 +753,9 @@
         "blue": "#3094da",
         "magenta": "#dd629d",
         "cyan": "#2aa198",
-        "zebra": "#31545d",
+        "zebra": "#264a54",
         "dim": "#9a9a9a",
-        "dimStripe": "#cdcdcd",
+        "dimStripe": "#bebebe",
         "hoverBg": "#a9b4b4",
         "hoverFg": "#002b36",
         "fills": {
@@ -778,7 +779,7 @@
           "erupting": "#e56663",
           "mythic": "#e56663"
         },
-        "nameRatio": 7.670357338044749,
+        "nameRatio": 6.56983262051954,
         "vars": {
           "--bg": "#002b36",
           "--bg-elev": "#002b36",
@@ -836,12 +837,12 @@
           "--color-cyan-dim": "#2aa198",
           "--brand-cyan": "#2aa198",
           "--sel-bg": "#2aa198",
-          "--brand-zebra": "#31545d",
-          "--zebra-bg": "#31545d",
+          "--brand-zebra": "#264a54",
+          "--zebra-bg": "#264a54",
           "--brand-dim": "#9a9a9a",
           "--dim-gray": "#9a9a9a",
-          "--brand-dim-stripe": "#cdcdcd",
-          "--dim-gray-stripe": "#cdcdcd",
+          "--brand-dim-stripe": "#bebebe",
+          "--dim-gray-stripe": "#bebebe",
           "--brand-fill-olive": "#3a4925",
           "--brand-fill-purple": "#692c59",
           "--brand-fill-navy": "#0b4764",
@@ -1159,6 +1160,7 @@
         "cyan": "#8ec07c"
       },
       "notes": [],
+      "noteCodes": [],
       "theme": {
         "id": "gruvbox",
         "bg": "#282828",
@@ -1301,6 +1303,23 @@
         "red lightened so it reads on the background",
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "bg-darkened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        }
       ],
       "theme": {
         "id": "custom",
@@ -1445,6 +1464,23 @@
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background"
       ],
+      "noteCodes": [
+        {
+          "code": "bg-darkened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#363636",
@@ -1587,6 +1623,23 @@
         "red lightened so it reads on the background",
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "bg-darkened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        }
       ],
       "theme": {
         "id": "custom",
@@ -1731,6 +1784,23 @@
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background"
       ],
+      "noteCodes": [
+        {
+          "code": "bg-darkened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#383800",
@@ -1873,6 +1943,20 @@
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background"
       ],
+      "noteCodes": [
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#333333",
@@ -2013,6 +2097,11 @@
       "notes": [
         "text lightened so it reads on the background"
       ],
+      "noteCodes": [
+        {
+          "code": "fg-lightened"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#000000",
@@ -2023,7 +2112,7 @@
         "blue": "#8888ff",
         "magenta": "#ff00ff",
         "cyan": "#00ffff",
-        "zebra": "#444444",
+        "zebra": "#2e2e2e",
         "dim": "#808080",
         "dimStripe": "#bcbcbc",
         "hoverBg": "#959595",
@@ -2049,7 +2138,7 @@
           "erupting": "#ff0000",
           "mythic": "#ff0000"
         },
-        "nameRatio": 6.468325811464033,
+        "nameRatio": 4.639253498344494,
         "vars": {
           "--bg": "#000000",
           "--bg-elev": "#000000",
@@ -2107,8 +2196,8 @@
           "--color-cyan-dim": "#00ffff",
           "--brand-cyan": "#00ffff",
           "--sel-bg": "#00ffff",
-          "--brand-zebra": "#444444",
-          "--zebra-bg": "#444444",
+          "--brand-zebra": "#2e2e2e",
+          "--zebra-bg": "#2e2e2e",
           "--brand-dim": "#808080",
           "--dim-gray": "#808080",
           "--brand-dim-stripe": "#bcbcbc",
@@ -2139,6 +2228,301 @@
       }
     },
     {
+      "name": "dim text on a tinted bg (the stripe stops short of it)",
+      "input": {
+        "bg": "#002b36",
+        "fg": "#93a1a1",
+        "red": "#e56663",
+        "green": "#859900",
+        "yellow": "#b58900",
+        "blue": "#3094da",
+        "magenta": "#dd629d",
+        "cyan": "#2aa198"
+      },
+      "notes": [
+        "text lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "fg-lightened"
+        }
+      ],
+      "theme": {
+        "id": "solarized",
+        "bg": "#002b36",
+        "fg": "#a9b4b4",
+        "red": "#e56663",
+        "green": "#859900",
+        "yellow": "#b58900",
+        "blue": "#3094da",
+        "magenta": "#dd629d",
+        "cyan": "#2aa198",
+        "zebra": "#264a54",
+        "dim": "#9a9a9a",
+        "dimStripe": "#bebebe",
+        "hoverBg": "#a9b4b4",
+        "hoverFg": "#002b36",
+        "fills": {
+          "olive": "#3a4925",
+          "purple": "#692c59",
+          "navy": "#0b4764",
+          "teal": "#0c4d52",
+          "maroon": "#6e2a2d",
+          "green": "#294d25"
+        },
+        "mention": {
+          "bg": "#522a2f",
+          "stripe": "#742a2c"
+        },
+        "heat": {
+          "zero": "#9a9a9a",
+          "cold": "#a9b4b4",
+          "spark": "#a9b4b4",
+          "warm": "#b58900",
+          "hot": "#b58900",
+          "erupting": "#e56663",
+          "mythic": "#e56663"
+        },
+        "nameRatio": 6.56983262051954,
+        "vars": {
+          "--bg": "#002b36",
+          "--bg-elev": "#002b36",
+          "--bg-row": "#002b36",
+          "--hit-bg": "#002b36",
+          "--color-black": "#002b36",
+          "--brand-black": "#002b36",
+          "--color-gray-100": "#002b36",
+          "--color-gray-200": "#002b36",
+          "--color-gray-300": "#002b36",
+          "--color-input-bg": "#002b36",
+          "--color-hover": "#002b36",
+          "--hover-fg": "#002b36",
+          "--sel-fg": "#002b36",
+          "--sel-dim": "#002b36",
+          "--text": "#a9b4b4",
+          "--text-dim": "#a9b4b4",
+          "--text-muted": "#a9b4b4",
+          "--border": "#a9b4b4",
+          "--border-mid": "#a9b4b4",
+          "--border-strong": "#a9b4b4",
+          "--color-white": "#a9b4b4",
+          "--brand-white": "#a9b4b4",
+          "--color-gray-900": "#a9b4b4",
+          "--brand": "#a9b4b4",
+          "--cta-primary": "#a9b4b4",
+          "--cta-secondary": "#a9b4b4",
+          "--link": "#a9b4b4",
+          "--nav-active": "#a9b4b4",
+          "--focus-ring": "#a9b4b4",
+          "--hover-bg": "#a9b4b4",
+          "--color-red": "#e56663",
+          "--color-red-dim": "#e56663",
+          "--brand-red": "#e56663",
+          "--color-green": "#859900",
+          "--color-green-dim": "#859900",
+          "--brand-green": "#859900",
+          "--color-yellow": "#b58900",
+          "--color-yellow-dim": "#b58900",
+          "--brand-yellow": "#b58900",
+          "--gold": "#b58900",
+          "--mention": "#b58900",
+          "--announce": "#b58900",
+          "--warning": "#b58900",
+          "--heat": "#b58900",
+          "--admin": "#b58900",
+          "--color-heat": "#b58900",
+          "--color-blue": "#3094da",
+          "--color-link": "#3094da",
+          "--brand-blue": "#3094da",
+          "--color-magenta": "#dd629d",
+          "--color-magenta-dim": "#dd629d",
+          "--brand-magenta": "#dd629d",
+          "--color-cyan": "#2aa198",
+          "--color-cyan-dim": "#2aa198",
+          "--brand-cyan": "#2aa198",
+          "--sel-bg": "#2aa198",
+          "--brand-zebra": "#264a54",
+          "--zebra-bg": "#264a54",
+          "--brand-dim": "#9a9a9a",
+          "--dim-gray": "#9a9a9a",
+          "--brand-dim-stripe": "#bebebe",
+          "--dim-gray-stripe": "#bebebe",
+          "--brand-fill-olive": "#3a4925",
+          "--brand-fill-purple": "#692c59",
+          "--brand-fill-navy": "#0b4764",
+          "--brand-fill-teal": "#0c4d52",
+          "--brand-fill-maroon": "#6e2a2d",
+          "--brand-fill-green": "#294d25",
+          "--brand-fill-red": "#522a2f",
+          "--brand-fill-red-stripe": "#742a2c",
+          "--brand-label-olive": "#b58900",
+          "--brand-label-navy": "#3094da",
+          "--brand-label-teal": "#2aa198",
+          "--brand-label-purple": "#a9b4b4",
+          "--brand-label-red": "#a9b4b4",
+          "--brand-label-maroon": "#a9b4b4",
+          "--brand-label-green": "#a9b4b4",
+          "--heat-zero": "#9a9a9a",
+          "--heat-cold": "#a9b4b4",
+          "--heat-spark": "#a9b4b4",
+          "--heat-warm": "#b58900",
+          "--heat-hot": "#b58900",
+          "--heat-erupting": "#e56663",
+          "--heat-mythic": "#e56663"
+        }
+      }
+    },
+    {
+      "name": "text at the floor on the brightest bg",
+      "input": {
+        "bg": "#2a2a2a",
+        "fg": "#9a9a9a",
+        "red": "#ff0000",
+        "green": "#00ff00",
+        "yellow": "#ffff00",
+        "blue": "#8888ff",
+        "magenta": "#ff00ff",
+        "cyan": "#00ffff"
+      },
+      "notes": [
+        "text lightened so it reads on the background",
+        "red lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "fg-lightened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        }
+      ],
+      "theme": {
+        "id": "custom",
+        "bg": "#2a2a2a",
+        "fg": "#b5b5b5",
+        "red": "#ff5454",
+        "green": "#00ff00",
+        "yellow": "#ffff00",
+        "blue": "#8888ff",
+        "magenta": "#ff00ff",
+        "cyan": "#00ffff",
+        "zebra": "#474747",
+        "dim": "#9e9e9e",
+        "dimStripe": "#c1c1c1",
+        "hoverBg": "#b5b5b5",
+        "hoverFg": "#2a2a2a",
+        "fills": {
+          "olive": "#949415",
+          "purple": "#7a1a7a",
+          "navy": "#151595",
+          "teal": "#159292",
+          "maroon": "#8d1616",
+          "green": "#225122"
+        },
+        "mention": {
+          "bg": "#791a1a",
+          "stripe": "#8d1616"
+        },
+        "heat": {
+          "zero": "#9e9e9e",
+          "cold": "#b5b5b5",
+          "spark": "#b5b5b5",
+          "warm": "#ffff00",
+          "hot": "#ffff00",
+          "erupting": "#ff5454",
+          "mythic": "#ff5454"
+        },
+        "nameRatio": 6.780601059190061,
+        "vars": {
+          "--bg": "#2a2a2a",
+          "--bg-elev": "#2a2a2a",
+          "--bg-row": "#2a2a2a",
+          "--hit-bg": "#2a2a2a",
+          "--color-black": "#2a2a2a",
+          "--brand-black": "#2a2a2a",
+          "--color-gray-100": "#2a2a2a",
+          "--color-gray-200": "#2a2a2a",
+          "--color-gray-300": "#2a2a2a",
+          "--color-input-bg": "#2a2a2a",
+          "--color-hover": "#2a2a2a",
+          "--hover-fg": "#2a2a2a",
+          "--sel-fg": "#2a2a2a",
+          "--sel-dim": "#2a2a2a",
+          "--text": "#b5b5b5",
+          "--text-dim": "#b5b5b5",
+          "--text-muted": "#b5b5b5",
+          "--border": "#b5b5b5",
+          "--border-mid": "#b5b5b5",
+          "--border-strong": "#b5b5b5",
+          "--color-white": "#b5b5b5",
+          "--brand-white": "#b5b5b5",
+          "--color-gray-900": "#b5b5b5",
+          "--brand": "#b5b5b5",
+          "--cta-primary": "#b5b5b5",
+          "--cta-secondary": "#b5b5b5",
+          "--link": "#b5b5b5",
+          "--nav-active": "#b5b5b5",
+          "--focus-ring": "#b5b5b5",
+          "--hover-bg": "#b5b5b5",
+          "--color-red": "#ff5454",
+          "--color-red-dim": "#ff5454",
+          "--brand-red": "#ff5454",
+          "--color-green": "#00ff00",
+          "--color-green-dim": "#00ff00",
+          "--brand-green": "#00ff00",
+          "--color-yellow": "#ffff00",
+          "--color-yellow-dim": "#ffff00",
+          "--brand-yellow": "#ffff00",
+          "--gold": "#ffff00",
+          "--mention": "#ffff00",
+          "--announce": "#ffff00",
+          "--warning": "#ffff00",
+          "--heat": "#ffff00",
+          "--admin": "#ffff00",
+          "--color-heat": "#ffff00",
+          "--color-blue": "#8888ff",
+          "--color-link": "#8888ff",
+          "--brand-blue": "#8888ff",
+          "--color-magenta": "#ff00ff",
+          "--color-magenta-dim": "#ff00ff",
+          "--brand-magenta": "#ff00ff",
+          "--color-cyan": "#00ffff",
+          "--color-cyan-dim": "#00ffff",
+          "--brand-cyan": "#00ffff",
+          "--sel-bg": "#00ffff",
+          "--brand-zebra": "#474747",
+          "--zebra-bg": "#474747",
+          "--brand-dim": "#9e9e9e",
+          "--dim-gray": "#9e9e9e",
+          "--brand-dim-stripe": "#c1c1c1",
+          "--dim-gray-stripe": "#c1c1c1",
+          "--brand-fill-olive": "#949415",
+          "--brand-fill-purple": "#7a1a7a",
+          "--brand-fill-navy": "#151595",
+          "--brand-fill-teal": "#159292",
+          "--brand-fill-maroon": "#8d1616",
+          "--brand-fill-green": "#225122",
+          "--brand-fill-red": "#791a1a",
+          "--brand-fill-red-stripe": "#8d1616",
+          "--brand-label-olive": "#ffff00",
+          "--brand-label-navy": "#8888ff",
+          "--brand-label-teal": "#00ffff",
+          "--brand-label-purple": "#b5b5b5",
+          "--brand-label-red": "#b5b5b5",
+          "--brand-label-maroon": "#b5b5b5",
+          "--brand-label-green": "#b5b5b5",
+          "--heat-zero": "#9e9e9e",
+          "--heat-cold": "#b5b5b5",
+          "--heat-spark": "#b5b5b5",
+          "--heat-warm": "#ffff00",
+          "--heat-hot": "#ffff00",
+          "--heat-erupting": "#ff5454",
+          "--heat-mythic": "#ff5454"
+        }
+      }
+    },
+    {
       "name": "text same as bg",
       "input": {
         "bg": "#282a36",
@@ -2153,6 +2537,11 @@
       "notes": [
         "text lightened so it reads on the background"
       ],
+      "noteCodes": [
+        {
+          "code": "fg-lightened"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#282a36",
@@ -2163,9 +2552,9 @@
         "blue": "#bd93f9",
         "magenta": "#ff79c6",
         "cyan": "#8be9fd",
-        "zebra": "#4f515a",
+        "zebra": "#464752",
         "dim": "#9f9f9f",
-        "dimStripe": "#d1d1d1",
+        "dimStripe": "#c2c2c2",
         "hoverBg": "#b3b5c6",
         "hoverFg": "#282a36",
         "fills": {
@@ -2189,7 +2578,7 @@
           "erupting": "#ff5555",
           "mythic": "#ff5555"
         },
-        "nameRatio": 7.9711854686392245,
+        "nameRatio": 6.850658293720497,
         "vars": {
           "--bg": "#282a36",
           "--bg-elev": "#282a36",
@@ -2247,12 +2636,12 @@
           "--color-cyan-dim": "#8be9fd",
           "--brand-cyan": "#8be9fd",
           "--sel-bg": "#8be9fd",
-          "--brand-zebra": "#4f515a",
-          "--zebra-bg": "#4f515a",
+          "--brand-zebra": "#464752",
+          "--zebra-bg": "#464752",
           "--brand-dim": "#9f9f9f",
           "--dim-gray": "#9f9f9f",
-          "--brand-dim-stripe": "#d1d1d1",
-          "--dim-gray-stripe": "#d1d1d1",
+          "--brand-dim-stripe": "#c2c2c2",
+          "--dim-gray-stripe": "#c2c2c2",
           "--brand-fill-olive": "#858f20",
           "--brand-fill-purple": "#85185e",
           "--brand-fill-navy": "#4a1b94",
@@ -2297,6 +2686,32 @@
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background",
         "cyan lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "green"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "yellow"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "cyan"
+        }
       ],
       "theme": {
         "id": "custom",
@@ -2437,6 +2852,12 @@
       },
       "notes": [
         "blue lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        }
       ],
       "theme": {
         "id": "custom",
@@ -2585,6 +3006,38 @@
         "magenta lightened so it reads on the background",
         "cyan lightened so it reads on the background"
       ],
+      "noteCodes": [
+        {
+          "code": "bg-darkened"
+        },
+        {
+          "code": "fg-lightened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "green"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "yellow"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "cyan"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#383632",
@@ -2595,9 +3048,9 @@
         "blue": "#53a6e0",
         "magenta": "#e37fb0",
         "cyan": "#2eb1a7",
-        "zebra": "#585753",
+        "zebra": "#54534f",
         "dim": "#adadad",
-        "dimStripe": "#dadada",
+        "dimStripe": "#d3d3d3",
         "hoverBg": "#bdc8cc",
         "hoverFg": "#383632",
         "fills": {
@@ -2621,7 +3074,7 @@
           "erupting": "#ea8280",
           "mythic": "#ea8280"
         },
-        "nameRatio": 8.709378209751888,
+        "nameRatio": 8.181506396833807,
         "vars": {
           "--bg": "#383632",
           "--bg-elev": "#383632",
@@ -2679,12 +3132,12 @@
           "--color-cyan-dim": "#2eb1a7",
           "--brand-cyan": "#2eb1a7",
           "--sel-bg": "#2eb1a7",
-          "--brand-zebra": "#585753",
-          "--zebra-bg": "#585753",
+          "--brand-zebra": "#54534f",
+          "--zebra-bg": "#54534f",
           "--brand-dim": "#adadad",
           "--dim-gray": "#adadad",
-          "--brand-dim-stripe": "#dadada",
-          "--dim-gray-stripe": "#dadada",
+          "--brand-dim-stripe": "#d3d3d3",
+          "--dim-gray-stripe": "#d3d3d3",
           "--brand-fill-olive": "#5d4f25",
           "--brand-fill-purple": "#853258",
           "--brand-fill-navy": "#32546b",
@@ -2727,6 +3180,23 @@
         "red lightened so it reads on the background",
         "blue lightened so it reads on the background",
         "magenta lightened so it reads on the background"
+      ],
+      "noteCodes": [
+        {
+          "code": "bg-darkened"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "red"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "blue"
+        },
+        {
+          "code": "accent-lightened",
+          "slot": "magenta"
+        }
       ],
       "theme": {
         "id": "custom",
@@ -2870,6 +3340,20 @@
         "yellow was not a colour, so the default is used",
         "cyan was not a colour, so the default is used"
       ],
+      "noteCodes": [
+        {
+          "code": "slot-bad",
+          "slot": "green"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "yellow"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "cyan"
+        }
+      ],
       "theme": {
         "id": "heatsync",
         "bg": "#000000",
@@ -3009,6 +3493,32 @@
         "magenta was not a colour, so the default is used",
         "cyan was not a colour, so the default is used"
       ],
+      "noteCodes": [
+        {
+          "code": "slot-bad",
+          "slot": "red"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "green"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "yellow"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "blue"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "magenta"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "cyan"
+        }
+      ],
       "theme": {
         "id": "custom",
         "bg": "#101010",
@@ -3146,6 +3656,40 @@
         "blue was not a colour, so the default is used",
         "magenta was not a colour, so the default is used",
         "cyan was not a colour, so the default is used"
+      ],
+      "noteCodes": [
+        {
+          "code": "slot-bad",
+          "slot": "bg"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "fg"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "red"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "green"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "yellow"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "blue"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "magenta"
+        },
+        {
+          "code": "slot-bad",
+          "slot": "cyan"
+        }
       ],
       "theme": {
         "id": "heatsync",

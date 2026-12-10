@@ -15,18 +15,20 @@ function hsThemeSlotLabel(slot) {
   return t(`mc_theme_${slot}`)
 }
 
-/** An engine note ("red lightened so it reads on the background") in the person's language. */
-function hsThemeNoteText(note) {
-  if (note.startsWith('background darkened')) return t('mc_theme_note_bg')
-  if (note.startsWith('text lightened')) return t('mc_theme_note_fg')
-  const accent = /^(\w+) lightened/.exec(note)
-  if (accent) return t('mc_theme_note_accent', [hsThemeSlotLabel(accent[1])])
-  const bad = /^(\w+) was not a colour/.exec(note)
-  if (bad)
-    return t('mc_theme_note_bad', [
-      hsThemeSlotLabel(bad[1] === 'background' ? 'bg' : bad[1] === 'text' ? 'fg' : bad[1]),
-    ])
-  return note
+/** An engine note in the person's language: its code picks the string, the engine's english line is the fallback for a code this build does not know. */
+function hsThemeNoteText(note, code) {
+  switch (code?.code) {
+    case 'bg-darkened':
+      return t('mc_theme_note_bg')
+    case 'fg-lightened':
+      return t('mc_theme_note_fg')
+    case 'accent-lightened':
+      return t('mc_theme_note_accent', [hsThemeSlotLabel(code.slot)])
+    case 'slot-bad':
+      return t('mc_theme_note_bad', [hsThemeSlotLabel(code.slot)])
+    default:
+      return note
+  }
 }
 
 /** One tile: three lines of chat in the theme's colours. Colours are inline: they are the theme's, not the panel's. */
@@ -82,9 +84,9 @@ function themeRow(def) {
   }
 }
 
-/** Store a theme (as its code) and redraw. `notes` are the engine's lines for a pick that was adjusted. */
-function hsThemeSet(code, notes = []) {
-  hsThemeNotes = notes.map(hsThemeNoteText)
+/** Store a theme (as its code) and redraw. `notes` + `noteCodes` are the engine's lines for a pick that was adjusted. */
+function hsThemeSet(code, notes = [], noteCodes = []) {
+  hsThemeNotes = notes.map((n, i) => hsThemeNoteText(n, noteCodes[i]))
   setSetting('theme', code)
   renderSettingsTab()
 }
@@ -99,8 +101,8 @@ function hsThemeFromText(text) {
     renderSettingsTab()
     return
   }
-  const { theme, notes } = hsTheme.clampTheme(hsTheme.decodeTheme(s))
-  hsThemeSet(hsTheme.encodeTheme(theme), notes)
+  const { theme, notes, noteCodes } = hsTheme.clampTheme(hsTheme.decodeTheme(s))
+  hsThemeSet(hsTheme.encodeTheme(theme), notes, noteCodes)
 }
 
 /** A click inside the row (data-th-action). */
@@ -132,6 +134,6 @@ function themeHandleChange(el) {
   }
   const cur = hsThemeCurrent()
   const next = Object.fromEntries(hsTheme.SLOTS.map((s) => [s, s === slot ? hex : cur[s]]))
-  const { theme, notes } = hsTheme.clampTheme(next)
-  hsThemeSet(hsTheme.encodeTheme(theme), notes)
+  const { theme, notes, noteCodes } = hsTheme.clampTheme(next)
+  hsThemeSet(hsTheme.encodeTheme(theme), notes, noteCodes)
 }

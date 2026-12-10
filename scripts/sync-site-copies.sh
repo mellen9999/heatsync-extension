@@ -96,6 +96,11 @@
 # shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
 # runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
+# shared/theme.js is the colour theme engine (eight slots in, every derived colour out, the dark clamp, the hs1: code):
+# build.js embeds it in the multichat bundle as `hsTheme` (scopeSiteModule), and tests/theme-vectors.test.js runs
+# shared/themes.vectors.json against that same text. A hand-made second engine is how a theme would clamp or derive
+# differently here than on the site.
+#
 #   scripts/sync-site-copies.sh            # from ../heatsync (or $HS_SITE_DIR)
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -140,6 +145,9 @@ for pair in \
   shared/kick-leg.vectors.json:shared/kick-leg.vectors.json \
   shared/kick-leg.vectors.history:shared/kick-leg.vectors.history \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
+  shared/theme.js:shared/theme.js \
+  shared/themes.vectors.json:shared/themes.vectors.json \
+  shared/themes.vectors.history:shared/themes.vectors.history \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts
 do
   src_rel="${pair%%:*}"

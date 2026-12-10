@@ -72,6 +72,9 @@ const FILES = [
   ['shared/send-targets.vectors.json', 'shared/send-targets.vectors.json'],
   ['shared/send-limits.vectors.json', 'shared/send-limits.vectors.json'],
   ['shared/emote-ticket.vectors.json', 'shared/emote-ticket.vectors.json'],
+  ['shared/theme.js', 'shared/theme.js'],
+  ['shared/themes.vectors.json', 'shared/themes.vectors.json'],
+  ['shared/themes.vectors.history', 'shared/themes.vectors.history'],
   ['tests/helpers/emote-world.ts', 'tests/helpers/emote-world.ts'],
 ]
 

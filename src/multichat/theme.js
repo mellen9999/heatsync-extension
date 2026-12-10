@@ -24,6 +24,12 @@ function hsThemeBrandVars(theme) {
   return out
 }
 
+/** The names a theme can set, the same for every theme. Taking a theme off removes only these: other --brand-*
+ *  vars on <html> (--brand-row-pad-y, the density gutter) belong to other code. @returns {string[]} */
+function hsThemeVarNames() {
+  return Object.keys(hsThemeBrandVars(hsTheme.presetTheme(hsTheme.DEFAULT_THEME_ID)))
+}
+
 /** @returns {boolean} is this the theme the stylesheet already is */
 function hsThemeIsDefault(theme) {
   return theme.id === hsTheme.DEFAULT_THEME_ID
@@ -34,7 +40,7 @@ function hsThemeApply(code) {
   const theme = hsTheme.decodeTheme(code)
   hsThemeNow = theme
   const root = document.documentElement
-  for (const k of [...root.style]) if (k.startsWith('--brand-')) root.style.removeProperty(k)
+  for (const k of hsThemeVarNames()) root.style.removeProperty(k)
   const vars = hsThemeIsDefault(theme) ? {} : hsThemeBrandVars(theme)
   for (const k of Object.keys(vars)) root.style.setProperty(k, vars[k])
   setNameMinRatio(hsThemeIsDefault(theme) ? undefined : theme.nameRatio)

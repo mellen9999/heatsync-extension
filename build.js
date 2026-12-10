@@ -725,7 +725,7 @@ const CONTENT_SCRIPTS = [
 // The base palette every surface that is not the panel needs defined: the brand tokens (:root, generated on the
 // site) and the eight slot names over them (styles/00-slots.css). Read from those two files so there is one
 // spelling; a theme moves the --brand-* values on <html> and every --hs-* slot follows.
-const THEME_BASE_FILES = new Set(['early-layout.js', 'popup.html', 'welcome.html'])
+const THEME_BASE_FILES = new Set(['early-layout.js', 'theme-boot.js', 'popup.html', 'welcome.html'])
 function themeBaseCss() {
   const dir = join(SRC_DIR, 'multichat', 'styles')
   const css = ['01-brand-tokens.css', '00-slots.css'].map((f) => readFileSync(join(dir, f), 'utf8')).join('\n')
@@ -1426,7 +1426,7 @@ function build(browser) {
 
   // Copy other files
   for (const file of COPY_FILES) {
-    // the three that wear the theme get the base palette written in (themeBaseCss)
+    // the four that wear the theme get the base palette written in (themeBaseCss)
     if (THEME_BASE_FILES.has(file)) {
       const srcPath = handSource(file)
       if (existsSync(srcPath)) {

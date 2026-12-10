@@ -170,6 +170,7 @@
       ],
       "js": [
         "emoji-data.iso.js",
+        "theme-boot.js",
         "shared-utils.js",
         "platform-detector.js",
         "chat-injector.js",
@@ -244,6 +245,7 @@
       ],
       "js": [
         "emoji-data.iso.js",
+        "theme-boot.js",
         "shared-utils.js",
         "platform-detector.js"
       ],

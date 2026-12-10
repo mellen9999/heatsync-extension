@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const html = readFileSync(join(import.meta.dir, '..', 'chrome', 'welcome.html'), 'utf8')
-const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'))
+const css = html.slice(html.indexOf('<style'), html.indexOf('</style>'))
 // every rule whose selector list names the class
 const rulesFor = (cls) =>
   [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]

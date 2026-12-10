@@ -78,6 +78,17 @@ describe('hsThemeApply', () => {
     expect(local.hs_theme_vars).toBeUndefined()
   })
 
+  test('taking a theme off leaves the other --brand-* vars on <html> alone (the density gutter)', () => {
+    const { api, doc } = apply()
+    doc.documentElement.style.setProperty('--brand-row-pad-y', '3px')
+    api.hsThemeApply('nord')
+    expect(doc.documentElement.style.getPropertyValue('--brand-row-pad-y')).toBe('3px')
+    api.hsThemeApply('dracula')
+    api.hsThemeApply('heatsync')
+    expect(doc.documentElement.style.getPropertyValue('--brand-row-pad-y')).toBe('3px')
+    expect(brand(doc.documentElement)).toEqual(['--brand-row-pad-y'])
+  })
+
   test('a code nobody can read is heatsync, never a half theme', () => {
     const { api, doc } = apply()
     api.hsThemeApply('gruvbox')
@@ -188,6 +199,29 @@ describe('theme-boot on the extension pages', () => {
     const { root, change } = page(undefined)
     change({ '--brand-black': '#002b36' }, 'sync')
     expect(brand(root)).toEqual([])
+  })
+
+  test('writes the base palette when nothing did, once, and never over an inline copy', () => {
+    const { root } = page(undefined)
+    const base = win.document.querySelectorAll('#hs-theme-base')
+    expect(base.length).toBe(1)
+    expect(base[0].textContent).toBe('__HS_THEME_BASE__') // build.js writes the palette in
+    expect(root.style.length).toBe(0)
+    const again = makeIterable(new Window({ url: 'https://x.invalid/popup.html' }))
+    const mine = again.document.createElement('style')
+    mine.id = 'hs-theme-base'
+    again.document.head.appendChild(mine)
+    new Function('document', 'globalThis', BOOT)(again.document, { chrome: undefined })
+    expect(again.document.querySelectorAll('#hs-theme-base').length).toBe(1)
+    again.close()
+  })
+
+  test('takes off only the vars it put on: a theme change never touches --brand-row-pad-y', () => {
+    const { root, change } = page({ '--brand-black': '#1e1e2e' })
+    root.style.setProperty('--brand-row-pad-y', '3px')
+    change({ '--brand-black': '#002b36' })
+    change(undefined)
+    expect(brand(root)).toEqual(['--brand-row-pad-y'])
   })
 
   test('a bad stored value wears nothing', () => {

@@ -112,7 +112,7 @@ describe('the popup in a right-to-left language', () => {
   })
 
   test('no rule names a side: a separator on the "right" lands on the outer edge once mirrored', () => {
-    const css = /<style>([\s\S]*?)<\/style>/.exec(HTML)[1].replace(/\/\*[\s\S]*?\*\//g, '')
+    const css = /<style[^>]*>([\s\S]*?)<\/style>/.exec(HTML)[1].replace(/\/\*[\s\S]*?\*\//g, '')
     const sided = css.match(
       /\b(?:margin|padding|border)-(?:left|right)\b[^;]*;|\b(?:left|right)\s*:[^;]*;|text-align\s*:\s*(?:left|right)/g,
     )

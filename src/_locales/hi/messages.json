@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "पिंग की अनुमति दें"
+  },
+  "lib_sec_theme": {
+    "message": "थीम"
+  },
+  "mc_settings_theme": {
+    "message": "थीम"
+  },
+  "mc_settings_theme_desc": {
+    "message": "चैट के रंग: तैयार थीम या अपने आठ रंग। हमेशा गहरा, इसलिए बहुत हल्का चुनाव ठीक कर दिया जाता है"
+  },
+  "mc_theme_custom": {
+    "message": "अपना"
+  },
+  "mc_theme_code": {
+    "message": "थीम कोड"
+  },
+  "mc_theme_copy": {
+    "message": "कॉपी"
+  },
+  "mc_theme_paste": {
+    "message": "पेस्ट"
+  },
+  "mc_theme_bad": {
+    "message": "यह थीम कोड नहीं है"
+  },
+  "mc_theme_bg": {
+    "message": "पृष्ठभूमि"
+  },
+  "mc_theme_fg": {
+    "message": "टेक्स्ट"
+  },
+  "mc_theme_red": {
+    "message": "लाल"
+  },
+  "mc_theme_green": {
+    "message": "हरा"
+  },
+  "mc_theme_yellow": {
+    "message": "पीला"
+  },
+  "mc_theme_blue": {
+    "message": "नीला"
+  },
+  "mc_theme_magenta": {
+    "message": "मैजेंटा"
+  },
+  "mc_theme_cyan": {
+    "message": "सायन"
+  },
+  "mc_theme_note_bg": {
+    "message": "पृष्ठभूमि गहरी की गई ताकि टेक्स्ट पढ़ा जा सके"
+  },
+  "mc_theme_note_fg": {
+    "message": "टेक्स्ट हल्का किया गया ताकि पृष्ठभूमि पर पढ़ा जा सके"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ हल्का किया गया ताकि पृष्ठभूमि पर पढ़ा जा सके",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ रंग नहीं था, इसलिए डिफ़ॉल्ट इस्तेमाल हुआ",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

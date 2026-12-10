@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "pingelés engedése"
+  },
+  "lib_sec_theme": {
+    "message": "téma"
+  },
+  "mc_settings_theme": {
+    "message": "téma"
+  },
+  "mc_settings_theme_desc": {
+    "message": "a chat színei: kész téma vagy a saját nyolcad. mindig sötét, ezért a túl világos választás módosul"
+  },
+  "mc_theme_custom": {
+    "message": "egyéni"
+  },
+  "mc_theme_code": {
+    "message": "témakód"
+  },
+  "mc_theme_copy": {
+    "message": "másolás"
+  },
+  "mc_theme_paste": {
+    "message": "beillesztés"
+  },
+  "mc_theme_bad": {
+    "message": "nem témakód"
+  },
+  "mc_theme_bg": {
+    "message": "háttér"
+  },
+  "mc_theme_fg": {
+    "message": "szöveg"
+  },
+  "mc_theme_red": {
+    "message": "piros"
+  },
+  "mc_theme_green": {
+    "message": "zöld"
+  },
+  "mc_theme_yellow": {
+    "message": "sárga"
+  },
+  "mc_theme_blue": {
+    "message": "kék"
+  },
+  "mc_theme_magenta": {
+    "message": "bíbor"
+  },
+  "mc_theme_cyan": {
+    "message": "ciánkék"
+  },
+  "mc_theme_note_bg": {
+    "message": "a háttér sötétebb lett, hogy a szöveg olvasható maradjon"
+  },
+  "mc_theme_note_fg": {
+    "message": "a szöveg világosabb lett, hogy olvasható legyen a háttéren"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ világosabb lett, hogy olvasható legyen a háttéren",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ nem szín, ezért az alapértelmezett él",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

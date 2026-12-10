@@ -7915,5 +7915,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "allow pings"
+  },
+  "lib_sec_theme": {
+    "message": "theme"
+  },
+  "mc_settings_theme": {
+    "message": "theme"
+  },
+  "mc_settings_theme_desc": {
+    "message": "the colours of the chat: a preset or your own eight. always dark, so a pick that is too light is adjusted"
+  },
+  "mc_theme_custom": {
+    "message": "custom"
+  },
+  "mc_theme_code": {
+    "message": "theme code"
+  },
+  "mc_theme_copy": {
+    "message": "copy"
+  },
+  "mc_theme_paste": {
+    "message": "paste"
+  },
+  "mc_theme_bad": {
+    "message": "not a theme code"
+  },
+  "mc_theme_bg": {
+    "message": "background"
+  },
+  "mc_theme_fg": {
+    "message": "text"
+  },
+  "mc_theme_red": {
+    "message": "red"
+  },
+  "mc_theme_green": {
+    "message": "green"
+  },
+  "mc_theme_yellow": {
+    "message": "yellow"
+  },
+  "mc_theme_blue": {
+    "message": "blue"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyan"
+  },
+  "mc_theme_note_bg": {
+    "message": "background darkened so text stays readable"
+  },
+  "mc_theme_note_fg": {
+    "message": "text lightened so it reads on the background"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ lightened so it reads on the background",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ was not a colour, so the default is used",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

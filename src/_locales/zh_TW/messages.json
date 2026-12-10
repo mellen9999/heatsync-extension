@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "允許提醒"
+  },
+  "lib_sec_theme": {
+    "message": "主題"
+  },
+  "mc_settings_theme": {
+    "message": "主題"
+  },
+  "mc_settings_theme_desc": {
+    "message": "聊天的顏色：現成主題或你自己的八種顏色。一律為深色，過淺的選擇會被調整"
+  },
+  "mc_theme_custom": {
+    "message": "自訂"
+  },
+  "mc_theme_code": {
+    "message": "主題代碼"
+  },
+  "mc_theme_copy": {
+    "message": "複製"
+  },
+  "mc_theme_paste": {
+    "message": "貼上"
+  },
+  "mc_theme_bad": {
+    "message": "不是主題代碼"
+  },
+  "mc_theme_bg": {
+    "message": "背景"
+  },
+  "mc_theme_fg": {
+    "message": "文字"
+  },
+  "mc_theme_red": {
+    "message": "紅"
+  },
+  "mc_theme_green": {
+    "message": "綠"
+  },
+  "mc_theme_yellow": {
+    "message": "黃"
+  },
+  "mc_theme_blue": {
+    "message": "藍"
+  },
+  "mc_theme_magenta": {
+    "message": "洋紅"
+  },
+  "mc_theme_cyan": {
+    "message": "青"
+  },
+  "mc_theme_note_bg": {
+    "message": "背景已調暗，以確保文字可讀"
+  },
+  "mc_theme_note_fg": {
+    "message": "文字已調亮，以便在背景上可讀"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$已調亮，以便在背景上可讀",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$不是顏色，將使用預設值",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

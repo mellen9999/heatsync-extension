@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "permitir avisos"
+  },
+  "lib_sec_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "los colores del chat: un tema listo o tus ocho propios. siempre oscuro, así que un color demasiado claro se ajusta"
+  },
+  "mc_theme_custom": {
+    "message": "propio"
+  },
+  "mc_theme_code": {
+    "message": "código del tema"
+  },
+  "mc_theme_copy": {
+    "message": "copiar"
+  },
+  "mc_theme_paste": {
+    "message": "pegar"
+  },
+  "mc_theme_bad": {
+    "message": "no es un código de tema"
+  },
+  "mc_theme_bg": {
+    "message": "fondo"
+  },
+  "mc_theme_fg": {
+    "message": "texto"
+  },
+  "mc_theme_red": {
+    "message": "rojo"
+  },
+  "mc_theme_green": {
+    "message": "verde"
+  },
+  "mc_theme_yellow": {
+    "message": "amarillo"
+  },
+  "mc_theme_blue": {
+    "message": "azul"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cian"
+  },
+  "mc_theme_note_bg": {
+    "message": "fondo oscurecido para que el texto se lea"
+  },
+  "mc_theme_note_fg": {
+    "message": "texto aclarado para que se lea sobre el fondo"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ aclarado para que se lea sobre el fondo",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ no era un color, se usa el predeterminado",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

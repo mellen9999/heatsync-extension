@@ -88,7 +88,7 @@ function fitChatWidth(max) {
 // Shared drag-ghost style — identical across the twitch/kick/yt resize
 // handles. One spec to keep in sync (black fill, 3px white left edge, z 99998).
 const buildGhostCss = (rect, w0) =>
-  `position:fixed;top:${rect.top}px;right:0;height:${rect.height}px;width:${w0}px;background:#000000;border-left:3px solid #fff;pointer-events:none;z-index:99998;will-change:width;`
+  `position:fixed;top:${rect.top}px;right:0;height:${rect.height}px;width:${w0}px;background:var(--hs-bg);border-left:3px solid var(--hs-fg);pointer-events:none;z-index:99998;will-change:width;`
 function setupResizeHandle() {
   const rightCol = document.querySelector('.right-column.right-column--beside')
   if (!rightCol || document.getElementById('hs-mc-resize-handle')) return
@@ -494,19 +494,19 @@ function ensureChatResizeHandle() {
       // and inline-style writes on YT player wrappers thrash IMA SDK.
       ghost = document.createElement('div')
       ghost.id = 'hs-c-resize-ghost'
-      const baseStyle = 'position:fixed;background:#000000;pointer-events:none;z-index:99997;'
+      const baseStyle = 'position:fixed;background:var(--hs-bg);pointer-events:none;z-index:99997;'
       if (chatPosition === 'right') {
         ghost.style.cssText =
           baseStyle +
-          `top:${panelTop}px;right:0;height:${panelBottom - panelTop}px;width:${pendingW}px;border-left:3px solid #fff;will-change:width;`
+          `top:${panelTop}px;right:0;height:${panelBottom - panelTop}px;width:${pendingW}px;border-left:3px solid var(--hs-fg);will-change:width;`
       } else if (chatPosition === 'left') {
         ghost.style.cssText =
           baseStyle +
-          `top:${panelTop}px;left:0;height:${panelBottom - panelTop}px;width:${pendingW}px;border-right:3px solid #fff;will-change:width;`
+          `top:${panelTop}px;left:0;height:${panelBottom - panelTop}px;width:${pendingW}px;border-right:3px solid var(--hs-fg);will-change:width;`
       } else if (chatPosition === 'top') {
-        ghost.style.cssText = `${baseStyle}top:0;left:0;right:0;height:${pendingH}px;border-bottom:3px solid #fff;will-change:height;`
+        ghost.style.cssText = `${baseStyle}top:0;left:0;right:0;height:${pendingH}px;border-bottom:3px solid var(--hs-fg);will-change:height;`
       } else if (chatPosition === 'bottom') {
-        ghost.style.cssText = `${baseStyle}bottom:0;left:0;right:0;height:${pendingH}px;border-top:3px solid #fff;will-change:height;`
+        ghost.style.cssText = `${baseStyle}bottom:0;left:0;right:0;height:${pendingH}px;border-top:3px solid var(--hs-fg);will-change:height;`
       }
       document.body.appendChild(ghost)
       e.preventDefault()

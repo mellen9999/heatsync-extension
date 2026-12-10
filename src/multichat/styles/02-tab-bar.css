@@ -8,7 +8,7 @@
       flex-wrap: nowrap;
       gap: 0;
       padding: 0;
-      background: #000;
+      background: var(--hs-bg);
       border-bottom: 1px solid var(--hs-border);
       flex-shrink: 0;
       order: -1;
@@ -36,7 +36,7 @@
       padding: 2px 10px !important;
       margin-block: 0 -1px !important;
       margin-inline: 0 -1px !important;
-      background: #000 !important;
+      background: var(--hs-bg) !important;
       color: var(--hs-dim) !important;
       border: 1px solid var(--hs-border) !important;
       border-radius: 0 !important;
@@ -99,19 +99,19 @@
 
     /* Idle hover — subtle brighten */
     .hs-mc-tab:not(.active):not(.has-new):hover {
-      background: #fff !important;
-      color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
     /* New messages — activity indicator */
     .hs-mc-tab.has-new {
-      background: #000 !important;
-      color: #fff !important;
+      background: var(--hs-bg) !important;
+      color: var(--hs-fg) !important;
       border-color: var(--hs-border) !important;
     }
     /* Has-new hover */
     .hs-mc-tab.has-new:not(.active):hover {
-      background: #fff !important;
-      color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
     /* Mentions — RED (danger). A mention pings YOU personally, so on the tab it
        must outrank and read apart from the yellow stream-event / warn state
@@ -123,7 +123,7 @@
       color: var(--hs-danger) !important;
     }
     .hs-mc-tab.has-mentions:not(.active):hover {
-      background: #fff !important;
+      background: var(--hs-fg) !important;
       color: var(--hs-danger) !important;
     }
     /* Mentions and whispers are never plain-unread white: their unread colour
@@ -138,8 +138,8 @@
       color: var(--hs-reply) !important;
     }
     .hs-mc-tab.has-whispers:not(.active):hover {
-      background: #fff !important;
-      color: #00ffff !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-cyan) !important;
     }
 .hs-mc-fill-on .hs-mc-tab.active {
   font-size: 0 !important;
@@ -152,51 +152,51 @@
   font-size: 13px !important;
 }
 .hs-mc-tab.active {
-      background: #fff !important;
-      color: #000 !important;
-      border-color: #fff !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
+      border-color: var(--hs-fg) !important;
       font-weight: 400 !important;
     }
     /* Active ignores hover */
     .hs-mc-tab.active:hover {
-      background: #fff !important;
-      color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
     .hs-mc-tab.has-new.active {
-      color: #000 !important;
+      color: var(--hs-bg) !important;
     }
     /* Stream event — yellow tab text (game switch) */
     .hs-mc-tab.has-stream-event {
-      background: #000 !important;
+      background: var(--hs-bg) !important;
       color: var(--hs-warn) !important;
       border-color: var(--hs-border) !important;
     }
     .hs-mc-tab.has-stream-event:not(.active):hover {
-      background: #fff !important;
-      color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
     .hs-mc-tab.has-stream-event.active {
       /* explicit bg: .has-stream-event's #000 bg is declared LATER than
-         .active's #fff at equal specificity, so without this the combo
+         .active's var(--hs-fg) at equal specificity, so without this the combo
          painted black-on-black */
-      background: #fff !important;
-      color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
     /* "live" tab idles muted grey, but SELECTED means the white active
        highlight — everywhere, in-page and popout alike (the old in-page
        grey-through-.active doctrine left the current tab reading unselected).
        Hover matches every other tab/button: white bg, black text. */
     #hs-mc-tabbar .hs-mc-tab[data-tab="live"] {
-      background: #000 !important;
+      background: var(--hs-bg) !important;
       color: var(--hs-muted) !important;
       border-color: var(--hs-border) !important;
       font-weight: 400 !important;
     }
     #hs-mc-tabbar .hs-mc-tab[data-tab="live"]:hover,
     #hs-mc-tabbar .hs-mc-tab[data-tab="live"].active {
-      background: #fff !important;
-      color: #000 !important;
-      border-color: #fff !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
+      border-color: var(--hs-fg) !important;
     }
     /* Horizontal mode: 3 real flex sections at the top level of #hs-mc-tabbar.
        Section sizes to its content (flex 0 1 auto) so pf+util pack tight to
@@ -326,12 +326,12 @@
       background: transparent !important;
     }
     .hs-mc-util-btn:hover {
-      background: #fff !important;
-      color: #000 !important;
-      border-color: #fff !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
+      border-color: var(--hs-fg) !important;
     }
     /* Direction color-coding — an in/out whisper must be unmistakable. cyan
-       (--hs-reply, whisper accent) = came IN to you; white (--hs-brand is #fff,
+       (--hs-reply, whisper accent) = came IN to you; white (--hs-brand is var(--hs-fg),
        self) = went OUT from you. Left border scans down the column; the arrow + label
        repeat it inline. (Self rows used to dim to 0.7 opacity, which made your
        OWN sends the hardest to read — removed; direction is the signal now.) */
@@ -360,7 +360,7 @@
       margin: 0 3px;
     }
     .hs-whisper-you {
-      color: #ffffff;
+      color: var(--hs-fg);
       font-weight: 700;
     }
     .hs-dm-name {
@@ -383,28 +383,28 @@
       text-decoration: underline;
     }
     .hs-whisper-retry:hover {
-      color: #fff;
+      color: var(--hs-fg);
     }
     .hs-whisper-relogin {
       display: inline-block;
       padding: 1px 6px;
       margin-left: 4px;
-      background: #fff;
-      color: #000 !important;
+      background: var(--hs-fg);
+      color: var(--hs-bg) !important;
       border-radius: 0;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
     }
     .hs-whisper-relogin:hover {
-      background: #fff;
-      color: #000 !important;
+      background: var(--hs-fg);
+      color: var(--hs-bg) !important;
     }
     .hs-mc-bits-badge {
       display: inline-block;
       padding: 0 4px;
       margin-right: 3px;
-      background: #000000; border: 1px solid var(--hs-plat-twitch);
+      background: var(--hs-bg); border: 1px solid var(--hs-plat-twitch);
       color: var(--hs-plat-twitch);
       font-size: 13px;
       font-weight: 700;
@@ -415,10 +415,10 @@
       align-items: center;
       gap: 6px;
       padding: 4px 8px;
-      background: #000000;
-      border-bottom: 1px solid #fff;
+      background: var(--hs-bg);
+      border-bottom: 1px solid var(--hs-fg);
       font-size: 13px;
-      color: #fff;
+      color: var(--hs-fg);
     }
     #hs-mc-multistream-banner[hidden] {
       display: none;
@@ -430,8 +430,8 @@
       white-space: nowrap;
     }
     .hs-mc-multi-link {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
       border: 0;
       padding: 2px 8px;
       font-weight: 700;
@@ -439,8 +439,8 @@
       cursor: pointer;
     }
     .hs-mc-multi-link:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     /* Inline stream event notifications. Single --evt custom prop per type drives
        left-stripe color, tinted-near-black bg, and text color. Replaces the old
@@ -455,7 +455,7 @@
       font-size: 13px;
       line-height: 18px;
       border-left: 3px solid var(--evt);
-      border-bottom: 1px solid #000;
+      border-bottom: 1px solid var(--hs-bg);
       /* No tinted background. Any near-black wash reads as a muddy grey block
          where it abuts a true-black row; the 3px stripe plus saturated text
          already carry type identity at full contrast. */
@@ -464,16 +464,16 @@
     }
     .hs-mc-stream-event .hs-mc-user { text-decoration: none; font-weight: bold; }
     .hs-mc-stream-event .hs-mc-user:hover { text-decoration: underline; }
-    .hs-mc-stream-event .hs-evt-game { color: #fff; font-style: normal; }
+    .hs-mc-stream-event .hs-evt-game { color: var(--hs-fg); font-style: normal; }
     .hs-mc-stream-event.event-update  { --evt: var(--hs-warn); }
     .hs-mc-stream-event.event-online  { --evt: var(--hs-live); }
-    .hs-mc-stream-event.event-online .hs-evt-game { color: #fff; }
-    .hs-mc-stream-event.event-offline { --evt: #ffffff; }
+    .hs-mc-stream-event.event-online .hs-evt-game { color: var(--hs-fg); }
+    .hs-mc-stream-event.event-offline { --evt: var(--hs-fg); }
     .hs-mc-stream-event.event-raid    { --evt: var(--hs-plat-twitch); }
     .hs-mc-stream-event.event-hype    { --evt: var(--hs-reply); }
     .hs-mc-stream-event.event-sub     { --evt: var(--hs-ok); }
-    .hs-mc-stream-event.event-redeem  { --evt: #00ffff; }
-    .hs-mc-stream-event.event-emote   { --evt: #00ff00; }
+    .hs-mc-stream-event.event-redeem  { --evt: var(--hs-cyan); }
+    .hs-mc-stream-event.event-emote   { --evt: var(--hs-green); }
     .hs-mc-stream-event.event-pred    { --evt: var(--hs-gold); }
     .hs-mc-stream-event.event-poll    { --evt: var(--hs-info); }
     .hs-mc-stream-event.event-follow  { }
@@ -488,32 +488,32 @@
        m.scColor (inline style, set in main.js) overrides with the real per-message
        tier color from YouTube's own renderer when present. */
     .hs-mc-stream-event.event-yt-superchat    { --evt: var(--hs-gold); }
-    .hs-mc-stream-event.event-yt-supersticker { --evt: #ff0000; }
-    .hs-mc-stream-event.event-yt-membership   { --evt: #00ff00; }
-    .hs-mc-stream-event.event-yt-milestone    { --evt: #00ffff; }
-    .hs-mc-stream-event.event-yt-gift         { --evt: #ff0000; }
+    .hs-mc-stream-event.event-yt-supersticker { --evt: var(--hs-red); }
+    .hs-mc-stream-event.event-yt-membership   { --evt: var(--hs-green); }
+    .hs-mc-stream-event.event-yt-milestone    { --evt: var(--hs-cyan); }
+    .hs-mc-stream-event.event-yt-gift         { --evt: var(--hs-red); }
     /* Inline feed posts in chat timeline */
     .hs-mc-feed-inline {
       padding: 2px 8px;
       font-size: 13px;
       border-left: 3px solid var(--hs-danger);
-      border-bottom: 1px solid #000;
-      color: #fff;
+      border-bottom: 1px solid var(--hs-bg);
+      color: var(--hs-fg);
     }
     .hs-mc-feed-inline .hs-mc-ts { margin-right: 4px; }
-    .hs-mc-feed-inline .hs-feed-body { color: #fff; }
+    .hs-mc-feed-inline .hs-feed-body { color: var(--hs-fg); }
     .hs-mc-feed-inline .hs-feed-thread-link {
       color: var(--hs-mention); text-decoration: none; font-size: 13px; margin-right: 4px;
     }
     /* anything clickable in an OP/RE row inverts on hover: white bg, black text */
     .hs-mc-feed-inline .hs-feed-thread-link:hover,
     .hs-mc-feed-inline .hs-hashtag:hover,
-    .hs-mc-feed-inline .hs-mc-link:hover { background: #fff; color: #000; text-decoration: none; }
+    .hs-mc-feed-inline .hs-mc-link:hover { background: var(--hs-fg); color: var(--hs-bg); text-decoration: none; }
     .hs-mc-feed-inline .hs-mc-user:hover {
-      background: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important;
+      background: var(--hs-fg) !important; color: var(--hs-bg) !important; -webkit-text-fill-color: var(--hs-bg) !important;
     }
     .hs-mc-moment-perma { color: var(--hs-border); margin-left: 4px; text-decoration: none; }
-    .hs-mc-moment-perma:hover { background: #fff; color: #000; }
+    .hs-mc-moment-perma:hover { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-mc-dm-inline {
       border-left-color: var(--hs-mention);
     }
@@ -522,7 +522,7 @@
        itself (same treatment as a failed whisper) so a glance at the tab
        tells you it didn't go through without reading the reason. */
     .hs-mc-cmd-inline { color: var(--hs-border); }
-    .hs-mc-cmd-inline .hs-cmd-text { color: #ffffff; }
+    .hs-mc-cmd-inline .hs-cmd-text { color: var(--hs-fg); }
     .hs-mc-cmd-inline.hs-cmd-failed .hs-cmd-text { text-decoration: line-through; }
     .hs-cmd-mark.hs-cmd-pending { color: var(--hs-border); }
     .hs-cmd-mark.hs-cmd-ok { color: var(--hs-ok); }
@@ -587,7 +587,7 @@
       flex-wrap: wrap;
       gap: 0;
       padding: 0;
-      background: #000;
+      background: var(--hs-bg);
     }
     #hs-mc-subrow[hidden] { display: none; }
     .hs-mc-subcell {
@@ -595,8 +595,8 @@
       padding: 2px 10px;
       margin-block: 0 -1px;
       margin-inline: 0 -1px;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       cursor: pointer;
@@ -609,9 +609,9 @@
     .hs-mc-subcell:hover,
     .hs-mc-subcell:focus-visible,
     .hs-mc-subcell.active {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      border-color: var(--hs-fg);
       outline: none;
     }
     /* Side columns: the cells hug their content and sit ABOVE the ⚙ > :: $

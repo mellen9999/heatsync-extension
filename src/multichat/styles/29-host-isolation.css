@@ -14,7 +14,7 @@
     }
     :where(body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"])):is(button, a, div, span):focus-visible,
     :where(body > :is([id^="hs-"], [id^="heatsync"], [class^="hs-"], [class*=" hs-"], [class^="heatsync"])) :is(button, a, input, select, textarea, div, span):focus-visible {
-      outline: 1px solid #fff;
+      outline: 1px solid var(--hs-fg);
       outline-offset: -2px;
       border-radius: 0;
     }

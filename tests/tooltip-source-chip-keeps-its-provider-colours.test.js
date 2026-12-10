@@ -22,6 +22,6 @@ describe('tooltip source chip', () => {
   test('the heatsync chip is black with the brand border', () => {
     const rule =
       css.match(/\.tooltip-source\.src-heatsync,\s*#hs-emote-tooltip \.tooltip-source\.src-hs\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(rule).toContain('background: #000000')
+    expect(rule).toContain('background: var(--hs-bg)')
   })
 })

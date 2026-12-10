@@ -1,7 +1,7 @@
 
     /* Color doctrine — VT320: eight colours and nothing else —
-       #000000 #ff0000 #00ff00 #ffff00 #8888ff #ff00ff #00ffff #ffffff.
-       Emphasis is bold, underline, reverse video (#fff bg / #000 text) and
+       var(--hs-bg) var(--hs-red) var(--hs-green) var(--hs-yellow) var(--hs-blue) var(--hs-magenta) var(--hs-cyan) var(--hs-fg).
+       Emphasis is bold, underline, reverse video (var(--hs-fg) bg / var(--hs-bg) text) and
        blink for urgency. No grays, no shades, no partial opacity, no shadows,
        no gradients. Hierarchy is weight, not tone: primary text is bold,
        secondary is plain. Hover/active = reverse video.
@@ -12,39 +12,39 @@
        link · info · gold · plat-*. Platform colours appear ONLY next to a
        platform glyph/label — never as free-standing semantic color. */
     :root {
-      --hs-brand: #ffffff;    /* logo, focus, admin — CTAs are reverse video, bold */
-      --hs-heat: #ffff00;     /* heat numerals — the ladder steps via weight/reverse */
-      --hs-mention: #ffff00;  /* @-mentions, unseen-mention, search hit */
-      --hs-warn: #ffff00;     /* warn toasts, announce, NSFW */
-      --hs-ok: #00ff00;       /* success, online, toggle-on, unban */
+      --hs-brand: var(--hs-fg);    /* logo, focus, admin — CTAs are reverse video, bold */
+      --hs-heat: var(--hs-yellow);     /* heat numerals — the ladder steps via weight/reverse */
+      --hs-mention: var(--hs-yellow);  /* @-mentions, unseen-mention, search hit */
+      --hs-warn: var(--hs-yellow);     /* warn toasts, announce, NSFW */
+      --hs-ok: var(--hs-green);       /* success, online, toggle-on, unban */
       /* LIVE IS RED — the one deliberate exception to the ansi doctrine, and
          the same token the site uses (--live). Green read as KICK. */
-      --hs-live: #ff0000;
-      --hs-live-dim: #ff0000;
-      --hs-live-tint: #000000;
-      --hs-danger: #ff0000;   /* error, ban, delete, destructive */
-      --hs-reply: #00ffff;    /* reply borders, quotes, whispers, mode */
-      --hs-thread: #ff00ff;   /* OP/thread accents, raid/hype events */
-      --hs-link: #8888ff;     /* hyperlinks — blue */
-      --hs-info: #ffffff;     /* info toasts, polls, mod-grant */
-      --hs-gold: #ffff00;     /* mod/VIP, automod, bits, pinned, premium */
+      --hs-live: var(--hs-red);
+      --hs-live-dim: var(--hs-red);
+      --hs-live-tint: var(--hs-bg);
+      --hs-danger: var(--hs-red);   /* error, ban, delete, destructive */
+      --hs-reply: var(--hs-cyan);    /* reply borders, quotes, whispers, mode */
+      --hs-thread: var(--hs-magenta);   /* OP/thread accents, raid/hype events */
+      --hs-link: var(--hs-blue);     /* hyperlinks — blue */
+      --hs-info: var(--hs-fg);     /* info toasts, polls, mod-grant */
+      --hs-gold: var(--hs-yellow);     /* mod/VIP, automod, bits, pinned, premium */
       /* the dim variants ARE the full-saturation colour now */
-      --hs-danger-dim: #ff0000;
-      --hs-ok-dim: #00ff00;
-      --hs-warn-dim: #ffff00;
-      --hs-thread-dim: #ff00ff;
-      --hs-reply-dim: #00ffff;
+      --hs-danger-dim: var(--hs-red);
+      --hs-ok-dim: var(--hs-green);
+      --hs-warn-dim: var(--hs-yellow);
+      --hs-thread-dim: var(--hs-magenta);
+      --hs-reply-dim: var(--hs-cyan);
       /* tints — rows are not tinted; the border strip carries the hue */
-      --hs-danger-tint: #000000;
-      --hs-ok-tint: #000000;
-      --hs-warn-tint: #000000;
-      --hs-thread-tint: #000000;
-      --hs-reply-tint: #000000;
-      --hs-gold-tint: #000000;
-      --hs-warn-bg: #000000;
+      --hs-danger-tint: var(--hs-bg);
+      --hs-ok-tint: var(--hs-bg);
+      --hs-warn-tint: var(--hs-bg);
+      --hs-thread-tint: var(--hs-bg);
+      --hs-reply-tint: var(--hs-bg);
+      --hs-gold-tint: var(--hs-bg);
+      --hs-warn-bg: var(--hs-bg);
       /* THE MENTION SIGNAL — mirrors the site's --mention-bg (messages.css).
          A dark red FILL, no edge (mellen, 2026-10-09: "red bg and not red
-         outline"). #ff0000 itself drowns red names and red text, so the fill
+         outline"). var(--hs-red) itself drowns red names and red text, so the fill
          is the one dark red every colour still reads on. On a zebra stripe row
          it is the lighter #870000 instead of the gray stripe. */
       --hs-mention-bg: var(--brand-fill-red);
@@ -55,13 +55,13 @@
          --hs-sel bg = the KEYBOARD CURSOR is here (arrow-key/jk rows, the
          tab-mode rover). Cyan: red/green/yellow are already error/live/warn
          and magenta is the nsfw hue, so a cursor never reads as a status. */
-      --hs-sel: #00ffff;
-      --hs-sel-fg: #000;
+      --hs-sel: var(--hs-cyan);
+      --hs-sel-fg: var(--hs-bg);
       /* platform tags — scope: adjacent to a platform glyph only */
       --hs-plat-twitch: #c8a8ff;
-      --hs-plat-kick: #00ff00;
+      --hs-plat-kick: var(--hs-green);
       /* youtube is named in plain white: its red is its trade dress (the api branding rules allow only the official unmodified logo), so never red here */
-      --hs-plat-youtube: #ffffff;
+      --hs-plat-youtube: var(--hs-fg);
       --hs-plat-hs: #ff8700;
       /* moderator green: Twitch's real mod badge colour (twin of HS_MOD_GREEN in lib/palette.js) */
       --hs-mod: #00ad03;
@@ -71,10 +71,8 @@
       /* the reply-context line inside a zebra stripe row: this light gray is 5.1:1 on the stripe (the plain dim is not) */
       --hs-dim-stripe: var(--brand-dim-stripe);
       /* structural */
-      --hs-fg: #fff;
-      --hs-bg: #000;
-      --hs-muted: #ffffff;
-      --hs-border: #ffffff;
+      --hs-muted: var(--hs-fg);
+      --hs-border: var(--hs-fg);
     }
     /* Chromium auto-dark (WebContentsForceDark / android "darken websites")
        classifies per ELEMENT — the page-level color-scheme meta injected at

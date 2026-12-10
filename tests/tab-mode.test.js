@@ -277,7 +277,7 @@ describe('host-page fences', () => {
 
 describe('appearance', () => {
   test('the cursor is the keyboard invert token, never the brand orange', () => {
-    expect(PALETTE_CSS).toContain('--hs-sel: #00ffff')
+    expect(PALETTE_CSS).toContain('--hs-sel: var(--hs-cyan)')
     expect(TABBAR_CSS).toContain('background: var(--hs-sel) !important')
     expect(TABBAR_CSS).not.toContain('ff8700')
   })

@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "ping'e izin ver"
+  },
+  "lib_sec_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "sohbetin renkleri: hazır bir tema ya da kendi sekizin. her zaman koyu, bu yüzden fazla açık bir seçim düzeltilir"
+  },
+  "mc_theme_custom": {
+    "message": "özel"
+  },
+  "mc_theme_code": {
+    "message": "tema kodu"
+  },
+  "mc_theme_copy": {
+    "message": "kopyala"
+  },
+  "mc_theme_paste": {
+    "message": "yapıştır"
+  },
+  "mc_theme_bad": {
+    "message": "tema kodu değil"
+  },
+  "mc_theme_bg": {
+    "message": "arka plan"
+  },
+  "mc_theme_fg": {
+    "message": "metin"
+  },
+  "mc_theme_red": {
+    "message": "kırmızı"
+  },
+  "mc_theme_green": {
+    "message": "yeşil"
+  },
+  "mc_theme_yellow": {
+    "message": "sarı"
+  },
+  "mc_theme_blue": {
+    "message": "mavi"
+  },
+  "mc_theme_magenta": {
+    "message": "eflatun"
+  },
+  "mc_theme_cyan": {
+    "message": "camgöbeği"
+  },
+  "mc_theme_note_bg": {
+    "message": "metin okunsun diye arka plan koyulaştırıldı"
+  },
+  "mc_theme_note_fg": {
+    "message": "arka planda okunsun diye metin açıldı"
+  },
+  "mc_theme_note_accent": {
+    "message": "arka planda okunsun diye $COLOUR$ açıldı",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ bir renk değildi, varsayılan kullanılıyor",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

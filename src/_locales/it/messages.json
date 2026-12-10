@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "consenti ping"
+  },
+  "lib_sec_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "i colori della chat: un tema pronto o i tuoi otto. sempre scuro, quindi una scelta troppo chiara viene corretta"
+  },
+  "mc_theme_custom": {
+    "message": "personale"
+  },
+  "mc_theme_code": {
+    "message": "codice del tema"
+  },
+  "mc_theme_copy": {
+    "message": "copia"
+  },
+  "mc_theme_paste": {
+    "message": "incolla"
+  },
+  "mc_theme_bad": {
+    "message": "non è un codice tema"
+  },
+  "mc_theme_bg": {
+    "message": "sfondo"
+  },
+  "mc_theme_fg": {
+    "message": "testo"
+  },
+  "mc_theme_red": {
+    "message": "rosso"
+  },
+  "mc_theme_green": {
+    "message": "verde"
+  },
+  "mc_theme_yellow": {
+    "message": "giallo"
+  },
+  "mc_theme_blue": {
+    "message": "blu"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "ciano"
+  },
+  "mc_theme_note_bg": {
+    "message": "sfondo scurito perché il testo resti leggibile"
+  },
+  "mc_theme_note_fg": {
+    "message": "testo schiarito perché si legga sullo sfondo"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ schiarito perché si legga sullo sfondo",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ non era un colore, si usa quello predefinito",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

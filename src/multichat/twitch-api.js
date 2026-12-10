@@ -67,8 +67,8 @@ function renderQuickLinks() {
       label: null,
       show: true,
       items: [
-        { action: 'sub', accent: '#ff0000', icon: ICONS.sub, label: t('mc_twapi_ql_subscribe'), direct: true },
-        { action: 'popout', accent: '#ffffff', icon: ICONS.popout, label: t('popup_btn_popout'), direct: true },
+        { action: 'sub', accent: 'var(--hs-red)', icon: ICONS.sub, label: t('mc_twapi_ql_subscribe'), direct: true },
+        { action: 'popout', accent: 'var(--hs-fg)', icon: ICONS.popout, label: t('popup_btn_popout'), direct: true },
       ],
     },
     {
@@ -76,7 +76,7 @@ function renderQuickLinks() {
       show: isMod,
       items: [
         {
-          accent: '#00ffff',
+          accent: 'var(--hs-cyan)',
           icon: ICONS.shield,
           label: t('mc_twapi_ql_mod_view'),
           url: (c) => `https://www.twitch.tv/moderator/${c}`,
@@ -137,25 +137,25 @@ function renderQuickLinks() {
       show: !!ch,
       items: [
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.info,
           label: t('mc_twapi_ql_about'),
           url: (c) => `https://www.twitch.tv/${c}/about`,
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.video,
           label: t('mc_twapi_ql_videos'),
           url: (c) => `https://www.twitch.tv/${c}/videos`,
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.video,
           label: t('mc_twapi_ql_clips'),
           url: (c) => `https://www.twitch.tv/${c}/clips`,
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.calendar,
           label: t('mc_twapi_ql_schedule'),
           url: (c) => `https://www.twitch.tv/${c}/schedule`,
@@ -167,31 +167,31 @@ function renderQuickLinks() {
       show: true,
       items: [
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.gift,
           label: t('mc_twapi_ql_drops'),
           url: () => 'https://www.twitch.tv/inventory',
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.sub,
           label: t('mc_twapi_ql_my_subs'),
           url: () => 'https://www.twitch.tv/subscriptions',
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.user,
           label: t('mc_twapi_ql_following'),
           url: () => 'https://www.twitch.tv/directory/following',
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.settings,
           label: t('mc_twapi_ql_tw_settings'),
           url: () => 'https://www.twitch.tv/settings',
         },
         {
-          accent: '#ffffff',
+          accent: 'var(--hs-fg)',
           icon: ICONS.lock,
           label: t('mc_twapi_ql_privacy'),
           url: () => 'https://www.twitch.tv/settings/security',
@@ -1681,7 +1681,7 @@ function updateChatBanners(predResult, pollData) {
     const badge = document.createElement('span')
     badge.className = 'hs-mc-chat-banner-badge'
     badge.textContent = t('mc_chat_hype_level', [String(_hypeTrainActive.level || 1)])
-    badge.style.color = '#fff'
+    badge.style.color = 'var(--hs-fg)'
     row.appendChild(badge)
     banner.appendChild(row)
   }
@@ -2042,12 +2042,12 @@ function stopPredictionPoll() {
 // tags a chat message with bits>0, the `cheer<N>` token in the visible text
 // should render as the tier-appropriate cheermote + colored bits amount.
 const HS_CHEER_TIERS = [
-  { min: 100000, tier: 100000, color: '#ff0000' },
-  { min: 10000, tier: 10000, color: '#ff00ff' },
-  { min: 5000, tier: 5000, color: '#ffffff' },
-  { min: 1000, tier: 1000, color: '#00ffff' },
-  { min: 100, tier: 100, color: '#ff00ff' },
-  { min: 1, tier: 1, color: '#ffffff' },
+  { min: 100000, tier: 100000, color: 'var(--hs-red)' },
+  { min: 10000, tier: 10000, color: 'var(--hs-magenta)' },
+  { min: 5000, tier: 5000, color: 'var(--hs-fg)' },
+  { min: 1000, tier: 1000, color: 'var(--hs-cyan)' },
+  { min: 100, tier: 100, color: 'var(--hs-magenta)' },
+  { min: 1, tier: 1, color: 'var(--hs-fg)' },
 ]
 function hsCheerTier(amount) {
   for (const t of HS_CHEER_TIERS) if (amount >= t.min) return t
@@ -2332,25 +2332,25 @@ function getOwnTwitchLogin() {
 
 // Twitch IRC badge rendering
 const BADGE_STYLES = {
-  broadcaster: { label: 'LIVE', bg: '#000000', fg: '#ff0000' },
-  moderator: { label: 'MOD', bg: HS_MOD_GREEN, fg: '#ffffff' },
-  vip: { label: 'VIP', bg: '#000000', fg: '#ff00ff' },
-  subscriber: { label: 'SUB', bg: '#000000', fg: '#ff00ff' },
-  predictions: { label: 'PRED', bg: '#000000', fg: '#8888ff' },
-  premium: { label: 'PRIME', bg: '#000000', fg: '#8888ff' },
-  admin: { label: 'ADMIN', bg: '#000000', fg: '#ffff00' },
-  staff: { label: 'STAFF', bg: '#000000', fg: '#ffff00' },
-  global_mod: { label: 'GMOD', bg: '#000000', fg: '#fff' },
-  partner: { label: '✓', bg: '#000000', fg: HS_PLAT_COLORS.twitch },
-  'bits-leader': { label: 'BITS', bg: '#000000', fg: '#ffff00' },
-  'sub-gifter': { label: 'GIFT', bg: '#000000', fg: '#ff00ff' },
-  artist: { label: 'ART', bg: '#000000', fg: '#ffff00' },
-  turbo: { label: 'T+', bg: '#000000', fg: '#ff00ff' },
-  founder: { label: 'FND', bg: '#000000', fg: '#ff00ff' },
+  broadcaster: { label: 'LIVE', bg: 'var(--hs-bg)', fg: 'var(--hs-red)' },
+  moderator: { label: 'MOD', bg: HS_MOD_GREEN, fg: 'var(--hs-fg)' },
+  vip: { label: 'VIP', bg: 'var(--hs-bg)', fg: 'var(--hs-magenta)' },
+  subscriber: { label: 'SUB', bg: 'var(--hs-bg)', fg: 'var(--hs-magenta)' },
+  predictions: { label: 'PRED', bg: 'var(--hs-bg)', fg: 'var(--hs-blue)' },
+  premium: { label: 'PRIME', bg: 'var(--hs-bg)', fg: 'var(--hs-blue)' },
+  admin: { label: 'ADMIN', bg: 'var(--hs-bg)', fg: 'var(--hs-yellow)' },
+  staff: { label: 'STAFF', bg: 'var(--hs-bg)', fg: 'var(--hs-yellow)' },
+  global_mod: { label: 'GMOD', bg: 'var(--hs-bg)', fg: 'var(--hs-fg)' },
+  partner: { label: '✓', bg: 'var(--hs-bg)', fg: HS_PLAT_COLORS.twitch },
+  'bits-leader': { label: 'BITS', bg: 'var(--hs-bg)', fg: 'var(--hs-yellow)' },
+  'sub-gifter': { label: 'GIFT', bg: 'var(--hs-bg)', fg: 'var(--hs-magenta)' },
+  artist: { label: 'ART', bg: 'var(--hs-bg)', fg: 'var(--hs-yellow)' },
+  turbo: { label: 'T+', bg: 'var(--hs-bg)', fg: 'var(--hs-magenta)' },
+  founder: { label: 'FND', bg: 'var(--hs-bg)', fg: 'var(--hs-magenta)' },
   // Kick badges (underscore variants)
-  sub_gifter: { label: 'GIFT', bg: '#000000', fg: '#ff00ff' },
-  og: { label: 'OG', bg: '#000000', fg: '#00ff00' },
-  verified: { label: '✓', bg: '#000000', fg: '#00ff00' },
+  sub_gifter: { label: 'GIFT', bg: 'var(--hs-bg)', fg: 'var(--hs-magenta)' },
+  og: { label: 'OG', bg: 'var(--hs-bg)', fg: 'var(--hs-green)' },
+  verified: { label: '✓', bg: 'var(--hs-bg)', fg: 'var(--hs-green)' },
 }
 
 // Terse chip text for the `textBadges` setting, and for the involuntary text

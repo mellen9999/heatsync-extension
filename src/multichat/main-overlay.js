@@ -445,12 +445,12 @@ function createTabBar() {
       const menu = document.createElement('div')
       menu.id = 'hs-mc-ctx-menu'
       menu.style.cssText =
-        'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;'
+        'position:fixed;z-index:99999;background:var(--hs-bg);border:1px solid var(--hs-fg);border-radius:0;padding:4px 0;min-width:150px;'
       const addItem = (label, fn) => {
         const item = document.createElement('div')
         item.textContent = label
-        item.style.cssText = 'padding:6px 12px;cursor:pointer;color:#fff;'
-        item.addEventListener('mouseenter', () => (item.style.background = '#000000'), {
+        item.style.cssText = 'padding:6px 12px;cursor:pointer;color:var(--hs-fg);'
+        item.addEventListener('mouseenter', () => (item.style.background = 'var(--hs-bg)'), {
           signal: mcSignal,
         })
         item.addEventListener('mouseleave', () => (item.style.background = ''), { signal: mcSignal })
@@ -488,7 +488,7 @@ function createTabBar() {
     const menu = document.createElement('div')
     menu.id = 'hs-mc-ctx-menu'
     menu.style.cssText =
-      'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;'
+      'position:fixed;z-index:99999;background:var(--hs-bg);border:1px solid var(--hs-fg);border-radius:0;padding:4px 0;min-width:150px;'
 
     const mkItem = (label, color, fn) => {
       const item = document.createElement('div')
@@ -497,8 +497,8 @@ function createTabBar() {
       item.setAttribute('role', 'menuitem')
       item.style.cssText = `padding:6px 12px;cursor:pointer;color:${color};`
       const hot = () => {
-        item.style.background = '#ffffff'
-        item.style.color = '#000000'
+        item.style.background = 'var(--hs-fg)'
+        item.style.color = 'var(--hs-bg)'
       }
       const cold = () => {
         item.style.background = ''
@@ -530,7 +530,7 @@ function createTabBar() {
       menu.appendChild(item)
     }
 
-    mkItem(t('mc_ctx_edit'), '#fff', () => showEditChannelForm(tabId))
+    mkItem(t('mc_ctx_edit'), 'var(--hs-fg)', () => showEditChannelForm(tabId))
     mkItem(t('mc_ctx_remove'), 'var(--hs-danger)', () => removeChannel(tabId))
 
     // Append then clamp to viewport so it doesn't overflow off-screen
@@ -981,7 +981,7 @@ for (const o of _SETTINGS_BY_KEY.get('inlineNotifs').options) {
 // no such use — it is only ever your own action, injected with force:true, so
 // a toggle for it would be a pill that does nothing when flipped. Color/tag
 // live here instead of in a boolmap option nobody can meaningfully turn off.
-INLINE_NOTIF_TYPES.cmd = { tag: '[cmd]', color: '#ffffff', borderColor: '#ffffff', defaultOn: true }
+INLINE_NOTIF_TYPES.cmd = { tag: '[cmd]', color: 'var(--hs-fg)', borderColor: 'var(--hs-fg)', defaultOn: true }
 // Runtime state: { op: true, re: false, dm: false, mention: true }
 const inlineNotifs = {}
 for (const [k, v] of Object.entries(INLINE_NOTIF_TYPES)) inlineNotifs[k] = v.defaultOn

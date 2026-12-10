@@ -81,7 +81,7 @@ test('the reader of selectors sees a combinator where there is one and none wher
 })
 
 test('the gap is the same line the site draws', () => {
-  expect(CSS).toContain('.hs-filled.hs-fill-touch { border-top: var(--brand-row-gap) solid #000000; }')
+  expect(CSS).toContain('.hs-filled.hs-fill-touch { border-top: var(--brand-row-gap) solid var(--hs-bg); }')
 })
 
 const SRC = readFileSync(join(dir, 'fill-touch.js'), 'utf8')

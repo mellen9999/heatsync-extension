@@ -34,7 +34,7 @@ describe('the host-isolation rules', () => {
   })
   test('a focused one is a white ring and a square corner, not the host ring', () => {
     expect(css).toMatch(
-      /:focus-visible\s*\{\s*outline:\s*1px solid #fff;\s*outline-offset:\s*-2px;\s*border-radius:\s*0;/,
+      /:focus-visible\s*\{\s*outline:\s*1px solid var\(--hs-fg\);\s*outline-offset:\s*-2px;\s*border-radius:\s*0;/,
     )
   })
 })

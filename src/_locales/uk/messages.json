@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "дозволити пінги"
+  },
+  "lib_sec_theme": {
+    "message": "тема"
+  },
+  "mc_settings_theme": {
+    "message": "тема"
+  },
+  "mc_settings_theme_desc": {
+    "message": "кольори чату: готова тема або твої вісім. завжди темна, тому надто світлий вибір виправляється"
+  },
+  "mc_theme_custom": {
+    "message": "власна"
+  },
+  "mc_theme_code": {
+    "message": "код теми"
+  },
+  "mc_theme_copy": {
+    "message": "копіювати"
+  },
+  "mc_theme_paste": {
+    "message": "вставити"
+  },
+  "mc_theme_bad": {
+    "message": "це не код теми"
+  },
+  "mc_theme_bg": {
+    "message": "тло"
+  },
+  "mc_theme_fg": {
+    "message": "текст"
+  },
+  "mc_theme_red": {
+    "message": "червоний"
+  },
+  "mc_theme_green": {
+    "message": "зелений"
+  },
+  "mc_theme_yellow": {
+    "message": "жовтий"
+  },
+  "mc_theme_blue": {
+    "message": "синій"
+  },
+  "mc_theme_magenta": {
+    "message": "пурпуровий"
+  },
+  "mc_theme_cyan": {
+    "message": "блакитний"
+  },
+  "mc_theme_note_bg": {
+    "message": "тло затемнено, щоб текст читався"
+  },
+  "mc_theme_note_fg": {
+    "message": "текст освітлено, щоб він читався на тлі"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ освітлено, щоб він читався на тлі",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ не колір, тому береться стандартний",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=300">
   <title>heatsync</title>
   <style>
+    /*__HS_THEME_BASE__*/
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { background: #000; }
+    html, body { background: var(--hs-bg); }
     body {
       width: 300px;
-      color: #fff;
+      color: var(--hs-fg);
       font-family: monospace, 'Noto Color Emoji';
       font-size: 13px;
       line-height: 1.5;
@@ -22,7 +23,7 @@
       align-items: center;
       gap: 10px;
       padding: 14px 16px;
-      border-bottom: 1px solid #ffffff;
+      border-bottom: 1px solid var(--hs-fg);
     }
     .header img { width: 22px; height: 22px; }
     .brand { font-weight: 400; }
@@ -32,52 +33,52 @@
     .input {
       width: 100%;
       padding: 10px 12px;
-      background: #000;
-      color: #fff;
-      border: 1px solid #ffffff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       border-radius: 0;
       font-size: 13px;
       font-family: inherit;
       outline: none;
     }
-    .input::placeholder { color: #ffffff; }
+    .input::placeholder { color: var(--hs-fg); }
 
     .btn {
       width: 100%;
       margin-top: 10px;
       padding: 10px 12px;
-      background: #000;
-      color: #fff;
-      border: 1px solid #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       font-size: 13px;
       font-weight: 400;
       font-family: inherit;
       cursor: pointer;
     }
-    .btn:hover, .btn:active, .btn:focus-visible, .plat:focus-visible { background: #fff; color: #000; outline: none; }
-    .btn:disabled, .plat:disabled { background: #000; color: #808080; border-color: #444444; cursor: not-allowed; }
+    .btn:hover, .btn:active, .btn:focus-visible, .plat:focus-visible { background: var(--hs-fg); color: var(--hs-bg); outline: none; }
+    .btn:disabled, .plat:disabled { background: var(--hs-bg); color: var(--brand-dim); border-color: var(--brand-zebra); cursor: not-allowed; }
 
     .plat-pick {
       display: flex;
       margin-bottom: 10px;
-      border: 1px solid #ffffff;
+      border: 1px solid var(--hs-fg);
     }
     .plat {
       flex: 1;
       padding: 8px 0;
-      background: #000;
-      color: #ffffff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: none;
-      border-inline-end: 1px solid #ffffff;
+      border-inline-end: 1px solid var(--hs-fg);
       font-family: inherit;
       font-size: 13px;
       line-height: 1;
       cursor: pointer;
     }
     .plat:last-child { border-inline-end: none; }
-    .plat:hover { background: #fff; color: #000; }
-    .plat[aria-selected="true"], .plat[aria-pressed="true"] { background: #fff; color: #000; }
-    .site-pane { padding: 12px 16px; border-top: 1px solid #ffffff; }
+    .plat:hover { background: var(--hs-fg); color: var(--hs-bg); }
+    .plat[aria-selected="true"], .plat[aria-pressed="true"] { background: var(--hs-fg); color: var(--hs-bg); }
+    .site-pane { padding: 12px 16px; border-top: 1px solid var(--hs-fg); }
     .site-label { margin-bottom: 6px; font-size: 13px; }
 
     .detected {
@@ -91,19 +92,19 @@
     .not-signed-in {
       margin-bottom: 12px;
       padding: 10px 12px;
-      border: 1px solid #ffffff;
+      border: 1px solid var(--hs-fg);
       font-size: 13px;
       text-align: center;
     }
     .not-signed-in a {
-      color: #fff;
+      color: var(--hs-fg);
       text-decoration: underline;
     }
 
 
     .fb-pane {
       padding: 12px 16px;
-      border-top: 1px solid #ffffff;
+      border-top: 1px solid var(--hs-fg);
     }
     .fb-text {
       resize: vertical;
@@ -114,26 +115,26 @@
     .footer {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-top: 1px solid #ffffff;
+      border-top: 1px solid var(--hs-fg);
     }
     .footer a {
       min-width: 0;
       padding: 10px 12px;
-      color: #ffffff;
+      color: var(--hs-fg);
       font-size: 13px;
       text-decoration: none;
       text-align: center;
       cursor: pointer;
     }
-    .footer a:nth-child(even) { border-inline-start: 1px solid #ffffff; }
-    .footer a:nth-child(n+3) { border-top: 1px solid #ffffff; }
-    .footer a:hover { background: #fff; color: #000; }
-    .ver { padding: 6px 12px; border-top: 1px solid #fff; font-size: 13px; text-align: center; }
-    .beta { background: #fff; color: #000; padding: 0 4px; }
+    .footer a:nth-child(even) { border-inline-start: 1px solid var(--hs-fg); }
+    .footer a:nth-child(n+3) { border-top: 1px solid var(--hs-fg); }
+    .footer a:hover { background: var(--hs-fg); color: var(--hs-bg); }
+    .ver { padding: 6px 12px; border-top: 1px solid var(--hs-fg); font-size: 13px; text-align: center; }
+    .beta { background: var(--hs-fg); color: var(--hs-bg); padding: 0 4px; }
 
     .inv-line {
       padding: 5px 16px;
-      border-bottom: 1px solid #ffffff;
+      border-bottom: 1px solid var(--hs-fg);
       font-size: 13px;
       white-space: nowrap;
       overflow: hidden;
@@ -191,6 +192,7 @@
   </div>
   <div class="ver"><span id="ver-n"></span> <span class="beta">beta</span></div>
 
+  <script src="theme-boot.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

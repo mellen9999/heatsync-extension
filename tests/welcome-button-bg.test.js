@@ -20,5 +20,5 @@ const rulesFor = (cls) =>
 test('.cta-close sets its own background (it styles a <button>)', () => {
   const rules = rulesFor('.cta-close')
   expect(rules.length).toBeGreaterThan(0)
-  expect(rules.some((r) => /background:\s*#000/.test(r))).toBe(true)
+  expect(rules.some((r) => /background:\s*var\(--hs-bg\)/.test(r))).toBe(true)
 })

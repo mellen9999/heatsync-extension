@@ -11,28 +11,28 @@
       flex: 1 1 0;
       min-width: 0;
       box-sizing: border-box;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       padding: 4px 6px;
       font: inherit;
     }
     .hs-bt-input::placeholder { color: var(--hs-muted); }
-    .hs-bt-input:focus { border-color: #fff; outline: none; }
+    .hs-bt-input:focus { border-color: var(--hs-fg); outline: none; }
     .hs-bt-btn {
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       padding: 4px 10px;
       font: inherit;
       cursor: pointer;
     }
-    .hs-bt-btn:hover, .hs-bt-btn:active, .hs-bt-btn:focus-visible { background: #fff; color: #000; outline: none; }
+    .hs-bt-btn:hover, .hs-bt-btn:active, .hs-bt-btn:focus-visible { background: var(--hs-fg); color: var(--hs-bg); outline: none; }
     .hs-bt-primary { border-color: var(--hs-brand); color: var(--hs-brand); }
     .hs-bt-danger { border-color: var(--hs-danger); color: var(--hs-danger); }
-    .hs-bt-danger:hover, .hs-bt-danger:active, .hs-bt-danger:focus-visible { background: #ffffff; color: #000000; }
+    .hs-bt-danger:hover, .hs-bt-danger:active, .hs-bt-danger:focus-visible { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-bt-msg { min-height: 17px; margin-bottom: 6px; color: var(--hs-ok); }
     .hs-bt-msg.hs-bt-bad { color: var(--hs-danger); }
     .hs-bt-row {
@@ -43,11 +43,11 @@
       border: 1px solid transparent;
       cursor: pointer;
     }
-    .hs-bt-row:hover, .hs-bt-row:active { background: #fff; color: #000; }
-    .hs-bt-sel { border-color: #fff; }
+    .hs-bt-row:hover, .hs-bt-row:active { background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-bt-sel { border-color: var(--hs-fg); }
     .hs-bt-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
     .hs-bt-x { padding: 0 8px; }
     .hs-bt-confirm .hs-bt-text { color: var(--hs-danger); }
-    .hs-bt-confirm:hover .hs-bt-text, .hs-bt-confirm:active .hs-bt-text { color: #000; }
+    .hs-bt-confirm:hover .hs-bt-text, .hs-bt-confirm:active .hs-bt-text { color: var(--hs-bg); }
     .hs-bt-note { color: var(--hs-muted); padding: 8px 0; line-height: 1.6; }
     .hs-bt-hint { margin-top: 8px; color: var(--hs-muted); }

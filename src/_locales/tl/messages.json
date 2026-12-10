@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "payagan ang ping"
+  },
+  "lib_sec_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "ang mga kulay ng chat: handa nang tema o ang sarili mong walo. laging madilim, kaya inaayos ang masyadong maliwanag na pili"
+  },
+  "mc_theme_custom": {
+    "message": "custom"
+  },
+  "mc_theme_code": {
+    "message": "code ng tema"
+  },
+  "mc_theme_copy": {
+    "message": "kopyahin"
+  },
+  "mc_theme_paste": {
+    "message": "i-paste"
+  },
+  "mc_theme_bad": {
+    "message": "hindi ito code ng tema"
+  },
+  "mc_theme_bg": {
+    "message": "background"
+  },
+  "mc_theme_fg": {
+    "message": "teksto"
+  },
+  "mc_theme_red": {
+    "message": "pula"
+  },
+  "mc_theme_green": {
+    "message": "berde"
+  },
+  "mc_theme_yellow": {
+    "message": "dilaw"
+  },
+  "mc_theme_blue": {
+    "message": "asul"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyan"
+  },
+  "mc_theme_note_bg": {
+    "message": "pinadilim ang background para mabasa ang teksto"
+  },
+  "mc_theme_note_fg": {
+    "message": "pinaliwanag ang teksto para mabasa sa background"
+  },
+  "mc_theme_note_accent": {
+    "message": "pinaliwanag ang $COLOUR$ para mabasa sa background",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "hindi kulay ang $COLOUR$, kaya ang default ang gagamitin",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

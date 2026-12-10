@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "السماح بالتنبيهات"
+  },
+  "lib_sec_theme": {
+    "message": "السمة"
+  },
+  "mc_settings_theme": {
+    "message": "السمة"
+  },
+  "mc_settings_theme_desc": {
+    "message": "ألوان الدردشة: سمة جاهزة أو ألوانك الثمانية. داكنة دائمًا، لذا يُعدَّل أي لون فاتح جدًا"
+  },
+  "mc_theme_custom": {
+    "message": "مخصص"
+  },
+  "mc_theme_code": {
+    "message": "رمز السمة"
+  },
+  "mc_theme_copy": {
+    "message": "نسخ"
+  },
+  "mc_theme_paste": {
+    "message": "لصق"
+  },
+  "mc_theme_bad": {
+    "message": "ليس رمز سمة"
+  },
+  "mc_theme_bg": {
+    "message": "الخلفية"
+  },
+  "mc_theme_fg": {
+    "message": "النص"
+  },
+  "mc_theme_red": {
+    "message": "أحمر"
+  },
+  "mc_theme_green": {
+    "message": "أخضر"
+  },
+  "mc_theme_yellow": {
+    "message": "أصفر"
+  },
+  "mc_theme_blue": {
+    "message": "أزرق"
+  },
+  "mc_theme_magenta": {
+    "message": "أرجواني"
+  },
+  "mc_theme_cyan": {
+    "message": "سماوي"
+  },
+  "mc_theme_note_bg": {
+    "message": "تم تغميق الخلفية ليبقى النص مقروءًا"
+  },
+  "mc_theme_note_fg": {
+    "message": "تم تفتيح النص ليُقرأ على الخلفية"
+  },
+  "mc_theme_note_accent": {
+    "message": "تم تفتيح $COLOUR$ ليُقرأ على الخلفية",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ ليس لونًا، لذا يُستخدم الافتراضي",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

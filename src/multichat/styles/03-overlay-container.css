@@ -1,4 +1,4 @@
-    #hs-mc-container ::selection { background: #ffffff; color: #000000; }
+    #hs-mc-container ::selection { background: var(--hs-fg); color: var(--hs-bg); }
 
     /* Overlay - fills chat container (below tab bar, above input bar) */
     #hs-mc-overlay {
@@ -7,7 +7,7 @@
       left: 0;
       right: 0;
       bottom: 52px; /* Leave room for input bar */
-      background: #000;
+      background: var(--hs-bg);
       z-index: 1000;
       display: none;
       flex-direction: column;
@@ -26,7 +26,7 @@
     #hs-yt-resize-handle,
     #hs-kick-resize-handle,
     #hs-c-resize-handle {
-      background: #fff;
+      background: var(--hs-fg);
        transition: opacity 0.12s;
     }
     #hs-mc-resize-handle::before,
@@ -171,7 +171,7 @@
       cursor: pointer;
       border-inline-start: 3px solid var(--hs-brand);
       border-bottom: 1px solid var(--hs-border);
-      box-shadow: 0 2px 0 #000000;
+      box-shadow: 0 2px 0 var(--hs-bg);
     }
     .hs-mc-chat-banner-pred { border-inline-start-color: var(--hs-brand); }
     .hs-mc-chat-banner-poll { border-inline-start-color: var(--hs-reply); }
@@ -189,26 +189,26 @@
       min-width: 0;
     }
     .hs-mc-chat-banner-item:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     .hs-mc-chat-banner-item:hover * {
-      color: #000 !important;
+      color: var(--hs-bg) !important;
     }
     .hs-mc-chat-banner-pred {
-      background: #000000;
-      border-bottom: 1px solid #ffffff;
-      color: #ffffff;
+      background: var(--hs-bg);
+      border-bottom: 1px solid var(--hs-fg);
+      color: var(--hs-fg);
     }
     .hs-mc-chat-banner-poll {
-      background: #000000;
-      border-bottom: 1px solid #00ff00;
-      color: #00ff00;
+      background: var(--hs-bg);
+      border-bottom: 1px solid var(--hs-green);
+      color: var(--hs-green);
     }
     .hs-mc-chat-banner-hype {
-      background: #000000;
-      border-bottom: 1px solid #ffffff;
-      color: #ffff00;
+      background: var(--hs-bg);
+      border-bottom: 1px solid var(--hs-fg);
+      color: var(--hs-yellow);
     }
     .hs-mc-chat-banner-icon {
       font-size: 14px;
@@ -219,14 +219,14 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #fff;
+      color: var(--hs-fg);
     }
     .hs-mc-chat-banner-timer {
       font-family: monospace;
       font-size: 13px;
       font-weight: 700;
-      color: #fff;
-      background: #000000;
+      color: var(--hs-fg);
+      background: var(--hs-bg);
       padding: 1px 5px;
       border-radius: 0;
       flex-shrink: 0;
@@ -242,7 +242,7 @@
 
     /* New messages button - floats above messages.
        Yellow, not brand orange: the doctrine reserves #ff8700 for brand
-       (logo/heat/focus/admin/cta) and gives #ffff00 the mention / search-hit /
+       (logo/heat/focus/admin/cta) and gives var(--hs-yellow) the mention / search-hit /
        jump-target role. "▼ N new" is a jump target — unseen content asking to
        be jumped to — so it takes the mention token rather than a fourth
        identical yellow of its own. */
@@ -254,7 +254,7 @@
       display: none;
       align-items: center;
       gap: 4px;
-      background: #000000;
+      background: var(--hs-bg);
       color: var(--hs-mention);
       border: 1px solid var(--hs-mention);
       border-radius: 0;
@@ -270,8 +270,8 @@
       display: none !important;
     }
     #hs-mc-new-msgs:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     .hs-arrow-down {
       font-size: 13px;

@@ -13,7 +13,7 @@
       flex-direction: column;
       max-height: 50%;
       overflow-y: auto;
-      background: #000;
+      background: var(--hs-bg);
       border-bottom: 1px solid var(--hs-border);
       font-size: 13px;
       line-height: 18px;
@@ -29,8 +29,8 @@
     .hs-mc-tour-next,
     .hs-mc-tour-done {
       font: inherit;
-      color: #fff;
-      background: #000;
+      color: var(--hs-fg);
+      background: var(--hs-bg);
       border: 0;
       border-radius: 0;
       cursor: pointer;
@@ -61,7 +61,7 @@
     .hs-mc-tour-more { padding: 0; text-decoration: underline; }
     .hs-mc-tour-back,
     .hs-mc-tour-next,
-    .hs-mc-tour-done { padding: 0 8px; border: 1px solid #fff; }
+    .hs-mc-tour-done { padding: 0 8px; border: 1px solid var(--hs-fg); }
     .hs-mc-tour-next,
     .hs-mc-tour-done { font-weight: 700; }
     .hs-mc-tour-row:hover,
@@ -79,13 +79,13 @@
     .hs-mc-tour-done:hover,
     .hs-mc-tour-done:focus-visible,
     .hs-mc-tour-done:active {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
       outline: none;
     }
     .hs-mc-tour-row:hover .hs-mc-tour-state,
     .hs-mc-tour-row:focus-visible .hs-mc-tour-state,
-    .hs-mc-tour-row:active .hs-mc-tour-state { color: #000; }
+    .hs-mc-tour-row:active .hs-mc-tour-state { color: var(--hs-bg); }
 
     /* the tour's arrow: one big yellow glyph at the thing the card names. A body-level fixed node
        (never in the scroller), no motion, no shadow, never takes a click. */

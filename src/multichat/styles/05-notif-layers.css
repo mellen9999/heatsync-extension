@@ -50,15 +50,15 @@
       align-items: stretch;
       gap: 0;
       padding: 0;
-      background: #000000;
-      color: #ffffff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       font: 13px/1.35 monospace;
       /* container-type lives on the statusbar layer's notifs only (06-…css).
          On a shrink-to-fit layer (toast-stack) inline-size containment zeroes
          the content's width contribution — every toast collapsed to the 180px
          min-width and char-wrapped into a tower. */
-      border: 1px solid #ffffff;
-      border-inline-start: 3px solid var(--hs-notif-accent, #ffffff);
+      border: 1px solid var(--hs-fg);
+      border-inline-start: 3px solid var(--hs-notif-accent, var(--hs-fg));
       animation: hs-notif-fade-in 120ms ease both;
     }
     @keyframes hs-notif-fade-in {
@@ -92,29 +92,29 @@
     }
     .hs-notif-action {
       background: transparent;
-      color: #ffffff;
+      color: var(--hs-fg);
       border: none;
-      border-inline-start: 1px solid #ffffff;
+      border-inline-start: 1px solid var(--hs-fg);
       padding: 0 12px;
       font: 600 13px/1 inherit;
       cursor: pointer;
       border-radius: 0;
       white-space: nowrap;
     }
-    .hs-notif-action:hover { background: #fff; color: #000; }
-    .hs-notif-action:focus-visible { outline: 1px solid #fff; outline-offset: -2px; }
+    .hs-notif-action:hover { background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-notif-action:focus-visible { outline: 1px solid var(--hs-fg); outline-offset: -2px; }
     /* Primary reads as an actual button — bordered square chip inset from
        the segment strip, so it can't be mistaken for label text. */
     .hs-notif-action-primary {
-      color: #fff;
+      color: var(--hs-fg);
       font-weight: 700;
-      border: 1px solid #ffffff;
+      border: 1px solid var(--hs-fg);
       align-self: center;
       padding: 4px 10px;
       margin: 0 8px;
     }
     .hs-notif-action-primary:hover,
-    .hs-notif-action-primary:active { background: #fff; color: #000; }
+    .hs-notif-action-primary:active { background: var(--hs-fg); color: var(--hs-bg); }
 
     /* Toast-stack — every notif on this layer gets the toast aesthetic:
        icon prefix, level accent, click-to-dismiss cursor. Applies to the
@@ -125,10 +125,10 @@
       max-width: 100%;
       cursor: pointer;
     }
-    .hs-notif-toast-text { color: #ffffff; display: inline; }
+    .hs-notif-toast-text { color: var(--hs-fg); display: inline; }
     .hs-notif-toast-text::before {
       content: var(--hs-notif-icon, '·');
-      color: var(--hs-notif-accent, #ffffff);
+      color: var(--hs-notif-accent, var(--hs-fg));
       display: inline-block;
       width: 14px;
       margin-inline-end: 8px;
@@ -136,11 +136,11 @@
       text-align: center;
       flex: 0 0 auto;
     }
-    .hs-notif-toast-text.hs-notif-toast-success { --hs-notif-icon: '✓'; --hs-notif-accent: var(--hs-ok); color: #ffffff; }
-    .hs-notif-toast-text.hs-notif-toast-error   { --hs-notif-icon: '✕'; --hs-notif-accent: var(--hs-danger); color: #ffffff; }
-    .hs-notif-toast-text.hs-notif-toast-warn    { --hs-notif-icon: '!'; --hs-notif-accent: var(--hs-warn); color: #ffffff; }
-    .hs-notif-toast-text.hs-notif-toast-info    { --hs-notif-icon: 'i'; --hs-notif-accent: var(--hs-info); color: #ffffff; }
-    .hs-notif-toast-text.hs-notif-toast-mention { --hs-notif-icon: '@'; --hs-notif-accent: var(--hs-mention); color: #ffffff; }
+    .hs-notif-toast-text.hs-notif-toast-success { --hs-notif-icon: '✓'; --hs-notif-accent: var(--hs-ok); color: var(--hs-fg); }
+    .hs-notif-toast-text.hs-notif-toast-error   { --hs-notif-icon: '✕'; --hs-notif-accent: var(--hs-danger); color: var(--hs-fg); }
+    .hs-notif-toast-text.hs-notif-toast-warn    { --hs-notif-icon: '!'; --hs-notif-accent: var(--hs-warn); color: var(--hs-fg); }
+    .hs-notif-toast-text.hs-notif-toast-info    { --hs-notif-icon: 'i'; --hs-notif-accent: var(--hs-info); color: var(--hs-fg); }
+    .hs-notif-toast-text.hs-notif-toast-mention { --hs-notif-icon: '@'; --hs-notif-accent: var(--hs-mention); color: var(--hs-fg); }
     /* Wrapper accent strip mirrors the text level (CSS custom property
        cascades from the inner span up via :has). */
     .hs-notif:has(.hs-notif-toast-success) { --hs-notif-accent: var(--hs-ok); }
@@ -148,5 +148,5 @@
     .hs-notif:has(.hs-notif-toast-warn)    { --hs-notif-accent: var(--hs-warn); }
     .hs-notif:has(.hs-notif-toast-info)    { --hs-notif-accent: var(--hs-info); }
     .hs-notif:has(.hs-notif-toast-mention) { --hs-notif-accent: var(--hs-mention); }
-    .hs-notif-layer-toast-stack > .hs-notif .hs-notif-action-dismiss:hover { background: #ffffff; color: #000000; }
+    .hs-notif-layer-toast-stack > .hs-notif .hs-notif-action-dismiss:hover { background: var(--hs-fg); color: var(--hs-bg); }
 

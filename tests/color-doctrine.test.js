@@ -13,6 +13,9 @@ import { join, relative } from 'node:path'
  * tag — --hs-plat-hs in 00-palette.css and HS_PLAT_COLORS.heatsync in
  * lib/palette.js — so nothing else can borrow it.
  *
+ * The eight are spelled as slot vars, var(--hs-bg) var(--hs-fg) var(--hs-red)..., so a theme can move them (see
+ * the ratchet below and shared/theme.js); the hexes live in the token files only.
+ *
  * Every colour literal in a shipped source file (hex 3/4/6/8, rgb/rgba/hsl/hsla,
  * and CSS named colours in stylesheets) must be one of the eight. What is NOT
  * ours to recolour is listed below, explicitly and with the reason: user
@@ -364,6 +367,73 @@ describe('colour doctrine — 8 colours', () => {
     expect(offenders, 'off-palette colour — use one of the eight (or add a reasoned exemption)').toEqual([])
   })
 
+  // THE RATCHET. The eight are spelled as slot vars (var(--hs-bg), var(--hs-fg), var(--hs-red)...), never as a hex, so a
+  // theme moves them: shared/theme.js derives every other colour from the same eight and sets the --brand-* tokens
+  // these vars read. A raw palette hex outside the token files is a colour no theme can reach. The files below still
+  // carry some, each for a reason; the count may only go DOWN (a lower count fails too: lower the number here).
+  const SITE_OWNED = 'byte-synced from the site and not yet swept there; follows when the site mirrors its sweep'
+  const USER_COLOUR =
+    "a name colour's default or a picker value: user content, never themed (the lift reads the theme instead)"
+  const PALETTE_LITERALS = new Map([
+    ['src/multichat/styles/20-card.css', [47, SITE_OWNED]],
+    ['src/multichat/styles/21-brand-rows.css', [6, SITE_OWNED]],
+    ['src/lib/badge-catalogue.js', [8, 'the site badge catalogue, byte-synced: badge colours are data on both sides']],
+    [
+      'src/lib/palette.js',
+      [4, 'HS_PLAT_COLORS: platform marks and the name-colour default, plain data read by JS colour code'],
+    ],
+    ['src/lib/utils.js', [1, USER_COLOUR]],
+    ['src/content/content.js', [9, USER_COLOUR]],
+    ['src/lib/card-model.js', [1, 'the site card model, byte-synced']],
+    ['src/content/chat-injector.js', [3, USER_COLOUR]],
+    ['src/content/youtube-content.js', [4, USER_COLOUR]],
+    ['src/background/05-ws.js', [2, "chrome.action badge colours: the toolbar's own paint, no css"]],
+    ['src/background/09-irc.js', [5, USER_COLOUR]],
+    ['src/background/10-kick-yt.js', [1, USER_COLOUR]],
+    ['src/multichat/twitch-api.js', [11, USER_COLOUR]],
+    ['src/multichat/input.js', [11, USER_COLOUR]],
+    ['src/multichat/main-messages.js', [7, USER_COLOUR]],
+    ['src/multichat/main-state.js', [1, USER_COLOUR]],
+    ['src/multichat/main-live.js', [1, USER_COLOUR]],
+    ['src/multichat/main-tabs.js', [3, USER_COLOUR]],
+    ['src/multichat/social.js', [3, USER_COLOUR]],
+    ['src/multichat/paints.js', [3, USER_COLOUR]],
+    ['src/multichat/mod-toolbar.js', [3, USER_COLOUR]],
+    ['src/multichat/whispers.js', [2, USER_COLOUR]],
+    ['src/multichat/tooltips.js', [2, USER_COLOUR]],
+    ['src/multichat/share-callouts.js', [2, USER_COLOUR]],
+    ['src/multichat/cosmetics.js', [2, USER_COLOUR]],
+    [
+      'src/multichat/filter-rules-ui.js',
+      [4, 'the highlight colour a person picks for a filter rule: their choice, not ours'],
+    ],
+    ['src/multichat/filter-rules-legacy.js', [1, 'the same pick, the legacy default']],
+    ['src/multichat/vod-replay.js', [1, USER_COLOUR]],
+    ['src/multichat/send-mark.js', [1, USER_COLOUR]],
+    ['src/multichat/pin-bar.js', [1, USER_COLOUR]],
+    ['src/multichat/native-tap.js', [1, USER_COLOUR]],
+    ['src/multichat/mentions.js', [1, USER_COLOUR]],
+    ['src/lib/paint-authoring.js', [2, 'name-paint compiler data, byte-synced from the site']],
+  ])
+  test('the ratchet: no palette hex outside the token files, and the leftovers only go down', () => {
+    const over = []
+    const seen = new Set()
+    for (const { path, rel } of FILES) {
+      if (EXEMPT_FILES.has(rel)) continue
+      const t = code(readFileSync(path, 'utf8'), rel)
+      const n = literals(t).filter((l) => l.lit.startsWith('#') && PALETTE.has(l.hex) && !l.partial).length
+      const allowed = PALETTE_LITERALS.get(rel)?.[0] ?? 0
+      if (PALETTE_LITERALS.has(rel)) seen.add(rel)
+      if (n !== allowed)
+        over.push(
+          `${rel}: ${n} palette hex, budget ${allowed}${n > allowed ? ' — use var(--hs-bg|fg|red|green|yellow|blue|magenta|cyan)' : ' — lower the budget'}`,
+        )
+    }
+    for (const rel of PALETTE_LITERALS.keys())
+      if (!seen.has(rel) && !EXEMPT_FILES.has(rel)) over.push(`${rel}: budgeted but not a source file`)
+    expect(over).toEqual([])
+  })
+
   test('no CSS named colour outside the eight', () => {
     const offenders = []
     for (const { path, rel } of FILES) {
@@ -411,9 +481,10 @@ describe('colour doctrine — 8 colours', () => {
   test('platform tags: [T] twitch purple, [K] green, [Y] plain white (youtube red is its trade dress), [H] orange', () => {
     const css = readFileSync(join(STYLES, '00-palette.css'), 'utf8')
     const tok = (n) => css.match(new RegExp(`${n}:\\s*(#[0-9a-fA-F]+)`))?.[1].toLowerCase()
+    const slot = (n) => css.match(new RegExp(`${n}:\\s*(var\\(--hs-[a-z]+\\))`))?.[1]
     expect(tok('--hs-plat-twitch')).toBe('#c8a8ff')
-    expect(tok('--hs-plat-kick')).toBe('#00ff00')
-    expect(tok('--hs-plat-youtube')).toBe('#ffffff')
+    expect(slot('--hs-plat-kick')).toBe('var(--hs-green)') // kick and youtube are plain palette colours: the slot, so a theme moves them
+    expect(slot('--hs-plat-youtube')).toBe('var(--hs-fg)')
     expect(tok('--hs-plat-hs')).toBe('#ff8700')
     const js = readFileSync(join(ROOT, 'src', 'lib', 'palette.js'), 'utf8')
     for (const [k, v] of [

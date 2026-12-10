@@ -5,7 +5,7 @@
   align-items: flex-start;
   justify-content: center;
   min-height: 100%;
-  background: #000000;
+  background: var(--hs-bg);
 }
 .hs-iv-img {
   display: block;
@@ -27,8 +27,8 @@
   position: fixed;
   z-index: 2147483647;
   pointer-events: none;
-  background: #000000;
-  border: 1px solid #ffffff;
+  background: var(--hs-bg);
+  border: 1px solid var(--hs-fg);
 }
 #hs-img-peek img {
   display: block;
@@ -38,8 +38,8 @@
 /* a held post's peek: the same dashed-cyan box, no picture loaded */
 #hs-img-peek .hs-img-peek-held {
   padding: 2px 6px;
-  border: 2px dashed #00ffff;
-  background: #000000;
-  color: #ffffff;
+  border: 2px dashed var(--hs-cyan);
+  background: var(--hs-bg);
+  color: var(--hs-fg);
   font-size: 13px;
 }

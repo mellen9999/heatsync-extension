@@ -59,8 +59,8 @@ describe('one close glyph', () => {
 
   test('one shared css rule: white on black, reverse on hover/active, >=24px / >=40px coarse', () => {
     const css = readFileSync(join(SRC, 'multichat', 'styles', '21-x-glyph.css'), 'utf8')
-    expect(css).toMatch(/\.hs-x \{[^}]*min-width: 24px[^}]*background: #000;[^}]*color: #fff/)
-    expect(css).toMatch(/\.hs-x:hover,\s*\.hs-x:active[^{]*\{ background: #fff; color: #000/)
+    expect(css).toMatch(/\.hs-x \{[^}]*min-width: 24px[^}]*background: var\(--hs-bg\);[^}]*color: var\(--hs-fg\)/)
+    expect(css).toMatch(/\.hs-x:hover,\s*\.hs-x:active[^{]*\{ background: var\(--hs-fg\); color: var\(--hs-bg\)/)
     expect(css).toMatch(/pointer: coarse\)[\s\S]*min-width: 40px/)
   })
 

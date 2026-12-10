@@ -25,7 +25,7 @@
  */
 
 import { describe, expect, test } from 'bun:test'
-import { boostReadability } from '../src/lib/utils.js'
+import { boostReadability, getNameMinRatio } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
 const MAIN_SRC = mainSource()
@@ -54,6 +54,7 @@ const sanitizeColorSrc = sliceBetween(
 function makeSanitizeColor({ readableNamesEnabled = true, boost = boostReadability } = {}) {
   const build = new Function(
     'boostReadability',
+    'getNameMinRatio',
     `
     ${colorReDecl}
     let readableNamesEnabled = ${JSON.stringify(readableNamesEnabled)}
@@ -65,7 +66,7 @@ function makeSanitizeColor({ readableNamesEnabled = true, boost = boostReadabili
     }
     `,
   )
-  return build(boost)
+  return build(boost, getNameMinRatio)
 }
 
 describe('sanitizeColor — real regex + boost + cache (src/multichat/main.js)', () => {

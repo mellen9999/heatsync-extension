@@ -1,0 +1,84 @@
+    /* settings › display › theme (theme-ui.js). Square and dense: a tile is three lines of chat in the theme's OWN
+       colours (inline, they are data) over a name bar in the panel's. Hover, keyboard focus and the chosen tile
+       reverse the name bar, the house rule for a chosen thing. */
+    .hs-mc-setting-row.hs-th-row { flex-wrap: wrap !important; align-items: flex-start !important; }
+    .hs-th-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 4px;
+      width: 100%;
+      margin: 4px 0;
+    }
+    .hs-th-tile {
+      display: block;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid var(--hs-fg);
+      border-radius: 0;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      font: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .hs-th-prev { display: block; border-bottom: 1px solid; }
+    .hs-th-line {
+      display: block;
+      padding: 0 4px;
+      font-size: 13px;
+      line-height: 18px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .hs-th-name { display: block; padding: 1px 4px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hs-th-tile:hover .hs-th-name,
+    .hs-th-tile:focus-visible .hs-th-name,
+    .hs-th-tile:active .hs-th-name,
+    .hs-th-tile.active .hs-th-name {
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+    }
+    .hs-th-tile:focus-visible { outline: 1px solid var(--hs-fg); outline-offset: 1px; }
+    .hs-th-title { width: 100%; margin-top: 6px; font-size: 13px; font-weight: 700; }
+    .hs-th-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 4px 8px;
+      width: 100%;
+    }
+    .hs-th-slot { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 13px; }
+    .hs-th-sw { flex: 0 0 auto; width: 16px; height: 16px; border: 1px solid var(--hs-fg); box-sizing: border-box; }
+    .hs-th-slot-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hs-th-hex,
+    .hs-th-code {
+      box-sizing: border-box;
+      min-width: 0;
+      padding: 1px 4px;
+      border: 1px solid var(--hs-fg);
+      border-radius: 0;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      font: inherit;
+      font-size: 16px;
+    }
+    .hs-th-hex { flex: 0 0 auto; width: 9ch; }
+    .hs-th-hex:focus,
+    .hs-th-code:focus { outline: 1px solid var(--hs-fg); outline-offset: 1px; }
+    .hs-th-note { width: 100%; margin-top: 4px; color: var(--hs-warn); font-size: 13px; }
+    .hs-th-codebar { display: flex; gap: 4px; width: 100%; margin-top: 2px; }
+    .hs-th-code { flex: 1 1 auto; }
+    .hs-th-btn {
+      flex: 0 0 auto;
+      padding: 1px 8px;
+      border: 1px solid var(--hs-fg);
+      border-radius: 0;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .hs-th-btn:hover,
+    .hs-th-btn:focus-visible,
+    .hs-th-btn:active { background: var(--hs-fg); color: var(--hs-bg); outline: none; }

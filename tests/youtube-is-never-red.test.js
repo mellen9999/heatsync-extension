@@ -28,7 +28,7 @@ describe('youtube is never red', () => {
         .match(/--hs-plat-youtube:\s*([^;]+);/)?.[1]
         .trim()
         .toLowerCase(),
-    ).toBe('#ffffff')
+    ).toBe('var(--hs-fg)') // the fg slot: white in heatsync, whatever the theme's text colour is otherwise
     // twitch and kick keep theirs
     expect(HS_PLAT_COLORS.twitch).toBe('#c8a8ff')
     expect(HS_PLAT_COLORS.kick).toBe('#00ff00')

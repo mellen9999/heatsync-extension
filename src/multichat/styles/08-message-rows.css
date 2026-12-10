@@ -31,7 +31,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
       font-weight: 700;
       text-transform: none;
@@ -51,7 +51,7 @@
       overflow: hidden;
       max-width: 100%;
       box-sizing: border-box;
-      color: #ffffff;
+      color: var(--hs-fg);
       /* content-visibility:auto dropped 2026-07-14 — stale-paint smears
          (see 03-overlay-container.css row rule) */
       unicode-bidi: plaintext;
@@ -78,13 +78,13 @@
     .hs-mc-msg.hs-mc-reply-stack-active,
     #hs-mc-reply-stack .hs-mc-reply-stack-row,
     #hs-mc-reply-stack-down .hs-mc-reply-stack-row {
-      color: #fff;
+      color: var(--hs-fg);
     }
     /* Reply-chain stack overlay — viewport-bounded vertical stack of parent messages.
        Bottom edge butts directly against the hovered row (no border, no shadow below). */
     #hs-mc-reply-stack {
       box-sizing: border-box;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-warn-dim);
       border-bottom: none;
       z-index: 2147483647;
@@ -99,7 +99,7 @@
        it butts snug against the row (top edge meets row's content bottom). */
     #hs-mc-reply-stack-down {
       box-sizing: border-box;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-warn-dim);
       border-top: none;
       z-index: 2147483647;
@@ -134,7 +134,7 @@
        — visually rich rather than a wall of olive. */
     #hs-mc-reply-stack .hs-mc-reply-stack-row:nth-last-child(odd),
     #hs-mc-reply-stack-down .hs-mc-reply-stack-row:nth-child(odd) {
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
     }
     /* Reply-context chip on dark olive rows — dim gray reads as skip-me
        metadata against the dark bg (was black against bright olive). */
@@ -144,9 +144,9 @@
     #hs-mc-reply-stack .hs-mc-reply-stack-row .hs-mc-reply-ctx *,
     #hs-mc-reply-stack-down .hs-mc-reply-stack-row .hs-mc-reply-ctx,
     #hs-mc-reply-stack-down .hs-mc-reply-stack-row .hs-mc-reply-ctx * {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important;
-      border-left-color: #ffffff !important;
+      color: var(--hs-fg) !important;
+      -webkit-text-fill-color: var(--hs-fg) !important;
+      border-left-color: var(--hs-fg) !important;
     }
     /* A reply chip is a clickable control, so the container-wide hover gives it a
        white bg (#hs-mc-container :where([role="button"]…):hover). On the opened
@@ -158,30 +158,30 @@
     #hs-mc-reply-stack .hs-mc-reply-stack-row .hs-mc-reply-ctx:hover *,
     #hs-mc-reply-stack-down .hs-mc-reply-stack-row .hs-mc-reply-ctx:hover,
     #hs-mc-reply-stack-down .hs-mc-reply-stack-row .hs-mc-reply-ctx:hover * {
-      color: #000000 !important;
-      -webkit-text-fill-color: #000000 !important;
+      color: var(--hs-bg) !important;
+      -webkit-text-fill-color: var(--hs-bg) !important;
     }
     .hs-mc-reply-stack-chip {
       flex: 0 0 auto;
       padding: 2px 6px;
       font-size: 13px;
       font-weight: 700;
-      color: #fff;
-      background: #000;
+      color: var(--hs-fg);
+      background: var(--hs-bg);
       border-bottom: 1px solid var(--hs-warn-dim);
       cursor: pointer;
       text-align: center;
       user-select: none;
     }
     .hs-mc-reply-stack-chip:hover {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     /* Feed post-link hover preview stack */
     #hs-feed-postlink-preview {
       position: fixed;
       z-index: 2147483647;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-warn-dim);
       border-bottom: none;
       box-sizing: border-box;
@@ -197,14 +197,14 @@
       background: var(--hs-warn-bg) !important;
       box-shadow: none !important;
       margin: 0 !important;
-      border-bottom: 1px solid #ffff00;
-      color: #fff;
+      border-bottom: 1px solid var(--hs-yellow);
+      color: var(--hs-fg);
     }
     .hs-feed-postlink-preview-row:last-child {
       border-bottom: none;
     }
     .hs-feed-postlink-preview-row:nth-child(even) {
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
     }
     /* Two classes (row + linked) to out-specify the :nth-child(even) zebra rule
        so the referenced post keeps its brighter highlight instead of blending
@@ -212,13 +212,13 @@
     .hs-feed-postlink-preview-row.hs-feed-postlink-preview-linked {
       /* linked target = attention/yellow family; #555500 is one olive step
          brighter than the #2e2e08 stack rows so the row still pops */
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
       border-left: 2px solid var(--hs-mention) !important;
     }
     /* >>id hovered while its post is on screen: that row gets a yellow outline
        (inset, so nothing around it moves) instead of a popup */
     .hs-feed-msg.hs-feed-link-hl {
-      outline: 2px solid #ffff00;
+      outline: 2px solid var(--hs-yellow);
       outline-offset: -2px;
     }
     .hs-mc-feed-inline, .hs-mc-stream-event {
@@ -235,9 +235,9 @@
       position: absolute;
       top: 1px;
       right: 2px;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
-      color: #fff;
+      color: var(--hs-fg);
       font-family: var(--hs-mc-font, monospace);
       font-size: 13px;
       padding: 0 4px;
@@ -246,8 +246,8 @@
       z-index: 10;
     }
     .hs-mc-reply-btn:hover {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     /* hoverReply: ⧉ copy + ↪ reply, moved into the hovered row by hover-reply.js ([⧉][↪︎], reply far right;
        a row with no reply target keeps ⧉ alone far right). Absolute at the right edge, so no row shift; the mod
@@ -260,9 +260,9 @@
       right: 2px;
       box-sizing: border-box;
       width: 20px;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
-      color: #fff;
+      color: var(--hs-fg);
       font-family: var(--hs-mc-font, monospace);
       font-size: 13px;
       padding: 0;
@@ -278,8 +278,8 @@
     .hs-mc-hover-reply:active,
     .hs-mc-hover-copy:hover,
     .hs-mc-hover-copy:active {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     .hs-mc-msg[data-hs-hover='1'] > .hs-mod-toolbar {
       right: 42px;
@@ -308,8 +308,8 @@
       z-index: 11;
       display: inline-flex;
       align-items: stretch;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-inline-end: 0;
       font: 13px/18px var(--hs-mc-font, monospace);
@@ -323,8 +323,8 @@
       box-sizing: content-box;
       min-width: 12px;
       padding: 0 5px;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 0;
       border-inline-end: 1px solid var(--hs-border);
       font: inherit;
@@ -335,17 +335,17 @@
          toolbar's 18px line-height fills the box exactly instead. */
     }
     .hs-mod-btn:last-child { border-inline-end: 0; }
-    .hs-mod-btn:hover { background: #fff; color: #000; }
+    .hs-mod-btn:hover { background: var(--hs-fg); color: var(--hs-bg); }
     #hs-mc-reply-indicator {
       flex: 1 0 100%;
       order: -1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #000;
+      background: var(--hs-bg);
       padding: 2px 6px;
       font-size: 13px;
-      color: #fff;
+      color: var(--hs-fg);
       box-sizing: border-box;
     }
     #hs-mc-reply-indicator span {
@@ -368,13 +368,13 @@
     .hs-mc-msg.hs-mc-system:not(.hs-filled) {
       border-left: 3px solid var(--hs-plat-twitch);
       padding-left: 8px;
-      background: #000000;
+      background: var(--hs-bg);
     }
     /* a filled notice IS its label: the text runs inline in the row's own type and colour. one with its
        sender's line under it is not (no hs-row-label on the row): its event text is a label line of its own */
     .hs-mc-system.hs-filled.hs-row-label .hs-mc-system-text { display: inline; color: inherit; font-size: inherit; line-height: inherit; }
     .hs-mc-system-text {
-      color: #ffffff;
+      color: var(--hs-fg);
       font-size: 13px;
       display: block;
     }
@@ -383,31 +383,31 @@
        yellow(11)=first-seen/announcement/bits/DM/warn (attention),
        magenta(13)=raid/gift/mention/first-msg-ever (special event),
        cyan(14)=stream-hype/milestone (action-needed).
-       #fff reserved for brand chrome only (buttons, frames, drag bars). */
+       var(--hs-fg) reserved for brand chrome only (buttons, frames, drag bars). */
     /* a line you sent that did not land (send-mark.js): red rail refused, yellow rail unconfirmed */
-    .hs-mc-msg.hs-mc-send-refused     { border-left-color: #ff0000 !important; }
-    .hs-mc-msg.hs-mc-send-unconfirmed { border-left-color: #ffff00 !important; background: #000000 !important; }
-    .hs-mc-msg.hs-mc-send-unconfirmed .hs-mc-system-text { color: #ffff00; }
+    .hs-mc-msg.hs-mc-send-refused     { border-left-color: var(--hs-red) !important; }
+    .hs-mc-msg.hs-mc-send-unconfirmed { border-left-color: var(--hs-yellow) !important; background: var(--hs-bg) !important; }
+    .hs-mc-msg.hs-mc-send-unconfirmed .hs-mc-system-text { color: var(--hs-yellow); }
     .hs-mc-msg.hs-mc-notice-ban       { border-left-color: var(--hs-danger) !important; background: var(--hs-danger-tint) !important; }
     .hs-mc-msg.hs-mc-notice-ban       .hs-mc-system-text { color: var(--hs-danger); font-weight: 700; }
-    .hs-mc-msg.hs-mc-notice-timeout   { border-left-color: var(--hs-ok-dim) !important; background: #000000 !important; }
-    .hs-mc-msg.hs-mc-notice-timeout   .hs-mc-system-text { color: #00ff00; }
+    .hs-mc-msg.hs-mc-notice-timeout   { border-left-color: var(--hs-ok-dim) !important; background: var(--hs-bg) !important; }
+    .hs-mc-msg.hs-mc-notice-timeout   .hs-mc-system-text { color: var(--hs-green); }
     .hs-mc-msg.hs-mc-notice-unban     { border-left-color: var(--hs-ok) !important; background: var(--hs-ok-tint) !important; }
     .hs-mc-msg.hs-mc-notice-unban     .hs-mc-system-text { color: var(--hs-ok); font-weight: 700; }
-    .hs-mc-msg.hs-mc-notice-untimeout { border-left-color: var(--hs-ok-dim) !important; background: #000000 !important; }
-    .hs-mc-msg.hs-mc-notice-untimeout .hs-mc-system-text { color: #00ff00; }
+    .hs-mc-msg.hs-mc-notice-untimeout { border-left-color: var(--hs-ok-dim) !important; background: var(--hs-bg) !important; }
+    .hs-mc-msg.hs-mc-notice-untimeout .hs-mc-system-text { color: var(--hs-green); }
     /* Role grants (blue mod / pink VIP) */
-    .hs-mc-msg.hs-mc-notice-mod-add     { border-left-color: var(--hs-info) !important; background: #000000 !important; }
+    .hs-mc-msg.hs-mc-notice-mod-add     { border-left-color: var(--hs-info) !important; background: var(--hs-bg) !important; }
     .hs-mc-msg.hs-mc-notice-mod-add     .hs-mc-system-text { color: var(--hs-info); font-weight: 700; }
-    .hs-mc-msg.hs-mc-notice-mod-remove  { border-left-color: #ffffff !important; background: #000000 !important; }
-    .hs-mc-msg.hs-mc-notice-mod-remove  .hs-mc-system-text { color: #ffffff; }
+    .hs-mc-msg.hs-mc-notice-mod-remove  { border-left-color: var(--hs-fg) !important; background: var(--hs-bg) !important; }
+    .hs-mc-msg.hs-mc-notice-mod-remove  .hs-mc-system-text { color: var(--hs-fg); }
     .hs-mc-msg.hs-mc-notice-vip-add     { border-left-color: var(--hs-thread) !important; background: var(--hs-thread-tint) !important; }
     .hs-mc-msg.hs-mc-notice-vip-add     .hs-mc-system-text { color: var(--hs-thread); font-weight: 700; }
-    .hs-mc-msg.hs-mc-notice-vip-remove  { border-left-color: #ffffff !important; background: #000000 !important; }
-    .hs-mc-msg.hs-mc-notice-vip-remove  .hs-mc-system-text { color: #ffffff; }
+    .hs-mc-msg.hs-mc-notice-vip-remove  { border-left-color: var(--hs-fg) !important; background: var(--hs-bg) !important; }
+    .hs-mc-msg.hs-mc-notice-vip-remove  .hs-mc-system-text { color: var(--hs-fg); }
     /* Single message delete = dark red (less severe than ban) */
-    .hs-mc-msg.hs-mc-notice-delete    { border-left-color: var(--hs-danger-dim) !important; background: #000000 !important; }
-    .hs-mc-msg.hs-mc-notice-delete    .hs-mc-system-text { color: #ff0000; }
+    .hs-mc-msg.hs-mc-notice-delete    { border-left-color: var(--hs-danger-dim) !important; background: var(--hs-bg) !important; }
+    .hs-mc-msg.hs-mc-notice-delete    .hs-mc-system-text { color: var(--hs-red); }
     /* Room mode change = aqua */
     .hs-mc-msg.hs-mc-notice-mode      { border-left-color: var(--hs-reply) !important; background: var(--hs-reply-tint) !important; }
     .hs-mc-msg.hs-mc-notice-mode      .hs-mc-system-text { color: var(--hs-reply); font-weight: 700; }
@@ -419,7 +419,7 @@
     .hs-mc-msg.hs-mc-notice-announce::before {
       content: 'announce';
       color: var(--hs-warn);
-      background: #000000; border: 1px solid var(--hs-warn);
+      background: var(--hs-bg); border: 1px solid var(--hs-warn);
       font-weight: 700;
       padding: 0 4px;
       margin-right: 6px;
@@ -436,7 +436,7 @@
     .hs-mc-msg.hs-mc-user-intro::before {
       content: 'new here';
       color: var(--hs-thread);
-      background: #000000; border: 1px solid var(--hs-thread);
+      background: var(--hs-bg); border: 1px solid var(--hs-thread);
       font-weight: 700;
       padding: 0 4px;
       margin-right: 6px;
@@ -495,12 +495,12 @@
     /* visual mode (row-vim.js): the selected range is black with the cyan rail; the cursor row stays the invert */
     .hs-mc-msg.hs-mc-row-selected:not(.hs-mc-row-cursor),
     .hs-feed-msg.hs-mc-row-selected:not(.hs-mc-row-cursor) {
-      background: #000000 !important;
-      box-shadow: inset 3px 0 0 #00ffff !important;
+      background: var(--hs-bg) !important;
+      box-shadow: inset 3px 0 0 var(--hs-cyan) !important;
     }
     /* hint labels: reverse video, square; the letters already typed are underlined */
     #hs-hint-layer { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
-    .hs-hint { position: absolute; padding: 1px 3px; background: #ffffff; color: #000000; border: 1px solid #000000; border-radius: 0; font: 700 13px/1 monospace; text-transform: lowercase; white-space: nowrap; }
+    .hs-hint { position: absolute; padding: 1px 3px; background: var(--hs-fg); color: var(--hs-bg); border: 1px solid var(--hs-bg); border-radius: 0; font: 700 13px/1 monospace; text-transform: lowercase; white-space: nowrap; }
     .hs-hint .hs-hint-typed { text-decoration: underline; }
     .hs-mc-row-cursor *,
     .hs-mc-row-cursor *::before,
@@ -540,7 +540,7 @@
     .hs-mc-msg.hs-mc-automod.hs-mc-automod-resolved { }
     .hs-mc-automod-badge {
       display: inline-block;
-      background: #000000; border: 1px solid var(--hs-gold);
+      background: var(--hs-bg); border: 1px solid var(--hs-gold);
       color: var(--hs-gold);
       font-weight: 700;
       font-size: 13px;
@@ -552,7 +552,7 @@
       display: inline-block;
       color: var(--hs-gold);
       font-size: 13px;
-      background: #000000;
+      background: var(--hs-bg);
       padding: 0 4px;
     }
     .hs-mc-automod-body {
@@ -560,12 +560,12 @@
       font-size: 13px;
       word-break: break-word;
     }
-    .hs-mc-automod-sender { font-weight: 700; color: #fff; }
-    .hs-mc-automod-text { color: #ffffff; }
+    .hs-mc-automod-sender { font-weight: 700; color: var(--hs-fg); }
+    .hs-mc-automod-text { color: var(--hs-fg); }
     .hs-mc-automod-actions { margin-top: 4px; display: flex; align-items: center; gap: 6px; }
     /* a black cutout on the filled row, no outline; the word wears its meaning's colour */
     .hs-mc-automod-btn {
-      background: #000;
+      background: var(--hs-bg);
       color: var(--hs-ok);
       border: 0;
       font: 13px/18px monospace;
@@ -576,10 +576,10 @@
     .hs-mc-automod-deny { color: var(--hs-danger); }
     .hs-mc-automod-btn:hover,
     .hs-mc-automod-btn:active,
-    .hs-mc-automod-btn:focus-visible { background: #fff; color: #000; outline: none; }
+    .hs-mc-automod-btn:focus-visible { background: var(--hs-fg); color: var(--hs-bg); outline: none; }
     @media (pointer: coarse) { .hs-mc-automod-btn { min-height: 32px; padding: 0 12px; } }
     .hs-mc-automod-status { font-size: 13px; color: var(--hs-gold); }
-    .hs-mc-automod-status.hs-mc-automod-err { color: var(--hs-danger); background: #000000; padding: 0 4px; }
+    .hs-mc-automod-status.hs-mc-automod-err { color: var(--hs-danger); background: var(--hs-bg); padding: 0 4px; }
     .hs-mc-redeem-label {
       color: var(--hs-plat-twitch);
       font-size: 13px;
@@ -591,7 +591,7 @@
        words are one signal instead of two: the colour stays for scanning a fast
        chat, the words are there the first time you meet it. */
     .hs-mc-first-label {
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
       font-style: normal;
       font-weight: 700;
@@ -618,11 +618,11 @@
       user-select: none;
     }
     .hs-mc-msg:not(.hs-mc-reply-stack-active) .hs-mc-reply-ctx:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     .hs-mc-msg:not(.hs-mc-reply-stack-active) .hs-mc-reply-ctx:hover .hs-mc-reply-user {
-      color: #000;
+      color: var(--hs-bg);
     }
     .hs-mc-reply-user {
       color: var(--hs-muted);
@@ -642,13 +642,13 @@
        message body) — inline user colors override naturally. No star-cascade
        so colored names breathe. */
     .hs-mc-msg.mention {
-      color: #fff;
+      color: var(--hs-fg);
     }
     /* Channel tag — dim gray reads as skip-me metadata against the dark bg. */
     .hs-mc-msg.mention .hs-mc-channel,
     .hs-mc-msg.mention .hs-mc-channel * {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important;
+      color: var(--hs-fg) !important;
+      -webkit-text-fill-color: var(--hs-fg) !important;
     }
     /* session-first edge: the shared .hs-row-seen (styles/21-brand-rows.css) */
     /* Mention red wins over a highlight rule when a row is both — "you got
@@ -671,8 +671,8 @@
        Brighter mono accent + faint wash so the incoming wave reads at a glance,
        without a color. */
     .hs-mc-msg.is-raider {
-      box-shadow: inset 2px 0 0 #fff;
-      background: #000000;
+      box-shadow: inset 2px 0 0 var(--hs-fg);
+      background: var(--hs-bg);
     }
     /* Row ring — the rare rows that mean something (first message ever, highlight,
        redeem, intro, fx, keyword, filter rule) outline the WHOLE row in their
@@ -692,7 +692,7 @@
        "first message" inside a yellow keyword ring. */
     /* Filter-rule highlight — color driven by per-rule CSS custom property */
     .hs-mc-msg.tweet {
-      background: #000000;
+      background: var(--hs-bg);
     }
     .hs-mc-user {
       font-weight: 700;
@@ -735,9 +735,9 @@
       text-decoration: underline;
     }
     .hs-mc-user.hs-user-highlight {
-      background: #fff !important;
-      color: #000 !important;
-      -webkit-text-fill-color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
+      -webkit-text-fill-color: var(--hs-bg) !important;
       border-radius: 0;
     }
     .hs-mc-platform-badge {
@@ -788,13 +788,13 @@
       cursor: default;
     }
     .hs-mark-heat-w {
-      color: #ffffff;
+      color: var(--hs-fg);
     }
     .hs-mark-heat-y {
-      color: #ffff00;
+      color: var(--hs-yellow);
     }
     .hs-mark-heat-r {
-      color: #ff0000;
+      color: var(--hs-red);
     }
 
     /* ---- inline chat media (images / video / yt thumb / rich link cards) ---- */
@@ -828,7 +828,7 @@
       width: auto;
       height: auto;
       border-radius: 0;
-      background: #000;
+      background: var(--hs-bg);
     }
     .hs-mc-media.hs-feed-embed-yt-thumb {
       position: relative;
@@ -841,7 +841,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 22px;
       pointer-events: none;
     }
@@ -875,7 +875,7 @@
       transform: translate(-50%, -50%);
       font-size: 15px;
       line-height: 15px;
-      color: #fff;
+      color: var(--hs-fg);
       pointer-events: none;
     }
     .hs-mc-media.hs-mc-playable.hs-playing:not(.hs-feed-embed-yt-thumb):not(.hs-feed-embed-pending)::before {
@@ -890,21 +890,21 @@
        play mark is over artwork, not the plate, so it keeps its own contrast. */
     .hs-mc-media.hs-mc-playable:hover,
     .hs-mc-media.hs-mc-playable:active {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     .hs-mc-media.hs-mc-playable:hover .hs-feed-embed-rich-platform,
     .hs-mc-media.hs-mc-playable:hover .hs-feed-embed-rich-title,
     .hs-mc-media.hs-mc-playable:hover .hs-feed-embed-rich-author,
     .hs-mc-media.hs-mc-playable:hover .hs-feed-embed-pending-label {
-      color: #000;
+      color: var(--hs-bg);
     }
     /* in-place video: sits over its own card, inside the scroller but never
        inside a row, so it survives every repaint and scrolls natively. */
     #hs-mc-embed-player {
       position: absolute;
       z-index: 3;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
     }
     #hs-mc-embed-player iframe {
@@ -936,7 +936,7 @@
       font-size: 13px;
       line-height: 14px;
       color: var(--hs-brand);
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       cursor: pointer;
@@ -947,8 +947,8 @@
     }
     .hs-mc-transport-fill:hover,
     .hs-mc-transport-fill:active {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     /* transport: pause + volume. On the player for video, on the card for
        audio. 18px like every other hs control strip. */
@@ -958,7 +958,7 @@
       gap: 4px;
       height: 18px;
       padding: 0 4px;
-      background: #000;
+      background: var(--hs-bg);
     }
     #hs-mc-embed-player .hs-mc-transport {
       flex: none;
@@ -999,7 +999,7 @@
       letter-spacing: -1px;
       text-align: center;
       color: var(--hs-brand);
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       cursor: pointer;
@@ -1010,8 +1010,8 @@
     }
     .hs-mc-transport-toggle:hover,
     .hs-mc-transport-toggle:active {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     /* square slider, no thumb rounding anywhere — terminal, not material */
     .hs-mc-transport-vol {
@@ -1022,7 +1022,7 @@
       margin: 0;
       appearance: none;
       -webkit-appearance: none;
-      background: #000000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       cursor: pointer;
@@ -1097,7 +1097,7 @@
     #hs-mc-player-dock {
       flex: none;
       width: 100%;
-      background: #000;
+      background: var(--hs-bg);
       border-top: 1px solid var(--hs-border);
     }
     #hs-mc-player-dock .hs-mc-player-dock-bar {
@@ -1107,7 +1107,7 @@
       padding-block: 0;
       padding-inline: 6px 2px;
       height: 18px;
-      background: #000;
+      background: var(--hs-bg);
     }
     #hs-mc-player-dock .hs-mc-player-dock-title {
       flex: 1;
@@ -1125,13 +1125,13 @@
       font-size: 13px;
       line-height: 18px;
       text-align: center;
-      color: #fff;
+      color: var(--hs-fg);
       text-decoration: none;
     }
     #hs-mc-player-dock .hs-mc-player-dock-out:hover,
     #hs-mc-player-dock .hs-mc-player-dock-out:active {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     #hs-mc-player-dock .hs-feed-embed-container {
       max-width: 100%;
@@ -1171,7 +1171,7 @@
       padding: 4px 8px;
       font-size: 13px;
       color: var(--hs-danger);
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-danger);
       border-radius: 0;
     }
@@ -1187,10 +1187,10 @@
     }
 
     /* chips on a filled row take the fill's label colour, on a black plate */
-    .hs-mc-msg.hs-filled::before { color: var(--hs-label); background: #000000; border: 1px solid var(--hs-label); }
+    .hs-mc-msg.hs-filled::before { color: var(--hs-label); background: var(--hs-bg); border: 1px solid var(--hs-label); }
     /* mod actions are history, not alerts: no fill, no rail, dim text */
     .hs-mc-msg:is(.hs-mc-notice-ban, .hs-mc-notice-timeout, .hs-mc-notice-unban, .hs-mc-notice-untimeout, .hs-mc-notice-mod-add, .hs-mc-notice-mod-remove, .hs-mc-notice-vip-add, .hs-mc-notice-vip-remove, .hs-mc-notice-delete, .hs-mc-notice-mode) {
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
       border-left: 0 !important;
     }
     .hs-mc-msg:is(.hs-mc-notice-ban, .hs-mc-notice-timeout, .hs-mc-notice-unban, .hs-mc-notice-untimeout, .hs-mc-notice-mod-add, .hs-mc-notice-mod-remove, .hs-mc-notice-vip-add, .hs-mc-notice-vip-remove, .hs-mc-notice-delete, .hs-mc-notice-mode) .hs-mc-system-text {

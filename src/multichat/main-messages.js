@@ -170,7 +170,7 @@ function buildMessageDiv(m, tabId) {
     const isThreadOp = !!m.is_thread_op
     const notifType = isThreadOp ? 'mop' : isOp ? 'op' : 're'
     const typeDef = INLINE_NOTIF_TYPES[notifType]
-    const borderColor = m.inlineNotifBorderColor || typeDef?.borderColor || '#fff'
+    const borderColor = m.inlineNotifBorderColor || typeDef?.borderColor || 'var(--hs-fg)'
     div.style.borderLeftColor = borderColor
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
@@ -242,7 +242,8 @@ function buildMessageDiv(m, tabId) {
   if (m.type === 'inline-notif') {
     const div = document.createElement('div')
     div.className = 'hs-mc-feed-inline hs-mc-notif-inline'
-    const color = m.kind === 'reply' ? 'var(--hs-reply)' : m.kind === 'feedback_fixed' ? '#0f0' : '#f00'
+    const color =
+      m.kind === 'reply' ? 'var(--hs-reply)' : m.kind === 'feedback_fixed' ? 'var(--hs-green)' : 'var(--hs-red)'
     div.style.borderLeftColor = color
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
@@ -333,10 +334,10 @@ function buildMessageDiv(m, tabId) {
     const div = document.createElement('div')
     div.className = `hs-mc-feed-inline hs-mc-cmd-inline${m.status === 'failed' ? ' hs-cmd-failed' : ''}`
     if (m.sendId) div.dataset.sendId = m.sendId
-    div.style.borderLeftColor = m.inlineNotifBorderColor || '#ffffff'
+    div.style.borderLeftColor = m.inlineNotifBorderColor || 'var(--hs-fg)'
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
-    const label = `<span style="color:${escapeHtml(m.inlineNotifColor || '#ffffff')};font-size:13px;font-weight:700;margin-right:4px">[cmd]</span>`
+    const label = `<span style="color:${escapeHtml(m.inlineNotifColor || 'var(--hs-fg)')};font-size:13px;font-weight:700;margin-right:4px">[cmd]</span>`
     const cmdText = `<span class="hs-cmd-text">${escapeHtml(m.text)}</span>`
     const markCls = m.status === 'ok' ? 'hs-cmd-ok' : m.status === 'failed' ? 'hs-cmd-fail' : 'hs-cmd-pending'
     const markText = m.status === 'ok' ? '✓' : m.status === 'failed' ? `✗${m.reason ? ` ${m.reason}` : ''}` : '…'
@@ -347,10 +348,10 @@ function buildMessageDiv(m, tabId) {
   if (m.type === 'moment') {
     const div = document.createElement('div')
     div.className = 'hs-mc-feed-inline hs-mc-moment-inline'
-    div.style.borderLeftColor = m.inlineNotifBorderColor || '#fff'
+    div.style.borderLeftColor = m.inlineNotifBorderColor || 'var(--hs-fg)'
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
-    const label = `<span style="color:${escapeHtml(m.inlineNotifColor || '#fff')};font-size:13px;font-weight:700;margin-right:3px">[🔥]</span>`
+    const label = `<span style="color:${escapeHtml(m.inlineNotifColor || 'var(--hs-fg)')};font-size:13px;font-weight:700;margin-right:3px">[🔥]</span>`
     // ¶ permalink → shareable SSR page (right-click copy-link works natively);
     // the row click handler ignores anchors, mirrors the site's moment-card.
     // Shift-click pastes the URL into the chat input instead — the in-chat
@@ -360,7 +361,7 @@ function buildMessageDiv(m, tabId) {
       m.momentId && /^\d+$/.test(m.momentId)
         ? ` <a class="hs-mc-moment-perma" href="https://heatsync.org/moment/${encodeURIComponent(m.momentId)}" target="_blank" rel="noopener" title="${t('mc_moment_permalink')}">¶</a>`
         : ''
-    div.innerHTML = `${tsSpan}${label}<span style="color:#ffffff">${escapeHtml(m.text || '')}</span>${perma}`
+    div.innerHTML = `${tsSpan}${label}<span style="color:var(--hs-fg)">${escapeHtml(m.text || '')}</span>${perma}`
     // Same deal as the inline DM row: clickable, contains an anchor (¶ perma),
     // so it opts into the universal hover via the attribute, not role.
     div.dataset.hsClickable = ''
@@ -581,8 +582,8 @@ function buildMessageDiv(m, tabId) {
         }
         // Text fallback for owner/mod without image
         const ytBadgeStyles = {
-          owner: { bg: '#000000', fg: '#ffff00', label: '\u2606' },
-          moderator: { bg: '#000000', fg: '#8888ff', label: '\u2694\ufe0e' },
+          owner: { bg: 'var(--hs-bg)', fg: 'var(--hs-yellow)', label: '\u2606' },
+          moderator: { bg: 'var(--hs-bg)', fg: 'var(--hs-blue)', label: '\u2694\ufe0e' },
         }
         const style = ytBadgeStyles[b.type]
         if (style)
@@ -679,7 +680,7 @@ function buildMessageDiv(m, tabId) {
   const safeScColor = sanitizeColor(m.scColor || '#ffff00')
   const scBadge =
     isSuperChat && m.amount
-      ? `<span class="hs-mc-sc-badge" style="background:${safeScColor};color:#000;padding:0 4px;border-radius:0;font-size:13px;font-weight:700;margin-right:3px;">${escapeHtml(m.amount)}</span>`
+      ? `<span class="hs-mc-sc-badge" style="background:${safeScColor};color:var(--hs-bg);padding:0 4px;border-radius:0;font-size:13px;font-weight:700;margin-right:3px;">${escapeHtml(m.amount)}</span>`
       : ''
   const bitsN = m.bits && t('mc_bits_n', [m.bits])
   const bitsBadge = m.bits ? `<span class="hs-mc-bits-badge" title="${bitsN}">${bitsN}</span>` : ''
@@ -3218,7 +3219,7 @@ function appendCockpitCta(el) {
   // specific channel should not be routed through a follow list.
   const fillBtn = document.createElement('button')
   fillBtn.style.cssText =
-    'cursor:pointer;padding:6px 12px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;margin-bottom:6px'
+    'cursor:pointer;padding:6px 12px;border:1px solid var(--hs-fg);background:transparent;color:var(--hs-fg);font:inherit;margin-bottom:6px'
   fillBtn.textContent = t('mc_fill_cockpit')
   try {
     cleanup.addEventListener(fillBtn, 'click', () => {

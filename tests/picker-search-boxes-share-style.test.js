@@ -19,7 +19,7 @@ describe('every picker search box is styled by the one rule', () => {
     const rest = block(/#hs-mc-emote-search,[^{]*\{[^}]*\}/)
     expect(rest).toContain('#hs-mc-emoji-search')
     expect(rest).toContain('#hs-mc-gif-search')
-    expect(rest).toMatch(/background:\s*#000/)
+    expect(rest).toMatch(/background:\s*var\(--hs-bg\)/)
     expect(rest).toMatch(/border-radius:\s*0/)
     const focus = block(/#hs-mc-emote-search:focus,[^{]*\{[^}]*\}/)
     expect(focus).toContain('#hs-mc-emoji-search:focus')

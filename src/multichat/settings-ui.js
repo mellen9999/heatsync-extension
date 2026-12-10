@@ -214,6 +214,7 @@ function _rowsForDef(def) {
   // the one exception hand-renders its own row (sound-ui.js).
   if (def.control === 'custom') {
     if (def.key === 'mentionSoundName') rows.push(sfxMentionRow(def))
+    if (def.key === 'theme') rows.push(themeRow(def))
     return rows
   }
   var base = (
@@ -285,7 +286,7 @@ function _rowsForDef(def) {
       // the button's face: a glyph/short code as is, or a word that is translated (tagKey)
       var mFace = o.tagKey ? t(o.tagKey) : o.tag
       var mTag = mFace
-        ? '<span style="font-family:monospace;color:#fff;margin-right:6px;min-width:34px;display:inline-block">' +
+        ? '<span style="font-family:monospace;color:var(--hs-fg);margin-right:6px;min-width:34px;display:inline-block">' +
           escapeHtml(mFace) +
           '</span>'
         : ''
@@ -595,7 +596,9 @@ function _renderSearchResults() {
   }
   if (!count)
     html =
-      '<div class="hs-mc-setting-row hs-mc-setting-note" style="color:#ffffff">' + t('common_no_matches') + '</div>'
+      '<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg)">' +
+      t('common_no_matches') +
+      '</div>'
   return { html: html, count: count, total: total }
 }
 
@@ -608,7 +611,7 @@ function _renderMutedGroup() {
     t('mc_settings_muted_users') +
     '</div>' +
     (mutedUsers.size === 0
-      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:#ffffff;font-size:13px">${t('mc_settings_no_muted')}</div>`
+      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg);font-size:13px">${t('mc_settings_no_muted')}</div>`
       : Array.from(mutedUsers)
           .sort()
           .map((u) => {
@@ -640,7 +643,7 @@ function _renderPingIgnoreGroup() {
     t('mc_settings_ping_ignores') +
     '</div>' +
     (pingIgnores.size === 0
-      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:#ffffff;font-size:13px">${t('mc_settings_no_ping_ignores')}</div>`
+      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg);font-size:13px">${t('mc_settings_no_ping_ignores')}</div>`
       : Array.from(pingIgnores)
           .sort()
           .map(
@@ -1477,6 +1480,13 @@ function renderSettingsTab() {
       return
     }
 
+    // Theme row (preset tiles, copy, paste) — data-th-action
+    var thEl = e.target.closest('[data-th-action]')
+    if (thEl) {
+      themeHandleAction(thEl)
+      return
+    }
+
     // Mention rule editor (server-side rules) — data-mr-action
     var mrEl = e.target.closest('[data-mr-action]')
     if (mrEl && !/^(SELECT|INPUT|TEXTAREA)$/.test(mrEl.tagName)) {
@@ -1580,6 +1590,11 @@ function renderSettingsTab() {
   // Change handler — registry selects
   if (msgsEl._hsSettingsChange) msgsEl.removeEventListener('change', msgsEl._hsSettingsChange)
   msgsEl._hsSettingsChange = function settingsChange(e) {
+    var thIn = e.target.closest('[data-th-slot], [data-th-code]')
+    if (thIn) {
+      themeHandleChange(thIn)
+      return
+    }
     var regSel = e.target.closest('select[data-set-key]')
     if (regSel) {
       var selKey = regSel.dataset.setKey

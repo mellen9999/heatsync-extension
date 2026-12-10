@@ -158,11 +158,16 @@
     const existing = document.getElementById('heatsync-toast')
     if (existing) existing.remove()
 
-    const borders = { success: '#0f0', error: '#f00', info: '#fff', warning: '#ff0' }
+    const borders = {
+      success: 'var(--hs-green)',
+      error: 'var(--hs-red)',
+      info: 'var(--hs-fg)',
+      warning: 'var(--hs-yellow)',
+    }
     const toast = document.createElement('div')
     toast.id = 'heatsync-toast'
     toast.textContent = message
-    toast.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border:1px solid ${borders[type] || borders.info};padding:6px 14px;border-radius:0;font:bold 12px monospace;z-index:10001;animation:heatsync-toast-in .2s ease-out;max-width:300px;text-align:center;`
+    toast.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--hs-bg);color:var(--hs-fg);border:1px solid ${borders[type] || borders.info};padding:6px 14px;border-radius:0;font:bold 12px monospace;z-index:10001;animation:heatsync-toast-in .2s ease-out;max-width:300px;text-align:center;`
 
     if (!document.getElementById('heatsync-toast-styles')) {
       const style = document.createElement('style')
@@ -360,7 +365,7 @@
   const HS_STRIP_MAX = 12
   const HS_STRIP_CSS =
     'position:fixed;z-index:2147483000;display:none;flex-wrap:wrap;align-items:center;gap:4px;box-sizing:border-box;' +
-    'padding:2px 4px;background:#000;border:1px solid #fff;border-radius:0;pointer-events:none'
+    'padding:2px 4px;background:var(--hs-bg);border:1px solid var(--hs-fg);border-radius:0;pointer-events:none'
 
   /**
    * @param {{ inputOf: (e: Event) => Element | null, resolve: (word: string) => { name: string, url: string } | null, signal: AbortSignal }} cfg

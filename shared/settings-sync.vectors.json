@@ -69,6 +69,7 @@
     "tabOpensEmoteList": {"type":"bool","scope":"sync","default":false},
     "tabPosition": {"type":"enum","scope":"sync","default":"top","options":["top","right","bottom","left"]},
     "textBadges": {"type":"bool","scope":"sync","default":false},
+    "theme": {"type":"text","scope":"sync","default":"heatsync","maxLen":80},
     "thirdPartyBadges": {"type":"bool","scope":"sync","default":true},
     "timestampFormat": {"type":"enum","scope":"sync","default":"24h","options":["24h","12h"]},
     "timestamps": {"type":"bool","scope":"sync","default":false},
@@ -110,6 +111,7 @@
     {"ext":"suggestInventoryEmotes","site":"suggestInventoryEmotes","samples":[true,false]},
     {"ext":"tabOpensEmoteList","site":"tabOpensEmoteList","samples":[true,false]},
     {"ext":"textBadges","site":"textBadges","samples":[true,false]},
+    {"ext":"theme","site":"theme","samples":["heatsync","gruvbox","hs1:000000.ffffff.ff0000.00ff00.ffff00.8888ff.ff00ff.00ffff"]},
     {"ext":"thirdPartyBadges","site":"thirdPartyBadges","samples":[true,false]},
     {"ext":"timestampFormat","site":"timestampFormat","samples":["24h","12h"]},
     {"ext":"timestamps","site":"chatTimestamps","samples":[true,false]},
@@ -128,6 +130,7 @@
     "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["banReasons","confirmBan","dimTimeouts","emojiScale","emoteScale","platformBadges"],
     "the site's own pages, nav and live-grid state": ["liveGridSort","navTabOrder","navTabsHidden","platformFilters"],
     "the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state": ["emoteFavorites"],
-    "account privacy switches the server holds; the extension has no such rows": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","ownNameAlerts","public_cross_platform"]
+    "account privacy switches the server holds; the extension has no such rows": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","ownNameAlerts","public_cross_platform"],
+    "follow event filters the server applies before a line is sent (shared/follow-event-filters.ts): which followed channels and games show lines; every client obeys without reading them": ["followEventChannels","followEventGames"]
   }
 }

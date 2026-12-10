@@ -109,6 +109,27 @@
   else if (host.includes('twitch.tv')) platform = 'twitch'
   else return // not a host we inject into
 
+  // The colour theme: the base palette (build.js writes it in from the token files, so this is not a third
+  // copy) and, when the person picked one, its computed vars, which the panel mirrors to localStorage on every
+  // change (src/multichat/theme.js) — so the first paint already wears it and no black shows first. A mirror
+  // that is not exactly what the panel writes (a --brand-* name, a #rrggbb value) is ignored, never half-applied.
+  {
+    const base = document.createElement('style')
+    base.id = 'hs-theme-base'
+    base.textContent = '__HS_THEME_BASE__'
+    ;(document.head || document.documentElement).appendChild(base)
+    try {
+      const vars = JSON.parse(localStorage.getItem('hs_theme_vars') || 'null')
+      const names = vars && typeof vars === 'object' ? Object.keys(vars) : []
+      if (
+        names.length &&
+        names.length <= 64 &&
+        names.every((k) => /^--brand-[a-z-]+$/.test(k) && /^#[0-9a-f]{6}$/.test(vars[k]))
+      )
+        for (const k of names) document.documentElement.style.setProperty(k, vars[k])
+    } catch {}
+  }
+
   // BG send-bridge tab (see main.js): the multichat never boots there, so a
   // prepaint would be a permanent black bar over a page nobody is meant to see.
   if (location.hash.includes('hs-bridge')) return
@@ -242,7 +263,7 @@
   content: '';
   position: fixed;
   ${prepaintRect}
-  background: #000;
+  background: var(--hs-bg);
   z-index: 2147483646;
   pointer-events: none;
   transition: opacity 200ms ease-out;

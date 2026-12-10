@@ -1170,7 +1170,7 @@
             const toast = document.createElement('div')
             toast.textContent = 'type modifier after an emote name: LUL w! h! c!#ff0000'
             toast.style.cssText =
-              'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#000000;color:#ffffff;font:13px/1.4 monospace;padding:7px 14px;border-radius:0;z-index:2147483647;pointer-events:none;white-space:nowrap;border:1px solid #fff'
+              'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--hs-bg);color:var(--hs-fg);font:13px/1.4 monospace;padding:7px 14px;border-radius:0;z-index:2147483647;pointer-events:none;white-space:nowrap;border:1px solid var(--hs-fg)'
             document.body.appendChild(toast)
             setTimeout(() => toast.remove(), 2000)
           }
@@ -1339,14 +1339,14 @@
   // only — non-heatsync viewers get plain text).
   function emoteCycleMeta(m) {
     if (!m) return { cat: '', vis: null }
-    if (m.isUser || m.type === 'user') return { cat: 'chatter', vis: { t: 'everyone', c: '#00ff00' } }
-    if (m.isEmoji || m.type === 'emoji') return { cat: 'emoji', vis: { t: 'everyone', c: '#00ff00' } }
-    if (m.remote) return { cat: '7tv search', vis: { t: 'heatsync only', c: '#fff' } }
+    if (m.isUser || m.type === 'user') return { cat: 'chatter', vis: { t: 'everyone', c: 'var(--hs-green)' } }
+    if (m.isEmoji || m.type === 'emoji') return { cat: 'emoji', vis: { t: 'everyone', c: 'var(--hs-green)' } }
+    if (m.remote) return { cat: '7tv search', vis: { t: 'heatsync only', c: 'var(--hs-fg)' } }
     const tier = m.tier ?? 2
     const cat = tier === 0 ? 'channel' : tier === 1 ? 'your inventory' : 'global'
-    if (m.source === 'twitch' || m.native) return { cat, vis: { t: 'all twitch', c: '#00ff00' } }
-    if (tier === 1 || m.source === 'heatsync') return { cat, vis: { t: 'heatsync only', c: '#fff' } }
-    return { cat, vis: { t: `${m.source || 'ext'} users`, c: '#ffff00' } }
+    if (m.source === 'twitch' || m.native) return { cat, vis: { t: 'all twitch', c: 'var(--hs-green)' } }
+    if (tier === 1 || m.source === 'heatsync') return { cat, vis: { t: 'heatsync only', c: 'var(--hs-fg)' } }
+    return { cat, vis: { t: `${m.source || 'ext'} users`, c: 'var(--hs-yellow)' } }
   }
 
   function showCycleTooltip(index, total, m) {
@@ -1356,15 +1356,15 @@
       cycleTooltip.id = 'heatsync-cycle-tooltip'
       cycleTooltip.style.cssText = `
         position: fixed;
-        background: #000000;
-        color: #fff;
+        background: var(--hs-bg);
+        color: var(--hs-fg);
         padding: 4px 8px;
         border-radius: 0;
         font-size: 13px;
         font-family: inherit;
         z-index: 10000;
         pointer-events: none;
-        border: 1px solid #ffffff;
+        border: 1px solid var(--hs-fg);
         opacity: 0;
         transition: opacity 0.15s;
         white-space: nowrap;
@@ -1384,13 +1384,13 @@
       if (css) s.style.cssText = css
       return s
     }
-    const dot = () => mk(' · ', 'color:#ffffff;')
+    const dot = () => mk(' · ', 'color:var(--hs-fg);')
     cycleTooltip.replaceChildren()
-    cycleTooltip.appendChild(mk(`${index}/${total}`, 'color:#ffffff;'))
-    cycleTooltip.appendChild(mk(` ${label}`, 'color:#fff;'))
+    cycleTooltip.appendChild(mk(`${index}/${total}`, 'color:var(--hs-fg);'))
+    cycleTooltip.appendChild(mk(` ${label}`, 'color:var(--hs-fg);'))
     if (meta.cat) {
       cycleTooltip.appendChild(dot())
-      cycleTooltip.appendChild(mk(meta.cat, 'color:#ffffff;'))
+      cycleTooltip.appendChild(mk(meta.cat, 'color:var(--hs-fg);'))
     }
     if (meta.vis) {
       cycleTooltip.appendChild(dot())
@@ -1398,7 +1398,7 @@
     }
     if (cycleState.remotePending) {
       cycleTooltip.appendChild(dot())
-      cycleTooltip.appendChild(mk('searching 7tv…', 'color:#ffff00;'))
+      cycleTooltip.appendChild(mk('searching 7tv…', 'color:var(--hs-yellow);'))
     }
 
     // Position above input

@@ -1,0 +1,14 @@
+    /* The eight colour slots, as the extension names them. Every colour the chrome paints is one of these (or a
+       token in 00-palette.css, or a derived --brand-* token); a theme moves the --brand-* values on <html> and
+       all of it follows (src/multichat/theme.js). The names are the colour's, never a meaning: red is ok/live/
+       danger in 00-palette.css, the slot is only what the rgb is. */
+    :root {
+      --hs-bg: var(--brand-black);
+      --hs-fg: var(--brand-white);
+      --hs-red: var(--brand-red);
+      --hs-green: var(--brand-green);
+      --hs-yellow: var(--brand-yellow);
+      --hs-blue: var(--brand-blue);
+      --hs-magenta: var(--brand-magenta);
+      --hs-cyan: var(--brand-cyan);
+    }

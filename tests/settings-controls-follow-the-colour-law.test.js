@@ -26,9 +26,9 @@ describe('settings buttons rest as a black cell, never a grey plate', () => {
     test(sel.replace(/\s+/g, ' '), () => {
       const b = rule(styles, sel)
       expect(b).not.toBeNull()
-      expect(b).toMatch(/background:\s*#000\b/)
-      expect(b).toMatch(/color:\s*#fff\b/)
-      expect(b).toMatch(/border:\s*1px solid #fff\b/)
+      expect(b).toMatch(/background:\s*var\(--hs-bg\)/)
+      expect(b).toMatch(/color:\s*var\(--hs-fg\)/)
+      expect(b).toMatch(/border:\s*1px solid var\(--hs-fg\)/)
       expect(b).not.toMatch(/--hs-dim|#808080/)
     })
   }
@@ -49,16 +49,16 @@ describe('hover, press and keyboard focus are the white plate; disabled is dim i
     const b = /\.hs-mc-size-btn:disabled,[^{]*\{([^}]*)\}/.exec(law)?.[1]
     expect(law).toContain('.hs-mc-chform :is(button, select):disabled')
     expect(law).toContain('.hs-mc-set-subtab-body :is(button, select):disabled')
-    expect(b).toMatch(/background:\s*#000/)
+    expect(b).toMatch(/background:\s*var\(--hs-bg\)/)
     expect(b).toMatch(/color:\s*var\(--hs-dim\)/)
     expect(b).toMatch(/border:\s*1px solid var\(--hs-zebra\)/)
   })
   test('a settings select is the same cell and a white plate on hover and focus', () => {
     expect(law).toMatch(
-      /\.hs-mc-set-subtab-body select\s*,\s*\.hs-mc-locale-select\s*\{[^}]*background:\s*#000 !important/,
+      /\.hs-mc-set-subtab-body select\s*,\s*\.hs-mc-locale-select\s*\{[^}]*background:\s*var\(--hs-bg\) !important/,
     )
     expect(law).toMatch(
-      /\.hs-mc-set-subtab-body select:hover[\s\S]*?\.hs-mc-locale-select:active\s*\{[^}]*background:\s*#fff !important;\s*color:\s*#000 !important/,
+      /\.hs-mc-set-subtab-body select:hover[\s\S]*?\.hs-mc-locale-select:active\s*\{[^}]*background:\s*var\(--hs-fg\) !important;\s*color:\s*var\(--hs-bg\) !important/,
     )
   })
 })
@@ -66,14 +66,16 @@ describe('hover, press and keyboard focus are the white plate; disabled is dim i
 describe('the popup button', () => {
   test('rests as a black cell with a white border', () => {
     const b = /\n\s*\.btn\s*\{([^}]*)\}/.exec(popup)?.[1]
-    expect(b).toMatch(/background:\s*#000/)
-    expect(b).toMatch(/color:\s*#fff/)
-    expect(b).toMatch(/border:\s*1px solid #fff/)
+    expect(b).toMatch(/background:\s*var\(--hs-bg\)/)
+    expect(b).toMatch(/color:\s*var\(--hs-fg\)/)
+    expect(b).toMatch(/border:\s*1px solid var\(--hs-fg\)/)
   })
   test('hover, press and focus are the white plate; disabled is dim', () => {
     expect(popup).toMatch(
-      /\.btn:hover,\s*\.btn:active,\s*\.btn:focus-visible[^{]*\{\s*background:\s*#fff;\s*color:\s*#000/,
+      /\.btn:hover,\s*\.btn:active,\s*\.btn:focus-visible[^{]*\{\s*background:\s*var\(--hs-fg\);\s*color:\s*var\(--hs-bg\)/,
     )
-    expect(popup).toMatch(/\.btn:disabled[^{]*\{[^}]*color:\s*#808080;\s*border-color:\s*#444444/)
+    expect(popup).toMatch(
+      /\.btn:disabled[^{]*\{[^}]*color:\s*var\(--brand-dim\);\s*border-color:\s*var\(--brand-zebra\)/,
+    )
   })
 })

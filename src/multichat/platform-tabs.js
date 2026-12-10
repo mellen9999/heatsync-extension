@@ -8,7 +8,7 @@ const _ptGlyph = { link: '↗︎', chat: '▤' }
 function _ptRow(label, glyph, onClick) {
   const el = document.createElement('div')
   el.className = 'hs-mc-menu-item hs-mc-pred-link'
-  el.style.setProperty('--menu-accent', '#ffffff')
+  el.style.setProperty('--menu-accent', 'var(--hs-fg)')
   const icon = document.createElement('div')
   icon.className = 'hs-mc-menu-icon'
   icon.textContent = glyph

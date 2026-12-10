@@ -91,7 +91,7 @@ describe('held box', () => {
 
   test('is drawn as 2px dashed cyan', () => {
     const css = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', '16-social-feed.css'), 'utf8')
-    expect(css.match(/\.hs-mc-held\s*\{[^}]*\}/)?.[0]).toContain('border: 2px dashed #00ffff')
+    expect(css.match(/\.hs-mc-held\s*\{[^}]*\}/)?.[0]).toContain('border: 2px dashed var(--hs-cyan)')
   })
 })
 

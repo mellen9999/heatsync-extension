@@ -12,7 +12,7 @@
          edges, so the gutter only needs to read as intentional, not breathe.
          Row height is set by the tallest child (input ~29px), NOT this pad. */
       padding: 3px;
-      background: #000;
+      background: var(--hs-bg);
       border-top: 1px solid var(--hs-border);
       z-index: 1002;
       box-sizing: border-box;
@@ -69,11 +69,11 @@
          position to revert to static, pushing the panel off-screen. */
       max-height: 100vh;
       overflow: hidden;
-      background: #000;
+      background: var(--hs-bg);
       /* The panel is dark on every host, so its text is too. Left to inherit, it took twitch's
          light-theme ink (#0e0e10) and anything without its own colour, the tour card first,
          was dark grey on black. */
-      color: #fff;
+      color: var(--hs-fg);
       /* 'Noto Color Emoji' belongs in the body stack so color-emoji codepoints
          resolve to a known font with stable metrics — matching heatsync.org's
          --font-family-mono. Without it the browser picks an unpredictable
@@ -102,7 +102,7 @@
     body.hs-chat-hidden [class*="chat-shell"].hs-native-hidden { display: none !important; }
     #hs-chat-restore-pill {
       position: fixed !important;
-      background: #fff !important;
+      background: var(--hs-fg) !important;
       z-index: 2147483647 !important;
       cursor: pointer !important;
       transition: opacity 120ms ease-out !important;
@@ -125,7 +125,7 @@
       flex-direction: column !important;
       height: 100% !important;
       min-width: 0 !important;
-      background: #000 !important;
+      background: var(--hs-bg) !important;
     }
     .chat-shell.hs-native-hidden > *:not(#hs-mc-container):not(.hs-pc-panel):not(.hs-profile-card):not(:has([data-test-selector="chat-private-callout-queue__callout-container"] *)),
     [class*="chat-shell"].hs-native-hidden > *:not(#hs-mc-container):not(.hs-pc-panel):not(.hs-profile-card):not(:has([data-test-selector="chat-private-callout-queue__callout-container"] *)) {
@@ -153,7 +153,7 @@
       height: 100% !important;
     }
     .hs-native-hidden {
-      background: #000 !important;
+      background: var(--hs-bg) !important;
     }
 
 

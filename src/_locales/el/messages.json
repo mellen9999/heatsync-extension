@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "επίτρεψε ping"
+  },
+  "lib_sec_theme": {
+    "message": "θέμα"
+  },
+  "mc_settings_theme": {
+    "message": "θέμα"
+  },
+  "mc_settings_theme_desc": {
+    "message": "τα χρώματα του chat: έτοιμο θέμα ή τα δικά σου οκτώ. πάντα σκούρο, οπότε μια πολύ ανοιχτή επιλογή προσαρμόζεται"
+  },
+  "mc_theme_custom": {
+    "message": "προσαρμοσμένο"
+  },
+  "mc_theme_code": {
+    "message": "κωδικός θέματος"
+  },
+  "mc_theme_copy": {
+    "message": "αντιγραφή"
+  },
+  "mc_theme_paste": {
+    "message": "επικόλληση"
+  },
+  "mc_theme_bad": {
+    "message": "δεν είναι κωδικός θέματος"
+  },
+  "mc_theme_bg": {
+    "message": "φόντο"
+  },
+  "mc_theme_fg": {
+    "message": "κείμενο"
+  },
+  "mc_theme_red": {
+    "message": "κόκκινο"
+  },
+  "mc_theme_green": {
+    "message": "πράσινο"
+  },
+  "mc_theme_yellow": {
+    "message": "κίτρινο"
+  },
+  "mc_theme_blue": {
+    "message": "μπλε"
+  },
+  "mc_theme_magenta": {
+    "message": "ματζέντα"
+  },
+  "mc_theme_cyan": {
+    "message": "κυανό"
+  },
+  "mc_theme_note_bg": {
+    "message": "το φόντο σκουραίνει ώστε το κείμενο να διαβάζεται"
+  },
+  "mc_theme_note_fg": {
+    "message": "το κείμενο ανοίγει ώστε να διαβάζεται στο φόντο"
+  },
+  "mc_theme_note_accent": {
+    "message": "το $COLOUR$ ανοίγει ώστε να διαβάζεται στο φόντο",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "το $COLOUR$ δεν ήταν χρώμα, οπότε χρησιμοποιείται το προεπιλεγμένο",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

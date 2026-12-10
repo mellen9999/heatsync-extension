@@ -1,0 +1,25 @@
+    /* The two byte-synced site stylesheets that still spell some of the eight as hex (20-card.css, 21-brand-rows.css),
+       pointed at the slot vars from here, after both, so the card and the filled rows follow the theme. The rest of
+       the card's raw hex (its hover plates) follows when the site sweeps card.css and the copy is re-synced; drop
+       the matching lines then. */
+    .hs-card {
+      --hs-card-fg: var(--hs-fg);
+      --hs-card-dim: var(--hs-fg);
+      --hs-card-border: var(--hs-fg);
+      --hs-card-link: var(--hs-fg);
+      --hs-card-live: var(--hs-green);
+      --hs-card-gold: var(--hs-yellow);
+      --hs-card-magenta: var(--hs-magenta);
+      --hs-card-danger: var(--hs-red);
+      --hs-card-bg: var(--hs-bg);
+    }
+
+    /* 21-brand-rows.css: the body text on a fill, the label of a plain rule row, and the name's cutout */
+    .hs-filled,
+    .hs-row-mention { color: var(--hs-fg); }
+    .hs-fill-rule { --hs-label: var(--hs-fg); }
+    :is(.hs-filled, .hs-row-mention) :is(.hs-link, .hs-mention, .hs-reply-ctx, .hs-reply-ctx *):not(.hs-name-cut *, .hs-row-label) {
+      color: var(--hs-fg) !important;
+      -webkit-text-fill-color: var(--hs-fg) !important;
+    }
+    .hs-name-cut { background: var(--hs-bg); }

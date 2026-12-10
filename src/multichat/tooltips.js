@@ -221,11 +221,11 @@ function buildStackPreview(box, stackEmotes, onResize) {
 // ending in "!" is BetterTTV. Brand colours match the source chips already used
 // elsewhere in this tooltip.
 const HS_TT_PROVIDER_COLOR = {
-  '7tv': '#00ffff',
-  bttv: '#ff0000',
-  ffz: '#ffffff',
+  '7tv': 'var(--hs-cyan)',
+  bttv: 'var(--hs-red)',
+  ffz: 'var(--hs-fg)',
   twitch: HS_PLAT_COLORS.twitch,
-  kick: '#00ff00',
+  kick: 'var(--hs-green)',
 }
 
 function hsTtModProvider(tok) {
@@ -262,7 +262,7 @@ function hsTtRenderComposition(nameEl, pieces, mods) {
     mods.forEach((m, i) => {
       if (i) nameEl.appendChild(hsTtChip(' ', null, 'tooltip-join'))
       const prov = hsTtModProvider(m)
-      const chip = hsTtChip(m, HS_TT_PROVIDER_COLOR[prov] || '#ffffff', 'tooltip-mod')
+      const chip = hsTtChip(m, HS_TT_PROVIDER_COLOR[prov] || 'var(--hs-fg)', 'tooltip-mod')
       // c!#rrggbb tints — show the actual colour as the chip's own colour.
       const hex = m.match(/^c!#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/)
       if (hex) chip.style.color = `#${hex[1]}`
@@ -555,7 +555,7 @@ function refreshEmoteTooltip(emoteName, newState) {
   // (red). No orange middle tier exists anymore, so the live-resync that
   // used to chase unadded→owned ladder transitions collapses to a single
   // blocked-vs-not check.
-  const hl = newState === 'blocked' ? 'var(--hs-danger)' : '#fff'
+  const hl = newState === 'blocked' ? 'var(--hs-danger)' : 'var(--hs-fg)'
   _hlColor = hl
   for (const el of document.querySelectorAll('.hs-emote-highlight, .hs-stack-hl'))
     el.style.setProperty('--hs-highlight-color', hl)
@@ -675,7 +675,7 @@ function setupEmoteTooltipHandlers() {
       if (stack) {
         effectiveState = stack.querySelector('.hs-mc-emote-wrapper.hs-state-blocked') ? 'blocked' : 'normal'
       }
-      const sourceColor = effectiveState === 'blocked' ? 'var(--hs-danger)' : '#fff'
+      const sourceColor = effectiveState === 'blocked' ? 'var(--hs-danger)' : 'var(--hs-fg)'
       _hlColor = sourceColor
       hsOnScreen(queryEmoteWrappers(emoteName)).forEach((w) => hsSetEmoteHighlight(w, true))
     },
@@ -1616,7 +1616,7 @@ function positionTooltipAtElement(tooltip, targetEl) {
 // restyled the whole page on every emote hover and unhover (32ms of style+layout
 // per step at cpu x4, traced 2026-10-29). On the handful of matched wrappers it
 // restyles only them and their ::before.
-let _hlColor = '#fff'
+let _hlColor = 'var(--hs-fg)'
 // Only the copies you can see get the plate. A popular emote is on a third of 500
 // rows, and lighting them all was ~130 class + style writes (and a subtree restyle
 // each) per hover AND per unhover; the rest are off screen. The feed is held while
@@ -1774,7 +1774,7 @@ function showUserSkeleton(targetEl, username, color) {
   const loading = document.createElement('div')
   loading.className = 'hs-pc-loading'
   if (color) loading.style.color = color
-  else loading.style.color = '#fff'
+  else loading.style.color = 'var(--hs-fg)'
   loading.textContent = `${username}…`
   tooltip.appendChild(loading)
   tooltip.classList.add('visible')

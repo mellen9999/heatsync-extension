@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "pings toestaan"
+  },
+  "lib_sec_theme": {
+    "message": "thema"
+  },
+  "mc_settings_theme": {
+    "message": "thema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "de kleuren van de chat: een kant-en-klaar thema of je eigen acht. altijd donker, dus een te lichte keuze wordt aangepast"
+  },
+  "mc_theme_custom": {
+    "message": "eigen"
+  },
+  "mc_theme_code": {
+    "message": "themacode"
+  },
+  "mc_theme_copy": {
+    "message": "kopiëren"
+  },
+  "mc_theme_paste": {
+    "message": "plakken"
+  },
+  "mc_theme_bad": {
+    "message": "geen themacode"
+  },
+  "mc_theme_bg": {
+    "message": "achtergrond"
+  },
+  "mc_theme_fg": {
+    "message": "tekst"
+  },
+  "mc_theme_red": {
+    "message": "rood"
+  },
+  "mc_theme_green": {
+    "message": "groen"
+  },
+  "mc_theme_yellow": {
+    "message": "geel"
+  },
+  "mc_theme_blue": {
+    "message": "blauw"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyaan"
+  },
+  "mc_theme_note_bg": {
+    "message": "achtergrond donkerder gemaakt zodat de tekst leesbaar blijft"
+  },
+  "mc_theme_note_fg": {
+    "message": "tekst lichter gemaakt zodat hij op de achtergrond leesbaar is"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ lichter gemaakt zodat het op de achtergrond leesbaar is",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ was geen kleur, dus de standaard wordt gebruikt",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

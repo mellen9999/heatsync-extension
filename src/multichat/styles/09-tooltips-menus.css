@@ -13,7 +13,7 @@
        host page's font and, when focused, the browser's rounded focus ring; hover and focus are the white plate */
     #hs-mc-ctx-menu > div { outline: none; }
     #hs-mc-ctx-menu > div:hover,
-    #hs-mc-ctx-menu > div:focus { background: #fff !important; color: #000 !important; }
+    #hs-mc-ctx-menu > div:focus { background: var(--hs-fg) !important; color: var(--hs-bg) !important; }
 
     /* Right-click emote action menu (multichat panel) */
     .hs-mc-ctx {
@@ -22,8 +22,8 @@
          bar (#hs-c-resize-handle, also max-int). Menu is created on right-
          click after the bar exists, so later DOM order tie-breaks above. */
       z-index: 2147483647 !important;
-      background: #000; color: #fff;
-      border: 1px solid #fff;
+      background: var(--hs-bg); color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       padding: 0; min-width: 220px; max-width: 280px;
       /* a window shorter than the menu: its last rows stay reachable (ctx-menu.js keeps the
          focused one in view) */
@@ -40,7 +40,7 @@
     .hs-note-editor {
       position: fixed;
       z-index: 2147483647 !important;
-      background: #000; color: #fff;
+      background: var(--hs-bg); color: var(--hs-fg);
       border: 1px solid var(--hs-gold);
       padding: 0; width: 300px;
       font-family: var(--hs-mc-font, monospace);
@@ -50,11 +50,11 @@
     .hs-note-editor-head {
       padding: 4px 10px; font-size: 13px; color: var(--hs-muted);
       text-transform: none; letter-spacing: 0.5px;
-      background: #000000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      background: var(--hs-bg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .hs-note-editor-ta {
       display: block; width: 100%; box-sizing: border-box;
-      background: #000; color: #fff; border: none; border-top: none;
+      background: var(--hs-bg); color: var(--hs-fg); border: none; border-top: none;
       padding: 8px 10px; margin: 0; resize: vertical; min-height: 72px;
       font-family: inherit; font-size: 13px; line-height: 1.4; outline: none;
     }
@@ -62,17 +62,17 @@
     .hs-note-editor-ta:focus { box-shadow: inset 0 0 0 1px var(--hs-gold); }
     .hs-note-editor-foot {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 10px; background: #000000; border-top: none;
+      padding: 4px 10px; background: var(--hs-bg); border-top: none;
     }
     .hs-note-editor-status { font-size: 13px; color: var(--hs-border); text-transform: none; letter-spacing: 0.5px; }
     .hs-note-editor-del {
-      background: transparent; color: var(--hs-border); border: 1px solid #ffffff;
+      background: transparent; color: var(--hs-border); border: 1px solid var(--hs-fg);
       padding: 2px 8px; cursor: pointer; font-family: inherit; font-size: 13px;
     }
-    .hs-note-editor-del:hover { background: #ffffff; color: #000000; border-color: var(--hs-danger); }
+    .hs-note-editor-del:hover { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-danger); }
     .hs-mc-ctx .hs-mc-em-header {
       padding: 4px 10px; font-size: 13px; color: var(--hs-muted);
-      background: #000000;
+      background: var(--hs-bg);
     }
     .hs-mc-ctx .hs-mc-em-item {
       padding: 6px 10px; cursor: pointer;
@@ -82,30 +82,30 @@
     /* hover AND keyboard focus are the same white plate: the menu keeps real focus
        (ctx-menu.js), and hovering an item moves focus to it, so one row is ever lit */
     .hs-mc-ctx .hs-mc-em-item:hover,
-    .hs-mc-ctx .hs-mc-em-item:focus { background: #fff; color: #000; outline: none; }
+    .hs-mc-ctx .hs-mc-em-item:focus { background: var(--hs-fg); color: var(--hs-bg); outline: none; }
     .hs-mc-ctx .hs-mc-em-item:hover .hs-mc-em-kbd,
-    .hs-mc-ctx .hs-mc-em-item:focus .hs-mc-em-kbd { background: #000; color: #fff; border-color: #000; }
+    .hs-mc-ctx .hs-mc-em-item:focus .hs-mc-em-kbd { background: var(--hs-bg); color: var(--hs-fg); border-color: var(--hs-bg); }
     .hs-mc-ctx:focus { outline: none; }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-danger { color: var(--hs-danger); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-danger:hover,
-    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-danger:focus { background: #ffffff; color: #000000; }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-danger:focus { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good { color: var(--hs-ok); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good:hover,
-    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good:focus { background: #fff; color: #000; }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good:focus { background: var(--hs-fg); color: var(--hs-bg); }
     /* a label longer than the menu is wide wraps onto a second line: a translated one, or any one at
        a larger chat font, was cut with … and nothing showed the rest */
     .hs-mc-ctx .hs-mc-em-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .hs-mc-ctx .hs-mc-em-kbd {
       display: inline-block; min-width: 14px; padding: 0 4px;
-      border: 1px solid #ffffff; background: #000000; color: #ffffff;
+      border: 1px solid var(--hs-fg); background: var(--hs-bg); color: var(--hs-fg);
       font-size: 13px; line-height: 14px; text-align: center;
     }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-disabled { cursor: not-allowed; }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-disabled:hover { background: none; color: inherit; }
     /* the pointer skips an unusable row; the keyboard cursor can stand on it (so a
        screen reader can read it) and has to show where it is */
-    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-disabled:focus { background: #fff; color: #000; }
-    .hs-mc-ctx .hs-mc-em-sep { height: 1px; background: #000000; margin: 2px 0; }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-disabled:focus { background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-mc-ctx .hs-mc-em-sep { height: 1px; background: var(--hs-bg); margin: 2px 0; }
     /* #hs-user-tooltip is a bare positioning/show-hide shell now — the actual
      * card (src/lib/card-render.js's .hs-card-peek output, appended as its
      * child) carries its OWN position:fixed + all visual chrome from the
@@ -122,8 +122,8 @@
          first hover, after the resize handle is created at init. */
       z-index: 2147483647 !important;
       pointer-events: none;
-      background: #000;
-      border: 1px solid #ffffff;
+      background: var(--hs-bg);
+      border: 1px solid var(--hs-fg);
       border-radius: 0;
       padding: 0;
       display: none;
@@ -132,7 +132,7 @@
       display: block;
     }
     #hs-user-tooltip .hs-pc-loading {
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
     }
     .hs-mc-channel {
@@ -155,19 +155,19 @@
       max-width: 360px;
       margin: 16px auto;
       text-align: center;
-      color: #ffffff;
-      border: 1px solid #ffffff;
-      background: #000;
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
+      background: var(--hs-bg);
     }
     .hs-mc-empty-title {
       font-size: 14px;
-      color: #fff;
+      color: var(--hs-fg);
       margin-bottom: 6px;
       text-transform: lowercase;
     }
     .hs-mc-empty-sub {
       font-size: 13px;
-      color: #ffffff;
+      color: var(--hs-fg);
       margin-bottom: 14px;
       line-height: 18px;
     }
@@ -180,9 +180,9 @@
     .hs-mc-empty-btn {
       display: block;
       padding: 7px 10px;
-      background: #000000;
-      border: 1px solid #ffffff;
-      color: #ffffff;
+      background: var(--hs-bg);
+      border: 1px solid var(--hs-fg);
+      color: var(--hs-fg);
       font-family: inherit;
       font-size: 13px;
       cursor: pointer;
@@ -191,19 +191,19 @@
       box-sizing: border-box;
     }
     .hs-mc-empty-btn:hover {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      border-color: var(--hs-fg);
     }
     .hs-mc-empty-btn.primary {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      border-color: var(--hs-fg);
     }
     .hs-mc-empty-btn.primary:hover {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      border-color: var(--hs-fg);
     }
     .hs-mc-empty-btn:disabled {
        cursor: default;

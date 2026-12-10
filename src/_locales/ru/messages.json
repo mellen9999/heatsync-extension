@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "разрешить пинги"
+  },
+  "lib_sec_theme": {
+    "message": "тема"
+  },
+  "mc_settings_theme": {
+    "message": "тема"
+  },
+  "mc_settings_theme_desc": {
+    "message": "цвета чата: готовая тема или твои восемь. всегда тёмная, поэтому слишком светлый выбор поправляется"
+  },
+  "mc_theme_custom": {
+    "message": "своя"
+  },
+  "mc_theme_code": {
+    "message": "код темы"
+  },
+  "mc_theme_copy": {
+    "message": "копировать"
+  },
+  "mc_theme_paste": {
+    "message": "вставить"
+  },
+  "mc_theme_bad": {
+    "message": "это не код темы"
+  },
+  "mc_theme_bg": {
+    "message": "фон"
+  },
+  "mc_theme_fg": {
+    "message": "текст"
+  },
+  "mc_theme_red": {
+    "message": "красный"
+  },
+  "mc_theme_green": {
+    "message": "зелёный"
+  },
+  "mc_theme_yellow": {
+    "message": "жёлтый"
+  },
+  "mc_theme_blue": {
+    "message": "синий"
+  },
+  "mc_theme_magenta": {
+    "message": "пурпурный"
+  },
+  "mc_theme_cyan": {
+    "message": "голубой"
+  },
+  "mc_theme_note_bg": {
+    "message": "фон затемнён, чтобы текст читался"
+  },
+  "mc_theme_note_fg": {
+    "message": "текст осветлён, чтобы читаться на фоне"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ осветлён, чтобы читаться на фоне",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ не цвет, поэтому берётся стандартный",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

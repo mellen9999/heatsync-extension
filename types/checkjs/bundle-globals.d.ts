@@ -267,6 +267,7 @@ declare const getHsPaintSpec: typeof import('../../src/multichat/paints.js').get
 declare const getHsPickedColor: typeof import('../../src/multichat/paints.js').getHsPickedColor
 declare const getHsPlusTenureSince: typeof import('../../src/multichat/paints.js').getHsPlusTenureSince
 declare const getI18nLocale: typeof import('../../src/lib/browser-api.js').getI18nLocale
+declare const getNameMinRatio: typeof import('../../src/lib/utils.js').getNameMinRatio
 declare const getSenderEmotes: typeof import('../../src/multichat/emotes.js').getSenderEmotes
 declare const hasHeatsyncPaint: typeof import('../../src/lib/paint-spec.js').hasHeatsyncPaint
 declare const hasResolvedHsPaint: typeof import('../../src/multichat/paints.js').hasResolvedHsPaint
@@ -599,6 +600,7 @@ declare const setHsPaintEntry: typeof import('../../src/multichat/paints.js').se
 declare const setHsPlusEntry: typeof import('../../src/multichat/paints.js').setHsPlusEntry
 declare const setI18nLocale: typeof import('../../src/lib/browser-api.js').setI18nLocale
 declare const setLogger: typeof import('../../src/lib/glyph-mask.js').setLogger
+declare const setNameMinRatio: typeof import('../../src/lib/utils.js').setNameMinRatio
 declare const settingShowsOnHost: typeof import('../../src/lib/settings-schema.js').settingShowsOnHost
 declare const sfxCheckFile: typeof import('../../src/multichat/sounds.js').sfxCheckFile
 declare const sfxCleanName: typeof import('../../src/multichat/sounds.js').sfxCleanName

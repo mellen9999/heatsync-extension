@@ -49,9 +49,9 @@
       padding: 0;
       gap: 0;
       border-bottom: none;
-      border-left: 1px solid #fff;
+      border-left: 1px solid var(--hs-fg);
       border-radius: 0;
-      background: #000;
+      background: var(--hs-bg);
       overflow-y: auto;
       overflow-x: visible;
       scrollbar-width: none;
@@ -171,7 +171,7 @@
       bottom: 44px;
       top: auto;
       padding: 0;
-      border-top: 1px solid #fff;
+      border-top: 1px solid var(--hs-fg);
       border-bottom: none;
       z-index: 1001;
     }
@@ -218,9 +218,9 @@
       padding: 0;
       gap: 0;
       border-bottom: none;
-      border-right: 1px solid #fff;
+      border-right: 1px solid var(--hs-fg);
       border-radius: 0;
-      background: #000;
+      background: var(--hs-bg);
       overflow-y: auto;
       overflow-x: visible;
       scrollbar-width: none;
@@ -329,7 +329,7 @@
       width: auto !important;
       height: auto !important;
       z-index: 9999 !important;
-      background: #000 !important;
+      background: var(--hs-bg) !important;
     }
     /* YouTube /live_chat pop-out: the YT right-dock rule in 17-platform-position
        (body.hs-platform-yt:not(.hs-offline).hs-chat-right #hs-mc-container) is
@@ -348,7 +348,7 @@
       max-width: none !important;
       height: auto !important;
       z-index: 9999 !important;
-      background: #000 !important;
+      background: var(--hs-bg) !important;
     }
     /* Kill the native YouTube chat in the /live_chat pop-out — our overlay
        REPLACES it (reading the server relay, not this window's DOM), so native

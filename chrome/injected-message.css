@@ -1,8 +1,6 @@
 /* OP Message Injection Styles */
-/* Standalone stylesheet injected into host page DOM — no guarantee :root
-   custom props (styles/00-palette.css) are in scope here, so hexes stay
-   literal. Pinned to the color doctrine for reference: red (#ff0000) =
-   danger/OP-highlight, mirrors var(--hs-danger) in styles/00-palette.css. */
+/* Standalone stylesheet injected into host page DOM. The colours are the slot vars (--hs-*): early-layout.js
+   defines the base palette on every host page at document_start and the theme moves it. red = danger/OP-highlight. */
 
 /* Base injected message styles */
 .heatsync-injected-message {
@@ -11,13 +9,13 @@
 
 /* Hover effect */
 .heatsync-injected-message:hover {
-  background: #000000 !important;
+  background: var(--hs-bg) !important;
 }
 
 /* OP Badge - UNIFIED with site style (bulletproof) */
 .heatsync-op-badge {
-  background: #000000 !important;
-  color: #ff0000 !important;
+  background: var(--hs-bg) !important;
+  color: var(--hs-red) !important;
   width: 18px !important;
   height: 18px !important;
   padding: 0 !important;
@@ -31,7 +29,7 @@
   align-items: center !important;
   justify-content: center !important;
   vertical-align: middle !important;
-  border: 1px solid #ff0000 !important;
+  border: 1px solid var(--hs-red) !important;
   box-sizing: border-box !important;
   line-height: 1 !important;
 }
@@ -40,27 +38,27 @@
 
 /* Twitch */
 .heatsync-twitch-message .chat-line__no-background {
-  border-left: 4px solid #ff0000 !important;
-  background: #000000 !important;
+  border-left: 4px solid var(--hs-red) !important;
+  background: var(--hs-bg) !important;
   padding: 8px !important;
   margin: 2px 0 !important;
 }
 
 .heatsync-twitch-message:hover .chat-line__no-background {
-  background: #000000 !important;
+  background: var(--hs-bg) !important;
 }
 
 /* Kick */
 .heatsync-kick-message[data-index] > div {
-  border-left: 4px solid #ff0000 !important;
-  background: #000000 !important;
+  border-left: 4px solid var(--hs-red) !important;
+  background: var(--hs-bg) !important;
   padding: 8px !important;
   margin: 4px 0 !important;
   border-radius: 0 !important;
 }
 
 .heatsync-kick-message[data-index]:hover > div {
-  background: #000000 !important;
+  background: var(--hs-bg) !important;
 }
 
 /* Click cursor */

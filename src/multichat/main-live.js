@@ -698,14 +698,16 @@ function _renderMessagesImpl(id, opts) {
 }
 
 // Memoized: input color strings are bounded (Twitch colors per session are
-// a small set). Cache resets when readableNamesEnabled flips. boostReadability
+// a small set). Cache resets when readableNamesEnabled flips or the theme moves the name ratio. boostReadability
 // does HSL math (parseInt x6, Math.max/min) — was running 2-3x per msg build.
 let _colorCacheReadable = readableNamesEnabled
+let _colorCacheRatio = getNameMinRatio()
 const _colorCache = new Map()
 function sanitizeColor(color) {
-  if (_colorCacheReadable !== readableNamesEnabled) {
+  if (_colorCacheReadable !== readableNamesEnabled || _colorCacheRatio !== getNameMinRatio()) {
     _colorCache.clear()
     _colorCacheReadable = readableNamesEnabled
+    _colorCacheRatio = getNameMinRatio()
   }
   const hit = _colorCache.get(color)
   if (hit !== undefined) return hit
@@ -1516,7 +1518,7 @@ async function showLiveChannelPicker(anchorEl) {
   const menu = document.createElement('div')
   menu.id = 'hs-mc-live-picker'
   const rect = anchorEl.getBoundingClientRect()
-  menu.style.cssText = `position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;padding:4px 0;min-width:130px;font-size:13px;font-family:inherit;left:${rect.left}px;top:${rect.bottom + 2}px;`
+  menu.style.cssText = `position:fixed;z-index:99999;background:var(--hs-bg);border:1px solid var(--hs-fg);padding:4px 0;min-width:130px;font-size:13px;font-family:inherit;left:${rect.left}px;top:${rect.bottom + 2}px;`
 
   const curLive = getLiveChannel()?.toLowerCase()
 
@@ -1530,11 +1532,11 @@ async function showLiveChannelPicker(anchorEl) {
     item.appendChild(dot)
     item.appendChild(document.createTextNode(ch.name))
 
-    const baseColor = isActive ? '#fff' : '#fff'
+    const baseColor = isActive ? 'var(--hs-fg)' : 'var(--hs-fg)'
     item.style.cssText = `padding:6px 12px;cursor:pointer;color:${baseColor};white-space:nowrap;`
     item.addEventListener('mouseenter', () => {
-      item.style.background = '#fff'
-      item.style.color = '#000'
+      item.style.background = 'var(--hs-fg)'
+      item.style.color = 'var(--hs-bg)'
     })
     item.addEventListener('mouseleave', () => {
       item.style.background = 'none'
@@ -1555,14 +1557,14 @@ async function showLiveChannelPicker(anchorEl) {
   const edit = document.createElement('div')
   edit.textContent = t('mc_main_edit_platforms')
   edit.style.cssText =
-    'padding:6px 12px;cursor:pointer;color:#fff;white-space:nowrap;border-top:1px solid #ffffff;margin-top:4px;'
+    'padding:6px 12px;cursor:pointer;color:var(--hs-fg);white-space:nowrap;border-top:1px solid var(--hs-fg);margin-top:4px;'
   edit.addEventListener('mouseenter', () => {
-    edit.style.background = '#fff'
-    edit.style.color = '#000'
+    edit.style.background = 'var(--hs-fg)'
+    edit.style.color = 'var(--hs-bg)'
   })
   edit.addEventListener('mouseleave', () => {
     edit.style.background = 'none'
-    edit.style.color = '#fff'
+    edit.style.color = 'var(--hs-fg)'
   })
   edit.addEventListener('click', () => {
     menu.remove()

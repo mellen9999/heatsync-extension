@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "tillad pings"
+  },
+  "lib_sec_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "chattens farver: et færdigt tema eller dine egne otte. altid mørkt, så et for lyst valg bliver justeret"
+  },
+  "mc_theme_custom": {
+    "message": "eget"
+  },
+  "mc_theme_code": {
+    "message": "temakode"
+  },
+  "mc_theme_copy": {
+    "message": "kopiér"
+  },
+  "mc_theme_paste": {
+    "message": "indsæt"
+  },
+  "mc_theme_bad": {
+    "message": "ikke en temakode"
+  },
+  "mc_theme_bg": {
+    "message": "baggrund"
+  },
+  "mc_theme_fg": {
+    "message": "tekst"
+  },
+  "mc_theme_red": {
+    "message": "rød"
+  },
+  "mc_theme_green": {
+    "message": "grøn"
+  },
+  "mc_theme_yellow": {
+    "message": "gul"
+  },
+  "mc_theme_blue": {
+    "message": "blå"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyan"
+  },
+  "mc_theme_note_bg": {
+    "message": "baggrunden er gjort mørkere, så teksten kan læses"
+  },
+  "mc_theme_note_fg": {
+    "message": "teksten er gjort lysere, så den kan læses på baggrunden"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ er gjort lysere, så den kan læses på baggrunden",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ var ikke en farve, så standarden bruges",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

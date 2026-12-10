@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "pings erlauben"
+  },
+  "lib_sec_theme": {
+    "message": "thema"
+  },
+  "mc_settings_theme": {
+    "message": "thema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "die farben des chats: ein fertiges thema oder deine eigenen acht. immer dunkel, ein zu heller wert wird angepasst"
+  },
+  "mc_theme_custom": {
+    "message": "eigenes"
+  },
+  "mc_theme_code": {
+    "message": "themencode"
+  },
+  "mc_theme_copy": {
+    "message": "kopieren"
+  },
+  "mc_theme_paste": {
+    "message": "einfügen"
+  },
+  "mc_theme_bad": {
+    "message": "kein themencode"
+  },
+  "mc_theme_bg": {
+    "message": "hintergrund"
+  },
+  "mc_theme_fg": {
+    "message": "text"
+  },
+  "mc_theme_red": {
+    "message": "rot"
+  },
+  "mc_theme_green": {
+    "message": "grün"
+  },
+  "mc_theme_yellow": {
+    "message": "gelb"
+  },
+  "mc_theme_blue": {
+    "message": "blau"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyan"
+  },
+  "mc_theme_note_bg": {
+    "message": "hintergrund abgedunkelt, damit der text lesbar bleibt"
+  },
+  "mc_theme_note_fg": {
+    "message": "text aufgehellt, damit er auf dem hintergrund lesbar ist"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ aufgehellt, damit es auf dem hintergrund lesbar ist",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ war keine farbe, es wird der standard genutzt",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

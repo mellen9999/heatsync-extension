@@ -85,7 +85,7 @@ describe('the squares are drawn in full colour', () => {
     const on = rule('.hs-mc-st-btn')
     expect(on).toContain('background: var(--st) !important')
     expect(on).toContain('border-color: var(--st) !important')
-    expect(on).toContain('color: #000 !important')
+    expect(on).toContain('color: var(--hs-bg) !important')
     for (const p of ['twitch', 'kick', 'youtube'])
       expect(rule(`.hs-mc-st-btn.hs-mc-st-${p}`)).toContain(`--st: var(--hs-plat-${p})`)
   })
@@ -101,8 +101,8 @@ describe('the squares are drawn in full colour', () => {
     const at = CSS.indexOf('.hs-mc-st-btn:hover')
     const hover = CSS.slice(at, CSS.indexOf('}', at))
     expect(hover).toContain('.hs-mc-st-btn.off:active')
-    expect(hover).toContain('background: #fff !important')
-    expect(hover).toContain('color: #000 !important')
+    expect(hover).toContain('background: var(--hs-fg) !important')
+    expect(hover).toContain('color: var(--hs-bg) !important')
   })
 
   test('square corners, no gradients, no rounding', () => {

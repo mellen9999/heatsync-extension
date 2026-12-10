@@ -352,12 +352,12 @@ function clearYtPace(channelId) {
 // outlined red + blink (5000+, the only tier that blinks). Hue steps, never
 // fades; no glow, no shadow.
 function heatLadder(heat) {
-  if (heat >= 5000) return { color: '#ff0000', box: true, bold: true, blink: true }
-  if (heat >= 1000) return { color: '#ff0000', bold: true }
-  if (heat >= 250) return { color: '#ffff00', bold: true }
-  if (heat >= 50) return { color: '#ffff00', bold: false }
-  if (heat >= 10) return { color: '#ffffff', bold: true }
-  return { color: '#ffffff', bold: false }
+  if (heat >= 5000) return { color: 'var(--hs-red)', box: true, bold: true, blink: true }
+  if (heat >= 1000) return { color: 'var(--hs-red)', bold: true }
+  if (heat >= 250) return { color: 'var(--hs-yellow)', bold: true }
+  if (heat >= 50) return { color: 'var(--hs-yellow)', bold: false }
+  if (heat >= 10) return { color: 'var(--hs-fg)', bold: true }
+  return { color: 'var(--hs-fg)', bold: false }
 }
 
 function formatHeat(heat) {
@@ -507,15 +507,15 @@ function showFeedEditUI(div, msg) {
   ta.maxLength = 500
   ta.rows = 2
   ta.style.cssText =
-    'flex:1;background:#000;color:#fff;border:1px solid #ffffff;padding:4px;font-family:inherit;font-size:13px;resize:vertical;'
+    'flex:1;background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:4px;font-family:inherit;font-size:13px;resize:vertical;'
   const saveBtn = document.createElement('button')
   saveBtn.textContent = t('mc_mr_save')
   saveBtn.style.cssText =
-    'background:#fff;color:#000;border:none;padding:4px 8px;font-family:inherit;font-size:13px;cursor:pointer;'
+    'background:var(--hs-fg);color:var(--hs-bg);border:none;padding:4px 8px;font-family:inherit;font-size:13px;cursor:pointer;'
   const cancelBtn = document.createElement('button')
   cancelBtn.textContent = t('mc_mr_cancel')
   cancelBtn.style.cssText =
-    'background:#000;color:#fff;border:1px solid #ffffff;padding:4px 8px;font-family:inherit;font-size:13px;cursor:pointer;'
+    'background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:4px 8px;font-family:inherit;font-size:13px;cursor:pointer;'
   const errEl = document.createElement('div')
   errEl.style.cssText = 'font-size:13px;color:var(--hs-danger);margin-top:2px;'
   form.append(ta, saveBtn, cancelBtn)
@@ -2254,7 +2254,7 @@ function renderFeed() {
     const banner = document.createElement('div')
     banner.className = 'hs-mc-feed-fallback-banner'
     banner.style.cssText =
-      'padding:2px 10px;background:#ffffff;color:#000000;font-size:13px;margin-bottom:4px;line-height:18px'
+      'padding:2px 10px;background:var(--hs-fg);color:var(--hs-bg);font-size:13px;margin-bottom:4px;line-height:18px'
     // signed out follows too: they live on this device, so the nudge is the same one
     banner.textContent = feedFallbackIsCold ? t('mc_social_banner_newest') : t('mc_social_banner_hot_month')
     frag.appendChild(banner)
@@ -2471,7 +2471,7 @@ function buildFeedMessageDiv(m, opUsername) {
     : ''
   const tripcodeHtml = m.tripcode ? `<span class="hs-tripcode">${escapeHtml(m.tripcode)}</span>` : ''
   const userHtml = isAnon
-    ? `${anonAvatar}<span class="hs-feed-user" style="color:#ffffff">${t('mc_social_anonymous')}</span>${tripcodeHtml}`
+    ? `${anonAvatar}<span class="hs-feed-user" style="color:var(--hs-fg)">${t('mc_social_anonymous')}</span>${tripcodeHtml}`
     : `${userAvatar}${feedAuthorLink(m)}${tripcodeHtml}`
 
   // Media/embeds (img, video, iframe) — values inside are pre-sanitized via escapeHtml/safeUrl/sanitizeEmbedId
@@ -2524,7 +2524,7 @@ function buildFeedMessageDiv(m, opUsername) {
       const badge = document.createElement('span')
       badge.className = 'hs-feed-edited'
       badge.textContent = ` ${t('mc_social_edited')}`
-      badge.style.cssText = 'color:#ffffff;font-size:13px;margin-left:4px;'
+      badge.style.cssText = 'color:var(--hs-fg);font-size:13px;margin-left:4px;'
       body.appendChild(badge)
     }
   }
@@ -3699,7 +3699,7 @@ function renderDiscoverTab() {
             const a = document.createElement('a')
             a.href = '#'
             a.textContent = t('mc_social_import_follows')
-            a.style.color = '#fff'
+            a.style.color = 'var(--hs-fg)'
             a.style.textDecoration = 'none'
             a.addEventListener('click', async (e) => {
               e.preventDefault()

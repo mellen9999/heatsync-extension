@@ -197,12 +197,12 @@ function openSubForCurrentTab(anchorEl) {
   const menu = document.createElement('div')
   menu.id = 'hs-mc-ctx-menu'
   menu.style.cssText =
-    'position:fixed;z-index:99999;background:#000;border:1px solid #ffffff;border-radius:0;padding:4px 0;min-width:150px;'
+    'position:fixed;z-index:99999;background:var(--hs-bg);border:1px solid var(--hs-fg);border-radius:0;padding:4px 0;min-width:150px;'
   for (const l of links) {
     const item = document.createElement('div')
     item.textContent = l.label
-    item.style.cssText = 'padding:6px 12px;cursor:pointer;color:#ffffff;'
-    item.addEventListener('mouseenter', () => (item.style.background = '#000000'), {
+    item.style.cssText = 'padding:6px 12px;cursor:pointer;color:var(--hs-fg);'
+    item.addEventListener('mouseenter', () => (item.style.background = 'var(--hs-bg)'), {
       signal: mcSignal,
     })
     item.addEventListener('mouseleave', () => (item.style.background = ''), { signal: mcSignal })
@@ -249,7 +249,7 @@ function _insertPanelCallout(el) {
 
 // the white strip the panel's banners share (api down, sign in again): one string, three banners
 const MC_BANNER_CSS =
-  'background:#fff;color:#000;font:600 13px/1.4 monospace;padding:6px 10px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;'
+  'background:var(--hs-fg);color:var(--hs-bg);font:600 13px/1.4 monospace;padding:6px 10px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;'
 
 // Render a small banner inside the multichat panel when an upstream API is unreachable.
 // Auto-removes when state flips back to 'up'. Only renders when our panel is mounted.
@@ -304,7 +304,7 @@ function showAuthLoginBanner(loggedIn) {
   link.target = '_blank'
   link.rel = 'noopener'
   link.textContent = t('mc_sign_in')
-  link.style.cssText = 'color:#000;text-decoration:underline;font-weight:700;'
+  link.style.cssText = 'color:var(--hs-bg);text-decoration:underline;font-weight:700;'
   const dismiss = hsXButton('hs-x-inline', t('mc_main_dismiss'), () => banner.remove())
   dismiss.style.marginLeft = '4px'
   banner.append(text, link, dismiss)
@@ -334,7 +334,7 @@ function showEmoteLoginNudge() {
   link.rel = 'noopener'
   link.textContent = t('btn_auth_login')
   // nowrap so the link never splits across lines when the panel is narrow
-  link.style.cssText = 'color:#000;text-decoration:underline;font-weight:700;cursor:pointer;white-space:nowrap;'
+  link.style.cssText = 'color:var(--hs-bg);text-decoration:underline;font-weight:700;cursor:pointer;white-space:nowrap;'
   const dismiss = hsXButton('hs-x-inline', t('mc_main_dismiss'), () => banner.remove())
   dismiss.style.marginLeft = '4px'
   banner.append(text, link, dismiss)

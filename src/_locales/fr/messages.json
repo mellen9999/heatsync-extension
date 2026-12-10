@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "autoriser les pings"
+  },
+  "lib_sec_theme": {
+    "message": "thème"
+  },
+  "mc_settings_theme": {
+    "message": "thème"
+  },
+  "mc_settings_theme_desc": {
+    "message": "les couleurs du chat : un thème prêt ou tes huit couleurs. toujours sombre, donc un choix trop clair est ajusté"
+  },
+  "mc_theme_custom": {
+    "message": "perso"
+  },
+  "mc_theme_code": {
+    "message": "code du thème"
+  },
+  "mc_theme_copy": {
+    "message": "copier"
+  },
+  "mc_theme_paste": {
+    "message": "coller"
+  },
+  "mc_theme_bad": {
+    "message": "ce n'est pas un code de thème"
+  },
+  "mc_theme_bg": {
+    "message": "fond"
+  },
+  "mc_theme_fg": {
+    "message": "texte"
+  },
+  "mc_theme_red": {
+    "message": "rouge"
+  },
+  "mc_theme_green": {
+    "message": "vert"
+  },
+  "mc_theme_yellow": {
+    "message": "jaune"
+  },
+  "mc_theme_blue": {
+    "message": "bleu"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyan"
+  },
+  "mc_theme_note_bg": {
+    "message": "fond assombri pour que le texte reste lisible"
+  },
+  "mc_theme_note_fg": {
+    "message": "texte éclairci pour qu’il se lise sur le fond"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ éclairci pour qu’il se lise sur le fond",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ n'était pas une couleur, le défaut est utilisé",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

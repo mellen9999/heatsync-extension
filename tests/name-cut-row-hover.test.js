@@ -35,10 +35,10 @@ function ruleFor(needle) {
 
 test('a hovered filled row keeps its name white on the black cutout', () => {
   const name = ruleFor(':hover .hs-name-cut :where(a, .hs-mc-user):not(:hover),')
-  expect(name.body).toContain('color: #fff !important')
-  expect(name.body).toContain('-webkit-text-fill-color: #fff !important')
+  expect(name.body).toContain('color: var(--hs-fg) !important')
+  expect(name.body).toContain('-webkit-text-fill-color: var(--hs-fg) !important')
   const row = ruleFor(':not([data-hs-name-hover]):hover *,')
-  expect(row.body).toContain('color: #000 !important')
+  expect(row.body).toContain('color: var(--hs-bg) !important')
   const rowSel = row.sels.find((x) => x.endsWith(':hover *'))
   for (const sel of name.sels.filter((x) => x.includes(':hover'))) {
     expect({ sel, wins: beats(specificity(sel), specificity(rowSel)) }).toEqual({ sel, wins: true })

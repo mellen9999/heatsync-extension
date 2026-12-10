@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "cho phép ping"
+  },
+  "lib_sec_theme": {
+    "message": "giao diện"
+  },
+  "mc_settings_theme": {
+    "message": "giao diện"
+  },
+  "mc_settings_theme_desc": {
+    "message": "màu của chat: một giao diện có sẵn hoặc tám màu của riêng bạn. luôn tối, nên màu quá sáng sẽ được chỉnh lại"
+  },
+  "mc_theme_custom": {
+    "message": "tùy chỉnh"
+  },
+  "mc_theme_code": {
+    "message": "mã giao diện"
+  },
+  "mc_theme_copy": {
+    "message": "sao chép"
+  },
+  "mc_theme_paste": {
+    "message": "dán"
+  },
+  "mc_theme_bad": {
+    "message": "không phải mã giao diện"
+  },
+  "mc_theme_bg": {
+    "message": "nền"
+  },
+  "mc_theme_fg": {
+    "message": "chữ"
+  },
+  "mc_theme_red": {
+    "message": "đỏ"
+  },
+  "mc_theme_green": {
+    "message": "xanh lá"
+  },
+  "mc_theme_yellow": {
+    "message": "vàng"
+  },
+  "mc_theme_blue": {
+    "message": "xanh dương"
+  },
+  "mc_theme_magenta": {
+    "message": "đỏ tươi"
+  },
+  "mc_theme_cyan": {
+    "message": "lục lam"
+  },
+  "mc_theme_note_bg": {
+    "message": "đã làm tối nền để chữ vẫn đọc được"
+  },
+  "mc_theme_note_fg": {
+    "message": "đã làm sáng chữ để đọc được trên nền"
+  },
+  "mc_theme_note_accent": {
+    "message": "đã làm sáng $COLOUR$ để đọc được trên nền",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ không phải màu, nên dùng mặc định",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

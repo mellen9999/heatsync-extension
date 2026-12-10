@@ -11,9 +11,9 @@
     .hs-mc-defaults-btn {
       font: inherit;
       font-size: 13px;
-      background: #000;
-      color: #fff;
-      border: 1px solid #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       border-radius: 0;
       padding: 2px 10px;
       cursor: pointer;
@@ -24,7 +24,7 @@
     .hs-mc-defaults-btn:hover,
     .hs-mc-defaults-btn:focus-visible,
     .hs-mc-defaults-btn:active {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
       outline: none;
     }

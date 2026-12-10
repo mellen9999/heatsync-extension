@@ -629,7 +629,7 @@ function applyPlatformPositionOverrides() {
       // the panel overlaps host chat and must outrank twitch's React layout.
       const twitchNoChannel = hostPlatform === 'twitch' && document.body.classList.contains('hs-twitch-no-channel')
       container.style.setProperty('z-index', twitchNoChannel ? '1500' : '9999', 'important')
-      container.style.setProperty('background', '#000', 'important')
+      container.style.setProperty('background', 'var(--hs-bg)', 'important')
       // Twitch-only: offset by .top-nav height for left/top so the rotate
       // buttons aren't trapped under Following/Browse (HS lives inside
       // .channel-root__right-column's z=1 stacking context, can't outrank).

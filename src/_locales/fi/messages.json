@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "salli pingit"
+  },
+  "lib_sec_theme": {
+    "message": "teema"
+  },
+  "mc_settings_theme": {
+    "message": "teema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "chatin värit: valmis teema tai omat kahdeksan. aina tumma, joten liian vaalea valinta säädetään"
+  },
+  "mc_theme_custom": {
+    "message": "oma"
+  },
+  "mc_theme_code": {
+    "message": "teemakoodi"
+  },
+  "mc_theme_copy": {
+    "message": "kopioi"
+  },
+  "mc_theme_paste": {
+    "message": "liitä"
+  },
+  "mc_theme_bad": {
+    "message": "ei ole teemakoodi"
+  },
+  "mc_theme_bg": {
+    "message": "tausta"
+  },
+  "mc_theme_fg": {
+    "message": "teksti"
+  },
+  "mc_theme_red": {
+    "message": "punainen"
+  },
+  "mc_theme_green": {
+    "message": "vihreä"
+  },
+  "mc_theme_yellow": {
+    "message": "keltainen"
+  },
+  "mc_theme_blue": {
+    "message": "sininen"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "syaani"
+  },
+  "mc_theme_note_bg": {
+    "message": "tausta tummennettu, jotta teksti pysyy luettavana"
+  },
+  "mc_theme_note_fg": {
+    "message": "teksti vaalennettu, jotta se näkyy taustalla"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ vaalennettu, jotta se näkyy taustalla",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ ei ollut väri, joten käytetään oletusta",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

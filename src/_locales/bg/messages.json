@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "разреши пингове"
+  },
+  "lib_sec_theme": {
+    "message": "тема"
+  },
+  "mc_settings_theme": {
+    "message": "тема"
+  },
+  "mc_settings_theme_desc": {
+    "message": "цветовете на чата: готова тема или твоите осем. винаги тъмна, затова твърде светъл избор се коригира"
+  },
+  "mc_theme_custom": {
+    "message": "по избор"
+  },
+  "mc_theme_code": {
+    "message": "код на темата"
+  },
+  "mc_theme_copy": {
+    "message": "копирай"
+  },
+  "mc_theme_paste": {
+    "message": "постави"
+  },
+  "mc_theme_bad": {
+    "message": "не е код на тема"
+  },
+  "mc_theme_bg": {
+    "message": "фон"
+  },
+  "mc_theme_fg": {
+    "message": "текст"
+  },
+  "mc_theme_red": {
+    "message": "червено"
+  },
+  "mc_theme_green": {
+    "message": "зелено"
+  },
+  "mc_theme_yellow": {
+    "message": "жълто"
+  },
+  "mc_theme_blue": {
+    "message": "синьо"
+  },
+  "mc_theme_magenta": {
+    "message": "магента"
+  },
+  "mc_theme_cyan": {
+    "message": "циан"
+  },
+  "mc_theme_note_bg": {
+    "message": "фонът е затъмнен, за да се чете текстът"
+  },
+  "mc_theme_note_fg": {
+    "message": "текстът е осветлен, за да се чете върху фона"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ е осветлено, за да се чете върху фона",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ не е цвят, затова се ползва стандартният",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

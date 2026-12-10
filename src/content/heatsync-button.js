@@ -471,7 +471,7 @@
         background: var(--color-background-button-text-default, transparent);
         border: none;
         border-radius: 0;
-        color: var(--color-fill-button-icon, #fff);
+        color: var(--color-fill-button-icon, var(--hs-fg));
         cursor: pointer;
         user-select: none;
         vertical-align: middle;
@@ -481,13 +481,13 @@
       }
 
       .heatsync-chat-btn:hover {
-        background-color: #fff;
-        color: #000;
+        background-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-chat-btn:active {
-        background-color: #fff;
-        color: #000;
+        background-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-chat-btn img {
@@ -507,8 +507,8 @@
         max-height: calc(100vh - 10px);
         height: auto;
         margin-bottom: 8px;
-        background: #000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
         z-index: 4999;
         overflow: hidden;
@@ -525,14 +525,14 @@
         align-items: center;
         justify-content: space-between;
         padding: 6px 12px;
-        background: #000;
-        border-bottom: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border-bottom: 1px solid var(--hs-fg);
       }
 
       .heatsync-panel-title {
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: var(--hs-fg);
         display: flex;
         align-items: center;
         gap: 8px;
@@ -547,15 +547,15 @@
       .heatsync-panel-close {
         background: none;
         border: none;
-        color: #ffffff;
+        color: var(--hs-fg);
         cursor: pointer;
         padding: 4px;
         border-radius: 0;
       }
 
       .heatsync-panel-close:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-panel-back {
@@ -573,8 +573,8 @@
 
       .heatsync-header-btn {
         background: none;
-        border: 1px solid #ffffff;
-        color: #ffffff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         cursor: pointer;
         padding: 4px 8px;
         border-radius: 0;
@@ -583,22 +583,22 @@
       }
 
       .heatsync-header-btn:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-header-btn.active {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       /* Bottom section with search + footer */
       .heatsync-panel-bottom {
         flex-shrink: 0;
-        background: #000;
-        border-top: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border-top: 1px solid var(--hs-fg);
       }
 
       .heatsync-panel-bottom .heatsync-search {
@@ -617,8 +617,8 @@
 
       .heatsync-settings-cog {
         background: none;
-        border: 1px solid #ffffff;
-        color: #ffffff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         cursor: pointer;
         padding: 6px;
         border-radius: 0;
@@ -630,9 +630,9 @@
 
       .heatsync-settings-cog:hover,
       .heatsync-settings-cog.active {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-settings-cog:disabled {
@@ -642,8 +642,8 @@
       }
 
       .heatsync-settings-cog.hs-flash-err {
-        border-color: #ff0000;
-        color: #ff0000;
+        border-color: var(--hs-red);
+        color: var(--hs-red);
         background: none;
       }
 
@@ -654,8 +654,8 @@
 
       .heatsync-size-btn {
         background: none;
-        border: 1px solid #ffffff;
-        color: #ffffff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         cursor: pointer;
         padding: 6px 10px;
         border-radius: 0;
@@ -665,15 +665,15 @@
       }
 
       .heatsync-size-btn:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-size-btn.active {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-panel-content {
@@ -686,26 +686,26 @@
       /* Search bar */
       .heatsync-search {
         padding: 8px 12px;
-        border-bottom: 1px solid #ffffff;
+        border-bottom: 1px solid var(--hs-fg);
       }
 
       .heatsync-search input {
         width: 100%;
         padding: 8px 12px;
-        background: #000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
-        color: #fff;
+        color: var(--hs-fg);
         font-size: 13px;
         outline: none;
       }
 
       .heatsync-search input:focus {
-        border-color: #fff;
+        border-color: var(--hs-fg);
       }
 
       .heatsync-search input::placeholder {
-        color: #ffffff;
+        color: var(--hs-fg);
       }
 
       /* Top search row — search input + source chips. Replaces the bottom search wrap. */
@@ -714,24 +714,24 @@
         align-items: center;
         gap: 6px;
         padding: 3px 8px;
-        background: #000;
-        border-bottom: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border-bottom: 1px solid var(--hs-fg);
         flex-shrink: 0;
       }
       .hs-top-search input {
         flex: 1;
         min-width: 0;
-        background: #000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
-        color: #fff;
+        color: var(--hs-fg);
         font-size: 13px;
         padding: 5px 8px;
         outline: none;
         font-family: inherit;
       }
-      .hs-top-search input:focus { border-color: #fff; }
-      .hs-top-search input::placeholder { color: #ffffff; }
+      .hs-top-search input:focus { border-color: var(--hs-fg); }
+      .hs-top-search input::placeholder { color: var(--hs-fg); }
 
       .hs-src-chips {
         display: none;
@@ -743,8 +743,8 @@
       }
       .hs-src-chip {
         background: none;
-        border: 1px solid #ffffff;
-        color: #ffffff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         font-size: 13px;
         font-weight: 700;
         padding: 3px 6px;
@@ -754,13 +754,13 @@
         line-height: 1.2;
         text-transform: lowercase;
       }
-      .hs-src-chip:hover { background: #fff; color: #000; border-color: #fff; }
+      .hs-src-chip:hover { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); }
       .hs-src-chip.active {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
-      .hs-src-chip.active:hover { background: #fff; border-color: #fff; }
+      .hs-src-chip.active:hover { background: var(--hs-fg); border-color: var(--hs-fg); }
 
       .hs-discover-item { cursor: pointer; }
 
@@ -768,8 +768,8 @@
       .heatsync-tabs {
         display: flex;
         flex-shrink: 0;
-        border-bottom: 1px solid #ffffff;
-        background: #000;
+        border-bottom: 1px solid var(--hs-fg);
+        background: var(--hs-bg);
       }
 
       .heatsync-tab {
@@ -782,7 +782,7 @@
         padding: 3px 4px;
         background: none;
         border: none;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
         cursor: pointer;
         border-bottom: 2px solid transparent;
@@ -790,19 +790,19 @@
       }
 
       .heatsync-tab:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-tab.active {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-tab-count {
         display: block;
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         margin-left: 0;
       }
 
@@ -853,7 +853,7 @@
 
       /* Keyboard focus highlight */
       .heatsync-emote-wrap.hs-kb-focus {
-        outline: 2px solid #fff;
+        outline: 2px solid var(--hs-fg);
         outline-offset: -2px;
       }
 
@@ -878,21 +878,21 @@
          outline rule below. The old green/orange tiers (owned vs unadded) are
          gone — slot membership is no longer a render-time distinction. */
       .heatsync-emote-wrap:hover {
-        background: #fff;
+        background: var(--hs-fg);
       }
 
       /* Blocked emotes: dashed outline on the wrap (so the image's opacity
          doesn't drag the outline into invisibility), image hidden via
          visibility so the slot keeps its 32×32 layout. */
       .heatsync-emote-wrap.blocked {
-        outline: 2px dashed #ffffff !important;
+        outline: 2px dashed var(--hs-fg) !important;
         outline-offset: -2px !important;
       }
       .heatsync-emote-wrap.blocked img {
         visibility: hidden !important;
       }
       .heatsync-emote-wrap.blocked:hover {
-        background: #ff0000;
+        background: var(--hs-red);
       }
 
       /* Provider section headers */
@@ -907,7 +907,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 6px 8px;
-        background: #000;
+        background: var(--hs-bg);
         border-radius: 0;
         margin-bottom: 6px;
       }
@@ -924,34 +924,34 @@
 
       .heatsync-provider-label.seventv,
       .heatsync-provider-label.bttv,
-      .heatsync-provider-label.ffz { color: #ffffff; }
+      .heatsync-provider-label.ffz { color: var(--hs-fg); }
 
       .heatsync-provider-count {
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-weight: normal;
       }
 
       .heatsync-add-all-btn {
         padding: 3px 8px;
         background: transparent;
-        border: 1px solid #ffffff;
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
         cursor: pointer;
         transition: none;
       }
 
       .heatsync-add-all-btn:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-add-all-btn.added {
-        border-color: #00ff00;
-        color: #00ff00;
+        border-color: var(--hs-green);
+        color: var(--hs-green);
       }
 
       .heatsync-add-all-btn:disabled {
@@ -963,7 +963,7 @@
       .heatsync-login-msg {
         padding: 20px;
         text-align: center;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
       }
 
@@ -973,8 +973,8 @@
       }
 
       .heatsync-login-msg a:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
         text-decoration: none;
       }
 
@@ -987,9 +987,9 @@
 
       .heatsync-size-toggle {
         background: none;
-        border: 1px solid #ffffff;
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
         padding: 2px 6px;
         cursor: pointer;
@@ -997,15 +997,15 @@
       }
 
       .heatsync-size-toggle:hover {
-        background: #fff;
-        border-color: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        border-color: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       .heatsync-empty {
         padding: 40px 20px;
         text-align: center;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
       }
 
@@ -1018,8 +1018,8 @@
         padding: 28px 20px;
         text-align: center;
       }
-      .hs-coldstart-title { color: #fff; font-size: 13px; font-weight: 700; }
-      .hs-coldstart-sub { color: #ffffff; font-size: 13px; max-width: 260px; line-height: 1.4; }
+      .hs-coldstart-title { color: var(--hs-fg); font-size: 13px; font-weight: 700; }
+      .hs-coldstart-sub { color: var(--hs-fg); font-size: 13px; max-width: 260px; line-height: 1.4; }
       .hs-coldstart .hs-import-channel-btn { flex: none; padding: 6px 14px; }
 
       /* Saved emote sets list */
@@ -1041,7 +1041,7 @@
         line-height: 1.3;
       }
       .heatsync-set-item:hover {
-        background: #000000;
+        background: var(--hs-bg);
       }
       .heatsync-set-info {
         display: flex;
@@ -1054,7 +1054,7 @@
       .heatsync-set-name {
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: var(--hs-fg);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1062,14 +1062,14 @@
       }
       .heatsync-set-meta {
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         flex-shrink: 0;
         white-space: nowrap;
       }
       .heatsync-set-apply-btn {
         background: transparent;
-        color: #fff;
-        border: 1px solid #fff;
+        color: var(--hs-fg);
+        border: 1px solid var(--hs-fg);
         padding: 0 6px;
         font: inherit;
         font-size: 13px;
@@ -1080,28 +1080,28 @@
         line-height: 1.4;
       }
       .heatsync-set-apply-btn:hover {
-        background: #fff;
-        color: #000;
-        border-color: #fff;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
+        border-color: var(--hs-fg);
       }
       .heatsync-set-apply-btn.confirming {
-        background: #fff;
-        color: #000;
-        border-color: #fff;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
+        border-color: var(--hs-fg);
       }
       .heatsync-set-apply-btn.applying {
         opacity: 0.6;
         cursor: wait;
       }
       .heatsync-set-apply-btn.applied {
-        background: #000000;
-        color: #00ff00;
-        border-color: #00ff00;
+        background: var(--hs-bg);
+        color: var(--hs-green);
+        border-color: var(--hs-green);
       }
       .heatsync-set-apply-btn.failed {
-        background: #000000;
-        color: #ff0000;
-        border-color: #ff0000;
+        background: var(--hs-bg);
+        color: var(--hs-red);
+        border-color: var(--hs-red);
       }
 
       /* Removed emotes history list */
@@ -1122,7 +1122,7 @@
         line-height: 1.3;
       }
       .heatsync-history-item:hover {
-        background: #000000;
+        background: var(--hs-bg);
       }
       .heatsync-history-thumb {
         height: 18px;
@@ -1144,7 +1144,7 @@
       .heatsync-history-name {
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: var(--hs-fg);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1152,14 +1152,14 @@
       }
       .heatsync-history-meta {
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         flex-shrink: 0;
         white-space: nowrap;
       }
       .heatsync-restore-btn {
         background: transparent;
-        color: #fff;
-        border: 1px solid #fff;
+        color: var(--hs-fg);
+        border: 1px solid var(--hs-fg);
         padding: 0 6px;
         font: inherit;
         font-size: 13px;
@@ -1170,35 +1170,35 @@
         line-height: 1.4;
       }
       .heatsync-restore-btn:hover {
-        background: #fff;
-        color: #000;
-        border-color: #fff;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
+        border-color: var(--hs-fg);
       }
       .heatsync-restore-btn.confirming {
-        background: #fff;
-        color: #000;
-        border-color: #fff;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
+        border-color: var(--hs-fg);
       }
       .heatsync-restore-btn.restoring {
         opacity: 0.6;
         cursor: wait;
       }
       .heatsync-restore-btn.restored {
-        background: #000000;
-        color: #00ff00;
-        border-color: #00ff00;
+        background: var(--hs-bg);
+        color: var(--hs-green);
+        border-color: var(--hs-green);
       }
       .heatsync-restore-btn.failed {
-        background: #000000;
-        color: #ff0000;
-        border-color: #ff0000;
+        background: var(--hs-bg);
+        color: var(--hs-red);
+        border-color: var(--hs-red);
       }
 
       .heatsync-loading {
         padding: 4px 8px;
-        background: #000;
+        background: var(--hs-bg);
         border-radius: 0;
-        color: #fff;
+        color: var(--hs-fg);
         font-size: 13px;
         margin-bottom: 4px;
       }
@@ -1211,10 +1211,10 @@
       .heatsync-import-btn {
         width: 100%;
         padding: 10px 16px;
-        background: #fff;
+        background: var(--hs-fg);
         border: none;
         border-radius: 0;
-        color: #000;
+        color: var(--hs-bg);
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
@@ -1226,8 +1226,8 @@
       }
 
       .heatsync-import-btn:hover {
-        background: #fff !important;
-        color: #000 !important;
+        background: var(--hs-fg) !important;
+        color: var(--hs-bg) !important;
       }
 
       .heatsync-import-btn:disabled {
@@ -1247,7 +1247,7 @@
         gap: 4px;
         margin-top: 12px;
         padding: 8px;
-        background: #000;
+        background: var(--hs-bg);
         border-radius: 0;
         max-height: 150px;
         overflow-y: auto;
@@ -1265,14 +1265,14 @@
       }
 
       .heatsync-import-preview img:hover {
-        background: #fff;
+        background: var(--hs-fg);
       }
 
       /* Status messages */
       .heatsync-status {
         text-align: center;
         padding: 16px;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
       }
 
@@ -1282,7 +1282,7 @@
         width: 12px;
         height: 12px;
         margin-left: 8px;
-        border: 2px solid #ffffff;
+        border: 2px solid var(--hs-fg);
         border-top-color: transparent;
         border-radius: 50%;
         animation: heatsync-spin 0.8s linear infinite;
@@ -1298,16 +1298,16 @@
         gap: 8px;
         margin-top: 12px;
         padding-top: 12px;
-        border-top: 1px solid #ffffff;
+        border-top: 1px solid var(--hs-fg);
       }
 
       .heatsync-link {
         flex: 1;
         padding: 8px;
-        background: #000000;
+        background: var(--hs-bg);
         border: none;
         border-radius: 0;
-        color: #ffffff;
+        color: var(--hs-fg);
         font-size: 13px;
         cursor: pointer;
         text-align: center;
@@ -1316,18 +1316,18 @@
       }
 
       .heatsync-link:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       /* Emote count badge */
       .heatsync-emote-count {
         display: inline-block;
         padding: 2px 6px;
-        background: #000000;
+        background: var(--hs-bg);
         border-radius: 0;
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         margin-left: 8px;
       }
 
@@ -1341,15 +1341,15 @@
         margin-right: 4px;
       }
 
-      .heatsync-provider.seventv { background: #000000; border: 1px solid #00ffff; color: #00ffff; }
-      .heatsync-provider.bttv { background: #000000; border: 1px solid #ff0000; color: #ff0000; }
-      .heatsync-provider.ffz { background: #ffffff; color: #000; }
+      .heatsync-provider.seventv { background: var(--hs-bg); border: 1px solid var(--hs-cyan); color: var(--hs-cyan); }
+      .heatsync-provider.bttv { background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); }
+      .heatsync-provider.ffz { background: var(--hs-fg); color: var(--hs-bg); }
 
       /* Section titles */
       .heatsync-section-title {
         font-size: 13px;
         font-weight: 700;
-        color: #ffffff;
+        color: var(--hs-fg);
         text-transform: none;
         letter-spacing: 0.5px;
         margin-bottom: 8px;
@@ -1358,7 +1358,7 @@
       .heatsync-inventory-section {
         margin-bottom: 16px;
         padding-bottom: 12px;
-        border-bottom: 1px solid #ffffff;
+        border-bottom: 1px solid var(--hs-fg);
       }
 
       /* Emote hover preview tooltip */
@@ -1366,8 +1366,8 @@
         position: fixed;
         z-index: 5000;
         pointer-events: none;
-        background: #000;
-        border: 2px solid #fff;
+        background: var(--hs-bg);
+        border: 2px solid var(--hs-fg);
         border-radius: 0;
         padding: 8px;
       }
@@ -1384,7 +1384,7 @@
       .heatsync-emote-hover-preview-name {
         text-align: center;
         font-size: 13px;
-        color: #fff;
+        color: var(--hs-fg);
         margin-top: 4px;
         font-weight: 700;
       }
@@ -1395,7 +1395,7 @@
         align-items: center;
         gap: 8px;
         padding: 4px 10px;
-        background: #000000;
+        background: var(--hs-bg);
         border-bottom: 1px solid ${HS_PLAT_COLORS.twitch};
         color: ${HS_PLAT_COLORS.twitch};
         font-size: 13px;
@@ -1408,8 +1408,8 @@
       }
 
       .heatsync-auth-banner a:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
         text-decoration: none;
       }
 
@@ -1421,7 +1421,7 @@
         justify-content: center;
         padding: 40px 20px;
         text-align: center;
-        color: #ffffff;
+        color: var(--hs-fg);
       }
 
       .heatsync-error-icon {
@@ -1432,23 +1432,23 @@
       .heatsync-error-msg {
         font-size: 13px;
         margin-bottom: 16px;
-        color: #ff0000;
+        color: var(--hs-red);
       }
 
       .heatsync-retry-btn {
         padding: 8px 16px;
-        background: #000000;
+        background: var(--hs-bg);
         border: none;
         border-radius: 0;
-        color: #fff;
+        color: var(--hs-fg);
         font-size: 13px;
         cursor: pointer;
         transition: none;
       }
 
       .heatsync-retry-btn:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
 
       /* Cached data indicator */
@@ -1457,9 +1457,9 @@
         align-items: center;
         gap: 4px;
         padding: 2px 6px;
-        background: #000000;
+        background: var(--hs-bg);
         border-radius: 0;
-        color: #ffff00;
+        color: var(--hs-yellow);
         font-size: 13px;
         margin-left: 8px;
       }
@@ -1470,7 +1470,7 @@
         align-items: center;
         gap: 4px;
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
       }
 
       .heatsync-status-dot {
@@ -1479,9 +1479,9 @@
         border-radius: 50%;
       }
 
-      .heatsync-status-dot.connected { background: #00ff00; }
-      .heatsync-status-dot.disconnected { background: #ffff00; }
-      .heatsync-status-dot.error { background: #ff0000; }
+      .heatsync-status-dot.connected { background: var(--hs-green); }
+      .heatsync-status-dot.disconnected { background: var(--hs-yellow); }
+      .heatsync-status-dot.error { background: var(--hs-red); }
 
       /* Disabled add buttons when not logged in */
       .heatsync-add-all-btn.disabled {
@@ -1494,9 +1494,9 @@
       .hs-emote-ctx {
         position: fixed;
         z-index: 5001;
-        background: #000;
-        color: #fff;
-        border: 1px solid #fff;
+        background: var(--hs-bg);
+        color: var(--hs-fg);
+        border: 1px solid var(--hs-fg);
         padding: 0 0 4px;
         min-width: 200px;
         max-width: 280px;
@@ -1506,27 +1506,27 @@
         display: flex; align-items: center; gap: 10px;
         padding: 8px 10px; margin-bottom: 4px;
         border-bottom: none;
-        background: #000000;
+        background: var(--hs-bg);
       }
       .hs-emote-ctx-thumb {
         width: 56px; height: 56px; flex-shrink: 0;
         display: flex; align-items: center; justify-content: center;
-        background: #000000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
       }
       .hs-emote-ctx-thumb img { max-width: 100%; max-height: 100%; }
       .hs-emote-ctx-meta { flex: 1; min-width: 0; }
       .hs-emote-ctx-name {
-        font-weight: 700; font-size: 13px; color: #fff;
+        font-weight: 700; font-size: 13px; color: var(--hs-fg);
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
       .hs-emote-ctx-sub {
-        font-size: 13px; color: #ffffff; margin-top: 2px;
+        font-size: 13px; color: var(--hs-fg); margin-top: 2px;
         display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
       }
       .hs-emote-ctx-provider {
         display: inline-block; padding: 0 4px;
-        border: 1px solid #ffffff; color: #fff;
+        border: 1px solid var(--hs-fg); color: var(--hs-fg);
         font-size: 13px; line-height: 14px;
       }
       .hs-emote-ctx-item {
@@ -1535,19 +1535,19 @@
         padding: 6px 12px;
         background: none;
         border: none;
-        color: #fff;
+        color: var(--hs-fg);
         text-align: left;
         cursor: pointer;
         font-size: 13px;
         white-space: nowrap;
       }
       .hs-emote-ctx-item:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
       .hs-emote-ctx-sep {
         height: 1px;
-        background: #000000;
+        background: var(--hs-bg);
         margin: 4px 0;
       }
 
@@ -1557,29 +1557,29 @@
         width: calc(100% - 16px);
         margin: 4px 8px;
         padding: 5px 8px;
-        background: #000000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
-        color: #fff;
+        color: var(--hs-fg);
         font-size: 13px;
         outline: none;
       }
-      .hs-emote-ctx-input:focus { border-color: #fff; }
+      .hs-emote-ctx-input:focus { border-color: var(--hs-fg); }
       .hs-emote-ctx-confirm {
         display: block;
         width: calc(100% - 16px);
         margin: 2px 8px 6px;
         padding: 4px 8px;
-        background: #fff;
+        background: var(--hs-fg);
         border: none;
         border-radius: 0;
-        color: #000;
+        color: var(--hs-bg);
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
         text-align: center;
       }
-      .hs-emote-ctx-confirm:hover { background: #fff; }
+      .hs-emote-ctx-confirm:hover { background: var(--hs-fg); }
 
       /* Import-channel button above channel emote grid */
       .hs-import-channel-bar {
@@ -1594,15 +1594,15 @@
         flex: 1;
         padding: 5px 10px;
         background: none;
-        border: 1px solid #fff;
-        color: #fff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
         text-align: center;
         border-radius: 0;
       }
-      .hs-import-channel-btn:hover { background: #fff; color: #000; }
+      .hs-import-channel-btn:hover { background: var(--hs-fg); color: var(--hs-bg); }
       .hs-import-channel-btn:disabled { opacity: 0.4; cursor: wait; }
 
       /* Discover tab list */
@@ -1623,7 +1623,7 @@
         line-height: 1.3;
       }
       .hs-discover-item.blocked {
-        outline: 2px dashed #ffffff;
+        outline: 2px dashed var(--hs-fg);
         outline-offset: -2px;
         opacity: 0.5;
       }
@@ -1632,13 +1632,13 @@
         content: 'blocked';
         margin-left: auto;
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         text-transform: none;
         letter-spacing: 0.5px;
       }
-      .hs-discover-item.blocked:hover { background: #ffffff; color: #000000; opacity: 1; }
-      .hs-discover-item:hover { background: #fff; color: #000; }
-      .hs-discover-item:hover * { color: #000 !important; }
+      .hs-discover-item.blocked:hover { background: var(--hs-fg); color: var(--hs-bg); opacity: 1; }
+      .hs-discover-item:hover { background: var(--hs-fg); color: var(--hs-bg); }
+      .hs-discover-item:hover * { color: var(--hs-bg) !important; }
       .hs-discover-thumb {
         height: 18px;
         width: auto;
@@ -1650,15 +1650,15 @@
       .hs-discover-name {
         flex: 1;
         font-size: 13px;
-        color: #fff;
+        color: var(--hs-fg);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
       .hs-discover-add-btn {
         background: none;
-        border: 1px solid #fff;
-        color: #fff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         font-size: 13px;
         font-weight: 700;
         padding: 0 6px;
@@ -1667,12 +1667,12 @@
         border-radius: 0;
         line-height: 1.4;
       }
-      .hs-discover-add-btn:hover { background: #fff; color: #000; }
-      .hs-discover-add-btn.added { border-color: #00ff00; color: #00ff00; background: none; cursor: default; }
+      .hs-discover-add-btn:hover { background: var(--hs-fg); color: var(--hs-bg); }
+      .hs-discover-add-btn.added { border-color: var(--hs-green); color: var(--hs-green); background: none; cursor: default; }
       .hs-discover-add-btn:disabled { opacity: 0.4; cursor: wait; }
       .hs-discover-hint {
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         padding: 4px 8px 6px;
         border-bottom: none;
         line-height: 1.3;
@@ -1682,8 +1682,8 @@
         width: calc(100% - 16px);
         margin: 6px 8px;
         background: none;
-        border: 1px solid #fff;
-        color: #fff;
+        border: 1px solid var(--hs-fg);
+        color: var(--hs-fg);
         font-size: 13px;
         font-weight: 700;
         padding: 6px 8px;
@@ -1692,7 +1692,7 @@
         text-align: center;
         font-family: inherit;
       }
-      .hs-search-all-cta:hover { background: #fff; color: #000; border-color: #fff; }
+      .hs-search-all-cta:hover { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); }
       .hs-discover-prov {
         font-size: 13px;
         font-weight: 700;
@@ -1702,19 +1702,19 @@
         border: 1px solid currentColor;
         flex-shrink: 0;
       }
-      .hs-discover-prov.prov-7tv { color: #00ffff; }
-      .hs-discover-prov.prov-bttv { color: #ff0000; }
-      .hs-discover-prov.prov-ffz { color: #ffffff; }
-      .hs-discover-prov.prov-hs { color: #fff; }
-      .hs-discover-item:hover .hs-discover-prov { color: #000 !important; border-color: #000 !important; }
+      .hs-discover-prov.prov-7tv { color: var(--hs-cyan); }
+      .hs-discover-prov.prov-bttv { color: var(--hs-red); }
+      .hs-discover-prov.prov-ffz { color: var(--hs-fg); }
+      .hs-discover-prov.prov-hs { color: var(--hs-fg); }
+      .hs-discover-item:hover .hs-discover-prov { color: var(--hs-bg) !important; border-color: var(--hs-bg) !important; }
       .hs-discover-uses {
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
         flex-shrink: 0;
         min-width: 28px;
         text-align: right;
       }
-      .hs-discover-item:hover .hs-discover-uses { color: #000 !important; }
+      .hs-discover-item:hover .hs-discover-uses { color: var(--hs-bg) !important; }
 
     `
       document.head.appendChild(style)
@@ -1775,8 +1775,8 @@
       log(' 🔴 INJECTING RED BACKGROUND CSS FOR MENTIONS')
 
       // Primary rule: entire message line gets dark blood-red bg so full-color usernames read on top
-      rules.push('.chat-line__message.hs-mentioned { background-color: #000000 !important; }')
-      rules.push('.hs-mentioned.chat-line__message { background-color: #000000 !important; }')
+      rules.push('.chat-line__message.hs-mentioned { background-color: var(--hs-bg) !important; }')
+      rules.push('.hs-mentioned.chat-line__message { background-color: var(--hs-bg) !important; }')
 
       // All children must be transparent so red shows through
       rules.push(
@@ -1784,7 +1784,7 @@
       )
 
       // Generic fallback if class is on wrong element
-      rules.push('.hs-mentioned { background-color: #000000 !important; }')
+      rules.push('.hs-mentioned { background-color: var(--hs-bg) !important; }')
       rules.push('.hs-mentioned * { background-color: transparent !important; background: transparent !important; }')
 
       // ALWAYS kill Twitch's ugly white mention backgrounds (even if highlight disabled)
@@ -2450,8 +2450,8 @@
       }
       const fail = (msg) => {
         btn.textContent = msg || t('hsbtn_failed')
-        btn.style.borderColor = '#ff0000'
-        btn.style.color = '#ff0000'
+        btn.style.borderColor = 'var(--hs-red)'
+        btn.style.color = 'var(--hs-red)'
         setTimeout(reset, 2000)
       }
       try {
@@ -2466,8 +2466,8 @@
         if (resp && resp.ok !== false) {
           const n = resp.data?.imported ?? resp.imported ?? resp.data?.count ?? '?'
           btn.textContent = t('hsbtn_imported', [n])
-          btn.style.borderColor = '#00ff00'
-          btn.style.color = '#00ff00'
+          btn.style.borderColor = 'var(--hs-green)'
+          btn.style.color = 'var(--hs-green)'
           await loadInventoryEmotes()
           fetchHistoryStatus()
           if (onSuccess) onSuccess(n)
@@ -2922,7 +2922,8 @@
         const header = document.createElement('div')
         header.className = 'heatsync-section-header'
         header.textContent = t('btn_recent') || 'recent'
-        header.style.cssText = 'width: 100%; font-size: 13px; color: #ffffff; padding: 2px 4px; margin-bottom: 2px;'
+        header.style.cssText =
+          'width: 100%; font-size: 13px; color: var(--hs-fg); padding: 2px 4px; margin-bottom: 2px;'
         recentContainer.appendChild(header)
 
         for (const r of _virtualRecents) {
@@ -2936,7 +2937,7 @@
         _virtualRecentCount = _virtualRecents.length
 
         const divider = document.createElement('div')
-        divider.style.cssText = 'width: 100%; border-top: 1px solid #ffffff; margin: 4px 0;'
+        divider.style.cssText = 'width: 100%; border-top: 1px solid var(--hs-fg); margin: 4px 0;'
         recentContainer.appendChild(divider)
       }
 
@@ -3788,7 +3789,7 @@
       toast.className = 'hs-toast'
       toast.textContent = t('common_extension_updated')
       toast.style.cssText =
-        'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#000000; border: 1px solid #ff0000;color:#ff0000;padding:8px 16px;border-radius:0;z-index:99999;font-size:14px;'
+        'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--hs-bg); border: 1px solid var(--hs-red);color:var(--hs-red);padding:8px 16px;border-radius:0;z-index:99999;font-size:14px;'
       document.body.appendChild(toast)
       setTimeout(() => toast.remove(), 5000)
     }
@@ -3943,7 +3944,7 @@
         toast = document.createElement('div')
         toast.className = 'heatsync-floating-toast'
         toast.style.cssText =
-          'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border:1px solid #fff;padding:8px 14px;font-size:13px;z-index:99999;pointer-events:none;opacity:0;transition:opacity 0.15s'
+          'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:8px 14px;font-size:13px;z-index:99999;pointer-events:none;opacity:0;transition:opacity 0.15s'
         document.body.appendChild(toast)
       }
       toast.textContent = msg
@@ -4914,8 +4915,8 @@
       style.id = 'heatsync-native-back-style'
       style.textContent =
         '#heatsync-native-back{position:fixed;top:0;left:0;visibility:hidden;z-index:2147483000;box-sizing:border-box;height:28px;display:flex;align-items:center;' +
-        'background:#000;color:#fff;border:0;border-bottom:1px solid #fff;border-radius:0;font:13px monospace;padding:0 8px;cursor:pointer;text-align:left}' +
-        '#heatsync-native-back:hover,#heatsync-native-back:active{background:#fff;color:#000}' +
+        'background:var(--hs-bg);color:var(--hs-fg);border:0;border-bottom:1px solid var(--hs-fg);border-radius:0;font:13px monospace;padding:0 8px;cursor:pointer;text-align:left}' +
+        '#heatsync-native-back:hover,#heatsync-native-back:active{background:var(--hs-fg);color:var(--hs-bg)}' +
         '#heatsync-native-back .hs-nb-arrow{font-size:24px;font-weight:700;line-height:1;margin-right:8px}'
       const bar = document.createElement('button')
       bar.id = 'heatsync-native-back'

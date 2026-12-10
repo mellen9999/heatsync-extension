@@ -109,8 +109,8 @@
       #${EMOTE_DROPDOWN_ID} {
         position: fixed;
         z-index: 99999;
-        background: #000000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
         padding: 4px 0;
         max-height: 280px;
@@ -125,12 +125,12 @@
         gap: 8px;
         padding: 6px 12px;
         cursor: pointer;
-        color: #fff;
+        color: var(--hs-fg);
       }
       #${EMOTE_DROPDOWN_ID} .hs-ac-item.selected,
       #${EMOTE_DROPDOWN_ID} .hs-ac-item:hover {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
       #${EMOTE_DROPDOWN_ID} .hs-ac-emoji {
         font-size: 18px;
@@ -138,23 +138,23 @@
         text-align: center;
       }
       #${EMOTE_DROPDOWN_ID} .hs-ac-name {
-        color: #ffffff;
+        color: var(--hs-fg);
         flex: 1;
       }
       #${EMOTE_DROPDOWN_ID} .hs-ac-item.selected .hs-ac-name,
       #${EMOTE_DROPDOWN_ID} .hs-ac-item:hover .hs-ac-name {
-        color: #000;
+        color: var(--hs-bg);
       }
       #${EMOTE_DROPDOWN_ID} .hs-ac-vis {
         flex-shrink: 0;
         margin-left: 8px;
       }
-      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-all { color: #00ff00; }
-      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-ext { color: #ffff00; }
-      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-hs  { color: #fff; }
-      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-dim { color: #ffffff; }
+      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-all { color: var(--hs-green); }
+      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-ext { color: var(--hs-yellow); }
+      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-hs  { color: var(--hs-fg); }
+      #${EMOTE_DROPDOWN_ID} .hs-ac-vis.v-dim { color: var(--hs-fg); }
       #${EMOTE_DROPDOWN_ID} .hs-ac-item.selected .hs-ac-vis,
-      #${EMOTE_DROPDOWN_ID} .hs-ac-item:hover .hs-ac-vis { color: #000; }
+      #${EMOTE_DROPDOWN_ID} .hs-ac-item:hover .hs-ac-vis { color: var(--hs-bg); }
       #${EMOTE_DROPDOWN_ID} .hs-ac-img {
         height: 28px;
         width: auto;
@@ -166,7 +166,7 @@
       #${EMOTE_DROPDOWN_ID} .hs-ac-placeholder {
         width: 28px;
         height: 28px;
-        background: #000000;
+        background: var(--hs-bg);
         border-radius: 0;
         flex-shrink: 0;
       }

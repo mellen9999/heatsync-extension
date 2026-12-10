@@ -2,7 +2,7 @@
     .hs-cl-wrap {
       display: flex; flex-direction: column;
       height: 100%; width: 100%;
-      background: #000; color: #fff;
+      background: var(--hs-bg); color: var(--hs-fg);
       font-family: var(--hs-mc-font);
       font-size: 13px; line-height: 19px;
       box-sizing: border-box;
@@ -10,40 +10,40 @@
     .hs-cl-hdr {
       display: flex; align-items: center; justify-content: space-between;
       padding: 4px 6px;
-      background: #000000;
+      background: var(--hs-bg);
       border-bottom: none;
       flex-shrink: 0;
       gap: 6px;
     }
     .hs-cl-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .hs-cl-title-name { font-weight: 700; color: #fff; }
-    .hs-cl-title-sub { color: #ffffff; overflow: hidden; text-overflow: ellipsis; }
+    .hs-cl-title-name { font-weight: 700; color: var(--hs-fg); }
+    .hs-cl-title-sub { color: var(--hs-fg); overflow: hidden; text-overflow: ellipsis; }
     .hs-cl-ctrls {
       display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 6px;
-      background: #000000;
+      background: var(--hs-bg);
       border-bottom: none;
       flex-shrink: 0;
       align-items: center;
     }
     .hs-cl-search {
       flex: 1 1 100px; min-width: 80px;
-      background: #000; color: #fff;
-      border: 1px solid #ffffff; padding: 2px 6px;
+      background: var(--hs-bg); color: var(--hs-fg);
+      border: 1px solid var(--hs-fg); padding: 2px 6px;
       font-family: inherit; font-size: 13px; line-height: 17px;
       outline: none; height: 22px;
       box-sizing: border-box;
     }
-    .hs-cl-search:focus { border-color: #fff; }
+    .hs-cl-search:focus { border-color: var(--hs-fg); }
     .hs-cl-scope, .hs-cl-export {
-      background: #000000; color: #ffffff;
-      border: 1px solid #ffffff; padding: 1px 6px;
+      background: var(--hs-bg); color: var(--hs-fg);
+      border: 1px solid var(--hs-fg); padding: 1px 6px;
       cursor: pointer; font-family: inherit; font-size: 13px;
       height: 22px; line-height: 18px;
       box-sizing: border-box;
       flex-shrink: 0;
     }
     .hs-cl-scope:hover, .hs-cl-export:hover {
-      background: #fff; color: #000; border-color: #fff;
+      background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg);
     }
     .hs-cl-list {
       flex: 1; overflow-y: auto; overflow-x: hidden;
@@ -51,7 +51,7 @@
     }
     .hs-cl-row {
       padding: 1px 0; line-height: 19px;
-      border-bottom: 1px solid #000000;
+      border-bottom: 1px solid var(--hs-bg);
     }
     .hs-cl-row::after { content: ""; display: block; clear: both; }
     .hs-cl-row.hs-cl-deleted {
@@ -61,9 +61,9 @@
       color: var(--hs-dim); margin-inline-end: 6px;
     }
     .hs-cl-user {
-      color: #fff; font-weight: 700; margin-inline-end: 6px;
+      color: var(--hs-fg); font-weight: 700; margin-inline-end: 6px;
     }
-    .hs-cl-body { color: #ffffff; word-break: break-word; }
+    .hs-cl-body { color: var(--hs-fg); word-break: break-word; }
     .hs-cl-link { color: var(--hs-link); text-decoration: none; word-break: break-all; }
     .hs-cl-link:hover { text-decoration: underline; }
     .hs-cl-emote {
@@ -75,7 +75,7 @@
        that still takes the right-click to unblock */
     .hs-cl-emote.hs-emote-highlight:not(.zw),
     .hs-card-log-body img.hs-emote-highlight:not(.zw) {
-      background: var(--hs-highlight-color, #fff); filter: brightness(0.2); cursor: pointer;
+      background: var(--hs-highlight-color, var(--hs-fg)); filter: brightness(0.2); cursor: pointer;
     }
     .hs-cl-emote.hs-state-blocked,
     .hs-card-log-body img.hs-state-blocked {
@@ -90,7 +90,7 @@
     .hs-card-log-body img.hs-state-blocked.hs-emote-highlight {
       background: var(--hs-danger); outline: none;
     }
-    .hs-cl-emote:not(.zw):hover { background: #fff; filter: brightness(0.2); cursor: pointer; }
+    .hs-cl-emote:not(.zw):hover { background: var(--hs-fg); filter: brightness(0.2); cursor: pointer; }
     /* a zero-width overlay emote sits on the one before it */
     .hs-cl-emote.zw { margin-inline-start: -18px; }
     .hs-cl-empty {
@@ -100,17 +100,17 @@
       color: var(--hs-muted); text-align: center; padding: 12px 8px;
     }
     /* a page that failed to load: the loader is a button until it works again */
-    .hs-cl-loader.hs-cl-retry { color: #fff; text-decoration: underline; cursor: pointer; }
-    .hs-cl-loader.hs-cl-retry:hover { background: #fff; color: #000; }
+    .hs-cl-loader.hs-cl-retry { color: var(--hs-fg); text-decoration: underline; cursor: pointer; }
+    .hs-cl-loader.hs-cl-retry:hover { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-cl-public-archive {
-      color: #fff; text-decoration: none;
+      color: var(--hs-fg); text-decoration: none;
       font-size: 13px; padding: 1px 6px;
-      border: 1px solid #ffffff;
+      border: 1px solid var(--hs-fg);
       height: 22px; line-height: 18px;
       display: inline-flex; align-items: center;
       flex-shrink: 0;
     }
-    .hs-cl-public-archive:hover { background: #fff; color: #000; border-color: #fff; }
+    .hs-cl-public-archive:hover { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); }
     .hs-cl-time {
       float: right; min-width: 8ch; margin-inline-start: 8px; padding: 0 2px;
       text-align: end; color: var(--hs-muted); font-size: 13px;
@@ -120,8 +120,8 @@
     /* float has no logical value before chrome 118: the time rides the end edge in rtl too */
     .hs-cl-time:dir(rtl) { float: left; }
     .hs-cl-time time { color: inherit; }
-    a.hs-cl-time:hover { background: #fff; color: #000; }
-    a.hs-cl-time.hs-cl-time-copied { color: #fff; }
+    a.hs-cl-time:hover { background: var(--hs-fg); color: var(--hs-bg); }
+    a.hs-cl-time.hs-cl-time-copied { color: var(--hs-fg); }
 
 
 .hs-cl-badges { margin-inline-end: 4px; }

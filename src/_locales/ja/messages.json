@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "通知を許可"
+  },
+  "lib_sec_theme": {
+    "message": "テーマ"
+  },
+  "mc_settings_theme": {
+    "message": "テーマ"
+  },
+  "mc_settings_theme_desc": {
+    "message": "チャットの色：用意されたテーマか、自分の8色。常にダークなので、明るすぎる色は調整されます"
+  },
+  "mc_theme_custom": {
+    "message": "カスタム"
+  },
+  "mc_theme_code": {
+    "message": "テーマコード"
+  },
+  "mc_theme_copy": {
+    "message": "コピー"
+  },
+  "mc_theme_paste": {
+    "message": "貼り付け"
+  },
+  "mc_theme_bad": {
+    "message": "テーマコードではありません"
+  },
+  "mc_theme_bg": {
+    "message": "背景"
+  },
+  "mc_theme_fg": {
+    "message": "文字"
+  },
+  "mc_theme_red": {
+    "message": "赤"
+  },
+  "mc_theme_green": {
+    "message": "緑"
+  },
+  "mc_theme_yellow": {
+    "message": "黄"
+  },
+  "mc_theme_blue": {
+    "message": "青"
+  },
+  "mc_theme_magenta": {
+    "message": "マゼンタ"
+  },
+  "mc_theme_cyan": {
+    "message": "シアン"
+  },
+  "mc_theme_note_bg": {
+    "message": "文字が読めるよう背景を暗くしました"
+  },
+  "mc_theme_note_fg": {
+    "message": "背景で読めるよう文字を明るくしました"
+  },
+  "mc_theme_note_accent": {
+    "message": "背景で読めるよう$COLOUR$を明るくしました",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$は色ではないため、既定を使います",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

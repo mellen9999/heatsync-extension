@@ -11,8 +11,8 @@
       min-height: 24px;
       margin: 0;
       padding: 0 4px;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       font: inherit;
@@ -24,7 +24,7 @@
     .hs-x svg { width: 12px; height: 12px; display: block; pointer-events: none; }
     .hs-x:hover,
     .hs-x:active,
-    .hs-x:focus-visible { background: #fff; color: #000; border-color: #fff; outline: none; }
+    .hs-x:focus-visible { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); outline: none; }
     /* last cell of the 2nd row, full row height */
     .hs-x-cell { margin-block: 0 -1px;
     margin-inline: auto 0; align-self: stretch; min-width: 28px; padding: 0 6px; border: 0; }

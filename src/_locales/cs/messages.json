@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "povolit upozornění"
+  },
+  "lib_sec_theme": {
+    "message": "motiv"
+  },
+  "mc_settings_theme": {
+    "message": "motiv"
+  },
+  "mc_settings_theme_desc": {
+    "message": "barvy chatu: hotový motiv nebo tvých osm barev. vždy tmavý, takže příliš světlá volba se upraví"
+  },
+  "mc_theme_custom": {
+    "message": "vlastní"
+  },
+  "mc_theme_code": {
+    "message": "kód motivu"
+  },
+  "mc_theme_copy": {
+    "message": "kopírovat"
+  },
+  "mc_theme_paste": {
+    "message": "vložit"
+  },
+  "mc_theme_bad": {
+    "message": "není kód motivu"
+  },
+  "mc_theme_bg": {
+    "message": "pozadí"
+  },
+  "mc_theme_fg": {
+    "message": "text"
+  },
+  "mc_theme_red": {
+    "message": "červená"
+  },
+  "mc_theme_green": {
+    "message": "zelená"
+  },
+  "mc_theme_yellow": {
+    "message": "žlutá"
+  },
+  "mc_theme_blue": {
+    "message": "modrá"
+  },
+  "mc_theme_magenta": {
+    "message": "purpurová"
+  },
+  "mc_theme_cyan": {
+    "message": "azurová"
+  },
+  "mc_theme_note_bg": {
+    "message": "pozadí ztmaveno, aby byl text čitelný"
+  },
+  "mc_theme_note_fg": {
+    "message": "text zesvětlen, aby byl na pozadí čitelný"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ zesvětlena, aby byla na pozadí čitelná",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ není barva, použije se výchozí",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -128,9 +128,11 @@ describe('a picker tile carries a corner mark for who sees it', () => {
   test('one css rule draws the mark: black cutout, inverted on hover, square', () => {
     const css = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', '10-emotes.css'), 'utf8')
     expect(css).toMatch(
-      /\.hs-mc-picker-emote-wrap\[data-mark\]::after\s*\{[^}]*content:\s*attr\(data-mark\)[^}]*background:\s*#000/s,
+      /\.hs-mc-picker-emote-wrap\[data-mark\]::after\s*\{[^}]*content:\s*attr\(data-mark\)[^}]*background:\s*var\(--hs-bg\)/s,
     )
-    expect(css).toMatch(/\[data-mark\]:not\(\.blocked\):hover::after\s*\{[^}]*color:\s*#000[^}]*background:\s*#fff/s)
+    expect(css).toMatch(
+      /\[data-mark\]:not\(\.blocked\):hover::after\s*\{[^}]*color:\s*var\(--hs-bg\)[^}]*background:\s*var\(--hs-fg\)/s,
+    )
     expect(css).not.toMatch(/\[data-mark\][^{]*\{[^}]*border-radius:\s*[1-9]/)
   })
 })

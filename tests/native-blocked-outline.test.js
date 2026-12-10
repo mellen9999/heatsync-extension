@@ -13,7 +13,7 @@ test('a blocked native emote hides its picture, keeps its dashed outline', () =>
     expect(rule(sel)).toContain('object-position: 10000px 10000px')
     expect(rule(sel)).not.toContain('opacity: 0')
   }
-  expect(rule('img[data-hs-name-blocked] {')).toContain('dashed #ffffff')
+  expect(rule('img[data-hs-name-blocked] {')).toContain('dashed var(--hs-fg)')
   expect(src).not.toMatch(/blocked \? 'opacity: 0;'/)
 })
 

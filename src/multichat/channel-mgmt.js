@@ -6,7 +6,7 @@
 
 // the centred column every add/edit form sits in: one string, three forms
 const MC_FORM_PANE_CSS =
-  'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;color:#ffffff;font-size:13px;padding:20px;box-sizing:border-box;'
+  'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;color:var(--hs-fg);font-size:13px;padding:20px;box-sizing:border-box;'
 
 // Shared dialog button (add/edit/live-platform forms). White border = primary
 // action, gray = secondary; hover snaps to white bg + black text, no motion.
@@ -14,18 +14,18 @@ function makeMcBtn(text, primary) {
   const btn = document.createElement('button')
   btn.textContent = text
   const base = primary
-    ? 'background:transparent;color:#ffffff;border:1px solid #ffffff;'
-    : 'background:transparent;color:#ffffff;border:1px solid #ffffff;'
+    ? 'background:transparent;color:var(--hs-fg);border:1px solid var(--hs-fg);'
+    : 'background:transparent;color:var(--hs-fg);border:1px solid var(--hs-fg);'
   btn.style.cssText =
     base +
     'padding:6px 22px;border-radius:0;cursor:pointer;font-weight:700;font-size:14px;font-family:inherit;min-width:80px;'
   btn.addEventListener('mouseenter', () => {
-    btn.style.background = '#ffffff'
-    btn.style.color = '#000000'
+    btn.style.background = 'var(--hs-fg)'
+    btn.style.color = 'var(--hs-bg)'
   })
   btn.addEventListener('mouseleave', () => {
     btn.style.background = 'transparent'
-    btn.style.color = '#ffffff'
+    btn.style.color = 'var(--hs-fg)'
   })
   return btn
 }
@@ -137,9 +137,9 @@ function makeMcLink(text) {
   const a = document.createElement('button')
   a.textContent = text
   a.style.cssText =
-    'background:none;border:none;padding:0;color:#ffffff;font-size:13px;font-family:inherit;cursor:pointer;text-decoration:underline;'
-  a.addEventListener('mouseenter', () => (a.style.color = '#ffffff'))
-  a.addEventListener('mouseleave', () => (a.style.color = '#ffffff'))
+    'background:none;border:none;padding:0;color:var(--hs-fg);font-size:13px;font-family:inherit;cursor:pointer;text-decoration:underline;'
+  a.addEventListener('mouseenter', () => (a.style.color = 'var(--hs-fg)'))
+  a.addEventListener('mouseleave', () => (a.style.color = 'var(--hs-fg)'))
   return a
 }
 
@@ -153,11 +153,11 @@ function makeAddViewShell(msgsEl, titleText, descText) {
   wrapper.style.cssText = MC_FORM_PANE_CSS
   const title = document.createElement('div')
   title.textContent = titleText
-  title.style.cssText = 'font-size:17px;font-weight:700;color:#ffffff;letter-spacing:.5px;'
+  title.style.cssText = 'font-size:17px;font-weight:700;color:var(--hs-fg);letter-spacing:.5px;'
   wrapper.appendChild(title)
   const desc = document.createElement('div')
   desc.textContent = descText
-  desc.style.cssText = 'font-size:13px;color:#ffffff;margin-bottom:2px;'
+  desc.style.cssText = 'font-size:13px;color:var(--hs-fg);margin-bottom:2px;'
   wrapper.appendChild(desc)
   msgsEl.appendChild(wrapper)
   return wrapper
@@ -177,7 +177,7 @@ async function renderFollowImportPicker(msgsEl) {
   const wrapper = makeAddViewShell(msgsEl, t('mc_fill_cockpit'), t('mc_fill_cockpit_desc'))
 
   const status = document.createElement('div')
-  status.style.cssText = 'font-size:13px;color:#ffffff;font-family:monospace;'
+  status.style.cssText = 'font-size:13px;color:var(--hs-fg);font-family:monospace;'
   status.textContent = t('mc_fill_cockpit_loading')
   wrapper.appendChild(status)
 
@@ -207,7 +207,7 @@ async function renderFollowImportPicker(msgsEl) {
   // an account that was working fine.
   if ((!resp || resp.error) && !kickFollows.length) {
     const err = resp?.error || 'twitch_unavailable'
-    status.style.color = '#ffffff'
+    status.style.color = 'var(--hs-fg)'
     if (err === 'login_required') {
       status.textContent = t('mc_fill_cockpit_login')
       const link = document.createElement('a')
@@ -215,7 +215,7 @@ async function renderFollowImportPicker(msgsEl) {
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
       link.textContent = t('mc_sign_in')
-      link.style.cssText = 'color:#ffffff;font-size:13px;'
+      link.style.cssText = 'color:var(--hs-fg);font-size:13px;'
       wrapper.insertBefore(link, backRow)
     } else if (err === 'relink_required') {
       // A grant that never included follows is not an expired one — telling
@@ -227,7 +227,7 @@ async function renderFollowImportPicker(msgsEl) {
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
       link.textContent = t('mc_reconnect_twitch')
-      link.style.cssText = 'color:#ffffff;font-size:13px;'
+      link.style.cssText = 'color:var(--hs-fg);font-size:13px;'
       wrapper.insertBefore(link, backRow)
     } else {
       status.textContent = t('mc_fill_cockpit_unavailable')
@@ -288,34 +288,34 @@ async function renderFollowImportPicker(msgsEl) {
 
   const list = document.createElement('div')
   list.style.cssText =
-    'display:flex;flex-direction:column;gap:2px;width:100%;max-width:320px;max-height:240px;overflow-y:auto;border:1px solid #ffffff;padding:6px;box-sizing:border-box;'
+    'display:flex;flex-direction:column;gap:2px;width:100%;max-width:320px;max-height:240px;overflow-y:auto;border:1px solid var(--hs-fg);padding:6px;box-sizing:border-box;'
 
   const boxes = []
   for (const f of rows) {
     const isLive = liveSet.has(keyOf(f))
     const row = document.createElement('label')
     row.style.cssText =
-      'display:flex;align-items:center;gap:8px;padding:3px 4px;cursor:pointer;font-size:13px;color:#ffffff;'
+      'display:flex;align-items:center;gap:8px;padding:3px 4px;cursor:pointer;font-size:13px;color:var(--hs-fg);'
     row.addEventListener('mouseenter', () => {
-      row.style.background = '#ffffff'
-      row.style.color = '#000000'
+      row.style.background = 'var(--hs-fg)'
+      row.style.color = 'var(--hs-bg)'
     })
     row.addEventListener('mouseleave', () => {
       row.style.background = 'transparent'
-      row.style.color = '#ffffff'
+      row.style.color = 'var(--hs-fg)'
     })
     const box = document.createElement('input')
     box.type = 'checkbox'
     box.checked = isLive
     box.dataset.login = f.login
     box.dataset.plat = f.plat
-    box.style.cssText = 'margin:0;accent-color:#ffffff;'
+    box.style.cssText = 'margin:0;accent-color:var(--hs-fg);'
     box.setAttribute('aria-label', f.login)
     const dot = document.createElement('span')
     // The one round thing in here, deliberately — a status dot reads as a dot.
     // Offline rows keep the slot (so names line up) but paint nothing: the old
     // black fill was invisible on the black list and showed up only on hover.
-    dot.style.cssText = `width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:${isLive ? 'var(--hs-live, #00ff00)' : 'transparent'};`
+    dot.style.cssText = `width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:${isLive ? 'var(--hs-live, var(--hs-green))' : 'transparent'};`
     const name = document.createElement('span')
     const shown = f.displayName && f.displayName.toLowerCase() !== f.login ? `${f.login} (${f.displayName})` : f.login
     name.textContent = f.plat === 'kick' ? `${shown} · kick` : shown
@@ -371,13 +371,13 @@ function renderPasteListForm(msgsEl) {
     row.style.cssText = 'display:flex;flex-direction:column;gap:3px;width:100%;max-width:300px;'
     const lbl = document.createElement('span')
     lbl.textContent = label
-    lbl.style.cssText = 'font-size:13px;font-weight:700;color:#ffffff;text-transform:lowercase;'
+    lbl.style.cssText = 'font-size:13px;font-weight:700;color:var(--hs-fg);text-transform:lowercase;'
     const ta = document.createElement('textarea')
     ta.rows = 3
     ta.placeholder = ph
     ta.setAttribute('aria-label', label)
     ta.style.cssText =
-      'background:#000;color:#fff;border:1px solid #ffffff;padding:6px 10px;border-radius:0;font-size:13px;outline:none;font-family:monospace;resize:vertical;'
+      'background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:6px 10px;border-radius:0;font-size:13px;outline:none;font-family:monospace;resize:vertical;'
     ta.addEventListener('keydown', (e) => e.stopPropagation())
     row.appendChild(lbl)
     row.appendChild(ta)
@@ -494,7 +494,7 @@ function cmgPlatformRow(label, placeholder, value) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = label
-  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:var(--hs-fg);text-transform:lowercase;'
   const input = document.createElement('input')
   input.type = 'text'
   input.className = 'hs-mc-ch-input'
@@ -504,7 +504,7 @@ function cmgPlatformRow(label, placeholder, value) {
   // to assistive tech — name it explicitly (label is 'twitch'/'kick'/'youtube').
   input.setAttribute('aria-label', label)
   input.style.cssText =
-    'flex:1;background:#000;color:#fff;border:1px solid #ffffff;padding:6px 10px;border-radius:0;font-size:14px;outline:none;font-family:inherit;'
+    'flex:1;background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:6px 10px;border-radius:0;font-size:14px;outline:none;font-family:inherit;'
   // Stop YouTube/Kick keyboard shortcuts from stealing keystrokes
   input.addEventListener('keydown', (e) => e.stopPropagation())
   row.appendChild(lbl)
@@ -614,7 +614,7 @@ function renderAddChannelForm(msgsEl) {
 
   // Heatsync linkage status indicator (between rows and error)
   const linkStatus = document.createElement('div')
-  linkStatus.style.cssText = 'font-size:13px;color:#ffffff;min-height:14px;font-family:monospace;'
+  linkStatus.style.cssText = 'font-size:13px;color:var(--hs-fg);min-height:14px;font-family:monospace;'
   wrapper.insertBefore(linkStatus, errEl)
 
   // Debounced autofill — when user types in any field, look up that name on
@@ -633,13 +633,13 @@ function renderAddChannelForm(msgsEl) {
     }
     const gen = ++_autofillGen
     linkStatus.textContent = t('mc_cmg_checking')
-    linkStatus.style.color = '#ffffff'
+    linkStatus.style.color = 'var(--hs-fg)'
     const res =
       typeof resolveIdentity === 'function' ? await resolveIdentity(name, { platform: sourcePlatform }) : { ok: false }
     if (gen !== _autofillGen) return
     if (!res?.ok) {
       linkStatus.textContent = res?.notFound ? t('mc_cmg_no_profile') : t('mc_cmg_unreachable')
-      linkStatus.style.color = '#ffffff'
+      linkStatus.style.color = 'var(--hs-fg)'
       return
     }
     const id = res.identity
@@ -826,7 +826,7 @@ function renderLivePlatformsPane(pane) {
 
   const title = document.createElement('div')
   title.textContent = t('mc_cmg_edit_live', [urlCh])
-  title.style.cssText = 'font-size:17px;font-weight:700;color:#ffffff;letter-spacing:.5px;'
+  title.style.cssText = 'font-size:17px;font-weight:700;color:var(--hs-fg);letter-spacing:.5px;'
   wrapper.appendChild(title)
 
   const twitch = cmgPlatformRow('twitch', t('mc_username_placeholder'), names.twitch)
@@ -906,7 +906,7 @@ function makeSendTargetsRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_send_to')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:var(--hs-fg);text-transform:lowercase;'
   row.appendChild(lbl)
   const group = document.createElement('span')
   group.style.cssText = 'display:flex;gap:2px;'
@@ -952,7 +952,7 @@ function makePlatformFilterRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_show')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:var(--hs-fg);text-transform:lowercase;'
   row.appendChild(lbl)
   const group = document.createElement('span')
   group.style.cssText = 'display:flex;gap:2px;'
@@ -997,7 +997,7 @@ function makeMoveRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_move')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:var(--hs-fg);text-transform:lowercase;'
   row.appendChild(lbl)
   const group = document.createElement('span')
   group.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;'
@@ -1042,7 +1042,7 @@ function makeGoLiveRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_golive')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:var(--hs-fg);text-transform:lowercase;'
   row.appendChild(lbl)
   const btn = makeMcBtn(t('mc_cfg_golive_off'), false)
   btn.style.padding = '4px 10px'
@@ -1087,7 +1087,7 @@ function makePingMuteRow(ch) {
   row.style.cssText = 'display:flex;align-items:center;gap:8px;width:100%;max-width:300px;'
   const lbl = document.createElement('span')
   lbl.textContent = t('mc_cfg_ping_mute')
-  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:#ffffff;text-transform:lowercase;'
+  lbl.style.cssText = 'font-size:13px;font-weight:700;flex:0 0 84px;color:var(--hs-fg);text-transform:lowercase;'
   row.appendChild(lbl)
   const btn = makeMcBtn(t('mc_cm_off'), false)
   btn.style.padding = '4px 10px'
@@ -1142,7 +1142,7 @@ function showEditChannelForm(tabId) {
 
   const title = document.createElement('div')
   title.textContent = t('mc_edit_channel', [tabId])
-  title.style.cssText = 'font-size:17px;font-weight:700;color:#ffffff;letter-spacing:.5px;'
+  title.style.cssText = 'font-size:17px;font-weight:700;color:var(--hs-fg);letter-spacing:.5px;'
   wrapper.appendChild(title)
 
   const twitch = cmgPlatformRow('twitch', t('mc_username_placeholder'), ch.twitch)

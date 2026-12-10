@@ -12,11 +12,11 @@ const css = read('21-brand-rows.css') + read('21-fill-touch.css')
 
 describe('a hovered mention on a filled row', () => {
   test('is black, after the rule that forces it white', () => {
-    const force = css.indexOf('color: #ffffff !important')
+    const force = css.indexOf('color: var(--hs-fg) !important')
     const m = /:is\(\.hs-mention:hover[^{]*\{([^}]*)\}/.exec(css)
     expect(m).not.toBeNull()
-    expect(m[1]).toMatch(/color:\s*#000000\s*!important/)
-    expect(m[1]).toMatch(/-webkit-text-fill-color:\s*#000000\s*!important/)
+    expect(m[1]).toMatch(/color:\s*var\(--hs-bg\)\s*!important/)
+    expect(m[1]).toMatch(/-webkit-text-fill-color:\s*var\(--hs-bg\)\s*!important/)
     expect(css.indexOf(m[0])).toBeGreaterThan(force)
   })
 })

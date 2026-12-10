@@ -653,7 +653,7 @@
   let ytHsPaintSheet = null
   const YT_HSPAINT_SHEET_BASE =
     'html[data-hs-paint-anim="never"] [class*="hsp-"],html[data-hs-paint-anim="never"] [class*="hsp-"] *{animation-play-state:paused !important;}' +
-    '[class*="hsp-"]:hover,[class*="hsp-"]:hover span{animation-play-state:paused !important;background:#fff !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#000 !important;transform:none !important;}'
+    '[class*="hsp-"]:hover,[class*="hsp-"]:hover span{animation-play-state:paused !important;background:var(--hs-fg) !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:var(--hs-bg) !important;transform:none !important;}'
 
   // The compiler comes from the build-time paint-spec.js embed; typeof-guard
   // every entry point so a bundle built without it degrades to no HS paints
@@ -934,7 +934,7 @@
       .heatsync-emote-yt[data-hs-blocked] {
         object-fit: none !important;
         object-position: 10000px 10000px !important; /* the picture slides out of its box; the outline stays (opacity would hide both) */
-        outline: calc(2px / var(--hs-mod-scale, 1)) dashed #ffffff !important;
+        outline: calc(2px / var(--hs-mod-scale, 1)) dashed var(--hs-fg) !important;
         outline-offset: calc(-2px / var(--hs-mod-scale, 1)) !important;
         cursor: pointer !important;
       }
@@ -942,7 +942,7 @@
         position: fixed !important;
         z-index: 2147483647 !important;
         pointer-events: none !important;
-        background: #000000 !important;
+        background: var(--hs-bg) !important;
         padding: 6px !important;
         display: none !important;
       }
@@ -951,7 +951,7 @@
       .heatsync-emote-preview .item { display: flex !important; flex-direction: column !important; align-items: center !important; }
       .heatsync-emote-preview img { display: block !important; image-rendering: pixelated !important; }
       .heatsync-emote-preview .name {
-        color: #ffffff !important;
+        color: var(--hs-fg) !important;
         font: 600 13px monospace !important;
         margin-top: 4px !important;
       }
@@ -977,8 +977,8 @@
         bottom: 100%;
         left: 0;
         right: 0;
-        background: #000000;
-        border: 1px solid #ffffff;
+        background: var(--hs-bg);
+        border: 1px solid var(--hs-fg);
         border-radius: 0;
         max-height: 200px;
         overflow-y: auto;
@@ -993,14 +993,14 @@
         padding: 4px 8px;
         cursor: pointer;
         font-size: 13px;
-        color: #ffffff;
+        color: var(--hs-fg);
       }
       .hs-yt-ac-item:hover, .hs-yt-ac-item.selected {
-        background: #fff;
-        color: #000;
+        background: var(--hs-fg);
+        color: var(--hs-bg);
       }
       .hs-yt-ac-item:hover *, .hs-yt-ac-item.selected * {
-        color: #000;
+        color: var(--hs-bg);
       }
       .hs-yt-ac-item img {
         height: 24px;
@@ -1013,17 +1013,17 @@
         flex-shrink: 0;
       }
       .hs-yt-ac-vis { margin-left: auto; flex-shrink: 0; padding-left: 8px; }
-      .hs-yt-ac-vis.v-all { color: #00ff00; }
-      .hs-yt-ac-vis.v-ext { color: #ffff00; }
-      .hs-yt-ac-vis.v-hs  { color: #fff; }
-      .hs-yt-ac-vis.v-dim { color: #ffffff; }
+      .hs-yt-ac-vis.v-all { color: var(--hs-green); }
+      .hs-yt-ac-vis.v-ext { color: var(--hs-yellow); }
+      .hs-yt-ac-vis.v-hs  { color: var(--hs-fg); }
+      .hs-yt-ac-vis.v-dim { color: var(--hs-fg); }
       .hs-yt-toast {
         position: fixed;
         bottom: 80px;
         left: 50%;
         transform: translateX(-50%);
-        background: #000000;
-        color: #ffffff;
+        background: var(--hs-bg);
+        color: var(--hs-fg);
         font-size: 13px;
         padding: 5px 10px;
         border-radius: 0;

@@ -6,8 +6,8 @@
     .hs-mc-upload-form { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
     .hs-mc-upload button:not(.hs-x) {
       background: transparent;
-      color: #fff;
-      border: 1px solid #fff;
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       border-radius: 0;
       font: inherit;
       font-size: 13px;
@@ -19,14 +19,14 @@
     }
     .hs-mc-upload button:not(.hs-x):hover,
     .hs-mc-upload button:not(.hs-x):active,
-    .hs-mc-upload button:not(.hs-x):focus-visible { background: #fff !important; color: #000 !important; outline: none; }
+    .hs-mc-upload button:not(.hs-x):focus-visible { background: var(--hs-fg) !important; color: var(--hs-bg) !important; outline: none; }
     .hs-mc-upload button:not(.hs-x):disabled { opacity: 1; text-decoration: line-through; cursor: default; }
     #hs-mc-upload-name {
       flex: 1;
       min-width: 0;
       padding: 4px 8px;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       font: inherit;
@@ -34,6 +34,6 @@
       outline: none;
       box-sizing: border-box;
     }
-    #hs-mc-upload-name:focus { border-color: #fff; }
+    #hs-mc-upload-name:focus { border-color: var(--hs-fg); }
     .hs-mc-upload-status { color: var(--brand-dim); }
-    .hs-mc-upload-status.error { color: #ff0000; }
+    .hs-mc-upload-status.error { color: var(--hs-red); }

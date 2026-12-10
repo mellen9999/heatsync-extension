@@ -9,15 +9,15 @@
 const HS_NU_IDS = ['btn', 'file', 'form', 'name', 'go', 'cancel', 'status']
 
 const HS_NU_CSS = `
-      .hs-nu { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 3px 8px; background: #000; border-bottom: 1px solid #fff; flex-shrink: 0; font-size: 13px; }
+      .hs-nu { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 3px 8px; background: var(--hs-bg); border-bottom: 1px solid var(--hs-fg); flex-shrink: 0; font-size: 13px; }
       .hs-nu [hidden] { display: none !important; }
       .hs-nu-form { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
-      .hs-nu button:not(.hs-x) { background: transparent; color: #fff; border: 1px solid #fff; border-radius: 0; font: inherit; font-size: 13px; font-weight: 700; padding: 3px 8px; line-height: 15px; cursor: pointer; transition: none; }
-      .hs-nu button:not(.hs-x):hover, .hs-nu button:not(.hs-x):active, .hs-nu button:not(.hs-x):focus-visible { background: #fff !important; color: #000 !important; outline: none; }
+      .hs-nu button:not(.hs-x) { background: transparent; color: var(--hs-fg); border: 1px solid var(--hs-fg); border-radius: 0; font: inherit; font-size: 13px; font-weight: 700; padding: 3px 8px; line-height: 15px; cursor: pointer; transition: none; }
+      .hs-nu button:not(.hs-x):hover, .hs-nu button:not(.hs-x):active, .hs-nu button:not(.hs-x):focus-visible { background: var(--hs-fg) !important; color: var(--hs-bg) !important; outline: none; }
       .hs-nu button:not(.hs-x):disabled { opacity: 1; text-decoration: line-through; cursor: default; }
-      #hs-nu-name { flex: 1; min-width: 0; padding: 4px 8px; background: #000; color: #fff; border: 1px solid #fff; border-radius: 0; font: inherit; font-size: 13px; outline: none; box-sizing: border-box; }
-      .hs-nu-status { color: #fff; }
-      .hs-nu-status.error { color: #ff0000; }
+      #hs-nu-name { flex: 1; min-width: 0; padding: 4px 8px; background: var(--hs-bg); color: var(--hs-fg); border: 1px solid var(--hs-fg); border-radius: 0; font: inherit; font-size: 13px; outline: none; box-sizing: border-box; }
+      .hs-nu-status { color: var(--hs-fg); }
+      .hs-nu-status.error { color: var(--hs-red); }
 `
 
 function hsNativeUploadHtml() {

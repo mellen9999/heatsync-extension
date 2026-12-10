@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "izinkan ping"
+  },
+  "lib_sec_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme": {
+    "message": "tema"
+  },
+  "mc_settings_theme_desc": {
+    "message": "warna chat: tema siap pakai atau delapan warnamu sendiri. selalu gelap, jadi pilihan yang terlalu terang disesuaikan"
+  },
+  "mc_theme_custom": {
+    "message": "kustom"
+  },
+  "mc_theme_code": {
+    "message": "kode tema"
+  },
+  "mc_theme_copy": {
+    "message": "salin"
+  },
+  "mc_theme_paste": {
+    "message": "tempel"
+  },
+  "mc_theme_bad": {
+    "message": "bukan kode tema"
+  },
+  "mc_theme_bg": {
+    "message": "latar"
+  },
+  "mc_theme_fg": {
+    "message": "teks"
+  },
+  "mc_theme_red": {
+    "message": "merah"
+  },
+  "mc_theme_green": {
+    "message": "hijau"
+  },
+  "mc_theme_yellow": {
+    "message": "kuning"
+  },
+  "mc_theme_blue": {
+    "message": "biru"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "sian"
+  },
+  "mc_theme_note_bg": {
+    "message": "latar digelapkan agar teks tetap terbaca"
+  },
+  "mc_theme_note_fg": {
+    "message": "teks dicerahkan agar terbaca di latar"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ dicerahkan agar terbaca di latar",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ bukan warna, jadi default dipakai",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

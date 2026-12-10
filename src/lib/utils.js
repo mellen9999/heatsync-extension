@@ -281,6 +281,19 @@ function hexLuminance(h6) {
 // black-relative ratio so the lift below measures one ground.
 const NAME_STRIPE = '#444444'
 const NAME_MIN_RATIO = (3 * (hexLuminance(NAME_STRIPE.slice(1)) + 0.05)) / 0.05
+// The ratio in force. A theme moves the stripe, so it hands its own (theme.nameRatio, the same 3:1 against ITS
+// stripe) to setNameMinRatio; heatsync's is this file's NAME_MIN_RATIO to the bit.
+let nameMinRatio = NAME_MIN_RATIO
+
+/** @param {number} [ratio] the black-relative ratio names are lifted to; anything but a finite number >= 1 puts heatsync's back */
+function setNameMinRatio(ratio) {
+  nameMinRatio = typeof ratio === 'number' && Number.isFinite(ratio) && ratio >= 1 ? ratio : NAME_MIN_RATIO
+}
+
+/** @returns {number} */
+function getNameMinRatio() {
+  return nameMinRatio
+}
 
 /**
  * Lift a name colour until it reads on the chat background, stripe included.
@@ -288,10 +301,10 @@ const NAME_MIN_RATIO = (3 * (hexLuminance(NAME_STRIPE.slice(1)) + 0.05)) / 0.05
  * in small steps, so a dark purple stays purple. White always clears the bar.
  * Same algorithm as the site's color-utils boostReadability.
  * @param {string} hex - "#rgb" or "#rrggbb"
- * @param {number} [minRatio=NAME_MIN_RATIO] - minimum contrast ratio against #000
+ * @param {number} [minRatio] - minimum contrast ratio against #000 (default: the theme's, heatsync's NAME_MIN_RATIO)
  * @returns {string} same colour if already readable / malformed, else lifted hex
  */
-function boostReadability(hex, minRatio = NAME_MIN_RATIO) {
+function boostReadability(hex, minRatio = nameMinRatio) {
   if (typeof hex !== 'string') return hex
   const m = hex.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i)
   if (!m) return hex
@@ -1344,6 +1357,8 @@ const utils = {
 
   // Color
   boostReadability,
+  setNameMinRatio,
+  getNameMinRatio,
 
   // YouTube live chat event classification
   classifyYtRendererType,
@@ -1441,6 +1456,7 @@ export {
   firstPartialTweetUrl,
   firstPartialYtUrl,
   getFiber,
+  getNameMinRatio,
   hsLiveChannelEntry,
   identityYtLiveUrl,
   isLargeKeySyncEligible,
@@ -1467,6 +1483,7 @@ export {
   resolveYtLiveLabel,
   safeUrl,
   sanitizeUiSettings,
+  setNameMinRatio,
   sortedInsert,
   stepVolume,
   streamEventPlatform,

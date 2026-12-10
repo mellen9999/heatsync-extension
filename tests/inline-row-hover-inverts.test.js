@@ -10,8 +10,8 @@ describe('inline feed row hover', () => {
     test(`${sel} hovers white-on-black`, () => {
       const re = new RegExp(`\\.hs-mc-feed-inline ${sel.replace(/[.[\]]/g, '\\$&')}:hover[^{]*\\{([^}]*)\\}`)
       const body = css.match(re)?.[1] ?? ''
-      expect(body).toContain('background: #fff')
-      expect(body).toContain('color: #000')
+      expect(body).toContain('background: var(--hs-fg)')
+      expect(body).toContain('color: var(--hs-bg)')
     })
   }
   test('the row itself is not clickable, so it keeps the default cursor', () => {

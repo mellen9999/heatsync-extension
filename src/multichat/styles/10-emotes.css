@@ -72,7 +72,7 @@
          dashed border (blocked state) from inflating the rect. z-index 0
          puts the rect BEHIND the img so the emote stays visible against
          the white hover bg — matches the project hover convention
-         (#fff bg + emote on top) instead of the old green-rect-image-
+         (var(--hs-fg) bg + emote on top) instead of the old green-rect-image-
          hidden pattern from the 3-state ladder era. */
       inset: 4px;
       box-sizing: border-box;
@@ -84,7 +84,7 @@
          0.2 (see hover rule below) so it reads as a dark shape on white without
          a fully-inverted silhouette; full-color identity is carried by the 4x
          hover preview that fires alongside. Uniform across every emote surface. */
-      background: #fff;
+      background: var(--hs-fg);
     }
     .hs-mc-picker-emote-wrap:not(.blocked):hover::before {
       opacity: 1;
@@ -109,13 +109,13 @@
       z-index: 2;
       padding: 0 2px;
       font: bold 13px/1 monospace;
-      color: #fff;
-      background: #000;
+      color: var(--hs-fg);
+      background: var(--hs-bg);
       pointer-events: none;
     }
     .hs-mc-picker-emote-wrap[data-mark]:not(.blocked):hover::after {
-      color: #000;
-      background: #fff;
+      color: var(--hs-bg);
+      background: var(--hs-fg);
     }
     /* Blocked: persistent dashed rect via ::before (not outline on the
        wrap) so it tracks emote content size like the hover plate
@@ -251,8 +251,8 @@
     .hs-mc-emote-stack.expanded .hs-mc-stack-collapse { display: inline-flex; }
     .hs-mc-emote-stack.expanded .hs-mc-stack-block-all { display: inline-block; }
     .hs-mc-stack-block-all:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
 
     /* STATE-BASED EMOTE COLORS (website parity) */
@@ -365,7 +365,7 @@
        for the red blocked tint (set per-emote by tooltips.js). */
     .hs-mc-emote-wrapper.hs-emote-highlight::before {
       opacity: 1;
-      background: var(--hs-highlight-color, #fff) !important;
+      background: var(--hs-highlight-color, var(--hs-fg)) !important;
       transition: none;
     }
     .hs-mc-emote-wrapper.hs-emote-highlight:not(.hs-state-blocked):not(.hs-state-stale) > img {
@@ -399,7 +399,7 @@
        on the chat side. */
     .hs-mc-picker-emote-wrap.hs-state-nsfw > img,
     img.hs-input-emote.hs-state-nsfw {
-      border: 2px dashed #00ffff !important;
+      border: 2px dashed var(--hs-cyan) !important;
       box-sizing: border-box !important;
     }
     /* Per-category color coding on decision surfaces — teal above stays the
@@ -411,9 +411,9 @@
     .hs-mc-picker-emote-wrap.hs-state-nsfw[data-cw="sexual"] > img,
     img.hs-input-emote.hs-state-nsfw[data-cw="sexual"] { border-color: var(--hs-thread) !important; }
     .hs-mc-picker-emote-wrap.hs-state-nsfw[data-cw="gore"] > img,
-    img.hs-input-emote.hs-state-nsfw[data-cw="gore"]   { border-color: #ff0000 !important; }
+    img.hs-input-emote.hs-state-nsfw[data-cw="gore"]   { border-color: var(--hs-red) !important; }
     .hs-mc-picker-emote-wrap.hs-state-nsfw[data-cw="drugs"] > img,
-    img.hs-input-emote.hs-state-nsfw[data-cw="drugs"]  { border-color: #00ff00 !important; }
+    img.hs-input-emote.hs-state-nsfw[data-cw="drugs"]  { border-color: var(--hs-green) !important; }
     .hs-mc-picker-emote-wrap.hs-state-nsfw[data-cw="hate"] > img,
     img.hs-input-emote.hs-state-nsfw[data-cw="hate"]   { border-color: var(--hs-border) !important; }
 
@@ -429,7 +429,7 @@
       filter: none;
     }
     .hs-mc-emote-wrapper.hs-state-stale::before {
-      background: #000000;
+      background: var(--hs-bg);
     }
 
     /* Blocked emotes: hide img (keeps natural dimensions), dashed line via ::before.
@@ -458,7 +458,7 @@
        server-side, so there is no img at all — the server sent a stub with
        just the category. Paint a dashed cyan box with the category name
        centered so the message reads "emote hidden here by your filter"
-       instead of silently degrading to raw text. #00ffff = ansi 51. */
+       instead of silently degrading to raw text. var(--hs-cyan) = ansi 51. */
     .hs-mc-emote-wrapper.hs-mc-emote-cw {
       display: inline-flex;
       align-items: center;
@@ -478,8 +478,8 @@
        fallback for unknown categories. ansi: 201/196/40/244. Mirror of web
        .hs-emote-cw[data-cw]. */
     .hs-mc-emote-wrapper.hs-mc-emote-cw[data-cw="sexual"] { border-color: var(--hs-thread); color: var(--hs-thread); }
-    .hs-mc-emote-wrapper.hs-mc-emote-cw[data-cw="gore"]   { border-color: #ff0000; color: #ff0000; }
-    .hs-mc-emote-wrapper.hs-mc-emote-cw[data-cw="drugs"]  { border-color: #00ff00; color: #00ff00; }
+    .hs-mc-emote-wrapper.hs-mc-emote-cw[data-cw="gore"]   { border-color: var(--hs-red); color: var(--hs-red); }
+    .hs-mc-emote-wrapper.hs-mc-emote-cw[data-cw="drugs"]  { border-color: var(--hs-green); color: var(--hs-green); }
     .hs-mc-emote-wrapper.hs-mc-emote-cw[data-cw="hate"]   { border-color: var(--hs-border); color: var(--hs-border); }
     /* Sized stub — when a prior sighting of this URL cached its rendered box
        width (_hsEmoteBoxW, same cache the normal wrapper's wAttr reads), the
@@ -524,7 +524,7 @@
       opacity: 1;
       /* White plate (clickable convention), matching the single-emote default;
          --hs-highlight-color stays the hook for the red blocked tint. */
-      background: var(--hs-highlight-color, #fff);
+      background: var(--hs-highlight-color, var(--hs-fg));
       border: none;
     }
     /* Darken the whole stacked composite to brightness 0.2 (base + overlays)
@@ -535,11 +535,11 @@
     }
 
     /* Flash animations */
-    @keyframes hs-flash-paste { 0% { box-shadow: 0 0 0 2px #ffffff; } 100% { box-shadow: none; } }
+    @keyframes hs-flash-paste { 0% { box-shadow: 0 0 0 2px var(--hs-fg); } 100% { box-shadow: none; } }
     @keyframes hs-flash-add { 0% { box-shadow: 0 0 0 2px var(--hs-ok); } 100% { box-shadow: none; } }
     @keyframes hs-flash-block { 0% { box-shadow: 0 0 0 2px var(--hs-danger); } 100% { box-shadow: none; } }
     @keyframes hs-flash-unblock { 0% { box-shadow: 0 0 0 2px var(--hs-ok); } 100% { box-shadow: none; } }
-    @keyframes hs-flash-remove { 0% { box-shadow: 0 0 0 2px #ffffff; } 100% { box-shadow: none; } }
+    @keyframes hs-flash-remove { 0% { box-shadow: 0 0 0 2px var(--hs-fg); } 100% { box-shadow: none; } }
     .hs-flash-paste { animation: hs-flash-paste 0.4s ease-out; }
     .hs-flash-add { animation: hs-flash-add 0.4s ease-out; }
     .hs-flash-block { animation: hs-flash-block 0.4s ease-out; }
@@ -558,7 +558,7 @@
       position: fixed;
       z-index: 2147483647;
       pointer-events: none;
-      background: #000;
+      background: var(--hs-bg);
       border-radius: 0;
       padding: 8px;
       display: none;
@@ -576,7 +576,7 @@
       image-rendering: -moz-crisp-edges;
     }
     #hs-badge-tooltip .tooltip-name {
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
       font-weight: 700;
     }
@@ -585,10 +585,10 @@
       padding: 2px 6px;
       margin: 2px -8px -8px;
       border-radius: 0;
-      color: #000;
+      color: var(--hs-bg);
       width: calc(100% + 16px);
       text-align: center;
-      background: #fff;
+      background: var(--hs-fg);
     }
     /* a badge from a source we do not name draws no chip (it was an empty white bar) */
     #hs-badge-tooltip .tooltip-source:empty { display: none; }
@@ -600,7 +600,7 @@
       position: fixed;
       z-index: 2147483647;
       pointer-events: none;
-      background: #000;
+      background: var(--hs-bg);
       border-radius: 0;
       padding: 8px;
       display: none;
@@ -624,7 +624,7 @@
     }
     #hs-emote-tooltip .tooltip-stack .hs-mc-emote-stack-emotes::before { content: none !important; }
     #hs-emote-tooltip .tooltip-name {
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
       font-weight: 700;
       /* Cap + wrap so a deep-nest name list never forces the tooltip wider than
@@ -638,7 +638,7 @@
       padding: 2px 6px;
       margin: 2px -8px -8px;
       border-radius: 0;
-      color: #fff;
+      color: var(--hs-fg);
       width: calc(100% + 16px);
       box-sizing: border-box; /* padding + border sit inside the 100% + 16px, or the chip pokes 6px out of each side */
       text-align: center;
@@ -650,24 +650,24 @@
     #hs-emote-tooltip .tooltip-source.owned,
     #hs-emote-tooltip .tooltip-source.unadded,
     #hs-emote-tooltip .tooltip-source.global,
-    #hs-emote-tooltip .tooltip-source.channel { background: #fff; color: #000; }
-    #hs-emote-tooltip .tooltip-source.sub { background: #000000; border: 1px solid var(--hs-plat-twitch); color: var(--hs-plat-twitch); }
-    #hs-emote-tooltip .tooltip-source.blocked { background: #000000; border: 1px solid var(--hs-danger); color: var(--hs-danger); }
+    #hs-emote-tooltip .tooltip-source.channel { background: var(--hs-fg); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.sub { background: var(--hs-bg); border: 1px solid var(--hs-plat-twitch); color: var(--hs-plat-twitch); }
+    #hs-emote-tooltip .tooltip-source.blocked { background: var(--hs-bg); border: 1px solid var(--hs-danger); color: var(--hs-danger); }
     /* Per-provider source label colors (override .global/.channel) */
-    #hs-emote-tooltip .tooltip-source.src-7tv { background: #000000; border: 1px solid #00ffff; color: #00ffff; }
-    #hs-emote-tooltip .tooltip-source.src-bttv { background: #000000; border: 1px solid #ff0000; color: #ff0000; }
-    #hs-emote-tooltip .tooltip-source.src-ffz { background: #ffffff; color: #000; }
-    #hs-emote-tooltip .tooltip-source.src-twitch { background: #000000; border: 1px solid var(--hs-plat-twitch); color: var(--hs-plat-twitch); }
-    #hs-emote-tooltip .tooltip-source.src-kick { background: #000000; border: 1px solid var(--hs-plat-kick); color: var(--hs-plat-kick); }
+    #hs-emote-tooltip .tooltip-source.src-7tv { background: var(--hs-bg); border: 1px solid var(--hs-cyan); color: var(--hs-cyan); }
+    #hs-emote-tooltip .tooltip-source.src-bttv { background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); }
+    #hs-emote-tooltip .tooltip-source.src-ffz { background: var(--hs-fg); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-twitch { background: var(--hs-bg); border: 1px solid var(--hs-plat-twitch); color: var(--hs-plat-twitch); }
+    #hs-emote-tooltip .tooltip-source.src-kick { background: var(--hs-bg); border: 1px solid var(--hs-plat-kick); color: var(--hs-plat-kick); }
     #hs-emote-tooltip .tooltip-source.src-heatsync,
-    #hs-emote-tooltip .tooltip-source.src-hs { background: #000000; border: 1px solid var(--hs-plat-hs); color: var(--hs-plat-hs); }
+    #hs-emote-tooltip .tooltip-source.src-hs { background: var(--hs-bg); border: 1px solid var(--hs-plat-hs); color: var(--hs-plat-hs); }
 
     /* Max z-index + showLinkTooltip re-appends to body — beats reply-stack overlay. */
     #hs-link-tooltip {
       position: fixed;
       z-index: 2147483647;
       pointer-events: none;
-      background: #000;
+      background: var(--hs-bg);
       border-radius: 0;
       padding: 8px;
       display: none;
@@ -692,7 +692,7 @@
       justify-content: center;
     }
     #hs-link-tooltip .link-title {
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
       font-weight: 700;
       overflow: hidden;
@@ -702,7 +702,7 @@
       -webkit-box-orient: vertical;
     }
     #hs-link-tooltip .link-desc {
-      color: #fff;
+      color: var(--hs-fg);
       font-size: 13px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -819,7 +819,7 @@ html[data-hs-emote-anim="hover"] .hs-mc-msg:hover .hs-mc-emoji[class*="hs-fx-"] 
       font-weight: 700;
     }
     #hs-emote-tooltip .tooltip-join {
-      color: #ffffff;
+      color: var(--hs-fg);
     }
     /* Effects read as a distinct class of thing from emote names — slightly
        dimmer weight so the composition scans base-first. */

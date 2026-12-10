@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "לאפשר פינגים"
+  },
+  "lib_sec_theme": {
+    "message": "ערכת נושא"
+  },
+  "mc_settings_theme": {
+    "message": "ערכת נושא"
+  },
+  "mc_settings_theme_desc": {
+    "message": "צבעי הצ׳אט: ערכה מוכנה או שמונת הצבעים שלך. תמיד כהה, אז בחירה בהירה מדי מותאמת"
+  },
+  "mc_theme_custom": {
+    "message": "מותאם אישית"
+  },
+  "mc_theme_code": {
+    "message": "קוד ערכה"
+  },
+  "mc_theme_copy": {
+    "message": "העתק"
+  },
+  "mc_theme_paste": {
+    "message": "הדבק"
+  },
+  "mc_theme_bad": {
+    "message": "זה לא קוד ערכה"
+  },
+  "mc_theme_bg": {
+    "message": "רקע"
+  },
+  "mc_theme_fg": {
+    "message": "טקסט"
+  },
+  "mc_theme_red": {
+    "message": "אדום"
+  },
+  "mc_theme_green": {
+    "message": "ירוק"
+  },
+  "mc_theme_yellow": {
+    "message": "צהוב"
+  },
+  "mc_theme_blue": {
+    "message": "כחול"
+  },
+  "mc_theme_magenta": {
+    "message": "מגנטה"
+  },
+  "mc_theme_cyan": {
+    "message": "ציאן"
+  },
+  "mc_theme_note_bg": {
+    "message": "הרקע הוכהה כדי שהטקסט יישאר קריא"
+  },
+  "mc_theme_note_fg": {
+    "message": "הטקסט הובהר כדי שייקרא על הרקע"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ הובהר כדי שייקרא על הרקע",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ אינו צבע, ולכן נעשה שימוש בברירת המחדל",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

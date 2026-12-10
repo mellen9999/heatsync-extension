@@ -42,6 +42,6 @@ describe('an event with a typed line', () => {
   test('the inline run is for whole-label rows only: an event text with a line under it is a block', () => {
     expect(CSS).toMatch(/\.hs-mc-system\.hs-filled\.hs-row-label \.hs-mc-system-text \{ display: inline;/)
     expect(CSS).not.toMatch(/\.hs-mc-system\.hs-filled \.hs-mc-system-text \{ display: inline;/)
-    expect(CSS).toMatch(/\.hs-mc-system-text \{\s*color: #ffffff;\s*font-size: 13px;\s*display: block;/)
+    expect(CSS).toMatch(/\.hs-mc-system-text \{\s*color: var\(--hs-fg\);\s*font-size: 13px;\s*display: block;/)
   })
 })

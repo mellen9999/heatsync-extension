@@ -83,7 +83,9 @@ describe('the picker wires it', () => {
     expect(read('build.js')).toContain("'picker-room-only.js'")
     const css = read('src/multichat/styles/13-platform-filter-picker.css')
     expect(css).toContain('.hs-mc-exact-chip,\n    .hs-mc-here-chip {')
-    expect(css).toContain('.hs-mc-here-chip.active { background: #fff; color: #000; border-color: #fff; }')
+    expect(css).toContain(
+      '.hs-mc-here-chip.active { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); }',
+    )
     expect(css).toContain('.hs-mc-room-only .hs-mc-src-chip { display: none; }')
     const hereCss = css.slice(css.indexOf('.hs-mc-here-chip'))
     expect(hereCss).not.toMatch(/border-radius:\s*[1-9]/)

@@ -82,13 +82,13 @@
       cursor: default !important;
     }
     .heatsync-injected-message .heatsync-clickable {
-      background: #000000 !important; border: 1px solid #ff0000;
-      color: #ff0000 !important;
+      background: var(--hs-bg) !important; border: 1px solid var(--hs-red);
+      color: var(--hs-red) !important;
       cursor: pointer !important;
     }
     .heatsync-injected-message .heatsync-clickable:hover:not(.emote-hovered) {
-      background: #fff !important;
-      color: #000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
     .heatsync-injected-message .heatsync-emote {
       cursor: pointer !important;
@@ -104,7 +104,7 @@
     #heatsync-emote-tooltip {
       position: fixed;
       z-index: 999999;
-      background: #000;
+      background: var(--hs-bg);
       border-radius: 0;
       padding: 4px;
       pointer-events: none;
@@ -128,8 +128,8 @@
     }
     .heatsync-injected-message .heatsync-op-badge,
     .heatsync-injected-message .heatsync-op-badge:hover {
-      background: #ffffff !important;
-      color: #000000 !important;
+      background: var(--hs-fg) !important;
+      color: var(--hs-bg) !important;
     }
   `
     document.head.appendChild(style)
@@ -403,12 +403,12 @@
       div.innerHTML = `
       <div class="chat-line__no-background" style="padding: 0 8px; transition: none !important; opacity: 1 !important; filter: none !important; background: transparent !important; min-height: 32px;">
         <div class="chat-line__message" style="transition: none !important; background: transparent !important;">
-          <span class="heatsync-op-badge" style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: #000000; border: 1px solid #ff0000; color: #ff0000; border-radius: 0 !important; font-size: 13px; font-weight: 400; font-family: monospace; margin: 0 1px; margin-right: 6px; vertical-align: middle; padding: 0; white-space: nowrap; box-sizing: border-box; line-height: 1;">OP</span>
+          <span class="heatsync-op-badge" style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); border-radius: 0 !important; font-size: 13px; font-weight: 400; font-family: monospace; margin: 0 1px; margin-right: 6px; vertical-align: middle; padding: 0; white-space: nowrap; box-sizing: border-box; line-height: 1;">OP</span>
           <span class="chat-author__display-name" style="font-weight: 700; color: ${sanitizeColor(message.user_color)}; transition: none !important;">
             ${escapeHtml(message.display_name || message.username)}
           </span>
           <span style="margin: 0 4px; transition: none !important;">:</span>
-          <span class="text-fragment heatsync-clickable" style="background: #000000; border: 1px solid #ff0000; color: #ff0000; padding: 2px 4px; font-weight: bold; transition: none !important; cursor: pointer;">${parseTwitchEmotes(message.content)}</span>
+          <span class="text-fragment heatsync-clickable" style="background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); padding: 2px 4px; font-weight: bold; transition: none !important; cursor: pointer;">${parseTwitchEmotes(message.content)}</span>
         </div>
       </div>
     `
@@ -418,12 +418,12 @@
       // Safe: sanitizeColor validates hex, escapeHtml escapes all HTML entities, parseTwitchEmotes only inserts img tags with known CDN URLs
       div.innerHTML = `
       <div style="padding: 8px; margin: 4px 0; min-height: 32px;">
-        <span class="heatsync-op-badge" style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: #000000; border: 1px solid #ff0000; color: #ff0000; border-radius: 0; font-size: 13px; font-weight: 400; font-family: monospace; margin-right: 6px;">OP</span>
+        <span class="heatsync-op-badge" style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); border-radius: 0; font-size: 13px; font-weight: 400; font-family: monospace; margin-right: 6px;">OP</span>
         <button class="inline font-bold" style="font-weight: 700; color: ${sanitizeColor(message.user_color) || '#00ff00'}; background: none; border: none; cursor: pointer;">
           ${escapeHtml(message.display_name || message.username)}
         </button>
         <span style="margin: 0 4px;">:</span>
-        <span class="font-normal heatsync-clickable" style="background: #000000; border: 1px solid #ff0000; color: #ff0000; padding: 2px 4px; font-weight: bold; cursor: pointer;">${parseTwitchEmotes(message.content)}</span>
+        <span class="font-normal heatsync-clickable" style="background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); padding: 2px 4px; font-weight: bold; cursor: pointer;">${parseTwitchEmotes(message.content)}</span>
       </div>
     `
     }

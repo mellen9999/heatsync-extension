@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "zezwól na pingi"
+  },
+  "lib_sec_theme": {
+    "message": "motyw"
+  },
+  "mc_settings_theme": {
+    "message": "motyw"
+  },
+  "mc_settings_theme_desc": {
+    "message": "kolory czatu: gotowy motyw lub twoje własne osiem. zawsze ciemny, więc zbyt jasny wybór zostaje poprawiony"
+  },
+  "mc_theme_custom": {
+    "message": "własny"
+  },
+  "mc_theme_code": {
+    "message": "kod motywu"
+  },
+  "mc_theme_copy": {
+    "message": "kopiuj"
+  },
+  "mc_theme_paste": {
+    "message": "wklej"
+  },
+  "mc_theme_bad": {
+    "message": "to nie jest kod motywu"
+  },
+  "mc_theme_bg": {
+    "message": "tło"
+  },
+  "mc_theme_fg": {
+    "message": "tekst"
+  },
+  "mc_theme_red": {
+    "message": "czerwony"
+  },
+  "mc_theme_green": {
+    "message": "zielony"
+  },
+  "mc_theme_yellow": {
+    "message": "żółty"
+  },
+  "mc_theme_blue": {
+    "message": "niebieski"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyjan"
+  },
+  "mc_theme_note_bg": {
+    "message": "tło przyciemnione, żeby tekst był czytelny"
+  },
+  "mc_theme_note_fg": {
+    "message": "tekst rozjaśniony, żeby był czytelny na tle"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ rozjaśniony, żeby był czytelny na tle",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ nie jest kolorem, więc użyto domyślnego",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

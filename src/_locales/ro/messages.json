@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "permite ping-uri"
+  },
+  "lib_sec_theme": {
+    "message": "temă"
+  },
+  "mc_settings_theme": {
+    "message": "temă"
+  },
+  "mc_settings_theme_desc": {
+    "message": "culorile chatului: o temă gata făcută sau cele opt ale tale. mereu închisă, așa că o alegere prea deschisă este ajustată"
+  },
+  "mc_theme_custom": {
+    "message": "personalizat"
+  },
+  "mc_theme_code": {
+    "message": "cod de temă"
+  },
+  "mc_theme_copy": {
+    "message": "copiază"
+  },
+  "mc_theme_paste": {
+    "message": "lipește"
+  },
+  "mc_theme_bad": {
+    "message": "nu este un cod de temă"
+  },
+  "mc_theme_bg": {
+    "message": "fundal"
+  },
+  "mc_theme_fg": {
+    "message": "text"
+  },
+  "mc_theme_red": {
+    "message": "roșu"
+  },
+  "mc_theme_green": {
+    "message": "verde"
+  },
+  "mc_theme_yellow": {
+    "message": "galben"
+  },
+  "mc_theme_blue": {
+    "message": "albastru"
+  },
+  "mc_theme_magenta": {
+    "message": "magenta"
+  },
+  "mc_theme_cyan": {
+    "message": "cyan"
+  },
+  "mc_theme_note_bg": {
+    "message": "fundal întunecat ca textul să rămână lizibil"
+  },
+  "mc_theme_note_fg": {
+    "message": "text luminat ca să se citească pe fundal"
+  },
+  "mc_theme_note_accent": {
+    "message": "$COLOUR$ luminat ca să se citească pe fundal",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ nu era o culoare, așa că se folosește cea implicită",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -49,6 +49,7 @@ const BRIDGED = [
   ['suggestInventoryEmotes', 'suggestInventoryEmotes'],
   ['tabOpensEmoteList', 'tabOpensEmoteList'],
   ['textBadges', 'textBadges'],
+  ['theme', 'theme'],
   ['thirdPartyBadges', 'thirdPartyBadges'],
   ['timestampFormat', 'timestampFormat'],
   ['timestamps', 'chatTimestamps'],
@@ -61,6 +62,7 @@ const WIRE_SAMPLES = {
   chatFilterRules: ['[]', '[{"match":"x"}]'],
   mentionSoundName: ['', 'my ping.mp3'],
   hiddenPaintUsers: [[], ['a', 'b']],
+  theme: ['heatsync', 'gruvbox', 'hs1:000000.ffffff.ff0000.00ff00.ffff00.8888ff.ff00ff.00ffff'],
 }
 const SAME_KEY_OTHER_SHAPE =
   'same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first'
@@ -127,6 +129,10 @@ const SITE_ONLY = {
     'hide_chatter_stats',
     'ownNameAlerts',
     'public_cross_platform',
+  ],
+  'follow event filters the server applies before a line is sent (shared/follow-event-filters.ts): which followed channels and games show lines; every client obeys without reading them': [
+    'followEventChannels',
+    'followEventGames',
   ],
 }
 

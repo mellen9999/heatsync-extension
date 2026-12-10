@@ -32,7 +32,7 @@ describe('channel tab right-click menu: edit + remove, exactly (settled 11-04)',
 
   test('items are square, white on hover/focus, keyboard reachable', () => {
     expect(menu).toContain('border-radius:0')
-    expect(menu).toContain("item.style.background = '#ffffff'")
+    expect(menu).toContain("item.style.background = 'var(--hs-fg)'")
     expect(menu).toContain('item.tabIndex = 0')
     expect(menu).toContain("ev.key === 'Enter'")
   })

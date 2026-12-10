@@ -13,7 +13,7 @@
       display: flex;
       align-items: stretch;
       min-height: 0;
-      background: #000000;
+      background: var(--hs-bg);
       border-bottom: none;
       overflow: hidden;
     }
@@ -28,21 +28,21 @@
       margin-left: auto;
       padding: 2px 8px;
       border: none;
-      background: #000000;
-      color: #00ff00;
+      background: var(--hs-bg);
+      color: var(--hs-green);
       font: inherit;
       font-size: 13px;
       cursor: pointer;
     }
     #hs-mc-streamer-mark[hidden] { display: none; }
-    #hs-mc-streamer-mark:hover, #hs-mc-streamer-mark:focus-visible { background: #ffffff; color: #000000; }
+    #hs-mc-streamer-mark:hover, #hs-mc-streamer-mark:focus-visible { background: var(--hs-fg); color: var(--hs-bg); }
     /* Standing line while a room draws saved emotes (a provider is down): yellow = warn, no motion. */
     #hs-mc-emote-outage {
       flex: 1 1 0;
       min-width: 0;
       padding: 2px 8px;
       font-size: 13px;
-      color: #ffff00;
+      color: var(--hs-yellow);
     }
     #hs-mc-emote-outage[hidden] { display: none; }
 
@@ -94,7 +94,7 @@
     }
     .hs-notif-layer-statusbar .hs-notif-toast-text { display: inline; white-space: nowrap; }
     .hs-notif-layer-statusbar > .hs-notif:hover .hs-notif-toast-text,
-    .hs-notif-layer-statusbar > .hs-notif:hover .hs-notif-toast-text::before { color: #fff; }
+    .hs-notif-layer-statusbar > .hs-notif:hover .hs-notif-toast-text::before { color: var(--hs-fg); }
     .hs-notif-layer-statusbar .hs-notif-exiting {
       animation: hs-notif-fade-out 120ms ease-in forwards !important;
     }
@@ -102,8 +102,8 @@
        grabs the eye despite being inline. */
     #hs-mc-statusbar:has(.hs-notif-toast-error) { animation: hs-statusbar-flash-err 700ms ease-out; }
     #hs-mc-statusbar:has(.hs-notif-toast-warn)  { animation: hs-statusbar-flash-warn 700ms ease-out; }
-    @keyframes hs-statusbar-flash-err  { 0% { background: #000000; } 100% { background: #000000; } }
-    @keyframes hs-statusbar-flash-warn { 0% { background: #000000; } 100% { background: #000000; } }
+    @keyframes hs-statusbar-flash-err  { 0% { background: var(--hs-bg); } 100% { background: var(--hs-bg); } }
+    @keyframes hs-statusbar-flash-warn { 0% { background: var(--hs-bg); } 100% { background: var(--hs-bg); } }
     @media (prefers-reduced-motion: reduce) {
       #hs-mc-statusbar { animation: none !important; }
     }
@@ -124,7 +124,7 @@
       border: none;
       border-top: 1px solid var(--hs-border);
       border-bottom: 1px solid var(--hs-border);
-      background: #000000;
+      background: var(--hs-bg);
     }
     .hs-notif-resub-body {
       display: flex;
@@ -137,7 +137,7 @@
     .hs-notif-resub-icon {
       flex: 0 0 auto;
       font-size: 14px;
-      color: #fff;
+      color: var(--hs-fg);
     }
     .hs-notif-resub-text {
       flex: 1 1 0;
@@ -219,7 +219,7 @@
       overflow: hidden !important;
       z-index: 100000 !important;
       pointer-events: auto !important;
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
       border: none !important;
       border-top: 1px solid var(--hs-border) !important;
       border-bottom: 1px solid var(--hs-border) !important;

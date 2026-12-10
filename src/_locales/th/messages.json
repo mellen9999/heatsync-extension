@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "อนุญาตการแจ้งเตือน"
+  },
+  "lib_sec_theme": {
+    "message": "ธีม"
+  },
+  "mc_settings_theme": {
+    "message": "ธีม"
+  },
+  "mc_settings_theme_desc": {
+    "message": "สีของแชต: ธีมสำเร็จรูปหรือแปดสีของคุณเอง มืดเสมอ จึงปรับสีที่อ่อนเกินไปให้"
+  },
+  "mc_theme_custom": {
+    "message": "กำหนดเอง"
+  },
+  "mc_theme_code": {
+    "message": "รหัสธีม"
+  },
+  "mc_theme_copy": {
+    "message": "คัดลอก"
+  },
+  "mc_theme_paste": {
+    "message": "วาง"
+  },
+  "mc_theme_bad": {
+    "message": "ไม่ใช่รหัสธีม"
+  },
+  "mc_theme_bg": {
+    "message": "พื้นหลัง"
+  },
+  "mc_theme_fg": {
+    "message": "ข้อความ"
+  },
+  "mc_theme_red": {
+    "message": "แดง"
+  },
+  "mc_theme_green": {
+    "message": "เขียว"
+  },
+  "mc_theme_yellow": {
+    "message": "เหลือง"
+  },
+  "mc_theme_blue": {
+    "message": "น้ำเงิน"
+  },
+  "mc_theme_magenta": {
+    "message": "ม่วงแดง"
+  },
+  "mc_theme_cyan": {
+    "message": "ฟ้าอมเขียว"
+  },
+  "mc_theme_note_bg": {
+    "message": "ทำพื้นหลังให้เข้มขึ้นเพื่อให้อ่านข้อความได้"
+  },
+  "mc_theme_note_fg": {
+    "message": "ทำข้อความให้สว่างขึ้นเพื่อให้อ่านบนพื้นหลังได้"
+  },
+  "mc_theme_note_accent": {
+    "message": "ทำ$COLOUR$ให้สว่างขึ้นเพื่อให้อ่านบนพื้นหลังได้",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$ ไม่ใช่สี จึงใช้ค่าเริ่มต้น",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -13,8 +13,8 @@
          17px line + 5px*2 pad + 1px*2 border, tight but never clips a line. */
       min-height: 28px;
       padding: 5px 12px;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: 1px solid var(--hs-border);
       border-radius: 0;
       font-size: 13px;
@@ -31,18 +31,18 @@
       overflow-wrap: anywhere;
     }
     #hs-mc-input:focus {
-      border-color: #fff;
+      border-color: var(--hs-fg);
     }
     #hs-mc-input::placeholder {
       color: var(--hs-muted);
     }
     /* shut for you here: red = out of the room, yellow = a rule of the room */
-    #hs-mc-input.hs-mc-lock-out { border-color: #f00; }
-    #hs-mc-input.hs-mc-lock-out::placeholder { color: #f00; }
-    #hs-mc-input.hs-mc-lock-rule { border-color: #ff0; }
-    #hs-mc-input.hs-mc-lock-rule::placeholder { color: #ff0; }
-    #hs-mc-input.hs-mc-lock-out::before { color: #f00; }
-    #hs-mc-input.hs-mc-lock-rule::before { color: #ff0; }
+    #hs-mc-input.hs-mc-lock-out { border-color: var(--hs-red); }
+    #hs-mc-input.hs-mc-lock-out::placeholder { color: var(--hs-red); }
+    #hs-mc-input.hs-mc-lock-rule { border-color: var(--hs-yellow); }
+    #hs-mc-input.hs-mc-lock-rule::placeholder { color: var(--hs-yellow); }
+    #hs-mc-input.hs-mc-lock-out::before { color: var(--hs-red); }
+    #hs-mc-input.hs-mc-lock-rule::before { color: var(--hs-yellow); }
     /* Resub-share mode — purple border on the whole inputbar so the user
        knows their next message becomes the resub celebration body. */
     #hs-mc-inputbar.hs-mc-resub-share {
@@ -51,7 +51,7 @@
     #hs-mc-input.hs-mc-resub-share,
     #hs-mc-input.hs-mc-resub-share:focus {
       border-color: var(--hs-plat-twitch) !important;
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
     }
     #hs-mc-input.hs-mc-resub-share::placeholder,
     #hs-mc-input.hs-mc-resub-share[contenteditable]:empty::before,
@@ -63,12 +63,12 @@
        from resub purple. Same input mechanism, different brand color. */
     #hs-mc-inputbar.hs-mc-watchstreak-share {
       box-shadow: 0 0 0 2px var(--hs-heat) inset;
-      background: #000000;
+      background: var(--hs-bg);
     }
     #hs-mc-input.hs-mc-watchstreak-share,
     #hs-mc-input.hs-mc-watchstreak-share:focus {
       border-color: var(--hs-brand) !important;
-      background: #000000 !important;
+      background: var(--hs-bg) !important;
     }
     #hs-mc-input.hs-mc-watchstreak-share::placeholder,
     #hs-mc-input.hs-mc-watchstreak-share[contenteditable]:empty::before,
@@ -82,7 +82,7 @@
        a re-skin of it. */
     #hs-mc-inputbar.hs-mc-quote {
       box-shadow: 0 0 0 1px var(--hs-brand) inset;
-      background: #000000;
+      background: var(--hs-bg);
     }
     #hs-mc-input.hs-mc-quote,
     #hs-mc-input.hs-mc-quote:focus {
@@ -100,12 +100,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-brand);
       padding: 2px 6px;
       font-size: 13px;
       font-family: inherit;
-      color: #fff;
+      color: var(--hs-fg);
       box-sizing: border-box;
     }
     #hs-mc-quote-indicator span {
@@ -228,7 +228,7 @@
       bottom: 100%;
       left: 8px;
       right: 8px;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
       z-index: 1004;
       max-height: 280px;
@@ -242,11 +242,11 @@
       padding: 6px 10px;
       cursor: pointer;
       font-size: 13px;
-      color: #fff;
+      color: var(--hs-fg);
     }
     .hs-mc-emoji-row:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     /* .selected is the ARROW-KEY cursor, :hover above is the pointer. They
        were both white, so the cursor was invisible under the mouse and you
@@ -285,7 +285,7 @@
        universal, no-exceptions rule. */
     .hs-mc-emoji-row.selected .hs-mc-emoji-name,
     .hs-mc-emoji-row:hover .hs-mc-emoji-name {
-      color: #000 !important;
+      color: var(--hs-bg) !important;
     }
     #hs-mc-slash-dropdown {
       display: none;
@@ -293,7 +293,7 @@
       bottom: 100%;
       left: 8px;
       right: 8px;
-      background: #000;
+      background: var(--hs-bg);
       border: 1px solid var(--hs-border);
       z-index: 1004;
       max-height: 280px;
@@ -307,37 +307,37 @@
       padding: 5px 10px;
       cursor: pointer;
       font-size: 13px;
-      color: #fff;
+      color: var(--hs-fg);
     }
     .hs-mc-slash-row:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     /* arrow-key cursor — see .hs-mc-emoji-row.selected above */
     .hs-mc-slash-row.selected {
       background: var(--hs-sel);
       color: var(--hs-sel-fg);
     }
-    .hs-mc-slash-name { color: #fff; font-weight: 700; }
+    .hs-mc-slash-name { color: var(--hs-fg); font-weight: 700; }
     .hs-mc-slash-args { color: var(--hs-muted); flex-shrink: 0; }
     .hs-mc-slash-desc { color: var(--hs-muted); font-size: 13px; margin-inline-start: auto; }
     .hs-mc-slash-row:hover .hs-mc-slash-args,
     .hs-mc-slash-row.selected .hs-mc-slash-args,
     .hs-mc-slash-row:hover .hs-mc-slash-desc,
-    .hs-mc-slash-row.selected .hs-mc-slash-desc { color: #000; }
+    .hs-mc-slash-row.selected .hs-mc-slash-desc { color: var(--hs-bg); }
     .hs-mc-slash-row:hover .hs-mc-slash-name,
-    .hs-mc-slash-row.selected .hs-mc-slash-name { color: #000; }
+    .hs-mc-slash-row.selected .hs-mc-slash-name { color: var(--hs-bg); }
     /* n/limit — only within 10% of the cap; colored text, no fill */
-    #hs-mc-charcount { flex: 0 0 auto; align-self: center; padding: 0 6px; font-size: 13px; color: #ff0; }
+    #hs-mc-charcount { flex: 0 0 auto; align-self: center; padding: 0 6px; font-size: 13px; color: var(--hs-yellow); }
     #hs-mc-charcount[hidden] { display: none; }
-    #hs-mc-send-tag { flex: 0 0 auto; padding-inline-end: 6px; font-weight: 700; font-size: 13px; font-family: inherit; color: #fff; white-space: pre; }
+    #hs-mc-send-tag { flex: 0 0 auto; padding-inline-end: 6px; font-weight: 700; font-size: 13px; font-family: inherit; color: var(--hs-fg); white-space: pre; }
     #hs-mc-send-tag[hidden] { display: none; }
     #hs-mc-send-tag .hs-mc-tag-twitch { color: var(--hs-plat-twitch); }
     #hs-mc-send-tag .hs-mc-tag-kick { color: var(--hs-plat-kick); }
     #hs-mc-send-tag .hs-mc-tag-youtube { color: var(--hs-plat-youtube); }
     #hs-mc-send-tag [data-leg] { cursor: pointer; }
-    #hs-mc-send-tag [data-leg]:hover { background: #fff; color: #000; }
-    #hs-mc-charcount[data-level="over"] { color: #f00; }
+    #hs-mc-send-tag [data-leg]:hover { background: var(--hs-fg); color: var(--hs-bg); }
+    #hs-mc-charcount[data-level="over"] { color: var(--hs-red); }
     #hs-mc-input.over-limit {
       /* text color handled by highlight overlay */
     }
@@ -365,11 +365,11 @@
       pointer-events: none;
       border: 1px solid transparent;
     }
-    #hs-mc-input-highlight .hl-safe { color: #fff; }
+    #hs-mc-input-highlight .hl-safe { color: var(--hs-fg); }
     #hs-mc-input-highlight .hl-over { color: var(--hs-danger); }
     #hs-mc-send {
       padding: 8px 12px;
-      background: #000000;
+      background: var(--hs-bg);
       color: var(--hs-plat-twitch);
       border: 1px solid var(--hs-plat-twitch);
       border-radius: 0;
@@ -377,8 +377,8 @@
       font-size: 14px;
     }
     #hs-mc-send:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
 
     /* Heatsync button — 2px pad keeps the 24px icon crisp while holding the
@@ -386,7 +386,7 @@
        (align-items:center means the tallest child sets bar height). */
     #hs-mc-emote-btn {
       padding: 2px;
-      background: #000;
+      background: var(--hs-bg);
       border: none;
       cursor: pointer;
       display: flex;
@@ -401,7 +401,7 @@
       display: block;
     }
     #hs-mc-emote-btn:hover {
-      background: #fff;
+      background: var(--hs-fg);
     }
 
     /* Attach button — same 28px square as the heatsync button; a big bold "+" as on
@@ -410,8 +410,8 @@
       padding: 0;
       width: 28px;
       height: 28px;
-      background: #000;
-      color: #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
       border: none;
       cursor: pointer;
       display: flex;
@@ -422,8 +422,8 @@
       font: 700 24px/1 monospace;
     }
     #hs-mc-attach-btn:hover {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
 
     /* ── Twitch tab sub-tabs (a row of word cells at top) ─────────────────── */
@@ -431,16 +431,16 @@
       display: flex;
       gap: 4px;
       padding: 6px 8px 4px 8px;
-      border-bottom: 1px solid #ffffff;
+      border-bottom: 1px solid var(--hs-fg);
       flex-shrink: 0;
     }
     .hs-mc-tw-subtab {
       height: 24px;
       padding: 0 8px;
       font: inherit;
-      background: #000;
-      color: #fff;
-      border: 1px solid #ffffff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -450,15 +450,15 @@
     }
     .hs-mc-tw-subtab:hover,
     .hs-mc-tw-subtab:focus-visible {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      border-color: var(--hs-fg);
       outline: none;
     }
     .hs-mc-tw-subtab.active {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      border-color: var(--hs-fg);
     }
     .hs-mc-tw-content {
       flex: 1;
@@ -471,9 +471,9 @@
 
     /* ── Cheer panel — inline bits purchase in the picker's twitch tab ────── */
     .hs-mc-cheer-panel {
-      background: #000;
-      color: #fff;
-      border: 1px solid #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       padding: 10px;
       margin: 6px 8px 10px 8px;
       font: inherit;
@@ -490,7 +490,7 @@
       align-items: baseline;
       gap: 8px;
       padding-bottom: 4px;
-      border-bottom: 1px solid #ffffff;
+      border-bottom: 1px solid var(--hs-fg);
     }
     .hs-mc-cheer-panel .hs-mc-cheer-title {
       font-weight: 700;
@@ -507,9 +507,9 @@
       flex: 1 0 auto;
       min-width: 48px;
       padding: 6px 10px;
-      background: #000;
-      color: #fff;
-      border: 1px solid #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       cursor: pointer;
       font: inherit;
       font-variant-numeric: tabular-nums;
@@ -517,25 +517,25 @@
     }
     .hs-mc-cheer-panel .hs-mc-cheer-amt:hover,
     .hs-mc-cheer-panel .hs-mc-cheer-amt:focus-visible {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
       outline: none;
     }
     .hs-mc-cheer-panel .hs-mc-cheer-amt.active {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     .hs-mc-cheer-panel .hs-mc-cheer-send {
       padding: 6px 14px;
-      background: #000;
-      color: #fff;
-      border: 1px solid #fff;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
       cursor: pointer;
       font: inherit;
     }
     .hs-mc-cheer-panel .hs-mc-cheer-send:hover:not(:disabled) {
-      background: #fff;
-      color: #000;
+      background: var(--hs-fg);
+      color: var(--hs-bg);
     }
     .hs-mc-cheer-panel .hs-mc-cheer-send:disabled {
        cursor: not-allowed;

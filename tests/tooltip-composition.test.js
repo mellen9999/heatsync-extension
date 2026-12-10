@@ -76,9 +76,9 @@ ${TIPS.slice(TIPS.indexOf('const HS_TT_PROVIDER_COLOR'), TIPS.indexOf('/** One c
     expect(api.hsTtModProvider('c!#00aaff')).toBe('bttv')
   })
   test('brand colours match the source chips used elsewhere', () => {
-    expect(api.HS_TT_PROVIDER_COLOR['7tv']).toBe('#00ffff')
-    expect(api.HS_TT_PROVIDER_COLOR.bttv).toBe('#ff0000')
-    expect(api.HS_TT_PROVIDER_COLOR.ffz).toBe('#ffffff')
+    expect(api.HS_TT_PROVIDER_COLOR['7tv']).toBe('var(--hs-cyan)')
+    expect(api.HS_TT_PROVIDER_COLOR.bttv).toBe('var(--hs-red)')
+    expect(api.HS_TT_PROVIDER_COLOR.ffz).toBe('var(--hs-fg)')
   })
 })
 

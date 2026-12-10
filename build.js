@@ -722,11 +722,29 @@ const CONTENT_SCRIPTS = [
   'youtube-content.js',
 ]
 
+// The base palette every surface that is not the panel needs defined: the brand tokens (:root, generated on the
+// site) and the eight slot names over them (styles/00-slots.css). Read from those two files so there is one
+// spelling; a theme moves the --brand-* values on <html> and every --hs-* slot follows.
+const THEME_BASE_FILES = new Set(['early-layout.js', 'popup.html', 'welcome.html'])
+function themeBaseCss() {
+  const dir = join(SRC_DIR, 'multichat', 'styles')
+  const css = ['01-brand-tokens.css', '00-slots.css'].map((f) => readFileSync(join(dir, f), 'utf8')).join('\n')
+  const out = css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};:,])\s*/g, '$1')
+    .trim()
+  if (!out.includes('--brand-black:') || !out.includes('--hs-bg:'))
+    throw new Error('build: theme base css lost its tokens')
+  return out
+}
+
 // Files to copy as-is (no lib bundling needed)
 const COPY_FILES = [
   'background.js',
   'popup.js',
   'popup.html',
+  'theme-boot.js',
   'early-inject-main.js',
   'twitch-chat-intercept.js',
   'twitch-callout-token.js',
@@ -994,6 +1012,7 @@ const MULTICHAT_MODULES = [
   'sent-history.js',
   'composer-attrs.js',
   'page-bg.js',
+  'theme.js',
   'composer-chip-fit.js',
   'ctx-menu.js',
   'set-command.js',
@@ -1033,6 +1052,7 @@ const MULTICHAT_MODULES = [
   'settings-ui.js',
   'filter-rules-ui.js',
   'sound-ui.js',
+  'theme-ui.js',
   'mention-rules.js',
   'layout-link.js',
   'seed-legs.js',
@@ -1200,6 +1220,10 @@ function readMultichatModules() {
     'hsSpriteTexture',
     { logger: '{ warn: log, debug: log }' },
   )}\n`
+
+  // The colour theme engine (shared/theme.js, a byte copy of the site's): its names (rgb, mix, pure, fill,
+  // luminance...) mean other things in this scope, so it is wrapped like animated-texture above. No imports.
+  combined += `\n// --- shared/theme.js ---\n${scopeSiteModule(readFileSync(join(__dirname, 'shared', 'theme.js'), 'utf8'), 'hsTheme')}\n`
 
   const modules = CORE_MODULES
   for (const file of modules) {
@@ -1401,6 +1425,20 @@ function build(browser) {
 
   // Copy other files
   for (const file of COPY_FILES) {
+    // the three that wear the theme get the base palette written in (themeBaseCss)
+    if (THEME_BASE_FILES.has(file)) {
+      const srcPath = handSource(file)
+      if (existsSync(srcPath)) {
+        const text = readFileSync(srcPath, 'utf8')
+        const mark = file.endsWith('.js') ? "'__HS_THEME_BASE__'" : '/*__HS_THEME_BASE__*/'
+        if (!text.includes(mark)) throw new Error(`build: ${file} is missing its ${mark} placeholder`)
+        writeFileSync(
+          join(outDir, file),
+          text.replace(mark, () => (file.endsWith('.js') ? JSON.stringify(themeBaseCss()) : themeBaseCss())),
+        )
+      }
+      continue
+    }
     // background.js is generated from src/background/* (BG_PARTS); the rest are hand-written (js in src/content/, html/css in chrome/).
     if (file === 'background.js') {
       writeFileSync(join(outDir, file), readBackgroundSource())

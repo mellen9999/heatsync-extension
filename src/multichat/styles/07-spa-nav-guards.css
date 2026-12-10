@@ -11,7 +11,7 @@
     .right-column .chat-shell,
     .right-column [class*="chat-shell"],
     .right-column [class*="stream-chat"] {
-      background: #000 !important;
+      background: var(--hs-bg) !important;
     }
     /* Twitch sets transition:all on chat-shell + its Layout-sc wrappers.
        During SPA nav these animate width/height changes, dragging the dark-
@@ -40,7 +40,7 @@
     body.hs-mc-navigating #channel-chatroom,
     body.hs-mc-navigating .channel-root__right-column,
     body.hs-mc-navigating aside#live-page-chat {
-      background: #000 !important;
+      background: var(--hs-bg) !important;
     }
     body.hs-mc-navigating .chat-shell > *:not(#hs-mc-container):not(.hs-pc-panel):not(.hs-profile-card),
     body.hs-mc-navigating [class*="chat-shell"] > *:not(#hs-mc-container):not(.hs-pc-panel):not(.hs-profile-card),

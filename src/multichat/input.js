@@ -4662,7 +4662,7 @@ function updateCharCount(precomputedText) {
       }
       // Make real input text transparent so overlay shows through
       input.style.color = 'transparent'
-      input.style.caretColor = '#000'
+      input.style.caretColor = 'var(--hs-bg)'
     } else {
       if (hl) hl.style.display = 'none'
       input.style.color = ''
@@ -5098,7 +5098,7 @@ function createUserMentionSpan(username, color) {
     if (k && k !== '#fff') finalColor = k
   }
 
-  span.style.color = sanitize(finalColor || '#fff')
+  span.style.color = sanitize(finalColor || 'var(--hs-fg)')
   span.style.fontWeight = 'bold'
   span.style.cursor = 'pointer'
   span.contentEditable = 'false'
@@ -5788,7 +5788,7 @@ function showCycleTooltip() {
     tt.id = 'hs-mc-cycle-tooltip'
     tt.setAttribute('role', 'status') // tab-complete draws no list; this is how its candidate is announced
     tt.style.cssText =
-      'position:absolute;bottom:100%;left:8px;background:#000;color:#fff;padding:4px 8px;font-size:13px;border-radius:0;z-index:1003;margin-bottom:4px;white-space:nowrap;'
+      'position:absolute;bottom:100%;left:8px;background:var(--hs-bg);color:var(--hs-fg);padding:4px 8px;font-size:13px;border-radius:0;z-index:1003;margin-bottom:4px;white-space:nowrap;'
     document.getElementById('hs-mc-inputbar')?.appendChild(tt)
   }
   const m = acState.matches[acState.index]
@@ -5808,13 +5808,13 @@ function showCycleTooltip() {
     if (css) s.style.cssText = css
     return s
   }
-  const dot = () => mkSpan(' · ', 'color:#fff;')
+  const dot = () => mkSpan(' · ', 'color:var(--hs-fg);')
   tt.replaceChildren()
-  tt.appendChild(mkSpan(`${acState.index + 1}/${acState.matches.length}`, 'color:#fff;'))
-  tt.appendChild(mkSpan(` ${m.type === 'emoji' ? `${m.emoji} ${m.name}` : m.name}`, 'color:#fff;'))
+  tt.appendChild(mkSpan(`${acState.index + 1}/${acState.matches.length}`, 'color:var(--hs-fg);'))
+  tt.appendChild(mkSpan(` ${m.type === 'emoji' ? `${m.emoji} ${m.name}` : m.name}`, 'color:var(--hs-fg);'))
   if (meta.cat) {
     tt.appendChild(dot())
-    tt.appendChild(mkSpan(meta.cat, 'color:#fff;'))
+    tt.appendChild(mkSpan(meta.cat, 'color:var(--hs-fg);'))
   }
   if (meta.vis) {
     tt.appendChild(dot())
@@ -9239,7 +9239,7 @@ function showUploadStatus(msg, isError, clearAfterMs) {
   if (msg) {
     if (bar) {
       bar.textContent = msg
-      bar.style.color = isError ? 'var(--hs-danger)' : '#fff'
+      bar.style.color = isError ? 'var(--hs-danger)' : 'var(--hs-fg)'
       bar.style.display = 'block'
       return
     }
@@ -9247,7 +9247,8 @@ function showUploadStatus(msg, isError, clearAfterMs) {
     if (!inputbar) return
     const el = document.createElement('div')
     el.id = 'hs-mc-upload-status'
-    el.style.cssText = 'padding:2px 8px;font-size:13px;color:#fff;background:#000;border-top:1px solid #ffffff;'
+    el.style.cssText =
+      'padding:2px 8px;font-size:13px;color:var(--hs-fg);background:var(--hs-bg);border-top:1px solid var(--hs-fg);'
     el.textContent = msg
     inputbar.insertBefore(el, inputbar.firstChild)
   } else if (bar) {
@@ -9423,7 +9424,7 @@ function setupMediaDropHandlers() {
       dz = document.createElement('div')
       dz.id = 'hs-mc-drop-zone'
       dz.style.cssText =
-        'position:absolute;inset:0;background:#000000;border:2px dashed #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;z-index:99998;pointer-events:none;'
+        'position:absolute;inset:0;background:var(--hs-bg);border:2px dashed var(--hs-fg);display:flex;align-items:center;justify-content:center;color:var(--hs-fg);font-size:14px;z-index:99998;pointer-events:none;'
       dz.textContent = t('mc_input_drop_zone')
       overlay.appendChild(dz)
     }

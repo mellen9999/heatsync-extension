@@ -7895,5 +7895,75 @@
   },
   "mc_settings_ping_allow": {
     "message": "알림 허용"
+  },
+  "lib_sec_theme": {
+    "message": "테마"
+  },
+  "mc_settings_theme": {
+    "message": "테마"
+  },
+  "mc_settings_theme_desc": {
+    "message": "채팅 색상: 준비된 테마 또는 직접 고른 8색. 항상 어둡기 때문에 너무 밝은 색은 조정됩니다"
+  },
+  "mc_theme_custom": {
+    "message": "사용자 지정"
+  },
+  "mc_theme_code": {
+    "message": "테마 코드"
+  },
+  "mc_theme_copy": {
+    "message": "복사"
+  },
+  "mc_theme_paste": {
+    "message": "붙여넣기"
+  },
+  "mc_theme_bad": {
+    "message": "테마 코드가 아닙니다"
+  },
+  "mc_theme_bg": {
+    "message": "배경"
+  },
+  "mc_theme_fg": {
+    "message": "글자"
+  },
+  "mc_theme_red": {
+    "message": "빨강"
+  },
+  "mc_theme_green": {
+    "message": "초록"
+  },
+  "mc_theme_yellow": {
+    "message": "노랑"
+  },
+  "mc_theme_blue": {
+    "message": "파랑"
+  },
+  "mc_theme_magenta": {
+    "message": "마젠타"
+  },
+  "mc_theme_cyan": {
+    "message": "시안"
+  },
+  "mc_theme_note_bg": {
+    "message": "글자가 읽히도록 배경을 어둡게 했습니다"
+  },
+  "mc_theme_note_fg": {
+    "message": "배경에서 읽히도록 글자를 밝게 했습니다"
+  },
+  "mc_theme_note_accent": {
+    "message": "배경에서 읽히도록 $COLOUR$을(를) 밝게 했습니다",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_theme_note_bad": {
+    "message": "$COLOUR$은(는) 색이 아니어서 기본값을 사용합니다",
+    "placeholders": {
+      "colour": {
+        "content": "$1"
+      }
+    }
   }
 }

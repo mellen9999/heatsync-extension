@@ -1490,7 +1490,7 @@
   }
   .heatsync-backfill .text-fragment {
     font-size: 13px !important;
-    color: #fff !important;
+    color: var(--hs-fg) !important;
   }
 
   /* Heatsync emote base styles */
@@ -1544,14 +1544,14 @@
   img[data-hs-name-blocked] {
     object-fit: none !important;
     object-position: 10000px 10000px !important;
-    outline: 2px dashed #ffffff !important;
+    outline: 2px dashed var(--hs-fg) !important;
     outline-offset: -2px !important;
     cursor: pointer !important;
   }
 
   /* Blocked emotes - gray outline always visible (compensate for modifier scale via --hs-mod-scale) */
   img[data-heatsync-state="blocked"] {
-    outline: calc(2px / var(--hs-mod-scale, 1)) solid #ffffff !important;
+    outline: calc(2px / var(--hs-mod-scale, 1)) solid var(--hs-fg) !important;
     outline-offset: calc(-2px / var(--hs-mod-scale, 1)) !important;
   }
 
@@ -1561,7 +1561,7 @@
   .heatsync-emote-wrapper.emote-overlay-blocked > img.heatsync-emote {
     object-fit: none !important;
     object-position: 10000px 10000px !important; /* the picture slides out of its box and is clipped; the outline stays (opacity hid both, object-view-box inset(100%) is ignored) */
-    outline: calc(2px / var(--hs-mod-scale, 1)) dashed #ffffff !important;
+    outline: calc(2px / var(--hs-mod-scale, 1)) dashed var(--hs-fg) !important;
     outline-offset: calc(-2px / var(--hs-mod-scale, 1)) !important;
   }
 
@@ -1573,7 +1573,7 @@
 
   /* Blocked emotes - white outline when expanded (managing) */
   .heatsync-emote-stack.expanded .heatsync-emote-wrapper.emote-overlay-blocked > img.heatsync-emote {
-    outline-color: #fff !important;
+    outline-color: var(--hs-fg) !important;
   }
 
   /* Emote preview tooltip - OUR ONLY TOOLTIP (minimal Chatterino style) */
@@ -1581,7 +1581,7 @@
     position: fixed !important;
     z-index: 5000 !important;
     pointer-events: none !important;
-    background: #000000 !important;
+    background: var(--hs-bg) !important;
     border: none !important;
     border-radius: 0 !important;
     padding: 6px !important;
@@ -1599,7 +1599,7 @@
   }
 
   .heatsync-emote-preview-name {
-    color: #fff !important;
+    color: var(--hs-fg) !important;
     font-size: 13px !important;
     font-weight: 700 !important;
     text-align: center !important;
@@ -1738,8 +1738,8 @@
     position: absolute !important;
     top: -4px !important;
     right: -6px !important;
-    background: #fff !important;
-    color: #000 !important;
+    background: var(--hs-fg) !important;
+    color: var(--hs-bg) !important;
     font-size: 13px !important;
     font-weight: bold !important;
     line-height: 1 !important;
@@ -1763,7 +1763,7 @@
     flex-wrap: nowrap !important;
     align-items: center !important;
     gap: 6px !important;
-    background: #000000 !important;
+    background: var(--hs-bg) !important;
     border-radius: 0 !important;
     padding: 4px 8px !important;
     position: absolute !important;
@@ -1793,8 +1793,8 @@
     justify-content: center !important;
     width: 16px !important;
     height: 16px !important;
-    background: #000000 !important;
-    color: #fff !important;
+    background: var(--hs-bg) !important;
+    color: var(--hs-fg) !important;
     border-radius: 0 !important;
     font-size: 13px !important;
     cursor: pointer !important;
@@ -1804,8 +1804,8 @@
     pointer-events: auto !important;
   }
   .heatsync-emote-stack.expanded .heatsync-stack-collapse:hover {
-    background: #fff !important;
-    color: #000 !important;
+    background: var(--hs-fg) !important;
+    color: var(--hs-bg) !important;
   }
 
   /* Block all button (⊘) - hidden by default */
@@ -1819,8 +1819,8 @@
     justify-content: center !important;
     width: 16px !important;
     height: 16px !important;
-    background: #000000 !important;
-    color: #fff !important;
+    background: var(--hs-bg) !important;
+    color: var(--hs-fg) !important;
     border-radius: 0 !important;
     font-size: 13px !important;
     cursor: pointer !important;
@@ -1830,8 +1830,8 @@
     pointer-events: auto !important;
   }
   .heatsync-emote-stack.expanded .heatsync-stack-block-all:hover {
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: var(--hs-fg) !important;
+    color: var(--hs-bg) !important;
   }
 
   /* Username mention links — hover underline */
@@ -1849,10 +1849,10 @@
   .hs-user-muted .chat-author__display-name,
   .hs-user-muted [data-a-target="chat-message-username"],
   .hs-user-muted button.inline.font-bold {
-    color: #ffffff !important;
+    color: var(--hs-fg) !important;
     background: none !important;
     -webkit-background-clip: unset !important;
-    -webkit-text-fill-color: #ffffff !important;
+    -webkit-text-fill-color: var(--hs-fg) !important;
     animation: none !important;
     text-shadow: none !important;
   }
@@ -1893,8 +1893,8 @@
   #hs-badge-tooltip {
     position: fixed;
     z-index: 999999;
-    background: #000;
-    border: 2px solid #ffffff;
+    background: var(--hs-bg);
+    border: 2px solid var(--hs-fg);
     border-radius: 0;
     padding: 8px;
     pointer-events: none;
@@ -1915,7 +1915,7 @@
     image-rendering: -moz-crisp-edges;
   }
   #hs-badge-tooltip .hs-badge-tooltip-name {
-    color: #fff;
+    color: var(--hs-fg);
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
@@ -1927,8 +1927,8 @@
     margin: 2px -8px -8px;
     width: calc(100% + 16px);
     text-align: center;
-    background: #000000;
-    color: #fff;
+    background: var(--hs-bg);
+    color: var(--hs-fg);
   }
 
   /* FFZ-style emote modifiers (w! h! ffzX ffzY c!#hex etc.) */
@@ -1976,8 +1976,8 @@
   /* Highlight rule match on a native row (native-filter-rules.js) */
   .chat-line__message.hs-keyword-match,
   .hs-keyword-match {
-    background-color: #000000 !important;
-    box-shadow: inset 0 0 0 1px #ffffff !important;
+    background-color: var(--hs-bg) !important;
+    box-shadow: inset 0 0 0 1px var(--hs-fg) !important;
   }
 
   /* Show deleted/timeout messages (toggle .hs-show-cleared on <html>) */
@@ -2000,8 +2000,8 @@
   /* User color picker popup */
   #hs-user-color-picker {
     position: fixed; z-index: 2147483646;
-    background: #000; color: #fff;
-    border: 1px solid #fff;
+    background: var(--hs-bg); color: var(--hs-fg);
+    border: 1px solid var(--hs-fg);
     padding: 8px; min-width: 220px;
     font-family: monospace; font-size: 13px;
   }
@@ -2014,23 +2014,23 @@
   }
   #hs-user-color-picker .hs-ucp-swatch {
     width: 20px; height: 20px; cursor: pointer;
-    border: 1px solid #ffffff;
+    border: 1px solid var(--hs-fg);
   }
-  #hs-user-color-picker .hs-ucp-swatch:hover { border-color: #fff; }
+  #hs-user-color-picker .hs-ucp-swatch:hover { border-color: var(--hs-fg); }
   #hs-user-color-picker .hs-ucp-row { display: flex; gap: 4px; }
-  #hs-user-color-picker input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid #ffffff; background: #000; }
-  #hs-user-color-picker input[type=text] { flex: 1; background: #000; color: #fff; border: 1px solid #ffffff; padding: 2px 4px; font-family: inherit; font-size: 13px; }
+  #hs-user-color-picker input[type=color] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--hs-fg); background: var(--hs-bg); }
+  #hs-user-color-picker input[type=text] { flex: 1; background: var(--hs-bg); color: var(--hs-fg); border: 1px solid var(--hs-fg); padding: 2px 4px; font-family: inherit; font-size: 13px; }
   #hs-user-color-picker button {
-    background: #000; color: #fff; border: 1px solid #ffffff;
+    background: var(--hs-bg); color: var(--hs-fg); border: 1px solid var(--hs-fg);
     padding: 2px 8px; cursor: pointer; font: inherit;
   }
-  #hs-user-color-picker button:hover { background: #fff; color: #000; }
+  #hs-user-color-picker button:hover { background: var(--hs-fg); color: var(--hs-bg); }
 
   /* Right-click username menu */
   .hs-ctx-menu {
     position: fixed; z-index: 2147483646;
-    background: #000; color: #fff;
-    border: 1px solid #fff;
+    background: var(--hs-bg); color: var(--hs-fg);
+    border: 1px solid var(--hs-fg);
     padding: 0; min-width: 220px; max-width: 280px;
     font-family: monospace; font-size: 13px;
     animation: hs-em-in 80ms ease-out;
@@ -2044,35 +2044,35 @@
   .hs-ctx-menu.hs-em-flip-y { transform-origin: bottom left; }
   .hs-ctx-menu.hs-em-flip-x.hs-em-flip-y { transform-origin: bottom right; }
   .hs-ctx-menu .hs-em-header {
-    padding: 4px 10px; font-size: 13px; color: #ffffff;
+    padding: 4px 10px; font-size: 13px; color: var(--hs-fg);
     text-transform: none; letter-spacing: 0.5px;
-    background: #000000;
+    background: var(--hs-bg);
   }
   .hs-ctx-menu .hs-em-item {
     padding: 6px 10px; cursor: pointer; user-select: none;
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px;
   }
-  .hs-ctx-menu .hs-em-item:hover { background: #fff; color: #000; }
-  .hs-ctx-menu .hs-em-item:hover .hs-em-kbd { background: #000; color: #fff; border-color: #000; }
-  .hs-ctx-menu .hs-em-item.hs-em-danger { color: #ff0000; }
-  .hs-ctx-menu .hs-em-item.hs-em-danger:hover { background: #fff; color: #000; }
-  .hs-ctx-menu .hs-em-item.hs-em-good { color: #00ff00; }
-  .hs-ctx-menu .hs-em-item.hs-em-good:hover { background: #fff; color: #000; }
+  .hs-ctx-menu .hs-em-item:hover { background: var(--hs-fg); color: var(--hs-bg); }
+  .hs-ctx-menu .hs-em-item:hover .hs-em-kbd { background: var(--hs-bg); color: var(--hs-fg); border-color: var(--hs-bg); }
+  .hs-ctx-menu .hs-em-item.hs-em-danger { color: var(--hs-red); }
+  .hs-ctx-menu .hs-em-item.hs-em-danger:hover { background: var(--hs-fg); color: var(--hs-bg); }
+  .hs-ctx-menu .hs-em-item.hs-em-good { color: var(--hs-green); }
+  .hs-ctx-menu .hs-em-item.hs-em-good:hover { background: var(--hs-fg); color: var(--hs-bg); }
   .hs-ctx-menu .hs-em-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hs-ctx-menu .hs-em-kbd {
     display: inline-block; min-width: 14px; padding: 0 4px;
-    border: 1px solid #ffffff; background: #000000; color: #ffffff;
+    border: 1px solid var(--hs-fg); background: var(--hs-bg); color: var(--hs-fg);
     font-size: 13px; line-height: 14px; text-align: center;
   }
-  .hs-ctx-menu .hs-em-sep { height: 1px; background: #000000; margin: 2px 0; }
+  .hs-ctx-menu .hs-em-sep { height: 1px; background: var(--hs-bg); margin: 2px 0; }
 
   /* Predictions/polls chip */
   .hs-event-chip {
     position: fixed; right: 12px; bottom: 12px;
     z-index: 9999;
-    background: #000; color: #fff;
-    border: 1px solid #fff;
+    background: var(--hs-bg); color: var(--hs-fg);
+    border: 1px solid var(--hs-fg);
     padding: 6px 10px;
     font-family: monospace; font-size: 13px;
     max-width: 280px;
@@ -2086,7 +2086,7 @@
     position: absolute; top: 2px; right: 4px;
     cursor: pointer; opacity: 0.5;
   }
-  .hs-event-chip .hs-event-close:hover { opacity: 1; background: #fff; color: #000; }
+  .hs-event-chip .hs-event-close:hover { opacity: 1; background: var(--hs-fg); color: var(--hs-bg); }
 `
   // Twitch SPA navigations can sweep injected <style> tags from <head>.
   // Keep the node referenced and re-append whenever it goes missing — the
@@ -2239,16 +2239,16 @@
     // #808080 there so the hover state is visually distinct without obscuring
     // the chip image underneath.
     const state = img.dataset?.heatsyncState
-    if (state === 'blocked') return '#ff0000'
-    if (img.classList?.contains('hs-state-blocked') || img.dataset?.state === 'blocked') return '#ff0000'
+    if (state === 'blocked') return 'var(--hs-red)'
+    if (img.classList?.contains('hs-state-blocked') || img.dataset?.state === 'blocked') return 'var(--hs-red)'
     // Blocked heatsync emotes live in .heatsync-emote-wrapper.emote-overlay-blocked
     // (the prior .emote-hover-wrapper/.blocked names matched nothing, so this always
     // fell through to white — and the white hover overlay then covered the red block
     // plate, hiding the indicator entirely in native chat / lite mode). Paint red so
     // the hover state matches the ::before block plate and stays visible on any bg.
     const wrapper = img.closest?.('.heatsync-emote-wrapper')
-    if (wrapper?.classList.contains('emote-overlay-blocked')) return '#ff0000'
-    return '#fff'
+    if (wrapper?.classList.contains('emote-overlay-blocked')) return 'var(--hs-red)'
+    return 'var(--hs-fg)'
   }
 
   function showEmoteOverlay(img) {
@@ -2289,7 +2289,7 @@
     // emote on top (brightness 0.2 = dark shape on white, not a silhouette). Same
     // white-bg + dark-emote look as the multichat overlay / picker / site. Blocked
     // stays a solid red cover.
-    if (color === '#fff') {
+    if (color === 'var(--hs-fg)') {
       const di = document.createElement('img')
       di.src = img.currentSrc || img.src
       di.style.cssText = 'width:100%;height:100%;object-fit:contain;filter:brightness(0.2);'
@@ -2897,7 +2897,7 @@
       t.id = 'heatsync-toast'
       t.textContent = msg
       t.style.cssText =
-        'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border:1px solid #fff;padding:6px 14px;font:bold 12px monospace;z-index:10001;border-radius:0;'
+        'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:6px 14px;font:bold 12px monospace;z-index:10001;border-radius:0;'
       document.body.appendChild(t)
       cleanup.setTimeout(() => t.remove(), 2500)
     })
@@ -4383,16 +4383,16 @@
   // while cold, yellow warming, red at blowing-up and above. Tier thickens the
   // border; hue steps, never fades.
   const HEAT_GRADIENT = [
-    '#ffffff',
-    '#ffffff',
-    '#ffffff',
-    '#ffffff',
-    '#ffff00',
-    '#ffff00',
-    '#ffff00',
-    '#ffff00',
-    '#ff0000',
-    '#ff0000',
+    'var(--hs-fg)',
+    'var(--hs-fg)',
+    'var(--hs-fg)',
+    'var(--hs-fg)',
+    'var(--hs-yellow)',
+    'var(--hs-yellow)',
+    'var(--hs-yellow)',
+    'var(--hs-yellow)',
+    'var(--hs-red)',
+    'var(--hs-red)',
   ]
 
   function getHeatTier(heat) {
@@ -7906,7 +7906,7 @@
     'html[data-hs-paint-anim="never"] [class*="hsp-"],html[data-hs-paint-anim="never"] [class*="hsp-"] *{animation-play-state:paused !important;}' +
     // a painted name loses its inline style; a mention still needs to take the click/hover for the profile card
     '.hs-username-colored[class*="hsp-"],.hs-mention-colored[class*="hsp-"]{cursor:pointer;pointer-events:auto;}' +
-    '[class*="hsp-"]:hover,[class*="hsp-"]:hover span{animation-play-state:paused !important;background:#fff !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#000 !important;transform:none !important;}'
+    '[class*="hsp-"]:hover,[class*="hsp-"]:hover span{animation-play-state:paused !important;background:var(--hs-fg) !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:var(--hs-bg) !important;transform:none !important;}'
   const HS_NAME_COLOUR_RE = /^(?:#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(?:,\s*[\d.]+\s*)?\))$/i
 
   // The compiler is NOT embedded here: multichat-core (same isolated world,
@@ -9095,8 +9095,8 @@
       position: fixed;
       bottom: 120px;
       left: 20px;
-      background: #000000;
-      border: 1px solid #ff0000;
+      background: var(--hs-bg);
+      border: 1px solid var(--hs-red);
       padding: 4px 8px;
       z-index: 10001;
       display: flex;
@@ -9109,7 +9109,7 @@
 
       const counter = document.createElement('div')
       counter.id = 'heatsync-tab-counter'
-      counter.style.cssText = 'color: #fff; font-size: 13px; font-weight: bold;'
+      counter.style.cssText = 'color: var(--hs-fg); font-size: 13px; font-weight: bold;'
 
       const img = document.createElement('img')
       img.id = 'heatsync-tab-img'
@@ -9117,7 +9117,7 @@
 
       const name = document.createElement('div')
       name.id = 'heatsync-tab-name'
-      name.style.cssText = 'color: #ffffff; font-size: 13px;'
+      name.style.cssText = 'color: var(--hs-fg); font-size: 13px;'
 
       const hint = document.createElement('div')
       hint.id = 'heatsync-tab-hint'

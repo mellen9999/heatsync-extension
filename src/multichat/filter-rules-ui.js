@@ -69,10 +69,11 @@ function useFilterRules(json) {
 }
 
 var FR_BTN =
-  'background:#000;color:#fff;border:1px solid #ffffff;padding:1px 6px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.4'
-var FR_SEL = 'background:#000;color:#fff;border:1px solid #ffffff;padding:1px 3px;font-size:13px;font-family:inherit'
+  'background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:1px 6px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.4'
+var FR_SEL =
+  'background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:1px 3px;font-size:13px;font-family:inherit'
 var FR_INPUT =
-  'background:#000;color:#fff;border:1px solid #ffffff;padding:1px 4px;font-size:13px;font-family:inherit;flex:1;min-width:60px'
+  'background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:1px 4px;font-size:13px;font-family:inherit;flex:1;min-width:60px'
 var FR_TYPES = ['keyword', 'regex', 'user', 'badge', 'msgtype', 'expr']
 var FR_PREVIEW_DEBOUNCE_MS = 250
 
@@ -265,7 +266,7 @@ function _renderFilterRuleRow(r) {
   var aColor = r.action === 'highlight' && r.color ? escapeHtml(r.color) : ''
   var scopeLabel = escapeHtml(_frScopeLabel(r.scope))
   var id = escapeHtml(String(r.id))
-  var small = `;color:#ffffff;flex-shrink:0;padding:1px 4px`
+  var small = `;color:var(--hs-fg);flex-shrink:0;padding:1px 4px`
   return (
     '<div class="hs-mc-setting-row hs-mc-setting-row-split" data-fr-row="' +
     id +
@@ -276,7 +277,7 @@ function _renderFilterRuleRow(r) {
     '" data-fr-action="toggle" data-fr-id="' +
     id +
     '" style="flex-shrink:0"><span class="hs-mc-toggle-knob"></span></button>' +
-    '<span style="color:#ffffff;font-size:13px;flex-shrink:0">' +
+    '<span style="color:var(--hs-fg);font-size:13px;flex-shrink:0">' +
     escapeHtml(typeLabel) +
     '</span>' +
     '<span style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1" title="' +
@@ -284,13 +285,13 @@ function _renderFilterRuleRow(r) {
     '">' +
     val +
     '</span>' +
-    '<span style="color:#ffffff;font-size:13px;flex-shrink:0">▶︎' +
+    '<span style="color:var(--hs-fg);font-size:13px;flex-shrink:0">▶︎' +
     escapeHtml(aLabel) +
     '</span>' +
     (aColor
       ? '<span style="display:inline-block;width:10px;height:10px;background:' +
         aColor +
-        ';border:1px solid #ffffff;flex-shrink:0"></span>'
+        ';border:1px solid var(--hs-fg);flex-shrink:0"></span>'
       : '') +
     (r.action === 'highlight' && r.sound
       ? '<button data-fr-action="play" data-fr-id="' +
@@ -307,11 +308,11 @@ function _renderFilterRuleRow(r) {
         '</button>'
       : '') +
     (r.action === 'highlight' && r.notify === true
-      ? '<span style="color:#ffffff;font-size:13px;flex-shrink:0" title="' +
+      ? '<span style="color:var(--hs-fg);font-size:13px;flex-shrink:0" title="' +
         escapeHtml(t('mc_set_fr_notify')) +
         '">@</span>'
       : '') +
-    '<span style="color:#ffffff;font-size:13px;flex-shrink:0">' +
+    '<span style="color:var(--hs-fg);font-size:13px;flex-shrink:0">' +
     scopeLabel +
     '</span>' +
     '</div>' +
@@ -373,7 +374,7 @@ function _renderFilterRuleForm(d, editId) {
     '<div class="hs-mc-setting-row hs-mc-setting-row-block hs-mc-fr-addform"' +
     attr +
     ' style="padding:4px 4px 6px">' +
-    '<div style="font-size:13px;color:#ffffff;margin-bottom:4px">' +
+    '<div style="font-size:13px;color:var(--hs-fg);margin-bottom:4px">' +
     escapeHtml(t(editing ? 'mc_mr_edit' : 'mc_mr_add')) +
     '</div>' +
     '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">' +
@@ -406,7 +407,7 @@ function _renderFilterRuleForm(d, editId) {
     '">' +
     '<input type="color" data-fr-field="color" value="' +
     escapeHtml(frColorForInput(d.color)) +
-    '" style="width:28px;height:22px;border:1px solid #ffffff;background:#000;padding:1px;cursor:pointer;flex-shrink:0" title="' +
+    '" style="width:28px;height:22px;border:1px solid var(--hs-fg);background:var(--hs-bg);padding:1px;cursor:pointer;flex-shrink:0" title="' +
     escapeHtml(t('mc_set_fr_color')) +
     '">' +
     '<select data-fr-field="sound" style="' +
@@ -417,7 +418,7 @@ function _renderFilterRuleForm(d, editId) {
     sfxFormSoundOptions(curSound) +
     '</select>' +
     sfxRuleFormHtml(vol, base?.soundName) +
-    '<label style="display:flex;align-items:center;gap:2px;color:#ffffff;font-size:13px;cursor:pointer;flex-shrink:0" title="' +
+    '<label style="display:flex;align-items:center;gap:2px;color:var(--hs-fg);font-size:13px;cursor:pointer;flex-shrink:0" title="' +
     escapeHtml(t('mc_set_fr_notify_tip')) +
     '"><input type="checkbox" data-fr-field="notify" style="margin:0;cursor:pointer"' +
     (d.notify ? ' checked' : '') +
@@ -425,7 +426,7 @@ function _renderFilterRuleForm(d, editId) {
     escapeHtml(t('mc_set_fr_notify')) +
     '</label>' +
     '</span>' +
-    '<label style="display:flex;align-items:center;gap:2px;color:#ffffff;font-size:13px;cursor:pointer;flex-shrink:0" title="' +
+    '<label style="display:flex;align-items:center;gap:2px;color:var(--hs-fg);font-size:13px;cursor:pointer;flex-shrink:0" title="' +
     escapeHtml(t('mc_set_fr_case')) +
     '"><input type="checkbox" data-fr-field="cs" style="margin:0;cursor:pointer"' +
     (d.cs ? ' checked' : '') +
@@ -467,7 +468,7 @@ function _renderFilterRulesGroup() {
   }
   var ruleRows =
     rules.length === 0
-      ? '<div class="hs-mc-setting-row hs-mc-setting-note" style="color:#ffffff;font-size:13px">' +
+      ? '<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg);font-size:13px">' +
         t('mc_set_fr_none') +
         '</div>'
       : rules

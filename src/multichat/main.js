@@ -1124,6 +1124,7 @@ async function init() {
     // history replay doesn't reach here). Own/hidden already returned above.
     if (
       _frTw?.sound &&
+      senderMayPing(msg) &&
       !isPingMuted({ platform: 'twitch', channel: msg.channel }) &&
       typeof playFilterRuleSound === 'function'
     )
@@ -1242,6 +1243,7 @@ async function init() {
     // Highlight-rule audio cue — once, on live kick arrival.
     if (
       _frKi?.sound &&
+      senderMayPing(msg) &&
       !isPingMuted({ platform: 'kick', channel: msg.channel }) &&
       typeof playFilterRuleSound === 'function'
     )

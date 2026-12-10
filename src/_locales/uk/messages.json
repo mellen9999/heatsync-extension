@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "спершу увійди в twitch у цьому браузері"
+  },
+  "mc_input_ping_off": {
+    "message": "без пінгів від $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "дозволити пінги від $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ більше не може тебе пінгувати",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ знову може тебе пінгувати",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "не вдалося зберегти, спробуй ще раз"
+  },
+  "mc_ping_list_full": {
+    "message": "список без пінгів заповнений"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "без пінгів"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "у списку нікого немає"
+  },
+  "mc_settings_ping_allow": {
+    "message": "дозволити пінги"
   }
 }

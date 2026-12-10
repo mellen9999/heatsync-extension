@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "συνδέσου πρώτα στο twitch σε αυτό το πρόγραμμα περιήγησης"
+  },
+  "mc_input_ping_off": {
+    "message": "χωρίς ping από $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "να επιτρέπονται ping από $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "ο $USER$ δεν μπορεί πια να σε κάνει ping",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "ο $USER$ μπορεί ξανά να σε κάνει ping",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "δεν αποθηκεύτηκε, δοκίμασε ξανά"
+  },
+  "mc_ping_list_full": {
+    "message": "η λίστα χωρίς ping είναι γεμάτη"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "χωρίς ping"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "κανείς στη λίστα"
+  },
+  "mc_settings_ping_allow": {
+    "message": "επίτρεψε ping"
   }
 }

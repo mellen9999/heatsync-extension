@@ -19,6 +19,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       // only an explicit sign-out ends the push switch and its subscription; a lapsed session
       // keeps both, and the same account signing back in carries on (see pushSignedOut)
       pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
+      pingIgnoresSignedOut()
       authToken = null
       emoteInventory = []
       blockedEmotes = new Set()

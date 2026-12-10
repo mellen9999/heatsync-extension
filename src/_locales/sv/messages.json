@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "logga in på twitch i den här webbläsaren först"
+  },
+  "mc_input_ping_off": {
+    "message": "inga pingar från $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "tillåt pingar från $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ kan inte pinga dig nu",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ kan pinga dig igen",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "kunde inte spara, försök igen"
+  },
+  "mc_ping_list_full": {
+    "message": "din lista utan pingar är full"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "inga pingar"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "ingen på listan"
+  },
+  "mc_settings_ping_allow": {
+    "message": "tillåt pingar"
   }
 }

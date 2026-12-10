@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "먼저 이 브라우저에서 twitch에 로그인하세요"
+  },
+  "mc_input_ping_off": {
+    "message": "$USER$ 알림 끄기",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "$USER$ 알림 허용",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "이제 $USER$ 님이 알림을 보낼 수 없어요",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "이제 $USER$ 님이 다시 알림을 보낼 수 있어요",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "저장하지 못했어요, 다시 시도하세요"
+  },
+  "mc_ping_list_full": {
+    "message": "알림 끄기 목록이 가득 찼어요"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "알림 끄기"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "목록에 아무도 없어요"
+  },
+  "mc_settings_ping_allow": {
+    "message": "알림 허용"
   }
 }

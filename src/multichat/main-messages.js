@@ -874,9 +874,10 @@ function buildMessageDiv(m, tabId) {
     div.classList.add('hs-mc-msg-cleared')
     if (m.clearedReason) div.dataset.clearedReason = m.clearedReason
   }
-  // Filter rule highlight — per-rule color accent (a hide never gets this far: ruleHides)
+  // Filter rule highlight — per-rule color accent (a hide never gets this far: ruleHides).
+  // A rule that alerts (sound or "also notify me") is a ping: a no-pings sender's line gets no accent from it.
   const _frHL = evaluateFilterRules(m, ruleScopeOf(m, tabId))
-  if (_frHL.highlight && !m.replay) {
+  if (_frHL.highlight && !m.replay && !((_frHL.sound || _frHL.notify) && !senderMayPing(m))) {
     div.classList.add('hs-mc-rule-highlight')
     div.style.setProperty('--hs-rule-hl', _frHL.highlight)
     div.style.setProperty('--hs-rule-bg', ruleFillVar(_frHL.highlight))

@@ -999,6 +999,9 @@ async function handleMessage(message, sender, sendResponse) {
     syncUnmuteToServer(message.username).catch((err) => log(' syncUnmuteToServer failed:', err?.message))
     log(' Unmuted user:', message.username)
     sendResponse({ ok: true })
+  } else if (message.type === 'ping_ignore_set') {
+    setPingIgnore(message.username, message.platform, message.on === true).then((r) => sendResponse(r))
+    return true
   } else if (message.type === 'block_user') {
     blockedUsers.add(message.username)
     persistBlockedUsers()
@@ -2629,10 +2632,12 @@ async function handleMessage(message, sender, sendResponse) {
     // Fire a browser notification if the user has hs_notifications enabled.
     // Show the mention author's pfp (their face), falling back to the logo.
     browser.storage.local
-      .get(['hs_notifications', 'hs_streamer_mode'])
+      .get(['hs_notifications', 'hs_streamer_mode', 'ping_ignores'])
       .then(async (data) => {
         if (!data.hs_notifications) return
         if (!browser.notifications) return
+        // a sender on the no-pings list never notifies (the content script already skips them; this is the backstop)
+        if (pingIgnored(data.ping_ignores, message.username, message.platform)) return
         const pfp = await resolveAvatarUrl(message.username, message.platform)
         const iconUrl = (await toNotifIconDataUrl(pfp)) || browser.runtime.getURL('icon-128.png')
         const notifId = `hs-mention-${Date.now()}`

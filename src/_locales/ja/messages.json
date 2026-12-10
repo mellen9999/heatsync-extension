@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "先にこのブラウザでtwitchにログインしてください"
+  },
+  "mc_input_ping_off": {
+    "message": "$USER$ からの通知なし",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "$USER$ からの通知を許可",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ はもう通知を送れません",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ からまた通知が届きます",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "保存できませんでした。もう一度試してください"
+  },
+  "mc_ping_list_full": {
+    "message": "通知なしリストがいっぱいです"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "通知なし"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "リストは空です"
+  },
+  "mc_settings_ping_allow": {
+    "message": "通知を許可"
   }
 }

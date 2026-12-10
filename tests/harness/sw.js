@@ -312,6 +312,8 @@ function build(opts) {
       remove: (n, d) => fake.removeCookie(n, d),
     },
     alarms: { names: () => fake.alarmNames(), get: (n) => fake.alarm(n) },
+    /** the desktop notifications the worker raised: [{ id, opts }] */
+    notifications: () => fake.calls.notifications,
 
     /** a window event on the worker's global (`online`, `offline`, `push` ...) */
     dispatch: (type, event = {}) => {

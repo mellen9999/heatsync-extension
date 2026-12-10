@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "inicia sesión en twitch en este navegador primero"
+  },
+  "mc_input_ping_off": {
+    "message": "sin avisos de $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "permitir avisos de $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ ya no puede avisarte",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ puede volver a avisarte",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "no se pudo guardar, inténtalo de nuevo"
+  },
+  "mc_ping_list_full": {
+    "message": "tu lista sin avisos está llena"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "sin avisos"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "nadie en la lista"
+  },
+  "mc_settings_ping_allow": {
+    "message": "permitir avisos"
   }
 }

@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "hãy đăng nhập twitch trong trình duyệt này trước"
+  },
+  "mc_input_ping_off": {
+    "message": "không nhận ping từ $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "cho phép ping từ $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ không thể ping bạn nữa",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ lại có thể ping bạn",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "không lưu được, thử lại nhé"
+  },
+  "mc_ping_list_full": {
+    "message": "danh sách không ping đã đầy"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "không ping"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "chưa có ai trong danh sách"
+  },
+  "mc_settings_ping_allow": {
+    "message": "cho phép ping"
   }
 }

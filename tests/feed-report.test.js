@@ -197,6 +197,7 @@ describe('who is offered it', () => {
       isSelf: () => false,
       isUserBlocked: () => false,
       isUserMuted: () => false,
+      pingMenuItems: () => [],
       getChannelLookup: () => null,
       gateAtBoot: () => true,
       pinRoomOfRow: () => null,

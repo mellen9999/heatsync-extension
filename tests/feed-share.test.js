@@ -156,6 +156,7 @@ describe('the rows', () => {
       isSelf: () => false,
       isUserBlocked: () => false,
       isUserMuted: () => false,
+      pingMenuItems: () => [],
       getChannelLookup: () => null,
       gateAtBoot: () => true,
       pinRoomOfRow: () => null,

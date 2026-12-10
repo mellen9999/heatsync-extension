@@ -3,6 +3,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { gateRig } from './helpers/ping-gate-rig.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'mentions.js'), 'utf8')
 const CODE = SRC.slice(SRC.indexOf('function mentionWordHit('), SRC.indexOf('// Browser notifications'))
@@ -14,7 +15,7 @@ function make({ me = 'mellen', kick = '', nick = null, blocked = [], on = true, 
     selfKickName: kick,
     authState: { nick },
     isEnabled: () => on,
-    isUserBlocked: (u, p) => blocked.includes(`${p}:${(u || '').toLowerCase()}`),
+    senderMayPing: gateRig({ blocked: (u, p) => blocked.includes(`${p}:${(u || '').toLowerCase()}`) }).senderMayPing,
     setSelfHsNames: (u) => selfSet.push(u),
   }
   const api = new Function(...Object.keys(g), `${CODE}\nreturn { isMention, getMentionTargets, setMentionAliases }`)(

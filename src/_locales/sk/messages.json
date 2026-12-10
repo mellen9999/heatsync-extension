@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "najprv sa v tomto prehliadači prihlás na twitch"
+  },
+  "mc_input_ping_off": {
+    "message": "žiadne upozornenia od $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "povoliť upozornenia od $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ ťa už neupozorní",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ ťa zase môže upozorniť",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "nepodarilo sa uložiť, skús to znova"
+  },
+  "mc_ping_list_full": {
+    "message": "zoznam bez upozornení je plný"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "bez upozornení"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "nikto v zozname"
+  },
+  "mc_settings_ping_allow": {
+    "message": "povoliť upozornenia"
   }
 }

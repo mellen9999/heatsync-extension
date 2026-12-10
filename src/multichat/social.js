@@ -1292,6 +1292,7 @@ function handleYoutubeChatMsg(msg) {
     // Highlight-rule audio cue — once, on live youtube arrival.
     if (
       _frYt?.sound &&
+      senderMayPing(ytMsg) &&
       !isPingMuted({ tabId: targetChannelId, platform: 'youtube', channel: ytMsg.channel }) &&
       typeof playFilterRuleSound === 'function'
     )

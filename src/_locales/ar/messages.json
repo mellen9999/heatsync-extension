@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "سجّل الدخول إلى تويتش في هذا المتصفح أولاً"
+  },
+  "mc_input_ping_off": {
+    "message": "لا إشعارات من $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "السماح بإشعارات من $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "لم يعد $USER$ قادرًا على تنبيهك",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "يمكن لـ $USER$ تنبيهك مجددًا",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "تعذر الحفظ، حاول مرة أخرى"
+  },
+  "mc_ping_list_full": {
+    "message": "قائمة عدم التنبيه ممتلئة"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "بلا تنبيهات"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "لا أحد في القائمة"
+  },
+  "mc_settings_ping_allow": {
+    "message": "السماح بالتنبيهات"
   }
 }

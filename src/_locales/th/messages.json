@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "เข้าสู่ระบบ twitch ในเบราว์เซอร์นี้ก่อน"
+  },
+  "mc_input_ping_off": {
+    "message": "ไม่รับการแจ้งเตือนจาก $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "อนุญาตการแจ้งเตือนจาก $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ แจ้งเตือนคุณไม่ได้แล้ว",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ แจ้งเตือนคุณได้อีกครั้ง",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "บันทึกไม่สำเร็จ ลองอีกครั้ง"
+  },
+  "mc_ping_list_full": {
+    "message": "รายการไม่รับการแจ้งเตือนเต็มแล้ว"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "ไม่รับการแจ้งเตือน"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "ไม่มีใครในรายการ"
+  },
+  "mc_settings_ping_allow": {
+    "message": "อนุญาตการแจ้งเตือน"
   }
 }

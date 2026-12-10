@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "conectează-te mai întâi la twitch în acest browser"
+  },
+  "mc_input_ping_off": {
+    "message": "fără ping-uri de la $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "permite ping-uri de la $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ nu te mai poate pinga",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ te poate pinga din nou",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "nu s-a putut salva, încearcă din nou"
+  },
+  "mc_ping_list_full": {
+    "message": "lista fără ping-uri e plină"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "fără ping-uri"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "nimeni în listă"
+  },
+  "mc_settings_ping_allow": {
+    "message": "permite ping-uri"
   }
 }

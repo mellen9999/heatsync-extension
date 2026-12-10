@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "mag-log in muna sa twitch sa browser na ito"
+  },
+  "mc_input_ping_off": {
+    "message": "walang ping mula kay $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "payagan ang ping mula kay $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "hindi ka na maa-ping ni $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "maa-ping ka na ulit ni $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "hindi na-save, subukan ulit"
+  },
+  "mc_ping_list_full": {
+    "message": "puno na ang listahan mo ng walang ping"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "walang ping"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "walang nasa listahan"
+  },
+  "mc_settings_ping_allow": {
+    "message": "payagan ang ping"
   }
 }

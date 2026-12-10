@@ -630,7 +630,19 @@
     document.getElementById('__heatsync_auth_bridge')?.remove()
   } catch {}
 
+  // no pings: the background's `ping_ignores` list (keys `platform:login`). A line from one of these still
+  // shows, but gets no mention mark and no notice.
+  let pingIgnores = new Set()
+  const _readPingIgnores = (raw) => {
+    pingIgnores = new Set(Array.isArray(raw) ? raw.filter((k) => typeof k === 'string') : [])
+  }
+  chrome.storage.local
+    .get('ping_ignores')
+    .then((s) => _readPingIgnores(s?.ping_ignores))
+    .catch(() => {})
+
   function _onStorageChanged(changes, areaName) {
+    if (areaName === 'local' && changes.ping_ignores) _readPingIgnores(changes.ping_ignores.newValue)
     if (changes.hs_emote_size != null) {
       hsEmoteSize = parseFloat(changes.hs_emote_size.newValue) || 1
       applyEmoteSize()
@@ -4701,6 +4713,8 @@
     if (messageAuthor && userSetMatches(blockedUsers, messageAuthor, isKick ? 'kick' : 'twitch', [])) {
       return
     }
+    // …and neither can someone on your no-pings list: the line stays, the mark and the notice do not
+    if (messageAuthor && pingIgnores.has(userKey(messageAuthor, isKick ? 'kick' : 'twitch'))) return
 
     let shouldHighlight = false
 

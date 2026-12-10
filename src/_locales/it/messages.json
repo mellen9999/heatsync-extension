@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "accedi prima a twitch in questo browser"
+  },
+  "mc_input_ping_off": {
+    "message": "niente ping da $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "consenti ping da $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ non può più farti ping",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ può di nuovo farti ping",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "impossibile salvare, riprova"
+  },
+  "mc_ping_list_full": {
+    "message": "la tua lista senza ping è piena"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "senza ping"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "nessuno in lista"
+  },
+  "mc_settings_ping_allow": {
+    "message": "consenti ping"
   }
 }

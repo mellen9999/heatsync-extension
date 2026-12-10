@@ -2548,6 +2548,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
       danger: !isMuted,
       fn: () => _toggleMcMute(username, platform),
     },
+    ...pingMenuItems(username, platform, !!feedDiv),
     {
       label:
         typeof isUserHiddenInTab === 'function' && isUserHiddenInTab(username, platform, currentTab)

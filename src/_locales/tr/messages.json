@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "önce bu tarayıcıda twitch'e giriş yap"
+  },
+  "mc_input_ping_off": {
+    "message": "$USER$ ping atmasın",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "$USER$ ping atabilsin",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ artık sana ping atamaz",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ yine sana ping atabilir",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "kaydedilemedi, tekrar dene"
+  },
+  "mc_ping_list_full": {
+    "message": "ping yok listen dolu"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "ping yok"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "listede kimse yok"
+  },
+  "mc_settings_ping_allow": {
+    "message": "ping'e izin ver"
   }
 }

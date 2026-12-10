@@ -14,6 +14,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { gateRig } from './helpers/ping-gate-rig.js'
 
 const ROOT = join(import.meta.dir, '..')
 const MENTIONS = readFileSync(join(ROOT, 'src', 'multichat', 'mentions.js'), 'utf8')
@@ -39,7 +40,7 @@ function makeMatcher({ username, aliases = [], blocked = [], enabled = true }) {
     'currentUsername',
     '_aliases',
     'isEnabled',
-    'isUserBlocked',
+    'senderMayPing',
     'authState',
     'selfKickName',
     `${MATCHER_SRC}
@@ -49,7 +50,7 @@ function makeMatcher({ username, aliases = [], blocked = [], enabled = true }) {
     username,
     aliases,
     () => enabled,
-    (name) => blocked.includes((name || '').toLowerCase()),
+    gateRig({ blocked: (name) => blocked.includes((name || '').toLowerCase()) }).senderMayPing,
     { nick: null },
     '',
   )

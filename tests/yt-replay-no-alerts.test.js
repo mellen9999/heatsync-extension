@@ -72,6 +72,7 @@ function run(msg, { mention = true, verdict = { hide: false, sound: 'ping', noti
     peekSentHost: () => null,
     isSelf: () => false,
     evaluateFilterRules: rec('evaluateFilterRules', verdict),
+    senderMayPing: () => true,
     isMention: rec('isMention', mention),
     ruleAlertsMention: rec('ruleAlertsMention', verdict.notify),
     appendMessage: rec('appendMessage', true),

@@ -947,6 +947,7 @@ const MULTICHAT_MODULES = [
   'sounds.js',
   'ping-mute.js',
   'mentions.js',
+  'ping-gate.js',
   'irc.js',
   'native-tap.js',
   'auth-irc.js',

@@ -204,7 +204,7 @@ describe('isMention', () => {
       'currentUsername',
       '_aliases',
       'isEnabled',
-      'isUserBlocked',
+      'senderMayPing',
       'authState',
       'selfKickName',
       `${MENTIONS.slice(MENTIONS.indexOf('function mentionWordHit('), MENTIONS.indexOf('// Browser notifications'))}
@@ -214,7 +214,7 @@ describe('isMention', () => {
       'mellen',
       [],
       () => true,
-      () => false,
+      () => true,
       { nick: null },
       '',
     )
@@ -365,6 +365,7 @@ describe('hover reply and the row menu reach a replay row only for read-only act
       hsRelPeek: () => null,
       isUserBlocked: () => false,
       isUserMuted: () => false,
+      pingMenuItems: () => [],
       isUserHiddenInTab: () => false,
       currentTab: 'vod',
       gateAtBoot: () => true,

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SETTINGS } from '../src/lib/settings-schema.js'
 import { compileFilterRules, evaluateFilterRules } from '../src/multichat/filter-rules.js'
+import { gateRig } from './helpers/ping-gate-rig.js'
 import { mainSource } from './main-src.js'
 
 /**
@@ -83,7 +84,7 @@ describe('ruleAlertsMention', () => {
   function load({ mentionsOn = true, blocked = [] } = {}) {
     const g = {
       isEnabled: (k) => (k === 'mentions' ? mentionsOn : true),
-      isUserBlocked: (u) => blocked.includes(u),
+      senderMayPing: gateRig({ blocked: (u) => blocked.includes(u) }).senderMayPing,
     }
     return new Function(...Object.keys(g), `${slice('ruleAlertsMention')}\nreturn ruleAlertsMention`)(
       ...Object.values(g),

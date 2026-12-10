@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "masuk ke twitch di browser ini dulu"
+  },
+  "mc_input_ping_off": {
+    "message": "tanpa ping dari $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "izinkan ping dari $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ tidak bisa ping kamu lagi",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ bisa ping kamu lagi",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "gagal menyimpan, coba lagi"
+  },
+  "mc_ping_list_full": {
+    "message": "daftar tanpa ping sudah penuh"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "tanpa ping"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "tidak ada siapa pun"
+  },
+  "mc_settings_ping_allow": {
+    "message": "izinkan ping"
   }
 }

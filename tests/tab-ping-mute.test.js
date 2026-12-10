@@ -233,9 +233,9 @@ describe('every ping path asks the one question', () => {
   test('the rule sounds, on twitch, kick and youtube', () => {
     const main = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main.js'), 'utf8')
     const social = read('social.js')
-    expect(main).toMatch(/_frTw\?\.sound &&\s+!isPingMuted\(\{ platform: 'twitch'/)
-    expect(main).toMatch(/_frKi\?\.sound &&\s+!isPingMuted\(\{ platform: 'kick'/)
-    expect(social).toMatch(/_frYt\?\.sound &&\s+!isPingMuted\(\{ tabId: targetChannelId/)
+    expect(main).toMatch(/_frTw\?\.sound &&\s+senderMayPing\(msg\) &&\s+!isPingMuted\(\{ platform: 'twitch'/)
+    expect(main).toMatch(/_frKi\?\.sound &&\s+senderMayPing\(msg\) &&\s+!isPingMuted\(\{ platform: 'kick'/)
+    expect(social).toMatch(/_frYt\?\.sound &&\s+senderMayPing\(ytMsg\) &&\s+!isPingMuted\(\{ tabId: targetChannelId/)
   })
   test('the youtube handler hands notifyMention its tab', () => {
     expect(read('social.js')).toContain('notifyMention(ytMsg, _mentRule, targetChannelId)')

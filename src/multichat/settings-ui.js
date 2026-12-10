@@ -632,6 +632,37 @@ function _renderMutedGroup() {
   )
 }
 
+// no pings: people whose lines show but never ping you (ping-gate.js). One row per login, with its platform.
+function _renderPingIgnoreGroup() {
+  return (
+    '<div class="hs-mc-settings-group">' +
+    '<div class="hs-mc-settings-group-title">' +
+    t('mc_settings_ping_ignores') +
+    '</div>' +
+    (pingIgnores.size === 0
+      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:#ffffff;font-size:13px">${t('mc_settings_no_ping_ignores')}</div>`
+      : Array.from(pingIgnores)
+          .sort()
+          .map(
+            (k) =>
+              '<div class="hs-mc-setting-row hs-mc-setting-row-split">' +
+              '<span class="hs-mc-setting-label" style="font-size:13px">' +
+              escapeHtml(k.split(':')[1]) +
+              ' · ' +
+              escapeHtml(k.split(':')[0]) +
+              '</span>' +
+              hsXButtonHtml(
+                'hs-x-inline hs-mc-ping-allow-btn',
+                t('mc_settings_ping_allow'),
+                'data-key="' + escapeHtml(k) + '" title="' + t('mc_settings_ping_allow') + '"',
+              ) +
+              '</div>',
+          )
+          .join('')) +
+    '</div>'
+  )
+}
+
 // Action rows — buttons, not settings, but people search for them.
 // Shared between the system pane (_renderBackupGroup) and search results.
 const _SET_ACTION_ROWS = [
@@ -789,7 +820,12 @@ function _renderCategoryPaneInner(cat) {
     return _renderPageDefaultsRow(cat) + _regSections(cat) + mrGroupHtml()
   }
   if (cat === 'system') {
-    return _regSections(cat, ['tabs', 'subsystems', 'language', 'privacy']) + _renderMutedGroup() + _renderBackupGroup()
+    return (
+      _regSections(cat, ['tabs', 'subsystems', 'language', 'privacy']) +
+      _renderMutedGroup() +
+      _renderPingIgnoreGroup() +
+      _renderBackupGroup()
+    )
   }
   return _renderPageDefaultsRow(cat) + _regSections(cat)
 }
@@ -1471,6 +1507,13 @@ function renderSettingsTab() {
         renderMessages(currentTab)
         renderSettingsTab()
       }
+      return
+    }
+
+    var pingAllowBtn = e.target.closest('.hs-mc-ping-allow-btn[data-key]')
+    if (pingAllowBtn) {
+      var _pk = pingAllowBtn.dataset.key.split(':')
+      if (_pk.length === 2) setPingIgnore(_pk[1], _pk[0], false) // the list redraws when the background writes it
       return
     }
 

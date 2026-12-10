@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "log masuk ke twitch dalam pelayar ini dahulu"
+  },
+  "mc_input_ping_off": {
+    "message": "tiada ping daripada $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "benarkan ping daripada $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ tidak boleh ping anda lagi",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ boleh ping anda semula",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "tidak dapat disimpan, cuba lagi"
+  },
+  "mc_ping_list_full": {
+    "message": "senarai tanpa ping sudah penuh"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "tiada ping"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "tiada sesiapa dalam senarai"
+  },
+  "mc_settings_ping_allow": {
+    "message": "benarkan ping"
   }
 }

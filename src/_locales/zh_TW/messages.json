@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "請先在此瀏覽器登入 twitch"
+  },
+  "mc_input_ping_off": {
+    "message": "不接收 $USER$ 的提醒",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "允許 $USER$ 的提醒",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ 不會再提醒你",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ 可以再次提醒你",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "儲存失敗，請重試"
+  },
+  "mc_ping_list_full": {
+    "message": "免提醒名單已滿"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "免提醒"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "名單裡還沒有人"
+  },
+  "mc_settings_ping_allow": {
+    "message": "允許提醒"
   }
 }

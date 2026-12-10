@@ -73,10 +73,10 @@ function isMention(msg) {
   const bare = (n) => n?.toLowerCase().replace(/^@/, '')
   const sender = bare(msg.user)
   if (sender && targets.includes(sender)) return false
-  // Blocked users can't ping you — gating here kills the notification, sound,
-  // title-flash, mentions buffer AND the tab indicator in one place (every
-  // mention surface routes through isMention).
-  if (typeof isUserBlocked === 'function' && isUserBlocked(msg.user, msg.platform || 'twitch')) return false
+  // A blocked sender, or one on your no-pings list, can't ping you — gating here kills the notification,
+  // sound, title-flash, mentions buffer AND the tab indicator in one place (every mention surface routes
+  // through isMention). The question is senderMayPing's (ping-gate.js).
+  if (!senderMayPing(msg)) return false
 
   // Someone hit "reply" on YOUR message. Twitch and Kick carry that in the
   // reply tags and leave the text alone, so a plain "yeah agreed" reply used to
@@ -277,13 +277,12 @@ if (!_onceGuardsMentions.mentionAudioStorageListener) {
 // A highlight rule with "also notify me" counts as a mention without a heatsync
 // login: it lands in the mentions tab, flashes the tab title and shows the
 // desktop notice, exactly like an @you. Same gates as a real mention — the
-// mentions switch, and a blocked user never pings. `verdict` is the row's
+// mentions switch, and a blocked or no-pings sender never pings. `verdict` is the row's
 // evaluateFilterRules() result; own messages never get one.
 function ruleAlertsMention(msg, verdict) {
   if (!verdict?.notify) return false
   if (!isEnabled('mentions')) return false
-  if (typeof isUserBlocked === 'function' && isUserBlocked(msg.user, msg.platform || 'twitch')) return false
-  return true
+  return senderMayPing(msg)
 }
 
 // viaRule: the alert is a highlight rule's "also notify me", not an @you — the
@@ -367,13 +366,13 @@ function scanExistingMentions() {
       const username = usernameEl?.textContent || 'unknown'
       // Skip own messages
       if (targets.includes(username.toLowerCase())) return
-      // Skip blocked users — they don't get to seed the mentions buffer either.
+      // Skip blocked and no-pings senders — they don't get to seed the mentions buffer either.
       // Pass the platform like the live path does: a block scoped to one
       // platform only matches when it's supplied, so omitting it let a blocked
       // user's backlog message through on page load that live chat suppressed.
       // Which selector the row matched IS the platform — this scan covers both.
       const rowPlatform = msgEl.matches('[data-a-target="chat-line-message"]') ? 'twitch' : 'kick'
-      if (typeof isUserBlocked === 'function' && isUserBlocked(username, rowPlatform)) return
+      if (!senderMayPing({ user: username, platform: rowPlatform })) return
 
       mentionsBuffer.push({
         user: username,

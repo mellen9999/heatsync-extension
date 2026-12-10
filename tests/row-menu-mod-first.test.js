@@ -23,6 +23,7 @@ function labelsFor({ mod }) {
     isSelf: () => false,
     isUserBlocked: () => false,
     isUserMuted: () => false,
+    pingMenuItems: () => [],
     getChannelLookup: () => null,
     gateAtBoot: () => true,
     resolveIdentity: undefined,

@@ -496,6 +496,161 @@ function pruneExpiredMutes() {
 
 // Prune expired mutes — driven by chrome.alarms 'prune-expired-mutes' (MV3 SW survives across wakeups)
 
+// ── no pings ────────────────────────────────────────────────────────────────
+// People whose lines still show but never ping you. One entry = one login on one platform, stored as the
+// key `platform:login` in storage `ping_ignores` (every content script follows it with storage.onChanged,
+// so there is no broadcast and no in-memory copy for an evicted worker to lose). Signed out it is this
+// browser's list; signed in it mirrors the account's (`ping_ignores_acct`), and signing in uploads what was
+// kept here first. Every read-modify-write runs through one chain so two writes never clobber each other.
+const PING_IGNORE_PLATFORMS = ['twitch', 'kick', 'youtube']
+let _pingIgnoreChain = Promise.resolve()
+let _pingIgnoreSync = null
+
+function pingIgnoreKey(username, platform) {
+  const u = String(username || '')
+    .toLowerCase()
+    .replace(/^@/, '')
+  const p = canonPlatform(platform)
+  return /^[^\s:]{1,100}$/.test(u) && PING_IGNORE_PLATFORMS.includes(p) ? `${p}:${u}` : ''
+}
+
+// raw = the stored array. The one question every ping path asks.
+function pingIgnored(raw, username, platform) {
+  const k = pingIgnoreKey(username, platform || 'twitch')
+  return !!k && Array.isArray(raw) && raw.includes(k)
+}
+
+function pingIgnoreTask(fn) {
+  const run = _pingIgnoreChain.then(fn)
+  _pingIgnoreChain = run.catch(() => {})
+  return run
+}
+
+async function readPingIgnores() {
+  const s = await browser.storage.local.get(['ping_ignores', 'ping_ignores_acct'])
+  const keys = new Set((Array.isArray(s.ping_ignores) ? s.ping_ignores : []).filter(Boolean))
+  return { keys, acct: s.ping_ignores_acct === true }
+}
+
+async function writePingIgnores(keys, acct) {
+  const cur = await readPingIgnores()
+  if (cur.acct === acct && cur.keys.size === keys.size && [...keys].every((k) => cur.keys.has(k))) return
+  await browser.storage.local.set({ ping_ignores: [...keys].sort(), ping_ignores_acct: acct })
+}
+
+// → { ok } | { ok: false, error: 'list_full' | 'failed' }
+async function pingIgnoreRequest(token, method, key) {
+  const i = key.indexOf(':')
+  const [platform, username] = [key.slice(0, i), key.slice(i + 1)]
+  const post = method === 'POST'
+  const res = await fetch(
+    post
+      ? `${API_URL}/api/ping-ignores`
+      : `${API_URL}/api/ping-ignores/${encodeURIComponent(username)}?platform=${platform}`,
+    {
+      method,
+      headers: { ...(post ? { 'Content-Type': 'application/json' } : {}), Authorization: `Bearer ${token}` },
+      ...(post ? { body: JSON.stringify({ username, platform }) } : {}),
+      signal: AbortSignal.timeout(8000),
+    },
+  )
+  if (res.ok) return { ok: true }
+  const code = (await res.json().catch(() => null))?.error_code
+  log(' /api/ping-ignores', method, res.status)
+  return { ok: false, error: code === 'list_full' ? 'list_full' : 'failed' }
+}
+
+// The click. Written here first (the list answers at once), then to the account when there is one; a refusal
+// puts it back and says so — the caller shows the error.
+function setPingIgnore(username, platform, on) {
+  const key = pingIgnoreKey(username, platform)
+  if (!key) return Promise.resolve({ ok: false, error: 'bad_user' })
+  return pingIgnoreTask(async () => {
+    try {
+      const cur = await readPingIgnores()
+      if (cur.keys.has(key) === on) return { ok: true }
+      if (on) cur.keys.add(key)
+      else cur.keys.delete(key)
+      await writePingIgnores(cur.keys, cur.acct)
+      const token = await getAuthCookie()
+      if (!token) return { ok: true } // signed out: this browser's list is the list
+      const r = await pingIgnoreRequest(token, on ? 'POST' : 'DELETE', key).catch(() => ({
+        ok: false,
+        error: 'failed',
+      }))
+      if (r.ok) return { ok: true }
+      const now = await readPingIgnores() // roll back, keeping whatever else changed meanwhile
+      if (on) now.keys.delete(key)
+      else now.keys.add(key)
+      await writePingIgnores(now.keys, now.acct)
+      return { ok: false, error: r.error }
+    } catch (e) {
+      log(' setPingIgnore failed:', e?.message)
+      return { ok: false, error: 'failed' }
+    }
+  })
+}
+
+// Sign-in / every authenticated socket: take the account's list. What was kept on this browser while signed
+// out goes up first (one POST each); the list is only handed over to the account once all of it landed, so a
+// network blip never costs anyone an entry. Fails soft: a 404 (server not shipped yet), 401 or no network
+// leaves the list as it is.
+function fetchServerPingIgnores() {
+  if (_pingIgnoreSync) return _pingIgnoreSync
+  _pingIgnoreSync = pingIgnoreTask(async () => {
+    try {
+      const res = await fetch(`${API_URL}/api/ping-ignores`, {
+        credentials: 'include',
+        signal: AbortSignal.timeout(8000),
+      })
+      if (!res.ok) return
+      const list = (await res.json())?.ignores
+      if (!Array.isArray(list)) return
+      const server = new Set(list.map((e) => pingIgnoreKey(e?.username, e?.platform)).filter(Boolean))
+      const cur = await readPingIgnores()
+      let handedOver = true
+      const token = cur.acct ? null : await getAuthCookie()
+      if (!cur.acct && token) {
+        for (const k of cur.keys) {
+          if (server.has(k)) continue
+          const r = await pingIgnoreRequest(token, 'POST', k).catch(() => ({ ok: false, error: 'failed' }))
+          if (r.ok) server.add(k)
+          else if (r.error === 'failed')
+            handedOver = false // retry on the next sign-in; a full list drops the rest
+          else break
+        }
+      } else if (!cur.acct) handedOver = false
+      await writePingIgnores(handedOver ? server : new Set([...server, ...cur.keys]), handedOver)
+    } catch (e) {
+      log(' fetchServerPingIgnores failed:', e?.message)
+    }
+  }).finally(() => {
+    _pingIgnoreSync = null
+  })
+  return _pingIgnoreSync
+}
+
+// pingignore:added / pingignore:removed — every field is hostile, a bad frame changes nothing
+function applyPingIgnoreFrame(msg, on) {
+  const key = pingIgnoreKey(msg?.username, msg?.platform)
+  if (!key) return
+  pingIgnoreTask(async () => {
+    const cur = await readPingIgnores()
+    if (cur.keys.has(key) === on) return
+    if (on) cur.keys.add(key)
+    else cur.keys.delete(key)
+    await writePingIgnores(cur.keys, cur.acct)
+  }).catch((e) => log(' pingignore frame failed:', e?.message))
+}
+
+// A sign-out takes the account's list with it (the next account must not inherit it, nor have it uploaded);
+// a list that was only ever this browser's stays.
+function pingIgnoresSignedOut() {
+  pingIgnoreTask(async () => {
+    if ((await readPingIgnores()).acct) await browser.storage.local.remove(['ping_ignores', 'ping_ignores_acct'])
+  }).catch((e) => log(' pingIgnoresSignedOut failed:', e?.message))
+}
+
 // Live-video resolution cache for yt_resolve_live_video (see the message
 // handler) — short TTL: "who is live right now" goes stale in seconds.
 const _ytLiveResolveCache = new Map() // url -> { v, ts }
@@ -1370,6 +1525,7 @@ function handleWSMessage(msg) {
         // while connected)
         fetchServerMutes().catch(() => {})
         fetchServerBlocks().catch(() => {})
+        fetchServerPingIgnores()
         // Every auth (not once-per-session): resync the badge counter the
         // idle-closed socket / evicted SW couldn't keep current.
         hydrateUnreadNotifCount().catch(() => {})
@@ -2329,6 +2485,11 @@ function handleWSMessage(msg) {
         }
         break
       }
+
+      case 'pingignore:added':
+      case 'pingignore:removed':
+        applyPingIgnoreFrame(msg, msg.type === 'pingignore:added')
+        break
 
       case 'mute:cleared': {
         if (mutedUsers.size > 0) {

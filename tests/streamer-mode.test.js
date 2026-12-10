@@ -431,6 +431,7 @@ describe('6 · popups and the title', () => {
           'sendResponse',
           'blockedUsers',
           'userSetMatches',
+          'pingIgnored',
           'browser',
           'resolveAvatarUrl',
           'toNotifIconDataUrl',
@@ -441,6 +442,7 @@ describe('6 · popups and the title', () => {
           { username: 'zed', platform: 'twitch', text: SECRET },
           () => {},
           new Set(),
+          () => false,
           () => false,
           {
             storage: {
@@ -792,6 +794,7 @@ describe('13 · the background popup never falls open', () => {
       'sendResponse',
       'blockedUsers',
       'userSetMatches',
+      'pingIgnored',
       'browser',
       'resolveAvatarUrl',
       'toNotifIconDataUrl',
@@ -802,6 +805,7 @@ describe('13 · the background popup never falls open', () => {
       { username: 'zed', platform: 'twitch', text: SECRET },
       () => {},
       new Set(),
+      () => false,
       () => false,
       {
         storage: { local: { get: () => Promise.reject(new Error('storage unavailable')) } },

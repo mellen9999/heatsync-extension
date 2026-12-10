@@ -7856,5 +7856,52 @@
   },
   "mc_local_import_twitch_login": {
     "message": "התחבר קודם לטוויץ׳ בדפדפן הזה"
+  },
+  "mc_input_ping_off": {
+    "message": "בלי פינגים מ-$USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_input_ping_on": {
+    "message": "לאפשר פינגים מ-$USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_off_done": {
+    "message": "$USER$ כבר לא יכול לתייג אותך",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_on_done": {
+    "message": "$USER$ יכול לתייג אותך שוב",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ping_save_failed": {
+    "message": "השמירה נכשלה, נסה שוב"
+  },
+  "mc_ping_list_full": {
+    "message": "רשימת ללא פינגים מלאה"
+  },
+  "mc_settings_ping_ignores": {
+    "message": "בלי פינגים"
+  },
+  "mc_settings_no_ping_ignores": {
+    "message": "אף אחד ברשימה"
+  },
+  "mc_settings_ping_allow": {
+    "message": "לאפשר פינגים"
   }
 }

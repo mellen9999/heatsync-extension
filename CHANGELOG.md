@@ -1,5 +1,14 @@
 # changelog
 
+## [1.7.197] — 2026-12-10
+
+### fixed
+- **striped rows stay readable on every theme** — on solarized the zebra stripe sat too close to the text colour; the stripe now always keeps text readable on it.
+- **theme notes speak your language** — "darkened so text stays readable" and the other colour notes are translated.
+
+### changed
+- **the picker's "here" chip is the one switch for this room's emotes** — the duplicate row in settings is gone.
+
 ## [1.7.196] — 2026-12-10
 
 ### added

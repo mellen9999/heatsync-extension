@@ -319,6 +319,8 @@ async function handleMessage(message, sender, sendResponse) {
             handle(null)
             return
           }
+          // the page's json escapes a url's slashes and ampersands
+          const unesc = (u) => u.replace(/\\u002F|\\\//g, '/').replace(/\\u0026/g, '&')
           let banner = null
           // First match wins. The page moved its banner into
           // imageBannerViewModel.image.sources[] (last = widest) late 2026 and
@@ -326,22 +328,22 @@ async function handleMessage(message, sender, sendResponse) {
           // bannerExternalUrl (desktop hero) and banner.thumbnails[] (mobile).
           const vm = html.match(/"imageBannerViewModel":\s*\{\s*"image":\s*\{\s*"sources":\s*\[([^\]]+)\]/)
           const vmLast = vm && [...vm[1].matchAll(/"url":"([^"]+)"/g)].pop()
-          if (vmLast) banner = vmLast[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/').replace(/\\u0026/g, '&')
+          if (vmLast) banner = unesc(vmLast[1])
           const m1 = !banner && html.match(/"bannerExternalUrl":"([^"]+)"/)
-          if (m1) banner = m1[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/')
+          if (m1) banner = unesc(m1[1])
           if (!banner) {
             const all = [...html.matchAll(/"banner":\s*\{\s*"thumbnails":\s*\[([^\]]+)\]/g)]
             for (const m of all) {
               const last = [...m[1].matchAll(/"url":"([^"]+)"/g)].pop()
               if (last) {
-                banner = last[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/')
+                banner = unesc(last[1])
                 break
               }
             }
           }
           let avatar = null
           const av = html.match(/"avatar":\s*\{\s*"thumbnails":\s*\[\s*\{\s*"url":"([^"]+)"/)
-          if (av) avatar = av[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/')
+          if (av) avatar = unesc(av[1])
           if (!avatar) {
             const og = html.match(/<meta property="og:image" content="([^"]+)"/)
             if (og) avatar = og[1]

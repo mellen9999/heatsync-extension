@@ -97,27 +97,20 @@ describe('the picker wires it', () => {
 
 describe('the setting', () => {
   const def = SETTINGS.find((d) => d.key === 'pickerRoomOnly')
-  test('is declared: off by default, synced, a pill, found by the settings search', () => {
+  test('is declared: off by default, synced, no settings row (the chip is the only control)', () => {
     expect(def).toBeDefined()
     expect(def.type).toBe('bool')
     expect(def.default).toBe(false)
     expect(def.scope).toBe('sync')
-    expect(def.control).toBe('pill')
+    expect(def.noRow).toBe(true)
+    expect(def.control).toBeUndefined()
     expect(def.apply).toBe('pickerRoomOnly')
-    expect(def.alias).toContain('picker')
-    expect(def.labelKey).toBe('mc_settings_picker_room_only')
-    expect(def.tipKey).toBe('mc_settings_picker_room_only_desc')
   })
   test('passes the registry lint', () => {
     expect(lintSettings().filter((p) => String(p).includes('pickerRoomOnly'))).toEqual([])
   })
-  test('every locale has the four strings, lowercase-led and not empty', () => {
-    const keys = [
-      'mc_emote_here',
-      'mc_emo_here_title',
-      'mc_settings_picker_room_only',
-      'mc_settings_picker_room_only_desc',
-    ]
+  test('every locale has the two chip strings, lowercase-led and not empty', () => {
+    const keys = ['mc_emote_here', 'mc_emo_here_title']
     const codes = readdirSync(join(ROOT, 'src', '_locales'))
     expect(codes.length).toBe(34)
     for (const c of codes) {

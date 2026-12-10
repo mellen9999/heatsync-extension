@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab sobre uma palavra mostra os emotes correspondentes numa lista acima do campo. as setas escolhem, tab ou enter insere, esc fecha. desligado completa direto no texto"
   },
-  "mc_settings_picker_room_only": {
-    "message": "seletor: só emotes desta sala"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "o seletor de emotes mostra só os desta sala, os globais e os seus, sem resultados de busca do 7tv, bttv ou ffz. o autocompletar com tab não muda"
-  },
   "mc_settings_colon_list": {
     "message": "a lista `:` mostra"
   },

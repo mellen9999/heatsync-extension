@@ -1156,12 +1156,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab on a word shows matching emotes in a list above the input. arrows pick, tab or enter inserts, esc closes. off completes in place"
   },
-  "mc_settings_picker_room_only": {
-    "message": "picker: only this room's emotes"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "the emote picker shows only this room's emotes, globals and yours, with no 7tv, bttv or ffz search results. tab completion is unchanged"
-  },
   "mc_settings_colon_list": {
     "message": "`:` list shows"
   },

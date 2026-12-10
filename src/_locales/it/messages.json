@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab su una parola mostra le emote corrispondenti in un elenco sopra il campo. le frecce scelgono, tab o invio inserisce, esc chiude. disattivato completa direttamente nel testo"
   },
-  "mc_settings_picker_room_only": {
-    "message": "selettore: solo emote di questa stanza"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "il selettore di emote mostra solo quelle di questa stanza, globali e tue, senza risultati di ricerca da 7tv, bttv o ffz. il completamento con tab non cambia"
-  },
   "mc_settings_colon_list": {
     "message": "la lista `:` mostra"
   },

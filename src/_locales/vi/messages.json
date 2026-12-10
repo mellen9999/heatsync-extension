@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "nhấn tab trên một từ sẽ hiện các emote khớp trong danh sách phía trên ô nhập. phím mũi tên để chọn, tab hoặc enter để chèn, esc để đóng. tắt thì hoàn thành ngay trong văn bản"
   },
-  "mc_settings_picker_room_only": {
-    "message": "bộ chọn: chỉ emote của phòng này"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "bộ chọn emote chỉ hiện emote của phòng này, emote chung và của bạn, không có kết quả tìm từ 7tv, bttv hay ffz. hoàn thành bằng tab không đổi"
-  },
   "mc_settings_colon_list": {
     "message": "danh sách `:` hiện"
   },

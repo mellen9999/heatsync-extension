@@ -280,7 +280,9 @@ const SETTINGS = [
     // The emote picker's "here" switch (emotes.js mcRoomOnly, alt+h in the picker): only what works in this
     // room without a pick, the room's emotes, the globals and yours. No 7tv/bttv/ffz/hs search result is asked
     // for or drawn, and typing still filters the local ones. Tab completion does not read it. Off = as before.
+    // noRow: the chip is the only control; it writes the synced value. Key, default and stored value stay.
     key: 'pickerRoomOnly',
+    noRow: true,
     apply: 'pickerRoomOnly',
     type: 'bool',
     default: false,
@@ -288,10 +290,7 @@ const SETTINGS = [
     category: 'chat',
     section: 'input',
     sectionKey: 'btn_settings_input',
-    labelKey: 'mc_settings_picker_room_only',
-    tipKey: 'mc_settings_picker_room_only_desc',
-    control: 'pill',
-    alias: 'emote picker here room only channel globals hide search results 7tv bttv ffz catalog',
+    label: "picker: only this room's emotes",
   },
   {
     key: 'timestamps',

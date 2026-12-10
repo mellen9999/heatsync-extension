@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "bir kelimede tab, eşleşen emote'ları yazma alanının üstünde bir listede gösterir. oklar seçer, tab ya da enter ekler, esc kapatır. kapalıyken doğrudan metinde tamamlar"
   },
-  "mc_settings_picker_room_only": {
-    "message": "seçici: yalnızca bu odanın emote'ları"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "emote seçici yalnızca bu odanın, genel ve senin emote'larını gösterir; 7tv, bttv veya ffz arama sonuçları olmaz. tab ile tamamlama değişmez"
-  },
   "mc_settings_colon_list": {
     "message": "`:` listesi gösterir"
   },

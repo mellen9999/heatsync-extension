@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab pada satu perkataan menunjukkan emote yang sepadan dalam senarai di atas ruang input. anak panah memilih, tab atau enter memasukkan, esc menutup. mati melengkapkan terus dalam teks"
   },
-  "mc_settings_picker_room_only": {
-    "message": "pemilih: hanya emote bilik ini"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "pemilih emote hanya menunjukkan emote bilik ini, global dan milik anda, tanpa hasil carian 7tv, bttv atau ffz. pelengkapan tab tidak berubah"
-  },
   "mc_settings_colon_list": {
     "message": "senarai `:` menunjukkan"
   },

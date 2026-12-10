@@ -233,7 +233,7 @@ test('weapons setting has no settings row but keeps its key and default', () => 
   const def = SETTINGS.find((d) => d.key === 'viewer_show_weapon')
   expect(def.noRow).toBe(true)
   expect(def.default).toBe(false)
-  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual(['viewer_show_weapon'])
+  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual(['pickerRoomOnly', 'viewer_show_weapon'])
 })
 
 test('the settings page skips a noRow setting', async () => {

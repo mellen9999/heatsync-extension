@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab sanan kohdalla näyttää sopivat emotet listassa kirjoituskentän yläpuolella. nuolet valitsevat, tab tai enter lisää, esc sulkee. pois päältä täydentää suoraan tekstiin"
   },
-  "mc_settings_picker_room_only": {
-    "message": "valitsin: vain tämän huoneen emotet"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "emote-valitsin näyttää vain tämän huoneen, yleiset ja omat emotet, ilman 7tv-, bttv- tai ffz-hakutuloksia. tab-täydennys ei muutu"
-  },
   "mc_settings_colon_list": {
     "message": "`:`-lista näyttää"
   },

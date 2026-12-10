@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab op een woord toont passende emotes in een lijst boven het invoerveld. pijltjes kiezen, tab of enter voegt in, esc sluit. uit vult direct in de tekst aan"
   },
-  "mc_settings_picker_room_only": {
-    "message": "kiezer: alleen emotes van deze kamer"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "de emote-kiezer toont alleen de emotes van deze kamer, globale en die van jou, zonder zoekresultaten van 7tv, bttv of ffz. aanvullen met tab blijft gelijk"
-  },
   "mc_settings_colon_list": {
     "message": "`:`-lijst toont"
   },

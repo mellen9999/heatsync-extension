@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab על מילה מציג אימוטים מתאימים ברשימה מעל שדה הכתיבה. החצים בוחרים, tab או enter מוסיפים, esc סוגר. כבוי משלים ישירות בטקסט"
   },
-  "mc_settings_picker_room_only": {
-    "message": "בורר: רק אימוג'ים של החדר הזה"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "בורר האימוג'ים מציג רק את אימוג'י החדר, הגלובליים והשלך, בלי תוצאות חיפוש מ-7tv, bttv או ffz. השלמת tab לא משתנה"
-  },
   "mc_settings_colon_list": {
     "message": "רשימת `:` מציגה"
   },

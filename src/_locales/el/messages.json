@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "το tab πάνω σε λέξη δείχνει τα αντίστοιχα emotes σε λίστα πάνω από το πεδίο. τα βέλη επιλέγουν, tab ή enter εισάγει, esc κλείνει. όταν είναι κλειστό συμπληρώνει μέσα στο κείμενο"
   },
-  "mc_settings_picker_room_only": {
-    "message": "επιλογέας: μόνο emotes αυτού του δωματίου"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "ο επιλογέας δείχνει μόνο τα emotes του δωματίου, τα καθολικά και τα δικά σου, χωρίς αποτελέσματα αναζήτησης από 7tv, bttv ή ffz. η συμπλήρωση με tab δεν αλλάζει"
-  },
   "mc_settings_colon_list": {
     "message": "η λίστα `:` δείχνει"
   },

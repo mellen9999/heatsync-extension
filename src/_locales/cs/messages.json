@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab na slově ukáže odpovídající emoty v seznamu nad polem pro psaní. šipky vybírají, tab nebo enter vloží, esc zavře. vypnuto doplňuje přímo v textu"
   },
-  "mc_settings_picker_room_only": {
-    "message": "výběr: jen emotikony této místnosti"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "výběr emotikonů ukáže jen emotikony této místnosti, globální a tvoje, bez výsledků hledání z 7tv, bttv a ffz. doplňování tabem se nemění"
-  },
   "mc_settings_colon_list": {
     "message": "seznam `:` ukazuje"
   },

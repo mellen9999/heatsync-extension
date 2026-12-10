@@ -1155,12 +1155,6 @@
   "mc_settings_tab_list_desc": {
     "message": "tab på et ord viser passende emotes i en liste over inntastingsfeltet. pilene velger, tab eller enter setter inn, esc lukker. av fullfører rett i teksten"
   },
-  "mc_settings_picker_room_only": {
-    "message": "velger: bare dette rommets emotes"
-  },
-  "mc_settings_picker_room_only_desc": {
-    "message": "emote-velgeren viser bare dette rommets emotes, globale og dine egne, uten søkeresultater fra 7tv, bttv eller ffz. tab-fullføring er uendret"
-  },
   "mc_settings_colon_list": {
     "message": "`:`-listen viser"
   },

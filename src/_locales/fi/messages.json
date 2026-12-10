@@ -6207,14 +6207,6 @@
       }
     }
   },
-  "bg_live_viewers": {
-    "message": " · $COUNT$ katsojaa",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "bg_batch_title": {
     "message": "$COUNT$ seuraamaasi on livenä",
     "placeholders": {

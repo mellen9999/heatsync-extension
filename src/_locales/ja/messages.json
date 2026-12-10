@@ -6207,14 +6207,6 @@
       }
     }
   },
-  "bg_live_viewers": {
-    "message": " · 視聴者 $COUNT$ 人",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "bg_batch_title": {
     "message": "フォロー中の $COUNT$ 人がライブ中",
     "placeholders": {

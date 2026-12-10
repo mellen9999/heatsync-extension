@@ -1974,7 +1974,6 @@ function updateLiveBadgeTooltip() {
 async function fireLiveNotificationFromStream(stream, username, platform) {
   if (!browser.notifications?.create) return
   const display = stream.heatsyncDisplayName || stream.displayName || stream.display_name || username
-  const viewers = Number(stream.viewerCount || stream.viewer_count || 0) || 0
   const platName =
     platform === 'twitch' ? 'Twitch' : platform === 'kick' ? 'Kick' : platform === 'youtube' ? 'YouTube' : platform
   const slug =
@@ -1986,7 +1985,6 @@ async function fireLiveNotificationFromStream(stream, username, platform) {
   const url = channelPageUrl(platform, slug, true)
   if (!url) return
 
-  const viewerStr = viewers > 0 ? bgT('bg_live_viewers', [viewers.toLocaleString()]) : ''
   const id = `hs-live-${platform}-${username}-${Date.now()}`
   _liveNotificationUrls.set(id, url)
   if (_liveNotificationUrls.size > 50) {
@@ -2014,7 +2012,8 @@ async function fireLiveNotificationFromStream(stream, username, platform) {
       type: 'basic',
       iconUrl,
       title: bgT('bg_live_title', [display]),
-      message: `${platName}${viewerStr}`,
+      // no viewer count: a stream that just started always reads ~20, which says nothing
+      message: platName,
       contextMessage: 'heatsync',
       priority: 1,
     })

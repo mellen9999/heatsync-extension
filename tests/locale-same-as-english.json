@@ -1,7 +1,6 @@
 {
   "bg_badge_tip": ["cs", "da", "de", "el", "it", "nl", "no", "ro", "sk", "sv", "tl"],
   "bg_live_title": ["nl"],
-  "bg_live_viewers": ["fr"],
   "btn_recent": ["nl"],
   "btn_settings_input": ["id", "it", "ms", "no", "ro", "tl"],
   "btn_size_1x": ["ar", "bg", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "th", "tl", "tr", "uk", "vi", "zh_CN", "zh_TW"],

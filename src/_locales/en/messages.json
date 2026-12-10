@@ -6226,14 +6226,6 @@
       }
     }
   },
-  "bg_live_viewers": {
-    "message": " · $COUNT$ viewers",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "bg_batch_title": {
     "message": "$COUNT$ following are live",
     "placeholders": {

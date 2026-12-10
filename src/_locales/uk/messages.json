@@ -6207,14 +6207,6 @@
       }
     }
   },
-  "bg_live_viewers": {
-    "message": " · $COUNT$ глядачів",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "bg_batch_title": {
     "message": "$COUNT$ із твоїх підписок у live",
     "placeholders": {

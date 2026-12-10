@@ -6207,14 +6207,6 @@
       }
     }
   },
-  "bg_live_viewers": {
-    "message": " · $COUNT$ widzów",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "bg_batch_title": {
     "message": "$COUNT$ obserwowanych jest na żywo",
     "placeholders": {

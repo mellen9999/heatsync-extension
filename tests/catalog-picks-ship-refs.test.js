@@ -96,7 +96,7 @@ const hits = async (q) => (await Promise.all(['7tv', 'bttv', 'ffz'].map((p) => c
 
 // Tab: input.js's own trackCompletionForAutoAdd, over the rig's real lawPin
 const INPUT = SRC('input.js')
-const TRACK = cut(INPUT, 'function trackCompletionForAutoAdd(', '\n}\n') + '\n}\n'
+const TRACK = `${cut(INPUT, 'function trackCompletionForAutoAdd(', '\n}\n')}\n}\n`
 // the picker's click: emotes.js's own remote branch
 const PICK = cut(
   SRC('emotes.js'),

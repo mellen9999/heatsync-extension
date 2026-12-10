@@ -225,7 +225,7 @@ return { fetchFeed, get: () => ({ feedMessages, feedCursor, feedHasMore, feedFro
 
 describe('the background signed out', () => {
   const AUTH = read('background/02-auth-live.js')
-  const FETCH = carve(AUTH, 'async function fetchFollowedUsers', '\n}\n') + '\n}\n'
+  const FETCH = `${carve(AUTH, 'async function fetchFollowedUsers', '\n}\n')}\n}\n`
   const MERGE = carve(AUTH, 'let _mergingLocalFollows', '// signed out, a follow made')
   test('the inline-row filter reads the local usernames, empty names left out', async () => {
     const store = fakeStore([

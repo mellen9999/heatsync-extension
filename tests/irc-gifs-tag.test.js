@@ -55,8 +55,8 @@ test('page parser: a plain line has no gifs, and a url off the trusted hosts is 
 
 test('background parser: same slice, structure only (the row validates the host)', () => {
   expect(bgGifs(`0-30|laZ|${URL1}?a=1`, CAPTION)).toEqual([{ text: CAPTION, url: `${URL1}?a=1` }])
-  expect(bgGifs('0-99|laZ|' + URL1, CAPTION)).toBeNull()
-  expect(bgGifs('5-2|laZ|' + URL1, CAPTION)).toBeNull()
+  expect(bgGifs(`0-99|laZ|${URL1}`, CAPTION)).toBeNull()
+  expect(bgGifs(`5-2|laZ|${URL1}`, CAPTION)).toBeNull()
   expect(bgGifs('junk', CAPTION)).toBeNull()
   expect(bgGifs('', CAPTION)).toBeNull()
   expect(bgGifs(undefined, CAPTION)).toBeNull()

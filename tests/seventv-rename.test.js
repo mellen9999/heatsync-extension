@@ -253,7 +253,7 @@ const join = () =>
   [
     fn('canonPlatform'),
     fn('chKey'),
-    'const SEVENTV_REVALIDATE_MS = ' + /const SEVENTV_REVALIDATE_MS = (.+)/.exec(BG)?.[1],
+    `const SEVENTV_REVALIDATE_MS = ${/const SEVENTV_REVALIDATE_MS = (.+)/.exec(BG)?.[1]}`,
     'const stvRevalidatedAt = new Map()',
     fn('revalidate7TVChannel'),
     fn('fetchChannelOwnerEmotes'),

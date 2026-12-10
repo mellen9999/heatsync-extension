@@ -70,6 +70,8 @@ function buildMessageDiv(m, tabId) {
     }
     const hkey = evtMap[last]
     if (hkey && hermesToggles?.[hkey] === false) return null
+    // a channel the person hid (follow-event-hide.js): a line already in a buffer stays out of the pane
+    if (hsFollowEventHidden(m)) return null
     const div = document.createElement('div')
     const evFill = eventFill(m.eventClass)
     div.className = `hs-mc-stream-event ${m.eventClass || ''}${evFill ? ` hs-filled hs-fill-${evFill} hs-row-label` : ''}`
@@ -149,6 +151,11 @@ function buildMessageDiv(m, tabId) {
     // advertises a destination on a line that is a notice, not a link. A row
     // announcing that someone redeemed something is not a shortcut to
     // anywhere; the redeemer's own name is still a link for whoever wants it.
+    // a followed channel's line carries whom it is about: the row menu's "hide events from" reads these
+    if (ch && !m.actor && hsIsFollowEvent(m)) {
+      div.dataset.hsEvtChannel = chLc
+      div.dataset.hsEvtPlatform = evtPlat
+    }
     if (ch && !m.actor) {
       div.dataset.hsClickable = ''
       div.style.cursor = 'pointer'

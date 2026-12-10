@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "απόκρυψη συμβάντων από $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "οι γραμμές συμβάντων από $1 κρύφτηκαν. αναίρεση στις ρυθμίσεις › stream events"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "إخفاء أحداث $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "أسطر أحداث $1 مخفية. للتراجع: الإعدادات › أحداث البث"
   }
 }

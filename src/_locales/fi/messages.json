@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "piilota tapahtumat kanavalta $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "kanavan $1 tapahtumarivit on piilotettu. peru asetuksissa › striimitapahtumat"
   }
 }

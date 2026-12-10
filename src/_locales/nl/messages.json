@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "gebeurtenissen van $1 verbergen"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "gebeurtenisregels van $1 zijn verborgen. ongedaan maken in instellingen › streamevents"
   }
 }

@@ -2353,6 +2353,9 @@ function initInput() {
         const userEl = e.target.closest('.hs-mc-user')
         const feedDiv = e.target.closest('.hs-feed-msg')
         const msg = e.target.closest('.hs-mc-msg')
+        // a followed channel's went-live / switched / offline line: "hide events from <channel>" (follow-event-hide.js)
+        const evtHide = followEventHideMenu(/** @type {Element} */ (e.target).closest('.hs-mc-stream-event'))
+        if (evtHide && !userEl && followEventHideOpen(e, evtHide)) return
         if (!userEl && !feedDiv && !msg) return
         // Composer mention chips are editable text, not an author reference —
         // right-clicking one keeps the native menu (cut/copy), never the
@@ -2398,6 +2401,8 @@ function initInput() {
           msg: msg || null,
           feedDiv: feedDiv || null,
           feedMsg,
+          // on the streamer's name in a followed channel's line the hide item leads the user menu
+          leadItems: evtHide ? [evtHide.item, 'sep'] : [],
           // row mode (row-mode.js) fires this event from the keyboard: focus goes onto the first item
           keyboard: e.hsKeyboard === true,
         })
@@ -2513,7 +2518,7 @@ async function _ctxMod(action, channel, platform, target, msgId, durationSec, la
 }
 
 function openUserCtxMenu(x, y, username, platform, ctx = {}) {
-  const { msg, feedDiv, feedMsg, keyboard } = ctx
+  const { msg, feedDiv, feedMsg, keyboard, leadItems } = ctx
   // a replay row (vod tab) is a line of someone's past chat: copy it, read about its author, nothing
   // that posts it, answers it or acts on it in a room it is not in (reply: rowReplyState)
   const replay = !!msg?.dataset?.hsReplay
@@ -2825,6 +2830,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     })
   }
   if (modLead.length) items.unshift(...modLead, 'sep')
+  if (leadItems?.length) items.unshift(...leadItems)
   const jumpItem = mentionJumpItem(msg) // a mentions row: go to where it was said
   if (jumpItem) items.unshift(jumpItem, 'sep')
   showHsCtxMenu(x, y, username, items, { keyboard })

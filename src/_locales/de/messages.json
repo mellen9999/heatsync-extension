@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "ereignisse von $1 ausblenden"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "ereigniszeilen von $1 sind ausgeblendet. rückgängig in den einstellungen › Stream-Events"
   }
 }

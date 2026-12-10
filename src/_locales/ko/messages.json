@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "$1의 이벤트 숨기기"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "$1의 이벤트 줄을 숨겼습니다. 설정 › 스트림 이벤트에서 되돌릴 수 있습니다"
   }
 }

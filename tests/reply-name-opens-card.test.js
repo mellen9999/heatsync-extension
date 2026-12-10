@@ -188,7 +188,7 @@ describe('the unified context menu targets the name actually clicked', () => {
     // — the SENDER'S link — so right-clicking the reply target menu'd the
     // wrong person. The sender-scoped fallback (for right-clicking blank
     // message space) is correct and must stay excluded.
-    const handler = body(INPUT, '// Universal right-click → user/post action menu.', 3200)
+    const handler = body(INPUT, '// Universal right-click → user/post action menu.', 3600)
     expect(handler).toContain("const userEl = e.target.closest('.hs-mc-user')")
     expect(handler).not.toContain("const userEl = e.target.closest('.hs-mc-user:not(.hs-mc-reply-user)')")
     // fallback branches (sender-of-the-row) still scoped away from the reply link

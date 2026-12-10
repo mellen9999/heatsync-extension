@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "dölj händelser från $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "händelserader från $1 är dolda. ångra i inställningar › streamhändelser"
   }
 }

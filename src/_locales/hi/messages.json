@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "$1 के इवेंट छिपाएँ"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "$1 की इवेंट लाइनें छिपी हैं। वापस लेने के लिए सेटिंग › स्ट्रीम इवेंट"
   }
 }

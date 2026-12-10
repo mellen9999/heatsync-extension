@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "sembunyikan peristiwa dari $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "baris peristiwa dari $1 disembunyikan. batalkan di pengaturan › event siaran"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "ascunde evenimentele de la $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "rândurile de evenimente de la $1 sunt ascunse. anulează în setări › evenimente stream"
   }
 }

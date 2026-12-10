@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "скрыть события $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "строки событий $1 скрыты. вернуть можно в настройках › события стрима"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "隐藏 $1 的事件"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "已隐藏 $1 的事件行。可在设置 › 直播事件中撤销"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "ukryj zdarzenia z $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "wiersze zdarzeń z $1 są ukryte. cofnij w ustawieniach › zdarzenia streamu"
   }
 }

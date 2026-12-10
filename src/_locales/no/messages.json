@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "skjul hendelser fra $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "hendelseslinjer fra $1 er skjult. angre i innstillinger › stream-hendelser"
   }
 }

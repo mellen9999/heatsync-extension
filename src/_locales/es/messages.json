@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "ocultar eventos de $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "las líneas de eventos de $1 están ocultas. deshaz en ajustes › eventos del stream"
   }
 }

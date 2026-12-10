@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "skrýt události z $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "řádky událostí z $1 jsou skryté. vrátíš je v nastavení › události streamu"
   }
 }

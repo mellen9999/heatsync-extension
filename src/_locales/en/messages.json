@@ -7985,5 +7985,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "hide events from $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "event lines from $1 are hidden. undo in chat settings › stream events"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "הסתר אירועים מ-$1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "שורות האירועים מ-$1 מוסתרות. ביטול בהגדרות › אירועי סטרים"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "ẩn sự kiện từ $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "dòng sự kiện từ $1 đã bị ẩn. hoàn tác trong cài đặt › sự kiện stream"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "$1 のイベントを非表示"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "$1 のイベント行を非表示にしました。設定 › 配信イベント で戻せます"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "сховати події $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "рядки подій $1 приховані. повернути можна в налаштуваннях › події стріму"
   }
 }

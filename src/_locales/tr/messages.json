@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "$1 olaylarını gizle"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "$1 olay satırları gizlendi. ayarlar › yayın etkinlikleri bölümünden geri al"
   }
 }

@@ -7965,5 +7965,11 @@
         "content": "$1"
       }
     }
+  },
+  "mc_ctx_hide_events": {
+    "message": "itago ang mga event mula sa $1"
+  },
+  "mc_toast_follow_events_hidden": {
+    "message": "nakatago ang mga event line mula sa $1. i-undo sa settings › mga stream event"
   }
 }

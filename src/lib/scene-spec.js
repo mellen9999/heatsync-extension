@@ -2067,10 +2067,10 @@ export const SCENE_RIM_FILTER_CSS = 'filter:drop-shadow(0 1px 1px #000d) drop-sh
 // consumer that cannot ask has to hardcode the three luminance ids, and a fence
 // that hardcodes them stops covering the fourth one somebody adds.
 export const SCENE_BACKDROPS_META = Object.fromEntries(
-  Object.entries(BACKDROPS).map(([id, m]) => [id, { label: m.label, tint: m.legacy[0], luminance: !!m.luminance }]))
+  Object.entries(BACKDROPS).map(([id, m]) => [id, { label: m.label, tint: m.legacy[0], luminance: !!m.luminance, basePeriod: m.basePeriod }]))
 
 export const SCENE_WEATHERS_META = Object.fromEntries(
-  Object.entries(WEATHERS).map(([id, m]) => [id, { label: m.label, tint: m.legacy[0], luminance: !!m.luminance }]))
+  Object.entries(WEATHERS).map(([id, m]) => [id, { label: m.label, tint: m.legacy[0], luminance: !!m.luminance, basePeriod: m.basePeriod }]))
 
 export { BACKDROP_IDS as SCENE_BACKDROP_IDS, WEATHER_IDS as SCENE_WEATHER_IDS }
 

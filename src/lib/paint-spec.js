@@ -1427,8 +1427,8 @@ const FILL_FLOW_PX_PERIOD = 2.4
 const FILL_SPIN_PERIOD = 6
 /** hue / breathe at speed 1 — the effects they replace. Both change luminance,
  *  so both keep the flashing floor through periodSeconds. */
-const FILL_HUE_PERIOD = 8
-const FILL_BREATHE_PERIOD = 2.4
+export const FILL_HUE_PERIOD = 8
+export const FILL_BREATHE_PERIOD = 2.4
 
 /** Class on each fill box (index appended), and on the masked container that
  *  holds them — the one definition; cosmetics/fill-layers.js imports these. */
@@ -1625,6 +1625,22 @@ function placedLayerCss(layer, angle, ox, oy, repeat = 'repeat') {
   return { image: b.image, size: `${FW} ${FH}`, position: `${ox} ${oy}`, repeat }
 }
 
+/** Seconds one pass of a moving box takes at speed 1 — the one place the three
+ *  base periods are chosen, read by fillBoxCss (what plays) and by the builder's
+ *  speed readout (what it quotes), so the two cannot disagree. */
+function boxBasePeriod(b) {
+  if (b.type === 'spin') return FILL_SPIN_PERIOD
+  if (b.type === 'flow') return b.tile.px ? FILL_FLOW_PX_PERIOD : FILL_FLOW_NAME_PERIOD * b.tile.n
+  if (b.type === 'axis') return b.px ? FILL_FLOW_PX_PERIOD : FILL_FLOW_NAME_PERIOD
+  return 0
+}
+
+/** A layer's pass time in seconds at speed 1 (divide by its speed), or 0 when
+ *  it does not move. `angle` is the fill's: a layer's direction is angle + tilt. */
+export function fillMotionBasePeriod(layer, angle = 0) {
+  return boxBasePeriod(fillBoxOf(layer, safeFillAngle(angle)))
+}
+
 /** The declarations + keyframes for one box. `k` is its index. */
 function fillBoxCss(b, k, angle, hash) {
   const m = b.motion
@@ -1658,7 +1674,6 @@ function fillBoxCss(b, k, angle, hash) {
     const rot = `rotate(${fnum(b.theta - 90)}deg)`
     from = `${rot} translateX(0)`
     to = `${rot} translateX(${travel})`
-    period = (t.px ? FILL_FLOW_PX_PERIOD : FILL_FLOW_NAME_PERIOD * t.n) / m.speed
     parts = b.layers.map(l => stripLayerCss(l, t))
   } else if (b.type === 'spin') {
     // A square about the layer's centre, big enough to cover the name at every
@@ -1672,7 +1687,6 @@ function fillBoxCss(b, k, angle, hash) {
       + `width:calc(${R} * 2);height:calc(${R} * 2);`
     from = 'rotate(0deg)'
     to = 'rotate(360deg)'
-    period = FILL_SPIN_PERIOD / m.speed
     // The name's own origin, inside the square.
     const ox = `calc(${R} - ${FW} * ${cx})`
     const oy = `calc(${R} - ${FH} * ${cy})`
@@ -1696,7 +1710,6 @@ function fillBoxCss(b, k, angle, hash) {
     const axis = b.axisX ? 'translateX' : 'translateY'
     from = `${axis}(0)`
     to = `${axis}(${b.dir > 0 ? '' : '-'}${T})`
-    period = (b.px ? FILL_FLOW_PX_PERIOD : FILL_FLOW_NAME_PERIOD) / m.speed
     parts = b.layers.map(l => placedLayerCss(l, angle, b.axisX ? ox : '0px', b.axisX ? '0px' : ox))
   } else {
     // Static: exactly the name box, exactly its rest frame.
@@ -1707,7 +1720,7 @@ function fillBoxCss(b, k, angle, hash) {
   let anim = ''
   let keyframes = ''
   if (m) {
-    period = Math.round(period * 1000) / 1000
+    period = Math.round(boxBasePeriod(b) / m.speed * 1000) / 1000
     const name = `${COMPOSITED_ANIM_PREFIX}${hash}_fl${k}`
     const [a, z] = m.reverse ? [to, from] : [from, to]
     keyframes = `@keyframes ${name}{from{transform:${a};}to{transform:${z};}}`

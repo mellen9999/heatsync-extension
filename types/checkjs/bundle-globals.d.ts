@@ -22,6 +22,8 @@ declare const EFFECT_COPY: typeof import('../../src/lib/paint-authoring.js').EFF
 declare const EFFECT_IDS: typeof import('../../src/lib/paint-spec.js').EFFECT_IDS
 declare const EMOTE_NOTICE_KEYS: typeof import('../../src/lib/emote-notice.js').EMOTE_NOTICE_KEYS
 declare const EMOTE_THIRD_PARTY_PROVIDERS: typeof import('../../src/lib/utils.js').EMOTE_THIRD_PARTY_PROVIDERS
+declare const FILL_BREATHE_PERIOD: typeof import('../../src/lib/paint-spec.js').FILL_BREATHE_PERIOD
+declare const FILL_HUE_PERIOD: typeof import('../../src/lib/paint-spec.js').FILL_HUE_PERIOD
 declare const FILL_LAYER_CLASS: typeof import('../../src/lib/paint-spec.js').FILL_LAYER_CLASS
 declare const FILL_LAYER_KINDS: typeof import('../../src/lib/paint-spec.js').FILL_LAYER_KINDS
 declare const FILL_MOTION_TYPES: typeof import('../../src/lib/paint-spec.js').FILL_MOTION_TYPES
@@ -240,6 +242,7 @@ declare const fillContrast: typeof import('../../src/lib/paint-authoring.js').fi
 declare const fillDrawLayers: typeof import('../../src/lib/paint-spec.js').fillDrawLayers
 declare const fillEffectCount: typeof import('../../src/lib/paint-authoring.js').fillEffectCount
 declare const fillHsLiveLeg: typeof import('../../src/lib/utils.js').fillHsLiveLeg
+declare const fillMotionBasePeriod: typeof import('../../src/lib/paint-spec.js').fillMotionBasePeriod
 declare const filterHostile: typeof import('../../src/lib/paint-spec.js').filterHostile
 declare const filterModLog: typeof import('../../src/multichat/mod-log.js').filterModLog
 declare const filterRulesOn: typeof import('../../src/multichat/filter-rules.js').filterRulesOn

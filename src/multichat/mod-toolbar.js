@@ -525,6 +525,13 @@ function _resolveModTargets(channel, platform) {
       lookup.kick?.get(lc) ||
       null
   }
+  // a row of a tab's extra channel acts in that channel, not in the tab's primary (the entry holds the primary)
+  const side = platform === 'kick' ? 'kick' : 'twitch'
+  const leg =
+    entry && typeof tabExtraLegs === 'function'
+      ? tabExtraLegs(entry).find((l) => l.platform === side && l.channel === lc)
+      : null
+  if (leg) return side === 'kick' ? { twitchName: null, kickSlug: lc } : { twitchName: lc, kickSlug: null }
   // Trust a found entry: if it's kick-only, twitchName stays null (don't fire a
   // bogus Twitch call with the tab id). Only fall back to the raw channel
   // string when NO entry exists at all (unregistered/anon channel).
@@ -548,6 +555,7 @@ async function dispatchModAction({
   reason,
   fanout,
   skipConfirm,
+  ytFeed,
 }) {
   // Opt-in ban dialog: confirm (misclick guard) and/or reason chips. Every
   // surface routes through here, so one gate covers toolbar/slash/ctx/
@@ -598,6 +606,9 @@ async function dispatchModAction({
         null
       yVid = typeof currentYoutubeVideoId === 'function' ? currentYoutubeVideoId(lkEntry?.youtube || '') || '' : ''
     } catch (_) {}
+    // a row of a tab's extra youtube channel names that channel's own stream, not the tab's
+    const feedVid = ytFeed && typeof youtubeLinks !== 'undefined' ? youtubeLinks.get(ytFeed)?.videoId : ''
+    if (/^[\w-]{11}$/.test(feedVid || '')) yVid = feedVid
     const yResp = await safeSendMessage({ type: 'youtube_mod_action', action, msgId, target: yTgt, videoId: yVid })
     if (yResp?.ok) _injectYoutubeModNotice({ action, target: yTgt, msgId })
     return {
@@ -747,6 +758,7 @@ async function runModAction(id) {
   const def = MOD_BUTTON_CATALOG[id]
   if (!def || !_modCtx) return
   const { channel, user, login, msgId, row } = _modCtx
+  const ytFeed = tabRowYtFeed(row)
   const platform = _modCtx.platform || 'twitch'
   if (def.action === 'blocked_terms') {
     detachModToolbar()
@@ -769,6 +781,7 @@ async function runModAction(id) {
     target,
     durationSec: def.durationSec,
     msgId,
+    ytFeed,
   }).catch((e) => ({ anyOk: false, tResp: { error: e?.message || 'error' } }))
   if (row) row.style.opacity = wasOp || ''
   if (def.action === 'delete' && r?.anyOk) {

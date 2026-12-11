@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "$1 की इवेंट लाइनें छिपी हैं। वापस लेने के लिए सेटिंग › स्ट्रीम इवेंट"
+  },
+  "mc_leg_add": {
+    "message": "चैनल जोड़ें"
+  },
+  "mc_leg_remove": {
+    "message": "यह चैनल हटाएं"
+  },
+  "mc_leg_full": {
+    "message": "एक टैब में अधिकतम $COUNT$ चैनल हो सकते हैं",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "एक टैब में अधिकतम $COUNT$ youtube चैनल हो सकते हैं",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "$TO$ को भेजो",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "$COUNT$ को भेजें: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "$CHANNEL$ में @$USER$ को जवाब",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "$CHANNEL$ में @$USER$ को जवाब, सामान्य पंक्ति $REST$ को",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "जवाब सिर्फ़ $CHANNEL$ को जाता है",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "एक चैनल चालू रहता है"
+  },
+  "mc_send_chip_on": {
+    "message": "$CHANNEL$ को भेज रहे हैं · बंद करने के लिए क्लिक · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "$CHANNEL$ को नहीं भेज रहे · चालू करने के लिए क्लिक · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "$CHANNEL$ को भेज रहे हैं · यही अकेला चालू है, पहले दूसरा चालू करें",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "यह जवाब $CHANNEL$ को जाता है",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "इस जवाब में नहीं, यह सिर्फ़ $CHANNEL$ को जाता है · esc जवाब रद्द करता है",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ जुड़ा नहीं है · जोड़ने के लिए क्लिक",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "$LEG$ को भेज रहे हैं",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "यहाँ भेजें"
+  },
+  "mc_set_h_send_next": {
+    "message": "इस टैब के अगले चैनल को भेजें (लिखने के बॉक्स में)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "उस चैनल को भेजने के लक्ष्य के रूप में चालू या बंद करें (लिखने के बॉक्स में)"
+  },
+  "mc_send_leg_failed": {
+    "message": "भेज नहीं सका — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "यह टैब कई चैनलों पर भेजता है। alt+t से एक चुनें"
   }
 }

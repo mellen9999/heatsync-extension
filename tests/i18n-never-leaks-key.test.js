@@ -96,6 +96,8 @@ describe('t() never renders a raw key', () => {
 
 describe('the caller that triggered it', () => {
   test('composer placeholder guards an unresolved channel name', () => {
-    expect(INPUT).toContain("chanName ? t('mc_input_send_channel', [chanName]) : t('mc_input_no_channel')")
+    expect(INPUT).toContain(
+      "? sendStripPlaceholder(ch) || t('mc_input_send_channel', [chanName])\n      : t('mc_input_no_channel')",
+    )
   })
 })

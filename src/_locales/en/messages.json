@@ -7985,5 +7985,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "event lines from $1 are hidden. undo in chat settings › stream events"
+  },
+  "mc_leg_add": {
+    "message": "add a channel"
+  },
+  "mc_leg_remove": {
+    "message": "remove this channel"
+  },
+  "mc_leg_full": {
+    "message": "a tab holds $COUNT$ channels at most",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "a tab holds $COUNT$ youtube channels at most",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "send to $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "send to $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "reply to @$USER$ in $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "reply to @$USER$ in $CHANNEL$, plain line to $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ channels",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "reply goes only to $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "one channel stays on"
+  },
+  "mc_send_chip_on": {
+    "message": "sending to $CHANNEL$ · click to turn off · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "not sending to $CHANNEL$ · click to turn on · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "sending to $CHANNEL$ · the only one on, turn another on first",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "this reply goes to $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "not in this reply, it goes only to $CHANNEL$ · esc cancels the reply",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ is not linked · click to link it",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "sending to $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "send to"
+  },
+  "mc_set_h_send_next": {
+    "message": "send to the next channel of this tab (in the composer)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "switch that channel on or off as a send target (in the composer)"
+  },
+  "mc_send_leg_failed": {
+    "message": "couldn't send — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "this tab sends to several channels. alt+t picks one"
   }
 }

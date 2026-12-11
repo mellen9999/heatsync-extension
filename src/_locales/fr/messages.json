@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "les lignes d'événements de $1 sont masquées. annule dans paramètres › events de stream"
+  },
+  "mc_leg_add": {
+    "message": "ajouter une chaîne"
+  },
+  "mc_leg_remove": {
+    "message": "retirer cette chaîne"
+  },
+  "mc_leg_full": {
+    "message": "un onglet contient $COUNT$ chaînes au maximum",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "un onglet contient $COUNT$ chaînes youtube au maximum",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "envoyer à $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "envoyer à $COUNT$ : $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "répondre à @$USER$ dans $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "répondre à @$USER$ dans $CHANNEL$, ligne simple vers $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ chaînes",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "la réponse va seulement vers $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "une chaîne reste activée"
+  },
+  "mc_send_chip_on": {
+    "message": "envoi vers $CHANNEL$ · clic pour désactiver · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "pas d'envoi vers $CHANNEL$ · clic pour activer · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "envoi vers $CHANNEL$ · la seule activée, active-en une autre d'abord",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "cette réponse va vers $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "absente de cette réponse, elle va seulement vers $CHANNEL$ · esc annule la réponse",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ n'est pas lié · clic pour le lier",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "envoi vers $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "envoyer à"
+  },
+  "mc_set_h_send_next": {
+    "message": "envoyer vers la chaîne suivante de cet onglet (dans la zone de saisie)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "activer ou désactiver cette chaîne comme cible d'envoi (dans la zone de saisie)"
+  },
+  "mc_send_leg_failed": {
+    "message": "envoi impossible — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "cet onglet envoie vers plusieurs chaînes. alt+t en choisit une"
   }
 }

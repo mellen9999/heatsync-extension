@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "$1 eseménysorai el vannak rejtve. visszavonás: beállítások › stream-események"
+  },
+  "mc_leg_add": {
+    "message": "csatorna hozzáadása"
+  },
+  "mc_leg_remove": {
+    "message": "csatorna eltávolítása"
+  },
+  "mc_leg_full": {
+    "message": "egy fülön legfeljebb $COUNT$ csatorna lehet",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "egy fülön legfeljebb $COUNT$ youtube-csatorna lehet",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "küldés ide: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "küldés ide: $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "válasz @$USER$ számára itt: $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "válasz @$USER$ számára itt: $CHANNEL$, sima sor ide: $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ csatorna",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "a válasz csak ide megy: $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "egy csatorna bekapcsolva marad"
+  },
+  "mc_send_chip_on": {
+    "message": "küldés ide: $CHANNEL$ · kattints a kikapcsoláshoz · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "nem küld ide: $CHANNEL$ · kattints a bekapcsoláshoz · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "küldés ide: $CHANNEL$ · az egyetlen bekapcsolt, előbb kapcsolj be egy másikat",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "ez a válasz ide megy: $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "nincs ebben a válaszban, csak ide megy: $CHANNEL$ · esc megszakítja a választ",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ nincs összekötve · kattints az összekötéshez",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "küldés ide: $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "küldés ide"
+  },
+  "mc_set_h_send_next": {
+    "message": "küldés a lap következő csatornájára (az írómezőben)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "csatorna be- vagy kikapcsolása küldési célként (az írómezőben)"
+  },
+  "mc_send_leg_failed": {
+    "message": "nem sikerült elküldeni — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "ez a fül több csatornára küld. az alt+t kiválaszt egyet"
   }
 }

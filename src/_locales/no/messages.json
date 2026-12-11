@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "hendelseslinjer fra $1 er skjult. angre i innstillinger › stream-hendelser"
+  },
+  "mc_leg_add": {
+    "message": "legg til en kanal"
+  },
+  "mc_leg_remove": {
+    "message": "fjern denne kanalen"
+  },
+  "mc_leg_full": {
+    "message": "en fane rommer maks $COUNT$ kanaler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "en fane rommer maks $COUNT$ youtube-kanaler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "send til $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "send til $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "svar til @$USER$ i $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "svar til @$USER$ i $CHANNEL$, vanlig linje til $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanaler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "svaret går bare til $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "én kanal blir stående på"
+  },
+  "mc_send_chip_on": {
+    "message": "sender til $CHANNEL$ · klikk for å slå av · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "sender ikke til $CHANNEL$ · klikk for å slå på · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "sender til $CHANNEL$ · den eneste som er på, slå på en annen først",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "dette svaret går til $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "ikke med i dette svaret, det går bare til $CHANNEL$ · esc avbryter svaret",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ er ikke koblet · klikk for å koble",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "sender til $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "send til"
+  },
+  "mc_set_h_send_next": {
+    "message": "send til neste kanal i denne fanen (i skrivefeltet)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "slå den kanalen på eller av som sendemål (i skrivefeltet)"
+  },
+  "mc_send_leg_failed": {
+    "message": "kunne ikke sende — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "denne fanen sender til flere kanaler. alt+t velger én"
   }
 }

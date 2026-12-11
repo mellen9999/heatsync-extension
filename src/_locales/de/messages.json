@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "ereigniszeilen von $1 sind ausgeblendet. rückgängig in den einstellungen › Stream-Events"
+  },
+  "mc_leg_add": {
+    "message": "kanal hinzufügen"
+  },
+  "mc_leg_remove": {
+    "message": "diesen kanal entfernen"
+  },
+  "mc_leg_full": {
+    "message": "ein tab fasst höchstens $COUNT$ kanäle",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "ein tab fasst höchstens $COUNT$ youtube-kanäle",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "an $TO$ senden",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "senden an $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "antwort an @$USER$ in $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "antwort an @$USER$ in $CHANNEL$, normale zeile an $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanäle",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "antwort geht nur an $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "ein kanal bleibt an"
+  },
+  "mc_send_chip_on": {
+    "message": "sendet an $CHANNEL$ · klicken zum ausschalten · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "sendet nicht an $CHANNEL$ · klicken zum einschalten · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "sendet an $CHANNEL$ · der einzige, der an ist, schalte zuerst einen anderen ein",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "diese antwort geht an $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "nicht in dieser antwort, sie geht nur an $CHANNEL$ · esc bricht die antwort ab",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ ist nicht verknüpft · klicken zum verknüpfen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "sendet an $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "senden an"
+  },
+  "mc_set_h_send_next": {
+    "message": "an den nächsten kanal dieses tabs senden (im eingabefeld)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "diesen kanal als sendeziel ein- oder ausschalten (im eingabefeld)"
+  },
+  "mc_send_leg_failed": {
+    "message": "konnte nicht senden — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "dieser tab sendet an mehrere kanäle. alt+t wählt einen"
   }
 }

@@ -1024,6 +1024,8 @@ const _SET_HELP_CHAT = [
   ['alt 1-9', 'mc_set_h_nth_tab'],
   ['alt [ ]', 'mc_set_h_tab_cycle'],
   ['alt r', 'mc_set_h_rows'],
+  ['alt t', 'mc_set_h_send_next'],
+  ['alt shift 1-6', 'mc_set_h_send_switch'],
   ['? ctrl / f1', 'mc_set_h_this_help'],
 ]
 // row mode (row-mode.js): the keys once you are in it

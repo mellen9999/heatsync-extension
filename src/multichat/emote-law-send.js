@@ -165,7 +165,8 @@ function lawJoin(a, b) {
 /**
  * Everything a send reads against.
  * @param {object} p
- * @param {{twitch?:string,kick?:string,youtube?:string}} p.legs the cache key of each platform this send reaches, in send order
+ * @param {{twitch?:string|string[],kick?:string|string[],youtube?:string|string[]}} p.legs the cache key of each platform this send reaches, in send order (a tab sending to
+ *   several channels of one platform names them all: each is its own room)
  * @param {Map} p.mine        your own set (inventory + the platform emotes you can use)
  * @param {Map} p.globals
  * @param {object} p.caches   channel caches by key
@@ -175,11 +176,12 @@ function lawJoin(a, b) {
 function lawSendCtx({ legs, mine, globals, caches, picks, follower = true }) {
   const rooms = []
   for (const platform of ['twitch', 'kick', 'youtube']) {
-    const key = legs?.[platform]
-    if (!key) continue
-    // the room of THIS platform inside the channel's set: a kick leg never ships twitch's emote
-    const set = channelRoomNames(caches[key] || caches[String(key).toLowerCase()], platform)
-    rooms.push({ platform, channel: key, loaded: !!set, names: lawView(set) })
+    for (const key of [legs?.[platform]].flat()) {
+      if (!key) continue
+      // the room of THIS platform inside the channel's set: a kick leg never ships twitch's emote
+      const set = channelRoomNames(caches[key] || caches[String(key).toLowerCase()], platform)
+      rooms.push({ platform, channel: key, loaded: !!set, names: lawView(set) })
+    }
   }
   const held = picks && (picks.picked.size || picks.remote.size) ? new Map([...picks.remote, ...picks.picked]) : null
   return {
@@ -192,7 +194,7 @@ function lawSendCtx({ legs, mine, globals, caches, picks, follower = true }) {
         // a twitch room's follower emotes are yours in that room alone (emote-follower.js)
         twitch: lawJoin(
           lawView(mine, (e) => e.source === 'twitch'),
-          follower ? lawView(followerEmotesOf(legs?.twitch)) : null,
+          follower ? lawView(followerEmotesOf([legs?.twitch].flat()[0])) : null,
         ),
         kick: lawView(mine, (e) => e.source === 'kick'),
       },
@@ -230,6 +232,8 @@ function lawOpenLegs() {
   }
   if (!ch) return {}
   const st = sendLegsOf(ch, replyLegOf(replyState))
+  // a tab with extra channels: every channel the line goes to is a room of its own
+  if (ch.more?.length) return tabSendRooms(tabPickSendLegs(ch, st))
   return {
     twitch: ch.twitch && st.twitch ? ch.twitch : '',
     kick: ch.kick && st.kick ? ch.kick : '',
@@ -351,7 +355,7 @@ function lawChip(word, legs) {
  * ones your own row cannot read back from the room or your set, so the echo is handed them. `used`
  * is every emote the line carries, by name and picture: what a send counts as used (lawNoteSent).
  * `chosen` is the picks a recall of this line brings back (sent-history.js).
- * @returns {{wire:object, refs:object|undefined, picked:string[]|undefined, used:Array<{name:string,url:string}>, chosen:Array<[string, object]>|undefined, draft:object}}
+ * @returns {{wire:object, legWire:Record<string,string>, refs:object|undefined, picked:string[]|undefined, used:Array<{name:string,url:string}>, chosen:Array<[string, object]>|undefined, draft:object}}
  */
 function lawShip(text, legs, box) {
   const held = draftPicks(box)
@@ -409,7 +413,15 @@ function lawShip(text, legs, box) {
     )
   // draft: the picks this line shipped with, so the same line can be shipped again after the box is clear (a handoff to
   // the next leg when the first answers "not logged in")
-  return { wire: sent.wire, refs, picked, used, chosen, draft: { picked: shown ?? held.picked, remote: held.remote } }
+  return {
+    wire: sent.wire,
+    legWire: sent.legWire,
+    refs,
+    picked,
+    used,
+    chosen,
+    draft: { picked: shown ?? held.picked, remote: held.remote },
+  }
 }
 
 /**

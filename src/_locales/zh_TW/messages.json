@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "已隱藏 $1 的事件列。可在設定 › 實況事件中復原"
+  },
+  "mc_leg_add": {
+    "message": "新增頻道"
+  },
+  "mc_leg_remove": {
+    "message": "移除此頻道"
+  },
+  "mc_leg_full": {
+    "message": "一個分頁最多 $COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "一個分頁最多 $COUNT$ 個 youtube 頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "傳送到 $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "傳送到 $COUNT$:$NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "在 $CHANNEL$ 回覆 @$USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "在 $CHANNEL$ 回覆 @$USER$,一般訊息傳到 $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "回覆只傳到 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "至少保留一個頻道開啟"
+  },
+  "mc_send_chip_on": {
+    "message": "正在傳送到 $CHANNEL$ · 點擊關閉 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "不傳送到 $CHANNEL$ · 點擊開啟 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "正在傳送到 $CHANNEL$ · 這是唯一開啟的,請先開啟另一個",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "這則回覆傳到 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "不在這則回覆裡,它只傳到 $CHANNEL$ · esc 取消回覆",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ 未綁定 · 點擊綁定",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "正在傳送到 $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "傳送到"
+  },
+  "mc_set_h_send_next": {
+    "message": "傳送到此分頁的下一個頻道(在輸入框中)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "開啟或關閉該頻道作為傳送目標(在輸入框中)"
+  },
+  "mc_send_leg_failed": {
+    "message": "無法傳送 — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "此分頁會傳送到多個頻道。按 alt+t 選擇一個"
   }
 }

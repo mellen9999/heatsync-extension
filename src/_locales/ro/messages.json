@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "rândurile de evenimente de la $1 sunt ascunse. anulează în setări › evenimente stream"
+  },
+  "mc_leg_add": {
+    "message": "adaugă un canal"
+  },
+  "mc_leg_remove": {
+    "message": "elimină acest canal"
+  },
+  "mc_leg_full": {
+    "message": "o filă poate avea cel mult $COUNT$ canale",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "o filă poate avea cel mult $COUNT$ canale youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "trimite la $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "trimite la $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "răspunde lui @$USER$ în $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "răspunde lui @$USER$ în $CHANNEL$, linie simplă la $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ canale",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "răspunsul merge doar la $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "un canal rămâne pornit"
+  },
+  "mc_send_chip_on": {
+    "message": "se trimite la $CHANNEL$ · click pentru oprire · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "nu se trimite la $CHANNEL$ · click pentru pornire · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "se trimite la $CHANNEL$ · singurul pornit, pornește întâi altul",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "acest răspuns merge la $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "nu e în acest răspuns, merge doar la $CHANNEL$ · esc anulează răspunsul",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ nu e conectat · click pentru conectare",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "se trimite către $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "trimite la"
+  },
+  "mc_set_h_send_next": {
+    "message": "trimite la următorul canal al acestui tab (în caseta de scris)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "pornește sau oprește acel canal ca țintă de trimitere (în caseta de scris)"
+  },
+  "mc_send_leg_failed": {
+    "message": "nu s-a trimis — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "această filă trimite către mai multe canale. alt+t alege unul"
   }
 }

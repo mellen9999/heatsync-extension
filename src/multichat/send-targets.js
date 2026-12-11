@@ -115,7 +115,12 @@ function liveLegsOf(ch) {
 /** the send leg a reply answers ('twitch' | 'kick' | 'youtube'), '' when this is no reply */
 function replyLegOf(rs) {
   const p = rs?.platform || ''
-  return /^(youtube|yt)$/.test(p) ? 'youtube' : p
+  const leg = /^(youtube|yt)$/.test(p) ? 'youtube' : p
+  // a twitch row names no platform (its channel alone says where it came from)
+  if ((!leg && !rs?.channel) || typeof tabReplyLegId !== 'function') return leg
+  // in a tab holding extra channels the line answered came from ONE of them: its leg id
+  const ch = typeof config === 'undefined' ? null : config.channels?.find((c) => c.id === currentTab)
+  return ch?.more?.length ? tabReplyLegId(ch, rs) : leg
 }
 
 /** true when a tab has made a choice of its own (some joined leg is `true`), so its default does not apply */
@@ -341,7 +346,7 @@ function ytReplyText(text, replyAuthor) {
  */
 function replyAsideLeg(resolved, linkedPlatforms, replyTo) {
   return replyTo &&
-    SEND_LEGS.includes(/** @type {any} */ (replyTo)) &&
+    SEND_LEGS.includes(/** @type {any} */ (platformOfSendLeg(replyTo))) &&
     linkedPlatforms?.[replyTo] &&
     !resolved?.[replyTo]
     ? replyTo

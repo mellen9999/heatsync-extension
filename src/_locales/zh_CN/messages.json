@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "已隐藏 $1 的事件行。可在设置 › 直播事件中撤销"
+  },
+  "mc_leg_add": {
+    "message": "添加频道"
+  },
+  "mc_leg_remove": {
+    "message": "移除此频道"
+  },
+  "mc_leg_full": {
+    "message": "一个标签页最多 $COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "一个标签页最多 $COUNT$ 个 youtube 频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "发送到 $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "发送到 $COUNT$:$NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "在 $CHANNEL$ 回复 @$USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "在 $CHANNEL$ 回复 @$USER$,普通消息发到 $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "回复只发到 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "至少保留一个频道开启"
+  },
+  "mc_send_chip_on": {
+    "message": "正在发送到 $CHANNEL$ · 点击关闭 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "不发送到 $CHANNEL$ · 点击开启 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "正在发送到 $CHANNEL$ · 这是唯一开启的,请先开启另一个",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "这条回复发到 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "不在这条回复里,它只发到 $CHANNEL$ · esc 取消回复",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ 未绑定 · 点击绑定",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "正在发送到 $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "发送到"
+  },
+  "mc_set_h_send_next": {
+    "message": "发送到此标签页的下一个频道(在输入框中)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "开启或关闭该频道作为发送目标(在输入框中)"
+  },
+  "mc_send_leg_failed": {
+    "message": "无法发送 — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "此标签会发送到多个频道。按 alt+t 选择一个"
   }
 }

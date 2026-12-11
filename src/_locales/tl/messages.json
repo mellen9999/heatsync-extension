@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "nakatago ang mga event line mula sa $1. i-undo sa settings › mga stream event"
+  },
+  "mc_leg_add": {
+    "message": "magdagdag ng channel"
+  },
+  "mc_leg_remove": {
+    "message": "alisin ang channel na ito"
+  },
+  "mc_leg_full": {
+    "message": "hanggang $COUNT$ channel ang kasya sa isang tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "hanggang $COUNT$ youtube channel ang kasya sa isang tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "ipadala sa $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "ipadala sa $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "sagot kay @$USER$ sa $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "sagot kay @$USER$ sa $CHANNEL$, karaniwang linya sa $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "ang sagot ay sa $CHANNEL$ lang",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "may isang channel na mananatiling bukas"
+  },
+  "mc_send_chip_on": {
+    "message": "nagpapadala sa $CHANNEL$ · i-click para patayin · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "hindi nagpapadala sa $CHANNEL$ · i-click para buksan · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "nagpapadala sa $CHANNEL$ · ito lang ang bukas, magbukas muna ng iba",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "ang sagot na ito ay sa $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "wala sa sagot na ito, sa $CHANNEL$ lang ito pupunta · esc para kanselahin ang sagot",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "hindi naka-link ang $CHANNEL$ · i-click para i-link",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "nagpapadala sa $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "ipadala sa"
+  },
+  "mc_set_h_send_next": {
+    "message": "ipadala sa susunod na channel ng tab na ito (sa kahon ng pagsulat)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "buksan o patayin ang channel na iyon bilang padadalhan (sa kahon ng pagsulat)"
+  },
+  "mc_send_leg_failed": {
+    "message": "hindi naipadala — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "ang tab na ito ay nagpapadala sa ilang channel. pinipili ng alt+t ang isa"
   }
 }

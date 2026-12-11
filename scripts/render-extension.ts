@@ -47,6 +47,7 @@ import { signedOutCheck } from './render/signed-out'
 import { simulcastModCheck } from './render/simulcast-mod'
 import { soundCheck } from './render/sounds'
 import { tabCompleteCheck } from './render/tab-complete'
+import { tabLegsCheck } from './render/tab-legs'
 import { tourCheck } from './render/tour'
 import { twitchIrcCheck } from './render/twitch-send'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
@@ -116,6 +117,8 @@ try {
   // the OFF one — hide — did not exist in the overlay until today.
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: true, full: true }))
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: false, full: false }))
+  // a tab holding two twitch channels: the strip, the tiles, the default target, a reply to one channel
+  await section('tabLegsCheck', () => tabLegsCheck())
 
   // ── the other two send paths ─────────────────────────────────────────────
   // Three platforms, three completely different transports. Twitch is a socket

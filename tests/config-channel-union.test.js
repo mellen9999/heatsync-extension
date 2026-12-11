@@ -96,6 +96,40 @@ describe('saveConfig cross-tab channel union', () => {
   })
 })
 
+describe("a tab's extra channels through the union", () => {
+  const key1 = 'twitch:xqc'
+  test("another tab's extras are taken by a tab that has no list of its own", async () => {
+    const out = await run({
+      mine: [{ id: 'xqc', platform: 'twitch' }],
+      theirs: [{ id: 'xqc', platform: 'twitch', more: [{ twitch: 'poke' }] }],
+      lastPersisted: new Set([key1]),
+    })
+    expect(out[0].more).toEqual([{ twitch: 'poke' }])
+  })
+  test('a list we hold stays ours, an empty one (extras removed on purpose) included', async () => {
+    const out = await run({
+      mine: [{ id: 'xqc', platform: 'twitch', more: [] }],
+      theirs: [{ id: 'xqc', platform: 'twitch', more: [{ twitch: 'poke' }] }],
+      lastPersisted: new Set([key1]),
+    })
+    expect(out[0].more).toEqual([])
+    const kept = await run({
+      mine: [{ id: 'xqc', platform: 'twitch', more: [{ kick: 'a' }] }],
+      theirs: [{ id: 'xqc', platform: 'twitch', more: [{ twitch: 'poke' }] }],
+      lastPersisted: new Set([key1]),
+    })
+    expect(kept[0].more).toEqual([{ kick: 'a' }])
+  })
+  test('a tab nobody gave extras keeps none', async () => {
+    const out = await run({
+      mine: [{ id: 'xqc', platform: 'twitch' }],
+      theirs: [{ id: 'xqc', platform: 'twitch' }],
+      lastPersisted: new Set([key1]),
+    })
+    expect('more' in out[0]).toBe(false)
+  })
+})
+
 describe('what the tab knew before its first write', () => {
   // _rememberPersisted lifted with its key: the snapshot loadConfig / onChanged take
   const remember = new Function(

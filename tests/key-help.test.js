@@ -61,6 +61,8 @@ describe('the help pane', () => {
       ['alt 1-9', 'go to that tab'],
       ['alt [ ]', 'previous / next tab'],
       ['alt r', 'row mode'],
+      ['alt t', 'send to the next channel of this tab (in the composer)'],
+      ['alt shift 1-6', 'switch that channel on or off as a send target (in the composer)'],
       ['? ctrl / f1', 'this help'],
     ])
   })

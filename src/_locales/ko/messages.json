@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "$1의 이벤트 줄을 숨겼습니다. 설정 › 스트림 이벤트에서 되돌릴 수 있습니다"
+  },
+  "mc_leg_add": {
+    "message": "채널 추가"
+  },
+  "mc_leg_remove": {
+    "message": "이 채널 제거"
+  },
+  "mc_leg_full": {
+    "message": "탭 하나에 채널은 최대 $COUNT$개입니다",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "탭 하나에 youtube 채널은 최대 $COUNT$개입니다",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "$TO$에 보내기",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "$COUNT$ 으로 전송: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "$CHANNEL$ 에서 @$USER$ 에게 답장",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "$CHANNEL$ 에서 @$USER$ 에게 답장, 일반 줄은 $REST$ 으로",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "채널 $COUNT$ 개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "답장은 $CHANNEL$ 으로만 갑니다",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "채널 하나는 켜둡니다"
+  },
+  "mc_send_chip_on": {
+    "message": "$CHANNEL$ 으로 전송 중 · 클릭하면 끔 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "$CHANNEL$ 으로 전송 안 함 · 클릭하면 켬 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "$CHANNEL$ 으로 전송 중 · 켜진 건 이것뿐, 먼저 다른 걸 켜세요",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "이 답장은 $CHANNEL$ 으로 갑니다",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "이 답장에는 없음, $CHANNEL$ 으로만 갑니다 · esc 로 답장 취소",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ 이(가) 연결되지 않았습니다 · 클릭해서 연결",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "$LEG$ 로 보내는 중",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "보낼 곳"
+  },
+  "mc_set_h_send_next": {
+    "message": "이 탭의 다음 채널로 전송 (입력창에서)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "그 채널을 전송 대상으로 켜거나 끔 (입력창에서)"
+  },
+  "mc_send_leg_failed": {
+    "message": "보내지 못했어 — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "이 탭은 여러 채널로 보냅니다. alt+t 로 하나를 고르세요"
   }
 }

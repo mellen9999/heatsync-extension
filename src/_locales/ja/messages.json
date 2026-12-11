@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "$1 のイベント行を非表示にしました。設定 › 配信イベント で戻せます"
+  },
+  "mc_leg_add": {
+    "message": "チャンネルを追加"
+  },
+  "mc_leg_remove": {
+    "message": "このチャンネルを外す"
+  },
+  "mc_leg_full": {
+    "message": "1つのタブには最大$COUNT$チャンネルまで",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "1つのタブにはyoutubeを最大$COUNT$チャンネルまで",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "$TO$に送信",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "$COUNT$ に送信: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "$CHANNEL$ で @$USER$ に返信",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "$CHANNEL$ で @$USER$ に返信、通常の行を $REST$ に",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "返信は $CHANNEL$ だけに届きます",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "チャンネルを 1 つはオンのままにします"
+  },
+  "mc_send_chip_on": {
+    "message": "$CHANNEL$ に送信中 · クリックでオフ · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "$CHANNEL$ には送信しない · クリックでオン · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "$CHANNEL$ に送信中 · オンは 1 つだけ、先に別のをオンに",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "この返信は $CHANNEL$ に届きます",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "この返信には含まれません。$CHANNEL$ だけに届きます · esc で返信を取り消し",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ は未連携です · クリックで連携",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "$LEG$ に送信中",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "送信先"
+  },
+  "mc_set_h_send_next": {
+    "message": "このタブの次のチャンネルに送信(入力欄で)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "そのチャンネルを送信先としてオンまたはオフ(入力欄で)"
+  },
+  "mc_send_leg_failed": {
+    "message": "送信できなかった — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "このタブは複数のチャンネルに送信します。alt+t で1つ選択"
   }
 }

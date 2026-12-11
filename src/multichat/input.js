@@ -1234,6 +1234,7 @@ function createInputBar() {
     : `<input type="text" id="hs-mc-input" placeholder="${t('mc_input_send_message')}" autocomplete="off" spellcheck="${hsSpellcheckOn()}">`
 
   bar.innerHTML = `
+    <div id="hs-mc-send-strip" hidden></div>
     <span id="hs-mc-send-tag" hidden></span>
     ${inputHtml}
     <input type="file" id="hs-mc-attach-input" accept="image/*,video/*" hidden>
@@ -2483,7 +2484,7 @@ async function hsBlockFromMenu(username, platform) {
 // mention/profile/copy follow; own feed posts append edit/delete.
 // Right-click mod action — single platform (the clicked message's), targeting
 // the login. Delete gets a bespoke toast; the rest use the shared combined one.
-async function _ctxMod(action, channel, platform, target, msgId, durationSec, label) {
+async function _ctxMod(action, channel, platform, target, msgId, durationSec, label, ytFeed) {
   // Logged-out Twitch: the GQL channel-id resolve fails and mislabels the
   // result "<action> failed: channel not found". Surface plain-send's sticky
   // not-logged-in cue instead (same check as the slash-command dispatch).
@@ -2496,7 +2497,7 @@ async function _ctxMod(action, channel, platform, target, msgId, durationSec, la
       return
     }
   }
-  const r = await dispatchModAction({ channel, platform, action, target, durationSec, msgId })
+  const r = await dispatchModAction({ channel, platform, action, target, durationSec, msgId, ytFeed })
   if (action === 'delete') {
     const dresp = r?.tResp || r?.kResp || r?.yResp
     // yt's codes are machine strings — "delete failed: message_not_found" is
@@ -2649,7 +2650,9 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     // The channel key for the action + gate: kick slug for kick rows, twitch
     // login otherwise. YT actions are message-scoped (msgId), so any truthy
     // channel just satisfies the gate — the dispatch uses msgId, not the channel.
-    const modCh = isYt ? msgCh || 'yt' : isKick ? entry?.kick || msgCh : entry?.twitch || msgCh
+    // a row of a tab's extra channel is moderated in that channel (the entry holds the primary)
+    const onLeg = !isYt && typeof tabRowOnLeg === 'function' && tabRowOnLeg(entry, msgPlat, msgCh)
+    const modCh = isYt ? msgCh || 'yt' : onLeg ? msgCh : isKick ? entry?.kick || msgCh : entry?.twitch || msgCh
     // the viewer's name is a display name; compare against BOTH the login and the
     // display name so a non-Latin-named mod can't be shown self-mod actions.
     const notSelf =
@@ -2666,22 +2669,25 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
           mod.push({
             label: t('mc_input_delete_msg'),
             danger: true,
-            fn: () => _ctxMod('delete', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_deleted')),
+            fn: () =>
+              _ctxMod('delete', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_deleted'), tabRowYtFeed(msg)),
           })
         mod.push(
           {
             // YouTube's timeout is a fixed-duration hide (no 10m choice).
             label: isYt ? t('mc_input_timeout') : t('mc_input_timeout_10m'),
-            fn: () => _ctxMod('timeout', msgCh, msgPlat, msgLogin, msgId, 600, t('mc_input_timed_out')),
+            fn: () =>
+              _ctxMod('timeout', msgCh, msgPlat, msgLogin, msgId, 600, t('mc_input_timed_out'), tabRowYtFeed(msg)),
           },
           {
             label: t('content_card_ban'),
             danger: true,
-            fn: () => _ctxMod('ban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_banned')),
+            fn: () => _ctxMod('ban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_banned'), tabRowYtFeed(msg)),
           },
           {
             label: t('content_card_unban'),
-            fn: () => _ctxMod('unban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_unbanned')),
+            fn: () =>
+              _ctxMod('unban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_unbanned'), tabRowYtFeed(msg)),
           },
         )
         if (!isKick && !isYt)
@@ -3420,7 +3426,10 @@ function updateInputPlaceholder() {
     // chanName can come back undefined for a half-built channel entry (all four
     // fallbacks empty). The no-channel copy is the honest thing to show then —
     // t() no longer leaks the raw key either way, but don't render "send to #".
-    placeholder = chanName ? t('mc_input_send_channel', [chanName]) : t('mc_input_no_channel')
+    // a tab with extra channels names where the line goes: the channel, "2: a, b", or the one a reply answers
+    placeholder = chanName
+      ? sendStripPlaceholder(ch) || t('mc_input_send_channel', [chanName])
+      : t('mc_input_no_channel')
     if (chanName) placeholder = _composerLoginHint() || placeholder
   }
 
@@ -3465,6 +3474,11 @@ function handleInputKeydown(e) {
 }
 
 function handleInputKeydownInner(e, input) {
+  // alt+t steps the send target to the tab's next channel, alt+shift+1..6 switches that channel's chip (send-strip.js)
+  if (e.altKey && sendStripKey(e)) {
+    e.preventDefault()
+    return
+  }
   // Slash dropdown navigation — intercept before emoji/tab/enter
   if (slashAcState.active) {
     if (e.key === 'ArrowDown') {
@@ -6155,12 +6169,14 @@ function setReplyState(state) {
   indicator.appendChild(label)
   indicator.appendChild(cancel)
   bar.insertBefore(indicator, bar.firstChild)
+  updateInputPlaceholder() // a tab with extra channels says which one the reply goes to
   document.getElementById('hs-mc-input')?.focus()
 }
 
 function clearReplyState() {
   replyState = null
   document.getElementById('hs-mc-reply-indicator')?.remove()
+  if (sendStripTab()) updateInputPlaceholder() // the strip and the words take the channel choice back
   // NO hideInputBar here — sendMessage clears reply state on EVERY send, and
   // the hide nuked composer focus for auto-hide users (focus() can't reach an
   // element inside a hidden bar). The two explicit cancel paths (✕ button,
@@ -6968,13 +6984,20 @@ async function handleSlashCommand(text, input) {
   // so a mod can sanction a user everywhere with one command.
   // currentTab = channel login when on a per-channel tab; on aggregate tabs we
   // can't pick a single channel, so refuse with a useful toast.
-  const _mc = resolveTypedModChannel(
-    currentTab,
-    hostPlatform,
-    typeof getLiveChannel === 'function' ? getLiveChannel() : null,
-    config.channels,
-    MC_TABS.map((x) => x.id),
+  // a tab with extra channels acts in the ONE channel it sends to (alt+t picks it); several chosen is refused
+  const _mc = tabSlashLeg(
+    resolveTypedModChannel(
+      currentTab,
+      hostPlatform,
+      typeof getLiveChannel === 'function' ? getLiveChannel() : null,
+      config.channels,
+      MC_TABS.map((x) => x.id),
+    ),
   )
+  if (!_mc) {
+    showToast(t('mc_slash_leg_many'), 'error')
+    return true
+  }
   const modChannel = _mc.channel
   const _modCh = _mc.entry
   const _twitchModName = _mc.twitch
@@ -8598,8 +8621,8 @@ async function sendMessage(retry) {
   // Resolve platform targets. Anonymous-live (no ch match) falls back to the
   // host platform only. Configured channels (with ch) fan out to every linked
   // platform regardless of the host.
-  const kickSlug = ch?.kick
-  const twitchName = ch?.twitch
+  let kickSlug = ch?.kick
+  let twitchName = ch?.twitch
   const anonLive = currentTab === 'live' && !ch
   // Chatting from the temp tab is the clearest ask to keep it (site parity).
   // Runs only from a leg that really delivered, never on a failed send; the
@@ -8612,14 +8635,16 @@ async function sendMessage(retry) {
     } catch (_) {}
   }
 
-  const ytUrl = ch?.youtube
+  let ytUrl = ch?.youtube
   const isLiveYt = currentTab === 'live' && hostPlatform === 'yt'
 
   // Per-channel sendTargets (edit-channel form, the composer tag). Only applies to configured channels — anonLive
   // has no persisted config to read, so it keeps the unconditional host-platform-only behavior above untouched.
   // A tab sends to ONE joined leg until legs are chosen (send-targets.js, the shared vectors); a reply also goes
   // to the platform of the line it answers.
-  const joinedLegs = { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl }
+  // a tab holding extra channels sends by leg (a channel each); the rest reads the platform's slot it resolves to
+  const legTab = !!ch && tabExtraLegs(ch).length > 0
+  const joinedLegs = legTab ? tabJoinedLegs(ch) : { twitch: !!twitchName, kick: !!kickSlug, youtube: !!ytUrl }
   const answeredLeg = only ? '' : replyLegOf(replyState) // a retry names its legs and answers nothing
   // before the first send of a page the legs that are provably not logged in are found (the platform of a line being
   // answered too), so the default is one you can send on, and a leg signed out earlier comes back the moment you log
@@ -8631,10 +8656,13 @@ async function sendMessage(retry) {
     !(await readyLegsForSend(ch, joinedLegs, answeredLeg))
   )
     return
-  const sendTargets = ch
+  let sendTargets = ch
     ? only
-      ? // a retry names its legs (every joined leg is on, `only` picks among them) and is never skipped
-        resolveSendTargets({ twitch: true, kick: true, youtube: true }, joinedLegs)
+      ? legTab
+        ? // a retry goes where the tab sends now, on the platforms that never confirmed
+          tabRetryLegs(ch, only, sendLegsOf(ch, ''))
+        : // a retry names its legs (every joined leg is on, `only` picks among them) and is never skipped
+          resolveSendTargets({ twitch: true, kick: true, youtube: true }, joinedLegs)
       : // a leg known signed out sits it out quietly; a reply to one steps aside (resolveSendTargets)
         sendLegsOf(ch, answeredLeg)
     : null
@@ -8643,12 +8671,25 @@ async function sendMessage(retry) {
   const asideLeg = ch && sendTargets ? replyAsideLeg(sendTargets, joinedLegs, answeredLeg) : ''
   const reply = asideLeg ? null : replyState
   const typed = text // the sent-lines history keeps what was typed, the wire carries the @name too
+  // the channels of a tab with extras: each platform sends to its first channel on (the slot below), the rest follow it
+  const pick = legTab && sendTargets ? tabPickSendLegs(ch, sendTargets) : null
+  const legsOn = sendTargets
+  if (pick) {
+    sendTargets = { twitch: !!pick.slot.twitch, kick: !!pick.slot.kick, youtube: !!pick.slot.youtube }
+    twitchName = pick.slot.twitch?.value || twitchName
+    kickSlug = pick.slot.kick?.value || kickSlug
+    ytUrl = pick.slot.youtube?.value || ytUrl
+    targetChannel = twitchName || kickSlug || targetChannel
+  }
   if (asideLeg) text = replyMentionText(text, replyState?.user, sendTargets)
   // the one leg an untouched tab chose by default or by a reply (not a chosen leg): when it answers "not logged
   // in", the same line goes to the next joined leg, once
   const defaultLeg =
     ch && !only && !sendLegsChosen(ch.sendTargets, joinedLegs)
-      ? (SEND_LEGS.filter((p) => sendTargets?.[p]).length === 1 && SEND_LEGS.find((p) => sendTargets?.[p])) || null
+      ? (SEND_LEGS.filter((p) => legsOn?.[p]).length === 1 &&
+          !pick?.rest.length &&
+          SEND_LEGS.find((p) => legsOn?.[p])) ||
+        null
       : null
 
   const sendToKick =
@@ -8662,7 +8703,12 @@ async function sendMessage(retry) {
   const ytWanted = (!!ytUrl || isLiveYt) && (!sendTargets || sendTargets.youtube) && (!only || only.has('yt'))
   // Exact stream video id (or '' if not concretely known) — lets background
   // a send reaches youtube through an open tab or the api route, never a window of its own.
-  const ytVideoId = ytWanted ? currentYoutubeVideoId(ytUrl) : ''
+  const ytLegPick = pick?.slot.youtube
+  const ytVideoId = !ytWanted
+    ? ''
+    : ytLegPick && ytLegPick.id !== 'youtube'
+      ? tabYtLegVideoId(ch, ytLegPick) // an extra channel names its own stream, never the tab's
+      : currentYoutubeVideoId(ytUrl)
   // FORT KNOX: only actually fan out to YouTube when we can target the EXACT
   // stream — the Live tab (the sender page IS the stream you're on) or a
   // concrete videoId. A channel tab with a youtube link but no RESOLVED live id
@@ -8710,13 +8756,14 @@ async function sendMessage(retry) {
   const restText = meMatch ? meMatch[1].trim() : text
   const twitchText = meMatch ? `\x01ACTION ${restText}\x01` : text
   // what this line ships, from the emote law, over the room of each leg and the box's own picks
+  const rooms = pick ? tabSendRooms(pick) : null // every channel a tab with extras sends to is a room of its own
   const shipped = lawShip(
     restText,
     {
-      twitch: sendToTwitch ? twitchName || targetChannel : '',
-      kick: sendToKick ? kickSlug || targetChannel : '',
+      twitch: sendToTwitch ? rooms?.twitch || twitchName || targetChannel : '',
+      kick: sendToKick ? rooms?.kick || kickSlug || targetChannel : '',
       // a youtube-only line still has a room: the chip was judged against it (lawOpenLegs)
-      youtube: sendToYoutube ? (ytUrl ? lawYtKey(ytUrl) : targetChannel) : '',
+      youtube: sendToYoutube ? rooms?.youtube || (ytUrl ? lawYtKey(ytUrl) : targetChannel) : '',
     },
     // a handoff: the box is clear, the line's own picks come back with it
     handoff ? retry.box || input : input,
@@ -8757,7 +8804,11 @@ async function sendMessage(retry) {
   // of which relay platform actually echoed back.
   // echoes = one per platform whose chat stream loops the message back, so the
   // dedup entry survives until the last echo (twitch + kick + youtube triple).
-  const _echoCount = (sendToTwitch ? 1 : 0) + (sendToKick ? 1 : 0) + (sendToYoutube ? 1 : 0)
+  // the extra channels a line also goes to: one send each, after the platform's own slot
+  const restLegs = (pick?.rest || []).filter((l) =>
+    l.platform === 'twitch' ? sendToTwitch : l.platform === 'kick' ? sendToKick : sendToYoutube,
+  )
+  const _echoCount = (sendToTwitch ? 1 : 0) + (sendToKick ? 1 : 0) + (sendToYoutube ? 1 : 0) + restLegs.length
   // Badge attribution: prefer "the platform you're viewing FROM" (the host page)
   // — but ONLY when the message actually went there. On a YouTube page sending
   // to a twitch+kick channel (no YT leg), the host badge [Y] is a lie: the
@@ -8902,6 +8953,18 @@ async function sendMessage(retry) {
   const twitchWire = ticketedWire(twitchText, ticket, 'twitch')
   const kickWire = ticketedWire(shipped.wire.kick ?? restText, ticket, 'kick')
   const ytWire = ticketedWire(ytText, ticket, 'youtube')
+  if (restLegs.length)
+    sendRestLegs(restLegs, {
+      ch,
+      restText,
+      twitchWire,
+      ytWire,
+      shipped,
+      ticket,
+      sendId: _sendId,
+      twitchReplyId,
+      targetChannel,
+    })
 
   // --- Kick send path (single, dual, or triple including YT) ---
   if (sendToKick) {
@@ -9151,6 +9214,39 @@ async function sendMessage(retry) {
       }, 1500)
       markPendingFailed(_synthId, 'send_failed')
     })
+}
+
+// The extra channels of a tab a line also goes to, one send each (the platform's own slot has gone the ordinary way).
+// A reply never reaches one: it goes only to the channel of the line it answers (resolveSendTargets). Best effort, as the
+// youtube leg beside twitch is: a refusal says which channel, a signed-out platform says nothing more than it already did.
+function sendRestLegs(
+  legs,
+  { ch, restText, twitchWire, ytWire, shipped, ticket, sendId, twitchReplyId, targetChannel },
+) {
+  const failed = (l, result) => {
+    if (l.platform !== 'youtube' && quietUnlinkedLeg(l.platform, result, targetChannel, true)) return
+    showToast(t('mc_send_leg_failed', [l.channel]), 'error')
+  }
+  for (const l of legs) {
+    if (l.platform === 'twitch') {
+      getTwitchAuthTokenAsync()
+        .then(async ({ token, username }) => {
+          const r = token ? await sendIrcMessage(l.channel, twitchWire, token, twitchReplyId, username) : 'auth_failed'
+          if (r === true) hsTagTwitchSend(restText, l.channel, sendId, lawStored(shipped.refs))
+          else failed(l, r)
+        })
+        .catch(() => failed(l, 'send_failed'))
+    } else if (l.platform === 'kick') {
+      const wire = ticketedWire(shipped.legWire?.[`kick:${l.channel}`] ?? shipped.wire.kick ?? restText, ticket, 'kick')
+      sendKickMessage(l.channel, wire, null, sendId, restText)
+        .then((r) => r === true || failed(l, r))
+        .catch(() => failed(l, 'send_failed'))
+    } else {
+      sendYoutubeMessage(ytWire, tabYtLegVideoId(ch, l))
+        .then((r) => r === true || failed(l, r))
+        .catch(() => failed(l, 'send_failed'))
+    }
+  }
 }
 
 // The server stamps each chat line with the sender's emotes as they stand when it

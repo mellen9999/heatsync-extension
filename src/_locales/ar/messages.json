@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "أسطر أحداث $1 مخفية. للتراجع: الإعدادات › أحداث البث"
+  },
+  "mc_leg_add": {
+    "message": "أضف قناة"
+  },
+  "mc_leg_remove": {
+    "message": "أزل هذه القناة"
+  },
+  "mc_leg_full": {
+    "message": "يتسع التبويب لـ $COUNT$ قنوات كحد أقصى",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "يتسع التبويب لـ $COUNT$ من قنوات youtube كحد أقصى",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "إرسال إلى $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "إرسال إلى $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "رد على @$USER$ في $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "رد على @$USER$ في $CHANNEL$، وسطر عادي إلى $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ قنوات",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "الرد يذهب إلى $CHANNEL$ فقط",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "تبقى قناة واحدة مفعّلة"
+  },
+  "mc_send_chip_on": {
+    "message": "الإرسال إلى $CHANNEL$ · انقر للإيقاف · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "لا يُرسل إلى $CHANNEL$ · انقر للتفعيل · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "الإرسال إلى $CHANNEL$ · القناة الوحيدة المفعّلة، فعّل أخرى أولاً",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "هذا الرد يذهب إلى $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "ليست ضمن هذا الرد، فهو يذهب إلى $CHANNEL$ فقط · esc يلغي الرد",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ غير مربوطة · انقر لربطها",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "الإرسال إلى $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "إرسال إلى"
+  },
+  "mc_set_h_send_next": {
+    "message": "إرسال إلى القناة التالية في هذا التبويب (في مربع الكتابة)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "تفعيل أو إيقاف تلك القناة كهدف إرسال (في مربع الكتابة)"
+  },
+  "mc_send_leg_failed": {
+    "message": "تعذّر الإرسال — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "هذا التبويب يرسل إلى عدة قنوات. اضغط alt+t لاختيار واحدة"
   }
 }

@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "ซ่อนบรรทัดเหตุการณ์จาก $1 แล้ว ยกเลิกได้ที่ตั้งค่า › เหตุการณ์สตรีม"
+  },
+  "mc_leg_add": {
+    "message": "เพิ่มช่อง"
+  },
+  "mc_leg_remove": {
+    "message": "เอาช่องนี้ออก"
+  },
+  "mc_leg_full": {
+    "message": "หนึ่งแท็บมีได้สูงสุด $COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "หนึ่งแท็บมี youtube ได้สูงสุด $COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "ส่งถึง $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "ส่งไป $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "ตอบ @$USER$ ใน $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "ตอบ @$USER$ ใน $CHANNEL$ ส่งบรรทัดปกติไป $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "คำตอบไปที่ $CHANNEL$ เท่านั้น",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "ต้องเปิดไว้อย่างน้อยหนึ่งช่อง"
+  },
+  "mc_send_chip_on": {
+    "message": "กำลังส่งไป $CHANNEL$ · คลิกเพื่อปิด · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "ไม่ส่งไป $CHANNEL$ · คลิกเพื่อเปิด · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "กำลังส่งไป $CHANNEL$ · เปิดอยู่ช่องเดียว เปิดช่องอื่นก่อน",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "คำตอบนี้ไปที่ $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "ไม่อยู่ในคำตอบนี้ ไปที่ $CHANNEL$ เท่านั้น · esc ยกเลิกการตอบ",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ ยังไม่ได้เชื่อมต่อ · คลิกเพื่อเชื่อมต่อ",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "กำลังส่งไปที่ $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "ส่งไปที่"
+  },
+  "mc_set_h_send_next": {
+    "message": "ส่งไปช่องถัดไปของแท็บนี้ (ในช่องพิมพ์)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "เปิดหรือปิดช่องนั้นเป็นปลายทางส่ง (ในช่องพิมพ์)"
+  },
+  "mc_send_leg_failed": {
+    "message": "ส่งไม่ได้ — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "แท็บนี้ส่งไปหลายช่อง กด alt+t เพื่อเลือกหนึ่งช่อง"
   }
 }

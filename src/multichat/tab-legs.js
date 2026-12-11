@@ -169,6 +169,40 @@ function tabRowLegId(ch, m) {
   return tabRowLeg(ch, m)?.key || tabRowPlatform(m)
 }
 
+/** is this row's channel one of the entry tab's EXTRA channels on that platform (so a mod action acts there, not in the primary) */
+function tabRowOnLeg(entry, platform, channel) {
+  const side = platform === 'kick' ? 'kick' : 'twitch'
+  const lc = String(channel || '').toLowerCase()
+  return !!entry && !!lc && tabExtraLegs(entry).some((l) => l.platform === side && l.channel === lc)
+}
+
+/** the youtube feed id a row of an extra youtube channel was read from (its stream's own buffer), '' for any other row */
+function tabRowYtFeed(row) {
+  const key = row?.dataset?.msgLeg
+  if (!key || !key.startsWith('youtube:')) return ''
+  const ch = config.channels.find((c) => c.id === currentTab)
+  const leg = ch && tabExtraLegs(ch).find((l) => l.key === key)
+  return leg ? ytLegId(ch.id, leg.n) : ''
+}
+
+/**
+ * A typed mod command (resolveTypedModChannel's answer) in a tab holding extra channels: it acts in the one channel the
+ * tab sends to, in that channel's platform alone. null = the tab sends to several channels (the command names none).
+ * A tab with no extras, or a youtube channel, keeps the answer as it came.
+ */
+function tabSlashLeg(mc) {
+  const ch = mc?.entry
+  if (!ch || !tabExtraLegs(ch).length) return mc
+  const on = sendLegsOf(ch, '')
+  const legs = tabLegList(ch).filter((l) => on[l.id])
+  if (legs.length > 1) return null
+  const l = legs[0]
+  if (!l || l.platform === 'youtube') return mc
+  return l.platform === 'kick'
+    ? { ...mc, channel: l.channel, twitch: null, kick: l.channel, platform: 'kick' }
+    : { ...mc, channel: l.channel, twitch: l.channel, kick: null, platform: undefined }
+}
+
 /** the id of the leg a reply answers (`replyState`: {platform, channel}), in the tab it is typed in */
 function tabReplyLegId(ch, rs) {
   if (!rs) return ''
@@ -215,7 +249,7 @@ function tabKeepChoice(sendTargets, joined) {
  * (the primary when it is on) is that platform's slot, and any further legs on are `rest`, sent besides it.
  * @param {any} ch the tab
  * @param {Record<string, boolean>} on resolveSendTargets' answer (every joined leg id, on or off)
- * @returns {{slot: Record<string, {id: string, channel: string, value: string}|null>, rest: Array<{id: string, platform: string, channel: string, value: string}>}}
+ * @returns {{slot: Record<string, {id: string, platform: string, channel: string, value: string, n: number}|null>, rest: Array<{id: string, platform: string, channel: string, value: string, n: number}>}}
  */
 function tabPickSendLegs(ch, on) {
   /** @type {Record<string, any>} */
@@ -224,11 +258,51 @@ function tabPickSendLegs(ch, on) {
   for (const l of tabLegList(ch)) {
     if (!on[l.id]) continue
     const value = l.extra ? l.value : l.platform === 'youtube' ? ch.youtube : l.channel
-    const leg = { id: l.id, platform: l.platform, channel: l.channel, value }
+    const leg = { id: l.id, platform: l.platform, channel: l.channel, value, n: l.n }
     if (!slot[l.platform]) slot[l.platform] = leg
     else rest.push(leg)
   }
   return { slot, rest }
+}
+
+/**
+ * The room (emote cache key) of every channel a line goes to, per platform: the slot's first, then the rest of that
+ * platform in the tab's order. One room stays a plain key; none is ''. This is the `legs` of lawShip / lawSendCtx.
+ * @param {{slot: Record<string, any>, rest: any[]}} pick tabPickSendLegs' answer
+ */
+function tabSendRooms(pick) {
+  const key = (l) => (l.platform === 'youtube' ? lawYtKey(l.value) : l.channel)
+  const out = {}
+  for (const p of ['twitch', 'kick', 'youtube']) {
+    const rooms = [pick.slot[p], ...pick.rest.filter((l) => l.platform === p)].filter(Boolean).map(key).filter(Boolean)
+    out[p] = rooms.length > 1 ? rooms : rooms[0] || ''
+  }
+  return out
+}
+
+/**
+ * A retry names platforms (the legs that never confirmed); with extra channels it goes where the tab sends now on
+ * those platforms, and a platform it sends nowhere on now goes to its primary.
+ * @param {any} ch the tab
+ * @param {Set<string>} only the platforms to send on ('yt' is youtube)
+ * @param {Record<string, boolean>} now sendLegsOf(ch): the legs the tab sends to now
+ * @returns {Record<string, boolean>} every joined leg id, on or off
+ */
+function tabRetryLegs(ch, only, now) {
+  const want = new Set([...only].map((p) => (p === 'yt' ? 'youtube' : p)))
+  /** @type {Record<string, boolean>} */
+  const out = { twitch: false, kick: false, youtube: false }
+  const legs = tabLegList(ch)
+  for (const l of legs) out[l.id] = want.has(l.platform) && !!now[l.id]
+  for (const p of want)
+    if (!legs.some((l) => l.platform === p && out[l.id]) && legs.some((l) => l.id === p)) out[p] = true
+  return out
+}
+
+/** the video id a send to an extra youtube channel names: its own stream's, as its feed learned it (never the tab's) */
+function tabYtLegVideoId(ch, leg) {
+  const vid = typeof youtubeLinks !== 'undefined' ? youtubeLinks.get(ytLegId(ch.id, leg.n))?.videoId : ''
+  return /^[\w-]{11}$/.test(vid || '') ? vid : extractYoutubeVideoId(leg.value)
 }
 
 /**

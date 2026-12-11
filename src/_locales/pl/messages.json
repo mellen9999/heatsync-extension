@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "wiersze zdarzeń z $1 są ukryte. cofnij w ustawieniach › zdarzenia streamu"
+  },
+  "mc_leg_add": {
+    "message": "dodaj kanał"
+  },
+  "mc_leg_remove": {
+    "message": "usuń ten kanał"
+  },
+  "mc_leg_full": {
+    "message": "karta mieści najwyżej $COUNT$ kanałów",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "karta mieści najwyżej $COUNT$ kanałów youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "wyślij do $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "wyślij do $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "odpowiedz @$USER$ w $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "odpowiedz @$USER$ w $CHANNEL$, zwykła linia do $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanały",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "odpowiedź idzie tylko do $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "jeden kanał zostaje włączony"
+  },
+  "mc_send_chip_on": {
+    "message": "wysyłanie do $CHANNEL$ · kliknij, by wyłączyć · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "nie wysyła do $CHANNEL$ · kliknij, by włączyć · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "wysyłanie do $CHANNEL$ · jedyny włączony, najpierw włącz inny",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "ta odpowiedź idzie do $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "nie ma go w tej odpowiedzi, idzie tylko do $CHANNEL$ · esc anuluje odpowiedź",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ nie jest połączony · kliknij, by połączyć",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "wysyłanie do $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "wyślij do"
+  },
+  "mc_set_h_send_next": {
+    "message": "wyślij do następnego kanału tej karty (w polu pisania)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "włącz lub wyłącz ten kanał jako cel wysyłania (w polu pisania)"
+  },
+  "mc_send_leg_failed": {
+    "message": "nie wysłano — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "ta karta wysyła do kilku kanałów. alt+t wybiera jeden"
   }
 }

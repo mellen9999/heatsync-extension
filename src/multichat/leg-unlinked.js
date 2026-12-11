@@ -88,7 +88,8 @@ async function seedUnlinkedLegs(platforms, loggedOut, loggedIn) {
 function legsSkipFor(ch, answered = '') {
   const joined = { twitch: !!ch?.twitch, kick: !!ch?.kick, youtube: !!ch?.youtube }
   const skip = new Set(unlinkedLegs)
-  if (!joined.twitch || !joined.kick || sendLegsChosen(ch.sendTargets, joined)) return skip
+  if (!joined.twitch || !joined.kick || sendLegsChosen(ch.sendTargets, ch.more?.length ? tabJoinedLegs(ch) : joined))
+    return skip
   if (skip.has('twitch') || linkedLegs.has('kick') || answered === 'kick') return skip
   const twitchIn = linkedLegs.has('twitch') || (typeof getTwitchAuthToken === 'function' && !!getTwitchAuthToken())
   if (twitchIn) skip.add('kick')
@@ -101,12 +102,13 @@ function legsSkipFor(ch, answered = '') {
  * the tag, the counter, the emote law and the send agree.
  * @param {any} ch the channel tab
  * @param {string} [answered] replyLegOf(replyState)
- * @returns {{twitch: boolean, kick: boolean, youtube: boolean}}
+ * @returns {{twitch: boolean, kick: boolean, youtube: boolean} & Record<string, boolean>} a tab with extra channels
+ *   also answers each of them by leg id
  */
 function sendLegsOf(ch, answered = '') {
   return resolveSendTargets(
     ch.sendTargets,
-    { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
+    ch.more?.length ? tabJoinedLegs(ch) : { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube },
     { skip: legsSkipFor(ch, answered), live: liveLegsOf(ch), replyTo: answered || null },
   )
 }
@@ -134,7 +136,7 @@ function legsToAsk(ch, joined, answered = '') {
   if (legs.length < 2) return []
   /** @type {Set<string>} */
   const ask = new Set(sendLegsChosen(ch.sendTargets, joined) ? [] : legs)
-  if (joined[answered]) ask.add(answered)
+  if (joined[answered]) ask.add(platformOfSendLeg(answered))
   return unseededLegs([...ask])
 }
 

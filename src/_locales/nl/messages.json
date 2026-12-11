@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "gebeurtenisregels van $1 zijn verborgen. ongedaan maken in instellingen › streamevents"
+  },
+  "mc_leg_add": {
+    "message": "kanaal toevoegen"
+  },
+  "mc_leg_remove": {
+    "message": "dit kanaal verwijderen"
+  },
+  "mc_leg_full": {
+    "message": "een tab bevat hooguit $COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "een tab bevat hooguit $COUNT$ youtube-kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "stuur naar $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "verstuur naar $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "antwoord aan @$USER$ in $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "antwoord aan @$USER$ in $CHANNEL$, gewone regel naar $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "antwoord gaat alleen naar $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "één kanaal blijft aan"
+  },
+  "mc_send_chip_on": {
+    "message": "verstuurt naar $CHANNEL$ · klik om uit te zetten · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "verstuurt niet naar $CHANNEL$ · klik om aan te zetten · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "verstuurt naar $CHANNEL$ · de enige die aan staat, zet eerst een ander aan",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "dit antwoord gaat naar $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "niet in dit antwoord, het gaat alleen naar $CHANNEL$ · esc annuleert het antwoord",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ is niet gekoppeld · klik om te koppelen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "verzenden naar $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "verstuur naar"
+  },
+  "mc_set_h_send_next": {
+    "message": "verstuur naar het volgende kanaal van dit tabblad (in het invoerveld)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "dat kanaal aan of uit zetten als verstuurdoel (in het invoerveld)"
+  },
+  "mc_send_leg_failed": {
+    "message": "versturen mislukt — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "dit tabblad verstuurt naar meerdere kanalen. alt+t kiest er een"
   }
 }

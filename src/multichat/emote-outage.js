@@ -30,7 +30,8 @@ function openEmoteOutage() {
   const legs = typeof lawOpenLegs === 'function' ? lawOpenLegs() : {}
   const held = new Set()
   for (const [platform, owner] of Object.entries(legs)) {
-    if (owner) for (const p of emoteOutageByRoom.get(emoteOutageKey(platform, owner)) || []) held.add(p)
+    for (const o of [owner].flat())
+      if (o) for (const p of emoteOutageByRoom.get(emoteOutageKey(platform, o)) || []) held.add(p)
   }
   return ['7tv', 'bttv', 'ffz'].filter((p) => held.has(p))
 }

@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "baris peristiwa dari $1 disembunyikan. batalkan di pengaturan › event siaran"
+  },
+  "mc_leg_add": {
+    "message": "tambah kanal"
+  },
+  "mc_leg_remove": {
+    "message": "hapus kanal ini"
+  },
+  "mc_leg_full": {
+    "message": "satu tab maksimal $COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "satu tab maksimal $COUNT$ kanal youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "kirim ke $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "kirim ke $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "balas @$USER$ di $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "balas @$USER$ di $CHANNEL$, baris biasa ke $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "balasan hanya ke $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "satu kanal tetap menyala"
+  },
+  "mc_send_chip_on": {
+    "message": "mengirim ke $CHANNEL$ · klik untuk mematikan · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "tidak mengirim ke $CHANNEL$ · klik untuk menyalakan · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "mengirim ke $CHANNEL$ · satu-satunya yang menyala, nyalakan yang lain dulu",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "balasan ini ke $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "tidak ada di balasan ini, hanya ke $CHANNEL$ · esc membatalkan balasan",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ belum ditautkan · klik untuk menautkan",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "mengirim ke $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "kirim ke"
+  },
+  "mc_set_h_send_next": {
+    "message": "kirim ke kanal berikutnya di tab ini (di kotak ketik)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "nyalakan atau matikan kanal itu sebagai tujuan kirim (di kotak ketik)"
+  },
+  "mc_send_leg_failed": {
+    "message": "tidak bisa kirim — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "tab ini mengirim ke beberapa kanal. alt+t memilih satu"
   }
 }

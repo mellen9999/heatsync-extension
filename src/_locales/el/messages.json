@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "οι γραμμές συμβάντων από $1 κρύφτηκαν. αναίρεση στις ρυθμίσεις › stream events"
+  },
+  "mc_leg_add": {
+    "message": "προσθήκη καναλιού"
+  },
+  "mc_leg_remove": {
+    "message": "αφαίρεση αυτού του καναλιού"
+  },
+  "mc_leg_full": {
+    "message": "μια καρτέλα χωράει έως $COUNT$ κανάλια",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "μια καρτέλα χωράει έως $COUNT$ κανάλια youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "αποστολή στο $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "αποστολή σε $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "απάντηση στον @$USER$ στο $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "απάντηση στον @$USER$ στο $CHANNEL$, απλή γραμμή στο $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ κανάλια",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "η απάντηση πάει μόνο στο $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "ένα κανάλι μένει ενεργό"
+  },
+  "mc_send_chip_on": {
+    "message": "αποστολή στο $CHANNEL$ · κλικ για απενεργοποίηση · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "δεν γίνεται αποστολή στο $CHANNEL$ · κλικ για ενεργοποίηση · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "αποστολή στο $CHANNEL$ · το μόνο ενεργό, ενεργοποίησε πρώτα άλλο",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "αυτή η απάντηση πάει στο $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "δεν είναι σε αυτή την απάντηση, πάει μόνο στο $CHANNEL$ · esc την ακυρώνει",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "το $CHANNEL$ δεν είναι συνδεδεμένο · κλικ για σύνδεση",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "αποστολή σε $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "αποστολή σε"
+  },
+  "mc_set_h_send_next": {
+    "message": "αποστολή στο επόμενο κανάλι αυτής της καρτέλας (στο πεδίο γραφής)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "ενεργοποίηση ή απενεργοποίηση αυτού του καναλιού ως στόχου αποστολής (στο πεδίο γραφής)"
+  },
+  "mc_send_leg_failed": {
+    "message": "δεν στάλθηκε — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "αυτή η καρτέλα στέλνει σε πολλά κανάλια. το alt+t επιλέγει ένα"
   }
 }

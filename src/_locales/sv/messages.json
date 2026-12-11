@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "händelserader från $1 är dolda. ångra i inställningar › streamhändelser"
+  },
+  "mc_leg_add": {
+    "message": "lägg till en kanal"
+  },
+  "mc_leg_remove": {
+    "message": "ta bort den här kanalen"
+  },
+  "mc_leg_full": {
+    "message": "en flik rymmer högst $COUNT$ kanaler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "en flik rymmer högst $COUNT$ youtube-kanaler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "skicka till $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "skicka till $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "svara @$USER$ i $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "svara @$USER$ i $CHANNEL$, vanlig rad till $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanaler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "svaret går bara till $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "en kanal förblir på"
+  },
+  "mc_send_chip_on": {
+    "message": "skickar till $CHANNEL$ · klicka för att stänga av · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "skickar inte till $CHANNEL$ · klicka för att slå på · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "skickar till $CHANNEL$ · den enda som är på, slå på en annan först",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "det här svaret går till $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "inte med i det här svaret, det går bara till $CHANNEL$ · esc avbryter svaret",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ är inte länkad · klicka för att länka",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "skickar till $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "skicka till"
+  },
+  "mc_set_h_send_next": {
+    "message": "skicka till nästa kanal i den här fliken (i skrivfältet)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "slå på eller av den kanalen som sändmål (i skrivfältet)"
+  },
+  "mc_send_leg_failed": {
+    "message": "kunde inte skicka — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "den här fliken skickar till flera kanaler. alt+t väljer en"
   }
 }

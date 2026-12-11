@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "строки событий $1 скрыты. вернуть можно в настройках › события стрима"
+  },
+  "mc_leg_add": {
+    "message": "добавить канал"
+  },
+  "mc_leg_remove": {
+    "message": "убрать этот канал"
+  },
+  "mc_leg_full": {
+    "message": "во вкладке не больше $COUNT$ каналов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "во вкладке не больше $COUNT$ каналов youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "написать в $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "отправить в $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "ответ @$USER$ в $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "ответ @$USER$ в $CHANNEL$, обычная строка в $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "каналов: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "ответ уходит только в $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "один канал остаётся включённым"
+  },
+  "mc_send_chip_on": {
+    "message": "отправка в $CHANNEL$ · клик, чтобы выключить · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "не отправляется в $CHANNEL$ · клик, чтобы включить · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "отправка в $CHANNEL$ · единственный включённый, сначала включи другой",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "этот ответ уходит в $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "не входит в этот ответ, он уходит только в $CHANNEL$ · esc отменяет ответ",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ не привязан · клик, чтобы привязать",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "отправка в $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "отправлять в"
+  },
+  "mc_set_h_send_next": {
+    "message": "отправить в следующий канал этой вкладки (в поле ввода)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "включить или выключить этот канал как цель отправки (в поле ввода)"
+  },
+  "mc_send_leg_failed": {
+    "message": "не отправлено — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "эта вкладка шлёт в несколько каналов. alt+t выбирает один"
   }
 }

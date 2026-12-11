@@ -127,7 +127,7 @@ test('a youtube room is keyed by its handle, with the @ when that is how its set
 
 test('the send names the same youtube room the chip is judged against', () => {
   const INPUT = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
-  expect(INPUT).toContain("youtube: sendToYoutube ? (ytUrl ? lawYtKey(ytUrl) : targetChannel) : '',")
+  expect(INPUT).toContain("youtube: sendToYoutube ? rooms?.youtube || (ytUrl ? lawYtKey(ytUrl) : targetChannel) : '',")
   expect(SRC).toContain("youtube: ch.youtube && st.youtube ? lawYtKey(ch.youtube) : '',")
   expect(SRC).toContain("youtube: hostPlatform === 'yt' ? live : '',")
 })

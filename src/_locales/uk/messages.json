@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "рядки подій $1 приховані. повернути можна в налаштуваннях › події стріму"
+  },
+  "mc_leg_add": {
+    "message": "додати канал"
+  },
+  "mc_leg_remove": {
+    "message": "прибрати цей канал"
+  },
+  "mc_leg_full": {
+    "message": "у вкладці не більше $COUNT$ каналів",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "у вкладці не більше $COUNT$ каналів youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "надіслати в $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "надіслати в $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "відповідь @$USER$ у $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "відповідь @$USER$ у $CHANNEL$, звичайний рядок у $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "каналів: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "відповідь іде лише в $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "один канал лишається ввімкненим"
+  },
+  "mc_send_chip_on": {
+    "message": "надсилання в $CHANNEL$ · клік, щоб вимкнути · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "не надсилається в $CHANNEL$ · клік, щоб ввімкнути · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "надсилання в $CHANNEL$ · єдиний ввімкнений, спершу ввімкни інший",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "ця відповідь іде в $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "немає в цій відповіді, вона іде лише в $CHANNEL$ · esc скасовує відповідь",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ не прив'язано · клік, щоб прив'язати",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "надсилання до $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "надсилати до"
+  },
+  "mc_set_h_send_next": {
+    "message": "надіслати в наступний канал цієї вкладки (у полі вводу)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "ввімкнути або вимкнути цей канал як ціль надсилання (у полі вводу)"
+  },
+  "mc_send_leg_failed": {
+    "message": "не вдалося надіслати — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "ця вкладка шле в кілька каналів. alt+t вибирає один"
   }
 }

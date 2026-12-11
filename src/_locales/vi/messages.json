@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "dòng sự kiện từ $1 đã bị ẩn. hoàn tác trong cài đặt › sự kiện stream"
+  },
+  "mc_leg_add": {
+    "message": "thêm kênh"
+  },
+  "mc_leg_remove": {
+    "message": "gỡ kênh này"
+  },
+  "mc_leg_full": {
+    "message": "một tab chứa tối đa $COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "một tab chứa tối đa $COUNT$ kênh youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "gửi tới $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "gửi tới $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "trả lời @$USER$ trong $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "trả lời @$USER$ trong $CHANNEL$, dòng thường tới $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "câu trả lời chỉ tới $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "một kênh luôn được bật"
+  },
+  "mc_send_chip_on": {
+    "message": "đang gửi tới $CHANNEL$ · bấm để tắt · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "không gửi tới $CHANNEL$ · bấm để bật · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "đang gửi tới $CHANNEL$ · kênh duy nhất đang bật, hãy bật kênh khác trước",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "câu trả lời này tới $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "không nằm trong câu trả lời này, nó chỉ tới $CHANNEL$ · esc hủy câu trả lời",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ chưa được liên kết · bấm để liên kết",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "đang gửi tới $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "gửi tới"
+  },
+  "mc_set_h_send_next": {
+    "message": "gửi tới kênh kế tiếp của tab này (trong ô nhập)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "bật hoặc tắt kênh đó làm nơi gửi (trong ô nhập)"
+  },
+  "mc_send_leg_failed": {
+    "message": "không gửi được — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "tab này gửi tới nhiều kênh. alt+t chọn một kênh"
   }
 }

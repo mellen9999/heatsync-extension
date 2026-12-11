@@ -930,6 +930,8 @@ const MULTICHAT_MODULES = [
   'send-targets.js',
   'tab-legs.js',
   'send-tag.js',
+  'send-strip.js',
+  'edit-legs.js',
   'leg-unlinked.js',
   'stream-tab-light.js',
   'dm-delete.js',

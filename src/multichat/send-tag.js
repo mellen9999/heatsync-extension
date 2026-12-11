@@ -8,9 +8,11 @@
 // reaches. Letters come from sendTagLegs (resolveSendTargets underneath,
 // same as sendMessage). Channel tabs only; nothing elsewhere. DOM setters only.
 function updateSendTag() {
+  updateSendStrip()
   const tag = document.getElementById('hs-mc-send-tag')
   if (!tag) return
-  const ch = quoteState ? null : config.channels.find((c) => c.id === currentTab)
+  // a tab with extra channels has the strip above the box instead: one place says where the line goes
+  const ch = sendStripTab() ? null : quoteState ? null : config.channels.find((c) => c.id === currentTab)
   const linked = ch ? { twitch: !!ch.twitch, kick: !!ch.kick, youtube: !!ch.youtube } : {}
   const legs = ch ? sendTagLegs(ch.sendTargets, linked, legsSkipFor(ch), liveLegsOf(ch)) : []
   tag.textContent = ''

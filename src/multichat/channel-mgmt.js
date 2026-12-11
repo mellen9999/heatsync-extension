@@ -1151,9 +1151,12 @@ function showEditChannelForm(tabId) {
   wrapper.appendChild(twitch.row)
   wrapper.appendChild(kick.row)
   wrapper.appendChild(yt.row)
+  // under each field, the tab's extra channels of that platform and a + to add one (edit-legs.js)
+  const legs = mountEditLegs(ch, { twitch, kick, youtube: yt })
   const showRow = makePlatformFilterRow(ch)
   if (showRow) wrapper.appendChild(showRow)
-  const sendRow = makeSendTargetsRow(ch)
+  // a tab with extra channels chooses its send channels on the strip above the box (send-strip.js), not here
+  const sendRow = tabExtraLegs(ch).length ? null : makeSendTargetsRow(ch)
   if (sendRow) wrapper.appendChild(sendRow)
   const moveRow = makeMoveRow(ch)
   if (moveRow) wrapper.appendChild(moveRow)
@@ -1199,6 +1202,15 @@ function showEditChannelForm(tabId) {
       return
     }
 
+    // the extra channels: each a channel of its platform, none a repeat of a primary (a repeat is dropped, as a sync would)
+    const legsRead = legs.more()
+    if ('bad' in legsRead) {
+      showErr(t('mc_invalid_name'))
+      legsRead.bad.focus()
+      return
+    }
+    const more = hsTabLegs.cleanMore({ twitch: twitchVal, kick: kickVal, youtube: ytVal, more: legsRead.more })
+
     // Part old channels if changed
     const oldTwitch = ch.twitch
     const oldKick = ch.kick
@@ -1232,6 +1244,13 @@ function showEditChannelForm(tabId) {
     ch.twitch = twitchVal
     ch.kick = kickVal
     ch.youtube = ytVal
+    // always an array once the tab has held extras: [] says "none", an absent list would let a sync bring them back
+    const moreWas = JSON.stringify(ch.more || [])
+    if (more.length || Array.isArray(ch.more)) ch.more = more
+    if (JSON.stringify(ch.more || []) !== moreWas) _dropTabCache(tabId) // its rows now come from other channels too
+    // the send choice keeps to the channels the tab still has (a channel that left takes its place in it with it)
+    ch.sendTargets = tabKeepChoice(ch.sendTargets, tabJoinedLegs(ch))
+    if (!ch.sendTargets) delete ch.sendTargets
     // a kick leg typed into the form is asked for, not guessed (shared/kick-leg.vectors.json)
     if (!kickVal) delete ch.kickExplicit
     else if (kickVal !== oldKick) ch.kickExplicit = true

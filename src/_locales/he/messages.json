@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "שורות האירועים מ-$1 מוסתרות. ביטול בהגדרות › אירועי סטרים"
+  },
+  "mc_leg_add": {
+    "message": "הוסף ערוץ"
+  },
+  "mc_leg_remove": {
+    "message": "הסר את הערוץ הזה"
+  },
+  "mc_leg_full": {
+    "message": "לשונית מחזיקה עד $COUNT$ ערוצים",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "לשונית מחזיקה עד $COUNT$ ערוצי youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "שליחה אל $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "שליחה אל $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "תשובה ל-@$USER$ ב-$CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "תשובה ל-@$USER$ ב-$CHANNEL$, שורה רגילה אל $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ ערוצים",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "התשובה הולכת רק אל $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "ערוץ אחד נשאר פעיל"
+  },
+  "mc_send_chip_on": {
+    "message": "שולח אל $CHANNEL$ · לחיצה לכיבוי · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "לא שולח אל $CHANNEL$ · לחיצה להפעלה · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "שולח אל $CHANNEL$ · היחיד שפעיל, הפעל קודם אחר",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "התשובה הזו הולכת אל $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "לא בתשובה הזו, היא הולכת רק אל $CHANNEL$ · esc מבטל את התשובה",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ לא מקושר · לחיצה לקישור",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "שולח אל $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "שלח אל"
+  },
+  "mc_set_h_send_next": {
+    "message": "שליחה לערוץ הבא של הלשונית (בתיבת הכתיבה)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "הפעלה או כיבוי של הערוץ כיעד שליחה (בתיבת הכתיבה)"
+  },
+  "mc_send_leg_failed": {
+    "message": "לא נשלח — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "הלשונית הזו שולחת לכמה ערוצים. alt+t בוחר אחד"
   }
 }

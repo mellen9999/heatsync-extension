@@ -1,0 +1,193 @@
+import { rmSync } from 'node:fs'
+import { launchWithExtension } from '../lib/chromium'
+import { startMockIrc } from '../lib/mock-irc'
+import { mkTmp } from '../lib/tmp'
+import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
+
+/**
+ * A tab that holds two twitch channels, in a real browser against the BUILT extension, over the mock irc:
+ *
+ *   bun run build.js chrome --minify && bun -e "import {tabLegsCheck} from './scripts/render/tab-legs'; await tabLegsCheck(); process.exit(0)"
+ *
+ *  1. BOTH CHANNELS ARE JOINED, and the tab names them: "+1" on the tab, one chip per channel above the box, each
+ *     wearing the tile of its rows ([T1] [T2]), the first on and the second dim.
+ *  2. A ROW WEARS ITS CHANNEL'S TILE: a line from each channel reads [T1] / [T2].
+ *  3. THE DEFAULT TARGET IS THE PRIMARY ALONE: a line typed goes to the first channel only, and the box says so.
+ *  4. A CHIP SWITCHES A CHANNEL ON: "2 channels" in yellow, the box says "send to 2: a, b", one line goes to each.
+ *  5. A REPLY GOES TO THE CHANNEL OF THE LINE IT ANSWERS, alone: the box says "reply to @bob in side", every chip is
+ *     held, and exactly one line leaves, on that channel.
+ *
+ * OUT=/path keeps the screenshots (default /tmp/claude-1000/legs).
+ */
+const A = 'mainroom'
+const B = 'sideroom'
+const OUT = process.env.OUT || '/tmp/claude-1000/legs'
+
+export async function tabLegsCheck() {
+  console.log('\n── a tab with two twitch channels ──')
+  const irc = startMockIrc()
+  if (!irc) {
+    console.log('  ! SKIPPED — openssl not available; tabs with extra channels are going UNVERIFIED in this run.')
+    return
+  }
+  const { frames, push } = irc
+  const prof = mkTmp('hs-ext-legs-')
+  const c = await launchWithExtension(prof, [
+    '--window-size=1500,900',
+    `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,
+    '--ignore-certificate-errors',
+    '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests',
+  ])
+  try {
+    await c.route('https://heatsync.org/**', (r: any) => r.abort())
+    await c.route('https://kick.com/**', (r: any) => r.abort())
+    await c.route(PLATFORMS[0].glob, (r: any) =>
+      r.fulfill({ status: 200, contentType: 'text/html', body: fixtureHtml(PLATFORMS[0].body) }),
+    )
+    await c.addCookies([
+      { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
+      { name: 'login', value: 'probeuser', domain: '.twitch.tv', path: '/', secure: true },
+    ])
+    let sw = c.serviceWorkers()[0]
+    if (!sw) sw = await c.waitForEvent('serviceworker', { timeout: 20_000 })
+    const id = sw.url().match(/chrome-extension:\/\/([a-p]+)\//)?.[1]
+    if (!id) fail('could not resolve the extension id for the tab legs check')
+    const seed = await c.newPage()
+    await seed.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
+    await seed.evaluate(
+      async ([a, b]: string[]) => {
+        // @ts-ignore — extension page
+        await chrome.storage.local.set({
+          heatsync_multichat: { channels: [{ id: a, twitch: a, kick: '', youtube: '', more: [{ twitch: b }] }] },
+          user_info: { username: 'probeuser' },
+        })
+      },
+      [A, B],
+    )
+    await seed.close()
+
+    const p = await c.newPage()
+    p.on('pageerror', (e: unknown) => errors.push(`tab-legs: ${String(e).slice(0, 300)}`))
+    await p.goto(`https://www.twitch.tv/${A}`, { waitUntil: 'domcontentloaded' })
+    await p.waitForSelector('#hs-mc-input', { timeout: 25_000 })
+    if (!(await until(p, () => frames.some((f) => f.startsWith('PASS oauth:')))))
+      fail(`the authenticated irc connection never handshook (frames: ${JSON.stringify(frames.slice(0, 8))})`)
+
+    // ── 1. both joined, the tab and the strip say so ───────────────────────
+    const joined = await until(p, () => frames.includes(`JOIN #${A}`) && frames.includes(`JOIN #${B}`))
+    if (!joined) fail(`the tab holds two channels but the wire joined: ${JSON.stringify(frames.filter((f) => f.startsWith('JOIN')))}`)
+    ok(`both channels are joined (${A}, ${B})`)
+    await p.waitForSelector('#hs-mc-send-strip:not([hidden]) .hs-mc-send-chip', { timeout: 15_000 })
+    const strip = async () =>
+      p.evaluate(() => {
+        const host = document.getElementById('hs-mc-send-strip')!
+        return {
+          hidden: host.hidden,
+          chips: [...host.querySelectorAll('.hs-mc-send-chip')].map((b) => ({
+            text: (b.textContent || '').trim(),
+            on: b.classList.contains('is-on'),
+            locked: b.classList.contains('is-locked'),
+            tile: b.querySelector('.hs-mc-send-tile')?.textContent || '',
+          })),
+          note: host.querySelector('.hs-mc-send-note')?.textContent || '',
+          many: !!host.querySelector('.hs-mc-send-note.is-many'),
+          tab: [...document.querySelectorAll('#hs-mc-tabbar [data-tab]')].map((t) => (t.textContent || '').trim()),
+          placeholder:
+            (document.getElementById('hs-mc-input') as any)?.dataset.placeholder ||
+            (document.getElementById('hs-mc-input') as HTMLInputElement)?.placeholder ||
+            '',
+          tag: !!document.getElementById('hs-mc-send-tag') && !(document.getElementById('hs-mc-send-tag') as HTMLElement).hidden,
+        }
+      })
+    let s = await strip()
+    if (s.chips.map((x) => x.tile).join() !== '[T1],[T2]') fail(`the chips should wear [T1] [T2]: ${JSON.stringify(s.chips)}`)
+    if (s.chips.map((x) => x.on).join() !== 'true,false') fail(`only the first channel starts on: ${JSON.stringify(s.chips)}`)
+    if (!s.chips[0].text.includes(A) || !s.chips[1].text.includes(B)) fail(`chips name their channels: ${JSON.stringify(s.chips)}`)
+    if (!s.tab.some((t) => /\+1/.test(t))) fail(`the tab title should carry +1: ${JSON.stringify(s.tab)}`)
+    if (s.tag) fail('the [TKY] tag shows beside the strip: one place says where a line goes')
+    ok('the strip shows [T1] on, [T2] dim; the tab reads +1; the old tag steps aside')
+
+    // ── 2. rows wear their channel's tile ──────────────────────────────────
+    push(`@display-name=bob;color=#00FFFF;user-id=900;id=a-1 :bob!b@b.tmi.twitch.tv PRIVMSG #${A} :hello from main\r\n`)
+    push(`@display-name=bob;color=#00FFFF;user-id=900;id=b-1 :bob!b@b.tmi.twitch.tv PRIVMSG #${B} :hello from side\r\n`)
+    await p.waitForSelector('#hs-mc-messages .hs-mc-msg:has-text("hello from side")', { timeout: 15_000 })
+    const rows: Array<{ text: string; mark: string; title: string }> = await p.evaluate(() =>
+      [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].map((r) => ({
+        text: (r.textContent || '').trim(),
+        mark: r.querySelector('.hs-mc-platform-badge')?.textContent?.trim() || '',
+        title: (r.querySelector('.hs-mc-platform-badge') as HTMLElement | null)?.title || '',
+      })),
+    )
+    const rowA = rows.find((r) => r.text.includes('hello from main'))
+    const rowB = rows.find((r) => r.text.includes('hello from side'))
+    if (rowA?.mark !== '[T1]' || rowB?.mark !== '[T2]') fail(`rows should wear [T1] and [T2]: ${JSON.stringify([rowA, rowB])}`)
+    if (!rowB.title.includes(B)) fail(`the tile's hover names its channel: ${JSON.stringify(rowB)}`)
+    ok(`a line from each channel wears its own tile: ${rowA.mark} / ${rowB.mark} (${rowB.title})`)
+    await p.screenshot({ path: `${OUT}/legs-1-default.png` }).catch(() => {})
+
+    // ── 3. the default target is the primary alone ─────────────────────────
+    if (!/send to .*mainroom/.test(s.placeholder) || /sideroom/.test(s.placeholder))
+      fail(`the box should say "send to ${A}": ${JSON.stringify(s.placeholder)}`)
+    // a reply carries its tags in front (@reply-parent-msg-id=...), so the verb is read after them
+    const privmsgs = () => frames.filter((f) => /(^|\s)PRIVMSG /.test(f))
+    const before = privmsgs().length
+    await p.click('#hs-mc-input')
+    await p.keyboard.type('one line')
+    await p.keyboard.press('Enter')
+    await until(p, () => privmsgs().length > before)
+    await p.waitForTimeout(400)
+    const sent1 = privmsgs().slice(before)
+    if (sent1.join() !== `PRIVMSG #${A} :one line`) fail(`the default send goes to the primary alone: ${JSON.stringify(sent1)}`)
+    ok(`a plain line goes to ${A} only: ${JSON.stringify(sent1[0])}`)
+
+    // ── 4. a chip switches the second channel on ───────────────────────────
+    await p.click(`#hs-mc-send-strip .hs-mc-send-chip:nth-of-type(2)`)
+    await until(p, async () => (await strip()).chips[1]?.on === true)
+    s = await strip()
+    if (s.note !== '2 channels' || !s.many) fail(`two on: the note says "2 channels" in yellow: ${JSON.stringify(s)}`)
+    if (!/2: mainroom, sideroom/.test(s.placeholder)) fail(`the box names both: ${JSON.stringify(s.placeholder)}`)
+    const yellow = await p.evaluate(() => getComputedStyle(document.querySelector('.hs-mc-send-note.is-many')!).color)
+    ok(`a chip turns a channel on: "${s.note}", the box reads ${JSON.stringify(s.placeholder)} (note colour ${yellow})`)
+    await p.screenshot({ path: `${OUT}/legs-2-two-on.png` }).catch(() => {})
+    const before2 = privmsgs().length
+    await p.click('#hs-mc-input')
+    await p.keyboard.type('to both')
+    await p.keyboard.press('Enter')
+    await until(p, () => privmsgs().length >= before2 + 2)
+    const sent2 = privmsgs().slice(before2).sort()
+    if (sent2.join('|') !== [`PRIVMSG #${A} :to both`, `PRIVMSG #${B} :to both`].sort().join('|'))
+      fail(`two on: one line to each channel: ${JSON.stringify(sent2)}`)
+    ok('with both on, one line leaves on each channel')
+
+    // ── 5. a reply goes to its row's channel alone ─────────────────────────
+    await p.mouse.move(5, 5)
+    await p.hover('#hs-mc-messages .hs-mc-msg:has-text("hello from side")')
+    await p.waitForSelector('#hs-mc-messages .hs-mc-msg:has-text("hello from side") .hs-mc-hover-reply', { timeout: 6000 })
+    await p.click('#hs-mc-messages .hs-mc-msg:has-text("hello from side") .hs-mc-hover-reply')
+    await p.waitForSelector('#hs-mc-reply-indicator', { timeout: 5000 })
+    if (!(await until(p, async () => /reply to @bob in sideroom/.test((await strip()).placeholder))))
+      fail(`the box should say "reply to @bob in ${B}": ${JSON.stringify(await strip())}`)
+    s = await strip()
+    if (!s.chips.every((x) => x.locked) || s.chips.map((x) => x.on).join() !== 'false,true')
+      fail(`a reply holds the chips and leaves only its channel on: ${JSON.stringify(s.chips)}`)
+    ok(`a reply to a ${B} line: the box reads ${JSON.stringify(s.placeholder)}, the chips are held, only ${B} is on`)
+    await p.screenshot({ path: `${OUT}/legs-3-reply.png` }).catch(() => {})
+    const before3 = privmsgs().length
+    await p.click('#hs-mc-input')
+    await p.keyboard.type('answering side')
+    await p.keyboard.press('Enter')
+    await until(p, () => privmsgs().length > before3)
+    await p.waitForTimeout(500)
+    const sent3 = privmsgs().slice(before3)
+    if (sent3.length !== 1 || !sent3[0].includes(`PRIVMSG #${B} :`) || !sent3[0].includes('answering side'))
+      fail(`a reply goes to its row's channel alone: ${JSON.stringify(sent3)}`)
+    if (!/reply-parent-msg-id=b-1/.test(sent3[0])) fail(`the reply names the line it answers: ${JSON.stringify(sent3[0])}`)
+    ok(`the reply left on ${B} alone, threaded to its line: ${JSON.stringify(sent3[0])}`)
+    await until(p, async () => (await strip()).chips.some((x) => !x.locked))
+    ok('after the send the strip is free again')
+  } finally {
+    irc.stop()
+    await closeContext(c, 'tab legs', prof)
+    rmSync(prof, { recursive: true, force: true })
+  }
+}

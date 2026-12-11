@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "$1 olay satırları gizlendi. ayarlar › yayın etkinlikleri bölümünden geri al"
+  },
+  "mc_leg_add": {
+    "message": "kanal ekle"
+  },
+  "mc_leg_remove": {
+    "message": "bu kanalı kaldır"
+  },
+  "mc_leg_full": {
+    "message": "bir sekmede en fazla $COUNT$ kanal olur",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "bir sekmede en fazla $COUNT$ youtube kanalı olur",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "$TO$ kanalına gönder",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "şuraya gönder $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "@$USER$ kişisine $CHANNEL$ içinde yanıt",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "@$USER$ kişisine $CHANNEL$ içinde yanıt, düz satır $REST$ kanalına",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "yanıt yalnızca $CHANNEL$ kanalına gider",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "bir kanal açık kalır"
+  },
+  "mc_send_chip_on": {
+    "message": "$CHANNEL$ kanalına gönderiliyor · kapatmak için tıkla · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "$CHANNEL$ kanalına gönderilmiyor · açmak için tıkla · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "$CHANNEL$ kanalına gönderiliyor · açık olan tek kanal, önce başka birini aç",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "bu yanıt $CHANNEL$ kanalına gider",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "bu yanıtta yok, yalnızca $CHANNEL$ kanalına gider · esc yanıtı iptal eder",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ bağlı değil · bağlamak için tıkla",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "$LEG$ kanalına gönderiliyor",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "şuraya gönder"
+  },
+  "mc_set_h_send_next": {
+    "message": "bu sekmenin sonraki kanalına gönder (yazma kutusunda)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "o kanalı gönderim hedefi olarak aç veya kapat (yazma kutusunda)"
+  },
+  "mc_send_leg_failed": {
+    "message": "gönderilemedi — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "bu sekme birden çok kanala gönderiyor. alt+t birini seçer"
   }
 }

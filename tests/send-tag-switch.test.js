@@ -28,6 +28,8 @@ function rig(channel) {
     't',
     'legsSkipFor',
     'saveConfig',
+    'updateSendStrip',
+    'sendStripTab',
     `${TARGETS}\nvar currentTab = ${JSON.stringify(channel.id)}\n${UPDATE}\nreturn { updateSendTag }`,
   )
   const api = make(
@@ -39,6 +41,8 @@ function rig(channel) {
     () => {
       saved++
     },
+    () => {}, // the strip of a tab with extra channels: none here
+    () => null,
   )
   api.updateSendTag()
   const tag = d.getElementById('hs-mc-send-tag')

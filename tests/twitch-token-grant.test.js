@@ -260,10 +260,10 @@ describe('the content scripts: the value is asked for by the chat socket and not
       const n = (read(f).match(/getTwitchAuthTokenAsync\(/g) || []).length
       if (n) users[f] = n
     }
-    // input.js: its definition + the two send paths that open the socket.
+    // input.js: its definition + the two send paths that open the socket + the sends to a tab's extra channels.
     // bootstrap.js: two dev-build-only hooks that never ship (__HS_DEV_BUILD__).
     expect(Object.keys(users).sort()).toEqual(['input.js'])
-    expect(users['input.js']).toBe(3)
+    expect(users['input.js']).toBe(4)
   })
 
   test('presence checks use the status call', () => {

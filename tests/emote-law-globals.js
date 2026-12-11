@@ -31,8 +31,10 @@ const big = new Function(
   'getSetting',
   `${BIG}\nreturn { hsReadEmoji, hsBigLine, hsBigRung, hsBigBoxW, hsBigRowOk, hsMarkBigRow }`,
 )(globalThis[LAW_GLOBAL], (k) => globalThis.getSetting?.(k))
-// the youtube feed ids of a tab's extra channels (tab-legs.js): pure, so a harness that carves social.js gets them as globals
+// a tab's extra channels (tab-legs.js): a harness that carves a function out of the bundle (sendMessage, the social.js
+// feed ids) gets the file's own helpers as globals, as the bundle has them. The ones that read the page (config, irc)
+// only do so when called.
 const LEGS = readFileSync(join(ROOT, 'src', 'multichat', 'tab-legs.js'), 'utf8')
-const YT_IDS = LEGS.slice(LEGS.indexOf('const ytLegId ='), LEGS.indexOf('/** what a youtube row of an extra leg'))
-const ytIds = new Function(`${YT_IDS}\nreturn { ytLegId, ytTabOf, ytIsLegId }`)()
-Object.assign(globalThis, { ...ytIds, lawReadCtx, lawReadWord, _acPicKey, ...rooms, ...big })
+const LEG_NAMES = [...LEGS.matchAll(/^(?:async )?function (\w+)|^const (yt\w+|tab\w+) =/gm)].map((m) => m[1] || m[2])
+const tabLegsApi = new Function('hsTabLegs', `${LEGS}\nreturn { ${LEG_NAMES.join(', ')} }`)(globalThis.hsTabLegs)
+Object.assign(globalThis, { ...tabLegsApi, lawReadCtx, lawReadWord, _acPicKey, ...rooms, ...big })

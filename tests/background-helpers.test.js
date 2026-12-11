@@ -1288,6 +1288,52 @@ describe('isValidSyncedChannel', () => {
   })
 })
 
+const { cleanSyncedMore } = new Function(
+  `${extractFn('isValidSyncedChannel')}\n${extractFn('cleanSyncedMore')}\nreturn { cleanSyncedMore }`,
+)()
+
+describe("cleanSyncedMore (a synced tab's extra channels)", () => {
+  test('an absent list stays absent: a tab with no extras gains no key', () => {
+    const ch = { id: 't', twitch: 'a' }
+    expect(cleanSyncedMore(ch)).toBe(ch)
+    expect('more' in cleanSyncedMore(ch)).toBe(false)
+  })
+  test('an empty list is kept: [] is how a removal travels', () => {
+    expect(cleanSyncedMore({ id: 't', twitch: 'a', more: [] }).more).toEqual([])
+  })
+  test('a list of channels round-trips without loss', () => {
+    const more = [
+      { twitch: 'b' },
+      { kick: 'c' },
+      { youtube: '@lofigirl' },
+      { youtube: 'https://www.youtube.com/@x/live' },
+    ]
+    expect(cleanSyncedMore({ id: 't', twitch: 'a', more }).more).toEqual(more)
+  })
+  test('a malformed item, an item naming two platforms and a bad name are left out, the rest stay', () => {
+    const more = [
+      { twitch: 'b' },
+      { twitch: 'b', kick: 'c' },
+      null,
+      'x',
+      [],
+      { kick: 'bad name' },
+      { youtube: 'x\ny' },
+      { tiktok: 'z' },
+      { kick: 'ok' },
+    ]
+    expect(cleanSyncedMore({ id: 't', more }).more).toEqual([{ twitch: 'b' }, { kick: 'ok' }])
+  })
+  test('a `more` that is not a list is dropped', () => {
+    expect('more' in cleanSyncedMore({ id: 't', more: 'twitch:b' })).toBe(false)
+    expect('more' in cleanSyncedMore({ id: 't', more: { twitch: 'b' } })).toBe(false)
+  })
+  test('no more than five extras ride through', () => {
+    const more = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((twitch) => ({ twitch }))
+    expect(cleanSyncedMore({ id: 't', more }).more).toHaveLength(5)
+  })
+})
+
 describe('isStaleConfigRev (M9: a late stale read never lays old tabs back)', () => {
   const isStaleConfigRev = new Function(`${extractFn('isStaleConfigRev')}; return isStaleConfigRev`)()
   test('an older rev than the one applied is dropped; equal or newer applies', () => {

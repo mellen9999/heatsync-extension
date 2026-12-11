@@ -337,6 +337,28 @@
     #hs-mc-send-tag .hs-mc-tag-youtube { color: var(--hs-plat-youtube); }
     #hs-mc-send-tag [data-leg] { cursor: pointer; }
     #hs-mc-send-tag [data-leg]:hover { background: var(--hs-fg); color: var(--hs-bg); }
+    /* the send strip: a square chip per channel of a tab with extra channels, above the box (send-strip.js). On =
+       reverse video (the line goes there), off = dim. More than one on, or a reply held to one channel: the note
+       at the end says so in yellow, underlined */
+    #hs-mc-send-strip { flex: 1 0 100%; order: -1; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; padding: 2px 6px; font-size: 13px; line-height: 18px; background: var(--hs-bg); box-sizing: border-box; }
+    #hs-mc-send-strip[hidden] { display: none; }
+    .hs-mc-send-lead { color: var(--hs-muted); white-space: nowrap; }
+    .hs-mc-send-chip { font: inherit; line-height: 18px; min-height: 22px; max-width: 100%; padding: 1px 6px; border: 1px solid var(--hs-muted); border-radius: 0; background: var(--hs-bg); color: var(--hs-muted); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hs-mc-send-chip.is-on { background: var(--hs-fg); border-color: var(--hs-fg); color: var(--hs-bg); font-weight: 700; }
+    .hs-mc-send-chip.is-locked { cursor: default; }
+    .hs-mc-send-chip.is-unlinked { text-decoration: line-through; }
+    .hs-mc-send-chip:not(.is-locked):hover, .hs-mc-send-chip:not(.is-locked):active { background: var(--hs-fg); border-color: var(--hs-fg); color: var(--hs-bg); }
+    .hs-mc-send-chip:focus-visible { outline: 1px solid var(--hs-fg); outline-offset: 1px; }
+    .hs-mc-send-chip .hs-mc-tag-twitch { color: var(--hs-plat-twitch); }
+    .hs-mc-send-chip .hs-mc-tag-kick { color: var(--hs-plat-kick); }
+    .hs-mc-send-chip .hs-mc-tag-youtube { color: var(--hs-plat-youtube); }
+    .hs-mc-send-chip.is-on .hs-mc-send-tile, .hs-mc-send-chip:not(.is-locked):hover .hs-mc-send-tile { color: inherit; }
+    .hs-mc-send-note { margin-inline-start: auto; font-weight: 700; color: var(--hs-fg); white-space: nowrap; }
+    .hs-mc-send-note.is-many { color: var(--hs-yellow); text-decoration: underline; }
+    /* the edit panel's + and ×: one square knob at the end of a channel row (edit-legs.js) */
+    .hs-mc-leg-btn { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border: 1px solid var(--hs-fg); border-radius: 0; background: var(--hs-bg); color: var(--hs-fg); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+    .hs-mc-leg-btn:hover:not(:disabled), .hs-mc-leg-btn:active:not(:disabled) { background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-mc-leg-btn:disabled { border-color: var(--hs-muted); color: var(--hs-muted); cursor: default; }
     #hs-mc-charcount[data-level="over"] { color: var(--hs-red); }
     #hs-mc-input.over-limit {
       /* text color handled by highlight overlay */

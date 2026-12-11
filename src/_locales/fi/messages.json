@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "kanavan $1 tapahtumarivit on piilotettu. peru asetuksissa › striimitapahtumat"
+  },
+  "mc_leg_add": {
+    "message": "lisää kanava"
+  },
+  "mc_leg_remove": {
+    "message": "poista tämä kanava"
+  },
+  "mc_leg_full": {
+    "message": "välilehdellä voi olla enintään $COUNT$ kanavaa",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "välilehdellä voi olla enintään $COUNT$ youtube-kanavaa",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "lähetä: $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "lähetä: $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "vastaa @$USER$ kanavalla $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "vastaa @$USER$ kanavalla $CHANNEL$, tavallinen rivi kanaville $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanavaa",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "vastaus menee vain kanavalle $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "yksi kanava pysyy päällä"
+  },
+  "mc_send_chip_on": {
+    "message": "lähetetään kanavalle $CHANNEL$ · klikkaa sammuttaaksesi · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "ei lähetetä kanavalle $CHANNEL$ · klikkaa laittaaksesi päälle · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "lähetetään kanavalle $CHANNEL$ · ainoa päällä, laita ensin toinen päälle",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "tämä vastaus menee kanavalle $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "ei mukana tässä vastauksessa, se menee vain kanavalle $CHANNEL$ · esc peruu vastauksen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ ei ole linkitetty · klikkaa linkittääksesi",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "lähetetään kanavalle $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "lähetä kohteeseen"
+  },
+  "mc_set_h_send_next": {
+    "message": "lähetä tämän välilehden seuraavalle kanavalle (kirjoituskentässä)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "laita kanava päälle tai pois lähetyskohteena (kirjoituskentässä)"
+  },
+  "mc_send_leg_failed": {
+    "message": "lähetys ei onnistunut — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "tämä välilehti lähettää useille kanaville. alt+t valitsee yhden"
   }
 }

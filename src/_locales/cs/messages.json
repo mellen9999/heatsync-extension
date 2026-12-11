@@ -7965,5 +7965,172 @@
   },
   "mc_toast_follow_events_hidden": {
     "message": "řádky událostí z $1 jsou skryté. vrátíš je v nastavení › události streamu"
+  },
+  "mc_leg_add": {
+    "message": "přidat kanál"
+  },
+  "mc_leg_remove": {
+    "message": "odebrat tento kanál"
+  },
+  "mc_leg_full": {
+    "message": "karta pojme nejvýš $COUNT$ kanálů",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_leg_yt_full": {
+    "message": "karta pojme nejvýš $COUNT$ kanálů youtube",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to": {
+    "message": "poslat do $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ph_send_to_many": {
+    "message": "odeslat do $COUNT$: $NAMES$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "names": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_in": {
+    "message": "odpověď @$USER$ v $CHANNEL$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_reply_many": {
+    "message": "odpověď @$USER$ v $CHANNEL$, obyčejný řádek do $REST$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      },
+      "channel": {
+        "content": "$2"
+      },
+      "rest": {
+        "content": "$3"
+      }
+    }
+  },
+  "mc_send_many": {
+    "message": "$COUNT$ kanály",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_reply_only": {
+    "message": "odpověď jde jen do $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_one_stays": {
+    "message": "jeden kanál zůstává zapnutý"
+  },
+  "mc_send_chip_on": {
+    "message": "odesílání do $CHANNEL$ · klikni pro vypnutí · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_off": {
+    "message": "neodesílá se do $CHANNEL$ · klikni pro zapnutí · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_only": {
+    "message": "odesílání do $CHANNEL$ · jediný zapnutý, nejdřív zapni jiný",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply": {
+    "message": "tato odpověď jde do $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_reply_off": {
+    "message": "není v této odpovědi, jde jen do $CHANNEL$ · esc odpověď zruší",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_chip_unlinked": {
+    "message": "$CHANNEL$ není propojen · klikni pro propojení",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_target_now": {
+    "message": "odesílám do $LEG$",
+    "placeholders": {
+      "leg": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_send_to_lead": {
+    "message": "poslat na"
+  },
+  "mc_set_h_send_next": {
+    "message": "odeslat do dalšího kanálu této karty (v poli pro psaní)"
+  },
+  "mc_set_h_send_switch": {
+    "message": "zapnout nebo vypnout tento kanál jako cíl odeslání (v poli pro psaní)"
+  },
+  "mc_send_leg_failed": {
+    "message": "nelze odeslat — $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_slash_leg_many": {
+    "message": "tato karta posílá do více kanálů. alt+t vybere jeden"
   }
 }

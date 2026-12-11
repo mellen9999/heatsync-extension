@@ -1390,7 +1390,7 @@
     "message": "automod 队列需要重新绑定 twitch"
   },
   "mc_automod_signin": {
-    "message": "重新登录 heatsync"
+    "message": "需要关联 twitch 的 heatsync 账号"
   },
   "mc_automod_relink_action": {
     "message": "重新绑定"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "在 heatsync.org 设计你自己的名字涂装 · 保存需要 plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "需要关联 twitch 的 heatsync 账号 · 封禁、禁言和删除无需账号也能用"
   }
 }

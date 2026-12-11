@@ -111,7 +111,7 @@ async function openBlockedTerms(login) {
     if (s.view === 'notmod') return note(t('mc_bt_not_mod'))
     if (s.view === 'perm')
       return note(t('mc_bt_need_perm'), btn(t('mc_bt_allow'), allow, 'hs-bt-primary'), btn(t('mc_bt_retry'), load))
-    if (s.view === 'auth') return note(t('mc_automod_signin'), btn(t('mc_bt_retry'), load))
+    if (s.view === 'auth') return note(t('mc_mod_needs_account'), btn(t('mc_bt_retry'), load))
     if (s.view === 'error') return note(t('mc_bt_err'), btn(t('mc_bt_retry'), load))
     if (!rows.length) return note(s.terms.length ? t('mc_bt_no_match') : t('mc_bt_empty'))
     body.replaceChildren(...rows.map(row))

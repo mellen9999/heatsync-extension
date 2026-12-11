@@ -1390,7 +1390,7 @@
     "message": "automod キューには twitch の再連携が必要"
   },
   "mc_automod_signin": {
-    "message": "heatsync に再ログイン"
+    "message": "twitch と連携した heatsync アカウントが必要です"
   },
   "mc_automod_relink_action": {
     "message": "再連携"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "heatsync.org で自分だけのネームペイントを作ろう · 保存には plus が必要"
+  },
+  "mc_mod_needs_account": {
+    "message": "twitch と連携した heatsync アカウントが必要です · ban・timeout・削除はアカウントなしで使えます"
   }
 }

@@ -1390,7 +1390,7 @@
     "message": "опашката на automod иска ново свързване с twitch"
   },
   "mc_automod_signin": {
-    "message": "влез в heatsync отново"
+    "message": "изисква heatsync акаунт, свързан с twitch"
   },
   "mc_automod_relink_action": {
     "message": "свържи пак"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "направи си собствена боя за името в heatsync.org · запазването изисква plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "изисква heatsync акаунт, свързан с twitch · бан, таймаут и изтриване работят и без него"
   }
 }

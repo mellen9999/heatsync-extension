@@ -1390,7 +1390,7 @@
     "message": "תור automod צריך קישור מחדש ל-twitch"
   },
   "mc_automod_signin": {
-    "message": "התחבר ל-heatsync שוב"
+    "message": "דורש חשבון heatsync מקושר ל-twitch"
   },
   "mc_automod_relink_action": {
     "message": "קשר מחדש"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "עצב צבע שם משלך ב-heatsync.org · שמירה דורשת plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "דורש חשבון heatsync מקושר ל-twitch · חסימה, טיימאאוט ומחיקה עובדים גם בלי"
   }
 }

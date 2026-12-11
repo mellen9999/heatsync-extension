@@ -1390,7 +1390,7 @@
     "message": "coada automod cere relegarea twitch"
   },
   "mc_automod_signin": {
-    "message": "conectează-te din nou la heatsync"
+    "message": "are nevoie de un cont heatsync legat de twitch"
   },
   "mc_automod_relink_action": {
     "message": "relegare"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "creează-ți propria culoare de nume pe heatsync.org · salvarea cere plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "are nevoie de un cont heatsync legat de twitch · ban, timeout și ștergerea merg și fără el"
   }
 }

@@ -1390,7 +1390,7 @@
     "message": "automod kuyruğu için twitch'i yeniden bağlamak gerek"
   },
   "mc_automod_signin": {
-    "message": "heatsync'e tekrar giriş yap"
+    "message": "twitch'e bağlı bir heatsync hesabı gerekir"
   },
   "mc_automod_relink_action": {
     "message": "yeniden bağla"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "heatsync.org'da kendi isim boyanı tasarla · kaydetmek için plus gerekir"
+  },
+  "mc_mod_needs_account": {
+    "message": "twitch'e bağlı bir heatsync hesabı gerekir · ban, timeout ve silme hesapsız da çalışır"
   }
 }

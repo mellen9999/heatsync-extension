@@ -1390,7 +1390,7 @@
     "message": "kailangan ng automod queue ng bagong twitch link"
   },
   "mc_automod_signin": {
-    "message": "mag-sign in ulit sa heatsync"
+    "message": "kailangan ng heatsync account na naka-link sa twitch"
   },
   "mc_automod_relink_action": {
     "message": "i-link ulit"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "gumawa ng sarili mong paint ng pangalan sa heatsync.org · kailangan ng plus para mag-save"
+  },
+  "mc_mod_needs_account": {
+    "message": "kailangan ng heatsync account na naka-link sa twitch · gumagana ang ban, timeout at delete kahit wala nito"
   }
 }

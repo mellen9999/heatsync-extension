@@ -1390,7 +1390,7 @@
     "message": "automod 대기열은 twitch 재연결이 필요해"
   },
   "mc_automod_signin": {
-    "message": "heatsync에 다시 로그인"
+    "message": "twitch와 연결된 heatsync 계정이 필요해요"
   },
   "mc_automod_relink_action": {
     "message": "재연결"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "heatsync.org에서 나만의 이름 페인트를 만들어요 · 저장하려면 plus가 필요해요"
+  },
+  "mc_mod_needs_account": {
+    "message": "twitch와 연결된 heatsync 계정이 필요해요 · 밴, 타임아웃, 삭제는 계정 없이도 돼요"
   }
 }

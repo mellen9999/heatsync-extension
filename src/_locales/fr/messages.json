@@ -1390,7 +1390,7 @@
     "message": "la file automod demande de relier twitch"
   },
   "mc_automod_signin": {
-    "message": "reconnecte-toi à heatsync"
+    "message": "demande un compte heatsync lié à twitch"
   },
   "mc_automod_relink_action": {
     "message": "relier"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "crée ton propre name paint sur heatsync.org · l'enregistrement demande plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "demande un compte heatsync lié à twitch · bannir, timeout et supprimer marchent sans"
   }
 }

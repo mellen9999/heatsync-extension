@@ -1390,7 +1390,7 @@
     "message": "очереди automod нужна повторная привязка twitch"
   },
   "mc_automod_signin": {
-    "message": "войди в heatsync снова"
+    "message": "нужен аккаунт heatsync, привязанный к twitch"
   },
   "mc_automod_relink_action": {
     "message": "привязать заново"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "создай свой пейнт ника на heatsync.org · для сохранения нужен plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "нужен аккаунт heatsync, привязанный к twitch · бан, таймаут и удаление работают и без него"
   }
 }

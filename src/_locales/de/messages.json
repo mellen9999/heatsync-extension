@@ -1390,7 +1390,7 @@
     "message": "automod-Queue braucht eine neue twitch-Verknüpfung"
   },
   "mc_automod_signin": {
-    "message": "bei heatsync neu anmelden"
+    "message": "braucht ein heatsync-konto, das mit twitch verknüpft ist"
   },
   "mc_automod_relink_action": {
     "message": "neu verknüpfen"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "gestalte dein eigenes name-paint auf heatsync.org · speichern braucht plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "braucht ein heatsync-konto, das mit twitch verknüpft ist · bann, timeout und löschen gehen auch ohne"
   }
 }

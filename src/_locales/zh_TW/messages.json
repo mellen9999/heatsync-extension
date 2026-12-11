@@ -1390,7 +1390,7 @@
     "message": "automod 佇列需要重新綁定 twitch"
   },
   "mc_automod_signin": {
-    "message": "重新登入 heatsync"
+    "message": "需要連結 twitch 的 heatsync 帳號"
   },
   "mc_automod_relink_action": {
     "message": "重新綁定"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "在 heatsync.org 設計你自己的名稱塗裝 · 儲存需要 plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "需要連結 twitch 的 heatsync 帳號 · 封鎖、禁言和刪除不需帳號也能用"
   }
 }

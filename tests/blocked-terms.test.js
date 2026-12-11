@@ -129,7 +129,7 @@ describe('blocked terms panel', () => {
     reply = () => ({ ok: false, error: 'auth_required' })
     await open()
     await flush()
-    expect(body().textContent).toContain('mc_automod_signin')
+    expect(body().textContent).toContain('mc_mod_needs_account')
     expect(body().textContent).not.toContain('mc_bt_allow')
   })
 

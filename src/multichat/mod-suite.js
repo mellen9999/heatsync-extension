@@ -433,7 +433,7 @@ async function openModSuite(login, cell = 'shield') {
     if (v.status === 'notmod') return note(t('mc_ms_not_mod'))
     if (v.status === 'auth')
       return note(
-        t('mc_automod_signin'),
+        t('mc_mod_needs_account'),
         btn(t('mc_ms_retry'), () => load()),
       )
     if (v.status === 'perm')

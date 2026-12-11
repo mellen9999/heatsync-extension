@@ -1390,7 +1390,7 @@
     "message": "az automod sorhoz újra kell kötni a twitchet"
   },
   "mc_automod_signin": {
-    "message": "jelentkezz be újra a heatsync-be"
+    "message": "twitchhez kapcsolt heatsync-fiók kell hozzá"
   },
   "mc_automod_relink_action": {
     "message": "újrakötés"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "tervezd meg a saját névfestékedet a heatsync.org-on · a mentéshez plus kell"
+  },
+  "mc_mod_needs_account": {
+    "message": "twitchhez kapcsolt heatsync-fiók kell hozzá · a ban, a timeout és a törlés nélküle is megy"
   }
 }

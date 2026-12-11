@@ -1390,7 +1390,7 @@
     "message": "hàng đợi automod cần liên kết lại twitch"
   },
   "mc_automod_signin": {
-    "message": "đăng nhập lại heatsync"
+    "message": "cần tài khoản heatsync đã liên kết với twitch"
   },
   "mc_automod_relink_action": {
     "message": "liên kết lại"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "thiết kế name paint của riêng bạn trên heatsync.org · lưu cần plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "cần tài khoản heatsync đã liên kết với twitch · ban, timeout và xoá vẫn dùng được khi không có"
   }
 }

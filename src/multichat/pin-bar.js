@@ -115,7 +115,7 @@ function pinFail(res, room) {
     try {
       window.open(PIN_RELINK_URLS[String(room).split('/')[0]] || PIN_RELINK_URLS.twitch, '_blank', 'noopener')
     } catch (_) {}
-  } else if (e === 'auth_required') showToast(t('mc_automod_signin'), 'error')
+  } else if (e === 'auth_required') showToast(t('mc_mod_needs_account'), 'error')
   else if (e === 'not_moderator') showToast(t('mc_pin_denied'), 'error')
   else if (e === 'not_archived') showToast(t('mc_pin_retry'), 'error')
   else showToast(t('mc_pin_failed'), 'error')

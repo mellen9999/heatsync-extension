@@ -1390,7 +1390,7 @@
     "message": "automod कतार को twitch फिर से लिंक करना होगा"
   },
   "mc_automod_signin": {
-    "message": "heatsync में फिर साइन इन करो"
+    "message": "twitch से जुड़ा heatsync खाता चाहिए"
   },
   "mc_automod_relink_action": {
     "message": "फिर लिंक करो"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "heatsync.org पर अपना खुद का नेम पेंट बनाओ · सेव करने के लिए plus चाहिए"
+  },
+  "mc_mod_needs_account": {
+    "message": "twitch से जुड़ा heatsync खाता चाहिए · बैन, टाइमआउट और डिलीट बिना खाते के भी चलते हैं"
   }
 }

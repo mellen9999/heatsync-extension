@@ -1390,7 +1390,7 @@
     "message": "a fila do automod precisa de nova vinculação da twitch"
   },
   "mc_automod_signin": {
-    "message": "entre no heatsync de novo"
+    "message": "precisa de uma conta heatsync vinculada à twitch"
   },
   "mc_automod_relink_action": {
     "message": "revincular"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "crie seu próprio name paint no heatsync.org · salvar exige plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "precisa de uma conta heatsync vinculada à twitch · banir, timeout e apagar funcionam sem ela"
   }
 }

@@ -1390,7 +1390,7 @@
     "message": "antrean automod perlu tautan ulang twitch"
   },
   "mc_automod_signin": {
-    "message": "masuk ke heatsync lagi"
+    "message": "butuh akun heatsync yang terhubung ke twitch"
   },
   "mc_automod_relink_action": {
     "message": "tautkan ulang"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "rancang cat nama sendiri di heatsync.org · menyimpan butuh plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "butuh akun heatsync yang terhubung ke twitch · ban, timeout, dan hapus tetap jalan tanpanya"
   }
 }

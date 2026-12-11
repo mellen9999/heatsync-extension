@@ -33,7 +33,7 @@ function msViewFor(res) {
 function msWords(res) {
   const v = msViewFor(res)
   if (v === 'perm') return t('mc_ms_need_perm')
-  if (v === 'auth') return t('mc_automod_signin')
+  if (v === 'auth') return t('mc_mod_needs_account')
   if (v === 'notmod') return t('mc_ms_not_mod')
   return res?.message || t('mc_ms_err')
 }

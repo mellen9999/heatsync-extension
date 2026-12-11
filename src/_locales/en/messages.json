@@ -1391,7 +1391,7 @@
     "message": "automod queue needs a twitch relink"
   },
   "mc_automod_signin": {
-    "message": "sign in to heatsync again"
+    "message": "needs a heatsync account linked to twitch"
   },
   "mc_automod_relink_action": {
     "message": "relink"
@@ -8313,5 +8313,8 @@
   },
   "mc_set_paint_builder": {
     "message": "design your own name paint on heatsync.org · saving needs plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "needs a heatsync account linked to twitch · ban, timeout and delete work without one"
   }
 }

@@ -1390,7 +1390,7 @@
     "message": "fronta automod potrebuje nové prepojenie twitch"
   },
   "mc_automod_signin": {
-    "message": "prihlás sa do heatsync znova"
+    "message": "vyžaduje účet heatsync prepojený s twitchom"
   },
   "mc_automod_relink_action": {
     "message": "prepojiť znova"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "vytvor si vlastnú farbu mena na heatsync.org · uloženie vyžaduje plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "vyžaduje účet heatsync prepojený s twitchom · ban, timeout a zmazanie fungujú aj bez neho"
   }
 }

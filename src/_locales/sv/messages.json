@@ -1390,7 +1390,7 @@
     "message": "automod-kön behöver en ny twitch-länkning"
   },
   "mc_automod_signin": {
-    "message": "logga in på heatsync igen"
+    "message": "kräver ett heatsync-konto kopplat till twitch"
   },
   "mc_automod_relink_action": {
     "message": "länka om"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "designa din egen namnfärg på heatsync.org · att spara kräver plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "kräver ett heatsync-konto kopplat till twitch · ban, timeout och radera funkar utan"
   }
 }

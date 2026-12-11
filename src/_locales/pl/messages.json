@@ -1390,7 +1390,7 @@
     "message": "kolejka automod wymaga ponownego połączenia z twitch"
   },
   "mc_automod_signin": {
-    "message": "zaloguj się do heatsync ponownie"
+    "message": "wymaga konta heatsync połączonego z twitchem"
   },
   "mc_automod_relink_action": {
     "message": "połącz ponownie"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "zaprojektuj własne malowanie nazwy na heatsync.org · zapis wymaga plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "wymaga konta heatsync połączonego z twitchem · ban, timeout i usuwanie działają bez niego"
   }
 }

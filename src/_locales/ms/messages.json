@@ -1390,7 +1390,7 @@
     "message": "baris gilir automod perlukan pautan semula twitch"
   },
   "mc_automod_signin": {
-    "message": "log masuk ke heatsync semula"
+    "message": "perlukan akaun heatsync yang dipautkan ke twitch"
   },
   "mc_automod_relink_action": {
     "message": "paut semula"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "reka cat nama sendiri di heatsync.org · simpan memerlukan plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "perlukan akaun heatsync yang dipautkan ke twitch · ban, timeout dan padam berfungsi tanpanya"
   }
 }

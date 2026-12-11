@@ -1390,7 +1390,7 @@
     "message": "automod-jono tarvitsee twitchin uudelleenyhdistämisen"
   },
   "mc_automod_signin": {
-    "message": "kirjaudu heatsynciin uudelleen"
+    "message": "vaatii twitchiin yhdistetyn heatsync-tilin"
   },
   "mc_automod_relink_action": {
     "message": "yhdistä uudelleen"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "suunnittele oma nimimaalaus heatsync.orgissa · tallentaminen vaatii plussan"
+  },
+  "mc_mod_needs_account": {
+    "message": "vaatii twitchiin yhdistetyn heatsync-tilin · porttikielto, timeout ja poisto toimivat ilman sitä"
   }
 }

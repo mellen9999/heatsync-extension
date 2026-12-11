@@ -1390,7 +1390,7 @@
     "message": "черзі automod потрібне повторне підключення twitch"
   },
   "mc_automod_signin": {
-    "message": "увійди в heatsync знову"
+    "message": "потрібен акаунт heatsync, прив'язаний до twitch"
   },
   "mc_automod_relink_action": {
     "message": "підключити знову"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "створи власну фарбу імені на heatsync.org · для збереження потрібен plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "потрібен акаунт heatsync, прив'язаний до twitch · бан, таймаут і видалення працюють і без нього"
   }
 }

@@ -1390,7 +1390,7 @@
     "message": "η ουρά automod θέλει νέα σύνδεση twitch"
   },
   "mc_automod_signin": {
-    "message": "συνδέσου ξανά στο heatsync"
+    "message": "απαιτεί λογαριασμό heatsync συνδεδεμένο με το twitch"
   },
   "mc_automod_relink_action": {
     "message": "επανασύνδεση"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "φτιάξε το δικό σου name paint στο heatsync.org · η αποθήκευση θέλει plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "απαιτεί λογαριασμό heatsync συνδεδεμένο με το twitch · το ban, το timeout και η διαγραφή λειτουργούν και χωρίς αυτόν"
   }
 }

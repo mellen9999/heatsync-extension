@@ -1390,7 +1390,7 @@
     "message": "automod-wachtrij vraagt om een nieuwe twitch-koppeling"
   },
   "mc_automod_signin": {
-    "message": "log opnieuw in bij heatsync"
+    "message": "heeft een heatsync-account nodig dat aan twitch gekoppeld is"
   },
   "mc_automod_relink_action": {
     "message": "opnieuw koppelen"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "ontwerp je eigen naamverf op heatsync.org · opslaan vraagt plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "heeft een heatsync-account nodig dat aan twitch gekoppeld is · ban, timeout en verwijderen werken ook zonder"
   }
 }

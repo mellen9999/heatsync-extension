@@ -1390,7 +1390,7 @@
     "message": "la coda automod richiede di ricollegare twitch"
   },
   "mc_automod_signin": {
-    "message": "accedi di nuovo a heatsync"
+    "message": "serve un account heatsync collegato a twitch"
   },
   "mc_automod_relink_action": {
     "message": "ricollega"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "disegna il tuo name paint su heatsync.org · salvare richiede plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "serve un account heatsync collegato a twitch · ban, timeout ed elimina funzionano anche senza"
   }
 }

@@ -1390,7 +1390,7 @@
     "message": "طابور automod يحتاج إعادة ربط twitch"
   },
   "mc_automod_signin": {
-    "message": "سجّل الدخول إلى heatsync مرة أخرى"
+    "message": "يحتاج إلى حساب heatsync مرتبط بتويتش"
   },
   "mc_automod_relink_action": {
     "message": "أعد الربط"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "صمّم لون اسمك الخاص على heatsync.org · الحفظ يتطلب plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "يحتاج إلى حساب heatsync مرتبط بتويتش · الحظر والكتم المؤقت والحذف تعمل بدونه"
   }
 }

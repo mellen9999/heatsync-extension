@@ -1390,7 +1390,7 @@
     "message": "คิว automod ต้องเชื่อม twitch ใหม่"
   },
   "mc_automod_signin": {
-    "message": "ล็อกอิน heatsync อีกครั้ง"
+    "message": "ต้องมีบัญชี heatsync ที่เชื่อมกับ twitch"
   },
   "mc_automod_relink_action": {
     "message": "เชื่อมใหม่"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "ออกแบบเพนต์ชื่อของคุณเองที่ heatsync.org · การบันทึกต้องใช้ plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "ต้องมีบัญชี heatsync ที่เชื่อมกับ twitch · แบน ไทม์เอาต์ และลบ ใช้ได้โดยไม่ต้องมีบัญชี"
   }
 }

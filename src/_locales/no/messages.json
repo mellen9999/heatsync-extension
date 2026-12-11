@@ -1390,7 +1390,7 @@
     "message": "automod-køen trenger ny twitch-kobling"
   },
   "mc_automod_signin": {
-    "message": "logg inn på heatsync igjen"
+    "message": "krever en heatsync-konto koblet til twitch"
   },
   "mc_automod_relink_action": {
     "message": "koble på nytt"
@@ -8293,5 +8293,8 @@
   },
   "mc_set_paint_builder": {
     "message": "lag din egen navnemaling på heatsync.org · lagring krever plus"
+  },
+  "mc_mod_needs_account": {
+    "message": "krever en heatsync-konto koblet til twitch · ban, timeout og sletting fungerer uten"
   }
 }

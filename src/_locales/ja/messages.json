@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "このデバイスの保存リストがいっぱいです (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "$1 のイベント行はこのデバイスで非表示です。チャット設定 › ストリームイベントで元に戻せます"
+  },
+  "mc_fe_device_note": {
+    "message": "チャンネルのイベント行は、その行のメニューから非表示にできます · このデバイスに保存され、アカウントならどこでも使えます"
+  },
+  "mc_fe_device_show": {
+    "message": "$1 を表示"
   }
 }

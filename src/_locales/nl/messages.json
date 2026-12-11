@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "de lijst met bewaarde berichten op dit apparaat is vol (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "gebeurtenisregels van $1 zijn verborgen op dit apparaat. ongedaan maken in chatinstellingen › stream-events"
+  },
+  "mc_fe_device_note": {
+    "message": "verberg de gebeurtenisregels van een kanaal via het regelmenu · bewaard op dit apparaat, een account bewaart ze overal"
+  },
+  "mc_fe_device_show": {
+    "message": "toon $1"
   }
 }

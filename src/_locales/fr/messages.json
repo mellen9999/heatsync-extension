@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "la liste des posts enregistrés sur cet appareil est pleine (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "les lignes d'événements de $1 sont masquées sur cet appareil. annule dans les réglages du chat › événements du stream"
+  },
+  "mc_fe_device_note": {
+    "message": "masque les lignes d'événements d'une chaîne depuis le menu de sa ligne · gardé sur cet appareil, un compte le garde partout"
+  },
+  "mc_fe_device_show": {
+    "message": "afficher $1"
   }
 }

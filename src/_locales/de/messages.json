@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "die liste gespeicherter beiträge auf diesem gerät ist voll (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "ereigniszeilen von $1 sind auf diesem gerät ausgeblendet. rückgängig in den einstellungen › stream-events"
+  },
+  "mc_fe_device_note": {
+    "message": "blende die ereigniszeilen eines kanals über das zeilenmenü aus · gespeichert auf diesem gerät, ein konto hält sie überall"
+  },
+  "mc_fe_device_show": {
+    "message": "$1 einblenden"
   }
 }

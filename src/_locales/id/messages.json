@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "daftar tersimpan di perangkat ini penuh (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "baris acara dari $1 disembunyikan di perangkat ini. batalkan di pengaturan chat › acara stream"
+  },
+  "mc_fe_device_note": {
+    "message": "sembunyikan baris acara sebuah kanal dari menu barisnya · disimpan di perangkat ini, akun menyimpannya di mana saja"
+  },
+  "mc_fe_device_show": {
+    "message": "tampilkan $1"
   }
 }

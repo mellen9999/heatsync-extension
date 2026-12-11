@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "本设备的收藏列表已满 (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "$1 的事件行已在本设备隐藏。可在聊天设置 › 直播事件中撤销"
+  },
+  "mc_fe_device_note": {
+    "message": "可在某一行的菜单里隐藏该频道的事件行 · 保存在本设备，有账号则处处保留"
+  },
+  "mc_fe_device_show": {
+    "message": "显示 $1"
   }
 }

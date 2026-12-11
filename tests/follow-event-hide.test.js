@@ -16,12 +16,12 @@ const platformFn = UTILS.slice(
   UTILS.indexOf('/**', UTILS.indexOf('function streamEventPlatform(')),
 )
 
-function rig({ auth = 'tok', reply = { ok: true }, stored = {}, rows = [] } = {}) {
+function rig({ auth = 'tok', reply = { ok: true }, stored = {}, rows = [], device = [] } = {}) {
   const calls = { fetch: [], toast: [], removed: [], saved: [] }
   const api = {
     storage: {
       local: {
-        get: async () => ({ hs_follow_hidden: stored }),
+        get: async (k) => (k === 'hs_follow_hidden_device' ? { [k]: device } : { hs_follow_hidden: stored }),
         set: async (v) => {
           calls.saved.push(v)
           return undefined
@@ -39,7 +39,7 @@ function rig({ auth = 'tok', reply = { ok: true }, stored = {}, rows = [] } = {}
     'apiFetch',
     'showToast',
     'removeRow',
-    `${platformFn}\n${SRC}\nreturn { followEventHideMenu, hsFollowEventHidden }`,
+    `${platformFn}\n${SRC}\nreturn { followEventHideMenu, hsFollowEventHidden, hsFollowDeviceMerge, hsFollowDeviceShow, hsFollowDevice, hsFollowDeviceClean }`,
   )(
     api,
     () => {},
@@ -72,8 +72,18 @@ describe('the menu item', () => {
     expect(r.followEventHideMenu({ dataset: {} })).toBeNull()
   })
 
-  test('needs an account: signed out there is nothing to save it to', () => {
-    expect(rig({ auth: false }).followEventHideMenu(row('kai'))).toBeNull()
+  test('signed out it is offered too: it keeps the channel on this device and never asks the server', async () => {
+    const mine = [row('kai'), row('kai', 'kick'), row('other')]
+    const r = rig({ auth: false, rows: mine })
+    const menu = r.followEventHideMenu(row('kai'))
+    expect(menu.item.label).toBe('mc_ctx_hide_events:kai')
+    await menu.item.fn()
+    expect(r.calls.fetch).toEqual([])
+    expect(r.calls.removed).toEqual([mine[0]])
+    expect(r.calls.saved).toEqual([{ hs_follow_hidden_device: [{ platform: 'twitch', channel: 'kai' }] }])
+    expect(r.calls.toast[0][0]).toBe('mc_toast_follow_events_hidden_device:kai')
+    expect(r.hsFollowEventHidden(line())).toBe(true)
+    expect(r.hsFollowEventHidden(line({ channel: 'other' }))).toBe(false)
   })
 
   test('choosing it asks the server, then clears the drawn lines of that channel only', async () => {
@@ -131,5 +141,65 @@ describe('the wiring', () => {
     expect(input).toContain('followEventHideOpen(e, evtHide)')
     expect(input).toContain('leadItems: evtHide ? [evtHide.item')
     expect(read('build.js')).toContain("'follow-event-hide.js'")
+  })
+})
+
+describe('hidden on this device', () => {
+  test('a stored list filters its lines from the first draw, with no expiry', async () => {
+    const r = rig({
+      auth: false,
+      device: [{ platform: 'twitch', channel: 'Kai' }, { platform: '../x', channel: 'a' }, null],
+    })
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(r.hsFollowEventHidden(line())).toBe(true)
+    expect(r.hsFollowEventHidden(line({ eventClass: 'event-sub' }))).toBe(false)
+    expect([...r.hsFollowDevice.keys()]).toEqual(['twitch|kai'])
+  })
+
+  test('showing a channel again takes it off the list and saves', async () => {
+    const r = rig({ auth: false, device: [{ platform: 'twitch', channel: 'kai' }] })
+    await Promise.resolve()
+    await Promise.resolve()
+    r.hsFollowDeviceShow('twitch|kai')
+    expect(r.hsFollowEventHidden(line())).toBe(false)
+    expect(r.calls.saved).toEqual([{ hs_follow_hidden_device: [] }])
+  })
+
+  test('at login each channel goes to the account list and leaves the device; a refusal stops and keeps the rest', async () => {
+    const r = rig({
+      device: [
+        { platform: 'twitch', channel: 'a' },
+        { platform: 'twitch', channel: 'b' },
+      ],
+    })
+    await Promise.resolve()
+    await Promise.resolve()
+    await r.hsFollowDeviceMerge()
+    expect(r.calls.fetch.map((f) => f[1].body.channel)).toEqual(['a', 'b'])
+    expect(r.hsFollowDevice.size).toBe(0)
+    // still hidden: the account list now holds them, and the pane remembers for the lines it holds
+    expect(r.hsFollowEventHidden(line({ channel: 'a' }))).toBe(true)
+
+    const bad = rig({
+      reply: { ok: false, status: 429 },
+      device: [
+        { platform: 'twitch', channel: 'a' },
+        { platform: 'twitch', channel: 'b' },
+      ],
+    })
+    await Promise.resolve()
+    await Promise.resolve()
+    await bad.hsFollowDeviceMerge()
+    expect(bad.calls.fetch).toHaveLength(1)
+    expect(bad.hsFollowDevice.size).toBe(2)
+  })
+
+  test('signed out: nothing is sent at merge time', async () => {
+    const r = rig({ auth: false, device: [{ platform: 'twitch', channel: 'a' }] })
+    await Promise.resolve()
+    await Promise.resolve()
+    await r.hsFollowDeviceMerge()
+    expect(r.calls.fetch).toEqual([])
   })
 })

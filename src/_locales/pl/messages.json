@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "lista zapisanych na tym urządzeniu jest pełna (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "linie zdarzeń z $1 są ukryte na tym urządzeniu. cofnij w ustawieniach czatu › zdarzenia streamu"
+  },
+  "mc_fe_device_note": {
+    "message": "ukryj linie zdarzeń kanału z menu jego wiersza · zostają na tym urządzeniu, konto trzyma je wszędzie"
+  },
+  "mc_fe_device_show": {
+    "message": "pokaż $1"
   }
 }

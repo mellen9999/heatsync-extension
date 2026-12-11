@@ -18,6 +18,12 @@ function hsAuthRead(data) {
   })
 }
 
+// A login (seen at startup or made now): what was kept on this device while signed out moves to the account.
+function hsMergeDeviceData() {
+  savedLocalMerge()
+  hsFollowDeviceMerge()
+}
+
 // An account action asked of someone who is not signed in. Signed out is a supported way to use the
 // extension, so it gets one plain info toast saying what to do, never the server's raw "Authentication
 // required" in red. hsAuthToken is false once the read says no login, null until it has been read.

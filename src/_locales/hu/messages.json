@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "a mentett bejegyzések listája ezen az eszközön megtelt (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "$1 eseménysorai el vannak rejtve ezen az eszközön. visszavonás: chatbeállítások › stream-események"
+  },
+  "mc_fe_device_note": {
+    "message": "rejtsd el egy csatorna eseménysorait a sora menüjéből · ezen az eszközön marad, fiókkal mindenhol"
+  },
+  "mc_fe_device_show": {
+    "message": "$1 megjelenítése"
   }
 }

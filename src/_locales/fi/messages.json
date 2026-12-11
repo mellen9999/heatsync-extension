@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "tämän laitteen tallennettujen lista on täynnä (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "kanavan $1 tapahtumarivit on piilotettu tällä laitteella. peru chatin asetuksista › stream-tapahtumat"
+  },
+  "mc_fe_device_note": {
+    "message": "piilota kanavan tapahtumarivit rivin valikosta · pysyvät tällä laitteella, tili pitää ne kaikkialla"
+  },
+  "mc_fe_device_show": {
+    "message": "näytä $1"
   }
 }

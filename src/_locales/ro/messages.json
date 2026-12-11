@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "lista salvărilor de pe acest dispozitiv este plină (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "liniile de eveniment de la $1 sunt ascunse pe acest dispozitiv. anulează din setările chatului › evenimente stream"
+  },
+  "mc_fe_device_note": {
+    "message": "ascunde liniile de eveniment ale unui canal din meniul rândului · rămân pe acest dispozitiv, un cont le ține peste tot"
+  },
+  "mc_fe_device_show": {
+    "message": "arată $1"
   }
 }

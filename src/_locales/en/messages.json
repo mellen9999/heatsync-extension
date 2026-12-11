@@ -8325,5 +8325,14 @@
   },
   "mc_saved_local_full": {
     "message": "the saved list on this device is full (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "event lines from $1 are hidden on this device. undo in chat settings › stream events"
+  },
+  "mc_fe_device_note": {
+    "message": "hide a channel's event lines from its row menu · kept on this device, an account keeps them everywhere"
+  },
+  "mc_fe_device_show": {
+    "message": "show $1"
   }
 }

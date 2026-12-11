@@ -76,6 +76,22 @@ function feNoteGroup(title, text, retry) {
   )
 }
 
+/** signed out: the channels hidden on this device, each with a button to show it again */
+function feDeviceGroup(title) {
+  const rows = [...hsFollowDevice].map(([key, e]) => {
+    const label = escapeHtml(t('mc_fe_device_show', [e.channel]))
+    return (
+      `<div class="hs-mc-setting-row"><span class="hs-mc-fe-note">${escapeHtml(e.channel)}</span>` +
+      `<button type="button" class="hs-mc-settings-btn" data-fe-action="dev-show" data-fe-key="${escapeHtml(key)}">${label}</button></div>`
+    )
+  })
+  return (
+    `<div class="hs-mc-settings-group">${title}` +
+    `<div class="hs-mc-setting-row"><span class="hs-mc-fe-note">${escapeHtml(t('mc_fe_device_note'))}</span></div>` +
+    `${rows.join('')}</div>`
+  )
+}
+
 function feGameRowHtml(name) {
   const n = escapeHtml(name)
   const label = escapeHtml(t('mc_fe_game_remove', [name]))
@@ -104,7 +120,7 @@ function feGroupHtml() {
   if (fold) return `<div class="hs-mc-settings-group">${title}</div>`
   if (!hsAuthToken) {
     feData.loaded = false
-    return feNoteGroup(title, t('mc_main_cw_signin'))
+    return hsAuthToken === false ? feDeviceGroup(title) : feNoteGroup(title, t('mc_main_cw_signin'))
   }
   const stale = feData.loaded && Date.now() - feData.at > FE_REFRESH_MS
   if ((!feData.loaded || stale) && !feData.loading && Date.now() - feData.failedAt > FE_RETRY_MS) {
@@ -308,6 +324,10 @@ function feAction(el) {
   }
   if (act === 'reload') {
     feData.failedAt = 0
+    feRepaint()
+  }
+  if (act === 'dev-show') {
+    hsFollowDeviceShow(el.dataset.feKey || '')
     feRepaint()
   }
 }

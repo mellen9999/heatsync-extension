@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "本機的收藏清單已滿 (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "$1 的事件行已在本機隱藏。可在聊天設定 › 直播事件中復原"
+  },
+  "mc_fe_device_note": {
+    "message": "可在某一行的選單中隱藏該頻道的事件行 · 儲存在本機，有帳號則處處保留"
+  },
+  "mc_fe_device_show": {
+    "message": "顯示 $1"
   }
 }

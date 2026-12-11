@@ -628,7 +628,7 @@ async function loadHsAuth() {
     hsAuthToken = false
   }
   hsLocalFollowsInit()
-  if (hsAuthToken) savedLocalMerge()
+  if (hsAuthToken) hsMergeDeviceData()
   if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
   if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
   loadHsUsername()
@@ -657,8 +657,7 @@ async function loadHsAuth() {
           if (!wasAuthed && hsAuthToken && typeof retryAuthFailedWhispers === 'function') {
             retryAuthFailedWhispers()
           }
-          // what was saved on this device while signed out moves to the account
-          if (!wasAuthed && hsAuthToken) savedLocalMerge()
+          if (!wasAuthed && hsAuthToken) hsMergeDeviceData()
           // Reset feed/discover/pinned data on auth change so the next
           // tab open re-fetches with new auth.
           feedLoaded = false

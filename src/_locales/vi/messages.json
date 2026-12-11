@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "danh sách đã lưu trên thiết bị này đã đầy (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "các dòng sự kiện từ $1 đã bị ẩn trên thiết bị này. hoàn tác trong cài đặt chat › sự kiện stream"
+  },
+  "mc_fe_device_note": {
+    "message": "ẩn các dòng sự kiện của một kênh từ menu của dòng · lưu trên thiết bị này, tài khoản giữ chúng ở mọi nơi"
+  },
+  "mc_fe_device_show": {
+    "message": "hiện $1"
   }
 }

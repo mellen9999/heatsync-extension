@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "seznam uložených na tomto zařízení je plný (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "řádky událostí z $1 jsou na tomto zařízení skryté. zpět v nastavení chatu › události streamu"
+  },
+  "mc_fe_device_note": {
+    "message": "skryj řádky událostí kanálu z nabídky jeho řádku · drží se na tomto zařízení, účet je drží všude"
+  },
+  "mc_fe_device_show": {
+    "message": "zobrazit $1"
   }
 }

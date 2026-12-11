@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "a lista de guardados neste dispositivo está cheia (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "as linhas de evento de $1 estão ocultas neste dispositivo. desfaz em definições do chat › eventos da stream"
+  },
+  "mc_fe_device_note": {
+    "message": "oculta as linhas de evento de um canal no menu da linha · ficam neste dispositivo, uma conta guarda-as em todo o lado"
+  },
+  "mc_fe_device_show": {
+    "message": "mostrar $1"
   }
 }

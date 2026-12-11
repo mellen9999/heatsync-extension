@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "puno na ang listahan ng naka-save sa device na ito (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "nakatago sa device na ito ang mga linya ng event mula sa $1. i-undo sa chat settings › stream events"
+  },
+  "mc_fe_device_note": {
+    "message": "itago ang mga linya ng event ng isang channel mula sa menu ng row nito · nakatago sa device na ito, iniingatan ng account saanman"
+  },
+  "mc_fe_device_show": {
+    "message": "ipakita ang $1"
   }
 }

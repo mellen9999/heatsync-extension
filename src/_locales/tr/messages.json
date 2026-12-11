@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "bu cihazdaki kayıtlı listesi dolu (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "$1 olay satırları bu cihazda gizlendi. geri almak için sohbet ayarları › yayın olayları"
+  },
+  "mc_fe_device_note": {
+    "message": "bir kanalın olay satırlarını satır menüsünden gizle · bu cihazda tutulur, hesap her yerde tutar"
+  },
+  "mc_fe_device_show": {
+    "message": "$1 göster"
   }
 }

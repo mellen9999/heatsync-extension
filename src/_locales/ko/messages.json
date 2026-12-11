@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "이 기기의 저장 목록이 가득 찼어요 (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "$1의 이벤트 줄이 이 기기에서 숨겨졌어요. 채팅 설정 › 스트림 이벤트에서 되돌릴 수 있어요"
+  },
+  "mc_fe_device_note": {
+    "message": "채널의 이벤트 줄은 줄 메뉴에서 숨길 수 있어요 · 이 기기에 저장되고, 계정이 있으면 어디서나 유지돼요"
+  },
+  "mc_fe_device_show": {
+    "message": "$1 보이기"
   }
 }

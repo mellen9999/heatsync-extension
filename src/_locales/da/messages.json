@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "listen over gemte på denne enhed er fuld (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "hændelseslinjer fra $1 er skjult på denne enhed. fortryd i chatindstillinger › stream-hændelser"
+  },
+  "mc_fe_device_note": {
+    "message": "skjul en kanals hændelseslinjer fra rækkens menu · gemmes på denne enhed, en konto gemmer dem overalt"
+  },
+  "mc_fe_device_show": {
+    "message": "vis $1"
   }
 }

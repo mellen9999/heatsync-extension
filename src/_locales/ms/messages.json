@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "senarai simpanan pada peranti ini penuh (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "baris acara daripada $1 disembunyikan pada peranti ini. buat asal dalam tetapan sembang › acara strim"
+  },
+  "mc_fe_device_note": {
+    "message": "sembunyikan baris acara saluran dari menu barisnya · disimpan pada peranti ini, akaun menyimpannya di mana-mana"
+  },
+  "mc_fe_device_show": {
+    "message": "tunjuk $1"
   }
 }

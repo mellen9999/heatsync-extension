@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "listan över sparade inlägg på den här enheten är full (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "händelserader från $1 är dolda på den här enheten. ångra i chattinställningar › streamhändelser"
+  },
+  "mc_fe_device_note": {
+    "message": "dölj en kanals händelserader från radens meny · sparas på den här enheten, ett konto behåller dem överallt"
+  },
+  "mc_fe_device_show": {
+    "message": "visa $1"
   }
 }

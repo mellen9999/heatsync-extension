@@ -8305,5 +8305,14 @@
   },
   "mc_saved_local_full": {
     "message": "la lista dei salvati su questo dispositivo è piena (200)"
+  },
+  "mc_toast_follow_events_hidden_device": {
+    "message": "le righe evento di $1 sono nascoste su questo dispositivo. annulla in impostazioni chat › eventi dello stream"
+  },
+  "mc_fe_device_note": {
+    "message": "nascondi le righe evento di un canale dal menu della riga · restano su questo dispositivo, un account le tiene ovunque"
+  },
+  "mc_fe_device_show": {
+    "message": "mostra $1"
   }
 }

@@ -635,6 +635,10 @@
         color: var(--hs-bg);
       }
 
+      .heatsync-settings-cog[hidden] {
+        display: none;
+      }
+
       .heatsync-settings-cog:disabled {
         opacity: 0.4;
         cursor: not-allowed;
@@ -1919,7 +1923,17 @@
     // ReferenceError instead. The import button never reset, and remove /
     // rename / move landed their change and then reported failure, because the
     // throw dropped into the caller's catch.
+    //
+    // Undo and redo walk the ACCOUNT's emote history: with no login there is no history, so the
+    // pair is hidden rather than left as dead buttons, and a 401 (a lapsed login) hides it too.
     async function fetchHistoryStatus() {
+      const undo = document.getElementById('heatsync-undo-btn')
+      const redo = document.getElementById('heatsync-redo-btn')
+      const show = (on) => {
+        if (undo) undo.hidden = !on
+        if (redo) redo.hidden = !on
+      }
+      if (cachedAuthToken === null) return show(false)
       try {
         const resp = await browser.runtime.sendMessage({
           type: 'api_fetch',
@@ -1927,10 +1941,10 @@
           method: 'GET',
           auth: true,
         })
+        if (resp?.status === 401) return show(false)
         if (!resp || resp.ok === false) return
         const data = resp.data || resp
-        const undo = document.getElementById('heatsync-undo-btn')
-        const redo = document.getElementById('heatsync-redo-btn')
+        show(true)
         if (undo) undo.disabled = !data.canUndo
         if (redo) redo.disabled = !data.canRedo
       } catch (_) {}
@@ -2097,10 +2111,10 @@
             <button class="heatsync-size-btn active" data-size="4x">${t('btn_size_4x')}</button>
           </div>
           <div style="display:flex;gap:4px;align-items:center;">
-            <button class="heatsync-settings-cog" id="heatsync-undo-btn" title="${t('hsbtn_undo')}" disabled>
+            <button class="heatsync-settings-cog" id="heatsync-undo-btn" title="${t('hsbtn_undo')}" disabled${isLoggedIn ? '' : ' hidden'}>
               <span class="hs-glyph" aria-hidden="true">↶</span>
             </button>
-            <button class="heatsync-settings-cog" id="heatsync-redo-btn" title="${t('hsbtn_redo')}" disabled>
+            <button class="heatsync-settings-cog" id="heatsync-redo-btn" title="${t('hsbtn_redo')}" disabled${isLoggedIn ? '' : ' hidden'}>
               <span class="hs-glyph" aria-hidden="true">↷</span>
             </button>
             <button class="heatsync-settings-cog" id="heatsync-rotate-btn" title="${t('btn_rotate_title')}">

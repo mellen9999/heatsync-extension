@@ -33,7 +33,7 @@
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
 import { isSeasonal, isSeasonTwin, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 6
+export const LAW_VERSION = 7
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -311,6 +311,9 @@ export function sendWord(word: string, ctx: SendCtx): SendHit | null {
   return resolve(word, ctx, true)
 }
 
+/** a platform's own emote: only the platform can show it, and only to someone it lets use it */
+const PLATFORM_PROVIDERS: readonly string[] = ['twitch', 'kick', 'youtube']
+
 function resolve(word: string, ctx: SendCtx, native: boolean): SendHit | null {
   const room = ctx.room
   const auto = !!room && room.platform !== 'kick'
@@ -319,6 +322,9 @@ function resolve(word: string, ctx: SendCtx, native: boolean): SendHit | null {
     const nat = native && room && !stripped ? ctx.own.native[room.platform]?.get(w) : undefined
     if (nat && auto) return { emote: nat, from: 'native' }
     let e = pick(ctx.picks, w, f)
+    // a platform's emote you cannot use is no pick, whatever put it in the draft (a click on someone
+    // else's twitch emote): the platform sends that word as text, and so does your own line
+    if (e && PLATFORM_PROVIDERS.includes(e.provider) && !(nat && samePicture(e, nat))) e = undefined
     if (e) return { emote: e, from: 'pick' }
     if (nat) return { emote: nat, from: 'native' }
     e = pick(ctx.own.personal, w, f)

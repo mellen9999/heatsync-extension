@@ -939,6 +939,15 @@ function registerClickPasteForAutoAdd(emoteName, emoteUrl, source) {
   trackCompletionForAutoAdd({ type: 'emote', name: emoteName, url: emoteUrl, source, zeroWidth: !!zw })
 }
 
+// What a click on a chat emote seeds into your own set while nothing here can draw its word, or null.
+// A platform's own emote is never seeded: twitch shows a collectible (KappaUncommon) only to whoever
+// unlocked it, so the word pastes as text and your own line draws it only if twitch tags it.
+function seedClickedEmote(name, url, source, state) {
+  if (!url || !/^https?:/i.test(url) || ['twitch', 'kick', 'youtube'].includes(source)) return
+  if (viewerPersonalEmotes.has(name) || lookupEmoteWithOverlay(name)) return
+  viewerPersonalEmotes.set(name, { url, source, state: state === 'unadded' ? 'owned' : state, addedAt: Date.now() })
+}
+
 // Native twitch chat parity: autocomplete-hook.js (MAIN world) relays remote
 // 7TV completions the user actually SENT through native chat. That world has
 // no nonce access (same constraint as content.js's heatsync-native-emotes
@@ -2202,9 +2211,7 @@ function initInput() {
             const url = w.dataset.emoteUrl || w.querySelector('img')?.src || ''
             const source = w.dataset.source || 'unknown'
             // the picker's own rule: a name the resolver can't draw yet is seeded from the clicked element
-            if (url && /^https?:/i.test(url) && !viewerPersonalEmotes.has(name) && !lookupEmoteWithOverlay(name)) {
-              viewerPersonalEmotes.set(name, { url, source, state: 'owned', addedAt: Date.now() })
-            }
+            seedClickedEmote(name, url, source, 'owned')
             registerClickPasteForAutoAdd(name, url, source)
           }
           showInputBar()
@@ -2291,19 +2298,7 @@ function initInput() {
           // element carries the real url+source, so seed from it (state preserved;
           // 'unadded' normalizes to 'owned'). Guard on a real http(s) url so a
           // blocked emote's transparent px never seeds garbage.
-          if (
-            !viewerPersonalEmotes.has(emoteName) &&
-            emoteUrl &&
-            /^https?:/i.test(emoteUrl) &&
-            !lookupEmoteWithOverlay(emoteName)
-          ) {
-            viewerPersonalEmotes.set(emoteName, {
-              url: emoteUrl,
-              source: source || 'heatsync',
-              state: state === 'unadded' ? 'owned' : state,
-              addedAt: Date.now(),
-            })
-          }
+          seedClickedEmote(emoteName, emoteUrl, source || 'heatsync', state)
           // The click is this message's pick (it ships with the line, and your own echo draws what
           // shipped, so a failed add never leaves it as raw text), and the slot commits at send.
           registerClickPasteForAutoAdd(emoteName, emoteUrl, source)

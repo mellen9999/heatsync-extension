@@ -35,7 +35,8 @@ function hsNativeUploadHtml() {
 
 /**
  * Wire the form inside `panel`. `hooks.toast(msg)` says an outcome in the
- * picker's own toast; `hooks.added(name)` runs once the emote is in your set.
+ * picker's own toast; `hooks.added(name)` runs once the emote is in your set;
+ * `hooks.signedOut()` true = say it needs an account on the click, before the form.
  * Returns the state machine's handles for tests: { pick, submit }.
  */
 function hsNativeUploadWire(panel, hooks) {
@@ -132,7 +133,17 @@ function hsNativeUploadWire(panel, hooks) {
     }
   }
 
-  $('btn').addEventListener('click', () => $('file').click())
+  $('btn').addEventListener('click', () => {
+    // signed out: an upload needs the account (the file lands in your slots), so say so now,
+    // before a file is picked and a form is filled in for nothing
+    if (hooks.signedOut?.()) {
+      const why = t('mc_needs_account')
+      status(why, true)
+      hooks.toast(why)
+      return
+    }
+    $('file').click()
+  })
   $('file').addEventListener('change', () => pick($('file').files?.[0]))
   $('go').addEventListener('click', submit)
   const cancel = () => {

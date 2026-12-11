@@ -150,7 +150,15 @@ function mcEmoteUploadWire(picker) {
   const file = picker.querySelector('#hs-mc-upload-file')
   const name = picker.querySelector('#hs-mc-upload-name')
   if (!btn || !file || !name) return
-  btn.addEventListener('click', () => file.click())
+  btn.addEventListener('click', () => {
+    // signed out: say it needs an account before a file is picked and a form filled in for nothing
+    if (hsSignedOutKnown()) {
+      mcEuStatus(t('mc_needs_account'), true)
+      showEmoteLoginNudge()
+      return
+    }
+    file.click()
+  })
   file.addEventListener('change', () => mcEuPick(file.files?.[0]))
   picker.querySelector('#hs-mc-upload-go').addEventListener('click', mcEmoteUploadSubmit)
   picker.querySelector('#hs-mc-upload-cancel').addEventListener('click', () => {

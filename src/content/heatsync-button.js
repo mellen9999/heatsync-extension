@@ -2141,6 +2141,7 @@
 
       hsNativeUploadWire(panel, {
         toast: showPickerToast,
+        signedOut: () => cachedAuthToken === null,
         added: () => loadInventoryEmotes().then(() => panelOpen && renderEmoteGrid()),
       })
 

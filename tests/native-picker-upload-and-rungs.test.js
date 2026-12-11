@@ -120,7 +120,7 @@ function fakePanel() {
   return { els, querySelector: (sel) => els[sel.replace('#hs-nu-', '')] ?? null }
 }
 
-function wire(send) {
+function wire(send, { signedOut = false } = {}) {
   const panel = fakePanel()
   const toasts = []
   const added = []
@@ -146,7 +146,7 @@ function wire(send) {
     core.hsEuSubmit,
     () => '',
   )
-  const h = mod(panel, { toast: (m) => toasts.push(m), added: (n) => added.push(n) })
+  const h = mod(panel, { toast: (m) => toasts.push(m), added: (n) => added.push(n), signedOut: () => signedOut })
   return { panel, h, toasts, added }
 }
 
@@ -166,6 +166,26 @@ globalThis.FileReader = class {
 }
 
 describe('native picker upload form', () => {
+  test('signed out: the upload button says it needs an account and never opens the file chooser', () => {
+    const { panel, toasts } = wire(async () => ({}), { signedOut: true })
+    let opened = 0
+    panel.els.file.click = () => opened++
+    panel.els.btn.listeners.click()
+    expect(opened).toBe(0)
+    expect(panel.els.status.textContent).toBe('mc_needs_account')
+    expect(toasts).toEqual(['mc_needs_account'])
+    expect(panel.els.form.hidden).toBe(true)
+  })
+
+  test('signed in: the upload button opens the file chooser', () => {
+    const { panel, toasts } = wire(async () => ({}))
+    let opened = 0
+    panel.els.file.click = () => opened++
+    panel.els.btn.listeners.click()
+    expect(opened).toBe(1)
+    expect(toasts).toEqual([])
+  })
+
   test('a good file opens the name form with the default name; the upload button hides', () => {
     const { panel, h } = wire(async () => ({}))
     h.pick(png)
@@ -254,5 +274,62 @@ describe('native picker upload form', () => {
     await h.submit()
     expect(panel.els.status.textContent).toContain('mc_input_upload_failed_why')
     expect(panel.els.go.disabled).toBe(false)
+  })
+})
+
+describe('overlay picker upload button', () => {
+  const OVERLAY = read('src/multichat/emote-upload.js')
+
+  function wireOverlay(signedOut) {
+    const els = {}
+    const mk = (id) => {
+      const listeners = {}
+      els[id] = {
+        hidden: false,
+        textContent: '',
+        value: '',
+        listeners,
+        classList: { toggle() {} },
+        addEventListener(ev, fn) {
+          listeners[ev] = fn
+        },
+        click() {
+          els.chooserOpened = (els.chooserOpened || 0) + 1
+        },
+      }
+    }
+    for (const id of ['btn', 'file', 'name', 'go', 'cancel']) mk(`hs-mc-upload-${id}`)
+    mk('hs-mc-upload-status')
+    const nudges = []
+    const picker = { querySelector: (sel) => els[sel.slice(1)] ?? null }
+    const fn = new Function(
+      'document',
+      't',
+      'hsSignedOutKnown',
+      'showEmoteLoginNudge',
+      `${OVERLAY}\nreturn mcEmoteUploadWire`,
+    )(
+      { getElementById: (id) => els[id] ?? null },
+      t,
+      () => signedOut,
+      () => nudges.push(1),
+    )
+    fn(picker)
+    return { els, nudges }
+  }
+
+  test('signed out: the click says it needs an account, nudges to log in, and opens no chooser', () => {
+    const { els, nudges } = wireOverlay(true)
+    els['hs-mc-upload-btn'].listeners.click()
+    expect(els.chooserOpened).toBeUndefined()
+    expect(els['hs-mc-upload-status'].textContent).toBe('mc_needs_account')
+    expect(nudges).toHaveLength(1)
+  })
+
+  test('signed in: the click opens the chooser', () => {
+    const { els, nudges } = wireOverlay(false)
+    els['hs-mc-upload-btn'].listeners.click()
+    expect(els.chooserOpened).toBe(1)
+    expect(nudges).toHaveLength(0)
   })
 })

@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w 유저 메시지 · /dm 유저 메시지 · /r 메시지"
   },
-  "mc_whisper_login": {
-    "message": "귓속말을 보내려면 heatsync.org에 로그인"
-  },
   "mc_whisper_user_not_found": {
     "message": "twitch 사용자 \"$USER$\"를 찾을 수 없음",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "멘션 규칙 (서버)"
   },
   "mc_mr_signin": {
-    "message": "규칙을 관리하려면 heatsync에 로그인하세요"
+    "message": "멘션 규칙은 heatsync 계정이 필요해요 · 이 기기의 단어 알림: 필터 규칙"
   },
   "mc_mr_none": {
     "message": "규칙 없음 — 아래에서 추가"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "아직 글이 없어요 — 사람을 팔로우하거나 글을 올려요"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "귓속말을 보내려면 twitch.tv 탭을 여세요"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "귓속말을 보내려면 twitch.tv에 로그인하세요"
   }
 }

@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w χρήστης μήνυμα · /dm χρήστης μήνυμα · /r μήνυμα"
   },
-  "mc_whisper_login": {
-    "message": "συνδέσου στο heatsync.org για να στέλνεις whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "ο χρήστης Twitch \"$USER$\" δεν βρέθηκε",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "κανόνες αναφοράς (διακομιστής)"
   },
   "mc_mr_signin": {
-    "message": "συνδέσου στο heatsync για να διαχειριστείς κανόνες"
+    "message": "οι κανόνες αναφοράς απαιτούν λογαριασμό heatsync · ειδοποιήσεις λέξεων σε αυτή τη συσκευή: κανόνες φίλτρου"
   },
   "mc_mr_none": {
     "message": "κανένας κανόνας — πρόσθεσε έναν παρακάτω"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "καμία ανάρτηση ακόμα — ακολούθησε άτομα ή ανάρτησε"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "άνοιξε μια καρτέλα twitch.tv για να στείλεις ψίθυρο"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "συνδέσου στο twitch.tv για να στείλεις ψίθυρο"
   }
 }

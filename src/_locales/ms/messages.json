@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w pengguna mesej · /dm pengguna mesej · /r mesej"
   },
-  "mc_whisper_login": {
-    "message": "log masuk di heatsync.org untuk hantar whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "pengguna Twitch \"$USER$\" tidak dijumpai",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "peraturan sebutan (pelayan)"
   },
   "mc_mr_signin": {
-    "message": "log masuk ke heatsync untuk urus peraturan"
+    "message": "peraturan sebutan memerlukan akaun heatsync · amaran perkataan pada peranti ini: peraturan penapis"
   },
   "mc_mr_none": {
     "message": "tiada peraturan — tambah di bawah"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "belum ada siaran — ikut orang atau siarkan"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "buka tab twitch.tv untuk berbisik"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "log masuk ke twitch.tv untuk berbisik"
   }
 }

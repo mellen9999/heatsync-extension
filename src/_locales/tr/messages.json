@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w kullanıcı mesaj · /dm kullanıcı mesaj · /r mesaj"
   },
-  "mc_whisper_login": {
-    "message": "fısıltı göndermek için heatsync.org'da giriş yap"
-  },
   "mc_whisper_user_not_found": {
     "message": "\"$USER$\" Twitch kullanıcısı bulunamadı",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "bahsetme kuralları (sunucu)"
   },
   "mc_mr_signin": {
-    "message": "kuralları yönetmek için heatsync'e giriş yap"
+    "message": "anma kuralları için heatsync hesabı gerekir · bu cihazda kelime uyarıları: filtre kuralları"
   },
   "mc_mr_none": {
     "message": "kural yok — aşağıdan ekle"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "henüz gönderi yok — insanları takip et ya da paylaş"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "fısıldamak için bir twitch.tv sekmesi aç"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "fısıldamak için twitch.tv'ye giriş yap"
   }
 }

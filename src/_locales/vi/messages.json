@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w người tin · /dm người tin · /r tin"
   },
-  "mc_whisper_login": {
-    "message": "đăng nhập heatsync.org để gửi whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "không tìm thấy người dùng Twitch \"$USER$\"",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "quy tắc nhắc tên (máy chủ)"
   },
   "mc_mr_signin": {
-    "message": "đăng nhập heatsync để quản lý quy tắc"
+    "message": "quy tắc nhắc tên cần tài khoản heatsync · cảnh báo từ khoá trên thiết bị này: quy tắc lọc"
   },
   "mc_mr_none": {
     "message": "chưa có quy tắc — thêm bên dưới"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "chưa có bài đăng — theo dõi mọi người hoặc đăng bài"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "mở một tab twitch.tv để nhắn thì thầm"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "đăng nhập twitch.tv để nhắn thì thầm"
   }
 }

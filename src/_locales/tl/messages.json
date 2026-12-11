@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w user mensahe · /dm user mensahe · /r mensahe"
   },
-  "mc_whisper_login": {
-    "message": "mag-login sa heatsync.org para magpadala ng whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch user na \"$USER$\" hindi nahanap",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "mga patakaran sa mention (server)"
   },
   "mc_mr_signin": {
-    "message": "mag-sign in sa heatsync para pamahalaan ang mga patakaran"
+    "message": "kailangan ng heatsync account ang mga mention rule · mga word alert sa device na ito: mga filter rule"
   },
   "mc_mr_none": {
     "message": "walang patakaran — magdagdag sa ibaba"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "wala pang post — mag-follow ng tao o mag-post"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "magbukas ng twitch.tv tab para mag-whisper"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "mag-log in sa twitch.tv para mag-whisper"
   }
 }

@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w उपयोगकर्ता संदेश · /dm उपयोगकर्ता संदेश · /r संदेश"
   },
-  "mc_whisper_login": {
-    "message": "whispers भेजने के लिए heatsync.org पर लॉगिन करें"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch उपयोगकर्ता \"$USER$\" नहीं मिला",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "मेंशन नियम (सर्वर)"
   },
   "mc_mr_signin": {
-    "message": "नियम प्रबंधित करने के लिए heatsync में साइन इन करें"
+    "message": "मेंशन नियमों के लिए heatsync खाता चाहिए · इस डिवाइस पर शब्द अलर्ट: फ़िल्टर नियम"
   },
   "mc_mr_none": {
     "message": "कोई नियम नहीं — नीचे जोड़ें"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "अभी कोई पोस्ट नहीं — लोगों को फ़ॉलो करें या पोस्ट करें"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "फुसफुसाने के लिए twitch.tv टैब खोलें"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "फुसफुसाने के लिए twitch.tv पर लॉग इन करें"
   }
 }

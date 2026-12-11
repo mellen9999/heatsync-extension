@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w потребител съобщение · /dm потребител съобщение · /r съобщение"
   },
-  "mc_whisper_login": {
-    "message": "влез в heatsync.org за изпращане на whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch потребител \"$USER$\" не е намерен",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "правила за споменавания (сървър)"
   },
   "mc_mr_signin": {
-    "message": "влез в heatsync, за да управляваш правилата"
+    "message": "правилата за споменавания изискват heatsync акаунт · сигнали за думи на това устройство: правила за филтри"
   },
   "mc_mr_none": {
     "message": "няма правила — добави отдолу"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "още няма публикации — последвай хора или публикувай"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "отвори раздел twitch.tv, за да пишеш шепот"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "влез в twitch.tv, за да пишеш шепот"
   }
 }

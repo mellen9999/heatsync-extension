@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w pseudo msg · /dm pseudo msg · /r msg"
   },
-  "mc_whisper_login": {
-    "message": "connecte-toi sur heatsync.org pour envoyer des chuchotements"
-  },
   "mc_whisper_user_not_found": {
     "message": "utilisateur Twitch \"$USER$\" introuvable",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "règles de mention (serveur)"
   },
   "mc_mr_signin": {
-    "message": "connecte-toi à heatsync pour gérer les règles"
+    "message": "les règles de mention demandent un compte heatsync · alertes de mots sur cet appareil: règles de filtre"
   },
   "mc_mr_none": {
     "message": "aucune règle — ajoute-en une ci-dessous"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "pas encore de posts — suis des gens ou publie"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "ouvre un onglet twitch.tv pour chuchoter"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "connecte-toi sur twitch.tv pour chuchoter"
   }
 }

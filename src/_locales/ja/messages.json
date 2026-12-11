@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w ユーザー メッセージ · /dm ユーザー メッセージ · /r メッセージ"
   },
-  "mc_whisper_login": {
-    "message": "ウィスパーを送るにはheatsync.orgにログイン"
-  },
   "mc_whisper_user_not_found": {
     "message": "twitchユーザー\"$USER$\"が見つかりません",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "メンションルール（サーバー）"
   },
   "mc_mr_signin": {
-    "message": "ルールを管理するには heatsync にサインイン"
+    "message": "メンションルールには heatsync アカウントが必要です · このデバイスの単語アラート: フィルタルール"
   },
   "mc_mr_none": {
     "message": "ルールなし — 下で追加"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "まだ投稿はありません — 誰かをフォローするか投稿しよう"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "ささやくには twitch.tv のタブを開いてください"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "ささやくには twitch.tv にログインしてください"
   }
 }

@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w používateľ správa · /dm používateľ správa · /r správa"
   },
-  "mc_whisper_login": {
-    "message": "prihlás sa na heatsync.org pre odosielanie whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch používateľ \"$USER$\" nenájdený",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "pravidlá zmienok (server)"
   },
   "mc_mr_signin": {
-    "message": "prihlás sa do heatsync a spravuj pravidlá"
+    "message": "pravidlá zmienok vyžadujú účet heatsync · upozornenia na slová v tomto zariadení: pravidlá filtrov"
   },
   "mc_mr_none": {
     "message": "žiadne pravidlá — pridaj nižšie"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "zatiaľ žiadne príspevky — sleduj ľudí alebo napíš"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "otvor kartu twitch.tv a pošli šepkanie"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "prihlás sa na twitch.tv a pošli šepkanie"
   }
 }

@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w utilizador msg · /dm utilizador msg · /r msg"
   },
-  "mc_whisper_login": {
-    "message": "inicia sessão em heatsync.org para enviar sussurros"
-  },
   "mc_whisper_user_not_found": {
     "message": "utilizador Twitch \"$USER$\" não encontrado",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "regras de menção (servidor)"
   },
   "mc_mr_signin": {
-    "message": "inicia sessão no heatsync para gerir as regras"
+    "message": "as regras de menção precisam de uma conta heatsync · alertas de palavras neste dispositivo: regras de filtro"
   },
   "mc_mr_none": {
     "message": "sem regras — adiciona uma abaixo"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "ainda sem publicações — segue pessoas ou publica"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "abre um separador do twitch.tv para sussurrar"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "entra no twitch.tv para sussurrar"
   }
 }

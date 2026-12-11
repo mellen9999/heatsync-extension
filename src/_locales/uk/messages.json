@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w користувач повідомлення · /dm користувач повідомлення · /r повідомлення"
   },
-  "mc_whisper_login": {
-    "message": "увійди на heatsync.org для надсилання шепоту"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch користувач \"$USER$\" не знайдений",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "правила згадок (сервер)"
   },
   "mc_mr_signin": {
-    "message": "увійди в heatsync, щоб керувати правилами"
+    "message": "правила згадок потребують акаунта heatsync · сповіщення про слова на цьому пристрої: правила фільтрів"
   },
   "mc_mr_none": {
     "message": "правил немає — додай нижче"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "ще немає дописів — підпишись на людей або напиши сам"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "відкрий вкладку twitch.tv, щоб надіслати шепіт"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "увійди на twitch.tv, щоб надіслати шепіт"
   }
 }

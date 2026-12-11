@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w användare meddelande · /dm användare meddelande · /r meddelande"
   },
-  "mc_whisper_login": {
-    "message": "logga in på heatsync.org för att skicka whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch-användare \"$USER$\" hittades inte",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "omnämnanderegler (server)"
   },
   "mc_mr_signin": {
-    "message": "logga in på heatsync för att hantera regler"
+    "message": "omnämnanderegler kräver ett heatsync-konto · ordlarm på den här enheten: filterregler"
   },
   "mc_mr_none": {
     "message": "inga regler — lägg till en nedan"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "inga inlägg än — följ folk eller posta själv"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "öppna en twitch.tv-flik för att viska"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "logga in på twitch.tv för att viska"
   }
 }

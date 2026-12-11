@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w gebruiker bericht · /dm gebruiker bericht · /r bericht"
   },
-  "mc_whisper_login": {
-    "message": "log in op heatsync.org om whispers te sturen"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch-gebruiker \"$USER$\" niet gevonden",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "vermeldingsregels (server)"
   },
   "mc_mr_signin": {
-    "message": "log in bij heatsync om regels te beheren"
+    "message": "vermeldingsregels hebben een heatsync-account nodig · woordmeldingen op dit apparaat: filterregels"
   },
   "mc_mr_none": {
     "message": "geen regels — voeg er hieronder een toe"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "nog geen berichten — volg mensen of post zelf"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "open een twitch.tv-tab om te fluisteren"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "log in op twitch.tv om te fluisteren"
   }
 }

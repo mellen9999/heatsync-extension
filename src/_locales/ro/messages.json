@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w utilizator mesaj · /dm utilizator mesaj · /r mesaj"
   },
-  "mc_whisper_login": {
-    "message": "autentifică-te pe heatsync.org pentru a trimite whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "utilizator Twitch \"$USER$\" negăsit",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "reguli de mențiune (server)"
   },
   "mc_mr_signin": {
-    "message": "conectează-te la heatsync pentru a gestiona regulile"
+    "message": "regulile de mențiuni au nevoie de un cont heatsync · alerte de cuvinte pe acest dispozitiv: reguli de filtrare"
   },
   "mc_mr_none": {
     "message": "nicio regulă — adaugă una mai jos"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "încă nicio postare — urmărește oameni sau postează"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "deschide o filă twitch.tv ca să șoptești"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "conectează-te pe twitch.tv ca să șoptești"
   }
 }

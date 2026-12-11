@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w 用户 消息 · /dm 用户 消息 · /r 消息"
   },
-  "mc_whisper_login": {
-    "message": "登录 heatsync.org 以发送悄悄话"
-  },
   "mc_whisper_user_not_found": {
     "message": "找不到 twitch 用户 \"$USER$\"",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "提及规则（服务器）"
   },
   "mc_mr_signin": {
-    "message": "登录 heatsync 以管理提及规则"
+    "message": "提及规则需要 heatsync 账号 · 本设备上的关键词提醒: 过滤规则"
   },
   "mc_mr_none": {
     "message": "没有规则 — 在下方添加"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "还没有帖子 — 关注别人或发一条"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "打开 twitch.tv 标签页才能发私信"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "登录 twitch.tv 才能发私信"
   }
 }

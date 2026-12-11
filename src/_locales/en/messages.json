@@ -807,9 +807,6 @@
   "mc_whisper_hint": {
     "message": "/w user msg · /dm user msg · /r msg"
   },
-  "mc_whisper_login": {
-    "message": "log in to heatsync.org to send whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "twitch user \"$USER$\" not found",
     "placeholders": {
@@ -3254,7 +3251,7 @@
     "message": "mention rules (server)"
   },
   "mc_mr_signin": {
-    "message": "sign in to heatsync to manage mention rules"
+    "message": "mention rules need a heatsync account · word alerts on this device: filter rules"
   },
   "mc_mr_none": {
     "message": "no rules — add one below"
@@ -8316,5 +8313,11 @@
   },
   "mc_social_empty_title": {
     "message": "no posts yet — follow people or post"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "open a twitch.tv tab to whisper"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "log in on twitch.tv to whisper"
   }
 }

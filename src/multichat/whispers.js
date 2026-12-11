@@ -513,8 +513,10 @@ async function sendTwitchWhisper(toUserId, message) {
       return { ok: false, error: emsg, errorKind: 'relink' }
     }
     if (isAuthFail) {
-      showToast(t('mc_whisper_login'), 'error')
-      return { ok: false, error: t('mc_whisper_login'), errorKind: 'auth' }
+      // the heatsync route has no twitch token, and off twitch.tv there is no fallback: what
+      // sends a whisper is the browser's own twitch session, which only a twitch.tv tab has
+      showToast(t('mc_whisper_open_twitch'), 'error')
+      return { ok: false, error: t('mc_whisper_open_twitch'), errorKind: 'auth' }
     }
     if (serverThrew || respStatus >= 500 || !serverResp) {
       const msg = t('mc_misc_hs_unreachable')
@@ -531,7 +533,7 @@ async function sendTwitchWhisper(toUserId, message) {
     const direct = await sendTwitchWhisperDirect(toUserId, message)
     if (direct.ok) return { ok: true }
     if (direct.noToken) {
-      showToast(t('mc_whisper_login'), 'error')
+      showToast(t('mc_whisper_twitch_login'), 'error')
       return { ok: false, error: t('mc_misc_no_twitch_session'), errorKind: 'auth' }
     }
     // The GQL fallback failed too — but if the PROXY already told us why

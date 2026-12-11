@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w felhasználó üzenet · /dm felhasználó üzenet · /r üzenet"
   },
-  "mc_whisper_login": {
-    "message": "jelentkezz be a heatsync.org-on whisperek küldéséhez"
-  },
   "mc_whisper_user_not_found": {
     "message": "Twitch felhasználó \"$USER$\" nem található",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "említésszabályok (szerver)"
   },
   "mc_mr_signin": {
-    "message": "jelentkezz be a heatsyncbe a szabályok kezeléséhez"
+    "message": "az említésszabályokhoz heatsync-fiók kell · szóriasztások ezen az eszközön: szűrőszabályok"
   },
   "mc_mr_none": {
     "message": "nincs szabály — adj hozzá alább"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "még nincs bejegyzés — kövess embereket vagy írj te"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "nyiss meg egy twitch.tv lapot a suttogáshoz"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "jelentkezz be a twitch.tv-re a suttogáshoz"
   }
 }

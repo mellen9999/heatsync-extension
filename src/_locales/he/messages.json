@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w משתמש הודעה · /dm משתמש הודעה · /r הודעה"
   },
-  "mc_whisper_login": {
-    "message": "התחבר ב-heatsync.org כדי לשלוח whispers"
-  },
   "mc_whisper_user_not_found": {
     "message": "משתמש Twitch \"$USER$\" לא נמצא",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "כללי אזכור (שרת)"
   },
   "mc_mr_signin": {
-    "message": "התחבר ל-heatsync כדי לנהל כללי אזכור"
+    "message": "כללי אזכור דורשים חשבון heatsync · התראות מילים במכשיר הזה: כללי סינון"
   },
   "mc_mr_none": {
     "message": "אין כללים — הוסף אחד למטה"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "אין פוסטים עדיין — עקוב אחרי אנשים או פרסם"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "פתח לשונית twitch.tv כדי ללחוש"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "התחבר ל-twitch.tv כדי ללחוש"
   }
 }

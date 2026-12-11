@@ -806,9 +806,6 @@
   "mc_whisper_hint": {
     "message": "/w 使用者 訊息 · /dm 使用者 訊息 · /r 訊息"
   },
-  "mc_whisper_login": {
-    "message": "在 heatsync.org 登入以傳送私語"
-  },
   "mc_whisper_user_not_found": {
     "message": "找不到 Twitch 使用者「$USER$」",
     "placeholders": {
@@ -3251,7 +3248,7 @@
     "message": "提及規則（伺服器）"
   },
   "mc_mr_signin": {
-    "message": "登入 heatsync 以管理提及規則"
+    "message": "提及規則需要 heatsync 帳號 · 本機上的關鍵字提醒: 過濾規則"
   },
   "mc_mr_none": {
     "message": "沒有規則 — 在下方新增"
@@ -8296,5 +8293,11 @@
   },
   "mc_social_empty_title": {
     "message": "還沒有貼文 — 追蹤別人或發一則"
+  },
+  "mc_whisper_open_twitch": {
+    "message": "開啟 twitch.tv 分頁才能發悄悄話"
+  },
+  "mc_whisper_twitch_login": {
+    "message": "登入 twitch.tv 才能發悄悄話"
   }
 }

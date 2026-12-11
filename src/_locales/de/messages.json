@@ -7964,7 +7964,7 @@
     "message": "ereignisse von $1 ausblenden"
   },
   "mc_toast_follow_events_hidden": {
-    "message": "ereigniszeilen von $1 sind ausgeblendet. rückgängig in den einstellungen › Stream-Events"
+    "message": "ereigniszeilen von $1 sind ausgeblendet. rückgängig in den einstellungen › stream-events"
   },
   "mc_leg_add": {
     "message": "kanal hinzufügen"
@@ -8292,6 +8292,6 @@
     }
   },
   "mc_set_paint_builder": {
-    "message": "gestalte dein eigenes Name-Paint auf heatsync.org · Speichern braucht plus"
+    "message": "gestalte dein eigenes name-paint auf heatsync.org · speichern braucht plus"
   }
 }

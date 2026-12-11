@@ -7997,7 +7997,7 @@
     }
   },
   "mc_ph_send_to_many": {
-    "message": "şuraya gönder $COUNT$: $NAMES$",
+    "message": "$COUNT$ kanala gönder: $NAMES$",
     "placeholders": {
       "count": {
         "content": "$1"

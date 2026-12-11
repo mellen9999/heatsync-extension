@@ -7997,7 +7997,7 @@
     }
   },
   "mc_ph_send_to_many": {
-    "message": "傳送到 $COUNT$:$NAMES$",
+    "message": "傳送到 $COUNT$：$NAMES$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -8019,7 +8019,7 @@
     }
   },
   "mc_ph_reply_many": {
-    "message": "在 $CHANNEL$ 回覆 @$USER$,一般訊息傳到 $REST$",
+    "message": "在 $CHANNEL$ 回覆 @$USER$，一般訊息傳到 $REST$",
     "placeholders": {
       "user": {
         "content": "$1"
@@ -8074,7 +8074,7 @@
     }
   },
   "mc_send_chip_only": {
-    "message": "正在傳送到 $CHANNEL$ · 這是唯一開啟的,請先開啟另一個",
+    "message": "正在傳送到 $CHANNEL$ · 這是唯一開啟的，請先開啟另一個",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8090,7 +8090,7 @@
     }
   },
   "mc_send_chip_reply_off": {
-    "message": "不在這則回覆裡,它只傳到 $CHANNEL$ · esc 取消回覆",
+    "message": "不在這則回覆裡，它只傳到 $CHANNEL$ · esc 取消回覆",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8117,10 +8117,10 @@
     "message": "傳送到"
   },
   "mc_set_h_send_next": {
-    "message": "傳送到此分頁的下一個頻道(在輸入框中)"
+    "message": "傳送到此分頁的下一個頻道（在輸入框中）"
   },
   "mc_set_h_send_switch": {
-    "message": "開啟或關閉該頻道作為傳送目標(在輸入框中)"
+    "message": "開啟或關閉該頻道作為傳送目標（在輸入框中）"
   },
   "mc_send_leg_failed": {
     "message": "無法傳送 — $CHANNEL$",

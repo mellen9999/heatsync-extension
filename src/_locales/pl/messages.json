@@ -7973,7 +7973,7 @@
     "message": "usuń ten kanał"
   },
   "mc_leg_full": {
-    "message": "karta mieści najwyżej $COUNT$ kanałów",
+    "message": "limit kanałów na karcie: $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -7981,7 +7981,7 @@
     }
   },
   "mc_leg_yt_full": {
-    "message": "karta mieści najwyżej $COUNT$ kanałów youtube",
+    "message": "limit kanałów youtube na karcie: $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -8033,7 +8033,7 @@
     }
   },
   "mc_send_many": {
-    "message": "$COUNT$ kanały",
+    "message": "kanały: $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1"

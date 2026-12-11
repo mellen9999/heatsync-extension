@@ -8049,7 +8049,7 @@
     }
   },
   "mc_send_one_stays": {
-    "message": "チャンネルを 1 つはオンのままにします"
+    "message": "1つはオンのままにします"
   },
   "mc_send_chip_on": {
     "message": "$CHANNEL$ に送信中 · クリックでオフ · alt+shift+$KEY$",

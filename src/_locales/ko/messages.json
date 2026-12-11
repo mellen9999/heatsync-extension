@@ -7997,7 +7997,7 @@
     }
   },
   "mc_ph_send_to_many": {
-    "message": "$COUNT$ 으로 전송: $NAMES$",
+    "message": "$COUNT$곳에 전송: $NAMES$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -8008,7 +8008,7 @@
     }
   },
   "mc_ph_reply_in": {
-    "message": "$CHANNEL$ 에서 @$USER$ 에게 답장",
+    "message": "$CHANNEL$에서 @$USER$에게 답장",
     "placeholders": {
       "user": {
         "content": "$1"
@@ -8019,7 +8019,7 @@
     }
   },
   "mc_ph_reply_many": {
-    "message": "$CHANNEL$ 에서 @$USER$ 에게 답장, 일반 줄은 $REST$ 으로",
+    "message": "$CHANNEL$에서 @$USER$에게 답장, 일반 줄은 $REST$에 전송",
     "placeholders": {
       "user": {
         "content": "$1"
@@ -8033,7 +8033,7 @@
     }
   },
   "mc_send_many": {
-    "message": "채널 $COUNT$ 개",
+    "message": "채널 $COUNT$개",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -8041,7 +8041,7 @@
     }
   },
   "mc_send_reply_only": {
-    "message": "답장은 $CHANNEL$ 으로만 갑니다",
+    "message": "답장은 $CHANNEL$에만 갑니다",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8052,7 +8052,7 @@
     "message": "채널 하나는 켜둡니다"
   },
   "mc_send_chip_on": {
-    "message": "$CHANNEL$ 으로 전송 중 · 클릭하면 끔 · alt+shift+$KEY$",
+    "message": "$CHANNEL$에 전송 중 · 클릭하면 끔 · alt+shift+$KEY$",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8063,7 +8063,7 @@
     }
   },
   "mc_send_chip_off": {
-    "message": "$CHANNEL$ 으로 전송 안 함 · 클릭하면 켬 · alt+shift+$KEY$",
+    "message": "$CHANNEL$에 전송 안 함 · 클릭하면 켬 · alt+shift+$KEY$",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8074,7 +8074,7 @@
     }
   },
   "mc_send_chip_only": {
-    "message": "$CHANNEL$ 으로 전송 중 · 켜진 건 이것뿐, 먼저 다른 걸 켜세요",
+    "message": "$CHANNEL$에 전송 중 · 켜진 건 이것뿐, 먼저 다른 걸 켜세요",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8082,7 +8082,7 @@
     }
   },
   "mc_send_chip_reply": {
-    "message": "이 답장은 $CHANNEL$ 으로 갑니다",
+    "message": "이 답장은 $CHANNEL$에 갑니다",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8090,7 +8090,7 @@
     }
   },
   "mc_send_chip_reply_off": {
-    "message": "이 답장에는 없음, $CHANNEL$ 으로만 갑니다 · esc 로 답장 취소",
+    "message": "이 답장에는 없음, $CHANNEL$에만 갑니다 · esc로 답장 취소",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8106,7 +8106,7 @@
     }
   },
   "mc_send_target_now": {
-    "message": "$LEG$ 로 보내는 중",
+    "message": "$LEG$에 전송 중",
     "placeholders": {
       "leg": {
         "content": "$1"
@@ -8123,7 +8123,7 @@
     "message": "그 채널을 전송 대상으로 켜거나 끔 (입력창에서)"
   },
   "mc_send_leg_failed": {
-    "message": "보내지 못했어 — $CHANNEL$",
+    "message": "보내지 못했습니다 — $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8164,7 +8164,7 @@
     "message": "비거나 너무 길거나 다른 내 명령어가 돼요"
   },
   "mc_usercmd_hint": {
-    "message": "{1} {2+} {input} {channel} {user} 는 입력한 말로 채워져요. 기본 명령어 이름이 항상 우선"
+    "message": "{1} {2+} {input} {channel} {user}는 입력한 말로 채워져요. 기본 명령어 이름이 항상 우선"
   },
   "mc_usercmd_taken": {
     "message": "$NAME$ 은(는) 이미 명령어예요",

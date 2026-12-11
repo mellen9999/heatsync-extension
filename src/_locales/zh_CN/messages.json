@@ -7997,7 +7997,7 @@
     }
   },
   "mc_ph_send_to_many": {
-    "message": "发送到 $COUNT$:$NAMES$",
+    "message": "发送到 $COUNT$：$NAMES$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -8019,7 +8019,7 @@
     }
   },
   "mc_ph_reply_many": {
-    "message": "在 $CHANNEL$ 回复 @$USER$,普通消息发到 $REST$",
+    "message": "在 $CHANNEL$ 回复 @$USER$，普通消息发到 $REST$",
     "placeholders": {
       "user": {
         "content": "$1"
@@ -8074,7 +8074,7 @@
     }
   },
   "mc_send_chip_only": {
-    "message": "正在发送到 $CHANNEL$ · 这是唯一开启的,请先开启另一个",
+    "message": "正在发送到 $CHANNEL$ · 这是唯一开启的，请先开启另一个",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8090,7 +8090,7 @@
     }
   },
   "mc_send_chip_reply_off": {
-    "message": "不在这条回复里,它只发到 $CHANNEL$ · esc 取消回复",
+    "message": "不在这条回复里，它只发到 $CHANNEL$ · esc 取消回复",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -8117,10 +8117,10 @@
     "message": "发送到"
   },
   "mc_set_h_send_next": {
-    "message": "发送到此标签页的下一个频道(在输入框中)"
+    "message": "发送到此标签页的下一个频道（在输入框中）"
   },
   "mc_set_h_send_switch": {
-    "message": "开启或关闭该频道作为发送目标(在输入框中)"
+    "message": "开启或关闭该频道作为发送目标（在输入框中）"
   },
   "mc_send_leg_failed": {
     "message": "无法发送 — $CHANNEL$",

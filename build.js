@@ -883,7 +883,12 @@ const ENTRY_MODULES = {
     'multichat/x-glyph.js',
     'multichat/emote-rungs.js',
   ],
-  'heatsync-button.js': ['multichat/x-glyph.js', 'multichat/emote-upload-core.js', 'content/native-emote-upload.js'],
+  'heatsync-button.js': [
+    'multichat/x-glyph.js',
+    'multichat/emote-upload-core.js',
+    'content/native-emote-upload.js',
+    'content/native-device-favs.js',
+  ],
 }
 
 // Read lib files — full set by default, or core + the named extras.

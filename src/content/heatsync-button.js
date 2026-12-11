@@ -66,6 +66,7 @@
     let channelEmotesCache = []
     let cachedAuthToken = null
     let inventoryEmotesCache = []
+    let deviceFavsCache = [] // signed out, the "mine" tab shows the favourites kept on this device
     let _inventoryNames = new Set()
     let _inventoryHashes = new Set()
     let _inventoryIds = new Set()
@@ -2041,6 +2042,7 @@
 
       const iconUrl = getIconUrl()
       await getAuthToken()
+      if (cachedAuthToken === null) deviceFavsCache = await hsNativeDeviceFavsLoad()
       // Heatsync chat switched off for this site (the popup's switch, or "native chat" in the picker):
       // the page is on its own chat, and this panel is the way back.
       const siteGate = SITE_GATES.find(([host]) => location.hostname.endsWith(host))?.[1]
@@ -2607,7 +2609,7 @@
         const channelNames = new Set(channelEmotesCache.map((e) => e.name))
         emotes = pickerShown(globalEmotesCache).filter((e) => !channelNames.has(e.name))
       } else if (currentTab === 'mine') {
-        emotes = pickerShown(inventoryEmotesCache)
+        emotes = pickerShown(isLoggedIn ? inventoryEmotesCache : deviceFavsCache)
       } else if (currentTab === 'emoji') {
         // Use EMOJI_DATA from emoji-data.js
         if (typeof EMOJI_DATA !== 'undefined') {
@@ -2668,6 +2670,14 @@
       }))
 
       while (grid.firstChild) grid.removeChild(grid.firstChild)
+
+      // signed out, "mine" is this device's favourites: the account's inventory is one line away
+      if (currentTab === 'mine' && !isLoggedIn) {
+        const note = document.createElement('div')
+        note.className = 'heatsync-login-msg'
+        note.textContent = t('btn_login_save_emotes')
+        grid.appendChild(note)
+      }
 
       // Import-channel bar (channel tab only, logged-in users)
       if (currentTab === 'channel' && isLoggedIn && currentChannel) {

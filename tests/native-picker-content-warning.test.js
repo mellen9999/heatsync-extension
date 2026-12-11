@@ -234,7 +234,7 @@ describe('the other lists', () => {
   test('the tabs, the recents, the removed list and the counts all read through the gate', () => {
     expect(SRC).toContain('emotes = pickerShown(channelEmotesCache)')
     expect(SRC).toContain('pickerShown(globalEmotesCache).filter((e) => !channelNames.has(e.name))')
-    expect(SRC).toContain('emotes = pickerShown(inventoryEmotesCache)')
+    expect(SRC).toContain('emotes = pickerShown(isLoggedIn ? inventoryEmotesCache : deviceFavsCache)')
     expect(SRC).toContain('const removed = pickerShown(removedEmotesCache)')
     expect(SRC).toContain('countChannel.textContent = pickerShown(channelEmotesCache).length')
     expect(SRC).toMatch(/_virtualRecents = recentEmotes\.filter\(\s*\(r\) =>\s*!pickerCwHidden\(r\)/)

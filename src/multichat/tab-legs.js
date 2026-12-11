@@ -11,7 +11,8 @@
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES) after send-targets.js.
 
-const TAB_NO_LEGS = Object.freeze([])
+/** @type {any[]} */
+const TAB_NO_LEGS = []
 // one reading per tab object, until its list or its primaries change (a list is replaced, never edited in place)
 const TAB_LEG_READ = new WeakMap()
 
@@ -25,6 +26,14 @@ function ytTabOf(id) {
 /** is this youtube buffer id an extra leg's */
 const ytIsLegId = (id) => typeof id === 'string' && ytTabOf(id) !== id
 
+/** what a youtube row of an extra leg's feed is read by: the key its emotes are filed under and its leg's key; null for any other feed */
+function ytLegRead(feedId) {
+  if (!ytIsLegId(feedId)) return null
+  const tab = config.channels.find((c) => c.id === ytTabOf(feedId))
+  const leg = tab && tabExtraLegs(tab).find((l) => ytLegId(tab.id, l.n) === feedId)
+  return { emote: String(feedId).toLowerCase(), leg: leg ? leg.key : '' }
+}
+
 /**
  * The extra legs of a tab, in order, numbered per platform (the primary is 1, so the first extra of a platform is 2).
  * `value` is the leg as stored (a youtube leg may be a url, a handle or a channel id); `channel` is what the panel
@@ -34,7 +43,7 @@ const ytIsLegId = (id) => typeof id === 'string' && ytTabOf(id) !== id
  */
 function tabExtraLegs(ch) {
   const more = ch?.more
-  if (!Array.isArray(more) || !more.length) return TAB_NO_LEGS
+  if (!ch || !Array.isArray(more) || !more.length) return TAB_NO_LEGS
   const sig = `${ch.twitch || ''}|${ch.kick || ''}|${ch.youtube || ''}|${ch.id || ''}`
   const held = TAB_LEG_READ.get(ch)
   if (held && held.more === more && held.sig === sig) return held.out
@@ -132,6 +141,7 @@ function tabMoreSuffix(ch) {
  * @returns {Array<{id: string, platform: 'twitch'|'kick'|'youtube', channel: string, extra: boolean, n: number, value?: string}>}
  */
 function tabLegList(ch) {
+  /** @type {any[]} */
   const out = []
   if (ch?.twitch) out.push({ id: 'twitch', platform: 'twitch', channel: String(ch.twitch), extra: false, n: 1 })
   if (ch?.kick) out.push({ id: 'kick', platform: 'kick', channel: String(ch.kick), extra: false, n: 1 })
@@ -189,6 +199,7 @@ const tabLegPlatform = (id) => String(id).split(':', 1)[0]
  */
 function tabKeepChoice(sendTargets, joined) {
   if (!sendTargets) return undefined
+  /** @type {Record<string, boolean>} */
   const out = {}
   let on = false
   for (const id of Object.keys(sendTargets)) {
@@ -207,6 +218,7 @@ function tabKeepChoice(sendTargets, joined) {
  * @returns {{slot: Record<string, {id: string, channel: string, value: string}|null>, rest: Array<{id: string, platform: string, channel: string, value: string}>}}
  */
 function tabPickSendLegs(ch, on) {
+  /** @type {Record<string, any>} */
   const slot = { twitch: null, kick: null, youtube: null }
   const rest = []
   for (const l of tabLegList(ch)) {
@@ -255,5 +267,72 @@ function tabTargetWords(chips) {
     n: on.length,
     names: names.join(', '),
     text: on.length > 1 ? `${on.length}: ${names.join(', ')}` : names[0] || '',
+  }
+}
+
+// ---- opening and closing a tab's extra channels ----
+//
+// One reconciler: what the saved tabs ask for (each tab's `more`) against what this page has opened. It runs wherever
+// the tab list can change (saveConfig, a sync or another tab's write, the first join of a page), so an add, a remove
+// and an edit all land the same way and none of them has to remember the legs. A twitch or kick leg joins that
+// platform's room like a primary (the room is shared: a channel two tabs read is joined once). A youtube leg
+// subscribes under its own id (`tab~y2`), so its feed, status and watchdog are a channel of their own; the tab
+// reads it through its id (ytTabOf).
+
+const _legsOpen = new Map() // open key → what to undo
+
+function reconcileLegs() {
+  if (typeof config === 'undefined' || !Array.isArray(config?.channels) || !irc) return
+  const want = new Map()
+  for (const ch of config.channels) {
+    for (const l of tabExtraLegs(ch)) {
+      const k = l.platform === 'youtube' ? `y|${ytLegId(ch.id, l.n)}|${l.value}` : l.key
+      if (!want.has(k)) want.set(k, { tab: ch, leg: l })
+    }
+  }
+  // closed first: a leg that moved parts, then the same pass opens what is new
+  for (const [k, undo] of [..._legsOpen]) {
+    if (want.has(k)) continue
+    _legsOpen.delete(k)
+    try {
+      undo()
+    } catch (_) {}
+  }
+  for (const [k, { tab, leg }] of want) {
+    if (_legsOpen.has(k)) continue
+    const undo = openLeg(tab, leg)
+    if (undo) _legsOpen.set(k, undo)
+  }
+}
+
+/** Join one extra leg; the function that undoes it, or null when it could not be opened (a gate off, a client not up yet). */
+function openLeg(tab, leg) {
+  if (leg.platform === 'twitch') {
+    if (!isEnabled('irc-twitch') || !irc) return null
+    trackJoin(tab.id, irc.join(leg.channel))
+    joinExtraChannel('twitch', leg.channel)
+    return () => mcLeaveUnshown('twitch', leg.channel, config.channels)
+  }
+  if (leg.platform === 'kick') {
+    if (!isEnabled('chat-kick') || !kickChat) return null
+    trackJoin(tab.id, kickChat.join(leg.channel))
+    return () => mcLeaveUnshown('kick', leg.channel, config.channels)
+  }
+  if (gateAtBoot('chat-youtube') === false) return null
+  const id = ytLegId(tab.id, leg.n)
+  youtubeLinks.set(id, { url: leg.value, videoId: '', channelName: '' })
+  ytSubscribedUrls.set(id, leg.value)
+  ytChanLastSeen.set(id, Date.now())
+  ytSubscribe(id, leg.value, id)
+  return () => {
+    const link = youtubeLinks.get(id)
+    chrome.runtime
+      .sendMessage({ type: 'youtube_ws_unsubscribe', videoId: link?.videoId || '', url: leg.value, channelId: id })
+      .catch(() => {})
+    youtubeLinks.delete(id)
+    ytChanLastSeen.delete(id)
+    ytChanRejoinAttempts.delete(id)
+    ytSubscribedUrls.delete(id)
+    channelYtMessages.delete(id)
   }
 }

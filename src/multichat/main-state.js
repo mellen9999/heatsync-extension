@@ -36,6 +36,16 @@ function getChannelLookup() {
     if (ch.kick) _channelLookup.kick.set(ch.kick, ch)
     if (ch.id) _channelLookup.byId.set(ch.id, ch)
   }
+  // a channel a tab reads as an EXTRA leg routes to that tab too (its rows, its unread count, its filter rules); a tab
+  // that holds the same channel as its own primary keeps it. Readers that act in a channel (mod, send) check tabExtraLegs
+  for (const ch of config.channels) {
+    if (!ch.more?.length) continue
+    for (const l of tabExtraLegs(ch)) {
+      if (l.platform === 'youtube') continue
+      const map = _channelLookup[l.platform]
+      if (!map.has(l.channel)) map.set(l.channel, ch)
+    }
+  }
   return _channelLookup
 }
 function getChannelById(id) {
@@ -233,6 +243,11 @@ function tabIsLiveFromSets(ch) {
     isChannelLive(tw, 'twitch') ||
     isChannelLive(ki, 'kick') ||
     isChannelLive(yt, 'youtube') ||
+    // a tab is live when any of its channels is
+    (ch.more?.length > 0 &&
+      tabExtraLegs(ch).some((l) =>
+        isChannelLive(l.platform === 'youtube' ? tabYtHandle({ youtube: l.value }) : l.channel, l.platform),
+      )) ||
     (!tw && !ki && !ch.youtube && isChannelLive(ch.id?.toLowerCase(), 'twitch'))
   )
 }

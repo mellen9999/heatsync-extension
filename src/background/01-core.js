@@ -1333,6 +1333,31 @@ function isValidSyncedChannel(ch) {
 }
 
 /**
+ * A synced tab's extra channels (`more`: one-key objects, shared/tab-legs.ts), as far as the background lets them
+ * through: each item must be one leg of a platform, shaped like that platform's primary (a login that reaches irc is
+ * the thing to keep CRLF out of). A bad item is dropped, the rest kept, at most five (a tab holds six channels);
+ * a `more` that is not a list is dropped; an absent key stays absent. The panel cleans the list again when it reads it.
+ */
+function cleanSyncedMore(ch) {
+  if (!('more' in ch)) return ch
+  if (!Array.isArray(ch.more)) {
+    const { more: _drop, ...rest } = ch
+    return rest
+  }
+  const more = []
+  for (const item of ch.more) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+    const keys = Object.keys(item)
+    const k = keys[0]
+    if (keys.length !== 1 || (k !== 'twitch' && k !== 'kick' && k !== 'youtube')) continue
+    if (typeof item[k] !== 'string' || !item[k] || !isValidSyncedChannel({ [k]: item[k] })) continue
+    more.push({ [k]: item[k] })
+    if (more.length >= 5) break
+  }
+  return { ...ch, more }
+}
+
+/**
  * Every config read on the server races the write of a push, so a frame read
  * before a write can land after the echo of it and lay the old tab list back
  * (M9). The server stamps each frame with the row's multichat_rev; one older

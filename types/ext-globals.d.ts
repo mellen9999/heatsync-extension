@@ -13,3 +13,9 @@ declare const HS: any
 
 // scripts/lib/chat-gifs-bundle.mjs: the twitch gif-keyboard rules as one global in the multichat bundle
 declare const hsChatGifs: any
+// scripts/lib/tab-legs-bundle.mjs: the channels a tab holds (shared/tab-legs.ts) as one global in the multichat bundle
+declare const hsTabLegs: any
+
+// irc.js: asks the worker to hold / drop one more room (not exported there, a bare name in the bundle)
+declare function joinExtraChannel(platform: string, channel: string, opts?: { scoped?: boolean }): void
+declare function leaveExtraChannel(platform: string, channel: string, opts?: { scoped?: boolean }): void

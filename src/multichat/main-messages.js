@@ -683,7 +683,12 @@ function buildMessageDiv(m, tabId) {
       : isSelf(m)
         ? hsMarksSelfRowHtml(uidTwitch)
         : hsMarksOtherRowHtml(m, uidTwitch)
-  const platformBadge = platformMarkHtml(markPlat, { enabled: platformBadgesEnabled, host: hostPlatform })
+  // a tab that reads two or more channels of a platform numbers that platform's tile ([T2]); the channel is its hover
+  const legTab = tabId && m.type !== 'stream-event' ? getChannelById(tabId) : null
+  const legNum = legTab?.more?.length ? tabLegNumber(legTab, m) : ''
+  const platformBadge = legNum
+    ? platformMarkHtml(markPlat, { host: hostPlatform, leg: legNum, title: tabLegTitle(legTab, m) })
+    : platformMarkHtml(markPlat, { enabled: platformBadgesEnabled, host: hostPlatform })
   const safeScColor = sanitizeColor(m.scColor || '#ffff00')
   const scBadge =
     isSuperChat && m.amount
@@ -1050,6 +1055,7 @@ function buildMessageDiv(m, tabId) {
     div.dataset.msgLogin = m.login || m.user || ''
     div.dataset.msgChannel = m.channel || ''
     div.dataset.msgPlatform = m.platform || ''
+    if (m._leg) div.dataset.msgLeg = m._leg // a youtube row of a tab's extra channel: which one (a reply and a mod action act there)
     // Send time (tmi-sent-ts / the platform's own stamp), not receive time —
     // it picks the UTC day in a /search/logs permalink, and the archive stores the
     // same value. Without it a row can be identified but not cited.
@@ -1744,6 +1750,16 @@ function isMultiPlatformTab(tabId) {
   // tabs (mirrors renderMessages bleed fix)
   const ytMsgs = channelYtMessages.get(tabId)?.length || 0
   if (ytMsgs) count++
+  // a tab that reads several channels is merged however many platforms they are on: its rows come from more than one room
+  for (const l of tabExtraLegs(ch)) {
+    const rows =
+      l.platform === 'twitch'
+        ? irc?.getCount(l.channel)
+        : l.platform === 'kick'
+          ? kickChat?.getCount(l.channel)
+          : channelYtMessages.get(ytLegId(ch.id, l.n))?.length
+    if (rows) count++
+  }
   return count > 1
 }
 

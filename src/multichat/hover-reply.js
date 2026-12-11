@@ -25,6 +25,7 @@ function rowReplyState(msg, fallbackUser = '') {
     user: d.msgUser || fallbackUser,
     channel: d.msgChannel || '',
     platform: d.msgPlatform || '',
+    ...(d.msgLeg ? { leg: d.msgLeg } : null),
   }
 }
 

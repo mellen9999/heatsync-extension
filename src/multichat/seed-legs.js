@@ -69,6 +69,15 @@ export function mcMergeLegs(mine, theirs, prev) {
   for (const leg of ['twitch', 'kick', 'youtube']) {
     if (!mine[leg] && theirs?.[leg] && (!prev || theirs[leg] !== prev[leg])) mine[leg] = theirs[leg]
   }
+  // extra channels: a tab that has none of its own list (never had one) takes what another tab or device set; a list
+  // it has, even an empty one (the extras were removed on purpose), stays as it is
+  if (
+    !Array.isArray(mine.more) &&
+    Array.isArray(theirs?.more) &&
+    JSON.stringify(theirs.more) !== JSON.stringify(prev?.more)
+  ) {
+    mine.more = theirs.more
+  }
   return mine
 }
 

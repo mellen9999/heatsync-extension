@@ -52,8 +52,12 @@ export function platformMark(platform) {
 // The mark span every chat/event row wears. `host` is the page's platform
 // ('twitch'|'kick'|'yt'): with the platform-badges setting off, only the page's
 // OWN platform's mark is hidden (documented rule, same for every platform).
-export function platformMarkHtml(platform, { enabled = true, host = '' } = {}) {
+// `leg` is the channel's number in a tab that reads two or more channels of this platform ([T2]); it always shows,
+// whatever the platform-badges setting says (the number is what tells the channels apart), and `title` is its hover text.
+export function platformMarkHtml(platform, { enabled = true, host = '', leg = '', title = '' } = {}) {
   const mk = platformMark(platform)
-  if (!enabled && mk.key === platformMark(host).key) return ''
-  return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}" style="font-size:13px;margin-right:3px;font-weight:700;vertical-align:middle;color:${escapeHtml(mk.color)}">${escapeHtml(mk.label)}</span>`
+  if (!enabled && !leg && mk.key === platformMark(host).key) return ''
+  const label = leg ? `[${mk.letter}${leg}]` : mk.label
+  const tip = title ? ` title="${escapeHtml(title)}"` : ''
+  return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${tip} style="font-size:13px;margin-right:3px;font-weight:700;vertical-align:middle;color:${escapeHtml(mk.color)}">${escapeHtml(label)}</span>`
 }

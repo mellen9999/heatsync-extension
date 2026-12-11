@@ -357,7 +357,7 @@ function updateTabBar() {
         if (videoId) resolveYtTabLabel(ch.id, videoId)
       }
     }
-    tab.textContent = label
+    tab.textContent = label + tabMoreSuffix(ch) // a tab with extra channels says how many (+2)
     // Restore live dot from cached liveChannelSet (survives tab recreate).
     // Check BOTH twitch and kick slugs — a Kick-only channel or a paired
     // channel whose twitch handle differs from its kick slug would otherwise

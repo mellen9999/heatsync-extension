@@ -139,7 +139,10 @@ const _cfgChannelKey = (c) =>
 function _rememberPersisted(channels) {
   const list = Array.isArray(channels) ? channels : []
   _lastPersistedLegs = new Map(
-    list.map((c) => [_cfgChannelKey(c), { twitch: c?.twitch || '', kick: c?.kick || '', youtube: c?.youtube || '' }]),
+    list.map((c) => [
+      _cfgChannelKey(c),
+      { twitch: c?.twitch || '', kick: c?.kick || '', youtube: c?.youtube || '', more: c?.more },
+    ]),
   )
   _lastPersistedChannelKeys = new Set(list.map(_cfgChannelKey))
 }
@@ -150,6 +153,7 @@ let _saveConfigChain = Promise.resolve()
 
 function saveConfig() {
   _channelLookup = null
+  reconcileLegs() // a tab's extra channels follow the list (tab-legs.js)
   if (typeof updateSendTag === 'function') updateSendTag()
   // Notify any open UI (profile card, etc.) that channel list may have changed
   try {
@@ -1285,6 +1289,7 @@ function listenForSettingsChanges() {
         config.channels = mcKeepChannelObjects(oldChannels, newChannels)
         _rememberPersisted(newChannels)
         _channelLookup = null
+        reconcileLegs() // the tabs' extra channels join or part to match the list that arrived
         config.enabled = newConfig.enabled !== undefined ? newConfig.enabled : config.enabled
         updateTabBar()
         // If current tab was removed, fall back (temp tab or a saved one covering it)

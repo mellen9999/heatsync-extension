@@ -15,7 +15,10 @@ export function mcDroppedTwitch(channels, joined, extra = []) {
     const tw = typeof name === 'string' ? name.trim().toLowerCase() : ''
     if (tw && !joined.has(tw) && !out.includes(tw)) out.push(tw)
   }
-  for (const ch of channels || []) want(ch?.twitch)
+  for (const ch of channels || []) {
+    want(ch?.twitch)
+    for (const item of Array.isArray(ch?.more) ? ch.more : []) want(item?.twitch) // a tab's extra twitch channels
+  }
   for (const name of extra) want(name)
   return out
 }
@@ -25,7 +28,9 @@ function mcStillNamed(field, name, channels, extra) {
   const want = typeof name === 'string' ? name.trim().toLowerCase() : ''
   if (!want) return false
   const same = (n) => typeof n === 'string' && n.trim().toLowerCase() === want
-  return (channels || []).some((ch) => same(ch?.[field])) || extra.some(same)
+  // a tab names a room as its primary or as one of its extra channels (`more`: [{twitch: 'x'}])
+  const named = (ch) => same(ch?.[field]) || (Array.isArray(ch?.more) && ch.more.some((item) => same(item?.[field])))
+  return (channels || []).some(named) || extra.some(same)
 }
 
 /** True while some tab other than the one going away, or the page's stream, still names this twitch login. */

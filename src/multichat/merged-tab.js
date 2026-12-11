@@ -70,6 +70,8 @@ function mergedTabSources(id, take, ensureJoined) {
   }
   // Channel tab — merge IRC + Kick + per-channel YouTube messages
   const ch = getChannelById(id)
+  // a tab with extra channels reads each platform's channels as one run (tab-legs.js); every other tab is untouched
+  if (ch?.more?.length) return legTabSources(ch, take)
   const ircMsgs = ch?.twitch ? irc?.getTail(ch.twitch, take) || [] : []
   const kickMsgs = ch?.kick ? kickChat?.getTail(ch.kick, take) || [] : []
   // YouTube ONLY from this channel's own explicit link. The global
@@ -80,6 +82,29 @@ function mergedTabSources(id, take, ensureJoined) {
   // alone. Explicitly-linked channels already get their YT via
   // channelYtMessages[id]. See [[heatsync_yt_handle_guess_bleed]].
   return [ircMsgs, kickMsgs, channelYtMessages.get(id) || []]
+}
+
+// The sources of a tab that reads more than one channel: per platform, the primary's rows and every extra leg's,
+// merged by display order into one run (fairMerge then treats the platform as one source, as before). The newest
+// `take` rows of each platform, like the one-channel read. A youtube leg's rows live in the buffer of its own id.
+function legTabSources(ch, take) {
+  const extras = tabExtraLegs(ch)
+  /** @type {Record<string, any[][]>} */
+  const runs = { twitch: [], kick: [], youtube: [] }
+  if (ch.twitch && irc) runs.twitch.push(irc.getTail(ch.twitch, take) || [])
+  if (ch.kick && kickChat) runs.kick.push(kickChat.getTail(ch.kick, take) || [])
+  runs.youtube.push(channelYtMessages.get(ch.id) || [])
+  for (const l of extras) {
+    if (l.platform === 'twitch' && irc) runs.twitch.push(irc.getTail(l.channel, take) || [])
+    else if (l.platform === 'kick' && kickChat) runs.kick.push(kickChat.getTail(l.channel, take) || [])
+    else if (l.platform === 'youtube') runs.youtube.push(channelYtMessages.get(ytLegId(ch.id, l.n)) || [])
+  }
+  return ['twitch', 'kick', 'youtube'].map((p) => {
+    const r = runs[p].filter((run) => run.length)
+    if (r.length < 2) return r[0] || []
+    const merged = mergeSortedRuns(r)
+    return merged.length > take ? merged.slice(merged.length - take) : merged
+  })
 }
 
 // What fairMerge keys its choice on: which sources have rows (a bit each, in

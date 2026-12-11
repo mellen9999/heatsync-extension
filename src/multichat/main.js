@@ -802,6 +802,8 @@ async function init() {
         { budgetMs: 6, respectScroll: false },
       )
       .catch(() => {})
+      // the extra channels of every tab, after the primaries (tab-legs.js)
+      .finally(() => reconcileLegs())
     // A tab whose twitch channel this page dropped froze until a refresh —
     // rejoin anything still shown (rejoin.js).
     if (gTwitch) {

@@ -886,6 +886,11 @@ async function updateLiveStatus() {
     if (ch.twitch) twitchAll.push(ch.twitch)
     if (ch.kick) kickAll.push(ch.kick)
     if (!ch.twitch && !ch.kick && ch.id && !ch.youtube) twitchAll.push(ch.id) // legacy twitch-id-only entries
+    // a tab is live when any of its channels is (tabIsLiveFromSets)
+    for (const l of tabExtraLegs(ch)) {
+      if (l.platform === 'twitch') twitchAll.push(l.channel)
+      else if (l.platform === 'kick') kickAll.push(l.channel)
+    }
   }
   const urlCh = getCurrentChannel()
   if (urlCh) {

@@ -31,4 +31,8 @@ const big = new Function(
   'getSetting',
   `${BIG}\nreturn { hsReadEmoji, hsBigLine, hsBigRung, hsBigBoxW, hsBigRowOk, hsMarkBigRow }`,
 )(globalThis[LAW_GLOBAL], (k) => globalThis.getSetting?.(k))
-Object.assign(globalThis, { lawReadCtx, lawReadWord, _acPicKey, ...rooms, ...big })
+// the youtube feed ids of a tab's extra channels (tab-legs.js): pure, so a harness that carves social.js gets them as globals
+const LEGS = readFileSync(join(ROOT, 'src', 'multichat', 'tab-legs.js'), 'utf8')
+const YT_IDS = LEGS.slice(LEGS.indexOf('const ytLegId ='), LEGS.indexOf('/** what a youtube row of an extra leg'))
+const ytIds = new Function(`${YT_IDS}\nreturn { ytLegId, ytTabOf, ytIsLegId }`)()
+Object.assign(globalThis, { ...ytIds, lawReadCtx, lawReadWord, _acPicKey, ...rooms, ...big })

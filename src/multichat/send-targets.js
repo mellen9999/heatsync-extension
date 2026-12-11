@@ -101,6 +101,14 @@ function liveLegsOf(ch) {
   if (isChannelLive(ch.twitch?.toLowerCase(), 'twitch')) live.add('twitch')
   if (isChannelLive(ch.kick?.toLowerCase(), 'kick')) live.add('kick')
   if (ch.youtube && typeof tabYtHandle === 'function' && isChannelLive(tabYtHandle(ch), 'youtube')) live.add('youtube')
+  // an extra channel is a leg of its own: its key is `twitch:forsen`
+  if (ch.more?.length && typeof tabExtraLegs === 'function') {
+    for (const l of tabExtraLegs(ch)) {
+      const name =
+        l.platform === 'youtube' && typeof tabYtHandle === 'function' ? tabYtHandle({ youtube: l.value }) : l.channel
+      if (isChannelLive(name, l.platform)) live.add(l.key)
+    }
+  }
   return live
 }
 

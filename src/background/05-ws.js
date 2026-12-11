@@ -1791,7 +1791,7 @@ function handleWSMessage(msg) {
         // Cross-device sync: server sent updated multichat config
         if (Array.isArray(msg.channels) && !isStaleConfigRev(mcConfigRevSeen, currentUsername, msg.rev)) {
           // Reject malformed entries — CRLF injection in IRC (see isValidSyncedChannel).
-          const validChannels = msg.channels.filter(isValidSyncedChannel)
+          const validChannels = msg.channels.filter(isValidSyncedChannel).map(cleanSyncedMore)
           log(' 📋 Multichat config sync received:', validChannels.length, 'channels')
           browser.storage.local
             .get(['heatsync_multichat'])

@@ -84,7 +84,7 @@ function ytSubscribe(channelId, slot, emoteChannel) {
   }
   // Asking for a stream's chat IS joining it: the tab reads "connecting…" until this settles, and a
   // youtube-only tab has no twitch/kick join to settle it.
-  trackJoin(channelId === '__live_yt_auto__' ? 'live' : channelId, Promise.resolve())
+  trackJoin(channelId === '__live_yt_auto__' ? 'live' : ytTabOf(channelId), Promise.resolve())
   // A premiere has no server feed to backfill from: its rows live in YouTube's own chat frame, which
   // may have read them before this overlay was listening. Ask it to play them again.
   try {
@@ -764,7 +764,7 @@ function ingestReplayYtMsg(targetChannelId, ytMsg) {
       if (m.id) ids.add(String(m.id))
     }
   }
-  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : targetChannelId
+  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : ytTabOf(targetChannelId)
   // Count before the branch — heat is about the channel, so the tab you're
   // looking at counts too, and updateTabIndicator never fires for it.
   bumpTabActivity(tabId, currentTab === tabId)
@@ -869,7 +869,7 @@ function dispatchYtStreamEvent(targetChannelId, msg) {
   // enqueueYtForPacing/ingestReplayYtMsg already fire the generic 'has-new'
   // dot via updateTabIndicator on a non-active tab; this adds the
   // banner-specific highlight alongside it.
-  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : targetChannelId
+  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : ytTabOf(targetChannelId)
   if (currentTab !== tabId) litStreamTab(tabBarElement?.querySelector(`[data-tab="${tabId}"]`))
 }
 
@@ -927,7 +927,7 @@ function commitPacedYtMsg(targetChannelId, ytMsg) {
     }
   }
   if (typeof chatLogsLive === 'function') chatLogsLive(ytMsg)
-  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : targetChannelId
+  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : ytTabOf(targetChannelId)
   // Count before the branch — see ingestReplayYtMsg above.
   bumpTabActivity(tabId, currentTab === tabId)
   refreshTabCounter(tabId)
@@ -1187,7 +1187,10 @@ function handleYoutubeChatMsg(msg) {
   // dead 'youtube' key and channel emotes never resolved. Lowercased to
   // match _buildChannelEmoteCache's key normalization.
   let ytEmoteKey = null
-  if (targetChannelId && targetChannelId !== '__live_yt_auto__') {
+  // an extra youtube channel of a tab is a feed of its own (`tab~y2`): its emotes are filed under that id and its rows name it
+  const ytLeg = ytLegRead(targetChannelId)
+  if (ytLeg) ytEmoteKey = ytLeg.emote
+  else if (targetChannelId && targetChannelId !== '__live_yt_auto__') {
     const linkedCh = config.channels.find((c) => c.id === targetChannelId)
     if (linkedCh) {
       ytChannelHint = linkedCh.twitch || linkedCh.kick || null
@@ -1214,6 +1217,7 @@ function handleYoutubeChatMsg(msg) {
     // Cache key for channel-emote lookup when channel itself isn't one
     // (yt-only config channels + auto-live). Render uses it over channel.
     emoteChannel: ytEmoteKey || undefined,
+    ...(ytLeg?.leg ? { _leg: ytLeg.leg } : null),
     originKey: hsYtOriginKeyOf(targetChannelId),
     time: msg.time,
     platform: 'youtube',

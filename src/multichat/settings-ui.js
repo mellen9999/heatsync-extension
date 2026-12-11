@@ -486,6 +486,8 @@ function _regSections(cat, only) {
   }
   // the clear button lives under the switch that decides whether anything is kept
   for (const s of sections) if (cat === 'chat' && s.id === 'input') s.rows.push(_sentClearRow())
+  // the paint builder is a page of the site, not a setting: one line under the paint switches points there
+  for (const s of sections) if (cat === 'display' && s.id === 'cosmetics') s.rows.push(_paintBuilderRow())
   return sections
     .map((s) => {
       var fold = _setCollapsed.has(`${_settingsSubtab}|${s.title}`)
@@ -594,6 +596,20 @@ function _renderSearchResults() {
       escapeHtml(`${_setCatLabel('chat')} · ${t('btn_settings_input')}`) +
       '</div>' +
       clearRow.html +
+      '</div>'
+  }
+  var paintRow = _paintBuilderRow()
+  total += 1
+  if (_rowMatches(paintRow.hay, tokens)) {
+    count += 1
+    html +=
+      '<div class="hs-mc-settings-group">' +
+      '<div class="hs-mc-set-search-hdr" data-set-jump="display|' +
+      escapeHtml(t('btn_settings_cosmetics')) +
+      '">' +
+      escapeHtml(`${_setCatLabel('display')} · ${t('btn_settings_cosmetics')}`) +
+      '</div>' +
+      paintRow.html +
       '</div>'
   }
   // your own slash commands: the block is a form, so a hit jumps to it rather than drawing it twice
@@ -787,6 +803,21 @@ function _sentClearRow() {
       '<button class="hs-mc-settings-btn" data-action="clear-sent-history">' +
       t('mc_set_clear_sent_btn') +
       '</button>' +
+      '</div>',
+  }
+}
+
+// "design your own name paint": the builder lives on the site's plus settings page, so the panel says so in one plain
+// line and links there. A row of its own in the keyboard walk (j/k), Enter opens it. The url is fixed, never from data.
+const _PAINT_BUILDER_URL = 'https://heatsync.org/settings/plus'
+const _PAINT_BUILDER_ROW = 'plus_paint_builder'
+function _paintBuilderRow() {
+  const line = t('mc_set_paint_builder')
+  return {
+    hay: `${line} name paint paints builder design custom plus heatsync.org cosmetics display`.toLowerCase(),
+    html:
+      `<div class="hs-mc-setting-row hs-mc-paint-link" data-set-row="${_PAINT_BUILDER_ROW}">` +
+      `<a href="${_PAINT_BUILDER_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(line)} \u2197\uFE0E</a>` +
       '</div>',
   }
 }
@@ -1165,6 +1196,7 @@ function _setRowActivate(row) {
     return
   }
   row.querySelector('[data-sfx-action="pick"]')?.click() // the sound-file row: Enter opens the dialog
+  if (row.dataset.setRow === _PAINT_BUILDER_ROW) row.querySelector('a[href]')?.click() // the paint builder link
 }
 function _setRowAdjust(row, dir) {
   const def = _setRowDef(row)

@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "φτιάξε το δικό σου name paint στο heatsync.org · η αποθήκευση θέλει plus"
   }
 }

@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "створи власну фарбу імені на heatsync.org · для збереження потрібен plus"
   }
 }

@@ -73,4 +73,6 @@
     .hs-mc-uc-body { flex: 1 1 12em; }
     .hs-mc-uc-hint { color: var(--hs-muted); font-size: 13px; }
     .hs-mc-uc-err { color: var(--hs-danger); font-size: 13px; }
+    .hs-mc-paint-link a { color: inherit; text-decoration: underline; }
+    .hs-mc-paint-link a:hover { background: var(--hs-fg); color: var(--hs-bg); text-decoration: none; }
     @media (pointer: coarse) { .hs-mc-uc-in { font-size: 16px; } }

@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "crie seu próprio name paint no heatsync.org · salvar exige plus"
   }
 }

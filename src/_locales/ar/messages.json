@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "صمّم لون اسمك الخاص على heatsync.org · الحفظ يتطلب plus"
   }
 }

@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "создай свой пейнт ника на heatsync.org · для сохранения нужен plus"
   }
 }

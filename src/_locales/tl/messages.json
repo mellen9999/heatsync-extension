@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "gumawa ng sarili mong paint ng pangalan sa heatsync.org · kailangan ng plus para mag-save"
   }
 }

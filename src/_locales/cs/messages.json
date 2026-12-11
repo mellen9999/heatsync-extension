@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "vytvoř si vlastní barvu jména na heatsync.org · uložení vyžaduje plus"
   }
 }

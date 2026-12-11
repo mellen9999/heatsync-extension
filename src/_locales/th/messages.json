@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "ออกแบบเพนต์ชื่อของคุณเองที่ heatsync.org · การบันทึกต้องใช้ plus"
   }
 }

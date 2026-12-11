@@ -8310,5 +8310,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "design your own name paint on heatsync.org · saving needs plus"
   }
 }

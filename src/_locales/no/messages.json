@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "lag din egen navnemaling på heatsync.org · lagring krever plus"
   }
 }

@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "ontwerp je eigen naamverf op heatsync.org · opslaan vraagt plus"
   }
 }

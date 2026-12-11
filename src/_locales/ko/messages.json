@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "heatsync.org에서 나만의 이름 페인트를 만들어요 · 저장하려면 plus가 필요해요"
   }
 }

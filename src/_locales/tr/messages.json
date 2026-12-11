@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "heatsync.org'da kendi isim boyanı tasarla · kaydetmek için plus gerekir"
   }
 }

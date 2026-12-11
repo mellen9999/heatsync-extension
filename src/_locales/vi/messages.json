@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "thiết kế name paint của riêng bạn trên heatsync.org · lưu cần plus"
   }
 }

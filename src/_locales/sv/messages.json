@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "designa din egen namnfärg på heatsync.org · att spara kräver plus"
   }
 }

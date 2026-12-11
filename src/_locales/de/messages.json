@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "gestalte dein eigenes Name-Paint auf heatsync.org · Speichern braucht plus"
   }
 }

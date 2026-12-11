@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "design din egen navnemaling på heatsync.org · at gemme kræver plus"
   }
 }

@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "在 heatsync.org 設計你自己的名稱塗裝 · 儲存需要 plus"
   }
 }

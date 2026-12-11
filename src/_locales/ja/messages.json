@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "heatsync.org で自分だけのネームペイントを作ろう · 保存には plus が必要"
   }
 }

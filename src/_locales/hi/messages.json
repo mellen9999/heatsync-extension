@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "heatsync.org पर अपना खुद का नेम पेंट बनाओ · सेव करने के लिए plus चाहिए"
   }
 }

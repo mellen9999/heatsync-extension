@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "עצב צבע שם משלך ב-heatsync.org · שמירה דורשת plus"
   }
 }

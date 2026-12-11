@@ -8290,5 +8290,8 @@
         "content": "$1"
       }
     }
+  },
+  "mc_set_paint_builder": {
+    "message": "zaprojektuj własne malowanie nazwy na heatsync.org · zapis wymaga plus"
   }
 }

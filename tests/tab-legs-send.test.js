@@ -16,7 +16,7 @@ function load(globals = {}) {
   const names = Object.keys(globals)
   const body = `${read('send-targets.js')}\n${read('tab-legs.js')}\n${read('leg-unlinked.js')}\n${modResolve}
     return { resolveSendTargets, nextSendTargets, nextSendLeg, replyLegOf, replyAsideLeg, replyAloneLeg, sendLegsOf,
-      tabPickSendLegs, tabRetryLegs, tabSendRooms, tabSlashLeg, tabRowOnLeg, tabJoinedLegs, tabLegList, tabKeepChoice,
+      tabPickSendLegs, tabRetryLegs, tabRetryExact, tabViewerSum, tabSendRooms, tabSlashLeg, tabRowOnLeg, tabJoinedLegs, tabLegList, tabKeepChoice,
       tabRowYtFeed, tabYtLegVideoId, _resolveModTargets }`
   return new Function('hsTabLegs', ...names, body)(globalThis.hsTabLegs, ...names.map((n) => globals[n]))
 }
@@ -250,5 +250,93 @@ describe('a twitch row names no platform', () => {
     expect(replyLegOf({ msgId: '1', user: 'bob', platform: '', channel: 'a' })).toBe('twitch')
     // a retried reply carries no row: nothing is answered
     expect(replyLegOf({ msgId: '1', user: 'bob' })).toBe('')
+  })
+})
+
+describe("a tab's viewers", () => {
+  const ask = (answers) => async (path) => {
+    const q = new URL(`https://x${path}`).searchParams
+    const hit = answers[`${q.get('platform')}:${q.get('channel')}`]
+    if (hit === 'throw') throw new Error('down')
+    return hit ?? null
+  }
+  const tab = {
+    id: 'a',
+    twitch: 'Main',
+    kick: 'mk',
+    youtube: 'https://www.youtube.com/@Primary',
+    more: [{ twitch: 'b' }, { youtube: '@Second' }],
+  }
+
+  test('every live channel adds up, the primary and the extras, youtube included', async () => {
+    const { tabViewerSum } = rig([tab])
+    const got = await tabViewerSum(
+      tab,
+      ask({
+        'twitch:main': { isLive: true, viewerCount: 100 },
+        'kick:mk': { isLive: true, viewerCount: 20 },
+        'youtube:primary': { isLive: true, viewerCount: 3 },
+        'twitch:b': { isLive: true, viewerCount: 40 },
+        'youtube:second': { isLive: true, viewerCount: 7 },
+      }),
+    )
+    expect(got).toEqual({ viewers: 170, live: 5 })
+  })
+
+  test('a channel that is offline, unknown or down adds nothing', async () => {
+    const { tabViewerSum } = rig([tab])
+    const got = await tabViewerSum(
+      tab,
+      ask({
+        'twitch:main': { isLive: true, viewerCount: 100 },
+        'kick:mk': { isLive: false, viewerCount: 55 },
+        'twitch:b': 'throw',
+      }),
+    )
+    expect(got).toEqual({ viewers: 100, live: 1 })
+  })
+
+  test('each leg is asked by its own channel, youtube by its handle without the @', async () => {
+    const { tabViewerSum } = rig([tab])
+    const paths = []
+    await tabViewerSum(tab, async (p) => {
+      paths.push(p)
+      return null
+    })
+    expect(paths.sort()).toEqual(
+      [
+        '/api/live/info?platform=twitch&channel=main',
+        '/api/live/info?platform=kick&channel=mk',
+        '/api/live/info?platform=youtube&channel=primary',
+        '/api/live/info?platform=twitch&channel=b',
+        '/api/live/info?platform=youtube&channel=second',
+      ].sort(),
+    )
+  })
+
+  test('the status pane hands the sum to the panel for a tab with extras, and only then', () => {
+    const OV = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-overlay.js'), 'utf8')
+    expect(OV).toContain('tab?.more?.length ? await tabViewerSum(tab, _infoFetch) : null')
+    expect(OV).toContain('buildKickStatusPanel(ch, total)')
+    expect(OV).toContain('buildChatStatusPanel(ch, total)')
+  })
+})
+
+describe('a retry that names its channels', () => {
+  test('those channels on, every other off', () => {
+    const t = two()
+    const { tabRetryExact } = rig([t])
+    expect(tabRetryExact(t, new Set(['twitch:b']))).toMatchObject({
+      twitch: false,
+      'twitch:b': true,
+      kick: false,
+      'kick:k2': false,
+    })
+  })
+  test('a channel that left the tab is dropped, and none left is null: it goes nowhere', () => {
+    const t = two()
+    const { tabRetryExact } = rig([t])
+    expect(tabRetryExact(t, new Set(['twitch:gone', 'kick']))).toMatchObject({ kick: true, twitch: false })
+    expect(tabRetryExact(t, new Set(['twitch:gone']))).toBeNull()
   })
 })

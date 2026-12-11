@@ -27,6 +27,13 @@ function lawOfferCtx({ catalog, emoji, src, legs } = {}) {
         follower: false,
       })
     : lawCtx(legs || lawOpenLegs(), null)
+  // a tab with extra channels offers every channel's emotes: the send's first room leads, the rest follow
+  const tabRooms = !src && !legs ? lawTabRooms() : null
+  if (tabRooms) {
+    const all = lawCtx(tabRooms, null).legs
+    const lead = s.room || all[0]
+    if (lead) s.room = { ...lead, names: all.reduce((a, r) => lawJoin(a, r.names), lead.names) }
+  }
   const isBlocked = src ? src.blocked : _hsAcEmoteBlocked
   const frec = loadEmoteFrecency()
   const sv = lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst'))

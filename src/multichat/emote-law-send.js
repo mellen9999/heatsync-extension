@@ -241,6 +241,16 @@ function lawOpenLegs() {
   }
 }
 
+/**
+ * Every channel of the open tab, joined legs all on: what Tab reads when the tab holds extra channels (an offer
+ * reads the whole tab, the send still goes only where the strip says). null for a tab with no extras.
+ */
+function lawTabRooms() {
+  const ch = currentTab === 'live' ? null : config.channels.find((c) => c.id === currentTab)
+  if (!ch?.more?.length) return null
+  return tabSendRooms(tabPickSendLegs(ch, tabJoinedLegs(ch)))
+}
+
 /** the cache key of a youtube room: its @handle, filed with or without the @ */
 function lawYtKey(url) {
   const h = typeof url === 'string' ? url.match(/\/@([^/?]+)/)?.[1] : null

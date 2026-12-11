@@ -164,3 +164,27 @@ function sendMarkMenu(row) {
     ],
   }
 }
+
+/**
+ * An extra channel's send was refused: it stays a failed send of its own (same send id), naming that channel,
+ * so its retry goes there and nowhere else. A room that can show a row gets one (the row is the cue); a
+ * youtube channel has no room, so it gets the retry notification.
+ * @param {{sendId: string, text: string}} line
+ * @param {{id: string, platform: string, channel: string}} leg
+ * @param {any} result
+ */
+function markRestLegFailed(line, leg, result) {
+  const platform = leg.platform === 'youtube' ? 'yt' : leg.platform
+  const id = registerPendingSend({
+    sendId: line.sendId,
+    text: line.text,
+    channel: leg.channel,
+    platforms: [platform],
+    replyParentId: null,
+    replyUser: null,
+    legs: [{ id: leg.id, platform, channel: leg.channel }],
+  })
+  pendingSends.get(id).merged = true
+  const why = result === 'queued' ? 'auth_failed' : typeof result === 'string' && result ? result : 'send_failed'
+  markPendingFailed(id, why, { quiet: platform !== 'yt' })
+}

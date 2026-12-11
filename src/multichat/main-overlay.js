@@ -244,7 +244,11 @@ const MC_SUB_PANES = {
     note(t('mc_main_status_fetching', [ch]))
     let panel = null
     try {
-      panel = plat === 'kick' ? await buildKickStatusPanel(ch) : await buildChatStatusPanel(ch)
+      // a tab with extra channels: the viewers line is every live channel's, summed
+      const tab = ctx.tab === 'live' ? null : getChannelById(ctx.tab)
+      const sum = tab?.more?.length ? await tabViewerSum(tab, _infoFetch) : null
+      const total = sum?.live ? sum.viewers : undefined
+      panel = plat === 'kick' ? await buildKickStatusPanel(ch, total) : await buildChatStatusPanel(ch, total)
     } catch (_) {}
     if (!pane.isConnected) return
     if (!panel) return note(t('mc_main_status_fetch_failed', [ch, plat]))

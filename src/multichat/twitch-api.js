@@ -2132,7 +2132,7 @@ function triggerTwitchFeature(action) {
 // unauthenticated Twitch GQL query (works on Twitch/Kick/YT via the SW
 // gql_authed bridge). Either source can fail independently and the panel
 // degrades gracefully (modes-only or stream-only is still useful).
-async function buildChatStatusPanel(channel) {
+async function buildChatStatusPanel(channel, totalViewers) {
   const ch = (channel || '').toString().toLowerCase()
   if (!ch || !/^[a-z0-9_]{2,40}$/.test(ch)) return null
 
@@ -2165,7 +2165,8 @@ async function buildChatStatusPanel(channel) {
     const h = Math.floor(mins / 60),
       m = mins % 60
     const uptime = h ? `${h}h ${m}m` : `${m}m`
-    const viewers = (stream.viewersCount || 0).toLocaleString('en-US')
+    // a tab holding several channels reads the live channels' sum (tabViewerSum), not this one's alone
+    const viewers = (totalViewers ?? (stream.viewersCount || 0)).toLocaleString('en-US')
     sub.textContent = t('mc_twapi_live_status', [uptime, viewers])
     sub.classList.add('live')
   } else {
@@ -2244,7 +2245,7 @@ async function buildChatStatusPanel(channel) {
 // /status for a kick channel: kick's own public channel record (same endpoint the
 // profile card reads), never a twitch lookup of the kick slug. Kick exposes the
 // room's modes as on/off, so that is all the rows say. null when it can't be read.
-async function buildKickStatusPanel(slug) {
+async function buildKickStatusPanel(slug, totalViewers) {
   const ch = (slug || '').toString().toLowerCase()
   if (!ch || !/^[a-z0-9_-]{2,40}$/.test(ch)) return null
   let d = null
@@ -2271,7 +2272,7 @@ async function buildKickStatusPanel(slug) {
       Math.floor((Date.now() - new Date(String(live.created_at).replace(' ', 'T') + 'Z').getTime()) / 60000),
     )
     const up = Number.isFinite(mins) ? (mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`) : ''
-    const viewers = (live.viewer_count || 0).toLocaleString('en-US')
+    const viewers = (totalViewers ?? (live.viewer_count || 0)).toLocaleString('en-US')
     line(
       'hs-mc-status-sub live',
       up ? t('mc_twapi_live_status', [up, viewers]) : t('mc_twapi_live_status_nouptime', [viewers]),

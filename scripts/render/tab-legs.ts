@@ -191,3 +191,121 @@ export async function tabLegsCheck() {
     rmSync(prof, { recursive: true, force: true })
   }
 }
+
+/**
+ * A mod action on a row of a tab's EXTRA youtube channel, against a mock: the channel's own stream gets it.
+ *
+ * The tab holds the primary twitch room and a second channel on youtube (feed `tab~y2`, its own live stream). A moderator
+ * hovers a line of that youtube channel and presses delete; the background is handed `youtube_mod_action` carrying THAT
+ * channel's video id. The service worker's driveYoutubeChat is replaced by a recorder, so nothing real is driven.
+ *
+ *   bun run build.js chrome --minify && bun -e "import {tabLegsYtModCheck} from './scripts/render/tab-legs'; await tabLegsYtModCheck(); process.exit(0)"
+ */
+export async function tabLegsYtModCheck() {
+  console.log('\n── a mod action on an extra youtube channel of a tab ──')
+  const irc = startMockIrc()
+  if (!irc) {
+    console.log('  ! SKIPPED — openssl not available; a mod action on an extra youtube channel is going UNVERIFIED in this run.')
+    return
+  }
+  const { frames } = irc
+  const VID = 'sideStream1' // the extra channel's live stream
+  const prof = mkTmp('hs-ext-legs-ytmod-')
+  const c = await launchWithExtension(prof, [
+    '--window-size=1500,900',
+    `--host-resolver-rules=MAP irc-ws.chat.twitch.tv 127.0.0.1:${irc.port}`,
+    '--ignore-certificate-errors',
+    '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests',
+  ])
+  try {
+    await c.route('https://heatsync.org/**', (r: any) => r.abort())
+    await c.route('https://kick.com/**', (r: any) => r.abort())
+    await c.route(PLATFORMS[0].glob, (r: any) =>
+      r.fulfill({ status: 200, contentType: 'text/html', body: fixtureHtml(PLATFORMS[0].body) }),
+    )
+    await c.addCookies([
+      { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
+      { name: 'login', value: 'probeuser', domain: '.twitch.tv', path: '/', secure: true },
+    ])
+    let sw = c.serviceWorkers()[0]
+    if (!sw) sw = await c.waitForEvent('serviceworker', { timeout: 20_000 })
+    const id = sw.url().match(/chrome-extension:\/\/([a-p]+)\//)?.[1]
+    if (!id) fail('could not resolve the extension id for the extra youtube mod check')
+    // the background's relay is a recorder: what it is handed is what the overlay asked for
+    await sw.evaluate(() => {
+      const g = globalThis as any
+      g.__modCalls = []
+      g.driveYoutubeChat = async (a: any) => {
+        g.__modCalls.push({ videoId: a.videoId, payload: a.payload })
+        return { ok: true }
+      }
+    })
+    const ep = await c.newPage()
+    await ep.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
+    await ep.evaluate(async ([a]: string[]) => {
+      // @ts-ignore — extension page
+      await chrome.storage.local.set({
+        heatsync_multichat: { channels: [{ id: a, twitch: a, kick: '', youtube: '', more: [{ youtube: '@sidehandle' }] }] },
+        user_info: { username: 'probeuser' },
+        hs_yt_mod_status: { isMod: true },
+      })
+    }, [A])
+    const toTab = (m: unknown) =>
+      ep.evaluate(
+        ({ m, ch }: { m: any; ch: string }) =>
+          new Promise<number>((res) => {
+            // @ts-ignore — extension page
+            chrome.tabs.query({}, (tabs: any[]) => {
+              const hit = tabs.filter((t) => (t.url || '').includes(`twitch.tv/${ch}`))
+              for (const t of hit) {
+                // @ts-ignore
+                chrome.tabs.sendMessage(t.id, m, () => void chrome.runtime.lastError)
+              }
+              res(hit.length)
+            })
+          }),
+        { m, ch: A },
+      )
+    const p = await c.newPage()
+    p.on('pageerror', (e: unknown) => errors.push(`tab-legs-ytmod: ${String(e).slice(0, 300)}`))
+    await p.goto(`https://www.twitch.tv/${A}`, { waitUntil: 'domcontentloaded' })
+    await p.waitForSelector('#hs-mc-messages', { timeout: 25_000 })
+    if (!(await until(p, () => frames.includes(`JOIN #${A}`)))) fail('the tab channel was never joined')
+    // the extra channel's feed is `tab~y2`: its stream is learned from its status, its lines from the batch
+    const feed = `${A}~y2`
+    const row = '#hs-mc-messages .hs-mc-msg:has-text("a line on the side stream")'
+    const delivered = await until(p, async () => {
+      await toTab({ type: 'youtube_status', channelId: feed, status: 'connected', videoId: VID })
+      await toTab({
+        type: 'youtube_chat_batch',
+        channelId: feed,
+        videoId: VID,
+        messages: [{ id: 'yt-side-1', user: 'ytfan', text: 'a line on the side stream', time: Date.now(), authorChannelId: 'UCsidefan00000000000000' }],
+      })
+      return (await p.locator(row).count()) > 0
+    })
+    if (!delivered) fail('a line of the extra youtube channel never rendered in the tab')
+    const leg = await p.locator(row).first().evaluate((r: HTMLElement) => r.dataset.msgLeg || '')
+    if (leg !== 'youtube:@sidehandle') fail(`the row should name its channel (youtube:@sidehandle): ${JSON.stringify(leg)}`)
+    ok(`a line of the extra youtube channel rendered in the tab, as leg ${leg}`)
+
+    // hover the row, press delete on the mod bar
+    await p.mouse.move(5, 5)
+    await p.hover(row)
+    const del = '.hs-mod-toolbar .hs-mod-delete'
+    if (!(await until(p, async () => (await p.locator(del).count()) > 0, 8000))) fail('the mod bar never showed on the extra youtube channel line')
+    await p.locator(del).first().click()
+    const calls = async () => sw.evaluate(() => (globalThis as any).__modCalls)
+    if (!(await until(p, async () => (await calls()).length > 0, 8000))) fail('pressing delete never reached the background')
+    const got = await calls()
+    if (got.length !== 1) fail(`one mod action should have left: ${JSON.stringify(got)}`)
+    if (got[0].videoId !== VID) fail(`the action must name the extra channel's own stream (${VID}): ${JSON.stringify(got[0])}`)
+    if (got[0].payload?.type !== 'youtube_mod_relay' || got[0].payload?.action !== 'delete' || got[0].payload?.msgId !== 'yt-side-1')
+      fail(`the relay should delete that message: ${JSON.stringify(got[0])}`)
+    ok(`delete on the extra youtube channel's line went to its own stream (${got[0].videoId}), message ${got[0].payload.msgId}`)
+  } finally {
+    irc.stop()
+    await closeContext(c, 'tab legs yt mod', prof)
+    rmSync(prof, { recursive: true, force: true })
+  }
+}

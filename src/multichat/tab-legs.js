@@ -281,6 +281,24 @@ function tabSendRooms(pick) {
 }
 
 /**
+ * A retry that names the exact channels that failed: those legs on, every other off. A channel that has since left the
+ * tab is dropped; none left = null (the line goes nowhere, never to some other channel).
+ * @param {any} ch the tab
+ * @param {Set<string>} ids leg ids (a primary's platform, an extra channel's key)
+ * @returns {Record<string, boolean>|null}
+ */
+function tabRetryExact(ch, ids) {
+  /** @type {Record<string, boolean>} */
+  const out = { twitch: false, kick: false, youtube: false }
+  let any = false
+  for (const l of tabLegList(ch)) {
+    out[l.id] = ids.has(l.id)
+    if (out[l.id]) any = true
+  }
+  return any ? out : null
+}
+
+/**
  * A retry names platforms (the legs that never confirmed); with extra channels it goes where the tab sends now on
  * those platforms, and a platform it sends nowhere on now goes to its primary.
  * @param {any} ch the tab
@@ -297,6 +315,35 @@ function tabRetryLegs(ch, only, now) {
   for (const p of want)
     if (!legs.some((l) => l.platform === p && out[l.id]) && legs.some((l) => l.id === p)) out[p] = true
   return out
+}
+
+/**
+ * A tab's viewers: every live channel it holds, summed (the site's tab card: tab-live-card.js fetchTabLiveInfo).
+ * Each leg is asked its own /api/live/info; a leg that is not live or does not answer adds nothing.
+ * @param {any} ch the tab
+ * @param {(path: string) => Promise<any>} doFetch path -> parsed body or null
+ * @returns {Promise<{viewers: number, live: number}>}
+ */
+async function tabViewerSum(ch, doFetch) {
+  const asks = tabLegList(ch).map(async (l) => {
+    const channel = l.platform === 'youtube' ? String(l.channel).replace(/^@/, '') : l.channel
+    try {
+      const info = await doFetch(
+        `/api/live/info?platform=${l.platform}&channel=${encodeURIComponent(String(channel).toLowerCase())}`,
+      )
+      return info?.isLive ? Number(info.viewerCount) || 0 : -1
+    } catch {
+      return -1
+    }
+  })
+  let viewers = 0
+  let live = 0
+  for (const n of await Promise.all(asks)) {
+    if (n < 0) continue
+    viewers += n
+    live++
+  }
+  return { viewers, live }
 }
 
 /** the video id a send to an extra youtube channel names: its own stream's, as its feed learned it (never the tab's) */
@@ -409,4 +456,44 @@ function openLeg(tab, leg) {
     ytSubscribedUrls.delete(id)
     channelYtMessages.delete(id)
   }
+}
+
+/**
+ * Every message list the open tab reads chatters from: the tab's own channel (twitch, kick, youtube) and each
+ * extra channel's (a twitch/kick extra by its room, a youtube extra by the feed its stream is read under).
+ * @returns {any[][]} oldest first within each
+ */
+function tabRecencySources(ch) {
+  const lists = []
+  const seen = new Set()
+  const add = (buf, getAll) => {
+    if (!buf || seen.has(buf)) return
+    seen.add(buf)
+    const list = getAll ? buf.getAll?.() : buf
+    if (list?.length) lists.push(list)
+  }
+  const tw = (name) => name && typeof irc !== 'undefined' && add(irc?.channels?.get(String(name).toLowerCase()), true)
+  const kk = (name) =>
+    name && typeof kickChat !== 'undefined' && add(kickChat?.channels?.get(String(name).toLowerCase()), true)
+  tw(ch)
+  const yt = typeof channelYtMessages !== 'undefined' ? channelYtMessages : null
+  // YT buffers are keyed by channel-entry id, never 'live' — on the live tab
+  // the auto-followed stream lives under '__live_yt_auto__' (same merge
+  // bootstrap's live hydration does). Without this, yt chatters never rank
+  // in recency on the live tab / popout.
+  if (yt) {
+    add(yt.get(currentTab))
+    if (currentTab === 'live') add(yt.get('__live_yt_auto__'))
+  }
+  const tab = currentTab === 'live' ? null : config.channels.find((c) => c.id === currentTab)
+  if (tab) {
+    tw(tab.twitch)
+    kk(tab.kick)
+    for (const l of tabExtraLegs(tab)) {
+      if (l.platform === 'twitch') tw(l.channel)
+      else if (l.platform === 'kick') kk(l.channel)
+      else if (yt) add(yt.get(ytLegId(tab.id, l.n)))
+    }
+  }
+  return lists
 }

@@ -8,7 +8,9 @@ const API = readFileSync(new URL('../src/multichat/twitch-api.js', import.meta.u
 test('/status routes a kick slug to kick, never to a twitch lookup', () => {
   const at = MAIN.indexOf('status: async (pane, ctx) => {')
   const body = MAIN.slice(at, MAIN.indexOf('platforms:', at))
-  expect(body).toContain("plat === 'kick' ? await buildKickStatusPanel(ch) : await buildChatStatusPanel(ch)")
+  expect(body).toContain(
+    "plat === 'kick' ? await buildKickStatusPanel(ch, total) : await buildChatStatusPanel(ch, total)",
+  )
   expect(body).toContain("if (plat === 'yt')")
 })
 

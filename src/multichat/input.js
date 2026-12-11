@@ -534,7 +534,12 @@ function makeSynthId() {
 // instead of being refused.
 const DEAD_TWITCH_CHAT_COMMANDS = new Set(['clear', 'raid', 'unraid', 'commercial', 'marker'])
 
-function registerPendingSend({ sendId, text, channel, platforms, replyParentId, replyUser }) {
+/**
+ * @param {{sendId?: string|null, text: string, channel: string, platforms: string[], replyParentId?: any, replyUser?: any,
+ *   legs?: {id: string, platform: string, channel: string}[]|null}} o legs: the exact channels it went to (a tab with
+ *   extra channels): a retry goes to these, never to wherever the tab sends now
+ */
+function registerPendingSend({ sendId, text, channel, platforms, replyParentId, replyUser, legs }) {
   const synthId = makeSynthId()
   const entry = {
     synthId,
@@ -542,6 +547,7 @@ function registerPendingSend({ sendId, text, channel, platforms, replyParentId, 
     text,
     channel,
     platforms,
+    legs: legs?.length ? legs : null,
     // Per-platform confirmation gate. Drains as echoes arrive; entry is only
     // dismissed when empty. Catches dual-send silent-drop of one platform.
     awaiting: new Set(platforms),
@@ -601,12 +607,24 @@ function findPendingByEchoText(text, msg, platform) {
   if (msg && _notOurLine(msg, platform)) return null
   // a send that was written off may still land (a queued line drains on reconnect, a slow platform):
   // its echo retires the retry notice instead of leaving a button that sends it a second time
-  return _pendingByEcho(text, 'pending') || _pendingByEcho(text, 'failed')
+  const here = (e) => _echoOnLeg(e, msg, platform)
+  return _pendingByEcho(text, 'pending', here) || _pendingByEcho(text, 'failed', here)
 }
-function _pendingByEcho(text, state) {
+// A line that went to named channels is confirmed by an echo from one of them: the same words said in another channel of
+// the tab (an extra it also went to) are not this leg's echo. No leg named, or no channel on the echo: nothing to tell apart.
+function _echoOnLeg(entry, msg, platform) {
+  const room = String(msg?.channel || '')
+    .toLowerCase()
+    .replace(/^#/, '')
+  if (!room || !entry.legs) return true
+  const mine = entry.legs.filter((l) => l.platform === platform)
+  return !mine.length || mine.some((l) => String(l.channel).toLowerCase() === room)
+}
+/** @param {(e: any) => boolean} [ok] which entries the echo may belong to */
+function _pendingByEcho(text, state, ok = () => true) {
   if (!text || !pendingSends.size) return null
   for (const [id, entry] of pendingSends) {
-    if (entry.state !== state) continue
+    if (entry.state !== state || !ok(entry)) continue
     if (_echoTextMatches({ text: entry.text, reply: !!entry.replyParentId }, text)) return id
   }
   const norm = (s) =>
@@ -616,7 +634,7 @@ function _pendingByEcho(text, state) {
   const wantN = norm(text)
   if (!wantN) return null
   for (const [id, entry] of pendingSends) {
-    if (entry.state !== state) continue
+    if (entry.state !== state || !ok(entry)) continue
     if (norm(entry.text) === wantN) return id
     // Reply echoes carry twitch's server-side "@login " prefix — match the
     // normalized remainder too (mirrors _echoTextMatches, reply entries only).
@@ -793,8 +811,10 @@ function retryPendingSend(synthId) {
     })
     if (i >= 0) authState.sendQueue.splice(i, 1)
   }
-  // only the platforms that never confirmed: a leg that did is on the platform already
-  sendMessage({ only: new Set(entry.awaiting), sendId: entry.sendId })
+  // only the platforms that never confirmed: a leg that did is on the platform already. A tab with extra channels
+  // names the exact channels that failed: the line goes back to those, not to where the tab sends now
+  const legs = entry.legs?.filter((l) => entry.awaiting.has(l.platform)).map((l) => l.id)
+  sendMessage({ only: new Set(entry.awaiting), sendId: entry.sendId, ...(legs?.length && { legs: new Set(legs) }) })
 }
 
 // C24: one leg of a merged send was refused while the other posted. The refused leg stays on the line as
@@ -803,7 +823,8 @@ function markLegFailed(synthId, leg, result) {
   const src = pendingSends.get(synthId)
   if (!src) return
   const { sendId, text, channel, replyParentId, replyUser } = src
-  const id = registerPendingSend({ sendId, text, channel, platforms: [leg], replyParentId, replyUser })
+  const legs = src.legs?.filter((l) => l.platform === leg)
+  const id = registerPendingSend({ sendId, text, channel, platforms: [leg], replyParentId, replyUser, legs })
   pendingSends.get(id).merged = true
   const why = result === 'queued' ? 'auth_failed' : typeof result === 'string' && result ? result : 'send_failed'
   markPendingFailed(id, why, { quiet: true })
@@ -4831,38 +4852,34 @@ function mergeChipIntoWordForRecompletion(input) {
 const RECENCY_MAX = 150
 const RECENCY_WINDOW_MS = 10 * 60 * 1000
 function getRecencyMap() {
-  // Returns Map<usernameLower, recencyRank> from current tab's chat buffer.
-  // Lower rank = more recent. Merges Twitch/Kick irc buffer + YouTube buffer
-  // (channelYtMessages) so YT-only chatters tab-complete on YT-only channels.
+  // Returns Map<usernameLower, recencyRank> from the open tab's chat buffers — every channel the tab holds, so a
+  // chatter in an extra channel tab-completes too. Lower rank = more recent. Merges Twitch/Kick irc buffers +
+  // YouTube buffers (channelYtMessages) so YT-only chatters tab-complete on YT-only channels.
   const out = new Map()
   let ch = currentTab
   if (currentTab === 'live' && typeof getLiveChannel === 'function') ch = getLiveChannel()
-  const ircMsgs = (ch && typeof irc !== 'undefined' && irc?.channels?.get(ch.toLowerCase())?.getAll?.()) || []
-  // YT buffers are keyed by channel-entry id, never 'live' — on the live tab
-  // the auto-followed stream lives under '__live_yt_auto__' (same merge
-  // bootstrap's live hydration does). Without this, yt chatters never rank
-  // in recency on the live tab / popout.
-  let ytMsgs = (typeof channelYtMessages !== 'undefined' && channelYtMessages.get(currentTab)) || []
-  if (currentTab === 'live' && typeof channelYtMessages !== 'undefined') {
-    const autoYt = channelYtMessages.get('__live_yt_auto__') || []
-    if (autoYt.length)
-      ytMsgs = ytMsgs.length ? [...ytMsgs, ...autoYt].sort((a, b) => (a.time || 0) - (b.time || 0)) : autoYt
-  }
+  const lists = tabRecencySources(ch)
   // Absolute floor: chatters active in the last 10 REAL minutes. tmi-sent-ts is
   // Twitch server time (≈ real time), so a quiet/just-opened channel correctly
   // surfaces nobody instead of leading with whoever talked before it went quiet.
   const floor = Date.now() - RECENCY_WINDOW_MS
-  // Walk both buffers from newest tail, picking whichever has the later time.
-  let i = ircMsgs.length - 1
-  let j = ytMsgs.length - 1
+  // Walk every buffer from its newest tail, always taking whichever has the later time.
+  const at = lists.map((l) => l.length - 1)
   let rank = 0
-  while (rank < RECENCY_MAX && (i >= 0 || j >= 0)) {
-    const a = i >= 0 ? ircMsgs[i]?.time || 0 : -1
-    const b = j >= 0 ? ytMsgs[j]?.time || 0 : -1
-    const pickIrc = a >= b
-    const t = pickIrc ? a : b
-    if (t > 0 && t < floor) break
-    const msg = pickIrc ? ircMsgs[i--] : ytMsgs[j--]
+  while (rank < RECENCY_MAX) {
+    let best = -1
+    let bt = -1
+    for (let k = 0; k < lists.length; k++) {
+      if (at[k] < 0) continue
+      const t = lists[k][at[k]]?.time || 0
+      if (t > bt || best < 0) {
+        best = k
+        bt = t
+      }
+    }
+    if (best < 0) break
+    if (bt > 0 && bt < floor) break
+    const msg = lists[best][at[best]--]
     // Strip yt's leading '@' so recency keys align with the bare-name keys
     // every completion path matches against.
     const u = (msg?.user || '').toLowerCase().replace(/^@/, '')
@@ -8472,7 +8489,7 @@ async function sendQuoteThread(words) {
   showToast(copied ? t('mc_msg_quote_posted_copied') : t('mc_msg_quote_posted'), 'success')
 }
 
-// retry: { only, sendId } from a retry — the legs to send again ('twitch' | 'kick' | 'yt') under the
+// retry: { only, legs, sendId } from a retry — the legs to send again ('twitch' | 'kick' | 'yt'; `legs` the exact leg ids) under the
 // send they belong to, so a late leg folds into the row of the one that landed. Anything else (the
 // send button hands in its click event) is a plain send to every leg.
 async function sendMessage(retry) {
@@ -8656,13 +8673,22 @@ async function sendMessage(retry) {
     !(await readyLegsForSend(ch, joinedLegs, answeredLeg))
   )
     return
+  // a retry that names its exact channels goes to those (tabRetryExact); gone from the tab, it goes nowhere
+  const exactLegs =
+    ch && only && retry.legs instanceof Set && retry.legs.size ? tabRetryExact(ch, retry.legs) : undefined
+  if (exactLegs === null) {
+    showToast(t('mc_send_leg_failed', [[...retry.legs].join(', ')]), 'error')
+    return
+  }
   let sendTargets = ch
     ? only
-      ? legTab
-        ? // a retry goes where the tab sends now, on the platforms that never confirmed
-          tabRetryLegs(ch, only, sendLegsOf(ch, ''))
-        : // a retry names its legs (every joined leg is on, `only` picks among them) and is never skipped
-          resolveSendTargets({ twitch: true, kick: true, youtube: true }, joinedLegs)
+      ? exactLegs
+        ? exactLegs
+        : legTab
+          ? // a retry without channels goes where the tab sends now, on the platforms that never confirmed
+            tabRetryLegs(ch, only, sendLegsOf(ch, ''))
+          : // a retry names its legs (every joined leg is on, `only` picks among them) and is never skipped
+            resolveSendTargets({ twitch: true, kick: true, youtube: true }, joinedLegs)
       : // a leg known signed out sits it out quietly; a reply to one steps aside (resolveSendTargets)
         sendLegsOf(ch, answeredLeg)
     : null
@@ -8795,6 +8821,14 @@ async function sendMessage(retry) {
     platforms: _pendingPlatforms,
     replyParentId: reply?.msgId || null,
     replyUser: reply?.user || null,
+    // a tab with extra channels: the exact channel of each platform this line waits on
+    legs: pick
+      ? ['twitch', 'kick', 'youtube'].flatMap((p) => {
+          const l = pick.slot[p]
+          const platform = p === 'youtube' ? 'yt' : p
+          return l && _pendingPlatforms.includes(platform) ? [{ id: l.id, platform, channel: l.channel }] : []
+        })
+      : null,
   })
 
   // Track every send (not just dual-send). The host platform stored on each
@@ -9226,6 +9260,8 @@ function sendRestLegs(
   const failed = (l, result) => {
     if (l.platform !== 'youtube' && quietUnlinkedLeg(l.platform, result, targetChannel, true)) return
     showToast(t('mc_send_leg_failed', [l.channel]), 'error')
+    // it stays a failed send of its own: its retry goes to this channel alone
+    markRestLegFailed({ sendId, text: restText }, l, result)
   }
   for (const l of legs) {
     if (l.platform === 'twitch') {

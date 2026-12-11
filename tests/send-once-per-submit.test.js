@@ -50,6 +50,10 @@ ${fn(IRC, 'stripDupBypass')}
 ${fn(INPUT, '_unkickEmotes')}
 ${fn(INPUT, '_echoTextMatches')}
 ${fn(INPUT, '_notOurLine')}`
+const MARK_LEG = fn(
+  readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'send-mark.js'), 'utf8'),
+  'markRestLegFailed',
+)
 const TRACKER = between(INPUT, 'const pendingSends = new Map()', '// Autocomplete state (Tab-only cycling')
 const SEND = between(INPUT, 'async function sendQuoteThread(', '// The exact live video id')
 
@@ -74,6 +78,8 @@ function rig({
   self = [],
 } = {}) {
   const wire = { twitch: [], kick: [], youtube: [] }
+  const to = [] // [platform, channel] of every send, in order
+  const toasts = []
   const tracked = [] // sendId of every trackSentMessage
   const tagged = [] // [text, sendId] of every origin tag
   const notices = []
@@ -103,8 +109,8 @@ function rig({
     currentYoutubeVideoId: () => 'vid12345678',
     warnUnlinkedOwnEmotes: () => {},
     flashInputError: () => {},
-    showToast: () => {},
-    t: (k) => k,
+    showToast: (m) => void toasts.push(m),
+    t: (k, a) => (a ? `${k} ${a.join(' ')}` : k),
     trackSentMessage: (_t, _h, _s, _e, _r, sendId) => tracked.push(sendId),
     hsNewSendId: (() => {
       let n = 0
@@ -128,13 +134,15 @@ function rig({
     getTwitchAuthTokenAsync: async () => ({ token: 'tok', username: 'me' }),
     authState: { ws: { readyState: 1 }, ready: true, sendQueue: [] },
     log: () => {},
-    sendIrcMessage: (_ch, text) => {
+    sendIrcMessage: (ch, text) => {
       wire.twitch.push(text)
-      return Promise.resolve(results.twitch ?? true)
+      to.push(['twitch', ch])
+      return Promise.resolve(results.by?.[ch] ?? results.twitch ?? true)
     },
-    sendKickMessage: (_slug, text) => {
+    sendKickMessage: (slug, text) => {
       wire.kick.push(text)
-      return Promise.resolve(results.kick ?? true)
+      to.push(['kick', slug])
+      return Promise.resolve(results.by?.[slug] ?? results.kick ?? true)
     },
     sendYoutubeMessage: (text) => {
       wire.youtube.push(text)
@@ -164,13 +172,13 @@ function rig({
   }
   const api = new Function(
     'scope',
-    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends, legsKnownUnlinked } }`,
+    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${MARK_LEG}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends, legsKnownUnlinked } }`,
   )(scope)
   const submit = (text) => {
     input.value = text
     return api.sendMessage()
   }
-  return { ...api, scope, wire, tracked, tagged, notices, dismissed, timers, input, submit }
+  return { ...api, scope, wire, to, toasts, tracked, tagged, notices, dismissed, timers, input, submit }
 }
 
 const total = (w) => `${w.twitch.length}/${w.kick.length}/${w.youtube.length}`
@@ -890,5 +898,94 @@ describe('Enter', () => {
   test('Enter that commits an IME candidate is not a send', () => {
     expect(press({ key: 'Enter', isComposing: true })).toBe(0)
     expect(press({ key: 'Enter', keyCode: 229 })).toBe(0)
+  })
+})
+
+describe('a retry goes to the exact channel that failed', () => {
+  const tab = (over = {}) => ({
+    id: 'chan1',
+    twitch: 'chan1',
+    kick: '',
+    youtube: '',
+    more: [{ twitch: 'sidea' }, { kick: 'sideb' }],
+    ...over,
+  })
+
+  test('the tab sends somewhere else by the time you retry: the line still goes back to where it failed', async () => {
+    const channel = tab({ sendTargets: { twitch: true, 'twitch:sidea': false } })
+    const r = rig({ channel, self: { twitch: ['me'] } })
+    await r.submit('gm')
+    await flush()
+    const [id] = [...r.pendingSends.keys()]
+    r.timers[0].cb() // no echo from chan1
+    expect(r.pendingSends.get(id).legs).toEqual([{ id: 'twitch', platform: 'twitch', channel: 'chan1' }])
+    channel.sendTargets = { twitch: false, 'twitch:sidea': true } // the strip now points at the side channel
+    r.retryPendingSend(id)
+    await flush()
+    expect(r.to).toEqual([
+      ['twitch', 'chan1'],
+      ['twitch', 'chan1'],
+    ])
+  })
+
+  test('an extra channel that refused the line is retried alone, on that channel', async () => {
+    const channel = tab({ sendTargets: { twitch: true, 'twitch:sidea': true } })
+    const r = rig({ channel, results: { by: { sidea: 'send_failed' } } })
+    await r.submit('both')
+    await flush()
+    expect(r.to.map((x) => x[1]).sort()).toEqual(['chan1', 'sidea'])
+    const failed = [...r.pendingSends.values()].filter((e) => e.state === 'failed')
+    expect(failed.map((e) => [e.channel, e.legs])).toEqual([
+      ['sidea', [{ id: 'twitch:sidea', platform: 'twitch', channel: 'sidea' }]],
+    ])
+    r.to.length = 0
+    r.retryPendingSend(failed[0].synthId)
+    await flush()
+    expect(r.to).toEqual([['twitch', 'sidea']]) // never chan1 again, never wherever the tab points now
+    expect(r.tracked.at(-1)).toBe(r.tracked[0]) // under the same send
+  })
+
+  test('an extra kick channel that refused the line is retried on that kick channel', async () => {
+    const channel = tab({ kick: 'chan1k', sendTargets: { kick: true, 'kick:sideb': true, twitch: false } })
+    const r = rig({ channel, results: { by: { sideb: 'send_failed' } } })
+    await r.submit('both')
+    await flush()
+    const failed = [...r.pendingSends.values()].find((e) => e.state === 'failed')
+    expect(failed.legs).toEqual([{ id: 'kick:sideb', platform: 'kick', channel: 'sideb' }])
+    r.to.length = 0
+    r.retryPendingSend(failed.synthId)
+    await flush()
+    expect(r.to).toEqual([['kick', 'sideb']])
+  })
+
+  test('a channel that has left the tab is not replaced by another: nothing goes, and it says so', async () => {
+    const channel = tab({ sendTargets: { twitch: true, 'twitch:sidea': true } })
+    const r = rig({ channel, results: { by: { sidea: 'send_failed' } } })
+    await r.submit('both')
+    await flush()
+    const failed = [...r.pendingSends.values()].find((e) => e.state === 'failed')
+    channel.more = [{ kick: 'sideb' }] // sidea was removed from the tab
+    r.to.length = 0
+    r.retryPendingSend(failed.synthId)
+    await flush()
+    expect(r.to).toEqual([])
+    expect(r.toasts.some((m) => String(m).startsWith('mc_send_leg_failed'))).toBe(true)
+  })
+
+  test('the same words said in the other channel are not the echo of the one that failed', async () => {
+    const channel = tab({ sendTargets: { twitch: true, 'twitch:sidea': false } })
+    const r = rig({ channel, self: { twitch: ['me'] } })
+    await r.submit('hello there')
+    await flush()
+    const echo = (channel) => ({ text: 'hello there', user: 'me', channel })
+    expect(r.findPendingByEchoText('hello there', echo('sidea'), 'twitch')).toBeNull()
+    expect(r.findPendingByEchoText('hello there', echo('chan1'), 'twitch')).toBe([...r.pendingSends.keys()][0])
+  })
+
+  test('a tab with no extra channels keeps no legs: its retry is as it always was', async () => {
+    const r = rig({ channel: { id: 'chan1', twitch: 'chan1', sendTargets: { twitch: true } } })
+    await r.submit('gm')
+    await flush()
+    expect([...r.pendingSends.values()][0].legs).toBeNull()
   })
 })

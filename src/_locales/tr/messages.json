@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "takip ettiklerini içe aktarmak için bu tarayıcıda twitch'e giriş yap, canlı olanlara göre sıralı"
+  },
+  "mc_saved_title_device": {
+    "message": "kaydedilenler · bu cihaz"
+  },
+  "mc_saved_local_full": {
+    "message": "bu cihazdaki kayıtlı listesi dolu (200)"
   }
 }

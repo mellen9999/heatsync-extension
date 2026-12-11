@@ -946,6 +946,7 @@ const MULTICHAT_MODULES = [
   'emoji-tab.js',
   'list-panel.js',
   'follows-view.js',
+  'saved-local.js',
   'saved-view.js',
   'self-identity.js',
   'x-glyph.js',

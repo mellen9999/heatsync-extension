@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "在此瀏覽器登入 twitch，即可匯入你的追蹤，依直播中排序"
+  },
+  "mc_saved_title_device": {
+    "message": "已儲存 · 本機"
+  },
+  "mc_saved_local_full": {
+    "message": "本機的收藏清單已滿 (200)"
   }
 }

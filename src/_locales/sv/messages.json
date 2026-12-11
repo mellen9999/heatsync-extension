@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "logga in på twitch i den här webbläsaren för att importera dina följda, sorterade efter vem som är live"
+  },
+  "mc_saved_title_device": {
+    "message": "sparade · den här enheten"
+  },
+  "mc_saved_local_full": {
+    "message": "listan över sparade inlägg på den här enheten är full (200)"
   }
 }

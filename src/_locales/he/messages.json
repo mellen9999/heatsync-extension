@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "התחבר ל-twitch בדפדפן הזה כדי לייבא את העוקבים שלך, ממוינים לפי מי בשידור חי"
+  },
+  "mc_saved_title_device": {
+    "message": "שמורים · המכשיר הזה"
+  },
+  "mc_saved_local_full": {
+    "message": "רשימת השמורים במכשיר הזה מלאה (200)"
   }
 }

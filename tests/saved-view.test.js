@@ -4,7 +4,7 @@ import { Window } from 'happy-dom'
 import { needsAccountGlobals } from './needs-account-globals.js'
 
 const rd = (f) => readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')
-const SRC = `${rd('list-panel.js')}\n${rd('saved-view.js')}`
+const SRC = `${rd('list-panel.js')}\n${rd('saved-local.js')}\n${rd('saved-view.js')}`
 const tick = () => new Promise((r) => setTimeout(r, 0))
 const bm = (id, extra = {}) => ({
   base36_id: id,
@@ -17,14 +17,16 @@ const page = (ids, nextCursor = null) => ({ ok: true, data: { bookmarks: ids.map
 
 // the real list-panel + saved-view, the pane panel and the network stubbed.
 // api(path, method) answers each call; `pages` feeds GETs in order, `del` answers DELETEs
-function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
+function load({ authed = true, pages = [], del = () => ({ ok: true }), device = [], posts = {} } = {}) {
+  const stored = { hs_saved_posts: [...device] }
   const failing = new Set()
   const win = new Window({ url: 'https://www.twitch.tv/x' })
   const doc = win.document
   const calls = { api: [], opened: [], toasts: [], unset: [], closed: 0 }
   const h = {}
   const scope = {
-    hsAuthToken: authed ? 'tok' : '',
+    hsAuthToken: authed === null ? null : authed ? 'tok' : false,
+    api: { storage: { local: { get: async (k) => ({ [k]: stored[k] }), set: async (o) => Object.assign(stored, o) } } },
     t: (k) => k,
     document: doc,
     showToast: (m, k) => calls.toasts.push([m, k]),
@@ -40,6 +42,8 @@ function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
     },
     apiFetch: (path, o = {}) => {
       calls.api.push([path, o.method || 'GET'])
+      const one = path.match(/^\/api\/messages\/([^/]+)$/)
+      if (one) return Promise.resolve(posts[one[1]] || { ok: false, status: 404 })
       if (failing.has(o.method)) return Promise.resolve({ ok: false, status: 500 })
       if (o.method === 'DELETE') return Promise.resolve(del(path))
       if (o.method === 'POST') return Promise.resolve({ ok: true })
@@ -73,7 +77,18 @@ function load({ authed = true, pages = [], del = () => ({ ok: true }) } = {}) {
     await tick()
     return ok
   }
-  return { ...run, calls, key, fail: (method) => failing.add(method), lines, note, open, done: () => h.onDone?.(), doc }
+  return {
+    ...run,
+    stored,
+    calls,
+    key,
+    fail: (method) => failing.add(method),
+    lines,
+    note,
+    open,
+    done: () => h.onDone?.(),
+    doc,
+  }
 }
 
 describe('saved view: data', () => {
@@ -103,11 +118,54 @@ describe('saved view: data', () => {
 })
 
 describe('saved view: list', () => {
-  test('signed out: says log in, loads nothing', async () => {
-    const m = load({ authed: false })
+  test('login still being read (null): says it needs an account, loads nothing', async () => {
+    const m = load({ authed: null })
     expect(await m.open()).toBe(false)
     expect(m.calls.toasts[0]).toEqual(['mc_needs_account', 'info'])
     expect(m.calls.api.length).toBe(0)
+  })
+  test('signed out: the device list opens as saved · this device, rows come from the public post route', async () => {
+    const post = (id, who) => ({
+      ok: true,
+      data: { base36_id: id, username: who, content: `post ${id}`, created_at: '2026-11-29T00:00:00Z' },
+    })
+    const m = load({ authed: false, device: ['b', 'a'], posts: { a: post('a', 'ann'), b: post('b', 'bob') } })
+    expect(await m.open()).toBe(true)
+    expect(m.calls.api.map((c) => c[0]).sort()).toEqual(['/api/messages/a', '/api/messages/b'])
+    expect(m.calls.api.some((c) => c[0].startsWith('/api/bookmarks'))).toBe(false)
+    expect(m.lines()).toHaveLength(2)
+    expect(m.lines()[0]).toContain('bob')
+    expect(m.doc.body.textContent).toContain('mc_saved_title_device')
+  })
+  test('signed out: x unsaves on the device only, u puts it back', async () => {
+    const post = (id) => ({ ok: true, data: { base36_id: id, username: 'ann', content: `post ${id}` } })
+    const m = load({ authed: false, device: ['a'], posts: { a: post('a') } })
+    await m.open()
+    await m.key('x')
+    expect(m.stored.hs_saved_posts).toEqual([])
+    expect(m.calls.api.some((c) => c[1] === 'DELETE')).toBe(false)
+    await m.key('u')
+    expect(m.stored.hs_saved_posts).toEqual(['a'])
+    expect(m.calls.api.some((c) => c[1] === 'POST')).toBe(false)
+  })
+  test('signed out: a post that is gone leaves the device list; nothing saved is the empty note', async () => {
+    const m = load({ authed: false, device: ['gone1'] })
+    await m.open()
+    await tick()
+    expect(m.stored.hs_saved_posts).toEqual([])
+    expect(m.note()).toBe('mc_saved_empty')
+  })
+  test('signed out: pages of 20 by the device list, the end pulls the next', async () => {
+    const ids = Array.from({ length: 25 }, (_, i) => `p${i}`)
+    const posts = Object.fromEntries(
+      ids.map((id) => [id, { ok: true, data: { base36_id: id, username: 'u', content: id } }]),
+    )
+    const m = load({ authed: false, device: ids, posts })
+    await m.open()
+    expect(m.lines()).toHaveLength(20)
+    for (let i = 0; i < 20; i++) await m.key('j')
+    await tick()
+    expect(m.lines()).toHaveLength(25)
   })
   test('page one on open; the end of the list pulls the next by cursor, once', async () => {
     const m = load({ pages: [page(['a', 'b'], 'CUR'), page(['b', 'c'])] })

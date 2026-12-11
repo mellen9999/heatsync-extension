@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "mag-log in sa twitch sa browser na ito para i-import ang mga follow mo, nakaayos ayon sa kung sino ang live"
+  },
+  "mc_saved_title_device": {
+    "message": "naka-save · device na ito"
+  },
+  "mc_saved_local_full": {
+    "message": "puno na ang listahan ng naka-save sa device na ito (200)"
   }
 }

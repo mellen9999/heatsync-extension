@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "entre na twitch neste navegador para importar quem você segue, ordenado por quem está ao vivo"
+  },
+  "mc_saved_title_device": {
+    "message": "salvos · este dispositivo"
+  },
+  "mc_saved_local_full": {
+    "message": "a lista de salvos neste dispositivo está cheia (200)"
   }
 }

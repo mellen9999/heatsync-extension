@@ -6,7 +6,8 @@
 //             refuses it). A second click removes it. Optimistic; the reply's
 //             score + heat reconcile it, a failure rolls it back.
 //   bookmark  row-menu item. State comes from ONE batched check per page of
-//             posts, never per post.
+//             posts, never per post. Signed out the ids are kept on this device
+//             (saved-local.js) and move to the account at login.
 //   reactions chip row under the post (emote + count, filled when mine). A chip
 //             click toggles my reaction. The server only accepts emotes from the
 //             reactor's own inventory, so a refusal surfaces as its toast.
@@ -108,6 +109,12 @@ function feedBookmarkUnknown(ids) {
 
 // One POST per ≤100 unknown ids (the route's cap) — feed pages are 30-150.
 async function feedBookmarksLoad(msgs) {
+  if (hsAuthToken === false) {
+    // signed out the saved ids live on this device
+    const held = new Set(await savedLocalRead())
+    for (const m of msgs || []) if (m?.base36_id) feedBookmarkSet(m.base36_id, held.has(m.base36_id))
+    return
+  }
   if (!hsAuthToken) return
   const ids = feedBookmarkUnknown((msgs || []).map((m) => m.base36_id))
   for (let i = 0; i < ids.length; i += 100) {
@@ -177,8 +184,14 @@ async function feedUpvote(m) {
 }
 
 async function feedBookmarkToggle(id) {
-  if (!hsAuthToken) return hsNeedsAccountToast()
   const was = feedBookmarks.get(id) === true
+  if (hsAuthToken === false) {
+    const done = await savedLocalSet(id, !was)
+    if (done !== 'ok') return showToast(t(done === 'full' ? 'mc_saved_local_full' : 'mc_feed_action_failed'), 'error')
+    feedBookmarkSet(id, !was)
+    return showToast(t(was ? 'mc_feed_bookmark_removed' : 'mc_feed_bookmarked'), 'success')
+  }
+  if (!hsAuthToken) return hsNeedsAccountToast()
   const r = await apiFetch(`/api/bookmarks/${encodeURIComponent(id)}`, { method: was ? 'DELETE' : 'POST' })
   if (!r?.ok) return feedFail(r)
   feedBookmarkSet(id, !was)

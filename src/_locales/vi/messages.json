@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "đăng nhập twitch trong trình duyệt này để nhập các kênh bạn theo dõi, xếp theo ai đang live"
+  },
+  "mc_saved_title_device": {
+    "message": "đã lưu · thiết bị này"
+  },
+  "mc_saved_local_full": {
+    "message": "danh sách đã lưu trên thiết bị này đã đầy (200)"
   }
 }

@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "entra na twitch neste navegador para importar quem segues, ordenado por quem está em direto"
+  },
+  "mc_saved_title_device": {
+    "message": "guardados · este dispositivo"
+  },
+  "mc_saved_local_full": {
+    "message": "a lista de guardados neste dispositivo está cheia (200)"
   }
 }

@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "jelentkezz be a twitchre ebben a böngészőben, hogy behozd a követéseidet, élő szerint rendezve"
+  },
+  "mc_saved_title_device": {
+    "message": "mentett · ez az eszköz"
+  },
+  "mc_saved_local_full": {
+    "message": "a mentett bejegyzések listája ezen az eszközön megtelt (200)"
   }
 }

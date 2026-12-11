@@ -18,12 +18,12 @@ function savedNormalize(list) {
     if (!id) continue
     out.push({
       id,
-      author: String(b.author_username || b.posted_username || '').slice(0, 40),
+      author: String(b.author_username || b.posted_username || b.username || '').slice(0, 40),
       text: String(b.content || '')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, SAVED_SNIP),
-      at: String(b.bookmarked_at || ''),
+      at: String(b.bookmarked_at || b.created_at || ''),
     })
     if (out.length >= SAVED_MAX) break
   }
@@ -46,11 +46,19 @@ function savedErr(r) {
   return r?.status ? 'mc_saved_err_load' : 'mc_saved_err_offline'
 }
 
+// the rows a signed-out reader sees: the posts' own public rows, fetched by the ids kept on this device
+const SAVED_LOCAL_PAGE = 20
+const SAVED_LOCAL_PARALLEL = 5
+
 function openSavedView() {
-  if (!hsAuthToken) {
+  // null = the login is still being read: asked too early, the account path says so
+  const local = hsAuthToken === false
+  if (!hsAuthToken && !local) {
     hsNeedsAccountToast()
     return false
   }
+  let held = null // the device's ids, read once
+  let at = 0
   let rows = []
   let cursor = null
   let busy = false
@@ -67,7 +75,7 @@ function openSavedView() {
     busy = true
     err = ''
     const q = cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
-    const r = await apiFetch(`/api/bookmarks?limit=50${q}`)
+    const r = local ? await moreLocal() : await apiFetch(`/api/bookmarks?limit=50${q}`)
     busy = false
     if (!alive) return
     if (!r?.ok) {
@@ -82,6 +90,36 @@ function openSavedView() {
     loaded = true
     lp.render()
   }
+  // a page of the device's saved posts, read through the public post route; a post that is gone leaves the list
+  const moreLocal = async () => {
+    held ??= await savedLocalRead()
+    const ids = held.slice(at, at + SAVED_LOCAL_PAGE)
+    at += ids.length
+    const bookmarks = []
+    let offline = false
+    for (let i = 0; i < ids.length; i += SAVED_LOCAL_PARALLEL) {
+      const got = await Promise.all(
+        ids
+          .slice(i, i + SAVED_LOCAL_PARALLEL)
+          .map((id) => apiFetch(`/api/messages/${encodeURIComponent(id)}`, { auth: false })),
+      )
+      got.forEach((g, j) => {
+        if (g?.ok && g.data?.base36_id) bookmarks.push(g.data)
+        else if (g?.status === 404) savedLocalSet(ids[i + j], false)
+        else offline = true
+      })
+    }
+    if (offline && !bookmarks.length) return { ok: false }
+    return { ok: true, data: { bookmarks, nextCursor: at < held.length ? String(at) : null } }
+  }
+  // save / unsave one post: the account's route, or this device's list
+  const save = (id, on) =>
+    local
+      ? savedLocalSet(id, on).then((d) => ({
+          ok: d === 'ok',
+          error: d === 'full' ? t('mc_saved_local_full') : undefined,
+        }))
+      : apiFetch(`/api/bookmarks/${encodeURIComponent(id)}`, { method: on ? 'POST' : 'DELETE' })
   // the DELETE goes at once; the row stays struck so u can put it back. A failure puts it back for you.
   const unsave = async (r) => {
     if (!r || r.gone || inflight.has(r.id)) return
@@ -91,7 +129,7 @@ function openSavedView() {
     removed.add(r.id)
     trail.push(r)
     lp.render()
-    const res = await apiFetch(`/api/bookmarks/${encodeURIComponent(r.id)}`, { method: 'DELETE' })
+    const res = await save(r.id, false)
     inflight.delete(r.id)
     if (res?.ok) feedBookmarkSet(r.id, false)
     else {
@@ -108,7 +146,7 @@ function openSavedView() {
     const r = sel?.gone ? sel : trail[trail.length - 1]
     if (!r || inflight.has(r.id)) return
     inflight.add(r.id)
-    const res = await apiFetch(`/api/bookmarks/${encodeURIComponent(r.id)}`, { method: 'POST' })
+    const res = await save(r.id, true)
     inflight.delete(r.id)
     r.failed = !res?.ok
     if (res?.ok) {
@@ -120,7 +158,7 @@ function openSavedView() {
     if (alive) lp.render()
   }
   lp = hsListPanel({
-    title: t('mc_saved_title'),
+    title: t(local ? 'mc_saved_title_device' : 'mc_saved_title'),
     hint: t('mc_saved_hint'),
     cls: 'hs-sv',
     rows: () => rows,

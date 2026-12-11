@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "prihlás sa v tomto prehliadači na twitch a naimportuj sledovaných, zoradených podľa toho, kto je naživo"
+  },
+  "mc_saved_title_device": {
+    "message": "uložené · toto zariadenie"
+  },
+  "mc_saved_local_full": {
+    "message": "zoznam uložených na tomto zariadení je plný (200)"
   }
 }

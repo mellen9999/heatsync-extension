@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "이 브라우저에서 twitch에 로그인하면 팔로우를 방송 중인 순서로 가져올 수 있어요"
+  },
+  "mc_saved_title_device": {
+    "message": "저장됨 · 이 기기"
+  },
+  "mc_saved_local_full": {
+    "message": "이 기기의 저장 목록이 가득 찼어요 (200)"
   }
 }

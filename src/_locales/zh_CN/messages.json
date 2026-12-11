@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "在此浏览器登录 twitch，即可导入你的关注，按直播中排序"
+  },
+  "mc_saved_title_device": {
+    "message": "已保存 · 本设备"
+  },
+  "mc_saved_local_full": {
+    "message": "本设备的收藏列表已满 (200)"
   }
 }

@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "このブラウザで twitch にログインすると、フォロー中を配信中の順で取り込めます"
+  },
+  "mc_saved_title_device": {
+    "message": "保存済み · このデバイス"
+  },
+  "mc_saved_local_full": {
+    "message": "このデバイスの保存リストがいっぱいです (200)"
   }
 }

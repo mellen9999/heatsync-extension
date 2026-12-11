@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "log in op twitch in deze browser om je follows te importeren, gesorteerd op wie live is"
+  },
+  "mc_saved_title_device": {
+    "message": "opgeslagen · dit apparaat"
+  },
+  "mc_saved_local_full": {
+    "message": "de lijst met bewaarde berichten op dit apparaat is vol (200)"
   }
 }

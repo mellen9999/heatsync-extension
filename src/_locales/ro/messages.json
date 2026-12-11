@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "conectează-te la twitch în acest browser ca să imporți follow-urile, sortate după cine e live"
+  },
+  "mc_saved_title_device": {
+    "message": "salvate · acest dispozitiv"
+  },
+  "mc_saved_local_full": {
+    "message": "lista salvărilor de pe acest dispozitiv este plină (200)"
   }
 }

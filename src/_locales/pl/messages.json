@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "zaloguj się do twitcha w tej przeglądarce, aby zaimportować obserwowanych, posortowanych wg tego, kto jest na żywo"
+  },
+  "mc_saved_title_device": {
+    "message": "zapisane · to urządzenie"
+  },
+  "mc_saved_local_full": {
+    "message": "lista zapisanych na tym urządzeniu jest pełna (200)"
   }
 }

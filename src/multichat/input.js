@@ -2758,8 +2758,9 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // Feed post: upvote (not your own) + bookmark, same rows as the site's menu.
   // Placed after the core rows — the numbered menu caps at 9 keys, and the
   // optional rows below must not push reply/profile/note off their numbers.
-  if (feedMsg?.base36_id && hsAuthToken) {
-    if (!isOwnFeedPost(feedMsg)) {
+  // (save works signed out, on this device; the vote needs the account)
+  if (feedMsg?.base36_id && (hsAuthToken || hsAuthToken === false)) {
+    if (hsAuthToken && !isOwnFeedPost(feedMsg)) {
       const up = feedMsg.user_vote === 1
       items.push({ label: t(up ? 'mc_feed_upvote_remove' : 'mc_feed_upvote'), fn: () => feedUpvote(feedMsg) })
     }

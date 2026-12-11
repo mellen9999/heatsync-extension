@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "log ind på twitch i denne browser for at importere dine følgere, sorteret efter hvem der er live"
+  },
+  "mc_saved_title_device": {
+    "message": "gemt · denne enhed"
+  },
+  "mc_saved_local_full": {
+    "message": "listen over gemte på denne enhed er fuld (200)"
   }
 }

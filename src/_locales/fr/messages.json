@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "connecte-toi à twitch dans ce navigateur pour importer tes follows, triés par qui est en live"
+  },
+  "mc_saved_title_device": {
+    "message": "enregistrés · cet appareil"
+  },
+  "mc_saved_local_full": {
+    "message": "la liste des posts enregistrés sur cet appareil est pleine (200)"
   }
 }

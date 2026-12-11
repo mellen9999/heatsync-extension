@@ -9,7 +9,18 @@ import { needsAccountGlobals } from './needs-account-globals.js'
  * helpers directly, the network paths through a fake apiFetch.
  */
 const ROOT = join(import.meta.dir, '..')
-const SRC = readFileSync(join(ROOT, 'src', 'multichat', 'feed-engage.js'), 'utf8')
+const SRC = ['saved-local.js', 'feed-engage.js']
+  .map((f) => readFileSync(join(ROOT, 'src', 'multichat', f), 'utf8'))
+  .join('\n')
+
+function fakeStore(init = {}) {
+  const data = { ...init }
+  return {
+    data,
+    get: async (k) => ({ [k]: data[k] }),
+    set: async (o) => Object.assign(data, o),
+  }
+}
 
 function load({ auth = true, replies = () => ({ ok: true, data: {} }), copies = () => [] } = {}) {
   const calls = []
@@ -29,13 +40,14 @@ function load({ auth = true, replies = () => ({ ok: true, data: {} }), copies = 
     formatHeat: (h) => String(h),
     CSS: { escape: (s) => s },
     document: { querySelectorAll: () => [] },
+    api: { storage: { local: fakeStore() } },
   }
   Object.assign(g, needsAccountGlobals(g.showToast, g.t, auth))
-  const api = new Function(
+  const exported = new Function(
     ...Object.keys(g),
     `${SRC}\nreturn { feedBookmarks, feedBookmarkSet, feedVoteOptimistic, feedVoteReconcile, feedVoteRollback, feedReactionApply, feedBookmarkUnknown, feedBookmarksLoad, feedBookmarkToggle, feedUpvote, feedReactionToggle, feedReactionsHtml, feedUpvoteHtml }`,
   )(...Object.values(g))
-  return { ...api, calls, toasts }
+  return { ...exported, calls, toasts, store: g.api.storage.local }
 }
 
 describe('upvote state', () => {
@@ -90,10 +102,31 @@ describe('bookmarks', () => {
     await e.feedBookmarksLoad(msgs)
     expect(e.calls.length).toBe(2)
   })
-  test('signed out makes no request', async () => {
+  test('signed out makes no request: the state is what this device holds', async () => {
     const e = load({ auth: false })
-    await e.feedBookmarksLoad([{ base36_id: 'a' }])
+    await e.store.set({ hs_saved_posts: ['a'] })
+    await e.feedBookmarksLoad([{ base36_id: 'a' }, { base36_id: 'b' }])
     expect(e.calls.length).toBe(0)
+    expect([e.feedBookmarks.get('a'), e.feedBookmarks.get('b')]).toEqual([true, false])
+  })
+  test('signed out: toggle saves on this device, never asks the server, and toggles back', async () => {
+    const e = load({ auth: false })
+    await e.feedBookmarkToggle('a')
+    expect(e.store.data.hs_saved_posts).toEqual(['a'])
+    expect(e.feedBookmarks.get('a')).toBe(true)
+    expect(e.toasts.at(-1)).toEqual(['mc_feed_bookmarked', 'success'])
+    await e.feedBookmarkToggle('a')
+    expect(e.store.data.hs_saved_posts).toEqual([])
+    expect(e.toasts.at(-1)).toEqual(['mc_feed_bookmark_removed', 'success'])
+    expect(e.calls.length).toBe(0)
+  })
+  test('signed out: a full device list says so and saves nothing', async () => {
+    const e = load({ auth: false })
+    const ids = Array.from({ length: 200 }, (_, i) => `p${i}`)
+    await e.store.set({ hs_saved_posts: ids })
+    await e.feedBookmarkToggle('zz')
+    expect(e.toasts.at(-1)).toEqual(['mc_saved_local_full', 'error'])
+    expect(e.store.data.hs_saved_posts).toEqual(ids)
   })
   test('toggle posts then deletes and tracks state', async () => {
     const e = load()

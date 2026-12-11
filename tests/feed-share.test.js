@@ -177,12 +177,13 @@ describe('the rows', () => {
     const l = menuLabels(post, { share: async () => {} })
     expect(l.slice(l.indexOf('bookmark'), l.indexOf('bookmark') + 3)).toEqual(['bookmark', 'copy link', 'share'])
   })
-  test('signed out: copy link and share stay, report and bookmark go', () => {
+  test('signed out: copy link, share and bookmark (kept on this device) stay, report and upvote go', () => {
     const l = menuLabels(post, { share: async () => {} }, false)
     expect(l).toContain('copy link')
     expect(l).toContain('share')
+    expect(l).toContain('bookmark')
     expect(l).not.toContain('report')
-    expect(l).not.toContain('bookmark')
+    expect(l).not.toContain('upvote')
   })
   test('signed in: report comes after the link rows', () => {
     const l = menuLabels(post, { share: async () => {} })

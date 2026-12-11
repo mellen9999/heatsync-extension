@@ -8299,5 +8299,11 @@
   },
   "mc_fill_cockpit_twitch_login": {
     "message": "سجّل الدخول إلى twitch في هذا المتصفح لاستيراد متابعاتك، مرتبة حسب من هو مباشر"
+  },
+  "mc_saved_title_device": {
+    "message": "المحفوظات · هذا الجهاز"
+  },
+  "mc_saved_local_full": {
+    "message": "قائمة المحفوظات على هذا الجهاز ممتلئة (200)"
   }
 }

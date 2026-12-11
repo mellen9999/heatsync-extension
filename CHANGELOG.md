@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.199] — 2026-12-10
+
+### added
+- **your own slash commands** — make short commands that expand into longer text when you send. they show up after the built-ins when you type /, live in settings, and are kept per device. one that can't expand says so plainly.
+- **follow event lines manager** — settings now lists every followed channel with a checkbox, search, check all / uncheck all, and an only-these-games list. a change from another app lands live.
+- **plus notices** — a payment failed, plus ending or plus ended notice shows as a toast, and clicking it opens heatsync.org/plus.
+
+### changed
+- **the paint builder is one plain line** under the paint switches, linking to heatsync.org/settings/plus.
+
 ## [1.7.198] — 2026-12-10
 
 ### added

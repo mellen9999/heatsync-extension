@@ -1827,6 +1827,11 @@ async function handleMessage(message, sender, sendResponse) {
           const live = await tokenAfterRejection(token)
           if (live) ({ resp, data } = await doFetch(live))
         }
+        // Still 401 after the cookie retry: the login is lapsed or stale. A GET
+        // is a read the public can make, so ask once more with no
+        // Authorization header and let the page see the public answer. A write
+        // is never retried anonymously — it needs the account and says so.
+        if (message.auth && resp.status === 401 && reqMethod === 'GET') ({ resp, data } = await doFetch(null))
         if (!resp.ok) {
           // resetIn: a post with no account that came too fast says how long to wait
           sendResponse({

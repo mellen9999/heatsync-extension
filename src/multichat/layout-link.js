@@ -3,7 +3,11 @@
 // Mirror of the site grammar (server/lib/multichat-layout.ts + the builder in
 // chat-tabs-manager.js). Pure: no DOM, no config, so it is unit-tested alone.
 //   layout := tab ('+' tab)*   tab := pc (',' pc)*   pc := ('t'|'k'|'y') ':' name
-// Parsing is total — junk segments drop, nothing throws. Caps: 8 tabs, 400 chars.
+// A tab's extra channels follow its primaries as t2:x k2:x y2:x (shared/tab-legs.ts: the digit counts that platform's
+// legs, 2 = its second); a parser that only knows t, k and y reads the first three segments and opens the primaries.
+// Parsing is total — junk segments drop, nothing throws. Caps: 8 tabs, 400 chars, six legs a tab.
+//
+// Reads the channels-a-tab-holds rule as `hsTabLegs` (the bundle's global; tests/emote-law-globals.js gives it to a test).
 
 const MC_LAYOUT_BASE = 'https://heatsync.org/m/'
 const MC_LAYOUT_MAX_TABS = 8
@@ -11,6 +15,7 @@ const MC_LAYOUT_MAX_LEN = 400
 const MC_LAYOUT_NAME_RE = /^[a-z0-9_-]{1,30}$/
 const MC_LAYOUT_YT_RE = /^[a-z0-9_.-]{1,40}$/
 const MC_LAYOUT_UC_RE = /^UC[A-Za-z0-9_-]{22}$/
+const MC_LAYOUT_PLATFORM = { t: 'twitch', k: 'kick', y: 'youtube' }
 
 /** A pasted link, a bare layout, or a path: strip down to the layout segment. */
 function mcLayoutSegment(input) {
@@ -35,7 +40,8 @@ export function mcLayoutParse(input) {
   const seen = new Set()
   for (const tabStr of layout.split('+').slice(0, MC_LAYOUT_MAX_TABS)) {
     const tab = { twitch: '', kick: '', youtube: '' }
-    for (const seg of tabStr.split(',').slice(0, 3)) {
+    const extras = []
+    for (const seg of tabStr.split(',').slice(0, hsTabLegs.MAX_LEGS)) {
       const i = seg.indexOf(':')
       if (i < 1) continue
       const code = seg.slice(0, i).trim().toLowerCase()
@@ -45,7 +51,11 @@ export function mcLayoutParse(input) {
         .trim()
         .replace(/^@/, '')
       const raw = exact.toLowerCase()
-      if (code === 't' && MC_LAYOUT_NAME_RE.test(raw)) tab.twitch = raw
+      const extra = hsTabLegs.extraCodePlatform(code)
+      if (extra) {
+        const value = hsTabLegs.linkValue(extra, exact)
+        if (value) extras.push({ [extra]: value })
+      } else if (code === 't' && MC_LAYOUT_NAME_RE.test(raw)) tab.twitch = raw
       else if (code === 'k' && MC_LAYOUT_NAME_RE.test(raw)) tab.kick = raw
       else if (code === 'y') {
         if (MC_LAYOUT_UC_RE.test(exact)) tab.youtube = exact
@@ -53,10 +63,11 @@ export function mcLayoutParse(input) {
       }
     }
     if (!tab.twitch && !tab.kick && !tab.youtube) continue
-    const key = `${tab.twitch}|${tab.kick}|${tab.youtube}`
+    const more = hsTabLegs.cleanMore({ ...tab, more: extras })
+    const key = `${tab.twitch}|${tab.kick}|${tab.youtube}|${JSON.stringify(more)}`
     if (seen.has(key)) continue
     seen.add(key)
-    tabs.push(tab)
+    tabs.push(more.length ? { ...tab, more } : tab)
   }
   return tabs
 }
@@ -90,6 +101,12 @@ export function mcLayoutBuild(channels) {
     if (MC_LAYOUT_NAME_RE.test(c?.kick || '')) segs.push(`k:${c.kick}`)
     const yt = mcLayoutYtToken(c?.youtube)
     if (yt) segs.push(`y:${yt}`)
+    // extra channels follow the primaries this link carries (an extra that repeats one is left out of it)
+    if (segs.length && c?.more?.length) {
+      const lead = { more: c.more }
+      for (const g of segs) lead[MC_LAYOUT_PLATFORM[g[0]]] = g.slice(2)
+      segs.push(...hsTabLegs.extraLinkSegments(lead))
+    }
     if (segs.length) parts.push(segs.join(','))
     if (parts.length >= MC_LAYOUT_MAX_TABS) break
   }

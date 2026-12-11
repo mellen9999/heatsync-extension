@@ -5,9 +5,13 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { emoteLawSource, LAW_GLOBAL } from '../scripts/lib/emote-law-bundle.mjs'
+import { LEGS_GLOBAL, tabLegsSource } from '../scripts/lib/tab-legs-bundle.mjs'
 
 const ROOT = join(import.meta.dir, '..')
 const READ = readFileSync(join(ROOT, 'src', 'multichat', 'emote-law-read.js'), 'utf8')
+
+// the channels a tab holds (shared/tab-legs.ts), the global tab-legs.js and layout-link.js read
+globalThis[LEGS_GLOBAL] = new Function(`${tabLegsSource(ROOT)}\nreturn ${LEGS_GLOBAL}`)()
 
 globalThis[LAW_GLOBAL] = new Function(`${emoteLawSource(ROOT)}\nreturn ${LAW_GLOBAL}`)()
 const { lawReadCtx, lawReadWord } = new Function(LAW_GLOBAL, `${READ}\nreturn { lawReadCtx, lawReadWord }`)(

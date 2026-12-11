@@ -93,6 +93,10 @@
 # tests/send-limits-vectors.test.js runs every case through src/multichat/send-targets.js.
 # shared/kick-leg.vectors.{json,history} is which guessed kick legs survive (a kick leg nobody typed stays only if that
 # channel is a streamer): tests/kick-leg-vectors.test.js runs every case through mcKickLegVerdict (src/multichat/seed-legs.js).
+# shared/tab-legs.{ts,vectors.json,vectors.history} is the channels a chat tab holds (the primaries, then `more`: extra legs of
+# any platform, 6 in all, 2 youtube) and the t2/k2/y2 /m/ link form. build.js bundles the .ts as `hsTabLegs` (scripts/lib/tab-legs-bundle.mjs)
+# so the tab, the join, the row's tile and the send all read ONE rule; tests/tab-legs-vectors.test.js runs every case against that
+# same bundle and against src/multichat/layout-link.js, and the ledger line must name the file as it is.
 # shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
 # runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
@@ -144,6 +148,9 @@ for pair in \
   shared/send-limits.vectors.json:shared/send-limits.vectors.json \
   shared/kick-leg.vectors.json:shared/kick-leg.vectors.json \
   shared/kick-leg.vectors.history:shared/kick-leg.vectors.history \
+  shared/tab-legs.ts:shared/tab-legs.ts \
+  shared/tab-legs.vectors.json:shared/tab-legs.vectors.json \
+  shared/tab-legs.vectors.history:shared/tab-legs.vectors.history \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
   shared/theme.js:shared/theme.js \
   shared/themes.vectors.json:shared/themes.vectors.json \

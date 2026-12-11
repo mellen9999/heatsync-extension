@@ -26,6 +26,7 @@ import { rebindBgDebugLog, rebindDebugLog, unbindBgDebugLog, unbindDebugLog } fr
 import { emojiPairsSource } from './scripts/lib/emoji-pairs.mjs'
 import { emoteLawSource, lawIsUsed, seasonsSource } from './scripts/lib/emote-law-bundle.mjs'
 import { scopeSiteModule } from './scripts/lib/scope-site-module.mjs'
+import { tabLegsSource } from './scripts/lib/tab-legs-bundle.mjs'
 import { trackedFiles } from './scripts/lib/tracked-files.mjs'
 
 // Build stamp — swapped into bootstrap.js's '__HS_BUILD_STAMP__' literal so
@@ -927,6 +928,7 @@ const MULTICHAT_MODULES = [
   'tab-registry.js',
   'kick-native-tap.js',
   'send-targets.js',
+  'tab-legs.js',
   'send-tag.js',
   'leg-unlinked.js',
   'stream-tab-light.js',
@@ -1184,6 +1186,10 @@ function readMultichatModules() {
   // namespace: the validator a row draws through, the room event's parser and the held-event ledger. gif-lines.js and
   // main-messages.js name it, so it lands before the modules loop.
   combined += `\n// --- lib/chat-gifs.js + shared/gif-links.ts ---\n${chatGifsSource(__dirname)}\n`
+
+  // The channels a tab holds (shared/tab-legs.ts, a byte copy of the site's) as one namespace: the legs of a tab, the
+  // canonical `more`, the /m/ link's extra segments. tab-legs.js, layout-link.js and the send read it.
+  combined += `\n// --- shared/tab-legs.ts ---\n${tabLegsSource(__dirname)}\n`
 
   // What a stream event says and which stored ones a reload brings back
   // (scripts/sync-site-copies.sh mirror of client/utils/stream-event-text.js).

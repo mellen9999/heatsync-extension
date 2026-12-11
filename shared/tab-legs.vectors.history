@@ -1,0 +1,4 @@
+# every version the tab-legs vector file (tab-legs.vectors.json) has had, oldest first.
+# one line each: <sha256 of the file>  <date>  <what changed>. the last line is the file as it is now.
+# append a line whenever the vector file changes (tests/unit/tab-legs-vectors.test.ts fails until you do).
+67983509392c6a199a9498e6a9e510c590c6a40c80a064836ba600f5e108c69d  2026-12-10  the rule: a tab may carry more (extra legs, one platform key each); legs in primary order then as written, repeats / malformed / past 6 legs (2 youtube) dropped; the t2 k2 y2 /m/ link form, an old parser still reads the primaries

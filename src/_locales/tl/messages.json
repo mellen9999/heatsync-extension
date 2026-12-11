@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "mga channel na may event line"
+  },
+  "mc_fe_channels": {
+    "message": "mga sinusundan na channel"
+  },
+  "mc_fe_channels_hint": {
+    "message": "ang mga naka-check na channel ay nagpapakita ng kanilang line ng pag-live, laro, at pagtatapos"
+  },
+  "mc_fe_search": {
+    "message": "hanapin sa mga sinusundan"
+  },
+  "mc_fe_check_all": {
+    "message": "i-check lahat"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "i-uncheck lahat"
+  },
+  "mc_fe_count": {
+    "message": "$SHOWN$ sa $ALL$ ang ipinapakita",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "mga bagong sinusundan: ipinapakita"
+  },
+  "mc_fe_new_hidden": {
+    "message": "mga bagong sinusundan: nakatago"
+  },
+  "mc_fe_loading": {
+    "message": "nilo-load ang mga sinusundan mo…"
+  },
+  "mc_fe_failed": {
+    "message": "hindi ma-load ang mga sinusundan mo"
+  },
+  "mc_fe_retry": {
+    "message": "subukan ulit"
+  },
+  "mc_fe_no_twitch": {
+    "message": "ikonekta ang twitch para pumili sa mga sinusundan mo"
+  },
+  "mc_fe_relink": {
+    "message": "ikonekta ulit ang twitch para makita ang mga sinusundan mo"
+  },
+  "mc_fe_none": {
+    "message": "walang channel na ipapakita"
+  },
+  "mc_fe_full": {
+    "message": "puno na ang listahan ($MAX$ channel)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k lilipat · space nagpapalit · / maghahanap"
+  },
+  "mc_fe_games": {
+    "message": "ang mga larong ito lang"
+  },
+  "mc_fe_games_hint": {
+    "message": "ang pagpalit ng laro ay lalabas lang para dito. walang laman ay lahat ng laro"
+  },
+  "mc_fe_games_all": {
+    "message": "lahat ng laro"
+  },
+  "mc_fe_game_ph": {
+    "message": "magdagdag ng laro"
+  },
+  "mc_fe_game_add": {
+    "message": "idagdag"
+  },
+  "mc_fe_game_clear": {
+    "message": "linisin"
+  },
+  "mc_fe_game_remove": {
+    "message": "alisin ang $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "puno na ang listahan ($MAX$ laro)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

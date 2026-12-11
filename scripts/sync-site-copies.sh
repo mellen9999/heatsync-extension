@@ -103,7 +103,13 @@
 # shared/user-commands.ts is your own slash commands (`/gg` → `good game {1}`): the one rule for names, sizes, the
 # {1} {2+} {input} {channel} {user} placeholders and the loop / length refusals. build.js bundles it as `hsUserCmds`
 # (scripts/lib/user-commands-bundle.mjs) and src/multichat/user-commands.js asks it, so a command written on the site
-# expands to the same line here; tests/user-commands-rules.test.js runs the rule's own cases against that bundle.
+# expands to the same line here; tests/user-commands.test.js runs the rule's own cases against that bundle.
+#
+# shared/follow-event-filters.ts is which followed channels' event lines (went live / switched / offline) a person sees, and for
+# which games a "switched to" line shows: two account settings the SERVER applies before a line is sent, and the edit rules
+# every editor shares (what a click on a channel means, check all, a game added). build.js bundles the names the settings
+# manager needs as `hsFollowEvt` (scripts/lib/follow-event-filters-bundle.mjs); tests/follow-events.test.js runs the rules
+# against that bundle. The extension never filters: it only edits the two settings through /api/settings.
 #
 # shared/theme.js is the colour theme engine (eight slots in, every derived colour out, the dark clamp, the hs1: code):
 # build.js embeds it in the multichat bundle as `hsTheme` (scopeSiteModule), and tests/theme-vectors.test.js runs
@@ -158,6 +164,7 @@ for pair in \
   shared/tab-legs.vectors.history:shared/tab-legs.vectors.history \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
   shared/user-commands.ts:shared/user-commands.ts \
+  shared/follow-event-filters.ts:shared/follow-event-filters.ts \
   shared/theme.js:shared/theme.js \
   shared/themes.vectors.json:shared/themes.vectors.json \
   shared/themes.vectors.history:shared/themes.vectors.history \

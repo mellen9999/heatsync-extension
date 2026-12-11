@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "canales con líneas de eventos"
+  },
+  "mc_fe_channels": {
+    "message": "canales seguidos"
+  },
+  "mc_fe_channels_hint": {
+    "message": "los canales marcados muestran sus líneas de directo, juego y fin"
+  },
+  "mc_fe_search": {
+    "message": "buscar entre tus seguidos"
+  },
+  "mc_fe_check_all": {
+    "message": "marcar todos"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "desmarcar todos"
+  },
+  "mc_fe_count": {
+    "message": "mostrando $SHOWN$ de $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "seguidos nuevos: visibles"
+  },
+  "mc_fe_new_hidden": {
+    "message": "seguidos nuevos: ocultos"
+  },
+  "mc_fe_loading": {
+    "message": "cargando tus seguidos…"
+  },
+  "mc_fe_failed": {
+    "message": "no se pudieron cargar tus seguidos"
+  },
+  "mc_fe_retry": {
+    "message": "reintentar"
+  },
+  "mc_fe_no_twitch": {
+    "message": "vincula twitch para elegir entre tus seguidos"
+  },
+  "mc_fe_relink": {
+    "message": "vuelve a conectar twitch para ver tus seguidos"
+  },
+  "mc_fe_none": {
+    "message": "no hay canales que mostrar"
+  },
+  "mc_fe_full": {
+    "message": "la lista está llena ($MAX$ canales)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k mueven · espacio alterna · / busca"
+  },
+  "mc_fe_games": {
+    "message": "solo estos juegos"
+  },
+  "mc_fe_games_hint": {
+    "message": "los cambios de juego se muestran solo para estos. vacío significa cualquier juego"
+  },
+  "mc_fe_games_all": {
+    "message": "cualquier juego"
+  },
+  "mc_fe_game_ph": {
+    "message": "añadir un juego"
+  },
+  "mc_fe_game_add": {
+    "message": "añadir"
+  },
+  "mc_fe_game_clear": {
+    "message": "vaciar"
+  },
+  "mc_fe_game_remove": {
+    "message": "quitar $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "la lista está llena ($MAX$ juegos)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

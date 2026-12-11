@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "csatornák eseménysorokkal"
+  },
+  "mc_fe_channels": {
+    "message": "követett csatornák"
+  },
+  "mc_fe_channels_hint": {
+    "message": "a bejelölt csatornák mutatják az indulás, játék és befejezés soraikat"
+  },
+  "mc_fe_search": {
+    "message": "keresés a követések közt"
+  },
+  "mc_fe_check_all": {
+    "message": "mind kijelölése"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "kijelölés törlése"
+  },
+  "mc_fe_count": {
+    "message": "$SHOWN$ látszik $ALL$-ből",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "új követések: látszanak"
+  },
+  "mc_fe_new_hidden": {
+    "message": "új követések: rejtve"
+  },
+  "mc_fe_loading": {
+    "message": "a követéseid betöltése…"
+  },
+  "mc_fe_failed": {
+    "message": "a követéseidet nem sikerült betölteni"
+  },
+  "mc_fe_retry": {
+    "message": "újra"
+  },
+  "mc_fe_no_twitch": {
+    "message": "kösd össze a twitchet, hogy a követéseidből válassz"
+  },
+  "mc_fe_relink": {
+    "message": "kösd össze újra a twitchet a követéseid listázásához"
+  },
+  "mc_fe_none": {
+    "message": "nincs megjeleníthető csatorna"
+  },
+  "mc_fe_full": {
+    "message": "a lista tele van ($MAX$ csatorna)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k mozgat · szóköz vált · / keres"
+  },
+  "mc_fe_games": {
+    "message": "csak ezek a játékok"
+  },
+  "mc_fe_games_hint": {
+    "message": "a játékváltások csak ezeknél jelennek meg. üres: minden játék"
+  },
+  "mc_fe_games_all": {
+    "message": "minden játék"
+  },
+  "mc_fe_game_ph": {
+    "message": "játék hozzáadása"
+  },
+  "mc_fe_game_add": {
+    "message": "hozzáadás"
+  },
+  "mc_fe_game_clear": {
+    "message": "törlés"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ eltávolítása",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "a lista tele van ($MAX$ játék)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

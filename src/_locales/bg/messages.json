@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "канали с редове за събития"
+  },
+  "mc_fe_channels": {
+    "message": "последвани канали"
+  },
+  "mc_fe_channels_hint": {
+    "message": "отметнатите канали показват редовете си за старт, игра и край на стрийма"
+  },
+  "mc_fe_search": {
+    "message": "търси в следваните"
+  },
+  "mc_fe_check_all": {
+    "message": "отметни всички"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "махни всички отметки"
+  },
+  "mc_fe_count": {
+    "message": "показани $SHOWN$ от $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "нови последвания: показват се"
+  },
+  "mc_fe_new_hidden": {
+    "message": "нови последвания: скрити"
+  },
+  "mc_fe_loading": {
+    "message": "зареждане на последванията ти…"
+  },
+  "mc_fe_failed": {
+    "message": "последванията ти не можаха да се заредят"
+  },
+  "mc_fe_retry": {
+    "message": "опитай пак"
+  },
+  "mc_fe_no_twitch": {
+    "message": "свържи twitch, за да избираш от последванията си"
+  },
+  "mc_fe_relink": {
+    "message": "свържи twitch отново, за да видиш последванията си"
+  },
+  "mc_fe_none": {
+    "message": "няма канали за показване"
+  },
+  "mc_fe_full": {
+    "message": "списъкът е пълен ($MAX$ канала)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k движение · интервал превключва · / търси"
+  },
+  "mc_fe_games": {
+    "message": "само тези игри"
+  },
+  "mc_fe_games_hint": {
+    "message": "смяната на играта се показва само за тези. празно значи всяка игра"
+  },
+  "mc_fe_games_all": {
+    "message": "всяка игра"
+  },
+  "mc_fe_game_ph": {
+    "message": "добави игра"
+  },
+  "mc_fe_game_add": {
+    "message": "добави"
+  },
+  "mc_fe_game_clear": {
+    "message": "изчисти"
+  },
+  "mc_fe_game_remove": {
+    "message": "премахни $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "списъкът е пълен ($MAX$ игри)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

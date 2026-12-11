@@ -1,0 +1,58 @@
+    /* the follow event lines manager (follow-events-ui.js): a search box, a checklist of the channels you follow, then the
+       "only these games" list. The checklist is virtualized: rows sit at a fixed height (--hs-mc-fe-row) so the spacer
+       can be as tall as the whole list. Hover, the cursor row (while the list has the keyboard) and keyboard focus are the
+       white plate with black ink. Boxes are 16px on touch (below that a phone zooms the page when one is focused). */
+    /* the base row centres its children (!important); the manager's blocks fill the row and read from the left */
+    .hs-mc-setting-row.hs-mc-fe { --hs-mc-fe-row: 24px; align-items: stretch !important; }
+    .hs-mc-fe [hidden] { display: none !important; }
+    .hs-mc-fe-head { color: var(--hs-fg); font-weight: bold; }
+    .hs-mc-fe-note { color: var(--hs-muted); font-size: 13px; }
+    .hs-mc-fe-note:empty { display: none; }
+    .hs-mc-fe-count { color: var(--hs-muted); font-size: 13px; }
+    .hs-mc-fe-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .hs-mc-fe-in {
+      flex: 1 1 140px;
+      min-width: 0;
+      font: inherit;
+      font-size: 13px;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
+      border-radius: 0;
+      padding: 2px 6px;
+      box-sizing: border-box;
+    }
+    .hs-mc-fe-in:focus { outline: none; background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-mc-fe-in::placeholder { color: var(--hs-muted); }
+    .hs-mc-fe-in:focus::placeholder { color: var(--hs-bg); }
+    .hs-mc-fe-list {
+      position: relative;
+      overflow-y: auto;
+      box-sizing: border-box;
+      height: calc(var(--hs-mc-fe-row) * 10);
+      border: 1px solid var(--hs-muted);
+      background: var(--hs-bg);
+    }
+    .hs-mc-fe-list:focus,
+    .hs-mc-fe-list.hs-mc-set-row-focus { outline: none; border-color: var(--hs-fg); }
+    .hs-mc-fe-spacer { position: relative; }
+    .hs-mc-fe-row {
+      position: absolute;
+      inset-inline: 0;
+      height: var(--hs-mc-fe-row);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px;
+      cursor: pointer;
+      color: var(--hs-fg);
+      font-size: 13px;
+    }
+    .hs-mc-fe-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hs-mc-fe-list:focus .hs-mc-fe-row.cur { background: var(--hs-fg); color: var(--hs-bg); }
+    @media (hover: hover) { .hs-mc-fe-row:hover { background: var(--hs-fg); color: var(--hs-bg); } }
+    @media (pointer: coarse) {
+      .hs-mc-setting-row.hs-mc-fe { --hs-mc-fe-row: 32px; }
+      .hs-mc-fe-in { font-size: 16px; min-height: 32px; }
+    }

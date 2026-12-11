@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "イベント行を出すチャンネル"
+  },
+  "mc_fe_channels": {
+    "message": "フォロー中のチャンネル"
+  },
+  "mc_fe_channels_hint": {
+    "message": "チェックしたチャンネルは配信開始・ゲーム・終了の行を表示します"
+  },
+  "mc_fe_search": {
+    "message": "フォローを検索"
+  },
+  "mc_fe_check_all": {
+    "message": "すべてチェック"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "すべて外す"
+  },
+  "mc_fe_count": {
+    "message": "$ALL$ 件中 $SHOWN$ 件を表示",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "新しいフォロー: 表示"
+  },
+  "mc_fe_new_hidden": {
+    "message": "新しいフォロー: 非表示"
+  },
+  "mc_fe_loading": {
+    "message": "フォローを読み込み中…"
+  },
+  "mc_fe_failed": {
+    "message": "フォローを読み込めませんでした"
+  },
+  "mc_fe_retry": {
+    "message": "再試行"
+  },
+  "mc_fe_no_twitch": {
+    "message": "フォローから選ぶには twitch を連携してください"
+  },
+  "mc_fe_relink": {
+    "message": "フォローを表示するには twitch を再連携してください"
+  },
+  "mc_fe_none": {
+    "message": "表示できるチャンネルがありません"
+  },
+  "mc_fe_full": {
+    "message": "リストがいっぱいです（$MAX$ チャンネル）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k で移動 · スペースで切替 · / で検索"
+  },
+  "mc_fe_games": {
+    "message": "このゲームだけ"
+  },
+  "mc_fe_games_hint": {
+    "message": "ゲーム変更はここにあるゲームのときだけ表示されます。空ならすべてのゲーム"
+  },
+  "mc_fe_games_all": {
+    "message": "すべてのゲーム"
+  },
+  "mc_fe_game_ph": {
+    "message": "ゲームを追加"
+  },
+  "mc_fe_game_add": {
+    "message": "追加"
+  },
+  "mc_fe_game_clear": {
+    "message": "クリア"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ を削除",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "リストがいっぱいです（$MAX$ ゲーム）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

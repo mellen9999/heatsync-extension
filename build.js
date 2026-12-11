@@ -25,6 +25,7 @@ import { chatGifsSource } from './scripts/lib/chat-gifs-bundle.mjs'
 import { rebindBgDebugLog, rebindDebugLog, unbindBgDebugLog, unbindDebugLog } from './scripts/lib/debug-log.mjs'
 import { emojiPairsSource } from './scripts/lib/emoji-pairs.mjs'
 import { emoteLawSource, lawIsUsed, seasonsSource } from './scripts/lib/emote-law-bundle.mjs'
+import { followEventFiltersSource } from './scripts/lib/follow-event-filters-bundle.mjs'
 import { scopeSiteModule } from './scripts/lib/scope-site-module.mjs'
 import { tabLegsSource } from './scripts/lib/tab-legs-bundle.mjs'
 import { trackedFiles } from './scripts/lib/tracked-files.mjs'
@@ -1056,8 +1057,10 @@ const MULTICHAT_MODULES = [
   'send-status.js',
   'send-mark.js',
   'follow-event-hide.js',
+  'follow-events.js',
   'settings-ui.js',
   'user-commands-ui.js',
+  'follow-events-ui.js',
   'filter-rules-ui.js',
   'sound-ui.js',
   'theme-ui.js',
@@ -1199,6 +1202,11 @@ function readMultichatModules() {
   // Your own slash commands (shared/user-commands.ts, a byte copy of the site's) as one namespace: the name and size
   // rules, the {1} {2+} {input} {channel} {user} expansion, the loop refusal. user-commands.js reads it.
   combined += `\n// --- shared/user-commands.ts ---\n${userCommandsSource(__dirname)}\n`
+
+  // Which followed channels show their event lines (shared/follow-event-filters.ts, a byte copy of the site's) as one
+  // namespace: what a click on a channel means, check all, a game added. The server applies the filter; the settings
+  // manager (follow-events.js) only edits the two settings by these rules.
+  combined += `\n// --- shared/follow-event-filters.ts ---\n${followEventFiltersSource(__dirname)}\n`
 
   // What a stream event says and which stored ones a reload brings back
   // (scripts/sync-site-copies.sh mirror of client/utils/stream-event-text.js).

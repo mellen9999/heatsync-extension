@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanaler med begivenhedslinjer"
+  },
+  "mc_fe_channels": {
+    "message": "fulgte kanaler"
+  },
+  "mc_fe_channels_hint": {
+    "message": "afkrydsede kanaler viser deres linjer om livestart, spil og afslutning"
+  },
+  "mc_fe_search": {
+    "message": "søg i følgere"
+  },
+  "mc_fe_check_all": {
+    "message": "afkryds alle"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "fjern alle kryds"
+  },
+  "mc_fe_count": {
+    "message": "viser $SHOWN$ af $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nye fulgte: vises"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nye fulgte: skjult"
+  },
+  "mc_fe_loading": {
+    "message": "henter dine fulgte…"
+  },
+  "mc_fe_failed": {
+    "message": "dine fulgte kunne ikke hentes"
+  },
+  "mc_fe_retry": {
+    "message": "prøv igen"
+  },
+  "mc_fe_no_twitch": {
+    "message": "forbind twitch for at vælge blandt dine fulgte"
+  },
+  "mc_fe_relink": {
+    "message": "forbind twitch igen for at se dine fulgte"
+  },
+  "mc_fe_none": {
+    "message": "ingen kanaler at vise"
+  },
+  "mc_fe_full": {
+    "message": "listen er fuld ($MAX$ kanaler)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k flytter · mellemrum skifter · / søger"
+  },
+  "mc_fe_games": {
+    "message": "kun disse spil"
+  },
+  "mc_fe_games_hint": {
+    "message": "spilskift vises kun for disse. tom betyder alle spil"
+  },
+  "mc_fe_games_all": {
+    "message": "alle spil"
+  },
+  "mc_fe_game_ph": {
+    "message": "tilføj et spil"
+  },
+  "mc_fe_game_add": {
+    "message": "tilføj"
+  },
+  "mc_fe_game_clear": {
+    "message": "ryd"
+  },
+  "mc_fe_game_remove": {
+    "message": "fjern $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "listen er fuld ($MAX$ spil)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

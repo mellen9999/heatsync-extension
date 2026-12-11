@@ -1750,6 +1750,16 @@ function handleWSMessage(msg) {
             .then((d) => (d.emote_favorites_unsent ? null : browser.storage.local.set({ emote_favorites: favs })))
             .catch(() => {})
         }
+        // The two lists that say which followed channels show event lines live on the server (it applies them); an
+        // open settings manager takes the new ones as they are, nothing is stored here.
+        const fe = msg.patches
+        if (fe && (fe.followEventChannels !== undefined || fe.followEventGames !== undefined)) {
+          broadcastToTabs({
+            type: 'follow_event_filters_changed',
+            channels: fe.followEventChannels,
+            games: fe.followEventGames,
+          })
+        }
         break
       }
 

@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanaler med hendelseslinjer"
+  },
+  "mc_fe_channels": {
+    "message": "fulgte kanaler"
+  },
+  "mc_fe_channels_hint": {
+    "message": "avhukede kanaler viser linjene sine for livestart, spill og slutt"
+  },
+  "mc_fe_search": {
+    "message": "søk i følgere"
+  },
+  "mc_fe_check_all": {
+    "message": "huk av alle"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "fjern alle hake"
+  },
+  "mc_fe_count": {
+    "message": "viser $SHOWN$ av $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nye fulgte: vises"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nye fulgte: skjult"
+  },
+  "mc_fe_loading": {
+    "message": "laster inn de du følger…"
+  },
+  "mc_fe_failed": {
+    "message": "kunne ikke laste inn de du følger"
+  },
+  "mc_fe_retry": {
+    "message": "prøv igjen"
+  },
+  "mc_fe_no_twitch": {
+    "message": "koble til twitch for å velge blant de du følger"
+  },
+  "mc_fe_relink": {
+    "message": "koble til twitch på nytt for å se de du følger"
+  },
+  "mc_fe_none": {
+    "message": "ingen kanaler å vise"
+  },
+  "mc_fe_full": {
+    "message": "listen er full ($MAX$ kanaler)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k flytter · mellomrom bytter · / søker"
+  },
+  "mc_fe_games": {
+    "message": "bare disse spillene"
+  },
+  "mc_fe_games_hint": {
+    "message": "spillbytter vises bare for disse. tom betyr alle spill"
+  },
+  "mc_fe_games_all": {
+    "message": "alle spill"
+  },
+  "mc_fe_game_ph": {
+    "message": "legg til et spill"
+  },
+  "mc_fe_game_add": {
+    "message": "legg til"
+  },
+  "mc_fe_game_clear": {
+    "message": "tøm"
+  },
+  "mc_fe_game_remove": {
+    "message": "fjern $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "listen er full ($MAX$ spill)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

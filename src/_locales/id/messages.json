@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanal dengan baris peristiwa"
+  },
+  "mc_fe_channels": {
+    "message": "kanal yang diikuti"
+  },
+  "mc_fe_channels_hint": {
+    "message": "kanal yang dicentang menampilkan baris mulai live, game, dan selesai"
+  },
+  "mc_fe_search": {
+    "message": "cari di ikutan"
+  },
+  "mc_fe_check_all": {
+    "message": "centang semua"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "hapus semua centang"
+  },
+  "mc_fe_count": {
+    "message": "menampilkan $SHOWN$ dari $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "ikutan baru: tampil"
+  },
+  "mc_fe_new_hidden": {
+    "message": "ikutan baru: tersembunyi"
+  },
+  "mc_fe_loading": {
+    "message": "memuat ikutanmu…"
+  },
+  "mc_fe_failed": {
+    "message": "ikutanmu tidak bisa dimuat"
+  },
+  "mc_fe_retry": {
+    "message": "coba lagi"
+  },
+  "mc_fe_no_twitch": {
+    "message": "hubungkan twitch untuk memilih dari ikutanmu"
+  },
+  "mc_fe_relink": {
+    "message": "hubungkan ulang twitch untuk melihat ikutanmu"
+  },
+  "mc_fe_none": {
+    "message": "tidak ada kanal untuk ditampilkan"
+  },
+  "mc_fe_full": {
+    "message": "daftar penuh ($MAX$ kanal)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k pindah · spasi mengganti · / mencari"
+  },
+  "mc_fe_games": {
+    "message": "hanya game ini"
+  },
+  "mc_fe_games_hint": {
+    "message": "pergantian game hanya tampil untuk ini. kosong berarti semua game"
+  },
+  "mc_fe_games_all": {
+    "message": "semua game"
+  },
+  "mc_fe_game_ph": {
+    "message": "tambah game"
+  },
+  "mc_fe_game_add": {
+    "message": "tambah"
+  },
+  "mc_fe_game_clear": {
+    "message": "kosongkan"
+  },
+  "mc_fe_game_remove": {
+    "message": "hapus $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "daftar penuh ($MAX$ game)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

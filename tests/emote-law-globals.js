@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { emoteLawSource, LAW_GLOBAL } from '../scripts/lib/emote-law-bundle.mjs'
+import { FOLLOW_EVT_GLOBAL, followEventFiltersSource } from '../scripts/lib/follow-event-filters-bundle.mjs'
 import { LEGS_GLOBAL, tabLegsSource } from '../scripts/lib/tab-legs-bundle.mjs'
 import { USER_CMDS_GLOBAL, userCommandsSource } from '../scripts/lib/user-commands-bundle.mjs'
 
@@ -15,6 +16,8 @@ const READ = readFileSync(join(ROOT, 'src', 'multichat', 'emote-law-read.js'), '
 globalThis[LEGS_GLOBAL] = new Function(`${tabLegsSource(ROOT)}\nreturn ${LEGS_GLOBAL}`)()
 // your own slash commands (shared/user-commands.ts), the global user-commands.js reads
 globalThis[USER_CMDS_GLOBAL] = new Function(`${userCommandsSource(ROOT)}\nreturn ${USER_CMDS_GLOBAL}`)()
+// which followed channels show their event lines (shared/follow-event-filters.ts), the global follow-events.js reads
+globalThis[FOLLOW_EVT_GLOBAL] = new Function(`${followEventFiltersSource(ROOT)}\nreturn ${FOLLOW_EVT_GLOBAL}`)()
 
 globalThis[LAW_GLOBAL] = new Function(`${emoteLawSource(ROOT)}\nreturn ${LAW_GLOBAL}`)()
 const { lawReadCtx, lawReadWord } = new Function(LAW_GLOBAL, `${READ}\nreturn { lawReadCtx, lawReadWord }`)(

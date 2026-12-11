@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanavat tapahtumariveineen"
+  },
+  "mc_fe_channels": {
+    "message": "seuratut kanavat"
+  },
+  "mc_fe_channels_hint": {
+    "message": "valitut kanavat näyttävät rivinsä lähetyksen alusta, pelistä ja lopusta"
+  },
+  "mc_fe_search": {
+    "message": "hae seurannoista"
+  },
+  "mc_fe_check_all": {
+    "message": "valitse kaikki"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "poista kaikki valinnat"
+  },
+  "mc_fe_count": {
+    "message": "näytetään $SHOWN$ / $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "uudet seurannat: näkyvät"
+  },
+  "mc_fe_new_hidden": {
+    "message": "uudet seurannat: piilossa"
+  },
+  "mc_fe_loading": {
+    "message": "ladataan seurantojasi…"
+  },
+  "mc_fe_failed": {
+    "message": "seurantojasi ei voitu ladata"
+  },
+  "mc_fe_retry": {
+    "message": "yritä uudelleen"
+  },
+  "mc_fe_no_twitch": {
+    "message": "yhdistä twitch valitaksesi seurannoistasi"
+  },
+  "mc_fe_relink": {
+    "message": "yhdistä twitch uudelleen nähdäksesi seurantasi"
+  },
+  "mc_fe_none": {
+    "message": "ei näytettäviä kanavia"
+  },
+  "mc_fe_full": {
+    "message": "lista on täynnä ($MAX$ kanavaa)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k liikkuu · väli vaihtaa · / hakee"
+  },
+  "mc_fe_games": {
+    "message": "vain nämä pelit"
+  },
+  "mc_fe_games_hint": {
+    "message": "pelinvaihdot näkyvät vain näille. tyhjä tarkoittaa kaikkia pelejä"
+  },
+  "mc_fe_games_all": {
+    "message": "kaikki pelit"
+  },
+  "mc_fe_game_ph": {
+    "message": "lisää peli"
+  },
+  "mc_fe_game_add": {
+    "message": "lisää"
+  },
+  "mc_fe_game_clear": {
+    "message": "tyhjennä"
+  },
+  "mc_fe_game_remove": {
+    "message": "poista $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "lista on täynnä ($MAX$ peliä)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

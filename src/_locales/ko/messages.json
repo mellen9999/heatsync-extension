@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "이벤트 줄을 보여줄 채널"
+  },
+  "mc_fe_channels": {
+    "message": "팔로우한 채널"
+  },
+  "mc_fe_channels_hint": {
+    "message": "체크한 채널은 방송 시작, 게임, 종료 줄을 보여줍니다"
+  },
+  "mc_fe_search": {
+    "message": "팔로우 검색"
+  },
+  "mc_fe_check_all": {
+    "message": "모두 체크"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "모두 해제"
+  },
+  "mc_fe_count": {
+    "message": "$ALL$개 중 $SHOWN$개 표시",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "새 팔로우: 표시"
+  },
+  "mc_fe_new_hidden": {
+    "message": "새 팔로우: 숨김"
+  },
+  "mc_fe_loading": {
+    "message": "팔로우 불러오는 중…"
+  },
+  "mc_fe_failed": {
+    "message": "팔로우를 불러오지 못했습니다"
+  },
+  "mc_fe_retry": {
+    "message": "다시 시도"
+  },
+  "mc_fe_no_twitch": {
+    "message": "팔로우에서 고르려면 twitch를 연결하세요"
+  },
+  "mc_fe_relink": {
+    "message": "팔로우를 보려면 twitch를 다시 연결하세요"
+  },
+  "mc_fe_none": {
+    "message": "표시할 채널이 없습니다"
+  },
+  "mc_fe_full": {
+    "message": "목록이 가득 찼습니다 (채널 $MAX$개)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k 이동 · 스페이스 전환 · / 검색"
+  },
+  "mc_fe_games": {
+    "message": "이 게임만"
+  },
+  "mc_fe_games_hint": {
+    "message": "게임 변경은 이 게임일 때만 보입니다. 비어 있으면 모든 게임"
+  },
+  "mc_fe_games_all": {
+    "message": "모든 게임"
+  },
+  "mc_fe_game_ph": {
+    "message": "게임 추가"
+  },
+  "mc_fe_game_add": {
+    "message": "추가"
+  },
+  "mc_fe_game_clear": {
+    "message": "비우기"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ 제거",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "목록이 가득 찼습니다 (게임 $MAX$개)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanalen met gebeurtenisregels"
+  },
+  "mc_fe_channels": {
+    "message": "gevolgde kanalen"
+  },
+  "mc_fe_channels_hint": {
+    "message": "aangevinkte kanalen tonen hun regels voor live gaan, spel en stoppen"
+  },
+  "mc_fe_search": {
+    "message": "zoek in je volgers"
+  },
+  "mc_fe_check_all": {
+    "message": "alles aanvinken"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "alles uitvinken"
+  },
+  "mc_fe_count": {
+    "message": "$SHOWN$ van $ALL$ getoond",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nieuwe volgers: getoond"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nieuwe volgers: verborgen"
+  },
+  "mc_fe_loading": {
+    "message": "je gevolgde kanalen laden…"
+  },
+  "mc_fe_failed": {
+    "message": "je gevolgde kanalen konden niet worden geladen"
+  },
+  "mc_fe_retry": {
+    "message": "opnieuw proberen"
+  },
+  "mc_fe_no_twitch": {
+    "message": "koppel twitch om uit je gevolgde kanalen te kiezen"
+  },
+  "mc_fe_relink": {
+    "message": "koppel twitch opnieuw om je gevolgde kanalen te tonen"
+  },
+  "mc_fe_none": {
+    "message": "geen kanalen om te tonen"
+  },
+  "mc_fe_full": {
+    "message": "de lijst is vol ($MAX$ kanalen)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k bewegen · spatie wisselt · / zoekt"
+  },
+  "mc_fe_games": {
+    "message": "alleen deze spellen"
+  },
+  "mc_fe_games_hint": {
+    "message": "spelwissels verschijnen alleen voor deze. leeg betekent elk spel"
+  },
+  "mc_fe_games_all": {
+    "message": "elk spel"
+  },
+  "mc_fe_game_ph": {
+    "message": "spel toevoegen"
+  },
+  "mc_fe_game_add": {
+    "message": "toevoegen"
+  },
+  "mc_fe_game_clear": {
+    "message": "wissen"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ verwijderen",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "de lijst is vol ($MAX$ spellen)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

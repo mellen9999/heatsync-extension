@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanäle mit ereigniszeilen"
+  },
+  "mc_fe_channels": {
+    "message": "gefolgte kanäle"
+  },
+  "mc_fe_channels_hint": {
+    "message": "angehakte kanäle zeigen ihre zeilen für livegang, spiel und ende"
+  },
+  "mc_fe_search": {
+    "message": "follows durchsuchen"
+  },
+  "mc_fe_check_all": {
+    "message": "alle anhaken"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "alle abhaken"
+  },
+  "mc_fe_count": {
+    "message": "zeige $SHOWN$ von $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "neue follows: sichtbar"
+  },
+  "mc_fe_new_hidden": {
+    "message": "neue follows: versteckt"
+  },
+  "mc_fe_loading": {
+    "message": "deine follows werden geladen…"
+  },
+  "mc_fe_failed": {
+    "message": "deine follows konnten nicht geladen werden"
+  },
+  "mc_fe_retry": {
+    "message": "erneut versuchen"
+  },
+  "mc_fe_no_twitch": {
+    "message": "verknüpfe twitch, um aus deinen follows zu wählen"
+  },
+  "mc_fe_relink": {
+    "message": "verbinde twitch neu, um deine follows aufzulisten"
+  },
+  "mc_fe_none": {
+    "message": "keine kanäle zum anzeigen"
+  },
+  "mc_fe_full": {
+    "message": "die liste ist voll ($MAX$ kanäle)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k bewegen · leertaste schaltet · / sucht"
+  },
+  "mc_fe_games": {
+    "message": "nur diese spiele"
+  },
+  "mc_fe_games_hint": {
+    "message": "spielwechsel erscheinen nur für diese. leer heißt jedes spiel"
+  },
+  "mc_fe_games_all": {
+    "message": "jedes spiel"
+  },
+  "mc_fe_game_ph": {
+    "message": "spiel hinzufügen"
+  },
+  "mc_fe_game_add": {
+    "message": "hinzufügen"
+  },
+  "mc_fe_game_clear": {
+    "message": "leeren"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ entfernen",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "die liste ist voll ($MAX$ spiele)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

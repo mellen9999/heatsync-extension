@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kênh có dòng sự kiện"
+  },
+  "mc_fe_channels": {
+    "message": "kênh đã theo dõi"
+  },
+  "mc_fe_channels_hint": {
+    "message": "kênh được chọn sẽ hiện dòng bắt đầu phát, game và kết thúc"
+  },
+  "mc_fe_search": {
+    "message": "tìm trong kênh theo dõi"
+  },
+  "mc_fe_check_all": {
+    "message": "chọn tất cả"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "bỏ chọn tất cả"
+  },
+  "mc_fe_count": {
+    "message": "hiện $SHOWN$ trong $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "theo dõi mới: hiện"
+  },
+  "mc_fe_new_hidden": {
+    "message": "theo dõi mới: ẩn"
+  },
+  "mc_fe_loading": {
+    "message": "đang tải danh sách theo dõi của bạn…"
+  },
+  "mc_fe_failed": {
+    "message": "không tải được danh sách theo dõi của bạn"
+  },
+  "mc_fe_retry": {
+    "message": "thử lại"
+  },
+  "mc_fe_no_twitch": {
+    "message": "liên kết twitch để chọn từ danh sách theo dõi"
+  },
+  "mc_fe_relink": {
+    "message": "liên kết lại twitch để xem danh sách theo dõi"
+  },
+  "mc_fe_none": {
+    "message": "không có kênh để hiện"
+  },
+  "mc_fe_full": {
+    "message": "danh sách đã đầy ($MAX$ kênh)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k di chuyển · phím cách bật tắt · / tìm kiếm"
+  },
+  "mc_fe_games": {
+    "message": "chỉ các game này"
+  },
+  "mc_fe_games_hint": {
+    "message": "đổi game chỉ hiện với các game này. để trống nghĩa là mọi game"
+  },
+  "mc_fe_games_all": {
+    "message": "mọi game"
+  },
+  "mc_fe_game_ph": {
+    "message": "thêm game"
+  },
+  "mc_fe_game_add": {
+    "message": "thêm"
+  },
+  "mc_fe_game_clear": {
+    "message": "xóa hết"
+  },
+  "mc_fe_game_remove": {
+    "message": "bỏ $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "danh sách đã đầy ($MAX$ game)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

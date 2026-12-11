@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "顯示事件列的頻道"
+  },
+  "mc_fe_channels": {
+    "message": "已追蹤的頻道"
+  },
+  "mc_fe_channels_hint": {
+    "message": "勾選的頻道會顯示開播、遊戲和下播的列"
+  },
+  "mc_fe_search": {
+    "message": "搜尋追蹤"
+  },
+  "mc_fe_check_all": {
+    "message": "全選"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "全不選"
+  },
+  "mc_fe_count": {
+    "message": "顯示 $ALL$ 個中的 $SHOWN$ 個",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "新追蹤：顯示"
+  },
+  "mc_fe_new_hidden": {
+    "message": "新追蹤：隱藏"
+  },
+  "mc_fe_loading": {
+    "message": "正在載入你的追蹤…"
+  },
+  "mc_fe_failed": {
+    "message": "無法載入你的追蹤"
+  },
+  "mc_fe_retry": {
+    "message": "重試"
+  },
+  "mc_fe_no_twitch": {
+    "message": "連結 twitch 後可從你的追蹤中選擇"
+  },
+  "mc_fe_relink": {
+    "message": "重新連結 twitch 以列出你的追蹤"
+  },
+  "mc_fe_none": {
+    "message": "沒有可顯示的頻道"
+  },
+  "mc_fe_full": {
+    "message": "列表已滿（$MAX$ 個頻道）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k 移動 · 空白鍵切換 · / 搜尋"
+  },
+  "mc_fe_games": {
+    "message": "僅限這些遊戲"
+  },
+  "mc_fe_games_hint": {
+    "message": "換遊戲列只在這些遊戲時顯示。留空表示所有遊戲"
+  },
+  "mc_fe_games_all": {
+    "message": "所有遊戲"
+  },
+  "mc_fe_game_ph": {
+    "message": "新增遊戲"
+  },
+  "mc_fe_game_add": {
+    "message": "新增"
+  },
+  "mc_fe_game_clear": {
+    "message": "清空"
+  },
+  "mc_fe_game_remove": {
+    "message": "移除 $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "列表已滿（$MAX$ 個遊戲）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanály s řádky událostí"
+  },
+  "mc_fe_channels": {
+    "message": "sledované kanály"
+  },
+  "mc_fe_channels_hint": {
+    "message": "zaškrtnuté kanály ukazují své řádky o startu, hře a konci streamu"
+  },
+  "mc_fe_search": {
+    "message": "hledat mezi sledovanými"
+  },
+  "mc_fe_check_all": {
+    "message": "zaškrtnout vše"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "odškrtnout vše"
+  },
+  "mc_fe_count": {
+    "message": "zobrazeno $SHOWN$ z $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nová sledování: zobrazují se"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nová sledování: skrytá"
+  },
+  "mc_fe_loading": {
+    "message": "načítám tvá sledování…"
+  },
+  "mc_fe_failed": {
+    "message": "tvá sledování se nepodařilo načíst"
+  },
+  "mc_fe_retry": {
+    "message": "zkusit znovu"
+  },
+  "mc_fe_no_twitch": {
+    "message": "propoj twitch a vybírej ze svých sledování"
+  },
+  "mc_fe_relink": {
+    "message": "znovu propoj twitch, ať vidíš svá sledování"
+  },
+  "mc_fe_none": {
+    "message": "žádné kanály k zobrazení"
+  },
+  "mc_fe_full": {
+    "message": "seznam je plný ($MAX$ kanálů)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k pohyb · mezerník přepíná · / hledá"
+  },
+  "mc_fe_games": {
+    "message": "jen tyto hry"
+  },
+  "mc_fe_games_hint": {
+    "message": "změny hry se ukážou jen pro tyto. prázdné znamená každou hru"
+  },
+  "mc_fe_games_all": {
+    "message": "každá hra"
+  },
+  "mc_fe_game_ph": {
+    "message": "přidat hru"
+  },
+  "mc_fe_game_add": {
+    "message": "přidat"
+  },
+  "mc_fe_game_clear": {
+    "message": "vymazat"
+  },
+  "mc_fe_game_remove": {
+    "message": "odebrat $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "seznam je plný ($MAX$ her)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "canali con righe di eventi"
+  },
+  "mc_fe_channels": {
+    "message": "canali seguiti"
+  },
+  "mc_fe_channels_hint": {
+    "message": "i canali spuntati mostrano le righe di inizio, gioco e fine"
+  },
+  "mc_fe_search": {
+    "message": "cerca tra i seguiti"
+  },
+  "mc_fe_check_all": {
+    "message": "spunta tutti"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "togli tutte le spunte"
+  },
+  "mc_fe_count": {
+    "message": "mostro $SHOWN$ di $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nuovi seguiti: visibili"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nuovi seguiti: nascosti"
+  },
+  "mc_fe_loading": {
+    "message": "caricamento dei tuoi seguiti…"
+  },
+  "mc_fe_failed": {
+    "message": "impossibile caricare i tuoi seguiti"
+  },
+  "mc_fe_retry": {
+    "message": "riprova"
+  },
+  "mc_fe_no_twitch": {
+    "message": "collega twitch per scegliere tra i tuoi seguiti"
+  },
+  "mc_fe_relink": {
+    "message": "ricollega twitch per elencare i tuoi seguiti"
+  },
+  "mc_fe_none": {
+    "message": "nessun canale da mostrare"
+  },
+  "mc_fe_full": {
+    "message": "la lista è piena ($MAX$ canali)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k muovono · spazio alterna · / cerca"
+  },
+  "mc_fe_games": {
+    "message": "solo questi giochi"
+  },
+  "mc_fe_games_hint": {
+    "message": "i cambi di gioco compaiono solo per questi. vuoto significa ogni gioco"
+  },
+  "mc_fe_games_all": {
+    "message": "ogni gioco"
+  },
+  "mc_fe_game_ph": {
+    "message": "aggiungi un gioco"
+  },
+  "mc_fe_game_add": {
+    "message": "aggiungi"
+  },
+  "mc_fe_game_clear": {
+    "message": "svuota"
+  },
+  "mc_fe_game_remove": {
+    "message": "rimuovi $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "la lista è piena ($MAX$ giochi)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

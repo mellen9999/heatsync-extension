@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "قنوات بأسطر أحداث"
+  },
+  "mc_fe_channels": {
+    "message": "القنوات المتابَعة"
+  },
+  "mc_fe_channels_hint": {
+    "message": "القنوات المحددة تعرض أسطر بدء البث واللعبة وانتهاء البث"
+  },
+  "mc_fe_search": {
+    "message": "ابحث في المتابَعات"
+  },
+  "mc_fe_check_all": {
+    "message": "تحديد الكل"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "إلغاء تحديد الكل"
+  },
+  "mc_fe_count": {
+    "message": "عرض $SHOWN$ من $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "المتابَعات الجديدة: ظاهرة"
+  },
+  "mc_fe_new_hidden": {
+    "message": "المتابَعات الجديدة: مخفية"
+  },
+  "mc_fe_loading": {
+    "message": "جارٍ تحميل متابَعاتك…"
+  },
+  "mc_fe_failed": {
+    "message": "تعذّر تحميل متابَعاتك"
+  },
+  "mc_fe_retry": {
+    "message": "إعادة المحاولة"
+  },
+  "mc_fe_no_twitch": {
+    "message": "اربط تويتش لتختار من متابَعاتك"
+  },
+  "mc_fe_relink": {
+    "message": "أعد ربط تويتش لعرض متابَعاتك"
+  },
+  "mc_fe_none": {
+    "message": "لا قنوات للعرض"
+  },
+  "mc_fe_full": {
+    "message": "القائمة ممتلئة ($MAX$ قناة)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k تنقّل · المسافة تبدّل · / بحث"
+  },
+  "mc_fe_games": {
+    "message": "هذه الألعاب فقط"
+  },
+  "mc_fe_games_hint": {
+    "message": "تظهر تغييرات اللعبة لهذه فقط. فارغ يعني كل لعبة"
+  },
+  "mc_fe_games_all": {
+    "message": "كل لعبة"
+  },
+  "mc_fe_game_ph": {
+    "message": "أضف لعبة"
+  },
+  "mc_fe_game_add": {
+    "message": "إضافة"
+  },
+  "mc_fe_game_clear": {
+    "message": "مسح"
+  },
+  "mc_fe_game_remove": {
+    "message": "إزالة $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "القائمة ممتلئة ($MAX$ لعبة)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

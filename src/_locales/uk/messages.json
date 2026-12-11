@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "канали з рядками подій"
+  },
+  "mc_fe_channels": {
+    "message": "відстежувані канали"
+  },
+  "mc_fe_channels_hint": {
+    "message": "позначені канали показують рядки про початок ефіру, гру та кінець"
+  },
+  "mc_fe_search": {
+    "message": "пошук у підписках"
+  },
+  "mc_fe_check_all": {
+    "message": "позначити всі"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "зняти всі"
+  },
+  "mc_fe_count": {
+    "message": "показано $SHOWN$ із $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "нові підписки: показуються"
+  },
+  "mc_fe_new_hidden": {
+    "message": "нові підписки: приховані"
+  },
+  "mc_fe_loading": {
+    "message": "завантажую твої підписки…"
+  },
+  "mc_fe_failed": {
+    "message": "не вдалося завантажити твої підписки"
+  },
+  "mc_fe_retry": {
+    "message": "повторити"
+  },
+  "mc_fe_no_twitch": {
+    "message": "підключи twitch, щоб вибирати зі своїх підписок"
+  },
+  "mc_fe_relink": {
+    "message": "підключи twitch знову, щоб побачити свої підписки"
+  },
+  "mc_fe_none": {
+    "message": "немає каналів для показу"
+  },
+  "mc_fe_full": {
+    "message": "список заповнений ($MAX$ каналів)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k рухають · пробіл перемикає · / шукає"
+  },
+  "mc_fe_games": {
+    "message": "лише ці ігри"
+  },
+  "mc_fe_games_hint": {
+    "message": "зміни гри показуються лише для цих. порожньо означає будь-яку гру"
+  },
+  "mc_fe_games_all": {
+    "message": "будь-яка гра"
+  },
+  "mc_fe_game_ph": {
+    "message": "додати гру"
+  },
+  "mc_fe_game_add": {
+    "message": "додати"
+  },
+  "mc_fe_game_clear": {
+    "message": "очистити"
+  },
+  "mc_fe_game_remove": {
+    "message": "прибрати $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "список заповнений ($MAX$ ігор)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

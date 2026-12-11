@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "κανάλια με γραμμές συμβάντων"
+  },
+  "mc_fe_channels": {
+    "message": "κανάλια που ακολουθείς"
+  },
+  "mc_fe_channels_hint": {
+    "message": "τα επιλεγμένα κανάλια δείχνουν τις γραμμές έναρξης, παιχνιδιού και λήξης"
+  },
+  "mc_fe_search": {
+    "message": "αναζήτηση στα follows"
+  },
+  "mc_fe_check_all": {
+    "message": "επιλογή όλων"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "αποεπιλογή όλων"
+  },
+  "mc_fe_count": {
+    "message": "εμφάνιση $SHOWN$ από $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "νέα follows: εμφανίζονται"
+  },
+  "mc_fe_new_hidden": {
+    "message": "νέα follows: κρυμμένα"
+  },
+  "mc_fe_loading": {
+    "message": "φόρτωση των follows σου…"
+  },
+  "mc_fe_failed": {
+    "message": "δεν φορτώθηκαν τα follows σου"
+  },
+  "mc_fe_retry": {
+    "message": "δοκίμασε ξανά"
+  },
+  "mc_fe_no_twitch": {
+    "message": "σύνδεσε το twitch για να διαλέξεις από τα follows σου"
+  },
+  "mc_fe_relink": {
+    "message": "σύνδεσε ξανά το twitch για να δεις τα follows σου"
+  },
+  "mc_fe_none": {
+    "message": "δεν υπάρχουν κανάλια"
+  },
+  "mc_fe_full": {
+    "message": "η λίστα είναι γεμάτη ($MAX$ κανάλια)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k κίνηση · κενό εναλλάσσει · / αναζήτηση"
+  },
+  "mc_fe_games": {
+    "message": "μόνο αυτά τα παιχνίδια"
+  },
+  "mc_fe_games_hint": {
+    "message": "οι αλλαγές παιχνιδιού δείχνονται μόνο για αυτά. κενό σημαίνει κάθε παιχνίδι"
+  },
+  "mc_fe_games_all": {
+    "message": "κάθε παιχνίδι"
+  },
+  "mc_fe_game_ph": {
+    "message": "πρόσθεσε παιχνίδι"
+  },
+  "mc_fe_game_add": {
+    "message": "προσθήκη"
+  },
+  "mc_fe_game_clear": {
+    "message": "καθαρισμός"
+  },
+  "mc_fe_game_remove": {
+    "message": "αφαίρεση $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "η λίστα είναι γεμάτη ($MAX$ παιχνίδια)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

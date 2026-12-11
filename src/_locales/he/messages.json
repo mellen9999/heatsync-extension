@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "ערוצים עם שורות אירועים"
+  },
+  "mc_fe_channels": {
+    "message": "ערוצים במעקב"
+  },
+  "mc_fe_channels_hint": {
+    "message": "ערוצים מסומנים מציגים את שורות תחילת השידור, המשחק והסיום שלהם"
+  },
+  "mc_fe_search": {
+    "message": "חיפוש בין העוקבים"
+  },
+  "mc_fe_check_all": {
+    "message": "סמן הכול"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "בטל סימון הכול"
+  },
+  "mc_fe_count": {
+    "message": "מוצגים $SHOWN$ מתוך $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "מעקבים חדשים: מוצגים"
+  },
+  "mc_fe_new_hidden": {
+    "message": "מעקבים חדשים: מוסתרים"
+  },
+  "mc_fe_loading": {
+    "message": "טוען את המעקבים שלך…"
+  },
+  "mc_fe_failed": {
+    "message": "לא ניתן לטעון את המעקבים שלך"
+  },
+  "mc_fe_retry": {
+    "message": "נסה שוב"
+  },
+  "mc_fe_no_twitch": {
+    "message": "חבר את twitch כדי לבחור מהמעקבים שלך"
+  },
+  "mc_fe_relink": {
+    "message": "חבר מחדש את twitch כדי להציג את המעקבים שלך"
+  },
+  "mc_fe_none": {
+    "message": "אין ערוצים להצגה"
+  },
+  "mc_fe_full": {
+    "message": "הרשימה מלאה ($MAX$ ערוצים)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k מזיזים · רווח מחליף · / מחפש"
+  },
+  "mc_fe_games": {
+    "message": "רק המשחקים האלה"
+  },
+  "mc_fe_games_hint": {
+    "message": "החלפות משחק מוצגות רק עבור אלה. ריק פירושו כל משחק"
+  },
+  "mc_fe_games_all": {
+    "message": "כל משחק"
+  },
+  "mc_fe_game_ph": {
+    "message": "הוסף משחק"
+  },
+  "mc_fe_game_add": {
+    "message": "הוסף"
+  },
+  "mc_fe_game_clear": {
+    "message": "נקה"
+  },
+  "mc_fe_game_remove": {
+    "message": "הסר $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "הרשימה מלאה ($MAX$ משחקים)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

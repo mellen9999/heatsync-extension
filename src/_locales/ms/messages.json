@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "saluran dengan baris acara"
+  },
+  "mc_fe_channels": {
+    "message": "saluran diikuti"
+  },
+  "mc_fe_channels_hint": {
+    "message": "saluran yang ditanda memaparkan baris mula siaran, permainan dan tamat"
+  },
+  "mc_fe_search": {
+    "message": "cari dalam ikutan"
+  },
+  "mc_fe_check_all": {
+    "message": "tanda semua"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "nyahtanda semua"
+  },
+  "mc_fe_count": {
+    "message": "memaparkan $SHOWN$ daripada $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "ikutan baru: dipaparkan"
+  },
+  "mc_fe_new_hidden": {
+    "message": "ikutan baru: disembunyikan"
+  },
+  "mc_fe_loading": {
+    "message": "memuatkan ikutan anda…"
+  },
+  "mc_fe_failed": {
+    "message": "ikutan anda tidak dapat dimuatkan"
+  },
+  "mc_fe_retry": {
+    "message": "cuba lagi"
+  },
+  "mc_fe_no_twitch": {
+    "message": "pautkan twitch untuk memilih daripada ikutan anda"
+  },
+  "mc_fe_relink": {
+    "message": "pautkan semula twitch untuk senaraikan ikutan anda"
+  },
+  "mc_fe_none": {
+    "message": "tiada saluran untuk dipaparkan"
+  },
+  "mc_fe_full": {
+    "message": "senarai penuh ($MAX$ saluran)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k gerak · ruang togol · / cari"
+  },
+  "mc_fe_games": {
+    "message": "hanya permainan ini"
+  },
+  "mc_fe_games_hint": {
+    "message": "pertukaran permainan hanya dipaparkan untuk ini. kosong bermaksud semua permainan"
+  },
+  "mc_fe_games_all": {
+    "message": "semua permainan"
+  },
+  "mc_fe_game_ph": {
+    "message": "tambah permainan"
+  },
+  "mc_fe_game_add": {
+    "message": "tambah"
+  },
+  "mc_fe_game_clear": {
+    "message": "kosongkan"
+  },
+  "mc_fe_game_remove": {
+    "message": "buang $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "senarai penuh ($MAX$ permainan)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

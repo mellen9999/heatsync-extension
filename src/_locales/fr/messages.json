@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "chaînes avec lignes d'événements"
+  },
+  "mc_fe_channels": {
+    "message": "chaînes suivies"
+  },
+  "mc_fe_channels_hint": {
+    "message": "les chaînes cochées montrent leurs lignes de début, de jeu et de fin"
+  },
+  "mc_fe_search": {
+    "message": "chercher dans tes suivis"
+  },
+  "mc_fe_check_all": {
+    "message": "tout cocher"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "tout décocher"
+  },
+  "mc_fe_count": {
+    "message": "$SHOWN$ affichées sur $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nouveaux suivis : affichés"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nouveaux suivis : masqués"
+  },
+  "mc_fe_loading": {
+    "message": "chargement de tes suivis…"
+  },
+  "mc_fe_failed": {
+    "message": "impossible de charger tes suivis"
+  },
+  "mc_fe_retry": {
+    "message": "réessayer"
+  },
+  "mc_fe_no_twitch": {
+    "message": "lie twitch pour choisir parmi tes suivis"
+  },
+  "mc_fe_relink": {
+    "message": "reconnecte twitch pour lister tes suivis"
+  },
+  "mc_fe_none": {
+    "message": "aucune chaîne à afficher"
+  },
+  "mc_fe_full": {
+    "message": "la liste est pleine ($MAX$ chaînes)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k déplacent · espace bascule · / cherche"
+  },
+  "mc_fe_games": {
+    "message": "uniquement ces jeux"
+  },
+  "mc_fe_games_hint": {
+    "message": "les changements de jeu ne s'affichent que pour ceux-ci. vide veut dire tous les jeux"
+  },
+  "mc_fe_games_all": {
+    "message": "tous les jeux"
+  },
+  "mc_fe_game_ph": {
+    "message": "ajouter un jeu"
+  },
+  "mc_fe_game_add": {
+    "message": "ajouter"
+  },
+  "mc_fe_game_clear": {
+    "message": "vider"
+  },
+  "mc_fe_game_remove": {
+    "message": "retirer $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "la liste est pleine ($MAX$ jeux)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "इवेंट लाइन वाले चैनल"
+  },
+  "mc_fe_channels": {
+    "message": "फ़ॉलो किए गए चैनल"
+  },
+  "mc_fe_channels_hint": {
+    "message": "चुने हुए चैनल अपनी लाइव शुरू, गेम और बंद होने की लाइनें दिखाते हैं"
+  },
+  "mc_fe_search": {
+    "message": "फ़ॉलो में खोजें"
+  },
+  "mc_fe_check_all": {
+    "message": "सब चुनें"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "सब का चुनाव हटाएँ"
+  },
+  "mc_fe_count": {
+    "message": "$ALL$ में से $SHOWN$ दिख रहे हैं",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "नए फ़ॉलो: दिखेंगे"
+  },
+  "mc_fe_new_hidden": {
+    "message": "नए फ़ॉलो: छिपे रहेंगे"
+  },
+  "mc_fe_loading": {
+    "message": "आपके फ़ॉलो लोड हो रहे हैं…"
+  },
+  "mc_fe_failed": {
+    "message": "आपके फ़ॉलो लोड नहीं हो सके"
+  },
+  "mc_fe_retry": {
+    "message": "फिर कोशिश करें"
+  },
+  "mc_fe_no_twitch": {
+    "message": "अपने फ़ॉलो में से चुनने के लिए twitch जोड़ें"
+  },
+  "mc_fe_relink": {
+    "message": "अपने फ़ॉलो देखने के लिए twitch दोबारा जोड़ें"
+  },
+  "mc_fe_none": {
+    "message": "दिखाने के लिए कोई चैनल नहीं"
+  },
+  "mc_fe_full": {
+    "message": "सूची भर गई है ($MAX$ चैनल)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k चलाते हैं · स्पेस बदलता है · / खोजता है"
+  },
+  "mc_fe_games": {
+    "message": "सिर्फ़ ये गेम"
+  },
+  "mc_fe_games_hint": {
+    "message": "गेम बदलाव सिर्फ़ इन्हीं के लिए दिखते हैं। खाली का मतलब हर गेम"
+  },
+  "mc_fe_games_all": {
+    "message": "हर गेम"
+  },
+  "mc_fe_game_ph": {
+    "message": "गेम जोड़ें"
+  },
+  "mc_fe_game_add": {
+    "message": "जोड़ें"
+  },
+  "mc_fe_game_clear": {
+    "message": "साफ़ करें"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ हटाएँ",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "सूची भर गई है ($MAX$ गेम)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -17,6 +17,8 @@ declare const hsChatGifs: any
 declare const hsTabLegs: any
 // scripts/lib/user-commands-bundle.mjs: your own slash commands (shared/user-commands.ts) as one global in the multichat bundle
 declare const hsUserCmds: any
+// scripts/lib/follow-event-filters-bundle.mjs: the edit rules for which followed channels show event lines (shared/follow-event-filters.ts), one global in the multichat bundle
+declare const hsFollowEvt: any
 
 // irc.js: asks the worker to hold / drop one more room (not exported there, a bare name in the bundle)
 declare function joinExtraChannel(platform: string, channel: string, opts?: { scoped?: boolean }): void

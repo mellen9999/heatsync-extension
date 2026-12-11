@@ -8193,5 +8193,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "channels with event lines"
+  },
+  "mc_fe_channels": {
+    "message": "followed channels"
+  },
+  "mc_fe_channels_hint": {
+    "message": "checked channels show their went-live, game and offline lines"
+  },
+  "mc_fe_search": {
+    "message": "search follows"
+  },
+  "mc_fe_check_all": {
+    "message": "check all"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "uncheck all"
+  },
+  "mc_fe_count": {
+    "message": "showing $SHOWN$ of $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "new follows: shown"
+  },
+  "mc_fe_new_hidden": {
+    "message": "new follows: hidden"
+  },
+  "mc_fe_loading": {
+    "message": "loading your follows…"
+  },
+  "mc_fe_failed": {
+    "message": "could not load your follows"
+  },
+  "mc_fe_retry": {
+    "message": "retry"
+  },
+  "mc_fe_no_twitch": {
+    "message": "link twitch to pick from your follows"
+  },
+  "mc_fe_relink": {
+    "message": "reconnect twitch to list your follows"
+  },
+  "mc_fe_none": {
+    "message": "no channels to show"
+  },
+  "mc_fe_full": {
+    "message": "the list is full ($MAX$ channels)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k move · space toggles · / searches"
+  },
+  "mc_fe_games": {
+    "message": "only these games"
+  },
+  "mc_fe_games_hint": {
+    "message": "game switches show only for these. empty means every game"
+  },
+  "mc_fe_games_all": {
+    "message": "every game"
+  },
+  "mc_fe_game_ph": {
+    "message": "add a game"
+  },
+  "mc_fe_game_add": {
+    "message": "add"
+  },
+  "mc_fe_game_clear": {
+    "message": "clear"
+  },
+  "mc_fe_game_remove": {
+    "message": "remove $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "the list is full ($MAX$ games)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

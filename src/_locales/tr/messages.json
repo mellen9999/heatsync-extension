@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "olay satırı olan kanallar"
+  },
+  "mc_fe_channels": {
+    "message": "takip edilen kanallar"
+  },
+  "mc_fe_channels_hint": {
+    "message": "işaretli kanallar yayın başlangıcı, oyun ve bitiş satırlarını gösterir"
+  },
+  "mc_fe_search": {
+    "message": "takiplerde ara"
+  },
+  "mc_fe_check_all": {
+    "message": "tümünü işaretle"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "tüm işaretleri kaldır"
+  },
+  "mc_fe_count": {
+    "message": "$ALL$ içinden $SHOWN$ gösteriliyor",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "yeni takipler: görünür"
+  },
+  "mc_fe_new_hidden": {
+    "message": "yeni takipler: gizli"
+  },
+  "mc_fe_loading": {
+    "message": "takiplerin yükleniyor…"
+  },
+  "mc_fe_failed": {
+    "message": "takiplerin yüklenemedi"
+  },
+  "mc_fe_retry": {
+    "message": "tekrar dene"
+  },
+  "mc_fe_no_twitch": {
+    "message": "takiplerinden seçmek için twitch bağla"
+  },
+  "mc_fe_relink": {
+    "message": "takiplerini listelemek için twitch'i yeniden bağla"
+  },
+  "mc_fe_none": {
+    "message": "gösterilecek kanal yok"
+  },
+  "mc_fe_full": {
+    "message": "liste dolu ($MAX$ kanal)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k gezinir · boşluk değiştirir · / arar"
+  },
+  "mc_fe_games": {
+    "message": "yalnızca bu oyunlar"
+  },
+  "mc_fe_games_hint": {
+    "message": "oyun değişimleri yalnızca bunlar için görünür. boş her oyun demek"
+  },
+  "mc_fe_games_all": {
+    "message": "her oyun"
+  },
+  "mc_fe_game_ph": {
+    "message": "oyun ekle"
+  },
+  "mc_fe_game_add": {
+    "message": "ekle"
+  },
+  "mc_fe_game_clear": {
+    "message": "temizle"
+  },
+  "mc_fe_game_remove": {
+    "message": "$GAME$ kaldır",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "liste dolu ($MAX$ oyun)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

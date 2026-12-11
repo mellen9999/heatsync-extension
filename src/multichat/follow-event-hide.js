@@ -3,7 +3,8 @@
 // The SERVER holds the rule (the account's followEventChannels list, applied before a line is sent to any
 // app), so this file never decides what shows: it asks the server to add the channel
 // (POST /api/follow-events/hide, which edits the list by the shared rule) and takes the lines already
-// drawn out of this panel. The list is edited back, with search and check-all, in the site's chat settings.
+// drawn out of this panel. The list is edited back, with search and check-all, in settings › notifications
+// (follow-events-ui.js) and on the site.
 //
 // A line this panel already holds (buffered, saved for a reload) would come back on a tab switch, so the
 // channel is also remembered here for as long as such a line can live (main-live.js drops a stored event

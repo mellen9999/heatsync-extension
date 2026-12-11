@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "каналы со строками событий"
+  },
+  "mc_fe_channels": {
+    "message": "отслеживаемые каналы"
+  },
+  "mc_fe_channels_hint": {
+    "message": "отмеченные каналы показывают строки о начале эфира, игре и конце"
+  },
+  "mc_fe_search": {
+    "message": "поиск по подпискам"
+  },
+  "mc_fe_check_all": {
+    "message": "отметить все"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "снять все"
+  },
+  "mc_fe_count": {
+    "message": "показано $SHOWN$ из $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "новые подписки: показываются"
+  },
+  "mc_fe_new_hidden": {
+    "message": "новые подписки: скрыты"
+  },
+  "mc_fe_loading": {
+    "message": "загружаю твои подписки…"
+  },
+  "mc_fe_failed": {
+    "message": "не удалось загрузить твои подписки"
+  },
+  "mc_fe_retry": {
+    "message": "повторить"
+  },
+  "mc_fe_no_twitch": {
+    "message": "подключи twitch, чтобы выбирать из своих подписок"
+  },
+  "mc_fe_relink": {
+    "message": "подключи twitch заново, чтобы увидеть свои подписки"
+  },
+  "mc_fe_none": {
+    "message": "нет каналов для показа"
+  },
+  "mc_fe_full": {
+    "message": "список заполнен ($MAX$ каналов)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k двигают · пробел переключает · / ищет"
+  },
+  "mc_fe_games": {
+    "message": "только эти игры"
+  },
+  "mc_fe_games_hint": {
+    "message": "смена игры показывается только для этих. пусто значит любая игра"
+  },
+  "mc_fe_games_all": {
+    "message": "любая игра"
+  },
+  "mc_fe_game_ph": {
+    "message": "добавить игру"
+  },
+  "mc_fe_game_add": {
+    "message": "добавить"
+  },
+  "mc_fe_game_clear": {
+    "message": "очистить"
+  },
+  "mc_fe_game_remove": {
+    "message": "убрать $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "список заполнен ($MAX$ игр)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

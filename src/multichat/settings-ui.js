@@ -610,6 +610,20 @@ function _renderSearchResults() {
       '</div>' +
       '</div>'
   }
+  // the follow event lines manager: a list and a form, so a hit jumps to it rather than drawing it twice
+  total += 1
+  if (_rowMatches(_FE_HAY, tokens)) {
+    count += 1
+    html +=
+      '<div class="hs-mc-settings-group">' +
+      '<div class="hs-mc-set-search-hdr" data-set-jump="notifs|followevents">' +
+      escapeHtml(`${_setCatLabel('notifs')} · ${t('mc_fe_title')}`) +
+      '</div>' +
+      '<div class="hs-mc-setting-row hs-mc-setting-note">' +
+      escapeHtml(t('mc_fe_channels_hint')) +
+      '</div>' +
+      '</div>'
+  }
   if (!count)
     html =
       '<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg)">' +
@@ -622,6 +636,9 @@ function _renderSearchResults() {
 
 // what a search for your own slash commands looks for (the block itself is user-commands-ui.js)
 const _UC_HAY = 'your own slash commands custom shortcuts macros text expansion command name chat input'
+// and for the follow event lines manager (follow-events-ui.js)
+const _FE_HAY =
+  'follow event lines followed channels went live offline game switch only these games stream events notifications hide'
 
 function _renderMutedGroup() {
   return (
@@ -839,7 +856,7 @@ function _renderCategoryPaneInner(cat) {
     return _renderPageDefaultsRow(cat) + _regSections(cat, ['content', 'messages']) + _renderFilterRulesGroup()
   }
   if (cat === 'notifs') {
-    return _renderPageDefaultsRow(cat) + _regSections(cat) + mrGroupHtml()
+    return _renderPageDefaultsRow(cat) + _regSections(cat) + feGroupHtml() + mrGroupHtml()
   }
   if (cat === 'system') {
     return (
@@ -1131,7 +1148,7 @@ function _setRowDef(row) {
   return _SETTINGS_BY_KEY.get(key)
 }
 function _setRowActivate(row) {
-  if (ucRowKey(row, 'Enter')) return // a listed command of yours: load it into the form
+  if (ucRowKey(row, 'Enter') || feRowKey(row, 'Enter')) return // a command of yours: load it; the follow list: open it
   const pill = row.querySelector('button.hs-mc-toggle-pill[data-set-key]')
   if (pill) {
     pill.click()
@@ -1284,7 +1301,7 @@ function _bindSettingsKeyboard() {
         _setRowActivate(rows[idx])
         return
       }
-      if (k === 'Delete' && idx >= 0 && ucRowKey(rows[idx], k)) {
+      if (k === 'Delete' && idx >= 0 && (ucRowKey(rows[idx], k) || feRowKey(rows[idx], k))) {
         e.preventDefault()
         return
       }
@@ -1646,6 +1663,7 @@ function renderSettingsTab() {
 
   frBindForm(msgsEl) // filter-rules-ui.js: the rule form's input / change / keydown
   ucBind(msgsEl) // user-commands-ui.js: the commands form's input / keydown
+  feBind(msgsEl) // follow-events-ui.js: the follow lists' clicks and keys, and the checklist's first paint
 
   _bindSettingsKeyboard()
 

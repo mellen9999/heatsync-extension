@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "显示事件行的频道"
+  },
+  "mc_fe_channels": {
+    "message": "已关注的频道"
+  },
+  "mc_fe_channels_hint": {
+    "message": "勾选的频道会显示开播、游戏和下播的行"
+  },
+  "mc_fe_search": {
+    "message": "搜索关注"
+  },
+  "mc_fe_check_all": {
+    "message": "全选"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "全不选"
+  },
+  "mc_fe_count": {
+    "message": "显示 $ALL$ 个中的 $SHOWN$ 个",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "新关注：显示"
+  },
+  "mc_fe_new_hidden": {
+    "message": "新关注：隐藏"
+  },
+  "mc_fe_loading": {
+    "message": "正在加载你的关注…"
+  },
+  "mc_fe_failed": {
+    "message": "无法加载你的关注"
+  },
+  "mc_fe_retry": {
+    "message": "重试"
+  },
+  "mc_fe_no_twitch": {
+    "message": "关联 twitch 后可从你的关注中选择"
+  },
+  "mc_fe_relink": {
+    "message": "重新关联 twitch 以列出你的关注"
+  },
+  "mc_fe_none": {
+    "message": "没有可显示的频道"
+  },
+  "mc_fe_full": {
+    "message": "列表已满（$MAX$ 个频道）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k 移动 · 空格切换 · / 搜索"
+  },
+  "mc_fe_games": {
+    "message": "仅限这些游戏"
+  },
+  "mc_fe_games_hint": {
+    "message": "换游戏行只在这些游戏时显示。留空表示所有游戏"
+  },
+  "mc_fe_games_all": {
+    "message": "所有游戏"
+  },
+  "mc_fe_game_ph": {
+    "message": "添加游戏"
+  },
+  "mc_fe_game_add": {
+    "message": "添加"
+  },
+  "mc_fe_game_clear": {
+    "message": "清空"
+  },
+  "mc_fe_game_remove": {
+    "message": "移除 $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "列表已满（$MAX$ 个游戏）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

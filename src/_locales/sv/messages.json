@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanaler med händelserader"
+  },
+  "mc_fe_channels": {
+    "message": "följda kanaler"
+  },
+  "mc_fe_channels_hint": {
+    "message": "ikryssade kanaler visar sina rader för livestart, spel och slut"
+  },
+  "mc_fe_search": {
+    "message": "sök bland följda"
+  },
+  "mc_fe_check_all": {
+    "message": "kryssa alla"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "avkryssa alla"
+  },
+  "mc_fe_count": {
+    "message": "visar $SHOWN$ av $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nya följda: visas"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nya följda: dolda"
+  },
+  "mc_fe_loading": {
+    "message": "hämtar dina följda…"
+  },
+  "mc_fe_failed": {
+    "message": "dina följda kunde inte hämtas"
+  },
+  "mc_fe_retry": {
+    "message": "försök igen"
+  },
+  "mc_fe_no_twitch": {
+    "message": "koppla twitch för att välja bland dina följda"
+  },
+  "mc_fe_relink": {
+    "message": "koppla twitch igen för att lista dina följda"
+  },
+  "mc_fe_none": {
+    "message": "inga kanaler att visa"
+  },
+  "mc_fe_full": {
+    "message": "listan är full ($MAX$ kanaler)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k flyttar · mellanslag växlar · / söker"
+  },
+  "mc_fe_games": {
+    "message": "bara dessa spel"
+  },
+  "mc_fe_games_hint": {
+    "message": "spelbyten visas bara för dessa. tom betyder alla spel"
+  },
+  "mc_fe_games_all": {
+    "message": "alla spel"
+  },
+  "mc_fe_game_ph": {
+    "message": "lägg till ett spel"
+  },
+  "mc_fe_game_add": {
+    "message": "lägg till"
+  },
+  "mc_fe_game_clear": {
+    "message": "töm"
+  },
+  "mc_fe_game_remove": {
+    "message": "ta bort $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "listan är full ($MAX$ spel)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

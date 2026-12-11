@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "kanały z wierszami zdarzeń"
+  },
+  "mc_fe_channels": {
+    "message": "obserwowane kanały"
+  },
+  "mc_fe_channels_hint": {
+    "message": "zaznaczone kanały pokazują wiersze o starcie, grze i końcu transmisji"
+  },
+  "mc_fe_search": {
+    "message": "szukaj wśród obserwowanych"
+  },
+  "mc_fe_check_all": {
+    "message": "zaznacz wszystkie"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "odznacz wszystkie"
+  },
+  "mc_fe_count": {
+    "message": "pokazano $SHOWN$ z $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "nowe obserwacje: widoczne"
+  },
+  "mc_fe_new_hidden": {
+    "message": "nowe obserwacje: ukryte"
+  },
+  "mc_fe_loading": {
+    "message": "wczytuję twoje obserwacje…"
+  },
+  "mc_fe_failed": {
+    "message": "nie udało się wczytać twoich obserwacji"
+  },
+  "mc_fe_retry": {
+    "message": "spróbuj ponownie"
+  },
+  "mc_fe_no_twitch": {
+    "message": "połącz twitch, by wybierać z obserwowanych"
+  },
+  "mc_fe_relink": {
+    "message": "połącz twitch ponownie, by zobaczyć obserwowane"
+  },
+  "mc_fe_none": {
+    "message": "brak kanałów do pokazania"
+  },
+  "mc_fe_full": {
+    "message": "lista jest pełna ($MAX$ kanałów)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k przesuwa · spacja przełącza · / szuka"
+  },
+  "mc_fe_games": {
+    "message": "tylko te gry"
+  },
+  "mc_fe_games_hint": {
+    "message": "zmiany gry pokazują się tylko dla tych. puste oznacza każdą grę"
+  },
+  "mc_fe_games_all": {
+    "message": "każda gra"
+  },
+  "mc_fe_game_ph": {
+    "message": "dodaj grę"
+  },
+  "mc_fe_game_add": {
+    "message": "dodaj"
+  },
+  "mc_fe_game_clear": {
+    "message": "wyczyść"
+  },
+  "mc_fe_game_remove": {
+    "message": "usuń $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "lista jest pełna ($MAX$ gier)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

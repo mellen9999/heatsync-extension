@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "canale cu rânduri de evenimente"
+  },
+  "mc_fe_channels": {
+    "message": "canale urmărite"
+  },
+  "mc_fe_channels_hint": {
+    "message": "canalele bifate arată rândurile de pornire, joc și final"
+  },
+  "mc_fe_search": {
+    "message": "caută în urmăriri"
+  },
+  "mc_fe_check_all": {
+    "message": "bifează toate"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "debifează toate"
+  },
+  "mc_fe_count": {
+    "message": "se arată $SHOWN$ din $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "urmăriri noi: afișate"
+  },
+  "mc_fe_new_hidden": {
+    "message": "urmăriri noi: ascunse"
+  },
+  "mc_fe_loading": {
+    "message": "se încarcă urmăririle tale…"
+  },
+  "mc_fe_failed": {
+    "message": "urmăririle tale nu s-au putut încărca"
+  },
+  "mc_fe_retry": {
+    "message": "încearcă din nou"
+  },
+  "mc_fe_no_twitch": {
+    "message": "conectează twitch ca să alegi din urmăririle tale"
+  },
+  "mc_fe_relink": {
+    "message": "reconectează twitch ca să vezi urmăririle tale"
+  },
+  "mc_fe_none": {
+    "message": "niciun canal de arătat"
+  },
+  "mc_fe_full": {
+    "message": "lista este plină ($MAX$ canale)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k mută · spațiu comută · / caută"
+  },
+  "mc_fe_games": {
+    "message": "doar aceste jocuri"
+  },
+  "mc_fe_games_hint": {
+    "message": "schimbările de joc apar doar pentru acestea. gol înseamnă orice joc"
+  },
+  "mc_fe_games_all": {
+    "message": "orice joc"
+  },
+  "mc_fe_game_ph": {
+    "message": "adaugă un joc"
+  },
+  "mc_fe_game_add": {
+    "message": "adaugă"
+  },
+  "mc_fe_game_clear": {
+    "message": "golește"
+  },
+  "mc_fe_game_remove": {
+    "message": "elimină $GAME$",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "lista este plină ($MAX$ jocuri)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

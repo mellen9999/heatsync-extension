@@ -8173,5 +8173,103 @@
         "content": "$1"
       }
     }
+  },
+  "mc_fe_title": {
+    "message": "ช่องที่แสดงบรรทัดเหตุการณ์"
+  },
+  "mc_fe_channels": {
+    "message": "ช่องที่ติดตาม"
+  },
+  "mc_fe_channels_hint": {
+    "message": "ช่องที่ติ๊กไว้จะแสดงบรรทัดเริ่มไลฟ์ เกม และจบไลฟ์"
+  },
+  "mc_fe_search": {
+    "message": "ค้นหาในช่องที่ติดตาม"
+  },
+  "mc_fe_check_all": {
+    "message": "ติ๊กทั้งหมด"
+  },
+  "mc_fe_uncheck_all": {
+    "message": "เอาติ๊กออกทั้งหมด"
+  },
+  "mc_fe_count": {
+    "message": "แสดง $SHOWN$ จาก $ALL$",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_fe_new_shown": {
+    "message": "ช่องที่ติดตามใหม่: แสดง"
+  },
+  "mc_fe_new_hidden": {
+    "message": "ช่องที่ติดตามใหม่: ซ่อน"
+  },
+  "mc_fe_loading": {
+    "message": "กำลังโหลดช่องที่คุณติดตาม…"
+  },
+  "mc_fe_failed": {
+    "message": "โหลดช่องที่คุณติดตามไม่ได้"
+  },
+  "mc_fe_retry": {
+    "message": "ลองอีกครั้ง"
+  },
+  "mc_fe_no_twitch": {
+    "message": "เชื่อมต่อ twitch เพื่อเลือกจากช่องที่คุณติดตาม"
+  },
+  "mc_fe_relink": {
+    "message": "เชื่อมต่อ twitch ใหม่เพื่อดูช่องที่คุณติดตาม"
+  },
+  "mc_fe_none": {
+    "message": "ไม่มีช่องให้แสดง"
+  },
+  "mc_fe_full": {
+    "message": "รายการเต็มแล้ว ($MAX$ ช่อง)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_keys": {
+    "message": "j k เลื่อน · เว้นวรรคสลับ · / ค้นหา"
+  },
+  "mc_fe_games": {
+    "message": "เฉพาะเกมเหล่านี้"
+  },
+  "mc_fe_games_hint": {
+    "message": "การเปลี่ยนเกมจะแสดงเฉพาะเกมเหล่านี้ ว่างหมายถึงทุกเกม"
+  },
+  "mc_fe_games_all": {
+    "message": "ทุกเกม"
+  },
+  "mc_fe_game_ph": {
+    "message": "เพิ่มเกม"
+  },
+  "mc_fe_game_add": {
+    "message": "เพิ่ม"
+  },
+  "mc_fe_game_clear": {
+    "message": "ล้าง"
+  },
+  "mc_fe_game_remove": {
+    "message": "เอา $GAME$ ออก",
+    "placeholders": {
+      "game": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_fe_games_full": {
+    "message": "รายการเต็มแล้ว ($MAX$ เกม)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
   }
 }

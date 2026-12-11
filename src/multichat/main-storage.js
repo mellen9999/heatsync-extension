@@ -455,7 +455,6 @@ function listenForSettingsChanges() {
     }
     if (msg.type === 'auth_changed') {
       try {
-        showAuthLoginBanner(!!msg.loggedIn)
         if (msg.loggedIn) {
           HsNotifs.dismissByKey?.('signed-out', 'signed-out')
           dismissEmoteLoginNudge()

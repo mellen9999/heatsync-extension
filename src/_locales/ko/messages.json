@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "채팅 보기 (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "youtube 채팅은 heatsync 로그인이 필요해 —"
-  },
   "mc_pa_emote_login": {
     "message": "heatsync에 로그인하면 내 emote가 모두에게 보여"
   },

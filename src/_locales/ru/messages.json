@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "показать чат (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "для чата youtube нужен вход в heatsync —"
-  },
   "mc_pa_emote_login": {
     "message": "войди в heatsync, чтобы твои эмоуты работали у всех"
   },

@@ -428,14 +428,12 @@ async function init() {
   loadHsAuth()
   hsInitFavorites()
 
-  // Probe bg for auth state so the login banner can show on tabs that opened
-  // after the initial auth_changed broadcast already fired (cookies.onChanged
-  // and the no_token boot signal are both one-shot).
+  // Probe bg for auth state: a tab opened after the initial auth_changed broadcast already fired
+  // (cookies.onChanged and the no_token boot signal are both one-shot) still learns the login.
   try {
     chrome.runtime.sendMessage({ type: 'get_auth_state' }, (resp) => {
       if (chrome.runtime.lastError || !resp) return
       try {
-        showAuthLoginBanner(!!resp.loggedIn)
         // Covers a fresh install where the heatsync cookie was already valid
         // (auth_changed won't fire again — that's a one-shot cookie event).
         if (resp.loggedIn) revealFreshInstallTabsOnce()

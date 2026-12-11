@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "mostrar chat (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "el chat de youtube necesita iniciar sesión en heatsync —"
-  },
   "mc_pa_emote_login": {
     "message": "inicia sesión en heatsync para que tus emotes funcionen para todos"
   },

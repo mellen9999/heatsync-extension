@@ -275,42 +275,6 @@ function showApiStatusBanner(source, state) {
   _insertPanelCallout(banner)
 }
 
-// Auth banner: shown when bg signals loggedIn=false AND the user has at least
-// one channel with a youtube URL — YT chat needs server-side scraping, which
-// requires auth, so without it the user sees zero YT messages and no clue why.
-function showAuthLoginBanner(loggedIn) {
-  const container = document.getElementById('hs-mc-container')
-  if (!container) return
-  const id = 'hs-mc-auth-banner'
-  const existing = document.getElementById(id)
-  if (loggedIn) {
-    existing?.remove()
-    return
-  }
-  const hasYt = Array.isArray(config?.channels) && config.channels.some((c) => c.youtube)
-  if (!hasYt) {
-    existing?.remove()
-    return
-  }
-  if (existing) return
-  const banner = document.createElement('div')
-  banner.id = id
-  banner.className = 'hs-mc-auth-banner'
-  banner.style.cssText = MC_BANNER_CSS
-  const text = document.createElement('span')
-  text.textContent = t('mc_pa_yt_needs_login')
-  const link = document.createElement('a')
-  link.href = 'https://heatsync.org/settings/account'
-  link.target = '_blank'
-  link.rel = 'noopener'
-  link.textContent = t('mc_sign_in')
-  link.style.cssText = 'color:var(--hs-bg);text-decoration:underline;font-weight:700;'
-  const dismiss = hsXButton('hs-x-inline', t('mc_main_dismiss'), () => banner.remove())
-  dismiss.style.marginLeft = '4px'
-  banner.append(text, link, dismiss)
-  _insertPanelCallout(banner)
-}
-
 // Persistent one-click login nudge — shown when someone tries to collect/use an
 // emote while signed out of heatsync. Their emotes render for nobody and vanish
 // on refresh until they log in; a transient toast never conveys that, so people

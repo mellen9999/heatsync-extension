@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "visa chatten (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "youtube-chatten kräver heatsync-inloggning —"
-  },
   "mc_pa_emote_login": {
     "message": "logga in på heatsync så att dina emotes funkar för alla"
   },

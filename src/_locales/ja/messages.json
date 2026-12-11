@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "チャットを表示 (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "youtube チャットには heatsync ログインが必要 —"
-  },
   "mc_pa_emote_login": {
     "message": "heatsync にログインすると、あなたのエモートが全員に表示される"
   },

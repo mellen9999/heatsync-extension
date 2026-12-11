@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "arată chatul (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "chatul youtube cere autentificare heatsync —"
-  },
   "mc_pa_emote_login": {
     "message": "autentifică-te pe heatsync ca emotes-urile tale să meargă pentru toți"
   },

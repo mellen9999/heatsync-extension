@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "hiện chat (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "chat youtube cần đăng nhập heatsync —"
-  },
   "mc_pa_emote_login": {
     "message": "đăng nhập heatsync để emote của bạn hiện với mọi người"
   },

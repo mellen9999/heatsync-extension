@@ -5555,9 +5555,6 @@
   "mc_pa_show_chat": {
     "message": "顯示聊天 (\\)"
   },
-  "mc_pa_yt_needs_login": {
-    "message": "youtube 聊天需要登入 heatsync —"
-  },
   "mc_pa_emote_login": {
     "message": "登入 heatsync，讓你的表情對所有人生效"
   },

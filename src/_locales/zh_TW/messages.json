@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "刪除這則貼文？"
   },
-  "mc_social_home_title": {
-    "message": "登入以檢視你的首頁"
-  },
   "mc_social_home_sub": {
     "message": "追隨、發文、分享 — 與 multichat 並排"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "需要連結 twitch 的 heatsync 帳號 · 封鎖、禁言和刪除不需帳號也能用"
+  },
+  "mc_social_empty_title": {
+    "message": "還沒有貼文 — 追蹤別人或發一則"
   }
 }

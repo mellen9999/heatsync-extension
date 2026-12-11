@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "حذف هذا المنشور؟"
   },
-  "mc_social_home_title": {
-    "message": "سجّل دخول لرؤية صفحتك الرئيسية"
-  },
   "mc_social_home_sub": {
     "message": "تابع الناس، انشر، شارك — بجانب multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "يحتاج إلى حساب heatsync مرتبط بتويتش · الحظر والكتم المؤقت والحذف تعمل بدونه"
+  },
+  "mc_social_empty_title": {
+    "message": "لا منشورات بعد — تابع أشخاصًا أو انشر"
   }
 }

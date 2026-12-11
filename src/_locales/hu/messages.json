@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "törlöd ezt a posztot?"
   },
-  "mc_social_home_title": {
-    "message": "jelentkezz be a kezdőlapodhoz"
-  },
   "mc_social_home_sub": {
     "message": "kövess embereket, posztolj, ossz meg — a multichat mellett"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "twitchhez kapcsolt heatsync-fiók kell hozzá · a ban, a timeout és a törlés nélküle is megy"
+  },
+  "mc_social_empty_title": {
+    "message": "még nincs bejegyzés — kövess embereket vagy írj te"
   }
 }

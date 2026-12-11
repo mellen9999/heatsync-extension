@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "bu gönderi silinsin mi?"
   },
-  "mc_social_home_title": {
-    "message": "ana sayfanı görmek için giriş yap"
-  },
   "mc_social_home_sub": {
     "message": "insanları takip et, paylaş — multichat ile yan yana"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch'e bağlı bir heatsync hesabı gerekir · ban, timeout ve silme hesapsız da çalışır"
+  },
+  "mc_social_empty_title": {
+    "message": "henüz gönderi yok — insanları takip et ya da paylaş"
   }
 }

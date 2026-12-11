@@ -2013,7 +2013,7 @@ async function fetchFeed(append = false) {
 
 // Onboarding card shown when feed has no posts. Replaces the bare
 // "no posts yet" sentinel that produced an immediate uninstall cliff.
-// Variants: anonymous (login CTA) vs authed (import-twitch + discover + post).
+// Variants: anonymous (what to do here; the login is a small note) vs authed (import-twitch + discover + post).
 function _renderFeedEmptyCard() {
   const card = document.createElement('div')
   card.className = 'hs-mc-empty-card'
@@ -2025,22 +2025,16 @@ function _renderFeedEmptyCard() {
   const actions = document.createElement('div')
   actions.className = 'hs-mc-empty-actions'
 
+  // signed out is every fresh install: say what to do here (follow, post), not "log in".
+  // The account is one small line at the foot, the rest works on the device.
   if (!hsAuthToken) {
-    title.textContent = t('mc_social_home_title')
+    title.textContent = t('mc_social_empty_title')
     sub.textContent = t('mc_social_home_sub')
-
-    const loginBtn = document.createElement('a')
-    loginBtn.className = 'hs-mc-empty-btn primary'
-    loginBtn.textContent = t('mc_social_home_login')
-    loginBtn.href = HS_LOGIN_URL
-    loginBtn.target = '_blank'
-    loginBtn.rel = 'noopener noreferrer'
-    actions.appendChild(loginBtn)
 
     // no account: the follows can still come from the browser's twitch login, kept on this device
     if (hsLocalFollowMode()) {
       const syncBtn = document.createElement('button')
-      syncBtn.className = 'hs-mc-empty-btn'
+      syncBtn.className = 'hs-mc-empty-btn primary'
       syncBtn.textContent = t('mc_social_import_follows')
       syncBtn.addEventListener('click', async () => {
         if (syncBtn.disabled) return
@@ -2057,49 +2051,11 @@ function _renderFeedEmptyCard() {
       })
       actions.appendChild(syncBtn)
     }
-
-    const note = document.createElement('div')
-    note.className = 'hs-mc-empty-note'
-    note.textContent = t('mc_social_home_note')
-
-    card.appendChild(title)
-    card.appendChild(sub)
-    card.appendChild(actions)
-    card.appendChild(note)
-    return card
+  } else {
+    title.textContent = t('mc_social_no_posts')
+    sub.textContent = t('mc_social_no_posts_sub')
+    actions.appendChild(_feedImportFollowsBtn())
   }
-
-  title.textContent = t('mc_social_no_posts')
-  sub.textContent = t('mc_social_no_posts_sub')
-
-  const importBtn = document.createElement('button')
-  importBtn.className = 'hs-mc-empty-btn primary'
-  importBtn.textContent = t('mc_social_import_follows')
-  importBtn.addEventListener('click', async () => {
-    if (importBtn.disabled) return
-    importBtn.disabled = true
-    importBtn.textContent = t('mc_social_syncing')
-    try {
-      const r = await apiFetch('/api/sync-twitch-follows', { method: 'POST', auth: true })
-      if (r?.ok && r?.data?.success) {
-        importBtn.textContent = t('mc_social_synced', [String(r.data.synced || 0)])
-        try {
-          chrome.runtime.sendMessage({ type: 'refresh_followed_users' })
-        } catch {}
-        cleanup.setTimeout(() => {
-          feedLoaded = false
-          if (currentTab === 'feed') renderFeed()
-        }, 1200)
-      } else {
-        importBtn.disabled = false
-        importBtn.textContent = (r?.error || r?.data?.error || t('mc_social_try_again')).slice(0, 40)
-      }
-    } catch (_) {
-      importBtn.disabled = false
-      importBtn.textContent = t('mc_social_try_again')
-    }
-  })
-  actions.appendChild(importBtn)
 
   const discoverBtn = document.createElement('button')
   discoverBtn.className = 'hs-mc-empty-btn'
@@ -2130,7 +2086,51 @@ function _renderFeedEmptyCard() {
   card.appendChild(title)
   card.appendChild(sub)
   card.appendChild(actions)
+  if (!hsAuthToken) {
+    const note = document.createElement('div')
+    note.className = 'hs-mc-empty-note'
+    note.append(`${t('mc_social_home_note')} · `)
+    const login = document.createElement('a')
+    login.textContent = t('mc_social_home_login')
+    login.href = HS_LOGIN_URL
+    login.target = '_blank'
+    login.rel = 'noopener noreferrer'
+    note.appendChild(login)
+    card.appendChild(note)
+  }
   return card
+}
+
+// the signed-in "import follows from twitch" button of the empty feed card
+function _feedImportFollowsBtn() {
+  const importBtn = document.createElement('button')
+  importBtn.className = 'hs-mc-empty-btn primary'
+  importBtn.textContent = t('mc_social_import_follows')
+  importBtn.addEventListener('click', async () => {
+    if (importBtn.disabled) return
+    importBtn.disabled = true
+    importBtn.textContent = t('mc_social_syncing')
+    try {
+      const r = await apiFetch('/api/sync-twitch-follows', { method: 'POST', auth: true })
+      if (r?.ok && r?.data?.success) {
+        importBtn.textContent = t('mc_social_synced', [String(r.data.synced || 0)])
+        try {
+          chrome.runtime.sendMessage({ type: 'refresh_followed_users' })
+        } catch {}
+        cleanup.setTimeout(() => {
+          feedLoaded = false
+          if (currentTab === 'feed') renderFeed()
+        }, 1200)
+      } else {
+        importBtn.disabled = false
+        importBtn.textContent = (r?.error || r?.data?.error || t('mc_social_try_again')).slice(0, 40)
+      }
+    } catch (_) {
+      importBtn.disabled = false
+      importBtn.textContent = t('mc_social_try_again')
+    }
+  })
+  return importBtn
 }
 
 // Tear down virtual scroll state (called before re-setup or when leaving feed)

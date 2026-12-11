@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "यह पोस्ट हटाएँ?"
   },
-  "mc_social_home_title": {
-    "message": "अपना होम देखने के लिए लॉग इन करो"
-  },
   "mc_social_home_sub": {
     "message": "लोगों को फ़ॉलो करो, पोस्ट करो, शेयर करो — multichat के साथ"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch से जुड़ा heatsync खाता चाहिए · बैन, टाइमआउट और डिलीट बिना खाते के भी चलते हैं"
+  },
+  "mc_social_empty_title": {
+    "message": "अभी कोई पोस्ट नहीं — लोगों को फ़ॉलो करें या पोस्ट करें"
   }
 }

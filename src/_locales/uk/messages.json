@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "видалити цей допис?"
   },
-  "mc_social_home_title": {
-    "message": "увійди, щоб побачити свою стрічку"
-  },
   "mc_social_home_sub": {
     "message": "стеж за людьми, публікуй, діліться — поруч із multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "потрібен акаунт heatsync, прив'язаний до twitch · бан, таймаут і видалення працюють і без нього"
+  },
+  "mc_social_empty_title": {
+    "message": "ще немає дописів — підпишись на людей або напиши сам"
   }
 }

@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "この投稿を削除する?"
   },
-  "mc_social_home_title": {
-    "message": "ログインしてホームを表示"
-  },
   "mc_social_home_sub": {
     "message": "フォロー、投稿、シェア — multichat と一緒に"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch と連携した heatsync アカウントが必要です · ban・timeout・削除はアカウントなしで使えます"
+  },
+  "mc_social_empty_title": {
+    "message": "まだ投稿はありません — 誰かをフォローするか投稿しよう"
   }
 }

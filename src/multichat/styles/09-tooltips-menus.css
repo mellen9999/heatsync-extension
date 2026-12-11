@@ -214,3 +214,7 @@
       margin-top: 12px;
       line-height: 18px;
     }
+    .hs-mc-empty-note a {
+      color: inherit;
+      text-decoration: underline;
+    }

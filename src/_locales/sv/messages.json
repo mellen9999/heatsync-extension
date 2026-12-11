@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "ta bort det här inlägget?"
   },
-  "mc_social_home_title": {
-    "message": "logga in för att se ditt hem"
-  },
   "mc_social_home_sub": {
     "message": "följ folk, posta, dela — vid sidan av multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "kräver ett heatsync-konto kopplat till twitch · ban, timeout och radera funkar utan"
+  },
+  "mc_social_empty_title": {
+    "message": "inga inlägg än — följ folk eller posta själv"
   }
 }

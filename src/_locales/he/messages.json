@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "למחוק את הפוסט?"
   },
-  "mc_social_home_title": {
-    "message": "התחבר כדי לראות את הבית שלך"
-  },
   "mc_social_home_sub": {
     "message": "עקוב אחרי אנשים, פרסם, שתף — לצד multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "דורש חשבון heatsync מקושר ל-twitch · חסימה, טיימאאוט ומחיקה עובדים גם בלי"
+  },
+  "mc_social_empty_title": {
+    "message": "אין פוסטים עדיין — עקוב אחרי אנשים או פרסם"
   }
 }

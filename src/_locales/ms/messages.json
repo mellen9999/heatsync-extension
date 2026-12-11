@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "padam kiriman ini?"
   },
-  "mc_social_home_title": {
-    "message": "log masuk untuk lihat laman utama"
-  },
   "mc_social_home_sub": {
     "message": "ikut orang, kirim, kongsi — bersama multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "perlukan akaun heatsync yang dipautkan ke twitch · ban, timeout dan padam berfungsi tanpanya"
+  },
+  "mc_social_empty_title": {
+    "message": "belum ada siaran — ikut orang atau siarkan"
   }
 }

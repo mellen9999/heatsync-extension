@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "ștergi această postare?"
   },
-  "mc_social_home_title": {
-    "message": "autentifică-te ca să-ți vezi pagina de start"
-  },
   "mc_social_home_sub": {
     "message": "urmărește oameni, postează, distribuie — lângă multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "are nevoie de un cont heatsync legat de twitch · ban, timeout și ștergerea merg și fără el"
+  },
+  "mc_social_empty_title": {
+    "message": "încă nicio postare — urmărește oameni sau postează"
   }
 }

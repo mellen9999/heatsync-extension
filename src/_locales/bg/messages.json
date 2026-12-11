@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "да изтрия ли този пост?"
   },
-  "mc_social_home_title": {
-    "message": "влез, за да видиш началото си"
-  },
   "mc_social_home_sub": {
     "message": "следвай хора, публикувай, споделяй — заедно с multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "изисква heatsync акаунт, свързан с twitch · бан, таймаут и изтриване работят и без него"
+  },
+  "mc_social_empty_title": {
+    "message": "още няма публикации — последвай хора или публикувай"
   }
 }

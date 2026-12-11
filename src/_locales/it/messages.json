@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "eliminare questo post?"
   },
-  "mc_social_home_title": {
-    "message": "accedi per vedere la tua home"
-  },
   "mc_social_home_sub": {
     "message": "segui persone, pubblica, condividi — insieme a multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "serve un account heatsync collegato a twitch · ban, timeout ed elimina funzionano anche senza"
+  },
+  "mc_social_empty_title": {
+    "message": "ancora nessun post — segui qualcuno o scrivi"
   }
 }

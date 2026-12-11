@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "удалить этот пост?"
   },
-  "mc_social_home_title": {
-    "message": "войди, чтобы увидеть свою ленту"
-  },
   "mc_social_home_sub": {
     "message": "подписывайся, пости, делись — рядом с мультичатом"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "нужен аккаунт heatsync, привязанный к twitch · бан, таймаут и удаление работают и без него"
+  },
+  "mc_social_empty_title": {
+    "message": "пока нет постов — подпишись на людей или напиши сам"
   }
 }

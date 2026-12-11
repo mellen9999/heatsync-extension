@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "apagar este post?"
   },
-  "mc_social_home_title": {
-    "message": "inicia sessão para ver a tua página"
-  },
   "mc_social_home_sub": {
     "message": "segue pessoas, publica, partilha — ao lado do multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "precisa de uma conta heatsync associada à twitch · banir, timeout e apagar funcionam sem ela"
+  },
+  "mc_social_empty_title": {
+    "message": "ainda sem publicações — segue pessoas ou publica"
   }
 }

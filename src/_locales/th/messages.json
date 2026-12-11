@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "ลบโพสต์นี้ไหม?"
   },
-  "mc_social_home_title": {
-    "message": "ล็อกอินเพื่อดูหน้าหลักของคุณ"
-  },
   "mc_social_home_sub": {
     "message": "ติดตามคน โพสต์ แชร์ — ควบคู่กับ multichat"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "ต้องมีบัญชี heatsync ที่เชื่อมกับ twitch · แบน ไทม์เอาต์ และลบ ใช้ได้โดยไม่ต้องมีบัญชี"
+  },
+  "mc_social_empty_title": {
+    "message": "ยังไม่มีโพสต์ — ติดตามผู้คนหรือโพสต์เอง"
   }
 }

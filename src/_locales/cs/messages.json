@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "smazat tento příspěvek?"
   },
-  "mc_social_home_title": {
-    "message": "přihlas se a uvidíš svůj domov"
-  },
   "mc_social_home_sub": {
     "message": "sleduj lidi, přispívej, sdílej — vedle multichatu"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "vyžaduje účet heatsync propojený s twitchem · ban, timeout a smazání fungují i bez něj"
+  },
+  "mc_social_empty_title": {
+    "message": "zatím žádné příspěvky — sleduj lidi nebo napiš"
   }
 }

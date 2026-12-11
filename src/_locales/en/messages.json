@@ -4101,9 +4101,6 @@
   "mc_social_confirm_delete": {
     "message": "delete this post?"
   },
-  "mc_social_home_title": {
-    "message": "log in to see your home"
-  },
   "mc_social_home_sub": {
     "message": "follow people, post, share — alongside multichat"
   },
@@ -8316,5 +8313,8 @@
   },
   "mc_mod_needs_account": {
     "message": "needs a heatsync account linked to twitch · ban, timeout and delete work without one"
+  },
+  "mc_social_empty_title": {
+    "message": "no posts yet — follow people or post"
   }
 }

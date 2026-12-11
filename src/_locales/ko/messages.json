@@ -4083,9 +4083,6 @@
   "mc_social_confirm_delete": {
     "message": "이 게시글을 삭제할까?"
   },
-  "mc_social_home_title": {
-    "message": "홈을 보려면 로그인"
-  },
   "mc_social_home_sub": {
     "message": "팔로우하고, 게시하고, 공유 — 멀티챗과 함께"
   },
@@ -8296,5 +8293,8 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch와 연결된 heatsync 계정이 필요해요 · 밴, 타임아웃, 삭제는 계정 없이도 돼요"
+  },
+  "mc_social_empty_title": {
+    "message": "아직 글이 없어요 — 사람을 팔로우하거나 글을 올려요"
   }
 }

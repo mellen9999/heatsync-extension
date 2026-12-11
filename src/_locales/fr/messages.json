@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "le paiement de ton plus n'a pas abouti. mets ta carte à jour pour garder plus"
+  },
+  "mc_plus_ending": {
+    "message": "ton plus se termine le $DATE$. renouvelle-le pour le garder",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "ton plus s'est terminé le $DATE$. renouvelle-le pour le retrouver",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

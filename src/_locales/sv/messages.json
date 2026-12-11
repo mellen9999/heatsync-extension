@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "din plus-betalning gick inte igenom. uppdatera ditt kort för att behålla plus"
+  },
+  "mc_plus_ending": {
+    "message": "din plus slutar $DATE$. förnya för att behålla den",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "din plus tog slut $DATE$. förnya för att få tillbaka den",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "el pago de tu plus no se completó. actualiza tu tarjeta para mantener plus"
+  },
+  "mc_plus_ending": {
+    "message": "tu plus termina el $DATE$. renuévalo para conservarlo",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "tu plus terminó el $DATE$. renuévalo para recuperarlo",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

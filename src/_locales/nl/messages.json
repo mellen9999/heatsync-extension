@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "je plus-betaling is niet gelukt. werk je kaart bij om plus te houden"
+  },
+  "mc_plus_ending": {
+    "message": "je plus eindigt op $DATE$. verleng om het te houden",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "je plus is geëindigd op $DATE$. verleng om het terug te krijgen",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

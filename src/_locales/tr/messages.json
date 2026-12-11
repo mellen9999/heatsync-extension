@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "plus ödemen geçmedi. plus'ı korumak için kartını güncelle"
+  },
+  "mc_plus_ending": {
+    "message": "plus'ın $DATE$ tarihinde bitiyor. korumak için yenile",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus'ın $DATE$ tarihinde bitti. geri almak için yenile",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

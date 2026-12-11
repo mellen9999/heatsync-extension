@@ -214,6 +214,32 @@ async function markNotifsRead() {
   } catch {}
 }
 
+// Plus is in trouble (payment failed / ending / ended): the notice goes to the open tabs as a toast that opens the
+// plus page (src/multichat/plus-notice.js). Once somebody has seen it, the server is told so, and the site and the next
+// reconnect do not show it again; with no tab to show it in, it stays unread for them. Never throws.
+async function tellPlusNotice(notice) {
+  if (!notice) return
+  try {
+    const tabs = await getMatchingTabs()
+    const got = await Promise.all(
+      tabs.map((tab) =>
+        browser.tabs.sendMessage(tab.id, { type: 'plus_notice', code: notice.code, until: notice.until }).then(
+          () => true,
+          () => false,
+        ),
+      ),
+    )
+    if (!got.some(Boolean)) return
+    await fetch('https://heatsync.org/api/notifications/mark-read', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'plus' }),
+      signal: AbortSignal.timeout(8000),
+    })
+  } catch {}
+}
+
 async function hydrateUnreadNotifCount() {
   try {
     const res = await fetch('https://heatsync.org/api/notifications', {
@@ -222,6 +248,8 @@ async function hydrateUnreadNotifCount() {
     })
     if (!res.ok) return // 401 = not logged in, skip silently
     const data = await res.json()
+    // away when a plus notice went out: say it now (the same toast the live frame makes)
+    if (data?.plus_notice) void tellPlusNotice(plusNoticeFrame(data.plus_notice))
     if (typeof data?.count !== 'number') return
     if (data.count === unreadNotifCount) return
     unreadNotifCount = data.count
@@ -257,6 +285,18 @@ function blockFrameId(msg) {
 function unreadFromFrame(msg) {
   const n = msg?.unread
   return Number.isFinite(n) ? Math.min(Math.max(Math.floor(n), 0), 99999) : -1
+}
+
+// notification:new of kind 'plus', or the unread payload's plus_notice -> { code, until } or null. Only the code (one of
+// three) and a date survive: the words are the overlay's own, in the reader's language, and the link is fixed.
+function plusNoticeFrame(f) {
+  const code = f?.code
+  if (code !== 'payment_failed' && code !== 'ending' && code !== 'ended') return null
+  const stamp = typeof f?.until === 'string' ? Date.parse(f.until) : Number.NaN
+  const until = Number.isFinite(stamp) ? new Date(stamp).toISOString() : null
+  // "ends <date>" with no date says nothing: the server always sends one, so a frame without it is not ours
+  if (code !== 'payment_failed' && !until) return null
+  return { code, until }
 }
 
 // bookmarks:changed -> { id, on } or null; ids are the feed's base36 post ids
@@ -1933,6 +1973,12 @@ function handleWSMessage(msg) {
 
       case 'notification:new':
         log(' Notification received:', msg)
+        // plus in trouble: a toast that opens the plus page, not an inbox row. The server keeps it out of the unread
+        // count, so it is out of the badge here too.
+        if (msg.kind === 'plus') {
+          void tellPlusNotice(plusNoticeFrame(msg))
+          break
+        }
         unreadNotifCount++
         browser.storage.session?.set({ unread_notif_count: unreadNotifCount }).catch(() => {})
         updateExtensionBadge()

@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "plata pentru plus nu a trecut. actualizează cardul ca să păstrezi plus"
+  },
+  "mc_plus_ending": {
+    "message": "plus-ul tău se termină pe $DATE$. reînnoiește-l ca să îl păstrezi",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus-ul tău s-a terminat pe $DATE$. reînnoiește-l ca să îl recapeți",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

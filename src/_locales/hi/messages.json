@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "आपका plus भुगतान नहीं हो पाया। plus बनाए रखने के लिए अपना कार्ड अपडेट करें"
+  },
+  "mc_plus_ending": {
+    "message": "आपका plus $DATE$ को खत्म होगा। रखने के लिए नवीनीकरण करें",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "आपका plus $DATE$ को खत्म हो गया। वापस पाने के लिए नवीनीकरण करें",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "o pagamento do teu plus não passou. atualiza o teu cartão para manteres o plus"
+  },
+  "mc_plus_ending": {
+    "message": "o teu plus termina em $DATE$. renova para o manteres",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "o teu plus terminou em $DATE$. renova para o teres de volta",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

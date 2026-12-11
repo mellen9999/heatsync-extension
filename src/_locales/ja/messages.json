@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "plusの支払いが通りませんでした。plusを続けるにはカードを更新してください"
+  },
+  "mc_plus_ending": {
+    "message": "plusは$DATE$に終了します。続けるには更新してください",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plusは$DATE$に終了しました。戻すには更新してください",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

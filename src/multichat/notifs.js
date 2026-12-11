@@ -1025,6 +1025,33 @@ const HsNotifs = (() => {
     },
   })
 
+  // Plus is in trouble — payment failed, ending, ended (plus-notice.js builds the words). A card problem is not a 4s
+  // toast: 20s, and the toast itself and its link open the plus page, where checkout, paypal and manage-subscription
+  // already live. Once per notice per page (the same notice again collapses into the one on screen).
+  registerType('plus-notice', {
+    layer: 'toast-stack',
+    timeout: 20000,
+    dedupeKey: ({ key }) => `plus-notice:${key}`,
+    render: ({ data }) => {
+      const el = document.createElement('span')
+      el.className = 'hs-notif-toast-text hs-notif-toast-warn'
+      el.textContent = String(data?.text || '')
+      return el
+    },
+    actions: {
+      primary: {
+        label: 'heatsync.org/plus \u2197\uFE0E',
+        onClick: () => {
+          try {
+            window.open(HS_PLUS_URL, '_blank', 'noopener')
+          } catch (_) {}
+          return true
+        },
+      },
+      dismiss: {},
+    },
+  })
+
   // Server-evaluated mention rule match — heatsync.org evaluated the user's
   // saved mention rules on the server and found a match in a channel message.
   // Shows as a toast; tap/click to dismiss. Deduplicated per channel+snippet

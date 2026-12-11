@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "platba za plus neprešla. aktualizuj kartu, aby si si plus ponechal"
+  },
+  "mc_plus_ending": {
+    "message": "tvoj plus končí $DATE$. obnov ho, aby ti zostal",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "tvoj plus skončil $DATE$. obnov ho, aby si ho mal späť",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

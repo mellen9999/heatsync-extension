@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "plus 결제가 되지 않았어요. plus를 유지하려면 카드를 업데이트하세요"
+  },
+  "mc_plus_ending": {
+    "message": "plus가 $DATE$에 끝나요. 유지하려면 갱신하세요",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus가 $DATE$에 끝났어요. 되찾으려면 갱신하세요",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

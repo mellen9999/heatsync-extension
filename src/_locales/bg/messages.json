@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "плащането за plus не мина. обнови картата си, за да запазиш plus"
+  },
+  "mc_plus_ending": {
+    "message": "plus свършва на $DATE$. поднови, за да го запазиш",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus свърши на $DATE$. поднови, за да си го върнеш",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

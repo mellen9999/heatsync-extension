@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "deine plus-zahlung ist nicht durchgegangen. aktualisiere deine karte, um plus zu behalten"
+  },
+  "mc_plus_ending": {
+    "message": "dein plus endet am $DATE$. verlängere, um es zu behalten",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "dein plus ist am $DATE$ abgelaufen. verlängere, um es zurückzubekommen",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

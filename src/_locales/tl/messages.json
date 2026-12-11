@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "hindi pumasok ang bayad mo sa plus. i-update ang card mo para manatili ang plus"
+  },
+  "mc_plus_ending": {
+    "message": "matatapos ang plus mo sa $DATE$. mag-renew para manatili ito",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "natapos ang plus mo noong $DATE$. mag-renew para maibalik ito",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

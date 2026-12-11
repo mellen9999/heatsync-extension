@@ -8291,5 +8291,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "your plus payment didn't go through. update your card to keep plus"
+  },
+  "mc_plus_ending": {
+    "message": "your plus ends $DATE$. renew to keep it",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "your plus ended $DATE$. renew to get it back",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

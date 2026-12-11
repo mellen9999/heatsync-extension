@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "a plus fizetésed nem ment át. frissítsd a kártyád, hogy megtartsd a plust"
+  },
+  "mc_plus_ending": {
+    "message": "a plusod lejár: $DATE$. újítsd meg, hogy megtartsd",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "a plusod lejárt: $DATE$. újítsd meg, hogy visszakapd",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

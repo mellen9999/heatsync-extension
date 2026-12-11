@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "płatność za plus nie przeszła. zaktualizuj kartę, aby zachować plus"
+  },
+  "mc_plus_ending": {
+    "message": "twój plus kończy się $DATE$. odnów go, aby go zachować",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "twój plus skończył się $DATE$. odnów go, aby go odzyskać",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

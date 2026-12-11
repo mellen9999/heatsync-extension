@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "plus-maksusi ei mennyt läpi. päivitä korttisi pitääksesi plussan"
+  },
+  "mc_plus_ending": {
+    "message": "plussasi päättyy $DATE$. uusi se pitääksesi sen",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plussasi päättyi $DATE$. uusi se saadaksesi sen takaisin",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

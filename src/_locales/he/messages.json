@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "התשלום עבור plus לא עבר. עדכן את הכרטיס כדי לשמור על plus"
+  },
+  "mc_plus_ending": {
+    "message": "ה-plus שלך מסתיים ב-$DATE$. חדש כדי לשמור עליו",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "ה-plus שלך הסתיים ב-$DATE$. חדש כדי לקבל אותו בחזרה",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

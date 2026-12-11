@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "bayaran plus anda tidak berjaya. kemas kini kad anda untuk kekalkan plus"
+  },
+  "mc_plus_ending": {
+    "message": "plus anda tamat pada $DATE$. perbaharui untuk kekalkannya",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus anda tamat pada $DATE$. perbaharui untuk mendapatkannya semula",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

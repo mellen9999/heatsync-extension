@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "η πληρωμή για το plus δεν πέρασε. ενημέρωσε την κάρτα σου για να κρατήσεις το plus"
+  },
+  "mc_plus_ending": {
+    "message": "το plus σου λήγει στις $DATE$. ανανέωσε για να το κρατήσεις",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "το plus σου έληξε στις $DATE$. ανανέωσε για να το πάρεις πίσω",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

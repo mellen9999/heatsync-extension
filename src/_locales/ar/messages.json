@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "لم تتم عملية دفع plus. حدّث بطاقتك للاحتفاظ بـ plus"
+  },
+  "mc_plus_ending": {
+    "message": "ينتهي plus الخاص بك في $DATE$. جدّد للاحتفاظ به",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "انتهى plus الخاص بك في $DATE$. جدّد لاستعادته",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

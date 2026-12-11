@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "thanh toán plus của bạn không thành công. cập nhật thẻ để giữ plus"
+  },
+  "mc_plus_ending": {
+    "message": "plus của bạn kết thúc vào $DATE$. gia hạn để giữ lại",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus của bạn đã kết thúc vào $DATE$. gia hạn để lấy lại",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

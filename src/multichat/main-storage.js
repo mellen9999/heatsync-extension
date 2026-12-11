@@ -447,6 +447,12 @@ function listenForSettingsChanges() {
       } catch (_) {}
       return
     }
+    if (msg.type === 'plus_notice') {
+      try {
+        hsPlusNoticeIn(msg)
+      } catch (_) {}
+      return
+    }
     if (msg.type === 'auth_changed') {
       try {
         showAuthLoginBanner(!!msg.loggedIn)

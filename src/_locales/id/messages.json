@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "pembayaran plus kamu tidak berhasil. perbarui kartumu agar plus tetap aktif"
+  },
+  "mc_plus_ending": {
+    "message": "plus kamu berakhir pada $DATE$. perpanjang agar tetap aktif",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus kamu berakhir pada $DATE$. perpanjang untuk mendapatkannya kembali",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

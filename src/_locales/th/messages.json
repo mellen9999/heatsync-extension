@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "การชำระเงิน plus ของคุณไม่สำเร็จ อัปเดตบัตรเพื่อใช้ plus ต่อ"
+  },
+  "mc_plus_ending": {
+    "message": "plus ของคุณจะหมดอายุวันที่ $DATE$ ต่ออายุเพื่อใช้ต่อ",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus ของคุณหมดอายุเมื่อ $DATE$ ต่ออายุเพื่อรับกลับคืน",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "plus-betalingen din gikk ikke gjennom. oppdater kortet ditt for å beholde plus"
+  },
+  "mc_plus_ending": {
+    "message": "plus-abonnementet ditt slutter $DATE$. forny for å beholde det",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "plus-abonnementet ditt sluttet $DATE$. forny for å få det tilbake",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

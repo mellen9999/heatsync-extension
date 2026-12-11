@@ -1057,6 +1057,7 @@ const MULTICHAT_MODULES = [
   'send-status.js',
   'send-mark.js',
   'follow-event-hide.js',
+  'plus-notice.js',
   'follow-events.js',
   'settings-ui.js',
   'user-commands-ui.js',

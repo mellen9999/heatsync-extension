@@ -8271,5 +8271,24 @@
         "content": "$1"
       }
     }
+  },
+  "mc_plus_payment_failed": {
+    "message": "你的 plus 付款没有成功。更新银行卡以保留 plus"
+  },
+  "mc_plus_ending": {
+    "message": "你的 plus 将在 $DATE$ 结束。续订以保留",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_plus_ended": {
+    "message": "你的 plus 已在 $DATE$ 结束。续订以恢复",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
   }
 }

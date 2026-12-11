@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "log masuk ke twitch.tv untuk berbisik"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "log masuk ke twitch dalam pelayar ini untuk mengimport ikutan anda, disusun mengikut siapa yang live"
   }
 }

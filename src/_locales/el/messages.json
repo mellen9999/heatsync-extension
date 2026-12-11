@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "συνδέσου στο twitch.tv για να στείλεις ψίθυρο"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "συνδέσου στο twitch σε αυτόν τον browser για να εισαγάγεις τα follows σου, ταξινομημένα ανά ποιοι είναι live"
   }
 }

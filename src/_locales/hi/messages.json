@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "फुसफुसाने के लिए twitch.tv पर लॉग इन करें"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "अपने फ़ॉलो इम्पोर्ट करने के लिए इस ब्राउज़र में twitch पर लॉग इन करें, लाइव वालों के क्रम में"
   }
 }

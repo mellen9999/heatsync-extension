@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "kirjaudu twitch.tviin kuiskataksesi"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "kirjaudu twitchiin tässä selaimessa tuodaksesi seuraamasi, live-järjestyksessä"
   }
 }

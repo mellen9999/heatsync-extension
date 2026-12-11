@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "увійди на twitch.tv, щоб надіслати шепіт"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "увійди в twitch у цьому браузері, щоб імпортувати підписки, відсортовані за тим, хто в ефірі"
   }
 }

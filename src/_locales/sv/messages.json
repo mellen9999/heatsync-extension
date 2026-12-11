@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "logga in på twitch.tv för att viska"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "logga in på twitch i den här webbläsaren för att importera dina följda, sorterade efter vem som är live"
   }
 }

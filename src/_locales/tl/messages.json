@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "mag-log in sa twitch.tv para mag-whisper"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "mag-log in sa twitch sa browser na ito para i-import ang mga follow mo, nakaayos ayon sa kung sino ang live"
   }
 }

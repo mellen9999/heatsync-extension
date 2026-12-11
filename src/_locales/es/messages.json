@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "inicia sesión en twitch.tv para susurrar"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "inicia sesión en twitch en este navegador para importar tus seguidos, ordenados por quién está en directo"
   }
 }

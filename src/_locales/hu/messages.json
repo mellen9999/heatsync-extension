@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "jelentkezz be a twitch.tv-re a suttogáshoz"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "jelentkezz be a twitchre ebben a böngészőben, hogy behozd a követéseidet, élő szerint rendezve"
   }
 }

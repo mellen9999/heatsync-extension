@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "귓속말을 보내려면 twitch.tv에 로그인하세요"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "이 브라우저에서 twitch에 로그인하면 팔로우를 방송 중인 순서로 가져올 수 있어요"
   }
 }

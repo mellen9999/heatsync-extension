@@ -8316,5 +8316,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "log in on twitch.tv to whisper"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "log in to twitch in this browser to import your follows, sorted by who's live"
   }
 }

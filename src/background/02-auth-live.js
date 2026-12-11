@@ -1413,6 +1413,27 @@ lfRead(browser.storage.local)
   })
   .catch(() => {})
 
+// The cockpit's "import follows" with no heatsync account: every channel the browser's twitch login follows,
+// newest first (the same read as importTwitchFollowsToDevice, kept whole instead of filtered to heatsync
+// accounts). { channels: [{ login }], truncated } or { error: 'twitch_login' | 'twitch_unavailable' }.
+async function twitchFollowedFromSession() {
+  const { token } = await readTwitchSession()
+  if (!token) return { error: 'twitch_login' }
+  const channels = []
+  let cursor = null
+  for (let page = 0; page < TWITCH_FOLLOW_MAX_PAGES; page++) {
+    const got = await twitchFollowsPage(token, cursor)
+    if (!got) {
+      if (page === 0) return { error: 'twitch_unavailable' }
+      return { channels, truncated: true }
+    }
+    for (const p of got.people) channels.push({ login: p.login })
+    if (!got.cursor) return { channels, truncated: false }
+    cursor = got.cursor
+  }
+  return { channels, truncated: true }
+}
+
 // Fetch followed users
 async function fetchFollowedUsers() {
   try {

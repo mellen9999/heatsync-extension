@@ -167,9 +167,10 @@ function makeAddViewShell(msgsEl, titleText, descText) {
  * "import twitch follows" — pick from the channels you already follow on twitch,
  * instead of typing them in one at a time.
  *
- * Twitch and kick. Twitch follows come from the server's linked grant; kick has
- * no public follow-list api, so the service worker reads them with the browser's
- * own kick session (needs kick.com signed in here). There is no youtube oauth,
+ * Twitch and kick. Twitch follows come from the server's linked grant, or with no
+ * heatsync account from the browser's own twitch session (needs twitch.tv signed in
+ * here); kick has no public follow-list api, so the service worker reads them with
+ * the browser's own kick session (needs kick.com signed in here). There is no youtube oauth,
  * so youtube stays out. An imported channel is one platform; the per-channel
  * autofill is how it picks up a counterpart afterwards.
  */
@@ -212,6 +213,16 @@ async function renderFollowImportPicker(msgsEl) {
       status.textContent = t('mc_fill_cockpit_login')
       const link = document.createElement('a')
       link.href = HS_LOGIN_URL
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = t('mc_sign_in')
+      link.style.cssText = 'color:var(--hs-fg);font-size:13px;'
+      wrapper.insertBefore(link, backRow)
+    } else if (err === 'twitch_login') {
+      // no heatsync account: the follows come from twitch itself, so the login that matters is twitch's
+      status.textContent = t('mc_fill_cockpit_twitch_login')
+      const link = document.createElement('a')
+      link.href = 'https://www.twitch.tv/login'
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
       link.textContent = t('mc_sign_in')

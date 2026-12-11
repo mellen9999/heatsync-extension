@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "התחבר ל-twitch.tv כדי ללחוש"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "התחבר ל-twitch בדפדפן הזה כדי לייבא את העוקבים שלך, ממוינים לפי מי בשידור חי"
   }
 }

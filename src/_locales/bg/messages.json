@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "влез в twitch.tv, за да пишеш шепот"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "влез в twitch в този браузър, за да внесеш следваните си, подредени по кои са на живо"
   }
 }

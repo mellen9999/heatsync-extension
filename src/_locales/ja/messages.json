@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "ささやくには twitch.tv にログインしてください"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "このブラウザで twitch にログインすると、フォロー中を配信中の順で取り込めます"
   }
 }

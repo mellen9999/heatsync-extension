@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "melde dich auf twitch.tv an, um zu flüstern"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "melde dich in diesem browser bei twitch an, um deine follows zu importieren, sortiert nach live"
   }
 }

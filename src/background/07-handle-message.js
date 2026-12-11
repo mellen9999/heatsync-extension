@@ -531,9 +531,12 @@ async function handleMessage(message, sender, sendResponse) {
   if (message.type === 'get_twitch_followed_channels') {
     ;(async () => {
       try {
+        // No heatsync login (or one the server no longer takes): the browser's own twitch login
+        // reads the same list, like the device follows import. Only the overlay's top frame may ask.
+        const fromBrowser = () => (twitchSessionSenderOk(sender) ? twitchFollowedFromSession() : null)
         const authToken = await getAuthCookie()
         if (!authToken) {
-          sendResponse({ error: 'login_required' })
+          sendResponse((await fromBrowser()) || { error: 'login_required' })
           return
         }
         const r = await fetch(`${API_URL}/api/twitch/followed-channels`, {
@@ -542,6 +545,11 @@ async function handleMessage(message, sender, sendResponse) {
         })
         const data = await r.json().catch(() => null)
         if (!r.ok) {
+          const viaBrowser = r.status === 401 ? await fromBrowser() : null
+          if (viaBrowser) {
+            sendResponse(viaBrowser)
+            return
+          }
           sendResponse({
             error: data?.error || (r.status === 401 ? 'login_required' : 'twitch_unavailable'),
             // 'scope' (link works, never included follows) vs 'expired' (token

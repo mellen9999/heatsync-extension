@@ -8296,5 +8296,8 @@
   },
   "mc_whisper_twitch_login": {
     "message": "log in op twitch.tv om te fluisteren"
+  },
+  "mc_fill_cockpit_twitch_login": {
+    "message": "log in op twitch in deze browser om je follows te importeren, gesorteerd op wie live is"
   }
 }

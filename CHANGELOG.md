@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.198] — 2026-12-10
+
+### added
+- **more than one channel of a platform in one tab** — add a second (or sixth) twitch, kick or youtube channel to a tab in its edit panel. each row wears a numbered tile like [T1] [T2], so you always know which channel said it.
+- **you always see where a message goes** — a tab with extra channels shows a strip of channel chips above the box. one channel is on by default; click a chip (or alt+shift+1..6) to add another, alt+t steps to the next. the box says "send to xqc", or "send to 2: a, b" with a yellow note when more than one is on.
+- **a reply stays in its channel** — replying to a row sends only to the channel it came from, and the box says so.
+
+### changed
+- **tab-complete, viewer counts and resends know every channel in the tab** — names and emotes complete from all of them, viewers are summed, and a failed line is retried only on the channel that refused it.
+
 ## [1.7.197] — 2026-12-10
 
 ### fixed

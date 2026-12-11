@@ -7891,19 +7891,19 @@
     "message": "pings erlauben"
   },
   "lib_sec_theme": {
-    "message": "thema"
+    "message": "design"
   },
   "mc_settings_theme": {
-    "message": "thema"
+    "message": "design"
   },
   "mc_settings_theme_desc": {
-    "message": "die farben des chats: ein fertiges thema oder deine eigenen acht. immer dunkel, ein zu heller wert wird angepasst"
+    "message": "die farben des chats: ein fertiges design oder deine eigenen acht. immer dunkel, ein zu heller wert wird angepasst"
   },
   "mc_theme_custom": {
     "message": "eigenes"
   },
   "mc_theme_code": {
-    "message": "themencode"
+    "message": "design-code"
   },
   "mc_theme_copy": {
     "message": "kopieren"
@@ -7912,7 +7912,7 @@
     "message": "einfügen"
   },
   "mc_theme_bad": {
-    "message": "kein themencode"
+    "message": "kein design-code"
   },
   "mc_theme_bg": {
     "message": "hintergrund"

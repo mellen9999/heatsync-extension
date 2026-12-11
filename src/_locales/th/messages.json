@@ -7903,7 +7903,7 @@
     "message": "กำหนดเอง"
   },
   "mc_theme_code": {
-    "message": "รหัสธีม"
+    "message": "โค้ดธีม"
   },
   "mc_theme_copy": {
     "message": "คัดลอก"
@@ -7912,7 +7912,7 @@
     "message": "วาง"
   },
   "mc_theme_bad": {
-    "message": "ไม่ใช่รหัสธีม"
+    "message": "ไม่ใช่โค้ดธีม"
   },
   "mc_theme_bg": {
     "message": "พื้นหลัง"

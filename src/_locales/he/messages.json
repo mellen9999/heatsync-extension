@@ -7903,7 +7903,7 @@
     "message": "מותאם אישית"
   },
   "mc_theme_code": {
-    "message": "קוד ערכה"
+    "message": "קוד ערכת נושא"
   },
   "mc_theme_copy": {
     "message": "העתק"
@@ -7912,7 +7912,7 @@
     "message": "הדבק"
   },
   "mc_theme_bad": {
-    "message": "זה לא קוד ערכה"
+    "message": "זה לא קוד ערכת נושא"
   },
   "mc_theme_bg": {
     "message": "רקע"

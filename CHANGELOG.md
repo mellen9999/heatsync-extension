@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.200] — 2026-12-11
+
+### fixed
+- **a twitch emote you can't use stays text on your own line** — it no longer turns into a pick or a seed when you send it.
+- **translations** — korean particles and register, polish plurals, turkish and chinese send-to-many punctuation, german lowercase, japanese wording.
+- **one word for theme and theme code** — the same wording across the extension, the site and the desktop app (german design, spanish, french, italian, hebrew, thai).
+
+### changed
+- **readme** — rewritten to the launch-ready shape.
+
 ## [1.7.199] — 2026-12-10
 
 ### added

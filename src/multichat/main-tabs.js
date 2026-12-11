@@ -225,7 +225,7 @@ async function _autoClaimSweep() {
       try {
         const r = await fetchChannelRewards(ch)
         if (r?.availableClaim && r.channelId) {
-          await claimCommunityPoints(r.availableClaim, r.channelId, ch)
+          await claimCommunityPoints(r.availableClaim, r.channelId)
         }
       } catch (_) {}
       if (i < channels.length - 1) await new Promise((res) => setTimeout(res, 2000))

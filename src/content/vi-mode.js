@@ -558,7 +558,7 @@
 
   let cheatsheetEl = null
 
-  function showCheatsheet(el) {
+  function showCheatsheet() {
     if (cheatsheetEl) {
       hideCheatsheet()
       return
@@ -1186,7 +1186,7 @@
 
     // ? — show vi cheatsheet
     if (key === '?') {
-      showCheatsheet(el)
+      showCheatsheet()
       return
     }
 

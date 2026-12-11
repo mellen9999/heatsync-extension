@@ -214,19 +214,6 @@ function tabReplyLegId(ch, rs) {
 }
 
 /**
- * How a status line names a leg: its platform, or `platform:channel` when the tab has two or more of that platform
- * (the platform alone would not say which).
- */
-function tabLegLabel(ch, leg) {
-  return tabLegList(ch).filter((l) => l.platform === leg.platform).length > 1
-    ? `${leg.platform}:${leg.channel}`
-    : leg.platform
-}
-
-/** the platform a leg id belongs to (`twitch:forsen` → `twitch`) */
-const tabLegPlatform = (id) => String(id).split(':', 1)[0]
-
-/**
  * A tab's send choice kept to the channels it is joined to now. A channel that leaves a tab takes its place in the
  * choice with it (back, it is a new channel, off until chosen); a choice with nothing left on is no choice.
  * @returns {Record<string, boolean>|undefined}

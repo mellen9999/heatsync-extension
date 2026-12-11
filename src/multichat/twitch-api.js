@@ -1852,7 +1852,7 @@ async function renderTwitchTab() {
 
   fetchChannelRewards(channel).then((rewardsResult) => {
     if (rewardsResult?.availableClaim && rewardsResult.channelId) {
-      claimCommunityPoints(rewardsResult.availableClaim, rewardsResult.channelId, channel)
+      claimCommunityPoints(rewardsResult.availableClaim, rewardsResult.channelId)
     }
     if (rewardsResult?.rewards?.length) {
       rewardsSlot.appendChild(renderRewards(rewardsResult.rewards, rewardsResult.balance, rewardsResult.channelId))
@@ -3357,7 +3357,7 @@ async function sendHighlightedTwitchMessage(channelId, message, nonce, replyPare
   }
 }
 
-async function claimCommunityPoints(claimId, channelId, channelLogin) {
+async function claimCommunityPoints(claimId, channelId) {
   const token = getTwitchAuthToken()
   if (!token) return false
   let claimed = false

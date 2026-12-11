@@ -71,7 +71,6 @@ function sfxCleanName(name) {
   const base = String(name || '')
     .split(/[\\/]/)
     .pop()
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: file names can carry control characters
   return (
     base
       .replace(/[\u0000-\u001f\u007f]/g, '')

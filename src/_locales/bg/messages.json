@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "този таб изпраща към няколко канала. alt+t избира един"
+  },
+  "mc_usercmd_title": {
+    "message": "твои команди"
+  },
+  "mc_usercmd_name": {
+    "message": "име"
+  },
+  "mc_usercmd_text": {
+    "message": "текст за изпращане"
+  },
+  "mc_usercmd_save": {
+    "message": "запази"
+  },
+  "mc_usercmd_remove": {
+    "message": "махни"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "име: 1-32 от a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "текст: 1-500 знака"
+  },
+  "mc_usercmd_full": {
+    "message": "лимитът е 200 команди"
+  },
+  "mc_usercmd_missing": {
+    "message": "тази команда иска дума, която липсва"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "става на нищо, прекалено дълго или на друга твоя команда"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} се пълнят с написаното; вградено име винаги печели"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ вече е команда",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "此标签会发送到多个频道。按 alt+t 选择一个"
+  },
+  "mc_usercmd_title": {
+    "message": "你的命令"
+  },
+  "mc_usercmd_name": {
+    "message": "名称"
+  },
+  "mc_usercmd_text": {
+    "message": "要发送的文字"
+  },
+  "mc_usercmd_save": {
+    "message": "保存"
+  },
+  "mc_usercmd_remove": {
+    "message": "移除"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "名称：a-z 0-9 _ - 共1-32个"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "文字：1-500个字符"
+  },
+  "mc_usercmd_full": {
+    "message": "上限200条命令"
+  },
+  "mc_usercmd_missing": {
+    "message": "命令缺了一个词"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "展开后为空、太长，或变成你的另一条命令"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} 会填入你输入的内容；内置名称始终优先"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ 已经是命令了",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

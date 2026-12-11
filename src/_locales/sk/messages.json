@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "táto karta posiela do viacerých kanálov. alt+t vyberie jeden"
+  },
+  "mc_usercmd_title": {
+    "message": "tvoje príkazy"
+  },
+  "mc_usercmd_name": {
+    "message": "názov"
+  },
+  "mc_usercmd_text": {
+    "message": "text na odoslanie"
+  },
+  "mc_usercmd_save": {
+    "message": "uložiť"
+  },
+  "mc_usercmd_remove": {
+    "message": "zmazať"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "názov: 1-32 z a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "text: 1-500 znakov"
+  },
+  "mc_usercmd_full": {
+    "message": "limit je 200 príkazov"
+  },
+  "mc_usercmd_missing": {
+    "message": "príkazu chýba slovo"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "vyjde prázdne, príliš dlhé alebo ako iný tvoj príkaz"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} sa doplnia z toho, čo napíšeš; vstavaný názov vždy vyhrá"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ už je príkaz",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -50,3 +50,27 @@
       background: var(--hs-bg);
       color: var(--hs-fg);
     }
+    /* your own slash commands (user-commands-ui.js): the list rows, then a name box, a text box and save. Text
+       boxes are 16px on touch (below that a phone zooms the page when one is focused). */
+    .hs-mc-uc-row .hs-mc-settings-btn { flex-shrink: 0; }
+    .hs-mc-uc-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--hs-muted); }
+    .hs-mc-uc-fields { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .hs-mc-uc-in {
+      font: inherit;
+      font-size: 13px;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
+      border-radius: 0;
+      padding: 2px 6px;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    .hs-mc-uc-in:focus { outline: none; background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-mc-uc-in::placeholder { color: var(--hs-muted); }
+    .hs-mc-uc-in:focus::placeholder { color: var(--hs-bg); }
+    .hs-mc-uc-name { flex: 0 1 9em; }
+    .hs-mc-uc-body { flex: 1 1 12em; }
+    .hs-mc-uc-hint { color: var(--hs-muted); font-size: 13px; }
+    .hs-mc-uc-err { color: var(--hs-danger); font-size: 13px; }
+    @media (pointer: coarse) { .hs-mc-uc-in { font-size: 16px; } }

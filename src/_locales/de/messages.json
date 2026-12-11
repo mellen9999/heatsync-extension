@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "dieser tab sendet an mehrere kanäle. alt+t wählt einen"
+  },
+  "mc_usercmd_title": {
+    "message": "deine befehle"
+  },
+  "mc_usercmd_name": {
+    "message": "name"
+  },
+  "mc_usercmd_text": {
+    "message": "text zum senden"
+  },
+  "mc_usercmd_save": {
+    "message": "speichern"
+  },
+  "mc_usercmd_remove": {
+    "message": "entfernen"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "name: 1-32 aus a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "text: 1-500 zeichen"
+  },
+  "mc_usercmd_full": {
+    "message": "limit sind 200 befehle"
+  },
+  "mc_usercmd_missing": {
+    "message": "dem befehl fehlt ein wort"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "wird leer, zu lang oder zu einem anderen deiner befehle"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} werden mit deiner eingabe gefüllt; ein eingebauter name gewinnt immer"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ ist schon ein befehl",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

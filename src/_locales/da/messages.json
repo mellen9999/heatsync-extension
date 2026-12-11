@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "denne fane sender til flere kanaler. alt+t vælger én"
+  },
+  "mc_usercmd_title": {
+    "message": "dine kommandoer"
+  },
+  "mc_usercmd_name": {
+    "message": "navn"
+  },
+  "mc_usercmd_text": {
+    "message": "tekst der sendes"
+  },
+  "mc_usercmd_save": {
+    "message": "gem"
+  },
+  "mc_usercmd_remove": {
+    "message": "fjern"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "navn: 1-32 af a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "tekst: 1-500 tegn"
+  },
+  "mc_usercmd_full": {
+    "message": "grænsen er 200 kommandoer"
+  },
+  "mc_usercmd_missing": {
+    "message": "kommandoen mangler et ord"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "bliver til intet, for langt eller til en anden af dine kommandoer"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} udfyldes af det du skriver; et indbygget navn vinder altid"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ er allerede en kommando",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

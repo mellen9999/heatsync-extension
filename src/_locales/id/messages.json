@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "tab ini mengirim ke beberapa kanal. alt+t memilih satu"
+  },
+  "mc_usercmd_title": {
+    "message": "perintahmu"
+  },
+  "mc_usercmd_name": {
+    "message": "nama"
+  },
+  "mc_usercmd_text": {
+    "message": "teks yang dikirim"
+  },
+  "mc_usercmd_save": {
+    "message": "simpan"
+  },
+  "mc_usercmd_remove": {
+    "message": "hapus"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nama: 1-32 dari a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "teks: 1-500 karakter"
+  },
+  "mc_usercmd_full": {
+    "message": "batasnya 200 perintah"
+  },
+  "mc_usercmd_missing": {
+    "message": "perintah ini kekurangan satu kata"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "hasilnya kosong, terlalu panjang, atau perintahmu yang lain"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} diisi dari yang kamu ketik; nama bawaan selalu menang"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ sudah jadi perintah",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

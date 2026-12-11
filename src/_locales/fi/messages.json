@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "tämä välilehti lähettää useille kanaville. alt+t valitsee yhden"
+  },
+  "mc_usercmd_title": {
+    "message": "omat komentosi"
+  },
+  "mc_usercmd_name": {
+    "message": "nimi"
+  },
+  "mc_usercmd_text": {
+    "message": "lähetettävä teksti"
+  },
+  "mc_usercmd_save": {
+    "message": "tallenna"
+  },
+  "mc_usercmd_remove": {
+    "message": "poista"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nimi: 1-32 merkkiä a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "teksti: 1-500 merkkiä"
+  },
+  "mc_usercmd_full": {
+    "message": "raja on 200 komentoa"
+  },
+  "mc_usercmd_missing": {
+    "message": "komennolta puuttuu sana"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "muuttuu tyhjäksi, liian pitkäksi tai toiseksi komennoksesi"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} täytetään kirjoittamallasi; sisäänrakennettu nimi voittaa aina"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ on jo komento",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

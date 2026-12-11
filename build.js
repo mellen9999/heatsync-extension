@@ -28,6 +28,7 @@ import { emoteLawSource, lawIsUsed, seasonsSource } from './scripts/lib/emote-la
 import { scopeSiteModule } from './scripts/lib/scope-site-module.mjs'
 import { tabLegsSource } from './scripts/lib/tab-legs-bundle.mjs'
 import { trackedFiles } from './scripts/lib/tracked-files.mjs'
+import { userCommandsSource } from './scripts/lib/user-commands-bundle.mjs'
 
 // Build stamp — swapped into bootstrap.js's '__HS_BUILD_STAMP__' literal so
 // every hs_diag_ring boot event names the code it ran. Needed because a tab
@@ -1014,6 +1015,7 @@ const MULTICHAT_MODULES = [
   'whispers.js',
   'cross-follow.js',
   'sent-history.js',
+  'user-commands.js',
   'composer-attrs.js',
   'page-bg.js',
   'theme.js',
@@ -1055,6 +1057,7 @@ const MULTICHAT_MODULES = [
   'send-mark.js',
   'follow-event-hide.js',
   'settings-ui.js',
+  'user-commands-ui.js',
   'filter-rules-ui.js',
   'sound-ui.js',
   'theme-ui.js',
@@ -1192,6 +1195,10 @@ function readMultichatModules() {
   // The channels a tab holds (shared/tab-legs.ts, a byte copy of the site's) as one namespace: the legs of a tab, the
   // canonical `more`, the /m/ link's extra segments. tab-legs.js, layout-link.js and the send read it.
   combined += `\n// --- shared/tab-legs.ts ---\n${tabLegsSource(__dirname)}\n`
+
+  // Your own slash commands (shared/user-commands.ts, a byte copy of the site's) as one namespace: the name and size
+  // rules, the {1} {2+} {input} {channel} {user} expansion, the loop refusal. user-commands.js reads it.
+  combined += `\n// --- shared/user-commands.ts ---\n${userCommandsSource(__dirname)}\n`
 
   // What a stream event says and which stored ones a reload brings back
   // (scripts/sync-site-copies.sh mirror of client/utils/stream-event-text.js).

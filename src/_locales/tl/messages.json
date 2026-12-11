@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "ang tab na ito ay nagpapadala sa ilang channel. pinipili ng alt+t ang isa"
+  },
+  "mc_usercmd_title": {
+    "message": "mga command mo"
+  },
+  "mc_usercmd_name": {
+    "message": "pangalan"
+  },
+  "mc_usercmd_text": {
+    "message": "tekstong ipapadala"
+  },
+  "mc_usercmd_save": {
+    "message": "i-save"
+  },
+  "mc_usercmd_remove": {
+    "message": "alisin"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "pangalan: 1-32 mula sa a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "teksto: 1-500 karakter"
+  },
+  "mc_usercmd_full": {
+    "message": "200 command ang limit"
+  },
+  "mc_usercmd_missing": {
+    "message": "may kulang na salita ang command"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "nagiging walang laman, masyadong mahaba, o ibang command mo"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} napupunan ng tina-type mo; laging panalo ang built-in na pangalan"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ ay command na",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

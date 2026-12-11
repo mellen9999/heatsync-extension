@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "această filă trimite către mai multe canale. alt+t alege unul"
+  },
+  "mc_usercmd_title": {
+    "message": "comenzile tale"
+  },
+  "mc_usercmd_name": {
+    "message": "nume"
+  },
+  "mc_usercmd_text": {
+    "message": "text de trimis"
+  },
+  "mc_usercmd_save": {
+    "message": "salvează"
+  },
+  "mc_usercmd_remove": {
+    "message": "șterge"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nume: 1-32 din a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "text: 1-500 caractere"
+  },
+  "mc_usercmd_full": {
+    "message": "limita este 200 de comenzi"
+  },
+  "mc_usercmd_missing": {
+    "message": "comenzii îi lipsește un cuvânt"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "devine gol, prea lung sau altă comandă de-a ta"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} se completează cu ce scrii; un nume încorporat câștigă mereu"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ este deja o comandă",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

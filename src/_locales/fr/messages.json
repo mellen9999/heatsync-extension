@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "cet onglet envoie vers plusieurs chaînes. alt+t en choisit une"
+  },
+  "mc_usercmd_title": {
+    "message": "tes commandes"
+  },
+  "mc_usercmd_name": {
+    "message": "nom"
+  },
+  "mc_usercmd_text": {
+    "message": "texte à envoyer"
+  },
+  "mc_usercmd_save": {
+    "message": "enregistrer"
+  },
+  "mc_usercmd_remove": {
+    "message": "retirer"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nom : 1-32 parmi a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "texte : 1-500 caractères"
+  },
+  "mc_usercmd_full": {
+    "message": "la limite est de 200 commandes"
+  },
+  "mc_usercmd_missing": {
+    "message": "il manque un mot à la commande"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "donne un texte vide, trop long, ou une autre de tes commandes"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} se remplissent avec ce que tu tapes ; un nom intégré gagne toujours"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ est déjà une commande",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

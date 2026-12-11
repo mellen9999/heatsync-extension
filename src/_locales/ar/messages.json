@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "هذا التبويب يرسل إلى عدة قنوات. اضغط alt+t لاختيار واحدة"
+  },
+  "mc_usercmd_title": {
+    "message": "أوامرك"
+  },
+  "mc_usercmd_name": {
+    "message": "الاسم"
+  },
+  "mc_usercmd_text": {
+    "message": "النص المُرسل"
+  },
+  "mc_usercmd_save": {
+    "message": "حفظ"
+  },
+  "mc_usercmd_remove": {
+    "message": "إزالة"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "الاسم: ‏١-٣٢ من a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "النص: ‏١-٥٠٠ حرف"
+  },
+  "mc_usercmd_full": {
+    "message": "الحد الأقصى ٢٠٠ أمر"
+  },
+  "mc_usercmd_missing": {
+    "message": "هذا الأمر يحتاج كلمة نسيتها"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "يتحول إلى لا شيء أو طويل جدًا أو إلى أمر آخر من أوامرك"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} تُملأ بما تكتبه؛ اسم الأمر المدمج يفوز دائمًا"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ أمر موجود بالفعل",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

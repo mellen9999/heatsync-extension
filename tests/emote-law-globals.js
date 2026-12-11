@@ -6,12 +6,15 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { emoteLawSource, LAW_GLOBAL } from '../scripts/lib/emote-law-bundle.mjs'
 import { LEGS_GLOBAL, tabLegsSource } from '../scripts/lib/tab-legs-bundle.mjs'
+import { USER_CMDS_GLOBAL, userCommandsSource } from '../scripts/lib/user-commands-bundle.mjs'
 
 const ROOT = join(import.meta.dir, '..')
 const READ = readFileSync(join(ROOT, 'src', 'multichat', 'emote-law-read.js'), 'utf8')
 
 // the channels a tab holds (shared/tab-legs.ts), the global tab-legs.js and layout-link.js read
 globalThis[LEGS_GLOBAL] = new Function(`${tabLegsSource(ROOT)}\nreturn ${LEGS_GLOBAL}`)()
+// your own slash commands (shared/user-commands.ts), the global user-commands.js reads
+globalThis[USER_CMDS_GLOBAL] = new Function(`${userCommandsSource(ROOT)}\nreturn ${USER_CMDS_GLOBAL}`)()
 
 globalThis[LAW_GLOBAL] = new Function(`${emoteLawSource(ROOT)}\nreturn ${LAW_GLOBAL}`)()
 const { lawReadCtx, lawReadWord } = new Function(LAW_GLOBAL, `${READ}\nreturn { lawReadCtx, lawReadWord }`)(

@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "tab này gửi tới nhiều kênh. alt+t chọn một kênh"
+  },
+  "mc_usercmd_title": {
+    "message": "lệnh của bạn"
+  },
+  "mc_usercmd_name": {
+    "message": "tên"
+  },
+  "mc_usercmd_text": {
+    "message": "nội dung gửi"
+  },
+  "mc_usercmd_save": {
+    "message": "lưu"
+  },
+  "mc_usercmd_remove": {
+    "message": "xóa"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "tên: 1-32 trong a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "nội dung: 1-500 ký tự"
+  },
+  "mc_usercmd_full": {
+    "message": "tối đa 200 lệnh"
+  },
+  "mc_usercmd_missing": {
+    "message": "lệnh này thiếu một từ"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "ra rỗng, quá dài, hoặc thành lệnh khác của bạn"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} được điền bằng điều bạn gõ; tên có sẵn luôn thắng"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ đã là một lệnh",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "αυτή η καρτέλα στέλνει σε πολλά κανάλια. το alt+t επιλέγει ένα"
+  },
+  "mc_usercmd_title": {
+    "message": "οι εντολές σου"
+  },
+  "mc_usercmd_name": {
+    "message": "όνομα"
+  },
+  "mc_usercmd_text": {
+    "message": "κείμενο προς αποστολή"
+  },
+  "mc_usercmd_save": {
+    "message": "αποθήκευση"
+  },
+  "mc_usercmd_remove": {
+    "message": "αφαίρεση"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "όνομα: 1-32 από a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "κείμενο: 1-500 χαρακτήρες"
+  },
+  "mc_usercmd_full": {
+    "message": "το όριο είναι 200 εντολές"
+  },
+  "mc_usercmd_missing": {
+    "message": "η εντολή θέλει μια λέξη που λείπει"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "γίνεται κενό, πολύ μεγάλο ή άλλη δική σου εντολή"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} συμπληρώνονται από ό,τι γράφεις· το ενσωματωμένο όνομα κερδίζει πάντα"
+  },
+  "mc_usercmd_taken": {
+    "message": "το $NAME$ είναι ήδη εντολή",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

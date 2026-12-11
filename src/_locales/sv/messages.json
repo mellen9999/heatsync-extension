@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "den här fliken skickar till flera kanaler. alt+t väljer en"
+  },
+  "mc_usercmd_title": {
+    "message": "dina kommandon"
+  },
+  "mc_usercmd_name": {
+    "message": "namn"
+  },
+  "mc_usercmd_text": {
+    "message": "text att skicka"
+  },
+  "mc_usercmd_save": {
+    "message": "spara"
+  },
+  "mc_usercmd_remove": {
+    "message": "ta bort"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "namn: 1-32 av a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "text: 1-500 tecken"
+  },
+  "mc_usercmd_full": {
+    "message": "gränsen är 200 kommandon"
+  },
+  "mc_usercmd_missing": {
+    "message": "kommandot saknar ett ord"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "blir tomt, för långt eller ett annat av dina kommandon"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} fylls i av det du skriver; ett inbyggt namn vinner alltid"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ är redan ett kommando",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

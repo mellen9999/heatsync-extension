@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "ця вкладка шле в кілька каналів. alt+t вибирає один"
+  },
+  "mc_usercmd_title": {
+    "message": "твої команди"
+  },
+  "mc_usercmd_name": {
+    "message": "ім’я"
+  },
+  "mc_usercmd_text": {
+    "message": "текст для надсилання"
+  },
+  "mc_usercmd_save": {
+    "message": "зберегти"
+  },
+  "mc_usercmd_remove": {
+    "message": "прибрати"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "ім’я: 1-32 з a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "текст: 1-500 символів"
+  },
+  "mc_usercmd_full": {
+    "message": "ліміт — 200 команд"
+  },
+  "mc_usercmd_missing": {
+    "message": "у команді бракує слова"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "виходить порожньо, задовго або інша твоя команда"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} підставляються з набраного; вбудоване ім’я завжди головніше"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ вже команда",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

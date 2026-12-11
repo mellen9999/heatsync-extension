@@ -508,7 +508,9 @@ function _regSections(cat, only) {
         counts +
         '</div>' +
         (fold ? '' : s.rows.map((r) => r.html).join('')) +
-        '</div>'
+        '</div>' +
+        // your own slash commands (user-commands-ui.js) sit right under the input section they belong to
+        (cat === 'chat' && s.id === 'input' ? ucGroupHtml() : '')
       )
     })
     .join('')
@@ -594,6 +596,20 @@ function _renderSearchResults() {
       clearRow.html +
       '</div>'
   }
+  // your own slash commands: the block is a form, so a hit jumps to it rather than drawing it twice
+  total += 1
+  if (_rowMatches(_UC_HAY, tokens)) {
+    count += 1
+    html +=
+      '<div class="hs-mc-settings-group">' +
+      '<div class="hs-mc-set-search-hdr" data-set-jump="chat|usercmds">' +
+      escapeHtml(`${_setCatLabel('chat')} · ${t('mc_usercmd_title')}`) +
+      '</div>' +
+      '<div class="hs-mc-setting-row hs-mc-setting-note">' +
+      escapeHtml(t('mc_usercmd_hint')) +
+      '</div>' +
+      '</div>'
+  }
   if (!count)
     html =
       '<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg)">' +
@@ -603,6 +619,9 @@ function _renderSearchResults() {
 }
 
 // ── hand-rendered islands ────────────────────────────────────────────
+
+// what a search for your own slash commands looks for (the block itself is user-commands-ui.js)
+const _UC_HAY = 'your own slash commands custom shortcuts macros text expansion command name chat input'
 
 function _renderMutedGroup() {
   return (
@@ -1112,6 +1131,7 @@ function _setRowDef(row) {
   return _SETTINGS_BY_KEY.get(key)
 }
 function _setRowActivate(row) {
+  if (ucRowKey(row, 'Enter')) return // a listed command of yours: load it into the form
   const pill = row.querySelector('button.hs-mc-toggle-pill[data-set-key]')
   if (pill) {
     pill.click()
@@ -1262,6 +1282,10 @@ function _bindSettingsKeyboard() {
       if ((k === 'Enter' || k === ' ') && idx >= 0) {
         e.preventDefault()
         _setRowActivate(rows[idx])
+        return
+      }
+      if (k === 'Delete' && idx >= 0 && ucRowKey(rows[idx], k)) {
+        e.preventDefault()
         return
       }
       if (k === 'Backspace' && idx >= 0) {
@@ -1475,6 +1499,13 @@ function renderSettingsTab() {
       return
     }
 
+    // Your own slash commands (save / edit / remove) — data-uc-action
+    var ucEl = e.target.closest('[data-uc-action]')
+    if (ucEl) {
+      ucHandleAction(ucEl)
+      return
+    }
+
     // Chat sound file controls (@mention sound row) — data-sfx-action
     var sfxEl = e.target.closest('[data-sfx-action]')
     if (sfxEl) {
@@ -1614,6 +1645,7 @@ function renderSettingsTab() {
   msgsEl.addEventListener('change', msgsEl._hsSettingsChange)
 
   frBindForm(msgsEl) // filter-rules-ui.js: the rule form's input / change / keydown
+  ucBind(msgsEl) // user-commands-ui.js: the commands form's input / keydown
 
   _bindSettingsKeyboard()
 

@@ -8152,5 +8152,46 @@
   },
   "mc_slash_leg_many": {
     "message": "this tab sends to several channels. alt+t picks one"
+  },
+  "mc_usercmd_title": {
+    "message": "your commands"
+  },
+  "mc_usercmd_name": {
+    "message": "name"
+  },
+  "mc_usercmd_text": {
+    "message": "text to send"
+  },
+  "mc_usercmd_save": {
+    "message": "save"
+  },
+  "mc_usercmd_remove": {
+    "message": "remove"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "name: 1-32 of a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "text: 1-500 characters"
+  },
+  "mc_usercmd_full": {
+    "message": "200 commands is the limit"
+  },
+  "mc_usercmd_missing": {
+    "message": "this command needs a word you left out"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "that expands to nothing, or too long, or to another of your commands"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} fill in what you type; a built-in name always wins"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ is already a command",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "ta karta wysyła do kilku kanałów. alt+t wybiera jeden"
+  },
+  "mc_usercmd_title": {
+    "message": "twoje komendy"
+  },
+  "mc_usercmd_name": {
+    "message": "nazwa"
+  },
+  "mc_usercmd_text": {
+    "message": "tekst do wysłania"
+  },
+  "mc_usercmd_save": {
+    "message": "zapisz"
+  },
+  "mc_usercmd_remove": {
+    "message": "usuń"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nazwa: 1-32 z a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "tekst: 1-500 znaków"
+  },
+  "mc_usercmd_full": {
+    "message": "limit to 200 komend"
+  },
+  "mc_usercmd_missing": {
+    "message": "w komendzie brakuje słowa"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "wychodzi pusty, za długi albo to inna twoja komenda"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} wypełniają się tym, co wpiszesz; wbudowana nazwa zawsze wygrywa"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ to już komenda",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

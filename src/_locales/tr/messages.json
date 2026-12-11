@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "bu sekme birden çok kanala gönderiyor. alt+t birini seçer"
+  },
+  "mc_usercmd_title": {
+    "message": "komutların"
+  },
+  "mc_usercmd_name": {
+    "message": "ad"
+  },
+  "mc_usercmd_text": {
+    "message": "gönderilecek metin"
+  },
+  "mc_usercmd_save": {
+    "message": "kaydet"
+  },
+  "mc_usercmd_remove": {
+    "message": "kaldır"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "ad: a-z 0-9 _ - ile 1-32"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "metin: 1-500 karakter"
+  },
+  "mc_usercmd_full": {
+    "message": "sınır 200 komut"
+  },
+  "mc_usercmd_missing": {
+    "message": "komutta eksik bir kelime var"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "boş, çok uzun ya da başka bir komutun olur"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} yazdığınla dolar; yerleşik ad her zaman kazanır"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ zaten bir komut",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

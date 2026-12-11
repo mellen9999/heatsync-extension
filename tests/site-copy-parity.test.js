@@ -75,6 +75,7 @@ const FILES = [
   ['shared/tab-legs.vectors.json', 'shared/tab-legs.vectors.json'],
   ['shared/tab-legs.vectors.history', 'shared/tab-legs.vectors.history'],
   ['shared/emote-ticket.vectors.json', 'shared/emote-ticket.vectors.json'],
+  ['shared/user-commands.ts', 'shared/user-commands.ts'],
   ['shared/theme.js', 'shared/theme.js'],
   ['shared/themes.vectors.json', 'shared/themes.vectors.json'],
   ['shared/themes.vectors.history', 'shared/themes.vectors.history'],

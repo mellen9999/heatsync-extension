@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "แท็บนี้ส่งไปหลายช่อง กด alt+t เพื่อเลือกหนึ่งช่อง"
+  },
+  "mc_usercmd_title": {
+    "message": "คำสั่งของคุณ"
+  },
+  "mc_usercmd_name": {
+    "message": "ชื่อ"
+  },
+  "mc_usercmd_text": {
+    "message": "ข้อความที่จะส่ง"
+  },
+  "mc_usercmd_save": {
+    "message": "บันทึก"
+  },
+  "mc_usercmd_remove": {
+    "message": "ลบ"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "ชื่อ: 1-32 ตัวจาก a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "ข้อความ: 1-500 ตัวอักษร"
+  },
+  "mc_usercmd_full": {
+    "message": "จำกัด 200 คำสั่ง"
+  },
+  "mc_usercmd_missing": {
+    "message": "คำสั่งนี้ขาดคำที่ต้องใส่"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "ผลลัพธ์ว่าง ยาวเกินไป หรือเป็นคำสั่งอื่นของคุณ"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} ถูกเติมด้วยสิ่งที่คุณพิมพ์ ชื่อที่มีในระบบชนะเสมอ"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ เป็นคำสั่งอยู่แล้ว",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

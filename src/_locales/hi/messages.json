@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "यह टैब कई चैनलों पर भेजता है। alt+t से एक चुनें"
+  },
+  "mc_usercmd_title": {
+    "message": "तुम्हारे कमांड"
+  },
+  "mc_usercmd_name": {
+    "message": "नाम"
+  },
+  "mc_usercmd_text": {
+    "message": "भेजने का टेक्स्ट"
+  },
+  "mc_usercmd_save": {
+    "message": "सहेजो"
+  },
+  "mc_usercmd_remove": {
+    "message": "हटाओ"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "नाम: a-z 0-9 _ - में से 1-32"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "टेक्स्ट: 1-500 अक्षर"
+  },
+  "mc_usercmd_full": {
+    "message": "सीमा 200 कमांड है"
+  },
+  "mc_usercmd_missing": {
+    "message": "कमांड में एक शब्द छूट गया है"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "खाली, बहुत लंबा, या तुम्हारा कोई और कमांड बन रहा है"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} तुम्हारे लिखे से भरते हैं; बिल्ट-इन नाम हमेशा जीतता है"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ पहले से एक कमांड है",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

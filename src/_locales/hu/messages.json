@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "ez a fül több csatornára küld. az alt+t kiválaszt egyet"
+  },
+  "mc_usercmd_title": {
+    "message": "saját parancsaid"
+  },
+  "mc_usercmd_name": {
+    "message": "név"
+  },
+  "mc_usercmd_text": {
+    "message": "elküldendő szöveg"
+  },
+  "mc_usercmd_save": {
+    "message": "mentés"
+  },
+  "mc_usercmd_remove": {
+    "message": "törlés"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "név: 1-32 a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "szöveg: 1-500 karakter"
+  },
+  "mc_usercmd_full": {
+    "message": "a határ 200 parancs"
+  },
+  "mc_usercmd_missing": {
+    "message": "a parancsból hiányzik egy szó"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "üres lesz, túl hosszú, vagy egy másik saját parancsod"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} a beírtaddal töltődik ki; a beépített név mindig nyer"
+  },
+  "mc_usercmd_taken": {
+    "message": "a $NAME$ már parancs",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

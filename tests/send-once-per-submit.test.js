@@ -93,6 +93,7 @@ function rig({
     quoteState: null,
     getInputText: () => input.value,
     convertEmojiShortcodes: (s) => s,
+    hsUserCmdSend: () => null, // none of your own commands in this rig
     autoAddInputEmotes: () => null,
     currentTab: channel.id,
     tabAcceptsInput: () => true,
@@ -202,6 +203,67 @@ describe('one submit, one message per platform', () => {
     await flush()
     expect(r.tracked).toEqual(['send-1'])
     expect(r.tagged).toEqual([['hello', 'send-1']])
+  })
+})
+
+describe('your own commands at the send', () => {
+  const asked = []
+  const rigOwn = (own) => {
+    asked.length = 0
+    const r = rig()
+    r.scope.hsUserCmdSend = (text) => {
+      asked.push(text)
+      return own
+    }
+    r.scope.beginCmdReceipt = (text) => ({ text })
+    r.scope.settleCmdReceipt = (rec, ok, reason) => asked.push(['row', rec.text, ok, reason])
+    r.scope.runSlashCommandWithReceipt = async () => {
+      asked.push('router')
+      return false
+    }
+    r.scope.handleSlashCommand = () => false
+    return r
+  }
+
+  test('an expansion is the line that goes out, and the router never sees the typed command', async () => {
+    const r = rigOwn('good game hello')
+    await r.submit('/gg hello')
+    await flush()
+    expect(r.wire.twitch).toEqual(['good game hello'])
+    expect(asked).toEqual(['/gg hello'])
+  })
+
+  test('an expansion that starts a command word is refused with a row, never sent', async () => {
+    const r = rigOwn('/ban someone')
+    await r.submit('/oops')
+    await flush()
+    expect(total(r.wire)).toBe('0/0/0')
+    expect(asked.some((a) => a[0] === 'row' && a[2] === false)).toBe(true)
+    expect(r.toasts.length).toBe(1)
+  })
+
+  test('an expansion of /me keeps its action form', async () => {
+    const r = rigOwn('/me waves')
+    await r.submit('/wave')
+    await flush()
+    expect(total(r.wire)).toBe('1/1/1')
+    expect(r.wire.twitch[0]).toContain('waves')
+    expect(r.wire.twitch[0]).not.toBe('/me waves')
+  })
+
+  test('a refused line of yours sends nothing and keeps the box', async () => {
+    const r = rigOwn(false)
+    await r.submit('/gg')
+    await flush()
+    expect(total(r.wire)).toBe('0/0/0')
+    expect(r.input.value).toBe('/gg')
+  })
+
+  test('a line that is not yours goes to the router as before', async () => {
+    const r = rigOwn(null)
+    await r.submit('/follow x')
+    await flush()
+    expect(asked).toContain('router')
   })
 })
 

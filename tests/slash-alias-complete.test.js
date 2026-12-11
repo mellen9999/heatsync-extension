@@ -32,6 +32,7 @@ const matchSlashCommands = new Function(
   'SLASH_ALIASES',
   'currentTabPlatforms',
   'slashAvailableOn',
+  'hsUserCmdSuggest',
   `${matcherSrc}\nreturn matchSlashCommands`,
 )(
   () => '',
@@ -39,6 +40,7 @@ const matchSlashCommands = new Function(
   slashAliasMap('ext'),
   () => null,
   slashAvailableOn,
+  () => [], // your own commands: none in this rig (tests/user-commands.test.js drives them)
 )
 
 describe('matchSlashCommands resolves aliases', () => {

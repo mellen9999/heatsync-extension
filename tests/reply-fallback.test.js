@@ -76,6 +76,7 @@ function rig(o = {}) {
       scope.replyState = null
     },
     rememberOwnReply: () => {},
+    hsUserCmdSend: () => null, // none of your own commands in this rig
     runSlashCommandWithReceipt: async () => false,
     handleSlashCommand: () => false,
     wysiwygEnabled: false,

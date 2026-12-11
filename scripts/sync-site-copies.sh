@@ -100,6 +100,11 @@
 # shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
 # runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
+# shared/user-commands.ts is your own slash commands (`/gg` → `good game {1}`): the one rule for names, sizes, the
+# {1} {2+} {input} {channel} {user} placeholders and the loop / length refusals. build.js bundles it as `hsUserCmds`
+# (scripts/lib/user-commands-bundle.mjs) and src/multichat/user-commands.js asks it, so a command written on the site
+# expands to the same line here; tests/user-commands-rules.test.js runs the rule's own cases against that bundle.
+#
 # shared/theme.js is the colour theme engine (eight slots in, every derived colour out, the dark clamp, the hs1: code):
 # build.js embeds it in the multichat bundle as `hsTheme` (scopeSiteModule), and tests/theme-vectors.test.js runs
 # shared/themes.vectors.json against that same text. A hand-made second engine is how a theme would clamp or derive
@@ -152,6 +157,7 @@ for pair in \
   shared/tab-legs.vectors.json:shared/tab-legs.vectors.json \
   shared/tab-legs.vectors.history:shared/tab-legs.vectors.history \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
+  shared/user-commands.ts:shared/user-commands.ts \
   shared/theme.js:shared/theme.js \
   shared/themes.vectors.json:shared/themes.vectors.json \
   shared/themes.vectors.history:shared/themes.vectors.history \

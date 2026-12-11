@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "이 탭은 여러 채널로 보냅니다. alt+t 로 하나를 고르세요"
+  },
+  "mc_usercmd_title": {
+    "message": "내 명령어"
+  },
+  "mc_usercmd_name": {
+    "message": "이름"
+  },
+  "mc_usercmd_text": {
+    "message": "보낼 글"
+  },
+  "mc_usercmd_save": {
+    "message": "저장"
+  },
+  "mc_usercmd_remove": {
+    "message": "삭제"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "이름: a-z 0-9 _ - 1-32자"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "글: 1-500자"
+  },
+  "mc_usercmd_full": {
+    "message": "한도는 명령어 200개"
+  },
+  "mc_usercmd_missing": {
+    "message": "명령어에 빠진 단어가 있어요"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "비거나 너무 길거나 다른 내 명령어가 돼요"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} 는 입력한 말로 채워져요. 기본 명령어 이름이 항상 우선"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ 은(는) 이미 명령어예요",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

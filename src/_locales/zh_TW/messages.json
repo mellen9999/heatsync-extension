@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "此分頁會傳送到多個頻道。按 alt+t 選擇一個"
+  },
+  "mc_usercmd_title": {
+    "message": "你的指令"
+  },
+  "mc_usercmd_name": {
+    "message": "名稱"
+  },
+  "mc_usercmd_text": {
+    "message": "要傳送的文字"
+  },
+  "mc_usercmd_save": {
+    "message": "儲存"
+  },
+  "mc_usercmd_remove": {
+    "message": "移除"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "名稱：a-z 0-9 _ - 共1-32個"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "文字：1-500個字元"
+  },
+  "mc_usercmd_full": {
+    "message": "上限200條指令"
+  },
+  "mc_usercmd_missing": {
+    "message": "指令缺了一個詞"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "展開後為空、太長，或變成你的另一條指令"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} 會填入你輸入的內容；內建名稱一律優先"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ 已經是指令了",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "dit tabblad verstuurt naar meerdere kanalen. alt+t kiest er een"
+  },
+  "mc_usercmd_title": {
+    "message": "je eigen commando’s"
+  },
+  "mc_usercmd_name": {
+    "message": "naam"
+  },
+  "mc_usercmd_text": {
+    "message": "tekst om te sturen"
+  },
+  "mc_usercmd_save": {
+    "message": "opslaan"
+  },
+  "mc_usercmd_remove": {
+    "message": "verwijderen"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "naam: 1-32 van a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "tekst: 1-500 tekens"
+  },
+  "mc_usercmd_full": {
+    "message": "de grens is 200 commando’s"
+  },
+  "mc_usercmd_missing": {
+    "message": "het commando mist een woord"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "wordt leeg, te lang of een ander commando van jou"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} worden gevuld met wat je typt; een ingebouwde naam wint altijd"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ is al een commando",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

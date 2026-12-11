@@ -256,6 +256,7 @@
   "mc_twapi_tab_events": ["de", "nl"],
   "mc_twapi_votes_many": ["fr"],
   "mc_twapi_votes_one": ["fr"],
+  "mc_usercmd_name": ["de"],
   "mc_username_placeholder": ["id", "tl"],
   "popup_fb_bug": ["de", "el", "es", "fr", "id", "it", "nl", "pt_BR", "pt_PT", "ro", "tl", "zh_CN", "zh_TW"],
   "popup_fb_feedback": ["da", "de", "el", "it", "nl", "pt_BR", "pt_PT", "ro", "sv", "tl"],

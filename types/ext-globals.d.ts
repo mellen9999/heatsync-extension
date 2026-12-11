@@ -15,6 +15,8 @@ declare const HS: any
 declare const hsChatGifs: any
 // scripts/lib/tab-legs-bundle.mjs: the channels a tab holds (shared/tab-legs.ts) as one global in the multichat bundle
 declare const hsTabLegs: any
+// scripts/lib/user-commands-bundle.mjs: your own slash commands (shared/user-commands.ts) as one global in the multichat bundle
+declare const hsUserCmds: any
 
 // irc.js: asks the worker to hold / drop one more room (not exported there, a bare name in the bundle)
 declare function joinExtraChannel(platform: string, channel: string, opts?: { scoped?: boolean }): void

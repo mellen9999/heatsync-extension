@@ -3679,7 +3679,7 @@ function handleInputKeydownInner(e, input) {
     // Independent, direct lookup here so slash Tab-complete can't regress to
     // emote insertion again regardless of that dropdown's internal state.
     const _slashTabText = getInputText()
-    const _slashTabM = _slashTabText.match(/^\/([a-z?]*)$/i)
+    const _slashTabM = _slashTabText.match(SLASH_WORD_RE)
     if (_slashTabM) {
       const _slashTabQ = _slashTabM[1].toLowerCase()
       const _slashTabMatches = matchSlashCommands(_slashTabQ)
@@ -6375,7 +6375,8 @@ function matchSlashCommands(q) {
   const tabPlatforms = currentTabPlatforms()
   const avail = (c) => slashAvailableOn(c, tabPlatforms)
   const byCmd = SLASH_COMMANDS.filter((c) => c.cmd.startsWith(q) && avail(c))
-  if (!q) return byCmd
+  const own = hsUserCmdSuggest(q) // your own commands come after the built-ins
+  if (!q) return [...byCmd, ...own]
   const seen = new Set(byCmd.map((c) => c.cmd))
   const viaAlias = []
   for (const [alias, target] of Object.entries(SLASH_ALIASES)) {
@@ -6387,12 +6388,12 @@ function matchSlashCommands(q) {
       seen.add(target)
     }
   }
-  return [...byCmd, ...viaAlias]
+  return [...byCmd, ...viaAlias, ...own]
 }
 
 function checkSlashAutocomplete(precomputedText) {
   const text = typeof precomputedText === 'string' ? precomputedText : getInputText() || ''
-  const m = text.match(/^\/([a-z?]*)$/i)
+  const m = text.match(SLASH_WORD_RE)
   if (!m) {
     hideSlashDropdown()
     return
@@ -6430,7 +6431,7 @@ function showSlashDropdown(matches, idx) {
     args.textContent = c.args ? ` ${c.args}` : ''
     const desc = document.createElement('span')
     desc.className = 'hs-mc-slash-desc'
-    desc.textContent = slashDesc(c)
+    desc.textContent = c.user ? c.desc : slashDesc(c)
     row.appendChild(name)
     row.appendChild(args)
     row.appendChild(desc)
@@ -8546,9 +8547,15 @@ async function sendMessage(retry) {
     // (an unguarded ReferenceError once made /highlight fail with no toast, no
     // send). Surface it and stop — passing the raw "/cmd" through to the
     // platform as literal text would be worse.
+    // Your own commands first (user-commands.js): null = not one of yours, false = refused (row and toast said why,
+    // the box keeps what was typed), a string = its expansion, which is plain text from here: one that starts a
+    // command word is refused below like typed text.
+    const own = hsUserCmdSend(text, input)
+    if (own === false) return
+    if (own !== null) text = own
     let result
     try {
-      result = await runSlashCommandWithReceipt(text, () => handleSlashCommand(text, input))
+      if (own === null) result = await runSlashCommandWithReceipt(text, () => handleSlashCommand(text, input))
     } catch (e) {
       console.error('[hs] slash command threw:', e?.message || e)
       showToast(

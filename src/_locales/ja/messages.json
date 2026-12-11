@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "このタブは複数のチャンネルに送信します。alt+t で1つ選択"
+  },
+  "mc_usercmd_title": {
+    "message": "自分のコマンド"
+  },
+  "mc_usercmd_name": {
+    "message": "名前"
+  },
+  "mc_usercmd_text": {
+    "message": "送る文"
+  },
+  "mc_usercmd_save": {
+    "message": "保存"
+  },
+  "mc_usercmd_remove": {
+    "message": "削除"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "名前: a-z 0-9 _ - で1-32文字"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "文: 1-500文字"
+  },
+  "mc_usercmd_full": {
+    "message": "上限は200個"
+  },
+  "mc_usercmd_missing": {
+    "message": "コマンドに足りない語があります"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "空、長すぎ、または別の自分のコマンドになります"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} は入力で埋まる。組み込みの名前が常に優先"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ はすでにコマンドです",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "tab ini menghantar ke beberapa saluran. alt+t memilih satu"
+  },
+  "mc_usercmd_title": {
+    "message": "arahanmu"
+  },
+  "mc_usercmd_name": {
+    "message": "nama"
+  },
+  "mc_usercmd_text": {
+    "message": "teks untuk dihantar"
+  },
+  "mc_usercmd_save": {
+    "message": "simpan"
+  },
+  "mc_usercmd_remove": {
+    "message": "buang"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nama: 1-32 daripada a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "teks: 1-500 aksara"
+  },
+  "mc_usercmd_full": {
+    "message": "had ialah 200 arahan"
+  },
+  "mc_usercmd_missing": {
+    "message": "arahan ini kekurangan satu perkataan"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "jadi kosong, terlalu panjang, atau arahanmu yang lain"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} diisi daripada yang kamu taip; nama terbina dalam sentiasa menang"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ sudah menjadi arahan",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

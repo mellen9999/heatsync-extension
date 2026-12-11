@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "הלשונית הזו שולחת לכמה ערוצים. alt+t בוחר אחד"
+  },
+  "mc_usercmd_title": {
+    "message": "הפקודות שלך"
+  },
+  "mc_usercmd_name": {
+    "message": "שם"
+  },
+  "mc_usercmd_text": {
+    "message": "טקסט לשליחה"
+  },
+  "mc_usercmd_save": {
+    "message": "שמור"
+  },
+  "mc_usercmd_remove": {
+    "message": "הסר"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "שם: 1-32 מתוך a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "טקסט: 1-500 תווים"
+  },
+  "mc_usercmd_full": {
+    "message": "המגבלה היא 200 פקודות"
+  },
+  "mc_usercmd_missing": {
+    "message": "לפקודה חסרה מילה"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "מתרחב לכלום, ארוך מדי, או לפקודה אחרת שלך"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} מתמלאים ממה שאתה כותב; שם מובנה תמיד מנצח"
+  },
+  "mc_usercmd_taken": {
+    "message": "‏$NAME$ כבר קיימת כפקודה",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

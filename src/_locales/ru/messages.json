@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "эта вкладка шлёт в несколько каналов. alt+t выбирает один"
+  },
+  "mc_usercmd_title": {
+    "message": "твои команды"
+  },
+  "mc_usercmd_name": {
+    "message": "имя"
+  },
+  "mc_usercmd_text": {
+    "message": "текст для отправки"
+  },
+  "mc_usercmd_save": {
+    "message": "сохранить"
+  },
+  "mc_usercmd_remove": {
+    "message": "убрать"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "имя: 1-32 из a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "текст: 1-500 символов"
+  },
+  "mc_usercmd_full": {
+    "message": "лимит — 200 команд"
+  },
+  "mc_usercmd_missing": {
+    "message": "в команде не хватает слова"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "выходит пусто, слишком длинно или другая твоя команда"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} подставляются из набранного; встроенное имя всегда главнее"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ уже команда",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

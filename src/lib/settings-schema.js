@@ -1005,6 +1005,25 @@ const SETTINGS = [
     apply: 'spellcheck',
     applyOnLoad: true,
   },
+  {
+    // Your own slash commands (`/gg` → `good game {1}`): name → text. Edited in its own block under
+    // chat › input (user-commands-ui.js); the rules are the site's shared/user-commands.ts, which the reader
+    // (user-commands.js) applies, so a damaged list expands nothing. This device only, like the site's: a list
+    // you built, so "reset to defaults" keeps it. 200 commands of 500 characters stay far under the cap.
+    key: 'hs_user_commands',
+    type: 'json',
+    default: {},
+    scope: 'local',
+    category: 'chat',
+    section: 'input',
+    sectionKey: 'btn_settings_input',
+    labelKey: 'mc_usercmd_title',
+    tipKey: 'mc_usercmd_hint',
+    control: 'custom',
+    alias: 'slash commands shortcuts macros text expansion custom your own',
+    maxLen: 300000,
+    noReset: true,
+  },
 
   // ── chat / messages ───────────────────────────────────────────────────
   {

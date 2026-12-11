@@ -8132,5 +8132,46 @@
   },
   "mc_slash_leg_many": {
     "message": "esta aba envia para vários canais. alt+t escolhe um"
+  },
+  "mc_usercmd_title": {
+    "message": "seus comandos"
+  },
+  "mc_usercmd_name": {
+    "message": "nome"
+  },
+  "mc_usercmd_text": {
+    "message": "texto a enviar"
+  },
+  "mc_usercmd_save": {
+    "message": "salvar"
+  },
+  "mc_usercmd_remove": {
+    "message": "remover"
+  },
+  "mc_usercmd_bad_name": {
+    "message": "nome: 1-32 de a-z 0-9 _ -"
+  },
+  "mc_usercmd_bad_text": {
+    "message": "texto: 1-500 caracteres"
+  },
+  "mc_usercmd_full": {
+    "message": "o limite é 200 comandos"
+  },
+  "mc_usercmd_missing": {
+    "message": "falta uma palavra no comando"
+  },
+  "mc_usercmd_bad_result": {
+    "message": "vira vazio, longo demais ou outro dos seus comandos"
+  },
+  "mc_usercmd_hint": {
+    "message": "{1} {2+} {input} {channel} {user} são preenchidos com o que você digita; um nome nativo sempre vence"
+  },
+  "mc_usercmd_taken": {
+    "message": "$NAME$ já é um comando",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

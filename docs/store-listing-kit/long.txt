@@ -1,0 +1,15 @@
+twitch, kick and youtube live chat in one panel. read every channel you watch at once and answer into any of them without alt-tabbing. a streamer who is live on all three is one tab. no heatsync account to read, and none to send.
+
+• one panel, three sites: a tab per channel, or one per streamer with all three chats merged line by line, each marked [T] [K] [Y]. mentions, a live-follows list, an import of your twitch and kick follows. resize it, dock it to any edge, or pop it out.
+
+• send as yourself: lines go out with the login your browser already has on twitch, kick or youtube. nothing to sign up for. what does need a heatsync account (uploading emotes, mention rules) says so plainly and waits for you.
+
+• emotes everywhere: 7tv, bttv and ffz emotes, paints and badges draw on their own, in twitch, kick and youtube chat. type a word and press tab to turn it into the picture. a corner letter in the picker says where each emote comes from. with a free heatsync account, a 5,000-slot inventory of your own follows you into any channel.
+
+• keyboard first: message history, replies, a search box that narrows live chat to a word or @name, and opt-in vim keys in the chat box.
+
+• people and moderation: click a name for a card with followage, badges, pronouns and a private note. mute or block. hover buttons for delete, timeout and ban where you moderate.
+
+• events and filters: raids, subs, gifts, hype trains and announcements get their own color, each one switchable. filter rules highlight or hide chat by word, user, badge or kind. every setting is searchable.
+
+free, open source (MIT), no ads, no third-party analytics.

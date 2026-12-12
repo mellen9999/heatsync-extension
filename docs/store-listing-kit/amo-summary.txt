@@ -1,0 +1,1 @@
+twitch, kick and youtube live chat in one tabbed panel. read and send with the logins your browser already has, no heatsync account. 7tv, bttv and ffz emotes built in. free, open source.

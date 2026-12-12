@@ -94,6 +94,8 @@ export async function bootStage(o: StageOpts) {
     // name colour. Everything else of it is refused, like every emote provider's api
     await c.route('https://heatsync.org/**', (r: any) => {
       const u = new URL(r.request().url())
+      // a card with no picture of its own shows heatsync's placeholder: one of ours stands in
+      if (u.pathname === '/anon.webp') return r.fulfill({ status: 200, contentType: 'image/png', body: emotePng('GHOST'), headers: CORS })
       if (u.pathname !== '/api/paints') return r.abort()
       const ids = (u.searchParams.get('ids') || '').split(',').filter(Boolean)
       const paints: Record<string, null> = {}

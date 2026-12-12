@@ -1,5 +1,5 @@
 /**
- * The five store screenshots, 1280x800, shot on fixture data against the BUILT extension.
+ * The store screenshots, 1280x800, shot on fixture data against the BUILT extension.
  *
  *   bun run build.js chrome --minify && bun scripts/render-store-shots.ts      (bun run shots:store)
  *
@@ -121,6 +121,40 @@ const SHOTS: Shot[] = [
       await yt(s, 'harbornoon', 'what is the plan for tonight')
       await s.notice('quillbyte', TW.quillbyte, 'msg-id=announcement;msg-param-color=PRIMARY', '', 'giveaway tonight at nine, stay tuned')
       await s.kick('lanternoat', KK.lanternoat, 'see you at nine')
+    },
+  },
+  {
+    file: '06-send-without-an-account.png',
+    caption: 'send as your twitch, kick or youtube login. no account',
+    async run(s) {
+      await s.tw('quillbyte', TW.quillbyte, 'the new level is huge')
+      await s.kick('marblefox', KK.marblefox, 'just got here, what did i miss')
+      await yt(s, 'copperwren', 'hello from youtube, the chat is so alive')
+      await s.tw('velvetmoth', TW.velvetmoth, 'the whole intro, rewind is on')
+      await s.p.keyboard.type('hi from the extension, no heatsync account here', { delay: 20 })
+      await s.p.waitForTimeout(500)
+    },
+  },
+  {
+    file: '07-user-card.png',
+    caption: 'click a name for their card',
+    async run(s) {
+      await s.tw('quillbyte', TW.quillbyte, 'the new level is huge')
+      await s.kick('marblefox', KK.marblefox, 'just got here, what did i miss')
+      await yt(s, 'copperwren', 'hello from youtube, the chat is so alive')
+      await s.tw('velvetmoth', TW.velvetmoth, 'the whole intro, rewind is on')
+      await s.p.click('#hs-mc-messages .hs-mc-msg:nth-child(2) a.hs-mc-user')
+      await s.p.waitForTimeout(1200)
+    },
+  },
+  {
+    file: '08-settings.png',
+    caption: 'search every setting',
+    async run(s) {
+      await s.tw('quillbyte', TW.quillbyte, 'the new level is huge')
+      await s.kick('marblefox', KK.marblefox, 'just got here, what did i miss')
+      await s.p.click('button.hs-mc-util-btn[title="settings"]')
+      await s.p.waitForTimeout(1200)
     },
   },
 ]

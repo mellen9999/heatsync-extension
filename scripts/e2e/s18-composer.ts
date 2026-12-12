@@ -316,6 +316,11 @@ async function s18Composer(plat: Plat) {
       for (const [pg, n] of [[p, 1], [p2, 2]] as const)
         await step(`page ${n}'s picker lists "${pickable}" first in recents`, async () => {
           await openPicker(pg)
+          // the picker reopens on the last search (hsPickerMemFill), and a search hides the recents row:
+          // page 1 searched for the pick above, so it is cleared the way a person would; the row
+          // draws again a moment after (over a second on a busy channel), so it is waited for
+          await pg.fill('#hs-mc-emote-search', '')
+          await pg.waitForSelector('#hs-mc-emote-picker [data-section-key="recent"]', { timeout: 10_000 }).catch(() => {})
           await sleep(SETTLE_MS)
           const r = await recents(pg)
           await closePicker(pg)

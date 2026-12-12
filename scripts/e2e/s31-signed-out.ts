@@ -85,6 +85,19 @@ async function bareConsole(url: string): Promise<Set<string>> {
   return out
 }
 
+const STD_HDRS = /^(accept|accept-encoding|accept-language|content-type|content-length|origin|referer|user-agent|cache-control|pragma|priority|sec-|connection|host|:)/i
+/** the keys a json body carries, never its values: what the request says about the sender */
+function bodyShape(raw: string | null): string {
+  if (!raw) return ''
+  try {
+    const j = JSON.parse(raw)
+    const top = Array.isArray(j) ? j[0] : j
+    return `${Array.isArray(j) ? 'list of ' : ''}${top && typeof top === 'object' ? Object.keys(top).sort().join(',') : typeof top}`
+  } catch {
+    return 'not json'
+  }
+}
+
 const stored = (env: any, keys: string | string[]) =>
   extStorage(
     env,
@@ -129,7 +142,7 @@ export async function s31SignedOut() {
   const errs: string[] = []
   const sitePageErrs: string[] = []
   const consRaw: { text: string; line: string }[] = []
-  const hsReqs: { method: string; path: string; auth: boolean; cookie: boolean; body: boolean; via: string; phase: string }[] = []
+  const hsReqs: { method: string; path: string; auth: boolean; cookie: boolean; body: string; hdrs: string; via: string; phase: string }[] = []
   let phase = 'hosts'
   const watchReqs = (env: any) =>
     env.ctx.on('request', (r: any) => {
@@ -142,7 +155,8 @@ export async function s31SignedOut() {
       path: u.pathname.replace(/\/[0-9a-z_]{9,}$/i, '/:id'),
       auth: !!h.authorization,
       cookie: !!h.cookie,
-      body: !!r.postData(),
+      body: bodyShape(r.postData()),
+      hdrs: Object.keys(h).filter((k) => !STD_HDRS.test(k)).sort().join(','),
       via: r.serviceWorker() ? 'worker' : 'page',
       phase,
     })
@@ -394,7 +408,7 @@ export async function s31SignedOut() {
   } finally {
     const byPath = new Map<string, number>()
     for (const r of hsReqs) {
-      const k = `${r.phase === 'retry' ? '[lapsed-login probe] ' : ''}${r.method} ${r.path} · ${r.via}${r.auth ? ' · authorization' : ''}${r.cookie ? ' · cookie' : ''}${r.body ? ' · body' : ''}`
+      const k = `${r.phase === 'retry' ? '[lapsed-login probe] ' : ''}${r.method} ${r.path} · ${r.via}${r.auth ? ' · authorization' : ''}${r.cookie ? ' · cookie' : ''}${r.body ? ` · body{${r.body}}` : ''}${r.hdrs ? ` · extra headers: ${r.hdrs}` : ''}`
       byPath.set(k, (byPath.get(k) ?? 0) + 1)
     }
     const authed = hsReqs.filter((r) => r.phase === 'hosts' && (r.auth || r.cookie))

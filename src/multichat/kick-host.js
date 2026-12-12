@@ -374,7 +374,11 @@ function softKickNav(prevLiveCh) {
   } catch (_) {}
   document.body.classList.add('hs-mc-navigating')
   // beside <body> the panel is out of react's way already (it only moves when a page left it in kick's tree)
-  if (container.parentElement && container.parentElement !== document.documentElement && container.parentElement !== document.body) {
+  if (
+    container.parentElement &&
+    container.parentElement !== document.documentElement &&
+    container.parentElement !== document.body
+  ) {
     document.documentElement.appendChild(container)
   }
   try {

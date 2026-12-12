@@ -5,25 +5,37 @@
  */
 
 import { describe, expect, test } from 'bun:test'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { transformSync } from 'esbuild'
 
 const src = readFileSync(new URL('../src/multichat/kick-panel-css.js', import.meta.url), 'utf8')
-const { kickPanelCss, kickPanelSelectorTwins } = new Function(`${src}\nreturn { kickPanelCss, kickPanelSelectorTwins }`)()
-const sel = (css) => css.slice(0, css.indexOf('{')).split(',').map((s) => s.trim())
+const { kickPanelCss, kickPanelSelectorTwins } = new Function(
+  `${src}\nreturn { kickPanelCss, kickPanelSelectorTwins }`,
+)()
+const sel = (css) =>
+  css
+    .slice(0, css.indexOf('{'))
+    .split(',')
+    .map((s) => s.trim())
 
 describe('kick panel css: one selector', () => {
   test('kick\'s "next to the chatroom" selector keeps its two ids when the chatroom is no longer next to it', () => {
-    const twins = kickPanelSelectorTwins('body:not(.hs-popout).hs-kick-native-hidden #channel-chatroom ~ #hs-mc-container')
+    const twins = kickPanelSelectorTwins(
+      'body:not(.hs-popout).hs-kick-native-hidden #channel-chatroom ~ #hs-mc-container',
+    )
     expect(twins).toContain('body:not(.hs-popout).hs-kick-native-hidden #hs-mc-container#hs-mc-container')
     // and the body is the panel's sibling now: the panel is reached over `~`, at the same weight
     expect(twins).toContain('body:not(.hs-popout).hs-kick-native-hidden ~ #hs-mc-container#hs-mc-container')
   })
 
   test('a descendant of the panel is reached through the body as a sibling', () => {
-    expect(kickPanelSelectorTwins('body.hs-chat-hidden #hs-mc-container')).toEqual(['body.hs-chat-hidden ~ #hs-mc-container'])
-    expect(kickPanelSelectorTwins('body.hs-tabs-top .hs-mc-tab:hover')).toEqual(['body.hs-tabs-top ~ * .hs-mc-tab:hover'])
+    expect(kickPanelSelectorTwins('body.hs-chat-hidden #hs-mc-container')).toEqual([
+      'body.hs-chat-hidden ~ #hs-mc-container',
+    ])
+    expect(kickPanelSelectorTwins('body.hs-tabs-top .hs-mc-tab:hover')).toEqual([
+      'body.hs-tabs-top ~ * .hs-mc-tab:hover',
+    ])
     expect(kickPanelSelectorTwins('body:not(.hs-popout).hs-a[data-x="1"] #hs-mc-messages .hs-mc-msg')).toEqual([
       'body:not(.hs-popout).hs-a[data-x="1"] ~ * #hs-mc-messages .hs-mc-msg',
     ])
@@ -31,8 +43,12 @@ describe('kick panel css: one selector', () => {
 
   test('roots that sat directly on the body now sit on <html>', () => {
     expect(kickPanelSelectorTwins('html > body > :where([id^="hs-"])')).toEqual(['html > :where([id^="hs-"])'])
-    expect(kickPanelSelectorTwins('body > :is([id^="hs-"]) :is(button, input)')).toEqual(['html > :is([id^="hs-"]) :is(button, input)'])
-    expect(kickPanelSelectorTwins(':where(body > :is([id^="hs-"])):is(button, a)')).toEqual([':where(html > :is([id^="hs-"])):is(button, a)'])
+    expect(kickPanelSelectorTwins('body > :is([id^="hs-"]) :is(button, input)')).toEqual([
+      'html > :is([id^="hs-"]) :is(button, input)',
+    ])
+    expect(kickPanelSelectorTwins(':where(body > :is([id^="hs-"])):is(button, a)')).toEqual([
+      ':where(html > :is([id^="hs-"])):is(button, a)',
+    ])
   })
 
   test('a selector that does not assume the panel is in the body is left alone', () => {
@@ -73,7 +89,9 @@ describe('kick panel css: a sheet', () => {
       '/* body.hs-a #hs-mc-x{} */@media (min-width:1px){body.hs-a #hs-mc-container{content:"}{"}}' +
       '@layer l{.y{a:b}body.hs-b .hs-mc-row{c:d}}.z::after{content:"body.hs-c #hs-mc-container"}'
     const out = kickPanelCss(css)
-    expect(out).toContain('@media (min-width:1px){body.hs-a #hs-mc-container,body.hs-a ~ #hs-mc-container{content:"}{"}}')
+    expect(out).toContain(
+      '@media (min-width:1px){body.hs-a #hs-mc-container,body.hs-a ~ #hs-mc-container{content:"}{"}}',
+    )
     expect(out).toContain('body.hs-b .hs-mc-row,body.hs-b ~ * .hs-mc-row{c:d}')
     // a selector inside a comment or a string is not a rule
     expect(out.startsWith('/* body.hs-a #hs-mc-x{} */@media')).toBe(true)
@@ -121,7 +139,9 @@ describe('kick panel css: the real sheet', () => {
   test('every selector that assumes the panel is a body descendant has a twin', () => {
     const rules = [...out.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(^|[}{;])\s*([^{}@;]+)\{/g)].map((m) => m[2])
     const bodyBound = rules.filter((r) => /(^|,)\s*body[^,{]*\s#hs-mc-container\b/.test(r))
-    const without = bodyBound.filter((r) => !/body[^,]*~ (\* )?#hs-mc-container|#hs-mc-container#hs-mc-container/.test(r))
+    const without = bodyBound.filter(
+      (r) => !/body[^,]*~ (\* )?#hs-mc-container|#hs-mc-container#hs-mc-container/.test(r),
+    )
     expect(without).toEqual([])
     expect(bodyBound.length).toBeGreaterThan(5)
   })
@@ -145,7 +165,7 @@ describe('kick panel: where it is mounted', () => {
     expect(kick.match(/parent = document\.documentElement/g)?.length).toBe(2)
     expect(kick).not.toContain('chatRoom.after(container)')
   })
-  test('a nav never pulls it back into kick\'s tree', () => {
+  test("a nav never pulls it back into kick's tree", () => {
     const host = read('kick-host.js')
     expect(host).not.toContain('chatRoom.after(c)')
     expect(host).not.toContain('room.after(c)')

@@ -37,7 +37,11 @@ function kickPage(newPage = '<div id="channel-chatroom"></div>') {
   const hideOld = () => document.getElementById('old').setAttribute('style', 'display: none !important;')
   const where = () => {
     const c = document.getElementById('hs-mc-container')
-    return c.parentElement === document.documentElement ? 'html' : c.parentElement === document.body ? 'body' : c.closest('.page').id
+    return c.parentElement === document.documentElement
+      ? 'html'
+      : c.parentElement === document.body
+        ? 'body'
+        : c.closest('.page').id
   }
   return { document, api, hideOld, where, calls }
 }

@@ -118,12 +118,16 @@ async function site(env: any, name: string, url: string, popout: string, errs: s
     const held = base.video && h.video && h.video[2] <= base.video[2] ? `; an ad frame holds the picture at ${h.video[2]}x${h.video[3]}` : ''
     info(`${name}: the player's slot, ${base.room[2]} wide with the panel up, is ${h.room[2]} with it hidden${held}`)
   }
+  // twitch's ad frame is a 530x300 picture with the player's slot pushed off the page (zero wide): the
+  // same dump on 11-19, 11-23 and 12-12. If it outlasts the wait above it is twitch's ad, not the room
+  const adFrame = !isYt && !h.room?.[2] && h.video?.[2] === 530 && h.video?.[3] === 300
+  if (adFrame && smaller(h)) info(`${name}: twitch's ad frame (530x300, slot off the page) outlasted the wait: the room is not judged`)
   check(
     '\\ hides the panel, the pill shows, the player takes the room back',
     [
       ...(gone(h) ? [] : ['the panel is still on screen']),
       ...(h.pill ? [] : ['no edge pill']),
-      ...(smaller(h) ? ['the player did not grow'] : []),
+      ...(smaller(h) && !adFrame ? ['the player did not grow'] : []),
       ...(isYt && (!h.ytChat || h.ytChat[2] < 100) ? ["youtube's own chat did not come back"] : []),
     ],
     { base, hidden: h },

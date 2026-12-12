@@ -41,14 +41,16 @@ function share(sel: string) {
  * [T] goes, a merged tab's [K] and [Y] stay, so which platform a line came from is never lost). So a room with kick or
  * youtube legs is legitimately "mixed" with the setting off: count the page's own rows and the others apart. The
  * answer is 'all' / 'none' for the own rows, and a 'mixed ...' only when a group is truly torn: own rows part marked, or
- * another platform's mark gone.
+ * another platform's mark gone. Numbered tiles ([T2]) are left out: they show with the setting off too.
  */
 const ownBadgeShare = (own: string) => `(() => {
   const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].filter((r) => !r.matches('[class*="event"],[class*="notice"],[class*="system"]'))
   const plat = (r) => (r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')?.getAttribute('data-platform') || r._hsMsg?.platform || ${JSON.stringify(own)})
   const marked = (r) => !!r.querySelector('.hs-mc-platform-badge')
-  const mine = rows.filter((r) => plat(r) === ${JSON.stringify(own)})
-  const others = rows.filter((r) => plat(r) !== ${JSON.stringify(own)})
+  // a numbered tile ([T2], a tab with two channels of a platform) always shows, whatever the setting says: not counted
+  const numbered = (r) => /\\d\\]/.test(r.querySelector('.hs-mc-platform-badge')?.textContent || '')
+  const mine = rows.filter((r) => plat(r) === ${JSON.stringify(own)} && !numbered(r))
+  const others = rows.filter((r) => plat(r) !== ${JSON.stringify(own)} && !numbered(r))
   const lost = others.filter((r) => !marked(r)).length
   if (lost) return 'mixed other ' + (others.length - lost) + '/' + others.length
   const n = mine.filter(marked).length

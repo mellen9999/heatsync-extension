@@ -1,5 +1,20 @@
 # changelog
 
+## [1.7.201] — 2026-12-11
+
+### added
+- **signed out, it all works** — nothing here needs a heatsync login any more, and what you kept on this device moves to your account the day you sign in.
+- **save posts on this device** — the row menu's bookmark works signed out, and the saved view reads them ("saved · this device").
+- **hide a channel's event lines on this device** — hide from the row menu, undo in settings › stream events.
+- **your favourite emotes in the native picker** — its mine tab shows the favourites you starred on this device.
+- **import follows with no heatsync account** — it reads the follows of the twitch login already in this browser.
+
+### fixed
+- **youtube chat reads signed out** — the "needs heatsync login" banner is gone.
+- **a lapsed login keeps public reads** — a read the server still refuses is asked once more with no login; writes still say they need an account.
+- **undo and redo hide signed out** — no dead buttons on the emote picker.
+- **what needs an account says so plainly** — emote upload on the click, twitch mod tools (ban, timeout and delete work without one), whispers off twitch.tv, mention rules (word alerts on this device are one setting away), and an empty feed that says to follow people or post.
+
 ## [1.7.200] — 2026-12-11
 
 ### fixed

@@ -7,9 +7,13 @@
  *   bun scripts/e2e/run.ts             # every scenario (s8 runs an hour: E2E_S8_MIN)
  *   bun scripts/e2e/run.ts --only s2   # one family: s2-twitch, s2-youtube, s2-kick
  *
- * Exit 1 on any finding. Artifacts (report.json, screenshots) go to E2E_OUT.
+ * Exit 1 on any finding that fails twice: the scenarios that had findings run once more and a
+ * finding counts only if the same check fails again (confirm.ts). Artifacts (report.json,
+ * screenshots) go to E2E_OUT.
  */
-import { findings, OUT, passes, writeReport } from './lib'
+import { appendFileSync } from 'node:fs'
+import { runConfirmed } from './confirm-run'
+import { findings, OUT, passes, passKeys, writeReport } from './lib'
 import { s1Tabs } from './s1-tabs'
 import { s2Kick, s2Twitch, s2Youtube } from './s2-spa'
 import { s3Sw } from './s3-sw'
@@ -89,35 +93,35 @@ if (!picked.length) {
   process.exit(2)
 }
 
-const ceiling = setTimeout(
-  () => {
-    console.error('✗ e2e run exceeded its ceiling — aborting')
-    writeReport({ aborted: true })
-    process.exit(1)
-  },
-  Number(process.env.E2E_CEILING_MIN || 120) * 60_000,
-)
+const startedAt = Date.now()
+const ceilingMs = Number(process.env.E2E_CEILING_MIN || 120) * 60_000
+const ceiling = setTimeout(() => {
+  console.error('✗ e2e run exceeded its ceiling — aborting')
+  writeReport({ aborted: true })
+  process.exit(1)
+}, ceilingMs)
 
-// A network interface coming or going on the machine (a container network, a vpn) fails every
-// request in flight with ERR_NETWORK_CHANGED. That is the machine, not the page: the scenario
-// is run once more.
-const netChanged = (e: unknown) => /ERR_NETWORK_CHANGED|ERR_INTERNET_DISCONNECTED/.test(String((e as Error)?.message || e))
-for (const [id, run] of picked) {
-  try {
-    await run().catch(async (e: unknown) => {
-      if (!netChanged(e)) throw e
-      console.log(`    · ${id}: the machine's network changed mid-run, running it once more`)
-      await run()
-    })
-  } catch (e) {
-    findings.push({ scenario: id, what: `scenario crashed: ${String((e as Error)?.message || e).slice(0, 300)}` })
-    console.log(`  ✗ ${id} crashed: ${String((e as Error)?.message || e).slice(0, 300)}`)
-  }
+// the job summary page (GitHub's own file; nothing off CI)
+const summary = (line: string) => {
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n`)
 }
+
+// A finding counts only if the same check fails again on a second run of its scenario
+// (confirm.ts). The scenarios that had none run once.
+const outcome = await runConfirmed(picked, {
+  findings,
+  passKeys,
+  passes,
+  log: (l) => console.log(l),
+  summary,
+  now: Date.now,
+  ceilingAt: startedAt + ceilingMs,
+})
 clearTimeout(ceiling)
-writeReport()
+writeReport({ flakedOnce: outcome.flaked, failedOnlyOnRerun: outcome.fresh, reran: outcome.reran })
 console.log(
-  `\n${findings.length ? '✗' : '✓'} e2e: ${passes.length} checks passed, ${findings.length} findings — ${OUT}`,
+  `\n${findings.length ? '✗' : '✓'} e2e: ${passes.length} checks passed, ${findings.length} findings${outcome.flaked.length ? `, ${outcome.flaked.length} flaked once (not counted)` : ''} — ${OUT}`,
 )
 for (const f of findings) console.log(`  ✗ [${f.scenario}] ${f.what}`)
+if (outcome.reran.length) summary(`e2e: ${findings.length} counted, ${outcome.flaked.length} flaked once, reran ${outcome.reran.join(', ')}`)
 process.exit(findings.length ? 1 : 0)

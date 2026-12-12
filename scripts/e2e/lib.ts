@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
+import { type Finding, norm } from './confirm'
 
 export const ROOT = join(import.meta.dir, '..', '..')
 export const EXT = process.env.E2E_EXT || join(ROOT, 'dist', 'chrome')
@@ -31,16 +32,20 @@ export const UA =
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 // ── verdicts ─────────────────────────────────────────────────────────────────
-export type Finding = { scenario: string; what: string; detail?: unknown }
+export type { Finding }
 export const findings: Finding[] = []
 export const passes: string[] = []
+/** the identity of every check that held (confirm.ts norm): what the second run is judged against */
+export const passKeys: string[] = []
 let _scenario = ''
 export function scenario(name: string) {
   _scenario = name
   console.log(`\n── ${name} ──`)
 }
-export function ok(msg: string) {
+/** `name` when the check has one of its own; otherwise it is named by its text (the same name `badAs` fails under) */
+export function ok(msg: string, name?: string) {
   passes.push(`${_scenario}: ${msg}`)
+  passKeys.push(norm(name ?? msg))
   console.log(`  ✓ ${msg}`)
 }
 /**
@@ -56,13 +61,17 @@ function excusedByYtWall(what: string, detail: unknown): boolean {
   const text = `${_scenario} ${what} ${detail === undefined ? '' : JSON.stringify(detail)}`
   return /youtube|google\.com\/sorry|solveSimpleChallenge/i.test(text)
 }
-export function bad(what: string, detail?: unknown) {
+export function bad(what: string, detail?: unknown, check?: string) {
   if (excusedByYtWall(what, detail)) {
     info(`skipped: youtube walled this runner (google.com/sorry), not counted: ${what}`)
     return
   }
-  findings.push({ scenario: _scenario, what, detail })
+  findings.push({ scenario: _scenario, what, detail, ...(check ? { check } : {}) })
   console.log(`  ✗ ${what}${detail === undefined ? '' : `\n      ${JSON.stringify(detail).slice(0, 600)}`}`)
+}
+/** a finding under the check's own name, its reason apart: the second run matches on the name only */
+export function badAs(check: string, reason: string, detail?: unknown) {
+  bad(`${check}: ${reason}`, detail, check)
 }
 export function info(msg: string) {
   console.log(`    · ${msg}`)

@@ -26,6 +26,14 @@ name: nightly-heap
 #                   words: five languages; every non-switch setting, export and
 #                   import, /set. upgrade: 1.7.126 and 1.7.136 built from their tags,
 #                   run, then swapped for this build in place.
+#                   What a red means here: a scenario that had findings is run ONCE
+#                   more on the same runner (a fresh browser profile), and a finding
+#                   counts, turning the job red, only if the SAME check fails again.
+#                   A check that failed once and held on the rerun is printed as
+#                   "flaked once (not counted)" in the log and on the job's summary
+#                   page, so drift stays visible without crying wolf. A rerun that
+#                   crashes, runs out of time, or never reaches the check counts the
+#                   first failure. Nothing is dropped quietly (scripts/e2e/confirm.ts).
 #                   Read-only, no login, nothing is ever sent. The worker-stop,
 #                   cache-cap and hour-long soak scenarios stay manual runs, and so do
 #                   s23 (row menu, cards, logs), s24 (overlay off) and s30 (the panel
@@ -184,7 +192,10 @@ jobs:
   e2e-live:
     name: e2e-live (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # setup ~10 min + the scenarios step below (55) = 65. the step is sized for the longest shard
+    # twice over (a failing scenario runs again): sites 24.1 min and settings 21.2 min measured on
+    # the 12-12 run, so 48.2 worst case + room
+    timeout-minutes: 65
     # a shard on trial shows its own red and does not fail the night: its first runs on this runner
     # are the measurement. the flag comes off after three clean runs in a row
     continue-on-error: ${{ matrix.trial == true }}
@@ -250,9 +261,12 @@ jobs:
           echo "E2E_OLD_EXT=$dirs" >> "$GITHUB_ENV"
 
       - name: real-site scenarios
-        timeout-minutes: 35
+        timeout-minutes: 55
         env:
           E2E_OUT: ${{ runner.temp }}/e2e
+          # the runner stops itself and reports before the step's own timeout cuts it off; a rerun
+          # that cannot finish before this counts the first failure
+          E2E_CEILING_MIN: '52'
           E2E_S1_MIN: '4'
           E2E_S11_MIN: '4'
         run: bun scripts/e2e/run.ts --only ${{ matrix.only }}

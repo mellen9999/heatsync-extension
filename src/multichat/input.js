@@ -3149,7 +3149,11 @@ function _extractMcMsgText(msg) {
       return
     }
     if (node.classList?.contains('hs-mc-emoji')) {
-      parts.push(node.textContent || '')
+      // an overlay emoji keeps its 0: ":name:0" with a shortcode, else the glyph + 0
+      if (node.hasAttribute('data-hs-overlay')) {
+        const m = (node.getAttribute('title') || '').match(/^:([a-z0-9_+-]+):$/i)
+        parts.push(m ? `:${m[1]}:0` : `${node.textContent || ''}0`)
+      } else parts.push(node.textContent || '')
       return
     }
     for (const child of node.childNodes) walk(child)

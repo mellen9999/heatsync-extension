@@ -4457,7 +4457,9 @@ function processEmotes(
     const itemHue = pendingHue
     pendingMods = []
     pendingHue = null
-    pendingStack.items.push({ kind: 'overlay', raw, mods: itemMods, hue: itemHue })
+    // marked so a copy of the row writes the 0 back (data-hs-overlay)
+    const marked = raw.replace('<span class="hs-mc-emoji"', '<span class="hs-mc-emoji" data-hs-overlay="1"')
+    pendingStack.items.push({ kind: 'overlay', raw: marked, mods: itemMods, hue: itemHue })
     pendingWhitespace = ''
   }
   const _startEmojiBase = (raw) => {

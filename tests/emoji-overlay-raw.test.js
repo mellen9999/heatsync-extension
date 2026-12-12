@@ -49,7 +49,10 @@ const kappa = {
 
 // ── the multichat row ───────────────────────────────────────────────────────
 function draw(text, { yt = null } = {}) {
-  channelEmoteCaches[CH] = new Map([['Kappa', kappa]])
+  channelEmoteCaches[CH] = new Map([
+    ['Kappa', kappa],
+    ['Rain', { ...kappa, zeroWidth: true }], // a true zero-width emote
+  ])
   globalThis.EMOJI_BY_NAME = EMOJI
   try {
     const line = { read: [], big: false, yt }
@@ -332,5 +335,49 @@ describe('the composer', () => {
   })
   test('a typed glyph + 0 goes out as typed', () => {
     expect(wire('🔥 🌐0')).toBe('🔥 🌐0')
+  })
+})
+
+// ── copy message ────────────────────────────────────────────────────────────
+const { stripWireMarks } = await import('../src/lib/emote-ticket.js')
+const MC_ROW_FURNITURE = INPUT.match(/const MC_ROW_FURNITURE =\s*'([^']*)'/)[1]
+const extract = new Function(
+  'document',
+  'MC_ROW_FURNITURE',
+  'stripWireMarks',
+  `${fn(INPUT, '_extractMcMsgText')}\nreturn _extractMcMsgText`,
+)(doc, MC_ROW_FURNITURE, stripWireMarks)
+// the line as a copy gives it back, after the real renderer drew it into a row
+function copied(line) {
+  const row = doc.createElement('div')
+  row.innerHTML = `<span class="hs-mc-user">name</span> <span class="hs-mc-text">${draw(line).html}</span>`
+  return extract(row)
+}
+
+describe('copy message gives the line back as typed', () => {
+  test('a stacked emoji keeps its 0, in both spellings', () => {
+    expect(copied('🔥 🌐0')).toBe('🔥 🌐0')
+    expect(copied(':fire: :globe:0')).toBe('🔥 :globe:0') // the base copies as its glyph, as before
+  })
+  test('an emoji stacked on an emote keeps its 0', () => {
+    expect(copied('Kappa 🌐0')).toBe('Kappa 🌐0')
+    expect(copied('Kappa :globe:0')).toBe('Kappa :globe:0')
+  })
+  test('a base emoji copies as it always did', () => {
+    expect(copied('🌐')).toBe('🌐')
+    expect(copied(':globe:')).toBe('🌐')
+    expect(copied('🔥 hello')).toBe('🔥 hello')
+  })
+  test('an overlay marker with nothing to sit on drew a base, so it copies as the bare glyph', () => {
+    expect(copied('🌐0')).toBe('🌐')
+    expect(copied('hello 🌐0')).toBe('hello 🌐')
+    expect(copied(':globe:0')).toBe('🌐')
+  })
+  test('an emote overlay copies exactly as before this change', () => {
+    // a zero-width emote and a name0 both copy by their alt: whatever that is today stays
+    const zw = copied('Kappa Rain')
+    const name0 = copied('Kappa Kappa0')
+    expect(zw).toBe('Kappa Rain')
+    expect(name0).toBe('Kappa Kappa0') // name0 already keeps its 0
   })
 })

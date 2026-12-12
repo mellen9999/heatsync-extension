@@ -20,6 +20,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, r
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { transformSync } from 'esbuild'
+import { kickPanelCss } from './scripts/kick-panel-css.js'
 import { computeBuildStamp } from './scripts/lib/build-stamp.mjs'
 import { chatGifsSource } from './scripts/lib/chat-gifs-bundle.mjs'
 import { rebindBgDebugLog, rebindDebugLog, unbindBgDebugLog, unbindDebugLog } from './scripts/lib/debug-log.mjs'
@@ -954,7 +955,6 @@ const MULTICHAT_MODULES = [
   'takeover.js',
   'notifs.js',
   'styles.js',
-  'kick-panel-css.js',
   'seen-state.js',
   'tab-counter.js',
   'tab-mode.js',
@@ -1272,7 +1272,11 @@ function readMultichatModules() {
         .filter((f) => f.endsWith('.css'))
         .sort()
       if (!cssFrags.length) throw new Error('build: src/multichat/styles/ has no .css fragments')
-      let cssBody = cssFrags.map((f) => readFileSync(join(stylesDir, f), 'utf8')).join('')
+      // kick's panel sits beside <body>: the guarded twins for it are made here, from this one sheet (strict: a
+      // selector that leans on <body> and has no twin fails the build)
+      let cssBody = kickPanelCss(cssFrags.map((f) => readFileSync(join(stylesDir, f), 'utf8')).join(''), {
+        strict: true,
+      })
       // Packaged builds: minify the CSS here, at embed time — minifyDist's JS
       // pass can't touch string contents, so without this the shipped bundle
       // carries the full commented stylesheet (~437KB raw → ~215KB minified).

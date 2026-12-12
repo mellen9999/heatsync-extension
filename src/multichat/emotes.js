@@ -4428,6 +4428,8 @@ function processEmotes(
   const result = []
   const _read = line?.read
   const _big = !!line?.big
+  // the platform's own tokens on this line (youtube emoji): never re-read as a word
+  const _yt = line?.yt
   // pendingStack tracks an items list. Each item (base OR overlay) has its
   // OWN mods/hue. Modifier tokens attach to the LAST item — so
   // "Kappa RainTime w!" makes RainTime wide, not Kappa.
@@ -4892,7 +4894,7 @@ function processEmotes(
       }
       // Unicode emoji — stackable base, OR the glyph + one trailing "0" as an overlay marker
       // (same meaning as ":name:0"). A platform's own token is never re-read as one.
-      const rawOverlay = !line?.yt?.has(word) && isRawEmojiOverlayWord(word)
+      const rawOverlay = !_yt?.has(word) && isRawEmojiOverlayWord(word)
       if (rawOverlay || UNICODE_EMOJI_RE.test(word)) {
         const glyph = rawOverlay ? word.slice(0, -1) : word
         const emojiHtmlRaw = `<span class="hs-mc-emoji">${escapeHtml(glyph)}</span>`
@@ -4927,7 +4929,7 @@ function processEmotes(
         continue
       }
       // Text - flush stack and add text. Drop any pending mods/hue (they had no anchor).
-      _read?.push(line.yt?.has(word) ? 'emote' : 'text')
+      _read?.push(_yt?.has(word) ? 'emote' : 'text')
       _flushStackToResult()
       pendingMods = []
       pendingHue = null

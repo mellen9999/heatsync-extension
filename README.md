@@ -9,7 +9,7 @@ twitch, kick and youtube live chat in one panel — read all your channels at on
 - **chrome, edge, brave and other chromium browsers** — [chrome web store](https://chromewebstore.google.com/detail/heatsync/afadollcanjpemaonbgnkhjddaebjeja). one click, updates itself.
 - **firefox** — [firefox add-ons](https://addons.mozilla.org/firefox/addon/heatsync-chat/). one click, updates itself. or open the signed [heatsync-firefox.xpi](https://github.com/mellen9999/heatsync-extension/releases/latest/download/heatsync-firefox.xpi) with firefox — same code, updates itself from this repo's releases.
 
-then open any twitch, kick or youtube stream: the panel takes over the chat column and a short tour shows you around. reading needs no account. sending uses your twitch, kick or youtube login; the emote inventory needs a free [heatsync.org](https://heatsync.org) account.
+then open any twitch, kick or youtube stream: the panel takes over the chat column and a short tour shows you around. no heatsync account to read, and none to send: a line goes out with the twitch, kick or youtube login your browser already has. a free [heatsync.org](https://heatsync.org) account adds your emote inventory and uploads, synced settings, mention rules, twitch mod tools and whispers off twitch.tv. what you keep on this device (saved posts, favourite emotes, follows, hidden event lines) moves to your account the day you sign in.
 
 ## use
 
@@ -31,7 +31,7 @@ what's in the panel:
 
 ## privacy
 
-no ad trackers and no third-party analytics. signed in, your inventory and settings sync through heatsync.org. a line you send tells heatsync.org its message id and the emotes in it, so other heatsync users see them. the one usage count is a daily random id, never stored — opt-in on firefox, a switch in settings on chromium.
+no ad trackers and no third-party analytics. signed in, your inventory and settings sync through heatsync.org. a line you send tells heatsync.org its message id and the emotes in it, so other heatsync users see them. with no heatsync account it sends only the emotes in the line, with no login attached, and once a day a marker so the heatsync mark shows on your name for other heatsync users: for that heatsync keeps your platform id and chat name until 30 days after your last line. the one usage count is a daily random id, never stored — opt-in on firefox, a switch in settings on chromium.
 
 heatsync.org keeps the public chat of channels you open — never whispers — and anyone can erase their own messages at [heatsync.org/erase](https://heatsync.org/erase). [docs/PRIVACY.md](docs/PRIVACY.md) points to the full policy: exactly what goes where.
 

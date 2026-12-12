@@ -200,6 +200,67 @@ describe('the multichat row', () => {
   })
 })
 
+// ── a platform's own emote as the base ──────────────────────────────────────
+// a twitch token (resolved from the line's own tags) and a kick [emote:id:name] stack emote overlays
+// today, so the emoji overlay stacks there too. A youtube token is text in this pass (its picture is
+// drawn by a later one), so nothing stacks on it: emote overlay or emoji overlay.
+describe('a platform emote as the base', () => {
+  const room = () => {
+    channelEmoteCaches[CH] = new Map([
+      ['Rain', { ...kappa, zeroWidth: true }],
+      ['Boo', kappa],
+    ])
+    globalThis.EMOJI_BY_NAME = EMOJI
+  }
+  const drawOn = (text, { tags = null, platform = 'twitch', yt = null } = {}) => {
+    room()
+    try {
+      const line = { read: [], big: false, yt }
+      const html = processEmotes(escapeHtml(text), CH, tags, null, null, true, null, null, platform, line)
+      return { html, read: line.read }
+    } finally {
+      delete channelEmoteCaches[CH]
+      delete globalThis.EMOJI_BY_NAME
+    }
+  }
+  const twitchTags = new Map([
+    ['Kappa', { ...kappa, source: 'twitch', url: 'https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/1.0' }],
+  ])
+
+  for (const [kind, base, opts] of [
+    ['twitch', 'Kappa', { tags: twitchTags }],
+    ['kick', '[emote:123:KEKW]', { platform: 'kick' }],
+  ]) {
+    describe(`a ${kind} emote`, () => {
+      test('takes an emote overlay today (zero-width, and name0)', () => {
+        for (const over of ['Rain', 'Boo0']) {
+          const d = drawOn(`${base} ${over}`, opts)
+          expect(stacked(d.html)).toBe(true)
+          expect(d.read).toEqual(['emote', 'overlay'])
+        }
+      })
+      test('takes an emoji overlay too, glyph + 0 and :name:0 alike', () => {
+        const g = drawOn(`${base} 🌐0`, opts)
+        const s = drawOn(`${base} :globe:0`, opts)
+        for (const d of [g, s]) {
+          expect(stacked(d.html)).toBe(true)
+          expect(d.read).toEqual(['emote', 'overlay'])
+        }
+        expect(noTitles(s.html)).toBe(g.html)
+      })
+    })
+  }
+
+  test('a youtube token takes no overlay of either kind: it is text in this pass', () => {
+    const yt = new Set([':wave:'])
+    for (const over of ['Rain', 'Boo0', '🌐0', ':globe:0']) {
+      const d = drawOn(`:wave: ${over}`, { platform: 'youtube', yt })
+      expect(stacked(d.html)).toBe(false)
+      expect(d.read[0]).toBe('emote')
+    }
+  })
+})
+
 // ── the native row on twitch / kick ────────────────────────────────────────
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.js'), 'utf8')
 const start = SRC.indexOf('  function replaceEmotesWithStacking(')
@@ -283,6 +344,26 @@ describe('the native row', () => {
       ['hello 🌐0', 'hello :globe:0'],
     ])
       expect(native(glyph)).toEqual(native(short))
+  })
+  test("a host emote's own picture is no base here: an emote overlay and an emoji overlay both draw alone", () => {
+    // twitch / kick draw their own emote as a node beside the text this row reads, so the stack loop starts
+    // fresh in the text run: the same for a zero-width emote, a name0, and the emoji overlay
+    for (const over of ['Rain', 'Boo0', '🌐0', ':globe:0']) {
+      const el = doc.createElement('span')
+      el.innerHTML = '<img class="chat-image" alt="host"> '
+      el.appendChild(doc.createTextNode(over))
+      doc.body.appendChild(el)
+      drawNative(
+        el,
+        new Map([
+          ['Rain', { name: 'Rain', zeroWidth: true }],
+          ['Boo', { name: 'Boo' }],
+        ]),
+      )
+      expect(el.querySelector('.heatsync-emoji, .heatsync-emote-wrapper')).not.toBeNull() // it did draw
+      expect(el.querySelector('.heatsync-emote-stack')).toBeNull()
+      el.remove()
+    }
   })
   test('what is not the marker stays as it was', () => {
     for (const line of ['🔥00', '🔥10', '🔥0x', 'x🔥0', '0', '00']) {

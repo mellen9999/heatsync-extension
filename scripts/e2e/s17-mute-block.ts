@@ -29,22 +29,29 @@ const FOLLOW_MAX_MS = 20_000
 const HOLD_MS = 1000
 const MENU_TRIES = 3
 
-type Rows = { theirs: number; mutedTheirs: number; mutedOthers: string[]; replies: number; elsewhere: number }
+type Rows = { theirs: number; mutedTheirs: number; mutedOthers: string[]; replies: number; elsewhere: number; notices: number }
 
 /**
  * The pane's rows, by author (never the reply bar's @name). With `plat`, only that platform's rows
  * are theirs: a block is scoped to the platform it was made on (user-key.js), so a kick chatter of the
  * same handle (a merged tab carries the stream's kick leg) is another person, counted in `elsewhere`.
+ * A system line that names them ("<name> timed out for 600s") is no row of theirs: a block hides what
+ * a person says, a mod's notice about them is the room's (nightly 12-12: 16 of them came back on a reload,
+ * from the history, with the block in storage) — counted in `notices`.
  */
 export function rows(p: any, who: string, plat?: string): Promise<Rows> {
   return p.evaluate(([who, plat]: [string, string | undefined]) => {
-    const out = { theirs: 0, mutedTheirs: 0, mutedOthers: [] as string[], replies: 0, elsewhere: 0 }
+    const out = { theirs: 0, mutedTheirs: 0, mutedOthers: [] as string[], replies: 0, elsewhere: 0, notices: 0 }
     for (const r of document.querySelectorAll('#hs-mc-messages .hs-mc-msg')) {
       const a = r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)') as HTMLElement | null
       if (!a) continue
       const u = (a.dataset.username || '').toLowerCase()
       const muted = r.classList.contains('hs-mc-muted')
       if (r.querySelector('.hs-mc-reply-user')) out.replies++
+      if (r.classList.contains('hs-mc-system')) {
+        if (u === who) out.notices++
+        continue
+      }
       if (u === who && plat && a.dataset.platform !== plat) out.elsewhere++
       else if (u === who) {
         out.theirs++
@@ -60,7 +67,7 @@ export async function pickChatter(p: any, p2: any) {
   const counts = (pg: any) =>
     pg.evaluate(() => {
       const m: Record<string, number> = {}
-      for (const r of document.querySelectorAll('#hs-mc-messages .hs-mc-msg:not(.hs-mc-muted)')) {
+      for (const r of document.querySelectorAll('#hs-mc-messages .hs-mc-msg:not(.hs-mc-muted):not(.hs-mc-system)')) {
         const a = r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)') as HTMLElement | null
         const u = (a?.dataset.username || '').toLowerCase()
         if (u && u !== 'anonymous' && a?.dataset.platform === 'twitch') m[u] = (m[u] || 0) + 1
@@ -232,6 +239,7 @@ export async function s17MuteBlock() {
       await sleep(4000)
       const r = await rows(p2, who, 'twitch')
       if (r.elsewhere) info(`page 2: ${r.elsewhere} row(s) of another platform's ${who} (not the blocked account)`)
+      if (r.notices) info(`page 2: ${r.notices} system line(s) naming ${who} (a timeout or ban notice, not their chat)`)
       return r.theirs ? [`${r.theirs} of their rows are back on screen (the block is ${(await saved('blocked_users')) ? 'still' : 'no longer'} in storage)`] : []
     })
     // their rows are gone, so there is no name left to right-click: /block toggles it back

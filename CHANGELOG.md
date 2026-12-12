@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.203] — 2026-12-12
+
+### fixed
+- **kick chat is back where it was** — 1.7.202 moved the panel beside the page to make a busy kick chat lighter, and with the tab bar anywhere but its default place, or in the popout, the chat on kick collapsed. that change is taken back; it returns once it holds in every layout.
+
 ## [1.7.202] — 2026-12-12
 
 ### fixed

@@ -34,14 +34,18 @@ const ARROWS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']
 let step = ''
 const press = (k: string) => (k === ' ' ? 'Space' : k)
 
-type Snap = { has: boolean; paused: boolean | null; muted: boolean | null; vol: number | null; t: number; w: number; fs: boolean; theatre: boolean; cc: string | null; dialogs: number }
+type Snap = { has: boolean; paused: boolean | null; muted: boolean | null; vol: number | null; t: number; w: number; fs: boolean; theatre: boolean; cc: string | null; dialogs: number; src: string; vid: number }
 
 /** The player and the host's own modes, as the page shows them right now. */
 const snap = (p: any): Promise<Snap> =>
   p.evaluate(() => {
     const vids = [...document.querySelectorAll('video')].filter((v) => v.getClientRects().length && !v.closest('#hs-mc-container'))
     vids.sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)
-    const v = vids[0]
+    const v = vids[0] as any
+    // which player this is: a live stream that ends or a player the host swaps (an ad, a vod) is a
+    // new element or a new source, and its clock starts over: that is no key's doing
+    const w = window as any
+    if (v && !v.__s22) v.__s22 = w.__s22n = (w.__s22n || 0) + 1
     const host = location.hostname
     const theatre = host.includes('youtube')
       ? !!document.querySelector('ytd-watch-flexy[theater]')
@@ -59,12 +63,16 @@ const snap = (p: any): Promise<Snap> =>
       theatre,
       cc: document.querySelector('.ytp-subtitles-button')?.getAttribute('aria-pressed') ?? null,
       dialogs: document.querySelectorAll('dialog[open], [class*="z-dialog"][data-state="open"]').length,
+      src: v ? String(v.currentSrc || v.src || '') : '',
+      vid: v ? v.__s22 : 0,
     }
   })
 
 /** What changed in the player between two snaps; a seek is a jump away from normal play (`rate` s per s). */
 function diff(a: Snap, b: Snap, rate: number) {
   const out: string[] = []
+  // not the same player any more: nothing it did between two looks says what a key did
+  if (a.has && b.has && (a.vid !== b.vid || a.src !== b.src)) return out
   if (a.paused !== b.paused) out.push('paused')
   if (a.muted !== b.muted) out.push('muted')
   if (a.vol !== b.vol) out.push('volume')

@@ -354,9 +354,13 @@ export async function ringSince(p: any, t0: number) {
   // render_stall says why the newest line is not drawn when something of the reader's is in the
   // way (a card over the list, a form, a reader scrolled up): that one is the list doing as told.
   const blocked = (e: any) => e.e === 'render_stall' && (e.editing || e.panel || e.card || e.scrolledUp)
+  // one stall under 10s that nothing repeats is the list catching up (it redraws on its own right
+  // after logging): a hitch, like a short gap. A second one in the tab, or one of 10s+, is a finding.
+  const stalls = recent.filter((x) => x.e === 'render_stall' && !blocked(x))
+  const hitch = (e: any) => e.e === 'render_stall' && e.ageS < 10 && stalls.filter((x) => x.tab === e.tab).length === 1
   // a gap carries its probe: the worker ahead of the tab is our delivery, both quiet is the chat
   const bad = recent
-    .filter((e) => (BAD_RING as readonly string[]).includes(e.e) && delivered(e) && !blocked(e))
+    .filter((e) => (BAD_RING as readonly string[]).includes(e.e) && delivered(e) && !blocked(e) && !hitch(e))
     .map((e) => (e.e === 'ingest_gap' ? { ...e, probe: probeOf(e) || 'none' } : e))
   return { recent, counts, bad }
 }

@@ -40,6 +40,7 @@ import { s27Locale } from './s27-locale'
 import { s28SettingsRest } from './s28-settings-rest'
 import { s29Network } from './s29-network'
 import { s30FirefoxPanel } from './s30-firefox-panel'
+import { s31SignedOut } from './s31-signed-out'
 
 const SCENARIOS: [string, () => Promise<unknown>][] = [
   ['s1-tabs', s1Tabs],
@@ -76,6 +77,7 @@ const SCENARIOS: [string, () => Promise<unknown>][] = [
   ['s28-settings-rest', s28SettingsRest],
   ['s29-network', s29Network],
   ['s30-firefox-panel', s30FirefoxPanel],
+  ['s31-signed-out', s31SignedOut],
 ]
 
 const args = process.argv.slice(2)

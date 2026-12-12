@@ -336,7 +336,7 @@ export async function ringSince(p: any, t0: number) {
   // ingest_gap fires on any 3s+ pause after a burst. Its probe asks the worker right after:
   // the worker holding newer lines than the tab = delivery died (ours); not = nothing was
   // said upstream either (a chat that paused). With no probe, only a 10s+ gap counts (the
-  // overlay's own outage line).
+  // overlay's own outage line); with one, 10s+ counts when the worker held newer lines.
   // And one hitch under 10s is a hitch: a loaded machine holds a tab's timers that long once
   // (a 4s one on a ci runner's first twitch load, nightly 11-18). The overlay itself only acts
   // at 10s. A second one on the same channel, or one of 10s, is a finding.
@@ -344,8 +344,11 @@ export async function ringSince(p: any, t0: number) {
   const probeOf = (e: any) => recent.find((x) => x.e === 'ingest_gap_probe' && x.ch === e.ch && x.t >= e.t && x.t - e.t < 5000)
   const delivered = (e: any) => {
     if (e.e !== 'ingest_gap') return true
-    if (e.gapS >= 10) return true
     const probe = probeOf(e)
+    // 10s+ is the overlay's own outage line (it asks the worker again), but the probe still decides what
+    // it means: the worker holding nothing newer either = the room said nothing (a thin or offline chat
+    // in a hidden tab; the re-ask finds nothing and costs nothing). Without a probe it stays a finding.
+    if (e.gapS >= 10) return !probe || probe.bgAheadS >= 2
     return !!probe && probe.bgAheadS >= 2 && gaps.filter((x) => x.ch === e.ch).length > 1
   }
   // render_stall says why the newest line is not drawn when something of the reader's is in the

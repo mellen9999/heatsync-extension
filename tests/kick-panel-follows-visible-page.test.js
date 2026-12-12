@@ -48,7 +48,7 @@ function kickPage(newPage = '<div id="channel-chatroom"></div>') {
 
 describe('kick: chatroom lookups skip the pages kick keeps hidden', () => {
   test('old copy hidden after the nav: the panel leaves it for beside <body>, out of every kept copy', () => {
-    const { document, api, hideOld, where, calls } = kickPage()
+    const { api, hideOld, where, calls } = kickPage()
     hideOld()
     expect(api.rehomeKickPanel()).toBe(true)
     expect(where()).toBe('html')

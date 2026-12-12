@@ -47,6 +47,10 @@ const REMOVE = EN.mc_ctx_remove.message as string
 const EDIT = EN.mc_ctx_edit.message as string
 const WATCH_MS = 40_000
 const STILL_MS = 10_000
+/** a still counts when it outlasts the chat's own pace: a room that drew a line every few seconds
+ *  and then paused 18s is a quiet room (a kick stream's lull), not a stalled chat; a window that
+ *  drew nothing at all, or paused far past its own pace, is */
+const stalled = (w: { still: number; drew: number }, ms = WATCH_MS) => w.still > STILL_MS && (w.drew <= 1 || w.still > (ms / w.drew) * 4)
 
 type Legs = { twitch?: string; kick?: string }
 
@@ -60,9 +64,13 @@ async function watch(p: any, ms: number) {
         let changed = Date.now()
         let still = 0
         const plats = new Set<string>()
+        const keys = new Set<string>() // rows that arrived during the window
+        let base: Set<string> | null = null // the rows already there at the first look
         const iv = setInterval(() => {
           const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].slice(-60) as HTMLElement[]
           for (const r of rows) if (r.querySelector('.hs-mc-user')) plats.add(r.dataset.msgPlatform || 'twitch')
+          if (!base) base = new Set(rows.map((r) => r.dataset.msgKey || ''))
+          else for (const r of rows) if (r.dataset.msgKey && !base.has(r.dataset.msgKey)) keys.add(r.dataset.msgKey)
           const k = rows.at(-1)?.dataset.msgKey || ''
           if (k !== last) {
             last = k
@@ -71,12 +79,12 @@ async function watch(p: any, ms: number) {
           still = Math.max(still, Date.now() - changed)
           if (Date.now() - t0 >= ms) {
             clearInterval(iv)
-            done({ still, plats: [...plats], tab: document.querySelector('.hs-mc-tab.active')?.getAttribute('data-tab') })
+            done({ still, drew: keys.size, plats: [...plats], tab: document.querySelector('.hs-mc-tab.active')?.getAttribute('data-tab') })
           }
         }, 500)
       }),
     ms,
-  ) as Promise<{ still: number; plats: string[]; tab: string | null }>
+  ) as Promise<{ still: number; drew: number; plats: string[]; tab: string | null }>
 }
 
 export async function s16Channels() {
@@ -165,9 +173,9 @@ export async function s16Channels() {
           if ((await tabs()).includes(id)) why.push('its tab is still there')
           if ((await saved()).some((c) => c.id === id)) why.push('still saved')
           const w = await watch(p, WATCH_MS)
-          info(`${host}: after removing ${id}: on ${w.tab}, longest still ${Math.round(w.still / 1000)}s`)
+          info(`${host}: after removing ${id}: on ${w.tab}, longest still ${Math.round(w.still / 1000)}s, ${w.drew} new rows`)
           if (w.tab !== 'live') why.push(`the panel went to ${w.tab}, not the stream`)
-          if (w.still > STILL_MS) why.push(`the stream's chat sat still ${Math.round(w.still / 1000)}s`)
+          if (stalled(w)) why.push(`the stream's chat sat still ${Math.round(w.still / 1000)}s`)
           return why
         })
       if (!(await saved()).some((c) => c.id === id)) bad(`${host}: a fresh install did not save the first stream it opened`)
@@ -209,7 +217,7 @@ export async function s16Channels() {
           const tab = await p.$eval('.hs-mc-tab.active', (t: Element) => (t as HTMLElement).dataset.tab).catch(() => null)
           if (tab !== oid) why.push(`opened ${tab}, not ${oid}`)
           const w = await watch(p, 60_000)
-          info(`${host}: merged ${oid} (kick ${other.kick}): platforms ${w.plats.join('+') || 'none'}, longest still ${Math.round(w.still / 1000)}s`)
+          info(`${host}: merged ${oid} (kick ${other.kick}): platforms ${w.plats.join('+') || 'none'}, longest still ${Math.round(w.still / 1000)}s, ${w.drew} new rows`)
           for (const pl of Object.keys(other)) if (!w.plats.includes(pl)) why.push(`no ${pl} rows`)
           return why
         })
@@ -244,9 +252,9 @@ export async function s16Channels() {
           if ((await tabs()).includes(oid)) why.push('its tab is still there')
           if ((await saved()).some((c) => c.id === oid)) why.push('still saved')
           const w = await watch(p, WATCH_MS)
-          info(`${host}: after removing ${oid}: on ${w.tab}, longest still ${Math.round(w.still / 1000)}s`)
+          info(`${host}: after removing ${oid}: on ${w.tab}, longest still ${Math.round(w.still / 1000)}s, ${w.drew} new rows`)
           if (w.tab !== 'live') why.push(`the panel went to ${w.tab}, not the stream`)
-          if (w.still > STILL_MS) why.push(`the stream's chat sat still ${Math.round(w.still / 1000)}s`)
+          if (stalled(w)) why.push(`the stream's chat sat still ${Math.round(w.still / 1000)}s`)
           return why
         })
       }

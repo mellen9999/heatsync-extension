@@ -1,5 +1,12 @@
 # changelog
 
+## [1.7.202] — 2026-12-12
+
+### fixed
+- **a busy kick chat no longer slows the page** — kick's own styles made the browser redo its work for every row of the panel on each new line (22–34% of the page's main thread in a busy room). the panel now sits beside the page instead of inside it: 5–13% in the same room.
+- **an emoji with a 0 after it sits on top** — `🔥 🌐0` draws the globe on the fire, the way `:globe:0` and `name0` do. it sits on twitch and kick emotes too.
+- **copying a row keeps the 0 of a stacked emoji** — the copied line reads as typed.
+
 ## [1.7.201] — 2026-12-11
 
 ### added

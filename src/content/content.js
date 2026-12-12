@@ -5979,12 +5979,14 @@
     // the overlay reading (`TriHard0`). Shared by the loop below and by the
     // modifier pass, so both mean the same thing by "an emote".
     const emoteOf = (w) => allEmotes.get(w) || (w.length > 1 && w.endsWith('0') ? allEmotes.get(w.slice(0, -1)) : null)
+    // the glyph + one trailing 0 is an overlay marker, same meaning as ":name:0"
+    const isRawEmojiOverlay = (w) => w.length > 1 && w.endsWith('0') && UNICODE_EMOJI_RE.test(w.slice(0, -1))
     const emojiOf = (w) => {
       if (typeof EMOJI_BY_NAME !== 'undefined' && w.length > 2 && w.startsWith(':')) {
         const core = w.endsWith(':0') && w.length > 3 ? w.slice(0, -1) : w
         if (core.endsWith(':') && EMOJI_BY_NAME.get(core.slice(1, -1))) return true
       }
-      return UNICODE_EMOJI_RE.test(w)
+      return UNICODE_EMOJI_RE.test(w) || isRawEmojiOverlay(w)
     }
     // Modifiers (`w! Kappa`, `Kappa ffzX`): which emote each word changes is one
     // rule in every app, hsModBind (lib/modifiers.js; emote-mods.vectors.json is
@@ -6006,6 +6008,24 @@
         if (cls.hue != null) fx.modColorHue = cls.hue
         fxFor.set(to, fx)
       }
+    }
+
+    // an emoji (":name:0" or the glyph + 0 → overlay) sits on top of the open stack, else starts a base
+    const addEmoji = (entry) => {
+      if (entry.isOverlay && currentStack.length > 0) {
+        currentStack.push(entry)
+        pendingWhitespace = ''
+        return
+      }
+      if (currentStack.length > 0) {
+        resultNodes.push(flushEmoteStack(currentStack))
+        currentStack = []
+      }
+      if (pendingWhitespace) {
+        resultNodes.push(document.createTextNode(pendingWhitespace))
+        pendingWhitespace = ''
+      }
+      currentStack.push({ ...entry, isOverlay: false })
     }
 
     for (let i = 0; i < words.length; i++) {
@@ -6082,31 +6102,10 @@
             const emojiName = core.slice(1, -1)
             const emojiEntry = EMOJI_BY_NAME.get(emojiName)
             if (emojiEntry) {
-              if (emojiOverlay && currentStack.length > 0) {
-                currentStack.push({
-                  emoji: emojiEntry.emoji,
-                  emojiName,
-                  isOverlay: true,
-                  isEmoji: true,
-                  originalWord: trimmed,
-                  ...fx,
-                })
-                pendingWhitespace = ''
-                continue
-              }
-              // Base emoji (overlays can sit on top)
-              if (currentStack.length > 0) {
-                resultNodes.push(flushEmoteStack(currentStack))
-                currentStack = []
-              }
-              if (pendingWhitespace) {
-                resultNodes.push(document.createTextNode(pendingWhitespace))
-                pendingWhitespace = ''
-              }
-              currentStack.push({
+              addEmoji({
                 emoji: emojiEntry.emoji,
                 emojiName,
-                isOverlay: false,
+                isOverlay: emojiOverlay,
                 isEmoji: true,
                 originalWord: trimmed,
                 ...fx,
@@ -6115,17 +6114,16 @@
             }
           }
         }
-        // Check for Unicode emoji (🏙️, 💵, etc.) — stackable base
-        if (UNICODE_EMOJI_RE.test(trimmed)) {
-          if (currentStack.length > 0) {
-            resultNodes.push(flushEmoteStack(currentStack))
-            currentStack = []
-          }
-          if (pendingWhitespace) {
-            resultNodes.push(document.createTextNode(pendingWhitespace))
-            pendingWhitespace = ''
-          }
-          currentStack.push({ emoji: trimmed, isOverlay: false, isEmoji: true, originalWord: trimmed, ...fx })
+        // Check for Unicode emoji (🏙️, 💵, etc.) — stackable base, or the glyph + 0 as an overlay
+        const rawOverlay = isRawEmojiOverlay(trimmed)
+        if (rawOverlay || UNICODE_EMOJI_RE.test(trimmed)) {
+          addEmoji({
+            emoji: rawOverlay ? trimmed.slice(0, -1) : trimmed,
+            isOverlay: rawOverlay,
+            isEmoji: true,
+            originalWord: trimmed,
+            ...fx,
+          })
           continue
         }
         // Not an emote - flush stack and add word

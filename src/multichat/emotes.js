@@ -393,6 +393,21 @@ function mcLoadMoreSearch() {
 }
 
 const UNICODE_EMOJI_RE = /^[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D]+$/u
+
+// the glyph + one trailing 0 is an emoji overlay marker, same meaning as ":name:0"
+function isRawEmojiOverlayWord(w) {
+  return w.length > 1 && w.endsWith('0') && UNICODE_EMOJI_RE.test(w.slice(0, -1))
+}
+
+// touching text never shrinks an emoji: a space goes between an emoji and the characters beside it
+function splitEmojiEdges(s) {
+  return s
+    .replace(
+      /([\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F])(?=[^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D])/gu,
+      '$1 ',
+    )
+    .replace(/([^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D])(?=\p{Extended_Pictographic})/gu, '$1 ')
+}
 const WS_RE = /^\s+$/
 const LINK_RE = /^(https?:\/\/\S+|[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*)/i
 
@@ -4401,13 +4416,14 @@ function processEmotes(
   if (asciiOnly) {
     words = pre.split(/(\s+)/)
   } else {
-    words = pre
-      .replace(
-        /([\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F])(?=[^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D])/gu,
-        '$1 ',
-      )
-      .replace(/([^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D])(?=\p{Extended_Pictographic})/gu, '$1 ')
-      .split(/(\s+)/)
+    // a word that is an emoji + one 0 stays whole: it is the overlay marker, not an emoji with a 0 touching it
+    words = pre.includes('0')
+      ? pre
+          .split(/(\s+)/)
+          .map((w) => (isRawEmojiOverlayWord(w) ? w : splitEmojiEdges(w)))
+          .join('')
+          .split(/(\s+)/)
+      : splitEmojiEdges(pre).split(/(\s+)/)
   }
   const result = []
   const _read = line?.read
@@ -4432,6 +4448,29 @@ function processEmotes(
     const overlays = items.slice(1).map((it) => _hsMcApplyMods(it.raw, it.mods, it.hue))
     result.push(renderEmoteStack({ base: baseHtml, overlays }))
     pendingStack = null
+  }
+
+  // An emoji drawn from either spelling (":name:0" or the glyph + 0) goes one of two ways:
+  // on top of the stack open right before it, or as a fresh base of its own.
+  const _pushEmojiOverlay = (raw) => {
+    const itemMods = pendingMods.slice()
+    const itemHue = pendingHue
+    pendingMods = []
+    pendingHue = null
+    pendingStack.items.push({ kind: 'overlay', raw, mods: itemMods, hue: itemHue })
+    pendingWhitespace = ''
+  }
+  const _startEmojiBase = (raw) => {
+    _flushStackToResult()
+    if (pendingWhitespace) {
+      result.push(pendingWhitespace)
+      pendingWhitespace = ''
+    }
+    const startMods = pendingMods.slice()
+    const startHue = pendingHue
+    pendingMods = []
+    pendingHue = null
+    pendingStack = { items: [{ kind: 'base', raw, mods: startMods, hue: startHue }] }
   }
 
   for (let _wIdx = 0; _wIdx < words.length; _wIdx++) {
@@ -4838,44 +4877,30 @@ function processEmotes(
           const emojiEntry = EMOJI_BY_NAME.get(emojiName)
           if (emojiEntry) {
             const emojiHtmlRaw = `<span class="hs-mc-emoji" title=":${escapeHtml(emojiName)}:">${emojiEntry.emoji}</span>`
-            _read?.push(emojiOverlay && pendingStack ? 'overlay' : 'emoji')
             if (emojiOverlay && pendingStack) {
-              const itemMods = pendingMods.slice()
-              const itemHue = pendingHue
-              pendingMods = []
-              pendingHue = null
-              pendingStack.items.push({ kind: 'overlay', raw: emojiHtmlRaw, mods: itemMods, hue: itemHue })
-              pendingWhitespace = ''
-              continue
+              _read?.push('overlay')
+              _pushEmojiOverlay(emojiHtmlRaw)
+            } else {
+              _read?.push('emoji')
+              _startEmojiBase(emojiHtmlRaw)
             }
-            _flushStackToResult()
-            if (pendingWhitespace) {
-              result.push(pendingWhitespace)
-              pendingWhitespace = ''
-            }
-            const startMods = pendingMods.slice()
-            const startHue = pendingHue
-            pendingMods = []
-            pendingHue = null
-            pendingStack = { items: [{ kind: 'base', raw: emojiHtmlRaw, mods: startMods, hue: startHue }] }
             continue
           }
         }
       }
-      // Check for Unicode emoji — treat as stackable base
-      if (UNICODE_EMOJI_RE.test(word)) {
-        if (_read) hsReadEmoji(_read, word)
-        _flushStackToResult()
-        if (pendingWhitespace) {
-          result.push(pendingWhitespace)
-          pendingWhitespace = ''
+      // Unicode emoji — stackable base, OR the glyph + one trailing "0" as an overlay marker
+      // (same meaning as ":name:0"). A platform's own token is never re-read as one.
+      const rawOverlay = !line?.yt?.has(word) && isRawEmojiOverlayWord(word)
+      if (rawOverlay || UNICODE_EMOJI_RE.test(word)) {
+        const glyph = rawOverlay ? word.slice(0, -1) : word
+        const emojiHtmlRaw = `<span class="hs-mc-emoji">${escapeHtml(glyph)}</span>`
+        if (rawOverlay && pendingStack) {
+          _read?.push('overlay')
+          _pushEmojiOverlay(emojiHtmlRaw)
+        } else {
+          if (_read) hsReadEmoji(_read, glyph)
+          _startEmojiBase(emojiHtmlRaw)
         }
-        const emojiHtmlRaw = `<span class="hs-mc-emoji">${escapeHtml(word)}</span>`
-        const startMods = pendingMods.slice()
-        const startHue = pendingHue
-        pendingMods = []
-        pendingHue = null
-        pendingStack = { items: [{ kind: 'base', raw: emojiHtmlRaw, mods: startMods, hue: startHue }] }
         continue
       }
       // Blocked emote whose URL didn't resolve in this context (removed from set,

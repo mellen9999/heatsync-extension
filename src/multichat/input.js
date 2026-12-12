@@ -1323,10 +1323,10 @@ function getInputText() {
           } else if (child.classList?.contains('hs-mc-emoji')) {
             if (text && !text.endsWith(' ')) text += ' '
             const ename = child.dataset.emojiName || child.getAttribute('data-emoji-name')
-            if (!_firstStackChild && ename) {
-              // Overlay emoji — emit ":name:0" so peer renderers stack it on top
-              // (the unicode-char form would render beside, not over, the base).
-              text += `:${ename}:0`
+            if (!_firstStackChild) {
+              // Overlay emoji — emit ":name:0" (or, with no shortcode, the glyph + 0) so
+              // renderers stack it on top; the bare glyph would render beside the base.
+              text += ename ? `:${ename}:0` : `${child.textContent || ''}0`
             } else {
               // Base emoji — unicode char (renderer treats a bare emoji as base).
               text += child.textContent || ''

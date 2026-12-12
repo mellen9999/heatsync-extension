@@ -29,25 +29,30 @@ const FOLLOW_MAX_MS = 20_000
 const HOLD_MS = 1000
 const MENU_TRIES = 3
 
-type Rows = { theirs: number; mutedTheirs: number; mutedOthers: string[]; replies: number }
+type Rows = { theirs: number; mutedTheirs: number; mutedOthers: string[]; replies: number; elsewhere: number }
 
-/** The pane's rows, by author (never the reply bar's @name). */
-export function rows(p: any, who: string): Promise<Rows> {
-  return p.evaluate((who: string) => {
-    const out = { theirs: 0, mutedTheirs: 0, mutedOthers: [] as string[], replies: 0 }
+/**
+ * The pane's rows, by author (never the reply bar's @name). With `plat`, only that platform's rows
+ * are theirs: a block is scoped to the platform it was made on (user-key.js), so a kick chatter of the
+ * same handle (a merged tab carries the stream's kick leg) is another person, counted in `elsewhere`.
+ */
+export function rows(p: any, who: string, plat?: string): Promise<Rows> {
+  return p.evaluate(([who, plat]: [string, string | undefined]) => {
+    const out = { theirs: 0, mutedTheirs: 0, mutedOthers: [] as string[], replies: 0, elsewhere: 0 }
     for (const r of document.querySelectorAll('#hs-mc-messages .hs-mc-msg')) {
       const a = r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)') as HTMLElement | null
       if (!a) continue
       const u = (a.dataset.username || '').toLowerCase()
       const muted = r.classList.contains('hs-mc-muted')
       if (r.querySelector('.hs-mc-reply-user')) out.replies++
-      if (u === who) {
+      if (u === who && plat && a.dataset.platform !== plat) out.elsewhere++
+      else if (u === who) {
         out.theirs++
         if (muted) out.mutedTheirs++
       } else if (muted) out.mutedOthers.push(u)
     }
     return out
-  }, who)
+  }, [who, plat] as [string, string | undefined])
 }
 
 /** An author with a few plain rows on screen in both pages, newest first. */
@@ -152,7 +157,7 @@ export async function s17MuteBlock() {
         const why: string[] = []
         const seen: string[] = []
         for (const [pg, n] of [[p, 1], [p2, 2]] as const) {
-          const r = await rows(pg, who)
+          const r = await rows(pg, who, 'twitch')
           seen.push(`page ${n}: ${who} has ${r.theirs} rows (${r.mutedTheirs} blanked), ${r.mutedOthers.length} others blanked, ${r.replies} replies on screen`)
           why.push(...check(r, n))
         }
@@ -196,7 +201,7 @@ export async function s17MuteBlock() {
       )
     })
 
-    const before = { 1: (await rows(p, who)).theirs, 2: (await rows(p2, who)).theirs } as Record<number, number>
+    const before = { 1: (await rows(p, who, 'twitch')).theirs, 2: (await rows(p2, who, 'twitch')).theirs } as Record<number, number>
     // The row above their newest one. A busy chat pushes their rows out of the list while they are
     // blocked, and rows that are gone cannot come back (nightly 11-18): while this older neighbour
     // is still drawn, theirs would be too.
@@ -223,8 +228,9 @@ export async function s17MuteBlock() {
       await p2.reload({ waitUntil: 'domcontentloaded' })
       if (!(await waitPanel(p2)) || !(await rowsFlow(p2, 45_000))) return ['chat never came back after the reload']
       await sleep(4000)
-      const r = await rows(p2, who)
-      return r.theirs ? [`${r.theirs} of their rows are back on screen`] : []
+      const r = await rows(p2, who, 'twitch')
+      if (r.elsewhere) info(`page 2: ${r.elsewhere} row(s) of another platform's ${who} (not the blocked account)`)
+      return r.theirs ? [`${r.theirs} of their rows are back on screen (the block is ${(await saved('blocked_users')) ? 'still' : 'no longer'} in storage)`] : []
     })
     // their rows are gone, so there is no name left to right-click: /block toggles it back
     await step(`${who} unblocked on page 2 with /block: back on both pages`, async () => {

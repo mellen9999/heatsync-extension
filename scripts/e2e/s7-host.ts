@@ -13,6 +13,7 @@
  */
 import {
   bad,
+  badAs,
   info,
   launch,
   liveChannels,
@@ -139,9 +140,9 @@ async function runCase(site: 'twitch' | 'youtube' | 'kick', url: string, c: Case
     if (l.lowN) problems.push(`${l.lowN} text runs below contrast 2`)
     if (l.dim?.length) info(`${label}: weak contrast (2-3), by style: ${JSON.stringify(l.dim)}`)
     if (problems.length) {
-      bad(`${label}: ${problems.join('; ')}`, l.low)
+      badAs(label, problems.join('; '), l.low)
       await shot(p, `s7-${site}-${c.label}-${c.dark ? 'dark' : 'light'}`)
-    } else ok(`${label}: panel on screen, clear of the video, every text run readable (${l.checked} checked)`)
+    } else ok(`${label}: panel on screen, clear of the video, every text run readable (${l.checked} checked)`, label)
     if (errs.length) bad(`${label}: page errors`, errs.slice(0, 5))
   } finally {
     await env.close()

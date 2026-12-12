@@ -13,7 +13,7 @@
  * position over the tab's own flag), the nav re-arm painted the black bar in hidden tabs,
  * and youtube's chat stayed hidden under a hidden panel until one toggle.
  */
-import { bad, info, launch, liveChannels, liveYtVideo, minusHostOwn, ok, scenario, setUiSetting, sleep, watchErrors } from './lib'
+import { bad, badAs, info, launch, liveChannels, liveYtVideo, minusHostOwn, ok, scenario, setUiSetting, sleep, watchErrors } from './lib'
 
 type Look = {
   hidden: boolean
@@ -87,7 +87,7 @@ const gone = (l: Look) => l.hidden && l.panel[2] === 0
 async function site(env: any, name: string, url: string, popout: string, errs: string[]) {
   const isYt = name === 'youtube'
   const check = (what: string, fails: string[], detail?: unknown) =>
-    fails.length ? bad(`${name}: ${what}: ${fails.join('; ')}`, detail) : ok(`${name}: ${what}`)
+    fails.length ? badAs(`${name}: ${what}`, fails.join('; '), detail) : ok(`${name}: ${what}`)
 
   // ── \ in a tab, start-hidden off ──
   await setUiSetting(env, 'startChatHidden', false)

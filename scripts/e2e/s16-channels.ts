@@ -25,6 +25,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   bad,
+  badAs,
   dbg,
   extStorage,
   info,
@@ -147,7 +148,7 @@ export async function s16Channels() {
         if (nowErr > errBase) why.push(`${nowErr - errBase} add-on error(s)`)
         errBase = nowErr
         if (why.length) {
-          bad(`${host} ${what}: ${why.join('; ')}`, await panel(p))
+          badAs(`${host} ${what}`, why.join('; '), await panel(p))
           await shot(p, `s16-${host}-${what.replace(/\W+/g, '-')}`)
         } else ok(`${host} ${what}`)
       }

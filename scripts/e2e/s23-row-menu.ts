@@ -25,6 +25,7 @@ import { join } from 'node:path'
 import {
   BAD_RING,
   bad,
+  badAs,
   dbg,
   extStorage,
   info,
@@ -333,7 +334,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
     if (now > errBase) why.push(`${now - errBase} add-on error(s)`)
     errBase = now
     if (why.length) {
-      bad(`${name}: ${what}: ${why.join('; ')}`, detail ? await detail() : await panel(p))
+      badAs(`${name}: ${what}`, why.join('; '), detail ? await detail() : await panel(p))
       await shot(p, `s23-${name}-${what.replace(/\W+/g, '-').slice(0, 40)}`)
     } else ok(`${name}: ${what}`)
   }

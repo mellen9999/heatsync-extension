@@ -22,7 +22,7 @@
  */
 import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { bad, EXT, extStorage, info, launch, liveChannels, ok, panel, ringSince, rowsFlow, saveChannels, scenario, shot, sleep, swState, waitPanel, watchErrors } from './lib'
+import { bad, badAs, EXT, extStorage, info, launch, liveChannels, ok, panel, ringSince, rowsFlow, saveChannels, scenario, shot, sleep, swState, waitPanel, watchErrors } from './lib'
 import { mkTmp } from '../lib/tmp'
 
 type Env = Awaited<ReturnType<typeof launch>>
@@ -368,8 +368,8 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
       info(`multichat before: fields ${Object.keys(x)} ids ${(x.channels || []).map((c: any) => c.id)}; after: fields ${Object.keys(y || {})} ids ${(y?.channels || []).map((c: any) => `${c.id}[${Object.keys(c)}]`)}`)
     }
     for (const g of gone) info(`A→B ${g.key}: ${g.before.slice(-260)} ⇒ ${g.after.slice(-260)}`)
-    if (gone.length) bad(`${name}: ${gone.length} saved key(s) lost or changed by the upgrade`, gone.slice(0, 12))
-    else ok(`${name}: all ${keysOf(A).length} keys of snapshot A came back with the same values`)
+    if (gone.length) badAs(`${name}: the saved keys survive the upgrade`, `${gone.length} saved key(s) lost or changed`, gone.slice(0, 12))
+    else ok(`${name}: all ${keysOf(A).length} keys of snapshot A came back with the same values`, `${name}: the saved keys survive the upgrade`)
 
     // 3 user-visible
     const tabsAfter = ((await panel(q)).tabs || []) as string[]
@@ -410,8 +410,8 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     const C = await readStorage(env)
     const drift = lost(B, C)
     for (const g of drift) info(`B→C ${g.key}: ${g.before.slice(0, 100)} ⇒ ${g.after.slice(0, 100)}`)
-    if (drift.length) bad(`${name}: ${drift.length} key(s) changed between the second and third start`, drift.slice(0, 12))
-    else ok(`${name}: the third start left every key as the second found it`)
+    if (drift.length) badAs(`${name}: the third start leaves the keys alone`, `${drift.length} key(s) changed between the second and third start`, drift.slice(0, 12))
+    else ok(`${name}: the third start left every key as the second found it`, `${name}: the third start leaves the keys alone`)
     if (errs.length) bad(`${name}: errors by the third start`, errs.slice(0, 4))
   } finally {
     if (env) await env.close()

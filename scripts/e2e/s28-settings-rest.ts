@@ -25,7 +25,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { SETTINGS } from '../../src/lib/settings-schema.js'
-import { bad, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, setUiSetting, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, setUiSetting, shot, sleep, waitPanel, watchErrors } from './lib'
 
 type Def = {
   key: string
@@ -194,7 +194,7 @@ export async function s28SettingsRest() {
       errBase = nowErr
       if (sent.length) why.push(`looked like a chat send: ${sent.splice(0).join(', ')}`)
       if (why.length) {
-        bad(`${what}: ${why.join('; ')}`)
+        badAs(what, why.join('; '))
         await shot(pg, `s28-${what.replace(/\W+/g, '-').slice(0, 50)}`)
       } else ok(what)
     }

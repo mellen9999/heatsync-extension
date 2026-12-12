@@ -21,7 +21,7 @@
  *
  * Signed out, nothing is sent. Every key it touches is put back in a finally.
  */
-import { bad, extStorage, info, launch, liveChannels, liveYtVideo, ok, ringSince, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, ringSince, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
 
 type Env = Awaited<ReturnType<typeof launch>>
 type Plat = 'twitch' | 'kick' | 'youtube'
@@ -249,7 +249,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
   const name = plat
   const gate = GATE[plat]
   const check = (what: string, fails: string[], detail?: unknown) =>
-    fails.length ? bad(`${name}: ${what}: ${fails.join('; ')}`, detail) : ok(`${name}: ${what}`)
+    fails.length ? badAs(`${name}: ${what}`, fails.join('; '), detail) : ok(`${name}: ${what}`)
   const t0 = Date.now()
 
   await setGate(env, gate, false)

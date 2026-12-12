@@ -16,7 +16,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bad, extStorage, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
 
 const EN = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const L = (k: string) => EN[k].message as string
@@ -114,11 +114,13 @@ export async function s17MuteBlock() {
       if (cons.length > ce) why.push(`console: ${cons.slice(ce, ce + 2).join(' | ')}`)
       if (nowErr > errBase) why.push(`${nowErr - errBase} add-on error(s)`)
       errBase = nowErr
+      // the chatter is picked live, so the check is named without them
+      const named = what.split(who).join('the chatter')
       if (why.length) {
-        bad(`${what}: ${why.join('; ')}`, { p1: await panel(p), p2: await panel(p2) })
+        badAs(named, why.join('; '), { p1: await panel(p), p2: await panel(p2) })
         await shot(p, `s17-${what.replace(/\W+/g, '-')}-p1`)
         await shot(p2, `s17-${what.replace(/\W+/g, '-')}-p2`)
-      } else ok(what)
+      } else ok(what, named)
     }
     // their newest name on screen, right-clicked, then the menu's item by its label. A busy chat
     // moves the row under the pointer, and a row that never holds still for two frames times the

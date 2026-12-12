@@ -19,7 +19,7 @@
  * recompiles and repaints — no reload. A hide rule acts at ingest (main.js / social.js), before
  * the buffer, so rows already on screen are not taken back: only rows that arrive after count.
  */
-import { bad, extStorage, info, launch, liveChannels, liveYtVideo, ok, ringSince, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, ringSince, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
 
 type Env = Awaited<ReturnType<typeof launch>>
 type Plat = 'twitch' | 'kick' | 'youtube'
@@ -211,7 +211,7 @@ function pickWords(rows: { user: string; body: string }[], skip: Set<string>): {
 async function site(env: Env, plat: Plat, url: string, errs: string[]): Promise<boolean> {
   const name = plat
   const check = (what: string, fails: string[], detail?: unknown) =>
-    fails.length ? bad(`${name}: ${what}: ${fails.slice(0, 6).join(' | ')}${fails.length > 6 ? ` (+${fails.length - 6} more)` : ''}`, detail) : ok(`${name}: ${what}`)
+    fails.length ? badAs(`${name}: ${what}`, `${fails.slice(0, 6).join(' | ')}${fails.length > 6 ? ` (+${fails.length - 6} more)` : ''}`, detail) : ok(`${name}: ${what}`)
   const t0 = Date.now()
   const p = await env.ctx.newPage()
   watchErrors(p, name, errs)

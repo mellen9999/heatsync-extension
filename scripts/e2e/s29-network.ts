@@ -36,6 +36,7 @@
  */
 import {
   bad,
+  badAs,
   type Env,
   info,
   launch,
@@ -211,7 +212,7 @@ async function outageLeg(
   watchErrors(p, name, errs)
   const feed = name === 'twitch' ? openFeed(channel) : null
   const check = (what: string, fails: string[], detail?: unknown) =>
-    fails.length ? bad(`${name}: ${what}: ${fails.join('; ')}`, detail) : ok(`${name}: ${what}`)
+    fails.length ? badAs(`${name}: ${what}`, fails.join('; '), detail) : ok(`${name}: ${what}`)
   try {
     await p.goto(url, { waitUntil: 'domcontentloaded' })
     if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) {

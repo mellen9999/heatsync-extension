@@ -19,6 +19,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   bad,
+  badAs,
   dbg,
   info,
   launch,
@@ -168,7 +169,7 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
     if (m.type() === 'error' && /heatsync|Error in event handler/i.test(text) && !/Unsafe attempt to load URL/.test(text)) cons.push(`${name}: ${text.slice(0, 160)}`)
   })
   const check = (what: string, fails: string[], detail?: unknown) =>
-    fails.length ? bad(`${name}: ${what}: ${fails.join('; ')}`, detail) : ok(`${name}: ${what}`)
+    fails.length ? badAs(`${name}: ${what}`, fails.join('; '), detail) : ok(`${name}: ${what}`)
   try {
     await p.goto(url, { waitUntil: 'domcontentloaded' })
     if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) {

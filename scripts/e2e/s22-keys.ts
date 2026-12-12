@@ -26,7 +26,7 @@
  *
  * Not covered: Escape out of real fullscreen (the browser owns that key, no page can see it).
  */
-import { bad, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
 
 const SETTLE_MS = 12_000
 const KEYS = ['k', 'f', 't', 'm', ' ', 'j', 'l', 'c', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -165,7 +165,7 @@ async function rowsOn(p: any, ms = 20_000) {
 
 async function site(env: any, name: string, url: string, popout: string, saved: { id: string; twitch?: string; kick?: string }[], errs: string[], cons: string[]) {
   const check = (what: string, fails: string[], detail?: unknown) =>
-    fails.length ? bad(`${name}: ${what}: ${fails.join('; ')}`, detail) : ok(`${name}: ${what}`)
+    fails.length ? badAs(`${name}: ${what}`, fails.join('; '), detail) : ok(`${name}: ${what}`)
 
   await setUiSetting(env, 'tabCounter', 'unread')
   await setUiSetting(env, 'viMode', false)

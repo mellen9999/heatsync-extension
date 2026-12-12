@@ -17,7 +17,7 @@
  *     untouched; and on the live tab of page 2's second channel the same
  *   - nothing threw on the page, the console, or the add-on's error log
  */
-import { bad, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
 
 export const SETTLE_MS = 800
 
@@ -171,7 +171,7 @@ async function s18Composer(plat: Plat) {
       if (nowErr > errBase) why.push(`${nowErr - errBase} add-on error(s)`)
       errBase = nowErr
       if (why.length) {
-        bad(`${what}: ${why.join('; ')}`, await panel(pages[0]))
+        badAs(what, why.join('; '), await panel(pages[0]))
         for (const [i, pg] of pages.entries()) await shot(pg, `s18-${plat}-${what.replace(/\W+/g, '-').slice(0, 60)}-p${i + 1}`)
       } else ok(what)
     }

@@ -27,7 +27,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bad, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
+import { bad, badAs, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
 
 const LOCALES_DIR = join(ROOT, 'src', '_locales')
 const load = (l: string): Record<string, { message: string }> =>
@@ -326,21 +326,21 @@ async function oneLocale(lang: string, tw: string) {
       }
       if (r.raw.length) {
         clean = false
-        bad(`${where}: raw key or unresolved placeholder on screen: ${r.raw.slice(0, 4).join(' | ')}`)
+        badAs(where, `raw key or unresolved placeholder on screen: ${r.raw.slice(0, 4).join(' | ')}`)
       }
       if (r.clipped.length) {
         clean = false
-        bad(`${where}: ${r.clipped.length} label(s) cut`, r.clipped.slice(0, 6))
+        badAs(where, `${r.clipped.length} label(s) cut`, r.clipped.slice(0, 6))
       }
       if (r.outside.length) {
         clean = false
-        bad(`${where}: ${r.outside.length} control(s) past the edge`, r.outside.slice(0, 6))
+        badAs(where, `${r.outside.length} control(s) past the edge`, r.outside.slice(0, 6))
       }
       if (r.overlap.length) {
         clean = false
-        bad(`${where}: ${r.overlap.length} buttons on top of each other`, r.overlap.slice(0, 6))
+        badAs(where, `${r.overlap.length} buttons on top of each other`, r.overlap.slice(0, 6))
       }
-      if (clean) ok(`${where}: ${r.texts.length} strings, no raw key, nothing cut, nothing past the edge`)
+      if (clean) ok(`${where}: ${r.texts.length} strings, no raw key, nothing cut, nothing past the edge`, where)
       if (r.byDesign) info(`${where}: ${r.byDesign} button label(s) and command usage english on purpose (card-l10n.js, slash-registry.js)`)
       if (r.exempted) info(`${where}: ${r.exempted} clip(s) in an exempt scroller`)
       if (lang === 'ar' && r.align) info(`${where}: first text ${r.align.sel} text-align=${r.align.textAlign}, gap to the start ${r.align.gapStart}px, to the end ${r.align.gapEnd}px`)

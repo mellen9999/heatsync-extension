@@ -42,6 +42,9 @@ const VOLATILE: Record<string, string> = {
   'local.hs_cosmetics_7tv_v1': 'cache of 7tv cosmetics, re-stamped `at` on every refetch (multichat/cosmetics.js:28)',
   'local.hs_cosmetics_v1': 'cache of heatsync cosmetics, re-stamped `at` on every refetch (multichat/paints.js:588)',
   'local.hs_emote_boxw_v1': 'cache of measured emote widths, re-stamped `at` on every write (multichat/emotes.js:4113)',
+  'local.hs_7tv_global_cache': 'cache of 7tv\'s global emote list, fetched again after an update so its newer fields (flags, season) land (background/04-emotes.js:518)',
+  'local.sender_emote_sets': 'cache of chatters\' 7tv sets, thrown away when its format version moves and fetched again (multichat/emotes.js:3138)',
+  'local.sender_emote_sets_v': 'format version of the cache above; written again when a fetch lands, so a later start can move it (multichat/emotes.js:2903,3138)',
   'local.hs_diag_page': 'the page\'s own health note, rewritten with a timestamp on every page (background/08-diag-push.js:439)',
   'local.hs_health_at': 'timestamp of the last health write (background/01-core.js:1103)',
   'local.hs_stream_events': 'ring of the live channels\' stream events (went live, switched game), gains a line whenever one happens mid-run (multichat/main-settings.js STREAM_EVENTS_KEY)',
@@ -86,6 +89,9 @@ const KEEPS: Record<string, (before: any, after: any) => boolean> = {
       Object.entries(a || {}).every(([k, v]) => k === 'channels' || stable(v) === stable(b?.[k]))
     )
   },
+  // the synced settings record: every saved setting stays equal; the new build adds the defaults and
+  // one-time markers it introduced (tabCounter, tabCounterOff_v1, ...) next to them, which is no loss
+  'sync.ui_settings': (a, b) => Object.entries(a || {}).every(([k, v]) => stable(v) === stable(b?.[k])),
 }
 
 const MASK = /token|secret|auth/i
@@ -139,7 +145,7 @@ function lost(a: Snap, b: Snap) {
     for (const [k, v] of Object.entries(a[area])) {
       // the add-on's error log is asserted on its own (it may only grow, and growth is a finding)
       if (`${area}.${k}` in VOLATILE || `${area}.${k}` === 'local.hs_errors') continue
-      if (area === 'local' && KEEPS[`local.${k}`]?.(v, b[area][k])) continue
+      if (KEEPS[`${area}.${k}`]?.(v, b[area][k])) continue
       if (area === 'local' && kickRingMoved(k, v, a, b)) continue
       if (!(k in b[area])) out.push({ key: `${area}.${k}`, before: show(k, v), after: '(gone)' })
       else if (stable(v) !== stable(b[area][k])) out.push({ key: `${area}.${k}`, before: show(k, v), after: show(k, b[area][k]) })
@@ -226,8 +232,9 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     if (!who.muted || !who.blocked || !who.word) return bad(`${name}: too little chat on ${tw[0]} to pick a chatter and a word`, who)
     info(`saving: mute one chatter, block another, hide the word "${who.word}" (${who.wordRows} rows said it)`)
     const now = Date.now()
-    // a saved rule lives in two places (setting 'chatFilterRules' is local-mirror): the synced
-    // settings record and its local copy. Writing only one is not a state a user can reach.
+    // a saved rule lives only in chrome.storage.local (chatFilterRules is a blocklist key: too big for
+    // sync, every write of the synced settings record drops it — utils.js UI_SYNC_BLOCKLIST). A copy
+    // seeded into the synced record is not a state a user can reach, so it is not seeded.
     const rules = JSON.stringify([{ id: 'e2e-hide', enabled: true, action: 'hide', color: '#ffff00', scope: 'all', match: { type: 'keyword', value: who.word } }])
     await writeLocal(env, {
       muted_users: [{ username: who.muted, expiresAt: now + 30 * 86400000 }],
@@ -241,7 +248,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     })
     // a bool, a range and a text setting, all off their defaults
     await writeSync(env, {
-      ui_settings: { ...((await readStorage(env)).sync.ui_settings as object | undefined), chatFilterRules: rules, timestamps: true, mentionSoundVolume: 0.65, mentionSoundName: 'e2e ping' },
+      ui_settings: { ...((await readStorage(env)).sync.ui_settings as object | undefined), timestamps: true, mentionSoundVolume: 0.65, mentionSoundName: 'e2e ping' },
     })
     await sleep(45_000) // a while on the stream, the old build writing whatever it writes
     const tabsBefore = ((await panel(p)).tabs || []) as string[]

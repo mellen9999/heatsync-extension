@@ -954,6 +954,7 @@ const MULTICHAT_MODULES = [
   'takeover.js',
   'notifs.js',
   'styles.js',
+  'kick-panel-css.js',
   'seen-state.js',
   'tab-counter.js',
   'tab-mode.js',

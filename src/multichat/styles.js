@@ -10,7 +10,8 @@ function injectStyles() {
   const style = document.createElement('style')
   style.id = 'hs-mc-styles'
   const css = '__HS_STYLES_BUNDLE__'
-  style.textContent = css
+  // kick: the panel sits beside <body> (kick-panel-css.js), so the sheet gets a twin for each selector that assumes it is inside
+  style.textContent = isKick ? kickPanelCss(css) : css
   document.head.appendChild(cleanup.trackNode(style))
 }
 

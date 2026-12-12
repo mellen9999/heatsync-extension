@@ -328,9 +328,7 @@ function rehomeKickPanel() {
   const c = document.getElementById('hs-mc-container')
   if (!c?.parentElement || !kickPageHidden(c.parentElement)) return false
   // no chatroom on screen (left for /browse): the body, where a no-channel page keeps it
-  const room = kickChatroom()
-  if (room) room.after(c)
-  else document.body.appendChild(c)
+  document.documentElement.appendChild(c)
   try {
     updateKickNoChannelClass()
   } catch (_) {}
@@ -376,8 +374,9 @@ function softKickNav(prevLiveCh) {
     rearmLiveYtAuto()
   } catch (_) {}
   document.body.classList.add('hs-mc-navigating')
-  if (container.parentElement && container.parentElement !== document.body) {
-    document.body.appendChild(container)
+  // beside <body> the panel is out of react's way already (it only moves when a page left it in kick's tree)
+  if (container.parentElement && container.parentElement !== document.documentElement && container.parentElement !== document.body) {
+    document.documentElement.appendChild(container)
   }
   try {
     updateKickNoChannelClass()
@@ -437,8 +436,11 @@ function softKickNav(prevLiveCh) {
     // the chatroom of the copy on screen: getElementById can return the hidden old page's
     const chatRoom = kickChatroom()
     const c = document.getElementById('hs-mc-container')
-    if (chatRoom && c && c.previousElementSibling !== chatRoom) {
-      chatRoom.after(c)
+    // the panel stays beside <body> (kick-panel-css.js); a copy left inside kick's tree is brought out
+    if (chatRoom && c && c.parentElement !== document.documentElement) {
+      document.documentElement.appendChild(c)
+    }
+    if (chatRoom && c) {
       try {
         updateKickNoChannelClass()
       } catch (_) {}

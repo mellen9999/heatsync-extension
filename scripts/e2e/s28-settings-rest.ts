@@ -181,7 +181,12 @@ export async function s28SettingsRest() {
     const step = async (what: string, fn: () => Promise<string[]>, pg: any = p) => {
       const pe = errs.length
       const ce = cons.length
-      const why = await fn().catch(async (e) => [`threw: ${String(e?.message || e).split('\n')[0].slice(0, 160)} [${await where(pg)}]`])
+      // a click that timed out says what stood in its way on the line after the first: keep that line
+      const why = await fn().catch(async (e) => {
+        const lines = String(e?.message || e).split('\n')
+        const cause = lines.find((l, i) => i > 0 && /intercepts pointer events|not visible|not enabled|not stable|detached/.test(l))
+        return [`threw: ${lines[0].slice(0, 160)}${cause ? ` (${cause.trim().slice(0, 200)})` : ''} [${await where(pg)}]`]
+      })
       const nowErr = await hsErrors()
       if (errs.length > pe) why.push(`page error: ${errs.at(-1)?.slice(0, 160)}`)
       if (cons.length > ce) why.push(`console: ${cons.slice(ce, ce + 2).join(' | ')}`)
@@ -334,9 +339,11 @@ export async function s28SettingsRest() {
       await sleep(1100)
       const d = BY.get('customFontName') as Def
       const got = eff(d, await readDef(d))
-      // back to the choice set above ('twitch'), which the later checks expect
-      await find('display', 'button[data-set-key="fontFamily"][data-set-value="twitch"]')
-      await p.click('button[data-set-key="fontFamily"][data-set-value="twitch"]', { timeout: 5000 })
+      // back to the choice set above (the first one that is not the default: the page's own font is
+      // the default since 12-06, so it is system monospace), which the later checks expect
+      const mix = String(recs.find((r) => r.d.key === 'fontFamily')?.want)
+      await find('display', `button[data-set-key="fontFamily"][data-set-value="${mix}"]`)
+      await p.click(`button[data-set-key="fontFamily"][data-set-value="${mix}"]`, { timeout: 5000 })
       await sleep(800)
       return got === 'DejaVu Sans Mono' ? [] : [`stored ${JSON.stringify(got)}`]
     })

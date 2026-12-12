@@ -173,6 +173,14 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   await p.goto(url, { waitUntil: 'domcontentloaded' })
   await p.bringToFront()
   if (!(await waitPanel(p))) return bad(`${name}: the panel never mounted`, await panel(p))
+  // the tab number is off by default since 12-05, and a fresh profile flips whatever it holds to off once,
+  // on its first boot (tabCounterOff_v1, settings-schema.js): the pick is made after that, as a person would
+  for (let i = 0; i < 15; i++) {
+    // @ts-ignore — extension page
+    if (await extStorage(env, async () => (await chrome.storage.sync.get('ui_settings')).ui_settings?.tabCounterOff_v1 === true)) break
+    await sleep(1000)
+  }
+  await setUiSetting(env, 'tabCounter', 'unread')
   await sleep(SETTLE_MS)
   const first = await snap(p)
   if (!first.has || !(await rowsOn(p))) {

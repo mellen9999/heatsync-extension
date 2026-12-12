@@ -43,7 +43,9 @@ import {
 const RAW_KEY = /\b(mc|lib|btn|content|hsbtn|welcome|popup|common)_[a-z0-9_]{3,}\b/
 const MSG = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const L = (k: string): string => MSG[k]?.message ?? k
-const TOUR_IDS = ['menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
+// the cards in order (multichat/tour.js TOUR_STEPS); the two that hold switches have no line and no arrow
+const TOUR_IDS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
+const ROW_CARDS = new Set(['look', 'switches'])
 // tabs that are not a chat: whatever else is visible is the stream's own tab
 const NOT_CHAT = new Set(['feed', 'discover', 'whispers', 'mentions', 'pinned', 'modlog', 'add', 'settings', 'popout', 'collapse', 'actions', 'subscribe'])
 
@@ -134,8 +136,8 @@ export async function s19FirstRun() {
     if (mine.length) bad('welcome threw', mine)
     else ok('welcome: no page errors, no console errors')
     // what the page and the install wrote (read before any link opens a site: a site's panel consumes the flag)
-    const st0 = await stored(env, ['hs_fresh_install_hidden_tabs', 'hs_tour_seen', 'hs_tour_step', 'auth_token_encrypted'])
-    if (st0.hs_tour_seen !== undefined || st0.hs_tour_step !== undefined) bad('welcome marked the tour seen/stepped', st0)
+    const st0 = await stored(env, ['hs_fresh_install_hidden_tabs', 'hs_tour_seen', 'hs_tour_card', 'auth_token_encrypted'])
+    if (st0.hs_tour_seen !== undefined || st0.hs_tour_card !== undefined) bad('welcome marked the tour seen/stepped', st0)
     else ok('welcome did not touch the tour flags')
     if (st0.hs_fresh_install_hidden_tabs !== true) bad('install did not stamp hs_fresh_install_hidden_tabs', st0)
     // every link: a click opens the place it names, in a new tab, never in the welcome tab
@@ -269,7 +271,7 @@ export async function s19FirstRun() {
       // the arrow is drawn by an observer a frame or two after the card
       const c: any = await until(async () => {
         const s: any = await card(p1)
-        return s && (id === 'switches' || s.arrow) ? s : null
+        return s && (ROW_CARDS.has(id) || s.arrow) ? s : null
       }, 4000, 200) || (await card(p1))
       if (!c) {
         bad(`tour card ${i + 1}/${TOUR_IDS.length} (${id}) vanished`, await tourState(p1))
@@ -278,24 +280,25 @@ export async function s19FirstRun() {
       const where = `tour ${c.num} ${id}`
       if (c.idx !== i) bad(`${where}: expected card ${i + 1}`, c.num)
       if (!c.cardIn) bad(`${where}: the card is not fully on screen`, { card: c.cardRect, viewport: c.viewport })
-      if (RAW_KEY.test(c.text) || !c.title.trim() || (id !== 'switches' && !c.line.trim())) bad(`${where}: card text is raw or empty`, c.text)
-      if (id !== 'switches') {
+      if (RAW_KEY.test(c.text) || !c.title.trim() || (!ROW_CARDS.has(id) && !c.line.trim())) bad(`${where}: card text is raw or empty`, c.text)
+      if (!ROW_CARDS.has(id)) {
         if (!c.target) bad(`${where}: the thing it points at is not on screen`, { tgt: c.tgtRect })
         else if (!c.arrow) bad(`${where}: the target is there but no arrow is drawn`, { tgt: c.tgtRect, card: c.cardRect })
         else if (!c.arrow.in || c.arrow.onCard) bad(`${where}: the arrow is off screen or on top of the card`, { arrow: c.arrow, card: c.cardRect })
         else ok(`${where}: card on screen, arrow ${c.arrow.glyph} on its target`)
       } else {
-        if (c.rows.length < 3) bad(`${where}: the switches card shows ${c.rows.length} switches (want 3+)`, c.rows)
+        if (c.rows.length < 3) bad(`${where}: the ${id} card shows ${c.rows.length} switches (want 3+)`, c.rows)
         else ok(`${where}: switches shown (${c.rows.length}), card on screen`)
-        if (c.arrow) bad(`${where}: the last card points an arrow though it has no target`, c.arrow)
+        if (c.arrow) bad(`${where}: the ${id} card points an arrow though it has no target`, c.arrow)
       }
       if (i === 2 && !resumed) {
         // progress is kept: a reload resumes where the viewer stopped
         resumed = true
-        const step = await until(async () => (await stored(env, 'hs_tour_step')).hs_tour_step === 2, 4000)
-        if (!step) bad('tour: the step was not saved at card 3', await stored(env, ['hs_tour_step', 'hs_tour_seen']))
+        // the place is kept by card id, not index (tour.js TOUR_STEP_KEY)
+        const step = await until(async () => (await stored(env, 'hs_tour_card')).hs_tour_card === id, 4000)
+        if (!step) bad('tour: the step was not saved at card 3', await stored(env, ['hs_tour_card', 'hs_tour_seen']))
         await p1.reload({ waitUntil: 'domcontentloaded' })
-        const back = await p1.waitForFunction(() => document.querySelector('.hs-mc-tour-n')?.textContent === '3/6' && !(document.getElementById('hs-mc-tour') as HTMLElement).hidden, null, { timeout: 30_000 }).then(() => true, () => false)
+        const back = await p1.waitForFunction((n3: string) => document.querySelector('.hs-mc-tour-n')?.textContent === n3 && !(document.getElementById('hs-mc-tour') as HTMLElement).hidden, `3/${TOUR_IDS.length}`, { timeout: 30_000 }).then(() => true, () => false)
         if (back) ok('tour: a reload mid-tour resumes at card 3')
         else bad('tour: a reload mid-tour did not resume at card 3', await card(p1))
       }
@@ -309,10 +312,10 @@ export async function s19FirstRun() {
     }
     await p1.click('.hs-mc-tour-done', { timeout: 5000 }).catch((e: Error) => bad('tour: the final button is not clickable', String(e).slice(0, 160)))
     const seen = await until(async () => (await stored(env, 'hs_tour_seen')).hs_tour_seen === true, 4000)
-    const left = await stored(env, 'hs_tour_step')
-    if (!seen) bad('tour: finishing did not store hs_tour_seen=true', await stored(env, ['hs_tour_seen', 'hs_tour_step']))
+    const left = await stored(env, 'hs_tour_card')
+    if (!seen) bad('tour: finishing did not store hs_tour_seen=true', await stored(env, ['hs_tour_seen', 'hs_tour_card']))
     else ok('tour: finishing stores hs_tour_seen=true')
-    if (left.hs_tour_step !== undefined) bad('tour: the saved step is still there after finishing', left)
+    if (left.hs_tour_card !== undefined) bad('tour: the saved step is still there after finishing', left)
     if (await p1.$('#hs-mc-tour:not([hidden])')) bad('tour: the card is still up after finishing')
     if (await p1.$('#hs-mc-tour-arrow')) bad('tour: the arrow is still up after finishing')
     const hit = await tabBarHit(p1)

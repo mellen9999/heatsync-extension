@@ -60,8 +60,14 @@ const PLACEHOLDER = '\\$\\d\\b|\\$[A-Z][A-Z0-9_]*\\$|\\{\\d+\\}|%s|%\\d\\$s'
 // argument hints are never translated there (slash-registry.js slashHelpText), only the words after it
 const CARD_ENGLISH = '.hs-card-action, .hs-card-label, .hs-mc-dest, .hs-mc-set-help-cmd > b'
 
+// strings that show braces ON PURPOSE: the settings block for your own slash commands names the
+// slots a command body may use ({1} {2+} {input} {channel} {user}) and they are typed as written,
+// in every language (multichat/user-commands-ui.js). Exempt by key, whole string, never by the pattern.
+const LITERAL_KEYS = ['mc_usercmd_hint']
+
 const EXEMPT: [string, string][] = [
   ['.hs-mc-tabs-scroll', 'the channel tabs scroll sideways on purpose'],
+  ['.hs-card-bio', "a streamer's own bio is the card's two-line clamp on purpose (styles/20-card.css), and it is their words, not a translation"],
 ]
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase()
@@ -80,7 +86,7 @@ type Look = {
 }
 
 /** In the page: everything the oracles read, for the roots named. */
-const lookIn = ([roots, viewportRoots, rawSrc, phSrc, exempt, panelSel, cardEn]: [string, string, string, string, string[], string, string]) => {
+const lookIn = ([roots, viewportRoots, rawSrc, phSrc, exempt, panelSel, cardEn, literal]: [string, string, string, string, string[], string, string, string[]]) => {
   const raw = new RegExp(rawSrc)
   const ph = new RegExp(phSrc)
   const rootEls = [...document.querySelectorAll(roots)] as HTMLElement[]
@@ -112,7 +118,7 @@ const lookIn = ([roots, viewportRoots, rawSrc, phSrc, exempt, panelSel, cardEn]:
     out.where[s] = cur
     if (curEl?.closest(cardEn)) out.byDesign++
     else out.texts.push(s)
-    if (raw.test(s) || ph.test(s)) out.raw.push(s.slice(0, 120))
+    if ((raw.test(s) || ph.test(s)) && !literal.includes(s.toLowerCase())) out.raw.push(s.slice(0, 120))
   }
   const rangeOf = (e: HTMLElement) => {
     const rg = document.createRange()
@@ -309,7 +315,7 @@ async function oneLocale(lang: string, tw: string) {
     // ── one look at a surface ──
     const surfacesDone: string[] = []
     const look = async (pg: any, surface: string, roots: string, viewportRoots = '.hs-mc-ctx, #hs-mc-tour, #hs-pcard-floating', panelSel = '#hs-mc-container') => {
-      const r: Look = await pg.evaluate(lookIn, [roots, viewportRoots, RAW_KEY, PLACEHOLDER, EXEMPT.map((e) => e[0]), panelSel, CARD_ENGLISH])
+      const r: Look = await pg.evaluate(lookIn, [roots, viewportRoots, RAW_KEY, PLACEHOLDER, EXEMPT.map((e) => e[0]), panelSel, CARD_ENGLISH, LITERAL_KEYS.map((k) => norm(L(k)))])
       await shot(pg, `s27-${lang}-${surface.replace(/[^a-z0-9]+/gi, '-')}`)
       surfacesDone.push(surface)
       const where = `${tag} ${surface}`

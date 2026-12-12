@@ -49,6 +49,13 @@ bun scripts/e2e/run.ts --only s2   # one family; no flag runs them all
 - es modules (`import`/`export`)
 - conventional commits: `feat:`, `fix:`, `refactor:`, `chore:`
 
+## rules
+
+- signed out first: anything that needs no heatsync identity works with no login. it runs on chrome.storage on the device, on public reads, or on the browser's own twitch, kick or youtube session. device lists merge into the account at login
+- what truly needs an account says so plainly. never "again" or "log back in" to someone who never signed in
+- a get read retries once with no token on a final 401. never a write
+- copy is lowercase and terse. every new or changed string lands in all locales
+
 ## submitting a pr
 
 1. fork, branch off `main`

@@ -323,11 +323,10 @@ function kickChatroom() {
 function kickChatroomLoose() {
   return kickChatroom() || [...document.querySelectorAll('[id*="chatroom"]')].find((e) => !kickPageHidden(e)) || null
 }
-/** The panel's host went hidden: move it beside the chatroom on screen. True when moved. */
+/** The panel was left in a page kick keeps hidden: it goes beside <body>, out of every page copy. True when moved. */
 function rehomeKickPanel() {
   const c = document.getElementById('hs-mc-container')
   if (!c?.parentElement || !kickPageHidden(c.parentElement)) return false
-  // no chatroom on screen (left for /browse): the body, where a no-channel page keeps it
   document.documentElement.appendChild(c)
   try {
     updateKickNoChannelClass()

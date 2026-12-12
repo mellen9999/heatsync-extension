@@ -12,9 +12,12 @@
 //
 //   #channel-chatroom ~ #hs-mc-container   ->  #hs-mc-container#hs-mc-container   (two ids, as before)
 //   body<c> <rest>                         ->  body<c> ~ <rest>   (`~ * <rest>` when rest is not the panel)
+//   body<c> > #hs-mc-container             ->  body<c> ~ #hs-mc-container
 //   [html >] body > <rest>                 ->  html > <rest>
 //
 // A selector this does not recognise is left exactly as it is. Pure: css in, css out.
+//
+// Events from the panel no longer pass through <body>: a listener that wants them sits on document.
 
 const KICK_PANEL_ID = '#hs-mc-container'
 const KICK_PANEL_SIBLING = '#channel-chatroom ~ #hs-mc-container'
@@ -56,10 +59,13 @@ function kickPanelSelectorTwins(selector) {
   if (s.includes(KICK_PANEL_SIBLING)) s = s.split(KICK_PANEL_SIBLING).join(KICK_PANEL_TWIN)
   if (s !== sel) twins.push(s)
   // `html > body > X` and `body > X`: the roots that sat on <body> now sit on <html>
-  if (/(^|[\s(,])(html\s*>\s*)?body\s*>/.test(s)) {
+  if (/(^|[\s(,])(html\s*>\s*)?body\s*>/.test(s) && /hs-|heatsync/.test(s)) {
     const t = s.replace(/(^|(?<=[\s(,]))(html\s*>\s*)?body(?=\s*>)/g, 'html')
     if (t !== s) twins.push(t)
   }
+  // `body<compound> > #hs-mc-container`: the panel was the body's child, now its sibling
+  const child = /^body((?:[.#][\w-]+|:[\w-]+(?:\([^)]*\))?|\[[^\]]*\])+)\s*>\s*(#hs-mc-container.*)$/s.exec(s)
+  if (child) twins.push(`body${child[1]} ~ ${child[2]}`)
   // `body<compound> <rest>`: the body is now a sibling of the panel, not its ancestor
   const m = /^body((?:[.#][\w-]+|:[\w-]+(?:\([^)]*\))?|\[[^\]]*\])*)\s+(?![>+~])(.+)$/s.exec(s)
   if (m && /hs-|#channel-chatroom|#hs-mc/.test(m[2])) {

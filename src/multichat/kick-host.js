@@ -323,11 +323,14 @@ function kickChatroom() {
 function kickChatroomLoose() {
   return kickChatroom() || [...document.querySelectorAll('[id*="chatroom"]')].find((e) => !kickPageHidden(e)) || null
 }
-/** The panel was left in a page kick keeps hidden: it goes beside <body>, out of every page copy. True when moved. */
+/** The panel's host went hidden: move it beside the chatroom on screen. True when moved. */
 function rehomeKickPanel() {
   const c = document.getElementById('hs-mc-container')
   if (!c?.parentElement || !kickPageHidden(c.parentElement)) return false
-  document.documentElement.appendChild(c)
+  // no chatroom on screen (left for /browse): the body, where a no-channel page keeps it
+  const room = kickChatroom()
+  if (room) room.after(c)
+  else document.body.appendChild(c)
   try {
     updateKickNoChannelClass()
   } catch (_) {}
@@ -373,13 +376,8 @@ function softKickNav(prevLiveCh) {
     rearmLiveYtAuto()
   } catch (_) {}
   document.body.classList.add('hs-mc-navigating')
-  // beside <body> the panel is out of react's way already (it only moves when a page left it in kick's tree)
-  if (
-    container.parentElement &&
-    container.parentElement !== document.documentElement &&
-    container.parentElement !== document.body
-  ) {
-    document.documentElement.appendChild(container)
+  if (container.parentElement && container.parentElement !== document.body) {
+    document.body.appendChild(container)
   }
   try {
     updateKickNoChannelClass()
@@ -439,11 +437,8 @@ function softKickNav(prevLiveCh) {
     // the chatroom of the copy on screen: getElementById can return the hidden old page's
     const chatRoom = kickChatroom()
     const c = document.getElementById('hs-mc-container')
-    // the panel stays beside <body> (kick-panel-css.js); a copy left inside kick's tree is brought out
-    if (chatRoom && c && c.parentElement !== document.documentElement) {
-      document.documentElement.appendChild(c)
-    }
-    if (chatRoom && c) {
+    if (chatRoom && c && c.previousElementSibling !== chatRoom) {
+      chatRoom.after(c)
       try {
         updateKickNoChannelClass()
       } catch (_) {}

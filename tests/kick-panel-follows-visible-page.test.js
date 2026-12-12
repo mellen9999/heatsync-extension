@@ -37,21 +37,18 @@ function kickPage(newPage = '<div id="channel-chatroom"></div>') {
   const hideOld = () => document.getElementById('old').setAttribute('style', 'display: none !important;')
   const where = () => {
     const c = document.getElementById('hs-mc-container')
-    return c.parentElement === document.documentElement
-      ? 'html'
-      : c.parentElement === document.body
-        ? 'body'
-        : c.closest('.page').id
+    return c.parentElement === document.body ? 'body' : c.closest('.page').id
   }
   return { document, api, hideOld, where, calls }
 }
 
 describe('kick: chatroom lookups skip the pages kick keeps hidden', () => {
-  test('old copy hidden after the nav: the panel leaves it for beside <body>, out of every kept copy', () => {
-    const { api, hideOld, where, calls } = kickPage()
+  test('old copy hidden after the nav: the panel moves beside the new chatroom', () => {
+    const { document, api, hideOld, where, calls } = kickPage()
     hideOld()
     expect(api.rehomeKickPanel()).toBe(true)
-    expect(where()).toBe('html')
+    expect(where()).toBe('new')
+    expect(document.getElementById('hs-mc-container').previousElementSibling.id).toBe('channel-chatroom')
     expect(calls).toEqual(['class'])
   })
 
@@ -61,13 +58,13 @@ describe('kick: chatroom lookups skip the pages kick keeps hidden', () => {
     expect(api.kickChatroom().closest('.page').id).toBe('new')
   })
 
-  test('left for /browse (no chatroom on screen): no chatroom, and the panel goes beside the body', () => {
+  test('left for /browse (no chatroom on screen): no chatroom, and the panel goes to the body', () => {
     const { api, hideOld, where } = kickPage('<div class="browse-grid"></div>')
     hideOld()
     expect(api.kickChatroom()).toBe(null)
     expect(api.kickChatroomLoose()).toBe(null)
     expect(api.rehomeKickPanel()).toBe(true)
-    expect(where()).toBe('html')
+    expect(where()).toBe('body')
   })
 
   test('chat the user hid (by class, not inline on the page) is not a hidden copy', () => {

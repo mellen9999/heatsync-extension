@@ -4152,7 +4152,7 @@ function setupFeedPostLinkHover() {
     { passive: true, capture: true, signal: mcSignal },
   )
 
-  document.addEventListener(
+  document.body.addEventListener(
     'mouseover',
     (ev) => {
       const link = ev.target.closest?.(LINK_SEL)
@@ -4292,7 +4292,7 @@ function setupFeedPostLinkHover() {
     { signal: mcSignal },
   )
 
-  document.addEventListener(
+  document.body.addEventListener(
     'mouseout',
     (ev) => {
       const link = ev.target.closest?.(LINK_SEL)

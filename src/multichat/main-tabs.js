@@ -640,11 +640,8 @@ function getOrCreateHsContainer(chatRoom) {
     )
   } else if (isKick) {
     if (chatRoom) {
-      // Beside <body>, not in kick's page: kick's :has() rules restyle everything inside the body whenever
-      // its page churns (30-50% of the main thread on a busy chat, kick-panel-css.js). The panel is
-      // position:fixed and the page makes room with margins, so it needs no place in kick's layout.
-      parent = document.documentElement
-      parent.appendChild(container)
+      parent = chatRoom.parentElement
+      chatRoom.after(container)
       // Same teardown contract as the body-mount branches: without it,
       // disabling/reloading the extension strands a zombie panel in kick's DOM.
       mcSignal.addEventListener(
@@ -658,12 +655,12 @@ function getOrCreateHsContainer(chatRoom) {
       // No #channel-chatroom on this Kick URL (browse, settings, search,
       // categories, …) — body-mount as a position:fixed overlay via the
       // hs-kick-no-channel CSS rules. Same teardown contract as Twitch.
-      parent = document.documentElement
+      parent = document.body
       parent.appendChild(container)
       mcSignal.addEventListener(
         'abort',
         () => {
-          if (container?.isConnected) container.remove()
+          if (container && container.parentElement === document.body) container.remove()
         },
         { once: true },
       )

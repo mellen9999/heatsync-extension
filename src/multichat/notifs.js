@@ -322,7 +322,7 @@ const HsNotifs = (() => {
   }
 
   function _ensureContainer(name, l) {
-    if (l._container?.isConnected) return l._container
+    if (l._container && document.body.contains(l._container)) return l._container
     let el = document.getElementById(`hs-notif-layer-${name}`)
     if (!el) {
       // external layers are owned by overlay chrome (e.g. the statusbar slot

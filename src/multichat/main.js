@@ -2275,13 +2275,7 @@ if (isKick) {
       // Same URL — don't move anything
       if (location.pathname === href) return
       const container = document.getElementById('hs-mc-container')
-      // beside <body> (kick-panel-css.js) it is out of react's way: nothing to migrate
-      if (
-        !container ||
-        container.parentElement === document.body ||
-        container.parentElement === document.documentElement
-      )
-        return
+      if (!container || container.parentElement === document.body) return
       // Pre-emptive migrate. Runs BEFORE Kick's React handler fires.
       document.body.appendChild(container)
       document.body.classList.add('hs-mc-navigating')

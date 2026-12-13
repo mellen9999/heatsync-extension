@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.205] — 2026-12-13
+
+### fixed
+- **twitch whispers draw heatsync emotes** — a whisper someone sends you draws their heatsync emotes (their own set, then the globals), and the whispers you send draw yours.
+- **open profile cards stay current** — a card you have open re-reads when your connection comes back, so a change made while you were away shows up; two quick edits in a row end on the newest one.
+
 ## [1.7.204] — 2026-12-13
 
 ### added

@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.206] — 2026-12-13
+
+### fixed
+- **right-click on text you selected** — select part of a message and right-click it: the browser's own menu opens (copy, search the web for it, translate), on heatsync's chat and on twitch's and kick's own. a right-click anywhere else still opens the message menu.
+- **youtube theatre with chat on the right** — no black band under the video, and the title row (share, save, youtube's chat button) ends where the panel begins instead of running under it.
+
 ## [1.7.205] — 2026-12-13
 
 ### fixed

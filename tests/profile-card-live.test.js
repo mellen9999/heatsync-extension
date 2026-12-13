@@ -24,7 +24,7 @@ function rig(open) {
     'env',
     'fetchCardPayload',
     'renderProfileCardView',
-    `const _cardCache = env.card; const _profileCache = env.profile; let activeProfileCard = env.open
+    `const _cardCache = env.card; const _profileCache = env.profile; const _cardInflight = new Map(); let activeProfileCard = env.open
 ${fn(CARD, 'pcRereadOpenCard')}
 ${fn(CARD, 'pcRefreshAfterFollowChange')}
 ${fn(CARD, 'pcRefreshCardFor')}
@@ -190,5 +190,113 @@ return { pcAuthorSync, set: (o) => { activeProfileCard = o } }`,
     ])
     await sw.send({ type: 'feed_author', room: null }, tab)
     expect(rooms().at(-1)).toEqual({ type: 'feed:leave', feed: 'author:42' })
+  })
+})
+
+describe('a change while the socket was away, or a second change inside one request', () => {
+  test('the socket coming back re-reads the open card (nothing replays a missed profile:updated)', async () => {
+    const open = { username: 'a', platform: 'twitch', data: { id: 'u1', color: '#ffffff' } }
+    const r = rig(open)
+    r.pcRefreshCardFor([open?.data?.id]) // the exact call the ws_connected listener makes
+    await tick()
+    expect(r.asked).toEqual([['twitch', 'a']])
+    expect(open.data.color).toBe('#00ff00')
+  })
+  test('and does nothing with no card, a loading card, or an errored one', async () => {
+    for (const open of [
+      null,
+      { username: 'a', data: null },
+      { username: 'a', data: { error: true } },
+      { username: 'a', data: { id: null } },
+    ]) {
+      const r = rig(open)
+      r.pcRefreshCardFor([open?.data?.id])
+      await tick()
+      expect(r.asked).toEqual([])
+    }
+  })
+  test("wired: the worker's ws_connected reaches the card (the panel's own push listener)", () => {
+    expect(STATE).toContain("msg?.type === 'ws_connected') return void pcRefreshCardFor([activeProfileCard?.data?.id])")
+  })
+
+  const TOOLTIPS = readFileSync(join(ROOT, 'tooltips.js'), 'utf8')
+  function cardFetchRig() {
+    const calls = []
+    const _cardCache = new Map()
+    const _cardInflight = new Map()
+    const api = new Function(
+      'apiFetch',
+      '_cardCache',
+      '_cardInflight',
+      `const CARD_CACHE_TTL = 60000
+let _cardSeq = 0
+const canonPlatform = (p) => p
+const cardOpenChannels = () => []
+const hsLocalFollowOverlay = () => {}
+${fn(TOOLTIPS, 'fetchCardPayload')}
+return { fetchCardPayload, pcDropAskedCards: () => _cardInflight.clear() }`,
+    )(
+      () =>
+        new Promise((resolve) => {
+          calls.push((bio) => resolve({ ok: true, data: { profile: { id: 'u1', bio } } }))
+        }),
+      _cardCache,
+      _cardInflight,
+    )
+    return { ...api, calls, _cardCache }
+  }
+  test('a re-read after a change does not ride the request that was already out', async () => {
+    const r = cardFetchRig()
+    const first = r.fetchCardPayload('twitch', 'a')
+    expect(r.calls).toHaveLength(1)
+    r.fetchCardPayload('twitch', 'a') // same words, same request: that is the dedupe
+    expect(r.calls).toHaveLength(1)
+    r.pcDropAskedCards() // a profile:updated frame landed
+    const second = r.fetchCardPayload('twitch', 'a')
+    expect(r.calls).toHaveLength(2)
+    r.calls[1]('new bio')
+    expect((await second).profile.bio).toBe('new bio')
+    r.calls[0]('old bio') // the early answer lands last
+    expect((await first).profile.bio).toBe('old bio')
+    // and it does not take the place of the newer one
+    expect(r._cardCache.get('twitch:a').payload.profile.bio).toBe('new bio')
+  })
+  test('an early answer that lands first is simply replaced by the newer one', async () => {
+    const r = cardFetchRig()
+    const first = r.fetchCardPayload('twitch', 'a')
+    r.pcDropAskedCards()
+    const second = r.fetchCardPayload('twitch', 'a')
+    r.calls[0]('old bio')
+    await first
+    r.calls[1]('new bio')
+    await second
+    expect(r._cardCache.get('twitch:a').payload.profile.bio).toBe('new bio')
+  })
+  test('the card draws the newest re-read even when an older one lands last', async () => {
+    const answers = []
+    const open = { username: 'a', platform: 'twitch', data: { id: 'u1', bio: 'zero' } }
+    const api = new Function(
+      'open',
+      'fetchCardPayload',
+      'renderProfileCardView',
+      `let activeProfileCard = open
+${fn(CARD, 'pcRereadOpenCard')}
+return pcRereadOpenCard`,
+    )(
+      open,
+      () => new Promise((resolve) => answers.push((bio) => resolve({ profile: { bio } }))),
+      () => {},
+    )
+    api(open)
+    api(open)
+    answers[1]('newest')
+    await tick()
+    answers[0]('older')
+    await tick()
+    expect(open.data.bio).toBe('newest')
+  })
+  test('both held-card drops let a new request go out', () => {
+    expect(fn(CARD, 'pcRefreshCardFor')).toContain('_cardInflight.clear()')
+    expect(fn(CARD, 'pcRefreshAfterFollowChange')).toContain('_cardInflight.clear()')
   })
 })

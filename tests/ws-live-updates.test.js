@@ -224,7 +224,7 @@ describe('cosmetic:changed refreshes flair and open cards', () => {
       'env',
       'fetchCardPayload',
       'renderProfileCardView',
-      `let activeProfileCard = env.activeProfileCard; const _cardCache = env._cardCache; const _profileCache = env._profileCache;
+      `let activeProfileCard = env.activeProfileCard; const _cardCache = env._cardCache; const _profileCache = env._profileCache; const _cardInflight = new Map();
 ${extractFn(src('profile-card.js'), 'pcRereadOpenCard')}
 ${extractFn(src('profile-card.js'), 'pcRefreshCardFor')}; return pcRefreshCardFor`,
     )(

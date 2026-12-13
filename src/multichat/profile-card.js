@@ -423,9 +423,11 @@ function pcMountDestRow(items) {
 // so the kick/yt enrichment it carries survives. A card closed or swapped while
 // the answer was in flight is left alone.
 function pcRereadOpenCard(open) {
+  const asked = {} // only the newest re-read is drawn: an older answer can land last
+  open.reread = asked
   fetchCardPayload(open.platform || 'twitch', open.username, open.followageChannel)
     .then((p) => {
-      if (activeProfileCard !== open || !p?.profile) return
+      if (activeProfileCard !== open || open.reread !== asked || !p?.profile) return
       Object.assign(open.data, p.profile)
       renderProfileCardView()
     })
@@ -436,6 +438,7 @@ function pcRereadOpenCard(open) {
 // held card carries a stale relationship, so drop them all and re-read the open
 // one. Returns whether a card was re-read.
 function pcRefreshAfterFollowChange() {
+  _cardInflight.clear() // a request already out answers with what it saw before this change
   if (typeof _cardCache !== 'undefined') _cardCache.clear()
   if (typeof _profileCache !== 'undefined') _profileCache.clear()
   const open = activeProfileCard
@@ -450,6 +453,7 @@ function pcRefreshAfterFollowChange() {
 function pcRefreshCardFor(ids) {
   const want = new Set((Array.isArray(ids) ? ids.slice(0, 200) : []).map(String))
   if (!want.size) return 0
+  _cardInflight.clear()
   let dropped = 0
   if (typeof _cardCache !== 'undefined') {
     for (const [k, v] of _cardCache) {

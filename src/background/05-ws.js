@@ -1906,9 +1906,8 @@ function handleWSMessage(msg) {
         if (msg.data?.username) broadcastToTabs({ type: 'user-log:removed', data: msg.data })
         break
 
-      // a profile (bio, avatar, links…) was edited: open cards re-read it. The
-      // server sends this to the author's feed room; it reaches the ext only when
-      // the user's own socket is in it, so this is a best-effort live refresh.
+      // a profile (bio, avatar, links…) was edited: the open card re-reads it. The server sends this to the
+      // author's feed room; the tab with their card open holds the socket in it (feed_author, 01-core.js).
       case 'profile:updated':
         if (msg.userId != null) broadcastToTabs({ type: 'profile_updated', userId: String(msg.userId).slice(0, 40) })
         break

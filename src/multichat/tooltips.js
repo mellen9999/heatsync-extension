@@ -1053,6 +1053,7 @@ function hsExtRenderBio(text) {
 // (profile-card.js) can patch this cache too after a follow/block toggle.
 const _cardCache = new Map() // platform:username -> { payload, ts }
 const _cardInflight = new Map() // platform:username -> Promise
+let _cardSeq = 0 // which request was sent first: an older answer never replaces a newer one in the cache
 const CARD_CACHE_TTL = 60 * 1000
 
 // Every channel this session has open, as `platform:channel` tokens — the
@@ -1082,6 +1083,7 @@ async function fetchCardPayload(platform, login, channel) {
     channel: channel || undefined,
     openChannels: cardOpenChannels(),
   }
+  const sent = ++_cardSeq
   const p = apiFetch('/api/card', { method: 'POST', body })
     // A stale heatsync login (token the server no longer accepts, cookie as stale
     // as the stored token) answers 401 — and a card is public data, so it is shown
@@ -1096,7 +1098,8 @@ async function fetchCardPayload(platform, login, channel) {
       }
       const payload = resp.data
       hsLocalFollowOverlay(payload.profile)
-      _cardCache.set(key, { payload, ts: Date.now() })
+      // an answer older than one already held (a re-read sent after a change overtook it) never replaces it
+      if (!(_cardCache.get(key)?.sent > sent)) _cardCache.set(key, { payload, ts: Date.now(), sent })
       if (_cardCache.size > 300) _cardCache.delete(_cardCache.keys().next().value)
       return payload
     })

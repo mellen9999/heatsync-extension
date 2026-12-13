@@ -52,6 +52,7 @@ import { tourCheck } from './render/tour'
 import { twitchIrcCheck } from './render/twitch-send'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
 import { emoteUploadCheck } from './render/upload'
+import { whisperEmotesCheck } from './render/whisper-emotes'
 import { youtubeDeleteCheck } from './render/youtube-delete'
 import { ytInsertCheck } from './render/youtube-insert'
 import { youtubeSendCheck } from './render/youtube-send'
@@ -153,6 +154,11 @@ try {
   // ── copy message: the hover ⧉ and the row menu put a line's words on the clipboard ──
   // Read back from the real clipboard on real rows (plain, emotes, filled, reply, kick, youtube).
   await section('copyMessageCheck', () => copyMessageCheck())
+
+  // ── a twitch whisper draws its sender's emotes ───────────────────────────
+  // Text is all that travels, so the words read as the sender's own set (yours on your own row), and
+  // a sender who holds nothing stays text. Real whispers tab, the sender-set batch answered locally.
+  await section('whisperEmotesCheck', () => whisperEmotesCheck())
 
   // ── a mention goes to the line it was said in ────────────────────────────
   // Click, Enter in row mode and the row menu each open the room's tab with the line scrolled

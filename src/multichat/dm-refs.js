@@ -71,15 +71,15 @@ function dmRowRefs(refs, text) {
 }
 
 /**
- * The set a dm row's words read as their sender's own: your own set on your own dm, and on an incoming
+ * The set a dm row's words read as their sender's own: your own set on your own line (a dm or a twitch whisper), and on an incoming
  * twitch whisper (no refs travel with it, twitch's api carries text) the set of the twitch account it
  * came from, asked for if this tab has not met them yet (the row draws again when it arrives).
  * @param {{platform?:string, userId?:string|number, self?:boolean, outgoing?:boolean}} m
  */
 function dmSenderSet(m) {
   const mine = m.self === true || m.outgoing === true
-  if (m.platform === 'heatsync') return mine ? viewerPersonalEmotes : undefined
-  if (m.platform !== 'twitch' || mine || !m.userId || typeof resolveSenderEmoteKey !== 'function') return undefined
+  if (mine) return m.platform === 'heatsync' || m.platform === 'twitch' ? viewerPersonalEmotes : undefined
+  if (m.platform !== 'twitch' || !m.userId || typeof resolveSenderEmoteKey !== 'function') return undefined
   const key = resolveSenderEmoteKey({ platform: 'twitch', userId: m.userId })
   if (!key) return undefined
   queueSenderEmoteFetch(key, m)

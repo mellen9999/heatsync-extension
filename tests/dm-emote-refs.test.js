@@ -340,13 +340,19 @@ describe('draw: the order a dm line reads in', () => {
     expect(img(html, 'Loaded')).toBe(true)
   })
 
-  test('a twitch whisper reads as it always did: refs and your own set are not consulted', () => {
+  test('your own twitch whisper reads your own set (no refs: only text travels), never a ref', () => {
     reset()
     viewerPersonalEmotes.set(...mine('MyEmote'))
     const refs = dm.dmRefsClean({ Pog: { url: stvUrl(STV), provider: '7tv' } }, 'Pog MyEmote')
     const html = dm.dmBodyHtml({ platform: 'twitch', text: 'Pog MyEmote', refs, self: true, time: Date.now() })
     expect(img(html, 'Pog')).toBe(false)
-    expect(img(html, 'MyEmote')).toBe(false)
+    expect(img(html, 'MyEmote')).toBe(true)
+    // outgoing:true (a row in flight) reads the same, and asks nobody for a set
+    asked.length = 0
+    expect(
+      img(dm.dmBodyHtml({ platform: 'twitch', text: 'MyEmote', outgoing: true, time: Date.now() }), 'MyEmote'),
+    ).toBe(true)
+    expect(asked).toEqual([])
   })
 
   test("an incoming twitch whisper reads its sender's own set, then the globals", () => {

@@ -1,5 +1,11 @@
 # changelog
 
+## [1.7.204] — 2026-12-13
+
+### added
+- **emotes in heatsync dms reach the other side** — an emote you send in a heatsync dm (one of yours, or a 7tv emote picked with tab or the picker) draws for the person you sent it to, even when they don't have it. what they send draws for you the same way.
+- **your own emotes on your own dm lines** — your heatsync and 7tv personal emotes draw on the lines you sent.
+
 ## [1.7.203] — 2026-12-12
 
 ### fixed

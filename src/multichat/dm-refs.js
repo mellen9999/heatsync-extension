@@ -71,22 +71,38 @@ function dmRowRefs(refs, text) {
 }
 
 /**
- * A dm line's words as html: the line's own refs first, then (your own lines only) your own set, then the
- * globals, and last the any-loaded-channel fallback every whisper still has. A twitch whisper reads as it
- * always did: it carries no refs, and what you wrote to twitch is plain text to them.
- * @param {{text:string, platform?:string, refs?:object|null, self?:boolean, outgoing?:boolean, time?:number}} m a timeline row or an inline-dm row
+ * The set a dm row's words read as their sender's own: your own set on your own dm, and on an incoming
+ * twitch whisper (no refs travel with it, twitch's api carries text) the set of the twitch account it
+ * came from, asked for if this tab has not met them yet (the row draws again when it arrives).
+ * @param {{platform?:string, userId?:string|number, self?:boolean, outgoing?:boolean}} m
+ */
+function dmSenderSet(m) {
+  const mine = m.self === true || m.outgoing === true
+  if (m.platform === 'heatsync') return mine ? viewerPersonalEmotes : undefined
+  if (m.platform !== 'twitch' || mine || !m.userId || typeof resolveSenderEmoteKey !== 'function') return undefined
+  const key = resolveSenderEmoteKey({ platform: 'twitch', userId: m.userId })
+  if (!key) return undefined
+  queueSenderEmoteFetch(key, m)
+  return getSenderEmotes(key)
+}
+
+/**
+ * A dm line's words as html: the line's own refs first, then the sender's own set (yours on your own dm,
+ * theirs on an incoming twitch whisper), then the globals, and last the any-loaded-channel fallback every
+ * whisper still has. A twitch whisper carries no refs, and what you wrote to twitch is plain text to them.
+ * @param {{text:string, platform?:string, refs?:object|null, self?:boolean, outgoing?:boolean, time?:number, userId?:string|number}} m a timeline row or an inline-dm row
  */
 function dmBodyHtml(m) {
   const dm = m.platform === 'heatsync'
-  const own = dm && (m.self === true || m.outgoing === true)
+  const sender = dmSenderSet(m)
   return highlightHashtagsInHtml(
     highlightMentionsInHtml(
       processEmotes(
         escapeHtml(m.text),
         null,
         null,
-        own ? viewerPersonalEmotes : undefined,
-        own ? m.time : undefined,
+        sender,
+        sender ? m.time : undefined,
         true,
         /** @type {any} */ (dm ? hsMsgRefsMap(m.refs) : null),
         hsAnyChannelEmotes(),

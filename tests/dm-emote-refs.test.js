@@ -41,6 +41,9 @@ const SITE =
   /^https:\/\/(?:cdn\.7tv\.app|cdn\.frankerfacez\.com|cdn\.betterttv\.net|static-cdn\.jtvnw\.net|files\.kick\.com|(?:cdn\.)?heatsync\.org)\//
 
 const rig = lawSendRig({ viewerPersonalEmotes, emoteCache, channelEmoteCaches })
+// the sender sets the tab holds, and the ones it asked for (main-state.js keeps both)
+const senderSets = new Map()
+const asked = []
 const dm = new Function(
   'lawShip',
   'HS_SPRITE_HOSTS',
@@ -50,6 +53,9 @@ const dm = new Function(
   'hsMsgRefsMap',
   'hsAnyChannelEmotes',
   'viewerPersonalEmotes',
+  'resolveSenderEmoteKey',
+  'getSenderEmotes',
+  'queueSenderEmoteFetch',
   'highlightMentionsInHtml',
   'highlightHashtagsInHtml',
   `${ML('dm-refs.js')}\nreturn { dmRefsShip, dmRefsClean, dmRowRefs, dmBodyHtml }`,
@@ -62,6 +68,9 @@ const dm = new Function(
   globalThis.hsMsgRefsMap,
   hsAnyChannelEmotes,
   viewerPersonalEmotes,
+  (m) => (m?.userId ? `twitch:${m.userId}` : null),
+  (key) => senderSets.get(key),
+  (key) => asked.push(key),
   (h) => h,
   (h) => h,
 )
@@ -338,6 +347,42 @@ describe('draw: the order a dm line reads in', () => {
     const html = dm.dmBodyHtml({ platform: 'twitch', text: 'Pog MyEmote', refs, self: true, time: Date.now() })
     expect(img(html, 'Pog')).toBe(false)
     expect(img(html, 'MyEmote')).toBe(false)
+  })
+
+  test("an incoming twitch whisper reads its sender's own set, then the globals", () => {
+    reset()
+    senderSets.clear()
+    asked.length = 0
+    emoteCache.set('KEKW', { url: stvUrl(STV), source: '7tv', state: 'global' })
+    senderSets.set('twitch:42', new Map([mine('TheirEmote')]))
+    const html = dm.dmBodyHtml({ platform: 'twitch', text: 'TheirEmote KEKW', userId: '42', time: Date.now() })
+    expect(img(html, 'TheirEmote')).toBe(true)
+    expect(img(html, 'KEKW')).toBe(true)
+    // someone else's whisper does not read it, and it is asked for once per row drawn
+    expect(img(dm.dmBodyHtml({ platform: 'twitch', text: 'TheirEmote', userId: '43' }), 'TheirEmote')).toBe(false)
+    expect(asked).toEqual(['twitch:42', 'twitch:43'])
+  })
+
+  test('a whisper from a sender not met yet draws text, asks for the set, and your own set is never used', () => {
+    reset()
+    senderSets.clear()
+    asked.length = 0
+    viewerPersonalEmotes.set(...mine('MyEmote'))
+    const html = dm.dmBodyHtml({ platform: 'twitch', text: 'MyEmote', userId: '77', time: Date.now() })
+    expect(img(html, 'MyEmote')).toBe(false)
+    expect(asked).toEqual(['twitch:77'])
+    // no id (a row from before ids were kept): plain, and nothing asked
+    asked.length = 0
+    dm.dmBodyHtml({ platform: 'twitch', text: 'MyEmote' })
+    expect(asked).toEqual([])
+  })
+
+  test("a channel's own emote the sender does not hold stays text", () => {
+    reset()
+    senderSets.clear()
+    senderSets.set('twitch:42', new Map())
+    const html = dm.dmBodyHtml({ platform: 'twitch', text: 'ChanOnly', userId: '42', time: Date.now() })
+    expect(img(html, 'ChanOnly')).toBe(false)
   })
 
   test('both rows draw through the one function', () => {

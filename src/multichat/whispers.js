@@ -291,6 +291,8 @@ function handleIncomingWhisper(msg) {
     platform: 'twitch',
     key,
     id: msg.id || '',
+    // whose emotes the words may read as (the sender's own set); rows saved before this carry none
+    userId: msg.userId ? String(msg.userId) : '',
   })
   trimWhisperTimeline()
   lastWhisperKey = key
@@ -848,6 +850,7 @@ function renderWhispersTab() {
     // m.self, so the separator itself is direction-free on purpose)
     const target = whisperUsers.get(m.key)
     const them = target?.displayName || m.user || m.key
+    if (m.platform === 'twitch' && !m.self && !m.userId && target?.userId) m.userId = String(target.userId)
     const theirColor = (target ? target.color : m.color) ? sanitizeColor(target ? target.color : m.color) : undefined
     const theirUsername = (target?.displayName || m.user || '').toLowerCase()
 

@@ -4,7 +4,7 @@
  * it. The row builder marked every ref a name-match, so a picked KEKW lost to the room's KEKW in the
  * extension while the site drew the pick.
  *
- * Source-slice harness (the loop lives inside the row builder): marker drift fails loudly.
+ * Runs hsMsgRefsMap (emote-law-read.js), the one builder of a row's refs map.
  */
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -12,14 +12,9 @@ import { join } from 'node:path'
 import { cwCatsOf } from '../src/lib/emote-cw.js'
 import { escapeHtml } from '../src/lib/utils.js'
 
-const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-tabs.js'), 'utf8')
-const START = 'let hsMsgRefs = null'
-const END = 'let processedText = processEmotes('
-const s = SRC.indexOf(START)
-const e = SRC.indexOf(END, s)
-if (s === -1 || e === -1) throw new Error('row refs loop markers moved in main-tabs.js')
-const refsOf = new Function('m', 'escapeHtml', 'cwCatsOf', `${SRC.slice(s, e)}\nreturn hsMsgRefs`)
-const run = (hsEmotes) => refsOf({ hsEmotes }, escapeHtml, cwCatsOf)
+const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emote-law-read.js'), 'utf8')
+const refsOf = new Function('escapeHtml', 'cwCatsOf', `${SRC}\nreturn hsMsgRefsMap`)
+const run = (hsEmotes) => refsOf(escapeHtml, cwCatsOf)(hsEmotes)
 
 const url = 'https://cdn.7tv.app/emote/01AAAAAAAAAAAAAAAAAAAAAAAA/2x.webp'
 

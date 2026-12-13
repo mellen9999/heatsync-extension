@@ -308,13 +308,7 @@ function buildMessageDiv(m, tabId) {
     // route through highlightMentionsInHtml (skipMentions=true avoids the
     // double-anchor bug), reusing the sender path's HS-paint → 7TV → color
     // precedence + twitch-space id-guard rather than the plain fallback.
-    if (m._renderedHtml == null)
-      m._renderedHtml = highlightHashtagsInHtml(
-        highlightMentionsInHtml(
-          processEmotes(escapeHtml(m.text), null, null, undefined, undefined, true, null, hsAnyChannelEmotes()),
-          m.platform,
-        ),
-      )
+    if (m._renderedHtml == null) m._renderedHtml = dmBodyHtml(m)
     // All values already sanitized via escapeHtml/processEmotes — safe innerHTML (existing pattern)
     const failMark = m.failed
       ? ` <span class="hs-cmd-mark hs-cmd-fail">${escapeHtml(`✗${m.error ? ` ${m.error}` : ''}`)}</span>`

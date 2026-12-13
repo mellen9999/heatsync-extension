@@ -35,6 +35,9 @@ function harness(answers) {
       return a ?? { ok: true }
     },
     showToast: () => {},
+    dmRefsShip: () => ({ refs: undefined, used: [] }),
+    dmRefsClean: () => null,
+    lawNoteSent: () => {},
     t: (k) => k,
     document: { querySelectorAll: () => [], createElement: () => ({}) },
   }

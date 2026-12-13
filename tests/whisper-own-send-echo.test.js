@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'whispers.js'), 'utf8')
-const start = SRC.indexOf('async function sendWhisperMessage(key, text) {')
+const start = SRC.indexOf('async function sendWhisperMessage(')
 const end = SRC.indexOf('\nfunction retryAuthFailedWhispers() {', start)
 const fnSrc = SRC.slice(start, end)
 
@@ -36,6 +36,9 @@ function harness({ ok = true, currentTab = 'chan1' } = {}) {
     sendTwitchWhisper: async () => (ok ? { ok: true } : { ok: false, error: 'nope' }),
     apiFetch: async () => ({ ok }),
     showToast: () => {},
+    dmRefsShip: () => ({ refs: undefined, used: [] }),
+    dmRefsClean: () => null,
+    lawNoteSent: () => {},
     t: (k) => k,
     document: {
       querySelectorAll: (sel) => [

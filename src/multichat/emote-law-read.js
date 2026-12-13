@@ -86,3 +86,54 @@ function lawHasLiteral(raw, ctx) {
     ctx.globals.get(raw)
   )
 }
+
+/**
+ * A row's refs (the server's `hsEmotes`, a dm's cleaned `emote_refs`: name -> {url, provider, zeroWidth, ...})
+ * as the map processEmotes reads: keyed by the ESCAPED name, since the line it reads is escapeHtml(text).
+ * Renders the sender's pictures without any per-sender fetch.
+ * @param {Record<string, any>|null|undefined} hsEmotes
+ * @returns {Map<string, object>|null}
+ */
+function hsMsgRefsMap(hsEmotes) {
+  let hsMsgRefs = null
+  if (hsEmotes && typeof hsEmotes === 'object') {
+    for (const name in hsEmotes) {
+      const r = hsEmotes[name]
+      if (!r) continue
+      // a pick taken down since the line was sent: the word is text, and no other emote of the
+      // name takes its place (emote law). kept as a marker so the read stops here
+      if (r.gone) {
+        ;(hsMsgRefs ||= new Map()).set(escapeHtml(name), { gone: true })
+        continue
+      }
+      // cw stub — server hid a filter-flagged emote for THIS viewer and sent
+      // {name, cw} with no url (mirrors background.js's get_sender_emotes
+      // stub handling, see cw-stub-passthrough.test.js). `!r.url` alone used
+      // to drop these entirely, so the name fell through to the next lookup
+      // tier (sender/global cache) and rendered the REAL image — exactly the
+      // leak the server-side cw filter exists to stop. Keep the stub so
+      // processEmotes' emote.cw check (emotes.js ~3879) paints the
+      // dashed-cyan placeholder instead of nothing.
+      const isStub = !r.url && typeof r.cw === 'string' && r.cw
+      if (!r.url && !isStub) continue
+      ;(hsMsgRefs ||= new Map()).set(escapeHtml(name), {
+        url: r.url || '',
+        source: r.provider || 'heatsync',
+        state: isStub ? 'cw' : 'global',
+        zeroWidth: !!r.zeroWidth,
+        cw: isStub ? r.cw : null,
+        // the content warning the ref carries (own inventory, a sender's pick from
+        // history or live, a ticket): camelCase for hsOwnCwHiddenCat (emotes.js);
+        // the server sends cw_cats snake_case, 7tv's own flag as nsfw
+        cwCats: cwCatsOf(r),
+        nsfw: !!r.nsfw,
+        // the flag the sender's app shipped with its pick; absent is unknown, never false
+        ...(typeof r.animated === 'boolean' ? { animated: r.animated } : {}),
+        // a name the server (or the sender's app) only matched to a word reads below the room; what
+        // the sender's app shipped as its pick (no nm) is the picture they chose, above it
+        named: !!r.nm,
+      })
+    }
+  }
+  return hsMsgRefs
+}

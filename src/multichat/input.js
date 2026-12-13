@@ -6829,7 +6829,7 @@ async function handleSlashCommand(text, input) {
     }
     let ok = false
     try {
-      ok = await sendWhisperMessage(target, rest.trim())
+      ok = await sendWhisperMessage(target, rest.trim(), { box: input })
     } finally {
       if (typeof armedReplyKey !== 'undefined' && armedReplyKey === target) armedReplyKey = null
     }
@@ -8236,7 +8236,7 @@ async function sendSlashWhisper(platform, username, text, input) {
   // whispers tab. Send in place, toast to confirm, keep the composer focused for
   // rapid-fire. Only on failure surface the whispers tab, where the failed
   // message shows with its retry.
-  const ok = await sendWhisperMessage(key, text)
+  const ok = await sendWhisperMessage(key, text, { box: input })
   clearInput(input)
   if (ok) showToast(t('mc_whisper_sent', [username]), 'success')
   else if (currentTab !== 'whispers') switchTab('whispers')

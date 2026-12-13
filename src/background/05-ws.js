@@ -360,6 +360,9 @@ function shapeDmThreadMessage(f) {
     content: s(m.content, 2000).trim(),
     created_at: Number.isFinite(at) ? new Date(at).toISOString() : '',
   }
+  // the refs of the line's emotes ride along; the overlay reads them for what they are (dm-refs.js dmRefsClean)
+  const refs = m.emote_refs
+  if (refs && typeof refs === 'object' && !Array.isArray(refs) && Object.keys(refs).length <= 64) out.emote_refs = refs
   return out.content && out.from_user_id && out.from_display_name ? out : null
 }
 

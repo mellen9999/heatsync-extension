@@ -69,11 +69,12 @@ test("blocked card-line emote: the pinned size out-ranks the card's width:auto !
 })
 
 test('whispers and inline dms resolve channel emotes via the all-channels map, as the last resort of a roomless line', () => {
+  // both rows draw through dmBodyHtml (dm-refs.js): the line's refs, your own set on your own dm, globals, then the any-channel map
+  const t = readFileSync(new URL('../src/multichat/dm-refs.js', import.meta.url), 'utf8')
+  expect(t).toMatch(/processEmotes\(\s*escapeHtml\(m\.text\),[\s\S]*?hsAnyChannelEmotes\(\),\s*\)/)
   for (const f of ['whispers.js', 'main.js']) {
-    const t = f === 'main.js' ? mainSource() : readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')
-    expect(t).toMatch(
-      /processEmotes\(escapeHtml\(m\.text\), null, null, undefined, undefined, true, null, hsAnyChannelEmotes\(\)\)/,
-    )
+    const src = f === 'main.js' ? mainSource() : readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')
+    expect(src).toMatch(/dmBodyHtml\(m\)/)
   }
 })
 

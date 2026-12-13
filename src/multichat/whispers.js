@@ -352,6 +352,7 @@ function handleIncomingDm(data) {
   const time = data.created_at ? new Date(data.created_at).getTime() : Date.now()
   if (_whisperMarkSeen(_whisperDedupKey('heatsync', data.id, data.from_display_name, time, data.content))) return
   const key = `hs:${data.from_user_id}`
+  const refs = dmRowRefs(data.emote_refs, data.content)
   whisperUsersSet(key, {
     platform: 'heatsync',
     userId: data.from_user_id,
@@ -368,6 +369,7 @@ function handleIncomingDm(data) {
     platform: 'heatsync',
     key,
     id: data.id || '',
+    ...refs,
   })
   trimWhisperTimeline()
   lastWhisperKey = key
@@ -385,6 +387,7 @@ function handleIncomingDm(data) {
       color: data.from_color || '',
       time,
       platform: 'heatsync',
+      ...refs,
     })
     if (whisperToastEnabled && typeof HsNotifs !== 'undefined') {
       HsNotifs.emit('whisper-receipt', {
@@ -574,7 +577,9 @@ function hsDmSendId(line) {
   return id
 }
 
-async function sendWhisperMessage(key, text) {
+// `opts.box` is the composer the line was typed in (its picks go with a dm); `opts.refs` are a retried
+// line's own, kept with it so the same words go out with the same pictures.
+async function sendWhisperMessage(key, text, opts = {}) {
   const userInfo = whisperUsers.get(key)
   if (!userInfo) {
     showToast(t('mc_whisper_unknown_user'), 'error')
@@ -584,6 +589,12 @@ async function sendWhisperMessage(key, text) {
   // Optimistic: show message with pending status. Reference kept so we can
   // flip status to 'sent' or 'failed' once the network resolves.
   const sendId = `out_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+  // a heatsync dm ships the emotes the law says it may (no room); twitch's whisper api carries text only
+  let shipped = null
+  if (key.startsWith('hs:') && !opts.refs) shipped = dmRefsShip(text, opts.box || null)
+  const wireRefs = key.startsWith('hs:') ? opts.refs || shipped?.refs : undefined
+  const rowRefs = wireRefs ? dmRefsClean(wireRefs, text) : null
+  /** @type {Record<string, any>} */
   const msg = {
     user: 'you',
     text,
@@ -594,7 +605,9 @@ async function sendWhisperMessage(key, text) {
     key,
     status: 'pending',
     sendId,
+    ...(rowRefs && { refs: rowRefs }),
   }
+  if (shipped) lawNoteSent(shipped.used) // the line is leaving: its emotes are what you used
   whisperTimeline.push(msg)
   trimWhisperTimeline()
   lastWhisperKey = key
@@ -607,6 +620,7 @@ async function sendWhisperMessage(key, text) {
   // force: this is a receipt for something YOU just did, not a notification
   // about someone else — the inline-DM toggle (off by default) silences other
   // people's whispers, and used to silence your own send with them.
+  /** @type {Record<string, any>|null} */
   let inlineEcho = null
   if (currentTab === 'whispers') renderWhispersTab()
   else {
@@ -620,6 +634,7 @@ async function sendWhisperMessage(key, text) {
       time: msg.time,
       platform: userInfo.platform,
       sendId,
+      ...(rowRefs && { refs: rowRefs }),
     }
     injectInlineNotif('dm', inlineEcho, { force: true })
   }
@@ -639,7 +654,7 @@ async function sendWhisperMessage(key, text) {
       const line = `${toUserId}\n${text}`
       const resp = await apiFetch('/api/dm', {
         method: 'POST',
-        body: { toUserId, content: text, sendId: hsDmSendId(line) },
+        body: { toUserId, content: text, sendId: hsDmSendId(line), ...(wireRefs && { emoteRefs: wireRefs }) },
       })
       ok = !!resp.ok
       if (ok) hsDmPending.delete(line)
@@ -701,7 +716,7 @@ async function retryWhisperSend(sendId) {
   if (old.status !== 'failed') return
   // Remove the failed entry — sendWhisperMessage will push a fresh pending one.
   whisperTimeline.splice(idx, 1)
-  await sendWhisperMessage(old.key, old.text)
+  await sendWhisperMessage(old.key, old.text, { refs: old.refs })
 }
 
 // Server shapes: GET /api/dm -> { conversations: [{ other_user_id, display_name,
@@ -765,6 +780,7 @@ function renderWhispersTab() {
                   platform: 'heatsync',
                   key,
                   id: m.id || '',
+                  ...dmRowRefs(m.emote_refs, m.content),
                 })
                 added = true
               }
@@ -893,14 +909,7 @@ function renderWhispersTab() {
     // double-anchor bug) exactly like the live sender path, so its HS-paint →
     // 7TV → color precedence + twitch-space id-guard are reused, not duplicated.
     // streamer mode: who and when stay, the words are held (m.text stays whole)
-    const whisperBody = streamerHidesWords()
-      ? streamerHeldHtml()
-      : highlightHashtagsInHtml(
-          highlightMentionsInHtml(
-            processEmotes(escapeHtml(m.text), null, null, undefined, undefined, true, null, hsAnyChannelEmotes()),
-            m.platform,
-          ),
-        )
+    const whisperBody = streamerHidesWords() ? streamerHeldHtml() : dmBodyHtml(m)
     // Reply affordance — clicking arms /r at the input so nobody has to
     // remember the command ("I keep forgetting to type /r"). Keyed per row:
     // replying to an older conversation retargets lastWhisperKey to it.

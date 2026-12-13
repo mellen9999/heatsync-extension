@@ -13,6 +13,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 import * as mods from '../src/lib/modifiers.js'
 import { EMOTE_TIER_ORDER, escapeHtml, resolveEmoteProviderWinner, unescapeHtml } from '../src/lib/utils.js'
 import './emote-rungs-globals.js'
@@ -179,12 +180,10 @@ describe("the globals' loader teaches the same set", () => {
 })
 
 describe("a row's server ref keeps the flag the sender's app shipped", () => {
-  // computeMessageText's own loop, carved by name: the ref the renderer reads is built there
-  const main = mainSource()
-  const from = main.indexOf('let hsMsgRefs = null')
-  const to = main.indexOf('let processedText = processEmotes(', from)
-  if (from < 0 || to < from) throw new Error('hsMsgRefs builder moved: update owned-emote-joins-clock.test.js')
-  const build = new Function('m', 'escapeHtml', `${main.slice(from, to)}\nreturn hsMsgRefs`)
+  // hsMsgRefsMap (emote-law-read.js) builds the ref the renderer reads
+  const read = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emote-law-read.js'), 'utf8')
+  const build = (m, esc) =>
+    new Function('escapeHtml', 'cwCatsOf', `${read}\nreturn hsMsgRefsMap`)(esc, cwCatsOf)(m.hsEmotes)
 
   test('animated rides through, true or false; absent stays absent', () => {
     const refs = build(

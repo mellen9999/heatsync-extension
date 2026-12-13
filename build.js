@@ -280,6 +280,7 @@ function checkScopeCollisions() {
     'modifiers.js',
     'undo-manager.js',
     'badge-index.js',
+    'native-menu.js',
     // paint-spec.js (+ its synced-copy imports paint-core.js/scene-spec.js)
     // isn't part of readLib()'s universal bundle (only the multichat overlay
     // embeds them — see readMultichatModules), but they land in the same
@@ -814,6 +815,7 @@ const LIB_ORDER = [
   'emote-cw.js',
   'emote-ticket.js',
   'local-follows.js',
+  'native-menu.js',
   'modifiers.js',
   'undo-manager.js',
   'badge-index.js',
@@ -841,6 +843,7 @@ const LIB_EXTRAS = {
     'badge-hires.js',
     'emote-notice.js',
     'emote-cw.js',
+    'native-menu.js',
   ],
   'youtube-content.js': ['config.js', 'modifiers.js'],
   'autocomplete-hook.js': ['modifiers.js'],

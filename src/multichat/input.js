@@ -2359,11 +2359,11 @@ function initInput() {
     document.addEventListener(
       'contextmenu',
       (e) => {
-        // Emote AND emoji right-clicks own their own menus (emote block / emoji
-        // copy) in the handler above — bail so the user/message menu doesn't
-        // also fire on the same event and overwrite them (both are capture-phase
-        // document listeners, so stopPropagation alone wouldn't stop this one).
-        if (findEmoteTarget(e.target) || e.target.closest('.hs-mc-emoji')) return
+        // Emote AND emoji right-clicks own their own menus (emote block / emoji copy) in the
+        // handler above — bail so the user/message menu doesn't also fire and overwrite them
+        // (both are capture-phase document listeners; stopPropagation alone can't stop this
+        // one). Selected text keeps the browser's own menu: copy, search (lib/native-menu.js).
+        if (findEmoteTarget(e.target) || e.target.closest('.hs-mc-emoji') || keepsNativeMenu(e)) return
         // Reply-target @name included: right-clicking it must menu the person
         // being replied to, not silently fall through to the row and menu the
         // sender instead (the msg-body branch below stays sender-scoped).

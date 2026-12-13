@@ -427,6 +427,7 @@ declare const isValidBadgeChoice: typeof import('../../src/lib/badge-catalogue.j
 declare const isViewerEmote: typeof import('../../src/multichat/emotes.js').isViewerEmote
 declare const isViewerEmoteUrl: typeof import('../../src/multichat/emotes.js').isViewerEmoteUrl
 declare const keepPicksIn: typeof import('../../src/lib/emote-refs.js').keepPicksIn
+declare const keepsNativeMenu: typeof import('../../src/lib/native-menu.js').keepsNativeMenu
 declare const kickChatModeAnswer: typeof import('../../src/lib/kick-mod-wire.js').kickChatModeAnswer
 declare const kickChatModeRequest: typeof import('../../src/lib/kick-mod-wire.js').kickChatModeRequest
 declare const kickChatModeThrown: typeof import('../../src/lib/kick-mod-wire.js').kickChatModeThrown

@@ -8220,6 +8220,8 @@
 
         const msgEl = e.target.closest('.chat-line__message, #chatroom-messages [data-index]')
         if (!msgEl) return
+        // text you selected: the browser's own menu (copy, search for it), not ours (lib/native-menu.js)
+        if (keepsNativeMenu(e)) return
 
         const username = getUsername(msgEl)
         if (!username) return

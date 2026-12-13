@@ -5,7 +5,9 @@
  * failure every hour (the chrome-only run once read "firefox: not attempted" as its own failure).
  */
 import { describe, expect, test } from 'bun:test'
-import { readFileSync, statSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { EDGE_LOCKED } from '../scripts/lib/edge-addons.js'
 
@@ -85,5 +87,43 @@ describe('store retry ships the released artifact', () => {
   test('a failure pings the owner through the alert rail, not just the log', () => {
     expect(RETRY).toContain('sync-bin/alert')
     expect(RETRY).toContain('fail "(rc=$rc) ${why:-no output}"')
+  })
+})
+
+describe('store retry runs the newest version', () => {
+  // a timer started by hand wrote no version, so the retry kept pushing a spent 1.7.203 for three
+  // hours after 1.7.206 shipped: every run the store said "needs to be higher than 1.7.205"
+  const pick = RETRY.split('\n').find((l) => l.startsWith('VERSION="${2:-'))
+  const run = (armed, main, arg = '') => {
+    const dir = mkdtempSync(join(tmpdir(), 'hs-retry-'))
+    const file = join(dir, 'armed')
+    if (armed != null) writeFileSync(file, `${armed}\n`)
+    const script = `set -- x ${arg}\nARMED='${file}'\nMAIN_VERSION='${main}'\n${pick}\necho "$VERSION"`
+    try {
+      return execFileSync('bash', ['-c', script], { encoding: 'utf8' }).trim()
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }
+
+  test('an armed version older than main gives way to main', () => {
+    expect(run('1.7.203', '1.7.206')).toBe('1.7.206')
+  })
+  test('an armed version main does not hold yet is the one run', () => {
+    expect(run('1.7.207', '1.7.206')).toBe('1.7.207')
+    expect(run('1.7.10', '1.7.9')).toBe('1.7.10')
+  })
+  test('no armed version runs main; a version given by hand wins', () => {
+    expect(run(null, '1.7.206')).toBe('1.7.206')
+    expect(run('junk', '1.7.206')).toBe('1.7.206')
+    expect(run('1.7.207', '1.7.206', '1.7.205')).toBe('1.7.205')
+  })
+  test('a version the store took is spent: the file goes with the timer', () => {
+    const doneNow = RETRY.slice(RETRY.indexOf('done_now() {'), RETRY.indexOf('\n}\n', RETRY.indexOf('done_now() {')))
+    expect(doneNow).toContain('rm -f "$ARMED"')
+  })
+  test('publish.js arms the retry for any failed chrome or edge leg, not only a locked one', () => {
+    expect(PUBLISH).toContain('if (willPublish && STORE_LOCKED[store]) {')
+    expect(PUBLISH).toContain('armRetry(store, ver, locked)')
   })
 })

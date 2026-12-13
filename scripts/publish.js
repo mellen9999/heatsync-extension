@@ -718,20 +718,21 @@ async function doEdge(zipPath, creds, willPublish, ver) {
   return { status: 'published' }
 }
 
-// a locked store retries on its own: heatsync-store-retry@<store>.timer runs the leg hourly and
+// a locked or refusing store retries on its own: heatsync-store-retry@<store>.timer runs the leg hourly and
 // switches itself off once the store takes it (scripts/store-retry-publish.sh). The version it
 // retries is written down here: at arm time main may not hold the release commit yet
-function armRetry(store, ver) {
+function armRetry(store, ver, locked) {
   const timer = `heatsync-store-retry@${store}.timer`
+  const why = locked ? 'still reviewing the last version' : 'refused this upload'
   try {
     const state = join(homedir(), '.local', 'state', 'heatsync')
     mkdirSync(state, { recursive: true })
     writeFileSync(join(state, `store-retry-${store}.version`), `${ver}\n`)
     execFileSync('systemctl', ['--user', 'enable', '--now', timer], { stdio: 'ignore' })
-    console.log(`  ${store}: still reviewing the last version — ${timer} retries hourly until it takes this one`)
+    console.log(`  ${store}: ${why} — ${timer} retries hourly until it takes this one`)
   } catch {
     console.log(
-      `  ${store}: still reviewing the last version. to retry hourly on its own:\n` +
+      `  ${store}: ${why}. to retry hourly on its own:\n` +
         '    cp scripts/systemd/heatsync-store-retry@.* ~/.config/systemd/user/ && systemctl --user daemon-reload\n' +
         `    systemctl --user enable --now ${timer}`,
     )
@@ -853,9 +854,13 @@ async function main() {
     } catch (e) {
       console.error(`  ${store}: ${e.message}`)
       results[store] = { status: 'failed', error: e.message.split('\n')[0] }
-      if (willPublish && STORE_LOCKED[store] && (e.locked || e.message.includes(STORE_LOCKED[store]))) {
-        if (store === 'edge') console.log('  edge: a review in progress cannot be cancelled by api (none exists), so it waits on the retry')
-        armRetry(store, ver)
+      // any failed chrome or edge leg retries on its own, the lock and the rest ("An error occurred"
+      // passes in an hour; a real one pages from the retry): never a timer started by hand, which
+      // wrote no version and pushed a spent one
+      if (willPublish && STORE_LOCKED[store]) {
+        const locked = !!(e.locked || e.message.includes(STORE_LOCKED[store]))
+        if (locked && store === 'edge') console.log('  edge: a review in progress cannot be cancelled by api (none exists), so it waits on the retry')
+        armRetry(store, ver, locked)
       }
     }
   }

@@ -5,14 +5,14 @@
 # so publishing X.Y.Z while the last one is still in review is refused
 # (chrome: ITEM_NOT_UPDATABLE, edge: InProgressSubmission). That is a "come back
 # later", not an error: publish.js arms heatsync-store-retry@<store>.timer when it
-# meets the lock, this runs hourly, and it switches its own timer off once the
-# store takes the version.
+# meets the lock (or any other failure of that leg), this runs hourly, and it switches its own
+# timer off once the store takes the version.
 #
 # The other legs and the tag are done by publish.js; this only ever runs
 # --<store>-only, uploading the release's own chrome zip (checked against its checksums).
 #
 # Usage: store-retry-publish.sh chrome|edge [version]
-#   version: the one publish.js armed it for (store-retry-<store>.version beside the log), else main's package.json
+#   version: the newer of the one publish.js armed it for (store-retry-<store>.version beside the log) and main's package.json
 set -uo pipefail
 
 REPO=/home/mellen/projects/heatsync-extension
@@ -30,6 +30,8 @@ say() { echo "$(date -Is) $STORE $*" >>"$LOG"; }
 done_now() {
   say "$1 — disabling $TIMER"
   systemctl --user disable --now "$TIMER" 2>>"$LOG"
+  # spent: a later run, armed by hand or not, goes by main
+  rm -f "$ARMED"
   command -v notify-send >/dev/null && notify-send "heatsync" "$STORE: $1"
   rm -f "$FAILS"
   # the downloaded assets go once no other store still waits on them
@@ -40,8 +42,11 @@ done_now() {
 cd "$REPO" || { say "repo missing"; exit 1; }
 
 ARMED="$(dirname "$LOG")/store-retry-$STORE.version"
-VERSION="${2:-$(cat "$ARMED" 2>/dev/null)}"
-VERSION="${VERSION:-$(git show origin/main:package.json 2>/dev/null | grep -m1 '"version"' | cut -d'"' -f4)}"
+# the newer of the armed version and main's: a store refuses any version not above the one it holds,
+# so an older one can only fail (a timer started by hand once pushed a spent 1.7.203 for 3 hours
+# after 1.7.206 shipped). main may not hold the release commit yet at arm time, so the armed one counts
+MAIN_VERSION=$(git show origin/main:package.json 2>/dev/null | grep -m1 '"version"' | cut -d'"' -f4)
+VERSION="${2:-$(printf '%s\n' "$(cat "$ARMED" 2>/dev/null)" "$MAIN_VERSION" | grep -E '^[0-9]+(\.[0-9]+)+$' | sort -V | tail -1)}"
 VERSION="${VERSION:-$(grep -m1 '"version"' package.json | cut -d'"' -f4)}"
 
 # Upload the zip the release already shipped (the github release asset), never a rebuild: the

@@ -429,6 +429,8 @@ function pcRereadOpenCard(open) {
     .then((p) => {
       if (activeProfileCard !== open || open.reread !== asked || !p?.profile) return
       Object.assign(open.data, p.profile)
+      // the note rides the same payload: one changed on another client is read here too
+      open.note = p.note || ''
       renderProfileCardView()
     })
     .catch(() => {})
@@ -474,6 +476,16 @@ function pcRefreshCardFor(ids) {
   const open = activeProfileCard
   if (open?.data && !open.data.error && open.data.id != null && want.has(String(open.data.id))) pcRereadOpenCard(open)
   return dropped
+}
+
+// you:changed, relayed by the background (only the two kinds a card draws): a tag you follow or unfollow elsewhere
+// changes its hover card's "you" row; your note on a person changes their card. A note with no usable id drops every
+// held card, the way a follow change does.
+function hsYouChanged(what, id) {
+  if (what === 'tags') return void hsTagCardForget()
+  if (what !== 'notes') return
+  if (id) pcRefreshCardFor([id])
+  else pcRefreshAfterFollowChange()
 }
 
 function closeProfileCard() {

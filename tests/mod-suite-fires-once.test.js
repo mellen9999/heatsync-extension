@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { Window } from 'happy-dom'
 
 const dir = join(import.meta.dir, '..', 'src', 'multichat')
-const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-suite-calls.js', 'mod-suite.js']
+const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-panel-live.js', 'mod-suite-calls.js', 'mod-suite.js']
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n')
 const flush = () => new Promise((r) => setTimeout(r, 0))

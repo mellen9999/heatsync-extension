@@ -17,6 +17,7 @@ const CALLS = read('src', 'multichat', 'kick-mod-calls.js')
 const PANEL_SRC = [
   'x-glyph.js',
   'pane-panel.js',
+  'mod-panel-live.js',
   'mod-suite-calls.js',
   'mod-suite.js',
   'kick-mod-calls.js',

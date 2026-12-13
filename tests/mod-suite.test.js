@@ -15,7 +15,7 @@ import { bgSource } from './bg-src.js'
 const ROOT = join(import.meta.dir, '..')
 const dir = join(ROOT, 'src', 'multichat')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
-const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-suite-calls.js', 'mod-suite.js']
+const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-panel-live.js', 'mod-suite-calls.js', 'mod-suite.js']
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n')
 const INPUT = read('src', 'multichat', 'input.js')
@@ -68,7 +68,7 @@ function boot() {
     'safeSendMessage',
     'currentTab',
     'renderMessages',
-    `${PANEL}; return { openModSuite, msWarnPrompt, msShoutout, msChattersVisible, msViewFor, msCall }`,
+    `${PANEL}; return { openModSuite, msWarnPrompt, msShoutout, msChattersVisible, msViewFor, msCall, hsModPanelChanged }`,
   )(
     d,
     win,
@@ -544,5 +544,59 @@ describe('mod suite wiring', () => {
         loc,
       ).toEqual([])
     }
+  })
+})
+
+describe('the same panel saved elsewhere (mod:panel-changed)', () => {
+  test('the open unban list reads again, quietly: no loading flash, the new row shows', async () => {
+    await open('unban')
+    await flush()
+    const before = sent.length
+    const old = reply
+    reply = (m) => (m.op === 'unban_list' ? { ok: true, data: { requests: [req(3, 'fresh', 'hello')] } } : old(m))
+    api.hsModPanelChanged('unban')
+    expect(body().textContent).not.toContain('mc_ms_loading')
+    await flush()
+    expect(sent.length).toBe(before + 1)
+    expect(sent.at(-1)).toMatchObject({ op: 'unban_list' })
+    expect(rows()).toEqual(['FRESH: hello'])
+  })
+  test('a request being answered that is already resolved elsewhere is dropped, not answered twice', async () => {
+    await open('unban')
+    await flush()
+    key('d')
+    expect(win.document.querySelector('.hs-ms-confirm')).not.toBeNull()
+    reply = (m) =>
+      m.op === 'unban_list' ? { ok: true, data: { requests: [req(1, 'old', 'let me back')] } } : { ok: true, data: {} }
+    api.hsModPanelChanged('unban')
+    await flush()
+    expect(win.document.querySelector('.hs-ms-confirm')).toBeNull()
+    expect(rows()).toEqual(['OLD: let me back'])
+  })
+  test('the open automod levels read again; a cell that was never opened is not asked; a failed read keeps the screen', async () => {
+    await open('automod')
+    await flush()
+    expect(body().querySelector('.hs-ms-on').textContent).toBe('1')
+    reply = (m) => (m.op === 'automod_get' ? { ok: true, data: { ...AM, overall_level: 3 } } : { ok: true, data: {} })
+    api.hsModPanelChanged('automod')
+    await flush()
+    expect(body().querySelector('.hs-ms-on').textContent).toBe('3')
+    sent.length = 0
+    api.hsModPanelChanged('unban') // opened by no one yet
+    await flush()
+    expect(sent).toEqual([])
+    reply = () => ({ ok: false, error: 'error' })
+    api.hsModPanelChanged('automod')
+    await flush()
+    expect(body().querySelector('.hs-ms-on').textContent).toBe('3')
+  })
+  test('a closed panel stops listening', async () => {
+    await open('unban')
+    await flush()
+    key('Escape')
+    sent.length = 0
+    api.hsModPanelChanged('unban')
+    await flush()
+    expect(sent).toEqual([])
   })
 })

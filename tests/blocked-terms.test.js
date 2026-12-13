@@ -14,7 +14,7 @@ import { bgSource } from './bg-src.js'
 const ROOT = join(import.meta.dir, '..')
 const dir = join(ROOT, 'src', 'multichat')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
-const PANEL = ['x-glyph.js', 'pane-panel.js', 'blocked-terms.js']
+const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-panel-live.js', 'blocked-terms.js']
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n')
 const INPUT = read('src', 'multichat', 'input.js')
@@ -33,6 +33,7 @@ let toasts
 let reply
 let prevDocument
 let prevWindow
+let changed
 
 function open(login = 'SomeChannel') {
   const d = win.document
@@ -47,7 +48,7 @@ function open(login = 'SomeChannel') {
     'resolveAutomodBroadcasterId',
     'currentTab',
     'renderMessages',
-    `${PANEL}; return { openBlockedTerms, btVisible, btViewFor }`,
+    `${PANEL}; return { openBlockedTerms, btVisible, btViewFor, hsModPanelChanged }`,
   )(
     d,
     win,
@@ -61,6 +62,7 @@ function open(login = 'SomeChannel') {
     'chan',
     () => {},
   )
+  changed = api.hsModPanelChanged
   return api.openBlockedTerms(login)
 }
 
@@ -298,5 +300,56 @@ describe('blocked terms wiring', () => {
     const keys = new Set([...src.matchAll(/\bt\('(mc_bt_[a-z_]+)'/g)].map((m) => m[1]))
     expect(keys.size).toBeGreaterThan(15)
     expect([...keys].filter((k) => !EN[k])).toEqual([])
+  })
+})
+
+describe('the same panel saved elsewhere (mod:panel-changed)', () => {
+  test('the open list reads again, quietly, and shows the new terms', async () => {
+    await open()
+    await flush()
+    expect(rows()).toEqual(['alpha', '<img src=x onerror=1>'])
+    reply = () => ({ ok: true, terms: [term('c', 'gamma')] })
+    sent.length = 0
+    changed('blocked-terms')
+    await flush()
+    expect(sent).toEqual([{ type: 'blocked_terms', op: 'list', broadcasterId: '123' }])
+    expect(rows()).toEqual(['gamma'])
+  })
+  test('another panel, or a read that fails, leaves what is on screen', async () => {
+    await open()
+    await flush()
+    sent.length = 0
+    changed('unban')
+    await flush()
+    expect(sent).toEqual([])
+    reply = () => ({ ok: false, error: 'error' })
+    changed('blocked-terms')
+    await flush()
+    expect(rows()).toEqual(['alpha', '<img src=x onerror=1>'])
+    expect(toasts).toEqual([])
+  })
+  test('a delete being confirmed on a term that went away is dropped, one that is still there stays', async () => {
+    await open()
+    await flush()
+    key('d')
+    expect(win.document.querySelector('.hs-bt-confirm')).not.toBeNull()
+    reply = () => ({ ok: true, terms: [term('a', 'alpha')] })
+    changed('blocked-terms')
+    await flush()
+    expect(win.document.querySelector('.hs-bt-confirm')).not.toBeNull()
+    reply = () => ({ ok: true, terms: [term('z', 'zeta')] })
+    changed('blocked-terms')
+    await flush()
+    expect(win.document.querySelector('.hs-bt-confirm')).toBeNull()
+    expect(rows()).toEqual(['zeta'])
+  })
+  test('a closed panel stops listening', async () => {
+    await open()
+    await flush()
+    key('Escape')
+    sent.length = 0
+    changed('blocked-terms')
+    await flush()
+    expect(sent).toEqual([])
   })
 })

@@ -1802,6 +1802,7 @@ if (!_onceGuardsMain.profileColorListener) {
   try {
     cleanup.addListener(chrome.runtime?.onMessage, (msg) => {
       if (msg?.type === 'follows_changed') return void pcRefreshAfterFollowChange()
+      if (msg?.type === 'you_changed') return void hsYouChanged(msg.what, msg.id)
       // the socket is back: a profile:updated sent while it was away is never replayed, so the card in front of you re-reads
       if (msg?.type === 'ws_connected') return void pcRefreshCardFor([activeProfileCard?.data?.id])
       if (msg?.type !== 'profile_color') return

@@ -183,6 +183,18 @@ async function openBlockedTerms(login) {
     page.focus()
   }
 
+  // the list saved from another tab, phone or window (mod:panel-changed): read again, quietly. Nothing is said on a
+  // failed read, and a delete being confirmed on a term that is still there stays up.
+  async function reread() {
+    if (s.busy) return
+    const res = await safeSendMessage({ type: 'blocked_terms', op: 'list', broadcasterId })
+    if (!res?.ok || s.busy) return
+    s.terms = res.terms
+    s.view = 'list'
+    if (!(/** @type {any[]} */ (s.terms).some((x) => x.id === s.confirm))) s.confirm = null
+    render()
+  }
+
   async function addTerm() {
     const text = add.value.trim()
     if (s.busy) return
@@ -288,16 +300,21 @@ async function openBlockedTerms(login) {
   // window capture runs before the panel's own document-level Escape, so esc can
   // back out of a delete confirm or clear a field before it closes anything
   window.addEventListener('keydown', onKey, true)
+  let stopLive = () => {}
   const panel = hsPanePanelOpenWith({
     label: t('mc_bt_title'),
     body: page,
     buttons: [],
-    onDone: () => window.removeEventListener('keydown', onKey, true),
+    onDone: () => {
+      window.removeEventListener('keydown', onKey, true)
+      stopLive()
+    },
   })
   if (!panel) {
     window.removeEventListener('keydown', onKey, true)
     return false
   }
+  stopLive = hsModPanelFollow('blocked-terms', reread)
   load()
   return true
 }

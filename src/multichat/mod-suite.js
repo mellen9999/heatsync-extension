@@ -159,6 +159,20 @@ async function openModSuite(login, cell = 'shield') {
 
   const load = msCellLoader({ s, LOADERS, render, route, cur, page, getFilter: () => filter })
 
+  // a cell saved from another tab, phone or window (mod:panel-changed): read again, quietly. A cell never opened
+  // reads fresh when it is, and a failed read leaves what is on screen.
+  async function reread(c) {
+    if (s.busy || !s.v[c] || s.v[c].status !== 'ok') return
+    const out = await LOADERS[c]()
+    if (!out.data || s.busy) return
+    s.v[c] = { status: 'ok', ...out.data }
+    const asked = /** @type {any} */ (s.confirm)
+    if (asked?.id != null && c === 'unban' && !s.v[c].list.some((x) => x.id === asked.id)) s.confirm = null
+    if (c !== s.cell) return
+    s.sel = Math.max(0, Math.min(s.sel, rowsOf().length - 1))
+    render()
+  }
+
   function go(c) {
     if (!MS_CELLS.includes(c)) return
     s.cell = c
@@ -576,16 +590,24 @@ async function openModSuite(login, cell = 'shield') {
   // window capture runs before the panel's own document-level Escape, so esc can
   // back out of a confirm or clear a field before it closes anything
   window.addEventListener('keydown', onKey, true)
+  const stops = []
   const panel = hsPanePanelOpenWith({
     label: t('mc_ms_title'),
     body: page,
     buttons: [],
-    onDone: () => window.removeEventListener('keydown', onKey, true),
+    onDone: () => {
+      window.removeEventListener('keydown', onKey, true)
+      for (const stop of stops) stop()
+    },
   })
   if (!panel) {
     window.removeEventListener('keydown', onKey, true)
     return false
   }
+  stops.push(
+    hsModPanelFollow('unban', () => reread('unban')),
+    hsModPanelFollow('automod', () => reread('automod')),
+  )
   go(s.cell)
   return true
 }

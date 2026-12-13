@@ -100,6 +100,18 @@ const NOT_FOR_EXTENSION = new Map([
   ['vote:updated', 'site feedback-board votes — no extension surface'],
   ['dm:sent', 'site DM compose echo'],
   ['presence:count', 'site presence counter'],
+  [
+    'own-name:changed',
+    "site said-your-name strip and list (GET /api/own-name); the ext's mentions are local matching plus reply notifications, it never reads that list",
+  ],
+  [
+    'inbox:read',
+    'site navbar inbox dot; the ext keeps no inbox count (its toolbar badge counts mentions and replies, never dms or whispers, and its whispers dot is the whispers seen surface, moved by seen:update)',
+  ],
+  [
+    'dm:read',
+    "site dm thread's unread badge; the ext keeps no per-thread unread (its whispers dot is the whispers seen surface, moved by seen:update)",
+  ],
   ['emote:inventory', 'site inventory page; the ext syncs over http'],
   [
     'site-settings:patch',

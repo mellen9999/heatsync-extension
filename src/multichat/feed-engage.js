@@ -299,6 +299,12 @@ function feedFrameApply(m, frame, selfId) {
     if (Number.isFinite(frame.heat)) m.heat = frame.heat
     return 'vote'
   }
+  // my own vote, from any client of mine (this one included): absolute like vote:updated, so an echo is harmless
+  if (frame.type === 'vote:mine') {
+    m.user_vote = frame.voted ? 1 : null
+    if (Number.isFinite(frame.score)) m.vote_score = frame.score
+    return 'vote'
+  }
   if (frame.type !== 'reaction:added' && frame.type !== 'reaction:removed') return null
   if (selfId != null && String(frame.user_id) === String(selfId)) return null
   const emoteId = Number(frame.emote_id)

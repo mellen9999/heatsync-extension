@@ -20,6 +20,7 @@ const _FEED_EVENTS = new Set([
   'reaction:added',
   'reaction:removed',
   'vote:updated',
+  'vote:mine',
 ])
 
 // heat:updated → every cached copy of the post. Only numbers are adopted (a
@@ -1742,7 +1743,7 @@ function listenForSocialEvents() {
       chatLogsServerLive(msg.data)
       return
     }
-    if (msg.type === 'reaction:added' || msg.type === 'reaction:removed' || msg.type === 'vote:updated') {
+    if (/^(reaction:(added|removed)|vote:(updated|mine))$/.test(msg.type)) {
       if (msg.data) feedOnFrame(msg.data)
       return
     }

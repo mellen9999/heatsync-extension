@@ -334,6 +334,64 @@ function handleServerWhisperPush(data) {
   })
 }
 
+// A whisper YOU sent, echoed by the server to every socket of yours (whisper:sent), the one that sent it included.
+// A send made here already drew its own row (sendWhisperMessage, no id yet): that row takes the server's id and
+// nothing is added. One sent from the site or another browser is drawn here, once (the id key), with no toast or
+// badge. The frame names the recipient by twitch id only, so a person with no conversation in this panel is left to
+// the site's whispers page rather than drawn under a made-up name.
+const _WHISPER_SENT_MATCH_MS = 60000
+function handleSentWhisper(data) {
+  if (!data?.id || !data.to_twitch_id || !data.content) return
+  if (gateAtBoot('whispers') === false) return
+  if (_whisperMarkSeen(_whisperDedupKey('twitch-sent', data.id))) return
+  let key = ''
+  for (const [k, u] of whisperUsers) {
+    if (u.platform === 'twitch' && String(u.userId) === String(data.to_twitch_id)) {
+      key = k
+      break
+    }
+  }
+  if (!key) return
+  const time = data.created_at ? new Date(data.created_at).getTime() : Date.now()
+  const id = String(data.id)
+  const mine = whisperTimeline.find(
+    (m) =>
+      m.self &&
+      m.platform === 'twitch' &&
+      m.key === key &&
+      !m.id &&
+      m.status !== 'failed' &&
+      String(m.text).trim() === data.content &&
+      Math.abs(m.time - time) <= _WHISPER_SENT_MATCH_MS,
+  )
+  if (mine) mine.id = id
+  else {
+    whisperTimeline.push({
+      user: 'you',
+      text: data.content,
+      color: '',
+      time,
+      self: true,
+      platform: 'twitch',
+      key,
+      status: 'sent',
+      id,
+    })
+    trimWhisperTimeline()
+    lastWhisperKey = key
+    if (currentTab === 'whispers') renderWhispersTab()
+  }
+  whisperSaveDebounced()
+}
+
+// the background relays whisper:sent as whisper_sent; its own listener, like seen-state's, so social.js stays small
+try {
+  const hub = /** @type {any} */ (cleanup)
+  hub.addListener(chrome.runtime?.onMessage, (msg) => {
+    if (msg?.type === 'whisper_sent' && msg.data) handleSentWhisper(msg.data)
+  })
+} catch {}
+
 // a heatsync DM deleted on another client leaves this timeline too
 function dropDmFromTimeline(messageId) {
   const id = String(messageId || '')

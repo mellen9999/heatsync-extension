@@ -1049,6 +1049,7 @@ const MULTICHAT_MODULES = [
   'name-marks.js',
   'name-marks-data.js',
   'mod-toolbar.js',
+  'mod-panel-live.js',
   'automod-queue.js',
   'mod-log-watch.js',
   'blocked-terms.js',

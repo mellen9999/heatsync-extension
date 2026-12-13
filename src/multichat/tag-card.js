@@ -42,6 +42,12 @@ function hsTagCardHtml(model) {
   return `<div class="hs-card hs-card-peek hs-card-chatter"><div class="hs-card-name">#${escapeHtml(model.name)}</div><dl class="hs-card-sheet">${model.stats.map(hsTagCardRow).join('')}</dl>${you}</div>`
 }
 
+// Your follow of a tag changed on another client: the held cards say the old "you" row, so none is kept.
+function hsTagCardForget() {
+  _tagCardCache.clear()
+  _tagCardInflight.clear()
+}
+
 // Resolves the model (cached 60s, unknown tags too), or null. 404 is a real
 // answer and is cached; network/other failures are not, so a blip retries.
 // `signal` abort resolves null at once and the shared request finishes quietly

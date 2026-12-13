@@ -327,6 +327,42 @@ function shapeWhisperFrame(f) {
   return out.content && out.from_twitch_login ? out : null
 }
 
+// whisper:sent -> a whisper YOU sent (from any client), or null. The id is the heatsync row id (the overlay dedups on it);
+// the recipient is a twitch id only, the overlay names them from the conversations it already holds.
+function shapeSentWhisperFrame(f) {
+  const s = (k, n) =>
+    String(f?.[k] ?? '')
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .slice(0, n)
+  const at = new Date(s('created_at', 40)).getTime()
+  const out = {
+    id: s('id', 40),
+    to_twitch_id: s('to_twitch_id', 20),
+    content: s('content', 2000).trim(),
+    created_at: Number.isFinite(at) ? new Date(at).toISOString() : '',
+  }
+  return out.id && /^\d{1,20}$/.test(out.to_twitch_id) && out.content ? out : null
+}
+
+// vote:mine -> { message_id, voted, score } or null; ids are the feed's base36 post ids, the score is absolute
+function voteMineFrame(msg) {
+  const id = msg?.message_id
+  if (typeof id !== 'string' || !/^[0-9a-z]{1,12}$/i.test(id) || typeof msg.voted !== 'boolean') return null
+  const n = Number(msg.score)
+  return { message_id: id, voted: msg.voted, score: Number.isFinite(n) ? Math.trunc(n) : null }
+}
+
+// you:changed -> { what, id } for the two lists the overlay draws (a tag's follow state on its hover card, your note on a
+// person's card), or null. The other kinds (feed link, claims, push, display-as) have no overlay surface.
+function youChangedFrame(msg) {
+  if (msg?.what !== 'tags' && msg?.what !== 'notes') return null
+  const id = String(msg.id ?? '')
+  return { what: msg.what, id: /^[\w-]{1,64}$/.test(id) ? id : '' }
+}
+
+// mod:panel-changed -> the panel's name, or '' for anything the overlay has no panel for
+const MOD_PANELS = new Set(['chat-settings', 'blocked-terms', 'automod', 'unban'])
+
 // message:approved / message:flagged -> {id, categories} or null. The id is the
 // post's base36 id; categories are only ever short strings the held-media
 // toggles match on.
@@ -2065,6 +2101,32 @@ function handleWSMessage(msg) {
         if (data) broadcastToTabs({ type: 'dm_new', data })
         break
       }
+
+      // a whisper YOU sent, from any client: the overlay draws it once (it already holds the row for a send made here)
+      case 'whisper:sent': {
+        const data = shapeSentWhisperFrame(msg)
+        if (data) broadcastToTabs({ type: 'whisper_sent', data })
+        break
+      }
+
+      // your own vote on a post changed on another client (or this one): light or clear the arrow
+      case 'vote:mine': {
+        const v = voteMineFrame(msg)
+        if (v) broadcastToTabs({ type: 'vote:mine', data: { type: 'vote:mine', ...v } })
+        break
+      }
+
+      // a list of yours that the overlay draws changed elsewhere: held cards forget it
+      case 'you:changed': {
+        const y = youChangedFrame(msg)
+        if (y) broadcastToTabs({ type: 'you_changed', what: y.what, id: y.id })
+        break
+      }
+
+      // a mod panel was saved on another client: the same panel, open here, reads its state again
+      case 'mod:panel-changed':
+        if (MOD_PANELS.has(msg.panel)) broadcastToTabs({ type: 'mod_panel_changed', panel: msg.panel })
+        break
 
       case 'seen:update':
         // Cross-surface unread sync: another client (web, other ext) bumped a

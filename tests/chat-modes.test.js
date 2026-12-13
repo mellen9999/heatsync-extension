@@ -12,7 +12,7 @@ import { bgSource } from './bg-src.js'
  */
 const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
-const MODES = read('src', 'multichat', 'chat-modes.js')
+const MODES = `${read('src', 'multichat', 'mod-panel-live.js')}\n${read('src', 'multichat', 'chat-modes.js')}`
 const INPUT = read('src', 'multichat', 'input.js')
 const API = read('src', 'multichat', 'twitch-api.js')
 const BG = bgSource()
@@ -291,5 +291,45 @@ describe('wiring', () => {
   })
   test('copy keys exist', () => {
     for (const k of ['mc_cm_link', 'mc_cm_link_btn', 'mc_cm_not_mod']) expect(EN[k]?.message, k).toBeTruthy()
+  })
+})
+
+describe('the same panel saved elsewhere (mod:panel-changed)', () => {
+  test('the cell reads twitch again and shows the new state; a closed cell stops listening', async () => {
+    const live = new Function(
+      'document',
+      'window',
+      't',
+      'safeSendMessage',
+      `${MODES}; return { cmMountControls, hsModPanelChanged }`,
+    )(
+      win.document,
+      win,
+      (k) => k,
+      async (m) => {
+        sent.push(m)
+        return reply(m)
+      },
+    )
+    const d = win.document
+    d.body.innerHTML = '<div class="grid"></div><div class="status" hidden></div>'
+    const grid = d.querySelector('.grid')
+    await live.cmMountControls(grid, d.querySelector('.status'), 'somechannel')
+    await flush()
+    const tog = () => grid.querySelector('[data-mode="subscribers"] .hs-cm-tog').textContent
+    expect(tog()).toBe('mc_cm_off')
+    reply = () => ({ ok: true, settings: { ...SETTINGS, subscriber_mode: true } })
+    sent.length = 0
+    live.hsModPanelChanged('chat-settings')
+    await flush()
+    expect(sent).toEqual([{ type: 'chat_settings', op: 'get', channel: 'somechannel' }])
+    expect(tog()).toBe('mc_cm_on')
+    grid.remove()
+    live.hsModPanelChanged('chat-settings') // detached: it lets go
+    await flush()
+    sent.length = 0
+    live.hsModPanelChanged('chat-settings')
+    await flush()
+    expect(sent).toEqual([])
   })
 })

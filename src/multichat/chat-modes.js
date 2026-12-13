@@ -177,5 +177,14 @@ async function cmMountControls(grid, status, channel) {
 
   say('')
   render()
+  // the same panel saved from another tab, phone or window (mod:panel-changed): read twitch's state again, quietly
+  const stopLive = hsModPanelFollow('chat-settings', async () => {
+    if (!grid.isConnected) return stopLive()
+    if (busy) return
+    const again = await cmGet(channel)
+    if (!grid.isConnected || busy || !again.ok || !again.settings) return
+    settings = again.settings
+    render()
+  })
   return true
 }

@@ -236,8 +236,9 @@ let _hsYtBelowRO = null,
 // layout takes back over (leaving theatre, hiding the panel, fullscreen).
 function _hsClearYtFullBleed() {
   for (const sel of ['#full-bleed-container', '#player-full-bleed-container']) {
-    const el = document.querySelector(sel)
+    const el = /** @type {HTMLElement | null} */ (document.querySelector(sel))
     if (el?.style.height) el.style.removeProperty('height')
+    if (el?.style.minHeight) el.style.removeProperty('min-height')
   }
 }
 function _hsSetYtBelowTop() {
@@ -262,13 +263,15 @@ function _hsSetYtBelowTop() {
   // a fat black gap under the video (only chat-left/top/bottom had a theatre fix,
   // never chat-right). Collapse the container to the real player height so the
   // metadata flows right under the video. The ResizeObserver + move-poll re-run
-  // this whenever the player resizes, so it stays in sync.
+  // this whenever the player resizes, so it stays in sync. The min-height too: YT's own
+  // theatre min-height (480px) outranks a height alone and kept the gap.
   if (flexy?.hasAttribute('theater')) {
     document.documentElement.style.removeProperty('--hs-yt-below-top')
     const h = `${Math.round(b.height)}px`
     for (const sel of ['#full-bleed-container', '#player-full-bleed-container']) {
-      const el = document.querySelector(sel)
+      const el = /** @type {HTMLElement | null} */ (document.querySelector(sel))
       if (el && el.style.height !== h) el.style.height = h
+      if (el && el.style.minHeight !== h) el.style.minHeight = h
     }
     return
   }

@@ -1710,4 +1710,15 @@
     body:not(.hs-player-safe).hs-platform-yt.hs-mode-theatre.hs-chat-bottom ytd-watch-flexy[theater] #player-full-bleed-container {
       padding-bottom: var(--hs-chat-h, 35vh) !important;
     }
+    /* chat-right theatre: youtube-host.js fits the player row to the real player, but the row under
+       it (title, buttons, description) is still laid out for the whole window and centred, so its
+       right end (share, save, youtube's own chat button) sat under the panel. Start it at the left
+       edge and end it where the panel begins. */
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-right ytd-watch-flexy[theater] #columns {
+      justify-content: flex-start !important;
+    }
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-right ytd-watch-flexy[theater] #primary {
+      box-sizing: border-box !important;
+      max-width: calc(100% - var(--hs-chat-w, 340px) - var(--ytd-watch-flexy-horizontal-page-margin, 16px)) !important;
+    }
 

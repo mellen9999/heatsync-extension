@@ -84,7 +84,7 @@ const HS_PAINT_BATCH_DELAY = 2000
 const HS_PAINT_FIRST_DELAY = 60
 let hsPaintLastFlushAt = 0
 const hsPaintFlushDelay = () => Math.max(HS_PAINT_FIRST_DELAY, HS_PAINT_BATCH_DELAY - (Date.now() - hsPaintLastFlushAt))
-// Mirrors MC_COSMETICS_PENDING_MAX (main.js) — a very busy/firehose channel
+// Mirrors MC_COSMETICS_PENDING_MAX (cosmetics.js) — a very busy/firehose channel
 // can queue unique uids faster than the batch drain rate; cap so the pending
 // Set can't grow unbounded between flushes.
 const HS_PAINT_PENDING_MAX = 3000
@@ -896,7 +896,7 @@ function hsNameColourDecl(colour) {
   return HS_NAME_COLOUR_RE.test(c) ? `--hs-name-c:${hsLiftToFloor(c)};` : ''
 }
 
-/** In-place DOM application shared by updateHsPaintsInPlace (main.js) — adds
+/** In-place DOM application shared by updateHsPaintsInPlace (cosmetics.js) — adds
  * the hsp-<hash> class (dropping any stale one), clears the element's inline
  * style attribute (precedence: a HeatSync paint always wins over whatever
  * 7TV inline style/plain color a prior render or cosmetics batch set — an

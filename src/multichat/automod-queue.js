@@ -10,7 +10,7 @@
 //   automod_relink { }  — server needs a fresh twitch OAuth grant to keep
 //                          watching; shown once as a toast (see notifs.js).
 // The row renders inline in the matching channel's tab via a dedicated
-// m.type === 'automod-hold' branch in main.js's buildMessageDiv (this module
+// m.type === 'automod-hold' branch in buildMessageDiv (main-messages.js; this module
 // owns the escaping + status text so that branch stays a thin renderer).
 
 // module scope resets on re-injection, so a fresh instance re-registers

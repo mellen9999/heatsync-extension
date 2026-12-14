@@ -3933,7 +3933,7 @@ function renderPinnedTab() {
 
 // Mod-action log tab — local-only history of ban/timeout/unban/delete actions
 // (self + observed, all channels), newest-first. Streamers pop this out and
-// drag it to a stream monitor. Data: modActionLog (main.js), recorded at the
+// drag it to a stream monitor. Data: modActionLog (main-state.js), recorded at the
 // irc/kick message chokepoints. Render: safe createElement + textContent only
 // (no innerHTML), mirroring renderPinnedTab; display strings from mod-log.js's
 // unit-tested modLogLine().

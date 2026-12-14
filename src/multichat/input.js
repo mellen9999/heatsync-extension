@@ -5158,7 +5158,7 @@ const _hsUserColorInflight = new Map()
 // carries twitch_user_id, so this piggybacks the existing lookup instead of
 // firing a second request. Read directly (typeof-guarded, same convention as
 // main.js's existing _hsUserColorCache read) once the color promise settles —
-// see resolveMentionColor in main.js.
+// see resolveMentionColor in main-messages.js.
 const _hsUserIdCache = new Map()
 
 // Persist cache across page reloads — colors don't change often. Loads at startup.
@@ -7021,7 +7021,7 @@ async function handleSlashCommand(text, input) {
   const _kickModSlug = _mc.kick
   const _modPlat = _mc.platform // 'kick' for a kick page with no saved tab; else the entry decides
   // Dual-platform dispatch + per-platform notice injection + combined toast all
-  // live in the shared backbone (main.js dispatchModAction / showModResultToast).
+  // live in the shared backbone (mod-toolbar.js dispatchModAction / showModResultToast).
 
   // YouTube leg for typed mod commands. YT moderation is message-scoped (the
   // relay drives YT's own message menu), so a typed "/ban name" resolves the

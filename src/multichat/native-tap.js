@@ -284,7 +284,7 @@ function _tapHandleRow(rowEl) {
   const msg = _tapToMsg(mined, ch)
   if (!msg) return
   if (_tapIsAnnouncement(rowEl, mined)) {
-    // tag so main.js classifies hs-mc-notice-announce — same shape irc.js
+    // tag so main-messages.js classifies hs-mc-notice-announce — same shape irc.js
     // emits for USERNOTICE msg-id=announcement (systemMsg empty renders
     // "user: text" inside the announce-styled row)
     msg.type = 'usernotice'

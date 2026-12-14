@@ -574,7 +574,7 @@ function scheduleHsEmoteIdleSweep(force) {
 }
 
 /** A settings change out of 'always' must stop cleanly: unswap every row
- * still mid-gate, disconnect, and forget them — main.js's emoteAnimation
+ * still mid-gate, disconnect, and forget them — main-settings.js's emoteAnimation
  * applier calls this before its full re-render replaces the rows anyway,
  * but a row this exact tick hasn't been rebuilt yet must not linger frozen
  * on its static src. Switching back into 'always' just lets the next
@@ -4154,7 +4154,7 @@ if (typeof document !== 'undefined' && typeof cleanup?.addEventListener === 'fun
 
 // @param {boolean} skipMentions  Skip this function's own plain @mention→<a>
 //   wrap (still emits the word as plain escaped text). Pass true when the
-//   caller runs highlightMentionsInHtml (main.js) on the result afterward —
+//   caller runs highlightMentionsInHtml (main-messages.js) on the result afterward —
 //   that is the single source of truth for mention anchors (uid resolution,
 //   HeatSync-paint/7TV precedence, letter-split). Without this flag, a chat
 //   message containing "@name" gets wrapped HERE first (plain <a>, no uid)

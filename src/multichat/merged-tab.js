@@ -1,6 +1,6 @@
 // Merged tabs: twitch, kick and youtube in one pane.
 //
-// WHICH rows such a pane keeps is fairMerge's call (main.js), made inside
+// WHICH rows such a pane keeps is fairMerge's call (main-messages.js), made inside
 // renderMessages, and it stays the ONE policy: a firehose must not push a
 // trickle out, so every platform is guaranteed its newest rows while all of
 // them are live. This file is about how OFTEN that call has to be made.

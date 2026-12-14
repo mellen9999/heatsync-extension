@@ -42,7 +42,7 @@
 //
 // HOW TO REMOVE — delete the registerType call. Done.
 //
-// LAYER GEOMETRY — main.js's _updateMcLayout calls HsNotifs.updateLayout(ctx)
+// LAYER GEOMETRY — _updateMcLayout (main-state.js) calls HsNotifs.updateLayout(ctx)
 // once per layout change. The manager iterates layers and re-publishes their
 // CSS vars. Animations are CSS, not JS.
 
@@ -375,7 +375,7 @@ const HsNotifs = (() => {
     el.classList.toggle('hs-notif-out-of-scope', hidden)
   }
 
-  // Recompute every layer's geometry. Called from main.js's _updateMcLayout.
+  // Recompute every layer's geometry. Called from _updateMcLayout (main-state.js).
   // ctx: { overlayElement, inputBarElement, tabBarElement, containerElement,
   //        tabPosition, activeChannels }
   function updateLayout(ctx) {
@@ -483,7 +483,7 @@ const HsNotifs = (() => {
   })
 
   // Statusbar — the thin always-present strip at the top of the overlay
-  // (#hs-mc-statusbar, rendered by main.js's createOverlay). Its container slot
+  // (#hs-mc-statusbar, rendered by createOverlay in main-overlay.js). Its container slot
   // is #hs-notif-layer-statusbar, adopted in-place (external: true) so toasts
   // render INLINE in the bar instead of floating over the read zone. A single
   // status line: each new notif replaces the prior (stack: 'replace'), identical

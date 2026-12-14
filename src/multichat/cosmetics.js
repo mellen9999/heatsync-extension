@@ -141,7 +141,7 @@ function ytNameKey(user) {
 }
 
 // Recover a yt username's UC… channel id without threading it through
-// main.js's queueYtNameToTwitchId call site. The id is already riding every
+// the queueYtNameToTwitchId call site (main-messages.js). The id is already riding every
 // yt message as social.js's
 // `yt_<UCid>` hsPaintUid — read it back off whichever rendered row or
 // buffered message this username last appeared in, same lookup shape as the

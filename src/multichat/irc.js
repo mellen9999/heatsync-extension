@@ -52,7 +52,7 @@ function kickCelebrationFresh(key) {
   return true
 }
 
-// Short relay/tap event names → the notice ids main.js's noticeKind() actually
+// Short relay/tap event names → the notice ids noticeKind() (main-messages.js) actually
 // styles (it was written against the server's webhook event strings).
 const KICK_SUB_NOTICE_ID = {
   new: 'channel.subscription.new',
@@ -858,7 +858,7 @@ class IRC extends ChatClient {
       // Ordered insert, not blind push — a BG history merge or native-tap
       // copy can race a live PRIVMSG and land here with an OLDER tmi-sent-ts,
       // which would otherwise silently break the buffer's sortedness that
-      // fairMerge/mergeSortedRuns (main.js) depend on.
+      // fairMerge/mergeSortedRuns (main-messages.js) depend on.
       buf.insertOrdered(msg)
       // Tell the server this channel has a live viewer, so it archives it.
       //
@@ -1526,7 +1526,7 @@ class KickChat extends ChatClient {
       // Kick chat-mode banners (slow/sub-only/emote-only/followers) — BG
       // already converted the ChatroomUpdatedEvent into a mode_change
       // notice shaped exactly like Twitch's ROOMSTATE→mode_change (see
-      // main.js's noticeKind mapping), platform-tagged kick.
+      // noticeKind mapping in main-messages.js), platform-tagged kick.
       if (message.type === 'kick_mode_change' && message.channel && message.msg) {
         const channel = message.channel.toLowerCase()
         if (!this.channels.has(channel)) return
@@ -1538,7 +1538,7 @@ class KickChat extends ChatClient {
       }
 
       // Kick pinned messages — same gold notice line twitch's pinned-chat
-      // pubsub renders (main.js noticeKind 'pin'), shaped like the mode_change
+      // pubsub renders (main-messages.js noticeKind 'pin'), shaped like the mode_change
       // branch above so it rides the shared usernotice path.
       if (message.type === 'kick_pin_event' && message.channel) {
         const channel = message.channel.toLowerCase()
@@ -1621,7 +1621,7 @@ class KickChat extends ChatClient {
           channel,
           time: Date.now(),
           type: 'usernotice',
-          // main.js's noticeKind() styles kick subs off the server's webhook
+          // noticeKind() (main-messages.js) styles kick subs off the server's webhook
           // event names, but the relay hands us the short form — so every kick
           // sub notice rendered with no sub/gift treatment at all. Normalize
           // here, the one place both transports pass through.

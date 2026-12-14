@@ -159,7 +159,7 @@ async function openProfileCard(username, platform, opts = {}) {
   // The reply-thread stack renders as a fixed, max-z-index overlay above
   // everything else — a card opened underneath a lingering stack would be
   // invisible/unclickable behind it. Its dismiss logic lives in a closure
-  // private to createOverlay() in main.js; this event is the bridge (same
+  // private to createOverlay() in main-overlay.js; this event is the bridge (same
   // idiom as hs-channels-changed below). Harmless no-op when nothing's
   // listening (no overlay mounted at all).
   document.dispatchEvent(new CustomEvent('hs-mc-close-overlays'))

@@ -1,4 +1,4 @@
-// dev only: shots + computed styles of every settings control, the tab menu and the popup in the built chrome ext (bun run build.js chrome --no-test first; W=340|700 TAG=x bun scripts/render/settings-law.ts, shots in /tmp/claude-1000/law)
+// dev only: shots + computed styles of every settings control, the tab menu and the popup in the built chrome ext (bun run build.js chrome --no-test first; W=340|700 TAG=x bun scripts/render/settings-law.ts, shots in OUT)
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'

@@ -5,8 +5,8 @@
 //   PH2=1 ...  picker tabs, reply bar, hover   PH3=1 ...  hover audit of every clickable
 //   PH5=1 ...  whisper rows (seeded timeline)   PH6=1 ...  row height + text x per frame while emotes load (DELAY=ms slows the cdn)
 //   PH4=1 ...  tab edit panel, whispers, pin bar, picker empty, settings in 400px steps (events dispatched, no pointer)
-// env: W=panel width (340)  DPR=device scale (1)  TAG=shot prefix  OUT=shot dir (/tmp/claude-1000/vs)
-// needs /tmp/claude-1000/fx/{anim,static}_{32x32,38x32,128x32}.webp for the animated emote fixtures
+// env: W=panel width (340)  DPR=device scale (1)  TAG=shot prefix  OUT=shot dir
+// needs {anim,static}_{32x32,38x32,128x32}.webp in the FX dir (below) for the animated emote fixtures
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'

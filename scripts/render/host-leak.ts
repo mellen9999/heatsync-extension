@@ -1,4 +1,4 @@
-// dev only: every element the ext puts outside its panel, measured on a HOSTILE host page (build first; TAG=before|after bun scripts/render/host-leak.ts, output /tmp/claude-1000/leak)
+// dev only: every element the ext puts outside its panel, measured on a HOSTILE host page (build first; TAG=before|after bun scripts/render/host-leak.ts, output in OUT)
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from '../lib/chromium'

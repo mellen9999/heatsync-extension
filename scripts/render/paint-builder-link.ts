@@ -1,6 +1,6 @@
 // dev only: the paint builder line in the built chrome ext. Settings > display > cosmetics ends with one plain line that
 // links to heatsync.org/settings/plus (new tab, no opener); a search for "paint" finds it; j/k walk onto it and Enter
-// opens the page. Shots in /tmp/claude-1000/paintlink.
+// opens the page. Shots in OUT.
 // (bun run build.js chrome --no-test first; W=340|700 bun scripts/render/paint-builder-link.ts)
 import { mkdirSync } from 'node:fs'
 import { launchWithExtension } from '../lib/chromium'

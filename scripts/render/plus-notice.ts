@@ -1,7 +1,7 @@
 // dev only: the plus notice in the built chrome ext, end to end against a fake heatsync.org. A `notification:new` frame
 // of kind plus becomes a warn toast on the open chat tab, its button opens heatsync.org/plus in a new tab, the server is
 // told it was shown (mark-read, type plus), the toolbar count does not move, and a reader who was away gets the same
-// toast from the unread payload. Shots in /tmp/claude-1000/plus.
+// toast from the unread payload. Shots in OUT.
 // (bun run build.js chrome --no-test first; bun scripts/render/plus-notice.ts)
 import { mkdirSync } from 'node:fs'
 import { launchWithExtension } from '../lib/chromium'

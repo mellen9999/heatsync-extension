@@ -1,6 +1,6 @@
 // dev only: your own slash commands in the built chrome ext, end to end. Settings > chat: save two commands through the
 // form, the dropdown offers them after the built-ins, `/gg hello` leaves as `good game hello` on the irc wire, a missing
-// word and an expansion that starts a command word send nothing and leave a ✗ row. Shots in /tmp/claude-1000/uc.
+// word and an expansion that starts a command word send nothing and leave a ✗ row. Shots in OUT.
 // (bun run build.js chrome --no-test first; W=340|700 bun scripts/render/user-commands.ts)
 import { mkdirSync } from 'node:fs'
 import { launchWithExtension } from '../lib/chromium'

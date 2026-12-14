@@ -2,7 +2,7 @@
 // notifications: 300 follows draw ~20 rows (virtualized), a click and j / k / space toggle and send one write, search then
 // check all / uncheck all act on what the search shows (and on everything when nothing is typed), the note says what a new
 // follow does, games add (with the live category suggestions) and remove, a refused write puts the account's lists back,
-// a push from another client lands, and signed out says to sign in. Shots in /tmp/claude-1000/fe.
+// a push from another client lands, and signed out says to sign in. Shots in OUT.
 // (bun run build.js chrome --no-test first; W=340|700 bun scripts/render/follow-events.ts)
 import { mkdirSync } from 'node:fs'
 import { launchWithExtension } from '../lib/chromium'

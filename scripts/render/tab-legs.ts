@@ -17,7 +17,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from '.
  *  5. A REPLY GOES TO THE CHANNEL OF THE LINE IT ANSWERS, alone: the box says "reply to @bob in side", every chip is
  *     held, and exactly one line leaves, on that channel.
  *
- * OUT=/path keeps the screenshots (default /tmp/claude-1000/legs).
+ * OUT=/path keeps the screenshots (default: a folder under /tmp).
  */
 const A = 'mainroom'
 const B = 'sideroom'

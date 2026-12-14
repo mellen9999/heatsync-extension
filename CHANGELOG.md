@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.209] — 2026-12-14
+
+### changed
+- **where a line goes is three small buttons** — a tab that sends to more than one place shows `[T] [K] [Y]` at the start of the box, lit where the line goes, dim where it doesn't; a click switches one. the row above the box and the letters tag are gone, so the box keeps its room.
+
+### added
+- **emoji only for the `:` list** — settings › `:` list shows › emoji only: typing `:cat` lists emoji and no emotes. tab and the emote menu are unchanged. synced with your account.
+
 ## [1.7.208] — 2026-12-14
 
 ### fixed

@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.208] — 2026-12-14
+
+### fixed
+- **twitch's, kick's and youtube's own errors stay theirs** — the error reporter now runs only inside the extension, so a page's own console errors are never read or sent as ours.
+
 ## [1.7.207] — 2026-12-14
 
 ### added

@@ -1938,8 +1938,7 @@ async function fetchFeed(append = false) {
   // fallback banner below carries the login nudge for logged-out sessions, so
   // they get the proof AND the CTA instead of the CTA alone.
   //
-  // Anon rows are safe to show here — the server scrubs them (lib/scrub-identity,
-  // verified by ~/scripts/hs-anon-probe.py).
+  // Anon rows are safe to show here — the server scrubs them (lib/scrub-identity).
   if (!append && msgs.length === 0) {
     try {
       const hotResp = await apiFetch('/api/messages/hot?limit=30&hours=720', { auth: true })
@@ -1947,8 +1946,8 @@ async function fetchFeed(append = false) {
         // No anon filter here, deliberately: this path runs only when the follows feed
         // came back empty, i.e. on every new install, and its whole job is to avoid a
         // blank wall. Dropping anon posts threw away ~a sixth of everything available.
-        // The server serves anon rows fully scrubbed (lib/scrub-identity) — verified by
-        // ~/scripts/hs-anon-probe.py — so there is nothing to hide from here.
+        // The server serves anon rows fully scrubbed (lib/scrub-identity), so there is
+        // nothing to hide from here.
         const hotMsgs = (hotResp.data?.messages || []).filter((m) => isOpMsg(m))
         if (hotMsgs.length > 0) {
           msgs = hotMsgs.map((m) => Object.assign({}, m, { _fromHotFallback: true }))

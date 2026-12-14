@@ -1316,7 +1316,7 @@ function findOrdInsertIndex(arr, ord, getOrd = ordOf) {
 // order arrival, same as a blind push); falls back to a binary-search +
 // splice only when `item` is OLDER than the current tail — a backfill/
 // replay/native-tap race that would otherwise silently break the sortedness
-// mergeSortedRuns (main.js) depends on. Returns the index it landed at.
+// mergeSortedRuns (main-messages.js) depends on. Returns the index it landed at.
 function sortedInsert(arr, item, getOrd = ordOf) {
   const ord = getOrd(item)
   const n = arr.length

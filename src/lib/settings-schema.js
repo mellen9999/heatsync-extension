@@ -41,8 +41,8 @@ import { namePaintsOn } from './utils.js'
 //              attribute names) — fed into the settings search haystack
 //   dependsOn  {key, equals?} — row hidden unless the named setting matches
 //              (equals omitted = truthy)
-//   runtimeVar legacy module-level var name bridged by main.js _RUNTIME_BRIDGE
-//   apply      id into main.js _APPLIERS — side-effect run on set
+//   runtimeVar legacy module-level var name bridged by main-settings.js _RUNTIME_BRIDGE
+//   apply      id into main-settings.js _APPLIERS — side-effect run on set
 //   applyOnLoad  also run the applier once during loadAllSettings hydration
 //   syncSilent   skip the applier on REMOTE (cross-tab/device) changes —
 //              for set-time-only effects like the volume preview ping
@@ -99,8 +99,8 @@ import { namePaintsOn } from './utils.js'
  * @property {boolean} [basic] show in the default (basic) settings view
  * @property {string} [alias] extra search keywords
  * @property {{key:string,equals?:*}} [dependsOn]
- * @property {string} [runtimeVar] legacy module var bridged in main.js
- * @property {string} [apply] id into main.js _APPLIERS
+ * @property {string} [runtimeVar] legacy module var bridged in main-settings.js
+ * @property {string} [apply] id into main-settings.js _APPLIERS
  * @property {boolean} [applyOnLoad]
  * @property {boolean} [syncSilent] skip applier on remote cross-tab changes
  * @property {boolean} [rerender]
@@ -1559,7 +1559,7 @@ const SETTINGS = [
   // ── mod / mod toolbar ─────────────────────────────────────────────────
   // Hover actions on chat rows when you mod the channel. Option tags are
   // the button glyphs (rendered orange, matching the toolbar itself);
-  // MOD_BUTTON_CATALOG in main.js keeps the action wiring — ids are the
+  // MOD_BUTTON_CATALOG in mod-toolbar.js keeps the action wiring — ids are the
   // contract between the two.
   {
     key: 'hs_mod_toolbar_buttons',
@@ -1931,7 +1931,7 @@ const SETTINGS = [
 
   // Plumbing that stays on: no panel toggle (nobody wants chat without tab-complete
   // or the native-chat tap), but the gates still exist in code. Anything stored
-  // `false` for these from an older panel is reset on boot (main.js snapshotGates).
+  // `false` for these from an older panel is reset on boot (snapshotGates in main-settings.js).
   // ── system / subsystems — heatsync chat on or off, per site ───────────
   // Off = heatsync never mounts there and the page keeps its own chat;
   // decided at boot, so it applies on reload. The other gates (feed,

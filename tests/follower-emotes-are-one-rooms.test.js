@@ -1,5 +1,5 @@
 // a twitch follower emote is yours in ONE room: drawn and shipped there, plain text in every other
-// room, never asked for twice inside the freshness window (emote-follower.js, emote-law-send.js).
+// room, never asked for twice inside the freshness window (emote-law-send.js).
 import { beforeEach, describe, expect, test } from 'bun:test'
 import './emote-rungs-globals.js'
 import { lawSendRig } from './helpers/law-send-rig.js'

@@ -122,7 +122,7 @@ and pin its hash in the budget file so a stale copy cannot ship.
 
 ## order of work
 
-1. READ (R1-R4, R12): one adapter `src/multichat/emote-law.js` (like the site's `client/emotes/law.js`) builds `ReadCtx` from the row's room, once per map version; `processEmotes` keeps its markup/overlay/size code and asks `readLine` which emote each word is.
+1. READ (R1-R4, R12): one adapter `src/multichat/emote-law-read.js` (like the site's `client/emotes/law.js`) builds `ReadCtx` from the row's room, once per map version; `processEmotes` keeps its markup/overlay/size code and asks `readLine` which emote each word is.
 2. SEND (R7-R11): `sendCtx` / `lineRefs` / `chip` over `sendLine` / `editLine`; picks per box.
 3. OFFER (R13-R16): R13 + R14 (Tab, the `:` list, the Tab list, the late catalog) go through the law's `offer` / `extendOffer` (`emote-law-offer.js`). R15 (the picker's search) is `lawPickerSearch`: the law's list first, then every other picture the providers returned; a clicked result is pinned as the message's pick. R16's recents and usage are the shared record (`emote-law-usage.js`): the pictures you sent, counted when a line ships. its sections (the picker with nothing typed) are `lawBrowseSections`: the law's `browse`.
 

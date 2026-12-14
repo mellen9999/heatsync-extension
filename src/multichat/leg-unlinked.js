@@ -23,11 +23,6 @@ function isUnlinkedResult(platform, result) {
   return typeof result === 'string' && !!UNLINKED_RESULTS[platform]?.has(result)
 }
 
-/** the platforms a send skips quietly (a live Set: read, never write) */
-function legsKnownUnlinked() {
-  return unlinkedLegs
-}
-
 /**
  * A leg answered "not logged in". It is skipped from now on; the first time on this tab it is said
  * once through `say(platform)`.

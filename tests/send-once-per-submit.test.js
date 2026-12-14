@@ -30,6 +30,8 @@ const IRC = read('irc.js')
 const KICK = read('kick-send.js')
 const AUTH = read('auth-irc.js')
 // the real quiet-leg state and the real target resolver run inside the rig, not stand-ins
+// a tab that chose both legs skips only the known signed out, so its skip set is the quiet-leg state
+const CHOSEN_TAB = { twitch: 'c', kick: 'k', sendTargets: { twitch: true, kick: true } }
 const QUIET = `${read('send-targets.js')}\n${read('leg-unlinked.js')}\n${TICKET_LIB}\n${read('emote-ticket-send.js')}`
 
 function between(src, a, b) {
@@ -173,7 +175,7 @@ function rig({
   }
   const api = new Function(
     'scope',
-    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${MARK_LEG}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends, legsKnownUnlinked } }`,
+    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${MARK_LEG}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends, legsSkipFor } }`,
   )(scope)
   const submit = (text) => {
     input.value = text
@@ -435,7 +437,7 @@ describe('a leg signed out of its platform (quiet-unlinked-leg)', () => {
     await r.submit('three')
     await flush()
     expect(total(r.wire)).toBe('3/2/0')
-    expect(r.legsKnownUnlinked().has('kick')).toBe(false)
+    expect(r.legsSkipFor(CHOSEN_TAB).has('kick')).toBe(false)
     expect(failedRows(r)).toEqual([])
   })
 
@@ -466,7 +468,7 @@ describe('a leg signed out of its platform (quiet-unlinked-leg)', () => {
     const r = rig({ channel: merged, results: { kick: 'kick_not_logged_in' } })
     await r.submit('one')
     await flush()
-    expect(r.legsKnownUnlinked().has('kick')).toBe(true)
+    expect(r.legsSkipFor(CHOSEN_TAB).has('kick')).toBe(true)
     r.input.value = 'one'
     await r.sendMessage({ only: new Set(['kick']), sendId: 'send-1' })
     await flush()

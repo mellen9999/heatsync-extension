@@ -14,16 +14,17 @@ const INPUT = ml('input.js')
 // a fresh module per test: the state is the session's
 function load() {
   return new Function(
-    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, sendTagLegs, isUnlinkedResult, legsKnownUnlinked, noteLegUnlinked, probeUnlinkedLegs }`,
+    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, sendTagLegs, isUnlinkedResult, legsSkipFor, noteLegUnlinked, probeUnlinkedLegs }`,
   )()
 }
 
 const linked = { twitch: true, kick: true, youtube: false }
 const chosen = { twitch: true, kick: true } // a merged tab that sends to both (an untouched one sends to one)
+const tab = { twitch: true, kick: true, sendTargets: chosen } // a chosen tab skips only the known signed out
 
 // the dual-send tail of input.js, as the wiring does it: a leg's answer is quiet or a failed row
 function sendOnce(m, kickAnswer, tab, out) {
-  const skip = m.legsKnownUnlinked()
+  const skip = m.legsSkipFor(tab)
   const targets = m.resolveSendTargets(chosen, linked, { skip })
   if (targets.kick) {
     if (m.isUnlinkedResult('kick', kickAnswer)) m.noteLegUnlinked('kick', tab, (p) => out.notices.push(p))
@@ -38,7 +39,7 @@ describe('kick signed out on a merged tab', () => {
     const out = { notices: [], rows: [], kickSent: 0 }
     const attempts = []
     for (let i = 0; i < 3; i++) {
-      attempts.push(m.resolveSendTargets(chosen, linked, { skip: m.legsKnownUnlinked() }).kick)
+      attempts.push(m.resolveSendTargets(chosen, linked, { skip: m.legsSkipFor(tab) }).kick)
       sendOnce(m, 'kick_not_logged_in', 'chan', out)
     }
     expect(out.notices).toEqual(['kick'])
@@ -50,7 +51,7 @@ describe('kick signed out on a merged tab', () => {
     const m = load()
     const on = () =>
       m
-        .sendTagLegs(chosen, linked, m.legsKnownUnlinked())
+        .sendTagLegs(chosen, linked, m.legsSkipFor(tab))
         .filter((l) => l.on)
         .map((l) => l.platform)
     expect(on()).toEqual(['twitch', 'kick'])
@@ -72,7 +73,7 @@ describe('kick signed out on a merged tab', () => {
     const out = { notices: [], rows: [], kickSent: 0 }
     sendOnce(m, 'kick_not_logged_in', 'chan', out)
     expect(await m.probeUnlinkedLegs(async () => false)).toBe(false) // still signed out: stays skipped
-    expect(m.resolveSendTargets(chosen, linked, { skip: m.legsKnownUnlinked() }).kick).toBe(false)
+    expect(m.resolveSendTargets(chosen, linked, { skip: m.legsSkipFor(tab) }).kick).toBe(false)
     expect(await m.probeUnlinkedLegs(async (p) => p === 'kick')).toBe(true) // logged in
     sendOnce(m, true, 'chan', out)
     expect(out.kickSent).toBe(1)
@@ -88,7 +89,7 @@ describe('kick signed out on a merged tab', () => {
       throw new Error('worker gone')
     })
     await m.probeUnlinkedLegs(async () => null)
-    expect(m.legsKnownUnlinked().has('kick')).toBe(true)
+    expect(m.legsSkipFor(tab).has('kick')).toBe(true)
   })
 })
 
@@ -110,7 +111,7 @@ describe('what is quiet and what is not', () => {
     const m = load()
     m.noteLegUnlinked('kick', 'chan', () => {})
     m.noteLegUnlinked('twitch', 'chan', () => {})
-    const t = m.resolveSendTargets(chosen, linked, { skip: m.legsKnownUnlinked() })
+    const t = m.resolveSendTargets(chosen, linked, { skip: m.legsSkipFor(tab) })
     expect(t.kick && t.twitch).toBe(true)
   })
 

@@ -15,7 +15,7 @@ function load({ twitchToken = true } = {}) {
     'HsNotifs',
     'updateSendTag',
     'getTwitchAuthToken',
-    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, legsSkipFor, legWasAsked, seedUnlinkedLegs, quietUnlinkedLeg, legsKnownUnlinked }`,
+    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, legsSkipFor, legWasAsked, seedUnlinkedLegs, quietUnlinkedLeg }`,
   )(
     { emit: (name) => emitted.push(name) },
     () => {},
@@ -79,7 +79,7 @@ describe('kick login is said only when asked for', () => {
     expect(m.legWasAsked(ch, 'kick', null)).toBe(false)
     expect(m.quietUnlinkedLeg('kick', 'kick_not_logged_in', 'a', m.legWasAsked(ch, 'kick', null))).toBe(true)
     expect(emitted).toEqual([])
-    expect(m.legsKnownUnlinked().has('kick')).toBe(true)
+    expect(m.legsSkipFor(tab({ twitch: true, kick: true })).has('kick')).toBe(true)
   })
 
   test('kick turned on by the person: said once', () => {

@@ -1089,7 +1089,7 @@ const MULTICHAT_MODULES = [
 // ONE shared multichat-core.js serves all three platforms (the per-platform
 // bundles were ~99.5% identical — 3×3.3MB of duplicate bytes in every zip and
 // dev load, and three copies for fixes to drift across). All platform modules
-// ride along: the 5 files below have zero top-level name collisions (verified
+// ride along: the platform-specific modules have zero top-level name collisions (verified
 // 2026-08-24), declare only (native-tap's window.__hsNsStats counter object is
 // the lone, harmless, top-level side effect), and every cross-platform call
 // site in shared code is behind a hostPlatform/isKick branch — so twitch's

@@ -68,7 +68,7 @@ function sendYoutubeChat({ videoId, text, senderTabId }) {
 }
 
 // With no youtube tab on the stream, a send goes through heatsync's own route when the account has linked youtube
-// (server/routes/youtube-chat.ts: the account's own grant, one shared daily quota). null = it cannot, the caller
+// (the site's youtube chat route: the account's own grant, one shared daily quota). null = it cannot, the caller
 // keeps its plain "open the stream" answer: not linked or no permission (403), no session (401), the day's quota
 // spent (503), not live (409). Anything else is youtube refusing, said as a failed send.
 async function sendYoutubeViaApi(videoId, text) {

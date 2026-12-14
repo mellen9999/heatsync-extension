@@ -56,7 +56,7 @@ async function blockEmote(hash) {
 
     // Persist server-only set under `blocked_emotes`. Local blocks live in
     // `local_blocked_emotes`. Mixing them under the same key poisons the
-    // warm-boot rehydrate (line ~5211) — local-era hashes leak into the
+    // warm-boot rehydrate — local-era hashes leak into the
     // server-truth Set and get re-broadcast as fake server blocks.
     persistServerBlockedEmotes()
     broadcastToTabs({ type: 'blocked_update', blocked: Array.from(new Set([...blockedEmotes, ...localBlockedEmotes])) })
@@ -2239,8 +2239,8 @@ function handleWSMessage(msg) {
                       // message that had picked up one ref anywhere else kept
                       // that one and sent the other out as text.
                       //
-                      // Same bug the site repo fixed at five leg-merge sites
-                      // (79e944503) and again a tier deeper on 2026-09-22.
+                      // Same bug the site had at its leg-merge sites
+                      // and again a tier deeper.
                       // Additive by name, never overwrite.
                       if (!m.hsEmotes) m.hsEmotes = {}
                       for (const n in ext.hsEmotes) {
@@ -2752,7 +2752,7 @@ function handleWSMessage(msg) {
 
 // Relay a batch of YouTube chat messages to every Twitch/Kick/YT tab.
 // Extracted out of handleWSMessage's 'youtube:chat' case so the yt innertube
-// fallback tap (see ~12060) can feed it too — fromTap:true batches use the
+// fallback tap (10-kick-yt.js) can feed it too — fromTap:true batches use the
 // EXACT same routing/dedup/broadcast path a server-relay batch would.
 // !fromTap && msg.videoId stamps _ytTapLastDelivery: a real primary just
 // delivered, so the tap's silence clock resets. Tap-fed batches must NOT

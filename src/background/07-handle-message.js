@@ -2324,7 +2324,7 @@ async function handleMessage(message, sender, sendResponse) {
     // batches (multi-tab, rapid chat) don't each re-fire the same ids.
     const ids = Array.from(
       // Allow '-': yt paint uids are `yt_<UCid>` and UC channel ids are
-      // base64url, so a hyphen is common (kson = yt_UC9ruVYPv7yJmV0Rh0NKA-Lw).
+      // base64url, so a hyphen is common (yt_UC…-Lw).
       // The old no-hyphen guard silently dropped ~half of yt paint lookups.
       // Matches the server /api/paints ID_RE (paint.ts). twitch/kick/heatsync
       // ids are unaffected (no hyphens).

@@ -1476,9 +1476,7 @@ async function fetchFollowedUsers() {
 // =============================================================================
 // LIVE-FOLLOWED CREATOR TRACKING — cross-platform live status awareness.
 // Polls every minute, fires desktop notifications on off→on transitions, drives
-// the extension badge count. Works for Twitch + Kick simultaneously (and YouTube
-// once profiles track yt_is_live). No competitor offers cross-platform live
-// notifications — Twitch app is Twitch only, Kick app is Kick only.
+// the extension badge count. Works for Twitch, Kick and YouTube at once.
 // =============================================================================
 const LIVE_STATE_KEY = 'hs_live_status_state'
 const LIVE_NOTIFY_THROTTLE_MS = 30 * 60 * 1000 // 30 min between notifications for same creator

@@ -401,7 +401,7 @@ async function bgKickFetchArchive(ch, beforeIso) {
 }
 
 // ─── Real-history backfill from GET /api/recent/{platform}/{channel} ───────
-// New first-party endpoint (NOT YET DEPLOYED everywhere) that serves up to
+// First-party endpoint that serves up to
 // 800 archived messages, newest-last, so a fresh kick/yt join backfills real
 // history instead of just replaying whatever the local ring buffer happened
 // to catch live. Every failure mode (404/5xx/timeout/malformed body) must
@@ -412,7 +412,7 @@ async function bgKickFetchArchive(ch, beforeIso) {
 // message shape. Pure — no fetch, no chrome.* — so it's directly unit
 // testable. `row` fields per the API contract: { id, ts, channel, sender,
 // display_name, text, badges?, emote_refs?, reply_to? } — every field is
-// optional/untrusted (server not yet deployed), so every access is guarded
+// optional/untrusted (the body is not ours to trust), so every access is guarded
 // and a malformed row degrades to plain text rather than throwing.
 function mapRecentArchiveRow(platform, row) {
   if (!row || typeof row !== 'object') return null
@@ -647,11 +647,11 @@ async function bgYtReplayToTab(tabId, channelId) {
 // crash, or simply no youtube.com tab open (multichat watching a channel from
 // a twitch/kick tab only). main.js's per-channel watchdog already escalates
 // re-subscribe → unsubscribe+resubscribe → BG WS reconnect at a 180s silence
-// threshold (src/multichat/main.js ~13633); if NONE of that revives the
+// threshold (src/multichat/main.js); if NONE of that revives the
 // channel within YT_TAP_SILENCE_MS, this tap opens its own on-demand
 // innertube poller straight from the service worker — no page, no iframe,
 // just a bootstrap fetch + POST poll loop porting
-// heatsync/server/services/youtube-chat.ts. It stands down the instant a
+// the server's own youtube chat poller. It stands down the instant a
 // primary delivers again. One poller at a time (YT_TAP_MAX_POLLERS) — this is
 // a last-resort backstop, not a third standing transport.
 const YT_TAP_SILENCE_MS = 300000 // 5 min — after the 180s watchdog escalation exhausts itself
@@ -671,7 +671,7 @@ const _ytTapLastDelivery = new Map()
 // rather than cleared strictly on unsubscribe, so a brief resubscribe gap
 // (nav, reload) doesn't masquerade as a fresh video needing a fresh silence
 // window. NEVER seeded from the persisted yt_video_to_channel storage restore
-// (~9748) — that map survives across SW restarts for routing, but wantedness
+// — that map survives across SW restarts for routing, but wantedness
 // must reflect an ACTUAL subscribe this session (stale-restore trap: a video
 // nobody re-subscribed to would otherwise look permanently "wanted").
 const _ytTapWantedAt = new Map()
@@ -696,7 +696,7 @@ globalThis.__hsYtTapStats = {
 
 // yt-innertube-tap subsystem toggle, mirrored into memory from storage.sync
 // ui_settings.subsystems — mirrors the read-boot + onChanged pattern
-// content.js uses for its own subsystem gates (content.js ~11738) so the 30s
+// content.js uses for its own subsystem gates so the 30s
 // check tick never blocks on an async storage read. Defaults ON (matches
 // settings-schema.js's subsystems default map).
 let _ytTapSubsystemOn = true
@@ -752,7 +752,7 @@ function ytTapExtractInitialData(html) {
 
 // Continuation token rides one of three shapes depending on chat state
 // (invalidation = normal live tick, timed = slow-mode-style throttle,
-// reload = the chat needs a hard resync). Port of youtube-chat.ts ~699-706.
+// reload = the chat needs a hard resync). Port of the server's youtube chat poller.
 function ytTapExtractContinuation(continuations) {
   if (!continuations?.length) return null
   return (
@@ -796,7 +796,7 @@ function ytTapTimestamp(r) {
 // emoji ride as their real char (emojiId short, no slash) so clients render
 // them natively; yt-exclusive/member emoji are image-only (opaque UCxxx/yyy
 // ids) and fall back to a :shortcut:-style alt the emotes array replaces
-// with the image. Port of youtube-chat.ts parseRuns (~1002-1037).
+// with the image. Port of the server's youtube chat run parser.
 function ytTapParseRuns(runs) {
   let text = ''
   const emotes = []
@@ -944,7 +944,7 @@ function ytTapParseGiftRedemption(r, videoId) {
   }
 }
 
-// Port of youtube-chat.ts parseActions (~869-959) — 6 renderer types, id
+// Port of the server's youtube chat action parser — 6 renderer types, id
 // attached post-parse so every push shares one dedup-key code path. Mod
 // deletions (markChatItemAsDeletedAction / removeChatItemAction and their
 // by-author variants) are DELIBERATELY skipped: there is no ext ingest path
@@ -989,7 +989,7 @@ function ytTapParseActions(actions, videoId, seenIds) {
 const YT_TAP_FALLBACK_API_KEY = 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8'
 const YT_TAP_DEFAULT_CONTEXT = { client: { clientName: 'WEB', clientVersion: '2.20240101.00.00', hl: 'en', gl: 'US' } }
 
-// Port of youtube-chat.ts fetchInitialChat (~673-741), trimmed to what the
+// Port of the server's youtube chat bootstrap read, trimmed to what the
 // tap needs (no channel/title/owner extraction — the ext already knows the
 // channel via ytChannelsFor; archiving is server-only).
 function ytTapParseBootstrap(html, videoId) {
@@ -1642,7 +1642,7 @@ function _kpSlugForChatroom(chatroomId) {
 }
 
 // Kick chat-mode banners — Twitch parity (see bgIrcHandleLine's roomstate
-// branch, ~line 10571). Kick's chatroom channel emits ChatroomUpdatedEvent
+// branch in 09-irc.js). Kick's chatroom channel emits ChatroomUpdatedEvent
 // whenever a mod changes slow/sub-only/emote-only/followers mode. Some
 // deployments nest the payload under `chatroom` — handle both. Parsed
 // defensively: any missing/malformed field is left unset (undefined) rather

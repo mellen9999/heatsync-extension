@@ -1774,7 +1774,7 @@ let inventoryFetchOK = false // Last fetch succeeded — gate persist writes so 
 // rolls the cookie on the next request and cookies.onChanged refetches. A
 // single stale-token fetch in that gap must NOT strip every rendered emote
 // on every open tab — only wipe after 2 consecutive auth failures. (This
-// fix shipped 2026-06-04 and was silently dropped in a later rewrite.)
+// fix was once in and silently dropped in a later rewrite.)
 let authConsecutiveFails = 0
 let globalEmotesFetchPromise = null // In-flight guard for fetchGlobalEmotes
 

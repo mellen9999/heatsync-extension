@@ -281,10 +281,9 @@ jobs:
     needs: [heap-quick, browser-suites, contracts, supply-chain, e2e-live]
     # Only the SCHEDULED run pages. A workflow_dispatch is somebody at a
     # terminal asking a question — they are reading the answer already, and a
-    # red is their experiment's RESULT, not an incident. On 2026-10-14 this job
-    # spooled five pages between 04:11 and 04:36, every one an A/B iteration of
-    # one investigation on `claude/yt-hang`, while nothing in the extension had
-    # changed. ci.yml in this repo has always carried the equivalent guard
+    # red is their experiment's RESULT, not an incident. A hand dispatch once
+    # paged five times in 25 minutes, one per A/B iteration of an investigation
+    # on a branch, while nothing in the extension had changed. ci.yml in this repo has always carried the equivalent guard
     # (`github.ref == 'refs/heads/main'`); this job shipped without one.
     #
     # Nothing is lost: whoever dispatched it sees the red, and a nightly that

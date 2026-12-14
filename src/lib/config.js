@@ -266,7 +266,7 @@ const CONFIG = {
     TABS_LEFT: 'hs-tabs-left',
     TABS_RIGHT: 'hs-tabs-right',
 
-    // Collapsed state (persisted as hs_chat_collapsed)
+    // Collapsed state (a class; nothing reads it any more)
     CHAT_COLLAPSED: 'hs-chat-collapsed',
   },
 

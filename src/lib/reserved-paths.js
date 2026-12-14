@@ -5,7 +5,7 @@
 // a third kick nav-capture `reserved` set), src/content/content.js
 // (TWITCH_EXCLUDED_PATHS plus four more inline excluded/kickExcluded
 // literals), src/content/heatsync-button.js (twitch+kick literals),
-// src/content/early-layout.js (twitch+kick literals), chrome/background.js
+// src/content/early-layout.js (twitch+kick literals), background.js
 // (BG_NON_CHANNEL_PATHS plus a `skip` set in get_watching_channels), and
 // src/content/popup.js (twitch+kick literals). Divergence let real garbage slugs
 // (kick.com/video/<id>, 'moderator', 'videos') get treated as channel names —

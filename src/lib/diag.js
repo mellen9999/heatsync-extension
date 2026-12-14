@@ -13,7 +13,7 @@
 // 2. SWALLOWED ERRORS. ~350 `catch (_) {}` blocks. Most are legitimately
 //    defensive (DOM ops on removed nodes, chrome.* on an orphaned context), but
 //    the code cannot tell those apart from "a feature just died" — both are
-//    spelled the same. src/lib/cleanup.js:226 records the cost: youtube native
+//    spelled the same. src/lib/cleanup.js records the cost: youtube native
 //    chat and the button's SPA-nav timers were dead for ~10 weeks behind
 //    debug-gated catches. swallow() gives a catch a name and a count.
 //
@@ -216,8 +216,9 @@ function swallow(err, tag) {
 // browser ACTUALLY refused.
 //
 // This project has already lost a day to a CSP that silently froze the data
-// layer — see the manifest rule in heatsync_csp_default_src_blocks_everything.
-// That was our own policy. This is the half we don't own.
+// layer (a default-src that blocked everything the policy did not list; the
+// manifest now holds default-src to 'self' on purpose). That was our own
+// policy. This is the half we don't own.
 
 // Host pages generate their own violations constantly (youtube especially), so
 // only violations traceable to something WE put on the page are reported.

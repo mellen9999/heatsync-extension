@@ -703,7 +703,7 @@ function sanitizeUiSettings(obj) {
 
 /**
  * Third-party emote providers, in the pre-existing hardcoded merge order
- * (chrome/background.js concatenates channel/global emote arrays as
+ * (background.js concatenates channel/global emote arrays as
  * ...bttv, ...ffz, ...sevenTV — last-write-wins gives 7tv top priority,
  * ffz over bttv). emoteProviderOrder()/resolveEmoteProviderWinner() let the
  * emoteProviderPriority setting re-rank these three without touching tier

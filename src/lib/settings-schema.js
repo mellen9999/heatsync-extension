@@ -71,7 +71,7 @@ import { namePaintsOn } from './utils.js'
 //   chromeOnly row shows only where the extension has a service worker (chrome); firefox has no push
 //   cw         {stateKey, serverBody, noun} — per-viewer content-warning
 //              filter: local bool + server PATCH /api/user/settings with
-//              rollback; main.js derives CW_CATS from these
+//              rollback; main-settings.js reads these (CW_ACCOUNT_HALVES)
 
 /**
  * @typedef {{ value: *, label?: string, labelKey?: string, tip?: string, tipKey?: string, default?: boolean, tag?: string, tagKey?: string, color?: string, borderColor?: string, applies?: 'live'|'reload' }} SettingOption

@@ -108,7 +108,7 @@ const KICK_LINKS_OFF = /\b(links?|urls?|hyperlinks?)\b/i
 // mc_irc_notice_*) — never the raw status/body, which used to land straight
 // in the retry toast as e.g. '403: {"status":{"message":"..."}}'. Kick's
 // exact wording isn't pinned down here (no confirmed-live sample of every
-// mode's rejection body, unlike the chatroom-PUT explain() above), so this
+// mode's rejection body), so this
 // matches on the response's own message text rather than a fixed status
 // code per condition, and degrades to a clean generic line instead of ever
 // surfacing kick's raw body.

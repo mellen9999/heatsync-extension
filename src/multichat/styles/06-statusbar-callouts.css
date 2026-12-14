@@ -202,7 +202,7 @@
        The :not(:has(...)) exclusions on the hide rules above keep the callout
        path visible. Dock the queue as a full-width bar locked directly above
        #hs-mc-inputbar — when the reply-indicator is added inside the inputbar
-       it grows in height, the ResizeObserver in main.js fires _updateMcLayout,
+       it grows in height, the ResizeObserver in main-state.js fires _updateMcLayout,
        and the callout naturally floats above BOTH the reply-chip and input. */
     [data-test-selector="chat-private-callout-queue__callout-container"]:has(*) {
       /* Native callout stays hidden — our HsNotifs version (twitch-resub-share)

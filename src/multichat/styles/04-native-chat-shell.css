@@ -55,7 +55,7 @@
     }
     /* HeatSync container — sibling of React's chat-room__content, outside React's tree.
        font-family + size driven by ui_settings.fontFamily / ui_settings.fontSize
-       via CSS vars set on the container element in applyFontSettings() (main.js).
+       via CSS vars set on the container element in applyFontSettings() (main-tabs.js).
        Defaults: system monospace at 15px, matching heatsync.org. */
     #hs-mc-container {
       position: relative;

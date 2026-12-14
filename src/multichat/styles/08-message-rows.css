@@ -458,7 +458,7 @@
       margin-right: 6px;
     }
     /* Shared-chat session: partner-channel origin chip. Plain 'shared' until
-       the source-room-id resolves to a login (main.js resolveSharedChatLogin),
+       the source-room-id resolves to a login (main-tabs.js resolveSharedChatLogin),
        then the more specific rule below wins and names the channel. */
     .hs-mc-msg.hs-mc-shared::before {
       content: 'shared';

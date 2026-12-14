@@ -1777,11 +1777,8 @@ function reloadEmotesInPlace(reprocess = true) {
   _dropAllTabCaches()
 }
 
-// Platform→accent map lives in palette.js (HS_PLAT_COLORS).
-const PLAT_COLORS = HS_PLAT_COLORS
-
 // Pure builder for the inline feed-post quote row's username anchor (hoisted
-// out of buildMessageDiv, same reasoning as PLAT_COLORS above). Mirrors the
+// out of buildMessageDiv so it stays testable). Mirrors the
 // sender/mention/reply-bar precedence exactly: a resolved HeatSync paint
 // (already-rendered `hsPaint` — cls/html/splitAttr from hsPaintRender) wins;
 // otherwise a resolved 7TV `paintStyle` string; otherwise the plain

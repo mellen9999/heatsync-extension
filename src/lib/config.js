@@ -265,9 +265,6 @@ const CONFIG = {
     TABS_BOTTOM: 'hs-tabs-bottom',
     TABS_LEFT: 'hs-tabs-left',
     TABS_RIGHT: 'hs-tabs-right',
-
-    // Collapsed state (a class; nothing reads it any more)
-    CHAT_COLLAPSED: 'hs-chat-collapsed',
   },
 
   // ─── Z-index layers ─────────────────────────────────────────────────────────

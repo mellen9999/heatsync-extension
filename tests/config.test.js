@@ -225,7 +225,6 @@ describe('config: CLASSES', () => {
     'MC_INPUT',
     'MC_TABBAR',
     'MENTIONED',
-    'CHAT_COLLAPSED',
   ]
 
   for (const key of requiredClassKeys) {

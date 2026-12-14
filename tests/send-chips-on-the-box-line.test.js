@@ -145,13 +145,10 @@ describe('the chips carry the words, not names', () => {
     expect(r.chip('kick').title).toBe('mc_send_chip_on:kick:ck,2')
   })
 
-  test("the platform class is the rows' own (hs-mc-pb-twitch, -kick, -yt)", () => {
+  test('the platform rides on data-platform, never a colour class', () => {
     const r = rig({ ...TKY })
-    expect([...r.host.children].map((b) => b.className.match(/hs-mc-pb-\w+/)[0])).toEqual([
-      'hs-mc-pb-twitch',
-      'hs-mc-pb-kick',
-      'hs-mc-pb-yt',
-    ])
+    expect([...r.host.children].map((b) => b.dataset.platform)).toEqual(['twitch', 'kick', 'youtube'])
+    expect(r.host.innerHTML).not.toMatch(/hs-mc-pb-/)
   })
 
   test('the box says where the line goes', () => {

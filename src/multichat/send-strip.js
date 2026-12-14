@@ -70,9 +70,6 @@ const sendChipTitle = (c, i, chips, alone) => {
   return t('mc_send_chip_off', [name(c), key])
 }
 
-/** the row's own platform class for a leg (hs-mc-pb-yt, not -youtube) */
-const sendChipPlat = (platform) => `hs-mc-pb-${platform === 'youtube' ? 'yt' : platform}`
-
 /** paint the chips into `host`: patched in place while the same channels are there, so a chip the keyboard is on keeps its focus */
 function paintSendStrip(host, chips, alone) {
   const ids = chips.map((c) => c.id).join(',')
@@ -86,13 +83,14 @@ function paintSendStrip(host, chips, alone) {
       b.type = 'button'
       b.className = 'hs-mc-send-chip'
       b.dataset.leg = c.id
+      b.dataset.platform = c.platform
       b.textContent = c.tile
       host.appendChild(b)
     }
   }
   chips.forEach((c, i) => {
     const b = host.children[i]
-    const cls = `hs-mc-send-chip ${sendChipPlat(c.platform)} ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}`
+    const cls = `hs-mc-send-chip ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}`
     if (b.className !== cls) b.className = cls
     const pressed = String(c.on)
     if (b.getAttribute('aria-pressed') !== pressed) b.setAttribute('aria-pressed', pressed)

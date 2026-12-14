@@ -13,8 +13,8 @@
 // equal an unrelated twitch numeric id), so the guard here is structural, not a value check: the
 // bare/raw platform-native id must NEVER reach queuePaintLookup — every id it
 // receives must already be either a resolved twitch id or a `kick_`/`yt_`-
-// prefixed namespaced id. There are exactly three call sites, all correct:
-//   1. queueMcCosmeticsLookup (main.js) — the same choke point 7TV cosmetics
+// prefixed namespaced id. The call sites, all correct:
+//   1. queueMcCosmeticsLookup (cosmetics.js) — the same choke point 7TV cosmetics
 //      uses. Twitch chatters reach it with their native twitch id (that IS
 //      twitch-id-space). Kick chatters reach it only with a RESOLVED twitch
 //      id (see flushYtNameLookups in cosmetics.js, which sets m.userId to
@@ -34,8 +34,11 @@
 //      flushYtNameLookups' own 7TV-cosmetics fallback (cosmetics.js) reuses
 //      the exact same `yt_<UCid>` string as its mcUserCosmetics key instead
 //      of minting a second namespace for the same identity.
-// Do not add a fourth call site, and never widen any of the three above to
-// accept an unnamespaced platform-native id.
+//   4. hsNameQueue (name-style.js) — only ever handed ids hsNameUid already
+//      namespaced, and routes twitch-space ones through call site 1.
+//   5. invalidateHsCosmetics (below) — re-queues ids this pane already resolved.
+// Do not add a call site without the same guarantee, and never widen any of
+// the above to accept an unnamespaced platform-native id.
 //
 // Pipeline:
 //   1. queuePaintLookup(uid) batches ids (debounced, <=50/batch) and asks the

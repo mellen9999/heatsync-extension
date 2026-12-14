@@ -1,5 +1,17 @@
 # changelog
 
+## [1.7.207] — 2026-12-14
+
+### added
+- **account changes show up everywhere at once** — a whisper you send, a vote you cast, a profile change or a mod panel edit made on the site or another device now lands here live, no reload.
+- **emote page in the emote menu** — shift+right-click an emote heatsync holds and "emote page" opens who uses it, as the site's menu does.
+
+### fixed
+- **catches up after a lost connection** — if the connection was down for over a minute, your blocked emotes, filters, follows, settings, read marks and dm list are read again when it comes back.
+- **"unblock all" on the site empties the blocked emotes here at once.**
+- **youtube chat beside the player** — the player keeps one height in every dock (no more doubled height and hidden sideways scroll), fullscreen goes back to youtube's own sizing, theatre with chat on the left fits the window, theatre with chat on a side drops the related-videos sliver, and chat on top no longer runs the player past the window bottom.
+- **kick theatre with chat on a side** — the video fills the window again instead of sitting small in the corner.
+
 ## [1.7.206] — 2026-12-13
 
 ### fixed

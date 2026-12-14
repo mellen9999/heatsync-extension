@@ -185,12 +185,14 @@ function _hsShowVolumeOsd(playerEl, video) {
  * Where the host's fixed top bar ends, so a docked player is sized into what is below it. Takes
  * the first match that is actually drawn at the top: kick keeps a zero-size twin of its bar ahead
  * of the real one, and reading that one sized the player 60px too tall, its controls under a
- * bottom-docked panel. 0 when the bar is hidden (fullscreen).
+ * bottom-docked panel. A bar ends in the top half of the window: kick's theatre mode has a
+ * full-height wrapper with "navbar" in its class list at top 0, and reading that one as the bar
+ * sized the player into the 200px floor. 0 when the bar is hidden (fullscreen).
  */
 function hostTopBarBottom(sel) {
   for (const e of document.querySelectorAll(sel)) {
     const r = e.getBoundingClientRect()
-    if (r.height > 0 && r.top < 1) return Math.round(r.bottom)
+    if (r.height > 0 && r.top < 1 && r.bottom <= innerHeight / 2) return Math.round(r.bottom)
   }
   return 0
 }
@@ -850,7 +852,8 @@ function applyPlatformPositionOverrides() {
       })
     }
     if (chatPosition === 'top' || chatPosition === 'bottom' || chatPosition === 'left' || chatPosition === 'right') {
-      const navH = hostTopBarBottom('nav, [class*="navbar"]') || 60
+      // theatre takes kick's bar away (its box is 0 tall there): no 60px fallback for a bar that is gone
+      const navH = theatreMode ? 0 : hostTopBarBottom('nav, [class*="navbar"]') || 60
       // Kick reserves space for its left sidebar (~56px) inside main's flex
       // parent — when the sidebar is present, the freed video area is
       // innerWidth - chatWidth - sidebar. Use the live measurement (not a

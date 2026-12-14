@@ -22,7 +22,7 @@ function page(html, boxes) {
   win.document.body.innerHTML = html
   for (const [id, r] of Object.entries(boxes))
     win.document.getElementById(id).getBoundingClientRect = () => ({ ...r, bottom: r.top + r.height })
-  return new Function('document', `${BODY}\nreturn hostTopBarBottom`)(win.document)
+  return new Function('document', 'innerHeight', `${BODY}\nreturn hostTopBarBottom`)(win.document, 900)
 }
 
 test('kick: the drawn bar counts, not the zero-size twin ahead of it', () => {
@@ -46,4 +46,32 @@ test('a bar that is hidden (fullscreen) or not at the top takes no room', () => 
   })
   expect(bar('#masthead-container')).toBe(0)
   expect(bar('nav')).toBe(0)
+})
+
+// kick theatre mode (any dock): the page's own wrapper, a full-height flex box whose class list
+// carries "navbar" (a utility class naming the offset it keeps for the bar), sits at top 0 and is
+// the whole window tall. Read as the top bar it said "900px of bar", the player was sized into the
+// 200px floor and came out 356x200 in the corner, the rest of the page black (live kick, 12-13).
+test('a box that fills the window is not the top bar, whatever its class says', () => {
+  const bar = page(
+    '<div id="wrap" class="flex w-xvw lg:overflow-hidden pt-(--content-offset) navbar-space"></div><nav id="rail"></nav>',
+    {
+      wrap: { top: 0, height: 900 },
+      rail: { top: 0, height: 900 },
+    },
+  )
+  expect(bar('nav, [class*="navbar"]')).toBe(0)
+})
+
+test('the bar still counts when a full-height box sits ahead of it', () => {
+  const bar = page('<nav id="rail"></nav><nav id="real"></nav>', {
+    rail: { top: 0, height: 900 },
+    real: { top: 0, height: 60 },
+  })
+  expect(bar('nav, [class*="navbar"]')).toBe(60)
+})
+
+test('kick theatre: its bar is gone, so no 60px is held back for it', () => {
+  const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'chat-position.js'), 'utf8')
+  expect(src).toContain('const navH = theatreMode ? 0 : hostTopBarBottom(\'nav, [class*="navbar"]\') || 60')
 })

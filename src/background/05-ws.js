@@ -1817,6 +1817,20 @@ function handleWSMessage(msg) {
         }
         break
 
+      // every emote block of the account cleared at once (no hashes ride the frame: the set is empty). A block made
+      // on this device with no login is not the account's and stays. Tabs get the truth once, and each hash as an
+      // unblock so the page shows the emote again; the list a page repaints one by one is bounded.
+      case 'emote:blocks-cleared': {
+        if (!blockedEmotes.size) break
+        const gone = [...blockedEmotes]
+        blockedEmotes.clear()
+        persistServerBlockedEmotes()
+        scheduleInventoryRefresh()
+        broadcastToTabs({ type: 'blocked_update', blocked: [...localBlockedEmotes] })
+        for (const hash of gone.slice(0, 500)) broadcastToTabs({ type: 'emote_unblocked', hash })
+        break
+      }
+
       case 'site-settings:patch': {
         // The site's own settings, under the site's names: not the extension's, except the one
         // list both keep, favorite emotes. A pin made on heatsync.org or another device lands in

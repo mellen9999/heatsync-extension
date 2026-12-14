@@ -671,7 +671,7 @@
     }
 
     // Mutations need valid integrity — reads work without. Detect:
-    //   rawQuery starting with "mutation", or non-cache GQL_OPS persisted query
+    //   rawQuery starting with "mutation", or a persisted query outside GQL_OPS_TO_CACHE
     const isMutation = req.rawQuery ? /^\s*mutation\b/i.test(req.rawQuery) : !GQL_OPS_TO_CACHE.includes(req.operation)
     if (isMutation) {
       try {

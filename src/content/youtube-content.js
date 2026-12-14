@@ -1539,7 +1539,7 @@
         if (word && word.length >= 2) {
           // '@' and ':' are dedicated modes — neither can prefix an emote name,
           // so route them before the bare-word chatter+emote path (parity with
-          // kick-autocomplete-hook.js's activeMode split).
+          // kick-autocomplete-hook.js's '@' branch).
           if (word[0] === '@') {
             const mentionMatches = ytMentionMatches(word.slice(1))
             if (mentionMatches.length > 0) showAutocomplete(mentionMatches, input)

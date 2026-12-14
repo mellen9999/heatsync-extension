@@ -841,7 +841,7 @@
       }
       _cachedEmotes = emotes
 
-      // Populate URL map for early-inject.js interceptor (both in MAIN world)
+      // Populate URL map for the early-inject-main.js interceptor (both in MAIN world)
       if (emotes.length > 0) {
         window.__heatsyncEmoteUrls = {}
         for (const e of emotes) {
@@ -950,7 +950,7 @@
   }
 
   // Export native Twitch emotes (sub emotes) to content.js via postMessage
-  // Content.js stores them to chrome.storage.local so multichat can read them
+  // content.js stores them to chrome.storage.local so multichat can read them
   let _lastExportCount = 0
   function exportNativeEmotes() {
     const inst = chatInputInstance || chatInputInst
@@ -1288,8 +1288,8 @@
     tabWhenReady: null, // word whose Tab found no local match and is waiting on the 7tv search
   }
 
-  // (lastEnterPressTime removed — Enter is never intercepted by this module;
-  // the send-flush below only OBSERVES Enter, it never prevents/stops it.)
+  // Enter is never intercepted by this module; the send-flush below only
+  // OBSERVES Enter, it never prevents/stops it.
 
   // Remote-search (7TV catalog) completions inserted this session: name →
   // {url, source}. On send, any still present in the outgoing input is relayed

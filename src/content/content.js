@@ -67,12 +67,12 @@
   // heatsync.org gate — return BEFORE any chat/style injection runs. The
   // extension's content script gets matched on heatsync.org for OAuth-token
   // pickup (auth_token query param after Twitch login redirect), but the
-  // rest of this file (~3000 lines: emote stacking, profile cards, native
+  // rest of this file (emote stacking, profile cards, native
   // chat decoration, style block injection) is designed for twitch.tv /
   // kick.com chat overlays. Letting any of it run on heatsync.org pollutes
   // the site with !important style rules (.hs-pc-live red badge etc.) and
   // makes heatsync.org's own CSS fight the extension's cascade. Handle the
-  // OAuth case + bail. Valid `return` because this file is wrapped in an
+  // site handshake (auth pickup, presence beacons, badge relay) + bail. Valid `return` because this file is wrapped in an
   // IIFE (line 2).
   if (window.location.hostname === 'heatsync.org' || window.location.hostname.endsWith('.heatsync.org')) {
     log(' 🔍 Content script on heatsync.org — OAuth-only mode')
@@ -81,9 +81,7 @@
     document.documentElement.dataset.hsExt = '1'
     // Kick-send-via-relay capability beacon — this version wires
     // kick:relay_send / kick:relay_ack in background.js, so any install
-    // running this code supports it. (The comment used to name a third
-    // message, chat:send_kick, which appears nowhere but the comment; the
-    // relay itself is real and is what the beacon promises.) Same dataset-on-shared-DOM
+    // running this code supports it. Same dataset-on-shared-DOM
     // mechanism as hsExt above (a page-injected window global isn't visible
     // across the isolated/main world boundary). heatsync.org's chips UI
     // feature-detects via document.documentElement.dataset.hsKickRelay === '1'.
@@ -104,12 +102,10 @@
 
     // The site clears the toolbar badge through here. heatsync.org posts
     // `heatsync-notifs-viewed` the moment its unread total hits zero
-    // (client/managers/notification-manager.js), and background.js has always
-    // had a `notifs_viewed` handler waiting — but nothing joined the two, so
-    // the message went nowhere and the handler never ran once. The badge's
-    // only correction was hydrateUnreadNotifCount() on the next websocket
-    // auth, which on a long-lived socket can be hours after the user actually
-    // read them.
+    // (client/managers/notification-manager.js), and this hands it to
+    // background.js's `notifs_viewed` handler. Without the relay the badge
+    // only corrects on the next websocket auth (hydrateUnreadNotifCount),
+    // which on a long-lived socket can be hours after the user read them.
     window.addEventListener('message', (event) => {
       // Same-window, same-origin only: this runs on heatsync.org, and the
       // sender is the page's own main-world script.
@@ -2911,10 +2907,6 @@
     return n
   }
 
-  // heatsync.org gate moved to the top of this file (right after API_URL).
-  // The early-return there means we never reach this point on heatsync.org,
-  // so the legacy block here is removed — OAuth handling already done.
-
   // Normalize emote URL - fix URLs that got saved with wrong base domain
   function normalizeEmoteUrl(url) {
     if (!url) return url
@@ -3451,8 +3443,8 @@
           // src in-place if changed, removes if revoked, or no-ops if unchanged.
           if (message.twitchId) {
             cosmeticsCache.delete(message.twitchId)
-            // Clear the fast-path bail flag on existing messages so applyPending
-            // can re-run the diff-update after the next fetch lands.
+            // Clear the fast-path bail flag on existing messages so
+            // applyCosmeticsToMessage can re-run after the next fetch lands.
             const sel = `[data-hs-cosmetic-applied-for="${CSS.escape(message.twitchId)}"]`
             document.querySelectorAll(sel).forEach((el) => {
               delete el.dataset.hsCosmeticDone
@@ -3483,7 +3475,7 @@
           if (pendingEmoteBroadcasts.has(removeKey)) {
             _deleteBroadcast(removeKey)
           }
-          // Also drop the name from any cached sender_emote_set so old messages
+          // Also drop the name from any cached sender emote set so old messages
           // from that user stop imagifying it. Matches multichat panel behavior.
           if (message.emoteName) {
             for (const [, inner] of senderHeatsyncEmotes) {
@@ -4891,7 +4883,7 @@
   }
 
   // MutationObserver for persistent username coloring (survives React re-renders)
-  // usernameColoringObserver merged into messageObserver (single observer pattern).
+  // Username coloring rides messageObserver (one observer for all of it).
   let usernameClickHandlerInstalled = false
 
   // Lock/unlock helpers for emote stacks. Per-stack MutationObserver attached
@@ -8487,7 +8479,7 @@
   function watchForNewMessages() {
     // Overlay is up → native chat is hidden → skip wiring the dead message pipeline
     // (isOverlayActive defined at the top of the IIFE). self-twitch-id still registers
-    // at boot from localStorage['twilight.user'] (~5307), not this observer.
+    // at boot from localStorage['twilight.user'], not this observer.
     if (isOverlayActive()) return
     const chatContainer = findChatContainer()
     if (!chatContainer) {
@@ -8543,7 +8535,7 @@
         newColoringMessages.length = 0
         cosmeticRefresh.length = 0
         mutations.forEach((mutation) => {
-          // === ATTRIBUTE MUTATION (was userIdObserver) ===
+          // === ATTRIBUTE MUTATION ===
           if (mutation.type === 'attributes') {
             if (isKick) return
             if (mutation.attributeName !== 'data-user-id') return
@@ -9241,7 +9233,7 @@
     for (const e of allEmotes) {
       if (e.hash && e.url) urlMap[e.hash] = e.url
     }
-    // Use postMessage to communicate with MAIN world (early-inject.js)
+    // Use postMessage to communicate with MAIN world (early-inject-main.js)
     window.postMessage({ type: 'heatsync-url-map', urlMap }, location.origin)
   }
 
@@ -9586,7 +9578,7 @@
               .catch((err) => {
                 if (!extensionContextValid) return
                 // A real (non-teardown) failure must not vanish silently —
-                // sibling handlers on this path log/toast (see ~10807).
+                // sibling handlers on this path log/toast.
                 warn(' ⚠️ Emote broadcast error:', err)
               })
           }
@@ -9652,12 +9644,10 @@
       if (event.origin !== location.origin) return
       // Same-frame only: legit senders are our MAIN-world hooks in THIS window.
       // The origin check alone lets same-origin child frames (popout/clip embeds)
-      // trigger destructive handlers (clear_history, extension_reload) — require
+      // trigger destructive handlers (extension_reload) — require
       // the message to come from our own window, not a sub-frame.
       if (event.source !== window) return
       if (event.data?.type === 'heatsync-nav') handleNavigation()
-      // heatsync-clear-history window hook removed: no internal MAIN-world caller;
-      // clear_history is now triggered only from extension popup via chrome.runtime.
       // Dev/automation hook: extension reload, gated on per-session nonce so rogue
       // page scripts can't trigger it without first observing the init-nonce exchange.
       // Usage (dev console, after capturing nonce from heatsync-init-nonce message):
@@ -9857,7 +9847,7 @@
   // and its gate is permanently on. The user-facing control for that behaviour
   // is the picker's right-click menu in heatsync-button.js. Kept as the
   // live-update shape in case it is ever
-  // promoted; tests/subsystem-switches-enforced.js records it as the one
+  // promoted; tests/subsystem-switches-enforced.test.js records it as the one
   // known gate id with no switch behind it.
   const HS_GATES = { 'emote-render': true, 'tab-complete': true, 'right-click-block': true }
   function hsGateOn(id) {

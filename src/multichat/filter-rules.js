@@ -1,8 +1,8 @@
 // Chat filter/highlight rule engine — per-rule hide or highlight for incoming messages.
 // Compiles once on settings change; evaluates cheaply per message.
-// Self-contained — no imports. Mirrors automod.js shape (compileX / evaluateX).
+// Self-contained — no imports.
 
-// ── ReDoS guard (same heuristic as automod.js) ────────────────────────────────
+// ── ReDoS guard ───────────────────────────────────────────────────────────────
 // Inlined so this module is testable without the bundle scope.
 function _frIsDangerous(p) {
   if (p.length > 512) return true
@@ -20,7 +20,7 @@ const _FR_WORD_CH = /^[\p{L}\p{M}\p{N}_]/u
 // and kick 500 characters, youtube 200), so a real message is read whole. A keyword and a
 // `contains` are plain scans and read all of it, whatever its length. All three stopped at 256:
 // a word late in a long line, the spam a hide rule is written for, got past the rule (kick and
-// twitch, e2e 11-18).
+// twitch).
 const _FR_REGEX_TEXT_MAX = 512
 // A regex cannot be stopped once it runs, and one with three loops over the same characters
 // takes 0.1-0.25s on 256 of them and 2-4s on 512 (measured). So a long line is tried on its
@@ -38,9 +38,9 @@ function _frRegexTest(re, s) {
 function _frEscapeLiteral(p) {
   return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
-// Empirical backstop behind the denylist heuristic (mirrors automod.js): run the
-// compiled regex against short pathological probes under a time budget; a pattern
-// that trips it is unsafe regardless of shape. See automod.js for the rationale.
+// Empirical backstop behind the denylist heuristic: run the compiled regex against
+// short pathological probes under a time budget; a pattern that trips it is unsafe
+// regardless of shape.
 const _FR_REDOS_PROBES = ['a'.repeat(28), '0'.repeat(28), 'ab'.repeat(14), 'a1'.repeat(14), ' '.repeat(28)].map(
   (s) => `${s} !`,
 )

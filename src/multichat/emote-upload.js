@@ -1,6 +1,6 @@
 // emote-upload.js — upload your own emote from the picker.
 //
-// Until now uploads only existed on heatsync.org's inventory page. This is the
+// Uploads started on heatsync.org's inventory page. This is the
 // same two calls the site makes — POST /api/upload (type=emote), then
 // POST /api/user/emotes (source=upload) — driven from a button in the picker's
 // header. Both go through the background worker (api_upload, add_to_inventory):

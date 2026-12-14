@@ -1,13 +1,3 @@
-/**
- * Heatsync MultiChat - FFZ-style React-aware implementation
- *
- * KEY PRINCIPLE: Work WITHIN React, not around it.
- * - Never manipulate DOM after React renders
- * - Hook into React components and modify render output
- * - Use forceUpdate() to trigger re-renders
- * - Inject UI as React children, not DOM insertions
- */
-
 // part 8 of 8 of the multichat main body — init and startup.
 // one scope with the other main-*.js parts and main.js at bundle time (build.js MAIN_PARTS, in list order).
 // no wrapper here: the IIFE is the bundle's.

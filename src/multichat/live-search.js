@@ -1,7 +1,7 @@
 // Live chat search — builds a per-query matcher compiled ONCE, not per message.
 // Three modes: /regex/[i] | @username prefix | bare substring. ReDoS-guarded.
 
-// Private copies of the ReDoS heuristics (mirrors automod.js — kept local so
+// Private copies of the ReDoS heuristics (the same ones as filter-rules.js — kept local so
 // this file is importable by tests without dragging in the whole bundle).
 function _lsIsDangerous(p) {
   if (p.length > 512) return true

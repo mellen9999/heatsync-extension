@@ -2,8 +2,6 @@
 // one scope with the other main-*.js parts and main.js at bundle time (build.js MAIN_PARTS, in list order).
 // no wrapper here: the IIFE is the bundle's.
 
-// (automod moved to automod.js)
-
 // Server-side heat spike (moment detector) → inline 🔥 row in all chats.
 // Dedupe per channel per 10min mirrors the server cooldown so multi-source
 // delivery (reconnects) can't double-post.

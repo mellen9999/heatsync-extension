@@ -2,7 +2,7 @@
 // the switch for each (a click on a letter flips that leg for this tab).
 //
 // No import/export: concatenated into the multichat bundle after send-targets.js (build.js MULTICHAT_MODULES);
-// config, currentTab, quoteState, saveConfig, legsKnownUnlinked are bundle globals.
+// config, currentTab, quoteState, saveConfig, legsSkipFor are bundle globals.
 
 // "[TKY] " before the input on a merged channel tab: which platforms a send
 // reaches. Letters come from sendTagLegs (resolveSendTargets underneath,

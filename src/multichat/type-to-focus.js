@@ -4,8 +4,6 @@
  *
  * heatsync.org has had this for a while (client/chat/type-to-focus.js); the
  * extension never did, so on twitch the same keystroke was simply swallowed.
- * Reported as: "im typing and its not auto going into the input box? i dont
- * have vi mode even."
  *
  * WHY THIS IS NOT A COPY OF THE SITE'S VERSION
  *

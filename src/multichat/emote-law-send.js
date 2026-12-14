@@ -100,7 +100,7 @@ function lawView(map, only) {
 
 // A twitch room's FOLLOWER emotes: yours to use in that one room while you follow the streamer. They are
 // the signed-in viewer's own twitch emotes scoped to the room (the law's own.native.twitch, widened for
-// that room by emote-law-send.js), so they are never in viewerPersonalEmotes: no other room offers or
+// that room below), so they are never in viewerPersonalEmotes: no other room offers or
 // ships them, and a word that is theirs elsewhere is plain text. Asked of the service worker once per
 // room on first use (it keeps the server's answer 5 minutes); signed out answers nothing.
 
@@ -191,7 +191,7 @@ function lawSendCtx({ legs, mine, globals, caches, picks, follower = true }) {
       inventory: lawView(mine, (e) => e.source !== 'twitch' && e.source !== 'kick'),
       personal: LAW_NO_NAMES,
       native: {
-        // a twitch room's follower emotes are yours in that room alone (emote-follower.js)
+        // a twitch room's follower emotes are yours in that room alone (followerEmotesOf)
         twitch: lawJoin(
           lawView(mine, (e) => e.source === 'twitch'),
           follower ? lawView(followerEmotesOf([legs?.twitch].flat()[0])) : null,

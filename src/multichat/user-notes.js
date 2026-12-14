@@ -4,7 +4,7 @@
 // note to a person, not a handle: note a Twitch user and it surfaces on their
 // Kick/YouTube identity too, and syncs across your devices (server sync = future).
 //
-// Self-contained (mirrors filter-rules.js / automod.js): no imports, functions
+// Self-contained (like filter-rules.js): no imports, functions
 // become globals in the concatenated bundle, exports stripped by build.js and
 // used only by the unit test. Persistence = chrome.storage.local under one
 // versioned key, in a shape a server endpoint can accept verbatim later.

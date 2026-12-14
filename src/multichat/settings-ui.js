@@ -1,8 +1,8 @@
 // settings tab UI — split out of main.js (2026-07-04).
 // Sub-tab bar, search/filter rows, category panes, help overlay,
 // backup block, and the settings-tab-only keyboard nav. The settings
-// ENGINE (getSetting/setSetting, schema wiring, storage sync/broadcast) stays in
-// main.js — this file only builds and drives the tab's DOM.
+// ENGINE (getSetting/setSetting, schema wiring, storage sync/broadcast) lives in
+// main-settings.js — this file only builds and drives the tab's DOM.
 
 // Active settings sub-tab — persisted across re-renders
 let _settingsSubtab = 'display'

@@ -22,7 +22,7 @@ const SEND_LEGS = /** @type {const} */ (['twitch', 'kick', 'youtube'])
  * @param {Record<string, unknown>|null|undefined} sendTargets the tab's synced choice
  * @param {Record<string, unknown>|null|undefined} linkedPlatforms the legs joined (a platform, or a leg key)
  * @param {{skip?: Set<string>|null, live?: Set<string>|null, replyTo?: string|null}} [opts] skip = known unable
- *   (legsKnownUnlinked); live = legs streaming now (liveLegsOf); replyTo = the leg of the line being answered
+ *   (legsSkipFor); live = legs streaming now (liveLegsOf); replyTo = the leg of the line being answered
  * @returns {{twitch: boolean, kick: boolean, youtube: boolean} & Record<string, boolean>} every joined leg id, on or off
  *   (the three platforms always present)
  */

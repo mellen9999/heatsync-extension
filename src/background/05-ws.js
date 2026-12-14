@@ -2786,7 +2786,7 @@ function handleYoutubeChatBatch(msg, { fromTap = false } = {}) {
     if (bound.size > 1) bound.delete(YT_FALLBACK_CHANNEL)
     const channelIds = bound.size ? [...bound] : [YT_FALLBACK_CHANNEL]
 
-    // Use real ytMsg.timestamp for both replay and live. Mellen's
+    // Use real ytMsg.timestamp for both replay and live. The
     // ordering rule: every msg lands at its true chronological position
     // via fairMerge's full sort. live YT msgs may appear slightly above
     // the most-recent twitch msg if YT's timestamp is older — that's

@@ -1402,6 +1402,7 @@ function listenForSocialEvents() {
       return
     }
     if (msg.type === 'ws_connected') return hsOriginsReseed()
+    if (msg.type === 'ws_gap') return hsCatchUpPanel()
     if (msg.type === 'chat_origin' && msg.id) {
       // a line in a joined room was sent through heatsync (any sender): flip its mark
       hsOriginLive(msg)

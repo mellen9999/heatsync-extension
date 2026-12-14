@@ -82,6 +82,62 @@ function showKillSwitchBanner(reason, msg) {
   } catch (_) {}
 }
 
+// Seed cross-device UI state from server. Server-merged blob lands in
+// chrome.storage.sync.ui_settings so the existing storage.onChanged
+// listener applies every changed pref live. WS keeps it warm after.
+// Called at boot, and again when the socket comes back after a gap (ws_gap): a push sent while it was down is never
+// replayed.
+async function seedUiStateFromServer() {
+  try {
+    if (typeof hsAuthToken !== 'undefined' && !hsAuthToken) return
+    const resp = await apiFetch('/api/user/ui-state')
+    if (!resp?.ok || !resp.data?.state) return
+    const remote = resp.data.state
+    if (!remote || typeof remote !== 'object' || Object.keys(remote).length === 0) return
+
+    // Split remote state: small sync-scope prefs merge into chrome.storage
+    // .sync.ui_settings (below); large blocklist prefs that ride the server
+    // channel (chatFilterRules) land in their
+    // chrome.storage.local overflow keys instead — never chrome.storage.sync
+    // (8KB ceiling). DEVICE_LOCAL_KEYS (platformFilters) are dropped — a
+    // foreign device's per-tab layout would be meaningless here.
+    const syncState = {}
+    const localOverflow = {}
+    for (const k in remote) {
+      if (!Object.hasOwn(remote, k)) continue
+      if (DEVICE_LOCAL_KEYS.has(k) || RETIRED_UI_KEYS.has(k)) continue
+      if (UI_SYNC_BLOCKLIST.has(k)) {
+        const mirrorKey = OVERFLOW_MIRROR_KEYS[k]
+        // string-only, mirroring splitIncomingUiState (background.js) — the
+        // overflow bucket bypasses sanitizeUiSettings, so shape-check here
+        if (mirrorKey && typeof remote[k] === 'string' && estimateSettingSize(remote[k]) <= LARGE_KEY_SYNC_MAX)
+          localOverflow[mirrorKey] = remote[k]
+      } else {
+        syncState[k] = remote[k]
+      }
+    }
+
+    if (Object.keys(syncState).length) {
+      // writeUiSettings routes through the SW's serialized rmw chain, which
+      // sanitizes the merged blob — `remote` is server-fanned state
+      // (accumulated across every client/version that ever PATCHed this
+      // account) and must NOT be trusted into the cross-device sync key raw.
+      // Unsanitized, numeric-key/oversized/__proto__ garbage replicates to
+      // every device and pushes the record past the 8KB quota, after which
+      // all future pref writes silently fail.
+      await writeUiSettings(syncState)
+    }
+    if (Object.keys(localOverflow).length) {
+      invalidateUiOverflowCache()
+      await browser.storage.local.set(localOverflow)
+    }
+  } catch (e) {
+    log('ui-state seed failed:', e?.message)
+  } finally {
+    retireSettings()
+  }
+}
+
 async function init() {
   // BG-created send-bridge tab (#hs-bridge: the yt live_chat url, kick's
   // privacy page): stay completely silent. Booting the multichat here rebound
@@ -451,56 +507,7 @@ async function init() {
   // Seed cross-device UI state from server. Server-merged blob lands in
   // chrome.storage.sync.ui_settings so the existing storage.onChanged
   // listener applies every changed pref live. WS keeps it warm after.
-  ;(async () => {
-    try {
-      if (typeof hsAuthToken !== 'undefined' && !hsAuthToken) return
-      const resp = await apiFetch('/api/user/ui-state')
-      if (!resp?.ok || !resp.data?.state) return
-      const remote = resp.data.state
-      if (!remote || typeof remote !== 'object' || Object.keys(remote).length === 0) return
-
-      // Split remote state: small sync-scope prefs merge into chrome.storage
-      // .sync.ui_settings (below); large blocklist prefs that ride the server
-      // channel (chatFilterRules) land in their
-      // chrome.storage.local overflow keys instead — never chrome.storage.sync
-      // (8KB ceiling). DEVICE_LOCAL_KEYS (platformFilters) are dropped — a
-      // foreign device's per-tab layout would be meaningless here.
-      const syncState = {}
-      const localOverflow = {}
-      for (const k in remote) {
-        if (!Object.hasOwn(remote, k)) continue
-        if (DEVICE_LOCAL_KEYS.has(k) || RETIRED_UI_KEYS.has(k)) continue
-        if (UI_SYNC_BLOCKLIST.has(k)) {
-          const mirrorKey = OVERFLOW_MIRROR_KEYS[k]
-          // string-only, mirroring splitIncomingUiState (background.js) — the
-          // overflow bucket bypasses sanitizeUiSettings, so shape-check here
-          if (mirrorKey && typeof remote[k] === 'string' && estimateSettingSize(remote[k]) <= LARGE_KEY_SYNC_MAX)
-            localOverflow[mirrorKey] = remote[k]
-        } else {
-          syncState[k] = remote[k]
-        }
-      }
-
-      if (Object.keys(syncState).length) {
-        // writeUiSettings routes through the SW's serialized rmw chain, which
-        // sanitizes the merged blob — `remote` is server-fanned state
-        // (accumulated across every client/version that ever PATCHed this
-        // account) and must NOT be trusted into the cross-device sync key raw.
-        // Unsanitized, numeric-key/oversized/__proto__ garbage replicates to
-        // every device and pushes the record past the 8KB quota, after which
-        // all future pref writes silently fail.
-        await writeUiSettings(syncState)
-      }
-      if (Object.keys(localOverflow).length) {
-        invalidateUiOverflowCache()
-        await browser.storage.local.set(localOverflow)
-      }
-    } catch (e) {
-      log('ui-state seed failed:', e?.message)
-    } finally {
-      retireSettings()
-    }
-  })()
+  seedUiStateFromServer()
 
   // ── PHASE 4: defer all network connect to post-paint ─────────────────
   // IRC/Kick socket open + N channel-join are 500ms-2s of network work

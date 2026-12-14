@@ -1302,6 +1302,7 @@ async function connectWebSocket() {
           // name renders again, so this costs nothing on a quiet tab.
           _paintsCache.clear()
           broadcastToTabs({ type: 'cosmetics_stale_all' })
+          catchUpAfterGap()
         }
         // Reset zombie-detection timestamp; otherwise a stale lastWsDataReceived
         // from before the disconnect makes the first heartbeat (90s later) trip
@@ -1585,6 +1586,17 @@ function ytAsk(url, channelId, first = false) {
 
 // Set on a worker's first ws auth; every later one is a reconnect.
 let wsAuthedOnce = false
+
+// A socket that was down over a minute missed every account push sent meanwhile, and the server replays none of
+// them. Read again what those pushes would have moved: the account's blocked emotes, its content filters and plus,
+// who it follows (the mute, block and no-pings lists and the unread count are read at every auth), and tell the
+// panels to read their own copies (ws_gap).
+function catchUpAfterGap() {
+  fetchBlockedEmotes().catch(() => {})
+  fetchViewerSettings().catch(() => {})
+  fetchFollowedUsers().catch(() => {})
+  broadcastToTabs({ type: 'ws_gap' }).catch(() => {})
+}
 
 // Handle incoming WebSocket messages
 function handleWSMessage(msg) {

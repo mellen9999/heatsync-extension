@@ -484,6 +484,21 @@ function handleDmThreadUpdate() {
   }, 1500)
 }
 
+// The socket was down long enough to miss pushes: the dm list read before is suspect. The next whispers render asks
+// /api/dm again, and the open tab does it now.
+// The socket was down long enough to miss account pushes (the worker says ws_gap after it reads its own lists): this
+// panel reads its copies again, the synced settings, the read marks and the dm list.
+function hsCatchUpPanel() {
+  seedUiStateFromServer()
+  loadSeenState()
+  hsWhispersGap()
+}
+
+function hsWhispersGap() {
+  whisperDmsLoaded = false
+  if (currentTab === 'whispers') renderWhispersTab()
+}
+
 // Someone you talk to is typing. A trailing "name …" row on the open whispers
 // tab; the next render (or the timeout) removes it. Strangers are ignored — the
 // row needs a name.

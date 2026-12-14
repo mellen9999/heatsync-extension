@@ -45,7 +45,7 @@ export function normalizeEmoteRefsForSend(emote_refs) {
 // only a url — a search pick whose registration carried no id, or an owned
 // entry missing for a moment while the inventory reloads — used to be dropped
 // here, and with it the message's only permanent record of that emote: text
-// after the next reload (mellen 10-04, KKonaSmile). The server re-checks the
+// after the next reload. The server re-checks the
 // id grammar, so a wrong match is refused there, never stored.
 const CDN_ID = [
   { p: '7tv', re: /^https:\/\/cdn\.7tv\.app\/emote\/([0-9A-Za-z]{24,26})\// },

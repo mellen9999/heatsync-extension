@@ -440,7 +440,7 @@
   display: flex;
   /* centre, not baseline: the mutuals value carries 14px avatars, and baseline
      alignment let them pull the label 13px below the 20px row — under the
-     action buttons (profile/ennortix, 2026-10-23). */
+     action buttons (a profile page). */
   align-items: center;
   gap: 5px;
   min-height: 20px;

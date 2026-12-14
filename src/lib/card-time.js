@@ -2,14 +2,10 @@
  * card-time.js — the one relative-time / account-age / tenure formatter for
  * every user card on every surface (site + extension).
  *
- * Before this there were 3 copies of the same compact-relative-time logic
- * (client/managers/utility-manager.js `getCompactRelativeTime`,
- * client/components/profile-card-lite.js `relTime`, and a bespoke same-day/
- * cross-day absolute formatter for the recent-logs strip in
- * client/events/hover-previews.js `_appendRecentLogs`) and 2 copies of
- * account-age (client/renderers/profile-renderer.js `getAccountAge`, which
- * diverged from the above — "1mo" vs "1m" for a 6-week-old account — and
- * utility-manager's own `getAccountAge`, a bare alias of its relative-time).
+ * It replaces several formatters that had drifted apart (the compact relative
+ * time, the recent-logs strip's same-day/cross-day absolute time, and an
+ * account-age that said "1mo" where the others said "1m" for a 6-week-old
+ * account).
  *
  * Also the one "where does the underline go" split for a hotkey label
  * (`hsCardHotkeySplit`): the renderer and every host that repaints a card

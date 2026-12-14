@@ -44,9 +44,8 @@ import {
  * absolutely-positioned children, so those pixels cost the element nothing in
  * layout and land on whatever is next to it. In a chat row that is the ':'
  * immediately after the name, which live-chat.js appends with no space, so the
- * plate's 4px covers the whole separator: mellen, 2026-09-16, "on the right of
- * namepaints in chat we still need the ':' — it might be hidden but i cant
- * tell". The left edge does the same to the last badge.
+ * plate's 4px covers the whole separator: a viewer could not tell the ':' was
+ * still there under the namepaint. The left edge does the same to the last badge.
  *
  * Exported as numbers so the reservation below and the inset itself can only
  * ever be the same measurement. Hand-writing '4px' in the margin is how the two

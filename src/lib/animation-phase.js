@@ -323,7 +323,7 @@ export function regateInPhase({ pause = [], resume = [] }, { onPause, onResume }
  * frame took. Measured on prod, phone emulation, after scrolling a room up and
  * down: the one copy never gated sat 0.4% into its loop, the nine that came
  * back sat 50-75ms behind it on every layer. A tab switch put them right
- * (mellen, 2026-10-12, on the phone app), which is how it read as "not fully
+ * (seen on the phone app), which is how it read as "not fully
  * deduped" rather than broken.
  *
  * The budget's release is worse: over budget the name box drops its animation
@@ -533,9 +533,8 @@ function seekResync(anims, stamp, now) {
         // Restoring `tl - wasAt` instead reproduces where THIS copy would have
         // been, which is only the same thing when the copy was already right.
         // It carries that copy's mount-frame error back with it, and the error
-        // is what the reader sees: mellen, 2026-09-15, "slightly different
-        // timings when i scroll up to see the history ... there should never be
-        // 2 names of the same person with different spin timings". Measured on
+        // is what the reader sees: two names of the same person with
+        // slightly different spin timings after scrolling up to history. Measured on
         // `paint-perf --phase` before this change, drift from a twin that never
         // paused, 4s loop: 43-92ms after a 500ms pause, shrinking to single
         // digits at 5s. Faithful to its own past, out of step with its twin.

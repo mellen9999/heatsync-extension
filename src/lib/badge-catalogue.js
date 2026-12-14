@@ -30,9 +30,9 @@ export const BADGE_CATALOGUE_VERSION = 2
 
 /**
  * Accounts created before this instant are "early supporters". Taken from the
- * real signup curve (checked 2026-11-08): 98 accounts before 2026-05, 12 in
- * May, 933 in June, then the launch wave. Everything before July is the first
- * ~1,000 accounts, the people who were here before anyone had heard of it.
+ * real signup curve: a trickle before June, a first wave in June, then the
+ * launch wave. Everything before July is the earliest accounts, the people
+ * who were here before anyone had heard of it.
  * A named constant, not a column: moving it is a one-line, reviewable change.
  */
 export const EARLY_SUPPORTER_CUTOFF = '2026-07-01T00:00:00.000Z'

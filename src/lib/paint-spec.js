@@ -280,7 +280,7 @@ const LETTER_SPLIT_IDS = new Set(Object.entries(EFFECTS).filter(([, m]) => m.let
  * That is safe only because of a property of today's CALLERS, not of the hash:
  * compiled CSS is either built client-side per page load, or inlined into an
  * SSR response that carries max-age 60-300 and gets its prefix purged by
- * deploy.sh. Nothing stores it durably.
+ * the deploy. Nothing stores it durably.
  *
  * Anything that starts to — a redis key, localStorage, a long Cache-Control on
  * a route that ships compiled paint CSS — MUST carry its own version, because
@@ -537,7 +537,7 @@ export function isPaintLookupSafeId(id, platform) {
   if (platform === 'twitch' || platform === 'heatsync') return id
   if (platform === 'kick') return `kick_${id}`
   // youtube: id = the author's UC… channel id (youtube's per-author channel id);
-  // users.id for yt accounts is yt_<UCid> (google oauth mint, 4ecd0256)
+  // users.id for yt accounts is yt_<UCid> (google oauth mint)
   if (platform === 'youtube' && /^UC[A-Za-z0-9_-]{22}$/.test(id)) return `yt_${id}`
   return null
 }
@@ -2667,7 +2667,7 @@ const LETTER_SMOOTH_STOPS = 16
  * create one live Animation PER GLYPH — an `Animation` instance per matching
  * element is intrinsic to CSS Animations, sharing @keyframes does not share the
  * instance. Prod measured names carrying ~19 live animations each against the
- * module doc's "at most 3 layers", so d75a0d872 moved to ONE Animation on the
+ * module doc's "at most 3 layers", so the compiler moved to ONE Animation on the
  * parent driving a registered `@property` phase that every span read back
  * through `calc()`/`var(--i)`.
  *
@@ -2705,10 +2705,10 @@ const LETTER_SMOOTH_STOPS = 16
  * repainted. tumble turns each letter about X, so twice a flip it passes
  * through 90deg where it has no width and paints nothing; at full rate that is
  * one frame and reads as the flip, but a step can LAND there and hold it, and
- * the letter is simply missing. Measured on "mellen", longest stretch one glyph
+ * the letter is simply missing. Measured on a short name, longest stretch one glyph
  * spent invisible: unstepped 0ms, steps(14) 243ms, steps(7) 971ms — against
- * 17ms for a frame. Reported as "the ll in my name disappears on name flip
- * animation". Nothing here repaints any more, so there is nothing to rate-limit
+ * 17ms for a frame. Reported as a doubled letter in a name vanishing on the
+ * flip animation. Nothing here repaints any more, so there is nothing to rate-limit
  * and no step count to get wrong.
  */
 function buildLetterMotionCss(effectId, speed, selector, hash) {
@@ -2952,7 +2952,7 @@ export function compilePaintCss(spec, selector, opts = {}) {
   //
   // Scene planes no longer spend the cap, because they no longer cost what a cap
   // slot prices. scene-spec.js quantises every plane to
-  // SCENE_STEPS_PER_SECOND (12) redraws a second instead of the display's 60,
+  // SCENE_STEPS_PER_SECOND (24 now; 12 when this was measured) redraws a second instead of the display's 60,
   // and `--cost` measured that at a 75% cut for the same visible drift: both
   // planes animating went 501ms → 124ms per 3s of one name.
   //

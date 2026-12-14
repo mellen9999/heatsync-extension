@@ -126,7 +126,7 @@ export const FILL_STEPS_PER_SECOND = 16
  * cost collapsed by a factor of sixty — while the sentence justifying the dial
  * stayed put. A stale measurement reads exactly like a current one.
  *
- * Measured 2026-09-16 with `paint-perf --dial` (heatpc), lava, 414x896 @ dpr3,
+ * Measured 2026-09-16 with `paint-perf --dial`, lava, 414x896 @ dpr3,
  * cpu 4x, renderer ms per 3s of a 3000ms budget, AT THE OLD RATES (8/12,
  * the numbers the raise above is measured against):
  *
@@ -152,7 +152,7 @@ export const FILL_STEPS_PER_SECOND = 16
  * down; the real pre-launch mobile number is LCP, unrelated to paint cost.
  *
  * To move this further: `paint-perf --dial` for the ratio, a real device or
- * Titan's real-user data for anything raster-adjacent it still can't see —
+ * real-user data for anything raster-adjacent it still can't see —
  * and write which one moved it here, with the date, so the next reader can
  * tell a measurement from a memory.
  *

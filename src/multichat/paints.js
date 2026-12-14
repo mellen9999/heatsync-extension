@@ -10,8 +10,7 @@
 // HEATSYNC-side ids, which live in per-platform NAMESPACES: bare numeric ids
 // are twitch-space; kick-origin ids are `kick_<kickid>` (server migration 200,
 // 2026-07-05). Kick and Twitch numeric ids COLLIDE (a kick numeric id can
-// equal an unrelated twitch numeric id — see heatsync_userid_collision_kick_twitch
-// in project memory), so the guard here is structural, not a value check: the
+// equal an unrelated twitch numeric id), so the guard here is structural, not a value check: the
 // bare/raw platform-native id must NEVER reach queuePaintLookup — every id it
 // receives must already be either a resolved twitch id or a `kick_`/`yt_`-
 // prefixed namespaced id. There are exactly three call sites, all correct:
@@ -42,7 +41,7 @@
 //   1. queuePaintLookup(uid) batches ids (debounced, <=50/batch) and asks the
 //      BG service worker (fetch_paints) — content scripts never fetch
 //      heatsync.org directly (Cloudflare edge 503s those; see fetch_recent_messages
-//      in chrome/background.js for the exact reasoning).
+//      in background.js for the exact reasoning).
 //   2. compilePaintCss() once per distinct spec hash, appended to a single
 //      <style id="hs-mc-paints"> sheet (never re-injected for a hash already
 //      present — many users can and will share identical specs).
@@ -275,20 +274,19 @@ function partitionPaintBatch(queue, batchSize) {
 /**
  * THE MARKUP COMES FROM THE MIRRORED COMPILER, NOT FROM A COPY OF IT.
  *
- * This was a local re-implementation of paintNameHtmlFor, kept because the ext
- * bundle escapes through its own escapeHtml. It had already been caught missing
- * the `+N` plane-box suffix; then the site gave the name its own box
+ * A local re-implementation of paintNameHtmlFor once lived here, because the
+ * ext bundle escapes through its own escapeHtml. It had already been caught
+ * missing the `+N` plane-box suffix; then the site gave the name its own box
  * (`.hs-name`) and moved EVERY compiled rule onto `.hsp-<hash>>.hs-name`, and
- * this copy — which never emitted that box — stopped matching a single one of
- * its own rules. Every heatsync name paint in the extension rendered as plain
- * text from 2026-09-13 until now, shipped that way in 1.7.73.
+ * the copy — which never emitted that box — stopped matching a single one of
+ * its own rules: every heatsync name paint in the extension rendered as plain
+ * text.
  *
  * lib/paint-spec.js is mirrored from the site BYTE FOR BYTE and is already in
  * scope here (build.js embeds it ahead of this file), so the function that
- * emits the markup and the function that compiles the CSS against it are now
+ * emits the markup and the function that compiles the CSS against it are
  * the same pair the site runs. A copy of a contract is a copy that drifts; the
- * comment this replaces even said the parity test fences lib/ and would not
- * cover this file.
+ * parity test fences lib/ and would not have covered a copy in this file.
  */
 function hsPaintNameHtml(rawText, spec) {
   return paintNameHtmlFor(rawText, paintMarkupMode(spec))
@@ -781,7 +779,7 @@ async function flushHsPaintBatch() {
   if (paints) {
     // BG only includes a key for ids it has a CONFIRMED answer for (positive
     // spec, or a confirmed negative) — see the fetch_paints handler in
-    // chrome/background.js. An id absent from `paints` means BG couldn't
+    // background.js. An id absent from `paints` means BG couldn't
     // resolve it this round (transient failure); requeue it instead of
     // caching a false negative that would mask a real paint until reload.
     const changed = []

@@ -32,7 +32,7 @@ function mcHasExternalSource() {
 
 // Which third-party provider (7tv/bttv/ffz) wins a same-name collision within
 // a tier (channel or global): ffz — its API answers at once and its images
-// load, so Tab and the picker lead with it (mellen, 2026-10-23). Read by
+// load, so Tab and the picker lead with it (2026-10-23). Read by
 // _buildChannelEmoteCache and the global-emotes loader in loadEmotes() below.
 const emoteProviderPriority = 'ffz'
 
@@ -3164,7 +3164,7 @@ async function loadSenderEmoteSets() {
     //
     // CAP THE LOAD: prior versions persisted up to ~5000 senders. Loading all
     // of them brought the in-memory map to its old size at boot, eating 100s
-    // of MB before any chat fired. Cap to LRU_MAX. Truncation keeps the LAST
+    // of MB before any chat fired. Cap to SENDER_EMOTE_LRU_MAX. Truncation keeps the LAST
     // (most-recent) entries since Object.entries preserves insertion order
     // and the persist also writes in insertion order.
     const obj = stored.sender_emote_sets || {}

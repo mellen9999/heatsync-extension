@@ -141,8 +141,8 @@ function ytNameKey(user) {
 }
 
 // Recover a yt username's UC… channel id without threading it through
-// main.js's queueYtNameToTwitchId call site (main.js is off-limits for this
-// change). The id is already riding every yt message as social.js's
+// main.js's queueYtNameToTwitchId call site. The id is already riding every
+// yt message as social.js's
 // `yt_<UCid>` hsPaintUid — read it back off whichever rendered row or
 // buffered message this username last appeared in, same lookup shape as the
 // data-uid backfill below.
@@ -625,7 +625,7 @@ function updateHsPaintsInPlace(userIds) {
     for (const uid of userIds) {
       // A uid reaching here with no paint was CLEARED by its owner (a live
       // cosmetic push is the only way an unpainted uid gets into this list —
-      // see hsForcedRepaint in paints.js). Strip ours instead of applying.
+      // see invalidateHsCosmetics in paints.js). Strip ours instead of applying.
       const wasCleared = !getHsPaintClass(uid) || !getHsPaintSpec(uid)
       const mentionSet = _mentionIndex.get(uid)
       if (mentionSet) {
@@ -649,9 +649,9 @@ function updateHsPaintsInPlace(userIds) {
         // this kick-space fallback — matches buildMessageDiv's
         // hsPaintRender(m.userId) || hsPaintRender(m.hsPaintUid) precedence,
         // so a later-resolving kick paint can't clobber an applied twitch one.
-        // (was `isKickUid` — an undeclared name that threw a ReferenceError on
-        // the FIRST row and killed the whole in-place pass: restored history
-        // rows of every painted user stayed on the static fallback color.)
+        // (An undeclared name here once threw a ReferenceError on the FIRST row
+        // and killed the whole in-place pass: restored history rows of every
+        // painted user stayed on the static fallback color.)
         if (isNamespacedUid && hasResolvedHsPaint(div._hsMsg?.userId)) continue
         const userLink = div.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
         if (!userLink) continue

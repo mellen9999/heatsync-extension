@@ -357,7 +357,7 @@ function _renderMessagesImpl(id, opts) {
   isProgrammaticScroll = true
 
   // STABLE-ORDER RENDER:
-  // mellen's bulletproof rules: (1) once a msg is in DOM, it never changes
+  // the stable-order rules: (1) once a msg is in DOM, it never changes
   // position; (2) order is correct BEFORE showing; (3) zebra never flickers.
   //
   // strategy: insert-only diff.
@@ -532,7 +532,7 @@ function _renderMessagesImpl(id, opts) {
   // sort disagreed with DOM order — but the co-live floor/rest split (and
   // the yt pacer's commit-time stamps) can legally flip already-rendered
   // neighbors between two renders, and each flip was a visible row shuffle
-  // (mellen's "order glitches after I post, heals in ~5s", 2026-07-14).
+  // (a report: "order glitches after I post, heals in ~5s", 2026-07-14).
   // Instead we leave the node where it is. New rows anchor on their own
   // desired predecessor, so an out-of-order row can never capture the
   // insertion point and bury later arrivals above it.
@@ -687,7 +687,7 @@ function _renderMessagesImpl(id, opts) {
 
   // Scroll behavior: re-pin if user hasn't paused. Static tabs (feed/
   // discover/pinned/settings) skip — they pin the newest at TOP, not
-  // bottom. mellen's rule: scrollbar locked at bottom unless user
+  // bottom. The rule: scrollbar locked at bottom unless user
   // explicitly scrolls up.
   cleanup.raf(() => {
     isProgrammaticScroll = false
@@ -1000,7 +1000,7 @@ function applyLiveDotsFromCache() {
 
 // Non-channel URL slugs shared by getCurrentChannel + the soft-nav
 // prevLiveCh extractor. Prod logs showed the server subscribing to
-// 'browse', 'u', 'mellen9' as Kick channels — covers both twitch + kick
+// 'browse' and 'u' as Kick channels — covers both twitch + kick
 // reserved paths so we don't burn API quota (kick rate-limits subscribe;
 // each garbage slug eats budget). Single source of truth is
 // src/lib/reserved-paths.js, embedded into this bundle's lib scope.
@@ -1329,7 +1329,7 @@ async function resolveLiveCandidateToTab({ name, platform, youtubeUrl, _videoId 
   // Twitch/Kick same-name guessing is safe (handles match across those platforms).
   // YouTube is NOT: a fabricated youtube.com/@<name>/live resolves to whoever owns
   // that handle — usually a STRANGER who happens to be live — and bleeds their chat
-  // into this tab (see ac4892c + [[heatsync_yt_handle_guess_bleed]]). Bind YT ONLY
+  // into this tab (see ac4892c). Bind YT ONLY
   // from an explicit youtubeUrl (user navigated to a YT page) or a real resolved
   // identity (buildYtUrl uses heatsync profile/identity linkage). Never from a name.
   const ytUrl = platform === 'youtube' ? youtubeUrl || buildYtUrl() || '' : buildYtUrl() || ''

@@ -5,8 +5,8 @@ const whisperUsers = new Map() // key → { platform, userId, displayName, color
 const WHISPER_USERS_MAX = 200
 const WHISPER_TIMELINE_MAX_READ = 500 // hard cap on READ messages
 const WHISPER_TIMELINE_MAX_UNREAD = 500 // hard cap on UNREAD messages
-// O(1) dedup. Composite key = id when present, else user|time|text-prefix so IRC↔EventSub
-// dual delivery still collapses even when one side lacks an ID.
+// O(1) dedup. Composite key = id when present, else user|time|text-hash so the same whisper
+// arriving twice still collapses when one copy lacks an id.
 const _whisperSeen = new Set()
 const _WHISPER_SEEN_MAX = 2000
 // Hash full whisper text (djb2). 64-char-prefix dedup collided on long
@@ -17,13 +17,13 @@ function _hashText(s) {
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0
   return h
 }
-// A twitch whisper reaches handleIncomingWhisper over up to three transports:
-// twitch eventsub (whisper_id, a uuid), the server's whisper:new push (the same
-// uuid) and auth-irc's WHISPER line, whose only id is the numeric message-id
-// tag. The id key pairs the first two; nothing paired irc with them, so one
-// whisper landed twice — two rows, two toasts. Pair by content instead: same
-// sender, same text, a DIFFERENT transport, within 15s. The same transport
-// repeating itself is a real repeat and stays.
+// A twitch whisper reaches handleIncomingWhisper over up to two transports:
+// the server's whisper:new push (whisper_id, a uuid) and auth-irc's WHISPER line,
+// whose only id is the numeric message-id tag. The id key only pairs copies of one
+// transport; nothing paired irc with the push, so one whisper landed twice — two
+// rows, two toasts. Pair by content instead: same sender, same text, a DIFFERENT
+// transport, within 15s. The same transport repeating itself is a real repeat
+// and stays.
 const _WHISPER_TWIN_MS = 15000
 const _whisperRecent = [] // { src, user, hash, time }
 const _WHISPER_RECENT_MAX = 50
@@ -257,19 +257,18 @@ function loadWhispers() {
 }
 
 function handleIncomingWhisper(msg) {
-  // The `whispers` switch lives here, at the chokepoint, because THREE
-  // transports reach this function and only one of them was gated:
-  // eventsub-whispers.js (gated at startEventSubWhispers), auth-irc.js's
-  // WHISPER line (gated on irc-twitch, not on whispers), and the server's
-  // dm_new push (ungated). Two of the three delivered whispers to a user who
-  // had switched whispers off.
+  // The `whispers` switch lives here, at the chokepoint, because TWO
+  // transports reach this function and neither was gated on it:
+  // auth-irc.js's WHISPER line (gated on irc-twitch, not on whispers) and the
+  // server's dm_new push (ungated). One check here covers both: a user who
+  // switched whispers off gets none.
   if (gateAtBoot('whispers') === false) return
   // Blocked users can't reach you via Twitch whisper — no timeline entry, no
-  // red-dot/badge, no popup. (These arrive straight from Twitch EventSub/IRC,
-  // so there's no server-side gate like HeatSync DMs have.) Checked BEFORE the
+  // red-dot/badge, no popup. (These are Twitch whispers, not HeatSync DMs,
+  // so there is no server-side gate like DMs have.) Checked BEFORE the
   // dedup mark so unblocking mid-session lets a later re-delivery surface.
   if (typeof isUserBlocked === 'function' && isUserBlocked(msg.user, 'twitch')) return
-  // O(1) dedup that also collapses dual IRC↔EventSub delivery when ID is missing
+  // O(1) dedup that also collapses a copy that arrives twice when its id is missing
   if (_whisperMarkSeen(_whisperDedupKey('twitch', msg.id, msg.user, msg.time, msg.text))) return
   // irc carries a different id for the same whisper — pair it by content
   if (_whisperTwinSeen(msg.src, msg.user, msg.text, msg.time)) return
@@ -319,8 +318,8 @@ function handleIncomingWhisper(msg) {
 }
 
 // The server's whisper:new push, relayed by background as dm_new with
-// platform twitch, in the chokepoint's shape. Its id is the eventsub whisper_id
-// (external_message_id) so the id key pairs it with the eventsub socket's copy;
+// platform twitch, in the chokepoint's shape. Its id is twitch's whisper id
+// (external_message_id) so a replayed push dedups on it;
 // routing it through handleIncomingDm would key on the hs row id and double it.
 function handleServerWhisperPush(data) {
   handleIncomingWhisper({
@@ -674,7 +673,7 @@ async function sendWhisperMessage(key, text, opts = {}) {
 
   // Outgoing whispers get no server echo, so the only way the sender sees their
   // own message off the whispers tab is an inline row — mirror the incoming
-  // path's else-branch (line 244/289). Without this a /r from a channel tab
+  // path's else-branch. Without this a /r from a channel tab
   // stored the message silently and the user couldn't tell anything sent.
   // outgoing:true flips the render to "→ recipient" (see main.js inline-dm).
   // force: this is a receipt for something YOU just did, not a notification

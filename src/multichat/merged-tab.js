@@ -80,7 +80,7 @@ function mergedTabSources(id, take, ensureJoined) {
   // bleeds an unrelated stream's YT chat into this channel (e.g. a focused
   // jynxzi tab leaking into nl_kripp). __live_yt_auto__ is the live tab's
   // alone. Explicitly-linked channels already get their YT via
-  // channelYtMessages[id]. See [[heatsync_yt_handle_guess_bleed]].
+  // channelYtMessages[id].
   return [ircMsgs, kickMsgs, channelYtMessages.get(id) || []]
 }
 

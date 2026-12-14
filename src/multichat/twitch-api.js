@@ -2130,7 +2130,7 @@ function triggerTwitchFeature(action) {
 // (always available once the channel is joined, works cross-host because
 // IRC lives in the background service worker). Stream info comes from an
 // unauthenticated Twitch GQL query (works on Twitch/Kick/YT via the SW
-// gql_authed bridge). Either source can fail independently and the panel
+// twitch_gql_authed bridge). Either source can fail independently and the panel
 // degrades gracefully (modes-only or stream-only is still useful).
 async function buildChatStatusPanel(channel, totalViewers) {
   const ch = (channel || '').toString().toLowerCase()

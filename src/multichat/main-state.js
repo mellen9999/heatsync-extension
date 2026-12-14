@@ -873,7 +873,8 @@ function trimChildren(el, limit) {
 //   _uidIndex      : Map<uid, Set<HTMLElement>> — sender msg divs by userId
 //   _mentionIndex  : Map<uid, Set<HTMLElement>> — inline @mention anchors
 // All three MUST be kept in sync with #hs-mc-messages children. Every code
-// path that adds/removes a message div has to call indexAdd / indexRemove.
+// path that adds/removes a message div has to call _indexMessageDiv /
+// _unindexMessageDiv.
 // ============================================
 const _msgKeyIndex = new Set()
 const _uidIndex = new Map()
@@ -1272,9 +1273,9 @@ function restoreTabState(tabId) {
   return true
 }
 
-// mentionsSeenCount removed — mentions unread is now driven by
-// seen-state.js (server-backed seenAt.mentions vs client-tracked
-// latestAt.mentions). See bumpSeen('mentions') / noteSeenEvent('mentions').
+// Mentions unread is driven by seen-state.js (server-backed seenAt.mentions
+// vs client-tracked latestAt.mentions). See bumpSeen('mentions') /
+// noteSeenEvent('mentions').
 
 // Per-channel YouTube: messages and links
 const channelYtMessages = new Map() // channelTabId → message[]
@@ -1669,13 +1670,6 @@ function setKnownColor(user, color, userId, platform, native = platform === 'twi
 // @mentions/replies pick it up for free, and recolors this user's
 // currently-visible rows in place — no refetch, no full re-render. Old
 // rows already scrolled past keep their prior color (matches Twitch/Kick).
-//
-// NOTE: this listener only fires once background.js forwards the event —
-// that one-line case in handleWSMessage() is NOT added by this change
-// (background.js is off-limits here). Needs, once, elsewhere:
-//   case 'profile:color':
-//     broadcastToTabs({ type: 'profile_color', userId: msg.userId, usernames: msg.usernames, color: msg.color })
-//     break
 function applyLiveProfileColor(usernames, color) {
   if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) return
   const names = Array.isArray(usernames)

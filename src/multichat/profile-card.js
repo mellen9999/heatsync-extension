@@ -440,7 +440,7 @@ function pcRereadOpenCard(open) {
 // held card carries a stale relationship, so drop them all and re-read the open
 // one. Returns whether a card was re-read.
 function pcRefreshAfterFollowChange() {
-  _cardInflight.clear() // a request already out answers with what it saw before this change
+  _cardInflight.clear() // a request already out answers with what it saw before the follow change
   if (typeof _cardCache !== 'undefined') _cardCache.clear()
   if (typeof _profileCache !== 'undefined') _profileCache.clear()
   const open = activeProfileCard
@@ -970,7 +970,7 @@ function renderProfileCardView() {
 
   if (!data) {
     const loading = document.createElement('div')
-    loading.className = 'hs-pcard-loading' // old CSS, not yet deleted — see the CSS-cleanup TODO
+    loading.className = 'hs-pcard-loading'
     loading.textContent = `${data?.display_name || username}…`
     msgsEl.appendChild(loading)
     if (floating) pcPositionFloating(msgsEl)

@@ -112,7 +112,7 @@ function hsMsgRefsMap(hsEmotes) {
       // to drop these entirely, so the name fell through to the next lookup
       // tier (sender/global cache) and rendered the REAL image — exactly the
       // leak the server-side cw filter exists to stop. Keep the stub so
-      // processEmotes' emote.cw check (emotes.js ~3879) paints the
+      // processEmotes' emote.cw check (emotes.js) paints the
       // dashed-cyan placeholder instead of nothing.
       const isStub = !r.url && typeof r.cw === 'string' && r.cw
       if (!r.url && !isStub) continue

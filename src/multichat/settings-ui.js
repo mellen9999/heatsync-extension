@@ -1058,11 +1058,6 @@ async function _importAllSettings() {
   })
 }
 
-// _loadServerFilters removed in v1.6 audit pass — fetched /api/user/settings
-// expecting a JSONB `settings` blob that the server never produced. The
-// 11 toggles it populated were unwired (server didn't read those keys),
-// so removing it has no functional change. See _SERVER_FILTER_DEFS deletion.
-
 // settings › help — the one help: keys for this pane, then the slash commands.
 // Esc (or ?) goes back to the cell it was opened from.
 const _SET_HELP_KEYS = [

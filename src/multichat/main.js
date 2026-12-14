@@ -20,7 +20,7 @@ let mcInitialized = false
 // Re-arm the __live_yt_auto__ binding for the CURRENT yt video/channel page.
 // Called from yt soft-nav (spa-nav.js), which unsubscribes the previous
 // video's binding on every navigation — init()'s auto-join sibling below
-// (~12240) only runs on full page load, so without this, SPA-navigating
+// only runs on full page load, so without this, SPA-navigating
 // into a live stream left the multichat dead until refresh. Video-page +
 // /channel/<id>/live subset only: the channel-mirror (explicit yt link)
 // case stays init-time.
@@ -260,7 +260,6 @@ async function init() {
   // The restored mentions/YT buffers need only the config just loaded, and are three storage round
   // trips in a row — start them now so they run under the settings hydration instead of after it.
   const _buffersP = restorePersistedBuffers()
-  // Lite / emotes-only mode is fully removed — overlay always boots.
   log('Initializing...')
   if (hostPlatform === 'twitch') seedOwnTwitchColor()
 
@@ -725,7 +724,7 @@ async function init() {
         // the videoId we're on — don't wait for the youtube:status 'connected'
         // echo. That echo is missed whenever the server poller already exists
         // for a popular stream (it fires per-poller-start, and a busy stream is
-        // already being polled), which left social.js:739 rejecting EVERY live
+        // already being polled), which left the live-message guard in social.js rejecting EVERY live
         // message and the "live" tab permanently empty. We only do this with a
         // concrete on-page videoId (currentChannel is the 11-char id on a
         // /watch|/live page), so the videoId-match cross-tab guard still holds;

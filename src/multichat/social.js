@@ -894,7 +894,7 @@ function commitPacedYtMsg(targetChannelId, ytMsg) {
   // clock beside them. It carries over what the private clock guaranteed:
   // anchored to Date.now(), and +1 on collision so two msgs draining in the
   // same ms can't share (user, ord, text-prefix), produce identical
-  // stableMsgIds, and have the render-diff throw the second display away.
+  // stable message ids, and have the render-diff throw the second display away.
   ytMsg.ord = visualNowOrd()
   if (!channelYtMessages.has(targetChannelId)) channelYtMessages.set(targetChannelId, [])
   const buf = channelYtMessages.get(targetChannelId)
@@ -1041,7 +1041,7 @@ function drainYtPaceQueue(targetChannelId) {
 }
 
 // Queue a YT message for paced delivery. Idle channel (queue empty AND
-// >MAX_MS since last emit) → commit immediately, no artificial delay on the
+// >YT_PACE_MAX_MS since last emit) → commit immediately, no artificial delay on the
 // first msg of a quiet stream. Bursts get the real-delta pacing.
 // Catastrophic backlogs (>YT_PACE_BURST_MAX projected at MIN cadence) flush
 // overflow synchronously so msgs never feel stale.
@@ -1934,7 +1934,7 @@ async function fetchFeed(append = false) {
   // hard part and installed a browser extension. Demanding OAuth before showing
   // them a single post is the highest-friction possible first screen, and it is
   // the opposite of what every other heatsync surface promises ("no account
-  // needed" — see server/lib/ssr-theme.ts archiveCta). The ask isn't lost: the
+  // needed"). The ask isn't lost: the
   // fallback banner below carries the login nudge for logged-out sessions, so
   // they get the proof AND the CTA instead of the CTA alone.
   //
@@ -2591,7 +2591,7 @@ const _feedEmoteRegexCache = new Map()
 // Bare <img> rendered the emote but left it un-blockable — toast fired, image stayed.
 function renderFeedEmote(name, url, source, hash, cwCat) {
   const dn = escapeHtml(name)
-  // CW-hidden wins over everything else, same as chat (emotes.js ~3879
+  // CW-hidden wins over everything else, same as chat (emotes.js
   // emote.cw / hsOwnCwHiddenCat): a filter-flagged emote must never render as
   // an <img> in feed/thread just because it slipped past the blocked check.
   // No url either way, so paint the same dashed-cyan labeled box chat uses.

@@ -957,7 +957,7 @@ function buildMessageDiv(m, tabId) {
   // the same row. Appending keeps both instead of picking a winner.
   // ONLY twitch's real first-message-ever gets a label. The session-first
   // glow is our own bookkeeping ("first time YOU have seen them since the tab
-  // opened") and mellen does not want it announced — it is not a fact about
+  // opened") and it is not announced — it is not a fact about
   // the chatter, it is a fact about your tab, and labelling it competed with
   // the one that matters.
   // filled rows skip striping and carry the name on a black cutout (see fill-family.js)
@@ -1009,7 +1009,7 @@ function buildMessageDiv(m, tabId) {
   // is a single substring scan, the QSA was iterating div subtree.
   if (processedText.includes('data-source="heatsync"')) reconcileHeatsyncEmoteStates(div)
   // >>id thread refs → open the thread in the overlay feed panel. Mirrors the
-  // feed's own per-row handler (social.js:1453) + a switchTab so the panel
+  // feed's own per-row handler (social.js) + a switchTab so the panel
   // surfaces when clicked from a chat tab. Class gate skips the QSA on the
   // >99% of messages with no thread ref.
   if (processedText.includes('hs-post-link') && typeof openThread === 'function') {
@@ -1276,7 +1276,7 @@ function resolveMentionColor(lower) {
         })
       }
       // Twitch uid piggybacked off the same /api/profile/ lookup hsResolveUserColor
-      // just made (hsResolveUserId reads the cache it populated — no extra
+      // just made (the uid read below uses the cache it populated — no extra
       // request). Render time had no uid for this name; close the loop now:
       // stamp it on every live anchor, index them so the cosmetics/paint
       // batches (which only know about indexed elements) can retro-paint,
@@ -2045,7 +2045,7 @@ function appendMessage(msg, tabId) {
   if (!msgsEl) return false
 
   // Remove "no messages" placeholder. It's always the sole/first child (see
-  // isEmptyTab), so an O(1) firstChild check beats a descendant querySelector
+  // isMsgsElEmpty), so an O(1) firstChild check beats a descendant querySelector
   // on every appended message.
   const first = msgsEl.firstElementChild
   if (first?.classList.contains('hs-mc-empty')) first.remove()
@@ -2326,7 +2326,7 @@ function byTimeStable(a, b) {
 // _renderEpoch: an epoch-in-the-key meant every bump re-keyed every row, so
 // the diff saw 500 strangers, tore the list down and rebuilt it in fresh
 // fairMerge order — a visible whole-chat flash AND a row reorder whenever
-// the fresh sort disagreed with the never-move history order (mellen's
+// the fresh sort disagreed with the never-move history order (a report:
 // "posts flicker/reorder sometimes", 2026-07-17). Staleness now lives on
 // the row itself (data-hs-epoch); renderMessages rebuilds stale rows IN
 // PLACE, so order and scroll survive a bump by construction.

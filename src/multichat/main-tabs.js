@@ -362,7 +362,7 @@ function updateTabBar() {
     // Check BOTH twitch and kick slugs — a Kick-only channel or a paired
     // channel whose twitch handle differs from its kick slug would otherwise
     // miss the dot. SW followed snapshot already populates kick slugs into
-    // liveChannelSet at line ~8908.
+    // liveChannelSet.
     if (liveChannelSet.size > 0 || _swLiveSet?.size > 0) {
       if (tabIsLiveFromSets(ch)) tab.dataset.live = 'true'
       else if (ch.twitch || ch.kick || !ch.youtube) tab.dataset.live = 'false'
@@ -1019,8 +1019,7 @@ function ensureUIElements() {
 // Only the social surfaces and "is using chat at all" are named. The tabs
 // below are deliberately uncounted — they say nothing about whether anyone
 // reaches the social layer, which is the only question this measures. Any id
-// that is neither is a channel tab (the SPECIAL set in renderTabs is the
-// other half of this list) and means multichat is in use.
+// that is neither is a channel tab and means multichat is in use.
 const _UNCOUNTED_TABS = new Set(['discover', 'pinned', 'modlog', 'add', 'settings'])
 function _reportSurfaceOpen(id) {
   const surface =
@@ -1172,8 +1171,6 @@ function switchTab(id, sub, subOpts) {
   }
   const _searchCountEl = document.getElementById('hs-mc-search-count')
   if (_searchCountEl) _searchCountEl.classList.remove('visible')
-
-  // Discover/pinned refresh bars removed — auto-poll handles freshness
 
   // looking at the mentions tab reads the heatsync notifications (toolbar badge, other devices)
   if (id === 'mentions' && mentionsBuffer.some((x) => x.type === 'inline-notif' && !x.read)) hsNotifsRead()

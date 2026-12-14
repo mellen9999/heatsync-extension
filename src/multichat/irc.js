@@ -1279,7 +1279,7 @@ class KickChat extends ChatClient {
     if (!channel || !this.channels.has(channel)) return
     // Dedup by Kick message id — the same message can arrive from the server
     // webhook relay, the BG kick tap, AND the page-level native tap; keep
-    // only the first. (touchChannel above still ran so the watchdog sees
+    // only the first. (_touchChannel above still ran so the watchdog sees
     // primary liveness.)
     if (d.id) {
       if (this._recentLiveIds.has(d.id)) return

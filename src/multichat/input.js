@@ -122,7 +122,7 @@ function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, sh
 
 // Hydrate from storage on load + listen for cross-tab updates.
 // Listener is tracked via cleanup so SPA reinit doesn't stack copies.
-// recentSentHydrated Promise lets BG-history loaders await this before
+// _recentSentHydrated Promise lets BG-history loaders await this before
 // stamping platform badges — otherwise the storage-hydration race lets the
 // echo render as the IRC echo's actual origin (twitch) instead of the
 // sending host (kick).
@@ -239,7 +239,7 @@ function isSentEcho(msgText, msgPlatform, msg) {
     // Host-platform badge attribution happens separately via peekSentHost,
     // so we don't suppress on host mismatch — that would drop the only
     // echo when sending from one platform to a single-platform channel
-    // on a different host (e.g. kick.com → twitch-only mellen).
+    // on a different host (e.g. kick.com → a twitch-only channel).
     //
     // First echo of a send displays; every other platform's copy of that same
     // send is suppressed. The entry is kept (pruned at the 24h window) so
@@ -5962,8 +5962,7 @@ function getEmojiColonContext(input) {
 
 function getMentionContext(input) {
   // minLen 0: a bare '@' pops the dropdown immediately with recent chatters
-  // ranked first (mellen's ask — see the visible-dropdown request). Typing
-  // narrows; Escape or a space dismisses.
+  // ranked first, by design. Typing narrows; Escape or a space dismisses.
   return getTriggerContext(input, '@', 0)
 }
 
@@ -8805,7 +8804,7 @@ async function sendMessage(retry) {
   if (!handoff) lawNoteSent(shipped.used)
 
   // Register pending-send tracker — echo confirmation is our ground truth
-  // for "did the platform deliver?", separate from sendIrc/Kick's "did we
+  // for "did the platform deliver?", separate from the send functions' "did we
   // write to the socket?" return value. See pendingSends in this file.
   const _pendingPlatforms = []
   if (sendToTwitch) _pendingPlatforms.push('twitch')

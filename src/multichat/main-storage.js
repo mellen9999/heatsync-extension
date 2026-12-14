@@ -575,7 +575,7 @@ function listenForSettingsChanges() {
     // pool). emoteCache is consulted as a fallback for OTHER senders'
     // messages, so writing the viewer's inventory there made viewer-owned
     // emotes render for every sender's messages — exactly the "personal set
-    // bleed" that viewerPersonalEmotes was built to prevent (see line 1389).
+    // bleed" that viewerPersonalEmotes was built to prevent.
     // Lookups for own outgoing use senderEmotes=viewerPersonalEmotes; tab
     // completion / picker use lookupEmote() which checks viewerPersonalEmotes
     // first. emoteCache only needs the state flipped when the same name is

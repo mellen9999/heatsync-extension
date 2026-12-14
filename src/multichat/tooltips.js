@@ -737,8 +737,7 @@ function setupEmoteTooltipHandlers() {
     })
   }
   // Wheel dismiss is fine (deliberate user input). Skip the capture-phase
-  // scroll listener: per heatsync_menu_scroll_dismiss memory, capture:true
-  // here means xqc-tier auto-scrolling chat fires scroll continuously,
+  // scroll listener: capture:true here means xqc-tier auto-scrolling chat fires scroll continuously,
   // dismissing picker tooltips ~1 frame after they show. Wheel covers the
   // intentional case (user scrolls); auto-scroll no longer kills hovers.
   cleanup.addEventListener(document, 'wheel', dismissAllTooltips, { passive: true })

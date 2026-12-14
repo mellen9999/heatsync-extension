@@ -163,7 +163,7 @@ function handleAuthIrcMessage(event) {
         if (typeof showToast === 'function') showToast(t(TWITCH_SEND_REJECT_NOTICES.get(msgId)), 'error')
         // ALSO a persistent inline red row in that channel's chat — the toast
         // alone lasts ~2s, and a rejected send otherwise leaves no trace: the
-        // message simply "never appears" (mellen lost a night to exactly this
+        // message simply "never appears" (a whole evening was lost to exactly this
         // with an automod/duplicate-eaten send). Feed the REAL notice line
         // through the shared parser + pipeline (same path /testnotices raw
         // uses) so it renders, scrolls, and persists like any system row.

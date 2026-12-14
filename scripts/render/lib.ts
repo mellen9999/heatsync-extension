@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process'
  *            (isKickChannelRoute, an allowlist since bdae2917) — a reserved path
  *            like `/browse` correctly never mounts.
  *  - youtube: a /watch url with a fake `ytd-live-chat-frame#chat` + a
- *    non-replay iframe src — checkYtLive() (main.js) reads exactly that DOM
+ *    non-replay iframe src — checkYtLive() (main-storage.js) reads exactly that DOM
  *    shape to decide "this page has its own live stream", which is what
  *    ungates the panel (`hs-offline` off). The panel is intentionally OFFLINE
  *    (display:none, #hs-mc-container gated by `:not(.hs-offline)`) on any

@@ -217,7 +217,7 @@ try {
     if (visible) {
       ok(`${label}: panel present (${url})`)
     } else if (label === 'youtube live') {
-      // checkYtLive() (main.js) gates the panel on YouTube's OWN
+      // checkYtLive() (main-storage.js) gates the panel on YouTube's OWN
       // ytd-live-chat-frame#chat DOM element existing — that element is
       // YouTube's to render, not ours, and headless Chromium has been
       // observed not rendering it at all on this exact video (confirmed live

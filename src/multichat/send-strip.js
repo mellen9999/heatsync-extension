@@ -1,6 +1,6 @@
 // send-strip.js — where a line goes, on a tab whose send has two or more legs (several channels, or one channel on
-// several platforms): a `[T] [K] [Y]` chip per leg at the box's left edge on the box's own line (reversed in the
-// platform's colour = the line goes there, dim = it does not), the words in the box ("send to xqc", "send to 2: xqc,
+// several platforms): a `[T] [K] [Y]` chip per leg at the box's left edge on the box's own line (reversed = the line goes
+// there, dim = it does not), the words in the box ("send to xqc", "send to 2: xqc,
 // poke", "reply to @bob in poke"), and the keys that switch it (alt+t steps to the tab's next channel,
 // alt+shift+1..6 switches that chip). Each chip's title has the full words. The rule is send-targets.js (the shared
 // vectors); nothing here decides, it shows the answer and writes the person's choice. The one mechanism: there is
@@ -70,7 +70,7 @@ const sendChipTitle = (c, i, chips, alone) => {
   return t('mc_send_chip_off', [name(c), key])
 }
 
-/** the row's own platform class for a leg (hs-mc-pb-yt, not -youtube): the chip wears the colour the rows' marks do */
+/** the row's own platform class for a leg (hs-mc-pb-yt, not -youtube) */
 const sendChipPlat = (platform) => `hs-mc-pb-${platform === 'youtube' ? 'yt' : platform}`
 
 /** paint the chips into `host`: patched in place while the same channels are there, so a chip the keyboard is on keeps its focus */

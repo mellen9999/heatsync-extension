@@ -1,6 +1,6 @@
 // Where a line goes is shown ONE way: a square `[T] [K] [Y]` chip per leg at the composer's left edge, on the box's own
 // line (the desktop app's chips), for every tab whose send has two or more legs (several channels, or one channel on
-// several platforms). On = reverse video in the platform's colour, off = dim, the weight never changes. A click switches
+// several platforms). On = reverse video (white behind black), off = dim, the weight never changes. A click switches
 // that leg for this tab and saves it (the same sendTargets the edit-channel form writes); an untouched tab sends to one
 // leg; the last leg on cannot be turned off; the box keeps focus (mousedown and pointerdown are not let through). No
 // channel names in the chips: each one's title has the full words. There is no separate letters tag and no row above
@@ -185,6 +185,6 @@ describe('the chips cost no row', () => {
       .filter((l) => /\.hs-mc-send-chip/.test(l))
       .join('\n')
     expect(chips).not.toMatch(/font-weight|border-radius: [1-9]/)
-    expect(chips).toMatch(/\.hs-mc-send-chip\.is-on \{ background: var\(--chip\); color: var\(--hs-bg\); \}/)
+    expect(chips).toMatch(/\.hs-mc-send-chip\.is-on \{ background: var\(--hs-fg\); color: var\(--hs-bg\); \}/)
   })
 })

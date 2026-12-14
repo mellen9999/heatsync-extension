@@ -7,9 +7,20 @@
 // Ring-buffer keyed `hs_errors`, cap 50. Writes debounced 500ms.
 // Bundled into every content script; install-gated via window.__hsErrorReporter.
 // Service worker has its own inline install in background.js (no window).
+//
+// Installs in an extension world only (isolated content script, extension page). A script in
+// the host page's own MAIN world has no chrome.runtime or storage, so nothing it caught could
+// ever be written, and wrapping that world's console.error / error events only touched the
+// host's: twitch's own errors showed in devtools as coming from our script, and its own
+// "Permission denied" errors read as a dead extension context and reloaded the tab.
 
 ;(() => {
   if (typeof window === 'undefined' || window.__hsErrorReporter) return
+  try {
+    if (!chrome.runtime.id) return
+  } catch (_) {
+    return // no chrome.runtime at all: the host's own world
+  }
 
   const MAX = 50
   const STORAGE_KEY = 'hs_errors'

@@ -33,6 +33,7 @@ import { diagQuietCheck } from './render/diag-quiet'
 import { emoteEffectsCheck } from './render/emote-effects'
 import { gateCheck } from './render/gate'
 import { gifsTabCheck } from './render/gifs'
+import { hostConsoleCheck } from './render/host-console'
 import { kickModCheck } from './render/kick-mod'
 import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
@@ -76,6 +77,7 @@ try {
   await section('platformsGeometry', () => platformsGeometry(ctx))
   await section('twitchTheatreHiddenCheck', () => twitchTheatreHiddenCheck(ctx))
   await section('youtubeDockFitCheck', () => youtubeDockFitCheck(ctx))
+  await section('hostConsoleCheck', () => hostConsoleCheck(ctx))
   await section('emoteEffectsCheck', () => emoteEffectsCheck(ctx))
   await section('youtubeDeleteCheck', () => youtubeDeleteCheck(ctx))
   await section('diagQuietCheck', () => diagQuietCheck(ctx))

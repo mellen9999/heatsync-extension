@@ -44,6 +44,7 @@ function loadReporter({
   href = 'https://www.twitch.tv/test',
   manifestVersion = '1.7.3',
   existingEntries = [],
+  pageWorld = false, // the host page's own (MAIN) world: no chrome.* at all
 } = {}) {
   // Captured setTimeout calls — we run them manually for flush control
   const timers = []
@@ -106,14 +107,13 @@ function loadReporter({
     removeEventListener() {},
   }
 
-  // console stub
-  const consoleErr = { _orig: null, _wrapped: null }
+  // console stub: the native error() records what devtools would print
+  const printed = []
   const console_ = {
-    error: function (...args) {
-      consoleErr._orig?.apply(this, args)
+    error: (...args) => {
+      printed.push(args)
     },
   }
-  consoleErr._orig = console_.error
 
   // Run the IIFE with our stubs injected as globals
   // Use Function constructor to evaluate in a scope where we control globals
@@ -140,8 +140,9 @@ function loadReporter({
   }
 
   const location = { hostname, href }
+  const nativeConsoleError = console_.error
 
-  fn(win, win, chrome, location, console_, doc, setTimeoutShim, clearTimeoutShim, fetchSpy)
+  fn(win, win, pageWorld ? undefined : chrome, location, console_, doc, setTimeoutShim, clearTimeoutShim, fetchSpy)
 
   // Expose reporter API
   const reporter = win.__hsErrorReporter
@@ -156,7 +157,7 @@ function loadReporter({
     }
   }
 
-  return { win, chrome, reporter, runTimers, fetchSpy, timers, console_ }
+  return { win, chrome, reporter, runTimers, fetchSpy, timers, console_, nativeConsoleError, printed }
 }
 
 // ── Installation ───────────────────────────────────────────────────────────────
@@ -1088,5 +1089,53 @@ describe('chrome.* listener throws', () => {
     onChanged._fire({}, 'local')
     flush()
     expect(chrome.storage.local._store.hs_errors).toBeUndefined()
+  })
+})
+
+// the host page's world: twitch/kick/youtube own console.error and window errors there, and
+// the extension can't store a thing from it (no chrome.storage, no runtime). wrapping the
+// page's console only made twitch's own errors show up in devtools as coming from our
+// script, and gave the reload-on-dead-context path a chance to fire on the host's errors.
+describe('page world (MAIN): the host owns its console', () => {
+  test('the page console.error is left exactly as the host has it', () => {
+    const { console_, nativeConsoleError } = loadReporter({ pageWorld: true })
+    expect(console_.error).toBe(nativeConsoleError)
+    expect(console_.error.__hsWrapped).toBeUndefined()
+  })
+
+  test('no window error or rejection listeners, no reporter, nothing buffered', () => {
+    const { win, reporter } = loadReporter({ pageWorld: true })
+    expect(reporter).toBeUndefined()
+    expect(win._listeners.error ?? []).toHaveLength(0)
+    expect(win._listeners.unhandledrejection ?? []).toHaveLength(0)
+  })
+
+  test('a host console.error reaches the native one directly, no frame of ours between', () => {
+    const { console_, printed } = loadReporter({ pageWorld: true })
+    console_.error('host graphql error', { code: 'unauthenticated' })
+    expect(printed).toEqual([['host graphql error', { code: 'unauthenticated' }]])
+    expect(console_.error.name).toBe('error') // the host's own function, not our wrapper
+  })
+
+  test('a host cross-compartment error never schedules a reload', () => {
+    const { win } = loadReporter({ pageWorld: true })
+    // no listener exists to turn "Permission denied to access property" into a reload
+    expect(win._listeners.error ?? []).toHaveLength(0)
+    expect(win.__heatsyncReloadScheduled).toBeUndefined()
+  })
+})
+
+describe('extension world: our own console.error is still reported', () => {
+  test('console.error from our code is wrapped, buffered and still prints', () => {
+    const { console_, nativeConsoleError, runTimers, chrome, printed } = loadReporter()
+    expect(console_.error).not.toBe(nativeConsoleError)
+    expect(console_.error.__hsWrapped).toBe(true)
+    console_.error('[heatsync] sync failed:', 'boom')
+    runTimers()
+    const stored = chrome.storage.local._store.hs_errors
+    expect(stored).toHaveLength(1)
+    expect(stored[0].type).toBe('console')
+    expect(stored[0].msg).toContain('[heatsync] sync failed:')
+    expect(printed).toEqual([['[heatsync] sync failed:', 'boom']])
   })
 })

@@ -1157,13 +1157,16 @@
     "message": "`:` list shows"
   },
   "mc_settings_colon_list_desc": {
-    "message": "what the list typing : opens puts on top. emotes first is the order tab gives; emoji first puts every emoji above the emotes. tab and the picker search keep one order"
+    "message": "what the list typing : opens puts on top. emotes first is the order tab gives; emoji first puts every emoji above the emotes. emoji only drops the emotes. tab and the picker search keep one order"
   },
   "lib_opt_colon_emotes": {
     "message": "emotes first"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji first"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "emoji only"
   },
   "mc_settings_show_pronouns": {
     "message": "pronouns"

@@ -1156,13 +1156,16 @@
     "message": "`:`-lijst toont"
   },
   "mc_settings_colon_list_desc": {
-    "message": "wat de lijst die : opent bovenaan zet. emotes eerst is de volgorde van tab; emoji eerst zet elke emoji boven de emotes. tab en het zoeken in de kiezer houden één volgorde"
+    "message": "wat de lijst die : opent bovenaan zet. emotes eerst is de volgorde van tab; emoji eerst zet elke emoji boven de emotes. alleen emoji toont geen emotes. tab en het zoeken in de kiezer houden één volgorde"
   },
   "lib_opt_colon_emotes": {
     "message": "emotes eerst"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji eerst"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "alleen emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "voornaamwoorden"

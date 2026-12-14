@@ -1156,13 +1156,16 @@
     "message": "a `:` lista mutatja"
   },
   "mc_settings_colon_list_desc": {
-    "message": "mit tesz felülre a : beírásával nyíló lista. előbb az emote-ok a tab sorrendje; előbb az emojik minden emojit az emote-ok fölé tesz. a tab és a választó keresése egy sorrendet tart"
+    "message": "mit tesz felülre a : beírásával nyíló lista. előbb az emote-ok a tab sorrendje; előbb az emojik minden emojit az emote-ok fölé tesz. csak emojik: egy emote sem jelenik meg. a tab és a választó keresése egy sorrendet tart"
   },
   "lib_opt_colon_emotes": {
     "message": "előbb az emote-ok"
   },
   "lib_opt_colon_emoji": {
     "message": "előbb az emojik"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "csak emojik"
   },
   "mc_settings_show_pronouns": {
     "message": "névmások"

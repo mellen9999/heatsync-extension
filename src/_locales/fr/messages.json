@@ -1156,13 +1156,16 @@
     "message": "la liste `:` montre"
   },
   "mc_settings_colon_list_desc": {
-    "message": "ce que la liste ouverte par : met en haut. emotes d'abord est l'ordre de tab ; emoji d'abord place chaque emoji au-dessus des emotes. tab et la recherche du sélecteur gardent un seul ordre"
+    "message": "ce que la liste ouverte par : met en haut. emotes d'abord est l'ordre de tab ; emoji d'abord place chaque emoji au-dessus des emotes. emoji seulement n'affiche aucun emote. tab et la recherche du sélecteur gardent un seul ordre"
   },
   "lib_opt_colon_emotes": {
     "message": "emotes d'abord"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji d'abord"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "emoji seulement"
   },
   "mc_settings_show_pronouns": {
     "message": "pronoms"

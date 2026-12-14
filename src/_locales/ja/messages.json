@@ -1156,13 +1156,16 @@
     "message": "`:` リストの表示"
   },
   "mc_settings_colon_list_desc": {
-    "message": ": を入力して開くリストで上に来るもの。エモート優先は tab と同じ順番、絵文字優先はすべての絵文字をエモートより上に置きます。tab とピッカー検索の順番は変わりません"
+    "message": ": を入力して開くリストで上に来るもの。エモート優先は tab と同じ順番、絵文字優先はすべての絵文字をエモートより上に置きます。絵文字のみはエモートを一切出しません。tab とピッカー検索の順番は変わりません"
   },
   "lib_opt_colon_emotes": {
     "message": "エモート優先"
   },
   "lib_opt_colon_emoji": {
     "message": "絵文字優先"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "絵文字のみ"
   },
   "mc_settings_show_pronouns": {
     "message": "代名詞"

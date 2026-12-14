@@ -33,7 +33,7 @@
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
 import { isSeasonal, isSeasonTwin, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 7
+export const LAW_VERSION = 8
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -449,6 +449,8 @@ export interface OfferCtx {
   favorites?: readonly Emote[] | null
   /** the `:` list's own setting, "emoji first": every emoji ahead of every emote. Tab and the picker never set it */
   emojiFirst?: boolean
+  /** the `:` list's own setting, "emoji only": the list is the emoji and nothing else, in the order emoji first gives them. wins over `emojiFirst`. Tab and the picker never set it */
+  emojiOnly?: boolean
   /** the `:` list only: an emoji named exactly what was typed stands with the exact name, after nothing — it is sorted inside group 0 by the existing group-0 comparator. Tab and the picker never set it */
   emojiExact?: boolean
   /** the season in force (the client reads its local month, the law never reads a clock): its emotes lead their bucket. Absent = no change */
@@ -642,9 +644,10 @@ export function offerSeams(typed: string, ctx: OfferCtx, limit?: number): Offere
   }
   // "emoji first" (the `:` list only): every emoji leads, then the emotes, each part in the order above.
   // an emoji is not the room's, and the exact name only under `emojiExact`; the seams count the emoji ahead and the rest as they stand
-  if (ctx.emojiFirst) {
+  // "emoji only" is the same list with no emotes after the emoji
+  if (ctx.emojiFirst || ctx.emojiOnly) {
     const emoji = pool.filter(c => c.tier === 'emoji')
-    const rest = pool.filter(c => c.tier !== 'emoji')
+    const rest = ctx.emojiOnly ? [] : pool.filter(c => c.tier !== 'emoji')
     pool.splice(0, pool.length, ...emoji, ...rest)
     exact = emoji.length; room = emoji.length
     for (const c of rest) { const g = group(c); if (g === 0) exact++; if (g <= 2) room++ }

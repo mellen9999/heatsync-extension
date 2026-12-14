@@ -262,9 +262,9 @@ function lawOneCopy(o) {
  */
 function lawTabList(
   typed,
-  { catalog, emoji, people, prev, cursor = -1, emojiFirst = false, emojiExact = false, src } = {},
+  { catalog, emoji, people, prev, cursor = -1, emojiFirst = false, emojiOnly = false, emojiExact = false, src } = {},
 ) {
-  const offered = hsEmoteLaw.offerSeams(typed, { ...lawOfferCtx({ catalog, emoji, src }), emojiFirst, emojiExact })
+  const offered = hsEmoteLaw.offerSeams(typed, { ...lawOfferCtx({ catalog, emoji, src }), emojiFirst, emojiOnly, emojiExact })
   // one name = one candidate: a copy this room answers its name with another picture of is not offered
   // (a native page's holdings are its own room's: nothing to drop there). the seams move with the list
   const fresh = src ? offered : lawOneCopy(offered)
@@ -466,12 +466,15 @@ function findEmoteMatches(search, more, src) {
       })
     }
   }
-  // "`:` list shows": emoji first is the `:` list's own order; Tab and the Tab list never ask for it
-  const emojiFirst = isColonSearch && (src ? src.emojiFirst : getSetting('colonListOrder') === 'emoji')
+  // "`:` list shows": emoji first and emoji only are the `:` list's own; Tab and the Tab list never ask for them.
+  // a value this build does not know is neither (emotes first)
+  const order = isColonSearch && !src ? getSetting('colonListOrder') : null
+  const emojiFirst = isColonSearch && (src ? !!src.emojiFirst : order === 'emoji')
+  const emojiOnly = isColonSearch && (src ? !!src.emojiOnly : order === 'emojiOnly')
   // a native box keeps its own recent-talker lead (people are not emotes); the emotes are this list
   const people = isColonSearch || src ? null : lawPeople(q)
   // an emoji named exactly what was typed leads the `:` list too (emojiExact); Tab never asks
-  const list = lawTabList(term, { ...more, emoji, emojiFirst, emojiExact: isColonSearch, people, src })
+  const list = lawTabList(term, { ...more, emoji, emojiFirst, emojiOnly, emojiExact: isColonSearch, people, src })
   // a late answer re-offers (lawFoldVariants), it does not ask again
   if (!more?.prev) {
     const sv = lawSeason(src ? src.holidayEmotesFirst : getSetting('holidayEmotesFirst'))
@@ -495,7 +498,7 @@ function findEmoteMatches(search, more, src) {
  * Twitch's and kick's own boxes (heatsync chat off: nothing else of this file runs there) ask the
  * same list over what their page holds. `src` is the page's channel, the one that box sends to:
  * { platform, channel, room, own, globals } (name -> entry maps), `blocked(name, raw)`,
- * `suggestOwn`, `emojiFirst` (the `:` list's setting; Tab never passes it). The answer is the
+ * `suggestOwn`, `emojiFirst` / `emojiOnly` (the `:` list's setting; Tab never passes it). The answer is the
  * overlay's own match list (`_c` is the law's candidate behind each).
  */
 function lawNativeMatches(search, src) {

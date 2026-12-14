@@ -212,6 +212,10 @@ describe('name0 and the colon', () => {
     expect(names(rig.findEmoteMatches(':cat'))).toEqual([':cat:', ':smiley_cat:', 'cat', 'catKISS', 'catJAM'])
     // Tab (a bare word) and an unknown value never put emoji first
     expect(names(rig.findEmoteMatches('cat'))).toEqual(['cat', 'catKISS', 'catJAM'])
+    // emoji only: the emoji and no emote at all; Tab still lists the emotes
+    rig.settings.colonListOrder = 'emojiOnly'
+    expect(names(rig.findEmoteMatches(':cat'))).toEqual([':cat:', ':smiley_cat:'])
+    expect(names(rig.findEmoteMatches('cat'))).toEqual(['cat', 'catKISS', 'catJAM'])
     rig.settings.colonListOrder = 'sideways'
     expect(names(rig.findEmoteMatches(':cat'))).toEqual(['cat', ':cat:', 'catKISS', 'catJAM', ':smiley_cat:'])
   })

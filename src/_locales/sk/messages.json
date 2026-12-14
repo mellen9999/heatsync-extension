@@ -1156,13 +1156,16 @@
     "message": "zoznam `:` ukazuje"
   },
   "mc_settings_colon_list_desc": {
-    "message": "čo dá zoznam otvorený napísaním : hore. najprv emoty je poradie, ktoré dáva tab; najprv emoji dá každé emoji nad emoty. tab a hľadanie vo výbere držia jedno poradie"
+    "message": "čo dá zoznam otvorený napísaním : hore. najprv emoty je poradie, ktoré dáva tab; najprv emoji dá každé emoji nad emoty. len emoji nezobrazí žiadne emoty. tab a hľadanie vo výbere držia jedno poradie"
   },
   "lib_opt_colon_emotes": {
     "message": "najprv emoty"
   },
   "lib_opt_colon_emoji": {
     "message": "najprv emoji"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "len emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "zámená"

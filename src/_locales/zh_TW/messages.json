@@ -1156,13 +1156,16 @@
     "message": "`:` 清單顯示"
   },
   "mc_settings_colon_list_desc": {
-    "message": "輸入 : 開啟的清單把什麼放在最上面。表情優先與 tab 的順序相同；emoji 優先把所有 emoji 放在表情上面。tab 和選擇器搜尋保持同一順序"
+    "message": "輸入 : 開啟的清單把什麼放在最上面。表情優先與 tab 的順序相同；emoji 優先把所有 emoji 放在表情上面。僅 emoji 不顯示任何表情。tab 和選擇器搜尋保持同一順序"
   },
   "lib_opt_colon_emotes": {
     "message": "表情優先"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji 優先"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "僅 emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "代名詞"

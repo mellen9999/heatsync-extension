@@ -1156,13 +1156,16 @@
     "message": "seznam `:` ukazuje"
   },
   "mc_settings_colon_list_desc": {
-    "message": "co dá seznam otevřený napsáním : nahoru. nejdřív emoty je pořadí, které dává tab; nejdřív emoji dá každé emoji nad emoty. tab a hledání ve výběru drží jedno pořadí"
+    "message": "co dá seznam otevřený napsáním : nahoru. nejdřív emoty je pořadí, které dává tab; nejdřív emoji dá každé emoji nad emoty. jen emoji nezobrazí žádné emoty. tab a hledání ve výběru drží jedno pořadí"
   },
   "lib_opt_colon_emotes": {
     "message": "nejdřív emoty"
   },
   "lib_opt_colon_emoji": {
     "message": "nejdřív emoji"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "jen emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "zájmena"

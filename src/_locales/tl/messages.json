@@ -1156,13 +1156,16 @@
     "message": "ipinapakita ng listang `:`"
   },
   "mc_settings_colon_list_desc": {
-    "message": "ano ang inilalagay sa itaas ng listang bumubukas sa pag-type ng :. emotes muna ang ayos na ibinibigay ng tab; emoji muna ay inilalagay ang bawat emoji sa itaas ng emotes. iisang ayos ang tab at ang paghahanap sa picker"
+    "message": "ano ang inilalagay sa itaas ng listang bumubukas sa pag-type ng :. emotes muna ang ayos na ibinibigay ng tab; emoji muna ay inilalagay ang bawat emoji sa itaas ng emotes. emoji lang ay walang ipinapakitang emotes. iisang ayos ang tab at ang paghahanap sa picker"
   },
   "lib_opt_colon_emotes": {
     "message": "emotes muna"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji muna"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "emoji lang"
   },
   "mc_settings_show_pronouns": {
     "message": "mga panghalip"

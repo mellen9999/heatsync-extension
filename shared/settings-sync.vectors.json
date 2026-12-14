@@ -22,7 +22,7 @@
     "chatFilterRules": {"type":"text","scope":"local-mirror","default":"[]","maxLen":524288},
     "chatPosition": {"type":"enum","scope":"sync","default":"right","options":["right","bottom","left","top","hidden"]},
     "chatPositionPrevious": {"type":"enum","scope":"sync","default":"right","options":["right","bottom","left","top"]},
-    "colonListOrder": {"type":"enum","scope":"sync","default":"emotes","options":["emotes","emoji"]},
+    "colonListOrder": {"type":"enum","scope":"sync","default":"emotes","options":["emotes","emoji","emojiOnly"]},
     "crossFollowKick": {"type":"bool","scope":"sync","default":true},
     "crossFollowTwitch": {"type":"bool","scope":"sync","default":true},
     "customFontName": {"type":"text","scope":"sync","default":"","maxLen":64},
@@ -88,7 +88,7 @@
   "bridged": [
     {"ext":"bigEmoteLinesOptIn","site":"bigEmoteLinesOptIn","samples":[true,false]},
     {"ext":"chatFilterRules","site":"chatFilterRules","samples":["[]","[{\"match\":\"x\"}]"]},
-    {"ext":"colonListOrder","site":"colonListOrder","samples":["emotes","emoji"]},
+    {"ext":"colonListOrder","site":"colonListOrder","samples":["emotes","emoji","emojiOnly"]},
     {"ext":"firstChatterGlow","site":"firstChatterGlow","samples":[true,false]},
     {"ext":"flame","site":"flame","samples":[true,false]},
     {"ext":"heatBars","site":"heatBars","samples":[true,false]},

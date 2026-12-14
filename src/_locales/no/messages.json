@@ -1156,13 +1156,16 @@
     "message": "`:`-listen viser"
   },
   "mc_settings_colon_list_desc": {
-    "message": "hva listen som : åpner, setter øverst. emotes først er rekkefølgen tab gir; emoji først setter alle emoji over emotene. tab og søket i velgeren holder én rekkefølge"
+    "message": "hva listen som : åpner, setter øverst. emotes først er rekkefølgen tab gir; emoji først setter alle emoji over emotene. bare emoji viser ingen emotes. tab og søket i velgeren holder én rekkefølge"
   },
   "lib_opt_colon_emotes": {
     "message": "emotes først"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji først"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "bare emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "pronomen"

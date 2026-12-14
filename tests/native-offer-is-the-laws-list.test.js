@@ -90,6 +90,9 @@ describe("a native box's list is the law's", () => {
     expect(names(rows(rig, ':catj', page({ room })))).toEqual(['catJAM'])
     expect(names(rows(rig, ':cat', page({ room, emojiFirst: true })))).toEqual([':cat:', 'catJAM'])
     expect(names(rows(rig, 'cat', page({ room, emojiFirst: true })))).toEqual(['catJAM'])
+    // emoji only: the emoji alone on the `:` list; Tab on the same page still gives the emote
+    expect(names(rows(rig, ':cat', page({ room, emojiOnly: true })))).toEqual([':cat:'])
+    expect(names(rows(rig, 'cat', page({ room, emojiOnly: true })))).toEqual(['catJAM'])
     expect(rows(rig, ':cat', page({ room }))[0]).toEqual({ name: ':cat:', emoji: '🐱' })
   })
 
@@ -101,7 +104,7 @@ describe("a native box's list is the law's", () => {
     expect(src).toMatch(/emojiExact: isColonSearch/)
     const tabCalls = src.match(/lawTabList\(term\.slice[^)]*\)/g) || []
     expect(tabCalls.length).toBeGreaterThan(0)
-    for (const c of tabCalls) expect(c).not.toMatch(/emojiFirst|emojiExact/)
+    for (const c of tabCalls) expect(c).not.toMatch(/emojiFirst|emojiOnly|emojiExact/)
   })
 
   test('@ is not an emote: a native box keeps its own people', () => {

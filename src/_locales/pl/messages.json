@@ -1156,13 +1156,16 @@
     "message": "lista `:` pokazuje"
   },
   "mc_settings_colon_list_desc": {
-    "message": "co lista otwierana wpisaniem : stawia na górze. najpierw emotki to kolejność tab; najpierw emoji stawia każde emoji nad emotkami. tab i wyszukiwanie w wyborze trzymają jedną kolejność"
+    "message": "co lista otwierana wpisaniem : stawia na górze. najpierw emotki to kolejność tab; najpierw emoji stawia każde emoji nad emotkami. tylko emoji nie pokazuje żadnych emotek. tab i wyszukiwanie w wyborze trzymają jedną kolejność"
   },
   "lib_opt_colon_emotes": {
     "message": "najpierw emotki"
   },
   "lib_opt_colon_emoji": {
     "message": "najpierw emoji"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "tylko emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "zaimki"

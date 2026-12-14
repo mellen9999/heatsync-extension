@@ -1156,13 +1156,16 @@
     "message": "daftar `:` menampilkan"
   },
   "mc_settings_colon_list_desc": {
-    "message": "apa yang ditaruh paling atas oleh daftar yang dibuka dengan mengetik :. emote dulu adalah urutan tab; emoji dulu menaruh setiap emoji di atas emote. tab dan pencarian pemilih tetap satu urutan"
+    "message": "apa yang ditaruh paling atas oleh daftar yang dibuka dengan mengetik :. emote dulu adalah urutan tab; emoji dulu menaruh setiap emoji di atas emote. emoji saja tidak menampilkan emote. tab dan pencarian pemilih tetap satu urutan"
   },
   "lib_opt_colon_emotes": {
     "message": "emote dulu"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji dulu"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "emoji saja"
   },
   "mc_settings_show_pronouns": {
     "message": "kata ganti"

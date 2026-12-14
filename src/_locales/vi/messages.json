@@ -1156,13 +1156,16 @@
     "message": "danh sách `:` hiện"
   },
   "mc_settings_colon_list_desc": {
-    "message": "danh sách mở ra khi gõ : đặt gì lên đầu. emote trước là thứ tự của tab; emoji trước đặt mọi emoji lên trên emote. tab và tìm kiếm trong bộ chọn giữ một thứ tự"
+    "message": "danh sách mở ra khi gõ : đặt gì lên đầu. emote trước là thứ tự của tab; emoji trước đặt mọi emoji lên trên emote. chỉ emoji không hiện emote nào. tab và tìm kiếm trong bộ chọn giữ một thứ tự"
   },
   "lib_opt_colon_emotes": {
     "message": "emote trước"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji trước"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "chỉ emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "đại từ nhân xưng"

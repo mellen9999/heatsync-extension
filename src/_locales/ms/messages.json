@@ -1156,13 +1156,16 @@
     "message": "senarai `:` menunjukkan"
   },
   "mc_settings_colon_list_desc": {
-    "message": "apa yang diletakkan di atas oleh senarai yang dibuka dengan menaip :. emote dahulu ialah susunan tab; emoji dahulu meletakkan setiap emoji di atas emote. tab dan carian pemilih kekal satu susunan"
+    "message": "apa yang diletakkan di atas oleh senarai yang dibuka dengan menaip :. emote dahulu ialah susunan tab; emoji dahulu meletakkan setiap emoji di atas emote. emoji sahaja tidak menunjukkan sebarang emote. tab dan carian pemilih kekal satu susunan"
   },
   "lib_opt_colon_emotes": {
     "message": "emote dahulu"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji dahulu"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "emoji sahaja"
   },
   "mc_settings_show_pronouns": {
     "message": "kata ganti nama"

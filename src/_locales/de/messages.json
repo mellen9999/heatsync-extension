@@ -1156,13 +1156,16 @@
     "message": "`:`-liste zeigt"
   },
   "mc_settings_colon_list_desc": {
-    "message": "was die liste, die : öffnet, oben zeigt. emotes zuerst ist die reihenfolge von tab; emoji zuerst stellt jedes emoji über die emotes. tab und die suche in der auswahl behalten eine reihenfolge"
+    "message": "was die liste, die : öffnet, oben zeigt. emotes zuerst ist die reihenfolge von tab; emoji zuerst stellt jedes emoji über die emotes. nur emoji zeigt keine emotes. tab und die suche in der auswahl behalten eine reihenfolge"
   },
   "lib_opt_colon_emotes": {
     "message": "emotes zuerst"
   },
   "lib_opt_colon_emoji": {
     "message": "emoji zuerst"
+  },
+  "lib_opt_colon_emoji_only": {
+    "message": "nur emoji"
   },
   "mc_settings_show_pronouns": {
     "message": "pronomen"

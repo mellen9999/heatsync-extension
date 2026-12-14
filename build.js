@@ -489,7 +489,7 @@ function checkErrorReporterParity() {
 }
 
 // Guard 6: UI-sync-blocklist parity between src/lib/utils.js and
-// chrome/background.js. The service worker can't import lib/ (same reason as
+// background.js. The service worker can't import lib/ (same reason as
 // checkErrorReporterParity above) so it keeps a hand-duplicated copy of
 // UI_SYNC_BLOCKLIST / DEVICE_LOCAL_KEYS / OVERFLOW_MIRROR_KEYS /
 // LARGE_KEY_SYNC_MAX. A silent drift here already caused a real bug once
@@ -590,7 +590,7 @@ function checkUiSyncBlocklistParity() {
 }
 
 // Guard: userKey / userSetMatches are inlined in 3 files (src/lib/user-key.js,
-// chrome/background.js, src/content/content.js) — the SW can't import and content.js
+// background.js, src/content/content.js) — the SW can't import and content.js
 // must load standalone. A drift here would ship silently. Fail the build.
 function checkUserKeyParity() {
   const files = [

@@ -70,7 +70,7 @@
   // rest of this file (emote stacking, profile cards, native
   // chat decoration, style block injection) is designed for twitch.tv /
   // kick.com chat overlays. Letting any of it run on heatsync.org pollutes
-  // the site with !important style rules (.hs-pc-live red badge etc.) and
+  // the site with !important style rules (a red live badge, etc.) and
   // makes heatsync.org's own CSS fight the extension's cascade. Handle the
   // site handshake (auth pickup, presence beacons, badge relay) + bail. Valid `return` because this file is wrapped in an
   // IIFE (line 2).

@@ -20,10 +20,17 @@ import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, CHROME_BIN, launchWithExtension, loadChromium, withTimeout } from './lib/chromium'
 import { procCpu, shmByRole, slopePerMin, swHeapMB, tabHeapMB } from './lib/heap'
+import { type Pair, read } from './lib/heap-pairs'
 import { mkTmp } from './lib/tmp'
 
 const BUDGET = {
-  nonChatMB: 5, // ext heap on a page with no chat
+  // the extension's own heap on a page with no chat, per page: the median of 5 ext-on minus ext-off
+  // pairs (scripts/lib/heap-pairs.ts). set 2026-12-14 from 15 + 10 pairs per page on a desk and 14
+  // hosted nightlies: twitch's directory reads 4.74-6.19 per pair (median of five 5.3-5.6) on a desk
+  // and 3.6-5.0 hosted, youtube's front page 3.1-3.95 per pair. the old flat 5 sat inside twitch's
+  // spread (hosted 5.04 on 12-12, a desk 5.3-5.6 every run). each budget is the worst median of
+  // five seen plus a quarter; raise one only with a measurement that says the extension grew
+  nonChatMB: { 'https://www.twitch.tv/directory': 7, 'https://www.youtube.com/': 5 } as Record<string, number>,
   swHeapMB: 15, // SW retained heap after the lived-in walk
   swShmMB: 20, // shared memory the SW process holds (was 1,800 on 10-13)
   tabSlopeMBPerMin: 0.1, // retained-heap growth per chat tab
@@ -38,10 +45,11 @@ const minutes = opt('--minutes', 60)
 // for its first minutes — that rise is the cap being reached, not a leak
 const warmup = opt('--warmup', 15)
 const seedN = opt('--seed', 12)
-// probes per page and side: the budget compares medians. One probe each read the twitch
-// directory at 3.9-5.2MB over ten nights with no code change (its thumbnails and streams
-// differ per load), a coin flip against the 5MB budget
-const samples = opt('--samples', 3)
+// pairs per page: one ext-off and one ext-on browser opened on the page at the same moment, and the
+// budget judges the median of their differences (scripts/lib/heap-pairs.ts). A page's own heap swings
+// 3.9-5.2MB from one load to the next, so reads taken apart (all the off ones, then all the on ones)
+// priced that swing into the extension
+const pairsN = opt('--pairs', 5)
 if (minutes <= warmup) throw new Error('--minutes must exceed --warmup')
 // bounds a whole probe child, launch to close
 const PROBE_MS = 3 * 60_000
@@ -123,13 +131,12 @@ async function measure(ctx: any, profile: string, url: string) {
  * process stays alive when run alone, so the cause is cross-probe state in the
  * driver; separate processes share none, and a dead probe fails alone and fast.
  */
-async function nonChatHeaps(ext: boolean) {
-  const out: Record<string, number> = {}
-  for (const url of NON_CHAT_URLS) {
-    const runs: number[] = []
-    for (let i = 0; i < samples; i++) runs.push(await nonChatProbe(ext, url))
-    out[url] = runs.sort((a, b) => a - b)[Math.floor(runs.length / 2)]
-    console.log(`  ${ext ? 'ext on ' : 'ext off'}  ${url}  ${out[url].toFixed(2)}MB (median of ${runs.map((x) => x.toFixed(2)).join(', ')})`)
+async function nonChatPairs(url: string): Promise<Pair[]> {
+  const out: Pair[] = []
+  for (let i = 0; i < pairsN; i++) {
+    const [off, on] = await Promise.all([nonChatProbe(false, url), nonChatProbe(true, url)])
+    out.push({ off, on })
+    console.log(`  ${url}  pair ${i + 1}: off ${off.toFixed(2)}MB  on ${on.toFixed(2)}MB  ext ${(on - off).toFixed(2)}MB`)
   }
   return out
 }
@@ -181,9 +188,12 @@ try {
   console.log('── non-chat pages')
   // a probe is ~45s healthy; the bound kills a wedged one into a ✗ and exit 1.
   // A hang left to the job timeout reports `cancelled`, which pages nobody.
-  const off = await nonChatHeaps(false)
-  const on = await nonChatHeaps(true)
-  for (const url of Object.keys(off)) check(`ext heap on ${url}`, on[url] - off[url], BUDGET.nonChatMB)
+  for (const url of NON_CHAT_URLS) {
+    const r = read(await nonChatPairs(url), 5)
+    console.log(`  ${url}  ext heap per pair: ${r.diffs.map((d) => d.toFixed(2)).join(', ')}  (spread ${r.spread.toFixed(2)}MB)`)
+    if (BUDGET.nonChatMB[url] === undefined) throw new Error(`no budget for ${url}`)
+    check(`ext heap on ${url} (median of ${r.diffs.length} pairs)`, r.median, BUDGET.nonChatMB[url])
+  }
 
   if (!quick) await livedIn()
   if (crashes) fails.push(`${crashes} renderer crash(es)`)

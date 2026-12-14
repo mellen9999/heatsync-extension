@@ -2,7 +2,7 @@ name: nightly-heap
 
 # What a push-time run cannot afford to do, once or twice a day:
 #   heap-quick      the extension's memory on a page with no chat (ext-on minus
-#                   ext-off, budget in scripts/heap-budget.ts). ~3 min, no live
+#                   ext-off, budget in scripts/heap-budget.ts). ~9 min, no live
 #                   channels. The lived-in soak stays a manual run: it needs busy
 #                   channels and an hour.
 #   browser-suites  the real-browser suites ci.yml does not run: rtl, the three
@@ -81,8 +81,8 @@ jobs:
 
       - name: non-chat heap budget
         # below the job's 28: a step that times out fails the job (and pages);
-        # a job that times out is `cancelled`, which pages nobody. 12 probes (3 per page
-        # and side) at ~50s each
+        # a job that times out is `cancelled`, which pages nobody. 10 pairs (5 per page,
+        # the ext-off and ext-on browser of a pair side by side) at ~50s a pair
         timeout-minutes: 20
         run: bun scripts/heap-budget.ts --quick
 

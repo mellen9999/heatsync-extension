@@ -18,7 +18,6 @@ const NAMES = [
   'tabMoreSuffix',
   'tabLegList',
   'tabJoinedLegs',
-  'tabRowLegId',
   'tabReplyLegId',
   'tabPickSendLegs',
   'tabSendChips',
@@ -115,9 +114,8 @@ describe('a row and its leg', () => {
     expect(L.tabLegTitle(t, { platform: 'kick', channel: 'c' })).toBe('kick · c')
   })
   test('a line sent through heatsync is read by the platform it went out on', () => {
-    expect(L.tabRowLegId(t, { platform: 'heatsync', _srcPlatform: 'twitch', channel: 'b' })).toBe('twitch:b')
-    expect(L.tabRowLegId(t, { platform: 'kick', channel: 'k' })).toBe('kick')
-    expect(L.tabRowLegId(t, { channel: 'a' })).toBe('twitch')
+    expect(L.tabLegTitle(t, { platform: 'heatsync', _srcPlatform: 'twitch', channel: 'b' })).toBe('twitch · b')
+    expect(L.tabLegTitle(t, { platform: 'heatsync', _srcPlatform: 'kick', channel: 'c' })).toBe('kick · c')
   })
   test('a reply answers the leg of its row', () => {
     expect(L.tabReplyLegId(t, { platform: 'twitch', channel: 'b' })).toBe('twitch:b')

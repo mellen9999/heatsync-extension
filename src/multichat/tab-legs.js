@@ -163,12 +163,6 @@ function tabJoinedLegs(ch) {
   return out
 }
 
-/** the id of the leg a row came from: its extra leg's key, else its platform (the primary); '' when the row says none */
-function tabRowLegId(ch, m) {
-  if (!m) return ''
-  return tabRowLeg(ch, m)?.key || tabRowPlatform(m)
-}
-
 /** is this row's channel one of the entry tab's EXTRA channels on that platform (so a mod action acts there, not in the primary) */
 function tabRowOnLeg(entry, platform, channel) {
   const side = platform === 'kick' ? 'kick' : 'twitch'

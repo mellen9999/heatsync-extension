@@ -140,7 +140,7 @@
     if (localStorage.getItem('hs_gate_overlay') === '0') return
   } catch {}
 
-  // Pull layout state from localStorage (mirrored by main.js saveUiSetting +
+  // Pull layout state from localStorage (mirrored by saveUiSetting in main-settings.js +
   // saveChatWidth + saveChatHeight). All keys optional; fall back to defaults.
   function readLS(key, def) {
     try {
@@ -348,9 +348,9 @@ ${
     // Bulletproof: the beat set here is a one-shot; if the overlay fails to
     // boot and take ownership, the 45s dead-man TTL lapses and Twitch renders
     // normally. Overlay-disabled users have the mirror at '0'.
-    // Retry budget on top of that: main.js resets takeoverArms to 0 the
+    // Retry budget on top of that: main-tabs.js resets takeoverArms to 0 the
     // moment an overlay mount pass actually completes (see _markOverlayRenderOk
-    // in main.js). If it's still >0 next load, the previous boot never
+    // in main-tabs.js). If it's still >0 next load, the previous boot never
     // confirmed success — 2 unconfirmed pre-arms in a row means something is
     // reliably breaking (not a one-off timing blip), so stop re-arming and
     // let native chat show from frame one until a boot succeeds again.

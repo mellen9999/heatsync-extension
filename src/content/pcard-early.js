@@ -7,7 +7,7 @@
   if (window.__heatsyncPCardEarly) return
   window.__heatsyncPCardEarly = true
 
-  // Mirrored by main.js's snapshotGates() on every boot (localStorage is the
+  // Mirrored by snapshotGates() (main-settings.js) on every boot (localStorage is the
   // only synchronously-readable store at document_start — same reasoning as
   // early-layout.js's hs_layout_* mirror). Missing entry = first-ever load,
   // default true (matches settings-schema.js's default).

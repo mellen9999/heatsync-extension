@@ -1297,7 +1297,7 @@
       setTimeout(drain, 0)
       return
     }
-    // Occluded-but-visible windows can starve rAF too (main.js rafOrTimeout
+    // Occluded-but-visible windows can starve rAF too (main-messages.js rafOrTimeout
     // learned this) — a timeout watchdog guarantees the drain either way.
     let ran = false
     const once = () => {

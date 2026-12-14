@@ -15,11 +15,21 @@ function getYtMaxChatWidth() {
 
 // Re-apply layout whenever YT toggles theater/fullscreen so we release or
 // restore our width overrides at the right moment.
+let _hsYtFs = false
 function watchYtLayoutAttrs() {
   if (hostPlatform !== 'yt') return
   const flexy = hsQuery('yt:watch-flexy', 'ytd-watch-flexy:not([hidden])')
   if (!flexy) return
-  const obs = new MutationObserver(() => applyYouTubeChatWidth())
+  const obs = new MutationObserver(() => {
+    applyYouTubeChatWidth()
+    // fullscreen takes our player sizes off and its end puts them back: nothing else re-runs them
+    const fs = flexy.hasAttribute('fullscreen')
+    if (fs === _hsYtFs) return
+    _hsYtFs = fs
+    try {
+      applyPlatformPositionOverrides()
+    } catch {}
+  })
   obs.observe(flexy, { attributes: true, attributeFilter: ['theater', 'fullscreen', 'is-two-columns_'] })
   cleanup.trackObserver(obs)
 }

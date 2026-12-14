@@ -51,6 +51,7 @@ import { tabLegsCheck, tabLegsYtModCheck } from './render/tab-legs'
 import { tourCheck } from './render/tour'
 import { twitchIrcCheck } from './render/twitch-send'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
+import { youtubeDockFitCheck } from './render/dock-fit'
 import { emoteUploadCheck } from './render/upload'
 import { whisperEmotesCheck } from './render/whisper-emotes'
 import { youtubeDeleteCheck } from './render/youtube-delete'
@@ -74,6 +75,7 @@ try {
 
   await section('platformsGeometry', () => platformsGeometry(ctx))
   await section('twitchTheatreHiddenCheck', () => twitchTheatreHiddenCheck(ctx))
+  await section('youtubeDockFitCheck', () => youtubeDockFitCheck(ctx))
   await section('emoteEffectsCheck', () => emoteEffectsCheck(ctx))
   await section('youtubeDeleteCheck', () => youtubeDeleteCheck(ctx))
   await section('diagQuietCheck', () => diagQuietCheck(ctx))

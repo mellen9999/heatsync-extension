@@ -1231,6 +1231,13 @@
     body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-left ytd-watch-flexy:not([theater]):not([fullscreen]) #player {
       width: 100% !important;
     }
+    /* #player-container-inner keeps youtube's 16:9 box as padding-top, and the sizing code writes its
+       height too (the whole chain is sized inline): content-box made it twice the player tall, so the
+       column scrolled by a whole player, its scrollbar cropped 7px off each side of the video, and the
+       wheel over the video moved it out of sight. border-box lets the one height stand. */
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline):is(.hs-chat-right, .hs-chat-left, .hs-chat-top, .hs-chat-bottom) ytd-watch-flexy:not([fullscreen]) #player-container-inner {
+      box-sizing: border-box !important;
+    }
     /* chat-left: same gutter-kill as chat-right so YT computes the player
        width as primary's full width (708px) instead of vw - 450 (= 598). */
     body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-left ytd-watch-flexy:not([theater]):not([fullscreen]) {
@@ -1701,6 +1708,9 @@
     body:not(.hs-player-safe).hs-platform-yt.hs-mode-theatre.hs-chat-left ytd-watch-flexy[theater] #full-bleed-container,
     body:not(.hs-player-safe).hs-platform-yt.hs-mode-theatre.hs-chat-left ytd-watch-flexy[theater] #player-full-bleed-container {
       padding-left: var(--hs-chat-w, 340px) !important;
+      /* the padding sits inside the row's width: content-box made the row a panel wider than the window,
+         so the page scrolled sideways */
+      box-sizing: border-box !important;
     }
     body:not(.hs-player-safe).hs-platform-yt.hs-mode-theatre.hs-chat-top ytd-watch-flexy[theater] #full-bleed-container,
     body:not(.hs-player-safe).hs-platform-yt.hs-mode-theatre.hs-chat-top ytd-watch-flexy[theater] #player-full-bleed-container {
@@ -1720,5 +1730,22 @@
     body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-right ytd-watch-flexy[theater] #primary {
       box-sizing: border-box !important;
       max-width: calc(100% - var(--hs-chat-w, 340px) - var(--ytd-watch-flexy-horizontal-page-margin, 16px)) !important;
+    }
+    /* chat-left theatre, the same row the other way round: it is laid out for the whole window and centred,
+       so its left end (title, subscribe) sat under the panel. Start it where the panel ends. */
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-left ytd-watch-flexy[theater] #columns {
+      box-sizing: border-box !important;
+      padding-left: var(--hs-chat-w, 340px) !important;
+      justify-content: flex-start !important;
+    }
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline).hs-chat-left ytd-watch-flexy[theater] #primary {
+      box-sizing: border-box !important;
+      max-width: calc(100% - var(--ytd-watch-flexy-horizontal-page-margin, 16px)) !important;
+    }
+    /* the related column of a side dock's theatre has nowhere to go: it is laid out for the whole window,
+       so its first card showed as a sliver beside the title row and the rest ran under the panel (the
+       default view already gives its room to the player and the panel). The opt-in strip keeps it. */
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline):not(.hs-yt-suggestions):is(.hs-chat-left, .hs-chat-right) ytd-watch-flexy[theater] #secondary {
+      display: none !important;
     }
 

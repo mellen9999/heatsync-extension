@@ -675,7 +675,9 @@ function applyPlatformPositionOverrides() {
     // Panel hidden on this YT page (non-live + no opt-in → hs-offline): don't
     // reshape the page for a chat that isn't showing. Revert any inline player
     // sizing + the reflow var so it's normal YT (full player, related videos).
-    if (document.body.classList.contains('hs-offline')) {
+    // Fullscreen is the same: the page owns the whole screen, and a player held to the size we worked
+    // out for the room beside the panel leaves a black band on the right and the bottom of it.
+    if (document.body.classList.contains('hs-offline') || document.querySelector('ytd-watch-flexy[fullscreen]')) {
       ;[
         '#player-container-outer',
         '#player-container-inner',
@@ -743,8 +745,12 @@ function applyPlatformPositionOverrides() {
       // under the panel.
       const usableW = document.documentElement.clientWidth
       // youtube's top bar holds the page's first 56px, so the player starts under it. A top-docked
-      // panel covers the bar instead; fullscreen hides it (0px).
-      const mastH = chatPosition === 'top' ? 0 : hostTopBarBottom('#masthead-container')
+      // panel pushes the bar down under itself (17-platform-position.css), so the page still keeps the
+      // bar's height above the player; fullscreen hides it (0px).
+      const mastH =
+        chatPosition === 'top'
+          ? Math.round(document.querySelector('#masthead-container')?.getBoundingClientRect().height || 0)
+          : hostTopBarBottom('#masthead-container')
       let availH, availW
       if (chatPosition === 'left' || chatPosition === 'right') {
         // Opt-in suggestions strip eats a fixed column beside the player on

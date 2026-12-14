@@ -264,7 +264,12 @@ function lawTabList(
   typed,
   { catalog, emoji, people, prev, cursor = -1, emojiFirst = false, emojiOnly = false, emojiExact = false, src } = {},
 ) {
-  const offered = hsEmoteLaw.offerSeams(typed, { ...lawOfferCtx({ catalog, emoji, src }), emojiFirst, emojiOnly, emojiExact })
+  const offered = hsEmoteLaw.offerSeams(typed, {
+    ...lawOfferCtx({ catalog, emoji, src }),
+    emojiFirst,
+    emojiOnly,
+    emojiExact,
+  })
   // one name = one candidate: a copy this room answers its name with another picture of is not offered
   // (a native page's holdings are its own room's: nothing to drop there). the seams move with the list
   const fresh = src ? offered : lawOneCopy(offered)

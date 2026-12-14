@@ -13,7 +13,7 @@
  *   b. the word arrives as plain text and the room's set lands after: the rows are rebuilt IN PLACE,
  *      inside rows the gate already holds, and every copy is still a sprite on that same frame
  *   c. no copy is left on a raw <img> beside the strips
- *   d. 2026-12-08, mellen, `YeppersRapThis`: an emote whose record carries NO animated flag (your own
+ *   d. 2026-12-08, `YeppersRapThis`: an emote whose record carries NO animated flag (your own
  *      inventory, a sender's pick, a kick emote) was never stamped animated, so the gate never took it:
  *      two copies played as raw <img> on the browser's own clock, out of step. The file is what knows
  *      whether it moves, so such a copy is measured (one decode per picture) and, if it moves, joins

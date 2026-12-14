@@ -1,6 +1,6 @@
 /**
  * s8 — an hour with three sites open: s1's tabs left running, the front tab changing every
- * few minutes, the way a long evening of watching goes. The bugs ennortix hit mostly showed
+ * few minutes, the way a long evening of watching goes. The bugs viewers hit mostly showed
  * up hours in, past anything a fixture test or a 6-minute scenario runs.
  *
  * Sampled every 5 minutes; growth is judged from the end of a 10-minute warm-up:

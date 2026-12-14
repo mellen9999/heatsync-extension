@@ -177,7 +177,7 @@ try {
 
   // ── 2. panel ABSENT on non-live/non-channel pages ───────────────────────
   // Runs FIRST, before anything below ever opens a live channel — twitch's
-  // ephemeral auto-tabs (main.js reconcileAutoTabs: "every stream open
+  // ephemeral auto-tabs (main-live.js getWatchingChannels: "every stream open
   // ANYWHERE in the browser shows up as a tab here") key off OTHER open tabs
   // in this same persistent profile, so checking absence after presence
   // would test a browser that has just had a live channel open in it, not a

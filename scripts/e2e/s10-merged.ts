@@ -1,6 +1,6 @@
 /**
  * s10 — one saved channel on two platforms, read as one merged chat: a twitch stream with a kick
- * channel linked to it, the way a streamer who simulcasts is saved (mellen reads kripp so). The
+ * channel linked to it, the way a streamer who simulcasts is saved. The
  * merged tab renders through its own path (scheduleMergedRender, simulcast folding), which no
  * other scenario drives.
  *

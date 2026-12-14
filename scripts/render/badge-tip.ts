@@ -6,7 +6,7 @@ import { mkTmp } from '../lib/tmp'
 /**
  * Hovering a badge in a row shows the 4x tooltip: picture, name, and a source chip.
  * The chip was white text on a white plate (and an empty white bar for a badge from a
- * source we do not name), so mellen saw "a white bar with no text". Every badge kind a
+ * source we do not name), so it read as "a white bar with no text". Every badge kind a
  * row carries is hovered; any chip that is drawn must hold text you can read.
  */
 const KINDS: Array<{ kind: string; src: string; cls: string; title: string; chip: string }> = [

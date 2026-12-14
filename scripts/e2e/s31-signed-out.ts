@@ -4,7 +4,7 @@
  * person can do: each action is done, the page reloaded, and the result found on the device.
  *
  *   bun run build.js chrome --minify
- *   PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1 E2E_OUT=~/.cache/heatsync-night/ext bun scripts/e2e/run.ts --only s31
+ *   PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1 E2E_OUT=/path/to/out bun scripts/e2e/run.ts --only s31
  *
  * Per host (twitch, kick, youtube): the panel docks and rows arrive; nothing from our own code threw
  * (page errors, console errors that name heatsync or an extension url, the add-on's error log); the

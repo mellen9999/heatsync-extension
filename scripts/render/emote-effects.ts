@@ -3,8 +3,8 @@ import { PLATFORMS, errors, fail, ok } from './lib'
 export async function emoteEffectsCheck(ctx: any) {
   // ── emote effects must survive reduced-motion ────────────────────────────
   // These effects follow the animateEmotes SETTING and deliberately not
-  // prefers-reduced-motion — mellen's chromium runs with reduced-motion forced,
-  // so any rule keyed on that media query is permanently on for him and would
+  // prefers-reduced-motion — a browser can run with reduced-motion forced,
+  // so any rule keyed on that media query is permanently on there and would
   // freeze every paint and effect at frame 0.
   //
   // Read duration and iteration-count, NOT animationName: a blanket

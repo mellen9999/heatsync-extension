@@ -68,7 +68,7 @@ function addHistoryKeys(chs: { tw: string[]; kk: string[] }) {
  */
 const KEEPS: Record<string, (before: any, after: any) => boolean> = {
   // the mod log takes every mod action the open channels see, newest MOD_LOG_PER_CHANNEL (500)
-  // per channel, oldest dropped first (multichat/mod-log.js:17-18): it grows while the test
+  // per channel, oldest dropped first (multichat/mod-log.js): it grows while the test
   // watches a busy channel. What was logged stays, unless its channel filled up since.
   'local.hs_modlog_v1': (a, b) => {
     const now: any[] = b?.entries || []
@@ -77,7 +77,7 @@ const KEEPS: Record<string, (before: any, after: any) => boolean> = {
     for (const e of now) perCh[e.channel] = (perCh[e.channel] || 0) + 1
     return (a?.entries || []).every((e: any) => ids.has(e.id) || perCh[e.channel] >= 500)
   },
-  // a visit backfills a platform a saved channel left empty (multichat/main-live.js:1371-1383):
+  // a visit backfills a platform a saved channel left empty (multichat/main-live.js):
   // same channels, same order, no filled field changed, only empty ones may fill, new top-level defaults allowed
   'local.heatsync_multichat': (a, b) => {
     const x = a?.channels || []

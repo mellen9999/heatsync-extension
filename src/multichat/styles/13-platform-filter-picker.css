@@ -1,5 +1,5 @@
     /* T K Y squares: one per linked platform, in the edit-channel form (showEditChannelForm), for send to and
-       show alike. FULL COLOUR (mellen 12-06, reversing the old outline-only call): ON = a solid block of the
+       show alike. FULL COLOUR (12-06, reversing the old outline-only call): ON = a solid block of the
        platform's colour with a black capital letter; OFF = the same colour as an outline with its lower case
        letter on black (channel-mgmt.js sets the letter), so on and off differ by fill AND case and never by
        colour alone (off used to be the border colour, which IS youtube's white: its Y read the same either way).

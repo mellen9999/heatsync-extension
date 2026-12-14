@@ -43,7 +43,7 @@
       --hs-gold-tint: var(--hs-bg);
       --hs-warn-bg: var(--hs-bg);
       /* THE MENTION SIGNAL — mirrors the site's --mention-bg (messages.css).
-         A dark red FILL, no edge (mellen, 2026-10-09: "red bg and not red
+         A dark red FILL, no edge (2026-10-09: "red bg and not red
          outline"). var(--hs-red) itself drowns red names and red text, so the fill
          is the one dark red every colour still reads on. On a zebra stripe row
          it is the lighter #870000 instead of the gray stripe. */

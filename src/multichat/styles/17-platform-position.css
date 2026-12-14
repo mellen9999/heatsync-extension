@@ -588,8 +588,8 @@
        left/right variants above. hs-offline flips async (checkYtLive /
        detectOfflineState resolve after the initial paint, and can re-settle
        independently across a YT soft-nav), while #hs-mc-container's own
-       fixed/full-width/z-index:9999 top positioning (17-platform-position.css
-       ~line 98) is NOT gated on hs-offline either. During that window the
+       fixed/full-width/z-index:9999 top positioning (the container rules at
+       the top of this file) is NOT gated on hs-offline either. During that window the
        panel can sit pinned over the masthead's search/account/notification
        controls with nothing pushing them down — eating clicks (had to
        popout to escape). Keying this rule off the same unconditional

@@ -3771,6 +3771,10 @@
       }
     }
   },
+  "mc_input_emote_page": {
+    "message": "сторінка emote",
+    "description": "emote context menu row"
+  },
   "mc_input_view_image": {
     "message": "переглянути зображення"
   },

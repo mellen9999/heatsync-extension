@@ -1996,6 +1996,13 @@ function initInput() {
       }
     }
     items.push('sep')
+    // the page /emotes/:hash serves: a 64-hex hash only, anything else never persisted (the site's emote menu, same rule)
+    if (hash && /^[a-f0-9]{64}$/.test(hash)) {
+      items.push({
+        label: t('mc_input_emote_page'),
+        fn: () => window.open(`https://heatsync.org/search/emotes/${hash}`, '_blank', 'noopener,noreferrer'),
+      })
+    }
     let m
     if ((m = emoteUrl.match(/cdn\.7tv\.app\/emote\/([^/]+)/))) {
       items.push({

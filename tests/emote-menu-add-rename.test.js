@@ -30,7 +30,7 @@ function scopeOf(over) {
   })
 }
 
-function menuFor(state, { owned = false } = {}) {
+function menuFor(state, { owned = false, hash = 'h' } = {}) {
   let shown = null
   const calls = []
   const scope = scopeOf({
@@ -45,6 +45,7 @@ function menuFor(state, { owned = false } = {}) {
     emoteRenamePrompt: async (n) => `${n}2`,
     renameEmoteInInventory: (...a) => calls.push(['rename', ...a]),
     removeEmoteFromInventory: () => calls.push(['remove']),
+    window: { open: (...a) => calls.push(['open', ...a]) },
   })
   const open = new Function('scope', `with (scope) { ${MENU}; return openEmoteCtxMenu }`)(scope)
   open(0, 0, {
@@ -54,7 +55,7 @@ function menuFor(state, { owned = false } = {}) {
     source: '7tv',
     targetEl: null,
     wrapper: null,
-    hash: 'h',
+    hash,
   })
   return { items: shown.filter((i) => i !== 'sep'), calls }
 }
@@ -87,6 +88,19 @@ describe('menu items', () => {
 
   test('a locked (sub) emote cannot be added from here', () => {
     expect(labels(menuFor('locked'))).not.toContain('add to inventory')
+  })
+
+  // E28: the site's emote menu has an "emote page" row (who uses it); a row only for a hash the page serves
+  test('an emote heatsync holds offers its page, in a new tab', () => {
+    const hash = 'a'.repeat(64)
+    const m = menuFor('unadded', { hash })
+    m.items.find((i) => i.label === 'emote page').fn()
+    expect(m.calls).toEqual([['open', `https://heatsync.org/search/emotes/${hash}`, '_blank', 'noopener,noreferrer']])
+  })
+
+  test('an emote with no hash heatsync serves offers no page', () => {
+    expect(labels(menuFor('unadded', { hash: 'h' }))).not.toContain('emote page')
+    expect(labels(menuFor('unadded', { hash: undefined }))).not.toContain('emote page')
   })
 })
 

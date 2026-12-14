@@ -1273,9 +1273,9 @@ function restoreTabState(tabId) {
   return true
 }
 
-// Mentions unread is driven by seen-state.js (server-backed seenAt.mentions
-// vs client-tracked latestAt.mentions). See bumpSeen('mentions') /
-// noteSeenEvent('mentions').
+// mentionsSeenCount removed — mentions unread is now driven by
+// seen-state.js (server-backed seenAt.mentions vs client-tracked
+// latestAt.mentions). See bumpSeen('mentions') / noteSeenEvent('mentions').
 
 // Per-channel YouTube: messages and links
 const channelYtMessages = new Map() // channelTabId → message[]

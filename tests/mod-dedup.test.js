@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { bgSource } from './bg-src.js'
 
-// Extracts the SHIPPED `bgIrcDupModNotice` from chrome/background.js by name and
+// Extracts the SHIPPED `bgIrcDupModNotice` from background.js by name and
 // evals it in isolation, so this guards the real code (not a copy). It collapses
 // duplicate timeout/ban mod notices for the same target that arrive across
 // transports (direct IRC + server EventSub fanout, etc.) — including EventSub's

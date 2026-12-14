@@ -1,5 +1,5 @@
 /**
- * The SW lets go of a twitch channel once no tab wants it (chrome/background.js).
+ * The SW lets go of a twitch channel once no tab wants it (background.js).
  *
  * Regression anchor (2026-10-13): dropping a tab's interest left the channel's
  * 3000-msg ring in RAM, still JOINed, persisting every 1.5s and re-JOINed on

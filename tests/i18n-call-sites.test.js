@@ -15,7 +15,7 @@ function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f)
     const st = statSync(p)
-    // chrome/multichat-*.js are build output — concatenations of src/multichat.
+    // the built multichat-*.js are build output — concatenations of src/multichat.
     if (st.isDirectory()) {
       if (f !== 'node_modules' && f !== '_locales') walk(p, out)
     } else if (f.endsWith('.js') && !/^multichat(-\w+)?\.js$/.test(f)) {

@@ -1,5 +1,5 @@
 /**
- * Edge-block circuit breaker — chrome/background.js.
+ * Edge-block circuit breaker — background.js.
  *
  * Regression anchor (2026-07-20): a Cloudflare rate-limit ban (429 / 1015)
  * never expired because the extension kept retrying hot — blocked requests

@@ -7,7 +7,7 @@
  * background.js / src/lib/browser-api.js. Callback-style `chrome.x(cb)`
  * calls are fine and excluded.
  *
- * Scans hand-written source, NOT build output (chrome/multichat-core.js and
+ * Scans hand-written source, NOT build output (the built multichat-core.js and
  * the retired per-platform bundles are generated from src/ and would just
  * re-report the same source-level bug at a different line).
  */

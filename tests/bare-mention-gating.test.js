@@ -2,7 +2,7 @@
  * Regression tests for "every occurrence of the word 'you' renders as a colored
  * mention link in chat" (multichat overlay).
  *
- * highlightMentionsInHtml (src/multichat/main.js) highlights both @mentions and
+ * highlightMentionsInHtml (src/multichat/main-messages.js) highlights both @mentions and
  * BARE known usernames. The bare branch used to gate on `knownColors.has(lower)`
  * — but knownColors answers "what color do I draw this name in", not "is this
  * name a person". Every @word in chat runs through mentionColor →

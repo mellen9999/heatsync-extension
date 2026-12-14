@@ -2,11 +2,11 @@
  * Regression tests for the "painted username renders blank" bug.
  *
  * Root cause (verified live in Chrome — see the repro at the bottom of this
- * comment): computeMessageText (main.js) runs a message's text through TWO
+ * comment): computeMessageText (main-tabs.js) runs a message's text through TWO
  * mention-highlighting passes back to back —
  *
- *   processEmotes()          (src/multichat/emotes.js ~3196)  then
- *   highlightMentionsInHtml() (src/multichat/main.js ~10751)
+ *   processEmotes()          (src/multichat/emotes.js)  then
+ *   highlightMentionsInHtml() (src/multichat/main-messages.js)
  *
  * processEmotes has its OWN plain "@name" → <a> wrapper (no uid, no paint —
  * it's the fallback mention-colorer for surfaces that never run
@@ -81,7 +81,7 @@ globalThis.hsNameColourDecl = (await import('../src/multichat/paints.js')).hsNam
 // ── processEmotes (real import — emotes.js is already ESM-importable) ───────
 const { channelEmoteCaches, emoteCache, processEmotes } = await import('../src/multichat/emotes.js')
 
-// ── highlightMentionsInHtml (main.js — not an ES module) ─────────────────────
+// ── highlightMentionsInHtml (main-messages.js — not an ES module) ─────────────────────
 // main.js is a single non-module script (chrome content-script bundling), so
 // it can't be imported directly. Extract the exact source text via markers
 // (same eval-harness pattern as tests/background-helpers.test.js) and run it

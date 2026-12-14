@@ -1,6 +1,6 @@
 /**
  * SW idle-death gate — the BG IRC reader and the two 30s lifeline alarms
- * must stay platform-tab-gated (chrome/background.js).
+ * must stay platform-tab-gated (background.js).
  *
  * Regression anchor (2026-08-03): the reader connected unconditionally in the
  * boot IIFE on EVERY SW wake; its 20s heartbeat extended the SW lifetime

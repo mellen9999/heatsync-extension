@@ -1,5 +1,5 @@
 /**
- * fetchHealth's outgoing query string (chrome/background.js).
+ * fetchHealth's outgoing query string (background.js).
  *
  * The surface buffer is only worth anything if it reaches the wire, and this is
  * the contract with server/routes/extension-health.ts: `s` is validated there
@@ -10,7 +10,7 @@
  *
  * background.js is not part of the src/ build pipeline and registers listeners
  * at the top level, so it cannot be imported; its real source is sliced out and
- * evaluated against stubs, the same harness pattern tests/background-helpers.js
+ * evaluated against stubs, the same harness pattern tests/background-helpers.test.js
  * uses.
  */
 

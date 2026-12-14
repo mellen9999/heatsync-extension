@@ -337,7 +337,7 @@ describe("the picker's search", () => {
     expect(rig.lawPickerSearch('kekw', [hit('KEKW', 'B')], false)).toEqual([])
   })
 
-  // mellen 12-06: a search lumped the room's emotes with yours and with every provider's results
+  // 12-06: a search lumped the room's emotes with yours and with every provider's results
   test("each tile is filed as the untyped picker files it: the room's, yours, or its provider's", () => {
     const rig = world({
       room: { KEKW: e('room') },

@@ -1,5 +1,5 @@
 /**
- * Unit tests for the real `sanitizeColor` (src/multichat/main.js ~8398), the
+ * Unit tests for the real `sanitizeColor` (src/multichat/main-live.js), the
  * hex-or-default color gate every username/color surface in the multichat
  * overlay routes through (irc.js, whispers.js, tooltips.js, social.js,
  * main.js itself — see grep for `sanitizeColor(` across src/multichat).
@@ -19,7 +19,7 @@
  * dependency (an outer `let` in main.js, default `true`) — exposed here via a
  * setter so tests can drive both branches and the cache-invalidation path.
  *
- * If sanitizeColor's shape in main.js changes, the marker strings below stop
+ * If sanitizeColor's shape in main-live.js changes, the marker strings below stop
  * matching and this file throws at import time (loud, not a silent stale
  * test) instead of testing drifted logic.
  */

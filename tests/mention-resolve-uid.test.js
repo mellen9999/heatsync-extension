@@ -3,14 +3,14 @@
  * renders unpainted when the twitch uid isn't in knownUserIds at render time"
  * (multichat overlay).
  *
- * At render time, buildMessageDiv/highlightMentionsInHtml (src/multichat/main.js)
+ * At render time, buildMessageDiv/highlightMentionsInHtml (src/multichat/main-messages.js)
  * only knows a mentioned user's uid if it's already in knownUserIds — populated
  * from real chat activity. A user who hasn't spoken in the current channel
- * (e.g. mellen mentioned but not chatting) has no entry, so the anchor renders
+ * (e.g. a name mentioned but not chatting) has no entry, so the anchor renders
  * with no data-uid, never gets hsPaintRender treatment, and — because
  * _indexMessageDiv only registers `a.hs-mc-mention[data-uid]` /
  * `a.hs-mc-reply-user[data-uid]` — can never be found by the retro-paint index
- * (_mentionIndex) even after the uid resolves. Live-verified: mellen's own
+ * (_mentionIndex) even after the uid resolves. Live-verified: a viewer's own
  * mention/reply anchors had data-uid entirely absent.
  *
  * resolveMentionColor already ran an async per-name color lookup

@@ -3,7 +3,7 @@
  * a tab switch — and the ✓/✗ settle has to reach EVERY live copy of the row,
  * not just whichever tab happens to be on screen.
  *
- * Two scopes (mellen's ruling): account-level commands (/follow, /mute, /set,
+ * Two scopes: account-level commands (/follow, /mute, /set,
  * …) persist into every channel's buffer, like injectInlineNotif already does
  * for real notifications. Channel-bound commands (/ban, /timeout, /poll, …)
  * persist ONLY into the buffer of the channel they were sent from — a /ban

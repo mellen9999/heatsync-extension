@@ -151,7 +151,7 @@ describe('config: SELECTORS', () => {
     expect(typeof CONFIG.SELECTORS).toBe('object')
   })
 
-  // Platform-specific selector groups that the CLAUDE.md documents
+  // Platform-specific selector groups the extension relies on
   const requiredSelectorKeys = [
     'TWITCH_CHAT_CONTAINER',
     'TWITCH_CHAT_MESSAGES',
@@ -201,7 +201,7 @@ describe('config: SELECTORS', () => {
   })
 
   test('TWITCH_CHAT_INPUT contains [data-a-target]', () => {
-    // This selector is documented in CLAUDE.md — a regression here breaks input
+    // This selector is load-bearing — a regression here breaks input
     expect(CONFIG.SELECTORS.TWITCH_CHAT_INPUT).toContain('[data-a-target')
   })
 

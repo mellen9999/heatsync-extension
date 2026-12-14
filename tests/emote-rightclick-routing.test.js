@@ -5,7 +5,7 @@
  * inventory emote you want to hide but keep).
  *
  * History: 2026-08-03 plain right-click became always-block (removal was a
- * silent server-side mutation). 2026-10-18 mellen reversed it for owned emotes:
+ * silent server-side mutation). 2026-10-18 it was reversed for owned emotes:
  * an emote that says "inventory" must remove itself from the inventory, not
  * block. The handler is a document-level capture listener wired into the
  * bundle — pinned at source level like the other reader-loop wiring tests.

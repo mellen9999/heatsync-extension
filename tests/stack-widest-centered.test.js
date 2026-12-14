@@ -38,7 +38,7 @@ test('an image still on the placeholder address is hidden', () => {
   expect(css).toMatch(/img\[srcset\*="__FFZ__999999"\]\s*\{\s*visibility: hidden !important/)
 })
 
-// wollip's personal emote is named "wollip": the word was coloured as the chatter instead of drawn as the emote
+// a personal emote named like its owner: the word was coloured as the chatter instead of drawn as the emote
 test('a word that is an emote in the row is not coloured as a chatter', () => {
   expect(css).toMatch(/knownChatters\.has\(cleanWord\) && !emotes\?\.has\(word\.trim\(\)\)/)
   expect(css).toMatch(/colorUsernameMentions\(messageElement, textElements, allEmotes\)/)

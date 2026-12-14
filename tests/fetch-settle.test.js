@@ -1,6 +1,6 @@
 /**
  * fetchWithTimeout settles error bodies and backs off a 429ing third party
- * (chrome/background.js).
+ * (background.js).
  *
  * Regression anchor (2026-10-13): the sender-emote lookups drop non-OK replies
  * unread (`r.ok ? r.json() : null`). An unread response pins its network pipe —

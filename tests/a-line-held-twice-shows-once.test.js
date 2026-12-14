@@ -1,8 +1,8 @@
 /**
  * A line the history holds twice shows once, also when it is one leg of a send to twitch and kick.
  *
- * 11-28: mellen's lines sent from the desktop app to twitch and kick showed twice after a reload,
- * both rows [H], both with his twitch badges; somebody else's lines showed once. The server's twitch
+ * 11-28: lines sent from the desktop app to twitch and kick showed twice after a reload,
+ * both rows [H], both with the sender's twitch badges; somebody else's lines showed once. The server's twitch
  * ring had stored those lines twice (two workers wrote it), the worker merged the batch without
  * checking it against itself, and the pane folded the send like this: kick's copy came first
  * (kick stamps whole seconds, so it sorts above twitch's), the first twitch copy folded into it, and

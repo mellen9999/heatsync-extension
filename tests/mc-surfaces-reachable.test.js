@@ -1,7 +1,7 @@
 /**
  * Every full surface in the multichat is a pane with an address.
  *
- * mellen's ruling: channel tabs and live show no sub-strip. Summary, logs,
+ * The rule: channel tabs and live show no sub-strip. Summary, logs,
  * status and platforms stay addressable cells (switchTab(tab, sub)) that mount
  * as panes; /status is the hub that links to the rest. Slash commands, hotkeys
  * and right-click items route there, never mount a surface themselves. This

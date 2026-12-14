@@ -1,7 +1,7 @@
 /**
  * get_sender_emotes resolves a chatter from heatsync's batch + 7TV personal
  * entitlements only — never a per-chatter 7TV/BTTV/kick.com call
- * (chrome/background.js).
+ * (background.js).
  *
  * 2026-10-13: it fetched each new chatter's CHANNEL set from 7tv.io and
  * api.betterttv.net (and kick.com to map a kick name first) — ~1,500 calls a

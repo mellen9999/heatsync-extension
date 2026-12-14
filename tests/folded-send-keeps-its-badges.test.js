@@ -1,7 +1,7 @@
 /**
  * One line sent from the site to twitch and kick shows as one row, the earliest leg standing for
  * the rest. Kick's copy relays through this extension and usually lands first, so the row was
- * kick's: no twitch mod or sub badge on your own twitch line (mellen, 11-20). The site's fold
+ * kick's: no twitch mod or sub badge on your own twitch line (11-20). The site's fold
  * takes the absorbed leg's badges when the kept row has none; the pane now does the same, and
  * keeps the platform they belong to (a twitch badge resolved as kick's is the wrong picture). The
  * same borrow carries the twitch leg's room (folded-send-reads-the-twitch-room.test.js).
@@ -69,7 +69,7 @@ test("origin-badges: a kick row that stands for your twitch send draws twitch's 
   })
   expect(kick.color).toBe('#00ff00')
   // a kick row with badges of its own is offered the twitch ones too: its own may draw nothing
-  // (mellen 11-25: data-msg-platform=kick, self, flame only), and the draw uses them only then
+  // (11-25: data-msg-platform=kick, self, flame only), and the draw uses them only then
   const kick2 = { ...line('kick', 'og/1', 1000), color: '#00ff00' }
   const tw2 = { ...line('twitch', 'moderator/1', 1400), color: '#ff8700' }
   lib.foldSimulcastLegs([kick2, tw2])
@@ -128,7 +128,7 @@ test('the row draws the lent badges in their own platform, and the render clears
   expect(MAIN).toContain("if (isSentEcho(msg.text, 'kick', msg)) return scheduleMergedRender()")
 })
 
-// the real case (mellen 11-25, ext 1.7.142): the twitch copy was DROPPED as the dual-send duplicate
+// the real case (11-25, ext 1.7.142): the twitch copy was DROPPED as the dual-send duplicate
 // (m.hidden: the retro-fold when kick painted first, or the history replay), and the render folded only
 // what was left, so the standing kick row never saw the mod+sub badges to borrow
 test('origin-badges: a hidden twitch copy still lends badges + colour to the row that stands', () => {

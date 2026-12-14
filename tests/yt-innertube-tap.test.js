@@ -1,4 +1,4 @@
-// YouTube innertube fallback tap — pure helpers embedded in chrome/background.js.
+// YouTube innertube fallback tap — pure helpers embedded in background.js.
 //
 // This is the last line of yt chat resilience: an on-demand innertube poller
 // that opens straight from the service worker once BOTH primaries (server
@@ -10,7 +10,7 @@
 //
 // Same extraction technique as tests/background-helpers.test.js and
 // tests/kick-native-tap.test.js: slice the exact source text out of
-// chrome/background.js by marker (never hand-copied) and eval it in an
+// background.js by marker (never hand-copied) and eval it in an
 // isolated scope with `new Function`. Every extractor throws loudly if its
 // marker goes missing — source drift fails the suite instead of silently
 // testing stale logic.

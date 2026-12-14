@@ -1,5 +1,5 @@
 /**
- * Regression tests for main.js computeMessageText's twitchExtra map — the
+ * Regression tests for computeMessageText's (main-tabs.js) twitchExtra map — the
  * per-message Twitch NATIVE emote cache handed to processEmotes.
  *
  * processEmotes receives escapeHtml(m.text), so its per-word lookups see

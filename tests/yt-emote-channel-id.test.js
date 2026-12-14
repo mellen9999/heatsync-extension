@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { bgSource } from './bg-src.js'
 
-// resolveYtChannelId lives in chrome/background.js (not importable) — slice + eval with stubs.
+// resolveYtChannelId lives in background.js (not importable) — slice + eval with stubs.
 const src = bgSource()
 const a = src.indexOf('async function resolveYtChannelId')
 const b = src.indexOf('let twitchIdPersistTimer')

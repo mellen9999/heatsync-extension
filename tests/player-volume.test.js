@@ -1,9 +1,8 @@
 /**
  * Every channel remembers its own volume (src/content/player-volume.js), on the
  * native sites AND inside the player iframes heatsync.org and the chat link
- * embeds draw. ennortix: "i created a js script with chatgpt that overwrites the
- * value of the volume slider and I could separate channel in it with a default
- * volume".
+ * embeds draw. The ask: a volume the page remembers per channel, with a default, in place of a
+ * hand-made script that overwrites the slider.
  *
  * The core is held pure; the glue runs for real against happy-dom with a fake
  * <video> and an in-memory storage, including the race that makes this hard:

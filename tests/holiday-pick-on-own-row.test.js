@@ -1,8 +1,8 @@
 /**
  * "holiday emotes first": the santa picture you took on a word the room also has stays on YOUR row.
  *
- * 12-04: mellen tabbed `gachitip` in a merged tab, the composer drew the christmas copy, and after the
- * send his own line drew the room's plain one. The send was right (refs carried the pick); the row was
+ * 12-04: tabbing `gachitip` in a merged tab drew the christmas copy in the composer, and after the
+ * send the sender's own line drew the room's plain one. The send was right (refs carried the pick); the row was
  * not. A send to twitch + kick comes back once per platform: the first echo to ARRIVE is shown and
  * stamped with the send's picks, every later one is dropped as the dual-send duplicate and kept in the
  * buffer unstamped. The fold stands the EARLIEST leg (by the platform's own time) for the row, and when

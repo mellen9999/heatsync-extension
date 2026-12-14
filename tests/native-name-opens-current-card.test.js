@@ -9,7 +9,7 @@
  * unconditional router: ANY native name click dispatches the same
  * `hs-pcard-open` bridge event pcard-early.js uses for overlay names — no
  * more `#hs-mc-container` branch, no more `showCard` fallback. profile-
- * card.js's renderProfileCardView owns BOTH outcomes now: embedded in the
+ * profile-card.js's renderProfileCardView owns BOTH outcomes now: embedded in the
  * overlay's message pane when it's mounted (unchanged), or a floating mount
  * at the clicked name (`pcResolveMount`/`pcPositionFloating`/`pcFollowAnchor`)
  * when it isn't — the exact case the old card used to own. Mod actions on

@@ -1,6 +1,6 @@
 /**
  * Regression coverage for the trigger-less "bare word pops emote suggestions"
- * removal (mellen's product call — Tab-completion is the only bare-word
+ * removal (a product call — Tab-completion is the only bare-word
  * completion path now; the ':' and '@' popups are unchanged since typing a
  * sigil is an explicit request).
  *

@@ -7,11 +7,11 @@
  * HeatSync following feed (src/multichat/main.js, `m.type === 'feed-post'`
  * branch inside buildMessageDiv) — rendered the poster's name with a flat
  * `sanitizeColor(m.color)` and nothing else. Every other username surface
- * (sender row, inline @mention, reply-context bar — main.js ~10420/~10580/
- * ~10825) resolves a HeatSync name paint first and only falls back to plain
+ * (sender row, inline @mention, reply-context bar, all in
+ * main-messages.js) resolves a HeatSync name paint first and only falls back to plain
  * color when none is cached. The quote row was the one surface skipped.
  *
- * Fix: buildFeedQuoteUserLink (main.js, hoisted just above buildMessageDiv)
+ * Fix: buildFeedQuoteUserLink (main-tabs.js, hoisted out of buildMessageDiv)
  * is the same precedence every other surface uses — HeatSync paint (already-
  * resolved `hsPaint` object from hsPaintRender) wins, then a resolved 7TV
  * `paintStyle` string, then the plain per-post color — extracted as a pure

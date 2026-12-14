@@ -1,7 +1,7 @@
 /**
  * Host-less youtube refs get a chat embed card, not just an anchor.
  *
- * "[T]wollip: watch?v=Gz0fAz9n_Os Listening" rendered as a bare link: chats drop
+ * "[T]alice: watch?v=Gz0fAz9n_Os Listening" rendered as a bare link: chats drop
  * the domain constantly (platforms throttle links for non-subs), linkifyPartialLinks
  * already anchored it, but extractChatEmbed only ever matched `https?://…` — so
  * the only way to watch it was to leave chat. firstPartialYtUrl is the bridge,

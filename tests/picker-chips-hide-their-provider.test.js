@@ -1,4 +1,4 @@
-// mellen 12-06: unchecking hs in the emote picker's search still showed H emotes. The chips only gated the remote
+// 12-06: unchecking hs in the emote picker's search still showed H emotes. The chips only gated the remote
 // result buckets; the matches you already hold (the room's set, your inventory, your own uploads) were "always
 // included", so a held [H] emote stayed with hs off. A chip that is off now hides every tile of its provider,
 // local or remote, in any section. Native emotes (twitch/kick/youtube) have no chip and always show.

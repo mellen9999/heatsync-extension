@@ -2,9 +2,9 @@
 //
 // Observed in a live kripp tab: a single `!vanish` (a 1-second timeout) rendered
 // THREE rows —
-//     dongblob timed out for 1s
-//     dongblob has been timed out for 1s.      ← twitch's own NOTICE wording
-//     dongblob was permanently banned          ← false
+//     alice timed out for 1s
+//     alice has been timed out for 1s.         ← twitch's own NOTICE wording
+//     alice was permanently banned             ← false
 //
 // Three separate defects produced that, all guarded here at the source level
 // (these paths run in the service worker / host page and can't be imported):

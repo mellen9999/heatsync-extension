@@ -1,7 +1,7 @@
 /**
  * Your reply to a twitch chatter, sent to twitch and kick, shows as one row, the earliest leg standing. Kick's copy
  * lands first about half the time and carries no reply (the chatter is on twitch), so the row had no gray "@name"
- * line above it whenever kick stood (ennortix to wollip, 12-06). The twitch leg folded into the row lends the context
+ * line above it whenever kick stood (12-06). The twitch leg folded into the row lends the context
  * the standing copy lacks; view-level like the badges: a kick-only view draws kick's own copy as kick sent it.
  */
 import { afterAll, expect, test } from 'bun:test'

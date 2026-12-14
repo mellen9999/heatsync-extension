@@ -177,7 +177,7 @@ test('a live line never lands above a row already on screen', () => {
   expect(src).toMatch(/settledEnd &&\s*isLateLiveLine\(m, shownSpan\)/)
 })
 
-// Real shape: mellen's reply sent from another client. The live row that got
+// Real shape: a reply sent from another client. The live row that got
 // there first (native tap, or a copy that lost its tags) has no reply context;
 // the robotty/BG history copy of the same id carries it. Dropping the history
 // copy whole left the line plain forever.

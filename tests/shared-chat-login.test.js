@@ -2,7 +2,7 @@
  * D5: the shared-chat chip named nothing but 'shared' — the partner
  * channel's numeric room id was captured (irc.js/native-tap.js, see
  * tests/irc-parser.test.js + tests/native-tap-normalize.test.js) but never
- * resolved to a login. resolveTwitchLoginById() in chrome/background.js is
+ * resolved to a login. resolveTwitchLoginById() in background.js is
  * that resolver — same public GQL endpoint + in-memory LRU pattern as the
  * existing lookupTwitchUserId() (login → id), just the reverse direction.
  *

@@ -1,5 +1,5 @@
 // 12-06: nobody chose a language, and the browser's is one no person has read yet (german "reads really not so
-// good", mellen): the ext shows english. A chosen language is always honoured; an english browser fetches nothing.
+// good"): the ext shows english. A chosen language is always honoured; an english browser fetches nothing.
 // initI18n is carved from the real source and run against stubs, never re-implemented.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

@@ -1,5 +1,5 @@
 /**
- * A signed-out send files its picks with the server and waits a bounded time for the ticket. dongblob, 2026-12-08:
+ * A signed-out send files its picks with the server and waits a bounded time for the ticket. 2026-12-08:
  * the server answered a cold 7tv lookup in 554ms (201) but the ext had given up at 800ms, so the line went out plain
  * and the minted ticket was never read. The ask now outlives the wait: its late answer is the next line's ticket for
  * the same picks, and a repeat while it is in flight joins it.

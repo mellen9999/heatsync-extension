@@ -126,7 +126,7 @@ test('kick and youtube echoes are witnessed only when provably ours', () => {
   )
 })
 
-// dongblob, 2026-12-06: the ext held no session, every origin POST came back 401 (77 of them), his own screen said
+// 2026-12-06: the ext held no session, every origin POST came back 401 (77 of them), the sender's own screen said
 // [H] and the room saw plain twitch lines. A refused witness says so once, in the panels' own log-in words.
 test('a witness refused with 401 shows the log-in notice once, a different failure shows nothing', async () => {
   const toasts = []
@@ -183,7 +183,7 @@ test('signed out: no origin POST and no notice; the stamp stays local; not-yet-r
   }
 })
 
-// dongblob, 2026-12-07: signed out, his own screen wore [H] for lines the server never recorded. [H] means the
+// 2026-12-07: signed out, the sender's own screen wore [H] for lines the server never recorded. [H] means the
 // same to the sender as to everyone else: the server will record it.
 test('signed out: the own echo keeps its platform tag but still carries the send id for the fold', () => {
   const keep = globalThis.hsAuthToken

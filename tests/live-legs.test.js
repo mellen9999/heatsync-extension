@@ -1,5 +1,5 @@
 /**
- * One "went live" per streamer, not per platform (chrome/background.js).
+ * One "went live" per streamer, not per platform (background.js).
  *
  * The server merges a simulcast into one /api/live/following card and names its
  * primary by the biggest audience on every request, and it pushes twitch and

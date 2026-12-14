@@ -2,7 +2,7 @@
  * The key index must mirror the tab's rows, and a cache restore holds the older ones back to
  * mount in chunks (holdOlderRows), indexed already. The stall check reconciled against the
  * mounted rows only: between two chunks it read the held rows as strays, logged index_desync and
- * dropped their keys (seen on mellen's laptop 11-16: dom 200, idx 428). Runs the real
+ * dropped their keys (seen live 11-16: dom 200, idx 428). Runs the real
  * _reconcileMsgKeyIndex from src/multichat/main-messages.js in happy-dom.
  */
 import { afterEach, expect, test } from 'bun:test'

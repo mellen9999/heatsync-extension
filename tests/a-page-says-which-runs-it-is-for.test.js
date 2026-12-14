@@ -13,7 +13,7 @@
  *      person at a terminal asking a question, already reading the answer, and
  *      a red is their experiment's RESULT. On 2026-10-14 nightly-heap spooled
  *      five pages between 04:11 and 04:36 — five A/B iterations of one
- *      investigation on `claude/yt-hang`, nothing in the extension changed,
+ *      investigation on a scratch branch, nothing in the extension changed,
  *      and the fifth arrived while a responder worked the first. ci.yml has
  *      carried the right guard (`github.ref == 'refs/heads/main'`) since it
  *      was written; nightly-heap shipped without one.

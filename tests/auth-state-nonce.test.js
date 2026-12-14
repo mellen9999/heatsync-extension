@@ -1,5 +1,5 @@
 // Regression guard for the set_auth_token identity-fixation defense in
-// chrome/background.js. background.js is copied verbatim (COPY_FILES) and
+// background.js. background.js is generated from src/background/* and
 // registers chrome.runtime.onMessage at top level, so it can't be imported
 // (same constraint as background-helpers.test.js) — assert on source instead.
 //

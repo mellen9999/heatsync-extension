@@ -1,7 +1,7 @@
 /**
  * Your own kick leg folds by kick's message id, never by guessing from words.
  *
- * 11-29: mellen (twitch `mellen`, kick `mellenpvp`) sent to a merged twitch+kick tab and every line drew
+ * 11-29: a viewer with different twitch and kick names sent to a merged twitch+kick tab and every line drew
  * twice. Kick answers our POST with the posted message's id and sender; the extension stamps that id
  * with the send's id at once, so the kick echo folds exactly whenever it lands and under whatever name,
  * and the kick login is learned from that answer, nowhere else. An unknown self name never lets a

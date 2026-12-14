@@ -9,7 +9,7 @@
  *   - let a stub override a same-name 7TV/BTTV entry (heatsync-set-wins
  *     precedence — otherwise a filtered emote leaks via the provider image)
  *
- * Source-slice harness: the loop is extracted from chrome/background.js via
+ * Source-slice harness: the loop is extracted from background.js via
  * markers and evaluated with an injected `collected` — marker drift fails
  * loudly, mirroring tests/background-helpers.test.js.
  */

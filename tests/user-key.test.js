@@ -121,7 +121,7 @@ test('cosmetics: platform-scoped keys keep twitch alice and kick alice independe
 })
 
 test('cosmetics: mention/reply paint lookup resolves to the mentioning platform, not a same-name stranger', () => {
-  // Mirrors main.js highlightMentionsInHtml / replyUid: resolve a bare @name
+  // Mirrors highlightMentionsInHtml (main-messages.js) / replyUid: resolve a bare @name
   // against the CURRENT message's platform, never a bare cross-platform key.
   const knownUserIds = new Map([
     [userKey('alice', 'twitch'), '111'],

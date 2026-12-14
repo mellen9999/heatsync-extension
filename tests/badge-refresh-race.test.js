@@ -5,7 +5,7 @@
  *
  * Root cause (confirmed by reading, not guessed): a channel's history/backfill
  * renders as soon as join()'s BG history round-trip resolves (src/multichat/
- * irc.js ~626-695) — that's served from the background service worker's
+ * irc.js) — that's served from the background service worker's
  * in-memory cache, so it's reliably fast (tens of ms). The badge maps it
  * needs are populated by real network fetches that are reliably SLOWER:
  *   - fetchGlobalBadges()       (twitch-api.js) — mod/vip/broadcaster/etc.

@@ -1,6 +1,6 @@
 /**
  * A catalog emote (found in 7tv, bttv or ffz search, in no room's set) puts its ref on the line however it got
- * into the box, and the sender's own row draws it. dongblob, 2026-12-08: three catalog lines (a bttv pair and a
+ * into the box, and the sender's own row draws it. 2026-12-08: a viewer's three catalog lines (a bttv pair and a
  * 7tv one) reached nl_kripp as plain words and filed no ref.
  *
  * Every entry is the REAL code over the server's real answer shape: the catalog page (catalog-search.js) reads the

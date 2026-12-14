@@ -154,7 +154,7 @@ async function readyLegsForSend(ch, joined, answered = '') {
   sendProbing = true
   try {
     await seedUnlinkedLegs(ask, legLoggedOut, legLoggedIn)
-    if ((await probeUnlinkedLegs(legLoggedIn)) || ask.length) updateSendTag()
+    if ((await probeUnlinkedLegs(legLoggedIn)) || ask.length) updateSendStrip()
   } finally {
     sendProbing = false
   }
@@ -214,7 +214,7 @@ function quietUnlinkedLeg(leg, result, tab, asked = true) {
       HsNotifs.emit(`leg-unlinked-${p}`, { tab })
     } catch (_) {}
   })
-  updateSendTag()
+  updateSendStrip()
   return true
 }
 

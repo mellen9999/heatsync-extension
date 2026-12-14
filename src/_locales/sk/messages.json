@@ -8030,14 +8030,6 @@
       }
     }
   },
-  "mc_send_many": {
-    "message": "$COUNT$ kanály",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_send_reply_only": {
     "message": "odpoveď ide len do $CHANNEL$",
     "placeholders": {

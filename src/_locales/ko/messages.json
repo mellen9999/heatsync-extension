@@ -8030,14 +8030,6 @@
       }
     }
   },
-  "mc_send_many": {
-    "message": "채널 $COUNT$개",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_send_reply_only": {
     "message": "답장은 $CHANNEL$에만 갑니다",
     "placeholders": {

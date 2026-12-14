@@ -107,7 +107,7 @@ function rig(o = {}) {
     markLegFailed: () => {},
     confirmPending: () => {},
     updateInputPlaceholder: () => {},
-    updateSendTag: () => {},
+    updateSendStrip: () => {},
     HsNotifs: { emit: (type) => calls.notifs.push(type) },
     setTimeout: () => {},
     replyState: null,

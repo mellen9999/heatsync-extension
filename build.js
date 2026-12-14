@@ -939,7 +939,6 @@ const MULTICHAT_MODULES = [
   'kick-native-tap.js',
   'send-targets.js',
   'tab-legs.js',
-  'send-tag.js',
   'send-strip.js',
   'edit-legs.js',
   'leg-unlinked.js',

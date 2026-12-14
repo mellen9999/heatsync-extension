@@ -8030,14 +8030,6 @@
       }
     }
   },
-  "mc_send_many": {
-    "message": "$COUNT$ csatorna",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_send_reply_only": {
     "message": "a válasz csak ide megy: $CHANNEL$",
     "placeholders": {

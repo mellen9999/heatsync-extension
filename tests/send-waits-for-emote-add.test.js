@@ -76,7 +76,7 @@ function rig(autoAdds) {
     isUnlinkedResult: () => false,
     noteLegUnlinked: () => {},
     quietUnlinkedLeg: () => false,
-    updateSendTag: () => {},
+    updateSendStrip: () => {},
     chatLockFor: () => null,
     chatLockHoldsSend: () => false,
     chatLockLabel: () => '',

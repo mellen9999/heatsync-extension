@@ -8030,14 +8030,6 @@
       }
     }
   },
-  "mc_send_many": {
-    "message": "$COUNT$ kanaler",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_send_reply_only": {
     "message": "svaret går bara till $CHANNEL$",
     "placeholders": {

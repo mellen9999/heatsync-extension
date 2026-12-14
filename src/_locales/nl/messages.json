@@ -8030,14 +8030,6 @@
       }
     }
   },
-  "mc_send_many": {
-    "message": "$COUNT$ kanalen",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_send_reply_only": {
     "message": "antwoord gaat alleen naar $CHANNEL$",
     "placeholders": {

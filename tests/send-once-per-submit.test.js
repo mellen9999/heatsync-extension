@@ -102,7 +102,7 @@ function rig({
     config: { channels: [channel] },
     getLiveChannel: () => null,
     hostPlatform: 'twitch',
-    updateSendTag: () => {},
+    updateSendStrip: () => {},
     safeSendMessage: async () => ({ loggedIn: false }),
     getTwitchLoginAsync: async () => ({ loggedIn: false }),
     getTwitchAuthToken: () => null,

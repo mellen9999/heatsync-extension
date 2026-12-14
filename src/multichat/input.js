@@ -1264,8 +1264,7 @@ function createInputBar() {
     : `<input type="text" id="hs-mc-input" placeholder="${t('mc_input_send_message')}" autocomplete="off" spellcheck="${hsSpellcheckOn()}">`
 
   bar.innerHTML = `
-    <div id="hs-mc-send-strip" hidden></div>
-    <span id="hs-mc-send-tag" hidden></span>
+    <span id="hs-mc-send-strip" hidden></span>
     ${inputHtml}
     <input type="file" id="hs-mc-attach-input" accept="image/*,video/*" hidden>
     <button id="hs-mc-attach-btn" type="button" title="${t('mc_input_attach')}" aria-label="${t('mc_input_attach')}">+</button>
@@ -3402,7 +3401,7 @@ function _composerLoginHint() {
 }
 
 function updateInputPlaceholder() {
-  updateSendTag()
+  updateSendStrip()
   const input = document.getElementById('hs-mc-input')
   if (!input) return
 
@@ -8971,7 +8970,7 @@ async function sendMessage(retry) {
     noteLegUnlinked(defaultLeg, targetChannel)
     const ytKnown = isLiveYt || !!currentYoutubeVideoId(ytUrl)
     const next = nextHandoffLeg(joinedLegs, defaultLeg, ytKnown, liveLegsOf(ch))
-    updateSendTag()
+    updateSendStrip()
     if (!next) return false
     const repliedHere = !!reply && replyLegOf(reply) === defaultLeg
     confirmPending(_synthId) // this attempt's wait ends; the next leg registers its own under the same send id

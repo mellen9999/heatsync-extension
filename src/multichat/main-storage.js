@@ -154,7 +154,7 @@ let _saveConfigChain = Promise.resolve()
 function saveConfig() {
   _channelLookup = null
   reconcileLegs() // a tab's extra channels follow the list (tab-legs.js)
-  if (typeof updateSendTag === 'function') updateSendTag()
+  if (typeof updateSendStrip === 'function') updateSendStrip()
   // Notify any open UI (profile card, etc.) that channel list may have changed
   try {
     document.dispatchEvent(new CustomEvent('hs-channels-changed'))

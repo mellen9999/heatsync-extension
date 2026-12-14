@@ -9,11 +9,11 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from '.
  *
  *   bun run build.js chrome --minify && bun -e "import {tabLegsCheck} from './scripts/render/tab-legs'; await tabLegsCheck(); process.exit(0)"
  *
- *  1. BOTH CHANNELS ARE JOINED, and the tab names them: "+1" on the tab, one chip per channel above the box, each
- *     wearing the tile of its rows ([T1] [T2]), the first on and the second dim.
+ *  1. BOTH CHANNELS ARE JOINED, and the tab names them: "+1" on the tab, one chip per channel at the box's left
+ *     edge on its own line, each wearing the tile of its rows ([T1] [T2]) and no name, the first on and the second dim.
  *  2. A ROW WEARS ITS CHANNEL'S TILE: a line from each channel reads [T1] / [T2].
  *  3. THE DEFAULT TARGET IS THE PRIMARY ALONE: a line typed goes to the first channel only, and the box says so.
- *  4. A CHIP SWITCHES A CHANNEL ON: "2 channels" in yellow, the box says "send to 2: a, b", one line goes to each.
+ *  4. A CHIP SWITCHES A CHANNEL ON: the second chip lights, the box says "send to 2: a, b", one line goes to each.
  *  5. A REPLY GOES TO THE CHANNEL OF THE LINE IT ANSWERS, alone: the box says "reply to @bob in side", every chip is
  *     held, and exactly one line leaves, on that channel.
  *
@@ -87,10 +87,15 @@ export async function tabLegsCheck() {
             text: (b.textContent || '').trim(),
             on: b.classList.contains('is-on'),
             locked: b.classList.contains('is-locked'),
-            tile: b.querySelector('.hs-mc-send-tile')?.textContent || '',
+            tile: (b.textContent || '').trim(),
+            title: (b as HTMLElement).title,
           })),
-          note: host.querySelector('.hs-mc-send-note')?.textContent || '',
-          many: !!host.querySelector('.hs-mc-send-note.is-many'),
+          // the chips sit on the box's own line: level with it, left of it, no row above
+          line: (() => {
+            const c = host.getBoundingClientRect()
+            const i = document.getElementById('hs-mc-input')!.getBoundingClientRect()
+            return { left: c.right <= i.left + 1, level: c.top >= i.top - 1 && c.bottom <= i.bottom + 1, h: Math.round(c.height) }
+          })(),
           tab: [...document.querySelectorAll('#hs-mc-tabbar [data-tab]')].map((t) => (t.textContent || '').trim()),
           placeholder:
             (document.getElementById('hs-mc-input') as any)?.dataset.placeholder ||
@@ -102,10 +107,12 @@ export async function tabLegsCheck() {
     let s = await strip()
     if (s.chips.map((x) => x.tile).join() !== '[T1],[T2]') fail(`the chips should wear [T1] [T2]: ${JSON.stringify(s.chips)}`)
     if (s.chips.map((x) => x.on).join() !== 'true,false') fail(`only the first channel starts on: ${JSON.stringify(s.chips)}`)
-    if (!s.chips[0].text.includes(A) || !s.chips[1].text.includes(B)) fail(`chips name their channels: ${JSON.stringify(s.chips)}`)
+    if (s.chips.some((x) => x.text.includes(A) || x.text.includes(B))) fail(`chips carry no names: ${JSON.stringify(s.chips)}`)
+    if (!s.chips[1].title.includes(`twitch:${B}`)) fail(`a chip's title names its channel: ${JSON.stringify(s.chips)}`)
+    if (!s.line.left || !s.line.level) fail(`the chips sit left of the box, on its line: ${JSON.stringify(s.line)}`)
     if (!s.tab.some((t) => /\+1/.test(t))) fail(`the tab title should carry +1: ${JSON.stringify(s.tab)}`)
-    if (s.tag) fail('the [TKY] tag shows beside the strip: one place says where a line goes')
-    ok('the strip shows [T1] on, [T2] dim; the tab reads +1; the old tag steps aside')
+    if (s.tag) fail('the [TKY] tag shows beside the chips: one place says where a line goes')
+    ok('the chips show [T1] on, [T2] dim, no names, on the box line; the tab reads +1')
 
     // ── 2. rows wear their channel's tile ──────────────────────────────────
     push(`@display-name=bob;color=#00FFFF;user-id=900;id=a-1 :bob!b@b.tmi.twitch.tv PRIVMSG #${A} :hello from main\r\n`)
@@ -144,10 +151,9 @@ export async function tabLegsCheck() {
     await p.click(`#hs-mc-send-strip .hs-mc-send-chip:nth-of-type(2)`)
     await until(p, async () => (await strip()).chips[1]?.on === true)
     s = await strip()
-    if (s.note !== '2 channels' || !s.many) fail(`two on: the note says "2 channels" in yellow: ${JSON.stringify(s)}`)
+    if (s.chips.map((x) => x.on).join() !== 'true,true') fail(`two on: both chips lit: ${JSON.stringify(s.chips)}`)
     if (!/2: mainroom, sideroom/.test(s.placeholder)) fail(`the box names both: ${JSON.stringify(s.placeholder)}`)
-    const yellow = await p.evaluate(() => getComputedStyle(document.querySelector('.hs-mc-send-note.is-many')!).color)
-    ok(`a chip turns a channel on: "${s.note}", the box reads ${JSON.stringify(s.placeholder)} (note colour ${yellow})`)
+    ok(`a chip turns a channel on: both lit, the box reads ${JSON.stringify(s.placeholder)}`)
     await p.screenshot({ path: `${OUT}/legs-2-two-on.png` }).catch(() => {})
     const before2 = privmsgs().length
     await p.click('#hs-mc-input')

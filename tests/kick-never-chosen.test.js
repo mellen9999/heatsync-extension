@@ -13,7 +13,7 @@ function load({ twitchToken = true } = {}) {
   const emitted = []
   const m = new Function(
     'HsNotifs',
-    'updateSendTag',
+    'updateSendStrip',
     'getTwitchAuthToken',
     `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, legsSkipFor, legWasAsked, seedUnlinkedLegs, quietUnlinkedLeg }`,
   )(

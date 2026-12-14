@@ -2012,7 +2012,7 @@ async function init() {
   window.addEventListener(
     'focus',
     () => {
-      probeUnlinkedLegs(legLoggedIn, 2000).then((back) => back && updateSendTag())
+      probeUnlinkedLegs(legLoggedIn, 2000).then((back) => back && updateSendStrip())
       forgetYtNameIfSignedOut()
     },
     { signal: mcSignal },

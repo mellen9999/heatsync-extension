@@ -1,0 +1,190 @@
+// Where a line goes is shown ONE way: a square `[T] [K] [Y]` chip per leg at the composer's left edge, on the box's own
+// line (the desktop app's chips), for every tab whose send has two or more legs (several channels, or one channel on
+// several platforms). On = reverse video in the platform's colour, off = dim, the weight never changes. A click switches
+// that leg for this tab and saves it (the same sendTargets the edit-channel form writes); an untouched tab sends to one
+// leg; the last leg on cannot be turned off; the box keeps focus (mousedown and pointerdown are not let through). No
+// channel names in the chips: each one's title has the full words. There is no separate letters tag and no row above
+// the box. send-strip.js runs against send-targets.js and tab-legs.js, never re-implemented.
+import { afterEach, describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { Window } from 'happy-dom'
+
+const ml = (...p) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', ...p), 'utf8')
+const BAR = ml('input.js')
+const CSS = ml('styles', '11-input-composer.css')
+
+let win
+let saved
+let cfg
+let toasts
+function rig(channel, { skip = new Set(), reply = null } = {}) {
+  win = new Window()
+  const d = win.document
+  d.body.innerHTML = '<span id="hs-mc-send-strip" hidden></span>'
+  cfg = { channels: [channel] }
+  saved = 0
+  toasts = []
+  const make = new Function(
+    'hsTabLegs',
+    'document',
+    'config',
+    'currentTab',
+    'quoteState',
+    'replyState',
+    't',
+    'legsSkipFor',
+    'saveConfig',
+    'updateInputPlaceholder',
+    'showToast',
+    'HsNotifs',
+    `${ml('send-targets.js')}\n${ml('tab-legs.js')}\n${ml('send-strip.js')}\nreturn { updateSendStrip, sendStripPlaceholder, sendStripKey, sendStripTab }`,
+  )
+  const api = make(
+    globalThis.hsTabLegs,
+    d,
+    cfg,
+    channel.id,
+    null,
+    reply,
+    (k, a) => (a ? `${k}:${a.join(',')}` : k),
+    () => skip,
+    () => {
+      saved++
+    },
+    () => api.updateSendStrip(),
+    (m) => toasts.push(m),
+    { emit: () => {} },
+  )
+  api.updateSendStrip()
+  const host = d.getElementById('hs-mc-send-strip')
+  const chip = (leg) => host.querySelector(`[data-leg="${leg}"]`)
+  const click = (leg) => chip(leg).dispatchEvent(new win.MouseEvent('click', { bubbles: true }))
+  const text = () =>
+    [...host.children].map((b) => `${b.textContent}${b.classList.contains('is-on') ? '*' : ''}`).join(' ')
+  return { host, chip, click, text, api }
+}
+
+const TKY = { id: 'c', twitch: 'c', kick: 'ck', youtube: 'https://www.youtube.com/@c' }
+afterEach(() => win?.close())
+
+describe('the chips are the switch', () => {
+  test('an untouched tab sends to one leg: [T]* [K] [Y], twitch only', () => {
+    expect(rig({ ...TKY }).text()).toBe('[T]* [K] [Y]')
+  })
+
+  test('a tab of one channel on twitch + kick (no extras) gets the same chips, no letters tag', () => {
+    const r = rig({ id: 'c', twitch: 'c', kick: 'c' })
+    expect(r.text()).toBe('[T]* [K]')
+    expect(win.document.getElementById('hs-mc-send-tag')).toBeNull()
+    expect(BAR).not.toContain('hs-mc-send-tag')
+    expect(BAR).toContain('id="hs-mc-send-strip"')
+  })
+
+  test('a click on K adds kick (twitch stays), then Y; the first click writes every leg out and saves', () => {
+    const r = rig({ ...TKY })
+    r.click('kick')
+    expect(r.text()).toBe('[T]* [K]* [Y]')
+    expect(cfg.channels[0].sendTargets).toEqual({ twitch: true, kick: true, youtube: false })
+    expect(saved).toBe(1)
+    r.click('youtube')
+    expect(r.text()).toBe('[T]* [K]* [Y]*')
+    expect(cfg.channels[0].sendTargets).toEqual({ twitch: true, kick: true, youtube: true })
+    r.click('youtube')
+    expect(r.text()).toBe('[T]* [K]* [Y]')
+    expect(saved).toBe(3)
+  })
+
+  test('the last leg on stays on: it says so, nothing changes, nothing saved', () => {
+    const r = rig({ ...TKY })
+    r.click('twitch')
+    expect(r.text()).toBe('[T]* [K] [Y]')
+    expect(saved).toBe(0)
+    expect(toasts).toEqual(['mc_send_one_stays'])
+  })
+
+  test('a hand-set tab keeps what it has: youtube stays on where it was chosen', () => {
+    expect(rig({ ...TKY, sendTargets: { twitch: true, kick: false, youtube: true } }).text()).toBe('[T]* [K] [Y]*')
+  })
+
+  test('a tab with one platform and no extras shows no chips', () => {
+    const r = rig({ id: 'c', twitch: 'c' })
+    expect(r.host.hidden).toBe(true)
+    expect(r.api.sendStripPlaceholder(cfg.channels[0])).toBe('')
+  })
+
+  test('two twitch channels wear [T1] [T2]; the second is off until chosen', () => {
+    expect(rig({ id: 'c', twitch: 'a', more: [{ twitch: 'b' }] }).text()).toBe('[T1]* [T2]')
+  })
+
+  test('the box keeps focus: mousedown and pointerdown on a chip are held back', () => {
+    const r = rig({ ...TKY })
+    for (const type of ['mousedown', 'pointerdown']) {
+      const e = new win.Event(type, { bubbles: true, cancelable: true })
+      r.chip('kick').dispatchEvent(e)
+      expect(e.defaultPrevented).toBe(true)
+    }
+  })
+
+  test('a channel you are not linked on asks to be linked, and never switches', () => {
+    const r = rig({ ...TKY }, { skip: new Set(['kick']) })
+    expect(r.chip('kick').classList.contains('is-unlinked')).toBe(true)
+    r.click('kick')
+    expect(saved).toBe(0)
+  })
+})
+
+describe('the chips carry the words, not names', () => {
+  test('a chip is its tile and nothing else; its title and aria-label are the full words, platform:channel and the key', () => {
+    const r = rig({ ...TKY })
+    expect(r.host.textContent).toBe('[T][K][Y]')
+    expect(r.chip('twitch').title).toBe('mc_send_chip_only:twitch:c')
+    expect(r.chip('kick').title).toBe('mc_send_chip_off:kick:ck,2')
+    expect(r.chip('kick').getAttribute('aria-label')).toBe(r.chip('kick').title)
+    r.click('kick')
+    expect(r.chip('kick').title).toBe('mc_send_chip_on:kick:ck,2')
+  })
+
+  test("the platform class is the rows' own (hs-mc-pb-twitch, -kick, -yt)", () => {
+    const r = rig({ ...TKY })
+    expect([...r.host.children].map((b) => b.className.match(/hs-mc-pb-\w+/)[0])).toEqual([
+      'hs-mc-pb-twitch',
+      'hs-mc-pb-kick',
+      'hs-mc-pb-yt',
+    ])
+  })
+
+  test('the box says where the line goes', () => {
+    const r = rig({ ...TKY })
+    expect(r.api.sendStripPlaceholder(cfg.channels[0])).toBe('mc_ph_send_to:c')
+    r.click('kick')
+    expect(r.api.sendStripPlaceholder(cfg.channels[0])).toBe('mc_ph_send_to_many:2,c, ck')
+  })
+
+  test('alt+shift+2 switches the second chip, from the box or a chip', () => {
+    const r = rig({ ...TKY })
+    const e = { altKey: true, shiftKey: true, ctrlKey: false, metaKey: false, isComposing: false, code: 'Digit2' }
+    expect(r.api.sendStripKey(e)).toBe(true)
+    expect(r.text()).toBe('[T]* [K]* [Y]')
+  })
+})
+
+describe('the chips cost no row', () => {
+  test('the chips sit in the bar before the box: no row of their own, no letters tag', () => {
+    expect(BAR.indexOf('id="hs-mc-send-strip"')).toBeLessThan(BAR.indexOf('${inputHtml}'))
+    expect(BAR).not.toMatch(/hs-mc-send-(tag|lead|note)/)
+  })
+
+  test('one line that scrolls in its own span when six do not fit, square, 13px, never bold', () => {
+    const rule = CSS.match(/#hs-mc-send-strip \{[^}]*\}/)[0]
+    expect(rule).not.toMatch(/flex-wrap|flex: 1 0 100%/)
+    expect(rule).toMatch(/overflow-x: auto/)
+    expect(rule).toMatch(/font-size: 13px/)
+    expect(CSS).not.toMatch(/\.hs-mc-send-(lead|note)|#hs-mc-send-tag/)
+    const chips = CSS.split('\n')
+      .filter((l) => /\.hs-mc-send-chip/.test(l))
+      .join('\n')
+    expect(chips).not.toMatch(/font-weight|border-radius: [1-9]/)
+    expect(chips).toMatch(/\.hs-mc-send-chip\.is-on \{ background: var\(--chip\); color: var\(--hs-bg\); \}/)
+  })
+})

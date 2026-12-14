@@ -8050,14 +8050,6 @@
       }
     }
   },
-  "mc_send_many": {
-    "message": "$COUNT$ channels",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_send_reply_only": {
     "message": "reply goes only to $CHANNEL$",
     "placeholders": {

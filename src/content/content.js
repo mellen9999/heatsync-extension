@@ -1097,6 +1097,8 @@
     // detector when we have a direct cache hit.
     const direct = cachedAllEmotes?.get(name)
     if (direct) return isZeroWidthEmote(name, direct, cachedAllEmotes)
+    // an overlay only the catalog has, completed by the box's hook, which said so on the bridge
+    if (document.getElementById('heatsync-emote-bridge')?.dataset.overlayNames?.split(' ').includes(name)) return true
     // ends-with-0 convention: "rain0" → "rain" is the base, this is overlay. Only when the base is KNOWN: a name
     // nothing has cached yet is not known, so a real "test0" is never pulled back over the emote before it.
     return name.endsWith('0') && name.length > 1 && !!cachedAllEmotes?.has(name.slice(0, -1))

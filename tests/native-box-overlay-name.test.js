@@ -25,9 +25,10 @@ const cut = (from, to) => {
 const SETS = cut('  const HS_KNOWN_OVERLAY_NAMES', '  function applyInputModifiersToAllEditors')
 const ZW = cut('  function isZeroWidthEmote(', '  // Post-process message to stack overlay emotes')
 
-const make = (names, extra = {}) => {
+const make = (names, extra = {}, marked = '') => {
   const all = new Map(names.map((n) => [n, { name: n, ...extra[n] }]))
-  return new Function('cachedAllEmotes', `${ZW}\n${SETS}\nreturn _hsIsLikelyOverlayName`)(all)
+  const document = { getElementById: () => ({ dataset: { overlayNames: marked } }) }
+  return new Function('cachedAllEmotes', 'document', `${ZW}\n${SETS}\nreturn _hsIsLikelyOverlayName`)(all, document)
 }
 
 describe('the native box reads a word as an overlay by the law, not by its last character', () => {
@@ -46,6 +47,13 @@ describe('the native box reads a word as an overlay by the law, not by its last 
   })
   test('a real zero-width test0 is an overlay by its own flag', () => {
     expect(make(['test0'], { test0: { zeroWidth: true } })('test0')).toBe(true)
+  })
+  test('an overlay only the catalog has, which the hook completed and marked, is an overlay with its base uncached', () => {
+    expect(make([], {}, 'Zork0 other0')('Zork0')).toBe(true)
+    expect(make([], {}, 'other0')('Zork0')).toBe(false)
+  })
+  test('a real cached test0 stays standalone even if a name was marked', () => {
+    expect(make(['test0'], {}, 'test0')('test0')).toBe(false)
   })
   test('the known overlay names stay overlays', () => {
     expect(make([])('RainTime')).toBe(true)
@@ -120,5 +128,37 @@ describe('a chat line holding a real test0 beside a real test', () => {
     expect(line('Kappa test0', [...room, 'Kappa'])).toEqual(['Kappa', 'test0']))
   test('before the cache has test0 the word reads as the overlay of test (the law: nothing is named so yet)', () => {
     expect(line('Kappa test0', ['test', 'Kappa'])).toEqual(['Kappa', 'test+'])
+  })
+})
+
+// the hook's side: completing a catalog-only overlay writes its name on the bridge, a real emote or a plain one does not
+describe('the hook marks a catalog-only overlay it completed', () => {
+  const HOOK = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'autocomplete-hook.js'), 'utf8')
+  const a = HOOK.indexOf('  const _remoteCompletions = new Map()')
+  const b = HOOK.indexOf('  function flushRemoteCompletionsOnSend')
+  const make2 = () => {
+    const bridge = { dataset: {} }
+    const document = { getElementById: () => bridge }
+    const track = new Function('document', `${HOOK.slice(a, b)}\nreturn trackRemoteCompletion`)(document)
+    return { bridge, track }
+  }
+  const m = (name, zeroWidth) => ({
+    name,
+    url: 'https://cdn.7tv.app/emote/x/1x.webp',
+    remote: true,
+    source: '7tv',
+    zeroWidth,
+  })
+  test('a zero-width catalog completion is marked, once, newest last', () => {
+    const { bridge, track } = make2()
+    track(m('Zork0', true))
+    track(m('Mog0', true))
+    track(m('Zork0', true))
+    expect(bridge.dataset.overlayNames).toBe('Mog0 Zork0')
+  })
+  test('a plain catalog emote is not marked', () => {
+    const { bridge, track } = make2()
+    track(m('test0', false))
+    expect(bridge.dataset.overlayNames).toBeUndefined()
   })
 })

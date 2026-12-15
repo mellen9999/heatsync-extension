@@ -1324,6 +1324,13 @@
     if (!m?.remote || !m.name || !m.url || m.source !== '7tv') return
     _remoteCompletions.delete(m.name)
     _remoteCompletions.set(m.name, { url: m.url, source: m.source, zeroWidth: !!m.zeroWidth })
+    // an overlay the catalog alone has: the box's preview pass (content.js) cannot know it from the cache, so the
+    // name it was completed under rides the bridge and the preview draws it over the emote before it
+    const bridge = m.zeroWidth && document.getElementById('heatsync-emote-bridge')
+    if (bridge) {
+      const names = (bridge.dataset.overlayNames || '').split(' ').filter((n) => n && n !== m.name)
+      bridge.dataset.overlayNames = [...names, m.name].slice(-50).join(' ')
+    }
     while (_remoteCompletions.size > REMOTE_COMPLETION_CAP) {
       _remoteCompletions.delete(_remoteCompletions.keys().next().value)
     }

@@ -722,15 +722,8 @@
     // `Base0` + Tab where only the catalog has Base: it is asked for the word without its 0 too (once, beside
     // the search); an emote named exactly that is offered as `Base0`, a zero-width emote like any 7tv `name0`
     const baseWord = search.length > 2 && search.endsWith('0') ? search.slice(0, -1) : ''
-    const baseAsk =
-      baseWord &&
-      !(
-        /** @type {any[]} */ (cycleState.matches).some(
-          (m) => (m.nameLower || m.name?.toLowerCase()) === search.toLowerCase(),
-        )
-      )
-        ? askRemoteCatalog(baseWord)
-        : null
+    const isSearch = (m) => (m.nameLower || m.name?.toLowerCase()) === search.toLowerCase()
+    const baseAsk = baseWord && !cycleState.matches.some(isSearch) ? askRemoteCatalog(baseWord) : null
     // Chase: an all-duplicate page is not the end of the catalog — keep paging
     // a bounded number of times until something NEW appears or 7TV runs dry.
     let add = []

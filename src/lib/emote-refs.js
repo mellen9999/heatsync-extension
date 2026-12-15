@@ -107,7 +107,7 @@ export function refOf(e) {
 }
 
 /**
- * @param {{name?:string,url?:string,provider?:string,id?:string,animated?:boolean,zeroWidth?:boolean,width?:number,height?:number}} emote
+ * @param {{name?:string,url?:string,provider?:string,id?:string,animated?:boolean,zeroWidth?:boolean,overlayOf?:string,width?:number,height?:number}} emote
  *        a catalog search result the user completed via Tab or clicked in the picker
  * @param {object} [owner] the box it was picked into
  */

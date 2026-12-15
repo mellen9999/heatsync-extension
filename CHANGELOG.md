@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.211] — 2026-12-15
+
+### fixed
+- **an offline kick channel reads offline again** — kick started drawing an invisible ad player on offline channels, and the live dot took it for the stream. the dot now asks whether anyone can see the video. chrome, edge and firefox.
+
+### added
+- **tap a setting's dotted label on a touch screen to read what it does** — the explanation opens in the row; a second tap hides it. the hover tooltip stays for a mouse.
+
 ## [1.7.210] — 2026-12-14
 
 ### fixed

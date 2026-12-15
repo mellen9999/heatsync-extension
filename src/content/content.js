@@ -1097,9 +1097,9 @@
     // detector when we have a direct cache hit.
     const direct = cachedAllEmotes?.get(name)
     if (direct) return isZeroWidthEmote(name, direct, cachedAllEmotes)
-    // ends-with-0 convention: "rain0" → "rain" is the base, this is overlay.
-    if (name.endsWith('0') && name.length > 1) return true
-    return false
+    // ends-with-0 convention: "rain0" → "rain" is the base, this is overlay. Only when the base is KNOWN: a name
+    // nothing has cached yet is not known, so a real "test0" is never pulled back over the emote before it.
+    return name.endsWith('0') && name.length > 1 && !!cachedAllEmotes?.has(name.slice(0, -1))
   }
   function applyInputModifiersToAllEditors() {
     document.querySelectorAll(HS_INPUT_EDITOR_SELECTOR).forEach(applyInputModifierPreview)

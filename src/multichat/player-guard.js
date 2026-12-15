@@ -49,13 +49,18 @@ function playerEl() {
 }
 
 /**
- * The first <video> the page draws. Not the first in the DOM: kick keeps hidden ones (its ad
- * player even on an offline channel, and the pages it hid on in-page nav), and the panel's own
- * media embeds are videos too.
+ * The first <video> the page draws, and shows. Not the first in the DOM: kick keeps hidden ones
+ * (the pages it hid on in-page nav), and the panel's own media embeds are videos too. Kick's ad
+ * player is the case a box alone misses: it is hidden with display:none on a live channel, but on
+ * an offline one (from 12-14) it is drawn at the channel's banner height inside an opacity-0
+ * overlay, so it has a box and nobody sees it. Seen = the browser's own answer: rendered, and no
+ * fully transparent ancestor. Not visibility:hidden: kick keeps its real player at that for the
+ * first ~0.7s of a page, and it still counts as the page's player. Not "has a source" either: the
+ * real player is the same empty shell until the stream attaches.
  */
 function shownVideo() {
   for (const v of document.querySelectorAll('video'))
-    if (v.getClientRects().length && !v.closest('#hs-mc-container')) return v
+    if (!v.closest('#hs-mc-container') && v.checkVisibility({ checkOpacity: true })) return v
   return null
 }
 

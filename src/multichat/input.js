@@ -5401,8 +5401,9 @@ function insertCompletionWysiwyg(match) {
   // the chip a Tab step draws: the match's own picture, marked as the step being cycled
   const cyclingImg = () => {
     const img = document.createElement('img')
-    img.src = stepSrc
     img.alt = match.name
+    // the name stands in until the picture can paint: a held Tab outruns a slow search result's download
+    hsPictureReady.pictureWhenReady(img, stepSrc)
     img.dataset.emoteName = match.name
     img.className = 'hs-input-emote hs-cycling-emote'
     img.draggable = false
@@ -5483,8 +5484,8 @@ function insertCompletionWysiwyg(match) {
       // so every narrower emote Tab landed on sat in the wide one's blank space.
       // Drop the pin and let the new image snap its own once it loads.
       existingEmote.style.removeProperty('width')
-      existingEmote.src = stepSrc
       existingEmote.alt = match.name
+      hsPictureReady.pictureWhenReady(existingEmote, stepSrc)
       existingEmote.dataset.emoteName = match.name
       hsAttachInputEmoteSnap(existingEmote)
       _applyInputBlock(existingEmote)

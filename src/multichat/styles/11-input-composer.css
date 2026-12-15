@@ -164,6 +164,8 @@
          visible here as in any chat row, and the old white-bg drop-shadow halo
          would be invisible on black. */
     }
+    /* a chip whose picture is still downloading: its name is drawn behind it (src/lib/picture-ready.js), centred in the line */
+    #hs-mc-input .hs-input-emote[data-pending] { background-position: 0 50%; }
     /* WYSIWYG zero-width / overlay emote stacking in input.
        Fixed height keeps line layout stable when overlays render larger than
        the base; overflow:visible lets tall overlays bleed above/below the

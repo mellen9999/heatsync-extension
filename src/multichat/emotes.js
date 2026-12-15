@@ -1775,8 +1775,9 @@ function createInputEmoteImg(emoteName) {
   if (hsEmoteHiddenForViewer(emote)) return null
   const img = document.createElement('img')
   img.className = 'hs-input-emote'
-  img.src = getChatResUrl(emote.url, emote.variants)
   img.alt = emoteName
+  // a picture still on its way shows the name in its place, never an empty box (hsPictureReady)
+  hsPictureReady.pictureWhenReady(img, getChatResUrl(emote.url, emote.variants))
   img.dataset.emoteName = emoteName
   img.draggable = false
   // State + source + the picture's own url and hash ride on the chip: a right-click on it

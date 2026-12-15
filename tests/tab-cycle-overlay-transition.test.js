@@ -27,6 +27,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { scopeSiteModule } from '../scripts/lib/scope-site-module.mjs'
 
 const INPUT_SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
 const LAW_SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emote-law-send.js'), 'utf8')
@@ -140,6 +141,10 @@ class ElementNode {
     return this.attrs[k] ?? null
   }
   addEventListener() {}
+  removeEventListener() {}
+  removeAttribute(k) {
+    delete this.attrs[k]
+  }
   focus() {}
   appendChild(node) {
     node.parentNode?.removeChild(node)
@@ -273,6 +278,7 @@ const api = new Function(
   'emoteIsBlocked',
   'blockedEmoteNames',
   'getChatResUrl',
+  'hsPictureReady',
   `let pendingMessage = ''
    ${parts.join('\n')}
    return { insertCompletionWysiwyg, caretOnActiveCompletion }`,
@@ -291,6 +297,13 @@ const api = new Function(
   () => false,
   new Set(),
   (url) => url,
+  // the site's stand-in for a picture still downloading, the text that ships, on this fake DOM (no canvas here: no name card,
+  // but the wait is marked and its width held, which is what the test reads)
+  new Function(
+    'document',
+    'getComputedStyle',
+    `${scopeSiteModule(readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')}\nreturn hsPictureReady`,
+  )(fakeDocument, () => ({ color: 'rgb(255, 255, 255)' })),
 )
 
 // ─── scenario ───────────────────────────────────────────────────────────────
@@ -382,5 +395,23 @@ describe('Tab-cycle: overlay matches then a non-overlay match', () => {
     cycling.style.width = '96px'
     api.insertCompletionWysiwyg(emote('dankwave', false))
     expect(cycling.style.width).toBe('')
+  })
+})
+
+describe('Tab-cycle: a picture still downloading', () => {
+  test("the chip holds the emote's name and room for it, never an empty box, on a new step and an in-place one", () => {
+    const { input } = buildComposer()
+    api.insertCompletionWysiwyg(emote('SlowFrog0', false))
+    const chip = input.querySelector('img.hs-cycling-emote')
+    expect(chip.src, 'identity: the real emote from the first frame').toBe('https://cdn.7tv.app/SlowFrog0')
+    expect(chip.dataset.pending, 'waiting').toBe('')
+    expect(Number.parseInt(chip.style.minWidth, 10), 'room for the name').toBeGreaterThan(40)
+    // the next Tab reuses the chip: its name and file swap together, the wait goes on
+    api.insertCompletionWysiwyg(emote('SlowFrog1', false))
+    expect(input.querySelector('img.hs-cycling-emote')).toBe(chip)
+    expect(chip.alt).toBe('SlowFrog1')
+    expect(chip.src).toBe('https://cdn.7tv.app/SlowFrog1')
+    expect(chip.dataset.pending).toBe('')
+    expect(chip.style.objectPosition, "the last step's file is pushed out of the box").toContain('-99999px')
   })
 })

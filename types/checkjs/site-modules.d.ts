@@ -2,3 +2,4 @@
 // is a global to the bundle's siblings. Typed any: the file is the site's, byte for byte, and importing its
 // type here would put its own (site-checked) JSDoc slips on this repo's ratchet.
 declare const hsTheme: any
+declare const hsPictureReady: any

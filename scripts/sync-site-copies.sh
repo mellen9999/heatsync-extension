@@ -35,6 +35,11 @@
 # build embeds it inside a function scope that hands it one (scripts/lib/scope-site-module.mjs) — the
 # bundle shares one scope and the file's own top-level names (frameNow, build, layout...) would collide.
 #
+# client/emotes/picture-ready.js is a chip's stand-in while its picture is still downloading: the emote's name drawn
+# behind the real src, so a Tab onto a slow search result is never an empty box (and no broken-image glyph). Its top-level
+# names (cards, readable...) are its own, so the build wraps it in a scope (hsPictureReady, scripts/lib/scope-site-module.mjs).
+# tests/a-tabbed-emote-never-draws-empty.test.js runs it through the box's real chip builders.
+#
 # scripts/lib/{inline-doctrine,strip-comments}.mjs → tests/lib/: the inline-css doctrine scanner,
 # so the site and the extension judge js-built style by the same rules.
 #
@@ -128,6 +133,7 @@ for pair in \
   client/utils/emote-refs-normalize.js:src/lib/emote-refs-normalize.js \
   client/utils/stream-event-text.js:src/lib/stream-event-text.js \
   client/cosmetics/animated-texture.js:src/lib/animated-texture.js \
+  client/emotes/picture-ready.js:src/lib/picture-ready.js \
   client/card/card-time.js:src/lib/card-time.js \
   client/card/card-model.js:src/lib/card-model.js \
   client/card/card-render.js:src/lib/card-render.js \

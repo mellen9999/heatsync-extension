@@ -1256,6 +1256,10 @@ function readMultichatModules() {
     { logger: '{ warn: log, debug: log }' },
   )}\n`
 
+  // picture-ready.js is the site's stand-in for a chip whose picture is still downloading (the emote's name until it
+  // lands), copied byte for byte: its names (cards, readable...) are its own, so it is wrapped like animated-texture. No imports.
+  combined += `\n// --- lib/picture-ready.js ---\n${scopeSiteModule(readFileSync(join(SRC_DIR, 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')}\n`
+
   // The colour theme engine (shared/theme.js, a byte copy of the site's): its names (rgb, mix, pure, fill,
   // luminance...) mean other things in this scope, so it is wrapped like animated-texture above. No imports.
   combined += `\n// --- shared/theme.js ---\n${scopeSiteModule(readFileSync(join(__dirname, 'shared', 'theme.js'), 'utf8'), 'hsTheme')}\n`

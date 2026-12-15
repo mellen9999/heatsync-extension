@@ -6,10 +6,16 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { emoteLawSource, LAW_GLOBAL } from '../scripts/lib/emote-law-bundle.mjs'
 import { FOLLOW_EVT_GLOBAL, followEventFiltersSource } from '../scripts/lib/follow-event-filters-bundle.mjs'
+import { scopeSiteModule } from '../scripts/lib/scope-site-module.mjs'
 import { LEGS_GLOBAL, tabLegsSource } from '../scripts/lib/tab-legs-bundle.mjs'
 import { USER_CMDS_GLOBAL, userCommandsSource } from '../scripts/lib/user-commands-bundle.mjs'
 
 const ROOT = join(import.meta.dir, '..')
+// a chip whose picture is still downloading stands in by name (src/lib/picture-ready.js, the site's copy): the global emotes.js and
+// input.js draw their chips through, as the bundle has it
+globalThis.hsPictureReady = new Function(
+  `${scopeSiteModule(readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')}\nreturn hsPictureReady`,
+)()
 const READ = readFileSync(join(ROOT, 'src', 'multichat', 'emote-law-read.js'), 'utf8')
 
 // the channels a tab holds (shared/tab-legs.ts), the global tab-legs.js and layout-link.js read

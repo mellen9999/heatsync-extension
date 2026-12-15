@@ -45,6 +45,7 @@ import {
   FILL_LAYER_KINDS, FILL_TILE_UNITS, FILL_MOTION_TYPES,
   isFillColor, repairStopCollisions, upgradeSpec, motionGroupKey,
   safeAngle, upgradePan, baseAsFillLayer, isLegacyFillLayer,
+  MIN_FILL_STEPS, MAX_FILL_STEPS, MAX_FILL_JUMPS_PER_SECOND, fillMotionJumps, fillMotionBasePeriod,
 } from './paint-spec.js'
 
 // ── plus tier caps (single source — server save gate + builder UI) ────────
@@ -290,12 +291,42 @@ function validateFillCenter(center, path, errors) {
 
 function validateFillMotion(motion, path, errors) {
   if (!isPlainObject(motion)) { errors.push(`${path}.motion must be null or an object`); return }
-  const allowed = new Set(['type', 'speed', 'reverse', 'loop'])
+  const allowed = new Set(['type', 'speed', 'reverse', 'loop', 'steps'])
   for (const k of Object.keys(motion)) if (!allowed.has(k)) errors.push(`${path}.motion: unknown key "${k}"`)
   if (!FILL_MOTION_TYPES.has(motion.type)) errors.push(`${path}.motion.type must be "flow" or "spin"`)
   if (!isNumInRange(motion.speed, MIN_SPEED, MAX_SPEED)) errors.push(`${path}.motion.speed must be a number ${MIN_SPEED}-${MAX_SPEED}`)
   if (motion.reverse !== undefined && typeof motion.reverse !== 'boolean') errors.push(`${path}.motion.reverse must be a boolean`)
   if (motion.loop !== undefined && !FILL_LOOPS.has(motion.loop)) errors.push(`${path}.motion.loop must be "wrap" or "bounce"`)
+  if (motion.steps !== undefined && !isIntInRange(motion.steps, MIN_FILL_STEPS, MAX_FILL_STEPS)) errors.push(`${path}.motion.steps must be a whole number ${MIN_FILL_STEPS}-${MAX_FILL_STEPS}`)
+}
+
+// ── stepped motion: never more than MAX_FILL_JUMPS_PER_SECOND ───────────────
+// A pass's length depends only on the layer's kind, tile and motion type, never
+// on the angle, so these read the layer alone.
+
+const passSeconds = (layer, speed) => Math.round(fillMotionBasePeriod(layer) / speed * 1000) / 1000
+
+/** Jumps a second this layer's motion makes as saved; 0 when it glides. */
+export function fillJumpsPerSecond(layer) {
+  const jumps = fillMotionJumps(layer?.motion)
+  return jumps ? jumps / passSeconds(layer, safeSpeed(layer.motion.speed)) : 0
+}
+
+/** The most jumps per pass this layer can take at its slowest speed. */
+export function maxFillSteps(layer) {
+  const per = layer?.motion?.loop === 'bounce' ? 2 : 1
+  return Math.min(MAX_FILL_STEPS, Math.floor(passSeconds(layer, MIN_SPEED) * MAX_FILL_JUMPS_PER_SECOND / per + 1e-9))
+}
+
+/** The fastest speed (on the builder's 0.05 grid) that keeps `steps` jumps per
+ *  pass under the cap. */
+export function maxStepSpeed(layer, steps) {
+  const jumps = steps * (layer?.motion?.loop === 'bounce' ? 2 : 1)
+  let v = Math.max(MIN_SPEED, Math.min(MAX_SPEED, Math.floor(fillMotionBasePeriod(layer) * MAX_FILL_JUMPS_PER_SECOND / jumps * 20 + 1e-9) / 20))
+  // the pass is rounded to the millisecond, which can land a hair under the
+  // cap's own number: one grid step down settles it
+  while (v > MIN_SPEED && jumps / passSeconds(layer, v) > MAX_FILL_JUMPS_PER_SECOND + 1e-9) v = Math.round(v * 20 - 1) / 20
+  return v
 }
 
 function validateFillStop(s, layerPath, j, errors) {
@@ -379,7 +410,13 @@ function validateFillLayer(layer, i, errors) {
     errors.push(`${path}.center is only valid for radial/conic layers`)
   }
 
-  if (layer.motion !== null && layer.motion !== undefined) validateFillMotion(layer.motion, path, errors)
+  if (layer.motion !== null && layer.motion !== undefined) {
+    const before = errors.length
+    validateFillMotion(layer.motion, path, errors)
+    if (errors.length === before && fillJumpsPerSecond(layer) > MAX_FILL_JUMPS_PER_SECOND + 1e-9) {
+      errors.push(`${path}.motion jumps ${fillJumpsPerSecond(layer).toFixed(2)} times a second, at most ${MAX_FILL_JUMPS_PER_SECOND}: slow it down or use fewer jumps`)
+    }
+  }
 }
 
 function validateFillModulator(mod, path, errors, hasDepth) {

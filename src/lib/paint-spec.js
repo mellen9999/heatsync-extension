@@ -183,6 +183,23 @@ export const MIN_FILL_TILE_NAME = 0.02
 export const MAX_FILL_TILE_NAME = 10
 export const MIN_FILL_TILE_PX = 1
 export const MAX_FILL_TILE_PX = 200
+// `motion.steps`: the layer moves in that many clean jumps per pass instead of
+// gliding (absent = glides, as every paint saved before it). A glide parks the
+// pattern between pixels and the compositor blends the band edges; a jump that
+// is a whole number of pixels lands every edge on one, so the name shows its
+// own colours and nothing between them. Every jump changes pixels, so a
+// stepped layer never jumps more than 3 times a second (WCAG 2.3.1): the
+// validator refuses a faster one and the compiler slows a stored one down.
+export const MIN_FILL_STEPS = 2
+export const MAX_FILL_STEPS = 32
+export const MAX_FILL_JUMPS_PER_SECOND = 3
+
+/** Jumps one pass of a stepped motion makes (a bounce goes out and back), or 0
+ *  when it glides. */
+export function fillMotionJumps(m) {
+  const n = isIntInRange(m?.steps, MIN_FILL_STEPS, MAX_FILL_STEPS) ? m.steps : 0
+  return m?.loop === 'bounce' ? n * 2 : n
+}
 
 /** `outline.width`, in px of centred stroke: 0.25 steps, 0.25..2. A text
  *  stroke is centred on the glyph edge, so a width w draws w/2 outside it and
@@ -341,7 +358,7 @@ function normalizeFillForHash(fill) {
       tile: l?.tile ? { unit: l.tile.unit, size: l.tile.size } : null,
       shape: l?.shape,
       center: l?.center ? { x: l.center.x, y: l.center.y } : null,
-      motion: l?.motion ? { type: l.motion.type, speed: l.motion.speed, reverse: !!l.motion.reverse, loop: l.motion.loop } : null,
+      motion: l?.motion ? { type: l.motion.type, speed: l.motion.speed, reverse: !!l.motion.reverse, loop: l.motion.loop, steps: l.motion.steps } : null,
       // image fills only; undefined drops out, so no other layer's hash moves
       src: l?.kind === 'image' ? l.src : undefined,
       anim: l?.kind === 'image' ? !!l.anim : undefined,
@@ -1339,7 +1356,7 @@ function animatedImageWeight(spec) {
 }
 
 function shadowFilterWeight(spec) {
-  if (!shadowsOf(spec).length || planCompositedFill(spec.fill, hasUnderlay(spec))) return 0
+  if (!shadowsOf(spec).length || planCompositedFill(spec.fill)) return 0
   const effects = Array.isArray(spec.effects) ? spec.effects : []
   if (filterHostile(effects)) return 0 // compiles without the shadows
   if (!effects.some(e => SHADOW_REPAINT_SIGS.test(EFFECTS[e?.id]?.sig || ''))) return 0
@@ -1408,8 +1425,11 @@ function buildFillBaseCss(fill, underlay = false, useStill = false) {
 //    the compiler paints when there is no mask.
 //  - A spin is a square big enough to cover the name at every angle, turned
 //    on transform. This retires the conic `@property` driver for fill specs.
-//  - Layers with the same motion and geometry share a box; layers below every
-//    moving one stay on the name itself as clip-text, which is free.
+//  - Layers with the same motion and geometry share a box; still layers ride in
+//    the wrap too (adjacent ones in one static box, rastered once), never as
+//    clip-text on the name: there a letter's part-covered edge pixel showed the
+//    layer under the mover through the mask's own antialiasing, a fringe of
+//    colours the paint never shows anywhere else.
 //  - hue / breathe animate `filter` / `opacity` on one wrapper box holding the
 //    rest — both composite, and neither has to touch the layers.
 //
@@ -1462,7 +1482,7 @@ function projCalc(a, b) {
 /** A layer's motion, re-clamped, or null. */
 function fillMotion(m) {
   if (!isPlainObject(m) || !FILL_MOTION_TYPES.has(m.type)) return null
-  return { type: m.type, speed: safeSpeed(m.speed), reverse: m.reverse === true, loop: m.loop === 'bounce' ? 'bounce' : 'wrap' }
+  return { type: m.type, speed: safeSpeed(m.speed), reverse: m.reverse === true, loop: m.loop === 'bounce' ? 'bounce' : 'wrap', steps: fillMotionJumps(m) ? m.steps : undefined }
 }
 
 /** A layer's motion as the compiler will move it: an image layer never moves. */
@@ -1489,7 +1509,8 @@ function fillTile(layer) {
  */
 export function motionGroupKey(m) {
   if (!isPlainObject(m)) return null
-  return `${m.type}|${m.speed}|${!!m.reverse}|${m.loop || ''}`
+  // steps only when set, so every key from before it stays as it was
+  return `${m.type}|${m.speed}|${!!m.reverse}|${m.loop || ''}${m.steps ? `|${m.steps}` : ''}`
 }
 
 /**
@@ -1532,9 +1553,9 @@ function fillBoxOf(layer, angle) {
 
 /**
  * The composited plan for a fill, or null when nothing in it moves.
- * @returns {{angle:number, hostLayers:object[], boxes:object[], hue:object|null, breathe:object|null}|null}
+ * @returns {{angle:number, boxes:object[], hue:object|null, breathe:object|null}|null}
  */
-function planCompositedFill(fill, underlay = false) {
+function planCompositedFill(fill) {
   if (!isPlainObject(fill)) return null
   const angle = safeFillAngle(fill.angle)
   const layers = fillDrawLayers(fill)
@@ -1543,17 +1564,13 @@ function planCompositedFill(fill, underlay = false) {
   const breathe = isPlainObject(fill.breathe)
     ? { speed: safeSpeed(fill.breathe.speed), depth: isNumInRange(fill.breathe.depth, 0.1, 0.9) ? fill.breathe.depth : 0.5 }
     : null
-  const firstMoving = layers.findIndex(l => fillLayerMotion(l))
-  if (firstMoving < 0 && !hue && !breathe) return null
-  // A modulator has to reach EVERY layer, so under one nothing can stay on the
-  // name; otherwise the layers below the lowest mover are painted once, on the
-  // name itself, and cost nothing. An underlay puts an OPAQUE glyph on the name
-  // (its colour), which would cover a clip-text layer left there — so with one
-  // the static layers go into the wrap too, as the one static box adjacent
-  // static layers already share, rastered once.
-  const split = hue || breathe || underlay ? 0 : firstMoving
+  if (!layers.some(l => fillLayerMotion(l)) && !hue && !breathe) return null
+  // Every layer goes in the wrap, under ONE mask: a still layer left on the
+  // name as clip-text met the mask at a different antialiasing, so a letter's
+  // edge showed it beside the movers above it. Still layers next to each other
+  // share one static box, rastered once.
   const boxes = []
-  for (const layer of layers.slice(split)) {
+  for (const layer of layers) {
     const b = fillBoxOf(layer, angle)
     const last = boxes.at(-1)
     // Adjacent only: sharing a box across a layer that sits between them in
@@ -1561,7 +1578,7 @@ function planCompositedFill(fill, underlay = false) {
     if (last && last.key === b.key) last.layers.push(layer)
     else boxes.push({ ...b, layers: [layer] })
   }
-  return { angle, hostLayers: layers.slice(0, split), boxes, hue, breathe }
+  return { angle, boxes, hue, breathe }
 }
 
 /** The runtime's half of the plan: how many boxes to mount, and whether the
@@ -1569,7 +1586,7 @@ function planCompositedFill(fill, underlay = false) {
  *  Null when the spec has no composited fill to mount. */
 export function compositedFillPlan(spec, opts = {}) {
   if (opts.static || !isPlainObject(spec?.fill)) return null
-  const plan = planCompositedFill(spec.fill, hasUnderlay(spec))
+  const plan = planCompositedFill(spec.fill)
   if (!plan) return null
   return { mode: paintNeedsPerLetter(spec) ? 'glyph' : 'name', layers: plan.boxes.length }
 }
@@ -1720,19 +1737,28 @@ function fillBoxCss(b, k, angle, hash) {
   let anim = ''
   let keyframes = ''
   if (m) {
-    period = Math.round(boxBasePeriod(b) / m.speed * 1000) / 1000
+    // A stepped pass is held to MAX_FILL_JUMPS_PER_SECOND here as well as at
+    // save, so a stored or hand-edited spec can never jump faster.
+    const jumps = fillMotionJumps(m)
+    period = Math.max(Math.round(boxBasePeriod(b) / m.speed * 1000), Math.ceil(jumps * 1000 / MAX_FILL_JUMPS_PER_SECOND)) / 1000
     const name = `${COMPOSITED_ANIM_PREFIX}${hash}_fl${k}`
     const [a, z] = m.reverse ? [to, from] : [from, to]
-    keyframes = `@keyframes ${name}{from{transform:${a};}to{transform:${z};}}`
-    // Full rate, linear, never stepped: nothing here repaints. A bounce is the
-    // same there-and-back curve the legacy fills sample — smooth, because no
-    // redraw cap applies to a transform — stated apart from the shorthand so an
-    // engine without linear() falls back to ease-in-out, never to a frozen fill.
     const bounce = m.loop === 'bounce'
-    anim = `animation:${name} ${period}s ${bounce ? 'ease-in-out' : 'linear'} infinite;`
-      + (bounce ? `animation-timing-function:${sampledEasing('roundTrip', period, 0, { luminance: true })};` : '')
-      + `animation-delay:${syncDelayCalc(period)};`
-      + `transform:${a};`
+    // steps() holds each position, still on transform alone. It applies per
+    // keyframe interval, so a stepped bounce is two intervals of `steps` jumps:
+    // out to the far end, then back. A wrap never draws its far end — that
+    // frame IS the start of the next pass.
+    keyframes = `@keyframes ${name}{${jumps && bounce ? `0%,100%{transform:${a};}50%` : `from{transform:${a};}to`}{transform:${z};}}`
+    // A glide is full rate, linear, never stepped: nothing here repaints. Its
+    // bounce is the same there-and-back curve the legacy fills sample — smooth,
+    // because no redraw cap applies to a transform — stated apart from the
+    // shorthand so an engine without linear() falls back to ease-in-out, never
+    // to a frozen fill.
+    anim = jumps
+      ? `animation:${name} ${period}s steps(${m.steps}) infinite;`
+      : `animation:${name} ${period}s ${bounce ? 'ease-in-out' : 'linear'} infinite;`
+        + (bounce ? `animation-timing-function:${sampledEasing('roundTrip', period, 0, { luminance: true })};` : '')
+    anim += `animation-delay:${syncDelayCalc(period)};transform:${a};`
   }
   return { decl: `position:absolute;${geom}${fillBackgroundDecl(parts)}${anim}`, keyframes, over: fillOverImages(parts) }
 }
@@ -1749,21 +1775,14 @@ function fillBoxCss(b, k, angle, hash) {
  */
 function buildFillLayersCss(spec, nameBox, hash, perLetter, shadows = []) {
   const underlay = hasUnderlay(spec)
-  const plan = planCompositedFill(spec.fill, underlay)
+  const plan = planCompositedFill(spec.fill)
   if (!plan) return ''
   const gate = `${nameBox}.${MASKED_CLASS}`
   const host = perLetter ? `${gate}>span` : gate
 
-  // The element that holds the text keeps only the layers below every mover
-  // on its own background, still clip-text — painted once, free — and becomes
-  // the containing block for the boxes.
-  const statics = plan.hostLayers.map(l => fillLayerCss(l, plan.angle))
-  const hostBg = statics.length
-    ? `${fillBackgroundDecl(statics)}-webkit-background-clip:text;background-clip:text;`
-    : 'background:none;'
-  // Animated images the mobile budget has stopped draw their first frame. The
-  // rule exists once per class, so no name carries one.
-  const hostOver = fillOverImages(statics)
+  // The element that holds the text paints none of the fill (every layer is in
+  // the wrap, see planCompositedFill) and becomes the containing block for the
+  // boxes.
   // With an underlay the glyph under the moving wrap is the name's colour, so
   // wherever the layers are transparent that colour is what shows — the same
   // pixels the rest frame's background-color gives.
@@ -1776,10 +1795,9 @@ function buildFillLayersCss(spec, nameBox, hash, perLetter, shadows = []) {
   // glyphs), and the underlay moves back where the rest frame has it: a
   // clip-text background-color rather than the glyph's own fill.
   const outlined = !!outlineCss(spec.outline)
-  let css = hostOver ? `.hs-paint-over-budget${host}{background-image:${hostOver};}` : ''
-  css += outlined && underlay
+  let css = outlined && underlay
     ? `${host}{position:relative;isolation:isolate;background:none;background-color:${NAME_COLOUR};-webkit-background-clip:text;background-clip:text;color:transparent;}`
-    : `${host}{position:relative;${outlined ? 'isolation:isolate;' : ''}${hostBg}color:${underlay ? NAME_COLOUR : 'transparent'};}`
+    : `${host}{position:relative;${outlined ? 'isolation:isolate;' : ''}background:none;color:${underlay ? NAME_COLOUR : 'transparent'};}`
 
   // SHADOWS UNDER A MOVING FILL. The rest frame draws them as a `filter`
   // (drop-shadow) on the name, which would re-run on every frame the wrap moves,
@@ -3225,7 +3243,7 @@ export function compilePaintCss(spec, selector, opts = {}) {
     // garnish; the frames are not. Static mode keeps it (nothing animates).
     // A moving fill is a moving fill whether it composites or not: a filter
     // over it re-runs every frame it changes, on every copy of the name.
-    const animatedFill = (!!paintEffect || (hasFill && !!planCompositedFill(spec.fill, hasUnderlay(spec)))) && !opts.static
+    const animatedFill = (!!paintEffect || (hasFill && !!planCompositedFill(spec.fill))) && !opts.static
     if (sceneHasBackdrop(spec.scene) && !spec.glow && !hasNeon && !shadows.length) {
       if (!clipTextFill) css += `${selector}{${SCENE_RIM_CSS}}`
       else if (!rimHostile && !animatedFill) css += `${paintTarget}{${SCENE_RIM_FILTER_CSS}}`

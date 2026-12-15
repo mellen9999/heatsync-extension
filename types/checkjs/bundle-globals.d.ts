@@ -62,7 +62,9 @@ declare const LIVE_WEAVE_SKEW_MS: typeof import('../../src/lib/utils.js').LIVE_W
 declare const MASKED_CLASS: typeof import('../../src/lib/paint-spec.js').MASKED_CLASS
 declare const MAX_ANIMATED_LAYERS: typeof import('../../src/lib/paint-spec.js').MAX_ANIMATED_LAYERS
 declare const MAX_EFFECTS: typeof import('../../src/lib/paint-spec.js').MAX_EFFECTS
+declare const MAX_FILL_JUMPS_PER_SECOND: typeof import('../../src/lib/paint-spec.js').MAX_FILL_JUMPS_PER_SECOND
 declare const MAX_FILL_LAYERS: typeof import('../../src/lib/paint-spec.js').MAX_FILL_LAYERS
+declare const MAX_FILL_STEPS: typeof import('../../src/lib/paint-spec.js').MAX_FILL_STEPS
 declare const MAX_FILL_STOPS: typeof import('../../src/lib/paint-spec.js').MAX_FILL_STOPS
 declare const MAX_FILL_TILE_NAME: typeof import('../../src/lib/paint-spec.js').MAX_FILL_TILE_NAME
 declare const MAX_FILL_TILE_PX: typeof import('../../src/lib/paint-spec.js').MAX_FILL_TILE_PX
@@ -76,6 +78,7 @@ declare const MAX_SPEED: typeof import('../../src/lib/paint-core.js').MAX_SPEED
 declare const MAX_STOPS: typeof import('../../src/lib/paint-spec.js').MAX_STOPS
 declare const MAX_TILE_WIDTH: typeof import('../../src/lib/paint-spec.js').MAX_TILE_WIDTH
 declare const MIN_FILL_LAYERS: typeof import('../../src/lib/paint-spec.js').MIN_FILL_LAYERS
+declare const MIN_FILL_STEPS: typeof import('../../src/lib/paint-spec.js').MIN_FILL_STEPS
 declare const MIN_FILL_STOPS: typeof import('../../src/lib/paint-spec.js').MIN_FILL_STOPS
 declare const MIN_FILL_TILE_NAME: typeof import('../../src/lib/paint-spec.js').MIN_FILL_TILE_NAME
 declare const MIN_FILL_TILE_PX: typeof import('../../src/lib/paint-spec.js').MIN_FILL_TILE_PX
@@ -242,7 +245,9 @@ declare const fillContrast: typeof import('../../src/lib/paint-authoring.js').fi
 declare const fillDrawLayers: typeof import('../../src/lib/paint-spec.js').fillDrawLayers
 declare const fillEffectCount: typeof import('../../src/lib/paint-authoring.js').fillEffectCount
 declare const fillHsLiveLeg: typeof import('../../src/lib/utils.js').fillHsLiveLeg
+declare const fillJumpsPerSecond: typeof import('../../src/lib/paint-authoring.js').fillJumpsPerSecond
 declare const fillMotionBasePeriod: typeof import('../../src/lib/paint-spec.js').fillMotionBasePeriod
+declare const fillMotionJumps: typeof import('../../src/lib/paint-spec.js').fillMotionJumps
 declare const filterHostile: typeof import('../../src/lib/paint-spec.js').filterHostile
 declare const filterModLog: typeof import('../../src/multichat/mod-log.js').filterModLog
 declare const filterRulesOn: typeof import('../../src/multichat/filter-rules.js').filterRulesOn
@@ -462,6 +467,8 @@ declare const markPickerDirty: typeof import('../../src/multichat/emotes.js').ma
 declare const maskFor: typeof import('../../src/lib/glyph-mask.js').maskFor
 declare const maskForText: typeof import('../../src/lib/glyph-mask.js').maskForText
 declare const matchEmoteWord: typeof import('../../src/lib/emote-refs.js').matchEmoteWord
+declare const maxFillSteps: typeof import('../../src/lib/paint-authoring.js').maxFillSteps
+declare const maxStepSpeed: typeof import('../../src/lib/paint-authoring.js').maxStepSpeed
 declare const mayBeSimulcastLeg: typeof import('../../src/multichat/merged-tab.js').mayBeSimulcastLeg
 declare const mcDroppedTwitch: typeof import('../../src/multichat/rejoin.js').mcDroppedTwitch
 declare const mcGuessedKickLeg: typeof import('../../src/multichat/seed-legs.js').mcGuessedKickLeg

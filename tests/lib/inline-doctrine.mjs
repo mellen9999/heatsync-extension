@@ -18,6 +18,7 @@ export const ART_FILES = new Set([
   'client/cosmetics/glyph-mask.js',
   'client/settings/sections/paint.js',
   'client/settings/sections/paint-fill-editor.js',
+  'client/settings/sections/paint-moves.js',
   'client/settings/sections/paint-stv-import.js',
   'client/settings/color-field.js',
   'server/routes/paint.ts',

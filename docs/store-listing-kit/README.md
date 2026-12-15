@@ -30,6 +30,8 @@ every picture is fixture data (invented channel, chatters, and pixel emotes draw
 7. `07-user-card` a name's card
 8. `08-settings` settings, with search
 
+shots 01-06 were retaken on 1.7.209 for the `[T] [K] [Y]` chips at the box's left (the old tag and send row are gone). the fixture is signed in on twitch only, so the kick chip shows struck through, the real default until a kick login is proven. 07, 08 and both tiles are unchanged. no shot has ever shown zebra: it is off by default.
+
 ## claims checked in code
 
 - 5,000 slots: `MAX_EMOTES_PER_SOURCE` in `src/lib/config.js`, `tests/config.test.js`

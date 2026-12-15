@@ -16,6 +16,7 @@
     "test:smoke:firefox": "bun run build.js firefox --minify && bun scripts/smoke-firefox.ts",
     "test:render:firefox": "bun run build.js firefox --minify && bun scripts/render-firefox.ts",
     "test:tab-slow:firefox": "bun run build.js firefox --minify && bun scripts/render-tab-slow-firefox.ts",
+    "test:tab-zero:firefox": "bun run build.js firefox --minify && bun scripts/render-tab-zero-firefox.ts",
     "test:freshness:firefox": "bun run build.js firefox --minify && bun scripts/freshness-firefox.ts",
     "test:render": "bun run build.js chrome --minify && bun scripts/render-extension.ts",
     "shots:store": "bun run build.js chrome --minify --no-test && bun scripts/render-store-shots.ts",

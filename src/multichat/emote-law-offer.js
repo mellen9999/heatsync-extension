@@ -442,7 +442,7 @@ function lawSearchSections(entries, labels) {
  * What Tab, the `:` list and the Tab list offer for the word under the caret.
  * `@word` = people only. `:word` = emotes and emoji. A bare word = emotes with the room's people.
  * @param {string} search the word as typed
- * @param {{catalog?:Array, prev?:Array, cursor?:number}} [more] a late arrival, see lawTabList
+ * @param {{catalog?:Array, baseCatalog?:Array|null, prev?:Array, cursor?:number}} [more] a late arrival, see lawTabList
  * @param {object} [src] a native page's holdings (lawNativeMatches); none = the open tab's room
  */
 function findEmoteMatches(search, more, src) {
@@ -491,10 +491,18 @@ function findEmoteMatches(search, more, src) {
   // "TriHard0" + Tab confirms TriHard as an overlay though nothing is named TriHard0; an emote that
   // IS literally named that is standalone and is already in the list
   const isEmote = (m, n) => m.type === 'emote' && m.name.toLowerCase() === n
-  if (!more?.prev && !isColonSearch && q.length > 2 && q.endsWith('0') && !list.some((m) => isEmote(m, q))) {
+  // a base only the catalog has arrives late (`more.baseCatalog`, the catalog's answer for the word without its 0): the
+  // overlay joins right after the cursor, so nothing the user has passed moves
+  if (
+    (!more?.prev || more.baseCatalog) &&
+    !isColonSearch &&
+    q.length > 2 &&
+    q.endsWith('0') &&
+    !list.some((m) => isEmote(m, q))
+  ) {
     const baseQ = q.slice(0, -1)
-    const base = lawTabList(term.slice(0, -1), { src }).find((m) => isEmote(m, baseQ))
-    if (base) list.unshift(lawOverlayOf(base))
+    const base = lawTabList(term.slice(0, -1), { src, catalog: more?.baseCatalog }).find((m) => isEmote(m, baseQ))
+    if (base) list.splice(Math.max(0, (more?.cursor ?? -1) + 1), 0, lawOverlayOf(base))
   }
   return list
 }

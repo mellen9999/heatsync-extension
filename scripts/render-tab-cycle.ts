@@ -3,7 +3,9 @@
  * a prefix that matches three emotes, Tab x3 gives three different ones in order,
  * Shift+Tab walks back. Twice: on heatsync's own files, and on 7tv-shaped ones (the box draws a
  * 7tv avif as its webp twin, and a chip drawn from the raw url read as a different picture, so the
- * box redrew it and the cycle lost its place: Tab once, then nothing).
+ * box redrew it and the cycle lost its place: Tab once, then nothing). And `Base0` + Tab where Base is only in the
+ * catalog (nothing held): the overlay shorthand completes, stacked on the chip before it, and Tab stays in the box
+ * (it used to say "no match" and do nothing).
  */
 import { rmSync } from 'node:fs'
 import { join } from 'node:path'
@@ -19,6 +21,7 @@ const E = (n: string) => `https://cdn.heatsync.org/emote/${n}.png`
 const E7 = (n: string) => `https://cdn.7tv.app/emote/${n}/1x.avif`
 const NAMES = ['Zork1', 'Zork2', 'Zork3', 'Zork4']
 const NAMES7 = ['Zap1', 'Zap2', 'Zap3']
+const CATALOG = [{ name: 'Qux', url: 'https://cdn.7tv.app/emote/QUXID/1x.webp', provider: '7tv', id: 'QUXID', animated: false }]
 const body = '<div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div>'
 const html = `<!doctype html><html><head><title>fixture</title></head><body style="margin:0">${body}</body></html>`
 
@@ -116,6 +119,47 @@ try {
     seen7.push((await chips()).join(','))
   }
   check(new Set(seen7).size === 3 && seen7.every(Boolean), `panel, 7tv files: three Tabs give three different emotes (got ${seen7.join(' | ')})`)
+
+  // `Qux` is in nobody's set: only the catalog (the service worker's search call, answered here) has it
+  await sw.evaluate((rows: { name: string }[]) => {
+    // @ts-ignore — service worker globals
+    const real = globalThis.fetch
+    // @ts-ignore
+    globalThis.fetch = (input: any, init: any) => {
+      const u = String(input?.url || input)
+      if (!u.includes('/api/emote-search')) return real(input, init)
+      const q = (new URL(u).searchParams.get('q') || '').toLowerCase()
+      const hits = rows.filter((r) => r.name.toLowerCase().includes(q))
+      return Promise.resolve(new Response(JSON.stringify({ results: { '7tv': hits }, merged: hits }), { status: 200, headers: { 'content-type': 'application/json' } }))
+    }
+  }, CATALOG)
+  await p.evaluate(() => {
+    const box = document.getElementById('hs-mc-input') as HTMLElement
+    box.textContent = ''
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await p.keyboard.type('Qux0', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(1200)
+  check((await chips()).join(',') === 'Qux0', `panel: Base0 with Base only in the catalog completes on the first Tab (got ${(await chips()).join(',')})`)
+  for (let i = 0; i < 3; i++) {
+    await p.keyboard.press('Tab')
+    await p.waitForTimeout(250)
+  }
+  check(await p.evaluate(() => document.activeElement?.id === 'hs-mc-input'), 'panel: later Tabs stay in the box')
+  await p.evaluate(() => {
+    const box = document.getElementById('hs-mc-input') as HTMLElement
+    box.textContent = ''
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await p.keyboard.type('Zork1', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(250)
+  await p.keyboard.type('Qux0', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(1200)
+  const stacked = await p.evaluate(() => [...document.querySelectorAll('#hs-mc-input .hs-input-stack img')].map((i) => (i as HTMLImageElement).dataset.emoteName))
+  check(stacked.join(',') === 'Zork1,Qux0', `panel: it stacks on the chip before it (got ${stacked.join(',')})`)
   await p.close()
 } finally {
   await c.close().catch(() => {})

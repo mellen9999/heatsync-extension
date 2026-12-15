@@ -114,7 +114,9 @@ export function refOf(e) {
 export function registerRemoteEmoteRef(emote, owner) {
   // null is "there is no box" (the composer is not on the page): nothing to file
   if (!emote?.name || !emote?.url || owner === null) return
-  draftPicks(owner).remote.set(emote.name, refOf(emote))
+  // a catalog base offered as its `name0` overlay is picked under the base's word: the line ships the base, read as an overlay
+  const name = emote.overlayOf || emote.name
+  draftPicks(owner).remote.set(name, refOf({ ...emote, name, zeroWidth: emote.overlayOf ? false : emote.zeroWidth }))
 }
 
 /**

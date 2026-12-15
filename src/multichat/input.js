@@ -868,13 +868,15 @@ const REMOTE_COMPLETION_CAP = 300
 function trackCompletionForAutoAdd(match) {
   if (match?.type !== 'emote' || !match.name || !match.url) return
   // this message's pick of the name, whatever the emote is. A synthesized "name0" carries the BASE's url: it picks the base, never auto-adds
-  lawPin(match._synthOverlay ? match.name.slice(0, -1) : match.name, match)
-  if (match._synthOverlay) return
+  const name = match._synthOverlay ? match.name.slice(0, -1) : match.name
+  lawPin(name, match)
+  // a base the catalog alone has, offered as its overlay (`Base0`), is added under the base's word; a held base never is
+  if (match._synthOverlay && !match.remote) return
   // The latest pick for a name is the only one that counts: cycling from a
   // catalog IDK back onto the channel's IDK (or onto a native twitch/kick one
   // that never registers below) must un-pick the catalog one, or the send
   // would add an emote the box no longer shows.
-  recentRemoteCompletions.delete(match.name)
+  recentRemoteCompletions.delete(name)
   const src = match.source
   // 'heatsync' = another user's personal emote clicked out of a chat row. The
   // server dedups it onto the existing row; without it the paste rendered for
@@ -883,10 +885,10 @@ function trackCompletionForAutoAdd(match) {
   // Carry zeroWidth so optimistic viewerPersonalEmotes.set and the server add
   // both inherit the overlay flag — without it, a tab-completed 7TV overlay
   // emote (CarrotTime, wavE) renders as a standalone base after auto-add.
-  recentRemoteCompletions.set(match.name, {
+  recentRemoteCompletions.set(name, {
     url: match.url,
     source: src,
-    zeroWidth: !!match.zeroWidth,
+    zeroWidth: !match._synthOverlay && !!match.zeroWidth,
     ...(match.remote && { variant: true }),
   })
   while (recentRemoteCompletions.size > REMOTE_COMPLETION_CAP) {
@@ -1051,26 +1053,36 @@ async function fetchRemoteEmoteMatches(search) {
   // a short page is the exhaustion signal (no next page worth asking for).
   const sizes = typeof MC_PAGE_SIZE !== 'undefined' ? MC_PAGE_SIZE : { ffz: 200, bttv: 100 }
   const ex = acState._remoteExhausted || (acState._remoteExhausted = { ffz: false, bttv: false, stv: false })
+  // `Base0` + Tab where only the catalog has Base: ask for the word without its 0 as well, once. Only its exact
+  // base is ever offered (as the overlay), through findEmoteMatches's baseCatalog
+  const baseWord = search.length > 2 && search.endsWith('0') ? search.slice(0, -1) : ''
+  const askAll = (word, opts, all) => [
+    (all || !ex.ffz) && typeof mcSearchFfzApi === 'function'
+      ? mcSearchFfzApi(word, ac.signal, opts)
+      : Promise.resolve(null),
+    // BTTV has no search of its own (api.betterttv.net/3/emotes/shared/search answers 403 without credentials we do
+    // not have): mcSearchBttvApi asks heatsync's catalog (catalog-search.js) and is exhausted at once without it.
+    // A non-array still flips ex.bttv on the first page, so the cycle terminates either way.
+    (all || !ex.bttv) && typeof mcSearchBttvApi === 'function'
+      ? mcSearchBttvApi(word, ac.signal, opts)
+      : Promise.resolve(null),
+    (all || !ex.stv) && typeof mcSearch7tvApi === 'function'
+      ? mcSearch7tvApi(word, ac.signal, { ...opts, perPage: 60 })
+      : Promise.resolve(null),
+  ]
+  const baseAsk =
+    baseWord &&
+    !acState._baseCatalog &&
+    !(/** @type {any[]} */ (acState.matches).some((m) => m.name?.toLowerCase() === search.toLowerCase()))
+      ? Promise.allSettled(askAll(baseWord, { page: 1 }, true))
+      : null
   // Chase: an all-duplicate page (top catalog hits collide with loaded locals)
   // is not the end of the catalog — keep paging a bounded number of times
   // until something NEW appears or every provider runs dry.
   for (let chase = 0; chase < AC_REMOTE_CHASE_PAGES; chase++) {
     if (ex.ffz && ex.bttv && ex.stv) break
     const page = (acState._remotePage || 0) + 1
-    const calls = [
-      !ex.ffz && typeof mcSearchFfzApi === 'function'
-        ? mcSearchFfzApi(search, ac.signal, { page })
-        : Promise.resolve(null),
-      // BTTV has no search of its own (api.betterttv.net/3/emotes/shared/search answers 403 without credentials we do
-      // not have): mcSearchBttvApi asks heatsync's catalog (catalog-search.js) and is exhausted at once without it.
-      // A non-array still flips ex.bttv on the first page, so the cycle terminates either way.
-      !ex.bttv && typeof mcSearchBttvApi === 'function'
-        ? mcSearchBttvApi(search, ac.signal, { page })
-        : Promise.resolve(null),
-      !ex.stv && typeof mcSearch7tvApi === 'function'
-        ? mcSearch7tvApi(search, ac.signal, { page, perPage: 60 })
-        : Promise.resolve(null),
-    ]
+    const calls = askAll(search, { page })
     const settled = await Promise.allSettled(calls)
     if (ac.signal.aborted || token !== _acRemoteToken) return
     // Cycling must still be on the same search the fetch was issued for.
@@ -1104,11 +1116,20 @@ async function fetchRemoteEmoteMatches(search) {
       const e = lawCatalogEmote(it)
       if (e) cat.push(e)
     }
+    if (baseAsk && !acState._baseCatalog) {
+      const got = await baseAsk
+      if (ac.signal.aborted || token !== _acRemoteToken || !acState.active || acState.search !== search) return
+      acState._baseCatalog = got
+        .flatMap((r) => (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value : []))
+        .map((it) => lawCatalogEmote(it))
+        .filter(Boolean)
+    }
     // Late arrivals join after the cursor; nothing up to it moves (law extendOffer), so the N/M
     // the user has seen only ever grows forward.
     const before = acState.matches
     const merged = findEmoteMatches(search, {
       catalog: cat,
+      baseCatalog: acState._baseCatalog || null,
       prev: before,
       cursor: before.length ? acState.index : -1,
     }).slice(0, AC_REMOTE_MAX_MATCHES)
@@ -3788,6 +3809,7 @@ function handleInputKeydownInner(e, input) {
         acState._remotePage = 0
         acState._remoteExhausted = null
         acState._catalog = null
+        acState._baseCatalog = null
 
         // Calculate positions for text input cycling (textarea only)
         if (!wysiwygEnabled && input.value !== undefined) captureAcWordBounds(input)
@@ -5890,6 +5912,7 @@ function hideAutocomplete() {
   acState._remotePage = 0
   acState._remoteExhausted = null
   acState._catalog = null
+  acState._baseCatalog = null
   _acRemoteToken++ // invalidate any in-flight 7TV fetch
   if (_acRemoteAbort) {
     try {

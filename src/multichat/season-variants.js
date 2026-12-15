@@ -135,6 +135,7 @@ function lawFoldVariants() {
   if (acState.active && acState.search && !acState.search.startsWith('@') && !lawSwapFirstPick()) {
     const merged = findEmoteMatches(acState.search, {
       catalog: acState._catalog || null,
+      baseCatalog: acState._baseCatalog || null,
       prev: acState.matches,
       cursor: acState.matches.length ? acState.index : -1,
     }).slice(0, AC_REMOTE_MAX_MATCHES)

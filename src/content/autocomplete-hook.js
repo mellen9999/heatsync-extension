@@ -719,6 +719,18 @@
     }
     const ac = new AbortController()
     _hsRemoteAbort = ac
+    // `Base0` + Tab where only the catalog has Base: it is asked for the word without its 0 too (once, beside
+    // the search); an emote named exactly that is offered as `Base0`, a zero-width emote like any 7tv `name0`
+    const baseWord = search.length > 2 && search.endsWith('0') ? search.slice(0, -1) : ''
+    const baseAsk =
+      baseWord &&
+      !(
+        /** @type {any[]} */ (cycleState.matches).some(
+          (m) => (m.nameLower || m.name?.toLowerCase()) === search.toLowerCase(),
+        )
+      )
+        ? askRemoteCatalog(baseWord)
+        : null
     // Chase: an all-duplicate page is not the end of the catalog — keep paging
     // a bounded number of times until something NEW appears or 7TV runs dry.
     let add = []
@@ -746,6 +758,20 @@
       // Dedupe by EXACT name (casing distinguishes emotes), matching the picker.
       const have = new Set(cycleState.matches.map((m) => m.name))
       add = []
+      if (baseAsk && !chase) {
+        const rows = await baseAsk
+        if (ac.signal.aborted || token !== _hsRemoteToken || cycleState.searchTerm !== search) {
+          _doneRemote()
+          return
+        }
+        const lowered = search.toLowerCase()
+        const root = (rows || []).find((it) => it.name?.toLowerCase() === baseWord.toLowerCase())
+        if (root && !items.some((it) => it.name?.toLowerCase() === lowered)) {
+          const name = `${root.name}0`
+          have.add(name)
+          add.push({ name, nameLower: name.toLowerCase(), url: root.url, remote: true, source: '7tv', zeroWidth: true })
+        }
+      }
       for (const it of items) {
         const name = it.name
         if (!name || have.has(name)) continue

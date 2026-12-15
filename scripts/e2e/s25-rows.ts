@@ -85,7 +85,11 @@ const scanRows = (p: any, markCls: string): Promise<{ rows: number; keys: number
 
         // 1 text hygiene
         if (/\[emote:/.test(text)) hit('text', id, { why: '[emote:', row: sample })
-        if (/&(?:amp|lt|gt|quot|#\d+|#x[0-9a-f]+);/i.test(text)) hit('text', id, { why: 'double-escaped entity', row: sample })
+        // the row sample is its first 120 characters and the entity can sit past them, so the finding
+        // carries the entity with what is around it: a chatter who typed `&amp;` and a row we escaped
+        // twice look the same until the match is read
+        const ent = /&(?:amp|lt|gt|quot|#\d+|#x[0-9a-f]+);/i.exec(text)
+        if (ent) hit('text', id, { why: 'double-escaped entity', at: clip(text.slice(Math.max(0, ent.index - 30), ent.index + 40)), row: sample })
         if (/\u0001/.test(text)) hit('text', id, { why: 'control char \\u0001', row: sample })
         if (/^(?:\u0001|ACTION )/.test(body)) hit('text', id, { why: 'ACTION prefix in body', row: sample })
         if (/^(?:undefined|\[object Object\]|NaN)$/.test(body)) hit('text', id, { why: 'whole body is a placeholder', row: sample })
@@ -439,10 +443,10 @@ async function ytCandidates(): Promise<string[]> {
 /** Five seconds of the style work: how often, how many elements each, against the page's size. */
 async function styleTrace(cdp: any, p: any) {
   const events: any[] = []
-  const onData = (d: any) => events.push(...d.value.filter((e: any) => e.name === 'UpdateLayoutTree' || e.name === 'Animation'))
+  const onData = (d: any) => events.push(...d.value.filter((e: any) => e.name === 'UpdateLayoutTree' || e.name === 'Animation' || e.name === 'ScheduleStyleInvalidationTracking'))
   cdp.on('Tracing.dataCollected', onData)
   try {
-    await cdp.send('Tracing.start', { categories: 'devtools.timeline', transferMode: 'ReportEvents' })
+    await cdp.send('Tracing.start', { categories: 'devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.invalidationTracking', transferMode: 'ReportEvents' })
     await sleep(5000)
     const done = new Promise((r) => cdp.once('Tracing.tracingComplete', r))
     await cdp.send('Tracing.end')
@@ -454,6 +458,17 @@ async function styleTrace(cdp: any, p: any) {
   }
   const recalcs = events.filter((e) => e.name === 'UpdateLayoutTree' && e.ph === 'X')
   const counts = recalcs.map((e) => e.args?.elementCount || 0).sort((a, b) => a - b)
+  // who wrote what the restyles answered: the script function on top of the stack of each scheduled
+  // invalidation, and the pseudo-class or attribute it changed (kick's `:has()` rules on <body> were
+  // the answer on 12-14: a src write in the idle emote swap re-checked them for the whole page)
+  const by = new Map<string, number>()
+  for (const e of events.filter((x) => x.name === 'ScheduleStyleInvalidationTracking')) {
+    const a = e.args?.data || {}
+    const top = a.stackTrace?.[0]
+    const k = `${top ? `${top.functionName || '(anon)'} ${String(top.url || '').split('/').pop()}` : 'the page'} -> ${a.changedPseudo ? `:${a.changedPseudo}` : a.changedAttribute ? `[${a.changedAttribute}]` : a.changedClass ? `.${a.changedClass}` : a.changedId ? `#${a.changedId}` : '?'} on ${String(a.nodeName || '').split(' ')[0]}`
+    by.set(k, (by.get(k) || 0) + 1)
+  }
+  const causes = [...by].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${n}x ${k}`)
   const page = await p.evaluate(() => ({
     elements: document.getElementsByTagName('*').length,
     ours: document.querySelectorAll('#hs-mc-messages *').length,
@@ -466,6 +481,7 @@ async function styleTrace(cdp: any, p: any) {
     msPerS: +(recalcs.reduce((n, e) => n + (e.dur || 0), 0) / 5000).toFixed(1),
     elementCount: { median: counts[counts.length >> 1] || 0, max: counts.at(-1) || 0 },
     wholePage: recalcs.filter((e) => (e.args?.elementCount || 0) > page.elements / 2).length,
+    causes,
   }
 }
 

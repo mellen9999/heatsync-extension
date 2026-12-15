@@ -21,6 +21,7 @@ const E = (n: string) => `https://cdn.heatsync.org/emote/${n}.png`
 const E7 = (n: string) => `https://cdn.7tv.app/emote/${n}/1x.avif`
 const NAMES = ['Zork1', 'Zork2', 'Zork3', 'Zork4']
 const NAMES7 = ['Zap1', 'Zap2', 'Zap3']
+const NAMES0 = ['test', 'test0', 'test1', 'testing']
 const CATALOG = [{ name: 'Qux', url: 'https://cdn.7tv.app/emote/QUXID/1x.webp', provider: '7tv', id: 'QUXID', animated: false }]
 const body = '<div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div>'
 const html = `<!doctype html><html><head><title>fixture</title></head><body style="margin:0">${body}</body></html>`
@@ -72,6 +73,7 @@ try {
   const emotes = [
     ...NAMES.map((n) => ({ name: n, url: E(n), source: '7tv', hash: `${n}hash` })),
     ...NAMES7.map((n) => ({ name: n, url: E7(n), source: '7tv', hash: n })),
+    ...NAMES0.map((n) => ({ name: n, url: E(n), source: '7tv', hash: `${n}hash` })),
   ]
   const p = await c.newPage()
   await p.goto('https://www.twitch.tv/probechan', { waitUntil: 'domcontentloaded' })
@@ -119,6 +121,45 @@ try {
     seen7.push((await chips()).join(','))
   }
   check(new Set(seen7).size === 3 && seen7.every(Boolean), `panel, 7tv files: three Tabs give three different emotes (got ${seen7.join(' | ')})`)
+
+  // an emote really named `test0` is a candidate like any other: the cycle reaches it, it draws as itself, and Tab goes on
+  // past it both ways (the owner's `test` → Tab … → `test0` break)
+  await p.evaluate(() => {
+    const box = document.getElementById('hs-mc-input') as HTMLElement
+    box.textContent = ''
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await p.keyboard.type('test', { delay: 30 })
+  const seen0: string[] = []
+  for (let i = 0; i < 5; i++) {
+    await p.keyboard.press('Tab')
+    await p.waitForTimeout(300)
+    seen0.push((await chips()).join(','))
+  }
+  check(seen0.join('|') === 'test|test0|test1|testing|test', `panel: the cycle walks test, test0, test1, testing and wraps (got ${seen0.join('|')})`)
+  await p.keyboard.press('Shift+Tab')
+  await p.keyboard.press('Shift+Tab')
+  await p.keyboard.press('Shift+Tab')
+  await p.waitForTimeout(300)
+  check((await chips()).join(',') === 'test0', `panel: Shift+Tab walks back past test0 to it (got ${(await chips()).join(',')})`)
+  check(await p.evaluate(() => document.activeElement?.id === 'hs-mc-input'), 'panel: focus stayed in the box through test0')
+  // a held base typed with its 0 stacks on the chip before it on the first Tab (what Space does, said once)
+  await p.evaluate(() => {
+    const box = document.getElementById('hs-mc-input') as HTMLElement
+    box.textContent = ''
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await p.keyboard.type('Zork1', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(250)
+  await p.keyboard.type('Zork20', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(500)
+  const heldStack = await p.evaluate(() => [...document.querySelectorAll('#hs-mc-input .hs-input-stack img')].map((i) => (i as HTMLImageElement).dataset.emoteName))
+  check(heldStack.join(',') === 'Zork1,Zork20', `panel: Zork20 + Tab stacks Zork2 on the chip before it (got ${heldStack.join(',')})`)
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(250)
+  check(await p.evaluate(() => document.activeElement?.id === 'hs-mc-input'), 'panel: Tab after the stack stays in the box')
 
   // `Qux` is in nobody's set: only the catalog (the service worker's search call, answered here) has it
   await sw.evaluate((rows: { name: string }[]) => {

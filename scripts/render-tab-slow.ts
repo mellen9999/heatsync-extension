@@ -16,7 +16,10 @@ const PNG = Buffer.from(
   'base64',
 )
 const E7 = (n: string) => `https://cdn.7tv.app/emote/${n}/1x.avif`
-const NAMES7 = ['SlowFrog1', 'SlowFrog2', 'SlowFrog3', 'SlowFrog4']
+const NAMES7 = Array.from({ length: 7 }, (_, i) => `SlowFrog${i + 1}`)
+// every picture is its own width, so what painted says which step it is for; earlier steps answer LATER (8 - n)
+const widthOf = (name: string) => 20 + 6 * Number(name.replace('SlowFrog', ''))
+const svgOf = (name: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="${widthOf(name)}" height="32"><rect width="100%" height="100%" fill="#8888ff"/></svg>`
 const body = '<div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div>'
 const html = `<!doctype html><html><head><title>fixture</title><style>img{display:block;max-width:100%;height:auto;background:none;min-width:0}</style></head><body style="margin:0">${body}</body></html>`
 
@@ -43,10 +46,10 @@ try {
   for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**'])
     await c.route(h, (r: any) => r.abort())
   await c.route('https://cdn.7tv.app/**', async (r: any) => {
-    await new Promise((res) => setTimeout(res, 1500))
-    await r.fulfill({ status: 200, contentType: 'image/png', body: PNG })
+    const n = r.request().url().match(/SlowFrog(\d+)/)?.[1]
+    await new Promise((res) => setTimeout(res, n ? (8 - Number(n)) * 400 : 1500))
+    await r.fulfill(n ? { status: 200, contentType: 'image/svg+xml', body: svgOf(`SlowFrog${n}`) } : { status: 200, contentType: 'image/png', body: PNG })
   })
-  await c.route('https://static-cdn.jtvnw.net/**', (r: any) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }))
   await c.route('https://www.twitch.tv/**', (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: html }))
   await c.addCookies([
     { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
@@ -96,6 +99,7 @@ try {
         pending: img.dataset.pending !== undefined,
         stand: img.style.backgroundImage.startsWith('url("data:image/png'),
         width: Math.round(img.getBoundingClientRect().width),
+        natural: img.naturalWidth,
         src: img.getAttribute('src') || '',
       }
     })
@@ -103,23 +107,38 @@ try {
   await p.keyboard.type('SlowFr', { delay: 30 })
   const seen: string[] = []
   let allHeld = true
-  for (let i = 0; i < 3; i++) {
+  // the in-place swap: one chip, seven Tabs in half a second, the earlier steps' pictures answering LATER than the last's.
+  // At every look, a painted chip must hold the picture of the step it is ON (its width says which), never an earlier one's.
+  const stale: string[] = []
+  const judge = (s: Awaited<ReturnType<typeof look>>) => {
+    if (s?.painted && s.natural !== widthOf(s.name)) stale.push(`${s.name}:${s.natural}`)
+  }
+  for (let i = 0; i < 7; i++) {
     await p.keyboard.press('Tab')
     await p.waitForTimeout(60)
     const s = await look()
+    judge(s)
     seen.push(`${s?.name}:${s?.painted ? 'pic' : s?.pending ? 'name' : 'EMPTY'}`)
     if (!s || s.broken || s.width <= 8 || !(s.painted || (s.pending && s.stand)) || !s.src.includes('cdn.7tv.app')) allHeld = false
     if (process.env.HS_SHOTS && i === 0) await p.locator('#hs-mc-input').screenshot({ path: `${process.env.HS_SHOTS}/tab-slow-waiting.png` })
   }
+  const last = (await look())?.name
   check(allHeld, `panel: every Tab onto a slow picture shows a name or a picture, never a zero-width gap or a broken box (${seen.join(' | ')})`)
   check(seen.some((x) => x.endsWith(':name')), `panel: a name stood in at least once (${seen.join(' | ')})`)
-  // the picture comes in under the name and replaces it
+  check(new Set(seen.map((x) => x.split(':')[0])).size === 7, `panel: seven Tabs were seven different steps on the one chip (${seen.join(' | ')})`)
+  // every earlier step's picture lands while the chip is on the last step: watch until the last one's own is in
   let done = await look()
-  for (let t = 0; t < 40 && !done?.painted; t++) {
-    await p.waitForTimeout(250)
+  for (let t = 0; t < 120 && !(done?.painted && done.name === last); t++) {
+    await p.waitForTimeout(100)
     done = await look()
+    judge(done)
   }
-  check(!!done && done.painted && !done.pending && !done.stand, `panel: the picture replaces the name when it lands (${JSON.stringify(done)})`)
+  check(stale.length === 0, `panel: a late picture for an earlier step never paints over the current step (${stale.join(' ') || 'none seen'})`)
+  check(!!done && done.painted && !done.pending && !done.stand && done.name === last && done.natural === widthOf(last ?? ''), `panel: the chip ends on the last step's name and its own picture (${JSON.stringify(done)})`)
+  // and it stays there: the slowest earlier picture (3.2s) has landed by now and must not replace it
+  await p.waitForTimeout(1500)
+  const after = await look()
+  check(after?.name === last && after.natural === widthOf(last ?? ''), `panel: nothing moves it afterwards (${JSON.stringify(after)})`)
   check(!!done && done.width > 8, 'panel: and the chip has its width')
   if (process.env.HS_SHOTS) await p.locator('#hs-mc-input').screenshot({ path: `${process.env.HS_SHOTS}/tab-slow-done.png` })
   await p.close()

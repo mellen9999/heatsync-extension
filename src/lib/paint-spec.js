@@ -2604,11 +2604,11 @@ function buildCompositedFill(effect, base, stops, hash, nameBox) {
  * sampled on an even grid instead.
  */
 const LETTER_MOTIONS = {
-  // Smooth up-down hump — a cosine reproduces the old ease-in-out 0/-4px/0
-  // keyframe shape without needing a separate easing curve.
+  // Smooth up-down hump, a cosine for the old ease-in-out shape. Distances here, in hop,
+  // float, jitter, glitch and neon are em: a name shown twice as big travels twice as far.
   wave: {
     step: 0.09, smooth: true,
-    decl: p => `transform:translateY(calc(-4px * (1 - cos(${p} * 360deg)) / 2));`,
+    decl: p => `transform:translateY(calc(-0.3em * (1 - cos(${p} * 360deg)) / 2));`,
   },
   // Linear all the way round, so two stops reproduce it exactly.
   ripple: {
@@ -2623,7 +2623,7 @@ const LETTER_MOTIONS = {
     decl: p => {
       const pulse = `clamp(0, 1 - abs(${p} * 6.5 - 1), 1)`
       return `transform-origin:50% 100%;`
-        + `transform:translateY(calc(-5px * ${pulse})) scaleY(calc(1 + 0.06 * ${pulse}));`
+        + `transform:translateY(calc(-0.4em * ${pulse})) scaleY(calc(1 + 0.06 * ${pulse}));`
     },
   },
   // Held flat for the first 64% of the cycle, one clean spin in the rest.
@@ -2804,7 +2804,7 @@ function buildMotionEffectCss(effectId, speed, hash, glow) {
     }
     case 'float':
       return part('ease-in-out',
-        `@keyframes ${animName}{0%,100%{transform:translateY(1.5px) rotate(-1.6deg);}50%{transform:translateY(-2.5px) rotate(1.6deg);}}`)
+        `@keyframes ${animName}{0%,100%{transform:translateY(.1em) rotate(-1.6deg);}50%{transform:translateY(-.2em) rotate(1.6deg);}}`)
     case 'heart':
       return part('ease-out',
         `@keyframes ${animName}{0%,28%,100%{transform:scale(1);}10%{transform:scale(1.11);}20%{transform:scale(1.04);}}`)
@@ -2818,14 +2818,14 @@ function buildMotionEffectCss(effectId, speed, hash, glow) {
     case 'jitter':
       // Still for four fifths of the cycle, then a burst of one-pixel shoves.
       return part('steps(1,end)',
-        `@keyframes ${animName}{0%,80%,100%{transform:translate(0,0);}82%{transform:translate(-1px,1px);}84%{transform:translate(1px,-1px);}86%{transform:translate(-1px,-1px);}88%{transform:translate(1px,1px);}90%{transform:translate(-1px,0);}92%{transform:translate(1px,0);}}`)
+        `@keyframes ${animName}{0%,80%,100%{transform:translate(0,0);}82%{transform:translate(-.08em,.08em);}84%{transform:translate(.08em,-.08em);}86%{transform:translate(-.08em,-.08em);}88%{transform:translate(.08em,.08em);}90%{transform:translate(-.08em,0);}92%{transform:translate(.08em,0);}}`)
     case 'glitch': {
       // Chromatic split — cyan and magenta ghosts thrown to either side for a
       // few frames, then clean. The resting frame is the user's own glow (or
       // none), so a glitch never switches a glow off for the rest of its cycle.
       const rest = glowShadowValue(glow) || 'none'
       return part('steps(1,end)',
-        `@keyframes ${animName}{0%,86%,100%{text-shadow:${rest};}88%{text-shadow:-2px 0 #00ffff,2px 0 #ff00ff;}90%{text-shadow:2px 0 #00ffff,-2px 0 #ff00ff;}93%{text-shadow:-1px 0 #00ffff,1px 0 #ff00ff;}95%{text-shadow:${rest};}}`)
+        `@keyframes ${animName}{0%,86%,100%{text-shadow:${rest};}88%{text-shadow:-.15em 0 #00ffff,.15em 0 #ff00ff;}90%{text-shadow:.15em 0 #00ffff,-.15em 0 #ff00ff;}93%{text-shadow:-.08em 0 #00ffff,.08em 0 #ff00ff;}95%{text-shadow:${rest};}}`)
     }
     case 'flicker':
       // A tube with a loose contact: two dips inside half a second, then
@@ -2835,10 +2835,10 @@ function buildMotionEffectCss(effectId, speed, hash, glow) {
     case 'neon': {
       const color = glow && HEX_RE.test(glow.color) ? safeHex(glow.color) : '#ff40af'
       const scale = glow && glow.strength === 2 ? 1.6 : 1
-      const r1 = Math.round(4 * scale), r2 = Math.round(11 * scale)
-      const r1b = Math.round(6 * scale), r2b = Math.round(22 * scale), r3b = Math.round(40 * scale)
+      const em = px => `${+(px * scale / 13).toFixed(2)}em`
+      const r1 = em(4), r2 = em(11), r1b = em(6), r2b = em(22), r3b = em(40)
       return part('ease-in-out',
-        `@keyframes ${animName}{0%,100%{text-shadow:0 0 ${r1}px ${color}80, 0 0 ${r2}px ${color}40;}50%{text-shadow:0 0 ${r1b}px ${color}cc, 0 0 ${r2b}px ${color}88, 0 0 ${r3b}px ${color}44;}}`)
+        `@keyframes ${animName}{0%,100%{text-shadow:0 0 ${r1} ${color}80, 0 0 ${r2} ${color}40;}50%{text-shadow:0 0 ${r1b} ${color}cc, 0 0 ${r2b} ${color}88, 0 0 ${r3b} ${color}44;}}`)
     }
     default:
       return null

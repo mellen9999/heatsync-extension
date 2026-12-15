@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.210] — 2026-12-14
+
+### fixed
+- **tab onto an emote that is still loading shows its name, never an empty box** — a search result whose picture has not arrived yet stands in as its name while you tab through; the picture replaces it when it lands. chrome, edge and firefox.
+
 ## [1.7.209] — 2026-12-14
 
 ### changed

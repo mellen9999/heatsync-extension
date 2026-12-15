@@ -2,5 +2,5 @@
   "extends": "./tsconfig.json",
   "compilerOptions": { "checkJs": true, "noEmit": true, "strict": false },
   "include": ["types/**/*.d.ts", "src/**/*.js"],
-  "exclude": ["node_modules/**", "chrome/**", "dist/**", "src/lib/picture-ready.js"]
+  "exclude": ["node_modules/**", "chrome/**", "dist/**", "src/lib/picture-ready.js", "src/lib/pointer-kind.js", "src/lib/label-tip.js"]
 }

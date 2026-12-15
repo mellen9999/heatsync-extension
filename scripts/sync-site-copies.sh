@@ -40,6 +40,12 @@
 # names (cards, readable...) are its own, so the build wraps it in a scope (hsPictureReady, scripts/lib/scope-site-module.mjs).
 # tests/a-tabbed-emote-never-draws-empty.test.js runs it through the box's real chip builders.
 #
+# client/utils/label-tip.js (+ pointer-kind.js, which says whether the last press was a finger) is a setting label's tip for a
+# finger and a keyboard: a tap on the dotted label opens its explanation in the row, a second tap closes it, the setting does not
+# flip. Their top-level names (open, close, seq) are their own, so the build wraps each in a scope (hsPointerKind, hsLabelTips,
+# scripts/lib/scope-site-module.mjs); label-tip reads pointer-kind through the scope. tests/settings-label-tip.test.js runs both
+# as the bundle has them, and scripts/render/settings-label-tip.ts taps a real label.
+#
 # scripts/lib/{inline-doctrine,strip-comments}.mjs → tests/lib/: the inline-css doctrine scanner,
 # so the site and the extension judge js-built style by the same rules.
 #
@@ -134,6 +140,8 @@ for pair in \
   client/utils/stream-event-text.js:src/lib/stream-event-text.js \
   client/cosmetics/animated-texture.js:src/lib/animated-texture.js \
   client/emotes/picture-ready.js:src/lib/picture-ready.js \
+  client/utils/pointer-kind.js:src/lib/pointer-kind.js \
+  client/utils/label-tip.js:src/lib/label-tip.js \
   client/card/card-time.js:src/lib/card-time.js \
   client/card/card-model.js:src/lib/card-model.js \
   client/card/card-render.js:src/lib/card-render.js \

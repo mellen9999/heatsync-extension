@@ -44,6 +44,7 @@ import { checks, closeContext, errors, fail, section, watchdog } from './render/
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
 import { rowKeysCheck } from './render/row-keys'
+import { settingsLabelTipCheck } from './render/settings-label-tip'
 import { signedOutCheck } from './render/signed-out'
 import { simulcastModCheck } from './render/simulcast-mod'
 import { soundCheck } from './render/sounds'
@@ -134,6 +135,8 @@ try {
   await section('kickModCheck', () => kickModCheck())
   await section('modHoverCheck', () => modHoverCheck())
   await section('badgeTipCheck', () => badgeTipCheck())
+  // a setting's explanation for a finger: a tap on the dotted label opens it in the row, a mouse still hovers
+  await section('settingsLabelTipCheck', () => settingsLabelTipCheck())
   await section('youtubeSendCheck', () => youtubeSendCheck())
 
   // ── one send on three platforms is one row; a mod removes ONE copy ───────

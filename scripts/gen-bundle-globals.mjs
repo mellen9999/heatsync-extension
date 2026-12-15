@@ -16,7 +16,7 @@ import ts from 'typescript'
 const OUT = 'types/checkjs/bundle-globals.d.ts'
 const DIRS = ['lib', 'multichat', 'content', 'background']
 // a site copy the build wraps in a scope (scopeSiteModule): its exports are one namespace global (types/checkjs/site-modules.d.ts), not bare ones
-const WRAPPED = new Set(['lib/picture-ready.js'])
+const WRAPPED = new Set(['lib/picture-ready.js', 'lib/pointer-kind.js', 'lib/label-tip.js'])
 const files = DIRS.flatMap((d) => readdirSync(`src/${d}`).filter((f) => f.endsWith('.js')).sort().map((f) => `${d}/${f}`)).filter((f) => !WRAPPED.has(f))
 const program = ts.createProgram(files.map((f) => `src/${f}`), { allowJs: true, checkJs: false, noEmit: true, skipLibCheck: true })
 const checker = program.getTypeChecker()

@@ -3,3 +3,5 @@
 // type here would put its own (site-checked) JSDoc slips on this repo's ratchet.
 declare const hsTheme: any
 declare const hsPictureReady: any
+declare const hsPointerKind: any
+declare const hsLabelTip: any

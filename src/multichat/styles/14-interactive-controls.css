@@ -916,6 +916,22 @@
       cursor: help;
       border-bottom: 1px dotted var(--hs-border);
     }
+    /* a tapped label's tip: plain text in the flow, inside its row, under the setting (lib/label-tip.js) */
+    .hs-mc-setting-row:has(> .hs-label-tip) {
+      flex-wrap: wrap !important;
+    }
+    .hs-label-tip {
+      flex: 0 0 100%;
+      box-sizing: border-box;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--hs-fg);
+    }
+    .hs-mc-setting-label[tabindex]:focus-visible {
+      outline: none;
+      background: var(--hs-fg);
+      color: var(--hs-bg) !important;
+    }
     #hs-settings-tip {
       position: fixed;
       z-index: 99999;

@@ -43,6 +43,8 @@ const FILES = [
   ['client/utils/stream-event-text.js', 'src/lib/stream-event-text.js'],
   ['client/cosmetics/animated-texture.js', 'src/lib/animated-texture.js'],
   ['client/emotes/picture-ready.js', 'src/lib/picture-ready.js'],
+  ['client/utils/pointer-kind.js', 'src/lib/pointer-kind.js'],
+  ['client/utils/label-tip.js', 'src/lib/label-tip.js'],
   ['client/card/card-time.js', 'src/lib/card-time.js'],
   ['client/card/card-model.js', 'src/lib/card-model.js'],
   ['client/card/card-render.js', 'src/lib/card-render.js'],

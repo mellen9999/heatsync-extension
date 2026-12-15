@@ -88,7 +88,9 @@
         "src/lib/stream-event-text.js",
         "src/lib/chat-gifs.js",
         "src/lib/animated-texture.js",
-        "src/lib/picture-ready.js"
+        "src/lib/picture-ready.js",
+        "src/lib/pointer-kind.js",
+        "src/lib/label-tip.js"
       ],
       "formatter": {
         "enabled": false

@@ -1260,6 +1260,12 @@ function readMultichatModules() {
   // lands), copied byte for byte: its names (cards, readable...) are its own, so it is wrapped like animated-texture. No imports.
   combined += `\n// --- lib/picture-ready.js ---\n${scopeSiteModule(readFileSync(join(SRC_DIR, 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')}\n`
 
+  // label-tip.js is the site's setting-label tip for a finger and a keyboard (a tap opens the explanation in the row), copied byte for
+  // byte; pointer-kind.js says whether the last press was a finger. Both keep names (open, close...) of their own, so each is wrapped,
+  // and label-tip reads pointer-kind through its scope. No other imports.
+  combined += `\n// --- lib/pointer-kind.js ---\n${scopeSiteModule(readFileSync(join(SRC_DIR, 'lib', 'pointer-kind.js'), 'utf8'), 'hsPointerKind')}\n`
+  combined += `\n// --- lib/label-tip.js ---\n${scopeSiteModule(readFileSync(join(SRC_DIR, 'lib', 'label-tip.js'), 'utf8'), 'hsLabelTip', { lastPointerWasTouch: 'hsPointerKind.lastPointerWasTouch' })}\n`
+
   // The colour theme engine (shared/theme.js, a byte copy of the site's): its names (rgb, mix, pure, fill,
   // luminance...) mean other things in this scope, so it is wrapped like animated-texture above. No imports.
   combined += `\n// --- shared/theme.js ---\n${scopeSiteModule(readFileSync(join(__dirname, 'shared', 'theme.js'), 'utf8'), 'hsTheme')}\n`

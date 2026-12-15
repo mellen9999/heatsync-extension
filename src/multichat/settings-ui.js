@@ -74,6 +74,7 @@ function _renderSetSubtabBar() {
 let _setQuery = ''
 const _setCollapsed = new Set() // '<category>|<section title>'
 let _setFocusRow = null // data-set-row id of keyboard focus
+let _setLabelTips = null // the dotted labels' tap tip (lib/label-tip.js), armed after every draw
 let _setPaneCtx = '' // pane identity for scroll preservation
 // Opening ~90 settings at once is the single loudest thing a new user meets
 // ("very confusing and a lot to learn" — first external tester, 2026-07-25).
@@ -1706,6 +1707,8 @@ function renderSettingsTab() {
     msgsEl.addEventListener(
       'mouseenter',
       (e) => {
+        // a finger never hovers: the browser fakes this on a tap and never fakes the leave
+        if (hsPointerKind.lastPointerWasTouch()) return
         var label = e.target.closest('.hs-mc-setting-label[data-tip]')
         if (!label) return
         var tipEl = document.getElementById('hs-settings-tip')
@@ -1729,5 +1732,17 @@ function renderSettingsTab() {
       },
       { capture: true, signal: mcSignal },
     )
+    // a finger has no hover: a tap on the dotted label opens the same text inside its row
+    _setLabelTips = hsLabelTip.labelTips(msgsEl, {
+      label: '.hs-mc-setting-label[data-tip]',
+      text: (el) => el.dataset.tip || '',
+      place: (el, node) => {
+        document.getElementById('hs-settings-tip')?.classList.remove('visible')
+        return (el.closest('.hs-mc-setting-row') || el.parentElement).appendChild(node)
+      },
+    })
+    const tipsHere = _setLabelTips
+    mcSignal.addEventListener('abort', () => tipsHere.destroy())
   }
+  _setLabelTips?.arm()
 }

@@ -166,6 +166,8 @@
     }
     /* a chip whose picture is still downloading: its name is drawn behind it (src/lib/picture-ready.js), centred in the line */
     #hs-mc-input .hs-input-emote[data-pending] { background-position: 0 50%; }
+    /* firefox draws an unloaded img's alt text itself: with the card up that is the name twice, so only then is it hidden */
+    #hs-mc-input .hs-input-emote[data-pending][style*="background-image"] { font-size: 0; }
     /* WYSIWYG zero-width / overlay emote stacking in input.
        Fixed height keeps line layout stable when overlays render larger than
        the base; overflow:visible lets tall overlays bleed above/below the

@@ -57,6 +57,7 @@ const SHOTS: Shot[] = [
       await yt(s, 'plumline', 'first time here, followed. good stream')
       await s.tw('dunebloom', TW.dunebloom, 'welcome in, stay a while')
       await s.kick('wrenfield', KK.wrenfield, 'that was the last boss, right?')
+      await s.prove()
     },
   },
   {
@@ -69,6 +70,7 @@ const SHOTS: Shot[] = [
       await yt(s, 'tallowmint', 'pxHEART best part of my day')
       await s.kick('saltpine', KK.saltpine, 'pxCAT pxCAT the whole chat right now')
       await yt(s, 'harbornoon', 'pxEYES did you see that')
+      await s.prove()
       // a word and Tab: the emote's picture goes into the box, and a space takes the word as it is
       await s.p.keyboard.type('see you all tomorrow pxHE', { delay: 40 })
       await s.p.keyboard.press('Tab')
@@ -87,6 +89,7 @@ const SHOTS: Shot[] = [
     async run(s) {
       await s.tw('quillbyte', TW.quillbyte, 'the new level is huge')
       await s.kick('marblefox', KK.marblefox, 'just got here, what did i miss')
+      await s.prove()
       await s.p.click('#hs-mc-emote-btn')
       await s.p.waitForSelector('#hs-mc-emote-picker.visible')
       await s.p.waitForTimeout(800)
@@ -104,6 +107,7 @@ const SHOTS: Shot[] = [
       await yt(s, 'tallowmint', 'pxSKULL pxSKULL pxSKULL pxSKULL pxSKULL pxSKULL')
       await s.tw('tinrobin', TW.tinrobin, 'pxGG')
       await s.kick('lanternoat', KK.lanternoat, 'pxGHOST pxGHOST')
+      await s.prove()
     },
   },
   {
@@ -121,6 +125,7 @@ const SHOTS: Shot[] = [
       await yt(s, 'harbornoon', 'what is the plan for tonight')
       await s.notice('quillbyte', TW.quillbyte, 'msg-id=announcement;msg-param-color=PRIMARY', '', 'giveaway tonight at nine, stay tuned')
       await s.kick('lanternoat', KK.lanternoat, 'see you at nine')
+      await s.prove()
     },
   },
   {
@@ -131,6 +136,7 @@ const SHOTS: Shot[] = [
       await s.kick('marblefox', KK.marblefox, 'just got here, what did i miss')
       await yt(s, 'copperwren', 'hello from youtube, the chat is so alive')
       await s.tw('velvetmoth', TW.velvetmoth, 'the whole intro, rewind is on')
+      await s.prove()
       await s.p.keyboard.type('hi from the extension, no heatsync account here', { delay: 20 })
       await s.p.waitForTimeout(500)
     },
@@ -279,7 +285,7 @@ async function main() {
   const todo = SHOTS.filter((x, i) => !ONLY.length || ONLY.includes(String(i + 1)) || ONLY.includes(x.file))
   for (const shot of todo) {
     console.log(`\n── ${shot.file} ──`)
-    const s = await bootStage({ ...base, ...shot.opts } as StageOpts)
+    const s = await bootStage({ ...base, kickLogin: shot.file < '07', ...shot.opts } as StageOpts)
     try {
       await shot.run(s)
       await s.settle()
@@ -310,7 +316,7 @@ async function main() {
   }
   if (wantTiles.length) {
     // the marquee's panel is shot the way 01 is, alone, then cropped
-    const s = await bootStage({ ...base, ...SHOTS[0].opts } as StageOpts)
+    const s = await bootStage({ ...base, kickLogin: true, ...SHOTS[0].opts } as StageOpts)
     try {
       await SHOTS[0].run(s)
       await s.settle()

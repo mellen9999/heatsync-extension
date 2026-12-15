@@ -30,7 +30,7 @@ every picture is fixture data (invented channel, chatters, and pixel emotes draw
 7. `07-user-card` a name's card
 8. `08-settings` settings, with search
 
-shots 01-06 were retaken on 1.7.209 for the `[T] [K] [Y]` chips at the box's left (the old tag and send row are gone). the fixture is signed in on twitch only, so the kick chip shows struck through, the real default until a kick login is proven. 07, 08 and both tiles are unchanged. no shot has ever shown zebra: it is off by default.
+shots 01-06 were retaken on 1.7.209 for the `[T] [K] [Y]` chips at the box's left (the old tag and send row are gone). the fixture browser holds a twitch and a kick login and sends one real first line (`prove()` in `scripts/render/store-stage.ts`), which is what makes the panel draw `[K]` as available, not struck; that line is left out of the picture. 07, 08 and both tiles are unchanged. no shot has ever shown zebra: it is off by default. the github readme picture `docs/img/panel.png` comes from `bun scripts/render-readme-panel.ts` the same way.
 
 ## claims checked in code
 

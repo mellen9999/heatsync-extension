@@ -47,6 +47,10 @@ export interface StageOpts {
   recent?: string[]
   /** extra ui settings (storage.sync ui_settings) */
   settings?: Record<string, unknown>
+  /** the browser holds a kick login as well as the twitch one */
+  kickLogin?: boolean
+  /** the panel's size in css px, when it is not a store shot's 640x372 */
+  size?: { w: number; h: number }
   /** name colour by youtube author id (the panel reads a chosen colour from the paints batch) */
   ytColors?: Record<string, string>
   /** the viewer's own login: mentions of it light up */
@@ -78,7 +82,7 @@ export async function bootStage(o: StageOpts) {
       '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests',
     ],
     {
-      viewport: { width: SHOT_W / SCALE, height: (SHOT_H - CAP_H) / SCALE },
+      viewport: o.size ? { width: o.size.w, height: o.size.h } : { width: SHOT_W / SCALE, height: (SHOT_H - CAP_H) / SCALE },
       deviceScaleFactor: SCALE,
       env: { ...process.env, FONTCONFIG_FILE: fontsConf },
     },
@@ -117,11 +121,15 @@ export async function bootStage(o: StageOpts) {
         return r.fulfill({ status: 200, contentType: 'image/png', body: emotePng(art), headers: CORS })
       })
     }
+    // the kick login probe asks kick's api for a name; it is best-effort, so a refusal costs only the name
+    if (o.kickLogin) await c.route('https://kick.com/**', (r: any) => r.abort())
     await c.route('https://www.twitch.tv/**', (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: PAGE }))
     await c.addCookies([
       { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
       { name: 'login', value: o.viewer, domain: '.twitch.tv', path: '/', secure: true },
     ])
+    // a browser that is signed in on kick too: the panel proves it with a first send (prove)
+    if (o.kickLogin) await c.addCookies([{ name: 'session_token', value: 'harnesstoken0000', domain: '.kick.com', path: '/', secure: true }])
 
     let sw = c.serviceWorkers()[0]
     if (!sw) sw = await c.waitForEvent('serviceworker', { timeout: 20_000 })
@@ -206,6 +214,27 @@ export async function bootStage(o: StageOpts) {
       errors,
       stop,
       toTab,
+      /**
+       * a real first send, the way a person's first line goes: the panel asks which joined legs are signed in
+       * (the harness browser holds a twitch and a kick login), so the kick chip is drawn as the available,
+       * not-chosen leg it is for them, and never struck as a leg that is signed out. Called after the room's
+       * lines (the viewer's line is stamped now, and would put every older line before it). The line is the
+       * viewer's own and is left out of the picture (settle), as if it had not been said
+       */
+      async prove() {
+        await p.click('#hs-mc-input, #hs-mc-container [contenteditable="true"]').catch(() => {})
+        await p.keyboard.type('hi', { delay: 30 })
+        await p.keyboard.press('Enter')
+        await p.waitForFunction(
+          () => {
+            const m = document.getElementById('hs-mc-messages')
+            return !!m && [...m.children].some((row) => (row as HTMLElement).innerText.trim().endsWith('hi'))
+          },
+          null,
+          { timeout: 15_000 },
+        )
+        await p.waitForTimeout(800)
+      },
       /** a twitch chat line; `tags` are extra raw tags (";first-msg=1") */
       async tw(who: string, color: string, text: string, tags = '') {
         const login = who.toLowerCase()
@@ -259,7 +288,9 @@ export async function bootStage(o: StageOpts) {
         await p.evaluate(() => {
           const m = document.getElementById('hs-mc-messages')
           if (!m) return
-          const rows = [...m.children] as HTMLElement[]
+          // the proof line of the first send (above) is the viewer's own: it is not part of the room's chat
+          for (const row of [...m.children] as HTMLElement[]) if (row.innerText.trim().endsWith(': hi')) row.style.display = 'none'
+          const rows = [...m.children].filter((r) => (r as HTMLElement).style.display !== 'none') as HTMLElement[]
           const top = m.getBoundingClientRect().top
           for (const row of rows) {
             if (row.getBoundingClientRect().top >= top - 0.5) break

@@ -138,6 +138,7 @@ jobs:
           bun scripts/render-tab-cycle.ts
           bun scripts/render-tab-cycle-kick.ts
           bun scripts/render-tab-slow.ts
+          bun scripts/render-ctx-reload.ts
 
   # Dependencies with a known high/critical advisory, and secrets in the commits
   # a push brings. The nightly runs the same two over the whole history.

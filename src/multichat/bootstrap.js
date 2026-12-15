@@ -791,30 +791,8 @@ function _hsMcOnCtxDeath() {
     lifecycle.abort()
   } catch (_) {}
   if (window.__heatsyncReloadScheduled) return
-  window.__heatsyncReloadScheduled = true
   hsDiag('ctx_death', { hidden: document.hidden, focus: document.hasFocus() })
-  const doReload = () => {
-    if (_hsMcTakenOver) return
-    try {
-      location.reload()
-    } catch (_) {}
-  }
-  if (document.visibilityState === 'visible') {
-    setTimeout(doReload, 1000 + Math.random() * 4000)
-    return
-  }
-  hsDiag('reload_deferred')
-  const wake = () => {
-    if (document.visibilityState !== 'visible' && !document.hasFocus()) return
-    document.removeEventListener('visibilitychange', wake)
-    window.removeEventListener('focus', wake)
-    window.removeEventListener('pageshow', wake)
-    hsDiag('reload_wake')
-    setTimeout(doReload, 500 + Math.random() * 2000)
-  }
-  document.addEventListener('visibilitychange', wake)
-  window.addEventListener('focus', wake)
-  window.addEventListener('pageshow', wake)
+  hsScheduleCtxReload(() => _hsMcTakenOver)
 }
 
 // Fast context-death detector. chrome.runtime.id becomes undefined sync on

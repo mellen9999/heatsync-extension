@@ -24,7 +24,9 @@ import { readFileSync } from 'node:fs'
 
 // ── Harness: load the IIFE into a fresh isolated context each test ─────────────
 
-const SRC = readFileSync(new URL('../src/lib/error-reporter.js', import.meta.url), 'utf8')
+// the reload a dead context asks for is the shared helper's (lib/ctx-reload.js, one scope with the reporter in a bundle)
+const CTX_RELOAD = readFileSync(new URL('../src/lib/ctx-reload.js', import.meta.url), 'utf8')
+const SRC = `${CTX_RELOAD}\n${readFileSync(new URL('../src/lib/error-reporter.js', import.meta.url), 'utf8')}`
 
 /**
  * Execute the error-reporter IIFE in a mock environment.
@@ -63,7 +65,7 @@ function loadReporter({
       getManifest: () => ({ version: manifestVersion }),
       lastError: null,
       get id() {
-        return 'fakeid'
+        return this._dead ? undefined : 'fakeid'
       },
     },
     storage: {
@@ -91,6 +93,7 @@ function loadReporter({
       if (!listeners[type]) listeners[type] = []
       listeners[type].push(fn)
     },
+    removeEventListener() {},
     _listeners: listeners,
     _fireError(eventObj) {
       for (const fn of listeners.error || []) fn(eventObj)
@@ -103,6 +106,8 @@ function loadReporter({
   // document stub for ctx-death path
   const doc = {
     visibilityState: 'visible',
+    activeElement: null,
+    hasFocus: () => true,
     addEventListener() {},
     removeEventListener() {},
   }
@@ -139,7 +144,14 @@ function loadReporter({
     if (timers[id]) timers[id].fired = true
   }
 
-  const location = { hostname, href }
+  const location = {
+    hostname,
+    href,
+    reloads: 0,
+    reload() {
+      this.reloads++
+    },
+  }
   const nativeConsoleError = console_.error
 
   fn(win, win, pageWorld ? undefined : chrome, location, console_, doc, setTimeoutShim, clearTimeoutShim, fetchSpy)
@@ -157,7 +169,7 @@ function loadReporter({
     }
   }
 
-  return { win, chrome, reporter, runTimers, fetchSpy, timers, console_, nativeConsoleError, printed }
+  return { win, chrome, doc, location, reporter, runTimers, fetchSpy, timers, console_, nativeConsoleError, printed }
 }
 
 // ── Installation ───────────────────────────────────────────────────────────────
@@ -1137,5 +1149,45 @@ describe('extension world: our own console.error is still reported', () => {
     expect(stored[0].type).toBe('console')
     expect(stored[0].msg).toContain('[heatsync] sync failed:')
     expect(printed).toEqual([['[heatsync] sync failed:', 'boom']])
+  })
+})
+
+// ── a dead context's reload waits for the typist ────────────────────────────────
+
+describe('ctx-death reload', () => {
+  const dead = () => {
+    const h = loadReporter()
+    h.chrome.runtime._dead = true
+    return h
+  }
+  const ctxError = (win) => {
+    const err = new Error('Extension context invalidated')
+    err.stack = 'at chrome-extension://abc/content.js:1:1'
+    win._fireError({ error: err, filename: 'chrome-extension://abc/content.js', lineno: 1 })
+  }
+  // one due timer at a time: a held reload asks again, so "run them all" would never end
+  const fireNext = (timers) => {
+    const t = timers.find((x) => !x.fired)
+    t.fired = true
+    t.cb()
+  }
+
+  test('a dead context with nobody typing reloads the page', () => {
+    const { win, timers, location } = dead()
+    ctxError(win)
+    fireNext(timers)
+    expect(location.reloads).toBe(1)
+  })
+
+  test('a dead context reloads nothing under a typist: a line half written in a focused box is kept', () => {
+    const { win, timers, location, doc } = dead()
+    doc.activeElement = { tagName: 'TEXTAREA', isContentEditable: false, value: 'gg that was', type: 'textarea' }
+    ctxError(win)
+    fireNext(timers)
+    expect(location.reloads).toBe(0)
+    expect(timers.filter((t) => !t.fired).map((t) => t.ms)).toEqual([2000])
+    doc.activeElement.value = ''
+    fireNext(timers)
+    expect(location.reloads).toBe(1)
   })
 })

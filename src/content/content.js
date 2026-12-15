@@ -229,23 +229,7 @@
     try {
       lifecycle.abort()
     } catch (_) {}
-    if (window.__heatsyncReloadScheduled) return
-    window.__heatsyncReloadScheduled = true
-    const doReload = () => {
-      if (_hsTakenOver) return
-      try {
-        location.reload()
-      } catch (_) {}
-    }
-    if (document.visibilityState === 'visible') {
-      setTimeout(doReload, 1000 + Math.random() * 4000)
-    } else {
-      document.addEventListener('visibilitychange', function once() {
-        if (document.visibilityState !== 'visible') return
-        document.removeEventListener('visibilitychange', once)
-        setTimeout(doReload, 500 + Math.random() * 2000)
-      })
-    }
+    hsScheduleCtxReload(() => _hsTakenOver)
   }, 2000)
   _timers.intervals.push(_hsCtxDeathTimer)
 
@@ -281,23 +265,7 @@
       try {
         lifecycle.abort()
       } catch (_) {}
-      if (window.__heatsyncReloadScheduled) return
-      window.__heatsyncReloadScheduled = true
-      const doReload = () => {
-        if (_hsTakenOver) return
-        try {
-          location.reload()
-        } catch (_) {}
-      }
-      if (document.visibilityState === 'visible') {
-        setTimeout(doReload, 1000 + Math.random() * 4000)
-      } else {
-        document.addEventListener('visibilitychange', function once() {
-          if (document.visibilityState !== 'visible') return
-          document.removeEventListener('visibilitychange', once)
-          setTimeout(doReload, 500 + Math.random() * 2000)
-        })
-      }
+      hsScheduleCtxReload(() => _hsTakenOver)
     })
   }
   _hsOpenCtxDeathPort()

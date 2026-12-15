@@ -1929,34 +1929,7 @@ async function init() {
   // tabs don't all reload at once and crash Chrome. Dedupe via global flag —
   // bootstrap.js + content.js may also schedule.
   cleanup.setInterval(() => {
-    const scheduleReload = () => {
-      if (window.__heatsyncReloadScheduled) return
-      window.__heatsyncReloadScheduled = true
-      const doReload = () => {
-        try {
-          location.reload()
-        } catch (_) {}
-      }
-      if (document.visibilityState === 'visible') {
-        setTimeout(doReload, 1000 + Math.random() * 4000)
-      } else {
-        // Not visibilitychange alone — popout windows can miss the
-        // hidden→visible flip (wayland/occlusion tracking) and then a
-        // torn-down tab stays frozen forever. focus/pageshow are the escape
-        // hatches; hasFocus() counts as proof-of-visible in case the
-        // visibility state itself is stuck at 'hidden'.
-        const wake = () => {
-          if (document.visibilityState !== 'visible' && !document.hasFocus()) return
-          document.removeEventListener('visibilitychange', wake)
-          window.removeEventListener('focus', wake)
-          window.removeEventListener('pageshow', wake)
-          setTimeout(doReload, 500 + Math.random() * 2000)
-        }
-        document.addEventListener('visibilitychange', wake)
-        window.addEventListener('focus', wake)
-        window.addEventListener('pageshow', wake)
-      }
-    }
+    const scheduleReload = () => hsScheduleCtxReload()
     try {
       if (!chrome.runtime?.id) throw new Error('dead')
       browser.runtime.sendMessage({ type: 'ping' }).catch(() => {

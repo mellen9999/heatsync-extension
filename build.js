@@ -268,6 +268,7 @@ function checkMultichatOrphanedRenames(mcDir) {
 function checkScopeCollisions() {
   const LIB_FILES = [
     'error-reporter.js',
+    'ctx-reload.js',
     'config.js',
     'cleanup.js',
     'user-key.js',
@@ -800,6 +801,7 @@ function stripExports(content) {
 //   options from FONT_GRID, and these are concatenated into one scope in order.
 const LIB_ORDER = [
   'error-reporter.js',
+  'ctx-reload.js',
   'config.js',
   'cleanup.js',
   'user-key.js',
@@ -828,7 +830,15 @@ const LIB_ORDER = [
 // thin scripts (settings-schema alone is ~70KB), so it's opt-in per entry —
 // verifyLibSlim() below fails the build if an entry starts referencing a lib
 // file it doesn't embed.
-const LIB_CORE = new Set(['error-reporter.js', 'cleanup.js', 'emote-tier.js', 'utils.js', 'diag.js', 'browser-api.js'])
+const LIB_CORE = new Set([
+  'error-reporter.js',
+  'ctx-reload.js',
+  'cleanup.js',
+  'emote-tier.js',
+  'utils.js',
+  'diag.js',
+  'browser-api.js',
+])
 
 // Opt-in lib files per non-multichat content script (multichat bundles embed
 // the full lib). Derived from actual symbol use — keep in sync via the guard.

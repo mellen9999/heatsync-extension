@@ -179,32 +179,7 @@ const runtime = {
           // error. Unambiguous (unlike storage-missing which fires in MAIN
           // world too). Arm a deferred-to-visibility reload, dedupe via the
           // global flag content/bootstrap/main use.
-          try {
-            if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window.__heatsyncReloadScheduled) {
-              window.__heatsyncReloadScheduled = true
-              const doReload = () => {
-                try {
-                  location.reload()
-                } catch (_) {}
-              }
-              if (document.visibilityState === 'visible') {
-                setTimeout(doReload, 1000 + Math.random() * 4000)
-              } else {
-                // focus/pageshow escape hatches — popout windows can miss the
-                // hidden→visible visibilitychange (see bootstrap.js ctx-death)
-                const wake = () => {
-                  if (document.visibilityState !== 'visible' && !document.hasFocus()) return
-                  document.removeEventListener('visibilitychange', wake)
-                  window.removeEventListener('focus', wake)
-                  window.removeEventListener('pageshow', wake)
-                  setTimeout(doReload, 500 + Math.random() * 2000)
-                }
-                document.addEventListener('visibilitychange', wake)
-                window.addEventListener('focus', wake)
-                window.addEventListener('pageshow', wake)
-              }
-            }
-          } catch (_) {}
+          hsScheduleCtxReload()
         }
         return null
       }

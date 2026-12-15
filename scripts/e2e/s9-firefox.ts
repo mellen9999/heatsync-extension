@@ -16,6 +16,7 @@ import { join } from 'node:path'
 import { launchFirefox } from '../lib/firefox'
 import {
   bad,
+  ffYtWall,
   info,
   liveChannels,
   liveYtVideo,
@@ -50,18 +51,25 @@ const YT_FLOW_MS = 120_000
 /** A fresh load: panel mounted, the tab the shown one, chat flowing. */
 async function land(ff: FF, p: Page, url: string, label: string, flowMs?: number) {
   await ff.goto(url)
-  if (!(await waitPanel(ff))) return bad(`${label}: panel never mounted`), false
+  if (!(await waitPanel(ff))) {
+    await ffYtWall(ff)
+    bad(`${label}: panel never mounted`)
+    return false
+  }
   if (!(await ff.ensureVisible())) info(`${label}: headless firefox still reads the tab hidden`)
-  return flows(p, label, undefined, flowMs)
+  return flows(p, label, undefined, flowMs, ff)
 }
 
-async function flows(p: Page, label: string, expect?: string, ms = 45_000) {
+async function flows(p: Page, label: string, expect?: string, ms = 45_000, ff?: FF) {
   const flowing = await rowsFlow(p, ms)
   const st: any = await panel(p)
   const live = (st.tabs || []).find((t: string) => t.startsWith('live='))
   info(`${label}: ${JSON.stringify({ url: st.url?.slice(0, 60), rows: st.rows, offline: st.offline, live })}`)
-  if (!flowing) bad(`${label}: chat did not flow in the panel within ${ms / 1000}s`, st)
-  else if (expect && live && !live.toLowerCase().includes(expect.slice(0, 10))) bad(`${label}: live tab names "${live}"`)
+  if (!flowing) {
+    // a youtube leg that ended on the captcha wall is skipped, said out loud (lib.ts bad)
+    if (ff) await ffYtWall(ff)
+    bad(`${label}: chat did not flow in the panel within ${ms / 1000}s`, st)
+  }  else if (expect && live && !live.toLowerCase().includes(expect.slice(0, 10))) bad(`${label}: live tab names "${live}"`)
   else ok(`${label}: chat flows`)
   return flowing
 }

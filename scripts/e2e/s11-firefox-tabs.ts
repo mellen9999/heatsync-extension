@@ -18,7 +18,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchFirefox } from '../lib/firefox'
-import { bad, info, liveChannels, liveYtVideo, ok, panel, ROOT, ringSince, rowsFlow, scenario, sleep } from './lib'
+import { bad, ffYtWall, info, liveChannels, liveYtVideo, ok, panel, ROOT, ringSince, rowsFlow, scenario, sleep } from './lib'
 
 const FF_EXT = process.env.E2E_FF_EXT || join(ROOT, 'dist', 'firefox')
 
@@ -102,7 +102,10 @@ export async function s11FirefoxTabs() {
       await ff.wd('POST', '/window', { handle: tabs[i].handle })
       await ff.goto(tabs[i].url)
       await front(i)
-      if (!(await rowsFlow(p, 45_000))) bad(`${tabs[i].name}: chat never flowed on load`, await panel(p))
+      if (!(await rowsFlow(p, 45_000))) {
+        await ffYtWall(ff)
+        bad(`${tabs[i].name}: chat never flowed on load`, await panel(p))
+      }
       await ff.page(RECORDER).catch((e) => bad(`${tabs[i].name}: recorder did not install`, String(e)))
     }
     await sleep(15_000)

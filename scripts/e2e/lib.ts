@@ -21,6 +21,7 @@ import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
+import { knownIssue, utcDay } from './known'
 
 /** a firefox leg's chance to say youtube walled it, before it reports what that wall broke */
 export const ffYtWall = (ff: { page: <T>(script: string) => Promise<T> }) => noteFfYtWall(_scenario, ff, info)
@@ -39,6 +40,8 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 export type { Finding }
 export const findings: Finding[] = []
 export const passes: string[] = []
+/** findings a dated entry in known.ts covered: said, kept in the report, not counted */
+export const knownHits: { scenario: string; what: string; until: string }[] = []
 /** the identity of every check that held (confirm.ts norm): what the second run is judged against */
 export const passKeys: string[] = []
 let _scenario = ''
@@ -55,6 +58,12 @@ export function ok(msg: string, name?: string) {
 export function bad(what: string, detail?: unknown, check?: string) {
   if (excusedByYtWall(_scenario, what, detail, !!process.env.CI)) {
     info(`skipped: youtube walled this runner (google.com/sorry), not counted: ${what}`)
+    return
+  }
+  const known = knownIssue(_scenario, what, !!process.env.CI, utcDay())
+  if (known) {
+    knownHits.push({ scenario: _scenario, what, until: known.until })
+    info(`known until ${known.until}, not counted: ${what} (${known.why})`)
     return
   }
   findings.push({ scenario: _scenario, what, detail, ...(check ? { check } : {}) })
@@ -536,5 +545,5 @@ export async function shot(p: any, name: string) {
 }
 export function writeReport(extra: Record<string, unknown> = {}) {
   mkdirSync(OUT, { recursive: true })
-  writeFileSync(join(OUT, 'report.json'), JSON.stringify({ passes, findings, ...extra }, null, 1))
+  writeFileSync(join(OUT, 'report.json'), JSON.stringify({ passes, findings, known: knownHits, ...extra }, null, 1))
 }

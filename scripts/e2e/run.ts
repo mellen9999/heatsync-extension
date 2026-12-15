@@ -13,7 +13,7 @@
  */
 import { appendFileSync } from 'node:fs'
 import { runConfirmed } from './confirm-run'
-import { findings, OUT, passes, passKeys, writeReport } from './lib'
+import { findings, knownHits, OUT, passes, passKeys, writeReport } from './lib'
 import { s1Tabs } from './s1-tabs'
 import { s2Kick, s2Twitch, s2Youtube } from './s2-spa'
 import { s3Sw } from './s3-sw'
@@ -120,8 +120,9 @@ const outcome = await runConfirmed(picked, {
 clearTimeout(ceiling)
 writeReport({ flakedOnce: outcome.flaked, failedOnlyOnRerun: outcome.fresh, reran: outcome.reran })
 console.log(
-  `\n${findings.length ? '✗' : '✓'} e2e: ${passes.length} checks passed, ${findings.length} findings${outcome.flaked.length ? `, ${outcome.flaked.length} flaked once (not counted)` : ''} — ${OUT}`,
+  `\n${findings.length ? '✗' : '✓'} e2e: ${passes.length} checks passed, ${findings.length} findings${outcome.flaked.length ? `, ${outcome.flaked.length} flaked once (not counted)` : ''}${knownHits.length ? `, ${knownHits.length} known (dated, not counted)` : ''} — ${OUT}`,
 )
 for (const f of findings) console.log(`  ✗ [${f.scenario}] ${f.what}`)
+for (const k of knownHits) summary(`- known until ${k.until} (not counted): [${k.scenario}] ${k.what}`)
 if (outcome.reran.length) summary(`e2e: ${findings.length} counted, ${outcome.flaked.length} flaked once, reran ${outcome.reran.join(', ')}`)
 process.exit(findings.length ? 1 : 0)

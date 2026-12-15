@@ -57,7 +57,8 @@ export function haveCertTools() {
 }
 
 /** Start the server and make a profile dir that trusts it. `prefs` go to launchFirefox, `profile` is its kept profile. */
-export function startFixtureWeb() {
+/** `imageDelayMs`: every picture host answers that much later (a slow cdn) */
+export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
   const dir = mkTmp('hs-ext-ffweb-')
   const profile = join(dir, 'profile')
   execFileSync('mkdir', [profile])
@@ -121,7 +122,10 @@ export function startFixtureWeb() {
         if (/\.(png|webp|gif)$/.test(url.pathname)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
         return json({}, 404)
       }
-      if (IMAGE_HOSTS.includes(host)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
+      if (IMAGE_HOSTS.includes(host)) {
+        if (opts.imageDelayMs) await new Promise((r) => setTimeout(r, opts.imageDelayMs))
+        return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
+      }
       const page = PAGE_HOSTS[host]
       if (page) {
         // twitch's own cookies, set here so the add-on finds a signed-in twitch the way a person's browser has

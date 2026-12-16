@@ -1726,7 +1726,8 @@ function fillBoxCss(b, k, angle, hash) {
       : `left:calc(0px - ${FGX});top:${back ? `calc(-1 * ${T})` : '0'};width:${FW};height:calc(${FH} + ${T});`
     const axis = b.axisX ? 'translateX' : 'translateY'
     from = `${axis}(0)`
-    to = `${axis}(${b.dir > 0 ? '' : '-'}${T})`
+    // A minus glued onto var() is not css; a px tile keeps its plain -Npx.
+    to = `${axis}(${b.dir > 0 ? T : b.px ? `-${T}` : `calc(-1 * ${T})`})`
     parts = b.layers.map(l => placedLayerCss(l, angle, b.axisX ? ox : '0px', b.axisX ? '0px' : ox))
   } else {
     // Static: exactly the name box, exactly its rest frame.

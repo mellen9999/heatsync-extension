@@ -45,7 +45,7 @@ export function hsCardRelativeTime(timestamp) {
   if (h < 24) return `${h}h`
   if (d < 7) return `${d}d`
   if (w < 5) return `${w}w`
-  if (mo < 12) return `${Math.min(mo, 99)}mo`
+  if (y < 1) return `${Math.min(mo, 99)}mo`
   return `${Math.min(y, 99)}y`
 }
 

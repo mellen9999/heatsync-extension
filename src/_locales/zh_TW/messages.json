@@ -21,7 +21,7 @@
     "message": "最近"
   },
   "popup_channel_placeholder": {
-    "message": "頻道"
+    "message": "頻道或 url"
   },
   "popup_btn_popout": {
     "message": "彈出視窗"
@@ -88,7 +88,7 @@
     "message": "登入"
   },
   "btn_auth_save_emotes": {
-    "message": "以儲存表情到你的 set"
+    "message": "以便在所有聊天室使用你的表情"
   },
   "btn_tab_channel": {
     "message": "頻道"
@@ -97,7 +97,7 @@
     "message": "全域"
   },
   "btn_tab_mine": {
-    "message": "我的"
+    "message": "庫存"
   },
   "btn_tab_emoji": {
     "message": "表情符號"
@@ -112,7 +112,7 @@
     "message": "無表情"
   },
   "btn_login_save_emotes": {
-    "message": "在 heatsync.org 登入以儲存表情"
+    "message": "登入以在所有聊天室使用你的表情"
   },
   "btn_cached": {
     "message": "快取"
@@ -571,7 +571,7 @@
     "message": "首訊息發光"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "每次工作階段首則訊息顯示橙色邊框"
+    "message": "每次工作階段首則訊息顯示黃色邊框"
   },
   "mc_settings_auto_claim": {
     "message": "自動領取頻道點數"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "傳送訊息..."
+    "message": "傳送訊息... 或用 / 輸入指令"
   },
   "mc_input_attach": {
     "message": "附加圖片或影片"
@@ -943,7 +943,7 @@
     "message": "本頻道"
   },
   "mc_emote_in_set": {
-    "message": "在你的 set 內"
+    "message": "庫存"
   },
   "mc_feed_delete_failed": {
     "message": "刪除失敗 — 請重試"
@@ -1300,19 +1300,19 @@
     "message": "顯示武器 emote"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "被標記為武器圖像的 emote。預設開啟。"
+    "message": "被標記為武器圖像的 emote。預設關閉。"
   },
   "mc_settings_show_drug": {
     "message": "顯示毒品 emote"
   },
   "mc_settings_show_drug_desc": {
-    "message": "被標記為毒品圖像的 emote。預設開啟。"
+    "message": "被標記為毒品圖像的 emote。預設關閉。"
   },
   "mc_settings_show_hate": {
     "message": "顯示仇恨 emote"
   },
   "mc_settings_show_hate_desc": {
-    "message": "被標記為仇恨圖像的 emote。預設開啟。"
+    "message": "被標記為仇恨圖像的 emote。預設關閉。"
   },
   "mc_settings_hide_bots": {
     "message": "隱藏機器人"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod 正在檢查你的訊息"
+    "message": "你的訊息正等待 mod 核准 — 只有 mod 允許後才會發出"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod 已攔截你的訊息"
@@ -2618,10 +2618,10 @@
     "message": "貼文串已發佈 · 連結已複製"
   },
   "mc_fill_cockpit": {
-    "message": "匯入 twitch 追蹤"
+    "message": "匯入追蹤"
   },
   "mc_fill_cockpit_desc": {
-    "message": "新增你在 twitch 上已追蹤的頻道"
+    "message": "新增你在 twitch 和 kick 上已追蹤的頻道"
   },
   "mc_fill_cockpit_loading": {
     "message": "正在讀取你的 twitch 追蹤…"
@@ -2651,7 +2651,7 @@
     "message": "手動新增"
   },
   "mc_no_twitch_follows": {
-    "message": "你在 twitch 上還沒有追蹤任何人"
+    "message": "你在 twitch 或 kick 上還沒有追蹤任何人"
   },
   "mc_all_follows_added": {
     "message": "你追蹤的每個頻道都已在這裡"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k 移動 · enter 操作 · r 回覆 · esc 離開",
+    "message": "$POS$/$TOTAL$ · j k 移動 · enter 操作 · r 回覆 · v 選取 · f 提示 · esc 離開",
     "placeholders": {
       "pos": {
         "content": "$1"

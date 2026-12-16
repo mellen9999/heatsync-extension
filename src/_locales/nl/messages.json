@@ -21,7 +21,7 @@
     "message": "recent"
   },
   "popup_channel_placeholder": {
-    "message": "kanaal"
+    "message": "kanaal of url"
   },
   "popup_btn_popout": {
     "message": "los venster"
@@ -88,7 +88,7 @@
     "message": "inloggen"
   },
   "btn_auth_save_emotes": {
-    "message": "om emotes in je set op te slaan"
+    "message": "om je emotes in elke chat te gebruiken"
   },
   "btn_tab_channel": {
     "message": "kanaal"
@@ -97,7 +97,7 @@
     "message": "globaal"
   },
   "btn_tab_mine": {
-    "message": "mijne"
+    "message": "inventaris"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "geen emotes"
   },
   "btn_login_save_emotes": {
-    "message": "log in op heatsync.org om emotes op te slaan"
+    "message": "log in om je emotes in elke chat te gebruiken"
   },
   "btn_cached": {
     "message": "uit cache"
@@ -571,7 +571,7 @@
     "message": "eerste-bericht-glow"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "oranje rand op eerste bericht per sessie"
+    "message": "gele rand op eerste bericht per sessie"
   },
   "mc_settings_auto_claim": {
     "message": "channel points automatisch claimen"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "stuur een bericht..."
+    "message": "stuur een bericht... of / voor commando's"
   },
   "mc_input_attach": {
     "message": "afbeelding of video bijvoegen"
@@ -943,7 +943,7 @@
     "message": "hier"
   },
   "mc_emote_in_set": {
-    "message": "in je set"
+    "message": "inventaris"
   },
   "mc_feed_delete_failed": {
     "message": "verwijderen mislukt — probeer opnieuw"
@@ -1300,19 +1300,19 @@
     "message": "toon wapen-emotes"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes gemarkeerd voor wapenbeelden. standaard aan."
+    "message": "emotes gemarkeerd voor wapenbeelden. standaard uit."
   },
   "mc_settings_show_drug": {
     "message": "toon drugs-emotes"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes gemarkeerd voor drugsbeelden. standaard aan."
+    "message": "emotes gemarkeerd voor drugsbeelden. standaard uit."
   },
   "mc_settings_show_hate": {
     "message": "toon haat-emotes"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes gemarkeerd voor haatbeelden. standaard aan."
+    "message": "emotes gemarkeerd voor haatbeelden. standaard uit."
   },
   "mc_settings_hide_bots": {
     "message": "verberg bots"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod checkt je bericht"
+    "message": "je bericht wacht op goedkeuring van een mod — het verschijnt alleen als een mod het toestaat"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod blokkeerde je bericht"
@@ -2618,10 +2618,10 @@
     "message": "thread geplaatst · link gekopieerd"
   },
   "mc_fill_cockpit": {
-    "message": "twitch-follows importeren"
+    "message": "follows importeren"
   },
   "mc_fill_cockpit_desc": {
-    "message": "voeg de kanalen toe die je al volgt op twitch"
+    "message": "voeg de kanalen toe die je al volgt op twitch en kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "je twitch-follows lezen…"
@@ -2651,7 +2651,7 @@
     "message": "handmatig toevoegen"
   },
   "mc_no_twitch_follows": {
-    "message": "je volgt nog niemand op twitch"
+    "message": "je volgt nog niemand op twitch of kick"
   },
   "mc_all_follows_added": {
     "message": "elk kanaal dat je volgt staat er al"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k verplaatsen · enter acties · r reageren · esc verlaten",
+    "message": "$POS$/$TOTAL$ · j k verplaatsen · enter acties · r reageren · v selecteren · f hints · esc verlaten",
     "placeholders": {
       "pos": {
         "content": "$1"

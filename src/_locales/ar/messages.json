@@ -21,7 +21,7 @@
     "message": "الأخيرة"
   },
   "popup_channel_placeholder": {
-    "message": "القناة"
+    "message": "القناة أو الرابط"
   },
   "popup_btn_popout": {
     "message": "نافذة منفصلة"
@@ -88,7 +88,7 @@
     "message": "تسجيل دخول"
   },
   "btn_auth_save_emotes": {
-    "message": "لحفظ الإيموتس في مجموعتك"
+    "message": "لاستخدام الإيموتس الخاصة بك في كل دردشة"
   },
   "btn_tab_channel": {
     "message": "قناة"
@@ -97,7 +97,7 @@
     "message": "عام"
   },
   "btn_tab_mine": {
-    "message": "خاصتي"
+    "message": "المخزون"
   },
   "btn_tab_emoji": {
     "message": "إيموجي"
@@ -112,7 +112,7 @@
     "message": "لا إيموتس"
   },
   "btn_login_save_emotes": {
-    "message": "سجّل دخول على heatsync.org لحفظ الإيموتس"
+    "message": "سجّل دخول لاستخدام الإيموتس الخاصة بك في كل دردشة"
   },
   "btn_cached": {
     "message": "مخزّن مؤقتًا"
@@ -571,7 +571,7 @@
     "message": "توهّج أول رسالة"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "حافة برتقالية على أول رسالة لكل جلسة"
+    "message": "حافة صفراء على أول رسالة لكل جلسة"
   },
   "mc_settings_auto_claim": {
     "message": "جمع تلقائي لنقاط القناة"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "أرسل رسالة..."
+    "message": "أرسل رسالة... أو / للأوامر"
   },
   "mc_input_attach": {
     "message": "إرفاق صورة أو فيديو"
@@ -943,7 +943,7 @@
     "message": "هنا"
   },
   "mc_emote_in_set": {
-    "message": "في مجموعتك"
+    "message": "المخزون"
   },
   "mc_feed_delete_failed": {
     "message": "تعذّر الحذف — حاول مرة أخرى"
@@ -1300,19 +1300,19 @@
     "message": "عرض emotes الأسلحة"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes الموسومة بصور أسلحة. مفعّل افتراضيًا."
+    "message": "emotes الموسومة بصور أسلحة. متوقف افتراضيًا."
   },
   "mc_settings_show_drug": {
     "message": "عرض emotes المخدرات"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes الموسومة بصور مخدرات. مفعّل افتراضيًا."
+    "message": "emotes الموسومة بصور مخدرات. متوقف افتراضيًا."
   },
   "mc_settings_show_hate": {
     "message": "عرض emotes الكراهية"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes الموسومة بصور كراهية. مفعّل افتراضيًا."
+    "message": "emotes الموسومة بصور كراهية. متوقف افتراضيًا."
   },
   "mc_settings_hide_bots": {
     "message": "إخفاء البوتات"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod يفحص رسالتك"
+    "message": "رسالتك بانتظار موافقة mod — تُنشر فقط إذا سمح بها mod"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod حجب رسالتك"
@@ -2618,10 +2618,10 @@
     "message": "نُشر الخيط · نُسخ الرابط"
   },
   "mc_fill_cockpit": {
-    "message": "استيراد متابعات twitch"
+    "message": "استيراد المتابعات"
   },
   "mc_fill_cockpit_desc": {
-    "message": "أضف القنوات التي تتابعها أصلاً على twitch"
+    "message": "أضف القنوات التي تتابعها أصلاً على twitch و kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "جارٍ قراءة متابعاتك على twitch…"
@@ -2651,7 +2651,7 @@
     "message": "إضافة يدويًا"
   },
   "mc_no_twitch_follows": {
-    "message": "لا تتابع أحدًا على twitch بعد"
+    "message": "لا تتابع أحدًا على twitch أو kick بعد"
   },
   "mc_all_follows_added": {
     "message": "كل قناة تتابعها موجودة هنا بالفعل"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k تحريك · enter إجراءات · r رد · esc خروج",
+    "message": "$POS$/$TOTAL$ · j k تحريك · enter إجراءات · r رد · v تحديد · f تلميحات · esc خروج",
     "placeholders": {
       "pos": {
         "content": "$1"

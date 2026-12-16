@@ -21,7 +21,7 @@
     "message": "senaste"
   },
   "popup_channel_placeholder": {
-    "message": "kanal"
+    "message": "kanal eller url"
   },
   "popup_btn_popout": {
     "message": "eget fönster"
@@ -88,7 +88,7 @@
     "message": "logga in"
   },
   "btn_auth_save_emotes": {
-    "message": "för att spara emotes i ditt set"
+    "message": "för att använda dina emotes i varje chatt"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -97,7 +97,7 @@
     "message": "globala"
   },
   "btn_tab_mine": {
-    "message": "mina"
+    "message": "inventarie"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "inga emotes"
   },
   "btn_login_save_emotes": {
-    "message": "logga in på heatsync.org för att spara emotes"
+    "message": "logga in för att använda dina emotes i varje chatt"
   },
   "btn_cached": {
     "message": "cache"
@@ -571,7 +571,7 @@
     "message": "förstameddelande-glow"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "orange kant på första meddelandet per session"
+    "message": "gul kant på första meddelandet per session"
   },
   "mc_settings_auto_claim": {
     "message": "auto-claima channel points"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "skicka ett meddelande..."
+    "message": "skicka ett meddelande... eller / för kommandon"
   },
   "mc_input_attach": {
     "message": "bifoga bild eller video"
@@ -943,7 +943,7 @@
     "message": "här"
   },
   "mc_emote_in_set": {
-    "message": "i ditt set"
+    "message": "inventarie"
   },
   "mc_feed_delete_failed": {
     "message": "kunde inte radera — försök igen"
@@ -1300,19 +1300,19 @@
     "message": "visa vapen-emotes"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes flaggade för vapenbilder. på som standard."
+    "message": "emotes flaggade för vapenbilder. av som standard."
   },
   "mc_settings_show_drug": {
     "message": "visa drog-emotes"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes flaggade för drogbilder. på som standard."
+    "message": "emotes flaggade för drogbilder. av som standard."
   },
   "mc_settings_show_hate": {
     "message": "visa hat-emotes"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes flaggade för hatbilder. på som standard."
+    "message": "emotes flaggade för hatbilder. av som standard."
   },
   "mc_settings_hide_bots": {
     "message": "dölj bottar"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod kollar ditt meddelande"
+    "message": "ditt meddelande väntar på godkännande av en mod — det postas bara om en mod tillåter det"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod blockerade ditt meddelande"
@@ -2618,10 +2618,10 @@
     "message": "tråd postad · länk kopierad"
   },
   "mc_fill_cockpit": {
-    "message": "importera twitch-följningar"
+    "message": "importera följningar"
   },
   "mc_fill_cockpit_desc": {
-    "message": "lägg till kanalerna du redan följer på twitch"
+    "message": "lägg till kanalerna du redan följer på twitch och kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "läser dina twitch-följningar…"
@@ -2651,7 +2651,7 @@
     "message": "lägg till manuellt"
   },
   "mc_no_twitch_follows": {
-    "message": "du följer ingen på twitch än"
+    "message": "du följer ingen på twitch eller kick än"
   },
   "mc_all_follows_added": {
     "message": "alla kanaler du följer finns redan här"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k flytta · enter åtgärder · r svara · esc lämna",
+    "message": "$POS$/$TOTAL$ · j k flytta · enter åtgärder · r svara · v markera · f tips · esc lämna",
     "placeholders": {
       "pos": {
         "content": "$1"

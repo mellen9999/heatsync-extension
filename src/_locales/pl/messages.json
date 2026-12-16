@@ -21,7 +21,7 @@
     "message": "ostatnie"
   },
   "popup_channel_placeholder": {
-    "message": "kanał"
+    "message": "kanał lub url"
   },
   "popup_btn_popout": {
     "message": "osobne okno"
@@ -88,7 +88,7 @@
     "message": "zaloguj"
   },
   "btn_auth_save_emotes": {
-    "message": "aby zapisać emotki w secie"
+    "message": "aby używać emotek na każdym czacie"
   },
   "btn_tab_channel": {
     "message": "kanał"
@@ -97,7 +97,7 @@
     "message": "globalne"
   },
   "btn_tab_mine": {
-    "message": "moje"
+    "message": "inwentarz"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "brak emotek"
   },
   "btn_login_save_emotes": {
-    "message": "zaloguj się na heatsync.org aby zapisywać emotki"
+    "message": "zaloguj się aby używać emotek na każdym czacie"
   },
   "btn_cached": {
     "message": "z cache"
@@ -571,7 +571,7 @@
     "message": "poświata pierwszej wiadomości"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "pomarańczowa ramka na pierwszej wiadomości na sesję"
+    "message": "żółta ramka na pierwszej wiadomości na sesję"
   },
   "mc_settings_auto_claim": {
     "message": "auto-zbieranie punktów kanału"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "wyślij wiadomość..."
+    "message": "wyślij wiadomość... lub / dla komend"
   },
   "mc_input_attach": {
     "message": "dołącz obraz lub wideo"
@@ -943,7 +943,7 @@
     "message": "tu"
   },
   "mc_emote_in_set": {
-    "message": "w twoim secie"
+    "message": "inwentarz"
   },
   "mc_feed_delete_failed": {
     "message": "nie udało się usunąć — spróbuj ponownie"
@@ -1300,19 +1300,19 @@
     "message": "pokazuj emotki z bronią"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotki oznaczone jako przedstawiające broń. domyślnie włączone."
+    "message": "emotki oznaczone jako przedstawiające broń. domyślnie wyłączone."
   },
   "mc_settings_show_drug": {
     "message": "pokazuj emotki z narkotykami"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotki oznaczone jako przedstawiające narkotyki. domyślnie włączone."
+    "message": "emotki oznaczone jako przedstawiające narkotyki. domyślnie wyłączone."
   },
   "mc_settings_show_hate": {
     "message": "pokazuj emotki z nienawiścią"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotki oznaczone jako przedstawiające nienawiść. domyślnie włączone."
+    "message": "emotki oznaczone jako przedstawiające nienawiść. domyślnie wyłączone."
   },
   "mc_settings_hide_bots": {
     "message": "ukryj boty"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod sprawdza twoją wiadomość"
+    "message": "twoja wiadomość czeka na zatwierdzenie przez moda — pojawi się tylko, jeśli mod ją dopuści"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod zablokował twoją wiadomość"
@@ -2618,10 +2618,10 @@
     "message": "wątek opublikowany · link skopiowany"
   },
   "mc_fill_cockpit": {
-    "message": "importuj obserwowanych z twitcha"
+    "message": "importuj obserwowanych"
   },
   "mc_fill_cockpit_desc": {
-    "message": "dodaj kanały, które już obserwujesz na twitchu"
+    "message": "dodaj kanały, które już obserwujesz na twitchu i kicku"
   },
   "mc_fill_cockpit_loading": {
     "message": "czytam twoje obserwowane na twitchu…"
@@ -2651,7 +2651,7 @@
     "message": "dodaj ręcznie"
   },
   "mc_no_twitch_follows": {
-    "message": "nikogo jeszcze nie obserwujesz na twitchu"
+    "message": "nikogo jeszcze nie obserwujesz na twitchu ani kicku"
   },
   "mc_all_follows_added": {
     "message": "każdy obserwowany kanał już tu jest"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k przesuń · enter akcje · r odpowiedz · esc wyjdź",
+    "message": "$POS$/$TOTAL$ · j k przesuń · enter akcje · r odpowiedz · v zaznacz · f podpowiedzi · esc wyjdź",
     "placeholders": {
       "pos": {
         "content": "$1"

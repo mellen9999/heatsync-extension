@@ -21,7 +21,7 @@
     "message": "son"
   },
   "popup_channel_placeholder": {
-    "message": "kanal"
+    "message": "kanal veya url"
   },
   "popup_btn_popout": {
     "message": "ayrı pencere"
@@ -88,7 +88,7 @@
     "message": "giriş yap"
   },
   "btn_auth_save_emotes": {
-    "message": "emote'ları setine kaydetmek için"
+    "message": "emote'larını her sohbette kullanmak için"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -97,7 +97,7 @@
     "message": "küresel"
   },
   "btn_tab_mine": {
-    "message": "benimkiler"
+    "message": "envanter"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "emote yok"
   },
   "btn_login_save_emotes": {
-    "message": "emote kaydetmek için heatsync.org'da giriş yap"
+    "message": "emote'larını her sohbette kullanmak için giriş yap"
   },
   "btn_cached": {
     "message": "önbellekte"
@@ -571,7 +571,7 @@
     "message": "ilk mesaj ışıltısı"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "oturum başına ilk mesajda turuncu çerçeve"
+    "message": "oturum başına ilk mesajda sarı çerçeve"
   },
   "mc_settings_auto_claim": {
     "message": "kanal puanlarını otomatik al"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "mesaj gönder..."
+    "message": "mesaj gönder... veya komutlar için /"
   },
   "mc_input_attach": {
     "message": "resim veya video ekle"
@@ -943,7 +943,7 @@
     "message": "burada"
   },
   "mc_emote_in_set": {
-    "message": "setinde mevcut"
+    "message": "envanter"
   },
   "mc_feed_delete_failed": {
     "message": "silinemedi — tekrar dene"
@@ -1300,19 +1300,19 @@
     "message": "silah emotes'larını göster"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "silah görseli işaretli emotes. varsayılan açık."
+    "message": "silah görseli işaretli emotes. varsayılan kapalı."
   },
   "mc_settings_show_drug": {
     "message": "uyuşturucu emotes'larını göster"
   },
   "mc_settings_show_drug_desc": {
-    "message": "uyuşturucu görseli işaretli emotes. varsayılan açık."
+    "message": "uyuşturucu görseli işaretli emotes. varsayılan kapalı."
   },
   "mc_settings_show_hate": {
     "message": "nefret emotes'larını göster"
   },
   "mc_settings_show_hate_desc": {
-    "message": "nefret görseli işaretli emotes. varsayılan açık."
+    "message": "nefret görseli işaretli emotes. varsayılan kapalı."
   },
   "mc_settings_hide_bots": {
     "message": "botları gizle"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod mesajını kontrol ediyor"
+    "message": "mesajın mod onayı bekliyor — yalnızca bir mod izin verirse gönderilir"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod mesajını engelledi"
@@ -2618,10 +2618,10 @@
     "message": "konu paylaşıldı · bağlantı kopyalandı"
   },
   "mc_fill_cockpit": {
-    "message": "twitch takiplerini içe aktar"
+    "message": "takipleri içe aktar"
   },
   "mc_fill_cockpit_desc": {
-    "message": "twitch'te zaten takip ettiğin kanalları ekle"
+    "message": "twitch ve kick'te zaten takip ettiğin kanalları ekle"
   },
   "mc_fill_cockpit_loading": {
     "message": "twitch takiplerin okunuyor…"
@@ -2651,7 +2651,7 @@
     "message": "elle ekle"
   },
   "mc_no_twitch_follows": {
-    "message": "twitch'te henüz kimseyi takip etmiyorsun"
+    "message": "twitch veya kick'te henüz kimseyi takip etmiyorsun"
   },
   "mc_all_follows_added": {
     "message": "takip ettiğin her kanal zaten burada"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k git · enter işlemler · r yanıtla · esc çık",
+    "message": "$POS$/$TOTAL$ · j k git · enter işlemler · r yanıtla · v seç · f ipuçları · esc çık",
     "placeholders": {
       "pos": {
         "content": "$1"

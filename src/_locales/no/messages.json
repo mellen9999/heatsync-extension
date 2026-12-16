@@ -21,7 +21,7 @@
     "message": "nylig"
   },
   "popup_channel_placeholder": {
-    "message": "kanal"
+    "message": "kanal eller url"
   },
   "popup_btn_popout": {
     "message": "eget vindu"
@@ -88,7 +88,7 @@
     "message": "logg inn"
   },
   "btn_auth_save_emotes": {
-    "message": "for å lagre emotes i settet ditt"
+    "message": "for å bruke emotene dine i hver chat"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -97,7 +97,7 @@
     "message": "globale"
   },
   "btn_tab_mine": {
-    "message": "mine"
+    "message": "inventar"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "ingen emotes"
   },
   "btn_login_save_emotes": {
-    "message": "logg inn på heatsync.org for å lagre emotes"
+    "message": "logg inn for å bruke emotene dine i hver chat"
   },
   "btn_cached": {
     "message": "cache"
@@ -571,7 +571,7 @@
     "message": "første-melding-glød"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "oransje kant på første melding per økt"
+    "message": "gul kant på første melding per økt"
   },
   "mc_settings_auto_claim": {
     "message": "hent kanalpoeng automatisk"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "send en melding..."
+    "message": "send en melding... eller / for kommandoer"
   },
   "mc_input_attach": {
     "message": "legg ved bilde eller video"
@@ -943,7 +943,7 @@
     "message": "her"
   },
   "mc_emote_in_set": {
-    "message": "i settet ditt"
+    "message": "inventar"
   },
   "mc_feed_delete_failed": {
     "message": "kunne ikke slette — prøv igjen"
@@ -1300,19 +1300,19 @@
     "message": "vis våpen-emotes"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes flagget for våpenbilder. på som standard."
+    "message": "emotes flagget for våpenbilder. av som standard."
   },
   "mc_settings_show_drug": {
     "message": "vis narkotika-emotes"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes flagget for narkotikabilder. på som standard."
+    "message": "emotes flagget for narkotikabilder. av som standard."
   },
   "mc_settings_show_hate": {
     "message": "vis hat-emotes"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes flagget for hatefulle bilder. på som standard."
+    "message": "emotes flagget for hatefulle bilder. av som standard."
   },
   "mc_settings_hide_bots": {
     "message": "skjul bots"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod sjekker meldingen din"
+    "message": "meldingen din venter på godkjenning fra en mod — den postes bare hvis en mod tillater det"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod blokkerte meldingen din"
@@ -2618,10 +2618,10 @@
     "message": "tråd postet · lenke kopiert"
   },
   "mc_fill_cockpit": {
-    "message": "importer twitch-følger"
+    "message": "importer følger"
   },
   "mc_fill_cockpit_desc": {
-    "message": "legg til kanalene du allerede følger på twitch"
+    "message": "legg til kanalene du allerede følger på twitch og kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "leser twitch-følgingene dine…"
@@ -2651,7 +2651,7 @@
     "message": "legg til manuelt"
   },
   "mc_no_twitch_follows": {
-    "message": "du følger ingen på twitch ennå"
+    "message": "du følger ingen på twitch eller kick ennå"
   },
   "mc_all_follows_added": {
     "message": "alle kanalene du følger er allerede her"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k flytt · enter handlinger · r svar · esc gå ut",
+    "message": "$POS$/$TOTAL$ · j k flytt · enter handlinger · r svar · v velg · f tips · esc gå ut",
     "placeholders": {
       "pos": {
         "content": "$1"

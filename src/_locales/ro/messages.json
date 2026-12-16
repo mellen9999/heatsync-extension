@@ -21,7 +21,7 @@
     "message": "recente"
   },
   "popup_channel_placeholder": {
-    "message": "canal"
+    "message": "canal sau url"
   },
   "popup_btn_popout": {
     "message": "fereastră separată"
@@ -88,7 +88,7 @@
     "message": "autentifică-te"
   },
   "btn_auth_save_emotes": {
-    "message": "pentru a salva emotes în setul tău"
+    "message": "pentru a folosi emote-urile tale în orice chat"
   },
   "btn_tab_channel": {
     "message": "canal"
@@ -97,7 +97,7 @@
     "message": "globale"
   },
   "btn_tab_mine": {
-    "message": "ale mele"
+    "message": "inventar"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "fără emotes"
   },
   "btn_login_save_emotes": {
-    "message": "autentifică-te pe heatsync.org pentru a salva emotes"
+    "message": "autentifică-te pentru a folosi emote-urile tale în orice chat"
   },
   "btn_cached": {
     "message": "cache"
@@ -571,7 +571,7 @@
     "message": "strălucire primul mesaj"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "margine portocalie pe primul mesaj per sesiune"
+    "message": "margine galbenă pe primul mesaj per sesiune"
   },
   "mc_settings_auto_claim": {
     "message": "revendică automat punctele de canal"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "trimite un mesaj..."
+    "message": "trimite un mesaj... sau / pentru comenzi"
   },
   "mc_input_attach": {
     "message": "atașează imagine sau video"
@@ -943,7 +943,7 @@
     "message": "aici"
   },
   "mc_emote_in_set": {
-    "message": "în setul tău"
+    "message": "inventar"
   },
   "mc_feed_delete_failed": {
     "message": "nu s-a putut șterge — încearcă din nou"
@@ -1300,19 +1300,19 @@
     "message": "arată emote-uri cu arme"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emote-uri marcate cu imagini de arme. pornit implicit."
+    "message": "emote-uri marcate cu imagini de arme. oprit implicit."
   },
   "mc_settings_show_drug": {
     "message": "arată emote-uri cu droguri"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emote-uri marcate cu imagini de droguri. pornit implicit."
+    "message": "emote-uri marcate cu imagini de droguri. oprit implicit."
   },
   "mc_settings_show_hate": {
     "message": "arată emote-uri de ură"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emote-uri marcate cu imagini de ură. pornit implicit."
+    "message": "emote-uri marcate cu imagini de ură. oprit implicit."
   },
   "mc_settings_hide_bots": {
     "message": "ascunde boții"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod îți verifică mesajul"
+    "message": "mesajul tău așteaptă aprobarea unui mod — apare doar dacă un mod îl permite"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod ți-a blocat mesajul"
@@ -2618,10 +2618,10 @@
     "message": "thread postat · link copiat"
   },
   "mc_fill_cockpit": {
-    "message": "importă urmăririle de pe twitch"
+    "message": "importă urmăririle"
   },
   "mc_fill_cockpit_desc": {
-    "message": "adaugă canalele pe care le urmărești deja pe twitch"
+    "message": "adaugă canalele pe care le urmărești deja pe twitch și kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "se citesc urmăririle tale de pe twitch…"
@@ -2651,7 +2651,7 @@
     "message": "adaugă manual"
   },
   "mc_no_twitch_follows": {
-    "message": "nu urmărești încă pe nimeni pe twitch"
+    "message": "nu urmărești încă pe nimeni pe twitch sau kick"
   },
   "mc_all_follows_added": {
     "message": "toate canalele pe care le urmărești sunt deja aici"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k mutare · enter acțiuni · r răspunde · esc ieșire",
+    "message": "$POS$/$TOTAL$ · j k mutare · enter acțiuni · r răspunde · v selectare · f indicii · esc ieșire",
     "placeholders": {
       "pos": {
         "content": "$1"

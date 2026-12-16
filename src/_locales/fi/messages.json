@@ -21,7 +21,7 @@
     "message": "viimeaikaiset"
   },
   "popup_channel_placeholder": {
-    "message": "kanava"
+    "message": "kanava tai url"
   },
   "popup_btn_popout": {
     "message": "erillinen ikkuna"
@@ -88,7 +88,7 @@
     "message": "kirjaudu"
   },
   "btn_auth_save_emotes": {
-    "message": "tallentaaksesi emotet settiisi"
+    "message": "käyttääksesi emotejasi jokaisessa chatissa"
   },
   "btn_tab_channel": {
     "message": "kanava"
@@ -97,7 +97,7 @@
     "message": "globaalit"
   },
   "btn_tab_mine": {
-    "message": "omat"
+    "message": "varasto"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "ei emotia"
   },
   "btn_login_save_emotes": {
-    "message": "kirjaudu sivulle heatsync.org tallentaaksesi emotet"
+    "message": "kirjaudu sisään käyttääksesi emotejasi jokaisessa chatissa"
   },
   "btn_cached": {
     "message": "välimuistissa"
@@ -571,7 +571,7 @@
     "message": "ensimmäisen viestin hehku"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "oranssi reuna ensimmäisessä viestissä per sessio"
+    "message": "keltainen reuna ensimmäisessä viestissä per sessio"
   },
   "mc_settings_auto_claim": {
     "message": "automaattinen kanavapisteiden kerääminen"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "lähetä viesti..."
+    "message": "lähetä viesti... tai / komennoille"
   },
   "mc_input_attach": {
     "message": "liitä kuva tai video"
@@ -943,7 +943,7 @@
     "message": "tässä"
   },
   "mc_emote_in_set": {
-    "message": "setissäsi"
+    "message": "varasto"
   },
   "mc_feed_delete_failed": {
     "message": "poisto ei onnistunut — yritä uudelleen"
@@ -1300,19 +1300,19 @@
     "message": "näytä aseemotet"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "aseaiheisesta kuvastosta liputetut emotet. oletuksena päällä."
+    "message": "aseaiheisesta kuvastosta liputetut emotet. oletuksena pois."
   },
   "mc_settings_show_drug": {
     "message": "näytä huumeemotet"
   },
   "mc_settings_show_drug_desc": {
-    "message": "huumeaiheisesta kuvastosta liputetut emotet. oletuksena päällä."
+    "message": "huumeaiheisesta kuvastosta liputetut emotet. oletuksena pois."
   },
   "mc_settings_show_hate": {
     "message": "näytä vihaemotet"
   },
   "mc_settings_show_hate_desc": {
-    "message": "vihakuvastosta liputetut emotet. oletuksena päällä."
+    "message": "vihakuvastosta liputetut emotet. oletuksena pois."
   },
   "mc_settings_hide_bots": {
     "message": "piilota botit"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod tarkistaa viestisi"
+    "message": "viestisi odottaa modin hyväksyntää — se julkaistaan vain, jos mod sallii sen"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod esti viestisi"
@@ -2618,10 +2618,10 @@
     "message": "ketju postattu · linkki kopioitu"
   },
   "mc_fill_cockpit": {
-    "message": "tuo twitch-seuraukset"
+    "message": "tuo seuraukset"
   },
   "mc_fill_cockpit_desc": {
-    "message": "lisää kanavat, joita jo seuraat twitchissä"
+    "message": "lisää kanavat, joita jo seuraat twitchissä ja kickissä"
   },
   "mc_fill_cockpit_loading": {
     "message": "luetaan twitch-seurantojasi…"
@@ -2651,7 +2651,7 @@
     "message": "lisää yksi käsin"
   },
   "mc_no_twitch_follows": {
-    "message": "et seuraa vielä ketään twitchissä"
+    "message": "et seuraa vielä ketään twitchissä tai kickissä"
   },
   "mc_all_follows_added": {
     "message": "jokainen seuraamasi kanava on jo täällä"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k liiku · enter toiminnot · r vastaa · esc poistu",
+    "message": "$POS$/$TOTAL$ · j k liiku · enter toiminnot · r vastaa · v valitse · f vihjeet · esc poistu",
     "placeholders": {
       "pos": {
         "content": "$1"

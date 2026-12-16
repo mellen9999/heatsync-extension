@@ -21,7 +21,7 @@
     "message": "gần đây"
   },
   "popup_channel_placeholder": {
-    "message": "kênh"
+    "message": "kênh hoặc url"
   },
   "popup_btn_popout": {
     "message": "cửa sổ riêng"
@@ -88,7 +88,7 @@
     "message": "đăng nhập"
   },
   "btn_auth_save_emotes": {
-    "message": "để lưu emote vào set"
+    "message": "để dùng emote của bạn ở mọi chat"
   },
   "btn_tab_channel": {
     "message": "kênh"
@@ -97,7 +97,7 @@
     "message": "toàn cầu"
   },
   "btn_tab_mine": {
-    "message": "của tôi"
+    "message": "kho"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "không có emote"
   },
   "btn_login_save_emotes": {
-    "message": "đăng nhập tại heatsync.org để lưu emote"
+    "message": "đăng nhập để dùng emote của bạn ở mọi chat"
   },
   "btn_cached": {
     "message": "đã lưu cache"
@@ -571,7 +571,7 @@
     "message": "phát sáng tin đầu"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "viền cam trên tin nhắn đầu tiên mỗi phiên"
+    "message": "viền vàng trên tin nhắn đầu tiên mỗi phiên"
   },
   "mc_settings_auto_claim": {
     "message": "tự nhận điểm kênh"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "gửi tin nhắn..."
+    "message": "gửi tin nhắn... hoặc / cho lệnh"
   },
   "mc_input_attach": {
     "message": "đính kèm ảnh hoặc video"
@@ -943,7 +943,7 @@
     "message": "tại đây"
   },
   "mc_emote_in_set": {
-    "message": "trong set của bạn"
+    "message": "kho"
   },
   "mc_feed_delete_failed": {
     "message": "không xóa được — thử lại nhé"
@@ -1300,19 +1300,19 @@
     "message": "hiện emote vũ khí"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emote bị gắn cờ hình ảnh vũ khí. mặc định bật."
+    "message": "emote bị gắn cờ hình ảnh vũ khí. mặc định tắt."
   },
   "mc_settings_show_drug": {
     "message": "hiện emote ma túy"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emote bị gắn cờ hình ảnh ma túy. mặc định bật."
+    "message": "emote bị gắn cờ hình ảnh ma túy. mặc định tắt."
   },
   "mc_settings_show_hate": {
     "message": "hiện emote thù ghét"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emote bị gắn cờ hình ảnh thù ghét. mặc định bật."
+    "message": "emote bị gắn cờ hình ảnh thù ghét. mặc định tắt."
   },
   "mc_settings_hide_bots": {
     "message": "ẩn bot"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod đang kiểm tra tin nhắn của bạn"
+    "message": "tin nhắn của bạn đang chờ mod duyệt — chỉ được đăng nếu mod cho phép"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod đã chặn tin nhắn của bạn"
@@ -2618,10 +2618,10 @@
     "message": "đã đăng chuỗi · đã sao chép liên kết"
   },
   "mc_fill_cockpit": {
-    "message": "nhập danh sách theo dõi twitch"
+    "message": "nhập danh sách theo dõi"
   },
   "mc_fill_cockpit_desc": {
-    "message": "thêm các kênh bạn đã theo dõi trên twitch"
+    "message": "thêm các kênh bạn đã theo dõi trên twitch và kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "đang đọc danh sách theo dõi twitch của bạn…"
@@ -2651,7 +2651,7 @@
     "message": "thêm thủ công"
   },
   "mc_no_twitch_follows": {
-    "message": "bạn chưa theo dõi ai trên twitch"
+    "message": "bạn chưa theo dõi ai trên twitch hoặc kick"
   },
   "mc_all_follows_added": {
     "message": "mọi kênh bạn theo dõi đã có ở đây"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k di chuyển · enter thao tác · r trả lời · esc thoát",
+    "message": "$POS$/$TOTAL$ · j k di chuyển · enter thao tác · r trả lời · v chọn · f gợi ý · esc thoát",
     "placeholders": {
       "pos": {
         "content": "$1"

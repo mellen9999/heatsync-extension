@@ -21,7 +21,7 @@
     "message": "kamakailan"
   },
   "popup_channel_placeholder": {
-    "message": "channel"
+    "message": "channel o url"
   },
   "popup_btn_popout": {
     "message": "hiwalay na window"
@@ -88,7 +88,7 @@
     "message": "mag-login"
   },
   "btn_auth_save_emotes": {
-    "message": "para ma-save ang emotes sa set mo"
+    "message": "para magamit ang emotes mo sa bawat chat"
   },
   "btn_tab_channel": {
     "message": "channel"
@@ -97,7 +97,7 @@
     "message": "global"
   },
   "btn_tab_mine": {
-    "message": "akin"
+    "message": "inventory"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "walang emotes"
   },
   "btn_login_save_emotes": {
-    "message": "mag-login sa heatsync.org para mag-save ng emotes"
+    "message": "mag-login para magamit ang emotes mo sa bawat chat"
   },
   "btn_cached": {
     "message": "naka-cache"
@@ -571,7 +571,7 @@
     "message": "glow sa unang mensahe"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "orange na gilid sa unang mensahe bawat session"
+    "message": "dilaw na gilid sa unang mensahe bawat session"
   },
   "mc_settings_auto_claim": {
     "message": "auto-claim ng channel points"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "magpadala ng message..."
+    "message": "magpadala ng message... o / para sa mga command"
   },
   "mc_input_attach": {
     "message": "mag-attach ng larawan o video"
@@ -943,7 +943,7 @@
     "message": "dito"
   },
   "mc_emote_in_set": {
-    "message": "nasa set mo"
+    "message": "inventory"
   },
   "mc_feed_delete_failed": {
     "message": "hindi nabura — subukan ulit"
@@ -1300,19 +1300,19 @@
     "message": "ipakita ang weapon emotes"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "mga emote na may flag ng larawan ng armas. on bilang default."
+    "message": "mga emote na may flag ng larawan ng armas. off bilang default."
   },
   "mc_settings_show_drug": {
     "message": "ipakita ang drug emotes"
   },
   "mc_settings_show_drug_desc": {
-    "message": "mga emote na may flag ng larawan ng droga. on bilang default."
+    "message": "mga emote na may flag ng larawan ng droga. off bilang default."
   },
   "mc_settings_show_hate": {
     "message": "ipakita ang hate emotes"
   },
   "mc_settings_show_hate_desc": {
-    "message": "mga emote na may flag ng larawan ng galit/poot. on bilang default."
+    "message": "mga emote na may flag ng larawan ng galit/poot. off bilang default."
   },
   "mc_settings_hide_bots": {
     "message": "itago ang mga bot"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "sinusuri ng AutoMod ang mensahe mo"
+    "message": "naka-hold ang mensahe mo para sa pag-apruba ng mod — mapo-post lang ito kung papayagan ng mod"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "hinarang ng AutoMod ang mensahe mo"
@@ -2618,10 +2618,10 @@
     "message": "na-post ang thread · nakopya ang link"
   },
   "mc_fill_cockpit": {
-    "message": "i-import ang twitch follows"
+    "message": "i-import ang follows"
   },
   "mc_fill_cockpit_desc": {
-    "message": "idagdag ang mga channel na fina-follow mo na sa twitch"
+    "message": "idagdag ang mga channel na fina-follow mo na sa twitch at kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "binabasa ang mga follow mo sa twitch…"
@@ -2651,7 +2651,7 @@
     "message": "magdagdag nang mano-mano"
   },
   "mc_no_twitch_follows": {
-    "message": "wala ka pang fina-follow sa twitch"
+    "message": "wala ka pang fina-follow sa twitch o kick"
   },
   "mc_all_follows_added": {
     "message": "nandito na ang bawat channel na fina-follow mo"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k lipat · enter mga aksyon · r sagot · esc umalis",
+    "message": "$POS$/$TOTAL$ · j k lipat · enter mga aksyon · r sagot · v pumili · f mga hint · esc umalis",
     "placeholders": {
       "pos": {
         "content": "$1"

@@ -21,7 +21,7 @@
     "message": "скорошни"
   },
   "popup_channel_placeholder": {
-    "message": "канал"
+    "message": "канал или url"
   },
   "popup_btn_popout": {
     "message": "отделен прозорец"
@@ -88,7 +88,7 @@
     "message": "вход"
   },
   "btn_auth_save_emotes": {
-    "message": "за запазване на emotes в сета"
+    "message": "за използване на emotes във всеки чат"
   },
   "btn_tab_channel": {
     "message": "канал"
@@ -97,7 +97,7 @@
     "message": "глобални"
   },
   "btn_tab_mine": {
-    "message": "мои"
+    "message": "инвентар"
   },
   "btn_tab_emoji": {
     "message": "емоджи"
@@ -112,7 +112,7 @@
     "message": "няма emotes"
   },
   "btn_login_save_emotes": {
-    "message": "влез на heatsync.org за запазване на emotes"
+    "message": "влез за използване на emotes във всеки чат"
   },
   "btn_cached": {
     "message": "от кеш"
@@ -571,7 +571,7 @@
     "message": "блясък на първо съобщение"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "оранжев контур на първото съобщение за сесия"
+    "message": "жълт контур на първото съобщение за сесия"
   },
   "mc_settings_auto_claim": {
     "message": "автоматично взимане на channel points"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "изпрати съобщение..."
+    "message": "изпрати съобщение... или / за команди"
   },
   "mc_input_attach": {
     "message": "прикачи снимка или видео"
@@ -943,7 +943,7 @@
     "message": "тук"
   },
   "mc_emote_in_set": {
-    "message": "в сета ти"
+    "message": "инвентар"
   },
   "mc_feed_delete_failed": {
     "message": "не можах да изтрия — опитай пак"
@@ -1300,19 +1300,19 @@
     "message": "показвай emotes с оръжия"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes, маркирани за изображения на оръжия. включено по подразбиране."
+    "message": "emotes, маркирани за изображения на оръжия. изключено по подразбиране."
   },
   "mc_settings_show_drug": {
     "message": "показвай emotes с наркотици"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes, маркирани за изображения на наркотици. включено по подразбиране."
+    "message": "emotes, маркирани за изображения на наркотици. изключено по подразбиране."
   },
   "mc_settings_show_hate": {
     "message": "показвай emotes с омраза"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes, маркирани за изображения на омраза. включено по подразбиране."
+    "message": "emotes, маркирани за изображения на омраза. изключено по подразбиране."
   },
   "mc_settings_hide_bots": {
     "message": "скрий ботове"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod проверява съобщението ти"
+    "message": "съобщението ти чака одобрение от mod — излиза само ако mod го разреши"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod блокира съобщението ти"
@@ -2618,10 +2618,10 @@
     "message": "нишката е публикувана · линкът е копиран"
   },
   "mc_fill_cockpit": {
-    "message": "импортирай следвания от twitch"
+    "message": "импортирай следвания"
   },
   "mc_fill_cockpit_desc": {
-    "message": "добави каналите, които вече следваш в twitch"
+    "message": "добави каналите, които вече следваш в twitch и kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "чета твоите twitch следвания…"
@@ -2651,7 +2651,7 @@
     "message": "добави ръчно"
   },
   "mc_no_twitch_follows": {
-    "message": "още не следваш никого в twitch"
+    "message": "още не следваш никого в twitch или kick"
   },
   "mc_all_follows_added": {
     "message": "всеки канал, който следваш, вече е тук"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k движение · enter действия · r отговори · esc излез",
+    "message": "$POS$/$TOTAL$ · j k движение · enter действия · r отговори · v избор · f подсказки · esc излез",
     "placeholders": {
       "pos": {
         "content": "$1"

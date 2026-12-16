@@ -21,7 +21,7 @@
     "message": "legutóbbi"
   },
   "popup_channel_placeholder": {
-    "message": "csatorna"
+    "message": "csatorna vagy url"
   },
   "popup_btn_popout": {
     "message": "külön ablak"
@@ -88,7 +88,7 @@
     "message": "bejelentkezés"
   },
   "btn_auth_save_emotes": {
-    "message": "az emote-ok mentéséhez a setbe"
+    "message": "az emote-jaid használatához minden chatben"
   },
   "btn_tab_channel": {
     "message": "csatorna"
@@ -97,7 +97,7 @@
     "message": "globális"
   },
   "btn_tab_mine": {
-    "message": "sajátok"
+    "message": "leltár"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "nincs emote"
   },
   "btn_login_save_emotes": {
-    "message": "jelentkezz be a heatsync.org-on emote-ok mentéséhez"
+    "message": "jelentkezz be az emote-jaid használatához minden chatben"
   },
   "btn_cached": {
     "message": "cache-ből"
@@ -571,7 +571,7 @@
     "message": "első üzenet ragyogás"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "narancssárga keret az első üzeneten munkamenetenként"
+    "message": "sárga keret az első üzeneten munkamenetenként"
   },
   "mc_settings_auto_claim": {
     "message": "channel pointok auto-begyűjtése"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "küldj üzenetet..."
+    "message": "küldj üzenetet... vagy / a parancsokhoz"
   },
   "mc_input_attach": {
     "message": "kép vagy videó csatolása"
@@ -943,7 +943,7 @@
     "message": "itt"
   },
   "mc_emote_in_set": {
-    "message": "a setedben"
+    "message": "leltár"
   },
   "mc_feed_delete_failed": {
     "message": "nem sikerült törölni — próbáld újra"
@@ -1300,19 +1300,19 @@
     "message": "fegyveres emote-ok mutatása"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "a fegyverábrázolásra jelölt emote-ok. alapból be."
+    "message": "a fegyverábrázolásra jelölt emote-ok. alapból ki."
   },
   "mc_settings_show_drug": {
     "message": "drogos emote-ok mutatása"
   },
   "mc_settings_show_drug_desc": {
-    "message": "a drogábrázolásra jelölt emote-ok. alapból be."
+    "message": "a drogábrázolásra jelölt emote-ok. alapból ki."
   },
   "mc_settings_show_hate": {
     "message": "gyűlöletkeltő emote-ok mutatása"
   },
   "mc_settings_show_hate_desc": {
-    "message": "a gyűlöletkeltő ábrázolásra jelölt emote-ok. alapból be."
+    "message": "a gyűlöletkeltő ábrázolásra jelölt emote-ok. alapból ki."
   },
   "mc_settings_hide_bots": {
     "message": "botok elrejtése"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod ellenőrzi az üzenetedet"
+    "message": "az üzeneted mod jóváhagyására vár — csak akkor jelenik meg, ha egy mod engedi"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod blokkolta az üzenetedet"
@@ -2618,10 +2618,10 @@
     "message": "szál posztolva · link másolva"
   },
   "mc_fill_cockpit": {
-    "message": "twitch-követések importálása"
+    "message": "követések importálása"
   },
   "mc_fill_cockpit_desc": {
-    "message": "add hozzá a csatornákat, amiket már követsz twitchen"
+    "message": "add hozzá a csatornákat, amiket már követsz twitchen és kicken"
   },
   "mc_fill_cockpit_loading": {
     "message": "twitch követéseid olvasása…"
@@ -2651,7 +2651,7 @@
     "message": "egy hozzáadása kézzel"
   },
   "mc_no_twitch_follows": {
-    "message": "még nem követsz senkit twitchen"
+    "message": "még nem követsz senkit twitchen vagy kicken"
   },
   "mc_all_follows_added": {
     "message": "minden követett csatorna már itt van"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k mozgás · enter műveletek · r válasz · esc kilépés",
+    "message": "$POS$/$TOTAL$ · j k mozgás · enter műveletek · r válasz · v kijelölés · f tippek · esc kilépés",
     "placeholders": {
       "pos": {
         "content": "$1"

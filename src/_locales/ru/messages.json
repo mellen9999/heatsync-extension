@@ -21,7 +21,7 @@
     "message": "недавние"
   },
   "popup_channel_placeholder": {
-    "message": "канал"
+    "message": "канал или url"
   },
   "popup_btn_popout": {
     "message": "отдельное окно"
@@ -88,7 +88,7 @@
     "message": "войти"
   },
   "btn_auth_save_emotes": {
-    "message": "чтобы сохранить эмоуты в свой набор"
+    "message": "чтобы использовать свои эмоуты в каждом чате"
   },
   "btn_tab_channel": {
     "message": "канал"
@@ -97,7 +97,7 @@
     "message": "глобальные"
   },
   "btn_tab_mine": {
-    "message": "мои"
+    "message": "инвентарь"
   },
   "btn_tab_emoji": {
     "message": "эмодзи"
@@ -112,7 +112,7 @@
     "message": "нет эмоутов"
   },
   "btn_login_save_emotes": {
-    "message": "войдите на heatsync.org, чтобы сохранять эмоуты"
+    "message": "войдите, чтобы использовать свои эмоуты в каждом чате"
   },
   "btn_cached": {
     "message": "из кэша"
@@ -571,7 +571,7 @@
     "message": "подсветка первого сообщения"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "оранжевая рамка на первом сообщении за сессию"
+    "message": "жёлтая рамка на первом сообщении за сессию"
   },
   "mc_settings_auto_claim": {
     "message": "авто-сбор каналпоинтов"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "отправить сообщение..."
+    "message": "отправить сообщение... или / для команд"
   },
   "mc_input_attach": {
     "message": "прикрепить картинку или видео"
@@ -943,7 +943,7 @@
     "message": "здесь"
   },
   "mc_emote_in_set": {
-    "message": "в вашем наборе"
+    "message": "инвентарь"
   },
   "mc_feed_delete_failed": {
     "message": "не удалось удалить — попробуй ещё раз"
@@ -1300,19 +1300,19 @@
     "message": "показывать emotes с оружием"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes с пометкой изображений оружия. по умолчанию вкл."
+    "message": "emotes с пометкой изображений оружия. по умолчанию выкл."
   },
   "mc_settings_show_drug": {
     "message": "показывать emotes с наркотиками"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes с пометкой изображений наркотиков. по умолчанию вкл."
+    "message": "emotes с пометкой изображений наркотиков. по умолчанию выкл."
   },
   "mc_settings_show_hate": {
     "message": "показывать emotes с ненавистью"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes с пометкой изображений ненависти. по умолчанию вкл."
+    "message": "emotes с пометкой изображений ненависти. по умолчанию выкл."
   },
   "mc_settings_hide_bots": {
     "message": "скрывать ботов"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod проверяет твоё сообщение"
+    "message": "твоё сообщение ждёт одобрения mod — оно появится, только если mod разрешит"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod заблокировал твоё сообщение"
@@ -2618,10 +2618,10 @@
     "message": "тред запощен · ссылка скопирована"
   },
   "mc_fill_cockpit": {
-    "message": "импортировать подписки twitch"
+    "message": "импортировать подписки"
   },
   "mc_fill_cockpit_desc": {
-    "message": "добавь каналы, на которые уже подписан в twitch"
+    "message": "добавь каналы, на которые уже подписан в twitch и kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "читаю твои подписки twitch…"
@@ -2651,7 +2651,7 @@
     "message": "добавить вручную"
   },
   "mc_no_twitch_follows": {
-    "message": "ты пока ни на кого не подписан в twitch"
+    "message": "ты пока ни на кого не подписан в twitch и kick"
   },
   "mc_all_follows_added": {
     "message": "все каналы, на которые ты подписан, уже тут"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k перемещение · enter действия · r ответить · esc выйти",
+    "message": "$POS$/$TOTAL$ · j k перемещение · enter действия · r ответить · v выбрать · f подсказки · esc выйти",
     "placeholders": {
       "pos": {
         "content": "$1"

@@ -21,7 +21,7 @@
     "message": "ล่าสุด"
   },
   "popup_channel_placeholder": {
-    "message": "ช่อง"
+    "message": "ช่องหรือ url"
   },
   "popup_btn_popout": {
     "message": "หน้าต่างแยก"
@@ -88,7 +88,7 @@
     "message": "เข้าสู่ระบบ"
   },
   "btn_auth_save_emotes": {
-    "message": "เพื่อบันทึกอีโมตในเซ็ตของคุณ"
+    "message": "เพื่อใช้อีโมตของคุณในทุกแชท"
   },
   "btn_tab_channel": {
     "message": "ช่อง"
@@ -97,7 +97,7 @@
     "message": "ทั่วไป"
   },
   "btn_tab_mine": {
-    "message": "ของฉัน"
+    "message": "คลัง"
   },
   "btn_tab_emoji": {
     "message": "อีโมจิ"
@@ -112,7 +112,7 @@
     "message": "ไม่มีอีโมต"
   },
   "btn_login_save_emotes": {
-    "message": "เข้าสู่ระบบที่ heatsync.org เพื่อบันทึกอีโมต"
+    "message": "เข้าสู่ระบบเพื่อใช้อีโมตของคุณในทุกแชท"
   },
   "btn_cached": {
     "message": "แคช"
@@ -571,7 +571,7 @@
     "message": "เรืองแสงข้อความแรก"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "ขอบสีส้มบนข้อความแรกของแต่ละเซสชัน"
+    "message": "ขอบสีเหลืองบนข้อความแรกของแต่ละเซสชัน"
   },
   "mc_settings_auto_claim": {
     "message": "เก็บพอยต์ช่องอัตโนมัติ"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "ส่งข้อความ..."
+    "message": "ส่งข้อความ... หรือ / สำหรับคำสั่ง"
   },
   "mc_input_attach": {
     "message": "แนบรูปหรือวิดีโอ"
@@ -943,7 +943,7 @@
     "message": "ที่นี่"
   },
   "mc_emote_in_set": {
-    "message": "ในเซ็ตของคุณ"
+    "message": "คลัง"
   },
   "mc_feed_delete_failed": {
     "message": "ลบไม่สำเร็จ — ลองอีกครั้ง"
@@ -1300,19 +1300,19 @@
     "message": "แสดง emotes อาวุธ"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes ที่ถูกติดแฟลกว่ามีภาพอาวุธ เปิดเป็นค่าเริ่มต้น"
+    "message": "emotes ที่ถูกติดแฟลกว่ามีภาพอาวุธ ปิดเป็นค่าเริ่มต้น"
   },
   "mc_settings_show_drug": {
     "message": "แสดง emotes ยาเสพติด"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes ที่ถูกติดแฟลกว่ามีภาพยาเสพติด เปิดเป็นค่าเริ่มต้น"
+    "message": "emotes ที่ถูกติดแฟลกว่ามีภาพยาเสพติด ปิดเป็นค่าเริ่มต้น"
   },
   "mc_settings_show_hate": {
     "message": "แสดง emotes เกลียดชัง"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes ที่ถูกติดแฟลกว่ามีภาพเกลียดชัง เปิดเป็นค่าเริ่มต้น"
+    "message": "emotes ที่ถูกติดแฟลกว่ามีภาพเกลียดชัง ปิดเป็นค่าเริ่มต้น"
   },
   "mc_settings_hide_bots": {
     "message": "ซ่อนบอท"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod กำลังตรวจข้อความคุณ"
+    "message": "ข้อความของคุณรอ mod อนุมัติ — จะโพสต์ก็ต่อเมื่อ mod อนุญาตเท่านั้น"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod บล็อกข้อความคุณ"
@@ -2618,10 +2618,10 @@
     "message": "โพสต์เธรดแล้ว · คัดลอกลิงก์แล้ว"
   },
   "mc_fill_cockpit": {
-    "message": "นำเข้าการติดตามจาก twitch"
+    "message": "นำเข้าการติดตาม"
   },
   "mc_fill_cockpit_desc": {
-    "message": "เพิ่มช่องที่คุณติดตามอยู่แล้วบน twitch"
+    "message": "เพิ่มช่องที่คุณติดตามอยู่แล้วบน twitch และ kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "กำลังอ่านรายการที่คุณติดตามบน twitch…"
@@ -2651,7 +2651,7 @@
     "message": "เพิ่มเอง"
   },
   "mc_no_twitch_follows": {
-    "message": "คุณยังไม่ได้ติดตามใครบน twitch"
+    "message": "คุณยังไม่ได้ติดตามใครบน twitch หรือ kick"
   },
   "mc_all_follows_added": {
     "message": "ทุกช่องที่คุณติดตามอยู่ที่นี่แล้ว"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k เลื่อน · enter การกระทำ · r ตอบกลับ · esc ออก",
+    "message": "$POS$/$TOTAL$ · j k เลื่อน · enter การกระทำ · r ตอบกลับ · v เลือก · f คำใบ้ · esc ออก",
     "placeholders": {
       "pos": {
         "content": "$1"

@@ -21,7 +21,7 @@
     "message": "最近"
   },
   "popup_channel_placeholder": {
-    "message": "チャンネル"
+    "message": "チャンネルまたは url"
   },
   "popup_btn_popout": {
     "message": "ポップアウト"
@@ -88,7 +88,7 @@
     "message": "ログイン"
   },
   "btn_auth_save_emotes": {
-    "message": "エモートをセットに保存するには"
+    "message": "エモートをすべてのチャットで使うには"
   },
   "btn_tab_channel": {
     "message": "チャンネル"
@@ -97,7 +97,7 @@
     "message": "グローバル"
   },
   "btn_tab_mine": {
-    "message": "マイ"
+    "message": "インベントリ"
   },
   "btn_tab_emoji": {
     "message": "絵文字"
@@ -112,7 +112,7 @@
     "message": "エモートなし"
   },
   "btn_login_save_emotes": {
-    "message": "heatsync.orgにログインしてエモートを保存"
+    "message": "ログインしてエモートをすべてのチャットで使う"
   },
   "btn_cached": {
     "message": "キャッシュ済み"
@@ -571,7 +571,7 @@
     "message": "初発言の発光"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "セッション初回メッセージにオレンジの縁取り"
+    "message": "セッション初回メッセージに黄色の縁取り"
   },
   "mc_settings_auto_claim": {
     "message": "チャンネルポイントを自動取得"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "メッセージを送信..."
+    "message": "メッセージを送信... または / でコマンド"
   },
   "mc_input_attach": {
     "message": "画像か動画を添付"
@@ -943,7 +943,7 @@
     "message": "ここ"
   },
   "mc_emote_in_set": {
-    "message": "セットに追加済み"
+    "message": "インベントリ"
   },
   "mc_feed_delete_failed": {
     "message": "削除できなかった — もう一度試して"
@@ -1300,19 +1300,19 @@
     "message": "武器 emote を表示"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "武器の描写と判定された emote。既定でオン。"
+    "message": "武器の描写と判定された emote。既定でオフ。"
   },
   "mc_settings_show_drug": {
     "message": "薬物 emote を表示"
   },
   "mc_settings_show_drug_desc": {
-    "message": "薬物の描写と判定された emote。既定でオン。"
+    "message": "薬物の描写と判定された emote。既定でオフ。"
   },
   "mc_settings_show_hate": {
     "message": "ヘイト emote を表示"
   },
   "mc_settings_show_hate_desc": {
-    "message": "ヘイトの描写と判定された emote。既定でオン。"
+    "message": "ヘイトの描写と判定された emote。既定でオフ。"
   },
   "mc_settings_hide_bots": {
     "message": "bot を隠す"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod があなたのメッセージを確認中"
+    "message": "メッセージは mod の承認待ちです — mod が許可した場合のみ投稿されます"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod があなたのメッセージをブロックした"
@@ -2618,10 +2618,10 @@
     "message": "スレッドを投稿した · リンクをコピー"
   },
   "mc_fill_cockpit": {
-    "message": "twitch のフォローをインポート"
+    "message": "フォローをインポート"
   },
   "mc_fill_cockpit_desc": {
-    "message": "twitch で既にフォローしているチャンネルを追加"
+    "message": "twitch と kick で既にフォローしているチャンネルを追加"
   },
   "mc_fill_cockpit_loading": {
     "message": "twitch のフォローを読み込み中…"
@@ -2651,7 +2651,7 @@
     "message": "手動で1つ追加"
   },
   "mc_no_twitch_follows": {
-    "message": "twitch でまだ誰もフォローしていない"
+    "message": "twitch でも kick でもまだ誰もフォローしていない"
   },
   "mc_all_follows_added": {
     "message": "フォロー中のチャンネルはすべてここにある"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k 移動 · enter 操作 · r 返信 · esc 終了",
+    "message": "$POS$/$TOTAL$ · j k 移動 · enter 操作 · r 返信 · v 選択 · f ヒント · esc 終了",
     "placeholders": {
       "pos": {
         "content": "$1"

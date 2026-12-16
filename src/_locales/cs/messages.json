@@ -21,7 +21,7 @@
     "message": "nedávné"
   },
   "popup_channel_placeholder": {
-    "message": "kanál"
+    "message": "kanál nebo url"
   },
   "popup_btn_popout": {
     "message": "samostatné okno"
@@ -88,7 +88,7 @@
     "message": "přihlásit"
   },
   "btn_auth_save_emotes": {
-    "message": "pro uložení emotek do setu"
+    "message": "pro použití emotek v každém chatu"
   },
   "btn_tab_channel": {
     "message": "kanál"
@@ -97,7 +97,7 @@
     "message": "globální"
   },
   "btn_tab_mine": {
-    "message": "moje"
+    "message": "inventář"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "žádné emotky"
   },
   "btn_login_save_emotes": {
-    "message": "přihlas se na heatsync.org pro uložení emotek"
+    "message": "přihlas se pro použití emotek v každém chatu"
   },
   "btn_cached": {
     "message": "z cache"
@@ -571,7 +571,7 @@
     "message": "záře první zprávy"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "oranžový okraj na první zprávě za sezení"
+    "message": "žlutý okraj na první zprávě za sezení"
   },
   "mc_settings_auto_claim": {
     "message": "auto-sběr channel pointů"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "pošli zprávu..."
+    "message": "pošli zprávu... nebo / pro příkazy"
   },
   "mc_input_attach": {
     "message": "připojit obrázek nebo video"
@@ -943,7 +943,7 @@
     "message": "tady"
   },
   "mc_emote_in_set": {
-    "message": "v tvém setu"
+    "message": "inventář"
   },
   "mc_feed_delete_failed": {
     "message": "smazání selhalo — zkus to znovu"
@@ -1300,19 +1300,19 @@
     "message": "zobrazit emotes se zbraněmi"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes označené jako zbraně. ve výchozím stavu zapnuto."
+    "message": "emotes označené jako zbraně. ve výchozím stavu vypnuto."
   },
   "mc_settings_show_drug": {
     "message": "zobrazit emotes s drogami"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes označené jako drogy. ve výchozím stavu zapnuto."
+    "message": "emotes označené jako drogy. ve výchozím stavu vypnuto."
   },
   "mc_settings_show_hate": {
     "message": "zobrazit emotes s nenávistí"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes označené jako nenávist. ve výchozím stavu zapnuto."
+    "message": "emotes označené jako nenávist. ve výchozím stavu vypnuto."
   },
   "mc_settings_hide_bots": {
     "message": "skrýt boty"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod kontroluje tvou zprávu"
+    "message": "tvoje zpráva čeká na schválení modem — zveřejní se, jen když ji mod povolí"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod zablokoval tvou zprávu"
@@ -2618,10 +2618,10 @@
     "message": "vlákno odesláno · odkaz zkopírován"
   },
   "mc_fill_cockpit": {
-    "message": "importovat sledování z twitche"
+    "message": "importovat sledování"
   },
   "mc_fill_cockpit_desc": {
-    "message": "přidej kanály, které už sleduješ na twitch"
+    "message": "přidej kanály, které už sleduješ na twitch a kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "čtu tvá sledování na twitch…"
@@ -2651,7 +2651,7 @@
     "message": "přidat ručně"
   },
   "mc_no_twitch_follows": {
-    "message": "na twitch zatím nikoho nesleduješ"
+    "message": "na twitch ani kick zatím nikoho nesleduješ"
   },
   "mc_all_follows_added": {
     "message": "každý kanál, který sleduješ, už tu je"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k pohyb · enter akce · r odpovědět · esc opustit",
+    "message": "$POS$/$TOTAL$ · j k pohyb · enter akce · r odpovědět · v výběr · f nápovědy · esc opustit",
     "placeholders": {
       "pos": {
         "content": "$1"

@@ -21,7 +21,7 @@
     "message": "हाल के"
   },
   "popup_channel_placeholder": {
-    "message": "चैनल"
+    "message": "चैनल या url"
   },
   "popup_btn_popout": {
     "message": "अलग विंडो"
@@ -88,7 +88,7 @@
     "message": "लॉगिन"
   },
   "btn_auth_save_emotes": {
-    "message": "अपने सेट में इमोट सहेजने के लिए"
+    "message": "अपने इमोट हर चैट में इस्तेमाल करने के लिए"
   },
   "btn_tab_channel": {
     "message": "चैनल"
@@ -97,7 +97,7 @@
     "message": "ग्लोबल"
   },
   "btn_tab_mine": {
-    "message": "मेरे"
+    "message": "इन्वेंटरी"
   },
   "btn_tab_emoji": {
     "message": "इमोजी"
@@ -112,7 +112,7 @@
     "message": "कोई इमोट नहीं"
   },
   "btn_login_save_emotes": {
-    "message": "इमोट सहेजने के लिए heatsync.org पर लॉगिन करें"
+    "message": "अपने इमोट हर चैट में इस्तेमाल करने के लिए लॉगिन करें"
   },
   "btn_cached": {
     "message": "कैश से"
@@ -571,7 +571,7 @@
     "message": "पहले संदेश की चमक"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "प्रति सेशन पहले संदेश पर नारंगी बॉर्डर"
+    "message": "प्रति सेशन पहले संदेश पर पीला बॉर्डर"
   },
   "mc_settings_auto_claim": {
     "message": "चैनल पॉइंट ऑटो-क्लेम"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "संदेश भेजें..."
+    "message": "संदेश भेजें... या / कमांड के लिए"
   },
   "mc_input_attach": {
     "message": "इमेज या वीडियो जोड़ो"
@@ -943,7 +943,7 @@
     "message": "यहाँ"
   },
   "mc_emote_in_set": {
-    "message": "आपके सेट में"
+    "message": "इन्वेंटरी"
   },
   "mc_feed_delete_failed": {
     "message": "डिलीट नहीं हो पाया — फिर कोशिश करो"
@@ -1300,19 +1300,19 @@
     "message": "हथियार वाले emotes दिखाओ"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "हथियारों की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट चालू।"
+    "message": "हथियारों की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट बंद।"
   },
   "mc_settings_show_drug": {
     "message": "ड्रग्स वाले emotes दिखाओ"
   },
   "mc_settings_show_drug_desc": {
-    "message": "ड्रग्स की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट चालू।"
+    "message": "ड्रग्स की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट बंद।"
   },
   "mc_settings_show_hate": {
     "message": "नफ़रत वाले emotes दिखाओ"
   },
   "mc_settings_show_hate_desc": {
-    "message": "नफ़रत की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट चालू।"
+    "message": "नफ़रत की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट बंद।"
   },
   "mc_settings_hide_bots": {
     "message": "बॉट छिपाओ"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod तुम्हारा मैसेज जाँच रहा है"
+    "message": "तुम्हारा मैसेज mod की मंज़ूरी के लिए रुका है — mod इजाज़त दे तभी पोस्ट होगा"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod ने तुम्हारा मैसेज रोक दिया"
@@ -2618,10 +2618,10 @@
     "message": "थ्रेड पोस्ट हुआ · लिंक कॉपी हुआ"
   },
   "mc_fill_cockpit": {
-    "message": "twitch फ़ॉलो इम्पोर्ट करें"
+    "message": "फ़ॉलो इम्पोर्ट करें"
   },
   "mc_fill_cockpit_desc": {
-    "message": "जिन चैनलों को तुम twitch पर पहले से फ़ॉलो करते हो उन्हें जोड़ो"
+    "message": "जिन चैनलों को तुम twitch और kick पर पहले से फ़ॉलो करते हो उन्हें जोड़ो"
   },
   "mc_fill_cockpit_loading": {
     "message": "तुम्हारे twitch फ़ॉलो पढ़ रहा है…"
@@ -2651,7 +2651,7 @@
     "message": "एक खुद जोड़ो"
   },
   "mc_no_twitch_follows": {
-    "message": "तुम अभी twitch पर किसी को फ़ॉलो नहीं करते"
+    "message": "तुम अभी twitch या kick पर किसी को फ़ॉलो नहीं करते"
   },
   "mc_all_follows_added": {
     "message": "तुम जिन चैनलों को फ़ॉलो करते हो वे सब यहाँ पहले से हैं"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k हिलाओ · enter एक्शन · r जवाब · esc बाहर",
+    "message": "$POS$/$TOTAL$ · j k हिलाओ · enter एक्शन · r जवाब · v चुनो · f संकेत · esc बाहर",
     "placeholders": {
       "pos": {
         "content": "$1"

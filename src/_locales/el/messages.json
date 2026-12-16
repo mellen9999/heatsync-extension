@@ -21,7 +21,7 @@
     "message": "πρόσφατα"
   },
   "popup_channel_placeholder": {
-    "message": "κανάλι"
+    "message": "κανάλι ή url"
   },
   "popup_btn_popout": {
     "message": "ξεχωριστό παράθυρο"
@@ -88,7 +88,7 @@
     "message": "σύνδεση"
   },
   "btn_auth_save_emotes": {
-    "message": "για να αποθηκεύσεις emotes στο set"
+    "message": "για να χρησιμοποιείς τα emotes σου σε κάθε chat"
   },
   "btn_tab_channel": {
     "message": "κανάλι"
@@ -97,7 +97,7 @@
     "message": "καθολικά"
   },
   "btn_tab_mine": {
-    "message": "δικά μου"
+    "message": "inventory"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "δεν υπάρχουν emotes"
   },
   "btn_login_save_emotes": {
-    "message": "συνδέσου στο heatsync.org για αποθήκευση emotes"
+    "message": "συνδέσου για να χρησιμοποιείς τα emotes σου σε κάθε chat"
   },
   "btn_cached": {
     "message": "cache"
@@ -493,7 +493,7 @@
     "message": "ping σε whisper ή DM"
   },
   "mc_settings_twitch_events": {
-    "message": "γεγονότα Twitch"
+    "message": "γεγονότα stream"
   },
   "mc_settings_raids": {
     "message": "raids"
@@ -571,7 +571,7 @@
     "message": "λάμψη πρώτου μηνύματος"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "πορτοκαλί περίγραμμα στο πρώτο μήνυμα ανά session"
+    "message": "κίτρινο περίγραμμα στο πρώτο μήνυμα ανά session"
   },
   "mc_settings_auto_claim": {
     "message": "αυτόματη συλλογή channel points"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "στείλε μήνυμα..."
+    "message": "στείλε μήνυμα... ή / για εντολές"
   },
   "mc_input_attach": {
     "message": "επισύναψη εικόνας ή βίντεο"
@@ -943,7 +943,7 @@
     "message": "εδώ"
   },
   "mc_emote_in_set": {
-    "message": "στο set σου"
+    "message": "inventory"
   },
   "mc_feed_delete_failed": {
     "message": "δεν έγινε διαγραφή — δοκίμασε ξανά"
@@ -1300,19 +1300,19 @@
     "message": "εμφάνιση emotes όπλων"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emotes με σήμανση εικόνων όπλων. on από προεπιλογή."
+    "message": "emotes με σήμανση εικόνων όπλων. off από προεπιλογή."
   },
   "mc_settings_show_drug": {
     "message": "εμφάνιση emotes ναρκωτικών"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emotes με σήμανση εικόνων ναρκωτικών. on από προεπιλογή."
+    "message": "emotes με σήμανση εικόνων ναρκωτικών. off από προεπιλογή."
   },
   "mc_settings_show_hate": {
     "message": "εμφάνιση emotes μίσους"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emotes με σήμανση εικόνων μίσους. on από προεπιλογή."
+    "message": "emotes με σήμανση εικόνων μίσους. off από προεπιλογή."
   },
   "mc_settings_hide_bots": {
     "message": "απόκρυψη bots"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "το AutoMod ελέγχει το μήνυμά σου"
+    "message": "το μήνυμά σου περιμένει έγκριση από mod — δημοσιεύεται μόνο αν το επιτρέψει ένας mod"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "το AutoMod μπλόκαρε το μήνυμά σου"
@@ -2618,10 +2618,10 @@
     "message": "το thread αναρτήθηκε · το link αντιγράφηκε"
   },
   "mc_fill_cockpit": {
-    "message": "εισαγωγή follows από το twitch"
+    "message": "εισαγωγή follows"
   },
   "mc_fill_cockpit_desc": {
-    "message": "πρόσθεσε τα κανάλια που ήδη ακολουθείς στο twitch"
+    "message": "πρόσθεσε τα κανάλια που ήδη ακολουθείς στο twitch και στο kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "διαβάζω τα twitch follows σου…"
@@ -2651,7 +2651,7 @@
     "message": "πρόσθεσε ένα χειροκίνητα"
   },
   "mc_no_twitch_follows": {
-    "message": "δεν ακολουθείς ακόμα κανέναν στο twitch"
+    "message": "δεν ακολουθείς ακόμα κανέναν στο twitch ή στο kick"
   },
   "mc_all_follows_added": {
     "message": "κάθε κανάλι που ακολουθείς είναι ήδη εδώ"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k μετακίνηση · enter ενέργειες · r απάντηση · esc έξοδος",
+    "message": "$POS$/$TOTAL$ · j k μετακίνηση · enter ενέργειες · r απάντηση · v επιλογή · f υποδείξεις · esc έξοδος",
     "placeholders": {
       "pos": {
         "content": "$1"

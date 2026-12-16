@@ -21,7 +21,7 @@
     "message": "terbaru"
   },
   "popup_channel_placeholder": {
-    "message": "channel"
+    "message": "channel atau url"
   },
   "popup_btn_popout": {
     "message": "jendela terpisah"
@@ -88,7 +88,7 @@
     "message": "login"
   },
   "btn_auth_save_emotes": {
-    "message": "untuk simpan emote ke set"
+    "message": "untuk pakai emote di setiap chat"
   },
   "btn_tab_channel": {
     "message": "channel"
@@ -97,7 +97,7 @@
     "message": "global"
   },
   "btn_tab_mine": {
-    "message": "saya"
+    "message": "inventaris"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -112,7 +112,7 @@
     "message": "tidak ada emote"
   },
   "btn_login_save_emotes": {
-    "message": "login di heatsync.org untuk simpan emote"
+    "message": "login untuk pakai emote di setiap chat"
   },
   "btn_cached": {
     "message": "cache"
@@ -571,7 +571,7 @@
     "message": "kilau pesan pertama"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "tepi oranye pada pesan pertama per sesi"
+    "message": "tepi kuning pada pesan pertama per sesi"
   },
   "mc_settings_auto_claim": {
     "message": "auto-klaim poin channel"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "kirim pesan..."
+    "message": "kirim pesan... atau / untuk perintah"
   },
   "mc_input_attach": {
     "message": "lampirkan gambar atau video"
@@ -943,7 +943,7 @@
     "message": "di sini"
   },
   "mc_emote_in_set": {
-    "message": "di set kamu"
+    "message": "inventaris"
   },
   "mc_feed_delete_failed": {
     "message": "gagal menghapus — coba lagi"
@@ -1300,19 +1300,19 @@
     "message": "tampilkan emote senjata"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "emote yang ditandai gambar senjata. aktif secara default."
+    "message": "emote yang ditandai gambar senjata. default mati."
   },
   "mc_settings_show_drug": {
     "message": "tampilkan emote narkoba"
   },
   "mc_settings_show_drug_desc": {
-    "message": "emote yang ditandai gambar narkoba. aktif secara default."
+    "message": "emote yang ditandai gambar narkoba. default mati."
   },
   "mc_settings_show_hate": {
     "message": "tampilkan emote kebencian"
   },
   "mc_settings_show_hate_desc": {
-    "message": "emote yang ditandai gambar kebencian. aktif secara default."
+    "message": "emote yang ditandai gambar kebencian. default mati."
   },
   "mc_settings_hide_bots": {
     "message": "sembunyikan bot"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod sedang memeriksa pesanmu"
+    "message": "pesanmu ditahan menunggu persetujuan mod — baru terkirim kalau mod mengizinkan"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod memblokir pesanmu"
@@ -2618,10 +2618,10 @@
     "message": "thread diposting · tautan tersalin"
   },
   "mc_fill_cockpit": {
-    "message": "impor follow twitch"
+    "message": "impor follow"
   },
   "mc_fill_cockpit_desc": {
-    "message": "tambahkan channel yang sudah kamu ikuti di twitch"
+    "message": "tambahkan channel yang sudah kamu ikuti di twitch dan kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "membaca follow twitch-mu…"
@@ -2651,7 +2651,7 @@
     "message": "tambah satu manual"
   },
   "mc_no_twitch_follows": {
-    "message": "kamu belum mengikuti siapa pun di twitch"
+    "message": "kamu belum mengikuti siapa pun di twitch atau kick"
   },
   "mc_all_follows_added": {
     "message": "semua channel yang kamu ikuti sudah ada di sini"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k pindah · enter aksi · r balas · esc keluar",
+    "message": "$POS$/$TOTAL$ · j k pindah · enter aksi · r balas · v pilih · f petunjuk · esc keluar",
     "placeholders": {
       "pos": {
         "content": "$1"

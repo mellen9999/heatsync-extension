@@ -21,7 +21,7 @@
     "message": "אחרונים"
   },
   "popup_channel_placeholder": {
-    "message": "ערוץ"
+    "message": "ערוץ או url"
   },
   "popup_btn_popout": {
     "message": "חלון נפרד"
@@ -88,7 +88,7 @@
     "message": "התחבר"
   },
   "btn_auth_save_emotes": {
-    "message": "כדי לשמור אימוג'ים בסט שלך"
+    "message": "כדי להשתמש באימוג'ים שלך בכל צ'אט"
   },
   "btn_tab_channel": {
     "message": "ערוץ"
@@ -97,7 +97,7 @@
     "message": "גלובלי"
   },
   "btn_tab_mine": {
-    "message": "שלי"
+    "message": "מלאי"
   },
   "btn_tab_emoji": {
     "message": "אימוג'י"
@@ -112,7 +112,7 @@
     "message": "אין אימוג'ים"
   },
   "btn_login_save_emotes": {
-    "message": "התחבר ב-heatsync.org כדי לשמור אימוג'ים"
+    "message": "התחבר כדי להשתמש באימוג'ים שלך בכל צ'אט"
   },
   "btn_cached": {
     "message": "במטמון"
@@ -571,7 +571,7 @@
     "message": "זוהר הודעה ראשונה"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "מסגרת כתומה על ההודעה הראשונה בסשן"
+    "message": "מסגרת צהובה על ההודעה הראשונה בסשן"
   },
   "mc_settings_auto_claim": {
     "message": "איסוף אוטומטי של channel points"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "שלח הודעה..."
+    "message": "שלח הודעה... או / לפקודות"
   },
   "mc_input_attach": {
     "message": "צרף תמונה או וידאו"
@@ -943,7 +943,7 @@
     "message": "כאן"
   },
   "mc_emote_in_set": {
-    "message": "בסט שלך"
+    "message": "מלאי"
   },
   "mc_feed_delete_failed": {
     "message": "המחיקה נכשלה — נסה שוב"
@@ -1300,19 +1300,19 @@
     "message": "הצג אימוטים של נשק"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "אימוטים שסומנו כדימויי נשק. פעיל כברירת מחדל."
+    "message": "אימוטים שסומנו כדימויי נשק. כבוי כברירת מחדל."
   },
   "mc_settings_show_drug": {
     "message": "הצג אימוטים של סמים"
   },
   "mc_settings_show_drug_desc": {
-    "message": "אימוטים שסומנו כדימויי סמים. פעיל כברירת מחדל."
+    "message": "אימוטים שסומנו כדימויי סמים. כבוי כברירת מחדל."
   },
   "mc_settings_show_hate": {
     "message": "הצג אימוטים של שנאה"
   },
   "mc_settings_show_hate_desc": {
-    "message": "אימוטים שסומנו כדימויי שנאה. פעיל כברירת מחדל."
+    "message": "אימוטים שסומנו כדימויי שנאה. כבוי כברירת מחדל."
   },
   "mc_settings_hide_bots": {
     "message": "הסתר בוטים"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod בודק את ההודעה שלך"
+    "message": "ההודעה שלך ממתינה לאישור של mod — היא תפורסם רק אם mod יאשר אותה"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod חסם את ההודעה שלך"
@@ -2618,10 +2618,10 @@
     "message": "השרשור פורסם · הקישור הועתק"
   },
   "mc_fill_cockpit": {
-    "message": "ייבוא עוקבים מ-twitch"
+    "message": "ייבוא עוקבים"
   },
   "mc_fill_cockpit_desc": {
-    "message": "הוסף את הערוצים שאתה כבר עוקב אחריהם ב-twitch"
+    "message": "הוסף את הערוצים שאתה כבר עוקב אחריהם ב-twitch וב-kick"
   },
   "mc_fill_cockpit_loading": {
     "message": "קורא את המעקבים שלך ב-twitch…"
@@ -2651,7 +2651,7 @@
     "message": "הוסף אחד ידנית"
   },
   "mc_no_twitch_follows": {
-    "message": "אתה עדיין לא עוקב אחרי אף אחד ב-twitch"
+    "message": "אתה עדיין לא עוקב אחרי אף אחד ב-twitch או ב-kick"
   },
   "mc_all_follows_added": {
     "message": "כל ערוץ שאתה עוקב אחריו כבר כאן"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k הזזה · enter פעולות · r השב · esc יציאה",
+    "message": "$POS$/$TOTAL$ · j k הזזה · enter פעולות · r השב · v בחירה · f רמזים · esc יציאה",
     "placeholders": {
       "pos": {
         "content": "$1"

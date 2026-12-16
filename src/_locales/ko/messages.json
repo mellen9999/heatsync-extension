@@ -21,7 +21,7 @@
     "message": "최근"
   },
   "popup_channel_placeholder": {
-    "message": "채널"
+    "message": "채널 또는 url"
   },
   "popup_btn_popout": {
     "message": "팝아웃"
@@ -88,7 +88,7 @@
     "message": "로그인"
   },
   "btn_auth_save_emotes": {
-    "message": "이모트를 세트에 저장하려면"
+    "message": "이모트를 모든 채팅에서 쓰려면"
   },
   "btn_tab_channel": {
     "message": "채널"
@@ -97,7 +97,7 @@
     "message": "글로벌"
   },
   "btn_tab_mine": {
-    "message": "내 것"
+    "message": "인벤토리"
   },
   "btn_tab_emoji": {
     "message": "이모지"
@@ -112,7 +112,7 @@
     "message": "이모트 없음"
   },
   "btn_login_save_emotes": {
-    "message": "이모트 저장하려면 heatsync.org에서 로그인"
+    "message": "이모트를 모든 채팅에서 쓰려면 로그인"
   },
   "btn_cached": {
     "message": "캐시됨"
@@ -571,7 +571,7 @@
     "message": "첫 메시지 글로우"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "세션 첫 메시지에 주황색 테두리"
+    "message": "세션 첫 메시지에 노란색 테두리"
   },
   "mc_settings_auto_claim": {
     "message": "채널 포인트 자동 수령"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "메시지 보내기..."
+    "message": "메시지 보내기... 또는 /로 명령어"
   },
   "mc_input_attach": {
     "message": "이미지나 영상 첨부"
@@ -943,7 +943,7 @@
     "message": "여기"
   },
   "mc_emote_in_set": {
-    "message": "내 세트에 있음"
+    "message": "인벤토리"
   },
   "mc_feed_delete_failed": {
     "message": "삭제 실패 — 다시 시도해"
@@ -1300,19 +1300,19 @@
     "message": "무기 emote 표시"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "무기 이미지로 분류된 emote. 기본 켜짐."
+    "message": "무기 이미지로 분류된 emote. 기본 꺼짐."
   },
   "mc_settings_show_drug": {
     "message": "약물 emote 표시"
   },
   "mc_settings_show_drug_desc": {
-    "message": "약물 이미지로 분류된 emote. 기본 켜짐."
+    "message": "약물 이미지로 분류된 emote. 기본 꺼짐."
   },
   "mc_settings_show_hate": {
     "message": "혐오 emote 표시"
   },
   "mc_settings_show_hate_desc": {
-    "message": "혐오 이미지로 분류된 emote. 기본 켜짐."
+    "message": "혐오 이미지로 분류된 emote. 기본 꺼짐."
   },
   "mc_settings_hide_bots": {
     "message": "bot 숨기기"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod가 메시지를 검토 중"
+    "message": "메시지가 mod 승인 대기 중 — mod가 허용해야 게시돼요"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod가 메시지를 차단함"
@@ -2618,10 +2618,10 @@
     "message": "스레드 게시됨 · 링크 복사됨"
   },
   "mc_fill_cockpit": {
-    "message": "twitch 팔로우 가져오기"
+    "message": "팔로우 가져오기"
   },
   "mc_fill_cockpit_desc": {
-    "message": "twitch에서 이미 팔로우한 채널 추가"
+    "message": "twitch와 kick에서 이미 팔로우한 채널 추가"
   },
   "mc_fill_cockpit_loading": {
     "message": "twitch 팔로우 읽는 중…"
@@ -2651,7 +2651,7 @@
     "message": "직접 하나 추가"
   },
   "mc_no_twitch_follows": {
-    "message": "twitch에서 아직 아무도 팔로우하지 않았어"
+    "message": "twitch와 kick에서 아직 아무도 팔로우하지 않았어"
   },
   "mc_all_follows_added": {
     "message": "팔로우한 채널이 이미 전부 여기 있어"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k 이동 · enter 작업 · r 답글 · esc 나가기",
+    "message": "$POS$/$TOTAL$ · j k 이동 · enter 작업 · r 답글 · v 선택 · f 힌트 · esc 나가기",
     "placeholders": {
       "pos": {
         "content": "$1"

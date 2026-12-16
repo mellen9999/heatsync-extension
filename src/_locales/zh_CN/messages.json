@@ -21,7 +21,7 @@
     "message": "最近"
   },
   "popup_channel_placeholder": {
-    "message": "频道"
+    "message": "频道或 url"
   },
   "popup_btn_popout": {
     "message": "弹出"
@@ -88,7 +88,7 @@
     "message": "登录"
   },
   "btn_auth_save_emotes": {
-    "message": "将表情保存到你的套装"
+    "message": "在所有聊天中使用你的表情"
   },
   "btn_tab_channel": {
     "message": "频道"
@@ -97,7 +97,7 @@
     "message": "全局"
   },
   "btn_tab_mine": {
-    "message": "我的"
+    "message": "库存"
   },
   "btn_tab_emoji": {
     "message": "表情符号"
@@ -112,7 +112,7 @@
     "message": "无表情"
   },
   "btn_login_save_emotes": {
-    "message": "在 heatsync.org 登录以保存表情"
+    "message": "登录以在所有聊天中使用你的表情"
   },
   "btn_cached": {
     "message": "已缓存"
@@ -571,7 +571,7 @@
     "message": "首条消息高亮"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "每次会话首条消息显示橙色边框"
+    "message": "每次会话首条消息显示黄色边框"
   },
   "mc_settings_auto_claim": {
     "message": "自动领取频道积分"
@@ -704,7 +704,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "发送消息..."
+    "message": "发送消息... 或用 / 输入命令"
   },
   "mc_input_attach": {
     "message": "附加图片或视频"
@@ -943,7 +943,7 @@
     "message": "本频道"
   },
   "mc_emote_in_set": {
-    "message": "已在套装中"
+    "message": "库存"
   },
   "mc_feed_delete_failed": {
     "message": "删除失败 — 请重试"
@@ -1300,19 +1300,19 @@
     "message": "显示武器 emote"
   },
   "mc_settings_show_weapon_desc": {
-    "message": "被标记为武器图像的 emote。默认开启。"
+    "message": "被标记为武器图像的 emote。默认关闭。"
   },
   "mc_settings_show_drug": {
     "message": "显示毒品 emote"
   },
   "mc_settings_show_drug_desc": {
-    "message": "被标记为毒品图像的 emote。默认开启。"
+    "message": "被标记为毒品图像的 emote。默认关闭。"
   },
   "mc_settings_show_hate": {
     "message": "显示仇恨 emote"
   },
   "mc_settings_show_hate_desc": {
-    "message": "被标记为仇恨图像的 emote。默认开启。"
+    "message": "被标记为仇恨图像的 emote。默认关闭。"
   },
   "mc_settings_hide_bots": {
     "message": "隐藏机器人"
@@ -2212,7 +2212,7 @@
     }
   },
   "mc_irc_notice_rejected": {
-    "message": "AutoMod 正在检查你的消息"
+    "message": "你的消息正等待 mod 批准 — 只有 mod 允许后才会发出"
   },
   "mc_irc_notice_rejected_mandatory": {
     "message": "AutoMod 已拦截你的消息"
@@ -2618,10 +2618,10 @@
     "message": "帖子串已发布 · 链接已复制"
   },
   "mc_fill_cockpit": {
-    "message": "导入 twitch 关注"
+    "message": "导入关注"
   },
   "mc_fill_cockpit_desc": {
-    "message": "添加你在 twitch 上已关注的频道"
+    "message": "添加你在 twitch 和 kick 上已关注的频道"
   },
   "mc_fill_cockpit_loading": {
     "message": "正在读取你的 twitch 关注…"
@@ -2651,7 +2651,7 @@
     "message": "手动添加"
   },
   "mc_no_twitch_follows": {
-    "message": "你在 twitch 上还没有关注任何人"
+    "message": "你在 twitch 或 kick 上还没有关注任何人"
   },
   "mc_all_follows_added": {
     "message": "你关注的每个频道都已在这里"
@@ -7178,7 +7178,7 @@
     }
   },
   "mc_rowmode_status": {
-    "message": "$POS$/$TOTAL$ · j k 移动 · enter 操作 · r 回复 · esc 退出",
+    "message": "$POS$/$TOTAL$ · j k 移动 · enter 操作 · r 回复 · v 选择 · f 提示 · esc 退出",
     "placeholders": {
       "pos": {
         "content": "$1"

@@ -1,5 +1,16 @@
 # changelog
 
+## [1.7.212] — 2026-12-15
+
+### fixed
+- **an extension update never reloads the page over a line you are typing** — when the extension updates, chrome and edge reload the open twitch, kick or youtube tab to pick it up. the reload now waits while a box holds your text or you pressed a key in the last 10 seconds.
+- **tab finishes a name ending in 0 when only the 7tv catalog has its base** — typing `Name0` and pressing tab said "no match"; it now completes and stacks over the emote before it, in the panel and in twitch's own chat box.
+- **an emote really named like `test0` is no longer drawn under the emote before it** — in twitch's own chat box a name ending in 0 that had not loaded yet was taken for an overlay and vanished. it only stacks when its base is a known emote.
+- **a phone keyboard no longer capitalises in the chat box** — `ffzX` at the start of a line or after `w!` stays as typed. firefox for android.
+
+### added
+- **paints that move in your own colours** — a paint made with the site's "move it" (march, spin, swap, bounce) draws here too: it steps crisp instead of gliding, with no fringe at the letters' edges, and letter effects follow the letter size.
+
 ## [1.7.211] — 2026-12-15
 
 ### fixed

@@ -108,6 +108,9 @@
 # any platform, 6 in all, 2 youtube) and the t2/k2/y2 /m/ link form. build.js bundles the .ts as `hsTabLegs` (scripts/lib/tab-legs-bundle.mjs)
 # so the tab, the join, the row's tile and the send all read ONE rule; tests/tab-legs-vectors.test.js runs every case against that
 # same bundle and against src/multichat/layout-link.js, and the ledger line must name the file as it is.
+# shared/box.vectors.json is the message box as data (typed keys -> what the box shows -> what the sent line shows),
+# seeded with what went wrong between two apps on 2026-12-15: tests/box-vectors.test.js runs every case (the sent line,
+# the Tab cycle, twitch's own box); what only a browser draws is pinned by a named test. A copy for tests: it is in no zip.
 # shared/emote-ticket.vectors.json is the ticket a signed-out sender's line carries (strip + put): tests/emote-ticket-vectors.test.js
 # runs every case through src/lib/emote-ticket.js and the multichat copy of it.
 #
@@ -177,6 +180,7 @@ for pair in \
   shared/tab-legs.vectors.json:shared/tab-legs.vectors.json \
   shared/tab-legs.vectors.history:shared/tab-legs.vectors.history \
   shared/emote-ticket.vectors.json:shared/emote-ticket.vectors.json \
+  shared/box.vectors.json:shared/box.vectors.json \
   shared/user-commands.ts:shared/user-commands.ts \
   shared/follow-event-filters.ts:shared/follow-event-filters.ts \
   shared/theme.js:shared/theme.js \

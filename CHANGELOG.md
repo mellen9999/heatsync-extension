@@ -1,5 +1,17 @@
 # changelog
 
+## [1.7.213] — 2026-12-16
+
+### fixed
+- **a name or a message can no longer flip the line around it** — a hidden direction-override character in a name or in the words reordered everything after it (the colon, the message). each one now ends where its own text ends: chat rows, feed posts, chat logs, the quote strip and the reply pill.
+- **a link can no longer read as another address than the one it opens** — a word hiding a direction override stays plain text, never a link or an embed card. bare hosts and the reddit, youtube and tweet shortcuts too.
+- **paints on firefox with resist-fingerprinting, librewolf and tor** — a browser that scrambles what a canvas reads back drew speckle in place of the letters. it now gets the plain name fill.
+- **a paint flowing against the grain across the whole name moves** — a radial or conic fill set to run backwards stood still.
+- **a keycap emoji in a sent line stays whole** — `0️⃣` no longer gets a space inside it.
+- **emotes from a provider that is down** — the retry backs off, 90 seconds up to 30 minutes, instead of asking every 90 seconds forever, and tries at once when the network or the window comes back.
+- **escape closes an open setting explanation** — and goes no further, so the panel stays open.
+- **an account 360 to 364 days old reads 12mo, not 0y** — on the user card.
+
 ## [1.7.212] — 2026-12-15
 
 ### fixed

@@ -9,7 +9,7 @@ twitch, kick and youtube live chat in one panel — read all your channels at on
 - **chrome, edge, brave and other chromium browsers** — [chrome web store](https://chromewebstore.google.com/detail/heatsync/afadollcanjpemaonbgnkhjddaebjeja). one click, updates itself.
 - **firefox** — [firefox add-ons](https://addons.mozilla.org/firefox/addon/heatsync-chat/). one click, updates itself. or open the signed [heatsync-firefox.xpi](https://github.com/mellen9999/heatsync-extension/releases/latest/download/heatsync-firefox.xpi) with firefox — same code, updates itself from this repo's releases.
 
-then open any twitch, kick or youtube stream: the panel takes over the chat column and a short tour shows you around. no heatsync account to read, and none to send: a line goes out with the twitch, kick or youtube login your browser already has. a free [heatsync.org](https://heatsync.org) account adds your emote inventory and uploads, synced settings, mention rules, twitch mod tools and whispers off twitch.tv. what you keep on this device (saved posts, favourite emotes, follows, hidden event lines) moves to your account the day you sign in.
+then open any twitch, kick or youtube stream: the panel takes over the chat column and a short tour shows you around. no heatsync account to read, and none to send: a line goes out with the twitch, kick or youtube login your browser already has. a free [heatsync.org](https://heatsync.org/?ref=gh) account adds your emote inventory and uploads, synced settings, mention rules, twitch mod tools and whispers off twitch.tv. what you keep on this device (saved posts, favourite emotes, follows, hidden event lines) moves to your account the day you sign in.
 
 ## use
 

@@ -1006,6 +1006,7 @@ const MULTICHAT_MODULES = [
   'live-picks.js',
   'emote-law-usage.js',
   'emote-favorites.js',
+  'bidi.js',
   'season-variants.js',
   'emote-law-offer.js',
   'catalog-search.js',

@@ -411,6 +411,9 @@ function splitEmojiEdges(s) {
 }
 const WS_RE = /^\s+$/
 const LINK_RE = /^(https?:\/\/\S+|[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*)/i
+// a word with a direction override in it is never a link: it reads as another address than the one it opens
+// ("…/gpj.exe" after an override draws as "exe.jpg"). no real address holds one; the word stays text
+const BIDI_CONTROL_RE = /[\u202a-\u202e\u2066-\u2069]/
 
 // Emote size (1, 2, or 4)
 let emoteSize = 1
@@ -4960,7 +4963,7 @@ function processEmotes(
         result.push(
           `<a href="https://heatsync.org/user/${encodeURIComponent(name)}" target="_blank" rel="noopener noreferrer" class="hs-mc-user hs-mc-mention hs-mention" data-username="${name}" data-platform="twitch" style="color:${color};font-weight:bold">${word}</a>`,
         )
-      } else if (linksEnabled && LINK_RE.test(word)) {
+      } else if (linksEnabled && LINK_RE.test(word) && !BIDI_CONTROL_RE.test(word)) {
         // Validate URL protocol before creating link (block javascript:, data:, etc.)
         const hasProtocol = /^https?:\/\//i.test(word)
         const fullUrl = hasProtocol ? word : `https://${word}`

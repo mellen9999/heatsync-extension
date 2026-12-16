@@ -165,6 +165,7 @@ declare const applyModLogFrame: typeof import('../../src/multichat/mod-log.js').
 declare const attachPickerCloseHandler: typeof import('../../src/multichat/picker-nav.js').attachPickerCloseHandler
 declare const badgeById: typeof import('../../src/lib/badge-catalogue.js').badgeById
 declare const baseAsFillLayer: typeof import('../../src/lib/paint-spec.js').baseAsFillLayer
+declare const bidiClosers: typeof import('../../src/multichat/bidi.js').bidiClosers
 declare const bidiDir: typeof import('../../src/lib/browser-api.js').bidiDir
 declare const blockedEmoteFallback: typeof import('../../src/multichat/emotes.js').blockedEmoteFallback
 declare const blockedEmoteNames: typeof import('../../src/multichat/emotes.js').blockedEmoteNames

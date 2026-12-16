@@ -736,27 +736,12 @@ browser.alarms?.onAlarm?.addListener(async (alarm) => {
     await syncKickFollows()
     return
   }
-  if (alarm.name === 'hs-emote-refetch') {
-    // One-shot retry after a failed channel-emote fetch. Without this, a
-    // transient network flake during join left the channel with no 7TV set
-    // mapping — no EventAPI subscription AND invisible to the fallback poll
-    // (it iterates seventvEmoteSetIds) — a permanent live-emote blackout
-    // until the tab rejoined. Re-run the fetch for every active tab channel;
-    // fetchChannelOwnerEmotes is TTL-gated so fresh channels are a no-op.
-    try {
-      if (typeof fetchChannelOwnerEmotes !== 'function' || typeof tabChannels === 'undefined') return
-      const seen = new Set()
-      for (const entry of tabChannels.values()) {
-        const key = entry.channel
-        if (!key || seen.has(key)) continue
-        seen.add(key)
-        const { platform, channel } = splitChKey(key)
-        if (!channel) continue
-        fetchChannelOwnerEmotes(channel, null, platform).catch(() => {})
-      }
-    } catch (e) {
-      log('hs-emote-refetch error:', e?.message)
-    }
+  if (emoteRefetchRound(alarm.name) >= 0) {
+    // Retry after a failed channel-emote fetch. Without this, a transient network flake during join left the
+    // channel with no 7TV set mapping — no EventAPI subscription AND invisible to the fallback poll (it
+    // iterates seventvEmoteSetIds) — a permanent live-emote blackout until the tab rejoined. Re-runs the
+    // fetch for every active tab channel; fetchChannelOwnerEmotes is TTL-gated so fresh channels are a no-op.
+    runEmoteRefetch(alarm.name)
     return
   }
   if (alarm.name === 'keepalive') {

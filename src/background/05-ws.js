@@ -764,12 +764,14 @@ function nudgeTabVisible(tabId) {
 try {
   browser.windows.onFocusChanged.addListener(async (windowId) => {
     if (windowId === browser.windows.WINDOW_ID_NONE) return
+    emoteRefetchNow()
     try {
       const tabs = await browser.tabs.query({ active: true, windowId })
       for (const t of tabs) nudgeTabVisible(t.id)
     } catch (_) {}
   })
   browser.tabs.onActivated.addListener((info) => {
+    emoteRefetchNow()
     nudgeTabVisible(info.tabId)
   })
 } catch (_) {}

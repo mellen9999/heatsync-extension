@@ -17,6 +17,11 @@ const TAB_URL = 'https://www.twitch.tv/kripp'
 const TTL = 30 * 60 * 1000
 const KEY = 'twitch/kripp'
 const sender = tabSender(7, TAB_URL)
+/** the pending channel-emote retry, whatever round it is on: 'hs-emote-refetch' or 'hs-emote-refetch:3' */
+const waiting = (sw) => {
+  const name = sw.alarms.names().find((n) => n === 'hs-emote-refetch' || n.startsWith('hs-emote-refetch:'))
+  return name ? sw.alarms.get(name) : null
+}
 
 const EMOTES = {
   hs: { name: 'hsKripp', url: 'https://cdn.heatsync.org/e/h1.webp', hash: 'h1' },
@@ -169,7 +174,191 @@ describe('a provider fails during the first fetch', () => {
     await sw.advance(2000)
     await sw.advance(91_000) // first retry, BTTV still down
     expect(sw.net.callsTo('/api/emotes/user/kripp').length).toBeGreaterThanOrEqual(2)
-    expect(sw.alarms.get('hs-emote-refetch')).not.toBeNull()
+    expect(waiting(sw)).not.toBeNull()
+  })
+})
+
+// a provider that stays down must not be asked every 90s for as long as a tab is open: each failed
+// round waits twice as long, up to 30 minutes; a clean fetch, the network coming back, or a window
+// coming forward brings it back or forward at once
+describe('a provider that stays down is asked less and less often', () => {
+  const MIN = 60_000
+  /** the wait the pending retry was armed with, measured from now */
+  const waitMs = (sw) => {
+    const a = waiting(sw)
+    return a ? a.scheduledTime - sw.now() : null
+  }
+  /** let the pending alarm fire, and the round it starts settle */
+  async function nextRound(sw) {
+    const wait = waitMs(sw)
+    await sw.advance(wait + 1000)
+    return wait
+  }
+
+  test('the waits asked for are 90s, 3m, 6m, 12m, 24m, then 30m for good, never under 90s', async () => {
+    const sw = await boot()
+    providers(sw, { bttv: () => status(500) })
+    await join(sw)
+    await sw.advance(2000)
+    const asked = [waitMs(sw)]
+    for (let i = 0; i < 7; i++) {
+      await nextRound(sw)
+      asked.push(waitMs(sw))
+    }
+    const mins = asked.map((w) => Math.round((w / MIN) * 10) / 10)
+    expect(mins.slice(0, 6)).toEqual([1.5, 3, 6, 12, 24, 30])
+    expect(mins.slice(5)).toEqual([30, 30, 30])
+    for (const w of asked) expect(w).toBeGreaterThanOrEqual(80_000)
+  })
+
+  test('a clean fetch puts the wait back to 90s', async () => {
+    const sw = await boot()
+    const r = providers(sw, { bttv: () => status(500) })
+    await join(sw)
+    await sw.advance(2000)
+    await nextRound(sw)
+    await nextRound(sw) // two failed rounds: the next wait is 6m
+    expect(waitMs(sw)).toBeGreaterThan(5.5 * MIN)
+
+    r.bttv = () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] })
+    await nextRound(sw)
+    expect(waiting(sw)).toBeNull() // recovered: nothing armed
+
+    r.bttv = () => status(500) // down again, on the next refresh
+    await sw.advance(TTL + 1000)
+    await join(sw)
+    await sw.advance(2000)
+    expect(waitMs(sw)).toBeLessThanOrEqual(90_000) // the series began again at the bottom
+  })
+
+  test('the count survives the worker being evicted between rounds', async () => {
+    const sw = await boot()
+    providers(sw, { bttv: () => status(500) })
+    await join(sw)
+    await sw.advance(2000)
+    await nextRound(sw) // 90s round failed: next is 3m
+    const woken = await sw.restart()
+    providers(woken, { bttv: () => status(500) })
+    expect(waitMs(woken)).toBeGreaterThan(2.5 * MIN)
+    await nextRound(woken)
+    expect(waitMs(woken)).toBeGreaterThan(5.5 * MIN) // 6m, not back at 90s
+  })
+
+  test('a second failure while a retry waits does not push it out', async () => {
+    const sw = await boot()
+    providers(sw, { bttv: () => status(500) })
+    await join(sw)
+    await sw.advance(2000)
+    const armed = waiting(sw)
+    await sw.advance(70_000) // past the 60s backdate, before the alarm
+    await join(sw) // a join that fails again
+    await sw.advance(2000)
+    expect(waiting(sw)).toEqual(armed)
+  })
+
+  // two channels open in two tabs: one healthy with a cache that has run out, one whose BTTV never answers.
+  // whichever of the two finishes first inside a retry round, the waits are the same series
+  describe.each([
+    ['healthy channel answers first', ['kripp', 'other']],
+    ['failing channel answers first', ['other', 'kripp']],
+  ])('two channels, one failing: %s', (_label, order) => {
+    test('the waits armed go 90s, 3m, 6m, 12m, 24m, 30m, 30m: a healthy fetch beside it resets nothing', async () => {
+      const OTHER = 'https://www.twitch.tv/other'
+      const sw = await bootSw({
+        cookies: [AUTH],
+        sockets: 'open',
+        tabs: [
+          { id: 7, url: TAB_URL },
+          { id: 8, url: OTHER },
+        ],
+      })
+      // BTTV answers after a delay on the worker's own virtual clock: the first in `order` after 0.5s, the second after 2.5s
+      let slow = false
+      const held = (who, answer) =>
+        slow
+          ? new Promise((resolve) => sw.clock.schedule(() => resolve(answer()), order.indexOf(who) * 2000 + 500))
+          : answer()
+      providers(sw, { bttv: () => held('kripp', () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] })) })
+      // the second channel: everything answers except BTTV, which never does
+      sw.net.on(/^https:\/\/heatsync\.org\/api\/emotes\/user\/other(\?|$)/, () => json({ emotes: [] }))
+      sw.net.on('https://api.betterttv.net/3/cached/users/twitch/2', () => held('other', () => status(500)))
+      sw.net.on('https://api.frankerfacez.com/v1/room/other', () => json({ sets: { 1: { emoticons: [] } } }))
+      sw.net.on('https://7tv.io/v3/users/twitch/2', () => json({ emote_set: { id: 'set-other', emotes: [] } }))
+      sw.net.on('https://heatsync.org/api/emotes/twitch/channel/other', () => json({ emotes: [], count: 0 }))
+      sw.net.on(/heatsync\.org\/api\/channel\/other\/emotes/, json({ emotes: [] }))
+      // the alarm refetch carries no channel id: the worker asks twitch who each channel is
+      sw.net.on('https://gql.twitch.tv/gql', (req) =>
+        json({ data: { user: { id: String(req.body).includes('other') ? '2' : '1' } } }),
+      )
+
+      await sw.send(
+        { type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' },
+        tabSender(7, TAB_URL),
+      )
+      await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'other', channelId: '2' }, tabSender(8, OTHER))
+      await sw.advance(2000)
+      expect(sw.eval(`channelEmotesMap['twitch/other'].length`)).toBe(0)
+      // what the worker asked of the alarm clock, in minutes, each time it armed a retry
+      const armed = []
+      const create = sw.chrome.alarms.create
+      sw.chrome.alarms.create = (name, info) => {
+        if (String(name).startsWith('hs-emote-refetch')) armed.push(info.delayInMinutes)
+        return create.call(sw.chrome.alarms, name, info)
+      }
+      armed.push(waitMs(sw) / MIN) // the first, armed before the spy
+      slow = true // from here the two answer at different moments
+      const busy = sw.net.busy
+      for (let i = 0; i < 6; i++) {
+        sw.eval(`channelEmotesFetchedAt['${KEY}'] = 0`) // the healthy channel's cache has run out: a real fetch
+        sw.net.busy = () => false // a fetch waiting on the virtual clock is not a stuck one: let advance() move time on
+        await sw.advance(waitMs(sw) + 4000) // the alarm fires; both fetches start, one answers first, then the other
+        sw.net.busy = busy
+        await sw.settle() // and the rest of each fetch runs out
+      }
+      expect(armed.map((m) => Math.round(m * 10) / 10)).toEqual([1.5, 3, 6, 12, 24, 30, 30])
+    })
+  })
+
+  test('the network coming back tries once at once, but not within 90s of the last try', async () => {
+    const sw = await boot()
+    const r = providers(sw, { bttv: () => status(500) })
+    await join(sw)
+    await sw.advance(2000)
+    await nextRound(sw)
+    await nextRound(sw) // waiting 6m now, the last try a moment ago
+    const calls = () => sw.net.callsTo('/api/emotes/user/kripp').length
+    const before = calls()
+
+    await sw.setOnline(true) // flapping network: too soon, costs nothing
+    expect(calls()).toBe(before)
+    expect(waitMs(sw)).toBeGreaterThan(5 * MIN)
+
+    await sw.advance(100_000)
+    r.bttv = () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] })
+    await sw.setOnline(true)
+    expect(calls()).toBe(before + 1)
+    expect(waiting(sw)).toBeNull() // and it worked: nothing armed
+  })
+
+  test('a window coming forward tries once at once, and a second come-forward within 90s costs nothing', async () => {
+    const sw = await boot()
+    providers(sw, { bttv: () => status(500) })
+    await join(sw)
+    await sw.advance(2000)
+    await nextRound(sw)
+    await nextRound(sw)
+    await sw.advance(100_000) // past the 90s floor since the last round
+    const calls = () => sw.net.callsTo('/api/emotes/user/kripp').length
+    const before = calls()
+
+    sw.chrome.tabs.onActivated.emit({ tabId: 7, windowId: 1 })
+    await sw.settle()
+    expect(calls()).toBe(before + 1) // still down: it re-armed one round longer
+    expect(waitMs(sw)).toBeGreaterThan(11 * MIN)
+
+    sw.chrome.tabs.onActivated.emit({ tabId: 7, windowId: 1 })
+    await sw.settle()
+    expect(calls()).toBe(before + 1)
   })
 })
 

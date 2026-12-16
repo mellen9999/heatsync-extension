@@ -79,6 +79,7 @@ try {
   self.addEventListener('online', () => {
     log(' 🌐 Network online — kicking fresh WS connect')
     reconnectAttempts = 0
+    emoteRefetchNow()
     if (reconnectTimer) {
       clearTimeout(reconnectTimer)
       reconnectTimer = null

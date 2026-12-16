@@ -388,7 +388,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // channel join refetches within ~60s (regardless of empty/non-empty TTL).
     channelEmotesFetchedAt[key] = anyFailed ? Date.now() - CHANNEL_EMOTES_TTL + 60000 : Date.now()
     if (anyFailed) {
-      log(' ⚠️ Channel emotes fetched with failures', failed, '— will retry in ~90s')
+      log(' ⚠️ Channel emotes fetched with failures', failed, '— will retry, backing off')
       scheduleEmoteRefetch()
     }
     // Evict the stalest channels NO tab is showing. Object key order is first
@@ -505,11 +505,79 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
   }
 }
 
-// One-shot retry alarm for failed channel-emote fetches. chrome.alarms
-// survives SW eviction (a bare setTimeout dies with the worker). Re-arming on
-// every failure just pushes the retry out — fine, it stays one-shot.
-function scheduleEmoteRefetch() {
-  browser.alarms?.create?.('hs-emote-refetch', { delayInMinutes: 1.5 })
+// Retry alarm for failed channel-emote fetches. chrome.alarms survives SW eviction (a bare setTimeout dies
+// with the worker), so the failed-round count rides in the alarm's own name: no storage key, nothing lost
+// when the worker sleeps. Each failed round doubles the wait, 90s up to a 30m ceiling; a clean round
+// starts the series over. A pending alarm is never pushed out by a second failure.
+const EMOTE_REFETCH_ALARM = 'hs-emote-refetch'
+const EMOTE_REFETCH_BASE_MIN = 1.5
+const EMOTE_REFETCH_MAX_MIN = 30
+const EMOTE_REFETCH_MAX_ROUND = 5 // 1.5 * 2^5 is past the ceiling
+let emoteRefetchNext = 0 // the round the next failure arms (this worker's memory; a woken worker reads the alarm)
+let emoteRefetchLastRun = 0
+let emoteRefetchFailures = 0 // every failed fetch counts, so a retry round can tell whether it was clean
+
+// round of an alarm name, or -1 if it is not ours: 'hs-emote-refetch' is 0, 'hs-emote-refetch:3' is 3
+function emoteRefetchRound(name) {
+  if (name === EMOTE_REFETCH_ALARM) return 0
+  if (!name?.startsWith(`${EMOTE_REFETCH_ALARM}:`)) return -1
+  const n = Number(name.slice(EMOTE_REFETCH_ALARM.length + 1))
+  return Number.isInteger(n) && n > 0 ? Math.min(n, EMOTE_REFETCH_MAX_ROUND) : -1
+}
+
+async function scheduleEmoteRefetch() {
+  emoteRefetchFailures++
+  try {
+    if ((await browser.alarms.getAll()).some((a) => emoteRefetchRound(a.name) >= 0)) return
+    const n = emoteRefetchNext
+    browser.alarms?.create?.(n ? `${EMOTE_REFETCH_ALARM}:${n}` : EMOTE_REFETCH_ALARM, {
+      delayInMinutes: Math.min(EMOTE_REFETCH_BASE_MIN * 2 ** n, EMOTE_REFETCH_MAX_MIN),
+    })
+  } catch (e) {
+    log('scheduleEmoteRefetch error:', e?.message)
+  }
+}
+
+// the alarm fired (or was brought forward): the next failure waits one round longer. The series starts over
+// only when a whole round ends clean: every channel it asked has answered and no fetch anywhere failed
+// meanwhile. One channel recovering while another still fails is not a clean round, and a clean fetch on a
+// join (not a round) never resets it either.
+async function runEmoteRefetch(name) {
+  emoteRefetchNext = Math.min(emoteRefetchRound(name) + 1, EMOTE_REFETCH_MAX_ROUND)
+  emoteRefetchLastRun = Date.now()
+  try {
+    if (typeof tabChannels === 'undefined') return
+    const failuresBefore = emoteRefetchFailures
+    let unsure = false // a channel already mid-fetch from a join answers later, outside this round
+    const asks = []
+    const seen = new Set()
+    for (const entry of tabChannels.values()) {
+      const key = entry.channel
+      if (!key || seen.has(key)) continue
+      seen.add(key)
+      const { platform, channel } = splitChKey(key)
+      if (!channel) continue
+      if (channelEmotesMap[key] === 'loading') unsure = true
+      asks.push(fetchChannelOwnerEmotes(channel, null, platform).catch(() => emoteRefetchFailures++))
+    }
+    await Promise.all(asks)
+    if (!unsure && emoteRefetchFailures === failuresBefore) emoteRefetchNext = 0
+  } catch (e) {
+    log('hs-emote-refetch error:', e?.message)
+  }
+}
+
+// network back / browser window or tab back in front: a waiting retry may go now, once, and never
+// more often than the shortest wait
+async function emoteRefetchNow() {
+  try {
+    const pending = (await browser.alarms.getAll()).find((a) => emoteRefetchRound(a.name) >= 0)
+    if (!pending || Date.now() - emoteRefetchLastRun < EMOTE_REFETCH_BASE_MIN * 60000) return
+    await browser.alarms.clear(pending.name)
+    runEmoteRefetch(pending.name)
+  } catch (e) {
+    log('emoteRefetchNow error:', e?.message)
+  }
 }
 
 // Fetch 7TV global emotes — uses ETag conditional GET so 7TV can answer 304

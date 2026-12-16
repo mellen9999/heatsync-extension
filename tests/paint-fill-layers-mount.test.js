@@ -137,6 +137,9 @@ function makeFakeCanvas() {
     textBaseline: '',
     scale() {},
     fillText() {},
+    // the honesty probe (glyph-mask.js): one pixel drawn, three empty
+    fillRect() {},
+    getImageData: () => ({ data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255] }),
     measureText: (t) => ({
       width: [...String(t)].length * 6,
       fontBoundingBoxAscent: 10,

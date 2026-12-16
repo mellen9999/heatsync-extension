@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "مفتاحا السهم لأعلى ولأسفل يعيدان ما أرسلته، حتى بعد إعادة التحميل. يبقى على هذا الجهاز ولا يُزامَن أبدًا. إيقاف: حتى إعادة التحميل فقط"
   },
+  "mc_settings_share_emotes": {
+    "message": "أخبر heatsync بالإيموتات التي ترسلها"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "لترسمها تطبيقات heatsync الأخرى وتضع علامة على اسمك. فقط عند تسجيل الخروج من heatsync. إيقاف: يخرج السطر كما كُتب تمامًا"
+  },
   "mc_settings_spellcheck": {
     "message": "التدقيق الإملائي"
   },

@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "strzałki w górę i w dół przywołują wysłane wiadomości, także po przeładowaniu. zostaje na tym urządzeniu i nigdy się nie synchronizuje. wyłączone: tylko do przeładowania"
   },
+  "mc_settings_share_emotes": {
+    "message": "mów heatsync, jakie emotki wysyłasz"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "żeby inne aplikacje heatsync je rysowały i oznaczały twoją nazwę. tylko po wylogowaniu z heatsync. wyłączone: linia wychodzi dokładnie tak, jak została wpisana"
+  },
   "mc_settings_spellcheck": {
     "message": "sprawdzanie pisowni"
   },

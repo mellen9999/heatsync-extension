@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "חצי המקשים למעלה ולמטה מחזירים מה שנשלח, גם אחרי טעינה מחדש. נשאר במכשיר הזה ולא מסונכרן לעולם. כבוי: רק עד לטעינה מחדש"
   },
+  "mc_settings_share_emotes": {
+    "message": "לספר ל-heatsync אילו אימוטים נשלחים"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "כדי שאפליקציות heatsync אחרות יציירו אותם ויסמנו את השם שלך. רק כשמנותקים מ-heatsync. כבוי: השורה יוצאת בדיוק כפי שהוקלדה"
+  },
   "mc_settings_spellcheck": {
     "message": "בדיקת איות"
   },

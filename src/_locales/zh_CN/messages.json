@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "上下方向键可调出发送过的消息，重新加载后也在。只存在这台设备上，不会同步。关闭：只保留到重新加载"
   },
+  "mc_settings_share_emotes": {
+    "message": "把你发送的表情告诉 heatsync"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "这样其他 heatsync 应用会画出它们并在你的名字上加标记。仅在退出 heatsync 时。关闭：消息按输入的原样发出"
+  },
   "mc_settings_spellcheck": {
     "message": "拼写检查"
   },

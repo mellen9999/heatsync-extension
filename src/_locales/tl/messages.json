@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "ibinabalik ng pataas at pababang arrow key ang mga naipadala, kahit pagkatapos mag-reload. nananatili sa device na ito at hindi kailanman sina-sync. naka-off: hanggang mag-reload lang"
   },
+  "mc_settings_share_emotes": {
+    "message": "sabihin sa heatsync ang mga emote na ipinapadala mo"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "para iguhit ng ibang heatsync app at markahan ang pangalan mo. kapag naka-sign out sa heatsync lang. naka-off: lalabas ang linya nang eksakto sa pagkaka-type"
+  },
   "mc_settings_spellcheck": {
     "message": "spellcheck"
   },

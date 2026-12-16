@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "as setas para cima e para baixo trazem de volta as mensagens enviadas, até depois de recarregar. fica neste dispositivo e nunca é sincronizado. desligado: só até recarregar"
   },
+  "mc_settings_share_emotes": {
+    "message": "contar ao heatsync quais emotes você envia"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "para que os outros apps do heatsync os desenhem e marquem seu nome. só com a sessão encerrada no heatsync. desligado: a linha sai exatamente como foi digitada"
+  },
   "mc_settings_spellcheck": {
     "message": "corretor ortográfico"
   },

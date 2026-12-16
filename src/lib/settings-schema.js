@@ -990,6 +990,23 @@ const SETTINGS = [
     alias: 'history up down arrow recall sent messages privacy',
   },
   {
+    // Signed out of heatsync, a send files its emote picks (or the day's hello) with heatsync.org so other
+    // heatsync apps draw them and mark the name (emote-ticket-send.js). Off: nothing is filed and the line
+    // leaves exactly as typed. Device only, read from storage at each send, so there is no applier.
+    key: 'hs_share_emotes',
+    basic: true,
+    type: 'bool',
+    default: true,
+    scope: 'local',
+    category: 'chat',
+    section: 'input',
+    sectionKey: 'btn_settings_input',
+    labelKey: 'mc_settings_share_emotes',
+    tipKey: 'mc_settings_share_emotes_desc',
+    control: 'pill',
+    alias: 'privacy ticket hello mark flame signed out send tell',
+  },
+  {
     // Default off, as the composer has always been. Read at build time of the composer and
     // pushed live by the applier, so it takes effect without a reload.
     key: 'hs_spellcheck',

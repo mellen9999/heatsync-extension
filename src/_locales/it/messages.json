@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "le frecce su e giù richiamano i messaggi inviati, anche dopo un ricaricamento. resta su questo dispositivo e non viene mai sincronizzato. spento: solo fino al ricaricamento"
   },
+  "mc_settings_share_emotes": {
+    "message": "dire a heatsync quali emote invii"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "così le altre app heatsync le disegnano e segnano il tuo nome. solo quando sei disconnesso da heatsync. spento: la riga parte esattamente come scritta"
+  },
   "mc_settings_spellcheck": {
     "message": "correttore ortografico"
   },

@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "šípky hore a dole vrátia odoslané správy, aj po opätovnom načítaní. zostáva v tomto zariadení a nikdy sa nesynchronizuje. vypnuté: len do opätovného načítania"
   },
+  "mc_settings_share_emotes": {
+    "message": "povedať heatsyncu, aké emoty posielaš"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "aby ich ostatné aplikácie heatsync vykreslili a označili tvoje meno. len keď si odhlásený z heatsync. vypnuté: riadok odíde presne tak, ako bol napísaný"
+  },
   "mc_settings_spellcheck": {
     "message": "kontrola pravopisu"
   },

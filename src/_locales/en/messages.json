@@ -6726,6 +6726,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "the up and down arrow keys bring back what you sent, even after a reload. stays on this device, never synced. off: only until you reload"
   },
+  "mc_settings_share_emotes": {
+    "message": "tell heatsync the emotes you send"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "so other heatsync apps draw them and mark your name. only when signed out of heatsync. off: a line leaves exactly as typed"
+  },
   "mc_settings_spellcheck": {
     "message": "spellcheck"
   },

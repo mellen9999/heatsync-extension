@@ -11,6 +11,10 @@
 // server answers it 200 {refs: {}} and every viewer draws the flame on their name. A line with picks carries a ticket
 // already, so it counts as the day's hello.
 //
+// The off switch: hs_share_emotes (settings-schema.js, this device only). Off, a signed-out send files nothing, says no
+// hello and the line leaves exactly as typed. It is read from storage at each send, never from the settings cache (a
+// send in the page's first moments would see the default), and a read that fails counts as off.
+//
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); hsAuthToken, lawStored, api,
 // safeSendMessage, CHAT_MAX_LEN and sendCost (send-targets.js) are bundle globals, as are the lib's parseTicketId
 // and withTicket.
@@ -22,6 +26,7 @@ const ticketAsks = new Map()
 const TICKET_MAX_REFS = 40
 
 const HELLO_DAY_KEY = 'hs_hello_day' // { "<platform>:<name>": "YYYY-MM-DD" } in chrome.storage.local
+const SHARE_EMOTES_KEY = 'hs_share_emotes' // false = file nothing
 const HELLO_DAY_MAX = 12
 
 /** true only when the login is KNOWN gone (hsAuthToken === false), never while it is still being read (null) */
@@ -108,13 +113,17 @@ function helloIdentities(legs) {
 const helloStore = () => (typeof api !== 'undefined' ? api : chrome).storage.local
 const helloToday = () => new Date().toISOString().slice(0, 10)
 
-async function helloStamps() {
+/** the share switch and the day's hello stamps, in one read: { share, stamps }. A failed read shares nothing. */
+async function helloState() {
   try {
-    const got = await helloStore().get(HELLO_DAY_KEY)
+    const got = await helloStore().get([SHARE_EMOTES_KEY, HELLO_DAY_KEY])
     const v = got?.[HELLO_DAY_KEY]
-    return v && typeof v === 'object' && !Array.isArray(v) ? v : {}
+    return {
+      share: got?.[SHARE_EMOTES_KEY] !== false,
+      stamps: v && typeof v === 'object' && !Array.isArray(v) ? v : {},
+    }
   } catch (_) {
-    return {}
+    return { share: false, stamps: {} }
   }
 }
 
@@ -135,16 +144,18 @@ async function noteHelloSent(ids, stamps) {
 }
 
 /**
- * The ticket for a signed-out send (null at once when signed in or not yet known): this line's picks when it has any, else a hello
- * when an identity it goes as has not said hello today, else null. Never throws, never waits past the register cap.
+ * The ticket for a signed-out send (null at once when signed in or not yet known, and null with the share switch
+ * off): this line's picks when it has any, else a hello when an identity it goes as has not said hello today, else
+ * null. Never throws, never waits past the register cap.
  * @param {{refs?: object, picked?: string[]}} shipped
  * @param {{twitch?: boolean, kick?: boolean, youtube?: boolean}} legs
  * @returns {Promise<number|null>}
  */
 async function signedOutTicket(shipped, legs) {
   if (!hsSignedOutKnown()) return null
+  const { share, stamps } = await helloState()
+  if (!share) return null
   const ids = helloIdentities(legs)
-  const stamps = await helloStamps()
   const refs = ticketRefsOf(shipped)
   const due = ids.some((id) => stamps[id] !== helloToday())
   if (!refs && !due) return null

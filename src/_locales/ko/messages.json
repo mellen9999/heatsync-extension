@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "위·아래 화살표 키로 보낸 메시지를 다시 불러옴. 새로고침해도 유지. 이 기기에만 저장되고 동기화되지 않음. 끄면 새로고침 전까지만"
   },
+  "mc_settings_share_emotes": {
+    "message": "보낸 이모트를 heatsync에 알림"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "다른 heatsync 앱이 이모트를 그리고 이름에 표시를 달 수 있도록. heatsync에서 로그아웃된 경우에만. 끄면 줄이 입력한 그대로 나감"
+  },
   "mc_settings_spellcheck": {
     "message": "맞춤법 검사"
   },

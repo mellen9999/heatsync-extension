@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "ऊपर और नीचे के तीर वही वापस लाते हैं जो भेजा गया था, रीलोड के बाद भी। सिर्फ़ इसी डिवाइस पर रहता है, कभी सिंक नहीं होता। बंद: सिर्फ़ रीलोड तक"
   },
+  "mc_settings_share_emotes": {
+    "message": "भेजे गए इमोट heatsync को बताओ"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "ताकि heatsync के बाकी ऐप उन्हें दिखाएँ और तुम्हारे नाम पर निशान लगाएँ। सिर्फ़ heatsync से साइन आउट होने पर। बंद: संदेश ठीक वैसा ही जाता है जैसा लिखा गया"
+  },
   "mc_settings_spellcheck": {
     "message": "वर्तनी जाँच"
   },

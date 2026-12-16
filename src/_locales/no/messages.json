@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "pil opp og pil ned henter fram sendte meldinger igjen, også etter omlasting. blir på denne enheten og synkroniseres aldri. av: bare til omlasting"
   },
+  "mc_settings_share_emotes": {
+    "message": "fortell heatsync hvilke emotes du sender"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "slik at andre heatsync-apper tegner dem og merker navnet ditt. bare når du er logget ut av heatsync. av: linjen sendes nøyaktig slik den ble skrevet"
+  },
   "mc_settings_spellcheck": {
     "message": "stavekontroll"
   },

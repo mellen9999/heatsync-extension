@@ -17,13 +17,21 @@ const DATA =
 const later = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms))
 const flush = () => new Promise((r) => setTimeout(r, 0))
 
-function sendRig({ signedOut = true, answer = () => ({ ok: true, data: { id: 'a1' } }), stored = {} } = {}) {
+function sendRig({
+  signedOut = true,
+  answer = () => ({ ok: true, data: { id: 'a1' } }),
+  stored = {},
+  broken = false,
+} = {}) {
   const asked = []
   const store = { ...stored }
   const chrome = {
     storage: {
       local: {
-        get: async (k) => ({ [k]: store[k] }),
+        get: async (k) => {
+          if (broken) throw new Error('storage is gone')
+          return Object.fromEntries([k].flat().map((x) => [x, store[x]]))
+        },
         set: async (o) => Object.assign(store, o),
       },
     },
@@ -105,6 +113,30 @@ test('signed in: no hello, no ask, nothing stored', async () => {
   expect(await r.signedOutTicket(none, legs)).toBeNull()
   expect(r.asked).toHaveLength(0)
   expect(r.store.hs_hello_day).toBeUndefined()
+})
+
+const picked = { refs: { Foo: { p: '7tv', id: 'ABC' } }, picked: ['Foo'] }
+
+test('share_emotes off: a line with picks and a first line of the day both file nothing and stamp nothing', async () => {
+  const r = sendRig({ stored: { hs_share_emotes: false } })
+  expect(await r.signedOutTicket(picked, legs)).toBeNull()
+  expect(await r.signedOutTicket(none, legs)).toBeNull()
+  expect(r.asked).toHaveLength(0)
+  expect(r.store.hs_hello_day).toBeUndefined()
+})
+
+test('share_emotes back on: the next line files again', async () => {
+  const r = sendRig({ stored: { hs_share_emotes: false } })
+  await r.signedOutTicket(picked, legs)
+  r.store.hs_share_emotes = true
+  expect(await r.signedOutTicket(picked, legs)).not.toBeNull()
+  expect(r.asked).toHaveLength(1)
+})
+
+test('a switch that cannot be read counts as off: nothing is filed', async () => {
+  const r = sendRig({ broken: true })
+  expect(await r.signedOutTicket(picked, legs)).toBeNull()
+  expect(r.asked).toHaveLength(0)
 })
 
 function viewRig(answer) {

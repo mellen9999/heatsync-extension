@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "tombol panah atas dan bawah memanggil lagi pesan yang terkirim, bahkan setelah dimuat ulang. tetap di perangkat ini dan tidak pernah disinkronkan. mati: hanya sampai dimuat ulang"
   },
+  "mc_settings_share_emotes": {
+    "message": "beri tahu heatsync emote yang kamu kirim"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "agar aplikasi heatsync lain menggambarnya dan menandai namamu. hanya saat keluar dari heatsync. mati: baris terkirim persis seperti diketik"
+  },
   "mc_settings_spellcheck": {
     "message": "pemeriksa ejaan"
   },

@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "a fel és le nyíl visszahozza az elküldött üzeneteket, újratöltés után is. ezen az eszközön marad, és soha nem szinkronizálódik. ki: csak az újratöltésig"
   },
+  "mc_settings_share_emotes": {
+    "message": "megmondja a heatsyncnek, milyen emote-okat küldesz"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "hogy a többi heatsync app kirajzolja őket és megjelölje a neved. csak ha ki vagy jelentkezve a heatsyncről. ki: a sor pontosan úgy megy ki, ahogy beírtad"
+  },
   "mc_settings_spellcheck": {
     "message": "helyesírás-ellenőrzés"
   },

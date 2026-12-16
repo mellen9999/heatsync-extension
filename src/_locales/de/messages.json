@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "die pfeiltasten hoch und runter holen gesendete nachrichten zurück, auch nach einem neuladen. bleibt auf diesem gerät und wird nie synchronisiert. aus: nur bis zum neuladen"
   },
+  "mc_settings_share_emotes": {
+    "message": "heatsync sagen, welche emotes du sendest"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "damit andere heatsync-apps sie zeichnen und deinen namen markieren. nur wenn du von heatsync abgemeldet bist. aus: die zeile geht genau so raus, wie sie getippt wurde"
+  },
   "mc_settings_spellcheck": {
     "message": "rechtschreibprüfung"
   },

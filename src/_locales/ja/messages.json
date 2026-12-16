@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "↑↓キーで送信済みのメッセージを呼び出せる。再読み込みしても残る。この端末だけに保存し、同期はしない。オフ: 再読み込みまで"
   },
+  "mc_settings_share_emotes": {
+    "message": "送信したエモートを heatsync に伝える"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "ほかの heatsync アプリがエモートを描き、名前に印を付けるため。heatsync からログアウト中のみ。オフ: 行は入力したとおりに送られる"
+  },
   "mc_settings_spellcheck": {
     "message": "スペルチェック"
   },

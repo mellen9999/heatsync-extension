@@ -574,10 +574,12 @@ describe('signed out of heatsync: the line ends with its emote ticket on every l
   }
 
   // signed out, a catalog pick in the line; the register answers `register`
-  const rigOut = (register, channel = all) => {
+  const rigOut = (register, channel = all, stored = {}) => {
     const calls = []
     const r = rig({ channel })
     r.scope.hsAuthToken = false
+    // the share switch and the hello stamps are read from here at each send; `stored` is what the device holds
+    r.scope.api = { storage: { local: { get: async () => ({ ...stored }), set: async () => {} } } }
     r.scope.runSlashCommandWithReceipt = async (_t, run) => run()
     r.scope.handleSlashCommand = () => false
     r.scope.lawShip = (text) => ({
@@ -609,6 +611,17 @@ describe('signed out of heatsync: the line ends with its emote ticket on every l
       auth: false,
       body: { refs: { okayga: { p: '7tv', id: '01ABCDEFGHJKMNPQRSTVWXYZ01' } } },
     })
+  })
+
+  test('share_emotes off: every leg leaves exactly as typed and heatsync is asked nothing', async () => {
+    const { r, registers, calls } = rigOut(ok, all, { hs_share_emotes: false })
+    await r.submit('gg okayga')
+    await flush()
+    expect(r.wire.twitch).toEqual(['gg okayga'])
+    expect(r.wire.kick).toEqual(['gg [emote:7:okayga]'])
+    expect(r.wire.youtube).toEqual(['gg okayga'])
+    expect(registers()).toHaveLength(0)
+    expect(calls.filter((m) => m.type === 'api_fetch')).toEqual([])
   })
 
   test('what is tracked and tagged stays clean: the echo and the origin match the words typed', async () => {

@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "nuoli ylös ja nuoli alas tuovat takaisin lähetetyt viestit, myös sivun latauksen jälkeen. pysyy tällä laitteella eikä synkronoidu koskaan. pois: vain latauksen asti"
   },
+  "mc_settings_share_emotes": {
+    "message": "kerro heatsyncille, mitä emoteja lähetät"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "jotta muut heatsync-sovellukset piirtävät ne ja merkitsevät nimesi. vain kun olet kirjautunut ulos heatsyncistä. pois: rivi lähtee täsmälleen kirjoitettuna"
+  },
   "mc_settings_spellcheck": {
     "message": "oikoluku"
   },

@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "les flèches haut et bas rappellent les messages envoyés, même après un rechargement. reste sur cet appareil, jamais synchronisé. désactivé : seulement jusqu'au rechargement"
   },
+  "mc_settings_share_emotes": {
+    "message": "dire à heatsync quels emotes tu envoies"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "pour que les autres apps heatsync les dessinent et marquent ton nom. seulement quand tu es déconnecté de heatsync. désactivé : la ligne part exactement comme tapée"
+  },
   "mc_settings_spellcheck": {
     "message": "correcteur orthographique"
   },

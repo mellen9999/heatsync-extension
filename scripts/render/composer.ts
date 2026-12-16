@@ -194,6 +194,32 @@ export async function composerAndPickerCheck() {
     if (!(await p.$eval(rememberPill, (el: any) => el.classList.contains('active')))) {
       fail('"remember sent messages" should be ON out of the box')
     }
+    // the share switch sits in the same section: on out of the box, its words are drawn, and a click stores the
+    // choice on this device, which is where a send reads it (multichat/emote-ticket-send.js)
+    const sharePill = '.hs-mc-toggle-pill[data-set-key="hs_share_emotes"]'
+    await p.waitForSelector(sharePill, { timeout: 10_000 })
+    if (!(await p.$eval(sharePill, (el: any) => el.classList.contains('active')))) {
+      fail('"tell heatsync the emotes you send" should be ON out of the box')
+    }
+    const settingsWords = await p.$eval('.hs-mc-settings-panel', (el: any) => el.textContent ?? '')
+    if (!settingsWords.includes('tell heatsync the emotes you send')) fail('the share switch has no label in the settings panel')
+    const shareStored = () =>
+      onExt(
+        () =>
+          // @ts-ignore — extension page
+          new Promise((res) => chrome.storage.local.get('hs_share_emotes', (v: any) => res(v.hs_share_emotes))),
+      )
+    await p.click(sharePill)
+    if (!(await until(p, async () => (await shareStored()) === false, 8000))) {
+      fail(`turning the share switch off stored ${JSON.stringify(await shareStored())}, expected false`)
+    }
+    if (await p.$eval(sharePill, (el: any) => el.classList.contains('active'))) fail('the share switch still reads on after a click')
+    await p.click(sharePill)
+    if (!(await until(p, async () => (await shareStored()) === true, 8000))) {
+      fail(`turning the share switch back on stored ${JSON.stringify(await shareStored())}, expected true`)
+    }
+    ok('settings has "tell heatsync the emotes you send" (on); off is stored on this device, and on comes back')
+
     await p.click('.hs-mc-settings-btn[data-action="clear-sent-history"]')
     if (!(await until(p, async () => (await readStored()) === undefined, 8000))) {
       fail(`"clear sent history" left ${JSON.stringify(await readStored())} in chrome.storage.local`)

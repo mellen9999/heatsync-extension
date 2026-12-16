@@ -6707,6 +6707,12 @@
   "mc_settings_remember_sent_desc": {
     "message": "phím mũi tên lên và xuống gọi lại tin đã gửi, kể cả sau khi tải lại. chỉ lưu trên thiết bị này, không bao giờ đồng bộ. tắt: chỉ đến khi tải lại"
   },
+  "mc_settings_share_emotes": {
+    "message": "báo cho heatsync các emote bạn gửi"
+  },
+  "mc_settings_share_emotes_desc": {
+    "message": "để các ứng dụng heatsync khác vẽ chúng và đánh dấu tên bạn. chỉ khi đã đăng xuất heatsync. tắt: dòng được gửi đúng như đã gõ"
+  },
   "mc_settings_spellcheck": {
     "message": "kiểm tra chính tả"
   },

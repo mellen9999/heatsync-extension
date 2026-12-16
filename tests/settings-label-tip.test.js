@@ -137,6 +137,24 @@ describe('mouse and keyboard', () => {
     expect(tipTexts()).toEqual([])
     expect(flips).toBe(0)
   })
+
+  test("Escape closes an open tip and goes no further; with none open it is the panel's", () => {
+    mouse()
+    const key = (k) =>
+      label(1).dispatchEvent(new win.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))
+    let panelSaw = 0
+    doc.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') panelSaw++
+    })
+    key('Enter')
+    expect(tipTexts()).toEqual(['first words'])
+    key('Escape')
+    expect(tipTexts()).toEqual([])
+    expect(label(1).getAttribute('aria-expanded')).toBe('false')
+    expect(panelSaw).toBe(0)
+    key('Escape')
+    expect(panelSaw).toBe(1)
+  })
 })
 
 describe('the panel wires it', () => {

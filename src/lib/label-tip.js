@@ -10,7 +10,7 @@
  * left alone, so desktop behaves exactly as before.
  *
  * Enter / Space on the focused label (and a screen reader's activation, which
- * arrives as a click with no pointer) open it too. Nothing is stored.
+ * arrives as a click with no pointer) open it too; Escape closes it. Nothing is stored.
  *
  * One piece for every settings surface; each one says what its label is, where
  * its tip text lives and where the tip goes (see the callers).
@@ -76,6 +76,8 @@ export function labelTips(root, { label, text, place }) {
   }
 
   const onKey = (e) => {
+    // Escape puts the tip away, the way every open explanation does; focus stays where it was
+    if (e.key === 'Escape' && open && root.contains(open.label)) { e.stopPropagation(); close(); return }
     if (e.key !== 'Enter' && e.key !== ' ') return
     const el = e.target instanceof Element ? e.target.closest(label) : null
     if (!el || el !== e.target || !text(el)) return

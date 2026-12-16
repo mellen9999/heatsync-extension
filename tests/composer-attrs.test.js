@@ -135,6 +135,17 @@ describe('composer combobox', () => {
     expect(input.getAttribute('aria-label')).toBe(EN.mc_input_send_message.message)
   })
 
+  test('the composer never autocapitalizes, whichever shape it is', () => {
+    const input = el('hs-mc-input')
+    hsComposerCombobox(input)
+    expect(input.getAttribute('autocapitalize')).toBe('off')
+  })
+
+  test('every composer the panel builds goes through it', () => {
+    const src = readFileSync(join(ROOT, 'src', 'multichat', 'input.js'), 'utf8')
+    expect(src).toMatch(/hsComposerCombobox\(input\)/)
+  })
+
   test('re-running it on a rebuilt composer does not collapse an open list', () => {
     const input = el('hs-mc-input')
     hsComposerCombobox(input)

@@ -1,6 +1,9 @@
 // composer-attrs.js — what the composer carries that is not behaviour:
 // spellcheck, and the ARIA that makes its autocomplete readable by a screen reader.
 //
+// AUTOCAPITALIZE
+// Always off, on both shapes: the combobox identity below carries it, and initInput runs that for every rebuilt composer.
+//
 // SPELLCHECK
 // Off unless the person turns it on (hs_spellcheck), as the composer always was.
 // Both composer shapes (contenteditable div, plain input) take the same
@@ -36,6 +39,8 @@ function hsApplySpellcheck(on) {
 
 /** The composer's combobox identity. Idempotent: initInput runs for every rebuilt composer. */
 function hsComposerCombobox(input) {
+  // a phone keyboard never capitalises a chat line: `ffzX` after a `!` or at the start of a line stays `ffzX`
+  input.setAttribute('autocapitalize', 'off')
   input.setAttribute('role', 'combobox')
   input.setAttribute('aria-label', t('mc_input_send_message'))
   input.setAttribute('aria-autocomplete', 'list')

@@ -79,12 +79,36 @@ let fontsHooked = false
 
 export function setOnReady(fn) { onReady = fn }
 
+/**
+ * Does this browser hand a canvas's pixels back as drawn? A mask is read OFF a canvas, so one that
+ * answers with noise (Firefox with resistFingerprinting, Tor, librewolf; any browser that adds noise
+ * to a read-back) gives every name a mask of speckle in place of its letters. One pixel drawn, three
+ * left empty: an honest canvas says exactly that. null = not asked yet.
+ */
+let readbackOk = null
+function readbackHonest() {
+    if (readbackOk !== null) return readbackOk
+    try {
+        const c = document.createElement('canvas')
+        c.width = 2
+        c.height = 2
+        const g = c.getContext('2d')
+        if (!g) return (readbackOk = false)
+        g.fillStyle = '#fff'
+        g.fillRect(1, 1, 1, 1)
+        const d = g.getImageData(0, 0, 2, 2).data
+        readbackOk = d[3] === 0 && d[7] === 0 && d[11] === 0 && d[15] >= 250
+    } catch (_) { readbackOk = false }
+    return readbackOk
+}
+
 export function supported() {
     if (typeof document === 'undefined' || typeof document.createElement !== 'function') return false
     // Safari still needs the prefix; a browser with neither keeps the clip-text
-    // path, which is exactly today's behaviour.
+    // path, which is exactly today's behaviour. So does one whose canvas lies.
     return typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
         && (CSS.supports('mask-image', 'url(a)') || CSS.supports('-webkit-mask-image', 'url(a)'))
+        && readbackHonest()
 }
 
 let ctx = null
@@ -360,4 +384,5 @@ export function _resetForTests() {
     sheet?.remove?.()
     sheet = null
     nextId = 0
+    readbackOk = null
 }

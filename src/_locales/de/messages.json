@@ -493,7 +493,7 @@
     "message": "Benachrichtigung bei Flüsternachricht oder DM"
   },
   "mc_settings_twitch_events": {
-    "message": "Twitch-Events"
+    "message": "stream-events"
   },
   "mc_settings_raids": {
     "message": "Raids"

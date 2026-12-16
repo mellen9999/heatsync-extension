@@ -493,7 +493,7 @@
     "message": "귓속말 또는 DM 시 알림"
   },
   "mc_settings_twitch_events": {
-    "message": "twitch 이벤트"
+    "message": "스트림 이벤트"
   },
   "mc_settings_raids": {
     "message": "레이드"

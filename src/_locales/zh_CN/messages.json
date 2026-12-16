@@ -493,7 +493,7 @@
     "message": "收到悄悄话或私信时提醒"
   },
   "mc_settings_twitch_events": {
-    "message": "twitch 事件"
+    "message": "直播事件"
   },
   "mc_settings_raids": {
     "message": "突袭"

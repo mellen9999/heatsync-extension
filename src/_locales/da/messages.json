@@ -493,7 +493,7 @@
     "message": "ping ved whisper eller direkte besked"
   },
   "mc_settings_twitch_events": {
-    "message": "Twitch-events"
+    "message": "stream-events"
   },
   "mc_settings_raids": {
     "message": "raids"

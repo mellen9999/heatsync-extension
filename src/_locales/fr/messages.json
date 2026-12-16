@@ -142,7 +142,7 @@
     "message": "supprimé"
   },
   "btn_toast_copied": {
-    "message": "copié "
+    "message": "copié"
   },
   "btn_settings_input": {
     "message": "saisie"
@@ -493,7 +493,7 @@
     "message": "ping sur whisper ou DM"
   },
   "mc_settings_twitch_events": {
-    "message": "événements Twitch"
+    "message": "events de stream"
   },
   "mc_settings_raids": {
     "message": "raids"

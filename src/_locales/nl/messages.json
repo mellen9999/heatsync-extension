@@ -493,7 +493,7 @@
     "message": "ping bij fluistering of DM"
   },
   "mc_settings_twitch_events": {
-    "message": "Twitch-events"
+    "message": "streamevents"
   },
   "mc_settings_raids": {
     "message": "raids"

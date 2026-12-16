@@ -7,7 +7,7 @@
  * and the first call sweeps stale `hs-*` dirs (this user's, untouched for 3h)
  * left by runs that were killed too hard to clean up.
  */
-import { lstatSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { existsSync, lstatSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -31,18 +31,33 @@ function newest(dir: string, depth = 0): number {
   return t
 }
 
-/** remove this user's untouched-for-3h `hs-*` dirs from tmp; only that prefix */
-export function sweepStale(root = tmpdir(), now = Date.now()): string[] {
+/**
+ * "now" by the disk's clock, never the process's: the ages compared against it are mtimes the kernel
+ * wrote. a test run with the date set days ahead saw every live dir as stale (12-16: it removed three
+ * live site rigs' state and other runs' dirs).
+ */
+function diskNow(root: string): number {
+  const probe = mkdtempSync(join(root, 'clock-'))
+  try { return lstatSync(probe).mtimeMs } finally { rmSync(probe, { recursive: true, force: true }) }
+}
+
+/** remove this user's untouched-for-3h `hs-*` dirs from tmp; only that prefix. `now` is only for tests */
+export function sweepStale(root = tmpdir(), now?: number): string[] {
   const uid = process.getuid?.()
   const gone: string[] = []
   let names: string[] = []
   try { names = readdirSync(root) } catch { return gone }
+  // no clock to trust (root unwritable or full): nothing is judged stale
+  if (now === undefined) { try { now = diskNow(root) } catch { return gone } }
   for (const name of names) {
     if (!name.startsWith('hs-')) continue
     const p = join(root, name)
     try {
       const st = lstatSync(p)
       if (!st.isDirectory() || (uid !== undefined && st.uid !== uid)) continue
+      // the site's e2e rig keeps its ports and pids in hs-e2e-<rig>, untouched for hours while it serves;
+      // its own reaper retires it (the site's sweeper skips it for the same reason)
+      if (existsSync(join(p, 'ports'))) continue
       if (now - newest(p) < MAX_AGE_MS) continue
       rmSync(p, { recursive: true, force: true })
       gone.push(name)

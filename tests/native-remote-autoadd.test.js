@@ -26,11 +26,14 @@ if (start === -1 || end === -1 || end <= start) throw new Error('remote-completi
 let posted = []
 const fakeWindow = { postMessage: (data, origin) => posted.push({ data, origin }) }
 const fakeLocation = { origin: 'https://www.twitch.tv' }
+// no bridge on this page: the overlay mark (trackRemoteCompletion) has nowhere to be written
+const fakeDocument = { getElementById: () => null }
 const carved = new Function(
   'window',
   'location',
+  'document',
   `${HOOK_SRC.slice(start, end)}; return { trackRemoteCompletion, flushRemoteCompletionsOnSend, _remoteCompletions }`,
-)(fakeWindow, fakeLocation)
+)(fakeWindow, fakeLocation, fakeDocument)
 const { trackRemoteCompletion, flushRemoteCompletionsOnSend, _remoteCompletions } = carved
 
 // Minimal input element: text mode words via textContent, wysiwyg emotes via img alts

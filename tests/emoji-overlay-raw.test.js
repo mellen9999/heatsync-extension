@@ -132,9 +132,12 @@ describe('the multichat row', () => {
       const { html, read } = draw(keycap)
       expect(html).not.toContain('class="hs-mc-emoji"></span>')
       expect(stacked(html)).toBe(false)
-      // drawn exactly as before this rule: two text words, no picture
-      expect(read).toEqual(['text', 'text'])
-      expect(draw(`🔥 ${keycap}`).read).not.toContain('overlay')
+      // one text word, whole: a space inside it (between its variation selector and its combining mark) breaks the keycap
+      expect(read).toEqual(['text'])
+      expect(html).toBe(keycap)
+      const after = draw(`🔥 ${keycap}`)
+      expect(after.read).not.toContain('overlay')
+      expect(after.html.endsWith(` ${keycap}`)).toBe(true)
     })
 
     for (const [line, read] of [

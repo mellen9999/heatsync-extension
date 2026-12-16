@@ -399,11 +399,12 @@ function isRawEmojiOverlayWord(w) {
   return w.length > 1 && w.endsWith('0') && UNICODE_EMOJI_RE.test(w.slice(0, -1))
 }
 
-// touching text never shrinks an emoji: a space goes between an emoji and the characters beside it
+// touching text never shrinks an emoji: a space goes between an emoji and the characters beside it (a keycap's
+// combining mark, U+20E3, is part of its emoji: 0️⃣ stays whole)
 function splitEmojiEdges(s) {
   return s
     .replace(
-      /([\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F])(?=[^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D])/gu,
+      /([\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F])(?=[^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D\u20E3])/gu,
       '$1 ',
     )
     .replace(/([^\s\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D])(?=\p{Extended_Pictographic})/gu, '$1 ')

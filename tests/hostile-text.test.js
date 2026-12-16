@@ -6,9 +6,10 @@
  */
 import { describe, expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
-import { escapeHtml, unescapeHtml } from '../src/lib/utils.js'
+import utils, { escapeHtml, unescapeHtml } from '../src/lib/utils.js'
 import './emote-rungs-globals.js'
 
+const { firstPartialRedditUrl, firstPartialTweetUrl, firstPartialYtUrl, linkifyPartialLinks } = utils
 Object.assign(globalThis, mods)
 globalThis.escapeHtml = escapeHtml
 globalThis.unescapeHtml = unescapeHtml
@@ -92,5 +93,49 @@ describe('what a stranger leaves open on a direction override is closed, and a b
   test('honest lines in other scripts get nothing', () => {
     for (const line of HONEST) expect(bidiClosers(line)).toBe('')
     expect(bidiClosers('‫مرحبا‬ hi')).toBe('')
+  })
+})
+
+// the host-less and defanged passes (bare host, `site dot com`, r/sub, watch?v=, name/status/id) and the
+// embeds built on them: a word holding a direction override is text on every pass, never a link, never a card
+describe('a partial link with an override in its word', () => {
+  const O = '\u202e'
+  const I = '\u2067'
+  const words = [
+    `pasteboard.co/${O}gpj.exe`,
+    `heatsync.org/${O}gpj.exe`,
+    `heatsync.org${O}`,
+    `example dot com/${I}x`,
+    `example (dot) com/${I}x`,
+    `r/pla${O}ce`,
+    `r/sub/comments/abc123/x${O}`,
+    `watch?v=dQw4w9WgXcQ${O}`,
+    `x/status/1234567890123${O}`,
+  ]
+  test('is not linked by any pass', () => {
+    for (const w of words) {
+      const html = linkifyPartialLinks(escapeHtml(`go ${w} now`))
+      expect(html, w).not.toContain('<a ')
+    }
+  })
+  test('is not an embed', () => {
+    for (const w of words) {
+      const t = `go ${w} now`
+      expect([firstPartialYtUrl(t), firstPartialRedditUrl(t), firstPartialTweetUrl(t)], w).toEqual(['', '', ''])
+    }
+  })
+  test('honest lines and their plain neighbours keep theirs', () => {
+    const honest = 'مرحبا שלום สวัสดี नमस्ते 😀 watch?v=dQw4w9WgXcQ r/place heatsync.org'
+    const html = linkifyPartialLinks(escapeHtml(honest))
+    expect((html.match(/<a /g) || []).length).toBe(3)
+    expect(firstPartialYtUrl(honest)).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ')
+    const mixed = linkifyPartialLinks(escapeHtml(`r/place heatsync.org${O}x pasteboard.co${O} example.com`))
+    expect(mixed.match(/<a href="([^"]*)"/g)).toEqual([
+      '<a href="https://www.reddit.com/r/place"',
+      '<a href="https://example.com"',
+    ])
+    expect(linkifyPartialLinks(escapeHtml('مرحبا بالعالم שלום עולם สวัสดีชาวโลก'))).toBe(
+      'مرحبا بالعالم שלום עולם สวัสดีชาวโลก',
+    )
   })
 })

@@ -1103,6 +1103,13 @@ function outsideTags(html, re, fn) {
   return parts.join('')
 }
 
+// does the word (space to space) around the match at `at` in `s` hold a direction override or isolate
+function overrideWord(s, at, m0) {
+  return /[\u202a-\u202e\u2066-\u2069]/.test(
+    `${/\S*$/.exec(s.slice(0, at))}${m0}${/^\S*/.exec(s.slice(at + m0.length))}`,
+  )
+}
+
 // Where a bare youtube fragment points. `v/` is the legacy watch alias.
 const YT_FRAGMENT_PATH = {
   'watch?v=': (id, qs) => `watch?v=${id}${qs}`,
@@ -1120,7 +1127,8 @@ function outsideTagsIf(html, re, fn) {
   re.lastIndex = 0
   if (!re.test(html)) return html
   re.lastIndex = 0
-  return outsideTags(html, re, fn)
+  // a match in a word holding a direction override stays text: drawn, the override shows another address than it opens
+  return outsideTags(html, re, (m0, ...a) => (overrideWord(a[a.length - 1], a[a.length - 2], m0) ? m0 : fn(m0, ...a)))
 }
 
 function linkifyPartialLinks(html) {
@@ -1158,7 +1166,7 @@ function firstPartialYtUrl(text) {
   PARTIAL_YT_RE.lastIndex = 0
   const m = PARTIAL_YT_RE.exec(text)
   PARTIAL_YT_RE.lastIndex = 0
-  if (!m) return ''
+  if (!m || overrideWord(text, m.index, m[0])) return ''
   // Always the canonical watch form: shorts/live/embed/v all name the same video
   // id, and watch?v= is the one shape every embed builder already parses. The
   // query tail is dropped — it only carries playback params the builders
@@ -1174,7 +1182,7 @@ function firstPartialRedditUrl(text) {
   let url = ''
   PARTIAL_REDDIT_RE.lastIndex = 0
   for (const m of text.matchAll(PARTIAL_REDDIT_RE)) {
-    if (!m[3]) continue
+    if (!m[3] || overrideWord(text, m.index, m[0])) continue
     url = `https://www.reddit.com/${m[1] === 'r' ? 'r' : 'user'}/${m[2]}${m[3]}`
     break
   }
@@ -1189,7 +1197,7 @@ function firstPartialTweetUrl(text) {
   PARTIAL_TWEET_RE.lastIndex = 0
   const m = PARTIAL_TWEET_RE.exec(text)
   PARTIAL_TWEET_RE.lastIndex = 0
-  return m ? `https://x.com/${m[1]}/status/${m[2]}` : ''
+  return m && !overrideWord(text, m.index, m[0]) ? `https://x.com/${m[1]}/status/${m[2]}` : ''
 }
 
 // ============================================

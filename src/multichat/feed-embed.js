@@ -446,7 +446,8 @@ const _CHAT_URL_RE = /https?:\/\/[^\s<>"']+/i
 function extractChatEmbed(text, opts) {
   if (!text || typeof text !== 'string') return ''
   const m = text.match(_CHAT_URL_RE)
-  const html = m ? chatEmbedForUrl(m[0]) : ''
+  // a link word holding a direction override is text, never a card: it reads as another address than it opens
+  const html = m && !/[\u202a-\u202e\u2066-\u2069]/.test(m[0]) ? chatEmbedForUrl(m[0]) : ''
   if (html) return html
   // Host-less youtube refs ("watch?v=Gz0fAz9n_Os") — chat drops the domain
   // constantly because platforms throttle links for non-subs, and linkifyPartialLinks

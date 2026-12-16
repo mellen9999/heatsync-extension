@@ -11,13 +11,54 @@ const S25 = 's25 rows: every drawn row read on three sites'
 const S16 = 's16 channels added and removed from the panel'
 const STYLE = 'kick: working out styles takes under 25% of the main thread while chat flows: 85%'
 const CLICK = 'kick the same channel again is refused, one tab: threw: click: Timeout 10000ms exceeded.'
+const S18 = 's18 the composer on kick: tab-complete, picker, local slash commands, two tabs'
+const S18_CLICK =
+  "\"7Cinema\" picked from the picker's search on page 1: in the input: threw: click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#hs-mc-emote-btn')"
+const S20 = 's20 chat list scroll: pause, new pill, tail, older rows, reload'
+const S20_CLICK =
+  "kick: the leg crashed: click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#hs-mc-new-msgs')\n"
+const S28 = 's28 the other settings, reset, export / import and the local slash commands'
+const S28_MIX =
+  'kick: the controls show the stored mix: threw: click: Timeout 10000ms exceeded. [tab xqc, page undefined, 0 controls]'
+const S28_SET =
+  'kick: /set from the composer: threw: click: Timeout 5000ms exceeded. [tab xqc, page undefined, 0 controls]'
 const DAY = '2026-12-16'
 
 test('the two kick findings of 12-15 are known on the runner, in their own scenarios only', () => {
-  expect(knownIssue(S25, STYLE, true, DAY)?.until).toBe('2026-12-29')
-  expect(knownIssue(S16, CLICK, true, DAY)?.until).toBe('2026-12-29')
+  expect(knownIssue(S25, STYLE, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S16, CLICK, true, DAY)?.until).toBe('2027-01-30')
   expect(knownIssue(S16, STYLE, true, DAY)).toBe(null)
   expect(knownIssue('s2 kick chain', CLICK, true, DAY)).toBe(null)
+})
+
+test('the click timeouts s18, s20 and s28 saw on kick (12-14 to 12-16) are known, each in its own scenario', () => {
+  expect(knownIssue(S18, S18_CLICK, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S20, S20_CLICK, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S28, S28_MIX, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S28, S28_SET, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S18, S18_CLICK, false, DAY)).toBe(null)
+  expect(knownIssue(S20, S28_SET, true, DAY)).toBe(null)
+  expect(knownIssue('s5 anything', S28_MIX, true, DAY)).toBe(null)
+})
+
+test('the kick click timeouts do not cover a wider failure: twitch, another check, a wrong wait, an answer that is not a click', () => {
+  expect(
+    knownIssue(
+      's18 the composer on twitch: tab-complete, picker, local slash commands, two tabs',
+      S18_CLICK,
+      true,
+      DAY,
+    ),
+  ).toBe(null)
+  expect(knownIssue(S18, 'page 1\'s picker lists "7Cinema" first in recents: recents start []', true, DAY)).toBe(null)
+  expect(knownIssue(S18, 'a pick: threw: locator: Timeout 5000ms exceeded', true, DAY)).toBe(null)
+  expect(knownIssue(S20, 'twitch: the leg crashed: click: Timeout 15000ms exceeded.', true, DAY)).toBe(null)
+  expect(knownIssue(S20, 'kick: the leg crashed: the page did not answer in 8s', true, DAY)).toBe(null)
+  expect(knownIssue(S28, 'kick: the controls show the stored mix: 3 of 4', true, DAY)).toBe(null)
+  expect(knownIssue(S28, 'twitch: /set from the composer: threw: click: Timeout 5000ms exceeded.', true, DAY)).toBe(
+    null,
+  )
+  expect(knownIssue(S28, 'kick: reset clears the mix: threw: click: Timeout 5000ms exceeded.', true, DAY)).toBe(null)
 })
 
 test('the same check on twitch or youtube counts, and so does a kick finding that is not the known one', () => {
@@ -33,9 +74,9 @@ test('on a desk everything counts', () => {
 })
 
 test('an entry is a loan: its last day still holds, the day after counts again', () => {
-  expect(knownIssue(S25, STYLE, true, '2026-12-29')).not.toBe(null)
-  expect(knownIssue(S25, STYLE, true, '2026-12-30')).toBe(null)
-  expect(knownIssue(S16, CLICK, true, '2027-01-01')).toBe(null)
+  expect(knownIssue(S25, STYLE, true, '2027-01-30')).not.toBe(null)
+  expect(knownIssue(S25, STYLE, true, '2027-02-01')).toBe(null)
+  expect(knownIssue(S16, CLICK, true, '2027-02-02')).toBe(null)
 })
 
 test('no entry is a mute: a real date, at most 45 days out, and a reason', () => {

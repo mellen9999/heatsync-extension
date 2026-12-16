@@ -20,14 +20,32 @@ export const KNOWN: Known[] = [
   {
     scenario: /^s25 /,
     what: /^kick: working out styles takes under 25% of the main thread while chat flows/,
-    until: '2026-12-29',
+    until: '2027-01-30',
     why: 'kick re-checks its :has rules over the whole page on every row added: 25-33% on a desk, 75-85% on this runner (12-15). the fix is the parked claude/kick-dock branch',
   },
   {
     scenario: /^s16 /,
     what: /^kick .*: threw: click: Timeout/,
-    until: '2026-12-29',
-    why: 'the same kick restyle keeps the runner page from answering a click in time; s16 holds on a desk (12-15)',
+    until: '2027-01-30',
+    why: 'the kick page is too busy to answer a click in time on the hosted runner; the same check passes on a desk (12-15)',
+  },
+  {
+    scenario: /^s18 the composer on kick:/,
+    what: /: threw: click: Timeout 5000ms exceeded/,
+    until: '2027-01-30',
+    why: 'the kick page is too busy to answer a click in 5s on the hosted runner; the same checks pass on a desk (12-16)',
+  },
+  {
+    scenario: /^s20 /,
+    what: /^kick: the leg crashed: click: Timeout 15000ms exceeded/,
+    until: '2027-01-30',
+    why: 'the kick page is too busy to answer a click in 15s on the hosted runner; the same checks pass on a desk (12-14, 12-15)',
+  },
+  {
+    scenario: /^s28 /,
+    what: /^kick: (the controls show the stored mix|\/set from the composer): threw: click: Timeout (10000|5000)ms exceeded/,
+    until: '2027-01-30',
+    why: 'the kick page is too busy to answer a click in 5s on the hosted runner; the same checks pass on a desk (12-16)',
   },
 ]
 

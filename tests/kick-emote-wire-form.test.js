@@ -74,7 +74,9 @@ describe('echo matching survives the rewrite', () => {
     expect(_unkickEmotes('lol [emote:37226:KEKW] true [emote:1:OMEGALUL]')).toBe('lol KEKW true OMEGALUL')
     const MSGS = readFileSync(join(ROOT, 'src', 'multichat', 'main-messages.js'), 'utf8')
     expect(MSGS).toContain("const replyText = _unkickEmotes(replyTo?.text || '')")
-    expect(MSGS).toContain('<span class="hs-mc-reply-snippet">: ${escapeHtml(replyText)}</span>')
+    expect(MSGS).toContain(
+      '<span class="hs-mc-reply-snippet">: ${escapeHtml(replyText)}${bidiClosers(replyText)}</span>',
+    )
     expect(MSGS).toContain('title="${escapeHtml(replyTo.user)}: ${escapeHtml(replyText)}"')
     expect(MSGS).not.toContain('escapeHtml(replyTo.text')
   })

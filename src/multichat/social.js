@@ -2383,7 +2383,7 @@ function feedAuthorLink(m) {
   // data-uid stays twitch-id-space only (ID-SPACE SAFETY, paints.js); the
   // namespaced kick_/yt_ ids ride data-hs-nuid in p.attrs
   const uidAttr = hsNameIsTwitchSpace(p.uid) ? ` data-uid="${escapeHtml(p.uid)}"` : ''
-  return `<a href="https://heatsync.org/user/${encodeURIComponent(m.username)}" target="_blank" rel="noopener noreferrer" class="${cls}" data-username="${escapeHtml(lower)}" data-platform="${escapeHtml(m.platform || '')}"${uidAttr}${p.attrs} style="${escapeHtml(p.style)}">${p.inner}</a>`
+  return `<a href="https://heatsync.org/user/${encodeURIComponent(m.username)}" target="_blank" rel="noopener noreferrer" class="${cls}" data-username="${escapeHtml(lower)}" data-platform="${escapeHtml(m.platform || '')}"${uidAttr}${p.attrs} style="${escapeHtml(p.style)}">${p.inner}${bidiClosers(name)}</a>`
 }
 
 function buildFeedMessageDiv(m, opUsername) {
@@ -2486,7 +2486,7 @@ function buildFeedMessageDiv(m, opUsername) {
   // All interpolated parts are pre-sanitized: the meta fields via escapeHtml/safeUrl/
   // sanitizeColor/sanitizeEmbedId, and `content` via renderFeedContent (which neutralizes
   // literal '<' in the server payload, closing the server-HTML-trust vector).
-  div.innerHTML = `${timeHtml}${threadLink}${typeTag}${platBadge}${userHtml}${statsHtml}: <span class="hs-feed-body">${content}</span>${mediaHtml}${feedReactionsHtml(m)}`
+  div.innerHTML = `${timeHtml}${threadLink}${typeTag}${platBadge}${userHtml}${statsHtml}: <span class="hs-feed-body">${content}${bidiClosers(m.content)}</span>${mediaHtml}${feedReactionsHtml(m)}`
   feedEngageWire(div, m)
 
   // Wire host-CSP-safe fallbacks for avatar/media error handlers (no inline onerror=).

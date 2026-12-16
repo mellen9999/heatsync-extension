@@ -736,11 +736,13 @@ function renderChatLogRow(r) {
     colour: r.color || r.user_color,
     login: String(r.username || '').toLowerCase(),
   })
+  name.append(bidiClosers(r.display_name || r.username))
   row.appendChild(name)
 
   const body = document.createElement('span')
   body.className = 'hs-cl-body'
   appendChatLogBody(body, r)
+  body.append(bidiClosers(body.textContent))
   row.appendChild(body)
 
   return row
@@ -847,7 +849,9 @@ function appendLoggedText(host, text) {
   const raw = String(text == null ? '' : text)
   if (typeof linksEnabled === 'undefined' || !linksEnabled || !raw) return appendTextWithHashtags(host, raw)
   let html = escapeHtml(raw)
-  html = html.replace(/https?:\/\/[^\s<]+/gi, (m) => `<a href="${m}" class="hs-mc-link hs-link">${m}</a>`)
+  html = html.replace(/https?:\/\/[^\s<]+/gi, (m) =>
+    /[\u202a-\u202e\u2066-\u2069]/.test(m) ? m : `<a href="${m}" class="hs-mc-link hs-link">${m}</a>`,
+  )
   html = linkifyPartialLinks(html)
   if (!html.includes('<a ')) return appendTextWithHashtags(host, raw)
   const tpl = document.createElement('template')

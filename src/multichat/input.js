@@ -6246,7 +6246,7 @@ function setQuoteState(state) {
   const indicator = document.createElement('div')
   indicator.id = 'hs-mc-quote-indicator'
   const label = document.createElement('span')
-  label.textContent = `» ${String(state.user || '').replace(/^@+/, '')}: ${state.text || ''}`
+  label.textContent = `» ${bidiClosed(String(state.user || '').replace(/^@+/, ''))}: ${bidiClosed(state.text || '')}`
   const cancel = hsXButton('hs-x-inline', t('mc_msg_quote_cancel'), () => {
     clearQuoteState()
     hideInputBar() // explicit cancel — ok to re-hide an empty composer

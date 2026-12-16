@@ -21,4 +21,7 @@ function bidiClosers(s) {
   return open.reverse().join('')
 }
 
-export { bidiClosers }
+/** The text with the marks that close what it leaves open after it. */
+const bidiClosed = (s) => `${s}${bidiClosers(s)}`
+
+export { bidiClosed, bidiClosers }

@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.216] — 2026-12-17
+
+### fixed
+- **tab finishes an emote really named `test0`** — 7tv has an emote named test0 that is drawn over the emote before it. typing `test0` and pressing tab left the word as text, and tab did nothing more. a real emote whose name ends in 0 was taken for the `name0` shorthand (`bees0` = `bees` drawn over the emote before it) and was never kept as your pick. it is picked as itself now: alone, or stacked on the emote before it, and the line sends with its picture. the shorthand works as before.
+
 ## [1.7.215] — 2026-12-17
 
 ### fixed

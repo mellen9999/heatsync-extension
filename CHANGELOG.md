@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.214] — 2026-12-16
+
+### added
+- **a switch for telling heatsync the emotes you send** — signed out of heatsync, a line you send tells heatsync the emotes in it, so other heatsync apps draw them and your name gets the mark. settings › chat › input has the switch now: off, nothing is told and the line leaves exactly as typed. on by default, this device only.
+
+### fixed
+- **33 languages say what the english says now** — settings lines that had drifted: the weapon, drug and hate emote switches read off by default, a held message says it waits for a mod, the follows import names kick too, and stream events is no longer called twitch events.
+
 ## [1.7.213] — 2026-12-16
 
 ### fixed

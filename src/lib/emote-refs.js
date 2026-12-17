@@ -120,14 +120,15 @@ export function registerRemoteEmoteRef(emote, owner) {
 }
 
 /**
- * @param {{name?:string,url?:string,hash?:string,provider?:string,id?:string,animated?:boolean,zeroWidth?:boolean,width?:number,height?:number}} emote
+ * @param {{name?:string,url?:string,hash?:string,provider?:string,id?:string,animated?:boolean,zeroWidth?:boolean,overlayOf?:string,width?:number,height?:number}} emote
  *        the record a composer chip was drawn from (Tab, cycle or picker)
  * @param {object} [owner] the box it was picked into
  */
 export function pinPickedEmote(emote, owner) {
   if (!emote?.name || !emote?.url || owner === null) return
-  // a synthesized "name0" overlay variant resolves through its base word
-  if (emote.zeroWidth && emote.name.length > 1 && emote.name.endsWith('0')) return
+  // a made-up `name0` overlay (overlayOf) is picked under its base word, never as itself. An emote really named
+  // `name0` is its own pick, zero-width or not: read by its spelling it was refused, and the box drew it back as text
+  if (emote.overlayOf) return
   const key = emote.name
   const d = draftPicks(owner)
   // The pin is the final word on this name. An earlier same-named catalog

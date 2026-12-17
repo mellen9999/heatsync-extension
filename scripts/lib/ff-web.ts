@@ -83,7 +83,7 @@ export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
   const hs = new Set<any>()
   const tickets = new Map<string, TicketRefs>()
   /** what the catalog search knows under ffz (a Tab's answer): {id, name}; a pick from here is one a room cannot read back */
-  const ffz: Array<{ id: number; name: string }> = []
+  const ffz: Array<{ id: number; name: string; zeroWidth?: boolean }> = []
   let filed = 0
   let echoes = 0
 
@@ -115,7 +115,7 @@ export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
         if (url.pathname === '/api/emote-search') {
           const q = (url.searchParams.get('q') || '').toLowerCase()
           const hits = ffz.filter((e) => e.name.toLowerCase().includes(q))
-          const rows = hits.map((e) => ({ id: e.id, name: e.name, url: `https://cdn.frankerfacez.com/emote/${e.id}/1` }))
+          const rows = hits.map((e) => ({ id: e.id, name: e.name, url: `https://cdn.frankerfacez.com/emote/${e.id}/1`, ...(e.zeroWidth && { zeroWidth: true }) }))
           return json({ results: { '7tv': [], bttv: [], ffz: rows } })
         }
         if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'plus_12m' } })

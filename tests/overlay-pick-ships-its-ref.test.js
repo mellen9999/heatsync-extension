@@ -63,3 +63,17 @@ test('cycling the overlay onto another name puts the base name back as it was', 
   step({ type: 'emote', name: 'other', url: cdn(ICE), source: '7tv' }, rig.box)
   expect(rig.lawShip('waga0', { twitch: 'chan' }, rig.box).refs?.waga).toBeUndefined()
 })
+
+// An emote really named `test0` that 7tv marks zero-width (the catalog has one, 2026-12-17) is its own pick. It was
+// told from a made-up overlay by its spelling (zero-width, ends in 0), so it was never pinned: the box's re-read
+// found no picture for the word, drew the chip back as text, and every later Tab did nothing.
+test('Tab onto a zero-width emote really named test0 pins it: the box draws it, the line ships its ref', () => {
+  rig.reset()
+  const m = { ...base('test0', ICE), zeroWidth: true }
+  step(m, rig.box)
+  track(m)
+  expect(rig.lawChip('test0', { twitch: 'chan' })?.e.url).toBe(cdn(ICE))
+  const out = rig.lawShip('test0', { twitch: 'chan' }, rig.box)
+  expect(out.refs.test0?.id).toBe(ICE)
+  expect(out.refs.test).toBeUndefined()
+})

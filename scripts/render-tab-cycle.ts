@@ -22,7 +22,12 @@ const E7 = (n: string) => `https://cdn.7tv.app/emote/${n}/1x.avif`
 const NAMES = ['Zork1', 'Zork2', 'Zork3', 'Zork4']
 const NAMES7 = ['Zap1', 'Zap2', 'Zap3']
 const NAMES0 = ['test', 'test0', 'test1', 'testing']
-const CATALOG = [{ name: 'Qux', url: 'https://cdn.7tv.app/emote/QUXID/1x.webp', provider: '7tv', id: 'QUXID', animated: false }]
+const CATALOG = [
+  { name: 'Qux', url: 'https://cdn.7tv.app/emote/QUXID/1x.webp', provider: '7tv', id: 'QUXID', animated: false },
+  // really named with a 0 and zero-width (7tv has a `test0` like it); no `Wob` anywhere
+  { name: 'Wob0', url: 'https://cdn.7tv.app/emote/WOBID/1x.webp', provider: '7tv', id: 'WOBID', animated: false, zeroWidth: true },
+  { name: 'Wob0x', url: 'https://cdn.7tv.app/emote/WOBXID/1x.webp', provider: '7tv', id: 'WOBXID', animated: false },
+]
 const body = '<div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div>'
 const html = `<!doctype html><html><head><title>fixture</title></head><body style="margin:0">${body}</body></html>`
 
@@ -201,6 +206,41 @@ try {
   await p.waitForTimeout(1200)
   const stacked = await p.evaluate(() => [...document.querySelectorAll('#hs-mc-input .hs-input-stack img')].map((i) => (i as HTMLImageElement).dataset.emoteName))
   check(stacked.join(',') === 'Zork1,Qux0', `panel: it stacks on the chip before it (got ${stacked.join(',')})`)
+
+  // a zero-width emote really named `Wob0` is its own pick, not a made-up overlay of a `Wob` nobody has: taken for
+  // one it was never pinned, the box drew it back as text and Tab did nothing more
+  await p.evaluate(() => {
+    const box = document.getElementById('hs-mc-input') as HTMLElement
+    box.textContent = ''
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await p.keyboard.type('Wob0', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(1200)
+  check((await chips()).join(',') === 'Wob0', `panel: a zero-width emote really named Wob0 completes as itself (got ${(await chips()).join(',')})`)
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(400)
+  check((await chips()).join(',') === 'Wob0x', `panel: the next Tab goes on to the next hit (got ${(await chips()).join(',')})`)
+  check(await p.evaluate(() => document.activeElement?.id === 'hs-mc-input'), 'panel: and stays in the box')
+  await p.keyboard.press('Shift+Tab')
+  await p.waitForTimeout(400)
+  check((await chips()).join(',') === 'Wob0', `panel: Shift+Tab comes back onto it mid-cycle (got ${(await chips()).join(',')})`)
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(400)
+  check((await chips()).join(',') === 'Wob0x', `panel: and Tab goes on again (got ${(await chips()).join(',')})`)
+  await p.evaluate(() => {
+    const box = document.getElementById('hs-mc-input') as HTMLElement
+    box.textContent = ''
+    box.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  await p.keyboard.type('Zork1', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(250)
+  await p.keyboard.type('Wob0', { delay: 30 })
+  await p.keyboard.press('Tab')
+  await p.waitForTimeout(1200)
+  const ownStack = await p.evaluate(() => [...document.querySelectorAll('#hs-mc-input .hs-input-stack img')].map((i) => (i as HTMLImageElement).dataset.emoteName))
+  check(ownStack.join(',') === 'Zork1,Wob0', `panel: behind a chip it stacks on it (got ${ownStack.join(',')})`)
   await p.close()
 } finally {
   await c.close().catch(() => {})

@@ -2,6 +2,9 @@
  * `Base0` + Tab where Base is only in the catalog (the fixture's ffz search holds it, no room or set does), in real
  * Firefox (the MV2 add-on): the overlay shorthand completes on the first Tab as the base's overlay and Tab stays in
  * the box. A real emote named `zed0` still completes as itself. (It said "no match" and did nothing.)
+ * So does one the catalog marks zero-width (`Wob0`, no `Wob` anywhere): it is its own pick, the cycle goes on to the
+ * next hit, and behind a chip it stacks. (Taken for a made-up overlay it was never pinned: the box drew it back as
+ * text and Tab did nothing more.)
  * The chromium twin is the end of render-tab-cycle.ts.
  *
  *   bun run build.js firefox --minify && bun scripts/render-tab-zero-firefox.ts
@@ -46,6 +49,7 @@ async function until<T>(f: () => Promise<T> | T, ms = 20_000, every = 250): Prom
 async function leg() {
   const web = startFixtureWeb({})
   for (const [i, n] of ['Mog', 'Zed', 'Zed0'].entries()) web.ffz.push({ id: 7000 + i, name: n })
+  web.ffz.push({ id: 7010, name: 'Wob0', zeroWidth: true }, { id: 7011, name: 'Wob0x' })
   const s = await startSession(EXT, { profile: web.profile, prefs: { ...web.prefs } })
   try {
     await s.store({ heatsync_multichat: { channels: [{ id: CH, twitch: CH, kick: '', youtube: '' }] }, user_info: { username: 'probeuser' } })
@@ -69,6 +73,27 @@ async function leg() {
       for (let i = 0; i < 3; i++) { await s.main.keys('#hs-mc-input', KEY.tab); await sleep(300) }
       check(await inBox(), `${typed}: later Tabs stay in the box`)
     }
+    await clear()
+    await s.main.click('#hs-mc-input')
+    await s.main.type('Wob0')
+    await sleep(800)
+    await s.main.keys('#hs-mc-input', KEY.tab)
+    const own = await until(async () => (await chips()).join(',') === 'Wob0', 10_000)
+    check(!!own, `a zero-width emote really named Wob0 completes as itself (got ${(await chips()).join(',')})`)
+    await s.main.keys('#hs-mc-input', KEY.tab)
+    const on = await until(async () => (await chips()).join(',') === 'Wob0x', 5000)
+    check(!!on, `the next Tab goes on to the next hit (got ${(await chips()).join(',')})`)
+    check(await inBox(), 'Wob0: Tab stays in the box')
+    await s.main.type('Mog')
+    await sleep(800)
+    await s.main.keys('#hs-mc-input', KEY.tab)
+    await until(async () => (await chips()).join(',') === 'Mog', 10_000)
+    await s.main.keys('#hs-mc-input', 'Wob0')
+    await sleep(800)
+    await s.main.keys('#hs-mc-input', KEY.tab)
+    const stack = () => s.main.evaluate(() => [...document.querySelectorAll('#hs-mc-input .hs-input-stack img')].map((i) => (i as HTMLImageElement).dataset.emoteName))
+    const stacked = await until(async () => (await stack()).join(',') === 'Mog,Wob0', 10_000)
+    check(!!stacked, `behind a chip it stacks on it (got ${(await stack()).join(',')})`)
   } finally {
     await s.close()
     web.stop()

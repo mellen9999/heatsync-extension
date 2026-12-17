@@ -27,6 +27,7 @@ import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { badgeTipCheck } from './render/badge-tip'
+import { browseCardsCheck } from './render/browse-cards'
 import { composerAndPickerCheck } from './render/composer'
 import { composerChipCheck } from './render/composer-chip'
 import { diagQuietCheck } from './render/diag-quiet'
@@ -77,6 +78,8 @@ try {
 
   await section('platformsGeometry', () => platformsGeometry(ctx))
   await section('twitchTheatreHiddenCheck', () => twitchTheatreHiddenCheck(ctx))
+  // a browse card keeps its title and name when the title says drops: the chat-clutter rules stay in the chat column
+  await section('browseCardsCheck', () => browseCardsCheck(ctx))
   await section('youtubeDockFitCheck', () => youtubeDockFitCheck(ctx))
   await section('hostConsoleCheck', () => hostConsoleCheck(ctx))
   await section('emoteEffectsCheck', () => emoteEffectsCheck(ctx))

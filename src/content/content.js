@@ -2379,6 +2379,87 @@
     personalEmotes: true,
   }
 
+  // On a twitch page an aria-label is twitch's own word for a control only inside the chat column. Everywhere
+  // else it is content: a browse card's link is labelled with the stream's title and the channel's name, a tag
+  // with the tag's name. `[aria-label*="Drops"i]` with no place named hid every "DropsEnabled" tag and the title
+  // and name of every card whose title said drops (a game with a drops campaign: most of the page). So a rule
+  // that reads a label names the chat column, and never reaches into a chat line, whose words are a chatter's.
+  const CHAT_COLUMN = ':is(.stream-chat, [class*="chat-shell"], [class*="chat-room"])'
+  const inChatColumn = (sel) => `${CHAT_COLUMN} ${sel}:not(.chat-line__message, .chat-line__message *)`
+
+  /** the css rules that hide twitch's own chat-column clutter, one or more per switch that is on */
+  function nativeHideRules(settings) {
+    const rules = []
+
+    // ─── anti-features pack — Twitch UI noise toggles ─────────────────────────
+    // Each toggle adds one or more selectors to the hide rules block. Pure CSS,
+    // no JS observer — Twitch DOM regenerates and our display:none re-matches.
+    // Selectors target both data-a-target attrs (stable) and class substrings.
+    if (settings.hideChannelPoints) {
+      rules.push('[data-test-selector="community-points-summary"] { display: none !important; }')
+      rules.push('.community-points-summary { display: none !important; }')
+      rules.push(`${inChatColumn('button[aria-label*="Channel Points"i]')} { display: none !important; }`)
+    }
+    if (settings.hideHypeTrain) {
+      rules.push(
+        '[class*="hype-train-banner"], [class*="hype-train-rewards"], [class*="hype-train-progress"] { display: none !important; }',
+      )
+    }
+    if (settings.hideHypeChat) {
+      rules.push(
+        `[data-a-target="hype-chat-button"], ${inChatColumn('[aria-label*="Hype Chat"i]')} { display: none !important; }`,
+      )
+    }
+    if (settings.hidePinnedHypeChats) {
+      rules.push('[class*="pinned-paid-chat"], [class*="paid-pinned-chat"] { display: none !important; }')
+    }
+    if (settings.hideCharity) {
+      rules.push(
+        '[data-test-selector*="charity"i], [class*="charity-callout"], [class*="charity-banner"] { display: none !important; }',
+      )
+    }
+    if (settings.hideDrops) {
+      rules.push(
+        `[data-test-selector*="drops"i], [class*="drops-callout"], [class*="drops-banner"], ${inChatColumn('[aria-label*="Drops"i]')} { display: none !important; }`,
+      )
+    }
+    if (settings.hidePolls) {
+      rules.push(
+        '[data-test-selector*="poll"i]:not([data-test-selector*="settings"i]), [class*="poll-banner"], [class*="active-poll"] { display: none !important; }',
+      )
+    }
+    if (settings.hidePredictions) {
+      rules.push(
+        `[data-test-selector*="prediction"i], [class*="prediction-banner"], [class*="active-prediction"], ${inChatColumn('[aria-label*="Prediction"i]')} { display: none !important; }`,
+      )
+    }
+    if (settings.hideGiftBanner) {
+      rules.push(
+        '[class*="gift-sub-banner"], [class*="mass-gift-sub"], [class*="community-gift"] { display: none !important; }',
+      )
+    }
+    if (settings.hideCommunityHighlights) {
+      rules.push(
+        '.community-highlight-stack__top, .community-highlight-stack__backlog, [class*="community-highlight"] { display: none !important; }',
+      )
+    }
+    if (settings.hideSharedChatBanner) {
+      rules.push('[class*="shared-chat-banner"], [data-test-selector*="shared-chat"i] { display: none !important; }')
+    }
+    if (settings.hideCombos) {
+      rules.push(
+        '[data-a-target="combo-button"], [class*="combo-button"], [class*="combos-bar"] { display: none !important; }',
+      )
+    }
+    if (settings.hideBitsBtns) {
+      rules.push(
+        '[data-a-target="bits-button"], button[aria-label^="Cheer with Bits"i], button[aria-label^="Get Bits"i] { display: none !important; }',
+      )
+    }
+
+    return rules
+  }
+
   function applyUiSettings(settings) {
     if (!settings) return
     const wasPersonal = _uiPrefs.personalEmotes
@@ -2427,75 +2508,11 @@
     document.getElementById('heatsync-hide-header')?.remove()
 
     // Build CSS for enabled settings
-    const rules = []
+    const rules = nativeHideRules(settings)
 
     // The native chat header is always hidden (popout: the bar is useless; normal:
     // the collapse arrow is a separate element and survives).
     enableHeaderHiding()
-
-    // ─── anti-features pack — Twitch UI noise toggles ─────────────────────────
-    // Each toggle adds one or more selectors to the hide rules block. Pure CSS,
-    // no JS observer — Twitch DOM regenerates and our display:none re-matches.
-    // Selectors target both data-a-target attrs (stable) and class substrings.
-    if (settings.hideChannelPoints) {
-      rules.push('[data-test-selector="community-points-summary"] { display: none !important; }')
-      rules.push('.community-points-summary { display: none !important; }')
-      rules.push('button[aria-label*="Channel Points"i] { display: none !important; }')
-    }
-    if (settings.hideHypeTrain) {
-      rules.push(
-        '[class*="hype-train-banner"], [class*="hype-train-rewards"], [class*="hype-train-progress"] { display: none !important; }',
-      )
-    }
-    if (settings.hideHypeChat) {
-      rules.push('[data-a-target="hype-chat-button"], [aria-label*="Hype Chat"i] { display: none !important; }')
-    }
-    if (settings.hidePinnedHypeChats) {
-      rules.push('[class*="pinned-paid-chat"], [class*="paid-pinned-chat"] { display: none !important; }')
-    }
-    if (settings.hideCharity) {
-      rules.push(
-        '[data-test-selector*="charity"i], [class*="charity-callout"], [class*="charity-banner"] { display: none !important; }',
-      )
-    }
-    if (settings.hideDrops) {
-      rules.push(
-        '[data-test-selector*="drops"i], [class*="drops-callout"], [class*="drops-banner"], [aria-label*="Drops"i] { display: none !important; }',
-      )
-    }
-    if (settings.hidePolls) {
-      rules.push(
-        '[data-test-selector*="poll"i]:not([data-test-selector*="settings"i]), [class*="poll-banner"], [class*="active-poll"] { display: none !important; }',
-      )
-    }
-    if (settings.hidePredictions) {
-      rules.push(
-        '[data-test-selector*="prediction"i], [class*="prediction-banner"], [class*="active-prediction"], [aria-label*="Prediction"i] { display: none !important; }',
-      )
-    }
-    if (settings.hideGiftBanner) {
-      rules.push(
-        '[class*="gift-sub-banner"], [class*="mass-gift-sub"], [class*="community-gift"] { display: none !important; }',
-      )
-    }
-    if (settings.hideCommunityHighlights) {
-      rules.push(
-        '.community-highlight-stack__top, .community-highlight-stack__backlog, [class*="community-highlight"] { display: none !important; }',
-      )
-    }
-    if (settings.hideSharedChatBanner) {
-      rules.push('[class*="shared-chat-banner"], [data-test-selector*="shared-chat"i] { display: none !important; }')
-    }
-    if (settings.hideCombos) {
-      rules.push(
-        '[data-a-target="combo-button"], [class*="combo-button"], [class*="combos-bar"] { display: none !important; }',
-      )
-    }
-    if (settings.hideBitsBtns) {
-      rules.push(
-        '[data-a-target="bits-button"], [aria-label*="Cheer with Bits"i], [aria-label*="Get Bits"i] { display: none !important; }',
-      )
-    }
 
     if (rules.length > 0) {
       uiHidingStyle = document.createElement('style')

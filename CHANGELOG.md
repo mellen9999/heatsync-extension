@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.215] — 2026-12-17
+
+### fixed
+- **twitch browse cards keep their title and channel name** — in a game category, a stream whose title said drops lost its title and its name, and every DropsEnabled tag was gone. the rules that hide twitch's chat clutter read any label on the page for "drops", "prediction", "hype chat" and "bits"; they look only in the chat column now.
+
 ## [1.7.214] — 2026-12-16
 
 ### added

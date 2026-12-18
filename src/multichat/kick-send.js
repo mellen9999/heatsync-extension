@@ -83,6 +83,7 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed 
       const resp = await _kickSendOnce(channelId, body, replyRef)
       if (resp?.ok) {
         if (typeof hsKickSendAck === 'function') hsKickSendAck(kickSlug, resp, sendId, typed)
+        if (typeof chatLockKickSent === 'function') chatLockKickSent(kickSlug)
         return true
       }
       const err = resp?.error || 'send_failed'
@@ -95,6 +96,13 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed 
         replyRef = null
         attempt-- // the flat resend shouldn't consume a retry slot
         continue
+      }
+      // kick named a lasting reason you cannot chat here (banned, followers-only, subscribers-only): the composer says
+      // why from now on, and the same words again would be refused again
+      const lock = typeof chatLockFromKickRefusal === 'function' ? chatLockFromKickRefusal(resp) : null
+      if (lock && typeof chatLockSet === 'function') {
+        chatLockSet(chatLockKey('kick', kickSlug), lock)
+        return err
       }
       // Kick VALIDATES emote tokens and 400s the WHOLE message on a bad one
       // (INVALID_EMOTE_ERROR, confirmed live 2026-07-21). Our outgoing rewrite

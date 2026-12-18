@@ -78,6 +78,7 @@ function rig(autoAdds) {
     quietUnlinkedLeg: () => false,
     updateSendStrip: () => {},
     chatLockFor: () => null,
+    chatLockHeld: () => null,
     chatLockHoldsSend: () => false,
     chatLockLabel: () => '',
     currentYoutubeVideoId: () => '',

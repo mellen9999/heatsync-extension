@@ -68,6 +68,6 @@ describe('chat lock', () => {
     expect(rd('irc.js')).toContain('chatLockFromClearchat(')
     expect(rd('irc.js')).toContain('chatLockRoomstate(msg)')
     expect(rd('input.js')).toContain('chatLockLabel(lock)')
-    expect(rd('input.js')).toContain('chatLockHoldsSend(lock)')
+    expect(rd('input.js')).toContain('chatLockHeld(')
   })
 })

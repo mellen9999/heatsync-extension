@@ -1420,6 +1420,8 @@ class KickChat extends ChatClient {
     if (!this.channels.has(channel)) return
     const buf = this.channels.get(channel)
     const action = message.action
+    // the room's own word on our name: why we cannot chat there, until when, or that it is over
+    if (typeof chatLockKickEvent === 'function') chatLockKickEvent(message)
     const targetLc = (message.targetUser || '').toLowerCase()
     // the page-level native tap sees mod events the background never does: hand them over so
     // the ring (the one persisted copy) carries the mark across a reload

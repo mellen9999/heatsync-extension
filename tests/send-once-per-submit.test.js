@@ -107,6 +107,7 @@ function rig({
     getTwitchLoginAsync: async () => ({ loggedIn: false }),
     getTwitchAuthToken: () => null,
     chatLockFor: () => null,
+    chatLockHeld: () => null,
     chatLockHoldsSend: () => false,
     chatLockLabel: () => '',
     currentYoutubeVideoId: () => 'vid12345678',

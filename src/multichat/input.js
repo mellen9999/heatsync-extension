@@ -3507,8 +3507,7 @@ function updateInputPlaceholder() {
   }
 
   // shut for you here (banned / timed out / a room rule): say why, in place of the invite to type
-  const lockCh = quoteState ? '' : chatLockTabChannel()
-  const lock = lockCh ? chatLockFor(lockCh) : null
+  const lock = quoteState ? null : chatLockHere()
   if (lock) placeholder = chatLockLabel(lock)
   input.classList.toggle('hs-mc-lock-out', !!lock && !chatLockIsRule(lock))
   input.classList.toggle('hs-mc-lock-rule', chatLockIsRule(lock))
@@ -8823,14 +8822,12 @@ async function sendMessage(retry) {
     showToast(t('mc_input_no_channel'), 'error')
     return
   }
-  // twitch is the only leg and the room has you locked out: hold the send, keep the words
-  if (sendToTwitch && !sendToKick && !sendToYoutube && twitchName) {
-    const lock = chatLockFor(twitchName)
-    if (chatLockHoldsSend(lock)) {
-      flashInputError(input)
-      showToast(chatLockLabel(lock), 'error')
-      return
-    }
+  // every room this line goes to has you locked out: hold the send, keep the words
+  const held = sendToYoutube ? null : chatLockHeld(sendToTwitch ? twitchName : null, sendToKick ? kickSlug : null)
+  if (held) {
+    flashInputError(input)
+    showToast(chatLockLabel(held), 'error')
+    return
   }
   const isDualSend = sendToKick && sendToTwitch
 

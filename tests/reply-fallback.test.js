@@ -84,6 +84,7 @@ function rig(o = {}) {
     updateCharCount: () => {},
     settleComposerAfterSend: () => {},
     chatLockFor: () => null,
+    chatLockHeld: () => null,
     chatLockHoldsSend: () => false,
     chatLockLabel: () => '',
     getTwitchAuthTokenAsync: async () => ({ token: 'tok', username: 'me' }),

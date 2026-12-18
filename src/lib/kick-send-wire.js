@@ -102,7 +102,14 @@ export async function kickSendAnswer(r) {
       return { ok: true }
     }
   }
-  return { ok: false, error: explainKickSendError(r.status, raw), status: r.status, code: kickSendErrorCode(raw) }
+  const lock = kickLockCode(raw)
+  return {
+    ok: false,
+    error: explainKickSendError(r.status, raw),
+    status: r.status,
+    code: kickSendErrorCode(raw),
+    ...(lock && { lock }),
+  }
 }
 
 /**
@@ -138,6 +145,21 @@ function kickSaid(raw) {
       ? raw
       : ''
   return typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : ''
+}
+
+// a refusal that names a lasting reason you cannot chat there (the composer's lock reads it): banned, or a
+// followers-only / subscribers-only room. Whole words only, so a word that merely contains "ban" is no lock.
+// Its own field, never `code`: the retry logic keys off `code` and must not depend on copy.
+function kickLockCode(raw) {
+  let body = null
+  try {
+    body = JSON.parse(raw)
+  } catch (_) {}
+  const msg = String(body?.message || body?.status?.message || raw || '').toLowerCase()
+  if (/\bban(ned)?\b/.test(msg)) return 'banned'
+  if (/\bfollowers?\b/.test(msg) && /\bonly\b/.test(msg)) return 'followers_only'
+  if (/\bsubscri(ber|bers|ption)\b/.test(msg) && /\bonly\b/.test(msg)) return 'subs_only'
+  return null
 }
 
 // a chatroom that refuses links says so in its own message (link / url / hyperlink)

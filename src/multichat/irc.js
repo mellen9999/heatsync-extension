@@ -62,6 +62,33 @@ function kickSubKey(m) {
   return `s|${m.channel}|${gift ? 'gift' : 'sub'}|${m.username}|${months}|${(m.giftees || []).length}`
 }
 
+// A person's words (a ban's reason, a gift recipient's name) on a notice line: one line, no control or
+// direction marks, bounded. '' when nothing is left. The line is drawn as text, never as html.
+function kickNoteText(v, max) {
+  return typeof v === 'string'
+    ? v
+        .replace(/\s+/g, ' ')
+        // biome-ignore lint/suspicious/noControlCharactersInRegex: stripping controls is the point
+        .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+        .trim()
+        .slice(0, max)
+    : ''
+}
+// A gifted-sub line names its recipients when the frame carries them: "<the line> → a, b, c" (first 8, then +N).
+function kickSubLine(m) {
+  const base = m.message || ''
+  if (m.eventType !== 'gift' || !Array.isArray(m.giftees)) return base
+  const names = m.giftees.map((g) => kickNoteText(g, 50)).filter(Boolean)
+  if (!names.length) return base
+  const more = names.length > 8 ? ` +${names.length - 8}` : ''
+  return `${base} → ${names.slice(0, 8).join(', ')}${more}`.trim()
+}
+// A ban or timeout line carries the moderator's reason when the frame has one: "<the line> (reason)".
+function kickModLine(base, action, reason) {
+  const why = action === 'ban' || action === 'timeout' ? kickNoteText(reason, 100) : ''
+  return why ? `${base} (${why})` : base
+}
+
 // Short relay/tap event names → the notice ids noticeKind() (main-messages.js) actually
 // styles (it was written against the server's webhook event strings).
 const KICK_SUB_NOTICE_ID = {
@@ -1424,14 +1451,17 @@ class KickChat extends ChatClient {
     // this exact action — the buffer dim above still applies, but a second
     // system line (and duplicate mod-log entry) must not.
     if (this._consumeSelfMod(channel, noticeType, action === 'delete' ? message.targetMsgId : targetLc)) return
-    const text =
+    const text = kickModLine(
       action === 'delete'
         ? t('mc_ircx_msg_deleted')
         : action === 'unban'
           ? t('mc_ircx_unbanned', [target])
           : action === 'timeout'
             ? t('mc_ircx_timed_out', [target, String(message.banDuration || 1)])
-            : t('mc_ircx_banned', [target])
+            : t('mc_ircx_banned', [target]),
+      action,
+      message.reason,
+    )
     this.emit('message', {
       type: 'notice',
       noticeType,
@@ -1617,7 +1647,7 @@ class KickChat extends ChatClient {
         const msg = {
           user: message.username || 'system',
           text: '',
-          systemMsg: message.message || '',
+          systemMsg: kickSubLine(message),
           // feeds sanitizeColor()/COLOR_RE downstream (main.js) — must stay literal hex, no var(). Already canonical kick green.
           color: '#53fc18',
           badges: '',

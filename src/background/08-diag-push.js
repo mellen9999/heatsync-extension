@@ -430,7 +430,7 @@ async function initialize() {
     .then(() => (authToken ? confirmPushIfOn(authToken) : undefined))
     .catch((err) => log(' push confirm failed:', err?.message))
   if (authToken) refreshGoLive(authToken).catch(() => {})
-  if (authToken) accountPrefsRefresh(authToken).catch(() => {})
+  if (authToken) accountPrefsRefreshIfStale(authToken).catch(() => {})
 
   // Inventory refresh driven by chrome.alarms 'refresh-emote-inventory' (MV3 setInterval dies with SW)
 
@@ -895,6 +895,26 @@ async function accountPrefsRefresh(token) {
     cached[cache] = ACCOUNT_PREF_DEFAULT_ON.has(key) ? s?.[key] !== false : s?.[key] === true
   cached.hs_acct_loaded = true // the rows may show these values as the account's
   await browser.storage.local.set(cached)
+  try {
+    await browser.storage.session?.set?.({ hs_acct_read_at: Date.now() }) // when it was read: see ...IfStale
+  } catch {}
+}
+
+// The worker starts again and again (MV3 sleeps it): the whole settings answer is asked for at a sign-in and then
+// at most once an hour, not at every start. The stamp is in session storage (gone when the browser closes, removed
+// at sign-out); an account whose values were never read in full is read now.
+const ACCOUNT_PREFS_FRESH_MS = 60 * 60 * 1000
+async function accountPrefsRefreshIfStale(token) {
+  if (!token) return
+  let at = 0
+  let loaded = false
+  try {
+    at = Number((await browser.storage.session?.get?.('hs_acct_read_at'))?.hs_acct_read_at) || 0
+    loaded = (await browser.storage.local.get('hs_acct_loaded')).hs_acct_loaded === true
+  } catch {}
+  const age = Date.now() - at
+  if (loaded && age >= 0 && age < ACCOUNT_PREFS_FRESH_MS) return
+  await accountPrefsRefresh(token)
 }
 
 async function goLiveSetMode(mode) {

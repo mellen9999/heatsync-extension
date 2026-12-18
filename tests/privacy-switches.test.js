@@ -19,9 +19,9 @@ const SETTINGS_UI = readFileSync(join(SRC, 'multichat', 'settings-ui.js'), 'utf8
 const SETTINGS_JS = readFileSync(join(SRC, 'multichat', 'main-settings.js'), 'utf8')
 const CODE = BG.slice(BG.indexOf('const ACCOUNT_PREF_CACHE'), BG.indexOf('async function goLiveSetMode('))
 
-function load({ token = 'tok', api = async () => ({ ok: true, ts: 1 }) } = {}) {
+function load({ token = 'tok', api = async () => ({ ok: true, ts: 1 }), session = {}, local = {} } = {}) {
   const calls = []
-  const store = {}
+  const store = { ...local }
   const g = {
     authToken: token,
     getAuthCookie: async () => null,
@@ -29,14 +29,19 @@ function load({ token = 'tok', api = async () => ({ ok: true, ts: 1 }) } = {}) {
       calls.push(a.slice(1))
       return api(...a)
     },
-    browser: { storage: { local: { set: async (o) => Object.assign(store, o) } } },
+    browser: {
+      storage: {
+        local: { set: async (o) => Object.assign(store, o), get: async (k) => ({ [k]: store[k] }) },
+        session: { set: async (o) => Object.assign(session, o), get: async (k) => ({ [k]: session[k] }) },
+      },
+    },
     log: () => {},
   }
   const fns = new Function(
     ...Object.keys(g),
-    `${CODE}\nreturn { accountPrefSet, accountPrefsRefresh, ACCOUNT_PREF_CACHE }`,
+    `${CODE}\nreturn { accountPrefSet, accountPrefsRefresh, accountPrefsRefreshIfStale, ACCOUNT_PREF_CACHE }`,
   )(...Object.values(g))
-  return { ...fns, calls, store }
+  return { ...fns, calls, store, session }
 }
 
 describe('saving a switch', () => {
@@ -107,9 +112,49 @@ describe('the account is the truth', () => {
     await a.accountPrefsRefresh(null)
     expect(a.calls).toEqual([])
   })
-  test('it runs at sign-in and at start', () => {
+  test('a worker start reads the settings once, then not again for an hour; a sign-in always reads', async () => {
+    const answer = async () => ({ settings: { hide_chat_logs: true } })
+    const a = load({ api: answer })
+    const realNow = Date.now
+    try {
+      Date.now = () => 10_000_000
+      await a.accountPrefsRefreshIfStale('tok') // never read: read
+      expect(a.calls.length).toBe(1)
+      Date.now = () => 10_000_000 + 59 * 60_000
+      await a.accountPrefsRefreshIfStale('tok') // the worker woke again: nothing asked
+      await a.accountPrefsRefreshIfStale('tok')
+      expect(a.calls.length).toBe(1)
+      await a.accountPrefsRefresh('tok') // a sign-in is not this path: it reads
+      expect(a.calls.length).toBe(2)
+      Date.now = () => 10_000_000 + 59 * 60_000 + 61 * 60_000
+      await a.accountPrefsRefreshIfStale('tok') // an hour on
+      expect(a.calls.length).toBe(3)
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('a stamp with the values not loaded, or no stamp (a new browser session, a sign-out), reads', async () => {
+    const stamp = { hs_acct_read_at: Date.now() }
+    const unloaded = load({
+      api: async () => ({ settings: {} }),
+      session: { ...stamp },
+      local: { hs_acct_loaded: false },
+    })
+    await unloaded.accountPrefsRefreshIfStale('tok')
+    expect(unloaded.calls.length).toBe(1)
+    const fresh = load({ api: async () => ({ settings: {} }), session: { ...stamp }, local: { hs_acct_loaded: true } })
+    await fresh.accountPrefsRefreshIfStale('tok')
+    expect(fresh.calls.length).toBe(0)
+    const gone = load({ api: async () => ({ settings: {} }), local: { hs_acct_loaded: true } })
+    await gone.accountPrefsRefreshIfStale('tok')
+    expect(gone.calls.length).toBe(1)
+    await gone.accountPrefsRefreshIfStale(null)
+    expect(gone.calls.length).toBe(1)
+  })
+  test('it runs at sign-in (always), at start (when stale), and a sign-out takes the stamp', () => {
     expect(AUTH).toContain('accountPrefsRefresh(c.value)')
-    expect(BG).toContain('accountPrefsRefresh(authToken)')
+    expect(BG).toContain('accountPrefsRefreshIfStale(authToken)')
+    expect(AUTH).toContain("storage.session?.remove?.('hs_acct_read_at')")
   })
 })
 

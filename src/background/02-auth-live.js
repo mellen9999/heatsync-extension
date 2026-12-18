@@ -20,6 +20,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       // keeps both, and the same account signing back in carries on (see pushSignedOut)
       pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
       pingIgnoresSignedOut()
+      browser.storage.session?.remove?.('hs_acct_read_at') // the next account's values are read in full
       authToken = null
       emoteInventory = []
       blockedEmotes = new Set()

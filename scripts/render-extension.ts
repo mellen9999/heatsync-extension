@@ -40,6 +40,7 @@ import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
 import { mentionJumpCheck } from './render/mention-jump'
 import { copyMessageCheck } from './render/copy-message'
+import { menuColoursCheck } from './render/menu-colours'
 import { mentionRulesPreviewCheck } from './render/mention-rules'
 import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
@@ -164,6 +165,7 @@ try {
   // ── copy message: the hover ⧉ and the row menu put a line's words on the clipboard ──
   // Read back from the real clipboard on real rows (plain, emotes, filled, reply, kick, youtube).
   await section('copyMessageCheck', () => copyMessageCheck())
+  await section('menuColoursCheck', () => menuColoursCheck())
 
   // ── a twitch whisper draws its sender's emotes ───────────────────────────
   // Text is all that travels, so the words read as the sender's own set (yours on your own row), and

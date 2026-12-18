@@ -1175,6 +1175,7 @@ function switchTab(id, sub, subOpts) {
 
   // Clear whisper unread when switching to whispers tab — server-backed.
   if (id === 'whispers') {
+    whisperServerOpened()
     bumpSeen('whispers')
     whisperSaveDebounced()
   }

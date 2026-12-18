@@ -48,7 +48,10 @@ const outgoing = (id, to, text, ms) => ({
 
 function world({ inbox, threads, token = 'tok', blocked = [], gate = true, device = [], lastKey = null } = {}) {
   const calls = []
+  const clock = { t: T }
   const stubs = {
+    Date: Object.assign(Object.create(Date), { now: () => clock.t, parse: Date.parse }),
+    log: () => {},
     whisperTimeline: [...device],
     whisperUsers: new Map(),
     hsAuthToken: token,
@@ -75,6 +78,8 @@ function world({ inbox, threads, token = 'tok', blocked = [], gate = true, devic
     ${S}
     return {
       merge: mergeServerWhispers,
+      ask: askServerWhispers,
+      opened: whisperServerOpened,
       loaded: () => whisperServerLoaded,
       setLoaded: (v) => { whisperServerLoaded = v },
       last: () => lastWhisperKey,
@@ -82,7 +87,7 @@ function world({ inbox, threads, token = 'tok', blocked = [], gate = true, devic
       key: _whisperDedupKey,
     }`
   const api = new Function(...names, body)(...names.map((n) => stubs[n]))
-  return { ...api, stubs, calls }
+  return { ...api, stubs, calls, clock }
 }
 
 const conv = (id, login, extra = {}) => ({
@@ -313,10 +318,69 @@ describe('when it asks', () => {
 
 describe('wired into the whispers tab', () => {
   test('the first render of a page asks once (signed in only), a socket gap lets it ask again', () => {
-    expect(W).toMatch(
-      /if \(!whisperServerLoaded && hsAuthToken\) \{\s*whisperServerLoaded = true\s*mergeServerWhispers\(\)/,
+    expect(W).toMatch(/\n  askServerWhispers\(\)\n/)
+    expect(S).toMatch(
+      /if \(whisperServerLoaded \|\| !hsAuthToken \|\| Date\.now\(\) < whisperServerRetryAt\) return\s*whisperServerLoaded = true\s*mergeServerWhispers\(\)/,
+    )
+    // the person switching to the tab gets one try at once
+    expect(readFileSync(join(MC, 'main-tabs.js'), 'utf8')).toMatch(
+      /if \(id === 'whispers'\) \{\s*whisperServerOpened\(\)/,
     )
     expect(W).toMatch(/function hsWhispersGap\(\) \{\s*whisperDmsLoaded = false\s*whisperServerLoaded = false/)
     expect(readFileSync(join(MC, '..', '..', 'build.js'), 'utf8')).toMatch(/'whispers\.js',\s*'whispers-server\.js'/)
+  })
+})
+
+describe('a server that does not answer', () => {
+  const down = { ok: false, status: 503 }
+
+  test('every render asks once, not once per render: one try, then a minute of quiet', async () => {
+    const w = world({ inbox: down })
+    for (let i = 0; i < 20; i++) {
+      w.ask()
+      await Promise.resolve()
+      await new Promise((r) => setTimeout(r, 0))
+    }
+    expect(w.calls).toEqual(['/api/whispers'])
+    w.clock.t += 59_000
+    w.ask()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(w.calls).toHaveLength(1)
+    w.clock.t += 2_000
+    w.ask()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(w.calls).toHaveLength(2)
+  })
+
+  test('the person opening the tab gets one more try at once', async () => {
+    const w = world({ inbox: down })
+    w.ask()
+    await new Promise((r) => setTimeout(r, 0))
+    w.opened()
+    w.ask()
+    w.ask()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(w.calls).toEqual(['/api/whispers', '/api/whispers'])
+  })
+
+  test('a thread that fails stops the walk: twelve conversations are not twelve requests', async () => {
+    const convs = Array.from({ length: 12 }, (_, i) => conv(String(100 + i), `user${i}`))
+    const w = world({ inbox: ok({ conversations: convs }), threads: () => down })
+    w.ask()
+    await new Promise((r) => setTimeout(r, 0))
+    await new Promise((r) => setTimeout(r, 0))
+    expect(w.calls).toHaveLength(2) // the list and the first thread
+    expect(w.loaded()).toBe(false)
+  })
+
+  test('a good answer is asked for once, and signed out asks nothing', async () => {
+    const w = world({ inbox: ok({ conversations: [] }) })
+    w.ask()
+    w.ask()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(w.calls).toEqual(['/api/whispers'])
+    const out = world({ inbox: down, token: '' })
+    out.ask()
+    expect(out.calls).toEqual([])
   })
 })

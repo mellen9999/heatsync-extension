@@ -941,13 +941,7 @@ function renderWhispersTab() {
   }
 
   // What the server kept while this device was closed (twitch whispers; signed out, nothing is asked)
-  if (!whisperServerLoaded && hsAuthToken) {
-    whisperServerLoaded = true
-    mergeServerWhispers().catch((e) => {
-      whisperServerLoaded = false
-      log('[whispers] server history merge failed:', e?.message || e)
-    })
-  }
+  askServerWhispers()
 
   // Mark as read — server-backed, fans out to other clients via WS.
   bumpSeen('whispers')

@@ -8,6 +8,10 @@
 // what only this device holds stays. Signed out, or with the whispers switch off, nothing is asked.
 
 let whisperServerLoaded = false
+// a failed read is tried again no sooner than this, whatever repaints the tab meanwhile (a down server must not
+// be asked again for every whisper that comes in); the person opening the tab gets one try at once
+const WHISPER_SERVER_RETRY_MS = 60 * 1000
+let whisperServerRetryAt = 0
 const WHISPER_SERVER_THREADS = 12 // conversations read per load, newest first
 const WHISPER_SERVER_TEXT_MAX = 2000
 
@@ -75,12 +79,32 @@ function whisperServerLastKey(added, serverLast) {
   return !lastWhisperKey && login && whisperUsers.has(`twitch:${login}`) ? `twitch:${login}` : lastWhisperKey
 }
 
+function whisperServerFailed() {
+  whisperServerLoaded = false
+  whisperServerRetryAt = Date.now() + WHISPER_SERVER_RETRY_MS
+}
+
+/** The person opened the whispers tab: a failed read may be tried now, once. */
+function whisperServerOpened() {
+  whisperServerRetryAt = 0
+}
+
+/** Merge what the server kept, once per page, and again after a failure no sooner than the retry wait. */
+function askServerWhispers() {
+  if (whisperServerLoaded || !hsAuthToken || Date.now() < whisperServerRetryAt) return
+  whisperServerLoaded = true
+  mergeServerWhispers().catch((e) => {
+    whisperServerFailed()
+    log('[whispers] server history merge failed:', e?.message || e)
+  })
+}
+
 async function mergeServerWhispers() {
   if (gateAtBoot('whispers') === false || !hsAuthToken) return
   const list = await apiFetch('/api/whispers')
   if (!list?.ok || !Array.isArray(list.data?.conversations)) {
     // 401 / 403 (no account, no twitch link) will not change by asking again; a dead worker or a 5xx will
-    if (list?.status !== 401 && list?.status !== 403) whisperServerLoaded = false
+    if (list?.status !== 401 && list?.status !== 403) whisperServerFailed()
     return
   }
   const added = []
@@ -98,7 +122,11 @@ async function mergeServerWhispers() {
     }
     const thread = await apiFetch(`/api/whispers/${encodeURIComponent(otherId)}`)
     if (!thread?.ok || !Array.isArray(thread.data?.messages)) {
-      if (thread?.status !== 401 && thread?.status !== 403) whisperServerLoaded = false
+      // a server that fails one thread is not asked the other eleven
+      if (thread?.status !== 401 && thread?.status !== 403) {
+        whisperServerFailed()
+        break
+      }
       continue
     }
     // newest first on the wire

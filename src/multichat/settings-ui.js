@@ -333,14 +333,18 @@ function _rowsForDef(def) {
   if (def.type === 'bool') {
     split = false
     // the push switch outlives a lapsed session: shown on but disabled until they sign back in
-    var lapsed = def.key === 'hs_push_on' && val && typeof hsAuthToken !== 'undefined' && hsAuthToken === false
+    var signedOut = typeof hsAuthToken !== 'undefined' && hsAuthToken === false
+    var lapsed = def.key === 'hs_push_on' && val && signedOut
+    // what the push says it tells you about is the account's: signed out the four kinds are shown, not clickable (the
+    // line that says why sits on the switch above them)
+    var kindShut = def.apply === 'pushPref' && signedOut
     inner =
       '<button class="hs-mc-toggle-pill' +
       (val ? ' active' : '') +
       '" data-set-key="' +
       def.key +
       '"' +
-      (lapsed ? ' disabled' : '') +
+      (lapsed || kindShut ? ' disabled' : '') +
       '><span class="hs-mc-toggle-knob"></span></button>' +
       _setLabelSpan(def) +
       (lapsed ? '<span> ' + escapeHtml(t('mc_set_push_signin')) + '</span>' : '')

@@ -513,4 +513,12 @@ describe('the switch outlives a lapsed session, not a sign-out', () => {
     expect(ui).toContain('hsAuthToken')
     expect(JSON.parse(read('_locales/en/messages.json')).mc_set_push_signin.message).toBe('sign in to keep alerts')
   })
+
+  test('the four kinds under it are not clickable while signed out (no new words: the line sits on the switch)', () => {
+    const ui = read('multichat/settings-ui.js')
+    expect(ui).toMatch(/var kindShut = def\.apply === 'pushPref' && signedOut/)
+    expect(ui).toMatch(/\(lapsed \|\| kindShut \? ' disabled' : ''\)/)
+    // only the switch carries the sign-in words
+    expect(ui.match(/mc_set_push_signin/g)).toHaveLength(1)
+  })
 })

@@ -190,11 +190,16 @@ function _hsShowVolumeOsd(playerEl, video) {
  * sized the player into the 200px floor. 0 when the bar is hidden (fullscreen).
  */
 function hostTopBarBottom(sel) {
+  const bar = hostTopBar(sel)
+  return bar ? Math.round(bar.getBoundingClientRect().bottom) : 0
+}
+/** The host's top bar itself, by the same rule (drawn, at the top, ending in the top half), or null. */
+function hostTopBar(sel) {
   for (const e of document.querySelectorAll(sel)) {
     const r = e.getBoundingClientRect()
-    if (r.height > 0 && r.top < 1 && r.bottom <= innerHeight / 2) return Math.round(r.bottom)
+    if (r.height > 0 && r.top < 1 && r.bottom <= innerHeight / 2) return e
   }
-  return 0
+  return null
 }
 
 function setupScrollWheelVolume() {

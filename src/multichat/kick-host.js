@@ -223,16 +223,15 @@ function watchKickMainWidth(main) {
 
 // Mirrors the twitch pattern: measure once, track via ResizeObserver, push
 // --hs-kick-topnav-h so CSS rules that offset the panel don't need to
-// hard-code the height. Selector matches the <nav> used elsewhere in the
-// codebase for kick nav height measurement.
+// hard-code the height. The bar is found by hostTopBar's rule (drawn, at the
+// top, ending in the top half of the window), never by the first match: kick's
+// page-wide wrapper carries "navbar" in its class list ahead of the bar
+// (12-17), and read as the bar it put the panel's top at the bottom of the
+// window, 0px tall. No bar drawn: the 60px the stylesheet falls back to.
+const KICK_TOP_BAR = 'nav, [class*="navbar"]'
 function updateKickTopNavHeight() {
   if (!isKick) return
-  const nav = hsQuery('kick:navbar', 'nav, [class*="navbar"]')
-  let h = 60 // CSS fallback default
-  if (nav) {
-    const r = nav.getBoundingClientRect()
-    h = r.height > 0 && getComputedStyle(nav).display !== 'none' ? Math.round(r.height) : 60
-  }
+  const h = hostTopBarBottom(KICK_TOP_BAR) || 60
   if (h === _kickTopNavH) return
   _kickTopNavH = h
   document.documentElement.style.setProperty('--hs-kick-topnav-h', `${h}px`)
@@ -247,7 +246,7 @@ function setupKickTopNavObserver() {
     } catch (_) {}
     _kickTopNavObs = null
   }
-  const nav = hsQuery('kick:navbar', 'nav, [class*="navbar"]')
+  const nav = hostTopBar(KICK_TOP_BAR)
   if (nav && typeof ResizeObserver !== 'undefined') {
     _kickTopNavObs = new ResizeObserver(() => updateKickTopNavHeight())
     _kickTopNavObs.observe(nav)

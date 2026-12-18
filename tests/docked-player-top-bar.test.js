@@ -10,8 +10,11 @@ import { join } from 'node:path'
 import { Window } from 'happy-dom'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'chat-position.js'), 'utf8')
-const s = SRC.indexOf('function hostTopBarBottom(')
-const BODY = SRC.slice(s, SRC.indexOf('\n}\n', s) + 3)
+const fn = (name) => {
+  const s = SRC.indexOf(`function ${name}(`)
+  return SRC.slice(s, SRC.indexOf('\n}\n', s) + 3)
+}
+const BODY = `${fn('hostTopBar')}\n${fn('hostTopBarBottom')}`
 
 let win
 afterEach(() => win?.happyDOM.close())

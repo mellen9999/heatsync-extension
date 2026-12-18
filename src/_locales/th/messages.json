@@ -8496,5 +8496,8 @@
   },
   "mc_set_push_test_failed": {
     "message": "ทดสอบไม่สำเร็จ"
+  },
+  "mc_dmgroup_fallback": {
+    "message": "กลุ่ม"
   }
 }

@@ -1056,6 +1056,7 @@ const MULTICHAT_MODULES = [
   'feed-live-frames.js',
   'whispers.js',
   'whispers-server.js',
+  'dm-groups.js',
   'dm-refs.js',
   'cross-follow.js',
   'sent-history.js',

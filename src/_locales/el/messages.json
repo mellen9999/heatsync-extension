@@ -8496,5 +8496,8 @@
   },
   "mc_set_push_test_failed": {
     "message": "το τεστ απέτυχε"
+  },
+  "mc_dmgroup_fallback": {
+    "message": "ομάδα"
   }
 }

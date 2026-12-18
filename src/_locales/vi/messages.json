@@ -8496,5 +8496,8 @@
   },
   "mc_set_push_test_failed": {
     "message": "gửi thử thất bại"
+  },
+  "mc_dmgroup_fallback": {
+    "message": "nhóm"
   }
 }

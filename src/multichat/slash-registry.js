@@ -27,6 +27,8 @@
  *   does   where the effect lands: 'local' (never leaves the browser) |
  *          'heatsync' | 'twitch' | 'kick' | 'twitch+kick' | 'passthrough'
  *          (the platform parses it, we only format the wire)
+ *   doesWeb optional: where the effect lands from heatsync.org when that is narrower than `does`
+ *          (the extension sets chat modes on kick; the site's server has no kick route for them)
  *   alias  optional shorthands; the alias map is derived from these
  *   warn   optional: 'bits' (spends the user's real money) | 'destructive'
  *   hidden optional: implemented but never advertised, so the coverage test can
@@ -55,7 +57,7 @@ export const SLASH_REGISTRY = [
   },
   {
     cmd: 'dm',
-    args: '<user> <msg>',
+    args: '<user> [msg]',
     desc: 'send a heatsync DM; no message opens the conversation',
     on: 'both',
     needs: 'login',
@@ -63,7 +65,7 @@ export const SLASH_REGISTRY = [
   },
   {
     cmd: 'w',
-    args: '<user> <msg>',
+    args: '<user> [msg]',
     desc: 'send a twitch whisper',
     on: 'both',
     needs: 'twitch',
@@ -323,6 +325,7 @@ export const SLASH_REGISTRY = [
     on: 'both',
     needs: 'mod',
     does: 'twitch+kick',
+    doesWeb: 'twitch',
     alias: ['slowmode', 'slowoff'],
   },
   {
@@ -332,6 +335,7 @@ export const SLASH_REGISTRY = [
     on: 'both',
     needs: 'mod',
     does: 'twitch+kick',
+    doesWeb: 'twitch',
     alias: ['followersonly', 'followeronly', 'followersoff'],
   },
   {
@@ -341,6 +345,7 @@ export const SLASH_REGISTRY = [
     on: 'both',
     needs: 'mod',
     does: 'twitch+kick',
+    doesWeb: 'twitch',
     alias: ['emote', 'emoteonlymode', 'emoteonlyoff'],
   },
   {
@@ -350,6 +355,7 @@ export const SLASH_REGISTRY = [
     on: 'both',
     needs: 'mod',
     does: 'twitch+kick',
+    doesWeb: 'twitch',
     alias: ['subonly', 'subsonly', 'subscribersonly', 'subs', 'subscribersoff'],
   },
   {

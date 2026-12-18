@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseMuteArgs } from '../src/multichat/slash-registry.js'
 
@@ -42,8 +42,16 @@ test('every language has the usage line with its length, and a mute toast that e
 })
 
 // the way chrome fills a message: $NAME$ is its placeholder's content, $1 $2 the substitutions
-const fill = (entry, subs) => entry.message.replace(/\$(\w+)\$/g, (_, n) => entry.placeholders[n.toLowerCase()].content.replace(/\$(\d)/g, (_m, i) => subs[i - 1]))
-const say = (code, ...subs) => fill(JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', code, 'messages.json'), 'utf8')).mc_input_muted, subs)
+const fill = (entry, subs) =>
+  entry.message.replace(/\$(\w+)\$/g, (_, n) =>
+    entry.placeholders[n.toLowerCase()].content.replace(/\$(\d)/g, (_m, i) => subs[i - 1]),
+  )
+const say = (code, ...subs) =>
+  fill(
+    JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', code, 'messages.json'), 'utf8'))
+      .mc_input_muted,
+    subs,
+  )
 
 test('the toast for a typed 10m, for the default, and for perm', () => {
   expect(say('en', 'bob', parseMuteArgs('bob 10m').said)).toBe('muted bob (10m)')

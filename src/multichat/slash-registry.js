@@ -568,7 +568,9 @@ export function parseTimeoutArgs(rest) {
  * @returns {number | null}
  */
 export function parseModeLength(arg, unit) {
-  const m = String(arg ?? '').trim().match(/^(\d{1,9})\s*([smhdw]?)$/i)
+  const m = String(arg ?? '')
+    .trim()
+    .match(/^(\d{1,9})\s*([smhdw]?)$/i)
   if (!m) return null
   const n = Number(m[1])
   const suf = m[2].toLowerCase()
@@ -609,7 +611,9 @@ export const MAX_MUTE_SEC = 365 * 86400
  * @returns {{ target: string, sec: number | null, said: string } | null}
  */
 export function parseMuteArgs(rest) {
-  const m = String(rest ?? '').trim().match(/^@?(\S+)(?:\s+(\S+))?$/)
+  const m = String(rest ?? '')
+    .trim()
+    .match(/^@?(\S+)(?:\s+(\S+))?$/)
   if (!m) return null
   const w = m[2]?.toLowerCase()
   if (!w) return { target: m[1], sec: 86400, said: '24h' }

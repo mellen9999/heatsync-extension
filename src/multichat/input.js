@@ -3036,7 +3036,7 @@ async function _toggleMcMute(username, platform) {
     for (const k of aliasKeys) mutedUsers.add(k)
     const otherAlias = aliases.slice(1).filter((a) => a !== primary)
     const aliasNote = otherAlias.length ? ` (+linked @${otherAlias.join(' @')})` : ''
-    showToast(t('mc_input_muted', [username + aliasNote]), 'success')
+    showToast(t('mc_input_muted', [username + aliasNote, '24h']), 'success')
     const exp = Date.now() + 86400000
     for (const k of aliasKeys) safeSendMessage({ type: 'mute_user', username: k, expiresAt: exp })
   }
@@ -6968,9 +6968,8 @@ async function handleSlashCommand(text, input) {
     const exp = len.sec === null ? null : Date.now() + len.sec * 1000 // null = for good
     for (const k of aliasKeys) safeSendMessage({ type: 'mute_user', username: k, expiresAt: exp })
     const aliasNote = aliasKeys.length > 1 ? ` (+@${aliasKeys[1]})` : ''
-    // the toast ends in its length in parentheses ("(24h)", in every language): another length is said in its place
-    const muted = t('mc_input_muted', [u + aliasNote])
-    showToast(len.said === '24h' ? muted : `${muted.replace(/\s*[（(][^）)]*[）)]\s*$/, '')} (${len.said})`, 'success')
+    // the toast takes its length as a word of the sentence: each language puts it where it belongs
+    showToast(t('mc_input_muted', [u + aliasNote, len.said]), 'success')
     renderMessages(currentTab)
     return true
   }

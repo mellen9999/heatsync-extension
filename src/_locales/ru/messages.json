@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "$USER$ в муте (24ч)",
+    "message": "$USER$ в муте ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

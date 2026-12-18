@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "$USER$ are mute (24h)",
+    "message": "$USER$ are mute ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

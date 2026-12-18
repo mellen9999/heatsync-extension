@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "ปิดเสียง $USER$ แล้ว (24 ชม.)",
+    "message": "ปิดเสียง $USER$ แล้ว ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

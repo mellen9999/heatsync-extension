@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "$USER$ mis en sourdine (24h)",
+    "message": "$USER$ mis en sourdine ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

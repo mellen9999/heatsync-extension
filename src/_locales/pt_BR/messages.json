@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "mutou $USER$ (24h)",
+    "message": "mutou $USER$ ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

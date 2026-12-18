@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "gjorde $USER$ lydløs (24h)",
+    "message": "gjorde $USER$ lydløs ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

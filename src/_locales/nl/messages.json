@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "$USER$ gedempt (24u)",
+    "message": "$USER$ gedempt ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

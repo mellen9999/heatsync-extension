@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "wyciszono $USER$ (24h)",
+    "message": "wyciszono $USER$ ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "$USER$ म्यूट किया (24h)",
+    "message": "$USER$ म्यूट किया ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

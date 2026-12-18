@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "đã tắt tiếng $USER$ (24h)",
+    "message": "đã tắt tiếng $USER$ ($LENGTH$)",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

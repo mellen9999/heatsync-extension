@@ -1667,10 +1667,13 @@
     }
   },
   "mc_input_muted": {
-    "message": "已將 $USER$ 靜音（24 小時）",
+    "message": "已將 $USER$ 靜音（$LENGTH$）",
     "placeholders": {
       "user": {
         "content": "$1"
+      },
+      "length": {
+        "content": "$2"
       }
     }
   },

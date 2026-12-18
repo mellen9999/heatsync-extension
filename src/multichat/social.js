@@ -3221,7 +3221,6 @@ async function fetchDiscover() {
     apiFetch('/api/tags/trending'),
     apiFetch('/api/profiles/trending'),
     apiFetch('/api/messages?sort=time&limit=40').catch(() => null),
-    hsTagFollowsLoad().catch(() => false), // the follow buttons on the tags say which are followed
   ])
   if (!tagsResp.ok && !profilesResp.ok) return false
 

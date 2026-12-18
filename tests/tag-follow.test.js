@@ -215,6 +215,19 @@ describe('the hover card', () => {
   })
 })
 
+describe('a button drawn before the list was read', () => {
+  test('asks once, then says following for a tag already followed', async () => {
+    const a = load({ auth: false, store: fakeStore({ heatsync_local_tags: [{ id: 'cats', username: '' }] }) })
+    const b = a.hsTagFollowButton('cats')
+    expect(b.textContent).toBe('follow')
+    await new Promise((r) => setTimeout(r, 10))
+    expect(b.textContent).toBe('following')
+    expect(b.getAttribute('aria-pressed')).toBe('true')
+    const c = a.hsTagFollowButton('cats') // the list is held now: no second read
+    expect(c.textContent).toBe('following')
+  })
+})
+
 describe('the chip', () => {
   test('a real tag name gets its button beside the chip; a name the route would refuse stays bare', () => {
     const a = load({ auth: true })
@@ -287,9 +300,8 @@ describe('right-click on a #tag', () => {
 
 describe('wiring', () => {
   const social = read('multichat/social.js')
-  test('discover draws the button beside real tag names only, and loads the list with its data', () => {
+  test('discover draws the button beside real tag names only (the button reads the list itself)', () => {
     expect(social).toContain('hsTagChip(chip, name)')
-    expect(social).toContain('hsTagFollowsLoad()')
   })
   test('the hover card asks for the local row', () => {
     expect(read('multichat/tag-card.js')).toContain('hsTagCardLocalYou(await fetchTagCard(')

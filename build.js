@@ -903,6 +903,7 @@ const ENTRY_MODULES = {
     'multichat/emote-upload-core.js',
     'content/native-emote-upload.js',
     'content/native-device-favs.js',
+    'content/native-set-edit.js',
   ],
 }
 

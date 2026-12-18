@@ -9,6 +9,7 @@
 const HS_TAG_RE = /^[a-z][a-z0-9_]{1,29}$/ // a tag as the server keeps it (lowercase)
 const HS_TAG_FOLLOWS_MAX = 1000 // the most names read from one answer
 
+let hsTagFollowsLoaded = false // the list was read once: a button drawn before that asks, then repaints
 let hsTagFollows = new Set() // lowercase tag names: the account's when signed in, this browser's when not
 
 /** is this tag followed (by the list last read) */
@@ -20,6 +21,7 @@ function hsTagFollowing(tag) {
 async function hsTagFollowsLoad() {
   if (hsLocalFollowMode()) {
     hsTagFollows = new Set((await lfRead(api.storage.local, LF_TAGS_KEY)).map((e) => e.id))
+    hsTagFollowsLoaded = true
     return true
   }
   if (!hsAuthToken) return false // not read yet
@@ -28,6 +30,7 @@ async function hsTagFollowsLoad() {
   if (!tags) return false
   const names = tags.slice(0, HS_TAG_FOLLOWS_MAX).map((x) => String(x?.name ?? '').toLowerCase())
   hsTagFollows = new Set(names.filter((n) => HS_TAG_RE.test(n)))
+  hsTagFollowsLoaded = true
   return true
 }
 
@@ -116,6 +119,7 @@ function hsTagFollowButton(tag) {
     b.setAttribute('aria-label', label)
   }
   paint()
+  if (!hsTagFollowsLoaded) hsTagFollowsLoad().then((ok) => ok && paint())
   b.addEventListener('click', async () => {
     b.disabled = true
     await hsTagFollowSet(tag, !hsTagFollowing(tag))

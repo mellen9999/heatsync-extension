@@ -9,8 +9,10 @@ import { t } from './en-t.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'heatsync-button.js'), 'utf8')
 const carve = (from, to) => SRC.slice(SRC.indexOf(from), SRC.indexOf(to, SRC.indexOf(from)))
-const LIST = carve('    function renderSetsList(', '    async function handleSetApplyClick(')
-const EDIT = carve("    // The set's name box and save button", '    async function loadSets() {')
+const LIST = carve('    function renderSetsList(', "    // the sets tab's apply / save")
+// the save / star / delete / apply logic is its own embedded file (native-set-edit.js); the picker binds its helpers
+const EDIT = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'native-set-edit.js'), 'utf8')
+const BIND = carve('    hsSetEditBind({', '    async function loadSets() {')
 
 function load({ sets = [], loggedIn = true, answer = () => ({ ok: true, data: {} }) } = {}) {
   const win = new Window()
@@ -43,17 +45,18 @@ function load({ sets = [], loggedIn = true, answer = () => ({ ok: true, data: {}
       api.renderSetsList(grid, loggedIn)
     },
     currentTab: 'sets',
-    handleSetApplyClick: () => {},
+    applySet: async () => true,
   }
   const api = new Function(
     ...Object.keys(g),
     `const __get = () => getCache() // the list lives in the page's closure: read through a getter
      ${LIST.replaceAll('savedSetsCache', '__get()')}
      ${EDIT}
-     return { renderSetsList, handleSetEditClick }`,
+     ${BIND}
+     return { renderSetsList, hsSetEditClick, hsSetApplyClick }`,
   )(...Object.values(g))
   api.renderSetsList(grid, loggedIn)
-  grid.addEventListener('click', api.handleSetEditClick)
+  grid.addEventListener('click', api.hsSetEditClick)
   const click = async (el) => {
     el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }))
     await new Promise((r) => setTimeout(r, 5))
@@ -144,4 +147,15 @@ test('a 401 says an account is needed, not a bare failure', async () => {
   const h = load({ sets: [SET], answer: () => ({ ok: false, status: 401, error: '401' }) })
   await h.click(h.grid.querySelector('.heatsync-set-star'))
   expect(h.toasts).toEqual(['needs account'])
+})
+
+test('apply (moved with the rest): the first click asks, the second applies through the picker', async () => {
+  const h = load({ sets: [SET] })
+  h.grid.addEventListener('click', h.api.hsSetApplyClick)
+  const btn = h.grid.querySelector('.heatsync-set-apply-btn')
+  await h.click(btn)
+  expect(btn.classList.contains('confirming')).toBe(true)
+  await h.click(btn)
+  expect(btn.classList.contains('applied')).toBe(true)
+  expect(btn.textContent).toBe('applied')
 })

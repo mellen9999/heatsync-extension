@@ -221,6 +221,11 @@ jobs:
             only: s25,s29
           - shard: words
             only: s27,s28
+          # on trial: 3 clean live runs in a row on a desk (12-18, kick/twitch/youtube, 6-12 min each);
+          # its first nights on this runner are the measurement, the flag comes off after three clean ones
+          - shard: native
+            only: s24
+            trial: true
           - shard: upgrade
             only: s26
             old: v1.7.126 v1.7.136

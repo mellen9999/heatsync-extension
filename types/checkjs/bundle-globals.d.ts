@@ -630,6 +630,7 @@ declare const setHsPlusEntry: typeof import('../../src/multichat/paints.js').set
 declare const setI18nLocale: typeof import('../../src/lib/browser-api.js').setI18nLocale
 declare const setLogger: typeof import('../../src/lib/glyph-mask.js').setLogger
 declare const setNameMinRatio: typeof import('../../src/lib/utils.js').setNameMinRatio
+declare const setRegexEngine: typeof import('../../src/multichat/filter-rules.js').setRegexEngine
 declare const settingShowsOnHost: typeof import('../../src/lib/settings-schema.js').settingShowsOnHost
 declare const sfxCheckFile: typeof import('../../src/multichat/sounds.js').sfxCheckFile
 declare const sfxCleanName: typeof import('../../src/multichat/sounds.js').sfxCleanName
@@ -641,7 +642,7 @@ declare const sfxRuleKey: typeof import('../../src/multichat/sounds.js').sfxRule
 declare const sfxSave: typeof import('../../src/multichat/sounds.js').sfxSave
 declare const sizesFor: typeof import('../../src/lib/font-grid.js').sizesFor
 declare const slashAliasMap: typeof import('../../src/multichat/slash-registry.js').slashAliasMap
-declare const slashAvailableOn: typeof import('../../src/multichat/slash-registry.js').slashAvailableOn
+declare const slashAvailableOn: typeof import('../../src/multichat/slash-available.js').slashAvailableOn
 declare const slashCommandsFor: typeof import('../../src/multichat/slash-registry.js').slashCommandsFor
 declare const slashHelpText: typeof import('../../src/multichat/slash-registry.js').slashHelpText
 declare const snapSize: typeof import('../../src/lib/font-grid.js').snapSize

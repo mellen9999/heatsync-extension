@@ -90,8 +90,9 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     WHISPER_DRAWN_ROWS: 150,
     cleared: [],
     cleanup: {
-      setTimeout: (fn, ms, label) => {
-        timers.push({ fn, ms, label })
+      // the read owed after a thread update is a page timer: a channel switch must not drop it
+      setPageTimeout: (fn, ms) => {
+        timers.push({ fn, ms, label: 'dm-groups-moved' })
         return timers.length
       },
       clearTimeout: (id) => g.cleared.push(id),

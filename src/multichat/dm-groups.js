@@ -141,7 +141,8 @@ let dmMovedId = ''
 function dmMovedSchedule() {
   if (dmMovedTimer) return
   const wait = Math.max(dmListRetryAt, dmListAt + DM_LIST_EVERY_MS) - Date.now()
-  dmMovedTimer = cleanup.setTimeout(
+  // a page timer: the owed read is storage + network, a channel switch must not drop it (and `if (dmMovedTimer)` guards)
+  dmMovedTimer = cleanup.setPageTimeout(
     () => {
       dmMovedTimer = 0
       if (!hsAuthToken) return
@@ -152,7 +153,6 @@ function dmMovedSchedule() {
         .catch(() => {})
     },
     Math.max(wait, 0) + 50,
-    'dm-groups-moved',
   )
 }
 

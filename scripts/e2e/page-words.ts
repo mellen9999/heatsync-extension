@@ -1,7 +1,7 @@
 /**
  * The nightly's page, in words. A red nightly used to ring with "nightly-heap FAILED" and a run id;
  * the night of 12-17 had `panel 340x0` four times and `panel gone` ninety times in its log and the
- * page said none of it. Each e2e-live shard now uploads its report.json; this folds them into the
+ * page said none of it. Each e2e-live shard now uploads a slim report (slim() below); this folds them into the
  * `reason` the ops intake already takes (300 characters): findings grouped by host, the shape of
  * each named (not a raw check name), how many of how many, and which hosts are fine.
  *
@@ -9,10 +9,13 @@
  *
  * Prints the reason; writes it to $GITHUB_OUTPUT as `reason`. Pure `wordsOf` is what the test reads.
  */
-import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-export type Report = { findings?: { scenario: string; what: string; check?: string }[]; passes?: string[] }
+export type Report = {
+  findings?: { scenario: string; what?: string; check?: string; host?: string; shape?: string }[]
+  passes?: string[]
+}
 
 const HOSTS = ['kick', 'twitch', 'youtube'] as const
 type Host = (typeof HOSTS)[number] | 'other'
@@ -58,10 +61,10 @@ export function wordsOf(reports: Report[], failedJobs: string[] = []): string {
       total.set(k, (total.get(k) ?? 0) + 1)
     }
     for (const f of r.findings ?? []) {
-      const text = `${f.check ?? ''} ${f.what}`
-      const host = hostIn(text) ?? hostIn(f.scenario) ?? 'other'
+      const text = `${f.check ?? ''} ${f.what ?? ''}`
+      const host = (f.host as Host | undefined) ?? hostIn(text) ?? hostIn(f.scenario) ?? 'other'
       const scn = scnOf(f.scenario)
-      const shape = shapeOf(text)
+      const shape = f.shape ?? shapeOf(text)
       const k = `${host}|${scn}|${shape}`
       const c = bad.get(k) ?? { host, scn, shape, bad: 0 }
       c.bad++
@@ -86,6 +89,26 @@ export function wordsOf(reports: Report[], failedJobs: string[] = []): string {
   return out.length <= REASON_MAX ? out : `${out.slice(0, REASON_MAX - 1).replace(/\s\S*$/, '')}…`
 }
 
+/**
+ * What leaves the job: the page only needs which scenario, which host, what shape of trouble, and
+ * how many checks held, so that is all that is kept. The raw report carries whatever a check said
+ * about the page it was on (a name, a line of chat); the artifact of a public repo is open to anyone
+ * signed in to github. No check text, no value, no url goes into the slim one.
+ */
+export function slim(r: Report): Report {
+  const hostOf = (s: string): Host => hostIn(s) ?? 'other'
+  return {
+    passes: (r.passes ?? []).map((p) => {
+      const [scn, ...rest] = p.split(': ')
+      return `${scnOf(scn)}: ${hostIn(rest.join(': ')) ?? hostOf(scn)}`
+    }),
+    findings: (r.findings ?? []).map((f) => {
+      const text = `${f.check ?? ''} ${f.what ?? ''}`
+      return { scenario: scnOf(f.scenario), host: hostIn(text) ?? hostOf(f.scenario), shape: shapeOf(text) }
+    }),
+  }
+}
+
 /** the jobs that did not go green, from the `needs` context (job id → { result }) */
 export function failedJobsOf(needs: Record<string, { result?: string }>): string[] {
   return Object.entries(needs)
@@ -93,7 +116,14 @@ export function failedJobsOf(needs: Record<string, { result?: string }>): string
     .map(([k]) => k)
 }
 
-if (import.meta.main) {
+if (import.meta.main && process.argv[2] === '--slim') {
+  const [from, to] = process.argv.slice(3)
+  if (!from || !to) {
+    console.error('usage: bun scripts/e2e/page-words.ts --slim <report.json> <slim.json>')
+    process.exit(2)
+  }
+  writeFileSync(to, JSON.stringify(slim(JSON.parse(readFileSync(from, 'utf8')))))
+} else if (import.meta.main) {
   const dir = process.argv[2]
   if (!dir) {
     console.error('usage: bun scripts/e2e/page-words.ts <reports dir> [--needs <json>]')
@@ -109,8 +139,8 @@ if (import.meta.main) {
   const reports: Report[] = []
   for (const d of existsSync(dir) ? readdirSync(dir) : []) {
     const shard = d.replace(/^e2e-report-/, '')
-    const f = join(dir, d, 'report.json')
-    if (TRIAL.has(shard) || !existsSync(f)) continue
+    const f = [join(dir, d, 'report-slim.json'), join(dir, d, 'report.json')].find(existsSync)
+    if (TRIAL.has(shard) || !f) continue
     try {
       reports.push(JSON.parse(readFileSync(f, 'utf8')))
     } catch {

@@ -275,15 +275,25 @@ jobs:
         if: ${{ failure() }}
         run: cat "${{ runner.temp }}/e2e/report.json" || true
 
-      # notify-failure folds every shard's report into the words of the page (scripts/e2e/page-words.ts)
+      # notify-failure folds every shard's report into the words of the page (scripts/e2e/page-words.ts).
+      # What is uploaded is the slim report only (scenario, host, shape of trouble, counts): the
+      # full one carries what each check said about a live page, and a public repo's artifact is
+      # open to anyone signed in to github. Screenshots and traces stay on the runner.
       - name: keep the report
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f "${{ runner.temp }}/e2e/report.json" ]; then
+            bun scripts/e2e/page-words.ts --slim "${{ runner.temp }}/e2e/report.json" "${{ runner.temp }}/e2e/report-slim.json"
+          fi
+
+      - name: upload the slim report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: e2e-report-${{ matrix.shard }}
-          path: ${{ runner.temp }}/e2e/report.json
+          path: ${{ runner.temp }}/e2e/report-slim.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 2
 
   notify-failure:
     runs-on: ubuntu-latest

@@ -7,7 +7,7 @@ import { describe, expect, test } from 'bun:test'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { failedJobsOf, REASON_MAX, shapeOf, wordsOf } from '../scripts/e2e/page-words.ts'
+import { failedJobsOf, REASON_MAX, shapeOf, slim, wordsOf } from '../scripts/e2e/page-words.ts'
 
 const S7 = 's7 host themes, sizes, zoom'
 const S13 = 's13 every setting flipped on each site'
@@ -154,10 +154,13 @@ describe('the nightly workflow', () => {
 
   test("every e2e shard keeps its report, whatever the shard's end", () => {
     expect(yml).toMatch(
-      /- name: keep the report\n {8}if: \$\{\{ !cancelled\(\) \}\}\n {8}uses: actions\/upload-artifact@[0-9a-f]{40}/,
+      /- name: upload the slim report\n {8}if: \$\{\{ !cancelled\(\) \}\}\n {8}uses: actions\/upload-artifact@[0-9a-f]{40}/,
     )
     expect(yml).toContain('name: e2e-report-${{ matrix.shard }}')
-    expect(yml).toContain('path: ${{ runner.temp }}/e2e/report.json')
+    // the full report never leaves the runner: only the slim one is uploaded
+    expect(yml).toContain('path: ${{ runner.temp }}/e2e/report-slim.json')
+    expect(yml).not.toMatch(/path: \$\{\{ runner\.temp \}\}\/e2e\/report\.json/)
+    expect(yml).toMatch(/page-words\.ts --slim/)
   })
 
   test('the page carries a reason, built from the reports and the jobs that failed', () => {
@@ -175,5 +178,36 @@ describe('the nightly workflow', () => {
   test('the alert goes even when building the words fails', () => {
     const before = notify.slice(0, notify.indexOf('- name: spool alert'))
     for (const step of before.split(/\n {6}- /).slice(1)) expect(step).toContain('continue-on-error: true')
+  })
+})
+
+describe('what the nightly uploads', () => {
+  const SECRET = 'someviewer: buy my coins https://example.test/u?token=abc123'
+  const dirty = {
+    findings: [
+      f(S7, `kick 1600x900 light: panel not on screen (row said "${SECRET}")`, `kick 1600x900 light ${SECRET}`),
+      f(
+        's31 signed-out release gate on the real hosts',
+        `twitch: the walk finished without a crash — TimeoutError: click: Timeout 5000ms exceeded. ${SECRET}`,
+      ),
+    ],
+    passes: [
+      `${S7}: twitch 1600x900 light: panel on screen — row "${SECRET}"`,
+      `s2 a thing: nothing about a host ${SECRET}`,
+    ],
+  }
+
+  test('the slim report holds no check text, only which scenario, which host, what shape', () => {
+    const out = JSON.stringify(slim(dirty))
+    expect(out).not.toContain('someviewer')
+    expect(out).not.toContain('example.test')
+    expect(out).not.toContain('abc123')
+    expect(slim(dirty).findings[0]).toEqual({ scenario: 's7', host: 'kick', shape: 'panel off screen' })
+    expect(slim(dirty).findings[1].shape).toBe('click timeout')
+  })
+
+  test('the page says the same thing from the slim report as from the full one', () => {
+    for (const r of [sites, settings, dirty]) expect(wordsOf([slim(r)], ['e2e-live'])).toBe(wordsOf([r], ['e2e-live']))
+    expect(wordsOf([slim(sites), slim(settings)])).toBe(wordsOf([sites, settings]))
   })
 })

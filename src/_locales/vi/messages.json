@@ -6421,10 +6421,10 @@
     "message": "mở thẻ hồ sơ kèm nhật ký gần đây"
   },
   "slash_desc_follow": {
-    "message": "theo dõi trên heatsync"
+    "message": "theo dõi trên heatsync, đồng bộ sang twitch và kick"
   },
   "slash_desc_unfollow": {
-    "message": "bỏ theo dõi trên heatsync"
+    "message": "bỏ theo dõi trên heatsync, đồng bộ sang twitch và kick"
   },
   "slash_desc_me": {
     "message": "gửi tin nhắn hành động"

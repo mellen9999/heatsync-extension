@@ -6421,10 +6421,10 @@
     "message": "最近のログ付きでプロフィールカードを開く"
   },
   "slash_desc_follow": {
-    "message": "heatsync でフォロー"
+    "message": "heatsync でフォロー。twitch と kick にも反映"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync でフォロー解除"
+    "message": "heatsync でフォロー解除。twitch と kick にも反映"
   },
   "slash_desc_me": {
     "message": "アクションメッセージを送信"

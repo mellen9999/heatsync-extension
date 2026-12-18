@@ -6421,10 +6421,10 @@
     "message": "відкрити картку профілю з останніми логами"
   },
   "slash_desc_follow": {
-    "message": "підписатися на heatsync"
+    "message": "підписатися на heatsync, дзеркально на twitch і kick"
   },
   "slash_desc_unfollow": {
-    "message": "відписатися від heatsync"
+    "message": "відписатися на heatsync, дзеркально на twitch і kick"
   },
   "slash_desc_me": {
     "message": "надіслати повідомлення-дію"

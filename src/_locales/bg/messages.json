@@ -6421,10 +6421,10 @@
     "message": "отвори профилна карта с последни логове"
   },
   "slash_desc_follow": {
-    "message": "follow в heatsync"
+    "message": "follow в heatsync, огледално в twitch и kick"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow в heatsync"
+    "message": "unfollow в heatsync, огледално в twitch и kick"
   },
   "slash_desc_me": {
     "message": "изпрати съобщение за действие"

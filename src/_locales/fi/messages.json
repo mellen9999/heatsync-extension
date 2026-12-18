@@ -6421,10 +6421,10 @@
     "message": "avaa profiilikortti viimeisimpine lokeineen"
   },
   "slash_desc_follow": {
-    "message": "seuraa heatsyncissä"
+    "message": "seuraa heatsyncissä, peilataan twitchiin ja kickiin"
   },
   "slash_desc_unfollow": {
-    "message": "lopeta seuraaminen heatsyncissä"
+    "message": "lopeta seuraaminen heatsyncissä, peilataan twitchiin ja kickiin"
   },
   "slash_desc_me": {
     "message": "lähetä toimintaviesti"

@@ -6421,10 +6421,10 @@
     "message": "buka kad profil dengan log terkini"
   },
   "slash_desc_follow": {
-    "message": "ikut di heatsync"
+    "message": "ikut di heatsync, dicerminkan ke twitch dan kick"
   },
   "slash_desc_unfollow": {
-    "message": "nyahikut di heatsync"
+    "message": "nyahikut di heatsync, dicerminkan ke twitch dan kick"
   },
   "slash_desc_me": {
     "message": "hantar mesej tindakan"

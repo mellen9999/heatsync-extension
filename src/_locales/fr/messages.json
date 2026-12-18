@@ -6421,10 +6421,10 @@
     "message": "ouvre une carte de profil avec les logs récents"
   },
   "slash_desc_follow": {
-    "message": "suit sur heatsync"
+    "message": "suit sur heatsync, répercuté sur twitch et kick"
   },
   "slash_desc_unfollow": {
-    "message": "ne suit plus sur heatsync"
+    "message": "ne suit plus sur heatsync, répercuté sur twitch et kick"
   },
   "slash_desc_me": {
     "message": "envoie un message d'action"

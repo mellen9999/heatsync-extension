@@ -6421,10 +6421,10 @@
     "message": "otwórz kartę profilu z ostatnimi logami"
   },
   "slash_desc_follow": {
-    "message": "obserwuj w heatsync"
+    "message": "obserwuj w heatsync, odbite na twitch i kick"
   },
   "slash_desc_unfollow": {
-    "message": "przestań obserwować w heatsync"
+    "message": "przestań obserwować w heatsync, odbite na twitch i kick"
   },
   "slash_desc_me": {
     "message": "wyślij wiadomość akcji"

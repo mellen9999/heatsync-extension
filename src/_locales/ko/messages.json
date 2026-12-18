@@ -6421,10 +6421,10 @@
     "message": "최근 로그가 있는 프로필 카드 열기"
   },
   "slash_desc_follow": {
-    "message": "heatsync에서 팔로우"
+    "message": "heatsync에서 팔로우, twitch와 kick에도 반영"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync에서 언팔로우"
+    "message": "heatsync에서 언팔로우, twitch와 kick에도 반영"
   },
   "slash_desc_me": {
     "message": "액션 메시지 보내기"

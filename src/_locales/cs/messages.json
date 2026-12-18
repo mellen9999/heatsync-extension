@@ -6421,10 +6421,10 @@
     "message": "otevřít kartu profilu s nedávnými logy"
   },
   "slash_desc_follow": {
-    "message": "follow na heatsync"
+    "message": "follow na heatsync, zrcadlený na twitch a kick"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow na heatsync"
+    "message": "unfollow na heatsync, zrcadlený na twitch a kick"
   },
   "slash_desc_me": {
     "message": "poslat akční zprávu"

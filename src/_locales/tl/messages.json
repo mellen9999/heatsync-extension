@@ -6421,10 +6421,10 @@
     "message": "buksan ang profile card na may mga kamakailang log"
   },
   "slash_desc_follow": {
-    "message": "mag-follow sa heatsync"
+    "message": "mag-follow sa heatsync, kasabay sa twitch at kick"
   },
   "slash_desc_unfollow": {
-    "message": "mag-unfollow sa heatsync"
+    "message": "mag-unfollow sa heatsync, kasabay sa twitch at kick"
   },
   "slash_desc_me": {
     "message": "magpadala ng action message"

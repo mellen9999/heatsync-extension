@@ -6421,10 +6421,10 @@
     "message": "άνοιγμα κάρτας προφίλ με πρόσφατα logs"
   },
   "slash_desc_follow": {
-    "message": "follow στο heatsync"
+    "message": "follow στο heatsync, με αντικατοπτρισμό σε twitch και kick"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow στο heatsync"
+    "message": "unfollow στο heatsync, με αντικατοπτρισμό σε twitch και kick"
   },
   "slash_desc_me": {
     "message": "αποστολή μηνύματος ενέργειας"

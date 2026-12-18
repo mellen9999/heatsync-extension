@@ -29,6 +29,8 @@
  *          (the platform parses it, we only format the wire)
  *   doesWeb optional: where the effect lands from heatsync.org when that is narrower than `does`
  *          (the extension sets chat modes on kick; the site's server has no kick route for them)
+ *   descWeb optional: the line on heatsync.org when it differs (the extension's /follow also follows on twitch and kick
+ *          where the browser is logged in; the site's follows on heatsync only)
  *   alias  optional shorthands; the alias map is derived from these
  *   warn   optional: 'bits' (spends the user's real money) | 'destructive'
  *   hidden optional: implemented but never advertised, so the coverage test can
@@ -100,7 +102,8 @@ export const SLASH_REGISTRY = [
   {
     cmd: 'follow',
     args: '<user>',
-    desc: 'follow on heatsync',
+    desc: 'follow on heatsync, mirrored to twitch and kick',
+    descWeb: 'follow on heatsync',
     on: 'both',
     needs: 'login',
     does: 'heatsync',
@@ -108,7 +111,8 @@ export const SLASH_REGISTRY = [
   {
     cmd: 'unfollow',
     args: '<user>',
-    desc: 'unfollow on heatsync',
+    desc: 'unfollow on heatsync, mirrored to twitch and kick',
+    descWeb: 'unfollow on heatsync',
     on: 'both',
     needs: 'login',
     does: 'heatsync',
@@ -685,7 +689,7 @@ export function slashHelpText(surface, tr = {}) {
     lines.push(`── ${tr.title ? tr.title(sec) : sec.title}`)
     for (const c of rows) {
       const u = usage(c)
-      const d = tr.desc ? tr.desc(c) : c.desc
+      const d = tr.desc ? tr.desc(c) : surface === 'web' ? (c.descWeb ?? c.desc) : c.desc
       // a usage wider than the column (/poll, /prediction) ran into its words: they go under it
       if (u.length + 2 > width) lines.push(u, `${' '.repeat(width)}${d}`)
       else lines.push(`${u.padEnd(width)}${d}`)

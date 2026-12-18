@@ -6421,10 +6421,10 @@
     "message": "open een profielkaart met recente logs"
   },
   "slash_desc_follow": {
-    "message": "volg op heatsync"
+    "message": "volg op heatsync, gespiegeld naar twitch en kick"
   },
   "slash_desc_unfollow": {
-    "message": "ontvolg op heatsync"
+    "message": "ontvolg op heatsync, gespiegeld naar twitch en kick"
   },
   "slash_desc_me": {
     "message": "stuur een actiebericht"

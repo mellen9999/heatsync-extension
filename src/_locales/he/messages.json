@@ -6421,10 +6421,10 @@
     "message": "פתח כרטיס פרופיל עם לוגים אחרונים"
   },
   "slash_desc_follow": {
-    "message": "עקוב ב-heatsync"
+    "message": "עקוב ב-heatsync, משתקף ל-twitch ול-kick"
   },
   "slash_desc_unfollow": {
-    "message": "הפסק לעקוב ב-heatsync"
+    "message": "הפסק לעקוב ב-heatsync, משתקף ל-twitch ול-kick"
   },
   "slash_desc_me": {
     "message": "שלח הודעת פעולה"

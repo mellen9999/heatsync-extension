@@ -6421,10 +6421,10 @@
     "message": "開啟附近期紀錄的個人資料卡"
   },
   "slash_desc_follow": {
-    "message": "在 heatsync 追隨"
+    "message": "在 heatsync 追隨，並同步到 twitch 和 kick"
   },
   "slash_desc_unfollow": {
-    "message": "在 heatsync 取消追隨"
+    "message": "在 heatsync 取消追隨，並同步到 twitch 和 kick"
   },
   "slash_desc_me": {
     "message": "傳送動作訊息"

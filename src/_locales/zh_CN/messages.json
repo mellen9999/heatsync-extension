@@ -6421,10 +6421,10 @@
     "message": "打开带近期记录的资料卡"
   },
   "slash_desc_follow": {
-    "message": "在 heatsync 关注"
+    "message": "在 heatsync 关注，并同步到 twitch 和 kick"
   },
   "slash_desc_unfollow": {
-    "message": "在 heatsync 取消关注"
+    "message": "在 heatsync 取消关注，并同步到 twitch 和 kick"
   },
   "slash_desc_me": {
     "message": "发送动作消息"

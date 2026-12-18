@@ -6421,10 +6421,10 @@
     "message": "เปิดการ์ดโปรไฟล์พร้อมประวัติล่าสุด"
   },
   "slash_desc_follow": {
-    "message": "ติดตามบน heatsync"
+    "message": "ติดตามบน heatsync และซิงค์ไป twitch กับ kick"
   },
   "slash_desc_unfollow": {
-    "message": "เลิกติดตามบน heatsync"
+    "message": "เลิกติดตามบน heatsync และซิงค์ไป twitch กับ kick"
   },
   "slash_desc_me": {
     "message": "ส่งข้อความแบบแอ็กชัน"

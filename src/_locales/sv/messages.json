@@ -6421,10 +6421,10 @@
     "message": "öppna ett profilkort med senaste loggar"
   },
   "slash_desc_follow": {
-    "message": "följ på heatsync"
+    "message": "följ på heatsync, speglas till twitch och kick"
   },
   "slash_desc_unfollow": {
-    "message": "sluta följa på heatsync"
+    "message": "sluta följa på heatsync, speglas till twitch och kick"
   },
   "slash_desc_me": {
     "message": "skicka ett actionmeddelande"

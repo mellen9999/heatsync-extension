@@ -6421,10 +6421,10 @@
     "message": "profilkártya megnyitása friss naplókkal"
   },
   "slash_desc_follow": {
-    "message": "követés a heatsyncen"
+    "message": "követés a heatsyncen, twitchre és kickre tükrözve"
   },
   "slash_desc_unfollow": {
-    "message": "követés megszüntetése a heatsyncen"
+    "message": "követés megszüntetése a heatsyncen, twitchre és kickre tükrözve"
   },
   "slash_desc_me": {
     "message": "akcióüzenet küldése"

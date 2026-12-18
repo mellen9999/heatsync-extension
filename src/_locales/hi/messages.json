@@ -6421,10 +6421,10 @@
     "message": "हाल के लॉग के साथ प्रोफ़ाइल कार्ड खोलो"
   },
   "slash_desc_follow": {
-    "message": "heatsync पर फ़ॉलो करो"
+    "message": "heatsync पर फ़ॉलो करो, twitch और kick पर भी लागू"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync पर अनफ़ॉलो करो"
+    "message": "heatsync पर अनफ़ॉलो करो, twitch और kick पर भी लागू"
   },
   "slash_desc_me": {
     "message": "एक्शन मैसेज भेजो"

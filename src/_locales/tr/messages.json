@@ -6421,10 +6421,10 @@
     "message": "son günlüklerle profil kartı aç"
   },
   "slash_desc_follow": {
-    "message": "heatsync'te takip et"
+    "message": "heatsync'te takip et, twitch ve kick'e de yansır"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync'te takibi bırak"
+    "message": "heatsync'te takibi bırak, twitch ve kick'e de yansır"
   },
   "slash_desc_me": {
     "message": "eylem mesajı gönder"

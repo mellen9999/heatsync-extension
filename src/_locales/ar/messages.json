@@ -6421,10 +6421,10 @@
     "message": "افتح بطاقة ملف مع آخر السجلات"
   },
   "slash_desc_follow": {
-    "message": "تابع على heatsync"
+    "message": "تابع على heatsync، مع انعكاس على twitch وkick"
   },
   "slash_desc_unfollow": {
-    "message": "ألغِ المتابعة على heatsync"
+    "message": "ألغِ المتابعة على heatsync، مع انعكاس على twitch وkick"
   },
   "slash_desc_me": {
     "message": "أرسل رسالة إجراء"

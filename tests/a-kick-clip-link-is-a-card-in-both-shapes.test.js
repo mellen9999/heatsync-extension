@@ -22,6 +22,10 @@ const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
 const EMBED = read('src', 'multichat', 'feed-embed.js')
 const MESSAGES = read('src', 'multichat', 'main-messages.js')
+const sliceConst = (src, name) => {
+  const s = src.indexOf(`const ${name} = `)
+  return src.slice(s, src.indexOf('\n])\n', s) + 4)
+}
 const sliceFn = (src, name) => {
   const s = src.indexOf(`function ${name}(`)
   if (s === -1) throw new Error(`function not found: ${name}`)
@@ -40,7 +44,8 @@ const embed = new Function(
   'logPermalinkParts',
   'chatUrlPlayable',
   `${EMBED.match(/^const _CHAT_URL_RE = .*$/m)[0]}
-${['sanitizeEmbedId', 'attr', 'kickClipOf', 'kickClipPage', 'kickClipEmbed', 'parseFeedEmbed', 'extractChatEmbed', 'chatEmbedForUrl'].map((n) => sliceFn(EMBED, n)).join('')}
+${sliceConst(EMBED, 'HS_CARD_TWITCH_RESERVED')}${sliceConst(EMBED, 'HS_CARD_KICK_RESERVED')}${EMBED.match(/^const HS_CARD_KICK_LOGIN = .*$/m)[0]}
+${['sanitizeEmbedId', 'attr', 'hsChannelCardOf', 'hsChannelPlayerHost', 'hsChannelCardHtml', 'kickClipOf', 'kickClipPage', 'kickClipEmbed', 'parseFeedEmbed', 'extractChatEmbed', 'chatEmbedForUrl'].map((n) => sliceFn(EMBED, n)).join('')}
 return { kickClipOf, kickClipPage, parseFeedEmbed, extractChatEmbed, chatEmbedForUrl }`,
 )(
   esc,
@@ -94,9 +99,9 @@ describe('the chat card', () => {
   test('the line carrying the link gets the card too', () => {
     expect(embed.extractChatEmbed(`look at this ${OPENS} lol`, {})).toContain(`data-resolve-url="${PAGE}"`)
   })
-  test('a channel link and a bare clip query are no card (a channel is not a clip)', () => {
-    expect(embed.chatEmbedForUrl('https://kick.com/somechannel')).toBe('')
-    expect(embed.chatEmbedForUrl('https://kick.com/somechannel?clip=nope')).toBe('')
+  test('a channel link and a bare clip query are no clip card (a channel is not a clip; it is the channel card)', () => {
+    for (const u of ['https://kick.com/somechannel', 'https://kick.com/somechannel?clip=nope'])
+      expect(embed.chatEmbedForUrl(u)).not.toContain('data-resolve-url')
   })
 })
 

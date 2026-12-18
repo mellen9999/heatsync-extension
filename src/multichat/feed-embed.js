@@ -87,6 +87,150 @@ function ytEmbed(videoId) {
   </div>`
 }
 
+// ── CHANNEL CARDS: twitch live + vod, kick live ────────────────────────────
+// A link to a live channel or a past broadcast is a small card; the player is the frame the site draws
+// (player.twitch.tv, player.kick.com) and it loads when the card is pressed, in the dock the clip cards use.
+// The card itself is words: no frame, no picture, nothing asked of twitch or kick before the press, and the
+// chat-embeds switch turns it off with the rest. The route lists and the channel shapes are twins of the
+// site's (embed-parser.js TWITCH_RESERVED, shared/kick-reserved-paths.ts, utils/stream-link.js LOGIN):
+// tests/a-channel-link-is-a-card-until-pressed.test.js holds them to the site's own.
+const HS_CARD_TWITCH_RESERVED = new Set([
+  'videos',
+  'directory',
+  'settings',
+  'subscriptions',
+  'downloads',
+  'jobs',
+  'turbo',
+  'friends',
+  'inventory',
+  'wallet',
+  'drops',
+  'prime',
+  'store',
+  'bits',
+  'team',
+  'communities',
+  'following',
+  'popout',
+  'search',
+  'moderator',
+  'payments',
+  'products',
+  'clip',
+  'clips',
+  'login',
+  'logout',
+  'signup',
+  'help',
+  'about',
+  'privacy',
+  'terms',
+  'redeem',
+  'dashboard',
+  'broadcast',
+  'u',
+  'p',
+])
+const HS_CARD_KICK_RESERVED = new Set([
+  'api',
+  'auth',
+  'blog',
+  'browse',
+  'categories',
+  'category',
+  'checkout',
+  'community-guidelines',
+  'company',
+  'dashboard',
+  'drops',
+  'following',
+  'friends',
+  'games',
+  'help',
+  'inventory',
+  'leaderboards',
+  'login',
+  'logout',
+  'moderator',
+  'partner',
+  'popout',
+  'profile',
+  'responsible-disclosure',
+  'search',
+  'settings',
+  'subscriptions',
+  'support',
+  'team',
+  'turbo-faq',
+  'video',
+  'videos',
+  'wallet',
+])
+const HS_CARD_KICK_LOGIN = /^[a-z0-9_-]{3,25}$/i
+
+/**
+ * What a link is as a channel card: { kind: 'twitch-live' | 'twitch-vod' | 'kick-live', id } or null.
+ * A kick clip is not this (kickClipOf asks first); a reserved page, a clip page and any other host are no card.
+ */
+function hsChannelCardOf(url) {
+  let u
+  try {
+    u = new URL(String(url))
+  } catch {
+    return null
+  }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null
+  const host = u.hostname.toLowerCase()
+  if (/^(?:www\.|m\.)?twitch\.tv$/.test(host)) {
+    const vod = u.pathname.match(/^\/videos\/(\d+)\/?$/)
+    if (vod) return { kind: 'twitch-vod', id: vod[1] }
+    const live = u.pathname.match(/^\/([a-zA-Z0-9_]{3,25})\/?$/)
+    return live && !HS_CARD_TWITCH_RESERVED.has(live[1].toLowerCase()) ? { kind: 'twitch-live', id: live[1] } : null
+  }
+  if (host === 'kick.com' || host === 'www.kick.com') {
+    const parts = u.pathname.split('/').filter(Boolean)
+    const seg = parts.length === 1 ? parts[0] : ''
+    if (!seg || !HS_CARD_KICK_LOGIN.test(seg) || HS_CARD_KICK_RESERVED.has(seg.toLowerCase())) return null
+    return { kind: 'kick-live', id: seg.toLowerCase() }
+  }
+  return null
+}
+
+/** the host a card's player loads from: what the card names, so the press is an informed one */
+function hsChannelPlayerHost(card) {
+  return card.kind === 'kick-live' ? 'player.kick.com' : 'player.twitch.tv'
+}
+
+/** the card in the chat row: words only, a real link (the modified click and the no-script path open the page) */
+function hsChannelCardHtml(card, safe) {
+  const id = sanitizeEmbedId(card.id)
+  if (!id || !safe) return ''
+  const label = `▶︎ ${t('mc_feed_embed_load', [hsChannelPlayerHost(card)])} · ${id}`
+  return `<a class="hs-mc-media hs-mc-playable hs-feed-embed-pending hs-mc-channel-card" href="${attr(safe)}" target="_blank" rel="noopener noreferrer"><span class="hs-feed-embed-pending-label">${escapeHtml(label)}</span></a>`
+}
+
+/** the player of a pressed card: the site's frame, the host page named as the parent twitch asks for */
+function hsChannelPlayerHtml(url) {
+  const card = hsChannelCardOf(url)
+  const id = card ? sanitizeEmbedId(card.id) : ''
+  if (!id) return ''
+  if (card.kind === 'kick-live') {
+    return `<div class="hs-feed-embed-container hs-feed-embed-kick-live">
+    <iframe src="https://player.kick.com/${id}?autoplay=false&muted=true"
+      sandbox="${EMBED_SANDBOX}"
+      allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>`
+  }
+  const parent = encodeURIComponent(location.hostname || 'localhost')
+  const what = card.kind === 'twitch-live' ? 'channel' : 'video'
+  return `<div class="hs-feed-embed-container hs-feed-embed-twitch">
+    <iframe src="https://player.twitch.tv/?${what}=${id}&parent=${parent}&autoplay=false&muted=true"
+      sandbox="${EMBED_SANDBOX}"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>`
+}
+
 function twitchClipEmbed(clipId) {
   const id = sanitizeEmbedId(clipId)
   if (!id) return ''
@@ -570,7 +714,9 @@ function chatEmbedForUrl(rawUrl) {
     const playable = chatUrlPlayable(cleanUrl) ? ' hs-mc-playable' : ''
     return `<div class="hs-mc-media hs-feed-embed-pending${playable}" data-resolve-url="${attr(resolveUrl)}" data-resolve-platform="link"><span class="hs-feed-embed-pending-label">${escapeHtml(t('mc_feed_loading_preview'))}</span></div>`
   }
-  return ''
+  // a live channel or a past broadcast: a card of words, its player loads when pressed
+  const channelCard = hsChannelCardOf(cleanUrl)
+  return channelCard ? hsChannelCardHtml(channelCard, safe) : ''
 }
 
 // Main entry: the media of a feed/thread message, held behind the viewer's own
@@ -1039,7 +1185,7 @@ const _CHAT_PLAYER_RE =
   /(open\.spotify\.com\/(?:track|album|playlist|episode|show)\/|youtu\.be\/[\w-]{11}|youtube\.com\/(?:watch\?v=|shorts\/)[\w-]{11}|(?:www\.)?vimeo\.com\/\d|soundcloud\.com\/[\w-]+\/[\w-]+|clips\.twitch\.tv\/[\w-]|twitch\.tv\/[\w_]+\/clip\/|streamable\.com\/\w|giphy\.com\/gifs\/|tenor\.com\/view\/)/i
 
 function chatUrlPlayable(url) {
-  return _CHAT_PLAYER_RE.test(url || '')
+  return _CHAT_PLAYER_RE.test(url || '') || !!hsChannelCardOf(url)
 }
 
 // ── IN-PLACE AUDIO ─────────────────────────────────────────────────────────
@@ -1569,7 +1715,7 @@ function _hsPlayerDockClose() {
 }
 
 function _hsPlayerDockOpen(url, label) {
-  const html = parseFeedEmbed(url)
+  const html = hsChannelPlayerHtml(url) || parseFeedEmbed(url)
   if (!html) return false
   _hsPlayerDockClose()
   const overlay = document.getElementById('hs-mc-overlay')

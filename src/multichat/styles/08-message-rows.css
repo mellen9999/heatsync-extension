@@ -854,6 +854,12 @@
       color: var(--hs-border);
     }
 
+    /* a channel card is a link made of words (feed-embed.js hsChannelCardHtml): a block, no underline */
+    .hs-mc-media.hs-mc-channel-card {
+      display: block;
+      text-decoration: none;
+    }
+
     /* ---- click-to-play chat players (feed-embed.js chat click-to-play) ---- */
     /* chat column is tall + narrow — everything embed stays SMALL and dense.  */
     .hs-mc-media.hs-mc-playable {

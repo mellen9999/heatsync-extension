@@ -27,6 +27,7 @@ import {
   waitPanel,
   watchErrors,
 } from './lib'
+import { panelProblem } from './panel-shape'
 
 type Case = { label: string; width: number; height: number; zoom: number; dark: boolean }
 const CASES: Case[] = [
@@ -134,8 +135,8 @@ async function runCase(site: 'twitch' | 'youtube' | 'kick', url: string, c: Case
     const l: any = await look(p)
     info(`${label}: ${JSON.stringify({ box: l.box, overlap: l.overlap, checked: l.checked, lowN: l.lowN })}`)
     const problems: string[] = []
-    if (!l.mounted || !l.inView) problems.push('panel not on screen')
-    else if (l.box[2] < 200 || l.box[3] < 150) problems.push(`panel too small to use (${l.box[2]}x${l.box[3]})`)
+    const shape = panelProblem(l)
+    if (shape) problems.push(shape)
     if (l.overlap > 2000) problems.push(`panel covers ${l.overlap}px² of the video`)
     if (l.lowN) problems.push(`${l.lowN} text runs below contrast 2`)
     if (l.dim?.length) info(`${label}: weak contrast (2-3), by style: ${JSON.stringify(l.dim)}`)
@@ -165,7 +166,8 @@ async function dockCase(site: 'twitch' | 'youtube' | 'kick', url: string) {
       const l: any = await look(p)
       const label = `${site} chat docked ${dock}`
       info(`${label}: ${JSON.stringify({ box: l.box, overlap: l.overlap })}`)
-      if (!l.mounted || !l.inView) bad(`${label}: panel not on screen`)
+      const shape = panelProblem(l, false)
+      if (shape) bad(`${label}: ${shape}`)
       else if (l.overlap > 2000) {
         bad(`${label}: panel covers ${l.overlap}px² of the video`)
         await shot(p, `s7-${site}-dock-${dock}`)

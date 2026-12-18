@@ -62,7 +62,7 @@ function kickSubKey(m) {
   return `s|${m.channel}|${gift ? 'gift' : 'sub'}|${m.username}|${months}|${(m.giftees || []).length}`
 }
 
-// A person's words (a ban's reason, a gift recipient's name) on a notice line: one line, no control or
+// A person's words (a gift recipient's name) on a notice line: one line, no control or
 // direction marks, bounded. '' when nothing is left. The line is drawn as text, never as html.
 function kickNoteText(v, max) {
   return typeof v === 'string'
@@ -82,11 +82,6 @@ function kickSubLine(m) {
   if (!names.length) return base
   const more = names.length > 8 ? ` +${names.length - 8}` : ''
   return `${base} → ${names.slice(0, 8).join(', ')}${more}`.trim()
-}
-// A ban or timeout line carries the moderator's reason when the frame has one: "<the line> (reason)".
-function kickModLine(base, action, reason) {
-  const why = action === 'ban' || action === 'timeout' ? kickNoteText(reason, 100) : ''
-  return why ? `${base} (${why})` : base
 }
 
 // Short relay/tap event names → the notice ids noticeKind() (main-messages.js) actually
@@ -1451,17 +1446,14 @@ class KickChat extends ChatClient {
     // this exact action — the buffer dim above still applies, but a second
     // system line (and duplicate mod-log entry) must not.
     if (this._consumeSelfMod(channel, noticeType, action === 'delete' ? message.targetMsgId : targetLc)) return
-    const text = kickModLine(
+    const text =
       action === 'delete'
         ? t('mc_ircx_msg_deleted')
         : action === 'unban'
           ? t('mc_ircx_unbanned', [target])
           : action === 'timeout'
             ? t('mc_ircx_timed_out', [target, String(message.banDuration || 1)])
-            : t('mc_ircx_banned', [target]),
-      action,
-      message.reason,
-    )
+            : t('mc_ircx_banned', [target])
     this.emit('message', {
       type: 'notice',
       noticeType,

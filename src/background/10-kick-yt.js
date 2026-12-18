@@ -1944,8 +1944,6 @@ function _kpHandleModEvent(d, kind) {
       targetUser,
       targetUserId: ev.user?.id != null ? String(ev.user.id) : '',
       banDuration: isTimeout ? remainingSec : 0,
-      // only if kick's event names one: the line shows it (irc.js kickModLine)
-      ...(typeof ev.reason === 'string' && ev.reason ? { reason: ev.reason.slice(0, 200) } : {}),
     })
   } else if (kind === 'unban') {
     const targetUser = ev.user?.username || ''

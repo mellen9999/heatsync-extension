@@ -1,19 +1,16 @@
 /**
- * two lines kick's frames carry more for than the extension drew: a gifted-sub line names who got the subs
- * (`giftees`), and a ban or timeout line gives the moderator's reason when the frame carries one. Both only
- * when the field is there; the frame without it draws exactly what it did.
+ * a gifted-sub line names who got the subs (`giftees`), when the frame carries them; the frame without
+ * draws exactly what it did. (A ban's reason is a private note and never rides the frame: no line shows one.)
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const IRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'irc.js'), 'utf8')
-const a = IRC.indexOf("// A person's words (a ban's reason")
+const a = IRC.indexOf("// A person's words (a gift recipient's")
 const b = IRC.indexOf('// Short relay/tap event names')
 if (a < 0 || b < a) throw new Error('kick line helpers moved')
-const { kickSubLine, kickModLine, kickNoteText } = new Function(
-  `${IRC.slice(a, b)}; return { kickSubLine, kickModLine, kickNoteText }`,
-)()
+const { kickSubLine, kickNoteText } = new Function(`${IRC.slice(a, b)}; return { kickSubLine, kickNoteText }`)()
 
 describe('gifted subs name their recipients', () => {
   const gift = (giftees, extra) => ({ eventType: 'gift', message: 'Big gifted 3 subs!', giftees, ...extra })
@@ -39,27 +36,9 @@ describe('gifted subs name their recipients', () => {
   })
 })
 
-describe('a ban or timeout line gives the reason', () => {
-  test('a reason shows in brackets on a ban and a timeout', () => {
-    expect(kickModLine('x was banned', 'ban', 'spam links')).toBe('x was banned (spam links)')
-    expect(kickModLine('x timed out', 'timeout', 'spam')).toBe('x timed out (spam)')
-  })
-  test('no reason, an empty one, or a non-string: the line as it was', () => {
-    for (const r of [undefined, null, '', '   ', 5, {}, '\u202e\u200b'])
-      expect(kickModLine('x was banned', 'ban', r)).toBe('x was banned')
-  })
-  test('an unban or a delete never carries one', () => {
-    expect(kickModLine('x unbanned', 'unban', 'why')).toBe('x unbanned')
-    expect(kickModLine('deleted', 'delete', 'why')).toBe('deleted')
-  })
-  test('the reason is bounded to the 100 kick lets a mod type', () => {
-    expect(kickNoteText('r'.repeat(300), 100).length).toBe(100)
-  })
-})
-
 describe('the wiring', () => {
-  test('the sub row and the moderation line draw through the helpers', () => {
+  test('the sub row draws through the helper, and a ban line carries no reason (its reason is private)', () => {
     expect(IRC).toContain('systemMsg: kickSubLine(message)')
-    expect(IRC).toContain('message.reason,')
+    expect(IRC).not.toContain('kickModLine')
   })
 })

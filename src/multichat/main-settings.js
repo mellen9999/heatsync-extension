@@ -157,9 +157,19 @@ async function writeUiSettings(patch) {
 function saveUiSetting(key, value) {
   if (!_pendingSettings) _pendingSettings = {}
   _pendingSettings[key] = value
+  _deviceOnlyKeys?.delete(key)
   if (_LAYOUT_MIRROR_KEYS.has(key)) _mirrorLayoutToLS(key, value)
   if (_settingsSaveTimer) cleanup.clearTimeout(_settingsSaveTimer)
   _settingsSaveTimer = cleanup.setTimeout(flushUiSettings, 100)
+}
+
+// Saved on this device only, never sent to the account: a default this install forced itself (the one-shot flips in
+// loadAllSettings) is not a choice the person made, and the account may already hold theirs. A real change to the same
+// key afterwards goes through saveUiSetting and is sent as usual.
+function saveDeviceOnlySetting(key, value) {
+  saveUiSetting(key, value)
+  if (!_deviceOnlyKeys) _deviceOnlyKeys = new Set()
+  _deviceOnlyKeys.add(key)
 }
 
 // What saveUiSetting collected, written out. `leaving` is the page going away (bootstrap.js,
@@ -172,6 +182,8 @@ function flushUiSettings(leaving = false) {
   _settingsSaveTimer = null
   const pending = _pendingSettings || {}
   _pendingSettings = null
+  const deviceOnly = _deviceOnlyKeys
+  _deviceOnlyKeys = null
 
   // Split: blocklist keys go to chrome.storage.local (no quota cap).
   // Everything else goes to chrome.storage.sync. The ws fanout patch is
@@ -207,7 +219,7 @@ function flushUiSettings(leaving = false) {
       }
     } else {
       syncPatch[k] = v
-      wsPatch[k] = v
+      if (!deviceOnly?.has(k)) wsPatch[k] = v
     }
   }
 
@@ -270,6 +282,8 @@ function flushUiSettings(leaving = false) {
   }
 }
 
+// keys saved on this device only, until the next flush (saveUiSetting's account: false)
+let _deviceOnlyKeys = null
 // large-key ws fanout buffer — see saveUiSetting's slow-debounce comment
 let _pendingLargeWsPatch = {}
 let _largeWsPatchTimer = null
@@ -1035,12 +1049,14 @@ async function loadAllSettings() {
 
   for (const def of SETTINGS) {
     // one-shot default-flip migration (e.g. wysiwyg false→true retirement):
-    // until the guard key is stamped, force the new default and persist both
+    // until the guard key is stamped, force the new default and persist both. The flip stays on this device: an install
+    // that is already signed in must not overwrite what the account holds (and, for a bridged setting, what the website
+    // holds) with a default nobody chose; the boot seed brings the account's value down over it. Only the guard is sent.
     if (def.migrate && !ui[def.migrate]) {
       _settingsCache[def.key] = def.default
       const b = _bridgeFor(def)
       if (b) b.set(def.default)
-      saveUiSetting(def.key, def.default)
+      saveDeviceOnlySetting(def.key, def.default)
       saveUiSetting(def.migrate, true)
       if (def.apply && def.applyOnLoad) appliersToRun.set(def.apply, def)
       continue

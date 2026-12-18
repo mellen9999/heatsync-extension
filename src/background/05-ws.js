@@ -3193,14 +3193,18 @@ async function joinChannel(platform, channelName, channelId = null, senderTabId 
   log(' 🚪 Joined channel:', channelKey)
 }
 
-// Broadcast emote usage - returns success status
-function broadcastEmoteUsage(emoteName, emoteHash, senderTabId = null) {
-  const senderChannel = senderTabId ? getTabChannel(senderTabId) : null
-  const channelStr = senderChannel || null
+// A sent line's emote vouches leave as ONE frame (`emotes:used`), never one per emote. The
+// server counts every frame of a connection against one budget and drops what is over it without
+// a word, so a line with many emotes spent the budget on vouches and the next join or send was lost.
+const EMOTE_VOUCHES_PER_LINE = 50 // as many names as the server reads from one frame
+
+// Returns success status. `emotes` is [{ emoteName, emoteHash }]; a name is vouched once.
+function broadcastEmotesUsage(emotes, senderTabId = null) {
+  const channelStr = (senderTabId ? getTabChannel(senderTabId) : null) || null
   if (!channelStr) return { success: false, reason: 'no_channel' }
   if (!isSocketOpen() || !isAuthenticated) {
     log(
-      ' ⚠️ Cannot broadcast emote - socket open:',
+      ' ⚠️ Cannot broadcast emotes - socket open:',
       isSocketOpen(),
       'authenticated:',
       isAuthenticated,
@@ -3216,24 +3220,23 @@ function broadcastEmoteUsage(emoteName, emoteHash, senderTabId = null) {
     }
   }
 
+  const seen = new Set()
+  const vouches = []
+  for (const e of Array.isArray(emotes) ? emotes : []) {
+    const name = e?.emoteName
+    const hash = e?.emoteHash
+    if (typeof name !== 'string' || !name || typeof hash !== 'string' || !hash || seen.has(name)) continue
+    seen.add(name)
+    vouches.push({ emoteName: name, emoteData: { hash } })
+    if (vouches.length >= EMOTE_VOUCHES_PER_LINE) break
+  }
+  if (!vouches.length) return { success: false, reason: 'no_emotes' }
+
   // Parse platform and channel from combined format
   const [platform, channel] = channelStr.split('/')
+  wsSend({ type: 'emotes:used', platform, channel, emotes: vouches })
 
-  log(' 📤 BROADCASTING EMOTE USAGE:', {
-    emoteName,
-    platform,
-    channel,
-  })
-
-  wsSend({
-    type: 'emote:used',
-    platform,
-    channel,
-    emoteName,
-    emoteData: emoteHash ? { hash: emoteHash } : undefined,
-  })
-
-  return { success: true }
+  return { success: true, sent: vouches.length }
 }
 
 // Add emote to your set (for global emotes clicked in chat) - returns success/failure

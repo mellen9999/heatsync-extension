@@ -1230,10 +1230,9 @@ async function handleMessage(message, sender, sendResponse) {
     }
     sendResponse({ ok: true })
     return true
-  } else if (message.type === 'emote_sent') {
-    // Content script detected user sent emote
-    log(' 💬 Content script detected emote sent:', message.emoteName)
-    const result = broadcastEmoteUsage(message.emoteName, message.emoteHash, sender.tab?.id)
+  } else if (message.type === 'emotes_sent') {
+    // Content script: the viewer sent a line holding these emotes (one message a line)
+    const result = broadcastEmotesUsage(message.emotes, sender.tab?.id)
     log(' 📤 Broadcast result:', result)
     sendResponse(result || { success: false, reason: 'unknown' })
     return true // Keep channel open for response

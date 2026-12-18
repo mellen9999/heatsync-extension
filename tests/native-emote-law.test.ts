@@ -255,7 +255,9 @@ test('content.js rows and sends go through the module, and it is built into the 
   expect(SRC).toContain('const told = hsNativeAnnounce(message, {')
   // the old send: one announce per saved emote whose name is anywhere in the line
   expect(SRC).not.toContain('emoteInventory.forEach((emote) => {\n            const regex = createEmoteRegex(emote.name)')
-  expect(SRC.match(/type: 'emote_sent'/g)?.length).toBe(1)
+  // one message for the line, outside the loop: the background sends one frame for all of it
+  expect(SRC.match(/type: 'emotes_sent'/g)?.length).toBe(1)
+  expect(SRC).not.toContain("type: 'emote_sent'")
   // the viewer's saved emotes are in no map another sender's row reads
   expect(SRC).toContain('cachedNonInventoryEmotes = new Map([...cachedGlobalEmotes, ...cachedRoomEmotes])')
   expect(SRC).toContain(

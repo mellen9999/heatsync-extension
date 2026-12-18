@@ -12,7 +12,7 @@
  *   d. her Solo, which the channel has not -> her Solo             (the sender's own, below the room)
  *   e. her app says she PICKED her W       -> her W on that line; her earlier line keeps the channel's
  *   f. a row that beat its pick here       -> redrawn with the pick when it lands
- *   g. you type "W Mine" in the site's box -> the room is told Mine only, never your saved W
+ *   g. you type "W Mine Also" in the site's box -> the room is told Mine and Also in ONE message, never your saved W
  *   h. the streamer's own heatsync emote   -> draws, and leads a 7tv emote of its name
  *   j. `W w! W`, `W ffzX W`, `w! then W`   -> the emote after, the emote before, and a word left alone
  *   k. `w! <twitch emote>`, `<twitch emote> ffzX` -> twitch's own emote changes and the word leaves the line
@@ -111,6 +111,7 @@ try {
       emote_inventory: [
         { name: 'W', url: u.W_inv, source: 'heatsync', hash: 'invhash' },
         { name: 'Mine', url: u.Mine_inv, source: 'heatsync', hash: 'minehash' },
+        { name: 'Also', url: u.Mine_inv, source: 'heatsync', hash: 'alsohash' },
       ],
     })
   }, Object.fromEntries(['W_global', 'W_inv', 'Mine_inv', 'W_bttv', 'W_7tv', 'W_ffz'].map((n) => [n, E(n)])))
@@ -302,21 +303,22 @@ try {
   const ff = await imgOf('zeta')
   check(before.src.includes('W_ffz') && ff.src.includes('W_dave'), `f. a row that beat its pick is redrawn with it (before ${before.src || 'nothing'}, after ${ff.src || 'nothing'})`)
 
-  // g. the viewer types into the site's own box: W is the channel's (told to nobody), Mine is
-  // theirs and the channel has none (told). The old send told the room about both.
+  // g. the viewer types into the site's own box: W is the channel's (told to nobody), Mine and Also
+  // are theirs and the channel has neither (told, in one message for the line: the worker sends one
+  // frame however many emotes a line holds). The old send told the room about W too, a frame an emote.
   await sw.evaluate(() => {
     // @ts-ignore — service worker globals
     globalThis.__told = []
     // @ts-ignore
-    broadcastEmoteUsage = (name: string, hash: string) => (globalThis.__told.push(`${name}=${hash}`), { success: true })
+    broadcastEmotesUsage = (emotes: { emoteName: string; emoteHash: string }[]) => (globalThis.__told.push(emotes.map((e) => `${e.emoteName}=${e.emoteHash}`)), { success: true })
   })
   await p.click('#box')
-  await p.keyboard.type('W Mine hi W')
+  await p.keyboard.type('W Mine hi W Also Mine')
   await p.keyboard.press('Enter')
   await p.waitForTimeout(800)
   // @ts-ignore — service worker globals
-  const told: string[] = await sw.evaluate(() => globalThis.__told)
-  check(JSON.stringify(told) === JSON.stringify(['Mine=minehash']), `g. typing "W Mine hi W" tells the room about Mine only (told: ${JSON.stringify(told)})`)
+  const told: string[][] = await sw.evaluate(() => globalThis.__told)
+  check(JSON.stringify(told) === JSON.stringify([['Mine=minehash', 'Also=alsohash']]), `g. typing "W Mine hi W Also Mine" tells the room about Mine and Also, in one message (told: ${JSON.stringify(told)})`)
 
   const rc = async (word: string, tag: string) => {
     await p.evaluate(([w, t]: string[]) => {

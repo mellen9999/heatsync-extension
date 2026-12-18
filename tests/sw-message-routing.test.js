@@ -146,6 +146,80 @@ describe('mute_user / unmute_user', () => {
   })
 })
 
+describe('emotes_sent (a sent line tells the room its emotes)', () => {
+  const line = (n) => Array.from({ length: n }, (_, i) => ({ emoteName: `e${i}`, emoteHash: `h${i}` }))
+
+  async function inRoom() {
+    const sw = await boot()
+    const ws = sw.socket()
+    ws.receive({ type: 'authenticated', userId: 1 })
+    await sw.advance(5000) // the connect burst drains at 80ms a frame
+    sw.eval("tabChannels.set(7, { channel: 'twitch/kripp', channelOwner: null })")
+    return { sw, ws, before: ws.frames.length }
+  }
+
+  test('a line with many emotes leaves as ONE frame, a repeated name once', async () => {
+    const { sw, ws, before } = await inRoom()
+    const emotes = [...line(3), { emoteName: 'e1', emoteHash: 'other' }]
+    expect(await sw.send({ type: 'emotes_sent', emotes }, twitchTab)).toEqual({ success: true, sent: 3 })
+    await sw.advance(5000)
+    expect(ws.frames.slice(before)).toEqual([
+      {
+        type: 'emotes:used',
+        platform: 'twitch',
+        channel: 'kripp',
+        emotes: [
+          { emoteName: 'e0', emoteData: { hash: 'h0' } },
+          { emoteName: 'e1', emoteData: { hash: 'h1' } },
+          { emoteName: 'e2', emoteData: { hash: 'h2' } },
+        ],
+      },
+    ])
+  })
+
+  test('past fifty names the rest are left out: still one frame, never a second', async () => {
+    const { sw, ws, before } = await inRoom()
+    expect(await sw.send({ type: 'emotes_sent', emotes: line(80) }, twitchTab)).toEqual({ success: true, sent: 50 })
+    await sw.advance(5000)
+    const frames = ws.frames.slice(before)
+    expect(frames.length).toBe(1)
+    expect(frames[0].emotes.length).toBe(50)
+    expect(frames[0].emotes[49]).toEqual({ emoteName: 'e49', emoteData: { hash: 'h49' } })
+  })
+
+  test('nothing usable in the message: no frame, and the answer says so', async () => {
+    const { sw, ws, before } = await inRoom()
+    const junk = [
+      null,
+      7,
+      {},
+      { emoteName: 'nohash' },
+      { emoteName: '', emoteHash: 'h' },
+      { emoteName: 5, emoteHash: 'h' },
+    ]
+    for (const emotes of [junk, [], undefined, 'e0']) {
+      expect(await sw.send({ type: 'emotes_sent', emotes }, twitchTab)).toEqual({ success: false, reason: 'no_emotes' })
+    }
+    await sw.advance(5000)
+    expect(ws.frames.slice(before)).toEqual([])
+  })
+
+  test('a tab with no room, or a socket not signed in yet, sends nothing', async () => {
+    const sw = await boot()
+    const ws = sw.socket()
+    await sw.advance(5000)
+    const before = ws.frames.length
+    expect(await sw.send({ type: 'emotes_sent', emotes: line(2) }, twitchTab)).toEqual({
+      success: false,
+      reason: 'no_channel',
+    })
+    sw.eval("tabChannels.set(7, { channel: 'twitch/kripp', channelOwner: null })")
+    expect((await sw.send({ type: 'emotes_sent', emotes: line(2) }, twitchTab)).reason).toBe('not_ready')
+    await sw.advance(5000)
+    expect(ws.frames.slice(before).filter((f) => f.type === 'emotes:used' || f.type === 'emote:used')).toEqual([])
+  })
+})
+
 describe('ws_send (the only way a page talks to the server socket)', () => {
   test('an allowed frame reaches the socket', async () => {
     const sw = await boot()

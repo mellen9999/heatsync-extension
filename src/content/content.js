@@ -9553,16 +9553,16 @@
             globals: cachedGlobalEmotes,
           })
           nativeDraftPicks.clear()
+          const vouches = []
           for (const { name, emote } of told) {
             if (!emote.hash) continue
             // our own row draws it at once: the room's answer comes back a beat after the row
             if (me) _holdBroadcast(`${me}:${name}`, emote)
-            // Notify background script to broadcast
-            safeSendMessage({
-              type: 'emote_sent',
-              emoteName: name,
-              emoteHash: emote.hash,
-            })
+            vouches.push({ emoteName: name, emoteHash: emote.hash })
+          }
+          // one message for the whole line: the background sends one frame however many emotes it holds
+          if (vouches.length) {
+            safeSendMessage({ type: 'emotes_sent', emotes: vouches })
               .then((response) => {
                 if (!response?.success) warn(' ⚠️ Emote broadcast FAILED:', response)
               })

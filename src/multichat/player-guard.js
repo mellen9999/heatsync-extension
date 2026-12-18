@@ -122,6 +122,13 @@ function disengage(reason) {
         el.style.removeProperty(p)
       }
     }
+    // Kick: what chat-position sized is #injected-channel-player and the node around it (it marks them), not
+    // the nearest div of the <video>; those kept our inline sizes through the release.
+    for (const n of document.querySelectorAll?.('[data-_hs-c-kick-sized]') ?? []) {
+      for (const p of ['width', 'height', 'max-width', 'max-height', 'min-height', 'aspect-ratio'])
+        n.style.removeProperty(p)
+      delete n.dataset._hsCKickSized
+    }
     // Loud on purpose: a silent bail-out would hide the underlying race, and
     // this is the breadcrumb a bug report needs.
     log('player-guard: released player geometry —', reason)

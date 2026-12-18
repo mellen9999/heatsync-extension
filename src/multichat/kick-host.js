@@ -424,7 +424,17 @@ function armKickHostWatch(c) {
 // #channel-chatroom region doesn't take it down, refresh the no-channel
 // class for the new URL, and reparent into a freshly-mounted #channel-
 // chatroom once it appears (channel pages).
+/** A new page: the player guard's bail-out was for the last one. Put our layout back if it had let go. */
+function letGoOfKickPlayerGuard() {
+  const had = playerGuardDisengaged()
+  resetPlayerGuard()
+  if (had) applyPlatformPositionOverrides()
+}
+
 function softKickNav(prevLiveCh) {
+  try {
+    letGoOfKickPlayerGuard()
+  } catch (_) {}
   try {
     rearmKickTopNav()
   } catch (_) {}

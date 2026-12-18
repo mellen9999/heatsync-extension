@@ -152,6 +152,79 @@ describe('ack:channels after a drop', () => {
     expect(acks(second)[0].channels).toEqual([{ channel: 'twitch/owner', lastSeq: 2 }])
   })
 
+  /** the room is quiet this long, the socket kept alive */
+  const quiet = async (sw, ws, ms) => {
+    for (let t = 0; t < ms; t += 20_000) {
+      ws.receive({ type: 'pong' })
+      await sw.advance(20_000)
+    }
+  }
+
+  test('the numbers may start again 29 minutes after the last frame (the server keeps them a little under half an hour): drawn', async () => {
+    const sw = await boot()
+    const first = await sw.connect()
+    await join(sw, 'twitch', 'owner')
+    await sw.advance(1_000)
+    for (let i = 1; i <= 5; i++) first.receive(origin('twitch/owner', i, `old${i}`))
+    await quiet(sw, first, 29 * 60_000 + 20_000)
+    first.receive(origin('twitch/owner', 1, 'fresh1'))
+    first.receive(origin('twitch/owner', 2, 'fresh2'))
+    expect((await drawn(sw)).slice(5)).toEqual(['fresh1', 'fresh2'])
+  })
+
+  test("a number far below the room's newest is a restart: the room starts over, and a rejoin asks from the new number", async () => {
+    const sw = await boot()
+    const first = await sw.connect()
+    await join(sw, 'twitch', 'owner')
+    await sw.advance(1_000)
+    for (let i = 4000; i < 4003; i++) first.receive(origin('twitch/owner', i, `old${i}`))
+    first.receive(origin('twitch/owner', 1, 'fresh1')) // a flushed counter
+    first.receive(origin('twitch/owner', 2, 'fresh2'))
+    first.receive(origin('twitch/owner', 2, 'fresh2')) // a replay of it is still held
+    expect((await drawn(sw)).slice(3)).toEqual(['fresh1', 'fresh2'])
+    const second = await dropAndReturn(sw)
+    expect(acks(second)[0].channels).toEqual([{ channel: 'twitch/owner', lastSeq: 2 }])
+  })
+
+  test('a number the room drew a minute ago is not a replay any more: a restart with a small number is drawn', async () => {
+    const sw = await boot()
+    const first = await sw.connect()
+    await join(sw, 'twitch', 'owner')
+    await sw.advance(1_000)
+    for (let i = 1; i <= 3; i++) first.receive(origin('twitch/owner', i, `old${i}`))
+    first.receive(origin('twitch/owner', 2, 'burst')) // inside the minute: a replay
+    await quiet(sw, first, 2 * 60_000)
+    first.receive(origin('twitch/owner', 1, 'again1'))
+    first.receive(origin('twitch/owner', 2, 'again2'))
+    expect((await drawn(sw)).slice(3)).toEqual(['again1', 'again2'])
+  })
+
+  test('two workers numbering one room from 1: a number seen in the last minute is held back, after that it is drawn', async () => {
+    const sw = await boot()
+    const first = await sw.connect()
+    await join(sw, 'twitch', 'owner')
+    await sw.advance(1_000)
+    // worker A says 1 2 3, worker B says 1 2 3: nothing tells the second set from replays but the number
+    for (const [k, n] of [
+      ['a1', 1],
+      ['a2', 2],
+      ['a3', 3],
+      ['b1', 1],
+      ['b2', 2],
+      ['b3', 3],
+    ])
+      first.receive(origin('twitch/owner', n, k))
+    await quiet(sw, first, 2 * 60_000)
+    for (const [k, n] of [
+      ['c3', 3],
+      ['d3', 3],
+      ['d5', 5],
+    ])
+      first.receive(origin('twitch/owner', n, k))
+    // what is lost is only a number's second sight inside a minute; the rest is drawn
+    expect(await drawn(sw)).toEqual(['a1', 'a2', 'a3', 'c3', 'd5'])
+  })
+
   test('frames with no number (account pushes) are never held back', async () => {
     const sw = await boot()
     const first = await sw.connect()

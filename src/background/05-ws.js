@@ -1647,9 +1647,17 @@ function ytAsk(url, channelId, first = false) {
 // an id (youtube, kick) fold it.
 const WS_SEQ_ROOMS = 200 // the server answers no more than this many rooms in one ack
 const WS_SEQ_WINDOW = 100
-const WS_SEQ_TTL_MS = 30 * 60 * 1000 // how long the server keeps a room's numbers: past it they start again
+// The server keeps a room's numbers 30 minutes from its last refresh, and refreshes at most once a minute, so
+// they can start again 29 minutes after the room's last frame: ours are kept a good deal shorter.
+const WS_SEQ_TTL_MS = 25 * 60 * 1000
+// A replay is a number seen again in the seconds after a reconnect. A number seen longer ago than this is the
+// room's numbers starting over (a flushed counter, two workers each counting from 1), not a replay.
+const WS_SEQ_DUP_MS = 60 * 1000
+// Workers hand a room's numbers out in blocks of 100 and a room can be fanned by several, so numbers arrive a
+// few blocks out of order. A number this far below the room's newest is a restart, not a straggler.
+const WS_SEQ_RESTART_GAP = 1000
 const wsSeqMark = new Map() // room → { seq, at } (least recently moved first)
-const wsSeqSeen = new Map() // room → Set of the last numbers seen
+const wsSeqSeen = new Map() // room → Map of the last numbers seen → when
 let wsSeqSaveTimer = null
 let wsSeqLoaded = null
 
@@ -1690,16 +1698,19 @@ function wsSeqNote(msg) {
   if (!Number.isSafeInteger(seq) || seq < 1 || typeof room !== 'string' || !room || room.length > 80) return false
   const now = Date.now()
   const mark = wsSeqMark.get(room)
-  // the room's numbers started over (nothing was sent to it for a half hour): the old window means nothing
-  if (mark && seq <= mark.seq && now - mark.at > WS_SEQ_TTL_MS) {
+  // the room's numbers started over (nothing was sent to it for a while, or the counter was flushed): the old
+  // window means nothing
+  if (mark && seq <= mark.seq && (now - mark.at > WS_SEQ_TTL_MS || seq < mark.seq - WS_SEQ_RESTART_GAP)) {
     wsSeqSeen.delete(room)
     wsSeqMark.delete(room)
   }
   let seen = wsSeqSeen.get(room)
-  if (seen?.has(seq)) return true
-  if (!seen) wsSeqSeen.set(room, (seen = new Set()))
-  seen.add(seq)
-  if (seen.size > WS_SEQ_WINDOW) seen.delete(seen.values().next().value)
+  const was = seen?.get(seq)
+  if (was !== undefined && now - was <= WS_SEQ_DUP_MS) return true
+  if (!seen) wsSeqSeen.set(room, (seen = new Map()))
+  seen.delete(seq)
+  seen.set(seq, now)
+  if (seen.size > WS_SEQ_WINDOW) seen.delete(seen.keys().next().value)
   const cur = wsSeqMark.get(room)
   if (!cur || seq > cur.seq) {
     wsSeqMark.delete(room)

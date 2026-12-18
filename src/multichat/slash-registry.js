@@ -582,7 +582,7 @@ export function parseModeLength(arg, unit) {
  * The short names /set takes, one list for the site and the extension: a word, and the key it stands for in each
  * app (the settings differ in name, not in what they do). The key itself, in any case, always works too, and
  * the extension's own one-word aliases keep working; this list is what makes a word typed in one app land in the other.
- * A setting one app does not have is left off (avatars, link previews),, and so are the two switches that
+ * A setting one app does not have is left off (link previews), and so are the two switches that
  * join no shared list by name (each app keeps its own words for them).
  */
 export const SET_WORDS = {

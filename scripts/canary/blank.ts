@@ -1,8 +1,10 @@
 /**
- * A picture of a live page for a red canary leg must show the layout and none of the chat. The
- * lists that carry other people's words (the extension's panel rows, each host's own chat) are
- * hidden with `visibility`, which keeps every box where it was, and the picture is taken only
- * after the page itself says they are hidden. If it cannot say so, there is no picture.
+ * A picture of a live page for a red canary leg must show the layout and none of the words. Whatever
+ * can carry other people's words is hidden with `visibility`, which keeps every box where it was:
+ * all of the extension's panel (its rows, pinned line, event lines, reply and quote marks, toasts),
+ * each host's own chat, and the stream's video (many streamers draw their chat on it). The panel's
+ * own box stays, with an outline, so the layout still shows. The picture is taken only after the
+ * page itself says all of it is hidden. If it cannot say so, there is no picture.
  */
 
 /** the extension's rows and each host's own chat, by what each page calls them */
@@ -20,20 +22,29 @@ export const CHAT = [
   'ytd-live-chat-frame',
   'iframe#chatframe',
   'yt-live-chat-item-list-renderer',
+  // the stream itself
+  'video',
+  // everything else the extension draws outside its panel's box: event layers, toasts, popovers
+  '[class*="hs-notif"]',
+  '[id^="hs-"]:not(#hs-mc-container)',
 ]
+
+/** the panel: its box stays (outlined), everything inside it is hidden */
+const PANEL = '#hs-mc-container'
+const all = (sels: string[]) => sels.flatMap((x) => [x, `${x} *`]).concat(`${PANEL} *`).join(',')
 
 const STYLE_ID = 'hs-canary-blank'
 
 export async function blankChat(p: any) {
   await p
     .evaluate(
-      ({ sels, id }) => {
+      ({ all, panel, id }) => {
         const st = document.createElement('style')
         st.id = id
-        st.textContent = `${sels.flatMap((x) => [x, `${x} *`]).join(',')}{visibility:hidden !important}`
+        st.textContent = `${all}{visibility:hidden !important}${panel}{outline:2px solid #fff !important;outline-offset:-2px}`
         document.documentElement.appendChild(st)
       },
-      { sels: CHAT, id: STYLE_ID },
+      { all: all(CHAT), panel: PANEL, id: STYLE_ID },
     )
     .catch(() => {})
 }
@@ -42,12 +53,12 @@ export async function blankChat(p: any) {
 export async function chatIsBlank(p: any): Promise<boolean> {
   return p
     .evaluate(
-      ({ sels, id }) => {
+      ({ all, id }) => {
         if (!document.getElementById(id)) return false
-        for (const el of document.querySelectorAll(sels.flatMap((x) => [x, `${x} *`]).join(','))) if (getComputedStyle(el).visibility !== 'hidden') return false
+        for (const el of document.querySelectorAll(all)) if (getComputedStyle(el).visibility !== 'hidden') return false
         return true
       },
-      { sels: CHAT, id: STYLE_ID },
+      { all: all(CHAT), id: STYLE_ID },
     )
     .catch(() => false)
 }

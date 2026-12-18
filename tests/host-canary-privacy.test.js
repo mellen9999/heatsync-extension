@@ -137,6 +137,50 @@ describe('a picture of a red page', () => {
     w.happyDOM.close()
   })
 
+  test("the whole panel, its pinned line, event lines, toasts, reply marks and the stream's video are hidden; the panel's box stays outlined", async () => {
+    const { w, p } = page()
+    w.document.body.innerHTML +=
+      '<div id="hs-mc-container"><div id="hs-mc-pinbar"><b>name</b> pinned words</div>' +
+      '<div id="hs-mc-statusbar"><div id="hs-notif-layer-statusbar" class="hs-notif-layer"><span>sub line</span></div></div>' +
+      '<div class="hs-mc-reply-ctx">replying to name</div><div id="hs-mc-composer">type here</div></div>' +
+      '<div class="hs-notif-toast-text hs-notif-toast-info">toast words</div>' +
+      '<div id="hs-mc-reply-stack"><span>quoted words</span></div>' +
+      '<video id="v"></video>'
+    await blankChat(p)
+    expect(await chatIsBlank(p)).toBe(true)
+    for (const sel of [
+      '#hs-mc-pinbar',
+      '#hs-mc-pinbar b',
+      '#hs-notif-layer-statusbar span',
+      '.hs-mc-reply-ctx',
+      '#hs-mc-composer',
+      '.hs-notif-toast-text',
+      '#hs-mc-reply-stack span',
+      '#v',
+    ]) {
+      expect(w.getComputedStyle(w.document.querySelector(sel)).visibility, sel).toBe('hidden')
+    }
+    // the panel's own box stays, outlined, so the layout still shows
+    const box = w.document.getElementById('hs-mc-container')
+    expect(w.getComputedStyle(box).visibility).not.toBe('hidden')
+    expect(w.document.getElementById('hs-canary-blank').textContent).toContain('#hs-mc-container{outline:')
+    w.happyDOM.close()
+  })
+
+  test('the check says "not blank" when one of those is still showing (the old list said blank)', async () => {
+    const { w, p } = page()
+    w.document.body.innerHTML += '<div id="hs-mc-container"><div id="hs-mc-pinbar">pinned words</div></div><video id="v"></video>'
+    await blankChat(p)
+    expect(await chatIsBlank(p)).toBe(true)
+    // a pinned line that forces itself visible: only a check that looks at it can notice
+    w.document.getElementById('hs-mc-pinbar').setAttribute('style', 'visibility:visible !important')
+    expect(await chatIsBlank(p)).toBe(false)
+    w.document.getElementById('hs-mc-pinbar').removeAttribute('style')
+    w.document.getElementById('v').setAttribute('style', 'visibility:visible !important')
+    expect(await chatIsBlank(p)).toBe(false)
+    w.happyDOM.close()
+  })
+
   test('the list covers the extension, kick, twitch and youtube', () => {
     for (const s of ['#hs-mc-messages', '.hs-mc-msg', '#chatroom-messages', '.stream-chat', 'iframe#chatframe'])
       expect(CHAT).toContain(s)

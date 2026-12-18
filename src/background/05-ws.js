@@ -2688,7 +2688,7 @@ function handleWSMessage(msg) {
           username: msg.username,
           months: msg.months,
           gifter: msg.gifter,
-          giftees: msg.giftees,
+          giftees: giftNames(msg.giftees, 50),
           message: msg.message,
         })
         break

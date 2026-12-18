@@ -2008,19 +2008,31 @@ function _kpHandleSubEvent(d) {
   })
 }
 
+// The names of a gifted-sub frame (the server's, or kick's own socket), as the worker lets them on: strings
+// only (or an object's username), each cut to the 50 characters the line draws, at most `keep` of them, and
+// no more than a thousand entries looked at, whatever the frame holds.
+function giftNames(v, keep) {
+  const out = []
+  if (!Array.isArray(v)) return out
+  for (let i = 0; i < v.length && i < 1000 && out.length < keep; i++) {
+    const g = typeof v[i] === 'string' ? v[i] : v[i]?.username
+    if (typeof g === 'string' && g) out.push(g.slice(0, 50))
+  }
+  return out
+}
+
 function _kpHandleGiftSubEvent(d) {
   const ev = _kpEventParse(d)
   const slug = ev && _kpEventSlug(d)
   if (!slug) return
   const gifter = ev.gifter_username || ev.gifter?.username || 'anonymous'
   const names = ev.gifted_usernames || ev.usernames || ev.giftees
-  const giftees = Array.isArray(names)
-    ? names.map((g) => (typeof g === 'string' ? g : g?.username)).filter(Boolean)
-    : []
+  const all = giftNames(names, 1000)
+  const giftees = all.slice(0, 50)
   // Count from the giftee list, never from a field we haven't seen — a gift
   // event we can't size is worth dropping (and counting) rather than
   // announcing "gifted 0 subs".
-  const count = giftees.length
+  const count = all.length
   if (!count) {
     _kpEventStats.dropped++
     return

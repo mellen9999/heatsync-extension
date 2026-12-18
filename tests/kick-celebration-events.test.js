@@ -37,6 +37,7 @@ function makeBg() {
     const sent = []
     function broadcastToTabs(m) { sent.push(m) }
     function _kpSlugForChatroom(id) { return id === 1279951 ? 'chessbrah' : null }
+    ${extractFn(BG, 'giftNames')}
     ${extractFn(BG, '_kpEventParse')}
     ${extractFn(BG, '_kpEventSlug')}
     ${extractFn(BG, '_kpHandleSubEvent')}
@@ -375,5 +376,27 @@ describe('a new sub from both transports draws once', () => {
     expect(kickSubKey(g)).not.toBe(kickSubKey({ ...g, giftees: ['a'] }))
     expect(kickSubKey({ ...tap, username: 'Cy' })).not.toBe(kickSubKey(tap))
     expect(kickSubKey({ ...tap, months: 9 })).not.toBe(kickSubKey(tap))
+  })
+})
+
+describe('gift names are bounded where they enter (kick tap)', () => {
+  test('ten thousand names: at most 50 kept, each cut to 50 characters; the count is of what was read', () => {
+    const bg = makeBg()
+    bg._kpHandleGiftSubEvent(
+      frame({ gifter_username: 'Big', gifted_usernames: Array.from({ length: 10_000 }, (_, i) => `n${i}`) }),
+    )
+    expect(bg.sent[0].giftees).toHaveLength(50)
+    expect(bg.sent[0].message.length).toBeLessThan(60)
+  })
+
+  test('a megabyte name is cut; numbers, nulls and objects without a name are not names', () => {
+    const bg = makeBg()
+    bg._kpHandleGiftSubEvent(
+      frame({
+        gifter_username: 'Big',
+        gifted_usernames: ['x'.repeat(1_000_000), 5, null, {}, { username: 7 }, '', 'ok'],
+      }),
+    )
+    expect(bg.sent[0].giftees).toEqual(['x'.repeat(50), 'ok'])
   })
 })

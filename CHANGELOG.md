@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.218] — 2026-12-18
+
+### fixed
+- **an emote picture that failed to load comes back** — one failed load left the emote's name standing in its place for good. the picture is asked for again when the network returns, when the tab is looked at again, and on a slow clock that gives up, in chat rows and on the logs page.
+
+### changed
+- **the message menu is quicker to scan** — each action word is bold in its own colour: reply blue, mention purple, copy green, open cyan, mod actions yellow, delete and ban red, the rest white. a name inside a row stays dim, and the row under the pointer is the usual white plate. your own dm's delete menu and the small menu on the host page's own chat wear the same colours, and so does every other heatsync app.
+
 ## [1.7.217] — 2026-12-17
 
 ### fixed

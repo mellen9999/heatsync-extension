@@ -188,3 +188,76 @@ async function cmMountControls(grid, status, channel) {
   })
   return true
 }
+
+// kick's modes cell for a mod (or the broadcaster): the same four rows twitch's draws, as on/off toggles. Kick takes
+// booleans only (its slow interval and followers minutes cannot be set from here), so there are no number boxes.
+// Drawn from kick's channel record when the pane opened; each toggle is shown only once kick's own answer to the
+// change confirmed it (setKickChatMode reads it back), never on a guess. A person who is not a mod, or a room whose
+// modes were unreadable, keeps the read-only rows: there is never a button that cannot work.
+const CM_KICK_ROWS = [
+  { cmd: 'emoteonly', label: 'mc_cm_emote', key: 'emote' },
+  { cmd: 'followers', label: 'mc_cm_follower', key: 'followers', off: -1, on: 0 },
+  { cmd: 'subscribers', label: 'mc_cm_sub', key: 'subs' },
+  { cmd: 'slow', label: 'mc_cm_slow', key: 'slow', off: 0, on: 1 },
+]
+
+async function cmMountKickControls(panel, grid, slug, modes) {
+  if (!modes || !(await isKickModFor(slug)) || !grid.isConnected) return false
+  const status = cmEl('div', 'hs-mc-status-note hs-cm-status')
+  status.setAttribute('role', 'status')
+  status.hidden = true
+  panel.appendChild(status)
+  const state = { ...modes }
+  let busy = false
+  const render = () => {
+    grid.replaceChildren(
+      ...CM_KICK_ROWS.map((r) => {
+        const on = !!state[r.key]
+        // the minutes / seconds kick's record carried, while they still hold
+        const detail = !on
+          ? ''
+          : r.cmd === 'followers' && state.followMins > 0
+            ? ` (${state.followMins} ${t('mc_cm_min')})`
+            : r.cmd === 'slow' && state.slowSecs > 0
+              ? ` (${state.slowSecs}${t('mc_cm_secs')})`
+              : ''
+        const row = cmEl('div', 'hs-mc-status-row hs-cm-row')
+        row.dataset.mode = r.cmd
+        const tog = cmEl(
+          'button',
+          `hs-mc-status-val hs-cm-tog ${on ? 'on' : 'off'}`,
+          `${t(on ? 'mc_cm_on' : 'mc_cm_off')}${detail}`,
+        )
+        tog.type = 'button'
+        tog.setAttribute('aria-pressed', on ? 'true' : 'false')
+        tog.addEventListener('click', async () => {
+          if (busy) return
+          busy = true
+          grid.classList.add('hs-cm-busy')
+          const value = r.on === undefined ? !on : on ? r.off : r.on
+          const out = await setKickChatMode(slug, r.cmd, value)
+          busy = false
+          grid.classList.remove('hs-cm-busy')
+          if (!grid.isConnected) return
+          if (!out?.ok) {
+            status.textContent = t('mc_input_mode_failed', [t(r.label), out?.error || '?'])
+            status.classList.add('hs-cm-bad')
+            status.hidden = false
+            return
+          }
+          status.hidden = true
+          state[r.key] = !on
+          // kick picks the interval and the minutes itself: what the record said no longer holds
+          state.slowSecs = state.followMins = 0
+          render()
+        })
+        const ctl = cmEl('span', 'hs-cm-ctl')
+        ctl.append(tog)
+        row.append(cmEl('span', 'hs-mc-status-key', t(r.label)), ctl)
+        return row
+      }),
+    )
+  }
+  render()
+  return true
+}

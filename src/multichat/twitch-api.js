@@ -2315,6 +2315,8 @@ async function buildKickStatusPanel(slug, totalViewers) {
     grid.appendChild(empty)
   }
   panel.appendChild(grid)
+  // a kick mod (or the broadcaster) gets the same rows as toggles
+  if (typeof cmMountKickControls === 'function') cmMountKickControls(panel, grid, ch, m).catch(() => {})
   return panel
 }
 

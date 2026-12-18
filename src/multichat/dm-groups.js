@@ -13,10 +13,14 @@ const DM_GROUP_HISTORY_GROUPS = 10
 const DM_GROUP_HISTORY_LINES = 30
 const DM_TYPING_OUT_MS = 3000
 const DM_GROUP_KEY = 'hsg:'
+const DM_LIST_EVERY_MS = 30 * 1000 // a thread update re-reads the list no more often than this
+const DM_LIST_RETRY_MS = 60 * 1000 // and after a failed read, no sooner than this
 
 /** @type {Map<string, {id: string, group: boolean, name: string, members: {id: string, name: string}[], unread: number, at: number}>} */
 const dmThreads = new Map()
 let dmThreadsLoading = null
+let dmListAt = 0
+let dmListRetryAt = 0
 let dmTypingAt = 0
 const dmGroupText = (v, n) =>
   String(v ?? '')
@@ -83,6 +87,24 @@ function dmGroupRowOf(m, th) {
   }
 }
 
+/** the list answered: it is the threads now, and each group is a conversation of the whispers tab; returns the groups, newest first */
+function dmThreadsApply(data) {
+  dmThreads.clear()
+  for (const th of dmThreadsClean(data)) dmThreads.set(th.id, th)
+  const groups = [...dmThreads.values()].filter((th) => th.group).sort((a, b) => b.at - a.at)
+  for (const th of groups) {
+    whisperUsersSet(dmGroupKey(th.id), {
+      platform: 'heatsync',
+      userId: th.id,
+      displayName: th.name,
+      color: '',
+      group: true,
+    })
+  }
+  dmListAt = Date.now()
+  return groups
+}
+
 /** read the thread list; the groups become conversations of the whispers tab, with their last lines */
 async function dmGroupsLoad() {
   if (!hsAuthToken) return false
@@ -90,22 +112,15 @@ async function dmGroupsLoad() {
   dmThreadsLoading = (async () => {
     try {
       const r = await apiFetch('/api/dm/threads')
-      if (!r?.ok) return false
-      dmThreads.clear()
-      for (const th of dmThreadsClean(r.data)) dmThreads.set(th.id, th)
-      const groups = [...dmThreads.values()].filter((th) => th.group).sort((a, b) => b.at - a.at)
-      for (const th of groups) {
-        whisperUsersSet(dmGroupKey(th.id), {
-          platform: 'heatsync',
-          userId: th.id,
-          displayName: th.name,
-          color: '',
-          group: true,
-        })
+      if (!r?.ok) {
+        dmListRetryAt = Date.now() + DM_LIST_RETRY_MS
+        return false
       }
+      const groups = dmThreadsApply(r.data)
       await Promise.all(groups.slice(0, DM_GROUP_HISTORY_GROUPS).map(dmGroupHistory))
       return true
     } catch (e) {
+      dmListRetryAt = Date.now() + DM_LIST_RETRY_MS
       log('[dm-groups] list failed:', e?.message || e)
       return false
     } finally {
@@ -113,6 +128,32 @@ async function dmGroupsLoad() {
     }
   })()
   return dmThreadsLoading
+}
+
+/** a thread moved (dm:thread-update names it): the list again, but no more than every 30s and not for a while after a
+ * failed read, and only the named thread's lines when it is a group this panel had not met; never the ten histories */
+async function dmGroupsThreadMoved(threadId) {
+  const id = dmGroupText(threadId, 20)
+  if (!hsAuthToken || !/^\d+$/.test(id) || dmThreadsLoading) return false
+  const now = Date.now()
+  if (now < dmListRetryAt || now - dmListAt < DM_LIST_EVERY_MS) return false
+  dmListAt = now
+  try {
+    const r = await apiFetch('/api/dm/threads')
+    if (!r?.ok) {
+      dmListRetryAt = Date.now() + DM_LIST_RETRY_MS
+      return false
+    }
+    const met = dmThreads.has(id)
+    dmThreadsApply(r.data)
+    const th = dmThreads.get(id)
+    if (!met && th?.group) await dmGroupHistory(th)
+    return true
+  } catch (e) {
+    dmListRetryAt = Date.now() + DM_LIST_RETRY_MS
+    log('[dm-groups] thread read failed:', e?.message || e)
+    return false
+  }
 }
 
 async function dmGroupHistory(th) {

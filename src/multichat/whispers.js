@@ -539,13 +539,17 @@ function handleDmThreadMessage(data) {
   handleIncomingDm(data)
 }
 
-// A thread moved. The list we hold may be stale (a missed frame, a thread we
-// never fetched): forget the load latch so the next whispers render re-asks
-// /api/dm, and if the tab is open do that now — debounced, because a message
-// sends dm:message AND dm:thread-update back to back.
+// A thread moved (the frame names it): the group list is asked again at most every 30s, and only the named thread's
+// lines are read when it is new (dm-groups.js); the 1:1 list is not read again, a line of it comes in its own frame and
+// a missed one is the socket-gap catch-up below. The open tab redraws, debounced, because a message sends dm:message
+// AND dm:thread-update back to back.
 let _dmThreadRefreshTimer = null
-function handleDmThreadUpdate() {
-  whisperDmsLoaded = false
+function handleDmThreadUpdate(threadId) {
+  dmGroupsThreadMoved(threadId)
+    .then((read) => {
+      if (read && currentTab === 'whispers') renderWhispersTab()
+    })
+    .catch(() => {})
   if (currentTab !== 'whispers') return
   clearTimeout(_dmThreadRefreshTimer)
   _dmThreadRefreshTimer = setTimeout(() => {

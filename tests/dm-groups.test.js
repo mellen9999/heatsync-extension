@@ -101,7 +101,7 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
   const api = new Function(
     ...names,
     'g',
-    `${SRC.replace(/lastWhisperKey/g, 'g.lastWhisperKey').replace(/armedReplyKey/g, 'g.armedReplyKey')}\nreturn { dmThreadsClean, dmGroupsLoad, dmGroupRoute, dmGroupSend, dmGroupHeads, dmGroupsMarkRead, dmThreadOfKey, dmGroupTyping, dmTypingOut, dmThreads }`,
+    `${SRC.replace(/lastWhisperKey/g, 'g.lastWhisperKey').replace(/armedReplyKey/g, 'g.armedReplyKey')}\nreturn { dmThreadsClean, dmGroupsLoad, dmGroupRoute, dmGroupSend, dmGroupHeads, dmGroupsMarkRead, dmGroupsThreadMoved, dmThreadOfKey, dmGroupTyping, dmTypingOut, dmThreads }`,
   )(...names.map((k) => g[k]), g)
   return { ...api, g, asked, calls, document, msgsEl }
 }
@@ -224,6 +224,76 @@ describe('a live line', () => {
     expect(a.g.whisperTimeline.find((m) => m.sendId === 's1').id).toBe('900')
     a.dmGroupRoute(frame({ from_user_id: '1', id: '901', content: 'from my phone' }))
     expect(a.g.whisperTimeline.at(-1)).toMatchObject({ text: 'from my phone', self: true, user: 'you' })
+  })
+})
+
+describe('a thread update', () => {
+  const realNow = Date.now
+  const at = (ms) => {
+    Date.now = () => ms
+  }
+  const reads = (a) => a.asked.filter((x) => x[0] === '/api/dm/threads').length
+  test('re-reads the list at most every 30s and never the histories of the groups it already has', async () => {
+    const a = load()
+    try {
+      at(1_000_000)
+      await a.dmGroupsLoad()
+      a.asked.length = 0
+      at(1_010_000)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false) // the load just read it
+      at(1_031_000)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(true)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false) // twice in a second: once
+      expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads'])
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('reads the lines of the thread it names only when that group is new to the panel', async () => {
+    const two = [th(), th({ id: 9, name: 'night shift' })]
+    let list = [th()]
+    const a = load({
+      answer: (p) =>
+        p === '/api/dm/threads' ? { ok: true, data: { threads: list } } : { ok: true, data: { messages: [msg()] } },
+    })
+    try {
+      at(2_000_000)
+      await a.dmGroupsLoad()
+      a.asked.length = 0
+      list = two
+      at(2_031_000)
+      await a.dmGroupsThreadMoved('9')
+      expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads', '/api/dm/threads/9/messages?limit=30'])
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('a failed read waits a minute before the next, and a bad id asks nothing', async () => {
+    let fail = true
+    const a = load({
+      answer: (p) =>
+        p === '/api/dm/threads'
+          ? fail
+            ? { ok: false, status: 429 }
+            : { ok: true, data: { threads: [th()] } }
+          : { ok: true, data: { messages: [] } },
+    })
+    try {
+      at(3_000_000)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(reads(a)).toBe(1)
+      fail = false
+      at(3_040_000) // past 30s, inside the failure's minute
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(reads(a)).toBe(1)
+      at(3_061_000)
+      expect(await a.dmGroupsThreadMoved('x/../1')).toBe(false)
+      expect(reads(a)).toBe(1)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(true)
+      expect(reads(a)).toBe(2)
+    } finally {
+      Date.now = realNow
+    }
   })
 })
 

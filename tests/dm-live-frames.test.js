@@ -81,7 +81,7 @@ describe('background wiring', () => {
 
 describe('whispers tab appliers', () => {
   function rig({ tab = 'whispers', self = '7' } = {}) {
-    const calls = { incoming: [], renders: 0 }
+    const calls = { incoming: [], renders: 0, moved: [] }
     const rows = []
     const el = {
       appendChild: (r) => rows.push(r),
@@ -105,6 +105,7 @@ describe('whispers tab appliers', () => {
        const handleIncomingDm = (d) => calls.incoming.push(d)
        const dmGroupRoute = () => false // no group threads known here: dm-group-lines.test.js holds the rest
        const dmGroupTyping = () => false
+       const dmGroupsThreadMoved = (id) => { calls.moved.push(id); return Promise.resolve(false) }
        const renderWhispersTab = () => { calls.renders++ }
        const WHISPER_TYPING_MS = 6000
        const { whisperUsers } = env
@@ -125,19 +126,20 @@ describe('whispers tab appliers', () => {
     r.fns.handleDmThreadMessage({ from_user_id: '7', content: 'mine' })
     expect(r.calls.incoming.map((d) => d.content)).toEqual(['x'])
   })
-  test('a thread update forgets the load latch and re-renders once, debounced', () => {
+  test('a thread update asks for that thread only, keeps the 1:1 latch, and re-renders once, debounced', () => {
     const r = rig()
-    r.fns.handleDmThreadUpdate()
-    r.fns.handleDmThreadUpdate()
-    expect(r.fns.loaded()).toBe(false)
+    r.fns.handleDmThreadUpdate('7')
+    r.fns.handleDmThreadUpdate('7')
+    expect(r.calls.moved).toEqual(['7', '7'])
+    expect(r.fns.loaded()).toBe(true) // the 1:1 list is not read again per frame
     expect(r.calls.renders).toBe(0)
     r.timers.at(-1).fn()
     expect(r.calls.renders).toBe(1)
   })
-  test('a thread update off the whispers tab only forgets the latch', () => {
+  test('a thread update off the whispers tab draws nothing', () => {
     const r = rig({ tab: 'chat' })
-    r.fns.handleDmThreadUpdate()
-    expect(r.fns.loaded()).toBe(false)
+    r.fns.handleDmThreadUpdate('7')
+    expect(r.calls.moved).toEqual(['7'])
     expect(r.timers).toHaveLength(0)
   })
   test('typing draws one self-clearing row for a known person, nothing for yourself or a stranger', () => {

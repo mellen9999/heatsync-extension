@@ -33,7 +33,7 @@ export const REGEX_LIMITS = {
   /** the largest repeat count, and at most this many digits written */
   count: 64,
   countDigits: 3,
-  /** states one rule may compile to, counted repeats written out: so at most 256 × 513 = 131,328 steps a run */
+  /** states one rule may compile to, counted repeats written out: with the line cap, what bounds a run */
   ruleStates: 256,
   /** states all of one person's regex rules together */
   personStates: 1024,
@@ -465,7 +465,7 @@ class Parser {
 
 const SIZE_CAP = REGEX_LIMITS.ruleStates + 1
 
-/** NFA states a node needs, saturating just above the cap so a nested count never builds a huge thing first */
+/** NFA states a node needs, saturating just above the cap so a deep count never builds a huge thing first */
 function sizeOf(n: Node): number {
   const cap = (x: number) => Math.min(x, SIZE_CAP)
   switch (n.t) {
@@ -543,7 +543,7 @@ class Builder {
     }
   }
 
-  /** one entry per set node: the copies of a counted repeat are the same node, so they share it */
+  /** one entry per set node, shared by every part of the pattern that uses it */
   private readonly setOf = new Map<Range[], number>()
 
   private setIndex(ranges: Range[], invert: boolean): number {

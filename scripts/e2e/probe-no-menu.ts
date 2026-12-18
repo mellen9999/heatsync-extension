@@ -50,8 +50,8 @@ try {
     }, true)
     // the end of the event: did any handler prevent the default?
     window.addEventListener('contextmenu', (e) => { if (s.cur) s.cur.prevented = e.defaultPrevented }, false)
-    // the menu entering and leaving the dom
-    new MutationObserver((ms) => {
+    // the menu entering and leaving the dom (the document has no root yet when an init script runs: wait for it)
+    const watchMenu = () => new MutationObserver((ms) => {
       for (const m of ms) {
         for (const n of m.addedNodes) if ((n as HTMLElement).id === 'hs-mc-msg-ctx' && s.cur) { s.cur.menuAdded = true; s.cur.addedAt = performance.now() }
         for (const n of m.removedNodes)
@@ -62,6 +62,8 @@ try {
           }
       }
     }).observe(document.documentElement, { childList: true, subtree: true })
+    if (document.documentElement) watchMenu()
+    else document.addEventListener('DOMContentLoaded', watchMenu, { once: true })
     const watch = setInterval(() => {
       const list = document.getElementById('hs-mc-messages')
       if (!list) return

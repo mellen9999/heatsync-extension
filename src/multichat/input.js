@@ -2422,11 +2422,11 @@ function initInput() {
         // right-clicking one keeps the native menu (cut/copy), never the
         // follow/block user menu (which would target yourself when you @self).
         if (userEl?.closest('#hs-mc-input')) return
-        // Right-clicking a real link/embed (not a username) → keep native menu.
+        // a posted link or media keeps the browser's menu; the row's own pictures open the row menu like the name does
         if (
           !userEl &&
           e.target.closest(
-            'a, img, video, iframe, .hs-feed-thread-link, .hs-quote-insert, .hs-post-link, .hs-feed-embed',
+            'a, img:not([class*="badge"]):not(.hs-mark-flair):not(.hs-mc-avatar):not(.hs-feed-avatar):not(.hs-mc-reward-img), video, iframe, .hs-feed-thread-link, .hs-quote-insert, .hs-post-link, .hs-feed-embed',
           )
         )
           return

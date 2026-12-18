@@ -30,8 +30,10 @@ function getKickMaxChatWidth() {
   return Math.max(MIN_CHAT_WIDTH, Math.min(MAX_CHAT_WIDTH, vw - sidebar - floor - tabStrip))
 }
 
-/** The sizes already read, put back after the panel guard forgot them. */
+/** The sizes put back after the panel guard forgot them: the bar is measured again (what it read while they were
+ * forgotten may be what broke the panel), then pushed. */
 function repushKickHostSizes() {
+  updateKickTopNavHeight()
   syncKickSidebarVar()
   document.documentElement.style.setProperty('--hs-kick-topnav-h', `${_kickTopNavH}px`)
 }

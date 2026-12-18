@@ -152,7 +152,8 @@ test('a later bad spell goes the same way: 3s, forget the sizes, 2s more, then g
   g.panelGuardTick(1000)
   g.panelGuardTick(4000) // clear
   boxNow(FINE)
-  g.panelGuardTick(5000) // healed
+  g.panelGuardTick(5000)
+  g.panelGuardTick(8000) // fine for 3s: the sizes are read again
   boxNow(BAD)
   g.panelGuardTick(600000)
   g.panelGuardTick(602999)
@@ -173,15 +174,19 @@ test('after a heal the host sizes are read again; the guard does not flap foreve
   expect(g.flags().off).toBe(true)
   boxNow(FINE)
   g.panelGuardTick(5000)
+  g.panelGuardTick(7999) // fine for 2.999s: not yet
+  expect(g.flags().off).toBe(true)
+  g.panelGuardTick(8000)
   expect(g.flags().off).toBe(false)
   expect(g.calls.repush).toEqual(['kick'])
   // the readers' sizes break it again: one more clear is allowed, and then the sizes stay forgotten
   boxNow(BAD)
-  g.panelGuardTick(6000)
-  g.panelGuardTick(9000) // clear
+  g.panelGuardTick(9000)
+  g.panelGuardTick(12000) // clear
   expect(g.flags().off).toBe(true)
   boxNow(FINE)
-  g.panelGuardTick(10000)
+  g.panelGuardTick(13000)
+  g.panelGuardTick(20000)
   expect(g.flags().off).toBe(true)
   expect(g.calls.repush).toEqual(['kick'])
   expect(g.calls.hidden).toEqual([])
@@ -193,7 +198,72 @@ test('twitch re-reads its own sizes after a heal', () => {
   g.panelGuardTick(4000)
   boxNow(FINE)
   g.panelGuardTick(5000)
+  g.panelGuardTick(8000)
   expect(g.calls.repush).toEqual(['twitch'])
+})
+
+test('a look that judged nothing is not "fine": a hidden tab or fullscreen after a clear brings no restore', () => {
+  for (const hide of [
+    (d) => Object.defineProperty(d, 'hidden', { value: true }),
+    (d) => Object.defineProperty(d, 'fullscreenElement', { value: d.body }),
+    (d) => d.body.classList.remove(KICK_HIDDEN), // the host's own chat showing
+  ]) {
+    const g = page({ body: KICK_HIDDEN })
+    g.panelGuardTick(1000)
+    g.panelGuardTick(4000) // clear
+    expect(g.flags().off).toBe(true)
+    hide(win.document)
+    for (let t = 5000; t <= 30000; t += 1000) g.panelGuardTick(t)
+    expect(g.flags().off).toBe(true)
+    expect(g.calls.repush).toEqual([])
+  }
+})
+
+test('a heal that does not hold 3s (it breaks again) does not read the sizes again', () => {
+  const g = page({ body: KICK_HIDDEN })
+  g.panelGuardTick(1000)
+  g.panelGuardTick(4000) // clear
+  boxNow(FINE)
+  g.panelGuardTick(5000)
+  g.panelGuardTick(7000)
+  boxNow(BAD)
+  g.panelGuardTick(7500)
+  boxNow(FINE)
+  g.panelGuardTick(8000) // the 3s count starts over here
+  g.panelGuardTick(10999)
+  expect(g.calls.repush).toEqual([])
+  g.panelGuardTick(11000)
+  expect(g.calls.repush).toEqual(['kick'])
+})
+
+test('reading the sizes again measures the host again before it pushes (what was read while they were forgotten may be what broke it)', () => {
+  const host = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
+  const carve = (src, name) =>
+    src.slice(src.indexOf(`function ${name}(`), src.indexOf('\n}\n', src.indexOf(`function ${name}(`)) + 3)
+  const order = []
+  new Function(
+    'updateKickTopNavHeight',
+    'syncKickSidebarVar',
+    'document',
+    `${carve(host('kick-host.js'), 'repushKickHostSizes')}\nlet _kickTopNavH = 77\nrepushKickHostSizes()`,
+  )(
+    () => order.push('measure'),
+    () => order.push('sidebar'),
+    { documentElement: { style: { setProperty: (k, v) => order.push(`${k}=${v}`) } } },
+  )
+  expect(order).toEqual(['measure', 'sidebar', '--hs-kick-topnav-h=77px'])
+  const tw = []
+  new Function(
+    'updateTwitchSideNavWidth',
+    'updateTwitchTopNavHeight',
+    'document',
+    `${carve(host('twitch-host.js'), 'repushTwitchHostSizes')}\nlet _twitchSideNavW = 240, _twitchTopNavH = 50\nrepushTwitchHostSizes()`,
+  )(
+    () => tw.push('side'),
+    () => tw.push('top'),
+    { documentElement: { style: { setProperty: (k, v) => tw.push(`${k}=${v}`) } } },
+  )
+  expect(tw).toEqual(['side', 'top', '--hs-twitch-sidenav-w=240px', '--hs-twitch-topnav-h=50px'])
 })
 
 test('a panel that comes back by itself is left alone', () => {

@@ -14,6 +14,7 @@
 const PANEL_FLOOR = 150 // a side narrower than this, of a panel meant to be large, is no use
 const PANEL_BAD_MS = 3000 // unusable this long before anything is done
 const PANEL_RECHECK_MS = 2000 // after the host sizes are forgotten, look again this much later
+const PANEL_FINE_MS = 3000 // judged fine this long, after the sizes were forgotten, before they are read again
 const PANEL_REMEASURES = 1 // heals that turn the host size readers back on
 const HOST_MEASURED_VARS = [
   '--hs-kick-topnav-h',
@@ -48,19 +49,28 @@ function panelUnusable(r, win, dock) {
 }
 
 /**
- * One look, as a pure step: what to do now. `reason` is panelUnusable's answer, or null when the
- * panel is not expected to be large right now (hidden on purpose, fullscreen, popout, a tiny window,
- * the host's chat showing). `st` is {since, cleared, caused, healed} and is changed in place.
+ * One look, as a pure step: what to do now. `reason` is panelUnusable's answer ('' = judged fine), or null when
+ * the panel is not expected to be large right now (hidden on purpose, fullscreen, popout, a tiny window,
+ * the host's chat showing: nothing was judged). `st` is {since, fineSince, cleared, caused, healed} and is changed in place.
  * Returns 'clear' (forget the host sizes), 'restore' (the panel is fine after a clear: read them again),
  * 'giveback' (show the host's chat) or ''.
  */
 function panelGuardStep(st, reason, now) {
-  if (!reason) {
+  if (reason === null) {
+    st.since = 0
+    st.fineSince = 0
+    return ''
+  }
+  if (reason === '') {
     st.since = 0
     if (!st.cleared) return ''
+    if (!st.fineSince) st.fineSince = now
+    if (now - st.fineSince < PANEL_FINE_MS) return ''
     st.cleared = 0
+    st.fineSince = 0
     return st.healed++ < PANEL_REMEASURES ? 'restore' : ''
   }
+  st.fineSince = 0
   if (!st.since) st.since = now
   if (now - st.since < PANEL_BAD_MS) return ''
   if (st.caused[reason]) return ''
@@ -117,7 +127,7 @@ function hostChatHidden() {
   return !!document.querySelector('.hs-native-hidden')
 }
 
-const _panelGuard = { since: 0, cleared: 0, caused: {}, healed: 0 }
+const _panelGuard = { since: 0, fineSince: 0, cleared: 0, caused: {}, healed: 0 }
 function panelGuardTick(now = Date.now()) {
   let reason = null
   let seen = null
@@ -127,7 +137,7 @@ function panelGuardTick(now = Date.now()) {
   } catch (_) {
     return
   }
-  const act = panelGuardStep(_panelGuard, reason || null, now)
+  const act = panelGuardStep(_panelGuard, reason, now)
   if (act === 'clear') {
     _hostMeasuredOff = true
     for (const v of HOST_MEASURED_VARS) document.documentElement.style.removeProperty(v)

@@ -173,8 +173,10 @@ function watchTwitchPersistentPlayer() {
   else armBodyWatch()
 }
 
-/** The sizes already read, put back after the panel guard forgot them. */
+/** The sizes put back after the panel guard forgot them: both are measured again, then pushed. */
 function repushTwitchHostSizes() {
+  updateTwitchSideNavWidth()
+  updateTwitchTopNavHeight()
   const st = document.documentElement.style
   st.setProperty('--hs-twitch-sidenav-w', `${_twitchSideNavW}px`)
   st.setProperty('--hs-twitch-topnav-h', `${_twitchTopNavH}px`)

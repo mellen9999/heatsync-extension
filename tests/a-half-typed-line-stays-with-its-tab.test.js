@@ -136,6 +136,49 @@ describe('a half-typed line stays with its tab', () => {
   })
 })
 
+// A command that switches tabs spends its line: the box is cleared before the switch, or the draft keeper
+// files "/tab mentions" as the room's draft and puts it back on the way home (render check mention-jump).
+const INPUT = readFileSync(join(SRC, 'input.js'), 'utf8')
+function branch(head) {
+  const at = INPUT.indexOf(head)
+  return INPUT.slice(at, INPUT.indexOf('\n  }\n', at) + 4)
+}
+describe('a command that switches tabs leaves no draft behind', () => {
+  for (const [line, head, cmd, rest] of [
+    ['/tab mentions', "  if (cmd === 'tab') {", 'tab', 'mentions'],
+    ['/help', "  if (cmd === 'help') {", 'help', ''],
+  ]) {
+    test(line, () => {
+      const { box, api } = room()
+      let currentTab = 'chan-a'
+      const switchTab = (id) => {
+        api.stash(currentTab)
+        currentTab = id
+        api.restore(id)
+      }
+      const run = new Function(
+        'cmd',
+        'rest',
+        'input',
+        'switchTab',
+        'clearInput',
+        `const t = () => ''
+const showToast = () => {}
+const config = { channels: [] }
+const mcIsReservedTab = (q) => q === 'mentions'
+const mcCellAddress = (id) => ({ tab: id })
+${branch(head)}
+return false`,
+      )
+      box.textContent = line
+      expect(run(cmd, rest, box, switchTab, (i) => (i.textContent = ''))).toBe(true)
+      expect(currentTab).not.toBe('chan-a')
+      switchTab('chan-a') // home again: the spent command is not the room's draft
+      expect(box.textContent).toBe('')
+    })
+  }
+})
+
 describe('where it is wired', () => {
   test('switchTab puts the outgoing box away before the tab flips and brings the incoming one back after', () => {
     const at = TABS.indexOf('hsTabDraftStash(currentTab)')

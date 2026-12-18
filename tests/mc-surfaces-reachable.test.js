@@ -72,7 +72,7 @@ describe('openers are shortcuts to a cell, never the door', () => {
   })
 
   test('/help and /? open settings › help, no slash overlay', () => {
-    expect(INPUT).toMatch(/cmd === 'help'\) \{\s*switchTab\('settings', 'help'\)/)
+    expect(INPUT).toMatch(/cmd === 'help'\) \{\s*clearInput\(input\)[^\n]*\s*switchTab\('settings', 'help'\)/)
     expect(INPUT).not.toMatch(/showSlashHelp|hs-mc-slash-help/)
   })
 
@@ -81,7 +81,7 @@ describe('openers are shortcuts to a cell, never the door', () => {
   })
 
   test('/tab resolves through the cell address, so /tab discover lands on the discover tab', () => {
-    expect(INPUT).toMatch(/mcCellAddress\(target\)\s*switchTab\(addr\.tab, addr\.sub\)/)
+    expect(INPUT).toMatch(/mcCellAddress\(target\)\s*clearInput\(input\)[^\n]*\s*switchTab\(addr\.tab, addr\.sub\)/)
     expect(api.mcCellAddress('discover')).toEqual({ tab: 'discover', sub: undefined })
   })
 

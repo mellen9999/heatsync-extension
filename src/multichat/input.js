@@ -7035,8 +7035,8 @@ async function handleSlashCommand(text, input) {
   }
 
   if (cmd === 'help') {
-    switchTab('settings', 'help')
     clearInput(input)
+    switchTab('settings', 'help')
     return true
   }
 
@@ -7850,8 +7850,8 @@ async function handleSlashCommand(text, input) {
       return true
     }
     const addr = mcCellAddress(target)
-    switchTab(addr.tab, addr.sub)
     clearInput(input)
+    switchTab(addr.tab, addr.sub)
     return true
   }
 

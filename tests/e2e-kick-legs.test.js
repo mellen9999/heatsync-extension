@@ -33,8 +33,8 @@ test("s27's quiet checks pass and fail under one name, so a flake on a fresh pro
   // the rerun forgives a finding only when it sees a check of the SAME name pass; "the page threw" /
   // "no page errors" were two names, so one stray watchdog line counted red with a quiet rerun
   const s27 = read('scripts/e2e/s27-locale.ts')
-  expect(s27).toContain("badAs(`${tag}: watchdog ring quiet`")
+  expect(s27).toContain('badAs(`${tag}: watchdog ring quiet`')
   expect(s27).toContain('ok(`${tag}: watchdog ring quiet`)')
-  expect(s27).toContain("badAs(`${tag}: no page errors`")
+  expect(s27).toContain('badAs(`${tag}: no page errors`')
   expect(s27).toContain('ok(`${tag}: no page errors`)')
 })

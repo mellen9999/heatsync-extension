@@ -169,7 +169,8 @@ describe('a picture of a red page', () => {
 
   test('the check says "not blank" when one of those is still showing (the old list said blank)', async () => {
     const { w, p } = page()
-    w.document.body.innerHTML += '<div id="hs-mc-container"><div id="hs-mc-pinbar">pinned words</div></div><video id="v"></video>'
+    w.document.body.innerHTML +=
+      '<div id="hs-mc-container"><div id="hs-mc-pinbar">pinned words</div></div><video id="v"></video>'
     await blankChat(p)
     expect(await chatIsBlank(p)).toBe(true)
     // a pinned line that forces itself visible: only a check that looks at it can notice

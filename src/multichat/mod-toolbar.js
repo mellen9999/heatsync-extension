@@ -5,7 +5,8 @@
 // =====================================================================
 // MOD TOOLBAR — singleton element moved row→row on hover. Mirrors the
 // heatsync.org website spec (mod-toolbar.js + mod-toolbar.css).
-// Twitch only — GQL APIs already in twitch-api.js. No re-build on hover;
+// Twitch (GQL, twitch-api.js), kick (kick-mod-wire.js) and youtube rows; the standing gate is per platform
+// (isModForSync / isKickModForSync / isYtModForSync). No re-build on hover;
 // only the per-row gate runs to show/hide individual buttons.
 // =====================================================================
 const MOD_BUTTON_CATALOG = {

@@ -2737,13 +2737,13 @@
     }
   }, 30000)
 
-  // Per-sender heatsync + personal (7TV/BTTV) emote sets, keyed "twitch:<id>".
+  // Per-sender heatsync + personal (7TV/BTTV) emote sets, keyed "twitch:<id>" or
+  // "kick:<username>" (queueSenderEmotes takes only those two shapes).
   // PERSISTENT (no TTL) overlay layered under live broadcasts — unlike the 10s
   // broadcast window, this renders another user's ADDED emotes (e.g. a BTTV emote
   // they added to heatsync that isn't in their BTTV account) in chat history and
-  // after refresh, not just while they're actively posting. Twitch-only: the
-  // endpoint + 7TV/BTTV fetches need a numeric platform id, which getTwitchUserId
-  // provides but Kick's DOM path does not. Mirrors the cosmetics fetch machinery.
+  // after refresh, not just while they're actively posting. Mirrors the cosmetics
+  // fetch machinery.
   const senderHeatsyncEmotes = new Map() // "twitch:<id>" / "kick:<username>" -> Map<name, {name,url,hash,zeroWidth,source}> | null (fetched-empty)
   const SENDER_EMOTE_MAX = 500
   const senderEmotePending = new Set()

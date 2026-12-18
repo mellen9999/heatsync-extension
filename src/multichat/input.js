@@ -2017,7 +2017,7 @@ function initInput() {
         })
       } else if (state === 'unadded' || state === 'global' || state === 'channel') {
         items.push({
-          act: 'bookmark',
+          act: 'add_to_set',
           label: t('btn_ctx_add_inventory'),
           fn: () => addEmoteToInventory(emoteName, emoteUrl, source, targetEl),
         })

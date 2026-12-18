@@ -91,6 +91,7 @@
     "bookmark": "plain",
     "remove_bookmark": "plain",
     "remove_from_set": "plain",
+    "add_to_set": "plain",
     "edit": "plain",
     "note": "plain",
     "block_emote": "plain",

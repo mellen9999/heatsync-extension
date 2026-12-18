@@ -165,6 +165,7 @@ describe('the rows the map gave an id late wear it', () => {
   const ROWS = [
     ['feed-quote.js', 'mc_feed_repost', 'repost', 'copy'],
     ['input.js', 'mc_input_remove_from_set', 'remove_from_set', 'plain'],
+    ['input.js', 'btn_ctx_add_inventory', 'add_to_set', 'plain'],
     ['input.js', 'mc_input_copy_emoji', 'copy_emoji', 'copy'],
     ['input.js', 'mc_input_copy_emote_name', 'copy_shortcode', 'copy'],
   ]

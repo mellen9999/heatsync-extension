@@ -20,7 +20,7 @@ const HS_MENU_ACTS = Object.fromEntries(
     mod: 'timeout unban warn pin unpin blocked_terms mod_tools',
     danger: 'delete delete_message ban block report',
     plain:
-      'cancel follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark remove_from_set block_emote edit note',
+      'cancel follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark remove_from_set add_to_set block_emote edit note',
   }).flatMap(([kind, ids]) => ids.split(' ').map((id) => [id, kind])),
 )
 

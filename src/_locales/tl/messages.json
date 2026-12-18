@@ -2352,6 +2352,14 @@
       }
     }
   },
+  "mc_modtoolbar_kick_limit": {
+    "message": "$LEN$ sa kick (limitasyon ng kick)",
+    "placeholders": {
+      "len": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_modtoolbar_result_kick_twitch_failed": {
     "message": "$LABEL$ $TARGET$ sa kick — bigo ang twitch: $ERROR$",
     "placeholders": {

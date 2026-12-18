@@ -2352,6 +2352,14 @@
       }
     }
   },
+  "mc_modtoolbar_kick_limit": {
+    "message": "kick에서는 $LEN$ (kick의 한도)",
+    "placeholders": {
+      "len": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_modtoolbar_result_kick_twitch_failed": {
     "message": "kick에서 $LABEL$ $TARGET$ — twitch 실패: $ERROR$",
     "placeholders": {

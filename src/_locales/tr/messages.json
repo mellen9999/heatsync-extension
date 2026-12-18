@@ -2352,6 +2352,14 @@
       }
     }
   },
+  "mc_modtoolbar_kick_limit": {
+    "message": "kick'te $LEN$ (kick'in sınırı)",
+    "placeholders": {
+      "len": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_modtoolbar_result_kick_twitch_failed": {
     "message": "kick'te $LABEL$ $TARGET$ — twitch başarısız: $ERROR$",
     "placeholders": {

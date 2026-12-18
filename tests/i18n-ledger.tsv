@@ -937,6 +937,7 @@ mc_modnotice_timeout_anon	8af0dc42	6cb2f304
 mc_modnotice_unban	875d377e	74eff6a4
 mc_modnotice_unban_anon	bfa658c2	d60aff00
 mc_modtoolbar_ban_confirm	ade161b9	1d63dd23
+mc_modtoolbar_kick_limit	177399af	7401c70e
 mc_modtoolbar_not_youtube_mod	16644cee	6be20dd1
 mc_modtoolbar_result_both	3fc9f6b1	638012a6
 mc_modtoolbar_result_both_failed	63ab468f	d7be08d5

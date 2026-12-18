@@ -626,6 +626,8 @@ async function dispatchModAction({
   if (!twitchName && !kickSlug) return { tResp: null, kResp: null, twitchName: null, kickSlug: null, anyOk: false }
   const tgt = String(target || '').replace(/^@/, '')
   const sec = Math.max(1, durationSec | 0)
+  // kick takes whole minutes, one to a week: its leg is clamped here, where every surface dispatches it
+  const kickSec = action === 'timeout' ? timeoutSecFor('kick', sec) : 0
   const runTwitch = () =>
     action === 'ban'
       ? banTwitchUser(twitchName, tgt, reason || '')
@@ -642,7 +644,7 @@ async function dispatchModAction({
       action,
       slug: kickSlug,
       username: tgt,
-      durationMin: action === 'timeout' ? Math.min(10080, Math.max(1, Math.round(sec / 60))) : 0,
+      durationMin: kickSec / 60,
       reason: reason || '',
       messageId: action === 'delete' ? msgId || '' : '',
     })
@@ -696,12 +698,17 @@ async function dispatchModAction({
   }
   const [tResp, kResp] = await Promise.all([doTwitch ? runTwitch() : null, doKick ? runKick() : null])
   if (tResp?.ok) _injectTwitchModNotice({ channel: twitchName, action, target: tgt, durationSec: sec })
-  if (kResp?.ok) _injectKickModNotice({ channel: kickSlug, action, target: tgt, durationSec: sec })
-  return { tResp, kResp, twitchName, kickSlug, anyOk: !!(tResp?.ok || kResp?.ok) }
+  if (kResp?.ok) _injectKickModNotice({ channel: kickSlug, action, target: tgt, durationSec: kickSec || sec })
+  return { tResp, kResp, twitchName, kickSlug, anyOk: !!(tResp?.ok || kResp?.ok), sec, kickSec: doKick ? kickSec : 0 }
 }
 try {
   globalThis.__hsDispatchMod = dispatchModAction
 } catch (_) {}
+
+// a length in the largest whole unit: 7d, 2h, 1m
+function kickLenWords(sec) {
+  return sec % 86400 === 0 ? `${sec / 86400}d` : sec % 3600 === 0 ? `${sec / 3600}h` : `${Math.round(sec / 60)}m`
+}
 
 // One consistent result toast for every surface.
 function showModResultToast(label, target, r) {
@@ -711,9 +718,12 @@ function showModResultToast(label, target, r) {
       kResp = r?.kResp
     const tOk = tResp?.ok,
       kOk = kResp?.ok
+    // kick took another length than the one asked: the line says which, in the same row
+    const kickNote =
+      kOk && r?.kickSec && r.kickSec !== r.sec ? ` · ${t('mc_modtoolbar_kick_limit', [kickLenWords(r.kickSec)])}` : ''
     if (tResp && kResp) {
       if (tOk && kOk) {
-        showToast(t('mc_modtoolbar_result_both', [label, target]), 'success')
+        showToast(t('mc_modtoolbar_result_both', [label, target]) + kickNote, 'success')
         return
       }
       if (tOk) {
@@ -744,7 +754,7 @@ function showModResultToast(label, target, r) {
           : only?.error || t('mc_common_unknown')
     showToast(
       only?.ok
-        ? t('mc_modtoolbar_result_single_ok', [label, target])
+        ? t('mc_modtoolbar_result_single_ok', [label, target]) + kickNote
         : t('mc_modtoolbar_result_single_failed', [label, errText]),
       only?.ok ? 'success' : 'error',
     )

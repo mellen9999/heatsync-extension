@@ -2352,6 +2352,14 @@
       }
     }
   },
+  "mc_modtoolbar_kick_limit": {
+    "message": "$LEN$ στο kick (το όριο του kick)",
+    "placeholders": {
+      "len": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_modtoolbar_result_kick_twitch_failed": {
     "message": "$LABEL$ $TARGET$ στο kick — το twitch απέτυχε: $ERROR$",
     "placeholders": {

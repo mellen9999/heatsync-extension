@@ -2352,6 +2352,14 @@
       }
     }
   },
+  "mc_modtoolbar_kick_limit": {
+    "message": "$LEN$ auf kick (kicks grenze)",
+    "placeholders": {
+      "len": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_modtoolbar_result_kick_twitch_failed": {
     "message": "$LABEL$ $TARGET$ auf kick — twitch fehlgeschlagen: $ERROR$",
     "placeholders": {

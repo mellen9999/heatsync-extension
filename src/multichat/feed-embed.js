@@ -98,6 +98,32 @@ function twitchClipEmbed(clipId) {
   </div>`
 }
 
+/**
+ * The channel and clip id of a kick clip link, or null. Two shapes are kick's own: the clip's page
+ * (kick.com/<channel>/clips/<clip_id>) and a channel link that opens a clip (kick.com/<channel>?clip=<clip_id>).
+ * A twin of the site's kickClipOf (client/embed/embed-parser.js): tests/kick-clip-link-is-the-sites.test.js holds
+ * the two to one body, so a shape the site learns is a shape this learns.
+ */
+function kickClipOf(url) {
+  let u
+  try {
+    u = new URL(url)
+  } catch {
+    return null
+  }
+  if (u.protocol !== 'https:' || !/^(?:www\.)?kick\.com$/i.test(u.hostname)) return null
+  const page = u.pathname.match(/^\/([\w-]{1,40})\/clips\/(clip_[\w-]{10,40})\/?$/i)
+  if (page) return { channel: page[1], id: page[2] }
+  const open = u.pathname.match(/^\/([\w-]{1,40})\/?$/)
+  const id = u.searchParams.get('clip') || ''
+  return open && /^clip_[\w-]{10,40}$/i.test(id) ? { channel: open[1], id } : null
+}
+
+/** the one address a kick clip card asks the server about, whichever shape the link had (its page) */
+function kickClipPage(clip) {
+  return `https://kick.com/${clip.channel}/clips/${clip.id}`
+}
+
 function kickClipEmbed(clipId, fullUrl) {
   const id = sanitizeEmbedId(clipId)
   if (!id) return ''
@@ -308,7 +334,9 @@ function parseFeedEmbed(url) {
     return twitchClipEmbed(clipId)
   }
 
-  // Kick clips
+  // Kick clips: the clip's page, and a channel link that opens a clip (?clip=)
+  const kickClip = kickClipOf(cleanUrl)
+  if (kickClip) return kickClipEmbed(kickClip.id, kickClipPage(kickClip))
   if (cleanUrl.includes('kick.com/') && cleanUrl.includes('/clips/')) {
     const m = cleanUrl.match(/clips\/([a-zA-Z0-9_-]+)/)
     if (m) return kickClipEmbed(m[1], cleanUrl)
@@ -530,13 +558,17 @@ function chatEmbedForUrl(rawUrl) {
   // No auto-loading iframes — playable providers upgrade to a live player on
   // an explicit click (see the chat click-to-play block at file bottom).
   // data-resolve-url drives resolvePendingFeedEmbeds() AND click-to-play.
+  // a kick clip link of either shape asks about the clip's page, so one answer serves both
+  const kickClip = kickClipOf(cleanUrl)
+  const resolveUrl = kickClip ? safeUrl(kickClipPage(kickClip)) : safe
   if (
+    kickClip ||
     /(?:reddit\.com\/r\/|(?:twitter|x)\.com\/[\w_]+\/status\/|open\.spotify\.com\/(?:track|album|playlist|episode|show)\/|(?:www\.)?vimeo\.com\/\d|tiktok\.com\/@[\w.]+\/video\/|instagram\.com\/(?:p|reel)\/|soundcloud\.com\/[\w-]+\/[\w-]+|kick\.com\/[\w_-]+\/clips\/|clips\.twitch\.tv\/|streamable\.com\/\w)/i.test(
       cleanUrl,
     )
   ) {
     const playable = chatUrlPlayable(cleanUrl) ? ' hs-mc-playable' : ''
-    return `<div class="hs-mc-media hs-feed-embed-pending${playable}" data-resolve-url="${attr(safe)}" data-resolve-platform="link"><span class="hs-feed-embed-pending-label">${escapeHtml(t('mc_feed_loading_preview'))}</span></div>`
+    return `<div class="hs-mc-media hs-feed-embed-pending${playable}" data-resolve-url="${attr(resolveUrl)}" data-resolve-platform="link"><span class="hs-feed-embed-pending-label">${escapeHtml(t('mc_feed_loading_preview'))}</span></div>`
   }
   return ''
 }

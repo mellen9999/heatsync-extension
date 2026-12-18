@@ -330,6 +330,7 @@ describe('5 · whisper and dm words are held, who and when stay', () => {
       retryWhisperSend() {},
       lastWhisperKey: '',
       armedReplyKey: '',
+      WHISPER_DRAWN_ROWS: 150,
     }
     return run(carve(ML('whispers.js'), 'function renderWhispersTab('), scope, 'renderWhispersTab')
   }

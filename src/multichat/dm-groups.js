@@ -197,6 +197,7 @@ function dmGroupLine(data, th, unlisted = false) {
     return
   }
   if (!unlisted) dmGroupAimsReply(key)
+  if (dmThreads.get(th.id) === th) th.unread = Math.min(th.unread + 1, 999)
   noteSeenEvent('whispers', row.time)
   if (currentTab === 'whispers') {
     bumpSeen('whispers')
@@ -234,15 +235,22 @@ function dmGroupHeads(m, userLink, youTok) {
   return { sender, recipient: `<span class="hs-dm-group">${escapeHtml(name)}</span>` }
 }
 
-/** the groups' read marks: rows on screen are read (one PUT per thread with something unread) */
+/** the groups' read marks: a group is read when its rows are on screen and the tab is looked at, up to the newest
+ * row drawn (one PUT per group with something unread; a group with no row drawn, or a hidden tab, marks nothing) */
 function dmGroupsMarkRead() {
-  if (!hsAuthToken) return
+  if (!hsAuthToken || currentTab !== 'whispers' || document.hidden) return
+  const newest = new Map()
+  for (const m of whisperTimeline.slice(-WHISPER_DRAWN_ROWS)) {
+    if (m.group && !(newest.get(m.key) >= m.time)) newest.set(m.key, m.time)
+  }
   for (const th of dmThreads.values()) {
-    if (!th.group || !th.unread) continue
+    const at = newest.get(dmGroupKey(th.id))
+    if (!th.group || !th.unread || !at) continue
     th.unread = 0
+    // +1ms: the stored time has microseconds, a mark at the row's own millisecond would leave that row unread
     apiFetch(`/api/dm/threads/${th.id}/read`, {
       method: 'PUT',
-      body: { last_read_at: new Date().toISOString() },
+      body: { last_read_at: new Date(at + 1).toISOString() },
     }).catch(() => {})
   }
 }
@@ -291,6 +299,16 @@ function dmTypingOut() {
   apiFetch(`/api/dm/threads/${id}/typing`, { method: 'POST' }).catch(() => {})
 }
 
+try {
+  // the tab comes to the front with group lines already drawn: they are read now
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+      if (!document.hidden) dmGroupsMarkRead()
+    },
+    { signal: mcSignal },
+  )
+} catch {}
 try {
   document.addEventListener(
     'input',

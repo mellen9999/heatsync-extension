@@ -86,6 +86,7 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     sanitizeColor: (c) => c,
     escapeHtml: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
     mcSignal: undefined,
+    WHISPER_DRAWN_ROWS: 150,
     apiFetch: async (path, o) => {
       asked.push([path, o?.method || 'GET', o?.body])
       return answer
@@ -235,7 +236,7 @@ describe('send, read, typing', () => {
     expect(await a.dmGroupSend('hsg:../x', 'hi')).toMatchObject({ ok: false })
     expect(a.asked.length).toBe(1)
   })
-  test('rows on screen are read: one PUT per thread with something unread, once', async () => {
+  test('rows on screen are read: one PUT per thread with something unread, once, up to the newest row drawn', async () => {
     const a = load()
     await a.dmGroupsLoad()
     a.asked.length = 0
@@ -244,7 +245,40 @@ describe('send, read, typing', () => {
     expect(a.asked.length).toBe(1)
     expect(a.asked[0][0]).toBe('/api/dm/threads/7/read')
     expect(a.asked[0][1]).toBe('PUT')
-    expect(typeof a.asked[0][2].last_read_at).toBe('string')
+    expect(a.asked[0][2].last_read_at).toBe(new Date(T0 + 1).toISOString())
+  })
+  test('nothing is marked read for a group with no row on screen, or the 150-row window cut its lines off', async () => {
+    const a = load()
+    await a.dmGroupsLoad()
+    a.asked.length = 0
+    const mine = a.g.whisperTimeline.splice(0)
+    a.dmGroupsMarkRead()
+    expect(a.asked).toEqual([]) // no row at all
+    a.g.whisperTimeline.push(
+      ...mine,
+      ...Array.from({ length: 150 }, (_, i) => ({ key: 'hs:2', time: T0 + i, text: 'x' })),
+    )
+    a.dmGroupsMarkRead()
+    expect(a.asked).toEqual([]) // its row is older than the 150 drawn
+    expect(a.dmThreads.get('7').unread).toBe(2)
+  })
+  test('nothing is marked read while the browser tab is in the background, and the mark goes out when it comes back', async () => {
+    const a = load()
+    await a.dmGroupsLoad()
+    a.asked.length = 0
+    Object.defineProperty(a.document, 'hidden', { value: true, configurable: true })
+    a.dmGroupsMarkRead()
+    expect(a.asked).toEqual([])
+    Object.defineProperty(a.document, 'hidden', { value: false, configurable: true })
+    a.document.dispatchEvent(new a.document.defaultView.Event('visibilitychange'))
+    expect(a.asked.map((x) => [x[1], x[0]])).toEqual([['PUT', '/api/dm/threads/7/read']])
+  })
+  test('a live group line counts as unread until the tab is looked at', async () => {
+    const a = load({ tab: 'feed' })
+    await a.dmGroupsLoad()
+    a.dmThreads.get('7').unread = 0
+    a.dmGroupRoute(frame({ id: '201' }))
+    expect(a.dmThreads.get('7').unread).toBe(1)
   })
   test('typing out: the armed group or the 1:1 thread with the armed person, once per 3s', async () => {
     const a = load({

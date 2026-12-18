@@ -119,6 +119,8 @@ function whisperUsersSet(key, value) {
     whisperUsers.delete(whisperUsers.keys().next().value)
   }
 }
+// the rows the tab draws: the newest of the timeline (the group read marks count what is on screen by the same number)
+const WHISPER_DRAWN_ROWS = 150
 let lastWhisperKey = null // for /r — last person involved in a whisper
 // Explicitly armed via the ↩ reply button. /r prefers this over lastWhisperKey
 // and, unlike lastWhisperKey, is never overwritten by an incoming whisper —
@@ -975,7 +977,7 @@ function renderWhispersTab() {
 
   msgsEl.replaceChildren()
   const frag = document.createDocumentFragment()
-  const toRender = whisperTimeline.slice(-150)
+  const toRender = whisperTimeline.slice(-WHISPER_DRAWN_ROWS)
   let zebraCount = 0
 
   for (const m of toRender) {

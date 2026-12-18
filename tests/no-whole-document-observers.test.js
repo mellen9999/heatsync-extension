@@ -30,7 +30,7 @@ const ALLOWED = {
     why: 'the theatre flag sits on ancestors the platforms move (kick did in 1.7.31); attributes only, attributeFilter, class pre-filter, 5s poll as the backstop',
   },
   'src/multichat/kick-host.js::document.body': {
-    why: 'waits for #injected-channel-player, which kick mounts at no fixed depth; disconnects on mount; the callback is one id lookup',
+    why: 'waits for #injected-channel-player, which kick mounts at no fixed depth; one look per 250ms, 30s at most, disconnects on mount; a soft nav arms it again',
   },
   "src/multichat/kick-host.js::document.getElementById('__next') || document.body": {
     n: 3,

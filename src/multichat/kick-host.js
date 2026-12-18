@@ -195,20 +195,39 @@ function watchKickViewportClamp() {
   }
   window.addEventListener('resize', onResize, { signal: mcSignal })
 
+  watchKickPlayerMount()
+}
+
+// Wait for kick to mount the player, then size it. One look per 250ms at most and 30s at most: on a page with no
+// player (browse, a category, a popout) the page keeps changing and this used to look at every change for good.
+// A soft nav onto a channel arms it again (softKickNav).
+function watchKickPlayerMount() {
+  if (!isKick || _kickPlayerMountObs) return
   if (hsQuery('kick:injected-channel-player', '#injected-channel-player', undefined, kickPlayerSane)) {
     // Player already mounted — apply now (early init call missed it).
     applyPlatformPositionOverrides()
-  } else if (!_kickPlayerMountObs) {
-    _kickPlayerMountObs = new MutationObserver(() => {
-      if (hsQuery('kick:injected-channel-player', '#injected-channel-player', undefined, kickPlayerSane)) {
-        _kickPlayerMountObs.disconnect()
-        _kickPlayerMountObs = null
-        applyPlatformPositionOverrides()
-      }
-    })
-    _kickPlayerMountObs.observe(document.body, { childList: true, subtree: true })
-    cleanup.trackObserver(_kickPlayerMountObs)
+    return
   }
+  let wait = null
+  const stop = () => {
+    if (wait) cleanup.clearTimeout(wait)
+    wait = null
+    if (!_kickPlayerMountObs) return
+    cleanup.untrackObserver(_kickPlayerMountObs)
+    _kickPlayerMountObs = null
+  }
+  _kickPlayerMountObs = new MutationObserver(() => {
+    if (wait) return
+    wait = cleanup.setTimeout(() => {
+      wait = null
+      if (!hsQuery('kick:injected-channel-player', '#injected-channel-player', undefined, kickPlayerSane)) return
+      stop()
+      applyPlatformPositionOverrides()
+    }, 250)
+  })
+  _kickPlayerMountObs.observe(document.body, { childList: true, subtree: true })
+  cleanup.trackObserver(_kickPlayerMountObs)
+  cleanup.setTimeout(stop, 30000, 'kick-player-watch')
 }
 
 let _kickTopNavObs = null
@@ -484,6 +503,9 @@ function softKickNav(prevLiveCh) {
   } catch (_) {}
   try {
     rearmKickTopNav()
+  } catch (_) {}
+  try {
+    watchKickPlayerMount()
   } catch (_) {}
   const container = document.getElementById('hs-mc-container')
   // Bug #5: if the container is gone (e.g. back-button landed on a page

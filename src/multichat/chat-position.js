@@ -413,7 +413,7 @@ function detectTheatreMode() {
     // — hs-mode-theatre never applied, and every theatre layout rule (which is
     // what keeps the panel off the player) went dead. Don't pin it to a tag,
     // just find the flag wherever Kick puts it next.
-    next = !!document.querySelector('[data-theatre="true"]')
+    next = kickTheatreOn()
   } else {
     next = !!document.querySelector('.right-column--theatre, .video-player--theatre')
   }

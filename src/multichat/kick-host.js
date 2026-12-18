@@ -357,6 +357,14 @@ function kickPageHidden(el) {
     if (e.style?.getPropertyValue('display') === 'none') return true
   return false
 }
+// Theatre is read from the page on screen. Kick keeps the pages it left in the page, hidden, and a copy left in
+// theatre could keep its flag: the first [data-theatre="true"] anywhere would then hold the new page in theatre.
+// (On the live page a soft nav drew a single, fresh wrapper, so a flagged hidden copy was not seen there; the
+// guard is the same one the chatroom and the player reads use.)
+function kickTheatreOn() {
+  for (const e of document.querySelectorAll('[data-theatre="true"]')) if (!kickPageHidden(e)) return true
+  return false
+}
 function kickChatroom() {
   let found = null
   for (const r of document.querySelectorAll('#channel-chatroom'))

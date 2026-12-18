@@ -233,6 +233,11 @@ function hsKickClipPlayerHtml(clip) {
   </div>`
 }
 
+/** a card that has a player of its own (a channel, a vod, a kick clip): it is never handed to the provider table, which tests the whole link */
+function hsOwnPlayerCard(url) {
+  return !!(hsChannelCardOf(url) || kickClipOf(url))
+}
+
 /** the player of a pressed card: the site's frame, the host page named as the parent twitch asks for */
 function hsChannelPlayerHtml(url) {
   const clip = kickClipOf(url)
@@ -1792,7 +1797,8 @@ document.addEventListener(
     // Everything we can drive plays in place — the card IS the player. The
     // dock is only the fallback for providers with no control protocol at all
     // (twitch clips, tiktok: both stayed silent to every probe).
-    if (chatEmbedToggle(url, wrap)) {
+    // a channel or kick clip card is its own player: the provider table's tests read the whole link, query included
+    if (!hsOwnPlayerCard(url) && chatEmbedToggle(url, wrap)) {
       e.preventDefault()
       e.stopPropagation()
       return

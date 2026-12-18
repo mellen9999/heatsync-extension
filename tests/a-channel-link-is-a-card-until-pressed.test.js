@@ -51,8 +51,9 @@ const world = (hostname = 'www.twitch.tv') => {
 ${EMBED.match(/^const _CHAT_PLAYER_RE =\s*\n.*$/m)[0]}
 ${EMBED.match(/^const _CHAT_URL_RE = .*$/m)[0]}
 ${sliceConst(EMBED, 'HS_CARD_TWITCH_RESERVED')}${sliceConst(EMBED, 'HS_CARD_KICK_RESERVED')}${EMBED.match(/^const HS_CARD_KICK_LOGIN = .*$/m)[0]}
-${['sanitizeEmbedId', 'attr', 'kickClipOf', 'kickClipPage', 'hsChannelCardOf', 'hsChannelPlayerHost', 'hsChannelCardHtml', 'hsChannelPlayerHtml', 'chatUrlPlayable', 'extractChatEmbed', 'chatEmbedForUrl', '_hsPlayerDockClose', '_hsPlayerDockOpen'].map((n) => sliceFn(EMBED, n)).join('')}
-return { hsChannelCardOf, hsChannelPlayerHtml, chatUrlPlayable, extractChatEmbed, chatEmbedForUrl, _hsPlayerDockOpen }`,
+${EMBED.slice(EMBED.indexOf('const _AUDIO_PROVIDERS = ['), EMBED.indexOf('\n]\n', EMBED.indexOf('const _AUDIO_PROVIDERS = [')) + 3)}${sliceFn(EMBED, '_audioProviderFor')}
+${['sanitizeEmbedId', 'attr', 'kickClipOf', 'kickClipPage', 'hsKickClipPlayerHtml', 'hsChannelCardOf', 'hsChannelPlayerHost', 'hsChannelCardHtml', 'hsChannelPlayerHtml', 'chatUrlPlayable', 'hsOwnPlayerCard', 'extractChatEmbed', 'chatEmbedForUrl', '_hsPlayerDockClose', '_hsPlayerDockOpen'].map((n) => sliceFn(EMBED, n)).join('')}
+return { hsChannelCardOf, hsOwnPlayerCard, audioProviderFor: typeof _audioProviderFor === 'function' ? _audioProviderFor : null, hsChannelPlayerHtml, chatUrlPlayable, extractChatEmbed, chatEmbedForUrl, _hsPlayerDockOpen }`,
   )(
     doc,
     { hostname },
@@ -231,5 +232,42 @@ describe("the site's lists and shapes", () => {
     expect(EMBED).toContain('const HS_CARD_KICK_LOGIN = /^[a-z0-9_-]{3,25}$/i')
     expect(parser).toContain('src: `https://player.kick.com/${safeId}?autoplay=${autoplay}&muted=true`')
     expect(EMBED).toContain('https://player.kick.com/${id}?autoplay=false&muted=true')
+  })
+})
+
+describe('a card is its own player', () => {
+  // a link's query can hold another player's link shape; the provider table tests the whole link, so a card that
+  // went through it would play that other provider on the press, not the player its label names
+  const hostile = [
+    'https://www.twitch.tv/somechannel?a=youtube.com/watch?v=&v=dQw4w9WgXcQ',
+    'https://kick.com/somechannel?a=youtube.com/watch?v=&v=dQw4w9WgXcQ',
+    'https://www.twitch.tv/videos/2012345678?u=youtu.be/dQw4w9WgXcQ',
+    'https://kick.com/somechannel/clips/clip_01HZX9K2M4Q7R8S3T5V6W?u=youtu.be/dQw4w9WgXcQ',
+  ]
+  test('the hazard is real: the provider table reads each of these as another provider', () => {
+    for (const u of hostile) expect(E.audioProviderFor(u), u).not.toBeNull()
+  })
+  test('and each is a card with a player of its own, so the press never asks the table', () => {
+    for (const u of hostile) expect(E.hsOwnPlayerCard(u), u).toBe(true)
+    for (const u of [
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      'https://open.spotify.com/track/abc',
+      'https://kick.com/browse',
+    ])
+      expect(E.hsOwnPlayerCard(u), u).toBe(false)
+  })
+  test('the press asks that first, before the table', () => {
+    const click = EMBED.slice(EMBED.indexOf("const wrap = e.target?.closest?.('.hs-mc-media.hs-mc-playable')"))
+    const own = click.indexOf('hsOwnPlayerCard(url)')
+    expect(own).toBeGreaterThan(0)
+    expect(own).toBeLessThan(click.indexOf('chatEmbedToggle(url, wrap)'))
+    expect(click.slice(own - 1, click.indexOf('chatEmbedToggle(url, wrap)'))).toMatch(/^!hsOwnPlayerCard\(url\) && /)
+  })
+  test('the dock gives each its own player frame, never the other provider', () => {
+    const f = E.hsChannelPlayerHtml(hostile[0])
+    expect(f).toContain('player.twitch.tv')
+    expect(f).not.toContain('youtube')
+    expect(E.hsChannelPlayerHtml(hostile[1])).toContain('player.kick.com')
+    expect(E.hsChannelPlayerHtml(hostile[3])).toContain('/embed/kick-clip/')
   })
 })

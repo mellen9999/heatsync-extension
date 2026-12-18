@@ -21,7 +21,9 @@ import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
+import { lastClick, panelState, watchClicks } from './click-box'
 import { knownIssue, utcDay } from './known'
+import type { PanelLook } from './panel-shape'
 
 /** a firefox leg's chance to say youtube walled it, before it reports what that wall broke */
 export const ffYtWall = (ff: { page: <T>(script: string) => Promise<T> }) => noteFfYtWall(_scenario, ff, info)
@@ -60,7 +62,7 @@ export function bad(what: string, detail?: unknown, check?: string) {
     info(`skipped: youtube walled this runner (google.com/sorry), not counted: ${what}`)
     return
   }
-  const known = knownIssue(_scenario, what, !!process.env.CI, utcDay())
+  const known = knownIssue(_scenario, what, !!process.env.CI, utcDay(), panelState(lastClick(), _scenario, Date.now()))
   if (known) {
     knownHits.push({ scenario: _scenario, what, until: known.until })
     info(`known until ${known.until}, not counted: ${what} (${known.why})`)
@@ -75,6 +77,24 @@ export function badAs(check: string, reason: string, detail?: unknown) {
 }
 export function info(msg: string) {
   console.log(`    · ${msg}`)
+}
+
+/** the panel's box on the page this frame belongs to, null when the page does not answer in 3s */
+async function readPanel(frame: any): Promise<PanelLook | null> {
+  const read = frame
+    .page()
+    .mainFrame()
+    .evaluate(() => {
+      const c = document.getElementById('hs-mc-container')
+      if (!c) return { mounted: false }
+      const r = c.getBoundingClientRect()
+      return {
+        mounted: true,
+        box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+        inView: r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight,
+      }
+    })
+  return Promise.race([read, sleep(3000).then(() => null)]).catch(() => null) as Promise<PanelLook | null>
 }
 
 // ── launch ───────────────────────────────────────────────────────────────────
@@ -126,6 +146,10 @@ export async function launch(
     })
   ctx.on('page', watchWall)
   for (const pg of ctx.pages()) watchWall(pg)
+  // every click remembers the panel's box beside it: a known "click timed out" is forgiven only for a panel that was fine (known.ts)
+  const watchClick = (pg: any) => watchClicks(Object.getPrototypeOf(pg.mainFrame()), readPanel, () => _scenario)
+  ctx.on('page', watchClick)
+  for (const pg of ctx.pages()) watchClick(pg)
   if (opts.onPage) {
     ctx.on('page', opts.onPage)
     for (const pg of ctx.pages()) opts.onPage(pg)

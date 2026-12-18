@@ -26,16 +26,16 @@ const DAY = '2026-12-16'
 
 test('the two kick findings of 12-15 are known on the runner, in their own scenarios only', () => {
   expect(knownIssue(S25, STYLE, true, DAY)?.until).toBe('2027-01-30')
-  expect(knownIssue(S16, CLICK, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S16, CLICK, true, DAY, 'sane')?.until).toBe('2027-01-30')
   expect(knownIssue(S16, STYLE, true, DAY)).toBe(null)
   expect(knownIssue('s2 kick chain', CLICK, true, DAY)).toBe(null)
 })
 
 test('the click timeouts s18, s20 and s28 saw on kick (12-14 to 12-16) are known, each in its own scenario', () => {
-  expect(knownIssue(S18, S18_CLICK, true, DAY)?.until).toBe('2027-01-30')
-  expect(knownIssue(S20, S20_CLICK, true, DAY)?.until).toBe('2027-01-30')
-  expect(knownIssue(S28, S28_MIX, true, DAY)?.until).toBe('2027-01-30')
-  expect(knownIssue(S28, S28_SET, true, DAY)?.until).toBe('2027-01-30')
+  expect(knownIssue(S18, S18_CLICK, true, DAY, 'sane')?.until).toBe('2027-01-30')
+  expect(knownIssue(S20, S20_CLICK, true, DAY, 'sane')?.until).toBe('2027-01-30')
+  expect(knownIssue(S28, S28_MIX, true, DAY, 'sane')?.until).toBe('2027-01-30')
+  expect(knownIssue(S28, S28_SET, true, DAY, 'sane')?.until).toBe('2027-01-30')
   expect(knownIssue(S18, S18_CLICK, false, DAY)).toBe(null)
   expect(knownIssue(S20, S28_SET, true, DAY)).toBe(null)
   expect(knownIssue('s5 anything', S28_MIX, true, DAY)).toBe(null)
@@ -76,7 +76,7 @@ test('on a desk everything counts', () => {
 test('an entry is a loan: its last day still holds, the day after counts again', () => {
   expect(knownIssue(S25, STYLE, true, '2027-01-30')).not.toBe(null)
   expect(knownIssue(S25, STYLE, true, '2027-02-01')).toBe(null)
-  expect(knownIssue(S16, CLICK, true, '2027-02-02')).toBe(null)
+  expect(knownIssue(S16, CLICK, true, '2027-02-02', 'sane')).toBe(null)
 })
 
 test('no entry is a mute: a real date, at most 45 days out, and a reason', () => {
@@ -93,4 +93,27 @@ test('no entry is a mute: a real date, at most 45 days out, and a reason', () =>
 test('utcDay reads the utc date', () => {
   expect(utcDay(new Date('2026-12-15T23:59:59Z'))).toBe('2026-12-15')
   expect(utcDay(new Date('2026-12-16T00:00:01Z'))).toBe('2026-12-16')
+})
+
+test('a click timeout is forgiven only beside a panel that was fine: a dead panel IS a click that never lands', () => {
+  const clicks = [
+    [S16, CLICK],
+    [S18, S18_CLICK],
+    [S20, S20_CLICK],
+    [S28, S28_MIX],
+    [S28, S28_SET],
+  ]
+  for (const [scn, what] of clicks) {
+    expect(knownIssue(scn, what, true, DAY, 'sane')).not.toBe(null)
+    // 12-17: the panel was 0px tall on every kick page and these six were called "the runner is slow"
+    expect(knownIssue(scn, what, true, DAY, 'not')).toBe(null)
+    // no box was read beside the click: no evidence, no forgiveness
+    expect(knownIssue(scn, what, true, DAY, 'unknown')).toBe(null)
+    expect(knownIssue(scn, what, true, DAY)).toBe(null)
+  }
+})
+
+test('the entry that is not about a click does not ask for a panel', () => {
+  expect(knownIssue(S25, STYLE, true, DAY)?.until).toBe('2027-01-30')
+  expect(KNOWN.filter((k) => !k.needsPanel).map((k) => k.scenario.source)).toEqual(['^s25 '])
 })

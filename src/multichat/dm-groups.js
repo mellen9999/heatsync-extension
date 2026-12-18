@@ -131,12 +131,32 @@ async function dmGroupsLoad() {
 }
 
 /** a thread moved (dm:thread-update names it): the list again, but no more than every 30s and not for a while after a
- * failed read, and only the named thread's lines when it is a group this panel had not met; never the ten histories */
+ * failed read, and only the named thread's lines when it is a group this panel had not met; never the ten histories.
+ * A frame inside the wait is not lost: one read comes at the wait's end, and the tab is drawn again then. */
+let dmMovedTimer = 0
+let dmMovedId = ''
 async function dmGroupsThreadMoved(threadId) {
   const id = dmGroupText(threadId, 20)
-  if (!hsAuthToken || !/^\d+$/.test(id) || dmThreadsLoading) return false
+  if (!hsAuthToken || !/^\d+$/.test(id)) return false
   const now = Date.now()
-  if (now < dmListRetryAt || now - dmListAt < DM_LIST_EVERY_MS) return false
+  const readyAt = dmThreadsLoading ? now + DM_LIST_EVERY_MS : Math.max(dmListRetryAt, dmListAt + DM_LIST_EVERY_MS)
+  if (now < readyAt) {
+    dmMovedId = id
+    if (!dmMovedTimer) {
+      dmMovedTimer = setTimeout(
+        () => {
+          dmMovedTimer = 0
+          dmGroupsThreadMoved(dmMovedId)
+            .then((read) => {
+              if (read && currentTab === 'whispers') renderWhispersTab()
+            })
+            .catch(() => {})
+        },
+        readyAt - now + 50,
+      )
+    }
+    return false
+  }
   dmListAt = now
   try {
     const r = await apiFetch('/api/dm/threads')

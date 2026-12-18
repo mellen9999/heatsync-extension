@@ -48,6 +48,7 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
   const document = win.document
   const asked = []
   const calls = []
+  const timers = []
   const msgsEl = document.createElement('div')
   msgsEl.id = 'hs-mc-messages'
   document.body.appendChild(msgsEl)
@@ -87,6 +88,10 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     escapeHtml: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
     mcSignal: undefined,
     WHISPER_DRAWN_ROWS: 150,
+    setTimeout: (fn, ms) => {
+      timers.push({ fn, ms })
+      return timers.length
+    },
     apiFetch: async (path, o) => {
       asked.push([path, o?.method || 'GET', o?.body])
       return answer
@@ -103,7 +108,7 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     'g',
     `${SRC.replace(/lastWhisperKey/g, 'g.lastWhisperKey').replace(/armedReplyKey/g, 'g.armedReplyKey')}\nreturn { dmThreadsClean, dmGroupsLoad, dmGroupRoute, dmGroupSend, dmGroupHeads, dmGroupsMarkRead, dmGroupsThreadMoved, dmThreadOfKey, dmGroupTyping, dmTypingOut, dmThreads }`,
   )(...names.map((k) => g[k]), g)
-  return { ...api, g, asked, calls, document, msgsEl }
+  return { ...api, g, asked, calls, document, msgsEl, timers }
 }
 
 describe('the thread list', () => {
@@ -245,6 +250,55 @@ describe('a thread update', () => {
       expect(await a.dmGroupsThreadMoved('7')).toBe(true)
       expect(await a.dmGroupsThreadMoved('7')).toBe(false) // twice in a second: once
       expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads'])
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test("a frame inside the 30s wait is not lost: one read at the wait's end, the tab drawn again, a burst makes one", async () => {
+    let list = [th()]
+    const a = load({
+      answer: (p) =>
+        p === '/api/dm/threads' ? { ok: true, data: { threads: list } } : { ok: true, data: { messages: [] } },
+    })
+    try {
+      at(5_000_000)
+      await a.dmGroupsLoad()
+      a.asked.length = 0
+      a.timers.length = 0
+      list = [th({ name: 'renamed crew' })] // a rename, 5s after the last read
+      at(5_005_000)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(a.asked).toEqual([])
+      expect(a.timers.length).toBe(1) // one trailing read for the burst
+      expect(a.timers[0].ms).toBeGreaterThanOrEqual(25_000)
+      expect(a.timers[0].ms).toBeLessThan(26_000)
+      at(5_031_000) // the wait is over
+      a.calls.length = 0
+      a.timers[0].fn()
+      await new Promise((r) => setTimeout(r, 5))
+      expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads'])
+      expect(a.g.whisperUsers.get('hsg:7').displayName).toBe('renamed crew')
+      expect(a.calls).toContainEqual(['render'])
+      // and the next frame, inside the new wait, trails again
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(a.timers.length).toBe(2)
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('a frame inside the failure wait trails to the end of it', async () => {
+    const a = load({ answer: () => ({ ok: false, status: 429 }) })
+    try {
+      at(7_000_000)
+      await a.dmGroupsThreadMoved('7') // fails: a minute's wait
+      at(7_040_000)
+      a.timers.length = 0
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(a.timers.length).toBe(1)
+      expect(a.timers[0].ms).toBeGreaterThanOrEqual(20_000)
+      expect(a.timers[0].ms).toBeLessThan(21_000)
     } finally {
       Date.now = realNow
     }

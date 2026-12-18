@@ -261,11 +261,11 @@ async function renderFollowImportPicker(msgsEl) {
   // path rather than asking the server for a second opinion.
   let liveSet = new Set()
   try {
-    const live = await browser.runtime.sendMessage({
-      type: 'fetch_live_status',
-      channels: follows.filter((f) => f.plat === 'twitch').map((f) => f.login),
-      kickChannels: follows.filter((f) => f.plat === 'kick').map((f) => f.login),
-    })
+    // 20 names a platform a call, through the one door the live dots use (main-live.js)
+    const live = await fetchLiveStatusBatched(
+      follows.filter((f) => f.plat === 'twitch').map((f) => f.login),
+      follows.filter((f) => f.plat === 'kick').map((f) => f.login),
+    )
     if (Array.isArray(live?.live)) for (const c of live.live) liveSet.add(`twitch:${c.toLowerCase()}`)
     if (Array.isArray(live?.kickLive)) for (const c of live.kickLive) liveSet.add(`kick:${c.toLowerCase()}`)
   } catch {

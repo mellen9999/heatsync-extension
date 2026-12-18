@@ -7,6 +7,8 @@
  * last dots when its half is missing.
  */
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { mainSource } from './main-src.js'
 
 const MAIN = mainSource()
@@ -118,4 +120,10 @@ test('the live picker asks through the batched door and falls back to the last k
   expect(picker).toContain('fetchLiveStatusBatched(twitchNames, kickNames)')
   expect(picker).toContain("let kickLive = liveNames(liveChannelSet, 'kick')")
   expect(picker).not.toMatch(/sendMessage\(\{\s*type: 'fetch_live_status'/)
+})
+
+test('the follow import asks through the batched door too (more than 20 kick follows)', () => {
+  const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'channel-mgmt.js'), 'utf8')
+  expect(src).toContain('await fetchLiveStatusBatched(')
+  expect(src).not.toMatch(/type: 'fetch_live_status'/)
 })

@@ -16,6 +16,6 @@ test('the service worker answers get_kick_followed_channels from the kick sessio
 test('"fill my cockpit" lists kick follows beside twitch ones, keyed per platform', () => {
   const src = read('src/multichat/channel-mgmt.js')
   expect(src).toContain("type: 'get_kick_followed_channels'")
-  expect(src).toContain("kickChannels: follows.filter((f) => f.plat === 'kick')")
+  expect(src).toContain("follows.filter((f) => f.plat === 'kick').map((f) => f.login)")
   expect(src).toContain('({ [b.dataset.plat]: b.dataset.login })')
 })

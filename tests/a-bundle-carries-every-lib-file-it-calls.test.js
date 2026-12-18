@@ -8,7 +8,8 @@
 import { expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { libExports, undefinedLibCalls } from '../scripts/lib/bundle-lib-calls.mjs'
+import ts from 'typescript'
+import { libExports, topLevelNames, undefinedLibCalls } from '../scripts/lib/bundle-lib-calls.mjs'
 
 const ROOT = join(import.meta.dir, '..')
 const SRC = join(ROOT, 'src')
@@ -32,8 +33,17 @@ const LIB_DIR = join(SRC, 'lib')
 const LIB_FILES = readdirSync(LIB_DIR).filter((f) => f.endsWith('.js'))
 const EXPORTS = libExports(LIB_DIR)
 
-/** the lib files named in a piece of build.js that exist in src/lib */
-const libNamed = (text) => LIB_FILES.filter((f) => text.includes(`'${f}'`))
+/** the lib files a piece of build.js names in a string (a file named only in a comment is not carried) */
+const libNamed = (text) => {
+  const sf = ts.createSourceFile('b.js', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
+  const strings = new Set()
+  const walk = (n) => {
+    if (ts.isStringLiteralLike(n)) strings.add(n.text)
+    ts.forEachChild(n, walk)
+  }
+  walk(sf)
+  return LIB_FILES.filter((f) => strings.has(f))
+}
 
 /** every name a lib file exports that these parts call, whose file the bundle does not carry */
 const missing = (parts, carried) => undefinedLibCalls(parts.join('\n'), EXPORTS, carried)
@@ -89,5 +99,53 @@ test('the finder finds a call to a file the bundle leaves out, and not a comment
   expect(missing(['function kickBadgeString() {}\nkickBadgeString()'], carried)).toEqual([])
   expect(badImports(["import { kickBadgeString } from '../lib/kick-send-wire.js'"], carried)).toEqual([
     'kick-send-wire.js',
+  ])
+})
+
+test('a lib file that exports nothing is seen too: every top-level name of it counts, a _private one does not', () => {
+  expect(EXPORTS.get('lfRead')).toBe('local-follows.js')
+  expect(EXPORTS.get('LF_TAGS_KEY')).toBe('local-follows.js')
+  expect(
+    topLevelNames('export const a = 1\nconst b = 2\nfunction c() {}\nclass D {}\nlet _e = 1\nconst { f, g: [h] } = x'),
+  ).toEqual(new Set(['a', 'b', 'c', 'D', 'f', 'h']))
+  expect([...EXPORTS.keys()].some((k) => k.startsWith('_'))).toBe(false)
+})
+
+test('a name read on one side of a ?: is a call, and a local of the same name is not the lib one', () => {
+  const carried = []
+  expect(missing(['const f = on ? lfRead : other'], carried)).toEqual(['lfRead (src/lib/local-follows.js)'])
+  expect(missing(['const f = on ? other : lfRead'], carried)).toEqual(['lfRead (src/lib/local-follows.js)'])
+  // one local `const lfRead` deep in a function never stood in for the global before; it still does not
+  expect(missing(['function g() { const lfRead = 1 }\nlfRead()'], carried)).toEqual([
+    'lfRead (src/lib/local-follows.js)',
+  ])
+  // but a parameter, a local or a catch binding that is the name is not a read of the global
+  expect(missing(['function g(lfRead) { return lfRead() }'], carried)).toEqual([])
+  expect(missing(['function g() { const lfRead = 1; return lfRead }'], carried)).toEqual([])
+  expect(missing(['try { x() } catch (lfRead) { lfRead.y }'], carried)).toEqual([])
+})
+
+test('the guard goes red when a bundle drops a lib file it needs: local-follows.js out of the list', () => {
+  const { parts, carried } = multichat()
+  expect(carried).toContain('local-follows.js')
+  const out = missing(
+    parts,
+    carried.filter((f) => f !== 'local-follows.js'),
+  )
+  expect(out).toContain('lfRead (src/lib/local-follows.js)')
+  expect(out.every((x) => x.endsWith('(src/lib/local-follows.js)'))).toBe(true)
+  // and on the text the build is about to write (no list: the file's text is simply not there)
+  const text = [
+    ...listOf('LIB_ORDER')
+      .filter((f) => f !== 'local-follows.js')
+      .map((f) => read('lib', f)),
+    ...parts,
+  ].join('\n')
+  expect(undefinedLibCalls(text, EXPORTS)).toContain('lfRead (src/lib/local-follows.js)')
+})
+
+test('a lib file named only in a comment of readMultichatModules is not carried', () => {
+  expect(libNamed("// the file 'local-follows.js' is not carried\nconst x = ['paint-core.js']")).toEqual([
+    'paint-core.js',
   ])
 })

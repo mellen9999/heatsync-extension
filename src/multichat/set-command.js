@@ -12,8 +12,11 @@ function runSetCommand(rest, input) {
   }
   const rawKey = m[1]
   const lk = rawKey.toLowerCase()
+  // the key, its one-word alias, or a short word the site shares (the registry's SET_WORDS)
   const def =
-    typeof SETTINGS !== 'undefined' ? SETTINGS.find((d) => d.key.toLowerCase() === lk || d.alias === lk) : null
+    typeof SETTINGS !== 'undefined'
+      ? SETTINGS.find((d) => d.key.toLowerCase() === lk || d.alias === lk || d.key === SET_WORDS[lk]?.ext)
+      : null
   if (!def) {
     showToast(t('mc_input_set_unknown', [rawKey]) || `unknown setting: ${rawKey}`, 'error')
     return

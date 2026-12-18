@@ -570,6 +570,30 @@ export function parseModeLength(arg, unit) {
   return Math.ceil((n * { '': 60, s: 1, m: 60, h: 3600, d: 86400, w: 604800 }[suf]) / 60)
 }
 
+/**
+ * The short names /set takes, one list for the site and the extension: a word, and the key it stands for in each
+ * app (the settings differ in name, not in what they do). The key itself, in any case, always works too, and
+ * the extension's own one-word aliases keep working; this list is what makes a word typed in one app land in the other.
+ * A setting one app does not have is left off (avatars, link previews),, and so are the two switches that
+ * join no shared list by name (each app keeps its own words for them).
+ */
+export const SET_WORDS = {
+  zebra: { site: 'alternatingLines', ext: 'zebra' },
+  timestamps: { site: 'chatTimestamps', ext: 'timestamps' },
+  font: { site: 'fontFamily', ext: 'fontFamily' },
+  vi: { site: 'viMode', ext: 'viMode' },
+  links: { site: 'clickableLinks', ext: 'linksEnabled' },
+  wysiwyg: { site: 'emoteWysiwyg', ext: 'wysiwygEnabled' },
+  badges: { site: 'platformBadges', ext: 'showPlatformBadges' },
+  platformbadges: { site: 'platformBadges', ext: 'showPlatformBadges' },
+  showplatformbadges: { site: 'platformBadges', ext: 'showPlatformBadges' },
+  autohide: { site: 'chatTileAutoHideInput', ext: 'autoHideEmpty' },
+  dimtimeouts: { site: 'dimTimeouts', ext: 'hs_dim_timeouts' },
+  firstchatter: { site: 'firstChatterGlow', ext: 'firstChatterGlow' },
+  readable: { site: 'readableNames', ext: 'hs_readable_names' },
+  volume: { site: 'mentionSoundVolume', ext: 'mentionSoundVolume' },
+}
+
 /** The longest mute: a year, the same in every app. */
 export const MAX_MUTE_SEC = 365 * 86400
 

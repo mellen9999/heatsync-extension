@@ -15,6 +15,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { coerceSettingValue, SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
+import { SET_WORDS } from '../src/multichat/slash-registry.js'
 import { mainSource } from './main-src.js'
 
 const ROOT = join(import.meta.dir, '..')
@@ -93,6 +94,7 @@ describe('/set speaks the numbers the settings page shows', () => {
     const toasts = []
     const g = {
       SETTINGS,
+      SET_WORDS,
       t: (k, subs) => `${k}${subs ? `:${subs.join(',')}` : ''}`,
       showToast: (m, kind) => toasts.push([m, kind]),
       clearInput: () => {},

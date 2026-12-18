@@ -5,7 +5,7 @@
     "local: settings that stay on one device and never ride the account (a per-device switch such as the install check-in). an app must not send or adopt one.",
     "retired: keys the ext cut. old builds and old account blobs still carry them; an app must never adopt one from the account and must not write one.",
     "deviceLocal: keys the account refuses outright (the server rejects a patch that holds one). largeKeys: keys over the browser sync quota that ride the account alone, each capped at largeKeyMax characters; a bigger value stays on the device.",
-    "bridged: the settings the site's server carries between the extension's store and the site's: the extension key, the site key, and the values the wire carries for it (each must arrive as the same value, both ways). extOnly and siteOnly: the synced keys the bridge does not carry, grouped by why; a key on one side only must be in one of them.",
+    "bridged: the settings the site's server carries between the extension's store and the site's: the extension key, the site key, and the values the wire carries for it (each must arrive as the same value, both ways). bridgedMaps: a setting that is a map of switches in the extension (which stream events draw a line) and one key per switch on the site, as the extension key and, for each switch, the site's key; a switch with no site key is not carried. extOnly and siteOnly: the synced keys the bridge does not carry, grouped by why; a key on one side only must be in one of them.",
     "an app carries a subset: each key it syncs must be in synced with the type and shape it writes, with the default it assumes, and never in local, retired or deviceLocal. a runner that meets a type it does not know must fail, never skip."
   ],
   "synced": {
@@ -128,9 +128,13 @@
     {"ext":"wysiwygEnabled","site":"emoteWysiwyg","samples":[true,false]},
     {"ext":"zebra","site":"alternatingLines","samples":[true,false]}
   ],
+  "bridgedMaps": [
+    {"ext":"hermesEvents","flags":{"online":"onlineEvents","offline":"offlineEvents","gameSwitch":"gameSwitchEvents","raid":"raidEvents","hype":"hypeEvents","sub":"subGiftEvents","redeem":"redeemEvents","ytSuperchat":"ytSuperchatEvents","ytSupersticker":"ytSuperstickerEvents","ytMembership":"ytMembershipEvents","ytMilestone":"ytMilestoneEvents","ytGiftMemberships":"ytGiftEvents"}},
+    {"ext":"inlineNotifs","flags":{"dm":"inlineNotifDm","moment":"inlineNotifMoment"}}
+  ],
   "extOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","customFontName","fontFamily","fontSize","hiddenTabs","showNamePaints"],
-    "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","scrollWheelVolume","startChatHidden","subsystems","tabPosition","ytChatOnNonLive","ytShowSuggestions"]
+    "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hs_show_pronouns","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","scrollWheelVolume","startChatHidden","subsystems","tabPosition","ytChatOnNonLive","ytShowSuggestions"]
   },
   "siteOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints"],

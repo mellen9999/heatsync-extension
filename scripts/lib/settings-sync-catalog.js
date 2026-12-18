@@ -66,6 +66,29 @@ const BRIDGED = [
   ['wysiwygEnabled', 'emoteWysiwyg'],
   ['zebra', 'alternatingLines'],
 ]
+// The switch maps the site keeps one key per switch of (server/lib/settings-bridge.ts MAP_PAIRS): the extension's key, and for each
+// switch of the map the site's own key. A switch with no site key (hermesEvents pred and poll, inlineNotifs op, mop and re) stays
+// in the extension's map and is never carried.
+const BRIDGED_MAPS = [
+  {
+    ext: 'hermesEvents',
+    flags: {
+      online: 'onlineEvents',
+      offline: 'offlineEvents',
+      gameSwitch: 'gameSwitchEvents',
+      raid: 'raidEvents',
+      hype: 'hypeEvents',
+      sub: 'subGiftEvents',
+      redeem: 'redeemEvents',
+      ytSuperchat: 'ytSuperchatEvents',
+      ytSupersticker: 'ytSuperstickerEvents',
+      ytMembership: 'ytMembershipEvents',
+      ytMilestone: 'ytMilestoneEvents',
+      ytGiftMemberships: 'ytGiftEvents',
+    },
+  },
+  { ext: 'inlineNotifs', flags: { dm: 'inlineNotifDm', moment: 'inlineNotifMoment' } },
+]
 // values the wire carries for the types whose options are not a short list
 const WIRE_SAMPLES = {
   chatFilterRules: ['[]', '[{"match":"x"}]'],
@@ -100,9 +123,7 @@ const EXT_ONLY = {
     'chatPositionPrevious',
     'crossFollowKick',
     'crossFollowTwitch',
-    'hermesEvents',
     'hs_show_pronouns',
-    'inlineNotifs',
     'linkPreviewsEnabled',
     'liveChannel',
     'mediaEmbedsEnabled',
@@ -153,8 +174,18 @@ function bridgedCatalog(synced) {
   })
 }
 
+function bridgedMapsCatalog(synced) {
+  for (const m of BRIDGED_MAPS) {
+    const e = synced[m.ext]
+    if (!e || e.type !== 'boolmap') throw new Error(`bridged map ${m.ext} is not a synced boolmap`)
+    const bad = Object.keys(m.flags).filter((f) => !e.options.includes(f))
+    if (bad.length) throw new Error(`bridged map ${m.ext} names switches it does not have: ${bad.join(', ')}`)
+  }
+  return BRIDGED_MAPS
+}
+
 function extOnlyCatalog(synced) {
-  const bridged = new Set(BRIDGED.map((p) => p[0]))
+  const bridged = new Set([...BRIDGED.map((p) => p[0]), ...BRIDGED_MAPS.map((m) => m.ext)])
   const listed = Object.values(EXT_ONLY).flat()
   const missing = Object.keys(synced).filter((k) => !bridged.has(k) && !listed.includes(k))
   if (missing.length) throw new Error(`synced keys the bridge does not carry need a reason in EXT_ONLY: ${missing.join(', ')}`)
@@ -176,6 +207,7 @@ export function syncCatalog() {
     largeKeys: [...UI_SYNC_BLOCKLIST].filter((k) => !DEVICE_LOCAL_KEYS.has(k)).sort(byKey),
     largeKeyMax: LARGE_KEY_SYNC_MAX,
     bridged: bridgedCatalog(synced),
+    bridgedMaps: bridgedMapsCatalog(synced),
     extOnly: extOnlyCatalog(synced),
     siteOnly: SITE_ONLY,
   }
@@ -187,7 +219,7 @@ const ABOUT = [
   'local: settings that stay on one device and never ride the account (a per-device switch such as the install check-in). an app must not send or adopt one.',
   'retired: keys the ext cut. old builds and old account blobs still carry them; an app must never adopt one from the account and must not write one.',
   'deviceLocal: keys the account refuses outright (the server rejects a patch that holds one). largeKeys: keys over the browser sync quota that ride the account alone, each capped at largeKeyMax characters; a bigger value stays on the device.',
-  "bridged: the settings the site's server carries between the extension's store and the site's: the extension key, the site key, and the values the wire carries for it (each must arrive as the same value, both ways). extOnly and siteOnly: the synced keys the bridge does not carry, grouped by why; a key on one side only must be in one of them.",
+  "bridged: the settings the site's server carries between the extension's store and the site's: the extension key, the site key, and the values the wire carries for it (each must arrive as the same value, both ways). bridgedMaps: a setting that is a map of switches in the extension (which stream events draw a line) and one key per switch on the site, as the extension key and, for each switch, the site's key; a switch with no site key is not carried. extOnly and siteOnly: the synced keys the bridge does not carry, grouped by why; a key on one side only must be in one of them.",
   'an app carries a subset: each key it syncs must be in synced with the type and shape it writes, with the default it assumes, and never in local, retired or deviceLocal. a runner that meets a type it does not know must fail, never skip.',
 ]
 
@@ -205,6 +237,7 @@ export function catalogText() {
     `  "largeKeys": ${line(c.largeKeys)},`,
     `  "largeKeyMax": ${c.largeKeyMax},`,
     `  "bridged": [\n${c.bridged.map((b) => `    ${line(b)}`).join(',\n')}\n  ],`,
+    `  "bridgedMaps": [\n${c.bridgedMaps.map((b) => `    ${line(b)}`).join(',\n')}\n  ],`,
     `  "extOnly": {\n${Object.entries(c.extOnly).map(([r, ks]) => `    ${line(r)}: ${line(ks)}`).join(',\n')}\n  },`,
     `  "siteOnly": {\n${Object.entries(c.siteOnly).map(([r, ks]) => `    ${line(r)}: ${line(ks)}`).join(',\n')}\n  }`,
     '}',

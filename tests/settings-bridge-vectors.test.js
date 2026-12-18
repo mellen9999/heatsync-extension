@@ -109,7 +109,7 @@ describe('the bridged settings, the same rows the site holds its server to', () 
   })
 
   test('a key on one side only is listed with a reason, and the lists add up', () => {
-    const bridged = new Set(vectors.bridged.map((b) => b.ext))
+    const bridged = new Set([...vectors.bridged.map((b) => b.ext), ...vectors.bridgedMaps.map((m) => m.ext)])
     const listed = Object.values(vectors.extOnly).flat()
     expect(listed.sort()).toEqual(
       Object.keys(vectors.synced)
@@ -120,7 +120,27 @@ describe('the bridged settings, the same rows the site holds its server to', () 
       expect(reason.length, 'a reason').toBeGreaterThan(20)
     }
     // a key listed as site-only must not also be a bridged site key
-    const sites = new Set(vectors.bridged.map((b) => b.site))
+    const sites = new Set([
+      ...vectors.bridged.map((b) => b.site),
+      ...vectors.bridgedMaps.flatMap((m) => Object.values(m.flags)),
+    ])
     for (const k of Object.values(vectors.siteOnly).flat()) expect(sites.has(k), k).toBe(false)
+  })
+
+  test("a switch map: every switch named is one this map has, the map is synced and kept whole by this side's receive and send", () => {
+    for (const m of vectors.bridgedMaps) {
+      const d = def(m.ext)
+      expect(d?.type, m.ext).toBe('boolmap')
+      expect(d?.scope, m.ext).toBe('sync')
+      const names = Object.keys(m.flags)
+      expect(names.length, m.ext).toBeGreaterThan(0)
+      for (const f of names) expect(vectors.synced[m.ext].options, `${m.ext}.${f}`).toContain(f)
+      // the whole map the server hands over (the switches the site changed laid over the stored ones) is stored as it is
+      const map = Object.fromEntries(vectors.synced[m.ext].options.map((f, i) => [f, i % 2 === 0]))
+      expect(validateSettingValue(d, map), m.ext).toBe(true)
+      expect(splitIncomingUiState({ [m.ext]: map }).sync[m.ext], m.ext).toEqual(map)
+      // a switch flipped here goes up as the map, whole
+      expect(sendPatch(m.ext, map), m.ext).toEqual([{ type: 'ui-state:sync', patch: { [m.ext]: map } }])
+    }
   })
 })

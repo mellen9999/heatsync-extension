@@ -27,6 +27,7 @@ describe('settings-sync vectors', () => {
     expect(Object.keys(file).sort()).toEqual([
       'about',
       'bridged',
+      'bridgedMaps',
       'deviceLocal',
       'extOnly',
       'largeKeyMax',

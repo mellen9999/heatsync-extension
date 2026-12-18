@@ -238,6 +238,10 @@ function updateKickTopNavHeight() {
   document.documentElement.style.setProperty('--hs-kick-topnav-h', `${h}px`)
 }
 
+// The bar being watched. Kick's page replaces it (a soft nav, a re-render), and a bar that is not drawn yet
+// at load is drawn a moment after: an observer left on a node that is gone follows nothing, and the panel
+// kept the height of the bar it started with.
+let _kickTopNavEl = null
 function setupKickTopNavObserver() {
   if (!isKick) return
   if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-kick-topnav-h', `${_kickTopNavH}px`)
@@ -248,12 +252,50 @@ function setupKickTopNavObserver() {
     _kickTopNavObs = null
   }
   const nav = hostTopBar(KICK_TOP_BAR, 'kick:top-bar')
+  _kickTopNavEl = nav
   if (nav && typeof ResizeObserver !== 'undefined') {
-    _kickTopNavObs = new ResizeObserver(() => updateKickTopNavHeight())
+    // a node taken out of the page reports a size change on its way out: that is the moment to look for its successor
+    _kickTopNavObs = new ResizeObserver(() => (nav.isConnected ? updateKickTopNavHeight() : rearmKickTopNav()))
     _kickTopNavObs.observe(nav)
     cleanup.trackObserver(_kickTopNavObs)
   }
   updateKickTopNavHeight()
+  if (!nav) armKickBarWatch()
+}
+
+/** Watch the bar again when the one watched left the page, or a different one is the bar now. */
+function rearmKickTopNav() {
+  if (!isKick) return
+  const now = hostTopBar(KICK_TOP_BAR, 'kick:top-bar')
+  if (_kickTopNavEl?.isConnected && (!now || now === _kickTopNavEl)) return
+  setupKickTopNavObserver()
+}
+
+// No bar drawn yet (kick draws it after the page is up): look again as the page is built, for 15s at most,
+// at most 4 times a second. A page that really has no bar (a popout) never gets one: it gives up.
+let _kickBarWatch = null
+function armKickBarWatch() {
+  if (_kickBarWatch) return
+  let wait = null
+  const stop = () => {
+    if (wait) cleanup.clearTimeout(wait)
+    wait = null
+    if (!_kickBarWatch) return
+    cleanup.untrackObserver(_kickBarWatch)
+    _kickBarWatch = null
+  }
+  _kickBarWatch = new MutationObserver(() => {
+    if (wait) return
+    wait = cleanup.setTimeout(() => {
+      wait = null
+      if (!hostTopBar(KICK_TOP_BAR, 'kick:top-bar')) return
+      stop()
+      setupKickTopNavObserver()
+    }, 250)
+  })
+  _kickBarWatch.observe(document.getElementById('__next') || document.body, { childList: true, subtree: true })
+  cleanup.trackObserver(_kickBarWatch)
+  cleanup.setTimeout(stop, 15000, 'kick-bar-watch')
 }
 
 // Mirror of updateTwitchNoChannelClass for Kick. #channel-chatroom is
@@ -375,6 +417,9 @@ function armKickHostWatch(c) {
 // class for the new URL, and reparent into a freshly-mounted #channel-
 // chatroom once it appears (channel pages).
 function softKickNav(prevLiveCh) {
+  try {
+    rearmKickTopNav()
+  } catch (_) {}
   const container = document.getElementById('hs-mc-container')
   // Bug #5: if the container is gone (e.g. back-button landed on a page
   // before our script had mounted it, or a prior nav already removed it),

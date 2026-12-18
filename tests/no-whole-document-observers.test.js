@@ -33,8 +33,8 @@ const ALLOWED = {
     why: 'waits for #injected-channel-player, which kick mounts at no fixed depth; disconnects on mount; the callback is one id lookup',
   },
   "src/multichat/kick-host.js::document.getElementById('__next') || document.body": {
-    n: 2,
-    why: 'bounded: the chatroom watch (15s) and the soft-nav reparent (4s); kick has no narrower ancestor present before the chatroom',
+    n: 3,
+    why: 'bounded: the chatroom watch (15s), the soft-nav reparent (4s) and the wait for the top bar (15s, one look per 250ms); kick has no narrower ancestor present before them',
   },
   'src/multichat/main-tabs.js::document.documentElement': {
     why: 'waits for the late youtube chat frame, which youtube moves between #secondary and #below; disconnects on find and on abort; the callback is one id lookup',

@@ -31,6 +31,8 @@ const BODY = [
   fn(POS, 'hostTopBarBottom'),
   fn(KICK, 'updateKickTopNavHeight'),
   fn(KICK, 'setupKickTopNavObserver'),
+  fn(KICK, 'rearmKickTopNav'),
+  fn(KICK, 'armKickBarWatch'),
 ].join('\n')
 
 let win
@@ -55,19 +57,23 @@ function kick(html, boxes) {
     'innerWidth',
     'getComputedStyle',
     'ResizeObserver',
+    'MutationObserver',
     'hsQuery',
     'cleanup',
     'hsReportOnce',
     'hsQueryAll',
-    `const isKick = true\nlet theatreMode = false\nlet _kickTopNavObs = null\nlet _kickTopNavH = 60\nlet _hostMeasuredOff = false\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
+    `const isKick = true\nlet theatreMode = false\nlet _kickTopNavObs = null\nlet _kickTopNavEl = null\nlet _kickBarWatch = null\nlet _kickTopNavH = 60\nlet _hostMeasuredOff = false\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
   )(
     win.document,
     900,
     1600,
     (e) => e.style,
     RO,
+    class {
+      observe() {}
+    },
     (_name, sel) => win.document.querySelector(sel),
-    { trackObserver() {} },
+    { trackObserver() {}, setTimeout() {} },
     () => {},
     (_name, sel) => win.document.querySelectorAll(sel),
   )

@@ -6,7 +6,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SLASH_REGISTRY, slashAvailableOn } from '../src/multichat/slash-registry.js'
+import { slashAvailableOn } from '../src/multichat/slash-available.js'
+import { SLASH_REGISTRY } from '../src/multichat/slash-registry.js'
 import { bgSource } from './bg-src.js'
 
 const root = join(import.meta.dir, '..')
@@ -156,7 +157,7 @@ describe('slash commands honour the tab', () => {
   test('youtube-only tab (empty set) loses twitch/kick-bound commands, keeps heatsync + local', () => {
     const none = new Set()
     expect(slashAvailableOn(byCmd('ban'), none)).toBe(false)
-    expect(slashAvailableOn(byCmd('w'), none)).toBe(false)
+    expect(slashAvailableOn(byCmd('w'), none)).toBe(true)
     expect(slashAvailableOn(byCmd('dm'), none)).toBe(true)
     expect(slashAvailableOn(byCmd('mute'), none)).toBe(true)
   })

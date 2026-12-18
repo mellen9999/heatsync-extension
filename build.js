@@ -975,6 +975,7 @@ function verifyLibSlim(entryName, entrySrc, extras) {
 const MULTICHAT_MODULES = [
   'bootstrap.js',
   'slash-registry.js',
+  'slash-available.js',
   'tab-registry.js',
   'kick-native-tap.js',
   'send-targets.js',

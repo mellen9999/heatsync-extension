@@ -378,20 +378,9 @@ function listenForSettingsChanges() {
   if (_onceGuardsMain.settingsListener) return
   _onceGuardsMain.settingsListener = true
 
-  // Listen for messages from popup — tracked through cleanup so SPA
+  // Listen for messages from the background — tracked through cleanup so SPA
   // reinit removes the prior handler and replaces it.
   cleanup.addListener(chrome.runtime?.onMessage, (msg) => {
-    if (msg.type === 'ui_settings_changed' && msg.settings) {
-      log('Settings changed via message:', msg.settings)
-      if (msg.settings.tabPosition !== undefined && msg.settings.tabPosition !== tabPosition) {
-        tabPosition = msg.settings.tabPosition
-        applyTabsPosition()
-      }
-      if (msg.settings.chatPosition !== undefined && msg.settings.chatPosition !== chatPosition) {
-        chatPosition = msg.settings.chatPosition
-        applyChatPosition()
-      }
-    }
     if (msg.type === 'debug_log' && MC_DEBUG) console.log('[hs-bg]', msg.msg)
     if (msg.type === 'api_status') {
       try {

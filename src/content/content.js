@@ -3514,10 +3514,6 @@
           break
         }
 
-        case 'ui_settings_changed':
-          applyUiSettings(message.settings)
-          break
-
         case 'cosmetics_update': {
           const bttv = Object.entries(message.bttvBadges || {})
           const ffz = new BadgeIndex(message.ffzBadges)

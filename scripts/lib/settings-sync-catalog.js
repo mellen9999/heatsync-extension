@@ -47,6 +47,7 @@ const BRIDGED = [
   ['personalEmotes', 'personalEmotes'],
   ['pickerRoomOnly', 'pickerRoomOnly'],
   ['suggestInventoryEmotes', 'suggestInventoryEmotes'],
+  ['tabCounter', 'tabCounter'],
   ['tabOpensEmoteList', 'tabOpensEmoteList'],
   ['textBadges', 'textBadges'],
   ['theme', 'theme'],
@@ -79,7 +80,6 @@ const EXT_ONLY = {
     'mentionSoundVolume',
     'mentionTitleFlash',
     'showNamePaints',
-    'tabCounter',
   ],
   [CLASS_3]: ['modBanReasons', 'modConfirmBan', 'showPlatformBadges'],
   'the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it': [
@@ -114,7 +114,7 @@ const EXT_ONLY = {
 }
 // The site's synced keys with no extension twin, with why. The site's test holds this to its registry.
 const SITE_ONLY = {
-  [SAME_KEY_OTHER_SHAPE]: ['hiddenTabs', 'showNamePaints', 'tabCounter'],
+  [SAME_KEY_OTHER_SHAPE]: ['hiddenTabs', 'showNamePaints'],
   [CLASS_3]: ['banReasons', 'confirmBan', 'dimTimeouts', 'emojiScale', 'emoteScale', 'platformBadges'],
   "the site's own pages, nav and live-grid state": [
     'liveGridSort',

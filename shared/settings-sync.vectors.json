@@ -109,6 +109,7 @@
     {"ext":"personalEmotes","site":"personalEmotes","samples":[true,false]},
     {"ext":"pickerRoomOnly","site":"pickerRoomOnly","samples":[true,false]},
     {"ext":"suggestInventoryEmotes","site":"suggestInventoryEmotes","samples":[true,false]},
+    {"ext":"tabCounter","site":"tabCounter","samples":["off","unread","heat"]},
     {"ext":"tabOpensEmoteList","site":"tabOpensEmoteList","samples":[true,false]},
     {"ext":"textBadges","site":"textBadges","samples":[true,false]},
     {"ext":"theme","site":"theme","samples":["heatsync","gruvbox","hs1:000000.ffffff.ff0000.00ff00.ffff00.8888ff.ff00ff.00ffff"]},
@@ -120,13 +121,13 @@
     {"ext":"zebra","site":"alternatingLines","samples":[true,false]}
   ],
   "extOnly": {
-    "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","caseInsensitiveEmotes","customFontName","fontFamily","fontSize","hiddenTabs","mentionSoundVolume","mentionTitleFlash","showNamePaints","tabCounter"],
+    "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","caseInsensitiveEmotes","customFontName","fontFamily","fontSize","hiddenTabs","mentionSoundVolume","mentionTitleFlash","showNamePaints"],
     "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["modBanReasons","modConfirmBan","showPlatformBadges"],
     "the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it": ["streamEventTabHighlight"],
     "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","scrollWheelVolume","startChatHidden","subsystems","tabPosition","wysiwygEnabled","ytChatOnNonLive","ytShowSuggestions"]
   },
   "siteOnly": {
-    "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints","tabCounter"],
+    "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints"],
     "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["banReasons","confirmBan","dimTimeouts","emojiScale","emoteScale","platformBadges"],
     "the site's own pages, nav and live-grid state": ["liveGridSort","navTabOrder","navTabsHidden","platformFilters"],
     "the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state": ["emoteFavorites"],

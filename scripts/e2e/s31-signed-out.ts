@@ -375,7 +375,7 @@ export async function s31SignedOut() {
       rec('no console or page errors from the extension\'s own code', host, mine.length === 0, 'page errors + console errors + hs_errors', `${ours.length - ownConsole.length} console errors and ${sitePageErrs.filter((x) => x.startsWith(host)).length} page errors are the site's own (the same lines with no extension loaded, or no extension frame in the stack)${mine.length ? `; ours: ${mine.slice(0, 3).join(' | ')}` : ''}`)
       } catch (e) {
         await shot(p, `crash-${host}`)
-        rec('the walk finished without a crash', host, false, `crash-${host}.png`, String(e).split('\n')[0].slice(0, 200))
+        rec('the walk finished without a crash', host, false, `crash-${host}.png`, `${String(e).split('\n')[0].slice(0, 160)} at ${(String(e?.stack || '').split('\n').find((l) => l.includes('s31')) || '?').trim().slice(-60)}`)
       }
       await p.close().catch(() => {})
     }

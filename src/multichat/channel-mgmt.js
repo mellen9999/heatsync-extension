@@ -765,7 +765,6 @@ function removeChannel(tabId) {
   config.channels = config.channels.filter((c) => c.id !== tabId)
   saveConfig()
   _dropTabCache(tabId)
-  hsTabDraftDrop(tabId) // what was typed for it goes with it
   // Drop the tab's unread/heat state too — otherwise re-adding the same
   // channel later inherits a stale count from before it was removed.
   dropTabActivity(tabId)

@@ -1127,9 +1127,7 @@ function switchTab(id, sub, subOpts) {
   finishFirstPaint()
   flushHeldOlder()
   snapshotTabState(currentTab)
-  hsTabDraftStash(currentTab) // what was typed here stays with this tab
   currentTab = id
-  hsTabDraftRestore(id) // and what was typed in the tab we are going to comes back
   renderEmoteOutage() // the saved-emotes line follows the tab's own rooms
   resetScrollback() // new tab starts at the live tail, not prior scrollback depth
   markTabSeen(id)

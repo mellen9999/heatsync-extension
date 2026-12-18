@@ -144,16 +144,30 @@ function dmGroupRoute(data) {
     return true
   }
   if (!hsAuthToken) return false
-  // a thread this panel has not met (a group just made, or a first line from a stranger): read the list, then decide
-  dmGroupsLoad().then(() => {
-    const known = dmThreads.get(threadId)
-    if (known?.group) dmGroupLine(data, known)
-    else if (String(data.from_user_id) !== String(hsCurrentUserId)) handleIncomingDm(data)
-  })
+  // a thread this panel has not met (a group just made, or a first line from a stranger): read the list, then decide.
+  // a load already in flight began before this frame, so its list may not hold the thread: one fresh load after it
+  const staleList = !!dmThreadsLoading
+  ;(async () => {
+    await dmGroupsLoad()
+    if (!dmThreads.has(threadId) && staleList) await dmGroupsLoad()
+    const th = dmThreads.get(threadId)
+    if (th?.group) dmGroupLine(data, th)
+    else if (th) {
+      if (String(data.from_user_id) !== String(hsCurrentUserId)) handleIncomingDm(data)
+    } else if (String(data.from_user_id) !== String(hsCurrentUserId)) {
+      // the list never answered for this thread: say what is known (a conversation, who spoke), never a 1:1 line,
+      // and leave /r where it was; the next load names the thread
+      dmGroupLine(
+        data,
+        { id: threadId, group: true, name: t('mc_dmgroup_fallback'), members: [], unread: 0, at: 0 },
+        true,
+      )
+    }
+  })()
   return true
 }
 
-function dmGroupLine(data, th) {
+function dmGroupLine(data, th, unlisted = false) {
   const row = dmGroupRowOf({ ...data, sender_id: data.from_user_id }, th)
   if (!row) return
   const key = row.key
@@ -174,7 +188,7 @@ function dmGroupLine(data, th) {
     whisperSaveDebounced()
     return
   }
-  lastWhisperKey = key
+  if (!unlisted) lastWhisperKey = key
   noteSeenEvent('whispers', row.time)
   if (currentTab === 'whispers') {
     bumpSeen('whispers')

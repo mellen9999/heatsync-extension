@@ -46,13 +46,14 @@ const frame = (o = {}) => ({
   ...o,
 })
 
-function rig({ down = false } = {}) {
+function rig({ down = false, lists = null, gate = null } = {}) {
   const document = new Window().document
   const msgsEl = document.createElement('div')
   msgsEl.id = 'hs-mc-messages'
   document.body.appendChild(msgsEl)
   const seen = new Set()
   const posted = []
+  let listReads = 0
   const g = {
     document,
     t,
@@ -95,7 +96,13 @@ function rig({ down = false } = {}) {
     apiFetch: async (path, o) => {
       posted.push([o?.method || 'GET', path, o?.body])
       if (down && o?.method === 'POST') return { ok: false, status: 500, error: 'down' }
-      if (path === '/api/dm/threads') return { ok: true, data: { threads } }
+      if (path === '/api/dm/threads') {
+        // lists: what each read of the list answers, in order (null = the plain list); gate holds the first read open
+        const n = listReads++
+        if (n === 0 && gate) await gate
+        const one = lists ? lists[Math.min(n, lists.length - 1)] : threads
+        return one ? { ok: true, data: { threads: one } } : { ok: false, status: 429, error: 'slow down' }
+      }
       if (path.includes('/messages?')) return { ok: true, data: { messages: [] } }
       return { ok: true, data: {} }
     },
@@ -135,6 +142,34 @@ describe('a line in a group thread', () => {
     expect(await a.sendWhisperMessage(a.g.armedReplyKey || a.g.lastWhisperKey, 'on my way')).toBe(true)
     expect(a.posted).toEqual([['POST', '/api/dm/threads/7/messages', { content: 'on my way', sendId: 'send-1' }]])
     expect(a.g.whisperTimeline.at(-1)).toMatchObject({ key: 'hsg:7', self: true, status: 'sent' })
+  })
+
+  test("a new group whose first line lands while the list is being read is still the group's", async () => {
+    let open
+    const gate = new Promise((r) => {
+      open = r
+    })
+    const fresh = [...threads, { ...threads[0], id: 9, name: 'night shift' }]
+    // the first read began before the line and answers the old list; the second answers with the new group
+    const a = rig({ lists: [threads, fresh], gate })
+    const first = a.dmGroupsLoad()
+    a.handleDmThreadMessage(frame({ threadId: '9', id: '104' }))
+    open()
+    await first
+    await new Promise((r) => setTimeout(r, 20))
+    expect(a.g.incoming).toEqual([])
+    expect(a.g.whisperTimeline.map((m) => [m.key, m.user, m.group])).toEqual([['hsg:9', 'Bob', true]])
+    expect(a.g.lastWhisperKey).toBe('hsg:9')
+  })
+
+  test('a line whose thread the list cannot answer for is no 1:1 line and leaves /r where it was', async () => {
+    const a = rig({ lists: [null] })
+    a.g.lastWhisperKey = 'hs:5'
+    a.handleDmThreadMessage(frame({ threadId: '9', id: '105' }))
+    await new Promise((r) => setTimeout(r, 20))
+    expect(a.g.incoming).toEqual([])
+    expect(a.g.whisperTimeline.map((m) => [m.key, m.user, m.group])).toEqual([['hsg:9', 'Bob', true]])
+    expect(a.g.lastWhisperKey).toBe('hs:5')
   })
 
   test('a 1:1 thread line still goes the 1:1 way', async () => {

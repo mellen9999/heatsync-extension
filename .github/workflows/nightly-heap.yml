@@ -275,6 +275,16 @@ jobs:
         if: ${{ failure() }}
         run: cat "${{ runner.temp }}/e2e/report.json" || true
 
+      # notify-failure folds every shard's report into the words of the page (scripts/e2e/page-words.ts)
+      - name: keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-report-${{ matrix.shard }}
+          path: ${{ runner.temp }}/e2e/report.json
+          if-no-files-found: warn
+          retention-days: 7
+
   notify-failure:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -301,13 +311,47 @@ jobs:
     # hand cancel.
     if: ${{ (failure() || cancelled()) && github.event_name == 'schedule' }}
     steps:
+      # the page's words: what failed, by host, in the shape a person recognises. Every step that
+      # builds them may fail on its own (a download, a setup) and the alert still goes, as it always
+      # did, with no reason rather than none
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        continue-on-error: true
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        continue-on-error: true
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          pattern: e2e-report-*
+          path: ${{ runner.temp }}/reports
+
+      - name: words
+        id: words
+        continue-on-error: true
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: bun scripts/e2e/page-words.ts "${{ runner.temp }}/reports" --needs "$NEEDS"
+
       - name: spool alert
+        env:
+          OPS_INTAKE_KEY: ${{ secrets.OPS_INTAKE_KEY }}
+          REASON: ${{ steps.words.outputs.reason }}
+          WORKFLOW: ext ${{ github.workflow }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
         run: |
+          body=$(jq -n --arg workflow "$WORKFLOW" --arg run_id "$RUN_ID" --arg attempt "$ATTEMPT" --arg branch "$BRANCH" --arg sha "$SHA" --arg reason "$REASON" \
+            '{workflow: $workflow, run_id: $run_id, attempt: $attempt, branch: $branch, sha: $sha, reason: $reason}')
           code=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' -X POST \
             "https://heatsync.org/api/ops/intake/ci" \
-            -H "Authorization: Bearer ${{ secrets.OPS_INTAKE_KEY }}" \
+            -H "Authorization: Bearer $OPS_INTAKE_KEY" \
             -H 'content-type: application/json' \
-            -d "{\"workflow\":\"ext ${{ github.workflow }}\",\"run_id\":\"${{ github.run_id }}\",\"attempt\":\"${{ github.run_attempt }}\",\"branch\":\"${{ github.ref_name }}\",\"sha\":\"${{ github.sha }}\"}" \
+            -d "$body" \
             || echo 000)
           if [ "$code" = 204 ]; then
             echo "::notice::ops-intake accepted the ext alert"

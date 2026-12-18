@@ -34,11 +34,16 @@ import {
   watchErrors,
 } from './lib'
 
+type Plat = 'twitch' | 'kick'
 const API_HOSTS = ['7tv.io', '7tv.app', 'betterttv.net', 'frankerfacez.com', 'heatsync.org']
+// a kick room's own emotes and its id come from kick.com and files.kick.com: they go dark too
+const KICK_HOSTS = ['kick.com']
 const CDN = /^https:\/\/(cdn\.7tv\.app|cdn\.betterttv\.net|cdn\.frankerfacez\.com|cdn\.heatsync\.org)\//
+const KICK_CDN = /^https:\/\/(cdn\.7tv\.app|cdn\.betterttv\.net|cdn\.frankerfacez\.com|cdn\.heatsync\.org|files\.kick\.com)\//
+const pageUrl = (plat: Plat, ch: string) => (plat === 'kick' ? `https://kick.com/${ch}` : `https://www.twitch.tv/${ch}`)
 
 /** Make the worker's fetch reject for the provider hosts (or stop doing so). */
-async function workerOutage(env: Env, on: boolean) {
+async function workerOutage(env: Env, on: boolean, hosts: string[] = API_HOSTS) {
   await env.worker().evaluate(
     ({ on, hosts }) => {
       const g = self as any
@@ -52,7 +57,7 @@ async function workerOutage(env: Env, on: boolean) {
           }
         : g.__e2eFetch
     },
-    { on, hosts: API_HOSTS },
+    { on, hosts },
   )
 }
 
@@ -90,22 +95,26 @@ async function newRowImages(p: any, afterKey: string) {
   }, afterKey)
 }
 
-export async function s5Outage() {
-  scenario('s5 emote providers go dark, then come back')
-  const [a, b] = await liveChannels('twitch', 2)
+export const s5Outage = () => s5('twitch')
+export const s5Kick = () => s5('kick')
+
+async function s5(plat: Plat) {
+  scenario(plat === 'kick' ? 's5 emote providers go dark, then come back, on kick' : 's5 emote providers go dark, then come back')
+  const [a, b] = await liveChannels(plat, 2)
+  const hosts = plat === 'kick' ? [...API_HOSTS, ...KICK_HOSTS] : API_HOSTS
   const env = await launch()
   const errs: string[] = []
   let cdnDown = false
   try {
-    await env.ctx.route(CDN, (r: any) => (cdnDown ? r.abort('internetdisconnected') : r.continue()))
+    await env.ctx.route(plat === 'kick' ? KICK_CDN : CDN, (r: any) => (cdnDown ? r.abort('internetdisconnected') : r.continue()))
     const p = await env.ctx.newPage()
-    watchErrors(p, 'twitch', errs)
-    await p.goto(`https://www.twitch.tv/${a}`, { waitUntil: 'domcontentloaded' })
-    if (!(await waitPanel(p))) return bad('panel never mounted on a live twitch channel')
+    watchErrors(p, plat, errs)
+    await p.goto(pageUrl(plat, a), { waitUntil: 'domcontentloaded' })
+    if (!(await waitPanel(p))) return bad(`panel never mounted on a live ${plat} channel`)
     if (!(await rowsFlow(p, 45_000))) return bad('chat never flowed before the outage')
     await sleep(10_000)
-    const keyA = `twitch/${a.toLowerCase()}`
-    const keyB = `twitch/${b.toLowerCase()}`
+    const keyA = `${plat}/${a.toLowerCase()}`
+    const keyB = `${plat}/${b.toLowerCase()}`
     // a cold fetch is bounded but serial (ids, then each provider, 7tv falling back to the proxy,
     // then the flags): ~40s worst case on a slow line. Only a set still loading after that is stuck
     let setA0 = await channelSet(env, keyA)
@@ -118,8 +127,8 @@ export async function s5Outage() {
 
     // ── outage ──
     const t0 = Date.now()
-    info(`outage on (${API_HOSTS.join(', ')} + their cdns)`)
-    await workerOutage(env, true)
+    info(`outage on (${hosts.join(', ')} + their cdns)`)
+    await workerOutage(env, true, hosts)
     cdnDown = true
     // a refresh of a loaded channel during the outage: the 30-min ttl, brought forward
     await env.worker().evaluate((k: string) => {
@@ -127,7 +136,7 @@ export async function s5Outage() {
       channelEmotesFetchedAt[k] = 1
     }, keyA)
     // a channel opened for the first time while everything is down
-    await p.goto(`https://www.twitch.tv/${b}`, { waitUntil: 'domcontentloaded' })
+    await p.goto(pageUrl(plat, b), { waitUntil: 'domcontentloaded' })
     await waitPanel(p)
     if (await rowsFlow(p, 45_000)) ok('chat flows through the outage')
     else {
@@ -149,7 +158,7 @@ export async function s5Outage() {
     // past one retry window with the providers still down: the retry must re-arm
     await sleep(Math.max(0, 100_000 - (Date.now() - t0)))
     // ── restore ──
-    await workerOutage(env, false)
+    await workerOutage(env, false, hosts)
     cdnDown = false
     const restoredAt = Date.now()
     const lastKey = await p.evaluate(

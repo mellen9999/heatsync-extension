@@ -18,7 +18,7 @@ import { s1Tabs } from './s1-tabs'
 import { s2Kick, s2Twitch, s2Youtube } from './s2-spa'
 import { s3Sw } from './s3-sw'
 import { s4Caps } from './s4-caps'
-import { s5Outage } from './s5-outage'
+import { s5Kick, s5Outage } from './s5-outage'
 import { s6Settings } from './s6-settings'
 import { s7Host } from './s7-host'
 import { s8Soak } from './s8-soak'
@@ -40,7 +40,7 @@ import { s23RowMenu } from './s23-row-menu'
 import { s24Native } from './s24-native'
 import { s25Rows } from './s25-rows'
 import { s26Upgrade } from './s26-upgrade'
-import { s27Locale } from './s27-locale'
+import { s27Kick, s27Locale } from './s27-locale'
 import { s28SettingsRest } from './s28-settings-rest'
 import { s29Network } from './s29-network'
 import { s30FirefoxPanel } from './s30-firefox-panel'
@@ -54,6 +54,7 @@ const SCENARIOS: [string, () => Promise<unknown>][] = [
   ['s3-sw', s3Sw],
   ['s4-caps', s4Caps],
   ['s5-outage', s5Outage],
+  ['s5-kick', s5Kick],
   ['s6-settings', s6Settings],
   ['s7-host', s7Host],
   ['s8-soak', s8Soak],
@@ -78,6 +79,7 @@ const SCENARIOS: [string, () => Promise<unknown>][] = [
   ['s25-rows', s25Rows],
   ['s26-upgrade', s26Upgrade],
   ['s27-locale', s27Locale],
+  ['s27-kick', s27Kick],
   ['s28-settings-rest', s28SettingsRest],
   ['s29-network', s29Network],
   ['s30-firefox-panel', s30FirefoxPanel],

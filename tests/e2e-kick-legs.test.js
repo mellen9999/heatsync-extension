@@ -1,0 +1,30 @@
+import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+const run = read('scripts/e2e/run.ts')
+
+// the nightly shards pick scenarios by family (--only s5 takes s5-kick), so a leg that is
+// registered runs at night: these two must stay registered, and must go to kick
+test('the outage and the locale read each have a kick leg in the runner', () => {
+  expect(run).toContain("['s5-kick', s5Kick]")
+  expect(run).toContain("['s27-kick', s27Kick]")
+})
+
+test('the kick legs open kick, not twitch', () => {
+  const s5 = read('scripts/e2e/s5-outage.ts')
+  const s27 = read('scripts/e2e/s27-locale.ts')
+  expect(s5).toContain("export const s5Kick = () => s5('kick')")
+  expect(s5).toContain('https://kick.com/${ch}')
+  expect(s27).toContain("export const s27Kick = () => s27('kick')")
+  expect(s27).toContain('https://kick.com/${ch}')
+  // the twitch legs are unchanged in name, so the shards and the known-issue list still find them
+  expect(run).toContain("['s5-outage', s5Outage]")
+  expect(run).toContain("['s27-locale', s27Locale]")
+})
+
+test('the kick outage also takes kick.com and its file host down', () => {
+  const s5 = read('scripts/e2e/s5-outage.ts')
+  expect(s5).toContain("const KICK_HOSTS = ['kick.com']")
+  expect(s5).toContain('files\\.kick\\.com')
+})

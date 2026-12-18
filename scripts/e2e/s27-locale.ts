@@ -2,7 +2,7 @@
  * s27 — every locale reads right on the real thing. The browser is launched in a language
  * (chrome's own ui language, which chrome.i18n follows) and the extension is read the way a
  * person in that country reads it, signed out, nothing sent:
- *   welcome page, popup, then on one live twitch stream: the first-run tour (every card), the
+ *   welcome page, popup, then on one live twitch stream (s27-kick: kick, in two languages): the first-run tour (every card), the
  *   tab bar + second row + composer, the right-click menu on a row and on a name, the profile
  *   card, the add-channel form, every settings category with every section open.
  *
@@ -255,17 +255,21 @@ const lookIn = ([roots, viewportRoots, rawSrc, phSrc, exempt, panelSel, cardEn, 
   return out
 }
 
-export async function s27Locale() {
-  scenario('s27 every locale reads right')
+export const s27Locale = () => s27('twitch')
+/** the same read on a kick stream, in the two languages that stress it most (longest, right to left) */
+export const s27Kick = () => s27('kick')
+
+async function s27(plat: 'twitch' | 'kick') {
+  scenario(plat === 'kick' ? 's27 every locale reads right, on kick' : 's27 every locale reads right')
   const [longest, chars] = longestLocale()
   info(`longest strings: ${longest} (${chars} characters over ${Object.keys(EN).length} messages; en is ${Object.values(EN).reduce((n, m) => n + m.message.length, 0)})`)
   const want = (process.env.E2E_S27_LOCALES || '').split(',').filter(Boolean)
-  const langs = want.length ? want : [...new Set(['de', 'ja', 'ar', 'ru', longest])]
-  const [tw] = await liveChannels('twitch', 1)
-  for (const lang of langs) await oneLocale(lang, tw)
+  const langs = want.length ? want : plat === 'kick' ? [...new Set([longest, 'ar'])] : [...new Set(['de', 'ja', 'ar', 'ru', longest])]
+  const [ch] = await liveChannels(plat, 1)
+  for (const lang of langs) await oneLocale(lang, plat, ch)
 }
 
-async function oneLocale(lang: string, tw: string) {
+async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
   const LOC = load(lang)
   const dir = (lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr'
   const L = (k: string) => LOC[k]?.message ?? ''
@@ -390,8 +394,8 @@ async function oneLocale(lang: string, tw: string) {
     // ── 3 the stream ──
     t0 = Date.now()
     const p = await env.ctx.newPage()
-    watchErrors(p, `${tag} twitch`, errs)
-    await p.goto(`https://www.twitch.tv/${tw}`, { waitUntil: 'domcontentloaded' })
+    watchErrors(p, `${tag} ${plat}`, errs)
+    await p.goto(plat === 'kick' ? `https://kick.com/${ch}` : `https://www.twitch.tv/${ch}`, { waitUntil: 'domcontentloaded' })
     if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) return bad(`${tag}: chat never flowed`, await panel(p))
     ok(`${tag}: panel mounted, chat flows`)
     const place = await p.evaluate(() => document.getElementById('hs-mc-input')?.getAttribute('data-placeholder') || '')

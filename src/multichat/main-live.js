@@ -868,6 +868,34 @@ function refreshLiveStatusSoon() {
   updateLiveStatus()
 }
 
+// The live-status route takes 20 names per platform a call and drops the rest, so a tab past the
+// 20th read offline. Ask 20 at a time. A platform's list is in the answer only when EVERY call that
+// carried its names came back with one: a failed call is "unknown" (the caller keeps that platform's
+// last dots), never a short list that reads as offline.
+const LIVE_STATUS_BATCH = 20
+async function fetchLiveStatusBatched(twitchNames, kickNames) {
+  const tw = [...new Set(twitchNames)]
+  const kk = [...new Set(kickNames)]
+  const calls = []
+  for (let i = 0; i < Math.max(tw.length, kk.length); i += LIVE_STATUS_BATCH) {
+    calls.push({
+      type: 'fetch_live_status',
+      channels: tw.slice(i, i + LIVE_STATUS_BATCH),
+      kickChannels: kk.slice(i, i + LIVE_STATUS_BATCH),
+    })
+  }
+  const answers = await Promise.all(calls.map((c) => browser.runtime.sendMessage(c).catch(() => null)))
+  const out = {}
+  const gather = (key, asked, names) => {
+    if (!names.length) return
+    const lists = answers.map((a, i) => (calls[i][asked].length ? a?.[key] : []))
+    if (lists.every(Array.isArray)) out[key] = lists.flat()
+  }
+  gather('live', 'channels', tw)
+  gather('kickLive', 'kickChannels', kk)
+  return out
+}
+
 async function updateLiveStatus() {
   if (!tabBarElement) return
   // Split config channels by platform — the live-status API takes twitch
@@ -918,14 +946,12 @@ async function updateLiveStatus() {
   _liveStatusInFlight = true
   _lastLiveStatusPoll = Date.now()
   try {
-    const data = await browser.runtime.sendMessage({
-      type: 'fetch_live_status',
-      channels: twitchNames,
-      kickChannels: kickAll,
-    })
-    // If we asked for twitch names but got no twitch array back, the call
-    // failed — keep the last good snapshot rather than clobbering dots.
-    if (twitchNames.length > 0 && !Array.isArray(data?.live)) {
+    const data = await fetchLiveStatusBatched(twitchNames, kickAll)
+    // A platform we asked about and got no list back for FAILED (kick being down is not kick
+    // being offline): keep that platform's last dots rather than clobbering them.
+    const twitchUnknown = twitchNames.length > 0 && !Array.isArray(data?.live)
+    const kickUnknown = kickAll.length > 0 && !Array.isArray(data?.kickLive)
+    if (twitchUnknown && (kickUnknown || kickAll.length === 0)) {
       applyLiveDotsFromCache()
       return
     }
@@ -937,6 +963,8 @@ async function updateLiveStatus() {
     const liveSet = new Set([
       ...(Array.isArray(data?.live) ? data.live.map((c) => liveKey('twitch', c)) : []),
       ...(Array.isArray(data?.kickLive) ? data.kickLive.map((c) => liveKey('kick', c)) : []),
+      ...(twitchUnknown ? [...liveChannelSet].filter((k) => k.startsWith('twitch:')) : []),
+      ...(kickUnknown ? [...liveChannelSet].filter((k) => k.startsWith('kick:')) : []),
     ])
     liveChannelSet = liveSet
     applyLiveDotsFromCache()
@@ -1457,14 +1485,10 @@ async function showLiveChannelPicker(anchorEl) {
   if (urlCh && hostPlatform === 'kick' && !kickNames.includes(urlCh)) kickNames.push(urlCh)
 
   let twitchLive = liveNames(liveChannelSet, 'twitch')
-  let kickLive = new Set()
+  let kickLive = liveNames(liveChannelSet, 'kick')
   if (twitchNames.length > 0 || kickNames.length > 0) {
     try {
-      const resp = await browser.runtime.sendMessage({
-        type: 'fetch_live_status',
-        channels: twitchNames,
-        kickChannels: kickNames,
-      })
+      const resp = await fetchLiveStatusBatched(twitchNames, kickNames)
       if (resp?.live) twitchLive = new Set(resp.live.map((c) => c.toLowerCase()))
       if (resp?.kickLive) kickLive = new Set(resp.kickLive.map((c) => c.toLowerCase()))
     } catch (_) {

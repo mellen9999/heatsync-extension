@@ -163,3 +163,13 @@ test('hsReportOnce: one per key, at most 8 in all', () => {
   for (let i = 2; i < 20; i++) hsReportOnce(`z${i}`, 'x')
   expect(captured.filter((c) => c.msg === 'x').length).toBeLessThan(8)
 })
+
+// the panel guard's line says a person lost their chat: other findings can not crowd it out, and it can not flood
+test('hsReportOnce: the guard keeps two places of its own inside the same bound', () => {
+  for (let i = 20; i < 40; i++) expect(hsReportOnce(`y${i}`, 'x')).toBe(false) // the page's others are spent
+  expect(hsReportOnce('panel-guard:off', 'guard')).toBe(true)
+  expect(hsReportOnce('panel-guard:off', 'guard again')).toBe(false)
+  expect(hsReportOnce('panel-guard:tiny', 'guard 2')).toBe(true)
+  expect(hsReportOnce('panel-guard:low', 'guard 3')).toBe(false)
+  expect(captured.filter((c) => c.msg === 'x').length + 2).toBeLessThanOrEqual(8)
+})

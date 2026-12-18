@@ -68,9 +68,13 @@ function _report(msg, tag) {
 
 // Reports a host-page finding from our own checks (a panel that is no use, a size we refused): once
 // per key per page load, and at most this many in all, so the 50-entry ring is never ours alone.
+// The panel guard's own keys ('panel-guard:') say a person lost their chat: two of the places are
+// theirs, so a page full of other findings can not crowd that line out.
 const REPORT_ONCE_MAX = 8
+const REPORT_GUARD_ROOM = 2
 /** @type {Set<string>} */
 const _reportedOnce = new Set()
+let _reportedGuard = 0
 /**
  * @param {string} key one report per key per page load
  * @param {string} msg
@@ -78,8 +82,16 @@ const _reportedOnce = new Set()
  * @returns {boolean} whether it was written
  */
 function hsReportOnce(key, msg, tag) {
-  if (_reportedOnce.has(key) || _reportedOnce.size >= REPORT_ONCE_MAX) return false
+  if (_reportedOnce.has(key)) return false
+  const guard = key.startsWith('panel-guard:')
+  if (
+    guard
+      ? _reportedGuard >= REPORT_GUARD_ROOM
+      : _reportedOnce.size - _reportedGuard >= REPORT_ONCE_MAX - REPORT_GUARD_ROOM
+  )
+    return false
   _reportedOnce.add(key)
+  if (guard) _reportedGuard++
   _report(msg, tag)
   return true
 }

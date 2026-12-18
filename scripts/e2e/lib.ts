@@ -579,5 +579,5 @@ export async function shot(p: any, name: string) {
 }
 export function writeReport(extra: Record<string, unknown> = {}) {
   mkdirSync(OUT, { recursive: true })
-  writeFileSync(join(OUT, 'report.json'), JSON.stringify({ passes, findings, known: knownHits, ...extra }, null, 1))
+  writeFileSync(join(OUT, 'report.json'), JSON.stringify(scrubDeep({ passes, findings, known: knownHits, ...extra }), null, 1))
 }

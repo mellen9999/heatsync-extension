@@ -93,3 +93,35 @@ describe('the net under them', () => {
     expect(JSON.parse(JSON.stringify(d))).toEqual(d)
   })
 })
+
+describe('the net holds for short names, short lines and names seen late', () => {
+  test('a 3-letter name and a 9-character line are blanked; our own short words are not', () => {
+    noteChat([
+      ['Bob', 'gg wp lol'],
+      ['row', 'hi'],
+    ])
+    expect(scrub('bob said it')).toBe('the chatter said it')
+    expect(scrub('then gg wp lol came in')).toBe('then [a row] came in')
+    expect(scrub('GG WP LOL')).toBe('[a row]')
+    expect(scrub('3 rows, the row is there')).toBe('3 rows, the row is there')
+    expect(scrub('bobby and gg wp lols stay')).toBe('bobby and gg wp lols stay')
+  })
+
+  test('the report and every summary line are scrubbed when written, not only when recorded', () => {
+    const lib = readFileSync(join(ROOT, 'scripts/e2e/lib.ts'), 'utf8')
+    expect(lib).toContain('JSON.stringify(scrubDeep({ passes, findings, known: knownHits, ...extra })')
+    const run = readFileSync(join(ROOT, 'scripts/e2e/run.ts'), 'utf8')
+    expect(run).toContain('console.log(scrub(`  ✗ [${f.scenario}] ${f.what}`))')
+    expect(run).toContain('summary(scrub(`- known until')
+    const conf = readFileSync(join(ROOT, 'scripts/e2e/confirm-run.ts'), 'utf8')
+    for (const l of conf.split('\n').filter((x) => x.includes('${f.what}'))) expect(l, l).toContain('scrub(')
+  })
+
+  test('a name seen after a check was recorded is blanked in the report written later', () => {
+    const recorded = { findings: [{ scenario: 's1', what: 'late7x said hi in the room', detail: { who: 'late7x' } }] }
+    noteChat([['Late7x', '']])
+    const out = JSON.stringify(scrubDeep(recorded))
+    expect(out).not.toContain('late7x')
+    expect(out).toContain('the chatter')
+  })
+})

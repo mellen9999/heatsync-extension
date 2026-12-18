@@ -6,6 +6,7 @@
  * The state it works on (findings, pass keys, the clock) is handed in, so the loop is
  * unit-tested with fake scenarios (tests/e2e-confirm.test.js) and run for real by run.ts.
  */
+import { scrub } from './chat-scrub'
 import { type Finding, type Rerun, decide, norm } from './confirm'
 
 export type Scenario = [id: string, run: () => Promise<unknown>]
@@ -92,17 +93,17 @@ export async function runConfirmed(picked: Scenario[], d: Deps): Promise<Outcome
     out.fresh.push(...v.fresh)
     out.unproven.push(...v.unproven)
     const why = rerun.ran ? 'the rerun never reached it' : `the rerun did not finish (${rerun.why})`
-    for (const f of v.unproven) d.log(`  ✗ counted, ${why}: [${f.scenario}] ${f.what}`)
+    for (const f of v.unproven) d.log(scrub(`  ✗ counted, ${why}: [${f.scenario}] ${f.what}`))
   }
   // what held on the rerun leaves the count
   for (let i = d.findings.length - 1; i >= 0; i--) if (forgiven.has(d.findings[i])) d.findings.splice(i, 1)
 
-  for (const f of out.flaked) d.log(`  ~ flaked once (not counted): [${f.scenario}] ${f.what}`)
-  for (const f of out.fresh) d.log(`  ~ failed only on the rerun (not counted): [${f.scenario}] ${f.what}`)
+  for (const f of out.flaked) d.log(scrub(`  ~ flaked once (not counted): [${f.scenario}] ${f.what}`))
+  for (const f of out.fresh) d.log(scrub(`  ~ failed only on the rerun (not counted): [${f.scenario}] ${f.what}`))
   if (out.flaked.length || out.fresh.length) {
     d.summary('### flaked, not counted')
-    for (const f of out.flaked) d.summary(`- flaked once (not counted): [${f.scenario}] ${f.what}`)
-    for (const f of out.fresh) d.summary(`- failed only on the rerun (not counted): [${f.scenario}] ${f.what}`)
+    for (const f of out.flaked) d.summary(scrub(`- flaked once (not counted): [${f.scenario}] ${f.what}`))
+    for (const f of out.fresh) d.summary(scrub(`- failed only on the rerun (not counted): [${f.scenario}] ${f.what}`))
   }
   return out
 }

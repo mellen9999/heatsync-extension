@@ -16,7 +16,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launch, liveChannels, liveYtVideo, OUT, panel, rowsFlow, shot, sleep, waitPanel } from '../e2e/lib'
-import { collect, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
+import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { decide, type Outcome, sentence } from './verdict'
 
 const HOSTS: Host[] = ['kick', 'twitch', 'youtube']
@@ -31,7 +31,7 @@ type Looked = { problems: Problem[]; skeleton: Skeleton | null }
 const VARS = ['--hs-kick-topnav-h', '--hs-kick-sidebar-w', '--hs-twitch-topnav-h', '--hs-twitch-sidenav-w']
 
 /** the one live page this host gets: a channel's url, or null with the reason it has none */
-async function target(host: Host): Promise<{ url: string } | { why: string }> {
+export async function target(host: Host): Promise<{ url: string } | { why: string }> {
   try {
     if (host === 'youtube') {
       const v = await liveYtVideo()
@@ -45,7 +45,7 @@ async function target(host: Host): Promise<{ url: string } | { why: string }> {
 }
 
 /** look at one live page in `env`: what is wrong with it, and the record of it */
-async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, url: string): Promise<Looked> {
+export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, url: string): Promise<Looked> {
   const p = await env.ctx.newPage()
   try {
     await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 }).catch(() => {})
@@ -122,14 +122,14 @@ async function main() {
       } catch (e) {
         first = { problems: [{ check: 'run', text: `the look failed to run (${String(e).slice(0, 100)})` }], skeleton: null }
       }
-      if (first.skeleton) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), `${JSON.stringify(first.skeleton)}\n`)
+      if (first.skeleton) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), format(first.skeleton))
       if (!first.problems.length) {
         outs.push({ host, status: 'ok', flaked: [] })
         continue
       }
       const again = await lookFresh(host, t.url)
       const v = decide(first.problems, again && again.problems)
-      if (again?.skeleton && v.counted.length) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), `${JSON.stringify(again.skeleton)}\n`)
+      if (again?.skeleton && v.counted.length) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), format(again.skeleton))
       outs.push(v.counted.length ? { host, status: 'fail', counted: v.counted, ran: again ? 2 : 1 } : { host, status: 'ok', flaked: v.flaked })
     }
   } finally {

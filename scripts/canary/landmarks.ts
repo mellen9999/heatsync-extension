@@ -124,7 +124,8 @@ export function collect(arg: { host: Host; landmarks: { name: string; sel: strin
       i,
       parent: p && els.has(p) ? (els.get(p) as number) : null,
       tag: e.tagName.toLowerCase(),
-      id: e.id || '',
+      // a generated id (twitch keeps a 32-digit hex one in its page) tells nothing and changes every load
+      id: /^[0-9a-f]{16,}$/i.test(e.id) ? '' : e.id || '',
       cls: String(e.getAttribute('class') || '').split(/\s+/).filter(Boolean),
       pos: s.position,
       pe: s.pointerEvents,
@@ -227,4 +228,11 @@ export function judge(sk: Skeleton, host: Host = sk.host): Problem[] {
     else if (bar && host === 'kick' && overlaps(p, bar.box) && p[1] > bar.box[1] + bar.box[3] + 8) out.push({ check: 'panel position', text: `panel top ${p[1]}px, ${p[1] - (bar.box[1] + bar.box[3])}px under the top bar (ends at ${bar.box[1] + bar.box[3]}px)` })
   }
   return out
+}
+
+/** one node per line, so a changed class shows as one changed line in a diff */
+export function format(sk: Skeleton): string {
+  const { nodes, ...rest } = sk
+  const head = JSON.stringify(rest).slice(1, -1)
+  return `{\n  "nodes": [\n${nodes.map((n) => `    ${JSON.stringify(n)}`).join(',\n')}\n  ],\n  ${head}\n}\n`
 }

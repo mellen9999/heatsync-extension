@@ -17,6 +17,7 @@ test('/status routes a kick slug to kick, never to a twitch lookup', () => {
 test('kick status panel reads kick.com, not twitch gql', () => {
   const at = API.indexOf('async function buildKickStatusPanel')
   const body = API.slice(at, API.indexOf('// Best-effort own twitch login'))
-  expect(body).toContain('https://kick.com/api/v2/channels/')
+  expect(body).toContain("type: 'kick_channel_status'")
+  expect(body).not.toContain('fetch(')
   expect(body).not.toContain('twitchGql')
 })

@@ -2242,18 +2242,20 @@ async function buildChatStatusPanel(channel, totalViewers) {
   return panel
 }
 
-// /status for a kick channel: kick's own public channel record (same endpoint the
-// profile card reads), never a twitch lookup of the kick slug. Kick exposes the
-// room's modes as on/off, so that is all the rows say. null when it can't be read.
+// /status for a kick channel: kick's own public channel record, read by the background
+// (kick_channel_status), never a twitch lookup of the kick slug. The rows are twitch's: modes
+// on/off, with slow's seconds and followers-only's minutes where kick's record carries them.
+// null when it can't be read.
 async function buildKickStatusPanel(slug, totalViewers) {
   const ch = (slug || '').toString().toLowerCase()
   if (!ch || !/^[a-z0-9_-]{2,40}$/.test(ch)) return null
-  let d = null
+  // through the background: a twitch or youtube page with a kick tab is cross-origin to kick.com
+  let r = null
   try {
-    const res = await fetch(`https://kick.com/api/v2/channels/${encodeURIComponent(ch)}`, { credentials: 'omit' })
-    d = res.ok ? await res.json().catch(() => null) : null
+    const res = await safeSendMessage({ type: 'kick_channel_status', slug: ch })
+    r = res?.ok ? res.rec : null
   } catch (_) {}
-  if (!d?.slug && !d?.id) return null
+  if (!r) return null
 
   const panel = document.createElement('div')
   panel.className = 'hs-mc-status-panel'
@@ -2264,37 +2266,37 @@ async function buildKickStatusPanel(slug, totalViewers) {
     panel.appendChild(el)
     return el
   }
-  line('hs-mc-status-title', `#${d.user?.username || d.slug || ch}`)
-  const live = d.livestream
+  line('hs-mc-status-title', `#${r.name || r.slug || ch}`)
+  const live = r.live
   if (live) {
     const mins = Math.max(
       0,
-      Math.floor((Date.now() - new Date(String(live.created_at).replace(' ', 'T') + 'Z').getTime()) / 60000),
+      Math.floor((Date.now() - new Date(String(live.startedAt).replace(' ', 'T') + 'Z').getTime()) / 60000),
     )
     const up = Number.isFinite(mins) ? (mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`) : ''
-    const viewers = (totalViewers ?? (live.viewer_count || 0)).toLocaleString('en-US')
+    const viewers = (totalViewers ?? (live.viewers || 0)).toLocaleString('en-US')
     line(
       'hs-mc-status-sub live',
       up ? t('mc_twapi_live_status', [up, viewers]) : t('mc_twapi_live_status_nouptime', [viewers]),
     )
-    if (live.session_title) line('hs-mc-status-streamtitle', `"${live.session_title}"`)
-    const game = live.categories?.[0]?.name
-    if (game) line('hs-mc-status-meta', game)
+    if (live.title) line('hs-mc-status-streamtitle', `"${live.title}"`)
+    if (live.game) line('hs-mc-status-meta', live.game)
   } else {
     line('hs-mc-status-sub off', t('mc_twapi_offline'))
   }
   line('hs-mc-status-section', t('mc_cm_title'))
   const grid = document.createElement('div')
   grid.className = 'hs-mc-status-modes'
-  const cr = d.chatroom
-  if (cr) {
+  const m = r.modes
+  if (m) {
+    // the same rows twitch's panel draws: followers-only's minutes and slow's seconds ride beside the "on"
     const modes = [
-      [t('mc_cm_emote'), cr.emotes_mode?.enabled === true || cr.emotes_mode === true],
-      [t('mc_cm_follower'), cr.followers_mode?.enabled === true || cr.followers_mode === true],
-      [t('mc_cm_sub'), cr.subscribers_mode?.enabled === true || cr.subscribers_mode === true],
-      [t('mc_cm_slow'), cr.slow_mode?.enabled === true || cr.slow_mode === true],
+      [t('mc_cm_emote'), m.emote, null],
+      [t('mc_cm_follower'), m.followers, m.followers && m.followMins > 0 ? `${m.followMins} ${t('mc_cm_min')}` : null],
+      [t('mc_cm_sub'), m.subs, null],
+      [t('mc_cm_slow'), m.slow, m.slow && m.slowSecs > 0 ? `${m.slowSecs}${t('mc_cm_secs')}` : null],
     ]
-    for (const [label, on] of modes) {
+    for (const [label, on, detail] of modes) {
       const row = document.createElement('div')
       row.className = 'hs-mc-status-row'
       const k = document.createElement('span')
@@ -2302,7 +2304,7 @@ async function buildKickStatusPanel(slug, totalViewers) {
       k.textContent = label
       const v = document.createElement('span')
       v.className = `hs-mc-status-val ${on ? 'on' : 'off'}`
-      v.textContent = on ? t('mc_cm_on') : t('mc_cm_off')
+      v.textContent = on ? (detail ? `${t('mc_cm_on')} (${detail})` : t('mc_cm_on')) : t('mc_cm_off')
       row.append(k, v)
       grid.appendChild(row)
     }

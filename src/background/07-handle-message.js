@@ -2,6 +2,41 @@
 // build.js concatenates src/background/* in BG_PARTS order into background.js (the service worker cannot import);
 // one scope, so a later part may read an earlier part's constants, never the reverse.
 
+// What /status reads of kick's channel record: the room's modes (slow's seconds in message_interval,
+// followers-only's minutes in following_min_duration, both beside the on/off flags) and the live stream's
+// start, viewers, title and game. The body is not ours to trust, so only plain, bounded values come out.
+// null = not a channel record.
+function kickChannelStatusRecord(d) {
+  if (!d || typeof d !== 'object' || (!d.slug && !d.id)) return null
+  const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '')
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0)
+  const mode = (v) => v === true || v?.enabled === true
+  const cr = d.chatroom && typeof d.chatroom === 'object' ? d.chatroom : null
+  const live = d.livestream && typeof d.livestream === 'object' ? d.livestream : null
+  return {
+    slug: str(d.slug, 40),
+    name: str(d.user?.username, 60),
+    live: live
+      ? {
+          startedAt: str(live.created_at, 40),
+          viewers: num(live.viewer_count),
+          title: str(live.session_title, 200),
+          game: str(live.categories?.[0]?.name, 100),
+        }
+      : null,
+    modes: cr
+      ? {
+          emote: mode(cr.emotes_mode),
+          followers: mode(cr.followers_mode),
+          subs: mode(cr.subscribers_mode),
+          slow: mode(cr.slow_mode),
+          slowSecs: num(cr.message_interval),
+          followMins: num(cr.following_min_duration),
+        }
+      : null,
+  }
+}
+
 async function handleMessage(message, sender, sendResponse) {
   // YouTube chat relay — forward native-tap copies to every multichat host.
   // youtube-content.js scrapes the YT live_chat iframe and sends `channelId: videoId`.
@@ -1454,6 +1489,32 @@ async function handleMessage(message, sender, sendResponse) {
           }
         }
         sendResponse({ ok: true, badges })
+      } catch (e) {
+        sendResponse({ ok: false, error: e?.message || 'fetch_failed' })
+      }
+    })()
+    return true
+  } else if (message.type === 'kick_channel_status') {
+    // /status on a kick tab: kick's channel record read here, never from the page: a twitch or youtube page
+    // with a kick tab is cross-origin to kick.com. Only the few plain values the panel draws leave this file.
+    ;(async () => {
+      try {
+        const slug = String(message.slug || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]/g, '')
+          .slice(0, 64)
+        if (!slug) {
+          sendResponse({ ok: false, error: 'missing slug' })
+          return
+        }
+        const resp = await fetchWithTimeout(`https://kick.com/api/v2/channels/${encodeURIComponent(slug)}`)
+        if (!resp.ok) {
+          resp.body?.cancel?.()
+          sendResponse({ ok: false, error: `kick api ${resp.status}` })
+          return
+        }
+        const rec = kickChannelStatusRecord(await resp.json().catch(() => null))
+        sendResponse(rec ? { ok: true, rec } : { ok: false, error: 'no_record' })
       } catch (e) {
         sendResponse({ ok: false, error: e?.message || 'fetch_failed' })
       }

@@ -36,6 +36,9 @@ export async function emoteComebackCheck() {
     // which twitch emote ids the host refuses right now, and every request it saw, by id
     const down = new Set<string>()
     const asked: string[] = []
+    // every address asked, with when: a wrong count says which request was the extra one
+    const askedAt: string[] = []
+    const t0 = Date.now()
     // heatsync's copy of a provider's picture (the page-wide fallback's address): down until step 5
     let copyUp = false
     await c.route('https://heatsync.org/**', (r: any) =>
@@ -48,6 +51,7 @@ export async function emoteComebackCheck() {
     await c.route('https://static-cdn.jtvnw.net/**', (r: any) => {
       const id = /\/emoticons\/v2\/([^/]+)\//.exec(r.request().url())?.[1] ?? ''
       if (id) asked.push(id)
+      if (id) askedAt.push(`${Date.now() - t0}ms ${r.request().resourceType()} ${r.request().url().replace(/^https:\/\/static-cdn\.jtvnw\.net\/emoticons\/v2/, '')}`)
       return down.has(id) ? r.abort() : r.fulfill({ status: 200, contentType: 'image/png', body: ONE_PX_PNG })
     })
     await c.route(PLATFORMS[0].glob, (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: fixtureHtml(PLATFORMS[0].body) }))
@@ -144,7 +148,7 @@ export async function emoteComebackCheck() {
     }
     const again = asked.filter((x) => x === '86').length - before
     if ((await shows('eb4', 'BibleThump')) !== 'name') fail('a picture that never answers should stay its name')
-    if (again < 1 || again > 2) fail(`a picture that never answers should be asked for again once or twice over four proofs, it was asked ${again} time(s)`)
+    if (again < 1 || again > 2) fail(`a picture that never answers should be asked for again once or twice over four proofs, it was asked ${again} time(s): ${askedAt.filter((x) => x.includes('/86/')).join(' | ')}`)
     ok(`a picture that never answers stays its name and was asked for ${again} more time(s) over four proofs`)
 
     // 5. the provider refuses, heatsync's copy answers: the row draws the copy

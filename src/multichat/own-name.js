@@ -16,6 +16,9 @@ const OWN_NAME_LISTED = new Set(['pending', 'timeout', 'done'])
 /** @type {null | {state: string, unread: number, seen: number, hits: object[]}} */
 let ownNameView = null
 let ownNameTimer = 0
+// the list held is older than the worker's last word (or none was read): it is read when the mentions tab or the
+// list is looked at, not on every frame in every open tab
+let ownNameDirty = true
 
 const ownNameText = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '')
 
@@ -49,6 +52,7 @@ function ownNameClean(d) {
 
 /** read the list again; signed out answers null and asks nothing */
 async function ownNameLoad() {
+  ownNameDirty = false
   if (!hsAuthToken) {
     ownNameView = null
     return null
@@ -72,8 +76,22 @@ function ownNameRefreshSoon() {
   }, 400)
 }
 
-/** the cells the mentions tab shows beside itself: none unless there is a list */
+/** a login (or the page's start): nothing held is this account's; the list is read when it is looked at */
+function ownNameReset() {
+  ownNameView = null
+  ownNameDirty = true
+}
+
+/** the worker heard own-name:changed: read at once only when the list or its tab is on screen, else when it opens */
+function ownNameChanged() {
+  ownNameDirty = true
+  const pane = document.getElementById('hs-mc-subpane')
+  if (currentTab === 'mentions' || pane?.classList.contains('hs-ownname-pane')) ownNameRefreshSoon()
+}
+
+/** the cells the mentions tab shows beside itself: none unless there is a list (asked on that tab: stale = read it) */
 function ownNameCells() {
+  if (ownNameDirty && hsAuthToken && currentTab === 'mentions') ownNameRefreshSoon()
   if (!hsAuthToken || !ownNameView || !OWN_NAME_LISTED.has(ownNameView.state)) return []
   const n = ownNameView.unread
   return [
@@ -183,7 +201,7 @@ if (!_onceGuardsOwnName.listener) {
     // the worker heard own-name:changed (a line kept, or the list was opened on another client)
     const hub = /** @type {any} */ (cleanup) // HsCleanup's d.ts lacks addListener (as whispers.js)
     hub.addListener(chrome.runtime?.onMessage, (msg) => {
-      if (msg?.type === 'own_name_changed' && hsAuthToken) ownNameRefreshSoon()
+      if (msg?.type === 'own_name_changed' && hsAuthToken) ownNameChanged()
     })
   } catch {}
 }

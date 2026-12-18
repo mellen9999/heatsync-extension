@@ -55,7 +55,7 @@ function load({ token = 'tok', answer = () => ({ ok: true, data: view() }), tab 
   }
   const api = new Function(
     ...Object.keys(g),
-    `${SRC}\nreturn { ownNameClean, ownNameLoad, ownNameCells, ownNameMarkSeen, ownNamePane, ownNameRefreshSoon, view: () => ownNameView }`,
+    `${SRC}\nreturn { ownNameClean, ownNameLoad, ownNameCells, ownNameMarkSeen, ownNamePane, ownNameRefreshSoon, ownNameReset, view: () => ownNameView }`,
   )(...Object.values(g))
   return { ...api, asked, listeners, pane, document, rows: () => rows }
 }
@@ -214,11 +214,34 @@ describe('live', () => {
     expect(b.asked).toEqual([])
     a.listeners[0]({ type: 'something_else' })
   })
-  test('it is in the bundle, after the mention rules, and signing in loads it', () => {
+  test('a frame on a tab that is not looking at the list reads nothing; the list is read when the mentions tab asks', async () => {
+    const away = load({ tab: 'feed' })
+    away.listeners[0]({ type: 'own_name_changed' })
+    away.listeners[0]({ type: 'own_name_changed' })
+    await new Promise((r) => setTimeout(r, 5))
+    expect(away.asked).toEqual([])
+    expect(away.ownNameCells()).toEqual([]) // asked from another tab (the registry does that): still nothing read
+    expect(away.asked).toEqual([])
+    const on = load() // the mentions tab: its row is asked for, and the stale list is read
+    expect(on.ownNameCells()).toEqual([])
+    await new Promise((r) => setTimeout(r, 5))
+    expect(on.asked.filter((x) => x[0] === '/api/own-name').length).toBe(1)
+    expect(on.ownNameCells().length).toBe(2) // fresh now: asking again reads nothing more
+    expect(on.asked.filter((x) => x[0] === '/api/own-name').length).toBe(1)
+  })
+  test("a login forgets the last account's list and does not read until it is looked at", async () => {
+    const a = load({ tab: 'feed' })
+    await a.ownNameLoad()
+    expect(a.view()).not.toBeNull()
+    a.ownNameReset()
+    expect(a.view()).toBeNull()
+    expect(a.asked.length).toBe(1)
+  })
+  test('it is in the bundle, after the mention rules, and signing in resets it', () => {
     const build = readFileSync(join(import.meta.dir, '..', 'build.js'), 'utf8')
     expect(build.indexOf("'own-name.js'")).toBeGreaterThan(build.indexOf("'mention-rules.js'"))
     expect(readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'auth-state.js'), 'utf8')).toContain(
-      'ownNameLoad()',
+      'ownNameReset()',
     )
   })
 })

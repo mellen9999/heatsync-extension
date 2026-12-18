@@ -100,7 +100,6 @@ const WIRE_SAMPLES = {
 }
 const SAME_KEY_OTHER_SHAPE =
   'same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first'
-const CLASS_3 = 'the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)'
 // A synced key the bridge does not carry must say why; one that is in neither place fails the dump.
 const EXT_ONLY = {
   [SAME_KEY_OTHER_SHAPE]: [
@@ -111,26 +110,30 @@ const EXT_ONLY = {
     'hiddenTabs',
     'showNamePaints',
   ],
-  "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": [
-    'activeTab',
-    'animatePaints',
-    'anonChat',
+  'a layout choice is per place: the extension sits inside another site\'s page and the website is its own page, so where chat sits, which side the tab bar is on and whether an empty input hides are chosen for each place (the website keeps chatTilePosition, chatTabbarSide and chatTileAutoHideInput per browser)': [
     'autoHideEmpty',
+    'chatPosition',
+    'tabPosition',
+  ],
+  'the website has a different thing under a near name, per browser there: a url tooltip (linkTooltips) is not the extension\'s link card, and 19 per-service embed switches (embedsEnabled) are not one master switch': [
+    'linkPreviewsEnabled',
+    'mediaEmbedsEnabled',
+  ],
+  'the website folds it into showNamePaints (full, static, off): the same idea in another shape': ['animatePaints'],
+  "the extension's own overlay, tab, video, host-page and follow state; the website has no such setting": [
+    'activeTab',
+    'anonChat',
     'avatars',
     'channelVolumeDefault',
     'channelVolumeMemory',
-    'chatPosition',
     'chatPositionPrevious',
     'crossFollowKick',
     'crossFollowTwitch',
     'hs_show_pronouns',
-    'linkPreviewsEnabled',
     'liveChannel',
-    'mediaEmbedsEnabled',
     'scrollWheelVolume',
     'startChatHidden',
     'subsystems',
-    'tabPosition',
     'ytChatOnNonLive',
     'ytShowSuggestions',
   ],
@@ -138,15 +141,17 @@ const EXT_ONLY = {
 // The site's synced keys with no extension twin, with why. The site's test holds this to its registry.
 const SITE_ONLY = {
   [SAME_KEY_OTHER_SHAPE]: ['hiddenTabs', 'showNamePaints'],
-  [CLASS_3]: ['dimTimeouts', 'emojiScale', 'emoteScale'],
-  "the site's own pages, nav and live-grid state": [
-    'liveGridSort',
-    'navTabOrder',
-    'navTabsHidden',
+  'the extension keeps the same idea per browser under another key (hs_dim_timeouts, hs_emote_size, hs_emoji_size) and its page scripts read the two sizes straight from the device, so there is no account value on that side to follow': [
+    'dimTimeouts',
+    'emojiScale',
+    'emoteScale',
+  ],
+  "the website's own pages, nav and live-grid state": ['liveGridSort', 'navTabOrder', 'navTabsHidden'],
+  "the per-tab platform strip: the website keeps it on the account under its own tab ids, the extension keeps its own per browser under its own (the server refuses it from the extension, deviceLocal); the two sets of ids never match, so it is not shared": [
     'platformFilters',
   ],
   'the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state': ['emoteFavorites'],
-  'account privacy switches the server holds; the extension has no such rows': [
+  'account privacy switches the server holds; the extension reads them from the account into copies kept on the device (hs_*) and never syncs one of its own': [
     'delist_channel_logs',
     'hide_chat_logs',
     'hide_chatter_stats',

@@ -3,7 +3,6 @@
 // no wrapper here: the IIFE is the bundle's.
 
 const STORAGE_KEY = 'heatsync_multichat'
-const LOG_PREFIX = '[heatsync-mc]'
 
 // module scope resets on re-injection, so a fresh instance re-registers
 // after the old one's teardown; window-scope survives takeover and leaves

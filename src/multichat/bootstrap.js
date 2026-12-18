@@ -3,6 +3,8 @@
 const MC_DEBUG = false
 // sign-in goes to the 3-way chooser (twitch/kick/youtube), never straight to twitch oauth
 const HS_LOGIN_URL = 'https://heatsync.org/login'
+// beside log(): a module's load-time log() runs before any later file's consts exist
+const LOG_PREFIX = '[heatsync-mc]'
 function log(...args) {
   if (MC_DEBUG) console.log(LOG_PREFIX, ...args)
 }

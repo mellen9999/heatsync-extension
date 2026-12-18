@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url'
 import { transformSync } from 'esbuild'
 import { computeBuildStamp } from './scripts/lib/build-stamp.mjs'
 import { libExports, undefinedLibCalls } from './scripts/lib/bundle-lib-calls.mjs'
+import { loadOrderBreaks } from './scripts/lib/bundle-load-order.mjs'
 import { chatGifsSource } from './scripts/lib/chat-gifs-bundle.mjs'
 import { rebindBgDebugLog, rebindDebugLog, unbindBgDebugLog, unbindDebugLog } from './scripts/lib/debug-log.mjs'
 import { emojiPairsSource } from './scripts/lib/emoji-pairs.mjs'
@@ -936,6 +937,18 @@ function verifyBundleLibCalls(bundleName, text) {
     )
 }
 
+// Guard for the same two bundles: files share one scope in list order, so a top-level statement that reads a
+// const, let or class a later file declares throws "Cannot access 'X' before initialization" and the bundle stops
+// there (own-name.js wrote into MC_SUB_PANES, 12-18: no panel on any host, every test green). Fails the build,
+// plain or minified, before the bundle is written.
+function verifyBundleLoadOrder(bundleName, text) {
+  const breaks = loadOrderBreaks(text, bundleName)
+  if (breaks.length)
+    throw new Error(
+      `build: ${bundleName} reads a name before the bundle declares it — move the read into a function, or the declaration earlier:\n  ${breaks.join('\n  ')}`,
+    )
+}
+
 // Guard for the slim lib: if an entry's source references any top-level
 // declaration from a lib file it does NOT embed, fail loudly at build time
 // instead of shipping a runtime ReferenceError. Comment mentions count as
@@ -1481,6 +1494,7 @@ function build(browser) {
     const outFile = 'multichat-core.js'
     const bundled = bundleContentScript(mcSrcPath, lib, readMultichatModules())
     verifyBundleLibCalls(outFile, bundled)
+    verifyBundleLoadOrder(outFile, bundled)
     writeFileSync(join(outDir, outFile), bundled)
     console.log(`  Bundled ${outFile}`)
   }
@@ -1525,6 +1539,7 @@ function build(browser) {
     // background.js is generated from src/background/* (BG_PARTS); the rest are hand-written (js in src/content/, html/css in chrome/).
     if (file === 'background.js') {
       verifyBundleLibCalls(file, readBackgroundSource())
+      verifyBundleLoadOrder(file, readBackgroundSource())
       writeFileSync(join(outDir, file), readBackgroundSource())
       continue
     }

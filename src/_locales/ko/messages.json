@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "어떤 모더가 했는지 표시 — twitch 연결"
   },
+  "mc_modlog_filter_action": {
+    "message": "동작별 mod-log 필터"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "사용자 또는 채널로 필터"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "사용자 또는 채널별 mod-log 필터"
+  },
+  "mc_modlog_no_match": {
+    "message": "일치하는 mod 동작 없음"
+  },
   "mc_social_platform": {
     "message": "플랫폼"
   },

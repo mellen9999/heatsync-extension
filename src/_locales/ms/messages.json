@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "tunjukkan mod mana yang buat setiap tindakan — sambung twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "tapis log-mod mengikut tindakan"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "tapis mengikut pengguna atau saluran"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "tapis log-mod mengikut pengguna atau saluran"
+  },
+  "mc_modlog_no_match": {
+    "message": "tiada tindakan mod yang sepadan"
+  },
   "mc_social_platform": {
     "message": "platform"
   },

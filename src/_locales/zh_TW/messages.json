@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "顯示每項操作是哪位管理員做的 — 連結 twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "依動作篩選 mod 紀錄"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "依使用者或頻道篩選"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "依使用者或頻道篩選 mod 紀錄"
+  },
+  "mc_modlog_no_match": {
+    "message": "沒有符合的 mod 動作"
+  },
   "mc_social_platform": {
     "message": "平台"
   },

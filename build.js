@@ -1010,6 +1010,7 @@ const MULTICHAT_MODULES = [
   'user-notes.js',
   'mod-log.js',
   'mod-log-runs.js',
+  'mod-log-pane.js',
   'live-search.js',
   'hs-origins.js',
   'gif-lines.js',

@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "הצג איזה מנחה עשה כל פעולה — חבר את twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "סנן את mod-log לפי פעולה"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "סנן לפי משתמש או ערוץ"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "סנן את mod-log לפי משתמש או ערוץ"
+  },
+  "mc_modlog_no_match": {
+    "message": "אין פעולות mod תואמות"
+  },
   "mc_social_platform": {
     "message": "פלטפורמה"
   },

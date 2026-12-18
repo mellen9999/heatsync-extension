@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "hiện mod nào đã làm từng việc — kết nối twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "lọc mod-log theo hành động"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "lọc theo user hoặc kênh"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "lọc mod-log theo user hoặc kênh"
+  },
+  "mc_modlog_no_match": {
+    "message": "không có hành động mod nào khớp"
+  },
   "mc_social_platform": {
     "message": "nền tảng"
   },

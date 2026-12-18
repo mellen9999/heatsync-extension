@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "اعرض أي مشرف قام بكل إجراء — اربط twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "تصفية سجل mod حسب الإجراء"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "تصفية حسب المستخدم أو القناة"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "تصفية سجل mod حسب المستخدم أو القناة"
+  },
+  "mc_modlog_no_match": {
+    "message": "لا إجراءات mod مطابقة"
+  },
   "mc_social_platform": {
     "message": "المنصة"
   },

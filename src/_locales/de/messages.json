@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "zeigen, welcher mod was getan hat — twitch verbinden"
   },
+  "mc_modlog_filter_action": {
+    "message": "Mod-Log nach Aktion filtern"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "nach Nutzer oder Kanal filtern"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "Mod-Log nach Nutzer oder Kanal filtern"
+  },
+  "mc_modlog_no_match": {
+    "message": "keine passenden Mod-Aktionen"
+  },
   "mc_social_platform": {
     "message": "plattform"
   },

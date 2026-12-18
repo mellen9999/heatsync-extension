@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "mostrar que mod fez cada ação — ligar twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "filtrar mod-log por ação"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "filtrar por utilizador ou canal"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "filtrar mod-log por utilizador ou canal"
+  },
+  "mc_modlog_no_match": {
+    "message": "nenhuma ação de mod corresponde"
+  },
   "mc_social_platform": {
     "message": "plataforma"
   },

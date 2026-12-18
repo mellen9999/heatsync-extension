@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "แสดงว่าม็อดคนไหนทำแต่ละอย่าง — เชื่อมต่อ twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "กรอง mod-log ตามการกระทำ"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "กรองตามผู้ใช้หรือช่อง"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "กรอง mod-log ตามผู้ใช้หรือช่อง"
+  },
+  "mc_modlog_no_match": {
+    "message": "ไม่พบการกระทำของ mod ที่ตรงกัน"
+  },
   "mc_social_platform": {
     "message": "แพลตฟอร์ม"
   },

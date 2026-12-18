@@ -4303,6 +4303,18 @@
   "mc_modlog_connect": {
     "message": "show which mod did each — connect twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "filter mod-log by action"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "filter by user or channel"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "filter mod-log by user or channel"
+  },
+  "mc_modlog_no_match": {
+    "message": "no matching mod actions"
+  },
   "mc_social_platform": {
     "message": "platform"
   },

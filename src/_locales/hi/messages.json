@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "दिखाएँ कि हर कार्रवाई किस मॉड ने की — twitch जोड़ें"
   },
+  "mc_modlog_filter_action": {
+    "message": "mod-log को एक्शन से फ़िल्टर करो"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "यूज़र या चैनल से फ़िल्टर करो"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "mod-log को यूज़र या चैनल से फ़िल्टर करो"
+  },
+  "mc_modlog_no_match": {
+    "message": "कोई मेल खाता मॉड एक्शन नहीं"
+  },
   "mc_social_platform": {
     "message": "प्लेटफ़ॉर्म"
   },

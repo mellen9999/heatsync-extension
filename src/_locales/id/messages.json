@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "tampilkan mod mana yang melakukan tiap tindakan — hubungkan twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "filter mod-log berdasarkan aksi"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "filter berdasarkan user atau kanal"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "filter mod-log berdasarkan user atau kanal"
+  },
+  "mc_modlog_no_match": {
+    "message": "tidak ada aksi mod yang cocok"
+  },
   "mc_social_platform": {
     "message": "platform"
   },

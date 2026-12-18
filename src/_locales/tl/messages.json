@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "ipakita kung aling mod ang gumawa ng bawat isa — ikonekta ang twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "i-filter ang mod-log ayon sa aksyon"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "i-filter ayon sa user o channel"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "i-filter ang mod-log ayon sa user o channel"
+  },
+  "mc_modlog_no_match": {
+    "message": "walang tugmang mod action"
+  },
   "mc_social_platform": {
     "message": "platform"
   },

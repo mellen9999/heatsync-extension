@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "näytä kuka modi teki minkäkin — yhdistä twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "suodata mod-logia toiminnon mukaan"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "suodata käyttäjän tai kanavan mukaan"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "suodata mod-logia käyttäjän tai kanavan mukaan"
+  },
+  "mc_modlog_no_match": {
+    "message": "ei täsmääviä mod-toimia"
+  },
   "mc_social_platform": {
     "message": "alusta"
   },

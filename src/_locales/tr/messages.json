@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "hangi modun ne yaptığını göster — twitch bağla"
   },
+  "mc_modlog_filter_action": {
+    "message": "mod-log'u işleme göre filtrele"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "kullanıcı veya kanala göre filtrele"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "mod-log'u kullanıcı veya kanala göre filtrele"
+  },
+  "mc_modlog_no_match": {
+    "message": "eşleşen mod işlemi yok"
+  },
   "mc_social_platform": {
     "message": "platform"
   },

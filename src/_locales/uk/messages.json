@@ -4285,6 +4285,18 @@
   "mc_modlog_connect": {
     "message": "показувати, який модератор що зробив — під’єднати twitch"
   },
+  "mc_modlog_filter_action": {
+    "message": "фільтр mod-логу за дією"
+  },
+  "mc_modlog_filter_ph": {
+    "message": "фільтр за користувачем або каналом"
+  },
+  "mc_modlog_filter_aria": {
+    "message": "фільтр mod-логу за користувачем або каналом"
+  },
+  "mc_modlog_no_match": {
+    "message": "нема відповідних дій mod"
+  },
   "mc_social_platform": {
     "message": "платформа"
   },

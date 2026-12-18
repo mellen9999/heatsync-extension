@@ -1291,6 +1291,18 @@
       background: var(--hs-bg); color: var(--hs-fg); font: inherit; text-align: start; text-decoration: underline; cursor: pointer;
     }
     .hs-modlog-connect:hover, .hs-modlog-connect:active, .hs-modlog-connect:focus-visible { background: var(--hs-fg); color: var(--hs-bg); outline: none; }
+    /* the filter above the rows: an action select and a word box, square, the pane's own font */
+    .hs-modlog-filterbar { display: flex; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--hs-fg); }
+    .hs-modlog-filter-select, .hs-modlog-filter-input {
+      border: 1px solid var(--hs-fg); border-radius: 0; background: var(--hs-bg); color: var(--hs-fg);
+      font: inherit; font-size: 13px; line-height: 18px; padding: 1px 4px; min-width: 0;
+    }
+    .hs-modlog-filter-select { cursor: pointer; }
+    .hs-modlog-filter-input { flex: 1; }
+    .hs-modlog-filter-input::placeholder { color: var(--hs-border); }
+    .hs-modlog-filter-select:hover, .hs-modlog-filter-select:active, .hs-modlog-filter-select:focus-visible,
+    .hs-modlog-filter-input:hover, .hs-modlog-filter-input:focus { background: var(--hs-fg); color: var(--hs-bg); outline: none; }
+    .hs-modlog-filter-input:hover::placeholder, .hs-modlog-filter-input:focus::placeholder { color: var(--hs-bg); }
     .hs-modlog-ban .hs-modlog-body { color: var(--hs-danger); }
     .hs-modlog-timeout .hs-modlog-body { color: var(--hs-gold); }
     .hs-modlog-unban .hs-modlog-body,

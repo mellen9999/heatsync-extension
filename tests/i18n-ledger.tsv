@@ -926,6 +926,10 @@ mc_modlog_dur_d	423c3cd2	0b0e4d49
 mc_modlog_dur_h	463c431e	9fb07696
 mc_modlog_dur_m	4b3c4afd	8683be37
 mc_modlog_dur_s	4d3c4e23	2215eed8
+mc_modlog_filter_action	6c52511d	386f0e6c
+mc_modlog_filter_aria	2cdaac9a	e8e567cd
+mc_modlog_filter_ph	88de81d7	be4093a6
+mc_modlog_no_match	325882f6	a1af532c
 mc_modlog_run_many_banned	d928e3bf	d1b0b6cb
 mc_modlog_run_many_timed_out	a5e7a19e	cd2bd1eb
 mc_modlog_run_many_timed_out_or_banned	0fd6bf39	9df249a4

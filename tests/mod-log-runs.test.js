@@ -1,19 +1,18 @@
 /**
  * Timeouts and bans in a row fold into one line (the desktop app's rule, src/model/runs.rs, and the
  * site's chat/mod-log-runs.js), and the mod-log tab draws it as a real button that opens to every
- * original line. mod-log-runs.js runs for real, and so does renderModLogTab (sliced out of social.js)
+ * original line. mod-log-runs.js runs for real, and so does renderModLogTab (mod-log-pane.js)
  * on a happy-dom page.
  */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
-import { modLogBy, modLogLine } from '../src/multichat/mod-log.js'
+import { filterModLog, modLogBy, modLogLine } from '../src/multichat/mod-log.js'
 import { foldModLogRuns, modLogRunHeader } from '../src/multichat/mod-log-runs.js'
 import { t } from './en-t.js'
 
-const SOCIAL = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')
-const SLICE = SOCIAL.slice(SOCIAL.indexOf('function modLogRowEl('), SOCIAL.indexOf('// FEED POST-LINK HOVER PREVIEW'))
+const SLICE = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'mod-log-pane.js'), 'utf8')
 
 let n = 0
 const ev = (action, target, channel = 'forsen', platform = 'twitch', extra = {}) => ({
@@ -107,6 +106,8 @@ describe('the mod-log tab', () => {
       modLogRunHeader,
       modLogLine,
       modLogBy,
+      filterModLog,
+      cleanup: { setTimeout, clearTimeout },
     }
     const api = new Function(...Object.keys(g), `${SLICE}\nreturn { renderModLogTab, modLogOpenRuns }`)(
       ...Object.values(g),

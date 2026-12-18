@@ -23,6 +23,9 @@ function load({ auth = false, answers = {}, store = fakeStore() } = {}) {
   const calls = []
   const toasts = []
   const forgot = []
+  const menus = []
+  const copied = []
+  const opened = []
   const win = new Window()
   const g = {
     t,
@@ -43,13 +46,17 @@ function load({ auth = false, answers = {}, store = fakeStore() } = {}) {
     showToast: (m, k) => toasts.push([m, k]),
     hsTagCardForget: () => forgot.push(1),
     log: () => {},
+    HS_CL_PUBLIC_ORIGIN: 'https://heatsync.org',
+    showHsCtxMenu: (...a) => menus.push(a),
+    mcCopyToClipboard: (...a) => copied.push(a),
+    window: { open: (...a) => opened.push(a) },
   }
   const api = new Function(
     ...Object.keys(g),
-    `${CODE}\nreturn { hsTagFollowing, hsTagFollowsLoad, hsTagFollowSet, hsTagFollowDeviceMerge, hsTagFollowButton, hsTagChip, hsTagCardLocalYou, getSet: () => hsTagFollows }`,
+    `${CODE}\nreturn { hsTagFollowing, hsTagFollowsLoad, hsTagFollowSet, hsTagFollowDeviceMerge, hsTagFollowButton, hsTagChip, hsTagMenuOpen, hsTagCardLocalYou, getSet: () => hsTagFollows }`,
   )(...Object.values(g))
   g.hsAuthToken = auth
-  return { ...api, calls, toasts, forgot, store }
+  return { ...api, calls, toasts, forgot, store, menus, copied, opened, win }
 }
 
 describe('signed out: kept on this browser', () => {
@@ -217,6 +224,64 @@ describe('the chip', () => {
     expect([...pair.children].map((c) => c.tagName)).toEqual(['A', 'BUTTON'])
     expect(a.hsTagChip(chip, 'Not A Tag!')).toBe(chip)
     expect(a.hsTagChip(chip, '9lives')).toBe(chip)
+  })
+})
+
+describe('right-click on a #tag', () => {
+  const click = (a, tag, o = {}) => {
+    const el = a.win.document.createElement('a')
+    el.className = 'hs-hashtag'
+    el.setAttribute('data-tag', tag)
+    a.win.document.body.appendChild(el)
+    const ev = {
+      target: el,
+      clientX: 5,
+      clientY: 6,
+      defaultPrevented: false,
+      preventDefault() {
+        this.defaultPrevented = true
+      },
+      stopPropagation() {},
+      ...o,
+    }
+    return { ev, taken: a.hsTagMenuOpen(ev) }
+  }
+  test('opens a menu: follow, open, copy link; the first row says what a click does', async () => {
+    const a = load({ auth: false })
+    const { ev, taken } = click(a, 'Cats')
+    expect(taken).toBe(true)
+    expect(ev.defaultPrevented).toBe(true)
+    await new Promise((r) => setTimeout(r, 5))
+    const [x, y, header, items] = a.menus[0]
+    expect([x, y, header]).toEqual([5, 6, '#cats'])
+    expect(items.map((i) => i.label)).toEqual(['follow #cats', 'open in new tab', 'copy link'])
+    await items[0].fn()
+    expect(a.hsTagFollowing('cats')).toBe(true)
+    items[1].fn()
+    expect(a.opened[0][0]).toBe('https://heatsync.org/feed/tags/cats')
+    items[2].fn()
+    expect(a.copied[0][0]).toBe('https://heatsync.org/feed/tags/cats')
+  })
+  test('a followed tag says unfollow', async () => {
+    const a = load({ auth: false, store: fakeStore({ heatsync_local_tags: [{ id: 'cats', username: '' }] }) })
+    click(a, 'cats')
+    await new Promise((r) => setTimeout(r, 5))
+    expect(a.menus[0][3][0].label).toBe('unfollow #cats')
+  })
+  test('anything that is not a tag name leaves the browser its own menu', () => {
+    const a = load()
+    for (const tag of ['', 'x', '9lives', 'a b', "a'><img", 'A'.repeat(40)]) {
+      const { ev, taken } = click(a, tag)
+      expect(taken).toBe(false)
+      expect(ev.defaultPrevented).toBe(false)
+    }
+    expect(a.menus).toEqual([])
+  })
+  test('the row menu handler asks first, right after the emote and native-menu bail-outs (one line of input.js)', () => {
+    const input = read('multichat/input.js')
+    const at = input.indexOf('if (hsTagMenuOpen(e)) return')
+    expect(at).toBeGreaterThan(input.indexOf('keepsNativeMenu(e)) return'))
+    expect(at).toBeLessThan(input.indexOf('const userEl = e.target.closest'))
   })
 })
 

@@ -2391,6 +2391,7 @@ function initInput() {
         // (both are capture-phase document listeners; stopPropagation alone can't stop this
         // one). Selected text keeps the browser's own menu: copy, search (lib/native-menu.js).
         if (findEmoteTarget(e.target) || e.target.closest('.hs-mc-emoji') || keepsNativeMenu(e)) return
+        if (hsTagMenuOpen(e)) return // a #tag in a row: follow it, open it, copy its link (tag-follow.js)
         // Reply-target @name included: right-clicking it must menu the person
         // being replied to, not silently fall through to the row and menu the
         // sender instead (the msg-body branch below stays sender-scoped).

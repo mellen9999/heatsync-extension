@@ -92,7 +92,6 @@ async function hsTagCardLocalYou(model) {
   }
 }
 
-/** the follow / following button beside a tag; one click flips it, aria-pressed says which */
 /** a discover chip with its follow button beside it (a name the route would refuse stays a bare chip) */
 function hsTagChip(chip, name) {
   if (!HS_TAG_RE.test(String(name).toLowerCase())) return chip
@@ -102,6 +101,7 @@ function hsTagChip(chip, name) {
   return pair
 }
 
+/** the follow / following button beside a tag; one click flips it, aria-pressed says which */
 function hsTagFollowButton(tag) {
   const b = document.createElement('button')
   b.type = 'button'
@@ -123,4 +123,36 @@ function hsTagFollowButton(tag) {
     paint()
   })
   return b
+}
+
+/**
+ * Right-click on a #tag in a row: follow or unfollow it, open its page, copy its link (the browser's own menu
+ * had only the link rows). True when the menu is taken. The list is read first, so the first row says the truth.
+ * @param {MouseEvent & {hsKeyboard?: boolean}} e
+ */
+function hsTagMenuOpen(e) {
+  const a = /** @type {Element} */ (e.target).closest?.('a.hs-hashtag')
+  const tag = String(a?.getAttribute('data-tag') || '').toLowerCase()
+  if (!HS_TAG_RE.test(tag)) return false
+  e.preventDefault()
+  e.stopPropagation()
+  const url = `${HS_CL_PUBLIC_ORIGIN}/feed/tags/${encodeURIComponent(tag)}`
+  const { clientX, clientY } = e
+  hsTagFollowsLoad()
+    .catch(() => false)
+    .then(() => {
+      const on = hsTagFollowing(tag)
+      showHsCtxMenu(
+        clientX,
+        clientY,
+        `#${tag}`,
+        [
+          { act: on ? 'unfollow' : 'follow', label: t(on ? 'mc_tag_unfollow_aria' : 'mc_tag_follow_aria', [tag]), fn: () => hsTagFollowSet(tag, !on) },
+          { act: 'open', label: t('mc_feed_open_new_tab_short'), fn: () => window.open(url, '_blank', 'noopener,noreferrer') },
+          { act: 'copy_link', label: t('mc_input_copy_link'), fn: () => mcCopyToClipboard(url, t('mc_input_url_copied')) },
+        ],
+        { keyboard: e.hsKeyboard === true },
+      )
+    })
+  return true
 }

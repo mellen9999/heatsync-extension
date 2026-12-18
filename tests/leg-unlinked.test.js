@@ -14,7 +14,7 @@ const INPUT = ml('input.js')
 // a fresh module per test: the state is the session's
 function load() {
   return new Function(
-    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, sendTagLegs, isUnlinkedResult, legsSkipFor, noteLegUnlinked, probeUnlinkedLegs }`,
+    `${ml('send-targets.js')}\n${ml('leg-unlinked.js')}; return { resolveSendTargets, isUnlinkedResult, legsSkipFor, noteLegUnlinked, probeUnlinkedLegs }`,
   )()
 }
 
@@ -47,13 +47,12 @@ describe('kick signed out on a merged tab', () => {
     expect(attempts).toEqual([true, false, false])
   })
 
-  test('the send tag stops naming kick; twitch stays', () => {
+  test('the legs a send reaches stop naming kick; twitch stays', () => {
     const m = load()
-    const on = () =>
-      m
-        .sendTagLegs(chosen, linked, m.legsSkipFor(tab))
-        .filter((l) => l.on)
-        .map((l) => l.platform)
+    const on = () => {
+      const legs = m.resolveSendTargets(chosen, linked, { skip: m.legsSkipFor(tab) })
+      return ['twitch', 'kick', 'youtube'].filter((p) => legs[p])
+    }
     expect(on()).toEqual(['twitch', 'kick'])
     m.noteLegUnlinked('kick', 'chan', () => {})
     expect(on()).toEqual(['twitch'])

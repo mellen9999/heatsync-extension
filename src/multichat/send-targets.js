@@ -129,19 +129,6 @@ function sendLegsChosen(sendTargets, linkedPlatforms) {
 }
 
 /**
- * The composer tag's letters: every linked platform in T, K, Y order with whether a send reaches it now. Fewer
- * than two linked platforms → [] (nothing to choose between). The tag shows an off leg in lower case and a click
- * on a letter flips it (nextSendTargets).
- * @returns {Array<{platform: 'twitch'|'kick'|'youtube', on: boolean}>}
- */
-function sendTagLegs(sendTargets, linkedPlatforms, skip, live) {
-  const all = SEND_LEGS.filter((p) => linkedPlatforms?.[p])
-  if (all.length < 2) return []
-  const resolved = resolveSendTargets(sendTargets, linkedPlatforms, { skip, live })
-  return all.map((platform) => ({ platform, on: !!resolved[platform] }))
-}
-
-/**
  * The tab's choice after one leg is switched (toggleSendTarget in the shared vectors): every joined leg written
  * out, what you saw is what is kept; null when it would switch the last one off or the leg is not joined.
  * @returns {Record<string, boolean>|null}

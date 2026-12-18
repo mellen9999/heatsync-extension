@@ -18,7 +18,7 @@ import { join } from 'node:path'
 function loadSendTargets() {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'send-targets.js'), 'utf8')
   const fn = new Function(
-    `${src}; return { resolveSendTargets, nextSendTargets, extractYoutubeVideoId, youtubeSendErrorMessage, ytReplyText, composerCharLimit, sendTagLegs }`,
+    `${src}; return { resolveSendTargets, nextSendTargets, extractYoutubeVideoId, youtubeSendErrorMessage, ytReplyText, composerCharLimit }`,
   )
   return fn()
 }
@@ -30,7 +30,6 @@ const {
   youtubeSendErrorMessage,
   ytReplyText,
   composerCharLimit,
-  sendTagLegs,
 } = loadSendTargets()
 
 const enMessages = JSON.parse(
@@ -235,46 +234,10 @@ test('composerCharLimit: youtube leg caps at 200, twitch/kick and unknown stay 5
   expect(composerCharLimit(null)).toBe(500)
 })
 
-test('sendTagLegs: every linked combo x sendTargets lists linked platforms only, T K Y order, on = what a send reaches', () => {
-  const names = ['twitch', 'kick', 'youtube']
-  for (let m = 0; m < 8; m++) {
-    const linked = Object.fromEntries(names.map((p, i) => [p, !!(m & (1 << i))]))
-    const isLinked = names.filter((p) => linked[p])
-    for (const st of [
-      undefined,
-      null,
-      {},
-      ...Array.from({ length: 8 }, (_, s) => Object.fromEntries(names.map((p, i) => [p, !!(s & (1 << i))]))),
-    ]) {
-      const legs = sendTagLegs(st, linked)
-      expect(legs.map((l) => l.platform)).toEqual(isLinked.length < 2 ? [] : isLinked)
-      const exp = resolveSendTargets(st, linked)
-      for (const l of legs) expect(l.on).toBe(exp[l.platform])
-    }
-  }
-})
-
-test('sendTagLegs: every linked platform in T K Y order, each with whether a send reaches it', () => {
-  const all = { twitch: true, kick: true, youtube: true }
-  expect(sendTagLegs(undefined, all)).toEqual([
-    { platform: 'twitch', on: true },
-    { platform: 'kick', on: false },
-    { platform: 'youtube', on: false },
-  ])
-  expect(sendTagLegs({ youtube: true, twitch: false }, all).map((l) => l.on)).toEqual([false, false, true])
-  expect(sendTagLegs(undefined, { twitch: true, youtube: true }).map((l) => l.platform)).toEqual(['twitch', 'youtube'])
-  expect(sendTagLegs(undefined, { twitch: true })).toEqual([])
-  expect(sendTagLegs(undefined, null)).toEqual([])
-})
-
 test('an untouched tab opened for a live kick stream with an offline twitch namesake sends kick (liveLegsOf feeds live)', () => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'send-targets.js'), 'utf8')
   const live = new Set(['kick:xqc'])
-  const m = new Function(
-    'isChannelLive',
-    'tabYtHandle',
-    `${src}; return { liveLegsOf, resolveSendTargets, sendTagLegs }`,
-  )(
+  const m = new Function('isChannelLive', 'tabYtHandle', `${src}; return { liveLegsOf, resolveSendTargets }`)(
     (name, p) => live.has(`${p}:${name}`),
     () => '',
   )
@@ -286,7 +249,6 @@ test('an untouched tab opened for a live kick stream with an offline twitch name
     kick: true,
     youtube: false,
   })
-  expect(m.sendTagLegs(undefined, linked, null, m.liveLegsOf(ch)).map((l) => l.on)).toEqual([false, true])
   // where the live sets are not loaded, nothing is live and the order decides
   const bare = new Function(`${src}; return { liveLegsOf }`)()
   expect(bare.liveLegsOf(ch).size).toBe(0)

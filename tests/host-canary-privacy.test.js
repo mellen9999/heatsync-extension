@@ -154,3 +154,27 @@ describe('a picture of a red page', () => {
     expect(up).toMatch(/retention-days: 2\b/)
   })
 })
+
+describe('what the canary sends to heatsync.org', () => {
+  test('requests are counted by path, and a check-in with an id is the one that matters', async () => {
+    const { sentOf } = await import('../scripts/canary/sent.ts')
+    const s = sentOf([
+      'https://heatsync.org/api/extension/health',
+      'https://heatsync.org/api/extension/health?id=abcdef123456&v=1.7.217',
+      'https://cdn.heatsync.org/e/x.webp',
+      'https://heatsync.org/api/emotes/kick/12345/abc?x=1',
+      'https://kick.com/api/v2/channels/someone',
+      'not a url',
+    ])
+    expect(s.total).toBe(4)
+    expect(s.withId).toBe(1)
+    expect(s.paths['/api/extension/health']).toBe(2)
+    expect(JSON.stringify(s)).not.toContain('abcdef123456')
+  })
+
+  test('the extension counts nothing for an unpacked load (the reason the canary is never an install)', () => {
+    const core = readFileSync(join(ROOT, 'src/background/01-core.js'), 'utf8')
+    expect(core).toMatch(/async function mayCountInstall\(\) \{\s*if \(await isDevInstall\(\)\) return false/)
+    expect(core).toContain("installType === 'development'")
+  })
+})

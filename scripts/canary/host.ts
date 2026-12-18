@@ -19,6 +19,7 @@ import { launch, liveChannels, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPan
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { blankChat, chatIsBlank } from './blank'
 import { plain } from './plain'
+import { sentBy, watchSent } from './sent'
 import { decide, type Outcome, sentence } from './verdict'
 
 const HOSTS: Host[] = ['kick', 'twitch', 'youtube']
@@ -77,6 +78,10 @@ export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, 
         problems.push({ check: 'composer', text: 'composer takes no click' })
       }
     }
+    // never an install: a check-in with an id from this browser would be counted as a person
+    const sent = sentBy(env.ctx)
+    if (sent.withId) problems.push({ check: 'counted', text: `the canary's browser sent ${sent.withId} check-in(s) with an install id: it would be counted as an install` })
+    console.log(`${host}: sent to heatsync.org ${sent.total} requests (${Object.entries(sent.paths).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}), ${sent.withId} check-ins with an id`)
     if (debug) console.log(JSON.stringify({ host, panel: await panel(p), observed: skeleton.observed, problems }, null, 1))
     // a picture only of a page that is red, and only once every chat list on it is hidden: the
     // layout is the point of the picture, other people's words are not (a public repo keeps it)
@@ -96,6 +101,7 @@ async function lookFresh(host: Host, url: string): Promise<Looked | null> {
   let env: Awaited<ReturnType<typeof launch>> | null = null
   try {
     env = await launch({ width: 1600, height: 900 })
+    watchSent(env.ctx)
     return await look(env, host, url)
   } catch (e) {
     console.error(`${host}: the look failed to run (${plain(e, 120)})`)
@@ -114,6 +120,7 @@ async function main() {
   let env: Awaited<ReturnType<typeof launch>> | null = null
   try {
     env = await launch({ width: 1600, height: 900 })
+    watchSent(env.ctx)
     for (const host of hosts) {
       if (Date.now() - t0 > RUN_LIMIT_MS) {
         outs.push({ host, status: 'skipped', why: 'out of time' })

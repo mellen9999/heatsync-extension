@@ -11,6 +11,7 @@ import { afterEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
+import { kickPageKind } from '../src/lib/reserved-paths.js'
 
 const read = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
 const carve = (src, head, end) => {
@@ -25,7 +26,7 @@ let win
 afterEach(() => win?.happyDOM.close())
 
 /** A kick channel page: hidden ad player first in the DOM, then the page's own player, then the panel. */
-function kickPage({ player, drawnAd = false }) {
+function kickPage({ player, drawnAd = false, path = '/somechannel' }) {
   win = new Window()
   const document = win.document
   // happy-dom does no layout, so it has no checkVisibility: this answers the question the browser
@@ -49,6 +50,8 @@ function kickPage({ player, drawnAd = false }) {
     'getCurrentChannel',
     'liveChannelSet',
     'liveKey',
+    'kickPageKind',
+    'location',
     `let kickLiveFound = false
      ${carve(GUARD, 'function shownVideo(', '\n}\n')}
      ${carve(GUARD, 'function playerEl(', '\n}\n')}
@@ -60,6 +63,8 @@ function kickPage({ player, drawnAd = false }) {
     () => 'SomeChannel',
     live,
     (p, c) => `${p}/${c}`,
+    kickPageKind,
+    { pathname: path },
   )
   return { document, api, live, dot: () => document.querySelector('[data-tab="live"]').dataset.live }
 }
@@ -132,4 +137,18 @@ test('a seen ad (an ad playing, opacity 1) is a video the page shows', () => {
   const k = kickPage({ player: false, drawnAd: true })
   k.document.querySelector('.overlay').setAttribute('style', 'opacity: 1;')
   expect(k.api.shownVideo()).toBe(k.document.getElementById('ad'))
+})
+
+test('a vod or a clip plays a video too, and is not the channel being live (soft nav onto it)', () => {
+  for (const path of [
+    '/somechannel/videos/2f1c0a3e-9b7d-4c1e-8a55-0d3f6b7a9c11',
+    '/somechannel/clips/clip_01HZX9K2',
+    '/clips/clip_01HZX9K2',
+  ]) {
+    const k = kickPage({ player: true, path })
+    k.api.checkKickLive()
+    expect(k.dot()).toBe('false')
+    expect([...k.live]).toEqual([])
+    expect(k.api.found()).toBe(false)
+  }
 })

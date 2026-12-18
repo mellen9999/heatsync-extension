@@ -1056,6 +1056,12 @@ function getCurrentChannel() {
     return null
   }
 
+  // Same for kick: a vod or a clip reached by a soft nav still has the channel's name in the address
+  if (location.hostname.includes('kick.com')) {
+    const kind = kickPageKind(location.pathname)
+    if (kind === 'vod' || kind === 'clip') return null
+  }
+
   // Match /username or /popout/username/chat or /embed/username/chat
   const match = location.pathname.match(/^\/(?:popout\/|embed\/)?([a-zA-Z0-9_-]+)/)
   if (match?.[1]) {

@@ -115,6 +115,19 @@ export function isKickChannelRoute(pathname) {
   return !!ch && !RESERVED_PATHS.has(ch[1].toLowerCase())
 }
 
+// What a kick url is, to the same ends as twitchPageKind: 'channel' is a page the overlay mounts on
+// (isKickChannelRoute); a past broadcast (/<slug>/videos/<id>, /video/<id>) and a clip (/<slug>/clips/<id>,
+// /clips/<id>) have no live room, whatever a soft nav left in the address; anything else is 'other'.
+// A hard load of a vod or a clip has no overlay at all; this is what a soft nav onto one agrees with.
+const KICK_VOD_PATH = /^\/(?:[a-zA-Z0-9_-]+\/videos|video)\/[a-zA-Z0-9-]+\/?$/
+const KICK_CLIP_PATH = /^\/(?:[a-zA-Z0-9_-]+\/)?clips\/[a-zA-Z0-9_-]+\/?$/
+export function kickPageKind(pathname) {
+  const p = String(pathname || '')
+  if (KICK_VOD_PATH.test(p)) return 'vod'
+  if (KICK_CLIP_PATH.test(p)) return 'clip'
+  return isKickChannelRoute(p) ? 'channel' : 'other'
+}
+
 // What a twitch url is: a channel page (its live chat), a past broadcast
 // (/videos/<id>), a clip, or anything else. Every caller that used to guess a
 // channel from the first path segment asks this instead, so "videos" can never

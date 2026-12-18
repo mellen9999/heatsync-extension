@@ -1381,7 +1381,8 @@ function detectOfflineState() {
   if (isKick) {
     let kickLiveFound = false
     function checkKickLive() {
-      const isLive = !!shownVideo()
+      // a vod or a clip plays a <video> too: only a channel's own page can be live
+      const isLive = kickPageKind(location.pathname) === 'channel' && !!shownVideo()
       const liveTab = tabBarElement?.querySelector('[data-tab="live"]')
       if (liveTab) liveTab.dataset.live = String(isLive)
       const curCh = getCurrentChannel()?.toLowerCase()

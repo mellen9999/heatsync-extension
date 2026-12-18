@@ -531,6 +531,8 @@ function handleIncomingDm(data) {
 // A message in a thread. Your own sends echo back here — skip them (the local
 // echo already drew the line, and handleIncomingDm would paint it as incoming).
 function handleDmThreadMessage(data) {
+  // a line in a group thread is the group's (dm-groups.js), never a 1:1 "bob → you"; it takes your own echo too
+  if (data && dmGroupRoute(data)) return
   if (!data || String(data.from_user_id) === String(hsCurrentUserId)) return
   handleIncomingDm(data)
 }
@@ -569,8 +571,9 @@ function hsWhispersGap() {
 // tab; the next render (or the timeout) removes it. Strangers are ignored — the
 // row needs a name.
 const WHISPER_TYPING_MS = 6000
-function handleDmTyping(userId) {
+function handleDmTyping(userId, threadId) {
   if (String(userId) === String(hsCurrentUserId)) return
+  if (dmGroupTyping(userId, threadId)) return
   const who = whisperUsers.get(`hs:${userId}`)
   const msgsEl = currentTab === 'whispers' ? document.getElementById('hs-mc-messages') : null
   if (!who?.displayName || !msgsEl) return
@@ -763,7 +766,7 @@ async function sendWhisperMessage(key, text, opts = {}) {
   /** @type {Record<string, any>|null} */
   let inlineEcho = null
   if (currentTab === 'whispers') renderWhispersTab()
-  else {
+  else if (!key.startsWith('hsg:')) {
     inlineEcho = {
       type: 'inline-dm',
       outgoing: true,
@@ -789,6 +792,11 @@ async function sendWhisperMessage(key, text, opts = {}) {
       ok = !!resp.ok
       errMsg = resp.error || ''
       errorKind = resp.errorKind || ''
+    } else if (key.startsWith('hsg:')) {
+      const resp = await dmGroupSend(key, text)
+      ok = resp.ok
+      errMsg = resp.error || (ok ? '' : t('mc_misc_unknown_error'))
+      if (!ok && resp.status === 401) errorKind = 'auth'
     } else if (key.startsWith('hs:')) {
       const toUserId = key.slice(3)
       const line = `${toUserId}\n${text}`
@@ -880,6 +888,7 @@ function renderWhispersTab() {
   // Fetch HS DMs on first render to backfill timeline
   if (!whisperDmsLoaded && hsAuthToken) {
     whisperDmsLoaded = true
+    dmGroupsLoad()
     apiFetch('/api/dm')
       .then((resp) => {
         if (!resp.ok || !Array.isArray(resp.data?.conversations)) {
@@ -945,6 +954,7 @@ function renderWhispersTab() {
 
   // Mark as read — server-backed, fans out to other clients via WS.
   bumpSeen('whispers')
+  dmGroupsMarkRead()
   whisperSaveDebounced()
 
   if (whisperTimeline.length === 0) {
@@ -1019,9 +1029,11 @@ function renderWhispersTab() {
     // painted, clickable link.
     const themUid = target?.userId || ''
     const youTok = `<span class="hs-whisper-you">${escapeHtml(t('mc_tagcard_you'))}</span>`
-    const themLink = userLink(them, theirColor, theirUsername, themUid)
-    const senderLink = m.self ? youTok : themLink
-    const recipientLink = m.self ? themLink : youTok
+    // a group line names who spoke and the group; the thread's id is no user's, so no name link is built for it
+    const heads = m.group ? dmGroupHeads(m, userLink, youTok) : null
+    const themLink = heads ? '' : userLink(them, theirColor, theirUsername, themUid)
+    const senderLink = heads ? heads.sender : m.self ? youTok : themLink
+    const recipientLink = heads ? heads.recipient : m.self ? themLink : youTok
 
     let statusHtml = ''
     if (m.status === 'pending') {

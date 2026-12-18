@@ -363,6 +363,10 @@
       color: var(--hs-fg);
       font-weight: 700;
     }
+    .hs-dm-group {
+      color: var(--hs-fg);
+      text-decoration: underline;
+    }
     .hs-dm-name {
       font-weight: 700;
     }

@@ -310,6 +310,8 @@ describe('5 · whisper and dm words are held, who and when stay', () => {
       askServerWhispers() {},
       hsAuthToken: '',
       bumpSeen() {},
+      dmGroupsMarkRead() {},
+      dmGroupsLoad() {},
       whisperSaveDebounced() {},
       whisperHint: () => 'hint',
       whisperTimeline: timeline,

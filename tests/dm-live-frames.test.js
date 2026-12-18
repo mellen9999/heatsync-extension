@@ -103,6 +103,8 @@ describe('whispers tab appliers', () => {
        const setTimeout = (fn, ms) => { timers.push({ fn, ms }); return timers.length }
        const clearTimeout = () => {}
        const handleIncomingDm = (d) => calls.incoming.push(d)
+       const dmGroupRoute = () => false // no group threads known here: dm-group-lines.test.js holds the rest
+       const dmGroupTyping = () => false
        const renderWhispersTab = () => { calls.renders++ }
        const WHISPER_TYPING_MS = 6000
        const { whisperUsers } = env

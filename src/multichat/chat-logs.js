@@ -763,8 +763,14 @@ function clEmoteImg(host, src, alt) {
   img.src = src
   img.alt = alt
   img.loading = 'lazy'
-  // one address, no retry: a picture that cannot be had reads as its name, not a broken icon
-  img.addEventListener('error', () => hsEmoteAsName(img), { once: true })
+  // a picture that cannot be had reads as its name, not a broken icon; heatsync's copy of a provider's
+  // picture (the page-wide fallback, content/shared-utils.js) is asked first, and its answer decides
+  const failed = () => {
+    if (hsEmoteOnItsCopy(img)) return
+    img.removeEventListener('error', failed)
+    hsEmoteAsName(img)
+  }
+  img.addEventListener('error', failed)
   host.appendChild(img)
 }
 

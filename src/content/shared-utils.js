@@ -477,6 +477,9 @@
       // one: wrapping the placeholder in the proxy hides it from that fixer and the image stays broken
       if (src.includes('__FFZ__')) return
       img.dataset.hsEcFb = '1'
+      // what the picture was first drawn from, kept for the day it is asked for again (multichat/emote-comeback.js)
+      img.dataset.hsEcSrc = img.getAttribute('src') || src
+      if (img.getAttribute('srcset')) img.dataset.hsEcSrcset = img.getAttribute('srcset')
       img.removeAttribute('srcset')
       img.src = 'https://heatsync.org/api/emotes/cdn?u=' + encodeURIComponent(src)
     },

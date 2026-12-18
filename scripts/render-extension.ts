@@ -40,6 +40,7 @@ import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
 import { mentionJumpCheck } from './render/mention-jump'
 import { copyMessageCheck } from './render/copy-message'
+import { emoteComebackCheck } from './render/emote-comeback'
 import { menuColoursCheck } from './render/menu-colours'
 import { mentionRulesPreviewCheck } from './render/mention-rules'
 import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
@@ -166,6 +167,11 @@ try {
   // Read back from the real clipboard on real rows (plain, emotes, filled, reply, kick, youtube).
   await section('copyMessageCheck', () => copyMessageCheck())
   await section('menuColoursCheck', () => menuColoursCheck())
+
+  // ── an emote that fell to its name comes back with the network ───────────
+  // The emote host is made to fail and to answer; the row is read for a picture or a name. Whether a
+  // failed <img> can be drawn again is the browser's business, which no fake dom knows.
+  await section('emoteComebackCheck', () => emoteComebackCheck())
 
   // ── a twitch whisper draws its sender's emotes ───────────────────────────
   // Text is all that travels, so the words read as the sender's own set (yours on your own row), and

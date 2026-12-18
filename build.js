@@ -999,6 +999,7 @@ const MULTICHAT_MODULES = [
   'emote-sprite.js',
   'emote-rooms.js',
   'emote-outage.js',
+  'emote-comeback.js',
   'emote-law-read.js',
   'emote-law-send.js',
   'emote-ticket-send.js',

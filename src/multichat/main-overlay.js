@@ -1127,12 +1127,15 @@ function hideInputBar() {
 // An emote picture that failed with no other address left draws as its name, the way a host's
 // own chat shows a picture it cannot load: a word, never the browser's broken-picture icon
 // (a 3.7 MB kick gif the mirror refused sat as that icon on every row and card, 11-18).
-// The row's kept html still holds the picture, so the next redraw tries it again.
+// The row's kept html still holds the picture, so the next redraw tries it again; and the box itself is
+// kept against its name, to come back when the network does (emote-comeback.js).
 function hsEmoteAsName(img) {
   const wrap = img.closest('.hs-mc-emote-wrapper')
   const name = wrap?.dataset.emoteName || img.alt
   if (!name) return
-  ;(wrap || img).replaceWith(document.createTextNode(name))
+  const word = document.createTextNode(name)
+  ;(wrap || img).replaceWith(word)
+  if (typeof hsEmoteFell === 'function') hsEmoteFell(word, wrap || img)
 }
 
 function createOverlay() {
@@ -1544,10 +1547,16 @@ function createOverlay() {
         const src0 = t instanceof HTMLImageElement ? t.src : ''
         if (t instanceof HTMLImageElement && t.classList.contains('hs-mc-badge-img')) retryOrHideBadgeImg(t)
         if (t instanceof HTMLImageElement && t.classList.contains('hs-mc-avatar')) t.style.display = 'none'
+        // the provider's cdn failed and the page-wide fallback (content/shared-utils.js, which hears the error
+        // first) has just put this picture on heatsync's copy: that request is in flight and its answer
+        // decides. Nothing below touches the picture on this error; before, its name took its place here and
+        // the copy was never seen in a row
+        const onCopy = t instanceof HTMLImageElement && hsEmoteOnItsCopy(t)
         // static-emote proxy failure (heatsync.org unreachable / 429) —
         // swap back to the original CDN url once instead of a broken icon
         if (
           t instanceof HTMLImageElement &&
+          !onCopy &&
           t.classList.contains('hs-mc-emote') &&
           (t.src || '').includes('/api/emote-proxy') &&
           !t.dataset.hsProxyFell
@@ -1562,6 +1571,7 @@ function createOverlay() {
         // webp static variant first; only its failure lands back here.
         if (
           t instanceof HTMLImageElement &&
+          !onCopy &&
           t.classList.contains('hs-mc-emote') &&
           /(_static\.|\/static\/)/.test(t.src || '') &&
           !/\.avif(\?|$)/i.test(t.src || '') &&
@@ -1576,6 +1586,7 @@ function createOverlay() {
         // processing) → fall back to webp once instead of a broken icon.
         if (
           t instanceof HTMLImageElement &&
+          !onCopy &&
           t.classList.contains('hs-mc-emote') &&
           (t.src || '').includes('cdn.7tv.app/emote/') &&
           t.src.endsWith('.avif') &&
@@ -1587,6 +1598,7 @@ function createOverlay() {
         // no other address left to try; a line the server drew (a card's history) only ever had one
         if (
           t instanceof HTMLImageElement &&
+          !onCopy &&
           t.src === src0 &&
           (t.classList.contains('hs-mc-emote') || t.closest('.hs-card-log-body'))
         ) {
@@ -1602,7 +1614,11 @@ function createOverlay() {
       // the pixel grid (see hsSnapEmoteBox — fixes blurry post-emote text).
       if (e?.type === 'load') {
         const t = e.target
-        if (t instanceof HTMLImageElement && t.classList.contains('hs-mc-emote')) hsSnapEmoteBox(t)
+        if (t instanceof HTMLImageElement && t.classList.contains('hs-mc-emote')) {
+          hsSnapEmoteBox(t)
+          // the network answers: an emote standing as its name is asked for again (emote-comeback.js)
+          hsAPictureLoaded()
+        }
       }
       if (isScrolledUp) return
       if (isStaticTab()) return

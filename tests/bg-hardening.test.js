@@ -42,6 +42,7 @@ test('ws queue: _queuedAt never reaches the wire and the caller object is untouc
     'connectWebSocket',
     'authFailedBlock',
     'MESSAGE_QUEUE_TTL',
+    'wsSeqForget',
     `let open = false\nconst WS_STATE = { DISCONNECTED: 0 }\nlet wsState = 1\nconst messageQueue = []\nconst isSocketOpen = () => open\n${body}`,
   )
   const api = make(
@@ -50,6 +51,7 @@ test('ws queue: _queuedAt never reaches the wire and the caller object is untouc
     () => Promise.resolve(),
     true,
     60000,
+    () => {},
   )
   const msg = { type: 'channel:join', channel: 'x' }
   api.wsSend(msg)

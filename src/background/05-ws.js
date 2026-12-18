@@ -1390,6 +1390,8 @@ async function connectWebSocket() {
             wsSendDirect(msg)
           }, i * 80)
         })
+        // the rooms are joined by the time the burst has gone out: ask for what they sent while the socket was down
+        setTimeout(() => wsSeqAck().catch(() => {}), burst.length * 80 + 100)
 
         if (!wsToken) {
           log(' ℹ️ No auth token - viewer mode')
@@ -1429,8 +1431,8 @@ async function connectWebSocket() {
       socket.onmessage = (event) => {
         lastWsDataReceived = Date.now()
         try {
-          const msg = JSON.parse(event.data)
-          handleWSMessage(msg)
+          const msg = wsSeqFresh(JSON.parse(event.data))
+          if (msg) handleWSMessage(msg)
         } catch (err) {
           log(' WS message parse error:', err?.message)
         }
@@ -1476,6 +1478,7 @@ async function connectWebSocket() {
 
 // Direct send (bypasses queue) - used internally
 function wsSendDirect(msg) {
+  wsSeqForget(msg)
   if (!isSocketOpen()) {
     log(' Cannot send direct - socket not open')
     return false
@@ -1490,6 +1493,7 @@ function wsSendDirect(msg) {
 
 // Send JSON message over WebSocket (queues if not ready)
 function wsSend(msg) {
+  wsSeqForget(msg)
   // If socket is open and ready, send immediately
   if (isSocketOpen()) {
     try {
@@ -1584,6 +1588,133 @@ const ytAsks = makeYtAskPacer({
 function ytAsk(url, channelId, first = false) {
   ytAsks.ask(url, channelId, first)
   if (!isSocketOpen()) wsWake()
+}
+
+// Room frames come stamped with the room (_ch) and its running number (_seq), and the server keeps the last
+// hundred of each room for half an hour. The newest number seen per room is what a socket that comes back asks
+// the server to send again from (ack:channels), so a line fanned to a room while the socket was down arrives late
+// instead of never. Numbers are kept in memory and, a moment after they move, in session storage, so a worker the
+// browser stopped and started again still knows where it was. What a restart does not keep is the window of
+// numbers already drawn (the last hundred per room, the guard against drawing a replayed line twice): a replayed
+// line that came in the last two seconds before the stop can show once more, and the rows downstream that carry
+// an id (youtube, kick) fold it.
+const WS_SEQ_ROOMS = 200 // the server answers no more than this many rooms in one ack
+const WS_SEQ_WINDOW = 100
+const WS_SEQ_TTL_MS = 30 * 60 * 1000 // how long the server keeps a room's numbers: past it they start again
+const wsSeqMark = new Map() // room → { seq, at } (least recently moved first)
+const wsSeqSeen = new Map() // room → Set of the last numbers seen
+let wsSeqSaveTimer = null
+let wsSeqLoaded = null
+
+function wsSeqSave() {
+  if (wsSeqSaveTimer) return
+  wsSeqSaveTimer = setTimeout(() => {
+    wsSeqSaveTimer = null
+    const out = {}
+    for (const [room, m] of wsSeqMark) out[room] = [m.seq, m.at]
+    browser.storage.session?.set({ ws_seq: out })?.catch?.(() => {})
+  }, 2000)
+}
+
+// What an earlier life of this worker saved. The newer of the two numbers wins, so frames that came in before
+// the read finished are not walked back.
+function wsSeqLoad() {
+  if (!wsSeqLoaded) {
+    wsSeqLoaded = Promise.resolve(browser.storage.session?.get(['ws_seq']))
+      .then((d) => {
+        const saved = d?.ws_seq
+        if (!saved || typeof saved !== 'object') return
+        for (const [room, v] of Object.entries(saved).slice(-WS_SEQ_ROOMS)) {
+          if (!Array.isArray(v) || !Number.isSafeInteger(v[0]) || v[0] < 1 || !Number.isFinite(v[1])) continue
+          const mark = wsSeqMark.get(room)
+          if (!mark || v[0] > mark.seq) wsSeqMark.set(room, { seq: v[0], at: v[1] })
+        }
+      })
+      .catch(() => {})
+  }
+  return wsSeqLoaded
+}
+
+// A room frame is noted as it comes in; true = this number was already handled (a replay of a line a live
+// frame beat to it), so the caller drops it.
+function wsSeqNote(msg) {
+  const seq = msg._seq
+  const room = msg._ch
+  if (!Number.isSafeInteger(seq) || seq < 1 || typeof room !== 'string' || !room || room.length > 80) return false
+  const now = Date.now()
+  const mark = wsSeqMark.get(room)
+  // the room's numbers started over (nothing was sent to it for a half hour): the old window means nothing
+  if (mark && seq <= mark.seq && now - mark.at > WS_SEQ_TTL_MS) {
+    wsSeqSeen.delete(room)
+    wsSeqMark.delete(room)
+  }
+  let seen = wsSeqSeen.get(room)
+  if (seen?.has(seq)) return true
+  if (!seen) wsSeqSeen.set(room, (seen = new Set()))
+  seen.add(seq)
+  if (seen.size > WS_SEQ_WINDOW) seen.delete(seen.values().next().value)
+  const cur = wsSeqMark.get(room)
+  if (!cur || seq > cur.seq) {
+    wsSeqMark.delete(room)
+    wsSeqMark.set(room, { seq, at: now })
+    while (wsSeqMark.size > WS_SEQ_ROOMS) {
+      const oldest = wsSeqMark.keys().next().value
+      wsSeqMark.delete(oldest)
+      wsSeqSeen.delete(oldest)
+    }
+    wsSeqSave()
+  }
+  return false
+}
+
+// The frame to handle, or null when it is a replay of what was already drawn. A batch holds several room
+// frames: each is held to the same rule, and what is left goes on as one batch.
+function wsSeqFresh(msg) {
+  if (!msg || typeof msg !== 'object') return msg
+  if (msg.type === 'batch' && Array.isArray(msg.messages)) {
+    const fresh = msg.messages.filter((m) => !(m && typeof m === 'object' && wsSeqNote(m)))
+    if (fresh.length === msg.messages.length) return msg
+    return fresh.length ? { ...msg, messages: fresh } : null
+  }
+  return wsSeqNote(msg) ? null : msg
+}
+
+// the key the server files a joined room under: platform/name, a youtube @handle without its @
+function wsRoomKey(platform, channel) {
+  const p = String(platform).toLowerCase()
+  const c = String(channel).toLowerCase()
+  return `${p}/${p === 'youtube' ? c.replace(/^@/, '') : c}`
+}
+function wsFeedRoomKey(feed) {
+  const f = String(feed)
+  return /^(?:thread|ulog):/i.test(f) ? `feed:${f.toLowerCase()}` : `feed:${f}`
+}
+
+// leaving a room ends its numbers: rejoined later, it must not be asked for what went by in between
+function wsSeqForget(msg) {
+  let room = ''
+  if (msg.type === 'channel:leave' && msg.platform && msg.channel) room = wsRoomKey(msg.platform, msg.channel)
+  else if (msg.type === 'feed:leave' && msg.feed) room = wsFeedRoomKey(msg.feed)
+  if (!room || !wsSeqMark.delete(room)) return
+  wsSeqSeen.delete(room)
+  wsSeqSave()
+}
+
+// Once the socket is back and the rooms are joined: ask for what each room sent since the number we last saw.
+// Only rooms this worker holds right now are asked for; one frame carries them all.
+async function wsSeqAck() {
+  await wsSeqLoad()
+  if (!isSocketOpen()) return
+  const held = new Set(['feed:new'])
+  for (const room of feedRoomsHeld()) held.add(wsFeedRoomKey(room))
+  const keys = [...joinedExtraChannels, ...[...tabChannels.values()].map((t) => t?.channel)]
+  for (const key of keys) {
+    const [platform, channel] = String(key || '').split('/')
+    if (platform && channel) held.add(wsRoomKey(platform, channel))
+  }
+  const channels = []
+  for (const [room, m] of wsSeqMark) if (held.has(room)) channels.push({ channel: room, lastSeq: m.seq })
+  if (channels.length) wsSendDirect({ type: 'ack:channels', channels: channels.slice(-WS_SEQ_ROOMS) })
 }
 
 // Set on a worker's first ws auth; every later one is a reconnect.

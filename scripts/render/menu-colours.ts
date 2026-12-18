@@ -170,7 +170,7 @@ export async function menuColoursCheck() {
       const host = await p.evaluate(() => {
         const menu = document.getElementById('hs-msg-menu')!
         const paint: Record<string, string> = {}
-        for (const slot of ['fg', 'dim', 'cyan']) {
+        for (const slot of ['fg', 'green', 'cyan']) {
           const probe = document.createElement('i')
           probe.style.color = `var(--hs-${slot})`
           menu.append(probe)
@@ -198,7 +198,7 @@ export async function menuColoursCheck() {
       const first = p.locator('#hs-msg-menu .hs-em-item').first()
       await first.hover()
       const hostLit = await first.evaluate((r: HTMLElement) => ({ color: getComputedStyle(r).color, back: getComputedStyle(r).backgroundColor }))
-      if (hostLit.back !== host.paint.fg || hostLit.color === host.paint.dim) fail(`${theme}: the host menu's lit row should be the plate: ${JSON.stringify(hostLit)}`)
+      if (hostLit.back !== host.paint.fg || hostLit.color === host.paint[KINDS[host.rows[0].kind]]) fail(`${theme}: the host menu's lit row should be the plate: ${JSON.stringify(hostLit)}`)
       ok(`${theme}: the host chat's row menu wears the same colours (${host.rows.map((r) => `${r.words}=${r.kind}`).join(', ')})`)
       await p.keyboard.press('Escape')
       await p.close()

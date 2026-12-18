@@ -80,13 +80,13 @@
       gap: 8px;
     }
     /* an action's words are bold in its kind's colour (ctx-menu.js, shared/menu-actions.vectors.json): reply blue,
-       mention magenta, copy gray, open cyan, mod yellow, delete and ban red, the rest the text colour. a name in
+       mention magenta, copy green, open cyan, mod yellow, delete and ban red, the rest the text colour. a name in
        the row is extra text: dim, not bold. these sit ABOVE the lit-row rule: same weight, so the later one wins
        and the lit row is one plate whatever its kind */
     .hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"] { font-weight: bold; }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-reply { color: var(--hs-blue); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-mention { color: var(--hs-magenta); }
-    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-copy { color: var(--hs-dim); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-copy { color: var(--hs-green); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-open { color: var(--hs-cyan); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-mod { color: var(--hs-yellow); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-danger { color: var(--hs-red); }

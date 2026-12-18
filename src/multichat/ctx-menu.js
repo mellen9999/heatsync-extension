@@ -5,7 +5,7 @@
 //
 // ACTION COLOURS
 // A row of the message menu carries `act`, its action id. The action's words are bold in its kind's
-// colour: reply blue, mention magenta, copy gray, open cyan, mod yellow, delete and ban red, the rest the
+// colour: reply blue, mention magenta, copy green, open cyan, mod yellow, delete and ban red, the rest the
 // text colour. `extra` is the stretch of the label that is not the action (a person's name, hsCtxNamed):
 // dim, not bold. One map for every heatsync app: shared/menu-actions.vectors.json, the site's file held
 // here byte for byte. HS_MENU_ACTS is this menu's port of it (the ids used here) and

@@ -515,7 +515,7 @@ describe('single-definition colours', () => {
     expect(js).toMatch(/HS_MOD_GREEN = '#00ad03'/)
   })
 
-  test("dim gray is used for exactly these roles: reply-context, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a blocked emote's dashed box in an expanded stack, and in a message menu the copy rows and a name inside a row", () => {
+  test("dim gray is used for exactly these roles: reply-context, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a blocked emote's dashed box in an expanded stack, and in a message menu a name inside a row", () => {
     const users = []
     for (const f of readdirSync(STYLES).filter((x) => x.endsWith('.css'))) {
       const css = readFileSync(join(STYLES, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -526,9 +526,8 @@ describe('single-definition colours', () => {
     // settings panel: inactive buttons + scrollbar track, active/hover go white
     const expected = [
       '.hs-cl-ch',
-      // the message menu's colour map (shared/menu-actions.vectors.json): copy rows, and the name a row carries
+      // the message menu's colour map (shared/menu-actions.vectors.json): the name a row carries
       '.hs-mc-ctx .hs-mc-em-extra',
-      '.hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-copy',
       // disabled settings controls: the dim ink of the one law (the roles of the grey plates are gone)
       '.hs-mc-settings-btn:disabled, .hs-mc-defaults-btn:disabled, .hs-mc-set-scope-btn:disabled, .hs-mc-pagedefaults-btn:disabled, .hs-mc-set-subtab:disabled, .hs-mc-size-btn:disabled, .hs-mc-set-subtab-body :is(button, select):disabled, .hs-mc-locale-select:disabled, .hs-mc-chform :is(button, select):disabled',
       '.hs-mc-emote-stack.expanded .hs-mc-emote-wrapper.hs-state-blocked::before',

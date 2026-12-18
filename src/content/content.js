@@ -2022,7 +2022,7 @@
   /* an action's words are bold in its kind's colour, as in the panel's row menu (MSG_MENU_KIND below);
      above the lit-row rule, so the lit row is one plate whatever its kind */
   .hs-ctx-menu .hs-em-item[class*="hs-em-k-"] { font-weight: bold; }
-  .hs-ctx-menu .hs-em-item.hs-em-k-copy { color: var(--hs-dim); }
+  .hs-ctx-menu .hs-em-item.hs-em-k-copy { color: var(--hs-green); }
   .hs-ctx-menu .hs-em-item.hs-em-k-open { color: var(--hs-cyan); }
   .hs-ctx-menu .hs-em-item:hover { background: var(--hs-fg); color: var(--hs-bg); }
   .hs-ctx-menu .hs-em-item:hover .hs-em-kbd { background: var(--hs-bg); color: var(--hs-fg); border-color: var(--hs-bg); }

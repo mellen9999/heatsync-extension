@@ -320,7 +320,7 @@ export const SLASH_REGISTRY = [
   // ── chat modes ────────────────────────────────────────────────────────────
   {
     cmd: 'slow',
-    args: '[secs|off]',
+    args: '[30s|2m|off]',
     desc: 'slow mode: people wait between messages, default 30 seconds',
     on: 'both',
     needs: 'mod',
@@ -330,7 +330,7 @@ export const SLASH_REGISTRY = [
   },
   {
     cmd: 'followers',
-    args: '[mins|off]',
+    args: '[10m|2h|1d|off]',
     desc: 'followers-only mode',
     on: 'both',
     needs: 'mod',
@@ -552,6 +552,22 @@ export function parseTimeoutArgs(rest) {
   if (!sec) return null
   const reason = (lenWord ? m[3] : [m[2], m[3]].filter(Boolean).join(' '))?.trim()
   return { target: m[1], sec, ...(reason ? { reason } : {}) }
+}
+
+/**
+ * A chat-mode length in the mode's own unit: `unit` 'sec' (slow: a bare number is seconds; s, m, h) or 'min'
+ * (followers: a bare number is minutes; s rounds up to a minute, m, h, d, w). Whole numbers only; null = it
+ * does not read (a unit the mode cannot take is not read as a number of something else). The caller keeps its
+ * own range.
+ * @returns {number | null}
+ */
+export function parseModeLength(arg, unit) {
+  const m = String(arg ?? '').trim().match(/^(\d{1,9})\s*([smhdw]?)$/i)
+  if (!m) return null
+  const n = Number(m[1])
+  const suf = m[2].toLowerCase()
+  if (unit === 'sec') return suf === 'd' || suf === 'w' ? null : n * { '': 1, s: 1, m: 60, h: 3600 }[suf]
+  return Math.ceil((n * { '': 60, s: 1, m: 60, h: 3600, d: 86400, w: 604800 }[suf]) / 60)
 }
 
 /** The longest mute: a year, the same in every app. */

@@ -6607,25 +6607,12 @@ const CHAT_MODE_OFF_FORMS = {
 // Kick supports four of the five (no unique-chat/r9k equivalent).
 const KICK_MODE_CMDS = new Set(['slow', 'followers', 'subscribers', 'emoteonly'])
 
-// Parse a chat-mode duration arg into the unit Twitch expects.
-// minutes: bare number = minutes; m/h/d/w suffixes; s rounds up to a minute.
-// seconds: bare number = seconds. Returns null on malformed input.
+// Parse a chat-mode duration arg into the unit Twitch expects (the registry's parseModeLength reads it).
+// seconds (slow): bare number = seconds, s/m/h; minutes (followers): bare = minutes, m/h/d/w, s rounds up to a minute.
+// Returns null on malformed input, or a unit the mode cannot take (slow takes no d or w).
 function _parseModeDuration(arg, unit) {
-  const m = arg.match(/^(\d+)\s*([smhdw]?)$/)
-  if (!m) return null
-  let n = parseInt(m[1], 10)
-  const suf = m[2]
-  if (unit === 'sec') {
-    if (suf === 'm') n *= 60
-    else if (suf === 'h') n *= 3600
-    return Math.min(86400, Math.max(0, n))
-  }
-  // minutes
-  if (suf === 'h') n *= 60
-  else if (suf === 'd') n *= 1440
-  else if (suf === 'w') n *= 10080
-  else if (suf === 's') n = Math.ceil(n / 60)
-  return Math.min(129600, Math.max(0, n))
+  const n = parseModeLength(arg, unit)
+  return n === null ? null : Math.min(unit === 'sec' ? 86400 : 129600, n)
 }
 
 // ═══ Inline command receipts ═══

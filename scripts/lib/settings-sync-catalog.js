@@ -25,6 +25,7 @@ function entry(d) {
 // a rename or a new pair on either side turns a test red in the other repo.
 const BRIDGED = [
   ['bigEmoteLinesOptIn', 'bigEmoteLinesOptIn'],
+  ['caseInsensitiveEmotes', 'caseInsensitiveEmotes'],
   ['chatFilterRules', 'chatFilterRules'],
   ['colonListOrder', 'colonListOrder'],
   ['firstChatterGlow', 'firstChatterGlow'],
@@ -39,13 +40,16 @@ const BRIDGED = [
   ['linksEnabled', 'clickableLinks'],
   ['mentionSound', 'mentionSound'],
   ['mentionSoundName', 'mentionSoundName'],
+  ['mentionSoundVolume', 'mentionSoundVolume'],
   ['mentionSoundWhen', 'mentionSoundWhen'],
+  ['mentionTitleFlash', 'mentionTitleFlash'],
   ['messageDensity', 'messageDensity'],
   ['modBanReasons', 'banReasons'],
   ['modConfirmBan', 'confirmBan'],
   ['renderInventoryEmotes', 'renderInventoryEmotes'],
   ['sevenTvPaints', 'sevenTvPaints'],
   ['showPlatformBadges', 'platformBadges'],
+  ['streamEventTabHighlight', 'streamEventTabHighlight'],
   ['subFlair', 'subFlair'],
   ['personalEmotes', 'personalEmotes'],
   ['pickerRoomOnly', 'pickerRoomOnly'],
@@ -65,6 +69,7 @@ const BRIDGED = [
 const WIRE_SAMPLES = {
   chatFilterRules: ['[]', '[{"match":"x"}]'],
   mentionSoundName: ['', 'my ping.mp3'],
+  mentionSoundVolume: [0, 0.35, 1],
   modBanReasons: ['', 'spam\nads\nraid'],
   hiddenPaintUsers: [[], ['a', 'b']],
   theme: ['heatsync', 'gruvbox', 'hs1:000000.ffffff.ff0000.00ff00.ffff00.8888ff.ff00ff.00ffff'],
@@ -76,17 +81,11 @@ const CLASS_3 = 'the site has the same idea under another key and does not auto-
 const EXT_ONLY = {
   [SAME_KEY_OTHER_SHAPE]: [
     'animateEmotes',
-    'caseInsensitiveEmotes',
     'customFontName',
     'fontFamily',
     'fontSize',
     'hiddenTabs',
-    'mentionSoundVolume',
-    'mentionTitleFlash',
     'showNamePaints',
-  ],
-  'the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it': [
-    'streamEventTabHighlight',
   ],
   "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": [
     'activeTab',

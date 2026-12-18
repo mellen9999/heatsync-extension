@@ -85,7 +85,10 @@ function kickPage(bars, vars = {}, panel = [1260, 80, 340, 820]) {
       box,
       hit: true,
     })
-  const idx = (tag, id, box) => (add(tag, id, box), nodes.length - 1)
+  const idx = (tag, id, box) => {
+    add(tag, id, box)
+    return nodes.length - 1
+  }
   return {
     host: 'kick',
     taken: '2026-12-18',

@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {"i":0,"parent":null,"tag":"div","id":"","cls":["group/main","flex","h-xvh","flex-col","has-[[data-mobile-navbar]]:[--has-mobile-navbar:1]"],"pos":"static","pe":"auto","vis":"visible","box":[0,0,1600,900],"hit":true},
+    {"i":1,"parent":0,"tag":"nav","id":"","cls":["fixed","top-0","z-navbar","flex"],"pos":"fixed","pe":"auto","vis":"visible","box":[0,0,1600,0],"hit":null},
+    {"i":2,"parent":0,"tag":"nav","id":"","cls":["fixed","inset-x-0","top-0","z-[402]","flex"],"pos":"fixed","pe":"auto","vis":"visible","box":[0,0,1600,60],"hit":true},
+    {"i":3,"parent":0,"tag":"div","id":"sidebar-wrapper","cls":["flex","w-(--sidebar-expanded-width)","shrink-0","flex-col","overflow-hidden","bg-surface-bg-lowest"],"pos":"relative","pe":"auto","vis":"visible","box":[0,0,260,900],"hit":false},
+    {"i":4,"parent":0,"tag":"div","id":"channel-chatroom","cls":["h-full","max-h-full","w-full","group-data-[chat=false]/main:opacity-0","group-data-[chat=false]/main:[--chat-alert-play-state:paused]","group-data-[chat=false]/main:lg:w-0"],"pos":"static","pe":"auto","vis":"visible","box":[0,0,0,0],"hit":null},
+    {"i":5,"parent":0,"tag":"div","id":"injected-channel-player","cls":["relative","m-auto","aspect-video","max-h-full","bg-black","group-data-[theatre=true]/main:max-h-[unset]!"],"pos":"relative","pe":"auto","vis":"visible","box":[260,86,1000,563],"hit":true},
+    {"i":6,"parent":0,"tag":"main","id":"","cls":["group/tab-area","group/channel","relative","flex","grow","flex-col"],"pos":"relative","pe":"auto","vis":"visible","box":[260,0,1000,900],"hit":false},
+    {"i":7,"parent":0,"tag":"video","id":"video-player","cls":["player-no-controls","h-full","w-full","outline-hidden","group-data-[theatre=true]/main:h-xvh","group-data-[theatre=true]/main:max-h-xvh"],"pos":"static","pe":"auto","vis":"visible","box":[260,86,1000,563],"hit":false},
+    {"i":8,"parent":0,"tag":"video","id":"","cls":["absolute","inset-0","size-full","object-contain"],"pos":"absolute","pe":"none","vis":"visible","box":[260,86,1000,563],"hit":false},
+    {"i":9,"parent":0,"tag":"video","id":"","cls":[],"pos":"absolute","pe":"none","vis":"visible","box":[0,0,0,0],"hit":null},
+    {"i":10,"parent":0,"tag":"video","id":"","cls":[],"pos":"absolute","pe":"none","vis":"visible","box":[0,0,0,0],"hit":null}
+  ],
+  "host":"kick","taken":"2026-12-17","viewport":[1600,900],"landmarks":{"topBar":[0,1,2],"sidebar":[3],"chatroom":[4],"player":[5],"main":[6],"video":[7,8,9,10]},"observed":{"panel":null,"vars":{}}
+}

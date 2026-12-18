@@ -11,13 +11,15 @@ import { format } from '../scripts/canary/landmarks.ts'
 
 const DIR = join(import.meta.dir, 'fixtures', 'host')
 const files = readdirSync(DIR).filter((f) => f.endsWith('.skeleton.json'))
+// the hand-made shapes of 12-17 are held to the same rule
+const broken = readdirSync(join(DIR, 'broken')).map((f) => join('broken', f))
 const KEYS = ['box', 'cls', 'hit', 'i', 'id', 'parent', 'pe', 'pos', 'tag', 'vis']
 
 test('a skeleton is committed for every host', () => {
   expect(files.sort()).toEqual(['kick.skeleton.json', 'twitch.skeleton.json', 'youtube.skeleton.json'])
 })
 
-for (const f of files) {
+for (const f of [...files, ...broken]) {
   const raw = readFileSync(join(DIR, f), 'utf8')
   const sk = JSON.parse(raw)
 

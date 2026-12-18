@@ -157,9 +157,21 @@ function hsTagMenuOpen(e) {
         clientY,
         `#${tag}`,
         [
-          { act: on ? 'unfollow' : 'follow', label: t(on ? 'mc_tag_unfollow_aria' : 'mc_tag_follow_aria', [tag]), fn: () => hsTagFollowSet(tag, !on) },
-          { act: 'open', label: t('mc_feed_open_new_tab_short'), fn: () => window.open(url, '_blank', 'noopener,noreferrer') },
-          { act: 'copy_link', label: t('mc_input_copy_link'), fn: () => mcCopyToClipboard(url, t('mc_input_url_copied')) },
+          {
+            act: on ? 'unfollow' : 'follow',
+            label: t(on ? 'mc_tag_unfollow_aria' : 'mc_tag_follow_aria', [tag]),
+            fn: () => hsTagFollowSet(tag, !on),
+          },
+          {
+            act: 'open',
+            label: t('mc_feed_open_new_tab_short'),
+            fn: () => window.open(url, '_blank', 'noopener,noreferrer'),
+          },
+          {
+            act: 'copy_link',
+            label: t('mc_input_copy_link'),
+            fn: () => mcCopyToClipboard(url, t('mc_input_url_copied')),
+          },
         ],
         { keyboard: e.hsKeyboard === true },
       )

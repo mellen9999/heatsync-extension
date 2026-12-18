@@ -4,8 +4,29 @@
  * worker's direct post (03-identity-cosmetics.js) both build the request here
  * and read kick's answer here, so the two cannot drift. The service worker
  * cannot import: build.js puts this file ahead of its parts (BG_LIB) and into
- * content.js (ENTRY_MODULES).
+ * content.js (ENTRY_MODULES). The badge string of a kick line lives here too, for the
+ * same reason: the worker's parts and the page's reader all make it.
  */
+
+/**
+ * The "name/version" badge string a kick line carries, from kick's badge objects. The
+ * server's relay and the archive send {name, version:'1', count}, kick's own socket
+ * {type, text, count}: the sub's months ride in `count` (version is always '1'), and
+ * the sub art is picked by them. Only a subscriber takes months; any other badge keeps
+ * its version (a gifter's count is gifts, not a tier).
+ * @param {any} badges
+ * @returns {string}
+ */
+export function kickBadgeString(badges) {
+  if (!Array.isArray(badges)) return ''
+  return badges
+    .map((b) => {
+      const name = b?.type || b?.name || 'badge'
+      const months = name === 'subscriber' && Number.isInteger(b.count) && b.count > 0 ? b.count : 0
+      return `${name}/${months || b?.version || b?.count || '1'}`
+    })
+    .join(',')
+}
 
 /**
  * The one request for a send: kick's own client payload shape, reply-shaped when

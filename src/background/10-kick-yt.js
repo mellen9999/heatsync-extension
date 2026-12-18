@@ -299,9 +299,7 @@ function bgKickIngest(data) {
     // Extract Kick badges from the live payload (mirrors kick-chat-backfill).
     // Was hardcoded '' — so BG-buffer history replay (_refreshFromBg) dropped
     // the sub/mod badges that were present when the message arrived live.
-    badges: Array.isArray(data.badges)
-      ? data.badges.map((b) => `${b.type || b.name || 'badge'}/${b.version || b.count || '1'}`).join(',')
-      : '',
+    badges: kickBadgeString(data.badges),
     channel: ch,
     time: data.timestamp || data.time || Date.now(),
     platform: 'kick',
@@ -365,11 +363,7 @@ async function bgKickFetchArchive(ch, beforeIso) {
       const text = stripWireMarks(r.message || r.content || '').text
       const user = r.display_name || r.username || 'unknown'
       const ts = r.timestamp ? new Date(r.timestamp).getTime() : Date.now()
-      const badgeStr = Array.isArray(r.badges)
-        ? r.badges.map((b) => `${b.type || b.name || 'badge'}/${b.version || b.count || '1'}`).join(',')
-        : typeof r.badges === 'string'
-          ? r.badges
-          : ''
+      const badgeStr = typeof r.badges === 'string' ? r.badges : kickBadgeString(r.badges)
       const msg = {
         user,
         text,
@@ -450,11 +444,7 @@ function mapRecentArchiveRow(platform, row) {
       base.text = text
     }
     base.color = ''
-    base.badges = Array.isArray(row.badges)
-      ? row.badges.map((b) => `${b?.type || b?.name || 'badge'}/${b?.version || b?.count || '1'}`).join(',')
-      : typeof row.badges === 'string'
-        ? row.badges
-        : ''
+    base.badges = typeof row.badges === 'string' ? row.badges : kickBadgeString(row.badges)
     base.platform = 'kick'
     base.replyTo =
       row.reply_to && typeof row.reply_to === 'object'

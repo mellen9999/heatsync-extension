@@ -2,6 +2,7 @@
 
 // (the bundle strips this line: the lib is concatenated in, so stripWireMarks and ticketId are globals there)
 import { stripWireMarks, ticketId } from '../lib/emote-ticket.js'
+import { kickBadgeString } from '../lib/kick-send-wire.js'
 
 // A saved channel's emote set and server room, held by the worker as an extra
 // channel (joinedExtraChannels): in use, so never evicted, and rejoined on a
@@ -1290,9 +1291,7 @@ class KickChat extends ChatClient {
     // Kick WS payload uses {type, text, count} per badge; some pass-through
     // paths re-shape to {name, version}. Accept BOTH so type-shape payloads
     // don't collapse to 'badge/1' (which has no BADGE_STYLES entry → blank).
-    const badgeStr = Array.isArray(d.badges)
-      ? d.badges.map((b) => `${b.type || b.name || 'badge'}/${b.version || b.count || '1'}`).join(',')
-      : ''
+    const badgeStr = kickBadgeString(d.badges)
     // the line as a person wrote it (dup-bypass char and emote ticket off); the ticket stays on the row
     const wired = stripWireMarks(d.content || '')
     const msg = {

@@ -329,9 +329,10 @@ function dmGroupTyping(userId, threadId) {
   return true
 }
 
-/** you are typing to the armed conversation: the other side sees "… " (the site's own route, once per 3s) */
-function dmTypingOut() {
-  if (!hsAuthToken || currentTab !== 'whispers') return
+/** you are typing a reply to the armed conversation (a "/r " line; a /w or /dm to someone else is not): the other side
+ * sees "… " (the site's own route, once per 3s) */
+function dmTypingOut(text = '') {
+  if (!hsAuthToken || currentTab !== 'whispers' || !/^\/r\s+\S/i.test(text)) return
   const now = Date.now()
   if (now - dmTypingAt < DM_TYPING_OUT_MS) return
   const id = dmThreadOfKey(armedReplyKey || lastWhisperKey)
@@ -355,7 +356,7 @@ try {
     'input',
     (e) => {
       const el = /** @type {HTMLInputElement|null} */ (e.target)
-      if (el?.id === 'hs-mc-input' && el.value) dmTypingOut()
+      if (el?.id === 'hs-mc-input') dmTypingOut(typeof getInputText === 'function' ? getInputText() : el.value)
     },
     { signal: mcSignal, capture: true },
   )

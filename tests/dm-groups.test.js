@@ -363,8 +363,8 @@ describe('send, read, typing', () => {
     await a.dmGroupsLoad()
     a.asked.length = 0
     a.g.armedReplyKey = 'hs:2'
-    a.dmTypingOut()
-    a.dmTypingOut()
+    a.dmTypingOut('/r on my way')
+    a.dmTypingOut('/r on my way')
     expect(a.asked).toEqual([['/api/dm/threads/9/typing', 'POST', undefined]])
     expect(a.dmThreadOfKey('hsg:7')).toBe('7')
     expect(a.dmThreadOfKey('hsg:99')).toBe('')
@@ -374,14 +374,25 @@ describe('send, read, typing', () => {
     for (const o of [{ tab: 'feed' }, { token: false }]) {
       const a = load(o)
       a.g.armedReplyKey = 'hsg:7'
-      a.dmTypingOut()
+      a.dmTypingOut('/r hi')
       expect(a.asked).toEqual([])
     }
     const a = load()
     await a.dmGroupsLoad()
     a.asked.length = 0
-    a.dmTypingOut()
+    a.dmTypingOut('/r hi')
     expect(a.asked).toEqual([])
+  })
+  test('typing out: only a "/r " reply says "typing"; a /w, a /dm, a plain line or an empty reply tells nobody', async () => {
+    const a = load()
+    await a.dmGroupsLoad()
+    a.asked.length = 0
+    a.g.armedReplyKey = 'hsg:7'
+    for (const text of ['/w carol hello', '/dm carol hello', 'hello', '/r', '/r ', '/rant here', ''])
+      a.dmTypingOut(text)
+    expect(a.asked).toEqual([])
+    a.dmTypingOut('/R yes')
+    expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads/7/typing'])
   })
   test('typing in: a member of a group draws "name (group) …"; a stranger or yourself draws nothing', async () => {
     const a = load()

@@ -2272,6 +2272,17 @@ function handleWSMessage(msg) {
         })
         break
 
+      // an admin pinned or unpinned a post: the pinned tab reads its list again
+      case 'message-pinned':
+      case 'message-unpinned':
+        broadcastToTabs({ type: 'message_pin_changed', id: String(msg.message_id ?? '').slice(0, 40) })
+        break
+
+      // an admin restored a post that was pulled (message:hidden is its other half): the feed reads again
+      case 'message:unhidden':
+        broadcastToTabs({ type: 'message_unhidden', id: String(msg.id ?? msg.data?.id ?? '').slice(0, 40) })
+        break
+
       // a dm of yours sent from another client of yours: drawn here at once, once
       case 'dm:sent': {
         const data = shapeDmSent(msg)

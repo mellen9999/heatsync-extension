@@ -1033,6 +1033,7 @@ const MULTICHAT_MODULES = [
   'auth-state.js',
   'local-follows.js',
   'social.js',
+  'feed-live-frames.js',
   'whispers.js',
   'whispers-server.js',
   'dm-refs.js',

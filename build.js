@@ -816,6 +816,7 @@ const LIB_ORDER = [
   'emote-notice.js',
   'emote-cw.js',
   'emote-ticket.js',
+  'kick-send-wire.js',
   'local-follows.js',
   'native-menu.js',
   'modifiers.js',
@@ -845,6 +846,7 @@ const LIB_CORE = new Set([
 const LIB_EXTRAS = {
   'content.js': [
     'config.js',
+    'kick-send-wire.js',
     'user-key.js',
     'modifiers.js',
     'reserved-paths.js',
@@ -886,7 +888,6 @@ const ENTRY_MODULES = {
     'multichat/emote-rungs.js',
   ],
   'content.js': [
-    'lib/kick-send-wire.js',
     'lib/kick-mod-wire.js',
     'multichat/filter-rules.js',
     'multichat/filter-rules-legacy.js',

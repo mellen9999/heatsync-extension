@@ -18,6 +18,7 @@ function getKickSidebarWidth() {
 }
 
 function syncKickSidebarVar() {
+  if (_hostMeasuredOff) return
   document.documentElement.style.setProperty('--hs-kick-sidebar-w', `${getKickSidebarWidth()}px`)
 }
 
@@ -234,12 +235,13 @@ function updateKickTopNavHeight() {
   const h = hostTopBarBottom(KICK_TOP_BAR) || 60
   if (h === _kickTopNavH) return
   _kickTopNavH = h
+  if (_hostMeasuredOff) return
   document.documentElement.style.setProperty('--hs-kick-topnav-h', `${h}px`)
 }
 
 function setupKickTopNavObserver() {
   if (!isKick) return
-  document.documentElement.style.setProperty('--hs-kick-topnav-h', `${_kickTopNavH}px`)
+  if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-kick-topnav-h', `${_kickTopNavH}px`)
   if (_kickTopNavObs) {
     try {
       _kickTopNavObs.disconnect()

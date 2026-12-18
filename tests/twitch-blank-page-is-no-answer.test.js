@@ -75,6 +75,7 @@ function page(pathname = '/somechannel') {
     cleanup: { trackObserver() {}, setTimeout: (fn, ms) => timers.push({ fn, ms }) },
     TWITCH_TOP_NAV_HEIGHT: 50,
     _twitchTopNavH: 50,
+    _hostMeasuredOff: false,
     chatPosition: 'right',
     applyPlatformPositionOverrides() {},
     calls: [],

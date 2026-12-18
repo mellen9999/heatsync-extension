@@ -1,0 +1,183 @@
+/**
+ * A panel that is up, with the host's own chat hidden behind it, and no use (12-17: kick's page changed,
+ * the panel was 340x0 under the bottom edge and kick's chat hidden: no chat for 11 hours, nothing noticed).
+ * The guard in src/multichat/panel-guard.js, run as written: after 3s unusable it forgets every size read
+ * from the host, looks again 2s later, and if the panel is still no use shows the host's chat and says so
+ * once. Not in fullscreen, popout, hidden by choice, a window too small, a hidden tab, the host's chat showing.
+ */
+import { afterEach, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { Window } from 'happy-dom'
+
+const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'panel-guard.js'), 'utf8')
+
+let win
+afterEach(() => win?.happyDOM.close())
+
+/** the guard on a page: `o` sets the platform, dock, window and body classes; boxes are what the browser would give */
+function page(o = {}) {
+  win = new Window()
+  const doc = win.document
+  doc.body.className = o.body || ''
+  doc.body.innerHTML = `<div id="hs-mc-container"></div>${o.html || ''}`
+  const c = doc.getElementById('hs-mc-container')
+  const [l, t, w, h] = o.box || [1260, 900, 340, 0]
+  c.getBoundingClientRect = () => ({ left: l, top: t, width: w, height: h, right: l + w, bottom: t + h })
+  if (o.display) c.style.display = o.display
+  if (o.hidden) Object.defineProperty(doc, 'hidden', { value: true })
+  if (o.fullscreen) Object.defineProperty(doc, 'fullscreenElement', { value: doc.body })
+  for (const v of ['--hs-kick-topnav-h', '--hs-kick-sidebar-w']) doc.documentElement.style.setProperty(v, '900px')
+  const calls = { hidden: [], reports: [], diag: [] }
+  const api = new Function(
+    'document',
+    'window',
+    'getComputedStyle',
+    'chatPosition',
+    'chatWidth',
+    'chatHeight',
+    'isKick',
+    'hostPlatform',
+    'setNativeChatHidden',
+    'hsReportOnce',
+    'hsDiag',
+    'cleanup',
+    `${SRC}\nreturn { panelUnusable, panelGuardStep, panelGuardTick, flags: () => ({ off: _hostMeasuredOff, back: _panelGaveBack }) }`,
+  )(
+    doc,
+    { innerWidth: o.win?.[0] ?? 1600, innerHeight: o.win?.[1] ?? 900 },
+    (e) => e.style,
+    o.pos || 'right',
+    o.chatW ?? 340,
+    o.chatH ?? 315,
+    (o.platform || 'kick') === 'kick',
+    o.platform || 'kick',
+    (v) => calls.hidden.push(v),
+    (...a) => calls.reports.push(a),
+    (...a) => calls.diag.push(a),
+    {},
+  )
+  const vars = () => [
+    doc.documentElement.style.getPropertyValue('--hs-kick-topnav-h'),
+    doc.documentElement.style.getPropertyValue('--hs-kick-sidebar-w'),
+  ]
+  return { ...api, calls, vars }
+}
+const KICK_HIDDEN = 'hs-kick-native-hidden'
+const WIN = { w: 1600, h: 900 }
+const RIGHT = { pos: 'right', w: 340, h: 315 }
+
+test('the 12-17 box, 340 wide and 0 tall under the bottom edge, is no use', () => {
+  const g = page()
+  expect(g.panelUnusable({ left: 1260, top: 900, width: 340, height: 0 }, WIN, RIGHT)).toBe('off')
+  // the nightly's window: the same box, 1280x720
+  expect(g.panelUnusable({ left: 940, top: 720, width: 340, height: 0 }, { w: 1280, h: 720 }, RIGHT)).toBe('off')
+})
+
+test('a panel on screen but only a strip tall or wide is no use; one at its place is fine', () => {
+  const g = page()
+  expect(g.panelUnusable({ left: 1260, top: 80, width: 340, height: 60 }, WIN, RIGHT)).toBe('tiny')
+  expect(g.panelUnusable({ left: 1560, top: 80, width: 40, height: 820 }, WIN, RIGHT)).toBe('tiny')
+  expect(g.panelUnusable({ left: 1260, top: 80, width: 340, height: 820 }, WIN, RIGHT)).toBe('')
+  // docked at the bottom it starts low by design, a third of the window tall
+  expect(g.panelUnusable({ left: 0, top: 585, width: 1600, height: 315 }, WIN, { pos: 'bottom', w: 340, h: 315 })).toBe(
+    '',
+  )
+  // docked at the right and starting in the lower half is not where it was put
+  expect(g.panelUnusable({ left: 1260, top: 500, width: 340, height: 400 }, WIN, RIGHT)).toBe('low')
+})
+
+test('a panel the person dragged small is theirs: not judged against the floor', () => {
+  const g = page()
+  expect(g.panelUnusable({ left: 1520, top: 80, width: 80, height: 820 }, WIN, { pos: 'right', w: 80, h: 315 })).toBe(
+    '',
+  )
+})
+
+test('it waits 3s, forgets the host sizes, waits 2s more, then gives the host chat back, once', () => {
+  const g = page({ body: KICK_HIDDEN })
+  expect(g.vars()).toEqual(['900px', '900px'])
+  g.panelGuardTick(1000)
+  g.panelGuardTick(3999)
+  expect(g.vars()).toEqual(['900px', '900px']) // 2.999s: nothing yet
+  g.panelGuardTick(4000)
+  expect(g.vars()).toEqual(['', '']) // 3s: the stylesheet's own fallbacks apply
+  expect(g.flags()).toEqual({ off: true, back: false })
+  expect(g.calls.hidden).toEqual([])
+  g.panelGuardTick(5999) // not yet 2s after
+  expect(g.calls.hidden).toEqual([])
+  g.panelGuardTick(6000)
+  expect(g.calls.hidden).toEqual([false])
+  expect(g.flags().back).toBe(true)
+  // one line, with the box and the dock
+  expect(g.calls.reports).toHaveLength(1)
+  const [key, msg] = g.calls.reports[0]
+  expect(key).toBe('panel-guard:off')
+  expect(msg).toContain('box=[1260,900,340,0]')
+  expect(msg).toContain('dock=right 340x315')
+  for (let t = 7000; t < 20000; t += 1000) g.panelGuardTick(t)
+  expect(g.calls.hidden).toEqual([false])
+  expect(g.calls.reports).toHaveLength(1)
+})
+
+test('a panel that comes back by itself is left alone', () => {
+  const g = page({ body: KICK_HIDDEN })
+  g.panelGuardTick(1000)
+  g.panelGuardTick(2000)
+  const doc = win.document
+  doc.getElementById('hs-mc-container').getBoundingClientRect = () => ({
+    left: 1260,
+    top: 80,
+    width: 340,
+    height: 820,
+    right: 1600,
+    bottom: 900,
+  })
+  g.panelGuardTick(3000)
+  g.panelGuardTick(4500) // the old 3s mark: it was fine at 3000
+  g.panelGuardTick(9000)
+  expect(g.calls.hidden).toEqual([])
+  expect(g.calls.reports).toEqual([])
+})
+
+const never = (name, o) =>
+  test(`not fired: ${name}`, () => {
+    const g = page({ body: KICK_HIDDEN, ...o })
+    for (let t = 1000; t <= 12000; t += 1000) g.panelGuardTick(t)
+    expect(g.calls.hidden).toEqual([])
+    expect(g.calls.reports).toEqual([])
+    expect(g.flags()).toEqual({ off: false, back: false })
+  })
+never('chat hidden by the person', { body: `${KICK_HIDDEN} hs-chat-hidden` })
+never('chat position hidden', { pos: 'hidden' })
+never('fullscreen (class)', { body: `${KICK_HIDDEN} hs-fs` })
+never('fullscreen (element)', { fullscreen: true })
+never('popout window', { body: `${KICK_HIDDEN} hs-popout` })
+never('a window smaller than two floors', { win: [280, 900] })
+never('a hidden tab', { hidden: true })
+never('the host chat showing (native not hidden)', { body: '' })
+never('the panel hidden by a rule', { display: 'none', box: [0, 0, 0, 0] })
+
+test('twitch and youtube: the same guard, each gives back its own chat', () => {
+  const tw = page({ platform: 'twitch', html: '<div class="chat-shell hs-native-hidden"></div>' })
+  for (let t = 1000; t <= 8000; t += 1000) tw.panelGuardTick(t)
+  expect(tw.calls.hidden).toEqual([false])
+  const yt = page({ platform: 'yt', body: 'hs-platform-yt' })
+  for (let t = 1000; t <= 8000; t += 1000) yt.panelGuardTick(t)
+  expect(yt.calls.hidden).toEqual([]) // youtube's chat comes back by a body class, not the setter
+  expect(win.document.body.classList.contains('hs-panel-gave-back')).toBe(true)
+  // youtube's chat is not ours to give back while it is showing anyway
+  const off = page({ platform: 'yt', body: 'hs-platform-yt hs-offline' })
+  for (let t = 1000; t <= 8000; t += 1000) off.panelGuardTick(t)
+  expect(win.document.body.classList.contains('hs-panel-gave-back')).toBe(false)
+})
+
+test('wired: it starts with the page, and nothing hides the host chat again after it gave it back', () => {
+  const read = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
+  expect(read('main.js')).toContain('startPanelGuard()')
+  expect(read('main-tabs.js')).toContain('if (hidden && _panelGaveBack) return')
+  expect(readFileSync(join(import.meta.dir, '..', 'build.js'), 'utf8')).toContain("'panel-guard.js'")
+  // youtube's hide rules let go of it
+  const css = read('styles/17-platform-position.css')
+  expect(css.match(/:not\(\.hs-panel-gave-back\):has\(#hs-mc-container\)/g)).toHaveLength(3)
+})

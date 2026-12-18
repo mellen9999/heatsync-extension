@@ -279,6 +279,7 @@ async function init() {
   // last session's localStorage mirror, so the dead-man needs to watch
   // regardless of this session's gating.
   startNativeHiddenWatchdog()
+  startPanelGuard()
 
   // ── PHASE 1: warm caches in parallel ──────────────────────────────────
   // Prime ui_settings cache so the 18+ load* functions all pull from one

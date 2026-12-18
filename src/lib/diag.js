@@ -66,6 +66,24 @@ function _report(msg, tag) {
   } catch (_) {}
 }
 
+// Reports a host-page finding from our own checks (a panel that is no use, a size we refused): once
+// per key per page load, and at most this many in all, so the 50-entry ring is never ours alone.
+const REPORT_ONCE_MAX = 8
+/** @type {Set<string>} */
+const _reportedOnce = new Set()
+/**
+ * @param {string} key one report per key per page load
+ * @param {string} msg
+ * @param {string} [tag]
+ * @returns {boolean} whether it was written
+ */
+function hsReportOnce(key, msg, tag) {
+  if (_reportedOnce.has(key) || _reportedOnce.size >= REPORT_ONCE_MAX) return false
+  _reportedOnce.add(key)
+  _report(msg, tag)
+  return true
+}
+
 function _state(name) {
   let s = _watch.get(name)
   if (!s) {
@@ -337,6 +355,7 @@ export {
   diagSnapshot,
   hsQuery,
   hsQueryAll,
+  hsReportOnce,
   installDiagHandle,
   isOurCspViolation,
   MISS_MS,

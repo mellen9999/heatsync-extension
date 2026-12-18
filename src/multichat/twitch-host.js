@@ -186,7 +186,7 @@ function updateTwitchSideNavWidth() {
   const next = w && w > 0 ? Math.round(w) : TWITCH_SIDE_NAV_WIDTH
   if (next === _twitchSideNavW) return
   _twitchSideNavW = next
-  document.documentElement.style.setProperty('--hs-twitch-sidenav-w', `${next}px`)
+  if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-twitch-sidenav-w', `${next}px`)
   if (chatPosition === 'left') {
     try {
       applyPlatformPositionOverrides()
@@ -273,7 +273,7 @@ function updateTwitchTopNavHeight() {
   }
   if (h === _twitchTopNavH) return
   _twitchTopNavH = h
-  document.documentElement.style.setProperty('--hs-twitch-topnav-h', `${h}px`)
+  if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-twitch-topnav-h', `${h}px`)
   if (chatPosition === 'left' || chatPosition === 'top') {
     try {
       applyPlatformPositionOverrides()
@@ -283,7 +283,7 @@ function updateTwitchTopNavHeight() {
 
 function setupTwitchTopNavObserver() {
   if (hostPlatform !== 'twitch') return
-  document.documentElement.style.setProperty('--hs-twitch-topnav-h', `${_twitchTopNavH}px`)
+  if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-twitch-topnav-h', `${_twitchTopNavH}px`)
   if (_twitchTopNavObs) {
     try {
       _twitchTopNavObs.disconnect()

@@ -241,7 +241,7 @@ function setupScrollWheelVolume() {
 
 function setupTwitchSideNavObserver() {
   if (hostPlatform !== 'twitch') return
-  document.documentElement.style.setProperty('--hs-twitch-sidenav-w', `${_twitchSideNavW}px`)
+  if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-twitch-sidenav-w', `${_twitchSideNavW}px`)
   if (_twitchSideNavObs) {
     try {
       _twitchSideNavObs.disconnect()

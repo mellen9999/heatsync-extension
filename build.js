@@ -986,6 +986,7 @@ const MULTICHAT_MODULES = [
   'merged-tab.js',
   'stream-stats.js',
   'player-guard.js',
+  'panel-guard.js',
   'sounds.js',
   'ping-mute.js',
   'mentions.js',

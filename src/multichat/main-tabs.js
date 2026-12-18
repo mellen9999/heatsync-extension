@@ -1450,6 +1450,8 @@ function startNativeHiddenWatchdog() {
  * Adds class to parent container rather than relying on :has() selector
  */
 function setNativeChatHidden(hidden) {
+  // the outcome guard (panel-guard.js) gave the host's chat back: nothing takes it away again this page load
+  if (hidden && _panelGaveBack) return
   if (isKick) {
     // A body class, not a class on #channel-chatroom: kick's React rewrites that node's className on its
     // own schedule (seen ~4s after our hide), which silently brought native chat back under the strip.

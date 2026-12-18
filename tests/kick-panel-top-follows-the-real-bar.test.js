@@ -54,7 +54,7 @@ function kick(html, boxes) {
     'ResizeObserver',
     'hsQuery',
     'cleanup',
-    `const isKick = true\nlet _kickTopNavObs = null\nlet _kickTopNavH = 60\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
+    `const isKick = true\nlet _kickTopNavObs = null\nlet _kickTopNavH = 60\nlet _hostMeasuredOff = false\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
   )(
     win.document,
     900,

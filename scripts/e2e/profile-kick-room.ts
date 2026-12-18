@@ -6,7 +6,7 @@
  *
  *   E2E_EXT=<dist/chrome> E2E_OUT=<dir> PROFILE_SECONDS=240 bun scripts/e2e/profile-kick-room.ts
  *
- * Writes <dir>/page.cpuprofile (open in a devtools profiler), <dir>/sample.csv and <dir>/summary.txt.
+ * PROFILE_CHANNEL=<slug> pins the room (so both builds see the same one). Writes <dir>/channel.txt, <dir>/page.cpuprofile (open in a devtools profiler), <dir>/sample.csv and <dir>/summary.txt.
  * Says counts only: never a name, never a line of chat.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -15,11 +15,13 @@ import { launch, liveChannels, OUT, sleep, waitPanel } from './lib'
 
 const SECONDS = Math.max(30, Number(process.env.PROFILE_SECONDS) || 240)
 mkdirSync(OUT, { recursive: true })
-const [channel] = await liveChannels('kick', 2)
+// the same room for both builds: the first run picks, the next is handed it (PROFILE_CHANNEL)
+const channel = process.env.PROFILE_CHANNEL || (await liveChannels('kick', 2))[0]
 if (!channel) {
   console.log('no live kick room to look at')
   process.exit(2)
 }
+writeFileSync(join(OUT, 'channel.txt'), channel)
 const env = await launch({ width: 1600, height: 900 })
 const csv = ['t_s,rows,rows_per_s,long_tasks,long_ms,stalls,load1']
 try {
@@ -89,7 +91,7 @@ try {
     `build ${env.extId ? 'loaded' : '?'} from ${process.env.E2E_EXT}`,
     `seconds ${SECONDS}; rows on screen at the end ${last[1]}`,
     `rows drawn per second: mean ${(flow.reduce((a, b) => a + b, 0) / flow.length).toFixed(2)}, seconds with 0 new rows ${flow.filter((x) => x === 0).length}`,
-    `long tasks ${last[3]}, ${last[4]} ms in all, longest ${Math.round(peak)} ms`,
+    `long tasks (all frames summed) ${last[3]}, ${last[4]} ms in all, longest ${Math.round(peak)} ms`,
     `render_stall lines ${last[5]}`,
     `box load1 during: min ${Math.min(...loads)}, max ${Math.max(...loads)}`,
   ].join('\n')

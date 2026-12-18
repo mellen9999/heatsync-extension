@@ -33,6 +33,7 @@ function load({ answers = {}, calls = [], toasts = [], renders = [] } = {}) {
     'whisperSaveDebounced',
     'currentTab',
     'showHsCtxMenu',
+    'dmGroupId',
     src,
   )(
     whisperTimeline,
@@ -43,6 +44,7 @@ function load({ answers = {}, calls = [], toasts = [], renders = [] } = {}) {
     () => {},
     'whispers',
     () => {},
+    (key) => (typeof key === 'string' && key.startsWith('hsg:') ? key.slice(4) : ''),
   )
   return { ...m, whisperTimeline, calls, toasts, renders }
 }
@@ -118,6 +120,26 @@ describe('the delete', () => {
     for (const id of ['2', '9', '']) expect(await t.deleteOwnDm(id)).toBe(false)
     expect(t.calls).toEqual([])
     expect(t.whisperTimeline.length).toBe(5)
+  })
+  test("your own line in a group is deleted on the group's own route, without the list", async () => {
+    const t = load({ answers: { 'DELETE /api/dm/threads/5/messages/40': { ok: true } } })
+    t.whisperTimeline.push({ id: '40', key: 'hsg:5', self: true, platform: 'heatsync', time: 6, text: 'g' })
+    expect(await t.deleteOwnDm('40')).toBe(true)
+    expect(t.calls).toEqual(['DELETE /api/dm/threads/5/messages/40'])
+    expect(t.whisperTimeline.some((w) => w.id === '40')).toBe(false)
+  })
+  test('a group line the server refuses comes back with the site words', async () => {
+    const t = load({ answers: { 'DELETE /api/dm/threads/5/messages/40': { ok: false, status: 403 } } })
+    t.whisperTimeline.push({ id: '40', key: 'hsg:5', self: true, platform: 'heatsync', time: 6, text: 'g' })
+    expect(await t.deleteOwnDm('40')).toBe(false)
+    expect(t.whisperTimeline.some((w) => w.id === '40')).toBe(true)
+    expect(t.toasts).toEqual([['mc_dm_delete_failed', 'error']])
+  })
+  test('a group key that is not a thread number never reaches the network', async () => {
+    const t = load()
+    t.whisperTimeline.push({ id: '41', key: 'hsg:../x', self: true, platform: 'heatsync', time: 6, text: 'g' })
+    expect(await t.deleteOwnDm('41')).toBe(false)
+    expect(t.calls).toEqual([])
   })
   test('a row that is not there is a no-op', async () => {
     const t = load()

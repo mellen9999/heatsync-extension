@@ -35,16 +35,25 @@ async function deleteOwnDm(id) {
   redraw()
   let ok = false
   try {
-    const uid = String(w.key).slice(3)
-    const list = await apiFetch('/api/dm/threads')
-    // the 1:1 thread with this person (a group they are in is not it)
-    const th = (list.data?.threads || []).find((x) => !x.is_group && x.members?.some((m) => String(m.user_id) === uid))
-    if (th)
-      ok = !!(
-        await apiFetch(`/api/dm/threads/${encodeURIComponent(th.id)}/messages/${encodeURIComponent(id)}`, {
-          method: 'DELETE',
-        })
-      ).ok
+    const gid = dmGroupId(w.key)
+    if (gid) {
+      // a line of yours in a group: the group's own route (the server lets the sender delete it)
+      if (/^\d+$/.test(gid))
+        ok = !!(await apiFetch(`/api/dm/threads/${gid}/messages/${encodeURIComponent(id)}`, { method: 'DELETE' })).ok
+    } else {
+      const uid = String(w.key).slice(3)
+      const list = await apiFetch('/api/dm/threads')
+      // the 1:1 thread with this person (a group they are in is not it)
+      const th = (list.data?.threads || []).find(
+        (x) => !x.is_group && x.members?.some((m) => String(m.user_id) === uid),
+      )
+      if (th)
+        ok = !!(
+          await apiFetch(`/api/dm/threads/${encodeURIComponent(th.id)}/messages/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+          })
+        ).ok
+    }
   } catch {}
   if (!ok) {
     const next = whisperTimeline.findIndex((x) => x.time > w.time)

@@ -9,7 +9,7 @@
 
 export type Sent = { total: number; paths: Record<string, number>; withId: number }
 
-/** every request to heatsync.org by path (no query, no ids), and how many check-ins carried an install id */
+/** every request to heatsync.org by its first two path segments (no query, no names, no ids), and how many check-ins carried an install id */
 export function sentOf(urls: string[]): Sent {
   const out: Sent = { total: 0, paths: {}, withId: 0 }
   for (const raw of urls) {
@@ -21,9 +21,10 @@ export function sentOf(urls: string[]): Sent {
     }
     if (u.hostname !== 'heatsync.org' && !u.hostname.endsWith('.heatsync.org')) continue
     out.total++
-    const path = `/${u.pathname.split('/').filter(Boolean).slice(0, 3).join('/')}`
+    // two segments, never the third: /api/profile/<a chatter> and /api/channel/<a channel> carry names
+    const path = `/${u.pathname.split('/').filter(Boolean).slice(0, 2).join('/')}`
     out.paths[path] = (out.paths[path] ?? 0) + 1
-    if (path === '/api/extension/health' && u.searchParams.has('id')) out.withId++
+    if (u.pathname === '/api/extension/health' && u.searchParams.has('id')) out.withId++
   }
   return out
 }

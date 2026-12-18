@@ -163,13 +163,18 @@ describe('what the canary sends to heatsync.org', () => {
       'https://heatsync.org/api/extension/health?id=abcdef123456&v=1.7.217',
       'https://cdn.heatsync.org/e/x.webp',
       'https://heatsync.org/api/emotes/kick/12345/abc?x=1',
+      'https://heatsync.org/api/profile/SomeViewer99',
+      'https://heatsync.org/api/profile/@Other%20One',
       'https://kick.com/api/v2/channels/someone',
       'not a url',
     ])
-    expect(s.total).toBe(4)
+    expect(s.total).toBe(6)
     expect(s.withId).toBe(1)
-    expect(s.paths['/api/extension/health']).toBe(2)
+    expect(s.paths['/api/extension']).toBe(2)
     expect(JSON.stringify(s)).not.toContain('abcdef123456')
+    // a path never carries the third segment: a chatter's name rides there
+    expect(s.paths['/api/profile']).toBe(2)
+    expect(JSON.stringify(s)).not.toMatch(/SomeViewer99|Other/i)
   })
 
   test('the extension counts nothing for an unpacked load (the reason the canary is never an install)', () => {

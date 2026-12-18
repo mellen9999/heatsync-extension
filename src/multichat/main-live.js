@@ -872,16 +872,16 @@ function refreshLiveStatusSoon() {
 // 20th read offline. Ask 20 at a time. A platform's list is in the answer only when EVERY call that
 // carried its names came back with one: a failed call is "unknown" (the caller keeps that platform's
 // last dots), never a short list that reads as offline.
-const LIVE_STATUS_BATCH = 20
+const LIVE_DOT_BATCH = 20
 async function fetchLiveStatusBatched(twitchNames, kickNames) {
   const tw = [...new Set(twitchNames)]
   const kk = [...new Set(kickNames)]
   const calls = []
-  for (let i = 0; i < Math.max(tw.length, kk.length); i += LIVE_STATUS_BATCH) {
+  for (let i = 0; i < Math.max(tw.length, kk.length); i += LIVE_DOT_BATCH) {
     calls.push({
       type: 'fetch_live_status',
-      channels: tw.slice(i, i + LIVE_STATUS_BATCH),
-      kickChannels: kk.slice(i, i + LIVE_STATUS_BATCH),
+      channels: tw.slice(i, i + LIVE_DOT_BATCH),
+      kickChannels: kk.slice(i, i + LIVE_DOT_BATCH),
     })
   }
   const answers = await Promise.all(calls.map((c) => browser.runtime.sendMessage(c).catch(() => null)))

@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { mainSource } from './main-src.js'
 
 const MAIN = mainSource()
-const a = MAIN.indexOf('const LIVE_STATUS_BATCH')
+const a = MAIN.indexOf('const LIVE_DOT_BATCH')
 const b = MAIN.indexOf('async function updateLiveStatus')
 if (a < 0 || b < a) throw new Error('live poll markers moved')
 

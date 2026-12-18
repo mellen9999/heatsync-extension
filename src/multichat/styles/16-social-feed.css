@@ -55,6 +55,15 @@
       background: var(--hs-fg);
       color: var(--hs-bg);
     }
+    .hs-feed-quoted {
+      margin: 1px 0 1px 6px;
+      padding: 0 0 0 6px;
+      border-left: 1px solid var(--hs-muted);
+      color: var(--hs-muted);
+    }
+    .hs-feed-quoted-who {
+      font-weight: 700;
+    }
     .hs-feed-reactions {
       display: flex;
       flex-wrap: wrap;

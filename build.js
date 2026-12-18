@@ -1030,6 +1030,7 @@ const MULTICHAT_MODULES = [
   'feed-engage.js',
   'feed-report.js',
   'feed-share.js',
+  'feed-quote.js',
   'polled-tab.js',
   'auth-state.js',
   'local-follows.js',

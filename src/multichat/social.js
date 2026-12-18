@@ -2486,7 +2486,7 @@ function buildFeedMessageDiv(m, opUsername) {
   // All interpolated parts are pre-sanitized: the meta fields via escapeHtml/safeUrl/
   // sanitizeColor/sanitizeEmbedId, and `content` via renderFeedContent (which neutralizes
   // literal '<' in the server payload, closing the server-HTML-trust vector).
-  div.innerHTML = `${timeHtml}${threadLink}${typeTag}${platBadge}${userHtml}${statsHtml}: <span class="hs-feed-body">${content}${bidiClosers(m.content)}</span>${mediaHtml}${feedReactionsHtml(m)}`
+  div.innerHTML = `${timeHtml}${threadLink}${typeTag}${platBadge}${userHtml}${statsHtml}: <span class="hs-feed-body">${content}${bidiClosers(m.content)}</span>${mediaHtml}${feedQuotedHtml(m)}${feedReactionsHtml(m)}`
   feedEngageWire(div, m)
 
   // Wire host-CSP-safe fallbacks for avatar/media error handlers (no inline onerror=).

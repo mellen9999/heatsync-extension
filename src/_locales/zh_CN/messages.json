@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "显示 $1"
+  },
+  "mc_feed_repost": {
+    "message": "转发"
+  },
+  "mc_feed_quote": {
+    "message": "引用"
+  },
+  "mc_feed_reposted": {
+    "message": "已转发"
+  },
+  "mc_feed_quote_ph": {
+    "message": "说点什么吧"
   }
 }

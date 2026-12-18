@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "visa $1"
+  },
+  "mc_feed_repost": {
+    "message": "dela vidare"
+  },
+  "mc_feed_quote": {
+    "message": "citera"
+  },
+  "mc_feed_reposted": {
+    "message": "delat vidare"
+  },
+  "mc_feed_quote_ph": {
+    "message": "skriv något om det"
   }
 }

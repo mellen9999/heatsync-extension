@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "näytä $1"
+  },
+  "mc_feed_repost": {
+    "message": "julkaise uudelleen"
+  },
+  "mc_feed_quote": {
+    "message": "lainaa"
+  },
+  "mc_feed_reposted": {
+    "message": "julkaistu uudelleen"
+  },
+  "mc_feed_quote_ph": {
+    "message": "sano jotain siitä"
   }
 }

@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "הצג את $1"
+  },
+  "mc_feed_repost": {
+    "message": "פרסם מחדש"
+  },
+  "mc_feed_quote": {
+    "message": "ציטוט"
+  },
+  "mc_feed_reposted": {
+    "message": "פורסם מחדש"
+  },
+  "mc_feed_quote_ph": {
+    "message": "כתוב משהו עליו"
   }
 }

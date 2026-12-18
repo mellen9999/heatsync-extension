@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "ipakita ang $1"
+  },
+  "mc_feed_repost": {
+    "message": "i-repost"
+  },
+  "mc_feed_quote": {
+    "message": "i-quote"
+  },
+  "mc_feed_reposted": {
+    "message": "na-repost"
+  },
+  "mc_feed_quote_ph": {
+    "message": "magsabi ng kahit ano tungkol dito"
   }
 }

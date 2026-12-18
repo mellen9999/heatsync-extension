@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "$1 göster"
+  },
+  "mc_feed_repost": {
+    "message": "yeniden paylaş"
+  },
+  "mc_feed_quote": {
+    "message": "alıntıla"
+  },
+  "mc_feed_reposted": {
+    "message": "yeniden paylaşıldı"
+  },
+  "mc_feed_quote_ph": {
+    "message": "bununla ilgili bir şey söyle"
   }
 }

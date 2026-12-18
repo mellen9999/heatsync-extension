@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "tampilkan $1"
+  },
+  "mc_feed_repost": {
+    "message": "posting ulang"
+  },
+  "mc_feed_quote": {
+    "message": "kutip"
+  },
+  "mc_feed_reposted": {
+    "message": "diposting ulang"
+  },
+  "mc_feed_quote_ph": {
+    "message": "tulis sesuatu tentang ini"
   }
 }

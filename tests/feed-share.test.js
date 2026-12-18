@@ -11,7 +11,7 @@ import { t } from './en-t.js'
 
 const SRC = join(import.meta.dir, '..', 'src', 'multichat')
 const read = (f) => readFileSync(join(SRC, f), 'utf8')
-const SHARE = read('feed-share.js')
+const SHARE = `${read('feed-share.js')}\n${read('feed-quote.js')}`
 const INPUT = read('input.js')
 const COPY = INPUT.slice(INPUT.indexOf('async function mcCopyToClipboard('), INPUT.indexOf('// Drop a message'))
 const SLICE = INPUT.slice(
@@ -26,6 +26,8 @@ function load({ clipboard = 'ok', sheet = null } = {}) {
   const g = {
     t,
     HS_CL_PUBLIC_ORIGIN: ORIGIN,
+    escapeHtml: (x) => String(x),
+    renderFeedContent: (x) => x,
     showToast: (m, k) => toasts.push([m, k]),
     window: {
       HS: {
@@ -123,11 +125,11 @@ describe('the rows', () => {
       load()
         .feedLinkItems(post)
         .map((i) => i.label),
-    ).toEqual(['copy link'])
+    ).toEqual(['copy link', 'repost', 'quote'])
   })
   test('a sheet: copy link and share', () => {
     const a = load({ sheet: { share: async () => {} } })
-    expect(a.feedLinkItems(post).map((i) => i.label)).toEqual(['copy link', 'share'])
+    expect(a.feedLinkItems(post).map((i) => i.label)).toEqual(['copy link', 'share', 'repost', 'quote'])
   })
   test('a removed post has neither', () => {
     const a = load({ sheet: { share: async () => {} } })
@@ -175,7 +177,13 @@ describe('the rows', () => {
 
   test("a feed post's menu carries them, after bookmark", () => {
     const l = menuLabels(post, { share: async () => {} })
-    expect(l.slice(l.indexOf('bookmark'), l.indexOf('bookmark') + 3)).toEqual(['bookmark', 'copy link', 'share'])
+    expect(l.slice(l.indexOf('bookmark'), l.indexOf('bookmark') + 5)).toEqual([
+      'bookmark',
+      'copy link',
+      'share',
+      'repost',
+      'quote',
+    ])
   })
   test('signed out: copy link, share and bookmark (kept on this device) stay, report and upvote go', () => {
     const l = menuLabels(post, { share: async () => {} }, false)
@@ -187,7 +195,7 @@ describe('the rows', () => {
   })
   test('signed in: report comes after the link rows', () => {
     const l = menuLabels(post, { share: async () => {} })
-    expect(l.slice(l.indexOf('bookmark'))).toEqual(['bookmark', 'copy link', 'share', 'report'])
+    expect(l.slice(l.indexOf('bookmark'))).toEqual(['bookmark', 'copy link', 'share', 'repost', 'quote', 'report'])
   })
   test('a removed post carries neither', () => {
     const l = menuLabels({ ...post, removed: {} }, { share: async () => {} })

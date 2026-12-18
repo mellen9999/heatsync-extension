@@ -448,6 +448,8 @@ mc_feed_loading_preview	b0917cf1	ec2d5280
 mc_feed_open_new_tab	c1abe3ee	a540f4ea
 mc_feed_open_new_tab_short	23e21d71	62452e55
 mc_feed_pause	7084d38d	a2f0ee45
+mc_feed_quote	b2887bd7	e6523439
+mc_feed_quote_ph	db49365e	3cb07112
 mc_feed_reload_player	815cd107	6d03a4b5
 mc_feed_report	19bb34eb	693308ea
 mc_feed_report_csam	0a217461	ecc29aee
@@ -460,6 +462,8 @@ mc_feed_report_other	c87d8df5	75121867
 mc_feed_report_slow	d96e333d	03075d42
 mc_feed_report_spam	26017e08	af93c9e9
 mc_feed_reported	a5f0d7aa	2d7bae54
+mc_feed_repost	1bb8f97a	df79e75d
+mc_feed_reposted	edd4bb0b	056ec95f
 mc_feed_share	a9c9fc38	4632dd36
 mc_feed_upvote	d14d2254	f854c0a5
 mc_feed_upvote_remove	b74994d6	2d934ef5

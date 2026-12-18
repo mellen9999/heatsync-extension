@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "arată $1"
+  },
+  "mc_feed_repost": {
+    "message": "repostează"
+  },
+  "mc_feed_quote": {
+    "message": "citează"
+  },
+  "mc_feed_reposted": {
+    "message": "repostat"
+  },
+  "mc_feed_quote_ph": {
+    "message": "spune ceva despre asta"
   }
 }

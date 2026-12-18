@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "vis $1"
+  },
+  "mc_feed_repost": {
+    "message": "del på nytt"
+  },
+  "mc_feed_quote": {
+    "message": "siter"
+  },
+  "mc_feed_reposted": {
+    "message": "delt på nytt"
+  },
+  "mc_feed_quote_ph": {
+    "message": "skriv noe om det"
   }
 }

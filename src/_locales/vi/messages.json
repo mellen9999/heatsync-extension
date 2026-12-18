@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "hiện $1"
+  },
+  "mc_feed_repost": {
+    "message": "đăng lại"
+  },
+  "mc_feed_quote": {
+    "message": "trích dẫn"
+  },
+  "mc_feed_reposted": {
+    "message": "đã đăng lại"
+  },
+  "mc_feed_quote_ph": {
+    "message": "nói gì đó về bài này"
   }
 }

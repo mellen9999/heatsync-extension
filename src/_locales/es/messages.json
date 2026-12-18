@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "mostrar $1"
+  },
+  "mc_feed_repost": {
+    "message": "republicar"
+  },
+  "mc_feed_quote": {
+    "message": "citar"
+  },
+  "mc_feed_reposted": {
+    "message": "republicado"
+  },
+  "mc_feed_quote_ph": {
+    "message": "di algo sobre esto"
   }
 }

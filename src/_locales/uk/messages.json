@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "показати $1"
+  },
+  "mc_feed_repost": {
+    "message": "репост"
+  },
+  "mc_feed_quote": {
+    "message": "цитувати"
+  },
+  "mc_feed_reposted": {
+    "message": "репост зроблено"
+  },
+  "mc_feed_quote_ph": {
+    "message": "скажи щось про це"
   }
 }

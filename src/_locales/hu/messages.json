@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "$1 megjelenítése"
+  },
+  "mc_feed_repost": {
+    "message": "újraposztolás"
+  },
+  "mc_feed_quote": {
+    "message": "idézés"
+  },
+  "mc_feed_reposted": {
+    "message": "újraposztolva"
+  },
+  "mc_feed_quote_ph": {
+    "message": "írj hozzá valamit"
   }
 }

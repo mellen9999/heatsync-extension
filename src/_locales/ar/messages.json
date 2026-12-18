@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "إظهار $1"
+  },
+  "mc_feed_repost": {
+    "message": "إعادة نشر"
+  },
+  "mc_feed_quote": {
+    "message": "اقتباس"
+  },
+  "mc_feed_reposted": {
+    "message": "أُعيد النشر"
+  },
+  "mc_feed_quote_ph": {
+    "message": "قل شيئًا عنه"
   }
 }

@@ -51,7 +51,7 @@ async function feedSharePost(id, copy = mcCopyToClipboard) {
 }
 
 /**
- * the row-menu items: copy link, and share where the page can
+ * the row-menu items: copy link, share where the page can, then repost and quote
  * @returns {HsCtxItem[]}
  */
 function feedLinkItems(m, copy = mcCopyToClipboard) {
@@ -61,5 +61,6 @@ function feedLinkItems(m, copy = mcCopyToClipboard) {
   const items = [{ act: 'copy_link', label: t('mc_input_copy_link'), fn: () => feedCopyLink(id, copy) }]
   if (feedHasShareSheet(feedPostLink(id)))
     items.push({ act: 'share', label: t('mc_feed_share'), fn: () => feedSharePost(id, copy) })
+  items.push(...feedQuoteItems(m)) // repost and quote (feed-quote.js): the same post, the same removed-post gate
   return items
 }

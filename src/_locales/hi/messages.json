@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "$1 दिखाएँ"
+  },
+  "mc_feed_repost": {
+    "message": "रीपोस्ट"
+  },
+  "mc_feed_quote": {
+    "message": "कोट करो"
+  },
+  "mc_feed_reposted": {
+    "message": "रीपोस्ट हुआ"
+  },
+  "mc_feed_quote_ph": {
+    "message": "इस पर कुछ कहो"
   }
 }

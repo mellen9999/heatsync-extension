@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "$1 보이기"
+  },
+  "mc_feed_repost": {
+    "message": "리포스트"
+  },
+  "mc_feed_quote": {
+    "message": "인용"
+  },
+  "mc_feed_reposted": {
+    "message": "리포스트됨"
+  },
+  "mc_feed_quote_ph": {
+    "message": "한마디 덧붙이세요"
   }
 }

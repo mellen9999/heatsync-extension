@@ -8378,5 +8378,17 @@
   },
   "mc_fe_device_show": {
     "message": "zobraziť $1"
+  },
+  "mc_feed_repost": {
+    "message": "zdieľať ďalej"
+  },
+  "mc_feed_quote": {
+    "message": "citovať"
+  },
+  "mc_feed_reposted": {
+    "message": "zdieľané ďalej"
+  },
+  "mc_feed_quote_ph": {
+    "message": "napíš k tomu niečo"
   }
 }

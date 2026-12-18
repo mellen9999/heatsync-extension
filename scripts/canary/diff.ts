@@ -101,7 +101,7 @@ if (import.meta.main) {
   const moved = diffSkeletons(committed, live)
   const age = days(committed.taken)
   console.log(`### ${live.host}: page vs the committed skeleton (taken ${committed.taken}, ${age} days ago)\n`)
-  if (age > 21) console.log(`- warning: the committed skeleton is ${age} days old; refresh it (bun scripts/canary/snapshot.ts) or the replay test goes red\n`)
+  if (age > 21) console.log(`- warning: the committed skeleton is ${age} days old; refresh it: bun scripts/canary/snapshot.ts\n`)
   if (!moved.length) console.log('nothing moved on the landmarks\n')
   const SHOWN = 25
   for (const m of moved.slice(0, SHOWN)) console.log(`- ${m.level}: ${m.text}`)

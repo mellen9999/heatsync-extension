@@ -13,11 +13,11 @@
  * them, today's pass. HOST_SRC_DIR=<dir with kick-host.js, chat-position.js, twitch-host.js> runs
  * the same test on an older copy of the source, to see it fail.
  *
- * A skeleton older than 21 days fails with how to refresh it: a page that moved on is a page the
- * finders were never run against.
+ * No date in here: this suite gates every push and release. How old each skeleton is, is said (and
+ * paged once past 21 days) by the host canary run, scripts/canary/page.ts.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { realBar } from '../scripts/canary/landmarks.ts'
@@ -190,20 +190,6 @@ describe('the two shapes kick had on 12-17', () => {
       p.api.setupKickTop()
       expect(p.var('--hs-kick-topnav-h')).toBe(ends)
       expect(p.api.topBarBottom(PLAYER_BAR_SEL.slice(1, -1))).toBe(ends)
-    })
-  }
-})
-
-describe('a record of the page is not left to age', () => {
-  const day = 86_400_000
-  for (const f of readdirSync(FIX).filter((x) => x.endsWith('.skeleton.json'))) {
-    test(`${f} is under 21 days old`, () => {
-      const sk = load(f)
-      const age = Math.floor((Date.now() - Date.parse(`${sk.taken}T00:00:00Z`)) / day)
-      expect(
-        age,
-        `${f} was taken ${sk.taken}, ${age} days ago. The finders were last run against a page that has since moved on. Refresh it: on a machine with the built extension run \`bun run build.js chrome --no-test && bun scripts/canary/snapshot.ts\` (live pages, signed out, read-only), read what changed in the diff of tests/fixtures/host/, and commit it.`,
-      ).toBeLessThanOrEqual(21)
     })
   }
 })

@@ -17,7 +17,9 @@ name: host-canary
 # it is reading the answer. youtube says "no live page from this address" and is not red for it.
 # The page's skeleton is diffed against the committed one (tests/fixtures/host): a class that
 # moved on a landmark, a new ancestor above one, a new node ahead of the top bar is a warning
-# line on the summary, not a failure.
+# line on the summary, not a failure. How old each committed skeleton is is said on every run;
+# one older than 21 days pages once (the first run after the day it crosses), not again until
+# it is refreshed. The unit suite carries no date on purpose: it gates every push and release.
 #
 # GitHub delays scheduled runs (hours, at times): a floor on how fast, not a promise.
 on:
@@ -128,8 +130,10 @@ jobs:
         run: |
           prev=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/host-canary.yml/runs?event=schedule&status=completed&per_page=8" \
             --jq "[.workflow_runs[] | select(.id != ($RUN_ID | tonumber)) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].id // empty" || true)
+          : > "$OUT_DIR/prev-at.txt"
           if [ -n "$prev" ]; then
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prev/jobs?per_page=30" --jq '[.jobs[] | {name, conclusion}]' > "$OUT_DIR/prev.json" || echo '[]' > "$OUT_DIR/prev.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prev" --jq '.run_started_at // .created_at' > "$OUT_DIR/prev-at.txt" || : > "$OUT_DIR/prev-at.txt"
           else
             echo '[]' > "$OUT_DIR/prev.json"
           fi
@@ -138,7 +142,7 @@ jobs:
         id: say
         continue-on-error: true
         shell: bash
-        run: bun scripts/canary/page.ts "${{ runner.temp }}/answers" --prev "${{ runner.temp }}/prev.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: bun scripts/canary/page.ts "${{ runner.temp }}/answers" --prev "${{ runner.temp }}/prev.json" --prev-at "${{ runner.temp }}/prev-at.txt" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # a red the page said, kept red: the job ends red so the run list shows it too
       - name: end red when the canary was red

@@ -50,3 +50,30 @@ export function pageable(outs: Outcome[], prev: Partial<Record<Host, string>>): 
   const repeats = red.filter((h) => prev[h] === 'failure')
   return { page: red.some((h) => !repeats.includes(h)), red, repeats }
 }
+
+/** a committed skeleton older than this is a record of a page that has since moved on */
+export const STALE_DAYS = 21
+const DAY = 86_400_000
+export const daysSince = (taken: string, at: number) => Math.floor((at - Date.parse(`${taken}T00:00:00Z`)) / DAY)
+
+/**
+ * The hosts whose committed skeleton turned stale between the run before (`prevAt`, ms) and now:
+ * older than STALE_DAYS now, not yet at the run before. It happens once per skeleton, on the first
+ * run after the day it crosses, so a skeleton nobody refreshes pages once and then stays quiet
+ * (the summary keeps saying it). No run before (`prevAt` null: the lookup failed, or the first
+ * run) is no crossing: a missed lookup must never turn into a page every half hour.
+ */
+export function staleCrossed(taken: Partial<Record<Host, string>>, now: number, prevAt: number | null): { host: Host; days: number }[] {
+  if (prevAt === null) return []
+  const out: { host: Host; days: number }[] = []
+  for (const [host, t] of Object.entries(taken) as [Host, string][]) {
+    const days = daysSince(t, now)
+    if (days > STALE_DAYS && daysSince(t, prevAt) <= STALE_DAYS) out.push({ host, days })
+  }
+  return out
+}
+
+/** the page's words for a stale record: what is old and the one command that refreshes it */
+export function staleReason(list: { host: Host; days: number }[]): string {
+  return `${list.map((x) => `${x.host} skeleton is ${x.days} days old`).join(', ')}: run bun scripts/canary/snapshot.ts`
+}

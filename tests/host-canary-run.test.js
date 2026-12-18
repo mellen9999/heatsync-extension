@@ -7,8 +7,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { diffSkeletons } from '../scripts/canary/diff.ts'
-import { prevByHost, readLeg } from '../scripts/canary/page.ts'
-import { pageable, reasonOf } from '../scripts/canary/verdict.ts'
+import { prevByHost, readLeg, takenOf } from '../scripts/canary/page.ts'
+import { pageable, reasonOf, staleCrossed, staleReason } from '../scripts/canary/verdict.ts'
 
 const fix = (f) => JSON.parse(readFileSync(join(import.meta.dir, 'fixtures', 'host', f), 'utf8'))
 const P = (check, text = check) => ({ check, text })
@@ -138,5 +138,51 @@ describe('reading the legs', () => {
         { name: 'canary (youtube)', conclusion: null },
       ]),
     ).toEqual({ kick: 'failure', twitch: 'success' })
+  })
+})
+
+describe('a skeleton that grew old', () => {
+  const at = (d) => Date.parse(`${d}T12:00:00Z`)
+  const taken = { kick: '2026-12-18', twitch: '2026-12-18', youtube: '2026-12-18' }
+
+  test('inside 21 days says nothing', () => {
+    expect(staleCrossed(taken, at('2027-01-08'), at('2027-01-07'))).toEqual([])
+  })
+  test('the first run after the day it crosses pages, once', () => {
+    expect(staleCrossed(taken, at('2027-01-09'), at('2027-01-08'))).toEqual([
+      { host: 'kick', days: 22 },
+      { host: 'twitch', days: 22 },
+      { host: 'youtube', days: 22 },
+    ])
+    // the run after that one: already old at the run before, so the same record does not ring again
+    expect(staleCrossed(taken, at('2027-01-09'), at('2027-01-09'))).toEqual([])
+    expect(staleCrossed(taken, at('2027-02-20'), at('2027-02-19'))).toEqual([])
+  })
+  test('a refreshed host is quiet, an old one still crosses on its own day', () => {
+    const t = { ...taken, kick: '2027-01-05' }
+    expect(staleCrossed(t, at('2027-01-09'), at('2027-01-08')).map((x) => x.host)).toEqual(['twitch', 'youtube'])
+  })
+  test('no run before (lookup failed, first run) is never a page', () => {
+    expect(staleCrossed(taken, at('2027-03-01'), null)).toEqual([])
+  })
+  test('the words name the host, the age and the one command', () => {
+    expect(staleReason([{ host: 'kick', days: 22 }])).toBe(
+      'kick skeleton is 22 days old: run bun scripts/canary/snapshot.ts',
+    )
+    expect(
+      staleReason([
+        { host: 'kick', days: 22 },
+        { host: 'twitch', days: 22 },
+      ]),
+    ).toContain('kick skeleton is 22 days old, twitch skeleton is 22 days old')
+  })
+  test('the committed skeletons are read by host', () => {
+    const t = takenOf(join(import.meta.dir, 'fixtures', 'host'))
+    expect(Object.keys(t).sort()).toEqual(['kick', 'twitch', 'youtube'])
+    for (const d of Object.values(t)) expect(d).toMatch(/^\d{4}-\d\d-\d\d$/)
+  })
+  test('the replay suite carries no date', () => {
+    const src = readFileSync(join(import.meta.dir, 'host-skeleton-replays.test.js'), 'utf8')
+    expect(src).not.toMatch(/Date\.now|new Date/)
   })
 })

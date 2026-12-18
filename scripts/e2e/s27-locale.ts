@@ -531,10 +531,10 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
 
     // ── f: quiet ──
     const mine = errs.filter((e) => e.startsWith(`${tag} `))
-    if (mine.length) bad(`${tag}: the page threw`, mine.slice(0, 4))
+    if (mine.length) badAs(`${tag}: no page errors`, 'the page threw', mine.slice(0, 4))
     else ok(`${tag}: no page errors`)
     const ring = await ringSince(p, t0)
-    if (ring.bad.length) bad(`${tag}: overlay watchdogs fired`, ring.bad.slice(0, 5))
+    if (ring.bad.length) badAs(`${tag}: watchdog ring quiet`, 'overlay watchdogs fired', ring.bad.slice(0, 5))
     else ok(`${tag}: watchdog ring quiet`)
 
     // ── e: english in a translated language ──

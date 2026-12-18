@@ -167,6 +167,14 @@ function dmGroupRoute(data) {
   return true
 }
 
+/** a newer line in a group moves a plain /r to it, except while a "/r " draft is in the box: that reply is for the one it was begun for */
+function dmGroupAimsReply(key) {
+  if (typeof getInputText === 'function' && /^\/r\s/i.test(getInputText())) return
+  if (lastWhisperKey === key) return
+  lastWhisperKey = key
+  if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
+}
+
 function dmGroupLine(data, th, unlisted = false) {
   const row = dmGroupRowOf({ ...data, sender_id: data.from_user_id }, th)
   if (!row) return
@@ -188,7 +196,7 @@ function dmGroupLine(data, th, unlisted = false) {
     whisperSaveDebounced()
     return
   }
-  if (!unlisted) lastWhisperKey = key
+  if (!unlisted) dmGroupAimsReply(key)
   noteSeenEvent('whispers', row.time)
   if (currentTab === 'whispers') {
     bumpSeen('whispers')

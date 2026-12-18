@@ -87,6 +87,12 @@ function rig({ down = false, lists = null, gate = null } = {}) {
     sanitizeColor: (c) => c,
     escapeHtml: (s) => String(s),
     mcSignal: undefined,
+    draft: '',
+    getInputText: () => g.draft,
+    placeholderDraws: 0,
+    updateInputPlaceholder: () => {
+      g.placeholderDraws++
+    },
     incoming: [],
     // the 1:1 path the old code took for every thread line: a row keyed by the sender, /r aimed at the sender
     handleIncomingDm: (d) => {
@@ -132,6 +138,25 @@ describe('a line in a group thread', () => {
     expect(a.g.incoming).toEqual([])
     expect(a.g.whisperTimeline.map((m) => [m.key, m.user, m.group])).toEqual([['hsg:7', 'Bob', true]])
     expect(a.g.lastWhisperKey).toBe('hsg:7')
+  })
+
+  test('a group line does not take a plain /r away from the one a "/r " draft is for', async () => {
+    const a = rig()
+    await a.dmGroupsLoad()
+    a.g.lastWhisperKey = 'hs:5'
+    a.g.draft = '/r on my way'
+    a.handleDmThreadMessage(frame())
+    expect(a.g.lastWhisperKey).toBe('hs:5')
+    expect(a.g.whisperTimeline.map((m) => m.key)).toEqual(['hsg:7'])
+  })
+
+  test('with no draft the group line takes /r and the placeholder is drawn again for it', async () => {
+    const a = rig()
+    await a.dmGroupsLoad()
+    a.g.lastWhisperKey = 'hs:5'
+    a.handleDmThreadMessage(frame())
+    expect(a.g.lastWhisperKey).toBe('hsg:7')
+    expect(a.g.placeholderDraws).toBe(1)
   })
 
   test("/r on it answers the group's thread, not bob", async () => {

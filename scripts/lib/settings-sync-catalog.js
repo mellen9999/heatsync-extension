@@ -41,6 +41,8 @@ const BRIDGED = [
   ['mentionSoundName', 'mentionSoundName'],
   ['mentionSoundWhen', 'mentionSoundWhen'],
   ['messageDensity', 'messageDensity'],
+  ['modBanReasons', 'banReasons'],
+  ['modConfirmBan', 'confirmBan'],
   ['renderInventoryEmotes', 'renderInventoryEmotes'],
   ['sevenTvPaints', 'sevenTvPaints'],
   ['showPlatformBadges', 'platformBadges'],
@@ -63,6 +65,7 @@ const BRIDGED = [
 const WIRE_SAMPLES = {
   chatFilterRules: ['[]', '[{"match":"x"}]'],
   mentionSoundName: ['', 'my ping.mp3'],
+  modBanReasons: ['', 'spam\nads\nraid'],
   hiddenPaintUsers: [[], ['a', 'b']],
   theme: ['heatsync', 'gruvbox', 'hs1:000000.ffffff.ff0000.00ff00.ffff00.8888ff.ff00ff.00ffff'],
 }
@@ -82,7 +85,6 @@ const EXT_ONLY = {
     'mentionTitleFlash',
     'showNamePaints',
   ],
-  [CLASS_3]: ['modBanReasons', 'modConfirmBan'],
   'the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it': [
     'streamEventTabHighlight',
   ],
@@ -116,7 +118,7 @@ const EXT_ONLY = {
 // The site's synced keys with no extension twin, with why. The site's test holds this to its registry.
 const SITE_ONLY = {
   [SAME_KEY_OTHER_SHAPE]: ['hiddenTabs', 'showNamePaints'],
-  [CLASS_3]: ['banReasons', 'confirmBan', 'dimTimeouts', 'emojiScale', 'emoteScale'],
+  [CLASS_3]: ['dimTimeouts', 'emojiScale', 'emoteScale'],
   "the site's own pages, nav and live-grid state": [
     'liveGridSort',
     'navTabOrder',

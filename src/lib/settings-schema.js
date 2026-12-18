@@ -1713,6 +1713,7 @@ const SETTINGS = [
     key: 'modBanReasons',
     type: 'text',
     default: '',
+    maxLen: 4096, // the website's box holds the same: the two are one list
     scope: 'sync',
     category: 'mod',
     section: 'mod toolbar',

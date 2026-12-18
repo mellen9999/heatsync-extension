@@ -34,8 +34,9 @@ type Row = { check: string; host: string; pass: boolean; evidence: string; note?
 const rows: Row[] = []
 function rec(check: string, host: string, pass: boolean, evidence: string, note = '') {
   rows.push({ check, host, pass, evidence, note })
-  if (pass) ok(`${host}: ${check}${note ? ` — ${note}` : ''}`)
-  else bad(`${host}: ${check}${note ? ` — ${note}` : ''}`)
+  // pass and fail under the check's own name (not its note): the rerun forgives a flake only on the same name
+  if (pass) ok(`${host}: ${check}${note ? ` — ${note}` : ''}`, `${host}: ${check}`)
+  else bad(`${host}: ${check}${note ? ` — ${note}` : ''}`, undefined, `${host}: ${check}`)
 }
 function writeTable(extra: string) {
   mkdirSync(OUT, { recursive: true })
@@ -292,7 +293,16 @@ export async function s31SignedOut() {
         await sleep(1500)
         await inject()
       }
-      const hid = await menuPick(p, '#e2e-evt', L('mc_ctx_hide_events', evChan))
+      // a busy room redraws its list and can take the injected line out from under the click: put it back and try again
+      let hid = false
+      for (let a = 0; a < 3 && !hid; a++) {
+        if (!(await p.locator('#e2e-evt').count())) await inject()
+        hid = await menuPick(p, '#e2e-evt', L('mc_ctx_hide_events', evChan)).catch(() => false)
+        if (!hid) {
+          await p.keyboard.press('Escape').catch(() => {})
+          await sleep(800)
+        }
+      }
       await sleep(600)
       const hidden = (await stored(env, 'hs_follow_hidden_device')).hs_follow_hidden_device || []
       const kept = hidden.some((e: any) => e.channel === evChan)
@@ -373,6 +383,7 @@ export async function s31SignedOut() {
       const ownConsole = ours.filter((c) => !bare.has(norm(c.text)))
       const mine = [...errs.slice(pe0), ...ownConsole.map((c) => c.line), ...hsErr]
       rec('no console or page errors from the extension\'s own code', host, mine.length === 0, 'page errors + console errors + hs_errors', `${ours.length - ownConsole.length} console errors and ${sitePageErrs.filter((x) => x.startsWith(host)).length} page errors are the site's own (the same lines with no extension loaded, or no extension frame in the stack)${mine.length ? `; ours: ${mine.slice(0, 3).join(' | ')}` : ''}`)
+        rec('the walk finished without a crash', host, true, '')
       } catch (e) {
         await shot(p, `crash-${host}`)
         rec('the walk finished without a crash', host, false, `crash-${host}.png`, `${String(e).split('\n')[0].slice(0, 160)} at ${(String(e?.stack || '').split('\n').find((l) => l.includes('s31')) || '?').trim().slice(-60)}`)

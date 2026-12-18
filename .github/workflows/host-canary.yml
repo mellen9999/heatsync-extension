@@ -1,0 +1,169 @@
+name: host-canary
+
+# Is the extension still usable on each platform's real page, right now? Every 30 minutes the
+# built extension opens one live kick, twitch and youtube page (headless, signed out, nothing is
+# ever sent) and checks what a person needs: the panel is up, big enough and on screen, the
+# composer takes a click and one typed character, rows flow, and every landmark the extension
+# reads off the host's page is found AND sane (a "top bar" that is the whole window is worse than
+# one that is missing). scripts/canary/host.ts says why in one sentence.
+#
+# On 12-17 kick changed its page twice and the panel was 0px tall on every kick page for eleven
+# hours: the twice-a-day nightly had seen it in its log and its page said only "nightly-heap
+# FAILED". This is the early warning, and it pages with its own words.
+#
+# What a red means: a check counts only when it fails on a second, fresh profile too (the same
+# rule as the nightly, scripts/canary/verdict.ts). A scheduled red pages once per host; the same
+# host red again in the next run does not ring again. A hand dispatch pages nobody: whoever ran
+# it is reading the answer. youtube says "no live page from this address" and is not red for it.
+# The page's skeleton is diffed against the committed one (tests/fixtures/host): a class that
+# moved on a landmark, a new ancestor above one, a new node ahead of the top bar is a warning
+# line on the summary, not a failure.
+#
+# GitHub delays scheduled runs (hours, at times): a floor on how fast, not a promise.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a newer run replaces an older one that is still going; a cancelled run reports nothing
+concurrency:
+  group: host-canary
+  cancel-in-progress: true
+
+jobs:
+  canary:
+    name: canary (${{ matrix.host }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [kick, twitch, youtube]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        run: bun install --frozen-lockfile
+
+      # playwright's own chromium: branded chrome ignores --load-extension (see nightly-heap.yml)
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
+      - name: build
+        run: bun run build.js chrome --no-test
+
+      - name: look at the live page
+        id: look
+        timeout-minutes: 15
+        env:
+          E2E_OUT: ${{ runner.temp }}/canary
+        run: bun scripts/canary/host.ts --only ${{ matrix.host }}
+
+      - name: what moved since the committed skeleton
+        if: ${{ !cancelled() }}
+        env:
+          E2E_OUT: ${{ runner.temp }}/canary
+        run: |
+          live="$E2E_OUT/host-skeleton-${{ matrix.host }}.json"
+          if [ -f "$live" ]; then
+            bun scripts/canary/diff.ts "$live" "tests/fixtures/host/${{ matrix.host }}.skeleton.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "no skeleton was written for ${{ matrix.host }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: keep the answer, the skeleton and a picture
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: canary-${{ matrix.host }}
+          path: |
+            ${{ runner.temp }}/canary/canary.json
+            ${{ runner.temp }}/canary/host-skeleton-*.json
+            ${{ runner.temp }}/canary/canary-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+  report:
+    needs: canary
+    # a run that was replaced by a newer one says nothing; every other end, green or red, is read
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      # a leg that died before it could upload leaves nothing here: page.ts says "canary did not run"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          pattern: canary-*
+          path: ${{ runner.temp }}/answers
+
+      # the last scheduled run that finished with a verdict (success or failure, not cancelled),
+      # and what each host's leg said in it: the same host red twice in a row rings once
+      - name: the run before
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          OUT_DIR: ${{ runner.temp }}
+        run: |
+          prev=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/host-canary.yml/runs?event=schedule&status=completed&per_page=8" \
+            --jq "[.workflow_runs[] | select(.id != ($RUN_ID | tonumber)) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].id // empty" || true)
+          if [ -n "$prev" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prev/jobs?per_page=30" --jq '[.jobs[] | {name, conclusion}]' > "$OUT_DIR/prev.json" || echo '[]' > "$OUT_DIR/prev.json"
+          else
+            echo '[]' > "$OUT_DIR/prev.json"
+          fi
+
+      - name: say it
+        id: say
+        continue-on-error: true
+        shell: bash
+        run: bun scripts/canary/page.ts "${{ runner.temp }}/answers" --prev "${{ runner.temp }}/prev.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # only the scheduled run pages; the intake turns a branch other than main into a tagged line
+      # nobody answers, so a canary dispatched on a branch cannot wake anyone
+      - name: spool alert
+        if: ${{ github.event_name == 'schedule' && steps.say.outputs.page == 'true' }}
+        env:
+          OPS_INTAKE_KEY: ${{ secrets.OPS_INTAKE_KEY }}
+          REASON: ${{ steps.say.outputs.reason }}
+          WORKFLOW: ext ${{ github.workflow }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          body=$(jq -n --arg workflow "$WORKFLOW" --arg run_id "$RUN_ID" --arg attempt "$ATTEMPT" --arg branch "$BRANCH" --arg sha "$SHA" --arg reason "$REASON" \
+            '{workflow: $workflow, run_id: $run_id, attempt: $attempt, branch: $branch, sha: $sha, reason: $reason}')
+          code=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' -X POST \
+            "https://heatsync.org/api/ops/intake/ci" \
+            -H "Authorization: Bearer $OPS_INTAKE_KEY" \
+            -H 'content-type: application/json' \
+            -d "$body" || echo 000)
+          if [ "$code" = 204 ]; then
+            echo "::notice::ops-intake accepted the host-canary alert"
+          else
+            echo "::error::ops-intake refused the host-canary alert (HTTP $code) — check that secrets.OPS_INTAKE_KEY matches OPS_INTAKE_KEY in prod's .env"
+          fi
+
+      # a red the page said, kept red: the job ends red so the run list shows it too
+      - name: end red when the canary was red
+        if: ${{ steps.say.outcome == 'failure' }}
+        run: exit 1

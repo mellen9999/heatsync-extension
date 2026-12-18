@@ -117,8 +117,22 @@ test('the all-caps rule answers 10 and 11 character lines, and the spread, as th
   const oldAnswer = (t) => new RegExp(OLD).test(t.slice(0, 512))
   const ten = 'ABCDEFGH  '
   const eleven = 'ABCDEFGH   '
-  expect([ten, eleven].map((t) => [t.length, oldAnswer(t), verdict(rules, t).hide])).toEqual([[10, false, false], [11, true, true]])
-  for (const t of ['THIS IS VERY LOUD', 'this is very loud', 'OK LOL', 'ABCD\nEFGHIJKLMN', 'ABCDEFGHIJK\nlow', 'ÀÉÎÕÜ ABCDEFGH', 'A'.repeat(600), `${'A'.repeat(511)}z`, '', 'ABCDEFGH\u2028IJK']) {
+  expect([ten, eleven].map((t) => [t.length, oldAnswer(t), verdict(rules, t).hide])).toEqual([
+    [10, false, false],
+    [11, true, true],
+  ])
+  for (const t of [
+    'THIS IS VERY LOUD',
+    'this is very loud',
+    'OK LOL',
+    'ABCD\nEFGHIJKLMN',
+    'ABCDEFGHIJK\nlow',
+    'ÀÉÎÕÜ ABCDEFGH',
+    'A'.repeat(600),
+    `${'A'.repeat(511)}z`,
+    '',
+    'ABCDEFGH\u2028IJK',
+  ]) {
     expect([t, verdict(rules, t).hide]).toEqual([t, oldAnswer(t)])
   }
 })

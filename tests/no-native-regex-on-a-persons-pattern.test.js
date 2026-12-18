@@ -11,9 +11,18 @@ import { join, resolve } from 'node:path'
 
 const SRC = resolve(import.meta.dir, '..', 'src')
 const read = (f) => readFileSync(join(SRC, f), 'utf8')
-const code = (f) => read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+const code = (f) =>
+  read(f)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '')
 
-const CLEAN = ['multichat/live-search.js', 'multichat/mention-rules.js', 'multichat/filter-rules-ui.js', 'content/native-filter-rules.js', 'multichat/filter-rules-legacy.js']
+const CLEAN = [
+  'multichat/live-search.js',
+  'multichat/mention-rules.js',
+  'multichat/filter-rules-ui.js',
+  'content/native-filter-rules.js',
+  'multichat/filter-rules-legacy.js',
+]
 const ONE_ESCAPED = { 'multichat/filter-rules.js': 1 }
 
 describe('a person’s pattern never runs on the browser’s own engine', () => {

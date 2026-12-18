@@ -142,18 +142,15 @@ function dmMovedSchedule() {
   if (dmMovedTimer) return
   const wait = Math.max(dmListRetryAt, dmListAt + DM_LIST_EVERY_MS) - Date.now()
   // a page timer: the owed read is storage + network, a channel switch must not drop it (and `if (dmMovedTimer)` guards)
-  dmMovedTimer = cleanup.setPageTimeout(
-    () => {
-      dmMovedTimer = 0
-      if (!hsAuthToken) return
-      dmGroupsThreadMoved(dmMovedId)
-        .then((read) => {
-          if (read && currentTab === 'whispers') renderWhispersTab()
-        })
-        .catch(() => {})
-    },
-    Math.max(wait, 0) + 50,
-  )
+  dmMovedTimer = cleanup.setPageTimeout(() => {
+    dmMovedTimer = 0
+    if (!hsAuthToken) return
+    dmGroupsThreadMoved(dmMovedId)
+      .then((read) => {
+        if (read && currentTab === 'whispers') renderWhispersTab()
+      })
+      .catch(() => {})
+  }, Math.max(wait, 0) + 50)
 }
 
 /** a sign-in or a sign-out: a read owed to the last account is not this one's */

@@ -388,8 +388,73 @@ try {
   const hub = /** @type {any} */ (cleanup)
   hub.addListener(chrome.runtime?.onMessage, (msg) => {
     if (msg?.type === 'whisper_sent' && msg.data) handleSentWhisper(msg.data)
+    else if (msg?.type === 'dm_sent' && msg.data) handleSentDm(msg.data)
+    else if (msg?.type === 'inbox_read') handleInboxRead()
   })
 } catch {}
+
+// A dm you sent from another client of yours (dm:sent, relayed as dm_sent), drawn here once. A send made in this
+// panel has drawn its own row (no id yet): that row takes the server's id and nothing is added. The frame names
+// the recipient by id only, so a person this panel has no conversation with yet is read from the server at the
+// next whispers draw instead of being drawn under a made-up name.
+function handleSentDm(data) {
+  if (!data?.id || !data.to_user_id || !data.content) return
+  if (gateAtBoot('whispers') === false) return
+  const id = String(data.id)
+  if (_whisperMarkSeen(_whisperDedupKey('heatsync', id))) return
+  const key = `hs:${data.to_user_id}`
+  if (!whisperUsers.has(key)) {
+    whisperDmsLoaded = false
+    if (currentTab === 'whispers') renderWhispersTab()
+    return
+  }
+  const time = data.created_at ? new Date(data.created_at).getTime() : Date.now()
+  const mine = whisperTimeline.find(
+    (m) =>
+      m.self &&
+      m.platform === 'heatsync' &&
+      m.key === key &&
+      !m.id &&
+      m.status !== 'failed' &&
+      String(m.text).trim() === data.content &&
+      Math.abs(m.time - time) <= _WHISPER_SENT_MATCH_MS,
+  )
+  if (mine) mine.id = id
+  else {
+    whisperTimeline.push({
+      user: 'you',
+      text: data.content,
+      color: '',
+      time,
+      self: true,
+      platform: 'heatsync',
+      key,
+      status: 'sent',
+      id,
+      ...dmRowRefs(data.emote_refs, data.content),
+    })
+    whisperTimeline.sort((a, b) => a.time - b.time)
+    trimWhisperTimeline()
+    lastWhisperKey = key
+    if (currentTab === 'whispers') renderWhispersTab()
+  }
+  whisperSaveDebounced()
+}
+
+// Something of yours was read on another client (dm:read, inbox:read). The whispers dot here is the whispers
+// seen mark, which a thread read elsewhere does not move (only the site's inbox view does). The server's count
+// of what is still unread decides: none left, the dot comes down here and on every other client; some left, it stays.
+let _inboxReadTimer = null
+function handleInboxRead() {
+  if (!hsAuthToken || !hasUnseen('whispers')) return
+  if (_inboxReadTimer) cleanup.clearTimeout(_inboxReadTimer)
+  // a thread read and the inbox cleared come as a burst
+  _inboxReadTimer = cleanup.setTimeout(async () => {
+    _inboxReadTimer = null
+    const resp = await apiFetch('/api/inbox/unread')
+    if (resp?.ok && resp.data?.total === 0 && hasUnseen('whispers')) bumpSeen('whispers')
+  }, 1000)
+}
 
 // a heatsync DM deleted on another client leaves this timeline too
 function dropDmFromTimeline(messageId) {

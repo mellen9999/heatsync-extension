@@ -402,6 +402,26 @@ function shapeDmThreadMessage(f) {
   return out.content && out.from_user_id && out.from_display_name ? out : null
 }
 
+// A dm you sent from another client of yours (the site's compose box, the phone), echoed to every socket of yours:
+// the fields the whispers tab draws it from, bounded; the frame is hostile.
+function shapeDmSent(f) {
+  if (!f || typeof f !== 'object') return null
+  const s = (v, n) =>
+    String(v ?? '')
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .slice(0, n)
+  const at = new Date(s(f.created_at, 40)).getTime()
+  const out = {
+    id: s(f.id, 40),
+    to_user_id: s(f.to_user_id, 40),
+    content: s(f.content, 2000).trim(),
+    created_at: Number.isFinite(at) ? new Date(at).toISOString() : '',
+  }
+  const refs = f.emote_refs
+  if (refs && typeof refs === 'object' && !Array.isArray(refs) && Object.keys(refs).length <= 64) out.emote_refs = refs
+  return out.id && out.to_user_id && out.content ? out : null
+}
+
 // Plus changed: re-read the account, then have the overlay re-resolve your own
 // cosmetics (the ids your own paint lookups use) so plus-only ones appear or go.
 let _plusRefreshTimer = null
@@ -2250,6 +2270,20 @@ function handleWSMessage(msg) {
           type: 'dm_new',
           data: msg,
         })
+        break
+
+      // a dm of yours sent from another client of yours: drawn here at once, once
+      case 'dm:sent': {
+        const data = shapeDmSent(msg)
+        if (data) broadcastToTabs({ type: 'dm_sent', data })
+        break
+      }
+
+      // something of yours was read on another client (a thread opened, the inbox cleared): the panels ask the
+      // server whether anything is still unread before they clear the whispers dot
+      case 'dm:read':
+      case 'inbox:read':
+        broadcastToTabs({ type: 'inbox_read' })
         break
 
       // A twitch whisper the server received for you. The ext also hears it from

@@ -1,6 +1,6 @@
 // The account frames the site sends to every socket of yours, now heard here: whisper:sent, vote:mine, you:changed,
 // mod:panel-changed. Worker half through the real service worker (frame in, what the tabs are told out); tab half
-// by lifting the shipped functions. inbox:read, dm:read and own-name:changed are excused in ws-contract.test.js.
+// by lifting the shipped functions. own-name:changed is excused in ws-contract.test.js; dm:sent, dm:read and inbox:read are heard (dm-sent-and-read-elsewhere.test.js).
 import { afterEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'

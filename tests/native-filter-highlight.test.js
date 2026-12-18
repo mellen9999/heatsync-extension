@@ -16,13 +16,16 @@ import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { createNativeFilterRules } from '../src/content/native-filter-rules.js'
 import { isLargeKeySyncEligible } from '../src/lib/utils.js'
-import { compileFilterRules, evaluateFilterRules } from '../src/multichat/filter-rules.js'
+import { compileFilterRules, evaluateFilterRules, setRegexEngine } from '../src/multichat/filter-rules.js'
 import {
   foldLegacyFilters,
   LEGACY_LOCAL_KEYS,
   LEGACY_UI_KEYS,
   legacyFilterRules,
 } from '../src/multichat/filter-rules-legacy.js'
+
+// content.js hands the rules the bundled engine before it starts them
+setRegexEngine(globalThis.hsUserRegex)
 
 function fakeChrome(sync, local) {
   const sent = []
@@ -227,6 +230,10 @@ describe('content.js runs it', () => {
       expect(entry).toContain(`'${mod}'`)
     const content = readFileSync(join(root, 'src', 'content', 'content.js'), 'utf8')
     expect(content).toContain('nativeRules.start()')
+    // the engine rides in the same entry (build.js appends hsUserRegex) and is handed to the rules before they start
+    expect(content.indexOf('setRegexEngine(hsUserRegex)')).toBeGreaterThan(0)
+    expect(content.indexOf('setRegexEngine(hsUserRegex)')).toBeLessThan(content.indexOf('createNativeFilterRules({'))
+    expect(build).toContain("ENTRY_MODULES[file]?.includes('multichat/filter-rules.js')")
     expect(content).toContain('nativeRules.highlight(messageElement, username, textElements)')
     expect(content).toMatch(/changes\.chat_filter_rules\) \{\n\s+nativeRules\.load\(/)
     expect(content).toContain('.hs-keyword-match {')

@@ -14,6 +14,10 @@
 // value a live count from the real matcher (previewFilterRule) over the rows
 // already in memory — so a rule is tried before it is saved, not after.
 
+// A regex rule runs on the shared engine (hsUserRegex, bundled ahead of every module), set once for the
+// rules engine before anything compiles: it never runs a person's pattern on the browser's own.
+setRegexEngine(hsUserRegex)
+
 var _filterRulesCorrupted = false
 
 function _getRawFilterRules() {

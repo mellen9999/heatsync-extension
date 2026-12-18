@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'bun:test'
-import { compileFilterRules, evaluateFilterRules } from '../src/multichat/filter-rules.js'
+import { compileFilterRules, evaluateFilterRules, setRegexEngine } from '../src/multichat/filter-rules.js'
 
 // helpers
 function makeMsg(overrides = {}) {
@@ -27,6 +27,9 @@ function rule(overrides = {}) {
     ...overrides,
   }
 }
+
+// the overlay hands the rules the bundled engine before anything compiles (filter-rules-ui.js)
+setRegexEngine(globalThis.hsUserRegex)
 
 // reset state between tests
 beforeEach(() => {
@@ -138,44 +141,45 @@ test('regex: matches user-supplied pattern', () => {
   expect(res.highlight).toBe('#ff0000')
 })
 
-test('regex: dangerous pattern falls back gracefully (no hang)', () => {
-  // catastrophic backtracking pattern — must compile to literal or safe fallback
-  compileFilterRules([rule({ match: { type: 'regex', value: '(a+)+' } })])
-  const msg = makeMsg({ text: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!' })
-  // must complete without hanging; result either way is valid
-  const res = evaluateFilterRules(msg, null)
-  expect(typeof res.hide).toBe('boolean')
-  expect(res.highlight === null || typeof res.highlight === 'string').toBe(true)
+// a pattern that repeats a repeated part is a real regex on the counted engine: it answers, it cannot stall.
+// The shapes are built from pieces here, never written out whole.
+const grp = (inner, rep) => `(${inner})${rep}`
+test('regex: a repeated repeat answers like a regex, on a long line', () => {
+  const run = (value, text) => {
+    compileFilterRules([rule({ match: { type: 'regex', value }, action: 'hide' })])
+    return evaluateFilterRules(makeMsg({ text })).hide
+  }
+  const long = `${'a'.repeat(300)}!`
+  for (const [inner, rep] of [
+    ['a+', '+'],
+    ['a|a', '+'],
+    ['a+', '{30}'],
+    ['a|ab', '{20}'],
+  ]) {
+    const p = `${grp(inner, rep)}$`
+    expect(run(p, long), `${inner} ${rep} on a long line`).toBe(false)
+  }
+  expect(run(`${grp('a+', '+')}$`, 'baaa')).toBe(true)
+  expect(run(`${grp('a|ab', '{2}')}$`, 'xabab')).toBe(true)
 })
 
-test('regex: alternation catastrophic pattern falls back (no hang)', () => {
-  compileFilterRules([rule({ match: { type: 'regex', value: '(a|a)+' } })])
-  const msg = makeMsg({ text: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!' })
-  const res = evaluateFilterRules(msg, null)
-  expect(typeof res.hide).toBe('boolean')
+test('regex: a pattern the engine will not run is read as plain text, and an overlong one too', () => {
+  compileFilterRules([rule({ match: { type: 'regex', value: '(a)\\1' }, action: 'hide' })])
+  expect(evaluateFilterRules(makeMsg({ text: 'aa' })).hide).toBe(false)
+  expect(evaluateFilterRules(makeMsg({ text: 'see (a)\\1 here' })).hide).toBe(true)
+  compileFilterRules([rule({ match: { type: 'regex', value: 'a'.repeat(600) }, action: 'hide' })])
+  expect(evaluateFilterRules(makeMsg({ text: 'hello world' })).hide).toBe(false)
+  expect(evaluateFilterRules(makeMsg({ text: 'a'.repeat(600) })).hide).toBe(true)
 })
 
-test('regex: brace-quantified nested quantifier falls back (no hang)', () => {
-  // (a+){30} bypassed old guard but causes ~33s backtracking — must be blocked
-  compileFilterRules([rule({ match: { type: 'regex', value: '(a+){30}' } })])
-  const msg = makeMsg({ text: `${'a'.repeat(32)}!` })
-  const res = evaluateFilterRules(msg, null)
-  expect(typeof res.hide).toBe('boolean')
-})
-
-test('regex: brace-quantified alternation falls back (no hang)', () => {
-  compileFilterRules([rule({ match: { type: 'regex', value: '(a|ab){20}' } })])
-  const msg = makeMsg({ text: `${'a'.repeat(25)}!` })
-  const res = evaluateFilterRules(msg, null)
-  expect(typeof res.hide).toBe('boolean')
-})
-
-test('regex: overlong source pattern is rejected (no hang)', () => {
-  const longPat = 'a'.repeat(600)
-  compileFilterRules([rule({ match: { type: 'regex', value: longPat } })])
-  const msg = makeMsg({ text: 'hello world' })
-  const res = evaluateFilterRules(msg, null)
-  expect(typeof res.hide).toBe('boolean')
+test('regex: no engine handed in matches nothing, and never runs the pattern natively', () => {
+  setRegexEngine(null)
+  try {
+    compileFilterRules([rule({ match: { type: 'regex', value: 'hello' }, action: 'hide' })])
+    expect(evaluateFilterRules(makeMsg({ text: 'hello' })).hide).toBe(false)
+  } finally {
+    setRegexEngine(globalThis.hsUserRegex)
+  }
 })
 
 test('regex: case-insensitive by default', () => {
@@ -430,13 +434,12 @@ test('expr: quoted value with spaces', () => {
   expect(hides('contains:"first time"', makeMsg({ text: 'firsttime' }))).toBe(false)
 })
 
-test('expr: regex term is ReDoS-guarded and works', () => {
+test('expr: regex term runs on the engine', () => {
   expect(hides('regex:"^!"', makeMsg({ text: '!command' }))).toBe(true)
   expect(hides('regex:"^!"', makeMsg({ text: 'hi' }))).toBe(false)
-  // catastrophic pattern degrades to literal, must not hang
-  const start = performance.now()
-  hides('regex:"(a+)+$"', makeMsg({ text: `${'a'.repeat(40)}!` }))
-  expect(performance.now() - start).toBeLessThan(100)
+  const nested = `${grp('a+', '+')}$`
+  expect(hides(`regex:"${nested}"`, makeMsg({ text: `${'a'.repeat(300)}!` }))).toBe(false)
+  expect(hides(`regex:"${nested}"`, makeMsg({ text: 'ba' }))).toBe(true)
 })
 
 test('expr: bits comparison', () => {
@@ -532,29 +535,17 @@ test('keyword: a word past character 256 of a long line is still found', () => {
   expect(evaluateFilterRules(makeMsg({ text: late })).highlight).toBe('#ff0000')
 })
 
-// The clock a long line's regex is timed on: `step` ms pass between two reads of it.
-function withClock(step, fn) {
-  const real = performance.now
-  let t = 0
-  performance.now = () => (t += step)
-  try {
-    return fn()
-  } finally {
-    performance.now = real
-  }
-}
-
 test('regex: a full-length message is read to its end (500 characters on twitch and kick)', () => {
   const text = `${'x '.repeat(247)}badone`
   expect(text.length).toBe(500)
   compileFilterRules([rule({ match: { type: 'regex', value: 'bad(one|two)$' }, action: 'hide' })])
-  expect(withClock(0, () => evaluateFilterRules(makeMsg({ text })).hide)).toBe(true)
+  expect(evaluateFilterRules(makeMsg({ text })).hide).toBe(true)
 })
 
 test('regex: text longer than any real message is cut where the cap says, a keyword reads on', () => {
   const text = `${'x '.repeat(400)}badone`
   compileFilterRules([rule({ match: { type: 'regex', value: 'badone' }, action: 'hide' })])
-  expect(withClock(0, () => evaluateFilterRules(makeMsg({ text })).hide)).toBe(false)
+  expect(evaluateFilterRules(makeMsg({ text })).hide).toBe(false)
   compileFilterRules([rule({ match: { type: 'keyword', value: 'badone' }, action: 'hide' })])
   expect(evaluateFilterRules(makeMsg({ text })).hide).toBe(true)
 })
@@ -563,78 +554,5 @@ test('expr: contains and regex read the whole line too', () => {
   const text = `${'x '.repeat(200)}late word`
   expect(text.indexOf('late')).toBeGreaterThan(256)
   expect(hides('contains:"late word"', makeMsg({ text }))).toBe(true)
-  expect(withClock(0, () => hides('regex:"late.word"', makeMsg({ text })))).toBe(true)
-})
-
-// A regex cannot be stopped once it runs. Reading 512 characters where 256 were read made a
-// pattern with three loops over the same characters 8-16 times slower on a line built for it
-// (0.1-0.25s to 2-4s, measured), so a long line is tried on its first 256 first.
-test('regex: a pattern that is slow on the first 256 characters is answered from those, and is not run on the rest', () => {
-  const late = `${'x '.repeat(200)}late word`
-  // slow: the answer is the first 256's
-  compileFilterRules([rule({ match: { type: 'regex', value: 'late.word' }, action: 'hide' })])
-  expect(withClock(5, () => evaluateFilterRules(makeMsg({ text: late })).hide)).toBe(false)
-  compileFilterRules([rule({ match: { type: 'regex', value: '^x x' }, action: 'hide' })])
-  expect(withClock(5, () => evaluateFilterRules(makeMsg({ text: late })).hide)).toBe(true)
-  expect(withClock(5, () => hides('regex:"late.word"', makeMsg({ text: late })))).toBe(false)
-  // a short line is not timed at all
-  compileFilterRules([rule({ match: { type: 'regex', value: 'late.word' }, action: 'hide' })])
-  expect(withClock(5, () => evaluateFilterRules(makeMsg({ text: late.slice(-200) })).hide)).toBe(true)
-})
-
-// which lengths a regex was run on while `fn` ran (the spy sees only this source)
-function lengthsRun(source, fn) {
-  const ran = []
-  const real = RegExp.prototype.test
-  RegExp.prototype.test = function (s) {
-    if (this.source === source) ran.push(String(s).length)
-    return real.call(this, s)
-  }
-  try {
-    fn()
-  } finally {
-    RegExp.prototype.test = real
-  }
-  return ran
-}
-
-// gets past the compile guard (it is not exponential): 28 characters of it are quick
-const THREE_LOOPS = 'a*a*a*b'
-
-test('regex: three loops over the same characters: slow on the head, so the rest is not run', () => {
-  compileFilterRules([rule({ match: { type: 'regex', value: THREE_LOOPS }, action: 'hide' })])
-  const text = 'a'.repeat(500)
-  // the clock says the head took longer than the budget: answered from it, never run on 500
-  const slow = lengthsRun(THREE_LOOPS, () => {
-    expect(withClock(5, () => evaluateFilterRules(makeMsg({ text })).hide)).toBe(false)
-  })
-  expect(slow).toEqual([256])
-  // the clock says it was quick: the whole line is read
-  const quick = lengthsRun(THREE_LOOPS, () => {
-    withClock(0, () => evaluateFilterRules(makeMsg({ text })))
-  })
-  expect(quick).toEqual([256, 500])
-  // and a line it matches at once is read whole
-  expect(evaluateFilterRules(makeMsg({ text: `${'x'.repeat(300)}aab` })).hide).toBe(true)
-})
-
-// The proof that the 256 head is worth having: this line's cost grows with the cube of its input
-// (doubling the text is about 8x, where linear would be 2x; 512 itself costs seconds, so 128 and
-// 256 stand in). Compared in one process against its own
-// baseline, best of several runs after a warmup, so a slow or busy runner moves both sides.
-test('regex: three loops over the same characters cost grows much faster than the line', () => {
-  const re = new RegExp(THREE_LOOPS)
-  const best = (n) => {
-    const s = 'a'.repeat(n)
-    let min = Infinity
-    for (let i = 0; i < 5; i++) {
-      const t = performance.now()
-      re.test(s)
-      min = Math.min(min, performance.now() - t)
-    }
-    return min
-  }
-  best(128)
-  best(256)
-  expect(best(256) / best(128)).toBeGreaterThan(3.5)
+  expect(hides('regex:"late.word"', makeMsg({ text }))).toBe(true)
 })

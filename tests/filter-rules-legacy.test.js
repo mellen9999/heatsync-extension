@@ -1,9 +1,12 @@
 import { beforeEach, expect, test } from 'bun:test'
 import { SETTINGS } from '../src/lib/settings-schema.js'
 import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
-import { compileFilterRules, evaluateFilterRules } from '../src/multichat/filter-rules.js'
+import { compileFilterRules, evaluateFilterRules, setRegexEngine } from '../src/multichat/filter-rules.js'
 import { LEGACY_LOCAL_KEYS, legacyFilterRules, mergeFilterRules } from '../src/multichat/filter-rules-legacy.js'
 import { mainSource } from './main-src.js'
+
+// the overlay hands the rules the bundled engine before anything compiles (filter-rules-ui.js)
+setRegexEngine(globalThis.hsUserRegex)
 
 // Four old text filters (automod patterns, automod all-caps, muted words,
 // highlight words) fold into chatFilterRules, once, on load. The engine is
@@ -35,11 +38,10 @@ test('automod all-caps hides shouting, never lower case or short caps', () => {
   expect(legacyFilterRules({ automodAllCaps: false })).toEqual([])
 })
 
-test('the all-caps rule cannot backtrack — a long near-miss settles at once', () => {
-  compileFilterRules(legacyFilterRules({ automodAllCaps: true }))
-  const t0 = performance.now()
-  evaluateFilterRules(msg(`${'A '.repeat(120)}a`), null)
-  expect(performance.now() - t0).toBeLessThan(50)
+test('the all-caps rule answers a long near-miss and a long shout, on the counted engine', () => {
+  const rules = legacyFilterRules({ automodAllCaps: true })
+  expect(verdict(rules, `${'A '.repeat(120)}a`).hide).toBe(false)
+  expect(verdict(rules, `${'A '.repeat(120)}!`).hide).toBe(true)
 })
 
 test('muted words hide anywhere in a message, matched literally', () => {
@@ -105,4 +107,18 @@ test('the fold runs after the boot seed, writes the rules before it lets go of t
   expect(drop).toBeGreaterThan(write)
   expect(LEGACY_LOCAL_KEYS).toEqual(['hs_mute_keywords', 'keyword_highlights'])
   expect(main).not.toMatch(/shouldAutomod|compileAutomod|_muteKeywordsRegex|keywordHighlightsRegex/)
+})
+
+// the fold's text is a known one: a plain function answers it as the old rule did (11+ characters, 8+ capitals, no lower case)
+test('the all-caps rule answers 10 and 11 character lines, and the spread, as the old rule did', () => {
+  const OLD = `^(?=.{9}..)[^a-zA-Z]*[A-Z]${'[^a-zA-Z]*[A-Z]'.repeat(7)}[^a-z]*$`
+  const rules = legacyFilterRules({ automodAllCaps: true })
+  expect(rules[0].match.value).toBe(OLD)
+  const oldAnswer = (t) => new RegExp(OLD).test(t.slice(0, 512))
+  const ten = 'ABCDEFGH  '
+  const eleven = 'ABCDEFGH   '
+  expect([ten, eleven].map((t) => [t.length, oldAnswer(t), verdict(rules, t).hide])).toEqual([[10, false, false], [11, true, true]])
+  for (const t of ['THIS IS VERY LOUD', 'this is very loud', 'OK LOL', 'ABCD\nEFGHIJKLMN', 'ABCDEFGHIJK\nlow', 'ÀÉÎÕÜ ABCDEFGH', 'A'.repeat(600), `${'A'.repeat(511)}z`, '', 'ABCDEFGH\u2028IJK']) {
+    expect([t, verdict(rules, t).hide]).toEqual([t, oldAnswer(t)])
+  }
 })

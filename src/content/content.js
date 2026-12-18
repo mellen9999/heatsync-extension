@@ -702,6 +702,8 @@
 
   // Highlight rules on native rows, and the old-filter fold with the overlay off
   // on this site (native-filter-rules.js — the overlay's engine, embedded by build.js)
+  // a regex rule runs on the shared engine (bundled ahead of this file), never the browser's own
+  setRegexEngine(hsUserRegex)
   const nativeRules = createNativeFilterRules({
     document,
     storage: browser.storage,

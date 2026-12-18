@@ -9,7 +9,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { compileFilterRules, evaluateFilterRules } from '../src/multichat/filter-rules.js'
+import { compileFilterRules, evaluateFilterRules, setRegexEngine } from '../src/multichat/filter-rules.js'
 
 // read as data, never imported: the file is the contract, not a module
 const file = JSON.parse(readFileSync(resolve(import.meta.dir, '..', 'shared', 'filter-rules.vectors.json'), 'utf8'))
@@ -26,6 +26,8 @@ const MSG_DEFAULT = {
   replyTo: null,
 }
 
+// the overlay hands the rules the bundled engine before anything compiles (filter-rules-ui.js)
+setRegexEngine(globalThis.hsUserRegex)
 beforeEach(() => compileFilterRules([]))
 
 describe('filter-rules vectors', () => {

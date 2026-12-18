@@ -9,6 +9,7 @@ import { FOLLOW_EVT_GLOBAL, followEventFiltersSource } from '../scripts/lib/foll
 import { scopeSiteModule } from '../scripts/lib/scope-site-module.mjs'
 import { LEGS_GLOBAL, tabLegsSource } from '../scripts/lib/tab-legs-bundle.mjs'
 import { USER_CMDS_GLOBAL, userCommandsSource } from '../scripts/lib/user-commands-bundle.mjs'
+import { USER_REGEX_GLOBAL, userRegexSource } from '../scripts/lib/user-regex-bundle.mjs'
 
 const ROOT = join(import.meta.dir, '..')
 // a chip whose picture is still downloading stands in by name (src/lib/picture-ready.js, the site's copy): the global emotes.js and
@@ -22,6 +23,8 @@ const READ = readFileSync(join(ROOT, 'src', 'multichat', 'emote-law-read.js'), '
 globalThis[LEGS_GLOBAL] = new Function(`${tabLegsSource(ROOT)}\nreturn ${LEGS_GLOBAL}`)()
 // your own slash commands (shared/user-commands.ts), the global user-commands.js reads
 globalThis[USER_CMDS_GLOBAL] = new Function(`${userCommandsSource(ROOT)}\nreturn ${USER_CMDS_GLOBAL}`)()
+// a person's own patterns (shared/user-regex.ts), the global live-search.js and mention-rules.js read and the rules engine is handed
+globalThis[USER_REGEX_GLOBAL] = new Function(`${userRegexSource(ROOT)}\nreturn ${USER_REGEX_GLOBAL}`)()
 // which followed channels show their event lines (shared/follow-event-filters.ts), the global follow-events.js reads
 globalThis[FOLLOW_EVT_GLOBAL] = new Function(`${followEventFiltersSource(ROOT)}\nreturn ${FOLLOW_EVT_GLOBAL}`)()
 

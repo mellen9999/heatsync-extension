@@ -111,7 +111,11 @@ describe('form → body', () => {
   })
   test('a regex rule must compile; word rules are never compiled', () => {
     const { mrDraftToBody } = load()
-    expect(mrDraftToBody({ ...base(), rule_type: 'regex', pattern: '(' }).error).toBe('mc_mr_err_regex')
+    const bad = mrDraftToBody({ ...base(), rule_type: 'regex', pattern: '(' })
+    expect(bad.error).toBe('mc_mr_err_regex')
+    // the engine's own sentence, the one the server would say
+    expect(bad.say).toBe('a ( is never closed: add the ) or write \\( for the symbol')
+    expect(mrDraftToBody({ ...base(), rule_type: 'regex', pattern: '(a)\\1' }).say).toBeTruthy()
     expect(mrDraftToBody({ ...base(), rule_type: 'regex', pattern: 'a+b' }).ok).toBe(true)
     expect(mrDraftToBody({ ...base(), rule_type: 'word', pattern: '(' }).ok).toBe(true)
   })
@@ -424,7 +428,7 @@ describe('24h preview', () => {
     await e.mrPreview(formOf({ pattern: '   ' }))
     expect(e.mrState.error).toBe('mc_mr_err_pattern')
     await e.mrPreview(formOf({ type: 'regex', pattern: '(' }))
-    expect(e.mrState.error).toBe('mc_mr_err_regex')
+    expect(e.mrState.error).toBe('a ( is never closed: add the ) or write \\( for the symbol')
     expect(e.calls.length).toBe(0)
   })
   test('preview does not need a notify channel ticked', async () => {

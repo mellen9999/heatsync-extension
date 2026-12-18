@@ -2,73 +2,50 @@
 // Compiles once on settings change; evaluates cheaply per message.
 // Self-contained — no imports.
 
-// ── ReDoS guard ───────────────────────────────────────────────────────────────
-// Inlined so this module is testable without the bundle scope.
-function _frIsDangerous(p) {
-  if (p.length > 512) return true
-  if (/\([^)]*[+*][^)]*\)\s*[*+{]/.test(p)) return true
-  if (/\([^)]*\|[^)]*\)\s*[*+{]/.test(p)) return true
-  // bounded repetition ≥ 10 reps is exponential with any nested quantifier
-  if (/\{\s*\d{2,}/.test(p)) return true
-  return false
+// ── a person's regex ─────────────────────────────────────────────────────────
+// A regex rule is read and run by the regex engine (shared/user-regex.ts), never the browser's own: it
+// cannot stall, and it refuses what it cannot run (a back-reference, a lookahead, a repeat over 64). The
+// host hands the engine in with setRegexEngine (this file stays free of imports, so it is testable as it
+// stands). Until it is set a regex rule matches nothing; the host sets it before it compiles.
+let _frEngine = null
+function setRegexEngine(m) {
+  _frEngine = m
 }
 // What a word is made of, for a keyword's edges: letters (with their combining marks),
 // digits and the underscore, in any script.
 const _FR_WORD = '[\\p{L}\\p{M}\\p{N}_]'
 const _FR_WORD_CH = /^[\p{L}\p{M}\p{N}_]/u
-// How much of a line a user's own regex is run on. Every site's longest message fits (twitch
-// and kick 500 characters, youtube 200), so a real message is read whole. A keyword and a
-// `contains` are plain scans and read all of it, whatever its length. All three stopped at 256:
-// a word late in a long line, the spam a hide rule is written for, got past the rule (kick and
-// twitch).
-const _FR_REGEX_TEXT_MAX = 512
-// A regex cannot be stopped once it runs, and one with three loops over the same characters
-// takes 0.1-0.25s on 256 of them and 2-4s on 512 (measured). So a long line is tried on its
-// first 256 first: a pattern slow on that much is answered from there, as every rule was
-// before, and only a quick one goes on to the whole line.
-const _FR_REGEX_HEAD = 256
-const _FR_REGEX_HEAD_MS = 4
-function _frRegexTest(re, s) {
-  if (s.length <= _FR_REGEX_HEAD) return re.test(s)
-  const start = performance.now()
-  const head = re.test(s.slice(0, _FR_REGEX_HEAD))
-  if (performance.now() - start > _FR_REGEX_HEAD_MS) return head
-  return re.test(s.length > _FR_REGEX_TEXT_MAX ? s.slice(0, _FR_REGEX_TEXT_MAX) : s)
-}
 function _frEscapeLiteral(p) {
   return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
-// Empirical backstop behind the denylist heuristic: run the compiled regex against
-// short pathological probes under a time budget; a pattern that trips it is unsafe
-// regardless of shape.
-const _FR_REDOS_PROBES = ['a'.repeat(28), '0'.repeat(28), 'ab'.repeat(14), 'a1'.repeat(14), ' '.repeat(28)].map(
-  (s) => `${s} !`,
-)
-function _frTripsCatastrophic(re) {
-  try {
-    const start = performance.now()
-    for (const probe of _FR_REDOS_PROBES) {
-      re.test(probe)
-      if (performance.now() - start > 20) return true
-    }
-  } catch {
-    return true
+// A pattern the engine will not run is read as plain text (a case-insensitive contains), so a bad
+// pattern never loses the rule. An engine not yet in hand means no match yet, never a native run.
+// A regex rule the engine runs reads the first 512 characters of a line, the same in every client (filter-rules.vectors.json).
+const _FR_REGEX_LINE = 512
+// Rules saved before the engine whose text the engine will not run, answered by the function they always meant (a
+// rule is recognised by its exact text, case-sensitive; nothing else is). The all-caps filter: 11 characters or more
+// with no line break in the first 11, no lower case a-z anywhere, and 8 or more capitals.
+const _FR_OLD_ALL_CAPS = `^(?=.{9}..)[^a-zA-Z]*[A-Z]${'[^a-zA-Z]*[A-Z]'.repeat(7)}[^a-z]*$`
+function _frAllCaps(text) {
+  if (text.length < 11 || /[\n\r\u2028\u2029]/.test(text.slice(0, 11)) || /[a-z]/.test(text)) return false
+  let n = 0
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i)
+    if (c >= 65 && c <= 90 && ++n === 8) return true
   }
   return false
 }
+const _FR_OLD_TEXTS = new Map([[_FR_OLD_ALL_CAPS, _frAllCaps]])
 function _frSafeRegex(src, flags) {
-  const safe = _frIsDangerous(src) ? _frEscapeLiteral(src) : src
-  try {
-    const re = new RegExp(safe, flags)
-    if (_frTripsCatastrophic(re)) return new RegExp(_frEscapeLiteral(src), flags)
-    return re
-  } catch {
-    try {
-      return new RegExp(_frEscapeLiteral(src), flags)
-    } catch {
-      return null
-    }
-  }
+  const ci = flags.includes('i')
+  const old = ci ? null : _FR_OLD_TEXTS.get(src)
+  if (old) return { test: (text) => old(text.slice(0, _FR_REGEX_LINE)) }
+  const e = _frEngine
+  if (!e) return null
+  const c = e.compileUserRegex(src, !ci)
+  if (c.ok) return { test: (text) => e.testUserRegex(c.regex, text.slice(0, _FR_REGEX_LINE)) }
+  const needle = ci ? src.toLowerCase() : src
+  return { test: (text) => (ci ? text.toLowerCase() : text).includes(needle) }
 }
 
 // Valid highlight-sound names — SFX_PRESETS in sounds.js (the player) plus
@@ -314,7 +291,7 @@ function _frEvalNode(node, m) {
     case 'contains':
       return typeof m.text === 'string' && m.text.toLowerCase().includes(node.v)
     case 'regex':
-      return typeof m.text === 'string' && _frRegexTest(node.re, m.text)
+      return typeof m.text === 'string' && node.re.test(m.text)
     case 'bits': {
       const b = Number(m.bits) || 0
       if (node.cmp === '>') return b > node.n
@@ -394,7 +371,7 @@ function _frCompileOne(rule) {
       break
     }
     case 'regex':
-      // User-supplied pattern — guard against ReDoS, then compile.
+      // User-supplied pattern: the engine reads it (or it is plain text).
       c.re = _frSafeRegex(val, flags)
       break
     case 'expr': {
@@ -513,7 +490,7 @@ function _frTest(rule, m) {
     case 'keyword':
       return !!rule.re && typeof m.text === 'string' && rule.re.test(m.text)
     case 'regex':
-      return !!rule.re && typeof m.text === 'string' && _frRegexTest(rule.re, m.text)
+      return !!rule.re && typeof m.text === 'string' && rule.re.test(m.text)
     case 'expr':
       return rule.ast ? _frEvalNode(rule.ast, m) : false
     case 'user': {
@@ -568,4 +545,4 @@ function previewFilterRule(rule, msgs, limit = FR_PREVIEW_LIMIT) {
   return { ok: true, hits, total }
 }
 
-export { compileFilterRules, evaluateFilterRules, filterRulesOn, previewFilterRule }
+export { compileFilterRules, evaluateFilterRules, filterRulesOn, previewFilterRule, setRegexEngine }

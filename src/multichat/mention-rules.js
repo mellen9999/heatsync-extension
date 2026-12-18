@@ -80,11 +80,9 @@ function mrDraftToBody(d) {
   if (!pattern || pattern.length > MR_PATTERN_MAX) return { ok: false, error: 'mc_mr_err_pattern' }
   if (!MR_TYPES.includes(d.rule_type)) return { ok: false, error: 'mc_mr_err_pattern' }
   if (d.rule_type === 'regex') {
-    try {
-      new RegExp(pattern, d.case_sensitive ? '' : 'i')
-    } catch {
-      return { ok: false, error: 'mc_mr_err_regex' }
-    }
+    // the engine the server runs says what it will not run, in a sentence that says what to do
+    const say = hsUserRegex.userRegexProblem(pattern, !!d.case_sensitive)
+    if (say) return { ok: false, error: 'mc_mr_err_regex', say }
   }
   const channels = mrParseChannels(d.channels)
   if (channels.length > MR_CHANNELS_MAX || channels.some((c) => c.length > MR_CHANNEL_MAX)) {
@@ -365,7 +363,7 @@ function mrServerError(r) {
 async function mrSave(form) {
   const built = mrDraftToBody(mrReadForm(form))
   if (!built.ok) {
-    mrState.error = t(built.error)
+    mrState.error = built.say || t(built.error)
     return renderSettingsTab()
   }
   const id = mrState.editId
@@ -389,7 +387,7 @@ async function mrTest(form) {
   const d = mrReadForm(form)
   const built = mrDraftToBody(d)
   if (!built.ok) {
-    mrState.error = t(built.error)
+    mrState.error = built.say || t(built.error)
     return renderSettingsTab()
   }
   const r = await apiFetch('/api/mention-rules/test', {
@@ -421,7 +419,7 @@ async function mrPreview(form) {
   if (!hsAuthToken || mrState.preview?.busy) return
   const built = mrPreviewQuery(mrReadForm(form))
   if (!built.ok) {
-    mrState.error = t(built.error)
+    mrState.error = built.say || t(built.error)
     return renderSettingsTab()
   }
   mrState.error = ''

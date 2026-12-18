@@ -127,6 +127,12 @@
 # (scripts/lib/user-commands-bundle.mjs) and src/multichat/user-commands.js asks it, so a command written on the site
 # expands to the same line here; tests/user-commands.test.js runs the rule's own cases against that bundle.
 #
+# shared/user-regex.ts is the one regex engine for every pattern a person types (alert rules, chat filter rules,
+# the search box, the filter import): a counted linear-time run, no backtracking, so no pattern can stall a page
+# and a pattern the engine refuses is refused with a plain sentence. build.js bundles it as `hsUserRegex`
+# (scripts/lib/user-regex-bundle.mjs) into the chat overlay and the content script, and nothing in src/ runs
+# `new RegExp` on a person's pattern (tests/no-native-regex-on-a-persons-pattern.test.js holds that).
+#
 # shared/follow-event-filters.ts is which followed channels' event lines (went live / switched / offline) a person sees, and for
 # which games a "switched to" line shows: two account settings the SERVER applies before a line is sent, and the edit rules
 # every editor shares (what a click on a channel means, check all, a game added). build.js bundles the names the settings
@@ -175,6 +181,7 @@ for pair in \
   shared/emote-only.ts:shared/emote-only.ts \
   shared/emote-only.vectors.json:shared/emote-only.vectors.json \
   shared/filter-rules.vectors.json:shared/filter-rules.vectors.json \
+  shared/user-regex.ts:shared/user-regex.ts \
   shared/mention-match.vectors.json:shared/mention-match.vectors.json \
   shared/settings-sync.vectors.json:shared/settings-sync.vectors.json \
   shared/emote-notice.vectors.json:shared/emote-notice.vectors.json \

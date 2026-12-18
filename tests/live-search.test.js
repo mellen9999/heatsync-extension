@@ -81,24 +81,25 @@ test('/regex/: no flag = case-sensitive', () => {
   expect(m.test(msg('user', 'HELLO world'))).toBe(true)
 })
 
-// ── ReDoS guard ───────────────────────────────────────────────────────────────
+// ── a repeated repeat is a real regex on the counted engine ───────────────────
+// (shapes built from pieces, never written out whole)
+const grp = (inner, rep) => `(${inner})${rep}`
 
-test('catastrophic (a+)+ pattern: does not hang, falls back to literal', () => {
-  const m = buildLiveSearchMatcher('/(a+)+/')
-  const start = Date.now()
-  // If the real regex ran, this would hang for seconds on a long mismatching string
-  m.test(msg('user', `${'a'.repeat(30)}b`))
-  expect(Date.now() - start).toBeLessThan(100)
-  // Literal fallback: "(a+)+" must appear verbatim to match
-  expect(m.test(msg('user', '(a+)+'))).toBe(true)
-  expect(m.test(msg('user', 'aaaaab'))).toBe(false)
+test('a repeated repeat runs as a regex, on a long line, and answers', () => {
+  const long = `${'a'.repeat(300)}b`
+  for (const inner of ['a+', 'a|a']) {
+    const m = buildLiveSearchMatcher(`/${grp(inner, '+')}$/`)
+    expect(m.test(msg('user', long))).toBe(false)
+    expect(m.test(msg('user', 'baaa'))).toBe(true)
+  }
+  // a regex, not literal text: the characters of the pattern are not needed to match
+  expect(buildLiveSearchMatcher(`/${grp('a+', '+')}/`).test(msg('user', 'aaaaab'))).toBe(true)
 })
 
-test('catastrophic (a|a)+ pattern: does not hang', () => {
-  const m = buildLiveSearchMatcher('/(a|a)+/')
-  const start = Date.now()
-  m.test(msg('user', `${'a'.repeat(30)}b`))
-  expect(Date.now() - start).toBeLessThan(100)
+test('a back-reference is searched as plain text', () => {
+  const m = buildLiveSearchMatcher('/(a)\\1/')
+  expect(m.test(msg('user', 'aa'))).toBe(false)
+  expect(m.test(msg('user', 'see (a)\\1'))).toBe(true)
 })
 
 // ── Invalid regex ─────────────────────────────────────────────────────────────

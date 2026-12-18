@@ -3,7 +3,7 @@
 // overlay is off (content.js), through foldLegacyFilters below. Each becomes ordinary rules the unchanged engine
 // (filter-rules.js) already runs — nothing here evaluates a message.
 //   automodRegex      one hide rule per line, the line as a case-insensitive pattern
-//   automodAllCaps    one hide rule: no lower case, 8+ capitals, 11+ chars
+//   automodAllCaps    one hide rule: no lower case, 8+ capitals, 11+ chars (the rule's text is a known one, run by filter-rules.js as that function)
 //   hs_mute_keywords  one hide rule per line, matched literally anywhere
 //   keywordHighlights one highlight rule per line or comma (the site documented commas), whole word, in the mention colour
 // Self-contained — no imports, so tests load it without the bundle scope.
@@ -11,7 +11,9 @@
 // Unambiguous on purpose: each run between capitals excludes capitals, so a
 // near-miss fails in one pass instead of backtracking through every split.
 // The all-caps automod also counted a mostly-caps message; a pattern can only
-// say "no lower case at all", which is the stricter half of the same idea.
+// say "no lower case at all", which is the stricter half of the same idea. The text is stored as it always was:
+// filter-rules.js knows it (its table of old texts) and answers it with a plain function, not a pattern, so a rule
+// saved before the engine keeps hiding exactly what it hid.
 const LEGACY_CAPS_PATTERN = `^(?=.{9}..)[^a-zA-Z]*[A-Z]${'[^a-zA-Z]*[A-Z]'.repeat(7)}[^a-z]*$`
 const LEGACY_HIGHLIGHT_COLOR = '#ffff00'
 // The engine turns a longer pattern into a literal, which would escape these twice.

@@ -32,6 +32,7 @@ import { scopeSiteModule } from './scripts/lib/scope-site-module.mjs'
 import { tabLegsSource } from './scripts/lib/tab-legs-bundle.mjs'
 import { trackedFiles } from './scripts/lib/tracked-files.mjs'
 import { userCommandsSource } from './scripts/lib/user-commands-bundle.mjs'
+import { userRegexSource } from './scripts/lib/user-regex-bundle.mjs'
 
 // Build stamp — swapped into bootstrap.js's '__HS_BUILD_STAMP__' literal so
 // every hs_diag_ring boot event names the code it ran. Needed because a tab
@@ -1266,6 +1267,9 @@ function readMultichatModules() {
   // Your own slash commands (shared/user-commands.ts, a byte copy of the site's) as one namespace: the name and size
   // rules, the {1} {2+} {input} {channel} {user} expansion, the loop refusal. user-commands.js reads it.
   combined += `\n// --- shared/user-commands.ts ---\n${userCommandsSource(__dirname)}\n`
+  // A person's own patterns (shared/user-regex.ts, a byte copy of the site's) as one namespace: the chat filter
+  // rules, the search box and the alert editor run them here, never on the browser's own engine.
+  combined += `\n// --- shared/user-regex.ts ---\n${userRegexSource(__dirname)}\n`
 
   // Which followed channels show their event lines (shared/follow-event-filters.ts, a byte copy of the site's) as one
   // namespace: what a click on a channel means, check all, a game added. The server applies the filter; the settings
@@ -1515,6 +1519,9 @@ function build(browser) {
     const extras = LIB_EXTRAS[file] ?? []
     verifyLibSlim(file, readFileSync(srcPath, 'utf8'), extras)
     let libFor = readLib(extras)
+    // content.js runs the chat filter rules on native rows: it carries the same engine the overlay does
+    if (ENTRY_MODULES[file]?.includes('multichat/filter-rules.js'))
+      libFor += `\n// --- shared/user-regex.ts ---\n${userRegexSource(__dirname)}\n`
     for (const mod of ENTRY_MODULES[file] ?? []) {
       libFor = `${libFor}\n// --- ${mod} ---\n${stripExports(readFileSync(join(SRC_DIR, mod), 'utf8'))}\n`
     }

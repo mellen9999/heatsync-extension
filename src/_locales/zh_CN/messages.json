@@ -1794,6 +1794,14 @@
   "mc_input_unknown_command": {
     "message": "未知命令"
   },
+  "mc_input_unknown_escape": {
+    "message": "//$WORD$ 将其作为文本发送",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_input_unmuted": {
     "message": "已取消静音 $USER$",
     "placeholders": {

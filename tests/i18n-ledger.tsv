@@ -648,6 +648,7 @@ mc_input_unblock	67d3a1bf	77f31bbf
 mc_input_unblocked	5093779b	4cdf27ae
 mc_input_unhide_in_tab	56ba9a4a	af2d72c8
 mc_input_unknown_command	b2e7ae38	6a986433
+mc_input_unknown_escape	9f994c9a	0af5c7c7
 mc_input_unmod_done	1d592d54	19d1ad0d
 mc_input_unmuted	87011b56	b95bbf4a
 mc_input_unvip_done	e88f5e65	bd474bc1

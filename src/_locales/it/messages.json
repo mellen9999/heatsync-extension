@@ -1794,6 +1794,14 @@
   "mc_input_unknown_command": {
     "message": "comando sconosciuto"
   },
+  "mc_input_unknown_escape": {
+    "message": "//$WORD$ lo invia come testo",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_input_unmuted": {
     "message": "$USER$ non più silenziato",
     "placeholders": {

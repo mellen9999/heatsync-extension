@@ -1794,6 +1794,14 @@
   "mc_input_unknown_command": {
     "message": "непозната команда"
   },
+  "mc_input_unknown_escape": {
+    "message": "//$WORD$ го изпраща като текст",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_input_unmuted": {
     "message": "$USER$ вече не е заглушен",
     "placeholders": {

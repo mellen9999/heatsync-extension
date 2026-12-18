@@ -8595,7 +8595,10 @@ async function sendMessage(retry) {
   //   true   -> consumed, exit
   //   string -> rewrite outgoing text and continue normal send
   //   else   -> not ours, pass raw text through to platform
-  if (!handoff && text.startsWith('/')) {
+  // "//x" sends the line "/x": the way to start a line with a slash (no command word is read in it)
+  const escaped = !handoff && text.startsWith('//')
+  if (escaped) text = text.slice(1)
+  if (!handoff && !escaped && text.startsWith('/')) {
     // A throw inside any command handler must never silently swallow the send
     // (an unguarded ReferenceError once made /highlight fail with no toast, no
     // send). Surface it and stop — passing the raw "/cmd" through to the
@@ -8627,10 +8630,10 @@ async function sendMessage(retry) {
       // never did), so passing it through only ever posted the literal text
       // — or, on twitch, bought a NOTICE from the server. Refuse it here,
       // with the same inline row every other command gets, on every
-      // platform. /me keeps its wire form below (bare, its usage line); a lone "/" or "//x" is text.
+      // platform. /me keeps its wire form below (bare, its usage line); a lone "/" is text, and "//x" sends "/x" (escaped, above).
       const reason = /^\/me\s*$/i.test(text)
         ? t('mc_input_usage_me')
-        : `${t('mc_input_unknown_command') || 'unknown command'} — /help`
+        : `${t('mc_input_unknown_command') || 'unknown command'} — /help · ${t('mc_input_unknown_escape', [text.slice(1).split(/\s/)[0]])}`
       settleCmdReceipt(beginCmdReceipt(text), false, reason)
       showToast(reason, 'error')
       flashInputError(input)
@@ -8840,7 +8843,7 @@ async function sendMessage(retry) {
   // YouTube send over REST, which has no action concept: a "/me ..." literal
   // would post verbatim on Kick and is dropped on YouTube, so they get the bare
   // body. A bare "/me" with no body was refused above, with its usage line.
-  const meMatch = text.match(/^\/me\s+(\S[\s\S]*)$/i)
+  const meMatch = escaped ? null : text.match(/^\/me\s+(\S[\s\S]*)$/i)
   const restText = meMatch ? meMatch[1].trim() : text
   const twitchText = meMatch ? `\x01ACTION ${restText}\x01` : text
   // what this line ships, from the emote law, over the room of each leg and the box's own picks

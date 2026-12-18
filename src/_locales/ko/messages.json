@@ -1794,6 +1794,14 @@
   "mc_input_unknown_command": {
     "message": "알 수 없는 명령어"
   },
+  "mc_input_unknown_escape": {
+    "message": "//$WORD$ 로 텍스트 그대로 보내기",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_input_unmuted": {
     "message": "$USER$ 뮤트 해제함",
     "placeholders": {

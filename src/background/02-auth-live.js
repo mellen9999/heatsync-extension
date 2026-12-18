@@ -45,6 +45,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
           'viewer_show_weapon',
           'viewer_show_drug',
           'viewer_show_hate',
+          ...accountCacheKeys(),
         ])
         .catch((err) => log(' storage remove failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: false })
@@ -62,7 +63,11 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       browser.storage.session?.remove?.('hs_push_acct_ok')
       confirmPushIfOn(c.value).catch((err) => log(' push confirm failed:', err?.message))
       refreshGoLive(c.value).catch((err) => log(' going-live refresh failed:', err?.message))
-      accountPrefsRefresh(c.value).catch((err) => log(' account preferences refresh failed:', err?.message))
+      // the last account's values are not this one's: the rows say "not loaded" until the answer lands
+      browser.storage.local
+        .set({ hs_acct_loaded: false })
+        .then(() => accountPrefsRefresh(c.value))
+        .catch((err) => log(' account preferences refresh failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: true })
     }
   } catch (err) {

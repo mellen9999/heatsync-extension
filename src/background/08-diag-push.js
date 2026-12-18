@@ -861,6 +861,13 @@ const ACCOUNT_PREF_CACHE = {
 }
 // the one switch that is on until the account says off (the site's default for ownNameAlerts)
 const ACCOUNT_PREF_DEFAULT_ON = new Set(['ownNameAlerts'])
+// every copy of the account's values the panel keeps (the privacy switches, the push kinds, the loaded note): a
+// sign-out removes them all, so the next account never sees the last one's
+const accountCacheKeys = () => [
+  'hs_acct_loaded',
+  ...Object.values(ACCOUNT_PREF_CACHE),
+  ...Object.values(PUSH_PREF_CACHE),
+]
 
 async function accountPrefSet(key, on) {
   const cache = Object.hasOwn(ACCOUNT_PREF_CACHE, key) ? ACCOUNT_PREF_CACHE[key] : null

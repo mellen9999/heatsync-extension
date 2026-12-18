@@ -9,14 +9,14 @@
 function dmDeleteMenu(row, e, open = showHsCtxMenu) {
   const id = row?.dataset?.dmId
   if (!id || !whisperTimeline.some((w) => w.id === id && w.self && w.platform === 'heatsync')) return null
-  const yes = { label: t('mc_bt_yes'), danger: true, fn: () => deleteOwnDm(id) }
-  const no = { label: t('mc_bt_no'), fn: () => {} }
+  const yes = { act: 'delete', label: t('mc_bt_yes'), fn: () => deleteOwnDm(id) }
+  const no = { act: 'cancel', label: t('mc_bt_no'), fn: () => {} }
   return {
     header: '',
     items: [
       {
+        act: 'delete',
         label: t('mc_input_delete'),
-        danger: true,
         fn: () => open(e.clientX, e.clientY, t('mc_dm_delete_ask'), [yes, no], { keyboard: e.hsKeyboard === true }),
       },
     ],

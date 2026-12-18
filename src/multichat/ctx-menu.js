@@ -1,7 +1,7 @@
 // ctx-menu — the ONE right-click menu every surface uses (chat rows, feed posts,
 // emotes, emoji). `items` is an array of the string 'sep' or
-// { label, fn, danger, good, disabled, key, act, extra }.
-/** @typedef {{ label: string, fn?: () => unknown, danger?: boolean, good?: boolean, disabled?: boolean, key?: string, act?: string, extra?: [number, number] } | 'sep'} HsCtxItem */
+// { label, fn, disabled, key, act, extra }.
+/** @typedef {{ label: string, fn?: () => unknown, disabled?: boolean, key?: string, act?: string, extra?: [number, number] } | 'sep'} HsCtxItem */
 //
 // ACTION COLOURS
 // A row of the message menu carries `act`, its action id. The action's words are bold in its kind's
@@ -20,7 +20,7 @@ const HS_MENU_ACTS = Object.fromEntries(
     mod: 'timeout unban warn pin unpin blocked_terms mod_tools',
     danger: 'delete delete_message ban block report',
     plain:
-      'follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark edit note',
+      'cancel follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark edit note',
   }).flatMap(([kind, ids]) => ids.split(' ').map((id) => [id, kind])),
 )
 
@@ -107,11 +107,7 @@ function showHsCtxMenu(x, y, header, items, opts = {}) {
       continue
     }
     const it = document.createElement('div')
-    it.className =
-      'hs-mc-em-item' +
-      (spec.danger ? ' hs-mc-em-danger' : '') +
-      (spec.good ? ' hs-mc-em-good' : '') +
-      (spec.disabled ? ' hs-mc-em-disabled' : '')
+    it.className = `hs-mc-em-item${spec.disabled ? ' hs-mc-em-disabled' : ''}`
     const kind = spec.disabled ? '' : hsCtxKindClass(spec.act)
     if (kind) it.classList.add(kind)
     it.setAttribute('role', 'menuitem')

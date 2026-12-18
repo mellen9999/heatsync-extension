@@ -98,10 +98,16 @@ describe('the stylesheet', () => {
     expect(CSS).toContain(`.hs-mc-ctx .hs-mc-em-extra { font-weight: normal; color: var(${slotVar(MAP.extra)}); }`)
   })
   test('the lit row is one plate, whatever its kind, and the name in it too', () => {
-    expect(CSS).toContain(
-      '.hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"]:focus { background: var(--hs-fg); color: var(--hs-bg); }',
-    )
+    // the plate rule weighs the same as a kind's colour rule, so it must come after every one of them
+    const plate = CSS.indexOf('.hs-mc-ctx .hs-mc-em-item:focus { background: var(--hs-fg); color: var(--hs-bg);')
+    expect(plate).toBeGreaterThan(0)
+    for (const kind of Object.keys(MAP.kinds))
+      expect(CSS.indexOf(`.hs-mc-em-item.hs-mc-em-k-${kind} {`), kind).toBeLessThan(plate)
     expect(CSS).toContain('.hs-mc-ctx .hs-mc-em-item:focus .hs-mc-em-extra { color: inherit; }')
+  })
+  test('the old colour flags are gone: a row is coloured by its action and nothing else', () => {
+    expect(CSS).not.toMatch(/hs-mc-em-(danger|good)/)
+    expect(read('src', 'multichat', 'ctx-menu.js')).not.toMatch(/spec\.(danger|good)/)
   })
   test('has no kind the map does not have', () => {
     const drawn = [...CSS.matchAll(/\.hs-mc-em-k-([a-z]+) \{/g)].map((m) => m[1])
@@ -118,6 +124,7 @@ describe('no row of the message menu is left without an action id', () => {
     ['feed-share.js', 'feedLinkItems'],
     ['feed-report.js', 'feedReportItem'],
     ['follow-event-hide.js', 'followEventHideMenu'],
+    ['dm-delete.js', 'dmDeleteMenu'],
   ]
   for (const [file, name] of BUILDERS) {
     test(`${name} (${file})`, () => {
@@ -141,6 +148,34 @@ describe('no row of the message menu is left without an action id', () => {
     // a row is never coloured by the old flags as well
     expect(src).not.toContain('danger:')
     expect(src).not.toContain('hs-mc-em-danger')
+  })
+})
+
+describe("the host page's own chat has the same colours on its small row menu", () => {
+  const SRC = readFileSync(join(ROOT, 'src', 'content', 'content.js'), 'utf8')
+  const kinds = new Function(`return ${/const MSG_MENU_KIND = (\{[^}]+\})/.exec(SRC)[1]}`)()
+  const menu = SRC.slice(SRC.indexOf('function openMessageActionMenu('), SRC.indexOf('function hideBlockedUser('))
+  test('each action has the kind the map gives it', () => {
+    expect(Object.keys(kinds).length).toBeGreaterThan(3)
+    for (const [id, kind] of Object.entries(kinds)) expect(`${id}:${kind}`).toBe(`${id}:${MAP.actions[id]}`)
+  })
+  test('every row names an action of that list', () => {
+    const rows = [...menu.matchAll(/\baddItem\('([a-z_]+)', t\(/g)].map((m) => m[1])
+    expect(rows.length).toBe([...menu.matchAll(/\baddItem\(/g)].length)
+    expect(rows.length).toBeGreaterThan(3)
+    for (const id of rows) expect(Object.keys(kinds)).toContain(id)
+  })
+  test("each kind it uses is bold in the map's colour, set above the lit-row rule", () => {
+    expect(SRC).toContain('.hs-ctx-menu .hs-em-item[class*="hs-em-k-"] { font-weight: bold; }')
+    const plate = SRC.indexOf('.hs-ctx-menu .hs-em-item:hover { background: var(--hs-fg); color: var(--hs-bg); }')
+    expect(plate).toBeGreaterThan(0)
+    for (const kind of new Set(Object.values(kinds))) {
+      if (MAP.kinds[kind] === 'fg') continue // the menu's own text colour
+      const rule = SRC.indexOf(`.hs-ctx-menu .hs-em-item.hs-em-k-${kind} { color: var(${slotVar(MAP.kinds[kind])}); }`)
+      expect(rule, kind).toBeGreaterThan(0)
+      expect(rule, kind).toBeLessThan(plate)
+    }
+    expect(SRC).not.toMatch(/hs-em-(danger|good)/)
   })
 })
 

@@ -153,6 +153,54 @@ export async function menuColoursCheck() {
         fail(`${theme}: the lit row should be the fg plate with bg words, name included: ${JSON.stringify(lit)} against fg ${drawn.paint.fg} bg ${drawn.bg}`)
       ok(`${theme}: the lit row is the plate, its name included`)
       await p.keyboard.press('Escape')
+
+      // the host page's own chat has a small row menu of ours too (content.js): the same colours
+      await p.evaluate(() => {
+        const line = document.createElement('div')
+        line.className = 'chat-line__message'
+        line.id = 'host-line'
+        line.innerHTML = '<span class="chat-line__username">hostviewer</span>: a line of the host page'
+        document.getElementById('host-content')?.prepend(line)
+      })
+      await p.locator('#host-line').click({ button: 'right', position: { x: 150, y: 6 } })
+      await p.waitForSelector('#hs-msg-menu', { timeout: 5000 })
+      await p.mouse.move(600, 600)
+      // its fade-in is over: the colours are read, and the picture taken, on the menu as it stays
+      await until(p, () => p.evaluate(() => (document.getElementById('hs-msg-menu')?.getAnimations() ?? []).every((a) => a.playState === 'finished')), 5000)
+      const host = await p.evaluate(() => {
+        const menu = document.getElementById('hs-msg-menu')!
+        const paint: Record<string, string> = {}
+        for (const slot of ['fg', 'dim', 'cyan']) {
+          const probe = document.createElement('i')
+          probe.style.color = `var(--hs-${slot})`
+          menu.append(probe)
+          paint[slot] = getComputedStyle(probe).color
+          probe.remove()
+        }
+        const rows = [...menu.querySelectorAll<HTMLElement>('.hs-em-item')].map((r) => ({
+          words: r.querySelector('.hs-em-label')?.textContent || '',
+          kind: [...r.classList].find((k) => k.startsWith('hs-em-k-'))?.slice('hs-em-k-'.length) || '',
+          color: getComputedStyle(r).color,
+          weight: Number(getComputedStyle(r).fontWeight),
+        }))
+        const cs = getComputedStyle(menu)
+        return { paint, rows, opacity: cs.opacity }
+      })
+      if (host.opacity !== '1') fail(`${theme}: the host menu should be solid once its fade-in is over, its opacity is ${host.opacity}`)
+      if (host.rows.length < 4) fail(`${theme}: the host chat's row menu should have its four rows: ${JSON.stringify(host.rows)}`)
+      for (const r of host.rows) {
+        if (!KINDS[r.kind]) fail(`${theme}: host menu row "${r.words}" has no kind of the map (${r.kind})`)
+        if (r.weight < 700) fail(`${theme}: host menu row "${r.words}" should be bold`)
+        if (r.color !== host.paint[KINDS[r.kind]]) fail(`${theme}: host menu row "${r.words}" (${r.kind}) should be ${host.paint[KINDS[r.kind]]}, it is ${r.color}`)
+      }
+      if (new Set(host.rows.map((r) => r.kind)).size < 3) fail(`${theme}: the host menu should show copy, plain and open rows: ${JSON.stringify(host.rows)}`)
+      if (process.env.SHOTS) await p.screenshot({ path: join(process.env.SHOTS, `extension-host-menu-${theme}.png`) })
+      const first = p.locator('#hs-msg-menu .hs-em-item').first()
+      await first.hover()
+      const hostLit = await first.evaluate((r: HTMLElement) => ({ color: getComputedStyle(r).color, back: getComputedStyle(r).backgroundColor }))
+      if (hostLit.back !== host.paint.fg || hostLit.color === host.paint.dim) fail(`${theme}: the host menu's lit row should be the plate: ${JSON.stringify(hostLit)}`)
+      ok(`${theme}: the host chat's row menu wears the same colours (${host.rows.map((r) => `${r.words}=${r.kind}`).join(', ')})`)
+      await p.keyboard.press('Escape')
       await p.close()
     }
   } finally {

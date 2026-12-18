@@ -50,7 +50,7 @@ const items = () => [
   { label: 'reply', fn: () => fired.push('reply') },
   { label: 'copy', fn: () => fired.push('copy') },
   'sep',
-  { label: 'ban', danger: true, fn: () => fired.push('ban') },
+  { act: 'ban', label: 'ban', fn: () => fired.push('ban') },
   { label: 'nope', disabled: true, fn: () => fired.push('nope') },
 ]
 const menu = () => doc.getElementById('hs-mc-msg-ctx')

@@ -2019,12 +2019,13 @@
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px;
   }
+  /* an action's words are bold in its kind's colour, as in the panel's row menu (MSG_MENU_KIND below);
+     above the lit-row rule, so the lit row is one plate whatever its kind */
+  .hs-ctx-menu .hs-em-item[class*="hs-em-k-"] { font-weight: bold; }
+  .hs-ctx-menu .hs-em-item.hs-em-k-copy { color: var(--hs-dim); }
+  .hs-ctx-menu .hs-em-item.hs-em-k-open { color: var(--hs-cyan); }
   .hs-ctx-menu .hs-em-item:hover { background: var(--hs-fg); color: var(--hs-bg); }
   .hs-ctx-menu .hs-em-item:hover .hs-em-kbd { background: var(--hs-bg); color: var(--hs-fg); border-color: var(--hs-bg); }
-  .hs-ctx-menu .hs-em-item.hs-em-danger { color: var(--hs-red); }
-  .hs-ctx-menu .hs-em-item.hs-em-danger:hover { background: var(--hs-fg); color: var(--hs-bg); }
-  .hs-ctx-menu .hs-em-item.hs-em-good { color: var(--hs-green); }
-  .hs-ctx-menu .hs-em-item.hs-em-good:hover { background: var(--hs-fg); color: var(--hs-bg); }
   .hs-ctx-menu .hs-em-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hs-ctx-menu .hs-em-kbd {
     display: inline-block; min-width: 14px; padding: 0 4px;
@@ -8269,6 +8270,10 @@
     return ((body || msgEl).textContent || '').replace(/\s+/g, ' ').trim()
   }
 
+  // The colour kind of each action of the menu below: the map every heatsync app holds
+  // (shared/menu-actions.vectors.json; tests/menu-action-colours.test.js fails when these differ from it).
+  const MSG_MENU_KIND = { copy_name: 'copy', copy_message: 'copy', mute: 'plain', unmute: 'plain', profile: 'open' }
+
   // Right-click action menu for a chat message (mirrors the multichat panel menu).
   // Replaces the old insta-mute so an accidental right-click can't silently 24h-mute.
   function openMessageActionMenu(msgEl, username, x, y) {
@@ -8291,9 +8296,9 @@
       h.textContent = text
       el.appendChild(h)
     }
-    const addItem = (label, fn, { danger = false, good = false } = {}) => {
+    const addItem = (act, label, fn) => {
       const it = document.createElement('div')
-      it.className = `hs-em-item${danger ? ' hs-em-danger' : ''}${good ? ' hs-em-good' : ''}`
+      it.className = `hs-em-item hs-em-k-${MSG_MENU_KIND[act]}`
       it.setAttribute('role', 'menuitem')
       const lab = document.createElement('span')
       lab.className = 'hs-em-label'
@@ -8322,15 +8327,15 @@
     }
 
     addHeader(username)
-    addItem(t('cs_copy_username'), () => navigator.clipboard?.writeText(username))
-    addItem(t('cs_copy_message'), () => navigator.clipboard?.writeText(_extractMessageText(msgEl)))
+    addItem('copy_name', t('cs_copy_username'), () => navigator.clipboard?.writeText(username))
+    addItem('copy_message', t('cs_copy_message'), () => navigator.clipboard?.writeText(_extractMessageText(msgEl)))
 
     addSep()
-    if (isMuted) addItem(t('mc_settings_unmute'), () => _toggleUserMute(username), { good: true })
-    else addItem(t('cs_mute_24h'), () => _toggleUserMute(username), { danger: true })
+    if (isMuted) addItem('unmute', t('mc_settings_unmute'), () => _toggleUserMute(username))
+    else addItem('mute', t('cs_mute_24h'), () => _toggleUserMute(username))
 
     addSep()
-    addItem(t('cs_profile'), () =>
+    addItem('profile', t('cs_profile'), () =>
       window.open(`https://heatsync.org/user/${encodeURIComponent(username)}`, '_blank', 'noopener,noreferrer'),
     )
 

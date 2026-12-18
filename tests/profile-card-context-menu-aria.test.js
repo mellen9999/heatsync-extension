@@ -59,7 +59,7 @@ describe('message context menu — role=menu/menuitem + focus management', () =>
   const menuFnBody = SRC.slice(menuFnStart, menuFnStart + 1200)
   const closeFnStart = SRC.indexOf('function closeEmoteMenu() {')
   const closeFnBody = SRC.slice(closeFnStart, closeFnStart + 700)
-  const addItemStart = SRC.indexOf('const addItem = (label, fn,')
+  const addItemStart = SRC.indexOf('const addItem = (act, label, fn)')
   const addItemBody = SRC.slice(addItemStart, addItemStart + 500)
 
   test('sanity: found the shared menu helpers', () => {

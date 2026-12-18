@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.217] — 2026-12-17
+
+### fixed
+- **the chat panel is back on kick** — kick changed its page on december 17 and the panel went missing on every kick page: it sat below the bottom of the window, zero tall. the extension took a page-wide box for kick's top bar and started the panel under it. it finds the real bar now: a box that fills the window is not a bar, and neither is the see-through blur kick lays over its bar.
+
 ## [1.7.216] — 2026-12-17
 
 ### fixed

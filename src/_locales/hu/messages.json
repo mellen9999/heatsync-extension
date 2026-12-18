@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "használat: /mute <felhasználó>"
+    "message": "használat: /mute <felhasználó> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "használat: /nuke <kifejezés> [másodperc] — a kifejezés legalább 2 karakter"

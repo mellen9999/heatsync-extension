@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "použitie: /mute <user>"
+    "message": "použitie: /mute <user> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "použitie: /nuke <term> [seconds] — výraz musí mať 2+ znaky"

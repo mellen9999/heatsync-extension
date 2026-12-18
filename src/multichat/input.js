@@ -6960,11 +6960,12 @@ async function handleSlashCommand(text, input) {
     )
 
   if (cmd === 'mute') {
-    const u = rest.trim().replace(/^@/, '').toLowerCase()
-    if (!u) {
+    const len = parseMuteArgs(rest)
+    if (!len) {
       showToast(t('mc_input_usage_mute'), 'error')
       return true
     }
+    const u = len.target.toLowerCase()
     // platform unknown from slash command — expandUserAliasKeys does both the
     // sync local-link fan-out AND the async server-linked-account fan-out, same
     // as right-click mute (_toggleMcMute); null platform → userKey returns bare
@@ -6976,10 +6977,12 @@ async function handleSlashCommand(text, input) {
       return true
     }
     for (const k of aliasKeys) mutedUsers.add(k)
-    const exp = Date.now() + 86400000
+    const exp = len.sec === null ? null : Date.now() + len.sec * 1000 // null = for good
     for (const k of aliasKeys) safeSendMessage({ type: 'mute_user', username: k, expiresAt: exp })
     const aliasNote = aliasKeys.length > 1 ? ` (+@${aliasKeys[1]})` : ''
-    showToast(t('mc_input_muted', [u + aliasNote]), 'success')
+    // the toast ends in its length in parentheses ("(24h)", in every language): another length is said in its place
+    const muted = t('mc_input_muted', [u + aliasNote])
+    showToast(len.said === '24h' ? muted : `${muted.replace(/\s*[（(][^）)]*[）)]\s*$/, '')} (${len.said})`, 'success')
     renderMessages(currentTab)
     return true
   }

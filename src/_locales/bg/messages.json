@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "употреба: /mute <user>"
+    "message": "употреба: /mute <user> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "употреба: /nuke <дума> [секунди] — думата трябва да е 2+ знака"

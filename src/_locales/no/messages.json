@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "bruk: /mute <user>"
+    "message": "bruk: /mute <user> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "bruk: /nuke <term> [seconds] — term må være 2+ tegn"

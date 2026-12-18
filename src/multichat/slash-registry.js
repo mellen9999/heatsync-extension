@@ -131,7 +131,7 @@ export const SLASH_REGISTRY = [
   },
   {
     cmd: 'mute',
-    args: '<user>',
+    args: '<user> [10m|2h|3d|perm]',
     desc: 'mute someone for 24 hours, on all their linked accounts',
     on: 'both',
     needs: 'none',
@@ -552,6 +552,24 @@ export function parseTimeoutArgs(rest) {
   if (!sec) return null
   const reason = (lenWord ? m[3] : [m[2], m[3]].filter(Boolean).join(' '))?.trim()
   return { target: m[1], sec, ...(reason ? { reason } : {}) }
+}
+
+/** The longest mute: a year, the same in every app. */
+export const MAX_MUTE_SEC = 365 * 86400
+
+/**
+ * What follows /mute: a name, then a length (10m, 2h, 3d) or perm (forever). With no length it is a day.
+ * Anything after the length, or a length that does not read, is the usage line, never guessed. `sec` is null for perm.
+ * @returns {{ target: string, sec: number | null, said: string } | null}
+ */
+export function parseMuteArgs(rest) {
+  const m = String(rest ?? '').trim().match(/^@?(\S+)(?:\s+(\S+))?$/)
+  if (!m) return null
+  const w = m[2]?.toLowerCase()
+  if (!w) return { target: m[1], sec: 86400, said: '24h' }
+  if (w === 'perm' || w === 'forever') return { target: m[1], sec: null, said: 'perm' }
+  const sec = parseSlashLength(w)
+  return sec && sec <= MAX_MUTE_SEC ? { target: m[1], sec, said: w } : null
 }
 
 /** The colours a twitch announcement can take; the first is the one with no colour word. */

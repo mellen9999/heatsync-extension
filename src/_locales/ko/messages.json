@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "사용법: /mute <사용자>"
+    "message": "사용법: /mute <사용자> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "사용법: /nuke <단어> [초] — 단어는 2자 이상"

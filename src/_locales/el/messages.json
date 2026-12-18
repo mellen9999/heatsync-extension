@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "χρήση: /mute <χρήστης>"
+    "message": "χρήση: /mute <χρήστης> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "χρήση: /nuke <όρος> [δευτερόλεπτα] — ο όρος θέλει 2+ χαρακτήρες"

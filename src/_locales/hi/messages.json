@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "उपयोग: /mute <यूज़र>"
+    "message": "उपयोग: /mute <यूज़र> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "उपयोग: /nuke <शब्द> [सेकंड] — शब्द में 2+ अक्षर हों"

@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "cara pakai: /mute <pengguna>"
+    "message": "cara pakai: /mute <pengguna> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "cara pakai: /nuke <kata> [detik] — kata minimal 2 karakter"

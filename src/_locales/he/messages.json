@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "שימוש: /mute <משתמש>"
+    "message": "שימוש: /mute <משתמש> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "שימוש: /nuke <מונח> [שניות] — המונח חייב 2+ תווים"

@@ -1831,7 +1831,7 @@
     }
   },
   "mc_input_usage_mute": {
-    "message": "使い方: /mute <ユーザー>"
+    "message": "使い方: /mute <ユーザー> [10m|2h|3d|perm]"
   },
   "mc_input_usage_nuke": {
     "message": "使い方: /nuke <語> [秒] — 語は2文字以上"

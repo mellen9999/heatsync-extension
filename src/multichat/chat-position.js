@@ -900,7 +900,7 @@ function applyPlatformPositionOverrides() {
       kickPlayerSane,
       '#injected-channel-player',
     )
-    const playerWrap = injected?.parentElement // div.bg-black, immediate player box
+    const playerWrap = kickPlayerWrap(injected) // div.bg-black, immediate player box, when it is that
     const kickPlayerEls = [playerWrap, injected].filter(Boolean)
     const KICK_PLAYER_GEOM = ['width', 'height', 'max-width', 'max-height', 'min-height', 'aspect-ratio']
     // Strip stale overrides from any element no longer in our target list.

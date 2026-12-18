@@ -383,6 +383,34 @@ function kickChatroomSane(_el, r) {
     (r.width >= 150 && (innerWidth < 1000 || r.width <= innerWidth * 0.6) && r.height >= 100 && r.height <= innerHeight)
   )
 }
+/**
+ * The node around the player that is sized with it (kick's div.bg-black), or null when the parent is not that. The
+ * parent was trusted blind and got the player's 16:9 size with !important whatever it was: if kick puts a layout node
+ * between, or the player's parent becomes the page column, that node was squeezed to a picture. It is the wrapper
+ * when it holds the player and nothing of the page: not <body>, not <main>, none of the chatroom, <main> or our panel
+ * inside it, and (when both are drawn) not much bigger than the player. Otherwise the player is sized alone, and
+ * that is said once.
+ */
+function kickPlayerWrap(injected) {
+  const p = injected?.parentElement
+  if (!p) return null
+  let why = ''
+  if (p === document.body || p === document.documentElement || p.matches('main')) why = 'is the page'
+  else if (p.querySelector('main, #channel-chatroom, #hs-mc-container')) why = 'holds the page'
+  else {
+    const a = injected.getBoundingClientRect()
+    const b = p.getBoundingClientRect()
+    if (a.width && b.width && (b.width > a.width * 1.5 + 8 || b.height > a.height * 1.5 + 8))
+      why = 'is much bigger than the player'
+  }
+  if (!why) return p
+  hsReportOnce(
+    'kick-player-wrap',
+    `[heatsync] the player's parent ${why} (${p.tagName.toLowerCase()}${p.id ? `#${p.id}` : ''}): sizing the player alone`,
+    'kick-player-wrap',
+  )
+  return null
+}
 // The player is a picture, at least thumbnail size and inside the window; the 200px floor is ours.
 function kickPlayerSane(_el, r) {
   return !r.width || (r.width >= 160 && r.height >= 90 && r.width <= innerWidth && r.height <= innerHeight)

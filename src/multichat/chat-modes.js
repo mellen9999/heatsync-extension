@@ -247,8 +247,9 @@ async function cmMountKickControls(panel, grid, slug, modes) {
           }
           status.hidden = true
           state[r.key] = !on
-          // kick picks the interval and the minutes itself: what the record said no longer holds
-          state.slowSecs = state.followMins = 0
+          // kick picks the interval and the minutes itself: what the record said of THIS mode no longer holds
+          if (r.cmd === 'slow') state.slowSecs = 0
+          if (r.cmd === 'followers') state.followMins = 0
           render()
         })
         const ctl = cmEl('span', 'hs-cm-ctl')

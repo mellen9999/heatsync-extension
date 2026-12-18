@@ -120,6 +120,24 @@ describe('kick /status toggles', () => {
     expect(togs(grid)[1].textContent).toBe('mc_cm_on')
     expect(togs(grid)[3].textContent).toBe('mc_cm_on')
   })
+  test('changing one mode keeps the minutes and seconds of the others', async () => {
+    const { grid, run } = mount(MODES_NOW)
+    await run()
+    togs(grid)[0].click() // emote on: slow's 3 seconds and followers' 10 minutes did not change
+    await flush()
+    expect(togs(grid).map((b) => b.textContent)).toEqual([
+      'mc_cm_on',
+      'mc_cm_on (10 mc_cm_min)',
+      'mc_cm_off',
+      'mc_cm_on (3mc_cm_secs)',
+    ])
+    togs(grid)[3].click() // slow off, then on: only slow loses its seconds
+    await flush()
+    togs(grid)[3].click()
+    await flush()
+    expect(togs(grid)[3].textContent).toBe('mc_cm_on')
+    expect(togs(grid)[1].textContent).toBe('mc_cm_on (10 mc_cm_min)')
+  })
   test('a refusal says so and the row stays as it was', async () => {
     answer = () => ({ ok: false, error: 'kick did not apply it (mod rights?)' })
     const { panel, grid, run } = mount(MODES_NOW)

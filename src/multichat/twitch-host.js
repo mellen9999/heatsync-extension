@@ -173,6 +173,13 @@ function watchTwitchPersistentPlayer() {
   else armBodyWatch()
 }
 
+/** The sizes already read, put back after the panel guard forgot them. */
+function repushTwitchHostSizes() {
+  const st = document.documentElement.style
+  st.setProperty('--hs-twitch-sidenav-w', `${_twitchSideNavW}px`)
+  st.setProperty('--hs-twitch-topnav-h', `${_twitchTopNavH}px`)
+}
+
 // It auto-expands on wide viewports (>~1200px), and the user can also
 // toggle it. chat-left layout subtracts this width from chatWidth to land
 // the player flush with the HS panel — so the live value must be tracked,

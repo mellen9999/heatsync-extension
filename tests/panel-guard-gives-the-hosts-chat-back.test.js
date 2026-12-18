@@ -28,7 +28,7 @@ function page(o = {}) {
   if (o.hidden) Object.defineProperty(doc, 'hidden', { value: true })
   if (o.fullscreen) Object.defineProperty(doc, 'fullscreenElement', { value: doc.body })
   for (const v of ['--hs-kick-topnav-h', '--hs-kick-sidebar-w']) doc.documentElement.style.setProperty(v, '900px')
-  const calls = { hidden: [], reports: [], diag: [] }
+  const calls = { hidden: [], reports: [], diag: [], repush: [] }
   const api = new Function(
     'document',
     'window',
@@ -41,6 +41,8 @@ function page(o = {}) {
     'setNativeChatHidden',
     'hsReportOnce',
     'hsDiag',
+    'repushKickHostSizes',
+    'repushTwitchHostSizes',
     'cleanup',
     `${SRC}\nreturn { panelUnusable, panelGuardStep, panelGuardTick, flags: () => ({ off: _hostMeasuredOff, back: _panelGaveBack }) }`,
   )(
@@ -55,6 +57,8 @@ function page(o = {}) {
     (v) => calls.hidden.push(v),
     (...a) => calls.reports.push(a),
     (...a) => calls.diag.push(a),
+    () => calls.repush.push('kick'),
+    () => calls.repush.push('twitch'),
     {},
   )
   const vars = () => [
@@ -118,6 +122,70 @@ test('it waits 3s, forgets the host sizes, waits 2s more, then gives the host ch
   for (let t = 7000; t < 20000; t += 1000) g.panelGuardTick(t)
   expect(g.calls.hidden).toEqual([false])
   expect(g.calls.reports).toHaveLength(1)
+})
+
+/** the container's box, from now on */
+const boxNow = (box) => {
+  const [l, t, w, h] = box
+  win.document.getElementById('hs-mc-container').getBoundingClientRect = () => ({
+    left: l,
+    top: t,
+    width: w,
+    height: h,
+    right: l + w,
+    bottom: t + h,
+  })
+}
+const FINE = [1260, 80, 340, 820]
+const BAD = [1260, 900, 340, 0]
+
+test('a later bad spell goes the same way: 3s, forget the sizes, 2s more, then give back', () => {
+  const g = page({ body: KICK_HIDDEN })
+  g.panelGuardTick(1000)
+  g.panelGuardTick(4000) // clear
+  boxNow(FINE)
+  g.panelGuardTick(5000) // healed
+  boxNow(BAD)
+  g.panelGuardTick(600000)
+  g.panelGuardTick(602999)
+  expect(g.calls.hidden).toEqual([]) // 2.999s: nothing yet
+  g.panelGuardTick(603000) // clear again
+  expect(g.calls.hidden).toEqual([])
+  g.panelGuardTick(604999)
+  expect(g.calls.hidden).toEqual([])
+  g.panelGuardTick(605000)
+  expect(g.calls.hidden).toEqual([false])
+  expect(g.calls.reports).toHaveLength(1)
+})
+
+test('after a heal the host sizes are read again; the guard does not flap forever', () => {
+  const g = page({ body: KICK_HIDDEN })
+  g.panelGuardTick(1000)
+  g.panelGuardTick(4000)
+  expect(g.flags().off).toBe(true)
+  boxNow(FINE)
+  g.panelGuardTick(5000)
+  expect(g.flags().off).toBe(false)
+  expect(g.calls.repush).toEqual(['kick'])
+  // the readers' sizes break it again: one more clear is allowed, and then the sizes stay forgotten
+  boxNow(BAD)
+  g.panelGuardTick(6000)
+  g.panelGuardTick(9000) // clear
+  expect(g.flags().off).toBe(true)
+  boxNow(FINE)
+  g.panelGuardTick(10000)
+  expect(g.flags().off).toBe(true)
+  expect(g.calls.repush).toEqual(['kick'])
+  expect(g.calls.hidden).toEqual([])
+})
+
+test('twitch re-reads its own sizes after a heal', () => {
+  const g = page({ platform: 'twitch', html: '<div class="hs-native-hidden"></div>' })
+  g.panelGuardTick(1000)
+  g.panelGuardTick(4000)
+  boxNow(FINE)
+  g.panelGuardTick(5000)
+  expect(g.calls.repush).toEqual(['twitch'])
 })
 
 test('a panel that comes back by itself is left alone', () => {

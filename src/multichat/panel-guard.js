@@ -7,11 +7,14 @@
 // should be large (see panelUnusable) that stays unusable for 3s: forget every size read from the
 // host so the stylesheet's own fallbacks apply, look again after 2s, and if it is still no use give
 // the host's own chat back and say so once. Once per cause per page load: a guard that flips chat
-// back and forth is worse than the thing it guards.
+// back and forth is worse than the thing it guards. Every bad spell goes the same way, the first or
+// the tenth. A panel that heals after the sizes were forgotten reads them again (once: if they break
+// it a second time they stay forgotten, or it would flap for as long as the page lives).
 
 const PANEL_FLOOR = 150 // a side narrower than this, of a panel meant to be large, is no use
 const PANEL_BAD_MS = 3000 // unusable this long before anything is done
 const PANEL_RECHECK_MS = 2000 // after the host sizes are forgotten, look again this much later
+const PANEL_REMEASURES = 1 // heals that turn the host size readers back on
 const HOST_MEASURED_VARS = [
   '--hs-kick-topnav-h',
   '--hs-kick-sidebar-w',
@@ -47,13 +50,16 @@ function panelUnusable(r, win, dock) {
 /**
  * One look, as a pure step: what to do now. `reason` is panelUnusable's answer, or null when the
  * panel is not expected to be large right now (hidden on purpose, fullscreen, popout, a tiny window,
- * the host's chat showing). `st` is {since, cleared, caused} and is changed in place.
- * Returns 'clear' (forget the host sizes), 'giveback' (show the host's chat) or ''.
+ * the host's chat showing). `st` is {since, cleared, caused, healed} and is changed in place.
+ * Returns 'clear' (forget the host sizes), 'restore' (the panel is fine after a clear: read them again),
+ * 'giveback' (show the host's chat) or ''.
  */
 function panelGuardStep(st, reason, now) {
   if (!reason) {
     st.since = 0
-    return ''
+    if (!st.cleared) return ''
+    st.cleared = 0
+    return st.healed++ < PANEL_REMEASURES ? 'restore' : ''
   }
   if (!st.since) st.since = now
   if (now - st.since < PANEL_BAD_MS) return ''
@@ -99,7 +105,7 @@ function hostChatHidden() {
   return !!document.querySelector('.hs-native-hidden')
 }
 
-const _panelGuard = { since: 0, cleared: 0, caused: {} }
+const _panelGuard = { since: 0, cleared: 0, caused: {}, healed: 0 }
 function panelGuardTick(now = Date.now()) {
   let reason = null
   let seen = null
@@ -113,6 +119,10 @@ function panelGuardTick(now = Date.now()) {
   if (act === 'clear') {
     _hostMeasuredOff = true
     for (const v of HOST_MEASURED_VARS) document.documentElement.style.removeProperty(v)
+  } else if (act === 'restore') {
+    _hostMeasuredOff = false
+    if (isKick) repushKickHostSizes()
+    else if (hostPlatform === 'twitch') repushTwitchHostSizes()
   } else if (act === 'giveback') {
     _panelGaveBack = true
     if (hostPlatform === 'yt') document.body.classList.add('hs-panel-gave-back')

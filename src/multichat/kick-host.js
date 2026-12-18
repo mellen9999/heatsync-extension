@@ -30,6 +30,12 @@ function getKickMaxChatWidth() {
   return Math.max(MIN_CHAT_WIDTH, Math.min(MAX_CHAT_WIDTH, vw - sidebar - floor - tabStrip))
 }
 
+/** The sizes already read, put back after the panel guard forgot them. */
+function repushKickHostSizes() {
+  syncKickSidebarVar()
+  document.documentElement.style.setProperty('--hs-kick-topnav-h', `${_kickTopNavH}px`)
+}
+
 function syncKickSidebarVar() {
   if (_hostMeasuredOff) return
   document.documentElement.style.setProperty('--hs-kick-sidebar-w', `${getKickSidebarWidth()}px`)

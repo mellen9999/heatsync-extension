@@ -1600,6 +1600,29 @@ function _kpEventName(event) {
   const s = typeof event === 'string' ? event : ''
   return s.startsWith('App\\Events\\') ? s.slice(11) : s
 }
+// A name the switch below does not know: kick renamed an event or added one, and the row it fed (subs,
+// pins, modes, hosts) goes quiet with nothing to show for it. The NAME, once per name per session, goes
+// to the error ring (never the payload: it is a chatter's words and ids). The set is capped so a stream of
+// invented names cannot grow it.
+const _kpUnknownSeen = new Set()
+const KP_UNKNOWN_MAX = 40
+function _kpNoteUnknown(raw) {
+  const name = _kpEventName(raw)
+  const shown = /^[A-Za-z0-9_.-]{1,64}$/.test(name) ? name : name ? '(odd name)' : '(no name)'
+  _kpEventStats.unknown++
+  if (_kpUnknownSeen.has(shown) || _kpUnknownSeen.size >= KP_UNKNOWN_MAX) return
+  _kpUnknownSeen.add(shown)
+  const rep = globalThis.__hsErrorReporterSw
+  rep?.capture?.({
+    ts: Date.now(),
+    type: 'diag',
+    plat: 'sw',
+    ver: rep.ver,
+    url: 'background',
+    msg: `kick tap: event the tap does not handle: ${shown}`,
+    stack: 'kick-tap-unknown-event',
+  })
+}
 function _kpDispatch(d) {
   switch (_kpEventName(d.event)) {
     case 'ChatMessageEvent':
@@ -1630,6 +1653,8 @@ function _kpDispatch(d) {
       return _kpHandleChatroomUpdated(d).catch((e) => {
         _kpModeStats.lastError = e?.message || 'unknown'
       })
+    default:
+      return _kpNoteUnknown(d.event)
   }
 }
 
@@ -1933,7 +1958,7 @@ function _kpHandleModEvent(d, kind) {
 // match the relay's exactly (server kick-stream-webhooks handleSubscription*)
 // so the overlay has one render path, and irc.js dedups source-blind when a
 // channel happens to have both transports.
-const _kpEventStats = { subs: 0, gifts: 0, pins: 0, kicks: 0, raids: 0, polls: 0, dropped: 0 }
+const _kpEventStats = { subs: 0, gifts: 0, pins: 0, kicks: 0, raids: 0, polls: 0, dropped: 0, unknown: 0 }
 function _kpEventParse(d) {
   try {
     return typeof d.data === 'string' ? JSON.parse(d.data) : d.data

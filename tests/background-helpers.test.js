@@ -31,7 +31,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { encodeTicket } from '../src/lib/emote-ticket.js'
 import { bgSource } from './bg-src.js'
-import { TICKET_LIB } from './helpers/ticket-lib.js'
+import { KICK_WIRE_LIB, TICKET_LIB } from './helpers/ticket-lib.js'
 
 const BG_SRC = bgSource()
 
@@ -720,7 +720,7 @@ describe('kpModeChanges', () => {
 // fetchRecentArchiveRows below for the fail-soft fetch wrapper.
 
 const { mapRecentArchiveRow, mergeRecentArchiveRows } = new Function(
-  `${TICKET_LIB}\n${extractConstLine('ARCHIVE_FP_BUCKET_MS')}\n${extractFn('archiveFpAt')}\n${extractFn('mapRecentArchiveRow')}\n${extractFn('mergeRecentArchiveRows')}\nreturn { mapRecentArchiveRow, mergeRecentArchiveRows }`,
+  `${TICKET_LIB}\n${KICK_WIRE_LIB}\n${extractConstLine('ARCHIVE_FP_BUCKET_MS')}\n${extractFn('archiveFpAt')}\n${extractFn('mapRecentArchiveRow')}\n${extractFn('mergeRecentArchiveRows')}\nreturn { mapRecentArchiveRow, mergeRecentArchiveRows }`,
 )()
 
 describe('mapRecentArchiveRow', () => {

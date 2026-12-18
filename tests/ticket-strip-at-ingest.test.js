@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { encodeTicket, ticketId, withTicket } from '../src/lib/emote-ticket.js'
 import { parseIrcLine } from '../src/multichat/irc.js'
 import { _tapToMsg } from '../src/multichat/native-tap.js'
-import { TICKET_LIB } from './helpers/ticket-lib.js'
+import { KICK_WIRE_LIB, TICKET_LIB } from './helpers/ticket-lib.js'
 
 const SRC = join(import.meta.dir, '..', 'src')
 const read = (...p) => readFileSync(join(SRC, ...p), 'utf8')
@@ -135,9 +135,18 @@ describe('kick (irc.js ingestChatPayload)', () => {
       _appendToBg() {},
       emit() {},
     }
-    new Function('stripWireMarks', 'ticketId', 'liveOrd', 'addUsername', 'setKnownColor', `return function ${method}`)(
+    new Function(
+      'stripWireMarks',
+      'ticketId',
+      'kickBadgeString',
+      'liveOrd',
+      'addUsername',
+      'setKnownColor',
+      `return function ${method}`,
+    )(
       (s) => new Function(`${TICKET_LIB}\nreturn stripWireMarks`)()(s),
       ticketId,
+      new Function(`${KICK_WIRE_LIB}\nreturn kickBadgeString`)(),
       () => 0,
       () => {},
       () => {},

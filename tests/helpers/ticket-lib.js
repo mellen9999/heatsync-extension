@@ -7,9 +7,11 @@ import { join } from 'node:path'
 
 const lib = (file) =>
   readFileSync(join(import.meta.dir, '..', '..', 'src', 'lib', file), 'utf8')
-    .replace(/^export\s+(const|function)\s+/gm, '$1 ')
+    .replace(/^export\s+/gm, '')
     .replace(/^import\s*\{[\s\S]*?\}\s*from\s*['"]\.\.?\/[^'"]+['"];?\s*$/gm, '')
 
 /** src/lib/emote-cw.js, exports stripped */
 export const CW_LIB = lib('emote-cw.js')
 export const TICKET_LIB = `${CW_LIB}\n${lib('emote-ticket.js')}`
+/** src/lib/kick-send-wire.js, exports stripped: the kick badge string the worker's parts read from scope */
+export const KICK_WIRE_LIB = lib('kick-send-wire.js')

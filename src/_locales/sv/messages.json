@@ -2146,7 +2146,7 @@
     "message": "använd: /r <message>"
   },
   "mc_input_usage_timeout": {
-    "message": "använd: /timeout <user> [seconds] [reason]"
+    "message": "använd: /timeout <user> [10m|2h|1d] [reason]"
   },
   "mc_input_usage_unban": {
     "message": "använd: /unban <user>"

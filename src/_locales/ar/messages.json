@@ -2146,7 +2146,7 @@
     "message": "الاستخدام: /r <الرسالة>"
   },
   "mc_input_usage_timeout": {
-    "message": "الاستخدام: /timeout <user> [ثوانٍ] [السبب]"
+    "message": "الاستخدام: /timeout <user> [10m|2h|1d] [السبب]"
   },
   "mc_input_usage_unban": {
     "message": "الاستخدام: /unban <user>"

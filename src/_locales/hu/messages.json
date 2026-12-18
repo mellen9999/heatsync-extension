@@ -2146,7 +2146,7 @@
     "message": "használat: /r <üzenet>"
   },
   "mc_input_usage_timeout": {
-    "message": "használat: /timeout <felhasználó> [másodperc] [ok]"
+    "message": "használat: /timeout <felhasználó> [10m|2h|1d] [ok]"
   },
   "mc_input_usage_unban": {
     "message": "használat: /unban <felhasználó>"

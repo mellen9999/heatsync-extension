@@ -2146,7 +2146,7 @@
     "message": "שימוש: /r <הודעה>"
   },
   "mc_input_usage_timeout": {
-    "message": "שימוש: /timeout <משתמש> [שניות] [סיבה]"
+    "message": "שימוש: /timeout <משתמש> [10m|2h|1d] [סיבה]"
   },
   "mc_input_usage_unban": {
     "message": "שימוש: /unban <משתמש>"

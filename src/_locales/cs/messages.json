@@ -2146,7 +2146,7 @@
     "message": "použití: /r <zpráva>"
   },
   "mc_input_usage_timeout": {
-    "message": "použití: /timeout <user> [sekundy] [důvod]"
+    "message": "použití: /timeout <user> [10m|2h|1d] [důvod]"
   },
   "mc_input_usage_unban": {
     "message": "použití: /unban <user>"

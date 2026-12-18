@@ -2146,7 +2146,7 @@
     "message": "cara pakai: /r <pesan>"
   },
   "mc_input_usage_timeout": {
-    "message": "cara pakai: /timeout <pengguna> [detik] [alasan]"
+    "message": "cara pakai: /timeout <pengguna> [10m|2h|1d] [alasan]"
   },
   "mc_input_usage_unban": {
     "message": "cara pakai: /unban <pengguna>"

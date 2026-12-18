@@ -2146,7 +2146,7 @@
     "message": "paggamit: /r <message>"
   },
   "mc_input_usage_timeout": {
-    "message": "paggamit: /timeout <user> [seconds] [reason]"
+    "message": "paggamit: /timeout <user> [10m|2h|1d] [reason]"
   },
   "mc_input_usage_unban": {
     "message": "paggamit: /unban <user>"

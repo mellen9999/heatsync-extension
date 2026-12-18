@@ -2146,7 +2146,7 @@
     "message": "χρήση: /r <μήνυμα>"
   },
   "mc_input_usage_timeout": {
-    "message": "χρήση: /timeout <χρήστης> [δευτερόλεπτα] [λόγος]"
+    "message": "χρήση: /timeout <χρήστης> [10m|2h|1d] [λόγος]"
   },
   "mc_input_usage_unban": {
     "message": "χρήση: /unban <χρήστης>"

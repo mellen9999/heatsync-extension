@@ -2146,7 +2146,7 @@
     "message": "как пользоваться: /r <message>"
   },
   "mc_input_usage_timeout": {
-    "message": "как пользоваться: /timeout <user> [секунды] [причина]"
+    "message": "как пользоваться: /timeout <user> [10m|2h|1d] [причина]"
   },
   "mc_input_usage_unban": {
     "message": "как пользоваться: /unban <user>"

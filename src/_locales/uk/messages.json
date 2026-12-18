@@ -2146,7 +2146,7 @@
     "message": "використання: /r <message>"
   },
   "mc_input_usage_timeout": {
-    "message": "використання: /timeout <user> [seconds] [reason]"
+    "message": "використання: /timeout <user> [10m|2h|1d] [reason]"
   },
   "mc_input_usage_unban": {
     "message": "використання: /unban <user>"

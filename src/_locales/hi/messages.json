@@ -2146,7 +2146,7 @@
     "message": "उपयोग: /r <मैसेज>"
   },
   "mc_input_usage_timeout": {
-    "message": "उपयोग: /timeout <यूज़र> [सेकंड] [कारण]"
+    "message": "उपयोग: /timeout <यूज़र> [10m|2h|1d] [कारण]"
   },
   "mc_input_usage_unban": {
     "message": "उपयोग: /unban <यूज़र>"

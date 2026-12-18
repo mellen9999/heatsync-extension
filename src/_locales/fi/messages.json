@@ -2146,7 +2146,7 @@
     "message": "käyttö: /r <viesti>"
   },
   "mc_input_usage_timeout": {
-    "message": "käyttö: /timeout <käyttäjä> [sekuntia] [syy]"
+    "message": "käyttö: /timeout <käyttäjä> [10m|2h|1d] [syy]"
   },
   "mc_input_usage_unban": {
     "message": "käyttö: /unban <käyttäjä>"

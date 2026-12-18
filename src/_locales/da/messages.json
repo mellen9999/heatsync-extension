@@ -2146,7 +2146,7 @@
     "message": "brug: /r <besked>"
   },
   "mc_input_usage_timeout": {
-    "message": "brug: /timeout <user> [sekunder] [årsag]"
+    "message": "brug: /timeout <user> [10m|2h|1d] [årsag]"
   },
   "mc_input_usage_unban": {
     "message": "brug: /unban <user>"

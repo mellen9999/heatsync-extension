@@ -19,6 +19,11 @@ export function explainKickMod(status) {
   return ''
 }
 
+// kick takes a timeout of at most 7 days (minutes). Refused whole, not shortened: a mod who typed 14d must
+// not get 7d and a green toast. The words are the ones the site's server answers with.
+export const KICK_MAX_TIMEOUT_MIN = 10080
+export const KICK_TIMEOUT_CAP_WORDS = 'kick timeouts max out at 7 days'
+
 // The only web.kick.com routes a mod call may reach: the host, the numeric channel
 // id, and one of three chat routes. Nothing the page or the caller hands over
 // widens it.
@@ -67,6 +72,9 @@ export function kickModRequest(message) {
   let method
   /** @type {Record<string, any> | null} */
   let body = null
+  if (message.action === 'timeout' && Math.floor(Number(message.durationMin) || 0) > KICK_MAX_TIMEOUT_MIN) {
+    return { error: KICK_TIMEOUT_CAP_WORDS }
+  }
   if (message.action === 'ban' || message.action === 'timeout') {
     url = `https://kick.com/api/v2/channels/${slug}/bans`
     method = 'POST'
@@ -105,25 +113,18 @@ export function kickModRequest(message) {
 /**
  * kick's answer to a mod call, as the result every caller reads. A web route
  * carries its data; the rest is ok or the plain-english reason, always with the
- * status (never the raw body beyond a short tail on an unmapped one).
+ * status (never kick's raw body).
  * @param {{ok: boolean, status: number, json: () => Promise<any>, text: () => Promise<string>}} r
  * @param {boolean} web
  */
 export async function kickModAnswer(r, web) {
-  if (web) {
-    if (r.ok) {
-      const data = await r.json().catch(() => null)
-      return { ok: true, data: data?.data ?? data ?? {} }
-    }
-    return { ok: false, status: r.status, error: explainKickMod(r.status) || `kick refused it (${r.status})` }
+  if (web && r.ok) {
+    const data = await r.json().catch(() => null)
+    return { ok: true, data: data?.data ?? data ?? {} }
   }
-  if (r.ok || r.status === 204) return { ok: true }
-  const raw = await r.text().catch(() => '')
-  return {
-    ok: false,
-    status: r.status,
-    error: explainKickMod(r.status) || `${r.status}: ${String(raw).slice(0, 160)}`,
-  }
+  if (!web && (r.ok || r.status === 204)) return { ok: true }
+  // never kick's raw body: a mapped status says what to do, any other says kick refused it, and which status
+  return { ok: false, status: r.status, error: explainKickMod(r.status) || `kick refused it (${r.status})` }
 }
 
 /**

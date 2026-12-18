@@ -163,7 +163,7 @@ describe('kick mod: never a window, never a second call', () => {
 
   for (const [status, text] of [
     [429, 'kick rate limited — wait a moment'],
-    [400, '400: {"message":"bad"}'],
+    [400, 'kick refused it (400)'],
     [404, 'user or message not found on kick'],
     [502, 'kick server error (502)'],
   ]) {

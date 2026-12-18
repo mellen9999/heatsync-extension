@@ -31,6 +31,7 @@ function page(html, boxes) {
     'innerWidth',
     'getComputedStyle',
     'hsReportOnce',
+    'hsQueryAll',
     `let theatreMode = false\n${BODY}\nreturn hostTopBarBottom`,
   )(
     win.document,
@@ -38,6 +39,7 @@ function page(html, boxes) {
     1600,
     (e) => e.style,
     () => {},
+    (_n, sel) => win.document.querySelectorAll(sel),
   )
 }
 
@@ -89,7 +91,9 @@ test('the bar still counts when a full-height box sits ahead of it', () => {
 
 test('kick theatre: its bar is gone, so no 60px is held back for it', () => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'chat-position.js'), 'utf8')
-  expect(src).toContain('const navH = theatreMode ? 0 : hostTopBarBottom(\'nav, [class*="navbar"]\') || 60')
+  expect(src).toContain(
+    "const navH = theatreMode ? 0 : hostTopBarBottom('nav, [class*=\"navbar\"]', 'kick:top-bar') || 60",
+  )
 })
 
 test('a layer no click lands on, or a hidden one, is not the bar: the bar under it counts', () => {

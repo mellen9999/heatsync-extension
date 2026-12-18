@@ -58,6 +58,7 @@ function kick(html, boxes) {
     'hsQuery',
     'cleanup',
     'hsReportOnce',
+    'hsQueryAll',
     `const isKick = true\nlet theatreMode = false\nlet _kickTopNavObs = null\nlet _kickTopNavH = 60\nlet _hostMeasuredOff = false\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
   )(
     win.document,
@@ -68,6 +69,7 @@ function kick(html, boxes) {
     (_name, sel) => win.document.querySelector(sel),
     { trackObserver() {} },
     () => {},
+    (_name, sel) => win.document.querySelectorAll(sel),
   )
   const top = () => win.document.documentElement.style.getPropertyValue('--hs-kick-topnav-h')
   return { ...api, top, watched }

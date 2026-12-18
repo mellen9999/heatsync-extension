@@ -176,12 +176,12 @@ function watchKickViewportClamp() {
   }
   window.addEventListener('resize', onResize, { signal: mcSignal })
 
-  if (hsQuery('kick:injected-channel-player', '#injected-channel-player')) {
+  if (hsQuery('kick:injected-channel-player', '#injected-channel-player', undefined, kickPlayerSane)) {
     // Player already mounted — apply now (early init call missed it).
     applyPlatformPositionOverrides()
   } else if (!_kickPlayerMountObs) {
     _kickPlayerMountObs = new MutationObserver(() => {
-      if (hsQuery('kick:injected-channel-player', '#injected-channel-player')) {
+      if (hsQuery('kick:injected-channel-player', '#injected-channel-player', undefined, kickPlayerSane)) {
         _kickPlayerMountObs.disconnect()
         _kickPlayerMountObs = null
         applyPlatformPositionOverrides()
@@ -231,7 +231,7 @@ function watchKickMainWidth(main) {
 const KICK_TOP_BAR = 'nav, [class*="navbar"]'
 function updateKickTopNavHeight() {
   if (!isKick) return
-  const h = hostTopBarBottom(KICK_TOP_BAR) || 60
+  const h = hostTopBarBottom(KICK_TOP_BAR, 'kick:top-bar') || 60
   if (h === _kickTopNavH) return
   _kickTopNavH = h
   if (_hostMeasuredOff) return
@@ -247,7 +247,7 @@ function setupKickTopNavObserver() {
     } catch (_) {}
     _kickTopNavObs = null
   }
-  const nav = hostTopBar(KICK_TOP_BAR)
+  const nav = hostTopBar(KICK_TOP_BAR, 'kick:top-bar')
   if (nav && typeof ResizeObserver !== 'undefined') {
     _kickTopNavObs = new ResizeObserver(() => updateKickTopNavHeight())
     _kickTopNavObs.observe(nav)
@@ -316,8 +316,26 @@ function kickPageHidden(el) {
   return false
 }
 function kickChatroom() {
-  for (const r of document.querySelectorAll('#channel-chatroom')) if (!kickPageHidden(r.parentElement)) return r
-  return null
+  let found = null
+  for (const r of document.querySelectorAll('#channel-chatroom'))
+    if (!kickPageHidden(r.parentElement)) {
+      found = r
+      break
+    }
+  return hsCheck('kick:chatroom', found, kickChatroomSane, '#channel-chatroom')
+}
+// What the named kick reads must be, when they are drawn (hsCheck says so once when they are not).
+// The chat column is a column: at a desktop width, a node most of the window wide is a page wrapper that took
+// its name (kick's narrow layout may well give the chat the whole width).
+function kickChatroomSane(_el, r) {
+  return (
+    !r.width ||
+    (r.width >= 150 && (innerWidth < 1000 || r.width <= innerWidth * 0.6) && r.height >= 100 && r.height <= innerHeight)
+  )
+}
+// The player is a picture, at least thumbnail size and inside the window; the 200px floor is ours.
+function kickPlayerSane(_el, r) {
+  return !r.width || (r.width >= 160 && r.height >= 90 && r.width <= innerWidth && r.height <= innerHeight)
 }
 /** kickChatroom, else any shown node whose id names a chatroom (older kick markup). */
 function kickChatroomLoose() {

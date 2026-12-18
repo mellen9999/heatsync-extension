@@ -216,8 +216,8 @@ function hostSize(name, kind, v, fallback) {
  * full-height wrapper with "navbar" in its class list at top 0, and reading that one as the bar
  * sized the player into the 200px floor. 0 when the bar is hidden (fullscreen).
  */
-function hostTopBarBottom(sel) {
-  const bar = hostTopBar(sel)
+function hostTopBarBottom(sel, name) {
+  const bar = hostTopBar(sel, name)
   return bar ? Math.round(bar.getBoundingClientRect().bottom) : 0
 }
 /**
@@ -226,9 +226,10 @@ function hostTopBarBottom(sel) {
  * and ahead of it in the page, and reading that one started the panel 36px under the bar.
  * When something matched and none of it was bar-sized, that is said once in the error ring.
  */
-function hostTopBar(sel) {
+function hostTopBar(sel, name) {
   let tooBig = null
-  for (const e of document.querySelectorAll(sel)) {
+  // a name makes the selector one that reports itself when it stops matching (diag.js)
+  for (const e of name ? hsQueryAll(name, sel) : document.querySelectorAll(sel)) {
     const r = e.getBoundingClientRect()
     if (r.height <= 0 || r.top >= 1) continue
     if (!hostSizeSane('bar', r.bottom)) {
@@ -893,7 +894,12 @@ function applyPlatformPositionOverrides() {
     // player wrapper + injected container. Don't touch <main> — that's
     // the entire content column.
     // the player on screen: kick keeps the pages it left in-page, each with its own player, hidden
-    const injected = [...document.querySelectorAll('#injected-channel-player')].find((e) => !kickPageHidden(e))
+    const injected = hsCheck(
+      'kick:injected-channel-player',
+      [...document.querySelectorAll('#injected-channel-player')].find((e) => !kickPageHidden(e)),
+      kickPlayerSane,
+      '#injected-channel-player',
+    )
     const playerWrap = injected?.parentElement // div.bg-black, immediate player box
     const kickPlayerEls = [playerWrap, injected].filter(Boolean)
     const KICK_PLAYER_GEOM = ['width', 'height', 'max-width', 'max-height', 'min-height', 'aspect-ratio']
@@ -911,7 +917,7 @@ function applyPlatformPositionOverrides() {
     }
     if (chatPosition === 'top' || chatPosition === 'bottom' || chatPosition === 'left' || chatPosition === 'right') {
       // theatre takes kick's bar away (its box is 0 tall there): no 60px fallback for a bar that is gone
-      const navH = theatreMode ? 0 : hostTopBarBottom('nav, [class*="navbar"]') || 60
+      const navH = theatreMode ? 0 : hostTopBarBottom('nav, [class*="navbar"]', 'kick:top-bar') || 60
       // Kick reserves space for its left sidebar (~56px) inside main's flex
       // parent — when the sidebar is present, the freed video area is
       // innerWidth - chatWidth - sidebar. Use the live measurement (not a
@@ -924,7 +930,7 @@ function applyPlatformPositionOverrides() {
       // sized the player 256px past main, and main's overflow:hidden cut the
       // stream's right side off. We never size main itself, so this can't
       // feed back into its own measurement.
-      const kickMain = injected?.closest('main')
+      const kickMain = injected ? hsCheck('kick:main', injected.closest('main'), undefined, 'main') : null
       const mainW = kickMain ? hostSize('kick:main', 'col', Math.round(kickMain.getBoundingClientRect().width), 0) : 0
       watchKickMainWidth(kickMain)
       let availH, availW

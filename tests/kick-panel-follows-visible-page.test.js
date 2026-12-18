@@ -31,9 +31,14 @@ function kickPage(newPage = '<div id="channel-chatroom"></div>') {
   const api = new Function(
     'document',
     'updateKickNoChannelClass',
-    `${['kickPageHidden', 'kickChatroom', 'kickChatroomLoose', 'rehomeKickPanel'].map(fn).join('\n')}
+    'hsCheck',
+    `${['kickPageHidden', 'kickChatroom', 'kickChatroomSane', 'kickChatroomLoose', 'rehomeKickPanel'].map(fn).join('\n')}
      return { kickChatroom, kickChatroomLoose, rehomeKickPanel }`,
-  )(document, () => calls.push('class'))
+  )(
+    document,
+    () => calls.push('class'),
+    (_name, el) => el,
+  )
   const hideOld = () => document.getElementById('old').setAttribute('style', 'display: none !important;')
   const where = () => {
     const c = document.getElementById('hs-mc-container')

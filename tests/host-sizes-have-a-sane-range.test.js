@@ -52,6 +52,7 @@ function page(html, boxes, size = [1600, 900]) {
     'getComputedStyle',
     'hsQuery',
     'hsReportOnce',
+    'hsQueryAll',
     `const isKick = true, hostPlatform = 'twitch', theatreMode = false, chatPosition = 'right', TWITCH_SIDE_NAV_WIDTH = 50, TWITCH_TOP_NAV_HEIGHT = 50
 let _hostMeasuredOff = false, _kickTopNavH = 60, _twitchSideNavW = 50, _twitchTopNavH = 50
 const applyPlatformPositionOverrides = () => {}
@@ -64,6 +65,7 @@ return { hostSizeSane, hostSize, hostTopBarBottom, getKickSidebarWidth, updateKi
     (e) => e.style,
     (_n, sel) => q(Array.isArray(sel) ? sel.join(',') : sel),
     (key, msg) => reports.push([key, msg]),
+    (_n, sel) => win.document.querySelectorAll(sel),
   )
   const v = (name) => win.document.documentElement.style.getPropertyValue(name)
   return { ...api, reports, v }

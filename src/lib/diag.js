@@ -27,7 +27,7 @@ const MISS_STREAK = 10
 // 10 queries inside one animation frame during a re-render is not rot.
 const MISS_MS = 30000
 
-/** @type {Map<string, {hits:number, misses:number, streak:number, lastHitAt:number, path:string, reported:boolean}>} */
+/** @type {Map<string, {hits:number, misses:number, streak:number, lastHitAt:number, path:string, reported:boolean, judgedAt?:number}>} */
 const _watch = new Map()
 /** @type {Map<string, number>} */
 const _swallowed = new Map()
@@ -126,16 +126,83 @@ function _miss(name, selectors) {
   )
 }
 
+// A matched node is judged at most this often per name: the judgement reads a box, and a named site
+// can be asked for many times a second.
+const JUDGE_MS = 5000
+
+/**
+ * Whether a node a named site found is believable. `sane` is a predicate (el, rect) → boolean, or
+ * {w:[min,max], h:[min,max]} (either may be left out), which only judges a node that is drawn: a node
+ * with no box at all is hidden, and hidden is not wrong.
+ * @param {((el: Element, r: {left:number, top:number, width:number, height:number}) => boolean)|{w?:number[], h?:number[]}} sane
+ * @param {Element} el
+ */
+function _isSane(sane, el) {
+  const r = el.getBoundingClientRect()
+  if (typeof sane === 'function') return !!sane(el, r)
+  if (!r.width && !r.height) return true
+  const [wMin, wMax] = sane.w || [0, Infinity]
+  const [hMin, hMax] = sane.h || [0, Infinity]
+  return r.width >= wMin && r.width <= wMax && r.height >= hMin && r.height <= hMax
+}
+
+/** Says, once per name, that a named site matched something that is not what it names. */
+function _insane(name, el, desc) {
+  let box = ''
+  try {
+    const r = el.getBoundingClientRect()
+    box = [r.left, r.top, r.width, r.height].map(Math.round).join(',')
+  } catch (_) {}
+  const sel = Array.isArray(desc) ? desc.join(' | ') : String(desc || '')
+  const what = `${String(el.tagName || '').toLowerCase()}${el.id ? `#${el.id}` : ''}`
+  hsReportOnce(
+    `insane:${name}`,
+    `[heatsync] selector matched but is not sane: ${name} matched ${what} box=[${box}] window=${window.innerWidth}x${window.innerHeight} — ${sel.slice(0, 200)}`,
+    `selector-insane:${name}`,
+  )
+}
+
+/**
+ * Record what a named site found, however it found it (a filter on top of the selector, a closest()).
+ * A node: counts as a hit, and when `sane` says it is not what the name stands for, says so once. No node:
+ * counts as a miss, which reports a selector that matched on this page and stopped. Returns `el`.
+ * @param {string} name
+ * @param {Element|null|undefined} el
+ * @param {Parameters<typeof _isSane>[0]|undefined} [sane]
+ * @param {string|string[]} [desc] what to show in the report
+ * @returns {Element|null}
+ */
+function hsCheck(name, el, sane, desc) {
+  try {
+    if (!el) {
+      _miss(name, desc || name)
+      return null
+    }
+    _hit(name)
+    if (sane) {
+      const s = _state(name)
+      const now = Date.now()
+      if (!s.judgedAt || now - s.judgedAt >= JUDGE_MS) {
+        s.judgedAt = now
+        if (!_isSane(sane, el)) _insane(name, el, desc || name)
+      }
+    }
+  } catch (_) {}
+  return el || null
+}
+
 /**
  * querySelector with a name, so a selector that rots reports itself.
  * Accepts a single selector or an ordered fallback array (same contract as
- * qsArray in src/lib/utils.js — first match wins).
+ * qsArray in src/lib/utils.js — first match wins). `sane`, when given, also
+ * reports a match that is the wrong thing (see hsCheck); the node is returned either way.
  * @param {string} name stable identifier for this query site, e.g. 'TWITCH_CHAT_SHELL'
  * @param {string|string[]} selectors
  * @param {ParentNode} [root]
+ * @param {Parameters<typeof _isSane>[0]} [sane]
  * @returns {Element|null}
  */
-function hsQuery(name, selectors, root) {
+function hsQuery(name, selectors, root, sane) {
   const scope = root || (typeof document !== 'undefined' ? document : null)
   if (!scope) return null
   let el = null
@@ -151,11 +218,7 @@ function hsQuery(name, selectors, root) {
   } catch (_) {
     return null
   }
-  try {
-    if (el) _hit(name)
-    else _miss(name, selectors)
-  } catch (_) {}
-  return el
+  return hsCheck(name, el, sane, selectors)
 }
 
 /**
@@ -353,6 +416,7 @@ try {
 export {
   CSP_MAX_REPORTS,
   diagSnapshot,
+  hsCheck,
   hsQuery,
   hsQueryAll,
   hsReportOnce,

@@ -35,6 +35,15 @@ function feedOnBookmarkPush(msg) {
   return true
 }
 
+// Opening a thread counts one heat click for its post, as heatsync.org does (thread-manager.js). The server
+// takes it from a signed-in reader only and refuses your own post, so neither is sent. Fire and forget.
+function feedHeatClick(op) {
+  const id = op?.base36_id
+  if (!hsAuthToken || typeof id !== 'string' || !/^[0-9a-z]{1,12}$/i.test(id) || isOwnFeedPost(op)) return false
+  apiFetch(`/api/heat/click/${encodeURIComponent(id)}`, { method: 'POST' })
+  return true
+}
+
 function feedVoteOptimistic(m) {
   const snap = { user_vote: m.user_vote ?? null, vote_score: Number(m.vote_score) || 0 }
   const on = snap.user_vote !== 1

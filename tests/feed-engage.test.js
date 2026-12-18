@@ -45,7 +45,7 @@ function load({ auth = true, replies = () => ({ ok: true, data: {} }), copies = 
   Object.assign(g, needsAccountGlobals(g.showToast, g.t, auth))
   const exported = new Function(
     ...Object.keys(g),
-    `${SRC}\nreturn { feedBookmarks, feedBookmarkSet, feedVoteOptimistic, feedVoteReconcile, feedVoteRollback, feedReactionApply, feedBookmarkUnknown, feedBookmarksLoad, feedBookmarkToggle, feedUpvote, feedReactionToggle, feedReactionsHtml, feedUpvoteHtml }`,
+    `${SRC}\nreturn { feedBookmarks, feedBookmarkSet, feedVoteOptimistic, feedVoteReconcile, feedVoteRollback, feedReactionApply, feedBookmarkUnknown, feedBookmarksLoad, feedBookmarkToggle, feedUpvote, feedReactionToggle, feedReactionsHtml, feedUpvoteHtml, feedHeatClick }`,
   )(...Object.values(g))
   return { ...exported, calls, toasts, store: g.api.storage.local }
 }
@@ -297,5 +297,29 @@ describe('vote across cached copies', () => {
       globalThis.setTimeout = real
       globalThis.cleanup = realCleanup
     }
+  })
+})
+
+describe("opening a thread counts one heat click (the site's thread-manager rule)", () => {
+  test('signed in, a post that is not yours: one POST to the heat route', () => {
+    const a = load()
+    expect(a.feedHeatClick({ base36_id: '0000ab' })).toBe(true)
+    expect(a.calls).toEqual([{ path: '/api/heat/click/0000ab', method: 'POST', body: undefined }])
+  })
+  test('signed out, or your own post, or an id that is not one: nothing is sent', () => {
+    const out = load({ auth: false })
+    expect(out.feedHeatClick({ base36_id: '0000ab' })).toBe(false)
+    const a = load()
+    expect(a.feedHeatClick({ base36_id: '0000ab', own: true })).toBe(false)
+    for (const bad of ['', '../x', 'a/b', 'x'.repeat(13), null, 5])
+      expect(a.feedHeatClick({ base36_id: bad })).toBe(false)
+    expect(a.feedHeatClick(null)).toBe(false)
+    expect([...out.calls, ...a.calls]).toEqual([])
+  })
+  test('openThread sends it once, after a reroot has returned', () => {
+    const src = readFileSync(join(ROOT, 'src', 'multichat', 'social.js'), 'utf8')
+    const open = src.slice(src.indexOf('async function openThread('), src.indexOf('function closeThread()'))
+    expect(open.match(/feedHeatClick\(/g)).toHaveLength(1)
+    expect(open.indexOf('openThread(original.reply_to')).toBeLessThan(open.indexOf('feedHeatClick('))
   })
 })

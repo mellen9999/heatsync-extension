@@ -2848,6 +2848,7 @@ async function openThread(msgId, highlightId) {
     }
     _absolutizeThreadMedia(original)
     thread.op = original
+    feedHeatClick(original) // once per open: a reroot above returned before this
     // /api/thread pages newest-first; the view reads top-down chronological.
     thread.replies = (resp.data.replies || []).slice().reverse()
     for (const r of thread.replies) _absolutizeThreadMedia(r)

@@ -509,6 +509,15 @@ export const SLASH_SECTIONS = [
   },
 ]
 
+/**
+ * What makes a line a command: a slash, a word (letters, digits, `_`, or a lone `?`), then white space or the
+ * end of the line. A slash after the word ends it as text, so "/r/commandline" is a line about a subreddit,
+ * not "/r" with "/commandline" for the one who whispered you last. Group 1 the word, group 2 the rest.
+ * The web client keeps the same pattern as a literal (its composer reads it before this file loads) and a
+ * test pins the two together.
+ */
+export const SLASH_LINE_RE = /^\/(\w+|\?)(?:\s+([\s\S]*))?$/
+
 /** Commands safe to advertise on a given surface. */
 export function slashCommandsFor(surface) {
   return SLASH_REGISTRY.filter((c) => !c.hidden && (c.on === 'both' || c.on === surface))

@@ -6767,9 +6767,9 @@ async function runSlashCommandWithReceipt(text, execute) {
 // the wrong scope. Returns null for non-commands and explicit pass-through.
 function resolveSlashCmd(text) {
   // [\s\S], not `.`: a pasted multi-line post is one command, not an orphan slash.
-  const parts = text.match(/^\/(\w+|\?)\s*([\s\S]*)$/)
+  const parts = text.match(SLASH_LINE_RE)
   if (!parts) return null
-  let [, cmd, rest] = parts
+  let [, cmd, rest = ''] = parts
   cmd = cmd.toLowerCase()
   // /emoteonlyoff, /subscribersoff, /uniquechatoff, /slowoff, /followersoff —
   // twitch's old spelling of "<mode> off"

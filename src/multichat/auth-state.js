@@ -22,6 +22,7 @@ function hsAuthRead(data) {
 function hsMergeDeviceData() {
   savedLocalMerge()
   hsFollowDeviceMerge()
+  hsTagFollowDeviceMerge()
 }
 
 // An account action asked of someone who is not signed in. Signed out is a supported way to use the

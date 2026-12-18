@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "כתוב משהו עליו"
+  },
+  "mc_tag_follow_aria": {
+    "message": "עקוב אחרי #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "הפסק לעקוב אחרי #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -3220,6 +3220,7 @@ async function fetchDiscover() {
     apiFetch('/api/tags/trending'),
     apiFetch('/api/profiles/trending'),
     apiFetch('/api/messages?sort=time&limit=40').catch(() => null),
+    hsTagFollowsLoad().catch(() => false), // the follow buttons on the tags say which are followed
   ])
   if (!tagsResp.ok && !profilesResp.ok) return false
 
@@ -3794,7 +3795,14 @@ function renderDiscoverTab() {
           c.textContent = formatDiscoverCount(count)
           chip.appendChild(c)
         }
-        chips.appendChild(chip)
+        if (!HS_TAG_RE.test(name.toLowerCase())) {
+          chips.appendChild(chip)
+          continue
+        }
+        const pair = document.createElement('span')
+        pair.className = 'hs-discover-tag'
+        pair.append(chip, hsTagFollowButton(name))
+        chips.appendChild(pair)
       }
       body.appendChild(chips)
     }

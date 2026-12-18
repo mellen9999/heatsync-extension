@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "írj hozzá valamit"
+  },
+  "mc_tag_follow_aria": {
+    "message": "#$NAME$ követése",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "#$NAME$ követésének megszüntetése",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

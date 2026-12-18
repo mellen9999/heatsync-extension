@@ -8410,5 +8410,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "say something about it"
+  },
+  "mc_tag_follow_aria": {
+    "message": "follow #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "unfollow #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

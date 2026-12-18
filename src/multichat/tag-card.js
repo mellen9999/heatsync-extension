@@ -101,7 +101,7 @@ function setupTagCardHandlers() {
 
   async function show(target, tag) {
     const mine = ctl
-    const model = await fetchTagCard(tag, mine?.signal)
+    const model = await hsTagCardLocalYou(await fetchTagCard(tag, mine?.signal))
     if (!model || ctl !== mine || hovered !== target || !document.contains(target)) return
     const tooltip = ensureUserTooltip()
     hsAppendLastIfNeeded(tooltip)

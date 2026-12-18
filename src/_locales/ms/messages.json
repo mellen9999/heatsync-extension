@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "tulis sesuatu mengenainya"
+  },
+  "mc_tag_follow_aria": {
+    "message": "ikut #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "berhenti ikut #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

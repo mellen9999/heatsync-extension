@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "พูดอะไรเกี่ยวกับโพสต์นี้หน่อย"
+  },
+  "mc_tag_follow_aria": {
+    "message": "ติดตาม #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "เลิกติดตาม #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

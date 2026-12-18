@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "πες κάτι γι’ αυτό"
+  },
+  "mc_tag_follow_aria": {
+    "message": "ακολούθησε το #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "κατάργηση ακολούθησης του #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -910,6 +910,23 @@
       white-space: nowrap;
     }
     .hs-discover-chip:hover { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); }
+    .hs-discover-tag { display: inline-flex; }
+    .hs-discover-tag-follow {
+      margin: 0 0 0 -1px;
+      padding: 1px 6px;
+      background: transparent;
+      border: 1px solid var(--hs-muted);
+      color: var(--hs-muted);
+      font: inherit;
+      font-size: 13px;
+      line-height: 19px;
+      border-radius: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hs-discover-tag-follow:hover,
+    .hs-discover-tag-follow.on { background: var(--hs-fg); color: var(--hs-bg); border-color: var(--hs-fg); }
+    .hs-discover-tag-follow:disabled { cursor: default; }
     .hs-discover-profile-row {
       display: flex;
       align-items: center;

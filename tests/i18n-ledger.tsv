@@ -1719,6 +1719,8 @@ mc_tab_whispers	2e6639ba	349c4e4d
 mc_tabmode_fixed	d6753107	fc54b365
 mc_tabmode_hint	ebe1ee39	805b0c39
 mc_tabmode_no_close	e99fb349	099c6d2d
+mc_tag_follow_aria	022e2070	a9eb40b5
+mc_tag_unfollow_aria	0bd67ef7	d462af40
 mc_tagcard_followers	e8f5555c	172ae175
 mc_tagcard_following	9720d998	7c4e1b23
 mc_tagcard_last	63e1d819	723beb55

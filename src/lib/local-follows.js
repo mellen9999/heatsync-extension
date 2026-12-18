@@ -5,6 +5,7 @@
 // Every function takes the storage area, so a tab and the worker share the code and a test can fake it.
 
 const LF_KEY = 'heatsync_local_follows'
+const LF_TAGS_KEY = 'heatsync_local_tags' // the same list shape for followed hashtags ({ id: tag, username: '' }); every function below takes the key last
 const LF_CAP = 200
 const LF_ID = /^[a-zA-Z0-9_-]{1,50}$/
 
@@ -24,23 +25,23 @@ function lfClean(raw) {
 }
 
 /** the list, or [] when storage cannot be read */
-async function lfRead(store) {
+async function lfRead(store, key = LF_KEY) {
   try {
-    return lfClean((await store.get(LF_KEY))?.[LF_KEY])
+    return lfClean((await store.get(key))?.[key])
   } catch (_) {
     return []
   }
 }
 
 /** 'added' | 'have' | 'full' | 'error' */
-async function lfAdd(store, id, username) {
+async function lfAdd(store, id, username, key = LF_KEY) {
   if (!LF_ID.test(String(id))) return 'error'
   try {
-    const list = await lfRead(store)
+    const list = await lfRead(store, key)
     if (list.some((e) => e.id === id)) return 'have'
     if (list.length >= LF_CAP) return 'full'
     list.push({ id, username: String(username || '') })
-    await store.set({ [LF_KEY]: list })
+    await store.set({ [key]: list })
     return 'added'
   } catch (_) {
     return 'error'
@@ -81,11 +82,11 @@ async function lfAddMany(store, entries) {
 }
 
 /** true when the entry is gone (or never was) */
-async function lfRemove(store, id) {
+async function lfRemove(store, id, key = LF_KEY) {
   try {
-    const list = await lfRead(store)
+    const list = await lfRead(store, key)
     const next = list.filter((e) => e.id !== id)
-    if (next.length !== list.length) await store.set({ [LF_KEY]: next })
+    if (next.length !== list.length) await store.set({ [key]: next })
     return true
   } catch (_) {
     return false
@@ -104,15 +105,16 @@ function lfFollowPath(e) {
  * next time, and 429 (or 401: not really signed in) ends the run. The list is re-read after every step, so a
  * follow added meanwhile is never overwritten. Answers how many left the list.
  */
-async function lfMerge(store, post) {
+async function lfMerge(store, post, key = LF_KEY) {
   let moved = 0
-  for (const e of await lfRead(store)) {
+  for (const e of await lfRead(store, key)) {
     let status = 0
     try {
       status = await post(e)
     } catch (_) {}
     if (status === 429 || status === 401) break
-    if ((status === 200 || status === 409 || status === 400 || status === 404) && (await lfRemove(store, e.id))) moved++
+    if ((status === 200 || status === 409 || status === 400 || status === 404) && (await lfRemove(store, e.id, key)))
+      moved++
   }
   return moved
 }

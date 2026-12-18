@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "sag etwas dazu"
+  },
+  "mc_tag_follow_aria": {
+    "message": "#$NAME$ folgen",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "#$NAME$ entfolgen",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

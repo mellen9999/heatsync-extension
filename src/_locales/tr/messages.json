@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "bununla ilgili bir şey söyle"
+  },
+  "mc_tag_follow_aria": {
+    "message": "#$NAME$ etiketini takip et",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "#$NAME$ etiketini takibi bırak",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

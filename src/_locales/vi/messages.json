@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "nói gì đó về bài này"
+  },
+  "mc_tag_follow_aria": {
+    "message": "theo dõi #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "bỏ theo dõi #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

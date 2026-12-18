@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "قل شيئًا عنه"
+  },
+  "mc_tag_follow_aria": {
+    "message": "متابعة #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "إلغاء متابعة #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

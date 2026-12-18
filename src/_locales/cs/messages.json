@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "napiš k tomu něco"
+  },
+  "mc_tag_follow_aria": {
+    "message": "sledovat #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "přestat sledovat #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "magsabi ng kahit ano tungkol dito"
+  },
+  "mc_tag_follow_aria": {
+    "message": "i-follow ang #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "i-unfollow ang #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "한마디 덧붙이세요"
+  },
+  "mc_tag_follow_aria": {
+    "message": "#$NAME$ 팔로우",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "#$NAME$ 팔로우 취소",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

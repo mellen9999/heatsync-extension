@@ -8390,5 +8390,21 @@
   },
   "mc_feed_quote_ph": {
     "message": "說點什麼吧"
+  },
+  "mc_tag_follow_aria": {
+    "message": "追蹤 #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tag_unfollow_aria": {
+    "message": "取消追蹤 #$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

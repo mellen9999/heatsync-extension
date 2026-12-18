@@ -75,7 +75,12 @@ describe('what moved on the page', () => {
 
 describe('a run, said once', () => {
   test('the sentence is cut at 300 characters, on a word, with a mark', () => {
-    const long = { host: 'kick', status: 'fail', ran: 2, counted: [P('panel', `panel ${'word '.repeat(100)}`)] }
+    const long = {
+      host: 'kick',
+      status: 'fail',
+      ran: 2,
+      counted: ['panel', 'top bar', 'rows', 'composer'].map((c) => P(c, `${c} ${'word '.repeat(30)}`)),
+    }
     const r = reasonOf([long, ok('twitch')])
     expect(r.length).toBeLessThanOrEqual(300)
     expect(r.endsWith('…')).toBe(true)

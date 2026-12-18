@@ -10,6 +10,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { describe, type NodeRec, type Skeleton, TOP_BAR } from './landmarks'
+import { plain } from './plain'
 
 export type Moved = { level: 'warning' | 'info'; text: string }
 
@@ -100,11 +101,11 @@ if (import.meta.main) {
   }
   const moved = diffSkeletons(committed, live)
   const age = days(committed.taken)
-  console.log(`### ${live.host}: page vs the committed skeleton (taken ${committed.taken}, ${age} days ago)\n`)
+  console.log(`### ${plain(live.host, 12)}: page vs the committed skeleton (taken ${committed.taken}, ${age} days ago)\n`)
   if (age > 21) console.log(`- warning: the committed skeleton is ${age} days old; refresh it: bun scripts/canary/snapshot.ts\n`)
   if (!moved.length) console.log('nothing moved on the landmarks\n')
   const SHOWN = 25
-  for (const m of moved.slice(0, SHOWN)) console.log(`- ${m.level}: ${m.text}`)
+  for (const m of moved.slice(0, SHOWN)) console.log(`- ${m.level}: ${plain(m.text, 240)}`)
   if (moved.length > SHOWN) console.log(`- … and ${moved.length - SHOWN} more`)
-  for (const m of moved.filter((x) => x.level === 'warning').slice(0, 10)) console.log(`::warning::${m.text.replace(/[\r\n%]/g, ' ')}`)
+  for (const m of moved.filter((x) => x.level === 'warning').slice(0, 10)) console.log(`::warning::${plain(m.text, 240).replace(/%/g, ' ')}`)
 }

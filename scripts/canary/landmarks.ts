@@ -8,6 +8,8 @@
  * file, so a page that fooled a finder once keeps fooling it in the unit suite.
  */
 
+import { plain } from './plain'
+
 export type Host = 'kick' | 'twitch' | 'youtube'
 export type Box = [number, number, number, number]
 
@@ -154,8 +156,8 @@ export function collect(arg: { host: Host; landmarks: { name: string; sel: strin
 
 /** `div.group/main.flex.h-xvh`: what a person can find in the page's source */
 export function describe(n: NodeRec): string {
-  const toks = n.cls.slice(0, 3).map((t) => t.slice(0, 40))
-  return `${n.tag}${n.id ? `#${n.id.slice(0, 30)}` : ''}${toks.length ? `.${toks.join('.')}` : ''}`
+  const toks = n.cls.slice(0, 3).map((t) => plain(t, 40))
+  return `${plain(n.tag, 20)}${n.id ? `#${plain(n.id, 30)}` : ''}${toks.length ? `.${toks.join('.')}` : ''}`
 }
 
 const size = (b: Box) => `${b[2]}x${b[3]}`

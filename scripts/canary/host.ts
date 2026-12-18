@@ -15,8 +15,10 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { launch, liveChannels, liveYtVideo, OUT, panel, rowsFlow, shot, sleep, waitPanel } from '../e2e/lib'
+import { launch, liveChannels, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPanel } from '../e2e/lib'
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
+import { blankChat, chatIsBlank } from './blank'
+import { plain } from './plain'
 import { decide, type Outcome, sentence } from './verdict'
 
 const HOSTS: Host[] = ['kick', 'twitch', 'youtube']
@@ -40,7 +42,7 @@ export async function target(host: Host): Promise<{ url: string } | { why: strin
     const [ch] = await liveChannels(host, 1)
     return { url: host === 'kick' ? `https://kick.com/${ch}` : `https://www.twitch.tv/${ch}` }
   } catch (e) {
-    return { why: `no live page found (${String(e).slice(0, 80)})` }
+    return { why: `no live page found (${plain(e, 80)})` }
   }
 }
 
@@ -76,7 +78,13 @@ export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, 
       }
     }
     if (debug) console.log(JSON.stringify({ host, panel: await panel(p), observed: skeleton.observed, problems }, null, 1))
-    await shot(p, `canary-${host}`)
+    // a picture only of a page that is red, and only once every chat list on it is hidden: the
+    // layout is the point of the picture, other people's words are not (a public repo keeps it)
+    if (problems.length) {
+      await blankChat(p)
+      if (await chatIsBlank(p)) await p.screenshot({ path: join(OUTDIR, `canary-${host}.png`) }).catch(() => {})
+      else console.log(`${host}: no picture, the chat could not be hidden`)
+    }
     return { problems, skeleton }
   } finally {
     await p.close().catch(() => {})
@@ -90,7 +98,7 @@ async function lookFresh(host: Host, url: string): Promise<Looked | null> {
     env = await launch({ width: 1600, height: 900 })
     return await look(env, host, url)
   } catch (e) {
-    console.error(`${host}: the look failed to run (${String(e).slice(0, 120)})`)
+    console.error(`${host}: the look failed to run (${plain(e, 120)})`)
     return null
   } finally {
     await env?.close().catch(() => {})
@@ -120,7 +128,7 @@ async function main() {
       try {
         first = await look(env, host, t.url)
       } catch (e) {
-        first = { problems: [{ check: 'run', text: `the look failed to run (${String(e).slice(0, 100)})` }], skeleton: null }
+        first = { problems: [{ check: 'run', text: `the look failed to run (${plain(e, 100)})` }], skeleton: null }
       }
       if (first.skeleton) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), format(first.skeleton))
       if (!first.problems.length) {
@@ -154,7 +162,7 @@ if (import.meta.main) {
   }, RUN_LIMIT_MS + 4 * 60_000)
   guard.unref?.()
   main().catch((e) => {
-    console.error(`canary: ${String(e).slice(0, 300)}`)
+    console.error(`canary: ${plain(e, 300)}`)
     process.exit(2)
   })
 }

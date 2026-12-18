@@ -54,6 +54,14 @@ jobs:
       - name: install dependencies
         run: bun install --frozen-lockfile
 
+      # chromium is the one heavy download (a download every leg, 144 legs a day: 7-14 s each on the nightly); bun's own install
+      # takes under a second here, so it is not cached
+      - name: browser cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+
       # playwright's own chromium: branded chrome ignores --load-extension (see nightly-heap.yml)
       - name: install chromium
         run: |
@@ -92,7 +100,8 @@ jobs:
             ${{ runner.temp }}/canary/host-skeleton-*.json
             ${{ runner.temp }}/canary/canary-*.png
           if-no-files-found: warn
-          retention-days: 7
+          # read within the day, by the report job minutes later or by whoever got the page
+          retention-days: 2
 
   report:
     needs: canary

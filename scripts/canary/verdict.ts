@@ -1,5 +1,6 @@
 /** What a canary run says: which checks count, and the one sentence for a person. Pure, no browser. */
 import type { Host, Problem } from './landmarks'
+import { plain } from './plain'
 
 export type Outcome =
   | { host: Host; status: 'ok'; flaked: Problem[] }
@@ -25,8 +26,8 @@ const byWeight = (a: Problem, b: Problem) => {
 /** the sentence for the page: every red host in full, every other host in two words */
 export function sentence(outs: Outcome[]): string {
   const parts = outs.map((o) => {
-    if (o.status === 'fail') return `${o.host}: ${o.counted.map((p) => p.text).join('; ')} (${o.ran === 2 ? '2/2' : '1/1, no second look'})`
-    if (o.status === 'skipped') return `${o.host} not checked: ${o.why}`
+    if (o.status === 'fail') return `${o.host}: ${o.counted.map((p) => plain(p.text, 160)).join('; ')} (${o.ran === 2 ? '2/2' : '1/1, no second look'})`
+    if (o.status === 'skipped') return `${o.host} not checked: ${plain(o.why, 120)}`
     if (o.status === 'missing') return `${o.host} canary did not run`
     return `${o.host} ok`
   })

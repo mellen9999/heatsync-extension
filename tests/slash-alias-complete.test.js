@@ -10,7 +10,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { slashAliasMap, slashAvailableOn, slashCommandsFor } from '../src/multichat/slash-registry.js'
+import { slashAvailableOn } from '../src/multichat/slash-available.js'
+import { slashAliasMap, slashCommandsFor } from '../src/multichat/slash-registry.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
 

@@ -5,3 +5,4 @@ declare const hsTheme: any
 declare const hsPictureReady: any
 declare const hsPointerKind: any
 declare const hsLabelTip: any
+declare const hsUserRegex: any

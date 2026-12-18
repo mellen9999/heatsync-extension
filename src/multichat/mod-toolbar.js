@@ -642,7 +642,7 @@ async function dispatchModAction({
       action,
       slug: kickSlug,
       username: tgt,
-      durationMin: action === 'timeout' ? Math.max(1, Math.round(sec / 60)) : 0,
+      durationMin: action === 'timeout' ? Math.min(10080, Math.max(1, Math.round(sec / 60))) : 0,
       reason: reason || '',
       messageId: action === 'delete' ? msgId || '' : '',
     })

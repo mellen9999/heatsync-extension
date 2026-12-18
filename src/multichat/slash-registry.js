@@ -210,7 +210,7 @@ export const SLASH_REGISTRY = [
   },
   {
     cmd: 'timeout',
-    args: '<user> [secs] [reason]',
+    args: '<user> [10m|2h|1d] [reason]',
     desc: 'time someone out, default 10 minutes',
     on: 'both',
     needs: 'mod',
@@ -517,6 +517,42 @@ export const SLASH_SECTIONS = [
  * test pins the two together.
  */
 export const SLASH_LINE_RE = /^\/(\w+|\?)(?:\s+([\s\S]*))?$/
+
+const LENGTH_UNITS = { s: 1, m: 60, h: 3600, d: 86400, w: 604800 }
+
+/**
+ * A length as typed after a command: 90, 90s, 10m, 2h, 1d, 1w (a bare number is seconds), in whole seconds.
+ * null = not a length: no sign, no decimal, no space between number and unit, and nothing that adds up to zero.
+ * One reading for /timeout, /mute and the chat modes, in every app that carries this file.
+ */
+export function parseSlashLength(text) {
+  const m = /^(\d{1,9})([smhdw]?)$/i.exec(String(text ?? '').trim())
+  if (!m) return null
+  const sec = Number(m[1]) * LENGTH_UNITS[(m[2] || 's').toLowerCase()]
+  return sec > 0 ? sec : null
+}
+
+/**
+ * What follows /timeout: a name, then an optional length, then the reason. A second word that opens with a
+ * digit is the length, and one that does not read as a length refuses the whole line (never guessed); any
+ * other second word starts the reason and the length is ten minutes. null = the usage line.
+ * @returns {{ target: string, sec: number, reason?: string } | null}
+ */
+export function parseTimeoutArgs(rest) {
+  const m = String(rest ?? '').match(/^@?(\S+)(?:\s+(\S+))?(?:\s+([\s\S]+))?$/)
+  if (!m) return null
+  const lenWord = m[2] && /^\d/.test(m[2]) ? m[2] : null
+  const sec = lenWord ? parseSlashLength(lenWord) : 600
+  if (!sec) return null
+  const reason = (lenWord ? m[3] : [m[2], m[3]].filter(Boolean).join(' '))?.trim()
+  return { target: m[1], sec, ...(reason ? { reason } : {}) }
+}
+
+/** The seconds a platform will take: twitch one second to two weeks; kick whole minutes (up), one to a week. */
+export function timeoutSecFor(platform, sec) {
+  if (platform === 'kick') return Math.min(604800, Math.max(60, Math.ceil(sec / 60) * 60))
+  return Math.min(1209600, Math.max(1, sec))
+}
 
 /** Commands safe to advertise on a given surface. */
 export function slashCommandsFor(surface) {

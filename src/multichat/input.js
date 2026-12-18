@@ -7191,13 +7191,13 @@ async function handleSlashCommand(text, input) {
       return true
     }
     if (cmd === 'timeout') {
-      const m = rest.match(/^@?(\S+)(?:\s+(\d+))?(?:\s+(.+))?$/)
-      if (!m) {
+      const a = parseTimeoutArgs(rest)
+      if (!a) {
         showToast(t('mc_input_usage_timeout'), 'error')
         return true
       }
-      const [, target, secStr, reason] = m
-      const sec = secStr ? Math.max(1, parseInt(secStr, 10)) : 600
+      const { target, reason } = a
+      const sec = timeoutSecFor(_kickModSlug && !_twitchModName ? 'kick' : 'twitch', a.sec)
       const r = _hasTk
         ? await dispatchModAction({
             channel: modChannel,

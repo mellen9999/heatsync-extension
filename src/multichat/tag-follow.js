@@ -12,6 +12,12 @@ const HS_TAG_FOLLOWS_MAX = 1000 // the most names read from one answer
 let hsTagFollowsLoaded = false // the list was read once: a button drawn before that asks, then repaints
 let hsTagFollows = new Set() // lowercase tag names: the account's when signed in, this browser's when not
 
+/** a sign-in or a sign-out: the list held belongs to the other side (the account's, or this browser's); read again at the next button */
+function hsTagFollowsReset() {
+  hsTagFollows = new Set()
+  hsTagFollowsLoaded = false
+}
+
 /** is this tag followed (by the list last read) */
 function hsTagFollowing(tag) {
   return hsTagFollows.has(String(tag).toLowerCase())

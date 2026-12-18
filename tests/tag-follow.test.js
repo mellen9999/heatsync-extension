@@ -53,7 +53,7 @@ function load({ auth = false, answers = {}, store = fakeStore() } = {}) {
   }
   const api = new Function(
     ...Object.keys(g),
-    `${CODE}\nreturn { hsTagFollowing, hsTagFollowsLoad, hsTagFollowSet, hsTagFollowDeviceMerge, hsTagFollowButton, hsTagChip, hsTagMenuOpen, hsTagCardLocalYou, getSet: () => hsTagFollows }`,
+    `${CODE}\nreturn { hsTagFollowing, hsTagFollowsLoad, hsTagFollowSet, hsTagFollowDeviceMerge, hsTagFollowButton, hsTagChip, hsTagMenuOpen, hsTagCardLocalYou, hsTagFollowsReset, getSet: () => hsTagFollows }`,
   )(...Object.values(g))
   g.hsAuthToken = auth
   return { ...api, calls, toasts, forgot, store, menus, copied, opened, win }
@@ -295,6 +295,27 @@ describe('right-click on a #tag', () => {
     const at = input.indexOf('if (hsTagMenuOpen(e)) return')
     expect(at).toBeGreaterThan(input.indexOf('keepsNativeMenu(e)) return'))
     expect(at).toBeLessThan(input.indexOf('const userEl = e.target.closest'))
+  })
+})
+
+describe('a sign-in or a sign-out', () => {
+  test('forgets the list held, so the next button reads the side now in use', async () => {
+    const a = load({
+      auth: true,
+      answers: { 'GET /api/tags/following': { ok: true, data: { tags: [{ name: 'cats' }] } } },
+    })
+    await a.hsTagFollowsLoad()
+    expect(a.hsTagFollowing('cats')).toBe(true)
+    a.hsTagFollowsReset()
+    expect(a.hsTagFollowing('cats')).toBe(false)
+    a.calls.length = 0
+    const b = a.hsTagFollowButton('cats') // drawn before the list is read: it asks again
+    await new Promise((r) => setTimeout(r, 0))
+    expect(a.calls).toEqual([['GET', '/api/tags/following']])
+    expect(b.getAttribute('aria-pressed')).toBe('true')
+  })
+  test('the auth change in the panel calls it, in the branch that runs on either direction', () => {
+    expect(read('multichat/social.js')).toMatch(/log\('Auth state changed:'[^\n]*\n\s*hsTagFollowsReset\(\)/)
   })
 })
 

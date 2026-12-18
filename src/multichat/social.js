@@ -651,6 +651,7 @@ async function loadHsAuth() {
         hsAuthToken = hsAuthAfter(changes)
         if (wasAuthed !== hsAuthToken) {
           log('Auth state changed:', hsAuthToken ? 'logged in' : 'logged out')
+          hsTagFollowsReset() // the tags followed shown were the other side's
           if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
           if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
           // On login, replay any whispers that failed with auth errors so the

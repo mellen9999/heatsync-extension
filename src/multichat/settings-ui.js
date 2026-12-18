@@ -691,8 +691,8 @@ function _renderMutedGroup() {
 // blocked users: the same list the right-click block writes, one row per name with its platform when it has one
 function _renderBlockedGroup() {
   return (
-    '<div class="hs-mc-settings-group">' +
-    '<div class="hs-mc-settings-group-title">' +
+    '<div class="hs-mc-settings-group" data-hs-blocked-list>' +
+    '<div class="hs-mc-settings-group-title" tabindex="-1">' +
     t('mc_settings_blocked_users') +
     '</div>' +
     (blockedUsers.size === 0
@@ -718,6 +718,22 @@ function _renderBlockedGroup() {
           .join('')) +
     '</div>'
   )
+}
+
+// land on the blocked list: scroll it into view and put the keyboard on its first unblock button (its heading when empty)
+function focusBlockedList() {
+  const group = document.getElementById('hs-mc-messages')?.querySelector('[data-hs-blocked-list]')
+  if (!group) return false
+  group.scrollIntoView({ block: 'start' })
+  const first = group.querySelector('.hs-mc-unblock-btn') || group.querySelector('.hs-mc-settings-group-title')
+  first?.focus({ preventScroll: true })
+  return true
+}
+
+// /blocks: settings › system, and the list under the keyboard (a pane drawn a frame later is asked once more)
+function openBlockedList() {
+  switchTab('settings', 'system')
+  if (!focusBlockedList()) requestAnimationFrame(focusBlockedList)
 }
 
 // no pings: people whose lines show but never ping you (ping-gate.js). One row per login, with its platform.

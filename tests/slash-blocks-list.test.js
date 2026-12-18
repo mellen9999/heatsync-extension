@@ -14,7 +14,7 @@ test('the command is in the registry, in the "this window" section, and opens se
   const row = SLASH_REGISTRY.find((c) => c.cmd === 'blocks')
   expect(row).toMatchObject({ on: 'ext', needs: 'none', does: 'local', args: '' })
   expect(SLASH_SECTIONS.find((s) => s.key === 'local').cmds).toContain('blocks')
-  expect(INPUT).toContain("if (cmd === 'blocks') {\n    switchTab('settings', 'system')")
+  expect(INPUT).toContain("if (cmd === 'blocks') {\n    openBlockedList()")
   expect(INPUT).toContain("blocks: 'none'")
 })
 
@@ -42,4 +42,76 @@ test('every language has the heading, the empty line and the command help', () =
     for (const k of ['mc_settings_blocked_users', 'mc_settings_no_blocked', 'slash_desc_blocks', 'mc_input_unblock'])
       expect(m[k]?.message?.length, `${code} ${k}`).toBeGreaterThan(0)
   }
+})
+
+// the command lands ON the list: the pane opens, the list is scrolled into view, the keyboard is on its first row
+const carve = (name) => {
+  const a = UI.indexOf(`function ${name}(`)
+  return UI.slice(a, UI.indexOf('\n}\n', a) + 3)
+}
+const fakeGroup = ({ buttons }) => {
+  const calls = []
+  const btn = { focus: (o) => calls.push(['focus', 'button', o]) }
+  const heading = { focus: (o) => calls.push(['focus', 'heading', o]) }
+  return {
+    calls,
+    group: {
+      scrollIntoView: (o) => calls.push(['scroll', o]),
+      querySelector: (sel) =>
+        sel === '.hs-mc-unblock-btn' ? (buttons ? btn : null) : sel === '.hs-mc-settings-group-title' ? heading : null,
+    },
+  }
+}
+const land = (group) => {
+  const calls = []
+  const doc = {
+    getElementById: (id) =>
+      id === 'hs-mc-messages' ? { querySelector: (s) => (s === '[data-hs-blocked-list]' ? group : null) } : null,
+  }
+  const frames = []
+  const open = new Function(
+    'document',
+    'switchTab',
+    'requestAnimationFrame',
+    `${carve('focusBlockedList')}\n${carve('openBlockedList')}\nreturn { focusBlockedList, openBlockedList }`,
+  )(
+    doc,
+    (...a) => calls.push(['switchTab', ...a]),
+    (f) => frames.push(f),
+  )
+  return { ...open, calls, frames }
+}
+
+test('/blocks opens settings › system, scrolls the list to the top and focuses its first unblock button', () => {
+  const { group, calls: g } = fakeGroup({ buttons: true })
+  const r = land(group)
+  r.openBlockedList()
+  expect(r.calls).toEqual([['switchTab', 'settings', 'system']])
+  expect(g).toEqual([
+    ['scroll', { block: 'start' }],
+    ['focus', 'button', { preventScroll: true }],
+  ])
+  expect(r.frames.length).toBe(0)
+})
+
+test('an empty list puts the keyboard on its heading', () => {
+  const { group, calls: g } = fakeGroup({ buttons: false })
+  land(group).focusBlockedList()
+  expect(g).toEqual([
+    ['scroll', { block: 'start' }],
+    ['focus', 'heading', { preventScroll: true }],
+  ])
+})
+
+test('a pane not drawn yet is asked once more on the next frame', () => {
+  const r = land(null)
+  r.openBlockedList()
+  expect(r.frames).toEqual([r.focusBlockedList])
+  expect(r.focusBlockedList()).toBe(false)
+})
+
+test('the list heading can take focus', () => {
+  expect(UI).toContain(
+    '<div class="hs-mc-settings-group-title" tabindex="-1">\' +\n    t(\'mc_settings_blocked_users\')',
+  )
 })

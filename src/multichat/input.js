@@ -7743,7 +7743,7 @@ async function handleSlashCommand(text, input) {
 
   // ── /blocks — the list of who you blocked, with unblock, beside the mutes (settings, system) ──
   if (cmd === 'blocks') {
-    switchTab('settings', 'system')
+    openBlockedList()
     clearInput(input)
     return true
   }

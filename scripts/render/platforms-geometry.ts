@@ -1,4 +1,5 @@
 import { join } from 'node:path'
+import { panelProblem } from '../e2e/panel-shape'
 import { PLATFORMS, errors, fail, fixtureHtml, ok, stable, until } from './lib'
 
 /** Read every box the layout code writes, in one pass. */
@@ -79,8 +80,18 @@ export async function platformsGeometry(ctx: any) {
     p.on('pageerror', (e: unknown) => errors.push(`${plat.name}: ${String(e).slice(0, 300)}`))
     await p.goto(plat.url, { waitUntil: 'domcontentloaded' })
 
-    await p.waitForSelector('#hs-mc-overlay', { timeout: 25_000 }).catch(() => {
-      fail(`the overlay never mounted on ${plat.name} — nothing below can be trusted`)
+    await p.waitForSelector('#hs-mc-overlay', { timeout: 25_000 }).catch(async () => {
+      // an overlay inside a panel with no height is mounted and never visible: say the panel's box
+      const c = await p
+        .evaluate(() => {
+          const el = document.getElementById('hs-mc-container')
+          if (!el) return null
+          const r = el.getBoundingClientRect()
+          return { box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], inView: r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight }
+        })
+        .catch(() => null)
+      const why = c ? panelProblem({ mounted: true, box: c.box, inView: c.inView }, [1, 1]) : null
+      fail(`the overlay never mounted on ${plat.name}${why ? ` (${why})` : ''} — nothing below can be trusted`)
     })
     ok(`${plat.name}: overlay mounts`)
 
@@ -96,6 +107,29 @@ export async function platformsGeometry(ctx: any) {
     g = await geometry(p)
   }
   ok(`${plat.name}: tab bar, overlay, input bar and message list all present`)
+
+  // ── the panel is where a person can use it ───────────────────────────────
+  // The invariant below is internal consistency: overlay = container minus bars. A container 340px
+  // wide and 0px tall, its top on the window's bottom edge, satisfies it (kick, 12-17: its page's
+  // wrapper read as the top bar). So on a page shaped like the real one the panel itself is held
+  // to a size, to the window, and to start where the page's bar ends, not under it, not below it.
+  if (plat.panelMin) {
+    const seen = await p.evaluate((barSel: string) => {
+      const c = document.getElementById('hs-mc-container')!.getBoundingClientRect()
+      const bar = barSel ? document.querySelector(barSel)?.getBoundingClientRect() : null
+      return {
+        box: [Math.round(c.left), Math.round(c.top), Math.round(c.width), Math.round(c.height)],
+        inView: c.width > 0 && c.height > 0 && c.right > 0 && c.bottom > 0 && c.left < innerWidth && c.top < innerHeight,
+        bar: bar ? Math.round(bar.bottom) : null,
+      }
+    }, plat.panelBar ?? '')
+    const why = panelProblem({ mounted: true, box: seen.box, inView: seen.inView }, plat.panelMin)
+    if (why) fail(`${plat.name}: ${why} (window ${await p.evaluate(() => `${innerWidth}x${innerHeight}`)}, the panel must be at least ${plat.panelMin.join('x')} and on screen)`)
+    if (seen.bar !== null && (seen.box[1] < seen.bar - 4 || seen.box[1] > seen.bar + 8)) {
+      fail(`${plat.name}: the panel's top is ${seen.box[1]}px, the page's bar ends at ${seen.bar}px (the panel starts where the bar ends: no more than 4px under it, 8px below)`)
+    }
+    ok(`${plat.name}: the panel is ${seen.box[2]}x${seen.box[3]} at ${seen.box[0]},${seen.box[1]}, on screen, starting where the page's bar ends (${seen.bar}px)`)
+  }
 
   if (!g.hostContent) fail('the host page content was destroyed by the overlay')
   ok(`${plat.name}: the host page's own content survives`)

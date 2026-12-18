@@ -1,4 +1,7 @@
 import { execFileSync } from 'node:child_process'
+import kickSkeleton from '../../tests/fixtures/host/kick.skeleton.json'
+import type { Skeleton } from '../canary/landmarks'
+import { skeletonBody } from './skeleton-html'
 
 /**
  * Fixtures, one per platform.
@@ -36,12 +39,15 @@ export const PLATFORMS = [
     name: 'kick',
     url: 'https://kick.com/renderkick',
     glob: 'https://kick.com/**',
-    // a channel route mounts into kick's chatroom element (waitForMount in
-    // main.js), so the fixture carries the same shape the send check uses
-    body:
-      '<div id="host-content" style="height:100vh">host page</div>' +
-      '<div id="channel-chatroom"><div id="chatroom-messages"><div class="no-scrollbar"></div></div>' +
-      '<div id="chatwrap"><div class="editor-input" contenteditable="true"><p><br></p></div></div></div>',
+    // the page is kick's own shape, rebuilt from the committed skeleton of the real page
+    // (tests/fixtures/host/kick.skeleton.json: the bar, the blur layer over it, the sidebar, the main
+    // column, the player, the chatroom the panel mounts into): a panel that comes up 0px tall, off the
+    // window, or under the bar is a failure here, not only on the live page (12-17)
+    body: `${skeletonBody(kickSkeleton as unknown as Skeleton)}<div id="host-content" style="position:absolute;left:260px;top:86px;width:1000px;height:563px;pointer-events:none">host page</div>`,
+    // what the panel must be on this page: on the window, at least this big (platformsGeometry)
+    panelMin: [300, 300] as [number, number],
+    // the bar the panel starts under, by tag (the skeleton's header)
+    panelBar: 'header',
     rerender: false,
   },
   {

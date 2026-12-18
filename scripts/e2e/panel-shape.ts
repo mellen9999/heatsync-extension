@@ -10,14 +10,15 @@ export type PanelLook = { mounted: boolean; inView?: boolean; box?: number[] }
 
 /**
  * null when the panel is up and usable. `small` is the least a panel may be: 200x150 on a
- * standard layout; a docked layout (a wide, short strip along an edge) passes false and is only
- * asked to be on screen.
+ * standard layout, or a [w, h] of the caller's; a docked layout (a wide, short strip along an edge)
+ * passes false and is only asked to be on screen.
  */
-export function panelProblem(l: PanelLook, small = true): string | null {
+export function panelProblem(l: PanelLook, small: boolean | [number, number] = true): string | null {
   if (!l.mounted || !l.box) return 'panel not on screen'
   const [w, h] = [l.box[2], l.box[3]]
   const off = !l.inView
-  const tiny = small && (w < 200 || h < 150)
+  const [minW, minH] = Array.isArray(small) ? small : small ? [200, 150] : [0, 0]
+  const tiny = w < minW || h < minH
   if (!off && !tiny) return null
   return `panel ${w}x${h}${off ? ' off screen' : ''}${tiny ? `${off ? ' and' : ''} too small to use` : ''}`
 }

@@ -33,6 +33,11 @@ describe('what the panel box says', () => {
     expect(panelProblem(look([940, 80, 340, 640]))).toBeNull()
   })
 
+  test("a caller's own least size: the render suite holds kick's panel to 300x300", () => {
+    expect(panelProblem(look([940, 80, 340, 250]), [300, 300])).toBe('panel 340x250 too small to use')
+    expect(panelProblem(look([940, 80, 340, 640]), [300, 300])).toBeNull()
+  })
+
   test('no panel at all: it is not on screen, and there is no size to say', () => {
     expect(panelProblem({ mounted: false })).toBe('panel not on screen')
   })

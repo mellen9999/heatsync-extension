@@ -10,14 +10,11 @@ import { join } from 'node:path'
 import { Window } from 'happy-dom'
 
 const SRC = join(import.meta.dir, '..', 'src', 'multichat')
-const INPUT = readFileSync(join(SRC, 'input.js'), 'utf8')
 const TABS = readFileSync(join(SRC, 'main-tabs.js'), 'utf8')
 const MGMT = readFileSync(join(SRC, 'channel-mgmt.js'), 'utf8')
 
-const from = INPUT.indexOf('const _tabDrafts = new Map()')
-const to = INPUT.indexOf('// Match a "/<partial>" query')
-if (from < 0 || to < 0) throw new Error('the tab draft block is not in input.js')
-const BLOCK = INPUT.slice(from, to)
+const DRAFTS = readFileSync(join(SRC, 'composer-drafts.js'), 'utf8')
+const BLOCK = DRAFTS.slice(DRAFTS.indexOf('const _tabDrafts = new Map()'))
 
 function room() {
   const w = new Window({ url: 'https://kick.com/x' })

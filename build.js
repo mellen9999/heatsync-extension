@@ -1082,6 +1082,7 @@ const MULTICHAT_MODULES = [
   'ctx-menu.js',
   'set-command.js',
   'input.js',
+  'composer-drafts.js',
   'tab-list.js',
   'profile-card.js',
   'chat-logs.js',

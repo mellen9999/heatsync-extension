@@ -7911,13 +7911,13 @@ async function handleSlashCommand(text, input) {
       return true
     }
     if (!(await _twitchModAuthOk())) return _notLoggedIn()
-    const message = rest.trim()
+    // "/announce blue hi" leads with its colour, like "/announceblue hi" (the registry holds the reading)
+    const { color, message } = parseAnnounceArgs(cmd, rest)
     if (!message) {
       showToast(t('mc_input_usage_announce') || '/announce <message>', 'error')
       return true
     }
-    const color = cmd === 'announce' ? 'PRIMARY' : cmd.slice('announce'.length).toUpperCase()
-    const r = await announceTwitchChat(_twitchModName, message, color)
+    const r = await announceTwitchChat(_twitchModName, message, color.toUpperCase())
     if (r?.ok) {
       clearInput(input)
     } else {

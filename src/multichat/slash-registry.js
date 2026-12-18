@@ -248,7 +248,7 @@ export const SLASH_REGISTRY = [
   },
   {
     cmd: 'announce',
-    args: '<msg>',
+    args: '[blue|green|orange|purple] <msg>',
     desc: 'post an announcement, optionally coloured',
     on: 'both',
     needs: 'mod',
@@ -552,6 +552,24 @@ export function parseTimeoutArgs(rest) {
   if (!sec) return null
   const reason = (lenWord ? m[3] : [m[2], m[3]].filter(Boolean).join(' '))?.trim()
   return { target: m[1], sec, ...(reason ? { reason } : {}) }
+}
+
+/** The colours a twitch announcement can take; the first is the one with no colour word. */
+export const ANNOUNCE_COLORS = ['primary', 'blue', 'green', 'orange', 'purple']
+
+/**
+ * What follows /announce: `/announceblue hi` names its colour in the command, and `/announce blue hi` leads with
+ * it. A colour word with nothing after it is the message itself ("/announce blue" says "blue"). Lower case.
+ * @param {string} cmd the typed command word
+ * @returns {{ color: string, message: string }}
+ */
+export function parseAnnounceArgs(cmd, rest) {
+  const body = String(rest ?? '').trim()
+  const named = String(cmd).slice('announce'.length).toLowerCase()
+  if (ANNOUNCE_COLORS.includes(named)) return { color: named, message: body }
+  const m = body.match(/^(\S+)\s+([\s\S]+)$/)
+  const lead = m && ANNOUNCE_COLORS.includes(m[1].toLowerCase()) ? m[1].toLowerCase() : null
+  return lead ? { color: lead, message: m[2].trim() } : { color: 'primary', message: body }
 }
 
 /** The seconds a platform will take: twitch one second to two weeks; kick whole minutes (up), one to a week. */

@@ -189,6 +189,8 @@ function hsChannelCardOf(url) {
     return live && !HS_CARD_TWITCH_RESERVED.has(live[1].toLowerCase()) ? { kind: 'twitch-live', id: live[1] } : null
   }
   if (host === 'kick.com' || host === 'www.kick.com') {
+    // a channel link that opens a clip is the clip's card (kickClipOf asks first), not the channel's
+    if (kickClipOf(url)) return null
     const parts = u.pathname.split('/').filter(Boolean)
     const seg = parts.length === 1 ? parts[0] : ''
     if (!seg || !HS_CARD_KICK_LOGIN.test(seg) || HS_CARD_KICK_RESERVED.has(seg.toLowerCase())) return null
@@ -210,8 +212,30 @@ function hsChannelCardHtml(card, safe) {
   return `<a class="hs-mc-media hs-mc-playable hs-feed-embed-pending hs-mc-channel-card" href="${attr(safe)}" target="_blank" rel="noopener noreferrer"><span class="hs-feed-embed-pending-label">${escapeHtml(label)}</span></a>`
 }
 
+/**
+ * The frame of a pressed kick clip card: heatsync's own player page (the site's /embed/kick-clip), because kick
+ * has no frame for a clip (player.kick.com routes a channel only) and this page plays the clip with the site's
+ * hls.js. Nothing of it loads before the press: this runs from the dock, never from a row.
+ *  - sandbox: allow-scripts (the player is script), allow-same-origin (so the page is heatsync.org, not an opaque
+ *    origin, and may ask its own server for the clip), allow-popups + allow-popups-to-escape-sandbox (the line
+ *    that opens the clip on kick, which then is no sandboxed page). No forms, no modals, no top navigation.
+ *  - allow=fullscreen for the video's own button, referrerpolicy no-referrer: the page needs nothing from the host
+ */
+function hsKickClipPlayerHtml(clip) {
+  const channel = sanitizeEmbedId(clip.channel)
+  const id = sanitizeEmbedId(clip.id)
+  if (!channel || !id) return ''
+  return `<div class="hs-feed-embed-container hs-feed-embed-kick-clip">
+    <iframe src="https://heatsync.org/embed/kick-clip/${channel}/${id}"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      allow="fullscreen" allowfullscreen referrerpolicy="no-referrer" loading="lazy"></iframe>
+  </div>`
+}
+
 /** the player of a pressed card: the site's frame, the host page named as the parent twitch asks for */
 function hsChannelPlayerHtml(url) {
+  const clip = kickClipOf(url)
+  if (clip) return hsKickClipPlayerHtml(clip)
   const card = hsChannelCardOf(url)
   const id = card ? sanitizeEmbedId(card.id) : ''
   if (!id) return ''
@@ -1185,7 +1209,7 @@ const _CHAT_PLAYER_RE =
   /(open\.spotify\.com\/(?:track|album|playlist|episode|show)\/|youtu\.be\/[\w-]{11}|youtube\.com\/(?:watch\?v=|shorts\/)[\w-]{11}|(?:www\.)?vimeo\.com\/\d|soundcloud\.com\/[\w-]+\/[\w-]+|clips\.twitch\.tv\/[\w-]|twitch\.tv\/[\w_]+\/clip\/|streamable\.com\/\w|giphy\.com\/gifs\/|tenor\.com\/view\/)/i
 
 function chatUrlPlayable(url) {
-  return _CHAT_PLAYER_RE.test(url || '') || !!hsChannelCardOf(url)
+  return _CHAT_PLAYER_RE.test(url || '') || !!hsChannelCardOf(url) || !!kickClipOf(url)
 }
 
 // ── IN-PLACE AUDIO ─────────────────────────────────────────────────────────

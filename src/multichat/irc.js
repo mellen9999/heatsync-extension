@@ -53,6 +53,15 @@ function kickCelebrationFresh(key) {
   return true
 }
 
+// The key of a sub event, the same from either transport. The server's `new` carries no months and
+// the tap's carries 1; the tap cannot tell a first sub from a 1-month renewal (it files months 1 as
+// `new`) while the server can. So a first sub and a renewal are one kind, months count from 1.
+function kickSubKey(m) {
+  const gift = m.eventType === 'gift'
+  const months = gift ? 0 : Math.max(1, Number(m.months) || 1)
+  return `s|${m.channel}|${gift ? 'gift' : 'sub'}|${m.username}|${months}|${(m.giftees || []).length}`
+}
+
 // Short relay/tap event names → the notice ids noticeKind() (main-messages.js) actually
 // styles (it was written against the server's webhook event strings).
 const KICK_SUB_NOTICE_ID = {
@@ -1601,12 +1610,7 @@ class KickChat extends ChatClient {
 
       // Kick subscription events (new sub, resub, gift subs)
       if (message.type === 'kick_sub_event') {
-        if (
-          !kickCelebrationFresh(
-            `s|${message.channel}|${message.eventType}|${message.username}|${message.months || 0}|${(message.giftees || []).length}`,
-          )
-        )
-          return
+        if (!kickCelebrationFresh(kickSubKey(message))) return
         const channel = message.channel?.toLowerCase()
         this._touchChannel(channel)
         if (!channel || !this.channels.has(channel)) return

@@ -347,3 +347,33 @@ describe('channel-scoped subscription plumbing', () => {
     expect(BG).toContain('_kpChannelIdCache.set(slug, j.id)')
   })
 })
+
+describe('a new sub from both transports draws once', () => {
+  const { kickCelebrationFresh, kickSubKey } = new Function(`
+    ${IRC.slice(IRC.indexOf('const KICK_CELEBRATION_DEDUP_MS'), IRC.indexOf('const KICK_SUB_NOTICE_ID'))}
+    return { kickCelebrationFresh, kickSubKey }
+  `)()
+  // the server's frame, as kick-stream-webhooks.ts sends it; the tap's, as _kpHandleSubEvent builds it
+  const server = { channel: 'chessbrah', eventType: 'new', username: 'Alice' }
+  const tap = { channel: 'chessbrah', eventType: 'new', username: 'Alice', months: 1 }
+
+  test('server + tap of one new sub share a key, and the second is dropped', () => {
+    expect(kickSubKey(server)).toBe(kickSubKey(tap))
+    expect(kickCelebrationFresh(kickSubKey(server))).toBe(true)
+    expect(kickCelebrationFresh(kickSubKey(tap))).toBe(false)
+  })
+  test('a resub of N months matches from both, and a 1-month renewal matches the tap\'s "new"', () => {
+    const a = { channel: 'c', eventType: 'renewal', username: 'Bob', months: 8 }
+    expect(kickSubKey(a)).toBe(kickSubKey({ ...a }))
+    expect(kickSubKey({ channel: 'c', eventType: 'renewal', username: 'Bob', months: 1 })).toBe(
+      kickSubKey({ channel: 'c', eventType: 'new', username: 'Bob', months: 1 }),
+    )
+  })
+  test('a gift matches by its giftee count; different people or months stay apart', () => {
+    const g = { channel: 'c', eventType: 'gift', username: 'Big', giftees: ['a', 'b'] }
+    expect(kickSubKey(g)).toBe(kickSubKey({ ...g, months: undefined }))
+    expect(kickSubKey(g)).not.toBe(kickSubKey({ ...g, giftees: ['a'] }))
+    expect(kickSubKey({ ...tap, username: 'Cy' })).not.toBe(kickSubKey(tap))
+    expect(kickSubKey({ ...tap, months: 9 })).not.toBe(kickSubKey(tap))
+  })
+})

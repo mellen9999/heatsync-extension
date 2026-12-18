@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "bara mods kan fästa här"
   },
-  "mc_pin_denied_kick": {
-    "message": "på kick kan än så länge bara kanalens ägare fästa"
+  "mc_pin_kick_unasked": {
+    "message": "kick kunde inte säga vem som är mod här — försök igen om en stund"
   },
   "mc_pin_retry": {
     "message": "finns inte i arkivet än — försök igen om en stund"

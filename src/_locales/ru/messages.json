@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "закреплять здесь могут только mods"
   },
-  "mc_pin_denied_kick": {
-    "message": "на kick пока закреплять может только владелец канала"
+  "mc_pin_kick_unasked": {
+    "message": "kick не смог сказать, кто здесь mods — попробуй ещё раз через минуту"
   },
   "mc_pin_retry": {
     "message": "ещё нет в архиве — попробуйте через минуту"

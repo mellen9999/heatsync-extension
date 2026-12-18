@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "doar mods pot fixa aici"
   },
-  "mc_pin_denied_kick": {
-    "message": "pe kick, deocamdată, doar proprietarul canalului poate fixa"
+  "mc_pin_kick_unasked": {
+    "message": "kick nu a putut spune cine e mod aici — încearcă din nou într-un moment"
   },
   "mc_pin_retry": {
     "message": "încă nu e în arhivă — încearcă din nou peste puțin"

@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "यहाँ सिर्फ़ mods पिन कर सकते हैं"
   },
-  "mc_pin_denied_kick": {
-    "message": "kick पर अभी सिर्फ़ चैनल का मालिक पिन कर सकता है"
+  "mc_pin_kick_unasked": {
+    "message": "kick नहीं बता पाया कि यहाँ mods कौन हैं — थोड़ी देर में फिर कोशिश करें"
   },
   "mc_pin_retry": {
     "message": "अभी आर्काइव में नहीं है — थोड़ी देर में फिर कोशिश करें"

@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "רק mods יכולים להצמיד כאן"
   },
-  "mc_pin_denied_kick": {
-    "message": "ב-kick רק בעל הערוץ יכול להצמיד בינתיים"
+  "mc_pin_kick_unasked": {
+    "message": "kick לא הצליח לומר מי ה-mods כאן — נסה שוב בעוד רגע"
   },
   "mc_pin_retry": {
     "message": "עוד לא בארכיון — נסו שוב עוד רגע"

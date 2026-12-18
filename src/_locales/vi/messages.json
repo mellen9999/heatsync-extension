@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "ở đây chỉ mods mới ghim được"
   },
-  "mc_pin_denied_kick": {
-    "message": "trên kick hiện chỉ chủ kênh mới ghim được"
+  "mc_pin_kick_unasked": {
+    "message": "kick không cho biết ai là mods ở đây — thử lại sau giây lát"
   },
   "mc_pin_retry": {
     "message": "chưa có trong kho lưu — thử lại sau giây lát"

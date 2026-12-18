@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "bare mods kan feste her"
   },
-  "mc_pin_denied_kick": {
-    "message": "på kick kan foreløpig bare kanaleieren feste"
+  "mc_pin_kick_unasked": {
+    "message": "kick kunne ikke si hvem som er mods her — prøv igjen om et øyeblikk"
   },
   "mc_pin_retry": {
     "message": "er ikke i arkivet ennå — prøv igjen om litt"

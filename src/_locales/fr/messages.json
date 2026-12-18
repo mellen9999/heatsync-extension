@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "seuls les mods peuvent épingler ici"
   },
-  "mc_pin_denied_kick": {
-    "message": "sur kick, seul le propriétaire de la chaîne peut épingler pour l'instant"
+  "mc_pin_kick_unasked": {
+    "message": "kick n'a pas pu dire qui est mod ici — réessaie dans un instant"
   },
   "mc_pin_retry": {
     "message": "pas encore dans l'archive — réessaie dans un instant"

@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "alleen mods kunnen hier vastzetten"
   },
-  "mc_pin_denied_kick": {
-    "message": "op kick kan voorlopig alleen de kanaaleigenaar vastzetten"
+  "mc_pin_kick_unasked": {
+    "message": "kick kon niet zeggen wie hier mod is — probeer het zo opnieuw"
   },
   "mc_pin_retry": {
     "message": "nog niet in het archief — probeer het zo opnieuw"

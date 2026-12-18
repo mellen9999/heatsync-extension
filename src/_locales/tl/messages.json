@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "mods lang ang puwedeng mag-pin dito"
   },
-  "mc_pin_denied_kick": {
-    "message": "sa kick, ang may-ari lang ng channel ang puwedeng mag-pin sa ngayon"
+  "mc_pin_kick_unasked": {
+    "message": "hindi masabi ng kick kung sino ang mods dito — subukan ulit sa ilang sandali"
   },
   "mc_pin_retry": {
     "message": "wala pa sa archive — subukan ulit sa sandali"

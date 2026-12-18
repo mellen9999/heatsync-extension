@@ -265,6 +265,9 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           sendResponse({ ok: false, error: 'not_moderator' })
         } else if (res.status === 409) {
           sendResponse({ ok: false, error: 'not_archived' })
+        } else if (res.status === 503) {
+          // the server could not ask the platform who moderates (kick.com did not answer): try again, not "no"
+          sendResponse({ ok: false, error: 'platform_unreachable' })
         } else if (res.status === 429) {
           sendResponse({ ok: false, error: 'rate_limited' })
         } else {

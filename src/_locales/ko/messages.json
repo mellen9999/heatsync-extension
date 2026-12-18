@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "여기선 mods만 고정할 수 있어요"
   },
-  "mc_pin_denied_kick": {
-    "message": "kick에서는 아직 채널 주인만 고정할 수 있어요"
+  "mc_pin_kick_unasked": {
+    "message": "kick가 여기 mods가 누구인지 알려주지 못했어요 — 잠시 후 다시 시도해 주세요"
   },
   "mc_pin_retry": {
     "message": "아직 보관소에 없습니다 — 잠시 후 다시 시도하세요"

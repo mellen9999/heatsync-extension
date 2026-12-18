@@ -1,11 +1,12 @@
 /**
- * the pin control stays on a kick mod's row (the server is being opened to kick mods), but until it is, the
- * server answers "not a moderator" to a kick mod: "only mods can pin here" told someone who IS a mod
- * nothing true. On a kick room the refusal says how it is for now.
+ * the server lets a kick moderator pin (it asks kick.com whether they moderate that channel). Two refusals
+ * exist and each says its own thing: not a moderator = "only mods can pin here" (true on kick now), and
+ * kick.com not answering (503) = a try-again line that says kick could not be asked, never a "no".
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { bgSource } from './bg-src.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'pin-bar.js'), 'utf8')
 const fn = SRC.slice(SRC.indexOf('function pinFail'), SRC.indexOf('function pinCall'))
@@ -28,23 +29,36 @@ function run(res, room) {
   return { toasts, opened }
 }
 
-describe('pin refused as "not a moderator"', () => {
-  test('on a kick room it says how it is for now', () => {
-    expect(run({ ok: false, error: 'not_moderator' }, 'kick/somechannel').toasts).toEqual([
-      ['mc_pin_denied_kick', 'error'],
+describe('the two refusals', () => {
+  test('not a moderator: the same words on kick and twitch', () => {
+    for (const room of ['kick/c', 'twitch/c']) {
+      expect(run({ ok: false, error: 'not_moderator' }, room).toasts).toEqual([['mc_pin_denied', 'error']])
+    }
+  })
+  test('kick could not be asked: its own try-again line on a kick room', () => {
+    expect(run({ ok: false, error: 'platform_unreachable' }, 'kick/c').toasts).toEqual([
+      ['mc_pin_kick_unasked', 'error'],
     ])
   })
-  test('on a twitch room it is the same words as before', () => {
-    expect(run({ ok: false, error: 'not_moderator' }, 'twitch/somechannel').toasts).toEqual([
-      ['mc_pin_denied', 'error'],
-    ])
+  test('on a twitch room an unreachable answer stays the generic failure', () => {
+    expect(run({ ok: false, error: 'platform_unreachable' }, 'twitch/c').toasts).toEqual([['mc_pin_failed', 'error']])
   })
-  test('the other refusals do not change on kick', () => {
+  test('the other refusals are unchanged', () => {
     expect(run({ ok: false, error: 'not_archived' }, 'kick/c').toasts).toEqual([['mc_pin_retry', 'error']])
     expect(run({ ok: false, error: 'auth_required' }, 'kick/c').toasts).toEqual([['mc_mod_needs_account', 'error']])
     expect(run({ ok: false }, 'kick/c').toasts).toEqual([['mc_pin_failed', 'error']])
   })
-  test('the control is still offered to a kick mod (it is not hidden)', () => {
+})
+
+describe('the background', () => {
+  const BG = bgSource()
+  const at = BG.indexOf("message.type === 'pin'")
+  const pin = BG.slice(at, BG.indexOf("message.type === 'chat_settings'", at))
+  test('a 503 from the pin route answers platform_unreachable; a 403 stays not_moderator', () => {
+    expect(pin).toMatch(/res\.status === 503\)[\s\S]{0,200}'platform_unreachable'/)
+    expect(pin).toMatch(/res\.status === 403\)[\s\S]{0,80}'not_moderator'/)
+  })
+  test('the control is still offered to a kick mod', () => {
     const can = SRC.slice(SRC.indexOf('function pinCanAct'), SRC.indexOf('// the room a chat row'))
     expect(can).toContain('isKickModForSync(c)')
   })

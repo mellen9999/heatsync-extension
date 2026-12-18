@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "这里只有 mods 可以置顶"
   },
-  "mc_pin_denied_kick": {
-    "message": "在 kick 上目前只有频道所有者可以置顶"
+  "mc_pin_kick_unasked": {
+    "message": "kick 没能告知这里谁是 mods — 请稍后再试"
   },
   "mc_pin_retry": {
     "message": "尚未归档 — 请稍后再试"

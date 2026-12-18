@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "vain mods voivat kiinnittää täällä"
   },
-  "mc_pin_denied_kick": {
-    "message": "kickissä vain kanavan omistaja voi toistaiseksi kiinnittää"
+  "mc_pin_kick_unasked": {
+    "message": "kick ei osannut kertoa, ketkä ovat täällä mods — yritä hetken päästä uudelleen"
   },
   "mc_pin_retry": {
     "message": "ei ole vielä arkistossa — yritä hetken päästä uudelleen"

@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "ここで固定できるのは mods だけです"
   },
-  "mc_pin_denied_kick": {
-    "message": "kick では今のところチャンネルの所有者だけが固定できます"
+  "mc_pin_kick_unasked": {
+    "message": "kick がここの mods を教えてくれませんでした — しばらくしてからもう一度"
   },
   "mc_pin_retry": {
     "message": "まだアーカイブにありません — 少し待ってもう一度"

@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "kun mods kan fastgøre her"
   },
-  "mc_pin_denied_kick": {
-    "message": "på kick kan kun kanalens ejer fastgøre indtil videre"
+  "mc_pin_kick_unasked": {
+    "message": "kick kunne ikke sige, hvem der er mods her — prøv igen om et øjeblik"
   },
   "mc_pin_retry": {
     "message": "er ikke i arkivet endnu — prøv igen om lidt"

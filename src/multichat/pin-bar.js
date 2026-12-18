@@ -116,9 +116,10 @@ function pinFail(res, room) {
       window.open(PIN_RELINK_URLS[String(room).split('/')[0]] || PIN_RELINK_URLS.twitch, '_blank', 'noopener')
     } catch (_) {}
   } else if (e === 'auth_required') showToast(t('mc_mod_needs_account'), 'error')
-  // kick: the server lets only the channel's owner pin there for now, so a kick mod is told that, not "only mods"
-  else if (e === 'not_moderator')
-    showToast(t(String(room).startsWith('kick/') ? 'mc_pin_denied_kick' : 'mc_pin_denied'), 'error')
+  else if (e === 'not_moderator') showToast(t('mc_pin_denied'), 'error')
+  // kick.com did not say who moderates: not a "no", ask again in a moment
+  else if (e === 'platform_unreachable' && String(room).startsWith('kick/'))
+    showToast(t('mc_pin_kick_unasked'), 'error')
   else if (e === 'not_archived') showToast(t('mc_pin_retry'), 'error')
   else showToast(t('mc_pin_failed'), 'error')
 }

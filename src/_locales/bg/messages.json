@@ -3207,8 +3207,8 @@
   "mc_pin_denied": {
     "message": "само mods могат да закачат тук"
   },
-  "mc_pin_denied_kick": {
-    "message": "в kick засега само собственикът на канала може да закачва"
+  "mc_pin_kick_unasked": {
+    "message": "kick не можа да каже кои са mods тук — опитай пак след малко"
   },
   "mc_pin_retry": {
     "message": "още не е в архива — опитай след малко"

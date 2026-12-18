@@ -211,6 +211,8 @@ function _syncRowModEdge(el, def, opt) {
 
 function _rowsForDef(def) {
   var rows = []
+  var note = acctNoteRows(def) // an account-only row, no account (or not read yet): the one line that says so
+  if (note) return note
   // Custom-rendered entries (e.g. filter rules editor) skip auto-row generation;
   // the one exception hand-renders its own row (sound-ui.js).
   if (def.control === 'custom') {

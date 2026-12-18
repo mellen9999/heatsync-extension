@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync čte chat, který už sleduje, kvůli tvému jménu na twitch, kick a youtube a ty řádky ti uchová, až 500 a 30 dní, aby ti je ukázal, až se vrátíš. vypnutím to přestane a smaže se, co bylo uloženo"
+  },
+  "mc_set_priv_login": {
+    "message": "přepínače soukromí potřebují účet heatsync: přihlas se na heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "nastavení soukromí se nepodařilo načíst — obnov stránku a zkus to znovu"
   }
 }

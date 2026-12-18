@@ -7,12 +7,15 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SETTINGS, settingShowsOnHost } from '../src/lib/settings-schema.js'
+import { SETTINGS } from '../src/lib/settings-schema.js'
+import { t } from './en-t.js'
 
 const SRC = join(import.meta.dir, '..', 'src')
 const BG = readFileSync(join(SRC, 'background', '08-diag-push.js'), 'utf8')
 const MSG = readFileSync(join(SRC, 'background', '07-handle-message.js'), 'utf8')
 const AUTH = readFileSync(join(SRC, 'background', '02-auth-live.js'), 'utf8')
+const ROWS_UI = readFileSync(join(SRC, 'multichat', 'account-rows-ui.js'), 'utf8')
+const SETTINGS_UI = readFileSync(join(SRC, 'multichat', 'settings-ui.js'), 'utf8')
 const SETTINGS_JS = readFileSync(join(SRC, 'multichat', 'main-settings.js'), 'utf8')
 const CODE = BG.slice(BG.indexOf('const ACCOUNT_PREF_CACHE'), BG.indexOf('async function goLiveSetMode('))
 
@@ -71,6 +74,11 @@ describe('saving a switch', () => {
 })
 
 describe('the account is the truth', () => {
+  test('an answer with no settings is not "loaded": the rows keep saying so', async () => {
+    const a = load({ api: async () => ({}) })
+    await expect(a.accountPrefsRefresh('tok')).rejects.toThrow()
+    expect(a.store).toEqual({})
+  })
   test('a refresh copies true as true and anything else as off', async () => {
     const a = load({
       api: async () => ({ settings: { hide_chat_logs: true, hide_chatter_stats: 'yes', show_heat: true } }),
@@ -82,6 +90,7 @@ describe('the account is the truth', () => {
       hs_hide_chat_logs: true,
       hs_delist_channel_logs: false,
       hs_own_name_alerts: true,
+      hs_acct_loaded: true,
     })
     expect(a.calls).toEqual([['GET', '/api/settings']])
   })
@@ -104,6 +113,46 @@ describe('the account is the truth', () => {
   })
 })
 
+describe('what the panel says when the account is not there (the site shows one line, not rows)', () => {
+  const note = (token, loaded) =>
+    new Function('t', 'escapeHtml', 'hsAuthToken', 'getSetting', `${ROWS_UI}\nreturn acctNoteRows`)(
+      t,
+      (x) => String(x),
+      token,
+      (k) => (k === 'hs_acct_loaded' ? loaded : undefined),
+    )
+  const first = SETTINGS.find((d) => d.accountFirst)
+  const other = SETTINGS.find((d) => d.account && !d.accountFirst)
+  const plain = SETTINGS.find((d) => !d.account)
+  test('signed out: the first row is the one line "needs a heatsync account", the others draw nothing', () => {
+    const f = note(false, true)
+    const out = f(first)
+    expect(out.length).toBe(1)
+    expect(out[0].html).toContain(t('mc_set_priv_login'))
+    expect(out[0].html).toContain('log in at heatsync.org')
+    expect(f(other)).toEqual([])
+  })
+  test('signed in but the account was not read: "couldn\'t load", never rows that show defaults as the account\'s', () => {
+    const f = note('tok', false)
+    expect(f(first)[0].html).toContain(t('mc_set_priv_unloaded'))
+    expect(f(other)).toEqual([])
+  })
+  test('signed in and read: the rows draw as they are', () => {
+    const f = note('tok', true)
+    expect(f(first)).toBeNull()
+    expect(f(other)).toBeNull()
+  })
+  test("a row that is not the account's is never touched", () => {
+    expect(note(false, false)(plain)).toBeNull()
+  })
+  test('settings-ui asks first for every row, and the module is in the bundle before it', () => {
+    expect(SETTINGS_UI).toMatch(/function _rowsForDef\(def\) \{\n  var rows = \[\]\n  var note = acctNoteRows\(def\)/)
+    const build = readFileSync(join(import.meta.dir, '..', 'build.js'), 'utf8')
+    expect(build.indexOf("'account-rows-ui.js'")).toBeGreaterThan(0)
+    expect(build.indexOf("'account-rows-ui.js'")).toBeLessThan(build.indexOf("'settings-ui.js'"))
+  })
+})
+
 describe('the settings rows', () => {
   const rows = SETTINGS.filter((d) => d.apply === 'accountPref')
   test('five rows, one per name the background takes, each caching to the key the background writes', () => {
@@ -119,12 +168,9 @@ describe('the settings rows', () => {
       expect(d.control).toBe('pill')
     }
   })
-  test('signed out they are not drawn; signed in, or when unknown, they are', () => {
-    for (const d of rows) {
-      expect(settingShowsOnHost(d, undefined, true)).toBe(false)
-      expect(settingShowsOnHost(d, undefined, false)).toBe(true)
-      expect(settingShowsOnHost(d)).toBe(true)
-    }
+  test('the first row carries the line, and the account rows are not reset with the device', () => {
+    expect(rows.filter((d) => d.accountFirst).map((d) => d.key)).toEqual(['hs_public_cross_platform'])
+    for (const d of rows) expect(d.noReset).toBe(true)
   })
   test('a click is carried to the background as acct_pref, which calls accountPrefSet', () => {
     expect(SETTINGS_JS).toContain("{ type: 'acct_pref', key: def.accountKey, on: v === true }")

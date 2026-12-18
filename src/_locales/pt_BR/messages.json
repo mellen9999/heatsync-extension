@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "o heatsync lê o chat que já vigia procurando seu nome no twitch, kick e youtube e guarda essas linhas pra você, até 500 e 30 dias, pra mostrar quando você voltar. desligar para tudo e apaga o que foi guardado"
+  },
+  "mc_set_priv_login": {
+    "message": "as chaves de privacidade precisam de uma conta heatsync: entre em heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "não foi possível carregar suas configurações de privacidade — recarregue para tentar de novo"
   }
 }

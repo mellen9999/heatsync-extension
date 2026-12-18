@@ -122,7 +122,8 @@ import { namePaintsOn } from './utils.js'
  * @property {('twitch'|'kick'|'youtube')[]} [hosts] sites the row affects
  * @property {boolean} [noRow] no settings row; the key, default and stored value stay
  * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
- * @property {boolean} [account] row is drawn only with an account (settingShowsOnHost's third argument says there is none)
+ * @property {boolean} [account] needs an account: signed out (or before the account's values are read) the rows give way to one line that says so (account-rows-ui.js), as the site's do
+ * @property {boolean} [accountFirst] the row that carries that line
  * @property {string} [accountKey] the account setting this row is (apply 'accountPref'): PUT /api/settings { patches }
  * @property {string} [pushKey] the account's push preference this row is (apply 'pushPref'): PUT /api/push/preferences
  * @property {{stateKey:string,serverBody:string,noun:string}} [cw]
@@ -1706,6 +1707,21 @@ const SETTINGS = [
     applyOnLoad: true,
   },
 
+  // set when the account's privacy values were read (background/08-diag-push.js accountPrefsRefresh): until then the
+  // rows would show the defaults as if they were the account's, so they say "couldn't load" instead (as the site's do)
+  {
+    key: 'hs_acct_loaded',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'filters',
+    section: 'privacy',
+    sectionKey: 'lib_sec_privacy',
+    labelKey: 'mc_set_priv_unloaded',
+    control: 'pill',
+    noRow: true,
+    noReset: true,
+  },
   // ── filters / privacy — the account's privacy switches (the site's settings › safety › privacy) ──
   // kept on the account by PUT /api/settings { patches } (NOT PATCH /api/user/settings: that route drops them);
   // hs_* here is a cache of them, refreshed at sign-in (background/08-diag-push.js accountPrefsRefresh).
@@ -1725,6 +1741,8 @@ const SETTINGS = [
     apply: 'accountPref',
     accountKey: 'public_cross_platform',
     account: true,
+    accountFirst: true,
+    noReset: true, // the account's, not this device's: a reset here would only repaint them
   },
   {
     key: 'hs_hide_chatter_stats',
@@ -1741,6 +1759,7 @@ const SETTINGS = [
     apply: 'accountPref',
     accountKey: 'hide_chatter_stats',
     account: true,
+    noReset: true, // the account's, not this device's: a reset here would only repaint them
   },
   {
     key: 'hs_hide_chat_logs',
@@ -1757,6 +1776,7 @@ const SETTINGS = [
     apply: 'accountPref',
     accountKey: 'hide_chat_logs',
     account: true,
+    noReset: true, // the account's, not this device's: a reset here would only repaint them
   },
   {
     key: 'hs_delist_channel_logs',
@@ -1773,6 +1793,7 @@ const SETTINGS = [
     apply: 'accountPref',
     accountKey: 'delist_channel_logs',
     account: true,
+    noReset: true, // the account's, not this device's: a reset here would only repaint them
   },
   {
     key: 'hs_own_name_alerts',
@@ -1789,6 +1810,7 @@ const SETTINGS = [
     apply: 'accountPref',
     accountKey: 'ownNameAlerts',
     account: true,
+    noReset: true, // the account's, not this device's: a reset here would only repaint them
   },
 
   // ── filters / content — per-viewer content-warning emote filters ──────
@@ -2263,11 +2285,9 @@ const SETTING_HOSTS = ['twitch', 'kick', 'youtube']
  * hostPlatform ('twitch' | 'kick' | 'yt'); unknown/absent shows everything.
  * @param {SettingDef} def
  * @param {string} [host]
- * @param {boolean} [signedOut] known signed out: a row that needs an account is not drawn
  * @returns {boolean}
  */
-function settingShowsOnHost(def, host, signedOut = false) {
-  if (def?.account && signedOut) return false
+function settingShowsOnHost(def, host) {
   if (!def || !def.hosts || !host) return true
   const h = /** @type {'twitch' | 'kick' | 'youtube'} */ (host === 'yt' ? 'youtube' : host)
   return def.hosts.includes(h)

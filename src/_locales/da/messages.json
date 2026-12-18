@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync læser den chat, den allerede følger, efter dit navn på twitch, kick og youtube og beholder de linjer til dig, op til 500 og 30 dage, så du kan se dem, når du kommer tilbage. slår du det fra, stopper det, og det gemte slettes"
+  },
+  "mc_set_priv_login": {
+    "message": "privatlivsindstillingerne kræver en heatsync-konto: log ind på heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "kunne ikke hente dine privatlivsindstillinger — genindlæs for at prøve igen"
   }
 }

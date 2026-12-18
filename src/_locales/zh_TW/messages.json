@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync 會在它本來就在看的聊天裡，依你的名字在 twitch、kick 和 youtube 上尋找，並幫你保留這些行，最多 500 條、30 天，等你回來時顯示。關閉後會停止並刪除已保留的內容"
+  },
+  "mc_set_priv_login": {
+    "message": "隱私開關需要 heatsync 帳號：請到 heatsync.org 登入"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "無法載入你的隱私設定 — 請重新整理再試一次"
   }
 }

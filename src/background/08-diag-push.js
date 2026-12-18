@@ -882,9 +882,11 @@ async function accountPrefSet(key, on) {
 async function accountPrefsRefresh(token) {
   if (!token) return
   const s = (await goLiveApi(token, 'GET', '/api/settings'))?.settings
+  if (!s || typeof s !== 'object') throw new Error('no settings in the answer') // not loaded: the rows say so
   const cached = {}
   for (const [key, cache] of Object.entries(ACCOUNT_PREF_CACHE))
     cached[cache] = ACCOUNT_PREF_DEFAULT_ON.has(key) ? s?.[key] !== false : s?.[key] === true
+  cached.hs_acct_loaded = true // the rows may show these values as the account's
   await browser.storage.local.set(cached)
 }
 

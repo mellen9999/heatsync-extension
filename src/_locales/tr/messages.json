@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync zaten izlediği sohbette twitch, kick ve youtube için adını arar ve o satırları senin için saklar, en fazla 500 ve 30 gün, döndüğünde göstermek için. kapatırsan durur ve saklananı siler"
+  },
+  "mc_set_priv_login": {
+    "message": "gizlilik anahtarları için heatsync hesabı gerekir: heatsync.org'dan giriş yap"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "gizlilik ayarların yüklenemedi — tekrar denemek için sayfayı yenile"
   }
 }

@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync lit le chat qu'il surveille déjà pour repérer ton nom sur twitch, kick et youtube et garde ces lignes pour toi, jusqu'à 500 et 30 jours, pour te les montrer à ton retour. désactiver l'arrête et supprime ce qui a été gardé"
+  },
+  "mc_set_priv_login": {
+    "message": "les réglages de confidentialité demandent un compte heatsync : connecte-toi sur heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "impossible de charger tes réglages de confidentialité — recharge pour réessayer"
   }
 }

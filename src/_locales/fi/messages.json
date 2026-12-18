@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync etsii nimeäsi chatista, jota se jo seuraa (twitch, kick ja youtube), ja säilyttää ne rivit sinulle, enintään 500 ja 30 päivää, näytettäväksi kun palaat. pois päältä pysäyttää sen ja poistaa säilytetyn"
+  },
+  "mc_set_priv_login": {
+    "message": "yksityisyyskytkimet vaativat heatsync-tilin: kirjaudu sisään osoitteessa heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "yksityisyysasetuksia ei voitu ladata — lataa sivu uudelleen ja yritä uudestaan"
   }
 }

@@ -1359,6 +1359,7 @@ mc_set_page_reset_title	15334b66	ebdbb1df
 mc_set_paint_builder	728fbce3	e9a419b3
 mc_set_priv_delist	cb8fc8dc	3a9e2edf
 mc_set_priv_delist_desc	3a9fca64	bc34da55
+mc_set_priv_login	f15e7683	ed8fcc7e
 mc_set_priv_logs	754b0563	11fa7119
 mc_set_priv_logs_desc	29b7b173	fdbca098
 mc_set_priv_ownname	2ab1c9ae	bf2359a6
@@ -1367,6 +1368,7 @@ mc_set_priv_public	be500ce2	a83ebe69
 mc_set_priv_public_desc	12d8e696	21f85e81
 mc_set_priv_stats	79fc365b	8c631c47
 mc_set_priv_stats_desc	2d3d520f	9ee6f473
+mc_set_priv_unloaded	1a81b484	5c356df1
 mc_set_push	eda21bd8	589dcfe7
 mc_set_push_desc	e1b07f3c	bc186d02
 mc_set_push_dms	f5ae12a0	c87d141a

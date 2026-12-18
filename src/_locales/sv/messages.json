@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync läser chatten den redan bevakar efter ditt namn på twitch, kick och youtube och behåller de raderna åt dig, upp till 500 och 30 dagar, för att visa när du kommer tillbaka. av stoppar det och raderar det som sparats"
+  },
+  "mc_set_priv_login": {
+    "message": "integritetsreglagen kräver ett heatsync-konto: logga in på heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "dina integritetsinställningar kunde inte laddas — ladda om för att försöka igen"
   }
 }

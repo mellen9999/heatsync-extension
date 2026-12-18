@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync đọc khung chat nó vốn đang theo dõi để tìm tên bạn trên twitch, kick và youtube, rồi giữ các dòng đó cho bạn, tối đa 500 dòng và 30 ngày, để hiện khi bạn quay lại. tắt thì nó dừng và xóa phần đã giữ"
+  },
+  "mc_set_priv_login": {
+    "message": "các công tắc quyền riêng tư cần tài khoản heatsync: đăng nhập tại heatsync.org"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "không tải được cài đặt quyền riêng tư — tải lại để thử lần nữa"
   }
 }

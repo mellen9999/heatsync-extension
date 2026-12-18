@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync liest den Chat, den es ohnehin beobachtet, nach deinem Namen auf twitch, kick und youtube und behält diese Zeilen für dich, bis zu 500 und 30 Tage, um sie zu zeigen, wenn du zurückkommst. aus stoppt das und löscht das Gespeicherte"
+  },
+  "mc_set_priv_login": {
+    "message": "die Datenschutz-Schalter brauchen ein heatsync-Konto: melde dich auf heatsync.org an"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "Datenschutz-Einstellungen konnten nicht geladen werden — neu laden, um es erneut zu versuchen"
   }
 }

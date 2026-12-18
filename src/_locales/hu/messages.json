@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "a heatsync az amúgy is figyelt chatben keresi a nevedet (twitch, kick, youtube), és megtartja neked ezeket a sorokat, legfeljebb 500-at és 30 napig, hogy visszatértedkor mutassa. kikapcsolva leáll, és törli a megtartottat"
+  },
+  "mc_set_priv_login": {
+    "message": "az adatvédelmi kapcsolókhoz heatsync-fiók kell: jelentkezz be a heatsync.org oldalon"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "nem sikerült betölteni az adatvédelmi beállításaidat — töltsd újra az oldalt"
   }
 }

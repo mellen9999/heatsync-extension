@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsyncはすでに見ているチャットから、twitch・kick・youtubeであなたの名前を探し、その行を最大500件・30日間とっておいて、戻ってきたときに表示します。オフにすると止まり、残した分も消えます"
+  },
+  "mc_set_priv_login": {
+    "message": "プライバシーの設定には heatsync アカウントが必要です。heatsync.org でログインしてください"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "プライバシー設定を読み込めませんでした — 再読み込みしてもう一度お試しください"
   }
 }

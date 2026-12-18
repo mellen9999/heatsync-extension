@@ -8478,5 +8478,11 @@
   },
   "mc_set_priv_ownname_desc": {
     "message": "heatsync는 이미 보고 있는 채팅에서 twitch, kick, youtube의 네 이름을 찾아 그 줄을 최대 500개, 30일 동안 보관했다가 돌아오면 보여줘. 끄면 멈추고 보관한 것도 지워져"
+  },
+  "mc_set_priv_login": {
+    "message": "개인정보 스위치는 heatsync 계정이 필요해요: heatsync.org에서 로그인하세요"
+  },
+  "mc_set_priv_unloaded": {
+    "message": "개인정보 설정을 불러오지 못했습니다 — 새로고침해서 다시 시도하세요"
   }
 }

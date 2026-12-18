@@ -220,8 +220,9 @@ export async function s31SignedOut() {
         .catch(() => false)
       if (!got) {
         await shot(p, `feed-empty-${host}`)
-        const said = ((await paneText(p)) || '').replace(/\s+/g, ' ').slice(0, 160)
-        rec('save a feed post on this device', host, false, `feed-empty-${host}.png`, `no feed post drew in 35s; the pane said: ${said}`)
+        // the pane may be a chat: say its size and tab, never its words
+        const said = await p.evaluate(() => `${(document.getElementById('hs-mc-container')?.innerText || '').length} characters, ${document.querySelectorAll('.hs-mc-msg').length} chat rows, ${document.querySelectorAll('.hs-feed-msg').length} feed posts, tab ${document.querySelector('.hs-mc-tab.active')?.getAttribute('data-tab') || '?'}`).catch(() => '?')
+        rec('save a feed post on this device', host, false, `feed-empty-${host}.png`, `no feed post drew in 35s; the pane held ${said}`)
       } else {
         const postId: string | null = await p.evaluate(() => {
           const m = document.querySelector('#hs-mc-messages .hs-feed-msg') as HTMLElement | null
@@ -273,31 +274,29 @@ export async function s31SignedOut() {
       await openChatTab(p)
       await sleep(1500)
       const evChan = 'e2e_hide_check'
+      const EVT = `[data-hs-evt-channel="${evChan}"]`
+      // the line comes in by the door a live one does: the follow-event message the worker hands the page, so the
+      // page's own buffer holds it and draws it; a node put into the list by hand is not in the model and a redraw
+      // of a busy room takes it away from under the click
       const inject = () =>
-        p.evaluate(
-        ([chan, plat]: [string, string]) => {
-          const list = document.getElementById('hs-mc-messages') as HTMLElement
-          const d = document.createElement('div')
-          d.id = 'e2e-evt'
-          d.className = 'hs-mc-stream-event event-follow'
-          d.dataset.hsEvtChannel = chan
-          d.dataset.hsEvtPlatform = plat
-          d.textContent = `${chan} went live`
-          d.style.cssText = 'padding:6px;min-height:20px'
-          list.appendChild(d)
-        },
-        [evChan, host === 'youtube' ? 'youtube' : host],
-      )
+        env.worker().evaluate(
+          async ([chan, plat]: [string, string]) => {
+            const tabs = await (globalThis as any).chrome.tabs.query({})
+            const msg = { type: 'follow_stream_event', channel: chan, platform: plat, eventType: 'stream:online', fresh: true, game: 'e2e' }
+            for (const t of tabs) if (/^https:\/\/(www\.)?(kick|twitch|youtube)\./.test(t.url || '')) await (globalThis as any).chrome.tabs.sendMessage(t.id, msg).catch(() => {})
+          },
+          [evChan, host === 'youtube' ? 'youtube' : host],
+        )
       await inject()
-      if (!(await p.locator('#e2e-evt').count())) {
-        await sleep(1500)
+      for (let w = 0; w < 10 && !(await p.locator(EVT).count()); w++) await sleep(500)
+      if (!(await p.locator(EVT).count())) {
         await inject()
+        await sleep(1500)
       }
-      // a busy room redraws its list and can take the injected line out from under the click: put it back and try again
       let hid = false
       for (let a = 0; a < 3 && !hid; a++) {
-        if (!(await p.locator('#e2e-evt').count())) await inject()
-        hid = await menuPick(p, '#e2e-evt', L('mc_ctx_hide_events', evChan)).catch(() => false)
+        if (!(await p.locator(EVT).count())) await inject()
+        hid = await menuPick(p, EVT, L('mc_ctx_hide_events', evChan)).catch(() => false)
         if (!hid) {
           await p.keyboard.press('Escape').catch(() => {})
           await sleep(800)
@@ -306,7 +305,7 @@ export async function s31SignedOut() {
       await sleep(600)
       const hidden = (await stored(env, 'hs_follow_hidden_device')).hs_follow_hidden_device || []
       const kept = hidden.some((e: any) => e.channel === evChan)
-      const rowGone = (await p.locator('#e2e-evt').count()) === 0
+      const rowGone = (await p.locator(EVT).count()) === 0
       await shot(p, `device-event-hide-${host}`)
       rec('hide a channel\'s event lines on this device (row menu)', host, hid && kept && rowGone, `device-event-hide-${host}.png`, `item ${hid ? 'clicked' : 'missing'}, stored ${kept}, row left the pane ${rowGone}; row inserted into the real pane (the server pushes none to a signed-out device)`)
       await p.reload({ waitUntil: 'domcontentloaded' })
@@ -373,7 +372,7 @@ export async function s31SignedOut() {
       await shot(p, `import-follows-signed-out-${host}`)
       const twLoginOk = impSaid.includes(L('mc_fill_cockpit_twitch_login'))
       // no twitch login in this browser: the line says twitch's login (not heatsync's); a kick login never rode along
-      rec('import follows names the browser\'s twitch login when there is none', host, impOpen && twLoginOk && !AGAIN.test(impSaid), `import-follows-signed-out-${host}.png`, twLoginOk ? 'says: log in to twitch in this browser' : `said: ${impSaid.slice(-140).replace(/\n/g, ' ')}`)
+      rec('import follows names the browser\'s twitch login when there is none', host, impOpen && twLoginOk && !AGAIN.test(impSaid), `import-follows-signed-out-${host}.png`, twLoginOk ? 'says: log in to twitch in this browser' : `said something else (${impSaid.length} characters)`)
 
       // ── errors from our own code ───────────────────────────────────────────────────────────
       const hsErr = ((await stored(env, 'hs_errors')).hs_errors || []).map((e: any) => String(e?.msg || e?.message || JSON.stringify(e)).slice(0, 160))

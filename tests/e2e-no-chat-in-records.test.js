@@ -125,3 +125,11 @@ describe('the net holds for short names, short lines and names seen late', () =>
     expect(out).toContain('the chatter')
   })
 })
+
+test('a note never carries the words of a pane (a pane can be a chat)', () => {
+  for (const [f, src] of files) {
+    expect(src, f).not.toContain('the pane said')
+    expect(src, f).not.toMatch(/impSaid\.slice\(/)
+    expect(src, f).not.toMatch(/paneText\([^)]*\)[^\n]*\.slice\([^)]*\)[^\n]*(rec|bad|badAs|info)\(/)
+  }
+})

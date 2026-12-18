@@ -93,6 +93,15 @@ async function hsTagCardLocalYou(model) {
 }
 
 /** the follow / following button beside a tag; one click flips it, aria-pressed says which */
+/** a discover chip with its follow button beside it (a name the route would refuse stays a bare chip) */
+function hsTagChip(chip, name) {
+  if (!HS_TAG_RE.test(String(name).toLowerCase())) return chip
+  const pair = document.createElement('span')
+  pair.className = 'hs-discover-tag'
+  pair.append(chip, hsTagFollowButton(name))
+  return pair
+}
+
 function hsTagFollowButton(tag) {
   const b = document.createElement('button')
   b.type = 'button'

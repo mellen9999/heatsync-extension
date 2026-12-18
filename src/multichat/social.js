@@ -3796,14 +3796,7 @@ function renderDiscoverTab() {
           c.textContent = formatDiscoverCount(count)
           chip.appendChild(c)
         }
-        if (!HS_TAG_RE.test(name.toLowerCase())) {
-          chips.appendChild(chip)
-          continue
-        }
-        const pair = document.createElement('span')
-        pair.className = 'hs-discover-tag'
-        pair.append(chip, hsTagFollowButton(name))
-        chips.appendChild(pair)
+        chips.appendChild(hsTagChip(chip, name))
       }
       body.appendChild(chips)
     }

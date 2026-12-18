@@ -46,7 +46,7 @@ function load({ auth = false, answers = {}, store = fakeStore() } = {}) {
   }
   const api = new Function(
     ...Object.keys(g),
-    `${CODE}\nreturn { hsTagFollowing, hsTagFollowsLoad, hsTagFollowSet, hsTagFollowDeviceMerge, hsTagFollowButton, hsTagCardLocalYou, getSet: () => hsTagFollows }`,
+    `${CODE}\nreturn { hsTagFollowing, hsTagFollowsLoad, hsTagFollowSet, hsTagFollowDeviceMerge, hsTagFollowButton, hsTagChip, hsTagCardLocalYou, getSet: () => hsTagFollows }`,
   )(...Object.values(g))
   g.hsAuthToken = auth
   return { ...api, calls, toasts, forgot, store }
@@ -208,11 +208,22 @@ describe('the hover card', () => {
   })
 })
 
+describe('the chip', () => {
+  test('a real tag name gets its button beside the chip; a name the route would refuse stays bare', () => {
+    const a = load({ auth: true })
+    const chip = a.hsTagFollowButton('x').ownerDocument.createElement('a')
+    const pair = a.hsTagChip(chip, 'cats')
+    expect(pair.className).toBe('hs-discover-tag')
+    expect([...pair.children].map((c) => c.tagName)).toEqual(['A', 'BUTTON'])
+    expect(a.hsTagChip(chip, 'Not A Tag!')).toBe(chip)
+    expect(a.hsTagChip(chip, '9lives')).toBe(chip)
+  })
+})
+
 describe('wiring', () => {
   const social = read('multichat/social.js')
   test('discover draws the button beside real tag names only, and loads the list with its data', () => {
-    expect(social).toContain('hsTagFollowButton(name)')
-    expect(social).toContain('HS_TAG_RE.test(name.toLowerCase())')
+    expect(social).toContain('hsTagChip(chip, name)')
     expect(social).toContain('hsTagFollowsLoad()')
   })
   test('the hover card asks for the local row', () => {

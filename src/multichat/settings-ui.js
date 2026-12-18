@@ -688,6 +688,38 @@ function _renderMutedGroup() {
   )
 }
 
+// blocked users: the same list the right-click block writes, one row per name with its platform when it has one
+function _renderBlockedGroup() {
+  return (
+    '<div class="hs-mc-settings-group">' +
+    '<div class="hs-mc-settings-group-title">' +
+    t('mc_settings_blocked_users') +
+    '</div>' +
+    (blockedUsers.size === 0
+      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg);font-size:13px">${t('mc_settings_no_blocked')}</div>`
+      : Array.from(blockedUsers)
+          .sort()
+          .map((k) => {
+            const [plat, name] = k.includes(':') ? k.split(':') : ['', k]
+            return (
+              '<div class="hs-mc-setting-row hs-mc-setting-row-split">' +
+              '<span class="hs-mc-setting-label" style="font-size:13px">' +
+              escapeHtml(name) +
+              (plat ? ' · ' + escapeHtml(plat) : '') +
+              '</span>' +
+              hsXButtonHtml(
+                'hs-x-inline hs-mc-unblock-btn',
+                t('mc_input_unblock'),
+                'data-key="' + escapeHtml(k) + '" title="' + t('mc_input_unblock') + '"',
+              ) +
+              '</div>'
+            )
+          })
+          .join('')) +
+    '</div>'
+  )
+}
+
 // no pings: people whose lines show but never ping you (ping-gate.js). One row per login, with its platform.
 function _renderPingIgnoreGroup() {
   return (
@@ -894,6 +926,7 @@ function _renderCategoryPaneInner(cat) {
     return (
       _regSections(cat, ['tabs', 'subsystems', 'language', 'privacy']) +
       _renderMutedGroup() +
+      _renderBlockedGroup() +
       _renderPingIgnoreGroup() +
       _renderBackupGroup()
     )
@@ -1595,6 +1628,12 @@ function renderSettingsTab() {
         renderMessages(currentTab)
         renderSettingsTab()
       }
+      return
+    }
+
+    var unblockBtn = e.target.closest('.hs-mc-unblock-btn[data-key]')
+    if (unblockBtn) {
+      unblockListed(unblockBtn.dataset.key).then(renderSettingsTab)
       return
     }
 

@@ -589,6 +589,12 @@
   "mc_settings_unmute": {
     "message": "unmute"
   },
+  "mc_settings_blocked_users": {
+    "message": "blocked users"
+  },
+  "mc_settings_no_blocked": {
+    "message": "no blocked users"
+  },
   "mc_pred_no_active": {
     "message": "no active prediction"
   },
@@ -6454,6 +6460,9 @@
   },
   "slash_desc_block": {
     "message": "toggle a block"
+  },
+  "slash_desc_blocks": {
+    "message": "open the list of people you blocked"
   },
   "slash_desc_hide": {
     "message": "hide someone in this tab only, until reload"

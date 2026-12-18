@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "ontdempen"
   },
+  "mc_settings_blocked_users": {
+    "message": "geblokkeerde gebruikers"
+  },
+  "mc_settings_no_blocked": {
+    "message": "geen geblokkeerde gebruikers"
+  },
   "mc_pred_no_active": {
     "message": "geen actieve voorspelling"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "blokkade aan/uit"
+  },
+  "slash_desc_blocks": {
+    "message": "open de lijst van mensen die je blokkeerde"
   },
   "slash_desc_hide": {
     "message": "verberg iemand alleen in deze tab, tot herladen"

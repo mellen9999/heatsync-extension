@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "poista vaimennus"
   },
+  "mc_settings_blocked_users": {
+    "message": "estetyt käyttäjät"
+  },
+  "mc_settings_no_blocked": {
+    "message": "ei estettyjä käyttäjiä"
+  },
   "mc_pred_no_active": {
     "message": "ei aktiivista ennustusta"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "vaihda estoa"
+  },
+  "slash_desc_blocks": {
+    "message": "avaa lista estämistäsi"
   },
   "slash_desc_hide": {
     "message": "piilota joku vain tässä välilehdessä, kunnes lataat uudelleen"

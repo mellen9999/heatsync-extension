@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "размутить"
   },
+  "mc_settings_blocked_users": {
+    "message": "заблокированные пользователи"
+  },
+  "mc_settings_no_blocked": {
+    "message": "нет заблокированных пользователей"
+  },
   "mc_pred_no_active": {
     "message": "нет активных предсказаний"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "переключить блокировку"
+  },
+  "slash_desc_blocks": {
+    "message": "открыть список заблокированных тобой"
   },
   "slash_desc_hide": {
     "message": "скрыть человека только в этой вкладке, до перезагрузки"

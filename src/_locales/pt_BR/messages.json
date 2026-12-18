@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "desmutar"
   },
+  "mc_settings_blocked_users": {
+    "message": "usuários bloqueados"
+  },
+  "mc_settings_no_blocked": {
+    "message": "nenhum usuário bloqueado"
+  },
   "mc_pred_no_active": {
     "message": "nenhuma previsão ativa"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "alterna um bloqueio"
+  },
+  "slash_desc_blocks": {
+    "message": "abre a lista de quem você bloqueou"
   },
   "slash_desc_hide": {
     "message": "oculta alguém só nesta aba, até recarregar"

@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "sesi aç"
   },
+  "mc_settings_blocked_users": {
+    "message": "engellenen kullanıcılar"
+  },
+  "mc_settings_no_blocked": {
+    "message": "engellenen kullanıcı yok"
+  },
   "mc_pred_no_active": {
     "message": "aktif tahmin yok"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "engeli aç/kapat"
+  },
+  "slash_desc_blocks": {
+    "message": "engellediklerinin listesini aç"
   },
   "slash_desc_hide": {
     "message": "birini sadece bu tabda, yeniden yüklenene kadar gizle"

@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "अनम्यूट"
   },
+  "mc_settings_blocked_users": {
+    "message": "ब्लॉक किए गए उपयोगकर्ता"
+  },
+  "mc_settings_no_blocked": {
+    "message": "कोई ब्लॉक किया गया उपयोगकर्ता नहीं"
+  },
   "mc_pred_no_active": {
     "message": "कोई सक्रिय भविष्यवाणी नहीं"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "ब्लॉक टॉगल करो"
+  },
+  "slash_desc_blocks": {
+    "message": "जिन्हें आपने ब्लॉक किया उनकी सूची खोलें"
   },
   "slash_desc_hide": {
     "message": "किसी को सिर्फ़ इस टैब में छिपाओ, रीलोड तक"

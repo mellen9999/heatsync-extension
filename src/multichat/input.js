@@ -6674,6 +6674,7 @@ const COMMAND_RECEIPT_SCOPE = {
   mute: 'global',
   unmute: 'global',
   block: 'global',
+  blocks: 'none', // opens the list in settings — the list is the confirmation
   hide: 'global',
   unhide: 'global',
   note: 'global',
@@ -7736,6 +7737,13 @@ async function handleSlashCommand(text, input) {
     // _toggleMcBlock inside it show their own success/error toast, so don't add
     // a second one here.
     await hsBlockFromMenu(user, hostPlatform || 'twitch')
+    clearInput(input)
+    return true
+  }
+
+  // ── /blocks — the list of who you blocked, with unblock, beside the mutes (settings, system) ──
+  if (cmd === 'blocks') {
+    switchTab('settings', 'system')
     clearInput(input)
     return true
   }

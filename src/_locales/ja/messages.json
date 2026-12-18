@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "ミュート解除"
   },
+  "mc_settings_blocked_users": {
+    "message": "ブロックユーザー"
+  },
+  "mc_settings_no_blocked": {
+    "message": "ブロックユーザーなし"
+  },
   "mc_pred_no_active": {
     "message": "アクティブな予測なし"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "ブロックを切り替え"
+  },
+  "slash_desc_blocks": {
+    "message": "ブロックした人の一覧を開く"
   },
   "slash_desc_hide": {
     "message": "このタブだけで非表示 (再読み込みまで)"

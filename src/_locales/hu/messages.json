@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "némítás feloldása"
   },
+  "mc_settings_blocked_users": {
+    "message": "letiltott felhasználók"
+  },
+  "mc_settings_no_blocked": {
+    "message": "nincs letiltott felhasználó"
+  },
   "mc_pred_no_active": {
     "message": "nincs aktív predikció"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "blokk ki/be"
+  },
+  "slash_desc_blocks": {
+    "message": "megnyitja a letiltott emberek listáját"
   },
   "slash_desc_hide": {
     "message": "valaki elrejtése csak ezen a lapon, újratöltésig"

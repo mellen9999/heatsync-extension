@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "解除靜音"
   },
+  "mc_settings_blocked_users": {
+    "message": "已封鎖使用者"
+  },
+  "mc_settings_no_blocked": {
+    "message": "沒有封鎖的使用者"
+  },
   "mc_pred_no_active": {
     "message": "沒有進行中的預測"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "切換封鎖"
+  },
+  "slash_desc_blocks": {
+    "message": "開啟你封鎖的人的清單"
   },
   "slash_desc_hide": {
     "message": "僅在此分頁隱藏某人，重新整理前有效"

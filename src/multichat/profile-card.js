@@ -1611,6 +1611,21 @@ async function pcToggleFollow(profileId, username, currentlyFollowing) {
 // idempotent error responses ('User already blocked' / no record) are treated
 // as success. After block, profile auto-unfollows server-side, so we mirror
 // that in the relationship object.
+// One entry of the blocked list in settings, unblocked: the account's block when the name is a heatsync profile (the
+// server's answer comes first), else this browser's own. The entry leaves the list either way, a legacy bare one too.
+async function unblockListed(key) {
+  const [plat, name] = key.includes(':') ? key.split(':') : [null, key]
+  const platform = plat === 'yt' ? 'youtube' : plat
+  const p = typeof resolveIdentity === 'function' ? (await resolveIdentity(name, { platform }))?.profile : null
+  const id = p?.id || p?.userId
+  if (id) await pcToggleBlock(id, name, true, platform)
+  else showToast(t('mc_input_unblocked', [name]), 'success')
+  blockedUsers.delete(key)
+  blockedUsers.delete(name)
+  safeSendMessage({ type: 'unblock_user', username: key })
+  renderMessages(currentTab, { bypassScrollPause: true })
+}
+
 async function pcToggleBlock(profileId, username, currentlyBlocked, platform = activeProfileCard?.platform) {
   const card = activeProfileCard // the answer is for this card: another one may be open by then
   if (!profileId) {

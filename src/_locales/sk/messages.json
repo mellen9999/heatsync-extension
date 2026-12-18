@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "zrušiť stíšenie"
   },
+  "mc_settings_blocked_users": {
+    "message": "blokovaní používatelia"
+  },
+  "mc_settings_no_blocked": {
+    "message": "žiadni blokovaní používatelia"
+  },
   "mc_pred_no_active": {
     "message": "žiadna aktívna predikcia"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "prepne blok"
+  },
+  "slash_desc_blocks": {
+    "message": "otvor zoznam ľudí, ktorých si zablokoval"
   },
   "slash_desc_hide": {
     "message": "skryje niekoho iba v tejto karte, do obnovenia"

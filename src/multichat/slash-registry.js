@@ -139,6 +139,7 @@ export const SLASH_REGISTRY = [
   },
   { cmd: 'unmute', args: '<user>', desc: 'clear a mute', on: 'both', needs: 'none', does: 'local' },
   { cmd: 'block', args: '<user>', desc: 'toggle a block', on: 'both', needs: 'login', does: 'heatsync' },
+  { cmd: 'blocks', args: '', desc: 'open the list of people you blocked', on: 'ext', needs: 'none', does: 'local' },
   {
     cmd: 'hide',
     args: '<user>',
@@ -473,6 +474,7 @@ export const SLASH_SECTIONS = [
       'mute',
       'unmute',
       'block',
+      'blocks',
       'hide',
       'unhide',
       'note',

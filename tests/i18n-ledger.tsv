@@ -1377,6 +1377,7 @@ mc_settings_ban_reasons	5b112c8f	214e01c7
 mc_settings_ban_reasons_desc	463f65c0	9ad06944
 mc_settings_big_emote_lines	e6e348c1	9eebc16b
 mc_settings_big_emote_lines_desc	2d057965	7f212f61
+mc_settings_blocked_users	d0998d9f	5fa06fdd
 mc_settings_browser_notification	a0ddda4e	32d9d27e
 mc_settings_browser_notification_desc	685bea60	35fd80be
 mc_settings_case_insensitive_emotes	4e778d64	b71c0268
@@ -1469,6 +1470,7 @@ mc_settings_mod_toolbar_buttons_desc	50c2e853	cb52474a
 mc_settings_muted_users	1f96dcc0	4e82c136
 mc_settings_name_paints	0e948de0	795e17f3
 mc_settings_name_paints_desc	fa95576c	c9994725
+mc_settings_no_blocked	72fae1c6	6bf07692
 mc_settings_no_muted	36859c89	4b2caf8c
 mc_settings_no_ping_ignores	c7ff11c0	4bcab467
 mc_settings_notif_dm	c56359ed	33386c81
@@ -1944,6 +1946,7 @@ slash_desc_ban	9c604fed	b66cbca4
 slash_desc_bet	efa44e61	c91dbe62
 slash_desc_block	cd640a0b	c09bcba9
 slash_desc_blocked	c7f4f5eb	b50c6c1b
+slash_desc_blocks	f7c3c475	7c79c494
 slash_desc_cancelpred	c3ca1593	20c6532c
 slash_desc_color	88870940	b4851f11
 slash_desc_delete	0eb7becc	2a8cb538

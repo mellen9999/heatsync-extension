@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "إلغاء الكتم"
   },
+  "mc_settings_blocked_users": {
+    "message": "المستخدمون المحظورون"
+  },
+  "mc_settings_no_blocked": {
+    "message": "لا يوجد مستخدمون محظورون"
+  },
   "mc_pred_no_active": {
     "message": "لا توقعات نشطة"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "بدّل الحظر"
+  },
+  "slash_desc_blocks": {
+    "message": "افتح قائمة من حظرتهم"
   },
   "slash_desc_hide": {
     "message": "أخفِ أحدًا في هذا التبويب فقط، حتى إعادة التحميل"

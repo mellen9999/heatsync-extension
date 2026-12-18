@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "fjern demping"
   },
+  "mc_settings_blocked_users": {
+    "message": "blokkerte brukere"
+  },
+  "mc_settings_no_blocked": {
+    "message": "ingen blokkerte brukere"
+  },
   "mc_pred_no_active": {
     "message": "ingen aktiv prediction"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "veksle en blokkering"
+  },
+  "slash_desc_blocks": {
+    "message": "åpne listen over de du har blokkert"
   },
   "slash_desc_hide": {
     "message": "skjul noen bare i denne fanen, til du laster på nytt"

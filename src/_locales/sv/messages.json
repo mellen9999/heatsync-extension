@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "avtysta"
   },
+  "mc_settings_blocked_users": {
+    "message": "blockerade användare"
+  },
+  "mc_settings_no_blocked": {
+    "message": "inga blockerade användare"
+  },
   "mc_pred_no_active": {
     "message": "ingen aktiv prediction"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "växla en blockering"
+  },
+  "slash_desc_blocks": {
+    "message": "öppna listan över dem du blockerat"
   },
   "slash_desc_hide": {
     "message": "dölj någon bara i den här fliken, tills omladdning"

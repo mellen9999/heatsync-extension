@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "음소거 해제"
   },
+  "mc_settings_blocked_users": {
+    "message": "차단된 사용자"
+  },
+  "mc_settings_no_blocked": {
+    "message": "차단된 사용자 없음"
+  },
   "mc_pred_no_active": {
     "message": "활성 예측 없음"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "차단 토글"
+  },
+  "slash_desc_blocks": {
+    "message": "차단한 사람 목록 열기"
   },
   "slash_desc_hide": {
     "message": "새로고침 전까지 이 탭에서만 숨기기"

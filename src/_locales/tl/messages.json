@@ -588,6 +588,12 @@
   "mc_settings_unmute": {
     "message": "i-unmute"
   },
+  "mc_settings_blocked_users": {
+    "message": "naka-block na users"
+  },
+  "mc_settings_no_blocked": {
+    "message": "walang naka-block na users"
+  },
   "mc_pred_no_active": {
     "message": "walang aktibong prediction"
   },
@@ -6435,6 +6441,9 @@
   },
   "slash_desc_block": {
     "message": "i-toggle ang block"
+  },
+  "slash_desc_blocks": {
+    "message": "buksan ang listahan ng mga na-block mo"
   },
   "slash_desc_hide": {
     "message": "itago ang isang tao sa tab na ito lang, hanggang sa reload"

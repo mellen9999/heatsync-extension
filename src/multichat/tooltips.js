@@ -1134,6 +1134,7 @@ function renderProfileCard(p, platform, extras = {}) {
     { profile: p },
     {
       hint: { platform: platform || undefined, login: uname || undefined },
+      viewerId: typeof hsCurrentUserId === 'string' ? hsCurrentUserId : null,
       capabilities: {},
       pronouns: extras.pronouns || null,
       extraSheet: extras.sheetRows || [],

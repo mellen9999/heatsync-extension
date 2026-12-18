@@ -1010,6 +1010,10 @@ function renderProfileCardView() {
     },
     {
       hint: { platform: platform || undefined, login: (username || '').toLowerCase() },
+      // who is looking: on your own card the model offers nothing to do to yourself and hides the heat rows;
+      // the channel it was opened from keeps "also in" to the other rooms
+      viewerId: typeof hsCurrentUserId === 'string' ? hsCurrentUserId : null,
+      channel: activeProfileCard.followageChannel || undefined,
       capabilities: { follow: true, whisper: true, dm: true, mention: true, mute: true, block: true, isBlocked },
       extraSheet: [...pcBuildSessionSheetRows(username), ...(activeProfileCard.followageRows || [])],
       modGroups: pcBuildModGroups(username, platform),

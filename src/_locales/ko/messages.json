@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "개인정보 설정을 불러오지 못했습니다 — 새로고침해서 다시 시도하세요"
+  },
+  "mc_set_push_test": {
+    "message": "테스트 알림 보내기"
+  },
+  "mc_set_push_test_tip": {
+    "message": "푸시가 켜진 내 기기에 알림을 한 번 보냅니다"
+  },
+  "mc_set_push_test_sent": {
+    "message": "테스트 보냄"
+  },
+  "mc_set_push_test_failed": {
+    "message": "테스트 실패"
   }
 }

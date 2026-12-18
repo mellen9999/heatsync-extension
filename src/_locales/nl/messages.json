@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "je privacyinstellingen konden niet worden geladen — herlaad om het opnieuw te proberen"
+  },
+  "mc_set_push_test": {
+    "message": "stuur een testmelding"
+  },
+  "mc_set_push_test_tip": {
+    "message": "stuurt één melding naar je apparaten waarop push aan staat"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test verstuurd"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test mislukt"
   }
 }

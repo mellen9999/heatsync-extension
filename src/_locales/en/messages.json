@@ -8504,5 +8504,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "couldn't load your privacy settings — reload to try again"
+  },
+  "mc_set_push_test": {
+    "message": "send a test notification"
+  },
+  "mc_set_push_test_tip": {
+    "message": "sends one push to your devices that have push on"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test sent"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test failed"
   }
 }

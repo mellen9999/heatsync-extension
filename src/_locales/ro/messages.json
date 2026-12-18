@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "setările de confidențialitate nu s-au putut încărca — reîncarcă pentru a încerca din nou"
+  },
+  "mc_set_push_test": {
+    "message": "trimite o notificare de test"
+  },
+  "mc_set_push_test_tip": {
+    "message": "trimite o notificare pe dispozitivele tale cu push activat"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test trimis"
+  },
+  "mc_set_push_test_failed": {
+    "message": "testul a eșuat"
   }
 }

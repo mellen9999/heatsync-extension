@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "プライバシー設定を読み込めませんでした — 再読み込みしてもう一度お試しください"
+  },
+  "mc_set_push_test": {
+    "message": "テスト通知を送る"
+  },
+  "mc_set_push_test_tip": {
+    "message": "プッシュがオンの端末に通知を1件送ります"
+  },
+  "mc_set_push_test_sent": {
+    "message": "テストを送信した"
+  },
+  "mc_set_push_test_failed": {
+    "message": "テストに失敗"
   }
 }

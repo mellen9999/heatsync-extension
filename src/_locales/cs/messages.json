@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "nastavení soukromí se nepodařilo načíst — obnov stránku a zkus to znovu"
+  },
+  "mc_set_push_test": {
+    "message": "poslat zkušební oznámení"
+  },
+  "mc_set_push_test_tip": {
+    "message": "pošle jedno oznámení na tvá zařízení se zapnutými oznámeními"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test odeslán"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test selhal"
   }
 }

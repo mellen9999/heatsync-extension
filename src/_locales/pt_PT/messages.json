@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "não foi possível carregar as tuas definições de privacidade — recarrega para tentar novamente"
+  },
+  "mc_set_push_test": {
+    "message": "enviar notificação de teste"
+  },
+  "mc_set_push_test_tip": {
+    "message": "envia uma notificação para os teus dispositivos com push ativado"
+  },
+  "mc_set_push_test_sent": {
+    "message": "teste enviado"
+  },
+  "mc_set_push_test_failed": {
+    "message": "teste falhou"
   }
 }

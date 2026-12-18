@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "hindi ma-load ang iyong privacy settings — i-reload para subukan ulit"
+  },
+  "mc_set_push_test": {
+    "message": "magpadala ng test na abiso"
+  },
+  "mc_set_push_test_tip": {
+    "message": "magpapadala ng isang abiso sa mga device mo na naka-on ang push"
+  },
+  "mc_set_push_test_sent": {
+    "message": "naipadala ang test"
+  },
+  "mc_set_push_test_failed": {
+    "message": "pumalya ang test"
   }
 }

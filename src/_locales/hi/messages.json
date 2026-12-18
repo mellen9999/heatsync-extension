@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "आपकी गोपनीयता सेटिंग्स लोड नहीं हो सकीं — फिर से कोशिश करने के लिए रीलोड करें"
+  },
+  "mc_set_push_test": {
+    "message": "टेस्ट सूचना भेजो"
+  },
+  "mc_set_push_test_tip": {
+    "message": "पुश चालू वाले तुम्हारे डिवाइस पर एक सूचना भेजता है"
+  },
+  "mc_set_push_test_sent": {
+    "message": "टेस्ट भेजा"
+  },
+  "mc_set_push_test_failed": {
+    "message": "टेस्ट फ़ेल"
   }
 }

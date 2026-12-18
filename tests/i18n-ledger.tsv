@@ -1376,6 +1376,10 @@ mc_set_push_live	16f87167	d8cc5686
 mc_set_push_mentions	48979fc5	6c4220cc
 mc_set_push_signin	08ded604	4f5196d3
 mc_set_push_streamer	bfd4bc15	469d1f1b
+mc_set_push_test	e3a5df77	bc087217
+mc_set_push_test_failed	ab8a8f8a	6416de9a
+mc_set_push_test_sent	b05cf769	c95c212d
+mc_set_push_test_tip	ad512c3b	28659ee6
 mc_set_reload	ed7cdd8c	17584c43
 mc_set_reset_all_title	ced37892	1efaf279
 mc_set_scope_all	13254bc4	c2299429

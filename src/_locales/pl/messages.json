@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "nie udało się wczytać ustawień prywatności — odśwież, aby spróbować ponownie"
+  },
+  "mc_set_push_test": {
+    "message": "wyślij powiadomienie testowe"
+  },
+  "mc_set_push_test_tip": {
+    "message": "wysyła jedno powiadomienie na twoje urządzenia z włączonym push"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test wysłany"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test nie wyszedł"
   }
 }

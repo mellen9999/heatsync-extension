@@ -1519,6 +1519,23 @@ const SETTINGS = [
     dependsOn: { key: 'hs_push_on' },
     chromeOnly: true,
   },
+  // the site's own test (POST /api/push/test): one push to the devices the account holds; a button, not a value
+  {
+    key: 'hs_push_test',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_push_test',
+    tipKey: 'mc_set_push_test_tip',
+    control: 'custom',
+    alias: 'push test notification send try',
+    dependsOn: { key: 'hs_push_on' },
+    chromeOnly: true,
+    noReset: true,
+  },
   {
     key: 'mentionTitleFlash',
     type: 'bool',

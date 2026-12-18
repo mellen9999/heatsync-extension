@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "無法載入你的隱私設定 — 請重新整理再試一次"
+  },
+  "mc_set_push_test": {
+    "message": "傳送測試通知"
+  },
+  "mc_set_push_test_tip": {
+    "message": "向已開啟推播的裝置傳送一則通知"
+  },
+  "mc_set_push_test_sent": {
+    "message": "測試已送出"
+  },
+  "mc_set_push_test_failed": {
+    "message": "測試失敗"
   }
 }

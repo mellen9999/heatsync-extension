@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "kunne ikke laste personverninnstillingene dine — last inn på nytt for å prøve igjen"
+  },
+  "mc_set_push_test": {
+    "message": "send et testvarsel"
+  },
+  "mc_set_push_test_tip": {
+    "message": "sender ett varsel til enhetene dine der push er på"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test sendt"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test feilet"
   }
 }

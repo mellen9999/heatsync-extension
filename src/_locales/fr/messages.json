@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "impossible de charger tes réglages de confidentialité — recharge pour réessayer"
+  },
+  "mc_set_push_test": {
+    "message": "envoyer une notification de test"
+  },
+  "mc_set_push_test_tip": {
+    "message": "envoie une notification à tes appareils où les notifications sont activées"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test envoyé"
+  },
+  "mc_set_push_test_failed": {
+    "message": "échec du test"
   }
 }

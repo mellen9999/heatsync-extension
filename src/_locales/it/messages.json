@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "impossibile caricare le impostazioni sulla privacy — ricarica per riprovare"
+  },
+  "mc_set_push_test": {
+    "message": "invia una notifica di prova"
+  },
+  "mc_set_push_test_tip": {
+    "message": "invia una notifica ai tuoi dispositivi con le notifiche push attive"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test inviato"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test fallito"
   }
 }

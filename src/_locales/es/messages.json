@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "no se pudieron cargar tus ajustes de privacidad — recarga para intentarlo de nuevo"
+  },
+  "mc_set_push_test": {
+    "message": "enviar una notificación de prueba"
+  },
+  "mc_set_push_test_tip": {
+    "message": "envía una notificación a tus dispositivos con las notificaciones activadas"
+  },
+  "mc_set_push_test_sent": {
+    "message": "prueba enviada"
+  },
+  "mc_set_push_test_failed": {
+    "message": "falló la prueba"
   }
 }

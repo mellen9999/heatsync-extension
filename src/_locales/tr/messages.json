@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "gizlilik ayarların yüklenemedi — tekrar denemek için sayfayı yenile"
+  },
+  "mc_set_push_test": {
+    "message": "test bildirimi gönder"
+  },
+  "mc_set_push_test_tip": {
+    "message": "push açık olan cihazlarına bir bildirim gönderir"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test gönderildi"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test başarısız"
   }
 }

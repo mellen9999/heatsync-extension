@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "nem sikerült betölteni az adatvédelmi beállításaidat — töltsd újra az oldalt"
+  },
+  "mc_set_push_test": {
+    "message": "tesztértesítés küldése"
+  },
+  "mc_set_push_test_tip": {
+    "message": "egy értesítést küld azokra az eszközeidre, ahol be van kapcsolva a push"
+  },
+  "mc_set_push_test_sent": {
+    "message": "teszt elküldve"
+  },
+  "mc_set_push_test_failed": {
+    "message": "a teszt nem sikerült"
   }
 }

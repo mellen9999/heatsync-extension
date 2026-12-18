@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "yksityisyysasetuksia ei voitu ladata — lataa sivu uudelleen ja yritä uudestaan"
+  },
+  "mc_set_push_test": {
+    "message": "lähetä testi-ilmoitus"
+  },
+  "mc_set_push_test_tip": {
+    "message": "lähettää yhden ilmoituksen laitteisiisi, joissa push on päällä"
+  },
+  "mc_set_push_test_sent": {
+    "message": "testi lähetetty"
+  },
+  "mc_set_push_test_failed": {
+    "message": "testi epäonnistui"
   }
 }

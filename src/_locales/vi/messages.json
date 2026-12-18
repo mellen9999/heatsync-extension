@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "không tải được cài đặt quyền riêng tư — tải lại để thử lần nữa"
+  },
+  "mc_set_push_test": {
+    "message": "gửi thông báo thử"
+  },
+  "mc_set_push_test_tip": {
+    "message": "gửi một thông báo tới các thiết bị của bạn đã bật push"
+  },
+  "mc_set_push_test_sent": {
+    "message": "đã gửi thử"
+  },
+  "mc_set_push_test_failed": {
+    "message": "gửi thử thất bại"
   }
 }

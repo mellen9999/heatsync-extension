@@ -8484,5 +8484,17 @@
   },
   "mc_set_priv_unloaded": {
     "message": "dina integritetsinställningar kunde inte laddas — ladda om för att försöka igen"
+  },
+  "mc_set_push_test": {
+    "message": "skicka en testavisering"
+  },
+  "mc_set_push_test_tip": {
+    "message": "skickar en avisering till dina enheter där push är på"
+  },
+  "mc_set_push_test_sent": {
+    "message": "test skickat"
+  },
+  "mc_set_push_test_failed": {
+    "message": "test misslyckades"
   }
 }

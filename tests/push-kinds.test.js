@@ -7,7 +7,9 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { Window } from 'happy-dom'
 import { SETTINGS } from '../src/lib/settings-schema.js'
+import { t } from './en-t.js'
 
 const BG = readFileSync(join(import.meta.dir, '..', 'src', 'background', '08-diag-push.js'), 'utf8')
 const MSG = readFileSync(join(import.meta.dir, '..', 'src', 'background', '07-handle-message.js'), 'utf8')
@@ -109,5 +111,94 @@ describe('the settings rows', () => {
     expect(SETTINGS_JS).toContain("{ type: 'push_pref', key: def.pushKey, on: v === true }")
     expect(MSG).toContain("message.type === 'push_pref'")
     expect(MSG).toContain('pushPrefSet(message.key, message.on === true)')
+  })
+})
+
+// the "send a test notification" button: the site's own test (POST /api/push/test), after the push switch
+describe('the test button', () => {
+  const UI = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'account-rows-ui.js'), 'utf8')
+  const PART = UI.slice(UI.indexOf('function pushTestRow('))
+  const row = SETTINGS.find((d) => d.key === 'hs_push_test')
+
+  function rig({ token = 'tok', answer = () => ({ ok: true, data: { success: true } }) } = {}) {
+    const calls = []
+    const toasts = []
+    const win = new Window()
+    const g = {
+      t,
+      escapeHtml: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
+      _setLabel: (d) => t(d.labelKey),
+      _setTip: (d) => t(d.tipKey),
+      FR_BTN: 'x:y',
+      hsAuthToken: token,
+      hsNeedsAccountToast: () => toasts.push('needs account'),
+      hsNeedsAccount: (r) => {
+        if (r?.status !== 401) return false
+        toasts.push('needs account')
+        return true
+      },
+      apiFetch: async (path, o) => {
+        calls.push([path, o?.method])
+        return answer()
+      },
+    }
+    const api = new Function(...Object.keys(g), `${PART}\nreturn { pushTestRow, pushTestClick }`)(...Object.values(g))
+    const host = win.document.createElement('div')
+    host.innerHTML = api.pushTestRow(row).html
+    return {
+      ...api,
+      calls,
+      toasts,
+      host,
+      btn: host.querySelector('[data-push-test]'),
+      status: host.querySelector('[data-push-test-status]'),
+    }
+  }
+
+  test('a row that only shows with push on, in chrome, and is not reset with the device', () => {
+    expect(row.dependsOn).toEqual({ key: 'hs_push_on' })
+    expect(row.chromeOnly).toBe(true)
+    expect(row.noReset).toBe(true)
+    expect(row.control).toBe('custom')
+  })
+  test('the row says what happens, in words, before the click', () => {
+    const a = rig()
+    expect(a.host.textContent).toContain(t('mc_set_push_test_tip'))
+    expect(a.btn.textContent).toBe('send a test notification')
+  })
+  test('a click is one POST /api/push/test and says "test sent"; nothing else is asked', async () => {
+    const a = rig()
+    await a.pushTestClick(a.btn)
+    expect(a.calls).toEqual([['/api/push/test', 'POST']])
+    expect(a.status.textContent).toBe('test sent')
+    expect(a.btn.disabled).toBe(false)
+  })
+  test('a refusal says "test failed"; a thrown read too; a 401 asks for an account', async () => {
+    const a = rig({ answer: () => ({ ok: false, status: 400, error: 'push notifications not configured' }) })
+    await a.pushTestClick(a.btn)
+    expect(a.status.textContent).toBe('test failed')
+    const b = rig({
+      answer: () => {
+        throw new Error('x')
+      },
+    })
+    await b.pushTestClick(b.btn)
+    expect(b.status.textContent).toBe('test failed')
+    const c = rig({ answer: () => ({ ok: false, status: 401 }) })
+    await c.pushTestClick(c.btn)
+    expect(c.toasts).toEqual(['needs account'])
+    expect(c.status.textContent).toBe('')
+  })
+  test('signed out: the needs-an-account line, no request', async () => {
+    const a = rig({ token: false })
+    await a.pushTestClick(a.btn)
+    expect(a.calls).toEqual([])
+    expect(a.toasts).toEqual(['needs account'])
+  })
+  test('wired: settings-ui draws it for its key and routes the click', () => {
+    const ui = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'settings-ui.js'), 'utf8')
+    expect(ui).toContain("if (def.key === 'hs_push_test') rows.push(pushTestRow(def))")
+    expect(ui).toContain("e.target.closest('[data-push-test]')")
+    expect(ui).toContain('pushTestClick(ptEl)')
   })
 })

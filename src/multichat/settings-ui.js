@@ -218,6 +218,7 @@ function _rowsForDef(def) {
   if (def.control === 'custom') {
     if (def.key === 'mentionSoundName') rows.push(sfxMentionRow(def))
     if (def.key === 'theme') rows.push(themeRow(def))
+    if (def.key === 'hs_push_test') rows.push(pushTestRow(def))
     return rows
   }
   var base = (
@@ -1606,6 +1607,13 @@ function renderSettingsTab() {
     var sfxEl = e.target.closest('[data-sfx-action]')
     if (sfxEl) {
       sfxHandleAction(sfxEl)
+      return
+    }
+
+    // Push test button — data-push-test
+    var ptEl = e.target.closest('[data-push-test]')
+    if (ptEl) {
+      pushTestClick(ptEl)
       return
     }
 

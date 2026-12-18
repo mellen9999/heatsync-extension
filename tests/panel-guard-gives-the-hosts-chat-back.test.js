@@ -25,6 +25,14 @@ function page(o = {}) {
   const [l, t, w, h] = o.box || [1260, 900, 340, 0]
   c.getBoundingClientRect = () => ({ left: l, top: t, width: w, height: h, right: l + w, bottom: t + h })
   if (o.display) c.style.display = o.display
+  if (o.above) {
+    // a collapsed column: the container's own display is fine, something above it is hidden
+    const col = doc.createElement('div')
+    col.style.display = o.above
+    doc.body.insertBefore(col, c)
+    col.appendChild(c)
+  }
+  if (o.cv) c.checkVisibility = o.cv
   if (o.hidden) Object.defineProperty(doc, 'hidden', { value: true })
   if (o.fullscreen) Object.defineProperty(doc, 'fullscreenElement', { value: doc.body })
   for (const v of ['--hs-kick-topnav-h', '--hs-kick-sidebar-w']) doc.documentElement.style.setProperty(v, '900px')
@@ -225,6 +233,18 @@ never('a window smaller than two floors', { win: [280, 900] })
 never('a hidden tab', { hidden: true })
 never('the host chat showing (native not hidden)', { body: '' })
 never('the panel hidden by a rule', { display: 'none', box: [0, 0, 0, 0] })
+// a column folded away above the panel (twitch's collapsed right column) is "nothing to judge", not a broken panel
+never('a hidden ancestor (no checkVisibility)', { above: 'none', box: [0, 0, 0, 0] })
+never('a hidden ancestor (checkVisibility says so)', { cv: () => false, box: [0, 0, 0, 0] })
+
+test('checkVisibility true and a bad box: still judged; a visible ancestor does not hide the panel', () => {
+  const g = page({ body: KICK_HIDDEN, cv: () => true })
+  for (let t = 1000; t <= 8000; t += 1000) g.panelGuardTick(t)
+  expect(g.calls.hidden).toEqual([false])
+  const h = page({ body: KICK_HIDDEN, above: 'block' })
+  for (let t = 1000; t <= 8000; t += 1000) h.panelGuardTick(t)
+  expect(h.calls.hidden).toEqual([false])
+})
 
 test('twitch and youtube: the same guard, each gives back its own chat', () => {
   const tw = page({ platform: 'twitch', html: '<div class="chat-shell hs-native-hidden"></div>' })

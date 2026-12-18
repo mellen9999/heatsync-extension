@@ -73,6 +73,17 @@ function panelGuardStep(st, reason, now) {
   return 'giveback'
 }
 
+/** True when the panel, or anything above it, is not rendered at all (display: none). */
+function panelHiddenAbove(c) {
+  try {
+    if (typeof c.checkVisibility === 'function') return !c.checkVisibility()
+  } catch (_) {}
+  for (let e = c; e && e !== document.documentElement; e = e.parentElement) {
+    if (getComputedStyle(e).display === 'none') return true
+  }
+  return false
+}
+
 /** The panel's box and dock as the guard reads them, or null when the panel is not meant to be large now. */
 function panelGuardLook() {
   const c = document.getElementById('hs-mc-container')
@@ -84,8 +95,9 @@ function panelGuardLook() {
   const win = { w: window.innerWidth, h: window.innerHeight }
   // a window smaller than two floors can not hold a panel that size, whatever we do
   if (win.w < PANEL_FLOOR * 2 || win.h < PANEL_FLOOR * 2) return null
-  // hidden by a rule of ours or the host's (twitch folds its column away in theatre and on narrow windows)
-  if (getComputedStyle(c).display === 'none') return null
+  // hidden by a rule of ours or the host's, or by something above it (twitch folds its column away in
+  // theatre and on narrow windows): a panel that is not drawn on purpose has no box to judge
+  if (panelHiddenAbove(c)) return null
   // only when the host's chat is hidden behind the panel: with it showing, nobody lacks a chat
   if (!hostChatHidden()) return null
   const b = c.getBoundingClientRect()

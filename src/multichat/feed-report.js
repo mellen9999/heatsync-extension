@@ -22,8 +22,8 @@ function feedReportable(m) {
  * @returns {HsCtxItem}
  */
 function feedReportItem(m, x, y, keyboard, open = showHsCtxMenu) {
-  if (feedReported.has(m.base36_id)) return { label: t('mc_feed_reported'), disabled: true }
-  return { label: t('mc_feed_report'), fn: () => feedReportMenu(m, x, y, keyboard, open) }
+  if (feedReported.has(m.base36_id)) return { act: 'report', label: t('mc_feed_reported'), disabled: true }
+  return { act: 'report', label: t('mc_feed_report'), fn: () => feedReportMenu(m, x, y, keyboard, open) }
 }
 
 function feedReportMenu(m, x, y, keyboard, open = showHsCtxMenu) {

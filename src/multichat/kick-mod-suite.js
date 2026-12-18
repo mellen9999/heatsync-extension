@@ -405,6 +405,7 @@ async function kickModCommand(slug, input) {
 // the row menu's "mod tools" item: kick's panel on a kick row, twitch's otherwise
 function modToolsItem(isKick, channel) {
   return {
+    act: 'mod_tools',
     label: t('content_card_mod_tools'),
     fn: () => (isKick ? openKickModSuite(channel) : openModSuite(channel, 'shield')),
   }

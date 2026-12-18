@@ -75,7 +75,8 @@ function pingMenuItems(username, platform, isFeedPost) {
   const on = isPingIgnored(username, platform)
   return [
     {
-      label: t(on ? 'mc_input_ping_on' : 'mc_input_ping_off', [username]),
+      act: on ? 'allow_pings' : 'no_pings',
+      ...hsCtxNamed(on ? 'mc_input_ping_on' : 'mc_input_ping_off', username),
       fn: () => setPingIgnore(username, platform, !on),
     },
   ]

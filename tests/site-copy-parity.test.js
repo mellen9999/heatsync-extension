@@ -84,6 +84,7 @@ const FILES = [
   ['shared/theme.js', 'shared/theme.js'],
   ['shared/themes.vectors.json', 'shared/themes.vectors.json'],
   ['shared/themes.vectors.history', 'shared/themes.vectors.history'],
+  ['shared/menu-actions.vectors.json', 'shared/menu-actions.vectors.json'],
   ['tests/helpers/emote-world.ts', 'tests/helpers/emote-world.ts'],
 ]
 

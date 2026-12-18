@@ -1,0 +1,193 @@
+/**
+ * The colour of each action word in a message menu is one map for every heatsync app:
+ * shared/menu-actions.vectors.json, the site's file held here byte for byte (site-copy-parity).
+ * Here: the menu's port (HS_MENU_ACTS in ctx-menu.js) says what the file says, the stylesheet draws each
+ * kind in the file's colour and bold, and no row of the message menu is left without an action id.
+ */
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const ROOT = join(import.meta.dir, '..')
+const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
+const MAP = JSON.parse(read('shared', 'menu-actions.vectors.json'))
+const CTX = read('src', 'multichat', 'ctx-menu.js')
+const CSS = read('src', 'multichat', 'styles', '09-tooltips-menus.css')
+
+/** the css variable this stylesheet draws each theme slot with */
+const slotVar = (slot) => `--hs-${slot}`
+
+/** the port as the bundle has it, with a stand-in for the translator: "$1" in a key is where the name goes */
+const port = (() => {
+  const from = CTX.indexOf('const HS_MENU_ACTS')
+  const to = CTX.indexOf('let hsCtxOpen')
+  expect(from).toBeGreaterThan(0)
+  expect(to).toBeGreaterThan(from)
+  const t = (key, subs = []) => key.replace('$1', String(subs[0] ?? ''))
+  return new Function('t', `${CTX.slice(from, to)}\nreturn { HS_MENU_ACTS, hsCtxKindClass, hsCtxNamed, hsCtxSetAct }`)(
+    t,
+  )
+})()
+
+/** the body of a top-level function, by name */
+function fnSource(file, name) {
+  const src = read('src', 'multichat', file)
+  const at = src.search(new RegExp(`^(async )?function ${name}\\(`, 'm'))
+  if (at < 0) throw new Error(`${file} has no function ${name}`)
+  const end = src.indexOf('\n}\n', at)
+  return src.slice(at, end + 2)
+}
+
+/** the object literal around position `at`: from its opening brace to the matching close */
+function objectAround(src, at) {
+  let depth = 0
+  let open = -1
+  for (let i = at; i >= 0; i--) {
+    if (src[i] === '}') depth++
+    else if (src[i] === '{') {
+      if (depth === 0) {
+        open = i
+        break
+      }
+      depth--
+    }
+  }
+  depth = 0
+  for (let i = open; i < src.length; i++) {
+    if (src[i] === '{') depth++
+    else if (src[i] === '}' && --depth === 0) return src.slice(open, i + 1)
+  }
+  return src.slice(open)
+}
+
+describe('the map', () => {
+  test('is a version this menu knows', () => {
+    expect(MAP.version).toBe(1)
+    expect(Object.keys(MAP)).toEqual(['about', 'version', 'bold', 'extra', 'slots', 'kinds', 'actions'])
+    expect(MAP.bold).toBe(true)
+  })
+})
+
+describe("the menu's port", () => {
+  test('says what the map says for every id it holds', () => {
+    const ids = Object.entries(port.HS_MENU_ACTS)
+    expect(ids.length).toBeGreaterThan(30)
+    for (const [id, kind] of ids) expect(`${id}:${MAP.actions[id]}`).toBe(`${id}:${kind}`)
+  })
+  test('an id has its kind class; no id, or one nobody knows, has none', () => {
+    expect(port.hsCtxKindClass('reply')).toBe('hs-mc-em-k-reply')
+    expect(port.hsCtxKindClass('copy_link')).toBe('hs-mc-em-k-copy')
+    expect(port.hsCtxKindClass('ban')).toBe('hs-mc-em-k-danger')
+    expect(port.hsCtxKindClass('mute')).toBe('hs-mc-em-k-plain')
+    expect(port.hsCtxKindClass(undefined)).toBe('')
+    expect(port.hsCtxKindClass('no_such_action')).toBe('')
+    expect(port.hsCtxKindClass('constructor')).toBe('')
+  })
+})
+
+describe('the stylesheet', () => {
+  for (const [kind, slot] of Object.entries(MAP.kinds)) {
+    test(`${kind} is ${slot}`, () => {
+      expect(CSS).toContain(`.hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-${kind} { color: var(${slotVar(slot)}); }`)
+    })
+  }
+  test('an action word is bold: colour is never the only sign of it', () => {
+    expect(CSS).toContain('.hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"] { font-weight: bold; }')
+  })
+  test('extra text is the dim slot and not bold', () => {
+    expect(CSS).toContain(`.hs-mc-ctx .hs-mc-em-extra { font-weight: normal; color: var(${slotVar(MAP.extra)}); }`)
+  })
+  test('the lit row is one plate, whatever its kind, and the name in it too', () => {
+    expect(CSS).toContain(
+      '.hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"]:focus { background: var(--hs-fg); color: var(--hs-bg); }',
+    )
+    expect(CSS).toContain('.hs-mc-ctx .hs-mc-em-item:focus .hs-mc-em-extra { color: inherit; }')
+  })
+  test('has no kind the map does not have', () => {
+    const drawn = [...CSS.matchAll(/\.hs-mc-em-k-([a-z]+) \{/g)].map((m) => m[1])
+    expect(drawn.sort()).toEqual(Object.keys(MAP.kinds).sort())
+  })
+})
+
+describe('no row of the message menu is left without an action id', () => {
+  const BUILDERS = [
+    ['input.js', 'openUserCtxMenu'],
+    ['ping-gate.js', 'pingMenuItems'],
+    ['kick-mod-suite.js', 'modToolsItem'],
+    ['mention-jump.js', 'mentionJumpItem'],
+    ['feed-share.js', 'feedLinkItems'],
+    ['feed-report.js', 'feedReportItem'],
+    ['follow-event-hide.js', 'followEventHideMenu'],
+  ]
+  for (const [file, name] of BUILDERS) {
+    test(`${name} (${file})`, () => {
+      const src = fnSource(file, name)
+      const rows = [...src.matchAll(/\blabel:|\.\.\.hsCtxNamed\(/g)].map((m) => objectAround(src, m.index))
+      expect(rows.length).toBeGreaterThan(0)
+      for (const row of rows) {
+        // the id expression: up to the label (or the named label) on a one-line row, the line's end otherwise
+        const act = /\bact: (.*?)(?:,\s*(?:label:|\.\.\.hsCtxNamed\()|,?\s*$)/m.exec(row)
+        if (!act) throw new Error(`this row has no action id:\n${row.slice(0, 200)}`)
+        const ids = [...act[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1])
+        expect(ids.length).toBeGreaterThan(0)
+        for (const id of ids)
+          expect(`${id}:${port.HS_MENU_ACTS[id] ?? 'not in the port'}`).toBe(`${id}:${MAP.actions[id]}`)
+      }
+    })
+  }
+  test('the message menu has all its rows', () => {
+    const src = fnSource('input.js', 'openUserCtxMenu')
+    expect([...src.matchAll(/\bact: /g)].length).toBeGreaterThanOrEqual(34)
+    // a row is never coloured by the old flags as well
+    expect(src).not.toContain('danger:')
+    expect(src).not.toContain('hs-mc-em-danger')
+  })
+})
+
+describe('a name keeps its place', () => {
+  test('words before the name', () => {
+    expect(port.hsCtxNamed('filter to $1', 'bob')).toEqual({ label: 'filter to bob', extra: [10, 13] })
+  })
+  test('words on both sides of it', () => {
+    expect(port.hsCtxNamed('hide $1’s paint', 'bob')).toEqual({ label: 'hide bob’s paint', extra: [5, 8] })
+    expect(port.hsCtxNamed('edit ($1)', '4:05')).toEqual({ label: 'edit (4:05)', extra: [6, 10] })
+  })
+  test('a name that begins like the words after it is still one exact stretch', () => {
+    const got = port.hsCtxNamed('hide $1’s paint', '’s')
+    expect(got.label).toBe('hide ’s’s paint')
+    expect(got.label.slice(...got.extra)).toBe('’s')
+    expect(got.label.slice(0, got.extra[0]) + got.label.slice(got.extra[1])).toBe('hide ’s paint')
+  })
+  test('a message with no place for a name is just its words', () => {
+    expect(port.hsCtxNamed('copy message', 'bob')).toEqual({ label: 'copy message' })
+    expect(port.hsCtxNamed('filter to $1', '')).toEqual({ label: 'filter to ' })
+  })
+})
+
+describe('a row whose action changed after it was drawn', () => {
+  const el = (...classes) => {
+    const set = new Set(classes)
+    return {
+      classList: {
+        add: (c) => set.add(c),
+        remove: (c) => set.delete(c),
+        contains: (c) => set.has(c),
+        [Symbol.iterator]: () => set[Symbol.iterator](),
+      },
+      set,
+    }
+  }
+  test('block that turned out to be unblock gives up the red', () => {
+    const row = el('hs-mc-em-item', 'hs-mc-em-k-danger')
+    port.hsCtxSetAct(row, 'unblock')
+    expect([...row.set].sort()).toEqual(['hs-mc-em-item', 'hs-mc-em-k-plain'])
+    port.hsCtxSetAct(row, 'block')
+    expect([...row.set].sort()).toEqual(['hs-mc-em-item', 'hs-mc-em-k-danger'])
+  })
+  test('a row that cannot be used gets no colour', () => {
+    const row = el('hs-mc-em-item', 'hs-mc-em-disabled')
+    port.hsCtxSetAct(row, 'block')
+    expect([...row.set].sort()).toEqual(['hs-mc-em-disabled', 'hs-mc-em-item'])
+    port.hsCtxSetAct(null, 'block')
+  })
+})

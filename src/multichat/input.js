@@ -2583,28 +2583,25 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   /** @type {HsCtxItem[]} */ const items = [
     {
       key: 'follow',
+      act: youFollow ? 'unfollow' : 'follow',
       label: youFollow ? t('content_card_unfollow') : t('content_card_follow'),
       fn: () => hsFollowFromMenu(username, platform, followIds),
     },
     {
       key: 'block',
+      act: youBlock ? 'unblock' : 'block',
       label: youBlock ? t('mc_input_unblock') : t('content_card_block'),
-      danger: !youBlock,
       fn: () => hsBlockFromMenu(username, platform),
     },
     {
+      act: isMuted ? 'unmute' : 'mute',
       label: isMuted ? t('mc_settings_unmute') : t('mc_input_mute_24h'),
-      danger: !isMuted,
       fn: () => _toggleMcMute(username, platform),
     },
     ...pingMenuItems(username, platform, !!feedDiv),
-    {
-      label:
-        typeof isUserHiddenInTab === 'function' && isUserHiddenInTab(username, platform, currentTab)
-          ? t('mc_input_unhide_in_tab')
-          : t('mc_input_hide_in_tab'),
-      fn: () => _tabHide(username, platform, 'toggle'),
-    },
+    typeof isUserHiddenInTab === 'function' && isUserHiddenInTab(username, platform, currentTab)
+      ? { act: 'unhide_in_tab', label: t('mc_input_unhide_in_tab'), fn: () => _tabHide(username, platform, 'toggle') }
+      : { act: 'hide_in_tab', label: t('mc_input_hide_in_tab'), fn: () => _tabHide(username, platform, 'toggle') },
     'sep',
   ]
   // Row actions in the rust app's order (reply, op to feed, copy name, copy
@@ -2612,14 +2609,15 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // rows carry no hover buttons for them.
   const replyState = rowReplyState(msg, username)
   if (replyState) {
-    items.push({ label: t('mc_input_reply'), fn: () => setReplyState(replyState) })
+    items.push({ act: 'reply', label: t('mc_input_reply'), fn: () => setReplyState(replyState) })
   }
   // Op this message to the heatsync feed — posting emerges from chat, where the
   // moment actually happens, quoting the author with @attribution.
   if (msg && !replay && gateAtBoot('feed') !== false) {
-    items.push({ label: t('mc_input_op_to_feed'), fn: () => _quickOpToFeed(username, msg) })
+    items.push({ act: 'quote', label: t('mc_input_op_to_feed'), fn: () => _quickOpToFeed(username, msg) })
   }
   items.push({
+    act: 'copy_name',
     label: t('content_card_copy_name'),
     fn: () => mcCopyToClipboard(username, t('mc_input_name_copied')),
   })
@@ -2628,22 +2626,26 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // #1 thing right-click gets used for, it shouldn't take scrolling to find.
   if (msg) {
     items.push({
+      act: 'copy_message',
       label: t('mc_input_copy_message'),
       fn: () => copyRowMessage(msg),
     })
     const link = msg.dataset?.msgId && !replay ? buildRowPermalink(msg) : null // a replay line has no archived twin
     if (link) {
       items.push({
+        act: 'copy_link',
         label: t('mc_input_copy_link'),
         fn: () => mcCopyToClipboard(link, t('mc_input_url_copied')),
       })
     }
     items.push({
+      act: 'copy_to_input',
       label: t('mc_input_copy_to_input'),
       fn: () => mcQuoteToInput(_extractMcMsgText(msg)),
     })
     if (msg.dataset?.msgId && !replay) {
       items.push({
+        act: 'quote',
         label: t('mc_msg_quote_thread'),
         fn: () => startQuoteFromRow(msg),
       })
@@ -2653,6 +2655,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     const threadTxt = getActiveThreadCopyText()
     if (threadTxt)
       items.push({
+        act: 'copy_thread',
         label: t('mc_input_copy_thread'),
         fn: () => mcCopyToClipboard(threadTxt, t('mc_input_thread_copied')),
       })
@@ -2661,6 +2664,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     const chainTxt = _extractMcChainText(msg)
     if (chainTxt)
       items.push({
+        act: 'copy_thread',
         label: t('mc_input_copy_thread'),
         fn: () => mcCopyToClipboard(chainTxt, t('mc_input_thread_copied')),
       })
@@ -2710,34 +2714,40 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
         const mod = []
         if (msgId)
           mod.push({
+            act: 'delete_message',
             label: t('mc_input_delete_msg'),
-            danger: true,
             fn: () =>
               _ctxMod('delete', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_deleted'), tabRowYtFeed(msg)),
           })
         mod.push(
           {
             // YouTube's timeout is a fixed-duration hide (no 10m choice).
+            act: 'timeout',
             label: isYt ? t('mc_input_timeout') : t('mc_input_timeout_10m'),
             fn: () =>
               _ctxMod('timeout', msgCh, msgPlat, msgLogin, msgId, 600, t('mc_input_timed_out'), tabRowYtFeed(msg)),
           },
           {
+            act: 'ban',
             label: t('content_card_ban'),
-            danger: true,
             fn: () => _ctxMod('ban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_banned'), tabRowYtFeed(msg)),
           },
           {
+            act: 'unban',
             label: t('content_card_unban'),
             fn: () =>
               _ctxMod('unban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_unbanned'), tabRowYtFeed(msg)),
           },
         )
         if (!isKick && !isYt)
-          mod.push({ label: t('mc_settings_mod_btn_blocked_terms'), fn: () => openBlockedTerms(modCh) })
+          mod.push({
+            act: 'blocked_terms',
+            label: t('mc_settings_mod_btn_blocked_terms'),
+            fn: () => openBlockedTerms(modCh),
+          })
         if (!isYt) mod.push(modToolsItem(isKick, modCh))
         if (!isKick && !isYt && msgLogin)
-          mod.push({ label: t('mc_input_warn'), fn: () => msWarnPrompt(modCh, msgLogin) })
+          mod.push({ act: 'warn', label: t('mc_input_warn'), fn: () => msWarnPrompt(modCh, msgLogin) })
         modLead.push(...mod)
       } else {
         // Warm the right cache so the next right-click surfaces actions.
@@ -2752,10 +2762,10 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   if (msg?.dataset?.msgId && !replay && typeof pinRoomOfRow === 'function') {
     const pr = pinRoomOfRow(msg)
     if (pr && pinCanAct(pr.platform, pr.channel)) {
+      const isPin = pinState.pins.get(pr.room)?.message_id === msg.dataset.msgId
       modLead.push({
-        label: t(
-          pinState.pins.get(pr.room)?.message_id === msg.dataset.msgId ? 'mc_pin_menu_unpin' : 'mc_pin_menu_pin',
-        ),
+        act: isPin ? 'unpin' : 'pin',
+        label: t(isPin ? 'mc_pin_menu_unpin' : 'mc_pin_menu_pin'),
         fn: () => pinToggleRow(msg),
       })
     }
@@ -2766,16 +2776,17 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // false` still opened a whisper composer. `dm` and `mention` are named by no
   // switch, so they always show.
   if (gateAtBoot('whispers') !== false) {
-    items.push({ label: t('mc_input_whisper'), fn: () => _openWhisperFor(username, platform) })
+    items.push({ act: 'whisper', label: t('mc_input_whisper'), fn: () => _openWhisperFor(username, platform) })
   }
   items.push(
-    { label: t('mc_input_dm'), fn: () => _openDmFor(username, platform) },
-    { label: t('content_card_mention'), fn: () => _mentionInMcInput(username) },
+    { act: 'dm', label: t('mc_input_dm'), fn: () => _openDmFor(username, platform) },
+    { act: 'mention', label: t('content_card_mention'), fn: () => _mentionInMcInput(username) },
   )
   if (gateAtBoot('profile-cards') !== false) {
-    items.push({ label: t('content_card_view_profile'), fn: () => openProfileCard(username, platform) })
+    items.push({ act: 'profile', label: t('content_card_view_profile'), fn: () => openProfileCard(username, platform) })
   }
   items.push({
+    act: 'note',
     label:
       typeof hsNoteHas === 'function' && hsNoteHas(username, platform)
         ? t('mc_input_edit_note')
@@ -2789,10 +2800,15 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   if (feedMsg?.base36_id && (hsAuthToken || hsAuthToken === false)) {
     if (hsAuthToken && !isOwnFeedPost(feedMsg)) {
       const up = feedMsg.user_vote === 1
-      items.push({ label: t(up ? 'mc_feed_upvote_remove' : 'mc_feed_upvote'), fn: () => feedUpvote(feedMsg) })
+      items.push({
+        act: up ? 'remove_upvote' : 'upvote',
+        label: t(up ? 'mc_feed_upvote_remove' : 'mc_feed_upvote'),
+        fn: () => feedUpvote(feedMsg),
+      })
     }
     const bm = feedBookmarks.get(feedMsg.base36_id) === true
     items.push({
+      act: bm ? 'remove_bookmark' : 'bookmark',
       label: t(bm ? 'mc_feed_bookmark_remove' : 'mc_feed_bookmark'),
       fn: () => feedBookmarkToggle(feedMsg.base36_id),
     })
@@ -2806,7 +2822,8 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   if (paintUid) {
     const hidden = isHsPaintHiddenForUser(paintUid)
     items.push({
-      label: t(hidden ? 'mc_paint_show' : 'mc_paint_hide', [username]),
+      act: hidden ? 'paint_show' : 'paint_hide',
+      ...hsCtxNamed(hidden ? 'mc_paint_show' : 'mc_paint_hide', username),
       fn: () => toggleHsPaintHidden(paintUid),
     })
   }
@@ -2817,6 +2834,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     const vcChannel = msg?.dataset?.msgChannel || (typeof getLiveChannel === 'function' ? getLiveChannel() : null)
     if (vcChannel) {
       items.push({
+        act: 'viewer_card',
         label: t('mc_input_report_gift_sub'),
         fn: () => {
           const u = encodeURIComponent(String(username).toLowerCase())
@@ -2832,7 +2850,8 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // Only on a live/channel tab (where local filtering applies) and a real row.
   if (msg && typeof isLiveSearchTab === 'function' && isLiveSearchTab(currentTab)) {
     items.push({
-      label: t('mc_input_filter_to', [username]),
+      act: 'filter',
+      ...hsCtxNamed('mc_input_filter_to', username),
       fn: () => {
         const input = document.getElementById('hs-mc-search-input')
         if (!input) return
@@ -2850,6 +2869,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   if (logPlatform === 'twitch' || logPlatform === 'kick' || logPlatform === 'youtube') {
     const msgChannel = msg?.dataset?.msgChannel || (typeof getLiveChannel === 'function' ? getLiveChannel() : null)
     items.push({
+      act: 'logs',
       label: t('mc_input_chat_logs'),
       fn: () => mcOpenChannelCell('logs', msgChannel, { username, platform: logPlatform }),
     })
@@ -2863,17 +2883,18 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
       const mins = Math.floor(remaining / 60000),
         secs = Math.floor((remaining % 60000) / 1000)
       items.push({
-        label: t('mc_input_edit_timer', [`${mins}:${String(secs).padStart(2, '0')}`]),
+        act: 'edit',
+        ...hsCtxNamed('mc_input_edit_timer', `${mins}:${String(secs).padStart(2, '0')}`),
         fn: () => {
           if (feedDiv && typeof showFeedEditUI === 'function') showFeedEditUI(feedDiv, feedMsg)
         },
       })
     } else {
-      items.push({ label: t('mc_input_edit_expired'), disabled: true })
+      items.push({ act: 'edit', label: t('mc_input_edit_expired'), disabled: true })
     }
     items.push({
+      act: 'delete',
       label: t('mc_input_delete'),
-      danger: true,
       fn: () => {
         if (typeof deleteFeedPost === 'function') deleteFeedPost(feedMsg)
       },
@@ -2901,11 +2922,14 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
             ? isUserBlocked(username, platform)
             : blockedUsers.has(String(username).toLowerCase()))
         const followEl = menu.querySelector('[data-hs-key="follow"] .hs-mc-em-label')
-        if (followEl) followEl.textContent = yf ? t('content_card_unfollow') : t('content_card_follow')
+        if (followEl) {
+          followEl.textContent = yf ? t('content_card_unfollow') : t('content_card_follow')
+          hsCtxSetAct(followEl.parentElement, yf ? 'unfollow' : 'follow')
+        }
         const blockEl = menu.querySelector('[data-hs-key="block"] .hs-mc-em-label')
         if (blockEl) {
           blockEl.textContent = yb ? t('mc_input_unblock') : t('content_card_block')
-          blockEl.parentElement.classList.toggle('hs-mc-em-danger', !yb)
+          hsCtxSetAct(blockEl.parentElement, yb ? 'unblock' : 'block')
         }
       })
       .catch(() => {})

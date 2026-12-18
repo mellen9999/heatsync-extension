@@ -92,6 +92,22 @@
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good { color: var(--hs-ok); }
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good:hover,
     .hs-mc-ctx .hs-mc-em-item.hs-mc-em-good:focus { background: var(--hs-fg); color: var(--hs-bg); }
+    /* an action's words are bold in its kind's colour (ctx-menu.js, shared/menu-actions.vectors.json): reply blue,
+       mention magenta, copy gray, open cyan, mod yellow, delete and ban red, the rest the text colour. a name in
+       the row is extra text: dim, not bold. the lit row is one plate, whatever its kind */
+    .hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"] { font-weight: bold; }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-reply { color: var(--hs-blue); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-mention { color: var(--hs-magenta); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-copy { color: var(--hs-dim); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-open { color: var(--hs-cyan); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-mod { color: var(--hs-yellow); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-danger { color: var(--hs-red); }
+    .hs-mc-ctx .hs-mc-em-item.hs-mc-em-k-plain { color: var(--hs-fg); }
+    .hs-mc-ctx .hs-mc-em-extra { font-weight: normal; color: var(--hs-dim); }
+    .hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"]:hover,
+    .hs-mc-ctx .hs-mc-em-item[class*="hs-mc-em-k-"]:focus { background: var(--hs-fg); color: var(--hs-bg); }
+    .hs-mc-ctx .hs-mc-em-item:hover .hs-mc-em-extra,
+    .hs-mc-ctx .hs-mc-em-item:focus .hs-mc-em-extra { color: inherit; }
     /* a label longer than the menu is wide wraps onto a second line: a translated one, or any one at
        a larger chat font, was cut with … and nothing showed the rest */
     .hs-mc-ctx .hs-mc-em-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }

@@ -1,7 +1,61 @@
 // ctx-menu — the ONE right-click menu every surface uses (chat rows, feed posts,
 // emotes, emoji). `items` is an array of the string 'sep' or
-// { label, fn, danger, good, disabled, key }.
-/** @typedef {{ label: string, fn?: () => unknown, danger?: boolean, good?: boolean, disabled?: boolean, key?: string } | 'sep'} HsCtxItem */
+// { label, fn, danger, good, disabled, key, act, extra }.
+/** @typedef {{ label: string, fn?: () => unknown, danger?: boolean, good?: boolean, disabled?: boolean, key?: string, act?: string, extra?: [number, number] } | 'sep'} HsCtxItem */
+//
+// ACTION COLOURS
+// A row of the message menu carries `act`, its action id. The action's words are bold in its kind's
+// colour: reply blue, mention magenta, copy gray, open cyan, mod yellow, delete and ban red, the rest the
+// text colour. `extra` is the stretch of the label that is not the action (a person's name, hsCtxNamed):
+// dim, not bold. One map for every heatsync app: shared/menu-actions.vectors.json, the site's file held
+// here byte for byte. HS_MENU_ACTS is this menu's port of it (the ids used here) and
+// tests/menu-action-colours.test.js fails when the two differ or a row of the message menu has no id.
+// The kind is a class (hs-mc-em-k-<kind>, styles/09-tooltips-menus.css); the lit row is the usual plate.
+const HS_MENU_ACTS = Object.fromEntries(
+  Object.entries({
+    reply: 'reply quote',
+    mention: 'mention whisper dm',
+    copy: 'copy_name copy_message copy_link copy_thread copy_to_input share',
+    open: 'profile logs filter viewer_card open',
+    mod: 'timeout unban warn pin unpin blocked_terms mod_tools',
+    danger: 'delete delete_message ban block report',
+    plain:
+      'follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark edit note',
+  }).flatMap(([kind, ids]) => ids.split(' ').map((id) => [id, kind])),
+)
+
+/** The kind class of an action id, or '' for a row with no (known) id. */
+function hsCtxKindClass(act) {
+  const kind = act && Object.hasOwn(HS_MENU_ACTS, act) && HS_MENU_ACTS[act]
+  return kind ? `hs-mc-em-k-${kind}` : ''
+}
+
+/**
+ * A translated row that names someone, with the name's place kept: `{label, extra}` for a menu item, so
+ * the menu draws the action's words bold and the name dim. The words can sit on either side of the name.
+ * @param {string} key a message with one substitution
+ * @param {string} name
+ * @returns {{ label: string, extra?: [number, number] }}
+ */
+function hsCtxNamed(key, name) {
+  const who = String(name)
+  const label = t(key, [who])
+  const bare = t(key, [''])
+  if (!who || label.length !== bare.length + who.length) return { label }
+  let at = 0
+  while (at < bare.length && label[at] === bare[at]) at++
+  // a name can share its first letters with the words after it: step back to a split that is exact
+  while (at >= 0 && !(label.slice(at, at + who.length) === who && label.slice(at + who.length) === bare.slice(at))) at--
+  return at < 0 ? { label } : { label, extra: [at, at + who.length] }
+}
+
+/** A menu row whose action changed after it was drawn (follow state that arrived late): its new kind. */
+function hsCtxSetAct(itemEl, act) {
+  if (!itemEl) return
+  for (const c of [...itemEl.classList]) if (c.startsWith('hs-mc-em-k-')) itemEl.classList.remove(c)
+  const k = hsCtxKindClass(act)
+  if (k && !itemEl.classList.contains('hs-mc-em-disabled')) itemEl.classList.add(k)
+}
 //
 // KEYBOARD AND SCREEN READER
 // The menu is a real ARIA menu: role=menu with a name, role=menuitem rows (the
@@ -58,12 +112,20 @@ function showHsCtxMenu(x, y, header, items, opts = {}) {
       (spec.danger ? ' hs-mc-em-danger' : '') +
       (spec.good ? ' hs-mc-em-good' : '') +
       (spec.disabled ? ' hs-mc-em-disabled' : '')
+    const kind = spec.disabled ? '' : hsCtxKindClass(spec.act)
+    if (kind) it.classList.add(kind)
     it.setAttribute('role', 'menuitem')
     it.tabIndex = -1
     if (spec.key) it.dataset.hsKey = spec.key
     const lab = document.createElement('span')
     lab.className = 'hs-mc-em-label'
-    lab.textContent = spec.label
+    const [from, to] = (kind && spec.extra) || [0, 0]
+    if (to > from) {
+      const who = document.createElement('span')
+      who.className = 'hs-mc-em-extra'
+      who.textContent = spec.label.slice(from, to)
+      lab.append(spec.label.slice(0, from), who, spec.label.slice(to))
+    } else lab.textContent = spec.label
     it.appendChild(lab)
     const fn = !spec.disabled && spec.fn ? spec.fn : null
     if (!fn) it.setAttribute('aria-disabled', 'true')

@@ -58,7 +58,8 @@ function feedLinkItems(m, copy = mcCopyToClipboard) {
   if (!feedLinkable(m)) return []
   const id = m.base36_id
   /** @type {HsCtxItem[]} */
-  const items = [{ label: t('mc_input_copy_link'), fn: () => feedCopyLink(id, copy) }]
-  if (feedHasShareSheet(feedPostLink(id))) items.push({ label: t('mc_feed_share'), fn: () => feedSharePost(id, copy) })
+  const items = [{ act: 'copy_link', label: t('mc_input_copy_link'), fn: () => feedCopyLink(id, copy) }]
+  if (feedHasShareSheet(feedPostLink(id)))
+    items.push({ act: 'share', label: t('mc_feed_share'), fn: () => feedSharePost(id, copy) })
   return items
 }

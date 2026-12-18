@@ -10,6 +10,9 @@ import { join } from 'node:path'
 const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
 const SRC = read('src/multichat/follow-event-hide.js')
+// the real row-namer of the menu (ctx-menu.js): it says where the name sits in the row's words
+const CTX = read('src/multichat/ctx-menu.js')
+const NAMED = CTX.slice(CTX.indexOf('function hsCtxNamed('), CTX.indexOf('/** A menu row whose action changed'))
 const UTILS = read('src/lib/utils.js')
 const platformFn = UTILS.slice(
   UTILS.indexOf('function streamEventPlatform('),
@@ -39,7 +42,7 @@ function rig({ auth = 'tok', reply = { ok: true }, stored = {}, rows = [], devic
     'apiFetch',
     'showToast',
     'removeRow',
-    `${platformFn}\n${SRC}\nreturn { followEventHideMenu, hsFollowEventHidden, hsFollowDeviceMerge, hsFollowDeviceShow, hsFollowDevice, hsFollowDeviceClean }`,
+    `${platformFn}\n${NAMED}\n${SRC}\nreturn { followEventHideMenu, hsFollowEventHidden, hsFollowDeviceMerge, hsFollowDeviceShow, hsFollowDevice, hsFollowDeviceClean }`,
   )(
     api,
     () => {},
@@ -67,7 +70,11 @@ const line = (o = {}) => ({
 describe('the menu item', () => {
   test('is offered on a follow row, named by its channel, and nowhere else', () => {
     const r = rig()
-    expect(r.followEventHideMenu(row('kai')).item.label).toBe('mc_ctx_hide_events:kai')
+    const { item } = r.followEventHideMenu(row('kai'))
+    expect(item.label).toBe('mc_ctx_hide_events:kai')
+    // the menu's colour map: the row names its action, and says which letters are the channel's name
+    expect(item.act).toBe('hide_events')
+    expect(item.label.slice(...item.extra)).toBe('kai')
     expect(r.followEventHideMenu(null)).toBeNull()
     expect(r.followEventHideMenu({ dataset: {} })).toBeNull()
   })

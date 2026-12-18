@@ -158,7 +158,7 @@ describe('once per post per session', () => {
     await a.feedReportSend('abc12', 'other')
     expect(calls).toHaveLength(1)
     const item = a.feedReportItem(post(), 0, 0, false)
-    expect(item).toEqual({ label: 'reported', disabled: true })
+    expect(item).toEqual({ act: 'report', label: 'reported', disabled: true })
   })
 
   test('two fast picks are one request', async () => {

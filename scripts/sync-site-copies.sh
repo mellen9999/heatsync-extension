@@ -108,6 +108,11 @@
 # any platform, 6 in all, 2 youtube) and the t2/k2/y2 /m/ link form. build.js bundles the .ts as `hsTabLegs` (scripts/lib/tab-legs-bundle.mjs)
 # so the tab, the join, the row's tile and the send all read ONE rule; tests/tab-legs-vectors.test.js runs every case against that
 # same bundle and against src/multichat/layout-link.js, and the ledger line must name the file as it is.
+# shared/menu-actions.vectors.json is the colour of each action word in a message menu (reply blue, mention magenta,
+# copy gray, open cyan, mod yellow, delete and ban red), one map for every app. src/multichat/ctx-menu.js holds the
+# ids this menu uses; tests/menu-action-colours.test.js checks them, the stylesheet's colours and every row of the
+# message menu against the file.
+#
 # shared/box.vectors.json is the message box as data (typed keys -> what the box shows -> what the sent line shows),
 # seeded with what went wrong between two apps on 2026-12-15: tests/box-vectors.test.js runs every case (the sent line,
 # the Tab cycle, twitch's own box); what only a browser draws is pinned by a named test. A copy for tests: it is in no zip.
@@ -186,6 +191,7 @@ for pair in \
   shared/theme.js:shared/theme.js \
   shared/themes.vectors.json:shared/themes.vectors.json \
   shared/themes.vectors.history:shared/themes.vectors.history \
+  shared/menu-actions.vectors.json:shared/menu-actions.vectors.json \
   tests/helpers/emote-world.ts:tests/helpers/emote-world.ts
 do
   src_rel="${pair%%:*}"

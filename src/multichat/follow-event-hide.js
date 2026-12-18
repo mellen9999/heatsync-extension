@@ -141,12 +141,12 @@ function followEventHideMenu(row) {
   const channel = row?.dataset?.hsEvtChannel
   const platform = row?.dataset?.hsEvtPlatform
   if (!channel || !platform) return null
-  const label = t('mc_ctx_hide_events', [channel])
+  const words = { act: 'hide_events', ...hsCtxNamed('mc_ctx_hide_events', channel) }
   if (hsAuthToken === false) {
     return {
       channel,
       item: {
-        label,
+        ...words,
         fn: () => {
           if (!hsFollowDeviceHide(platform, channel)) return showToast(t('mc_feed_action_failed'), 'error')
           hsFollowRowsOut(platform, channel)
@@ -158,7 +158,7 @@ function followEventHideMenu(row) {
   return {
     channel,
     item: {
-      label,
+      ...words,
       fn: async () => {
         const r = await apiFetch('/api/follow-events/hide', { method: 'POST', body: { platform, channel } })
         if (!r?.ok) {

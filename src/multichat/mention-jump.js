@@ -135,7 +135,7 @@ async function _mentionJumpTo(row) {
 
 /** The row menu's "go to line" for a mentions row, or null on any other row. */
 function mentionJumpItem(row) {
-  return mentionLineOf(row) ? { label: t('mc_mention_go'), fn: () => mentionJump(row) } : null
+  return mentionLineOf(row) ? { act: 'open', label: t('mc_mention_go'), fn: () => mentionJump(row) } : null
 }
 
 /** A plain click on a mentions line jumps. Once per overlay; unhooks with `signal`. */

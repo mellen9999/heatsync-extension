@@ -11,6 +11,9 @@ import { gateRig } from './helpers/ping-gate-rig.js'
 const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
 const GATE = read('src/multichat/ping-gate.js')
+// the real row-namer of the menu (ctx-menu.js): it says where the name sits in the row's words
+const CTX = read('src/multichat/ctx-menu.js')
+const NAMED = CTX.slice(CTX.indexOf('function hsCtxNamed('), CTX.indexOf('/** A menu row whose action changed'))
 const MENTIONS = read('src/multichat/mentions.js')
 const MC = (f) => read('src/multichat', f)
 
@@ -199,7 +202,7 @@ describe('the row menu and the click', () => {
     }
     const api = new Function(
       ...Object.keys(g),
-      `${GATE.slice(0, GATE.indexOf('function _readPingIgnores'))}${GATE.slice(GATE.indexOf('// Flip one person.'))}
+      `${NAMED}${GATE.slice(0, GATE.indexOf('function _readPingIgnores'))}${GATE.slice(GATE.indexOf('// Flip one person.'))}
        pingIgnores = new Set(${JSON.stringify(ignores)})
        return { pingMenuItems, setPingIgnore }`,
     )(...Object.values(g))
@@ -207,7 +210,12 @@ describe('the row menu and the click', () => {
   }
 
   test('"no pings from x" for someone who pings, "allow pings from x" for someone who does not', () => {
-    expect(world().pingMenuItems('bob', 'twitch', false)[0].label).toBe('mc_input_ping_off:bob')
+    const off = world().pingMenuItems('bob', 'twitch', false)[0]
+    expect(off.label).toBe('mc_input_ping_off:bob')
+    // the menu's colour map: each way of the switch is its own action, the name is marked as a name
+    expect(off.act).toBe('no_pings')
+    expect(off.label.slice(...off.extra)).toBe('bob')
+    expect(world({ ignores: ['twitch:bob'] }).pingMenuItems('bob', 'twitch', false)[0].act).toBe('allow_pings')
     expect(world({ ignores: ['twitch:bob'] }).pingMenuItems('bob', 'twitch', false)[0].label).toBe(
       'mc_input_ping_on:bob',
     )

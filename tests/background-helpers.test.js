@@ -720,7 +720,7 @@ describe('kpModeChanges', () => {
 // fetchRecentArchiveRows below for the fail-soft fetch wrapper.
 
 const { mapRecentArchiveRow, mergeRecentArchiveRows } = new Function(
-  `${TICKET_LIB}\n${KICK_WIRE_LIB}\n${extractConstLine('ARCHIVE_FP_BUCKET_MS')}\n${extractFn('archiveFpAt')}\n${extractFn('mapRecentArchiveRow')}\n${extractFn('mergeRecentArchiveRows')}\nreturn { mapRecentArchiveRow, mergeRecentArchiveRows }`,
+  `${TICKET_LIB}\n${KICK_WIRE_LIB}\n${extractConstLine('ARCHIVE_FP_BUCKET_MS')}\n${extractFn('archiveFpAt')}\n${extractFn('archiveNameColor')}\n${extractFn('mapRecentArchiveRow')}\n${extractFn('mergeRecentArchiveRows')}\nreturn { mapRecentArchiveRow, mergeRecentArchiveRows }`,
 )()
 
 describe('mapRecentArchiveRow', () => {
@@ -743,6 +743,16 @@ describe('mapRecentArchiveRow', () => {
       color: '',
       isHistory: true,
     })
+  })
+  test("kick: the chatter's name colour rides the row (hex only, anything else is none)", () => {
+    expect(mapRecentArchiveRow('kick', { sender: 'x', text: 'hi', color: '#FF4500' }).color).toBe('#FF4500')
+    for (const color of ['', null, 7, 'red', 'url(x)', '#12', '#zzzzzz', { a: 1 }]) {
+      expect(mapRecentArchiveRow('kick', { sender: 'x', text: 'hi', color }).color).toBe('')
+    }
+  })
+  test('kick: the archive search rows (deep history) take the colour through the same door', () => {
+    const search = extractFn('bgKickFetchArchive').slice(0)
+    expect(search).toContain('color: archiveNameColor(r.color)')
   })
   test('kick: an archived line that still carries a ticket and the dup-bypass char reads as what was written', () => {
     const m = mapRecentArchiveRow('kick', { sender: 'x', text: `gg okayga${encodeTicket(77)} \u{E0000}` })

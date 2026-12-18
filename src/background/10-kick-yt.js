@@ -367,7 +367,7 @@ async function bgKickFetchArchive(ch, beforeIso) {
       const msg = {
         user,
         text,
-        color: '',
+        color: archiveNameColor(r.color),
         badges: badgeStr,
         channel: ch,
         time: ts,
@@ -401,6 +401,13 @@ async function bgKickFetchArchive(ch, beforeIso) {
 // to catch live. Every failure mode (404/5xx/timeout/malformed body) must
 // fail soft and leave the existing local-buffer/relay backfill untouched —
 // this is additive, never load-bearing.
+
+// A chatter's name colour as an archive row carries it: kick's own hex, or '' (the row then
+// takes the platform's default green, like a live row with no colour). The body is not ours
+// to trust, so only a hex colour passes.
+function archiveNameColor(c) {
+  return typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c) ? c : ''
+}
 
 // Map one row from the /api/recent response into our internal per-platform
 // message shape. Pure — no fetch, no chrome.* — so it's directly unit
@@ -443,7 +450,7 @@ function mapRecentArchiveRow(platform, row) {
       }
       base.text = text
     }
-    base.color = ''
+    base.color = archiveNameColor(row.color)
     base.badges = typeof row.badges === 'string' ? row.badges : kickBadgeString(row.badges)
     base.platform = 'kick'
     base.replyTo =

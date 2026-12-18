@@ -296,7 +296,10 @@ export async function s31SignedOut() {
       let hid = false
       for (let a = 0; a < 3 && !hid; a++) {
         if (!(await p.locator(EVT).count())) await inject()
-        hid = await menuPick(p, EVT, L('mc_ctx_hide_events', evChan)).catch(() => false)
+        // the row's empty right end, never its centre: a click ON the streamer's name opens the person's menu (right), not this one
+        const box = await p.locator(EVT).first().boundingBox({ timeout: 2000 }).catch(() => null)
+        const at = box ? { x: Math.max(4, box.width - 12), y: box.height / 2 } : undefined
+        hid = await menuPick(p, EVT, L('mc_ctx_hide_events', evChan), at).catch(() => false)
         if (!hid) {
           await p.keyboard.press('Escape').catch(() => {})
           await sleep(800)

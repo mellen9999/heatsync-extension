@@ -5725,6 +5725,31 @@
       }
     }
   },
+  "mc_ircx_banned_by": {
+    "message": "$TARGET$ 님이 $MOD$에 의해 차단됨",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "mod": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ircx_timed_out_by": {
+    "message": "$TARGET$ 님이 $MOD$에 의해 $DUR$ 동안 타임아웃됨",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      },
+      "mod": {
+        "content": "$3"
+      }
+    }
+  },
   "mc_ircx_gift_kicks": {
     "message": "$USER$이(가) KICK $AMOUNT$개 선물!",
     "placeholders": {

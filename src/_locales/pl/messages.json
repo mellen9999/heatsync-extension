@@ -5725,6 +5725,31 @@
       }
     }
   },
+  "mc_ircx_banned_by": {
+    "message": "Ban dla $TARGET$ od $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "mod": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ircx_timed_out_by": {
+    "message": "Timeout dla $TARGET$ na $DUR$ od $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      },
+      "mod": {
+        "content": "$3"
+      }
+    }
+  },
   "mc_ircx_gift_kicks": {
     "message": "$USER$ podarował $AMOUNT$ KICKs!",
     "placeholders": {

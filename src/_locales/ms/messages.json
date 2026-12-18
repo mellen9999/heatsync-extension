@@ -5725,6 +5725,31 @@
       }
     }
   },
+  "mc_ircx_banned_by": {
+    "message": "$TARGET$ telah disekat oleh $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "mod": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ircx_timed_out_by": {
+    "message": "$TARGET$ di-timeout selama $DUR$ oleh $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      },
+      "mod": {
+        "content": "$3"
+      }
+    }
+  },
   "mc_ircx_gift_kicks": {
     "message": "$USER$ menghadiahkan $AMOUNT$ KICK!",
     "placeholders": {

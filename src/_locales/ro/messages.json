@@ -5725,6 +5725,31 @@
       }
     }
   },
+  "mc_ircx_banned_by": {
+    "message": "$TARGET$ a fost banat de $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "mod": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ircx_timed_out_by": {
+    "message": "$TARGET$ a primit timeout pentru $DUR$ de la $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      },
+      "mod": {
+        "content": "$3"
+      }
+    }
+  },
   "mc_ircx_gift_kicks": {
     "message": "$USER$ a dăruit $AMOUNT$ KICK-uri!",
     "placeholders": {

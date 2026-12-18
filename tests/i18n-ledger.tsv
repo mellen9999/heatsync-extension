@@ -730,10 +730,12 @@ mc_irc_notice_verified_phone	626582f4	a1714bba
 mc_irc_queue_full	2e65301e	897ab5af
 mc_ircx_anonymous	72d9da2e	77ca9fde
 mc_ircx_banned	82fe82e5	4d0be461
+mc_ircx_banned_by	25f11f72	aafc03c6
 mc_ircx_gift_kicks	0db35291	aa95d3de
 mc_ircx_gift_kicks_named	e214f652	11a8ab21
 mc_ircx_msg_deleted	e0b1304b	243d7980
 mc_ircx_timed_out	8af0dc42	7a04ab21
+mc_ircx_timed_out_by	f54e1544	67186679
 mc_ircx_unbanned	c9bb6f3e	fe154ec3
 mc_kick_exists	911c4122	cf8919cd
 mc_kms_cat_drugs	b39861d4	e41a64e4

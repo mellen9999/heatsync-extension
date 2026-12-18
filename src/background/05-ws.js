@@ -422,6 +422,33 @@ function shapeDmSent(f) {
   return out.id && out.to_user_id && out.content ? out : null
 }
 
+// The server's kick-moderation frame (ban or timeout) as the kick tap's own event shape, with who did it.
+// Bounded and checked: the frame is hostile.
+function shapeKickModeration(f) {
+  if (!f || typeof f !== 'object' || (f.action !== 'ban' && f.action !== 'timeout')) return null
+  const channel = typeof f.channel === 'string' ? f.channel.toLowerCase() : ''
+  const name = (v) =>
+    typeof v === 'string'
+      ? v
+          .replace(/[\u0000-\u001f\u007f]/g, ' ')
+          .trim()
+          .slice(0, 40)
+      : ''
+  const targetUser = name(f.username)
+  if (!/^[a-z0-9_-]{1,40}$/.test(channel) || !targetUser) return null
+  const sec = Number(f.durationSec)
+  const timeout = f.action === 'timeout' && Number.isFinite(sec) && sec > 0
+  return {
+    action: timeout ? 'timeout' : 'ban',
+    channel,
+    targetUser,
+    targetUserId: f.userId != null ? String(f.userId).slice(0, 20) : '',
+    banDuration: timeout ? Math.min(Math.round(sec), 1e9) : 0,
+    moderator: name(f.moderator),
+    fromServer: true,
+  }
+}
+
 // Plus changed: re-read the account, then have the overlay re-resolve your own
 // cosmetics (the ids your own paint lookups use) so plus-only ones appear or go.
 let _plusRefreshTimer = null
@@ -2271,6 +2298,15 @@ function handleWSMessage(msg) {
           data: msg,
         })
         break
+
+      // kick's own socket names nobody for a ban or timeout; the server's frame (a webhook) names the moderator.
+      // Same action, second witness: the tabs pair it with the line kick's socket drew (irc.js _modPair), or draw
+      // it when kick's socket never told it. A delete has no moderator and kick's socket already carries it.
+      case 'kick-moderation': {
+        const ev = shapeKickModeration(msg)
+        if (ev) bgKickBroadcastMod(ev)
+        break
+      }
 
       // an admin pinned or unpinned a post: the pinned tab reads its list again
       case 'message-pinned':

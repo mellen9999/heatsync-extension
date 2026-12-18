@@ -5725,6 +5725,31 @@
       }
     }
   },
+  "mc_ircx_banned_by": {
+    "message": "Ο χρήστης $TARGET$ αποκλείστηκε από $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "mod": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ircx_timed_out_by": {
+    "message": "Ο χρήστης $TARGET$ τέθηκε σε timeout για $DUR$ από $MOD$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      },
+      "mod": {
+        "content": "$3"
+      }
+    }
+  },
   "mc_ircx_gift_kicks": {
     "message": "ο/η $USER$ δώρισε $AMOUNT$ KICKs!",
     "placeholders": {

@@ -1173,6 +1173,16 @@ async function init() {
     }
   })
 
+  // A ban or timeout line already on screen learns who did it: the server's frame comes after kick's own
+  // socket, which names nobody (irc.js _modPair). Rows are patched in place; the notice is not kept in a buffer.
+  kickChat.on('notice-by', (msg) => {
+    for (const row of document.getElementById('hs-mc-messages')?.querySelectorAll('.hs-mc-msg') || []) {
+      if (row._hsMsg?.id !== msg.id) continue
+      const el = row.querySelector('.hs-mc-text')
+      if (el) el.textContent = msg.text
+    }
+  })
+
   // Handle incoming Kick messages
   kickChat.on('message', (msg) => {
     chatLogsLive(msg)

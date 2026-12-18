@@ -112,10 +112,6 @@ const NOT_FOR_EXTENSION = new Map([
   ['batch', 'declared in the union but never emitted — no send site exists'],
   ['pong', 'keepalive, consumed by the socket layer'],
   ['session_expired', 'handled outside handleWSMessage'],
-  [
-    'kick-moderation',
-    'site chat pane ban greying and deletes; the ext reads kick bans and deletes off its own realtime tap',
-  ],
   ['chat:send_kick_result', 'send-ack for the kick relay; the ext does not await it'],
   ['chat:send_youtube_result', 'send-ack for the yt relay; the ext does not await it'],
 ])

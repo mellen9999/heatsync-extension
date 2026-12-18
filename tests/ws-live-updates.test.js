@@ -262,14 +262,6 @@ ${extractFn(src('profile-card.js'), 'pcRefreshCardFor')}; return pcRefreshCardFo
   })
 })
 
-describe('skipped on purpose (no ext surface)', () => {
-  test('the kick-moderation frame is not handled', () => {
-    for (const t of ['kick-moderation']) {
-      expect(BG.includes(`case '${t}'`)).toBe(false)
-    }
-  })
-})
-
 describe('dead settings frames', () => {
   test('the dispatch has no settings:patch / settings:delete case (the server sends only ui-state:update to the ext)', () => {
     expect(BG).not.toMatch(/case 'settings:(patch|delete)'/)

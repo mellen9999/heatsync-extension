@@ -1248,6 +1248,7 @@ class KickChat extends ChatClient {
     // immediately; the kick tap then reflects the same action back —
     // without this index every self-mod on a tapped channel prints twice.
     this._selfModIndex = new Map() // `${slug}|${noticeType}|${target}` → ts
+    this._modPairs = new Map() // `${slug}|${noticeType}|${target}` → { at, msg, tap, srv }: one action, two witnesses
     // Per-channel watchdog. Kick traffic flows BG → runtime.sendMessage →
     // this._listener; if anything between us and the heatsync server drops
     // a sub silently (BG WS reconnected before our ws_send made it through,
@@ -1446,15 +1447,12 @@ class KickChat extends ChatClient {
     // this exact action — the buffer dim above still applies, but a second
     // system line (and duplicate mod-log entry) must not.
     if (this._consumeSelfMod(channel, noticeType, action === 'delete' ? message.targetMsgId : targetLc)) return
-    const text =
-      action === 'delete'
-        ? t('mc_ircx_msg_deleted')
-        : action === 'unban'
-          ? t('mc_ircx_unbanned', [target])
-          : action === 'timeout'
-            ? t('mc_ircx_timed_out', [target, String(message.banDuration || 1)])
-            : t('mc_ircx_banned', [target])
-    this.emit('message', {
+    // the same ban or timeout comes from kick's own socket (no moderator) and from the server's frame (names
+    // one): the second to arrive is the first's other witness, never a second line
+    const paired = this._modPair(channel, noticeType, targetLc, message)
+    if (paired) return
+    const text = this._modText(action, target, message.banDuration, message.moderator)
+    const notice = {
       type: 'notice',
       noticeType,
       platform: 'kick',
@@ -1474,8 +1472,63 @@ class KickChat extends ChatClient {
       // deletion would flood chat, and the dim already conveys it. So a delete
       // is dim-only (hidden line); bans/timeouts/unbans keep their system line.
       hidden: action === 'delete',
-    })
+    }
+    if (message.moderator) notice.moderator = message.moderator
+    this._modNote(channel, noticeType, targetLc, notice, message)
+    this.emit('message', notice)
     return
+  }
+
+  // the line a mod action reads as; the moderator is named when the server's frame gave one
+  _modText(action, target, sec, moderator) {
+    if (action === 'delete') return t('mc_ircx_msg_deleted')
+    if (action === 'unban') return t('mc_ircx_unbanned', [target])
+    if (action === 'timeout') {
+      return moderator
+        ? t('mc_ircx_timed_out_by', [target, `${sec || 1}s`, moderator])
+        : t('mc_ircx_timed_out', [target, String(sec || 1)])
+    }
+    return moderator ? t('mc_ircx_banned_by', [target, moderator]) : t('mc_ircx_banned', [target])
+  }
+
+  // Remember a drawn ban / timeout for a minute so its other witness finds it.
+  _modNote(channel, noticeType, targetLc, notice, message) {
+    if (noticeType !== 'ban_success' && noticeType !== 'timeout_success') return
+    const now = Date.now()
+    for (const [k, p] of this._modPairs) if (now - p.at > 60000) this._modPairs.delete(k)
+    if (this._modPairs.size >= 50) this._modPairs.delete(this._modPairs.keys().next().value)
+    this._modPairs.set(`${channel}|${noticeType}|${targetLc}`, {
+      at: now,
+      msg: notice,
+      tap: !message.fromServer,
+      srv: !!message.fromServer,
+    })
+  }
+
+  // The other witness of a drawn action: true when this event is it (nothing is drawn). A moderator it names
+  // reaches the line already on screen. An event from a source that already told this action is a new action.
+  _modPair(channel, noticeType, targetLc, message) {
+    if (noticeType !== 'ban_success' && noticeType !== 'timeout_success') return false
+    const key = `${channel}|${noticeType}|${targetLc}`
+    const p = this._modPairs.get(key)
+    const src = message.fromServer ? 'srv' : 'tap'
+    if (!p || Date.now() - p.at > 60000 || p[src]) return false
+    p[src] = true
+    const by = message.moderator
+    if (by && !p.msg.moderator) {
+      p.msg.moderator = by
+      // the server's length is the whole one; kick's socket gives what was left when it heard
+      if (message.fromServer && message.banDuration) p.msg.banDuration = message.banDuration
+      p.msg.text = p.msg.systemMsg = this._modText(
+        noticeType === 'timeout_success' ? 'timeout' : 'ban',
+        p.msg.targetUser,
+        p.msg.banDuration,
+        by,
+      )
+      p.msg._renderedHtml = null
+      this.emit('notice-by', p.msg)
+    }
+    return true
   }
 
   _startWatchdog() {

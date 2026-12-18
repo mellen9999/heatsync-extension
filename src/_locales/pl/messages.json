@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "suby, raidy i follow na moim kanale"
+  },
+  "lib_sec_privacy": {
+    "message": "prywatność"
+  },
+  "mc_set_priv_public": {
+    "message": "publiczna tożsamość międzyplatformowa"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "pozwól każdemu zobaczyć, że twoje konta twitch, kick i youtube są połączone — wszystkie nicki na profilu plus scalona historia czatu. wył. = tylko ty (i staff) widzicie połączenie; każda tożsamość platformowa zostaje publiczna osobno"
+  },
+  "mc_set_priv_stats": {
+    "message": "ukryj statystyki czatu wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "ukryj publiczną stronę ze statystykami historii czatu (pierwsza wiadomość, liczba wiadomości, aktywne godziny) dla wszystkich twoich połączonych tożsamości. wł. = strona statystyk daje 404 każdemu, także tobie"
+  },
+  "mc_set_priv_logs": {
+    "message": "ukryj moje wiadomości w publicznych logach czatu"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "twoje wiadomości znikają ze stron heatsync.org/search/logs, wyszukiwarki logów i rankingów dla każdej połączonej tożsamości i przestają być archiwizowane. odwracalne — istniejące linie są ukryte, nie usunięte"
+  },
+  "mc_set_priv_delist": {
+    "message": "wyłącz z listy logi czatu mojego kanału"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "dla streamerów: usuwa publiczne strony logów kanału, ranking, momenty, trafienia wyszukiwarki i wpisy sitemap oraz przestaje archiwizować twój czat. dotyczy każdego kanału należącego do połączonego konta twitch/kick/youtube. odwracalne"
   }
 }

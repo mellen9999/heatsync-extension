@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "subs, raids et follows sur ma chaîne"
+  },
+  "lib_sec_privacy": {
+    "message": "vie privée"
+  },
+  "mc_set_priv_public": {
+    "message": "identité cross-plateforme publique"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "laisse tout le monde voir que tes comptes twitch, kick et youtube sont liés — tous les pseudos sur ton profil plus ton historique de chat fusionné. off = toi seul (et le staff) vois le lien ; chaque identité de plateforme reste publique de son côté"
+  },
+  "mc_set_priv_stats": {
+    "message": "masquer mes stats de chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "masque ta page publique de stats d'historique de chat (premier message, nombre de messages, heures actives) pour toutes tes identités liées. on = la page de stats renvoie une 404 pour tout le monde, toi compris"
+  },
+  "mc_set_priv_logs": {
+    "message": "masquer mes messages des logs publics"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "tes messages disparaissent des pages heatsync.org/search/logs, de la recherche dans les logs et des classements pour chaque identité liée, et ne sont plus archivés. réversible — les lignes existantes sont masquées, pas supprimées"
+  },
+  "mc_set_priv_delist": {
+    "message": "retirer les logs de ma chaîne"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "pour les streamers : retire les pages de logs publiques de ta chaîne, le classement, les moments, les résultats de recherche et les entrées du sitemap, et arrête d'archiver ton chat. s'applique à chaque chaîne que ton compte twitch/kick/youtube lié possède. réversible"
   }
 }

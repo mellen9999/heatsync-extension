@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "subs, raids en volgers op mijn kanaal"
+  },
+  "lib_sec_privacy": {
+    "message": "privacy"
+  },
+  "mc_set_priv_public": {
+    "message": "publieke cross-platform-identiteit"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "laat iedereen zien dat je twitch-, kick- en youtube-account gekoppeld zijn — alle namen op je profiel plus je samengevoegde chatgeschiedenis. uit = alleen jij (en staff) ziet de koppeling; elke platformidentiteit blijft apart publiek"
+  },
+  "mc_set_priv_stats": {
+    "message": "chat-wrapped-stats verbergen"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "verberg je publieke chatgeschiedenis-statspagina (eerste bericht, aantallen, actieve uren) voor al je gekoppelde platformidentiteiten. aan = de statspagina geeft 404 voor iedereen, ook voor jou"
+  },
+  "mc_set_priv_logs": {
+    "message": "mijn berichten verbergen uit publieke chatlogs"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "je berichten verdwijnen van heatsync.org/search/logs-pagina's, logzoeken en ranglijsten voor al je gekoppelde platformidentiteiten, en worden niet meer gearchiveerd. omkeerbaar — bestaande regels zijn verborgen, niet gewist"
+  },
+  "mc_set_priv_delist": {
+    "message": "chatlogs van mijn kanaal delisten"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "voor streamers: haalt de publieke logpagina's, ranglijst, moments, zoekresultaten en sitemap-vermeldingen van je kanaal weg en stopt met archiveren van je chat. geldt voor elk kanaal dat je gekoppelde twitch/kick/youtube-account bezit. omkeerbaar"
   }
 }

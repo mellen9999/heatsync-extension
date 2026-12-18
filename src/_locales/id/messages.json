@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "sub, raid & follow di channelku"
+  },
+  "lib_sec_privacy": {
+    "message": "privasi"
+  },
+  "mc_set_priv_public": {
+    "message": "identitas lintas platform publik"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "biarkan siapa pun tahu akun twitch, kick, dan youtube-mu tertaut — semua handle tampil di profil plus riwayat chat gabungan. off = hanya kamu (dan staf) yang lihat tautannya; tiap identitas platform tetap publik sendiri-sendiri"
+  },
+  "mc_set_priv_stats": {
+    "message": "sembunyikan statistik chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "sembunyikan halaman statistik riwayat chat publikmu (pesan pertama, jumlah pesan, jam aktif) untuk semua identitas platform yang tertaut. on = halaman statistik 404 untuk semua orang, termasuk kamu"
+  },
+  "mc_set_priv_logs": {
+    "message": "sembunyikan pesanku dari log chat publik"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "pesanmu hilang dari halaman heatsync.org/search/logs, pencarian log, dan leaderboard untuk semua identitas platform yang tertaut, dan berhenti diarsipkan. bisa dibalik — baris yang ada disembunyikan, tidak dihapus"
+  },
+  "mc_set_priv_delist": {
+    "message": "hapus log chat channelku dari daftar"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "untuk streamer: mencabut halaman log publik channelmu, leaderboard, momen, hasil pencarian dan entri sitemap, dan berhenti mengarsipkan chatmu. berlaku untuk semua channel milik akun twitch/kick/youtube tertautmu. bisa dibalik"
   }
 }

@@ -724,6 +724,11 @@ const _APPLIERS = {
     if (isRemote) return
     _bgSettingCall(def, { type: 'push_pref', key: def.pushKey, on: v === true }, v, prev)
   },
+  // the account's privacy switches: saved to the account like the site's; a no puts the old value back
+  accountPref: (v, def, _local, isRemote, prev) => {
+    if (isRemote) return
+    _bgSettingCall(def, { type: 'acct_pref', key: def.accountKey, on: v === true }, v, prev)
+  },
   cwServerPatch: (v, def, _local, _isRemote, prev) => {
     // signed out there is no account holding another answer: a reset on the default changes nothing, so it
     // asks nothing and says nothing (it used to toast "sign in" once per category)

@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "subs, raids og følgere på kanalen min"
+  },
+  "lib_sec_privacy": {
+    "message": "personvern"
+  },
+  "mc_set_priv_public": {
+    "message": "offentlig identitet på tvers av plattformer"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "la hvem som helst se at twitch-, kick- og youtube-kontoene dine er koblet — alle brukernavnene på profilen din pluss den samlede chat-historikken. av = bare du (og staff) ser koblingen; hver plattformidentitet forblir offentlig for seg"
+  },
+  "mc_set_priv_stats": {
+    "message": "skjul chat wrapped-statistikk"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "skjul din offentlige side med chat-statistikk (første melding, antall meldinger, aktive timer) for alle koblede plattformidentiteter. på = statistikksiden gir 404 for alle, også deg"
+  },
+  "mc_set_priv_logs": {
+    "message": "skjul meldingene mine fra offentlige chat-logger"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "meldingene dine forsvinner fra heatsync.org/search/logs-sider, loggsøk og topplister for alle koblede plattformidentiteter, og arkiveres ikke lenger. kan angres — eksisterende linjer skjules, ikke slettes"
+  },
+  "mc_set_priv_delist": {
+    "message": "fjern kanalens chat-logger fra listene"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "for streamere: fjerner kanalens offentlige loggsider, topplister, øyeblikk, søketreff og sitemap-oppføringer, og slutter å arkivere chatten din. gjelder hver kanal den koblede twitch/kick/youtube-kontoen din eier. kan angres"
   }
 }

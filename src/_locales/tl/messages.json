@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "subs, raids at follows sa channel ko"
+  },
+  "lib_sec_privacy": {
+    "message": "pribasya"
+  },
+  "mc_set_priv_public": {
+    "message": "pampublikong cross-platform identity"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "hayaang makita ng kahit sino na magkakonekta ang twitch, kick at youtube account mo — lahat ng handle sa profile mo at ang pinagsamang chat history. off = ikaw (at staff) lang ang nakakakita ng koneksyon; nananatiling pampubliko ang bawat platform identity nang hiwalay"
+  },
+  "mc_set_priv_stats": {
+    "message": "itago ang chat wrapped stats"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "itago ang pampublikong chat-history stats page mo (unang mensahe, bilang ng mensahe, active hours) para sa alinman sa mga naka-link mong platform identity. on = 404 ang stats page para sa lahat, pati ikaw"
+  },
+  "mc_set_priv_logs": {
+    "message": "itago ang mga mensahe ko sa pampublikong chat logs"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "mawawala ang mga mensahe mo sa mga pahina ng heatsync.org/search/logs, log search, at leaderboards para sa bawat naka-link na platform identity, at hindi na ito ia-archive. mababawi — nakatago lang ang mga umiiral na linya, hindi binubura"
+  },
+  "mc_set_priv_delist": {
+    "message": "i-delist ang chat logs ng channel ko"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "para sa mga streamer: tinatanggal ang pampublikong log pages, leaderboard, moments, search hits at sitemap entries ng channel mo, at hihinto ang pag-archive ng chat mo. para sa bawat channel na pag-aari ng naka-link mong twitch/kick/youtube account. mababawi"
   }
 }

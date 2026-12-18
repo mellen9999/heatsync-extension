@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "sub, raid & theo dõi trên kênh của tôi"
+  },
+  "lib_sec_privacy": {
+    "message": "riêng tư"
+  },
+  "mc_set_priv_public": {
+    "message": "danh tính liên nền tảng công khai"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "cho mọi người thấy tài khoản twitch, kick và youtube của bạn được liên kết — mọi handle trên hồ sơ cùng lịch sử chat gộp. off = chỉ bạn (và staff) thấy liên kết; mỗi danh tính nền tảng vẫn công khai riêng"
+  },
+  "mc_set_priv_stats": {
+    "message": "ẩn thống kê chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "ẩn trang thống kê lịch sử chat công khai (tin đầu tiên, số tin nhắn, giờ hoạt động) của mọi danh tính nền tảng bạn đã liên kết. on = trang thống kê trả 404 cho tất cả mọi người, kể cả bạn"
+  },
+  "mc_set_priv_logs": {
+    "message": "ẩn tin nhắn của tôi khỏi log chat công khai"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "tin nhắn của bạn biến khỏi các trang heatsync.org/search/logs, tìm kiếm log và bảng xếp hạng cho mọi danh tính nền tảng đã liên kết, và không còn được lưu trữ. đảo ngược được — các dòng cũ chỉ bị ẩn, không bị xoá"
+  },
+  "mc_set_priv_delist": {
+    "message": "gỡ log chat kênh của tôi"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "dành cho streamer: gỡ các trang log công khai, bảng xếp hạng, moment, kết quả tìm kiếm và mục sitemap của kênh bạn, và ngừng lưu trữ chat của bạn. áp dụng cho mọi kênh mà tài khoản twitch/kick/youtube đã liên kết của bạn sở hữu. đảo ngược được"
   }
 }

@@ -430,6 +430,7 @@ async function initialize() {
     .then(() => (authToken ? confirmPushIfOn(authToken) : undefined))
     .catch((err) => log(' push confirm failed:', err?.message))
   if (authToken) refreshGoLive(authToken).catch(() => {})
+  if (authToken) accountPrefsRefresh(authToken).catch(() => {})
 
   // Inventory refresh driven by chrome.alarms 'refresh-emote-inventory' (MV3 setInterval dies with SW)
 
@@ -846,6 +847,41 @@ async function pushPrefSet(key, on) {
     log(' push preference save failed:', err?.message)
     return { ok: false, error: 'save_failed' }
   }
+}
+
+// the account's four privacy switches (PUT / GET /api/settings, the site's own store): the same cache idea as the
+// push switches. A write took only when the answer says when (ts): a server that does not know the key answers ok
+// and keeps nothing.
+const ACCOUNT_PREF_CACHE = {
+  public_cross_platform: 'hs_public_cross_platform',
+  hide_chatter_stats: 'hs_hide_chatter_stats',
+  hide_chat_logs: 'hs_hide_chat_logs',
+  delist_channel_logs: 'hs_delist_channel_logs',
+}
+
+async function accountPrefSet(key, on) {
+  const cache = Object.hasOwn(ACCOUNT_PREF_CACHE, key) ? ACCOUNT_PREF_CACHE[key] : null
+  if (!cache) return { ok: false, error: 'bad_key' }
+  const token = authToken || (await getAuthCookie())
+  if (!token) return { ok: false, error: 'auth_required' }
+  try {
+    const r = await goLiveApi(token, 'PUT', '/api/settings', { patches: { [key]: on } })
+    if (typeof r?.ts !== 'number') throw new Error('not stored')
+    await browser.storage.local.set({ [cache]: on })
+    return { ok: true }
+  } catch (err) {
+    log(' account preference save failed:', err?.message)
+    return { ok: false, error: 'save_failed' }
+  }
+}
+
+// Copy the account's four switches into the cache the settings rows show.
+async function accountPrefsRefresh(token) {
+  if (!token) return
+  const s = (await goLiveApi(token, 'GET', '/api/settings'))?.settings
+  const cached = {}
+  for (const [key, cache] of Object.entries(ACCOUNT_PREF_CACHE)) cached[cache] = s?.[key] === true
+  await browser.storage.local.set(cached)
 }
 
 async function goLiveSetMode(mode) {

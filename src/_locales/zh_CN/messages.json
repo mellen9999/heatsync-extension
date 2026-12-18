@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "我频道上的订阅、突袭和关注"
+  },
+  "lib_sec_privacy": {
+    "message": "隐私"
+  },
+  "mc_set_priv_public": {
+    "message": "公开跨平台身份"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "让任何人都能看到你的 twitch、kick 和 youtube 账号已关联 — 个人资料上显示所有账号名，并合并聊天记录。关 = 只有你（和工作人员）能看到关联；各平台身份仍各自公开"
+  },
+  "mc_set_priv_stats": {
+    "message": "隐藏聊天年度统计"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "对你所有已关联的平台身份，隐藏公开的聊天记录统计页（第一条消息、消息数、活跃时段）。开 = 统计页对所有人（包括你）都是 404"
+  },
+  "mc_set_priv_logs": {
+    "message": "在公开聊天日志中隐藏我的消息"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "对你所有已关联的平台身份，你的消息会从 heatsync.org/search/logs 页面、日志搜索和排行榜中消失，并停止存档。可恢复 — 已有的行只是隐藏，没有删除"
+  },
+  "mc_set_priv_delist": {
+    "message": "下架我频道的聊天日志"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "给主播用：移除你频道的公开日志页、排行榜、精彩时刻、搜索结果和站点地图条目，并停止存档你的聊天。适用于你已关联的 twitch/kick/youtube 账号拥有的所有频道。可恢复"
   }
 }

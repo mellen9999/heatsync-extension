@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "subs, raids & följare på min kanal"
+  },
+  "lib_sec_privacy": {
+    "message": "integritet"
+  },
+  "mc_set_priv_public": {
+    "message": "offentlig identitet över plattformar"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "låt vem som helst se att dina twitch-, kick- och youtube-konton är länkade — alla namn på din profil plus din sammanslagna chatthistorik. av = bara du (och personalen) ser länken; varje plattformsidentitet förblir offentlig för sig"
+  },
+  "mc_set_priv_stats": {
+    "message": "dölj chat wrapped-statistik"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "dölj din offentliga statistiksida för chatthistorik (första meddelande, antal meddelanden, aktiva timmar) för alla dina länkade plattformsidentiteter. på = statistiksidan ger 404 för alla, även dig"
+  },
+  "mc_set_priv_logs": {
+    "message": "dölj mina meddelanden i offentliga chattloggar"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "dina meddelanden försvinner från heatsync.org/search/logs, loggsök och topplistor för alla länkade plattformsidentiteter, och arkiveras inte längre. går att ångra — befintliga rader döljs, de raderas inte"
+  },
+  "mc_set_priv_delist": {
+    "message": "ta bort min kanals chattloggar från listor"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "för streamers: tar bort din kanals offentliga loggsidor, topplista, moments, sökträffar och sitemap-poster, och slutar arkivera din chatt. gäller varje kanal ditt länkade twitch/kick/youtube-konto äger. går att ångra"
   }
 }

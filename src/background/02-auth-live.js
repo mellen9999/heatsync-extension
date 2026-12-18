@@ -62,6 +62,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       browser.storage.session?.remove?.('hs_push_acct_ok')
       confirmPushIfOn(c.value).catch((err) => log(' push confirm failed:', err?.message))
       refreshGoLive(c.value).catch((err) => log(' going-live refresh failed:', err?.message))
+      accountPrefsRefresh(c.value).catch((err) => log(' account preferences refresh failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: true })
     }
   } catch (err) {

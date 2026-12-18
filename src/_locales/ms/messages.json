@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "sub, raid & ikutan pada saluran saya"
+  },
+  "lib_sec_privacy": {
+    "message": "privasi"
+  },
+  "mc_set_priv_public": {
+    "message": "identiti rentas platform awam"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "biar sesiapa melihat akaun twitch, kick dan youtube anda dipautkan — semua handle pada profil anda serta sejarah chat yang digabung. off = hanya anda (dan staf) nampak pautan itu; setiap identiti platform kekal awam sendiri-sendiri"
+  },
+  "mc_set_priv_stats": {
+    "message": "sembunyi statistik chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "sembunyikan halaman statistik sejarah chat awam anda (mesej pertama, bilangan mesej, waktu aktif) bagi mana-mana identiti platform terpaut. on = halaman statistik 404 untuk semua orang, termasuk anda"
+  },
+  "mc_set_priv_logs": {
+    "message": "sembunyi mesej saya daripada log chat awam"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "mesej anda hilang daripada halaman heatsync.org/search/logs, carian log dan papan pendahulu bagi setiap identiti platform terpaut, dan tidak lagi diarkibkan. boleh dipulihkan — baris sedia ada disembunyikan, bukan dipadam"
+  },
+  "mc_set_priv_delist": {
+    "message": "nyahsenarai log chat saluran saya"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "untuk streamer: buang halaman log awam saluran anda, papan pendahulu, detik, hasil carian dan entri sitemap, dan berhenti mengarkib chat anda. terpakai pada setiap saluran milik akaun twitch/kick/youtube terpaut anda. boleh dipulihkan"
   }
 }

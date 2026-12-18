@@ -2750,6 +2750,11 @@ async function handleMessage(message, sender, sendResponse) {
       .then((r) => sendResponse(r))
       .catch(() => sendResponse({ ok: false, error: 'failed' }))
     return true
+  } else if (message.type === 'acct_pref') {
+    accountPrefSet(message.key, message.on === true)
+      .then((r) => sendResponse(r))
+      .catch(() => sendResponse({ ok: false, error: 'failed' }))
+    return true
   } else if (message.type === 'golive_mode') {
     goLiveSetMode(message.mode)
       .then((r) => sendResponse(r))

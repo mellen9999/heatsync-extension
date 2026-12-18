@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "내 채널의 구독, 레이드, 팔로우"
+  },
+  "lib_sec_privacy": {
+    "message": "개인정보"
+  },
+  "mc_set_priv_public": {
+    "message": "플랫폼 통합 신원 공개"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "twitch, kick, youtube 계정이 연결돼 있다는 걸 누구나 볼 수 있어요 — 프로필에 모든 핸들과 합쳐진 채팅 기록이 보여요. 끔 = 나(와 운영진)만 연결을 봐요. 각 플랫폼 신원은 따로 공개 상태로 남아요"
+  },
+  "mc_set_priv_stats": {
+    "message": "채팅 결산 숨김"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "연결된 플랫폼 신원의 공개 채팅 기록 통계 페이지(첫 메시지, 메시지 수, 활동 시간)를 숨겨요. 켬 = 나를 포함해 모두에게 통계 페이지가 404로 보여요"
+  },
+  "mc_set_priv_logs": {
+    "message": "공개 채팅 로그에서 내 메시지 숨김"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "연결된 모든 플랫폼 신원의 내 메시지가 heatsync.org/search/logs 페이지, 로그 검색, 순위표에서 사라지고 더 이상 보관되지 않아요. 되돌릴 수 있어요 — 기존 줄은 지워지지 않고 숨겨져요"
+  },
+  "mc_set_priv_delist": {
+    "message": "내 채널 채팅 로그 비공개"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "스트리머용: 내 채널의 공개 로그 페이지, 순위표, 하이라이트, 검색 결과, 사이트맵 항목을 없애고 채팅 보관도 멈춰요. 연결된 twitch/kick/youtube 계정이 가진 모든 채널에 적용돼요. 되돌릴 수 있어요"
   }
 }

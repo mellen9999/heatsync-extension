@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "abonați, raiduri și urmăritori pe canalul meu"
+  },
+  "lib_sec_privacy": {
+    "message": "confidențialitate"
+  },
+  "mc_set_priv_public": {
+    "message": "identitate publică multi-platformă"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "lasă pe oricine să vadă că twitch, kick și youtube sunt legate — toate numele de pe profil plus istoricul de chat unit. off = doar tu (și staff-ul) vedeți legătura; fiecare identitate de platformă rămâne publică separat"
+  },
+  "mc_set_priv_stats": {
+    "message": "ascunde statisticile chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "ascunde pagina publică cu statisticile istoricului tău de chat (primul mesaj, număr de mesaje, ore active) pentru orice identitate de platformă legată. on = pagina dă 404 pentru toți, inclusiv pentru tine"
+  },
+  "mc_set_priv_logs": {
+    "message": "ascunde mesajele mele din logurile publice"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "mesajele tale dispar din paginile heatsync.org/search/logs, din căutarea în loguri și din clasamente pentru fiecare identitate de platformă legată, și nu mai sunt arhivate. reversibil — rândurile existente sunt ascunse, nu șterse"
+  },
+  "mc_set_priv_delist": {
+    "message": "scoate logurile canalului meu din listări"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "pentru streameri: elimină paginile publice de loguri ale canalului tău, clasamentul, momentele, rezultatele din căutare și intrările din sitemap, și oprește arhivarea chatului. se aplică fiecărui canal deținut de contul tău twitch/kick/youtube legat. reversibil"
   }
 }

@@ -122,6 +122,8 @@ import { namePaintsOn } from './utils.js'
  * @property {('twitch'|'kick'|'youtube')[]} [hosts] sites the row affects
  * @property {boolean} [noRow] no settings row; the key, default and stored value stay
  * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
+ * @property {boolean} [account] row is drawn only with an account (settingShowsOnHost's third argument says there is none)
+ * @property {string} [accountKey] the account setting this row is (apply 'accountPref'): PUT /api/settings { patches }
  * @property {string} [pushKey] the account's push preference this row is (apply 'pushPref'): PUT /api/push/preferences
  * @property {{stateKey:string,serverBody:string,noun:string}} [cw]
  */
@@ -1704,6 +1706,75 @@ const SETTINGS = [
     applyOnLoad: true,
   },
 
+  // ── filters / privacy — the account's four privacy switches (the site's settings › safety › privacy) ──
+  // kept on the account by PUT /api/settings { patches } (NOT PATCH /api/user/settings: that route drops them);
+  // hs_* here is a cache of them, refreshed at sign-in (background/08-diag-push.js accountPrefsRefresh).
+  // account: true = the rows are not drawn signed out (there is no account to hold them)
+  {
+    key: 'hs_public_cross_platform',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'filters',
+    section: 'privacy',
+    sectionKey: 'lib_sec_privacy',
+    labelKey: 'mc_set_priv_public',
+    tipKey: 'mc_set_priv_public_desc',
+    control: 'pill',
+    alias: 'privacy public cross platform logs archive',
+    apply: 'accountPref',
+    accountKey: 'public_cross_platform',
+    account: true,
+  },
+  {
+    key: 'hs_hide_chatter_stats',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'filters',
+    section: 'privacy',
+    sectionKey: 'lib_sec_privacy',
+    labelKey: 'mc_set_priv_stats',
+    tipKey: 'mc_set_priv_stats_desc',
+    control: 'pill',
+    alias: 'privacy hide chatter stats logs archive',
+    apply: 'accountPref',
+    accountKey: 'hide_chatter_stats',
+    account: true,
+  },
+  {
+    key: 'hs_hide_chat_logs',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'filters',
+    section: 'privacy',
+    sectionKey: 'lib_sec_privacy',
+    labelKey: 'mc_set_priv_logs',
+    tipKey: 'mc_set_priv_logs_desc',
+    control: 'pill',
+    alias: 'privacy hide chat logs logs archive',
+    apply: 'accountPref',
+    accountKey: 'hide_chat_logs',
+    account: true,
+  },
+  {
+    key: 'hs_delist_channel_logs',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'filters',
+    section: 'privacy',
+    sectionKey: 'lib_sec_privacy',
+    labelKey: 'mc_set_priv_delist',
+    tipKey: 'mc_set_priv_delist_desc',
+    control: 'pill',
+    alias: 'privacy delist channel logs logs archive',
+    apply: 'accountPref',
+    accountKey: 'delist_channel_logs',
+    account: true,
+  },
+
   // ── filters / content — per-viewer content-warning emote filters ──────
   // local bool + server PATCH with rollback; every category is hidden
   // by default, so `default` resets them (switching off needs no age check)
@@ -2176,9 +2247,11 @@ const SETTING_HOSTS = ['twitch', 'kick', 'youtube']
  * hostPlatform ('twitch' | 'kick' | 'yt'); unknown/absent shows everything.
  * @param {SettingDef} def
  * @param {string} [host]
+ * @param {boolean} [signedOut] known signed out: a row that needs an account is not drawn
  * @returns {boolean}
  */
-function settingShowsOnHost(def, host) {
+function settingShowsOnHost(def, host, signedOut = false) {
+  if (def?.account && signedOut) return false
   if (!def || !def.hosts || !host) return true
   const h = /** @type {'twitch' | 'kick' | 'youtube'} */ (host === 'yt' ? 'youtube' : host)
   return def.hosts.includes(h)

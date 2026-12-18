@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "suby, raidy a nové sledovania na mojom kanáli"
+  },
+  "lib_sec_privacy": {
+    "message": "súkromie"
+  },
+  "mc_set_priv_public": {
+    "message": "verejná identita naprieč platformami"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "každý uvidí, že tvoje účty twitch, kick a youtube sú prepojené — všetky nicky na profile plus zlúčená história chatu. vyp = prepojenie vidíš len ty (a staff); každá platformová identita ostáva verejná sama o sebe"
+  },
+  "mc_set_priv_stats": {
+    "message": "skryť štatistiky chatu"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "skryje verejnú stránku so štatistikami tvojej histórie chatu (prvá správa, počty správ, aktívne hodiny) pre všetky prepojené identity. zap = stránka vráti 404 všetkým, aj tebe"
+  },
+  "mc_set_priv_logs": {
+    "message": "skryť moje správy z verejných logov chatu"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "tvoje správy zmiznú zo stránok heatsync.org/search/logs, z hľadania v logoch a rebríčkov pre všetky prepojené identity a prestanú sa archivovať. vratné — existujúce riadky sa skryjú, nezmažú"
+  },
+  "mc_set_priv_delist": {
+    "message": "vyradiť logy chatu môjho kanála"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "pre streamerov: odstráni verejné stránky logov tvojho kanála, rebríček, momenty, nájdenia vo vyhľadávaní a záznamy v sitemape a prestane archivovať tvoj chat. platí pre každý kanál, ktorý vlastní tvoj prepojený účet twitch/kick/youtube. vratné"
   }
 }

@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "sub, raid e follow sul mio canale"
+  },
+  "lib_sec_privacy": {
+    "message": "privacy"
+  },
+  "mc_set_priv_public": {
+    "message": "identità cross-platform pubblica"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "fai vedere a chiunque che i tuoi account twitch, kick e youtube sono collegati — tutti i nomi sul profilo più la cronologia chat unita. off = solo tu (e lo staff) vedi il collegamento; ogni identità di piattaforma resta pubblica da sola"
+  },
+  "mc_set_priv_stats": {
+    "message": "nascondi stats chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "nascondi la tua pagina pubblica di statistiche della cronologia chat (primo messaggio, conteggi, ore attive) per tutte le tue identità collegate. on = la pagina dà 404 a tutti, anche a te"
+  },
+  "mc_set_priv_logs": {
+    "message": "nascondi i miei messaggi dai log pubblici"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "i tuoi messaggi spariscono dalle pagine heatsync.org/search/logs, dalla ricerca nei log e dalle classifiche per ogni identità collegata, e non vengono più archiviati. reversibile — le righe esistenti sono nascoste, non cancellate"
+  },
+  "mc_set_priv_delist": {
+    "message": "togli dall'elenco i log del mio canale"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "per streamer: rimuove le pagine log pubbliche del tuo canale, classifica, momenti, risultati di ricerca e voci della sitemap, e smette di archiviare la tua chat. vale per ogni canale posseduto dai tuoi account twitch/kick/youtube collegati. reversibile"
   }
 }

@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "kanalımdaki sub, raid ve takipler"
+  },
+  "lib_sec_privacy": {
+    "message": "gizlilik"
+  },
+  "mc_set_priv_public": {
+    "message": "herkese açık platformlar arası kimlik"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "twitch, kick ve youtube hesaplarının bağlı olduğunu herkes görebilsin — profilinde tüm isimler ve birleşik sohbet geçmişin. off = bağı yalnızca sen (ve ekip) görür; her platform kimliği kendi başına herkese açık kalır"
+  },
+  "mc_set_priv_stats": {
+    "message": "sohbet özeti istatistiklerini gizle"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "bağlı platform kimliklerinin herkese açık sohbet geçmişi istatistik sayfasını (ilk mesaj, mesaj sayısı, aktif saatler) gizle. on = istatistik sayfası senin dahil herkese 404 verir"
+  },
+  "mc_set_priv_logs": {
+    "message": "mesajlarımı herkese açık sohbet loglarından gizle"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "mesajların tüm bağlı platform kimlikleri için heatsync.org/search/logs sayfalarından, log aramasından ve liderlik tablolarından kalkar, arşivlenmeyi de bırakır. geri alınabilir — mevcut satırlar gizlenir, silinmez"
+  },
+  "mc_set_priv_delist": {
+    "message": "kanalımın sohbet loglarını listeden çıkar"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "yayıncılar için: kanalının herkese açık log sayfalarını, liderlik tablosunu, anları, arama sonuçlarını ve site haritası kayıtlarını kaldırır, sohbetini arşivlemeyi bırakır. bağlı twitch/kick/youtube hesabının sahibi olduğu her kanal için geçerli. geri alınabilir"
   }
 }

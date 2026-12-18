@@ -8433,5 +8433,32 @@
   },
   "mc_set_push_streamer": {
     "message": "subs, raids y seguidores nuevos en mi canal"
+  },
+  "lib_sec_privacy": {
+    "message": "privacidad"
+  },
+  "mc_set_priv_public": {
+    "message": "identidad multiplataforma pública"
+  },
+  "mc_set_priv_public_desc": {
+    "message": "deja que cualquiera vea que tus cuentas de twitch, kick y youtube están vinculadas — todos los nombres en tu perfil más tu historial de chat unido. apagado = solo tú (y el staff) ven el vínculo; cada identidad de plataforma sigue siendo pública por separado"
+  },
+  "mc_set_priv_stats": {
+    "message": "ocultar stats del chat wrapped"
+  },
+  "mc_set_priv_stats_desc": {
+    "message": "oculta tu página pública de stats del historial de chat (primer mensaje, cantidad de mensajes, horas activas) para cualquiera de tus identidades vinculadas. activado = la página da 404 para todos, incluido tú"
+  },
+  "mc_set_priv_logs": {
+    "message": "ocultar mis mensajes de los logs públicos"
+  },
+  "mc_set_priv_logs_desc": {
+    "message": "tus mensajes desaparecen de las páginas heatsync.org/search/logs, la búsqueda de logs y los rankings, para cada identidad vinculada, y dejan de archivarse. es reversible — las líneas existentes se ocultan, no se borran"
+  },
+  "mc_set_priv_delist": {
+    "message": "quitar los logs de mi canal"
+  },
+  "mc_set_priv_delist_desc": {
+    "message": "para streamers: quita las páginas públicas de logs de tu canal, el ranking, los momentos, los resultados de búsqueda y las entradas del sitemap, y deja de archivar tu chat. aplica a todos los canales de tu cuenta de twitch/kick/youtube vinculada. es reversible"
   }
 }

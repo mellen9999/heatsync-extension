@@ -25,7 +25,8 @@ const cut = (src, from, to) => {
 const worker = new Function(`${WIRE.replace(/^export\s+/gm, '')}
 ${cut(KICKYT, 'function kpStr(', 'function _kpEventParse(')}
 ${cut(KICKYT, 'function giftNames(', 'function kickNoticesMerge(')}
-${cut(KICKYT, 'function kickNoticesMerge(', '\n}\n') + '\n}'}
+${cut(KICKYT, 'function kickNoticesMerge(', '\n}\n')}
+}
 return { kickNoticeRows, kickNoticesMerge, kickNoticeKey }`)()
 
 // the pieces above sit in irc.js in this order: kickNoteText, kickSubLine, KICK_SUB_NOTICE_ID, kickKicksLine, kickNoticeFill

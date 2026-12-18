@@ -279,7 +279,7 @@ describe('keep: what arrives is cleaned to the shape a row holds', () => {
       words.push(`e${i}`)
     }
     expect(Object.keys(dm.dmRefsClean(many, words.join(' '))).length).toBe(48)
-    const odd = JSON.parse('{"__proto__":{"url":"' + url + '","provider":"7tv"}}')
+    const odd = JSON.parse(`{"__proto__":{"url":"${url}","provider":"7tv"}}`)
     const out = dm.dmRefsClean(odd, '__proto__')
     expect(Object.keys(out)).toEqual(['__proto__'])
     expect({}.url).toBeUndefined()

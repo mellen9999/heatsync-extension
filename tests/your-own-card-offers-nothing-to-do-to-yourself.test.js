@@ -47,7 +47,10 @@ describe('what the extension tells it', () => {
         'hsExtRenderBio',
         `${src}\nreturn renderProfileCard`,
       )(
-        (_p, c) => ((ctx = c), {}),
+        (_p, c) => {
+          ctx = c
+          return {}
+        },
         () => '',
         String,
         id,
@@ -79,7 +82,10 @@ describe('what the extension tells it', () => {
         'pcFmt',
         `${src}\nreturn model`,
       )(
-        (_p, c) => ((ctx = c), {}),
+        (_p, c) => {
+          ctx = c
+          return {}
+        },
         id,
         { followageChannel: 'room', corpus: null },
         {},

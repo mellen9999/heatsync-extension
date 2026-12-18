@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "配信者向け: チャンネルの公開ログページ、ランキング、ハイライト、検索ヒット、サイトマップ登録を外し、チャットのアーカイブも止めます。連携した twitch/kick/youtube アカウントが持つ全チャンネルに適用。元に戻せます"
+  },
+  "mc_ownname_cell": {
+    "message": "自分の名前"
+  },
+  "mc_ownname_empty": {
+    "message": "この1日、あなたの名前を呼んだ人はいません"
+  },
+  "mc_ownname_pending": {
+    "message": "この1日を確認中…"
+  },
+  "mc_ownname_timeout": {
+    "message": "この1日を確認できませんでした。新しい行はこれまでどおりここに表示されます"
+  },
+  "mc_set_priv_ownname": {
+    "message": "自分の名前を含む行を残す"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsyncはすでに見ているチャットから、twitch・kick・youtubeであなたの名前を探し、その行を最大500件・30日間とっておいて、戻ってきたときに表示します。オフにすると止まり、残した分も消えます"
   }
 }

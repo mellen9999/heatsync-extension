@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "für Streamer: entfernt die öffentlichen Log-Seiten, Rangliste, Momente, Suchtreffer und Sitemap-Einträge deines Kanals und hört auf, deinen Chat zu archivieren. gilt für jeden Kanal, den dein verknüpftes twitch-/kick-/youtube-Konto besitzt. umkehrbar"
+  },
+  "mc_ownname_cell": {
+    "message": "dein Name"
+  },
+  "mc_ownname_empty": {
+    "message": "niemand hat in den letzten 24 Stunden deinen Namen gesagt"
+  },
+  "mc_ownname_pending": {
+    "message": "prüfe die letzten 24 Stunden…"
+  },
+  "mc_ownname_timeout": {
+    "message": "die letzten 24 Stunden ließen sich nicht prüfen. neue Zeilen erscheinen trotzdem hier"
+  },
+  "mc_set_priv_ownname": {
+    "message": "Zeilen mit meinem Namen behalten"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync liest den Chat, den es ohnehin beobachtet, nach deinem Namen auf twitch, kick und youtube und behält diese Zeilen für dich, bis zu 500 und 30 Tage, um sie zu zeigen, wenn du zurückkommst. aus stoppt das und löscht das Gespeicherte"
   }
 }

@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "til streamere: fjerner din kanals offentlige logsider, rangliste, øjeblikke, søgehits og sitemap-poster og stopper arkivering af din chat. gælder alle kanaler, din koblede twitch/kick/youtube-konto ejer. kan fortrydes"
+  },
+  "mc_ownname_cell": {
+    "message": "dit navn"
+  },
+  "mc_ownname_empty": {
+    "message": "ingen nævnte dit navn det sidste døgn"
+  },
+  "mc_ownname_pending": {
+    "message": "tjekker det sidste døgn…"
+  },
+  "mc_ownname_timeout": {
+    "message": "kunne ikke tjekke det sidste døgn. nye linjer dukker stadig op her"
+  },
+  "mc_set_priv_ownname": {
+    "message": "behold linjer med mit navn"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync læser den chat, den allerede følger, efter dit navn på twitch, kick og youtube og beholder de linjer til dig, op til 500 og 30 dage, så du kan se dem, når du kommer tilbage. slår du det fra, stopper det, og det gemte slettes"
   }
 }

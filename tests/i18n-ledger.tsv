@@ -1131,6 +1131,10 @@ mc_notif_update_available	6d361d5a	2f52b583
 mc_notif_whispered	ab51a799	76d8d6ad
 mc_notif_wt	52939229	10cfb21a
 mc_notifs_share_token_missing	fdef3e09	5bb60586
+mc_ownname_cell	79c12d9d	48298877
+mc_ownname_empty	590b3feb	8b09de7b
+mc_ownname_pending	8006e15c	ed57a14d
+mc_ownname_timeout	45fcd29f	5f54ee32
 mc_pa_emote_login	49d91e67	1334df98
 mc_pa_heatsync_unreachable	617a75eb	8cf6b27a
 mc_pa_show_chat	a576a1e1	f28f2d6c
@@ -1357,6 +1361,8 @@ mc_set_priv_delist	cb8fc8dc	3a9e2edf
 mc_set_priv_delist_desc	3a9fca64	bc34da55
 mc_set_priv_logs	754b0563	11fa7119
 mc_set_priv_logs_desc	29b7b173	fdbca098
+mc_set_priv_ownname	2ab1c9ae	bf2359a6
+mc_set_priv_ownname_desc	b69338cb	2dd80bc5
 mc_set_priv_public	be500ce2	a83ebe69
 mc_set_priv_public_desc	12d8e696	21f85e81
 mc_set_priv_stats	79fc365b	8c631c47

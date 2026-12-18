@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "voor streamers: haalt de publieke logpagina's, ranglijst, moments, zoekresultaten en sitemap-vermeldingen van je kanaal weg en stopt met archiveren van je chat. geldt voor elk kanaal dat je gekoppelde twitch/kick/youtube-account bezit. omkeerbaar"
+  },
+  "mc_ownname_cell": {
+    "message": "jouw naam"
+  },
+  "mc_ownname_empty": {
+    "message": "niemand zei je naam de afgelopen dag"
+  },
+  "mc_ownname_pending": {
+    "message": "de afgelopen dag checken…"
+  },
+  "mc_ownname_timeout": {
+    "message": "kon de afgelopen dag niet checken. nieuwe regels verschijnen hier nog steeds"
+  },
+  "mc_set_priv_ownname": {
+    "message": "bewaar regels met mijn naam"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync leest de chat die het al volgt op zoek naar je naam op twitch, kick en youtube en bewaart die regels voor je, tot 500 en 30 dagen, om te tonen als je terugkomt. uit zetten stopt het en wist wat bewaard was"
   }
 }

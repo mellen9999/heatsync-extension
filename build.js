@@ -1093,6 +1093,7 @@ const MULTICHAT_MODULES = [
   'sound-ui.js',
   'theme-ui.js',
   'mention-rules.js',
+  'own-name.js',
   'layout-link.js',
   'seed-legs.js',
   'rejoin.js',

@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "para sa mga streamer: tinatanggal ang pampublikong log pages, leaderboard, moments, search hits at sitemap entries ng channel mo, at hihinto ang pag-archive ng chat mo. para sa bawat channel na pag-aari ng naka-link mong twitch/kick/youtube account. mababawi"
+  },
+  "mc_ownname_cell": {
+    "message": "pangalan mo"
+  },
+  "mc_ownname_empty": {
+    "message": "walang nagsabi ng pangalan mo nitong huling araw"
+  },
+  "mc_ownname_pending": {
+    "message": "tinitingnan ang huling araw…"
+  },
+  "mc_ownname_timeout": {
+    "message": "hindi natingnan ang huling araw. lalabas pa rin dito ang mga bagong linya"
+  },
+  "mc_set_priv_ownname": {
+    "message": "itago ang mga linyang nagsasabi ng pangalan ko"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "binabasa ng heatsync ang chat na binabantayan na nito para hanapin ang pangalan mo sa twitch, kick at youtube, at itinatago ang mga linyang iyon para sa iyo, hanggang 500 at 30 araw, para ipakita pagbalik mo. kapag pinatay, titigil ito at buburahin ang naitago"
   }
 }

@@ -64,6 +64,29 @@
     .hs-feed-quoted-who {
       font-weight: 700;
     }
+    /* said your name: one dense row per line, an unread one is bold, hover and focus invert */
+    .hs-ownname-pane { padding: 4px 0; }
+    .hs-ownname-note { padding: 4px 10px; color: var(--hs-muted); }
+    .hs-ownname-row {
+      display: flex;
+      gap: 6px;
+      padding: 1px 10px;
+      color: var(--hs-fg);
+      text-decoration: none;
+      line-height: 18px;
+    }
+    .hs-ownname-fresh { font-weight: 700; }
+    .hs-ownname-plat, .hs-ownname-where, .hs-ownname-when { flex: none; }
+    .hs-ownname-where, .hs-ownname-when { color: var(--hs-muted); }
+    .hs-ownname-text { min-width: 0; overflow-wrap: anywhere; }
+    a.hs-ownname-row:hover, a.hs-ownname-row:focus-visible {
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+      outline: none;
+    }
+    a.hs-ownname-row:hover .hs-ownname-where, a.hs-ownname-row:hover .hs-ownname-when,
+    a.hs-ownname-row:focus-visible .hs-ownname-where, a.hs-ownname-row:focus-visible .hs-ownname-when,
+    a.hs-ownname-row:hover .hs-ownname-plat, a.hs-ownname-row:focus-visible .hs-ownname-plat { color: var(--hs-bg) !important; }
     .hs-feed-reactions {
       display: flex;
       flex-wrap: wrap;

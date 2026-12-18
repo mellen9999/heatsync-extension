@@ -1706,7 +1706,7 @@ const SETTINGS = [
     applyOnLoad: true,
   },
 
-  // ── filters / privacy — the account's four privacy switches (the site's settings › safety › privacy) ──
+  // ── filters / privacy — the account's privacy switches (the site's settings › safety › privacy) ──
   // kept on the account by PUT /api/settings { patches } (NOT PATCH /api/user/settings: that route drops them);
   // hs_* here is a cache of them, refreshed at sign-in (background/08-diag-push.js accountPrefsRefresh).
   // account: true = the rows are not drawn signed out (there is no account to hold them)
@@ -1721,7 +1721,7 @@ const SETTINGS = [
     labelKey: 'mc_set_priv_public',
     tipKey: 'mc_set_priv_public_desc',
     control: 'pill',
-    alias: 'privacy public cross platform logs archive',
+    alias: 'privacy public cross platform id',
     apply: 'accountPref',
     accountKey: 'public_cross_platform',
     account: true,
@@ -1737,7 +1737,7 @@ const SETTINGS = [
     labelKey: 'mc_set_priv_stats',
     tipKey: 'mc_set_priv_stats_desc',
     control: 'pill',
-    alias: 'privacy hide chatter stats logs archive',
+    alias: 'privacy hide chatter stats wrapped',
     apply: 'accountPref',
     accountKey: 'hide_chatter_stats',
     account: true,
@@ -1753,7 +1753,7 @@ const SETTINGS = [
     labelKey: 'mc_set_priv_logs',
     tipKey: 'mc_set_priv_logs_desc',
     control: 'pill',
-    alias: 'privacy hide chat logs logs archive',
+    alias: 'privacy hide lines chat logs',
     apply: 'accountPref',
     accountKey: 'hide_chat_logs',
     account: true,
@@ -1769,9 +1769,25 @@ const SETTINGS = [
     labelKey: 'mc_set_priv_delist',
     tipKey: 'mc_set_priv_delist_desc',
     control: 'pill',
-    alias: 'privacy delist channel logs logs archive',
+    alias: 'privacy delist channel logs',
     apply: 'accountPref',
     accountKey: 'delist_channel_logs',
+    account: true,
+  },
+  {
+    key: 'hs_own_name_alerts',
+    type: 'bool',
+    default: true,
+    scope: 'local',
+    category: 'filters',
+    section: 'privacy',
+    sectionKey: 'lib_sec_privacy',
+    labelKey: 'mc_set_priv_ownname',
+    tipKey: 'mc_set_priv_ownname_desc',
+    control: 'pill',
+    alias: 'privacy own name said your name lines keep',
+    apply: 'accountPref',
+    accountKey: 'ownNameAlerts',
     account: true,
   },
 

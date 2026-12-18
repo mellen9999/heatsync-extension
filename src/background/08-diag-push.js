@@ -849,7 +849,7 @@ async function pushPrefSet(key, on) {
   }
 }
 
-// the account's four privacy switches (PUT / GET /api/settings, the site's own store): the same cache idea as the
+// the account's five privacy switches (PUT / GET /api/settings, the site's own store): the same cache idea as the
 // push switches. A write took only when the answer says when (ts): a server that does not know the key answers ok
 // and keeps nothing.
 const ACCOUNT_PREF_CACHE = {
@@ -857,7 +857,10 @@ const ACCOUNT_PREF_CACHE = {
   hide_chatter_stats: 'hs_hide_chatter_stats',
   hide_chat_logs: 'hs_hide_chat_logs',
   delist_channel_logs: 'hs_delist_channel_logs',
+  ownNameAlerts: 'hs_own_name_alerts',
 }
+// the one switch that is on until the account says off (the site's default for ownNameAlerts)
+const ACCOUNT_PREF_DEFAULT_ON = new Set(['ownNameAlerts'])
 
 async function accountPrefSet(key, on) {
   const cache = Object.hasOwn(ACCOUNT_PREF_CACHE, key) ? ACCOUNT_PREF_CACHE[key] : null
@@ -880,7 +883,8 @@ async function accountPrefsRefresh(token) {
   if (!token) return
   const s = (await goLiveApi(token, 'GET', '/api/settings'))?.settings
   const cached = {}
-  for (const [key, cache] of Object.entries(ACCOUNT_PREF_CACHE)) cached[cache] = s?.[key] === true
+  for (const [key, cache] of Object.entries(ACCOUNT_PREF_CACHE))
+    cached[cache] = ACCOUNT_PREF_DEFAULT_ON.has(key) ? s?.[key] !== false : s?.[key] === true
   await browser.storage.local.set(cached)
 }
 

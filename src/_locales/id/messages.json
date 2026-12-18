@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "untuk streamer: mencabut halaman log publik channelmu, leaderboard, momen, hasil pencarian dan entri sitemap, dan berhenti mengarsipkan chatmu. berlaku untuk semua channel milik akun twitch/kick/youtube tertautmu. bisa dibalik"
+  },
+  "mc_ownname_cell": {
+    "message": "namamu"
+  },
+  "mc_ownname_empty": {
+    "message": "tidak ada yang menyebut namamu dalam sehari terakhir"
+  },
+  "mc_ownname_pending": {
+    "message": "memeriksa sehari terakhir…"
+  },
+  "mc_ownname_timeout": {
+    "message": "tidak bisa memeriksa sehari terakhir. baris baru tetap muncul di sini"
+  },
+  "mc_set_priv_ownname": {
+    "message": "simpan baris yang menyebut namaku"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync membaca chat yang memang sudah dipantau untuk mencari namamu di twitch, kick, dan youtube, lalu menyimpan baris itu untukmu, hingga 500 dan 30 hari, untuk ditampilkan saat kamu kembali. kalau dimatikan, berhenti dan yang tersimpan dihapus"
   }
 }

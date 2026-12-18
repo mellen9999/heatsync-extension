@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "striimaajille: poistaa kanavasi julkiset lokisivut, tulostaulun, hetket, hakuosumat ja sitemap-merkinnät, ja lopettaa chatin arkistoinnin. koskee jokaista kanavaa, jonka linkitetty twitch/kick/youtube-tilisi omistaa. palautettavissa"
+  },
+  "mc_ownname_cell": {
+    "message": "nimesi"
+  },
+  "mc_ownname_empty": {
+    "message": "kukaan ei maininnut nimeäsi viimeisen vuorokauden aikana"
+  },
+  "mc_ownname_pending": {
+    "message": "tarkistan viimeisen vuorokauden…"
+  },
+  "mc_ownname_timeout": {
+    "message": "viimeistä vuorokautta ei voitu tarkistaa. uudet rivit näkyvät silti tässä"
+  },
+  "mc_set_priv_ownname": {
+    "message": "säilytä rivit, joilla mainitaan nimeni"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync etsii nimeäsi chatista, jota se jo seuraa (twitch, kick ja youtube), ja säilyttää ne rivit sinulle, enintään 500 ja 30 päivää, näytettäväksi kun palaat. pois päältä pysäyttää sen ja poistaa säilytetyn"
   }
 }

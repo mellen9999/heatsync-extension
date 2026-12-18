@@ -1,7 +1,7 @@
 /**
  * The account's four privacy switches (the site's settings › safety › privacy): public cross-platform id, hide
  * chat-wrapped stats, hide lines from public logs, delist channel logs. Kept on the account by
- * PUT /api/settings { patches } (PATCH /api/user/settings drops them). The background's real accountPrefSet /
+ * PUT /api/settings { patches } (PATCH /api/user/settings drops them). (five with the said-your-name switch, ownNameAlerts, in the same PUT). The background's real accountPrefSet /
  * accountPrefsRefresh run with stubbed globals; the rows are held to the same four names.
  */
 import { describe, expect, test } from 'bun:test'
@@ -81,8 +81,17 @@ describe('the account is the truth', () => {
       hs_hide_chatter_stats: false,
       hs_hide_chat_logs: true,
       hs_delist_channel_logs: false,
+      hs_own_name_alerts: true,
     })
     expect(a.calls).toEqual([['GET', '/api/settings']])
+  })
+  test('the one default-on switch stays on unless the account says off', async () => {
+    const on = load({ api: async () => ({ settings: {} }) })
+    await on.accountPrefsRefresh('tok')
+    expect(on.store.hs_own_name_alerts).toBe(true)
+    const off = load({ api: async () => ({ settings: { ownNameAlerts: false } }) })
+    await off.accountPrefsRefresh('tok')
+    expect(off.store.hs_own_name_alerts).toBe(false)
   })
   test('no token: nothing is asked', async () => {
     const a = load()
@@ -97,14 +106,14 @@ describe('the account is the truth', () => {
 
 describe('the settings rows', () => {
   const rows = SETTINGS.filter((d) => d.apply === 'accountPref')
-  test('four rows, one per name the background takes, each caching to the key the background writes', () => {
+  test('five rows, one per name the background takes, each caching to the key the background writes', () => {
     const map = load().ACCOUNT_PREF_CACHE
     expect(rows.map((d) => d.accountKey).sort()).toEqual(Object.keys(map).sort())
     for (const d of rows) expect(d.key).toBe(map[d.accountKey])
   })
-  test('every one is off by default, private by default, and needs an account', () => {
+  test('four are off by default; the said-your-name switch is on, as the site has it', () => {
     for (const d of rows) {
-      expect(d.default).toBe(false)
+      expect(d.default).toBe(d.accountKey === 'ownNameAlerts')
       expect(d.account).toBe(true)
       expect(d.scope).toBe('local')
       expect(d.control).toBe('pill')

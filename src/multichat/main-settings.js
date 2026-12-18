@@ -728,6 +728,8 @@ const _APPLIERS = {
   accountPref: (v, def, _local, isRemote, prev) => {
     if (isRemote) return
     _bgSettingCall(def, { type: 'acct_pref', key: def.accountKey, on: v === true }, v, prev)
+    // the said-your-name list follows its switch (off deletes what was kept, on looks back again)
+    if (def.accountKey === 'ownNameAlerts' && typeof ownNameRefreshSoon === 'function') ownNameRefreshSoon()
   },
   cwServerPatch: (v, def, _local, _isRemote, prev) => {
     // signed out there is no account holding another answer: a reset on the default changes nothing, so it

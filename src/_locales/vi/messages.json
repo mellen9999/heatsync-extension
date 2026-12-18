@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "dành cho streamer: gỡ các trang log công khai, bảng xếp hạng, moment, kết quả tìm kiếm và mục sitemap của kênh bạn, và ngừng lưu trữ chat của bạn. áp dụng cho mọi kênh mà tài khoản twitch/kick/youtube đã liên kết của bạn sở hữu. đảo ngược được"
+  },
+  "mc_ownname_cell": {
+    "message": "tên bạn"
+  },
+  "mc_ownname_empty": {
+    "message": "một ngày qua không ai nhắc tên bạn"
+  },
+  "mc_ownname_pending": {
+    "message": "đang kiểm tra một ngày qua…"
+  },
+  "mc_ownname_timeout": {
+    "message": "không kiểm tra được một ngày qua. dòng mới vẫn sẽ hiện ở đây"
+  },
+  "mc_set_priv_ownname": {
+    "message": "giữ các dòng nhắc tên mình"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync đọc khung chat nó vốn đang theo dõi để tìm tên bạn trên twitch, kick và youtube, rồi giữ các dòng đó cho bạn, tối đa 500 dòng và 30 ngày, để hiện khi bạn quay lại. tắt thì nó dừng và xóa phần đã giữ"
   }
 }

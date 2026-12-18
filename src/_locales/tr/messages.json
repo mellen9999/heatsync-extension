@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "yayıncılar için: kanalının herkese açık log sayfalarını, liderlik tablosunu, anları, arama sonuçlarını ve site haritası kayıtlarını kaldırır, sohbetini arşivlemeyi bırakır. bağlı twitch/kick/youtube hesabının sahibi olduğu her kanal için geçerli. geri alınabilir"
+  },
+  "mc_ownname_cell": {
+    "message": "adın"
+  },
+  "mc_ownname_empty": {
+    "message": "son bir günde kimse adını söylemedi"
+  },
+  "mc_ownname_pending": {
+    "message": "son bir gün kontrol ediliyor…"
+  },
+  "mc_ownname_timeout": {
+    "message": "son bir gün kontrol edilemedi. yeni satırlar yine de burada görünür"
+  },
+  "mc_set_priv_ownname": {
+    "message": "adımı geçen satırları sakla"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync zaten izlediği sohbette twitch, kick ve youtube için adını arar ve o satırları senin için saklar, en fazla 500 ve 30 gün, döndüğünde göstermek için. kapatırsan durur ve saklananı siler"
   }
 }

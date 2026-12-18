@@ -28,7 +28,15 @@ const MC_TABS = [
   { id: 'feed', labelKey: 'mc_tab_feed', bar: 'scroll', restorable: true },
   { id: 'discover', labelKey: 'mc_tab_discover', bar: 'scroll', hiddenByDefault: true, restorable: true },
   { id: 'whispers', labelKey: 'mc_tab_whispers', bar: 'scroll', hiddenByDefault: true, restorable: true },
-  { id: 'mentions', labelKey: 'mc_tab_mentions', bar: 'scroll', hiddenByDefault: true, restorable: true },
+  // dyn: the cells come from a function, so the 2nd row shows only while there is a list (own-name.js: the lines that said your name)
+  {
+    id: 'mentions',
+    labelKey: 'mc_tab_mentions',
+    bar: 'scroll',
+    hiddenByDefault: true,
+    restorable: true,
+    dyn: () => (typeof ownNameCells === 'function' ? ownNameCells() : []),
+  },
   { id: 'pinned', labelKey: 'mc_tab_pinned', bar: 'scroll', hiddenByDefault: true, restorable: true },
   { id: 'modlog', labelKey: 'mc_tab_modlog', bar: 'scroll', hiddenByDefault: true, restorable: true },
   { id: 'live', labelKey: 'mc_tab_live', bar: 'scroll', restorable: true, sub: MC_LIVE_SUB },
@@ -83,6 +91,7 @@ function mcRestorableTabs() {
 function mcSubCells(tabId) {
   const tab = MC_TABS.find((t) => t.id === tabId)
   if (tab?.cellOf) return mcSubCells(tab.cellOf)
+  if (tab?.dyn) return tab.dyn()
   if (tab) return tab.sub || []
   return tabId ? MC_CHANNEL_SUB : []
 }
@@ -95,6 +104,7 @@ function mcSubCells(tabId) {
 function mcShowsRow(tabId) {
   const tab = MC_TABS.find((t) => t.id === tabId)
   if (tab?.cellOf) return mcShowsRow(tab.cellOf)
+  if (tab?.dyn) return tab.dyn().length > 0
   return !!tab?.sub?.length && tab.id !== 'live'
 }
 

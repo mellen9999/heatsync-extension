@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "streamereknek: eltávolítja a csatornád nyilvános logoldalait, ranglistáját, pillanatait, keresési találatait és sitemap-bejegyzéseit, és leállítja a chated archiválását. minden csatornára vonatkozik, amelyet az összekötött twitch/kick/youtube fiókod birtokol. visszafordítható"
+  },
+  "mc_ownname_cell": {
+    "message": "neved"
+  },
+  "mc_ownname_empty": {
+    "message": "az elmúlt egy napban senki nem mondta ki a neved"
+  },
+  "mc_ownname_pending": {
+    "message": "az elmúlt nap ellenőrzése…"
+  },
+  "mc_ownname_timeout": {
+    "message": "az elmúlt napot nem sikerült ellenőrizni. az új sorok így is megjelennek itt"
+  },
+  "mc_set_priv_ownname": {
+    "message": "tartsd meg a nevemet mondó sorokat"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "a heatsync az amúgy is figyelt chatben keresi a nevedet (twitch, kick, youtube), és megtartja neked ezeket a sorokat, legfeljebb 500-at és 30 napig, hogy visszatértedkor mutassa. kikapcsolva leáll, és törli a megtartottat"
   }
 }

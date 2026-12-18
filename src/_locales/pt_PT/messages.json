@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "para streamers: remove as páginas públicas de logs do teu canal, ranking, momentos, resultados de pesquisa e entradas do sitemap, e deixa de arquivar o teu chat. vale para todos os canais de que a tua conta twitch/kick/youtube ligada é dona. reversível"
+  },
+  "mc_ownname_cell": {
+    "message": "o teu nome"
+  },
+  "mc_ownname_empty": {
+    "message": "ninguém disse o teu nome no último dia"
+  },
+  "mc_ownname_pending": {
+    "message": "a verificar o último dia…"
+  },
+  "mc_ownname_timeout": {
+    "message": "não deu para verificar o último dia. as linhas novas continuam a aparecer aqui"
+  },
+  "mc_set_priv_ownname": {
+    "message": "guardar linhas que dizem o meu nome"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "o heatsync lê o chat que já vigia à procura do teu nome no twitch, kick e youtube e guarda essas linhas para ti, até 500 e 30 dias, para as mostrar quando voltares. desligar pára tudo e apaga o que foi guardado"
   }
 }

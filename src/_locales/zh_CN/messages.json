@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "给主播用：移除你频道的公开日志页、排行榜、精彩时刻、搜索结果和站点地图条目，并停止存档你的聊天。适用于你已关联的 twitch/kick/youtube 账号拥有的所有频道。可恢复"
+  },
+  "mc_ownname_cell": {
+    "message": "你的名字"
+  },
+  "mc_ownname_empty": {
+    "message": "过去一天没有人提到你的名字"
+  },
+  "mc_ownname_pending": {
+    "message": "正在检查过去一天…"
+  },
+  "mc_ownname_timeout": {
+    "message": "没能检查过去一天。新消息仍会显示在这里"
+  },
+  "mc_set_priv_ownname": {
+    "message": "保留提到我名字的行"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync 会在它本来就在看的聊天里，按你的名字在 twitch、kick 和 youtube 上查找，并替你保留这些行，最多 500 条、30 天，等你回来时显示。关闭后会停止并删除已保留的内容"
   }
 }

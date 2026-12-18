@@ -8460,5 +8460,23 @@
   },
   "mc_set_priv_delist_desc": {
     "message": "pre streamerov: odstráni verejné stránky logov tvojho kanála, rebríček, momenty, nájdenia vo vyhľadávaní a záznamy v sitemape a prestane archivovať tvoj chat. platí pre každý kanál, ktorý vlastní tvoj prepojený účet twitch/kick/youtube. vratné"
+  },
+  "mc_ownname_cell": {
+    "message": "tvoje meno"
+  },
+  "mc_ownname_empty": {
+    "message": "za posledný deň tvoje meno nikto nespomenul"
+  },
+  "mc_ownname_pending": {
+    "message": "kontrolujem posledný deň…"
+  },
+  "mc_ownname_timeout": {
+    "message": "posledný deň sa nepodarilo skontrolovať. nové riadky sa tu aj tak objavia"
+  },
+  "mc_set_priv_ownname": {
+    "message": "zachovaj riadky s mojím menom"
+  },
+  "mc_set_priv_ownname_desc": {
+    "message": "heatsync číta chat, ktorý už sleduje, kvôli tvojmu menu na twitch, kick a youtube a tie riadky ti uchová, najviac 500 a 30 dní, aby ti ich ukázal, keď sa vrátiš. vypnutím sa to zastaví a uložené sa zmaže"
   }
 }

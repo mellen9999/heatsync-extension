@@ -463,7 +463,7 @@
   document.addEventListener(
     'error',
     (e) => {
-      const img = e.target
+      const img = /** @type {HTMLImageElement} */ (e.target)
       if (!img || img.tagName !== 'IMG' || img.dataset.hsEcFb) return
       const src = img.currentSrc || img.src || ''
       let host

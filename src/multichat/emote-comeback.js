@@ -51,7 +51,7 @@ function hsEmoteOnItsCopy(img) {
 /**
  * A box was just replaced by its name.
  * @param {Text} word the name, on the page
- * @param {Element} box what it replaced: the emote's wrapper, or a bare picture
+ * @param {Element & { _hsFalls?: number }} box what it replaced: the emote's wrapper, or a bare picture
  */
 function hsEmoteFell(word, box) {
   const img = box instanceof HTMLImageElement ? box : box.querySelector?.('img')

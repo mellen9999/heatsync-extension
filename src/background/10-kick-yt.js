@@ -2025,7 +2025,9 @@ function _kpHandleGiftSubEvent(d) {
   const ev = _kpEventParse(d)
   const slug = ev && _kpEventSlug(d)
   if (!slug) return
-  const gifter = ev.gifter_username || ev.gifter?.username || 'anonymous'
+  // the gifter is a name: a string, cut to the 50 characters a line draws (anything else is anonymous)
+  const gifterRaw = ev.gifter_username || ev.gifter?.username
+  const gifter = typeof gifterRaw === 'string' && gifterRaw ? gifterRaw.slice(0, 50) : 'anonymous'
   const names = ev.gifted_usernames || ev.usernames || ev.giftees
   const all = giftNames(names, 1000)
   const giftees = all.slice(0, 50)

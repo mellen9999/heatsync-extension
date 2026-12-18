@@ -399,4 +399,16 @@ describe('gift names are bounded where they enter (kick tap)', () => {
     )
     expect(bg.sent[0].giftees).toEqual(['x'.repeat(50), 'ok'])
   })
+
+  test("the gifter's name is cut to 50 characters, and a gifter that is not a name is anonymous", () => {
+    const bg = makeBg()
+    bg._kpHandleGiftSubEvent(frame({ gifter_username: 'G'.repeat(1_000_000), gifted_usernames: ['a'] }))
+    expect(bg.sent[0].gifter).toBe('G'.repeat(50))
+    expect(bg.sent[0].username).toBe('G'.repeat(50))
+    expect(bg.sent[0].message).toBe(`${'G'.repeat(50)} gifted 1 sub!`)
+    for (const g of [{ x: 1 }, 7, ['a'], true]) {
+      bg._kpHandleGiftSubEvent(frame({ gifter_username: g, gifted_usernames: ['a'] }))
+      expect(bg.sent.at(-1).gifter).toBe('anonymous')
+    }
+  })
 })

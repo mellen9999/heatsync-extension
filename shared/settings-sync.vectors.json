@@ -105,6 +105,7 @@
     {"ext":"messageDensity","site":"messageDensity","samples":["compact","cozy"]},
     {"ext":"renderInventoryEmotes","site":"renderInventoryEmotes","samples":[true,false]},
     {"ext":"sevenTvPaints","site":"sevenTvPaints","samples":[true,false]},
+    {"ext":"showPlatformBadges","site":"platformBadges","samples":[true,false]},
     {"ext":"subFlair","site":"subFlair","samples":[true,false]},
     {"ext":"personalEmotes","site":"personalEmotes","samples":[true,false]},
     {"ext":"pickerRoomOnly","site":"pickerRoomOnly","samples":[true,false]},
@@ -122,13 +123,13 @@
   ],
   "extOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","caseInsensitiveEmotes","customFontName","fontFamily","fontSize","hiddenTabs","mentionSoundVolume","mentionTitleFlash","showNamePaints"],
-    "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["modBanReasons","modConfirmBan","showPlatformBadges"],
+    "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["modBanReasons","modConfirmBan"],
     "the site keeps it per device (a chat tile setting, not in its account blob); the bridge does not carry it": ["streamEventTabHighlight"],
     "the extension's own chat layout, overlay, tab, video and mod state; the site has no such setting": ["activeTab","animatePaints","anonChat","autoHideEmpty","avatars","channelVolumeDefault","channelVolumeMemory","chatPosition","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hermesEvents","hs_show_pronouns","inlineNotifs","linkPreviewsEnabled","liveChannel","mediaEmbedsEnabled","scrollWheelVolume","startChatHidden","subsystems","tabPosition","wysiwygEnabled","ytChatOnNonLive","ytShowSuggestions"]
   },
   "siteOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints"],
-    "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["banReasons","confirmBan","dimTimeouts","emojiScale","emoteScale","platformBadges"],
+    "the site has the same idea under another key and does not auto-sync it (docs/SETTINGS-SYNC-MAP.md class 3)": ["banReasons","confirmBan","dimTimeouts","emojiScale","emoteScale"],
     "the site's own pages, nav and live-grid state": ["liveGridSort","navTabOrder","navTabsHidden","platformFilters"],
     "the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state": ["emoteFavorites"],
     "account privacy switches the server holds; the extension has no such rows": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","ownNameAlerts","public_cross_platform"],

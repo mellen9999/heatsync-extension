@@ -106,6 +106,7 @@ function hsPanePanelAbort() {
 // Mount `body` (node) + `buttons` (nodes, laid out at the bottom) as the pane
 // panel. Resolves once with whatever `settle(v)` is given. `onKey` may claim a key.
 // Returns null (nothing mounted) when the pane isn't there.
+/** @param {{label: string, body: Node, buttons: Node[], onKey?: (e: KeyboardEvent, finish: (value: any, restoreRow?: boolean) => void) => void, onDone?: (value: any) => void}} opts */
 function hsPanePanelOpenWith({ label, body, buttons, onKey, onDone }) {
   const msgsEl = document.getElementById('hs-mc-messages')
   if (!msgsEl) return null

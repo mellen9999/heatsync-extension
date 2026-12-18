@@ -105,13 +105,16 @@ function ownNameNote(pane, text) {
 
 function ownNameRow(h, fresh) {
   const mk = platformMark(h.platform)
-  const row = h.url ? document.createElement('a') : document.createElement('div')
-  row.className = `hs-ownname-row${fresh ? ' hs-ownname-fresh' : ''}`
+  /** @type {HTMLAnchorElement | HTMLDivElement} */
+  let row
   if (h.url) {
-    row.href = h.url
-    row.target = '_blank'
-    row.rel = 'noopener noreferrer'
-  }
+    const link = document.createElement('a')
+    link.href = h.url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    row = link
+  } else row = document.createElement('div')
+  row.className = `hs-ownname-row${fresh ? ' hs-ownname-fresh' : ''}`
   const tag = document.createElement('span')
   tag.className = 'hs-ownname-plat'
   tag.textContent = mk.label
@@ -180,7 +183,8 @@ if (!_onceGuardsOwnName.listener) {
   _onceGuardsOwnName.listener = true
   try {
     // the worker heard own-name:changed (a line kept, or the list was opened on another client)
-    cleanup.addListener(chrome.runtime?.onMessage, (msg) => {
+    const hub = /** @type {any} */ (cleanup) // HsCleanup's d.ts lacks addListener (as whispers.js)
+    hub.addListener(chrome.runtime?.onMessage, (msg) => {
       if (msg?.type === 'own_name_changed' && hsAuthToken) ownNameRefreshSoon()
     })
   } catch {}

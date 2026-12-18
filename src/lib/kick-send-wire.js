@@ -148,42 +148,45 @@ function kickSaid(raw) {
 }
 
 // kick's own words for a refusal, one lowercase line with `_` and `-` read as breaks: a code in capitals
-// (FOLLOWERS_ONLY_ERROR, the shape INVALID_EMOTE_ERROR proves kick uses) and a sentence read the same way. Looked
-// for in `message`, `status.message` and `error`.
+// (FOLLOWERS_ONLY_ERROR) and a sentence read the same. From `message`, else `status.message`, else `error` (the
+// first that is text), else the plain body; at most 400 characters. The rule is the site's, as data
+// (shared/kick-refusal.vectors.json, tests/kick-refusal-vectors.test.js); the site holds it in shared/kick-refusal.ts.
 function kickRefusalWords(raw) {
-  let body = null
+  let text = String(raw || '')
   try {
-    body = JSON.parse(raw)
+    const b = JSON.parse(raw)
+    const said = [b?.message, b?.status?.message, b?.error].find((x) => typeof x === 'string' && x)
+    if (said) text = said
   } catch (_) {}
-  const said = body ? body.message || body.status?.message || body.error : raw
-  return String(typeof said === 'string' ? said : '')
-    .toLowerCase()
-    .replace(/[_-]+/g, ' ')
+  return text.toLowerCase().slice(0, 400).replace(/[_-]+/g, ' ')
 }
 
-// What a refusal says about YOU: 'banned', 'followers', 'subs', or null. The one reader for the toast
-// (explainKickSendError) and the box's lock, so they never disagree. Whole words only. Not about you, so null:
-// a banned / blocked word, term, phrase or link in your line (that is the message), an emote you may not use,
-// slow mode, a duplicate. The real shapes are unproven until a live refusal is seen.
+// What a refusal says: 'banned', 'followers_only', 'subs_only', 'slow_mode', or null (the vectors' own words). The one
+// reader for the toast (explainKickSendError) and the box's lock, so they never disagree. Whole words only. What is
+// about the LINE, not about you, reads null first: a banned / blocked word, term, phrase or link, and anything that
+// names an emote (a sub-only emote is not a sub-only room). The real shapes are unproven until a live refusal is seen.
 function kickRefusalCause(raw) {
   const w = kickRefusalWords(raw)
   if (
-    /\b(?:banned|blocked|prohibited|forbidden|restricted)\s+(?:words?|terms?|phrases?|links?|urls?|emotes?)\b/.test(w)
+    /\b(?:banned|blocked|prohibited|forbidden|restricted)\s+(?:words?|terms?|phrases?|links?|urls?|emotes?)\b/.test(
+      w,
+    ) ||
+    /\b(?:words?|terms?|phrases?|links?|urls?)\b.*\b(?:banned|blocked)\b/.test(w) ||
+    /\bemotes?\b/.test(w)
   )
     return null
-  if (/\b(?:words?|terms?|phrases?|links?|urls?)\b.*\b(?:banned|blocked)\b/.test(w)) return null
-  if (/\bemotes?\b/.test(w)) return null
   if (/\b(?:banned|ban)\b/.test(w)) return 'banned'
-  if (/\bfollowers?\b/.test(w) && /\bonly\b/.test(w)) return 'followers'
-  if (/\b(?:subscribers?|subs?)\b/.test(w) && /\bonly\b/.test(w)) return 'subs'
+  if (/\bfollowers?\b/.test(w) && /\bonly\b/.test(w)) return 'followers_only'
+  if (/\b(?:subscribers?|subs?)\b/.test(w) && /\bonly\b/.test(w)) return 'subs_only'
+  if (/\bslow/.test(w)) return 'slow_mode'
   return null
 }
 
 // the composer's lock word, its own field on the answer, never `code`: the retry logic keys off `code` and must not
-// depend on copy
+// depend on copy. Slow mode is a rule of the room, not a lock on you: no word.
 function kickLockCode(raw) {
   const c = kickRefusalCause(raw)
-  return c === 'followers' ? 'followers_only' : c === 'subs' ? 'subs_only' : c
+  return c === 'slow_mode' ? null : c
 }
 
 // a chatroom that refuses links says so in its own message (link / url / hyperlink)
@@ -206,9 +209,9 @@ export function explainKickSendError(status, raw) {
   const msg = String(body?.message || body?.status?.message || raw || '').toLowerCase()
   const cause = kickRefusalCause(raw)
   if (cause === 'banned') return 'you are banned from this channel'
-  if (cause === 'followers') return 'followers-only mode — follow the channel to chat'
-  if (cause === 'subs') return 'subscribers-only — sub to chat here'
-  if (/slow/.test(msg)) return 'slow mode — please wait a moment'
+  if (cause === 'followers_only') return 'followers-only mode — follow the channel to chat'
+  if (cause === 'subs_only') return 'subscribers-only — sub to chat here'
+  if (cause === 'slow_mode') return 'slow mode — please wait a moment'
   if (status === 429 || /rate.?limit/.test(msg)) return 'kick rate limited — wait a moment'
   if (
     status === 401 ||

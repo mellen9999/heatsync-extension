@@ -104,6 +104,9 @@
 # tests/send-limits-vectors.test.js runs every case through src/multichat/send-targets.js.
 # shared/kick-leg.vectors.{json,history} is which guessed kick legs survive (a kick leg nobody typed stays only if that
 # channel is a streamer): tests/kick-leg-vectors.test.js runs every case through mcKickLegVerdict (src/multichat/seed-legs.js).
+# shared/kick-refusal.vectors.{json,history} is what kick's refusal of a chat line means (banned, followers only, subscribers only,
+# slow mode, or nothing about you: a banned word, an emote), one law for every app. No live refusal body is on record yet and the
+# file says so. tests/kick-refusal-vectors.test.js runs every case through kickRefusalCause / kickLockCode (src/lib/kick-send-wire.js).
 # shared/tab-legs.{ts,vectors.json,vectors.history} is the channels a chat tab holds (the primaries, then `more`: extra legs of
 # any platform, 6 in all, 2 youtube) and the t2/k2/y2 /m/ link form. build.js bundles the .ts as `hsTabLegs` (scripts/lib/tab-legs-bundle.mjs)
 # so the tab, the join, the row's tile and the send all read ONE rule; tests/tab-legs-vectors.test.js runs every case against that
@@ -181,6 +184,8 @@ for pair in \
   shared/send-limits.vectors.json:shared/send-limits.vectors.json \
   shared/kick-leg.vectors.json:shared/kick-leg.vectors.json \
   shared/kick-leg.vectors.history:shared/kick-leg.vectors.history \
+  shared/kick-refusal.vectors.json:shared/kick-refusal.vectors.json \
+  shared/kick-refusal.vectors.history:shared/kick-refusal.vectors.history \
   shared/tab-legs.ts:shared/tab-legs.ts \
   shared/tab-legs.vectors.json:shared/tab-legs.vectors.json \
   shared/tab-legs.vectors.history:shared/tab-legs.vectors.history \

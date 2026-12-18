@@ -1,0 +1,4 @@
+# every version the kick-refusal vector file (kick-refusal.vectors.json) has had, oldest first.
+# one line each: <sha256 of the file>  <date>  <what changed>. the last line is the file as it is now.
+# append a line whenever the vector file changes (tests/unit/kick-refusal-vectors.test.ts fails until you do).
+7262540a2c9049347e28aa376b502e1c576d91d7a32fd6a6901d4a84add666d3  2026-12-18  the rule: a refusal's words are read whole with _ and - as breaks, what is about the line (a banned word, an emote) reads null first, then ban, followers only, subscribers only, slow; no live body is on record yet

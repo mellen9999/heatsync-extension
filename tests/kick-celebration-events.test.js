@@ -37,6 +37,7 @@ function makeBg() {
     const sent = []
     function broadcastToTabs(m) { sent.push(m) }
     function _kpSlugForChatroom(id) { return id === 1279951 ? 'chessbrah' : null }
+    ${extractFn(BG, 'kpStr')}
     ${extractFn(BG, 'giftNames')}
     ${extractFn(BG, '_kpEventParse')}
     ${extractFn(BG, '_kpEventSlug')}
@@ -189,6 +190,7 @@ describe('_kpHandlePinEvent', () => {
       const sent = []
       function broadcastToTabs(m) { sent.push(m) }
       function _kpSlugForChatroom(id) { return id === 1279951 ? 'chessbrah' : null }
+      ${extractFn(BG, 'kpStr')}
       ${extractFn(BG, '_kpEventParse')}
       ${extractFn(BG, '_kpEventSlug')}
       ${extractFn(BG, '_kpPinPlainText')}
@@ -269,6 +271,7 @@ describe('_kpHandleKicksEvent', () => {
       const sent = []
       function broadcastToTabs(m) { sent.push(m) }
       function _kpSlugForChannelId(id) { return String(id) === '1286990' ? 'chessbrah' : null }
+      ${extractFn(BG, 'kpStr')}
       ${extractFn(BG, '_kpEventParse')}
       ${extractFn(BG, '_kpHandleKicksEvent')}
       return { _kpHandleKicksEvent, sent, stats: _kpEventStats }

@@ -1813,24 +1813,24 @@ function _kpHandleChatEvent(d) {
   const payload = {
     platform: 'kick',
     channel: slug,
-    username: ev.sender?.username || 'unknown',
-    displayName: ev.sender?.username || 'Unknown',
+    username: kpStr(ev.sender?.username, 50) || 'unknown',
+    displayName: kpStr(ev.sender?.username, 50) || 'Unknown',
     // kick numeric USER id — reply-threading + kick_<id> identity lookups
-    senderId: ev.sender?.id ?? null,
-    content: ev.content || '',
-    color: ev.sender?.identity?.color || '',
-    badges: ev.sender?.identity?.badges || [],
+    senderId: typeof ev.sender?.id === 'number' ? ev.sender.id : kpStr(ev.sender?.id, 20) || null,
+    content: kpStr(ev.content, 2000),
+    color: kpStr(ev.sender?.identity?.color, 20),
+    badges: Array.isArray(ev.sender?.identity?.badges) ? ev.sender.identity.badges.slice(0, 20) : [],
     isVerified: ev.sender?.is_verified === true,
     timestamp: ev.created_at ? Date.parse(ev.created_at) || Date.now() : Date.now(),
-    id: ev.id || '',
+    id: kpStr(ev.id, 64),
     // Kick threads a reply via metadata.original_sender/original_message — the
     // server relay already forwards this; the kick tap used to drop it (every
     // tapped reply rendered flat). Match the relay's replyTo shape.
     replyTo: ev.metadata?.original_message
       ? {
-          username: ev.metadata.original_sender?.username || 'unknown',
-          content: ev.metadata.original_message.content || '',
-          id: ev.metadata.original_message.id || '',
+          username: kpStr(ev.metadata.original_sender?.username, 50) || 'unknown',
+          content: kpStr(ev.metadata.original_message.content, 2000),
+          id: kpStr(ev.metadata.original_message.id, 64),
         }
       : null,
   }
@@ -1933,11 +1933,11 @@ function _kpHandleModEvent(d, kind) {
   const slug = m ? _kpSlugForChatroom(Number(m[1])) : null
   if (!slug) return
   if (kind === 'delete') {
-    const targetMsgId = ev.message?.id || ev.id || ''
+    const targetMsgId = kpStr(String(ev.message?.id || ev.id || ''), 64)
     if (!targetMsgId) return
-    bgKickBroadcastMod({ action: 'delete', channel: slug, targetMsgId: String(targetMsgId) })
+    bgKickBroadcastMod({ action: 'delete', channel: slug, targetMsgId })
   } else if (kind === 'ban') {
-    const targetUser = ev.user?.username || ''
+    const targetUser = kpStr(ev.user?.username, 50)
     if (!targetUser) return
     // expires_at present ⇒ it was a TIMEOUT. Permanence is the ABSENCE of an
     // expiry, never "the expiry already passed" — the old `expMs > Date.now()`
@@ -1954,11 +1954,11 @@ function _kpHandleModEvent(d, kind) {
       action: isTimeout ? 'timeout' : 'ban',
       channel: slug,
       targetUser,
-      targetUserId: ev.user?.id != null ? String(ev.user.id) : '',
+      targetUserId: ev.user?.id != null ? String(ev.user.id).slice(0, 20) : '',
       banDuration: isTimeout ? remainingSec : 0,
     })
   } else if (kind === 'unban') {
-    const targetUser = ev.user?.username || ''
+    const targetUser = kpStr(ev.user?.username, 50)
     if (!targetUser) return
     bgKickBroadcastMod({ action: 'unban', channel: slug, targetUser })
   }
@@ -1971,6 +1971,11 @@ function _kpHandleModEvent(d, kind) {
 // so the overlay has one render path, and irc.js dedups source-blind when a
 // channel happens to have both transports.
 const _kpEventStats = { subs: 0, gifts: 0, pins: 0, kicks: 0, raids: 0, polls: 0, dropped: 0, unknown: 0 }
+// A string that came off kick's own socket, as the worker lets it on: a string, cut to `max` characters; anything
+// else is nothing. Every name and text a tap frame hands to a line or a notice goes through here.
+function kpStr(v, max) {
+  return typeof v === 'string' ? v.slice(0, max) : ''
+}
 function _kpEventParse(d) {
   try {
     return typeof d.data === 'string' ? JSON.parse(d.data) : d.data
@@ -1990,7 +1995,7 @@ function _kpHandleSubEvent(d) {
   const ev = _kpEventParse(d)
   const slug = ev && _kpEventSlug(d)
   if (!slug) return
-  const username = ev.username || ev.user?.username || ''
+  const username = kpStr(ev.username || ev.user?.username, 50)
   if (!username) {
     _kpEventStats.dropped++
     return
@@ -2082,7 +2087,7 @@ function _kpHandlePinEvent(d, pinned) {
     type: 'kick_pin_event',
     channel: slug,
     pinned: true,
-    sender: ev.message?.sender?.username || '',
+    sender: kpStr(ev.message?.sender?.username, 50),
     text,
   })
 }
@@ -2113,10 +2118,10 @@ function _kpHandleKicksEvent(d) {
   broadcastToTabs({
     type: 'kick_kicks_event',
     channel: slug,
-    username: ev.sender?.username || 'anonymous',
+    username: kpStr(ev.sender?.username, 50) || 'anonymous',
     amount,
-    giftName: ev.gift?.name || '',
-    message: typeof ev.message === 'string' ? ev.message : '',
+    giftName: kpStr(ev.gift?.name, 50),
+    message: kpStr(ev.message, 500),
   })
 }
 
@@ -2129,7 +2134,7 @@ function _kpHandleHostEvent(d) {
   const ev = _kpEventParse(d)
   const slug = ev && _kpEventSlug(d)
   if (!slug) return
-  const target = String(ev.host_username || '').slice(0, 40)
+  const target = kpStr(ev.host_username, 40)
   if (!target) {
     _kpEventStats.dropped++
     return
@@ -2153,9 +2158,7 @@ const _kpPollSeen = new Map()
 function _kpHandlePollEvent(d) {
   const ev = _kpEventParse(d)
   const slug = ev && _kpEventSlug(d)
-  const title = String(ev?.poll?.title || '')
-    .slice(0, 120)
-    .trim()
+  const title = kpStr(ev?.poll?.title, 120).trim()
   if (!slug || !title) {
     if (slug) _kpEventStats.dropped++
     return

@@ -31,6 +31,23 @@ export function kickBadgeString(badges, verified) {
 }
 
 /**
+ * The one key a kick celebration notice has, whichever way it reached the page: the live relay
+ * frame, the server's day-of-history replay, or the row already in the ring. A first sub and a
+ * 1-month renewal are one kind (months count from 1); a gift counts at most 10 recipients, the
+ * most the replay carries, so a 40-person gift matches its replay.
+ * @param {{kind?: string, channel?: any, username?: any, eventType?: any, months?: any, giftees?: any, amount?: any}} n
+ * @returns {string}
+ */
+export function kickNoticeKey(n) {
+  const who = `${String(n.channel || '').toLowerCase()}|${n.username || ''}`
+  if (n.kind === 'kicks') return `k|${who}|${Number(n.amount) || 0}`
+  const gift = n.eventType === 'gift'
+  const months = gift ? 0 : Math.max(1, Number(n.months) || 1)
+  const seats = Array.isArray(n.giftees) ? Math.min(n.giftees.length, 10) : 0
+  return `s|${who}|${gift ? 'gift' : 'sub'}|${months}|${seats}`
+}
+
+/**
  * The one request for a send: kick's own client payload shape, reply-shaped when
  * the caller carries a parent ref. Tokens arrive URL-encoded off the cookie jar.
  * @param {{channelId: string|number, content: string, reply?: any, xsrfToken?: string, sessionToken?: string}} message

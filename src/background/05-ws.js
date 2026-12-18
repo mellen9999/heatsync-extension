@@ -2598,6 +2598,27 @@ function handleWSMessage(msg) {
         } catch {}
         break
 
+      case 'kick-notices-backfill':
+        // The server's last day of kick subs, gifts and KICKs, sent once on joining a room: filed
+        // in the room's history in time order, one line each even when the live notice came too.
+        try {
+          const rows = kickNoticeRows(msg, Date.now())
+          const ch = rows[0]?.channel
+          if (ch) {
+            if (!BG_KICK.channels.has(ch)) {
+              BG_KICK.channels.set(ch, new BGCircularBuffer(BG_KICK_PERSIST_MAX))
+              bgCapRings(BG_KICK.channels, MAX_BG_KICK_CHANNELS, 'kick', ch, BG_IDB_KICK)
+              bgKickFetchArchive(ch).catch(() => {})
+            }
+            const added = kickNoticesMerge(BG_KICK.channels.get(ch), rows)
+            if (added > 0) {
+              bgKickPersistChannel(ch)
+              broadcastToTabs({ type: 'bg_kick_history_merged', channel: ch, count: added })
+            }
+          }
+        } catch {}
+        break
+
       case 'chat:origin':
         // A line in a room we joined was sent through heatsync (any sender).
         // Keyed by message id; the tabs flip the row if it is on screen or
@@ -2699,6 +2720,7 @@ function handleWSMessage(msg) {
           gifter: msg.gifter,
           giftees: giftNames(msg.giftees, 50),
           message: msg.message,
+          nid: kpStr(msg.id, 40),
         })
         break
 
@@ -2711,6 +2733,7 @@ function handleWSMessage(msg) {
           amount: msg.amount,
           giftName: msg.giftName,
           message: msg.message,
+          nid: kpStr(msg.id, 40),
         })
         break
 

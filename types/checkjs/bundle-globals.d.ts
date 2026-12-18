@@ -452,6 +452,7 @@ declare const kickChatModeThrown: typeof import('../../src/lib/kick-mod-wire.js'
 declare const kickModAnswer: typeof import('../../src/lib/kick-mod-wire.js').kickModAnswer
 declare const kickModRequest: typeof import('../../src/lib/kick-mod-wire.js').kickModRequest
 declare const kickModThrown: typeof import('../../src/lib/kick-mod-wire.js').kickModThrown
+declare const kickNoticeKey: typeof import('../../src/lib/kick-send-wire.js').kickNoticeKey
 declare const kickPageKind: typeof import('../../src/lib/reserved-paths.js').kickPageKind
 declare const kickSendAnswer: typeof import('../../src/lib/kick-send-wire.js').kickSendAnswer
 declare const kickSendErrorCode: typeof import('../../src/lib/kick-send-wire.js').kickSendErrorCode

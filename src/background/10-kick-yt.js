@@ -186,6 +186,7 @@ const BG_KICK_APPEND_STR = {
   systemMsg: 600,
   msgId: 64,
   clearedReason: 200,
+  nkey: 160,
 }
 function bgKickSafeRow(m, ch) {
   if (!m || typeof m !== 'object' || m.type === 'moment') return null
@@ -2024,6 +2025,81 @@ function giftNames(v, keep) {
     if (typeof g === 'string' && g) out.push(g.slice(0, 50))
   }
   return out
+}
+
+// The server's day of kick celebrations (sub, gift, kicks), replayed once on joining a room.
+// Untrusted wire input: the lists, every string and every number are cut here, a notice with no
+// usable time is dropped (it cannot be put in its place), and each comes out as a history row
+// carrying a plain descriptor; the chat page draws the line from it (kickNoticeFill).
+const KICK_NOTICES_MAX = 100
+const KICK_NOTICE_DAY_MS = 36 * 3600 * 1000
+function kickNoticeRows(msg, now) {
+  const ch = kpStr(msg?.channel, 50).toLowerCase()
+  const list = Array.isArray(msg?.notices) ? msg.notices.slice(-KICK_NOTICES_MAX) : []
+  const num = (v) => (Number.isFinite(v) && v >= 0 ? Math.min(Math.floor(v), 1e9) : 0)
+  const rows = []
+  if (!ch) return rows
+  for (const n of list) {
+    if (!n || (n.type !== 'kick-sub-event' && n.type !== 'kick-kicks-event')) continue
+    const time = Number(n.timestamp)
+    if (!Number.isFinite(time) || time <= 0 || time > now + 60000 || now - time > KICK_NOTICE_DAY_MS) continue
+    const kicks = n.type === 'kick-kicks-event'
+    const d = {
+      kind: kicks ? 'kicks' : 'sub',
+      channel: ch,
+      username: kpStr(n.username, 60),
+      message: kpStr(n.message, 300),
+    }
+    if (kicks) {
+      d.amount = num(n.amount)
+      d.giftName = kpStr(n.giftName, 60)
+    } else {
+      d.eventType = kpStr(n.eventType, 16)
+      d.months = num(n.months)
+      d.gifter = kpStr(n.gifter, 60)
+      d.giftees = giftNames(n.giftees, 10).map((g) => g.slice(0, 50))
+    }
+    rows.push({
+      type: 'usernotice',
+      platform: 'kick',
+      channel: ch,
+      id: kpStr(n.id, 40),
+      time,
+      user: d.username || 'system',
+      text: '',
+      badges: '',
+      isHistory: true,
+      kickNotice: d,
+      nkey: kickNoticeKey(d),
+    })
+  }
+  return rows
+}
+// Merge into the channel's ring: one line per celebration, whether or not the live frame came first.
+function kickNoticesMerge(buf, rows) {
+  const existing = buf.getAll()
+  const ids = new Set(existing.filter((m) => m.id).map((m) => m.id))
+  const seen = new Map()
+  for (const m of existing) {
+    if (!m.nkey) continue
+    if (!seen.has(m.nkey)) seen.set(m.nkey, [])
+    seen.get(m.nkey).push(m.time || 0)
+  }
+  const toAdd = []
+  for (const r of rows) {
+    if (r.id && ids.has(r.id)) continue
+    const near = seen.get(r.nkey)
+    if (near?.some((t) => Math.abs(t - r.time) <= 120000)) continue
+    if (r.id) ids.add(r.id)
+    if (!seen.has(r.nkey)) seen.set(r.nkey, [])
+    seen.get(r.nkey).push(r.time)
+    toAdd.push(r)
+  }
+  if (!toAdd.length) return 0
+  const all = [...existing, ...toAdd].sort((a, b) => (a.time || 0) - (b.time || 0))
+  buf.clear()
+  for (const m of all) buf.push(m)
+  return toAdd.length
 }
 
 function _kpHandleGiftSubEvent(d) {

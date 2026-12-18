@@ -2,7 +2,7 @@
 
 // (the bundle strips this line: the lib is concatenated in, so stripWireMarks and ticketId are globals there)
 import { stripWireMarks, ticketId } from '../lib/emote-ticket.js'
-import { kickBadgeString } from '../lib/kick-send-wire.js'
+import { kickBadgeString, kickNoticeKey } from '../lib/kick-send-wire.js'
 
 // A saved channel's emote set and server room, held by the worker as an extra
 // channel (joinedExtraChannels): in use, so never evicted, and rejoined on a
@@ -92,6 +92,33 @@ const KICK_SUB_NOTICE_ID = {
   new: 'channel.subscription.new',
   renewal: 'channel.subscription.renewal',
   gift: 'channel.subscription.gifts',
+}
+
+// The line of a KICKs gift, the same from the live frame and the server's day of history.
+function kickKicksLine(m) {
+  const who = m.username || t('mc_ircx_anonymous')
+  return m.giftName
+    ? t('mc_ircx_gift_kicks_named', [who, String(m.amount), m.giftName])
+    : t('mc_ircx_gift_kicks', [who, String(m.amount)])
+}
+
+// A history row the server's replay made (the worker keeps a plain descriptor, kickNotice) gets
+// its drawn line here, through the very builders a live notice uses. Rows of any other kind pass.
+function kickNoticeFill(m) {
+  const d = m?.kickNotice
+  if (!d || typeof d !== 'object' || m.systemMsg) return m
+  if (d.kind === 'kicks') {
+    m.text = d.message || ''
+    m.systemMsg = kickKicksLine(d)
+    m.color = '#ffd700'
+    m.msgId = 'kicks_gifted'
+    m.kicksEvent = true
+  } else {
+    m.systemMsg = kickSubLine(d)
+    m.color = '#53fc18'
+    m.msgId = KICK_SUB_NOTICE_ID[d.eventType] || d.eventType || ''
+  }
+  return m
 }
 
 function parseTags(tagStr) {
@@ -1662,13 +1689,7 @@ class KickChat extends ChatClient {
         const msg = {
           user: message.username || 'anonymous',
           text: message.message || '',
-          systemMsg: message.giftName
-            ? t('mc_ircx_gift_kicks_named', [
-                message.username || t('mc_ircx_anonymous'),
-                String(message.amount),
-                message.giftName,
-              ])
-            : t('mc_ircx_gift_kicks', [message.username || t('mc_ircx_anonymous'), String(message.amount)]),
+          systemMsg: kickKicksLine(message),
           // feeds sanitizeColor()/COLOR_RE downstream (main.js) — must stay literal hex, no var(). Canonical gold.
           color: '#ffd700',
           badges: '',
@@ -1678,7 +1699,8 @@ class KickChat extends ChatClient {
           msgId: 'kicks_gifted',
           platform: 'kick',
           kicksEvent: true,
-          id: '',
+          id: message.nid || '',
+          nkey: kickNoticeKey({ kind: 'kicks', channel, username: message.username, amount: message.amount }),
         }
         this.channels.get(channel).push(msg)
         this._appendToBg(msg)
@@ -1707,7 +1729,8 @@ class KickChat extends ChatClient {
           // here, the one place both transports pass through.
           msgId: KICK_SUB_NOTICE_ID[message.eventType] || message.eventType || '',
           platform: 'kick',
-          id: '',
+          id: message.nid || '',
+          nkey: kickNoticeKey({ ...message, kind: 'sub', channel }),
         }
         this.channels.get(channel).push(msg)
         this._appendToBg(msg)
@@ -1745,7 +1768,9 @@ class KickChat extends ChatClient {
         resp.msgs,
         (m) => {
           m.isHistory = true
-          if (m.user) {
+          const noticed = !!m.kickNotice
+          kickNoticeFill(m)
+          if (m.user && !noticed) {
             try {
               addUsername(m.user)
             } catch {}
@@ -1835,7 +1860,9 @@ class KickChat extends ChatClient {
         const hydrate = []
         for (const m of resp.msgs) {
           m.isHistory = true
-          if (m.user) {
+          const noticed = !!m.kickNotice
+          kickNoticeFill(m)
+          if (m.user && !noticed) {
             try {
               addUsername(m.user)
             } catch {}

@@ -46,7 +46,6 @@ function load({ token = 'tok', answer = () => ({ ok: true, data: view() }), tab 
     },
     platformMark: (p) => ({ label: `[${p[0].toUpperCase()}]`, color: '#fff' }),
     formatTimeFromTs: () => '04:00',
-    MC_SUB_PANES: {},
     cleanup: { addListener: (_t, fn) => listeners.push(fn) },
     chrome: { runtime: { onMessage: {} } },
     setTimeout: (fn) => {
@@ -56,7 +55,7 @@ function load({ token = 'tok', answer = () => ({ ok: true, data: view() }), tab 
   }
   const api = new Function(
     ...Object.keys(g),
-    `${SRC}\nreturn { ownNameClean, ownNameLoad, ownNameCells, ownNameMarkSeen, ownNamePane, ownNameRefreshSoon, view: () => ownNameView, MC_SUB_PANES }`,
+    `${SRC}\nreturn { ownNameClean, ownNameLoad, ownNameCells, ownNameMarkSeen, ownNamePane, ownNameRefreshSoon, view: () => ownNameView }`,
   )(...Object.values(g))
   return { ...api, asked, listeners, pane, document, rows: () => rows }
 }
@@ -194,9 +193,12 @@ describe('the pane', () => {
     expect(await say('pending', [])).toBe(t('mc_ownname_pending'))
     expect(await say('timeout', [])).toBe(t('mc_ownname_timeout'))
   })
-  test('it is the pane of cell "name"', () => {
-    const a = load()
-    expect(a.MC_SUB_PANES.name).toBe(a.ownNamePane)
+  test('it is the pane of cell "name", named in the table and not written into it at load', () => {
+    const overlay = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-overlay.js'), 'utf8')
+    const panes = overlay.match(/const MC_SUB_PANES = \{([\s\S]*?)\n\}\n/)?.[1] || ''
+    expect(panes).toMatch(/\n {2}name: \(pane\) => ownNamePane\(pane\),/)
+    // own-name.js loads before main-overlay.js: a top-level write to the table stops the whole bundle
+    expect(SRC).not.toMatch(/^MC_SUB_PANES\b/m)
   })
 })
 

@@ -256,6 +256,8 @@ const MC_SUB_PANES = {
     pane.replaceChildren(hub, panel)
   },
   platforms: (pane) => renderLivePlatformsPane(pane),
+  // said your name (own-name.js). Named here and not written in from that file: it loads before this table exists.
+  name: (pane) => ownNamePane(pane),
   // Your own messages in this channel, or the user a right-click named.
   logs: (pane, ctx) => {
     const paneP = _paneChannelPlatform(ctx)

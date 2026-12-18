@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "刪除？"
+  },
+  "mc_set_push_mentions": {
+    "message": "聊天中的提及"
+  },
+  "mc_set_push_dms": {
+    "message": "私訊"
+  },
+  "mc_set_push_live": {
+    "message": "我追隨的頻道開始直播"
+  },
+  "mc_set_push_streamer": {
+    "message": "我頻道上的訂閱、突襲和追隨"
   }
 }

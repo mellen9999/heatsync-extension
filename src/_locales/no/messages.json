@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "slette?"
+  },
+  "mc_set_push_mentions": {
+    "message": "omtaler i chat"
+  },
+  "mc_set_push_dms": {
+    "message": "direktemeldinger"
+  },
+  "mc_set_push_live": {
+    "message": "kanaler jeg følger går live"
+  },
+  "mc_set_push_streamer": {
+    "message": "subs, raids og følgere på kanalen min"
   }
 }

@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "silinsin mi?"
+  },
+  "mc_set_push_mentions": {
+    "message": "sohbette bahsetmeler"
+  },
+  "mc_set_push_dms": {
+    "message": "özel mesajlar"
+  },
+  "mc_set_push_live": {
+    "message": "takip ettiğim kanallar yayına girince"
+  },
+  "mc_set_push_streamer": {
+    "message": "kanalımdaki sub, raid ve takipler"
   }
 }

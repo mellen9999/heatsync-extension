@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "למחוק?"
+  },
+  "mc_set_push_mentions": {
+    "message": "אזכורים בצ'אט"
+  },
+  "mc_set_push_dms": {
+    "message": "הודעות פרטיות"
+  },
+  "mc_set_push_live": {
+    "message": "ערוצים שאני עוקב אחריהם עולים לייב"
+  },
+  "mc_set_push_streamer": {
+    "message": "סאבים, רייד ועוקבים בערוץ שלי"
   }
 }

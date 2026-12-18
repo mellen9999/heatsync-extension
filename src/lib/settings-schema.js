@@ -122,6 +122,7 @@ import { namePaintsOn } from './utils.js'
  * @property {('twitch'|'kick'|'youtube')[]} [hosts] sites the row affects
  * @property {boolean} [noRow] no settings row; the key, default and stored value stay
  * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
+ * @property {string} [pushKey] the account's push preference this row is (apply 'pushPref'): PUT /api/push/preferences
  * @property {{stateKey:string,serverBody:string,noun:string}} [cw]
  */
 
@@ -1448,6 +1449,72 @@ const SETTINGS = [
       { value: 'all', label: 'all channels', labelKey: 'mc_set_golive_all' },
       { value: 'picked', label: 'only picked channels', labelKey: 'mc_set_golive_picked' },
     ],
+  },
+  // what the push may tell you about: the account's own switches (the site's "notify me for"), kept on the account
+  // by PUT /api/push/preferences; hs_push_* here are a cache of them, refreshed at sign-in (background/08-diag-push.js)
+  {
+    key: 'hs_push_mentions',
+    type: 'bool',
+    default: true,
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_push_mentions',
+    control: 'pill',
+    alias: 'push notify me for mentions',
+    apply: 'pushPref',
+    pushKey: 'mentions_enabled',
+    dependsOn: { key: 'hs_push_on' },
+    chromeOnly: true,
+  },
+  {
+    key: 'hs_push_dms',
+    type: 'bool',
+    default: true,
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_push_dms',
+    control: 'pill',
+    alias: 'push notify me for dms',
+    apply: 'pushPref',
+    pushKey: 'dms_enabled',
+    dependsOn: { key: 'hs_push_on' },
+    chromeOnly: true,
+  },
+  {
+    key: 'hs_push_live',
+    type: 'bool',
+    default: true,
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_push_live',
+    control: 'pill',
+    alias: 'push notify me for going live',
+    apply: 'pushPref',
+    pushKey: 'going_live_enabled',
+    dependsOn: { key: 'hs_push_on' },
+    chromeOnly: true,
+  },
+  {
+    key: 'hs_push_streamer',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'notifs',
+    section: 'alerts',
+    sectionKey: 'lib_sec_alerts',
+    labelKey: 'mc_set_push_streamer',
+    control: 'pill',
+    alias: 'push notify me for streamer events',
+    apply: 'pushPref',
+    pushKey: 'streamer_events_enabled',
+    dependsOn: { key: 'hs_push_on' },
+    chromeOnly: true,
   },
   {
     key: 'mentionTitleFlash',

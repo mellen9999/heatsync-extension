@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "حذف؟"
+  },
+  "mc_set_push_mentions": {
+    "message": "الإشارات في الشات"
+  },
+  "mc_set_push_dms": {
+    "message": "الرسائل الخاصة"
+  },
+  "mc_set_push_live": {
+    "message": "قنوات أتابعها بدأت البث"
+  },
+  "mc_set_push_streamer": {
+    "message": "اشتراكات ورايدات ومتابعات على قناتي"
   }
 }

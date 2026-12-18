@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "削除する？"
+  },
+  "mc_set_push_mentions": {
+    "message": "チャットのメンション"
+  },
+  "mc_set_push_dms": {
+    "message": "ダイレクトメッセージ"
+  },
+  "mc_set_push_live": {
+    "message": "フォロー中のチャンネルの配信開始"
+  },
+  "mc_set_push_streamer": {
+    "message": "自分のチャンネルのサブ・レイド・フォロー"
   }
 }

@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "zmazať?"
+  },
+  "mc_set_push_mentions": {
+    "message": "zmienky v chate"
+  },
+  "mc_set_push_dms": {
+    "message": "priame správy"
+  },
+  "mc_set_push_live": {
+    "message": "kanály, ktoré sledujem, idú live"
+  },
+  "mc_set_push_streamer": {
+    "message": "suby, raidy a nové sledovania na mojom kanáli"
   }
 }

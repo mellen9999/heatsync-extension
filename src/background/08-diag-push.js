@@ -814,10 +814,38 @@ async function refreshGoLive(token) {
     goLiveApi(token, 'GET', '/api/push/preferences'),
     goLiveApi(token, 'GET', '/api/push/picks'),
   ])
+  const cached = {}
+  for (const [key, cache] of Object.entries(PUSH_PREF_CACHE))
+    if (typeof prefs?.[key] === 'boolean') cached[cache] = prefs[key]
   await browser.storage.local.set({
+    ...cached,
     hs_golive_mode: prefs?.going_live_mode === 'picked' ? 'picked' : 'all',
     hs_golive_picks: goLiveKeysOf(picks?.picks),
   })
+}
+
+// what push may tell you about: the account's switches. Only these four names go up, only booleans; the cache
+// (hs_push_*) is what the settings rows show and is copied back from the account by refreshGoLive.
+const PUSH_PREF_CACHE = {
+  mentions_enabled: 'hs_push_mentions',
+  dms_enabled: 'hs_push_dms',
+  going_live_enabled: 'hs_push_live',
+  streamer_events_enabled: 'hs_push_streamer',
+}
+
+async function pushPrefSet(key, on) {
+  const cache = Object.hasOwn(PUSH_PREF_CACHE, key) ? PUSH_PREF_CACHE[key] : null
+  if (!cache) return { ok: false, error: 'bad_key' }
+  const token = authToken || (await getAuthCookie())
+  if (!token) return { ok: false, error: 'auth_required' }
+  try {
+    await goLiveApi(token, 'PUT', '/api/push/preferences', { [key]: on })
+    await browser.storage.local.set({ [cache]: on })
+    return { ok: true }
+  } catch (err) {
+    log(' push preference save failed:', err?.message)
+    return { ok: false, error: 'save_failed' }
+  }
 }
 
 async function goLiveSetMode(mode) {

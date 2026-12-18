@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "ลบไหม?"
+  },
+  "mc_set_push_mentions": {
+    "message": "ถูกกล่าวถึงในแชท"
+  },
+  "mc_set_push_dms": {
+    "message": "ข้อความส่วนตัว"
+  },
+  "mc_set_push_live": {
+    "message": "ช่องที่ติดตามเริ่มไลฟ์"
+  },
+  "mc_set_push_streamer": {
+    "message": "ซับ เรด และผู้ติดตามในช่องของฉัน"
   }
 }

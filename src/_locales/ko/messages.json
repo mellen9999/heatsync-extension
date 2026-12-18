@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "삭제할까요?"
+  },
+  "mc_set_push_mentions": {
+    "message": "채팅 멘션"
+  },
+  "mc_set_push_dms": {
+    "message": "쪽지"
+  },
+  "mc_set_push_live": {
+    "message": "팔로우한 채널의 방송 시작"
+  },
+  "mc_set_push_streamer": {
+    "message": "내 채널의 구독, 레이드, 팔로우"
   }
 }

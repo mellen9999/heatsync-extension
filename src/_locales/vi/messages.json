@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "xóa?"
+  },
+  "mc_set_push_mentions": {
+    "message": "bị nhắc đến trong chat"
+  },
+  "mc_set_push_dms": {
+    "message": "tin nhắn riêng"
+  },
+  "mc_set_push_live": {
+    "message": "kênh tôi theo dõi lên live"
+  },
+  "mc_set_push_streamer": {
+    "message": "sub, raid & theo dõi trên kênh của tôi"
   }
 }

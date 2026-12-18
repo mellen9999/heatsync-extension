@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "删除？"
+  },
+  "mc_set_push_mentions": {
+    "message": "聊天里的提及"
+  },
+  "mc_set_push_dms": {
+    "message": "私信"
+  },
+  "mc_set_push_live": {
+    "message": "我关注的频道开播"
+  },
+  "mc_set_push_streamer": {
+    "message": "我频道上的订阅、突袭和关注"
   }
 }

@@ -8441,5 +8441,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "delete?"
+  },
+  "mc_set_push_mentions": {
+    "message": "mentions in chat"
+  },
+  "mc_set_push_dms": {
+    "message": "direct messages"
+  },
+  "mc_set_push_live": {
+    "message": "channels i follow go live"
+  },
+  "mc_set_push_streamer": {
+    "message": "subs, raids & follows on my channel"
   }
 }

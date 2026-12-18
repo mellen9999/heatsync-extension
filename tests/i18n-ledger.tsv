@@ -1354,7 +1354,11 @@ mc_set_page_reset_title	15334b66	ebdbb1df
 mc_set_paint_builder	728fbce3	e9a419b3
 mc_set_push	eda21bd8	589dcfe7
 mc_set_push_desc	e1b07f3c	bc186d02
+mc_set_push_dms	f5ae12a0	c87d141a
+mc_set_push_live	16f87167	d8cc5686
+mc_set_push_mentions	48979fc5	6c4220cc
 mc_set_push_signin	08ded604	4f5196d3
+mc_set_push_streamer	bfd4bc15	469d1f1b
 mc_set_reload	ed7cdd8c	17584c43
 mc_set_reset_all_title	ced37892	1efaf279
 mc_set_scope_all	13254bc4	c2299429

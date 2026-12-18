@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "padam?"
+  },
+  "mc_set_push_mentions": {
+    "message": "sebutan dalam chat"
+  },
+  "mc_set_push_dms": {
+    "message": "mesej terus"
+  },
+  "mc_set_push_live": {
+    "message": "saluran yang saya ikuti mula live"
+  },
+  "mc_set_push_streamer": {
+    "message": "sub, raid & ikutan pada saluran saya"
   }
 }

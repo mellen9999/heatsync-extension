@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "διαγραφή;"
+  },
+  "mc_set_push_mentions": {
+    "message": "αναφορές στο chat"
+  },
+  "mc_set_push_dms": {
+    "message": "προσωπικά μηνύματα"
+  },
+  "mc_set_push_live": {
+    "message": "κανάλια που ακολουθώ γίνονται live"
+  },
+  "mc_set_push_streamer": {
+    "message": "subs, raids και follows στο κανάλι μου"
   }
 }

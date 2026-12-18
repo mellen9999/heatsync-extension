@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "ștergi?"
+  },
+  "mc_set_push_mentions": {
+    "message": "mențiuni în chat"
+  },
+  "mc_set_push_dms": {
+    "message": "mesaje directe"
+  },
+  "mc_set_push_live": {
+    "message": "canalele urmărite intră live"
+  },
+  "mc_set_push_streamer": {
+    "message": "abonați, raiduri și urmăritori pe canalul meu"
   }
 }

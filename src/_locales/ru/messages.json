@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "удалить?"
+  },
+  "mc_set_push_mentions": {
+    "message": "упоминания в чате"
+  },
+  "mc_set_push_dms": {
+    "message": "личные сообщения"
+  },
+  "mc_set_push_live": {
+    "message": "каналы из подписок вышли в эфир"
+  },
+  "mc_set_push_streamer": {
+    "message": "сабы, рейды и фолловы на моём канале"
   }
 }

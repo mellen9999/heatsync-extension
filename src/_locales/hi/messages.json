@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "मिटाएँ?"
+  },
+  "mc_set_push_mentions": {
+    "message": "चैट में मेंशन"
+  },
+  "mc_set_push_dms": {
+    "message": "डायरेक्ट मैसेज"
+  },
+  "mc_set_push_live": {
+    "message": "मेरे फ़ॉलो किए चैनल लाइव हों"
+  },
+  "mc_set_push_streamer": {
+    "message": "मेरे चैनल पर सब, रेड और फ़ॉलो"
   }
 }

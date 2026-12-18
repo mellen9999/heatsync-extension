@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "видалити?"
+  },
+  "mc_set_push_mentions": {
+    "message": "згадки в чаті"
+  },
+  "mc_set_push_dms": {
+    "message": "особисті повідомлення"
+  },
+  "mc_set_push_live": {
+    "message": "канали з підписок виходять наживо"
+  },
+  "mc_set_push_streamer": {
+    "message": "сабки, рейди й підписки на моєму каналі"
   }
 }

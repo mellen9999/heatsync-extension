@@ -8421,5 +8421,17 @@
   },
   "hsbtn_set_delete_sure": {
     "message": "eliminare?"
+  },
+  "mc_set_push_mentions": {
+    "message": "menzioni in chat"
+  },
+  "mc_set_push_dms": {
+    "message": "messaggi diretti"
+  },
+  "mc_set_push_live": {
+    "message": "i canali che seguo vanno live"
+  },
+  "mc_set_push_streamer": {
+    "message": "sub, raid e follow sul mio canale"
   }
 }

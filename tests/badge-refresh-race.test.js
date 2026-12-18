@@ -64,6 +64,7 @@ function sliceFn(name, nextFnMarker) {
 // calls the other two) and evaluate them in one shared scope so they can call
 // each other exactly as they do in the real bundle.
 const combinedSrc = [
+  SRC.slice(SRC.indexOf('const KICK_ROLE_ART'), SRC.indexOf('// Pure: resolves a single badge')),
   sliceFn('findNearestChannelBadgeVersion', 'let globalBadgesFetched'),
   sliceFn('findNearestKickBadgeVersion', 'async function fetchKickChannelBadges'),
   sliceFn('resolveBadgeImageUrl', 'function renderBadges'),

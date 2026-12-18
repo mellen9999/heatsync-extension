@@ -4133,6 +4133,25 @@ async function fetchKickChannelBadges(slug) {
   }
 }
 
+// Kick's role badges (broadcaster, moderator, vip, og, founder, staff, sub gifter) are one picture
+// each for every channel: heatsync.org serves them (the files the site draws its own rows with), so
+// they need no kick.com request. `owner` is kick's other word for the broadcaster. The subscriber's
+// art differs per channel and per month count, so it comes from the channel's own answer (resolveBadgeImageUrl).
+const KICK_ROLE_ART = {
+  broadcaster: 'broadcaster',
+  owner: 'broadcaster',
+  moderator: 'moderator',
+  vip: 'vip',
+  og: 'og',
+  founder: 'founder',
+  staff: 'staff',
+  sub_gifter: 'sub_gifter',
+}
+function kickRoleBadgeUrl(name) {
+  const file = Object.hasOwn(KICK_ROLE_ART, name) ? KICK_ROLE_ART[name] : null
+  return file ? `https://heatsync.org/badges/kick/${file}.svg` : null
+}
+
 // Pure: resolves a single badge's image URL following the exact priority
 // chain — channel-specific exact match → channel-specific nearest tier (e.g.
 // a 5mo sub on a channel that only defines 0/3/6 → use 3) → global exact →
@@ -4147,6 +4166,8 @@ async function fetchKickChannelBadges(slug) {
 // URL a given badge/version resolves to.
 function resolveBadgeImageUrl(isKick, channel, name, version) {
   if (isKick) {
+    const role = kickRoleBadgeUrl(name)
+    if (role) return role
     if (!channel) return null
     let url = kickBadgeUrls.get(`${channel}:${name}/${version}`)
     if (!url) {
@@ -4219,7 +4240,8 @@ function renderBadges(badgesStr, channel, platform) {
         // Semantic bg so the slot shows the badge color even before/without the
         // image (FFZ = padded chip for a transparent icon; native = bg behind).
         const isFFZ = channel && ffzBadgeKeys.has(`${channel}:${name}`)
-        const bgStyle = badgeBgStyle(name, isFFZ)
+        // kick's role art is drawn in its own colours: no slot fill behind it
+        const bgStyle = isKick && kickRoleBadgeUrl(name) ? '' : badgeBgStyle(name, isFFZ)
         const label = (!isKick && resolveBadgeTitle(channel, name, version)) || BADGE_STYLES[name]?.label || name
         // NOT loading="lazy": badges are 18px and always at the row start next
         // to visible text. When the async channel-badge fetch lands and the

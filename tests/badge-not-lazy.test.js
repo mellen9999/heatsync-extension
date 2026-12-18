@@ -78,7 +78,7 @@ describe('badgeBgStyle — semantic bg fallback', () => {
     expect(badgeBgStyle('bttv-custom', false)).toBe('')
   })
   test('both render paths route through badgeBgStyle', () => {
-    expect(API).toContain('badgeBgStyle(name, isFFZ)')
-    expect(COSMETICS).toContain('badgeBgStyle(name, isFFZ)')
+    expect(API).toContain('badgeBgStyle(name, isFFZ, isKick)')
+    expect(COSMETICS).toContain('badgeBgStyle(name, isFFZ, isKick)')
   })
 })

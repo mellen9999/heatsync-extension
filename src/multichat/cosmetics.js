@@ -994,7 +994,7 @@ function _patchBadgesInRoot(root, channelLogin) {
       img.decoding = 'async'
       img.width = 18
       img.height = 18
-      img.style.cssText = `width:18px;height:18px;${badgeBgStyle(name, isFFZ)}`
+      img.style.cssText = `width:18px;height:18px;${badgeBgStyle(name, isFFZ, isKick)}`
       img.dataset.hsSrc = safeU
       // Replace text-fallback span if present; else insert before anchor.
       // Set src after DOM insertion so the capture-phase retryOrHideBadgeImg

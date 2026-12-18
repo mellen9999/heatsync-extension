@@ -2413,9 +2413,11 @@ function badgeChipText(name) {
 // forced a fresh render (the "mod badge has no green bg on history" report).
 // FFZ badges are white icons on transparent → keep the padded chip; native
 // badges fill the slot → bg sits behind, invisible once the image loads.
-function badgeBgStyle(name, isFFZ) {
+// kick's role pictures are drawn in their own colours: no slot fill behind them (isKick).
+function badgeBgStyle(name, isFFZ, isKick) {
   const s = BADGE_STYLES[name]
   if (!s) return ''
+  if (isKick && kickRoleBadgeUrl(name)) return ''
   return isFFZ ? `background:${s.bg};padding:1px;` : `background:${s.bg};`
 }
 
@@ -4242,8 +4244,7 @@ function renderBadges(badgesStr, channel, platform) {
         // Semantic bg so the slot shows the badge color even before/without the
         // image (FFZ = padded chip for a transparent icon; native = bg behind).
         const isFFZ = channel && ffzBadgeKeys.has(`${channel}:${name}`)
-        // kick's role art is drawn in its own colours: no slot fill behind it
-        const bgStyle = isKick && kickRoleBadgeUrl(name) ? '' : badgeBgStyle(name, isFFZ)
+        const bgStyle = badgeBgStyle(name, isFFZ, isKick)
         const label = (!isKick && resolveBadgeTitle(channel, name, version)) || BADGE_STYLES[name]?.label || name
         // NOT loading="lazy": badges are 18px and always at the row start next
         // to visible text. When the async channel-badge fetch lands and the

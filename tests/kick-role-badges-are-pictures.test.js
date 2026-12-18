@@ -64,6 +64,27 @@ describe('kick role badges', () => {
   })
   test('a picture row has no slot fill behind it', () => {
     const render = SRC.slice(SRC.indexOf('function renderBadges'), SRC.indexOf('function renderThirdPartyBadges'))
-    expect(render).toContain("isKick && kickRoleBadgeUrl(name) ? '' : badgeBgStyle(name, isFFZ)")
+    expect(render).toContain('badgeBgStyle(name, isFFZ, isKick)')
+  })
+})
+
+describe('the slot fill (badgeBgStyle)', () => {
+  const a2 = SRC.indexOf('function badgeBgStyle')
+  const body = SRC.slice(a2, SRC.indexOf('\n}\n', a2) + 3)
+  const bg = new Function('BADGE_STYLES', 'kickRoleBadgeUrl', `${body}; return badgeBgStyle`)(
+    { moderator: { bg: 'green' }, subscriber: { bg: 'black' } },
+    (n) => (n === 'moderator' ? 'u' : null),
+  )
+  test('a kick role picture gets no fill, on the first render and on the late patch alike', () => {
+    expect(bg('moderator', false, true)).toBe('')
+  })
+  test("twitch's moderator and kick's subscriber keep theirs", () => {
+    expect(bg('moderator', false, false)).toBe('background:green;')
+    expect(bg('moderator', true)).toBe('background:green;padding:1px;')
+    expect(bg('subscriber', false, true)).toBe('background:black;')
+  })
+  test('the late patch passes the platform', () => {
+    const cos = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'cosmetics.js'), 'utf8')
+    expect(cos).toContain('badgeBgStyle(name, isFFZ, isKick)')
   })
 })

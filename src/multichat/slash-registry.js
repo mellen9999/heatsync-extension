@@ -637,7 +637,7 @@ export function parseAnnounceArgs(cmd, rest) {
   if (ANNOUNCE_COLORS.includes(named)) return { color: named, message: body }
   const m = body.match(/^(\S+)\s+([\s\S]+)$/)
   const lead = m && ANNOUNCE_COLORS.includes(m[1].toLowerCase()) ? m[1].toLowerCase() : null
-  return lead ? { color: lead, message: m[2].trim() } : { color: 'primary', message: body }
+  return lead && m ? { color: lead, message: m[2].trim() } : { color: 'primary', message: body }
 }
 
 /** The seconds a platform will take: twitch one second to two weeks; kick whole minutes (up), one to a week. */
@@ -673,6 +673,16 @@ export function slashAliasMap(surface) {
 }
 
 /**
+ * A row's english line on a surface: the site's own (descWeb) when the row has one.
+ * @param {{ desc: string, descWeb?: string }} c
+ * @param {string} surface
+ * @returns {string}
+ */
+function slashDescFor(c, surface) {
+  return surface === 'web' ? (c.descWeb ?? c.desc) : c.desc
+}
+
+/**
  * Plain-text help, column-aligned by padEnd rather than by hand. The old
  * hand-counted version is why nobody maintained it: it advertised a debug-only
  * command and omitted fourteen shipped ones.
@@ -684,7 +694,7 @@ export function slashHelpText(surface, tr = {}) {
   const usage = (c) => `/${c.cmd}${c.args ? ' ' + c.args : ''}`
   const lines = []
   for (const sec of SLASH_SECTIONS) {
-    const rows = sec.cmds.map((n) => cmds.find((c) => c.cmd === n)).filter(Boolean)
+    const rows = sec.cmds.map((n) => cmds.find((c) => c.cmd === n)).filter((c) => c !== undefined)
     if (!rows.length) continue
     // per-section width: one global column makes /prediction's long signature
     // pad every short row in the list out to nothing
@@ -693,7 +703,7 @@ export function slashHelpText(surface, tr = {}) {
     lines.push(`── ${tr.title ? tr.title(sec) : sec.title}`)
     for (const c of rows) {
       const u = usage(c)
-      const d = tr.desc ? tr.desc(c) : surface === 'web' ? (c.descWeb ?? c.desc) : c.desc
+      const d = tr.desc ? tr.desc(c) : slashDescFor(c, surface)
       // a usage wider than the column (/poll, /prediction) ran into its words: they go under it
       if (u.length + 2 > width) lines.push(u, `${' '.repeat(width)}${d}`)
       else lines.push(`${u.padEnd(width)}${d}`)

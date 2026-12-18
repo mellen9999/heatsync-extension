@@ -508,6 +508,7 @@ declare const mergeSenderEmotes: typeof import('../../src/multichat/emotes.js').
 declare const mergedTabSources: typeof import('../../src/multichat/merged-tab.js').mergedTabSources
 declare const midpointOfLargestGap: typeof import('../../src/lib/paint-authoring.js').midpointOfLargestGap
 declare const mixFillColors: typeof import('../../src/lib/paint-authoring.js').mixFillColors
+declare const modLenWords: typeof import('../../src/multichat/mod-log.js').modLenWords
 declare const modLogBy: typeof import('../../src/multichat/mod-log.js').modLogBy
 declare const modLogChannelKey: typeof import('../../src/multichat/mod-log.js').modLogChannelKey
 declare const modLogEntryFromNotice: typeof import('../../src/multichat/mod-log.js').modLogEntryFromNotice

@@ -6418,10 +6418,10 @@
     "message": "buka kartu profil dengan log terbaru"
   },
   "slash_desc_follow": {
-    "message": "follow di heatsync, dicerminkan ke twitch dan kick"
+    "message": "follow di heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow di heatsync, dicerminkan ke twitch dan kick"
+    "message": "unfollow di heatsync"
   },
   "slash_desc_me": {
     "message": "kirim pesan aksi"
@@ -6442,7 +6442,7 @@
     "message": "bersihkan tab ini hanya untukmu"
   },
   "slash_desc_mute": {
-    "message": "bisukan seseorang selama 24 jam, di semua akun yang tertaut"
+    "message": "bisukan seseorang, sehari jika tanpa durasi, di semua akun yang tertaut"
   },
   "slash_desc_unmute": {
     "message": "cabut pembisuan"

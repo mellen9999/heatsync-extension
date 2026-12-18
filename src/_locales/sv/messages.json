@@ -6418,10 +6418,10 @@
     "message": "öppna ett profilkort med senaste loggar"
   },
   "slash_desc_follow": {
-    "message": "följ på heatsync, speglas till twitch och kick"
+    "message": "följ på heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "sluta följa på heatsync, speglas till twitch och kick"
+    "message": "sluta följa på heatsync"
   },
   "slash_desc_me": {
     "message": "skicka ett actionmeddelande"
@@ -6442,7 +6442,7 @@
     "message": "rensa den här fliken bara för dig"
   },
   "slash_desc_mute": {
-    "message": "tysta någon i 24 timmar, på alla deras länkade konton"
+    "message": "tysta någon, en dag om du inte anger en längd, på alla deras länkade konton"
   },
   "slash_desc_unmute": {
     "message": "häv en tystning"

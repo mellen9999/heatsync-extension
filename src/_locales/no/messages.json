@@ -6418,10 +6418,10 @@
     "message": "åpne et profilkort med nylige logger"
   },
   "slash_desc_follow": {
-    "message": "følg på heatsync, speilet til twitch og kick"
+    "message": "følg på heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "slutt å følge på heatsync, speilet til twitch og kick"
+    "message": "slutt å følge på heatsync"
   },
   "slash_desc_me": {
     "message": "send en handlingsmelding"
@@ -6442,7 +6442,7 @@
     "message": "tøm gjeldende fane bare for deg"
   },
   "slash_desc_mute": {
-    "message": "demp noen i 24 timer, på alle de koblede kontoene deres"
+    "message": "demp noen, en dag hvis du ikke oppgir en lengde, på alle de koblede kontoene deres"
   },
   "slash_desc_unmute": {
     "message": "fjern en demping"

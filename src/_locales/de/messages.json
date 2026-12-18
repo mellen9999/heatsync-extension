@@ -6418,10 +6418,10 @@
     "message": "profilkarte mit letzten logs öffnen"
   },
   "slash_desc_follow": {
-    "message": "auf heatsync folgen, gespiegelt zu twitch und kick"
+    "message": "auf heatsync folgen"
   },
   "slash_desc_unfollow": {
-    "message": "auf heatsync entfolgen, gespiegelt zu twitch und kick"
+    "message": "auf heatsync entfolgen"
   },
   "slash_desc_me": {
     "message": "aktionsnachricht senden"
@@ -6442,7 +6442,7 @@
     "message": "aktuellen tab nur für dich leeren"
   },
   "slash_desc_mute": {
-    "message": "jemanden 24 Stunden stummschalten, auf allen verknüpften Konten"
+    "message": "jemanden einen Tag stummschalten, sofern du keine Dauer angibst, auf allen verknüpften Konten"
   },
   "slash_desc_unmute": {
     "message": "stummschaltung aufheben"

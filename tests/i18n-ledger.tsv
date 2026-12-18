@@ -1955,7 +1955,7 @@ slash_desc_delnote	737d6068	76c707fd
 slash_desc_dm	ff7c2e40	9c864ec9
 slash_desc_emoteonly	1b5c7127	267d5cfc
 slash_desc_endpoll	6941a212	cf18e3f3
-slash_desc_follow	e5c9fecd	91f5b302
+slash_desc_follow	2492fb4e	1b765621
 slash_desc_followers	1f885a00	a5feac47
 slash_desc_help	6b857809	d4a01ee4
 slash_desc_hide	659f7efa	16b279f9
@@ -1967,7 +1967,7 @@ slash_desc_lockpred	0f5cfaf2	e6af279d
 slash_desc_me	9a7a946f	da3f2a56
 slash_desc_mod	36c092c2	624c0e7b
 slash_desc_modtools	05c48a17	c56921db
-slash_desc_mute	580f08cd	b5fb91d4
+slash_desc_mute	efdf5fbd	f3b7d9b8
 slash_desc_note	7dcdfc21	f32fe2cb
 slash_desc_nuke	038e76ac	d3b821f4
 slash_desc_op	366b1be3	032a9c0f
@@ -1990,7 +1990,7 @@ slash_desc_timeout	c068b267	ed0c1d3d
 slash_desc_unban	e42bad4a	314e5e7d
 slash_desc_unbanrequests	565a7b71	992bb111
 slash_desc_unflip	2f8e1e71	f367778c
-slash_desc_unfollow	0c86234c	70c3e854
+slash_desc_unfollow	b8dccf19	567eb3d8
 slash_desc_unhide	fef5b07c	b5d237a7
 slash_desc_unique	7cb56281	fdafdaa5
 slash_desc_unmod	f33171b2	082d8694

@@ -6418,10 +6418,10 @@
     "message": "เปิดการ์ดโปรไฟล์พร้อมประวัติล่าสุด"
   },
   "slash_desc_follow": {
-    "message": "ติดตามบน heatsync และซิงค์ไป twitch กับ kick"
+    "message": "ติดตามบน heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "เลิกติดตามบน heatsync และซิงค์ไป twitch กับ kick"
+    "message": "เลิกติดตามบน heatsync"
   },
   "slash_desc_me": {
     "message": "ส่งข้อความแบบแอ็กชัน"
@@ -6442,7 +6442,7 @@
     "message": "ล้างแท็บปัจจุบันเฉพาะฝั่งคุณ"
   },
   "slash_desc_mute": {
-    "message": "ปิดเสียงใครสักคนนาน 24 ชั่วโมง ในทุกบัญชีที่เชื่อมไว้"
+    "message": "ปิดเสียงใครสักคน หนึ่งวันถ้าไม่ระบุเวลา ในทุกบัญชีที่เชื่อมไว้"
   },
   "slash_desc_unmute": {
     "message": "เลิกปิดเสียง"

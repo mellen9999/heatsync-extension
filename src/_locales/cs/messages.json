@@ -6418,10 +6418,10 @@
     "message": "otevřít kartu profilu s nedávnými logy"
   },
   "slash_desc_follow": {
-    "message": "follow na heatsync, zrcadlený na twitch a kick"
+    "message": "follow na heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow na heatsync, zrcadlený na twitch a kick"
+    "message": "unfollow na heatsync"
   },
   "slash_desc_me": {
     "message": "poslat akční zprávu"
@@ -6442,7 +6442,7 @@
     "message": "vymazat aktuální tab jen u tebe"
   },
   "slash_desc_mute": {
-    "message": "ztišit někoho na 24 hodin na všech jeho propojených účtech"
+    "message": "ztišit někoho na den, pokud nezadáš délku, na všech jeho propojených účtech"
   },
   "slash_desc_unmute": {
     "message": "zrušit ztišení"

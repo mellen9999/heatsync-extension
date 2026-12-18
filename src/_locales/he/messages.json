@@ -6418,10 +6418,10 @@
     "message": "פתח כרטיס פרופיל עם לוגים אחרונים"
   },
   "slash_desc_follow": {
-    "message": "עקוב ב-heatsync, משתקף ל-twitch ול-kick"
+    "message": "עקוב ב-heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "הפסק לעקוב ב-heatsync, משתקף ל-twitch ול-kick"
+    "message": "הפסק לעקוב ב-heatsync"
   },
   "slash_desc_me": {
     "message": "שלח הודעת פעולה"
@@ -6442,7 +6442,7 @@
     "message": "נקה את הלשונית הנוכחית רק אצלך"
   },
   "slash_desc_mute": {
-    "message": "השתק מישהו ל-24 שעות, בכל החשבונות המקושרים שלו"
+    "message": "השתק מישהו ליום, אלא אם תציין משך, בכל החשבונות המקושרים שלו"
   },
   "slash_desc_unmute": {
     "message": "בטל השתקה"

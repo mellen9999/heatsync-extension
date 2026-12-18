@@ -6418,10 +6418,10 @@
     "message": "हाल के लॉग के साथ प्रोफ़ाइल कार्ड खोलो"
   },
   "slash_desc_follow": {
-    "message": "heatsync पर फ़ॉलो करो, twitch और kick पर भी लागू"
+    "message": "heatsync पर फ़ॉलो करो"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync पर अनफ़ॉलो करो, twitch और kick पर भी लागू"
+    "message": "heatsync पर अनफ़ॉलो करो"
   },
   "slash_desc_me": {
     "message": "एक्शन मैसेज भेजो"
@@ -6442,7 +6442,7 @@
     "message": "मौजूदा टैब सिर्फ़ तुम्हारे लिए साफ़ करो"
   },
   "slash_desc_mute": {
-    "message": "किसी को 24 घंटे के लिए म्यूट करो, उनके सारे लिंक किए अकाउंट पर"
+    "message": "किसी को म्यूट करो, अवधि न दो तो एक दिन के लिए, उनके सारे लिंक किए अकाउंट पर"
   },
   "slash_desc_unmute": {
     "message": "म्यूट हटाओ"

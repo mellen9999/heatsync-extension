@@ -100,7 +100,7 @@ export const SLASH_REGISTRY = [
   {
     cmd: 'follow',
     args: '<user>',
-    desc: 'follow on heatsync, mirrored to twitch and kick',
+    desc: 'follow on heatsync',
     on: 'both',
     needs: 'login',
     does: 'heatsync',
@@ -108,7 +108,7 @@ export const SLASH_REGISTRY = [
   {
     cmd: 'unfollow',
     args: '<user>',
-    desc: 'unfollow on heatsync, mirrored to twitch and kick',
+    desc: 'unfollow on heatsync',
     on: 'both',
     needs: 'login',
     does: 'heatsync',
@@ -132,7 +132,7 @@ export const SLASH_REGISTRY = [
   {
     cmd: 'mute',
     args: '<user> [10m|2h|3d|perm]',
-    desc: 'mute someone for 24 hours, on all their linked accounts',
+    desc: 'mute someone, a day unless you give a length, on all their linked accounts',
     on: 'both',
     needs: 'none',
     does: 'local',

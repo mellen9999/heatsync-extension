@@ -6418,10 +6418,10 @@
     "message": "buka kad profil dengan log terkini"
   },
   "slash_desc_follow": {
-    "message": "ikut di heatsync, dicerminkan ke twitch dan kick"
+    "message": "ikut di heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "nyahikut di heatsync, dicerminkan ke twitch dan kick"
+    "message": "nyahikut di heatsync"
   },
   "slash_desc_me": {
     "message": "hantar mesej tindakan"
@@ -6442,7 +6442,7 @@
     "message": "kosongkan tab semasa untuk anda sahaja"
   },
   "slash_desc_mute": {
-    "message": "senyapkan seseorang selama 24 jam, pada semua akaun yang dipautkan"
+    "message": "senyapkan seseorang, sehari jika tiada tempoh diberi, pada semua akaun yang dipautkan"
   },
   "slash_desc_unmute": {
     "message": "buang senyap"

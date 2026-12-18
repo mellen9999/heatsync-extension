@@ -6418,10 +6418,10 @@
     "message": "打开带近期记录的资料卡"
   },
   "slash_desc_follow": {
-    "message": "在 heatsync 关注，并同步到 twitch 和 kick"
+    "message": "在 heatsync 关注"
   },
   "slash_desc_unfollow": {
-    "message": "在 heatsync 取消关注，并同步到 twitch 和 kick"
+    "message": "在 heatsync 取消关注"
   },
   "slash_desc_me": {
     "message": "发送动作消息"
@@ -6442,7 +6442,7 @@
     "message": "仅为你清空当前标签页"
   },
   "slash_desc_mute": {
-    "message": "把某人静音 24 小时，包括他所有关联的账号"
+    "message": "把某人静音，不指定时长则为一天，包括他所有关联的账号"
   },
   "slash_desc_unmute": {
     "message": "解除静音"

@@ -6418,10 +6418,10 @@
     "message": "最近のログ付きでプロフィールカードを開く"
   },
   "slash_desc_follow": {
-    "message": "heatsync でフォロー。twitch と kick にも反映"
+    "message": "heatsync でフォロー"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync でフォロー解除。twitch と kick にも反映"
+    "message": "heatsync でフォロー解除"
   },
   "slash_desc_me": {
     "message": "アクションメッセージを送信"
@@ -6442,7 +6442,7 @@
     "message": "現在のタブを自分だけクリア"
   },
   "slash_desc_mute": {
-    "message": "相手を24時間ミュート。連携しているアカウントすべてが対象"
+    "message": "相手をミュート。長さを指定しなければ1日。連携しているアカウントすべてが対象"
   },
   "slash_desc_unmute": {
     "message": "ミュートを解除"

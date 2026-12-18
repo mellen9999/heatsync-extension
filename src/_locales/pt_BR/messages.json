@@ -6418,10 +6418,10 @@
     "message": "abra um cartão de perfil com logs recentes"
   },
   "slash_desc_follow": {
-    "message": "siga no heatsync, espelhado no twitch e no kick"
+    "message": "siga no heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "deixe de seguir no heatsync, espelhado no twitch e no kick"
+    "message": "deixe de seguir no heatsync"
   },
   "slash_desc_me": {
     "message": "envie uma mensagem de ação"
@@ -6442,7 +6442,7 @@
     "message": "limpa a aba atual só pra você"
   },
   "slash_desc_mute": {
-    "message": "muta alguém por 24 horas, em todas as contas vinculadas"
+    "message": "muta alguém, por um dia se você não der uma duração, em todas as contas vinculadas"
   },
   "slash_desc_unmute": {
     "message": "tira um mute"

@@ -6418,10 +6418,10 @@
     "message": "άνοιγμα κάρτας προφίλ με πρόσφατα logs"
   },
   "slash_desc_follow": {
-    "message": "follow στο heatsync, με αντικατοπτρισμό σε twitch και kick"
+    "message": "follow στο heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow στο heatsync, με αντικατοπτρισμό σε twitch και kick"
+    "message": "unfollow στο heatsync"
   },
   "slash_desc_me": {
     "message": "αποστολή μηνύματος ενέργειας"
@@ -6442,7 +6442,7 @@
     "message": "εκκαθάριση της τρέχουσας καρτέλας μόνο για εσένα"
   },
   "slash_desc_mute": {
-    "message": "σίγαση κάποιου για 24 ώρες, σε όλους τους συνδεδεμένους λογαριασμούς του"
+    "message": "σίγαση κάποιου για μία μέρα, αν δεν δώσεις διάρκεια, σε όλους τους συνδεδεμένους λογαριασμούς του"
   },
   "slash_desc_unmute": {
     "message": "άρση σίγασης"

@@ -6418,10 +6418,10 @@
     "message": "otvorí profilovú kartu s nedávnymi logmi"
   },
   "slash_desc_follow": {
-    "message": "sleduje na heatsync, zrkadlí na twitch a kick"
+    "message": "sledovať na heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "prestane sledovať na heatsync, zrkadlí na twitch a kick"
+    "message": "prestať sledovať na heatsync"
   },
   "slash_desc_me": {
     "message": "pošle akčnú správu"
@@ -6442,7 +6442,7 @@
     "message": "vymaže aktuálnu kartu iba tebe"
   },
   "slash_desc_mute": {
-    "message": "stlmí niekoho na 24 hodín vo všetkých prepojených účtoch"
+    "message": "stlmí niekoho na deň, ak nezadáš dĺžku, vo všetkých prepojených účtoch"
   },
   "slash_desc_unmute": {
     "message": "zruší stlmenie"

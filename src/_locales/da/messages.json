@@ -6418,10 +6418,10 @@
     "message": "åbn et profilkort med seneste logs"
   },
   "slash_desc_follow": {
-    "message": "følg på heatsync, spejlet til twitch og kick"
+    "message": "følg på heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "stop med at følge på heatsync, spejlet til twitch og kick"
+    "message": "stop med at følge på heatsync"
   },
   "slash_desc_me": {
     "message": "send en handlingsbesked"
@@ -6442,7 +6442,7 @@
     "message": "ryd den nuværende fane kun for dig"
   },
   "slash_desc_mute": {
-    "message": "gør nogen tavs i 24 timer på alle deres forbundne konti"
+    "message": "gør nogen tavs i en dag, medmindre du angiver en længde, på alle deres forbundne konti"
   },
   "slash_desc_unmute": {
     "message": "ophæv tavshed"

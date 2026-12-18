@@ -6418,10 +6418,10 @@
     "message": "open een profielkaart met recente logs"
   },
   "slash_desc_follow": {
-    "message": "volg op heatsync, gespiegeld naar twitch en kick"
+    "message": "volg op heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "ontvolg op heatsync, gespiegeld naar twitch en kick"
+    "message": "ontvolg op heatsync"
   },
   "slash_desc_me": {
     "message": "stuur een actiebericht"
@@ -6442,7 +6442,7 @@
     "message": "wis de huidige tab alleen voor jou"
   },
   "slash_desc_mute": {
-    "message": "demp iemand 24 uur, op al hun gekoppelde accounts"
+    "message": "demp iemand, een dag tenzij je een duur opgeeft, op al hun gekoppelde accounts"
   },
   "slash_desc_unmute": {
     "message": "demping opheffen"

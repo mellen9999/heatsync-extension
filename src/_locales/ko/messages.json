@@ -6418,10 +6418,10 @@
     "message": "최근 로그가 있는 프로필 카드 열기"
   },
   "slash_desc_follow": {
-    "message": "heatsync에서 팔로우, twitch와 kick에도 반영"
+    "message": "heatsync에서 팔로우"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync에서 언팔로우, twitch와 kick에도 반영"
+    "message": "heatsync에서 언팔로우"
   },
   "slash_desc_me": {
     "message": "액션 메시지 보내기"
@@ -6442,7 +6442,7 @@
     "message": "현재 탭을 나에게만 비우기"
   },
   "slash_desc_mute": {
-    "message": "연결된 모든 계정에서 24시간 뮤트"
+    "message": "길이를 주지 않으면 하루 동안 뮤트, 연결된 모든 계정에서"
   },
   "slash_desc_unmute": {
     "message": "뮤트 해제"

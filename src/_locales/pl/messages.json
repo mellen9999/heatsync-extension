@@ -6418,10 +6418,10 @@
     "message": "otwórz kartę profilu z ostatnimi logami"
   },
   "slash_desc_follow": {
-    "message": "obserwuj w heatsync, odbite na twitch i kick"
+    "message": "obserwuj w heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "przestań obserwować w heatsync, odbite na twitch i kick"
+    "message": "przestań obserwować w heatsync"
   },
   "slash_desc_me": {
     "message": "wyślij wiadomość akcji"
@@ -6442,7 +6442,7 @@
     "message": "wyczyść bieżącą kartę tylko u siebie"
   },
   "slash_desc_mute": {
-    "message": "wycisz kogoś na 24 godziny, na wszystkich jego połączonych kontach"
+    "message": "wycisz kogoś, na dobę, jeśli nie podasz długości, na wszystkich jego połączonych kontach"
   },
   "slash_desc_unmute": {
     "message": "zdejmij wyciszenie"

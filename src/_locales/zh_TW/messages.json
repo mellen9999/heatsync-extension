@@ -6418,10 +6418,10 @@
     "message": "開啟附近期紀錄的個人資料卡"
   },
   "slash_desc_follow": {
-    "message": "在 heatsync 追隨，並同步到 twitch 和 kick"
+    "message": "在 heatsync 追隨"
   },
   "slash_desc_unfollow": {
-    "message": "在 heatsync 取消追隨，並同步到 twitch 和 kick"
+    "message": "在 heatsync 取消追隨"
   },
   "slash_desc_me": {
     "message": "傳送動作訊息"
@@ -6442,7 +6442,7 @@
     "message": "僅為你清空目前分頁"
   },
   "slash_desc_mute": {
-    "message": "把某人靜音 24 小時，包括他所有連結的帳號"
+    "message": "把某人靜音，未指定時長則為一天，包括他所有連結的帳號"
   },
   "slash_desc_unmute": {
     "message": "解除靜音"

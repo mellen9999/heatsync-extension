@@ -6418,10 +6418,10 @@
     "message": "son günlüklerle profil kartı aç"
   },
   "slash_desc_follow": {
-    "message": "heatsync'te takip et, twitch ve kick'e de yansır"
+    "message": "heatsync'te takip et"
   },
   "slash_desc_unfollow": {
-    "message": "heatsync'te takibi bırak, twitch ve kick'e de yansır"
+    "message": "heatsync'te takibi bırak"
   },
   "slash_desc_me": {
     "message": "eylem mesajı gönder"
@@ -6442,7 +6442,7 @@
     "message": "geçerli tabı sadece senin için temizle"
   },
   "slash_desc_mute": {
-    "message": "birini 24 saat sustur, bağlı tüm hesaplarında"
+    "message": "birini sustur, süre vermezsen bir gün, bağlı tüm hesaplarında"
   },
   "slash_desc_unmute": {
     "message": "susturmayı kaldır"

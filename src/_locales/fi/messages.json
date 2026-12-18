@@ -6418,10 +6418,10 @@
     "message": "avaa profiilikortti viimeisimpine lokeineen"
   },
   "slash_desc_follow": {
-    "message": "seuraa heatsyncissä, peilataan twitchiin ja kickiin"
+    "message": "seuraa heatsyncissä"
   },
   "slash_desc_unfollow": {
-    "message": "lopeta seuraaminen heatsyncissä, peilataan twitchiin ja kickiin"
+    "message": "lopeta seuraaminen heatsyncissä"
   },
   "slash_desc_me": {
     "message": "lähetä toimintaviesti"
@@ -6442,7 +6442,7 @@
     "message": "tyhjennä nykyinen välilehti vain sinulta"
   },
   "slash_desc_mute": {
-    "message": "mykistä joku 24 tunniksi kaikilla hänen yhdistetyillä tileillään"
+    "message": "mykistä joku päiväksi, ellet anna kestoa, kaikilla hänen yhdistetyillä tileillään"
   },
   "slash_desc_unmute": {
     "message": "poista mykistys"

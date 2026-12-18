@@ -6418,10 +6418,10 @@
     "message": "apri una scheda profilo con i log recenti"
   },
   "slash_desc_follow": {
-    "message": "segui su heatsync, rispecchiato su twitch e kick"
+    "message": "segui su heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "smetti di seguire su heatsync, rispecchiato su twitch e kick"
+    "message": "smetti di seguire su heatsync"
   },
   "slash_desc_me": {
     "message": "invia un messaggio di azione"
@@ -6442,7 +6442,7 @@
     "message": "pulisce il tab attuale solo per te"
   },
   "slash_desc_mute": {
-    "message": "silenzia qualcuno per 24 ore, su tutti i suoi account collegati"
+    "message": "silenzia qualcuno per un giorno se non indichi una durata, su tutti i suoi account collegati"
   },
   "slash_desc_unmute": {
     "message": "rimuove un silenziamento"

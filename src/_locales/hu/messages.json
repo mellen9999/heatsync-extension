@@ -6418,10 +6418,10 @@
     "message": "profilkártya megnyitása friss naplókkal"
   },
   "slash_desc_follow": {
-    "message": "követés a heatsyncen, twitchre és kickre tükrözve"
+    "message": "követés a heatsyncen"
   },
   "slash_desc_unfollow": {
-    "message": "követés megszüntetése a heatsyncen, twitchre és kickre tükrözve"
+    "message": "követés megszüntetése a heatsyncen"
   },
   "slash_desc_me": {
     "message": "akcióüzenet küldése"
@@ -6442,7 +6442,7 @@
     "message": "a jelenlegi lap törlése csak nálad"
   },
   "slash_desc_mute": {
-    "message": "valaki némítása 24 órára, az összes összekötött fiókján"
+    "message": "valaki némítása egy napra, ha nem adsz meg hosszt, az összes összekötött fiókján"
   },
   "slash_desc_unmute": {
     "message": "némítás feloldása"

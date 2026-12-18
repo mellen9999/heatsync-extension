@@ -6418,10 +6418,10 @@
     "message": "افتح بطاقة ملف مع آخر السجلات"
   },
   "slash_desc_follow": {
-    "message": "تابع على heatsync، مع انعكاس على twitch وkick"
+    "message": "تابع على heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "ألغِ المتابعة على heatsync، مع انعكاس على twitch وkick"
+    "message": "ألغِ المتابعة على heatsync"
   },
   "slash_desc_me": {
     "message": "أرسل رسالة إجراء"
@@ -6442,7 +6442,7 @@
     "message": "امسح التبويب الحالي لك فقط"
   },
   "slash_desc_mute": {
-    "message": "اكتم شخصًا لمدة 24 ساعة، على كل حساباته المربوطة"
+    "message": "اكتم شخصًا ليوم ما لم تحدد مدة، على كل حساباته المربوطة"
   },
   "slash_desc_unmute": {
     "message": "ألغِ الكتم"

@@ -6418,10 +6418,10 @@
     "message": "buksan ang profile card na may mga kamakailang log"
   },
   "slash_desc_follow": {
-    "message": "mag-follow sa heatsync, kasabay sa twitch at kick"
+    "message": "mag-follow sa heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "mag-unfollow sa heatsync, kasabay sa twitch at kick"
+    "message": "mag-unfollow sa heatsync"
   },
   "slash_desc_me": {
     "message": "magpadala ng action message"
@@ -6442,7 +6442,7 @@
     "message": "burahin ang kasalukuyang tab para sa iyo lang"
   },
   "slash_desc_mute": {
-    "message": "i-mute ang isang tao nang 24 oras, sa lahat ng naka-link nilang account"
+    "message": "i-mute ang isang tao, isang araw kung walang haba, sa lahat ng naka-link nilang account"
   },
   "slash_desc_unmute": {
     "message": "alisin ang mute"

@@ -6418,10 +6418,10 @@
     "message": "ouvre une carte de profil avec les logs récents"
   },
   "slash_desc_follow": {
-    "message": "suit sur heatsync, répercuté sur twitch et kick"
+    "message": "suit sur heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "ne suit plus sur heatsync, répercuté sur twitch et kick"
+    "message": "ne suit plus sur heatsync"
   },
   "slash_desc_me": {
     "message": "envoie un message d'action"
@@ -6442,7 +6442,7 @@
     "message": "vide l'onglet actuel pour toi seulement"
   },
   "slash_desc_mute": {
-    "message": "met quelqu'un en muet pendant 24 h, sur tous ses comptes reliés"
+    "message": "met quelqu'un en muet un jour sans durée précisée, sur tous ses comptes reliés"
   },
   "slash_desc_unmute": {
     "message": "retire un muet"

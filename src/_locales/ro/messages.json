@@ -6418,10 +6418,10 @@
     "message": "deschide un card de profil cu loguri recente"
   },
   "slash_desc_follow": {
-    "message": "urmărește pe heatsync, oglindit pe twitch și kick"
+    "message": "urmărește pe heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "nu mai urmări pe heatsync, oglindit pe twitch și kick"
+    "message": "nu mai urmări pe heatsync"
   },
   "slash_desc_me": {
     "message": "trimite un mesaj de acțiune"
@@ -6442,7 +6442,7 @@
     "message": "golește tabul curent doar pentru tine"
   },
   "slash_desc_mute": {
-    "message": "dă mute cuiva pentru 24 de ore, pe toate conturile conectate ale persoanei"
+    "message": "dă mute cuiva, o zi dacă nu dai o durată, pe toate conturile conectate ale persoanei"
   },
   "slash_desc_unmute": {
     "message": "scoate un mute"

@@ -6418,10 +6418,10 @@
     "message": "abre um cartão de perfil com registos recentes"
   },
   "slash_desc_follow": {
-    "message": "segue no heatsync, replicado no twitch e kick"
+    "message": "segue no heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "deixa de seguir no heatsync, replicado no twitch e kick"
+    "message": "deixa de seguir no heatsync"
   },
   "slash_desc_me": {
     "message": "envia uma mensagem de ação"
@@ -6442,7 +6442,7 @@
     "message": "limpa o separador atual só para ti"
   },
   "slash_desc_mute": {
-    "message": "silencia alguém durante 24 horas, em todas as contas associadas"
+    "message": "silencia alguém, um dia se não indicares uma duração, em todas as contas associadas"
   },
   "slash_desc_unmute": {
     "message": "tira um silêncio"

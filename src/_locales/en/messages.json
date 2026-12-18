@@ -6437,10 +6437,10 @@
     "message": "open a profile card with recent logs"
   },
   "slash_desc_follow": {
-    "message": "follow on heatsync, mirrored to twitch and kick"
+    "message": "follow on heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow on heatsync, mirrored to twitch and kick"
+    "message": "unfollow on heatsync"
   },
   "slash_desc_me": {
     "message": "send an action message"
@@ -6461,7 +6461,7 @@
     "message": "clear the current tab for you only"
   },
   "slash_desc_mute": {
-    "message": "mute someone for 24 hours, on all their linked accounts"
+    "message": "mute someone, a day unless you give a length, on all their linked accounts"
   },
   "slash_desc_unmute": {
     "message": "clear a mute"

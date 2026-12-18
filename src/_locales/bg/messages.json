@@ -6418,10 +6418,10 @@
     "message": "отвори профилна карта с последни логове"
   },
   "slash_desc_follow": {
-    "message": "follow в heatsync, огледално в twitch и kick"
+    "message": "follow в heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "unfollow в heatsync, огледално в twitch и kick"
+    "message": "unfollow в heatsync"
   },
   "slash_desc_me": {
     "message": "изпрати съобщение за действие"
@@ -6442,7 +6442,7 @@
     "message": "изчисти текущия таб само за теб"
   },
   "slash_desc_mute": {
-    "message": "заглуши някого за 24 часа, във всичките му свързани акаунти"
+    "message": "заглуши някого за един ден, освен ако зададеш срок, във всичките му свързани акаунти"
   },
   "slash_desc_unmute": {
     "message": "махни заглушаване"

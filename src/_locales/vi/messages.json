@@ -6418,10 +6418,10 @@
     "message": "mở thẻ hồ sơ kèm nhật ký gần đây"
   },
   "slash_desc_follow": {
-    "message": "theo dõi trên heatsync, đồng bộ sang twitch và kick"
+    "message": "theo dõi trên heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "bỏ theo dõi trên heatsync, đồng bộ sang twitch và kick"
+    "message": "bỏ theo dõi trên heatsync"
   },
   "slash_desc_me": {
     "message": "gửi tin nhắn hành động"
@@ -6442,7 +6442,7 @@
     "message": "xóa tab hiện tại, chỉ với bạn"
   },
   "slash_desc_mute": {
-    "message": "tắt tiếng ai đó 24 giờ, trên mọi tài khoản liên kết của họ"
+    "message": "tắt tiếng ai đó, một ngày nếu không đặt thời lượng, trên mọi tài khoản liên kết của họ"
   },
   "slash_desc_unmute": {
     "message": "bỏ tắt tiếng"

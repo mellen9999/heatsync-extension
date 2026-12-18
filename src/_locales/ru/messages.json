@@ -6418,10 +6418,10 @@
     "message": "открыть карточку профиля с недавними логами"
   },
   "slash_desc_follow": {
-    "message": "подписаться на heatsync, зеркалится в twitch и kick"
+    "message": "подписаться на heatsync"
   },
   "slash_desc_unfollow": {
-    "message": "отписаться на heatsync, зеркалится в twitch и kick"
+    "message": "отписаться от heatsync"
   },
   "slash_desc_me": {
     "message": "отправить сообщение-действие"
@@ -6442,7 +6442,7 @@
     "message": "очистить текущую вкладку только у тебя"
   },
   "slash_desc_mute": {
-    "message": "замутить на 24 часа на всех связанных аккаунтах"
+    "message": "замутить кого-то, на сутки, если не указать срок, на всех связанных аккаунтах"
   },
   "slash_desc_unmute": {
     "message": "снять мут"

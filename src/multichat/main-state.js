@@ -872,6 +872,7 @@ function trimChildren(el, limit) {
 //   _msgKeyIndex   : Set<msgKeyStr> — appendMessage dedup
 //   _uidIndex      : Map<uid, Set<HTMLElement>> — sender msg divs by userId
 //   _mentionIndex  : Map<uid, Set<HTMLElement>> — inline @mention anchors
+//   _modNoticeIndex: Map<id, HTMLElement> — the last 50 ban / timeout lines (the moderator is learned later)
 // All three MUST be kept in sync with #hs-mc-messages children. Every code
 // path that adds/removes a message div has to call _indexMessageDiv /
 // _unindexMessageDiv.
@@ -879,6 +880,8 @@ function trimChildren(el, limit) {
 const _msgKeyIndex = new Set()
 const _uidIndex = new Map()
 const _mentionIndex = new Map()
+const _modNoticeIndex = new Map()
+const MOD_NOTICE_INDEX_MAX = 50
 
 function _indexMessageDiv(div, msgKeyStr) {
   if (!div) return
@@ -908,12 +911,20 @@ function _indexMessageDiv(div, msgKeyStr) {
     }
     ms.add(m)
   }
+  const note = div._hsMsg
+  if (note?.id && (note.noticeType === 'ban_success' || note.noticeType === 'timeout_success')) {
+    _modNoticeIndex.delete(note.id)
+    _modNoticeIndex.set(note.id, div)
+    if (_modNoticeIndex.size > MOD_NOTICE_INDEX_MAX) _modNoticeIndex.delete(_modNoticeIndex.keys().next().value)
+  }
 }
 
 function _unindexMessageDiv(div) {
   if (!div) return
   const k = div.dataset?.msgKey
   if (k) _msgKeyIndex.delete(k)
+  const noteId = div._hsMsg?.id
+  if (noteId && _modNoticeIndex.get(noteId) === div) _modNoticeIndex.delete(noteId)
   const uid = div.dataset?.uid
   if (uid) {
     const s = _uidIndex.get(uid)
@@ -950,6 +961,15 @@ function _clearMessageIndices() {
   _msgKeyIndex.clear()
   _uidIndex.clear()
   _mentionIndex.clear()
+  _modNoticeIndex.clear()
+}
+
+// A ban or timeout line already on screen learns who did it: the server's frame comes after kick's own
+// socket, which names nobody (irc.js _modPair). The row is found by its id, not by walking the pane.
+function patchModNoticeBy(msg) {
+  const row = _modNoticeIndex.get(msg?.id)
+  const el = row?.isConnected ? row.querySelector('.hs-mc-text') : null
+  if (el) el.textContent = msg.text
 }
 
 // A view that takes the whole pane (profile card, prediction, picture) drops the rows and what

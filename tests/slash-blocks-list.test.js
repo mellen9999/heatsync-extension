@@ -112,6 +112,6 @@ test('a pane not drawn yet is asked once more on the next frame', () => {
 
 test('the list heading can take focus', () => {
   expect(UI).toContain(
-    '<div class="hs-mc-settings-group-title" tabindex="-1">\' +\n    t(\'mc_settings_blocked_users\')',
+    '<div class="hs-mc-settings-group-title" tabindex="-1">\' +\n    escapeHtml(t(\'mc_settings_blocked_users\'))',
   )
 })

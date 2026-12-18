@@ -693,10 +693,10 @@ function _renderBlockedGroup() {
   return (
     '<div class="hs-mc-settings-group" data-hs-blocked-list>' +
     '<div class="hs-mc-settings-group-title" tabindex="-1">' +
-    t('mc_settings_blocked_users') +
+    escapeHtml(t('mc_settings_blocked_users')) +
     '</div>' +
     (blockedUsers.size === 0
-      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg);font-size:13px">${t('mc_settings_no_blocked')}</div>`
+      ? `<div class="hs-mc-setting-row hs-mc-setting-note" style="color:var(--hs-fg);font-size:13px">${escapeHtml(t('mc_settings_no_blocked'))}</div>`
       : Array.from(blockedUsers)
           .sort()
           .map((k) => {
@@ -709,8 +709,8 @@ function _renderBlockedGroup() {
               '</span>' +
               hsXButtonHtml(
                 'hs-x-inline hs-mc-unblock-btn',
-                t('mc_input_unblock'),
-                'data-key="' + escapeHtml(k) + '" title="' + t('mc_input_unblock') + '"',
+                escapeHtml(t('mc_input_unblock')),
+                'data-key="' + escapeHtml(k) + '" title="' + escapeHtml(t('mc_input_unblock')) + '"',
               ) +
               '</div>'
             )

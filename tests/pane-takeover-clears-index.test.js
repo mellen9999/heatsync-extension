@@ -36,7 +36,7 @@ function rig() {
     'scheduleRenderMessages',
     `let _heldOlder = null, currentTab = 'live', _desyncLoggedAt = 0, _paneKept = null
      const isScrolledUp = false, hoverHeld = false, newestOrdOnScreen = () => null
-     const _msgKeyIndex = new Set(), _uidIndex = new Map(), _mentionIndex = new Map()
+     const _msgKeyIndex = new Set(), _uidIndex = new Map(), _mentionIndex = new Map(), _modNoticeIndex = new Map()
      const _noHeal = () => false
      ${src}
      return { takePane, _reconcileMsgKeyIndex, _msgKeyIndex, _uidIndex, _mentionIndex, hold: (h) => (_heldOlder = h), held: () => _heldOlder }`,

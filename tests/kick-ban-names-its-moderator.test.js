@@ -145,8 +145,6 @@ describe('the panel pairs the two witnesses', () => {
   })
   test('the page patches the line on screen', () => {
     const main = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main.js'), 'utf8')
-    expect(main).toMatch(
-      /kickChat\.on\('notice-by', \(msg\) => \{[\s\S]*?row\._hsMsg\?\.id !== msg\.id[\s\S]*?textContent = msg\.text/,
-    )
+    expect(main).toContain("kickChat.on('notice-by', patchModNoticeBy)")
   })
 })

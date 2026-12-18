@@ -88,6 +88,14 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     escapeHtml: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
     mcSignal: undefined,
     WHISPER_DRAWN_ROWS: 150,
+    cleared: [],
+    cleanup: {
+      setTimeout: (fn, ms, label) => {
+        timers.push({ fn, ms, label })
+        return timers.length
+      },
+      clearTimeout: (id) => g.cleared.push(id),
+    },
     setTimeout: (fn, ms) => {
       timers.push({ fn, ms })
       return timers.length
@@ -106,7 +114,7 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
   const api = new Function(
     ...names,
     'g',
-    `${SRC.replace(/lastWhisperKey/g, 'g.lastWhisperKey').replace(/armedReplyKey/g, 'g.armedReplyKey')}\nreturn { dmThreadsClean, dmGroupsLoad, dmGroupRoute, dmGroupSend, dmGroupHeads, dmGroupsMarkRead, dmGroupsThreadMoved, dmThreadOfKey, dmGroupTyping, dmTypingOut, dmThreads }`,
+    `${SRC.replace(/lastWhisperKey/g, 'g.lastWhisperKey').replace(/armedReplyKey/g, 'g.armedReplyKey')}\nreturn { dmThreadsClean, dmGroupsLoad, dmGroupRoute, dmGroupSend, dmGroupHeads, dmGroupsMarkRead, dmGroupsThreadMoved, dmGroupsReset, dmThreadOfKey, dmGroupTyping, dmTypingOut, dmThreads }`,
   )(...names.map((k) => g[k]), g)
   return { ...api, g, asked, calls, document, msgsEl, timers }
 }
@@ -254,7 +262,7 @@ describe('a thread update', () => {
       Date.now = realNow
     }
   })
-  test("a frame inside the 30s wait is not lost: one read at the wait's end, the tab drawn again, a burst makes one", async () => {
+  test("a frame inside the 30s wait is not lost: the load and two updates 5s apart are two reads, the second at the wait's end with the new name drawn", async () => {
     let list = [th()]
     const a = load({
       answer: (p) =>
@@ -262,28 +270,94 @@ describe('a thread update', () => {
     })
     try {
       at(5_000_000)
-      await a.dmGroupsLoad()
+      await a.dmGroupsLoad() // read 1
       a.asked.length = 0
       a.timers.length = 0
       list = [th({ name: 'renamed crew' })] // a rename, 5s after the last read
       at(5_005_000)
       expect(await a.dmGroupsThreadMoved('7')).toBe(false)
-      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      at(5_010_000)
       expect(await a.dmGroupsThreadMoved('7')).toBe(false)
       expect(a.asked).toEqual([])
-      expect(a.timers.length).toBe(1) // one trailing read for the burst
-      expect(a.timers[0].ms).toBeGreaterThanOrEqual(25_000)
+      expect(a.timers.length).toBe(1)
+      expect(a.timers[0].label).toBe('dm-groups-moved')
+      expect(a.timers[0].ms).toBeGreaterThanOrEqual(25_000) // from the first frame, to the window's end
       expect(a.timers[0].ms).toBeLessThan(26_000)
       at(5_031_000) // the wait is over
       a.calls.length = 0
       a.timers[0].fn()
       await new Promise((r) => setTimeout(r, 5))
-      expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads'])
+      expect(a.asked.map((x) => x[0])).toEqual(['/api/dm/threads']) // read 2
       expect(a.g.whisperUsers.get('hsg:7').displayName).toBe('renamed crew')
       expect(a.calls).toContainEqual(['render'])
-      // and the next frame, inside the new wait, trails again
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('ten updates inside the window are still one read at its end', async () => {
+    const a = load()
+    try {
+      at(6_000_000)
+      await a.dmGroupsLoad()
+      a.asked.length = 0
+      a.timers.length = 0
+      for (let i = 1; i <= 10; i++) {
+        at(6_000_000 + i * 1000)
+        await a.dmGroupsThreadMoved('7')
+      }
+      expect(a.timers.length).toBe(1)
+      expect(a.asked).toEqual([])
+      at(6_031_000)
+      a.timers[0].fn()
+      await new Promise((r) => setTimeout(r, 5))
+      expect(a.asked.filter((x) => x[0] === '/api/dm/threads').length).toBe(1)
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('an update while a load is in flight is read once after it, not dropped', async () => {
+    let open
+    const gate = new Promise((r) => {
+      open = r
+    })
+    const a = load({
+      answer: async (p) => {
+        if (p === '/api/dm/threads') await gate
+        return p === '/api/dm/threads' ? { ok: true, data: { threads: [th()] } } : { ok: true, data: { messages: [] } }
+      },
+    })
+    try {
+      at(8_000_000)
+      const loading = a.dmGroupsLoad()
       expect(await a.dmGroupsThreadMoved('7')).toBe(false)
-      expect(a.timers.length).toBe(2)
+      expect(await a.dmGroupsThreadMoved('7')).toBe(false)
+      expect(a.timers.length).toBe(0) // nothing yet: the load is not done
+      open()
+      await loading
+      await new Promise((r) => setTimeout(r, 5))
+      expect(a.timers.length).toBe(1) // one read owed, at the end of the load's own window
+      expect(a.timers[0].ms).toBeGreaterThanOrEqual(30_000)
+    } finally {
+      Date.now = realNow
+    }
+  })
+  test('a sign-out or sign-in drops a read that was owed', async () => {
+    const a = load()
+    try {
+      at(9_000_000)
+      await a.dmGroupsLoad()
+      a.timers.length = 0
+      at(9_001_000)
+      await a.dmGroupsThreadMoved('7')
+      expect(a.timers.length).toBe(1)
+      a.dmGroupsReset()
+      expect(a.g.cleared).toEqual([1])
+      // a new frame after the reset owes a new read (the stamps are the new account's)
+      await a.dmGroupsThreadMoved('7')
+      expect(a.asked.filter((x) => x[0] === '/api/dm/threads').length).toBe(2) // the load, then this read at once
+      expect(readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')).toMatch(
+        /hsTagFollowsReset\(\)[^\n]*\n\s*dmGroupsReset\(\)/,
+      ) // the auth change calls it
     } finally {
       Date.now = realNow
     }

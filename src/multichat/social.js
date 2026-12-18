@@ -652,6 +652,7 @@ async function loadHsAuth() {
         if (wasAuthed !== hsAuthToken) {
           log('Auth state changed:', hsAuthToken ? 'logged in' : 'logged out')
           hsTagFollowsReset() // the tags followed shown were the other side's
+          dmGroupsReset() // so is a group-list read that was owed
           if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
           if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
           // On login, replay any whispers that failed with auth errors so the

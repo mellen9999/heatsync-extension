@@ -16,6 +16,20 @@ function getKickSidebarWidth() {
   return hostSize('kick:sidebar', 'side', el.offsetWidth, 0)
 }
 
+/**
+ * The widest the panel may be on kick: the window less kick's sidebar, less what the page needs to stay a page.
+ * It was only ever held to 300-800, whatever the window: at 900px the 340px panel covered 38% of the video, at 600px
+ * more than half, and the page grew a sideways scrollbar. The video keeps 300px, or half of what is left in a window
+ * too small for that (the same rule twitch has, getTwitchMaxChatWidth).
+ */
+function getKickMaxChatWidth() {
+  const vw = window.innerWidth || document.documentElement.clientWidth || 1280
+  const tabStrip = tabPosition === 'left' || tabPosition === 'right' ? 90 : 0
+  const sidebar = getKickSidebarWidth()
+  const floor = Math.min(300, Math.floor((vw - sidebar - tabStrip) / 2))
+  return Math.max(MIN_CHAT_WIDTH, Math.min(MAX_CHAT_WIDTH, vw - sidebar - floor - tabStrip))
+}
+
 function syncKickSidebarVar() {
   if (_hostMeasuredOff) return
   document.documentElement.style.setProperty('--hs-kick-sidebar-w', `${getKickSidebarWidth()}px`)
@@ -28,6 +42,8 @@ function applyKickChatWidth() {
   const chatroom = kickChatroom()
   if (!chatroom) return
   chatWidth = Math.min(MAX_CHAT_WIDTH, Math.max(MIN_CHAT_WIDTH, chatWidth))
+  // a window narrower than the saved width squeezes it (and gives it back when the window widens again)
+  fitChatWidth(chatPosition === 'top' || chatPosition === 'bottom' ? MAX_CHAT_WIDTH : getKickMaxChatWidth())
   document.documentElement.style.setProperty('--hs-kick-chat-width', `${chatWidth}px`)
   document.documentElement.style.setProperty('--chat-width', `${chatWidth}px`)
   syncKickSidebarVar()
@@ -110,7 +126,7 @@ function setupKickResizeHandle() {
     (e) => {
       if (!isResizing || e.pointerId !== activePointerId) return
       const delta = startX - e.clientX
-      pendingWidth = Math.min(MAX_CHAT_WIDTH, Math.max(MIN_CHAT_WIDTH, startWidth + delta))
+      pendingWidth = Math.min(getKickMaxChatWidth(), Math.max(MIN_CHAT_WIDTH, startWidth + delta))
       if (!rafId) rafId = requestAnimationFrame(applyResize)
     },
     { signal: mcSignal },
@@ -165,6 +181,9 @@ function watchKickViewportClamp() {
     if (_kickViewportClampTimer) cleanup.clearTimeout(_kickViewportClampTimer)
     _kickViewportClampTimer = cleanup.setTimeout(() => {
       _kickViewportClampTimer = null
+      try {
+        applyKickChatWidth() // a narrower window (or zoom) squeezes the panel, a wider one gives it back
+      } catch {}
       applyPlatformPositionOverrides()
       try {
         positionChatResizeHandle()

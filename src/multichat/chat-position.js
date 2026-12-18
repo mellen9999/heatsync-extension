@@ -935,7 +935,8 @@ function applyPlatformPositionOverrides() {
       watchKickMainWidth(kickMain)
       let availH, availW
       if (chatPosition === 'right') {
-        availW = Math.max(200, mainW || innerWidth - chatWidth - sidebarW)
+        // main nets out the chat in kick's wide layout; in its narrow one main is the whole window and the panel is over it
+        availW = Math.max(200, Math.min(mainW || Infinity, innerWidth - chatWidth - sidebarW))
         availH = Math.max(200, innerHeight - navH)
       } else if (chatPosition === 'left') {
         // chat panel is fixed at left:0 width:chatW — it covers the sidebar.

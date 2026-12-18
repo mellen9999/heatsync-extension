@@ -591,6 +591,9 @@
        (e.g., chat-left → empty right gutter, video clipped). */
     body.hs-kick-native-hidden:not(.hs-popout):not(.hs-chat-left):not(.hs-chat-top):not(.hs-chat-bottom):not(.hs-chat-hidden) main {
       margin-right: var(--hs-kick-chat-width, 340px) !important;
+      /* in kick's narrow layout main is as wide as the window and the margin pushed the page past it (a sideways
+         scrollbar at 900px: 1240 wide): at any width this is main's own room, so it only ever takes that overflow off */
+      max-width: calc(100vw - var(--hs-kick-chat-width, 340px) - var(--hs-kick-sidebar-w, 0px)) !important;
       transition: none !important;
     }
     /* On live tab (native chat showing), hide overlay + input but keep tabs visible */

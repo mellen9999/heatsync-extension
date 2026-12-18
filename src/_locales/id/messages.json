@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "aturan ini belum berfungsi. cek lagi yang kamu ketik"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "tidak cocok dengan apa pun sampai diperbaiki: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "beri tahu aku juga"
   },

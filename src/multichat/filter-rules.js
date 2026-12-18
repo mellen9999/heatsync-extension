@@ -8,6 +8,8 @@
 // host hands the engine in with setRegexEngine (this file stays free of imports, so it is testable as it
 // stands). Until it is set a regex rule matches nothing; the host sets it before it compiles.
 let _frEngine = null
+// The engine's sentence for the last pattern it would not run, for the editor (previewFilterRule).
+let _frRefused = null
 function setRegexEngine(m) {
   _frEngine = m
 }
@@ -18,8 +20,9 @@ const _FR_WORD_CH = /^[\p{L}\p{M}\p{N}_]/u
 function _frEscapeLiteral(p) {
   return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
-// A pattern the engine will not run is read as plain text (a case-insensitive contains), so a bad
-// pattern never loses the rule. An engine not yet in hand means no match yet, never a native run.
+// A pattern the engine will not run matches nothing until it is fixed, never a plain-text contains: a hide rule
+// read as text would stop hiding with no word said. The rule is kept as it is, and the editor shows the engine's
+// sentence on it. An engine not yet in hand means no match yet, never a native run.
 // A regex rule the engine runs reads the first 512 characters of a line, the same in every client (filter-rules.vectors.json).
 const _FR_REGEX_LINE = 512
 // Rules saved before the engine whose text the engine will not run, answered by the function they always meant (a
@@ -44,8 +47,8 @@ function _frSafeRegex(src, flags) {
   if (!e) return null
   const c = e.compileUserRegex(src, !ci)
   if (c.ok) return { test: (text) => e.testUserRegex(c.regex, text.slice(0, _FR_REGEX_LINE)) }
-  const needle = ci ? src.toLowerCase() : src
-  return { test: (text) => (ci ? text.toLowerCase() : text).includes(needle) }
+  _frRefused = c.error
+  return null
 }
 
 // Valid highlight-sound names — SFX_PRESETS in sounds.js (the player) plus
@@ -371,7 +374,7 @@ function _frCompileOne(rule) {
       break
     }
     case 'regex':
-      // User-supplied pattern: the engine reads it (or it is plain text).
+      // User-supplied pattern: the engine reads it, or it matches nothing until it is fixed.
       c.re = _frSafeRegex(val, flags)
       break
     case 'expr': {
@@ -526,12 +529,15 @@ const FR_PREVIEW_LIMIT = 200
  * @param {object} rule  a raw rule (match, action, scope…); id/enabled are forced
  * @param {Array} msgs   buffered rows, oldest first
  * @param {number} [limit]  newest chat rows to try, default FR_PREVIEW_LIMIT
- * @returns {{ ok: false } | { ok: true, hits: number, total: number }}
- *   ok:false = the rule would not compile (an expression that does not parse, an empty value)
+ * @returns {{ ok: false, problem: string | null } | { ok: true, hits: number, total: number }}
+ *   ok:false = the rule would not compile (an expression that does not parse, an empty value); problem = the
+ *   regex engine's own sentence when it is a pattern the engine will not run (the rule matches nothing until fixed)
  */
 function previewFilterRule(rule, msgs, limit = FR_PREVIEW_LIMIT) {
+  _frRefused = null
   const c = _frCompileOne({ ...rule, id: 'preview', enabled: true })
-  if (!c) return { ok: false }
+  const problem = _frRefused
+  if (!c || problem) return { ok: false, problem }
   let hits = 0
   let total = 0
   if (Array.isArray(msgs)) {

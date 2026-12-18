@@ -1316,6 +1316,7 @@ mc_set_fr_pv_bad	8367c421	29e60f60
 mc_set_fr_pv_empty	290568ac	04f393ee
 mc_set_fr_pv_n	df5b80ed	4d62ec98
 mc_set_fr_pv_none	b1258ae4	64191674
+mc_set_fr_pv_refused	3848b8cb	3e9d7bd4
 mc_set_fr_silent	63f23804	f25616ec
 mc_set_fr_sound	4555d82b	a67998bd
 mc_set_fr_sound_tip	2b1fe2cf	449ac827

@@ -163,13 +163,15 @@ test('regex: a repeated repeat answers like a regex, on a long line', () => {
   expect(run(`${grp('a|ab', '{2}')}$`, 'xabab')).toBe(true)
 })
 
-test('regex: a pattern the engine will not run is read as plain text, and an overlong one too', () => {
+test('regex: a pattern the engine will not run matches nothing until it is fixed, not even its own text, and an overlong one too', () => {
   compileFilterRules([rule({ match: { type: 'regex', value: '(a)\\1' }, action: 'hide' })])
   expect(evaluateFilterRules(makeMsg({ text: 'aa' })).hide).toBe(false)
-  expect(evaluateFilterRules(makeMsg({ text: 'see (a)\\1 here' })).hide).toBe(true)
+  expect(evaluateFilterRules(makeMsg({ text: 'see (a)\\1 here' })).hide).toBe(false)
+  compileFilterRules([rule({ match: { type: 'expr', value: 'regex:"(a)\\1" || contains:zzz' }, action: 'hide' })])
+  expect(evaluateFilterRules(makeMsg({ text: 'see (a)\\1 here' })).hide).toBe(false)
   compileFilterRules([rule({ match: { type: 'regex', value: 'a'.repeat(600) }, action: 'hide' })])
   expect(evaluateFilterRules(makeMsg({ text: 'hello world' })).hide).toBe(false)
-  expect(evaluateFilterRules(makeMsg({ text: 'a'.repeat(600) })).hide).toBe(true)
+  expect(evaluateFilterRules(makeMsg({ text: 'a'.repeat(600) })).hide).toBe(false)
 })
 
 test('regex: no engine handed in matches nothing, and never runs the pattern natively', () => {

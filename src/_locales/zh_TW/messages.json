@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "這條規則暫時還不能用。檢查一下你輸入的內容"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "修正前不會比對任何內容：$WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "也通知我"
   },

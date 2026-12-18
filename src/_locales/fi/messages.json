@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "tämä sääntö ei vielä toimi. tarkista mitä kirjoitit"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "ei osu mihinkään ennen kuin se korjataan: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "ilmoita minulle myös"
   },

@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "quy tắc này chưa chạy được. kiểm tra lại những gì bạn gõ"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "không khớp gì cho đến khi được sửa: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "báo cho tôi nữa"
   },

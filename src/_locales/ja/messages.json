@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "このルールはまだ動きません。入力を確認してください"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "修正するまで何にも一致しません: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "通知もする"
   },

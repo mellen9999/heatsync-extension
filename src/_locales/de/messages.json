@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "diese regel funktioniert noch nicht. prüf, was du getippt hast"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "trifft nichts, bis sie korrigiert ist: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "mich auch benachrichtigen"
   },

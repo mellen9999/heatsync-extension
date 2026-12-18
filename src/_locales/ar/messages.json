@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "هذه القاعدة لا تعمل بعد. راجع ما كتبته"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "لا تطابق شيئًا حتى تُصلَح: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "نبّهني أيضًا"
   },

@@ -403,6 +403,27 @@ describe('live match count', () => {
     expect(ui.frPreviewFor({ ...d, value: '  ' }, [msg('a')])).toBeNull() // nothing typed: no line at all
   })
 
+  test('a saved pattern the regex engine will not run shows the engine’s own sentence on that rule, and in its form', () => {
+    const value = '(a)\\1'
+    const why = globalThis.hsUserRegex.compileUserRegex(value, false)
+    if (why.ok) throw new Error('the engine runs it')
+    const bad = {
+      id: 'x',
+      enabled: true,
+      scope: 'all',
+      match: { type: 'regex', value, caseSensitive: false },
+      action: 'hide',
+    }
+    store.chatFilterRules = JSON.stringify([A, bad])
+    repaint()
+    const want = `matches nothing until fixed: ${why.error}`
+    expect(root.querySelector('[data-fr-problem="x"]').textContent).toBe(want)
+    expect(root.querySelector('[data-fr-problem="a"]')).toBeNull()
+    rows = [msg('aa'), msg('see (a)\\1 here')]
+    ui._handleFilterRuleAction(btn('edit', 'x'))
+    expect(root.querySelector('[data-fr-preview]').textContent).toBe(want)
+  })
+
   test('an open edit shows its count straight away', () => {
     rows = [msg('alpha one'), msg('beta'), msg('alpha two')]
     ui._handleFilterRuleAction(btn('edit', 'a'))

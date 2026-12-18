@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "הכלל עדיין לא עובד. בדוק מה הקלדת"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "לא תואם לשום דבר עד שיתוקן: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "ותתריע לי גם"
   },

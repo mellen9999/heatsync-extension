@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "यह नियम अभी काम नहीं करता। जो लिखा है उसे जाँचो"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "ठीक होने तक किसी से मेल नहीं खाता: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "मुझे भी बताओ"
   },

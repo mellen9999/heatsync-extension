@@ -232,7 +232,9 @@ function frPreviewFor(d, rows) {
     },
     rows,
   )
-  if (!res.ok) return { tone: 'bad', text: t('mc_set_fr_pv_bad') }
+  // a pattern the regex engine will not run matches nothing until fixed: say the engine's own sentence, in place
+  if (!res.ok)
+    return { tone: 'bad', text: res.problem ? t('mc_set_fr_pv_refused', [res.problem]) : t('mc_set_fr_pv_bad') }
   if (!res.total) return { tone: 'none', text: t('mc_set_fr_pv_empty') }
   if (!res.hits) return { tone: 'none', text: t('mc_set_fr_pv_none', [String(res.total)]) }
   return { tone: 'hit', text: t('mc_set_fr_pv_n', [String(res.hits), String(res.total)]) }
@@ -262,7 +264,16 @@ function _frScopeLabel(scope) {
   return ch ? ch.twitch || ch.kick || ch.id || String(scope) : String(scope)
 }
 
+// the regex engine's sentence for a saved rule it will not run (the rule matches nothing until it is fixed), or ''
+function frRuleProblem(r) {
+  var ty = r.match?.type
+  if (ty !== 'regex' && ty !== 'expr') return ''
+  var res = previewFilterRule({ scope: r.scope, match: r.match, action: r.action }, [])
+  return res.ok ? '' : res.problem || ''
+}
+
 function _renderFilterRuleRow(r) {
+  var problem = frRuleProblem(r)
   var on = !!r.enabled
   var typeLabel = frTypeLabel(r.match?.type)
   var val = r.match?.value ? escapeHtml(String(r.match.value)) : ''
@@ -349,7 +360,14 @@ function _renderFilterRuleRow(r) {
       t('mc_mr_delete'),
       'data-fr-action="delete" data-fr-id="' + id + '" title="' + t('mc_mr_delete') + '"',
     ) +
-    '</div>'
+    '</div>' +
+    (problem
+      ? '<div class="hs-mc-setting-row hs-mc-setting-note" data-fr-problem="' +
+        id +
+        '" style="color:var(--hs-danger);font-size:13px">' +
+        escapeHtml(t('mc_set_fr_pv_refused', [problem])) +
+        '</div>'
+      : '')
   )
 }
 

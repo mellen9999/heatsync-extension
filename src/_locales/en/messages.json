@@ -7242,6 +7242,14 @@
   "mc_set_fr_pv_bad": {
     "message": "this rule doesn't work yet. check what you typed"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "matches nothing until fixed: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "also notify me"
   },

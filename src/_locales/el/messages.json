@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "ο κανόνας δεν δουλεύει ακόμα. έλεγξε τι έγραψες"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "δεν ταιριάζει με τίποτα μέχρι να διορθωθεί: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "ειδοποίησέ με επίσης"
   },

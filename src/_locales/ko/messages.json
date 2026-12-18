@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "이 규칙은 아직 작동하지 않아요. 입력한 내용을 확인하세요"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "고치기 전까지 아무것도 일치하지 않음: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "알림도 받기"
   },

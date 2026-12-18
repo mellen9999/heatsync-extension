@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "这条规则暂时还用不了。检查一下你输入的内容"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "修正前不匹配任何内容：$WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "也通知我"
   },

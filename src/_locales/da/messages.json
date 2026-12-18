@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "reglen virker ikke endnu. tjek hvad du skrev"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "matcher intet, før den er rettet: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "giv mig også besked"
   },

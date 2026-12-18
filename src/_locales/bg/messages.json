@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "това правило още не работи. провери какво си написал"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "не съвпада с нищо, докато не се поправи: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "и ме уведоми"
   },

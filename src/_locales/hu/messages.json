@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "ez a szabály még nem működik. ellenőrizd, mit írtál"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "semmire sem illeszkedik, amíg ki nem javítod: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "értesíts is"
   },

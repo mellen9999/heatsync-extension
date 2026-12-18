@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "hindi pa gumagana ang patakarang ito. tingnan ang tinype mo"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "walang tinutugma hangga't hindi naaayos: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "abisuhan din ako"
   },

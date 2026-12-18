@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "это правило пока не работает. проверь, что ты написал"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "ничего не находит, пока её не исправить: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "ещё и сообщать мне"
   },

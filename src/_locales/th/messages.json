@@ -7222,6 +7222,14 @@
   "mc_set_fr_pv_bad": {
     "message": "กฎนี้ยังใช้ไม่ได้ ลองเช็กสิ่งที่พิมพ์อีกที"
   },
+  "mc_set_fr_pv_refused": {
+    "message": "ไม่ตรงกับอะไรเลยจนกว่าจะแก้ไข: $WHY$",
+    "placeholders": {
+      "why": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_set_fr_notify": {
     "message": "แจ้งฉันด้วย"
   },

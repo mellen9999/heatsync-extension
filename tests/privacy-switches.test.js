@@ -146,7 +146,9 @@ describe('what the panel says when the account is not there (the site shows one 
     expect(note(false, false)(plain)).toBeNull()
   })
   test('settings-ui asks first for every row, and the module is in the bundle before it', () => {
-    expect(SETTINGS_UI).toMatch(/function _rowsForDef\(def\) \{\n  var rows = \[\]\n  var note = acctNoteRows\(def\)/)
+    expect(SETTINGS_UI).toMatch(
+      /function _rowsForDef\(def\) \{\n {2}var rows = \[\]\n {2}var note = acctNoteRows\(def\)/,
+    )
     const build = readFileSync(join(import.meta.dir, '..', 'build.js'), 'utf8')
     expect(build.indexOf("'account-rows-ui.js'")).toBeGreaterThan(0)
     expect(build.indexOf("'account-rows-ui.js'")).toBeLessThan(build.indexOf("'settings-ui.js'"))

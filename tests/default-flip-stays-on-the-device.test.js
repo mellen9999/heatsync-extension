@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { SETTINGS, coerceSettingValue, validateSettingValue } from '../src/lib/settings-schema.js'
+import { coerceSettingValue, SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
 
 /**

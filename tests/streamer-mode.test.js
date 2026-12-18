@@ -653,9 +653,10 @@ function boot(local) {
   }
   const src = ML('main-settings.js')
   const api = run(
-    `let _settingsHydrated = false; let currentTab = 'live'
+    `let _settingsHydrated = false; let currentTab = 'live'; let _deviceOnlyKeys = null
        ${ML('streamer.js')}
        ${carve(src, 'function getSetting(')}
+       ${carve(src, 'function saveDeviceOnlySetting(')}
        ${carve(src, 'async function loadAllSettings(')}`,
     env,
     '{ streamerHidesWords, streamerSoundMuted, streamerPopupBody, streamerOn, loadAllSettings, setStreamer, streamerSet, streamerRenderMark }',

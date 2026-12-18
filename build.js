@@ -21,6 +21,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { transformSync } from 'esbuild'
 import { computeBuildStamp } from './scripts/lib/build-stamp.mjs'
+import { libExports, undefinedLibCalls } from './scripts/lib/bundle-lib-calls.mjs'
 import { chatGifsSource } from './scripts/lib/chat-gifs-bundle.mjs'
 import { rebindBgDebugLog, rebindDebugLog, unbindBgDebugLog, unbindDebugLog } from './scripts/lib/debug-log.mjs'
 import { emojiPairsSource } from './scripts/lib/emoji-pairs.mjs'
@@ -920,6 +921,20 @@ function readLib(extras = null) {
   return combined
 }
 
+// Guard for the bundles that embed the lib whole or by their own list (multichat-core.js, background.js): a lib
+// function the text calls and nothing in it defines would build, pass the tests that load the lib file by
+// themselves, and throw ReferenceError on the first line that reaches it (kickBadgeString, 12-18: every live
+// kick row dead). Fails the build, plain or minified, before the bundle is written.
+let _libExportsCache = null
+function verifyBundleLibCalls(bundleName, text) {
+  _libExportsCache ??= libExports(join(SRC_DIR, 'lib'))
+  const offenders = undefinedLibCalls(text, _libExportsCache)
+  if (offenders.length)
+    throw new Error(
+      `build: ${bundleName} calls lib functions it does not define — add the file(s) to its lib list:\n  ${offenders.join('\n  ')}`,
+    )
+}
+
 // Guard for the slim lib: if an entry's source references any top-level
 // declaration from a lib file it does NOT embed, fail loudly at build time
 // instead of shipping a runtime ReferenceError. Comment mentions count as
@@ -1463,6 +1478,7 @@ function build(browser) {
   {
     const outFile = 'multichat-core.js'
     const bundled = bundleContentScript(mcSrcPath, lib, readMultichatModules())
+    verifyBundleLibCalls(outFile, bundled)
     writeFileSync(join(outDir, outFile), bundled)
     console.log(`  Bundled ${outFile}`)
   }
@@ -1506,6 +1522,7 @@ function build(browser) {
     }
     // background.js is generated from src/background/* (BG_PARTS); the rest are hand-written (js in src/content/, html/css in chrome/).
     if (file === 'background.js') {
+      verifyBundleLibCalls(file, readBackgroundSource())
       writeFileSync(join(outDir, file), readBackgroundSource())
       continue
     }

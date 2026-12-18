@@ -1,6 +1,6 @@
 // The account frames the site sends to every socket of yours, now heard here: whisper:sent, vote:mine, you:changed,
 // mod:panel-changed. Worker half through the real service worker (frame in, what the tabs are told out); tab half
-// by lifting the shipped functions. own-name:changed is excused in ws-contract.test.js; dm:sent, dm:read and inbox:read are heard (dm-sent-and-read-elsewhere.test.js).
+// by lifting the shipped functions. own-name:changed is heard (describe below); dm:sent, dm:read and inbox:read are heard (dm-sent-and-read-elsewhere.test.js).
 import { afterEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -284,5 +284,15 @@ describe('mod:panel-changed', () => {
   test('the relay is in the bundle list before the panels that use it', () => {
     const b = readFileSync(join(import.meta.dir, '..', 'build.js'), 'utf8')
     expect(b).toContain("'mod-panel-live.js'")
+  })
+})
+
+describe('own-name:changed', () => {
+  test('reaches the tabs as one own_name_changed with none of the frame in it', async () => {
+    const sent = await got({ type: 'own-name:changed', unread: 9, hits: [{ text: '<b>x</b>' }] }, 'own_name_changed')
+    expect(sent).toEqual([{ type: 'own_name_changed' }])
+  })
+  test('the listener in the said-your-name cell is the one that asks', () => {
+    expect(src('own-name.js')).toMatch(/msg\?\.type === 'own_name_changed'/)
   })
 })

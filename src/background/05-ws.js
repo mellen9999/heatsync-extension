@@ -2344,6 +2344,12 @@ function handleWSMessage(msg) {
         broadcastToTabs({ type: 'inbox_read' })
         break
 
+      // a line that said your name (or the list being read) changed on another client: the said-your-name cell asks the
+      // server again; the frame's own fields are never used
+      case 'own-name:changed':
+        broadcastToTabs({ type: 'own_name_changed' })
+        break
+
       // A twitch whisper the server received for you. The ext also hears it from
       // eventsub; the overlay dedups on the external id, so this only fills the
       // gap when that path is down (or the overlay is on a kick/yt tab).

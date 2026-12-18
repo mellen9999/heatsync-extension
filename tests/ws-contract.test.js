@@ -99,10 +99,6 @@ const NOT_FOR_EXTENSION = new Map([
   ['reaction:removed', 'site feed reactions — no extension surface'],
   ['vote:updated', 'site feedback-board votes — no extension surface'],
   ['presence:count', 'site presence counter'],
-  [
-    'own-name:changed',
-    "site said-your-name strip and list (GET /api/own-name); the ext's mentions are local matching plus reply notifications, it never reads that list",
-  ],
   ['emote:inventory', 'site inventory page; the ext syncs over http'],
   [
     'site-settings:patch',

@@ -4,6 +4,8 @@
  * utility), ahead of the bar in the page. The first match of `nav, [class*="navbar"]` was then the whole
  * window, the panel's top was 900px and the panel 0px tall: no chat on kick at all (nightly e2e-live,
  * s7 / s13 / s21 "panel not on screen", box [1260,900,340,0]).
+ * Hours later kick's bar was a `header` 80px tall under a see-through blur layer 116px tall, also with
+ * "navbar" in its class list and also ahead of the bar: the panel started 36px under the bar.
  * Runs the real updateKickTopNavHeight + setupKickTopNavObserver from src/multichat/kick-host.js with the
  * real top-bar finder from src/multichat/chat-position.js.
  */
@@ -56,7 +58,7 @@ function kick(html, boxes) {
   )(
     win.document,
     900,
-    () => ({ display: 'flex' }),
+    (e) => e.style,
     RO,
     (_name, sel) => win.document.querySelector(sel),
     { trackObserver() {} },
@@ -107,4 +109,18 @@ test('the top is never more than half the window, whatever the page holds', () =
   })
   k.setupKickTopNavObserver()
   expect(k.top()).toBe('60px')
+})
+
+// kick's markup later on 12-17: the page wrapper, a see-through blur layer over the bar, the bar (a header now)
+const KICK_1217B =
+  '<div id="wrap" class="group/main flex h-xvh flex-col has-[[data-mobile-navbar]]:[--has-mobile-navbar:1]">' +
+  '<div id="blur" class="pointer-events-none progressive-blur fixed inset-x-0 top-0 z-navbar" style="pointer-events:none"></div>' +
+  '<header id="real" class="fixed inset-x-0 top-0 z-[402] grid h-(--navbar-height)"></header></div>'
+const BOXES_1217B = { wrap: { top: 0, height: 900 }, blur: { top: 0, height: 116 }, real: { top: 0, height: 80 } }
+
+test("kick's blur layer over the bar is not the bar: the panel starts at the bar's 80px, and the bar is the one watched", () => {
+  const k = kick(KICK_1217B, BOXES_1217B)
+  k.setupKickTopNavObserver()
+  expect(k.top()).toBe('80px')
+  expect(k.watched).toEqual(['real'])
 })

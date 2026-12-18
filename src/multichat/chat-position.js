@@ -193,11 +193,17 @@ function hostTopBarBottom(sel) {
   const bar = hostTopBar(sel)
   return bar ? Math.round(bar.getBoundingClientRect().bottom) : 0
 }
-/** The host's top bar itself, by the same rule (drawn, at the top, ending in the top half), or null. */
+/**
+ * The host's top bar itself, by the same rule (drawn, at the top, ending in the top half), or null.
+ * A layer no click lands on is not a bar: kick lays a see-through blur over its bar, 36px taller
+ * and ahead of it in the page, and reading that one started the panel 36px under the bar.
+ */
 function hostTopBar(sel) {
   for (const e of document.querySelectorAll(sel)) {
     const r = e.getBoundingClientRect()
-    if (r.height > 0 && r.top < 1 && r.bottom <= innerHeight / 2) return e
+    if (r.height <= 0 || r.top >= 1 || r.bottom > innerHeight / 2) continue
+    const s = getComputedStyle(e)
+    if (s.pointerEvents !== 'none' && s.visibility !== 'hidden') return e
   }
   return null
 }

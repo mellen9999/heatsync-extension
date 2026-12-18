@@ -25,7 +25,11 @@ function page(html, boxes) {
   win.document.body.innerHTML = html
   for (const [id, r] of Object.entries(boxes))
     win.document.getElementById(id).getBoundingClientRect = () => ({ ...r, bottom: r.top + r.height })
-  return new Function('document', 'innerHeight', `${BODY}\nreturn hostTopBarBottom`)(win.document, 900)
+  return new Function('document', 'innerHeight', 'getComputedStyle', `${BODY}\nreturn hostTopBarBottom`)(
+    win.document,
+    900,
+    (e) => e.style,
+  )
 }
 
 test('kick: the drawn bar counts, not the zero-size twin ahead of it', () => {
@@ -77,4 +81,12 @@ test('the bar still counts when a full-height box sits ahead of it', () => {
 test('kick theatre: its bar is gone, so no 60px is held back for it', () => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'chat-position.js'), 'utf8')
   expect(src).toContain('const navH = theatreMode ? 0 : hostTopBarBottom(\'nav, [class*="navbar"]\') || 60')
+})
+
+test('a layer no click lands on, or a hidden one, is not the bar: the bar under it counts', () => {
+  const bar = page(
+    '<div id="blur" class="z-navbar" style="pointer-events:none"></div><div id="gone" class="navbar" style="visibility:hidden"></div><header id="real" class="h-(--navbar-height)"></header>',
+    { blur: { top: 0, height: 116 }, gone: { top: 0, height: 40 }, real: { top: 0, height: 80 } },
+  )
+  expect(bar('nav, [class*="navbar"]')).toBe(80)
 })

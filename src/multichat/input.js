@@ -6544,14 +6544,14 @@ function insertSlashCommand(c) {
   input.focus()
 }
 
-// Slash commands we own. Anything not in here falls through to the platform
-// (Twitch IRC / Kick) so /ban /timeout /mod /vip /raid /clear /slow /me etc
-// just work for users with mod perms.
+// Slash commands we own. Anything not in here is refused on its own row as an unknown
+// command: no platform parses a command out of a chat message any more, so passing
+// one through only ever posted its text. /me is the one that keeps its wire form.
 //
 // Handler return contract:
 //   true     -> consumed, do nothing else
 //   string   -> rewrite the outgoing text to this and continue normal send
-//   anything else -> not a slash command we handle, pass through unchanged
+//   anything else -> not a command we handle: refused as unknown (sendMessage)
 const SLASH_ALIASES = slashAliasMap('ext')
 
 // Twitch chat modes — set via Helix /chat/settings (setTwitchChatMode). Each maps
@@ -8213,11 +8213,11 @@ async function handleSlashCommand(text, input) {
 
   // Twitch deprecated chat commands over IRC in Feb 2023 (same deprecation
   // that broke /ban /timeout /unban /delete — those got real GQL handlers, the
-  // rest of the list never did). With no handler they fall through to a plain
-  // send, so the broadcaster's own moderation command goes out over the wire
-  // as message text. Refuse loudly instead. Twitch only: kick is a different
-  // chat server and nothing here proves its commands are dead too, so a
-  // kick-side tab keeps its existing passthrough.
+  // rest of the list never did). With no handler they are refused as unknown
+  // commands, and on a twitch tab this says the real reason: twitch removed
+  // them. Twitch only: kick is a different chat server and nothing here
+  // proves its commands are dead too, so a kick-side tab gets the plain
+  // unknown-command refusal.
   if (DEAD_TWITCH_CHAT_COMMANDS.has(cmd) && (_modCh?.twitch || (!_modCh && hostPlatform === 'twitch'))) {
     showToast(t('mc_input_cmd_twitch_removed', [cmd]) || `twitch removed /${cmd} from chat`, 'error')
     return true
@@ -8839,7 +8839,7 @@ async function sendMessage(retry) {
   // a deprecation-exempt special case we'd rather not depend on). Kick and
   // YouTube send over REST, which has no action concept: a "/me ..." literal
   // would post verbatim on Kick and is dropped on YouTube, so they get the bare
-  // body. A bare "/me" with no body falls through as ordinary text.
+  // body. A bare "/me" with no body was refused above, with its usage line.
   const meMatch = text.match(/^\/me\s+(\S[\s\S]*)$/i)
   const restText = meMatch ? meMatch[1].trim() : text
   const twitchText = meMatch ? `\x01ACTION ${restText}\x01` : text

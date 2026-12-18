@@ -496,6 +496,7 @@ function hsCatchUpPanel() {
 
 function hsWhispersGap() {
   whisperDmsLoaded = false
+  whisperServerLoaded = false
   if (currentTab === 'whispers') renderWhispersTab()
 }
 
@@ -872,6 +873,15 @@ function renderWhispersTab() {
         whisperDmsLoaded = false
         log('[whispers] dm list fetch failed:', e?.message || e)
       })
+  }
+
+  // What the server kept while this device was closed (twitch whispers; signed out, nothing is asked)
+  if (!whisperServerLoaded && hsAuthToken) {
+    whisperServerLoaded = true
+    mergeServerWhispers().catch((e) => {
+      whisperServerLoaded = false
+      log('[whispers] server history merge failed:', e?.message || e)
+    })
   }
 
   // Mark as read — server-backed, fans out to other clients via WS.

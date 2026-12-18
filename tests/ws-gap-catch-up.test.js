@@ -85,14 +85,16 @@ describe('the panel, after a gap', () => {
         'drawn',
         'tab',
         `let whisperDmsLoaded = true
+         let whisperServerLoaded = true
          let currentTab = tab
          const renderWhispersTab = () => drawn.push('render')
          ${extractFn(src('whispers.js'), 'hsWhispersGap')}
-         return { run: hsWhispersGap, loaded: () => whisperDmsLoaded }`,
+         return { run: hsWhispersGap, loaded: () => whisperDmsLoaded, serverLoaded: () => whisperServerLoaded }`,
       )(drawn, tab)
     const away = make('mentions')
     away.run()
     expect(away.loaded()).toBe(false)
+    expect(away.serverLoaded()).toBe(false) // the server's whisper history is read again too
     expect(drawn).toEqual([])
     const open = make('whispers')
     open.run()

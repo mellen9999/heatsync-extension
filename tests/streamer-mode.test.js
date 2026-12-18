@@ -306,6 +306,7 @@ describe('5 · whisper and dm words are held, who and when stay', () => {
       hsPaneTaken: () => false,
       resolveSelfColor() {},
       whisperDmsLoaded: true,
+      whisperServerLoaded: true,
       hsAuthToken: '',
       bumpSeen() {},
       whisperSaveDebounced() {},

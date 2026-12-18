@@ -13,8 +13,7 @@
 function getKickSidebarWidth() {
   const el = hsQuery('kick:sidebar', ['#sidebar-wrapper', '[class*="sidebar-collapsed-width"]'])
   if (!el) return 0
-  const w = el.offsetWidth
-  return w > 0 ? w : 0
+  return hostSize('kick:sidebar', 'side', el.offsetWidth, 0)
 }
 
 function syncKickSidebarVar() {

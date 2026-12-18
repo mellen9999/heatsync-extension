@@ -76,6 +76,7 @@ function page(pathname = '/somechannel') {
     TWITCH_TOP_NAV_HEIGHT: 50,
     _twitchTopNavH: 50,
     _hostMeasuredOff: false,
+    hostSize: (_name, _kind, v) => v,
     chatPosition: 'right',
     applyPlatformPositionOverrides() {},
     calls: [],

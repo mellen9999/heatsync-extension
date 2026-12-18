@@ -58,7 +58,7 @@ describe('youtube docks', () => {
 
   test('chat on top: the bar youtube keeps above the player is counted, since the page pushes it down under the panel', () => {
     expect(POS).toContain(
-      "chatPosition === 'top'\n          ? Math.round(document.querySelector('#masthead-container')",
+      "'yt:masthead',\n              'bar',\n              Math.round(document.querySelector('#masthead-container')",
     )
     expect(CSS).toContain('top: calc(var(--hs-chat-h, 35vh) + 5px) !important')
   })

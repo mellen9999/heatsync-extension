@@ -14,7 +14,7 @@ const fn = (name) => {
   const s = SRC.indexOf(`function ${name}(`)
   return SRC.slice(s, SRC.indexOf('\n}\n', s) + 3)
 }
-const BODY = `${fn('hostTopBar')}\n${fn('hostTopBarBottom')}`
+const BODY = `${fn('hostSizeSane')}\n${fn('hostSize')}\n${fn('hostTopBar')}\n${fn('hostTopBarBottom')}`
 
 let win
 afterEach(() => win?.happyDOM.close())
@@ -25,10 +25,19 @@ function page(html, boxes) {
   win.document.body.innerHTML = html
   for (const [id, r] of Object.entries(boxes))
     win.document.getElementById(id).getBoundingClientRect = () => ({ ...r, bottom: r.top + r.height })
-  return new Function('document', 'innerHeight', 'getComputedStyle', `${BODY}\nreturn hostTopBarBottom`)(
+  return new Function(
+    'document',
+    'innerHeight',
+    'innerWidth',
+    'getComputedStyle',
+    'hsReportOnce',
+    `let theatreMode = false\n${BODY}\nreturn hostTopBarBottom`,
+  )(
     win.document,
     900,
+    1600,
     (e) => e.style,
+    () => {},
   )
 }
 

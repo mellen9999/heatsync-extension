@@ -183,7 +183,8 @@ function updateTwitchSideNavWidth() {
   if (hostPlatform !== 'twitch') return
   const nav = hsQuery('twitch:side-nav', '.side-nav')
   const w = nav?.getBoundingClientRect?.().width
-  const next = w && w > 0 ? Math.round(w) : TWITCH_SIDE_NAV_WIDTH
+  const next =
+    w && w > 0 ? hostSize('twitch:side-nav', 'side', Math.round(w), TWITCH_SIDE_NAV_WIDTH) : TWITCH_SIDE_NAV_WIDTH
   if (next === _twitchSideNavW) return
   _twitchSideNavW = next
   if (!_hostMeasuredOff) document.documentElement.style.setProperty('--hs-twitch-sidenav-w', `${next}px`)
@@ -269,7 +270,10 @@ function updateTwitchTopNavHeight() {
   if (nav) {
     const r = nav.getBoundingClientRect()
     // height>0 AND visible — theatre mode collapses to 0 via display:none
-    h = r.height > 0 && getComputedStyle(nav).display !== 'none' ? Math.round(r.height) : 0
+    h =
+      r.height > 0 && getComputedStyle(nav).display !== 'none'
+        ? hostSize('twitch:top-nav', 'bar', Math.round(r.height), TWITCH_TOP_NAV_HEIGHT)
+        : 0
   }
   if (h === _twitchTopNavH) return
   _twitchTopNavH = h

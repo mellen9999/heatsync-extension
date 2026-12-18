@@ -25,6 +25,8 @@ const KICK = read('kick-host.js')
 const SEL = /^const KICK_TOP_BAR = .*$/m.exec(KICK)?.[0] ?? ''
 const BODY = [
   SEL,
+  fn(POS, 'hostSizeSane'),
+  fn(POS, 'hostSize'),
   fn(POS, 'hostTopBar'),
   fn(POS, 'hostTopBarBottom'),
   fn(KICK, 'updateKickTopNavHeight'),
@@ -50,18 +52,22 @@ function kick(html, boxes) {
   const api = new Function(
     'document',
     'innerHeight',
+    'innerWidth',
     'getComputedStyle',
     'ResizeObserver',
     'hsQuery',
     'cleanup',
-    `const isKick = true\nlet _kickTopNavObs = null\nlet _kickTopNavH = 60\nlet _hostMeasuredOff = false\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
+    'hsReportOnce',
+    `const isKick = true\nlet theatreMode = false\nlet _kickTopNavObs = null\nlet _kickTopNavH = 60\nlet _hostMeasuredOff = false\n${BODY}\nreturn { updateKickTopNavHeight, setupKickTopNavObserver }`,
   )(
     win.document,
     900,
+    1600,
     (e) => e.style,
     RO,
     (_name, sel) => win.document.querySelector(sel),
     { trackObserver() {} },
+    () => {},
   )
   const top = () => win.document.documentElement.style.getPropertyValue('--hs-kick-topnav-h')
   return { ...api, top, watched }

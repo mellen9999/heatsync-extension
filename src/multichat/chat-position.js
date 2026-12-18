@@ -182,10 +182,37 @@ function _hsShowVolumeOsd(playerEl, video) {
   }, 800)
 }
 /**
+ * Whether a size read from the host's page is believable. The page is someone else's and moves under us
+ * (12-17: kick's page-wide wrapper read as the top bar, 900px of "bar", and the panel was 0px tall).
+ *   bar:  a top bar, at most a quarter of the window tall and 200px
+ *   side: a side rail, none (0) or at most a quarter of the window wide and 400px
+ *   col:  the page's main column, 200px up to the window's width
+ * Anything else is nonsense: the caller uses its fallback.
+ */
+function hostSizeSane(kind, v) {
+  if (!Number.isFinite(v)) return false
+  if (kind === 'bar') return v >= 0 && v <= Math.min(200, innerHeight / 4)
+  if (kind === 'side') return v >= 0 && v <= Math.min(400, innerWidth / 4)
+  return v >= 200 && v <= innerWidth
+}
+/**
+ * A size read from the host, or `fallback` when it is nonsense (hostSizeSane), with one line in the error
+ * ring naming the site and the value. Every read of a host size that feeds a layout goes through here.
+ */
+function hostSize(name, kind, v, fallback) {
+  if (hostSizeSane(kind, v)) return v
+  hsReportOnce(
+    `host-size:${name}`,
+    `[heatsync] host size refused: ${name} read ${Math.round(v)}px as a ${kind} in a ${innerWidth}x${innerHeight} window; using ${fallback}px`,
+    `host-size:${name}`,
+  )
+  return fallback
+}
+/**
  * Where the host's fixed top bar ends, so a docked player is sized into what is below it. Takes
  * the first match that is actually drawn at the top: kick keeps a zero-size twin of its bar ahead
  * of the real one, and reading that one sized the player 60px too tall, its controls under a
- * bottom-docked panel. A bar ends in the top half of the window: kick's theatre mode has a
+ * bottom-docked panel. A bar is a bar-sized thing (hostSizeSane): kick's theatre mode has a
  * full-height wrapper with "navbar" in its class list at top 0, and reading that one as the bar
  * sized the player into the 200px floor. 0 when the bar is hidden (fullscreen).
  */
@@ -194,17 +221,26 @@ function hostTopBarBottom(sel) {
   return bar ? Math.round(bar.getBoundingClientRect().bottom) : 0
 }
 /**
- * The host's top bar itself, by the same rule (drawn, at the top, ending in the top half), or null.
+ * The host's top bar itself, by the same rule (drawn, at the top, bar-sized), or null.
  * A layer no click lands on is not a bar: kick lays a see-through blur over its bar, 36px taller
  * and ahead of it in the page, and reading that one started the panel 36px under the bar.
+ * When something matched and none of it was bar-sized, that is said once in the error ring.
  */
 function hostTopBar(sel) {
+  let tooBig = null
   for (const e of document.querySelectorAll(sel)) {
     const r = e.getBoundingClientRect()
-    if (r.height <= 0 || r.top >= 1 || r.bottom > innerHeight / 2) continue
+    if (r.height <= 0 || r.top >= 1) continue
+    if (!hostSizeSane('bar', r.bottom)) {
+      tooBig = tooBig || r
+      continue
+    }
     const s = getComputedStyle(e)
     if (s.pointerEvents !== 'none' && s.visibility !== 'hidden') return e
   }
+  // theatre and fullscreen take the real bar away, and the page's own wrapper is all that matches then
+  if (tooBig && !theatreMode && !document.fullscreenElement)
+    hostSize(`top-bar:${sel.slice(0, 40)}`, 'bar', tooBig.bottom, 0)
   return null
 }
 
@@ -760,7 +796,12 @@ function applyPlatformPositionOverrides() {
       // bar's height above the player; fullscreen hides it (0px).
       const mastH =
         chatPosition === 'top'
-          ? Math.round(document.querySelector('#masthead-container')?.getBoundingClientRect().height || 0)
+          ? hostSize(
+              'yt:masthead',
+              'bar',
+              Math.round(document.querySelector('#masthead-container')?.getBoundingClientRect().height || 0),
+              56,
+            )
           : hostTopBarBottom('#masthead-container')
       let availH, availW
       if (chatPosition === 'left' || chatPosition === 'right') {
@@ -884,7 +925,7 @@ function applyPlatformPositionOverrides() {
       // stream's right side off. We never size main itself, so this can't
       // feed back into its own measurement.
       const kickMain = injected?.closest('main')
-      const mainW = kickMain ? Math.round(kickMain.getBoundingClientRect().width) : 0
+      const mainW = kickMain ? hostSize('kick:main', 'col', Math.round(kickMain.getBoundingClientRect().width), 0) : 0
       watchKickMainWidth(kickMain)
       let availH, availW
       if (chatPosition === 'right') {

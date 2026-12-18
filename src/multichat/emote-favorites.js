@@ -381,11 +381,12 @@ function hsFavMenuItems(info) {
   const e = hsFavTarget(info)
   if (!e?.url?.startsWith('https://')) return []
   const name = info.emoteName
-  if (hsIsFavorite(name, e)) return [{ label: t('mc_fav_remove'), fn: () => hsToggleFavorite(name, e) }, 'sep']
+  if (hsIsFavorite(name, e))
+    return [{ act: 'unpin', label: t('mc_fav_remove'), fn: () => hsToggleFavorite(name, e) }, 'sep']
   const add = () => {
     if (hsToggleFavorite(name, e) === 'full') showToast(t('mc_fav_full'), 'error')
   }
-  return [{ label: t('mc_fav_add'), fn: add }, 'sep']
+  return [{ act: 'pin', label: t('mc_fav_add'), fn: add }, 'sep']
 }
 
 /**

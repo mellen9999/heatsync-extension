@@ -1991,16 +1991,19 @@ function initInput() {
     // inventory emote this menu is where 'block' (keeps the set) lives.
     if (state === 'blocked') {
       items.push({
+        act: 'unblock',
         label: t('mc_input_unblock'),
         fn: () => unblockEmote(emoteName, { hash }),
       })
     } else {
       items.push({
+        act: 'block_emote',
         label: t('content_card_block'),
         fn: () => blockEmote(emoteName, emoteUrl, source, { hash }),
       })
       if (state === 'owned' && inventoryEmotes.has(emoteName)) {
         items.push({
+          act: 'edit',
           label: t('hsbtn_rename'),
           fn: async () => {
             const next = await emoteRenamePrompt(emoteName)
@@ -2014,6 +2017,7 @@ function initInput() {
         })
       } else if (state === 'unadded' || state === 'global' || state === 'channel') {
         items.push({
+          act: 'bookmark',
           label: t('btn_ctx_add_inventory'),
           fn: () => addEmoteToInventory(emoteName, emoteUrl, source, targetEl),
         })
@@ -2023,6 +2027,7 @@ function initInput() {
     // the page /emotes/:hash serves: a 64-hex hash only, anything else never persisted (the site's emote menu, same rule)
     if (hash && /^[a-f0-9]{64}$/.test(hash)) {
       items.push({
+        act: 'open',
         label: t('mc_input_emote_page'),
         fn: () => window.open(`https://heatsync.org/search/emotes/${hash}`, '_blank', 'noopener,noreferrer'),
       })
@@ -2030,24 +2035,28 @@ function initInput() {
     let m
     if ((m = emoteUrl.match(/cdn\.7tv\.app\/emote\/([^/]+)/))) {
       items.push({
+        act: 'open',
         label: t('mc_input_open_on', ['7TV']),
         fn: () => window.open(`https://7tv.app/emotes/${m[1]}`, '_blank', 'noopener,noreferrer'),
       })
     } else if ((m = emoteUrl.match(/cdn\.betterttv\.net\/emote\/([^/]+)/))) {
       items.push({
+        act: 'open',
         label: t('mc_input_open_on', ['BTTV']),
         fn: () => window.open(`https://betterttv.com/emotes/${m[1]}`, '_blank', 'noopener,noreferrer'),
       })
     } else if ((m = emoteUrl.match(/cdn\.frankerfacez\.com\/emote\/(\d+)/))) {
       items.push({
+        act: 'open',
         label: t('mc_input_open_on', ['FFZ']),
         fn: () => window.open(`https://www.frankerfacez.com/emoticon/${m[1]}`, '_blank', 'noopener,noreferrer'),
       })
     }
     items.push(
-      { label: t('mc_input_view_image'), fn: () => window.open(hi, '_blank', 'noopener,noreferrer') },
+      { act: 'open', label: t('mc_input_view_image'), fn: () => window.open(hi, '_blank', 'noopener,noreferrer') },
       'sep',
       {
+        act: 'copy_name',
         label: t('mc_input_copy_emote_name'),
         fn: () => {
           try {
@@ -2059,6 +2068,7 @@ function initInput() {
         },
       },
       {
+        act: 'copy_link',
         label: t('mc_input_copy_image_url'),
         fn: () => {
           try {

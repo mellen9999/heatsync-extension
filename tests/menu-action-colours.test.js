@@ -32,10 +32,11 @@ const port = (() => {
 /** the body of a top-level function, by name */
 function fnSource(file, name) {
   const src = read('src', 'multichat', file)
-  const at = src.search(new RegExp(`^(async )?function ${name}\\(`, 'm'))
-  if (at < 0) throw new Error(`${file} has no function ${name}`)
-  const end = src.indexOf('\n}\n', at)
-  return src.slice(at, end + 2)
+  // a function inside a wrapper is indented: it ends at the first closing brace of the same indent
+  const found = new RegExp(`^([ ]*)(async )?function ${name}\\(`, 'm').exec(src)
+  if (!found) throw new Error(`${file} has no function ${name}`)
+  const end = src.indexOf(`\n${found[1]}}\n`, found.index)
+  return src.slice(found.index, end + found[1].length + 2)
 }
 
 /** the object literal around position `at`: from its opening brace to the matching close */
@@ -125,6 +126,9 @@ describe('no row of the message menu is left without an action id', () => {
     ['feed-report.js', 'feedReportItem'],
     ['follow-event-hide.js', 'followEventHideMenu'],
     ['dm-delete.js', 'dmDeleteMenu'],
+    ['input.js', 'openEmoteCtxMenu'],
+    ['input.js', 'openEmojiCtxMenu'],
+    ['emote-favorites.js', 'hsFavMenuItems'],
   ]
   for (const [file, name] of BUILDERS) {
     test(`${name} (${file})`, () => {

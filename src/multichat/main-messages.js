@@ -805,10 +805,11 @@ function buildMessageDiv(m, tabId) {
   const keptHtml = m._renderedHtml != null // drawn before: its html predates what has been learned since
   let processedText = m.text ? computeMessageText(m) : ''
 
-  // Sticker for super stickers
+  // Sticker for super stickers: only an address on google's image hosts is drawn; any other leaves the row without one
   let stickerHtml = ''
-  if (m.sticker?.url) {
-    stickerHtml = ` <img src="${escapeHtml(m.sticker.url)}" alt="${escapeHtml(m.sticker.alt || 'sticker')}" loading="lazy" decoding="async" style="height:48px;vertical-align:middle;" />`
+  const stickerSrc = ytStickerSrc(m.sticker?.url)
+  if (stickerSrc) {
+    stickerHtml = ` <img src="${escapeHtml(stickerSrc)}" alt="${escapeHtml(m.sticker.alt || 'sticker')}" loading="lazy" decoding="async" style="height:48px;vertical-align:middle;" />`
   }
 
   const div = document.createElement('div')
@@ -3176,6 +3177,20 @@ function ingestGapCheck() {
     _gapHealAt = now
     irc._reassertInterest?.()
     irc._refreshFromBg?.(ch)
+  }
+}
+
+// A super sticker's image: https on a google image host only, so a hostile payload cannot point the row at a
+// tracker or another site's file. youtube sends them protocol-relative (//lh3.googleusercontent.com/...), which is
+// https here. The same rule as the site's chat (client/chat/notice-kind.js ytStickerSrc).
+const YT_STICKER_HOST = /(?:^|\.)(?:googleusercontent\.com|ggpht\.com|ytimg\.com|gstatic\.com)$/
+function ytStickerSrc(url) {
+  if (typeof url !== 'string') return ''
+  try {
+    const u = new URL(url.startsWith('//') ? `https:${url}` : url)
+    return u.protocol === 'https:' && !u.username && !u.password && YT_STICKER_HOST.test(u.hostname) ? u.href : ''
+  } catch {
+    return ''
   }
 }
 

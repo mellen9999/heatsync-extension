@@ -2317,9 +2317,9 @@
     }
   },
   "mc_mod_label_timed_out": {
-    "message": "已禁言 $SEC$ 秒",
+    "message": "已禁言 $LEN$",
     "placeholders": {
-      "sec": {
+      "len": {
         "content": "$1"
       }
     }

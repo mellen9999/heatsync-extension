@@ -833,7 +833,7 @@ async function pcHandleModAction(btn) {
         ? t('mc_mod_label_banned')
         : action === 'unban'
           ? t('mc_mod_label_unbanned')
-          : t('mc_mod_label_timed_out', [String(durationSec)])
+          : t('mc_mod_label_timed_out', [modLenWords(durationSec)])
     if (typeof showModResultToast === 'function') showModResultToast(label, login, r)
   }
   btn.disabled = action === 'delete' ? !msgId : false

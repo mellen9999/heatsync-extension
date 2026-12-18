@@ -56,7 +56,11 @@ test('a length that does not read is refused with the usage line', () => {
 
 test("each platform's own limits: twitch two weeks; kick whole minutes, a minute to a week", () => {
   expect(go('bob 4w').out.sec).toBe(1209600)
-  expect(go('bob 90s', null, 'chan').out.sec).toBe(120)
-  expect(go('bob 5s', null, 'chan').out.sec).toBe(60)
-  expect(go('bob 2w', null, 'chan').out.sec).toBe(604800)
+  // a kick-only tab passes what was typed: the kick leg clamps (and says so), see kick-leg-timeout-is-kicks-own-length
+  expect(go('bob 90s', null, 'chan').out.sec).toBe(90)
+  expect(go('bob 5s', null, 'chan').out.sec).toBe(5)
+  expect(go('bob 2w', null, 'chan').out.sec).toBe(1209600)
+  expect(timeoutSecFor('kick', 90)).toBe(120)
+  expect(timeoutSecFor('kick', 5)).toBe(60)
+  expect(timeoutSecFor('kick', 1209600)).toBe(604800)
 })

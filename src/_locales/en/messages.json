@@ -2318,9 +2318,9 @@
     }
   },
   "mc_mod_label_timed_out": {
-    "message": "timed out $SEC$s",
+    "message": "timed out $LEN$",
     "placeholders": {
-      "sec": {
+      "len": {
         "content": "$1"
       }
     }

@@ -319,6 +319,16 @@ function formatDuration(sec, tr = t) {
   return tr('mc_modlog_dur_d', [String(Math.floor(s / 86400))])
 }
 
+// A timeout's length as a person reads it: the largest unit that divides it evenly (90 → "90s", 600 → "10m",
+// 604800 → "7d"), the unit letters in the viewer's language. Never raw seconds.
+function modLenWords(sec, tr = t) {
+  const s = Math.max(1, Math.floor(sec || 0))
+  if (s % 86400 === 0) return tr('mc_modlog_dur_d', [String(s / 86400)])
+  if (s % 3600 === 0) return tr('mc_modlog_dur_h', [String(s / 3600)])
+  if (s % 60 === 0) return tr('mc_modlog_dur_m', [String(s / 60)])
+  return tr('mc_modlog_dur_s', [String(s)])
+}
+
 // One-line human summary of a log entry, for the popout row — in the viewer's
 // language. WHO did it is not in the sentence (word order differs too much to
 // splice a name into): the row shows it beside the line, see modLogBy.

@@ -892,7 +892,7 @@ async function init() {
         if ((row.dataset.msgUser || '').toLowerCase() !== targetLc || !samePlat(row)) continue
         markClearedRow(
           row,
-          msg.banDuration ? t('mc_mod_label_timed_out', [String(msg.banDuration)]) : t('mc_mod_label_banned'),
+          msg.banDuration ? t('mc_mod_label_timed_out', [modLenWords(msg.banDuration)]) : t('mc_mod_label_banned'),
         )
       }
       refoldSimulcastRows(msgsEl)

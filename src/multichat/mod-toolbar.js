@@ -705,11 +705,6 @@ try {
   globalThis.__hsDispatchMod = dispatchModAction
 } catch (_) {}
 
-// a length in the largest whole unit: 7d, 2h, 1m
-function kickLenWords(sec) {
-  return sec % 86400 === 0 ? `${sec / 86400}d` : sec % 3600 === 0 ? `${sec / 3600}h` : `${Math.round(sec / 60)}m`
-}
-
 // One consistent result toast for every surface.
 function showModResultToast(label, target, r) {
   if (r?.cancelled) return // user cancelled the confirm dialog — no result toast
@@ -720,7 +715,7 @@ function showModResultToast(label, target, r) {
       kOk = kResp?.ok
     // kick took another length than the one asked: the line says which, in the same row
     const kickNote =
-      kOk && r?.kickSec && r.kickSec !== r.sec ? ` · ${t('mc_modtoolbar_kick_limit', [kickLenWords(r.kickSec)])}` : ''
+      kOk && r?.kickSec && r.kickSec !== r.sec ? ` · ${t('mc_modtoolbar_kick_limit', [modLenWords(r.kickSec)])}` : ''
     if (tResp && kResp) {
       if (tOk && kOk) {
         showToast(t('mc_modtoolbar_result_both', [label, target]) + kickNote, 'success')
@@ -826,7 +821,7 @@ async function runModAction(id) {
     def.action === 'timeout'
       ? isYtPlatform(platform)
         ? t('mc_input_timed_out')
-        : t('mc_mod_label_timed_out', [String(def.durationSec)])
+        : t('mc_mod_label_timed_out', [modLenWords(def.durationSec)])
       : def.action === 'ban'
         ? t('mc_mod_label_banned')
         : def.action === 'unban'

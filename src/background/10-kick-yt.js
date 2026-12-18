@@ -1844,6 +1844,16 @@ function _kpHandleChatEvent(d) {
   broadcastToTabs({ type: 'kick_chat_message', data: payload })
 }
 
+// A timeout's length as a person reads it (the service worker cannot share multichat's modLenWords): the largest
+// unit that divides it evenly, the unit letters in the viewer's language.
+function bgLenWords(sec) {
+  const s = Math.max(1, Math.floor(Number(sec) || 0))
+  if (s % 86400 === 0) return bgT('mc_modlog_dur_d', [String(s / 86400)])
+  if (s % 3600 === 0) return bgT('mc_modlog_dur_h', [String(s / 3600)])
+  if (s % 60 === 0) return bgT('mc_modlog_dur_m', [String(s / 60)])
+  return bgT('mc_modlog_dur_s', [String(s)])
+}
+
 // Kick broadcasts moderation on the same chatroom channel as chat. Mirror
 // Twitch's CLEARCHAT/CLEARMSG so bans/timeouts/deletes by the streamer or ANY
 // mod reflect in the ext (dim the offender's messages + a system line), not just
@@ -1862,7 +1872,9 @@ function bgKickMark(ev) {
   const targetLc = typeof ev.targetUser === 'string' ? ev.targetUser.toLowerCase() : ''
   let changed = 0
   if ((action === 'ban' || action === 'timeout') && targetLc) {
-    const reason = ev.banDuration ? bgT('mc_mod_label_timed_out', [String(ev.banDuration)]) : bgT('mc_mod_label_banned')
+    const reason = ev.banDuration
+      ? bgT('mc_mod_label_timed_out', [bgLenWords(ev.banDuration)])
+      : bgT('mc_mod_label_banned')
     for (const m of buf.getAll()) {
       if (!m.cleared && (m.user || '').toLowerCase() === targetLc) {
         m.cleared = true

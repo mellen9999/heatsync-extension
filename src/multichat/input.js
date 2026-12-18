@@ -7187,7 +7187,8 @@ async function handleSlashCommand(text, input) {
         return true
       }
       const { target, reason } = a
-      const sec = timeoutSecFor(_kickModSlug && !_twitchModName ? 'kick' : 'twitch', a.sec)
+      // what was typed goes to the dispatch: the leg clamp is the one place that shortens, and it says so
+      const sec = _kickModSlug && !_twitchModName ? a.sec : timeoutSecFor('twitch', a.sec)
       const r = _hasTk
         ? await dispatchModAction({
             channel: modChannel,
@@ -7199,8 +7200,8 @@ async function handleSlashCommand(text, input) {
             fanout: true,
           })
         : null
-      if (r) showModResultToast(t('mc_mod_label_timed_out', [String(sec)]), target, r)
-      const y = await _ytModLeg('timeout', target, t('mc_mod_label_timed_out', [String(sec)]), !!r)
+      if (r) showModResultToast(t('mc_mod_label_timed_out', [modLenWords(sec)]), target, r)
+      const y = await _ytModLeg('timeout', target, t('mc_mod_label_timed_out', [modLenWords(sec)]), !!r)
       if (r?.anyOk || y?.anyOk) clearInput(input)
       return true
     }

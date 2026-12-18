@@ -73,6 +73,7 @@ describe('the panel pairs the two witnesses', () => {
     const tr = (k, a = []) => `${k}:${a.join('|')}`
     const K = new Function(
       't',
+      'modLenWords',
       'emitted',
       `class K {
          constructor() {
@@ -84,7 +85,7 @@ describe('the panel pairs the two witnesses', () => {
          ${methods}
        }
        return K`,
-    )(tr, emitted)
+    )(tr, (n) => String(n), emitted)
     const k = new K()
     const kinds = () => emitted.map(([ev, , text]) => (ev === 'message' ? `draw:${text}` : `by:${text}`))
     return { k, emitted, kinds }

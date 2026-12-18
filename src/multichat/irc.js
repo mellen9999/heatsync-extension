@@ -942,7 +942,7 @@ class IRC extends ChatClient {
               if (m.user && m.user.toLowerCase() === targetLc && !m.cleared) {
                 m.cleared = true
                 m.clearedReason = msg.banDuration
-                  ? t('mc_mod_label_timed_out', [String(msg.banDuration)])
+                  ? t('mc_mod_label_timed_out', [modLenWords(msg.banDuration)])
                   : t('mc_mod_label_banned')
               }
             }
@@ -1409,7 +1409,7 @@ class KickChat extends ChatClient {
     }
     if ((action === 'ban' || action === 'timeout') && targetLc) {
       const reason = message.banDuration
-        ? t('mc_mod_label_timed_out', [String(message.banDuration)])
+        ? t('mc_mod_label_timed_out', [modLenWords(message.banDuration)])
         : t('mc_mod_label_banned')
       for (const m of buf.getAll()) {
         if (!m.cleared && (m.user || '').toLowerCase() === targetLc) {

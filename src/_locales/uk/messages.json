@@ -2317,9 +2317,9 @@
     }
   },
   "mc_mod_label_timed_out": {
-    "message": "тайм-аут $SEC$с",
+    "message": "тайм-аут $LEN$",
     "placeholders": {
-      "sec": {
+      "len": {
         "content": "$1"
       }
     }

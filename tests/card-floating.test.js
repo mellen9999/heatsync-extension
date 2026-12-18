@@ -466,11 +466,13 @@ describe('pcHandleModAction reaches the same GQL dispatch the rest of the extens
     const calls = []
     const pcHandleModAction = new Function(
       't',
+      'modLenWords',
       'dispatchModAction',
       'showModResultToast',
       `${modActionSrc}\nreturn pcHandleModAction`,
     )(
       (k) => k,
+      (n) => String(n),
       async (args) => {
         calls.push(args)
         return { anyOk: true }
@@ -507,6 +509,7 @@ describe('pcHandleModAction reaches the same GQL dispatch the rest of the extens
     const vipCalls = []
     const pcHandleModAction = new Function(
       't',
+      'modLenWords',
       'dispatchModAction',
       'getTwitchAuthToken',
       'resolveTwitchChannelIdEx',
@@ -516,6 +519,7 @@ describe('pcHandleModAction reaches the same GQL dispatch the rest of the extens
       `${modActionSrc}\nreturn pcHandleModAction`,
     )(
       (k) => k,
+      (n) => String(n),
       async (args) => {
         dispatchCalls.push(args)
         return { anyOk: true }

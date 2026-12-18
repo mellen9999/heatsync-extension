@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "hanya mods boleh menyemat di sini"
   },
+  "mc_pin_denied_kick": {
+    "message": "di kick buat masa ini hanya pemilik saluran boleh menyemat"
+  },
   "mc_pin_retry": {
     "message": "belum ada dalam arkib — cuba lagi sebentar"
   },

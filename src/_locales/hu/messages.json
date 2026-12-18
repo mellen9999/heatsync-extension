@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "itt csak mods tűzhet ki"
   },
+  "mc_pin_denied_kick": {
+    "message": "kicken egyelőre csak a csatorna tulajdonosa tűzhet ki"
+  },
   "mc_pin_retry": {
     "message": "még nincs az archívumban — próbáld újra egy perc múlva"
   },

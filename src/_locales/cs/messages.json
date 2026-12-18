@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "připínat tu mohou jen mods"
   },
+  "mc_pin_denied_kick": {
+    "message": "na kicku zatím připíná jen majitel kanálu"
+  },
   "mc_pin_retry": {
     "message": "v archivu ještě není — zkus to za chvíli"
   },

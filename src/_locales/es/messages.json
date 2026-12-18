@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "solo los mods pueden fijar aquí"
   },
+  "mc_pin_denied_kick": {
+    "message": "en kick solo el dueño del canal puede fijar por ahora"
+  },
   "mc_pin_retry": {
     "message": "aún no está en el archivo — inténtalo en un momento"
   },

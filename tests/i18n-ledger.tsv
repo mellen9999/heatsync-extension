@@ -1152,6 +1152,7 @@ mc_ph_send_to_many	8a6b7931	7de06784
 mc_picker_favorites	ffc79a1a	8e4a42f5
 mc_pin_confirm	6f843b34	e037cadb
 mc_pin_denied	6df46e71	0610990f
+mc_pin_denied_kick	5a0f4759	c020faa1
 mc_pin_dismiss	8c114464	0e1b8e58
 mc_pin_done	536fc08f	4480746e
 mc_pin_failed	d16a31e8	28e7ecb1

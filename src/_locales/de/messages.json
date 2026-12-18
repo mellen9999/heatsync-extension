@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "nur mods können hier anheften"
   },
+  "mc_pin_denied_kick": {
+    "message": "auf kick darf vorerst nur der kanalinhaber anheften"
+  },
   "mc_pin_retry": {
     "message": "noch nicht im archiv — gleich nochmal versuchen"
   },

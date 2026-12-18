@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "burada sadece mods sabitleyebilir"
   },
+  "mc_pin_denied_kick": {
+    "message": "kick'te şimdilik yalnızca kanal sahibi sabitleyebilir"
+  },
   "mc_pin_retry": {
     "message": "henüz arşivde değil — birazdan tekrar dene"
   },

@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "só os mods podem afixar aqui"
   },
+  "mc_pin_denied_kick": {
+    "message": "no kick, para já, só o dono do canal pode afixar"
+  },
   "mc_pin_retry": {
     "message": "ainda não está no arquivo — tenta de novo daqui a pouco"
   },

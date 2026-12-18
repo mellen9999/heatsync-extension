@@ -3207,6 +3207,9 @@
   "mc_pin_denied": {
     "message": "التثبيت هنا للـ mods فقط"
   },
+  "mc_pin_denied_kick": {
+    "message": "على kick صاحب القناة فقط يمكنه التثبيت حاليًا"
+  },
   "mc_pin_retry": {
     "message": "لم تصل إلى الأرشيف بعد — حاول بعد قليل"
   },

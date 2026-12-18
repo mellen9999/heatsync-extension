@@ -3210,6 +3210,9 @@
   "mc_pin_denied": {
     "message": "only mods can pin here"
   },
+  "mc_pin_denied_kick": {
+    "message": "on kick only the channel owner can pin for now"
+  },
   "mc_pin_retry": {
     "message": "not in the archive yet — try again in a moment"
   },

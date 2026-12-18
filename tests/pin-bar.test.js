@@ -469,7 +469,7 @@ describe('pin bar wiring', () => {
   })
   test('every mc_pin key is in all 34 locales', () => {
     const keys = Object.keys(EN).filter((k) => k.startsWith('mc_pin_'))
-    expect(keys.length).toBe(11)
+    expect(keys.length).toBe(12)
     for (const loc of ['ar', 'de', 'ja', 'zh_TW', 'pt_BR', 'tl']) {
       const m = JSON.parse(read('src', '_locales', loc, 'messages.json'))
       for (const k of keys) expect(m[k]?.message).toBeTruthy()

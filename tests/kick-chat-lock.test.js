@@ -11,7 +11,9 @@ const SEND = SRC('multichat/kick-send.js')
 const WIRE = SRC('lib/kick-send-wire.js').replace(/^export\s+/gm, '')
 const NOW = 1_000_000
 
-const { kickSendAnswer } = new Function(`${WIRE}\nreturn { kickSendAnswer }`)()
+const { kickSendAnswer, explainKickSendError } = new Function(
+  `${WIRE}\nreturn { kickSendAnswer, explainKickSendError }`,
+)()
 const lockOf = async (status, raw) => (await kickSendAnswer({ ok: false, status, text: async () => raw })).lock ?? null
 
 // the lock and the kick sender in one scope, over a fake background
@@ -57,6 +59,51 @@ describe('the wire names a lasting reason', () => {
     expect(await lockOf(503, '{"message":"Service unavailable"}')).toBeNull()
     expect(await lockOf(403, '{"message":"abandoned"}')).toBeNull()
     expect(await lockOf(429, '{"message":"Too many requests"}')).toBeNull()
+  })
+})
+
+describe('the real shapes: a code in capitals, or a sentence, in any of the three places', () => {
+  const say = (word, at) => JSON.stringify(at === 'status' ? { status: { message: word } } : { [at]: word })
+  const SHAPES = {
+    banned: ['USER_BANNED_ERROR', 'BANNED_ERROR', 'You have been banned from this channel.', 'banned-from-chatroom'],
+    followers_only: ['FOLLOWERS_ONLY_ERROR', 'CHATROOM_FOLLOWERS_ONLY', 'This chatroom is in followers-only mode'],
+    subs_only: ['SUBSCRIBERS_ONLY_ERROR', 'SUBSCRIBER_ONLY_CHATROOM', 'Subscribers only chatroom'],
+  }
+  for (const [lock, words] of Object.entries(SHAPES))
+    test(`${lock}, under message, status.message and error`, async () => {
+      for (const w of words)
+        for (const at of ['message', 'status', 'error']) expect(await lockOf(403, say(w, at))).toBe(lock)
+    })
+  test('not a lock on you: a banned word in your line, a sub-only emote, slow mode, a duplicate, "abandoned"', async () => {
+    for (const w of [
+      'Your message contains a banned word',
+      'BANNED_WORD_ERROR',
+      'BLOCKED_TERM_ERROR',
+      'message contains a banned phrase',
+      'links are banned in this chat',
+      'SUBSCRIBERS_ONLY_EMOTE_ERROR',
+      'This emote is for subscribers only',
+      'SLOW_MODE_ERROR',
+      'DUPLICATE_MESSAGE_ERROR',
+      'abandoned',
+    ])
+      for (const at of ['message', 'status', 'error']) expect(await lockOf(400, say(w, at))).toBeNull()
+  })
+  test('the toast and the box read the same: a refusal that says banned in the toast is a lock, and the other way', async () => {
+    const cases = [
+      ...Object.values(SHAPES).flat(),
+      'Your message contains a banned word',
+      'SUBSCRIBERS_ONLY_EMOTE_ERROR',
+      'SLOW_MODE_ERROR',
+    ]
+    for (const w of cases) {
+      const raw = say(w, 'status')
+      const toast = explainKickSendError(403, raw)
+      const lock = await lockOf(403, raw)
+      expect(toast.includes('banned from this channel')).toBe(lock === 'banned')
+      expect(toast.startsWith('followers-only')).toBe(lock === 'followers_only')
+      expect(toast.startsWith('subscribers-only')).toBe(lock === 'subs_only')
+    }
   })
 })
 

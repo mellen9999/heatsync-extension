@@ -147,19 +147,43 @@ function kickSaid(raw) {
   return typeof m === 'string' ? m.replace(/\s+/g, ' ').trim().slice(0, 80) : ''
 }
 
-// a refusal that names a lasting reason you cannot chat there (the composer's lock reads it): banned, or a
-// followers-only / subscribers-only room. Whole words only, so a word that merely contains "ban" is no lock.
-// Its own field, never `code`: the retry logic keys off `code` and must not depend on copy.
-function kickLockCode(raw) {
+// kick's own words for a refusal, one lowercase line with `_` and `-` read as breaks: a code in capitals
+// (FOLLOWERS_ONLY_ERROR, the shape INVALID_EMOTE_ERROR proves kick uses) and a sentence read the same way. Looked
+// for in `message`, `status.message` and `error`.
+function kickRefusalWords(raw) {
   let body = null
   try {
     body = JSON.parse(raw)
   } catch (_) {}
-  const msg = String(body?.message || body?.status?.message || raw || '').toLowerCase()
-  if (/\bban(ned)?\b/.test(msg)) return 'banned'
-  if (/\bfollowers?\b/.test(msg) && /\bonly\b/.test(msg)) return 'followers_only'
-  if (/\bsubscri(ber|bers|ption)\b/.test(msg) && /\bonly\b/.test(msg)) return 'subs_only'
+  const said = body ? body.message || body.status?.message || body.error : raw
+  return String(typeof said === 'string' ? said : '')
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ')
+}
+
+// What a refusal says about YOU: 'banned', 'followers', 'subs', or null. The one reader for the toast
+// (explainKickSendError) and the box's lock, so they never disagree. Whole words only. Not about you, so null:
+// a banned / blocked word, term, phrase or link in your line (that is the message), an emote you may not use,
+// slow mode, a duplicate. The real shapes are unproven until a live refusal is seen.
+function kickRefusalCause(raw) {
+  const w = kickRefusalWords(raw)
+  if (
+    /\b(?:banned|blocked|prohibited|forbidden|restricted)\s+(?:words?|terms?|phrases?|links?|urls?|emotes?)\b/.test(w)
+  )
+    return null
+  if (/\b(?:words?|terms?|phrases?|links?|urls?)\b.*\b(?:banned|blocked)\b/.test(w)) return null
+  if (/\bemotes?\b/.test(w)) return null
+  if (/\b(?:banned|ban)\b/.test(w)) return 'banned'
+  if (/\bfollowers?\b/.test(w) && /\bonly\b/.test(w)) return 'followers'
+  if (/\b(?:subscribers?|subs?)\b/.test(w) && /\bonly\b/.test(w)) return 'subs'
   return null
+}
+
+// the composer's lock word, its own field on the answer, never `code`: the retry logic keys off `code` and must not
+// depend on copy
+function kickLockCode(raw) {
+  const c = kickRefusalCause(raw)
+  return c === 'followers' ? 'followers_only' : c === 'subs' ? 'subs_only' : c
 }
 
 // a chatroom that refuses links says so in its own message (link / url / hyperlink)
@@ -180,9 +204,10 @@ export function explainKickSendError(status, raw) {
     body = JSON.parse(raw)
   } catch (_) {}
   const msg = String(body?.message || body?.status?.message || raw || '').toLowerCase()
-  if (/ban/.test(msg)) return 'you are banned from this channel'
-  if (/follow/.test(msg) && /only/.test(msg)) return 'followers-only mode — follow the channel to chat'
-  if (/subscri/.test(msg) && /only/.test(msg)) return 'subscribers-only — sub to chat here'
+  const cause = kickRefusalCause(raw)
+  if (cause === 'banned') return 'you are banned from this channel'
+  if (cause === 'followers') return 'followers-only mode — follow the channel to chat'
+  if (cause === 'subs') return 'subscribers-only — sub to chat here'
   if (/slow/.test(msg)) return 'slow mode — please wait a moment'
   if (status === 429 || /rate.?limit/.test(msg)) return 'kick rate limited — wait a moment'
   if (

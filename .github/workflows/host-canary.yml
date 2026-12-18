@@ -94,6 +94,9 @@ jobs:
 
   report:
     needs: canary
+    outputs:
+      page: ${{ steps.say.outputs.page }}
+      reason: ${{ steps.say.outputs.reason }}
     # a run that was replaced by a newer one says nothing; every other end, green or red, is read
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -137,13 +140,25 @@ jobs:
         shell: bash
         run: bun scripts/canary/page.ts "${{ runner.temp }}/answers" --prev "${{ runner.temp }}/prev.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # only the scheduled run pages; the intake turns a branch other than main into a tagged line
-      # nobody answers, so a canary dispatched on a branch cannot wake anyone
+      # a red the page said, kept red: the job ends red so the run list shows it too
+      - name: end red when the canary was red
+        if: ${{ steps.say.outcome == 'failure' }}
+        run: exit 1
+
+  # only the scheduled run pages, and only for a red that is new; the intake turns a branch other
+  # than main into a tagged line nobody answers, so a canary dispatched on a branch cannot wake
+  # anyone. A job of its own so the gate is on the job (a hand dispatch, or a run replaced by a
+  # newer one, never reaches the step that holds the key)
+  alert:
+    needs: report
+    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.report.outputs.page == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
       - name: spool alert
-        if: ${{ github.event_name == 'schedule' && steps.say.outputs.page == 'true' }}
         env:
           OPS_INTAKE_KEY: ${{ secrets.OPS_INTAKE_KEY }}
-          REASON: ${{ steps.say.outputs.reason }}
+          REASON: ${{ needs.report.outputs.reason }}
           WORKFLOW: ext ${{ github.workflow }}
           RUN_ID: ${{ github.run_id }}
           ATTEMPT: ${{ github.run_attempt }}
@@ -162,8 +177,3 @@ jobs:
           else
             echo "::error::ops-intake refused the host-canary alert (HTTP $code) — check that secrets.OPS_INTAKE_KEY matches OPS_INTAKE_KEY in prod's .env"
           fi
-
-      # a red the page said, kept red: the job ends red so the run list shows it too
-      - name: end red when the canary was red
-        if: ${{ steps.say.outcome == 'failure' }}
-        run: exit 1

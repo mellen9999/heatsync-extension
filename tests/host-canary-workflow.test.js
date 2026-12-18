@@ -23,27 +23,28 @@ test('every job has a ceiling', () => {
     .split(/\njobs:\n/)[1]
     .split(/\n {2}(?=[a-z-]+:\n)/)
     .filter(Boolean)
-  expect(jobs.length).toBe(2)
+  expect(jobs.length).toBe(3)
   for (const j of jobs) expect(j).toMatch(/timeout-minutes: \d+/)
 })
 
 test("the intake's key is read in the one step that posts, and nowhere else", () => {
-  const post = yml.slice(yml.indexOf('- name: spool alert'), yml.indexOf('- name: end red'))
+  const post = yml.slice(yml.indexOf('  alert:\n'))
   expect(post).toContain('secrets.OPS_INTAKE_KEY')
   expect(yml.replace(post, '')).not.toContain('secrets.')
   expect(yml.replace(post, '')).not.toContain('OPS_INTAKE_KEY')
 })
 
 test('a hand run pages nobody; the page names the workflow and carries the sentence', () => {
-  expect(yml).toContain("github.event_name == 'schedule' && steps.say.outputs.page == 'true'")
+  expect(yml).toContain(
+    "if: ${{ !cancelled() && github.event_name == 'schedule' && needs.report.outputs.page == 'true' }}",
+  )
   expect(yml).toContain('WORKFLOW: ext ${{ github.workflow }}')
   expect(yml).toMatch(/reason: \$reason/)
 })
 
 test('the sentence reaches the shell by the environment, never pasted into the script', () => {
-  expect(yml).toContain('REASON: ${{ steps.say.outputs.reason }}')
-  for (const run of yml.match(/run: \|?\n?[^\n]*(\n {10}[^\n]*)*/g) ?? [])
-    expect(run).not.toContain('steps.say.outputs')
+  expect(yml).toContain('REASON: ${{ needs.report.outputs.reason }}')
+  for (const run of yml.match(/run: \|?\n?[^\n]*(\n {10}[^\n]*)*/g) ?? []) expect(run).not.toContain('outputs.reason')
 })
 
 test('every third-party action is pinned to a commit', () => {

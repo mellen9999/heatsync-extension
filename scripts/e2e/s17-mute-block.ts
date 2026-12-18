@@ -109,7 +109,7 @@ export async function s17MuteBlock() {
 
     const who = await pickChatter(p, p2)
     if (!who) return bad(`no chatter on screen in both pages of ${ch}`)
-    info(`${ch}: acting on ${who}`)
+    info(`${ch}: acting on one chatter`)
 
     let errBase = ((await stored()).hs_errors || []).length
     const step = async (what: string, fn: () => Promise<string[]>) => {
@@ -150,7 +150,7 @@ export async function s17MuteBlock() {
           return
         } catch (e) {
           if (n >= MENU_TRIES) throw e
-          info(`"${label}" on ${who}: try ${n} missed (${String((e as Error)?.message || e).split('\n')[0].slice(0, 80)})`)
+          info(`"${label}" on the chatter: try ${n} missed (${String((e as Error)?.message || e).split('\n')[0].slice(0, 80)})`)
           await pg.keyboard.press('Escape').catch(() => {})
         }
       }
@@ -167,7 +167,7 @@ export async function s17MuteBlock() {
         const seen: string[] = []
         for (const [pg, n] of [[p, 1], [p2, 2]] as const) {
           const r = await rows(pg, who, 'twitch')
-          seen.push(`page ${n}: ${who} has ${r.theirs} rows (${r.mutedTheirs} blanked), ${r.mutedOthers.length} others blanked, ${r.replies} replies on screen`)
+          seen.push(`page ${n}: the chatter has ${r.theirs} rows (${r.mutedTheirs} blanked), ${r.mutedOthers.length} others blanked, ${r.replies} replies on screen`)
           why.push(...check(r, n))
         }
         why.push(...(await also()))
@@ -238,8 +238,8 @@ export async function s17MuteBlock() {
       if (!(await waitPanel(p2)) || !(await rowsFlow(p2, 45_000))) return ['chat never came back after the reload']
       await sleep(4000)
       const r = await rows(p2, who, 'twitch')
-      if (r.elsewhere) info(`page 2: ${r.elsewhere} row(s) of another platform's ${who} (not the blocked account)`)
-      if (r.notices) info(`page 2: ${r.notices} system line(s) naming ${who} (a timeout or ban notice, not their chat)`)
+      if (r.elsewhere) info(`page 2: ${r.elsewhere} row(s) of another platform's chatter of the same name (not the blocked account)`)
+      if (r.notices) info(`page 2: ${r.notices} system line(s) naming the chatter (a timeout or ban notice, not their chat)`)
       return r.theirs ? [`${r.theirs} of their rows are back on screen (the block is ${(await saved('blocked_users')) ? 'still' : 'no longer'} in storage)`] : []
     })
     // their rows are gone, so there is no name left to right-click: /block toggles it back

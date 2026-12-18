@@ -360,7 +360,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
         },
         [h.x, h.y],
       )
-      info(`${name}: a right-click on ${kind} (${h.user}) opened no menu: pointer over ${seen}`)
+      info(`${name}: a right-click on ${kind} opened no menu: pointer over ${seen}`)
     }
     return h
   }
@@ -437,7 +437,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
     const site = platform || name
     const f: string[] = []
     if (m.count !== 1) f.push(`${m.count} menus open`)
-    if (m.header !== user) f.push(`header says "${m.header}", clicked on "${user}"`)
+    if (m.header !== user) f.push('the menu header is not the name that was clicked')
     const [l, t, r, b] = m.rect
     if (!(l >= 0 && t >= 0 && r <= m.vw && b <= m.vh)) f.push(`menu sticks out of the window: ${m.rect.join(',')} in ${m.vw}x${m.vh}`)
     const missing = WANT_ALWAYS.filter((alts) => !alts.some((a) => m.items.includes(a))).map((a) => a[0])
@@ -672,7 +672,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
       await sleep(200)
       name2 = await read()
     }
-    if (name2 !== c2.user && name2?.toLowerCase().replace(/^@/, '') !== c2.user) f.push(`copy name gave "${name2}", the name was "${c2.user}"`)
+    if (name2 !== c2.user && name2?.toLowerCase().replace(/^@/, '') !== c2.user) f.push('copy name gave another name than the one clicked')
     return f
   })
   await toTail()
@@ -683,7 +683,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
     const count = (u: string) =>
       p.evaluate((u: string) => [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg .hs-mc-user:not(.hs-mc-reply-user)')].filter((a) => ((a as HTMLElement).dataset.username || '').replace(/^@/, '').toLowerCase() === u).length, u)
     const before = await count(c.user)
-    if (!before) return [`no row of ${c.user} on screen to hide`]
+    if (!before) return ['no row of the chatter on screen to hide']
     // how far from the bottom the chatter's newest row sits, and how fast the chat is moving: on a
     // chat doing many lines a second the row is gone from the (capped) list by the time /unhide runs
     const depth = await p.evaluate((u: string) => {
@@ -702,7 +702,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
     const seen = await p.evaluate(() => ({ menus: document.querySelectorAll('.hs-mc-ctx').length, toasts: [...document.querySelectorAll('[class*="toast"]')].map((t) => (t.textContent || '').slice(0, 40)).filter(Boolean) }))
     const f: string[] = []
     const tHide = Date.now()
-    if (!(await gone(async () => (await count(c.user)) === 0, 10_000))) f.push(`${c.user}'s rows are still on screen 10s after hide (right after the click: ${seen.menus} menus, toasts ${JSON.stringify(seen.toasts)})`)
+    if (!(await gone(async () => (await count(c.user)) === 0, 10_000))) f.push(`the chatter's rows are still on screen 10s after hide (right after the click: ${seen.menus} menus, ${seen.toasts.length} toasts)`)
     else info(`${name}: hide took ${Date.now() - tHide}ms`)
     if ((await paneNow(p)).rows < 10) f.push('the hide emptied the pane')
     await sleep(2500)
@@ -714,10 +714,10 @@ async function site(env: any, name: string, url: string, errs: string[], second?
       const grew = (await bufferCount(p, chan)) - grew0
       // the chat added more lines than the row had room above it in the list: it is gone because it aged out, not because unhide failed
       if (depth >= 0 && grew > 0 && depth + grew >= listRows - 5) {
-        info(`${name}: too fast a chat for this step: ${c.user}'s row was ${depth} from the bottom and ${grew} lines came in over ${Math.round((Date.now() - t0Hide) / 1000)}s (list of ${listRows}): /unhide not proven`)
+        info(`${name}: too fast a chat for this step: the chatter's row was ${depth} from the bottom and ${grew} lines came in over ${Math.round((Date.now() - t0Hide) / 1000)}s (list of ${listRows}): /unhide not proven`)
         return f.length ? f : null
       }
-      f.push(`${c.user} did not come back 10s after /unhide (had ${before} rows, ${depth} from the bottom, ${grew} lines came in, list of ${listRows})`)
+      f.push(`the chatter did not come back 10s after /unhide (had ${before} rows, ${depth} from the bottom, ${grew} lines came in, list of ${listRows})`)
     }
     return f
   }, async () => ({
@@ -758,7 +758,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
         up = !!h && (await gone(async () => p.evaluate(() => !!document.querySelector('#hs-mc-messages .hs-card')), tries ? 12_000 : 4000))
       }
       if (!h) return [`the click on ${h0.user} reached no name`]
-      if (!up) return [`no card within 12s of clicking ${h.user}`]
+      if (!up) return ['no card within 12s of clicking a name']
       await sleep(i === 1 ? CARD_HOLD_MS : 3000)
       const f: string[] = []
       const card = await p.evaluate(() => {
@@ -778,10 +778,10 @@ async function site(env: any, name: string, url: string, errs: string[], second?
         }
       })
       if (card.loading) f.push('the card never got past loading')
-      if (!card.text.includes(h.user)) f.push(`the card does not show "${h.user}": ${card.text.slice(0, 80)}`)
+      if (!card.text.includes(h.user)) f.push(`the card does not show the name that was clicked (${card.text.length} characters on it)`)
       const plat = h.platform === 'yt' ? 'youtube' : h.platform
       if (!card.error && plat && !card.text.includes(plat)) f.push(`the card shows no "${plat}"`)
-      if (card.error) info(`${name}: card for ${h.user} is the no-profile one: platform not shown`)
+      if (card.error) info(`${name}: the card is the no-profile one: platform not shown`)
       if (RAW_KEY.test(card.text)) f.push(`raw text key on the card: ${card.text.match(RAW_KEY)?.[0]}`)
       if (EMPTY_WORD.test(card.text)) f.push(`"${card.text.match(EMPTY_WORD)?.[0]}" on the card`)
       if (card.avatar && !card.avatar.src.startsWith('https://')) f.push(`the card's avatar is not an https picture: ${card.avatar.src.slice(0, 50)}`)
@@ -799,7 +799,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
           card.avatar.src,
         )
         if (loads) info(`${name}: card ${i}: the avatar was still loading 3s in, and loads: ${card.avatar.src.slice(0, 60)}`)
-        else f.push(`the card's avatar does not load: ${card.avatar.src.slice(0, 80)}`)
+        else f.push(`the card's avatar does not load (${new URL(card.avatar.src).hostname})`)
       }
       if (card.broken.length) f.push(`broken picture(s): ${card.broken.join(', ')}`)
       if (!card.takeover) f.push('the active tab does not read ← back while the card is open')
@@ -889,11 +889,11 @@ async function site(env: any, name: string, url: string, errs: string[], second?
         }
       })
       const n0 = await logsRows()
-      if (view.title.toLowerCase() !== c.user) f.push(`the logs are titled "${view.title}", not "${c.user}"`)
+      if (view.title.toLowerCase() !== c.user) f.push('the logs are not titled with the chatter that was clicked')
       if (RAW_KEY.test(view.text)) f.push(`raw text key in the logs: ${view.text.match(RAW_KEY)?.[0]}`)
       if (EMPTY_WORD.test(view.text)) f.push(`"${view.text.match(EMPTY_WORD)?.[0]}" in the logs`)
       if (view.broken) f.push(`${view.broken} broken picture(s) in the logs`)
-      if (n0 === 0) info(`${name}: ${c.user}'s logs say: "${view.empty.slice(0, 60)}"`)
+      if (n0 === 0) info(`${name}: the chatter's logs are empty (${view.empty.length} characters of explanation)`)
       if (/couldn't|failed/i.test(view.empty)) f.push(`the logs failed to load: "${view.empty}"`)
       const loader = await p.evaluate(() => !!document.querySelector('#hs-mc-subpane .hs-cl-loader'))
       if (loader && n0 > 0) {

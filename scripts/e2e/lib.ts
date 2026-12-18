@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
+import { scrub, scrubDeep, noteChat } from './chat-scrub'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
 import { lastClick, panelState, watchClicks } from './click-box'
@@ -52,12 +53,15 @@ export function scenario(name: string) {
   console.log(`\n── ${name} ──`)
 }
 /** `name` when the check has one of its own; otherwise it is named by its text (the same name `badAs` fails under) */
-export function ok(msg: string, name?: string) {
+export function ok(rawMsg: string, name?: string) {
+  const msg = scrub(rawMsg)
   passes.push(`${_scenario}: ${msg}`)
   passKeys.push(norm(name ?? msg))
   console.log(`  ✓ ${msg}`)
 }
-export function bad(what: string, detail?: unknown, check?: string) {
+export function bad(rawWhat: string, rawDetail?: unknown, check?: string) {
+  const what = scrub(rawWhat)
+  const detail = scrubDeep(rawDetail)
   if (excusedByYtWall(_scenario, what, detail, !!process.env.CI)) {
     info(`skipped: youtube walled this runner (google.com/sorry), not counted: ${what}`)
     return
@@ -76,7 +80,7 @@ export function badAs(check: string, reason: string, detail?: unknown) {
   bad(`${check}: ${reason}`, detail, check)
 }
 export function info(msg: string) {
-  console.log(`    · ${msg}`)
+  console.log(`    · ${scrub(msg)}`)
 }
 
 /** the panel's box on the page this frame belongs to, null when the page does not answer in 3s */
@@ -446,8 +450,8 @@ export async function dbg(p: any): Promise<any> {
 }
 
 /** What the panel shows right now. */
-export async function panel(p: any) {
-  return p
+export async function panel(p: any): Promise<any> {
+  const look = await p
     .evaluate(() => {
       const ct = document.getElementById('hs-mc-container') as HTMLElement | null
       const r = ct?.getBoundingClientRect()
@@ -464,11 +468,17 @@ export async function panel(p: any) {
         activeTab: active?.dataset.tab || null,
         tabs: tabEls.map((t) => `${t.dataset.tab}=${(t.textContent || '').trim().slice(0, 24)}`),
         tailImgs: tail.reduce((n, r) => n + r.querySelectorAll('img').length, 0),
-        lastRowText: (tail.at(-1)?.textContent || '').trim().slice(0, 80),
+        // the newest row as a number, never its words: a run's record is public
+        seen: rows.slice(-200).map((r) => [(r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)') as HTMLElement | null)?.dataset.username || '', r.classList.contains('hs-mc-system') ? '' : r.textContent || '']),
+        lastRowSig: ((t) => [...t].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, t.length))((tail.at(-1)?.textContent || '').trim()),
         url: location.href,
       }
     })
     .catch((e: unknown) => ({ err: String(e) }))
+  // the rows seen go to the scrubber (chat-scrub.ts) and never leave in the record
+  const { seen, ...rest } = look as { seen?: [string, string][] } & Record<string, unknown>
+  if (seen) noteChat(seen)
+  return rest
 }
 
 /** Rows keep arriving: the newest row's text changes within `ms`. */
@@ -478,7 +488,7 @@ export async function rowsFlow(p: any, ms = 30_000) {
   while (Date.now() - t0 < ms) {
     await sleep(2000)
     const now = await panel(p)
-    if (now.rows && (now.lastRowText !== first.lastRowText || now.rows !== first.rows)) return true
+    if (now.rows && (now.lastRowSig !== first.lastRowSig || now.rows !== first.rows)) return true
   }
   return false
 }

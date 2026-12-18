@@ -230,7 +230,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     await sleep(8000) // rows from a few chatters
     const who = pick(await readRows(p))
     if (!who.muted || !who.blocked || !who.word) return bad(`${name}: too little chat on ${tw[0]} to pick a chatter and a word`, who)
-    info(`saving: mute one chatter, block another, hide the word "${who.word}" (${who.wordRows} rows said it)`)
+    info(`saving: mute one chatter, block another, hide one word (${who.word.length} letters, ${who.wordRows} rows said it)`)
     const now = Date.now()
     // a saved rule lives only in chrome.storage.local (chatFilterRules is a blocklist key: too big for
     // sync, every write of the synced settings record drops it — utils.js UI_SYNC_BLOCKLIST). A copy
@@ -390,9 +390,9 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     const said = rows.filter((r) => re.test(r.body))
     const hidden = said.filter((r) => !r.old)
     // rows redrawn from saved history at load are not what a hide rule was saved for here: counted, not judged
-    if (said.length > hidden.length) info(`${name}: ${said.length - hidden.length} rows saying "${who.word}" were redrawn from history at load (not judged)`)
-    if (hidden.length) bad(`${name}: the hide rule for "${who.word}" lets ${hidden.length} live rows through`, hidden.slice(0, 2).map((r) => { const at = r.body.search(re); return `…${r.body.slice(Math.max(0, at - 30), at + 40)}… (${r.body.length} long, word at ${at})` }))
-    else ok(`${name}: the hide rule still hides "${who.word}" on live rows (${rows.filter((r) => !r.old).length} live of ${rows.length} on screen)`)
+    if (said.length > hidden.length) info(`${name}: ${said.length - hidden.length} rows saying the word were redrawn from history at load (not judged)`)
+    if (hidden.length) bad(`${name}: the hide rule for the word lets ${hidden.length} live rows through`, hidden.slice(0, 2).map((r) => { const at = r.body.search(re); return `${r.body.length} long, word at ${at}` }))
+    else ok(`${name}: the hide rule still hides the word on live rows (${rows.filter((r) => !r.old).length} live of ${rows.length} on screen)`)
     if (!rows.length || !rows.some((r) => r.ts)) bad(`${name}: the timestamps setting did not take (${rows.filter((r) => r.ts).length}/${rows.length} rows show one)`)
     else ok(`${name}: the settings read back (timestamps on, ${rows.filter((r) => r.ts).length}/${rows.length} rows)`)
     if (!mutedRows.length) info('the muted chatter was not on screen after the upgrade: the mute is proved by storage only')

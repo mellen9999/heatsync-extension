@@ -597,7 +597,7 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
           }
         })
         const r = rows[at]
-        return { max, at, of: rows.length, cls: r?.className.slice(0, 60), text: (r?.textContent || '').trim().slice(0, 60), now: Date.now() }
+        return { max, at, of: rows.length, cls: r?.className.slice(0, 60), len: (r?.textContent || '').trim().length, now: Date.now() }
       })
     await pause(p)
     let top = await view(p)
@@ -726,7 +726,7 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
               ts: r.querySelector('.hs-mc-ts')?.textContent,
               key: (r as HTMLElement).dataset.msgKey,
               cls: r.className.replace(/hs-mc-msg\s*/, '').slice(0, 80),
-              text: (r.textContent || '').slice(0, 70),
+              len: (r.textContent || '').length,
             }
           return at.slice(0, 3).map((i) => ({ at: i, of: rows.length, above: one(rows[i - 1]), row: one(rows[i]), below: one(rows[i + 1]) }))
         }, backAt)

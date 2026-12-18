@@ -480,7 +480,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     const f = await p.evaluate((q: string) => {
       const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg[data-msg-key]')] as HTMLElement[]
       const stray = rows.filter((r) => !(r.textContent || '').toLowerCase().includes(q))
-      return { n: rows.length, stray: stray.length, sample: stray.slice(0, 2).map((r) => `${r.className} | ${(r.textContent || '').trim().slice(0, 100)}`) }
+      return { n: rows.length, stray: stray.length, sample: stray.slice(0, 2).map((r) => `${r.className} | ${(r.textContent || '').trim().length} long`) }
     }, rowsBefore.q)
     searchSeen.stray = f.sample
     if (!f.n) searchFails.push(`the filter "${rowsBefore.q}" left no rows`)
@@ -571,7 +571,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     // one chatter's rows all gone is a mod clearing that chatter, not the filter losing rows
     const lostBy = [...new Set((r.missingAt as number[]).map((i) => rowsBefore.by[i]))]
     searchSeen.lostBy = lostBy
-    if (r.missing && lostBy.length === 1 && lostBy[0]) info(`${name}: ${r.missing} rows of "${lostBy[0]}" left while the filter was up (cleared by a mod), not counted`)
+    if (r.missing && lostBy.length === 1 && lostBy[0]) info(`${name}: ${r.missing} rows of one chatter left while the filter was up (cleared by a mod), not counted`)
     else if (r.missing) searchFails.push(`${r.missing} of the last 30 rows did not come back (from ${lostBy.length} chatters)`)
     searchSeen.gapAfter2s = r.gap
     await sleep(6000)

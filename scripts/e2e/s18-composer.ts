@@ -251,14 +251,14 @@ async function s18Composer(plat: Plat) {
         await p.keyboard.press('Enter')
         await sleep(SETTLE_MS * 2)
         const [a, b] = [await count(p), await count(p2)]
-        info(`${hideWho}: page 1 ${a} rows, page 2 ${b} rows (had ${before2})`)
+        info(`the hidden chatter: page 1 ${a} rows, page 2 ${b} rows (had ${before2})`)
         // the rows left, by what they carry: which path drew them
         const left = a
           ? await p.evaluate((who: string) =>
               [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')]
                 .filter((r) => !r.classList.contains('hs-mc-system'))
                 .filter((r) => (r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)') as HTMLElement | null)?.dataset.username?.toLowerCase() === who)
-                .map((r) => ({ ...(r as HTMLElement).dataset, cls: r.className.slice(0, 80), t: (r.textContent || '').slice(0, 40) })),
+                .map((r) => ({ ...(r as HTMLElement).dataset, cls: r.className.slice(0, 80), len: (r.textContent || '').length })),
             hideWho)
           : []
         if (before2 && !b) {
@@ -275,7 +275,7 @@ async function s18Composer(plat: Plat) {
         await p.keyboard.press('Enter')
         await sleep(SETTLE_MS * 2)
         const [a, c] = [await count(p), await count(p2)]
-        info(`${hideWho}: page 1 ${a} rows, page 2 ${c}`)
+        info(`the hidden chatter: page 1 ${a} rows, page 2 ${c}`)
         if (!a && !c && goneFromPage2) {
           info('page 2 has none of their rows left either: nothing to bring back, not judged')
           return []

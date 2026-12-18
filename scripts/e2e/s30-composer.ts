@@ -114,7 +114,7 @@ export async function composerLeg(s: Session, plat: Plat) {
       await key(p, KEY.enter)
       await sleep(SETTLE_MS * 2)
       const [a, b] = [await count(p), await count(p2)]
-      info(`${hideWho}: page 1 ${a} rows, page 2 ${b} rows (had ${before2})`)
+      info(`the hidden chatter: page 1 ${a} rows, page 2 ${b} rows (had ${before2})`)
       return [...(a ? [`page 1 still shows ${a} of their rows`] : []), ...(before2 && !b ? ['page 2 lost them too'] : [])]
     })
     await step(`/unhide ${hideWho} on page 1: their rows are back`, async () => {
@@ -122,7 +122,7 @@ export async function composerLeg(s: Session, plat: Plat) {
       await key(p, KEY.enter)
       await sleep(SETTLE_MS * 2)
       const a = await count(p)
-      info(`${hideWho}: page 1 ${a} rows`)
+      info(`the hidden chatter: page 1 ${a} rows`)
       return a ? [] : ['none of their rows came back on page 1']
     })
   }

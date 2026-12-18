@@ -109,7 +109,7 @@ async function muteBlockLeg(s: Session) {
   await sleep(15_000) // a few rows from the same people on both pages
   const who = await pickChatter(p, p2)
   if (!who) return bad(`firefox twitch: no chatter on screen in both pages of ${ch}`)
-  info(`${ch}: acting on ${who}`)
+  info(`${ch}: acting on one chatter`)
 
   const step = stepper(s, 'firefox twitch:', async (what) => {
     await p.shot(`s30-s17-${what}-p1`)
@@ -140,7 +140,7 @@ async function muteBlockLeg(s: Session) {
     const why: string[] = []
     for (const [pg, n] of [[p, 1], [p2, 2]] as const) {
       const r = await rows(pg, who)
-      info(`page ${n}: ${who} has ${r.theirs} rows (${r.mutedTheirs} blanked), ${r.mutedOthers.length} others blanked, ${r.replies} replies on screen`)
+      info(`page ${n}: the chatter has ${r.theirs} rows (${r.mutedTheirs} blanked), ${r.mutedOthers.length} others blanked, ${r.replies} replies on screen`)
       why.push(...check(r, n))
     }
     return why

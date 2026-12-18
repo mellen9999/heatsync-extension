@@ -104,9 +104,10 @@ describe('the press', () => {
   test('with only the sandbox it needs, the video’s own fullscreen, and no referrer', () => {
     const f = press(PAGE)[0]
     const sandbox = f.getAttribute('sandbox').split(' ').sort()
-    // scripts: the player is script. same-origin: so the page is heatsync.org and may ask its own server. popups: the
-    // line that opens the clip on kick; escape: so that page is no sandboxed page
-    expect(sandbox).toEqual(['allow-popups', 'allow-popups-to-escape-sandbox', 'allow-same-origin', 'allow-scripts'])
+    // scripts: the player is script. popups: the line that opens the clip on kick; escape: so that page is no
+    // sandboxed page. never same-origin: the page is an opaque origin, with no reach to heatsync's cookies or storage
+    expect(sandbox).toEqual(['allow-popups', 'allow-popups-to-escape-sandbox', 'allow-scripts'])
+    expect(f.getAttribute('sandbox')).not.toContain('allow-same-origin')
     expect(f.getAttribute('allow')).toBe('fullscreen')
     expect(f.hasAttribute('allowfullscreen')).toBe(true)
     expect(f.getAttribute('referrerpolicy')).toBe('no-referrer')

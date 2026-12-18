@@ -216,9 +216,10 @@ function hsChannelCardHtml(card, safe) {
  * The frame of a pressed kick clip card: heatsync's own player page (the site's /embed/kick-clip), because kick
  * has no frame for a clip (player.kick.com routes a channel only) and this page plays the clip with the site's
  * hls.js. Nothing of it loads before the press: this runs from the dock, never from a row.
- *  - sandbox: allow-scripts (the player is script), allow-same-origin (so the page is heatsync.org, not an opaque
- *    origin, and may ask its own server for the clip), allow-popups + allow-popups-to-escape-sandbox (the line
- *    that opens the clip on kick, which then is no sandboxed page). No forms, no modals, no top navigation.
+ *  - sandbox: allow-scripts (the player is script), allow-popups + allow-popups-to-escape-sandbox (the line that
+ *    opens the clip on kick, which then is no sandboxed page). NOT allow-same-origin: the page runs with an opaque
+ *    origin, so it cannot reach heatsync's cookies, storage or api (it asks heatsync for nothing: the server wrote
+ *    the clip into it). No forms, no modals, no top navigation.
  *  - allow=fullscreen for the video's own button, referrerpolicy no-referrer: the page needs nothing from the host
  */
 function hsKickClipPlayerHtml(clip) {
@@ -227,7 +228,7 @@ function hsKickClipPlayerHtml(clip) {
   if (!channel || !id) return ''
   return `<div class="hs-feed-embed-container hs-feed-embed-kick-clip">
     <iframe src="https://heatsync.org/embed/kick-clip/${channel}/${id}"
-      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
       allow="fullscreen" allowfullscreen referrerpolicy="no-referrer" loading="lazy"></iframe>
   </div>`
 }

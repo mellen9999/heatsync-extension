@@ -47,8 +47,6 @@ function load({
       sendMessage: async (id, msg) => {
         sent.push({ id, type: msg.type })
         const bridge = (tabs.get(id)?.url || '').includes('#hs-bridge')
-        if (msg.type === 'youtube_bridge_ping')
-          return bridge ? { ok: true, hasInput: true, disabled: false } : undefined
         if (bridge) return bridgeAnswers
         if (watchThrows) throw new Error(watchThrows)
         return watchAnswers

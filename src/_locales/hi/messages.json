@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "उपयोग: /op <टेक्स्ट>"
   },
+  "mc_input_usage_me": {
+    "message": "उपयोग: /me <टेक्स्ट>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight के लिए twitch चैनल टैब चाहिए"
   },

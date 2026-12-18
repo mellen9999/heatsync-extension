@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "사용법: /op <텍스트>"
   },
+  "mc_input_usage_me": {
+    "message": "사용법: /me <텍스트>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight는 twitch 채널 탭이 필요해"
   },

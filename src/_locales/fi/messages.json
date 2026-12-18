@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "käyttö: /op <teksti>"
   },
+  "mc_input_usage_me": {
+    "message": "käyttö: /me <teksti>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight vaatii twitch-kanavavälilehden"
   },

@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "uso: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "uso: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight precisa de um separador de canal twitch"
   },

@@ -8621,14 +8621,16 @@ async function sendMessage(retry) {
     // through here would send "/ban x" as chat text after a cancelled confirm.
     if (result === true || (result && typeof result === 'object')) return
     if (typeof result === 'string') text = result
-    else if (/^\/[a-zA-Z]/.test(text) && !/^\/me\b/i.test(text)) {
+    else if (/^\/me\s*$/i.test(text) || (/^\/[a-zA-Z]/.test(text) && !/^\/me\s/i.test(text))) {
       // Nothing here owns this command. No platform parses one out of a
       // chat message any more (twitch stopped in Feb 2023; kick and youtube
       // never did), so passing it through only ever posted the literal text
       // — or, on twitch, bought a NOTICE from the server. Refuse it here,
       // with the same inline row every other command gets, on every
-      // platform. /me keeps its wire form below; a lone "/" or "//x" is text.
-      const reason = `${t('mc_input_unknown_command') || 'unknown command'} — /help`
+      // platform. /me keeps its wire form below (bare, its usage line); a lone "/" or "//x" is text.
+      const reason = /^\/me\s*$/i.test(text)
+        ? t('mc_input_usage_me')
+        : `${t('mc_input_unknown_command') || 'unknown command'} — /help`
       settleCmdReceipt(beginCmdReceipt(text), false, reason)
       showToast(reason, 'error')
       flashInputError(input)

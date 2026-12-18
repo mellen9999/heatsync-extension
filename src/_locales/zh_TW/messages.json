@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "用法：/op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "用法：/me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight 需要 twitch 頻道分頁"
   },

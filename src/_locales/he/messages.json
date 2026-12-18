@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "שימוש: /op <טקסט>"
   },
+  "mc_input_usage_me": {
+    "message": "שימוש: /me <טקסט>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight דורש לשונית ערוץ twitch"
   },

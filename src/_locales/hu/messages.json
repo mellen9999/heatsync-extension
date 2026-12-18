@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "használat: /op <szöveg>"
   },
+  "mc_input_usage_me": {
+    "message": "használat: /me <szöveg>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "a /highlight-hoz twitch csatornalap kell"
   },

@@ -36,7 +36,7 @@ for (const m of handlerSrc.matchAll(/\[([^\]]*)\]\.includes\(cmd\)/g)) {
 // ever runs, because it is formatted onto the wire as a CTCP ACTION.
 const modesSrc = SRC.slice(SRC.indexOf('const CHAT_MODES = {'), SRC.indexOf('const KICK_MODE_CMDS'))
 for (const m of modesSrc.matchAll(/^ {2}([a-z]+):/gm)) implemented.add(m[1])
-if (/\/me\\b/.test(SRC)) implemented.add('me')
+if (/\/me\\s/.test(SRC)) implemented.add('me')
 
 const registryNames = new Set(SLASH_REGISTRY.map((c) => c.cmd))
 const aliasNames = new Set(SLASH_REGISTRY.flatMap((c) => c.alias || []))

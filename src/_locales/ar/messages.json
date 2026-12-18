@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "الاستخدام: /op <النص>"
   },
+  "mc_input_usage_me": {
+    "message": "الاستخدام: /me <النص>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight يحتاج تبويب قناة twitch"
   },

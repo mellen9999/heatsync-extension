@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "brug: /op <tekst>"
   },
+  "mc_input_usage_me": {
+    "message": "brug: /me <tekst>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight kræver en twitch-kanalfane"
   },

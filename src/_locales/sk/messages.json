@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "použitie: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "použitie: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight potrebuje kartu kanála twitch"
   },

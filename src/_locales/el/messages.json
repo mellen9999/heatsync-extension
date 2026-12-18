@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "χρήση: /op <κείμενο>"
   },
+  "mc_input_usage_me": {
+    "message": "χρήση: /me <κείμενο>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "το /highlight θέλει καρτέλα καναλιού twitch"
   },

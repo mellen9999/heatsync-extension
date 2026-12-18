@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "uso: /op <testo>"
   },
+  "mc_input_usage_me": {
+    "message": "uso: /me <testo>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight richiede una scheda canale twitch"
   },

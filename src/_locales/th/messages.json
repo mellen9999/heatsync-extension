@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "วิธีใช้: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "วิธีใช้: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight ต้องอยู่ในแท็บช่อง twitch"
   },

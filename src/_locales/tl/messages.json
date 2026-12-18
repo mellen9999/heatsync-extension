@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "paggamit: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "paggamit: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "kailangan ng /highlight ng twitch channel tab"
   },

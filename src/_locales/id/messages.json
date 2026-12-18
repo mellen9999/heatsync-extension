@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "cara pakai: /op <teks>"
   },
+  "mc_input_usage_me": {
+    "message": "cara pakai: /me <teks>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight butuh tab channel twitch"
   },

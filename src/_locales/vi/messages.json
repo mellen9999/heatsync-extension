@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "cách dùng: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "cách dùng: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight cần một tab kênh twitch"
   },

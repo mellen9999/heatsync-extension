@@ -90,7 +90,7 @@ describe('the send path after a slash command', () => {
   test('an unknown /command is refused with a ✗ row before any platform leg, on every platform', () => {
     // the refusal sits between the dispatch and the first send-leg decision
     expect(SEND).toMatch(/settleCmdReceipt\(beginCmdReceipt\(text\), false, reason\)/)
-    expect(SEND).toMatch(/\/\^\\\/\[a-zA-Z\]\/\.test\(text\) && !\/\^\\\/me\\b\/i\.test\(text\)/)
+    expect(SEND).toMatch(/\/\^\\\/\[a-zA-Z\]\/\.test\(text\) && !\/\^\\\/me\\s\/i\.test\(text\)/)
     // and the old twitch-only pass-through is gone: no send leg reads an orphan flag
     expect(SRC).not.toMatch(/orphanSlash/)
   })

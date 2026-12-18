@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "folosire: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "folosire: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight cere un tab de canal twitch"
   },

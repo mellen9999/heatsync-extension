@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "使い方: /op <テキスト>"
   },
+  "mc_input_usage_me": {
+    "message": "使い方: /me <テキスト>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight には twitch のチャンネルタブが必要"
   },

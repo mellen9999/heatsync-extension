@@ -1831,6 +1831,9 @@
   "mc_input_usage_op": {
     "message": "використання: /op <text>"
   },
+  "mc_input_usage_me": {
+    "message": "використання: /me <text>"
+  },
   "mc_input_highlight_needs_twitch": {
     "message": "/highlight потребує вкладки каналу twitch"
   },

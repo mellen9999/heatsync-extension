@@ -18,6 +18,12 @@ function hsAuthRead(data) {
   })
 }
 
+/** a sign-in or a sign-out: what the panel holds for the side that just ended is forgotten */
+function hsAuthSideChanged() {
+  hsTagFollowsReset()
+  dmGroupsReset()
+}
+
 // A login (seen at startup or made now): what was kept on this device while signed out moves to the account.
 function hsMergeDeviceData() {
   savedLocalMerge()

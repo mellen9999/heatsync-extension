@@ -315,7 +315,7 @@ describe('a sign-in or a sign-out', () => {
     expect(b.getAttribute('aria-pressed')).toBe('true')
   })
   test('the auth change in the panel calls it, in the branch that runs on either direction', () => {
-    expect(read('multichat/social.js')).toMatch(/log\('Auth state changed:'[^\n]*\n\s*hsTagFollowsReset\(\)/)
+    expect(read('multichat/social.js')).toMatch(/log\('Auth state changed:'[^\n]*\n\s*hsAuthSideChanged\(\)/)
   })
 })
 

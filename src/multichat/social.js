@@ -651,12 +651,10 @@ async function loadHsAuth() {
         hsAuthToken = hsAuthAfter(changes)
         if (wasAuthed !== hsAuthToken) {
           log('Auth state changed:', hsAuthToken ? 'logged in' : 'logged out')
-          hsTagFollowsReset() // the tags followed shown were the other side's
-          dmGroupsReset() // so is a group-list read that was owed
+          hsAuthSideChanged() // what was held for the other side (tag follows, a group-list read owed) goes
           if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
           if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
-          // On login, replay any whispers that failed with auth errors so the
-          // user doesn't have to manually retry each one.
+          // On login, replay the whispers that failed with auth errors (no manual retry of each)
           if (!wasAuthed && hsAuthToken && typeof retryAuthFailedWhispers === 'function') {
             retryAuthFailedWhispers()
           }

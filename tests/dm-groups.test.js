@@ -356,8 +356,11 @@ describe('a thread update', () => {
       await a.dmGroupsThreadMoved('7')
       expect(a.asked.filter((x) => x[0] === '/api/dm/threads').length).toBe(2) // the load, then this read at once
       expect(readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')).toMatch(
-        /hsTagFollowsReset\(\)[^\n]*\n\s*dmGroupsReset\(\)/,
+        /hsAuthSideChanged\(\)/,
       ) // the auth change calls it
+      expect(readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'auth-state.js'), 'utf8')).toMatch(
+        /function hsAuthSideChanged\(\) \{\s*hsTagFollowsReset\(\)\s*dmGroupsReset\(\)/,
+      )
     } finally {
       Date.now = realNow
     }

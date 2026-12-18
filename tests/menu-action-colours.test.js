@@ -151,6 +151,28 @@ describe('no row of the message menu is left without an action id', () => {
   })
 })
 
+describe('the rows the map gave an id late wear it', () => {
+  const row = (file, key) => {
+    const src = read('src', 'multichat', file)
+    const at = src.lastIndexOf(`t('${key}')`) // the emoji menu comes after the emote menu, which has a row of the same words
+    expect(at, key).toBeGreaterThan(0)
+    return objectAround(src, at)
+  }
+  const ROWS = [
+    ['feed-quote.js', 'mc_feed_repost', 'repost', 'copy'],
+    ['input.js', 'mc_input_remove_from_set', 'remove_from_set', 'plain'],
+    ['input.js', 'mc_input_copy_emoji', 'copy_emoji', 'copy'],
+    ['input.js', 'mc_input_copy_emote_name', 'copy_shortcode', 'copy'],
+  ]
+  for (const [file, key, id, kind] of ROWS) {
+    test(`${key} is ${id}, a ${kind} row`, () => {
+      expect(row(file, key)).toMatch(new RegExp(`\\bact: '${id}'`))
+      expect(MAP.actions[id]).toBe(kind)
+      expect(port.HS_MENU_ACTS[id]).toBe(kind)
+    })
+  }
+})
+
 describe("the host page's own chat has the same colours on its small row menu", () => {
   const SRC = readFileSync(join(ROOT, 'src', 'content', 'content.js'), 'utf8')
   const kinds = new Function(`return ${/const MSG_MENU_KIND = (\{[^}]+\})/.exec(SRC)[1]}`)()

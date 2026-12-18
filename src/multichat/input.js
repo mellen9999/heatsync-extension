@@ -2007,7 +2007,11 @@ function initInput() {
             if (next) renameEmoteInInventory(emoteName, next)
           },
         })
-        items.push({ label: t('mc_input_remove_from_set'), fn: () => removeEmoteFromInventory(emoteName, targetEl) })
+        items.push({
+          act: 'remove_from_set',
+          label: t('mc_input_remove_from_set'),
+          fn: () => removeEmoteFromInventory(emoteName, targetEl),
+        })
       } else if (state === 'unadded' || state === 'global' || state === 'channel') {
         items.push({
           label: t('btn_ctx_add_inventory'),
@@ -2082,6 +2086,7 @@ function initInput() {
     const items = []
     if (name)
       items.push({
+        act: 'copy_shortcode',
         label: t('mc_input_copy_emote_name'),
         fn: () => {
           try {
@@ -2094,6 +2099,7 @@ function initInput() {
       })
     if (char)
       items.push({
+        act: 'copy_emoji',
         label: t('mc_input_copy_emoji'),
         fn: () => {
           try {

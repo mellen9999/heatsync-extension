@@ -15,12 +15,12 @@ const HS_MENU_ACTS = Object.fromEntries(
   Object.entries({
     reply: 'reply quote',
     mention: 'mention whisper dm',
-    copy: 'copy_name copy_message copy_link copy_thread copy_to_input share',
+    copy: 'copy_name copy_message copy_link copy_thread copy_to_input copy_emoji copy_shortcode share repost',
     open: 'profile logs filter viewer_card open',
     mod: 'timeout unban warn pin unpin blocked_terms mod_tools',
     danger: 'delete delete_message ban block report',
     plain:
-      'cancel follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark edit note',
+      'cancel follow unfollow unblock mute unmute hide_in_tab unhide_in_tab no_pings allow_pings paint_hide paint_show hide_events upvote remove_upvote bookmark remove_bookmark remove_from_set edit note',
   }).flatMap(([kind, ids]) => ids.split(' ').map((id) => [id, kind])),
 )
 

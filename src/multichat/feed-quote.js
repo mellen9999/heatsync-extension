@@ -141,7 +141,7 @@ function feedQuoteOpen(m) {
 function feedQuoteItems(m) {
   if (!feedLinkable(m)) return []
   return [
-    { label: t('mc_feed_repost'), fn: () => feedRepost(m) },
+    { act: 'repost', label: t('mc_feed_repost'), fn: () => feedRepost(m) },
     { act: 'quote', label: t('mc_feed_quote'), fn: () => feedQuoteOpen(m) },
   ]
 }

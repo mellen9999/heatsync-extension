@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "سمِّ هذه المجموعة"
+  },
+  "hsbtn_set_saved": {
+    "message": "تم حفظ المجموعة"
+  },
+  "hsbtn_set_already": {
+    "message": "محفوظة بالفعل"
+  },
+  "hsbtn_set_star": {
+    "message": "تمييز بنجمة"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "حذف؟"
   }
 }

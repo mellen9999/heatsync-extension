@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "đặt tên cho bộ này"
+  },
+  "hsbtn_set_saved": {
+    "message": "đã lưu bộ"
+  },
+  "hsbtn_set_already": {
+    "message": "đã lưu rồi"
+  },
+  "hsbtn_set_star": {
+    "message": "gắn sao"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "xóa?"
   }
 }

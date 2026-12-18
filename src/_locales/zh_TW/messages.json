@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "幫這組表情取個名字"
+  },
+  "hsbtn_set_saved": {
+    "message": "已儲存這組表情"
+  },
+  "hsbtn_set_already": {
+    "message": "已經儲存過了"
+  },
+  "hsbtn_set_star": {
+    "message": "加星號"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "刪除？"
   }
 }

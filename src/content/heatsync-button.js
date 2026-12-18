@@ -1109,6 +1109,60 @@
         border-color: var(--hs-red);
       }
 
+      /* save / star / delete on the sets list */
+      .heatsync-set-save {
+        display: flex;
+        gap: 4px;
+        padding: 2px 8px;
+      }
+      .heatsync-set-save-input {
+        flex: 1;
+        min-width: 0;
+        background: var(--hs-bg);
+        color: var(--hs-fg);
+        border: 1px solid var(--hs-fg);
+        border-radius: 0;
+        padding: 0 6px;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .heatsync-set-save-btn,
+      .heatsync-set-icon {
+        background: transparent;
+        color: var(--hs-fg);
+        border: 1px solid var(--hs-fg);
+        border-radius: 0;
+        padding: 0 6px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: lowercase;
+        flex-shrink: 0;
+        line-height: 1.4;
+      }
+      .heatsync-set-icon {
+        border-color: transparent;
+        font-size: 15px;
+      }
+      .heatsync-set-del {
+        font-size: 13px;
+      }
+      .heatsync-set-save-btn:hover,
+      .heatsync-set-icon:hover,
+      .heatsync-set-icon.on,
+      .heatsync-set-icon.confirming {
+        background: var(--hs-fg);
+        color: var(--hs-bg);
+        border-color: var(--hs-fg);
+      }
+      .heatsync-set-save-btn:disabled,
+      .heatsync-set-icon:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
       /* Removed emotes history list */
       .heatsync-history-list {
         display: flex;
@@ -3077,6 +3131,8 @@
     // Render the user's saved emote sets as a list with apply buttons.
     // Uses safe DOM construction (no innerHTML with user content).
     function renderSetsList(grid, isLoggedIn) {
+      // a redraw (a refresh from another tab, a star) must not eat a name half typed
+      const typedName = grid.querySelector('.heatsync-set-save-input')?.value || ''
       while (grid.firstChild) grid.removeChild(grid.firstChild)
 
       if (!isLoggedIn) {
@@ -3108,18 +3164,21 @@
         return
       }
 
+      // Delegate click once on the grid: the apply-button confirm flow, and save / star / delete
+      if (!grid.dataset.hsSetsDelegated) {
+        grid.dataset.hsSetsDelegated = '1'
+        grid.addEventListener('click', handleSetApplyClick)
+        grid.addEventListener('click', handleSetEditClick)
+      }
+
+      grid.appendChild(buildSetSaveRow(typedName))
+
       if (!savedSetsCache.length) {
         const empty = document.createElement('div')
         empty.className = 'heatsync-empty'
         empty.textContent = t('hsbtn_no_sets')
         grid.appendChild(empty)
         return
-      }
-
-      // Delegate click once on the grid for the apply-button confirm flow
-      if (!grid.dataset.hsSetsDelegated) {
-        grid.dataset.hsSetsDelegated = '1'
-        grid.addEventListener('click', handleSetApplyClick)
       }
 
       const list = document.createElement('div')
@@ -3144,6 +3203,25 @@
         info.appendChild(meta)
 
         item.appendChild(info)
+
+        const star = document.createElement('button')
+        star.className = `heatsync-set-icon heatsync-set-star${s.starred ? ' on' : ''}`
+        star.type = 'button'
+        star.textContent = s.starred ? '★' : '☆'
+        star.title = t('hsbtn_set_star')
+        star.setAttribute('aria-label', t('hsbtn_set_star'))
+        star.setAttribute('aria-pressed', s.starred ? 'true' : 'false')
+        star.dataset.setId = String(s.id)
+        item.appendChild(star)
+
+        const del = document.createElement('button')
+        del.className = 'heatsync-set-icon heatsync-set-del'
+        del.type = 'button'
+        del.textContent = t('mc_input_delete')
+        del.title = t('mc_input_delete')
+        del.setAttribute('aria-label', t('mc_input_delete'))
+        del.dataset.setId = String(s.id)
+        item.appendChild(del)
 
         const applyBtn = document.createElement('button')
         applyBtn.className = 'heatsync-set-apply-btn'
@@ -3200,6 +3278,122 @@
           btn.textContent = t('hsbtn_apply')
         }, 2000)
       }
+    }
+
+    // The set's name box and save button: the account's current emotes, kept as a set (the site's "save current set").
+    function buildSetSaveRow(typed) {
+      const row = document.createElement('div')
+      row.className = 'heatsync-set-save'
+      const input = document.createElement('input')
+      input.type = 'text'
+      input.className = 'heatsync-set-save-input'
+      input.maxLength = 100 // the server's own limit
+      input.autocomplete = 'off'
+      input.value = typed
+      input.placeholder = t('hsbtn_set_name_ph')
+      input.setAttribute('aria-label', t('hsbtn_set_name_ph'))
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'heatsync-set-save-btn'
+      btn.textContent = t('mc_mr_save')
+      input.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return
+        e.preventDefault()
+        e.stopPropagation()
+        btn.click()
+      })
+      row.append(input, btn)
+      return row
+    }
+
+    // a server's words are shown as text, bounded
+    function setsFail(resp) {
+      showPickerToast(String(acctErr(resp, 'hsbtn_failed') || t('hsbtn_failed')).slice(0, 120))
+    }
+
+    async function saveCurrentSet(input) {
+      const name = input.value.trim()
+      if (!name) return input.focus()
+      const resp = await browser.runtime.sendMessage({
+        type: 'api_fetch',
+        path: '/api/user/sets',
+        method: 'POST',
+        auth: true,
+        body: { name, sourceType: 'snapshot' },
+      })
+      if (!resp || resp.ok === false) return setsFail(resp)
+      input.value = ''
+      showPickerToast(t((resp.data || resp)?.alreadyExists ? 'hsbtn_set_already' : 'hsbtn_set_saved'))
+      await loadSets()
+      if (currentTab === 'sets') renderEmoteGrid()
+    }
+
+    async function toggleSetStar(setId) {
+      const resp = await browser.runtime.sendMessage({
+        type: 'api_fetch',
+        path: `/api/user/sets/${encodeURIComponent(setId)}/star`,
+        method: 'PUT',
+        auth: true,
+      })
+      if (!resp || resp.ok === false) return setsFail(resp)
+      await loadSets()
+      if (currentTab === 'sets') renderEmoteGrid()
+    }
+
+    async function deleteSavedSet(setId) {
+      const resp = await browser.runtime.sendMessage({
+        type: 'api_fetch',
+        path: `/api/user/sets/${encodeURIComponent(setId)}`,
+        method: 'DELETE',
+        auth: true,
+      })
+      if (!resp || resp.ok === false) return setsFail(resp)
+      await loadSets()
+      if (currentTab === 'sets') renderEmoteGrid()
+    }
+
+    // save / star / delete on the sets list; delete asks a second click (4s), as apply does
+    async function handleSetEditClick(e) {
+      const save = e.target.closest('.heatsync-set-save-btn')
+      if (save) {
+        e.stopPropagation()
+        if (save.disabled) return
+        save.disabled = true
+        try {
+          await saveCurrentSet(save.parentNode.querySelector('.heatsync-set-save-input'))
+        } finally {
+          save.disabled = false
+        }
+        return
+      }
+      const star = e.target.closest('.heatsync-set-star')
+      if (star) {
+        e.stopPropagation()
+        if (star.disabled) return
+        star.disabled = true
+        await toggleSetStar(star.dataset.setId)
+        star.disabled = false
+        return
+      }
+      const del = e.target.closest('.heatsync-set-del')
+      if (!del) return
+      e.stopPropagation()
+      if (del.disabled) return
+      if (!del.classList.contains('confirming')) {
+        del.classList.add('confirming')
+        del.textContent = t('hsbtn_set_delete_sure')
+        del.dataset.confirmTimer = String(
+          setTimeout(() => {
+            del.classList.remove('confirming')
+            del.textContent = t('mc_input_delete')
+          }, 4000),
+        )
+        return
+      }
+      clearTimeout(parseInt(del.dataset.confirmTimer || '0', 10))
+      del.disabled = true
+      await deleteSavedSet(del.dataset.setId)
+      del.disabled = false
     }
 
     async function loadSets() {

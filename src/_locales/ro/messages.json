@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "numește setul"
+  },
+  "hsbtn_set_saved": {
+    "message": "set salvat"
+  },
+  "hsbtn_set_already": {
+    "message": "deja salvat"
+  },
+  "hsbtn_set_star": {
+    "message": "stea"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "ștergi?"
   }
 }

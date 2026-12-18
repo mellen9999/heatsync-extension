@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "इस सेट का नाम दो"
+  },
+  "hsbtn_set_saved": {
+    "message": "सेट सेव हो गया"
+  },
+  "hsbtn_set_already": {
+    "message": "पहले से सेव है"
+  },
+  "hsbtn_set_star": {
+    "message": "स्टार"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "मिटाएँ?"
   }
 }

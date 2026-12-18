@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "nazwij zestaw"
+  },
+  "hsbtn_set_saved": {
+    "message": "zestaw zapisany"
+  },
+  "hsbtn_set_already": {
+    "message": "już zapisany"
+  },
+  "hsbtn_set_star": {
+    "message": "gwiazdka"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "usunąć?"
   }
 }

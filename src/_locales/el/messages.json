@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "όνομα για το σετ"
+  },
+  "hsbtn_set_saved": {
+    "message": "το σετ αποθηκεύτηκε"
+  },
+  "hsbtn_set_already": {
+    "message": "έχει ήδη αποθηκευτεί"
+  },
+  "hsbtn_set_star": {
+    "message": "αστέρι"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "διαγραφή;"
   }
 }

@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "セットの名前"
+  },
+  "hsbtn_set_saved": {
+    "message": "セットを保存した"
+  },
+  "hsbtn_set_already": {
+    "message": "保存済み"
+  },
+  "hsbtn_set_star": {
+    "message": "スター"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "削除する？"
   }
 }

@@ -152,7 +152,12 @@ hsbtn_rotate_chat_title	cd03e222	bf34da95
 hsbtn_search_ph	daaac9d6	a87546c3
 hsbtn_search_status	b461fe40	bbae7c0e
 hsbtn_searching	e0a8a9be	8a72718d
+hsbtn_set_already	7d253694	e37349b4
+hsbtn_set_delete_sure	cbd1c42f	7ce9c8dd
 hsbtn_set_from	8553e84e	3acdd790
+hsbtn_set_name_ph	152f6dbe	ea8b940b
+hsbtn_set_saved	f7364d58	c176cf2f
+hsbtn_set_star	d13b2f71	e490d677
 hsbtn_set_unshared	ed396e33	35a996e8
 hsbtn_share_copied	a017cfd9	c7977609
 hsbtn_share_failed	8a9bba7d	0dd0afe3

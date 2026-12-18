@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "세트 이름"
+  },
+  "hsbtn_set_saved": {
+    "message": "세트 저장됨"
+  },
+  "hsbtn_set_already": {
+    "message": "이미 저장됨"
+  },
+  "hsbtn_set_star": {
+    "message": "별표"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "삭제할까요?"
   }
 }

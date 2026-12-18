@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "название набора"
+  },
+  "hsbtn_set_saved": {
+    "message": "набор сохранён"
+  },
+  "hsbtn_set_already": {
+    "message": "уже сохранён"
+  },
+  "hsbtn_set_star": {
+    "message": "в избранное"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "удалить?"
   }
 }

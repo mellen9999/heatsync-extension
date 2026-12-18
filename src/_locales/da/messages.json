@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "giv sættet et navn"
+  },
+  "hsbtn_set_saved": {
+    "message": "sæt gemt"
+  },
+  "hsbtn_set_already": {
+    "message": "allerede gemt"
+  },
+  "hsbtn_set_star": {
+    "message": "stjernemarkér"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "slet?"
   }
 }

@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "nimeä setti"
+  },
+  "hsbtn_set_saved": {
+    "message": "setti tallennettu"
+  },
+  "hsbtn_set_already": {
+    "message": "jo tallennettu"
+  },
+  "hsbtn_set_star": {
+    "message": "tähti"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "poistetaanko?"
   }
 }

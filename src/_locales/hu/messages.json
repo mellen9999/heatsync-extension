@@ -8406,5 +8406,20 @@
         "content": "$1"
       }
     }
+  },
+  "hsbtn_set_name_ph": {
+    "message": "nevezd el a szettet"
+  },
+  "hsbtn_set_saved": {
+    "message": "szett mentve"
+  },
+  "hsbtn_set_already": {
+    "message": "már mentve"
+  },
+  "hsbtn_set_star": {
+    "message": "csillagozás"
+  },
+  "hsbtn_set_delete_sure": {
+    "message": "törlöd?"
   }
 }

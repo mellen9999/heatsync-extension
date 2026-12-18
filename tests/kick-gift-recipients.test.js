@@ -21,6 +21,12 @@ describe('gifted subs name their recipients', () => {
     const many = Array.from({ length: 11 }, (_, i) => `u${i}`)
     expect(kickSubLine(gift(many))).toBe('Big gifted 3 subs! → u0, u1, u2, u3, u4, u5, u6, u7 +3')
   })
+  test("a gift of 100 with 50 names says +92, from the frame's own count; a count that makes no sense is not trusted", () => {
+    const fifty = Array.from({ length: 50 }, (_, i) => `u${i}`)
+    expect(kickSubLine(gift(fifty, { count: 100 }))).toMatch(/u7 \+92$/)
+    for (const count of [undefined, 3, 'x', -1, 1.5, 1e9, NaN])
+      expect(kickSubLine(gift(fifty, { count }))).toMatch(/u7 \+42$/)
+  })
   test('no recipients in the frame: the line is as it was', () => {
     for (const g of [undefined, null, [], 'a,b', {}, [null, '', 5]])
       expect(kickSubLine(gift(g))).toBe('Big gifted 3 subs!')

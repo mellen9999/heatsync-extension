@@ -389,6 +389,7 @@ describe('gift names are bounded where they enter (kick tap)', () => {
       frame({ gifter_username: 'Big', gifted_usernames: Array.from({ length: 10_000 }, (_, i) => `n${i}`) }),
     )
     expect(bg.sent[0].giftees).toHaveLength(50)
+    expect(bg.sent[0].count).toBeGreaterThan(50) // the line says how many more
     expect(bg.sent[0].message.length).toBeLessThan(60)
   })
 

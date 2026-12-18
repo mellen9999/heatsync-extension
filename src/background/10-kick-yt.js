@@ -2052,6 +2052,7 @@ function _kpHandleGiftSubEvent(d) {
     username: gifter,
     gifter,
     giftees,
+    count, // the real size: giftees keeps the first 50 names, a line says how many more there are
     message: `${gifter} gifted ${count} sub${count !== 1 ? 's' : ''}!`,
   })
 }

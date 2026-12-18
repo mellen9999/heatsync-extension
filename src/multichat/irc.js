@@ -80,7 +80,9 @@ function kickSubLine(m) {
   if (m.eventType !== 'gift' || !Array.isArray(m.giftees)) return base
   const names = m.giftees.map((g) => kickNoteText(g, 50)).filter(Boolean)
   if (!names.length) return base
-  const more = names.length > 8 ? ` +${names.length - 8}` : ''
+  // the frame's own count when it has one (it carries 50 names of a 100-sub gift): "+N" is how many more got one
+  const total = Number.isInteger(m.count) && m.count > names.length && m.count <= 100000 ? m.count : names.length
+  const more = total > 8 ? ` +${total - 8}` : ''
   return `${base} → ${names.slice(0, 8).join(', ')}${more}`.trim()
 }
 

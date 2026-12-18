@@ -396,6 +396,9 @@ function shapeDmThreadMessage(f) {
     content: s(m.content, 2000).trim(),
     created_at: Number.isFinite(at) ? new Date(at).toISOString() : '',
   }
+  // the login rides along when there is one: a group row's name links the profile by it, a display name is not it
+  const login = s(m.sender_username, 60)
+  if (login) out.from_username = login
   // the refs of the line's emotes ride along; the overlay reads them for what they are (dm-refs.js dmRefsClean)
   const refs = m.emote_refs
   if (refs && typeof refs === 'object' && !Array.isArray(refs) && Object.keys(refs).length <= 64) out.emote_refs = refs

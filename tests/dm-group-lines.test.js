@@ -140,6 +140,15 @@ describe('a line in a group thread', () => {
     expect(a.g.lastWhisperKey).toBe('hsg:7')
   })
 
+  test("a live group line's name links the login, not the display name lowercased", async () => {
+    const a = rig()
+    await a.dmGroupsLoad()
+    a.handleDmThreadMessage(frame({ from_display_name: 'Bob The Great', from_username: 'bobby' }))
+    expect(a.g.whisperTimeline.at(-1)).toMatchObject({ user: 'Bob The Great', login: 'bobby' })
+    a.handleDmThreadMessage(frame({ id: '102', from_username: undefined }))
+    expect(a.g.whisperTimeline.at(-1).login).toBe('')
+  })
+
   test('a group line does not take a plain /r away from the one a "/r " draft is for', async () => {
     const a = rig()
     await a.dmGroupsLoad()

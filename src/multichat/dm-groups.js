@@ -69,7 +69,7 @@ function dmGroupRowOf(m, th) {
   const content = dmGroupText(m?.content, 2000).trim()
   if (!id || !content || !Number.isFinite(at)) return null
   const color = dmGroupText(m.sender_color ?? m.from_color, 7)
-  const sender = dmGroupText(m.sender_display_name || m.sender_username || m.from_display_name, 60)
+  const sender = dmGroupText(m.sender_display_name || m.from_display_name || m.sender_username, 60)
   const own = String(m.sender_id ?? m.from_user_id) === String(hsCurrentUserId)
   if (!own && !sender) return null
   return {
@@ -217,7 +217,7 @@ function dmGroupAimsReply(key) {
 }
 
 function dmGroupLine(data, th, unlisted = false) {
-  const row = dmGroupRowOf({ ...data, sender_id: data.from_user_id }, th)
+  const row = dmGroupRowOf({ ...data, sender_id: data.from_user_id, sender_username: data.from_username }, th)
   if (!row) return
   const key = row.key
   if (row.self) {

@@ -38,11 +38,20 @@ describe('shapeDmThreadMessage', () => {
       id: '9',
       threadId: 't1',
       from_user_id: '42',
+      from_username: 'alice',
       from_display_name: 'Alice',
       from_color: '#ff00ff',
       content: 'hi  there',
       created_at: '2026-11-10T10:00:00.000Z',
     })
+  })
+  test("the sender's login rides along, bounded, and is left out when the frame has none", () => {
+    const w = shape({ ...frame, message: { ...frame.message, sender_username: `ali\u0000ce${'x'.repeat(100)}` } })
+    expect(w.from_username).toHaveLength(60)
+    expect(w.from_username.startsWith('ali ce')).toBe(true)
+    const bare = { ...frame.message }
+    delete bare.sender_username
+    expect('from_username' in shape({ ...frame, message: bare })).toBe(false)
   })
   test('hostile fields are bounded or dropped, junk frames are null', () => {
     const w = shape({

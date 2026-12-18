@@ -13,19 +13,21 @@
  * server's relay and the archive send {name, version:'1', count}, kick's own socket
  * {type, text, count}: the sub's months ride in `count` (version is always '1'), and
  * the sub art is picked by them. Only a subscriber takes months; any other badge keeps
- * its version (a gifter's count is gifts, not a tier).
+ * its version (a gifter's count is gifts, not a tier). Kick's verified mark is no entry in the
+ * server's list but a flag beside it (`isVerified`): a true flag adds the mark once.
  * @param {any} badges
+ * @param {any} [verified]
  * @returns {string}
  */
-export function kickBadgeString(badges) {
-  if (!Array.isArray(badges)) return ''
-  return badges
-    .map((b) => {
-      const name = b?.type || b?.name || 'badge'
-      const months = name === 'subscriber' && Number.isInteger(b.count) && b.count > 0 ? b.count : 0
-      return `${name}/${months || b?.version || b?.count || '1'}`
-    })
-    .join(',')
+export function kickBadgeString(badges, verified) {
+  const list = Array.isArray(badges) ? badges : []
+  const out = list.map((b) => {
+    const name = b?.type || b?.name || 'badge'
+    const months = name === 'subscriber' && Number.isInteger(b.count) && b.count > 0 ? b.count : 0
+    return `${name}/${months || b?.version || b?.count || '1'}`
+  })
+  if (verified === true && !out.some((b) => b.startsWith('verified/'))) out.push('verified/1')
+  return out.join(',')
 }
 
 /**

@@ -4254,7 +4254,8 @@ function renderBadges(badgesStr, channel, platform) {
       // badge has no image url yet.
       const style = BADGE_STYLES[name]
       if (!style) return ''
-      const text = badgeChipText(name)
+      // kick draws its verified mark as one tick, in both modes (the shared short table spells it out for twitch)
+      const text = isKick && name === 'verified' ? '✓' : badgeChipText(name)
       if (!text) return ''
       return `<span class="hs-mc-badge" data-badge="${escapeHtml(name)}/${escapeHtml(version)}" style="background:${style.bg};color:${style.fg}" title="${escapeHtml(style.label)}">${escapeHtml(text)}</span>`
     })

@@ -299,7 +299,7 @@ function bgKickIngest(data) {
     // Extract Kick badges from the live payload (mirrors kick-chat-backfill).
     // Was hardcoded '' — so BG-buffer history replay (_refreshFromBg) dropped
     // the sub/mod badges that were present when the message arrived live.
-    badges: kickBadgeString(data.badges),
+    badges: kickBadgeString(data.badges, data.isVerified),
     channel: ch,
     time: data.timestamp || data.time || Date.now(),
     platform: 'kick',
@@ -1795,6 +1795,7 @@ function _kpHandleChatEvent(d) {
     content: ev.content || '',
     color: ev.sender?.identity?.color || '',
     badges: ev.sender?.identity?.badges || [],
+    isVerified: ev.sender?.is_verified === true,
     timestamp: ev.created_at ? Date.parse(ev.created_at) || Date.now() : Date.now(),
     id: ev.id || '',
     // Kick threads a reply via metadata.original_sender/original_message — the

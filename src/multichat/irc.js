@@ -1300,7 +1300,7 @@ class KickChat extends ChatClient {
     // Kick WS payload uses {type, text, count} per badge; some pass-through
     // paths re-shape to {name, version}. Accept BOTH so type-shape payloads
     // don't collapse to 'badge/1' (which has no BADGE_STYLES entry → blank).
-    const badgeStr = kickBadgeString(d.badges)
+    const badgeStr = kickBadgeString(d.badges, d.isVerified)
     // the line as a person wrote it (dup-bypass char and emote ticket off); the ticket stays on the row
     const wired = stripWireMarks(d.content || '')
     const msg = {

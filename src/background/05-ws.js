@@ -2320,7 +2320,7 @@ function handleWSMessage(msg) {
             const toAdd = []
             for (const data of list) {
               try {
-                const badgeStr = kickBadgeString(data.badges)
+                const badgeStr = kickBadgeString(data.badges, data.isVerified)
                 const wired = stripWireMarks(data.content || data.message || data.text || '')
                 const m = {
                   user: data.username || data.displayName || data.user || 'unknown',

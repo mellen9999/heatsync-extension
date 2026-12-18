@@ -63,6 +63,7 @@ const BRIDGED = [
   ['timestamps', 'chatTimestamps'],
   ['viMode', 'viMode'],
   ['whisperToast', 'whisperToast'],
+  ['wysiwygEnabled', 'emoteWysiwyg'],
   ['zebra', 'alternatingLines'],
 ]
 // values the wire carries for the types whose options are not a short list
@@ -109,7 +110,6 @@ const EXT_ONLY = {
     'startChatHidden',
     'subsystems',
     'tabPosition',
-    'wysiwygEnabled',
     'ytChatOnNonLive',
     'ytShowSuggestions',
   ],

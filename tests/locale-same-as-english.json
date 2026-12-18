@@ -47,6 +47,7 @@
   "lib_sec_messages": ["fr"],
   "lib_sec_mod_toolbar": ["tl"],
   "lib_sec_player": ["de", "el", "it", "pt_BR", "ro", "tl"],
+  "lib_sec_privacy": ["it", "nl"],
   "lib_sec_tabs": ["de", "nl"],
   "manifest_name": ["ar", "bg", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "th", "tl", "tr", "uk", "vi", "zh_CN", "zh_TW"],
   "mc_a11y_mentions_aria": ["fr"],

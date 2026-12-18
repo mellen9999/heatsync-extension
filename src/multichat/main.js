@@ -167,7 +167,7 @@ async function init() {
     // Without this the panel mounted at its docked 376px inside a ~400px
     // popout window, and the kick body-mount branch below reads hs-popout
     // expecting it to be set.
-    isPopout = /^\/(?:popout|embed)\/[a-zA-Z0-9_-]+\/chat/.test(location.pathname)
+    isPopout = isKickPopout(location.pathname)
   } else {
     // Twitch: persistent overlay across every URL — directory, settings,
     // videos, etc. all keep the panel mounted. getOrCreateHsContainer

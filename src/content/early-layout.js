@@ -169,12 +169,16 @@
   // '1'/'0' come back as numbers.
   const ytNonLive = platform === 'yt' && String(readLS('ytNonLiveChat', '0')) === '1'
 
+  const KICK_POPOUT_PATH = /^\/popout\/([a-zA-Z0-9_-]+)\/chat\/?$/
   const isPopout =
     (platform === 'twitch' && /^\/(popout|embed)\/[a-zA-Z0-9_]+\/chat/.test(location.pathname)) ||
-    // kick's own popout — same regex main.js uses; without this hs-popout only
+    // kick's own popout — the same rule main.js asks (isKickPopout, reserved-paths.js; a literal copy of
+    // its pattern, pinned by tests/kick-popout-is-one-rule.test.js); without this hs-popout only
     // lands after the bundle's get_health round-trip, so a cold SW shows the
     // docked 340px column flash in a chat-sized window.
-    (platform === 'kick' && /^\/popout\/[a-zA-Z0-9_-]+\/chat/.test(location.pathname)) ||
+    (platform === 'kick' &&
+      KICK_POPOUT_PATH.test(location.pathname) &&
+      !RESERVED_PATHS.has(location.pathname.split('/')[2].toLowerCase())) ||
     // /live_chat only — NOT /live_chat_replay (yt's native VOD-chat popout;
     // the panel never takes it over, so a full-window prepaint there is a
     // pure black flash on top of the replay)
@@ -205,6 +209,8 @@
       return !RESERVED_PATHS.has(m[1].toLowerCase())
     }
     if (platform === 'kick') {
+      // the popout is all chat: prepaint it, or kick's own chat shows until the panel mounts
+      if (isPopout) return true
       const m = p.match(/^\/([a-zA-Z0-9_-]{1,40})\/?$/)
       if (!m) return false
       return !RESERVED_PATHS.has(m[1].toLowerCase())

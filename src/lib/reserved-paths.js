@@ -103,15 +103,24 @@ export const RESERVED_PATHS = new Set([
   'wallet',
 ])
 
-// Kick routes the overlay may mount on: a channel (/<slug>), its chatroom
-// (/<slug>/chatroom) or a popout/embed chat window (/popout|embed/<slug>/chat).
+// Kick's own chat window, the url our popout button opens: the one url kick serves that is all chat
+// (/embed/<slug>/chat and /<slug>/chatroom answer 404 and error JSON, checked 12-18). One rule for
+// every file that asks "is this window all chat": main.js (the fill-window layout), isKickChannelRoute
+// below, and early-layout.js (which runs before the lib bundle exists and carries a literal copy of this
+// pattern; tests/kick-popout-is-one-rule.test.js fails if the two drift).
+export const KICK_POPOUT_PATH = /^\/popout\/([a-zA-Z0-9_-]+)\/chat\/?$/
+export function isKickPopout(pathname) {
+  const m = KICK_POPOUT_PATH.exec(String(pathname || ''))
+  return !!m && !RESERVED_PATHS.has(m[1].toLowerCase())
+}
+
+// Kick routes the overlay may mount on: a channel (/<slug>) or the popout chat window (/popout/<slug>/chat).
 // An allowlist, not "anything not reserved": oauth, settings, browse, the home
 // page and every future non-channel route fail closed.
 export function isKickChannelRoute(pathname) {
   const p = String(pathname || '')
-  const pop = p.match(/^\/(?:popout|embed)\/([a-zA-Z0-9_-]+)\/chat\/?$/)
-  if (pop) return !RESERVED_PATHS.has(pop[1].toLowerCase())
-  const ch = p.match(/^\/([a-zA-Z0-9_-]+)(?:\/chatroom)?\/?$/)
+  if (KICK_POPOUT_PATH.test(p)) return isKickPopout(p)
+  const ch = p.match(/^\/([a-zA-Z0-9_-]+)\/?$/)
   return !!ch && !RESERVED_PATHS.has(ch[1].toLowerCase())
 }
 

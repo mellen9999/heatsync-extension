@@ -20,10 +20,14 @@ describe('isKickChannelRoute', () => {
     }
   })
 
-  test('channel, chatroom and popout routes mount', () => {
-    for (const p of ['/xqc', '/xqc/', '/Some_Streamer-1', '/xqc/chatroom', '/popout/xqc/chat', '/embed/xqc/chat']) {
+  test('channel and popout routes mount', () => {
+    for (const p of ['/xqc', '/xqc/', '/Some_Streamer-1', '/popout/xqc/chat']) {
       expect(isKickChannelRoute(p)).toBe(true)
     }
+  })
+
+  test('urls kick answers 404 (embed, chatroom) are not chat surfaces', () => {
+    for (const p of ['/xqc/chatroom', '/embed/xqc/chat']) expect(isKickChannelRoute(p)).toBe(false)
   })
 
   test('other non-channel routes never mount', () => {

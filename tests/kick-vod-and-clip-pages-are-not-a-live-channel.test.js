@@ -14,7 +14,6 @@ const UUID = '2f1c0a3e-9b7d-4c1e-8a55-0d3f6b7a9c11'
 test('kick: what each url is', () => {
   expect(kickPageKind('/somechannel')).toBe('channel')
   expect(kickPageKind('/somechannel/')).toBe('channel')
-  expect(kickPageKind('/somechannel/chatroom')).toBe('channel')
   expect(kickPageKind('/popout/somechannel/chat')).toBe('channel')
   expect(kickPageKind(`/somechannel/videos/${UUID}`)).toBe('vod')
   expect(kickPageKind(`/video/${UUID}`)).toBe('vod')

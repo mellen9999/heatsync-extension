@@ -473,8 +473,8 @@ describe('popout windows: keep tab', () => {
 })
 
 describe('popout wiring', () => {
-  test('kick popout detection accepts /embed/ like its mount route', () => {
-    expect(main).toContain('isPopout = /^\\/(?:popout|embed)\\/[a-zA-Z0-9_-]+\\/chat/.test(location.pathname)')
+  test("kick popout detection is the mount route's own rule (kick serves /popout/<ch>/chat only)", () => {
+    expect(main).toContain('isPopout = isKickPopout(location.pathname)')
   })
   test('the panel popout button opens the host platform popout url the shapes above boot from', () => {
     const pa = read('../src/multichat/panel-actions.js')

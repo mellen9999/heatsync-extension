@@ -41,7 +41,10 @@ describe('fetchLiveStatusBatched', () => {
   })
   test('one call when 20 or fewer, and none when nothing is asked', async () => {
     let n = 0
-    const f = batched(async () => (n++, { live: [], kickLive: ['k1'] }))
+    const f = batched(async () => {
+      n++
+      return { live: [], kickLive: ['k1'] }
+    })
     expect((await f([], ['k1'])).kickLive).toEqual(['k1'])
     expect(n).toBe(1)
     expect(await f([], [])).toEqual({})

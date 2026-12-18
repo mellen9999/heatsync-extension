@@ -318,7 +318,7 @@ describe('when it asks', () => {
 
 describe('wired into the whispers tab', () => {
   test('the first render of a page asks once (signed in only), a socket gap lets it ask again', () => {
-    expect(W).toMatch(/\n  askServerWhispers\(\)\n/)
+    expect(W).toMatch(/\n {2}askServerWhispers\(\)\n/)
     expect(S).toMatch(
       /if \(whisperServerLoaded \|\| !hsAuthToken \|\| Date\.now\(\) < whisperServerRetryAt\) return\s*whisperServerLoaded = true\s*mergeServerWhispers\(\)/,
     )

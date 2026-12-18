@@ -10,7 +10,7 @@ const IRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'irc.js
 const a = IRC.indexOf("// A person's words (a gift recipient's")
 const b = IRC.indexOf('// Short relay/tap event names')
 if (a < 0 || b < a) throw new Error('kick line helpers moved')
-const { kickSubLine, kickNoteText } = new Function(`${IRC.slice(a, b)}; return { kickSubLine, kickNoteText }`)()
+const { kickSubLine } = new Function(`${IRC.slice(a, b)}; return { kickSubLine }`)()
 
 describe('gifted subs name their recipients', () => {
   const gift = (giftees, extra) => ({ eventType: 'gift', message: 'Big gifted 3 subs!', giftees, ...extra })

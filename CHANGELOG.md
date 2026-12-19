@@ -1,5 +1,36 @@
 # changelog
 
+## [1.7.219] — 2026-12-18
+
+### added
+- **group dms in the whispers tab** — your group conversations sit beside your 1:1 whispers: read, reply, delete your own line, and a group is marked read only when you look at it.
+- **lines that said your name** — a cell beside mentions lists where your name came up in twitch, kick and youtube chat, kept in step across your devices.
+- **choose what push tells you about** — mentions, direct messages, channels you follow going live, and subs, raids and follows, each its own switch, with a button that sends a test notification.
+- **follow a #tag** — from the discover tab or by right-clicking a #tag in a row, which also opens its page or copies its link.
+- **repost and quote a post** from its menu; a quoting post shows the post it quotes.
+- **emote sets** — save the current set, star one, delete one, from the picker's sets tab.
+- **the mod log tab can be narrowed** — by action (ban, timeout, delete) and by a word.
+- **chat commands** — /blocks and a blocked-users list in settings; /mute takes a length (10m, 2h, 3d, perm); /announce blue hi posts in blue; //x sends the line /x; /set takes the site's short words.
+- **link cards** — a twitch channel, a twitch vod and a kick channel link are cards in chat, and a kick clip card plays in the dock.
+- **privacy and settings that follow your account** — the four privacy switches are in settings, and the platform tag, the number after a tab, ask-before-a-ban, emote chips in the typing box and more now follow your heatsync account.
+
+### kick
+- **a kick mod sees slow, followers-only, subs-only and emote-only in /status as toggles**, and changing one keeps the others' times.
+- **the box says why you cannot chat** — banned, timed out with the time left, or a followers-only or subscribers-only room.
+- **kick's role badges are pictures**, a verified chatter shows the tick, and a sub's badge shows their months.
+- **a kick room shows the day's subs, gifts and kicks** when you open it, and a gifted-sub line names who got the subs.
+- **the panel fits a narrow window**, follows kick's top bar when kick swaps it, reads theatre mode from the page you see, and kick having trouble no longer reads as offline.
+- **a timeout on a twitch+kick tab gives kick a length kick takes**, and a timeout past 7 days on kick is refused in plain words.
+
+### fixed
+- **a filter rule, the in-chat search and alert rules run your pattern on the site's own engine** — a pattern it will not run matches nothing until it is fixed, never its own text.
+- **/w, /r and /color are offered on every tab**, youtube tabs included.
+- **/slow 2d is no longer read as two seconds**, and /timeout bob 2m times bob out for two minutes.
+- **a line that starts /r/commandline is a line of chat**, not a whisper.
+- **lines a room got while the connection was down come back**, and whispers that came while the browser was closed show in the whispers tab.
+- **a dm sent from another client shows at once**, and a pinned, unpinned or restored post shows at once.
+- **your own card offers nothing to do to yourself.**
+
 ## [1.7.218] — 2026-12-18
 
 ### fixed

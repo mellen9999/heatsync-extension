@@ -593,7 +593,11 @@ export async function s19FirstRun() {
 
     // ── 5 the whole run ─────────────────────────────────────────────────────────
     const hs = (await stored(env, 'hs_errors')).hs_errors || []
-    if (hs.length) bad(`the add-on's error log holds ${hs.length}`, hs.slice(-3).map((e: any) => e?.msg || e?.message || e))
+    if (hs.length) bad(
+        `the add-on's error log holds ${hs.length}`,
+        hs.slice(-3).map((e: any) => e?.msg || e?.message || e),
+        "the add-on's error log is empty",
+      )
     else ok("the add-on's error log is empty")
     if (errs.length) bad(`${errs.length} page error(s)`, errs.slice(0, 5))
     else ok('no page errors on any site')

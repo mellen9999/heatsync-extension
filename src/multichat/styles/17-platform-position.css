@@ -465,13 +465,28 @@
     body.hs-platform-kick.hs-kick-no-channel.hs-chat-left .z-dialog[data-state="open"] {
       left: var(--hs-chat-w, 340px) !important;
     }
-    body.hs-platform-kick.hs-kick-no-channel.hs-chat-right [role="dialog"][data-state="open"] {
+    /* ark-ui dialogs (12-17): keep their width, move the centre, backdrop stops at the panel */
+    body.hs-platform-kick.hs-kick-no-channel.hs-chat-right [data-scope="dialog"][data-part="content"][data-state="open"] {
+      left: calc(50% - var(--hs-chat-w, 340px) / 2) !important;
+      max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
+    }
+    body.hs-platform-kick.hs-kick-no-channel.hs-chat-left [data-scope="dialog"][data-part="content"][data-state="open"] {
+      left: calc(50% + var(--hs-chat-w, 340px) / 2) !important;
+      max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
+    }
+    body.hs-platform-kick.hs-kick-no-channel.hs-chat-right [data-scope="dialog"][data-part="backdrop"] {
+      right: var(--hs-chat-w, 340px) !important;
+    }
+    body.hs-platform-kick.hs-kick-no-channel.hs-chat-left [data-scope="dialog"][data-part="backdrop"] {
+      left: var(--hs-chat-w, 340px) !important;
+    }
+    body.hs-platform-kick.hs-kick-no-channel.hs-chat-right [role="dialog"][data-state="open"]:not([data-scope="dialog"]) {
       width: calc(100vw - var(--hs-chat-w, 340px)) !important;
       max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
       left: calc(50% - var(--hs-chat-w, 340px) / 2) !important;
       right: auto !important;
     }
-    body.hs-platform-kick.hs-kick-no-channel.hs-chat-left [role="dialog"][data-state="open"] {
+    body.hs-platform-kick.hs-kick-no-channel.hs-chat-left [role="dialog"][data-state="open"]:not([data-scope="dialog"]) {
       width: calc(100vw - var(--hs-chat-w, 340px)) !important;
       max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
       left: calc(50% + var(--hs-chat-w, 340px) / 2) !important;

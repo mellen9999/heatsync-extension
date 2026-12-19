@@ -2989,33 +2989,38 @@ async function expandUserAliases(username, platform) {
   return out
 }
 
+// The name's own key and its sync local links (kick→twitch, yt→twitch), namespaced: what an act can use at once.
+function userAliasKeysNow(username, platform) {
+  const k = typeof userKey === 'function' ? userKey(username, platform) : String(username || '').toLowerCase()
+  const out = k ? [k] : []
+  if (typeof getUserAliasKeys === 'function')
+    for (const a of getUserAliasKeys(username, platform)) if (!out.includes(a)) out.push(a)
+  return out
+}
+/** How long an act waits for the heatsync profile's linked names. A kick lookup queues in the server's paced
+ *  lane (up to 20s): /hide, mute and block sat pending that long, and a /hide on kick never landed in s18. */
+const ALIAS_LOOKUP_MS = 3000
+
 // Namespaced-key variant of expandUserAliases (base + sync local links + async
 // heatsync-profile links), each scoped to its platform. Mute/block ACTIONS use
 // this so the write covers every linked identity with no bare-name collision.
 async function expandUserAliasKeys(username, platform) {
-  const seen = new Set()
-  const out = []
+  const out = userAliasKeysNow(username, platform)
+  const seen = new Set(out)
   const push = (name, plat) => {
     const k = typeof userKey === 'function' ? userKey(name, plat) : String(name || '').toLowerCase()
     if (!k || seen.has(k)) return
     seen.add(k)
     out.push(k)
   }
-  push(username, platform)
-  // sync local links (kick→twitch, yt→twitch) — already namespaced
-  if (typeof getUserAliasKeys === 'function') {
-    for (const k of getUserAliasKeys(username, platform)) {
-      if (!seen.has(k)) {
-        seen.add(k)
-        out.push(k)
-      }
-    }
-  }
   // async heatsync-profile links — registered users expose linked handles,
-  // each on its own platform
+  // each on its own platform; a lookup that has not answered in time adds none
   if (typeof resolveIdentity === 'function') {
     try {
-      const ri = await resolveIdentity(username, { platform })
+      const ri = await Promise.race([
+        resolveIdentity(username, { platform }),
+        new Promise((r) => setTimeout(() => r(null), ALIAS_LOOKUP_MS)),
+      ])
       const p = ri?.profile
       if (p) {
         push(p.twitch_username, 'twitch')
@@ -3103,20 +3108,19 @@ async function _toggleMcBlock(username, platform) {
 async function _tabHide(username, platform, mode = 'toggle') {
   const tab = currentTab
   if (!username || !tab) return
-  const aliasKeys = await expandUserAliasKeys(username, platform)
   const isHidden = typeof isUserHiddenInTab === 'function' && isUserHiddenInTab(username, platform, tab)
   const shouldHide = mode === 'toggle' ? !isHidden : mode === 'hide'
-  let set = perTabHidden.get(tab)
-  if (shouldHide) {
-    if (!set) {
-      set = new Set()
-      perTabHidden.set(tab, set)
-    }
-    for (const k of aliasKeys) set.add(k)
-    showToast(t('mc_input_tab_hidden', [username]), 'success')
-  } else {
-    if (set) {
-      for (const k of aliasKeys) set.delete(k)
+  // the name's own keys land at once; the profile's linked names follow when the lookup answers
+  const apply = (keys) => {
+    let set = perTabHidden.get(tab)
+    if (shouldHide) {
+      if (!set) {
+        set = new Set()
+        perTabHidden.set(tab, set)
+      }
+      for (const k of keys) set.add(k)
+    } else if (set) {
+      for (const k of keys) set.delete(k)
       // Clear any legacy bare entry too, so unhide always lands.
       const bare = String(username == null ? '' : username)
         .toLowerCase()
@@ -3124,9 +3128,22 @@ async function _tabHide(username, platform, mode = 'toggle') {
       if (bare) set.delete(bare)
       if (set.size === 0) perTabHidden.delete(tab)
     }
-    showToast(t('mc_input_tab_unhidden', [username]), 'success')
+    if (tab === currentTab) renderMessages(currentTab, { bypassScrollPause: true })
   }
-  renderMessages(currentTab, { bypassScrollPause: true })
+  const now = userAliasKeysNow(username, platform)
+  apply(now)
+  showToast(t(shouldHide ? 'mc_input_tab_hidden' : 'mc_input_tab_unhidden', [username]), 'success')
+  // not awaited: the box clears and the receipt settles now. A later /hide or /unhide of the name decides
+  expandUserAliasKeys(username, platform)
+    .then((all) => {
+      const more = all.filter((k) => !now.includes(k))
+      if (
+        more.length &&
+        (typeof isUserHiddenInTab !== 'function' || isUserHiddenInTab(username, platform, tab) === shouldHide)
+      )
+        apply(more)
+    })
+    .catch(() => {})
 }
 
 // Build the plain-text dump of a chat reply chain (ancestors + this + descendants)

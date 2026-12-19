@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
 import { bgSource } from './bg-src.js'
 
 /**
@@ -12,10 +13,13 @@ import { bgSource } from './bg-src.js'
  */
 
 const BG = bgSource()
-const SRC = BG.slice(
-  BG.indexOf('async function poll7TVEmoteSet('),
-  BG.indexOf('\n}\n', BG.indexOf('Silent fail — poll will retry')) + 3,
-)
+const SRC = [
+  BG.slice(BG.indexOf('async function stvStampLive('), BG.indexOf('async function settle7TVAdds(')),
+  BG.slice(
+    BG.indexOf('async function poll7TVEmoteSet('),
+    BG.indexOf('\n}\n', BG.indexOf('Silent fail — poll will retry')) + 3,
+  ),
+].join('\n')
 
 const SET = '01K5TYZV0WRV2EBMKRN837ZJZ1'
 const A = '01AAAAAAAAAAAAAAAAAAAAAAAA'
@@ -44,6 +48,8 @@ function load() {
     broadcastToTabs: (m) => sent.push(m),
     bgPersistChannelEmotes: () => {},
     log: () => {},
+    cwCatsOf,
+    stvPersonalFlags: async (ids) => new Map(ids.map((id) => [id, { cats: [], nsfw: false, gone: false }])),
     channelOwnerKickId: new Map(),
     ytChannelIdCache: new Map(),
   }

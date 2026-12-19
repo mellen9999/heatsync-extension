@@ -1355,7 +1355,7 @@ function handle7TVEmoteSetUpdate(updateData) {
     log(' 7TV: Received update for unknown set:', setId)
     return
   }
-  for (const key of keys) apply7TVEmoteSetUpdate(key, updateData)
+  return Promise.all(keys.map((key) => apply7TVEmoteSetUpdate(key, updateData)))
 }
 
 function apply7TVEmoteSetUpdate(key, updateData) {
@@ -1373,14 +1373,17 @@ function apply7TVEmoteSetUpdate(key, updateData) {
   let updated = false
   const actor = updateData.actor?.display_name || updateData.actor?.username || ''
 
-  // Handle added emotes
+  // Handle added emotes. A new emote is held (its word reads as text) until heatsync's own flags for it land:
+  // 7tv's event carries only its own sexual bit, never the scanner's (gore, drugs, hate).
+  let settled = Promise.resolve()
   if (updateData.pushed && updateData.pushed.length > 0) {
-    // Large batch = likely initial sync on subscription, not real additions — suppress per-emote spam
-    const isBulkSync = updateData.pushed.length > 3
+    const adds = []
+    const waiting = _stvPendingAdds.get(key)
     for (const item of updateData.pushed) {
       const emote = item.value
       if (!emote || typeof emote.id !== 'string' || !/^[0-9A-HJKMNP-TV-Z]{26}$/.test(emote.id)) continue
-      const newEmote = {
+      if (chEmotes?.some((e) => e.hash === emote.id) || waiting?.has(emote.id)) continue
+      adds.push({
         name: String(emote.name || '').slice(0, 100),
         url: `https://cdn.7tv.app/emote/${emote.id}/1x.avif`,
         source: '7tv',
@@ -1391,30 +1394,10 @@ function apply7TVEmoteSetUpdate(key, updateData) {
         flags: (emote.flags || 0) | (emote.data?.flags || 0), // the set's and the emote's own (sexual: 65536)
         zeroWidth: !!(emote.flags & 257 || emote.data?.flags & 257),
         ...sevenTvSeason(emote.data?.tags),
-      }
-
-      if (chEmotes?.some((e) => e.hash === emote.id)) continue
-      if (chEmotes) {
-        chEmotes.push(newEmote)
-        updated = true
-      }
-
-      if (!isBulkSync) {
-        log(' 7TV: Added emote:', emote.name, 'to', channelName)
-        const msg = actor ? `${actor} added 7TV emote ${emote.name}` : `${emote.name} added to channel`
-        broadcastToTabs({
-          type: 'channel_emote_added',
-          emote: newEmote,
-          channel: channelName,
-          platform,
-          actor: actor || null,
-          message: msg,
-        })
-      }
+      })
     }
-    if (isBulkSync) {
-      log(' 7TV: Bulk sync — added', updateData.pushed.length, 'emotes to', channelName, '(notifications suppressed)')
-    }
+    // Large batch = likely initial sync on subscription, not real additions — suppress per-emote spam
+    if (adds.length) settled = settle7TVAdds(key, adds, actor, updateData.pushed.length > 3)
   }
 
   // Handle removed emotes
@@ -1424,6 +1407,7 @@ function apply7TVEmoteSetUpdate(key, updateData) {
     for (const item of updateData.pulled) {
       const emote = item.old_value
       if (!emote || typeof emote.id !== 'string') continue
+      _stvPendingAdds.get(key)?.delete(emote.id) // pulled before its flags landed: it never draws
       if (chEmotes) {
         const index = chEmotes.findIndex((e) => e.hash === emote.id)
         if (index === -1) continue
@@ -1486,7 +1470,7 @@ function apply7TVEmoteSetUpdate(key, updateData) {
   if (!loaded) {
     // 'loading' lands on its own; a missing list is rebuilt from the source
     if (channelEmotesMap[key] !== 'loading') fetchChannelOwnerEmotes(channelName, null, platform).catch(() => {})
-    return
+    return settled
   }
 
   if (updated) {
@@ -1499,6 +1483,71 @@ function apply7TVEmoteSetUpdate(key, updateData) {
 
     bgPersistChannelEmotes(key)
     log(' 7TV: Channel emotes updated for', channelName, '(now', chEmotes.length, 'total)')
+  }
+  return settled
+}
+
+// A live add draws only once heatsync's flags for it are known (the same /api/emote-flags ask a personal set
+// gets): stamped with its categories, or dropped when always-blocked. An ask that fails is not "clean": the
+// emote stays out of the list as words, asked once more shortly, then left to the next refetch or poll.
+const STV_LIVE_RETRY_MS = 35_000
+const _stvPendingAdds = new Map() // channel key -> ids held for their flags
+async function stvStampLive(emotes) {
+  const ours = await stvPersonalFlags([...new Set(emotes.map((e) => e.hash))])
+  if (!ours) return null
+  const out = []
+  for (const e of emotes) {
+    const mine = ours.get(e.hash)
+    if (!mine || mine.gone) continue
+    const cats = cwCatsOf({ cw_cats: mine.cats, nsfw: mine.nsfw, flags: e.flags })
+    if (cats) e.cw_cats = cats
+    out.push(e)
+  }
+  return out
+}
+async function settle7TVAdds(key, adds, actor, bulk) {
+  const { platform, channel: channelName } = splitChKey(key)
+  const waiting = _stvPendingAdds.get(key) || new Set()
+  _stvPendingAdds.set(key, waiting)
+  for (const e of adds) waiting.add(e.hash)
+  let ready = null
+  try {
+    for (let tries = 0; !ready && tries < 2; tries++) {
+      if (tries) await new Promise((r) => setTimeout(r, STV_LIVE_RETRY_MS))
+      const held = adds.filter((e) => waiting.has(e.hash))
+      if (!held.length) return
+      ready = await stvStampLive(held)
+    }
+    if (!ready) {
+      log(' 7TV: flags unreadable, held as words:', channelName, adds.length)
+      return
+    }
+    ready = ready.filter((e) => waiting.delete(e.hash)) // one pulled meanwhile is gone, not added
+  } finally {
+    for (const e of adds) waiting.delete(e.hash)
+    if (!waiting.size) _stvPendingAdds.delete(key)
+  }
+  const list = Array.isArray(channelEmotesMap[key]) ? channelEmotesMap[key] : null
+  const fresh = list ? ready.filter((e) => !list.some((x) => x.hash === e.hash)) : ready
+  if (list && fresh.length) list.push(...fresh)
+  if (!bulk) {
+    for (const emote of fresh) {
+      log(' 7TV: Added emote:', emote.name, 'to', channelName)
+      broadcastToTabs({
+        type: 'channel_emote_added',
+        emote,
+        channel: channelName,
+        platform,
+        actor: actor || null,
+        message: actor ? `${actor} added 7TV emote ${emote.name}` : `${emote.name} added to channel`,
+      })
+    }
+  } else if (fresh.length) {
+    log(' 7TV: Bulk sync — added', fresh.length, 'emotes to', channelName, '(notifications suppressed)')
+  }
+  if (list && fresh.length) {
+    broadcastToTabs({ type: 'channel_emotes_update', emotes: list, channelOwner: channelName, platform })
+    bgPersistChannelEmotes(key)
   }
 }
 
@@ -2023,7 +2072,7 @@ async function poll7TVEmoteSet(only) {
       }
 
       // Diff: find added, removed and renamed (the same id under another alias)
-      const added = []
+      let added = []
       const removed = []
       const renamed = []
       for (const [id, emote] of fetchedEmotes) {
@@ -2041,6 +2090,8 @@ async function poll7TVEmoteSet(only) {
       // drew in chat and said nothing.
       const announce = seventvPolledChannels.has(key)
       seventvPolledChannels.add(key)
+      // a new emote draws once heatsync's flags for it are known; unreadable, it stays words and the next look re-asks
+      if (added.length) added = (await stvStampLive(added)) || []
       if (added.length === 0 && removed.length === 0 && renamed.length === 0) continue
 
       log(

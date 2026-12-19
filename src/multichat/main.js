@@ -1382,6 +1382,9 @@ async function init() {
           if (!hermesToggles?.redeem) return
           text = `\u25C6 ${t('mc_main_ev_redeemed', [String(msg.title ?? '')])}`
           if (msg.cost) text += ` (${msg.cost})`
+          // kick sends what the viewer typed only inside the redeem, never as a chat line
+          const typed = typeof msg.input === 'string' ? msg.input.trim() : ''
+          if (typed) text += `: ${typed}`
           eventClass = 'event-redeem'
         } else if (msg.eventType === 'stream:raid') {
           if (!hermesToggles?.raid) return

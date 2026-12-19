@@ -2775,6 +2775,7 @@ function handleWSMessage(msg) {
           user: msg.user || '',
           title: msg.title || '',
           cost: msg.cost || 0,
+          input: typeof msg.input === 'string' ? msg.input.slice(0, 500) : '',
         })
         break
 

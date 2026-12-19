@@ -294,7 +294,11 @@ const drawNative = new Function(
   'signal',
   'log',
   'requestAnimationFrame',
-  `${SRC.slice(start, end + 4)}\nreturn replaceEmotesWithStacking`,
+  `// the hidden-emote stub reads (native-cw-hidden-stub.test.js covers them)
+  const nativeCwStubs = new Map()
+  let rowCwStubs = null
+  const cwStubNode = () => null
+  ${SRC.slice(start, end + 4)}\nreturn replaceEmotesWithStacking`,
 )(
   doc,
   { emoteModifiers: true },

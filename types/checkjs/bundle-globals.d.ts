@@ -219,6 +219,7 @@ declare const cwCatsOf: typeof import('../../src/lib/emote-cw.js').cwCatsOf
 declare const cwFoldAccount: typeof import('../../src/lib/emote-cw.js').cwFoldAccount
 declare const cwHiddenCat: typeof import('../../src/lib/emote-cw.js').cwHiddenCat
 declare const cwRefOf: typeof import('../../src/lib/emote-cw.js').cwRefOf
+declare const cwStubHtml: typeof import('../../src/lib/emote-cw.js').cwStubHtml
 declare const debounce: typeof import('../../src/lib/utils.js').debounce
 declare const deriveStaticEmoteSrc: typeof import('../../src/multichat/emotes.js').deriveStaticEmoteSrc
 declare const detachPickerCloseHandlers: typeof import('../../src/multichat/picker-nav.js').detachPickerCloseHandlers

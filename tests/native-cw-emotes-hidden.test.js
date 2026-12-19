@@ -7,8 +7,8 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
-import { CW_SETTING_BY_CAT, cwCatsOf, cwHiddenCat } from '../src/lib/emote-cw.js'
-import { rankEmotePool } from '../src/lib/utils.js'
+import { CW_SETTING_BY_CAT, cwCatsOf, cwHiddenCat, cwStubHtml } from '../src/lib/emote-cw.js'
+import { escapeHtml, rankEmotePool } from '../src/lib/utils.js'
 
 const src = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.js'), 'utf8')
 const between = (a, b) => {
@@ -37,7 +37,12 @@ function page(stored) {
     'cwCatsOf',
     'CW_SETTING_BY_CAT',
     'rankEmotePool',
-    `let allEmotesDirty = true, cachedAllEmotes = null, cachedAllEmoteVariants = null, cachedRoomEmotes = null,
+    'cwStubHtml',
+    'escapeHtml',
+    'DOMParser',
+    `let emoteGeneration = 0
+    const debouncedProcessExistingMessages = () => {}
+    let allEmotesDirty = true, cachedAllEmotes = null, cachedAllEmoteVariants = null, cachedRoomEmotes = null,
       cachedInventoryEmotes = null, cachedGlobalEmotes = null, cachedOfferOwn = null, twitchOwnNames = null,
       cachedNonInventoryEmotes = null, cachedOwnEmotes = null, inventoryHashSet = null, globalNameSet = null,
       cachedEmotesByHash = null, warmOfferRoom = null
@@ -62,6 +67,9 @@ function page(stored) {
     cwCatsOf,
     CW_SETTING_BY_CAT,
     rankEmotePool,
+    cwStubHtml,
+    escapeHtml,
+    window.DOMParser,
   )
   return { api, state, document }
 }
@@ -102,15 +110,16 @@ test('a flip re-asks the senders, refreshes the bridge, and covers a drawn emote
     '<span class="heatsync-emote-wrapper" data-emote-name="Lewd" data-hs-cw="sexual,gore"><img></span> ' +
     '<span class="heatsync-emote-wrapper" data-emote-name="KEKW"><img></span></p>'
   api.applyNativeCw({ viewer_show_gore: false })
-  expect(document.body.textContent.trim()).toBe('Blood Lewd')
+  // a hidden emote leaves its stub (native-cw-hidden-stub.test.js), not the picture
+  expect(document.querySelectorAll('.hs-native-cw').length).toBe(2)
   expect(document.querySelectorAll('.heatsync-emote-wrapper').length).toBe(1)
   expect(api.senders()).toBe(0)
   expect(state.bridged).toBe(2)
 })
 
 test('every place a native row takes an emote from asks the gate', () => {
-  expect(src).toMatch(/const _addVariant = \(emote, source\) => \{\n\s+if \(nativeCwHidden\(emote\)\) return/)
-  expect(src).toMatch(/if \(nativeCwHidden\(data\)\) continue/) // a sender's set
+  expect(src).toMatch(/const _addVariant = \(emote, source\) => \{\n\s+if \(nativeCwHidden\(emote\)\) \{/)
+  expect(src).toMatch(/if \(nativeCwHidden\(data\)\) \{/) // a sender's set
   expect(src).toMatch(/if \(nativeCwHidden\(message\.emoteData\)\) break/) // a pick told live
   expect(src).toMatch(/const isBridgeBlocked = \(e\) =>[^\n]*\n[^\n]*nativeCwHidden\(e\)/) // the site's own Tab
 })

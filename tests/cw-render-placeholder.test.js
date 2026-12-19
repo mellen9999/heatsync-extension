@@ -14,7 +14,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { cwHiddenCat } from '../src/lib/emote-cw.js'
+import { cwHiddenCat, cwStubHtml } from '../src/lib/emote-cw.js'
 import { escapeHtml, unescapeHtml } from '../src/lib/utils.js'
 import { hsEmoteDimAttr } from './emote-rungs-src.js'
 
@@ -60,6 +60,7 @@ const renderEmoteHtml = new Function(
   'emoteIsBlocked',
   'hsEmoteDimAttr',
   'cwHiddenCat',
+  'cwStubHtml',
   '_big', // a big emote-only line (emote-big.js) draws the next rung up; these are normal lines
   // emoteFromInv is declared upstream of the carved slice in processEmotes
   // (provenance flag for data-inv); default false here — attribution has its
@@ -91,6 +92,7 @@ function render(word, emote, overrides = {}) {
       !!(e?.hash && (overrides.blockedHashes || new Set()).has(String(e.hash))),
     hsEmoteDimAttr,
     cwHiddenCat,
+    cwStubHtml,
     false,
   )
 }

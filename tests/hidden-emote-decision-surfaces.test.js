@@ -37,7 +37,7 @@ describe('hsEmoteHiddenForViewer', () => {
   })
   test('the picker and chip builders ask the same question', () => {
     expect(
-      /function emoteImgHtml[\s\S]*?hsEmoteHiddenForViewer\(emote\)\n\s*if \(hiddenCat\) return _hsCwBoxHtml/.test(SRC),
+      /function emoteImgHtml[\s\S]*?hsEmoteHiddenForViewer\(emote\)\n\s*if \(hiddenCat\) return cwStubHtml/.test(SRC),
     ).toBe(true)
     expect(/function createInputEmoteImg[\s\S]*?hsEmoteHiddenForViewer\(emote\)\) return null/.test(SRC)).toBe(true)
   })

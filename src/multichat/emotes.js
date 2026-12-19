@@ -1033,7 +1033,7 @@ function emoteImgHtml([name, emote]) {
   // Filtered out for this viewer: the same labeled dashed box chat draws, no
   // image — you still see that the emote is in your set, just not what it is.
   const hiddenCat = hsEmoteHiddenForViewer(emote)
-  if (hiddenCat) return _hsCwBoxHtml(escapeHtml(hiddenCat), escapeHtml(name))
+  if (hiddenCat) return cwStubHtml(escapeHtml(hiddenCat), escapeHtml(name))
   const isBlocked = emoteIsBlocked(name, emote) // this tile's emote, not every W of the name
   // 2-state picker: normal or blocked. `state` is still tracked on the img
   // dataset so findEmoteTarget can route blocked→unblock and the chat-row /
@@ -4254,22 +4254,9 @@ if (typeof document !== 'undefined' && document?.addEventListener) {
   })
 }
 
-// cw stub markup shared by every render branch that can hit a filter-hidden
-// emote (generic + kick [emote:id:name]) — no <img>, a labeled dashed box
-// marks the spot so the message reads as "emote hidden here". cwCat and
-// displayName must already be escapeHtml'd by the caller.
-// boxW (optional): a previously-observed rendered box width for this same
-// emote URL (_hsEmoteBoxW — the cache the normal wrapper's wAttr already
-// reads). When known, the stub takes that exact footprint so a filter-pref
-// toggle causes zero layout shift; the height/min-width floor live in the
-// --sized CSS class. Mirrors the website's hs-emote-cw--sized, adapted to
-// the ext's measured-box cache since there's no server-sent natural size here.
-function _hsCwBoxHtml(cwCat, displayName, boxW) {
-  const sized = boxW > 0
-  const sizedClass = sized ? ' hs-mc-emote-cw--sized' : ''
-  const wAttr = sized ? ` style="width:${boxW}px"` : ''
-  return `<span class="hs-mc-emote-wrapper hs-mc-emote-cw${sizedClass}" data-emote-name="${displayName}" data-cw="${cwCat}" data-state="cw"${wAttr} title="${displayName}">${cwCat}</span>`
-}
+// cw stub markup for every render branch that can hit a filter-hidden emote (generic + kick [emote:id:name] +
+// the picker): cwStubHtml in lib/emote-cw.js, shared with twitch's and kick's own chat. boxW is a previously-observed
+// rendered box width for this emote URL (_hsEmoteBoxW), so a filter-pref toggle shifts nothing.
 
 // A whisper / DM belongs to no channel, so a channel-only emote ("BillyLift" from
 // the channel you typed it in) found nothing to resolve against and stayed plain
@@ -4611,7 +4598,7 @@ function processEmotes(
         (hsChannelNsfwHidden(cached) ? 'sexual' : '')
       const kickCwCat = _kickCwRaw ? escapeHtml(_kickCwRaw) : ''
       const imgHtmlRaw = kickCwCat
-        ? _hsCwBoxHtml(kickCwCat, safeName, _boxW)
+        ? cwStubHtml(kickCwCat, safeName, _boxW)
         : `<span class="hs-mc-emote-wrapper hs-state-${state}${nsfwClass}${cropClass}" data-kick-id="${emoteId}" data-emote-name="${safeName}" data-emote-url="${safeUrlAttr}" data-state="${state}" data-source="${safeProvider}"${ownerAttr}${invAttr}${animAttr}${safeHash ? ` data-emote-hash="${safeHash}"` : ''}${wAttr}><img src="${safeSrc}" alt="${safeName}"${hsEmoteDimAttr(cached)} class="hs-mc-emote hs-emote-${state}"${osAttr} data-emote-name="${safeName}" data-state="${state}" data-source="${safeProvider}"${ownerAttr}${invAttr} loading="lazy" decoding="async"></span>`
       // a hidden (blocked) or covered (content filter) emote draws a box, not a picture
       _read?.push(isBlocked || kickCwCat ? 'text' : isOverlay && pendingStack ? 'overlay' : 'emote')
@@ -4840,7 +4827,7 @@ function processEmotes(
         (hsChannelNsfwHidden(emote) ? 'sexual' : '')
       const cwCat = _cwRaw ? escapeHtml(_cwRaw) : ''
       const imgHtmlRaw = cwCat
-        ? _hsCwBoxHtml(cwCat, displayName, _boxW)
+        ? cwStubHtml(cwCat, displayName, _boxW)
         : `<span class="hs-mc-emote-wrapper hs-state-${state}${staleClass}${nsfwClass}" data-emote-name="${displayName}" data-emote-url="${imgSrc}" data-state="${state}" data-source="${source}"${ownerAttr}${invAttr}${animAttr}${safeHash ? ` data-emote-hash="${safeHash}"` : ''}${staleAttr}${wAttr}><img src="${staticSrc}" alt="${displayName}"${hsEmoteDimAttr(emote)} class="hs-mc-emote hs-emote-${state}"${osAttr} data-emote-name="${displayName}" data-state="${state}" data-source="${source}"${ownerAttr}${invAttr} loading="lazy" decoding="async"></span>`
 
       // Build the new item — inline-glued suffix mod attaches to THIS emote

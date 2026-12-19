@@ -101,3 +101,20 @@ export function cwRefOf(r) {
   const cats = cwCatsOf(r)
   return cats ? { cw_cats: cats } : null
 }
+
+/**
+ * The stub a hidden emote leaves in a line: no picture, a dashed box labelled with the category (styled by
+ * `.hs-mc-emote-cw[data-cw]`, one scheme for the panel and for twitch's and kick's own chat). `cwCat` and
+ * `displayName` must already be html-escaped by the caller; the hover title is the emote's name, never its picture.
+ * `boxW` (optional): a width seen before for this emote, so the box takes that footprint and a settings flip shifts
+ * nothing (the `--sized` class holds the height and a 16px floor).
+ * @param {string} cwCat
+ * @param {string} displayName
+ * @param {number} [boxW]
+ */
+export function cwStubHtml(cwCat, displayName, boxW) {
+  const sized = Number(boxW) > 0
+  const sizedClass = sized ? ' hs-mc-emote-cw--sized' : ''
+  const wAttr = sized ? ` style="width:${boxW}px"` : ''
+  return `<span class="hs-mc-emote-wrapper hs-mc-emote-cw${sizedClass}" data-emote-name="${displayName}" data-cw="${cwCat}" data-state="cw"${wAttr} title="${displayName}">${cwCat}</span>`
+}

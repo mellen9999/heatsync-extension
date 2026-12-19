@@ -1461,6 +1461,29 @@
     color: var(--hs-fg) !important;
   }
 
+  /* a hidden emote's stub (lib/emote-cw.js cwStubHtml): the multichat's box (10-emotes.css .hs-mc-emote-cw), same
+     colours by category, at this chat's emote height */
+  .hs-native-cw {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    height: var(--hs-emote-height, 28px);
+    min-width: var(--hs-emote-height, 28px);
+    padding: 0 6px;
+    border: 2px dashed var(--hs-cyan);
+    border-radius: 0;
+    color: var(--hs-cyan);
+    font: 13px/normal monospace;
+    cursor: default;
+    user-select: none;
+  }
+  .hs-native-cw[data-cw="sexual"] { border-color: var(--hs-magenta); color: var(--hs-magenta); }
+  .hs-native-cw[data-cw="gore"] { border-color: var(--hs-red); color: var(--hs-red); }
+  .hs-native-cw[data-cw="drugs"] { border-color: var(--hs-green); color: var(--hs-green); }
+  .hs-native-cw[data-cw="hate"] { border-color: var(--hs-fg); color: var(--hs-fg); }
+
   /* Heatsync emote base styles */
   .heatsync-emote-wrapper {
     position: relative !important;
@@ -2621,7 +2644,26 @@
   // viewer opts in, read from the same viewer_show_* settings the overlay reads. Nothing is shown
   // before they are read. A hidden emote is left out of every map a row reads, so its word stays text.
   const nativeCwShow = {}
-  const nativeCwHidden = (e) => !!cwHiddenCat(cwCatsOf(e), (key) => nativeCwShow[key])
+  const nativeCwHiddenCat = (e) => cwHiddenCat(cwCatsOf(e), (key) => nativeCwShow[key])
+  const nativeCwHidden = (e) => !!nativeCwHiddenCat(e)
+  // What a hidden emote leaves behind: its word draws the multichat's stub (lib/emote-cw.js cwStubHtml), not text.
+  // name -> { cat, w }. This map holds the room tiers (yours, the room's, globals); a sender's own hidden emotes sit on
+  // their set (.hsStubs). An emote whose flags have not loaded carries no category, so it is no stub (loading is not hidden).
+  const nativeCwStubs = new Map()
+  const cwStubNote = (map, name, e) => {
+    const cat = nativeCwHiddenCat(e)
+    if (cat && !map.has(name)) map.set(name, { cat, w: e.width > 0 ? e.width : 0 })
+  }
+  /** the stub for a hidden emote's word: the multichat's box at this chat's emote height; hover names the emote */
+  function cwStubNode(name, stub) {
+    const doc = new DOMParser().parseFromString(cwStubHtml(escapeHtml(stub.cat), escapeHtml(name)), 'text/html')
+    const el = /** @type {HTMLElement} */ (
+      document.importNode(/** @type {Element} */ (doc.body.firstElementChild), true)
+    )
+    el.classList.add('hs-native-cw')
+    if (stub.w > 0) el.style.minWidth = `${stub.w}px`
+    return el
+  }
   browser.storage.local
     .get(Object.values(CW_SETTING_BY_CAT))
     .then((d) => applyNativeCw(d))
@@ -2641,8 +2683,19 @@
     for (const w of /** @type {NodeListOf<HTMLElement>} */ (
       document.querySelectorAll('.heatsync-emote-wrapper[data-hs-cw]')
     )) {
-      if (cwHiddenCat((w.dataset.hsCw || '').split(','), (key) => nativeCwShow[key]))
-        w.replaceWith(document.createTextNode(w.dataset.emoteName || ''))
+      const cat = cwHiddenCat((w.dataset.hsCw || '').split(','), (key) => nativeCwShow[key])
+      if (cat) w.replaceWith(cwStubNode(w.dataset.emoteName || '', { cat, w: 0 }))
+    }
+    // a stub whose category is now shown goes back to its word, and the rows draw again
+    let reshown = false
+    for (const w of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.hs-native-cw'))) {
+      if (cwHiddenCat([w.dataset.cw || ''], (key) => nativeCwShow[key])) continue
+      w.replaceWith(document.createTextNode(w.dataset.emoteName || ''))
+      reshown = true
+    }
+    if (reshown) {
+      emoteGeneration++
+      debouncedProcessExistingMessages()
     }
     updateEmoteBridge()
   }
@@ -2767,6 +2820,7 @@
   function rebuildEmoteMapIfDirty() {
     if (!allEmotesDirty && cachedAllEmotes) return
     allEmotesDirty = false
+    nativeCwStubs.clear()
     cachedAllEmotes = new Map()
     cachedAllEmoteVariants = new Map()
     cachedRoomEmotes = new Map()
@@ -2779,7 +2833,10 @@
     // go first (highest priority), then channel, then global. Dedupe by hash so
     // a single source can't list the same emote twice.
     const _addVariant = (emote, source) => {
-      if (nativeCwHidden(emote)) return
+      if (nativeCwHidden(emote)) {
+        cwStubNote(nativeCwStubs, emote.name, emote)
+        return
+      }
       const rawUrl = emote.url || ''
       const url = rawUrl.startsWith('http') ? rawUrl : `${API_URL}${rawUrl}`
       const norm = Object.assign({}, emote, {
@@ -5231,7 +5288,7 @@
       } else if (node.nodeType === 1 && node.classList.contains('hs-textfrag')) {
         // Retro-upgrade: text was wrapped on a prior pass but its emotes
         // hadn't resolved yet (kick sender sets arrive after first render).
-        if (node.querySelector('.heatsync-emote-wrapper')) continue
+        if (node.querySelector('.heatsync-emote-wrapper, .hs-native-cw')) continue
         replaceEmotesWithStacking(node, allEmotes)
       }
     }
@@ -5411,6 +5468,7 @@
       senderKey = `twitch:${messageElement.dataset.hsCosmeticUserId}`
     }
     const senderSet = senderKey ? senderHeatsyncEmotes.get(senderKey) : null
+    rowCwStubs = senderSet?.hsStubs || null
     // The line's picks: what the sender's app announced for it (lives 10s). Ours too: our own
     // send comes back from the room like anyone's, so our row is what everyone sees.
     let userBroadcasts = null
@@ -5471,7 +5529,7 @@
         replaceEmotesPreservingImgs(textElement, allEmotes)
         continue
       }
-      if (textElement.querySelector('.heatsync-emote-wrapper')) continue
+      if (textElement.querySelector('.heatsync-emote-wrapper, .hs-native-cw')) continue
 
       // Mixed leaf (native platform emote <img> inline with text, e.g. Kick) —
       // replace per text-node so native <img> survive. Pure-text leaves take the
@@ -5942,6 +6000,8 @@
 
   // Replace emotes with overlay stacking support (emotes ending in 0 stack on previous)
   // Using DOM nodes instead of innerHTML to avoid React conflicts
+  // the sender's hidden emotes for the row being drawn (processMessage sets it just before the words are read)
+  let rowCwStubs = null
   function replaceEmotesWithStacking(element, allEmotes) {
     const text = element.textContent
     const words = text.split(HS_WS_SPLIT)
@@ -6114,7 +6174,9 @@
           resultNodes.push(document.createTextNode(pendingWhitespace))
           pendingWhitespace = ''
         }
-        resultNodes.push(document.createTextNode(word))
+        // a hidden emote's word: the stub, in everyone's lines, the viewer's own too
+        const stub = nativeCwStubs.get(trimmed) || rowCwStubs?.get(trimmed)
+        resultNodes.push(stub ? cwStubNode(trimmed, stub) : document.createTextNode(word))
       }
     }
 
@@ -7666,10 +7728,16 @@
           continue
         }
         const nameToData = emotes[key] || {}
+        /** @type {(Map<any, any> & { hsStubs?: Map<any, any>, hsPersonal?: boolean }) | null} */
         let inner = null
         for (const [name, data] of Object.entries(nameToData)) {
           if (!data?.url || (data.personal === true && data.source === '7tv' && !_uiPrefs.personalEmotes)) continue
-          if (nativeCwHidden(data)) continue
+          if (nativeCwHidden(data)) {
+            if (!inner) inner = new Map()
+            if (!inner.hsStubs) inner.hsStubs = new Map()
+            cwStubNote(inner.hsStubs, name, data)
+            continue
+          }
           if (!inner) inner = new Map()
           inner.set(name, {
             name,

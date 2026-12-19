@@ -53,7 +53,7 @@ function rig({ inventory = [], cache = new Map(), ok = true } = {}) {
   )(...names.map((k) => env[k]))
   // the next message: the box is cleared, and its picks with it
   const nextMessage = () => picks.endDraftPicks(picks.lawBox())
-  return { ...api, added, viewerPersonalEmotes, nextMessage }
+  return { ...api, added, viewerPersonalEmotes, nextMessage, picks }
 }
 
 describe('a tapped channel emote joins the inventory on send', () => {
@@ -102,4 +102,20 @@ describe('a tapped channel emote joins the inventory on send', () => {
     autoAddInputEmotes('GoodLuck')
     expect(added.length).toBe(0)
   })
+})
+
+// 12-19: a brown HEH tapped in a line went out as the room's HEH on the site. Here a click files the clicked
+// picture as the draft's pick whatever its source, and the law answers a picked word with the pick before the
+// room (send rule 1, shared/emote-law.vectors.json): the line ships what was clicked
+describe('a clicked emote is the pick of that picture, whatever its source', () => {
+  const BROWN = 'https://cdn.heatsync.org/emote/brownheh.webp'
+  for (const source of ['heatsync', 'inventory', '7tv', 'ffz']) {
+    test(`${source}: the draft holds the clicked HEH`, () => {
+      const { registerClickPasteForAutoAdd, picks, nextMessage } = rig()
+      registerClickPasteForAutoAdd('HEH', BROWN, source)
+      expect(picks.heldPick('HEH', picks.lawBox())[0]?.url).toBe(BROWN)
+      nextMessage()
+      expect(picks.heldPick('HEH', picks.lawBox())[0]).toBeUndefined()
+    })
+  }
 })

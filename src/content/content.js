@@ -6520,6 +6520,10 @@
           }
         } else {
           // NOT BLOCKED → INSERT into chat via Slate (postMessage to autocomplete-hook)
+          // The click is this draft's pick of THIS picture, as a picker tile is: a word the room also
+          // answers is still the one clicked when the line goes (a clicked brown HEH went out as the
+          // room's HEH, 12-19). The send tells the room only of an emote of yours (hsPicksOf).
+          window.__hsNativePick?.(emoteName, hash)
           // Get emote URL and hash for Slate insertion
           const imgEl = wrapper.querySelector('img')
           const emoteUrl = imgEl?.src || ''

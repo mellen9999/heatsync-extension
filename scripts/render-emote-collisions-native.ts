@@ -320,6 +320,38 @@ try {
   const told: string[][] = await sw.evaluate(() => globalThis.__told)
   check(JSON.stringify(told) === JSON.stringify([['Mine=minehash', 'Also=alsohash']]), `g. typing "W Mine hi W Also Mine" tells the room about Mine and Also, in one message (told: ${JSON.stringify(told)})`)
 
+  // g2. a click on an emote in a row is this line's pick of THAT picture: your own W clicked in a row and sent
+  // tells the room (12-19: a tapped brown HEH went out as the room's HEH). Typed by hand, W is the channel's
+  // and nobody is told (g above); the word is typed too, in case the click's insert did not reach this box.
+  await sw.evaluate(() => {
+    // @ts-ignore — service worker globals
+    globalThis.__told = []
+  })
+  await p.click('#box')
+  await p.keyboard.press('Control+A')
+  await p.keyboard.press('Backspace')
+  await p.evaluate((url: string) => {
+    const w = document.createElement('span')
+    w.className = 'heatsync-emote-wrapper'
+    w.id = 'g2-own-w'
+    w.dataset.emoteName = 'W'
+    w.dataset.emoteHash = 'invhash'
+    const img = document.createElement('img')
+    img.src = url
+    img.style.cssText = 'width:28px;height:28px'
+    w.append(img)
+    document.body.prepend(w)
+  }, E('W_inv'))
+  await p.click('#g2-own-w')
+  await p.click('#box')
+  if (!/\bW\b/.test((await p.textContent('#box')) || '')) await p.keyboard.type(' W')
+  await p.keyboard.press('Enter')
+  await p.waitForTimeout(800)
+  await p.evaluate(() => document.getElementById('g2-own-w')?.remove())
+  // @ts-ignore — service worker globals
+  const toldG2: string[][] = await sw.evaluate(() => globalThis.__told)
+  check(JSON.stringify(toldG2) === JSON.stringify([['W=invhash']]), `g2. your own W clicked in a row and sent tells the room about that W (told: ${JSON.stringify(toldG2)})`)
+
   const rc = async (word: string, tag: string) => {
     await p.evaluate(([w, t]: string[]) => {
       const row = [...document.querySelectorAll('.chat-line__message')].find((r) => (r.textContent || '').includes(w))

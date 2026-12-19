@@ -359,7 +359,11 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     else ok(`${name}: the watchdog ring stayed quiet`)
     const errA = ((A.local.hs_errors as unknown[]) || []).length
     const errB = ((B.local.hs_errors as unknown[]) || []).length
-    if (errB > errA) bad(`${name}: the add-on's own error log grew by ${errB - errA}`, ((B.local.hs_errors as unknown[]) || []).slice(errA, errA + 3))
+    // one name for the pass and the fail, so a rerun that held is seen holding (confirm.ts)
+    const errCheck = `${name}: the add-on's own error log did not grow`
+    if (errB > errA)
+      bad(`${name}: the add-on's own error log grew by ${errB - errA}`, ((B.local.hs_errors as unknown[]) || []).slice(errA, errA + 3), errCheck)
+    else ok(errCheck)
 
     // 2 every key of A is back
     const gone = lost(A, B)

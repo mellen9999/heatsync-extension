@@ -1607,8 +1607,30 @@ function _kpEventName(event) {
 // invented names cannot grow it.
 const _kpUnknownSeen = new Set()
 const KP_UNKNOWN_MAX = 40
+// Kick events the panel does not draw (or another event already draws): counted, never reported.
+const KP_IGNORED = new Set([
+  'ChannelSubscriptionEvent',
+  'LuckyUsersWhoGotGiftSubscriptionsEvent',
+  'NewActivityFeedEvent',
+  'StreamerIsLive',
+  'StopStreamBroadcast',
+  'LivestreamUpdated',
+  'FollowersUpdated',
+  'GiftsLeaderboardUpdated',
+  'KicksLeaderboardUpdated',
+  'GoalProgressUpdateEvent',
+  'PollDeleteEvent',
+  'PredictionCreated',
+  'PredictionUpdated',
+  'RewardRedeemedEvent',
+  'ChatMoveToSupportedChannelEvent',
+])
 function _kpNoteUnknown(raw) {
   const name = _kpEventName(raw)
+  if (KP_IGNORED.has(name)) {
+    _kpEventStats.ignored = (_kpEventStats.ignored || 0) + 1
+    return
+  }
   const shown = /^[A-Za-z0-9_.-]{1,64}$/.test(name) ? name : name ? '(odd name)' : '(no name)'
   _kpEventStats.unknown++
   if (_kpUnknownSeen.has(shown) || _kpUnknownSeen.size >= KP_UNKNOWN_MAX) return
@@ -1620,7 +1642,8 @@ function _kpNoteUnknown(raw) {
     plat: 'sw',
     ver: rep.ver,
     url: 'background',
-    msg: `kick tap: event the tap does not handle: ${shown}`,
+    // in brackets: the ring's scrub reads 24+ letters after a space as a token
+    msg: `kick tap: event the tap does not handle [${shown}]`,
     stack: 'kick-tap-unknown-event',
   })
 }
@@ -1648,6 +1671,8 @@ function _kpDispatch(d) {
       return _kpHandleGiftSubEvent(d)
     case 'SubscriptionEvent':
       return _kpHandleSubEvent(d)
+    case 'ChatroomClearEvent':
+      return _kpHandleClearEvent(d)
     case 'ChatroomUpdatedEvent':
       // Async (storage.session baseline load) — a rejection here is otherwise
       // an invisible unhandled promise in the SW; pin it for dbg_kick_tap.
@@ -1657,6 +1682,14 @@ function _kpDispatch(d) {
     default:
       return _kpNoteUnknown(d.event)
   }
+}
+
+// kick /clear: twitch's CLEARCHAT with no target; the panel words the line
+function _kpHandleClearEvent(d) {
+  const slug = _kpEventSlug(d)
+  if (!slug) return
+  _kpEventStats.clears = (_kpEventStats.clears || 0) + 1
+  broadcastToTabs({ type: 'kick_chat_cleared', channel: slug, time: Date.now() })
 }
 
 function _kpSlugForChatroom(chatroomId) {
@@ -1971,7 +2004,18 @@ function _kpHandleModEvent(d, kind) {
 // match the relay's exactly (server kick-stream-webhooks handleSubscription*)
 // so the overlay has one render path, and irc.js dedups source-blind when a
 // channel happens to have both transports.
-const _kpEventStats = { subs: 0, gifts: 0, pins: 0, kicks: 0, raids: 0, polls: 0, dropped: 0, unknown: 0 }
+const _kpEventStats = {
+  subs: 0,
+  gifts: 0,
+  pins: 0,
+  kicks: 0,
+  raids: 0,
+  polls: 0,
+  dropped: 0,
+  unknown: 0,
+  ignored: 0,
+  clears: 0,
+}
 // A string that came off kick's own socket, as the worker lets it on: a string, cut to `max` characters; anything
 // else is nothing. Every name and text a tap frame hands to a line or a notice goes through here.
 function kpStr(v, max) {

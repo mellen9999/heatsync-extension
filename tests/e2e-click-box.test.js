@@ -98,3 +98,35 @@ describe('what the box says about the finding', () => {
     expect(panelState(rec(FINE, FINE), S, 1000 + RECORD_MS + 1)).toBe('unknown')
   })
 })
+
+describe('a host dialog over the panel', () => {
+  test('the clear hook runs before the click, handed the selector; a throw in it never stops the click', async () => {
+    const order = []
+    class Frame {
+      async click(sel) {
+        order.push(`click ${sel}`)
+        return 'landed'
+      }
+    }
+    watchClicks(
+      Frame.prototype,
+      async () => null,
+      () => 's',
+      Date.now,
+      async (_f, sel) => {
+        order.push(`clear ${sel}`)
+        throw new Error('page gone')
+      },
+    )
+    expect(await new Frame().click('#hs-mc-input')).toBe('landed')
+    expect(order).toEqual(['clear #hs-mc-input', 'click #hs-mc-input'])
+  })
+  test("only the panel's own targets, and kick's ark-ui dialog is one the check sees", async () => {
+    const { isPanelTarget, HOST_DIALOG_OPEN } = await import('../scripts/e2e/click-box.ts')
+    expect(isPanelTarget('#hs-mc-input')).toBe(true)
+    expect(isPanelTarget('.hs-mc-tab[data-tab="x"]')).toBe(true)
+    expect(isPanelTarget('[data-testid="login"]')).toBe(false)
+    expect(isPanelTarget(undefined)).toBe(false)
+    expect(HOST_DIALOG_OPEN).toContain('[data-scope="dialog"][data-part="content"][data-state="open"]')
+  })
+})

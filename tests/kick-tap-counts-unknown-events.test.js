@@ -17,6 +17,7 @@ function make() {
   const handled = []
   const stub = (n) => (d) => handled.push([n, d.event])
   const stats = { unknown: 0 }
+  const sent = []
   const g = { __hsErrorReporterSw: { ver: 'x', capture: (r) => captured.push(r) } }
   const dispatch = new Function(
     'globalThis',
@@ -31,6 +32,8 @@ function make() {
     '_kpHandleSubEvent',
     '_kpHandleChatroomUpdated',
     '_kpModeStats',
+    '_kpEventSlug',
+    'broadcastToTabs',
     `${nameFn}\n${BG.slice(a, b)}; return _kpDispatch`,
   )(
     g,
@@ -45,8 +48,10 @@ function make() {
     stub('sub'),
     async () => {},
     {},
+    (d) => (/chatrooms\.(\d+)/.test(d.channel || '') ? 'somechan' : null),
+    (m) => sent.push(m),
   )
-  return { dispatch, captured, handled, stats }
+  return { dispatch, captured, handled, stats, sent }
 }
 
 describe('kick tap: an event it does not know', () => {
@@ -59,10 +64,10 @@ describe('kick tap: an event it does not know', () => {
   test('an unknown name is recorded once per name, with the name only', () => {
     const { dispatch, captured, stats } = make()
     for (let i = 0; i < 5; i++) dispatch({ event: 'SubscriptionEventV2', data: '{"user":"someone","secret":"x"}' })
-    dispatch({ event: 'App\\Events\\RewardRedeemedEvent', data: '{}' })
+    dispatch({ event: 'App\\Events\\SomeEventKickAddsTomorrow', data: '{}' })
     expect(captured.length).toBe(2)
     expect(captured[0].msg).toContain('SubscriptionEventV2')
-    expect(captured[1].msg).toContain('RewardRedeemedEvent')
+    expect(captured[1].msg).toContain('SomeEventKickAddsTomorrow')
     expect(JSON.stringify(captured)).not.toContain('someone')
     expect(JSON.stringify(captured)).not.toContain('secret')
     expect(stats.unknown).toBe(6)
@@ -72,11 +77,45 @@ describe('kick tap: an event it does not know', () => {
     dispatch({ event: '<img src=x onerror=1>' })
     dispatch({ event: undefined })
     dispatch({ event: 42 })
-    expect(captured.map((c) => c.msg.split(': ').pop())).toEqual(['(odd name)', '(no name)'])
+    expect(captured.map((c) => /\[([^\]]*)\]$/.exec(c.msg)?.[1])).toEqual(['(odd name)', '(no name)'])
   })
   test('invented names cannot grow it without end', () => {
     const { dispatch, captured } = make()
     for (let i = 0; i < 500; i++) dispatch({ event: `Ev${i}` })
     expect(captured.length).toBe(40)
+  })
+  test('a long name survives the error ring scrub (24+ letters after a space read as a token)', () => {
+    const { dispatch, captured } = make()
+    dispatch({ event: 'App\\Events\\AVeryLongEventNameKickMightAddOneDay' })
+    expect(captured[0].msg).toContain('[AVeryLongEventNameKickMightAddOneDay]')
+    // the scrub's long-secret rule, as src/lib/error-reporter.js has it
+    expect(/(?<=[=\s"':])[A-Za-z0-9_\-+/=]{24,}/.test(captured[0].msg)).toBe(false)
+  })
+  test('events kick sends that the panel does not draw are counted, never reported', () => {
+    const { dispatch, captured, stats } = make()
+    for (const n of ['NewActivityFeedEvent', 'ChannelSubscriptionEvent', 'LuckyUsersWhoGotGiftSubscriptionsEvent']) {
+      dispatch({ event: `App\\Events\\${n}`, data: '{"user":"someone"}' })
+    }
+    expect(captured).toEqual([])
+    expect(stats.unknown).toBe(0)
+    expect(stats.ignored).toBe(3)
+  })
+  test("a mod's /clear on kick goes to the tabs as one cleared event for that channel", () => {
+    const { dispatch, captured, sent } = make()
+    dispatch({ event: 'App\\Events\\ChatroomClearEvent', channel: 'chatrooms.123.v2', data: '{"id":"x"}' })
+    dispatch({ event: 'App\\Events\\ChatroomClearEvent', channel: 'nowhere', data: '{}' })
+    expect(captured).toEqual([])
+    expect(sent.length).toBe(1)
+    expect(sent[0].type).toBe('kick_chat_cleared')
+    expect(sent[0].channel).toBe('somechan')
+  })
+})
+
+describe('kick /clear reaches the panel', () => {
+  test('the panel listens for the type the tap sends and words it like twitch', async () => {
+    const irc = await Bun.file(new URL('../src/multichat/irc.js', import.meta.url)).text()
+    const at = irc.indexOf("message.type === 'kick_chat_cleared'")
+    expect(at).toBeGreaterThan(0)
+    expect(irc.slice(at, at + 900)).toContain("t('mc_irc_chat_cleared')")
   })
 })

@@ -58,7 +58,7 @@ async function watchMerged(p: any, label: string) {
   const ring = await ringSince(p, t0)
   const quiet = ring.recent.filter((e: any) => e.e === 'dom_quiet' || e.e === 'render_stall' || e.e === 'unpinned')
   info(`${label}: platforms ${[...seen].join('+') || 'none'}, longest still ${Math.round(worstStill / 1000)}s, ring ${JSON.stringify(ring.counts)}`)
-  if (!seen.has('twitch') || !seen.has('kick')) bad(`${label}: the merged chat did not show both platforms`, [...seen])
+  if (!seen.has('twitch') || !seen.has('kick')) bad(`${label}: the merged chat did not show both platforms`, [...seen], `${label}: twitch and kick rows both arrive`)
   else ok(`${label}: twitch and kick rows both arrive`)
   if (worstStill > STUCK_MS) {
     bad(`${label}: the newest row sat still for ${Math.round(worstStill / 1000)}s on two busy chats`)

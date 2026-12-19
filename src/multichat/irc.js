@@ -1651,6 +1651,32 @@ class KickChat extends ChatClient {
         return
       }
 
+      // kick /clear: the line a twitch CLEARCHAT with no target draws
+      if (message.type === 'kick_chat_cleared' && message.channel) {
+        const channel = message.channel.toLowerCase()
+        if (!this.channels.has(channel)) return
+        const time = Number(message.time) || Date.now()
+        const text = t('mc_irc_chat_cleared')
+        const msg = {
+          type: 'notice',
+          noticeType: 'ban_success',
+          user: 'system',
+          text,
+          color: '#808080',
+          badges: '',
+          channel,
+          time,
+          platform: 'kick',
+          id: `kickclear-${channel}-${time}`,
+          systemMsg: text,
+          targetUser: '',
+        }
+        this.channels.get(channel).push(msg)
+        this._appendToBg(msg)
+        this.emit('message', msg)
+        return
+      }
+
       // Kick pinned messages — same gold notice line twitch's pinned-chat
       // pubsub renders (main-messages.js noticeKind 'pin'), shaped like the mode_change
       // branch above so it rides the shared usernotice path.

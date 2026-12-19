@@ -5,7 +5,7 @@
  * multichat global, so its real source is evaluated against stubs.
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, setSystemTime, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { t } from './t-stub.js'
@@ -56,16 +56,23 @@ function load({ enabled = true } = {}) {
 
 describe('stream summary', () => {
   test('counts msgs, unique chatters, mentions, peak/s, top chatters + emotes', () => {
-    const m = load()
-    m.bumpStreamStats('Chan', { user: 'a', text: 'KEKW hi' }, true)
-    m.bumpStreamStats('chan', { user: 'a', text: 'KEKW' }, false)
-    m.bumpStreamStats('chan', { user: 'b', text: 'yo' }, false)
-    m._flushStatsScanQueue()
-    const out = text(m.buildStreamSummary('chan', false))
-    expect(out).toContain('chan stream summary')
-    expect(out).toContain('3 msgs · 2 chatters · 1 mentions · 3/s peak')
-    expect(out).toContain('top chatters a 2 · b 1')
-    expect(out).toContain('top emotes KEKW 2')
+    // peak/s counts by the clock's whole second: on the real clock the three lines could straddle a
+    // second and read 2/s (main's ci, 12-19). Held mid-second, the three are one second's worth
+    setSystemTime(new Date('2026-12-19T12:00:00.500Z'))
+    try {
+      const m = load()
+      m.bumpStreamStats('Chan', { user: 'a', text: 'KEKW hi' }, true)
+      m.bumpStreamStats('chan', { user: 'a', text: 'KEKW' }, false)
+      m.bumpStreamStats('chan', { user: 'b', text: 'yo' }, false)
+      m._flushStatsScanQueue()
+      const out = text(m.buildStreamSummary('chan', false))
+      expect(out).toContain('chan stream summary')
+      expect(out).toContain('3 msgs · 2 chatters · 1 mentions · 3/s peak')
+      expect(out).toContain('top chatters a 2 · b 1')
+      expect(out).toContain('top emotes KEKW 2')
+    } finally {
+      setSystemTime()
+    }
   })
 
   test('an ended stream is titled as the recap', () => {

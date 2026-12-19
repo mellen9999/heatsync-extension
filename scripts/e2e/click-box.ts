@@ -34,16 +34,29 @@ export function panelState(rec: ClickRecord | null, scenario: string, now: numbe
 
 const MARK = Symbol.for('hs.clickBoxWatched')
 
+/**
+ * Kick's dialogs since 12-17 are ark-ui (data-scope="dialog"), its login among them: a full-window
+ * backdrop at z-index 601 that takes every click meant for the panel under it. One that a step opened
+ * by chance (a key the player binds, a signed-out control) and never closed turned each later panel
+ * click into "click: Timeout" — s16, s18, s22 and s28 on 12-18 and 12-19, all on kick's login backdrop.
+ */
+export const HOST_DIALOG_OPEN = '[data-scope="dialog"][data-part="content"][data-state="open"], [class*="z-dialog"][data-state="open"], dialog[open]'
+/** a click meant for the panel (its ids and classes all start hs-) */
+export const isPanelTarget = (selector: unknown): boolean => typeof selector === 'string' && /[#.]hs-/.test(selector)
+
 export function watchClicks(
   proto: { click: (...a: any[]) => Promise<unknown> } & Record<symbol, unknown>,
   read: (frame: any) => Promise<PanelLook | null>,
   scenarioOf: () => string,
   now: () => number = Date.now,
+  // runs first, handed the frame and the click's selector: lib.ts closes a host dialog that would take the click
+  clear?: (frame: any, selector: unknown) => Promise<unknown>,
 ) {
   if (proto[MARK]) return
   proto[MARK] = true
   const orig = proto.click
   proto.click = async function (this: any, ...args: any[]) {
+    if (clear) await clear(this, args[0]).catch(() => {})
     const before = await read(this)
     try {
       return await orig.apply(this, args)

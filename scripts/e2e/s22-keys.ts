@@ -62,7 +62,9 @@ const snap = (p: any): Promise<Snap> =>
       fs: !!document.fullscreenElement,
       theatre,
       cc: document.querySelector('.ytp-subtitles-button')?.getAttribute('aria-pressed') ?? null,
-      dialogs: document.querySelectorAll('dialog[open], [class*="z-dialog"][data-state="open"]').length,
+      // kick's dialogs are ark-ui since 12-17 (data-scope="dialog"): the old selector alone missed its
+      // login, left it open, and its backdrop took every later click on the panel
+      dialogs: document.querySelectorAll('dialog[open], [class*="z-dialog"][data-state="open"], [data-scope="dialog"][data-part="content"][data-state="open"]').length,
       src: v ? String(v.currentSrc || v.src || '') : '',
       vid: v ? v.__s22 : 0,
     }

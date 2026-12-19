@@ -1422,8 +1422,10 @@ async function init() {
         // Dedup: skip if same event was shown in last 60s. Key by channel too —
         // redeem text carries no channel, so a global text key would drop an
         // identical reward redeemed in a different channel as a false duplicate.
+        // ...and by who: two people redeeming the same reward within a minute are two rows
+        const actor = msg.eventType === 'stream:redeem' ? msg.user : null
         const now = Date.now()
-        const dedupKey = `${channel}\0${text}`
+        const dedupKey = `${channel}\0${actor || ''}\0${text}`
         if (streamEventDedup.has(dedupKey) && now - streamEventDedup.get(dedupKey) < 60000) return
         streamEventDedup.set(dedupKey, now)
         // Prune old entries
@@ -1435,7 +1437,6 @@ async function init() {
 
         log('[Stream]', channel, text)
         notifyStreamEvent(channel, msg.eventType, msg.game, msg.platform)
-        const actor = msg.eventType === 'stream:redeem' ? msg.user : null
         const evt = {
           type: 'stream-event',
           eventClass,
@@ -1459,7 +1460,11 @@ async function init() {
             : null
         if (liveBuffer) {
           const existing = liveBuffer.getAll()
-          if (!existing.some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+          if (
+            !existing.some(
+              (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
+            )
+          ) {
             liveBuffer.push(evt)
             saveStreamEvent(evt)
           }
@@ -1470,7 +1475,11 @@ async function init() {
           const chBuffer = irc?.channels?.get(channel) || kickChat?.channels?.get(channel)
           if (chBuffer) {
             const existing = chBuffer.getAll()
-            if (!existing.some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+            if (
+              !existing.some(
+                (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
+              )
+            ) {
               chBuffer.push(evt)
               if (!liveBuffer) saveStreamEvent(evt)
             }
@@ -1600,7 +1609,11 @@ async function init() {
       const chBuffer = irc?.channels?.get(channel)
       if (chBuffer) {
         const existing = chBuffer.getAll()
-        if (!existing.some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+        if (
+          !existing.some(
+            (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
+          )
+        ) {
           chBuffer.push(evt)
           saveStreamEvent(evt)
         }
@@ -1610,7 +1623,11 @@ async function init() {
         const liveBuffer = irc?.channels?.get(liveChannel)
         if (liveBuffer && liveBuffer !== chBuffer) {
           const existing = liveBuffer.getAll()
-          if (!existing.some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+          if (
+            !existing.some(
+              (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
+            )
+          ) {
             liveBuffer.push(evt)
           }
         }

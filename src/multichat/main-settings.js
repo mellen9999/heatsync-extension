@@ -1269,8 +1269,12 @@ const eventPlatformField = (p) => {
 }
 // Same notice twice: identical text AND (for emote notices) within a minute.
 // Text alone made a second removal of the same emote, days later, vanish.
+// Two people redeeming the same reward say the same words: the redeemer (actor) tells them apart.
+const sameActor = (a, b) => (a.actor || null) === (b.actor || null)
 const sameStreamEvent = (a, b) =>
-  a.text === b.text && (!isEmoteEvent(a) || Math.abs((a.time || 0) - (b.time || 0)) < EMOTE_EVENT_DUP_MS)
+  a.text === b.text &&
+  sameActor(a, b) &&
+  (!isEmoteEvent(a) || Math.abs((a.time || 0) - (b.time || 0)) < EMOTE_EVENT_DUP_MS)
 // Over the cap, shed the oldest ordinary events first so a burst of go-live
 // pings can't push emote notices out of storage.
 function pruneStreamEvents(events) {

@@ -1395,6 +1395,11 @@ async function init() {
           if (!hermesToggles?.poll) return
           text = `[${channel}] \u25C6 ${msg.title ? t('mc_main_ev_poll_titled', [String(msg.title)]) : t('mc_main_ev_poll')}`
           eventClass = 'event-poll'
+        } else if (msg.eventType === 'stream:prediction-start') {
+          // kick's prediction line (the tap), worded and gated as twitch's prediction-start
+          if (!hermesToggles?.pred) return
+          text = `[${channel}] \u25C6 ${msg.title ? t('mc_main_ev_pred_titled', [String(msg.title)]) : t('mc_main_ev_pred')}`
+          eventClass = 'event-pred'
         } else if (msg.eventType === 'stream:hype-start') {
           if (!hermesToggles?.hype) return
           text = `[${channel}] \u25C6 ${t('mc_main_ev_hype_start')}`

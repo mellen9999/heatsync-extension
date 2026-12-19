@@ -1620,8 +1620,6 @@ const KP_IGNORED = new Set([
   'KicksLeaderboardUpdated',
   'GoalProgressUpdateEvent',
   'PollDeleteEvent',
-  'PredictionCreated',
-  'PredictionUpdated',
   'RewardRedeemedEvent',
   'ChatMoveToSupportedChannelEvent',
 ])
@@ -1663,6 +1661,10 @@ function _kpDispatch(d) {
       return _kpHandleHostEvent(d)
     case 'PollUpdateEvent':
       return _kpHandlePollEvent(d)
+    case 'PredictionCreated':
+      return _kpHandlePredictionEvent(d, true)
+    case 'PredictionUpdated':
+      return _kpHandlePredictionEvent(d, false)
     case 'PinnedMessageCreatedEvent':
       return _kpHandlePinEvent(d, true)
     case 'PinnedMessageDeletedEvent':
@@ -2292,6 +2294,41 @@ function _kpHandlePollEvent(d) {
   if (_kpPollSeen.size > 50) for (const [k, until] of _kpPollSeen) if (until <= now) _kpPollSeen.delete(k)
   _kpEventStats.polls++
   broadcastToTabs({ type: 'stream_event', eventType: 'stream:poll-start', platform: 'kick', channel: slug, title })
+}
+
+// Kick predictions, twitch's twin (twitch-api.js maybeBroadcastNewPrediction): one line when a new prediction
+// opens, never for one already running when the room was joined. PredictionCreated is the opening; an
+// update (votes, locked, resolved) only marks its id seen. The object is kick's own, as
+// /api/v2/channels/<slug>/predictions/latest returns it (probed 12-19): {id, title, state, ...}.
+const _kpPredSeen = new Map() // prediction id -> ms it may be forgotten
+function _kpHandlePredictionEvent(d, created) {
+  const ev = _kpEventParse(d)
+  // the chatroom or the channel scope (kick moves events between them): either names the room
+  const cm = /^channel_(\d+)$/.exec(d.channel || '')
+  const slug = ev && (_kpEventSlug(d) || (cm ? _kpSlugForChannelId(cm[1]) : null))
+  if (!slug) return
+  const pred = ev.prediction && typeof ev.prediction === 'object' ? ev.prediction : ev
+  const id = kpStr(String(pred?.id ?? ''), 64)
+  const title = kpStr(pred?.title, 120).trim()
+  if (!id) {
+    _kpEventStats.dropped++
+    return
+  }
+  const now = Date.now()
+  const seen = (_kpPredSeen.get(id) || 0) > now
+  const secs = Math.min(86400, Math.max(60, Number(pred.duration) || 0))
+  _kpPredSeen.set(id, now + (secs + 3600) * 1000)
+  if (_kpPredSeen.size > 50) for (const [k, until] of _kpPredSeen) if (until <= now) _kpPredSeen.delete(k)
+  if (seen || !created) return
+  if (pred.state != null && pred.state !== 'ACTIVE') return
+  _kpEventStats.predictions = (_kpEventStats.predictions || 0) + 1
+  broadcastToTabs({
+    type: 'stream_event',
+    eventType: 'stream:prediction-start',
+    platform: 'kick',
+    channel: slug,
+    title,
+  })
 }
 
 async function kickTapJoin(slug) {

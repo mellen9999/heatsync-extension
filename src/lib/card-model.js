@@ -31,10 +31,9 @@
 // mirror byte-for-byte into the extension bundle. Keep these two lists in
 // sync if the heat ladder ever changes.
 const HEAT_TIERS = [
-  { min: 5000, tone: 'mythic' },
-  { min: 1000, tone: 'erupting' },
-  { min: 250, tone: 'hot' },
-  { min: 50, tone: 'warm' },
+  { min: 2000, tone: 'erupting' },
+  { min: 500, tone: 'hot' },
+  { min: 100, tone: 'warm' },
   { min: 10, tone: 'spark' },
   { min: 1, tone: 'cold' },
 ]

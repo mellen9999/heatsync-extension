@@ -484,7 +484,6 @@
 .hs-card-sheet-row[data-tone="heat-warm"] dd { color: #ffff00; }
 .hs-card-sheet-row[data-tone="heat-hot"] dd { color: #ffff00; font-weight: 700; }
 .hs-card-sheet-row[data-tone="heat-erupting"] dd { color: #ff0000; font-weight: 700; }
-.hs-card-sheet-row[data-tone="heat-mythic"] dd { color: #ff0000; font-weight: 700; outline: 1px solid #ff0000; outline-offset: -1px; }
 .hs-card-sheet-row[data-tone="you-follow"] dd,
 .hs-card-sheet-row[data-tone="you-sub"] dd { color: #00ffff; }
 .hs-card-sheet-row[data-tone="they-follow"] dd,

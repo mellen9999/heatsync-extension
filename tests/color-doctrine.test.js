@@ -375,7 +375,7 @@ describe('colour doctrine — 8 colours', () => {
   const USER_COLOUR =
     "a name colour's default or a picker value: user content, never themed (the lift reads the theme instead)"
   const PALETTE_LITERALS = new Map([
-    ['src/multichat/styles/20-card.css', [47, SITE_OWNED]],
+    ['src/multichat/styles/20-card.css', [45, SITE_OWNED]],
     ['src/multichat/styles/21-brand-rows.css', [6, SITE_OWNED]],
     ['src/lib/badge-catalogue.js', [8, 'the site badge catalogue, byte-synced: badge colours are data on both sides']],
     [

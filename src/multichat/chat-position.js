@@ -664,6 +664,7 @@ function applyPlatformPositionOverrides() {
           } catch (_) {}
         }
       }
+      if (isKick) liftKickPanelLayer(container, false)
     } else {
       container.dataset._hsChatOverride = '1'
       GEOM_PROPS.forEach((p) => {
@@ -684,7 +685,9 @@ function applyPlatformPositionOverrides() {
       // buttons aren't trapped under Following/Browse (HS lives inside
       // .channel-root__right-column's z=1 stacking context, can't outrank).
       const twitchTopOffset = hostPlatform === 'twitch' && !theatreMode ? _twitchTopNavH : 0
-      const topPx = `${twitchTopOffset}px`
+      // kick: the panel now outranks the page (liftKickPanelLayer), so left and top start under kick's bar, not over it
+      const topPx = isKick && !theatreMode ? 'var(--hs-kick-topnav-h, 0px)' : `${twitchTopOffset}px`
+      if (isKick) liftKickPanelLayer(container, true)
       if (chatPosition === 'left') {
         container.style.setProperty('top', topPx, 'important')
         container.style.setProperty('bottom', '0', 'important')

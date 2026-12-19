@@ -403,6 +403,26 @@ function kickPageHidden(el) {
     if (e.style?.getPropertyValue('display') === 'none') return true
   return false
 }
+// A docked panel (bottom, top, left) is fixed at z 9999, but on a channel page it lives beside the chatroom, and
+// since 12-17 kick draws that column as its own layer (z 301) under its sidebar (z 401): the sidebar covered the
+// panel's left end and no click reached its tabs. Docked, the layers between the panel and <body> stand down
+// (z-index auto, inline, so a kick class can not win back); back on the right, or moved, each gets its own back.
+// (each lifted layer carries what it had in data-hs-lifted: no state here, which chat-position.js would reach
+// from the first layout, before a `let` of this file exists)
+function liftKickPanelLayer(c, on) {
+  for (const el of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-hs-lifted]'))) {
+    const z = el.dataset.hsLifted
+    if (z) el.style.setProperty('z-index', z)
+    else el.style.removeProperty('z-index')
+    delete el.dataset.hsLifted
+  }
+  if (!on || !c) return
+  for (let e = c.parentElement; e && e !== document.body; e = e.parentElement) {
+    if (getComputedStyle(e).zIndex === 'auto') continue
+    e.dataset.hsLifted = e.style.getPropertyValue('z-index')
+    e.style.setProperty('z-index', 'auto', 'important')
+  }
+}
 // Theatre is read from the page on screen. Kick keeps the pages it left in the page, hidden, and a copy left in
 // theatre could keep its flag: the first [data-theatre="true"] anywhere would then hold the new page in theatre.
 // (On the live page a soft nav drew a single, fresh wrapper, so a flagged hidden copy was not seen there; the

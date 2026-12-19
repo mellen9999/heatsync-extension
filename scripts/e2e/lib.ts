@@ -22,7 +22,7 @@ import { mkTmp, sweepStale } from '../lib/tmp'
 import { scrub, scrubDeep, noteChat } from './chat-scrub'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
-import { lastClick, panelState, watchClicks } from './click-box'
+import { HOST_DIALOG_OPEN, isPanelTarget, lastClick, panelState, watchClicks } from './click-box'
 import { knownIssue, utcDay } from './known'
 import type { PanelLook } from './panel-shape'
 
@@ -81,6 +81,23 @@ export function badAs(check: string, reason: string, detail?: unknown) {
 }
 export function info(msg: string) {
   console.log(`    · ${scrub(msg)}`)
+}
+
+/**
+ * A host dialog left open over the panel (kick's login, 12-18) is closed before a click meant for
+ * the panel, with Escape as a person would, and said out loud: it is the host's, never a finding.
+ */
+async function clearHostDialog(frame: any, selector: unknown) {
+  if (!isPanelTarget(selector)) return
+  const page = frame.page?.()
+  if (!page || frame !== page.mainFrame()) return
+  const open = async () => (await page.$$(HOST_DIALOG_OPEN).catch(() => [])).length
+  if (!(await open())) return
+  for (let i = 0; i < 2 && (await open()); i++) {
+    await page.keyboard.press('Escape')
+    await sleep(400)
+  }
+  info(`a host dialog was open over the panel and was closed before the click (${(await open()) ? 'it stayed' : 'gone'})`)
 }
 
 /** the panel's box on the page this frame belongs to, null when the page does not answer in 3s */
@@ -151,7 +168,7 @@ export async function launch(
   ctx.on('page', watchWall)
   for (const pg of ctx.pages()) watchWall(pg)
   // every click remembers the panel's box beside it: a known "click timed out" is forgiven only for a panel that was fine (known.ts)
-  const watchClick = (pg: any) => watchClicks(Object.getPrototypeOf(pg.mainFrame()), readPanel, () => _scenario)
+  const watchClick = (pg: any) => watchClicks(Object.getPrototypeOf(pg.mainFrame()), readPanel, () => _scenario, Date.now, clearHostDialog)
   ctx.on('page', watchClick)
   for (const pg of ctx.pages()) watchClick(pg)
   if (opts.onPage) {

@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "tu es à jour : rien de nouveau sous ta ligne de lecture"
+  },
+  "mc_settings_community_mutes": {
+    "message": "masquages de la communauté"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "masque les gens que beaucoup de spectateurs ont masqués dans ce canal. seul le nom du canal part vers heatsync.org, jamais ta connexion"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "masqué par au moins"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "combien de spectateurs doivent avoir masqué quelqu’un avant qu’il soit caché. plus bas cache plus de monde"
   }
 }

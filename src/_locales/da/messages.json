@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "du er ajour: intet nyt under din læselinje"
+  },
+  "mc_settings_community_mutes": {
+    "message": "fællesskabets mutes"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "skjuler folk, som mange seere har mutet i den kanal. kun kanalens navn sendes til heatsync.org, aldrig dit login"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "mutet af mindst"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "hvor mange seere der skal have mutet nogen, før de skjules. lavere skjuler flere"
   }
 }

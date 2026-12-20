@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "olet ajan tasalla: lukuviivan alla ei ole mitään uutta"
+  },
+  "mc_settings_community_mutes": {
+    "message": "yhteisön mykistykset"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "piilottaa ihmiset, jotka moni katsoja on mykistänyt siinä kanavassa. heatsync.orgille lähtee vain kanavan nimi, ei koskaan kirjautumistasi"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "mykistänyt vähintään"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "kuinka monen katsojan on pitänyt mykistää joku, ennen kuin hänet piilotetaan. pienempi piilottaa useampia"
   }
 }

@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "alles gelesen: unter deiner leselinie ist nichts neu"
+  },
+  "mc_settings_community_mutes": {
+    "message": "community-stummschaltungen"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "blendet leute aus, die viele zuschauer in diesem kanal stummgeschaltet haben. nur der kanalname geht an heatsync.org, nie dein login"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "stummgeschaltet von mindestens"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "wie viele zuschauer jemanden stummgeschaltet haben müssen, bevor er ausgeblendet wird. weniger blendet mehr leute aus"
   }
 }

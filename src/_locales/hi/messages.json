@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "आप अप टू डेट हैं: पढ़ने की रेखा के नीचे कुछ नया नहीं"
+  },
+  "mc_settings_community_mutes": {
+    "message": "समुदाय के म्यूट"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "उस चैनल में जिन्हें कई दर्शकों ने म्यूट किया है, उन्हें छिपाता है। heatsync.org को सिर्फ़ चैनल का नाम भेजा जाता है, आपका लॉगिन कभी नहीं"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "कम से कम इतनों ने म्यूट किया"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "किसी को छिपाने से पहले कितने दर्शकों ने उसे म्यूट किया होना चाहिए। कम संख्या से ज़्यादा लोग छिपते हैं"
   }
 }

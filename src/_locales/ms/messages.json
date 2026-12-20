@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "sudah terkini: tiada yang baharu di bawah garis bacaan"
+  },
+  "mc_settings_community_mutes": {
+    "message": "senyap komuniti"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "sembunyikan orang yang disenyapkan ramai penonton dalam saluran itu. hanya nama saluran dihantar ke heatsync.org, tidak pernah log masuk kamu"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "disenyapkan oleh sekurang-kurangnya"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "berapa ramai penonton mesti telah menyenyapkan seseorang sebelum disembunyikan. makin rendah makin ramai disembunyikan"
   }
 }

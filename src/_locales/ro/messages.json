@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "ești la zi: nimic nou sub linia de citire"
+  },
+  "mc_settings_community_mutes": {
+    "message": "mute-uri ale comunității"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "ascunde oamenii pe care mulți spectatori i-au dat pe mute în acel canal. la heatsync.org ajunge doar numele canalului, niciodată autentificarea ta"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "dat pe mute de cel puțin"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "câți spectatori trebuie să fi dat pe mute pe cineva înainte să fie ascuns. mai puțin ascunde mai mulți oameni"
   }
 }

@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "наваксал си: няма нищо ново под линията за четене"
+  },
+  "mc_settings_community_mutes": {
+    "message": "заглушаване от общността"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "скрива хората, които много зрители са заглушили в този канал. към heatsync.org се изпраща само името на канала, никога входът ти"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "заглушен от поне"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "колко зрители трябва да са заглушили някого, преди да бъде скрит. по-малко число скрива повече хора"
   }
 }

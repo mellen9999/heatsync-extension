@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "jsi v obraze: pod čárou čtení není nic nového"
+  },
+  "mc_settings_community_mutes": {
+    "message": "komunitní ztlumení"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "skryje lidi, které v tom kanálu ztlumilo hodně diváků. na heatsync.org se posílá jen název kanálu, nikdy tvoje přihlášení"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "ztlumeno alespoň"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "kolik diváků musí někoho ztlumit, než se skryje. nižší číslo skryje víc lidí"
   }
 }

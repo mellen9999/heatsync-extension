@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "อ่านทันแล้ว: ไม่มีอะไรใหม่ใต้เส้นที่อ่านถึง"
+  },
+  "mc_settings_community_mutes": {
+    "message": "การปิดเสียงจากชุมชน"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "ซ่อนคนที่ผู้ชมจำนวนมากปิดเสียงในช่องนั้น ส่งเฉพาะชื่อช่องไปที่ heatsync.org ไม่ส่งการล็อกอินของคุณเลย"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "ถูกปิดเสียงโดยอย่างน้อย"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "ต้องมีผู้ชมกี่คนปิดเสียงใครสักคนก่อนจะถูกซ่อน ตัวเลขน้อยลงจะซ่อนคนมากขึ้น"
   }
 }

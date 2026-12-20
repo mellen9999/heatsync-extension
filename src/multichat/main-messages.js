@@ -8,14 +8,15 @@ function hsNameMarksHtml(since, badgeId) {
   return (since ? renderPlusTenureToken(since) : '') + renderHsBadgeToken(badgeId)
 }
 
-// A blocked person, or one hidden in this tab (/hide, per tab only), is never
-// drawn. m.actor covers stream-events whose sender rides in actor, not user:
+// A blocked person, one hidden in this tab (/hide, per tab only), or one the channel's community
+// mutes list (community-mutes.js) is never drawn. m.actor covers stream-events whose sender rides in actor, not user:
 // channel-point redeems and 7TV emote-change banners; online/offline/raid/hype/
 // sub events leave actor null, so their banners still render. The render pass
 // filters on this too, so a row already on screen leaves when the block lands
 // (an existing row is reused, never rebuilt) and comes back on unblock.
 function isMsgUserDropped(m, tabId) {
   const p = m.platform || 'twitch' // twitch chat carries no platform; the keys are twitch:<name>
+  if (communityMuteHides(m)) return true // the people many muted in that channel (opt-in, in memory)
   if (m.user && (isUserBlocked(m.user, p) || isUserHiddenInTab(m.user, p, tabId))) return true
   return !!(m.actor && (isUserBlocked(m.actor, p) || isUserHiddenInTab(m.actor, p, tabId)))
 }

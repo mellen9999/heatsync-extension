@@ -1977,6 +1977,41 @@ const SETTINGS = [
     control: 'pill',
     rerender: true,
   },
+  {
+    // The people many others muted in a channel, hidden in that channel (multichat/community-mutes.js,
+    // GET /api/community-mutes/:channel, anonymous). Off, like the site's `useCommunityMutes` and the
+    // terminal's `community_mutes`. This device only, as theirs; the lists are never stored.
+    key: 'hs_community_mutes',
+    type: 'bool',
+    default: false,
+    scope: 'local',
+    category: 'filters',
+    section: 'messages',
+    sectionKey: 'lib_sec_messages',
+    labelKey: 'mc_settings_community_mutes',
+    tipKey: 'mc_settings_community_mutes_desc',
+    control: 'pill',
+    alias: 'communitymutes crowd muted many people spam bots hide muted by others',
+    apply: 'communityMutes',
+  },
+  {
+    // How many people must have muted a name in a channel before it is hidden there: the site's
+    // `communityMuteThreshold` (2 to 500, 25 to start).
+    key: 'hs_community_mute_threshold',
+    type: 'range',
+    default: 25,
+    scope: 'local',
+    category: 'filters',
+    section: 'messages',
+    sectionKey: 'lib_sec_messages',
+    labelKey: 'mc_settings_community_mute_count',
+    tipKey: 'mc_settings_community_mute_count_desc',
+    control: 'range',
+    alias: 'communitymutethreshold how many people muted',
+    apply: 'communityMutes',
+    dependsOn: { key: 'hs_community_mutes' },
+    options: { min: 2, max: 500, step: 1 },
+  },
 
   // ── filters / rules — per-rule highlight/hide engine ─────────────────
   // Stored as a JSON string in chrome.storage.local (array can be large).

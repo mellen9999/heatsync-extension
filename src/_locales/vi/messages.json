@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "bạn đã theo kịp: không có gì mới dưới đường đọc"
+  },
+  "mc_settings_community_mutes": {
+    "message": "tắt tiếng từ cộng đồng"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "ẩn những người mà nhiều người xem đã tắt tiếng trong kênh đó. chỉ tên kênh được gửi tới heatsync.org, không bao giờ là đăng nhập của bạn"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "bị tắt tiếng bởi ít nhất"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "cần bao nhiêu người xem tắt tiếng một người thì mới ẩn họ. số nhỏ hơn thì ẩn nhiều người hơn"
   }
 }

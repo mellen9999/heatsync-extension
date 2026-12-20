@@ -524,6 +524,7 @@ const _APPLIERS = {
   pickerRoomOnly: () => mcApplyRoomOnly(),
   srAnnounce: (v) => srApplyMode(v),
   readLine: () => readLineSettingChanged(),
+  communityMutes: () => communityMutesSettingChanged(),
   streamer: () => streamerSet(),
   // Repaint every tab and start/stop the heat ticker to match the new mode.
   tabCounter: () => {

@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "אתה מעודכן: אין שום דבר חדש מתחת לקו הקריאה"
+  },
+  "mc_settings_community_mutes": {
+    "message": "השתקות הקהילה"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "מסתיר אנשים שצופים רבים השתיקו באותו ערוץ. רק שם הערוץ נשלח אל heatsync.org, לעולם לא ההתחברות שלך"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "הושתק על ידי לפחות"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "כמה צופים צריכים להשתיק מישהו לפני שהוא מוסתר. מספר נמוך יותר מסתיר יותר אנשים"
   }
 }

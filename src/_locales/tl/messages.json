@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "updated ka na: walang bago sa ilalim ng linya ng pagbasa"
+  },
+  "mc_settings_community_mutes": {
+    "message": "mga mute ng komunidad"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "itinatago ang mga taong na-mute ng maraming manonood sa channel na iyon. pangalan lang ng channel ang ipinapadala sa heatsync.org, hindi kailanman ang login mo"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "na-mute ng hindi bababa sa"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "ilang manonood ang dapat nag-mute sa isang tao bago siya itago. mas mababa, mas maraming nakatago"
   }
 }

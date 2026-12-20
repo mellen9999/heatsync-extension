@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "已追上：已讀線下方沒有新內容"
+  },
+  "mc_settings_community_mutes": {
+    "message": "社群封鎖"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "隱藏該頻道裡很多觀眾封鎖過的人。只會把頻道名稱傳送到 heatsync.org，絕不傳送你的登入資訊"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "至少被這麼多人封鎖"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "要有多少觀眾封鎖某人，才會把他隱藏。數字越小，隱藏的人越多"
   }
 }

@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "estás em dia: nada de novo por baixo da tua linha de leitura"
+  },
+  "mc_settings_community_mutes": {
+    "message": "silenciamentos da comunidade"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "esconde quem muitos espectadores silenciaram nesse canal. só o nome do canal vai para o heatsync.org, nunca o teu início de sessão"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "silenciado por pelo menos"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "quantos espectadores têm de ter silenciado alguém antes de essa pessoa ser escondida. menor esconde mais gente"
   }
 }

@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "είσαι ενημερωμένος: τίποτα νέο κάτω από τη γραμμή ανάγνωσης"
+  },
+  "mc_settings_community_mutes": {
+    "message": "σίγαση από την κοινότητα"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "κρύβει άτομα που πολλοί θεατές έχουν σιγήσει σε αυτό το κανάλι. στο heatsync.org στέλνεται μόνο το όνομα του καναλιού, ποτέ η σύνδεσή σου"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "σιγασμένος από τουλάχιστον"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "πόσοι θεατές πρέπει να έχουν σιγήσει κάποιον πριν κρυφτεί. χαμηλότερο κρύβει περισσότερα άτομα"
   }
 }

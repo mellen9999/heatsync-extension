@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "du är ikapp: inget nytt under läslinjen"
+  },
+  "mc_settings_community_mutes": {
+    "message": "gemenskapens mutes"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "döljer personer som många tittare har mutat i den kanalen. bara kanalens namn skickas till heatsync.org, aldrig din inloggning"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "mutad av minst"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "hur många tittare som måste ha mutat någon innan personen döljs. lägre döljer fler"
   }
 }

@@ -17,9 +17,10 @@ const PRED = SRC.slice(s, SRC.indexOf('\nfunction buildMessageDiv', s))
 function dropped(blocked, hidden) {
   const b = new Set(blocked)
   const h = new Map(Object.entries(hidden).map(([tab, us]) => [tab, new Set(us)]))
-  return new Function('isUserBlocked', 'isUserHiddenInTab', `${PRED}\nreturn isMsgUserDropped`)(
+  return new Function('isUserBlocked', 'isUserHiddenInTab', 'communityMuteHides', `${PRED}\nreturn isMsgUserDropped`)(
     (u, p) => userSetMatches(b, u, p),
     (u, p, tab) => !!h.get(tab) && userSetMatches(h.get(tab), u, p),
+    () => false, // no community list here (tests/community-mutes.test.js)
   )
 }
 

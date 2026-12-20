@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "sudah terbaca semua: tidak ada yang baru di bawah garis bacamu"
+  },
+  "mc_settings_community_mutes": {
+    "message": "bisu dari komunitas"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "menyembunyikan orang yang dibisukan banyak penonton di kanal itu. hanya nama kanal yang dikirim ke heatsync.org, tidak pernah loginmu"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "dibisukan oleh minimal"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "berapa banyak penonton yang harus membisukan seseorang sebelum disembunyikan. makin kecil makin banyak yang disembunyikan"
   }
 }

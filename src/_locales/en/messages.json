@@ -8557,5 +8557,17 @@
   },
   "mc_readline_caught_up": {
     "message": "caught up: nothing new below your read line"
+  },
+  "mc_settings_community_mutes": {
+    "message": "community mutes"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "hide people that many viewers muted in that channel. only the channel's name is sent to heatsync.org, never your login"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "muted by at least"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "how many viewers must have muted someone before they are hidden. lower hides more people"
   }
 }

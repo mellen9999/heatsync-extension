@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "yetiştin: okuma çizgisinin altında yeni bir şey yok"
+  },
+  "mc_settings_community_mutes": {
+    "message": "topluluk susturmaları"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "o kanalda çok sayıda izleyicinin sustuğu kişileri gizler. heatsync.org’a yalnızca kanalın adı gider, girişin asla"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "en az şu kadar kişi susturdu"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "birini gizlemeden önce kaç izleyicinin susturmuş olması gerektiği. düşük sayı daha çok kişiyi gizler"
   }
 }

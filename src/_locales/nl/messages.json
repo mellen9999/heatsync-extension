@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "bijgelezen: niets nieuws onder je leeslijn"
+  },
+  "mc_settings_community_mutes": {
+    "message": "community-mutes"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "verbergt mensen die veel kijkers in dat kanaal hebben gemuteerd. alleen de naam van het kanaal gaat naar heatsync.org, nooit je login"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "gemuteerd door minstens"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "hoeveel kijkers iemand gemuteerd moeten hebben voordat die verborgen wordt. lager verbergt meer mensen"
   }
 }

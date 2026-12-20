@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "si v obraze: pod čiarou čítania nie je nič nové"
+  },
+  "mc_settings_community_mutes": {
+    "message": "komunitné stlmenia"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "skryje ľudí, ktorých v tom kanáli stlmilo veľa divákov. na heatsync.org sa posiela len názov kanála, nikdy tvoje prihlásenie"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "stlmený aspoň"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "koľko divákov musí niekoho stlmiť, kým sa skryje. nižšie číslo skryje viac ľudí"
   }
 }

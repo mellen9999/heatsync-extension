@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "追いつきました。既読ラインの下に新しい行はありません"
+  },
+  "mc_settings_community_mutes": {
+    "message": "コミュニティミュート"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "そのチャンネルで多くの視聴者がミュートした人を隠します。heatsync.org に送るのはチャンネル名だけで、ログイン情報は送りません"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "ミュートした人数の下限"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "何人の視聴者がミュートしたら隠すか。小さいほど多くの人が隠れます"
   }
 }

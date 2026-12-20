@@ -8537,5 +8537,17 @@
   },
   "mc_readline_caught_up": {
     "message": "naprakész vagy: az olvasóvonal alatt nincs semmi új"
+  },
+  "mc_settings_community_mutes": {
+    "message": "közösségi némítások"
+  },
+  "mc_settings_community_mutes_desc": {
+    "message": "elrejti azokat, akiket sok néző elnémított abban a csatornában. csak a csatorna neve megy a heatsync.org-ra, a bejelentkezésed soha"
+  },
+  "mc_settings_community_mute_count": {
+    "message": "elnémította legalább"
+  },
+  "mc_settings_community_mute_count_desc": {
+    "message": "hány nézőnek kell elnémítania valakit, mielőtt elrejtjük. az alacsonyabb szám több embert rejt el"
   }
 }

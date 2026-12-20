@@ -31,7 +31,7 @@
     "fontFamily": {"type":"enum","scope":"sync","default":"twitch","options":["monospace","twitch","custom"]},
     "fontSize": {"type":"enum","scope":"sync","default":15,"options":[10,11,12,13,14,15,16,18,20,22]},
     "heatBars": {"type":"bool","scope":"sync","default":true},
-    "hermesEvents": {"type":"boolmap","scope":"sync","default":{"online":true,"offline":false,"gameSwitch":true,"raid":true,"hype":false,"sub":true,"redeem":true,"pred":true,"poll":true,"ytSuperchat":true,"ytSupersticker":true,"ytMembership":true,"ytMilestone":true,"ytGiftMemberships":true},"options":["online","offline","gameSwitch","raid","hype","sub","redeem","pred","poll","ytSuperchat","ytSupersticker","ytMembership","ytMilestone","ytGiftMemberships"]},
+    "hermesEvents": {"type":"boolmap","scope":"sync","default":{"online":true,"offline":false,"gameSwitch":true,"raid":true,"hype":true,"sub":true,"redeem":true,"pred":true,"poll":true,"ytSuperchat":true,"ytSupersticker":true,"ytMembership":true,"ytMilestone":true,"ytGiftMemberships":true},"options":["online","offline","gameSwitch","raid","hype","sub","redeem","pred","poll","ytSuperchat","ytSupersticker","ytMembership","ytMilestone","ytGiftMemberships"]},
     "hiddenPaintUsers": {"type":"json","scope":"sync","default":[],"maxLen":3000},
     "hiddenTabs": {"type":"multiselect","scope":"sync","default":["pinned","modlog","discover"],"options":["feed","discover","whispers","mentions","pinned","modlog"]},
     "hideBots": {"type":"bool","scope":"sync","default":false},

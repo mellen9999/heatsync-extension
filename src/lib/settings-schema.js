@@ -1286,7 +1286,7 @@ const SETTINGS = [
       offline: false,
       gameSwitch: true,
       raid: true,
-      hype: false,
+      hype: true,
       sub: true,
       redeem: true,
       pred: true,
@@ -1328,7 +1328,7 @@ const SETTINGS = [
       },
       {
         value: 'hype',
-        default: false,
+        default: true,
         color: 'var(--hs-fg)',
         labelKey: 'mc_settings_hype_trains',
         tipKey: 'mc_settings_hype_trains_desc',

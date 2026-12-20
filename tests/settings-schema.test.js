@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { coerceSettingValue, lintSettings, SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
 import { UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
 
@@ -243,4 +244,27 @@ test('weapons setting has no settings row but keeps its key and default', () => 
 test('the settings page skips a noRow setting', async () => {
   const src = await Bun.file(new URL('../src/multichat/settings-ui.js', import.meta.url)).text()
   expect(src).toMatch(/function _rowApplies\(def\) \{\s*return \(\s*!def\.noRow &&/)
+})
+
+// ── stream-event rows: what ships on (mellen, 12-20) ─────────────────────────
+
+test('hype train and channel point redeem rows ship on, each with its own switch and a plain label', () => {
+  const def = SETTINGS.find((d) => d.key === 'hermesEvents')
+  const en = JSON.parse(readFileSync(new URL('../src/_locales/en/messages.json', import.meta.url), 'utf8'))
+  for (const [sub, label] of [
+    ['hype', 'hype trains'],
+    ['redeem', 'channel point redeems'],
+  ]) {
+    const opt = def.options.find((o) => o.value === sub)
+    expect(opt, `${sub} has its own switch`).toBeTruthy()
+    expect(def.default[sub], `${sub} map default`).toBe(true)
+    expect(opt.default, `${sub} switch default`).toBe(true)
+    expect(en[opt.labelKey].message, `${sub} label`).toBe(label)
+    expect(en[opt.tipKey]?.message, `${sub} tip`).toBeTruthy()
+  }
+  // a stored map that never named them reads them on
+  expect(coerceSettingValue(def, { online: false }).hype).toBe(true)
+  expect(coerceSettingValue(def, { online: false }).redeem).toBe(true)
+  // and one that turned them off keeps it off
+  expect(coerceSettingValue(def, { hype: false, redeem: false })).toMatchObject({ hype: false, redeem: false })
 })

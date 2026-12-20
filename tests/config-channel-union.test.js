@@ -172,8 +172,8 @@ describe('what the tab knew before its first write', () => {
 
 describe('our own write coming back is told apart by content', () => {
   const echo = new Function(
-    `${slice('let _lastWrittenConfig', '\nlet _lastPersistedChannelKeys')}
-     return { wrote: (v) => { _lastWrittenConfig = JSON.stringify(v) }, is: _isOwnConfigEcho }`,
+    `${slice('const OWN_WRITES_KEPT', '// What this tab last knew storage to hold')}
+     return { wrote: (v) => _noteOwnWrite(JSON.stringify(v)), is: _isOwnConfigEcho }`,
   )()
   const a = { enabled: true, channels: [{ id: 'xqc', twitch: 'xqc' }] }
   const b = { enabled: true, channels: [] }

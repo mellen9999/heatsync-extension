@@ -117,10 +117,26 @@ async function loadConfig() {
 // that changes nothing, so the flag outlived a no-op save and swallowed the
 // next tab's real change (a channel removed elsewhere stayed here, then this
 // tab's next save put it back), 11-17.
-let _lastWrittenConfig = ''
+// Not only the LAST write: saves run in a chain, so an add and a remove (either
+// way round) are two writes before the first one's echo is back, and an echo
+// that was ours but not the newest read as another tab's, swapping the list for
+// the older one: a removed channel came back in memory (the add form refused it
+// as "channel already exists"), an added one went missing (parted, its tab
+// silent), e2e s16, 12-20. The last few writes within a few seconds all count.
+const OWN_WRITES_KEPT = 8
+const OWN_WRITE_MS = 10_000
+let _ownWrites = [] // [{ json, at }], newest last
+function _noteOwnWrite(json) {
+  const now = Date.now()
+  _ownWrites = _ownWrites.filter((w) => now - w.at < OWN_WRITE_MS).slice(1 - OWN_WRITES_KEPT)
+  _ownWrites.push({ json, at: now })
+}
 function _isOwnConfigEcho(newValue) {
   try {
-    return !!newValue && JSON.stringify(newValue) === _lastWrittenConfig
+    if (!newValue) return false
+    const json = JSON.stringify(newValue)
+    const now = Date.now()
+    return _ownWrites.some((w) => w.json === json && now - w.at < OWN_WRITE_MS)
   } catch {
     return false
   }
@@ -194,7 +210,7 @@ async function _saveConfigNow() {
       }
     } catch {}
     _rememberPersisted(persistable.channels)
-    _lastWrittenConfig = JSON.stringify(persistable)
+    _noteOwnWrite(JSON.stringify(persistable))
     await browser.storage.local.set({ [STORAGE_KEY]: persistable })
     // Sync to server for cross-device sync
     safeSendMessage({

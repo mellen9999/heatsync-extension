@@ -1,5 +1,25 @@
 # changelog
 
+## [1.7.220] — 2026-12-20
+
+### added
+- **a read line** — leave a tab at its newest row and a red line marks where you stopped; alt l (space l in vi mode) jumps to it. one switch turns it off.
+- **hype trains and channel point redeems show by default**, each with its own switch in the stream events list; a redeem row says what the viewer typed, and two people redeeming the same reward are two rows.
+- **kick predictions** — a prediction opening in a kick room prints its line, like twitch's.
+- **youtube gifts, donations, polls and room mode changes** draw in the multichat.
+- **community mutes**, off by default — hide names that at least N viewers muted in that channel (N from 2 to 500).
+- **images from links** — off, trusted hosts or all links (all links is how it worked before).
+- **hidden emotes draw their stub** in twitch and kick's own chat.
+- **privacy says where your data lives** — erase your chat lines from the public logs, export your data or delete your account, one line each.
+
+### fixed
+- **heat has five levels** (1/10/100/500/2000), the card tone follows the site.
+- **a 7tv emote added live waits for heatsync's flags** before it draws as a picture.
+- **an emote clicked in a row is that line's pick of the picture**, and a line sent from the site's box names its emotes in one frame.
+- **kick**: the docked panel is on top of kick's page again, kick's new dialogs keep their own width, /hide lands at once, and kick events the panel does not draw no longer count as errors.
+- **adding a channel right after removing one** no longer reads as someone else's change.
+- **the privacy section in the filters pane** draws again.
+
 ## [1.7.219] — 2026-12-18
 
 ### added

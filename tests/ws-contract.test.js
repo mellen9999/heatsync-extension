@@ -110,6 +110,9 @@ const NOT_FOR_EXTENSION = new Map([
   ['session_expired', 'handled outside handleWSMessage'],
   ['chat:send_kick_result', 'send-ack for the kick relay; the ext does not await it'],
   ['chat:send_youtube_result', 'send-ack for the yt relay; the ext does not await it'],
+  // the ext reads a twitch room's polls (and predictions) off the twitch.tv page itself, for every room;
+  // the server's copy covers only connected streamers and would draw each one twice
+  ['stream:poll', "twitch polls come from the twitch.tv page in the ext; the server's copy would draw them twice"],
 ])
 
 describe('websocket contract', () => {

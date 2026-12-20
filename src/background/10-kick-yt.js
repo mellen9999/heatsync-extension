@@ -1622,6 +1622,12 @@ const KP_IGNORED = new Set([
   'PollDeleteEvent',
   'RewardRedeemedEvent',
   'ChatMoveToSupportedChannelEvent',
+  // seen live 12-19 on public kick rooms (a 2h recording of 64 rooms), not drawn here yet
+  'ChatMessageSentEvent',
+  'NewSubscriberUpdatedEvent',
+  'ChatSettingsChanged',
+  'StreamHostedEvent',
+  'EventParticipantLeft',
 ])
 function _kpNoteUnknown(raw) {
   const name = _kpEventName(raw)

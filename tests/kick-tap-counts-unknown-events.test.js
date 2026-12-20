@@ -100,6 +100,20 @@ describe('kick tap: an event it does not know', () => {
     expect(stats.unknown).toBe(0)
     expect(stats.ignored).toBe(3)
   })
+  test('the events a live recording of public kick rooms saw are all known (12-19: one of these failed the nightly)', () => {
+    const { dispatch, captured, stats } = make()
+    const seen = [
+      'ChatMessageSentEvent',
+      'NewSubscriberUpdatedEvent',
+      'ChatSettingsChanged',
+      'StreamHostedEvent',
+      'EventParticipantLeft',
+    ]
+    for (const n of seen) dispatch({ event: `App\\Events\\${n}`, data: '{}' })
+    expect(captured).toEqual([])
+    expect(stats.unknown).toBe(0)
+    expect(stats.ignored).toBe(seen.length)
+  })
   test("a mod's /clear on kick goes to the tabs as one cleared event for that channel", () => {
     const { dispatch, captured, sent } = make()
     dispatch({ event: 'App\\Events\\ChatroomClearEvent', channel: 'chatrooms.123.v2', data: '{"id":"x"}' })

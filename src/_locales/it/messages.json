@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "gruppo"
+  },
+  "mc_settings_read_line": {
+    "message": "linea di lettura"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "una linea rossa sotto l'ultima riga che hai letto; si mette quando lasci un tab sulla sua riga più recente. alt l ci salta"
+  },
+  "mc_set_h_readline": {
+    "message": "vai alla linea di lettura"
+  },
+  "mc_readline_none": {
+    "message": "ancora nessuna linea di lettura: lascia questo tab sulla sua riga più recente per metterne una"
+  },
+  "mc_readline_gone": {
+    "message": "la riga dove ti eri fermato è uscita da questo tab"
+  },
+  "mc_readline_caught_up": {
+    "message": "sei in pari: niente di nuovo sotto la tua linea di lettura"
   }
 }

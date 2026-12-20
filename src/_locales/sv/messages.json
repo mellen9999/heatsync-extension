@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grupp"
+  },
+  "mc_settings_read_line": {
+    "message": "läslinje"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "en röd linje under den sista raden du läste; den sätts när du lämnar en flik vid dess nyaste rad. alt l hoppar till den"
+  },
+  "mc_set_h_readline": {
+    "message": "hoppa till läslinjen"
+  },
+  "mc_readline_none": {
+    "message": "ingen läslinje än: lämna den här fliken vid dess nyaste rad för att sätta en"
+  },
+  "mc_readline_gone": {
+    "message": "raden du slutade vid har rullat ut ur den här fliken"
+  },
+  "mc_readline_caught_up": {
+    "message": "du är ikapp: inget nytt under läslinjen"
   }
 }

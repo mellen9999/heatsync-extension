@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grupo"
+  },
+  "mc_settings_read_line": {
+    "message": "línea de lectura"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "una línea roja bajo la última línea que leíste; se pone cuando dejas una pestaña en su línea más reciente. alt l salta a ella"
+  },
+  "mc_set_h_readline": {
+    "message": "saltar a la línea de lectura"
+  },
+  "mc_readline_none": {
+    "message": "aún no hay línea de lectura: deja esta pestaña en su línea más reciente para poner una"
+  },
+  "mc_readline_gone": {
+    "message": "la línea donde te quedaste salió de esta pestaña"
+  },
+  "mc_readline_caught_up": {
+    "message": "estás al día: nada nuevo bajo tu línea de lectura"
   }
 }

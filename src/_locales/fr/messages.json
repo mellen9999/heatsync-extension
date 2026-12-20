@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "groupe"
+  },
+  "mc_settings_read_line": {
+    "message": "ligne de lecture"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "une ligne rouge sous la dernière ligne que tu as lue ; elle se pose quand tu quittes un onglet sur sa ligne la plus récente. alt l y saute"
+  },
+  "mc_set_h_readline": {
+    "message": "aller à la ligne de lecture"
+  },
+  "mc_readline_none": {
+    "message": "pas encore de ligne de lecture : quitte cet onglet sur sa ligne la plus récente pour en poser une"
+  },
+  "mc_readline_gone": {
+    "message": "la ligne où tu t'es arrêté est sortie de cet onglet"
+  },
+  "mc_readline_caught_up": {
+    "message": "tu es à jour : rien de nouveau sous ta ligne de lecture"
   }
 }

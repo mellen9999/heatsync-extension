@@ -514,6 +514,17 @@
     }
     .hs-mc-row-cursor .hs-mc-user,
     .hs-mc-jumped .hs-mc-user { background-image: none !important; }
+    /* The read line (read-line.js): the last row you read, marked when you left the tab. A red
+       1px line on the row's own bottom edge, so it costs no height and nothing under you moves;
+       the newest row never wears it (nothing has come in below it). Rows that already carry a
+       left bar (returning, raider) keep it: one box-shadow property, so the pair is spelled out. */
+    .hs-mc-msg.hs-mc-read-line:not(:last-child) { box-shadow: inset 0 -1px 0 var(--hs-red); }
+    .hs-mc-msg.hs-mc-read-line.is-returning:not(:last-child) {
+      box-shadow: inset 2px 0 0 var(--hs-border), inset 0 -1px 0 var(--hs-red);
+    }
+    .hs-mc-msg.hs-mc-read-line.is-raider:not(:last-child) {
+      box-shadow: inset 2px 0 0 var(--hs-fg), inset 0 -1px 0 var(--hs-red);
+    }
     /* Cleared (timed out / banned / msg deleted) — grey but READABLE, no
        strikethrough. That is the third-party convention (ffz/bttv/7tv): a mod
        needs to see what was actually said, and a line through it fights the

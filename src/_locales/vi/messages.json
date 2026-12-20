@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "nhóm"
+  },
+  "mc_settings_read_line": {
+    "message": "đường đọc"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "một đường đỏ dưới dòng cuối bạn đã đọc; được đặt khi bạn rời một tab ở dòng mới nhất của nó. alt l nhảy tới đó"
+  },
+  "mc_set_h_readline": {
+    "message": "đến đường đọc"
+  },
+  "mc_readline_none": {
+    "message": "chưa có đường đọc: rời tab này ở dòng mới nhất của nó để đặt một đường"
+  },
+  "mc_readline_gone": {
+    "message": "dòng bạn dừng lại đã trượt khỏi tab này"
+  },
+  "mc_readline_caught_up": {
+    "message": "bạn đã theo kịp: không có gì mới dưới đường đọc"
   }
 }

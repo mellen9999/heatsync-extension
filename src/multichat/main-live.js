@@ -615,6 +615,7 @@ function _renderMessagesImpl(id, opts) {
             existing.classList.contains('hs-mc-zebra')
           nd.classList.toggle('hs-mc-zebra', keepStripe)
           nd.classList.toggle('hs-zebra', keepStripe)
+          carryReadLine(existing, nd)
           zebraRebuilt = true
           _unindexMessageDiv(existing)
           msgsEl.replaceChild(nd, existing)

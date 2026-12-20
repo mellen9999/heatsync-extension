@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grupo"
+  },
+  "mc_settings_read_line": {
+    "message": "linya ng pagbasa"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "pulang linya sa ilalim ng huling hilera na nabasa mo; nalalagay kapag iniwan mo ang isang tab sa pinakabago nitong hilera. nilulundag ito ng alt l"
+  },
+  "mc_set_h_readline": {
+    "message": "pumunta sa linya ng pagbasa"
+  },
+  "mc_readline_none": {
+    "message": "wala pang linya ng pagbasa: iwan ang tab na ito sa pinakabago nitong hilera para maglagay ng isa"
+  },
+  "mc_readline_gone": {
+    "message": "ang hilerang pinagtigilan mo ay nawala na sa tab na ito"
+  },
+  "mc_readline_caught_up": {
+    "message": "updated ka na: walang bago sa ilalim ng linya ng pagbasa"
   }
 }

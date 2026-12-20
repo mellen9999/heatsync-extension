@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "群组"
+  },
+  "mc_settings_read_line": {
+    "message": "已读线"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "最后读到的那一行下面的红线；在最新一行离开标签页时设置。按 alt l 跳到它"
+  },
+  "mc_set_h_readline": {
+    "message": "跳到已读线"
+  },
+  "mc_readline_none": {
+    "message": "还没有已读线：在最新一行离开这个标签页即可设置"
+  },
+  "mc_readline_gone": {
+    "message": "你停下的那一行已滚出这个标签页"
+  },
+  "mc_readline_caught_up": {
+    "message": "已追上：已读线下面没有新内容"
   }
 }

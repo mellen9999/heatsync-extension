@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "ryhmä"
+  },
+  "mc_settings_read_line": {
+    "message": "lukuviiva"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "punainen viiva viimeisen lukemasi rivin alla; se asetetaan, kun jätät välilehden sen uusimmalle riville. alt l hyppää siihen"
+  },
+  "mc_set_h_readline": {
+    "message": "hyppää lukuviivalle"
+  },
+  "mc_readline_none": {
+    "message": "ei lukuviivaa vielä: jätä tämä välilehti uusimmalle riville, niin saat sellaisen"
+  },
+  "mc_readline_gone": {
+    "message": "rivi, johon jäit, on vierinyt pois tästä välilehdestä"
+  },
+  "mc_readline_caught_up": {
+    "message": "olet ajan tasalla: lukuviivan alla ei ole mitään uutta"
   }
 }

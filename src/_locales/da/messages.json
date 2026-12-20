@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "gruppe"
+  },
+  "mc_settings_read_line": {
+    "message": "læselinje"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "en rød linje under den sidste række, du læste; sættes når du forlader en fane ved dens nyeste række. alt l hopper til den"
+  },
+  "mc_set_h_readline": {
+    "message": "hop til læselinjen"
+  },
+  "mc_readline_none": {
+    "message": "ingen læselinje endnu: forlad denne fane ved dens nyeste række for at sætte en"
+  },
+  "mc_readline_gone": {
+    "message": "rækken, du stoppede ved, er rullet ud af denne fane"
+  },
+  "mc_readline_caught_up": {
+    "message": "du er ajour: intet nyt under din læselinje"
   }
 }

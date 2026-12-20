@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grup"
+  },
+  "mc_settings_read_line": {
+    "message": "okuma çizgisi"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "en son okuduğun satırın altında kırmızı bir çizgi; bir sekmeyi en yeni satırında bıraktığında konur. alt l oraya atlar"
+  },
+  "mc_set_h_readline": {
+    "message": "okuma çizgisine git"
+  },
+  "mc_readline_none": {
+    "message": "henüz okuma çizgisi yok: bir tane koymak için bu sekmeyi en yeni satırında bırak"
+  },
+  "mc_readline_gone": {
+    "message": "kaldığın satır bu sekmeden kaydı gitti"
+  },
+  "mc_readline_caught_up": {
+    "message": "yetiştin: okuma çizgisinin altında yeni bir şey yok"
   }
 }

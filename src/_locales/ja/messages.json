@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "グループ"
+  },
+  "mc_settings_read_line": {
+    "message": "既読ライン"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "最後に読んだ行の下に出る赤い線。タブを最新の行で離れたときに付きます。alt l でその位置へ移動します"
+  },
+  "mc_set_h_readline": {
+    "message": "既読ラインへ移動"
+  },
+  "mc_readline_none": {
+    "message": "既読ラインはまだありません。このタブを最新の行で離れると付きます"
+  },
+  "mc_readline_gone": {
+    "message": "止まっていた行はこのタブからスクロールアウトしました"
+  },
+  "mc_readline_caught_up": {
+    "message": "追いつきました。既読ラインの下に新しい行はありません"
   }
 }

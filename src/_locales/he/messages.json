@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "קבוצה"
+  },
+  "mc_settings_read_line": {
+    "message": "קו קריאה"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "קו אדום מתחת לשורה האחרונה שקראת; הוא נקבע כשאתה עוזב לשונית בשורה החדשה ביותר שלה. alt l קופץ אליו"
+  },
+  "mc_set_h_readline": {
+    "message": "קפיצה לקו הקריאה"
+  },
+  "mc_readline_none": {
+    "message": "עדיין אין קו קריאה: עזוב את הלשונית הזו בשורה החדשה ביותר שלה כדי לקבוע אחד"
+  },
+  "mc_readline_gone": {
+    "message": "השורה שבה עצרת יצאה מהלשונית הזו"
+  },
+  "mc_readline_caught_up": {
+    "message": "אתה מעודכן: אין שום דבר חדש מתחת לקו הקריאה"
   }
 }

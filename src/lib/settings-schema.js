@@ -1128,6 +1128,23 @@ const SETTINGS = [
     alias: 'dimtimeouts',
     runtimeVar: 'dimTimeouts',
   },
+  {
+    // A red line under the last row you read, set when you leave a tab (or the page goes to the
+    // background) at its newest row; alt l jumps to it (multichat/read-line.js). On, like the
+    // site's, the desktop app's and the terminal's `read line`. This device only, as theirs.
+    key: 'hs_read_line',
+    type: 'bool',
+    default: true,
+    scope: 'local',
+    category: 'chat',
+    section: 'messages',
+    sectionKey: 'lib_sec_messages',
+    labelKey: 'mc_settings_read_line',
+    tipKey: 'mc_settings_read_line_desc',
+    control: 'pill',
+    alias: 'readline read line marker unread where i left off bookmark',
+    apply: 'readLine',
+  },
 
   // ── chat / privacy ────────────────────────────────────────────────────
   {

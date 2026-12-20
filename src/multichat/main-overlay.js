@@ -2510,6 +2510,7 @@ initOverlayKeys(mcSignal)
 initOwnedKeyups(mcSignal)
 initRowMode(mcSignal)
 initMentionJump(mcSignal)
+initReadLine(mcSignal)
 registerOverlayKey('f', () => openFollowsView())
 registerOverlayKey('b', () => openSavedView())
 document.addEventListener('keydown', followsKeyHandler, { capture: true, signal: mcSignal })
@@ -2543,7 +2544,7 @@ initKeyHelpKeys(mcSignal, (key) => {
 })
 
 // alt+1..9 jump to the Nth content tab, alt+] / alt+[ cycle next/prev, alt+r
-// is row mode (row-mode.js) — the way in for people who don't run vi mode, whose
+// is row mode (row-mode.js), alt+l jumps to the read line (read-line.js) — the way in for people who don't run vi mode, whose
 // <Space> r leader is the other. Alt (not ctrl/cmd) avoids the browser's own
 // ctrl/cmd+N tab switching. NOT gated on where focus is: alt+digit types
 // nothing, so there is no reason to make the user leave the composer to switch
@@ -2557,6 +2558,10 @@ document.addEventListener(
     if (!e.altKey || e.ctrlKey || e.metaKey) return
     if (e.code === 'KeyR' && !e.shiftKey) {
       if (toggleRowMode()) e.preventDefault()
+      return
+    }
+    if (e.code === 'KeyL' && !e.shiftKey) {
+      if (jumpToReadLine()) e.preventDefault()
       return
     }
     const isDigit = /^Digit[1-9]$/.test(e.code || '')

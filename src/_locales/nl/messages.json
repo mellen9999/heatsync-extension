@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "groep"
+  },
+  "mc_settings_read_line": {
+    "message": "leeslijn"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "een rode lijn onder de laatste regel die je las; hij komt te staan als je een tab verlaat bij de nieuwste regel. alt l springt ernaartoe"
+  },
+  "mc_set_h_readline": {
+    "message": "ga naar de leeslijn"
+  },
+  "mc_readline_none": {
+    "message": "nog geen leeslijn: verlaat deze tab bij de nieuwste regel om er een te zetten"
+  },
+  "mc_readline_gone": {
+    "message": "de regel waar je stopte is uit deze tab weggescrold"
+  },
+  "mc_readline_caught_up": {
+    "message": "bijgelezen: niets nieuws onder je leeslijn"
   }
 }

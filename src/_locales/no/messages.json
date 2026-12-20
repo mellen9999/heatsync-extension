@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "gruppe"
+  },
+  "mc_settings_read_line": {
+    "message": "leselinje"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "en rød linje under den siste raden du leste; settes når du forlater en fane ved den nyeste raden. alt l hopper til den"
+  },
+  "mc_set_h_readline": {
+    "message": "hopp til leselinjen"
+  },
+  "mc_readline_none": {
+    "message": "ingen leselinje ennå: forlat denne fanen ved den nyeste raden for å sette en"
+  },
+  "mc_readline_gone": {
+    "message": "raden du stoppet ved har rullet ut av denne fanen"
+  },
+  "mc_readline_caught_up": {
+    "message": "du er oppdatert: ingenting nytt under leselinjen"
   }
 }

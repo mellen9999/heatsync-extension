@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "csoport"
+  },
+  "mc_settings_read_line": {
+    "message": "olvasóvonal"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "piros vonal az utolsó elolvasott sor alatt; akkor kerül fel, amikor egy lapot a legújabb soránál hagysz el. az alt l odaugrik"
+  },
+  "mc_set_h_readline": {
+    "message": "ugrás az olvasóvonalra"
+  },
+  "mc_readline_none": {
+    "message": "még nincs olvasóvonal: hagyd el ezt a lapot a legújabb soránál, és lesz egy"
+  },
+  "mc_readline_gone": {
+    "message": "a sor, ahol abbahagytad, kigördült ebből a lapból"
+  },
+  "mc_readline_caught_up": {
+    "message": "naprakész vagy: az olvasóvonal alatt nincs semmi új"
   }
 }

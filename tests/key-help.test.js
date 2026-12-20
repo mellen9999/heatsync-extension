@@ -56,11 +56,12 @@ function sections(html) {
 const section = (html, title) => sections(html).find((s) => s[0] === title)?.[1]
 
 describe('the help pane', () => {
-  test('a "chat" section names alt 1-9, alt [ ] and alt r', () => {
+  test('a "chat" section names alt 1-9, alt [ ], alt r and alt l', () => {
     expect(section(api.render(), 'chat')).toEqual([
       ['alt 1-9', 'go to that tab'],
       ['alt [ ]', 'previous / next tab'],
       ['alt r', 'row mode'],
+      ['alt l', 'jump to the read line'],
       ['alt t', 'send to the next channel of this tab (in the composer)'],
       ['alt shift 1-6', 'switch that channel on or off as a send target (in the composer)'],
       ['? ctrl / f1', 'this help'],
@@ -86,9 +87,10 @@ describe('the help pane', () => {
     expect(section(html, 'vi')).toBeUndefined()
   })
 
-  test('with vi mode on, the <Space> r leader is listed in the vi section too', () => {
+  test('with vi mode on, the <Space> r and <Space> l leaders are listed in the vi section too', () => {
     api.setVi(true)
     expect(section(api.render(), 'vi')).toContainEqual(['spc r', 'row mode'])
+    expect(section(api.render(), 'vi')).toContainEqual(['spc l', 'jump to the read line'])
   })
 
   test('the original settings keys are still there', () => {
@@ -106,7 +108,7 @@ describe('nothing bound is undocumented', () => {
     ...[...handler.matchAll(/\/\^(Digit)\[1-9\]\$\//g)].map((m) => m[1]),
   ])
   // what each bound code is called in the help
-  const HELP_FOR = { KeyR: 'alt r', Digit: 'alt 1-9', BracketRight: 'alt [ ]', BracketLeft: 'alt [ ]' }
+  const HELP_FOR = { KeyR: 'alt r', KeyL: 'alt l', Digit: 'alt 1-9', BracketRight: 'alt [ ]', BracketLeft: 'alt [ ]' }
 
   test('the handler binds the keys we think it does (a new one fails here until it is listed)', () => {
     expect([...codes].sort()).toEqual(Object.keys(HELP_FOR).sort())
@@ -128,6 +130,11 @@ describe('nothing bound is undocumented', () => {
     expect(handler).toContain('toggleRowMode()')
   })
 
+  test('the vi leader and the alt combo jump to the SAME read line', () => {
+    expect(read('src', 'multichat', 'read-line.js')).toContain("registerOverlayKey('l', () => jumpToReadLine())")
+    expect(handler).toContain('jumpToReadLine()')
+  })
+
   test("vi mode's cheat sheet carries the row mode line", () => {
     expect(read('src', 'content', 'vi-mode.js')).toContain("hsViT('cs_vi_cheatsheet_rows')")
   })
@@ -139,6 +146,7 @@ describe('in every language', () => {
     'mc_set_h_nth_tab',
     'mc_set_h_tab_cycle',
     'mc_set_h_rows',
+    'mc_set_h_readline',
     'mc_set_h_row_menu',
     'mc_set_h_row_mention',
     'mc_set_h_row_reply',

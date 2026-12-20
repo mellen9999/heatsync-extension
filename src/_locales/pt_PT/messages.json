@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grupo"
+  },
+  "mc_settings_read_line": {
+    "message": "linha de leitura"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "uma linha vermelha por baixo da última linha que leste; fica posta quando deixas um separador na linha mais recente dele. alt l salta para lá"
+  },
+  "mc_set_h_readline": {
+    "message": "saltar para a linha de leitura"
+  },
+  "mc_readline_none": {
+    "message": "ainda não há linha de leitura: deixa este separador na linha mais recente dele para pôr uma"
+  },
+  "mc_readline_gone": {
+    "message": "a linha onde paraste saiu deste separador"
+  },
+  "mc_readline_caught_up": {
+    "message": "estás em dia: nada de novo por baixo da tua linha de leitura"
   }
 }

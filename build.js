@@ -1005,6 +1005,7 @@ const MULTICHAT_MODULES = [
   'row-mode.js',
   'row-vim.js',
   'mention-jump.js',
+  'read-line.js',
   'sr-announce.js',
   'streamer.js',
   'filter-rules.js',

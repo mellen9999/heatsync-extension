@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grupo"
+  },
+  "mc_settings_read_line": {
+    "message": "linha de leitura"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "uma linha vermelha sob a última linha que você leu; ela é posta quando você sai de uma aba na linha mais recente dela. alt l pula até ela"
+  },
+  "mc_set_h_readline": {
+    "message": "pular para a linha de leitura"
+  },
+  "mc_readline_none": {
+    "message": "ainda não há linha de leitura: saia desta aba na linha mais recente dela para pôr uma"
+  },
+  "mc_readline_gone": {
+    "message": "a linha em que você parou saiu desta aba"
+  },
+  "mc_readline_caught_up": {
+    "message": "você está em dia: nada novo abaixo da sua linha de leitura"
   }
 }

@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "مجموعة"
+  },
+  "mc_settings_read_line": {
+    "message": "خط القراءة"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "خط أحمر تحت آخر سطر قرأته، يوضع عندما تغادر تبويبًا وأنت عند أحدث سطر. alt l ينتقل إليه"
+  },
+  "mc_set_h_readline": {
+    "message": "الانتقال إلى خط القراءة"
+  },
+  "mc_readline_none": {
+    "message": "لا يوجد خط قراءة بعد: غادر هذا التبويب وأنت عند أحدث سطر لتضع واحدًا"
+  },
+  "mc_readline_gone": {
+    "message": "السطر الذي توقفت عنده خرج من هذا التبويب"
+  },
+  "mc_readline_caught_up": {
+    "message": "أنت مواكب: لا جديد تحت خط القراءة"
   }
 }

@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "群組"
+  },
+  "mc_settings_read_line": {
+    "message": "已讀線"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "最後讀到的那一行下方的紅線；在最新一行離開分頁時設定。按 alt l 跳到它"
+  },
+  "mc_set_h_readline": {
+    "message": "跳到已讀線"
+  },
+  "mc_readline_none": {
+    "message": "還沒有已讀線：在最新一行離開這個分頁即可設定"
+  },
+  "mc_readline_gone": {
+    "message": "你停下的那一行已捲出這個分頁"
+  },
+  "mc_readline_caught_up": {
+    "message": "已追上：已讀線下方沒有新內容"
   }
 }

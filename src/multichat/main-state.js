@@ -716,6 +716,7 @@ function growFirstPaint(id) {
     if (isScrolledUp) el.scrollTop = top0 + (el.scrollHeight - h0)
     if (_paintCap >= renderRowCap()) _paintFor = null
     else growFirstPaint(id)
+    paintReadLine()
   }, 0)
 }
 // Leaving a tab with its list half filled: finish now, so what is cached for it is the whole list in order.
@@ -778,7 +779,10 @@ function growHeldOlder(id) {
     if (!_heldOlder || _heldOlder.id !== id) return
     if (currentTab !== id) return // switchTab flushes on the way out
     if (_mountHeldChunk(FIRST_PAINT_STEP)) growHeldOlder(id)
-    else applyMcMutes()
+    else {
+      applyMcMutes()
+      paintReadLine() // the row it marks may have been one of the held ones
+    }
   }, 0)
 }
 function flushHeldOlder() {
@@ -787,6 +791,7 @@ function flushHeldOlder() {
   if (mounted && currentTab === _heldOlder.id) {
     _mountHeldChunk(Infinity)
     applyMcMutes()
+    paintReadLine()
   }
   _heldOlder = null
 }

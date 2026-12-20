@@ -8539,5 +8539,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "group"
+  },
+  "mc_settings_read_line": {
+    "message": "read line"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "a red line under the last row you read, set when you leave a tab at its newest row. alt l jumps to it"
+  },
+  "mc_set_h_readline": {
+    "message": "jump to the read line"
+  },
+  "mc_readline_none": {
+    "message": "no read line yet: leave this tab at its newest row to set one"
+  },
+  "mc_readline_gone": {
+    "message": "the row you stopped at has scrolled out of this tab"
+  },
+  "mc_readline_caught_up": {
+    "message": "caught up: nothing new below your read line"
   }
 }

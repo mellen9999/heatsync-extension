@@ -1135,6 +1135,7 @@ const _SET_HELP_VIM = [
   ['d', 'mc_set_h_reset_row'],
   ['H L', 'mc_set_h_prev_next'],
   ['spc r', 'mc_set_h_rows'],
+  ['spc l', 'mc_set_h_readline'],
 ]
 // The chat's own keys, anywhere on the page — what no pane's key list said. alt combos always work
 // (vi mode or not). Every global key the overlay binds belongs here: main-overlay.js (alt+digit,
@@ -1143,6 +1144,7 @@ const _SET_HELP_CHAT = [
   ['alt 1-9', 'mc_set_h_nth_tab'],
   ['alt [ ]', 'mc_set_h_tab_cycle'],
   ['alt r', 'mc_set_h_rows'],
+  ['alt l', 'mc_set_h_readline'],
   ['alt t', 'mc_set_h_send_next'],
   ['alt shift 1-6', 'mc_set_h_send_switch'],
   ['? ctrl / f1', 'mc_set_h_this_help'],

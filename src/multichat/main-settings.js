@@ -523,6 +523,7 @@ const _APPLIERS = {
   holidayWarm: (v) => v && lawWarmAllRooms(),
   pickerRoomOnly: () => mcApplyRoomOnly(),
   srAnnounce: (v) => srApplyMode(v),
+  readLine: () => readLineSettingChanged(),
   streamer: () => streamerSet(),
   // Repaint every tab and start/stop the heat ticker to match the new mode.
   tabCounter: () => {

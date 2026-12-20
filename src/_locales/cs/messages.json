@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "skupina"
+  },
+  "mc_settings_read_line": {
+    "message": "čára čtení"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "červená čára pod posledním řádkem, který jsi četl; nastaví se, když opustíš tab u jeho nejnovějšího řádku. alt l na ni skočí"
+  },
+  "mc_set_h_readline": {
+    "message": "skočit na čáru čtení"
+  },
+  "mc_readline_none": {
+    "message": "zatím žádná čára čtení: opusť tento tab u jeho nejnovějšího řádku a nastaví se"
+  },
+  "mc_readline_gone": {
+    "message": "řádek, na kterém jsi skončil, z tohoto tabu vyjel"
+  },
+  "mc_readline_caught_up": {
+    "message": "jsi v obraze: pod čárou čtení není nic nového"
   }
 }

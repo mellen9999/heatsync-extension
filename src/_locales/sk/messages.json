@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "skupina"
+  },
+  "mc_settings_read_line": {
+    "message": "čiara čítania"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "červená čiara pod posledným riadkom, ktorý si čítal; nastaví sa, keď opustíš kartu pri jej najnovšom riadku. alt l na ňu skočí"
+  },
+  "mc_set_h_readline": {
+    "message": "skočiť na čiaru čítania"
+  },
+  "mc_readline_none": {
+    "message": "zatiaľ žiadna čiara čítania: opusť túto kartu pri jej najnovšom riadku a nastaví sa"
+  },
+  "mc_readline_gone": {
+    "message": "riadok, na ktorom si skončil, vyšiel z tejto karty"
+  },
+  "mc_readline_caught_up": {
+    "message": "si v obraze: pod čiarou čítania nie je nič nové"
   }
 }

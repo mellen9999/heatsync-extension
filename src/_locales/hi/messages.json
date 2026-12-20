@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "ग्रुप"
+  },
+  "mc_settings_read_line": {
+    "message": "पढ़ने की रेखा"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "आख़िरी पढ़ी गई लाइन के नीचे एक लाल रेखा; जब आप किसी टैब को उसकी सबसे नई लाइन पर छोड़ते हैं तब लगती है। alt l उस पर कूदता है"
+  },
+  "mc_set_h_readline": {
+    "message": "पढ़ने की रेखा पर जाओ"
+  },
+  "mc_readline_none": {
+    "message": "अभी कोई पढ़ने की रेखा नहीं: इस टैब को उसकी सबसे नई लाइन पर छोड़ें, एक लग जाएगी"
+  },
+  "mc_readline_gone": {
+    "message": "जिस लाइन पर आप रुके थे वह इस टैब से बाहर निकल गई"
+  },
+  "mc_readline_caught_up": {
+    "message": "आप अप टू डेट हैं: पढ़ने की रेखा के नीचे कुछ नया नहीं"
   }
 }

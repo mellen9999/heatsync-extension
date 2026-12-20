@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grupa"
+  },
+  "mc_settings_read_line": {
+    "message": "linia czytania"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "czerwona linia pod ostatnim przeczytanym wierszem; ustawia się, gdy opuszczasz kartę na jej najnowszym wierszu. alt l skacze do niej"
+  },
+  "mc_set_h_readline": {
+    "message": "skocz do linii czytania"
+  },
+  "mc_readline_none": {
+    "message": "jeszcze nie ma linii czytania: opuść tę kartę na jej najnowszym wierszu, żeby ją ustawić"
+  },
+  "mc_readline_gone": {
+    "message": "wiersz, na którym skończyłeś, wyszedł poza tę kartę"
+  },
+  "mc_readline_caught_up": {
+    "message": "jesteś na bieżąco: pod linią czytania nie ma nic nowego"
   }
 }

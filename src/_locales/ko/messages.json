@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "그룹"
+  },
+  "mc_settings_read_line": {
+    "message": "읽음선"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "마지막으로 읽은 줄 아래의 빨간 선. 탭을 가장 최신 줄에서 떠날 때 생깁니다. alt l 로 그 위치로 이동합니다"
+  },
+  "mc_set_h_readline": {
+    "message": "읽음선으로 이동"
+  },
+  "mc_readline_none": {
+    "message": "아직 읽음선이 없습니다: 이 탭을 가장 최신 줄에서 떠나면 생깁니다"
+  },
+  "mc_readline_gone": {
+    "message": "멈춘 줄이 이 탭에서 스크롤되어 사라졌습니다"
+  },
+  "mc_readline_caught_up": {
+    "message": "모두 읽었습니다: 읽음선 아래에 새 줄이 없습니다"
   }
 }

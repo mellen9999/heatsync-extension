@@ -1124,6 +1124,7 @@ function switchTab(id, sub, subOpts) {
   // Snapshot the outgoing tab's DOM into the cache so a future switch back
   // restores it instantly (no rebuild). Skipped for static tabs which manage
   // their own DOM. Must run BEFORE currentTab flips.
+  markReadLine() // left at its newest row: the line goes under it (older rows still filling in do not move it)
   finishFirstPaint()
   flushHeldOlder()
   snapshotTabState(currentTab)
@@ -1286,6 +1287,7 @@ function switchTab(id, sub, subOpts) {
     _swPhase.restored = !!restoreTabState(id)
     _swPhase.restore = performance.now() - _swStart - _swPhase.pre
     renderMessages(id)
+    paintReadLine()
     _swPhase.render = performance.now() - _swStart - _swPhase.pre - _swPhase.restore
   } else {
     log('No overlay element to show!')

@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "kumpulan"
+  },
+  "mc_settings_read_line": {
+    "message": "garis bacaan"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "garis merah di bawah baris terakhir yang kamu baca; dipasang apabila kamu tinggalkan tab pada baris terbarunya. alt l melompat ke situ"
+  },
+  "mc_set_h_readline": {
+    "message": "ke garis bacaan"
+  },
+  "mc_readline_none": {
+    "message": "belum ada garis bacaan: tinggalkan tab ini pada baris terbarunya untuk menetapkan satu"
+  },
+  "mc_readline_gone": {
+    "message": "baris tempat kamu berhenti telah tergulung keluar dari tab ini"
+  },
+  "mc_readline_caught_up": {
+    "message": "sudah terkini: tiada yang baharu di bawah garis bacaan"
   }
 }

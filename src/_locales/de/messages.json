@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "Gruppe"
+  },
+  "mc_settings_read_line": {
+    "message": "leselinie"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "eine rote linie unter der letzten zeile, die du gelesen hast; sie wird gesetzt, wenn du einen tab an seiner neuesten zeile verlässt. alt l springt dorthin"
+  },
+  "mc_set_h_readline": {
+    "message": "zur leselinie springen"
+  },
+  "mc_readline_none": {
+    "message": "noch keine leselinie: verlasse diesen tab an seiner neuesten zeile, um eine zu setzen"
+  },
+  "mc_readline_gone": {
+    "message": "die zeile, bei der du aufgehört hast, ist aus diesem tab herausgescrollt"
+  },
+  "mc_readline_caught_up": {
+    "message": "alles gelesen: unter deiner leselinie ist nichts neu"
   }
 }

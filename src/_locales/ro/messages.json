@@ -8519,5 +8519,23 @@
   },
   "mc_dmgroup_fallback": {
     "message": "grup"
+  },
+  "mc_settings_read_line": {
+    "message": "linia de citire"
+  },
+  "mc_settings_read_line_desc": {
+    "message": "o linie roșie sub ultimul rând citit; se pune când părăsești un tab la cel mai nou rând al lui. alt l sare la ea"
+  },
+  "mc_set_h_readline": {
+    "message": "mergi la linia de citire"
+  },
+  "mc_readline_none": {
+    "message": "încă nu există linie de citire: părăsește acest tab la cel mai nou rând al lui ca să pui una"
+  },
+  "mc_readline_gone": {
+    "message": "rândul la care te-ai oprit a ieșit din acest tab"
+  },
+  "mc_readline_caught_up": {
+    "message": "ești la zi: nimic nou sub linia de citire"
   }
 }

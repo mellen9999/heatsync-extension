@@ -113,6 +113,10 @@ const NOT_FOR_EXTENSION = new Map([
   // the ext reads a twitch room's polls (and predictions) off the twitch.tv page itself, for every room;
   // the server's copy covers only connected streamers and would draw each one twice
   ['stream:poll', "twitch polls come from the twitch.tv page in the ext; the server's copy would draw them twice"],
+  [
+    'stream:prediction',
+    "kick predictions come from the kick page's own channel; the server's copy would draw them twice",
+  ],
 ])
 
 describe('websocket contract', () => {

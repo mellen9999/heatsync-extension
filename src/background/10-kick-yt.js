@@ -1220,6 +1220,8 @@ const KICK_REALTIME_API = 'https://web.kick.com/api'
 // Kick's channel-scoped scope (KICKs gifts, pins, polls, hosts ride it) — a
 // chatroom id and a channel id are different numbers, see _kpResolveChatroomId.
 const KICK_CHANNEL_SCOPE = 'channel_'
+// a room's predictions are on a channel of their own, by the same channel id (12-19 recording: 3286 updates on it, none on the others)
+const KICK_PREDICTIONS_SCOPE = 'predictions-channel-'
 const KP_MAX_REFUSALS = 5 // consecutive refusals before the tap stands down
 const KP_REARM_MS = 30 * 60 * 1000 // …and re-arms on the next join or after this
 let _kpWs = null
@@ -1393,16 +1395,21 @@ function _kpUnsub(channel) {
 }
 const _kpRoom = (chatroomId) => `chatrooms.${chatroomId}.v2`
 const _kpScope = (channelId) => `${KICK_CHANNEL_SCOPE}${channelId}`
+const _kpPredScope = (channelId) => `${KICK_PREDICTIONS_SCOPE}${channelId}`
 function _kpSubscribe(chatroomId) {
   _kpSub(_kpRoom(chatroomId))
 }
 // Second subscription per joined channel, for the events kick does NOT put on
 // the chatroom channel. One extra command on the socket we already hold.
 function _kpSubscribeChannelScoped(channelId) {
-  if (channelId != null) _kpSub(_kpScope(channelId))
+  if (channelId == null) return
+  _kpSub(_kpScope(channelId))
+  _kpSub(_kpPredScope(channelId))
 }
 function _kpUnsubscribeChannelScoped(channelId) {
-  if (channelId != null) _kpUnsub(_kpScope(channelId))
+  if (channelId == null) return
+  _kpUnsub(_kpScope(channelId))
+  _kpUnsub(_kpPredScope(channelId))
 }
 function _kpUnsubscribe(chatroomId) {
   _kpUnsub(_kpRoom(chatroomId))
@@ -2309,8 +2316,8 @@ function _kpHandlePollEvent(d) {
 const _kpPredSeen = new Map() // prediction id -> ms it may be forgotten
 function _kpHandlePredictionEvent(d, created) {
   const ev = _kpEventParse(d)
-  // the chatroom or the channel scope (kick moves events between them): either names the room
-  const cm = /^channel_(\d+)$/.exec(d.channel || '')
+  // the chatroom, the channel scope or the predictions channel (kick moves events between them): each names the room
+  const cm = /^(?:channel_|predictions-channel-)(\d+)$/.exec(d.channel || '')
   const slug = ev && (_kpEventSlug(d) || (cm ? _kpSlugForChannelId(cm[1]) : null))
   if (!slug) return
   const pred = ev.prediction && typeof ev.prediction === 'object' ? ev.prediction : ev
@@ -2357,6 +2364,7 @@ async function kickTapJoin(slug) {
   if (channelId != null) {
     _kpSubbedChannelIds.set(slug, channelId)
     _kpNet.subFails.delete(_kpScope(channelId))
+    _kpNet.subFails.delete(_kpPredScope(channelId))
   }
   _kpConnect()
   _kpSubscribe(chatroomId)

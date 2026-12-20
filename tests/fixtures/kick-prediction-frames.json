@@ -1,0 +1,29 @@
+{
+ "note": "frames recorded live on kick.com, 12-19, from the predictions-channel-<channelId> centrifugo channel; names, ids and titles replaced, structure and number shapes kept",
+ "frames": [
+  {
+   "event": "PredictionUpdated",
+   "state": "RESOLVED",
+   "channel": "predictions-channel-222",
+   "data": "{\"prediction\":{\"id\":\"01MA854RZSDGVHRY2NAKV88VFG\",\"channel_id\":222,\"title\":\"who wins this round\",\"state\":\"RESOLVED\",\"outcomes\":[{\"id\":\"01MA854RZSDGVHRY2NANYKWB3D\",\"title\":\"win\",\"total_vote_amount\":7549599,\"vote_count\":2105,\"return_rate\":1.679255,\"top_users\":[]},{\"id\":\"01MA854RZSDGVHRY2NASAHS0B1\",\"title\":\"lose\",\"total_vote_amount\":5128103,\"vote_count\":1440,\"return_rate\":2.472201,\"top_users\":[]}],\"duration\":600,\"created_at\":\"2026-12-19T22:00:48Z\",\"updated_at\":\"2026-12-19T22:43:18Z\",\"locked_at\":\"2026-12-19T22:10:48Z\",\"winning_outcome_id\":\"01MA854RZSDGVHRY2NASAHS0B1\"}}"
+  },
+  {
+   "event": "PredictionCreated",
+   "state": "ACTIVE",
+   "channel": "predictions-channel-222",
+   "data": "{\"prediction\":{\"id\":\"01MA87QRMJNAW6V2EBGFY766NA\",\"channel_id\":222,\"title\":\"who wins this round\",\"state\":\"ACTIVE\",\"outcomes\":[{\"id\":\"01MA87QRMJNAW6V2EBGKWHNRTQ\",\"title\":\"win\",\"total_vote_amount\":0,\"vote_count\":0,\"return_rate\":0,\"top_users\":[]},{\"id\":\"01MA87QRMJNAW6V2EBGQ6KB2V5\",\"title\":\"lose\",\"total_vote_amount\":0,\"vote_count\":0,\"return_rate\":0,\"top_users\":[]}],\"duration\":60,\"created_at\":\"2026-12-19T22:46:07Z\",\"updated_at\":\"2026-12-19T22:46:07Z\"}}"
+  },
+  {
+   "event": "PredictionUpdated",
+   "state": "ACTIVE",
+   "channel": "predictions-channel-222",
+   "data": "{\"prediction\":{\"id\":\"01MA87QRMJNAW6V2EBGFY766NA\",\"channel_id\":222,\"title\":\"who wins this round\",\"state\":\"ACTIVE\",\"outcomes\":[{\"id\":\"01MA87QRMJNAW6V2EBGKWHNRTQ\",\"title\":\"win\",\"total_vote_amount\":6300,\"vote_count\":1,\"return_rate\":1,\"top_users\":[]},{\"id\":\"01MA87QRMJNAW6V2EBGQ6KB2V5\",\"title\":\"lose\",\"total_vote_amount\":0,\"vote_count\":0,\"return_rate\":0,\"top_users\":[]}],\"duration\":60,\"created_at\":\"2026-12-19T22:46:07Z\",\"updated_at\":\"2026-12-19T22:46:07Z\"}}"
+  },
+  {
+   "event": "PredictionUpdated",
+   "state": "LOCKED",
+   "channel": "predictions-channel-222",
+   "data": "{\"prediction\":{\"id\":\"01MA87QRMJNAW6V2EBGFY766NA\",\"channel_id\":222,\"title\":\"who wins this round\",\"state\":\"LOCKED\",\"outcomes\":[{\"id\":\"01MA87QRMJNAW6V2EBGKWHNRTQ\",\"title\":\"win\",\"total_vote_amount\":1118934,\"vote_count\":158,\"return_rate\":1.7134469,\"top_users\":[]},{\"id\":\"01MA87QRMJNAW6V2EBGQ6KB2V5\",\"title\":\"lose\",\"total_vote_amount\":798300,\"vote_count\":106,\"return_rate\":2.401646,\"top_users\":[]}],\"duration\":60,\"created_at\":\"2026-12-19T22:46:07Z\",\"updated_at\":\"2026-12-19T22:47:08Z\",\"locked_at\":\"2026-12-19T22:47:08Z\"}}"
+  }
+ ]
+}

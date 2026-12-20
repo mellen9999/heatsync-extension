@@ -161,7 +161,11 @@ describe('transport', () => {
     expect(t.fetches[1].body.client_id).toBe(t.fetches[0].body.client.id)
     expect(ws.url).toContain('platform.kick.com')
     expect(ws.sent[0]).toEqual({ connect: { token: 'guest-token', name: 'js' }, id: 1 })
-    expect(ws.sent.slice(1).map((m) => m.subscribe.channel)).toEqual(['chatrooms.111.v2', 'channel_222'])
+    expect(ws.sent.slice(1).map((m) => m.subscribe.channel)).toEqual([
+      'chatrooms.111.v2',
+      'channel_222',
+      'predictions-channel-222',
+    ])
     expect(t.state().ttl).not.toBeNull() // reconnect before the token expires
   })
 
@@ -420,5 +424,103 @@ describe('page-level tap (kick-chat-intercept.js)', () => {
     const ws = new win.WebSocket('wss://realtime.x.platform.kick.com/c')
     ws.l.message({ data: chat.replace('ChatMessageEvent', 'PollUpdateEvent') })
     expect(posts).toEqual([])
+  })
+})
+
+// kick puts a room's predictions on a channel of their own, predictions-channel-<channelId>, neither the
+// chatroom's nor channel_<id>: the handlers were here and never heard a frame (12-19 recording: 3286
+// PredictionUpdated and 2 PredictionCreated on it, none on the other two). Frames recorded live, 12-19.
+describe('predictions ride predictions-channel-<channelId>', () => {
+  const PRED = JSON.parse(readFileSync(join(import.meta.dir, 'fixtures', 'kick-prediction-frames.json'), 'utf8')).frames
+  const frame = (event, state) => PRED.find((f) => f.event === event && f.state === state)
+  const push = (f) => pub(f.event, f.data, f.channel)
+
+  test('joining subscribes it beside the chatroom and the channel scope, with the same channel id', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    expect(ws.sent.filter((m) => m.subscribe).map((m) => m.subscribe.channel)).toContain('predictions-channel-222')
+  })
+
+  test('leaving unsubscribes it with the others', async () => {
+    const t = makeTap()
+    const ws = await up(t, 'chan')
+    t._kpChatroomCache.set('other', 333)
+    t._kpChannelIdCache.set('other', 444)
+    await t.kickTapJoin('other') // a second room keeps the socket up
+    await flush()
+    ws.sent.length = 0
+    t.kickTapLeave('chan')
+    expect(ws.sent.filter((m) => m.unsubscribe).map((m) => m.unsubscribe.channel)).toEqual([
+      'chatrooms.111.v2',
+      'channel_222',
+      'predictions-channel-222',
+    ])
+  })
+
+  test('a reconnect asserts it again', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    ws.sent.length = 0
+    ws.recv({ id: 99, connect: { client: 'x', version: '6', expires: true, ttl: 2700, ping: 25, pong: true } })
+    expect(ws.sent.map((m) => m.subscribe?.channel)).toEqual([
+      'chatrooms.111.v2',
+      'channel_222',
+      'predictions-channel-222',
+    ])
+  })
+
+  test('a refused subscribe of it is counted for that channel alone and never reconnects', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    const id = ws.sent.find((m) => m.subscribe?.channel === 'predictions-channel-222').id
+    ws.recv({ id, error: { code: 103 } })
+    expect(t._kpNet.subFails.get('predictions-channel-222')).toBe(1)
+    expect(t._kpNet.subFails.get('chatrooms.111.v2')).toBeUndefined()
+    expect(t._kpNet.streak).toBe(0)
+    expect(ws.closed).toBe(false)
+  })
+
+  test('a recorded PredictionCreated on it draws one prediction line for its room', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    t.sent.length = 0
+    ws.recv(push(frame('PredictionCreated', 'ACTIVE')))
+    expect(t.sent).toEqual([
+      {
+        type: 'stream_event',
+        eventType: 'stream:prediction-start',
+        platform: 'kick',
+        channel: 'chan',
+        title: 'who wins this round',
+      },
+    ])
+  })
+
+  test('its updates (votes, locked, resolved) draw nothing more, and the tap does not file them as an unknown event', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    ws.recv(push(frame('PredictionCreated', 'ACTIVE')))
+    t.sent.length = 0
+    const unknown = t._kpEventStats.unknown
+    ws.recv(push(frame('PredictionUpdated', 'ACTIVE')), push(frame('PredictionUpdated', 'LOCKED')))
+    expect(t.sent).toEqual([])
+    expect(t._kpEventStats.unknown).toBe(unknown)
+  })
+
+  test('one already running when the room was joined (only updates heard) draws nothing', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    t.sent.length = 0
+    ws.recv(push(frame('PredictionUpdated', 'ACTIVE')), push(frame('PredictionUpdated', 'LOCKED')))
+    expect(t.sent).toEqual([])
+  })
+
+  test('a channel id nobody joined is no room: nothing drawn', async () => {
+    const t = makeTap()
+    const ws = await up(t)
+    t.sent.length = 0
+    const f = frame('PredictionCreated', 'ACTIVE')
+    ws.recv(pub(f.event, f.data, 'predictions-channel-999'))
+    expect(t.sent).toEqual([])
   })
 })

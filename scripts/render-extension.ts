@@ -46,7 +46,9 @@ import { mentionRulesPreviewCheck } from './render/mention-rules'
 import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
+import { readLineCheck } from './render/read-line'
 import { rowKeysCheck } from './render/row-keys'
+import { settingsDoorsCheck } from './render/settings-doors'
 import { settingsLabelTipCheck } from './render/settings-label-tip'
 import { signedOutCheck } from './render/signed-out'
 import { simulcastModCheck } from './render/simulcast-mod'
@@ -167,6 +169,14 @@ try {
   // Read back from the real clipboard on real rows (plain, emotes, filled, reply, kick, youtube).
   await section('copyMessageCheck', () => copyMessageCheck())
   await section('menuColoursCheck', () => menuColoursCheck())
+
+  // ── the read line: leave a tab and the line under its newest row turns red ───────────────────────
+  // Real rows from a mock irc, a real tab switch, the 1px inset line (no height moves), alt+l's scroll and its
+  // plain words when there is no line, and the switch found by search.
+  await section('readLineCheck', () => readLineCheck())
+
+  // ── settings rows that point at the site or sit beside others: the privacy doors, community mutes, images ──
+  await section('settingsDoorsCheck', () => settingsDoorsCheck())
 
   // ── an emote that fell to its name comes back with the network ───────────
   // The emote host is made to fail and to answer; the row is read for a picture or a name. Whether a

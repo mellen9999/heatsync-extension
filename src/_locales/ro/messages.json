@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "toate linkurile"
+  },
+  "mc_set_door_erase": {
+    "message": "scoate-ți rândurile de chat din jurnalele publice pe heatsync.org · nu ai nevoie de cont"
+  },
+  "mc_set_door_account": {
+    "message": "exportă-ți datele sau șterge-ți contul pe heatsync.org"
   }
 }

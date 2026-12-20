@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "wszystkie linki"
+  },
+  "mc_set_door_erase": {
+    "message": "usuń swoje wiersze czatu z publicznych logów na heatsync.org · konto niepotrzebne"
+  },
+  "mc_set_door_account": {
+    "message": "wyeksportuj swoje dane lub usuń konto na heatsync.org"
   }
 }

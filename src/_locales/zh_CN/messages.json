@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "所有链接"
+  },
+  "mc_set_door_erase": {
+    "message": "在 heatsync.org 把你的聊天记录从公开日志中删除 · 无需账号"
+  },
+  "mc_set_door_account": {
+    "message": "在 heatsync.org 导出你的数据或删除你的账号"
   }
 }

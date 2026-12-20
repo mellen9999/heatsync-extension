@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "alla länkar"
+  },
+  "mc_set_door_erase": {
+    "message": "ta bort dina chattrader från de offentliga loggarna på heatsync.org · inget konto behövs"
+  },
+  "mc_set_door_account": {
+    "message": "exportera dina data eller radera ditt konto på heatsync.org"
   }
 }

@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "alle links"
+  },
+  "mc_set_door_erase": {
+    "message": "haal je chatregels uit de openbare logs op heatsync.org · geen account nodig"
+  },
+  "mc_set_door_account": {
+    "message": "exporteer je gegevens of verwijder je account op heatsync.org"
   }
 }

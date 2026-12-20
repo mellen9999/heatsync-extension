@@ -496,6 +496,15 @@ function _regSections(cat, only) {
   for (const s of sections) if (cat === 'chat' && s.id === 'input') s.rows.push(_sentClearRow())
   // the paint builder is a page of the site, not a setting: one line under the paint switches points there
   for (const s of sections) if (cat === 'display' && s.id === 'cosmetics') s.rows.push(_paintBuilderRow())
+  // …and the pages that hold your data: in the privacy section, there even when no privacy switch is in this view
+  if (cat === 'filters' && (!only || only.indexOf('privacy') !== -1)) {
+    var priv = sections.find((s) => s.id === 'privacy')
+    if (!priv) {
+      priv = { title: t('lib_sec_privacy'), id: 'privacy', rows: [] }
+      sections.push(priv)
+    }
+    priv.rows.push.apply(priv.rows, _siteDoorRows())
+  }
   return sections
     .map((s) => {
       var fold = _setCollapsed.has(`${_settingsSubtab}|${s.title}`)
@@ -618,6 +627,21 @@ function _renderSearchResults() {
       escapeHtml(`${_setCatLabel('display')} · ${t('btn_settings_cosmetics')}`) +
       '</div>' +
       paintRow.html +
+      '</div>'
+  }
+  var doors = _siteDoorRows()
+  total += doors.length
+  var doorHits = doors.filter((d) => _rowMatches(d.hay, tokens))
+  if (doorHits.length) {
+    count += doorHits.length
+    html +=
+      '<div class="hs-mc-settings-group">' +
+      '<div class="hs-mc-set-search-hdr" data-set-jump="filters|' +
+      escapeHtml(t('lib_sec_privacy')) +
+      '">' +
+      escapeHtml(`${_setCatLabel('filters')} · ${t('lib_sec_privacy')}`) +
+      '</div>' +
+      doorHits.map((d) => d.html).join('') +
       '</div>'
   }
   // your own slash commands: the block is a form, so a hit jumps to it rather than drawing it twice
@@ -878,6 +902,38 @@ function _paintBuilderRow() {
   }
 }
 
+// "your data": erasing your chat lines, exporting your data and deleting the account are pages of the site, not
+// settings, so the privacy section says where they live in one plain line each and links there (the same row and
+// look as the paint builder's). The urls are fixed, never from data. /erase needs no account; the account page asks
+// for the sign-in itself.
+const _SITE_DOORS = [
+  {
+    id: 'door_erase',
+    url: 'https://heatsync.org/erase',
+    key: 'mc_set_door_erase',
+    hay: 'erase remove delete my messages chat lines logs archive public forget privacy rights',
+  },
+  {
+    id: 'door_account',
+    url: 'https://heatsync.org/settings',
+    key: 'mc_set_door_account',
+    hay: 'account export my data download delete account close gdpr privacy rights',
+  },
+]
+function _siteDoorRows() {
+  return _SITE_DOORS.map((d) => {
+    const line = t(d.key)
+    return {
+      id: d.id,
+      hay: `${line} ${d.hay} heatsync.org`.toLowerCase(),
+      html:
+        `<div class="hs-mc-setting-row hs-mc-paint-link" data-set-row="${d.id}">` +
+        `<a href="${d.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(line)} \u2197\uFE0E</a>` +
+        '</div>',
+    }
+  })
+}
+
 function _renderBackupGroup() {
   return (
     '<div class="hs-mc-settings-group">' +
@@ -939,8 +995,12 @@ function _renderCategoryPaneInner(cat) {
   if (cat === 'help') return _renderHelpPane()
   if (cat === 'mod') return _renderPageDefaultsRow(cat) + _regSections(cat)
   if (cat === 'filters') {
-    // 'rules' section is custom-rendered; exclude it from auto-sections
-    return _renderPageDefaultsRow(cat) + _regSections(cat, ['content', 'messages']) + _renderFilterRulesGroup()
+    // 'rules' section is custom-rendered; exclude it from auto-sections. privacy is the account's four switches (or
+    // the one line that says they need an account) and the doors to the site's data pages: it was left off this list
+    // when those rows came in, so none of it ever drew
+    return (
+      _renderPageDefaultsRow(cat) + _regSections(cat, ['content', 'messages', 'privacy']) + _renderFilterRulesGroup()
+    )
   }
   if (cat === 'notifs') {
     return _renderPageDefaultsRow(cat) + _regSections(cat) + feGroupHtml() + mrGroupHtml()
@@ -1251,6 +1311,7 @@ function _setRowActivate(row) {
   }
   row.querySelector('[data-sfx-action="pick"]')?.click() // the sound-file row: Enter opens the dialog
   if (row.dataset.setRow === _PAINT_BUILDER_ROW) row.querySelector('a[href]')?.click() // the paint builder link
+  if (_SITE_DOORS.some((d) => d.id === row.dataset.setRow)) row.querySelector('a[href]')?.click() // erase / export / delete
 }
 function _setRowAdjust(row, dir) {
   const def = _setRowDef(row)

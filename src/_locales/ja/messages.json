@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "すべてのリンク"
+  },
+  "mc_set_door_erase": {
+    "message": "heatsync.org の公開ログから自分のチャットを削除 · アカウント不要"
+  },
+  "mc_set_door_account": {
+    "message": "heatsync.org でデータを書き出す、またはアカウントを削除"
   }
 }

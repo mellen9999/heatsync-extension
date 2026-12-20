@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "semua pautan"
+  },
+  "mc_set_door_erase": {
+    "message": "buang baris sembangmu daripada log awam di heatsync.org · tidak perlu akaun"
+  },
+  "mc_set_door_account": {
+    "message": "eksport datamu atau padam akaunmu di heatsync.org"
   }
 }

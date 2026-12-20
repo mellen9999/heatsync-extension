@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "모든 링크"
+  },
+  "mc_set_door_erase": {
+    "message": "heatsync.org의 공개 로그에서 내 채팅 줄 삭제 · 계정 필요 없음"
+  },
+  "mc_set_door_account": {
+    "message": "heatsync.org에서 내 데이터 내보내기 또는 계정 삭제"
   }
 }

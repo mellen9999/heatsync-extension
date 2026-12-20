@@ -1297,6 +1297,8 @@ mc_set_clear_sent_btn	5c6e1222	423e0ef9
 mc_set_clear_sent_done	b0a812a3	5a24a9ae
 mc_set_clear_sent_tip	a6ef9107	7a5b7a80
 mc_set_default	933b5bde	66a0ac2d
+mc_set_door_account	df833cac	1888d9e0
+mc_set_door_erase	6c3867e8	4a748a7a
 mc_set_export	7d028e34	ec0334a0
 mc_set_export_btn	7a0f8934	e4a3ace2
 mc_set_export_tip	df562dce	5eb4a130

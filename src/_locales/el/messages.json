@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "όλοι οι σύνδεσμοι"
+  },
+  "mc_set_door_erase": {
+    "message": "αφαίρεσε τις γραμμές σου από τα δημόσια αρχεία στο heatsync.org · δεν χρειάζεται λογαριασμός"
+  },
+  "mc_set_door_account": {
+    "message": "εξήγαγε τα δεδομένα σου ή διάγραψε τον λογαριασμό σου στο heatsync.org"
   }
 }

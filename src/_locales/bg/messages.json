@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "всички връзки"
+  },
+  "mc_set_door_erase": {
+    "message": "премахни редовете си от публичните архиви в heatsync.org · не е нужен акаунт"
+  },
+  "mc_set_door_account": {
+    "message": "експортирай данните си или изтрий акаунта си в heatsync.org"
   }
 }

@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "tüm bağlantılar"
+  },
+  "mc_set_door_erase": {
+    "message": "sohbet satırlarını heatsync.org’daki herkese açık kayıtlardan kaldır · hesap gerekmez"
+  },
+  "mc_set_door_account": {
+    "message": "verilerini dışa aktar ya da hesabını heatsync.org’da sil"
   }
 }

@@ -8561,5 +8561,11 @@
   },
   "lib_opt_ext_images_all": {
     "message": "ทุกลิงก์"
+  },
+  "mc_set_door_erase": {
+    "message": "ลบข้อความแชทของคุณออกจากบันทึกสาธารณะที่ heatsync.org · ไม่ต้องมีบัญชี"
+  },
+  "mc_set_door_account": {
+    "message": "ส่งออกข้อมูลของคุณหรือลบบัญชีของคุณที่ heatsync.org"
   }
 }

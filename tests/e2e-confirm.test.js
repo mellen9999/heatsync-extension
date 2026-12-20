@@ -185,6 +185,21 @@ describe('runConfirmed', () => {
     expect(w.findings.map((x) => x.scenario)).toEqual(['s2'])
   })
 
+  test("a crash that carries the driver's call log keeps every line of it", async () => {
+    const w = world()
+    const log = `click: Timeout 5000ms exceeded.\nCall log:\n${'  - retrying click action\n'.repeat(40)}  - <div data-part="backdrop"></div> intercepts pointer events`
+    await runConfirmed(
+      [
+        w.scenario('s1', () => {
+          throw new Error(log)
+        }),
+      ],
+      w.deps,
+    )
+    expect(w.findings[0].what).toContain('intercepts pointer events')
+    expect(w.log.some((l) => l.includes('intercepts pointer events'))).toBe(true)
+  })
+
   test('no time left for the rerun: counted, loud', async () => {
     const w = world()
     w.deps.ceilingAt = 3 * 60_000

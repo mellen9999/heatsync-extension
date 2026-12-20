@@ -44,7 +44,9 @@ export async function runConfirmed(picked: Scenario[], d: Deps): Promise<Outcome
       })
       return { crashed: false }
     } catch (e) {
-      const why = String((e as Error)?.message || e).slice(0, 300)
+      // a driver's call log keeps all its lines: the last ones say what took the click
+      const said = String((e as Error)?.message || e)
+      const why = said.includes('Call log:') ? said : said.slice(0, 300)
       d.findings.push({ scenario: id, what: `${CRASH}: ${why}`, check: CRASH })
       d.log(`  ✗ ${id} crashed: ${why}`)
       return { crashed: true }

@@ -22,7 +22,7 @@ import { mkTmp, sweepStale } from '../lib/tmp'
 import { scrub, scrubDeep, noteChat } from './chat-scrub'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
-import { HOST_DIALOG_OPEN, isPanelTarget, lastClick, panelState, watchClicks } from './click-box'
+import { HOST_DIALOG_OPEN, isPanelTarget, lastClick, panelState, settleHostDialog, shownDetail, watchClicks } from './click-box'
 import { knownIssue, utcDay } from './known'
 import type { PanelLook } from './panel-shape'
 
@@ -73,7 +73,7 @@ export function bad(rawWhat: string, rawDetail?: unknown, check?: string) {
     return
   }
   findings.push({ scenario: _scenario, what, detail, ...(check ? { check } : {}) })
-  console.log(`  ✗ ${what}${detail === undefined ? '' : `\n      ${JSON.stringify(detail).slice(0, 600)}`}`)
+  console.log(`  ✗ ${what}${detail === undefined ? '' : `\n      ${shownDetail(detail)}`}`)
 }
 /** a finding under the check's own name, its reason apart: the second run matches on the name only */
 export function badAs(check: string, reason: string, detail?: unknown) {
@@ -86,18 +86,26 @@ export function info(msg: string) {
 /**
  * A host dialog left open over the panel (kick's login, 12-18) is closed before a click meant for
  * the panel, with Escape as a person would, and said out loud: it is the host's, never a finding.
+ * Its backdrop counts too (12-19: kick's alone sat over the composer and took the click). Bounded:
+ * a dialog Escape does not close is named in the log and the click goes on to say what covers it.
  */
+export async function clearHostDialogOn(page: any) {
+  const count = () => page.evaluate((sel: string) => document.querySelectorAll(sel).length, HOST_DIALOG_OPEN).catch(() => 0) as Promise<number>
+  const r = await settleHostDialog(count, () => page.keyboard.press('Escape'), sleep)
+  if (!r.had) return
+  const left = r.left
+    ? await page
+        .evaluate((sel: string) => [...document.querySelectorAll(sel)].slice(0, 3).map((e) => `${e.tagName.toLowerCase()}[${e.getAttribute('data-part') || e.getAttribute('data-slot') || String(e.className).slice(0, 30)}]`), HOST_DIALOG_OPEN)
+        .catch(() => [])
+    : []
+  info(`a host dialog was open over the panel (${r.had} open part${r.had > 1 ? 's' : ''}): ${r.presses} Escape, ${r.left ? `${r.left} still there ${left.join(' ')}` : 'gone'}`)
+}
+
 async function clearHostDialog(frame: any, selector: unknown) {
   if (!isPanelTarget(selector)) return
   const page = frame.page?.()
   if (!page || frame !== page.mainFrame()) return
-  const open = async () => (await page.$$(HOST_DIALOG_OPEN).catch(() => [])).length
-  if (!(await open())) return
-  for (let i = 0; i < 2 && (await open()); i++) {
-    await page.keyboard.press('Escape')
-    await sleep(400)
-  }
-  info(`a host dialog was open over the panel and was closed before the click (${(await open()) ? 'it stayed' : 'gone'})`)
+  await clearHostDialogOn(page)
 }
 
 /** the panel's box on the page this frame belongs to, null when the page does not answer in 3s */

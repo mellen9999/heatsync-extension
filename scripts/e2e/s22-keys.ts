@@ -26,7 +26,8 @@
  *
  * Not covered: Escape out of real fullscreen (the browser owns that key, no page can see it).
  */
-import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
+import { errorDetail, HOST_DIALOG_OPEN } from './click-box'
+import { bad, badAs, clearHostDialogOn, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
 
 const SETTLE_MS = 12_000
 const KEYS = ['k', 'f', 't', 'm', ' ', 'j', 'l', 'c', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -38,7 +39,7 @@ type Snap = { has: boolean; paused: boolean | null; muted: boolean | null; vol: 
 
 /** The player and the host's own modes, as the page shows them right now. */
 const snap = (p: any): Promise<Snap> =>
-  p.evaluate(() => {
+  p.evaluate((dialogSel: string) => {
     const vids = [...document.querySelectorAll('video')].filter((v) => v.getClientRects().length && !v.closest('#hs-mc-container'))
     vids.sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)
     const v = vids[0] as any
@@ -64,11 +65,11 @@ const snap = (p: any): Promise<Snap> =>
       cc: document.querySelector('.ytp-subtitles-button')?.getAttribute('aria-pressed') ?? null,
       // kick's dialogs are ark-ui since 12-17 (data-scope="dialog"): the old selector alone missed its
       // login, left it open, and its backdrop took every later click on the panel
-      dialogs: document.querySelectorAll('dialog[open], [class*="z-dialog"][data-state="open"], [data-scope="dialog"][data-part="content"][data-state="open"]').length,
+      dialogs: document.querySelectorAll(dialogSel).length,
       src: v ? String(v.currentSrc || v.src || '') : '',
       vid: v ? v.__s22 : 0,
     }
-  })
+  }, HOST_DIALOG_OPEN)
 
 /** What changed in the player between two snaps; a seek is a jump away from normal play (`rate` s per s). */
 function diff(a: Snap, b: Snap, rate: number) {
@@ -216,8 +217,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     const d = diff(a, b, rate)
     live[k] = d.length > 0
     if (d.includes('dialog')) {
-      await p.keyboard.press('Escape')
-      await sleep(500)
+      await clearHostDialogOn(p)
     } else if (d.some((x) => ['paused', 'muted', 'fullscreen', 'theatre', 'captions'].includes(x))) {
       await p.keyboard.press(press(k))
       await sleep(500)
@@ -741,7 +741,7 @@ export async function s22Keys() {
       try {
         await site(env, name, url, popout, saved, errs, cons)
       } catch (e) {
-        bad(`${name}: crashed in "${step}"`, String((e as Error)?.message || e).replace(/\u001b\[\d+m/g, '').slice(0, 1500))
+        bad(`${name}: crashed in "${step}"`, errorDetail(e))
       }
     }
     const hs = await extStorage(env, async () => {

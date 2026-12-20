@@ -40,7 +40,44 @@ const MARK = Symbol.for('hs.clickBoxWatched')
  * by chance (a key the player binds, a signed-out control) and never closed turned each later panel
  * click into "click: Timeout" — s16, s18, s22 and s28 on 12-18 and 12-19, all on kick's login backdrop.
  */
-export const HOST_DIALOG_OPEN = '[data-scope="dialog"][data-part="content"][data-state="open"], [class*="z-dialog"][data-state="open"], dialog[open]'
+export const HOST_DIALOG_OPEN =
+  '[data-scope="dialog"][data-part="content"][data-state="open"], [data-scope="dialog"][data-part="backdrop"][data-state="open"], [data-slot="modal-backdrop"][data-state="open"], [class*="z-dialog"][data-state="open"], dialog[open]'
+/**
+ * Escape until `count` says no dialog or backdrop is left: each press is given `settleMs` to take
+ * effect (a backdrop fades out after its dialog is gone), at most `rounds` presses, so a dialog that
+ * ignores Escape costs a bounded wait and is said out loud, never a hang. Pure: the page, the key
+ * and the clock are handed in.
+ */
+export async function settleHostDialog(
+  count: () => Promise<number>,
+  escape: () => Promise<unknown>,
+  wait: (ms: number) => Promise<unknown>,
+  rounds = 3,
+  settleMs = 1500,
+  stepMs = 150,
+): Promise<{ had: number; left: number; presses: number }> {
+  const had = await count()
+  let left = had
+  let presses = 0
+  while (left > 0 && presses < rounds) {
+    presses++
+    await escape()
+    for (let waited = 0; waited <= settleMs; waited += stepMs) {
+      left = await count()
+      if (!left) break
+      await wait(stepMs)
+    }
+  }
+  return { had, left, presses }
+}
+
+/** a driver error as a finding's detail: the whole call log stays (the last lines say what took the click), only colour codes go */
+export const errorDetail = (e: unknown): string => String((e as Error)?.message || e).replace(/\u001b\[\d+m/g, '')
+
+/** the console line for a finding's detail: a driver call log in full, anything else cut at 600 */
+export const shownDetail = (detail: unknown): string =>
+  typeof detail === 'string' && detail.includes('Call log:') ? detail.split('\n').join('\n      ') : JSON.stringify(detail).slice(0, 600)
+
 /** a click meant for the panel (its ids and classes all start hs-) */
 export const isPanelTarget = (selector: unknown): boolean => typeof selector === 'string' && /[#.]hs-/.test(selector)
 

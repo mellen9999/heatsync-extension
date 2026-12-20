@@ -27,7 +27,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bad, badAs, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
+import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
 
 const LOCALES_DIR = join(ROOT, 'src', '_locales')
 const load = (l: string): Record<string, { message: string }> =>
@@ -470,6 +470,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
           await sleep(1500)
           continue
         }
+        await clearHostDialogOn(p)
         await p.mouse.move(at.x, at.y)
         await p.mouse.click(at.x, at.y, { button: 'right' })
         await sleep(700)
@@ -490,6 +491,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
           await sleep(1500)
           continue
         }
+        await clearHostDialogOn(p)
         await p.mouse.move(at.x, at.y)
         await p.mouse.click(at.x, at.y)
         up = await p.waitForSelector('#hs-mc-messages .hs-card', { timeout: 10_000 }).then(() => true, () => false)

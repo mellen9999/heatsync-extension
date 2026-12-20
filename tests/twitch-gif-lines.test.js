@@ -23,6 +23,7 @@ import { mainSource } from './main-src.js'
 const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
 const EMBED = read('src', 'multichat', 'feed-embed.js')
+const EXT_IMAGES = read('src', 'multichat', 'ext-images.js') // the link builders ask it whether a direct picture may draw (the setting is unset here: all)
 const GIF_LINES = read('src', 'multichat', 'gif-lines.js')
 const MESSAGES = read('src', 'multichat', 'main-messages.js')
 const sliceFn = (src, name) => {
@@ -52,7 +53,8 @@ function world({ images = true } = {}) {
     't',
     'logPermalinkParts',
     'chatUrlPlayable',
-    `${EMBED.slice(EMBED.indexOf('const HS_IMG_DIRECT_HOSTS'), EMBED.indexOf('\nfunction ytEmbed'))}
+    `${EXT_IMAGES}
+${EMBED.slice(EMBED.indexOf('const HS_IMG_DIRECT_HOSTS'), EMBED.indexOf('\nfunction ytEmbed'))}
 ${EMBED.match(/^const _CHAT_URL_RE = .*$/m)[0]}
 ${sliceFn(EMBED, 'sanitizeEmbedId')}${sliceFn(EMBED, 'attr')}${sliceFn(EMBED, 'extractChatEmbed')}${sliceFn(EMBED, 'chatEmbedForUrl')}
 return { extractChatEmbed, chatEmbedForUrl }`,

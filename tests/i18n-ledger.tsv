@@ -176,6 +176,8 @@ lib_opt_colon_emotes	955ce77e	5fc3d78b
 lib_opt_compact	a14286e6	b5ebd533
 lib_opt_cozy	e971fb1a	db95c670
 lib_opt_custom	f839a5cc	798477d7
+lib_opt_ext_images_all	2cbcefdd	410c1b04
+lib_opt_ext_images_trusted	bf126a0f	1aeb8cf3
 lib_opt_heat	22693293	1f6d9cc5
 lib_opt_hidden	f618f139	82ca9157
 lib_opt_hover	70ceab2d	70ec31f6
@@ -1238,6 +1240,9 @@ mc_pt_no_channel	c43e3ebd	127e1236
 mc_pt_popout_chat	b915770a	8df322b1
 mc_pt_videos	f10c81cd	658abdd6
 mc_pt_yt_native_chat	3515c2c6	27b4fe19
+mc_readline_caught_up	cf82b147	284f7c73
+mc_readline_gone	058c38b5	c5256ffe
+mc_readline_none	9d4c4a4e	c471b43f
 mc_reconnect_twitch	96f645c1	a425c58c
 mc_reply_blocked	f1130cb9	0585bcd3
 mc_reserved_name	238ea2e4	4056d677
@@ -1344,6 +1349,7 @@ mc_set_h_keys	f94a08cd	a798b4cf
 mc_set_h_move	184b0014	1dc15fb8
 mc_set_h_nth_tab	159d3922	62a36d1c
 mc_set_h_prev_next	0ef6e9ba	c9e6d4b2
+mc_set_h_readline	e596a67b	606bf08b
 mc_set_h_reset_row	6d283e64	6a971340
 mc_set_h_row_leave	5473c0c0	c8220775
 mc_set_h_row_mention	0285d497	6eef204e
@@ -1435,6 +1441,10 @@ mc_settings_clickable_links	c01712f2	7990584a
 mc_settings_clickable_links_desc	d394cfdd	432e4276
 mc_settings_colon_list	43b0a6d5	7e195ae7
 mc_settings_colon_list_desc	c3e550ce	ff3f4165
+mc_settings_community_mute_count	bda7c617	a57ba7a4
+mc_settings_community_mute_count_desc	c857f622	479e592c
+mc_settings_community_mutes	1c96fba8	454dded3
+mc_settings_community_mutes_desc	37220038	d5f4806f
 mc_settings_confirm_ban	e34531f7	8be74d55
 mc_settings_confirm_ban_desc	5658564d	61f3a1e4
 mc_settings_cross_follow_kick	63774dea	c88d7142
@@ -1454,6 +1464,8 @@ mc_settings_evt_offline	63820934	e7c9b003
 mc_settings_evt_offline_desc	e2294214	68d05474
 mc_settings_evt_online	7559e1eb	32488f0e
 mc_settings_evt_online_desc	9a04e9b9	d97252c1
+mc_settings_ext_images	44e9fb94	c5053e9a
+mc_settings_ext_images_desc	2069bb04	0a2d44eb
 mc_settings_filter_rules	a56f7d90	51207a9a
 mc_settings_filter_rules_desc	d519b5fc	e00fc6db
 mc_settings_first_chatter	6b10e660	2c7fe366
@@ -1538,6 +1550,8 @@ mc_settings_prediction_banner	d8d686f5	ed9d617d
 mc_settings_prediction_banner_desc	ee4ae1c0	3e79516b
 mc_settings_raids	4cd082c6	66a38970
 mc_settings_raids_desc	78f78b41	0234a23a
+mc_settings_read_line	fdf808dd	c2fef536
+mc_settings_read_line_desc	b428fea2	088d61b6
 mc_settings_readable_names	8e9f3d07	788c1508
 mc_settings_readable_names_desc	c6476a2c	20616386
 mc_settings_redeems	847e6517	b830a380

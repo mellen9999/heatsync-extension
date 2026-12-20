@@ -584,14 +584,14 @@ function parseFeedEmbed(url) {
   // Direct media files
   if (/\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(cleanUrl)) {
     const safe = safeUrl(cleanUrl)
-    if (!safe) return ''
+    if (!safe || !extMediaAllowed(safe)) return ''
     return `<div class="hs-feed-media-direct">
       <img src="${attr(hsProxyImg(safe))}" alt="" data-fb="deleted">
     </div>`
   }
   if (/\.(mp4|webm|mov)(\?.*)?$/i.test(cleanUrl)) {
     const safe = safeUrl(cleanUrl)
-    if (!safe) return ''
+    if (!safe || !extMediaAllowed(safe)) return ''
     return `<div class="hs-feed-media-direct">
       <video controls muted preload="metadata" src="${attr(safe)}"></video>
     </div>`
@@ -694,6 +694,7 @@ function chatEmbedForUrl(rawUrl) {
   // hosts to /api/img, so "copy image address" off the <img> would hand back
   // OUR proxy url; "copy link address" off the anchor gives the real one.
   if (/\.(jpg|jpeg|png|gif|webp|avif)(\?.*)?$/i.test(cleanUrl)) {
+    if (!extMediaAllowed(safe)) return '' // the external images setting: a link that may not draw stays a link
     return `<div class="hs-mc-media" data-hs-src-url="${attr(safe)}"><a class="hs-mc-media-link" href="${attr(safe)}" target="_blank" rel="noopener noreferrer"><img src="${attr(hsProxyImg(safe))}" alt="" loading="lazy" decoding="async" data-fb="hide"></a></div>`
   }
   // Direct video → inline, preload=none (no bytes until play — critical at chat volume).
@@ -704,6 +705,7 @@ function chatEmbedForUrl(rawUrl) {
   // where the file has proved it exists, and until then the url is the only
   // thing in the message that says what you'd be pressing play on.
   if (/\.(mp4|webm|mov)(\?.*)?$/i.test(cleanUrl)) {
+    if (!extMediaAllowed(safe)) return ''
     return `<div class="hs-mc-media"><video controls muted preload="none" playsinline src="${attr(safe)}" data-fb="hide"></video></div>`
   }
   // YouTube → thumbnail card that opens the video. Never an iframe in chat.

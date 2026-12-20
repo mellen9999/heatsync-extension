@@ -1097,6 +1097,29 @@ const SETTINGS = [
     rerender: true,
   },
   {
+    // Which image and video links turn into pictures in chat and the feed (multichat/ext-images.js): the
+    // site's `extImagesMode`. Defaults to `all`, how the extension always drew them (a picture from another
+    // host goes through heatsync.org's proxy); the site's default is `trusted`. This device only, as the site's.
+    key: 'hs_ext_images',
+    type: 'enum',
+    default: 'all',
+    scope: 'local',
+    category: 'chat',
+    section: 'messages',
+    sectionKey: 'lib_sec_messages',
+    labelKey: 'mc_settings_ext_images',
+    tipKey: 'mc_settings_ext_images_desc',
+    control: 'sizebtns',
+    alias: 'extimagesmode external images pictures links hosts trusted strangers',
+    rerender: true,
+    dependsOn: { key: 'mediaEmbedsEnabled' },
+    options: [
+      { value: 'off', label: 'off', labelKey: 'mc_cm_off' },
+      { value: 'trusted', label: 'trusted', labelKey: 'lib_opt_ext_images_trusted' },
+      { value: 'all', label: 'all', labelKey: 'lib_opt_ext_images_all' },
+    ],
+  },
+  {
     key: 'hs_auto_claim_points',
     basic: true,
     type: 'bool',

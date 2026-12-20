@@ -8569,5 +8569,17 @@
   },
   "mc_settings_community_mute_count_desc": {
     "message": "how many viewers must have muted someone before they are hidden. lower hides more people"
+  },
+  "mc_settings_ext_images": {
+    "message": "images from links"
+  },
+  "mc_settings_ext_images_desc": {
+    "message": "which image and video links show as pictures in chat. trusted means well-known hosts like imgur, discord and giphy; any other link stays a link"
+  },
+  "lib_opt_ext_images_trusted": {
+    "message": "trusted hosts"
+  },
+  "lib_opt_ext_images_all": {
+    "message": "all links"
   }
 }

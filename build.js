@@ -1062,6 +1062,7 @@ const MULTICHAT_MODULES = [
   'tag-follow.js',
   'twitch-api.js',
   'platform-tabs.js',
+  'ext-images.js',
   'feed-embed.js',
   'feed-engage.js',
   'feed-report.js',

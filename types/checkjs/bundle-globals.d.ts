@@ -712,6 +712,7 @@ declare const withLegacyGlow: typeof import('../../src/lib/paint-authoring.js').
 declare const withLegacyProjections: typeof import('../../src/lib/paint-authoring.js').withLegacyProjections
 declare const withLegacyShadow: typeof import('../../src/lib/paint-authoring.js').withLegacyShadow
 declare const withTicket: typeof import('../../src/lib/emote-ticket.js').withTicket
+declare const ytGiftNotice: typeof import('../../src/lib/utils.js').ytGiftNotice
 declare const ytHandleLiveUrl: typeof import('../../src/lib/utils.js').ytHandleLiveUrl
 declare const ytHasModItems: typeof import('../../src/lib/utils.js').ytHasModItems
 declare const ytItemModEndpoint: typeof import('../../src/lib/utils.js').ytItemModEndpoint

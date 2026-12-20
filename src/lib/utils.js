@@ -482,6 +482,22 @@ function parseYtGiftCount(systemText) {
   return Number.isFinite(n) && n > 0 ? n : 1
 }
 
+/**
+ * The two halves of a youtube jewel gift / giving donation line: the name the
+ * row opens with, and what they did. The server hands the whole line in
+ * `systemMsg` ("name sent Treat", "name donated $5.00 to <nonprofit>"); an
+ * anonymous donation has no user, its "Anonymous" is the line's first word.
+ * @param {string} user
+ * @param {string} systemText
+ * @returns {{ name: string, text: string } | null}
+ */
+function ytGiftNotice(user, systemText) {
+  const s = String(systemText || '').trim()
+  const name = user && s.startsWith(user) ? user : s.split(/\s/, 1)[0]
+  const text = s.slice(name.length).trim()
+  return name && text ? { name, text } : null
+}
+
 // ============================================
 // YOUTUBE LIVE CHAT MODERATION
 // ============================================
@@ -1372,6 +1388,7 @@ const utils = {
   classifyYtRendererType,
   classifyYtMembership,
   parseYtGiftCount,
+  ytGiftNotice,
 
   // YouTube moderation
   ytResolveModAction,
@@ -1502,6 +1519,7 @@ export {
   unescapeHtml,
   visualNowOrd,
   warn,
+  ytGiftNotice,
   ytHandleLiveUrl,
   ytHasModItems,
   ytItemModEndpoint,

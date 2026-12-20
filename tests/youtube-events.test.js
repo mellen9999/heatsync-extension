@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { classifyYtMembership, classifyYtRendererType, parseYtGiftCount } from '../src/lib/utils.js'
+import { classifyYtMembership, classifyYtRendererType, parseYtGiftCount, ytGiftNotice } from '../src/lib/utils.js'
 
 // ── classifyYtRendererType ────────────────────────────────────────────────────
 // Tag names verified against src/content/youtube-content.js's SUPPORTED_RENDERERS
@@ -92,4 +92,151 @@ test('parseYtGiftCount: empty/missing text defaults to 1', () => {
 
 test('parseYtGiftCount: zero or negative-looking numbers still coerce to a sane minimum of 1', () => {
   expect(parseYtGiftCount('gifted 0 memberships')).toBe(1)
+})
+
+// ── ytGiftNotice: a jewel gift / giving donation line (the server's `gift` type) ──
+
+test('ytGiftNotice: a jewel gift splits into the sender and what they sent', () => {
+  expect(ytGiftNotice('CoolViewer', 'CoolViewer sent Treat')).toEqual({ name: 'CoolViewer', text: 'sent Treat' })
+})
+
+test('ytGiftNotice: a name with a space is kept whole', () => {
+  expect(ytGiftNotice('Cool Viewer', 'Cool Viewer sent Treat')).toEqual({ name: 'Cool Viewer', text: 'sent Treat' })
+})
+
+test('ytGiftNotice: a donation keeps its amount and the nonprofit it went to', () => {
+  expect(ytGiftNotice('cfh4208', 'cfh4208 donated $5.00 to Chain of Hope Kc')).toEqual({
+    name: 'cfh4208',
+    text: 'donated $5.00 to Chain of Hope Kc',
+  })
+})
+
+test('ytGiftNotice: an anonymous donation (no user) names "Anonymous", as the line does', () => {
+  expect(ytGiftNotice('', 'Anonymous donated $50.00 to Chain of Hope Kc')).toEqual({
+    name: 'Anonymous',
+    text: 'donated $50.00 to Chain of Hope Kc',
+  })
+})
+
+test('ytGiftNotice: a line with nothing after the name draws no row', () => {
+  expect(ytGiftNotice('x', 'x')).toBeNull()
+  expect(ytGiftNotice('', '')).toBeNull()
+  expect(ytGiftNotice('x', undefined)).toBeNull()
+})
+
+// the real dispatchers, cut out of social.js and run against stubs: what each kind puts on screen
+const SOCIAL = await Bun.file(new URL('../src/multichat/social.js', import.meta.url)).text()
+
+function cut(name) {
+  const start = SOCIAL.indexOf(`function ${name}(`)
+  let depth = 0
+  for (let i = SOCIAL.indexOf('{', start); i < SOCIAL.length; i++) {
+    if (SOCIAL[i] === '{') depth++
+    else if (SOCIAL[i] === '}' && --depth === 0) return SOCIAL.slice(start, i + 1)
+  }
+  throw new Error(`no ${name}`)
+}
+
+function rig(toggles = { ytGiftMemberships: true, poll: true }) {
+  const out = { live: [], replay: [], activity: [] }
+  const scope = {
+    window: {},
+    hermesToggles: toggles,
+    t: (k, a = []) => `${k}${a.join(',')}`,
+    parseYtGiftCount,
+    classifyYtMembership,
+    ytGiftNotice,
+    ingestReplayYtMsg: (_c, m) => out.replay.push(m),
+    enqueueYtForPacing: (_c, m) => out.live.push(m),
+    pushActivityEvent: (e) => out.activity.push(e),
+    currentTab: 'x',
+    ytTabOf: () => 'tab',
+    litStreamTab: () => {},
+    tabBarElement: null,
+  }
+  const names = Object.keys(scope)
+  const make = (name) => new Function(...names, `${cut(name)}\nreturn ${name}`)(...names.map((n) => scope[n]))
+  return { out, event: make('dispatchYtStreamEvent'), notice: make('dispatchYtNotice') }
+}
+
+test('a jewel gift draws as an event banner naming the sender and what they sent', () => {
+  const { out, event } = rig()
+  event('tab1', { msgType: 'gift', user: 'zed', systemMsg: 'zed sent Treat', id: 'g1', time: 5 })
+  expect(out.live).toHaveLength(1)
+  expect(out.live[0]).toMatchObject({
+    type: 'stream-event',
+    eventClass: 'event-yt-gift',
+    actor: 'zed',
+    text: 'sent Treat',
+    platform: 'youtube',
+  })
+})
+
+test('an anonymous giving donation draws too, named "Anonymous" as youtube names it', () => {
+  const { out, event } = rig()
+  event('tab1', {
+    msgType: 'gift',
+    user: '',
+    systemMsg: 'Anonymous donated $50.00 to Chain of Hope Kc',
+    id: 'd1',
+    time: 5,
+  })
+  expect(out.live[0]).toMatchObject({
+    eventClass: 'event-yt-gift',
+    actor: 'Anonymous',
+    text: 'donated $50.00 to Chain of Hope Kc',
+  })
+})
+
+test('two jewel gifts of the same kind a few seconds apart both draw (their ids differ)', () => {
+  const { out, event } = rig()
+  event('tab1', { msgType: 'gift', user: 'zed', systemMsg: 'zed sent Treat', id: 'g1', time: 5 })
+  event('tab1', { msgType: 'gift', user: 'zed', systemMsg: 'zed sent Treat', id: 'g2', time: 6 })
+  event('tab1', { msgType: 'gift', user: 'zed', systemMsg: 'zed sent Treat', id: 'g2', time: 6 })
+  expect(out.live).toHaveLength(2)
+})
+
+test('a gift answers the gifted-memberships switch', () => {
+  const { out, event } = rig({ ytGiftMemberships: false })
+  event('tab1', { msgType: 'gift', user: 'zed', systemMsg: 'zed sent Treat', id: 'g1' })
+  expect(out.live).toHaveLength(0)
+})
+
+test("a room mode change is a mode notice row in youtube's own words, a replay goes to the replay path", () => {
+  const { out, notice } = rig()
+  notice('tab1', {
+    msgType: 'mode',
+    id: 'm1',
+    systemMsg: 'Slow mode is on — Viewers can post every 30 seconds',
+    time: 9,
+  })
+  notice('tab1', { msgType: 'mode', id: 'm0', systemMsg: 'Members-only mode is off', time: 8, replay: true })
+  expect(out.live[0]).toMatchObject({
+    type: 'notice',
+    noticeType: 'mode_change',
+    user: '',
+    platform: 'youtube',
+    systemMsg: 'Slow mode is on — Viewers can post every 30 seconds',
+  })
+  expect(out.replay[0]).toMatchObject({ noticeType: 'mode_change', systemMsg: 'Members-only mode is off' })
+})
+
+test('a poll draws once, answers the poll switch, and an empty one draws nothing', () => {
+  const on = rig()
+  const poll = { msgType: 'poll', id: 'poll-1', systemMsg: 'poll: tacos or pizza? — tacos / pizza' }
+  on.notice('tab1', poll)
+  on.notice('tab1', poll)
+  on.notice('tab1', { msgType: 'poll', id: 'poll-2', systemMsg: '  ' })
+  expect(on.out.live).toHaveLength(1)
+  expect(on.out.live[0]).toMatchObject({ type: 'notice', noticeType: 'poll', systemMsg: poll.systemMsg })
+  const off = rig({ poll: false })
+  off.notice('tab1', poll)
+  expect(off.out.live).toHaveLength(0)
+})
+
+test('the youtube handler sends gift, poll and mode to their dispatchers before the plain chat path', () => {
+  expect(SOCIAL).toMatch(
+    /msg\.msgType === 'giftpurchase' \|\|\s*msg\.msgType === 'gift'\s*\) \{\s*dispatchYtStreamEvent/,
+  )
+  expect(SOCIAL).toMatch(/msg\.msgType === 'poll' \|\| msg\.msgType === 'mode'\) \{\s*dispatchYtNotice/)
 })

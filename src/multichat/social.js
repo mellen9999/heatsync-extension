@@ -785,7 +785,7 @@ function ingestReplayYtMsg(targetChannelId, ytMsg) {
   })
 }
 
-// YT special-renderer events (superchat/supersticker/membership/gift purchase)
+// YT special-renderer events (superchat/supersticker/membership/gift purchase, jewel gift + donation)
 // → the same inline "stream-event" banner Twitch's raid/hype/sub-gift/redeem
 // events use: toggleable via hermesToggles, [Y]-badged, colored left-stripe.
 // Rides the existing YT buffer/pacing pipeline (channelYtMessages +
@@ -796,7 +796,7 @@ function ingestReplayYtMsg(targetChannelId, ytMsg) {
 // (no event data) are intentionally excluded; they stay on the plain
 // system-row path in the youtube_chat_message handler below.
 function dispatchYtStreamEvent(targetChannelId, msg) {
-  const user = msg.user || ''
+  let user = msg.user || ''
   const systemMsg = msg.systemMsg || ''
   let toggleKey = '',
     eventClass = '',
@@ -826,6 +826,15 @@ function dispatchYtStreamEvent(targetChannelId, msg) {
     eventClass = 'event-yt-gift'
     const count = parseYtGiftCount(systemMsg)
     text = t(count === 1 ? 'mc_social_yt_gift_one' : 'mc_social_yt_gift_n', [String(count)])
+  } else if (msg.msgType === 'gift') {
+    // a jewel gift or a giving donation: the server's whole line, name first (an
+    // anonymous donation names "Anonymous"). Same toggle as a gifted membership.
+    const said = ytGiftNotice(user, systemMsg)
+    if (!said) return
+    toggleKey = 'ytGiftMemberships'
+    eventClass = 'event-yt-gift'
+    user = said.name
+    text = said.text
   } else {
     return
   }
@@ -838,7 +847,7 @@ function dispatchYtStreamEvent(targetChannelId, msg) {
   if (!window._hsStreamEventDedup) window._hsStreamEventDedup = new Map()
   const dedup = window._hsStreamEventDedup
   const now = Date.now()
-  const dedupKey = `${targetChannelId} ${user} ${text}`
+  const dedupKey = `${targetChannelId} ${user} ${text}${msg.msgType === 'gift' && msg.id ? ` ${msg.id}` : ''}`
   if (dedup.has(dedupKey) && now - dedup.get(dedupKey) < 60000) return
   dedup.set(dedupKey, now)
   if (dedup.size > 500) {
@@ -874,6 +883,35 @@ function dispatchYtStreamEvent(targetChannelId, msg) {
   // banner-specific highlight alongside it.
   const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : ytTabOf(targetChannelId)
   if (currentTab !== tabId) litStreamTab(tabBarElement?.querySelector(`[data-tab="${tabId}"]`))
+}
+
+// A youtube poll or a room mode change ("Slow mode is on", "Members-only mode is on"): youtube's own words as a
+// system row, like a twitch room-mode notice (the mode glyph colour, hs-mc-notice-mode). No chatter is behind it,
+// so it skips the chat paths (filter rules, mentions, stats). A poll answers the poll switch.
+function dispatchYtNotice(targetChannelId, msg) {
+  const text = (msg.systemMsg || '').trim()
+  if (!text) return
+  if (msg.msgType === 'poll' && !hermesToggles?.poll) return
+  if (!window._hsStreamEventDedup) window._hsStreamEventDedup = new Map()
+  const dedup = window._hsStreamEventDedup
+  const now = Date.now()
+  const dedupKey = `${targetChannelId} ${msg.msgType} ${msg.id || text}`
+  const seenAt = dedup.get(dedupKey)
+  if (seenAt !== undefined && now - seenAt < 60000) return
+  dedup.set(dedupKey, now)
+  const row = {
+    id: msg.id || undefined,
+    type: 'notice',
+    noticeType: msg.msgType === 'mode' ? 'mode_change' : 'poll',
+    user: '',
+    text: '',
+    systemMsg: text,
+    channel: 'youtube',
+    time: msg.time || now,
+    platform: 'youtube',
+  }
+  if (msg.replay) ingestReplayYtMsg(targetChannelId, row)
+  else enqueueYtForPacing(targetChannelId, row)
 }
 
 // Buffer-insert + visible render for ONE paced (live) YT message. Critical:
@@ -1163,9 +1201,14 @@ function handleYoutubeChatMsg(msg) {
     msg.msgType === 'superchat' ||
     msg.msgType === 'supersticker' ||
     msg.msgType === 'membership' ||
-    msg.msgType === 'giftpurchase'
+    msg.msgType === 'giftpurchase' ||
+    msg.msgType === 'gift'
   ) {
     dispatchYtStreamEvent(targetChannelId, msg)
+    return
+  }
+  if (msg.msgType === 'poll' || msg.msgType === 'mode') {
+    dispatchYtNotice(targetChannelId, msg)
     return
   }
 

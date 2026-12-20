@@ -37,6 +37,7 @@ import {
   waitPanel,
   watchErrors,
 } from './lib'
+import { allBuffered, tabBuffered } from './tab-buffer'
 
 const EN = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const NEW_RE = new RegExp(`^▼?\\s*${String(EN.mc_new_messages.message).replace('$COUNT$', '(\\d+)')}$`)
@@ -109,10 +110,9 @@ async function pause(p: any) {
   await sleep(1500) // the wheel scrolls smoothly: read the position once it has landed
   return view(p)
 }
-/** Rows the extension holds in its buffers for this page's channel (the page shows at most the cap of them). */
-async function buffered(p: any) {
-  const d = await dbg(p)
-  return [d.irc, d.kick].reduce((n, c) => n + (c && typeof c === 'object' ? Object.values<any>(c).reduce((m, x) => m + (x?.count || 0), 0) : 0), 0)
+/** Rows the extension holds for the tab on screen (tab-buffer.ts): the page's own channel, not every channel it joined. */
+async function buffered(p: any, slug: string) {
+  return tabBuffered(await dbg(p), slug)
 }
 /** The newest row changes within `ms`. */
 async function newestMoves(p: any, from: string | undefined, ms: number) {
@@ -578,10 +578,11 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
 
     // ── 4 older rows ──
     // older rows are painted from the buffer: with nothing beyond the 500 on screen there is nothing to load
-    let held = name === 'youtube' ? 0 : await buffered(p)
+    const slug = (url.match(/^https?:\/\/[^/]+\/([^/?#]+)/)?.[1] || '').toLowerCase()
+    let held = name === 'youtube' ? 0 : await buffered(p, slug)
     for (let i = 0; i < 9 && held < LIVE_CAP + 150 && name !== 'youtube'; i++) {
       await sleep(10_000)
-      held = await buffered(p)
+      held = await buffered(p, slug)
     }
     // what the list sorts by, read off the rows: the newest value on screen, and the row that holds it
     const ords = () =>
@@ -626,7 +627,9 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
         ...(dupes(after.keys) ? [`${dupes(after.keys)} rows twice`] : []),
         ...(after.rows <= ROW_CAP ? [] : [`${after.rows} rows, cap is ${ROW_CAP}`]),
       ],
-      { before, after: after.rows },
+      // what the next red night needs to tell the two ways this fails apart: the tab's own rows vs every joined channel's,
+      // and the reader's state (older = the window, asOf = the pinned newest row) after the wheel
+      { before, after: after.rows, held, all: allBuffered(await dbg(p)), reader: (await dbg(p)).reader },
     )
     // A channel live on two sites is one list with two histories of unequal depth: a quiet kick
     // side reaches back a day, the twitch side eight minutes. The rows at the very top are then

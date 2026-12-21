@@ -57,7 +57,8 @@ function hsSpriteWrapOf(img) {
   if (wrap.classList.contains('hs-kick-crop') || wrap.closest('.hs-mc-emote-stack')) return null
   if (img.classList.contains('hs-mc-overlay-emote') || /\bhs-fx-/.test(img.className)) return null
   // blocked and stale draw the img itself dimmed or struck (10-emotes.css); a sprite over it would not.
-  if (wrap.dataset.state === 'blocked' || wrap.dataset.state === 'stale') return null
+  if (wrap.dataset.state === 'blocked' || wrap.dataset.state === 'stale' || wrap.classList.contains('hs-state-blocked'))
+    return null
   return wrap
 }
 
@@ -203,9 +204,25 @@ function regateHsEmoteRows(io) {
  * feedback loop); a row is (discovery finds it); an emote wrapper, a stack or an emote <img> inside a
  * row is (that row is asked about again). Nothing here reads layout. */
 function noteHsEmoteRowsAdded(records) {
-  if (emoteAnimationMode !== 'always') return
   let wake = false
   for (const rec of records) {
+    // A wrapper's state moved (blocked, stale, back to normal), whichever path moved it. The strip sits
+    // ABOVE the img, so a block that only hides the img left the picture drawn inside its dashed box:
+    // take the strip off, and ask the row again when the state is a playing one.
+    if (rec.type === 'attributes') {
+      const wrap = rec.target
+      if (wrap.nodeType !== 1 || !wrap.classList.contains('hs-mc-emote-wrapper')) continue
+      const img = wrap.querySelector(':scope > img.hs-mc-emote')
+      if (!img) continue
+      if (wrap.dataset.state === 'blocked' || wrap.dataset.state === 'stale') hsSpriteDrop(img, wrap)
+      else if (emoteAnimationMode === 'always') {
+        const row = wrap.closest('.hs-mc-msg')
+        if (row) hsIdleEmoteRegate.add(row)
+        wake = true
+      }
+      continue
+    }
+    if (emoteAnimationMode !== 'always') continue
     for (const n of rec.addedNodes) {
       if (n.nodeType !== 1 || n.classList.contains('hs-sprite')) continue
       if (n.classList.contains('hs-mc-msg')) wake = true
@@ -222,5 +239,7 @@ function noteHsEmoteRowsAdded(records) {
 /** Watch one pane. main-overlay.js arms it on the pane it builds, once. */
 function watchHsEmoteRows(msgsEl) {
   if (!msgsEl || typeof MutationObserver !== 'function') return
-  cleanup.trackObserver(new MutationObserver(noteHsEmoteRowsAdded)).observe(msgsEl, { childList: true, subtree: true })
+  cleanup
+    .trackObserver(new MutationObserver(noteHsEmoteRowsAdded))
+    .observe(msgsEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] })
 }

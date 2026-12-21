@@ -369,6 +369,40 @@ describe('what must NOT become a sprite', () => {
   })
 })
 
+// 2026-12-21, smoge: blocked a 7tv emote that was already playing as a strip. The wrapper went blocked (img
+// hidden, dashed box drawn) but the strip layer sits above the img, so the picture stayed, outlined.
+describe('blocking an emote that is already playing', () => {
+  test('the strip leaves at once, whichever path set the state', async () => {
+    const pane = rig.pane()
+    const e = rig.emote(ANIM, { into: pane })
+    await show(e)
+    expect(rig.spriteOf(e.wrap)).toBeTruthy()
+    e.wrap.dataset.state = 'blocked'
+    await rig.flush()
+    expect(rig.spriteOf(e.wrap)).toBeNull()
+  })
+
+  test('a stale emote drops its strip the same way', async () => {
+    const pane = rig.pane()
+    const e = rig.emote(ANIM, { into: pane })
+    await show(e)
+    e.wrap.dataset.state = 'stale'
+    await rig.flush()
+    expect(rig.spriteOf(e.wrap)).toBeNull()
+  })
+
+  test('unblocking puts it back on the shared clock', async () => {
+    const pane = rig.pane()
+    const e = rig.emote(ANIM, { into: pane })
+    await show(e)
+    e.wrap.dataset.state = 'blocked'
+    await rig.flush()
+    e.wrap.dataset.state = 'channel'
+    await rig.flush()
+    expect(rig.spriteOf(e.wrap)).toBeTruthy()
+  })
+})
+
 describe('the hold-still reasons win', () => {
   test("only 'always' animates: hover and never leave the img alone", async () => {
     rig.gate.setMode('hover')

@@ -15,7 +15,15 @@ test('a probe child never asks the site for a channel list', async () => {
     const stub = join(dir, 'no-fetch.js')
     writeFileSync(stub, "globalThis.fetch = () => { console.error('PROBE-FETCHED'); throw new Error('fetch') }\n")
     const child = Bun.spawn(
-      [process.execPath, '--preload', stub, join(import.meta.dir, '..', 'scripts', 'heap-budget.ts'), '--probe', 'off', 'about:blank'],
+      [
+        process.execPath,
+        '--preload',
+        stub,
+        join(import.meta.dir, '..', 'scripts', 'heap-budget.ts'),
+        '--probe',
+        'off',
+        'about:blank',
+      ],
       { stdout: 'pipe', stderr: 'pipe', env: { ...process.env, CHROMIUM_BIN: join(dir, 'no-such-browser') } },
     )
     const err = await new Response(child.stderr).text()

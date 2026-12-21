@@ -117,6 +117,16 @@ const NOT_FOR_EXTENSION = new Map([
     'stream:prediction',
     "kick predictions come from the kick page's own channel; the server's copy would draw them twice",
   ],
+  // the ext's own kick tap reads these two off the room's socket (10-kick-yt.js _kpHandleHostEvent and
+  // _kpHandleChatroomUpdated); the server's copy, read off the same socket for the apps with no tap, would draw each twice
+  [
+    'stream:raid-in',
+    "a kick raid in comes from the ext's own kick tap (StreamHostEvent); the server's copy would draw it twice",
+  ],
+  [
+    'stream:room-mode',
+    "kick's mode changes come from the ext's own kick tap (ChatroomUpdatedEvent); the server's copy would draw them twice",
+  ],
 ])
 
 describe('websocket contract', () => {

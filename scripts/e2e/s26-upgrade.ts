@@ -24,7 +24,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { bad, badAs, EXT, extStorage, info, launch, liveChannels, ok, panel, ringSince, rowsFlow, saveChannels, scenario, shot, sleep, swState, waitPanel, watchErrors } from './lib'
 import { mkTmp } from '../lib/tmp'
-import { confirmGhosts, legsKept } from './legs-kept'
+import { legsKept } from './legs-kept'
 
 type Env = Awaited<ReturnType<typeof launch>>
 type Snap = { local: Record<string, unknown>; sync: Record<string, unknown> }
@@ -67,7 +67,7 @@ function addHistoryKeys(chs: { tw: string[]; kk: string[] }) {
  * Keys the product rewrites on purpose and that keep their user data: the check is "everything
  * the user had is still there", not "nothing moved".
  */
-const KEEPS: Record<string, (before: any, after: any, ghosts: ReadonlySet<string>) => boolean> = {
+const KEEPS: Record<string, (before: any, after: any) => boolean> = {
   // the mod log takes every mod action the open channels see, newest MOD_LOG_PER_CHANNEL (500)
   // per channel, oldest dropped first (multichat/mod-log.js): it grows while the test
   // watches a busy channel. What was logged stays, unless its channel filled up since.
@@ -80,12 +80,12 @@ const KEEPS: Record<string, (before: any, after: any, ghosts: ReadonlySet<string
   },
   // a visit backfills a platform a saved channel left empty (multichat/main-live.js):
   // same channels, same order, no filled field changed, only empty ones may fill, new top-level defaults allowed.
-  // One leg may go: a kick leg nobody typed that heatsync says is no streamer (legs-kept.ts)
-  'local.heatsync_multichat': (a, b, ghosts) => {
+  // One leg may go: a kick leg nobody typed, which the product drops once heatsync says it is no streamer (legs-kept.ts)
+  'local.heatsync_multichat': (a, b) => {
     const x = a?.channels || []
     const y = b?.channels || []
     return (
-      legsKept(x, y, ghosts) &&
+      legsKept(x, y) &&
       // the current build also writes its `enabled` default next to the list; what was there stays equal
       Object.entries(a || {}).every(([k, v]) => k === 'channels' || stable(v) === stable(b?.[k]))
     )
@@ -140,13 +140,13 @@ function kickRingMoved(k: string, v: any, a: Snap, b: Snap) {
 }
 
 /** keys of `a` that are gone from `b` or hold another value, minus the volatile ones */
-function lost(a: Snap, b: Snap, ghosts: ReadonlySet<string>) {
+function lost(a: Snap, b: Snap) {
   const out: { key: string; before: string; after: string }[] = []
   for (const area of ['local', 'sync'] as const)
     for (const [k, v] of Object.entries(a[area])) {
       // the add-on's error log is asserted on its own (it may only grow, and growth is a finding)
       if (`${area}.${k}` in VOLATILE || `${area}.${k}` === 'local.hs_errors') continue
-      if (KEEPS[`${area}.${k}`]?.(v, b[area][k], ghosts)) continue
+      if (KEEPS[`${area}.${k}`]?.(v, b[area][k])) continue
       if (area === 'local' && kickRingMoved(k, v, a, b)) continue
       if (!(k in b[area])) out.push({ key: `${area}.${k}`, before: show(k, v), after: '(gone)' })
       else if (stable(v) !== stable(b[area][k])) out.push({ key: `${area}.${k}`, before: show(k, v), after: show(k, b[area][k]) })
@@ -379,7 +379,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     else ok(errCheck)
 
     // 2 every key of A is back
-    const gone = lost(A, B, await confirmGhosts((A.local.heatsync_multichat as any)?.channels || []))
+    const gone = lost(A, B)
     if (gone.some((g) => g.key === 'local.heatsync_multichat')) {
       const [x, y] = [A.local.heatsync_multichat as any, B.local.heatsync_multichat as any]
       info(`multichat before: fields ${Object.keys(x)} ids ${(x.channels || []).map((c: any) => c.id)}; after: fields ${Object.keys(y || {})} ids ${(y?.channels || []).map((c: any) => `${c.id}[${Object.keys(c)}]`)}`)
@@ -425,7 +425,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     if (!(await waitPanel(r)) || !(await rowsFlow(r, 45_000))) bad(`${name}: the third start never showed chat`, await panel(r))
     await sleep(30_000)
     const C = await readStorage(env)
-    const drift = lost(B, C, await confirmGhosts((B.local.heatsync_multichat as any)?.channels || []))
+    const drift = lost(B, C)
     for (const g of drift) info(`B→C ${g.key}: ${g.before.slice(0, 100)} ⇒ ${g.after.slice(0, 100)}`)
     if (drift.length) badAs(`${name}: the third start leaves the keys alone`, `${drift.length} key(s) changed between the second and third start`, drift.slice(0, 12))
     else ok(`${name}: the third start left every key as the second found it`, `${name}: the third start leaves the keys alone`)

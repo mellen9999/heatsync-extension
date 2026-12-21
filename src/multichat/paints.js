@@ -709,6 +709,16 @@ function primeSelfHsCosmetics(ui) {
   }
 }
 
+/** One repaint step that fails must not end the pass: the cache already holds the answer, and the
+ *  uids after it in the batch still have rows on screen to draw. Said out loud, never swallowed. */
+function hsGuard(what, fn) {
+  try {
+    return fn()
+  } catch (e) {
+    if (typeof log === 'function') log(` ${what} failed:`, e?.message)
+  }
+}
+
 async function flushHsPaintBatch() {
   hsPaintBatchTimer = null
   hsPaintLastFlushAt = Date.now()
@@ -745,7 +755,8 @@ async function flushHsPaintBatch() {
       setHsColorEntry(id, colors[id] || null)
       if ((hsColorCache.get(id) ?? null) !== prev) colorChanged.push(id)
     }
-    if (colorChanged.length && typeof updateHsColorsInPlace === 'function') updateHsColorsInPlace(colorChanged)
+    if (colorChanged.length && typeof updateHsColorsInPlace === 'function')
+      hsGuard('colour repaint', () => updateHsColorsInPlace(colorChanged))
   }
 
   // Plus tenure rides the same response too — identity signal, cached +
@@ -760,7 +771,8 @@ async function flushHsPaintBatch() {
       // membership has to take its token back off.
       if ((hsPlusCache.get(id) ?? null) !== prev) plusChanged.push(id)
     }
-    if (plusChanged.length && typeof applyHsPlusTenureToVisible === 'function') applyHsPlusTenureToVisible(plusChanged)
+    if (plusChanged.length && typeof applyHsPlusTenureToVisible === 'function')
+      hsGuard('plus repaint', () => applyHsPlusTenureToVisible(plusChanged))
   }
 
   // The heatsync badge rides the same response (badges.js). An older server
@@ -774,9 +786,10 @@ async function flushHsPaintBatch() {
       if ((hsBadgeCache.get(id) ?? null) !== prev) badgeChanged.push(id)
     }
     if (badgeChanged.length && typeof applyHsPlusTenureToVisible === 'function')
-      applyHsPlusTenureToVisible(badgeChanged)
+      hsGuard('badge repaint', () => applyHsPlusTenureToVisible(badgeChanged))
     // the flame steps aside for a badge (name-marks-data.js), and comes back when it goes
-    if (badgeChanged.length && typeof hsMarksRepaint === 'function') hsMarksRepaint(new Set(badgeChanged))
+    if (badgeChanged.length && typeof hsMarksRepaint === 'function')
+      hsGuard('marks repaint', () => hsMarksRepaint(new Set(badgeChanged)))
   }
 
   if (paints) {
@@ -805,7 +818,8 @@ async function flushHsPaintBatch() {
         hsPaintPending.add(id)
       }
     }
-    if (changed.length && typeof updateHsPaintsInPlace === 'function') updateHsPaintsInPlace(changed)
+    if (changed.length && typeof updateHsPaintsInPlace === 'function')
+      hsGuard('paint repaint', () => updateHsPaintsInPlace(changed))
   } else {
     // BG unreachable entirely — put the whole batch back so the next flush
     // retries instead of silently caching everyone in it as "no paint".
@@ -1574,11 +1588,13 @@ export {
   clearHsPaintFromElement,
   clearHsPaintSheet,
   evictOldestPaintEntry,
+  flushHsPaintBatch as _flushHsPaintBatchForTests,
   getHsPaintClass,
   getHsPaintSpec,
   getHsPickedColor,
   getHsPlusTenureSince,
   hasResolvedHsPaint,
+  hsGuard,
   hsNameColourDecl,
   hsPaintRender,
   hsPaintUidOfMsg,

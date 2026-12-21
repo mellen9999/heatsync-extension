@@ -619,48 +619,46 @@ function pinAfterInPlaceUpdate() {
 // (_mentionIndex) for this uid.
 function updateHsPaintsInPlace(userIds) {
   try {
-    hsNameSweep(userIds)
+    hsGuard('name sweep', () => hsNameSweep(userIds))
     const container = document.getElementById('hs-mc-messages')
     if (!container) return
     for (const uid of userIds) {
-      // A uid reaching here with no paint was CLEARED by its owner (a live
-      // cosmetic push is the only way an unpainted uid gets into this list —
-      // see invalidateHsCosmetics in paints.js). Strip ours instead of applying.
-      const wasCleared = !getHsPaintClass(uid) || !getHsPaintSpec(uid)
-      const mentionSet = _mentionIndex.get(uid)
-      if (mentionSet) {
-        for (const el of mentionSet) {
-          if (wasCleared) clearHsPaintFromElement(el)
-          else applyHsPaintToElement(el, uid)
-        }
-      }
-      // kick_ AND yt_ paint uids are namespaced — never in data-uid/_uidIndex
-      // (that stays twitch-id-space only, ID-SPACE SAFETY in paints.js). Find
-      // their rows via the parallel data-hs-paint-uid attribute (kick via
-      // flushKickNameLookups, yt via social.js). Without the yt_ case a resolved
-      // youtube paint applied to nothing (updateCosmeticsInPlace already handles it).
-      const isNamespacedUid = uid.startsWith('kick_') || uid.startsWith('yt_')
-      const divs = isNamespacedUid
-        ? container.querySelectorAll(`[data-hs-paint-uid="${CSS.escape(uid)}"]`)
-        : _uidIndex.get(uid)
-      if (!divs) continue
-      for (const div of divs) {
-        // The row's primary (twitch) uid resolving its own HS paint outranks
-        // this kick-space fallback — matches buildMessageDiv's
-        // hsPaintRender(m.userId) || hsPaintRender(m.hsPaintUid) precedence,
-        // so a later-resolving kick paint can't clobber an applied twitch one.
-        // (An undeclared name here once threw a ReferenceError on the FIRST row
-        // and killed the whole in-place pass: restored history rows of every
-        // painted user stayed on the static fallback color.)
-        if (isNamespacedUid && hasResolvedHsPaint(div._hsMsg?.userId)) continue
-        const userLink = div.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
-        if (!userLink) continue
-        if (wasCleared) clearHsPaintFromElement(userLink)
-        else applyHsPaintToElement(userLink, uid)
-      }
+      // A failing uid or row ends only itself: the uids after it have rows to draw too (hsGuard).
+      hsGuard('paint repaint', () => _repaintHsPaintUid(uid, container))
     }
   } finally {
     pinAfterInPlaceUpdate()
+  }
+}
+
+function _repaintHsPaintUid(uid, container) {
+  // A uid reaching here with no paint was CLEARED by its owner (a live
+  // cosmetic push is the only way an unpainted uid gets into this list —
+  // see invalidateHsCosmetics in paints.js). Strip ours instead of applying.
+  const wasCleared = !getHsPaintClass(uid) || !getHsPaintSpec(uid)
+  const one = (el) => (wasCleared ? clearHsPaintFromElement(el) : applyHsPaintToElement(el, uid))
+  const mentionSet = _mentionIndex.get(uid)
+  if (mentionSet) for (const el of mentionSet) hsGuard('paint repaint', () => one(el))
+  // kick_ AND yt_ paint uids are namespaced — never in data-uid/_uidIndex
+  // (that stays twitch-id-space only, ID-SPACE SAFETY in paints.js). Find
+  // their rows via the parallel data-hs-paint-uid attribute (kick via
+  // flushKickNameLookups, yt via social.js). Without the yt_ case a resolved
+  // youtube paint applied to nothing (updateCosmeticsInPlace already handles it).
+  const isNamespacedUid = uid.startsWith('kick_') || uid.startsWith('yt_')
+  const divs = isNamespacedUid
+    ? container.querySelectorAll(`[data-hs-paint-uid="${CSS.escape(uid)}"]`)
+    : _uidIndex.get(uid)
+  if (!divs) return
+  for (const div of divs) {
+    hsGuard('paint repaint', () => {
+      // The row's primary (twitch) uid resolving its own HS paint outranks
+      // this kick-space fallback — matches buildMessageDiv's
+      // hsPaintRender(m.userId) || hsPaintRender(m.hsPaintUid) precedence,
+      // so a later-resolving kick paint can't clobber an applied twitch one.
+      if (isNamespacedUid && hasResolvedHsPaint(div._hsMsg?.userId)) return
+      const userLink = div.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
+      if (userLink) one(userLink)
+    })
   }
 }
 

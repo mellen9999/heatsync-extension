@@ -340,17 +340,42 @@ export async function s2Kick() {
       // kick keeps the channel page it left hidden in the DOM: browse must still read as a no-channel
       // page, and a page with no chat shows no panel and keeps the whole window (12-21): the panel is
       // hidden, not unmounted, so the next channel brings it back as it was
-      const br = await p.evaluate(() => {
-        const c = document.getElementById('hs-mc-container')
-        const r = c?.getBoundingClientRect()
-        return {
-          noChannel: document.body.classList.contains('hs-kick-no-channel'),
-          mounted: !!c,
-          shown: !!r && r.width > 0 && r.height > 0,
-          gutter: Math.round(innerWidth - document.body.getBoundingClientRect().width),
-        }
-      })
-      if (!br.noChannel || br.shown || br.gutter > 2) {
+      // what the page holds: the verdict, and (read only when it is wrong) the evidence for it
+      const look = () =>
+        p.evaluate(() => {
+          const c = document.getElementById('hs-mc-container')
+          const r = c?.getBoundingClientRect()
+          const hid = (el: Element | null) => {
+            for (let e = el; e && e !== document.body; e = e.parentElement)
+              if ((e as HTMLElement).style?.getPropertyValue('display') === 'none') return true
+            return false
+          }
+          return {
+            noChannel: document.body.classList.contains('hs-kick-no-channel'),
+            mounted: !!c,
+            shown: !!r && r.width > 0 && r.height > 0,
+            gutter: Math.round(innerWidth - document.body.getBoundingClientRect().width),
+            path: location.pathname,
+            body: [...document.body.classList].filter((x) => x.startsWith('hs-')).join(' '),
+            display: c ? getComputedStyle(c).display : null,
+            box: r ? [Math.round(r.width), Math.round(r.height)] : null,
+            host: c?.parentElement ? `${c.parentElement.tagName.toLowerCase()}#${c.parentElement.id}.${String(c.parentElement.className).slice(0, 40)}` : null,
+            hostHidden: hid(c?.parentElement ?? null),
+            rooms: [...document.querySelectorAll('#channel-chatroom')].map((x) => ({ hidden: hid(x.parentElement), w: Math.round(x.getBoundingClientRect().width) })),
+          }
+        })
+      const wrong = (x: { noChannel: boolean; shown: boolean; gutter: number }) => !x.noChannel || x.shown || x.gutter > 2
+      let br = await look()
+      // kick's router commits the page when it likes, and a loaded runner takes seconds over it: the check is
+      // about where the panel ends up, and how long it took is said (12-21 nightly: still showing at 6s twice)
+      const lag: { s: number; noChannel: boolean; shown: boolean }[] = []
+      for (let i = 0; wrong(br) && i < 24; i++) {
+        lag.push({ s: 6 + i, noChannel: br.noChannel, shown: br.shown })
+        await sleep(1000)
+        br = await look()
+      }
+      if (lag.length) info(`round ${round}: browse still read wrong at 6s, settled ${wrong(br) ? 'never' : `after ${lag.length}s more`}: ${JSON.stringify(lag.slice(0, 3))} ... ${JSON.stringify(br)}`)
+      if (wrong(br)) {
         bad(`round ${round}: kick browse reached in-page shows the panel, reserves a column, or reads as a channel`, br)
         await shot(p, `s2-kick-browse-${round}`)
       }

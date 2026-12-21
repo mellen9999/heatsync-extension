@@ -750,8 +750,17 @@ const _APPLIERS = {
   cwServerPatch: (v, def, _local, _isRemote, prev) => {
     // signed out there is no account holding another answer: a reset on the default changes nothing, so it
     // asks nothing and says nothing (it used to toast "sign in" once per category)
-    if (typeof hsAuthToken !== 'undefined' && hsAuthToken === false && (prev === undefined ? def.default : prev) === v)
+    if (typeof hsAuthToken !== 'undefined' && hsAuthToken === false) {
+      if ((prev === undefined ? def.default : prev) === v) return
+      // known signed out: nothing to ask, so nothing is sent. Turning one ON is put back at once with the
+      // sign-in line (it must not sit on in storage while a request is out, the background reads it live to
+      // let flagged emotes through, and a closed page would strand it); turning one OFF just stays off
+      if (v === true) {
+        _cwRollback(def, v, true)
+        showToast(t('mc_main_cw_signin'), 'error')
+      }
       return
+    }
     _cwPatch(def, v, false)
     _cwRepaintOwnFlagged()
   },

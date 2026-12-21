@@ -100,17 +100,25 @@ const applier = src.slice(
 )
 function patchWith(hsAuthToken) {
   const sent = []
+  const rolled = []
+  const toasts = []
   const fn = new Function(
     'hsAuthToken',
     '_cwPatch',
     '_cwRepaintOwnFlagged',
+    '_cwRollback',
+    'showToast',
+    't',
     `const _A = {\n${applier}\n}\nreturn _A.cwServerPatch`,
   )(
     hsAuthToken,
     (...a) => sent.push(a),
     () => {},
+    (...a) => rolled.push(a),
+    (msg, level) => toasts.push([msg, level]),
+    (k) => k,
   )
-  return { fn, sent }
+  return { fn, sent, rolled, toasts }
 }
 
 test('signed out: a reset on the default sends nothing', () => {
@@ -121,10 +129,23 @@ test('signed out: a reset on the default sends nothing', () => {
   expect(r.sent).toEqual([])
 })
 
-test('signed out: a real flip still goes through (and is refused with the plain sign-in line)', () => {
+// a content switch turned ON with no account has nothing to ask and no age check behind it: the pill goes back
+// at once with the sign-in line. It never sits on in storage while a request is in flight (the background reads
+// that value live to let flagged emotes through), and a closed page cannot strand it on
+test('signed out: turning a content switch on is put back at once, nothing sent, told to sign in', () => {
   const r = patchWith(false)
-  r.fn(true, { ...def, default: false }, false, false, false)
-  expect(r.sent.length).toBe(1)
+  const d = { ...def, default: false }
+  r.fn(true, d, false, false, false)
+  expect(r.sent).toEqual([])
+  expect(r.rolled).toEqual([[d, true, true]])
+  expect(r.toasts).toEqual([['mc_main_cw_signin', 'error']])
+})
+
+test('signed out: turning one off asks nothing and is never put back on', () => {
+  const r = patchWith(false)
+  r.fn(false, { ...def, default: false }, false, false, true)
+  expect(r.sent).toEqual([])
+  expect(r.rolled).toEqual([])
 })
 
 test('signed in, or not read yet: a reset still goes to the account, which may hold another answer', () => {

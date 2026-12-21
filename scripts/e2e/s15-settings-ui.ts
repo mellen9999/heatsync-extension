@@ -187,12 +187,19 @@ export async function s15SettingsUi() {
           const settle = async (target: unknown) => {
             for (let t = 0; t < 20 && String(await value(c.key)) !== String(target); t++) await sleep(200)
           }
-          if (account) await sleep(800)
-          else await settle(want)
+          // a signed-out account switch is put back (and the page says to sign in) when the account's
+          // refusal lands: a content switch asks the real site first, which took longer than a fixed
+          // 800ms on the 12-21 nightly (the value was back within the next wait). Poll for the put-back
+          // and the line, and judge what is there when the poll ends: a switch that stays on still fails
+          const toldNow = () => p.evaluate((s: string) => document.body.innerText.includes(s), SIGNIN)
+          if (account) {
+            await sleep(300)
+            for (let t = 0; t < 40 && !(String(await value(c.key)) === String(before) && (await toldNow())); t++) await sleep(200)
+          } else await settle(want)
           const got = await value(c.key)
           if (account) {
             if (String(got) !== String(before)) why.push(`signed out, yet saved ${JSON.stringify(got)}`)
-            const told = await p.evaluate((s: string) => document.body.innerText.includes(s), SIGNIN)
+            const told = await toldNow()
             if (!told) why.push('signed out, and nothing said to sign in')
           } else if (String(got) !== String(want)) why.push(`saved ${JSON.stringify(got)}, not ${JSON.stringify(want)}`)
           const st = await state()

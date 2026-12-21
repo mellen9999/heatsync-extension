@@ -359,7 +359,12 @@ function showEmoteTooltip(e, emoteName, emoteUrl, state, source, hoveredImg, own
   // the whole document every time. Being last child is the entire point of the
   // move, so when that already holds there is nothing to do.
   hsAppendLastIfNeeded(tooltip)
-  const img = tooltip.querySelector('img')
+  // A fresh <img> for every hover. A reused one keeps painting the PREVIOUS emote's picture under this
+  // emote's name until the new picture arrives (firefox does exactly that), and the previous hover's
+  // hi-res upgrade lands on the element it was started for, which is now detached.
+  const img = document.createElement('img')
+  img.alt = ''
+  tooltip.querySelector('img').replaceWith(img)
   const stackBox = tooltip.querySelector('.tooltip-stack')
   const nameEl = tooltip.querySelector('.tooltip-name')
   const stateEl = tooltip.querySelector('.tooltip-source')

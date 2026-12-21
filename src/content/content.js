@@ -6981,6 +6981,10 @@
 
     let currentWrapper = null
     const hideTimeout = null
+    // One number per show. The load listeners below belong to the emote that was hovered when they were
+    // set: an image that lands after the cursor moved on must not repaint or move the tooltip now showing
+    // another emote.
+    let showSeq = 0
 
     // Largest scale <= 4x whose footprint still fits the viewport, so a wide
     // (up to 384x128) emote is shown WHOLE instead of clipping off-screen.
@@ -6996,6 +7000,8 @@
     function showPreview(wrapper) {
       if (currentWrapper === wrapper) return
       currentWrapper = wrapper
+      const seq = ++showSeq
+      const isCurrent = () => seq === showSeq && previewEl.isConnected
       clearTimeout(hideTimeout)
 
       // Check if this emote is in a stack - if so, show all stacked emotes
@@ -7122,7 +7128,7 @@
         previewImg.addEventListener(
           'load',
           () => {
-            if (!previewEl.isConnected) return
+            if (!isCurrent()) return
             repositionPreview()
           },
           { once: true, signal },
@@ -7134,7 +7140,7 @@
           probe.addEventListener(
             'load',
             () => {
-              if (!previewEl.isConnected) return
+              if (!isCurrent()) return
               previewEl.querySelectorAll('img').forEach((img, i) => {
                 const hi = emotesToShow[i]?.hiRes
                 if (hi) {
@@ -7163,6 +7169,7 @@
     function hidePreview() {
       clearTimeout(hideTimeout)
       currentWrapper = null
+      showSeq++
       previewEl.style.setProperty('display', 'none', 'important')
       document.body.classList.remove('heatsync-preview-active')
     }

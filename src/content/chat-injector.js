@@ -181,10 +181,10 @@
     }
 
     const highResUrl = getMaxQualityEmoteUrl(emote.src)
-    const img = tooltip.querySelector('img')
-    if (img.src !== highResUrl) {
-      img.src = highResUrl
-    }
+    // a fresh <img> per hover: a reused one keeps painting the last emote's picture until this one arrives
+    const img = document.createElement('img')
+    tooltip.querySelector('img').replaceWith(img)
+    img.src = highResUrl
 
     // 4x of the size the emote actually renders at in chat, matching the
     // overlay's STACK_PREVIEW_SCALE — one zoom factor, both surfaces. Clamped

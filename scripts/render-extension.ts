@@ -28,6 +28,7 @@ import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { badgeTipCheck } from './render/badge-tip'
 import { emoteTipLabelsCheck } from './render/emote-tip-labels'
+import { emoteTipStaleCheck } from './render/emote-tip-stale'
 import { browseCardsCheck } from './render/browse-cards'
 import { composerAndPickerCheck } from './render/composer'
 import { composerChipCheck } from './render/composer-chip'
@@ -144,6 +145,8 @@ try {
   await section('modHoverCheck', () => modHoverCheck())
   await section('badgeTipCheck', () => badgeTipCheck())
   await section('emoteTipLabelsCheck', () => emoteTipLabelsCheck())
+  // the tooltip never wears the last emote: a picture still loading for A never lands under B's name
+  await section('emoteTipStaleCheck', () => emoteTipStaleCheck())
   // a setting's explanation for a finger: a tap on the dotted label opens it in the row, a mouse still hovers
   await section('settingsLabelTipCheck', () => settingsLabelTipCheck())
   await section('youtubeSendCheck', () => youtubeSendCheck())

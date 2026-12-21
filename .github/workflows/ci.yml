@@ -134,6 +134,7 @@ jobs:
           bun scripts/render-emote-collisions-kick.ts
           bun scripts/render-emote-favorites.ts
           bun scripts/render-emote-big.ts
+          bun scripts/render-emote-stack-open.ts
           bun scripts/render-emote-clock.ts
           bun scripts/render-tab-cycle.ts
           bun scripts/render-tab-cycle-kick.ts

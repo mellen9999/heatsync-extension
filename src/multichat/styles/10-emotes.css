@@ -223,12 +223,19 @@
     .hs-mc-emote-stack.expanded {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      /* the popout's line sits 7px out from the layers: the × and ⊘ start past it */
+      gap: 8px;
       /* Drop the collapsed 36px lock so a multi-row wrap can grow vertically. */
       height: auto;
+      /* ...and the collapsed WIDTH: hsSnapEmoteBox pins the closed stack's width inline (one cell wide).
+         Held to that, the wrapping row below wrapped after every layer, a tall one-per-row column.
+         The sheet wins over the inline pin only with !important. */
+      width: auto !important;
+      /* the line bleeds 7px out of the layers: at the start of a row it would be cut by the row's edge */
+      margin-left: 7px;
     }
-    /* Expanded inner: gray bg via pseudo-element bleeding outward so the box
-       layout doesn't grow vs collapsed (no line-height shift, no off-center).
+    /* Expanded inner: the site's popout (black, a 1px white line, square), drawn by a pseudo-element
+       bleeding outward so the box layout doesn't grow vs collapsed (no line-height shift, no off-center).
        wrap + non-shrinking children so a 50-emote nest reflows onto multiple
        rows at native size instead of squishing to a 4px-wide single line. */
     .hs-mc-emote-stack.expanded .hs-mc-emote-stack-emotes {
@@ -245,8 +252,9 @@
     .hs-mc-emote-stack.expanded .hs-mc-emote-stack-emotes::after {
       content: '';
       position: absolute;
-      inset: -2px -6px;
-      background: var(--hs-border);
+      inset: -3px -7px;
+      background: var(--hs-bg);
+      border: 1px solid var(--hs-fg);
       z-index: -1;
       pointer-events: none;
     }

@@ -30,7 +30,7 @@ describe('legsKept', () => {
     expect(legsKept([mix], [{ ...mix, twitch: 'q' }], noGhosts)).toBe(false)
     expect(legsKept([mix, ghost], [mix], noGhosts)).toBe(false)
   })
-  test("a dropped leg takes its send target with it, the other targets stay", () => {
+  test('a dropped leg takes its send target with it, the other targets stay', () => {
     const st = { ...ghost, sendTargets: { kick: true, twitch: true } }
     expect(legsKept([st], [{ ...st, kick: '', sendTargets: { twitch: true } }], new Set(['a']))).toBe(true)
     expect(legsKept([st], [{ ...st, kick: '', sendTargets: {} }], new Set(['a']))).toBe(false)
@@ -45,12 +45,18 @@ describe('confirmGhosts', () => {
       if (n === 'e') throw new Error('down')
       return said[n] ?? null
     }
-    const entries = [ghost, { id: 'c', twitch: 'c', kick: 'c' }, { id: 'd', twitch: 'd', kick: 'd' }, { id: 'e', twitch: 'e', kick: 'e' }, mix]
+    const entries = [
+      ghost,
+      { id: 'c', twitch: 'c', kick: 'c' },
+      { id: 'd', twitch: 'd', kick: 'd' },
+      { id: 'e', twitch: 'e', kick: 'e' },
+      mix,
+    ]
     expect([...(await confirmGhosts(entries, get))]).toEqual(['a'])
   })
 })
 
-test("s26 reads the channels list through it, in both comparisons", () => {
+test('s26 reads the channels list through it, in both comparisons', () => {
   const s26 = readFileSync(new URL('../scripts/e2e/s26-upgrade.ts', import.meta.url), 'utf8')
   expect(s26).toContain('legsKept(x, y, ghosts)')
   expect(s26).toContain('lost(A, B, await confirmGhosts')

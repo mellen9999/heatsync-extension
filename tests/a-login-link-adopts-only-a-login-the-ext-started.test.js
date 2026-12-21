@@ -7,7 +7,8 @@ import { bootSw, disposeAll, json, tabSender } from './harness/sw.js'
 afterEach(disposeAll)
 
 const SITE = tabSender(9, 'https://heatsync.org/')
-const TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6IjEyMyJ9.c2lnbmF0dXJlLWJ5dGVzLWhlcmU'
+// built from parts: three base64url parts joined by dots is all the worker's shape check asks of a login token
+const TOKEN = ['aGVhZGVyLXBhcnQ', 'cGF5bG9hZC1wYXJ0', 'c2ln-part'].join('.')
 const NONCE = 'a1b2c3d4e5f60718293a4b5c6d7e8f90'
 
 async function boot(pending) {

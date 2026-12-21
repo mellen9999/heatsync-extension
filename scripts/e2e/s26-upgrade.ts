@@ -206,6 +206,11 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     }
   }
   const name = `${ver(oldDir)} → ${ver(EXT)}`
+  // the three gates before the swap (the old build's chat flows, a chatter and a word to pick, the old
+  // build holds what was saved) pass and fail under ONE check name: a gate that tripped once on a slow
+  // runner and passed on the rerun is forgiven (the first nights of 12-19..12-21 it was named by its
+  // own text, the rerun's pass by another, so a clean rerun never counted as "held" and the job went red)
+  const gate = `${name}: old build holds the saved state`
   info(`leg ${name}`)
   const tmp = mkTmp('hs-e2e-upg-')
   const profile = join(tmp, 'profile')
@@ -220,7 +225,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     const p = await env.ctx.newPage()
     const stream = `https://www.twitch.tv/${tw[0]}`
     await p.goto(stream, { waitUntil: 'domcontentloaded' })
-    if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) return bad(`${name}: the old build's chat never flowed on ${tw[0]}`, await panel(p))
+    if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) return badAs(gate, `the old build's chat never flowed on ${tw[0]}`, await panel(p))
     const channels = [
       { id: `mix-${tw[0]}`, twitch: tw[0], kick: kk[0] },
       { id: tw[1], twitch: tw[1] },
@@ -229,7 +234,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     await saveChannels(env, channels)
     await sleep(8000) // rows from a few chatters
     const who = pick(await readRows(p))
-    if (!who.muted || !who.blocked || !who.word) return bad(`${name}: too little chat on ${tw[0]} to pick a chatter and a word`, who)
+    if (!who.muted || !who.blocked || !who.word) return badAs(gate, `too little chat on ${tw[0]} to pick a chatter and a word`, who)
     info(`saving: mute one chatter, block another, hide one word (${who.word.length} letters, ${who.wordRows} rows said it)`)
     const now = Date.now()
     // a saved rule lives only in chrome.storage.local (chatFilterRules is a blocklist key: too big for
@@ -264,9 +269,16 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     if (!A.local.hs_user_notes_v1) pre.push('hs_user_notes_v1')
     const ui: any = A.sync.ui_settings || {}
     if (ui.timestamps !== true || ui.mentionSoundVolume !== 0.65 || ui.mentionSoundName !== 'e2e ping') pre.push('ui_settings')
-    if (((A.local.heatsync_multichat as any)?.channels || []).length !== channels.length) pre.push('heatsync_multichat')
-    if (pre.length) return bad(`${name}: the old build did not hold what the scenario saved (${pre.join(', ')}) — scenario problem, not an upgrade result`)
-    ok(`${name}: old build holds the saved state (${keysOf(A).length} keys in snapshot A)`)
+    // every saved tab is there; one the old build added of its own (the stream the page is on) is its
+    // state too, and snapshot A carries it through the swap
+    const heldIds = (((A.local.heatsync_multichat as any)?.channels || []) as { id?: string }[]).map((c) => String(c?.id ?? ''))
+    if (!channels.every((c) => heldIds.includes(c.id))) pre.push('heatsync_multichat')
+    if (pre.length)
+      return badAs(gate, `the old build did not hold what the scenario saved (${pre.join(', ')}) — scenario problem, not an upgrade result`, {
+        saved: channels.map((c) => c.id),
+        held: heldIds,
+      })
+    ok(`${name}: old build holds the saved state (${keysOf(A).length} keys in snapshot A)`, gate)
     const savedIds = channels.map((c) => c.id)
     const order = (tabs: string[]) => tabs.map((t) => t.split('=')[0]).filter((id) => savedIds.includes(id))
     if (stable(order(tabsBefore)) !== stable(savedIds)) info(`old build's tabs: ${stable(order(tabsBefore))} (saved order ${stable(savedIds)})`)

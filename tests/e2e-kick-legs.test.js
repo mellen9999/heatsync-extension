@@ -52,3 +52,39 @@ test('the kick legs of words and reader read on a busy kick room, not the busies
   for (const f of ['s20-scroll', 's22-keys', 's27-locale'])
     expect(read(`scripts/e2e/${f}.ts`)).not.toContain("liveChannels('kick'")
 })
+
+test("s26's gates before the swap pass and fail under one name, so a gate that tripped once and held on the rerun is forgiven", () => {
+  // 12-19..12-21: "the old build did not hold what the scenario saved" failed the first pass of the 1.7.136 leg
+  // and the rerun passed the whole leg, but the pass was named by another text, so the rerun never
+  // "held" the failed check and the job went red anyway
+  const s26 = read('scripts/e2e/s26-upgrade.ts')
+  expect(s26).toContain('const gate = `${name}: old build holds the saved state`')
+  expect(s26).toContain('badAs(gate, `the old build did not hold what the scenario saved')
+  expect(s26).toContain("badAs(gate, `the old build's chat never flowed")
+  expect(s26).toContain('badAs(gate, `too little chat on')
+  expect(s26).toContain('keys in snapshot A)`, gate)')
+})
+
+test("s26's gate takes a tab the old build added of its own, and says which ids it held when one is missing", () => {
+  const s26 = read('scripts/e2e/s26-upgrade.ts')
+  expect(s26).toContain('channels.every((c) => heldIds.includes(c.id))')
+  expect(s26).toContain('held: heldIds')
+})
+
+test('s20 and s22 name a crashed leg by the leg, so a crash that held on the rerun is forgiven and the known list still reads its text', () => {
+  // 12-19..12-21: a kick leg that died in one step and lived on the rerun counted red, because the crash was
+  // named by its step and the rerun's pass by another check
+  const s20 = read('scripts/e2e/s20-scroll.ts')
+  const s22 = read('scripts/e2e/s22-keys.ts')
+  expect(s20).toContain('`${name}: the leg ran to the end`')
+  expect(s20).toContain('bad(`${name}: the leg crashed: ')
+  expect(s22).toContain('bad(`${name}: crashed in "${step}"`, errorDetail(e), `${name}: the leg ran to the end`)')
+  expect(s22).toContain('ok(`${name}: the leg ran to the end`)')
+})
+
+test('s24 reads a tab B that drew no site emote at all as a quiet chat, and keeps what the unblocked new pictures were', () => {
+  const s24 = read('scripts/e2e/s24-native.ts')
+  expect(s24).toContain('if (!nb.length) info(`${name}: tab B held no native emote in 60s')
+  expect(s24).toContain('else if (!X || !Y) bad(`${name}: the two tabs shared no native emote in 60s')
+  expect(s24).toContain("rowDrawn: !!x.closest('[data-heatsync-generation]')")
+})

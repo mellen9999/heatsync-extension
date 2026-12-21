@@ -534,10 +534,21 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
       if (!seen) bad(`${tag}: right-click on a ${what} opened no menu with items in 3 tries`)
     }
 
-    // the profile card: a name's left click (re-aimed like the menus)
+    // the profile card: a name's left click. The card is a pane over the list: it shows "name…" while its one
+    // /api/card call is out (the extension gives that call 10s) and draws a .hs-card only when the answer or
+    // the failure lands. 12-19 → 12-21 every night one language "found no card": the click had taken, the hosted
+    // runner's call ran to its 10s end, the error card landed as the test gave up, and the two re-aims found no
+    // names (the card had taken the list's place). So a click is judged by what it opened, never repeated while
+    // its card is loading, and the wait outlasts the call
     {
-      let up = false
-      for (let tries = 0; tries < 3 && !up; tries++) {
+      const cardState = () =>
+        p.evaluate(() => ({
+          card: !!document.querySelector('#hs-mc-messages .hs-card'),
+          loading: !!document.querySelector('#hs-mc-messages .hs-pcard-loading'),
+        }))
+      let opened = false
+      let heldFor = 0
+      for (let tries = 0; tries < 3 && !opened; tries++) {
         const at = await aim('name')
         if (!at) {
           await sleep(1500)
@@ -546,12 +557,30 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         await clearHostDialogOn(p)
         await p.mouse.move(at.x, at.y)
         await p.mouse.click(at.x, at.y)
-        up = await p.waitForSelector('#hs-mc-messages .hs-card', { timeout: 10_000 }).then(() => true, () => false)
+        opened = await p.waitForSelector('#hs-mc-messages .hs-card, #hs-mc-messages .hs-pcard-loading', { timeout: 10_000 }).then(() => true, () => false)
       }
-      if (up) {
+      if (opened) {
+        const t0 = Date.now()
+        // some card within the call's 10s and a margin; the failure's carries a retry, taken up to twice
+        for (let ask = 0; ask < 3; ask++) {
+          if (!(await p.waitForSelector('#hs-mc-messages .hs-card', { timeout: 15_000 }).then(() => true, () => false))) break
+          if (!(await p.$('#hs-mc-messages .hs-card-empty'))) break
+          const retry = await p.$('#hs-mc-messages .hs-card-empty .hs-card-action')
+          if (!retry || ask === 2) break
+          info(`${tag}: the profile card's lookup failed (${Math.round((Date.now() - t0) / 1000)}s in), asking again`)
+          await retry.click({ timeout: 5000 }).catch(() => {})
+          await sleep(300) // the retry repaints the pane as "name…" before its card
+        }
+        heldFor = Date.now() - t0
+      }
+      const st = opened ? await cardState() : null
+      if (!opened) bad(`${tag}: no profile card in 3 tries of clicking a name`)
+      else if (!st?.card) bad(`${tag}: the profile card never drew a card, ${Math.round(heldFor / 1000)}s after the click (${st?.loading ? 'still loading' : 'nothing on the pane'})`)
+      else {
+        if (await p.$('#hs-mc-messages .hs-card-empty')) info(`${tag}: the profile card shows its failure card (the site's lookup failed ${Math.round(heldFor / 1000)}s in), read as it is`)
         await sleep(2500)
         await look(p, 'profile card', '#hs-mc-container')
-      } else bad(`${tag}: no profile card in 3 tries of clicking a name`)
+      }
       await p.keyboard.press('Escape')
       await sleep(600)
     }

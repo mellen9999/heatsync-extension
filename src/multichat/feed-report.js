@@ -4,7 +4,7 @@
 // is one plain line, and "reported" shows only once the site took it, so a reporter never sees a
 // confirmation that is not true. One report per post per session: the site keeps its own record
 // of the rest. Signed out it works the same, through the site's no-account door (POST
-// /api/report/csam, no token): every reason goes to the moderators' queue, and only csam and ncii
+// /api/report/anon, no token): every reason goes to the moderators' queue, and only csam and ncii
 // take the legal path. Rides apiFetch like every feed call.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES).
@@ -44,7 +44,7 @@ async function feedReportSend(id, reason) {
   try {
     // no token: the no-account door, the same body, no Authorization header
     const out = !hsAuthToken
-    const r = await apiFetch(out ? '/api/report/csam' : '/api/report', {
+    const r = await apiFetch(out ? '/api/report/anon' : '/api/report', {
       method: 'POST',
       auth: !out,
       body: { content_id: id, content_type: 'message', reason },

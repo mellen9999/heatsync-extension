@@ -143,7 +143,7 @@ describe('the answer is one plain line, and "reported" only when the site took i
       await a.feedReportSend('abc12', reason)
       expect(calls).toEqual([
         {
-          path: '/api/report/csam',
+          path: '/api/report/anon',
           method: 'POST',
           auth: false,
           body: { content_id: 'abc12', content_type: 'message', reason },

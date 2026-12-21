@@ -33,7 +33,7 @@
 import { matchBucket, BUCKET_EXACT, BUCKET_PREFIX, BUCKET_NONE } from './emote-rank'
 import { isSeasonal, isSeasonTwin, type Season } from './emote-seasons'
 
-export const LAW_VERSION = 8
+export const LAW_VERSION = 9
 
 export type Platform = 'twitch' | 'kick' | 'youtube'
 export type Provider = 'hs' | '7tv' | 'bttv' | 'ffz' | 'twitch' | 'kick' | 'youtube' | 'emoji'
@@ -62,6 +62,13 @@ export interface Emote {
   hash?: string
   /** the season a 7tv uploader tagged it with (a season word in its tags). Absent = untagged; the name rule still applies */
   season?: Season
+  /**
+   * the picture's own name, set only on a device entry that carries a private alias: `name` is the alias,
+   * `real` the name the picture had where it was saved. A word that sends such an entry ships as `real`
+   * (the alias never reaches the line, so it never reaches the ticket gate). Absent on room, global and
+   * account entries: an account's alias is vouched by the account. `real` equal to `name`, or empty, is no alias.
+   */
+  real?: string
 }
 
 /** exact name -> the one emote that name means in this set */
@@ -290,6 +297,8 @@ export interface SendCtx {
   fold?: boolean
   /** the season in force. Read by the tile mark alone (shared/emote-mark.ts): a send never reads it */
   season?: Season | null
+  /** set by `sendLine` itself, never by a client: typed words whose rewrite was refused. They ship as typed, as text. */
+  plain?: ReadonlySet<string> | null
 }
 
 export interface SendHit { emote: Emote; from: SendFrom; overlay: boolean; key: string }
@@ -315,6 +324,7 @@ export function sendWord(word: string, ctx: SendCtx): SendHit | null {
 const PLATFORM_PROVIDERS: readonly string[] = ['twitch', 'kick', 'youtube']
 
 function resolve(word: string, ctx: SendCtx, native: boolean): SendHit | null {
+  if (ctx.plain?.has(word)) return null
   const room = ctx.room
   const auto = !!room && room.platform !== 'kick'
   const r = passes<{ emote: Emote; from: SendFrom }>(word, ctx.fold, (w, f, stripped) => {
@@ -353,8 +363,21 @@ export interface Shipped {
    * builds two texts; `wire[platform]` is the first of them. Only the line's own meaning is shared across legs.
    */
   legWire: Record<string, string>
-  /** what the composer shows; equal to what your own row draws */
+  /** what the composer shows; equal to what your own row draws. Offsets and words are the TYPED text's: a chip is the word as the box holds it */
   chips: Drawn[]
+  /**
+   * the text that ships: the typed text with every device alias rewritten to its picture's own name (a
+   * word that sends an entry with a private `real` name ships as `real`, its overlay `0` kept). Equal to
+   * the typed text when nothing was rewritten. `refs`, `tokens`, `wire` and `legWire` describe this text
+   * (a token's offsets are its offsets); a roomless line has no `wire`, this is its text.
+   */
+  sent: string
+  /**
+   * the distinct names the sender TYPED (overlay `0` off), in line order, of every emote the line shipped as
+   * a ref. Usage counts from this, never from `refs`: a rewritten word's ref is filed under the real name,
+   * and usage ranks the name you type. A platform-marked emote ships no ref and is not in it.
+   */
+  used: string[]
 }
 
 /**
@@ -379,8 +402,154 @@ function rowCtx(ctx: SendCtx, refs: Record<string, Ref>): ReadCtx {
   return { room: ctx.room, refs, sender: ctx.own, globals: ctx.globals, fold: ctx.fold }
 }
 
-/** One draft in, everything the send needs out. The chip, the shipped ref and your own row are this one answer. */
-export function sendLine(text: string, ctx: SendCtx): Shipped {
+// ── device aliases ───────────────────────────────────────────────────────────
+// A device entry may carry a private alias: `name` is yours, `real` is the name its picture has where it
+// was saved. The alias is for your hands only. The line ships the picture's own name, so every ref a
+// ticket ever sees is filed under a name the picture really carries (server/lib/emote-ticket-resolve.ts
+// never learns about aliases) and other apps and people read a real name.
+
+/** one word of the typed text and the word that ships in its place */
+interface Slot {
+  typed: string
+  /** where the typed word stands in the typed text (code units) */
+  start: number
+  end: number
+  /** where the shipped word stands in the shipped text */
+  sentStart: number
+  /** the name the sender typed, overlay `0` off: what usage counts. Set for a rewritten word only */
+  name?: string
+}
+
+interface Rewrite {
+  /** the text that ships */
+  sent: string
+  /** the ctx to resolve the shipped text with: the rewritten names are picks, the refused words are text */
+  ctx: SendCtx
+  /** one per word, in order; null when no word of the line is a device alias */
+  slots: Slot[] | null
+  /** typed words whose rewrite was refused: they ship as typed and draw as text */
+  plain: ReadonlySet<string>
+}
+
+const NO_WORDS: ReadonlySet<string> = new Set()
+
+/** the name a device entry ships under, when it has an alias: `real`, one word, not its own name */
+const aliasOf = (e: Emote): string | null => (typeof e.real === 'string' && e.real !== e.name && /^\S+$/.test(e.real) ? e.real : null)
+
+/** a ref a reader cannot mistake for a picture: the words that must read as text, filed as taken down */
+function withText(refs: Record<string, Ref>, plain: ReadonlySet<string>): Record<string, Ref> {
+  if (!plain.size) return refs
+  const out = { ...refs }
+  for (const w of plain) if (!own(out, w)) put(out, w, { gone: true })
+  return out
+}
+
+/**
+ * The typed text becomes the shipped text. Words are taken left to right and one rule decides each alias:
+ * a word that sends an entry with a private `real` ships as `real` (its typed overlay `0` kept), and that
+ * name is this line's pick of that picture. It is refused, and the word ships as typed, as text, with no
+ * ref and no chip, when the line would then read one name two ways: the real name is already a word of
+ * the line that means another picture (or means nothing: a ref under it would turn that text into a
+ * picture), or a later typed word does, or another alias of the line already claimed the name for another
+ * picture. One line carries one ref per name, so refusing is the only safe answer. `held` is an edit's
+ * stored refs: a word of the line they cover means what they say.
+ */
+function rewrite(text: string, ctx: SendCtx, held?: Readonly<Record<string, Ref>> | null): Rewrite {
+  const words: { w: string; start: number }[] = []
+  for (const m of text.matchAll(/\S+/g)) words.push({ w: m[0], start: m.index as number })
+  const distinct = [...new Set(words.map(x => x.w))]
+  const heldKey = (w: string): string | null => {
+    if (!held) return null
+    if (own(held, w) && isRef(held[w])) return w
+    const base = w.length > 1 && w.endsWith('0') ? w.slice(0, -1) : null
+    return base && own(held, base) && isRef(held[base]) ? base : null
+  }
+  const cand = new Map<string, { real: string; emote: Emote; name: string; ship: string }>()
+  const meant = new Map<string, { key: string; emote: Emote | null } | null>()
+  for (const w of distinct) {
+    const hk = heldKey(w)
+    if (hk) {
+      const r = (held as Readonly<Record<string, Ref>>)[hk]
+      meant.set(w, { key: hk, emote: 'gone' in r ? null : r })
+      continue
+    }
+    const hit = resolve(w, ctx, true)
+    meant.set(w, hit ? { key: hit.key, emote: hit.emote } : null)
+    const real = hit ? aliasOf(hit.emote) : null
+    if (hit && real) cand.set(w, { real, emote: hit.emote, name: hit.key, ship: hit.key !== w ? `${real}0` : real })
+  }
+  if (!cand.size) return { sent: text, ctx, slots: null, plain: NO_WORDS }
+
+  const norm = (s: string) => (ctx.fold ? s.toLowerCase() : s)
+  const refused = new Set<string>()
+  let accepted = new Map<string, { real: string; emote: Emote }>()
+  settle: for (;;) {
+    accepted = new Map()
+    for (const w of distinct) {
+      const c = cand.get(w)
+      if (!c || refused.has(w)) continue
+      const k = norm(c.real)
+      const taken = accepted.get(k)
+      let clash = !!taken && !samePicture(taken.emote, c.emote)
+      for (const o of distinct) {
+        if (clash) break
+        // an alias that is taken ships its own name, so it is judged by that name; one that was refused ships as text
+        if (o === w || (cand.has(o) && !refused.has(o))) continue
+        const m = refused.has(o) ? null : meant.get(o)
+        if (m) clash = norm(m.key) === k && !(m.emote && samePicture(m.emote, c.emote))
+        else clash = norm(o) === k || (o.length > 1 && o.endsWith('0') && norm(o.slice(0, -1)) === k)
+      }
+      if (!clash) {
+        // and the word that ships must read as the picture: a room's own `KEKW0` would not
+        const picks = new Map(ctx.picks || [])
+        for (const a of accepted.values()) picks.set(a.real, a.emote)
+        picks.set(c.real, taken?.emote ?? c.emote)
+        const v = resolve(c.ship, { ...ctx, picks, plain: refused }, true)
+        clash = !v || (v.from !== 'native' && !samePicture(v.emote, c.emote))
+      }
+      if (clash) { refused.add(w); continue settle }
+      if (!taken) accepted.set(k, { real: c.real, emote: c.emote })
+    }
+    break
+  }
+
+  // one name, one picture: of two aliases for one picture the first typed is the pick
+  const picks = new Map(ctx.picks || [])
+  for (const a of accepted.values()) picks.set(a.real, a.emote)
+  const slots: Slot[] = []
+  let sent = ''
+  let at = 0
+  for (const { w, start } of words) {
+    sent += text.slice(at, start)
+    const c = cand.get(w)
+    const on = !!c && !refused.has(w)
+    slots.push({ typed: w, start, end: start + w.length, sentStart: sent.length, name: on ? c.name : undefined })
+    sent += on ? c.ship : w
+    at = start + w.length
+  }
+  sent += text.slice(at)
+  return { sent, ctx: { ...ctx, picks, plain: refused }, slots, plain: refused }
+}
+
+/** the chips in the typed text: the word as the box holds it, where it stands there; a refused word is text and has none */
+function typedChips(drawn: Drawn[], rw: Rewrite): Drawn[] {
+  if (!rw.slots) return drawn
+  const at = new Map(rw.slots.map(s => [s.sentStart, s]))
+  const out: Drawn[] = []
+  for (const d of drawn) {
+    if (d.emote === null && rw.plain.has(d.word)) continue
+    const s = at.get(d.start)
+    out.push(s ? { ...d, start: s.start, end: s.end, word: s.typed } : d)
+  }
+  return out
+}
+
+interface Built { out: Shipped; ctx: SendCtx; rw: Rewrite; usedAt: { word: string; name: string }[] }
+
+function build(typed: string, ctx0: SendCtx, held?: Readonly<Record<string, Ref>> | null): Built {
+  const rw = rewrite(typed, ctx0, held)
+  const text = rw.sent
+  const ctx = rw.ctx
   const wire: Partial<Record<Platform, string>> = {}
   const legWire: Record<string, string> = {}
   for (const leg of ctx.legs?.length ? ctx.legs : ctx.room ? [ctx.room] : []) {
@@ -393,14 +562,26 @@ export function sendLine(text: string, ctx: SendCtx): Shipped {
   const marked = !(ctx.room?.platform === 'kick' && wire.kick === text)
   const refs: Record<string, Ref> = {}
   const tokens: Token[] = []
+  const usedAt: { word: string; name: string }[] = []
+  let i = 0
   WORD.lastIndex = 0
-  for (let m = WORD.exec(text); m; m = WORD.exec(text)) {
+  for (let m = WORD.exec(text); m; m = WORD.exec(text), i++) {
     const hit = resolve(m[0], ctx, marked)
     if (!hit) continue
     if (marked && platformMarks(hit, ctx.room) && !hit.overlay) tokens.push({ start: m.index, end: m.index + m[0].length, emote: hit.emote })
-    else if (!own(refs, hit.key)) put(refs, hit.key, hit.emote)
+    else {
+      if (!own(refs, hit.key)) put(refs, hit.key, hit.emote)
+      usedAt.push({ word: m[0], name: rw.slots?.[i]?.name ?? hit.key })
+    }
   }
-  return { refs, tokens, wire, legWire, chips: readLine(text, tokens, rowCtx(ctx, refs)) }
+  const chips = typedChips(readLine(text, tokens, rowCtx(ctx, withText(refs, rw.plain))), rw)
+  const used = [...new Set(usedAt.map(u => u.name))]
+  return { out: { refs, tokens, wire, legWire, chips, sent: text, used }, ctx, rw, usedAt }
+}
+
+/** One draft in, everything the send needs out. The chip, the shipped ref and your own row are this one answer. */
+export function sendLine(text: string, ctx: SendCtx): Shipped {
+  return build(text, ctx).out
 }
 
 /**
@@ -409,22 +590,27 @@ export function sendLine(text: string, ctx: SendCtx): Shipped {
  * resolve, and refs for words that left are dropped.
  */
 export function editLine(stored: Readonly<Record<string, Ref>> | null | undefined, text: string, ctx: SendCtx): Shipped {
-  const fresh = sendLine(text, ctx)
+  const b = build(text, ctx, stored)
+  const fresh = b.out
   if (!stored) return fresh
+  // the stored refs are filed under the words that were sent, so the edit reads the shipped text
+  const sent = fresh.sent
   const refs: Record<string, Ref> = {}
   const kept = new Set<string>()
   WORD.lastIndex = 0
-  for (let m = WORD.exec(text); m; m = WORD.exec(text)) {
+  for (let m = WORD.exec(sent); m; m = WORD.exec(sent)) {
     const w = m[0]
     // a pick made in this edit answers its word however the word reaches it (`name0`, the case setting)
-    if (ctx.picks?.size && resolve(w, ctx, true)?.from === 'pick') continue
+    if (b.ctx.picks?.size && resolve(w, b.ctx, true)?.from === 'pick') continue
     const base = w.length > 1 && w.endsWith('0') ? w.slice(0, -1) : null
     const k = own(stored, w) && isRef(stored[w]) ? w : base && own(stored, base) && isRef(stored[base]) ? base : null
     if (k) { put(refs, k, stored[k]); kept.add(w) }
   }
   for (const k of Object.keys(fresh.refs)) if (!own(refs, k)) put(refs, k, fresh.refs[k])
-  const tokens = fresh.tokens.filter(t => !kept.has(text.slice(t.start, t.end)))
-  return { refs, tokens, wire: fresh.wire, legWire: fresh.legWire, chips: readLine(text, tokens, rowCtx(ctx, refs)) }
+  const tokens = fresh.tokens.filter(t => !kept.has(sent.slice(t.start, t.end)))
+  const chips = typedChips(readLine(sent, tokens, rowCtx(b.ctx, withText(refs, b.rw.plain))), b.rw)
+  const used = [...new Set(b.usedAt.filter(u => !kept.has(u.word)).map(u => u.name))]
+  return { refs, tokens, wire: fresh.wire, legWire: fresh.legWire, chips, sent, used }
 }
 
 // ── OFFER ────────────────────────────────────────────────────────────────────

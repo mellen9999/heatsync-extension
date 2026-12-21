@@ -35,7 +35,7 @@ const KNOWN: Record<string, readonly string[]> = {
   browse: ['kind', 'name', 'world', 'room', 'who', 'recents', 'usage', 'blocked', 'suggestOwn', 'favorites', 'season', 'variants', 'expect'],
 }
 const STEP = ['room', 'legs', 'picks', 'stored', 'fold', 'text', 'textRepeat', 'expect']
-const STEP_EXPECT = ['from', 'refs', 'tokens', 'wire', 'legWire', 'wireIsText', 'chips']
+const STEP_EXPECT = ['from', 'refs', 'tokens', 'wire', 'legWire', 'wireIsText', 'chips', 'chipCp', 'sent', 'used']
 const OFFER_PART = ['room', 'catalog', 'emoji', 'usage', 'pop', 'blocked', 'suggestOwn', 'favorites', 'emojiFirst', 'emojiOnly', 'emojiExact', 'season', 'variants']
 
 function known(obj: object, allowed: readonly string[], where: string) {
@@ -109,11 +109,16 @@ function run(c: Case, seed: number): unknown {
       const got: Case = {}
       if (s.expect.from) got.from = Object.fromEntries(Object.keys(s.expect.from).map(word => [word, sendWord(word, ctx)?.from ?? null]))
       got.refs = refsOut(w, shipped.refs)
-      got.tokens = tokensOut(w, text, shipped.tokens)
+      // a token stands in the text that ships, which a device alias makes another text than the typed one
+      got.tokens = tokensOut(w, shipped.sent, shipped.tokens)
       if (s.expect.wire) got.wire = sortKeys(shipped.wire)
       if (s.expect.legWire) got.legWire = sortKeys(shipped.legWire)
       if (s.expect.wireIsText) got.wireIsText = (s.expect.wireIsText as string[]).filter(p => (shipped.wire as Record<string, string>)[p] === text)
       got.chips = shipped.chips.map(d => ({ word: d.word, emote: w.alias(d.emote), overlay: d.overlay }))
+      // where each chip stands in the TYPED text: the box keeps what was typed, whatever ships
+      if (s.expect.chipCp !== undefined) got.chipCp = shipped.chips.map(d => [unitToCp(text, d.start), unitToCp(text, d.end)])
+      if (s.expect.sent !== undefined) got.sent = shipped.sent
+      if (s.expect.used !== undefined) got.used = shipped.used
       return got
     })
   }
@@ -143,7 +148,7 @@ function expected(c: Case): unknown {
     if (e.wire) e.wire = sortKeys(e.wire)
     if (e.legWire) e.legWire = sortKeys(e.legWire)
     const out: Case = {}
-    for (const k of ['from', 'refs', 'tokens', 'wire', 'legWire', 'wireIsText', 'chips']) if (e[k] !== undefined) out[k] = e[k]
+    for (const k of ['from', 'refs', 'tokens', 'wire', 'legWire', 'wireIsText', 'chips', 'chipCp', 'sent', 'used']) if (e[k] !== undefined) out[k] = e[k]
     return out
   })
 }

@@ -9,7 +9,7 @@ import {
 } from '../../shared/emote-law'
 import type { Season } from '../../shared/emote-seasons'
 
-export interface RawEmote { p: string; id: string; name: string; zw?: boolean; pop?: number; pic?: string; hash?: string; season?: Season }
+export interface RawEmote { p: string; id: string; name: string; zw?: boolean; pop?: number; pic?: string; hash?: string; season?: Season; real?: string }
 export interface RawRoom { owner?: string[]; third?: string[]; native?: string[]; loaded?: boolean }
 export interface RawPerson { inventory?: string[]; personal?: string[]; native?: Partial<Record<Platform, string[]>> }
 export interface RawWorld { rooms: Record<string, RawRoom>; globals: string[]; people: Record<string, RawPerson> }
@@ -41,6 +41,7 @@ export const toEmote = (r: RawEmote): Emote => {
   if (r.pic !== undefined) e.pic = r.pic
   if (r.hash !== undefined) e.hash = r.hash
   if (r.season !== undefined) e.season = r.season
+  if (r.real !== undefined) e.real = r.real
   return e
 }
 

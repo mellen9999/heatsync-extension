@@ -204,6 +204,7 @@ function regateHsEmoteRows(io) {
  * feedback loop); a row is (discovery finds it); an emote wrapper, a stack or an emote <img> inside a
  * row is (that row is asked about again). Nothing here reads layout. */
 function noteHsEmoteRowsAdded(records) {
+  const always = emoteAnimationMode === 'always'
   let wake = false
   for (const rec of records) {
     // A wrapper's state moved (blocked, stale, back to normal), whichever path moved it. The strip sits
@@ -215,14 +216,14 @@ function noteHsEmoteRowsAdded(records) {
       const img = wrap.querySelector(':scope > img.hs-mc-emote')
       if (!img) continue
       if (wrap.dataset.state === 'blocked' || wrap.dataset.state === 'stale') hsSpriteDrop(img, wrap)
-      else if (emoteAnimationMode === 'always') {
+      else if (always) {
         const row = wrap.closest('.hs-mc-msg')
         if (row) hsIdleEmoteRegate.add(row)
         wake = true
       }
       continue
     }
-    if (emoteAnimationMode !== 'always') continue
+    if (!always) continue
     for (const n of rec.addedNodes) {
       if (n.nodeType !== 1 || n.classList.contains('hs-sprite')) continue
       if (n.classList.contains('hs-mc-msg')) wake = true

@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
 import { EMOTE_TIER_ORDER, escapeHtml, resolveEmoteProviderWinner, unescapeHtml } from '../src/lib/utils.js'
 import './emote-rungs-globals.js'
-import { mainSource } from './main-src.js'
 
 globalThis.escapeHtml = escapeHtml
 globalThis.unescapeHtml = unescapeHtml
@@ -34,7 +33,6 @@ const {
   processEmotes,
   viewerPersonalEmotes,
 } = await import('../src/multichat/emotes.js')
-const { channelRoomNames } = globalThis // emote-rooms.js, preloaded as the bundle global it is
 
 const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
 const row = (text, platform) => processEmotes(text, 'chan', null, null, 1, true, null, null, platform)

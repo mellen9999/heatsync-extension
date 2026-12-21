@@ -24,6 +24,7 @@ import {
   info,
   launch,
   liveChannels,
+  liveKickCalmer,
   liveYtVideo,
   ok,
   panel,
@@ -779,7 +780,7 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
 export async function s20Scroll() {
   scenario('s20 chat list scroll: pause, new pill, tail, older rows, reload')
   const tw = await liveChannels('twitch', 3)
-  const kk = await liveChannels('kick', 3)
+  const kk = await liveKickCalmer(3)
   const yt = await liveYtVideo()
   const env = await launch()
   const errs: string[] = []

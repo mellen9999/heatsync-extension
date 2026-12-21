@@ -28,7 +28,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { errorDetail } from './click-box'
-import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
+import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, liveKickCalmer, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
 
 const LOCALES_DIR = join(ROOT, 'src', '_locales')
 const load = (l: string): Record<string, { message: string }> =>
@@ -266,18 +266,10 @@ async function s27(plat: 'twitch' | 'kick') {
   info(`longest strings: ${longest} (${chars} characters over ${Object.keys(EN).length} messages; en is ${Object.values(EN).reduce((n, m) => n + m.message.length, 0)})`)
   const want = (process.env.E2E_S27_LOCALES || '').split(',').filter(Boolean)
   const langs = want.length ? want : plat === 'kick' ? [...new Set([longest, 'ar'])] : [...new Set(['de', 'ja', 'ar', 'ru', longest])]
-  // kick's busiest channel starves its own page (the s25 known entry: kick re-checks its :has rules on
-  // every row), so every click there times out on the runner and the read says nothing about words.
-  // A busy but not the busiest kick room still flows names to click (12-21)
-  const ch = plat === 'kick' ? await calmerKick() : (await liveChannels(plat, 1))[0]
+  // kick reads on a busy room that is not the busiest (lib.ts liveKickCalmer says why)
+  const ch = plat === 'kick' ? (await liveKickCalmer(1))[0] : (await liveChannels(plat, 1))[0]
   info(`${plat} channel: ${ch}`)
   for (const lang of langs) await oneLocale(lang, plat, ch)
-}
-
-/** the sixth busiest live kick channel (the busiest when fewer are live) */
-async function calmerKick() {
-  const top = await liveChannels('kick', 6).catch(() => null)
-  return top ? top[5] : (await liveChannels('kick', 1))[0]
 }
 
 /** why a click missed: the driver's call log (its last lines name what took the click) and what sits at the button's middle */

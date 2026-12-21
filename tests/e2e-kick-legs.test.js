@@ -39,11 +39,16 @@ test("s27's quiet checks pass and fail under one name, so a flake on a fresh pro
   expect(s27).toContain('ok(`${tag}: no page errors`)')
 })
 
-test("s27's kick leg reads words on a busy kick room, not the busiest", () => {
+test('the kick legs of words and reader read on a busy kick room, not the busiest, through one helper', () => {
   // kick's busiest room starves its own page (s25's known entry): on 12-20/21 every tour, menu and card
-  // click of the kick leg timed out or landed on a row that had slid away, twice in a row, and said
-  // nothing about the words. The sixth busiest still flows names to click
-  const s27 = read('scripts/e2e/s27-locale.ts')
-  expect(s27).toContain("plat === 'kick' ? await calmerKick()")
-  expect(s27).toContain("liveChannels('kick', 6)")
+  // click of the words leg, and the reader's pill and composer clicks, timed out. The sixth busiest still
+  // flows names to click. One helper picks it, so no leg picks its own
+  const lib = read('scripts/e2e/lib.ts')
+  expect(lib).toContain('export async function liveKickCalmer(n: number)')
+  expect(lib).toContain("liveChannels('kick', KICK_SKIP + n)")
+  expect(read('scripts/e2e/s27-locale.ts')).toContain('(await liveKickCalmer(1))[0]')
+  expect(read('scripts/e2e/s20-scroll.ts')).toContain('await liveKickCalmer(3)')
+  expect(read('scripts/e2e/s22-keys.ts')).toContain('await liveKickCalmer(4)')
+  for (const f of ['s20-scroll', 's22-keys', 's27-locale'])
+    expect(read(`scripts/e2e/${f}.ts`)).not.toContain("liveChannels('kick'")
 })

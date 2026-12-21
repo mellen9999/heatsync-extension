@@ -355,6 +355,18 @@ export async function liveChannels(platform: 'twitch' | 'kick', n: number): Prom
   if (names.length < n) throw new Error(`only ${names.length} live ${platform} channels found, wanted ${n}`)
   return names.slice(0, n)
 }
+/**
+ * n kick channels to read a leg on: busy ones, but never the busiest. Kick's busiest room starves its
+ * own page (the s25 known entry: kick re-checks its :has rules on every row), so on the runner every
+ * click there times out and the read says nothing about the leg. The channels from the sixth busiest
+ * on still flow names to click. Fewer than five rooms past the skip are live: the busiest, so a night
+ * with a thin list still reads something. None live at all still throws, loud.
+ */
+export const KICK_SKIP = 5
+export async function liveKickCalmer(n: number): Promise<string[]> {
+  const past = await liveChannels('kick', KICK_SKIP + n).catch(() => null)
+  return past ? past.slice(KICK_SKIP) : liveChannels('kick', n)
+}
 /** A youtube video that is live right now (canonical url of the handle's /live). Busy news chats first: a quiet chat can't prove flow. */
 export async function liveYtVideo(handles = ['aljazeeraenglish', 'SkyNews', 'LofiGirl', 'lofigirl', 'chillhopmusic', 'SpaceVideosHD']) {
   for (const h of handles) {

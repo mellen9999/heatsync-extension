@@ -27,7 +27,7 @@
  * Not covered: Escape out of real fullscreen (the browser owns that key, no page can see it).
  */
 import { errorDetail, HOST_DIALOG_OPEN } from './click-box'
-import { bad, badAs, clearHostDialogOn, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
+import { bad, badAs, clearHostDialogOn, extStorage, info, launch, liveChannels, liveKickCalmer, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
 
 const SETTLE_MS = 12_000
 const KEYS = ['k', 'f', 't', 'm', ' ', 'j', 'l', 'c', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -724,7 +724,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
 export async function s22Keys() {
   scenario('s22 the keyboard: the player never hears the composer, tabs, unread, search, vi, escape')
   const tw = await liveChannels('twitch', 4)
-  const kk = await liveChannels('kick', 4)
+  const kk = await liveKickCalmer(4)
   const yt = await liveYtVideo()
   const env = await launch()
   const errs: string[] = []

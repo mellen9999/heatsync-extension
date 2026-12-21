@@ -795,10 +795,15 @@ export async function s20Scroll() {
     else info('youtube leg not run: no live video')
     for (const [name, urls] of legs)
       for (const [i, url] of urls.entries()) {
+        let crashed = false
         const res = await leg(env, name, url, errs, cons).catch((e) => {
-          bad(`${name}: the leg crashed: ${String(e?.message || e).replace(/\u001b\[\d+m/g, '').slice(0, 700)}`)
+          // named by the leg, not by what it died on: a crash that held on the rerun (a kick page too busy
+          // to answer one click) is forgiven, a leg that dies again counts. The text stays what the known list reads
+          bad(`${name}: the leg crashed: ${String(e?.message || e).replace(/\u001b\[\d+m/g, '').slice(0, 700)}`, undefined, `${name}: the leg ran to the end`)
+          crashed = true
           return 'done' as const
         })
+        if (!crashed) ok(`${name}: the leg ran to the end`)
         if (res === 'done') break
         info(`${name}: ${i + 1 < urls.length ? 'trying the next channel' : 'no channel busy enough'}`)
         // twitch and kick always have a busy channel: none there is a broken scenario. youtube's

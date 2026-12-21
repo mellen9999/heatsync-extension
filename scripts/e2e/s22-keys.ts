@@ -269,7 +269,18 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     const a = await snap(p)
     await p.keyboard.press(k)
     await sleep(350)
-    const d = diff(a, await snap(p), rate)
+    let d = diff(a, await snap(p), rate)
+    // the same second ask as the letters above: a rebuffer that read as "paused" in the 350ms (local
+    // kick, 12-21: ArrowLeft and ArrowRight each) is the stream's, a key the host hears is heard again
+    if (d.length && d.every((x) => x === 'paused' || x.startsWith('seek'))) {
+      await playing(p)
+      const a2 = await snap(p)
+      await p.keyboard.press(k)
+      await sleep(350)
+      const d2 = diff(a2, await snap(p), rate)
+      if (!d2.length) selfMoved.push(`${k}: ${d.join('/')}`)
+      d = d2
+    }
     if (d.length) leaked.push(`${k}: ${d.join('/')}`)
   }
   if ((await composerText(p)) !== text) lost.push('an arrow key changed the composer text')
@@ -592,38 +603,58 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   // ── 6 vi mode ──
   step = 'vi mode'
   const viFails: string[] = []
+  const normal = () => p.evaluate(() => document.getElementById('hs-mc-input')?.classList.contains('hs-vi-normal') || false)
+  // the keys that edit, switch tabs and leave: the player is judged on these alone. Starts from the
+  // composer in insert mode (a second round finds it in normal mode and goes back first)
+  const viKeys = async (fails: string[]) => {
+    await p.click('#hs-mc-input', { timeout: 5000 })
+    if (await normal()) await p.keyboard.press('i')
+    await clearComposer(p)
+    await p.keyboard.type('hello', { delay: 30 })
+    await p.keyboard.press('Escape')
+    await sleep(300)
+    if (!(await normal())) fails.push('Escape did not enter normal mode')
+    await p.keyboard.press('0')
+    await p.keyboard.press('x')
+    await sleep(300)
+    if ((await composerText(p)) !== 'ello') fails.push(`0 x left "${await composerText(p)}", wanted "ello"`)
+    await p.keyboard.press('i')
+    await sleep(300)
+    if (await normal()) fails.push('i did not go back to insert mode')
+    await p.keyboard.press('Escape')
+    const at = await active(p)
+    const ai = ids.indexOf(at || '')
+    await p.keyboard.press('Space')
+    await p.keyboard.press(']')
+    await sleep(800)
+    if ((await active(p)) !== ids[(ai + 1) % ids.length]) fails.push(`<Space> ] landed on ${await active(p)}`)
+    await p.keyboard.press('Space')
+    await p.keyboard.press('[')
+    await sleep(800)
+    if ((await active(p)) !== at) fails.push('<Space> [ did not come back')
+    await p.keyboard.press('i')
+    await clearComposer(p)
+    await p.keyboard.press('Escape')
+    await sleep(300)
+  }
+  const startTab = await active(p)
   const v0 = await snap(p)
   await setUiSetting(env, 'viMode', true)
   await sleep(2500)
-  await clearComposer(p)
-  await p.keyboard.type('hello', { delay: 30 })
-  await p.keyboard.press('Escape')
-  await sleep(300)
-  const normal = () => p.evaluate(() => document.getElementById('hs-mc-input')?.classList.contains('hs-vi-normal') || false)
-  if (!(await normal())) viFails.push('Escape did not enter normal mode')
-  await p.keyboard.press('0')
-  await p.keyboard.press('x')
-  await sleep(300)
-  if ((await composerText(p)) !== 'ello') viFails.push(`0 x left "${await composerText(p)}", wanted "ello"`)
-  await p.keyboard.press('i')
-  await sleep(300)
-  if (await normal()) viFails.push('i did not go back to insert mode')
-  await p.keyboard.press('Escape')
-  const at = await active(p)
-  const ai = ids.indexOf(at || '')
-  await p.keyboard.press('Space')
-  await p.keyboard.press(']')
-  await sleep(800)
-  if ((await active(p)) !== ids[(ai + 1) % ids.length]) viFails.push(`<Space> ] landed on ${await active(p)}`)
-  await p.keyboard.press('Space')
-  await p.keyboard.press('[')
-  await sleep(800)
-  if ((await active(p)) !== at) viFails.push('<Space> [ did not come back')
-  await p.keyboard.press('i')
-  await clearComposer(p)
-  await p.keyboard.press('Escape')
-  await sleep(300)
-  const vd = diff(v0, await snap(p), rate)
+  await viKeys(viFails)
+  let vd = diff(v0, await snap(p), rate)
+  // the window above runs ~15s: a live player that rebuffers or catches up to the edge in it reads as
+  // a seek (nightly 12-19, 12-20, 12-21: "seek 6.3s" on twitch, 13.3s on kick, a rerun each time). Same rule
+  // as the keys above: a key the host really hears is heard every time, so a window that only
+  // moved the play state or the clock is asked once more, short, from a playing player
+  if (vd.length && vd.every((x) => x === 'paused' || x.startsWith('seek'))) {
+    await playing(p)
+    const v1 = await snap(p)
+    await viKeys([])
+    const vd2 = diff(v1, await snap(p), rate)
+    if (!vd2.length) info(`${name}: the player moved by itself while the vi keys ran (${vd.join('/')}), and held still when they ran again: not the keys`)
+    vd = vd2
+  }
   if (vd.length) viFails.push(`the player heard the vi keys: ${vd.join('/')}`)
   // the settings pane: j k G gg move the row, only with vi on
   await p.click('#hs-mc-tabbar [data-tab="settings"]', { timeout: 5000 })
@@ -658,7 +689,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   await p.keyboard.press('ArrowDown')
   await sleep(200)
   if ((await row()).i !== 1) viFails.push('settings: ArrowDown does not move the row with vi mode off')
-  await p.click(`.hs-mc-tab[data-tab="${at}"]:visible`, { timeout: 5000 }).catch(() => {})
+  await p.click(`.hs-mc-tab[data-tab="${startTab}"]:visible`, { timeout: 5000 }).catch(() => {})
   await sleep(800)
   check('vi mode: normal mode edits, <Space> switches tabs, the settings pane moves by j k G gg, off again', viFails)
 
@@ -740,8 +771,11 @@ export async function s22Keys() {
     for (const [name, url, popout, saved] of legs) {
       try {
         await site(env, name, url, popout, saved, errs, cons)
+        ok(`${name}: the leg ran to the end`)
       } catch (e) {
-        bad(`${name}: crashed in "${step}"`, errorDetail(e))
+        // named by the leg, not by the step it died in: a crash that held on the rerun is forgiven (a kick
+        // page too busy to answer a click, 12-19..12-21), one that dies again counts, whichever step
+        bad(`${name}: crashed in "${step}"`, errorDetail(e), `${name}: the leg ran to the end`)
       }
     }
     const hs = await extStorage(env, async () => {

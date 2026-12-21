@@ -44,6 +44,12 @@ describe('what a finding is, in words', () => {
     expect(shapeOf('kick browse: reached in-page reads as a channel page or squeezes the panel')).toBe(
       'browse page squeezes the panel',
     )
+    expect(shapeOf('ff kick: browse reached in-page reads as a channel page, shows the panel or reserves a column')).toBe(
+      'browse page shows the panel',
+    )
+    expect(shapeOf('round 0: kick browse reached in-page shows the panel, reserves a column, or reads as a channel')).toBe(
+      'browse page shows the panel',
+    )
     expect(shapeOf('s16 kick x: threw: click: Timeout 10000ms exceeded')).toBe('click timeout')
     expect(shapeOf('kick: the panel is not up on a live page')).toBe('panel not up')
     expect(shapeOf('kick: crashed in "host hotkeys"')).toBe('crashed')

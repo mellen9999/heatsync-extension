@@ -388,8 +388,7 @@ export async function s2Kick() {
           await p.waitForURL((u: URL) => u.pathname.toLowerCase() === target.toLowerCase(), { timeout: 10_000 }).catch(() => {})
         }
       }
-      if (round === 1) await pickHolds(p, `kick-round${round}`, a, go)
-      else await go()
+      await go()
       await sleep(4000)
       await hopCheck(env, p, `kick-round${round}-${target.slice(1)}`, t0, 'chat')
       // the next channel page shows the panel again, no reload
@@ -398,6 +397,24 @@ export async function s2Kick() {
         return { noChannel: document.body.classList.contains('hs-kick-no-channel'), w: Math.round(r?.width ?? 0), h: Math.round(r?.height ?? 0) }
       })
       if (back.noChannel || back.w < 150 || back.h < 150) bad(`round ${round}: the panel did not come back on the next channel`, back)
+      // the pick is the reader's: it is made on a page with a panel to click (12-21: browse shows none, and
+      // the pane there falls back to a saved tab by itself, so a pick "made" on browse was never one). Then
+      // the page moves on to another channel, in-page, and the pick stands
+      if (round === 1) {
+        const more = fresh.filter((h) => h !== target && !seen.includes(h.slice(1).toLowerCase()))
+        const next = more.find((h) => busy.includes(h.slice(1).toLowerCase())) || more[0]
+        if (!next) info(`round ${round}: no second channel card to move the page on to, the pick is not tried`)
+        else {
+          seen.push(next.slice(1).toLowerCase())
+          t0 = Date.now()
+          await pickHolds(p, `kick-round${round}`, a, async () => {
+            await p.evaluate((t: string) => (window as any).next?.router?.push(t), next).catch(() => {})
+            await p.waitForURL((u: URL) => u.pathname.toLowerCase() === next.toLowerCase(), { timeout: 10_000 }).catch(() => {})
+          })
+          await sleep(2000)
+          await hopCheck(env, p, `kick-round${round}-${next.slice(1)}`, t0, 'chat')
+        }
+      }
     }
     // kick keeps a hidden ad player on every channel page and the old page's player in a hidden
     // copy: an offline channel reached in-page must not read live (11-16)

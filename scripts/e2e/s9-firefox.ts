@@ -98,13 +98,18 @@ async function kick(ff: FF, p: Page) {
   else ok(`ff kick: kick's own chat socket delivers ${a}`, `ff kick: kick's own chat socket never delivered ${a}`)
   await ff.page(`document.querySelector('a[href="/browse"], a[href^="/browse"]')?.click(); return 1`)
   await sleep(8000)
-  const br = await ff.page<{ path: string; noChannel: boolean; h: number }>(`
-    const r = document.getElementById('hs-mc-container')?.getBoundingClientRect()
-    return { path: location.pathname, noChannel: document.body.classList.contains('hs-kick-no-channel'), h: r ? Math.round(r.height) : -1 }`)
+  // a page with no chat shows no panel and keeps the whole window (12-21): the panel is hidden, not
+  // unmounted, so its box has no size here and the next channel brings it back as it was
+  const br = await ff.page<{ path: string; noChannel: boolean; mounted: boolean; shown: boolean; gutter: number }>(`
+    const c = document.getElementById('hs-mc-container')
+    const r = c?.getBoundingClientRect()
+    return { path: location.pathname, noChannel: document.body.classList.contains('hs-kick-no-channel'), mounted: !!c,
+      shown: !!r && r.width > 0 && r.height > 0, gutter: Math.round(innerWidth - document.body.getBoundingClientRect().width) }`)
+  const browseBad = 'ff kick: browse reached in-page reads as a channel page, shows the panel or reserves a column'
   if (!br.path.startsWith('/browse')) info(`ff kick: browse link did not navigate (${br.path})`)
-  else if (!br.noChannel || (br.h >= 0 && br.h < 150))
-    bad('ff kick: browse reached in-page reads as a channel page or squeezes the panel', br)
-  else ok('ff kick: browse reads as no channel, panel usable', 'ff kick: browse reached in-page reads as a channel page or squeezes the panel')
+  else if (!br.noChannel || br.shown || br.gutter > 2) bad(browseBad, br)
+  else if (!br.mounted) bad('ff kick: browse took the panel out of the page (its state is kept hidden)', br)
+  else ok('ff kick: browse reads as no channel, the panel hidden and the page whole', browseBad)
   const to = await ff.page<string>(`
     const h = [...document.querySelectorAll('a[href^="/"]')].map((x) => x.getAttribute('href') || '')
       .filter((h) => /^\\/[A-Za-z0-9_-]{3,}$/.test(h) && !/^\\/(browse|categories|following|search|login|signup|terms|privacy|dmca)/.test(h) && h.slice(1).toLowerCase() !== '${a}')[0]

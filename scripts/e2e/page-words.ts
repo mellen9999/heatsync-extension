@@ -38,6 +38,7 @@ export function shapeOf(text: string): string {
   if (/panel gone/.test(text)) return 'panel gone'
   if (/panel never mounted|panel is not up|not up on a live page/.test(text)) return 'panel not up'
   if (/squeezes the panel/.test(text)) return 'browse page squeezes the panel'
+  if (/browse reached in-page.*(shows the panel|reserves a column)/.test(text)) return 'browse page shows the panel'
   if (/covers \d+px² of the video/.test(text)) return 'panel over the video'
   if (/click: Timeout|threw: click/.test(text)) return 'click timeout'
   if (/crashed|scenario crashed/.test(text)) return 'crashed'

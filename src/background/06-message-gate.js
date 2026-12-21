@@ -746,6 +746,25 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true
   }
 
+  // The channel a video or a handle belongs to, as both ids a saved tab can hold: { handle, uc }. A page's stream is
+  // matched to a saved tab's youtube leg on these (the leg may be saved as @handle, as a UC id or as a watch url).
+  // Same cached lookups the subscribe and emote paths use; a miss is null, never a guess.
+  if (message.type === 'yt_identify') {
+    const vid = String(message.videoId || '')
+    const given = String(message.handle || '').replace(/^@/, '')
+    ;(async () => {
+      try {
+        let handle = /^[\w.-]{1,100}$/.test(given) ? given : null
+        if (!handle && /^[\w-]{11}$/.test(vid)) handle = (await getYtChannelHandle(vid)) || null
+        const uc = handle && message.wantUc ? await resolveYtChannelId(handle, `@${handle}`) : null
+        sendResponse({ handle: handle ? handle.toLowerCase() : null, uc: uc || null })
+      } catch (_) {
+        sendResponse({ handle: null, uc: null })
+      }
+    })()
+    return true
+  }
+
   // Chatroom id for a kick slug — used by the page-side send path
   // (kick-send.js) without its own kick API round-trip when BG already knows.
   if (message.type === 'kick_chatroom_id') {

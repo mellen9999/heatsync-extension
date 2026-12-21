@@ -672,6 +672,7 @@ const YT_CHANNEL_ID_CACHE_MAX = 300
 // was called with); `hint` is anything more specific the caller already has
 // (e.g. a stored `.../channel/UC.../` or `/@handle` URL). Never falls back to
 // guessing a Twitch/Kick identity — an unresolved id means "skip, no emotes."
+/** @param {string} channelName @param {string | null} [hint] */
 async function resolveYtChannelId(channelName, hint = null) {
   // A bare 11-char [\w-] name with no @handle in the hint is a videoId: ids are
   // case-sensitive, so it keys (and resolves) as-is, never lowercased.

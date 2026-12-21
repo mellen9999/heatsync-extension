@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { ytSlotUrl } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
 // the 'live' tab is the temp tab: page channel's name, underlined, hidden when a
@@ -42,7 +43,9 @@ function make(o = {}) {
     'env',
     'calls',
     'btn',
+    'ytSlotUrl',
     `
+    const safeSendMessage = async () => null
     let currentTab = env.tab
     let _bouncedFromLive = ''
     let _autoSwitching = false
@@ -74,7 +77,7 @@ function make(o = {}) {
       st: () => ({ currentTab, _bouncedFromLive, _autoSwitching }),
       go: (o) => { if ('page' in o) env.page = o.page; if ('channels' in o) env.channels = o.channels; if ('tab' in o) currentTab = o.tab } }
   `,
-  )(env, calls, btn)
+  )(env, calls, btn, ytSlotUrl)
   return { f, calls, btn }
 }
 
@@ -333,7 +336,9 @@ function popout({ host, path, search = '', channels = [], stored = {}, hidden = 
     'hidden',
     'persisted',
     'btn',
+    'ytSlotUrl',
     `
+    const safeSendMessage = async () => null
     let currentTab = 'feed'
     let _bouncedFromLive = ''
     let _autoSwitching = false
@@ -384,7 +389,7 @@ function popout({ host, path, search = '', channels = [], stored = {}, hidden = 
       st: () => ({ currentTab, liveChannel, shown: liveTabShown() }),
     }
   `,
-  )(host, path, search, channels, stored, hidden, persisted, btn)
+  )(host, path, search, channels, stored, hidden, persisted, btn, ytSlotUrl)
   return { f, btn, persisted }
 }
 

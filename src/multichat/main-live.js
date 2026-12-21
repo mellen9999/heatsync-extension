@@ -1153,19 +1153,14 @@ function liveCoverId() {
   if (legs.kick) ki.add(legs.kick.toLowerCase())
   let ytHas = () => false
   if (hostPlatform === 'yt') {
-    const isHandle = parseYoutubeChannelType(location.pathname, location.search) === 'handle'
-    const handle = (isHandle ? lower : youtubeLinks.get('__live_yt_auto__')?.channelName || '')
-      .toLowerCase()
-      .replace(/^@/, '')
-    const vid = _autoYtVideoId || (isHandle ? '' : cur)
+    const who = ytWhoNow()
     const explicit = String(legs.youtube || '').toLowerCase()
-    ytHas = (url) => {
-      const u = String(url || '')
-      const ul = u.toLowerCase()
-      return (
-        !!u && ((handle && ul.includes(`/@${handle}`)) || (vid && u.includes(vid)) || (!!explicit && ul === explicit))
-      )
-    }
+    // a saved leg is the page's stream when it names the same video, handle or channel id (any saved shape), or
+    // when the name the tab already resolved is the page's handle; the explicit link is the exact leg
+    ytHas = (c) =>
+      ytLegCovers(c.youtube, who) ||
+      (!!explicit && String(c.youtube).toLowerCase() === explicit) ||
+      who.handles.has(ytHandleKey(youtubeLinks.get(c.id)?.channelName))
   }
   const hit = config.channels.find(
     (c) =>
@@ -1174,9 +1169,147 @@ function liveCoverId() {
       !hiddenTabs.has(mcRowOwner(c.id)) &&
       ((c.twitch && tw.has(c.twitch.toLowerCase())) ||
         (c.kick && ki.has(c.kick.toLowerCase())) ||
-        (c.youtube && ytHas(c.youtube))),
+        (c.youtube && ytHas(c))),
   )
   return hit ? hit.id : null
+}
+
+/**
+ * The ids a youtube slot (or a youtube page url) names: its handle (lowercase, no at sign), its UC channel id
+ * (case-sensitive), its video id. A slot is read the way ytSlotUrl reads it, so a bare handle, an at-handle, a bare UC
+ * id and every youtube url shape all give their key. Anything else is all ''.
+ * @param {unknown} v
+ * @returns {{handle: string, uc: string, vid: string}}
+ */
+function ytLegKeys(v) {
+  const none = { handle: '', uc: '', vid: '' }
+  let u
+  try {
+    u = new URL(ytSlotUrl(typeof v === 'string' ? v.trim() : v) || 'x:')
+  } catch {
+    return none
+  }
+  let handle = ''
+  const h = u.pathname.match(/^\/@([^/]+)/)
+  if (h) {
+    try {
+      handle = decodeURIComponent(h[1]).toLowerCase()
+    } catch {
+      handle = h[1].toLowerCase()
+    }
+  }
+  const uc = u.pathname.match(/^\/channel\/(UC[\w-]{22})/)?.[1] || ''
+  const vid =
+    (u.searchParams.get('v') || u.pathname.match(/^\/live\/([\w-]+)/)?.[1] || '').match(/^[\w-]{11}$/)?.[0] || ''
+  return { handle, uc, vid }
+}
+
+/**
+ * Does a saved youtube slot belong to the stream a page shows? `who` is what is known of the page's channel
+ * ({vid, handles: Set of lowercase handles, ucs: Set of UC ids, vidHandle: Map video id -> lowercase handle}); a
+ * slot matches on any id it shares: the video, the handle (a video-only slot reads its handle through vidHandle) or
+ * the channel id. Handle and channel id are the same channel however the slot was saved.
+ * @param {unknown} slot
+ * @param {{vid?: string, handles: Set<string>, ucs: Set<string>, vidHandle?: Map<string, string>}} who
+ * @returns {boolean}
+ */
+function ytLegCovers(slot, who) {
+  const k = ytLegKeys(slot)
+  if (k.vid && k.vid === who.vid) return true
+  const handle = k.handle || (k.vid && who.vidHandle?.get(k.vid)) || ''
+  if (handle && who.handles.has(handle)) return true
+  return !!k.uc && who.ucs.has(k.uc)
+}
+
+/** A name as a handle key: lowercase, no at sign, no spaces (a display name and its handle are one key), '' for none. */
+function ytHandleKey(n) {
+  return String(n || '')
+    .toLowerCase()
+    .replace(/^@/, '')
+    .replace(/\s+/g, '')
+}
+
+// What the youtube page's channel is known by, beyond its address: handles (aliases) and UC ids, filled by
+// ytWhoRefresh from the browser's own lookups (the same cached oEmbed + channel page reads the subscribe path uses).
+const _ytKnown = new Map() // page key -> { handles: Set, ucs: Set }
+const _ytVidHandle = new Map() // saved video id -> its channel's handle ('' once asked and unknown)
+const _ytAsked = new Set()
+
+function ytPageKey() {
+  return `${parseYoutubeChannelType(location.pathname, location.search)}:${getLiveChannel() || ''}`
+}
+
+/** The page's channel as ids: the address, the live subscription's video and resolved name, then what was looked up. */
+function ytWhoNow() {
+  const cur = getLiveChannel() || ''
+  const type = parseYoutubeChannelType(location.pathname, location.search)
+  const known = _ytKnown.get(ytPageKey())
+  const handles = new Set(known?.handles)
+  const ucs = new Set(known?.ucs)
+  let vid = _autoYtVideoId || ''
+  if (type === 'handle') handles.add(cur.toLowerCase())
+  else if (type === 'channel') ucs.add(cur)
+  else if (!vid) vid = cur
+  const name = ytHandleKey(youtubeLinks.get('__live_yt_auto__')?.channelName)
+  if (name) handles.add(name)
+  return { vid, handles, ucs, vidHandle: _ytVidHandle }
+}
+
+/** Ask once for what the page's stream and the saved youtube legs are called, so a leg saved under one id covers a
+ *  page that carries another (handle <-> channel id <-> a watch url). True when something new was learned. */
+async function ytWhoRefresh() {
+  if (hostPlatform !== 'yt' || !getLiveChannel() || !config.channels?.length) return false
+  const ask = (type, args) => {
+    const k = `${type}:${JSON.stringify(args)}`
+    if (_ytAsked.has(k)) return null
+    _ytAsked.add(k)
+    return safeSendMessage({ type, ...args })
+      .then((a) => {
+        if (a && a.ok !== false) return a
+        _ytAsked.delete(k) // no answer (worker asleep, context gone): the next sync asks again
+        return null
+      })
+      .catch(() => {
+        _ytAsked.delete(k)
+        return null
+      })
+  }
+  const legs = config.channels.map((c) => ytLegKeys(c?.youtube))
+  const key = ytPageKey()
+  const known = _ytKnown.get(key) || { handles: new Set(), ucs: new Set() }
+  _ytKnown.set(key, known)
+  const who = ytWhoNow()
+  let learned = false
+  const learn = (set, v) => {
+    if (v && !set.has(v)) {
+      set.add(v)
+      learned = true
+    }
+  }
+  // the page: its video says the channel's handle, and its channel id when a saved leg is saved by id
+  const wantUc = legs.some((k) => k.uc)
+  const [h0] = who.handles
+  const r = who.vid || h0 ? await ask('yt_identify', { videoId: who.vid, handle: h0 || '', wantUc }) : null
+  learn(known.handles, r?.handle)
+  learn(known.ucs, r?.uc)
+  // a page known only by channel id: a saved @handle leg is the same channel when its id is this one
+  if (!who.handles.size && who.ucs.size) {
+    for (const k of legs) {
+      if (!k.handle) continue
+      const a = await ask('yt_identify', { handle: k.handle, wantUc: true })
+      if (a?.uc && who.ucs.has(a.uc)) learn(known.handles, k.handle)
+    }
+  }
+  // a saved leg that is a watch url of another stream: whose handle is it
+  for (const k of legs) {
+    if (!k.vid || k.handle || k.vid === who.vid || _ytVidHandle.has(k.vid)) continue
+    const a = await ask('yt_channel_handle', { videoId: k.vid })
+    if (a) {
+      _ytVidHandle.set(k.vid, ytHandleKey(a.handle))
+      learned = true
+    }
+  }
+  return learned
 }
 
 /** Is the temp tab on the bar: the page has a channel and no saved tab covers it. */
@@ -1200,6 +1333,9 @@ function liveTarget() {
 function syncLiveTab() {
   updateLiveTabLabel()
   if (!_liveSyncArmed) return
+  ytWhoRefresh()
+    .then((learned) => learned && syncLiveTab())
+    .catch(() => {})
   const shown = liveTabShown()
   if (currentTab === 'live' && !shown) {
     const to = liveTarget()

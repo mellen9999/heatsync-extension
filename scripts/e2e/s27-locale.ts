@@ -27,6 +27,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { errorDetail } from './click-box'
 import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
 
 const LOCALES_DIR = join(ROOT, 'src', '_locales')
@@ -265,8 +266,57 @@ async function s27(plat: 'twitch' | 'kick') {
   info(`longest strings: ${longest} (${chars} characters over ${Object.keys(EN).length} messages; en is ${Object.values(EN).reduce((n, m) => n + m.message.length, 0)})`)
   const want = (process.env.E2E_S27_LOCALES || '').split(',').filter(Boolean)
   const langs = want.length ? want : plat === 'kick' ? [...new Set([longest, 'ar'])] : [...new Set(['de', 'ja', 'ar', 'ru', longest])]
-  const [ch] = await liveChannels(plat, 1)
+  // kick's busiest channel starves its own page (the s25 known entry: kick re-checks its :has rules on
+  // every row), so every click there times out on the runner and the read says nothing about words.
+  // A busy but not the busiest kick room still flows names to click (12-21)
+  const ch = plat === 'kick' ? await calmerKick() : (await liveChannels(plat, 1))[0]
+  info(`${plat} channel: ${ch}`)
   for (const lang of langs) await oneLocale(lang, plat, ch)
+}
+
+/** the sixth busiest live kick channel (the busiest when fewer are live) */
+async function calmerKick() {
+  const top = await liveChannels('kick', 6).catch(() => null)
+  return top ? top[5] : (await liveChannels('kick', 1))[0]
+}
+
+/** why a click missed: the driver's call log (its last lines name what took the click) and what sits at the button's middle */
+async function clickMiss(p: any, sel: string, e: unknown) {
+  const at = await p
+    .evaluate((sel: string) => {
+      const el = document.querySelector(sel) as HTMLElement | null
+      if (!el) return 'not on the page'
+      const r = el.getBoundingClientRect()
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) as HTMLElement | null
+      const name = (n: HTMLElement | null) => (n ? `${n.tagName.toLowerCase()}${n.id ? `#${n.id}` : ''}.${String(n.className).slice(0, 50)}` : 'nothing')
+      return `box ${[r.left, r.top, r.width, r.height].map(Math.round).join(',')} in a ${innerWidth}x${innerHeight} window, on top there: ${top && el.contains(top) ? 'the button' : name(top)}`
+    }, sel)
+    .catch(() => 'the page did not answer')
+  return `${at}\n${errorDetail(e)}`
+}
+
+/** wheel up over the list until the chat pauses (rows stop sliding); true when it did */
+async function holdRows(p: any) {
+  const mid = await p.evaluate(() => {
+    const r = (document.getElementById('hs-mc-messages') as HTMLElement).getBoundingClientRect()
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+  })
+  await p.mouse.move(mid.x, mid.y)
+  await p.mouse.wheel(0, -400)
+  await sleep(1500) // the wheel scrolls smoothly: read once it has landed
+  const still = () => p.evaluate(() => (document.getElementById('hs-mc-messages') as HTMLElement).scrollTop)
+  const a = await still()
+  await sleep(700)
+  return a === (await still())
+}
+
+/** back to the newest row, as the later checks expect a following chat */
+async function toTail(p: any) {
+  await p.evaluate(() => {
+    const m = document.getElementById('hs-mc-messages') as HTMLElement | null
+    if (m) m.scrollTop = m.scrollHeight
+  })
+  await sleep(500)
 }
 
 async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
@@ -422,10 +472,15 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         await sleep(500)
         await look(p, `tour card ${i}`, '#hs-mc-tour', '#hs-mc-tour')
         const next = await p.$('.hs-mc-tour-next')
-        if (next && (await next.isVisible())) await next.click({ timeout: 5000 }).catch(() => {})
+        if (next && (await next.isVisible())) await next.click({ timeout: 5000 }).catch(async (e: unknown) => info(`${tag}: tour card ${i}'s next did not take a click: ${await clickMiss(p, '.hs-mc-tour-next', e)}`))
         else break
       }
-      await p.click('.hs-mc-tour-done', { timeout: 5000 }).catch(() => bad(`${tag}: the tour's last button is not clickable`))
+      const missed = await p.click('.hs-mc-tour-done', { timeout: 5000 }).then(() => null, (e: unknown) => clickMiss(p, '.hs-mc-tour-done', e))
+      if (missed) {
+        bad(`${tag}: the tour's last button is not clickable`, missed)
+        // Esc closes the tour too: without it the card stays over the panel and every later click is its echo
+        await p.keyboard.press('Escape')
+      }
       await sleep(600)
     }
 
@@ -462,6 +517,11 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         return null
       }, what)
     // a fast chat slides rows under the pointer: aim again (up to 3 times) until the thing asked for opened
+    // a busy chat slides each row up as the next one lands, between the aim and the click (12-21, kick:
+    // the name aimed at was another row's text by the time the pointer got there, every try). Scrolled
+    // up the list holds still, as it does for a person who stops to click a name
+    const tailHeld = await holdRows(p)
+    if (!tailHeld) info(`${tag}: the list did not pause on a wheel up, the menus and card aim at a moving chat`)
     for (const what of ['row', 'name'] as const) {
       let seen = false
       for (let tries = 0; tries < 3 && !seen; tries++) {
@@ -504,10 +564,12 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
       await sleep(600)
     }
 
+    await toTail(p)
+
     // the add-channel form
-    await p.click('.hs-mc-tab[data-tab="add"]', { timeout: 8000 }).catch(() => {})
+    const addMiss = await p.click('.hs-mc-tab[data-tab="add"]', { timeout: 8000 }).then(() => null, (e: unknown) => clickMiss(p, '.hs-mc-tab[data-tab="add"]', e))
     if (await p.waitForSelector('.hs-mc-add-pane', { timeout: 6000 }).then(() => true, () => false)) await look(p, 'add-channel form', '#hs-mc-container')
-    else bad(`${tag}: the + tab opened no add-channel form`)
+    else bad(`${tag}: the + tab opened no add-channel form`, addMiss ?? undefined)
     await p.keyboard.press('Escape')
     await sleep(300)
     await p.evaluate(() => (document.querySelector('#hs-mc-tabbar .hs-mc-tabs-scroll .hs-mc-tab[data-tab]:not([data-tab="add"]):not([data-tab="feed"]):not([data-tab="discover"])') as HTMLElement | null)?.click())

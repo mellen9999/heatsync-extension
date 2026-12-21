@@ -38,3 +38,12 @@ test("s27's quiet checks pass and fail under one name, so a flake on a fresh pro
   expect(s27).toContain('badAs(`${tag}: no page errors`')
   expect(s27).toContain('ok(`${tag}: no page errors`)')
 })
+
+test("s27's kick leg reads words on a busy kick room, not the busiest", () => {
+  // kick's busiest room starves its own page (s25's known entry): on 12-20/21 every tour, menu and card
+  // click of the kick leg timed out or landed on a row that had slid away, twice in a row, and said
+  // nothing about the words. The sixth busiest still flows names to click
+  const s27 = read('scripts/e2e/s27-locale.ts')
+  expect(s27).toContain("plat === 'kick' ? await calmerKick()")
+  expect(s27).toContain("liveChannels('kick', 6)")
+})

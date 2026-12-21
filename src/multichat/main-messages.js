@@ -1007,6 +1007,7 @@ function buildMessageDiv(m, tabId) {
           : `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan}: <span class="hs-mc-text">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`
   div.innerHTML = `${replyBar}${msgBody}`
   if (keptHtml && processedText.includes('hs-mc-emote-wrapper')) hsReserveEmoteBoxes(div)
+  if (keptHtml && processedText.includes('hs-mc-mention')) reconcileMentionNames(div)
   // Correct emote states based on current inventory + blocked (cached HTML
   // may have stale states). String-includes gate skips the querySelectorAll
   // walk on the >95% of msgs that don't contain heatsync emotes — the gate
@@ -1459,6 +1460,35 @@ function highlightMentionsInHtml(html, platform) {
       return `${lead}<a href="https://heatsync.org/user/${encodeURIComponent(lower)}" target="_blank" rel="noopener noreferrer" class="${mentionCls}" data-username="${safeLower}" data-platform="${escapeHtml(platform)}"${uidAttr}${splitAttr} style="${escapeHtml(style)}">${inner}</a>`
     },
   )
+}
+
+// A line's text html is drawn once and kept (m._renderedHtml): its @mentions keep the colour and paint
+// their names had on first draw, so a row rebuilt from it (a tab cache dropped, a re-render) put the
+// old look back and lost every in-place update since. Read what is known now, the way the emote
+// states are re-read after a build. Only mentions carry a data-username; the sender's own name is
+// built fresh each time.
+function reconcileMentionNames(root) {
+  for (const a of root.querySelectorAll('a.hs-mc-mention[data-username]')) {
+    const lower = a.dataset.username
+    const platform = a.dataset.platform || 'twitch'
+    const uid =
+      a.dataset.uid ||
+      knownUserIds.get(userKey(lower, platform)) ||
+      (platform === 'twitch' && typeof _hsUserIdCache !== 'undefined' ? _hsUserIdCache.get(lower) || '' : '')
+    if (uid && !a.dataset.uid) a.dataset.uid = uid
+    if (uid && hasResolvedHsPaint(uid)) {
+      applyHsPaintToElement(a, uid)
+      continue
+    }
+    if (a.className.includes('hsp-')) clearHsPaintFromElement(a)
+    const stv = uid ? getMcPaintStyle(uid) : ''
+    if (stv) {
+      a.setAttribute('style', stv)
+      continue
+    }
+    const c = knownColors.get(lower) || (typeof _hsUserColorCache !== 'undefined' ? _hsUserColorCache.get(lower) : '')
+    if (c) a.style.color = sanitizeColor(c)
+  }
 }
 
 // DOM-node twin of highlightHashtagsInHtml for surfaces that build via text

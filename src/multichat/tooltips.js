@@ -1882,9 +1882,17 @@ function renderLinkPreview(tip, data, url) {
   const textWrap = document.createElement('div')
   textWrap.className = 'link-text'
   if (data) {
-    if (data.image && /^https?:\/\//i.test(data.image)) {
+    // og:image is a host a chat sender picked: load it only through our image proxy (hsProxyImg) so the
+    // viewer's ip never reaches that host. Anything that is not a first-party https url afterwards is dropped.
+    const imgSrc = /^https?:\/\//i.test(data.image || '') ? hsProxyImg(data.image) : ''
+    let imgHost = ''
+    try {
+      const u = new URL(imgSrc)
+      if (u.protocol === 'https:') imgHost = u.hostname
+    } catch {}
+    if (imgHost && HS_IMG_DIRECT_HOSTS.has(imgHost)) {
       const img = document.createElement('img')
-      img.src = data.image
+      img.src = imgSrc
       img.alt = ''
       img.loading = 'lazy'
       img.onerror = () => {

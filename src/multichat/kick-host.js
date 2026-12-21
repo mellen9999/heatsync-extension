@@ -344,28 +344,11 @@ function armKickBarWatch() {
   cleanup.setTimeout(stop, 15000, 'kick-bar-watch')
 }
 
-// The dock keeps a strip of kick's page (body narrowed by the panel's width, dialogs moved off it) only while
-// a panel is in a page with no channel to hold it. Kick mounts no panel on a hard load of home, browse or
-// categories (main.js, isKickChannelRoute); the squeeze keyed on the page kind alone still ran there and left
-// a dead 340px column on the right with kick's page pushed left (1.7.221). The CSS keys on this verdict
-// (hs-kick-strip), not on hs-kick-no-channel, which stays the page-kind fact. A class set from JS, never a
-// :has() on <body> (tests/no-new-has-selectors).
-function kickStripReserved(noChannel, panelMounted) {
-  return !!(noChannel && panelMounted)
-}
-function syncKickStrip() {
-  if (!isKick) return
-  const b = document.body
-  b.classList.toggle(
-    'hs-kick-strip',
-    kickStripReserved(b.classList.contains('hs-kick-no-channel'), !!document.getElementById('hs-mc-container')),
-  )
-}
-
 // Mirror of updateTwitchNoChannelClass for Kick. #channel-chatroom is
 // present only on /<channel> pages; absent on /browse, /categories,
-// /following, /search, /settings, etc. CSS keyed off this flips the
-// panel to position:fixed overlay and squeezes <main> width/height.
+// /following, /search, /settings, etc. CSS keyed off this hides the panel
+// (kept mounted, state and buffers intact) and leaves kick's page its whole
+// window, like a hard load there, where no panel is mounted at all.
 function updateKickNoChannelClass() {
   if (!isKick) return
   try {
@@ -377,7 +360,6 @@ function updateKickNoChannelClass() {
   const noChannel = !onChannel && !popout
   const prev = document.body.classList.contains('hs-kick-no-channel')
   document.body.classList.toggle('hs-kick-no-channel', noChannel)
-  syncKickStrip()
   // Initial load checks once, from loadChatPosition. On a slow load that runs
   // before kick mounts #channel-chatroom, so a channel page read as "no
   // channel" and stayed that way — kick's own chat showed beside ours and the

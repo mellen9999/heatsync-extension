@@ -337,27 +337,24 @@ export async function s2Kick() {
       await clickFirst(p, ['a[href="/browse"]', 'a[href^="/browse"]'], 'browse link')
       await p.waitForURL(/\/browse/, { timeout: 15_000 }).catch(() => {})
       await sleep(6000)
-      // kick keeps the channel page it left hidden in the DOM: browse must still read as a
-      // no-channel page, the panel floating over it, not squeezed into a strip (11-16)
+      // kick keeps the channel page it left hidden in the DOM: browse must still read as a no-channel
+      // page, and a page with no chat shows no panel and keeps the whole window (12-21): the panel is
+      // hidden, not unmounted, so the next channel brings it back as it was
       const br = await p.evaluate(() => {
-        const r = document.getElementById('hs-mc-container')?.getBoundingClientRect()
+        const c = document.getElementById('hs-mc-container')
+        const r = c?.getBoundingClientRect()
         return {
           noChannel: document.body.classList.contains('hs-kick-no-channel'),
-          h: r ? Math.round(r.height) : -1,
-          // a page with no channel reserves nothing without a panel to hold it: kick's page keeps the
-          // whole window, no dead column on the right (1.7.221, kick home)
-          strip: document.body.classList.contains('hs-kick-strip'),
+          mounted: !!c,
+          shown: !!r && r.width > 0 && r.height > 0,
           gutter: Math.round(innerWidth - document.body.getBoundingClientRect().width),
         }
       })
-      if (!br.noChannel || (br.h >= 0 && br.h < 150)) {
-        bad(`round ${round}: kick browse reached in-page reads as a channel page or squeezes the panel`, br)
+      if (!br.noChannel || br.shown || br.gutter > 2) {
+        bad(`round ${round}: kick browse reached in-page shows the panel, reserves a column, or reads as a channel`, br)
         await shot(p, `s2-kick-browse-${round}`)
       }
-      if (br.noChannel && (br.h < 0 ? br.strip || br.gutter > 2 : !br.strip)) {
-        bad(`round ${round}: kick browse's reserved strip does not follow the panel (a dead column, or none beside it)`, br)
-        await shot(p, `s2-kick-browse-strip-${round}`)
-      }
+      if (!br.mounted) bad(`round ${round}: kick browse took the panel out of the page (its state is kept hidden)`, br)
       const cards = await p.$$eval('a[href^="/"]', (as: Element[]) =>
         as
           .map((x) => (x as HTMLAnchorElement).getAttribute('href') || '')
@@ -395,6 +392,12 @@ export async function s2Kick() {
       else await go()
       await sleep(4000)
       await hopCheck(env, p, `kick-round${round}-${target.slice(1)}`, t0, 'chat')
+      // the next channel page shows the panel again, no reload
+      const back = await p.evaluate(() => {
+        const r = document.getElementById('hs-mc-container')?.getBoundingClientRect()
+        return { noChannel: document.body.classList.contains('hs-kick-no-channel'), w: Math.round(r?.width ?? 0), h: Math.round(r?.height ?? 0) }
+      })
+      if (back.noChannel || back.w < 150 || back.h < 150) bad(`round ${round}: the panel did not come back on the next channel`, back)
     }
     // kick keeps a hidden ad player on every channel page and the old page's player in a hidden
     // copy: an offline channel reached in-page must not read live (11-16)

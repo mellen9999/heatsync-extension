@@ -78,14 +78,6 @@ test('whispers and inline dms resolve channel emotes via the all-channels map, a
   }
 })
 
-test('kick no-channel pages lift the top bar out of the squeezed body', () => {
-  const css = readFileSync(new URL('../src/multichat/styles/17-platform-position.css', import.meta.url), 'utf8')
-  expect(css).toMatch(
-    /hs-kick-strip\.hs-chat-right nav\[class\*="navbar-height"\][\s\S]{0,400}position: fixed !important/,
-  )
-  expect(css).toMatch(/\[class\*="group\/main"\][\s\S]{0,120}padding-top: var\(--hs-kick-topnav-h, 60px\)/)
-})
-
 test('event row click opens the channel on its live tab, not the last active tab', () => {
   const src = mainSource()
   expect(src).toMatch(/window\.open\(streamEventUrl\(evtPlat, ch\)/)

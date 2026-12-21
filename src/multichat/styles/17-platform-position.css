@@ -301,218 +301,19 @@
       max-height: 100% !important;
     }
 
-    /* --- KICK non-channel pages (/browse, /categories, /following,
-       /search, /settings, …): #channel-chatroom doesn't exist, so we
-       body-mount as a position:fixed overlay and squeeze kick's <main>
-       so its content doesn't underlap the panel. Mirror of the twitch
-       no-channel rules above.
-       Every rule here keys on hs-kick-strip, not on the page kind alone:
-       no-channel AND a panel in the page (kick-host.js, syncKickStrip). Kick
-       mounts no panel on a hard load of a non-channel route, and a squeeze
-       with no panel to hold the strip left a dead 340px column beside kick's
-       page. --- */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right #hs-mc-container,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left #hs-mc-container,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top #hs-mc-container,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom #hs-mc-container {
-      position: fixed !important;
-      z-index: 9999 !important;
-      background: var(--hs-bg) !important;
-      box-sizing: border-box !important;
-      margin: 0 !important;
-    }
-    /* Kick's nav is position:fixed 60px tall full viewport width. With chat-right/
-       left docked to top:0 the panel covers the right ~340px of the nav including
-       the login/search/profile icons. Offset down by nav height so those stay
-       reachable; mirrors --hs-twitch-topnav-h pattern. */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right #hs-mc-container {
-      top: var(--hs-kick-topnav-h, 60px) !important;
-      bottom: 0 !important;
-      right: 0 !important;
-      left: auto !important;
-      width: var(--hs-chat-w, 340px) !important;
-      height: auto !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left #hs-mc-container {
-      top: var(--hs-kick-topnav-h, 60px) !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: auto !important;
-      width: var(--hs-chat-w, 340px) !important;
-      height: auto !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top #hs-mc-container {
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: auto !important;
-      width: 100vw !important;
-      height: var(--hs-chat-h, 35vh) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom #hs-mc-container {
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      top: auto !important;
-      width: 100vw !important;
-      height: var(--hs-chat-h, 35vh) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right {
-      width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-      overflow-x: hidden !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left {
-      width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-      margin-left: var(--hs-chat-w, 340px) !important;
-      overflow-x: hidden !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top {
-      margin-top: var(--hs-chat-h, 35vh) !important;
-      height: calc(100vh - var(--hs-chat-h, 35vh)) !important;
-      overflow-y: hidden !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom {
-      height: calc(100vh - var(--hs-chat-h, 35vh)) !important;
-      overflow-y: hidden !important;
-    }
-    /* The body squeeze above narrows Kick's top bar with everything else, so Log In /
-       Sign Up end up beside the chat panel and the search box is crushed. Lift the
-       bar out of the squeezed body to span the whole viewport (the panel already
-       starts below it, at the measured bar height), and give the page wrapper the
-       row the bar vacated so content still starts underneath it. Right/left/top
-       squeeze the bar; bottom leaves it at y0. Mirror of the twitch top-nav lift. */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right nav[class*="navbar-height"],
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left nav[class*="navbar-height"],
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top nav[class*="navbar-height"] {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100vw !important;
-      max-width: 100vw !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right [class*="group/main"],
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left [class*="group/main"] {
-      box-sizing: border-box !important;
-      padding-top: var(--hs-kick-topnav-h, 60px) !important;
-    }
-    /* On no-channel pages, the existing kick.hs-chat-left main padding rule
-       (padding-left: var(--hs-chat-w)) is wrong — there's no #channel-
-       chatroom to anchor against and we already shifted body via
-       margin-left. Cancel the horizontal padding so main flows naturally
-       inside the shrunken body. */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom main {
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-      padding-bottom: 0 !important;
-      overflow-x: hidden !important;
-    }
-    /* Kick's homepage grids use shrink-0 cards which overflow the parent
-       at our shrunken viewport width — cards push past body width and end
-       up under the chat panel. Clip the overflow at the app-shell wrapper
-       and the group/main wrapper too. Vertical scroll preserved. */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left .group\/main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right .group\/main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top .group\/main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom .group\/main {
-      max-width: 100% !important;
-      overflow-x: hidden !important;
-    }
-    /* Kick's stream-card / category grids have grid-cols-N classes but at
-       narrow viewports the parent flips them to display:flex with shrink-0
-       cards — so they overflow horizontally past body width and underlap
-       the chat panel. Force display:grid + auto-fill so cards wrap into
-       rows that fill the available body width regardless of viewport
-       breakpoint. min-width:0 + width:auto on items lets the grid actually
-       shrink the cards into slots (otherwise the w-full + shrink-0 combo
-       keeps them at their intrinsic 268px). */
-    body.hs-platform-kick.hs-kick-strip main section[class*="grid-cols"],
-    body.hs-platform-kick.hs-kick-strip main div[class*="grid-cols"] {
-      display: grid !important;
-      /* min(170px, 100%) — when body is narrower than 170 (very small window
-         with wide chat), slots collapse to 1 column at body width instead of
-         overflowing. Above 170 it stays at the readable 170 floor. */
-      grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)) !important;
-      grid-auto-flow: row !important;
-    }
-    body.hs-platform-kick.hs-kick-strip main section[class*="grid-cols"] > *,
-    body.hs-platform-kick.hs-kick-strip main div[class*="grid-cols"] > * {
-      min-width: 0 !important;
-      max-width: 100% !important;
-      flex-shrink: 1 !important;
-    }
-    /* Push content below Kick's fixed 60px nav so the first row of video
-       thumbnails isn't half-hidden under it. chat-top covers the nav (own
-       body margin-top handles it); chat-right/left/bottom all leave the
-       nav visible and need this offset. */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left main,
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom main {
-      padding-top: var(--hs-kick-topnav-h, 60px) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top main {
-      padding-top: 0 !important;
-    }
-    /* Kick fullscreen modals (login, 2FA, captcha) render a fixed full-viewport-
-       width dialog centered via transform translate(-50%, -50%) — with our
-       squeezed body the right ~340px of the modal content (incl. the 2FA code
-       input) ends up under the chat panel.
-       Shrink the dialog to body width and shift the centering anchor so it
-       lives inside the visible body area; also shrink the dimming backdrop so
-       the chat panel stays interactive alongside. role=dialog + data-state are
-       Kick-specific (HeatSync never uses either), so this can't self-trigger. */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right .z-dialog[data-state="open"] {
-      right: var(--hs-chat-w, 340px) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left .z-dialog[data-state="open"] {
-      left: var(--hs-chat-w, 340px) !important;
-    }
-    /* ark-ui dialogs (12-17): keep their width, move the centre, backdrop stops at the panel */
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right [data-scope="dialog"][data-part="content"][data-state="open"] {
-      left: calc(50% - var(--hs-chat-w, 340px) / 2) !important;
-      max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left [data-scope="dialog"][data-part="content"][data-state="open"] {
-      left: calc(50% + var(--hs-chat-w, 340px) / 2) !important;
-      max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right [data-scope="dialog"][data-part="backdrop"] {
-      right: var(--hs-chat-w, 340px) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left [data-scope="dialog"][data-part="backdrop"] {
-      left: var(--hs-chat-w, 340px) !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-right [role="dialog"][data-state="open"]:not([data-scope="dialog"]) {
-      width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-      max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-      left: calc(50% - var(--hs-chat-w, 340px) / 2) !important;
-      right: auto !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-left [role="dialog"][data-state="open"]:not([data-scope="dialog"]) {
-      width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-      max-width: calc(100vw - var(--hs-chat-w, 340px)) !important;
-      left: calc(50% + var(--hs-chat-w, 340px) / 2) !important;
-      right: auto !important;
-    }
-    /* Kick wraps content in a flex container with w-xvw (= 100vw)
-       which ignores the body width shrink — main ends up overflowing
-       behind our panel. Force every viewport-sized wrapper inside the
-       shrunken body back down to 100% so the grid reflows live as the
-       resize handle drags. h-xvh is the vertical equivalent for chat-top/
-       chat-bottom. */
-    body.hs-platform-kick.hs-kick-strip [class*="w-xvw"],
-    body.hs-platform-kick.hs-kick-strip main,
-    body.hs-platform-kick.hs-kick-strip #main-container {
-      width: 100% !important;
-      max-width: 100% !important;
-    }
-    body.hs-platform-kick.hs-kick-strip.hs-chat-top [class*="h-xvh"],
-    body.hs-platform-kick.hs-kick-strip.hs-chat-bottom [class*="h-xvh"] {
-      height: 100% !important;
-      max-height: 100% !important;
+    /* --- KICK non-channel pages (/browse, /categories, /following, home,
+       /search, /settings, …): there is no chat on the page, so the panel is
+       not shown and kick's page keeps the whole window, as on a hard load of
+       one (kick mounts no panel there). Hidden, not unmounted: tabs, scroll,
+       a draft and the chat buffers are kept, and the next channel page shows
+       the panel as it was. Twitch keeps a panel with tabs over its no-channel
+       pages and youtube hides it off a live page by default; kick never shows
+       one (mellen, 12-21). --- */
+    body.hs-platform-kick.hs-kick-no-channel #hs-mc-container,
+    body.hs-platform-kick.hs-kick-no-channel #hs-mc-resize-handle,
+    body.hs-platform-kick.hs-kick-no-channel #hs-kick-resize-handle,
+    body.hs-platform-kick.hs-kick-no-channel #hs-c-resize-handle {
+      display: none !important;
     }
 
     /* Auth/API status banner — pinned to top edge of the chat panel as a
@@ -1068,6 +869,7 @@
       margin-top: calc((100vw - var(--hs-chat-w, 340px)) * 0.5625) !important;
     }
 
+    /* the three docked-page insets below are a channel page's: a page with no channel shows no panel (above) */
     /* --- KICK: #channel-chatroom IS the native chat shell (sibling of
        our #hs-mc-container). When chat moves, hide the shell entirely
        so it gives up its 320px sidebar width back to <main>. --- */
@@ -1076,7 +878,7 @@
     body.hs-platform-kick.hs-chat-bottom #channel-chatroom {
       display: none !important;
     }
-    body.hs-platform-kick.hs-chat-left main {
+    body.hs-platform-kick:not(.hs-kick-no-channel).hs-chat-left main {
       /* main itself starts after Kick's collapsed left sidebar (when present),
          but our HS panel is fixed at viewport-x=0 and covers that sidebar.
          Padding-left needs to be (chat width - effective-sidebar) so the
@@ -1088,7 +890,7 @@
       padding-left: calc(var(--hs-chat-w, 340px) - var(--hs-kick-sidebar-w, 0px)) !important;
     }
     /* the docked panel starts under kick's bar (chat-position.js), so the page starts under both */
-    body.hs-platform-kick.hs-chat-top main {
+    body.hs-platform-kick:not(.hs-kick-no-channel).hs-chat-top main {
       padding-top: calc(var(--hs-chat-h, 35vh) + var(--hs-kick-topnav-h, 0px)) !important;
     }
     /* kick's 12-17 player wrapper keeps a 6px top margin at its full height: docked top or bottom it ran 6px
@@ -1097,7 +899,7 @@
     body.hs-platform-kick.hs-chat-bottom main div:has(> #injected-channel-player) {
       margin-top: 0 !important;
     }
-    body.hs-platform-kick.hs-chat-bottom main {
+    body.hs-platform-kick:not(.hs-kick-no-channel).hs-chat-bottom main {
       padding-bottom: var(--hs-chat-h, 35vh) !important;
     }
     /* Kick wraps the player in a fixed-width div (w-xvw) inside <main>'s

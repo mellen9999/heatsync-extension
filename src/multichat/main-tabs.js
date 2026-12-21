@@ -700,8 +700,6 @@ function getOrCreateHsContainer(chatRoom) {
       positionChatResizeHandle()
     } catch (_) {}
   })
-  // the strip kick's page keeps for the panel starts with the panel (kick-host.js, syncKickStrip)
-  if (isKick) syncKickStrip()
   return container
 }
 

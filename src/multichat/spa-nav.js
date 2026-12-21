@@ -242,6 +242,7 @@ function fullSpaReinit() {
 
   // Clean up — remove entire container (our elements are inside it)
   document.getElementById('hs-mc-container')?.remove()
+  if (isKick) syncKickStrip()
   // The node ref softTwitchNav re-adopts from points at the panel removed on
   // the line above: its tab bar, observers and feed state are all torn down
   // here, so a later nav must not hand that husk back as the live panel.

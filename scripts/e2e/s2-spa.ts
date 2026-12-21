@@ -341,11 +341,22 @@ export async function s2Kick() {
       // no-channel page, the panel floating over it, not squeezed into a strip (11-16)
       const br = await p.evaluate(() => {
         const r = document.getElementById('hs-mc-container')?.getBoundingClientRect()
-        return { noChannel: document.body.classList.contains('hs-kick-no-channel'), h: r ? Math.round(r.height) : -1 }
+        return {
+          noChannel: document.body.classList.contains('hs-kick-no-channel'),
+          h: r ? Math.round(r.height) : -1,
+          // a page with no channel reserves nothing without a panel to hold it: kick's page keeps the
+          // whole window, no dead column on the right (1.7.221, kick home)
+          strip: document.body.classList.contains('hs-kick-strip'),
+          gutter: Math.round(innerWidth - document.body.getBoundingClientRect().width),
+        }
       })
       if (!br.noChannel || (br.h >= 0 && br.h < 150)) {
         bad(`round ${round}: kick browse reached in-page reads as a channel page or squeezes the panel`, br)
         await shot(p, `s2-kick-browse-${round}`)
+      }
+      if (br.noChannel && (br.h < 0 ? br.strip || br.gutter > 2 : !br.strip)) {
+        bad(`round ${round}: kick browse's reserved strip does not follow the panel (a dead column, or none beside it)`, br)
+        await shot(p, `s2-kick-browse-strip-${round}`)
       }
       const cards = await p.$$eval('a[href^="/"]', (as: Element[]) =>
         as

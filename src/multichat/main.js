@@ -1328,11 +1328,13 @@ async function init() {
         if (msg.type !== 'stream_event') return
         const channel = msg.channel?.toLowerCase()
         if (!channel) return
+        // did the game move? a title edit or a repeat says nothing: no row, no light (stream-tab-light.js)
+        const gameMove = noteStreamGame(msg)
 
         // Build inline notification
         let text = '',
           eventClass = ''
-        if (msg.eventType === 'stream:update' && streamEventBody('update', msg)) {
+        if (msg.eventType === 'stream:update' && gameMove !== 'same' && streamEventBody('update', msg)) {
           if (!hermesToggles?.gameSwitch) return
           text = `[${channel}] \u25C6 ${streamEventBody('update', msg)}`
           eventClass = 'event-update'
@@ -1493,7 +1495,8 @@ async function init() {
         // The site's lights (game switch, went live, offline, raid, hype start): yellow on the
         // channel's tab(s), only when not viewing that channel (live tab and its matching channel
         // tab are equivalent — viewing either counts)
-        if (streamEventLightsTab(msg.eventType)) {
+        // (a game update lights it only when the game really moved from a known one, not on a first or a repeat)
+        if (streamEventLightsTab(msg.eventType) && (msg.eventType !== 'stream:update' || gameMove === 'switch')) {
           const viewingChannel =
             currentTab === 'live' ||
             config.channels.some((ch) => {
@@ -1676,11 +1679,12 @@ async function init() {
           })
         )
           return
+        const gameMove = noteStreamGame(msg)
 
         // Build inline notification
         let text = '',
           eventClass = ''
-        if (msg.eventType === 'stream:update' && streamEventBody('update', msg)) {
+        if (msg.eventType === 'stream:update' && gameMove !== 'same' && streamEventBody('update', msg)) {
           if (!hermesToggles?.gameSwitch) return
           text = `[${channel}] \u25C6 ${streamEventBody('update', msg)}`
           eventClass = 'event-follow event-update'
@@ -1771,7 +1775,7 @@ async function init() {
         pushActivityEvent(evt)
 
         // Yellow tab highlight only for game changes on the live channel, only when not viewing live
-        if (msg.eventType === 'stream:update' && currentTab !== 'live' && isLiveChannelMessage({ channel })) {
+        if (gameMove === 'switch' && currentTab !== 'live' && isLiveChannelMessage({ channel })) {
           litStreamTab(tabBarElement?.querySelector('[data-tab="live"]'))
         }
 

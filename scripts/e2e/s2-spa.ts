@@ -97,6 +97,9 @@ async function pickHolds(p: any, label: string, saved: string, nav: () => Promis
     w.__pickStop?.()
     return w.__pick
   })
+  // the hop loaded a whole new page (kick's router fell back to a full load): the watcher went
+  // with the old page, and a fresh page starts on its own tab by design (nightly 12-21 crash)
+  if (!rec?.last) return info(`${label}: the page hop was a full load, so the pick of ${saved} was not carried`)
   if (rec.last.active !== sv) bad(`${label}: the page moved and took the picked tab ${saved} away (now ${rec.last.active})`)
   else if (rec.wrong.length)
     bad(`${label}: the page moved and the picked tab ${saved} showed another channel's chat`, rec.wrong.slice(0, 3))

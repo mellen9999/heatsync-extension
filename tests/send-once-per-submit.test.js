@@ -969,10 +969,48 @@ describe('Enter', () => {
     const { handleInputKeydown } = new Function('scope', `with (scope) { ${KEYDOWN}\nreturn { handleInputKeydown } }`)(
       scope,
     )
-    handleInputKeydown({ target: {}, stopPropagation() {}, preventDefault() {}, shiftKey: false, ...ev })
+    handleInputKeydown({
+      target: {},
+      isTrusted: true,
+      stopPropagation() {},
+      preventDefault() {},
+      shiftKey: false,
+      ...ev,
+    })
     return sends
   }
   test('Enter sends', () => expect(press({ key: 'Enter' })).toBe(1))
+  // the registration is the seam: what the composer's keydown / the send button's click run before the handler
+  const wired = (re) => {
+    const m = re.exec(INPUT)
+    expect(m).not.toBeNull()
+    return m[1]
+  }
+  test('an Enter a page script dispatched is not a send, a real one is', () => {
+    let sends = 0
+    const gate = new Function(
+      'handleInputKeydown',
+      `return ${wired(/input\.addEventListener\('keydown', (\(e\) => [^\n]*?)\) \/\//)}`,
+    )
+    const onKeydown = gate((e) => e.key === 'Enter' && sends++)
+    onKeydown({ key: 'Enter', isTrusted: false })
+    onKeydown({ key: 'Enter' })
+    expect(sends).toBe(0)
+    onKeydown({ key: 'Enter', isTrusted: true })
+    expect(sends).toBe(1)
+  })
+  test('the send button sends on a real press, not on a click a page script made', () => {
+    let sends = 0
+    const onClick = new Function(
+      'sendMessage',
+      `return ${wired(/sendBtn\?\.addEventListener\('click', (\(e\) => [^\n]*?)\) \/\//)}`,
+    )(() => sends++)
+    onClick({ isTrusted: false })
+    onClick({})
+    expect(sends).toBe(0)
+    onClick({ isTrusted: true })
+    expect(sends).toBe(1)
+  })
   test('Enter that commits an IME candidate is not a send', () => {
     expect(press({ key: 'Enter', isComposing: true })).toBe(0)
     expect(press({ key: 'Enter', keyCode: 229 })).toBe(0)

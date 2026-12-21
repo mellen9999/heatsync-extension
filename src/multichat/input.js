@@ -1425,7 +1425,7 @@ function initInput() {
     }
   }
 
-  input.addEventListener('keydown', handleInputKeydown)
+  input.addEventListener('keydown', (e) => e.isTrusted && handleInputKeydown(e)) // a keydown a page script made never drives the composer
   input.addEventListener('input', (e) => {
     handleInputChange(e)
     // a finished modifier word beside a chip is that chip's now, not when the
@@ -1553,7 +1553,7 @@ function initInput() {
       { signal: mcSignal },
     )
   }
-  sendBtn?.addEventListener('click', sendMessage)
+  sendBtn?.addEventListener('click', (e) => e.isTrusted && sendMessage(e)) // a click a page script made never sends
 
   // Set up drag-drop handlers for media upload
   setupMediaDropHandlers()

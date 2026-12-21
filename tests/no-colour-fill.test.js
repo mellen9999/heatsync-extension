@@ -25,6 +25,10 @@ const COLORED_HEX = /^#(ff0000|00ff00|ffff00|8888ff|ff00ff|00ffff|ff8700|c8a8ff|
 /** [pattern on the group text, reason] */
 const EXEMPT = [
   [/var\(--hs-sel\)/, 'the cyan keyboard cursor: cyan bg + black text is the cursor convention (high contrast)'],
+  [
+    /background:\s*var\(--hs-plat-[a-z]+\);\s*border:\s*1px solid var\(--hs-plat-[a-z]+\);\s*color:\s*var\(--hs-bg\)/,
+    "the emote tooltip's provider label: a solid plate in the provider's colour with black text (mellen, 12-21; measured by tests/emote-source-label-fill.test.js)",
+  ],
 ]
 const SKIP =
   /multichat-core|multichat-twitch|emoji-data|20-card|paint-|scene-spec|fill-layers|glyph-mask|animation-phase|plus-tenure|cosmetics\.js|paints\.js|_locales/
@@ -79,6 +83,6 @@ describe('no colour fill behind text', () => {
   })
 
   test('the exempt list is explicit', () => {
-    expect(EXEMPT.length).toBe(1)
+    expect(EXEMPT.length).toBe(2)
   })
 })

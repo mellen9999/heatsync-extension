@@ -5238,6 +5238,30 @@
       }
     }
   },
+  "mc_tip_src_global": {
+    "message": "$SRC$ καθολικό",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_channel": {
+    "message": "$SRC$ κανάλι",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_sub": {
+    "message": "$SRC$ συνδρομή",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · αφαιρέθηκε από @$ACTOR$",
     "placeholders": {

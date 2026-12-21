@@ -65,6 +65,7 @@ const FILES = [
   ['shared/emote-mark.vectors.json', 'shared/emote-mark.vectors.json'],
   ['shared/emote-mods.vectors.json', 'shared/emote-mods.vectors.json'],
   ['shared/emote-only.ts', 'shared/emote-only.ts'],
+  ['shared/emote-source-label.ts', 'shared/emote-source-label.ts'],
   ['shared/emote-only.vectors.json', 'shared/emote-only.vectors.json'],
   ['shared/filter-rules.vectors.json', 'shared/filter-rules.vectors.json'],
   ['shared/user-regex.ts', 'shared/user-regex.ts'],

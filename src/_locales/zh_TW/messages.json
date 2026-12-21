@@ -5238,6 +5238,30 @@
       }
     }
   },
+  "mc_tip_src_global": {
+    "message": "$SRC$ 全域",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_channel": {
+    "message": "$SRC$ 頻道",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_sub": {
+    "message": "$SRC$ 訂閱",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · 被 @$ACTOR$ 移除",
     "placeholders": {

@@ -5238,6 +5238,30 @@
       }
     }
   },
+  "mc_tip_src_global": {
+    "message": "$SRC$ ทั่วไป",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_channel": {
+    "message": "$SRC$ ช่อง",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_sub": {
+    "message": "$SRC$ สมาชิก",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · ลบโดย @$ACTOR$",
     "placeholders": {

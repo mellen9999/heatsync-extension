@@ -19,12 +19,12 @@ export function emoteLawSource(root) {
   }
   // the law, the one ranking helper its callers need beside it (people in Tab are bucketed exactly
   // like emote names), the usage record's arithmetic (emote-usage.ts), the picker tile's mark
-  // (emote-mark.ts) and the big-emote-line rule (emote-only.ts: emoteOnly, BIG_MAX, BIG_SCALE), as one
-  // namespace
+  // (emote-mark.ts), the big-emote-line rule (emote-only.ts: emoteOnly, BIG_MAX, BIG_SCALE) and the hover
+  // card's provider words (emote-source-label.ts: emoteSourceLabel), as one namespace
   const out = buildSync({
     stdin: {
       contents:
-        "export * from './emote-law.ts'\nexport { matchBucket } from './emote-rank.ts'\nexport * from './emote-seasons.ts'\nexport * from './emote-usage.ts'\nexport * from './emote-mark.ts'\nexport * from './emote-only.ts'\n",
+        "export * from './emote-law.ts'\nexport { matchBucket } from './emote-rank.ts'\nexport * from './emote-seasons.ts'\nexport * from './emote-usage.ts'\nexport * from './emote-mark.ts'\nexport * from './emote-only.ts'\nexport * from './emote-source-label.ts'\n",
       resolveDir: join(root, 'shared'),
       loader: 'ts',
     },

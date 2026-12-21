@@ -664,16 +664,22 @@
     #hs-emote-tooltip .tooltip-source.unadded,
     #hs-emote-tooltip .tooltip-source.global,
     #hs-emote-tooltip .tooltip-source.channel { background: var(--hs-fg); color: var(--hs-bg); }
-    #hs-emote-tooltip .tooltip-source.sub { background: var(--hs-bg); border: 1px solid var(--hs-plat-twitch); color: var(--hs-plat-twitch); }
+    #hs-emote-tooltip .tooltip-source.sub { background: var(--hs-plat-twitch); border: 1px solid var(--hs-plat-twitch); color: var(--hs-bg); }
     #hs-emote-tooltip .tooltip-source.blocked { background: var(--hs-bg); border: 1px solid var(--hs-danger); color: var(--hs-danger); }
-    /* Per-provider source label colors (override .global/.channel) */
-    #hs-emote-tooltip .tooltip-source.src-7tv { background: var(--hs-bg); border: 1px solid var(--hs-cyan); color: var(--hs-cyan); }
-    #hs-emote-tooltip .tooltip-source.src-bttv { background: var(--hs-bg); border: 1px solid var(--hs-red); color: var(--hs-red); }
-    #hs-emote-tooltip .tooltip-source.src-ffz { background: var(--hs-fg); color: var(--hs-bg); }
-    #hs-emote-tooltip .tooltip-source.src-twitch { background: var(--hs-bg); border: 1px solid var(--hs-plat-twitch); color: var(--hs-plat-twitch); }
-    #hs-emote-tooltip .tooltip-source.src-kick { background: var(--hs-bg); border: 1px solid var(--hs-plat-kick); color: var(--hs-plat-kick); }
+    /* Per-provider source labels (override .global/.channel): a SOLID plate in the provider's colour with
+       black text (4.5:1 or better on every one; tests/emote-source-label-fill.test.js holds it), square.
+       The 1px border is the plate's own colour, so the label is the box the outlined one was and the
+       tooltip never changes size. Palette colours, plus the two brand tokens (--hs-plat-hs, --hs-plat-twitch);
+       youtube is plain white (its red is its trade dress, and red is bttv's), emoji is yellow. */
     #hs-emote-tooltip .tooltip-source.src-heatsync,
-    #hs-emote-tooltip .tooltip-source.src-hs { background: var(--hs-bg); border: 1px solid var(--hs-plat-hs); color: var(--hs-plat-hs); }
+    #hs-emote-tooltip .tooltip-source.src-hs { background: var(--hs-plat-hs); border: 1px solid var(--hs-plat-hs); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-twitch { background: var(--hs-plat-twitch); border: 1px solid var(--hs-plat-twitch); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-7tv { background: var(--hs-cyan); border: 1px solid var(--hs-cyan); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-bttv { background: var(--hs-red); border: 1px solid var(--hs-red); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-ffz { background: var(--hs-blue); border: 1px solid var(--hs-blue); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-kick { background: var(--hs-plat-kick); border: 1px solid var(--hs-plat-kick); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-youtube { background: var(--hs-plat-youtube); border: 1px solid var(--hs-plat-youtube); color: var(--hs-bg); }
+    #hs-emote-tooltip .tooltip-source.src-emoji { background: var(--hs-yellow); border: 1px solid var(--hs-yellow); color: var(--hs-bg); }
 
     /* Max z-index + showLinkTooltip re-appends to body — beats reply-stack overlay. */
     #hs-link-tooltip {

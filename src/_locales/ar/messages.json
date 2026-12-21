@@ -5238,6 +5238,30 @@
       }
     }
   },
+  "mc_tip_src_global": {
+    "message": "$SRC$ عام",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_channel": {
+    "message": "$SRC$ قناة",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_sub": {
+    "message": "$SRC$ اشتراك",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · أزاله @$ACTOR$",
     "placeholders": {

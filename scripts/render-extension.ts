@@ -27,6 +27,7 @@ import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { badgeTipCheck } from './render/badge-tip'
+import { emoteTipLabelsCheck } from './render/emote-tip-labels'
 import { browseCardsCheck } from './render/browse-cards'
 import { composerAndPickerCheck } from './render/composer'
 import { composerChipCheck } from './render/composer-chip'
@@ -142,6 +143,7 @@ try {
   await section('kickModCheck', () => kickModCheck())
   await section('modHoverCheck', () => modHoverCheck())
   await section('badgeTipCheck', () => badgeTipCheck())
+  await section('emoteTipLabelsCheck', () => emoteTipLabelsCheck())
   // a setting's explanation for a finger: a tap on the dotted label opens it in the row, a mouse still hovers
   await section('settingsLabelTipCheck', () => settingsLabelTipCheck())
   await section('youtubeSendCheck', () => youtubeSendCheck())

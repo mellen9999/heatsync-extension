@@ -5238,6 +5238,30 @@
       }
     }
   },
+  "mc_tip_src_global": {
+    "message": "$SRC$ גלובלי",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_channel": {
+    "message": "$SRC$ ערוץ",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_sub": {
+    "message": "$SRC$ מנוי",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · הוסר על ידי @$ACTOR$",
     "placeholders": {

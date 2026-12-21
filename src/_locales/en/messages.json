@@ -5257,6 +5257,33 @@
       }
     }
   },
+  "mc_tip_src_global": {
+    "message": "$SRC$ global",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    },
+    "description": "the hover label of an emote from a global set: $SRC$ = the provider (7tv, bttv, ffz, twitch, kick), kept as is"
+  },
+  "mc_tip_src_channel": {
+    "message": "$SRC$ channel",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    },
+    "description": "the hover label of an emote from a channel set: $SRC$ = the provider, kept as is"
+  },
+  "mc_tip_src_sub": {
+    "message": "$SRC$ sub",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    },
+    "description": "the hover label of a twitch subscriber emote: $SRC$ = the provider, kept as is"
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · removed by @$ACTOR$",
     "placeholders": {

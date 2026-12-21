@@ -137,13 +137,13 @@ describe('the answer is one plain line, and "reported" only when the site took i
     expect(toasts).toEqual([[t('mc_needs_account'), 'info']])
   })
 
-  test('signed out: every reason goes to the no-account door, no token, and the answer is the same line', async () => {
-    for (const reason of ['spam', 'harassment', 'csam', 'ncii', 'impersonation', 'doxxing', 'other']) {
+  test('signed out: csam and ncii go to the no-account door, no token, and the answer is the same line', async () => {
+    for (const reason of ['csam', 'ncii']) {
       const a = load({ auth: false })
       await a.feedReportSend('abc12', reason)
       expect(calls).toEqual([
         {
-          path: '/api/report/anon',
+          path: '/api/report/csam',
           method: 'POST',
           auth: false,
           body: { content_id: 'abc12', content_type: 'message', reason },
@@ -158,9 +158,22 @@ describe('the answer is one plain line, and "reported" only when the site took i
   test('signed out, a refusal is never "reported", and no login line either', async () => {
     const a = load({ auth: false })
     reply = () => ({ ok: false, status: 429, error: 'too many reports' })
-    await a.feedReportSend('abc12', 'doxxing')
+    await a.feedReportSend('abc12', 'ncii')
     expect(toasts).toEqual([['slow down, try again in a minute', 'error']])
     expect(a.feedReportItem(post(), 0, 0, false).label).toBe('report')
+  })
+
+  test("signed out, only the two reasons today's door takes are offered, and the others are never sent", async () => {
+    const a = load({ auth: false })
+    ctl = new AbortController()
+    a.initOwnedKeyups(ctl.signal)
+    a.feedReportMenu(post(), 10, 10, true)
+    await tick()
+    expect(labels()).toEqual(['csam', 'ncii'])
+    for (const reason of ['spam', 'harassment', 'impersonation', 'doxxing', 'other'])
+      await a.feedReportSend('abc12', reason)
+    expect(calls).toEqual([])
+    expect(toasts).toEqual([])
   })
 
   test('before the sign-in state is known the row is not offered', () => {

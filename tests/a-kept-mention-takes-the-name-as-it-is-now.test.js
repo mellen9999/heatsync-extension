@@ -24,10 +24,17 @@ function sliceFn(name) {
 
 let P
 let doc
+// every global this file sets, put back as it was (absent stays absent), so a leaked document does not
+// change what other files see when the suite runs in one process
+const saved = new Map()
+const setGlobal = (k, v) => {
+  if (!saved.has(k)) saved.set(k, Object.hasOwn(globalThis, k) ? { v: globalThis[k] } : null)
+  globalThis[k] = v
+}
 beforeEach(async () => {
   const win = new Window()
   doc = win.document
-  Object.assign(globalThis, {
+  for (const [k, v] of Object.entries({
     document: doc,
     window: win,
     escapeHtml,
@@ -42,10 +49,16 @@ beforeEach(async () => {
     paintPhaseNow: PS.paintPhaseNow,
     cleanup: { setTimeout: () => 0, setPageTimeout: () => 0, raf: () => 0 },
     log: () => {},
-  })
+  }))
+    setGlobal(k, v)
   P = await import('../src/multichat/paints.js')
 })
 afterEach(() => {
+  for (const [k, was] of saved) {
+    if (was) globalThis[k] = was.v
+    else delete globalThis[k]
+  }
+  saved.clear()
   for (const g of Object.keys(globalThis)) if (g.startsWith('__hs')) delete globalThis[g]
 })
 

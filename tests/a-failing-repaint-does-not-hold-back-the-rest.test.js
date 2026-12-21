@@ -30,34 +30,19 @@ function sliceFn(src, name) {
 
 let P
 let doc
-const GLOBALS = [
-  'document',
-  'window',
-  'escapeHtml',
-  'UNDERLAY_NAME_MIN_LUM',
-  'CONTRAST_EPS',
-  'compilePaintCss',
-  'hashPaintSpec',
-  'paintNeedsSpans',
-  'paintMarkupMode',
-  'paintNameHtmlFor',
-  'NAME_BOX_CLASS',
-  'paintPhaseNow',
-  'cleanup',
-  'safeSendMessage',
-  'hsBadgeCache',
-  'setHsBadgeEntry',
-  'updateHsPaintsInPlace',
-  'applyHsPlusTenureToVisible',
-  'updateHsColorsInPlace',
-  'hsMarksRepaint',
-  'log',
-]
+
+// every global this file sets, put back as it was (absent stays absent): a leaked document or a key left
+// holding undefined changes what other files see when the suite runs in one process
+const saved = new Map()
+const setGlobal = (k, v) => {
+  if (!saved.has(k)) saved.set(k, Object.hasOwn(globalThis, k) ? { v: globalThis[k] } : null)
+  globalThis[k] = v
+}
 
 beforeEach(async () => {
   const win = new Window()
   doc = win.document
-  Object.assign(globalThis, {
+  for (const [k, v] of Object.entries({
     document: doc,
     window: win,
     escapeHtml,
@@ -72,11 +57,16 @@ beforeEach(async () => {
     paintPhaseNow: PS.paintPhaseNow,
     cleanup: { setTimeout: () => 0, setPageTimeout: () => 0, raf: () => 0 },
     log: () => {},
-  })
+  }))
+    setGlobal(k, v)
   P = await import('../src/multichat/paints.js')
 })
 afterEach(() => {
-  for (const g of GLOBALS) globalThis[g] = undefined
+  for (const [k, was] of saved) {
+    if (was) globalThis[k] = was.v
+    else delete globalThis[k]
+  }
+  saved.clear()
 })
 
 function row(uid, name) {
@@ -161,19 +151,19 @@ describe('updateHsPaintsInPlace', () => {
 
 describe('flushHsPaintBatch', () => {
   test('a failing plus or badge step does not stop the paints being cached and drawn', async () => {
-    globalThis.hsBadgeCache = new Map()
-    globalThis.setHsBadgeEntry = () => {}
-    globalThis.safeSendMessage = async () => ({
+    setGlobal('hsBadgeCache', new Map())
+    setGlobal('setHsBadgeEntry', () => {})
+    setGlobal('safeSendMessage', async () => ({
       paints: { 'u-flush': SPEC },
       colors: {},
       plus: { 'u-flush': '2026-08-13T01:58:02.000Z' },
       badges: {},
-    })
-    globalThis.applyHsPlusTenureToVisible = () => {
+    }))
+    setGlobal('applyHsPlusTenureToVisible', () => {
       throw new Error('plus step failed')
-    }
+    })
     const drawn = []
-    globalThis.updateHsPaintsInPlace = (ids) => drawn.push(...ids)
+    setGlobal('updateHsPaintsInPlace', (ids) => drawn.push(...ids))
     P.queuePaintLookup('u-flush')
     await P._flushHsPaintBatchForTests()
     expect(P.hasResolvedHsPaint('u-flush')).toBe(true)

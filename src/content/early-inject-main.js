@@ -649,11 +649,19 @@
           variables: req.variables || {},
         }
 
-    // Support batched operations
+    // Support batched operations. Each operation sends only its OWN captured hash: borrowing the top-level
+    // operation's hash for one without its own would let an allowed name carry another operation's hash.
+    if (req.batch?.some((op) => !gql.hashes[op?.operation])) {
+      window.postMessage(
+        { type: 'heatsync-gql-response', id: req.id, error: 'no hash for a batched operation' },
+        location.origin,
+      )
+      return
+    }
     const payload = req.batch
       ? req.batch.map((op) => ({
           operationName: op.operation,
-          extensions: { persistedQuery: { version: 1, sha256Hash: gql.hashes[op.operation] || hash } },
+          extensions: { persistedQuery: { version: 1, sha256Hash: gql.hashes[op.operation] } },
           variables: op.variables || {},
         }))
       : body
@@ -1052,7 +1060,11 @@
       // Reads (points/context) stay unlimited so legit channel-load bursts never
       // throttle; everything else mutates and spends the user's token.
       const GQL_READ_OPS = new Set(['CommunityPointsContext', 'ChannelPointsContext'])
-      const gqlOps = req.batch ? req.batch.map((o) => o?.operation) : [req.operation]
+      // Every operation the request names is checked: each batch entry AND the top-level one (its hash
+      // is the fallback and the queue key), so a batch cannot carry a name the single form would refuse.
+      const gqlOps = req.batch
+        ? [...req.batch.map((o) => o?.operation), ...(req.operation === undefined ? [] : [req.operation])]
+        : [req.operation]
       if (!gqlOps.length || !gqlOps.every((op) => ALLOWED_GQL_OPS.includes(op))) {
         log(`heatsync-gql-request: operation not allowed — ${gqlOps.join(',')}`)
         window.postMessage(

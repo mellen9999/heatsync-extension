@@ -47,5 +47,10 @@
     "playwright-core": "1.65.1",
     "typescript": "^6.0.3",
     "web-ext": "10.4.0"
+  },
+  "overrides": {
+    "adm-zip": "0.6.1",
+    "image-size": "2.4.0",
+    "shell-quote": "1.12.0"
   }
 }

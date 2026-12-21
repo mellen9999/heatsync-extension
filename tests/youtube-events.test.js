@@ -138,7 +138,7 @@ function cut(name) {
 }
 
 function rig(toggles = { ytGiftMemberships: true, poll: true }) {
-  const out = { live: [], replay: [], activity: [] }
+  const out = { live: [], replay: [], activity: [], lit: [] }
   const scope = {
     window: {},
     hermesToggles: toggles,
@@ -151,13 +151,35 @@ function rig(toggles = { ytGiftMemberships: true, poll: true }) {
     pushActivityEvent: (e) => out.activity.push(e),
     currentTab: 'x',
     ytTabOf: () => 'tab',
-    litStreamTab: () => {},
+    litStreamTab: (t) => out.lit.push(t),
     tabBarElement: null,
   }
   const names = Object.keys(scope)
   const make = (name) => new Function(...names, `${cut(name)}\nreturn ${name}`)(...names.map((n) => scope[n]))
   return { out, event: make('dispatchYtStreamEvent'), notice: make('dispatchYtNotice') }
 }
+
+// a youtube money event is a row, never a yellow tab: yellow is the stream-event light (game switch, went live,
+// offline, raid, hype start), and a twitch sub, gift or cheer never lights one either
+test('a superchat, sticker, membership, gift and jewel gift on a background tab leave the tab unlit, the row still draws', () => {
+  const { out, event } = rig({
+    ytSuperchat: true,
+    ytSupersticker: true,
+    ytMembership: true,
+    ytMilestone: true,
+    ytGiftMemberships: true,
+  })
+  const kinds = [
+    { msgType: 'superchat', amount: '$5', id: 's1' },
+    { msgType: 'supersticker', amount: '$2', id: 's2' },
+    { msgType: 'membership', systemMsg: 'New member', id: 'm1' },
+    { msgType: 'giftpurchase', systemMsg: 'zed gifted 5 memberships', id: 'p1' },
+    { msgType: 'gift', systemMsg: 'zed sent Treat', id: 'g1' },
+  ]
+  for (const k of kinds) event('tab1', { user: 'zed', time: 5, ...k })
+  expect(out.live).toHaveLength(kinds.length)
+  expect(out.lit).toHaveLength(0)
+})
 
 test('a jewel gift draws as an event banner naming the sender and what they sent', () => {
   const { out, event } = rig()

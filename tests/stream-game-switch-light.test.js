@@ -94,6 +94,20 @@ describe('youtube leg', () => {
   })
 })
 
+describe('the light itself', () => {
+  test('a real game switch lights the tab, a youtube superchat path never calls the light', () => {
+    const { noteStreamGame, litStreamTab } = new Function(
+      `let streamEventTabHighlight = true; ${ml('stream-tab-light.js')}; return { noteStreamGame, litStreamTab }`,
+    )()
+    const cls = new Set()
+    const tab = { classList: { add: (c) => cls.add(c) } }
+    noteStreamGame(upd({ game: 'Chess', prevGame: 'Go' }))
+    if (noteStreamGame(upd({ game: 'Go', prevGame: 'Chess' })) === 'switch') litStreamTab(tab)
+    expect([...cls]).toEqual(['has-stream-event'])
+    expect(ml('social.js')).not.toContain('litStreamTab')
+  })
+})
+
 describe('wiring', () => {
   const main = ml('main.js')
   test('both stream-event listeners ask first, then build the "switched to" row only on a move', () => {

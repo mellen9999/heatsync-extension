@@ -876,13 +876,6 @@ function dispatchYtStreamEvent(targetChannelId, msg) {
     enqueueYtForPacing(targetChannelId, evt)
   }
   pushActivityEvent(evt)
-
-  // Yellow tab highlight, mirroring the Twitch stream-event dispatchers.
-  // enqueueYtForPacing/ingestReplayYtMsg already fire the generic 'has-new'
-  // dot via updateTabIndicator on a non-active tab; this adds the
-  // banner-specific highlight alongside it.
-  const tabId = targetChannelId === '__live_yt_auto__' ? 'live' : ytTabOf(targetChannelId)
-  if (currentTab !== tabId) litStreamTab(tabBarElement?.querySelector(`[data-tab="${tabId}"]`))
 }
 
 // A youtube poll or a room mode change ("Slow mode is on", "Members-only mode is on"): youtube's own words as a

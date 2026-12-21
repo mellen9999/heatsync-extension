@@ -87,7 +87,10 @@ describe('the pane is what the gate listens to', () => {
   })
 
   test('the gate stays out of every mode but always', () => {
-    expect(fn('noteHsEmoteRowsAdded', SPRITE)).toContain("emoteAnimationMode !== 'always'")
+    const body = fn('noteHsEmoteRowsAdded', SPRITE)
+    expect(body).toContain("const always = emoteAnimationMode === 'always'")
+    // a row added in any other mode is not news; a block still takes its strip off (a no-op when there is none)
+    expect(body).toContain('if (!always) continue')
   })
 })
 

@@ -74,6 +74,8 @@ function identity(m) {
       return ''
     },
     mcCosmeticsNeedLookup: () => false,
+    // the row asks for its chatter's paint itself (buildMessageDiv); the stub is the dependency the carved block now has
+    queuePaintLookup: () => {},
     escapeHtml: (s) => String(s),
     sanitizeColor: (c) => c,
   }

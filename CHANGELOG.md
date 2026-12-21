@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.221] — 2026-12-21
+
+### added
+- **posts from people you follow, and your own, show as [OP] and [RE] rows in your chat tabs**, each with its own switch that follows your heatsync account on every app. a reply on one of those rows starts /re on that post's thread.
+
+### fixed
+- **a pop-out window or a bar slid off the screen** no longer fills the error log with a refused size — kick's pop-out and youtube's hidden masthead.
+
 ## [1.7.220] — 2026-12-20
 
 ### added

@@ -167,12 +167,17 @@ jobs:
           # on AMO and signs server-side regardless. Fall back to downloading the
           # signed file for this exact version instead of failing the release.
           # Same fallback covers a retry whose earlier attempt did land.
+          # web-ext is a locked devDependency (bun.lock hashes its whole tree): run it from
+          # node_modules, never fetch a tool while the AMO keys are in this step's environment.
+          # A missing binary would read as a failed sign and slip into the fallback below, so
+          # say it here, loudly.
+          [ -x node_modules/.bin/web-ext ] || { echo "::error::web-ext is not in node_modules: bun install --frozen-lockfile did not provide it"; exit 1; }
           for attempt in 1 2 3; do
             if ! wait_for_amo; then
               echo "::warning::amo unhealthy for 10min (attempt ${attempt}/3)"
               continue
             fi
-            if bunx web-ext@10.4.0 sign \
+            if node_modules/.bin/web-ext sign \
               --source-dir dist/firefox \
               --channel unlisted \
               --api-key "$AMO_JWT_ISSUER" \

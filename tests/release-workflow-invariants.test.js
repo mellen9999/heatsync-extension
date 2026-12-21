@@ -31,7 +31,7 @@ describe('the release survives an AMO outage', () => {
   test('the release is created before anything touches mozilla', () => {
     // Anchor on the command, not the word: the step's comment explains the
     // v1.7.62 failure and mentions `gh release create` well above the call.
-    expect(at('gh release create "$TAG"')).toBeLessThan(at('web-ext@10.4.0 sign'))
+    expect(at('gh release create "$TAG"')).toBeLessThan(at('node_modules/.bin/web-ext sign'))
   })
 
   test('it is created as a prerelease', () => {
@@ -75,6 +75,29 @@ describe('the update channel is never pointed at a missing file', () => {
     // The prerelease stands, but the run must go red — a stranded release that
     // reports success is how this stops getting noticed.
     expect(YML).toMatch(/::error::no signed xpi produced[\s\S]{0,200}exit 1/)
+  })
+})
+
+describe('the signing tool is the one the lockfile pins', () => {
+  // the AMO key pair sits in the environment of the sign step, so whatever runs there
+  // must be the exact tree bun.lock hashes, never one resolved fresh at release time
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  const lock = readFileSync(new URL('../bun.lock', import.meta.url), 'utf8')
+
+  test('web-ext is an exact devDependency, locked with an integrity hash', () => {
+    expect(pkg.devDependencies['web-ext']).toMatch(/^\d+\.\d+\.\d+$/)
+    const v = pkg.devDependencies['web-ext']
+    expect(lock).toMatch(new RegExp(`"web-ext": \\["web-ext@${v.replaceAll('.', '\\.')}", "", \\{.*sha512-`))
+  })
+
+  test('the release runs it from node_modules and never fetches a tool', () => {
+    expect(YML).toContain('node_modules/.bin/web-ext sign')
+    expect(YML).not.toMatch(/bunx\s+(?!--no-install)/)
+    expect(YML).not.toMatch(/\bnpx\b/)
+    expect(YML).not.toMatch(/web-ext@/)
+    // the install that fills node_modules is the locked one
+    expect(YML).toContain('bun install --frozen-lockfile')
+    expect(at('bun install --frozen-lockfile')).toBeLessThan(at('node_modules/.bin/web-ext sign'))
   })
 })
 

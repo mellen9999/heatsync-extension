@@ -1402,7 +1402,7 @@
     "message": "привязать заново"
   },
   "mc_signed_out_notice": {
-    "message": "выход из heatsync — твои эмодзи скрыты"
+    "message": "выход из heatsync — твои эмодзи heatsync скрыты"
   },
   "mc_signed_out_action": {
     "message": "войти"

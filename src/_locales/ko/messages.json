@@ -1402,7 +1402,7 @@
     "message": "재연결"
   },
   "mc_signed_out_notice": {
-    "message": "heatsync에서 로그아웃됨 — 내 이모트가 숨겨져 있음"
+    "message": "heatsync에서 로그아웃됨 — 내 heatsync 이모트가 숨겨져 있음"
   },
   "mc_signed_out_action": {
     "message": "로그인"

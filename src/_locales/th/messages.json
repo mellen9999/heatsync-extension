@@ -1402,7 +1402,7 @@
     "message": "เชื่อมใหม่"
   },
   "mc_signed_out_notice": {
-    "message": "ออกจากระบบ heatsync แล้ว — อีโมตของคุณถูกซ่อน"
+    "message": "ออกจากระบบ heatsync แล้ว — อีโมต heatsync ของคุณถูกซ่อน"
   },
   "mc_signed_out_action": {
     "message": "เข้าสู่ระบบ"

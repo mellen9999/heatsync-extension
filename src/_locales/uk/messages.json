@@ -1402,7 +1402,7 @@
     "message": "підключити знову"
   },
   "mc_signed_out_notice": {
-    "message": "вихід із heatsync — твої емоції приховано"
+    "message": "вихід із heatsync — твої емоції heatsync приховано"
   },
   "mc_signed_out_action": {
     "message": "увійти"

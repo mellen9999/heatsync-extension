@@ -1402,7 +1402,7 @@
     "message": "połącz ponownie"
   },
   "mc_signed_out_notice": {
-    "message": "wylogowano z heatsync — twoje emotki są ukryte"
+    "message": "wylogowano z heatsync — twoje emotki heatsync są ukryte"
   },
   "mc_signed_out_action": {
     "message": "zaloguj"

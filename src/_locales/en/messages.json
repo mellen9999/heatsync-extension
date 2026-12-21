@@ -1403,7 +1403,7 @@
     "message": "relink"
   },
   "mc_signed_out_notice": {
-    "message": "signed out of heatsync — your own emotes are hidden"
+    "message": "signed out of heatsync — your heatsync emotes are hidden"
   },
   "mc_signed_out_action": {
     "message": "log in"

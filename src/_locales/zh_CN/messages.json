@@ -1402,7 +1402,7 @@
     "message": "重新绑定"
   },
   "mc_signed_out_notice": {
-    "message": "已退出 heatsync — 你的表情已隐藏"
+    "message": "已退出 heatsync — 你的 heatsync 表情已隐藏"
   },
   "mc_signed_out_action": {
     "message": "登录"

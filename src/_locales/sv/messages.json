@@ -1402,7 +1402,7 @@
     "message": "länka om"
   },
   "mc_signed_out_notice": {
-    "message": "utloggad från heatsync — dina egna emotes är dolda"
+    "message": "utloggad från heatsync — dina heatsync-emotes är dolda"
   },
   "mc_signed_out_action": {
     "message": "logga in"

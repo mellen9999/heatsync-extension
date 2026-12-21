@@ -1402,7 +1402,7 @@
     "message": "link igen"
   },
   "mc_signed_out_notice": {
-    "message": "logget ud af heatsync — dine egne emotes er skjult"
+    "message": "logget ud af heatsync — dine heatsync-emotes er skjult"
   },
   "mc_signed_out_action": {
     "message": "log ind"

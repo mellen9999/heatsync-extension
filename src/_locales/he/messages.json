@@ -1402,7 +1402,7 @@
     "message": "קשר מחדש"
   },
   "mc_signed_out_notice": {
-    "message": "התנתקת מ-heatsync — האימוטים שלך מוסתרים"
+    "message": "התנתקת מ-heatsync — אימוטי heatsync שלך מוסתרים"
   },
   "mc_signed_out_action": {
     "message": "התחברות"

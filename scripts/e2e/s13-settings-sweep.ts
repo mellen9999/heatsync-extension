@@ -123,6 +123,9 @@ async function sweep(host: string, url: string) {
     // E2E_S13_KEYS=flame,heatBars runs just those settings
     const keys = (process.env.E2E_S13_KEYS || '').split(',').filter(Boolean)
     const all = steps().filter((s) => !keys.length || keys.includes(s.key))
+    // one name for the sweep's pass and every fail inside it, so a change that tripped once and a rerun that
+    // held the whole sweep is forgiven (s14 does the same; 12-21 nightly)
+    const sweep = `${host}: all ${all.length} changes, nothing threw, the panel stayed and drew rows`
     info(`${host}: ${all.length} changes across ${new Set(all.map((s) => s.key)).size} settings`)
     const broke: string[] = []
     for (const s of all) {
@@ -177,11 +180,11 @@ async function sweep(host: string, url: string) {
       errBase = nowErr
       if (why.length) {
         broke.push(label)
-        bad(`${host} ${label}: ${why.join('; ')}`)
+        bad(`${host} ${label}: ${why.join('; ')}`, undefined, sweep)
         await shot(p, `s13-${host}-${s.key}`)
       }
     }
-    if (!broke.length) ok(`${host}: all ${all.length} changes, nothing threw, the panel stayed and drew rows`)
+    if (!broke.length) ok(sweep)
     // what the add-on logged, for the record (the per-change counts above judged it)
     if (errBase) {
       const last = await ext.evaluate(async () =>

@@ -32,7 +32,8 @@ export async function noteFfYtWall(
 export function excusedByYtWall(scenario: string, what: string, detail: unknown, ci: boolean): boolean {
   if (!ci || !walled.has(scenario)) return false
   const text = `${scenario} ${what} ${detail === undefined ? '' : JSON.stringify(detail)}`
-  return /youtube|google\.com\/sorry|solveSimpleChallenge/i.test(text)
+  // s9 names its youtube legs yt-live-x, yt-back-to-live: no "youtube" in them
+  return /youtube|\byt-|google\.com\/sorry|solveSimpleChallenge/i.test(text)
 }
 
 export const _forgetWalls = () => walled.clear()

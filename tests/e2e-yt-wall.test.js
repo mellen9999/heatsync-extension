@@ -22,6 +22,17 @@ test('a firefox leg that ended on the wall is marked, said once, and its youtube
   expect(excusedByYtWall(S, 'youtube aljazeeraenglish: recorder did not install', 'Error', true)).toBe(true)
 })
 
+test("s9's youtube legs are named yt-live-x, yt-back-to-live: they are youtube findings too (12-21: panel never mounted counted)", async () => {
+  const S9 = 's9 firefox spa chains'
+  await noteFfYtWall(S9, ff(WALL), () => {})
+  expect(excusedByYtWall(S9, 'ff yt-live-aljazeeraenglish: panel never mounted', undefined, true)).toBe(true)
+  expect(excusedByYtWall(S9, 'ff yt-back-to-live: chat did not flow in the panel within 45s', { rows: 0 }, true)).toBe(
+    true,
+  )
+  expect(excusedByYtWall(S9, 'ff kick-hop-ramee: panel never mounted', undefined, true)).toBe(false)
+  expect(excusedByYtWall(S9, 'ff tw-hop-hasanabi: chat did not flow', undefined, true)).toBe(false)
+})
+
 test('on a desk the wall still counts, and a twitch or kick finding in the same scenario always counts', async () => {
   await noteFfYtWall(S, ff(WALL), () => {})
   expect(excusedByYtWall(S, 'youtube x: chat never flowed on load', undefined, false)).toBe(false)

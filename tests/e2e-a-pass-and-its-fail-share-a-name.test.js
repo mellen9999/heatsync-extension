@@ -69,3 +69,20 @@ describe('a live-site pass and its fail share one name', () => {
     })
   }
 })
+
+// s14 names a fail by its change (`kick hs_emote_size=4: 1 new in hs_errors`) and passes once for the whole
+// sweep: the fails carry the sweep's name, or a one-off line in hs_errors counted red with a clean rerun
+test("s14's fails inside the sweep carry the sweep's name, and only a clean sweep passes it", () => {
+  const s14 = readFileSync(join(DIR, 's14-firefox-settings.ts'), 'utf8')
+  expect(s14).toContain('const sweep = `${name}: all ${all.length} changes')
+  expect(s14).toContain("${why.join('; ')}`, undefined, sweep)")
+  expect(s14).toContain('after their step was judged`, undefined, sweep)')
+  expect(s14).toContain('if (!broke.length && hsEnd <= hsBase) ok(sweep)')
+})
+
+test("s13's fails inside the sweep carry the sweep's name too", () => {
+  const s13 = readFileSync(join(DIR, 's13-settings-sweep.ts'), 'utf8')
+  expect(s13).toContain('const sweep = `${host}: all ${all.length} changes')
+  expect(s13).toContain("${why.join('; ')}`, undefined, sweep)")
+  expect(s13).toContain('if (!broke.length) ok(sweep)')
+})

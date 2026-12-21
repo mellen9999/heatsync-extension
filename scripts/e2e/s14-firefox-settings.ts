@@ -80,6 +80,10 @@ export async function s14FirefoxSettings() {
       const keys = (process.env.E2E_S14_KEYS || '').split(',').filter(Boolean)
       const all = steps().filter((s) => !keys.length || keys.includes(s.key))
       info(`${name}: ${all.length} changes`)
+      // one name for the sweep's pass and every fail inside it: a change that tripped once (a one-off line in
+      // hs_errors) and a rerun that held the whole sweep is forgiven; a fail named by its own change never met
+      // a pass of that name, so the rerun never counted as having held it (12-21 nightly)
+      const sweep = `${name}: all ${all.length} changes from the settings tab, nothing threw, the panel stayed and drew rows`
       let errBase = (await ff.addonErrors()).length
       let hsBase = await write('hs_e2e_probe', 'local', t0)
       const broke: string[] = []
@@ -104,7 +108,7 @@ export async function s14FirefoxSettings() {
         hsBase = hsNow
         if (why.length) {
           broke.push(label)
-          bad(`${name} ${label}: ${why.join('; ')}`)
+          bad(`${name} ${label}: ${why.join('; ')}`, undefined, sweep)
         }
       }
       // the stream's tab is hidden while the settings tab is in front, and firefox throttles a hidden
@@ -112,8 +116,8 @@ export async function s14FirefoxSettings() {
       // it was judged. Whatever arrived late is counted here
       await sleep(8000)
       const hsEnd = await write('hs_e2e_probe', 'local', Date.now())
-      if (hsEnd > hsBase) bad(`${name}: ${hsEnd - hsBase} error(s) reached hs_errors after their step was judged`)
-      if (!broke.length) ok(`${name}: all ${all.length} changes from the settings tab, nothing threw, the panel stayed and drew rows`)
+      if (hsEnd > hsBase) bad(`${name}: ${hsEnd - hsBase} error(s) reached hs_errors after their step was judged`, undefined, sweep)
+      if (!broke.length && hsEnd <= hsBase) ok(sweep)
       if (!(await rowsFlow(p, 90_000))) bad(`${name}: chat stopped after the sweep`, await panel(p))
       else ok(`${name}: chat still flows after the sweep`, `${name}: chat stopped after the sweep`)
       const ring = await ringSince(p, t0)

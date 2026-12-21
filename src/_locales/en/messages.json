@@ -949,6 +949,10 @@
   "mc_feed_delete_failed": {
     "message": "couldn’t delete — try again"
   },
+  "mc_post_device_key": {
+    "message": "you can edit or delete that post from this device only. a wiped browser or a new device can't",
+    "description": "toast, once per device after the first post made with no account (and when a delete from another device is refused): only the device that posted can edit or delete it"
+  },
   "mc_emote_blocked": {
     "message": "blocked (click to unblock)"
   },

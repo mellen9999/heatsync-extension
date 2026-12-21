@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "kunde inte radera — försök igen"
   },
+  "mc_post_device_key": {
+    "message": "du kan bara redigera eller radera det inlägget från den här enheten. en tömd webbläsare eller en ny enhet kan inte"
+  },
   "mc_emote_blocked": {
     "message": "blockerad (klicka för att avblockera)"
   },

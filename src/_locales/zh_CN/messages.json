@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "删除失败 — 请重试"
   },
+  "mc_post_device_key": {
+    "message": "只有这台设备能编辑或删除那条帖子。清空浏览器或换新设备就不行了"
+  },
   "mc_emote_blocked": {
     "message": "已屏蔽 (点击解除)"
   },

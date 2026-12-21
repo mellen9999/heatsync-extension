@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "silinemedi — tekrar dene"
   },
+  "mc_post_device_key": {
+    "message": "o gönderiyi yalnızca bu cihazdan düzenleyebilir veya silebilirsin. temizlenmiş bir tarayıcı ya da yeni bir cihaz yapamaz"
+  },
   "mc_emote_blocked": {
     "message": "engellendi (kaldırmak için tıkla)"
   },

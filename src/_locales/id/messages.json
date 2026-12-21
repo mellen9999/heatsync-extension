@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "gagal menghapus — coba lagi"
   },
+  "mc_post_device_key": {
+    "message": "kamu hanya bisa mengedit atau menghapus kiriman itu dari perangkat ini. browser yang dibersihkan atau perangkat baru tidak bisa"
+  },
   "mc_emote_blocked": {
     "message": "diblokir (klik untuk buka blokir)"
   },

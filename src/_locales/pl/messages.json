@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "nie udało się usunąć — spróbuj ponownie"
   },
+  "mc_post_device_key": {
+    "message": "ten wpis możesz edytować lub usunąć tylko z tego urządzenia. wyczyszczona przeglądarka albo nowe urządzenie nie może"
+  },
   "mc_emote_blocked": {
     "message": "zablokowane (kliknij aby odblokować)"
   },

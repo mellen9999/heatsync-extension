@@ -1212,6 +1212,7 @@ mc_poll_ended	1a30bf3b	5562c8b6
 mc_poll_new	bc6f6ed5	a5a800ba
 mc_poll_optional	49c5d8f9	100af23f
 mc_poll_question	0e0da1f4	396f7fbd
+mc_post_device_key	74256f12	56a0bada
 mc_pred_cancel_form	066e9c1b	8c93daf8
 mc_pred_cancel_refund	f7e62750	04ee3034
 mc_pred_create	8a733fa6	15326e01

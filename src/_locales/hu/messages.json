@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "nem sikerült törölni — próbáld újra"
   },
+  "mc_post_device_key": {
+    "message": "ezt a bejegyzést csak erről az eszközről szerkesztheted vagy törölheted. a kiürített böngésző vagy egy új eszköz nem tudja"
+  },
   "mc_emote_blocked": {
     "message": "letiltva (kattints a feloldáshoz)"
   },

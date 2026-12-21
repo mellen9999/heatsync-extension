@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "nepodarilo sa odstrániť — skús znova"
   },
+  "mc_post_device_key": {
+    "message": "tento príspevok môžeš upraviť alebo zmazať len z tohto zariadenia. vymazaný prehliadač alebo nové zariadenie to nedokáže"
+  },
   "mc_emote_blocked": {
     "message": "zablokované (klikni pre odblokovanie)"
   },

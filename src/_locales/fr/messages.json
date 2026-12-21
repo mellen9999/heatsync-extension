@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "suppression impossible — réessaie"
   },
+  "mc_post_device_key": {
+    "message": "tu ne peux modifier ou supprimer ce post que depuis cet appareil. un navigateur vidé ou un nouvel appareil ne peut pas"
+  },
   "mc_emote_blocked": {
     "message": "bloqué (cliquer pour débloquer)"
   },

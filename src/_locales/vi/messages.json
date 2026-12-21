@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "không xóa được — thử lại nhé"
   },
+  "mc_post_device_key": {
+    "message": "bạn chỉ sửa hoặc xóa bài đó được từ thiết bị này. trình duyệt đã xóa sạch hay thiết bị mới thì không được"
+  },
   "mc_emote_blocked": {
     "message": "đã chặn (bấm để bỏ chặn)"
   },

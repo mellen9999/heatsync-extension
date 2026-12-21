@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "hindi nabura — subukan ulit"
   },
+  "mc_post_device_key": {
+    "message": "sa device na ito mo lang maie-edit o made-delete ang post na iyon. hindi kaya ng nilinis na browser o bagong device"
+  },
   "mc_emote_blocked": {
     "message": "naka-block (i-click para i-unblock)"
   },

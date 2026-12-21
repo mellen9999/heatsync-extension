@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "verwijderen mislukt — probeer opnieuw"
   },
+  "mc_post_device_key": {
+    "message": "je kunt die post alleen vanaf dit apparaat bewerken of verwijderen. een gewiste browser of een nieuw apparaat kan dat niet"
+  },
   "mc_emote_blocked": {
     "message": "geblokkeerd (klik om te deblokkeren)"
   },

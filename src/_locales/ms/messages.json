@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "tak dapat padam — cuba lagi"
   },
+  "mc_post_device_key": {
+    "message": "kamu hanya boleh edit atau padam siaran itu dari peranti ini. pelayar yang dikosongkan atau peranti baharu tidak boleh"
+  },
   "mc_emote_blocked": {
     "message": "disekat (klik untuk buka)"
   },

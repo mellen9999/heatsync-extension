@@ -1073,6 +1073,7 @@ const MULTICHAT_MODULES = [
   'polled-tab.js',
   'auth-state.js',
   'local-follows.js',
+  'post-tickets.js',
   'social.js',
   'feed-live-frames.js',
   'whispers.js',

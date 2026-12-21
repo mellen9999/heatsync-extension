@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "nu s-a putut șterge — încearcă din nou"
   },
+  "mc_post_device_key": {
+    "message": "poți edita sau șterge postarea doar de pe acest dispozitiv. un browser golit sau un dispozitiv nou nu poate"
+  },
   "mc_emote_blocked": {
     "message": "blocat (apasă pentru a debloca)"
   },

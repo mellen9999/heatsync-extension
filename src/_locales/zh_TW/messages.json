@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "刪除失敗 — 請重試"
   },
+  "mc_post_device_key": {
+    "message": "只有這台裝置能編輯或刪除那則貼文。清空瀏覽器或換新裝置就不行了"
+  },
   "mc_emote_blocked": {
     "message": "已封鎖(點擊解除)"
   },

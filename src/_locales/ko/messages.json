@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "삭제 실패 — 다시 시도해"
   },
+  "mc_post_device_key": {
+    "message": "그 글은 이 기기에서만 수정하거나 삭제할 수 있어. 브라우저를 비우거나 새 기기에서는 못 해"
+  },
   "mc_emote_blocked": {
     "message": "차단됨 (클릭하여 해제)"
   },

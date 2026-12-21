@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "não foi possível apagar — tente de novo"
   },
+  "mc_post_device_key": {
+    "message": "você só pode editar ou apagar esse post deste aparelho. um navegador limpo ou um aparelho novo não pode"
+  },
   "mc_emote_blocked": {
     "message": "bloqueado (clique para desbloquear)"
   },

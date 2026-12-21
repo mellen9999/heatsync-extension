@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "kunne ikke slette — prøv igjen"
   },
+  "mc_post_device_key": {
+    "message": "du kan bare redigere eller slette det innlegget fra denne enheten. en tømt nettleser eller en ny enhet kan ikke"
+  },
   "mc_emote_blocked": {
     "message": "blokkert (klikk for å fjerne blokkering)"
   },

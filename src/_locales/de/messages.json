@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "löschen fehlgeschlagen — versuch's nochmal"
   },
+  "mc_post_device_key": {
+    "message": "du kannst den post nur von diesem gerät aus bearbeiten oder löschen. ein geleerter browser oder ein neues gerät kann das nicht"
+  },
   "mc_emote_blocked": {
     "message": "blockiert (klicken zum Entsperren)"
   },

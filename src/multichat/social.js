@@ -489,6 +489,8 @@ async function loadHsUsername() {
   }
 }
 function isOwnFeedPost(m) {
+  // a post made with no account is this browser's when it holds the post's owner ticket (post-tickets.js)
+  if (hsPostTicket(m?.base36_id)) return true
   return !!(hsCurrentUsername && m?.username && m.username.toLowerCase() === hsCurrentUsername)
 }
 
@@ -555,9 +557,12 @@ function showFeedEditUI(div, msg) {
     saveBtn.disabled = true
     saveBtn.textContent = t('mc_social_saving')
     errEl.textContent = ''
-    const resp = await apiFetch(`/api/messages/${encodeURIComponent(msg.base36_id)}`, {
+    // a post made with no account is edited with its owner ticket, not a login
+    const ticket = hsPostTicket(msg.base36_id)
+    const resp = await apiFetch(`/api/${ticket ? 'anon-posts' : 'messages'}/${encodeURIComponent(msg.base36_id)}`, {
       method: 'PATCH',
       body: { content: newContent },
+      ...(ticket ? { auth: false, ownerTicket: ticket } : {}),
     })
     if (resp?.ok && resp.data?.success) {
       msg.content = resp.data.message?.content || newContent
@@ -567,7 +572,10 @@ function showFeedEditUI(div, msg) {
       // Re-render entire feed to pick up sanitized content + emote refs
       renderFeed()
     } else {
-      errEl.textContent = resp?.data?.error || resp?.error || t('mc_social_edit_failed')
+      errEl.textContent =
+        ticket && resp?.status === 403
+          ? t('mc_post_device_key')
+          : resp?.data?.error || resp?.error || t('mc_social_edit_failed')
       saveBtn.disabled = false
       saveBtn.textContent = t('mc_mr_save')
     }
@@ -576,9 +584,13 @@ function showFeedEditUI(div, msg) {
 
 async function deleteFeedPost(msg) {
   if (!confirm(t('mc_social_confirm_delete'))) return
-  const resp = await apiFetch(`/api/messages/${encodeURIComponent(msg.base36_id)}`, {
+  const ticket = hsPostTicket(msg.base36_id)
+  const resp = await apiFetch(`/api/${ticket ? 'anon-posts' : 'messages'}/${encodeURIComponent(msg.base36_id)}`, {
     method: 'DELETE',
+    ...(ticket ? { auth: false, ownerTicket: ticket } : {}),
   })
+  // already gone (410) or taken back: nothing left to hold the key for
+  if (ticket && (resp?.ok || resp?.status === 410)) hsPostTicketDrop(msg.base36_id)
   if (resp?.ok) {
     const div = document.querySelector(`.hs-feed-msg[data-msg-id="${CSS.escape(msg.base36_id)}"]`)
     if (div) div.remove()
@@ -590,7 +602,12 @@ async function deleteFeedPost(msg) {
   // session / 403 / 500 left the post sitting there and said nothing, so the
   // user assumed the click missed and clicked again. apiFetch never throws (it
   // returns {ok:false}), so a .catch() here would be dead code — check the flag.
-  showToast(resp?.data?.error || resp?.error || t('mc_feed_delete_failed'), 'error')
+  showToast(
+    ticket && resp?.status === 403
+      ? t('mc_post_device_key')
+      : resp?.data?.error || resp?.error || t('mc_feed_delete_failed'),
+    'error',
+  )
 }
 
 // ============================================
@@ -615,7 +632,10 @@ async function apiFetch(path, opts = {}) {
     method: opts.method || 'GET',
     auth: opts.auth !== false,
     body: opts.body,
+    ownerTicket: opts.ownerTicket,
   })
+  // a feed post made with no account answers with the ticket that lets this browser edit and delete it later
+  if (path === '/api/messages' && opts.method === 'POST') await hsPostTicketFromAnswer(resp)
   return resp || { ok: false, error: 'no response' }
 }
 
@@ -629,6 +649,7 @@ async function loadHsAuth() {
     hsAuthToken = false
   }
   hsLocalFollowsInit()
+  hsPostTicketsInit()
   if (hsAuthToken) hsMergeDeviceData()
   if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
   if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()

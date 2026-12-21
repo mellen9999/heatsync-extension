@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "poisto ei onnistunut — yritä uudelleen"
   },
+  "mc_post_device_key": {
+    "message": "voit muokata tai poistaa julkaisun vain tältä laitteelta. tyhjennetty selain tai uusi laite ei voi"
+  },
   "mc_emote_blocked": {
     "message": "estetty (klikkaa poistaaksesi eston)"
   },

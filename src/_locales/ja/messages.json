@@ -948,6 +948,9 @@
   "mc_feed_delete_failed": {
     "message": "削除できなかった — もう一度試して"
   },
+  "mc_post_device_key": {
+    "message": "この投稿の編集と削除はこの端末だけでできる。ブラウザを消したり別の端末にするとできない"
+  },
   "mc_emote_blocked": {
     "message": "ブロック済み (クリックで解除)"
   },

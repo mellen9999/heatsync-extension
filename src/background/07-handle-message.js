@@ -1877,6 +1877,10 @@ async function handleMessage(message, sender, sendResponse) {
       const doFetch = async (token) => {
         const opts = { method: reqMethod, headers: {} }
         if (message.auth && token) opts.headers.Authorization = `Bearer ${token}`
+        // the secret of a post made with no account: the one proof edit and delete take for it (the shape the server mints)
+        if (typeof message.ownerTicket === 'string' && /^[A-Za-z0-9_-]{43}$/.test(message.ownerTicket)) {
+          opts.headers['X-Owner-Ticket'] = message.ownerTicket
+        }
         if (message.body) {
           opts.headers['Content-Type'] = 'application/json'
           opts.body = JSON.stringify(message.body)

@@ -166,6 +166,11 @@
          (expanded adds 2px vertical padding via pseudo-element). */
       height: calc(36px * var(--hs-big, 1));
       box-sizing: border-box;
+      /* No baseline of its own: the box rests on its bottom edge, as a picture does, whatever
+         the base is. Without it a stack takes its first member's baseline, and a unicode emoji
+         base is text (its baseline is a third of an em above its box's bottom), so the whole
+         stack sat that far below the username and the emotes beside it. */
+      contain: layout;
     }
     .hs-mc-emote-stack-emotes {
       display: inline-grid;

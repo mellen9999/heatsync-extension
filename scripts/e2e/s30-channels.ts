@@ -222,6 +222,7 @@ export async function channelsLeg(s: Session, twA: string, twB: string, kk: [str
     })
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad(`${label} overlay watchdogs fired`, ring.bad.slice(0, 6))
+    else ok(`${label} the watchdog ring stayed quiet`, `${label} overlay watchdogs fired`)
   }
 
   await round('twitch', `https://www.twitch.tv/${twA}`, `https://kick.com/${kk[0]}`, { twitch: twA }, { twitch: twB, kick: kk[1] }, kk[2])

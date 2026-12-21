@@ -91,6 +91,7 @@ async function popoutLeg(s: Session) {
     if (hydr.length) bad(`firefox ${name} pop-out: react hydration errors in the console`, hydr.slice(0, 3).map((m) => m.slice(0, 160)))
     if ((await s.addonErrors()) > e0) bad(`firefox ${name} pop-out: the add-on logged errors`, (await s.ff.addonErrors()).slice(e0, e0 + 3))
     if (ring.bad.length) bad(`firefox ${name} pop-out: overlay watchdogs fired`, ring.bad.slice(0, 6))
+    else ok(`firefox ${name} pop-out: the watchdog ring stayed quiet`, `firefox ${name} pop-out: overlay watchdogs fired`)
     await s.closeTab(t)
     await s.main.front()
   }

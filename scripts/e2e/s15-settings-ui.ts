@@ -248,6 +248,7 @@ export async function s15SettingsUi() {
       else ok(`${name}: chat flows after the settings walk`, `${name}: chat stopped after the settings walk`)
       const ring = await ringSince(pg, t0)
       if (ring.bad.length) bad(`${name}: overlay watchdogs fired during the walk`, ring.bad.slice(0, 6))
+      else ok(`${name}: the watchdog ring stayed quiet through the walk`, `${name}: overlay watchdogs fired during the walk`)
     }
   } finally {
     await env.close()

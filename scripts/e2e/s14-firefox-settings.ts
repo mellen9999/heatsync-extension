@@ -122,6 +122,7 @@ export async function s14FirefoxSettings() {
       else ok(`${name}: chat still flows after the sweep`, `${name}: chat stopped after the sweep`)
       const ring = await ringSince(p, t0)
       if (ring.bad.length) bad(`${name}: overlay watchdogs fired during the sweep`, ring.bad.slice(0, 6))
+      else ok(`${name}: the watchdog ring stayed quiet through the sweep`, `${name}: overlay watchdogs fired during the sweep`)
     }
   } finally {
     await ff.close()

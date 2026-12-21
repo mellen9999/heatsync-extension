@@ -187,6 +187,7 @@ export async function s9Firefox() {
       }
       const ring = await ringSince(p, t0)
       if (ring.bad.length) bad(`ff ${site}: overlay watchdogs fired`, ring.bad.slice(0, 6))
+      else ok(`ff ${site}: the watchdog ring stayed quiet`, `ff ${site}: overlay watchdogs fired`)
     }
     const errs = await ff.addonErrors()
     if (errs.length) bad('ff: the add-on logged errors', errs.slice(0, 6))

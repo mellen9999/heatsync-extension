@@ -85,6 +85,7 @@ export async function s3Sw() {
         }
         const ring = await ringSince(p, t0)
         if (ring.bad.length) bad(`round ${round}: ${label} overlay watchdogs fired`, ring.bad.slice(0, 6))
+        else ok(`round ${round}: ${label} the watchdog ring stayed quiet`, `round ${round}: ${label} overlay watchdogs fired`)
       }
       const after: any = await swState(env)
       // @ts-ignore

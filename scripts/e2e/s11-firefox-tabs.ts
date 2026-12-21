@@ -169,6 +169,7 @@ export async function s11FirefoxTabs() {
       const notable = ring.recent.filter((e: any) => e.e !== 'vis').map((e: any) => ({ ...e, t: Math.round((e.t - t0) / 1000) }))
       if (notable.length) info(`${tabs[i].name}: ${JSON.stringify(notable.slice(0, 12))}`)
       if (ring.bad.length) bad(`${tabs[i].name}: overlay watchdogs fired`, ring.bad.slice(0, 6))
+      else ok(`${tabs[i].name}: the watchdog ring stayed quiet`, `${tabs[i].name}: overlay watchdogs fired`)
     }
     const errs = await ff.addonErrors()
     if (errs.length) bad('ff: the add-on logged errors', errs.slice(0, 6))

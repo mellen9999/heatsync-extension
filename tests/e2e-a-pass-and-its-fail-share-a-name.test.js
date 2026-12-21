@@ -86,3 +86,17 @@ test("s13's fails inside the sweep carry the sweep's name too", () => {
   expect(s13).toContain("${why.join('; ')}`, undefined, sweep)")
   expect(s13).toContain('if (!broke.length) ok(sweep)')
 })
+
+// a watchdog check with no pass of its own can never be forgiven: the rerun had nothing to hold (12-21,
+// s15 "kick: overlay watchdogs fired during the walk" counted with a clean rerun)
+test('every "overlay watchdogs fired" fail has a pass under its name on the next line', () => {
+  const alone = []
+  for (const f of readdirSync(DIR).filter((f) => f.endsWith('.ts'))) {
+    const lines = readFileSync(join(DIR, f), 'utf8').split('\n')
+    lines.forEach((l, i) => {
+      if (/\bbad\(.*overlay watchdogs fired/.test(l) && !/^\s*else ok\(/.test(lines[i + 1] || ''))
+        alone.push(`${f}:${i + 1}`)
+    })
+  }
+  expect(alone).toEqual([])
+})

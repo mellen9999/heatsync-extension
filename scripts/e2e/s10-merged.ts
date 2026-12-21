@@ -66,6 +66,7 @@ async function watchMerged(p: any, label: string) {
   } else ok(`${label}: the newest row kept moving`)
   const watchdogs = [...ring.bad, ...quiet.filter((e: any) => !(BAD_RING as readonly string[]).includes(e.e))]
   if (watchdogs.length) bad(`${label}: overlay watchdogs fired`, watchdogs.slice(0, 6))
+  else ok(`${label}: the watchdog ring stayed quiet`, `${label}: overlay watchdogs fired`)
 }
 
 export async function s10Merged() {

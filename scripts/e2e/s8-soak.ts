@@ -337,6 +337,7 @@ export async function s8Soak() {
       if (n && n.pct > 50) bad(`${tabs[j].name}: the panel's nodes per row grew ${n.from}→${n.to}`, perRow[j])
       const ring = await ringSince(pages[j], t0)
       if (ring.bad.length) bad(`${tabs[j].name}: overlay watchdogs fired`, ring.bad.slice(0, 6))
+      else ok(`${tabs[j].name}: the watchdog ring stayed quiet`, `${tabs[j].name}: overlay watchdogs fired`)
     }
     const st: any = await swState(env)
     if (st.errs?.length) bad('the worker logged errors', st.errs.slice(0, 5))

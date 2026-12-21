@@ -97,6 +97,7 @@ export async function s1Tabs() {
     for (let j = 0; j < pages.length; j++) {
       const ring = await ringSince(pages[j], t0)
       if (ring.bad.length) bad(`${tabs[j].name}: overlay watchdogs fired`, ring.bad.slice(0, 6))
+      else ok(`${tabs[j].name}: the watchdog ring stayed quiet`, `${tabs[j].name}: overlay watchdogs fired`)
     }
     if (errs.length) bad('page errors', errs.slice(0, 5))
   } finally {

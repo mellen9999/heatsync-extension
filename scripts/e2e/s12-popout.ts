@@ -83,6 +83,7 @@ export async function s12Popout() {
         await shot(p, `s12-${name}`)
       }
       if (ring.bad.length) bad(`${name} pop-out: overlay watchdogs fired`, ring.bad.slice(0, 6))
+      else ok(`${name} pop-out: the watchdog ring stayed quiet`, `${name} pop-out: overlay watchdogs fired`)
       await p.close()
     }
   } finally {

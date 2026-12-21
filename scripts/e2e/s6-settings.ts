@@ -214,6 +214,7 @@ export async function s6Settings() {
     if (!(await rowsFlow(p, 30_000))) bad('after the settings churn, chat is still', await panel(p))
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad('overlay watchdogs fired during the settings churn', ring.bad.slice(0, 6))
+    else ok('the watchdog ring stayed quiet through the settings churn', 'overlay watchdogs fired during the settings churn')
 
     await pointerHold(p)
     await siteSwitch(env, p, url)

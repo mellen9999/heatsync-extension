@@ -202,6 +202,7 @@ async function sweep(host: string, url: string) {
     const ring = await ringSince(p, t0)
     const fired = ring.bad
     if (fired.length) bad(`${host}: overlay watchdogs fired during the sweep`, fired.slice(0, 6))
+    else ok(`${host}: the watchdog ring stayed quiet through the sweep`, `${host}: overlay watchdogs fired during the sweep`)
   } finally {
     await env.close()
   }

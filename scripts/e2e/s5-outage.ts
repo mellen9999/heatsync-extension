@@ -184,6 +184,7 @@ async function s5(plat: Plat) {
     if (imgs.broken) bad(`${imgs.broken} emote images in rows that arrived after the outage are broken`, imgs)
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad('overlay watchdogs fired across the outage', ring.bad.slice(0, 6))
+    else ok('the watchdog ring stayed quiet across the outage', 'overlay watchdogs fired across the outage')
     if (errs.length) bad('page errors', errs.slice(0, 5))
   } finally {
     await env.close()

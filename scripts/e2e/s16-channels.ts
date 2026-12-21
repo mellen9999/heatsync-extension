@@ -302,6 +302,7 @@ export async function s16Channels() {
         })
         const ring = await ringSince(p, t0)
         if (ring.bad.length) bad(`${host}: overlay watchdogs fired`, ring.bad.slice(0, 6))
+        else ok(`${host}: the watchdog ring stayed quiet`, `${host}: overlay watchdogs fired`)
       }
 
       if (which === 'twitch') await round('twitch', `https://www.twitch.tv/${twA}`, `https://kick.com/${kkA}`, { twitch: twA }, { twitch: twB, kick: kkB }, kkC)

@@ -121,6 +121,7 @@ async function hopCheck(env: Env, p: any, label: string, t0: number, expect: 'ch
     await shot(p, `s2-${label}`)
   } else if (expect === 'chat') ok(`${label}: chat flows`)
   if (ring.bad.length) bad(`${label}: overlay watchdogs fired`, ring.bad.slice(0, 6))
+  else ok(`${label}: the watchdog ring stayed quiet`, `${label}: overlay watchdogs fired`)
   return st
 }
 
@@ -307,6 +308,7 @@ export async function s2Youtube() {
     else info(`back landed on ${p.url().slice(0, 60)}`)
     const ring = await ringSince(p, 0)
     if (ring.bad.length) bad('overlay watchdogs fired during the youtube chain', ring.bad.slice(0, 6))
+    else ok('the watchdog ring stayed quiet through the youtube chain', 'overlay watchdogs fired during the youtube chain')
     if (errs.length) bad('page errors', errs.slice(0, 5))
   } finally {
     await env.close()

@@ -184,6 +184,7 @@ export async function s4Caps() {
       )
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad('overlay watchdogs fired during the churn', ring.bad.slice(0, 6))
+    else ok('the watchdog ring stayed quiet during the churn', 'overlay watchdogs fired during the churn')
     if (errs.length) bad('page errors', errs.slice(0, 5))
   } finally {
     await env.close()

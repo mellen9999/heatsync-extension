@@ -157,6 +157,7 @@ declare const UndoManager: typeof import('../../src/lib/undo-manager.js').UndoMa
 declare const VECTOR_SIZES: typeof import('../../src/lib/font-grid.js').VECTOR_SIZES
 declare const _applyHsGlyphMasksForTests: typeof import('../../src/multichat/paints.js')._applyHsGlyphMasksForTests
 declare const _buildChannelEmoteCache: typeof import('../../src/multichat/emotes.js')._buildChannelEmoteCache
+declare const _flushHsPaintBatchForTests: typeof import('../../src/multichat/paints.js')._flushHsPaintBatchForTests
 declare const _hsAnimatingWeightForTests: typeof import('../../src/multichat/paints.js')._hsAnimatingWeightForTests
 declare const _hsCrowdThresholdsForTests: typeof import('../../src/multichat/paints.js')._hsCrowdThresholdsForTests
 declare const _hsNoteResetForTest: typeof import('../../src/multichat/user-notes.js')._hsNoteResetForTest
@@ -313,6 +314,7 @@ declare const hsGifEmptyHtml: typeof import('../../src/multichat/gifs.js').hsGif
 declare const hsGifStatusHtml: typeof import('../../src/multichat/gifs.js').hsGifStatusHtml
 declare const hsGifTabHtml: typeof import('../../src/multichat/gifs.js').hsGifTabHtml
 declare const hsGifTileHtml: typeof import('../../src/multichat/gifs.js').hsGifTileHtml
+declare const hsGuard: typeof import('../../src/multichat/paints.js').hsGuard
 declare const hsHeldRows: typeof import('../../src/multichat/hs-origins.js').hsHeldRows
 declare const hsHoldOwnEcho: typeof import('../../src/multichat/hs-origins.js').hsHoldOwnEcho
 declare const hsHostIsDark: typeof import('../../src/multichat/page-bg.js').hsHostIsDark

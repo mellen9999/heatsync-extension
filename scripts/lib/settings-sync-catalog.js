@@ -67,7 +67,7 @@ const BRIDGED = [
   ['zebra', 'alternatingLines'],
 ]
 // The switch maps the site keeps one key per switch of (server/lib/settings-bridge.ts MAP_PAIRS): the extension's key, and for each
-// switch of the map the site's own key. A switch with no site key (hermesEvents pred and poll, inlineNotifs op, mop and re) stays
+// switch of the map the site's own key. A switch with no site key (hermesEvents pred and poll) stays
 // in the extension's map and is never carried.
 const BRIDGED_MAPS = [
   {
@@ -87,7 +87,16 @@ const BRIDGED_MAPS = [
       ytGiftMemberships: 'ytGiftEvents',
     },
   },
-  { ext: 'inlineNotifs', flags: { dm: 'inlineNotifDm', moment: 'inlineNotifMoment' } },
+  {
+    ext: 'inlineNotifs',
+    flags: {
+      op: 'inlineNotifOp',
+      mop: 'inlineNotifMop',
+      re: 'inlineNotifRe',
+      dm: 'inlineNotifDm',
+      moment: 'inlineNotifMoment',
+    },
+  },
 ]
 // values the wire carries for the types whose options are not a short list
 const WIRE_SAMPLES = {

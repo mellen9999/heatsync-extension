@@ -2463,7 +2463,7 @@ function initInput() {
           feedDiv: feedDiv || null,
           feedMsg,
           // on the streamer's name in a followed channel's line the hide item leads the user menu
-          leadItems: evtHide ? [evtHide.item, 'sep'] : [],
+          leadItems: evtHide ? [evtHide.item, 'sep'] : inlinePostMenuLead(e.target),
           // row mode (row-mode.js) fires this event from the keyboard: focus goes onto the first item
           keyboard: e.hsKeyboard === true,
         })

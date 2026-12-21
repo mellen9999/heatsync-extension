@@ -4,6 +4,7 @@
 //   rowReplyState(msg, fallbackUser)   the reply target of a row, or null — the
 //                                      ONE definition the row menu and the reply
 //                                      button both read, so they reach the same rows
+//   inlinePostMenuLead(target)         the row menu's reply for an inline feed row ([OP] / [RE]): answers that post
 //   initHoverReply()                   document-wide listeners (once)
 //   hoverReplyOff()                    the setting went off: drop both buttons now
 //
@@ -27,6 +28,26 @@ function rowReplyState(msg, fallbackUser = '') {
     platform: d.msgPlatform || '',
     ...(d.msgLeg ? { leg: d.msgLeg } : null),
   }
+}
+
+// Reply on an inline feed row ([OP] / [RE] from someone you follow): answers that post's thread. A feed
+// reply is posted to the feed, not to the room, so it is the /re command the box starts with — what /re
+// answers becomes this row's thread, then the box holds the command. Leads the row's name menu; [] for
+// any other row.
+function inlinePostMenuLead(target) {
+  const thread = target?.closest?.('.hs-mc-feed-inline')?.dataset.msgThread
+  if (!thread) return []
+  return [
+    {
+      act: 'reply',
+      label: t('mc_input_reply'),
+      fn: () => {
+        lastInlineFeedOpId = thread
+        _prefillMcInput('/re ')
+      },
+    },
+    'sep',
+  ]
 }
 
 function hoverReplyOff() {

@@ -174,6 +174,8 @@ function buildMessageDiv(m, tabId) {
     const div = document.createElement('div')
     div.className = 'hs-mc-feed-inline'
     div.dataset.msgId = m.base36_id || ''
+    // the thread a reply on this row answers: a reply's own thread is its parent's, an [OP] is its own
+    div.dataset.msgThread = m.reply_to || m.base36_id || ''
     const isOp = m.is_op != null ? !!m.is_op : !m.reply_to || m.reply_to === ''
     const isThreadOp = !!m.is_thread_op
     const notifType = isThreadOp ? 'mop' : isOp ? 'op' : 're'

@@ -61,12 +61,17 @@ const check = (label: string, value: number, max: number, unit = 'MB') => {
   if (!ok) fails.push(label)
 }
 
-const top = quick
-  ? []
-  : (((await (await fetch('https://heatsync.org/api/live/top?platform=twitch&limit=40')).json()) as any).streams.map(
-      (s: any) => String(s.username).toLowerCase(),
-    ) as string[])
-if (!quick && top.length < seedN + 2) throw new Error(`need ${seedN + 2} live channels, got ${top.length}`)
+// the lived-in soak's channels. Read inside livedIn() only: this file also runs as each probe's child
+// (--probe, no --quick), and a fetch at the top of the file made every probe depend on the site's
+// answer — a challenge page on a hosted runner's address killed the youtube probe ("Unrecognized
+// token '<'") in a run that never needed a channel list
+async function liveTop(): Promise<string[]> {
+  const res = await fetch('https://heatsync.org/api/live/top?platform=twitch&limit=40')
+  if (!res.ok) throw new Error(`live top list: HTTP ${res.status}`)
+  const top = ((await res.json()) as any).streams.map((s: any) => String(s.username).toLowerCase()) as string[]
+  if (top.length < seedN + 2) throw new Error(`need ${seedN + 2} live channels, got ${top.length}`)
+  return top
+}
 
 let crashes = 0
 const watch = (p: any, label: string) =>
@@ -206,6 +211,7 @@ try {
 process.exit(code)
 
 async function livedIn() {
+  const top = await liveTop()
   console.log(`── lived-in: walk ${seedN} channels, then soak 2 for ${minutes}min`)
   const profile = mkTmp('hs-budget-')
   const ctx = await launch(true, profile, true)

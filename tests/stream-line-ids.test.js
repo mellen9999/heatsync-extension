@@ -44,14 +44,20 @@ const saved = {}
 let ns
 beforeAll(async () => {
   for (const [k, v] of Object.entries(G)) {
-    saved[k] = globalThis[k]
+    if (k in globalThis) saved[k] = globalThis[k]
     globalThis[k] = v
   }
   ns = await import('../src/multichat/name-style.js')
 })
-afterAll(() => {
-  for (const k of Object.keys(G)) globalThis[k] = saved[k]
-})
+// a global that was absent goes back to absent: a key left holding undefined shadows the stub
+// another file's rig falls back to (own-echo-identity read a dead queuePaintLookup, ci red 12-21)
+const restore = (prev, keys) => {
+  for (const k of keys) {
+    if (Object.hasOwn(prev, k)) globalThis[k] = prev[k]
+    else delete globalThis[k]
+  }
+}
+afterAll(() => restore(saved, Object.keys(G)))
 
 const row = (o) => ns.hsNameParts({ name: 'quin', login: 'quin', exact: true, ...o })
 
@@ -88,7 +94,7 @@ describe('a kick line resolves with kick ids and colour, never twitch', () => {
     }
     const prev = {}
     for (const [k, v] of Object.entries(stubs)) {
-      prev[k] = globalThis[k]
+      if (k in globalThis) prev[k] = globalThis[k]
       globalThis[k] = v
     }
     try {
@@ -98,7 +104,7 @@ describe('a kick line resolves with kick ids and colour, never twitch', () => {
       expect(el.dataset.hsNplat).toBe('kick')
       expect(el.attr).toBe('color:#778899')
     } finally {
-      for (const k of Object.keys(stubs)) globalThis[k] = prev[k]
+      restore(prev, Object.keys(stubs))
     }
   })
 })

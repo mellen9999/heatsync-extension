@@ -258,6 +258,11 @@ describe('phase comes from the wall clock', () => {
     // frame 0 until zero is crossed. phaseFor (the site's math, mirrored) now adds the cycle itself.
     const { anchorWhenStarted } = await import('../src/lib/animation-phase.js')
     const real = Date.now
+    // frameNow prefers a global document's timeline over Date.now: a document another file left on
+    // globalThis put this seek on that file's frame clock (ci red 12-21), so the wall clock is pinned
+    const hadDoc = Object.hasOwn(globalThis, 'document')
+    const doc = globalThis.document
+    delete globalThis.document
     try {
       Date.now = () => 7_000_100
       const mk = (delay) => ({
@@ -276,6 +281,7 @@ describe('phase comes from the wall clock', () => {
       expect(b.currentTime).toBe(50)
     } finally {
       Date.now = real
+      if (hadDoc) globalThis.document = doc
     }
   })
 

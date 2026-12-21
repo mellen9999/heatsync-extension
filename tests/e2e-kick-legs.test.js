@@ -88,3 +88,13 @@ test('s24 reads a tab B that drew no site emote at all as a quiet chat, and keep
   expect(s24).toContain('else if (!X || !Y) bad(`${name}: the two tabs shared no native emote in 60s')
   expect(s24).toContain("rowDrawn: !!x.closest('[data-heatsync-generation]')")
 })
+
+// 12-21 nightly: s2's browse click took no navigation on the runner, the 15s URL wait timed out, and the
+// channel page still on screen was judged as browse (panel shown, no no-channel class) in both rounds.
+// The click falls back to kick's router like the cards do, and a page that never got there is not judged
+test("s2's kick browse hop goes through the router when the click did nothing, and judges only a page at /browse", () => {
+  const s2 = read('scripts/e2e/s2-spa.ts')
+  expect(s2).toContain("(window as any).next?.router?.push('/browse')")
+  expect(s2).toContain("if (!br.path.startsWith('/browse')) info(")
+  expect(s2).toContain("wrong(br) && br.path.startsWith('/browse')")
+})

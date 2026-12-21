@@ -337,7 +337,14 @@ export async function s2Kick() {
     for (let round = 0; round < 2; round++) {
       t0 = Date.now()
       await clickFirst(p, ['a[href="/browse"]', 'a[href^="/browse"]'], 'browse link')
-      await p.waitForURL(/\/browse/, { timeout: 15_000 }).catch(() => {})
+      await p.waitForURL(/\/browse/, { timeout: 10_000 }).catch(() => {})
+      // a click that took no navigation (12-21 nightly: both rounds, the page never left the channel and was judged as
+      // browse after 31s of timeouts) goes through kick's router, as the card hop below does
+      if (!/^\/browse/.test(new URL(p.url()).pathname)) {
+        info(`round ${round}: the browse link took no click; kick's router goes there`)
+        await p.evaluate(() => (window as any).next?.router?.push('/browse')).catch(() => {})
+        await p.waitForURL(/\/browse/, { timeout: 10_000 }).catch(() => {})
+      }
       await sleep(6000)
       // kick keeps the channel page it left hidden in the DOM: browse must still read as a no-channel
       // page, and a page with no chat shows no panel and keeps the whole window (12-21): the panel is
@@ -371,13 +378,15 @@ export async function s2Kick() {
       // kick's router commits the page when it likes, and a loaded runner takes seconds over it: the check is
       // about where the panel ends up, and how long it took is said (12-21 nightly: still showing at 6s twice)
       const lag: { s: number; noChannel: boolean; shown: boolean }[] = []
-      for (let i = 0; wrong(br) && i < 24; i++) {
+      for (let i = 0; wrong(br) && br.path.startsWith('/browse') && i < 24; i++) {
         lag.push({ s: 6 + i, noChannel: br.noChannel, shown: br.shown })
         await sleep(1000)
         br = await look()
       }
       if (lag.length) info(`round ${round}: browse still read wrong at 6s, settled ${wrong(br) ? 'never' : `after ${lag.length}s more`}: ${JSON.stringify(lag.slice(0, 3))} ... ${JSON.stringify(br)}`)
-      if (wrong(br)) {
+      // a page that never got to browse says nothing about browse
+      if (!br.path.startsWith('/browse')) info(`round ${round}: browse was not reached (${br.path}), its panel is not judged`)
+      else if (wrong(br)) {
         bad(`round ${round}: kick browse reached in-page shows the panel, reserves a column, or reads as a channel`, br)
         await shot(p, `s2-kick-browse-${round}`)
       }

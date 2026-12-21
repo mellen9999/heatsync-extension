@@ -35,9 +35,10 @@ let win
 afterEach(() => win?.happyDOM.close())
 
 /** a page of `html` with the boxes the browser would give it, in a window of `size`; the reports come back too */
-function page(html, boxes, size = [1600, 900]) {
+function page(html, boxes, size = [1600, 900], bodyClass = '') {
   win = new Window()
   win.document.body.innerHTML = html
+  if (bodyClass) win.document.body.className = bodyClass
   for (const [id, r] of Object.entries(boxes)) {
     const el = win.document.getElementById(id)
     el.getBoundingClientRect = () => ({ left: 0, ...r, bottom: r.top + r.height, width: r.width ?? 0 })
@@ -103,6 +104,26 @@ test('kick top bar: only the page wrapper matches (no bar drawn): the 60px fallb
   expect(g.v('--hs-kick-topnav-h')).toBe('') // never written: the stylesheet's own 60px applies
   expect(g.reports.length).toBeGreaterThan(0)
   expect(g.reports[0][0]).toStartWith('host-size:top-bar')
+})
+
+test("a pop-out has no host bar to read: kick's page wrapper in a 400x600 window says nothing", () => {
+  const html = '<div id="wrap" class="navbar-space"></div>'
+  const box = { wrap: { top: 0, height: 600 } }
+  const pop = page(html, box, [400, 600], 'hs-popout')
+  expect(pop.hostTopBarBottom('nav, [class*="navbar"]')).toBe(0)
+  expect(pop.reports).toEqual([])
+  // the same page outside a pop-out is still the drift this line exists for
+  const docked = page(html, box, [400, 600])
+  expect(docked.hostTopBarBottom('nav, [class*="navbar"]')).toBe(0)
+  expect(docked.reports).toHaveLength(1)
+})
+
+test("a bar slid up out of the window is away, not a wrong size: youtube's masthead at -5px says nothing", () => {
+  const away = page('<div id="m"></div>', { m: { top: -60, height: 55 } })
+  expect(away.hostTopBarBottom('#m')).toBe(0)
+  expect(away.reports).toEqual([])
+  const shown = page('<div id="m"></div>', { m: { top: 0, height: 56 } })
+  expect(shown.hostTopBarBottom('#m')).toBe(56)
 })
 
 test('kick top bar: a bar that ends past a quarter of the window is not one, one inside is', () => {

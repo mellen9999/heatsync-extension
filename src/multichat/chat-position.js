@@ -227,11 +227,17 @@ function hostTopBarBottom(sel, name) {
  * When something matched and none of it was bar-sized, that is said once in the error ring.
  */
 function hostTopBar(sel, name) {
+  // a pop-out is the whole window: the panel is not docked beside anything, so there is no bar to
+  // clear and nothing to say about one (kick's pop-out route matched its page wrapper, 600px of
+  // "bar" in a 400x600 window, once a night in the error log)
+  if (document.body.classList.contains('hs-popout')) return null
   let tooBig = null
   // a name makes the selector one that reports itself when it stops matching (diag.js)
   for (const e of name ? hsQueryAll(name, sel) : document.querySelectorAll(sel)) {
     const r = e.getBoundingClientRect()
-    if (r.height <= 0 || r.top >= 1) continue
+    // a bar slid up out of the window (youtube's masthead hides itself) ends above the top edge:
+    // it is away, not a wrong size
+    if (r.height <= 0 || r.top >= 1 || r.bottom <= 0) continue
     if (!hostSizeSane('bar', r.bottom)) {
       tooBig = tooBig || r
       continue

@@ -466,7 +466,11 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
         const common = shared(na, nb)
         const X = common[0]
         const Y = common[1] ?? nb.map(([n]) => n).find((n) => n !== X)
-        if (!X || !Y) bad(`${name}: the two tabs shared no native emote in 60s, cannot run the two-tab block`, { a: na.slice(0, 4).map(([n]) => n), b: nb.slice(0, 4).map(([n]) => n) })
+        // tab B drew no site emote at all while A did: a chat that is quiet for emotes (it opened
+        // later, so it holds fewer rows), the same "cannot judge" as the third-party check above. B
+        // holding emotes and sharing none with A is still a finding
+        if (!nb.length) info(`${name}: tab B held no native emote in 60s (tab A held ${na.length}): a quiet chat for emotes, the two-tab block is not judged`)
+        else if (!X || !Y) bad(`${name}: the two tabs shared no native emote in 60s, cannot run the two-tab block`, { a: na.slice(0, 4).map(([n]) => n), b: nb.slice(0, 4).map(([n]) => n) })
         else {
           // snapshot which X pictures B already holds, so a later one is known as new
           await b.evaluate(
@@ -491,12 +495,18 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
             { how, onA, onB, stored1 },
           )
           // rows that arrive in B after the block
-          let fresh = { n: 0, bad: 0 }
+          let fresh: { n: number; bad: number; seen?: unknown[] } = { n: 0, bad: 0 }
           for (let i = 0; i < 10 && fresh.n === 0; i++) {
             fresh = await b.evaluate(
               ([sel, n]: [string, string]) => {
                 const f = ([...document.querySelectorAll(sel)] as HTMLImageElement[]).filter((x) => x.alt === n && !x.closest('.heatsync-emote-wrapper') && !x.hasAttribute('data-e2e-old'))
-                return { n: f.length, bad: f.filter((x) => !x.hasAttribute('data-hs-name-blocked')).length }
+                const unmarked = f.filter((x) => !x.hasAttribute('data-hs-name-blocked'))
+                // what the unmarked ones are: whether the add-on ever drew their row (its generation mark)
+                return {
+                  n: f.length,
+                  bad: unmarked.length,
+                  seen: unmarked.slice(0, 3).map((x) => ({ rowDrawn: !!x.closest('[data-heatsync-generation]'), visible: document.visibilityState, inDom: x.isConnected })),
+                }
               },
               [NATIVE_IMG, X],
             )

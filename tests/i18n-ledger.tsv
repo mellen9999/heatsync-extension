@@ -513,6 +513,11 @@ mc_held_violence	4d6eeb10	bc49d4fd
 mc_held_weapons	3f7baeb6	38725af6
 mc_hint_none	dcf7d31f	af92c087
 mc_hint_status	e50ff9e2	dc0eeabc
+mc_hot_adult	94bea949	1253808f
+mc_hot_desc	1f38f3b8	c1ef66bd
+mc_hot_live	d9cb6452	6516c0bc
+mc_hot_loading	650fe53e	6536fe85
+mc_hot_none	d874d436	760979e6
 mc_import_from_twitch	8b611dbb	2bf58cab
 mc_input_add_note	6653ee68	d98eb837
 mc_input_all_kick	5083e34a	eeba4cbc

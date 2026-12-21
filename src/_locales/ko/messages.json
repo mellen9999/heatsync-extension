@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "heatsync.org에서 내 데이터 내보내기 또는 계정 삭제"
+  },
+  "mc_hot_live": {
+    "message": "지금 가장 뜨거운 라이브"
+  },
+  "mc_hot_desc": {
+    "message": "스트림을 누르면 탭으로 추가됩니다"
+  },
+  "mc_hot_loading": {
+    "message": "가장 뜨거운 스트림 불러오는 중…"
+  },
+  "mc_hot_none": {
+    "message": "지금 라이브 중인 사람이 없습니다"
+  },
+  "mc_hot_adult": {
+    "message": "성인용 스트림 $COUNT$개 숨김",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

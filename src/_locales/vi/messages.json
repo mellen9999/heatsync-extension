@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "xuất dữ liệu của bạn hoặc xóa tài khoản trên heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "nóng nhất đang phát trực tiếp"
+  },
+  "mc_hot_desc": {
+    "message": "chạm vào luồng để thêm làm tab"
+  },
+  "mc_hot_loading": {
+    "message": "đang tải các luồng nóng nhất…"
+  },
+  "mc_hot_none": {
+    "message": "hiện không có ai phát trực tiếp"
+  },
+  "mc_hot_adult": {
+    "message": "đã ẩn $COUNT$ luồng dành cho người lớn",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

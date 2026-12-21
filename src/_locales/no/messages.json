@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "eksporter dataene dine eller slett kontoen din på heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "hotteste live"
+  },
+  "mc_hot_desc": {
+    "message": "trykk på en stream for å legge den til som fane"
+  },
+  "mc_hot_loading": {
+    "message": "henter de hotteste strømmene…"
+  },
+  "mc_hot_none": {
+    "message": "ingen er live akkurat nå"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ strømmer for voksne skjult",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

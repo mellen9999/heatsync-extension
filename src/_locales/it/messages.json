@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "esporta i tuoi dati o elimina il tuo account su heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "i più caldi in diretta"
+  },
+  "mc_hot_desc": {
+    "message": "tocca uno stream per aggiungerlo come scheda"
+  },
+  "mc_hot_loading": {
+    "message": "caricamento degli stream più caldi…"
+  },
+  "mc_hot_none": {
+    "message": "al momento nessuno è in diretta"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ stream per adulti nascosti",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "exportera dina data eller radera ditt konto på heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "hetaste live"
+  },
+  "mc_hot_desc": {
+    "message": "tryck på en stream för att lägga till den som flik"
+  },
+  "mc_hot_loading": {
+    "message": "hämtar de hetaste streamsen…"
+  },
+  "mc_hot_none": {
+    "message": "ingen är live just nu"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ streamar för vuxna dolda",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

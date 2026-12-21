@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "صدّر بياناتك أو احذف حسابك على heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "الأسخن مباشر الآن"
+  },
+  "mc_hot_desc": {
+    "message": "اضغط على بث لإضافته كتبويب"
+  },
+  "mc_hot_loading": {
+    "message": "جارٍ تحميل أسخن البثوث…"
+  },
+  "mc_hot_none": {
+    "message": "لا أحد مباشر الآن"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ بثوث للكبار مخفية",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

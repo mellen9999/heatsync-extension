@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "експортирай данните си или изтрий акаунта си в heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "най-горещо на живо"
+  },
+  "mc_hot_desc": {
+    "message": "докоснете стрийм, за да го добавите като раздел"
+  },
+  "mc_hot_loading": {
+    "message": "зареждане на най-горещите стриймове…"
+  },
+  "mc_hot_none": {
+    "message": "в момента никой не е на живо"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ стрийма за възрастни са скрити",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

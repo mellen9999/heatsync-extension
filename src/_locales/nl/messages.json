@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "exporteer je gegevens of verwijder je account op heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "heetste live"
+  },
+  "mc_hot_desc": {
+    "message": "tik op een stream om hem als tab toe te voegen"
+  },
+  "mc_hot_loading": {
+    "message": "de heetste streams laden…"
+  },
+  "mc_hot_none": {
+    "message": "niemand is nu live"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ streams voor volwassenen verborgen",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

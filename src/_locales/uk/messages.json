@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "експортуй свої дані або видали акаунт на heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "найгарячіше в ефірі"
+  },
+  "mc_hot_desc": {
+    "message": "торкніться стріму, щоб додати його вкладкою"
+  },
+  "mc_hot_loading": {
+    "message": "завантажую найгарячіші стріми…"
+  },
+  "mc_hot_none": {
+    "message": "зараз ніхто не в ефірі"
+  },
+  "mc_hot_adult": {
+    "message": "приховано стрімів для дорослих: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "wyeksportuj swoje dane lub usuń konto na heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "najgorętsze na żywo"
+  },
+  "mc_hot_desc": {
+    "message": "stuknij stream, aby dodać go jako kartę"
+  },
+  "mc_hot_loading": {
+    "message": "wczytywanie najgorętszych streamów…"
+  },
+  "mc_hot_none": {
+    "message": "nikt nie nadaje teraz na żywo"
+  },
+  "mc_hot_adult": {
+    "message": "ukryte streamy dla dorosłych: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

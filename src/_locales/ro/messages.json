@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "exportă-ți datele sau șterge-ți contul pe heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "cele mai fierbinți în direct"
+  },
+  "mc_hot_desc": {
+    "message": "atinge un stream ca să-l adaugi ca filă"
+  },
+  "mc_hot_loading": {
+    "message": "se încarcă cele mai fierbinți streamuri…"
+  },
+  "mc_hot_none": {
+    "message": "nimeni nu este live acum"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ streamuri pentru adulți ascunse",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

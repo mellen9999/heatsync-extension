@@ -1136,6 +1136,7 @@ const MULTICHAT_MODULES = [
   'seed-legs.js',
   'rejoin.js',
   'channel-mgmt.js',
+  'hot-streams.js',
   'vod-replay.js',
   'spa-nav.js',
   'type-to-focus.js',

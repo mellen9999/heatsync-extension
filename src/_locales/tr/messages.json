@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "verilerini dışa aktar ya da hesabını heatsync.org’da sil"
+  },
+  "mc_hot_live": {
+    "message": "en sıcak canlı yayınlar"
+  },
+  "mc_hot_desc": {
+    "message": "bir yayına dokunup sekme olarak ekle"
+  },
+  "mc_hot_loading": {
+    "message": "en sıcak yayınlar yükleniyor…"
+  },
+  "mc_hot_none": {
+    "message": "şu an canlı yayında kimse yok"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ yetişkin yayını gizlendi",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

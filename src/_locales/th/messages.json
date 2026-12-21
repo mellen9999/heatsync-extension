@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "ส่งออกข้อมูลของคุณหรือลบบัญชีของคุณที่ heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "ไลฟ์ที่ร้อนแรงที่สุด"
+  },
+  "mc_hot_desc": {
+    "message": "แตะสตรีมเพื่อเพิ่มเป็นแท็บ"
+  },
+  "mc_hot_loading": {
+    "message": "กำลังโหลดสตรีมที่ร้อนแรงที่สุด…"
+  },
+  "mc_hot_none": {
+    "message": "ตอนนี้ไม่มีใครไลฟ์อยู่"
+  },
+  "mc_hot_adult": {
+    "message": "ซ่อนสตรีมสำหรับผู้ใหญ่ $COUNT$ รายการ",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

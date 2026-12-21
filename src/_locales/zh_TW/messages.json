@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "在 heatsync.org 匯出你的資料或刪除你的帳號"
+  },
+  "mc_hot_live": {
+    "message": "最熱直播"
+  },
+  "mc_hot_desc": {
+    "message": "點按直播即可新增為分頁"
+  },
+  "mc_hot_loading": {
+    "message": "正在載入最熱的直播…"
+  },
+  "mc_hot_none": {
+    "message": "現在沒有人在直播"
+  },
+  "mc_hot_adult": {
+    "message": "已隱藏 $COUNT$ 個成人直播",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

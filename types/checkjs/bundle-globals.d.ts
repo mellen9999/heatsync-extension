@@ -289,6 +289,7 @@ declare const hasResolvedHsPaint: typeof import('../../src/multichat/paints.js')
 declare const hashPaintSpec: typeof import('../../src/lib/paint-spec.js').hashPaintSpec
 declare const heldPick: typeof import('../../src/lib/emote-refs.js').heldPick
 declare const historyWentLiveEvent: typeof import('../../src/multichat/stream-line-ids.js').historyWentLiveEvent
+declare const hotRows: typeof import('../../src/multichat/hot-streams.js').hotRows
 declare const hsAnyChannelEmotes: typeof import('../../src/multichat/emotes.js').hsAnyChannelEmotes
 declare const hsApplyPageBg: typeof import('../../src/multichat/page-bg.js').hsApplyPageBg
 declare const hsApplySpellcheck: typeof import('../../src/multichat/composer-attrs.js').hsApplySpellcheck
@@ -589,6 +590,7 @@ declare const reinjectHsPaintSheet: typeof import('../../src/multichat/paints.js
 declare const rememberBlockedEmote: typeof import('../../src/multichat/emotes.js').rememberBlockedEmote
 declare const remountAllHsFillLayers: typeof import('../../src/multichat/paints.js').remountAllHsFillLayers
 declare const removedEmoteFallback: typeof import('../../src/multichat/emotes.js').removedEmoteFallback
+declare const renderHotPicker: typeof import('../../src/multichat/hot-streams.js').renderHotPicker
 declare const renderHsBadgeToken: typeof import('../../src/multichat/badges.js').renderHsBadgeToken
 declare const renderPlusTenureToken: typeof import('../../src/lib/plus-tenure.js').renderPlusTenureToken
 declare const renderSpecOf: typeof import('../../src/lib/paint-spec.js').renderSpecOf

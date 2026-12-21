@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "heatsync.org でデータを書き出す、またはアカウントを削除"
+  },
+  "mc_hot_live": {
+    "message": "いま熱いライブ"
+  },
+  "mc_hot_desc": {
+    "message": "配信をタップするとタブとして追加されます"
+  },
+  "mc_hot_loading": {
+    "message": "いちばん熱い配信を読み込み中…"
+  },
+  "mc_hot_none": {
+    "message": "いまライブ中の人はいません"
+  },
+  "mc_hot_adult": {
+    "message": "成人向け配信 $COUNT$ 件を非表示",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

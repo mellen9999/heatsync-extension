@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "i-export ang data mo o burahin ang account mo sa heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "pinakamainit na live"
+  },
+  "mc_hot_desc": {
+    "message": "pindutin ang isang stream para idagdag ito bilang tab"
+  },
+  "mc_hot_loading": {
+    "message": "nilo-load ang pinakamainit na mga stream…"
+  },
+  "mc_hot_none": {
+    "message": "walang naka-live ngayon"
+  },
+  "mc_hot_adult": {
+    "message": "$COUNT$ stream para sa matatanda ang nakatago",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

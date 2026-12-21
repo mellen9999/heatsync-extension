@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "heatsync.org पर अपना डेटा निर्यात करें या अपना खाता हटाएँ"
+  },
+  "mc_hot_live": {
+    "message": "सबसे गर्म लाइव"
+  },
+  "mc_hot_desc": {
+    "message": "किसी स्ट्रीम को टैब के रूप में जोड़ने के लिए उस पर टैप करें"
+  },
+  "mc_hot_loading": {
+    "message": "सबसे गर्म स्ट्रीम लोड हो रही हैं…"
+  },
+  "mc_hot_none": {
+    "message": "अभी कोई लाइव नहीं है"
+  },
+  "mc_hot_adult": {
+    "message": "वयस्कों के लिए $COUNT$ स्ट्रीम छिपाई गईं",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

@@ -554,11 +554,15 @@ function renderAddChannelForm(msgsEl) {
   // than buttons because adding one specific channel is still the common case
   // and should keep the primary action.
   const bulkRow = document.createElement('div')
-  bulkRow.style.cssText = 'display:flex;gap:12px;margin-top:2px;'
+  bulkRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;margin-top:2px;'
+  // the hottest streams live now (hot-streams.js): the site's live list, one tap from a tab
+  const hotLink = makeMcLink(t('mc_hot_live'))
+  hotLink.addEventListener('click', () => renderHotPicker(msgsEl))
   const importLink = makeMcLink(t('mc_import_from_twitch'))
   importLink.addEventListener('click', () => renderFollowImportPicker(msgsEl))
   const pasteLink = makeMcLink(t('mc_paste_list'))
   pasteLink.addEventListener('click', () => renderPasteListForm(msgsEl))
+  bulkRow.appendChild(hotLink)
   bulkRow.appendChild(importLink)
   bulkRow.appendChild(pasteLink)
   wrapper.appendChild(bulkRow)

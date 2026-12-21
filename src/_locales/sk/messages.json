@@ -8567,5 +8567,26 @@
   },
   "mc_set_door_account": {
     "message": "exportuj svoje dáta alebo zmaž svoj účet na heatsync.org"
+  },
+  "mc_hot_live": {
+    "message": "najžeravejšie naživo"
+  },
+  "mc_hot_desc": {
+    "message": "klepnutím na stream ho pridáš ako kartu"
+  },
+  "mc_hot_loading": {
+    "message": "načítavam najžeravejšie streamy…"
+  },
+  "mc_hot_none": {
+    "message": "práve nikto nevysiela"
+  },
+  "mc_hot_adult": {
+    "message": "skryté streamy pre dospelých: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
   }
 }

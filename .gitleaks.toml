@@ -34,7 +34,7 @@ regexes = ['''twitch/probechan''']
 
 [[allowlists]]
 description = "test fixtures: fake session-shaped jwts (header.payload.'signature1'), the worker only signs in with a jwt-looking value"
-paths = ['''tests/sw-ws-reconnect\.test\.js''', '''tests/a-placeholder-token-is-not-a-login\.test\.js''', '''tests/ws-room-lines-replay-after-a-drop\.test\.js''', '''tests/a-login-link-adopts-only-a-login-the-ext-started\.test\.js''']
+paths = ['''tests/sw-ws-reconnect\.test\.js''', '''tests/a-placeholder-token-is-not-a-login\.test\.js''', '''tests/ws-room-lines-replay-after-a-drop\.test\.js''']
 
 [[allowlists]]
 description = "render harness: a made-up 30-letter channel name for the long-tab-label shots ('twitch:' beside a 30-letter word reads as a token to the rule), not a credential"
@@ -43,3 +43,7 @@ regexes = ['''longchannelnamethatgoesonandon''']
 [[allowlists]]
 description = "test fixture: a fake heatsync session cookie (alg HS256, id u1, the signature is the word signature1), never a real token"
 paths = ['''tests/kick-gift-names-are-bounded-in-the-worker\.test\.js''']
+
+[[allowlists]]
+description = "one commit that carried a fake session-shaped jwt in a test (alg HS256, id 123, the signature is a made-up word); the file now builds it from parts, so only that one commit is named, not the path"
+commits = ['''1b5c06943a5f6603c5a503198b7418855ff7c00d''']

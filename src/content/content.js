@@ -89,15 +89,16 @@
     try {
       const urlParams = new URLSearchParams(window.location.search)
       const urlToken = urlParams.get('auth_token')
-      if (urlToken && /^[\w-]+\.[\w-]+\.[\w-]+$/.test(urlToken)) {
+      // backend echoes the nonce as ext_state (plain `state` is the OAuth CSRF token); a link with no
+      // nonce is not a login this extension started, so it is never forwarded (background checks it again)
+      const urlState = urlParams.get('ext_state') || null
+      if (urlToken && urlState && /^[\w-]+\.[\w-]+\.[\w-]+$/.test(urlToken)) {
         log(' ✓ Found auth_token in URL, sending to background (length:', urlToken.length, ')')
-        // backend echoes the nonce as ext_state (plain `state` is the OAuth CSRF token)
-        const urlState = urlParams.get('ext_state') || null
         try {
           chrome.runtime.sendMessage({ type: 'set_auth_token', token: urlToken, state: urlState })
         } catch {}
-        window.history.replaceState({}, document.title, window.location.pathname)
       }
+      if (urlToken) window.history.replaceState({}, document.title, window.location.pathname)
     } catch {}
 
     // The site clears the toolbar badge through here. heatsync.org posts

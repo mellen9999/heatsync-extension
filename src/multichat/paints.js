@@ -475,15 +475,24 @@ function dropHsPaintRule(hash) {
   hsCompositedPaintClasses.delete(`hsp-${hash}`)
 }
 
-/** Evict the oldest paint cache entry AND the CSS it was the last user of.
- * Wraps the generic evictOldestPaintEntry because only this cache owns rules. */
+// A name already on screen wears its paint class for as long as its row lives (up to the scrollback,
+// in any tab), long after its uid has left the 500-entry cache below. Dropping the rule with the uid
+// left that row unstyled: paints dropped off names on any chat with more than 500 chatters. The rules
+// are bounded on their own, by a count well past what a tab shows; a uid that speaks again re-injects.
+const HS_PAINT_RULE_MAX = 1500
+
+/** Evict the oldest paint cache entry; its rule stays until the rule cap (see above). */
 function evictOldestHsPaintEntry() {
   if (hsPaintCache.size < HS_PAINT_CACHE_MAX) return
   const oldest = hsPaintCache.keys().next().value
   if (oldest === undefined) return
-  const hash = hsPaintCache.get(oldest)?.hash
   hsPaintCache.delete(oldest)
-  dropHsPaintRule(hash)
+  // oldest rule first (Map order); a rule some cached uid still wears is skipped by dropHsPaintRule
+  if (hsPaintRuleNodes.size <= HS_PAINT_RULE_MAX) return
+  for (const hash of [...hsPaintRuleNodes.keys()]) {
+    if (hsPaintRuleNodes.size <= HS_PAINT_RULE_MAX) break
+    dropHsPaintRule(hash)
+  }
 }
 
 /** Toggle-off hygiene: drop the injected sheet + hash tracking so a later

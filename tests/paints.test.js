@@ -510,11 +510,27 @@ describe('paint rule lifecycle', () => {
     expect(getHsPaintClass('lc-shared-new')).toBe(`hsp-${shared}`)
     expect(hashesInHead().has(shared)).toBe(true)
 
-    // Age out the last wearer too — now the rule may go.
+    // Age out the last wearer too — the rule STAYS: rows already on screen still wear the class, and
+    // a name whose uid left the cache would lose its paint the moment its rule went (ext 1.7.221,
+    // "paints keep breaking" on a busy chat). It goes only when a far larger number of newer
+    // rules exist (next test).
     for (let i = 0; i < 60; i++)
       setHsPaintEntry(`lc-filler2-${i}`, mkSpec(`#${(i + 8192).toString(16).padStart(6, '0')}`))
     expect(getHsPaintClass('lc-shared-new')).toBe('')
-    expect(hashesInHead().has(shared)).toBe(false)
+    expect(hashesInHead().has(shared)).toBe(true)
+  })
+
+  test('rules are bounded: past the rule cap the oldest unreferenced rule goes, a referenced one never', () => {
+    setHsPaintEntry('lc-cap-keep', mkSpec('#010203'))
+    const keep = [...hashesInHead()][0]
+    for (let i = 0; i < 1700; i++)
+      setHsPaintEntry(`lc-cap-${i}`, mkSpec(`#${(i + 16384).toString(16).padStart(6, '0')}`))
+    // lc-cap-keep aged out of the uid cache long ago, so its rule is the oldest: gone past the cap
+    expect(getHsPaintClass('lc-cap-keep')).toBe('')
+    expect(hashesInHead().has(keep)).toBe(false)
+    // the newest wearer's rule stands
+    expect(hashesInHead().size).toBeLessThanOrEqual(1500)
+    expect(hashesInHead().has(getHsPaintClass('lc-cap-1699').slice(4))).toBe(true)
   })
 
   test('reinject restores the rule for a cached paint', () => {

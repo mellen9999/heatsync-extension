@@ -1026,7 +1026,7 @@ async function site(env: any, name: string, url: string, errs: string[], second?
   // ── 3 the ring, over everything above ──
   const ring = await ringSince(p, t0)
   if (ringBad(ring.bad).length) bad(`${name}: watchdogs fired during the whole run`, ringBad(ring.bad).slice(0, 6))
-  else ok(`${name}: the watchdog ring stayed quiet (${(BAD_RING as readonly string[]).length} kinds watched)`)
+  else ok(`${name}: the watchdog ring stayed quiet (${(BAD_RING as readonly string[]).length} kinds watched)`, `${name}: watchdogs fired during the whole run`)
   await p.close()
 }
 

@@ -76,7 +76,7 @@ export async function s12Popout() {
       else if (!flowing) bad(`${name} pop-out: chat did not flow within 45s`, st)
       else if (look.inputH < 20 || look.input > H + 1) bad(`${name} pop-out: the input bar is not on screen`, look)
       else if (look.native) bad(`${name} pop-out: the native chat shows beside the panel`)
-      else ok(`${name} pop-out: fills the window, chat flows, input on screen`)
+      else ok(`${name} pop-out: fills the window, chat flows, input on screen`, `${name} pop-out: the native chat shows beside the panel`)
       const ours = await minusHostOwn(errs, HYDRATION, url, `${name} pop-out`, { width: W, height: H })
       if (ours.length) {
         bad(`${name} pop-out: page errors`, ours.slice(0, 4))

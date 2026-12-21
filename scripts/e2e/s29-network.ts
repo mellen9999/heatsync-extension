@@ -407,7 +407,7 @@ async function slowLeg(env: Env, channel: string, errs: string[]): Promise<'done
       rows = (await panel(p)).rows ?? 0
     }
     if (rows < 5) bad('slow: the first rows never arrived on the slow line', await panel(p))
-    else ok(`slow: first rows arrived (${rows}) while the line was still slow`)
+    else ok(`slow: first rows arrived (${rows}) while the line was still slow`, 'slow: the first rows never arrived on the slow line')
     info(`slow: the page pulled ${Math.round(bytes / 1024)} KB in ${Math.round((Date.now() - g0) / 1000)}s (a 400kbps line moves about 50 KB/s)`)
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
     await sleep(10_000)
@@ -428,11 +428,11 @@ async function slowLeg(env: Env, channel: string, errs: string[]): Promise<'done
     })
     info(`slow: ${pics.n} pictures in the list 10s after the line was lifted`)
     if (pics.broken) bad(`slow: ${pics.broken} of ${pics.n} pictures are in the error state 10s after the line was lifted`, pics.sample)
-    else ok('slow: no picture in the list is in the error state')
+    else ok('slow: no picture in the list is in the error state', `slow: ${pics.broken} of ${pics.n} pictures are in the error state 10s after the line was lifted`)
     if (!(await rowsFlow(p, 30_000))) bad('slow: chat never flowed once the line was lifted', await panel(p))
     const ring = await ringSince(p, t0)
     const fails = [...errs.slice(errs0, errs0 + 2), ...ring.bad.slice(0, 3).map((e: any) => `${e.e} ${JSON.stringify(e).slice(0, 120)}`)]
-    if (fails.length) bad(`slow: no page error, a quiet watchdog ring: ${fails.join('; ')}`)
+    if (fails.length) badAs('slow: no page error, a quiet watchdog ring', fails.join('; '))
     else ok('slow: no page error, a quiet watchdog ring')
     return 'done'
   } finally {
@@ -550,7 +550,7 @@ async function workerLeg(env: Env, channel: string, errs: string[]): Promise<'do
     info(`worker: the cut lasted ${Math.round((liftAt - cutAt) / 1000)}s`)
     const ring = await ringSince(p, t0)
     const fails = [...errs.slice(errs0, errs0 + 2), ...ring.bad.slice(0, 3).map((e: any) => `${e.e} ${JSON.stringify(e).slice(0, 120)}`)]
-    if (fails.length) bad(`worker: no page error, a quiet watchdog ring: ${fails.join('; ')}`)
+    if (fails.length) badAs('worker: no page error, a quiet watchdog ring', fails.join('; '))
     else ok('worker: no page error, a quiet watchdog ring')
     const sw = await swState(env)
     if ((sw as any).errs?.length) info(`worker: hs_errors holds ${(sw as any).errs.length}: ${(sw as any).errs.slice(0, 2).join(' | ')}`)

@@ -616,7 +616,7 @@ export async function s24Native() {
     if (yt) await site(env, 'youtube', `https://www.youtube.com/watch?v=${yt.id}`, errs, known)
     else info('youtube leg not run: no live video')
     if (errs.length) bad('page errors', errs.slice(0, 5))
-    else ok('no page errors')
+    else ok('no page errors', 'page errors')
   } finally {
     await env.close()
   }

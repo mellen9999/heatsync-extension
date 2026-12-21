@@ -501,7 +501,7 @@ export async function s25Rows() {
       if (await site(env, 'youtube', `https://www.youtube.com/watch?v=${id}`, errs)) break
     }
     if (errs.length) bad('page errors from our code', errs.slice(0, 5))
-    else ok('no page errors')
+    else ok('no page errors', 'page errors from our code')
   } finally {
     await env.close()
   }

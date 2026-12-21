@@ -261,11 +261,11 @@ export async function s17MuteBlock() {
     })
 
     if (!(await rowsFlow(p, 20_000)) || !(await rowsFlow(p2, 20_000))) bad(`${ch}: chat stopped after the mute and block`)
-    else ok(`${ch}: chat flows after the mute and block`)
+    else ok(`${ch}: chat flows after the mute and block`, `${ch}: chat stopped after the mute and block`)
     // rows blanked, dropped and put back in bulk: where a row index or the stripes would drift
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad(`${ch}: overlay watchdogs fired`, ring.bad.slice(0, 6))
-    else ok(`${ch}: the watchdog ring stayed quiet`)
+    else ok(`${ch}: the watchdog ring stayed quiet`, `${ch}: overlay watchdogs fired`)
   } finally {
     await env.close()
   }

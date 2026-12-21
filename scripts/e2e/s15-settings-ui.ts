@@ -245,7 +245,7 @@ export async function s15SettingsUi() {
       await pg.bringToFront()
       const name = i ? 'kick' : 'twitch'
       if (!(await rowsFlow(pg, 60_000))) bad(`${name}: chat stopped after the settings walk`, await panel(pg))
-      else ok(`${name}: chat flows after the settings walk`)
+      else ok(`${name}: chat flows after the settings walk`, `${name}: chat stopped after the settings walk`)
       const ring = await ringSince(pg, t0)
       if (ring.bad.length) bad(`${name}: overlay watchdogs fired during the walk`, ring.bad.slice(0, 6))
     }

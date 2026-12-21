@@ -385,7 +385,7 @@ async function s18Composer(plat: Plat) {
     // /hide, /lclear and their undo drop and rebuild rows in bulk: where a row index would drift
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad(`${plat}: overlay watchdogs fired`, ring.bad.slice(0, 6))
-    else ok(`${plat}: the watchdog ring stayed quiet`)
+    else ok(`${plat}: the watchdog ring stayed quiet`, `${plat}: overlay watchdogs fired`)
   } finally {
     await env.close()
   }

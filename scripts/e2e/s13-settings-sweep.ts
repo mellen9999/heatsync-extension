@@ -194,7 +194,7 @@ async function sweep(host: string, url: string) {
     }
     // (a thin youtube chat can say nothing for 30s: a minute and a half of silence is a stop)
     if (!(await rowsFlow(p, 90_000))) bad(`${host}: chat stopped after the sweep`, await panel(p))
-    else ok(`${host}: chat still flows after the sweep`)
+    else ok(`${host}: chat still flows after the sweep`, `${host}: chat stopped after the sweep`)
     // a settings repaint is not thrash (11-16): every watchdog counts here
     const ring = await ringSince(p, t0)
     const fired = ring.bad

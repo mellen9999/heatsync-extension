@@ -140,7 +140,7 @@ export async function s11FirefoxTabs() {
       // rebuilding its pane burns the cpu of every tab left open (11-16)
       else if (s.hidAdded > owed * 0.5)
         bad(`rotation ${rot}: ${tabs[i].name} kept drawing while hidden — ${s.hidAdded} rows in ${s.hiddenS}s`)
-      else ok(`rotation ${rot}: ${tabs[i].name} back after ${s.hiddenS}s, ${s.newIn2s} new rows on the flip`)
+      else ok(`rotation ${rot}: ${tabs[i].name} back after ${s.hiddenS}s, ${s.newIn2s} new rows on the flip`, `rotation ${rot}: ${tabs[i].name} kept drawing while hidden — ${s.hidAdded} rows in ${s.hiddenS}s`)
       // a thin chat can say nothing for 30s; only one with a pace must keep moving
       if (!(await rowsFlow(p, 30_000))) {
         if (solid || (s && s.rateWin >= 30 && s.rate >= 0.5))

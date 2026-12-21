@@ -217,5 +217,5 @@ export async function composerLeg(s: Session, plat: Plat) {
   // /hide, /lclear and their undo drop and rebuild rows in bulk: where a row index would drift
   const ring = await ringSince(p, t0)
   if (ring.bad.length) bad(`${label} overlay watchdogs fired`, ring.bad.slice(0, 6))
-  else ok(`${label} the watchdog ring stayed quiet`)
+  else ok(`${label} the watchdog ring stayed quiet`, `${label} overlay watchdogs fired`)
 }

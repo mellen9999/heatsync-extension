@@ -103,7 +103,7 @@ async function pickHolds(p: any, label: string, saved: string, nav: () => Promis
   if (rec.last.active !== sv) bad(`${label}: the page moved and took the picked tab ${saved} away (now ${rec.last.active})`)
   else if (rec.wrong.length)
     bad(`${label}: the page moved and the picked tab ${saved} showed another channel's chat`, rec.wrong.slice(0, 3))
-  else ok(`${label}: the picked tab ${saved} kept its chat through the nav (${rec.last.rows} rows)`)
+  else ok(`${label}: the picked tab ${saved} kept its chat through the nav (${rec.last.rows} rows)`, `${label}: the page moved and the picked tab ${saved} showed another channel's chat`)
   // back to following the page, as the chain expects
   await p.click('.hs-mc-tab[data-tab="live"]', { timeout: 5000 }).catch(() => {})
 }
@@ -179,7 +179,7 @@ export async function s2Twitch() {
     const steps = [counts[1].listeners - counts[0].listeners, counts[2].listeners - counts[1].listeners]
     const growth = steps[0] + steps[1]
     if (steps.every((d) => d > 150) || growth > 1200) bad('listeners climb with every channel → directory → channel round', { base, counts })
-    else ok(`listeners do not climb round over round (Δ${steps.join(', Δ')})`)
+    else ok(`listeners do not climb round over round (Δ${steps.join(', Δ')})`, 'listeners climb with every channel → directory → channel round')
     const d = await dbg(p)
     if (d.err) info(`dbg: ${d.err}`)
     else info(`irc buffers: ${JSON.stringify(d.irc).slice(0, 200)}`)
@@ -270,7 +270,7 @@ export async function s2Youtube() {
     const vod = await panel(p)
     info(`vod (typed): ${JSON.stringify({ rows: vod.rows, offline: vod.offline, box: vod.box })}`)
     if (vod.rows > 0 && !vod.offline) bad('a vod opened after a livestream shows chat rows and a live panel', vod)
-    else ok('typed vod after a livestream: no stream chat, panel down')
+    else ok('typed vod after a livestream: no stream chat, panel down', 'a vod opened after a livestream shows chat rows and a live panel')
 
     // a past stream: our panel is down, so its chat replay is youtube's to show. The panel's
     // container sits on every youtube page and its native-chat hide took the replay with it.
@@ -286,7 +286,7 @@ export async function s2Youtube() {
     const home = await panel(p)
     info(`home (spa): ${JSON.stringify({ url: home.url?.slice(0, 40), rows: home.rows, offline: home.offline })}`)
     if (!home.offline && home.rows > 0) bad('youtube home after a livestream still shows a live chat panel', home)
-    else ok('home after a livestream: panel down')
+    else ok('home after a livestream: panel down', 'youtube home after a livestream still shows a live chat panel')
     await p.fill('input[name="search_query"], input#search', 'me at the zoo').catch(() => {})
     await p.keyboard.press('Enter')
     await p.waitForSelector('ytd-video-renderer a#video-title', { timeout: 20_000 }).catch(() => {})
@@ -296,7 +296,7 @@ export async function s2Youtube() {
     info(`vod (spa): ${JSON.stringify({ url: vod2.url?.slice(0, 60), rows: vod2.rows, offline: vod2.offline })}`)
     if (vod2.rows > 0 && !vod2.offline)
       bad('a vod reached by search after a livestream shows chat rows and a live panel', vod2)
-    else ok('spa vod after a livestream: no stream chat, panel down')
+    else ok('spa vod after a livestream: no stream chat, panel down', 'a vod reached by search after a livestream shows chat rows and a live panel')
     // history back to the live stream: chat comes back
     t0 = Date.now()
     for (let i = 0; i < 4 && !p.url().includes(live.id); i++) {
@@ -331,7 +331,7 @@ export async function s2Kick() {
     // connect (kick takes a kick.com origin only) and nothing noticed
     const k = (await swState(env) as any).kick
     if (!k?.net?.connects || !(k.tapAgoS?.[a] <= 30)) bad(`kick's own chat socket never delivered ${a}`, k)
-    else ok(`kick's own chat socket delivers ${a} (${k.tapAgoS[a]}s ago)`)
+    else ok(`kick's own chat socket delivers ${a} (${k.tapAgoS[a]}s ago)`, `kick's own chat socket never delivered ${a}`)
     for (let round = 0; round < 2; round++) {
       t0 = Date.now()
       await clickFirst(p, ['a[href="/browse"]', 'a[href^="/browse"]'], 'browse link')

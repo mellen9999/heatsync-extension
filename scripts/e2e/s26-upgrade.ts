@@ -353,22 +353,22 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     // rows on screen now came from saved history or the first seconds; later rows are live
     await q.evaluate(() => document.querySelectorAll('#hs-mc-messages .hs-mc-msg').forEach((r) => ((r as HTMLElement).dataset.e2eOld = '1')))
     if (!(await rowsFlow(q, 45_000))) bad(`${name}: after the upgrade chat rows never flowed`, await panel(q))
-    else ok(`${name}: the panel mounted and chat rows flow on the new build`)
+    else ok(`${name}: the panel mounted and chat rows flow on the new build`, `${name}: after the upgrade chat rows never flowed`)
     // a mark on the page's own window: it is gone only if the page was loaded again. (The count of
     // load events is not that: twitch's first load event can land after the rows already flow.)
     await q.evaluate(() => ((window as any).__e2eSame = 1))
     await sleep(30_000)
     const same = await q.evaluate(() => (window as any).__e2eSame === 1).catch(() => false)
     if (!same) bad(`${name}: the page reloaded itself within 30s of the upgrade (${loads} load events)`)
-    else ok(`${name}: the page did not reload itself (${loads} load event(s) over the wait)`)
+    else ok(`${name}: the page did not reload itself (${loads} load event(s) over the wait)`, `${name}: the page reloaded itself within 30s of the upgrade (${loads} load events)`)
     const B = await readStorage(env)
 
     // 1 nothing threw
     const ring = await ringSince(q, t0)
     if (errs.length || cons.length) bad(`${name}: errors after the upgrade`, [...errs, ...cons].slice(0, 6))
-    else ok(`${name}: no uncaught error in the worker or the page, nothing about a dead context`)
+    else ok(`${name}: no uncaught error in the worker or the page, nothing about a dead context`, `${name}: errors after the upgrade`)
     if (ring.bad.length) bad(`${name}: overlay watchdogs fired`, ring.bad.slice(0, 6))
-    else ok(`${name}: the watchdog ring stayed quiet`)
+    else ok(`${name}: the watchdog ring stayed quiet`, `${name}: overlay watchdogs fired`)
     const errA = ((A.local.hs_errors as unknown[]) || []).length
     const errB = ((B.local.hs_errors as unknown[]) || []).length
     // one name for the pass and the fail, so a rerun that held is seen holding (confirm.ts)
@@ -390,15 +390,15 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     // 3 user-visible
     const tabsAfter = ((await panel(q)).tabs || []) as string[]
     if (stable(order(tabsAfter)) !== stable(savedIds)) bad(`${name}: saved channel tabs differ after the upgrade`, { saved: savedIds, now: tabsAfter })
-    else ok(`${name}: the saved channel tabs are there in the same order`)
+    else ok(`${name}: the saved channel tabs are there in the same order`, `${name}: saved channel tabs differ after the upgrade`)
     const rows = await readRows(q)
     const mutedRows = rows.filter((r) => r.who === who.muted)
     const readable = mutedRows.filter((r) => !r.muted)
     if (readable.length) bad(`${name}: the muted chatter has ${readable.length} readable rows`, readable.slice(0, 2))
-    else ok(`${name}: the muted chatter's rows are blanked (${mutedRows.length} on screen)`)
+    else ok(`${name}: the muted chatter's rows are blanked (${mutedRows.length} on screen)`, `${name}: the muted chatter has ${readable.length} readable rows`)
     const blockedRows = rows.filter((r) => r.who === who.blocked)
     if (blockedRows.length) bad(`${name}: the blocked chatter has ${blockedRows.length} rows on screen`)
-    else ok(`${name}: the blocked chatter has no rows on screen`)
+    else ok(`${name}: the blocked chatter has no rows on screen`, `${name}: the blocked chatter has ${blockedRows.length} rows on screen`)
     // a whole word the way the rule engine reads one: letters and digits of any script on either
     // side make it another word (filter-rules.js _FR_WORD); \b knows only latin and called a row
     // where the word ran on into cyrillic a leak
@@ -408,9 +408,9 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     // rows redrawn from saved history at load are not what a hide rule was saved for here: counted, not judged
     if (said.length > hidden.length) info(`${name}: ${said.length - hidden.length} rows saying the word were redrawn from history at load (not judged)`)
     if (hidden.length) bad(`${name}: the hide rule for the word lets ${hidden.length} live rows through`, hidden.slice(0, 2).map((r) => { const at = r.body.search(re); return `${r.body.length} long, word at ${at}` }))
-    else ok(`${name}: the hide rule still hides the word on live rows (${rows.filter((r) => !r.old).length} live of ${rows.length} on screen)`)
+    else ok(`${name}: the hide rule still hides the word on live rows (${rows.filter((r) => !r.old).length} live of ${rows.length} on screen)`, `${name}: the hide rule for the word lets ${hidden.length} live rows through`)
     if (!rows.length || !rows.some((r) => r.ts)) bad(`${name}: the timestamps setting did not take (${rows.filter((r) => r.ts).length}/${rows.length} rows show one)`)
-    else ok(`${name}: the settings read back (timestamps on, ${rows.filter((r) => r.ts).length}/${rows.length} rows)`)
+    else ok(`${name}: the settings read back (timestamps on, ${rows.filter((r) => r.ts).length}/${rows.length} rows)`, `${name}: the timestamps setting did not take (${rows.filter((r) => r.ts).length}/${rows.length} rows show one)`)
     if (!mutedRows.length) info('the muted chatter was not on screen after the upgrade: the mute is proved by storage only')
     await shot(q, 's26-after-upgrade')
     await env.close()

@@ -748,7 +748,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   await p.bringToFront()
   const ring = await ringSince(p, t0)
   if (ring.bad.length) bad(`${name}: watchdogs fired`, ring.bad.slice(0, 6))
-  else ok(`${name}: the watchdog ring stayed quiet`)
+  else ok(`${name}: the watchdog ring stayed quiet`, `${name}: watchdogs fired`)
   await p.close()
 }
 
@@ -783,14 +783,14 @@ export async function s22Keys() {
       return ((await chrome.storage.local.get('hs_errors')).hs_errors || []).map((e: any) => String(e?.msg || e?.message || JSON.stringify(e)).slice(0, 160))
     })
     if ((hs as string[]).length) bad(`the add-on's error log holds ${(hs as string[]).length}`, (hs as string[]).slice(-3))
-    else ok("the add-on's error log is empty")
+    else ok("the add-on's error log is empty", `the add-on's error log holds ${(hs as string[]).length}`)
     // kick's own pop-out page now and then throws a react hydration mismatch (#418) from its own script
     const mine = errs.filter((e) => !/Minified React error #(418|423|425)/.test(e))
     if (mine.length < errs.length) info(`the host's own react hydration errors left out: ${errs.length - mine.length}`)
     if (mine.length) bad(`${mine.length} page error(s)`, mine.slice(0, 5))
-    else ok('no page errors')
+    else ok('no page errors', `${mine.length} page error(s)`)
     if (cons.length) bad(`${cons.length} console error(s) from our code`, cons.slice(0, 5))
-    else ok('no console errors from our code')
+    else ok('no console errors from our code', `${cons.length} console error(s) from our code`)
   } finally {
     await setUiSetting(env, 'viMode', false).catch(() => {})
     await env.close()

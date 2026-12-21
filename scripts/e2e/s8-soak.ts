@@ -322,7 +322,7 @@ export async function s8Soak() {
     const h = growth(heap)
     if (!h) bad('too few samples of the worker heap to judge its growth', { heap })
     else if (h.to - h.from > 15 && h.pct > 25) bad(`the worker heap grew ${h.from}→${h.to}MB (+${h.pct}%) after warm-up`, heap)
-    else ok(`the worker heap held ${h.from}→${h.to}MB after warm-up`)
+    else ok(`the worker heap held ${h.from}→${h.to}MB after warm-up`, `the worker heap grew ${h.from}→${h.to}MB (+${h.pct}%) after warm-up`)
     const e = growth(ext)
     if (e) info(`the extension process ${e.from}→${e.to}MB (+${e.pct}%)`)
     if (firstDump) info(`extension process, chrome's breakdown grew most: ${grewMost(firstDump, lastDump).join(', ') || 'nothing over 1MB'}`)

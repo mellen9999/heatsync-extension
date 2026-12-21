@@ -115,7 +115,7 @@ export async function s14FirefoxSettings() {
       if (hsEnd > hsBase) bad(`${name}: ${hsEnd - hsBase} error(s) reached hs_errors after their step was judged`)
       if (!broke.length) ok(`${name}: all ${all.length} changes from the settings tab, nothing threw, the panel stayed and drew rows`)
       if (!(await rowsFlow(p, 90_000))) bad(`${name}: chat stopped after the sweep`, await panel(p))
-      else ok(`${name}: chat still flows after the sweep`)
+      else ok(`${name}: chat still flows after the sweep`, `${name}: chat stopped after the sweep`)
       const ring = await ringSince(p, t0)
       if (ring.bad.length) bad(`${name}: overlay watchdogs fired during the sweep`, ring.bad.slice(0, 6))
     }

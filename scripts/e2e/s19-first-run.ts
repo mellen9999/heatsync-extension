@@ -130,15 +130,15 @@ export async function s19FirstRun() {
     })
     const raw = wp.text.match(RAW_KEY) || RAW_KEY.exec(wp.title)
     if (raw || wp.untranslated.length) bad('welcome shows a raw translation key', { raw: raw?.[0], untranslated: wp.untranslated, text: wp.text.slice(0, 300) })
-    else ok(`welcome text is words (title "${wp.title}", ${wp.links.length} links)`)
+    else ok(`welcome text is words (title "${wp.title}", ${wp.links.length} links)`, 'welcome shows a raw translation key')
     if (!wp.links.length) bad('welcome has no visible links', wp.text.slice(0, 200))
     const mine = extErrs.get(w) || []
     if (mine.length) bad('welcome threw', mine)
-    else ok('welcome: no page errors, no console errors')
+    else ok('welcome: no page errors, no console errors', 'welcome threw')
     // what the page and the install wrote (read before any link opens a site: a site's panel consumes the flag)
     const st0 = await stored(env, ['hs_fresh_install_hidden_tabs', 'hs_tour_seen', 'hs_tour_card', 'auth_token_encrypted'])
     if (st0.hs_tour_seen !== undefined || st0.hs_tour_card !== undefined) bad('welcome marked the tour seen/stepped', st0)
-    else ok('welcome did not touch the tour flags')
+    else ok('welcome did not touch the tour flags', 'welcome marked the tour seen/stepped')
     if (st0.hs_fresh_install_hidden_tabs !== true) bad('install did not stamp hs_fresh_install_hidden_tabs', st0)
     // every link: a click opens the place it names, in a new tab, never in the welcome tab
     const DOMAINS = ['twitch.tv', 'kick.com', 'youtube.com', 'heatsync.org', 'github.com']
@@ -156,7 +156,7 @@ export async function s19FirstRun() {
       await pop.waitForURL((u: URL) => u.toString() !== 'about:blank', { timeout: 15_000 }).catch(() => {})
       const got = pop.url()
       if (!new URL(got || 'about:blank').hostname.endsWith(dom)) bad(`welcome link "${l.text}" went to ${got}`, l)
-      else ok(`welcome link "${l.text}" → ${new URL(got).hostname}`)
+      else ok(`welcome link "${l.text}" → ${new URL(got).hostname}`, `welcome link "${l.text}" went to ${got}`)
       await pop.close().catch(() => {})
     }
     if (!w.url().includes('welcome')) bad('a welcome link navigated the welcome tab away', w.url())
@@ -285,10 +285,10 @@ export async function s19FirstRun() {
         if (!c.target) bad(`${where}: the thing it points at is not on screen`, { tgt: c.tgtRect })
         else if (!c.arrow) bad(`${where}: the target is there but no arrow is drawn`, { tgt: c.tgtRect, card: c.cardRect })
         else if (!c.arrow.in || c.arrow.onCard) bad(`${where}: the arrow is off screen or on top of the card`, { arrow: c.arrow, card: c.cardRect })
-        else ok(`${where}: card on screen, arrow ${c.arrow.glyph} on its target`)
+        else ok(`${where}: card on screen, arrow ${c.arrow.glyph} on its target`, `${where}: the arrow is off screen or on top of the card`)
       } else {
         if (c.rows.length < 3) bad(`${where}: the ${id} card shows ${c.rows.length} switches (want 3+)`, c.rows)
-        else ok(`${where}: switches shown (${c.rows.length}), card on screen`)
+        else ok(`${where}: switches shown (${c.rows.length}), card on screen`, `${where}: the ${id} card shows ${c.rows.length} switches (want 3+)`)
         if (c.arrow) bad(`${where}: the ${id} card points an arrow though it has no target`, c.arrow)
       }
       if (i === 2 && !resumed) {
@@ -314,7 +314,7 @@ export async function s19FirstRun() {
     const seen = await until(async () => (await stored(env, 'hs_tour_seen')).hs_tour_seen === true, 4000)
     const left = await stored(env, 'hs_tour_card')
     if (!seen) bad('tour: finishing did not store hs_tour_seen=true', await stored(env, ['hs_tour_seen', 'hs_tour_card']))
-    else ok('tour: finishing stores hs_tour_seen=true')
+    else ok('tour: finishing stores hs_tour_seen=true', 'tour: finishing did not store hs_tour_seen=true')
     if (left.hs_tour_card !== undefined) bad('tour: the saved step is still there after finishing', left)
     if (await p1.$('#hs-mc-tour:not([hidden])')) bad('tour: the card is still up after finishing')
     if (await p1.$('#hs-mc-tour-arrow')) bad('tour: the arrow is still up after finishing')
@@ -326,7 +326,7 @@ export async function s19FirstRun() {
     await sleep(8000)
     const again = await tourState(p1)
     if (again.shown || again.arrow) bad('tour: it came back after a reload', again)
-    else ok('tour: not back after a reload')
+    else ok('tour: not back after a reload', 'tour: it came back after a reload')
     const others: any[] = []
     for (const [name, url] of [
       ['kick', `https://kick.com/${kk}`],
@@ -338,7 +338,7 @@ export async function s19FirstRun() {
       await sleep(10_000)
       const s = await tourState(p)
       if (s.shown || s.arrow) bad(`tour: it showed again on ${name}`, s)
-      else ok(`tour: not shown on ${name}`)
+      else ok(`tour: not shown on ${name}`, `tour: it showed again on ${name}`)
       others.push(p)
     }
 
@@ -393,7 +393,7 @@ export async function s19FirstRun() {
       if (s.loading) bad(`${tab}: still on "loading..." after 15s`, s)
       else if (!s.kids || !s.text) bad(`${tab}: blank pane`, s)
       else if (RAW_KEY.test(s.text)) bad(`${tab}: raw translation key in the pane`, s.text.match(RAW_KEY)?.[0])
-      else ok(`${tab}: drew ${s.feedRows ? `${s.feedRows} posts` : s.discover ? 'the discover page' : s.pinnedRows ? `${s.pinnedRows} saved rows` : `a state: "${s.empties[0]?.slice(0, 60)}"`}`)
+      else ok(`${tab}: drew ${s.feedRows ? `${s.feedRows} posts` : s.discover ? 'the discover page' : s.pinnedRows ? `${s.pinnedRows} saved rows` : `a state: "${s.empties[0]?.slice(0, 60)}"`}`, `${tab}: raw translation key in the pane`)
       return s
     }
     // pictures that finished loading with no width are broken
@@ -403,7 +403,7 @@ export async function s19FirstRun() {
         (imgs as HTMLImageElement[]).filter((i) => i.src && i.complete && i.naturalWidth === 0 && i.offsetParent).map((i) => i.src.slice(0, 120)),
       )
       if (b.length) bad(`${tab}: ${b.length} broken picture(s)`, b.slice(0, 4))
-      else ok(`${tab}: no broken pictures`)
+      else ok(`${tab}: no broken pictures`, `${tab}: ${b.length} broken picture(s)`)
     }
     // a tag: the card shows (a tag the server does not know shows nothing, by design: ask the server)
     let tagDone = false
@@ -448,7 +448,7 @@ export async function s19FirstRun() {
             const back = await pane()
             if (!gone) bad('feed: Esc did not close the full-size picture')
             else if (!back.feedRows) bad('feed: after Esc the feed did not come back', back)
-            else ok('feed: a picture opens full size and Esc returns to the feed')
+            else ok('feed: a picture opens full size and Esc returns to the feed', 'feed: after Esc the feed did not come back')
           }
         }
       } else info('feed: no picture in these posts, picture view not tried')
@@ -478,7 +478,7 @@ export async function s19FirstRun() {
           const label = await p1.$eval('.hs-mc-tab[data-tab="feed"]', (e: HTMLElement) => (e.textContent || '').trim())
           if (!out) bad('feed: back did not return to the feed list', await pane())
           else if (label !== L('mc_tab_feed')) bad('feed: the tab still reads back after returning', label)
-          else ok('feed: back returns to the feed list')
+          else ok('feed: back returns to the feed list', 'feed: the tab still reads back after returning')
         }
       } else info('feed: no post with a thread link visible')
     }
@@ -494,7 +494,7 @@ export async function s19FirstRun() {
       const before = await panel(p1)
       if (!before.rows) bad('back on the chat tab: no rows drawn', before)
       else if (!(await rowsFlow(p1, 45_000))) bad('back on the chat tab: rows stopped flowing', await panel(p1))
-      else ok(`back on the chat tab (${chatTab}): rows flow again`)
+      else ok(`back on the chat tab (${chatTab}): rows flow again`, 'back on the chat tab: rows stopped flowing')
     }
     await shot(p1, 's19-after-tabs')
 
@@ -507,7 +507,7 @@ export async function s19FirstRun() {
     await sleep(1000)
     const pt = await pop.evaluate(() => document.body.innerText)
     if (RAW_KEY.test(pt)) bad('popup shows a raw translation key', pt.match(RAW_KEY)?.[0])
-    else ok('popup text is words')
+    else ok('popup text is words', 'popup shows a raw translation key')
     // per-site switches. The click path (popup → worker) cannot run from a tab: the worker refuses
     // any message with a tab behind it ("unauthorized sender"; the toolbar popup has none) and
     // playwright cannot reach the toolbar popup. So: the click is made and must say so out loud,
@@ -536,13 +536,13 @@ export async function s19FirstRun() {
       const off = await pressedOf(gate)
       const othersOn = (await Promise.all(['overlay-twitch', 'overlay-kick', 'overlay-youtube'].filter((g) => g !== gate).map(pressedOf))).every((v) => v === 'true')
       if (off !== 'false' || !othersOn) bad(`popup: ${gate} stored off but the page shows ${off} (others on: ${othersOn})`)
-      else ok(`popup: ${gate} stored off → the switch reads off, the others stay on`)
+      else ok(`popup: ${gate} stored off → the switch reads off, the others stay on`, `popup: ${gate} stored off but the page shows ${off} (others on: ${othersOn})`)
       await setSubs(subsBefore)
       await pop.reload({ waitUntil: 'load' })
       await sleep(500)
       const back = await pressedOf(gate)
       if (back !== 'true' || (await subsRaw()) !== rawBefore) bad(`popup: ${gate} not restored exactly`, { back, raw: await subsRaw(), want: rawBefore })
-      else ok(`popup: ${gate} restored exactly (${rawBefore})`)
+      else ok(`popup: ${gate} restored exactly (${rawBefore})`, `popup: ${gate} not restored exactly`)
     }
     {
       await pop.click('#site-pick .plat[data-gate="overlay-twitch"]')
@@ -555,7 +555,7 @@ export async function s19FirstRun() {
     await pop.fill('#popout-input', `https://kick.com/${kk}`)
     const plat = await until(() => pop.$eval('#plat-pick .plat[data-plat="kick"]', (b: Element) => b.getAttribute('aria-selected') === 'true'), 2000)
     if (!plat) bad('popup: pasting a kick url did not select kick')
-    else ok('popup: a pasted kick url selects kick')
+    else ok('popup: a pasted kick url selects kick', 'popup: pasting a kick url did not select kick')
     for (const p of ['twitch', 'youtube', 'twitch']) {
       await pop.click(`#plat-pick .plat[data-plat="${p}"]`)
       if ((await pop.$eval(`#plat-pick .plat[data-plat="${p}"]`, (b: Element) => b.getAttribute('aria-selected'))) !== 'true') bad(`popup: ${p} did not select`)
@@ -569,12 +569,12 @@ export async function s19FirstRun() {
     await pop.click('#link-feedback')
     const fbShut = await pop.$eval('#fb-pane', (e: HTMLElement) => e.hidden)
     if (!fbOpen || bug !== 'true' || !fbShut) bad('popup: feedback link/kind did not open, switch and close', { fbOpen, bug, fbShut })
-    else ok('popup: feedback opens, switches kind, closes (nothing sent)')
+    else ok('popup: feedback opens, switches kind, closes (nothing sent)', 'popup: feedback link/kind did not open, switch and close')
     // the error count reads the log
     const logLen = ((await stored(env, 'hs_errors')).hs_errors || []).length
     const linkTxt = await pop.$eval('#link-errors', (e: Element) => (e.textContent || '').trim())
     if (!linkTxt.includes(String(logLen))) bad('popup: the errors link does not show the log length', { linkTxt, logLen })
-    else ok(`popup: errors link reads "${linkTxt}"`)
+    else ok(`popup: errors link reads "${linkTxt}"`, 'popup: the errors link does not show the log length')
     // footer links are real
     const foot = await pop.$$eval('.footer a[href^="https://"]', (a: Element[]) => a.map((x) => (x as HTMLAnchorElement).href))
     if (foot.length !== 2) bad('popup: footer has not both https links', foot)
@@ -585,7 +585,7 @@ export async function s19FirstRun() {
     else {
       await win.waitForURL((u: URL) => u.toString() !== 'about:blank', { timeout: 10_000 }).catch(() => {})
       if (win.url() !== `https://www.twitch.tv/popout/${tw}/chat`) bad('popup: popout opened the wrong page', win.url())
-      else ok('popup: popout chat opens the channel\'s popout')
+      else ok('popup: popout chat opens the channel\'s popout', 'popup: popout opened the wrong page')
       await win.close().catch(() => {})
     }
     if (popErrs.length) bad('popup logged console errors', popErrs)
@@ -600,16 +600,16 @@ export async function s19FirstRun() {
       )
     else ok("the add-on's error log is empty")
     if (errs.length) bad(`${errs.length} page error(s)`, errs.slice(0, 5))
-    else ok('no page errors on any site')
+    else ok('no page errors on any site', `${errs.length} page error(s)`)
     if (cons.length) bad(`${cons.length} console error(s) from our code`, cons.slice(0, 5))
-    else ok('no console errors from our code')
+    else ok('no console errors from our code', `${cons.length} console error(s) from our code`)
     const bads: string[] = []
     for (const p of [p1, ...others]) {
       const r = await ringSince(p, t0)
       for (const e of r.bad) bads.push(`${new URL(p.url()).hostname}: ${e.e} ${JSON.stringify(e).slice(0, 140)}`)
     }
     if (bads.length) bad('watchdog events during the run', bads.slice(0, 6))
-    else ok('the watchdog ring stayed quiet')
+    else ok('the watchdog ring stayed quiet', 'watchdog events during the run')
     const own = [...extErrs.entries()].filter(([pg]) => String(pg.url()).startsWith('chrome-extension://')).flatMap(([, e]) => e)
     if (own.length) bad('an extension page threw or logged errors', own.slice(0, 5))
   } finally {

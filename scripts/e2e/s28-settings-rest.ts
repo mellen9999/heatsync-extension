@@ -825,9 +825,9 @@ export async function s28SettingsRest() {
     await p.bringToFront()
     const ring = await ringSince(p, t0)
     if (ring.bad.length) bad('the overlay watchdogs fired', ring.bad.slice(0, 6))
-    else ok('the watchdog ring stayed quiet')
+    else ok('the watchdog ring stayed quiet', 'the overlay watchdogs fired')
     if (errs.length) bad(`page errors over the run: ${errs.length}`, errs.slice(0, 4))
-    else ok('no page error over the whole run')
+    else ok('no page error over the whole run', `page errors over the run: ${errs.length}`)
   } finally {
     await env.close()
   }

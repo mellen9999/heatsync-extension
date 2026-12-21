@@ -174,7 +174,7 @@ async function siteSwitch(env: Env, p: any, url: string) {
   await setUiSetting(env, 'subsystems', { 'overlay-twitch': true, 'overlay-kick': true, 'overlay-youtube': true })
   await p.goto(url, { waitUntil: 'domcontentloaded' })
   if (!(await waitPanel(p)) || !(await rowsFlow(p, 30_000))) bad('switched back on: the panel did not return with chat flowing')
-  else ok('switched back on: the panel returns with chat flowing')
+  else ok('switched back on: the panel returns with chat flowing', 'switched back on: the panel did not return with chat flowing')
 }
 
 export async function s6Settings() {

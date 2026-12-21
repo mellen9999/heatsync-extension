@@ -85,7 +85,7 @@ async function popoutLeg(s: Session) {
     else if (!flowing) bad(`firefox ${name} pop-out: chat did not flow within 45s`, st)
     else if (look.inputH < 20 || look.input > ih + 1) bad(`firefox ${name} pop-out: the input bar is not on screen`, look)
     else if (look.native) bad(`firefox ${name} pop-out: the native chat shows beside the panel`)
-    else ok(`firefox ${name} pop-out: fills the window, chat flows, input on screen`)
+    else ok(`firefox ${name} pop-out: fills the window, chat flows, input on screen`, `firefox ${name} pop-out: the native chat shows beside the panel`)
     // a react hydration error (kick's #418) shows in firefox's console, not to a script outside
     const hydr = (await s.ff.consoleMessages('Minified React error')).concat(await s.ff.consoleMessages('Hydration failed'))
     if (hydr.length) bad(`firefox ${name} pop-out: react hydration errors in the console`, hydr.slice(0, 3).map((m) => m.slice(0, 160)))
@@ -209,10 +209,10 @@ async function muteBlockLeg(s: Session) {
   })
 
   if (!(await rowsFlow(p, 20_000)) || !(await rowsFlow(p2, 20_000))) bad(`firefox twitch: ${ch}: chat stopped after the mute and block`)
-  else ok(`firefox twitch: ${ch}: chat flows after the mute and block`)
+  else ok(`firefox twitch: ${ch}: chat flows after the mute and block`, `firefox twitch: ${ch}: chat stopped after the mute and block`)
   const ring = await ringSince(p, t0)
   if (ring.bad.length) bad(`firefox twitch: ${ch}: overlay watchdogs fired`, ring.bad.slice(0, 6))
-  else ok(`firefox twitch: ${ch}: the watchdog ring stayed quiet`)
+  else ok(`firefox twitch: ${ch}: the watchdog ring stayed quiet`, `firefox twitch: ${ch}: overlay watchdogs fired`)
 }
 
 export async function s30FirefoxPanel() {

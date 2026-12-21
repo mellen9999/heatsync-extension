@@ -70,7 +70,7 @@ async function flows(p: Page, label: string, expect?: string, ms = 45_000, ff?: 
     if (ff) await ffYtWall(ff)
     bad(`${label}: chat did not flow in the panel within ${ms / 1000}s`, st)
   }  else if (expect && live && !live.toLowerCase().includes(expect.slice(0, 10))) bad(`${label}: live tab names "${live}"`)
-  else ok(`${label}: chat flows`)
+  else ok(`${label}: chat flows`, `${label}: live tab names "${live}"`)
   return flowing
 }
 
@@ -95,7 +95,7 @@ async function kick(ff: FF, p: Page) {
   const tap = JSON.parse((await ff.page<string>('return document.documentElement.dataset.hsDbgKickTap || "{}"').catch(() => '{}')) || '{}')
   const last = (tap.tap || []).find(([s]: [string]) => s === a)?.[1]?.lastAt || 0
   if (!tap.net?.connects || Date.now() - last > 30_000) bad(`ff kick: kick's own chat socket never delivered ${a}`, { net: tap.net, tap: tap.tap })
-  else ok(`ff kick: kick's own chat socket delivers ${a}`)
+  else ok(`ff kick: kick's own chat socket delivers ${a}`, `ff kick: kick's own chat socket never delivered ${a}`)
   await ff.page(`document.querySelector('a[href="/browse"], a[href^="/browse"]')?.click(); return 1`)
   await sleep(8000)
   const br = await ff.page<{ path: string; noChannel: boolean; h: number }>(`
@@ -104,7 +104,7 @@ async function kick(ff: FF, p: Page) {
   if (!br.path.startsWith('/browse')) info(`ff kick: browse link did not navigate (${br.path})`)
   else if (!br.noChannel || (br.h >= 0 && br.h < 150))
     bad('ff kick: browse reached in-page reads as a channel page or squeezes the panel', br)
-  else ok('ff kick: browse reads as no channel, panel usable')
+  else ok('ff kick: browse reads as no channel, panel usable', 'ff kick: browse reached in-page reads as a channel page or squeezes the panel')
   const to = await ff.page<string>(`
     const h = [...document.querySelectorAll('a[href^="/"]')].map((x) => x.getAttribute('href') || '')
       .filter((h) => /^\\/[A-Za-z0-9_-]{3,}$/.test(h) && !/^\\/(browse|categories|following|search|login|signup|terms|privacy|dmca)/.test(h) && h.slice(1).toLowerCase() !== '${a}')[0]
@@ -135,7 +135,7 @@ async function kick(ff: FF, p: Page) {
   const dot = await ff.page<string>(`return document.querySelector('.hs-mc-tab[data-tab="live"]')?.dataset.live`)
   if (path !== `/${off}`) info(`ff kick offline check skipped: the in-page hop to /${off} never landed (still ${path})`)
   else if (dot === 'true') bad(`ff kick: offline channel ${off} reached in-page reads live`)
-  else ok('ff kick: offline channel reached in-page reads offline')
+  else ok('ff kick: offline channel reached in-page reads offline', `ff kick: offline channel ${off} reached in-page reads live`)
 }
 
 async function youtube(ff: FF, p: Page) {
@@ -148,14 +148,14 @@ async function youtube(ff: FF, p: Page) {
   const vod: any = await panel(p)
   if (vod.err) bad('ff yt: the vod page could not be read', vod.err)
   else if (vod.rows > 0 && !vod.offline) bad('ff yt: a vod opened after a livestream shows chat rows and a live panel', vod)
-  else ok('ff yt: typed vod after a livestream: no stream chat, panel down')
+  else ok('ff yt: typed vod after a livestream: no stream chat, panel down', 'ff yt: a vod opened after a livestream shows chat rows and a live panel')
   if (!(await land(ff, p, url, 'ff yt-live-again', YT_FLOW_MS))) return
   await ff.page(`document.querySelector('a#logo, ytd-topbar-logo-renderer a')?.click(); return 1`)
   await sleep(8000)
   const home: any = await panel(p)
   if (home.err) bad('ff yt: the home page could not be read', home.err)
   else if (!home.offline && home.rows > 0) bad('ff yt: home after a livestream still shows a live chat panel', home)
-  else ok('ff yt: home (in-page) after a livestream: panel down')
+  else ok('ff yt: home (in-page) after a livestream: panel down', 'ff yt: home after a livestream still shows a live chat panel')
   await ff.page('history.back(); return 1')
   await sleep(6000)
   if ((await ff.page<string>('return location.href')).includes(live.id)) await flows(p, 'ff yt-back-to-live', undefined, YT_FLOW_MS)

@@ -666,7 +666,12 @@ function buildMessageDiv(m, tabId) {
   if (uidTwitch) {
     badges += renderThirdPartyBadges(uidTwitch)
     if (mcCosmeticsNeedLookup(uidTwitch)) queueMcCosmeticsLookup(uidTwitch)
+    // The paint asks on its own: the line above only fires while the 7TV answer is missing, so a
+    // chatter whose 7TV answer was cached never had a paint that left the cache (evicted, expired)
+    // asked for again, and their name stayed plain on every row built after (a no-op while fresh).
+    queuePaintLookup(uidTwitch)
   }
+  if (m.hsPaintUid) queuePaintLookup(m.hsPaintUid)
   // twitch chat rows carry no platform (convention); anything else unknown renders [?]
   const mark = platformMark(m.platform || 'twitch') // origin: drives identity, not the tag
   // sent through heatsync (by message id, any viewer's): [H] whatever platform echoed it

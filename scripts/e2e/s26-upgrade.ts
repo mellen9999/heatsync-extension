@@ -353,8 +353,12 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     }
     // rows on screen now came from saved history or the first seconds; later rows are live
     await q.evaluate(() => document.querySelectorAll('#hs-mc-messages .hs-mc-msg').forEach((r) => ((r as HTMLElement).dataset.e2eOld = '1')))
-    if (!(await rowsFlow(q, 45_000))) bad(`${name}: after the upgrade chat rows never flowed`, await panel(q))
-    else ok(`${name}: the panel mounted and chat rows flow on the new build`, `${name}: after the upgrade chat rows never flowed`)
+    if (!(await rowsFlow(q, 45_000))) {
+      // twice on a busy room on the 12-21 nightly the pane sat at its history for 45s, with live rows on it by the next check: say what
+      // the worker held then (its rooms, its sockets, its errors) and the page's own ring, so the next one names it
+      info(`${name}: rows never flowed; worker=${JSON.stringify(await swState(env).catch(() => null)).slice(0, 700)}; ring=${JSON.stringify((await ringSince(q, t0)).counts)}`)
+      bad(`${name}: after the upgrade chat rows never flowed`, await panel(q))
+    } else ok(`${name}: the panel mounted and chat rows flow on the new build`, `${name}: after the upgrade chat rows never flowed`)
     // a mark on the page's own window: it is gone only if the page was loaded again. (The count of
     // load events is not that: twitch's first load event can land after the rows already flow.)
     await q.evaluate(() => ((window as any).__e2eSame = 1))

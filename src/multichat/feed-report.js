@@ -3,7 +3,9 @@
 // The row menu's "report" opens the seven reasons; picking one is the ask and sends it. The answer
 // is one plain line, and "reported" shows only once the site took it, so a reporter never sees a
 // confirmation that is not true. One report per post per session: the site keeps its own record
-// of the rest. Signed out: the one login line, nothing sent. Rides apiFetch like every feed call.
+// of the rest. Signed out it works the same, through the site's no-account door (POST
+// /api/report/csam, no token): every reason goes to the moderators' queue, and only csam and ncii
+// take the legal path. Rides apiFetch like every feed call.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES).
 
@@ -12,9 +14,9 @@ const FEED_REPORT_REASONS = ['spam', 'harassment', 'csam', 'ncii', 'impersonatio
 const feedReported = new Set() // post ids the site took a report for, this session
 const feedReporting = new Set() // post ids with a report in flight
 
-/** can this post be reported by this person: signed in, a real post, not their own */
+/** can this post be reported by this person: a real post, not their own; signed in or signed out (undecided yet is neither) */
 function feedReportable(m) {
-  return !!(hsAuthToken && m?.base36_id && !m.removed && !isOwnFeedPost(m))
+  return !!(hsAuthToken != null && m?.base36_id && !m.removed && !isOwnFeedPost(m))
 }
 
 /**
@@ -37,12 +39,14 @@ function feedReportMenu(m, x, y, keyboard, open = showHsCtxMenu) {
 }
 
 async function feedReportSend(id, reason) {
-  if (!hsAuthToken) return hsNeedsAccountToast()
   if (feedReported.has(id) || feedReporting.has(id) || !FEED_REPORT_REASONS.includes(reason)) return
   feedReporting.add(id)
   try {
-    const r = await apiFetch('/api/report', {
+    // no token: the no-account door, the same body, no Authorization header
+    const out = !hsAuthToken
+    const r = await apiFetch(out ? '/api/report/csam' : '/api/report', {
       method: 'POST',
+      auth: !out,
       body: { content_id: id, content_type: 'message', reason },
     })
     if (r?.ok) {

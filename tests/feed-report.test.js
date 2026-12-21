@@ -42,7 +42,7 @@ function load({ auth = true } = {}) {
     isOwnFeedPost: (m) => !!m.own,
     showToast: (m, k) => toasts.push([m, k]),
     apiFetch: async (path, opts = {}) => {
-      calls.push({ path, method: opts.method, body: opts.body })
+      calls.push({ path, method: opts.method, auth: opts.auth, body: opts.body })
       return reply(path)
     },
   }
@@ -93,6 +93,7 @@ describe('the reasons', () => {
       {
         path: '/api/report',
         method: 'POST',
+        auth: true,
         body: { content_id: 'abc12', content_type: 'message', reason: 'harassment' },
       },
     ])
@@ -136,12 +137,34 @@ describe('the answer is one plain line, and "reported" only when the site took i
     expect(toasts).toEqual([[t('mc_needs_account'), 'info']])
   })
 
-  test('signed out: the login line and nothing goes out', async () => {
+  test('signed out: every reason goes to the no-account door, no token, and the answer is the same line', async () => {
+    for (const reason of ['spam', 'harassment', 'csam', 'ncii', 'impersonation', 'doxxing', 'other']) {
+      const a = load({ auth: false })
+      await a.feedReportSend('abc12', reason)
+      expect(calls).toEqual([
+        {
+          path: '/api/report/csam',
+          method: 'POST',
+          auth: false,
+          body: { content_id: 'abc12', content_type: 'message', reason },
+        },
+      ])
+      expect(toasts).toEqual([['reported', 'success']])
+      expect(a.feedReportItem(post(), 0, 0, false)).toEqual({ act: 'report', label: 'reported', disabled: true })
+      await win.happyDOM.close()
+    }
+  })
+
+  test('signed out, a refusal is never "reported", and no login line either', async () => {
     const a = load({ auth: false })
-    await a.feedReportSend('abc12', 'spam')
-    expect(calls).toEqual([])
-    expect(toasts).toEqual([[t('mc_needs_account'), 'info']])
-    expect(a.feedReportable(post())).toBe(false)
+    reply = () => ({ ok: false, status: 429, error: 'too many reports' })
+    await a.feedReportSend('abc12', 'doxxing')
+    expect(toasts).toEqual([['slow down, try again in a minute', 'error']])
+    expect(a.feedReportItem(post(), 0, 0, false).label).toBe('report')
+  })
+
+  test('before the sign-in state is known the row is not offered', () => {
+    expect(load({ auth: null }).feedReportable(post())).toBe(false)
   })
 
   test('a reason the site does not know is never sent', async () => {
@@ -169,12 +192,13 @@ describe('once per post per session', () => {
 })
 
 describe('who is offered it', () => {
-  test('not your own post, not a removed one, not signed out', () => {
+  test('not your own post, not a removed one; signed out is offered it too', () => {
     const a = load()
     expect(a.feedReportable(post())).toBe(true)
     expect(a.feedReportable(post({ own: true }))).toBe(false)
     expect(a.feedReportable(post({ removed: { kind: 'spam' } }))).toBe(false)
     expect(a.feedReportable({})).toBe(false)
+    expect(load({ auth: false }).feedReportable(post())).toBe(true)
   })
 
   function menuLabels(m, auth = true) {
@@ -220,7 +244,7 @@ describe('who is offered it', () => {
   test('your own post does not', () => {
     expect(menuLabels(post({ own: true }))).not.toContain('report')
   })
-  test('signed out does not', () => {
-    expect(menuLabels(post(), false)).not.toContain('report')
+  test('signed out carries it too', () => {
+    expect(menuLabels(post(), false)).toContain('report')
   })
 })

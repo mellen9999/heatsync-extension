@@ -2830,7 +2830,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
       fn: () => feedBookmarkToggle(feedMsg.base36_id),
     })
   }
-  // the thread link is public: copy link / share for a signed-out reader too; report needs the account
+  // the thread link is public: copy link / share for a signed-out reader too; report works signed out (queue only)
   if (feedMsg) items.push(...feedLinkItems(feedMsg))
   if (feedMsg && feedReportable(feedMsg)) items.push(feedReportItem(feedMsg, x, y, keyboard))
   // Hide / show this chatter's heatsync name paint — only for a row whose name

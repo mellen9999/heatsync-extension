@@ -1,0 +1,4 @@
+# every version the emote list's vector file (emote-list.vectors.json) has had, oldest first.
+# one line each: <sha256 of the file>  <date>  <what changed>. the last line is the file as it is now.
+# append a line whenever the vector file changes (tests/unit/emote-list-vectors.test.ts fails until you do). a client holds this file once it ports the list; the audit (bun run check:api-contract) judges each copy against it.
+bba3abc08087cb1316cc023818f1ece137c53c692e1ddd64e7f3221a73d579a5  2026-12-21  the rules of your emotes list: clean (what a saved-emote record may hold), union (how a list meets another: sign-in and a pasted code), the plain-text code (encode, decode, crc32). version 1

@@ -181,6 +181,9 @@ for pair in \
   shared/emote-usage.ts:shared/emote-usage.ts \
   shared/emote-mark.ts:shared/emote-mark.ts \
   shared/emote-law.vectors.json:shared/emote-law.vectors.json \
+  shared/emote-list.ts:shared/emote-list.ts \
+  shared/emote-list.vectors.json:shared/emote-list.vectors.json \
+  shared/emote-list.vectors.history:shared/emote-list.vectors.history \
   shared/emote-mark.vectors.json:shared/emote-mark.vectors.json \
   shared/emote-mods.vectors.json:shared/emote-mods.vectors.json \
   shared/emote-only.ts:shared/emote-only.ts \

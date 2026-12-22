@@ -337,7 +337,7 @@
        OWN sends the hardest to read — removed; direction is the signal now.) */
     .hs-whisper-msg.hs-whisper-out { border-left: 3px solid var(--hs-brand); }
     /* a send that did not go through: the inline receipt stops claiming it did (the toast says why) */
-    .hs-mc-dm-inline { border-left: 0; }
+    .hs-mc-feed-inline.hs-mc-dm-inline { border-left: 0; }
     .hs-mc-dm-inline.hs-whisper-failed { text-decoration: line-through; }
     .hs-mc-dm-inline.hs-whisper-failed .hs-cmd-mark { text-decoration: none; }
     .hs-whisper-msg.hs-whisper-in { border-left: 3px solid var(--hs-reply); }

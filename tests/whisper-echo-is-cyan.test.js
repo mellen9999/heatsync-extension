@@ -7,10 +7,12 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
 const src = readFileSync(new URL('../src/multichat/main-messages.js', import.meta.url), 'utf8')
-const row = src.slice(src.indexOf("m.type === 'inline-dm'"), src.indexOf("m.type === 'inline-dm'") + 4000)
+const from = src.indexOf("m.type === 'inline-dm'")
+const row = src.slice(from, src.indexOf('return div', from))
 
 test('a sent whisper row and a received one share the cyan whisper accent', () => {
-  expect(row).toContain("div.style.borderLeftColor = 'var(--hs-reply)'")
+  expect(row).not.toContain('borderLeftColor') // cyan text only: no bar, border or outline
+  expect(row).toContain('hs-whisper-word')
   expect(row).not.toMatch(/outgoing\s*\?\s*'var\(--hs-brand\)'/)
 })
 

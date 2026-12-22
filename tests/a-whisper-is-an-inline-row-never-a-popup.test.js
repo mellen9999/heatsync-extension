@@ -70,6 +70,7 @@ describe('the row', () => {
   })
   test('the stylesheet: label and words cyan, a link white and underlined, nothing filled', () => {
     const css = read('src/multichat/styles/02-tab-bar.css')
+    expect(css).toMatch(/\.hs-mc-dm-inline \{ border-left: 0; \}/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-word \{ color: var\(--hs-reply\)/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text \{ color: var\(--hs-reply\)/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)

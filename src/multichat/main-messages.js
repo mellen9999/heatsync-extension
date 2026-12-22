@@ -274,11 +274,10 @@ function buildMessageDiv(m, tabId) {
   // Inline DM/whisper notification
   if (m.type === 'inline-dm') {
     const div = document.createElement('div')
-    // A whisper is cyan (--hs-reply, the whisper accent) sent or received, on every client: rail, label and
-    // words, no fill. "whisper from name:" / "whisper to name:" carries the direction.
+    // A whisper is cyan (--hs-reply, the whisper accent) sent or received, on every client: label and
+    // words only, no fill, no bar. "whisper from name:" / "whisper to name:" carries the direction.
     div.className = `hs-mc-feed-inline hs-mc-dm-inline ${m.outgoing ? 'hs-whisper-out' : 'hs-whisper-in'}${m.failed ? ' hs-whisper-failed' : ''}`
     if (m.sendId) div.dataset.sendId = m.sendId
-    div.style.borderLeftColor = 'var(--hs-reply)'
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
     // Heatsync paint (twitch whispers AND native heatsync DMs), then 7TV on

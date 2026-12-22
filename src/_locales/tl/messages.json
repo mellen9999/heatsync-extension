@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] mga reply"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers at DMs"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping sa bagong post sa feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping sa bawat sagot sa anumang thread"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping sa whisper o direktang mensahe"
   },
   "mc_settings_twitch_events": {
     "message": "mga stream event"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "huwag magpadala ng typing/presence signal sa platform"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast ng whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "popup toast kapag may dumating na whisper o dm habang nasa ibang tab ka — i-click para pumunta sa mga whisper"
-  },
   "mc_settings_notif_moment": {
     "message": "mga alerto ng moment"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "mga subsystem"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "mga whisper"
   },
   "mc_automod_label": {
     "message": "hold ng automod"

@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] phản hồi"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers và DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping khi có bài đăng mới trên feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping mỗi lần có câu trả lời trong bất kỳ chủ đề nào"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping khi nhận whisper hoặc DM"
   },
   "mc_settings_twitch_events": {
     "message": "sự kiện stream"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "không gửi tín hiệu đang gõ/hiện diện lên nền tảng"
   },
-  "mc_settings_whisper_toast": {
-    "message": "thông báo whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast bật lên khi có whisper hoặc dm đến lúc bạn đang ở tab khác — bấm để chuyển tới whisper"
-  },
   "mc_settings_notif_moment": {
     "message": "cảnh báo khoảnh khắc"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "hệ thống con"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whispers"
   },
   "mc_automod_label": {
     "message": "automod đang giữ"

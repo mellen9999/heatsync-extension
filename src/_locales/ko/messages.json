@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] 답글"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] 귓속말 & DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "피드에 새 게시물 시 알림"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "모든 스레드의 답글마다 알림"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "귓속말 또는 DM 시 알림"
   },
   "mc_settings_twitch_events": {
     "message": "스트림 이벤트"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "입력 중/접속 신호를 플랫폼에 보내지 않음"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper 토스트"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "다른 탭에 있을 때 whisper나 dm이 오면 팝업 토스트 — 누르면 whisper로 이동"
-  },
   "mc_settings_notif_moment": {
     "message": "순간 알림"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "하위 시스템"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisper"
   },
   "mc_automod_label": {
     "message": "automod 보류"

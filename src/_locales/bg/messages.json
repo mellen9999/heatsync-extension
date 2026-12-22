@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] отговори"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers и DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "известие при нова публикация в потока"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "известие при всеки отговор в нишка"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "известие при уиспър или директно съобщение"
   },
   "mc_settings_twitch_events": {
     "message": "събития на стрийма"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "не изпраща сигнали за писане/присъствие към платформата"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast за whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "изскачащ toast, когато пристигне whisper или dm, докато си в друг таб — клик за скок към whispers"
-  },
   "mc_settings_notif_moment": {
     "message": "известия за моменти"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "подсистеми"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "шепоти"
   },
   "mc_automod_label": {
     "message": "automod задържа"

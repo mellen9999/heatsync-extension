@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] svar"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers og DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping ved nytt innlegg i feeden"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping ved hvert svar i en tråd"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping ved hvisk eller DM"
   },
   "mc_settings_twitch_events": {
     "message": "stream-hendelser"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "ikke send skrive-/tilstedeværelsessignaler til plattformen"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper-varsel"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "popup-varsel når en whisper eller dm kommer mens du er på en annen fane — klikk for å hoppe til whispers"
-  },
   "mc_settings_notif_moment": {
     "message": "øyeblikksvarsler"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "delsystemer"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whispers"
   },
   "mc_automod_label": {
     "message": "automod-kø"

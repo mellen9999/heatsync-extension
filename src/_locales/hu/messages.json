@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] válaszok"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers és DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping új bejegyzésnél a feedben"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping minden válasznál bármely szálban"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping súgásnál vagy közvetlen üzenetben"
   },
   "mc_settings_twitch_events": {
     "message": "stream-események"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "ne küldjön gépelés/jelenlét jelzéseket a platformnak"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper értesítés"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "felugró értesítés, ha whisper vagy dm érkezik, miközben másik lapon vagy — kattints rá, hogy a whisperekre ugorj"
-  },
   "mc_settings_notif_moment": {
     "message": "pillanat riasztások"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "alrendszerek"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisperek"
   },
   "mc_automod_label": {
     "message": "automod tartás"

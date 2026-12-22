@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] balasan"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers dan DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping apabila ada catatan baharu dalam suapan"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping pada setiap balasan dalam mana-mana utas"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping pada bisikan atau mesej terus"
   },
   "mc_settings_twitch_events": {
     "message": "acara stream"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "jangan siarkan isyarat menaip/kehadiran kepada platform"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast popup bila whisper atau dm tiba semasa kau di tab lain — klik untuk ke whisper"
-  },
   "mc_settings_notif_moment": {
     "message": "amaran detik"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsistem"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisper"
   },
   "mc_automod_label": {
     "message": "tahanan automod"

@@ -1225,20 +1225,6 @@ const SETTINGS = [
 
   // ── notifs / inline notifications ─────────────────────────────────────
   {
-    key: 'whisperToast',
-    basic: true,
-    type: 'bool',
-    default: true,
-    scope: 'sync',
-    category: 'notifs',
-    section: 'whispers',
-    sectionKey: 'mc_settings_sub_whispers',
-    labelKey: 'mc_settings_whisper_toast',
-    tipKey: 'mc_settings_whisper_toast_desc',
-    control: 'pill',
-    runtimeVar: 'whisperToastEnabled',
-  },
-  {
     key: 'streamEventTabHighlight',
     basic: true,
     type: 'bool',
@@ -1260,7 +1246,7 @@ const SETTINGS = [
     labelKey: 'mc_settings_inline_notifs',
     control: 'pill',
     runtimeVar: 'inlineNotifs',
-    default: { op: true, mop: true, re: true, dm: false, moment: true },
+    default: { op: true, mop: true, re: true, moment: true },
     options: [
       {
         value: 'op',
@@ -1288,15 +1274,6 @@ const SETTINGS = [
         borderColor: 'var(--hs-cyan)',
         labelKey: 'mc_settings_notif_re',
         tipKey: 'mc_settings_notif_re_desc',
-      },
-      {
-        value: 'dm',
-        default: false,
-        tag: '[DM]',
-        color: 'var(--hs-yellow)',
-        borderColor: 'var(--hs-yellow)',
-        labelKey: 'mc_settings_notif_dm',
-        tipKey: 'mc_settings_notif_dm_desc',
       },
       {
         value: 'moment',

@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] vastaukset"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers ja DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ilmoitus uudesta julkaisusta feedissä"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ilmoitus jokaisesta vastauksesta missä tahansa ketjussa"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ilmoitus kuiskauksesta tai suoraviestistä"
   },
   "mc_settings_twitch_events": {
     "message": "striimitapahtumat"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "älä lähetä kirjoitus-/läsnäolosignaaleja alustalle"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper-ilmoitus"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "ponnahdusilmoitus kun whisper tai dm saapuu ollessasi toisella välilehdellä — klikkaa hypätäksesi whispereihin"
-  },
   "mc_settings_notif_moment": {
     "message": "hetki-hälytykset"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "alijärjestelmät"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisperit"
   },
   "mc_automod_label": {
     "message": "automod-pito"

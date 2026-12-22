@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] răspunsuri"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers și DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping la o postare nouă în feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping la fiecare răspuns dintr-un fir"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping la șoaptă sau mesaj direct"
   },
   "mc_settings_twitch_events": {
     "message": "evenimente stream"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "nu trimite platformei semnale de tastare/prezență"
   },
-  "mc_settings_whisper_toast": {
-    "message": "notificare whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "notificare popup când vine un whisper sau dm cât ești pe alt tab — click ca să sari la whisper-uri"
-  },
   "mc_settings_notif_moment": {
     "message": "alerte de moment"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsisteme"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisper-uri"
   },
   "mc_automod_label": {
     "message": "reținut de automod"

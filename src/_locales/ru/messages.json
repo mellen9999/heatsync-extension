@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] ответы"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] шёпоты и DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "уведомление при новом посте в ленте"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "уведомление на каждый ответ в любой ветке"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "уведомление при шёпоте или личном сообщении"
   },
   "mc_settings_twitch_events": {
     "message": "события стрима"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "не слать платформе сигналы набора текста и присутствия"
   },
-  "mc_settings_whisper_toast": {
-    "message": "тост о шёпоте"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "всплывающий тост, когда приходит шёпот или лс, пока ты на другой вкладке — клик переносит к шёпотам"
-  },
   "mc_settings_notif_moment": {
     "message": "оповещения о моментах"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "подсистемы"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "шёпоты"
   },
   "mc_automod_label": {
     "message": "automod задержал"

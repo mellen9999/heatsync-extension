@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] відповіді"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] шепіт і DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "сповіщення при новому пості в стрічці"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "сповіщення на кожну відповідь у будь-якій темі"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "сповіщення при шепоті або приватному повідомленні"
   },
   "mc_settings_twitch_events": {
     "message": "події стріму"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "не передавати платформі сигнали набору/присутності"
   },
-  "mc_settings_whisper_toast": {
-    "message": "сповіщення про шепіт"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "спливаюче сповіщення, коли шепіт чи dm приходить, поки ти на іншій вкладці — клікни, щоб перейти до шепоту"
-  },
   "mc_settings_notif_moment": {
     "message": "сповіщення про момент"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "підсистеми"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "шепіт"
   },
   "mc_automod_label": {
     "message": "automod утримує"

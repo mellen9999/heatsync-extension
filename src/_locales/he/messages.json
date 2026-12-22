@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] תגובות"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers ו-DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "התראה על פוסט חדש בפיד"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "התראה על כל תגובה בכל שרשור"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "התראה על לחישה או הודעה ישירה"
   },
   "mc_settings_twitch_events": {
     "message": "אירועי סטרים"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "אל תשדר לפלטפורמה אותות הקלדה/נוכחות"
   },
-  "mc_settings_whisper_toast": {
-    "message": "טוסט whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "טוסט קופץ כשמגיע whisper או dm בזמן שאתה בלשונית אחרת — לחץ עליו כדי לקפוץ ל-whispers"
-  },
   "mc_settings_notif_moment": {
     "message": "התראות רגע"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "תתי-מערכות"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "לחישות"
   },
   "mc_automod_label": {
     "message": "החזקת automod"

@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] reacties"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers en DMs"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping bij nieuw bericht in feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping bij elke reactie in een thread"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping bij fluistering of DM"
   },
   "mc_settings_twitch_events": {
     "message": "streamevents"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "zend geen typ-/aanwezigheidssignalen naar het platform"
   },
-  "mc_settings_whisper_toast": {
-    "message": "fluistermelding"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "popup-melding als er een whisper of dm binnenkomt terwijl je op een ander tabblad zit — klik om naar whispers te gaan"
-  },
   "mc_settings_notif_moment": {
     "message": "moment-meldingen"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsystemen"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whispers"
   },
   "mc_automod_label": {
     "message": "automod-wachtrij"

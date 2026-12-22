@@ -377,12 +377,6 @@ const _RUNTIME_BRIDGE = {
       zebraEnabled = v
     },
   },
-  whisperToastEnabled: {
-    get: () => whisperToastEnabled,
-    set: (v) => {
-      whisperToastEnabled = v
-    },
-  },
   streamEventTabHighlight: {
     get: () => streamEventTabHighlight,
     set: (v) => {
@@ -501,7 +495,8 @@ const _RUNTIME_BRIDGE = {
   inlineNotifs: {
     get: () => ({ ...inlineNotifs }),
     set: (v) => {
-      for (const k in v) inlineNotifs[k] = !!v[k]
+      // a stored `dm` is the old switch: a whisper or dm is always a row now, so it is never read back
+      for (const k in v) if (k !== 'dm') inlineNotifs[k] = !!v[k]
     },
   },
   hermesToggles: {

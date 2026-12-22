@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] svar"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers och DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping vid nytt inlägg i flödet"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping vid varje svar i vilken tråd som helst"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping vid viskning eller direktmeddelande"
   },
   "mc_settings_twitch_events": {
     "message": "streamhändelser"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "skicka inte skriv- och närvarosignaler till plattformen"
   },
-  "mc_settings_whisper_toast": {
-    "message": "viskningstoast"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast när en viskning eller dm kommer medan du är på en annan flik — klicka för att hoppa till viskningar"
-  },
   "mc_settings_notif_moment": {
     "message": "moment-notiser"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "delsystem"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "viskningar"
   },
   "mc_automod_label": {
     "message": "automod-håll"

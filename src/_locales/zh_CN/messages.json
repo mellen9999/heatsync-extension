@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] 回复"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] 悄悄话 & DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "动态有新帖时提醒"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "任意帖子有回复时提醒"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "收到悄悄话或私信时提醒"
   },
   "mc_settings_twitch_events": {
     "message": "直播事件"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "不向平台广播输入/在线信号"
   },
-  "mc_settings_whisper_toast": {
-    "message": "悄悄话提示"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "当你在其他标签页时收到悄悄话或 dm，弹出提示 — 点击跳转到悄悄话"
-  },
   "mc_settings_notif_moment": {
     "message": "高光提醒"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "子系统"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "悄悄话"
   },
   "mc_automod_label": {
     "message": "automod 拦截"

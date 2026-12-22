@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] 返信"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] ウィスパー & DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "フィードに新投稿があるとping"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "いずれかのスレッドへの返信ごとにping"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ウィスパーまたはDMでping"
   },
   "mc_settings_twitch_events": {
     "message": "配信イベント"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "入力中/プレゼンスの信号をプラットフォームに送らない"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper トースト"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "他のタブにいるときに whisper や dm が届いたらポップアップ表示 — クリックで whisper へ移動"
-  },
   "mc_settings_notif_moment": {
     "message": "モーメント通知"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "サブシステム"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisper"
   },
   "mc_automod_label": {
     "message": "automod 保留"

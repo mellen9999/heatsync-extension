@@ -66,7 +66,6 @@ function rig({ down = false, lists = null, gate = null } = {}) {
     whisperTimeline: [],
     whisperUsers: new Map(),
     whisperUsersSet: (k, v) => g.whisperUsers.set(k, v),
-    whisperToastEnabled: false,
     HsNotifs: { emit: () => {} },
     _whisperMarkSeen: (k) => seen.size === seen.add(k).size,
     showToast: () => {},

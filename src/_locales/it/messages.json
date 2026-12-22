@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] risposte"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] sussurri e DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping quando arriva un nuovo post nel feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping per ogni risposta in qualsiasi thread"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping su sussurro o messaggio diretto"
   },
   "mc_settings_twitch_events": {
     "message": "eventi stream"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "non inviare alla piattaforma segnali di scrittura/presenza"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast popup quando arriva un whisper o un dm mentre sei in un'altra scheda — cliccalo per andare ai whisper"
-  },
   "mc_settings_notif_moment": {
     "message": "avvisi momento"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "sottosistemi"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisper"
   },
   "mc_automod_label": {
     "message": "automod trattiene"

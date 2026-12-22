@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] odpovědi"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers a DMs"
-  },
   "mc_settings_notif_op_desc": {
     "message": "upozornění při novém příspěvku v kanálu"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "upozornění na každou odpověď v libovolném vláknu"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "upozornění na whisper nebo přímou zprávu"
   },
   "mc_settings_twitch_events": {
     "message": "události streamu"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "nevysílej platformě signály psaní/přítomnosti"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast pro whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "vyskakovací toast, když přijde whisper nebo dm a jsi na jiném tabu — kliknutím skočíš na whispery"
-  },
   "mc_settings_notif_moment": {
     "message": "upozornění na momenty"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsystémy"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whispery"
   },
   "mc_automod_label": {
     "message": "automod zadržel"

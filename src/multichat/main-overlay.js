@@ -739,11 +739,6 @@ let pronounsEnabled = true
 // Zebra striping — alternate row backgrounds (default off)
 let zebraEnabled = false
 
-// Toast on incoming whisper/DM while not on the whispers tab (default on) —
-// the has-whispers tab badge alone was easy to miss (wollip kept missing
-// whispers entirely).
-let whisperToastEnabled = true
-
 // A stream event turns a tab you are not viewing yellow (default on; the site's streamEventTabHighlight)
 let streamEventTabHighlight = true
 
@@ -988,7 +983,10 @@ for (const o of _SETTINGS_BY_KEY.get('inlineNotifs').options) {
 // a toggle for it would be a pill that does nothing when flipped. Color/tag
 // live here instead of in a boolmap option nobody can meaningfully turn off.
 INLINE_NOTIF_TYPES.cmd = { tag: '[cmd]', color: 'var(--hs-fg)', borderColor: 'var(--hs-fg)', defaultOn: true }
-// Runtime state: { op: true, re: false, dm: false, mention: true }
+// 'dm' — a whisper or dm to you: always a row in the chat on screen, so no switch and no settings row. Its colours
+// are the whisper row's cyan (the row's own css paints the words; this is the border and the saved copy's tag).
+INLINE_NOTIF_TYPES.dm = { tag: '[DM]', color: 'var(--hs-reply)', borderColor: 'var(--hs-reply)', defaultOn: true }
+// Runtime state: { op: true, re: false, mention: true }
 const inlineNotifs = {}
 for (const [k, v] of Object.entries(INLINE_NOTIF_TYPES)) inlineNotifs[k] = v.defaultOn
 

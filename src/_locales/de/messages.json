@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] antworten"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] flüstern & DMs"
-  },
   "mc_settings_notif_op_desc": {
     "message": "Benachrichtigung bei neuem Beitrag im Feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "Benachrichtigung bei jeder Antwort in einem Thread"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "Benachrichtigung bei Flüsternachricht oder DM"
   },
   "mc_settings_twitch_events": {
     "message": "stream-events"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "sendet keine Tipp-/Präsenzsignale an die Plattform"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper-Toast"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "popup-Toast, wenn ein Whisper oder dm ankommt, während du in einem anderen Tab bist — Klick springt zu den Whispers"
-  },
   "mc_settings_notif_moment": {
     "message": "moment-Alarme"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsysteme"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "flüstern"
   },
   "mc_automod_label": {
     "message": "automod-warteschlange"

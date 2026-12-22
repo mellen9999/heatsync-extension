@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] การตอบกลับ"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] วิสเปอร์และ DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "แจ้งเตือนเมื่อมีโพสต์ใหม่ในฟีด"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "แจ้งเตือนทุกการตอบกลับในกระทู้ใดก็ตาม"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "แจ้งเตือนเมื่อได้รับ whisper หรือ DM"
   },
   "mc_settings_twitch_events": {
     "message": "เหตุการณ์สตรีม"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "ไม่ส่งสัญญาณกำลังพิมพ์/ออนไลน์ไปยังแพลตฟอร์ม"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast เสียงกระซิบ"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast เด้งเมื่อมีกระซิบหรือ dm เข้าตอนคุณอยู่แท็บอื่น — คลิกเพื่อข้ามไปที่กระซิบ"
-  },
   "mc_settings_notif_moment": {
     "message": "แจ้งเตือนช่วงเด็ด"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "ระบบย่อย"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "กระซิบ"
   },
   "mc_automod_label": {
     "message": "automod พักไว้"

@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] respuestas"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] susurros y DMs"
-  },
   "mc_settings_notif_op_desc": {
     "message": "aviso cuando hay nueva publicación en el feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "aviso en cada respuesta en cualquier hilo"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "aviso en susurro o mensaje directo"
   },
   "mc_settings_twitch_events": {
     "message": "eventos del stream"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "no envía señales de escritura/presencia a la plataforma"
   },
-  "mc_settings_whisper_toast": {
-    "message": "aviso de susurro"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast emergente cuando llega un susurro o dm mientras estás en otra pestaña — haz clic para ir a los susurros"
-  },
   "mc_settings_notif_moment": {
     "message": "alertas de momento"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsistemas"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "susurros"
   },
   "mc_automod_label": {
     "message": "automod retenido"

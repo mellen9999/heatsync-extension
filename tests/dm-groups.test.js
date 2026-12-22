@@ -71,7 +71,6 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     whisperTimeline: [],
     whisperUsers: new Map(),
     whisperUsersSet: (k, v) => g.whisperUsers.set(k, v),
-    whisperToastEnabled: true,
     HsNotifs: { emit: (...a) => calls.push(['toast', ...a]) },
     _whisperMarkSeen: (k) => seen.size === seen.add(k).size,
     _whisperDedupKey: (p, id, u, tm, tx) => (id ? `${p}:${id}` : `${p}|${u}|${tm}|${tx}`),

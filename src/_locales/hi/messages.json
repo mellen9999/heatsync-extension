@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] उत्तर"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers और DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "फ़ीड में नई पोस्ट पर पिंग"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "किसी भी थ्रेड में हर जवाब पर पिंग"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "व्हिस्पर या DM पर पिंग"
   },
   "mc_settings_twitch_events": {
     "message": "स्ट्रीम इवेंट"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "प्लेटफ़ॉर्म को टाइपिंग/उपस्थिति के संकेत मत भेजो"
   },
-  "mc_settings_whisper_toast": {
-    "message": "whisper टोस्ट"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "दूसरे टैब पर रहते हुए whisper या dm आए तो पॉपअप टोस्ट — क्लिक करके whispers पर जाओ"
-  },
   "mc_settings_notif_moment": {
     "message": "मोमेंट अलर्ट"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "सबसिस्टम"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "व्हिस्पर"
   },
   "mc_automod_label": {
     "message": "automod होल्ड"

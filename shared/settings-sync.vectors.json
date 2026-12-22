@@ -40,7 +40,7 @@
     "holidayEmotesFirst": {"type":"bool","scope":"sync","default":false},
     "hoverReply": {"type":"bool","scope":"sync","default":true},
     "hs_show_pronouns": {"type":"bool","scope":"sync","default":true},
-    "inlineNotifs": {"type":"boolmap","scope":"sync","default":{"op":true,"mop":true,"re":true,"dm":false,"moment":true},"options":["op","mop","re","dm","moment"]},
+    "inlineNotifs": {"type":"boolmap","scope":"sync","default":{"op":true,"mop":true,"re":true,"moment":true},"options":["op","mop","re","moment"]},
     "linkPreviewsEnabled": {"type":"bool","scope":"sync","default":true},
     "linksEnabled": {"type":"bool","scope":"sync","default":true},
     "liveChannel": {"type":"text","scope":"sync","default":"","maxLen":128},
@@ -74,7 +74,6 @@
     "timestampFormat": {"type":"enum","scope":"sync","default":"24h","options":["24h","12h"]},
     "timestamps": {"type":"bool","scope":"sync","default":false},
     "viMode": {"type":"bool","scope":"sync","default":false},
-    "whisperToast": {"type":"bool","scope":"sync","default":true},
     "wysiwygEnabled": {"type":"bool","scope":"sync","default":true},
     "ytChatOnNonLive": {"type":"bool","scope":"sync","default":false},
     "ytShowSuggestions": {"type":"bool","scope":"sync","default":false},
@@ -124,13 +123,12 @@
     {"ext":"timestampFormat","site":"timestampFormat","samples":["24h","12h"]},
     {"ext":"timestamps","site":"chatTimestamps","samples":[true,false]},
     {"ext":"viMode","site":"viMode","samples":[true,false]},
-    {"ext":"whisperToast","site":"whisperToast","samples":[true,false]},
     {"ext":"wysiwygEnabled","site":"emoteWysiwyg","samples":[true,false]},
     {"ext":"zebra","site":"alternatingLines","samples":[true,false]}
   ],
   "bridgedMaps": [
     {"ext":"hermesEvents","flags":{"online":"onlineEvents","offline":"offlineEvents","gameSwitch":"gameSwitchEvents","raid":"raidEvents","hype":"hypeEvents","sub":"subGiftEvents","redeem":"redeemEvents","ytSuperchat":"ytSuperchatEvents","ytSupersticker":"ytSuperstickerEvents","ytMembership":"ytMembershipEvents","ytMilestone":"ytMilestoneEvents","ytGiftMemberships":"ytGiftEvents"}},
-    {"ext":"inlineNotifs","flags":{"op":"inlineNotifOp","mop":"inlineNotifMop","re":"inlineNotifRe","dm":"inlineNotifDm","moment":"inlineNotifMoment"}}
+    {"ext":"inlineNotifs","flags":{"op":"inlineNotifOp","mop":"inlineNotifMop","re":"inlineNotifRe","moment":"inlineNotifMoment"}}
   ],
   "extOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["animateEmotes","customFontName","fontFamily","fontSize","hiddenTabs","showNamePaints"],

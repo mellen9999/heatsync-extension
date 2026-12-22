@@ -132,14 +132,16 @@ const mapDef = SETTINGS.find((d) => d.key === 'inlineNotifs')
 
 test('validate: boolmap accepts partial maps of known subkeys', () => {
   expect(validateSettingValue(mapDef, { op: false })).toBe(true)
-  expect(validateSettingValue(mapDef, { op: true, dm: true })).toBe(true)
+  expect(validateSettingValue(mapDef, { op: true, moment: false })).toBe(true)
   expect(validateSettingValue(mapDef, { bogus: true })).toBe(false)
   expect(validateSettingValue(mapDef, { op: 'yes' })).toBe(false)
   expect(validateSettingValue(mapDef, [])).toBe(false)
 })
 
 test('coerce: boolmap merges partial stored map over full defaults', () => {
-  expect(coerceSettingValue(mapDef, { dm: true })).toEqual({ op: true, mop: true, re: true, dm: true, moment: true })
+  // the old dm switch in a stored map is dropped: a whisper or dm is always a row, never a setting
+  expect(coerceSettingValue(mapDef, { dm: false, op: false })).toEqual({ op: false, mop: true, re: true, moment: true })
+  expect(SETTINGS.some((d) => d.key === 'whisperToast')).toBe(false)
   expect(coerceSettingValue(mapDef, { bogus: true })).toEqual(mapDef.default)
   expect(coerceSettingValue(mapDef, 'nope')).toBe(undefined)
 })
@@ -194,7 +196,6 @@ test('basic view: every everyday toggle, none of the tuning', () => {
     'timestamps',
     'zebra',
     'anonChat',
-    'whisperToast',
     'hermesEvents',
     'viewer_show_sexual',
     'tabPosition',

@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] ردود"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] همسات ورسائل خاصة"
-  },
   "mc_settings_notif_op_desc": {
     "message": "تنبيه عند نشر منشور جديد في الخلاصة"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "تنبيه على كل رد في أي موضوع"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "تنبيه على الهمس أو الرسائل المباشرة"
   },
   "mc_settings_twitch_events": {
     "message": "أحداث البث"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "لا تبثّ إشارات الكتابة/الحضور إلى المنصة"
   },
-  "mc_settings_whisper_toast": {
-    "message": "تنبيه whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "تنبيه منبثق عند وصول whisper أو dm وأنت في تبويب آخر — انقر للانتقال إلى whispers"
-  },
   "mc_settings_notif_moment": {
     "message": "تنبيهات اللحظات"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "الأنظمة الفرعية"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "همسات"
   },
   "mc_automod_label": {
     "message": "احتجاز automod"

@@ -415,7 +415,6 @@ describe('keep: a dm that arrives', () => {
       bumpSeen() {},
       renderWhispersTab() {},
       injectInlineNotif: (_k, msg) => inline.push(msg),
-      whisperToastEnabled: false,
       whisperSaveDebounced() {},
       dmRowRefs: dm.dmRowRefs,
     }

@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] odpovede"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers a DMs"
-  },
   "mc_settings_notif_op_desc": {
     "message": "upozornenie pri novom príspevku v kanáli"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "upozornenie na každú odpoveď v akomkoľvek vlákne"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "upozornenie pri šepote alebo priamej správe"
   },
   "mc_settings_twitch_events": {
     "message": "udalosti streamu"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "neposielaj platforme signály písania/prítomnosti"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast pre šepot"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "vyskakovací toast, keď príde šepot alebo dm, kým si na inej karte — klikni naň a skočíš na šepoty"
-  },
   "mc_settings_notif_moment": {
     "message": "upozornenia na momenty"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsystémy"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "šepoty"
   },
   "mc_automod_label": {
     "message": "automod zadržal"

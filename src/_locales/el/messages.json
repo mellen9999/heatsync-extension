@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] απαντήσεις"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whispers και DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping σε νέα ανάρτηση στο feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping σε κάθε απάντηση σε οποιοδήποτε thread"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping σε whisper ή DM"
   },
   "mc_settings_twitch_events": {
     "message": "γεγονότα stream"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "μην στέλνεις σήματα πληκτρολόγησης/παρουσίας στην πλατφόρμα"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast όταν έρχεται whisper ή dm ενώ είσαι σε άλλη καρτέλα — κλικ για να πας στα whispers"
-  },
   "mc_settings_notif_moment": {
     "message": "ειδοποιήσεις στιγμής"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "υποσυστήματα"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whispers"
   },
   "mc_automod_label": {
     "message": "κράτηση automod"

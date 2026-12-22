@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] balasan"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] whisper & DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "ping saat ada postingan baru di feed"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "ping pada setiap balasan di utas manapun"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "ping pada bisikan atau pesan langsung"
   },
   "mc_settings_twitch_events": {
     "message": "event siaran"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "jangan kirim sinyal mengetik/kehadiran ke platform"
   },
-  "mc_settings_whisper_toast": {
-    "message": "toast whisper"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "toast popup saat whisper atau dm masuk ketika kamu di tab lain — klik untuk lompat ke whisper"
-  },
   "mc_settings_notif_moment": {
     "message": "alert momen"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "subsistem"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "whisper"
   },
   "mc_automod_label": {
     "message": "automod menahan"

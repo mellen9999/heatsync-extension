@@ -62,7 +62,6 @@ const BRIDGED = [
   ['timestampFormat', 'timestampFormat'],
   ['timestamps', 'chatTimestamps'],
   ['viMode', 'viMode'],
-  ['whisperToast', 'whisperToast'],
   ['wysiwygEnabled', 'emoteWysiwyg'],
   ['zebra', 'alternatingLines'],
 ]
@@ -93,7 +92,6 @@ const BRIDGED_MAPS = [
       op: 'inlineNotifOp',
       mop: 'inlineNotifMop',
       re: 'inlineNotifRe',
-      dm: 'inlineNotifDm',
       moment: 'inlineNotifMoment',
     },
   },

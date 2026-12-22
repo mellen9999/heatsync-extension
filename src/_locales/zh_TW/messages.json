@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] 回覆"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] 私語與 DM"
-  },
   "mc_settings_notif_op_desc": {
     "message": "動態有新貼文時提醒"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "任意貼文有回覆時提醒"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "收到悄悄話或私訊時提醒"
   },
   "mc_settings_twitch_events": {
     "message": "實況事件"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "不向平台廣播輸入/在線訊號"
   },
-  "mc_settings_whisper_toast": {
-    "message": "私語提示"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "當你在其他分頁時收到私語或 dm，彈出提示 — 點擊跳轉到私語"
-  },
   "mc_settings_notif_moment": {
     "message": "高光提醒"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "子系統"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "私語"
   },
   "mc_automod_label": {
     "message": "automod 攔截"

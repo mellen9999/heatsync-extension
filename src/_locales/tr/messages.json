@@ -477,9 +477,6 @@
   "mc_settings_notif_re": {
     "message": "[RE] yanıtlar"
   },
-  "mc_settings_notif_dm": {
-    "message": "[DM] fısıltılar & DM'ler"
-  },
   "mc_settings_notif_op_desc": {
     "message": "akışta yeni gönderi gelince ping"
   },
@@ -488,9 +485,6 @@
   },
   "mc_settings_notif_re_desc": {
     "message": "herhangi bir konudaki her yanıtta ping"
-  },
-  "mc_settings_notif_dm_desc": {
-    "message": "fısıltı veya DM gelince ping"
   },
   "mc_settings_twitch_events": {
     "message": "yayın etkinlikleri"
@@ -1185,12 +1179,6 @@
   "mc_settings_anon_chat_desc": {
     "message": "platforma yazıyor/çevrimiçi sinyalleri yollama"
   },
-  "mc_settings_whisper_toast": {
-    "message": "fısıltı bildirimi"
-  },
-  "mc_settings_whisper_toast_desc": {
-    "message": "başka sekmedeyken fısıltı veya dm gelince açılan bildirim — tıkla, fısıltılara atla"
-  },
   "mc_settings_notif_moment": {
     "message": "an uyarıları"
   },
@@ -1373,9 +1361,6 @@
   },
   "mc_settings_subsystems": {
     "message": "alt sistemler"
-  },
-  "mc_settings_sub_whispers": {
-    "message": "fısıltılar"
   },
   "mc_automod_label": {
     "message": "automod beklemede"

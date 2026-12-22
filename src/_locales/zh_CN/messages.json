@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "切换标签页：某个频道，或 live、mentions 之类的命名标签页"
   },
+  "slash_desc_join": {
+    "message": "打开频道（kick 用 kick:名称）"
+  },
+  "slash_desc_part": {
+    "message": "关闭此标签页，或你指定的标签页"
+  },
+  "slash_desc_feed": {
+    "message": "打开动态标签页"
+  },
+  "slash_desc_whispers": {
+    "message": "打开私语标签页"
+  },
+  "slash_desc_mentions": {
+    "message": "打开提及标签页"
+  },
+  "slash_desc_saved": {
+    "message": "列出你收藏的帖子"
+  },
+  "slash_desc_trending": {
+    "message": "heatsync 上 heat 最高的人"
+  },
   "slash_desc_sharelayout": {
     "message": "复制指向你标签页组合的 heatsync.org/m 链接"
   },

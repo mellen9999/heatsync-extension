@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "lapváltás: csatorna, vagy elnevezett lap, pl. live vagy mentions"
   },
+  "slash_desc_join": {
+    "message": "csatorna megnyitása (kick:név kickhez)"
+  },
+  "slash_desc_part": {
+    "message": "e lap bezárása, vagy a megnevezetté"
+  },
+  "slash_desc_feed": {
+    "message": "a feed lap megnyitása"
+  },
+  "slash_desc_whispers": {
+    "message": "a suttogások lap megnyitása"
+  },
+  "slash_desc_mentions": {
+    "message": "az említések lap megnyitása"
+  },
+  "slash_desc_saved": {
+    "message": "a mentett posztjaid listája"
+  },
+  "slash_desc_trending": {
+    "message": "a legtöbb heattel rendelkező emberek a heatsyncen"
+  },
   "slash_desc_sharelayout": {
     "message": "heatsync.org/m link másolása a lapjaid sorához"
   },

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "탭 전환: 채널 또는 live, mentions 같은 이름 있는 탭"
   },
+  "slash_desc_join": {
+    "message": "채널 열기 (kick은 kick:이름)"
+  },
+  "slash_desc_part": {
+    "message": "이 탭 또는 지정한 탭 닫기"
+  },
+  "slash_desc_feed": {
+    "message": "피드 탭 열기"
+  },
+  "slash_desc_whispers": {
+    "message": "귓속말 탭 열기"
+  },
+  "slash_desc_mentions": {
+    "message": "멘션 탭 열기"
+  },
+  "slash_desc_saved": {
+    "message": "저장한 글 목록 보기"
+  },
+  "slash_desc_trending": {
+    "message": "heatsync에서 heat가 가장 높은 사람들"
+  },
   "slash_desc_sharelayout": {
     "message": "내 탭 구성의 heatsync.org/m 링크 복사"
   },

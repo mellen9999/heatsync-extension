@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "टैब बदलो: कोई चैनल, या live / mentions जैसा नामी टैब"
   },
+  "slash_desc_join": {
+    "message": "कोई चैनल खोलें (kick के लिए kick:नाम)"
+  },
+  "slash_desc_part": {
+    "message": "यह टैब या बताया गया टैब बंद करें"
+  },
+  "slash_desc_feed": {
+    "message": "फ़ीड टैब खोलें"
+  },
+  "slash_desc_whispers": {
+    "message": "व्हिस्पर टैब खोलें"
+  },
+  "slash_desc_mentions": {
+    "message": "मेंशन टैब खोलें"
+  },
+  "slash_desc_saved": {
+    "message": "तुमने जो पोस्ट सेव की हैं उनकी सूची"
+  },
+  "slash_desc_trending": {
+    "message": "heatsync पर सबसे ज़्यादा heat वाले लोग"
+  },
   "slash_desc_sharelayout": {
     "message": "अपने टैब की कतार का heatsync.org/m लिंक कॉपी करो"
   },

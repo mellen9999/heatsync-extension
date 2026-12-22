@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "αλλαγή καρτέλας: ένα κανάλι ή μια καρτέλα με όνομα όπως live ή mentions"
   },
+  "slash_desc_join": {
+    "message": "άνοιγμα ενός καναλιού (kick:όνομα για το kick)"
+  },
+  "slash_desc_part": {
+    "message": "κλείσιμο αυτής της καρτέλας ή της καρτέλας που ονομάζεις"
+  },
+  "slash_desc_feed": {
+    "message": "άνοιγμα της καρτέλας feed"
+  },
+  "slash_desc_whispers": {
+    "message": "άνοιγμα της καρτέλας ψιθύρων"
+  },
+  "slash_desc_mentions": {
+    "message": "άνοιγμα της καρτέλας αναφορών"
+  },
+  "slash_desc_saved": {
+    "message": "λίστα με τις αναρτήσεις που αποθήκευσες"
+  },
+  "slash_desc_trending": {
+    "message": "οι άνθρωποι με τη μεγαλύτερη θερμότητα στο heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "αντιγραφή συνδέσμου heatsync.org/m για τις καρτέλες σου"
   },

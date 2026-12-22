@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "cambia de pestaña: un canal, o una con nombre como live o mentions"
   },
+  "slash_desc_join": {
+    "message": "abrir un canal (kick:nombre para kick)"
+  },
+  "slash_desc_part": {
+    "message": "cerrar esta pestaña, o la que nombres"
+  },
+  "slash_desc_feed": {
+    "message": "abrir la pestaña del feed"
+  },
+  "slash_desc_whispers": {
+    "message": "abrir la pestaña de susurros"
+  },
+  "slash_desc_mentions": {
+    "message": "abrir la pestaña de menciones"
+  },
+  "slash_desc_saved": {
+    "message": "listar las publicaciones que guardaste"
+  },
+  "slash_desc_trending": {
+    "message": "la gente con más heat en heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copia un enlace heatsync.org/m con tu conjunto de pestañas"
   },

@@ -992,6 +992,7 @@ const MULTICHAT_MODULES = [
   'follows-view.js',
   'saved-local.js',
   'saved-view.js',
+  'slash-go.js',
   'self-identity.js',
   'x-glyph.js',
   'pane-panel.js',

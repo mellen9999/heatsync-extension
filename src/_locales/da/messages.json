@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "skift fane: en kanal eller en navngivet fane som live eller mentions"
   },
+  "slash_desc_join": {
+    "message": "åbn en kanal (kick:navn for kick)"
+  },
+  "slash_desc_part": {
+    "message": "luk denne fane, eller den du nævner"
+  },
+  "slash_desc_feed": {
+    "message": "åbn feed-fanen"
+  },
+  "slash_desc_whispers": {
+    "message": "åbn hvisken-fanen"
+  },
+  "slash_desc_mentions": {
+    "message": "åbn nævnelser-fanen"
+  },
+  "slash_desc_saved": {
+    "message": "vis de opslag du har gemt"
+  },
+  "slash_desc_trending": {
+    "message": "folkene med mest heat på heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "kopiér et heatsync.org/m-link til dine faner"
   },

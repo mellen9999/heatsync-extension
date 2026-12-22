@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "chuyển tab: một kênh, hoặc tab có tên như live hay mentions"
   },
+  "slash_desc_join": {
+    "message": "mở một kênh (kick:tên cho kick)"
+  },
+  "slash_desc_part": {
+    "message": "đóng tab này, hoặc tab bạn nêu tên"
+  },
+  "slash_desc_feed": {
+    "message": "mở tab feed"
+  },
+  "slash_desc_whispers": {
+    "message": "mở tab thì thầm"
+  },
+  "slash_desc_mentions": {
+    "message": "mở tab nhắc đến"
+  },
+  "slash_desc_saved": {
+    "message": "liệt kê các bài bạn đã lưu"
+  },
+  "slash_desc_trending": {
+    "message": "những người có heat cao nhất trên heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "sao chép liên kết heatsync.org/m tới bộ tab của bạn"
   },

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "byt flik: en kanal, eller en namngiven flik som live eller mentions"
   },
+  "slash_desc_join": {
+    "message": "öppna en kanal (kick:namn för kick)"
+  },
+  "slash_desc_part": {
+    "message": "stäng den här fliken, eller den du anger"
+  },
+  "slash_desc_feed": {
+    "message": "öppna flödesfliken"
+  },
+  "slash_desc_whispers": {
+    "message": "öppna viskningar-fliken"
+  },
+  "slash_desc_mentions": {
+    "message": "öppna omnämnanden-fliken"
+  },
+  "slash_desc_saved": {
+    "message": "lista inläggen du sparat"
+  },
+  "slash_desc_trending": {
+    "message": "personerna med mest heat på heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "kopiera en heatsync.org/m-länk till din fliklayout"
   },

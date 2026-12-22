@@ -6804,6 +6804,8 @@ async function handleSlashCommand(text, input) {
   const resolved = resolveSlashCmd(text)
   if (!resolved) return false
   const { cmd, rest } = resolved
+  if (['join', 'part', 'feed', 'whispers', 'mentions', 'saved', 'trending'].includes(cmd))
+    return slashGo(cmd, rest, input)
 
   if (cmd === 'op') {
     if (!rest.trim()) {

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "cambia tab: un canale, o un tab con nome come live o mentions"
   },
+  "slash_desc_join": {
+    "message": "aprire un canale (kick:nome per kick)"
+  },
+  "slash_desc_part": {
+    "message": "chiudere questa scheda, o quella indicata"
+  },
+  "slash_desc_feed": {
+    "message": "aprire la scheda feed"
+  },
+  "slash_desc_whispers": {
+    "message": "aprire la scheda sussurri"
+  },
+  "slash_desc_mentions": {
+    "message": "aprire la scheda menzioni"
+  },
+  "slash_desc_saved": {
+    "message": "elenca i post che hai salvato"
+  },
+  "slash_desc_trending": {
+    "message": "le persone con più heat su heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copia un link heatsync.org/m alla tua scaletta di tab"
   },

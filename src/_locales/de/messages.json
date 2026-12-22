@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "tab wechseln: ein kanal oder ein benannter tab wie live oder mentions"
   },
+  "slash_desc_join": {
+    "message": "einen kanal öffnen (kick:name für kick)"
+  },
+  "slash_desc_part": {
+    "message": "diesen tab schließen oder den genannten"
+  },
+  "slash_desc_feed": {
+    "message": "den feed-tab öffnen"
+  },
+  "slash_desc_whispers": {
+    "message": "den flüstern-tab öffnen"
+  },
+  "slash_desc_mentions": {
+    "message": "den erwähnungen-tab öffnen"
+  },
+  "slash_desc_saved": {
+    "message": "deine gespeicherten beiträge auflisten"
+  },
+  "slash_desc_trending": {
+    "message": "die leute mit der meisten heat auf heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "einen heatsync.org/m-link zu deinen tabs kopieren"
   },

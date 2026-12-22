@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "بدّل التبويب: قناة، أو تبويب مسمّى مثل live أو mentions"
   },
+  "slash_desc_join": {
+    "message": "فتح قناة (kick:الاسم لـ kick)"
+  },
+  "slash_desc_part": {
+    "message": "إغلاق هذا التبويب أو التبويب الذي تحدده"
+  },
+  "slash_desc_feed": {
+    "message": "فتح تبويب الخلاصة"
+  },
+  "slash_desc_whispers": {
+    "message": "فتح تبويب الهمسات"
+  },
+  "slash_desc_mentions": {
+    "message": "فتح تبويب الإشارات"
+  },
+  "slash_desc_saved": {
+    "message": "اعرض المنشورات التي حفظتها"
+  },
+  "slash_desc_trending": {
+    "message": "الأشخاص الأعلى حرارة على heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "انسخ رابط heatsync.org/m لترتيب تبويباتك"
   },

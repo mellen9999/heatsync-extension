@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "přepnout tab: kanál, nebo pojmenovaný tab jako live či mentions"
   },
+  "slash_desc_join": {
+    "message": "otevřít kanál (kick:název pro kick)"
+  },
+  "slash_desc_part": {
+    "message": "zavřít tuto kartu nebo tu, kterou uvedeš"
+  },
+  "slash_desc_feed": {
+    "message": "otevřít kartu feedu"
+  },
+  "slash_desc_whispers": {
+    "message": "otevřít kartu šepotů"
+  },
+  "slash_desc_mentions": {
+    "message": "otevřít kartu zmínek"
+  },
+  "slash_desc_saved": {
+    "message": "vypsat příspěvky, které jsi uložil"
+  },
+  "slash_desc_trending": {
+    "message": "lidé s nejvíc heatu na heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "zkopírovat odkaz heatsync.org/m na tvoje rozložení tabů"
   },

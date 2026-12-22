@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "перемкнути вкладку: канал або іменована, як live чи mentions"
   },
+  "slash_desc_join": {
+    "message": "відкрити канал (kick:ім'я для kick)"
+  },
+  "slash_desc_part": {
+    "message": "закрити цю вкладку або названу"
+  },
+  "slash_desc_feed": {
+    "message": "відкрити вкладку стрічки"
+  },
+  "slash_desc_whispers": {
+    "message": "відкрити вкладку шепотів"
+  },
+  "slash_desc_mentions": {
+    "message": "відкрити вкладку згадок"
+  },
+  "slash_desc_saved": {
+    "message": "список збережених тобою дописів"
+  },
+  "slash_desc_trending": {
+    "message": "люди з найбільшим heat на heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "скопіювати посилання heatsync.org/m на твій набір вкладок"
   },

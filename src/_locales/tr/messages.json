@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "tab değiştir: bir kanal ya da live veya mentions gibi adlı bir tab"
   },
+  "slash_desc_join": {
+    "message": "bir kanal aç (kick için kick:ad)"
+  },
+  "slash_desc_part": {
+    "message": "bu sekmeyi ya da adını verdiğini kapat"
+  },
+  "slash_desc_feed": {
+    "message": "akış sekmesini aç"
+  },
+  "slash_desc_whispers": {
+    "message": "fısıltılar sekmesini aç"
+  },
+  "slash_desc_mentions": {
+    "message": "bahsetmeler sekmesini aç"
+  },
+  "slash_desc_saved": {
+    "message": "kaydettiğin gönderileri listele"
+  },
+  "slash_desc_trending": {
+    "message": "heatsync'te en çok heat'i olan insanlar"
+  },
   "slash_desc_sharelayout": {
     "message": "tab düzenine giden heatsync.org/m bağlantısını kopyala"
   },

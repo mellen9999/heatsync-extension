@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "lumipat ng tab: isang channel, o may pangalang tab tulad ng live o mentions"
   },
+  "slash_desc_join": {
+    "message": "magbukas ng channel (kick:pangalan para sa kick)"
+  },
+  "slash_desc_part": {
+    "message": "isara ang tab na ito, o ang pangalanan mo"
+  },
+  "slash_desc_feed": {
+    "message": "buksan ang feed tab"
+  },
+  "slash_desc_whispers": {
+    "message": "buksan ang whispers tab"
+  },
+  "slash_desc_mentions": {
+    "message": "buksan ang mentions tab"
+  },
+  "slash_desc_saved": {
+    "message": "ilista ang mga post na sinave mo"
+  },
+  "slash_desc_trending": {
+    "message": "ang mga taong may pinakamataas na heat sa heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "kopyahin ang heatsync.org/m link ng tab lineup mo"
   },

@@ -6560,6 +6560,27 @@
   "slash_desc_tab": {
     "message": "switch tab: a channel, or a named tab like live or mentions"
   },
+  "slash_desc_join": {
+    "message": "open a channel (kick:name for kick)"
+  },
+  "slash_desc_part": {
+    "message": "close this tab, or the one you name"
+  },
+  "slash_desc_feed": {
+    "message": "open the feed tab"
+  },
+  "slash_desc_whispers": {
+    "message": "open the whispers tab"
+  },
+  "slash_desc_mentions": {
+    "message": "open the mentions tab"
+  },
+  "slash_desc_saved": {
+    "message": "list the posts you saved"
+  },
+  "slash_desc_trending": {
+    "message": "the people with the most heat on heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copy a heatsync.org/m link to your tab lineup"
   },

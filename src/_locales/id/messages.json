@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "ganti tab: sebuah channel, atau tab bernama seperti live atau mentions"
   },
+  "slash_desc_join": {
+    "message": "buka kanal (kick:nama untuk kick)"
+  },
+  "slash_desc_part": {
+    "message": "tutup tab ini, atau yang kamu sebut"
+  },
+  "slash_desc_feed": {
+    "message": "buka tab feed"
+  },
+  "slash_desc_whispers": {
+    "message": "buka tab bisikan"
+  },
+  "slash_desc_mentions": {
+    "message": "buka tab sebutan"
+  },
+  "slash_desc_saved": {
+    "message": "daftar postingan yang kamu simpan"
+  },
+  "slash_desc_trending": {
+    "message": "orang dengan heat terbanyak di heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "salin tautan heatsync.org/m ke susunan tabmu"
   },

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "przełącz kartę: kanał lub nazwana karta jak live czy mentions"
   },
+  "slash_desc_join": {
+    "message": "otwórz kanał (kick:nazwa dla kicka)"
+  },
+  "slash_desc_part": {
+    "message": "zamknij tę kartę lub wskazaną"
+  },
+  "slash_desc_feed": {
+    "message": "otwórz kartę feedu"
+  },
+  "slash_desc_whispers": {
+    "message": "otwórz kartę szeptów"
+  },
+  "slash_desc_mentions": {
+    "message": "otwórz kartę wzmianek"
+  },
+  "slash_desc_saved": {
+    "message": "pokaż wpisy, które zapisałeś"
+  },
+  "slash_desc_trending": {
+    "message": "ludzie z największym heatem na heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "kopiuj link heatsync.org/m do układu twoich kart"
   },

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "עבור ללשונית: ערוץ, או לשונית בשם כמו live או mentions"
   },
+  "slash_desc_join": {
+    "message": "פתיחת ערוץ (kick:שם עבור kick)"
+  },
+  "slash_desc_part": {
+    "message": "סגירת הלשונית הזו או זו שציינת"
+  },
+  "slash_desc_feed": {
+    "message": "פתיחת לשונית הפיד"
+  },
+  "slash_desc_whispers": {
+    "message": "פתיחת לשונית הלחישות"
+  },
+  "slash_desc_mentions": {
+    "message": "פתיחת לשונית האזכורים"
+  },
+  "slash_desc_saved": {
+    "message": "הצג את הפוסטים ששמרת"
+  },
+  "slash_desc_trending": {
+    "message": "האנשים עם הכי הרבה heat ב-heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "העתק קישור heatsync.org/m לסידור הלשוניות שלך"
   },

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "切換分頁：某個頻道，或 live、mentions 之類的命名分頁"
   },
+  "slash_desc_join": {
+    "message": "開啟頻道（kick 用 kick:名稱）"
+  },
+  "slash_desc_part": {
+    "message": "關閉此分頁，或你指定的分頁"
+  },
+  "slash_desc_feed": {
+    "message": "開啟動態分頁"
+  },
+  "slash_desc_whispers": {
+    "message": "開啟私語分頁"
+  },
+  "slash_desc_mentions": {
+    "message": "開啟提及分頁"
+  },
+  "slash_desc_saved": {
+    "message": "列出你收藏的貼文"
+  },
+  "slash_desc_trending": {
+    "message": "heatsync 上 heat 最高的人"
+  },
   "slash_desc_sharelayout": {
     "message": "複製指向你分頁組合的 heatsync.org/m 連結"
   },

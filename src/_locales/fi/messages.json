@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "vaihda välilehteä: kanava tai nimetty välilehti kuten live tai mentions"
   },
+  "slash_desc_join": {
+    "message": "avaa kanava (kick:nimi kickille)"
+  },
+  "slash_desc_part": {
+    "message": "sulje tämä välilehti tai nimeämäsi"
+  },
+  "slash_desc_feed": {
+    "message": "avaa feed-välilehti"
+  },
+  "slash_desc_whispers": {
+    "message": "avaa kuiskaukset-välilehti"
+  },
+  "slash_desc_mentions": {
+    "message": "avaa maininnat-välilehti"
+  },
+  "slash_desc_saved": {
+    "message": "listaa tallentamasi viestit"
+  },
+  "slash_desc_trending": {
+    "message": "heatsyncin kuumimmat ihmiset"
+  },
   "slash_desc_sharelayout": {
     "message": "kopioi heatsync.org/m-linkki välilehtiryhmääsi"
   },

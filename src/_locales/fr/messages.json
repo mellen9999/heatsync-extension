@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "change d'onglet : une chaîne, ou un onglet nommé comme live ou mentions"
   },
+  "slash_desc_join": {
+    "message": "ouvrir une chaîne (kick:nom pour kick)"
+  },
+  "slash_desc_part": {
+    "message": "fermer cet onglet, ou celui que tu nommes"
+  },
+  "slash_desc_feed": {
+    "message": "ouvrir l'onglet flux"
+  },
+  "slash_desc_whispers": {
+    "message": "ouvrir l'onglet chuchotements"
+  },
+  "slash_desc_mentions": {
+    "message": "ouvrir l'onglet mentions"
+  },
+  "slash_desc_saved": {
+    "message": "lister les posts que tu as enregistrés"
+  },
+  "slash_desc_trending": {
+    "message": "les gens avec le plus de heat sur heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copie un lien heatsync.org/m vers ta liste d'onglets"
   },

@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "タブ切り替え: チャンネル、または live や mentions などの名前付きタブ"
   },
+  "slash_desc_join": {
+    "message": "チャンネルを開く（kick は kick:名前）"
+  },
+  "slash_desc_part": {
+    "message": "このタブ、または指定したタブを閉じる"
+  },
+  "slash_desc_feed": {
+    "message": "フィードのタブを開く"
+  },
+  "slash_desc_whispers": {
+    "message": "ささやきのタブを開く"
+  },
+  "slash_desc_mentions": {
+    "message": "メンションのタブを開く"
+  },
+  "slash_desc_saved": {
+    "message": "保存した投稿を一覧する"
+  },
+  "slash_desc_trending": {
+    "message": "heatsync でいちばん heat が高い人たち"
+  },
   "slash_desc_sharelayout": {
     "message": "タブ構成の heatsync.org/m リンクをコピー"
   },

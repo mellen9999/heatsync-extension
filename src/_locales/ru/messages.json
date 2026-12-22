@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "сменить вкладку: канал или именная вкладка вроде live или mentions"
   },
+  "slash_desc_join": {
+    "message": "открыть канал (kick:имя для kick)"
+  },
+  "slash_desc_part": {
+    "message": "закрыть эту вкладку или названную"
+  },
+  "slash_desc_feed": {
+    "message": "открыть вкладку ленты"
+  },
+  "slash_desc_whispers": {
+    "message": "открыть вкладку шёпотов"
+  },
+  "slash_desc_mentions": {
+    "message": "открыть вкладку упоминаний"
+  },
+  "slash_desc_saved": {
+    "message": "список сохранённых тобой постов"
+  },
+  "slash_desc_trending": {
+    "message": "люди с самым большим heat на heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "скопировать ссылку heatsync.org/m на твой набор вкладок"
   },

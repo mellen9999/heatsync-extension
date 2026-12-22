@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "troca de aba: um canal, ou uma aba nomeada como live ou mentions"
   },
+  "slash_desc_join": {
+    "message": "abrir um canal (kick:nome para kick)"
+  },
+  "slash_desc_part": {
+    "message": "fechar esta aba, ou a que você nomear"
+  },
+  "slash_desc_feed": {
+    "message": "abrir a aba do feed"
+  },
+  "slash_desc_whispers": {
+    "message": "abrir a aba de sussurros"
+  },
+  "slash_desc_mentions": {
+    "message": "abrir a aba de menções"
+  },
+  "slash_desc_saved": {
+    "message": "listar os posts que você salvou"
+  },
+  "slash_desc_trending": {
+    "message": "as pessoas com mais heat no heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copia um link heatsync.org/m das suas abas"
   },

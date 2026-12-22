@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "смени таб: канал или именуван таб като live или mentions"
   },
+  "slash_desc_join": {
+    "message": "отваряне на канал (kick:име за kick)"
+  },
+  "slash_desc_part": {
+    "message": "затваряне на този таб или на посочения"
+  },
+  "slash_desc_feed": {
+    "message": "отваряне на таба с фийда"
+  },
+  "slash_desc_whispers": {
+    "message": "отваряне на таба с шепоти"
+  },
+  "slash_desc_mentions": {
+    "message": "отваряне на таба с споменавания"
+  },
+  "slash_desc_saved": {
+    "message": "списък със запазените публикации"
+  },
+  "slash_desc_trending": {
+    "message": "хората с най-много heat в heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "копирай линк heatsync.org/m към подредбата на табовете ти"
   },

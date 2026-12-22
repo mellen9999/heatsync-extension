@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "wissel van tab: een kanaal, of een tab als live of mentions"
   },
+  "slash_desc_join": {
+    "message": "een kanaal openen (kick:naam voor kick)"
+  },
+  "slash_desc_part": {
+    "message": "dit tabblad sluiten, of het genoemde"
+  },
+  "slash_desc_feed": {
+    "message": "het feed-tabblad openen"
+  },
+  "slash_desc_whispers": {
+    "message": "het fluisteringen-tabblad openen"
+  },
+  "slash_desc_mentions": {
+    "message": "het vermeldingen-tabblad openen"
+  },
+  "slash_desc_saved": {
+    "message": "je bewaarde berichten tonen"
+  },
+  "slash_desc_trending": {
+    "message": "de mensen met de meeste heat op heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "kopieer een heatsync.org/m-link naar je tabindeling"
   },

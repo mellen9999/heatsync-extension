@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "สลับแท็บ: ช่อง หรือแท็บที่มีชื่อ เช่น live หรือ mentions"
   },
+  "slash_desc_join": {
+    "message": "เปิดช่อง (kick:ชื่อ สำหรับ kick)"
+  },
+  "slash_desc_part": {
+    "message": "ปิดแท็บนี้ หรือแท็บที่ระบุชื่อ"
+  },
+  "slash_desc_feed": {
+    "message": "เปิดแท็บฟีด"
+  },
+  "slash_desc_whispers": {
+    "message": "เปิดแท็บเสียงกระซิบ"
+  },
+  "slash_desc_mentions": {
+    "message": "เปิดแท็บการกล่าวถึง"
+  },
+  "slash_desc_saved": {
+    "message": "แสดงรายการโพสต์ที่คุณบันทึกไว้"
+  },
+  "slash_desc_trending": {
+    "message": "คนที่มี heat สูงสุดบน heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "คัดลอกลิงก์ heatsync.org/m ของชุดแท็บของคุณ"
   },

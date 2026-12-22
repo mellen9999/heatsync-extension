@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "prepne kartu: kanál alebo pomenovanú kartu ako live či mentions"
   },
+  "slash_desc_join": {
+    "message": "otvoriť kanál (kick:názov pre kick)"
+  },
+  "slash_desc_part": {
+    "message": "zavrieť túto kartu alebo tú, ktorú uvedieš"
+  },
+  "slash_desc_feed": {
+    "message": "otvoriť kartu feedu"
+  },
+  "slash_desc_whispers": {
+    "message": "otvoriť kartu šepotov"
+  },
+  "slash_desc_mentions": {
+    "message": "otvoriť kartu zmienok"
+  },
+  "slash_desc_saved": {
+    "message": "vypísať príspevky, ktoré si uložil"
+  },
+  "slash_desc_trending": {
+    "message": "ľudia s najväčším heatom na heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "skopíruje odkaz heatsync.org/m na tvoje rozloženie kariet"
   },

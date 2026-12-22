@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "schimbă tabul: un canal sau un tab cu nume, ca live sau mentions"
   },
+  "slash_desc_join": {
+    "message": "deschide un canal (kick:nume pentru kick)"
+  },
+  "slash_desc_part": {
+    "message": "închide acest tab sau pe cel numit"
+  },
+  "slash_desc_feed": {
+    "message": "deschide tabul feed"
+  },
+  "slash_desc_whispers": {
+    "message": "deschide tabul șoapte"
+  },
+  "slash_desc_mentions": {
+    "message": "deschide tabul mențiuni"
+  },
+  "slash_desc_saved": {
+    "message": "listează postările pe care le-ai salvat"
+  },
+  "slash_desc_trending": {
+    "message": "oamenii cu cel mai mult heat pe heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copiază un link heatsync.org/m către taburile tale"
   },

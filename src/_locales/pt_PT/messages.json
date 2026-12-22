@@ -6534,6 +6534,27 @@
   "slash_desc_tab": {
     "message": "muda de separador: um canal, ou um separador como live ou mentions"
   },
+  "slash_desc_join": {
+    "message": "abrir um canal (kick:nome para kick)"
+  },
+  "slash_desc_part": {
+    "message": "fechar este separador, ou o que indicares"
+  },
+  "slash_desc_feed": {
+    "message": "abrir o separador do feed"
+  },
+  "slash_desc_whispers": {
+    "message": "abrir o separador dos sussurros"
+  },
+  "slash_desc_mentions": {
+    "message": "abrir o separador das menções"
+  },
+  "slash_desc_saved": {
+    "message": "listar as publicações que guardaste"
+  },
+  "slash_desc_trending": {
+    "message": "as pessoas com mais heat no heatsync"
+  },
   "slash_desc_sharelayout": {
     "message": "copia um link heatsync.org/m com os teus separadores"
   },

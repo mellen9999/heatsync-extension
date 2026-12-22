@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "slot emote pieni — rimuovine qualcuna prima"
+    "message": "la tua lista è piena. rimuovine prima qualcuna"
   },
   "mc_emote_add_busy": {
     "message": "moderazione occupata, riprova"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "aggiunta: $NAME$",
+  "mc_emote_saved": {
+    "message": "salvata $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "aggiunta $NAME$ allo slot $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "accedi per gestire l'inventario"
+    "message": "accedi per tenere le tue emote ovunque"
   },
   "popup_site_label": {
     "message": "chat heatsync su"

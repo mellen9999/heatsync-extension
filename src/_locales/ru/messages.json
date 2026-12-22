@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "слоты emotes заполнены — сначала убери лишние"
+    "message": "твой список полон. сначала убери несколько"
   },
   "mc_emote_add_busy": {
     "message": "модерация занята, попробуй снова"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "добавлено: $NAME$",
+  "mc_emote_saved": {
+    "message": "сохранён $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "$NAME$ добавлен в слот $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "войди, чтобы управлять инвентарем"
+    "message": "войди, чтобы твои emotes были везде"
   },
   "popup_site_label": {
     "message": "чат heatsync на"

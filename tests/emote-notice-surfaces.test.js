@@ -219,17 +219,17 @@ describe('the panel says the contract line for every add, swap, remove, block an
     }
   }
 
-  test('an add that worked says the slot it landed in', async () => {
+  test('an add that worked says saved', async () => {
     const r = addRig({ success: true, status: 200, hash: 'h', slot: 12 })
     expect(await r.add(false)).toBe(true)
-    expect(r.toasts).toEqual([['added MeN to slot 12', 'success']])
+    expect(r.toasts).toEqual([['saved MeN', 'success']])
   })
 
   test('an add answered 401, 409, 403, 503, 500 or nothing says its own line and never the server text', async () => {
     const lines = {
       401: ['log in to add emotes', 'info'],
       409: ['already have an emote named MeN', 'error'],
-      403: ['emote slots full — remove some first', 'error'],
+      403: ['your list is full. remove some first', 'error'],
       503: ['moderation busy, try again', 'error'],
       500: ["couldn't add MeN", 'error'],
       0: ["couldn't add MeN", 'error'],
@@ -320,7 +320,7 @@ describe('the panel says the contract line for every add, swap, remove, block an
     const login = removeRig({ success: false, status: 401, error: 'Not logged in' })
     expect(await login.remove()).toBe(false)
     expect(login.undone).toEqual(['undo'])
-    expect(login.toasts).toEqual([['log in to manage inventory', 'info']])
+    expect(login.toasts).toEqual([['sign in to keep your emotes everywhere', 'info']])
     const failed = removeRig({ success: false, status: 500, error: 'Failed to remove emote' })
     expect(await failed.remove({ silent: true })).toBe(false) // the reason shows even when quiet
     expect(failed.toasts).toEqual([['remove failed: MeN', 'error']])
@@ -422,10 +422,10 @@ describe('the picker says the contract line, for the status the answer carried',
     return { add: () => o.addEmoteFromPicker({ name: 'MeN', url: 'https://cdn.7tv.app/emote/x/2x.webp' }), said }
   }
 
-  test('an import that landed says its slot', async () => {
+  test('an import that landed says saved', async () => {
     const r = pickRig({ resp: { success: true, imported: 1, skipped: 0, emotes: [{ name: 'MeN', slot: 12 }] } })
     expect(await r.add()).toBe(true)
-    expect(r.said).toEqual(['added MeN to slot 12'])
+    expect(r.said).toEqual(['saved MeN'])
   })
 
   test('an import that skipped the emote says it is a name you hold; a full set says full', async () => {
@@ -434,7 +434,7 @@ describe('the picker says the contract line, for the status the answer carried',
     expect(dupe.said).toEqual(['already have an emote named MeN'])
     const full = pickRig({ resp: { success: true, imported: 0, skipped: 0, full: true, emotes: [] } })
     await full.add()
-    expect(full.said).toEqual(['emote slots full — remove some first'])
+    expect(full.said).toEqual(['your list is full. remove some first'])
   })
 
   test('a refusal says by status, and logged out says log in', async () => {
@@ -512,7 +512,7 @@ describe('the native page says the contract line', () => {
     expect(ok.toasts).toEqual([['removed MeN', 'success']])
     const login = removeOwnedRig({ success: false, status: 401, error: 'Not logged in' })
     await login.remove()
-    expect(login.toasts).toEqual([['log in to manage inventory', 'info']])
+    expect(login.toasts).toEqual([['sign in to keep your emotes everywhere', 'info']])
     const failed = removeOwnedRig({ success: false, status: 500, error: 'Failed to remove emote' })
     await failed.remove()
     expect(failed.toasts).toEqual([['remove failed: MeN', 'error']])

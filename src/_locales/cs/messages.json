@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "sloty na emotes plné — nejdřív pár odeber"
+    "message": "tvůj seznam je plný. nejdřív něco odeber"
   },
   "mc_emote_add_busy": {
     "message": "moderace je zaneprázdněná, zkus znovu"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "přidáno: $NAME$",
+  "mc_emote_saved": {
+    "message": "uloženo $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "$NAME$ přidáno do slotu $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "přihlas se pro správu inventáře"
+    "message": "přihlas se, abys měl emotes všude"
   },
   "popup_site_label": {
     "message": "chat heatsync na"

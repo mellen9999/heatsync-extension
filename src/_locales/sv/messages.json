@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "emoteplatserna är fulla — ta bort några först"
+    "message": "din lista är full. ta bort några först"
   },
   "mc_emote_add_busy": {
     "message": "moderering upptagen, försök igen"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "tillagd: $NAME$",
+  "mc_emote_saved": {
+    "message": "sparade $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "la till $NAME$ i plats $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "logga in för att hantera förrådet"
+    "message": "logga in för att behålla dina emotes överallt"
   },
   "popup_site_label": {
     "message": "heatsync-chatt på"

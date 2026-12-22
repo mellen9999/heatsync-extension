@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "החריצים מלאים — הסר כמה קודם"
+    "message": "הרשימה שלך מלאה. הסר כמה קודם"
   },
   "mc_emote_add_busy": {
     "message": "הפיקוח עסוק, נסה שוב"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "נוסף: $NAME$",
+  "mc_emote_saved": {
+    "message": "$NAME$ נשמר",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "$NAME$ נוסף לחריץ $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "התחבר כדי לנהל מלאי"
+    "message": "התחבר כדי לשמור את ה-emotes שלך בכל מקום"
   },
   "popup_site_label": {
     "message": "צ'אט heatsync ב-"

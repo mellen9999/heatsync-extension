@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "emote-slots vol — verwijder er eerst een paar"
+    "message": "je lijst is vol. verwijder eerst wat"
   },
   "mc_emote_add_busy": {
     "message": "moderatie druk bezig, probeer opnieuw"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "toegevoegd: $NAME$",
+  "mc_emote_saved": {
+    "message": "$NAME$ opgeslagen",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "$NAME$ toegevoegd aan slot $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "log in om je inventaris te beheren"
+    "message": "log in om je emotes overal te houden"
   },
   "popup_site_label": {
     "message": "heatsync-chat op"

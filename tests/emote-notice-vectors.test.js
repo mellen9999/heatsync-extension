@@ -6,7 +6,7 @@
  * it in its own notice (a toast) and its own language; the english is what is held to the file.
  *
  *   words    every id's line, rendered from the catalog the way chrome.i18n renders it, is the
- *            vector's line for the sample name and slot
+ *            vector's line for the sample name
  *   answers  every (op, status) the file lists is the id it says; a status it does not list is
  *            the op's failed id
  *
@@ -48,9 +48,9 @@ describe('emote notices: the shared vectors', () => {
 
   for (const [id, line] of Object.entries(file.words)) {
     test(`says ${id}: ${line}`, () => {
-      const want = line.replaceAll('{name}', file.sample.name).replaceAll('{slot}', String(file.sample.slot))
-      const got = t(EMOTE_NOTICE_KEYS[id], id === 'add.ok' ? [file.sample.name, file.sample.slot] : [file.sample.name])
-      expect(got).toBe(want)
+      // a line that still held a {slot} would stay a literal there and fail: this client has no slot to say
+      const want = line.replaceAll('{name}', file.sample.name)
+      expect(t(EMOTE_NOTICE_KEYS[id], [file.sample.name])).toBe(want)
     })
   }
 
@@ -59,11 +59,9 @@ describe('emote notices: the shared vectors', () => {
       expect(Object.hasOwn(file.words, row.says), `${row.says} is not a worded id`).toBe(true)
       expect(emoteNoticeId(row.op, row.status)).toBe(row.says)
       // and said whole: the id, the line and the kind of toast it is
-      const n = emoteNotice(row.op, row.status, file.sample.name, file.sample.slot)
+      const n = emoteNotice(row.op, row.status, file.sample.name)
       expect(n.id).toBe(row.says)
-      expect(n.text).toBe(
-        file.words[row.says].replaceAll('{name}', file.sample.name).replaceAll('{slot}', String(file.sample.slot)),
-      )
+      expect(n.text).toBe(file.words[row.says].replaceAll('{name}', file.sample.name))
     })
   }
 
@@ -89,10 +87,9 @@ describe('what the background answers is told by status', () => {
     expect(emoteNoticeOf('add', undefined, 'MeN').id).toBe('add.failed')
   })
 
-  test('an add that worked says its slot; one that did not say a slot says the plain added line', () => {
-    expect(emoteNoticeOf('add', { success: true, slot: 12 }, 'MeN').text).toBe('added MeN to slot 12')
-    expect(emoteNoticeOf('add', { success: true }, 'MeN').text).toBe('added: MeN')
-    expect(emoteNoticeOf('add', { success: true, slot: 'x' }, 'MeN').text).toBe('added: MeN')
+  test('an add that worked says saved, with or without a slot in the answer', () => {
+    expect(emoteNoticeOf('add', { success: true, slot: 12 }, 'MeN').text).toBe('saved MeN')
+    expect(emoteNoticeOf('add', { success: true }, 'MeN').text).toBe('saved MeN')
   })
 
   test('the toast is success for what worked, info for a login, error for the rest', () => {

@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "puno na ang emote slots — mag-alis muna ng ilan"
+    "message": "puno na ang listahan mo. mag-alis muna ng ilan"
   },
   "mc_emote_add_busy": {
     "message": "abala ang moderation, subukan ulit"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "naidagdag: $NAME$",
+  "mc_emote_saved": {
+    "message": "na-save ang $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "nadagdag ang $NAME$ sa slot $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "mag-log in para ayusin ang inventory"
+    "message": "mag-log in para nasa lahat ng lugar ang mga emote mo"
   },
   "popup_site_label": {
     "message": "heatsync chat sa"

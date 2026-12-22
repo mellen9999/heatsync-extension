@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "خانات emote ممتلئة — أزل بعضها أولًا"
+    "message": "قائمتك ممتلئة. أزل بعضها أولًا"
   },
   "mc_emote_add_busy": {
     "message": "الإشراف مشغول، حاول مجددًا"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "تمت الإضافة: $NAME$",
+  "mc_emote_saved": {
+    "message": "تم حفظ $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "أُضيفت $NAME$ إلى الخانة $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "سجّل الدخول لإدارة المخزون"
+    "message": "سجّل الدخول لتبقى emotes الخاصة بك في كل مكان"
   },
   "popup_site_label": {
     "message": "دردشة heatsync على"

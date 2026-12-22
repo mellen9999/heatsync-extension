@@ -220,7 +220,7 @@ describe('native picker upload form', () => {
       upload: { phash: 'p', width: 128, height: 128 },
     })
     expect(added).toEqual(['pog'])
-    expect(toasts).toEqual(['mc_emote_added_slot:pog,3'])
+    expect(toasts).toEqual(['mc_emote_saved:pog'])
     expect(panel.els.form.hidden).toBe(true)
   })
 

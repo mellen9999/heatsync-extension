@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "emote 欄位已滿 — 請先移除一些"
+    "message": "你的清單已滿。先移除一些"
   },
   "mc_emote_add_busy": {
     "message": "審核忙碌中，請再試一次"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "已新增：$NAME$",
+  "mc_emote_saved": {
+    "message": "已儲存 $NAME$",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "已將 $NAME$ 加入欄位 $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "登入後才能管理收藏庫"
+    "message": "登入後你的 emotes 可在各處保留"
   },
   "popup_site_label": {
     "message": "heatsync 聊天用於"

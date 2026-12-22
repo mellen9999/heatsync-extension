@@ -86,7 +86,7 @@ cs_color_for	a83ad36c	4a66f880
 cs_copy_message	b1f27f6b	116aaf0c
 cs_copy_username	6c1b1ecc	a86604a3
 cs_file_too_large	aa7774aa	a2e6441c
-cs_login_manage	e23cb550	cef02cca
+cs_login_manage	7f5855e5	acbfe191
 cs_mute_24h	bb04802d	08e21d99
 cs_poll	6de32151	d0474851
 cs_prediction	07b80065	0153b029
@@ -367,10 +367,8 @@ mc_emoji_search_placeholder	1362bd4f	437b9f53
 mc_emote_add_busy	47ca25f7	9208f662
 mc_emote_add_dupe	0e9405fc	6b967b04
 mc_emote_add_failed	d115d5c9	0aa9fe7e
-mc_emote_add_full	4b7b38bf	9ff0022b
+mc_emote_add_full	341508a1	816a2e32
 mc_emote_add_unavailable	8fe84e9f	51e697de
-mc_emote_added	e61666b2	1d17c72a
-mc_emote_added_slot	0ac7a42b	a84b55ec
 mc_emote_blocked	baa85d89	f5ca36d0
 mc_emote_blocked_count	2cb0231b	3b2e2f8c
 mc_emote_cold_start_failed	35e9c771	1ae56738
@@ -388,6 +386,7 @@ mc_emote_outage_1	24fb4207	63cd8aa8
 mc_emote_outage_2	dcc39fd4	5e7ec119
 mc_emote_outage_3	98ab9b17	6d620bda
 mc_emote_remove_failed	0ec2a8a1	f7f03ae2
+mc_emote_saved	3749524d	ec622d9f
 mc_emote_search_placeholder	5e1fff34	cf6e5502
 mc_emote_swap_failed	18bfa1eb	ffc4ad63
 mc_emote_swap_upload	b9f88627	80bfbaaa

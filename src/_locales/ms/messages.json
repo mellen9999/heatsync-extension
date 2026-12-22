@@ -1488,7 +1488,7 @@
     }
   },
   "mc_emote_add_full": {
-    "message": "slot emote penuh — buang beberapa dahulu"
+    "message": "senarai anda penuh. buang beberapa dahulu"
   },
   "mc_emote_add_busy": {
     "message": "penyederhanaan sibuk, cuba lagi"
@@ -1515,22 +1515,11 @@
       }
     }
   },
-  "mc_emote_added": {
-    "message": "ditambah: $NAME$",
+  "mc_emote_saved": {
+    "message": "$NAME$ disimpan",
     "placeholders": {
       "name": {
         "content": "$1"
-      }
-    }
-  },
-  "mc_emote_added_slot": {
-    "message": "$NAME$ ditambah ke slot $SLOT$",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "slot": {
-        "content": "$2"
       }
     }
   },
@@ -6226,7 +6215,7 @@
     }
   },
   "cs_login_manage": {
-    "message": "log masuk untuk urus inventori"
+    "message": "log masuk untuk simpan emote anda di mana-mana"
   },
   "popup_site_label": {
     "message": "sembang heatsync di"

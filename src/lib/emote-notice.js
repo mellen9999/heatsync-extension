@@ -15,7 +15,7 @@
 
 /** the catalog key (src/_locales) that says each id of the contract, by id */
 export const EMOTE_NOTICE_KEYS = {
-  'add.ok': 'mc_emote_added_slot',
+  'add.ok': 'mc_emote_saved',
   'add.login': 'hsbtn_login_add',
   'add.dupe': 'mc_emote_add_dupe',
   'add.full': 'mc_emote_add_full',
@@ -67,18 +67,11 @@ export function emoteNoticeId(op, status) {
  * @param {string} op
  * @param {number|null|undefined} status
  * @param {string} name - the emote's name
- * @param {number} [slot] - the slot the server filed an add in (add.ok only)
  * @returns {{ id: string, text: string, kind: 'success'|'info'|'error' }}
  */
-export function emoteNotice(op, status, name, slot) {
+export function emoteNotice(op, status, name) {
   const id = emoteNoticeId(op, status)
-  let text
-  if (id === 'add.ok') {
-    // an add whose answer named no slot still says it worked: the plain line, not a made-up number
-    text = Number.isInteger(slot) && slot >= 0 ? t(EMOTE_NOTICE_KEYS[id], [name, slot]) : t('mc_emote_added', [name])
-  } else {
-    text = t(EMOTE_NOTICE_KEYS[id], [name])
-  }
+  const text = t(EMOTE_NOTICE_KEYS[id], [name])
   const kind = id.endsWith('.ok') ? 'success' : id.endsWith('.login') ? 'info' : 'error'
   return { id, text, kind }
 }
@@ -92,5 +85,5 @@ export function emoteNotice(op, status, name, slot) {
  * @param {string} name
  */
 export function emoteNoticeOf(op, resp, name) {
-  return emoteNotice(op, resp?.success ? 200 : (resp?.status ?? 0), name, resp?.slot)
+  return emoteNotice(op, resp?.success ? 200 : (resp?.status ?? 0), name)
 }

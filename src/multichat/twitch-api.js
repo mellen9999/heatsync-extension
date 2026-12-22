@@ -1553,12 +1553,14 @@ function updateChatBanners(predResult, pollData) {
   // shoved every message row down on each start/end. See 03-overlay-container.
   const bannerHost = msgsEl.parentNode
   if (!bannerHost) return // detached mid-teardown; nothing to host the overlay
-  const t = typeof hermesToggles !== 'undefined' ? hermesToggles : {}
+  // `toggles`, never `t`: `t` is the i18n call this function makes for the bet,
+  // locked and hype labels — a local `t` made each of them throw.
+  const toggles = typeof hermesToggles !== 'undefined' ? hermesToggles : {}
 
   const pred = predResult?.prediction
-  const hasPred = t.pred !== false && pred && (pred.status === 'ACTIVE' || pred.status === 'LOCKED')
-  const hasPoll = t.poll !== false && pollData && pollData.status === 'ACTIVE'
-  const hasHype = t.hype !== false && _hypeTrainActive
+  const hasPred = toggles.pred !== false && pred && (pred.status === 'ACTIVE' || pred.status === 'LOCKED')
+  const hasPoll = toggles.poll !== false && pollData && pollData.status === 'ACTIVE'
+  const hasHype = toggles.hype !== false && _hypeTrainActive
 
   // Fingerprint to avoid unnecessary rebuilds (prevents flash on bet/refresh)
   const userBet = pred ? _userBets.get(pred.id) : null

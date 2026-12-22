@@ -39,8 +39,8 @@
     "icon-128.png": 5276,
     "icon-48-black.png": 4329,
     "manifest.json": 8050,
-    "total raw": 9209423,
-    "total zip": 2399860,
+    "total raw": 9209424,
+    "total zip": 2399867,
     "theme-boot.js": 1847
   },
   "firefox": {
@@ -81,8 +81,8 @@
     "icon-128.png": 5276,
     "icon-48-black.png": 4329,
     "manifest.json": 7910,
-    "total raw": 9209283,
-    "total zip": 2399930,
+    "total raw": 9209284,
+    "total zip": 2399937,
     "theme-boot.js": 1847
   }
 }

@@ -371,6 +371,6 @@ async function hsYoursSaveChannel() {
   if (!r?.ok) return false
   showToast(t('mc_emote_cold_start_imported', [String(r.added ?? 0)]), 'success')
   markPickerDirty()
-  showEmotePicker(pickerTab)
+  showEmotePicker(/** @type {any} */ (pickerTab))
   return true
 }

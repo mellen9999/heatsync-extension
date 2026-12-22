@@ -165,6 +165,7 @@ declare const _hsVisiblePaintedForTests: typeof import('../../src/multichat/pain
 declare const _resetHsCrowdDialForTests: typeof import('../../src/multichat/paints.js')._resetHsCrowdDialForTests
 declare const _resetVisualNow: typeof import('../../src/lib/utils.js')._resetVisualNow
 declare const _tapToMsg: typeof import('../../src/multichat/native-tap.js')._tapToMsg
+declare const activeTabEmotePools: typeof import('../../src/multichat/emotes.js').activeTabEmotePools
 declare const anchorWhenStarted: typeof import('../../src/lib/animation-phase.js').anchorWhenStarted
 declare const api: typeof import('../../src/lib/browser-api.js').api
 declare const applyHsCrowdDial: typeof import('../../src/multichat/paints.js').applyHsCrowdDial
@@ -564,6 +565,7 @@ declare const pauseInPhase: typeof import('../../src/lib/animation-phase.js').pa
 declare const peekMask: typeof import('../../src/lib/glyph-mask.js').peekMask
 declare const peekSprite: typeof import('../../src/lib/animated-texture.js').peekSprite
 declare const periodSeconds: typeof import('../../src/lib/paint-core.js').periodSeconds
+declare const pickerTab: typeof import('../../src/multichat/emotes.js').pickerTab
 declare const pinPickedEmote: typeof import('../../src/lib/emote-refs.js').pinPickedEmote
 declare const placeHsBadgeToken: typeof import('../../src/multichat/badges.js').placeHsBadgeToken
 declare const platform: typeof import('../../src/lib/browser-api.js').platform
@@ -645,6 +647,7 @@ declare const sfxPrepareFile: typeof import('../../src/multichat/sounds.js').sfx
 declare const sfxRemove: typeof import('../../src/multichat/sounds.js').sfxRemove
 declare const sfxRuleKey: typeof import('../../src/multichat/sounds.js').sfxRuleKey
 declare const sfxSave: typeof import('../../src/multichat/sounds.js').sfxSave
+declare const showEmotePicker: typeof import('../../src/multichat/emotes.js').showEmotePicker
 declare const sizesFor: typeof import('../../src/lib/font-grid.js').sizesFor
 declare const slashAliasMap: typeof import('../../src/multichat/slash-registry.js').slashAliasMap
 declare const slashAvailableOn: typeof import('../../src/multichat/slash-available.js').slashAvailableOn

@@ -5043,6 +5043,7 @@ function renderEmoteStack(stack) {
 
 export {
   _buildChannelEmoteCache,
+  activeTabEmotePools,
   blockedEmoteFallback,
   blockedEmoteNames,
   blockedFallbackForName,
@@ -5075,6 +5076,7 @@ export {
   mergeSenderEmotes,
   pastOwnership,
   pastOwnershipAt,
+  pickerTab,
   processEmotes,
   reapHsIdleEmoteRows,
   rememberBlockedEmote,
@@ -5082,6 +5084,7 @@ export {
   replaceSenderEmotes,
   scheduleHsEmoteIdleSweep,
   senderEmoteSets,
+  showEmotePicker,
   staticEmoteSrc,
   sweepHsEmoteIdleRows,
   teardownHsEmoteIdleGate,

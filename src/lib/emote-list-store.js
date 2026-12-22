@@ -29,6 +29,7 @@ const EL_CDN = {
   ffz: (id) => `https://cdn.frankerfacez.com/emote/${id}/2`,
 }
 // the provider's own id is in its CDN path; heatsync mirrors the same pictures under /e/<provider>/<id>
+/** @type {Array<[string, RegExp]>} */
 const EL_CDN_ID = [
   ['7tv', /^https:\/\/cdn\.7tv\.app\/emote\/([0-9A-Za-z]{24,26})\//],
   ['bttv', /^https:\/\/cdn\.betterttv\.net\/emote\/([a-f0-9]{24})\//],
@@ -114,9 +115,14 @@ async function elWrite(entries) {
 }
 
 let elQueue = Promise.resolve()
-/** run `fn` after every change before it: the list is read and written by one change at a time */
+/**
+ * run `fn` after every change before it: the list is read and written by one change at a time
+ * @template T
+ * @param {() => Promise<T>} fn
+ * @returns {Promise<T>}
+ */
 function elMutate(fn) {
-  const run = elQueue.then(fn, fn)
+  const run = /** @type {Promise<any>} */ (elQueue.then(fn, fn))
   elQueue = run.catch(() => {})
   return run
 }
@@ -571,7 +577,7 @@ async function elHandle(m) {
       return { ok: true, rows, asked, accountId: m.accountId ?? null }
     }
     case 'save':
-      return elAddAnswer(m)
+      return elAddAnswer(/** @type {any} */ (m))
     case 'save_many': {
       const list = Array.isArray(m.emotes) ? m.emotes.slice(0, hsEmoteList.LIST_MAX) : []
       const r = await elSaveMany(

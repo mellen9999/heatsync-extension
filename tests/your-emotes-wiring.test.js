@@ -44,3 +44,15 @@ describe("a picture kept on this device is nobody else's vouch", () => {
     expect(read('src/content/content.js')).toContain('emoteInventory.map((e) => e.hash || e.url)')
   })
 })
+
+describe("the account's warm cache is never overwritten by the device list", () => {
+  const auth = read('src/background/02-auth-live.js')
+  test('the first poll with no token keeps the warm cache as it is (it may not be loaded yet)', () => {
+    const at = auth.indexOf('keeping warm cache (fail 1/2)')
+    expect(at).toBeGreaterThan(0)
+    expect(auth.slice(at, auth.indexOf('return', at))).not.toContain('elRebuild')
+  })
+  test('the second poll and a 401 leave the device list alone as the whole inventory', () => {
+    expect(auth.match(/await elRebuild\(\[\]\)/g)).toHaveLength(2)
+  })
+})

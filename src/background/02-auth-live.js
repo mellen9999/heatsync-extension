@@ -1085,9 +1085,8 @@ function fetchEmoteInventory() {
         authConsecutiveFails++
         inventoryFetchOK = false
         if (authConsecutiveFails < 2) {
+          // (the warm cache already holds this device's rows: every change to the list broadcasts and persists the inventory)
           log(' No auth token for inventory fetch — keeping warm cache (fail 1/2)')
-          // the warm cache is the account's; this device's list is read fresh, and never waits on a second miss
-          await elRebuild()
           return
         }
         log(' No auth token for inventory fetch (consecutive) — clearing')

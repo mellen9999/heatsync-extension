@@ -55,7 +55,8 @@
       "!dist",
       "!node_modules",
       "!src/data/emoji-data.js",
-      "!src/lib/brand-tokens.js"
+      "!src/lib/brand-tokens.js",
+      "!tests/lib/slash-signed-out.js"
     ]
   },
   "overrides": [

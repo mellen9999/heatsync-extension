@@ -54,6 +54,7 @@ const FILES = [
   ['shared/brand/tokens.gen.js', 'src/lib/brand-tokens.js'],
   ['scripts/lib/inline-doctrine.mjs', 'tests/lib/inline-doctrine.mjs'],
   ['scripts/lib/strip-comments.mjs', 'tests/lib/strip-comments.mjs'],
+  ['client/chat/slash-signed-out.js', 'tests/lib/slash-signed-out.js'],
   ['client/utils/chat-gifs.js', 'src/lib/chat-gifs.js'],
   ['shared/gif-links.ts', 'shared/gif-links.ts'],
   ['shared/emote-law.ts', 'shared/emote-law.ts'],

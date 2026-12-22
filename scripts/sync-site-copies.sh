@@ -49,6 +49,10 @@
 # scripts/lib/{inline-doctrine,strip-comments}.mjs → tests/lib/: the inline-css doctrine scanner,
 # so the site and the extension judge js-built style by the same rules.
 #
+# client/chat/slash-signed-out.js → tests/lib/: which slash commands run with no account (and what /commands may say
+# about it). Pure data, not shipped: tests/slash-signed-out.test.js holds every command it names against this
+# extension's own handlers, so the app that ships and the page that lists them tell one story.
+#
 # tests/site-copy-parity.test.js (and the site's mirror of it) is what makes
 # this stick; biome.json leaves these files unformatted so a formatter pass
 # cannot break byte parity.
@@ -168,6 +172,7 @@ for pair in \
   shared/brand/tokens.gen.js:src/lib/brand-tokens.js \
   scripts/lib/inline-doctrine.mjs:tests/lib/inline-doctrine.mjs \
   scripts/lib/strip-comments.mjs:tests/lib/strip-comments.mjs \
+  client/chat/slash-signed-out.js:tests/lib/slash-signed-out.js \
   client/utils/chat-gifs.js:src/lib/chat-gifs.js \
   shared/gif-links.ts:shared/gif-links.ts \
   shared/emote-law.ts:shared/emote-law.ts \

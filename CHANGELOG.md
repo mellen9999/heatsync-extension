@@ -1,5 +1,21 @@
 # changelog
 
+## [1.7.223] — 2026-12-22
+
+### added
+- **a post you make signed out can be edited and deleted** from the browser that made it. the key to it stays on this device only, and the notice says so once, in all 34 languages.
+- **a hype train re-words its one row in place** as the level and percent change, and a twitch shoutout is an olive row. a hype switch and a raids switch turn them off.
+- **slash commands that open screens**: /join /part /feed /whispers /mentions /saved and /trending open the same screens the tab bar has, worded like the terminal and the desktop app.
+
+### changed
+- **a whisper or dm to you is a cyan row in the chat you are looking at**, never a popup, with reply and copy in its menu. its links are white and underlined. the whisper popup switch and the dm switch are gone.
+- **the notice for adding an emote says saved**, a full list says your list is full, and a refused login says to sign in to keep your emotes everywhere.
+
+### fixed
+- **a typed /block with no account** sends nothing and settles once the block is kept on this device.
+- **a locked prediction, a placed bet or a hype train** no longer throws in the chat banner.
+- **the send chips** fit the box at a normal line height instead of a fixed 28px.
+
 ## [1.7.222] — 2026-12-21
 
 ### added

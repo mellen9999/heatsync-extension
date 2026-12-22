@@ -19,3 +19,8 @@
 # it breaks web-ext lint (cheerio-select throws). dev tool, never shipped, only
 # parses our own build. re-check when cheerio takes domutils 4.
 GHSA-42h4-gpjh-8xhf  2027-03-22  dev-only web-ext linter, parses our own build, no fix cheerio can take yet
+
+# domutils getFeed media duplication. same only path as above (web-ext >
+# addons-linter > cheerio 1.2.0 > domutils ^3), same fix only in 4.1.0. nothing
+# in the tree calls getFeed (rss/atom parsing); web-ext lint never reaches it.
+GHSA-67qx-9g9r-35qr  2027-03-22  dev-only web-ext linter, never calls getFeed, no fix cheerio can take yet

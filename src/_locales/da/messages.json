@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "omdøb"
   },
-  "hsbtn_move": {
-    "message": "flyt"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "flyt til plads…"
-  },
-  "hsbtn_slot_number": {
-    "message": "pladsnummer"
-  },
   "hsbtn_renamed_to": {
     "message": "omdøbt til $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "omdøbning mislykkedes — prøv igen"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "flyttet til plads $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "flytning mislykkedes"
   },
   "hsbtn_unshare_set": {
     "message": "stop deling af sæt"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / fejlrapport"
   },
-  "popup_inv_slots": {
-    "message": "5.000 emote-pladser"
-  },
   "popup_inv_signed_in_as": {
     "message": "logget ind som $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 pladser"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importér en kanal for at fylde det"

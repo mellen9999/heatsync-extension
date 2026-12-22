@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "renombrar"
   },
-  "hsbtn_move": {
-    "message": "mover"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "mover a casilla…"
-  },
-  "hsbtn_slot_number": {
-    "message": "número de casilla"
-  },
   "hsbtn_renamed_to": {
     "message": "renombrado a $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "falló al renombrar — intenta de nuevo"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "movido a la casilla $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "falló el movimiento"
   },
   "hsbtn_unshare_set": {
     "message": "dejar de compartir set"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "opinión / reporte de bug"
   },
-  "popup_inv_slots": {
-    "message": "5.000 casillas de emotes"
-  },
   "popup_inv_signed_in_as": {
     "message": "sesión iniciada como $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 casillas"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importa un canal para llenarlo"

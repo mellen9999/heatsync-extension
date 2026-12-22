@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "名前を変更"
   },
-  "hsbtn_move": {
-    "message": "移動"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "スロットへ移動…"
-  },
-  "hsbtn_slot_number": {
-    "message": "スロット番号"
-  },
   "hsbtn_renamed_to": {
     "message": "$NAME$ に名前を変更した",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "名前変更に失敗 — もう一度"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "スロット $SLOT$ に移動した",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "移動に失敗"
   },
   "hsbtn_unshare_set": {
     "message": "セットの共有を解除"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "フィードバック / バグ報告"
   },
-  "popup_inv_slots": {
-    "message": "エモート 5,000 枠"
-  },
   "popup_inv_signed_in_as": {
     "message": "$USER$ としてログイン中",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 枠"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · チャンネルを取り込んで埋めよう"

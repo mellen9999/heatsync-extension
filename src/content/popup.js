@@ -490,7 +490,8 @@ const browser = globalThis.browser || chrome
 
   // Lite mode removed — the overlay always boots now.
 
-  // Inventory slot count — personal emotes only (filter out subscription:true).
+  // Your emote count — personal emotes only (filter out subscription:true). No cap is shown: the account
+  // keeps a slot per emote and the interface never says so.
   // Also names the signed-in account: a stale/mismatched HS session is
   // invisible otherwise, and emotes added under the wrong account silently
   // render for nobody (the singuleroleroty failure).
@@ -505,13 +506,7 @@ const browser = globalThis.browser || chrome
       const arr = Array.isArray(data.emote_inventory) ? data.emote_inventory : []
       const personalCount = arr.filter((e) => !e.subscription).length
       while (invEl.firstChild) invEl.removeChild(invEl.firstChild)
-      if (!signedIn) {
-        const s = document.createElement('span')
-        s.className = 'inv-label'
-        s.textContent = t('popup_inv_slots')
-        invEl.appendChild(s)
-        return
-      }
+      if (!signedIn) return
       if (data.user_info?.username) {
         const who = document.createElement('div')
         who.className = 'inv-label'
@@ -524,7 +519,7 @@ const browser = globalThis.browser || chrome
       invEl.appendChild(c)
       const l = document.createElement('span')
       l.className = 'inv-label'
-      l.textContent = t('popup_inv_slots_of')
+      l.textContent = t('popup_inv_emotes')
       invEl.appendChild(l)
       if (personalCount === 0) {
         const h = document.createElement('span')

@@ -128,10 +128,6 @@ hsbtn_imported	24724d34	3e714745
 hsbtn_in_inventory	7f9fda6e	b76e0391
 hsbtn_login_add	dc0d79eb	176d9732
 hsbtn_login_removed	957e863b	9241c868
-hsbtn_move	184b0014	8fe8f7c0
-hsbtn_move_failed	44153a31	1cacafc1
-hsbtn_move_to_slot	642472bd	c7cb6e3a
-hsbtn_moved_to_slot	df54dce1	c5f03a6b
 hsbtn_no_match	b8551add	b1ed3099
 hsbtn_no_removed	6f3b55c7	7c212b00
 hsbtn_no_sets	491f4ca6	2c1b8d4c
@@ -162,7 +158,6 @@ hsbtn_set_unshared	ed396e33	35a996e8
 hsbtn_share_copied	a017cfd9	c7977609
 hsbtn_share_failed	8a9bba7d	0dd0afe3
 hsbtn_share_set	baf5f328	b5871bc2
-hsbtn_slot_number	a2cdefe2	532cc17b
 hsbtn_undo	f1d0feaf	dc6eee9c
 hsbtn_unnamed	727f184c	9473d7c9
 hsbtn_unshare_failed	ed8b7dfe	3995d0ef
@@ -2028,10 +2023,9 @@ popup_fb_sent	b021bb06	dc1d7856
 popup_fb_short	fbb90f12	7be5e5fd
 popup_feedback_link	3684a602	d7aa6ba2
 popup_feedback_title	494a7035	01fd01ea
+popup_inv_emotes	92e1cc02	2db70a45
 popup_inv_import_hint	80ef80f0	0f7c5a1c
 popup_inv_signed_in_as	05763595	3c8198da
-popup_inv_slots	a51d3471	a309da1f
-popup_inv_slots_of	6f552b5a	864933be
 popup_no_errors	8ac64571	551eacd6
 popup_not_signed_in	6dfd66f5	fa717d4d
 popup_privacy_link	77fef4c3	3b6ea1d1

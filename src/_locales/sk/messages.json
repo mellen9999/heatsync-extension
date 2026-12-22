@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "premenovať"
   },
-  "hsbtn_move": {
-    "message": "presunúť"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "presunúť do slotu…"
-  },
-  "hsbtn_slot_number": {
-    "message": "číslo slotu"
-  },
   "hsbtn_renamed_to": {
     "message": "premenované na $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "premenovanie zlyhalo — skús znova"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "presunuté do slotu $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "presun zlyhal"
   },
   "hsbtn_unshare_set": {
     "message": "zrušiť zdieľanie setu"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "spätná väzba / hlásenie chyby"
   },
-  "popup_inv_slots": {
-    "message": "5 000 slotov na emotikony"
-  },
   "popup_inv_signed_in_as": {
     "message": "prihlásený ako $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 slotov"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importuj kanál a naplň ho"

@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "byt namn"
   },
-  "hsbtn_move": {
-    "message": "flytta"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "flytta till plats…"
-  },
-  "hsbtn_slot_number": {
-    "message": "platsnummer"
-  },
   "hsbtn_renamed_to": {
     "message": "bytte namn till $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "namnbyte misslyckades — försök igen"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "flyttad till plats $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "flytt misslyckades"
   },
   "hsbtn_unshare_set": {
     "message": "sluta dela set"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / buggrapport"
   },
-  "popup_inv_slots": {
-    "message": "5 000 emote-platser"
-  },
   "popup_inv_signed_in_as": {
     "message": "inloggad som $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 platser"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importera en kanal för att fylla det"

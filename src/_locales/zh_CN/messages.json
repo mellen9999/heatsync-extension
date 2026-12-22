@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "重命名"
   },
-  "hsbtn_move": {
-    "message": "移动"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "移到槽位…"
-  },
-  "hsbtn_slot_number": {
-    "message": "槽位编号"
-  },
   "hsbtn_renamed_to": {
     "message": "已重命名为 $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "重命名失败 — 请重试"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "已移到槽位 $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "移动失败"
   },
   "hsbtn_unshare_set": {
     "message": "取消分享表情集"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "反馈 / bug 报告"
   },
-  "popup_inv_slots": {
-    "message": "5,000 个表情槽位"
-  },
   "popup_inv_signed_in_as": {
     "message": "已登录为 $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 槽位"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · 导入一个频道来填满"

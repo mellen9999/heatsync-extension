@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "nimeä uudelleen"
   },
-  "hsbtn_move": {
-    "message": "siirrä"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "siirrä paikkaan…"
-  },
-  "hsbtn_slot_number": {
-    "message": "paikan numero"
-  },
   "hsbtn_renamed_to": {
     "message": "nimetty uudelleen: $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "uudelleennimeäminen epäonnistui — yritä uudelleen"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "siirretty paikkaan $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "siirto epäonnistui"
   },
   "hsbtn_unshare_set": {
     "message": "lopeta setin jako"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "palaute / bugiraportti"
   },
-  "popup_inv_slots": {
-    "message": "5 000 emote-paikkaa"
-  },
   "popup_inv_signed_in_as": {
     "message": "kirjautunut: $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 paikkaa"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · tuo kanava täyttääksesi"

@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "rinomina"
   },
-  "hsbtn_move": {
-    "message": "sposta"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "sposta nello slot…"
-  },
-  "hsbtn_slot_number": {
-    "message": "numero slot"
-  },
   "hsbtn_renamed_to": {
     "message": "rinominata in $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "rinomina fallita — riprova"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "spostata nello slot $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "spostamento non riuscito"
   },
   "hsbtn_unshare_set": {
     "message": "annulla condivisione set"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / segnalazione bug"
   },
-  "popup_inv_slots": {
-    "message": "5.000 slot emote"
-  },
   "popup_inv_signed_in_as": {
     "message": "accesso come $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 slot"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importa un canale per riempirlo"

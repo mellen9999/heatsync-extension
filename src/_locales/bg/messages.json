@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "преименувай"
   },
-  "hsbtn_move": {
-    "message": "премести"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "премести в слот…"
-  },
-  "hsbtn_slot_number": {
-    "message": "номер на слот"
-  },
   "hsbtn_renamed_to": {
     "message": "преименуван на $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "преименуването не успя — опитай пак"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "преместен в слот $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "преместването не успя"
   },
   "hsbtn_unshare_set": {
     "message": "спри споделянето на сета"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "обратна връзка / доклад за бъг"
   },
-  "popup_inv_slots": {
-    "message": "5 000 слота за emotes"
-  },
   "popup_inv_signed_in_as": {
     "message": "влязъл като $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 слота"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · импортирай канал, за да го напълниш"

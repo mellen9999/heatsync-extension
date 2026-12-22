@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "μετονομασία"
   },
-  "hsbtn_move": {
-    "message": "μετακίνηση"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "μετακίνηση σε θέση…"
-  },
-  "hsbtn_slot_number": {
-    "message": "αριθμός θέσης"
-  },
   "hsbtn_renamed_to": {
     "message": "μετονομάστηκε σε $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "η μετονομασία απέτυχε — δοκίμασε ξανά"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "μετακινήθηκε στη θέση $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "η μετακίνηση απέτυχε"
   },
   "hsbtn_unshare_set": {
     "message": "διακοπή κοινοποίησης σετ"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / αναφορά bug"
   },
-  "popup_inv_slots": {
-    "message": "5.000 θέσεις emote"
-  },
   "popup_inv_signed_in_as": {
     "message": "συνδεδεμένος ως $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 θέσεις"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · εισήγαγε ένα κανάλι για να γεμίσει"

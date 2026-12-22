@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "إعادة تسمية"
   },
-  "hsbtn_move": {
-    "message": "نقل"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "نقل إلى خانة…"
-  },
-  "hsbtn_slot_number": {
-    "message": "رقم الخانة"
-  },
   "hsbtn_renamed_to": {
     "message": "أُعيدت التسمية إلى $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "فشلت إعادة التسمية — حاول مجددًا"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "نُقل إلى الخانة $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "فشل النقل"
   },
   "hsbtn_unshare_set": {
     "message": "إلغاء مشاركة المجموعة"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "ملاحظات / بلاغ خلل"
   },
-  "popup_inv_slots": {
-    "message": "5,000 خانة إيموت"
-  },
   "popup_inv_signed_in_as": {
     "message": "مسجّل الدخول باسم $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 خانة"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · استورد قناة لملئها"

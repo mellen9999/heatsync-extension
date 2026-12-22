@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "zmień nazwę"
   },
-  "hsbtn_move": {
-    "message": "przenieś"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "przenieś do slotu…"
-  },
-  "hsbtn_slot_number": {
-    "message": "numer slotu"
-  },
   "hsbtn_renamed_to": {
     "message": "zmieniono nazwę na $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "zmiana nazwy nie wyszła — spróbuj ponownie"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "przeniesiono do slotu $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "przenoszenie nie powiodło się"
   },
   "hsbtn_unshare_set": {
     "message": "przestań udostępniać zestaw"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "opinia / zgłoszenie błędu"
   },
-  "popup_inv_slots": {
-    "message": "5 000 slotów na emotki"
-  },
   "popup_inv_signed_in_as": {
     "message": "zalogowano jako $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 slotów"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · zaimportuj kanał, żeby go wypełnić"

@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "เปลี่ยนชื่อ"
   },
-  "hsbtn_move": {
-    "message": "ย้าย"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "ย้ายไปช่อง…"
-  },
-  "hsbtn_slot_number": {
-    "message": "หมายเลขช่อง"
-  },
   "hsbtn_renamed_to": {
     "message": "เปลี่ยนชื่อเป็น $NAME$ แล้ว",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "เปลี่ยนชื่อไม่สำเร็จ — ลองอีกครั้ง"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "ย้ายไปช่อง $SLOT$ แล้ว",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "ย้ายไม่สำเร็จ"
   },
   "hsbtn_unshare_set": {
     "message": "เลิกแชร์เซ็ต"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "ความเห็น / แจ้งบั๊ก"
   },
-  "popup_inv_slots": {
-    "message": "ช่องอีโมต 5,000 ช่อง"
-  },
   "popup_inv_signed_in_as": {
     "message": "ล็อกอินเป็น $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 ช่อง"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · นำเข้าช่องเพื่อเติมให้เต็ม"

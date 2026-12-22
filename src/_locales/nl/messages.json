@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "hernoemen"
   },
-  "hsbtn_move": {
-    "message": "verplaatsen"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "naar slot verplaatsen…"
-  },
-  "hsbtn_slot_number": {
-    "message": "slotnummer"
-  },
   "hsbtn_renamed_to": {
     "message": "hernoemd naar $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "hernoemen mislukt — probeer opnieuw"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "verplaatst naar slot $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "verplaatsen mislukt"
   },
   "hsbtn_unshare_set": {
     "message": "set niet meer delen"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / bugmelding"
   },
-  "popup_inv_slots": {
-    "message": "5.000 emote-slots"
-  },
   "popup_inv_signed_in_as": {
     "message": "ingelogd als $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 slots"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importeer een kanaal om te vullen"

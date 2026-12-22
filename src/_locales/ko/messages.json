@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "이름 변경"
   },
-  "hsbtn_move": {
-    "message": "이동"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "슬롯으로 이동…"
-  },
-  "hsbtn_slot_number": {
-    "message": "슬롯 번호"
-  },
   "hsbtn_renamed_to": {
     "message": "$NAME$(으)로 이름 변경됨",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "이름 변경 실패 — 다시 시도해"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "슬롯 $SLOT$(으)로 이동됨",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "이동 실패"
   },
   "hsbtn_unshare_set": {
     "message": "세트 공유 해제"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "피드백 / 버그 신고"
   },
-  "popup_inv_slots": {
-    "message": "emote 슬롯 5,000개"
-  },
   "popup_inv_signed_in_as": {
     "message": "$USER$(으)로 로그인됨",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 슬롯"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · 채널을 가져와서 채워봐"

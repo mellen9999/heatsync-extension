@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
-// every store-facing line that names the inventory size says 5,000 (MAX_EMOTES_PER_SOURCE), written the way that
+// every store-facing line that names the inventory size says 5,000 (the store summary; the popup no longer shows a cap) (MAX_EMOTES_PER_SOURCE), written the way that
 // locale writes it. the table is explicit, not Intl at test time: separators differ between ICU versions.
 // NB = no-break space, NN = narrow no-break space (fr): the number must never wrap across a line.
 const NB = String.fromCharCode(0xa0)
@@ -42,7 +42,7 @@ const FIVE_THOUSAND = {
   zh_CN: '5,000',
   zh_TW: '5,000',
 }
-const KEYS = ['manifest_description', 'popup_inv_slots', 'popup_inv_slots_of']
+const KEYS = ['manifest_description']
 // any way of writing the figure, including the ungrouped one that used to ship in the store line
 const ANY_5000 = new RegExp(`(?<![\\d.,])5[ ,.${NB}${NN}]?000(?!\\d)`, 'g')
 const CWS_SUMMARY_MAX = 132

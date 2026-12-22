@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "mudar nome"
   },
-  "hsbtn_move": {
-    "message": "mover"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "mover para a posição…"
-  },
-  "hsbtn_slot_number": {
-    "message": "número da posição"
-  },
   "hsbtn_renamed_to": {
     "message": "renomeado para $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "falha ao renomear — tenta de novo"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "movido para a posição $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "falha ao mover"
   },
   "hsbtn_unshare_set": {
     "message": "deixar de partilhar set"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / relatório de bug"
   },
-  "popup_inv_slots": {
-    "message": "5 000 posições de emotes"
-  },
   "popup_inv_signed_in_as": {
     "message": "sessão iniciada como $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 posições"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importa um canal para o encher"

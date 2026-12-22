@@ -4211,60 +4211,6 @@
         })
         menu.appendChild(renameBtn)
 
-        // Move to slot
-        const moveBtn = document.createElement('button')
-        moveBtn.className = 'hs-emote-ctx-item'
-        moveBtn.textContent = t('hsbtn_move_to_slot')
-        moveBtn.addEventListener('click', () => {
-          moveBtn.style.display = 'none'
-          const input = document.createElement('input')
-          input.type = 'number'
-          input.min = '0'
-          input.className = 'hs-emote-ctx-input'
-          input.placeholder = t('hsbtn_slot_number')
-          const confirmBtn = document.createElement('button')
-          confirmBtn.className = 'hs-emote-ctx-confirm'
-          confirmBtn.textContent = t('hsbtn_move')
-          menu.insertBefore(input, moveBtn.nextSibling)
-          menu.insertBefore(confirmBtn, input.nextSibling)
-          input.focus()
-          // Use emote.slot (server slot_number); array index can drift from slot.
-          const fromSlot = emote.slot ?? inventoryEmotesCache.find((e) => e.hash === hash)?.slot
-          confirmBtn.addEventListener('click', async () => {
-            const toSlot = parseInt(input.value, 10)
-            if (Number.isNaN(toSlot) || fromSlot == null) {
-              dismissContextMenu()
-              return
-            }
-            dismissContextMenu()
-            try {
-              const resp = await browser.runtime.sendMessage({
-                type: 'api_fetch',
-                path: `/api/user/emotes/${fromSlot}/move`,
-                method: 'PUT',
-                auth: true,
-                body: { toSlot },
-              })
-              if (resp && resp.ok !== false) {
-                showPickerToast(t('hsbtn_moved_to_slot', [toSlot]))
-                await loadInventoryEmotes()
-                renderEmoteGrid()
-                fetchHistoryStatus()
-              } else {
-                showPickerToast(acctErr(resp, 'hsbtn_move_failed'))
-              }
-            } catch (_) {
-              showPickerToast(t('hsbtn_move_failed'))
-            }
-          })
-          input.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') confirmBtn.click()
-            if (ev.key === 'Escape') dismissContextMenu()
-            ev.stopPropagation()
-          })
-        })
-        menu.appendChild(moveBtn)
-
         // Share set / unshare
         const shareBtn = document.createElement('button')
         shareBtn.className = 'hs-emote-ctx-item'

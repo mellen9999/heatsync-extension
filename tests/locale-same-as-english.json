@@ -267,6 +267,7 @@
   "popup_fb_feedback": ["da", "de", "el", "it", "nl", "pt_BR", "pt_PT", "ro", "sv", "tl"],
   "popup_fb_send": ["da", "no"],
   "popup_feedback_link": ["da", "de", "el", "it", "nl", "pt_BR", "pt_PT", "ro", "sv", "tl"],
+  "popup_inv_emotes": ["ar", "bg", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "th", "tl", "tr", "uk", "vi", "zh_CN", "zh_TW"],
   "slash_desc_emoteonly": ["tl"],
   "slash_desc_followers": ["tl"],
   "slash_desc_subscribers": ["tl"],

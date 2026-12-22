@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "重新命名"
   },
-  "hsbtn_move": {
-    "message": "移動"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "移到欄位…"
-  },
-  "hsbtn_slot_number": {
-    "message": "欄位編號"
-  },
   "hsbtn_renamed_to": {
     "message": "已重新命名為 $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "改名失敗 — 請再試一次"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "已移到欄位 $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "移動失敗"
   },
   "hsbtn_unshare_set": {
     "message": "取消分享表情集"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "意見回饋 / bug 回報"
   },
-  "popup_inv_slots": {
-    "message": "5,000 個表情欄位"
-  },
   "popup_inv_signed_in_as": {
     "message": "已登入為 $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 欄位"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · 匯入一個頻道來填滿"

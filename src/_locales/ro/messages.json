@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "redenumește"
   },
-  "hsbtn_move": {
-    "message": "mută"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "mută în slotul…"
-  },
-  "hsbtn_slot_number": {
-    "message": "număr slot"
-  },
   "hsbtn_renamed_to": {
     "message": "redenumit în $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "redenumire eșuată — încearcă din nou"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "mutat în slotul $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "mutarea a eșuat"
   },
   "hsbtn_unshare_set": {
     "message": "nu mai distribui setul"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / raport de bug"
   },
-  "popup_inv_slots": {
-    "message": "5.000 de sloturi de emotes"
-  },
   "popup_inv_signed_in_as": {
     "message": "autentificat ca $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 sloturi"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importă un canal ca să-l umpli"

@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "đổi tên"
   },
-  "hsbtn_move": {
-    "message": "di chuyển"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "chuyển đến ô…"
-  },
-  "hsbtn_slot_number": {
-    "message": "số ô"
-  },
   "hsbtn_renamed_to": {
     "message": "đã đổi tên thành $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "đổi tên thất bại — thử lại"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "đã chuyển đến ô $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "di chuyển thất bại"
   },
   "hsbtn_unshare_set": {
     "message": "ngừng chia sẻ bộ"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "góp ý / báo lỗi"
   },
-  "popup_inv_slots": {
-    "message": "5.000 ô emote"
-  },
   "popup_inv_signed_in_as": {
     "message": "đăng nhập với tên $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 ô"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · nhập một kênh để lấp đầy"

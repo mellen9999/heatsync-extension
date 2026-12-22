@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "renommer"
   },
-  "hsbtn_move": {
-    "message": "déplacer"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "déplacer vers l'emplacement…"
-  },
-  "hsbtn_slot_number": {
-    "message": "numéro d'emplacement"
-  },
   "hsbtn_renamed_to": {
     "message": "renommé en $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "échec du renommage — réessaie"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "déplacé vers l'emplacement $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "déplacement échoué"
   },
   "hsbtn_unshare_set": {
     "message": "ne plus partager le set"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "retour / rapport de bug"
   },
-  "popup_inv_slots": {
-    "message": "5 000 emplacements d'emotes"
-  },
   "popup_inv_signed_in_as": {
     "message": "connecté en tant que $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5 000 emplacements"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importe une chaîne pour le remplir"

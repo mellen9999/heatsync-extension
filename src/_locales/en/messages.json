@@ -6101,15 +6101,6 @@
   "hsbtn_rename": {
     "message": "rename"
   },
-  "hsbtn_move": {
-    "message": "move"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "move to slot…"
-  },
-  "hsbtn_slot_number": {
-    "message": "slot number"
-  },
   "hsbtn_renamed_to": {
     "message": "renamed to $NAME$",
     "placeholders": {
@@ -6120,17 +6111,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "rename failed — try again"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "moved to slot $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "move failed"
   },
   "hsbtn_unshare_set": {
     "message": "unshare set"
@@ -6305,9 +6285,6 @@
   "popup_feedback_title": {
     "message": "feedback / bug report"
   },
-  "popup_inv_slots": {
-    "message": "5,000 emote slots"
-  },
   "popup_inv_signed_in_as": {
     "message": "signed in as $USER$",
     "placeholders": {
@@ -6316,8 +6293,9 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 slots"
+  "popup_inv_emotes": {
+    "message": " emotes",
+    "description": "popup: the label after your emote count"
   },
   "popup_inv_import_hint": {
     "message": " · import a channel to fill it"

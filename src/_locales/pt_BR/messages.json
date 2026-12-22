@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "renomear"
   },
-  "hsbtn_move": {
-    "message": "mover"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "mover para o slot…"
-  },
-  "hsbtn_slot_number": {
-    "message": "número do slot"
-  },
   "hsbtn_renamed_to": {
     "message": "renomeado para $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "falha ao renomear — tente de novo"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "movido para o slot $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "falha ao mover"
   },
   "hsbtn_unshare_set": {
     "message": "parar de compartilhar conjunto"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "feedback / relatar bug"
   },
-  "popup_inv_slots": {
-    "message": "5.000 slots de emote"
-  },
   "popup_inv_signed_in_as": {
     "message": "conectado como $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5.000 slots"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · importe um canal para preencher"

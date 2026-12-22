@@ -6071,15 +6071,6 @@
   "hsbtn_rename": {
     "message": "namakan semula"
   },
-  "hsbtn_move": {
-    "message": "alih"
-  },
-  "hsbtn_move_to_slot": {
-    "message": "alih ke slot…"
-  },
-  "hsbtn_slot_number": {
-    "message": "nombor slot"
-  },
   "hsbtn_renamed_to": {
     "message": "dinamakan semula kepada $NAME$",
     "placeholders": {
@@ -6090,17 +6081,6 @@
   },
   "hsbtn_rename_failed": {
     "message": "nama semula gagal — cuba lagi"
-  },
-  "hsbtn_moved_to_slot": {
-    "message": "dialih ke slot $SLOT$",
-    "placeholders": {
-      "slot": {
-        "content": "$1"
-      }
-    }
-  },
-  "hsbtn_move_failed": {
-    "message": "pengalihan gagal"
   },
   "hsbtn_unshare_set": {
     "message": "henti kongsi set"
@@ -6275,9 +6255,6 @@
   "popup_feedback_title": {
     "message": "maklum balas / laporan pepijat"
   },
-  "popup_inv_slots": {
-    "message": "5,000 slot emote"
-  },
   "popup_inv_signed_in_as": {
     "message": "log masuk sebagai $USER$",
     "placeholders": {
@@ -6286,8 +6263,8 @@
       }
     }
   },
-  "popup_inv_slots_of": {
-    "message": " / 5,000 slot"
+  "popup_inv_emotes": {
+    "message": " emotes"
   },
   "popup_inv_import_hint": {
     "message": " · import satu saluran untuk mengisinya"

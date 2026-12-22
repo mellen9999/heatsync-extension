@@ -5022,6 +5022,33 @@
       }
     }
   },
+  "mc_main_ev_hype_progress": {
+    "message": "hype train المستوى $LEVEL$ · $PERCENT$%",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      },
+      "percent": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_out": {
+    "message": "shoutout إلى $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_in": {
+    "message": "$USER$ قدّم لنا shoutout",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_main_ev_gifted_subs": {
     "message": "$USER$ أهدى $COUNT$ اشتراكات",
     "placeholders": {

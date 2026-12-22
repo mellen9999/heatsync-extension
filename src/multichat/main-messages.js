@@ -58,6 +58,7 @@ function buildMessageDiv(m, tabId) {
       'event-online': 'online',
       'event-update': 'gameSwitch',
       'event-raid': 'raid',
+      'event-shoutout': 'raid',
       'event-hype': 'hype',
       'event-sub': 'sub',
       'event-redeem': 'redeem',
@@ -75,6 +76,7 @@ function buildMessageDiv(m, tabId) {
     if (hsFollowEventHidden(m)) return null
     const div = document.createElement('div')
     const evFill = eventFill(m.eventClass)
+    if (m._rev) div.dataset.hsRev = String(m._rev)
     div.className = `hs-mc-stream-event ${m.eventClass || ''}${evFill ? ` hs-filled hs-fill-${evFill} hs-row-label` : ''}`
     const tsVal = timestampsEnabled && m.time ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''

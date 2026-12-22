@@ -843,6 +843,7 @@ mc_main_dismiss_rclick	e29544a2	377bac6e
 mc_main_edit_platforms	00d2b93d	20d1dfba
 mc_main_ev_gifted_subs	38805351	57597b8b
 mc_main_ev_hype_end	3cbde16c	03d9c1b6
+mc_main_ev_hype_progress	ed85a3b4	aa66c94f
 mc_main_ev_hype_start	9596059a	10f05dba
 mc_main_ev_pinned	fccb76b8	6fd0b2fc
 mc_main_ev_pinned_by	cce6a411	d05958b6
@@ -853,6 +854,8 @@ mc_main_ev_pred_titled	d36dbf1b	2e3e6855
 mc_main_ev_raid_in	6657ab55	24df8049
 mc_main_ev_raid_out	24a6e9ff	1e97d117
 mc_main_ev_redeemed	bd67b3b6	cff71d63
+mc_main_ev_shoutout_in	819d9560	a175a53f
+mc_main_ev_shoutout_out	35c9bc8c	4c773ceb
 mc_main_ev_subscribed	c3eccc70	71e12b73
 mc_main_ev_unpinned	ae4d32b9	4783c23c
 mc_main_filter_ph	2baeabce	2508fe64

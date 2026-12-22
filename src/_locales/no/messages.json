@@ -5022,6 +5022,33 @@
       }
     }
   },
+  "mc_main_ev_hype_progress": {
+    "message": "hype train nivå $LEVEL$ · $PERCENT$%",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      },
+      "percent": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_out": {
+    "message": "shoutout til $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_in": {
+    "message": "$USER$ ga oss en shoutout",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_main_ev_gifted_subs": {
     "message": "$USER$ ga bort $COUNT$ abonnement",
     "placeholders": {

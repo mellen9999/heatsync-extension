@@ -2790,6 +2790,30 @@ function handleWSMessage(msg) {
         })
         break
 
+      case 'stream:hype-progress':
+        broadcastToTabs({
+          type: 'stream_event',
+          eventType: 'stream:hype-progress',
+          platform: msg.platform,
+          channel: msg.channel,
+          level: msg.level || 0,
+          percent: msg.percent || 0,
+        })
+        break
+
+      // a twitch shoutout: dir 'out' = the room sent its audience to `user`, 'in' = `user` sent theirs here
+      case 'stream:shoutout':
+        broadcastToTabs({
+          type: 'stream_event',
+          eventType: 'stream:shoutout',
+          platform: msg.platform,
+          channel: msg.channel,
+          dir: msg.dir === 'in' ? 'in' : 'out',
+          user: typeof msg.user === 'string' ? msg.user.slice(0, 40) : '',
+          viewers: msg.viewers || 0,
+        })
+        break
+
       case 'stream:hype-start':
       case 'stream:hype-end':
         broadcastToTabs({

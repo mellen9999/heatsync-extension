@@ -5022,6 +5022,33 @@
       }
     }
   },
+  "mc_main_ev_hype_progress": {
+    "message": "Hype Train Level $LEVEL$ · $PERCENT$%",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      },
+      "percent": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_out": {
+    "message": "Shoutout an $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_in": {
+    "message": "$USER$ hat uns einen Shoutout gegeben",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_main_ev_gifted_subs": {
     "message": "$USER$ hat $COUNT$ abos verschenkt",
     "placeholders": {

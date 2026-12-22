@@ -5022,6 +5022,33 @@
       }
     }
   },
+  "mc_main_ev_hype_progress": {
+    "message": "hype train: level $LEVEL$ · $PERCENT$%",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      },
+      "percent": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_out": {
+    "message": "shoutout untuk $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_main_ev_shoutout_in": {
+    "message": "$USER$ memberi kami shoutout",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_main_ev_gifted_subs": {
     "message": "$USER$ menghadiahkan $COUNT$ sub",
     "placeholders": {

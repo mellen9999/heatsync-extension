@@ -595,7 +595,8 @@ function _renderMessagesImpl(id, opts) {
       // …or a leg folded into it since it was drawn lent it badges (merged-tab.js)
       if (
         existing.dataset.hsEpoch !== String(_renderEpoch) ||
-        (typeof legBadgesChanged === 'function' && legBadgesChanged(_rm))
+        (typeof legBadgesChanged === 'function' && legBadgesChanged(_rm)) ||
+        (existing.dataset.hsRev || '') !== String(_rm?._rev || '') // re-worded since it was drawn (a hype train's line)
       ) {
         const nd = buildMessageDiv(_rm, id)
         if (nd) {

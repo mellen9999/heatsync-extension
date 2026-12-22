@@ -5040,6 +5040,36 @@
       }
     }
   },
+  "mc_main_ev_hype_progress": {
+    "message": "hype train level $LEVEL$ · $PERCENT$%",
+    "placeholders": {
+      "level": {
+        "content": "$1"
+      },
+      "percent": {
+        "content": "$2"
+      }
+    },
+    "description": "stream event row in chat: a hype train under way ($1 level, $2 percent of the way to the next); it rewrites the start row in place"
+  },
+  "mc_main_ev_shoutout_out": {
+    "message": "shoutout to $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    },
+    "description": "stream event row in chat: this channel gave a twitch shoutout ($1 the channel it sent its viewers to)"
+  },
+  "mc_main_ev_shoutout_in": {
+    "message": "$USER$ shouted us out",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    },
+    "description": "stream event row in chat: a channel gave this one a twitch shoutout ($1 who sent their viewers here)"
+  },
   "mc_main_ev_gifted_subs": {
     "message": "$USER$ gifted $COUNT$ subs",
     "placeholders": {

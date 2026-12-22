@@ -1,6 +1,6 @@
 // A stream event the chat shows turns the channel's tab yellow until it is viewed, like the site's
 // streamEventTabHighlight (client/socket-handlers/StreamSocketHandler.js highlightTab): game switch,
-// went live, offline, raid, hype start. One switch (the same key) turns every such light off.
+// went live, offline, raid, hype start, shoutout. One switch (the same key) turns every such light off.
 // The class is cleared where a tab is viewed (main-tabs.js), painted yellow in 02-tab-bar.css.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES).
@@ -12,6 +12,7 @@ const TAB_LIGHT_EVENTS = new Set([
   'stream:raid',
   'stream:raid-in',
   'stream:hype-start',
+  'stream:shoutout',
 ])
 
 /** does this event type light a tab (the ones the site lights; a sub, a redeem, a poll do not) */

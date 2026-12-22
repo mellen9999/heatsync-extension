@@ -6,7 +6,7 @@
 // Mirrors the site's client/chat/fill-family.js.
 
 const EVENT_FILL = [
-  [/event-(?:update|online|offline|hype|poll|pred|emote)\b/, 'olive'],
+  [/event-(?:update|online|offline|hype|poll|pred|emote|shoutout)\b/, 'olive'],
   [/event-raid\b/, 'purple'],
   [/event-(?:sub|yt-superchat|yt-supersticker|yt-membership|yt-milestone|yt-gift)\b/, 'navy'],
   [/event-redeem\b/, 'teal'],

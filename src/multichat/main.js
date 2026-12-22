@@ -1319,6 +1319,13 @@ async function init() {
     }
   }
 
+  // is the tab on screen the one this channel's event belongs on (the live tab for the live channel, else its own tab)
+  const streamEventTabIsShown = (channel) => {
+    if (currentTab === 'live') return isLiveChannelMessage({ channel })
+    const tabCh = getChannelById(currentTab)
+    return !!tabCh && (tabCh.twitch?.toLowerCase() === channel || tabCh.kick?.toLowerCase() === channel)
+  }
+
   // Handle stream events (game switch, online/offline) from HeatSync WS
   if (!_onceGuardsMain.streamEventListener) {
     _onceGuardsMain.streamEventListener = true
@@ -1411,8 +1418,21 @@ async function init() {
           eventClass = 'event-hype'
         } else if (msg.eventType === 'stream:hype-end') {
           if (!hermesToggles?.hype) return
+          dropHypeRow(channel)
           text = `[${channel}] \u25C6 ${t('mc_main_ev_hype_end', [String(msg.level || 0)])}`
           eventClass = 'event-hype'
+        } else if (msg.eventType === 'stream:hype-progress') {
+          // the train's standing (the server's, a frame off the wire: bounded again here)
+          const level = Math.floor(Number(msg.level))
+          const percent = Math.floor(Number(msg.percent))
+          if (!hermesToggles?.hype || !(level > 0 && level < 1000) || !(percent >= 0 && percent <= 100)) return
+          text = `[${channel}] \u25C6 ${t('mc_main_ev_hype_progress', [String(level), String(percent)])}`
+          eventClass = 'event-hype'
+        } else if (msg.eventType === 'stream:shoutout') {
+          const who = typeof msg.user === 'string' ? msg.user.slice(0, 40) : ''
+          if (!hermesToggles?.raid || !who) return
+          text = `[${channel}] \u25C6 ${t(msg.dir === 'in' ? 'mc_main_ev_shoutout_in' : 'mc_main_ev_shoutout_out', [who])}`
+          eventClass = 'event-shoutout'
         } else if (msg.eventType === 'stream:sub') {
           if (!hermesToggles?.sub || !msg.user) return
           text = `[${channel}] \u25C6 ${t('mc_main_ev_subscribed', [String(msg.user)])}`
@@ -1423,6 +1443,19 @@ async function init() {
           eventClass = 'event-sub'
         }
         if (!text) return
+
+        // a hype train is one row: its progress rewrites that line where it sits and draws nothing new
+        // (a room with no such line on screen falls through and gets one, which the next tick then rewrites)
+        if (
+          msg.eventType === 'stream:hype-progress' &&
+          rewriteHypeRow(channel, text, [
+            irc?.channels?.get(channel) || kickChat?.channels?.get(channel),
+            irc?.channels?.get(getLiveChannel()) || kickChat?.channels?.get(getLiveChannel()),
+          ])
+        ) {
+          if (streamEventTabIsShown(channel)) renderMessages(currentTab)
+          return
+        }
 
         // Dedup: skip if same event was shown in last 60s. Key by channel too —
         // redeem text carries no channel, so a global text key would drop an
@@ -1453,6 +1486,7 @@ async function init() {
           userId: streamEventUserId(msg.platform, msg.userId),
           ...eventPlatformField(msg.platform),
         }
+        if (msg.eventType === 'stream:hype-start' || msg.eventType === 'stream:hype-progress') noteHypeRow(channel, evt)
 
         // Push into the live channel buffer (dedup by text to prevent doubles on reload).
         // Gate on isLiveChannelMessage: without it, a redeem/raid from ANY other
@@ -1515,20 +1549,8 @@ async function init() {
         }
 
         // Render only on tabs whose channel matches this event
-        const activeTab = currentTab
-        if (activeTab === 'live') {
-          if (isLiveChannelMessage({ channel })) {
-            if (!appendMessage(evt, activeTab)) renderMessages(activeTab)
-          }
-        } else {
-          const tabCh = getChannelById(activeTab)
-          if (tabCh) {
-            const tw = tabCh.twitch?.toLowerCase()
-            const ki = tabCh.kick?.toLowerCase()
-            if (tw === channel || ki === channel) {
-              if (!appendMessage(evt, activeTab)) renderMessages(activeTab)
-            }
-          }
+        if (streamEventTabIsShown(channel)) {
+          if (!appendMessage(evt, currentTab)) renderMessages(currentTab)
         }
       }),
     )

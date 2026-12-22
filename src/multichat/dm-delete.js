@@ -33,6 +33,7 @@ function dmRowMenu(e) {
   if (!who || !(row instanceof HTMLElement)) return null
   const platform = row.dataset.hsDmPlatform || 'twitch'
   const words = row.querySelector('.hs-whisper-text')?.textContent?.trim() || ''
+  /** @type {Array<{ act: string, label: string, fn: () => unknown }>} */
   const items = [
     {
       act: 'reply',
@@ -44,7 +45,9 @@ function dmRowMenu(e) {
     items.push({
       act: 'copy_message',
       label: t('mc_input_copy_message'),
-      fn: () => mcCopyToClipboard(words, t('mc_input_message_copied')),
+      fn: () => {
+        mcCopyToClipboard(words, t('mc_input_message_copied'))
+      },
     })
   }
   return { header: '', items }

@@ -127,7 +127,7 @@
     "message": "gỡ khỏi kho"
   },
   "btn_ctx_add_inventory": {
-    "message": "thêm vào kho"
+    "message": "lưu"
   },
   "btn_ctx_copy_name": {
     "message": "sao chép tên emote"
@@ -3772,7 +3772,7 @@
     "message": "bỏ chặn"
   },
   "mc_input_remove_from_set": {
-    "message": "gỡ khỏi bộ"
+    "message": "xóa"
   },
   "mc_input_open_on": {
     "message": "mở trên $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "chỉ heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "kho của bạn"
+    "message": "của bạn"
   },
   "mc_input_all_twitch": {
     "message": "tất cả twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "giữ trên thiết bị này. đăng nhập để giữ chúng ở mọi nơi"
+  },
+  "mc_yours_home_account": {
+    "message": "giữ trong tài khoản của bạn"
+  },
+  "mc_yours_in_account": {
+    "message": "trong tài khoản của bạn"
+  },
+  "mc_yours_empty": {
+    "message": "chưa lưu gì. nhấp chuột phải vào một emote, chọn lưu"
+  },
+  "mc_yours_copy": {
+    "message": "sao chép mã"
+  },
+  "mc_yours_paste": {
+    "message": "dán mã"
+  },
+  "mc_yours_paste_hint": {
+    "message": "dán một mã vào đây"
+  },
+  "mc_yours_copied": {
+    "message": "đã sao chép mã: $ARG1$ emote. ai có mã sẽ thấy danh sách của bạn",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "không sao chép được: trình duyệt từ chối"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ trong mã: $ARG2$ mới, $ARG3$ đã là của bạn, $ARG4$ đổi tên",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "thêm chúng"
+  },
+  "mc_yours_took": {
+    "message": "đã thêm $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ mục ghim trong mã đó không có trong danh sách của nó, đã bỏ qua",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "mã đó bị cắt cụt. sao chép lại"
+  },
+  "mc_yours_code_not": {
+    "message": "đó không phải mã heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "mã này từ heatsync mới hơn. hãy cập nhật ứng dụng"
+  },
+  "mc_yours_code_big": {
+    "message": "mã đó chứa quá nhiều để đưa vào"
+  },
+  "mc_yours_bring_title": {
+    "message": "đưa $ARG1$ emote đã lưu của bạn vào tài khoản?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "chúng chỉ có trên thiết bị này. trong tài khoản, chúng hiện trên trang emote công khai của bạn. không gì rời thiết bị này cho đến khi bạn nói có."
+  },
+  "mc_yours_bring_yes": {
+    "message": "đưa vào tài khoản của tôi"
+  },
+  "mc_yours_bring_no": {
+    "message": "giữ trên thiết bị này"
+  },
+  "mc_yours_brought": {
+    "message": "đã đưa $ARG1$ emote vào tài khoản của bạn",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "giữ tên $ARG1$ từ tài khoản của bạn, bỏ tên $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ đã có người dùng, giờ là $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ ở lại trên thiết bị này",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "không đưa được. không mất gì, sẽ hỏi lại"
+  },
+  "mc_yours_open_tip": {
+    "message": "xem, đổi tên, sao chép và mang theo emote đã lưu"
+  },
+  "mc_yours_title": {
+    "message": "emote của bạn"
+  },
+  "mc_yours_name_bad": {
+    "message": "tên không có dấu cách và dài tối đa 50 ký tự"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ là emote của nền tảng, không có gì để lưu",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "không tải được emote của bạn"
+  },
+  "mc_yours_keys": {
+    "message": "j k di chuyển · r đổi tên · x xóa · p ghim · u d f sắp xếp ghim · c sao chép mã · v dán mã · b đưa vào tài khoản của tôi",
+    "description": "the keys line of the your-emotes list"
   }
 }

@@ -3215,8 +3215,9 @@
           }
 
           // Skip reprocessing if inventory hasn't actually changed (prevents stack rebuild on 60s poll)
-          const oldHashes = new Set(emoteInventory.map((e) => e.hash))
-          const newHashes = new Set(newInv.map((e) => e.hash))
+          // (a picture kept on this device has no hash of its own: its url stands in)
+          const oldHashes = new Set(emoteInventory.map((e) => e.hash || e.url))
+          const newHashes = new Set(newInv.map((e) => e.hash || e.url))
           const removedHashes = [...oldHashes].filter((h) => !newHashes.has(h))
           const addedHashes = [...newHashes].filter((h) => !oldHashes.has(h))
           const inventoryChanged = removedHashes.length > 0 || addedHashes.length > 0
@@ -9635,7 +9636,8 @@
           nativeDraftPicks.clear()
           const vouches = []
           for (const { name, emote } of told) {
-            if (!emote.hash) continue
+            // a picture kept on this device is nobody's but ours: no ticket, no vouch (its hash here is made up)
+            if (!emote.hash || emote.device) continue
             // our own row draws it at once: the room's answer comes back a beat after the row
             if (me) _holdBroadcast(`${me}:${name}`, emote)
             vouches.push({ emoteName: name, emoteHash: emote.hash })

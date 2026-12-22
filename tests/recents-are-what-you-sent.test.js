@@ -127,5 +127,5 @@ test('nothing in the overlay records a use at pick time any more', () => {
   // and the one place a line ships notes what it carried
   const input = readFileSync(join(MC, 'input.js'), 'utf8')
   const at = input.indexOf('const shipped = lawShip(')
-  expect(input.slice(at, at + 700)).toMatch(/lawNoteSent\(shipped\.used\)/)
+  expect(input.slice(at, at + 1000)).toMatch(/lawNoteSent\(shipped\.used\)/)
 })

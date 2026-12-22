@@ -15,11 +15,11 @@ const DM_REF_CW = /^[a-z_]{1,24}$/
  * picks; a platform emote you cannot use is never one). A line with no emote ships none.
  * @param {string} text
  * @param {Element|null} box the composer the line was typed in
- * @returns {{refs: Record<string, object>|undefined, used: Array<{name:string,url:string}>}}
+ * @returns {{refs: Record<string, object>|undefined, used: Array<{name:string,url:string}>, text: string}} `text` is the line as it goes out: a word you renamed is the picture's own name
  */
 function dmRefsShip(text, box) {
   const shipped = lawShip(text, {}, box)
-  return { refs: shipped.refs, used: shipped.used }
+  return { refs: shipped.refs, used: shipped.used, text: shipped.sent ?? text }
 }
 
 /**

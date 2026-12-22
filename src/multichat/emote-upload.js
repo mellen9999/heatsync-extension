@@ -21,6 +21,7 @@ let _mcEuUploaded = null
 function mcEmoteUploadHtml() {
   return `<div class="hs-mc-upload" id="hs-mc-upload">
       <button type="button" class="hs-mc-upload-btn" id="hs-mc-upload-btn" title="${escapeHtml(t('mc_emote_upload_tip'))}">⇪ ${escapeHtml(t('mc_emote_upload'))}</button>
+      <button type="button" class="hs-mc-upload-btn" id="hs-mc-yours-btn" title="${escapeHtml(t('mc_yours_open_tip'))}">★ ${escapeHtml(t('mc_yours_title'))}</button>
       <input type="file" id="hs-mc-upload-file" accept="${HS_EU_ACCEPT}" hidden>
       <span class="hs-mc-upload-form" id="hs-mc-upload-form" hidden>
         <input type="text" id="hs-mc-upload-name" maxlength="100" autocomplete="off" spellcheck="false" placeholder="${escapeHtml(t('mc_emote_upload_name'))}" aria-label="${escapeHtml(t('mc_emote_upload_name'))}">
@@ -47,6 +48,8 @@ function mcEuReset() {
   if (file) file.value = ''
   const btn = document.getElementById('hs-mc-upload-btn')
   if (btn) btn.hidden = false
+  const yours = document.getElementById('hs-mc-yours-btn')
+  if (yours) yours.hidden = false
 }
 
 function mcEuBusy(on) {
@@ -69,6 +72,7 @@ function mcEuPick(file) {
   _mcEuUploaded = null
   mcEuStatus('')
   document.getElementById('hs-mc-upload-btn').hidden = true
+  document.getElementById('hs-mc-yours-btn').hidden = true
   document.getElementById('hs-mc-upload-form').hidden = false
   const name = document.getElementById('hs-mc-upload-name')
   name.value = hsEuDefaultName(file)
@@ -158,6 +162,10 @@ function mcEmoteUploadWire(picker) {
       return
     }
     file.click()
+  })
+  // your emotes, in one list: this device's with no account, the account's beside them signed in. The picker steps aside for it
+  picker.querySelector('#hs-mc-yours-btn')?.addEventListener('click', async () => {
+    if (await hsYoursOpen()) closeEmotePickerPanel({ keepInput: true })
   })
   file.addEventListener('change', () => mcEuPick(file.files?.[0]))
   picker.querySelector('#hs-mc-upload-go').addEventListener('click', mcEmoteUploadSubmit)

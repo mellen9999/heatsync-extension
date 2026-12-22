@@ -127,7 +127,7 @@
     "message": "fjern fra inventar"
   },
   "btn_ctx_add_inventory": {
-    "message": "legg til i inventar"
+    "message": "lagre"
   },
   "btn_ctx_copy_name": {
     "message": "kopier emote-navn"
@@ -3772,7 +3772,7 @@
     "message": "fjern blokkering"
   },
   "mc_input_remove_from_set": {
-    "message": "fjern fra settet"
+    "message": "fjern"
   },
   "mc_input_open_on": {
     "message": "åpne på $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "kun heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "ditt inventar"
+    "message": "dine"
   },
   "mc_input_all_twitch": {
     "message": "alle twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "lagret på denne enheten. logg inn for å beholde dem overalt"
+  },
+  "mc_yours_home_account": {
+    "message": "lagret i kontoen din"
+  },
+  "mc_yours_in_account": {
+    "message": "i kontoen din"
+  },
+  "mc_yours_empty": {
+    "message": "ingenting lagret ennå. høyreklikk på en emote og velg lagre"
+  },
+  "mc_yours_copy": {
+    "message": "kopier kode"
+  },
+  "mc_yours_paste": {
+    "message": "lim inn kode"
+  },
+  "mc_yours_paste_hint": {
+    "message": "lim inn en kode her"
+  },
+  "mc_yours_copied": {
+    "message": "koden er kopiert: $ARG1$ emotes. den som har den, ser listen din",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "kunne ikke kopiere: nettleseren sa nei"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ i koden: $ARG2$ nye, $ARG3$ allerede dine, $ARG4$ omdøpt",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "legg dem til"
+  },
+  "mc_yours_took": {
+    "message": "la til $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ festede i koden var ikke i listen og ble hoppet over",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "koden er avkuttet. kopier den på nytt"
+  },
+  "mc_yours_code_not": {
+    "message": "det er ikke en heatsync-kode"
+  },
+  "mc_yours_code_newer": {
+    "message": "koden er fra en nyere heatsync. oppdater appen"
+  },
+  "mc_yours_code_big": {
+    "message": "koden inneholder for mye til å hente inn"
+  },
+  "mc_yours_bring_title": {
+    "message": "ta med de $ARG1$ lagrede emotene dine til kontoen din?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "de er bare på denne enheten. i kontoen din vises de på den offentlige emote-siden din. ingenting forlater enheten før du sier ja."
+  },
+  "mc_yours_bring_yes": {
+    "message": "ta dem med til kontoen min"
+  },
+  "mc_yours_bring_no": {
+    "message": "behold på denne enheten"
+  },
+  "mc_yours_brought": {
+    "message": "tok med $ARG1$ emotes til kontoen din",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "beholdt navnet $ARG1$ fra kontoen din, droppet navnet $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ var opptatt, nå heter den $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ blir på denne enheten",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "kunne ikke ta dem med. ingenting gikk tapt, den spør igjen"
+  },
+  "mc_yours_open_tip": {
+    "message": "se, gi nytt navn, kopier og ta med de lagrede emotene dine"
+  },
+  "mc_yours_title": {
+    "message": "dine emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "et navn har ingen mellomrom og er høyst 50 tegn"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ er en plattformemote, ingenting å lagre",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "kunne ikke laste emotene dine"
+  },
+  "mc_yours_keys": {
+    "message": "j k flytt · r gi nytt navn · x fjern · p fest · u d f ordne festede · c kopier kode · v lim inn kode · b ta dem med til kontoen min",
+    "description": "the keys line of the your-emotes list"
   }
 }

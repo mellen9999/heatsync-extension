@@ -49,6 +49,8 @@ browser.cookies.onChanged.addListener((changeInfo) => {
           ...accountCacheKeys(),
         ])
         .catch((err) => log(' storage remove failed:', err?.message))
+      // the account's emotes go with the sign-in; this device's list stays, and is all that is left
+      elRebuild([]).catch((err) => log(' device list rebuild failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: false })
     } else {
       log(' Auth cookie set — logging in')
@@ -1084,16 +1086,15 @@ function fetchEmoteInventory() {
         inventoryFetchOK = false
         if (authConsecutiveFails < 2) {
           log(' No auth token for inventory fetch — keeping warm cache (fail 1/2)')
+          // the warm cache is the account's; this device's list is read fresh, and never waits on a second miss
+          await elRebuild()
           return
         }
         log(' No auth token for inventory fetch (consecutive) — clearing')
         await noteSignedOut() // before the clear: a warm cache proves a prior sign-in
-        emoteInventory = []
-        // Only broadcast empty once to prevent spam (every 60s poll was flooding console)
-        if (!lastBroadcastWasEmpty) {
-          broadcastToTabs({ type: 'inventory_update', emotes: emoteInventory })
-          lastBroadcastWasEmpty = true
-        }
+        // signed out the inventory is what this device keeps (nothing, until a first save); it tells the pages only when it
+        // changed, so the 60s poll stays quiet
+        await elRebuild([])
         return
       }
 
@@ -1118,11 +1119,7 @@ function fetchEmoteInventory() {
             return
           }
           await noteSignedOut()
-          emoteInventory = []
-          if (!lastBroadcastWasEmpty) {
-            broadcastToTabs({ type: 'inventory_update', emotes: emoteInventory })
-            lastBroadcastWasEmpty = true
-          }
+          await elRebuild([])
         } else {
           log(` Inventory fetch ${response.status} — keeping warm cache`)
           inventoryFetchOK = false
@@ -1174,8 +1171,9 @@ function fetchEmoteInventory() {
         subscription: true,
       }))
 
-      // Combine inventory + subscription emotes
-      emoteInventory = sanitizeEmoteList([...inventoryEmotes, ...subEmotes])
+      // Combine inventory + subscription emotes, then what this device keeps beside them (an account's word wins that word)
+      const accountPart = sanitizeEmoteList([...inventoryEmotes, ...subEmotes])
+      emoteInventory = sanitizeEmoteList([...accountPart, ...(await elItems(accountPart.map((e) => e.name)))])
 
       log(' Loaded', inventoryEmotes.length, 'inventory emotes')
       log(' Loaded', subEmotes.length, 'subscription emotes')

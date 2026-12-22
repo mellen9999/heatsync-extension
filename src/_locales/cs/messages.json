@@ -127,7 +127,7 @@
     "message": "odebrat z inventáře"
   },
   "btn_ctx_add_inventory": {
-    "message": "přidat do inventáře"
+    "message": "uložit"
   },
   "btn_ctx_copy_name": {
     "message": "zkopírovat název emotky"
@@ -3772,7 +3772,7 @@
     "message": "odblokovat"
   },
   "mc_input_remove_from_set": {
-    "message": "odebrat ze setu"
+    "message": "odebrat"
   },
   "mc_input_open_on": {
     "message": "otevřít na $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "jen heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "tvůj inventář"
+    "message": "tvoje"
   },
   "mc_input_all_twitch": {
     "message": "všechny twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "držené na tomto zařízení. přihlas se, abys je měl všude"
+  },
+  "mc_yours_home_account": {
+    "message": "držené v tvém účtu"
+  },
+  "mc_yours_in_account": {
+    "message": "v tvém účtu"
+  },
+  "mc_yours_empty": {
+    "message": "zatím nic uloženo. klikni na emote pravým tlačítkem a vyber uložit"
+  },
+  "mc_yours_copy": {
+    "message": "kopírovat kód"
+  },
+  "mc_yours_paste": {
+    "message": "vložit kód"
+  },
+  "mc_yours_paste_hint": {
+    "message": "vlož sem kód"
+  },
+  "mc_yours_copied": {
+    "message": "kód zkopírován: $ARG1$ emotes. kdo ho má, vidí tvůj seznam",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "nepodařilo se zkopírovat: prohlížeč to odmítl"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ v kódu: $ARG2$ nových, $ARG3$ už tvých, $ARG4$ přejmenováno",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "přidat je"
+  },
+  "mc_yours_took": {
+    "message": "přidáno $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ připnutých v tom kódu nebylo v jeho seznamu, přeskočeno",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "ten kód je useknutý. zkopíruj ho znovu"
+  },
+  "mc_yours_code_not": {
+    "message": "to není kód heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "tento kód je z novějšího heatsync. aktualizuj aplikaci"
+  },
+  "mc_yours_code_big": {
+    "message": "ten kód obsahuje příliš mnoho na načtení"
+  },
+  "mc_yours_bring_title": {
+    "message": "přenést tvých $ARG1$ uložených emotes do účtu?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "jsou jen na tomto zařízení. v účtu se ukážou na tvé veřejné stránce emotes. nic neopustí toto zařízení, dokud neřekneš ano."
+  },
+  "mc_yours_bring_yes": {
+    "message": "přenést do mého účtu"
+  },
+  "mc_yours_bring_no": {
+    "message": "nechat na tomto zařízení"
+  },
+  "mc_yours_brought": {
+    "message": "přeneseno $ARG1$ emotes do tvého účtu",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "ponecháno jméno $ARG1$ z tvého účtu, jméno $ARG2$ zahozeno",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ bylo obsazené, nyní je $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ zůstává na tomto zařízení",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "nepodařilo se přenést. nic se neztratilo, zeptá se znovu"
+  },
+  "mc_yours_open_tip": {
+    "message": "prohlédni, přejmenuj, zkopíruj a vezmi si uložené emotes"
+  },
+  "mc_yours_title": {
+    "message": "tvoje emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "jméno nemá mezery a má nejvýš 50 znaků"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ je emote platformy, není co ukládat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "tvoje emotes se nepodařilo načíst"
+  },
+  "mc_yours_keys": {
+    "message": "j k pohyb · r přejmenovat · x odebrat · p připnout · u d f řadit připnuté · c kopírovat kód · v vložit kód · b přenést do mého účtu",
+    "description": "the keys line of the your-emotes list"
   }
 }

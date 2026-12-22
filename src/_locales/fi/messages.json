@@ -127,7 +127,7 @@
     "message": "poista varastosta"
   },
   "btn_ctx_add_inventory": {
-    "message": "lisää varastoon"
+    "message": "tallenna"
   },
   "btn_ctx_copy_name": {
     "message": "kopioi emoten nimi"
@@ -3772,7 +3772,7 @@
     "message": "poista esto"
   },
   "mc_input_remove_from_set": {
-    "message": "poista setistä"
+    "message": "poista"
   },
   "mc_input_open_on": {
     "message": "avaa: $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "vain heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "oma varastosi"
+    "message": "omat"
   },
   "mc_input_all_twitch": {
     "message": "koko twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "pidetään tällä laitteella. kirjaudu sisään pitääksesi ne kaikkialla"
+  },
+  "mc_yours_home_account": {
+    "message": "pidetään tilissäsi"
+  },
+  "mc_yours_in_account": {
+    "message": "tilissäsi"
+  },
+  "mc_yours_empty": {
+    "message": "ei vielä tallennettua. napsauta emotea hiiren kakkospainikkeella ja valitse tallenna"
+  },
+  "mc_yours_copy": {
+    "message": "kopioi koodi"
+  },
+  "mc_yours_paste": {
+    "message": "liitä koodi"
+  },
+  "mc_yours_paste_hint": {
+    "message": "liitä koodi tähän"
+  },
+  "mc_yours_copied": {
+    "message": "koodi kopioitu: $ARG1$ emotea. jokainen, jolla se on, näkee listasi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "kopiointi ei onnistunut: selain kieltäytyi"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ koodissa: $ARG2$ uutta, $ARG3$ jo omaa, $ARG4$ nimetty uudelleen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "lisää ne"
+  },
+  "mc_yours_took": {
+    "message": "lisättiin $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ koodin kiinnitettyä ei ollut sen listassa, ohitettu",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "koodi on katkennut. kopioi se uudelleen"
+  },
+  "mc_yours_code_not": {
+    "message": "tuo ei ole heatsync-koodi"
+  },
+  "mc_yours_code_newer": {
+    "message": "koodi on uudemmasta heatsyncistä. päivitä sovellus"
+  },
+  "mc_yours_code_big": {
+    "message": "koodissa on liikaa tuotavaksi"
+  },
+  "mc_yours_bring_title": {
+    "message": "tuodaanko $ARG1$ tallennettua emoteasi tiliisi?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "ne ovat vain tällä laitteella. tilissäsi ne näkyvät julkisella emote-sivullasi. mikään ei poistu tältä laitteelta ennen kuin sanot kyllä."
+  },
+  "mc_yours_bring_yes": {
+    "message": "tuo ne tililleni"
+  },
+  "mc_yours_bring_no": {
+    "message": "pidä tällä laitteella"
+  },
+  "mc_yours_brought": {
+    "message": "tuotiin $ARG1$ emotea tiliisi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "säilytettiin tilisi nimi $ARG1$, nimi $ARG2$ jätettiin pois",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ oli varattu, nyt se on $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ jää tälle laitteelle",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "tuonti ei onnistunut. mitään ei hävinnyt, kysytään uudelleen"
+  },
+  "mc_yours_open_tip": {
+    "message": "katso, nimeä uudelleen, kopioi ja vie tallennetut emotesi"
+  },
+  "mc_yours_title": {
+    "message": "emotesi"
+  },
+  "mc_yours_name_bad": {
+    "message": "nimessä ei ole välilyöntejä ja se on enintään 50 merkkiä"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ on alustan emote, ei tallennettavaa",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "emotesi lataus epäonnistui"
+  },
+  "mc_yours_keys": {
+    "message": "j k siirry · r nimeä uudelleen · x poista · p kiinnitä · u d f järjestä kiinnitetyt · c kopioi koodi · v liitä koodi · b tuo ne tililleni",
+    "description": "the keys line of the your-emotes list"
   }
 }

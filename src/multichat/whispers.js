@@ -739,6 +739,7 @@ async function sendWhisperMessage(key, text, opts = {}) {
   // a heatsync dm ships the emotes the law says it may (no room); twitch's whisper api carries text only
   let shipped = null
   if (key.startsWith('hs:') && !opts.refs) shipped = dmRefsShip(text, opts.box || null)
+  if (shipped?.text) text = shipped.text
   const wireRefs = key.startsWith('hs:') ? opts.refs || shipped?.refs : undefined
   const rowRefs = wireRefs ? dmRefsClean(wireRefs, text) : null
   /** @type {Record<string, any>} */

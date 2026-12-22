@@ -74,6 +74,8 @@ describe('the background answers with the HTTP status (0 = no answer) and the sl
         return { ok: status < 300, status, json: async () => data }
       },
       browser: { storage: { local: { set: async () => {} } } },
+      // no account: the worker's device list answers (src/lib/emote-list-store.js, tested in emote-list-store.test.js)
+      elAddAnswer: async () => ({ success: true, status: 200, device: true, word: 'MeN' }),
     }
     const { addToInventory } = run(
       `let emoteInventory = []
@@ -89,8 +91,8 @@ return { addToInventory }`,
     expect(r).toMatchObject({ success: true, status: 200, slot: 12 })
   })
 
-  test('add: not logged in is 401, a refusal is its status, a dead network is 0', async () => {
-    expect((await addRig({ token: null }).add()).status).toBe(401)
+  test('add: no account saves on this device, a refusal is its status, a dead network is 0', async () => {
+    expect(await addRig({ token: null }).add()).toMatchObject({ success: true, status: 200, device: true })
     expect(await addRig({ status: 409, data: { error: 'emote name already in inventory' } }).add()).toMatchObject({
       success: false,
       status: 409,
@@ -124,6 +126,7 @@ return { addToInventory }`,
       API_URL: 'https://x.test',
       fetchWithTimeout: async () => ({ ok: status < 300, status, json: async () => data }),
       fetchEmoteInventory: async () => {},
+      elFindItem: () => null, // nothing of this name is kept on the device
       tabChannels: new Map(),
       isSocketOpen: () => false,
       wsSend() {},

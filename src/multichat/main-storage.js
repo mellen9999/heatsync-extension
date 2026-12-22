@@ -630,6 +630,7 @@ function listenForSettingsChanges() {
               // server CW annotation — own msgs hide these at render when
               // the owner's own viewer_show_* toggles say so
               cwCats: Array.isArray(e.cw_cats) && e.cw_cats.length ? e.cw_cats : null,
+              ...hsDeviceFields(e),
             })
           }
         }
@@ -670,6 +671,8 @@ function listenForSettingsChanges() {
         }
       }
       log('inventory_update:', inventoryEmotes.size, 'emotes')
+      // signed in with emotes kept on this device: the one question per account
+      if (hsAuthToken && typeof hsYoursMaybeAsk === 'function') hsYoursMaybeAsk()
       // Inventory just changed emoteCache contents — picker is stale.
       markPickerDirty()
       prebuildPickerIdle()

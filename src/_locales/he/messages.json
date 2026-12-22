@@ -127,7 +127,7 @@
     "message": "הסר מהמלאי"
   },
   "btn_ctx_add_inventory": {
-    "message": "הוסף למלאי"
+    "message": "שמור"
   },
   "btn_ctx_copy_name": {
     "message": "העתק שם אימוג'י"
@@ -3772,7 +3772,7 @@
     "message": "בטל חסימה"
   },
   "mc_input_remove_from_set": {
-    "message": "הסר מהסט"
+    "message": "הסר"
   },
   "mc_input_open_on": {
     "message": "פתח ב-$SITE$",
@@ -3893,7 +3893,7 @@
     "message": "heatsync בלבד"
   },
   "mc_input_your_inventory": {
-    "message": "המלאי שלך"
+    "message": "שלך"
   },
   "mc_input_all_twitch": {
     "message": "כל twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "נשמרים במכשיר הזה. התחבר כדי לשמור אותם בכל מקום"
+  },
+  "mc_yours_home_account": {
+    "message": "נשמרים בחשבון שלך"
+  },
+  "mc_yours_in_account": {
+    "message": "בחשבון שלך"
+  },
+  "mc_yours_empty": {
+    "message": "עוד לא נשמר כלום. לחץ קליק ימני על emote ובחר שמור"
+  },
+  "mc_yours_copy": {
+    "message": "העתק קוד"
+  },
+  "mc_yours_paste": {
+    "message": "הדבק קוד"
+  },
+  "mc_yours_paste_hint": {
+    "message": "הדבק כאן קוד"
+  },
+  "mc_yours_copied": {
+    "message": "הקוד הועתק: $ARG1$ emotes. מי שיש לו רואה את הרשימה שלך",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "ההעתקה נכשלה: הדפדפן סירב"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ בקוד: $ARG2$ חדשים, $ARG3$ כבר שלך, $ARG4$ שונה שמם",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "הוסף אותם"
+  },
+  "mc_yours_took": {
+    "message": "נוספו $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ מוצמדים באותו קוד לא היו ברשימה שלו, דולגו",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "הקוד הזה חתוך. העתק אותו שוב"
+  },
+  "mc_yours_code_not": {
+    "message": "זה לא קוד של heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "הקוד הזה מ-heatsync חדש יותר. עדכן את האפליקציה"
+  },
+  "mc_yours_code_big": {
+    "message": "בקוד הזה יותר מדי כדי להכניס"
+  },
+  "mc_yours_bring_title": {
+    "message": "להביא את $ARG1$ ה-emotes השמורים שלך לחשבון?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "הם רק במכשיר הזה. בחשבון הם מופיעים בעמוד ה-emotes הציבורי שלך. שום דבר לא עוזב את המכשיר הזה עד שתאמר כן."
+  },
+  "mc_yours_bring_yes": {
+    "message": "הבא אותם לחשבון שלי"
+  },
+  "mc_yours_bring_no": {
+    "message": "השאר במכשיר הזה"
+  },
+  "mc_yours_brought": {
+    "message": "הובאו $ARG1$ emotes לחשבון שלך",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "נשמר השם $ARG1$ מהחשבון שלך, השם $ARG2$ נזנח",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ היה תפוס, עכשיו הוא $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ נשארים במכשיר הזה",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "אי אפשר היה להביא. שום דבר לא אבד, זה ישאל שוב"
+  },
+  "mc_yours_open_tip": {
+    "message": "ראה, שנה שם, העתק וקח איתך את ה-emotes השמורים"
+  },
+  "mc_yours_title": {
+    "message": "ה-emotes שלך"
+  },
+  "mc_yours_name_bad": {
+    "message": "שם בלי רווחים ובאורך של עד 50 תווים"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ הוא emote של הפלטפורמה, אין מה לשמור",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "טעינת ה-emotes שלך נכשלה"
+  },
+  "mc_yours_keys": {
+    "message": "j k הזז · r שנה שם · x הסר · p הצמד · u d f סדר מוצמדים · c העתק קוד · v הדבק קוד · b הבא אותם לחשבון שלי",
+    "description": "the keys line of the your-emotes list"
   }
 }

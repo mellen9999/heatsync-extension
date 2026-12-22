@@ -127,7 +127,7 @@
     "message": "從庫存移除"
   },
   "btn_ctx_add_inventory": {
-    "message": "加入庫存"
+    "message": "儲存"
   },
   "btn_ctx_copy_name": {
     "message": "複製表情名稱"
@@ -3772,7 +3772,7 @@
     "message": "解除封鎖"
   },
   "mc_input_remove_from_set": {
-    "message": "從表情集移除"
+    "message": "移除"
   },
   "mc_input_open_on": {
     "message": "在 $SITE$ 開啟",
@@ -3893,7 +3893,7 @@
     "message": "僅 heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "你的庫存"
+    "message": "你的"
   },
   "mc_input_all_twitch": {
     "message": "全部 twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "儲存在這台裝置上。登入後可在各處保留"
+  },
+  "mc_yours_home_account": {
+    "message": "儲存在你的帳號裡"
+  },
+  "mc_yours_in_account": {
+    "message": "在你的帳號裡"
+  },
+  "mc_yours_empty": {
+    "message": "還沒有儲存任何東西。對 emote 按右鍵，選擇儲存"
+  },
+  "mc_yours_copy": {
+    "message": "複製代碼"
+  },
+  "mc_yours_paste": {
+    "message": "貼上代碼"
+  },
+  "mc_yours_paste_hint": {
+    "message": "在這裡貼上代碼"
+  },
+  "mc_yours_copied": {
+    "message": "代碼已複製：$ARG1$ 個 emotes。拿到代碼的人能看到你的清單",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "無法複製：瀏覽器拒絕了"
+  },
+  "mc_yours_read": {
+    "message": "代碼中 $ARG1$ 個：新增 $ARG2$，已是你的 $ARG3$，已重新命名 $ARG4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "新增"
+  },
+  "mc_yours_took": {
+    "message": "已新增 $ARG1$ 個",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "該代碼中置頂的 $ARG1$ 個不在它的清單裡，已略過",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "那個代碼被截斷了。請重新複製"
+  },
+  "mc_yours_code_not": {
+    "message": "那不是 heatsync 代碼"
+  },
+  "mc_yours_code_newer": {
+    "message": "這個代碼來自更新的 heatsync。請更新應用程式"
+  },
+  "mc_yours_code_big": {
+    "message": "那個代碼內容太多，無法匯入"
+  },
+  "mc_yours_bring_title": {
+    "message": "把你儲存的 $ARG1$ 個 emotes 帶進帳號嗎？",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "它們現在只在這台裝置上。在帳號裡會顯示在你的公開 emote 頁。你說「是」之前，不會有任何東西離開這台裝置。"
+  },
+  "mc_yours_bring_yes": {
+    "message": "帶進我的帳號"
+  },
+  "mc_yours_bring_no": {
+    "message": "留在這台裝置上"
+  },
+  "mc_yours_brought": {
+    "message": "已把 $ARG1$ 個 emotes 帶進你的帳號",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "保留了帳號裡的名稱 $ARG1$，捨棄了名稱 $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ 已被占用，現在叫 $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ 個留在這台裝置上",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "無法帶入。沒有任何遺失，之後會再問"
+  },
+  "mc_yours_open_tip": {
+    "message": "檢視、重新命名、複製並帶走你儲存的 emotes"
+  },
+  "mc_yours_title": {
+    "message": "你的 emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "名稱不含空格，最多 50 個字元"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ 是平台 emote，沒有可儲存的",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "無法載入你的 emotes"
+  },
+  "mc_yours_keys": {
+    "message": "j k 移動 · r 重新命名 · x 移除 · p 置頂 · u d f 調整置頂順序 · c 複製代碼 · v 貼上代碼 · b 帶進我的帳號",
+    "description": "the keys line of the your-emotes list"
   }
 }

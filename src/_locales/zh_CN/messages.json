@@ -127,7 +127,7 @@
     "message": "从库存中移除"
   },
   "btn_ctx_add_inventory": {
-    "message": "添加到库存"
+    "message": "保存"
   },
   "btn_ctx_copy_name": {
     "message": "复制表情名称"
@@ -3772,7 +3772,7 @@
     "message": "取消屏蔽"
   },
   "mc_input_remove_from_set": {
-    "message": "从表情集移除"
+    "message": "移除"
   },
   "mc_input_open_on": {
     "message": "在 $SITE$ 打开",
@@ -3893,7 +3893,7 @@
     "message": "仅 heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "你的库存"
+    "message": "你的"
   },
   "mc_input_all_twitch": {
     "message": "全部 twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "保存在这台设备上。登录后可在各处保留"
+  },
+  "mc_yours_home_account": {
+    "message": "保存在你的账号里"
+  },
+  "mc_yours_in_account": {
+    "message": "在你的账号里"
+  },
+  "mc_yours_empty": {
+    "message": "还没有保存任何东西。右键点击表情，选择保存"
+  },
+  "mc_yours_copy": {
+    "message": "复制代码"
+  },
+  "mc_yours_paste": {
+    "message": "粘贴代码"
+  },
+  "mc_yours_paste_hint": {
+    "message": "在这里粘贴代码"
+  },
+  "mc_yours_copied": {
+    "message": "代码已复制：$ARG1$ 个表情。拿到代码的人能看到你的列表",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "无法复制：浏览器拒绝了"
+  },
+  "mc_yours_read": {
+    "message": "代码中 $ARG1$ 个：新增 $ARG2$，已是你的 $ARG3$，已重命名 $ARG4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "添加"
+  },
+  "mc_yours_took": {
+    "message": "已添加 $ARG1$ 个",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "该代码中置顶的 $ARG1$ 个不在它的列表里，已跳过",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "那个代码被截断了。请重新复制"
+  },
+  "mc_yours_code_not": {
+    "message": "那不是 heatsync 代码"
+  },
+  "mc_yours_code_newer": {
+    "message": "这个代码来自更新的 heatsync。请更新应用"
+  },
+  "mc_yours_code_big": {
+    "message": "那个代码内容太多，无法导入"
+  },
+  "mc_yours_bring_title": {
+    "message": "把你保存的 $ARG1$ 个表情带进账号吗？",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "它们现在只在这台设备上。在账号里会显示在你的公开表情页。你说“是”之前，不会有任何东西离开这台设备。"
+  },
+  "mc_yours_bring_yes": {
+    "message": "带进我的账号"
+  },
+  "mc_yours_bring_no": {
+    "message": "留在这台设备上"
+  },
+  "mc_yours_brought": {
+    "message": "已把 $ARG1$ 个表情带进你的账号",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "保留了账号里的名称 $ARG1$，舍弃了名称 $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ 已被占用，现在叫 $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ 个留在这台设备上",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "无法带入。没有任何丢失，之后会再问"
+  },
+  "mc_yours_open_tip": {
+    "message": "查看、重命名、复制并带走你保存的表情"
+  },
+  "mc_yours_title": {
+    "message": "你的表情"
+  },
+  "mc_yours_name_bad": {
+    "message": "名称不含空格，最多 50 个字符"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ 是平台表情，没有可保存的",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "无法加载你的表情"
+  },
+  "mc_yours_keys": {
+    "message": "j k 移动 · r 重命名 · x 移除 · p 置顶 · u d f 调整置顶顺序 · c 复制代码 · v 粘贴代码 · b 带进我的账号",
+    "description": "the keys line of the your-emotes list"
   }
 }

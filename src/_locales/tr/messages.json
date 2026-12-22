@@ -127,7 +127,7 @@
     "message": "envanterden kaldır"
   },
   "btn_ctx_add_inventory": {
-    "message": "envantere ekle"
+    "message": "kaydet"
   },
   "btn_ctx_copy_name": {
     "message": "emote adını kopyala"
@@ -3772,7 +3772,7 @@
     "message": "engeli kaldır"
   },
   "mc_input_remove_from_set": {
-    "message": "setten çıkar"
+    "message": "kaldır"
   },
   "mc_input_open_on": {
     "message": "$SITE$ üzerinde aç",
@@ -3893,7 +3893,7 @@
     "message": "sadece heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "envanterin"
+    "message": "senin"
   },
   "mc_input_all_twitch": {
     "message": "tüm twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "bu cihazda tutulur. her yerde tutmak için giriş yap"
+  },
+  "mc_yours_home_account": {
+    "message": "hesabında tutulur"
+  },
+  "mc_yours_in_account": {
+    "message": "hesabında"
+  },
+  "mc_yours_empty": {
+    "message": "henüz bir şey kaydedilmedi. bir emote'a sağ tıkla, kaydet'i seç"
+  },
+  "mc_yours_copy": {
+    "message": "kodu kopyala"
+  },
+  "mc_yours_paste": {
+    "message": "kodu yapıştır"
+  },
+  "mc_yours_paste_hint": {
+    "message": "buraya bir kod yapıştır"
+  },
+  "mc_yours_copied": {
+    "message": "kod kopyalandı: $ARG1$ emote. kimde varsa listeni görür",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "kopyalanamadı: tarayıcı hayır dedi"
+  },
+  "mc_yours_read": {
+    "message": "koddaki $ARG1$: $ARG2$ yeni, $ARG3$ zaten senin, $ARG4$ yeniden adlandırıldı",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "ekle"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$ eklendi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "o koddaki $ARG1$ sabit, listesinde yoktu, atlandı",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "o kod kesik. yeniden kopyala"
+  },
+  "mc_yours_code_not": {
+    "message": "bu bir heatsync kodu değil"
+  },
+  "mc_yours_code_newer": {
+    "message": "bu kod daha yeni bir heatsync'ten. uygulamayı güncelle"
+  },
+  "mc_yours_code_big": {
+    "message": "o kod içeri almak için fazla şey içeriyor"
+  },
+  "mc_yours_bring_title": {
+    "message": "$ARG1$ kayıtlı emote'unu hesabına getirelim mi?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "yalnızca bu cihazdalar. hesabında herkese açık emote sayfanda görünürler. sen evet diyene kadar hiçbir şey bu cihazdan çıkmaz."
+  },
+  "mc_yours_bring_yes": {
+    "message": "hesabıma getir"
+  },
+  "mc_yours_bring_no": {
+    "message": "bu cihazda kalsın"
+  },
+  "mc_yours_brought": {
+    "message": "hesabına $ARG1$ emote getirildi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "hesabındaki $ARG1$ adı kaldı, $ARG2$ adı bırakıldı",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ alınmıştı, şimdi $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ bu cihazda kalıyor",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "getirilemedi. hiçbir şey kaybolmadı, yeniden soracak"
+  },
+  "mc_yours_open_tip": {
+    "message": "kayıtlı emotelarını gör, yeniden adlandır, kopyala ve yanına al"
+  },
+  "mc_yours_title": {
+    "message": "emotelarını"
+  },
+  "mc_yours_name_bad": {
+    "message": "bir adda boşluk olmaz ve en fazla 50 karakterdir"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ bir platform emote'u, kaydedilecek bir şey yok",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "emoteların yüklenemedi"
+  },
+  "mc_yours_keys": {
+    "message": "j k hareket · r yeniden adlandır · x kaldır · p sabitle · u d f sabitleri sırala · c kodu kopyala · v kodu yapıştır · b hesabıma getir",
+    "description": "the keys line of the your-emotes list"
   }
 }

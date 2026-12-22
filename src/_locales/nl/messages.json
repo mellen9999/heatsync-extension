@@ -127,7 +127,7 @@
     "message": "uit inventaris verwijderen"
   },
   "btn_ctx_add_inventory": {
-    "message": "aan inventaris toevoegen"
+    "message": "opslaan"
   },
   "btn_ctx_copy_name": {
     "message": "emote-naam kopiëren"
@@ -3772,7 +3772,7 @@
     "message": "deblokkeren"
   },
   "mc_input_remove_from_set": {
-    "message": "uit set verwijderen"
+    "message": "verwijderen"
   },
   "mc_input_open_on": {
     "message": "openen op $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "alleen heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "je inventaris"
+    "message": "van jou"
   },
   "mc_input_all_twitch": {
     "message": "alle twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "bewaard op dit apparaat. log in om ze overal te houden"
+  },
+  "mc_yours_home_account": {
+    "message": "bewaard in je account"
+  },
+  "mc_yours_in_account": {
+    "message": "in je account"
+  },
+  "mc_yours_empty": {
+    "message": "nog niets opgeslagen. klik met rechts op een emote en kies opslaan"
+  },
+  "mc_yours_copy": {
+    "message": "code kopiëren"
+  },
+  "mc_yours_paste": {
+    "message": "code plakken"
+  },
+  "mc_yours_paste_hint": {
+    "message": "plak hier een code"
+  },
+  "mc_yours_copied": {
+    "message": "code gekopieerd: $ARG1$ emotes. wie hem heeft, ziet je lijst",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "kopiëren lukte niet: de browser zei nee"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ in de code: $ARG2$ nieuw, $ARG3$ al van jou, $ARG4$ hernoemd",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "toevoegen"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$ toegevoegd",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ vastgezette in die code stonden niet in de lijst en zijn overgeslagen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "die code is afgeknipt. kopieer hem opnieuw"
+  },
+  "mc_yours_code_not": {
+    "message": "dat is geen heatsync-code"
+  },
+  "mc_yours_code_newer": {
+    "message": "deze code komt van een nieuwere heatsync. werk de app bij"
+  },
+  "mc_yours_code_big": {
+    "message": "die code bevat te veel om binnen te halen"
+  },
+  "mc_yours_bring_title": {
+    "message": "je $ARG1$ opgeslagen emotes naar je account brengen?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "ze staan alleen op dit apparaat. in je account staan ze op je openbare emote-pagina. niets verlaat dit apparaat voordat je ja zegt."
+  },
+  "mc_yours_bring_yes": {
+    "message": "breng ze naar mijn account"
+  },
+  "mc_yours_bring_no": {
+    "message": "bewaar op dit apparaat"
+  },
+  "mc_yours_brought": {
+    "message": "$ARG1$ emotes naar je account gebracht",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "de naam $ARG1$ uit je account bleef, de naam $ARG2$ vervalt",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ was bezet, het heet nu $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ blijven op dit apparaat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "overbrengen lukte niet. er ging niets verloren, het wordt opnieuw gevraagd"
+  },
+  "mc_yours_open_tip": {
+    "message": "bekijk, hernoem, kopieer en neem je opgeslagen emotes mee"
+  },
+  "mc_yours_title": {
+    "message": "je emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "een naam heeft geen spaties en is hoogstens 50 tekens"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ is een platform-emote, niets op te slaan",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "je emotes konden niet worden geladen"
+  },
+  "mc_yours_keys": {
+    "message": "j k bewegen · r hernoemen · x verwijderen · p vastzetten · u d f vastgezette ordenen · c code kopiëren · v code plakken · b breng ze naar mijn account",
+    "description": "the keys line of the your-emotes list"
   }
 }

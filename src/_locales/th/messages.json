@@ -127,7 +127,7 @@
     "message": "นำออกจากคลัง"
   },
   "btn_ctx_add_inventory": {
-    "message": "เพิ่มไปยังคลัง"
+    "message": "บันทึก"
   },
   "btn_ctx_copy_name": {
     "message": "คัดลอกชื่ออีโมต"
@@ -3772,7 +3772,7 @@
     "message": "เลิกบล็อก"
   },
   "mc_input_remove_from_set": {
-    "message": "เอาออกจากเซ็ต"
+    "message": "เอาออก"
   },
   "mc_input_open_on": {
     "message": "เปิดบน $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "เฉพาะ heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "คลังของคุณ"
+    "message": "ของคุณ"
   },
   "mc_input_all_twitch": {
     "message": "twitch ทั้งหมด"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "เก็บไว้ในอุปกรณ์นี้ เข้าสู่ระบบเพื่อเก็บไว้ทุกที่"
+  },
+  "mc_yours_home_account": {
+    "message": "เก็บไว้ในบัญชีของคุณ"
+  },
+  "mc_yours_in_account": {
+    "message": "ในบัญชีของคุณ"
+  },
+  "mc_yours_empty": {
+    "message": "ยังไม่มีอะไรบันทึก คลิกขวาที่ emote แล้วเลือกบันทึก"
+  },
+  "mc_yours_copy": {
+    "message": "คัดลอกโค้ด"
+  },
+  "mc_yours_paste": {
+    "message": "วางโค้ด"
+  },
+  "mc_yours_paste_hint": {
+    "message": "วางโค้ดที่นี่"
+  },
+  "mc_yours_copied": {
+    "message": "คัดลอกโค้ดแล้ว: $ARG1$ emote ใครมีโค้ดนี้จะเห็นรายการของคุณ",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "คัดลอกไม่สำเร็จ: เบราว์เซอร์ปฏิเสธ"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ ในโค้ด: $ARG2$ ใหม่ $ARG3$ เป็นของคุณแล้ว $ARG4$ เปลี่ยนชื่อ",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "เพิ่มเลย"
+  },
+  "mc_yours_took": {
+    "message": "เพิ่ม $ARG1$ แล้ว",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ ที่ปักหมุดในโค้ดนั้นไม่อยู่ในรายการของมัน ข้ามไป",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "โค้ดนั้นขาดหาย คัดลอกใหม่"
+  },
+  "mc_yours_code_not": {
+    "message": "นั่นไม่ใช่โค้ดของ heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "โค้ดนี้มาจาก heatsync ที่ใหม่กว่า อัปเดตแอป"
+  },
+  "mc_yours_code_big": {
+    "message": "โค้ดนั้นมีมากเกินกว่าจะนำเข้า"
+  },
+  "mc_yours_bring_title": {
+    "message": "นำ emote ที่บันทึก $ARG1$ ตัวของคุณเข้าบัญชีไหม?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "มีอยู่ในอุปกรณ์นี้เท่านั้น ในบัญชีจะแสดงในหน้า emote สาธารณะของคุณ ไม่มีอะไรออกจากอุปกรณ์นี้จนกว่าคุณจะตอบตกลง"
+  },
+  "mc_yours_bring_yes": {
+    "message": "นำเข้าบัญชีของฉัน"
+  },
+  "mc_yours_bring_no": {
+    "message": "เก็บไว้ในอุปกรณ์นี้"
+  },
+  "mc_yours_brought": {
+    "message": "นำ emote $ARG1$ ตัวเข้าบัญชีของคุณแล้ว",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "คงชื่อ $ARG1$ จากบัญชีของคุณไว้ ทิ้งชื่อ $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ ถูกใช้แล้ว ตอนนี้เป็น $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ อยู่ในอุปกรณ์นี้ต่อ",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "นำเข้าไม่สำเร็จ ไม่มีอะไรสูญหาย จะถามอีกครั้ง"
+  },
+  "mc_yours_open_tip": {
+    "message": "ดู เปลี่ยนชื่อ คัดลอก และนำ emote ที่บันทึกไปด้วย"
+  },
+  "mc_yours_title": {
+    "message": "emote ของคุณ"
+  },
+  "mc_yours_name_bad": {
+    "message": "ชื่อไม่มีช่องว่างและยาวไม่เกิน 50 ตัวอักษร"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ เป็น emote ของแพลตฟอร์ม ไม่มีอะไรให้บันทึก",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "โหลด emote ของคุณไม่สำเร็จ"
+  },
+  "mc_yours_keys": {
+    "message": "j k เลื่อน · r เปลี่ยนชื่อ · x เอาออก · p ปักหมุด · u d f เรียงที่ปัก · c คัดลอกโค้ด · v วางโค้ด · b นำเข้าบัญชีของฉัน",
+    "description": "the keys line of the your-emotes list"
   }
 }

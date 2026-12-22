@@ -127,7 +127,7 @@
     "message": "buang dari inventori"
   },
   "btn_ctx_add_inventory": {
-    "message": "tambah ke inventori"
+    "message": "simpan"
   },
   "btn_ctx_copy_name": {
     "message": "salin nama emote"
@@ -3772,7 +3772,7 @@
     "message": "nyahsekat"
   },
   "mc_input_remove_from_set": {
-    "message": "buang dari set"
+    "message": "buang"
   },
   "mc_input_open_on": {
     "message": "buka di $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "heatsync sahaja"
   },
   "mc_input_your_inventory": {
-    "message": "inventori anda"
+    "message": "milik anda"
   },
   "mc_input_all_twitch": {
     "message": "semua twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "disimpan pada peranti ini. log masuk untuk simpan di mana-mana"
+  },
+  "mc_yours_home_account": {
+    "message": "disimpan dalam akaun anda"
+  },
+  "mc_yours_in_account": {
+    "message": "dalam akaun anda"
+  },
+  "mc_yours_empty": {
+    "message": "belum ada yang tersimpan. klik kanan emote, pilih simpan"
+  },
+  "mc_yours_copy": {
+    "message": "salin kod"
+  },
+  "mc_yours_paste": {
+    "message": "tampal kod"
+  },
+  "mc_yours_paste_hint": {
+    "message": "tampal kod di sini"
+  },
+  "mc_yours_copied": {
+    "message": "kod disalin: $ARG1$ emote. sesiapa yang ada melihat senarai anda",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "tidak dapat menyalin: pelayar menolak"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ dalam kod: $ARG2$ baharu, $ARG3$ sudah milik anda, $ARG4$ dinamakan semula",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "tambahkan"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$ ditambah",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ yang disemat dalam kod itu tiada dalam senarainya, dilangkau",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "kod itu terpotong. salin semula"
+  },
+  "mc_yours_code_not": {
+    "message": "itu bukan kod heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "kod ini daripada heatsync yang lebih baharu. kemas kini aplikasi"
+  },
+  "mc_yours_code_big": {
+    "message": "kod itu mengandungi terlalu banyak untuk dibawa masuk"
+  },
+  "mc_yours_bring_title": {
+    "message": "bawa $ARG1$ emote tersimpan anda ke akaun anda?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "ia hanya ada pada peranti ini. dalam akaun anda, ia dipaparkan di halaman emote awam anda. tiada apa keluar dari peranti ini sehingga anda kata ya."
+  },
+  "mc_yours_bring_yes": {
+    "message": "bawa ke akaun saya"
+  },
+  "mc_yours_bring_no": {
+    "message": "kekalkan pada peranti ini"
+  },
+  "mc_yours_brought": {
+    "message": "$ARG1$ emote dibawa ke akaun anda",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "nama $ARG1$ daripada akaun anda dikekalkan, nama $ARG2$ dibuang",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ sudah digunakan, kini $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ kekal pada peranti ini",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "tidak dapat dibawa. tiada yang hilang, ia akan tanya semula"
+  },
+  "mc_yours_open_tip": {
+    "message": "lihat, namakan semula, salin dan bawa emote tersimpan anda"
+  },
+  "mc_yours_title": {
+    "message": "emote anda"
+  },
+  "mc_yours_name_bad": {
+    "message": "nama tiada ruang dan paling panjang 50 aksara"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ ialah emote platform, tiada apa untuk disimpan",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "gagal memuatkan emote anda"
+  },
+  "mc_yours_keys": {
+    "message": "j k gerak · r namakan semula · x buang · p semat · u d f susun semat · c salin kod · v tampal kod · b bawa ke akaun saya",
+    "description": "the keys line of the your-emotes list"
   }
 }

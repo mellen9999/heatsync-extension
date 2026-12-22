@@ -375,6 +375,7 @@ describe("the server's animated flag reaches the inventory and the sender sets",
       'emoteAddedAtMs',
       'zeroWidthFromAnyCache',
       'inventorySourceOf',
+      'hsDeviceFields',
       block,
     )
     const flat = pic()
@@ -394,6 +395,7 @@ describe("the server's animated flag reaches the inventory and the sender sets",
       () => 0,
       () => false,
       () => () => 'heatsync',
+      () => null,
     )
     expect(viewerPersonalEmotes.get('LICK').animated).toBe(true)
     expect(viewerPersonalEmotes.get('FLAT').animated).toBe(false)

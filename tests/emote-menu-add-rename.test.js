@@ -64,30 +64,30 @@ const labels = (m) => m.items.map((i) => i.label)
 describe('menu items', () => {
   test('an emote you do not own offers add, not rename', async () => {
     const m = menuFor('unadded')
-    expect(labels(m)).toContain('add to inventory')
+    expect(labels(m)).toContain('save')
     expect(labels(m)).not.toContain('rename')
-    m.items.find((i) => i.label === 'add to inventory').fn()
+    m.items.find((i) => i.label === 'save').fn()
     expect(m.calls[0].slice(0, 4)).toEqual(['add', 'KEKW', 'https://cdn.7tv.app/emote/abc/1x.webp', '7tv'])
   })
 
   test('one you own offers rename + remove, not add', async () => {
     const m = menuFor('owned', { owned: true })
     expect(labels(m)).toContain('rename')
-    expect(labels(m)).toContain('remove from set')
-    expect(labels(m)).not.toContain('add to inventory')
+    expect(labels(m)).toContain('remove')
+    expect(labels(m)).not.toContain('save')
     await m.items.find((i) => i.label === 'rename').fn()
     expect(m.calls).toEqual([['rename', 'KEKW', 'KEKW2']])
   })
 
   test('a blocked emote offers neither', () => {
     const m = menuFor('blocked')
-    expect(labels(m)).not.toContain('add to inventory')
+    expect(labels(m)).not.toContain('save')
     expect(labels(m)).not.toContain('rename')
     expect(labels(m)).toContain('unblock')
   })
 
   test('a locked (sub) emote cannot be added from here', () => {
-    expect(labels(menuFor('locked'))).not.toContain('add to inventory')
+    expect(labels(menuFor('locked'))).not.toContain('save')
   })
 
   // E28: the site's emote menu has an "emote page" row (who uses it); a row only for a hash the page serves

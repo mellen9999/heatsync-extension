@@ -1021,6 +1021,12 @@ async function handleMessage(message, sender, sendResponse) {
       sendResponse(result)
     })
     return true // Keep channel open for async response
+  } else if (message.type === 'emote_list') {
+    // your emotes kept on this device (emote-list-store.js): the panel, the menus and a pasted code ask here
+    elHandle(message)
+      .then(sendResponse)
+      .catch((err) => sendResponse({ ok: false, error: err?.message || 'failed' }))
+    return true
   } else if (message.type === 'remove_from_inventory') {
     // Async - send response when done
     removeFromInventory(message.emoteHash, message.emoteName).then((result) => {

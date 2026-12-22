@@ -153,6 +153,47 @@ function hsToggleFavorite(name, e) {
     next.push(rec)
     if (!hsFavFits(next)) return 'full'
   } else next.splice(at, 1)
+  hsFavStore(next)
+  return at === -1 ? 'added' : 'removed'
+}
+
+/**
+ * Move a pinned picture up, down or to the front: the pinned order is the picker's and Tab's order.
+ * @param {'up'|'down'|'first'} where
+ * @returns {boolean} true when it moved
+ */
+function hsMoveFavorite(name, e, where) {
+  const at = hsFavAt(name, e)
+  if (at === -1) return false
+  const to = where === 'first' ? 0 : where === 'up' ? at - 1 : at + 1
+  if (to < 0 || to >= hsFavList.length || to === at) return false
+  const next = hsFavList.slice()
+  next.splice(to, 0, next.splice(at, 1)[0])
+  hsFavStore(next)
+  return true
+}
+
+/** the pinned pictures as keys of your emotes (`7tv:id`, `hs:hash`), in pinned order: only a picture a list can name */
+function hsFavKeys() {
+  const out = []
+  for (const f of hsFavList) {
+    const key = hsFavListKey(f)
+    if (key && !out.includes(key)) out.push(key)
+  }
+  return out
+}
+
+/** the key of a pinned picture in your emotes, or '' when it is not one a list can hold (a platform's own emote) */
+function hsFavListKey(f) {
+  if (f.provider === '7tv' || f.provider === 'bttv' || f.provider === 'ffz') {
+    const id = f.id || _AC_PIC_RE.exec(f.url)?.[2]
+    return id ? `${f.provider}:${id}` : ''
+  }
+  return f.provider === 'hs' && /^[a-f0-9]{64}$/i.test(f.hash || '') ? `hs:${f.hash.toLowerCase()}` : ''
+}
+
+/** put a new pinned list in force: this tab, the picker, and the device or the account */
+function hsFavStore(next) {
   hsFavList = next
   if (typeof markPickerDirty === 'function') markPickerDirty()
   if (hsAuthToken === false) {
@@ -161,7 +202,7 @@ function hsToggleFavorite(name, e) {
       .remove(HS_FAV_OWNER)
       .then(() => api.storage.local.set({ [HS_FAV_KEY]: next, [HS_FAV_UNSENT]: true }))
       .catch(() => {})
-    return at === -1 ? 'added' : 'removed'
+    return
   }
   // the mark, the list and whose it is land together: a load that sees one sees them all
   const own = hsCurrentUserId ? { [HS_FAV_OWNER]: hsCurrentUserId } : {}
@@ -169,7 +210,6 @@ function hsToggleFavorite(name, e) {
     .set({ [HS_FAV_KEY]: next, [HS_FAV_UNSENT]: true, ...own })
     .then(hsFavPush)
     .catch(() => {})
-  return at === -1 ? 'added' : 'removed'
 }
 
 /** the account's list with this device's pins added after it: nothing either side pinned is lost */

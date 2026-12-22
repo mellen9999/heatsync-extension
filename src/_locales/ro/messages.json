@@ -127,7 +127,7 @@
     "message": "elimină din inventar"
   },
   "btn_ctx_add_inventory": {
-    "message": "adaugă în inventar"
+    "message": "salvează"
   },
   "btn_ctx_copy_name": {
     "message": "copiază numele emote"
@@ -3772,7 +3772,7 @@
     "message": "deblochează"
   },
   "mc_input_remove_from_set": {
-    "message": "elimină din set"
+    "message": "scoate"
   },
   "mc_input_open_on": {
     "message": "deschide pe $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "doar heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "inventarul tău"
+    "message": "ale tale"
   },
   "mc_input_all_twitch": {
     "message": "tot twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "ținute pe acest dispozitiv. autentifică-te ca să le ții peste tot"
+  },
+  "mc_yours_home_account": {
+    "message": "ținute în contul tău"
+  },
+  "mc_yours_in_account": {
+    "message": "în contul tău"
+  },
+  "mc_yours_empty": {
+    "message": "încă nimic salvat. click dreapta pe un emote și alege salvează"
+  },
+  "mc_yours_copy": {
+    "message": "copiază codul"
+  },
+  "mc_yours_paste": {
+    "message": "lipește codul"
+  },
+  "mc_yours_paste_hint": {
+    "message": "lipește un cod aici"
+  },
+  "mc_yours_copied": {
+    "message": "cod copiat: $ARG1$ emote-uri. cine îl are vede lista ta",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "nu s-a putut copia: browserul a refuzat"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ în cod: $ARG2$ noi, $ARG3$ deja ale tale, $ARG4$ redenumite",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "adaugă-le"
+  },
+  "mc_yours_took": {
+    "message": "adăugate $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ fixate în acel cod nu erau în lista lui, sărite",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "codul acela e tăiat. copiază-l din nou"
+  },
+  "mc_yours_code_not": {
+    "message": "asta nu e un cod heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "codul e de la un heatsync mai nou. actualizează aplicația"
+  },
+  "mc_yours_code_big": {
+    "message": "codul conține prea mult ca să fie adus"
+  },
+  "mc_yours_bring_title": {
+    "message": "aduci cele $ARG1$ emote-uri salvate în contul tău?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "sunt doar pe acest dispozitiv. în contul tău apar pe pagina ta publică de emote-uri. nimic nu pleacă de pe acest dispozitiv până nu spui da."
+  },
+  "mc_yours_bring_yes": {
+    "message": "adu-le în contul meu"
+  },
+  "mc_yours_bring_no": {
+    "message": "păstrează pe acest dispozitiv"
+  },
+  "mc_yours_brought": {
+    "message": "aduse $ARG1$ emote-uri în contul tău",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "păstrat numele $ARG1$ din contul tău, renunțat la numele $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ era luat, acum e $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ rămân pe acest dispozitiv",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "nu s-au putut aduce. nu s-a pierdut nimic, va întreba din nou"
+  },
+  "mc_yours_open_tip": {
+    "message": "vezi, redenumește, copiază și ia-ți emote-urile salvate"
+  },
+  "mc_yours_title": {
+    "message": "emote-urile tale"
+  },
+  "mc_yours_name_bad": {
+    "message": "un nume nu are spații și are cel mult 50 de caractere"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ e un emote de platformă, nimic de salvat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "emote-urile tale nu s-au putut încărca"
+  },
+  "mc_yours_keys": {
+    "message": "j k mută · r redenumește · x scoate · p fixează · u d f ordonează fixatele · c copiază codul · v lipește codul · b adu-le în contul meu",
+    "description": "the keys line of the your-emotes list"
   }
 }

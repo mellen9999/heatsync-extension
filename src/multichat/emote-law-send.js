@@ -7,6 +7,14 @@ const LAW_KICK_ID = /files\.kick\.com\/emotes\/(\d+)\//
 const LAW_PROVIDER = { heatsync: 'hs', inventory: 'hs' }
 
 /**
+ * What an emote kept on this device adds to its inventory row (src/lib/emote-list-store.js): `device` says whose it is, and
+ * `real` is the picture's own name when the word is your private alias (the law ships the real one, never the alias).
+ */
+function hsDeviceFields(e) {
+  return e?.device ? { device: e.device, ...(e.real ? { real: e.real } : null) } : null
+}
+
+/**
  * an overlay entry as the law's emote (the picture is `provider:id`). `raw` is the overlay's own
  * entry, so what the composer draws is the very object the caches hold (its state, its variants).
  */
@@ -184,6 +192,15 @@ function lawSendCtx({ legs, mine, globals, caches, picks, follower = true }) {
     }
   }
   const held = picks && (picks.picked.size || picks.remote.size) ? new Map([...picks.remote, ...picks.picked]) : null
+  // a pick of one of your saved emotes is that entry: its alias travels with it, so the line ships the picture's own name
+  // (law v9) however the word reached the box
+  if (held && mine?.size) {
+    for (const [name, ref] of held) {
+      const own = mine.get(name)
+      if (own?.real && !ref.real && ref.url && _acPicKey(own.url) === _acPicKey(ref.url))
+        held.set(name, { ...ref, real: own.real, device: own.device })
+    }
+  }
   return {
     room: rooms[0] || null,
     legs: rooms,
@@ -365,7 +382,7 @@ function lawChip(word, legs) {
  * ones your own row cannot read back from the room or your set, so the echo is handed them. `used`
  * is every emote the line carries, by name and picture: what a send counts as used (lawNoteSent).
  * `chosen` is the picks a recall of this line brings back (sent-history.js).
- * @returns {{wire:object, legWire:Record<string,string>, refs:object|undefined, picked:string[]|undefined, used:Array<{name:string,url:string}>, chosen:Array<[string, object]>|undefined, draft:object}}
+ * @returns {{sent:string, wire:object, legWire:Record<string,string>, refs:object|undefined, picked:string[]|undefined, used:Array<{name:string,url:string}>, chosen:Array<[string, object]>|undefined, draft:object}}
  */
 function lawShip(text, legs, box) {
   const held = draftPicks(box)
@@ -391,24 +408,50 @@ function lawShip(text, legs, box) {
   }
   if (shown) ctx = lawCtx(legs, { picked: shown, remote: held.remote })
   const sent = hsEmoteLaw.sendLine(text, ctx)
+  // what each shipped name answered when it was TYPED: a rewritten word is filed under the picture's own name, and where
+  // the line holds a pick or a saved emote it is that word's answer, not the shipped name's, that says how it got here
+  const answers = new Map()
+  const was = text.match(/\S+/g) || []
+  const now = (sent.sent || text).match(/\S+/g) || []
+  was.forEach((w, i) => {
+    const hit = hsEmoteLaw.sendWord(w, ctx)
+    const out = now[i] ?? w
+    const name = hit?.overlay && out.endsWith('0') ? out.slice(0, -1) : out
+    if (hit && !answers.has(name)) answers.set(name, hit)
+  })
   // a name can be anything, __proto__ included: file a ref by definition, never by `=`
   let refs
   let picked
-  const used = []
   for (const k in sent.refs) {
     const e = sent.refs[k]
-    if (e.url) used.push({ name: e.name, url: e.url })
-    if (hsEmoteLaw.sendWord(k, ctx)?.from === 'pick') (picked ||= []).push(k)
+    const from = (answers.get(k) ?? hsEmoteLaw.sendWord(k, ctx))?.from
+    // a saved emote with a private name reaches a reader as a pick (its echo draws it: no set of yours holds the real name); with
+    // no account every saved word is one (a reader holds none of yours, the ticket carries it)
+    const device = e.raw?.device
+    if (from === 'pick' || (device && (e.raw.real || hsSignedOutKnown()))) (picked ||= []).push(k)
     const yours = viewerPersonalEmotes.get(k)
-    const hash = yours?.hash && yours.url === e.url ? yours.hash : undefined
+    const hash = yours?.hash && yours.url === e.url ? yours.hash : device ? e.raw.hash : undefined
     refs ||= {}
     Object.defineProperty(refs, k, {
       // the row and the wire speak the overlay's own source names ('heatsync'), not the law's ('hs')
-      value: refOf({ ...e, provider: e.raw?.provider || e.raw?.source || e.provider, hash, id: e.raw?.id }),
+      value: refOf({
+        ...e,
+        // a private name never travels: the ref is the picture's own
+        ...(e.raw?.real ? { name: k } : null),
+        provider: e.raw?.provider || e.raw?.source || e.provider,
+        hash,
+        id: e.raw?.id,
+      }),
       enumerable: true,
       writable: true,
       configurable: true,
     })
+  }
+  // the usage ranks the names you typed (a rewritten word and its alias are one use of the one you typed)
+  const used = []
+  for (const name of sent.used || []) {
+    const hit = hsEmoteLaw.sendWord(name, ctx)
+    if (hit?.emote.url) used.push({ name, url: hit.emote.url })
   }
   // the copies you chose: a pick that changed what its word sends. A Tab that took the room's own
   // emote is no choice, and kept with the line it would ship this room's emote in the next one.
@@ -424,6 +467,8 @@ function lawShip(text, legs, box) {
   // draft: the picks this line shipped with, so the same line can be shipped again after the box is clear (a handoff to
   // the next leg when the first answers "not logged in")
   return {
+    // the text that ships: the typed text with each private name written as the picture's own (law v9)
+    sent: sent.sent ?? text,
     wire: sent.wire,
     legWire: sent.legWire,
     refs,

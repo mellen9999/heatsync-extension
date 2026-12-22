@@ -3275,7 +3275,8 @@ function broadcastEmotesUsage(emotes, senderTabId = null) {
 async function addToInventory(emoteName, emoteHash, emoteUrl, zeroWidth = false, replace = false, opts = {}) {
   try {
     const authToken = await getAuthCookie()
-    if (!authToken) return { success: false, status: 401, error: 'Not logged in' }
+    // no account: your list lives on this device (emote-list-store.js), and the answer says what the account's would
+    if (!authToken) return elAddAnswer({ emoteName, emoteHash, emoteUrl, zeroWidth, replace })
 
     log(' Adding to your set via API:', emoteName)
 
@@ -3383,6 +3384,8 @@ async function removeFromInventory(emoteHash, emoteName) {
 // has ever listened for the message.
 async function _removeFromInventoryImpl(emoteHash, emoteName) {
   try {
+    // a picture kept on this device (signed out, or kept here after sign-in) leaves the device, never the account
+    if (elFindItem(emoteName, emoteHash)) return await elRemoveAnswer(emoteName, emoteHash)
     const authToken = await getAuthCookie()
     if (!authToken) {
       return { success: false, status: 401, error: 'Not logged in' }

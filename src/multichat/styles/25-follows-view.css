@@ -19,3 +19,8 @@
     .hs-fl-note { color: var(--hs-muted); padding: 8px 0; }
     .hs-fl-hint { margin-top: 8px; color: var(--hs-muted); }
     .hs-sv-gone { text-decoration: line-through; }
+    .hs-yours-img { flex: 0 0 auto; width: 28px; height: 28px; object-fit: contain; }
+    .hs-fl-dim { flex: 0 0 auto; color: var(--hs-muted); }
+    .hs-fl-row:hover .hs-fl-dim, .hs-fl-row:active .hs-fl-dim, .hs-fl-sel .hs-fl-dim { color: var(--hs-bg); }
+    .hs-yours-read { color: var(--hs-muted); padding: 4px 0; white-space: pre-wrap; }
+    .hs-yours-code { width: 100%; min-height: 6em; font: inherit; font-size: 13px; background: var(--hs-bg); color: var(--hs-fg); border: 1px solid var(--hs-fg); }

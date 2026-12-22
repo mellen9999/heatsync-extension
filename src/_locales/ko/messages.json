@@ -127,7 +127,7 @@
     "message": "인벤토리에서 제거"
   },
   "btn_ctx_add_inventory": {
-    "message": "인벤토리에 추가"
+    "message": "저장"
   },
   "btn_ctx_copy_name": {
     "message": "이모트 이름 복사"
@@ -3772,7 +3772,7 @@
     "message": "차단 해제"
   },
   "mc_input_remove_from_set": {
-    "message": "세트에서 제거"
+    "message": "제거"
   },
   "mc_input_open_on": {
     "message": "$SITE$에서 열기",
@@ -3893,7 +3893,7 @@
     "message": "heatsync만"
   },
   "mc_input_your_inventory": {
-    "message": "내 인벤토리"
+    "message": "내 것"
   },
   "mc_input_all_twitch": {
     "message": "twitch 전체"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "이 기기에 보관 중이에요. 로그인하면 어디서나 유지해요"
+  },
+  "mc_yours_home_account": {
+    "message": "내 계정에 보관 중이에요"
+  },
+  "mc_yours_in_account": {
+    "message": "내 계정에"
+  },
+  "mc_yours_empty": {
+    "message": "아직 저장한 게 없어요. emote를 오른쪽 클릭하고 저장을 고르세요"
+  },
+  "mc_yours_copy": {
+    "message": "코드 복사"
+  },
+  "mc_yours_paste": {
+    "message": "코드 붙여넣기"
+  },
+  "mc_yours_paste_hint": {
+    "message": "여기에 코드를 붙여넣으세요"
+  },
+  "mc_yours_copied": {
+    "message": "코드 복사됨: emote $ARG1$개. 코드를 가진 사람은 내 목록을 봐요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "복사하지 못했어요: 브라우저가 거부했어요"
+  },
+  "mc_yours_read": {
+    "message": "코드에 $ARG1$개: 새로 $ARG2$, 이미 내 것 $ARG3$, 이름 변경 $ARG4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "추가"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$개 추가함",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "그 코드의 고정 $ARG1$개가 목록에 없어 건너뛰었어요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "그 코드가 잘렸어요. 다시 복사하세요"
+  },
+  "mc_yours_code_not": {
+    "message": "heatsync 코드가 아니에요"
+  },
+  "mc_yours_code_newer": {
+    "message": "이 코드는 더 새로운 heatsync의 것이에요. 앱을 업데이트하세요"
+  },
+  "mc_yours_code_big": {
+    "message": "그 코드는 너무 커서 가져올 수 없어요"
+  },
+  "mc_yours_bring_title": {
+    "message": "저장한 emote $ARG1$개를 계정으로 가져올까요?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "지금은 이 기기에만 있어요. 계정에서는 공개 emote 페이지에 보여요. 예라고 할 때까지 아무것도 이 기기를 떠나지 않아요."
+  },
+  "mc_yours_bring_yes": {
+    "message": "내 계정으로 가져오기"
+  },
+  "mc_yours_bring_no": {
+    "message": "이 기기에 두기"
+  },
+  "mc_yours_brought": {
+    "message": "emote $ARG1$개를 계정으로 가져왔어요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "계정의 이름 $ARG1$을(를) 유지하고 이름 $ARG2$은(는) 뺐어요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$이(가) 이미 쓰이고 있어서 이제 $ARG2$예요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$개는 이 기기에 남아요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "가져오지 못했어요. 잃은 건 없고, 다시 물어볼게요"
+  },
+  "mc_yours_open_tip": {
+    "message": "저장한 emote를 보고, 이름을 바꾸고, 복사하고, 가져가요"
+  },
+  "mc_yours_title": {
+    "message": "내 emote"
+  },
+  "mc_yours_name_bad": {
+    "message": "이름에는 공백이 없고 최대 50자예요"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$은(는) 플랫폼 emote라 저장할 게 없어요",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "내 emote를 불러오지 못했어요"
+  },
+  "mc_yours_keys": {
+    "message": "j k 이동 · r 이름 변경 · x 제거 · p 고정 · u d f 고정 순서 · c 코드 복사 · v 코드 붙여넣기 · b 내 계정으로 가져오기",
+    "description": "the keys line of the your-emotes list"
   }
 }

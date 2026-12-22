@@ -8361,9 +8361,9 @@ async function openWhisperConversation(platform, username, input) {
 // name, so the old one is removed first (swapEmoteInInventory). Only a deliberate
 // catalog pick swaps — tabbing onto the channel's own IDK never replaces yours.
 function autoAddInputEmotes(text, { relayed = false } = {}) {
-  // signed out: the add can only be refused with "log in" (once per pick). The line's picks ride its ticket instead.
-  if (!text || !recentRemoteCompletions.size || (typeof hsAuthToken !== 'undefined' && hsAuthToken === false))
-    return null
+  // signed out the add lands on this device's list (emote-list-store.js), and the line's picks ride its ticket as well
+  if (!text || !recentRemoteCompletions.size) return null
+  const noAccount = typeof hsAuthToken !== 'undefined' && hsAuthToken === false
   const adds = []
   const seen = new Set()
   const box = relayed ? null : lawBox()
@@ -8395,6 +8395,12 @@ function autoAddInputEmotes(text, { relayed = false } = {}) {
       swap = true
     }
     if (pendingEmoteOps?.has(word)) continue
+    // no account: only a catalog pick you sent is saved, never what the room or the globals already give you
+    if (
+      noAccount &&
+      activeTabEmotePools().some((p) => p?.get?.(word)?.url && _acPicKey(p.get(word).url) === _acPicKey(rec.url))
+    )
+      continue
     // Skip heatsync curated globals — server rejects with "global emotes cannot
     // be added to personal inventory" and they already render for everyone, so
     // the POST is wasted and the failure toast misleads ("failed to add Wave"
@@ -8875,12 +8881,11 @@ async function sendMessage(retry) {
   // would post verbatim on Kick and is dropped on YouTube, so they get the bare
   // body. A bare "/me" with no body was refused above, with its usage line.
   const meMatch = escaped ? null : text.match(/^\/me\s+(\S[\s\S]*)$/i)
-  const restText = meMatch ? meMatch[1].trim() : text
-  const twitchText = meMatch ? `\x01ACTION ${restText}\x01` : text
+  const typedRest = meMatch ? meMatch[1].trim() : text
   // what this line ships, from the emote law, over the room of each leg and the box's own picks
   const rooms = pick ? tabSendRooms(pick) : null // every channel a tab with extras sends to is a room of its own
   const shipped = lawShip(
-    restText,
+    typedRest,
     {
       twitch: sendToTwitch ? rooms?.twitch || twitchName || targetChannel : '',
       kick: sendToKick ? rooms?.kick || kickSlug || targetChannel : '',
@@ -8890,6 +8895,9 @@ async function sendMessage(retry) {
     // a handoff: the box is clear, the line's own picks come back with it
     handoff ? retry.box || input : input,
   )
+  // the line as it leaves (law v9): a private name goes out as the picture's own name
+  const restText = shipped.sent ?? typedRest
+  const twitchText = meMatch ? `\x01ACTION ${restText}\x01` : restText
   // the line is leaving: its emotes are what you used (Tab's second tier, the picker's recents)
   if (!handoff) lawNoteSent(shipped.used)
 

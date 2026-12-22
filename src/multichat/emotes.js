@@ -788,7 +788,7 @@ function getHighResUrl(url) {
 // 'set' = anything you own (state === 'owned'), whatever provider it came from: a 7tv emote in
 // your set sits with your set, not under 7TV.
 const SECTION_LABELS = {
-  set: 'inventory',
+  set: 'yours',
   '7tv': '7TV',
   bttv: 'BTTV',
   ffz: 'FFZ',
@@ -961,11 +961,11 @@ function renderEmoteSections(sections, emptyMsg = t('mc_emote_no_loaded'), opts)
 /**
  * The channel whose import the empty picker offers, or '' for the plain empty message. Not while
  * searching, not on a youtube /watch page (getCurrentChannel() is the VIDEO id there: the channel is
- * not known until the page resolves it, and an import pointed at a video id imports nothing), and not
- * signed out: the import fills an account's inventory, which signed out there is none of.
+ * not known until the page resolves it, and an import pointed at a video id imports nothing). Signed out it saves the
+ * channel's 7tv/bttv/ffz pictures on this device.
  */
 function emoteColdStartChannel(opts) {
-  if (opts?.search || hsAuthToken === false) return ''
+  if (opts?.search) return ''
   const onVideo =
     location.hostname.includes('youtube.com') && parseYoutubeChannelType(location.pathname, location.search) === 'video'
   return (!onVideo && getCurrentChannel()) || ''
@@ -988,11 +988,18 @@ function renderEmoteColdStart(channel) {
 // One-click "import all of a channel's 7TV/BTTV/FFZ emotes into your set" —
 // same server endpoint as src/content/heatsync-button.js's hsImportChannel.
 async function hsMcImportChannelEmotes(btn, channel) {
-  if (!channel || btn.disabled || hsSignedOutGate()) return
+  if (!channel || btn.disabled) return
+  const noAccount = hsAuthToken === false
+  if (!noAccount && hsSignedOutGate()) return
   btn.disabled = true
   const label = btn.textContent
   btn.textContent = t('mc_emote_cold_start_importing')
   try {
+    if (noAccount) {
+      // no account: the channel's third-party pictures are kept on this device (your-emotes.js)
+      if (!(await hsYoursSaveChannel())) throw new Error('save failed')
+      return
+    }
     const platform = hostPlatform === 'yt' ? 'youtube' : hostPlatform || 'twitch'
     const resp = await apiFetch('/api/user/emotes/import-channel', {
       method: 'POST',
@@ -2565,10 +2572,14 @@ async function addEmoteToInventory(emoteName, emoteUrl, emoteSource, _targetEl, 
 
       refreshEmoteTooltip(emoteName, 'owned')
       if (!silent) {
-        const n = emoteNoticeOf('add', response, emoteName)
+        // a word another saved picture held comes in as `word2`: the line says the word it was saved as
+        const n = emoteNoticeOf('add', response, response.word || emoteName)
         showToast(n.text, n.kind)
         flashAllEmotes(emoteName, 'hs-flash-add')
       }
+    } else if (response?.reason === 'platform') {
+      // a platform's own emote is yours wherever the platform hands it to you: there is no picture to save
+      if (!silent) showToast(t('mc_yours_save_platform', [emoteName]), 'info')
     } else {
       // A failed add is loud even for the silent auto-add on send: only the
       // success toast is skipped. Staying quiet left "my emote is text" with no
@@ -3657,6 +3668,9 @@ async function loadEmotes() {
             // server CW annotation — own msgs hide these at render when the
             // owner's own viewer_show_* toggles say so (picker unaffected)
             cwCats: Array.isArray(e.cw_cats) && e.cw_cats.length ? e.cw_cats : null,
+            // kept on this device (emote-list-store.js): `real` is the picture's own name when the word is your private alias
+            // (law v9 ships the real one), `device` says it is the device's, not the account's
+            ...hsDeviceFields(e),
           })
         }
       })

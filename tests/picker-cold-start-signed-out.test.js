@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /**
- * The empty picker offers "import all of <channel>'s emotes", which fills an account's inventory.
- * Signed out there is none, so it says the plain empty message instead of a button that only toasts.
+ * The empty picker offers "import all of <channel>'s emotes". Signed out it saves the channel's
+ * third-party pictures on this device (the list in the worker), so the button is there too.
  * Real code (emoteColdStartChannel), sliced.
  */
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emotes.js'), 'utf8')
@@ -29,7 +29,8 @@ describe('picker cold start', () => {
   test('signed in it offers the import for the room', () => expect(ask(true, {})).toBe('somechannel'))
   test('not yet known (null) it still offers it: only a known signed out hides it', () =>
     expect(ask(null, {})).toBe('somechannel'))
-  test('signed out it offers nothing', () => expect(ask(false, {})).toBe(''))
+  test('signed out it offers it too: the pictures are kept on this device', () =>
+    expect(ask(false, {})).toBe('somechannel'))
   test('a search never offers it', () => expect(ask(true, { search: 'x' })).toBe(''))
   test('a youtube video page never offers it', () =>
     expect(ask(true, {}, { host: 'www.youtube.com', kind: 'video' })).toBe(''))

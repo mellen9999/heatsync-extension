@@ -127,7 +127,7 @@
     "message": "インベントリから削除"
   },
   "btn_ctx_add_inventory": {
-    "message": "インベントリに追加"
+    "message": "保存"
   },
   "btn_ctx_copy_name": {
     "message": "エモート名をコピー"
@@ -3772,7 +3772,7 @@
     "message": "ブロック解除"
   },
   "mc_input_remove_from_set": {
-    "message": "セットから削除"
+    "message": "削除"
   },
   "mc_input_open_on": {
     "message": "$SITE$ で開く",
@@ -3893,7 +3893,7 @@
     "message": "heatsync のみ"
   },
   "mc_input_your_inventory": {
-    "message": "あなたのインベントリ"
+    "message": "あなたの"
   },
   "mc_input_all_twitch": {
     "message": "twitch すべて"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "この端末に保存されています。ログインするとどこでも保てます"
+  },
+  "mc_yours_home_account": {
+    "message": "アカウントに保存されています"
+  },
+  "mc_yours_in_account": {
+    "message": "アカウント内"
+  },
+  "mc_yours_empty": {
+    "message": "まだ何も保存されていません。エモートを右クリックして保存を選んでください"
+  },
+  "mc_yours_copy": {
+    "message": "コードをコピー"
+  },
+  "mc_yours_paste": {
+    "message": "コードを貼り付け"
+  },
+  "mc_yours_paste_hint": {
+    "message": "ここにコードを貼り付け"
+  },
+  "mc_yours_copied": {
+    "message": "コードをコピーしました: エモート $ARG1$ 個。持っている人にはあなたのリストが見えます",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "コピーできませんでした。ブラウザが拒否しました"
+  },
+  "mc_yours_read": {
+    "message": "コード内 $ARG1$ 個: 新規 $ARG2$、すでにあなたの $ARG3$、名前変更 $ARG4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "追加する"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$ 個追加しました",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "そのコードのピン留め $ARG1$ 個はリストになかったためスキップしました",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "そのコードは途切れています。もう一度コピーしてください"
+  },
+  "mc_yours_code_not": {
+    "message": "それは heatsync のコードではありません"
+  },
+  "mc_yours_code_newer": {
+    "message": "このコードはより新しい heatsync のものです。アプリを更新してください"
+  },
+  "mc_yours_code_big": {
+    "message": "そのコードは大きすぎて取り込めません"
+  },
+  "mc_yours_bring_title": {
+    "message": "保存した $ARG1$ 個のエモートをアカウントに移しますか?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "今はこの端末だけにあります。アカウントでは公開のエモートページに表示されます。「はい」と言うまで、何もこの端末から出ません。"
+  },
+  "mc_yours_bring_yes": {
+    "message": "アカウントに移す"
+  },
+  "mc_yours_bring_no": {
+    "message": "この端末に残す"
+  },
+  "mc_yours_brought": {
+    "message": "エモート $ARG1$ 個をアカウントに移しました",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "アカウントの名前 $ARG1$ を残し、名前 $ARG2$ は外しました",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ は使用済みだったので $ARG2$ になりました",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ 個はこの端末に残ります",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "移せませんでした。何も失われていません。また聞きます"
+  },
+  "mc_yours_open_tip": {
+    "message": "保存したエモートを見る・名前変更・コピー・持ち出し"
+  },
+  "mc_yours_title": {
+    "message": "あなたのエモート"
+  },
+  "mc_yours_name_bad": {
+    "message": "名前は空白なしで 50 文字までです"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ はプラットフォームのエモートなので、保存するものはありません",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "あなたのエモートを読み込めませんでした"
+  },
+  "mc_yours_keys": {
+    "message": "j k 移動 · r 名前変更 · x 削除 · p ピン · u d f ピンの順 · c コードをコピー · v コードを貼り付け · b アカウントに移す",
+    "description": "the keys line of the your-emotes list"
   }
 }

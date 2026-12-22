@@ -17,6 +17,8 @@ const scope = {
   emoteCache: new Map(),
   channelEmoteCaches: {},
   channelRoomNames: globalThis.channelRoomNames,
+  hsSignedOutKnown: () => scope.signedOut,
+  signedOut: false,
 }
 const { lawSendCtx, lawShip, lawStored, lawYtKey } = new Function(
   ...Object.keys(scope),
@@ -191,4 +193,45 @@ test('lawShip: a chip the send would answer differently ships as drawn, and join
   // a dashed box shows no picture: an emote you blocked that no room or set answers stays text
   const dashed = box([chip({ emoteName: 'Gone', hsUrl: stv(OLD).url, hsInputBlocked: '1', source: '7tv' })])
   expect(lawShip('hi Gone', { twitch: 'chan' }, dashed).refs?.Gone).toBeUndefined()
+})
+
+// an emote kept on this device under a private name of yours (law v9): the line ships the picture's own name
+const saved = (word, real, id) => ({
+  ...stv(id),
+  hash: undefined,
+  real,
+  device: { p: '7tv', id, n: real },
+  name: word,
+})
+test("a saved emote with a private name ships as the picture's own name, and a reader gets its ref", () => {
+  scope.viewerPersonalEmotes.set('kap', saved('kap', 'Kappa', ID.MINE))
+  scope.channelEmoteCaches.chan = new Map()
+  const out = lawShip('hey kap', { twitch: 'chan' }, {})
+  expect(out.sent).toBe('hey Kappa')
+  expect(Object.keys(out.refs)).toEqual(['Kappa'])
+  expect(out.refs.Kappa.url).toBe(stv(ID.MINE).url)
+  expect(out.refs.Kappa.name).toBe('Kappa')
+  // the usage counts the word you typed, with its picture
+  expect(out.used).toEqual([{ name: 'kap', url: stv(ID.MINE).url }])
+  // an echo that draws it needs the ticket: the aliased word is filed as a pick
+  expect(out.picked).toEqual(['Kappa'])
+  scope.viewerPersonalEmotes.delete('kap')
+})
+
+test('a saved emote under its own name carries no alias and is a pick only with no account', () => {
+  scope.viewerPersonalEmotes.set('Pog', saved('Pog', 'Pog', ID.MINE))
+  scope.viewerPersonalEmotes.get('Pog').real = undefined
+  scope.channelEmoteCaches.chan = new Map()
+  scope.signedOut = false
+  expect(lawShip('Pog', { twitch: 'chan' }, {}).picked).toBeUndefined()
+  scope.signedOut = true
+  expect(lawShip('Pog', { twitch: 'chan' }, {}).picked).toEqual(['Pog'])
+  expect(lawShip('Pog', { twitch: 'chan' }, {}).sent).toBe('Pog')
+  scope.signedOut = false
+  scope.viewerPersonalEmotes.delete('Pog')
+})
+
+test('a line with no saved emote is sent exactly as typed', () => {
+  scope.channelEmoteCaches.chan = new Map()
+  expect(lawShip('plain words  here', { twitch: 'chan' }, {}).sent).toBe('plain words  here')
 })

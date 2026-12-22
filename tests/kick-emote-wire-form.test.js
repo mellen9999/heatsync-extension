@@ -27,7 +27,7 @@ describe('wiring', () => {
     expect(INPUT).toContain('sendKickMessage(slug, kickWire, kickReply, _sendId, restText)')
     expect(INPUT).toContain("const kickWire = ticketedWire(shipped.wire.kick ?? restText, ticket, 'kick')")
     // twitch keeps the bare body (wrapped in CTCP ACTION for /me)
-    expect(INPUT).toContain('const twitchText = meMatch ? `\\x01ACTION ${restText}\\x01` : text')
+    expect(INPUT).toContain('const twitchText = meMatch ? `\\x01ACTION ${restText}\\x01` : restText')
   })
   test('the old resolvers are gone', () => {
     expect(EMOTES).not.toContain('function kickifyEmoteText')

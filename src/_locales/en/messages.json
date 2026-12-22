@@ -127,7 +127,7 @@
     "message": "remove from inventory"
   },
   "btn_ctx_add_inventory": {
-    "message": "add to inventory"
+    "message": "save"
   },
   "btn_ctx_copy_name": {
     "message": "copy emote name"
@@ -3791,7 +3791,7 @@
     "message": "unblock"
   },
   "mc_input_remove_from_set": {
-    "message": "remove from set"
+    "message": "remove"
   },
   "mc_input_open_on": {
     "message": "open on $SITE$",
@@ -3912,7 +3912,7 @@
     "message": "heatsync only"
   },
   "mc_input_your_inventory": {
-    "message": "your inventory"
+    "message": "yours"
   },
   "mc_input_all_twitch": {
     "message": "all twitch"
@@ -8692,5 +8692,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "kept on this device. sign in to keep them everywhere"
+  },
+  "mc_yours_home_account": {
+    "message": "kept in your account"
+  },
+  "mc_yours_in_account": {
+    "message": "in your account"
+  },
+  "mc_yours_empty": {
+    "message": "nothing saved yet. right-click an emote, choose save"
+  },
+  "mc_yours_copy": {
+    "message": "copy code"
+  },
+  "mc_yours_paste": {
+    "message": "paste code"
+  },
+  "mc_yours_paste_hint": {
+    "message": "paste a code here"
+  },
+  "mc_yours_copied": {
+    "message": "code copied: $ARG1$ emotes. anyone with it sees your list",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "could not copy: the browser said no"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ in the code: $ARG2$ new, $ARG3$ already yours, $ARG4$ renamed",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "add them"
+  },
+  "mc_yours_took": {
+    "message": "added $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ pinned in that code were not in its list, skipped",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "that code is cut off. copy it again"
+  },
+  "mc_yours_code_not": {
+    "message": "that is not a heatsync code"
+  },
+  "mc_yours_code_newer": {
+    "message": "this code is from a newer heatsync. update the app"
+  },
+  "mc_yours_code_big": {
+    "message": "that code holds too much to bring in"
+  },
+  "mc_yours_bring_title": {
+    "message": "bring your $ARG1$ saved emotes into your account?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "they are on this device only. in your account they show on your public emote page. nothing leaves this device until you say yes."
+  },
+  "mc_yours_bring_yes": {
+    "message": "bring them to my account"
+  },
+  "mc_yours_bring_no": {
+    "message": "keep on this device"
+  },
+  "mc_yours_brought": {
+    "message": "brought $ARG1$ emotes to your account",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "kept your account's name $ARG1$, dropped the name $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ was taken, so it is now $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ stay on this device",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "could not bring them. nothing was lost, it will ask again"
+  },
+  "mc_yours_open_tip": {
+    "message": "see, rename, copy and bring your saved emotes"
+  },
+  "mc_yours_title": {
+    "message": "your emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "a name has no spaces and is at most 50 characters"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ is a platform emote, nothing to save",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "failed to load your emotes"
+  },
+  "mc_yours_keys": {
+    "message": "j k move · r rename · x remove · p pin · u d f order pins · c copy code · v paste code · b bring them to my account",
+    "description": "the keys line of the your-emotes list"
   }
 }

@@ -127,7 +127,7 @@
     "message": "retirer de l'inventaire"
   },
   "btn_ctx_add_inventory": {
-    "message": "ajouter à l'inventaire"
+    "message": "enregistrer"
   },
   "btn_ctx_copy_name": {
     "message": "copier le nom de l'emote"
@@ -3772,7 +3772,7 @@
     "message": "débloquer"
   },
   "mc_input_remove_from_set": {
-    "message": "retirer du set"
+    "message": "retirer"
   },
   "mc_input_open_on": {
     "message": "ouvrir sur $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "heatsync seulement"
   },
   "mc_input_your_inventory": {
-    "message": "ton inventaire"
+    "message": "à toi"
   },
   "mc_input_all_twitch": {
     "message": "tout twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "gardés sur cet appareil. connecte-toi pour les garder partout"
+  },
+  "mc_yours_home_account": {
+    "message": "gardés dans ton compte"
+  },
+  "mc_yours_in_account": {
+    "message": "dans ton compte"
+  },
+  "mc_yours_empty": {
+    "message": "rien d'enregistré pour l'instant. clic droit sur un emote, puis enregistrer"
+  },
+  "mc_yours_copy": {
+    "message": "copier le code"
+  },
+  "mc_yours_paste": {
+    "message": "coller un code"
+  },
+  "mc_yours_paste_hint": {
+    "message": "colle un code ici"
+  },
+  "mc_yours_copied": {
+    "message": "code copié : $ARG1$ emotes. qui l'a voit ta liste",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "copie impossible : le navigateur a refusé"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ dans le code : $ARG2$ nouveaux, $ARG3$ déjà à toi, $ARG4$ renommés",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "les ajouter"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$ ajoutés",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ épinglés de ce code n'étaient pas dans sa liste, ignorés",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "ce code est coupé. copie-le à nouveau"
+  },
+  "mc_yours_code_not": {
+    "message": "ce n'est pas un code heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "ce code vient d'un heatsync plus récent. mets l'app à jour"
+  },
+  "mc_yours_code_big": {
+    "message": "ce code contient trop de choses à importer"
+  },
+  "mc_yours_bring_title": {
+    "message": "amener tes $ARG1$ emotes enregistrés dans ton compte ?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "ils sont seulement sur cet appareil. dans ton compte, ils apparaissent sur ta page d'emotes publique. rien ne quitte cet appareil avant ton oui."
+  },
+  "mc_yours_bring_yes": {
+    "message": "les amener dans mon compte"
+  },
+  "mc_yours_bring_no": {
+    "message": "garder sur cet appareil"
+  },
+  "mc_yours_brought": {
+    "message": "$ARG1$ emotes amenés dans ton compte",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "le nom $ARG1$ de ton compte est gardé, le nom $ARG2$ est abandonné",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ était pris, il s'appelle maintenant $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ restent sur cet appareil",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "impossible de les amener. rien n'est perdu, la question reviendra"
+  },
+  "mc_yours_open_tip": {
+    "message": "voir, renommer, copier et emporter tes emotes enregistrés"
+  },
+  "mc_yours_title": {
+    "message": "tes emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "un nom n'a pas d'espaces et fait 50 caractères au plus"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ est un emote de plateforme, rien à enregistrer",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "impossible de charger tes emotes"
+  },
+  "mc_yours_keys": {
+    "message": "j k bouger · r renommer · x retirer · p épingler · u d f ordonner les épingles · c copier le code · v coller un code · b les amener dans mon compte",
+    "description": "the keys line of the your-emotes list"
   }
 }

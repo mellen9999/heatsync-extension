@@ -127,7 +127,7 @@
     "message": "убрать из инвентаря"
   },
   "btn_ctx_add_inventory": {
-    "message": "добавить в инвентарь"
+    "message": "сохранить"
   },
   "btn_ctx_copy_name": {
     "message": "копировать имя эмоута"
@@ -3772,7 +3772,7 @@
     "message": "разблокировать"
   },
   "mc_input_remove_from_set": {
-    "message": "убрать из набора"
+    "message": "убрать"
   },
   "mc_input_open_on": {
     "message": "открыть на $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "только heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "твой инвентарь"
+    "message": "твои"
   },
   "mc_input_all_twitch": {
     "message": "весь twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "хранятся на этом устройстве. войди, чтобы они были везде"
+  },
+  "mc_yours_home_account": {
+    "message": "хранятся в твоём аккаунте"
+  },
+  "mc_yours_in_account": {
+    "message": "в твоём аккаунте"
+  },
+  "mc_yours_empty": {
+    "message": "пока ничего не сохранено. нажми правой кнопкой на emote и выбери сохранить"
+  },
+  "mc_yours_copy": {
+    "message": "копировать код"
+  },
+  "mc_yours_paste": {
+    "message": "вставить код"
+  },
+  "mc_yours_paste_hint": {
+    "message": "вставь код сюда"
+  },
+  "mc_yours_copied": {
+    "message": "код скопирован: $ARG1$ emotes. кто его получит, увидит твой список",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "не удалось скопировать: браузер отказал"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ в коде: $ARG2$ новых, $ARG3$ уже твоих, $ARG4$ переименовано",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "добавить"
+  },
+  "mc_yours_took": {
+    "message": "добавлено $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ закреплённых в этом коде не было в его списке, пропущено",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "этот код обрезан. скопируй его заново"
+  },
+  "mc_yours_code_not": {
+    "message": "это не код heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "этот код из более нового heatsync. обнови приложение"
+  },
+  "mc_yours_code_big": {
+    "message": "в этом коде слишком много, чтобы принять"
+  },
+  "mc_yours_bring_title": {
+    "message": "перенести твои сохранённые emotes ($ARG1$) в аккаунт?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "они только на этом устройстве. в аккаунте они видны на твоей публичной странице emotes. ничто не покинет это устройство, пока ты не скажешь да."
+  },
+  "mc_yours_bring_yes": {
+    "message": "перенести в мой аккаунт"
+  },
+  "mc_yours_bring_no": {
+    "message": "оставить на этом устройстве"
+  },
+  "mc_yours_brought": {
+    "message": "в аккаунт перенесено emotes: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "оставлено имя $ARG1$ из твоего аккаунта, имя $ARG2$ отброшено",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ было занято, теперь это $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ остаются на этом устройстве",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "не удалось перенести. ничего не потеряно, спросит снова"
+  },
+  "mc_yours_open_tip": {
+    "message": "смотри, переименовывай, копируй и бери с собой сохранённые emotes"
+  },
+  "mc_yours_title": {
+    "message": "твои emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "в имени нет пробелов, и оно не длиннее 50 символов"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ — emote платформы, сохранять нечего",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "не удалось загрузить твои emotes"
+  },
+  "mc_yours_keys": {
+    "message": "j k двигаться · r переименовать · x убрать · p закрепить · u d f порядок закреплённых · c копировать код · v вставить код · b перенести в мой аккаунт",
+    "description": "the keys line of the your-emotes list"
   }
 }

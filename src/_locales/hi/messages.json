@@ -127,7 +127,7 @@
     "message": "इन्वेंटरी से हटाएं"
   },
   "btn_ctx_add_inventory": {
-    "message": "इन्वेंटरी में जोड़ें"
+    "message": "सेव करो"
   },
   "btn_ctx_copy_name": {
     "message": "इमोट नाम कॉपी करें"
@@ -3772,7 +3772,7 @@
     "message": "अनब्लॉक"
   },
   "mc_input_remove_from_set": {
-    "message": "सेट से हटाओ"
+    "message": "हटाओ"
   },
   "mc_input_open_on": {
     "message": "$SITE$ पर खोलो",
@@ -3893,7 +3893,7 @@
     "message": "सिर्फ़ heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "तुम्हारी इन्वेंटरी"
+    "message": "आपके"
   },
   "mc_input_all_twitch": {
     "message": "सारे twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "इस डिवाइस पर रखे हैं। हर जगह रखने के लिए साइन इन करो"
+  },
+  "mc_yours_home_account": {
+    "message": "आपके अकाउंट में रखे हैं"
+  },
+  "mc_yours_in_account": {
+    "message": "आपके अकाउंट में"
+  },
+  "mc_yours_empty": {
+    "message": "अभी कुछ सेव नहीं। किसी emote पर राइट-क्लिक करो, सेव चुनो"
+  },
+  "mc_yours_copy": {
+    "message": "कोड कॉपी करो"
+  },
+  "mc_yours_paste": {
+    "message": "कोड पेस्ट करो"
+  },
+  "mc_yours_paste_hint": {
+    "message": "यहाँ कोड पेस्ट करो"
+  },
+  "mc_yours_copied": {
+    "message": "कोड कॉपी हुआ: $ARG1$ emotes। जिसके पास है वह आपकी लिस्ट देखता है",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "कॉपी नहीं हुआ: ब्राउज़र ने मना कर दिया"
+  },
+  "mc_yours_read": {
+    "message": "कोड में $ARG1$: $ARG2$ नए, $ARG3$ पहले से आपके, $ARG4$ के नाम बदले",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "जोड़ दो"
+  },
+  "mc_yours_took": {
+    "message": "$ARG1$ जोड़े गए",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "उस कोड में पिन किए $ARG1$ उसकी लिस्ट में नहीं थे, छोड़ दिए",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "वह कोड कटा हुआ है। फिर से कॉपी करो"
+  },
+  "mc_yours_code_not": {
+    "message": "यह heatsync कोड नहीं है"
+  },
+  "mc_yours_code_newer": {
+    "message": "यह कोड नए heatsync का है। ऐप अपडेट करो"
+  },
+  "mc_yours_code_big": {
+    "message": "उस कोड में लाने के लिए बहुत ज़्यादा है"
+  },
+  "mc_yours_bring_title": {
+    "message": "आपके $ARG1$ सेव किए emotes अकाउंट में लाएँ?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "वे सिर्फ़ इस डिवाइस पर हैं। अकाउंट में वे आपके सार्वजनिक emote पेज पर दिखते हैं। आप हाँ कहने तक कुछ भी इस डिवाइस से बाहर नहीं जाता।"
+  },
+  "mc_yours_bring_yes": {
+    "message": "मेरे अकाउंट में लाओ"
+  },
+  "mc_yours_bring_no": {
+    "message": "इस डिवाइस पर रखो"
+  },
+  "mc_yours_brought": {
+    "message": "आपके अकाउंट में $ARG1$ emotes लाए गए",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "आपके अकाउंट का नाम $ARG1$ रखा, नाम $ARG2$ छोड़ा",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ पहले से लिया हुआ था, अब $ARG2$ है",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ इस डिवाइस पर रहते हैं",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "लाए नहीं जा सके। कुछ खोया नहीं, फिर पूछेगा"
+  },
+  "mc_yours_open_tip": {
+    "message": "अपने सेव किए emotes देखो, नाम बदलो, कॉपी करो और साथ ले जाओ"
+  },
+  "mc_yours_title": {
+    "message": "आपके emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "नाम में स्पेस नहीं और ज़्यादा से ज़्यादा 50 अक्षर"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ प्लैटफ़ॉर्म का emote है, सेव करने को कुछ नहीं",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "आपके emotes लोड नहीं हुए"
+  },
+  "mc_yours_keys": {
+    "message": "j k चलो · r नाम बदलो · x हटाओ · p पिन · u d f पिन का क्रम · c कोड कॉपी · v कोड पेस्ट · b मेरे अकाउंट में लाओ",
+    "description": "the keys line of the your-emotes list"
   }
 }

@@ -127,7 +127,7 @@
     "message": "eltávolítás a leltárból"
   },
   "btn_ctx_add_inventory": {
-    "message": "hozzáadás a leltárhoz"
+    "message": "mentés"
   },
   "btn_ctx_copy_name": {
     "message": "emote nevének másolása"
@@ -3772,7 +3772,7 @@
     "message": "blokk feloldása"
   },
   "mc_input_remove_from_set": {
-    "message": "eltávolítás a készletből"
+    "message": "eltávolítás"
   },
   "mc_input_open_on": {
     "message": "megnyitás: $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "csak heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "a készleted"
+    "message": "a tieid"
   },
   "mc_input_all_twitch": {
     "message": "minden twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "ezen az eszközön tartva. jelentkezz be, hogy mindenhol megmaradjanak"
+  },
+  "mc_yours_home_account": {
+    "message": "a fiókodban tartva"
+  },
+  "mc_yours_in_account": {
+    "message": "a fiókodban"
+  },
+  "mc_yours_empty": {
+    "message": "még semmi sincs mentve. jobb klikk egy emote-on, válaszd a mentést"
+  },
+  "mc_yours_copy": {
+    "message": "kód másolása"
+  },
+  "mc_yours_paste": {
+    "message": "kód beillesztése"
+  },
+  "mc_yours_paste_hint": {
+    "message": "illessz be ide egy kódot"
+  },
+  "mc_yours_copied": {
+    "message": "kód kimásolva: $ARG1$ emote. aki megkapja, látja a listádat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "nem sikerült másolni: a böngésző nemet mondott"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ a kódban: $ARG2$ új, $ARG3$ már a tied, $ARG4$ átnevezve",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "hozzáadás"
+  },
+  "mc_yours_took": {
+    "message": "hozzáadva: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "a kód $ARG1$ kitűzöttje nem volt a listájában, kihagyva",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "ez a kód le van vágva. másold ki újra"
+  },
+  "mc_yours_code_not": {
+    "message": "ez nem heatsync-kód"
+  },
+  "mc_yours_code_newer": {
+    "message": "ez a kód egy újabb heatsyncből való. frissítsd az appot"
+  },
+  "mc_yours_code_big": {
+    "message": "ez a kód túl sokat tartalmaz a behozatalhoz"
+  },
+  "mc_yours_bring_title": {
+    "message": "átviszed a $ARG1$ mentett emote-odat a fiókodba?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "csak ezen az eszközön vannak. a fiókodban a nyilvános emote-oldaladon jelennek meg. semmi nem hagyja el ezt az eszközt, amíg nem mondasz igent."
+  },
+  "mc_yours_bring_yes": {
+    "message": "vidd a fiókomba"
+  },
+  "mc_yours_bring_no": {
+    "message": "maradjon ezen az eszközön"
+  },
+  "mc_yours_brought": {
+    "message": "$ARG1$ emote átvive a fiókodba",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "megtartva a fiókod $ARG1$ neve, a $ARG2$ név elvetve",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ foglalt volt, mostantól $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ ezen az eszközön marad",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "nem sikerült átvinni. semmi sem veszett el, újra rákérdez"
+  },
+  "mc_yours_open_tip": {
+    "message": "nézd, nevezd át, másold és vidd magaddal a mentett emote-jaidat"
+  },
+  "mc_yours_title": {
+    "message": "az emote-jaid"
+  },
+  "mc_yours_name_bad": {
+    "message": "a névben nincs szóköz, és legfeljebb 50 karakter"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ platform-emote, nincs mit menteni",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "nem sikerült betölteni az emote-jaidat"
+  },
+  "mc_yours_keys": {
+    "message": "j k mozgás · r átnevezés · x eltávolítás · p kitűzés · u d f kitűzöttek sorrendje · c kód másolása · v kód beillesztése · b vidd a fiókomba",
+    "description": "the keys line of the your-emotes list"
   }
 }

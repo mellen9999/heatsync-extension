@@ -127,7 +127,7 @@
     "message": "ta bort från inventarie"
   },
   "btn_ctx_add_inventory": {
-    "message": "lägg till i inventarie"
+    "message": "spara"
   },
   "btn_ctx_copy_name": {
     "message": "kopiera emote-namn"
@@ -3772,7 +3772,7 @@
     "message": "avblockera"
   },
   "mc_input_remove_from_set": {
-    "message": "ta bort från set"
+    "message": "ta bort"
   },
   "mc_input_open_on": {
     "message": "öppna på $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "bara heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "ditt inventarie"
+    "message": "dina"
   },
   "mc_input_all_twitch": {
     "message": "hela twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "sparade på den här enheten. logga in för att behålla dem överallt"
+  },
+  "mc_yours_home_account": {
+    "message": "sparade i ditt konto"
+  },
+  "mc_yours_in_account": {
+    "message": "i ditt konto"
+  },
+  "mc_yours_empty": {
+    "message": "inget sparat ännu. högerklicka på en emote och välj spara"
+  },
+  "mc_yours_copy": {
+    "message": "kopiera kod"
+  },
+  "mc_yours_paste": {
+    "message": "klistra in kod"
+  },
+  "mc_yours_paste_hint": {
+    "message": "klistra in en kod här"
+  },
+  "mc_yours_copied": {
+    "message": "koden kopierad: $ARG1$ emotes. den som har den ser din lista",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "kunde inte kopiera: webbläsaren sa nej"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ i koden: $ARG2$ nya, $ARG3$ redan dina, $ARG4$ omdöpta",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "lägg till dem"
+  },
+  "mc_yours_took": {
+    "message": "lade till $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ fästa i koden fanns inte i dess lista och hoppades över",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "koden är avklippt. kopiera den igen"
+  },
+  "mc_yours_code_not": {
+    "message": "det där är ingen heatsync-kod"
+  },
+  "mc_yours_code_newer": {
+    "message": "koden är från en nyare heatsync. uppdatera appen"
+  },
+  "mc_yours_code_big": {
+    "message": "koden innehåller för mycket för att ta in"
+  },
+  "mc_yours_bring_title": {
+    "message": "ta med dina $ARG1$ sparade emotes till ditt konto?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "de finns bara på den här enheten. i ditt konto syns de på din publika emote-sida. inget lämnar enheten förrän du säger ja."
+  },
+  "mc_yours_bring_yes": {
+    "message": "ta med dem till mitt konto"
+  },
+  "mc_yours_bring_no": {
+    "message": "behåll på den här enheten"
+  },
+  "mc_yours_brought": {
+    "message": "tog med $ARG1$ emotes till ditt konto",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "behöll namnet $ARG1$ från ditt konto, släppte namnet $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "$ARG1$ var upptaget, nu heter den $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ stannar på den här enheten",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "kunde inte ta med dem. inget gick förlorat, den frågar igen"
+  },
+  "mc_yours_open_tip": {
+    "message": "se, byt namn på, kopiera och ta med dina sparade emotes"
+  },
+  "mc_yours_title": {
+    "message": "dina emotes"
+  },
+  "mc_yours_name_bad": {
+    "message": "ett namn har inga mellanslag och är högst 50 tecken"
+  },
+  "mc_yours_save_platform": {
+    "message": "$ARG1$ är en plattformsemote, inget att spara",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "kunde inte ladda dina emotes"
+  },
+  "mc_yours_keys": {
+    "message": "j k flytta · r byt namn · x ta bort · p fäst · u d f ordna fästa · c kopiera kod · v klistra in kod · b ta med dem till mitt konto",
+    "description": "the keys line of the your-emotes list"
   }
 }

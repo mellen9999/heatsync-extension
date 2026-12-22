@@ -127,7 +127,7 @@
     "message": "αφαίρεση από inventory"
   },
   "btn_ctx_add_inventory": {
-    "message": "προσθήκη στο inventory"
+    "message": "αποθήκευση"
   },
   "btn_ctx_copy_name": {
     "message": "αντιγραφή ονόματος emote"
@@ -3772,7 +3772,7 @@
     "message": "άρση αποκλεισμού"
   },
   "mc_input_remove_from_set": {
-    "message": "αφαίρεση από το σετ"
+    "message": "αφαίρεση"
   },
   "mc_input_open_on": {
     "message": "άνοιγμα στο $SITE$",
@@ -3893,7 +3893,7 @@
     "message": "μόνο heatsync"
   },
   "mc_input_your_inventory": {
-    "message": "η αποθήκη σου"
+    "message": "δικά σου"
   },
   "mc_input_all_twitch": {
     "message": "όλο το twitch"
@@ -8661,5 +8661,167 @@
         "example": "3"
       }
     }
+  },
+  "mc_yours_home_device": {
+    "message": "κρατιούνται σε αυτή τη συσκευή. συνδέσου για να τα έχεις παντού"
+  },
+  "mc_yours_home_account": {
+    "message": "κρατιούνται στον λογαριασμό σου"
+  },
+  "mc_yours_in_account": {
+    "message": "στον λογαριασμό σου"
+  },
+  "mc_yours_empty": {
+    "message": "τίποτα αποθηκευμένο ακόμα. δεξί κλικ σε ένα emote και επίλεξε αποθήκευση"
+  },
+  "mc_yours_copy": {
+    "message": "αντιγραφή κωδικού"
+  },
+  "mc_yours_paste": {
+    "message": "επικόλληση κωδικού"
+  },
+  "mc_yours_paste_hint": {
+    "message": "επικόλλησε εδώ έναν κωδικό"
+  },
+  "mc_yours_copied": {
+    "message": "ο κωδικός αντιγράφηκε: $ARG1$ emotes. όποιος τον έχει βλέπει τη λίστα σου",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_copy_failed": {
+    "message": "η αντιγραφή απέτυχε: ο περιηγητής είπε όχι"
+  },
+  "mc_yours_read": {
+    "message": "$ARG1$ στον κωδικό: $ARG2$ νέα, $ARG3$ ήδη δικά σου, $ARG4$ μετονομάστηκαν",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "mc_yours_take": {
+    "message": "πρόσθεσέ τα"
+  },
+  "mc_yours_took": {
+    "message": "προστέθηκαν $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_pins_skipped": {
+    "message": "$ARG1$ καρφιτσωμένα σε αυτόν τον κωδικό δεν ήταν στη λίστα του, παραλείφθηκαν",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_code_cut": {
+    "message": "ο κωδικός είναι κομμένος. αντίγραψέ τον ξανά"
+  },
+  "mc_yours_code_not": {
+    "message": "αυτός δεν είναι κωδικός heatsync"
+  },
+  "mc_yours_code_newer": {
+    "message": "αυτός ο κωδικός είναι από νεότερο heatsync. ενημέρωσε την εφαρμογή"
+  },
+  "mc_yours_code_big": {
+    "message": "ο κωδικός έχει πάρα πολλά για να μπουν"
+  },
+  "mc_yours_bring_title": {
+    "message": "να μεταφερθούν τα $ARG1$ αποθηκευμένα emotes σου στον λογαριασμό;",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_body": {
+    "message": "είναι μόνο σε αυτή τη συσκευή. στον λογαριασμό εμφανίζονται στη δημόσια σελίδα emotes σου. τίποτα δεν φεύγει από τη συσκευή μέχρι να πεις ναι."
+  },
+  "mc_yours_bring_yes": {
+    "message": "μεταφορά στον λογαριασμό μου"
+  },
+  "mc_yours_bring_no": {
+    "message": "κράτα σε αυτή τη συσκευή"
+  },
+  "mc_yours_brought": {
+    "message": "μεταφέρθηκαν $ARG1$ emotes στον λογαριασμό σου",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_alias_dropped": {
+    "message": "κρατήθηκε το όνομα $ARG1$ του λογαριασμού σου, το όνομα $ARG2$ έπεσε",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_renamed": {
+    "message": "το $ARG1$ ήταν πιασμένο, τώρα είναι $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_yours_left": {
+    "message": "$ARG1$ μένουν σε αυτή τη συσκευή",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_bring_failed": {
+    "message": "δεν μεταφέρθηκαν. δεν χάθηκε τίποτα, θα ρωτήσει ξανά"
+  },
+  "mc_yours_open_tip": {
+    "message": "δες, μετονόμασε, αντίγραψε και πάρε μαζί σου τα αποθηκευμένα emotes"
+  },
+  "mc_yours_title": {
+    "message": "τα emotes σου"
+  },
+  "mc_yours_name_bad": {
+    "message": "ένα όνομα δεν έχει κενά και έχει το πολύ 50 χαρακτήρες"
+  },
+  "mc_yours_save_platform": {
+    "message": "το $ARG1$ είναι emote πλατφόρμας, δεν υπάρχει τι να αποθηκευτεί",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_yours_load_failed": {
+    "message": "δεν φορτώθηκαν τα emotes σου"
+  },
+  "mc_yours_keys": {
+    "message": "j k κίνηση · r μετονομασία · x αφαίρεση · p καρφίτσωμα · u d f σειρά καρφιτσωμένων · c αντιγραφή κωδικού · v επικόλληση κωδικού · b μεταφορά στον λογαριασμό μου",
+    "description": "the keys line of the your-emotes list"
   }
 }

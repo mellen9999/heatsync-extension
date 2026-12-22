@@ -19,7 +19,7 @@ const cut = (src, start, end) => {
 }
 const direct = cut(EMBED, 'const HS_IMG_DIRECT_HOSTS = ', '\nfunction hsProxyImg(')
 const proxy = cut(EMBED, 'function hsProxyImg(', '\nfunction ytEmbed(')
-const render = cut(TIPS, 'function renderLinkPreview(', '\n}\n') + '\n}\n'
+const render = `${cut(TIPS, 'function renderLinkPreview(', '\n}\n')}\n}\n`
 
 function renderWith(data) {
   const win = new Window()

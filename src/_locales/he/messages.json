@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "עוד לא נשמר כלום. לחץ קליק ימני על emote ובחר שמור"
   },
-  "mc_yours_copy": {
-    "message": "העתק קוד"
-  },
   "mc_yours_paste": {
     "message": "הדבק קוד"
   },
@@ -8821,7 +8818,6 @@
     "message": "טעינת ה-emotes שלך נכשלה"
   },
   "mc_yours_keys": {
-    "message": "j k הזז · r שנה שם · x הסר · p הצמד · u d f סדר מוצמדים · c העתק קוד · v הדבק קוד · b הבא אותם לחשבון שלי",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k הזז · r שנה שם · x הסר · p הצמד · u d f סדר מוצמדים · c העתק קוד · v הדבק קוד · b הבא אותם לחשבון שלי"
   }
 }

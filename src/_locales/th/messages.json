@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "ยังไม่มีอะไรบันทึก คลิกขวาที่ emote แล้วเลือกบันทึก"
   },
-  "mc_yours_copy": {
-    "message": "คัดลอกโค้ด"
-  },
   "mc_yours_paste": {
     "message": "วางโค้ด"
   },
@@ -8821,7 +8818,6 @@
     "message": "โหลด emote ของคุณไม่สำเร็จ"
   },
   "mc_yours_keys": {
-    "message": "j k เลื่อน · r เปลี่ยนชื่อ · x เอาออก · p ปักหมุด · u d f เรียงที่ปัก · c คัดลอกโค้ด · v วางโค้ด · b นำเข้าบัญชีของฉัน",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k เลื่อน · r เปลี่ยนชื่อ · x เอาออก · p ปักหมุด · u d f เรียงที่ปัก · c คัดลอกโค้ด · v วางโค้ด · b นำเข้าบัญชีของฉัน"
   }
 }

@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "rien d'enregistré pour l'instant. clic droit sur un emote, puis enregistrer"
   },
-  "mc_yours_copy": {
-    "message": "copier le code"
-  },
   "mc_yours_paste": {
     "message": "coller un code"
   },
@@ -8821,7 +8818,6 @@
     "message": "impossible de charger tes emotes"
   },
   "mc_yours_keys": {
-    "message": "j k bouger · r renommer · x retirer · p épingler · u d f ordonner les épingles · c copier le code · v coller un code · b les amener dans mon compte",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k bouger · r renommer · x retirer · p épingler · u d f ordonner les épingles · c copier le code · v coller un code · b les amener dans mon compte"
   }
 }

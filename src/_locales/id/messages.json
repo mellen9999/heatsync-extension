@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "belum ada yang tersimpan. klik kanan sebuah emote, pilih simpan"
   },
-  "mc_yours_copy": {
-    "message": "salin kode"
-  },
   "mc_yours_paste": {
     "message": "tempel kode"
   },
@@ -8821,7 +8818,6 @@
     "message": "gagal memuat emote-mu"
   },
   "mc_yours_keys": {
-    "message": "j k pindah · r ganti nama · x hapus · p sematkan · u d f urutkan sematan · c salin kode · v tempel kode · b bawa ke akunku",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k pindah · r ganti nama · x hapus · p sematkan · u d f urutkan sematan · c salin kode · v tempel kode · b bawa ke akunku"
   }
 }

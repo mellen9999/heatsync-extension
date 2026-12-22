@@ -8705,9 +8705,6 @@
   "mc_yours_empty": {
     "message": "nothing saved yet. right-click an emote, choose save"
   },
-  "mc_yours_copy": {
-    "message": "copy code"
-  },
   "mc_yours_paste": {
     "message": "paste code"
   },
@@ -8852,7 +8849,6 @@
     "message": "failed to load your emotes"
   },
   "mc_yours_keys": {
-    "message": "j k move · r rename · x remove · p pin · u d f order pins · c copy code · v paste code · b bring them to my account",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k move · r rename · x remove · p pin · u d f order pins · c copy code · v paste code · b bring them to my account"
   }
 }

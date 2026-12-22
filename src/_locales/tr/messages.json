@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "henüz bir şey kaydedilmedi. bir emote'a sağ tıkla, kaydet'i seç"
   },
-  "mc_yours_copy": {
-    "message": "kodu kopyala"
-  },
   "mc_yours_paste": {
     "message": "kodu yapıştır"
   },
@@ -8821,7 +8818,6 @@
     "message": "emoteların yüklenemedi"
   },
   "mc_yours_keys": {
-    "message": "j k hareket · r yeniden adlandır · x kaldır · p sabitle · u d f sabitleri sırala · c kodu kopyala · v kodu yapıştır · b hesabıma getir",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k hareket · r yeniden adlandır · x kaldır · p sabitle · u d f sabitleri sırala · c kodu kopyala · v kodu yapıştır · b hesabıma getir"
   }
 }

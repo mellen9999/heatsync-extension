@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "intet gemt endnu. højreklik på en emote og vælg gem"
   },
-  "mc_yours_copy": {
-    "message": "kopiér kode"
-  },
   "mc_yours_paste": {
     "message": "indsæt kode"
   },
@@ -8821,7 +8818,6 @@
     "message": "kunne ikke indlæse dine emotes"
   },
   "mc_yours_keys": {
-    "message": "j k flyt · r omdøb · x fjern · p fastgør · u d f ordn fastgjorte · c kopiér kode · v indsæt kode · b tag dem med til min konto",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k flyt · r omdøb · x fjern · p fastgør · u d f ordn fastgjorte · c kopiér kode · v indsæt kode · b tag dem med til min konto"
   }
 }

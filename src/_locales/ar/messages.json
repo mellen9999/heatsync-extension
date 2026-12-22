@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "لا شيء محفوظ بعد. انقر بزر الفأرة الأيمن على emote واختر حفظ"
   },
-  "mc_yours_copy": {
-    "message": "نسخ الرمز"
-  },
   "mc_yours_paste": {
     "message": "لصق رمز"
   },
@@ -8821,7 +8818,6 @@
     "message": "تعذّر تحميل emotes الخاصة بك"
   },
   "mc_yours_keys": {
-    "message": "j k تحرك · r إعادة تسمية · x إزالة · p تثبيت · u d f ترتيب المثبتة · c نسخ الرمز · v لصق الرمز · b انقلها إلى حسابي",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k تحرك · r إعادة تسمية · x إزالة · p تثبيت · u d f ترتيب المثبتة · c نسخ الرمز · v لصق الرمز · b انقلها إلى حسابي"
   }
 }

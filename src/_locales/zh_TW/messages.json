@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "還沒有儲存任何東西。對 emote 按右鍵，選擇儲存"
   },
-  "mc_yours_copy": {
-    "message": "複製代碼"
-  },
   "mc_yours_paste": {
     "message": "貼上代碼"
   },
@@ -8821,7 +8818,6 @@
     "message": "無法載入你的 emotes"
   },
   "mc_yours_keys": {
-    "message": "j k 移動 · r 重新命名 · x 移除 · p 置頂 · u d f 調整置頂順序 · c 複製代碼 · v 貼上代碼 · b 帶進我的帳號",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k 移動 · r 重新命名 · x 移除 · p 置頂 · u d f 調整置頂順序 · c 複製代碼 · v 貼上代碼 · b 帶進我的帳號"
   }
 }

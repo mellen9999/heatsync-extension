@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "încă nimic salvat. click dreapta pe un emote și alege salvează"
   },
-  "mc_yours_copy": {
-    "message": "copiază codul"
-  },
   "mc_yours_paste": {
     "message": "lipește codul"
   },
@@ -8821,7 +8818,6 @@
     "message": "emote-urile tale nu s-au putut încărca"
   },
   "mc_yours_keys": {
-    "message": "j k mută · r redenumește · x scoate · p fixează · u d f ordonează fixatele · c copiază codul · v lipește codul · b adu-le în contul meu",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k mută · r redenumește · x scoate · p fixează · u d f ordonează fixatele · c copiază codul · v lipește codul · b adu-le în contul meu"
   }
 }

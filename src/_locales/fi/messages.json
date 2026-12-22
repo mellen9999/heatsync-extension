@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "ei vielä tallennettua. napsauta emotea hiiren kakkospainikkeella ja valitse tallenna"
   },
-  "mc_yours_copy": {
-    "message": "kopioi koodi"
-  },
   "mc_yours_paste": {
     "message": "liitä koodi"
   },
@@ -8821,7 +8818,6 @@
     "message": "emotesi lataus epäonnistui"
   },
   "mc_yours_keys": {
-    "message": "j k siirry · r nimeä uudelleen · x poista · p kiinnitä · u d f järjestä kiinnitetyt · c kopioi koodi · v liitä koodi · b tuo ne tililleni",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k siirry · r nimeä uudelleen · x poista · p kiinnitä · u d f järjestä kiinnitetyt · c kopioi koodi · v liitä koodi · b tuo ne tililleni"
   }
 }

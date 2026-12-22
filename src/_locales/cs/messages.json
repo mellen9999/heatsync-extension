@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "zatím nic uloženo. klikni na emote pravým tlačítkem a vyber uložit"
   },
-  "mc_yours_copy": {
-    "message": "kopírovat kód"
-  },
   "mc_yours_paste": {
     "message": "vložit kód"
   },
@@ -8821,7 +8818,6 @@
     "message": "tvoje emotes se nepodařilo načíst"
   },
   "mc_yours_keys": {
-    "message": "j k pohyb · r přejmenovat · x odebrat · p připnout · u d f řadit připnuté · c kopírovat kód · v vložit kód · b přenést do mého účtu",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k pohyb · r přejmenovat · x odebrat · p připnout · u d f řadit připnuté · c kopírovat kód · v vložit kód · b přenést do mého účtu"
   }
 }

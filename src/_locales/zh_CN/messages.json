@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "还没有保存任何东西。右键点击表情，选择保存"
   },
-  "mc_yours_copy": {
-    "message": "复制代码"
-  },
   "mc_yours_paste": {
     "message": "粘贴代码"
   },
@@ -8821,7 +8818,6 @@
     "message": "无法加载你的表情"
   },
   "mc_yours_keys": {
-    "message": "j k 移动 · r 重命名 · x 移除 · p 置顶 · u d f 调整置顶顺序 · c 复制代码 · v 粘贴代码 · b 带进我的账号",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k 移动 · r 重命名 · x 移除 · p 置顶 · u d f 调整置顶顺序 · c 复制代码 · v 粘贴代码 · b 带进我的账号"
   }
 }

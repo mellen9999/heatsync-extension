@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "아직 저장한 게 없어요. emote를 오른쪽 클릭하고 저장을 고르세요"
   },
-  "mc_yours_copy": {
-    "message": "코드 복사"
-  },
   "mc_yours_paste": {
     "message": "코드 붙여넣기"
   },
@@ -8821,7 +8818,6 @@
     "message": "내 emote를 불러오지 못했어요"
   },
   "mc_yours_keys": {
-    "message": "j k 이동 · r 이름 변경 · x 제거 · p 고정 · u d f 고정 순서 · c 코드 복사 · v 코드 붙여넣기 · b 내 계정으로 가져오기",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k 이동 · r 이름 변경 · x 제거 · p 고정 · u d f 고정 순서 · c 코드 복사 · v 코드 붙여넣기 · b 내 계정으로 가져오기"
   }
 }

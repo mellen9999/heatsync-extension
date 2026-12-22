@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "ingenting lagret ennå. høyreklikk på en emote og velg lagre"
   },
-  "mc_yours_copy": {
-    "message": "kopier kode"
-  },
   "mc_yours_paste": {
     "message": "lim inn kode"
   },
@@ -8821,7 +8818,6 @@
     "message": "kunne ikke laste emotene dine"
   },
   "mc_yours_keys": {
-    "message": "j k flytt · r gi nytt navn · x fjern · p fest · u d f ordne festede · c kopier kode · v lim inn kode · b ta dem med til kontoen min",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k flytt · r gi nytt navn · x fjern · p fest · u d f ordne festede · c kopier kode · v lim inn kode · b ta dem med til kontoen min"
   }
 }

@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "まだ何も保存されていません。エモートを右クリックして保存を選んでください"
   },
-  "mc_yours_copy": {
-    "message": "コードをコピー"
-  },
   "mc_yours_paste": {
     "message": "コードを貼り付け"
   },
@@ -8821,7 +8818,6 @@
     "message": "あなたのエモートを読み込めませんでした"
   },
   "mc_yours_keys": {
-    "message": "j k 移動 · r 名前変更 · x 削除 · p ピン · u d f ピンの順 · c コードをコピー · v コードを貼り付け · b アカウントに移す",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k 移動 · r 名前変更 · x 削除 · p ピン · u d f ピンの順 · c コードをコピー · v コードを貼り付け · b アカウントに移す"
   }
 }

@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "nog niets opgeslagen. klik met rechts op een emote en kies opslaan"
   },
-  "mc_yours_copy": {
-    "message": "code kopiëren"
-  },
   "mc_yours_paste": {
     "message": "code plakken"
   },
@@ -8821,7 +8818,6 @@
     "message": "je emotes konden niet worden geladen"
   },
   "mc_yours_keys": {
-    "message": "j k bewegen · r hernoemen · x verwijderen · p vastzetten · u d f vastgezette ordenen · c code kopiëren · v code plakken · b breng ze naar mijn account",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k bewegen · r hernoemen · x verwijderen · p vastzetten · u d f vastgezette ordenen · c code kopiëren · v code plakken · b breng ze naar mijn account"
   }
 }

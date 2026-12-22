@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "chưa lưu gì. nhấp chuột phải vào một emote, chọn lưu"
   },
-  "mc_yours_copy": {
-    "message": "sao chép mã"
-  },
   "mc_yours_paste": {
     "message": "dán mã"
   },
@@ -8821,7 +8818,6 @@
     "message": "không tải được emote của bạn"
   },
   "mc_yours_keys": {
-    "message": "j k di chuyển · r đổi tên · x xóa · p ghim · u d f sắp xếp ghim · c sao chép mã · v dán mã · b đưa vào tài khoản của tôi",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k di chuyển · r đổi tên · x xóa · p ghim · u d f sắp xếp ghim · c sao chép mã · v dán mã · b đưa vào tài khoản của tôi"
   }
 }

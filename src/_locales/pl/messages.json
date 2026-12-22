@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "nic jeszcze nie zapisano. kliknij emote prawym przyciskiem i wybierz zapisz"
   },
-  "mc_yours_copy": {
-    "message": "kopiuj kod"
-  },
   "mc_yours_paste": {
     "message": "wklej kod"
   },
@@ -8821,7 +8818,6 @@
     "message": "nie udało się wczytać twoich emote"
   },
   "mc_yours_keys": {
-    "message": "j k ruch · r zmień nazwę · x usuń · p przypnij · u d f kolejność przypiętych · c kopiuj kod · v wklej kod · b przenieś na moje konto",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k ruch · r zmień nazwę · x usuń · p przypnij · u d f kolejność przypiętych · c kopiuj kod · v wklej kod · b przenieś na moje konto"
   }
 }

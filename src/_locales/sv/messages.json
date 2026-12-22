@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "inget sparat ännu. högerklicka på en emote och välj spara"
   },
-  "mc_yours_copy": {
-    "message": "kopiera kod"
-  },
   "mc_yours_paste": {
     "message": "klistra in kod"
   },
@@ -8821,7 +8818,6 @@
     "message": "kunde inte ladda dina emotes"
   },
   "mc_yours_keys": {
-    "message": "j k flytta · r byt namn · x ta bort · p fäst · u d f ordna fästa · c kopiera kod · v klistra in kod · b ta med dem till mitt konto",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k flytta · r byt namn · x ta bort · p fäst · u d f ordna fästa · c kopiera kod · v klistra in kod · b ta med dem till mitt konto"
   }
 }

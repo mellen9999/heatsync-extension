@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "ancora niente di salvato. clic destro su un'emote e scegli salva"
   },
-  "mc_yours_copy": {
-    "message": "copia codice"
-  },
   "mc_yours_paste": {
     "message": "incolla codice"
   },
@@ -8821,7 +8818,6 @@
     "message": "impossibile caricare le tue emote"
   },
   "mc_yours_keys": {
-    "message": "j k muovi · r rinomina · x rimuovi · p fissa · u d f ordina i fissati · c copia codice · v incolla codice · b portale nel mio account",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k muovi · r rinomina · x rimuovi · p fissa · u d f ordina i fissati · c copia codice · v incolla codice · b portale nel mio account"
   }
 }

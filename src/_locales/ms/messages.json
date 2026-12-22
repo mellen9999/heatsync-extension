@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "belum ada yang tersimpan. klik kanan emote, pilih simpan"
   },
-  "mc_yours_copy": {
-    "message": "salin kod"
-  },
   "mc_yours_paste": {
     "message": "tampal kod"
   },
@@ -8821,7 +8818,6 @@
     "message": "gagal memuatkan emote anda"
   },
   "mc_yours_keys": {
-    "message": "j k gerak · r namakan semula · x buang · p semat · u d f susun semat · c salin kod · v tampal kod · b bawa ke akaun saya",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k gerak · r namakan semula · x buang · p semat · u d f susun semat · c salin kod · v tampal kod · b bawa ke akaun saya"
   }
 }

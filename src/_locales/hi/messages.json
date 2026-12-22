@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "अभी कुछ सेव नहीं। किसी emote पर राइट-क्लिक करो, सेव चुनो"
   },
-  "mc_yours_copy": {
-    "message": "कोड कॉपी करो"
-  },
   "mc_yours_paste": {
     "message": "कोड पेस्ट करो"
   },
@@ -8821,7 +8818,6 @@
     "message": "आपके emotes लोड नहीं हुए"
   },
   "mc_yours_keys": {
-    "message": "j k चलो · r नाम बदलो · x हटाओ · p पिन · u d f पिन का क्रम · c कोड कॉपी · v कोड पेस्ट · b मेरे अकाउंट में लाओ",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k चलो · r नाम बदलो · x हटाओ · p पिन · u d f पिन का क्रम · c कोड कॉपी · v कोड पेस्ट · b मेरे अकाउंट में लाओ"
   }
 }

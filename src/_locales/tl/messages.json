@@ -8674,9 +8674,6 @@
   "mc_yours_empty": {
     "message": "wala pang naka-save. i-right-click ang emote, piliin ang i-save"
   },
-  "mc_yours_copy": {
-    "message": "kopyahin ang code"
-  },
   "mc_yours_paste": {
     "message": "i-paste ang code"
   },
@@ -8821,7 +8818,6 @@
     "message": "hindi na-load ang mga emote mo"
   },
   "mc_yours_keys": {
-    "message": "j k galaw · r palitan ang pangalan · x alisin · p i-pin · u d f ayusin ang pin · c kopyahin ang code · v i-paste ang code · b dalhin sa account ko",
-    "description": "the keys line of the your-emotes list"
+    "message": "j k galaw · r palitan ang pangalan · x alisin · p i-pin · u d f ayusin ang pin · c kopyahin ang code · v i-paste ang code · b dalhin sa account ko"
   }
 }

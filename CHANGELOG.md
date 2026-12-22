@@ -1,5 +1,27 @@
 # changelog
 
+## [1.7.222] — 2026-12-21
+
+### added
+- **the + tab lists the hottest live streams**, the site's live list in heat order. a tap adds the stream as a tab, or opens the one you already have. adult streams stay out until the sexual switch is on, and it works signed out.
+- **an emote's hover label says where it really comes from**: twitch global, 7tv channel, bttv global. heatsync only for emotes uploaded to heatsync. the label is a solid filled plate now.
+- **report a feed post signed out** for csam or ncii. the other reasons need an account for now.
+
+### fixed
+- **paints stay on**: a painted name keeps its paint on a busy chat, a paint that left the cache is asked for again, and a paint now lands on a chatter's lines already on screen.
+- **@mentions take the colour and paint** their name has now, not the one it had when the line was drawn.
+- **a blocked emote that was already playing** goes at once and no longer leaves a picture outlined by the dashed box.
+- **the emoji stack** on a unicode emoji sits level with the name and the emotes, and right-clicking a stack opens it as one row of layers on black.
+- **a hover label** never wears the last emote you hovered.
+- **kick**: home, browse and categories use the whole window again, and a page with no channel hides the panel instead of squeezing kick's page into a strip. its tabs and chat stay.
+- **a youtube superchat, membership or gift** shows its row but no longer turns the tab yellow, and the yellow tab shows only for a real game switch, not a title edit or a repeat.
+- **a saved youtube tab covers its watch page**: opening a youtube page for a channel you saved opens that tab, not a second temporary one.
+- **signed out, the notice says your heatsync emotes are hidden**, not your own emotes. turning a content filter on is put back at once and says to sign in.
+- **link preview images load through the image proxy**, so their host never sees you.
+- **only a real key press or click sends** from the overlay composer, not an event a page script made.
+- **a heatsync.org link signs you in only for a login the extension started**, and a batched page request is held to the allowed list for every operation.
+- **the firefox signing tool is pinned** and run from the repo, never fetched at release time, and a few build tools are pinned past their advisories.
+
 ## [1.7.221] — 2026-12-21
 
 ### added

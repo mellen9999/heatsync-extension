@@ -69,7 +69,7 @@ describe('/block with no account', () => {
   const BLOCK_CMD = carve(INPUT, "  if (cmd === 'block') {", '  // ── /blocks')
   const FROM_MENU = carve(INPUT, 'async function hsBlockFromMenu(', '// Build the universal action menu')
   const TOGGLE = carve(INPUT, 'async function _toggleMcBlock(', '// Per-tab hide toggle')
-  const HINT = carve(CARD, 'function pcKickNameHint(', '\n}\n') + '\n}\n'
+  const HINT = `${carve(CARD, 'function pcKickNameHint(', '\n}\n')}\n}\n`
   const PC = carve(CARD, 'async function pcToggleBlock(', '\nfunction pcDoWhisper')
 
   function rig({ auth, id = 'u1' }) {
@@ -90,7 +90,7 @@ describe('/block with no account', () => {
       expandUserAliases: async (u) => [u],
       expandUserAliasKeys: async (u, p) => [`${p}:${u}`],
       isUserBlocked: (u, p) => blockedUsers.has(`${p}:${u}`),
-      showToast: (m, k) => toasts.push(k),
+      showToast: (_m, k) => toasts.push(k),
       safeSendMessage: () => {},
       renderMessages: () => {},
       renderProfileCardView: () => {},

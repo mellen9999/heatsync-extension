@@ -38,6 +38,10 @@ try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())
   for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**'])
     await c.route(h, (r: any) => r.abort())
+  // one emote in the room, so there is an emote list: with none loaded no row linkifies (processEmotes returns the text as it is)
+  await c.route('https://heatsync.org/api/emotes/twitch/channel/probechan', (r: any) =>
+    r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ emotes: [{ id: '9001', name: 'WHISPERPROBE', url: 'https://static-cdn.jtvnw.net/emoticons/v2/9001/default/dark/1.0' }] }) }),
+  )
   await c.route('https://static-cdn.jtvnw.net/**', (r: any) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }))
   await c.route('https://www.twitch.tv/**', (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: html }))
   await c.addCookies([
@@ -91,15 +95,16 @@ try {
       link: link ? getComputedStyle(link).color : '',
       linkLine: link ? getComputedStyle(link).textDecorationLine : '',
       fill: getComputedStyle(row).backgroundColor,
+      bar: getComputedStyle(row).borderLeftWidth,
       who: row.getAttribute('data-hs-dm-who') || (row.querySelector('[data-hs-dm-who]') as HTMLElement | null)?.dataset.hsDmWho || '',
     }
   })
   check(!!r, `the whisper is a row in the chat on screen (got ${JSON.stringify(r)})`)
   check(!!r && /^.*whisper from .*Wollip.*: psst are you there/i.test(r.text), `it reads "whisper from Wollip: …" (got ${r?.text})`)
   check(!!r && r.word === 'rgb(0, 255, 255)' && r.body === 'rgb(0, 255, 255)', `label and words are cyan (got ${r?.word} / ${r?.body})`)
-  // the line's own renderer decides whether an address becomes a link; when it does, it is white and underlined
-  check(!!r && (!r.link || (r.link === 'rgb(255, 255, 255)' && r.linkLine.includes('underline'))), `a link, when drawn, is white and underlined (got ${r?.link} ${r?.linkLine})`)
+  check(!!r && r.link === 'rgb(255, 255, 255)' && r.linkLine.includes('underline'), `the link is drawn, white and underlined (got ${r?.link} ${r?.linkLine})`)
   check(!!r && (r.fill === 'rgba(0, 0, 0, 0)' || r.fill === 'transparent'), `no fill (got ${r?.fill})`)
+  check(!!r && r.bar === '0px', `no bar, border or outline (left border ${r?.bar})`)
   const popups = await p.evaluate(() => document.querySelectorAll('.hs-notif, .hs-toast, [class*="hs-notif-toast"], #hs-notifs > *').length)
   check(popups === 0, `no popup anywhere (found ${popups})`)
   if (process.env.SHOT) await p.locator('#hs-mc-messages').screenshot({ path: process.env.SHOT })

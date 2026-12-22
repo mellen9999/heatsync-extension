@@ -192,14 +192,7 @@ test('basic view: every everyday toggle, none of the tuning', () => {
   expect(basic.length).toBeLessThanOrEqual(60)
   expect(new Set(basic.map((d) => d.category)).size).toBeGreaterThanOrEqual(5)
   const keys = new Set(basic.map((d) => d.key))
-  for (const k of [
-    'timestamps',
-    'zebra',
-    'anonChat',
-    'hermesEvents',
-    'viewer_show_sexual',
-    'tabPosition',
-  ]) {
+  for (const k of ['timestamps', 'zebra', 'anonChat', 'hermesEvents', 'viewer_show_sexual', 'tabPosition']) {
     expect(keys.has(k), `${k} is an everyday setting`).toBe(true)
   }
   for (const k of ['debugLogging', 'crashTelemetry', 'subsystems', 'chatFilterRules', 'activeTab']) {

@@ -45,7 +45,7 @@ import { copyMessageCheck } from './render/copy-message'
 import { emoteComebackCheck } from './render/emote-comeback'
 import { menuColoursCheck } from './render/menu-colours'
 import { mentionRulesPreviewCheck } from './render/mention-rules'
-import { checks, closeContext, errors, fail, section, watchdog } from './render/lib'
+import { checks, closeContext, errors, fail, section, sectionCount, watchdog } from './render/lib'
 import { pickerClickCheck } from './render/picker'
 import { platformsGeometry } from './render/platforms-geometry'
 import { readLineCheck } from './render/read-line'
@@ -72,6 +72,10 @@ import { mkTmp } from './lib/tmp'
 // the whole run takes about 6 min on the CI runner; 25 is for a loaded box, and past it something is stuck
 watchdog(25 * 60_000)
 
+// the sections that take the one shared browser context lean on what the ones before them left in it
+// (emoteEffectsCheck alone times out cold), so a shard runs them together or not at all
+const shared = (name: string, run: () => Promise<unknown>) => section(name, run, undefined, 'shared-context')
+
 const profile = mkTmp('hs-ext-render-')
 let ctx: any = null
 
@@ -83,15 +87,15 @@ try {
   // extension is live, or there is no content-script injection to wait for.
   if (!ctx.serviceWorkers()[0]) await ctx.waitForEvent('serviceworker', { timeout: 20_000 })
 
-  await section('platformsGeometry', () => platformsGeometry(ctx))
-  await section('twitchTheatreHiddenCheck', () => twitchTheatreHiddenCheck(ctx))
+  await shared('platformsGeometry', () => platformsGeometry(ctx))
+  await shared('twitchTheatreHiddenCheck', () => twitchTheatreHiddenCheck(ctx))
   // a browse card keeps its title and name when the title says drops: the chat-clutter rules stay in the chat column
-  await section('browseCardsCheck', () => browseCardsCheck(ctx))
-  await section('youtubeDockFitCheck', () => youtubeDockFitCheck(ctx))
-  await section('hostConsoleCheck', () => hostConsoleCheck(ctx))
-  await section('emoteEffectsCheck', () => emoteEffectsCheck(ctx))
-  await section('youtubeDeleteCheck', () => youtubeDeleteCheck(ctx))
-  await section('diagQuietCheck', () => diagQuietCheck(ctx))
+  await shared('browseCardsCheck', () => browseCardsCheck(ctx))
+  await shared('youtubeDockFitCheck', () => youtubeDockFitCheck(ctx))
+  await shared('hostConsoleCheck', () => hostConsoleCheck(ctx))
+  await shared('emoteEffectsCheck', () => emoteEffectsCheck(ctx))
+  await shared('youtubeDeleteCheck', () => youtubeDeleteCheck(ctx))
+  await shared('diagQuietCheck', () => diagQuietCheck(ctx))
 
   // ── the chat kill-switches, in both directions ───────────────────────────
   // Every source test around subsystem gates is a grep. This is the only check
@@ -231,7 +235,8 @@ try {
   await section('signedOutCheck', () => signedOutCheck())
 
   if (errors.length) fail(`runtime errors:\n  ${errors.join('\n  ')}`)
-  console.log(`\n✓ render checks passed — ${checks.length} assertions`)
+  if (!sectionCount.ran) fail(`RENDER_SHARD=${process.env.RENDER_SHARD} was handed no section of ${sectionCount.all}: a shard that runs nothing passes nothing`)
+  console.log(`\n✓ render checks passed — ${checks.length} assertions, ${sectionCount.ran} of ${sectionCount.all} sections${process.env.RENDER_SHARD ? ` (shard ${process.env.RENDER_SHARD})` : ''}`)
 } catch (e) {
   console.error(`\n✗ render checks FAILED: ${(e as Error).message}`)
   process.exitCode = 1

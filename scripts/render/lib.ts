@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import kickSkeleton from '../../tests/fixtures/host/kick.skeleton.json'
 import type { Skeleton } from '../canary/landmarks'
 import { skeletonBody } from './skeleton-html'
+import { inShard, parseShard } from './shard'
 
 /**
  * Fixtures, one per platform.
@@ -102,7 +103,21 @@ export async function within<T>(what: string, work: Promise<T>, ms = 15_000): Pr
  * Run one check with a ceiling. On expiry the run fails and says which section was in flight. The ceiling is
  * generous against the measured time of a section (see ci.yml) — it exists so a stuck one is a red line, not a hang.
  */
-export async function section(name: string, run: () => Promise<unknown>, ms = 600_000) {
+const shard = parseShard(process.env.RENDER_SHARD)
+// the shard unit a call belongs to: a call with no `group` is a unit of its own, calls that follow each other
+// with the same `group` are one (they share state, so they cannot be split across jobs)
+let unit = -1
+let lastGroup: string | undefined
+/** how many sections this run was handed, and how many the whole suite has: a shard that ran none passed nothing */
+export const sectionCount = { ran: 0, all: 0 }
+
+export async function section(name: string, run: () => Promise<unknown>, ms = 600_000, group?: string) {
+  if (group === undefined || group !== lastGroup) unit++
+  lastGroup = group
+  const mine = inShard(unit, shard)
+  sectionCount.all++
+  if (!mine) return
+  sectionCount.ran++
   current = name
   const t0 = Date.now()
   try {

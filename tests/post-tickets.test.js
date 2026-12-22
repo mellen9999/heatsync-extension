@@ -15,7 +15,7 @@ const TICKETS = read('post-tickets.js')
 const SOCIAL = read('social.js')
 const slice = (from, to) => SOCIAL.slice(SOCIAL.indexOf(from), SOCIAL.indexOf(to))
 const OWN = slice('function isOwnFeedPost(', 'const EDIT_WINDOW_MS')
-const DELETE = slice('async function deleteFeedPost(', '// SOCIAL TABS')
+const DELETE = slice('// a post\'s own route:', '// SOCIAL TABS')
 const FETCH = slice('async function apiFetch(', '// Load heatsync auth state')
 
 const SECRET = 'A'.repeat(43)

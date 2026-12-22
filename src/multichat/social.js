@@ -559,7 +559,7 @@ function showFeedEditUI(div, msg) {
     errEl.textContent = ''
     // a post made with no account is edited with its owner ticket, not a login
     const ticket = hsPostTicket(msg.base36_id)
-    const resp = await apiFetch(`/api/${ticket ? 'anon-posts' : 'messages'}/${encodeURIComponent(msg.base36_id)}`, {
+    const resp = await apiFetch(ownPostPath(msg.base36_id, ticket), {
       method: 'PATCH',
       body: { content: newContent },
       ...(ticket ? { auth: false, ownerTicket: ticket } : {}),
@@ -582,10 +582,15 @@ function showFeedEditUI(div, msg) {
   })
 }
 
+// a post's own route: the owner-ticket one for a post made with no account, else the account's
+function ownPostPath(id, ticket) {
+  return ticket ? `/api/anon-posts/${encodeURIComponent(id)}` : `/api/messages/${encodeURIComponent(id)}`
+}
+
 async function deleteFeedPost(msg) {
   if (!confirm(t('mc_social_confirm_delete'))) return
   const ticket = hsPostTicket(msg.base36_id)
-  const resp = await apiFetch(`/api/${ticket ? 'anon-posts' : 'messages'}/${encodeURIComponent(msg.base36_id)}`, {
+  const resp = await apiFetch(ownPostPath(msg.base36_id, ticket), {
     method: 'DELETE',
     ...(ticket ? { auth: false, ownerTicket: ticket } : {}),
   })

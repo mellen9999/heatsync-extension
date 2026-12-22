@@ -22,6 +22,7 @@ import { OUT, sleep } from './e2e/lib'
 import { KEY, type Session, startSession } from './e2e/s30-driver'
 import { haveCertTools, startFixtureWeb } from './lib/ff-web'
 import { assertFirefoxBuilt, FF_EXT_DIR } from './lib/firefox'
+import { stacked, stripProblem, type Measure } from './render/send-strip-height'
 import { encodeTicket, stripWireMarks, ticketId } from '../src/lib/emote-ticket.js'
 
 const EL = 'element-6066-11e4-a52e-4f735466cecf'
@@ -298,6 +299,48 @@ for (const [name, url, host] of [
   const seedChan = host === 'kick' ? { id: 'renderkick', twitch: '', kick: 'renderkick', youtube: '' } : { id: 'renderlive', twitch: '', kick: '', youtube: 'RENDERLIVEXX' }
   await leg(name, url, async (s) => pickerOpens(s, name), { heatsync_multichat: { channels: [seedChan] }, user_info: { username: 'probeuser' } })
 }
+
+// the [T] [K] [Y] chips are level with the box they sit beside: one channel on three platforms is a tab with three
+// legs, so the strip shows without a login. Measured as firefox lays it out, at the window's own width and at a
+// phone's (firefox keeps a floor on a window's width, so the width read back is the one named in the line)
+await leg(
+  'send chips',
+  `https://www.twitch.tv/${CH}`,
+  async (s) => {
+    const read = (): Promise<Measure | null> =>
+      s.main.evaluate(() => {
+        const r = (el: Element) => {
+          const b = el.getBoundingClientRect()
+          return { top: Math.round(b.top * 100) / 100, bottom: Math.round(b.bottom * 100) / 100, height: Math.round(b.height * 100) / 100 }
+        }
+        const strip = document.getElementById('hs-mc-send-strip')
+        const input = document.getElementById('hs-mc-input')
+        if (!strip || strip.hidden || !input) return null
+        const sb = strip.getBoundingClientRect()
+        const inner = { top: sb.top + strip.clientTop, bottom: sb.top + strip.clientTop + strip.clientHeight, height: strip.clientHeight }
+        return { panelW: Math.round(document.getElementById('hs-mc-inputbar')!.getBoundingClientRect().width), strip: r(strip), inner, input: r(input), chips: [...strip.querySelectorAll('.hs-mc-send-chip')].map(r) }
+      })
+    const m0 = await until(async () => (await read()) || undefined, 30_000, 500)
+    check(!!m0 && m0.chips.length === 3, 'send chips: a three-platform tab draws three chips', 'send chips: the strip never drew three chips', m0)
+    for (const [name, w] of [['desktop', 1500], ['phone', 390]] as const) {
+      await s.ff.wd('POST', '/window/rect', { width: w, height: 900 })
+      await sleep(1200)
+      const m = await read()
+      const at = await s.main.evaluate(() => `${innerWidth}px window`)
+      if (!m) {
+        bad(`send chips (${name}): the strip is gone`)
+        continue
+      }
+      if (stacked(m)) {
+        console.log(`  · send chips (${name}, ${at}): the panel is ${m.panelW}px, too narrow for the chips beside the box (not compared)`)
+        continue
+      }
+      const why = stripProblem(m)
+      check(!why, `send chips (${name}, ${at}): chips top ${m.strip.top} bottom ${m.strip.bottom} h ${m.strip.height} = box top ${m.input.top} bottom ${m.input.bottom} h ${m.input.height}`, `send chips (${name}, ${at}): not the box's height: ${why}`, m)
+    }
+  },
+  { heatsync_multichat: { channels: [{ id: CH, twitch: CH, kick: 'renderkick', youtube: 'RENDERLIVEXX' }] }, user_info: { username: 'probeuser' } },
+)
 
 console.log(`\nartifacts: ${OUT}`)
 if (failures.length) {

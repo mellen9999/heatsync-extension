@@ -52,6 +52,7 @@ import { readLineCheck } from './render/read-line'
 import { rowKeysCheck } from './render/row-keys'
 import { settingsDoorsCheck } from './render/settings-doors'
 import { settingsLabelTipCheck } from './render/settings-label-tip'
+import { sendStripHeightCheck } from './render/send-strip-height'
 import { signedOutCheck } from './render/signed-out'
 import { simulcastModCheck } from './render/simulcast-mod'
 import { soundCheck } from './render/sounds'
@@ -135,6 +136,8 @@ try {
   // a tab holding two twitch channels: the strip, the tiles, the default target, a reply to one channel
   await section('tabLegsCheck', () => tabLegsCheck())
   await section('tabLegsYtModCheck', () => tabLegsYtModCheck())
+  // the [T] [K] [Y] chips are the box's height on every page and width they are drawn at
+  await section('sendStripHeightCheck', () => sendStripHeightCheck())
 
   // ── the other two send paths ─────────────────────────────────────────────
   // Three platforms, three completely different transports. Twitch is a socket

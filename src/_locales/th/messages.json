@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "กำลังโหลดอีโมต…"
   },
-  "mc_notif_whispered": {
-    "message": "กระซิบ: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "วิสเปอร์จาก $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "วิสเปอร์ถึง $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm จาก $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm ถึง $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "laddar emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "viskade: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "viskning från $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "viskning till $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm från $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm till $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

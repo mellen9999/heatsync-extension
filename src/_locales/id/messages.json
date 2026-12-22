@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "memuat emote…"
   },
-  "mc_notif_whispered": {
-    "message": "whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "whisper dari $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "whisper ke $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm dari $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm ke $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

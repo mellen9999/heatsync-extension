@@ -1,0 +1,124 @@
+/**
+ * A whisper or dm to you is a row in the chat you are looking at, cyan with no fill, never a popup:
+ * "whisper from name: words" coming in, "whisper to name: words" going out (dm for a heatsync one).
+ * The row is drawn by the real buildMessageDiv; where it is raised is read off the real sources.
+ */
+import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { Window } from 'happy-dom'
+import { escapeHtml } from '../src/lib/utils.js'
+import { t } from './en-t.js'
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+const ML = (f) => read(`src/multichat/${f}`)
+function carve(src, head) {
+  const i = src.indexOf(head)
+  if (i < 0) throw new Error(`no ${head}`)
+  return src.slice(i, src.indexOf('\n}\n', i) + 3)
+}
+const run = (code, scope, ret) => new Function(...Object.keys(scope), `${code}\nreturn ${ret}`)(...Object.values(scope))
+
+const doc = new Window().document
+const DM = {
+  type: 'inline-dm',
+  user: 'zed',
+  userId: '7',
+  text: 'psst over here',
+  color: '#ff0000',
+  time: 1700000000000,
+  platform: 'twitch',
+}
+function row(m) {
+  const scope = {
+    document: doc,
+    t,
+    escapeHtml,
+    isMsgUserDropped: () => false,
+    isPlatformHiddenInTab: () => false,
+    timestampsEnabled: false,
+    formatTimeFromTs: () => '3m',
+    streamerHidesWords: () => false,
+    streamerHeldHtml: () => '',
+    hsNameParts: () => ({ cls: '', attrs: '', style: '', inner: 'zed' }),
+    dmBodyHtml: (x) => escapeHtml(x.text),
+    switchTab: () => {},
+  }
+  return run(carve(ML('main-messages.js'), 'function buildMessageDiv('), scope, 'buildMessageDiv')(m, 'live')
+}
+
+describe('the row', () => {
+  test('a whisper that came in reads "whisper from name: words", with no mark, arrow or you', () => {
+    const el = row(DM)
+    expect(el.textContent).toBe('whisper from zed: psst over here')
+    expect(el.querySelector('.hs-whisper-arrow, .hs-whisper-you')).toBeNull()
+    expect(el.querySelector('.hs-whisper-text').textContent).toBe('psst over here')
+  })
+  test('one you sent reads "whisper to name:"; a heatsync one says dm', () => {
+    expect(row({ ...DM, outgoing: true }).textContent).toBe('whisper to zed: psst over here')
+    expect(row({ ...DM, platform: 'heatsync' }).textContent).toBe('dm from zed: psst over here')
+    expect(row({ ...DM, platform: 'heatsync', outgoing: true }).textContent).toBe('dm to zed: psst over here')
+  })
+  test('a line in a group names the group', () => {
+    expect(row({ ...DM, platform: 'heatsync', groupName: 'raid crew' }).textContent).toBe(
+      'dm from zed (raid crew): psst over here',
+    )
+  })
+  test('a click on the row opens the whispers tab, and the row carries who for its menu', () => {
+    const el = row(DM)
+    expect(el.dataset.hsDmWho).toBe('zed')
+    expect(el.dataset.hsDmPlatform).toBe('twitch')
+  })
+  test('the stylesheet: label and words cyan, a link white and underlined, nothing filled', () => {
+    const css = read('src/multichat/styles/02-tab-bar.css')
+    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-word \{ color: var\(--hs-reply\)/)
+    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text \{ color: var\(--hs-reply\)/)
+    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)
+  })
+})
+
+describe('no popup, no switch', () => {
+  test('nothing emits a whisper receipt; the toast type is gone', () => {
+    for (const f of ['whispers.js', 'dm-groups.js', 'notifs.js']) expect(ML(f)).not.toContain('whisper-receipt')
+  })
+  test('an incoming whisper or dm is injected forced, past the inline switch', () => {
+    expect((ML('whispers.js').match(/\{ force: true \}/g) || []).length).toBeGreaterThanOrEqual(3) // twitch in, dm in, your own send
+    expect(ML('dm-groups.js')).toContain('{ force: true }')
+  })
+})
+
+describe('the row menu', () => {
+  const asked = []
+  const scope = {
+    HTMLElement: doc.defaultView.HTMLElement,
+    t,
+    _openWhisperFor: (who, p) => asked.push(['w', who, p]),
+    _openDmFor: (who, p) => asked.push(['dm', who, p]),
+    mcCopyToClipboard: (text) => asked.push(['copy', text]),
+  }
+  const menuOf = (m) => {
+    const el = row(m)
+    doc.body.append(el)
+    const e = { target: el.querySelector('.hs-whisper-text') }
+    return run(carve(ML('dm-delete.js'), 'function dmRowMenu('), scope, 'dmRowMenu')(e)
+  }
+  test('reply answers a whisper with /w and a dm with /dm; copy takes the words', () => {
+    asked.length = 0
+    const w = menuOf(DM)
+    expect(w.items.map((i) => i.act)).toEqual(['reply', 'copy_message'])
+    w.items[0].fn()
+    w.items[1].fn()
+    menuOf({ ...DM, platform: 'heatsync' }).items[0].fn()
+    expect(asked).toEqual([
+      ['w', 'zed', 'twitch'],
+      ['copy', 'psst over here'],
+      ['dm', 'zed', 'heatsync'],
+    ])
+  })
+  test('a row that is not a whisper has no menu here', () => {
+    const plain = doc.createElement('div')
+    plain.innerHTML = '<span class="x">hi</span>'
+    expect(
+      run(carve(ML('dm-delete.js'), 'function dmRowMenu('), scope, 'dmRowMenu')({ target: plain.firstChild }),
+    ).toBeNull()
+  })
+})

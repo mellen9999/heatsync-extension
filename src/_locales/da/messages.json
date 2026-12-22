@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "indlæser emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "whisperede: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "whisper fra $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "whisper til $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm fra $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm til $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "carregando emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "sussurrou: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "sussurro de $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "sussurro para $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm de $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm para $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

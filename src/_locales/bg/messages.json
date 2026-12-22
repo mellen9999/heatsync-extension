@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "зареждам emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "шепот от $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "шепот до $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm от $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm до $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

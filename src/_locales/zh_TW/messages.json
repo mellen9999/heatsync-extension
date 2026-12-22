@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "正在載入表情…"
   },
-  "mc_notif_whispered": {
-    "message": "私語：$SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "來自 $USER$ 的悄悄話",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "發給 $USER$ 的悄悄話",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "來自 $USER$ 的 DM",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "發給 $USER$ 的 DM",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

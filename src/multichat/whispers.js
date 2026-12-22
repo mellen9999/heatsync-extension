@@ -303,18 +303,20 @@ function handleIncomingWhisper(msg) {
     bumpSeen('whispers')
     renderWhispersTab()
   } else {
-    injectInlineNotif('dm', {
-      type: 'inline-dm',
-      user: msg.user,
-      userId: msg.userId,
-      text: msg.text,
-      color: msg.color,
-      time: msg.time,
-      platform: 'twitch',
-    })
-    if (whisperToastEnabled && typeof HsNotifs !== 'undefined') {
-      HsNotifs.emit('whisper-receipt', { user: msg.user, text: msg.text, color: msg.color, platform: 'twitch' })
-    }
+    // a whisper to you is a row in the chat on screen, never a popup; force: past the old inline-dm switch
+    injectInlineNotif(
+      'dm',
+      {
+        type: 'inline-dm',
+        user: msg.user,
+        userId: msg.userId,
+        text: msg.text,
+        color: msg.color,
+        time: msg.time,
+        platform: 'twitch',
+      },
+      { force: true },
+    )
   }
   whisperSaveDebounced()
 }
@@ -505,24 +507,20 @@ function handleIncomingDm(data) {
     bumpSeen('whispers')
     renderWhispersTab()
   } else {
-    injectInlineNotif('dm', {
-      type: 'inline-dm',
-      user: data.from_display_name,
-      userId: data.from_user_id,
-      text: data.content,
-      color: data.from_color || '',
-      time,
-      platform: 'heatsync',
-      ...refs,
-    })
-    if (whisperToastEnabled && typeof HsNotifs !== 'undefined') {
-      HsNotifs.emit('whisper-receipt', {
+    injectInlineNotif(
+      'dm',
+      {
+        type: 'inline-dm',
         user: data.from_display_name,
+        userId: data.from_user_id,
         text: data.content,
         color: data.from_color || '',
+        time,
         platform: 'heatsync',
-      })
-    }
+        ...refs,
+      },
+      { force: true },
+    )
   }
   whisperSaveDebounced()
 }
@@ -766,9 +764,8 @@ async function sendWhisperMessage(key, text, opts = {}) {
   // path's else-branch. Without this a /r from a channel tab
   // stored the message silently and the user couldn't tell anything sent.
   // outgoing:true flips the render to "→ recipient" (see main.js inline-dm).
-  // force: this is a receipt for something YOU just did, not a notification
-  // about someone else — the inline-DM toggle (off by default) silences other
-  // people's whispers, and used to silence your own send with them.
+  // force: shown whatever the inline-dm switch says. A whisper that comes in is forced the same way: there is no
+  // popup and no switch, the row is how one is shown.
   /** @type {Record<string, any>|null} */
   let inlineEcho = null
   if (currentTab === 'whispers') renderWhispersTab()

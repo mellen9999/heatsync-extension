@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "טוען אימוטים…"
   },
-  "mc_notif_whispered": {
-    "message": "whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "לחישה מ-$USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "לחישה אל $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm מ-$USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm אל $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

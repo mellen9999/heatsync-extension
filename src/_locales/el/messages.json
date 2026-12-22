@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "φόρτωση emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "whisper από $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "whisper προς $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm από $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm προς $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

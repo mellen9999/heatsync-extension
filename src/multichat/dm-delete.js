@@ -23,6 +23,33 @@ function dmDeleteMenu(row, e, open = showHsCtxMenu) {
   }
 }
 
+/**
+ * The menu of a whisper or dm row in the chat (e: its contextmenu event): reply puts `/w name ` (or `/dm name `) in
+ * the box on the whispers tab, copy takes the words. Null for any other row, or one with no name.
+ */
+function dmRowMenu(e) {
+  const row = /** @type {Element} */ (e.target).closest('.hs-mc-dm-inline')
+  const who = row instanceof HTMLElement ? row.dataset.hsDmWho : ''
+  if (!who || !(row instanceof HTMLElement)) return null
+  const platform = row.dataset.hsDmPlatform || 'twitch'
+  const words = row.querySelector('.hs-whisper-text')?.textContent?.trim() || ''
+  const items = [
+    {
+      act: 'reply',
+      label: t('mc_input_reply'),
+      fn: () => (platform === 'twitch' ? _openWhisperFor(who, 'twitch') : _openDmFor(who, 'heatsync')),
+    },
+  ]
+  if (words) {
+    items.push({
+      act: 'copy_message',
+      label: t('mc_input_copy_message'),
+      fn: () => mcCopyToClipboard(words, t('mc_input_message_copied')),
+    })
+  }
+  return { header: '', items }
+}
+
 /** take the dm out of the timeline now, ask the site to delete it, put it back if that fails */
 async function deleteOwnDm(id) {
   const at = !id ? -1 : whisperTimeline.findIndex((w) => w.id === id && w.self && w.platform === 'heatsync')

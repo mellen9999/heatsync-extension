@@ -274,21 +274,13 @@ function buildMessageDiv(m, tabId) {
   // Inline DM/whisper notification
   if (m.type === 'inline-dm') {
     const div = document.createElement('div')
-    // A whisper is cyan (--hs-reply, the whisper accent) sent or received, on
-    // every client: the "you → name" / "name → you" pair carries the direction.
-    // Border, label and the big arrow share it.
+    // A whisper is cyan (--hs-reply, the whisper accent) sent or received, on every client: rail, label and
+    // words, no fill. "whisper from name:" / "whisper to name:" carries the direction.
     div.className = `hs-mc-feed-inline hs-mc-dm-inline ${m.outgoing ? 'hs-whisper-out' : 'hs-whisper-in'}${m.failed ? ' hs-whisper-failed' : ''}`
     if (m.sendId) div.dataset.sendId = m.sendId
-    const dirColor = 'var(--hs-reply)'
-    div.style.borderLeftColor = dirColor
+    div.style.borderLeftColor = 'var(--hs-reply)'
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
-    // twitch = whisper, heatsync = native DM — distinct labels so the row
-    // says what it actually is (both used to render [DM], which was wrong)
-    const labelText = m.platform === 'twitch' ? '[whisper]' : '[DM]'
-    const label = `<span style="color:${dirColor};font-size:13px;font-weight:700;margin-right:4px">${labelText}</span>`
-    const wm = platformMark(m.platform)
-    const platBadge = `<span style="color:${escapeHtml(wm.color)};font-size:13px;font-weight:700;margin-right:3px">${escapeHtml(wm.label)}</span>`
     // Heatsync paint (twitch whispers AND native heatsync DMs), then 7TV on
     // twitch ids, then the flat colour the row carries.
     const dm = hsNameParts({
@@ -298,14 +290,18 @@ function buildMessageDiv(m, tabId) {
       colour: m.color,
       login: String(m.user || '').toLowerCase(),
     })
-    // Always render the pair "who → who" (sender → recipient). m.user is the
-    // OTHER party in both directions (recipient on outgoing, sender on
-    // incoming), so the arrow flows away from you on sends, toward you on
-    // receives — the same mental model as a chat client's whisper split.
+    // "whisper from <name>:" coming in, "whisper to <name>:" going out (dm for a heatsync one). m.user is the OTHER
+    // party in both directions. The words go in the label colour, the name stays as drawn, the body is cyan.
     const otherName = `<span class="hs-dm-name${dm.cls ? ` ${dm.cls}` : ''}"${dm.attrs} style="${escapeHtml(dm.style)}">${dm.inner}</span>`
-    const youTok = `<span class="hs-whisper-you">${t('mc_tagcard_you')}</span>`
-    const arrow = `<span class="hs-whisper-arrow" style="color:${dirColor}">→</span>`
-    const dirPair = m.outgoing ? `${youTok}${arrow}${otherName}` : `${otherName}${arrow}${youTok}`
+    const kind = m.platform === 'twitch' ? 'whisper' : 'dm'
+    const [before, after = ''] = t(`mc_inline_${kind}_${m.outgoing ? 'to' : 'from'}`, ['\u0002']).split('\u0002')
+    const word = (w) => (w ? `<span class="hs-whisper-word">${escapeHtml(w)}</span>` : '')
+    // a line in a group names the group after the name
+    const groupTag = m.groupName ? `<span class="hs-whisper-word"> (${escapeHtml(m.groupName)})</span>` : ''
+    const dirPair = `${word(before)}${otherName}${groupTag}${word(after)}`
+    // who it is with and the words, for the row's menu (reply, copy)
+    div.dataset.hsDmWho = String(m.user || '')
+    div.dataset.hsDmPlatform = m.platform === 'twitch' ? 'twitch' : 'heatsync'
     // All values sanitized — safe innerHTML
     // @mentions in the DM body paint like anywhere else a person is named —
     // route through highlightMentionsInHtml (skipMentions=true avoids the
@@ -317,7 +313,7 @@ function buildMessageDiv(m, tabId) {
       ? ` <span class="hs-cmd-mark hs-cmd-fail">${escapeHtml(`✗${m.error ? ` ${m.error}` : ''}`)}</span>`
       : ''
     // streamer mode: who and when stay, the words do not (drawn here, so m._renderedHtml keeps them)
-    div.innerHTML = `${tsSpan}${label}${platBadge}${dirPair}: ${streamerHidesWords() ? streamerHeldHtml() : m._renderedHtml}${failMark}`
+    div.innerHTML = `${tsSpan}${dirPair}<span class="hs-whisper-word">:</span> <span class="hs-whisper-text">${streamerHidesWords() ? streamerHeldHtml() : m._renderedHtml}</span>${failMark}`
     // Clickable rows must obey the universal hover invert like every other
     // control. role="button" isn't an option — the row contains anchors
     // (@mentions), so it'd nest interactive-in-interactive; the data attribute

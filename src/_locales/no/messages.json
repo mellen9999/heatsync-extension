@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "laster emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "hvisking fra $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "hvisking til $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm fra $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm til $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

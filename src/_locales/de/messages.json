@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "lade emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "geflüstert: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "Flüstern von $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "Flüstern an $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "DM von $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "DM an $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

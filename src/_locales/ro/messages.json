@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "se încarcă emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "a șoptit: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "whisper de la $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "whisper către $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm de la $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm către $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

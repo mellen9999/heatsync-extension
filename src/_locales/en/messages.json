@@ -5095,10 +5095,38 @@
   "mc_notif_emotes_loading": {
     "message": "loading emotes…"
   },
-  "mc_notif_whispered": {
-    "message": "whispered: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "whisper from $USER$",
+    "description": "inline row: a whisper that came in; $USER$ is the name, drawn as a name",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "whisper to $USER$",
+    "description": "inline row: a whisper you sent; $USER$ is the name, drawn as a name",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm from $USER$",
+    "description": "inline row: a dm that came in; $USER$ is the name, drawn as a name",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm to $USER$",
+    "description": "inline row: a dm you sent; $USER$ is the name, drawn as a name",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

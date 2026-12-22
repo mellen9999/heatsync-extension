@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "nilo-load ang mga emote…"
   },
-  "mc_notif_whispered": {
-    "message": "nag-whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "whisper mula kay $USER$",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "whisper para kay $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "dm mula kay $USER$",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "dm para kay $USER$",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

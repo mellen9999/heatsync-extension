@@ -519,6 +519,10 @@ mc_hot_live	d9cb6452	6516c0bc
 mc_hot_loading	650fe53e	6536fe85
 mc_hot_none	d874d436	760979e6
 mc_import_from_twitch	8b611dbb	2bf58cab
+mc_inline_dm_from	9595c61f	50f3410f
+mc_inline_dm_to	1316a900	bb2775e2
+mc_inline_whisper_from	b2e6c548	879f8a9f
+mc_inline_whisper_to	c4173987	2fa004ac
 mc_input_add_note	6653ee68	d98eb837
 mc_input_all_kick	5083e34a	eeba4cbc
 mc_input_all_twitch	3ddb253b	e69a0cdb
@@ -1140,7 +1144,6 @@ mc_notif_rt_suffix	7af4ab98	83e097f4
 mc_notif_share	a9c9fc38	4632dd36
 mc_notif_tabs_tag	ed22c181	6d25ff51
 mc_notif_update_available	6d361d5a	2f52b583
-mc_notif_whispered	ab51a799	76d8d6ad
 mc_notif_wt	52939229	10cfb21a
 mc_notifs_share_token_missing	fdef3e09	5bb60586
 mc_ownname_cell	79c12d9d	48298877

@@ -81,6 +81,7 @@ function load({ token = 'tok', tab = 'whispers', answer } = {}) {
     noteSeenEvent: (...a) => calls.push(['seen', ...a]),
     bumpSeen: (...a) => calls.push(['bump', ...a]),
     dmRowRefs: () => null,
+    injectInlineNotif: (...a) => calls.push(['inline', ...a]),
     handleIncomingDm: (d) => calls.push(['incoming', d.id]),
     hsDmSendId: () => 'send-1',
     hsDmPending: new Map(),
@@ -193,12 +194,22 @@ describe('a live line', () => {
     expect(a.calls.map((c) => c[0])).toContain('render')
     expect(a.calls.map((c) => c[0])).not.toContain('incoming')
   })
-  test('off the tab: a toast names the sender and the group, the dot is lit', async () => {
+  test('off the tab: an inline row names the sender and the group, no popup, the dot is lit', async () => {
     const a = load({ tab: 'feed' })
     await a.dmGroupsLoad()
     a.calls.length = 0
     a.dmGroupRoute(frame())
-    expect(a.calls.find((c) => c[0] === 'toast')[2]).toMatchObject({ user: 'Bob (raid crew)', text: 'hello' })
+    expect(a.calls.map((c) => c[0])).not.toContain('toast')
+    const row = a.calls.find((c) => c[0] === 'inline')
+    expect(row[1]).toBe('dm')
+    expect(row[2]).toMatchObject({
+      type: 'inline-dm',
+      user: 'Bob',
+      groupName: 'raid crew',
+      text: 'hello',
+      platform: 'heatsync',
+    })
+    expect(row[3]).toEqual({ force: true }) // past the old inline switch: a line addressed to you is always shown
     expect(a.calls.map((c) => c[0])).toContain('seen')
   })
   test('a known 1:1 thread is left to the 1:1 path', async () => {

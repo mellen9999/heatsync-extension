@@ -288,13 +288,22 @@ function dmGroupLine(data, th, unlisted = false) {
   if (currentTab === 'whispers') {
     bumpSeen('whispers')
     renderWhispersTab()
-  } else if (whisperToastEnabled && typeof HsNotifs !== 'undefined') {
-    HsNotifs.emit('whisper-receipt', {
-      user: `${row.user} (${th.name})`,
-      text: row.text,
-      color: row.color,
-      platform: 'heatsync',
-    })
+  } else {
+    // a line addressed to you is a row in the chat on screen, never a popup (force: past the old inline-dm switch)
+    injectInlineNotif(
+      'dm',
+      {
+        type: 'inline-dm',
+        user: row.user,
+        userId: data.from_user_id,
+        text: row.text,
+        color: row.color,
+        time: row.time,
+        platform: 'heatsync',
+        groupName: th.name,
+      },
+      { force: true },
+    )
   }
   whisperSaveDebounced()
 }

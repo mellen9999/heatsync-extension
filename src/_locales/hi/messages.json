@@ -5077,10 +5077,34 @@
   "mc_notif_emotes_loading": {
     "message": "emotes लोड हो रहे हैं…"
   },
-  "mc_notif_whispered": {
-    "message": "whisper: $SNIPPET$",
+  "mc_inline_whisper_from": {
+    "message": "$USER$ का व्हिस्पर",
     "placeholders": {
-      "snippet": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_whisper_to": {
+    "message": "$USER$ को व्हिस्पर",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_from": {
+    "message": "$USER$ का dm",
+    "placeholders": {
+      "user": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_inline_dm_to": {
+    "message": "$USER$ को dm",
+    "placeholders": {
+      "user": {
         "content": "$1"
       }
     }

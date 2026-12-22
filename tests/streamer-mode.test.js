@@ -356,21 +356,6 @@ describe('5 · whisper and dm words are held, who and when stay', () => {
     expect(shown).toContain('second')
     w.stop()
   })
-  test('the whisper toast names who, never the words, and off it says them', () => {
-    const w = world({ [KEY]: true })
-    const src = ML('notifs.js')
-    const i = src.indexOf("registerType('whisper-receipt'")
-    const block = src.slice(i, src.indexOf('\n  })\n', i) + 6)
-    const types = {}
-    run(block, { ...w, ...w.env, registerType: (k, v) => (types[k] = v), document: w.doc, switchTab() {} }, 'null')
-    const draw = (data) => types['whisper-receipt'].render({ data }).textContent
-    expect(draw({ user: 'zed', text: SECRET })).not.toContain(SECRET)
-    expect(draw({ user: 'zed', text: SECRET })).toContain('zed')
-    expect(draw({ user: 'zed', text: SECRET, _count: 3 })).toContain('×3')
-    w.prefs[KEY] = false
-    expect(draw({ user: 'zed', text: SECRET })).toContain(SECRET)
-    w.stop()
-  })
 })
 
 describe('6 · popups and the title', () => {
@@ -574,7 +559,6 @@ describe('9 · nothing is lost while it is on', () => {
     const timeline = []
     const seen = []
     const inline = []
-    const toasts = []
     const fn = run(
       `${carve(ML('whispers.js'), 'function handleIncomingDm(')}`,
       {
@@ -592,8 +576,6 @@ describe('9 · nothing is lost while it is on', () => {
         bumpSeen() {},
         renderWhispersTab() {},
         injectInlineNotif: (_kind, msg) => inline.push(msg),
-        whisperToastEnabled: true,
-        HsNotifs: { emit: (_k, d) => toasts.push(d) },
         whisperSaveDebounced() {},
       },
       'handleIncomingDm',
@@ -602,7 +584,6 @@ describe('9 · nothing is lost while it is on', () => {
     expect(timeline.map((m) => m.text)).toEqual([SECRET])
     expect(seen).toHaveLength(1)
     expect(inline[0].text).toBe(SECRET)
-    expect(toasts[0].text).toBe(SECRET)
     w.stop()
   })
   test('the panel only reads streamer mode at draw time: no surface edits a stored message', () => {

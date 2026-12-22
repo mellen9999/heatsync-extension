@@ -2417,7 +2417,7 @@ function initInput() {
         // a followed channel's went-live / switched / offline line: "hide events from <channel>" (follow-event-hide.js)
         const evtHide = followEventHideMenu(/** @type {Element} */ (e.target).closest('.hs-mc-stream-event'))
         if (evtHide && !userEl && followEventHideOpen(e, evtHide)) return
-        if (!userEl && !feedDiv && !msg) return
+        if (!userEl && !feedDiv && !msg && !e.target.closest('.hs-mc-dm-inline')) return // a whisper row has dmRowMenu
         // Composer mention chips are editable text, not an author reference —
         // right-clicking one keeps the native menu (cut/copy), never the
         // follow/block user menu (which would target yourself when you @self).
@@ -2431,7 +2431,7 @@ function initInput() {
         )
           return
         // a failed-send row has no author: its own menu, one item, sends the line to the leg that missed
-        const sendMark = msg && !userEl && !feedDiv ? sendMarkMenu(msg) || dmDeleteMenu(msg, e) : null
+        const sendMark = !userEl && !feedDiv ? (msg ? sendMarkMenu(msg) || dmDeleteMenu(msg, e) : dmRowMenu(e)) : null
         if (sendMark) {
           e.preventDefault()
           e.stopPropagation()

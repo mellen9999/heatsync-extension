@@ -521,6 +521,10 @@
     .hs-mc-dm-inline {
       border-left-color: var(--hs-mention);
     }
+    /* a whisper or dm row: the words and the label cyan, no fill; a link in them white and underlined */
+    .hs-mc-dm-inline .hs-whisper-word { color: var(--hs-reply); font-weight: 700; }
+    .hs-mc-dm-inline .hs-whisper-text { color: var(--hs-reply); }
+    .hs-mc-dm-inline .hs-whisper-text a { color: var(--hs-fg); text-decoration: underline; }
     /* Slash-command receipt — the command as typed, pending, then a mark.
        Muted by default; a failed command dims + strikes the command text
        itself (same treatment as a failed whisper) so a glance at the tab

@@ -178,7 +178,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: bun audit (high and critical fail)
-        run: bun audit --audit-level=high
+        run: scripts/audit-high.sh
 
       # config: .gitleaks.toml. a scheduled run scans every commit.
       - name: gitleaks

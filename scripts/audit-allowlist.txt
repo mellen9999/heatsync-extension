@@ -1,0 +1,21 @@
+# Accepted `bun audit` advisories.
+#
+# Read by scripts/audit-ignore-args.ts, which scripts/audit-high.sh (ci jobs
+# `static` and nightly `supply-chain`) turns into `bun audit --ignore`.
+#
+# One advisory per line:   <GHSA id>  <expires YYYY-MM-DD>  <why it is safe to wait>
+#
+# Rules, enforced by the script (a broken line fails the job, it never skips):
+#  - the id must be a GHSA id, never a package name (that would hide every
+#    future advisory on the package).
+#  - the expiry is mandatory and at most 180 days out. When it passes the
+#    entry stops working and the advisory fails the job again.
+#  - the reason is mandatory (3+ words). Say WHY waiting is safe.
+#  - prefer fixing: `bun audit fix` first. This list is for advisories with no
+#    published fix in range, or a fix that needs a major nothing upstream takes yet.
+
+# domutils removeSubsets cpu use. only path: web-ext > addons-linter > cheerio
+# 1.2.0 (latest) > domutils ^3. fixed only in 4.1.0 (esm, domhandler 6); forcing
+# it breaks web-ext lint (cheerio-select throws). dev tool, never shipped, only
+# parses our own build. re-check when cheerio takes domutils 4.
+GHSA-42h4-gpjh-8xhf  2027-03-22  dev-only web-ext linter, parses our own build, no fix cheerio can take yet

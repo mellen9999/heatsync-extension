@@ -71,7 +71,9 @@ describe('the notifiers wait on every job', () => {
   test('ci and the nightly both audit dependencies and scan for secrets', () => {
     for (const file of ['workflows/ci.yml', 'workflows/nightly-heap.yml']) {
       const text = read(file)
-      expect(text, file).toContain('bun audit --audit-level=high')
+      // the wrapper adds the dated accepted advisories (scripts/audit-allowlist.txt)
+      expect(text, file).toContain('run: scripts/audit-high.sh')
+      expect(text, `${file} runs a bare bun audit that skips the allowlist`).not.toMatch(/run: bun audit/)
       expect(text, file).toMatch(/gitleaks\/gitleaks-action@[0-9a-f]{40}/)
     }
   })

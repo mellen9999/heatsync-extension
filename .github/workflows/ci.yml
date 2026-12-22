@@ -382,10 +382,11 @@ jobs:
       - name: install dependencies
         run: bun install --frozen-lockfile
 
-      # exits non-zero on any advisory at or above the level; lower ones are
-      # listed by the nightly and left for a human
+      # exits non-zero on any advisory at or above the level, minus the dated
+      # accepted ones in scripts/audit-allowlist.txt; lower ones are listed by
+      # the nightly and left for a human
       - name: bun audit (high and critical fail)
-        run: bun audit --audit-level=high
+        run: scripts/audit-high.sh
 
       # config: .gitleaks.toml (public values and fixtures are allowlisted there,
       # each with the reason). on a push it scans the pushed commits only.

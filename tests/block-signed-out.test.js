@@ -18,6 +18,7 @@ function harness(resp, card = null) {
   const calls = { local: [], toasts: [], sent: [], order: [] }
   const fn = new Function(
     'apiFetch',
+    'hsLocalFollowMode',
     '_toggleMcBlock',
     'showToast',
     'safeSendMessage',
@@ -29,6 +30,7 @@ function harness(resp, card = null) {
     `${BODY}\nreturn pcToggleBlock`,
   )(
     async () => resp,
+    () => false, // signed in as far as this card knows: the server's own 401 is what the test hands it
     async (u, p) => {
       calls.local.push([u, p])
       calls.order.push('block set')

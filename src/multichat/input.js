@@ -2536,8 +2536,8 @@ async function hsBlockFromMenu(username, platform) {
   const id = p?.id || p?.userId
   // Registered → real account-level block (persists, auto-unfollows). Otherwise
   // fall back to a local session hide so block still works on non-heatsync users.
-  if (id) pcToggleBlock(id, username, !!(p.relationship?.youBlock || p.relationship?.isBlocked), platform)
-  else _toggleMcBlock(username, platform)
+  if (id) await pcToggleBlock(id, username, !!(p.relationship?.youBlock || p.relationship?.isBlocked), platform)
+  else await _toggleMcBlock(username, platform)
 }
 
 // Build the universal action menu. follow=1, block=2 always lead; whisper/

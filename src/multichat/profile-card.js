@@ -1658,11 +1658,12 @@ async function pcToggleBlock(profileId, username, currentlyBlocked, platform = a
   )
   try {
     const path = `/api/user/block/${encodeURIComponent(profileId)}`
-    const resp = targetBlocked
-      ? await apiFetch(path + pcKickNameHint(profileId, username), { method: 'POST', auth: true, body: {} })
-      : await apiFetch(`${path}?sync_twitch=0`, { method: 'DELETE', auth: true })
-    // signed out: no account to keep the block on, so it stays in this browser,
-    // like a chatter who isn't on heatsync (the mute works the same way)
+    // signed out: nothing is sent, the block stays in this browser (a mute works the same way)
+    const resp = hsLocalFollowMode()
+      ? { status: 401 }
+      : targetBlocked
+        ? await apiFetch(path + pcKickNameHint(profileId, username), { method: 'POST', auth: true, body: {} })
+        : await apiFetch(`${path}?sync_twitch=0`, { method: 'DELETE', auth: true })
     if (resp?.status === 401 && typeof _toggleMcBlock === 'function') {
       // no account, so no account block either way; the card is drawn once the
       // block set has changed, which is where its block word now comes from

@@ -14,15 +14,28 @@ permissions:
   contents: read
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
+  # One serial job ran 34 minutes (render 19, emotes 8, the rest 7). It is now a build per
+  # browser, handed on as artifacts, and the checks that only read a build run beside each
+  # other. Every step that ran before still runs, in one of these jobs; `build-and-test`
+  # at the bottom is the gate over all of them and keeps the name the run was known by.
+  #
+  #   build-chrome  build-firefox  test  static        (no needs: start at once)
+  #        |             |
+  #        +-- bundle-budget, smoke           (both builds)
+  #        +-- render 1/4 .. 4/4, emotes     (the chrome build)
 
+  # The release-sized chrome build. build.js runs the bun suite as its pre-build gate and the
+  # build checks (settings, parity, dynamic code) before it bundles anything.
+  build-chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # The contract tests (ws-contract, paint-compiler-parity, site-copy-parity)
       # read the private site repo, which has to sit beside this checkout. They
       # no longer skip anywhere: no key, no run, and the step says how to add it.
+      # build.js runs the whole bun suite as its pre-build gate, so a build job needs it too.
       - uses: ./.github/actions/site
         with:
           ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
@@ -37,16 +50,9 @@ jobs:
         # release.yml; keep the two in sync.
         run: bun install --frozen-lockfile
 
-      # --minify is the release-sized build; the budget step below measures it.
+      # --minify is the release-sized build; the budget step measures it.
       - name: build
         run: bun run build.js --minify
-
-      # Per-file + total bytes against scripts/bundle-budgets.json. Needs the
-      # firefox build too.
-      - name: bundle size budget
-        run: |
-          bun run build.js firefox --minify
-          bun scripts/check-bundle-budget.ts
 
       # The bundles are gitignored build output; what chrome/ still tracks
       # (manifest.json, _locales) is generated from src/manifests and
@@ -55,12 +61,124 @@ jobs:
       - name: tracked outputs under chrome/ match this build
         run: git diff --exit-code --stat -- chrome/
 
+      - name: hand the build on
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-chrome
+          path: dist/chrome
+          if-no-files-found: error
+          retention-days: 1
+
+  build-firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # The contract tests (ws-contract, paint-compiler-parity, site-copy-parity)
+      # read the private site repo, which has to sit beside this checkout. They
+      # no longer skip anywhere: no key, no run, and the step says how to add it.
+      # build.js runs the whole bun suite as its pre-build gate, so a build job needs it too.
+      - uses: ./.github/actions/site
+        with:
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
+        # fail the build loudly, not silently resolve to un-pinned deps. Matches
+        # release.yml; keep the two in sync.
+        run: bun install --frozen-lockfile
+
+      - name: build
+        run: bun run build.js firefox --minify
+
+      - name: tracked outputs under chrome/ match this build
+        run: git diff --exit-code --stat -- chrome/
+
+      - name: hand the build on
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-firefox
+          path: dist/firefox
+          if-no-files-found: error
+          retention-days: 1
+
+  # Per-file + total bytes against scripts/bundle-budgets.json. Needs both builds.
+  bundle-budget:
+    needs: [build-chrome, build-firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-chrome
+          path: dist/chrome
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-firefox
+          path: dist/firefox
+      - name: bundle size budget
+        run: bun scripts/check-bundle-budget.ts
+
+  # The bun suite and its coverage floor. Reads source only: build.test.js skips unless build.js
+  # sets HS_VERIFY_DIST, so this needs no build.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # The contract tests (ws-contract, paint-compiler-parity, site-copy-parity)
+      # read the private site repo, which has to sit beside this checkout. They
+      # no longer skip anywhere: no key, no run, and the step says how to add it.
+      # build.js runs the whole bun suite as its pre-build gate, so a build job needs it too.
+      - uses: ./.github/actions/site
+        with:
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
+        # fail the build loudly, not silently resolve to un-pinned deps. Matches
+        # release.yml; keep the two in sync.
+        run: bun install --frozen-lockfile
+
       - name: test
         run: bun test --coverage --coverage-reporter=lcov
 
       # Whole-suite line + function coverage only rises (scripts/coverage-floor.ts).
       - name: coverage floor
         run: bun scripts/coverage-floor.ts
+
+  # Lint and types over source: nothing here reads a build.
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
+        # fail the build loudly, not silently resolve to un-pinned deps. Matches
+        # release.yml; keep the two in sync.
+        run: bun install --frozen-lockfile
 
       - name: lint
         run: bunx @biomejs/biome check src/ tests/ build.js
@@ -74,25 +192,50 @@ jobs:
       - name: typecheck
         run: bun run typecheck
 
-      # The root typecheck has checkJs:false and leaves out src/content/ and
-      # src/multichat/ — about 95% of the product. This one checks the BUILT
-      # output (the concatenation is what actually has to resolve) and holds
-      # the crash-class errors at zero. `build` above already produced
-      # dist/chrome, so this only runs tsc.
       # checkJs over all of src/ (multichat included), counted per dir against
       # scripts/checkjs-baseline.json. The count only falls; lower the file when it does.
       - name: checkJs error ratchet
         run: node scripts/check-checkjs-ratchet.mjs
 
-      - name: Built-extension crash-class typecheck
-        run: node scripts/type-signal.mjs
-
       - name: check version sync
         run: bun tests/check-versions.js
 
-      # Load the built extension in a real browser and prove it starts: a
-      # bundle that throws on evaluation, a manifest the browser rejects, a
-      # service worker that dies on registration — nothing above sees those.
+  # Load the built extension in a real browser and prove it starts: a
+  # bundle that throws on evaluation, a manifest the browser rejects, a
+  # service worker that dies on registration — nothing else sees those.
+  smoke:
+    needs: [build-chrome, build-firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
+        # fail the build loudly, not silently resolve to un-pinned deps. Matches
+        # release.yml; keep the two in sync.
+        run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-chrome
+          path: dist/chrome
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-firefox
+          path: dist/firefox
+
+      # The root typecheck has checkJs:false and leaves out src/content/ and
+      # src/multichat/ — about 95% of the product. This one checks the BUILT
+      # output (the concatenation is what actually has to resolve) and holds
+      # the crash-class errors at zero. It only runs tsc over dist/chrome.
+      - name: Built-extension crash-class typecheck
+        run: node scripts/type-signal.mjs
+
       # Branded google-chrome ignores --load-extension (since chrome 137), so the
       # MV3 service worker never starts and every launch times out waiting for
       # it (first nightly, 2026-10-14). Playwright's own chromium still honours
@@ -108,24 +251,85 @@ jobs:
       # The firefox build is its own artifact (MV2 manifest, background page,
       # firefox's CSP, world: MAIN content scripts) and the chromium smoke above
       # never loads it. Headless firefox + geckodriver, both preinstalled on
-      # ubuntu-latest, so no install step. dist/firefox comes from the budget
-      # step's build; the script says so if it is missing.
+      # ubuntu-latest, so no install step.
       - name: smoke (built extension boots in firefox)
         timeout-minutes: 3
         run: bun scripts/smoke-firefox.ts
 
-      # The real-browser render suite (mock irc, all three platforms, picker,
-      # composer, per-site off switch). Off CI it sat red for six days while
-      # three fixtures drifted from deliberate product changes — nobody ran it.
+  # The real-browser render suite (mock irc, all three platforms, picker,
+  # composer, per-site off switch). Off CI it sat red for six days while
+  # three fixtures drifted from deliberate product changes — nobody ran it.
+  # Four shards: unit k of the suite runs in shard (k mod 4) + 1 (a unit is a section, or the eight that share
+  # one browser context and have to stay together), so every section is in exactly one (scripts/render/shard.ts, tests/render-shards-run-every-section-once.test.js).
+  # fail-fast off: a red shard must not hide what its siblings found.
+  render:
+    name: render ${{ matrix.shard }}/4
+    needs: build-chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
+        # fail the build loudly, not silently resolve to un-pinned deps. Matches
+        # release.yml; keep the two in sync.
+        run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-chrome
+          path: dist/chrome
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
       - name: render (overlay geometry + behaviour in a real browser)
-        timeout-minutes: 30
+        timeout-minutes: 25
+        env:
+          RENDER_SHARD: ${{ matrix.shard }}/4
         run: bun scripts/render-extension.ts
 
-      # Same-name emote collisions (heatsync vs 7tv vs bttv vs ffz, overlay and
-      # native twitch + kick chat) against stand-in pages, then favorites (pin,
-      # unpin, the picker's section, Tab), big opt-in lines, the one shared
-      # animation clock (the desync guard) and tab cycling in the same browser. `bun run
-      # test:emotes` locally; off CI these were the browser suites nobody ran.
+  # Same-name emote collisions (heatsync vs 7tv vs bttv vs ffz, overlay and
+  # native twitch + kick chat) against stand-in pages, then favorites (pin,
+  # unpin, the picker's section, Tab), big opt-in lines, the one shared
+  # animation clock (the desync guard) and tab cycling in the same browser. `bun run
+  # test:emotes` locally; off CI these were the browser suites nobody ran.
+  emotes:
+    needs: build-chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
+        # fail the build loudly, not silently resolve to un-pinned deps. Matches
+        # release.yml; keep the two in sync.
+        run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-chrome
+          path: dist/chrome
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
       - name: emote collisions + favorites (overlay, native twitch, native kick)
         timeout-minutes: 15
         run: |
@@ -140,6 +344,23 @@ jobs:
           bun scripts/render-tab-cycle-kick.ts
           bun scripts/render-tab-slow.ts
           bun scripts/render-ctx-reload.ts
+
+  # The one job that says whether the build-and-test checks passed, and the name the run
+  # always had. Red when any of them is red, cancelled or never ran.
+  build-and-test:
+    needs: [build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: every check was green
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error::a check finished $r — see its job"; exit 1; }
+          done
 
   # Dependencies with a known high/critical advisory, and secrets in the commits
   # a push brings. The nightly runs the same two over the whole history.
@@ -179,7 +400,7 @@ jobs:
   notify-failure:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [build-and-test, supply-chain]
+    needs: [build-and-test, build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes, supply-chain]
     # A PR check is attended work — its author is looking at the red tick — so
     # the only run worth ringing a phone about is a merge that broke main.
     #

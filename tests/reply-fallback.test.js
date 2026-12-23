@@ -66,6 +66,7 @@ function rig(o = {}) {
     trackSentMessage: () => {},
     hsNewSendId: () => 'send-1',
     hsTagTwitchSend: () => {},
+    hsPendingRefsSend: () => {},
     lawShip: (text) => ({ wire: { kick: text }, refs: undefined, used: [], chosen: [] }),
     lawNoteSent: () => {},
     lawStored: (refs) => refs,

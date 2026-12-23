@@ -178,7 +178,8 @@ function hsTagTwitchSend(text, channel, sendId, refs) {
 // could land first and draw the room's emote, then the pick (the plain copy, then the christmas one). The server
 // validates them against the text, publishes them keyed by our login + the text's hash and stores nothing. Nothing
 // to say for a line with no picks, and a failed send leaves nothing behind but a few seconds in a viewer's memory.
-function hsPendingRefsSend(text, channel, refs) {
+function hsPendingRefsSend(text, channel, shippedRefs) {
+  const refs = shippedRefs ? lawStored(shippedRefs) : undefined
   if (!text || !channel || !refs) return
   safeSendMessage({
     type: 'ws_send',

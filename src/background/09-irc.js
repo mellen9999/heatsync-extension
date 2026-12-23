@@ -1131,7 +1131,7 @@ const bgPendingPicks = new Map()
 const BG_PENDING_MAX = 200
 const BG_PENDING_TTL_MS = 30_000
 
-/** FNV-1a over the text's UTF-16 units with its length: `${length}.${base 36}` (shared/pending-refs-key.ts, the same vectors) */
+// FNV-1a over the UTF-16 units of the text, joined to its length: length, a dot, the hash in base 36 (shared/pending-refs-key.ts, the same vectors)
 function bgPendingTextKey(text) {
   let h = 0x811c9dc5
   for (let i = 0; i < text.length; i++) {
@@ -1141,14 +1141,14 @@ function bgPendingTextKey(text) {
   return `${text.length}.${(h >>> 0).toString(36)}`
 }
 
-/** the keys a line's text may have been filed under: as it reads, and as typed (twitch puts "@parent " before a reply) */
+// the keys the text of a line may have been filed under: as it reads, and as typed (twitch puts the parent name before a reply)
 function bgPendingKeysOf(text) {
   const t = typeof text === 'string' ? text : ''
-  const body = /^@\S+ (.*)$/s.exec(t)?.[1]
-  return body === undefined ? [bgPendingTextKey(t)] : [bgPendingTextKey(t), bgPendingTextKey(body)]
+  const sp = t.charCodeAt(0) === 64 ? t.indexOf(' ') : -1
+  return sp > 1 ? [bgPendingTextKey(t), bgPendingTextKey(t.slice(sp + 1))] : [bgPendingTextKey(t)]
 }
 
-/** the pick filed ahead for this very line (room + login + text), or null */
+// the pick filed ahead for this very line (room + login + text), or null
 function bgPendingPickFor(channel, login, text) {
   if (!bgPendingPicks.size || !login) return null
   const now = Date.now()

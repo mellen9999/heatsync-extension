@@ -121,6 +121,7 @@ function rig({
       return () => `send-${++n}`
     })(),
     hsTagTwitchSend: (text, _ch, sendId) => tagged.push([text, sendId]),
+    hsPendingRefsSend: () => {},
     hsSentHistoryRecord: () => {},
     replyState: null,
     clearReplyState: () => {},

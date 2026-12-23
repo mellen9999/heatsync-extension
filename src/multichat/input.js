@@ -9139,7 +9139,7 @@ async function sendMessage(retry) {
     const kickPromise = sendKickMessage(slug, kickWire, kickReply, _sendId, restText)
     const twitchPromise = sendToTwitch
       ? getTwitchAuthTokenAsync().then(async ({ token: tok, username: twitchNick }) => {
-          hsPendingRefsSend(restText, twitchName, lawStored(shipped.refs))
+          hsPendingRefsSend(restText, twitchName, shipped.refs)
           const r = await sendIrcMessage(twitchName, twitchWire, tok, twitchReplyId, twitchNick)
           if (r === true) hsTagTwitchSend(restText, twitchName, _sendId, lawStored(shipped.refs))
           return r
@@ -9324,7 +9324,7 @@ async function sendMessage(retry) {
 
   const wsState = authState.ws ? ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'][authState.ws.readyState] : 'null'
   log(`IRC SEND → #${targetChannel} ws=${wsState} ready=${authState.ready} queue=${authState.sendQueue.length}`)
-  hsPendingRefsSend(restText, targetChannel, lawStored(shipped.refs))
+  hsPendingRefsSend(restText, targetChannel, shipped.refs)
   sendIrcMessage(targetChannel, twitchWire, token, twitchReplyId, twitchNick)
     .then((result) => {
       if (handOff(result)) return
@@ -9380,7 +9380,7 @@ function sendRestLegs(
     if (l.platform === 'twitch') {
       getTwitchAuthTokenAsync()
         .then(async ({ token, username }) => {
-          if (token) hsPendingRefsSend(restText, l.channel, lawStored(shipped.refs))
+          if (token) hsPendingRefsSend(restText, l.channel, shipped.refs)
           const r = token ? await sendIrcMessage(l.channel, twitchWire, token, twitchReplyId, username) : 'auth_failed'
           if (r === true) hsTagTwitchSend(restText, l.channel, sendId, lawStored(shipped.refs))
           else failed(l, r)

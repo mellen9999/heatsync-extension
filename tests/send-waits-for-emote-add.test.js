@@ -90,6 +90,7 @@ function rig(autoAdds) {
     trackSentMessage: () => {},
     hsNewSendId: () => 'send-1',
     hsTagTwitchSend: () => {},
+    hsPendingRefsSend: () => {},
     lawShip: (text) => ({ wire: { kick: text }, refs: undefined }),
     lawNoteSent: () => {},
     lawStored: (refs) => refs,

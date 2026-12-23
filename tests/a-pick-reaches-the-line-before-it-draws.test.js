@@ -157,8 +157,12 @@ describe('the sender files it before the write', () => {
     const sent = []
     const { hsPendingRefsSend } = new Function(
       'safeSendMessage',
+      'lawStored',
       `${fn('hsPendingRefsSend', ORIGINS)}\nreturn { hsPendingRefsSend }`,
-    )((m) => sent.push(m))
+    )(
+      (m) => sent.push(m),
+      (r) => r, // the composer's lawStored: the refs as filed
+    )
     hsPendingRefsSend('hi YEPPERS', 'NL_Kripp', { YEPPERS: { p: '7tv', id: XMAS } })
     hsPendingRefsSend('hi', 'nl_kripp', undefined)
     expect(sent).toEqual([

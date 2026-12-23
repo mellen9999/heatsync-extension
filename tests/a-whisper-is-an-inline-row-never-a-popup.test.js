@@ -72,7 +72,9 @@ describe('the row', () => {
     const css = read('src/multichat/styles/02-tab-bar.css')
     expect(css).toMatch(/\.hs-mc-feed-inline\.hs-mc-dm-inline \{ border-left: 0; \}/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-word \{ color: var\(--hs-reply\)/)
-    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-dir \{ color: var\(--hs-reply\); font-weight: 700; font-size: 1\.15em/)
+    expect(css).toMatch(
+      /\.hs-mc-dm-inline \.hs-whisper-dir \{ color: var\(--hs-reply\); font-weight: 700; font-size: 1\.15em/,
+    )
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text \{ color: var\(--hs-reply\)/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)
   })

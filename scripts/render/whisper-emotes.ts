@@ -103,6 +103,15 @@ export async function whisperEmotesCheck() {
     await p.evaluate(() => (document.querySelector('.hs-mc-tab[data-tab="whispers"]') as HTMLElement)?.click())
     await p.waitForSelector('#hs-mc-messages .hs-whisper-arrow', { timeout: 15_000 })
 
+    // 12-23 (mellen): "always cyan on everything" — a whisper's words are cyan in this tab too, in and out
+    const wordColours = await p.evaluate(() =>
+      [...document.querySelectorAll('#hs-mc-messages .hs-whisper-msg .hs-whisper-words')].map((e) => getComputedStyle(e).color),
+    )
+    if (wordColours.length < 5 || wordColours.some((c) => c !== 'rgb(0, 255, 255)'))
+      fail(`every whisper's words should be cyan in the whispers tab, read ${JSON.stringify(wordColours)}`)
+    ok("every whisper's words are cyan in the whispers tab, yours and theirs")
+    if (process.env.SHOT) await p.locator('#hs-mc-messages').screenshot({ path: `${process.env.SHOT}/whisper-tab-ext.png` })
+
     const rowOf = (words: string) => p.locator('#hs-mc-messages > *', { hasText: words.split(' ')[0] })
     const imgs = (words: string) => rowOf(words).locator('img.hs-mc-emote').count()
     const settle = async (words: string, n: number) =>

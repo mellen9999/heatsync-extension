@@ -341,6 +341,9 @@
     .hs-mc-dm-inline.hs-whisper-failed { text-decoration: line-through; }
     .hs-mc-dm-inline.hs-whisper-failed .hs-cmd-mark { text-decoration: none; }
     .hs-whisper-msg.hs-whisper-in { border-left: 3px solid var(--hs-reply); }
+    /* a whisper's words are cyan in the whispers tab too, both ways, like the inline row; a link in them white and underlined */
+    .hs-whisper-msg .hs-whisper-words { color: var(--hs-reply); }
+    .hs-whisper-msg .hs-whisper-words a { color: var(--hs-fg); text-decoration: underline; }
     /* the whispers tab's arrow: the solid U+25BA pointer, bold, one line tall (the thin → needed a 24px box to read) */
     .hs-whisper-arrow {
       font-weight: 700;

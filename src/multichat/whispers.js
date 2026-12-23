@@ -1087,7 +1087,7 @@ function renderWhispersTab() {
     const replyBtn = `<button class="hs-mc-reply-btn hs-whisper-reply" data-wkey="${escapeHtml(m.key)}" title="${escapeHtml(t('mc_misc_reply_to', [them]))}">↩︎</button>`
     const dirColor = m.self ? 'var(--hs-brand)' : 'var(--hs-reply)'
     const arrow = `<span class="hs-whisper-arrow" style="color:${dirColor}">\u25BA</span>`
-    div.innerHTML = `${tsHtml}<span style="color:${wmark.color};font-size:13px;font-weight:700">${wmark.label}</span> ${senderLink}${arrow}${recipientLink}: ${whisperBody}${statusHtml}${replyBtn}`
+    div.innerHTML = `${tsHtml}<span style="color:${wmark.color};font-size:13px;font-weight:700">${wmark.label}</span> ${senderLink}${arrow}${recipientLink}: <span class="hs-whisper-words">${whisperBody}</span>${statusHtml}${replyBtn}`
     frag.appendChild(div)
   }
 

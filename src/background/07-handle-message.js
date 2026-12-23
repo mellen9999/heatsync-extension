@@ -819,6 +819,7 @@ async function handleMessage(message, sender, sendResponse) {
       'ui-state:sync',
       'twitch:chat:relay',
       'chat:origin_tag',
+      'chat:pending_refs',
     ]
     if (message.data && allowedWsTypes.includes(message.data.type)) {
       // Track multichat-added channel joins so we can replay on WS reconnect

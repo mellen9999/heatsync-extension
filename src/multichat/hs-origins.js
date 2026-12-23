@@ -174,6 +174,18 @@ function hsTagTwitchSend(text, channel, sendId, refs) {
   })
 }
 
+// A line's picks, told to the room BEFORE the write: the tag above comes after the send, so a viewer's copy of the line
+// could land first and draw the room's emote, then the pick (the plain copy, then the christmas one). The server
+// validates them against the text, publishes them keyed by our login + the text's hash and stores nothing. Nothing
+// to say for a line with no picks, and a failed send leaves nothing behind but a few seconds in a viewer's memory.
+function hsPendingRefsSend(text, channel, refs) {
+  if (!text || !channel || !refs) return
+  safeSendMessage({
+    type: 'ws_send',
+    data: { type: 'chat:pending_refs', text, channel: String(channel).toLowerCase(), refs },
+  })
+}
+
 // Kick and youtube are sent browser → platform, also unseen by the server, and twitch's server witness
 // needs the send's tag to arrive first. Their own echo carries the real message id: record it (the same
 // POST the site makes). Callers pass only an echo that is provably ours; once per message id.
@@ -346,6 +358,7 @@ export {
   hsOriginRepaint,
   hsOriginStamp,
   hsOriginsReseed,
+  hsPendingRefsSend,
   hsReleaseHeld,
   hsTagTwitchSend,
   hsWitnessOwnEcho,

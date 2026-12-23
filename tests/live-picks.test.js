@@ -31,7 +31,8 @@ function bg() {
     'bgIrcPersistChannel',
     'bgIrcSafeChannel',
     `const bgPicksHeld = new Map(); const BG_PICKS_HELD_MAX = 300
-${CW_LIB}\n${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptPicks')}\n${fn('bgIrcHeldPick')}\n${fn('bgIrcLivePick')}
+const bgPendingPicks = new Map(); const BG_PENDING_MAX = 200; const BG_PENDING_TTL_MS = 30000
+${CW_LIB}\n${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptPicks')}\n${fn('bgPendingTextKey')}\n${fn('bgPendingKeysOf')}\n${fn('bgPendingPickFor')}\n${fn('bgIrcHeldPick')}\n${fn('bgIrcPendingPick')}\n${fn('bgIrcLivePick')}
 return { bgIrcLivePick, bgIrcHeldPick }`,
   )
   const api = make(

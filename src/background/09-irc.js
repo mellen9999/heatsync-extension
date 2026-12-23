@@ -1124,17 +1124,57 @@ function bgIrcAdoptPicks(m, hs) {
 const bgPicksHeld = new Map()
 const BG_PICKS_HELD_MAX = 300
 
+// A pick told ahead of its line (`chat:refs` with no message id yet): keyed by room + sender login + a hash of the
+// exact text (the server's shared/pending-refs-key.ts, twin of this), held 30s, bounded. The line is born with it
+// when it lands second; when it landed first, the pick finds its row below. Never matched by anything but all three.
+const bgPendingPicks = new Map()
+const BG_PENDING_MAX = 200
+const BG_PENDING_TTL_MS = 30_000
+
+/** FNV-1a over the text's UTF-16 units with its length: `${length}.${base 36}` (shared/pending-refs-key.ts, the same vectors) */
+function bgPendingTextKey(text) {
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return `${text.length}.${(h >>> 0).toString(36)}`
+}
+
+/** the keys a line's text may have been filed under: as it reads, and as typed (twitch puts "@parent " before a reply) */
+function bgPendingKeysOf(text) {
+  const t = typeof text === 'string' ? text : ''
+  const body = /^@\S+ (.*)$/s.exec(t)?.[1]
+  return body === undefined ? [bgPendingTextKey(t)] : [bgPendingTextKey(t), bgPendingTextKey(body)]
+}
+
+/** the pick filed ahead for this very line (room + login + text), or null */
+function bgPendingPickFor(channel, login, text) {
+  if (!bgPendingPicks.size || !login) return null
+  const now = Date.now()
+  for (const th of bgPendingKeysOf(text)) {
+    const k = `${channel}:${String(login).toLowerCase()}:${th}`
+    const hit = bgPendingPicks.get(k)
+    if (hit && hit.exp > now) return hit.hs
+    if (hit) bgPendingPicks.delete(k)
+  }
+  return null
+}
+
 // the line is arriving now: it is born with the pick the room already told us
 function bgIrcHeldPick(msg) {
-  if (!msg?.id || !msg.channel || !bgPicksHeld.size) return
-  const hs = bgPicksHeld.get(`${msg.channel}:${msg.id}`)
-  if (hs) bgIrcAdoptPicks(msg, hs)
+  if (!msg?.channel) return
+  const hs = msg.id && bgPicksHeld.size ? bgPicksHeld.get(`${msg.channel}:${msg.id}`) : null
+  if (hs) return void bgIrcAdoptPicks(msg, hs)
+  const early = bgPendingPickFor(msg.channel, msg.login || msg.user, msg.text)
+  if (early) bgIrcAdoptPicks(msg, early)
 }
 
 // One `chat:refs` {platform, channel, messageId, refs}: the row in the ring takes the pick, the open chats are
 // told (they redraw that one row), and a line that has not come yet is born with it.
 function bgIrcLivePick(msg) {
-  if (!msg || msg.platform !== 'twitch' || typeof msg.messageId !== 'string' || !msg.messageId) return
+  if (!msg || msg.platform !== 'twitch') return
+  if (typeof msg.messageId !== 'string' || !msg.messageId) return bgIrcPendingPick(msg)
   const ch = bgIrcSafeChannel(msg.channel)
   const hs = ch && bgIrcHistoryRefs(msg.refs)
   if (!hs) return
@@ -1152,6 +1192,37 @@ function bgIrcLivePick(msg) {
     }
   }
   bgIrcBroadcast({ type: 'bg_irc_pick', channel: ch, id: msg.messageId, hsEmotes: hs })
+}
+
+// One `chat:refs` with no message id: the pick of a line its sender is sending now. Held under room + login + text
+// hash for the line that has not come yet; a copy of the line already held takes it and the open chats redraw that
+// row (the id-keyed path above, from here on).
+function bgIrcPendingPick(msg) {
+  const ch = bgIrcSafeChannel(msg.channel)
+  const user = typeof msg.user === 'string' ? msg.user.toLowerCase() : ''
+  const th = typeof msg.th === 'string' && msg.th.length <= 24 ? msg.th : ''
+  const hs = ch && user && th && bgIrcHistoryRefs(msg.refs)
+  if (!hs) return
+  const key = `${ch}:${user}:${th}`
+  bgPendingPicks.delete(key)
+  while (bgPendingPicks.size >= BG_PENDING_MAX) bgPendingPicks.delete(bgPendingPicks.keys().next().value)
+  bgPendingPicks.set(key, { hs, exp: Date.now() + BG_PENDING_TTL_MS })
+  const buf = BG_IRC.channels.get(ch)
+  if (!buf) return
+  const now = Date.now()
+  for (const m of buf.getAll()) {
+    if (
+      !m ||
+      !m.id ||
+      String(m.login || m.user || '').toLowerCase() !== user ||
+      now - (m.time || 0) > BG_PENDING_TTL_MS
+    )
+      continue
+    if (!bgPendingKeysOf(m.text).includes(th)) continue
+    if (bgIrcAdoptPicks(m, hs)) bgIrcPersistChannel(ch)
+    bgIrcBroadcast({ type: 'bg_irc_pick', channel: ch, id: m.id, hsEmotes: hs })
+    break
+  }
 }
 
 function bgIrcFetchRobotty(ch) {

@@ -384,6 +384,7 @@ declare const hsOriginNote: typeof import('../../src/multichat/hs-origins.js').h
 declare const hsOriginRepaint: typeof import('../../src/multichat/hs-origins.js').hsOriginRepaint
 declare const hsOriginStamp: typeof import('../../src/multichat/hs-origins.js').hsOriginStamp
 declare const hsOriginsReseed: typeof import('../../src/multichat/hs-origins.js').hsOriginsReseed
+declare const hsPendingRefsSend: typeof import('../../src/multichat/hs-origins.js').hsPendingRefsSend
 declare const hsOwnCwHiddenCat: typeof import('../../src/multichat/emotes.js').hsOwnCwHiddenCat
 declare const hsPaintRender: typeof import('../../src/multichat/paints.js').hsPaintRender
 declare const hsPaintUidOfMsg: typeof import('../../src/multichat/paints.js').hsPaintUidOfMsg

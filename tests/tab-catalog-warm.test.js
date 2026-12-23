@@ -52,7 +52,7 @@ beforeEach(() => {
   images = []
   timers = []
   now = 0
-  server = (path) => answer(['bbqSauce', 'bbqPls', 'xbbq', 'bbqGuy', 'bbqA', 'bbqB', 'bbqC'])
+  server = () => answer(['bbqSauce', 'bbqPls', 'xbbq', 'bbqGuy', 'bbqA', 'bbqB', 'bbqC'])
   const apiFetch = async (path) => {
     asks.push(path)
     return typeof server === 'function' ? server(path) : server

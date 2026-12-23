@@ -183,7 +183,13 @@ function hsPendingRefsSend(text, channel, shippedRefs, platform) {
   if (!text || !channel || !refs) return
   safeSendMessage({
     type: 'ws_send',
-    data: { type: 'chat:pending_refs', text, channel: String(channel).toLowerCase(), refs, ...(platform === 'kick' && { platform }) },
+    data: {
+      type: 'chat:pending_refs',
+      text,
+      channel: String(channel).toLowerCase(),
+      refs,
+      ...(platform === 'kick' && { platform }),
+    },
   })
 }
 

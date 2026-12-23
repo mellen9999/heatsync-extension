@@ -9,8 +9,8 @@
 import { beforeEach, describe, expect, setSystemTime, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bgSource } from './bg-src.js'
 import { stripWireMarks } from '../src/lib/emote-ticket.js'
+import { bgSource } from './bg-src.js'
 import { CW_LIB } from './helpers/ticket-lib.js'
 
 const SRC = bgSource()
@@ -189,7 +189,9 @@ describe('the sender files it before the write', () => {
   test('every twitch write in the composer is preceded by it', () => {
     const calls = (re) => [...INPUT.matchAll(re)].length
     // every twitch write and every kick write has its filing ahead (the third filing is the second twitch door's)
-    expect(calls(/hsPendingRefsSend\(/g)).toBe(calls(/(?<!function )sendIrcMessage\(/g) + calls(/(?<!function )sendKickMessage\(/g))
+    expect(calls(/hsPendingRefsSend\(/g)).toBe(
+      calls(/(?<!function )sendIrcMessage\(/g) + calls(/(?<!function )sendKickMessage\(/g),
+    )
   })
 })
 
@@ -208,7 +210,11 @@ describe('a kick line: the same, in the kick ring', () => {
   test('a twitch pick is not a kick pick, and another sender, text or room takes none of it', () => {
     const r = bg()
     r.bgIrcLivePick(kframe('hi YEPPERS'))
-    for (const other of [kdata('hi YEPPERS', { username: 'ann' }), kdata('hi YEPPERS!'), kdata('hi YEPPERS', { channel: 'other' })]) {
+    for (const other of [
+      kdata('hi YEPPERS', { username: 'ann' }),
+      kdata('hi YEPPERS!'),
+      kdata('hi YEPPERS', { channel: 'other' }),
+    ]) {
       r.bgKickBornWithPick(other)
       expect(other.hsEmotes).toBeUndefined()
     }
@@ -219,7 +225,13 @@ describe('a kick line: the same, in the kick ring', () => {
 
   test('the line first: the held kick copy takes the pick and the open chats are told by id', () => {
     const r = bg()
-    const m = { id: 'k1', user: 'Zed', text: 'hi YEPPERS', time: Date.now(), hsEmotes: { YEPPERS: { url: ROOM_URL, provider: '7tv' } } }
+    const m = {
+      id: 'k1',
+      user: 'Zed',
+      text: 'hi YEPPERS',
+      time: Date.now(),
+      hsEmotes: { YEPPERS: { url: ROOM_URL, provider: '7tv' } },
+    }
     r.kbuf.push(m)
     r.bgIrcLivePick(kframe('hi YEPPERS'))
     expect(m.hsEmotes.YEPPERS.url).toBe(XMAS_URL)
@@ -240,8 +252,17 @@ describe('a kick line: the same, in the kick ring', () => {
       'safeSendMessage',
       'lawStored',
       `${fn('hsPendingRefsSend', readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'hs-origins.js'), 'utf8'))}\nreturn { hsPendingRefsSend }`,
-    )((m) => sent.push(m), (r) => r)
+    )(
+      (m) => sent.push(m),
+      (r) => r,
+    )
     hsPendingRefsSend('hi YEPPERS', 'Kick-Chan', { YEPPERS: { p: '7tv', id: XMAS } }, 'kick')
-    expect(sent[0].data).toEqual({ type: 'chat:pending_refs', text: 'hi YEPPERS', channel: 'kick-chan', platform: 'kick', refs: { YEPPERS: { p: '7tv', id: XMAS } } })
+    expect(sent[0].data).toEqual({
+      type: 'chat:pending_refs',
+      text: 'hi YEPPERS',
+      channel: 'kick-chan',
+      platform: 'kick',
+      refs: { YEPPERS: { p: '7tv', id: XMAS } },
+    })
   })
 })

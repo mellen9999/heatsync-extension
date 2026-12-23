@@ -101,7 +101,7 @@ describe('tab: bg_irc_pick', () => {
   }
   const hs = { YEPPERS: { url: `https://cdn.7tv.app/emote/${XMAS}/1x.webp`, provider: '7tv', zeroWidth: false } }
 
-  test('a kick row is found in the kick chat, not only twitch\'s', () => {
+  test("a kick row is found in the kick chat, not only twitch's", () => {
     let reprocessed = 0
     const { hsLivePick } = new Function(
       'irc',
@@ -109,7 +109,11 @@ describe('tab: bg_irc_pick', () => {
       'queueImmediateReprocess',
       `${fn('livePickAdopt', TAB)}\n${fn('hsLivePick', TAB)}\nreturn { hsLivePick }`,
     )({ getMessages: () => [] }, { getMessages: (c) => (c === 'kickchan' ? [row] : []) }, () => reprocessed++)
-    const row = { id: 'k1', _renderedHtml: '<b>x</b>', hsEmotes: { YEPPERS: { url: 'https://x/room.webp', provider: '7tv' } } }
+    const row = {
+      id: 'k1',
+      _renderedHtml: '<b>x</b>',
+      hsEmotes: { YEPPERS: { url: 'https://x/room.webp', provider: '7tv' } },
+    }
     hsLivePick({ channel: 'KickChan', id: 'k1', hsEmotes: hs })
     expect(row.hsEmotes.YEPPERS.url).toBe(hs.YEPPERS.url)
     expect(row._renderedHtml).toBeNull()

@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Ein Panel für den Livechat von Twitch, Kick + YouTube. Dazu ein kostenloses Inventar mit 5.000 Emote-Plätzen für jeden Kanal"
+    "message": "Ein Panel für den Livechat von Twitch, Kick + YouTube. Speichere eigene Emotes auf dem Gerät, nutzbar in jedem Kanal, ohne Konto"
   },
   "common_loading": {
     "message": "lädt..."
@@ -97,7 +97,7 @@
     "message": "global"
   },
   "btn_tab_mine": {
-    "message": "Inventar"
+    "message": "deine"
   },
   "btn_tab_emoji": {
     "message": "Emoji"
@@ -124,7 +124,7 @@
     "message": "Emote entsperren"
   },
   "btn_ctx_remove_inventory": {
-    "message": "aus Inventar entfernen"
+    "message": "entfernen"
   },
   "btn_ctx_add_inventory": {
     "message": "speichern"
@@ -904,7 +904,7 @@
     "message": "deine Emotes, in jedem Chat"
   },
   "mc_emote_cold_start_sub": {
-    "message": "hol alle 7tv-, bttv- und ffz-Emotes von $CHANNEL$ in dein Inventar — ein Klick, wird in jedem Chat angezeigt.",
+    "message": "speichere alle 7tv-, bttv- und ffz-Emotes von $CHANNEL$ — ein Klick, wird in jedem Chat angezeigt.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "hier"
   },
   "mc_emote_in_set": {
-    "message": "Inventar"
+    "message": "gespeichert"
   },
   "mc_feed_delete_failed": {
     "message": "löschen fehlgeschlagen — versuch's nochmal"
@@ -1093,10 +1093,10 @@
     "message": "ein dünner Balken vor dem Namen, der zeigt, wie viel Hitze ein Chatter verdient hat"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "inventar-Emotes anzeigen"
+    "message": "heatsync-Emotes zeigen, die Leute senden"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "zeichnet Emotes aus einem heatsync-Inventar — deinem oder dem eines anderen Chatters. aus zeigt stattdessen das nackte Wort. Kanal- und globale Emotes bleiben unberührt"
+    "message": "zeichnet die heatsync-Emotes, die Leute senden — deine und die anderer Chatter. aus zeigt stattdessen das nackte Wort. Kanal- und globale Emotes bleiben unberührt"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv-Persönliche-Emotes"
@@ -1105,10 +1105,10 @@
     "message": "die persönlichen Emotes zeichnen, die 7tv-Abonnenten gewählt haben, in ihren eigenen Zeilen. fragt 7tv nach Chattern in deinen offenen Kanälen; nichts über dich wird mitgeschickt"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "inventar-Emotes vorschlagen"
+    "message": "meine gespeicherten Emotes vorschlagen"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "bietet dein Inventar bei Tab-Vervollständigung und Tipp-Vorschlägen an. aus lässt nur Kanal- und globale Emotes"
+    "message": "bietet deine gespeicherten Emotes bei der Tab-Vervollständigung und beim Tippen an. aus lässt nur Kanal- und globale Emotes"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "Emotes ohne Groß-/Kleinschreibung"
@@ -5896,7 +5896,7 @@
     "message": "öffne einen twitch-, kick- oder youtube-stream und importiere seine emotes im kanal-tab — ein klick, funktioniert in jedem chat."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "hol alle 7tv-, bttv- & ffz-emotes von $CHANNEL$ in dein set — ein klick, wird in jedem chat angezeigt.",
+    "message": "speichere alle 7tv-, bttv- und ffz-Emotes von $CHANNEL$ — ein Klick, wird in jedem Chat angezeigt.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "im inventar"
+    "message": "gespeichert"
   },
   "hsbtn_not_in_inventory": {
-    "message": "nicht im inventar"
+    "message": "nicht gespeichert"
   },
   "hsbtn_open_on": {
     "message": "auf $PROVIDER$ öffnen →",

@@ -1369,7 +1369,7 @@
     if (m.isEmoji || m.type === 'emoji') return { cat: 'emoji', vis: { t: 'everyone', c: 'var(--hs-green)' } }
     if (m.remote) return { cat: '7tv search', vis: { t: 'heatsync only', c: 'var(--hs-fg)' } }
     const tier = m.tier ?? 2
-    const cat = tier === 0 ? 'channel' : tier === 1 ? 'your inventory' : 'global'
+    const cat = tier === 0 ? 'channel' : tier === 1 ? 'yours' : 'global'
     if (m.source === 'twitch' || m.native) return { cat, vis: { t: 'all twitch', c: 'var(--hs-green)' } }
     if (tier === 1 || m.source === 'heatsync') return { cat, vis: { t: 'heatsync only', c: 'var(--hs-fg)' } }
     return { cat, vis: { t: `${m.source || 'ext'} users`, c: 'var(--hs-yellow)' } }

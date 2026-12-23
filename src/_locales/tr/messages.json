@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Twitch, Kick + YouTube canlı sohbeti için tek panel. Ayrıca her kanalda yanınızda olan 5.000 kişilik ücretsiz emote envanteri"
+    "message": "Twitch, Kick + YouTube canlı sohbeti için tek panel. Kendi emote'larını bu cihaza kaydet, hesap olmadan her kanalda kullan"
   },
   "common_loading": {
     "message": "yükleniyor..."
@@ -97,7 +97,7 @@
     "message": "küresel"
   },
   "btn_tab_mine": {
-    "message": "envanter"
+    "message": "senin"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "emote engelini kaldır"
   },
   "btn_ctx_remove_inventory": {
-    "message": "envanterden kaldır"
+    "message": "kaldır"
   },
   "btn_ctx_add_inventory": {
     "message": "kaydet"
@@ -904,7 +904,7 @@
     "message": "emotes'ların, her sohbette"
   },
   "mc_emote_cold_start_sub": {
-    "message": "$CHANNEL$ kanalının tüm 7tv, bttv ve ffz emotes'larını envanterine çek — tek tık, her sohbette görünür.",
+    "message": "$CHANNEL$ kanalındaki tüm 7tv, bttv ve ffz emote'larını kaydet — tek tık, her sohbette görünür.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "burada"
   },
   "mc_emote_in_set": {
-    "message": "envanter"
+    "message": "kaydedildi"
   },
   "mc_feed_delete_failed": {
     "message": "silinemedi — tekrar dene"
@@ -1093,10 +1093,10 @@
     "message": "adın önünde, sohbet edenin ne kadar ısı kazandığını gösteren ince bir çubuk"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "envanter emotes'larını çiz"
+    "message": "insanların gönderdiği heatsync emote'larını göster"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "heatsync envanterinden gelen emotes'ları çiz — seninki ya da başka bir sohbetçininki. kapalıyken düz kelime görünür. kanal ve genel emotes etkilenmez"
+    "message": "insanların gönderdiği heatsync emote'larını çizer — seninkileri ve başkalarınınkini. kapalıyken düz sözcük görünür. kanal ve genel emote'lar etkilenmez"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv kişisel emote'lar"
@@ -1105,10 +1105,10 @@
     "message": "7tv abonelerinin seçtiği kişisel emote'ları kendi satırlarında çiz. açık kanallarındaki sohbetçileri 7tv'ye sorar; senin hakkında hiçbir şey gitmez"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "envanter emotes'larını öner"
+    "message": "kaydettiğim emote'ları öner"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "envanterini tab ile tamamlamada ve yazarken önerilerde sun. kapalıyken sadece kanal ve genel emotes kalır"
+    "message": "kaydettiğin emote'ları tab ile tamamlarken ve yazarken önerir. kapalıyken yalnızca kanal ve genel emote'lar kalır"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "büyük/küçük harf fark etmesin"
@@ -5896,7 +5896,7 @@
     "message": "herhangi bir twitch, kick veya youtube yayını aç, sonra kanal tabından emote'larını içe aktar — tek tık, her sohbette çalışır."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "$CHANNEL$ kanalının tüm 7tv, bttv ve ffz emote'larını setine çek — tek tık, her sohbette görünür.",
+    "message": "$CHANNEL$ kanalındaki tüm 7tv, bttv ve ffz emote'larını kaydet — tek tık, her sohbette görünür.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "envanterde"
+    "message": "kaydedildi"
   },
   "hsbtn_not_in_inventory": {
-    "message": "envanterde değil"
+    "message": "kaydedilmedi"
   },
   "hsbtn_open_on": {
     "message": "$PROVIDER$ üzerinde aç →",

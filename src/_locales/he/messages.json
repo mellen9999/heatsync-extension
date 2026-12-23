@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "פאנל אחד לצ׳אט החי של טוויץ׳, קיק + יוטיוב. בנוסף מלאי חינמי של 5,000 אימוטים שמלווה אותך בכל ערוץ"
+    "message": "פאנל אחד לצ׳אט החי של טוויץ׳, קיק + יוטיוב. שמור אימוטים משלך במכשיר הזה והשתמש בהם בכל ערוץ, בלי חשבון"
   },
   "common_loading": {
     "message": "טוען..."
@@ -97,7 +97,7 @@
     "message": "גלובלי"
   },
   "btn_tab_mine": {
-    "message": "מלאי"
+    "message": "שלך"
   },
   "btn_tab_emoji": {
     "message": "אימוג'י"
@@ -124,7 +124,7 @@
     "message": "בטל חסימת אימוג'י"
   },
   "btn_ctx_remove_inventory": {
-    "message": "הסר מהמלאי"
+    "message": "הסרה"
   },
   "btn_ctx_add_inventory": {
     "message": "שמור"
@@ -904,7 +904,7 @@
     "message": "האימוטים שלך, בכל צ'אט"
   },
   "mc_emote_cold_start_sub": {
-    "message": "הכנס למלאי שלך את כל אימוטי 7tv, bttv ו-ffz של $CHANNEL$ — קליק אחד, ויופיעו בכל צ'אט.",
+    "message": "שמור את כל האימוטים של 7tv, bttv ו-ffz מ-$CHANNEL$ — קליק אחד, והם מוצגים בכל צ׳אט.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "כאן"
   },
   "mc_emote_in_set": {
-    "message": "מלאי"
+    "message": "שמור"
   },
   "mc_feed_delete_failed": {
     "message": "המחיקה נכשלה — נסה שוב"
@@ -1093,10 +1093,10 @@
     "message": "פס דק לפני השם שמראה כמה חום צבר צ'אטר"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "הצג אימוטים ממלאי"
+    "message": "הצג אימוטים של heatsync שאנשים שולחים"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "צייר אימוטים שמגיעים ממלאי heatsync — שלך או של צ'אטר אחר. כבוי מציג את המילה הרגילה. אימוטי ערוץ ואימוטים גלובליים לא מושפעים"
+    "message": "מצייר את האימוטים של heatsync שאנשים שולחים — שלך ושל אחרים. כבוי מציג את המילה הרגילה. אימוטים של ערוץ וגלובליים לא מושפעים"
   },
   "mc_settings_personal_emotes": {
     "message": "אימוג'ים אישיים של 7tv"
@@ -1105,10 +1105,10 @@
     "message": "הצג את האימוג'ים האישיים שמנויי 7tv בחרו, בשורות שלהם. שואל את 7tv על צ'אטרים בערוצים הפתוחים שלך; שום דבר עליך לא נשלח"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "הצע אימוטים ממלאי"
+    "message": "הצע את האימוטים השמורים שלי"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "הצע את המלאי שלך בהשלמת tab ובהצעות הקלדה. כבוי משאיר רק אימוטי ערוץ וגלובליים"
+    "message": "מציע את האימוטים השמורים שלך בהשלמת tab ובזמן הקלדה. כבוי משאיר רק אימוטים של ערוץ וגלובליים"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "התאמת אימוטים בלי רגישות לאותיות"
@@ -5896,7 +5896,7 @@
     "message": "פתח כל סטרים ב-twitch, kick או youtube, ואז ייבא את האימוטים שלו מלשונית הערוץ — קליק אחד, עובד בכל צ'אט."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "משוך את כל אימוטי 7tv, bttv ו-ffz של $CHANNEL$ לסט שלך — קליק אחד, מוצג בכל צ'אט.",
+    "message": "שמור את כל האימוטים של 7tv, bttv ו-ffz מ-$CHANNEL$ — קליק אחד, והם מוצגים בכל צ׳אט.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "במלאי"
+    "message": "שמור"
   },
   "hsbtn_not_in_inventory": {
-    "message": "לא במלאי"
+    "message": "לא שמור"
   },
   "hsbtn_open_on": {
     "message": "פתח ב-$PROVIDER$ →",

@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Un panou pentru chatul live de pe Twitch, Kick + YouTube. Plus un inventar gratuit de 5.000 de emote care te urmează pe orice canal"
+    "message": "Un panou pentru chatul live Twitch, Kick + YouTube. Salvează-ți emote-urile pe dispozitiv și folosește-le oriunde, fără cont"
   },
   "common_loading": {
     "message": "se încarcă..."
@@ -97,7 +97,7 @@
     "message": "globale"
   },
   "btn_tab_mine": {
-    "message": "inventar"
+    "message": "ale tale"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "deblochează emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "elimină din inventar"
+    "message": "șterge"
   },
   "btn_ctx_add_inventory": {
     "message": "salvează"
@@ -904,7 +904,7 @@
     "message": "emote-urile tale, în orice chat"
   },
   "mc_emote_cold_start_sub": {
-    "message": "adu toate emote-urile 7tv, bttv și ffz de pe $CHANNEL$ în inventarul tău — un click, apar în orice chat.",
+    "message": "salvează toate emote-urile 7tv, bttv și ffz de pe $CHANNEL$ — un clic, apar în fiecare chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "aici"
   },
   "mc_emote_in_set": {
-    "message": "inventar"
+    "message": "salvat"
   },
   "mc_feed_delete_failed": {
     "message": "nu s-a putut șterge — încearcă din nou"
@@ -1093,10 +1093,10 @@
     "message": "o bară subțire înaintea numelui care arată câtă căldură a câștigat un chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "afișează emote-urile din inventar"
+    "message": "arată emote-urile heatsync trimise de oameni"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "desenează emote-uri dintr-un inventar heatsync — al tău sau al altui chatter. oprit arată cuvântul simplu. emote-urile de canal și globale nu sunt afectate"
+    "message": "desenează emote-urile heatsync trimise de oameni — ale tale și ale altora. oprit arată cuvântul simplu. emote-urile de canal și cele globale nu se schimbă"
   },
   "mc_settings_personal_emotes": {
     "message": "emote-uri personale 7tv"
@@ -1105,10 +1105,10 @@
     "message": "desenează emote-urile personale alese de abonații 7tv, în liniile lor. întreabă 7tv despre chatterii din canalele tale deschise; nimic despre tine nu merge cu asta"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "sugerează emote-uri din inventar"
+    "message": "sugerează emote-urile mele salvate"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "oferă inventarul tău la tab-complete și în sugestiile de tastare. oprit lasă doar emote-urile de canal și globale"
+    "message": "oferă emote-urile tale salvate la completarea cu tab și în timp ce scrii. oprit lasă doar emote-urile de canal și cele globale"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emote-uri fără distincție mari/mici"
@@ -5896,7 +5896,7 @@
     "message": "deschide orice stream twitch, kick sau youtube, apoi importă emotes-urile din tabul canalului — un click, merge în orice chat."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "adu toate emotes-urile 7tv, bttv și ffz de la $CHANNEL$ în setul tău — un click, apar în orice chat.",
+    "message": "salvează toate emote-urile 7tv, bttv și ffz de pe $CHANNEL$ — un clic, apar în fiecare chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "în inventar"
+    "message": "salvat"
   },
   "hsbtn_not_in_inventory": {
-    "message": "nu e în inventar"
+    "message": "nesalvat"
   },
   "hsbtn_open_on": {
     "message": "deschide pe $PROVIDER$ →",

@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Yksi paneeli Twitchin, Kickin + YouTuben live-chattiin. Lisäksi ilmainen 5 000 emoten varasto, joka seuraa sinua joka kanavalle"
+    "message": "Yksi paneeli Twitchin, Kickin + YouTuben live-chattiin. Tallenna omat emotesi laitteelle ja käytä missä vain, ilman tiliä"
   },
   "common_loading": {
     "message": "ladataan..."
@@ -97,7 +97,7 @@
     "message": "globaalit"
   },
   "btn_tab_mine": {
-    "message": "varasto"
+    "message": "omat"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "poista esto"
   },
   "btn_ctx_remove_inventory": {
-    "message": "poista varastosta"
+    "message": "poista"
   },
   "btn_ctx_add_inventory": {
     "message": "tallenna"
@@ -904,7 +904,7 @@
     "message": "emotesi, jokaisessa chatissa"
   },
   "mc_emote_cold_start_sub": {
-    "message": "tuo kaikki kanavan $CHANNEL$ 7tv-, bttv- ja ffz-emotet reppuusi — yksi klikkaus, näkyvät jokaisessa chatissa.",
+    "message": "tallenna kaikki 7tv-, bttv- ja ffz-emotet kanavalta $CHANNEL$ — yksi klikkaus, näkyvät jokaisessa chatissa.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "tässä"
   },
   "mc_emote_in_set": {
-    "message": "varasto"
+    "message": "tallennettu"
   },
   "mc_feed_delete_failed": {
     "message": "poisto ei onnistunut — yritä uudelleen"
@@ -1093,10 +1093,10 @@
     "message": "ohut palkki nimen edessä, joka näyttää kuinka paljon lämpöä chattaaja on ansainnut"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "näytä reppuemotet"
+    "message": "näytä heatsync-emotet, joita ihmiset lähettävät"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "piirrä heatsync-reppuun kuuluvat emotet — omasi tai toisen chattaajan. pois päältä näkyy pelkkä sana. kanavan ja globaalit emotet eivät muutu"
+    "message": "piirtää heatsync-emotet, joita ihmiset lähettävät — omasi ja muiden. pois päältä näyttää pelkän sanan. kanavan ja yleiset emotet eivät muutu"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv-henkilökohtaiset emotet"
@@ -1105,10 +1105,10 @@
     "message": "piirrä 7tv-tilaajien valitsemat henkilökohtaiset emotet heidän omilla riveillään. kysyy 7tv:ltä avoimien kanavien chattaajista; sinusta ei lähde mitään"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "ehdota reppuemoteja"
+    "message": "ehdota tallennettuja emotejani"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "tarjoa reppusi tab-täydennyksessä ja kirjoitusehdotuksissa. pois päältä jäävät vain kanavan ja globaalit emotet"
+    "message": "tarjoaa tallennetut emotesi tab-täydennyksessä ja kirjoittaessa. pois päältä jäävät vain kanavan ja yleiset emotet"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emotet kirjainkoosta riippumatta"
@@ -5896,7 +5896,7 @@
     "message": "avaa mikä tahansa twitch-, kick- tai youtube-stream ja tuo sen emotet kanavan välilehdeltä — yksi klikkaus, toimii jokaisessa chatissa."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "tuo kaikki kanavan $CHANNEL$ 7tv-, bttv- ja ffz-emotet settiisi — yksi klikkaus, näkyvät jokaisessa chatissa.",
+    "message": "tallenna kaikki 7tv-, bttv- ja ffz-emotet kanavalta $CHANNEL$ — yksi klikkaus, näkyvät jokaisessa chatissa.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "varastossa"
+    "message": "tallennettu"
   },
   "hsbtn_not_in_inventory": {
-    "message": "ei varastossa"
+    "message": "ei tallennettu"
   },
   "hsbtn_open_on": {
     "message": "avaa: $PROVIDER$ →",

@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "لوحة واحدة لدردشة تويتش وكيك ويوتيوب المباشرة. بالإضافة إلى مخزون مجاني من 5,000 إيموت يرافقك في أي قناة"
+    "message": "لوحة واحدة لدردشة تويتش وكيك ويوتيوب المباشرة. احفظ إيموتاتك على هذا الجهاز واستخدمها في أي قناة، بلا حساب"
   },
   "common_loading": {
     "message": "جارٍ التحميل..."
@@ -97,7 +97,7 @@
     "message": "عام"
   },
   "btn_tab_mine": {
-    "message": "المخزون"
+    "message": "لك"
   },
   "btn_tab_emoji": {
     "message": "إيموجي"
@@ -124,7 +124,7 @@
     "message": "إلغاء حظر الإيموت"
   },
   "btn_ctx_remove_inventory": {
-    "message": "إزالة من المخزون"
+    "message": "إزالة"
   },
   "btn_ctx_add_inventory": {
     "message": "حفظ"
@@ -904,7 +904,7 @@
     "message": "emotes الخاصة بك، في كل دردشة"
   },
   "mc_emote_cold_start_sub": {
-    "message": "اسحب كل emotes من 7tv وbttv وffz في $CHANNEL$ إلى مخزونك — نقرة واحدة، وتظهر في كل دردشة.",
+    "message": "احفظ كل إيموتات 7tv وbttv وffz من $CHANNEL$ — نقرة واحدة، وتظهر في كل دردشة.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "هنا"
   },
   "mc_emote_in_set": {
-    "message": "المخزون"
+    "message": "محفوظ"
   },
   "mc_feed_delete_failed": {
     "message": "تعذّر الحذف — حاول مرة أخرى"
@@ -1093,10 +1093,10 @@
     "message": "شريط رفيع قبل الاسم يعرض مقدار الحرارة التي جمعها المتحدث"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "عرض emotes المخزون"
+    "message": "إظهار إيموتات heatsync التي يرسلها الناس"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "ارسم emotes القادمة من مخزون heatsync — مخزونك أو مخزون مستخدم آخر. الإيقاف يعرض الكلمة العادية بدلها. emotes القناة والعامة لا تتأثر"
+    "message": "يرسم إيموتات heatsync التي يرسلها الناس، إيموتاتك وإيموتات غيرك. الإيقاف يعرض الكلمة العادية بدلًا منها. إيموتات القناة والعامة لا تتأثر"
   },
   "mc_settings_personal_emotes": {
     "message": "إيموتات 7tv الشخصية"
@@ -1105,10 +1105,10 @@
     "message": "رسم الإيموتات الشخصية التي اختارها مشتركو 7tv، في أسطرهم. يسأل 7tv عن المتحدثين في قنواتك المفتوحة؛ ولا يُرسل عنك شيء"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "اقتراح emotes المخزون"
+    "message": "اقتراح إيموتاتي المحفوظة"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "اعرض مخزونك في إكمال tab واقتراحات الكتابة. الإيقاف يترك emotes القناة والعامة فقط"
+    "message": "يقترح إيموتاتك المحفوظة عند الإكمال بزر tab وأثناء الكتابة. الإيقاف يترك إيموتات القناة والعامة فقط"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "مطابقة الإيموت بلا حساسية للحروف"
@@ -5896,7 +5896,7 @@
     "message": "افتح أي بث twitch أو kick أو youtube، ثم استورد إيموتساته من تبويب القناة — نقرة واحدة، تعمل في كل دردشة."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "اسحب كل إيموتس 7tv وbttv وffz من $CHANNEL$ إلى مجموعتك — نقرة واحدة، تظهر في كل دردشة.",
+    "message": "احفظ كل إيموتات 7tv وbttv وffz من $CHANNEL$ — نقرة واحدة، وتظهر في كل دردشة.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "في المخزون"
+    "message": "محفوظ"
   },
   "hsbtn_not_in_inventory": {
-    "message": "ليس في المخزون"
+    "message": "غير محفوظ"
   },
   "hsbtn_open_on": {
     "message": "فتح على $PROVIDER$ ←",

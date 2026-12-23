@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Ένα πάνελ για το ζωντανό chat σε Twitch, Kick + YouTube. Επιπλέον, δωρεάν αποθήκη 5.000 emote που σε ακολουθεί σε κάθε κανάλι"
+    "message": "Ένα πάνελ για το ζωντανό chat σε Twitch, Kick + YouTube. Αποθήκευσε δικά σου emote στη συσκευή, για κάθε κανάλι, χωρίς λογαριασμό"
   },
   "common_loading": {
     "message": "φόρτωση..."
@@ -97,7 +97,7 @@
     "message": "καθολικά"
   },
   "btn_tab_mine": {
-    "message": "inventory"
+    "message": "δικά σου"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "άρση αποκλεισμού emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "αφαίρεση από inventory"
+    "message": "αφαίρεση"
   },
   "btn_ctx_add_inventory": {
     "message": "αποθήκευση"
@@ -904,7 +904,7 @@
     "message": "τα emotes σου, σε κάθε chat"
   },
   "mc_emote_cold_start_sub": {
-    "message": "φέρε όλα τα emotes 7tv, bttv και ffz του $CHANNEL$ στο inventory σου — ένα κλικ, εμφανίζονται σε κάθε chat.",
+    "message": "αποθήκευσε όλα τα emote 7tv, bttv και ffz από το $CHANNEL$ — ένα κλικ, εμφανίζονται σε κάθε chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "εδώ"
   },
   "mc_emote_in_set": {
-    "message": "inventory"
+    "message": "αποθηκευμένο"
   },
   "mc_feed_delete_failed": {
     "message": "δεν έγινε διαγραφή — δοκίμασε ξανά"
@@ -1093,10 +1093,10 @@
     "message": "μια λεπτή μπάρα πριν από το όνομα που δείχνει πόση θερμότητα έχει κερδίσει ένας χρήστης"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "εμφάνιση emotes inventory"
+    "message": "εμφάνιση των emote heatsync που στέλνουν οι άλλοι"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "ζωγραφίζει emotes από inventory του heatsync — δικό σου ή άλλου χρήστη. off δείχνει απλή λέξη. τα emotes καναλιού και τα global δεν αλλάζουν"
+    "message": "σχεδιάζει τα emote heatsync που στέλνουν οι άνθρωποι — δικά σου και άλλων. απενεργοποιημένο δείχνει την απλή λέξη. τα emote καναλιού και τα καθολικά δεν επηρεάζονται"
   },
   "mc_settings_personal_emotes": {
     "message": "προσωπικά emotes 7tv"
@@ -1105,10 +1105,10 @@
     "message": "σχεδιάζει τα προσωπικά emotes που διάλεξαν οι subscribers του 7tv, στις δικές τους γραμμές. ρωτά το 7tv για chatters στα ανοιχτά κανάλια σου· τίποτα για σένα δεν στέλνεται"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "πρότεινε emotes inventory"
+    "message": "πρότεινε τα αποθηκευμένα emote μου"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "προσφέρει το inventory σου στο tab-complete και στις προτάσεις πληκτρολόγησης. off αφήνει μόνο emotes καναλιού και global"
+    "message": "προσφέρει τα αποθηκευμένα emote σου στη συμπλήρωση με tab και ενώ πληκτρολογείς. απενεργοποιημένο αφήνει μόνο τα emote καναλιού και τα καθολικά"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emotes χωρίς διάκριση κεφαλαίων"
@@ -5896,7 +5896,7 @@
     "message": "άνοιξε ένα stream twitch, kick ή youtube και εισήγαγε τα emotes του από την καρτέλα καναλιού — ένα κλικ, δουλεύει σε κάθε συνομιλία."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "φέρε όλα τα emotes 7tv, bttv & ffz του $CHANNEL$ στο σετ σου — ένα κλικ, εμφανίζονται σε κάθε συνομιλία.",
+    "message": "αποθήκευσε όλα τα emote 7tv, bttv και ffz από το $CHANNEL$ — ένα κλικ, εμφανίζονται σε κάθε chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "στην αποθήκη"
+    "message": "αποθηκευμένο"
   },
   "hsbtn_not_in_inventory": {
-    "message": "όχι στην αποθήκη"
+    "message": "μη αποθηκευμένο"
   },
   "hsbtn_open_on": {
     "message": "άνοιγμα στο $PROVIDER$ →",

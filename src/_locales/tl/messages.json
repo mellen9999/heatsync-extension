@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Isang panel para sa live chat ng Twitch, Kick + YouTube. Plus libreng 5,000-slot na emote inventory na kasama mo sa bawat channel"
+    "message": "Isang panel para sa live chat ng Twitch, Kick + YouTube. I-save ang emote mo sa device, gamitin sa anumang channel, walang account"
   },
   "common_loading": {
     "message": "naglo-load..."
@@ -97,7 +97,7 @@
     "message": "global"
   },
   "btn_tab_mine": {
-    "message": "inventory"
+    "message": "sa iyo"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "i-unblock ang emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "alisin sa inventory"
+    "message": "alisin"
   },
   "btn_ctx_add_inventory": {
     "message": "i-save"
@@ -904,7 +904,7 @@
     "message": "ang mga emotes mo, sa bawat chat"
   },
   "mc_emote_cold_start_sub": {
-    "message": "kunin ang lahat ng 7tv, bttv at ffz emote ng $CHANNEL$ papunta sa inventory mo — isang click, lalabas sa bawat chat.",
+    "message": "i-save ang lahat ng 7tv, bttv at ffz emote mula sa $CHANNEL$ — isang click, lalabas sa bawat chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "dito"
   },
   "mc_emote_in_set": {
-    "message": "inventory"
+    "message": "naka-save"
   },
   "mc_feed_delete_failed": {
     "message": "hindi nabura — subukan ulit"
@@ -1093,10 +1093,10 @@
     "message": "manipis na bar bago ang pangalan na nagpapakita kung gaano karaming init ang nakuha ng chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "ipakita ang inventory emotes"
+    "message": "ipakita ang mga heatsync emote na ipinapadala ng iba"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "iguhit ang mga emote mula sa heatsync inventory — sa iyo o sa ibang chatter. kapag off, salita lang ang ipapakita. hindi apektado ang channel at global emotes"
+    "message": "iginuguhit ang mga heatsync emote na ipinapadala ng mga tao — sa iyo at sa ibang chatter. kapag naka-off, payak na salita ang ipinapakita. hindi apektado ang emote ng channel at global"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv personal emotes"
@@ -1105,10 +1105,10 @@
     "message": "iguhit ang mga personal emote na pinili ng mga 7tv subscriber, sa sarili nilang linya. nagtatanong sa 7tv tungkol sa mga chatter sa mga bukas mong channel; walang impormasyon tungkol sa iyo ang kasama"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "imungkahi ang inventory emotes"
+    "message": "imungkahi ang mga naka-save kong emote"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "ialok ang inventory mo sa tab-complete at mga suhestiyon habang nagta-type. kapag off, channel at global emotes lang ang matitira"
+    "message": "iniaalok ang mga naka-save mong emote sa tab-complete at habang nagta-type. kapag naka-off, emote na lang ng channel at global ang natitira"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emotes kahit mali ang laki ng letra"
@@ -5896,7 +5896,7 @@
     "message": "magbukas ng kahit anong twitch, kick o youtube stream, saka i-import ang mga emote nito mula sa channel tab — isang click lang, gumagana sa bawat chat."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "kunin ang lahat ng 7tv, bttv at ffz emote ni $CHANNEL$ papunta sa set mo — isang click lang, makikita sa bawat chat.",
+    "message": "i-save ang lahat ng 7tv, bttv at ffz emote mula sa $CHANNEL$ — isang click, lalabas sa bawat chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "nasa inventory"
+    "message": "naka-save"
   },
   "hsbtn_not_in_inventory": {
-    "message": "wala sa inventory"
+    "message": "hindi naka-save"
   },
   "hsbtn_open_on": {
     "message": "buksan sa $PROVIDER$ →",

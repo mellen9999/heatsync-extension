@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Одна панель для живого чата Twitch, Kick + YouTube. Плюс бесплатный инвентарь на 5 000 эмоций, который работает на любом канале"
+    "message": "Одна панель для живого чата Twitch, Kick + YouTube. Сохраняй свои эмоции на этом устройстве и используй в любом канале, без аккаунта"
   },
   "common_loading": {
     "message": "загрузка..."
@@ -97,7 +97,7 @@
     "message": "глобальные"
   },
   "btn_tab_mine": {
-    "message": "инвентарь"
+    "message": "твои"
   },
   "btn_tab_emoji": {
     "message": "эмодзи"
@@ -124,7 +124,7 @@
     "message": "разблокировать эмоут"
   },
   "btn_ctx_remove_inventory": {
-    "message": "убрать из инвентаря"
+    "message": "убрать"
   },
   "btn_ctx_add_inventory": {
     "message": "сохранить"
@@ -904,7 +904,7 @@
     "message": "твои emotes в каждом чате"
   },
   "mc_emote_cold_start_sub": {
-    "message": "забери все emotes 7tv, bttv и ffz из $CHANNEL$ в свой инвентарь — один клик, и они работают в любом чате.",
+    "message": "сохрани все emote 7tv, bttv и ffz с $CHANNEL$ — один клик, и они видны в каждом чате.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "здесь"
   },
   "mc_emote_in_set": {
-    "message": "инвентарь"
+    "message": "сохранено"
   },
   "mc_feed_delete_failed": {
     "message": "не удалось удалить — попробуй ещё раз"
@@ -1093,10 +1093,10 @@
     "message": "тонкая полоса перед именем, показывающая, сколько жара заработал чаттер"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "показывать emotes из инвентаря"
+    "message": "показывать emote heatsync, которые шлют люди"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "рисовать emotes из инвентаря heatsync — твоего или чужого. выкл показывает просто слово. emotes канала и глобальные не затрагиваются"
+    "message": "рисует emote heatsync, которые шлют люди — твои и чужие. выкл показывает обычное слово. emote канала и глобальные не меняются"
   },
   "mc_settings_personal_emotes": {
     "message": "личные эмоуты 7tv"
@@ -1105,10 +1105,10 @@
     "message": "рисовать личные эмоуты, выбранные подписчиками 7tv, в их строках. спрашивает 7tv о чаттерах в ваших открытых каналах; ничего о вас не отправляется"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "подсказывать emotes из инвентаря"
+    "message": "предлагать мои сохранённые emote"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "предлагать твой инвентарь в tab-дополнении и подсказках при вводе. выкл оставляет только emotes канала и глобальные"
+    "message": "предлагает твои сохранённые emote при дополнении tab и пока печатаешь. выкл оставляет только emote канала и глобальные"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "эмоуты без учёта регистра"
@@ -5896,7 +5896,7 @@
     "message": "открой любую трансляцию twitch, kick или youtube и импортируй её эмоуты на вкладке канала — один клик, работает в каждом чате."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "забери все эмоуты 7tv, bttv и ffz с $CHANNEL$ в свой набор — один клик, видны в каждом чате.",
+    "message": "сохрани все emote 7tv, bttv и ffz с $CHANNEL$ — один клик, и они видны в каждом чате.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "в инвентаре"
+    "message": "сохранено"
   },
   "hsbtn_not_in_inventory": {
-    "message": "нет в инвентаре"
+    "message": "не сохранено"
   },
   "hsbtn_open_on": {
     "message": "открыть на $PROVIDER$ →",

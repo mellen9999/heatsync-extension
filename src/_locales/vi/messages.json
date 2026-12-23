@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Một bảng cho chat trực tiếp của Twitch, Kick + YouTube. Kèm kho 5.000 emote miễn phí đi theo bạn vào mọi kênh"
+    "message": "Một bảng cho chat trực tiếp của Twitch, Kick + YouTube. Lưu emote của bạn trên thiết bị này và dùng ở mọi kênh, không cần tài khoản"
   },
   "common_loading": {
     "message": "đang tải..."
@@ -97,7 +97,7 @@
     "message": "toàn cầu"
   },
   "btn_tab_mine": {
-    "message": "kho"
+    "message": "của bạn"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "bỏ chặn emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "gỡ khỏi kho"
+    "message": "xóa"
   },
   "btn_ctx_add_inventory": {
     "message": "lưu"
@@ -904,7 +904,7 @@
     "message": "emote của bạn, ở mọi chat"
   },
   "mc_emote_cold_start_sub": {
-    "message": "kéo mọi emote 7tv, bttv và ffz từ $CHANNEL$ vào kho của bạn — một cú nhấp, hiện ở mọi chat.",
+    "message": "lưu toàn bộ emote 7tv, bttv & ffz từ $CHANNEL$ — một cú nhấp, hiện ở mọi chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "tại đây"
   },
   "mc_emote_in_set": {
-    "message": "kho"
+    "message": "đã lưu"
   },
   "mc_feed_delete_failed": {
     "message": "không xóa được — thử lại nhé"
@@ -1093,10 +1093,10 @@
     "message": "thanh mỏng trước tên cho biết người chat đã kiếm được bao nhiêu nhiệt"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "hiện emote trong kho"
+    "message": "hiện emote heatsync mà mọi người gửi"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "vẽ emote đến từ kho heatsync — của bạn hoặc của người chat khác. tắt thì hiện chữ thường. emote kênh và toàn cục không đổi"
+    "message": "vẽ các emote heatsync mà mọi người gửi — của bạn và của người khác. tắt thì hiện chữ thường. emote kênh và emote chung không bị ảnh hưởng"
   },
   "mc_settings_personal_emotes": {
     "message": "emote cá nhân 7tv"
@@ -1105,10 +1105,10 @@
     "message": "vẽ emote cá nhân mà người đăng ký 7tv đã chọn, trong chính dòng của họ. hỏi 7tv về người chat trong các kênh bạn đang mở; không gửi gì về bạn"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "gợi ý emote trong kho"
+    "message": "gợi ý emote tôi đã lưu"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "đưa kho của bạn vào tab-complete và gợi ý khi gõ. tắt thì chỉ còn emote kênh và toàn cục"
+    "message": "gợi ý emote bạn đã lưu khi bấm tab hoàn thành và khi gõ. tắt thì chỉ còn emote kênh và emote chung"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emote không phân biệt hoa thường"
@@ -5896,7 +5896,7 @@
     "message": "mở bất kỳ stream twitch, kick hoặc youtube nào, rồi nhập emote của kênh từ tab kênh — một cú bấm, dùng được trong mọi chat."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "kéo mọi emote 7tv, bttv & ffz của $CHANNEL$ vào bộ của bạn — một cú bấm, hiện trong mọi chat.",
+    "message": "lưu toàn bộ emote 7tv, bttv & ffz từ $CHANNEL$ — một cú nhấp, hiện ở mọi chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "đã có trong kho"
+    "message": "đã lưu"
   },
   "hsbtn_not_in_inventory": {
-    "message": "chưa có trong kho"
+    "message": "chưa lưu"
   },
   "hsbtn_open_on": {
     "message": "mở trên $PROVIDER$ →",

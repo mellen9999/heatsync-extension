@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Satu panel untuk sembang langsung Twitch, Kick + YouTube. Plus inventori 5,000 emote percuma yang ikut anda ke mana-mana saluran"
+    "message": "Satu panel untuk sembang langsung Twitch, Kick + YouTube. Simpan emote anda pada peranti dan guna di mana-mana saluran, tanpa akaun"
   },
   "common_loading": {
     "message": "memuat..."
@@ -97,7 +97,7 @@
     "message": "global"
   },
   "btn_tab_mine": {
-    "message": "inventori"
+    "message": "milik anda"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "buka sekatan emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "buang dari inventori"
+    "message": "buang"
   },
   "btn_ctx_add_inventory": {
     "message": "simpan"
@@ -904,7 +904,7 @@
     "message": "emote kau, dalam setiap sembang"
   },
   "mc_emote_cold_start_sub": {
-    "message": "bawa semua emote 7tv, bttv & ffz dari $CHANNEL$ ke inventori kau — satu klik, dipaparkan dalam setiap sembang.",
+    "message": "simpan semua emote 7tv, bttv & ffz dari $CHANNEL$ — satu klik, dipaparkan dalam setiap sembang.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "sini"
   },
   "mc_emote_in_set": {
-    "message": "inventori"
+    "message": "disimpan"
   },
   "mc_feed_delete_failed": {
     "message": "tak dapat padam — cuba lagi"
@@ -1093,10 +1093,10 @@
     "message": "bar nipis sebelum nama yang menunjukkan jumlah haba yang diperoleh chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "paparkan emote inventori"
+    "message": "papar emote heatsync yang dihantar orang"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "lukis emote daripada inventori heatsync — milik kau atau pengsembang lain. mati tunjuk perkataan biasa. emote saluran dan global tak terkesan"
+    "message": "melukis emote heatsync yang dihantar orang — milik anda dan penyembang lain. mati menunjukkan perkataan biasa. emote saluran dan global tidak terjejas"
   },
   "mc_settings_personal_emotes": {
     "message": "emote peribadi 7tv"
@@ -1105,10 +1105,10 @@
     "message": "lukis emote peribadi yang dipilih pelanggan 7tv, dalam baris mereka sendiri. bertanya 7tv tentang pensembang di saluran terbuka anda; tiada apa tentang anda dihantar bersama"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "cadangkan emote inventori"
+    "message": "cadangkan emote saya yang disimpan"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "tawarkan inventori kau dalam tab-complete dan cadangan menaip. mati tinggalkan emote saluran dan global sahaja"
+    "message": "menawarkan emote anda yang disimpan semasa tab-complete dan menaip. mati meninggalkan emote saluran dan global sahaja"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "padanan emote tak peka huruf"
@@ -5896,7 +5896,7 @@
     "message": "buka mana-mana strim twitch, kick atau youtube, kemudian import emotenya dari tab saluran — satu klik, berfungsi dalam setiap sembang."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "tarik setiap emote 7tv, bttv & ffz dari $CHANNEL$ ke set anda — satu klik, dipaparkan dalam setiap sembang.",
+    "message": "simpan semua emote 7tv, bttv & ffz dari $CHANNEL$ — satu klik, dipaparkan dalam setiap sembang.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "dalam inventori"
+    "message": "disimpan"
   },
   "hsbtn_not_in_inventory": {
-    "message": "tiada dalam inventori"
+    "message": "belum disimpan"
   },
   "hsbtn_open_on": {
     "message": "buka di $PROVIDER$ →",

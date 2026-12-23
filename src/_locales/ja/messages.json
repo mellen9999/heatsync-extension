@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Twitch・Kick・YouTube のライブチャットをひとつのパネルに。さらに、どのチャンネルでも使える5,000枠の無料エモートインベントリ"
+    "message": "Twitch・Kick・YouTube のライブチャットをひとつのパネルに。自分のエモートをこの端末に保存して、どのチャンネルでもアカウントなしで使えます"
   },
   "common_loading": {
     "message": "読み込み中..."
@@ -97,7 +97,7 @@
     "message": "グローバル"
   },
   "btn_tab_mine": {
-    "message": "インベントリ"
+    "message": "あなたの"
   },
   "btn_tab_emoji": {
     "message": "絵文字"
@@ -124,7 +124,7 @@
     "message": "エモートのブロックを解除"
   },
   "btn_ctx_remove_inventory": {
-    "message": "インベントリから削除"
+    "message": "削除"
   },
   "btn_ctx_add_inventory": {
     "message": "保存"
@@ -904,7 +904,7 @@
     "message": "あなたの emote を、すべてのチャットで"
   },
   "mc_emote_cold_start_sub": {
-    "message": "$CHANNEL$ の 7tv・bttv・ffz emote を全部インベントリに取り込む — ワンクリックで、どのチャットでも表示される。",
+    "message": "$CHANNEL$ の 7tv・bttv・ffz emote をすべて保存 — ワンクリックで、どのチャットでも表示される。",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "ここ"
   },
   "mc_emote_in_set": {
-    "message": "インベントリ"
+    "message": "保存済み"
   },
   "mc_feed_delete_failed": {
     "message": "削除できなかった — もう一度試して"
@@ -1093,10 +1093,10 @@
     "message": "名前の前に細いバーで、チャッターが獲得したヒートを表示"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "インベントリ emote を表示"
+    "message": "ほかの人が送る heatsync emote を表示"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "heatsync インベントリ由来の emote を描画 — 自分のも他のチャッターのも。オフだと単なる文字で表示。チャンネル emote とグローバル emote は影響なし"
+    "message": "ほかの人が送る heatsync の emote を描画 — 自分のも他のチャッターのも。オフだと単なる文字で表示。チャンネル emote とグローバル emote は影響なし"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv パーソナルエモート"
@@ -1105,10 +1105,10 @@
     "message": "7tv サブスクライバーが選んだパーソナルエモートをその人の行に表示。開いているチャンネルのチャッターを 7tv に問い合わせるが、あなたの情報は送らない"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "インベントリ emote を提案"
+    "message": "保存した emote を候補に出す"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "tab 補完と入力中の候補にインベントリを出す。オフだとチャンネル emote とグローバル emote だけ"
+    "message": "tab 補完や入力中の候補に、保存した emote を出します。オフだとチャンネル emote とグローバル emote だけになります"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "大文字小文字を区別しない"
@@ -5896,7 +5896,7 @@
     "message": "twitch・kick・youtube の配信を開いて、チャンネルタブからエモートを取り込もう — ワンクリックで全チャットに反映。"
   },
   "hsbtn_cold_sub_chan": {
-    "message": "$CHANNEL$ の 7tv・bttv・ffz エモートをすべてセットに取り込む — ワンクリックで全チャットに表示。",
+    "message": "$CHANNEL$ の 7tv・bttv・ffz emote をすべて保存 — ワンクリックで、どのチャットでも表示される。",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "インベントリにあり"
+    "message": "保存済み"
   },
   "hsbtn_not_in_inventory": {
-    "message": "インベントリになし"
+    "message": "未保存"
   },
   "hsbtn_open_on": {
     "message": "$PROVIDER$ で開く →",

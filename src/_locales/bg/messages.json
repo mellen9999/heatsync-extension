@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Един панел за живия чат на Twitch, Kick + YouTube. Плюс безплатен инвентар с 5 000 емотикона, който те следва във всеки канал"
+    "message": "Един панел за живия чат на Twitch, Kick + YouTube. Запазвай свои емотикони на това устройство и ползвай във всеки канал, без акаунт"
   },
   "common_loading": {
     "message": "зарежда се..."
@@ -97,7 +97,7 @@
     "message": "глобални"
   },
   "btn_tab_mine": {
-    "message": "инвентар"
+    "message": "твои"
   },
   "btn_tab_emoji": {
     "message": "емоджи"
@@ -124,7 +124,7 @@
     "message": "отблокирай emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "премахни от инвентара"
+    "message": "премахни"
   },
   "btn_ctx_add_inventory": {
     "message": "запази"
@@ -904,7 +904,7 @@
     "message": "твоите emotes, във всеки чат"
   },
   "mc_emote_cold_start_sub": {
-    "message": "вземи всички 7tv, bttv и ffz emotes от $CHANNEL$ в инвентара си — един клик, показват се във всеки чат.",
+    "message": "запази всички 7tv, bttv и ffz емотикони от $CHANNEL$ — един клик, показват се във всеки чат.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "тук"
   },
   "mc_emote_in_set": {
-    "message": "инвентар"
+    "message": "запазено"
   },
   "mc_feed_delete_failed": {
     "message": "не можах да изтрия — опитай пак"
@@ -1093,10 +1093,10 @@
     "message": "тънка лента пред името, показваща колко топлина е натрупал чатър"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "показвай emotes от инвентара"
+    "message": "показвай емотиконите на heatsync, които хората пращат"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "рисува emotes от heatsync инвентар — твоя или на друг чатър. изключено показва простата дума. канални и глобални emotes не се засягат"
+    "message": "рисува емотиконите на heatsync, които хората пращат — твоите и на другите. изключено показва обикновената дума. емотиконите на канала и глобалните не се променят"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv лични emotes"
@@ -1105,10 +1105,10 @@
     "message": "рисува личните emotes, избрани от 7tv абонатите, в техните редове. пита 7tv за чатъри в отворените ти канали; нищо за теб не отива с това"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "предлагай emotes от инвентара"
+    "message": "предлагай моите запазени емотикони"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "предлага инвентара ти при tab допълване и предложения докато пишеш. изключено оставя само канални и глобални emotes"
+    "message": "предлага запазените ти емотикони при допълване с tab и докато пишеш. изключено оставя само емотиконите на канала и глобалните"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "емоути без значение на регистъра"
@@ -5896,7 +5896,7 @@
     "message": "отвори който и да е twitch, kick или youtube стрийм, после импортирай emotes му от таба на канала — един клик, работи във всеки чат."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "вземи всеки 7tv, bttv и ffz emote от $CHANNEL$ в твоя сет — един клик, показва се във всеки чат.",
+    "message": "запази всички 7tv, bttv и ffz емотикони от $CHANNEL$ — един клик, показват се във всеки чат.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "в инвентара"
+    "message": "запазено"
   },
   "hsbtn_not_in_inventory": {
-    "message": "не е в инвентара"
+    "message": "незапазено"
   },
   "hsbtn_open_on": {
     "message": "отвори в $PROVIDER$ →",

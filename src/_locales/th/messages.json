@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "แผงเดียวสำหรับแชทสดของ Twitch, Kick + YouTube พร้อมคลังอิโมทฟรี 5,000 ช่องที่ติดตามคุณไปทุกช่อง"
+    "message": "แผงเดียวสำหรับแชทสดของ Twitch, Kick + YouTube บันทึกอิโมทของคุณไว้ในอุปกรณ์นี้ ใช้ได้ทุกช่อง ไม่ต้องมีบัญชี"
   },
   "common_loading": {
     "message": "กำลังโหลด..."
@@ -97,7 +97,7 @@
     "message": "ทั่วไป"
   },
   "btn_tab_mine": {
-    "message": "คลัง"
+    "message": "ของคุณ"
   },
   "btn_tab_emoji": {
     "message": "อีโมจิ"
@@ -124,7 +124,7 @@
     "message": "ปลดบล็อกอีโมต"
   },
   "btn_ctx_remove_inventory": {
-    "message": "นำออกจากคลัง"
+    "message": "ลบ"
   },
   "btn_ctx_add_inventory": {
     "message": "บันทึก"
@@ -904,7 +904,7 @@
     "message": "emotes ของคุณ ในทุกแชท"
   },
   "mc_emote_cold_start_sub": {
-    "message": "ดึง emotes 7tv, bttv และ ffz ทั้งหมดจาก $CHANNEL$ เข้าคลังของคุณ — คลิกเดียว แสดงในทุกแชท",
+    "message": "บันทึกอิโมท 7tv, bttv และ ffz ทั้งหมดจาก $CHANNEL$ — คลิกเดียว แสดงในทุกแชท",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "ที่นี่"
   },
   "mc_emote_in_set": {
-    "message": "คลัง"
+    "message": "บันทึกแล้ว"
   },
   "mc_feed_delete_failed": {
     "message": "ลบไม่สำเร็จ — ลองอีกครั้ง"
@@ -1093,10 +1093,10 @@
     "message": "แถบบางก่อนชื่อที่แสดงว่าผู้แชทได้รับความร้อนเท่าไร"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "แสดง emotes จากคลัง"
+    "message": "แสดงอิโมท heatsync ที่คนอื่นส่ง"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "วาด emotes จากคลัง heatsync — ของคุณหรือของคนอื่น ปิดจะแสดงเป็นคำเฉยๆ emotes ของช่องและส่วนกลางไม่กระทบ"
+    "message": "วาดอิโมท heatsync ที่ผู้คนส่ง ทั้งของคุณและของคนอื่น ปิดแล้วจะแสดงเป็นคำธรรมดา อิโมทของช่องและอิโมททั่วไปไม่ได้รับผลกระทบ"
   },
   "mc_settings_personal_emotes": {
     "message": "อีโมตส่วนตัว 7tv"
@@ -1105,10 +1105,10 @@
     "message": "แสดงอีโมตส่วนตัวที่ผู้ซับ 7tv เลือกไว้ ในข้อความของเขาเอง ถาม 7tv เรื่องผู้แชทในช่องที่เปิดอยู่ ไม่ส่งข้อมูลของคุณไปด้วย"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "แนะนำ emotes จากคลัง"
+    "message": "แนะนำอิโมทที่ฉันบันทึกไว้"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "เสนอคลังของคุณตอนกด tab เติมคำและตอนพิมพ์ ปิดจะเหลือเฉพาะ emotes ของช่องและส่วนกลาง"
+    "message": "แนะนำอิโมทที่คุณบันทึกไว้ตอนกด tab เติมคำและตอนพิมพ์ ปิดแล้วจะเหลือเฉพาะอิโมทของช่องและอิโมททั่วไป"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "จับอิโมตไม่สนตัวพิมพ์ใหญ่เล็ก"
@@ -5896,7 +5896,7 @@
     "message": "เปิดสตรีม twitch, kick หรือ youtube ใดก็ได้ แล้วนำเข้าอีโมตจากแท็บช่อง — คลิกเดียว ใช้ได้ทุกแชท"
   },
   "hsbtn_cold_sub_chan": {
-    "message": "ดึงอีโมต 7tv, bttv และ ffz ทั้งหมดจาก $CHANNEL$ เข้าเซ็ตของคุณ — คลิกเดียว แสดงในทุกแชท",
+    "message": "บันทึกอิโมท 7tv, bttv และ ffz ทั้งหมดจาก $CHANNEL$ — คลิกเดียว แสดงในทุกแชท",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "อยู่ในคลัง"
+    "message": "บันทึกแล้ว"
   },
   "hsbtn_not_in_inventory": {
-    "message": "ไม่อยู่ในคลัง"
+    "message": "ยังไม่บันทึก"
   },
   "hsbtn_open_on": {
     "message": "เปิดบน $PROVIDER$ →",

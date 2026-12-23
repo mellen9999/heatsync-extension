@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Jeden panel pro živý chat Twitch, Kick + YouTube. K tomu bezplatný inventář na 5 000 emotů, který vás provází každým kanálem"
+    "message": "Jeden panel pro živý chat Twitch, Kick + YouTube. Ukládej si vlastní emoty do zařízení a používej je v každém kanálu, bez účtu"
   },
   "common_loading": {
     "message": "načítám..."
@@ -97,7 +97,7 @@
     "message": "globální"
   },
   "btn_tab_mine": {
-    "message": "inventář"
+    "message": "tvoje"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "odblokovat emotku"
   },
   "btn_ctx_remove_inventory": {
-    "message": "odebrat z inventáře"
+    "message": "odebrat"
   },
   "btn_ctx_add_inventory": {
     "message": "uložit"
@@ -904,7 +904,7 @@
     "message": "tvoje emotes v každém chatu"
   },
   "mc_emote_cold_start_sub": {
-    "message": "stáhni všechny emotes z 7tv, bttv a ffz z $CHANNEL$ do svého inventáře — jeden klik, zobrazí se v každém chatu.",
+    "message": "ulož všechny emoty ze 7tv, bttv a ffz z $CHANNEL$ — jedno kliknutí, zobrazí se v každém chatu.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "tady"
   },
   "mc_emote_in_set": {
-    "message": "inventář"
+    "message": "uloženo"
   },
   "mc_feed_delete_failed": {
     "message": "smazání selhalo — zkus to znovu"
@@ -1093,10 +1093,10 @@
     "message": "tenký pruh před jménem ukazující, kolik žáru chatař získal"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "zobrazovat emotes z inventáře"
+    "message": "zobrazovat emoty heatsync, které lidé posílají"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "vykreslí emotes z heatsync inventáře — tvého nebo jiného chattera. vypnuto místo toho ukáže holé slovo. kanálové a globální emotes se nemění"
+    "message": "vykreslí emoty heatsync, které lidé posílají — tvoje i ostatních. vypnuto ukáže prosté slovo. emoty kanálu a globální se nemění"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv osobní emotky"
@@ -1105,10 +1105,10 @@
     "message": "vykreslit osobní emotky, které vybrali 7tv subscribeři, v jejich řádcích. ptá se 7tv na chattery v tvých otevřených kanálech; nic o tobě se neodesílá"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "navrhovat emotes z inventáře"
+    "message": "navrhovat moje uložené emoty"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "nabídne tvůj inventář v tab-doplňování a návrzích při psaní. vypnuto nechá jen kanálové a globální emotes"
+    "message": "nabízí tvoje uložené emoty při doplňování tabem a při psaní. vypnuto nechá jen emoty kanálu a globální"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emoty bez ohledu na velikost písmen"
@@ -5896,7 +5896,7 @@
     "message": "otevři libovolný stream na twitchi, kicku nebo youtube a importuj jeho emotky z tabu kanálu — jedno kliknutí, funguje v každém chatu."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "přenes všechny emotky 7tv, bttv a ffz z $CHANNEL$ do svého setu — jedno kliknutí, zobrazí se v každém chatu.",
+    "message": "ulož všechny emoty ze 7tv, bttv a ffz z $CHANNEL$ — jedno kliknutí, zobrazí se v každém chatu.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "v inventáři"
+    "message": "uloženo"
   },
   "hsbtn_not_in_inventory": {
-    "message": "není v inventáři"
+    "message": "neuloženo"
   },
   "hsbtn_open_on": {
     "message": "otevřít na $PROVIDER$ →",

@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Eén paneel voor de livechat van Twitch, Kick + YouTube. Plus een gratis inventaris met 5.000 emotes die met je meegaat in elk kanaal"
+    "message": "Eén paneel voor de livechat van Twitch, Kick + YouTube. Bewaar je eigen emotes op je apparaat, voor elk kanaal, zonder account"
   },
   "common_loading": {
     "message": "laden..."
@@ -97,7 +97,7 @@
     "message": "globaal"
   },
   "btn_tab_mine": {
-    "message": "inventaris"
+    "message": "van jou"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "emote deblokkeren"
   },
   "btn_ctx_remove_inventory": {
-    "message": "uit inventaris verwijderen"
+    "message": "verwijder"
   },
   "btn_ctx_add_inventory": {
     "message": "opslaan"
@@ -904,7 +904,7 @@
     "message": "jouw emotes, in elke chat"
   },
   "mc_emote_cold_start_sub": {
-    "message": "haal alle 7tv-, bttv- & ffz-emotes van $CHANNEL$ in je inventaris — één klik, werkt in elke chat.",
+    "message": "sla alle 7tv-, bttv- en ffz-emotes van $CHANNEL$ op — één klik, ze verschijnen in elke chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "hier"
   },
   "mc_emote_in_set": {
-    "message": "inventaris"
+    "message": "opgeslagen"
   },
   "mc_feed_delete_failed": {
     "message": "verwijderen mislukt — probeer opnieuw"
@@ -1093,10 +1093,10 @@
     "message": "een dunne balk voor de naam die toont hoeveel hitte een chatter heeft verdiend"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "inventaris-emotes tonen"
+    "message": "heatsync-emotes tonen die mensen sturen"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "teken emotes uit een heatsync-inventaris — die van jou of van een andere chatter. uit toont het kale woord. kanaal- en globale emotes blijven zoals ze zijn"
+    "message": "tekent de heatsync-emotes die mensen sturen — de jouwe en die van anderen. uit toont het gewone woord. kanaal- en globale emotes blijven zoals ze zijn"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv persoonlijke emotes"
@@ -1105,10 +1105,10 @@
     "message": "toon de persoonlijke emotes die 7tv-abonnees kozen, in hun eigen regels. vraagt 7tv naar chatters in je geopende kanalen; er gaat niets over jou mee"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "inventaris-emotes voorstellen"
+    "message": "mijn opgeslagen emotes voorstellen"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "bied je inventaris aan bij tab-aanvullen en typsuggesties. uit laat alleen kanaal- en globale emotes over"
+    "message": "biedt je opgeslagen emotes aan bij tab-aanvullen en tijdens het typen. uit laat alleen kanaal- en globale emotes over"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emotes hoofdletterongevoelig"
@@ -5896,7 +5896,7 @@
     "message": "open een twitch-, kick- of youtube-stream en importeer de emotes via de kanaaltab — één klik, werkt in elke chat."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "haal alle 7tv-, bttv- en ffz-emotes van $CHANNEL$ in je set — één klik, zichtbaar in elke chat.",
+    "message": "sla alle 7tv-, bttv- en ffz-emotes van $CHANNEL$ op — één klik, ze verschijnen in elke chat.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "in inventaris"
+    "message": "opgeslagen"
   },
   "hsbtn_not_in_inventory": {
-    "message": "niet in inventaris"
+    "message": "niet opgeslagen"
   },
   "hsbtn_open_on": {
     "message": "openen op $PROVIDER$ →",

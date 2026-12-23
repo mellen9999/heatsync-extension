@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Egy panel a Twitch, Kick + YouTube élő chathez. Ráadásul ingyenes, 5 000 helyes emote-tár, ami minden csatornára veled tart"
+    "message": "Egy panel a Twitch, Kick + YouTube élő chathez. Mentsd el az emote-jaidat az eszközödre, és használd bárhol, fiók nélkül"
   },
   "common_loading": {
     "message": "betöltés..."
@@ -97,7 +97,7 @@
     "message": "globális"
   },
   "btn_tab_mine": {
-    "message": "leltár"
+    "message": "a tieid"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "emote tiltás feloldása"
   },
   "btn_ctx_remove_inventory": {
-    "message": "eltávolítás a leltárból"
+    "message": "eltávolítás"
   },
   "btn_ctx_add_inventory": {
     "message": "mentés"
@@ -904,7 +904,7 @@
     "message": "az emote-jaid minden chatben"
   },
   "mc_emote_cold_start_sub": {
-    "message": "húzd be $CHANNEL$ összes 7tv, bttv és ffz emote-ját a készletedbe — egy kattintás, minden chatben megjelenik.",
+    "message": "mentsd el $CHANNEL$ összes 7tv-, bttv- és ffz-emote-ját — egy kattintás, és minden chatben megjelennek.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "itt"
   },
   "mc_emote_in_set": {
-    "message": "leltár"
+    "message": "mentve"
   },
   "mc_feed_delete_failed": {
     "message": "nem sikerült törölni — próbáld újra"
@@ -1093,10 +1093,10 @@
     "message": "vékony sáv a név előtt, amely mutatja, mennyi hőt szerzett a csevegő"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "készlet-emote-ok megjelenítése"
+    "message": "az emberek által küldött heatsync emote-ok megjelenítése"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "kirajzolja a heatsync készletből jövő emote-okat — a tieidet és másokét is. kikapcsolva sima szó látszik helyette. a csatorna és globális emote-okat nem érinti"
+    "message": "kirajzolja az emberek által küldött heatsync emote-okat — a tieidet és másokét is. kikapcsolva a sima szót mutatja. a csatorna és a globális emote-okat nem érinti"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv személyes emote-ok"
@@ -1105,10 +1105,10 @@
     "message": "a 7tv subscriberek által választott személyes emote-ok megjelenítése a soraikban. a megnyitott csatornáid csevegőiről kérdez a 7tv-nél; rólad semmi sem megy vele"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "készlet-emote-ok javaslata"
+    "message": "mentett emote-jaim javaslata"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "felkínálja a készletedet a tab-kiegészítésben és a gépelés közbeni javaslatokban. kikapcsolva csak a csatorna és globális emote-ok maradnak"
+    "message": "felkínálja a mentett emote-jaidat tabos kiegészítésnél és gépelés közben. kikapcsolva csak a csatorna és a globális emote-ok maradnak"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "kis- és nagybetűre nem érzékeny emote-ok"
@@ -5896,7 +5896,7 @@
     "message": "nyiss meg bármilyen twitch, kick vagy youtube streamet, majd importáld az emote-jait a csatornalapról — egy kattintás, minden chatben működik."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "húzd át $CHANNEL$ összes 7tv, bttv és ffz emote-ját a készletedbe — egy kattintás, minden chatben megjelenik.",
+    "message": "mentsd el $CHANNEL$ összes 7tv-, bttv- és ffz-emote-ját — egy kattintás, és minden chatben megjelennek.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "a készletben"
+    "message": "mentve"
   },
   "hsbtn_not_in_inventory": {
-    "message": "nincs a készletben"
+    "message": "nincs mentve"
   },
   "hsbtn_open_on": {
     "message": "megnyitás: $PROVIDER$ →",

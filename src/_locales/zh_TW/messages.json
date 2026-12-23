@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "一個面板同時看 Twitch、Kick、YouTube 直播聊天。另有 5,000 個免費表情位，隨你進入任何頻道"
+    "message": "一個面板同時看 Twitch、Kick、YouTube 直播聊天。把自己的表情存在這台裝置上，任何頻道都能用，不需要帳號"
   },
   "common_loading": {
     "message": "載入中..."
@@ -97,7 +97,7 @@
     "message": "全域"
   },
   "btn_tab_mine": {
-    "message": "庫存"
+    "message": "你的"
   },
   "btn_tab_emoji": {
     "message": "表情符號"
@@ -124,7 +124,7 @@
     "message": "解除封鎖"
   },
   "btn_ctx_remove_inventory": {
-    "message": "從庫存移除"
+    "message": "移除"
   },
   "btn_ctx_add_inventory": {
     "message": "儲存"
@@ -904,7 +904,7 @@
     "message": "你的 emote，所有聊天室通用"
   },
   "mc_emote_cold_start_sub": {
-    "message": "把 $CHANNEL$ 的所有 7tv、bttv 和 ffz emote 一鍵拉進你的庫存 — 在所有聊天室中顯示。",
+    "message": "儲存 $CHANNEL$ 的全部 7tv、bttv 和 ffz 表情 — 點一下，在每個聊天裡都能顯示。",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "本頻道"
   },
   "mc_emote_in_set": {
-    "message": "庫存"
+    "message": "已儲存"
   },
   "mc_feed_delete_failed": {
     "message": "刪除失敗 — 請重試"
@@ -1093,10 +1093,10 @@
     "message": "名稱前的細條，顯示聊天者獲得的熱度"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "顯示庫存 emote"
+    "message": "顯示別人傳送的 heatsync 表情"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "繪製來自 heatsync 庫存的 emote — 你的或其他使用者的。關閉則顯示純文字。頻道和全域 emote 不受影響"
+    "message": "繪製別人傳送的 heatsync 表情，你的和其他聊天者的都算。關閉則顯示為一般文字。頻道表情和全域表情不受影響"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv 個人表情"
@@ -1105,10 +1105,10 @@
     "message": "在其自己的行中繪製 7tv 訂閱者選的個人表情。會向 7tv 查詢你已開啟頻道中的聊天者；不會附帶任何關於你的資料"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "建議庫存 emote"
+    "message": "推薦我儲存的表情"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "在 tab 補全和輸入建議中提供你的庫存。關閉則只保留頻道和全域 emote"
+    "message": "在 tab 補全和輸入建議裡提供你儲存的表情。關閉後只剩頻道表情和全域表情"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "表情不分大小寫"
@@ -5896,7 +5896,7 @@
     "message": "開啟任一 twitch、kick 或 youtube 直播，然後在頻道分頁匯入其表情 — 一鍵搞定，所有聊天通用。"
   },
   "hsbtn_cold_sub_chan": {
-    "message": "把 $CHANNEL$ 的所有 7tv、bttv 和 ffz 表情拉進你的表情集 — 一鍵搞定，所有聊天都能顯示。",
+    "message": "儲存 $CHANNEL$ 的全部 7tv、bttv 和 ffz 表情 — 點一下，在每個聊天裡都能顯示。",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "在庫存中"
+    "message": "已儲存"
   },
   "hsbtn_not_in_inventory": {
-    "message": "不在庫存中"
+    "message": "未儲存"
   },
   "hsbtn_open_on": {
     "message": "在 $PROVIDER$ 開啟 →",

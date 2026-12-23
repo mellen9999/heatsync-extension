@@ -3,7 +3,7 @@
     "message": "heatsync"
   },
   "manifest_description": {
-    "message": "Ét panel til livechat på Twitch, Kick + YouTube. Plus et gratis lager med 5.000 emotes, der følger dig til enhver kanal"
+    "message": "Ét panel til livechat på Twitch, Kick + YouTube. Gem dine egne emotes på denne enhed og brug dem i enhver kanal, uden konto"
   },
   "common_loading": {
     "message": "indlæser..."
@@ -97,7 +97,7 @@
     "message": "globale"
   },
   "btn_tab_mine": {
-    "message": "inventar"
+    "message": "dine"
   },
   "btn_tab_emoji": {
     "message": "emoji"
@@ -124,7 +124,7 @@
     "message": "fjern blokering af emote"
   },
   "btn_ctx_remove_inventory": {
-    "message": "fjern fra inventar"
+    "message": "fjern"
   },
   "btn_ctx_add_inventory": {
     "message": "gem"
@@ -904,7 +904,7 @@
     "message": "dine emotes, i alle chats"
   },
   "mc_emote_cold_start_sub": {
-    "message": "hent alle 7tv-, bttv- og ffz-emotes fra $CHANNEL$ ind i dit inventar — ét klik, vises i alle chats.",
+    "message": "gem alle 7tv-, bttv- og ffz-emotes fra $CHANNEL$ — ét klik, vises i alle chats.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -943,7 +943,7 @@
     "message": "her"
   },
   "mc_emote_in_set": {
-    "message": "inventar"
+    "message": "gemt"
   },
   "mc_feed_delete_failed": {
     "message": "kunne ikke slette — prøv igen"
@@ -1093,10 +1093,10 @@
     "message": "en tynd bjælke før navnet, der viser hvor meget varme en chatter har optjent"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "vis inventar-emotes"
+    "message": "vis heatsync-emotes, folk sender"
   },
   "mc_settings_render_inventory_emotes_desc": {
-    "message": "tegn emotes fra et heatsync-inventar — dit eller en anden chatters. fra viser det rene ord i stedet. kanal- og globale emotes er upåvirkede"
+    "message": "tegner de heatsync-emotes, folk sender — dine og andres. slået fra viser det almindelige ord. kanal- og globale emotes er upåvirkede"
   },
   "mc_settings_personal_emotes": {
     "message": "7tv personlige emotes"
@@ -1105,10 +1105,10 @@
     "message": "tegn de personlige emotes 7tv-subscribers valgte, i deres egne linjer. spørger 7tv om chattere i dine åbne kanaler; intet om dig følger med"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "foreslå inventar-emotes"
+    "message": "foreslå mine gemte emotes"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
-    "message": "tilbyd dit inventar i tab-udfyldning og forslag mens du skriver. fra efterlader kun kanal- og globale emotes"
+    "message": "tilbyder dine gemte emotes ved tab-fuldførelse og mens du skriver. slået fra efterlader kun kanal- og globale emotes"
   },
   "mc_settings_case_insensitive_emotes": {
     "message": "emotes uden store/små bogstaver"
@@ -5896,7 +5896,7 @@
     "message": "åbn en twitch-, kick- eller youtube-stream, og importér så dens emotes fra kanalfanen — ét klik, virker i alle chats."
   },
   "hsbtn_cold_sub_chan": {
-    "message": "hent alle 7tv-, bttv- og ffz-emotes fra $CHANNEL$ ind i dit sæt — ét klik, vises i alle chats.",
+    "message": "gem alle 7tv-, bttv- og ffz-emotes fra $CHANNEL$ — ét klik, vises i alle chats.",
     "placeholders": {
       "channel": {
         "content": "$1"
@@ -6055,10 +6055,10 @@
     }
   },
   "hsbtn_in_inventory": {
-    "message": "i inventar"
+    "message": "gemt"
   },
   "hsbtn_not_in_inventory": {
-    "message": "ikke i inventar"
+    "message": "ikke gemt"
   },
   "hsbtn_open_on": {
     "message": "åbn på $PROVIDER$ →",

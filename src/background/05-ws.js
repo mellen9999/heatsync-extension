@@ -223,7 +223,7 @@ async function tellPlusNotice(notice) {
     const tabs = await getMatchingTabs()
     const got = await Promise.all(
       tabs.map((tab) =>
-        browser.tabs.sendMessage(tab.id, { type: 'plus_notice', code: notice.code, until: notice.until }).then(
+        tabSend(tab.id, { type: 'plus_notice', code: notice.code, until: notice.until }).then(
           () => true,
           () => false,
         ),
@@ -796,6 +796,8 @@ async function getMatchingTabs() {
   _cachedTabs = await browser.tabs.query({
     url: ['*://*.twitch.tv/*', '*://*.kick.com/*', '*://*.youtube.com/*', '*://*.heatsync.org/*', '*://heatsync.org/*'],
   })
+  // an open side panel hears every broadcast a platform tab does (tabSend routes it down the port)
+  if (panelPorts.size) _cachedTabs = [..._cachedTabs, { id: PANEL_TAB_ID, url: browser.runtime.getURL(PANEL_PAGE) }]
   _cachedTabsAt = now
   return _cachedTabs
 }
@@ -864,7 +866,7 @@ async function broadcastToTabs(message) {
   try {
     const tabs = await getMatchingTabs()
     for (const tab of tabs) {
-      browser.tabs.sendMessage(tab.id, message).catch(() => {})
+      tabSend(tab.id, message).catch(() => {})
     }
   } catch (e) {
     console.error('[HS] broadcastToTabs error:', e)

@@ -23,7 +23,13 @@ const SECRET = 'oauth-secret-cookie-value'
 const SESSION_START = SRC.indexOf('const TWITCH_WEB_CLIENT_ID')
 const SESSION_END = SRC.indexOf("// Fetch user's emote inventory via HTTP")
 if (SESSION_START < 0 || SESSION_END < SESSION_START) throw new Error('TWITCH SESSION markers missing')
-const SESSION = SRC.slice(SESSION_START, SESSION_END)
+// the side panel's pseudo tab (01-panel-page.js): its id and page, as the real source names them
+const PANEL_CONSTS = ['PANEL_TAB_ID', 'PANEL_PAGE'].map((name) => {
+  const line = SRC.match(new RegExp(`^const ${name} = .*$`, 'm'))?.[0]
+  if (!line) throw new Error(`${name} missing from the background`)
+  return line
+})
+const SESSION = `${PANEL_CONSTS.join('\n')}\n${SRC.slice(SESSION_START, SESSION_END)}`
 
 // the handler branches, from the first of ours up to get_inventory
 const BRANCH_START = SRC.indexOf("} else if (message.type === 'twitch_auth_status') {")
@@ -39,7 +45,7 @@ const GQL_BRANCH = SRC.slice(GQL_START, GQL_END)
 function load({ cookies = { 'auth-token': SECRET, name: 'Streamer' }, userInfo = null, fetchImpl } = {}) {
   const calls = { cookieReads: 0, fetches: [] }
   const browser = {
-    runtime: { id: EXT_ID },
+    runtime: { id: EXT_ID, getURL: (p) => `chrome-extension://${EXT_ID}/${p}` },
     cookies: {
       get: async ({ name }) => {
         calls.cookieReads++
@@ -101,6 +107,20 @@ describe('who may use the twitch login', () => {
       expect(load().twitchSessionSenderOk(onTab(url))).toBe(true)
     })
   }
+
+  // the browser's side panel: this extension's own page, which the message gate hands on as pseudo tab -2
+  const PANEL_URL = `chrome-extension://${EXT_ID}/sidepanel.html`
+  const panel = (over = {}) => ({ id: EXT_ID, url: PANEL_URL, tab: { id: -2, url: PANEL_URL }, frameId: 0, ...over })
+  test('allowed: the side panel page, as its pseudo tab', () => {
+    expect(load().twitchSessionSenderOk(panel())).toBe(true)
+  })
+  test('denied: the pseudo tab carrying any other page of the extension', () => {
+    const url = `chrome-extension://${EXT_ID}/popup.html`
+    expect(load().twitchSessionSenderOk(panel({ url, tab: { id: -2, url } }))).toBe(false)
+  })
+  test('denied: the pseudo tab from another extension', () => {
+    expect(load().twitchSessionSenderOk(panel({ id: 'someotherextensionidsomeotherext' }))).toBe(false)
+  })
 
   const denied = {
     'heatsync.org (its content script never needs it)': onTab('https://heatsync.org/chat'),

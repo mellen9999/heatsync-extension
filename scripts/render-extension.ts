@@ -53,6 +53,7 @@ import { rowKeysCheck } from './render/row-keys'
 import { settingsDoorsCheck } from './render/settings-doors'
 import { settingsLabelTipCheck } from './render/settings-label-tip'
 import { sendStripHeightCheck } from './render/send-strip-height'
+import { sidePanelCheck } from './render/side-panel'
 import { signedOutCheck } from './render/signed-out'
 import { simulcastModCheck } from './render/simulcast-mod'
 import { soundCheck } from './render/sounds'
@@ -202,6 +203,11 @@ try {
   // Text is all that travels, so the words read as the sender's own set (yours on your own row), and
   // a sender who holds nothing stays text. Real whispers tab, the sender-set batch answered locally.
   await section('whisperEmotesCheck', () => whisperEmotesCheck())
+
+  // ── the chat in the browser's own side panel ─────────────────────────────
+  // Opened by the popup's button, as a person would. A page with no tab under it: its rows, its twitch login for a
+  // send and its cleanup on close all come down its port from the worker, and a side panel is not a playwright page.
+  await section('sidePanelCheck', () => sidePanelCheck())
 
   // ── a mention goes to the line it was said in ────────────────────────────
   // Click, Enter in row mode and the row menu each open the room's tab with the line scrolled

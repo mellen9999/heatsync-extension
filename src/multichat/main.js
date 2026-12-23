@@ -172,7 +172,8 @@ async function init() {
     // Twitch: persistent overlay across every URL — directory, settings,
     // videos, etc. all keep the panel mounted. getOrCreateHsContainer
     // body-mounts when no .chat-shell exists; CSS squeezes twitch content.
-    isPopout = !!location.pathname.match(/^\/(popout|embed)\/[a-zA-Z0-9_-]+\/chat/)
+    // The browser's side panel fills like a pop-out (isPanelPage).
+    isPopout = isPanelPage || !!location.pathname.match(/^\/(popout|embed)\/[a-zA-Z0-9_-]+\/chat/)
   }
   // Per-site "hs off" — decided before a single watcher, listener or style exists, so an off site is
   // left exactly as the page made it. (Re-snapshotted below, where the later gates need it.)
@@ -2135,6 +2136,13 @@ async function init() {
     } else {
       waitForMount(() => kickChatroomLoose(), 'Kick chatroom')
     }
+  } else if (isPanelPage) {
+    // the browser's side panel: no host page to wait on, the panel is the whole page
+    _runOverlayMountPass('side panel body-mount', () => {
+      ensureUIElements()
+      bootSwitch()
+      startLayoutWatcher()
+    })
   } else {
     // Twitch: try to hook into React, fall back to MutationObserver
     tryHookReact()

@@ -65,6 +65,8 @@ async function handleMessage(message, sender, sendResponse) {
           if (tab.id === senderTabId) continue
           for (const relay of relays) browser.tabs.sendMessage(tab.id, relay).catch(() => {})
         }
+        // an open side panel is one more multichat host, with no tab to be found by url
+        if (panelPorts.size) for (const relay of relays) tabSend(PANEL_TAB_ID, relay)
       })
       .catch(() => {})
     sendResponse({ ok: true })

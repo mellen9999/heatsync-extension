@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "अलग विंडो"
   },
+  "popup_btn_sidebar": {
+    "message": "साइडबार में चैट"
+  },
   "popup_not_signed_in": {
     "message": "साइन इन नहीं हो — "
   },

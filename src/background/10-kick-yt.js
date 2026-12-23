@@ -668,7 +668,7 @@ async function bgYtReplayToTab(tabId, channelId) {
     if (!buf) return
     const msgs = buf.getAll().slice(-YT_REPLAY_TO_TAB_MAX)
     for (const m of msgs) {
-      browser.tabs.sendMessage(tabId, ytReplayMessageFor(channelId, m)).catch(() => {})
+      tabSend(tabId, ytReplayMessageFor(channelId, m)).catch(() => {})
     }
   } catch {}
 }

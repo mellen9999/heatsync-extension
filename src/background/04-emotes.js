@@ -1281,7 +1281,7 @@ function scheduleWsIdleCheck() {
     } catch {
       return // can't tell — leave the sockets alone (fail open)
     }
-    if (tabs.length === 0) {
+    if (tabs.length === 0 && !panelPorts.size) {
       const ws = seventvWebSocket
       if (ws && ws.readyState !== WebSocket.CLOSED) {
         log(' 7TV EventAPI: no platform tabs — closing idle socket')
@@ -1338,7 +1338,7 @@ function scheduleWsIdleCheck() {
     }
   }, SEVENTV_IDLE_GRACE_MS)
 }
-browser.tabs.onRemoved.addListener(scheduleWsIdleCheck)
+onTabGone(scheduleWsIdleCheck)
 browser.tabs.onUpdated.addListener((_tabId, changeInfo) => {
   if (changeInfo.url) scheduleWsIdleCheck()
 })

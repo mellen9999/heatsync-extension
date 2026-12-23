@@ -21,7 +21,7 @@ const BG_SRC = bgSource()
 // Carve scheduleWsIdleCheck's body so the assertions can't be satisfied by
 // stray matches elsewhere in the 13k-line file.
 const idleStart = BG_SRC.indexOf('function scheduleWsIdleCheck()')
-const idleEnd = BG_SRC.indexOf('browser.tabs.onRemoved.addListener(scheduleWsIdleCheck)', idleStart)
+const idleEnd = BG_SRC.indexOf('onTabGone(scheduleWsIdleCheck)', idleStart)
 const IDLE_CHECK = BG_SRC.slice(idleStart, idleEnd)
 
 describe('scheduleWsIdleCheck gates the SW lifelines on platform tabs', () => {
@@ -32,6 +32,11 @@ describe('scheduleWsIdleCheck gates the SW lifelines on platform tabs', () => {
 
   test('zero-tabs branch parks the BG IRC reader', () => {
     expect(IDLE_CHECK).toContain('bgIrcIdleClose()')
+  })
+
+  // the browser's side panel is chat with no tab under it: while one is open the readers stay up
+  test('an open side panel counts as a platform tab', () => {
+    expect(IDLE_CHECK).toContain('tabs.length === 0 && !panelPorts.size')
   })
 
   test('zero-tabs branch clears both 30s lifeline alarms', () => {

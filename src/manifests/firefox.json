@@ -291,6 +291,15 @@
     },
     "default_title": "heatsync"
   },
+  "sidebar_action": {
+    "default_panel": "sidepanel.html",
+    "default_title": "heatsync",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png"
+    },
+    "open_at_install": false
+  },
   "icons": {
     "16": "icon-16.png",
     "48": "icon-48.png",

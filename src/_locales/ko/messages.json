@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "팝아웃"
   },
+  "popup_btn_sidebar": {
+    "message": "사이드바에서 채팅"
+  },
   "popup_not_signed_in": {
     "message": "로그인 안 됨 — "
   },

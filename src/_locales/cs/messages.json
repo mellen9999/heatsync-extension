@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "samostatné okno"
   },
+  "popup_btn_sidebar": {
+    "message": "chat v postranním panelu"
+  },
   "popup_not_signed_in": {
     "message": "nepřihlášen — "
   },

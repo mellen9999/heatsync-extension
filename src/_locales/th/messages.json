@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "หน้าต่างแยก"
   },
+  "popup_btn_sidebar": {
+    "message": "แชทในแถบด้านข้าง"
+  },
   "popup_not_signed_in": {
     "message": "ยังไม่ได้ล็อกอิน — "
   },

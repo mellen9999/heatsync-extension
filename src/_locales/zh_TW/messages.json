@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "彈出視窗"
   },
+  "popup_btn_sidebar": {
+    "message": "在側邊欄聊天"
+  },
   "popup_not_signed_in": {
     "message": "未登入 — "
   },

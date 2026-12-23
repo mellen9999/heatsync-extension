@@ -20,6 +20,13 @@ const bgT = (key, subs) => {
     return key
   }
 }
+// A tab's close runs these. The side panel (01-panel-page.js) is one pseudo tab, and its last port closing runs
+// them for it too, so every per-tab cleanup covers it without knowing it exists.
+const tabGoneFns = []
+function onTabGone(fn) {
+  browser.tabs.onRemoved.addListener(fn)
+  tabGoneFns.push(fn)
+}
 // --- IndexedDB (service worker) ---
 // Big or hot blobs live here, never in storage.local: every storage.local.set
 // fires storage.onChanged in EVERY extension context with a listener (each
@@ -1589,7 +1596,7 @@ function dropScopedExtraJoins(tabId, only) {
 }
 
 // Clean up tab tracking on close
-browser.tabs.onRemoved.addListener((tabId) => {
+onTabGone((tabId) => {
   dropScopedExtraJoins(tabId)
   feedThreadSet(tabId, null)
   feedAuthorSet(tabId, null)
@@ -1651,7 +1658,7 @@ async function _maybeTriggerCrossFollowDrain(tabId) {
     browser.tabs.sendMessage(tabId, { type: 'cross_follow_drain', platform }).catch(() => {})
   }, 2500)
 }
-browser.tabs.onRemoved.addListener((tabId) => {
+onTabGone((tabId) => {
   _drainAttempted.delete(tabId)
 })
 const seventvEmoteSetIds = new Map() // channelName → 7TV emote set ID

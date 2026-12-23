@@ -112,6 +112,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ ok: false, error: 'unauthorized sender' })
     return true
   }
+  // the side panel asks as its pseudo tab (01-panel-page.js), so a reply or a join lands in it
+  sender = asPanelSender(sender)
 
   // A surface the user opened, buffered for the next health check-in. Named
   // surfaces only, no ids and no timing — see noteSurfaceOpen.

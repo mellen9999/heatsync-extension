@@ -16,7 +16,7 @@
  * heatsync (the profile has no login) files its pick, puts the ticket on the wire, and the echo draws the pick.
  * Add-on errors are counted at the end of each leg.
  */
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { OUT, sleep } from './e2e/lib'
 import { KEY, type Session, startSession } from './e2e/s30-driver'
@@ -341,6 +341,55 @@ await leg(
   },
   { heatsync_multichat: { channels: [{ id: CH, twitch: CH, kick: 'renderkick', youtube: 'RENDERLIVEXX' }] }, user_info: { username: 'probeuser' } },
 )
+
+// ── firefox's own sidebar: the chat opened by the popup's button, as a person opens it ──
+// The sidebar's page has no tab under it: its room, its rows and its listeners all come down its port from the
+// background page. Read from another of the add-on's pages (same process, browser.extension.getViews).
+{
+  console.log('\n── firefox sidebar ──')
+  const web = startFixtureWeb()
+  const t0 = Date.now()
+  const s = await startSession(EXT, { profile: web.profile, prefs: web.prefs })
+  try {
+    await s.store({ heatsync_multichat: { channels: [{ id: CH, twitch: CH, kick: '', youtube: '' }] } })
+    // store left the add-on's popup page in front, in a tab: its button is pressed there
+    const label = EN.popup_btn_sidebar.message
+    const shown = await s.ff.page<boolean>("const b = document.getElementById('sidebar-btn'); return !!b && !b.hidden && b.textContent === arguments[0]", [label])
+    check(shown, `sidebar: the popup shows "${label}"`, 'sidebar: the popup shows no sidebar button')
+    const btn = await s.ff.page<Record<string, string>>("return document.getElementById('sidebar-btn')")
+    await s.ff.wd('POST', `/element/${btn[EL]}/click`, {})
+    const open = await until(() => s.ff.privileged<boolean>("return Services.wm.getMostRecentWindow('navigator:browser').SidebarController.isOpen"), 10_000)
+    check(open, "sidebar: pressing it opens firefox's sidebar", 'sidebar: pressing it opened nothing')
+    // the popup closed itself: come back to the first tab, then open one of the add-on's pages to read the sidebar from
+    await s.main.front()
+    const id = JSON.parse(readFileSync(join(EXT, 'manifest.json'), 'utf8')).browser_specific_settings.gecko.id
+    const host = await s.ff.privileged<string>('return WebExtensionPolicy.getByID(arguments[0]).mozExtensionHostname', [id])
+    await s.newTab()
+    await s.ff.goto(`moz-extension://${host}/welcome.html`)
+    const view = <T>(body: string) => s.ff.page<T>(`const v = browser.extension.getViews({ type: 'sidebar' })[0]; if (!v) return null; const d = v.document; ${body}`)
+    const drawn = await until(() => view<boolean>("return !!d.getElementById('hs-mc-input')"), 30_000, 500)
+    check(drawn, 'sidebar: the chat draws in it, composer and all', 'sidebar: the chat never drew in the sidebar')
+    const joined = await until(() => web.frames.includes(`JOIN #${CH}`), 30_000)
+    check(joined, 'sidebar: its room is joined through the background page, no twitch tab open', "sidebar: the sidebar's room was never joined", web.frames.slice(0, 6))
+    web.push(`@display-name=Alice;color=#FF4500;user-id=5;id=sb1 :alice!x@x.tmi.twitch.tv PRIVMSG #${CH} :hello from the sidebar\r\n`)
+    const row = await until(() => view<boolean>("return (d.getElementById('hs-mc-messages')?.textContent || '').includes('hello from the sidebar')"), 20_000)
+    check(row, 'sidebar: a line said in the room reaches it', 'sidebar: a line said in the room never reached it')
+    await view("[...d.querySelectorAll('button')].find((b) => /^skip/i.test(b.textContent.trim()))?.click(); return 1")
+    await sleep(600)
+    await s.ff.wd('POST', '/moz/context', { context: 'chrome' })
+    const png = await s.ff.wd<string>('GET', '/screenshot').finally(() => s.ff.wd('POST', '/moz/context', { context: 'content' }))
+    mkdirSync(OUT, { recursive: true })
+    writeFileSync(join(OUT, 'ff-sidebar.png'), Buffer.from(png, 'base64'))
+    const errs = await s.ff.addonErrors()
+    check(!errs.length, 'sidebar: the add-on logged no errors', 'sidebar: the add-on logged errors', errs.slice(0, 3))
+  } catch (e) {
+    bad(`sidebar: ${String(e).slice(0, 300)}`)
+  } finally {
+    await s.close()
+    web.stop()
+    console.log(`  · sidebar: ${((Date.now() - t0) / 1000).toFixed(0)}s`)
+  }
+}
 
 console.log(`\nartifacts: ${OUT}`)
 if (failures.length) {

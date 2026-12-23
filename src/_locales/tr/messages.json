@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "ayrı pencere"
   },
+  "popup_btn_sidebar": {
+    "message": "kenar çubuğunda sohbet"
+  },
   "popup_not_signed_in": {
     "message": "giriş yapılmadı — "
   },

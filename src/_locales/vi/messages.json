@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "cửa sổ riêng"
   },
+  "popup_btn_sidebar": {
+    "message": "trò chuyện ở thanh bên"
+  },
   "popup_not_signed_in": {
     "message": "chưa đăng nhập — "
   },

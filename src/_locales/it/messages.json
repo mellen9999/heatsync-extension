@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "finestra a parte"
   },
+  "popup_btn_sidebar": {
+    "message": "chat nella barra laterale"
+  },
   "popup_not_signed_in": {
     "message": "non hai effettuato l'accesso — "
   },

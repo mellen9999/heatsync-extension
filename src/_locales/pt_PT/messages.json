@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "janela separada"
   },
+  "popup_btn_sidebar": {
+    "message": "chat na barra lateral"
+  },
   "popup_not_signed_in": {
     "message": "sem sessão iniciada — "
   },

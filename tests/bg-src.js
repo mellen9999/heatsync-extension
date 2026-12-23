@@ -16,6 +16,7 @@ const BG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'backg
 /** bundle order */
 export const BG_PART_FILES = [
   '01-core.js',
+  '01-panel-page.js',
   '02-auth-live.js',
   '03-identity-cosmetics.js',
   '04-emotes.js',

@@ -14,7 +14,8 @@
     "cookies",
     "alarms",
     "notifications",
-    "offscreen"
+    "offscreen",
+    "sidePanel"
   ],
   "host_permissions": [
     "https://heatsync.org/*",
@@ -294,6 +295,9 @@
       "48": "icon-48.png"
     },
     "default_title": "heatsync"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
   },
   "icons": {
     "16": "icon-16.png",

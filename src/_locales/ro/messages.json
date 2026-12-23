@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "fereastră separată"
   },
+  "popup_btn_sidebar": {
+    "message": "chat în bara laterală"
+  },
   "popup_not_signed_in": {
     "message": "neconectat — "
   },

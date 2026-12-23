@@ -393,6 +393,7 @@ function runTests(args) {
 // or its top-level names never exist and the first reference throws at boot.
 const BG_PARTS = [
   '01-core.js',
+  '01-panel-page.js',
   '02-auth-live.js',
   '03-identity-cosmetics.js',
   '04-emotes.js',
@@ -771,6 +772,8 @@ const COPY_FILES = [
   'platform-detector.js',
   'shared-utils.js',
   'welcome.html',
+  'sidepanel.html',
+  'sidepanel.js',
   'welcome.js',
   'injected-message.css',
   'vi-mode.js',

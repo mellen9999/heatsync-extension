@@ -530,6 +530,41 @@ const browser = globalThis.browser || chrome
     } catch {}
   })()
 
+  // The browser's side panel (chrome, edge) or sidebar (firefox): heatsync chat beside any page, closed until asked
+  // for. Both browsers open it only inside the click itself, so the window is found before the click, and firefox's
+  // open is the click's first call. A browser with neither (firefox on android) never shows the button.
+  ;(() => {
+    const sb = document.getElementById('sidebar-btn')
+    const panel = globalThis.chrome?.sidePanel
+    const bar = /** @type {any} */ (browser).sidebarAction
+    if (!sb || !(bar?.open || panel?.open)) return
+    let windowId = null
+    if (!bar?.open)
+      browser.windows
+        ?.getCurrent?.()
+        .then((w) => {
+          windowId = w?.id ?? null
+        })
+        .catch(() => {})
+    sb.hidden = false
+    sb.addEventListener('click', () => {
+      let opened
+      try {
+        opened = bar?.open
+          ? bar.open()
+          : windowId != null
+            ? panel.open({ windowId })
+            : Promise.reject(new Error('no window'))
+      } catch (e) {
+        opened = Promise.reject(e)
+      }
+      Promise.resolve(opened).then(
+        () => window.close(),
+        () => {},
+      )
+    })
+  })()
+
   autofillFromActiveTab()
   input.focus()
 })()

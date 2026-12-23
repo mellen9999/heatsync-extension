@@ -819,6 +819,9 @@ const hostPlatform = isKick ? 'kick' : location.hostname.includes('youtube.com')
 // NOT /live_chat_replay — that's yt's native VOD-chat popout; taking it over
 // would hide the replay chat behind a live overlay with nothing to show.
 const isYtPopout = hostPlatform === 'yt' && /^\/live_chat(?!_replay)/.test(location.pathname)
+// the browser's own side panel (chrome) or sidebar (firefox): sidepanel.html, an extension page. no host page under
+// it, so the panel fills it the way a pop-out window is filled, mounted from <body> at once
+const isPanelPage = /^(chrome|moz)-extension:$/.test(location.protocol)
 // yt's native VOD-chat popout — never surface the panel there, even with
 // chat-on-all-pages on: the page IS a chat surface, the panel would dock
 // over the replay it exists to show.

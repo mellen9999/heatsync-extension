@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "jendela terpisah"
   },
+  "popup_btn_sidebar": {
+    "message": "obrolan di bilah samping"
+  },
   "popup_not_signed_in": {
     "message": "belum masuk — "
   },

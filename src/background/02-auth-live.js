@@ -882,10 +882,12 @@ const TWITCH_SESSION_HOSTS = /^https:\/\/((?:[a-z0-9-]+\.)*twitch\.tv|(?:[a-z0-9
 // Who may use the twitch login at all: this extension's own content script, in
 // the TOP frame of a tab that is on twitch / kick / youtube. The frame's own
 // url and the tab's must be the same origin (a page cannot dress an iframe up as
-// the tab). Anything else — heatsync.org, an iframe, no tab at all — is refused.
+// the tab). This extension's own side panel page may too: it is the chat itself, run with no tab under it.
+// Anything else — heatsync.org, an iframe, no tab at all — is refused.
 function twitchSessionSenderOk(sender) {
   try {
     if (!sender || sender.id !== browser.runtime.id) return false
+    if (sender.tab?.id === PANEL_TAB_ID) return sender.url === browser.runtime.getURL(PANEL_PAGE)
     if (!sender.tab || sender.tab.id == null || sender.frameId !== 0) return false
     const frame = new URL(sender.url || '')
     if (frame.origin !== new URL(sender.tab.url || '').origin) return false

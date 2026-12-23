@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "חלון נפרד"
   },
+  "popup_btn_sidebar": {
+    "message": "צ'אט בסרגל הצד"
+  },
   "popup_not_signed_in": {
     "message": "לא מחובר — "
   },

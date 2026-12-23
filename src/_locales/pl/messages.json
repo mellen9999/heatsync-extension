@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "osobne okno"
   },
+  "popup_btn_sidebar": {
+    "message": "czat w panelu bocznym"
+  },
   "popup_not_signed_in": {
     "message": "niezalogowany — "
   },

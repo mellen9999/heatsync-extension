@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "ξεχωριστό παράθυρο"
   },
+  "popup_btn_sidebar": {
+    "message": "συνομιλία στην πλαϊνή στήλη"
+  },
   "popup_not_signed_in": {
     "message": "δεν έχεις συνδεθεί — "
   },

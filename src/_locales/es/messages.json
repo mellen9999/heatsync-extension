@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "ventana flotante"
   },
+  "popup_btn_sidebar": {
+    "message": "chat en la barra lateral"
+  },
   "popup_not_signed_in": {
     "message": "sin sesión — "
   },

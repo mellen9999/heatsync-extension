@@ -2016,6 +2016,7 @@ mc_yt_send_open_stream	911729ec	eb4978ea
 mc_yt_send_restricted	ded7e122	15479256
 mc_yt_send_restricted_reason	4c674077	5fb7bc2f
 popup_btn_popout	b915770a	99e600c4
+popup_btn_sidebar	6705be29	6f9df997
 popup_channel_placeholder	58c15434	744b0a0e
 popup_cleared	e8691c73	cf692155
 popup_copied	a6f99794	3957a09c

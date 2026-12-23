@@ -1576,13 +1576,13 @@ async function bgIrcBroadcast(payload) {
     const tabSet = ch ? BG_IRC.channelTabs.get(ch) : null
     if (ch && tabSet && tabSet.size) {
       for (const tabId of tabSet) {
-        browser.tabs.sendMessage(tabId, payload).catch(() => {})
+        tabSend(tabId, payload).catch(() => {})
       }
       return
     }
     const tabs = await getMatchingTabs()
     for (const tab of tabs) {
-      browser.tabs.sendMessage(tab.id, payload).catch(() => {})
+      tabSend(tab.id, payload).catch(() => {})
     }
   } catch {}
 }
@@ -1684,7 +1684,7 @@ function bgIrcDropTabInterest(tabId) {
 }
 
 // Tab cleanup — drop interest when a tab closes
-chrome.tabs.onRemoved.addListener((tabId) => {
+onTabGone((tabId) => {
   BG_IRC.liveTabs.delete(tabId)
   bgIrcDropTabInterest(tabId)
 })
@@ -1726,6 +1726,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ ok: false, error: 'unauthorized sender' })
     return true
   }
+  // the side panel asks as its pseudo tab (01-panel-page.js), so a reply or a join lands in it
+  sender = asPanelSender(sender)
   const tabId = sender?.tab?.id
   if (message.type === 'bg_irc_auth') {
     // Twitch chat token from a twitch tab (same internal channel the GQL
@@ -1925,6 +1927,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // A woken SW has lost every tab's interest and holds no rings (they are
   // read per join), so open tabs re-assert the channels they show.
   for (const tab of tabs || (await getMatchingTabs().catch(() => []))) {
-    browser.tabs.sendMessage(tab.id, { type: 'bg_irc_rejoin' }).catch(() => {})
+    tabSend(tab.id, { type: 'bg_irc_rejoin' }).catch(() => {})
   }
 })()

@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "külön ablak"
   },
+  "popup_btn_sidebar": {
+    "message": "chat az oldalsávban"
+  },
   "popup_not_signed_in": {
     "message": "nincs bejelentkezve — "
   },

@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "نافذة منفصلة"
   },
+  "popup_btn_sidebar": {
+    "message": "الدردشة في الشريط الجانبي"
+  },
   "popup_not_signed_in": {
     "message": "لم تسجّل الدخول — "
   },

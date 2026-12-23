@@ -21,7 +21,8 @@ function carve(code, head) {
 }
 
 const { plusNoticeFrame } = new Function(`${carve(BG, 'function plusNoticeFrame(')}\nreturn { plusNoticeFrame }`)()
-const TELL = carve(BG, 'async function tellPlusNotice(')
+// a message to a tab goes through tabSend (the side panel's pseudo tab gets it down its port): the real one runs here
+const TELL = `${carve(BG, 'function tabSend(')}\n${carve(BG, 'async function tellPlusNotice(')}`
 
 /** the background's tell against fake tabs: `tabs` maps a tab id to whether its content script answers */
 function tellRig(tabs, { down = false } = {}) {
@@ -29,6 +30,8 @@ function tellRig(tabs, { down = false } = {}) {
   const fetched = []
   const scope = {
     getMatchingTabs: async () => Object.keys(tabs).map((id) => ({ id: Number(id) })),
+    PANEL_TAB_ID: -2,
+    panelPorts: new Set(),
     browser: {
       tabs: {
         sendMessage: (id, m) => {

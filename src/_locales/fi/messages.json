@@ -26,6 +26,9 @@
   "popup_btn_popout": {
     "message": "erillinen ikkuna"
   },
+  "popup_btn_sidebar": {
+    "message": "chat sivupalkissa"
+  },
   "popup_not_signed_in": {
     "message": "ei kirjautunut — "
   },

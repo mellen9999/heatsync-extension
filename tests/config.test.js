@@ -134,8 +134,8 @@ describe('config: LIMITS', () => {
     })
   }
 
-  test('MAX_EMOTES_PER_SOURCE matches documented emote slot limit (5000)', () => {
-    // The user-facing copy says "5000 slots" — this must stay in sync
+  test('MAX_EMOTES_PER_SOURCE is the silent guard on the list (5000)', () => {
+    // no copy says this number (scripts/check-copy-words.ts): it only keeps the list bounded
     expect(CONFIG.LIMITS.MAX_EMOTES_PER_SOURCE).toBe(5000)
   })
 

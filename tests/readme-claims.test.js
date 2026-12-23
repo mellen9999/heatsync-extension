@@ -1,10 +1,9 @@
 // the README can't drift: every key, command and flag it names exists in src/ or build.js, nothing in
-// it ages (versions, dates, sizes), the one number it promises is the code's, and its links resolve.
+// it ages (versions, dates, sizes, counts), and its links resolve.
 import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { CONFIG } from '../src/lib/config.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8')
@@ -70,10 +69,8 @@ describe('readme claims: nothing ages', () => {
   test('no size outside a code block', () => {
     expect(prose.match(/\b\d+(\.\d+)?\s?(kb|mb|gb|tb)\b/gi) ?? []).toEqual([])
   })
-  test('the only large number is the slot promise, and it is the code constant', () => {
-    const nums = (prose.match(/\b\d{1,3}(?:,\d{3})+\b|\b\d{4,}\b/g) ?? []).map((n) => Number(n.replace(/,/g, '')))
-    expect(nums.length).toBeGreaterThan(0)
-    for (const n of nums) expect(n).toBe(CONFIG.LIMITS.MAX_EMOTES_PER_SOURCE)
+  test('no large number outside a code block: the readme never says how much is stored', () => {
+    expect(prose.match(/\b\d{1,3}(?:,\d{3})+\b|\b\d{4,}\b/g) ?? []).toEqual([])
   })
 })
 

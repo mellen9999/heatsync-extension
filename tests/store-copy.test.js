@@ -1,81 +1,86 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
-// every store-facing line that names the inventory size says 5,000 (the store summary; the popup no longer shows a cap) (MAX_EMOTES_PER_SOURCE), written the way that
-// locale writes it. the table is explicit, not Intl at test time: separators differ between ICU versions.
-// NB = no-break space, NN = narrow no-break space (fr): the number must never wrap across a line.
-const NB = String.fromCharCode(0xa0)
-const NN = String.fromCharCode(0x202f)
-const FIVE_THOUSAND = {
-  ar: '5,000',
-  bg: `5${NB}000`,
-  cs: `5${NB}000`,
-  da: '5.000',
-  de: '5.000',
-  el: '5.000',
-  en: '5,000',
-  es: '5.000',
-  fi: `5${NB}000`,
-  fr: `5${NN}000`,
-  he: '5,000',
-  hi: '5,000',
-  hu: `5${NB}000`,
-  id: '5.000',
-  it: '5.000',
-  ja: '5,000',
-  ko: '5,000',
-  ms: '5,000',
-  nl: '5.000',
-  no: `5${NB}000`,
-  pl: `5${NB}000`,
-  pt_BR: '5.000',
-  pt_PT: `5${NB}000`,
-  ro: '5.000',
-  ru: `5${NB}000`,
-  sk: `5${NB}000`,
-  sv: `5${NB}000`,
-  th: '5,000',
-  tl: '5,000',
-  tr: '5.000',
-  uk: `5${NB}000`,
-  vi: '5.000',
-  zh_CN: '5,000',
-  zh_TW: '5,000',
-}
-const KEYS = ['manifest_description']
-// any way of writing the figure, including the ungrouped one that used to ship in the store line
-const ANY_5000 = new RegExp(`(?<![\\d.,])5[ ,.${NB}${NN}]?000(?!\\d)`, 'g')
+// the store-facing words say what the extension does now: you save emotes on your device with no
+// account, and an account keeps them everywhere. no count of how much is stored, no slots, no
+// inventory (scripts/check-copy-words.ts is the gate; this pins the live lines and their shape).
 const CWS_SUMMARY_MAX = 132
+const AMO_SUMMARY_MAX = 250
+const root = new URL('../', import.meta.url)
+const text = (p) => readFileSync(new URL(p, root), 'utf8')
+const locales = readdirSync(new URL('src/_locales', root)).sort()
+const read = (loc) => JSON.parse(text(`src/_locales/${loc}/messages.json`))
+// a fenced block under a heading of docs/STORE-LISTING.md, as scripts/amo-update-listing.js reads it
+const block = (heading) => {
+  const s = text('docs/STORE-LISTING.md')
+  const from = s.indexOf(heading)
+  expect(from, heading).toBeGreaterThan(-1)
+  const m = s.slice(from).match(/```\n([\s\S]*?)\n```/)
+  return m[1]
+}
 
-const locales = readdirSync(new URL('../src/_locales', import.meta.url)).sort()
-const read = (loc) => JSON.parse(readFileSync(new URL(`../src/_locales/${loc}/messages.json`, import.meta.url), 'utf8'))
+const SHORT =
+  'one panel for twitch, kick + youtube live chat. save your own emotes on this device and use them in any channel, no account needed'
+const AMO =
+  'twitch, kick + youtube live chat in one tabbed panel: tabs, mentions, whispers, no account needed to read. save your own emotes on your device for any channel, no account needed; sign in to keep them everywhere. free, open source.'
+const BULLET =
+  'emotes everywhere: 7tv, bttv and ffz emotes, paints and badges draw on their own, in twitch, kick and youtube chat. type a word and press tab to turn it into the picture. save your own emotes on your device and type them in any channel, no account needed; sign in to keep them everywhere.'
 
-describe('store copy: inventory size', () => {
-  test('the table covers every shipped locale', () => {
-    expect(Object.keys(FIVE_THOUSAND).sort()).toEqual(locales)
+describe('store copy: the device list', () => {
+  test('the english store summary says save on this device, no account', () => {
+    expect(read('en').manifest_description.message).toBe(SHORT)
+    expect(SHORT.length).toBeLessThanOrEqual(CWS_SUMMARY_MAX)
+    expect(block('## name and short description')).toBe(SHORT)
+  })
+
+  test('the amo summary and the long description say the same thing', () => {
+    expect(block('## AMO Summary')).toBe(AMO)
+    expect(AMO.length).toBeLessThanOrEqual(AMO_SUMMARY_MAX)
+    const long = block('## AMO / CWS Description')
+    expect(long).toContain('saved on your device, no account')
+    expect(long).toContain('sign in to keep them everywhere; uploading your own needs an account')
+  })
+
+  test('the kit long.txt carries the exact emotes bullet', () => {
+    expect(text('docs/store-listing-kit/long.txt')).toContain(`• ${BULLET}\n`)
+  })
+
+  test('package.json says the same as the readme: your own saved emotes, no account', () => {
+    const d = JSON.parse(text('package.json')).description
+    expect(d).toContain('your own saved emotes in any channel, no account needed')
   })
 
   for (const loc of locales) {
-    test(`${loc}: ${KEYS.join(', ')} write 5,000 in the locale's own format`, () => {
-      const msgs = read(loc)
-      for (const key of KEYS) {
-        const found = msgs[key].message.match(ANY_5000) || []
-        expect(found, `${loc}.${key}`).toEqual([FIVE_THOUSAND[loc]])
-      }
-    })
-
-    test(`${loc}: the store summary fits the chrome web store cap`, () => {
-      expect(read(loc).manifest_description.message.length).toBeLessThanOrEqual(CWS_SUMMARY_MAX)
+    test(`${loc}: the store summary fits the chrome web store cap and is not a count`, () => {
+      const m = read(loc).manifest_description.message
+      expect(m.length).toBeLessThanOrEqual(CWS_SUMMARY_MAX)
+      expect(m).not.toMatch(/\d/)
     })
   }
 
+  test('every translated summary differs from the english (a locale left on the old line would not)', () => {
+    for (const loc of locales.filter((l) => l !== 'en')) {
+      expect(read(loc).manifest_description.message, loc).not.toBe(SHORT)
+    }
+  })
+
   test('the patch seeds cannot reintroduce a stale store line', () => {
     for (const loc of locales) {
-      const url = new URL(`../tools/patches/${loc}.json`, import.meta.url)
-      if (!existsSync(url)) continue
-      const seed = JSON.parse(readFileSync(url, 'utf8')).manifest_description
+      const p = `tools/patches/${loc}.json`
+      if (!existsSync(new URL(p, root))) continue
+      const seed = JSON.parse(text(p)).manifest_description
       if (seed === undefined) continue
-      expect(seed, `tools/patches/${loc}.json`).toBe(read(loc).manifest_description.message)
+      expect(seed, p).toBe(read(loc).manifest_description.message)
+    }
+  })
+
+  test('each translated long description keeps the english shape: same bullets, no count', () => {
+    const bullets = (s) => s.split('\n').filter((l) => l.startsWith('•')).length
+    const want = bullets(block('## AMO / CWS Description'))
+    for (const loc of locales.filter((l) => l !== 'en')) {
+      const t = text(`docs/store-description/${loc}.txt`)
+      expect(bullets(t), loc).toBe(want)
+      expect(t, loc).not.toMatch(/(?<![\d.,])5[ ,.  ]?000(?!\d)/)
     }
   })
 })

@@ -1,7 +1,7 @@
 {
   "name": "heatsync-extension",
   "version": "1.7.223",
-  "description": "twitch, kick and youtube live chat in one panel, plus your own emotes in any channel: 5,000 free slots",
+  "description": "twitch, kick and youtube live chat in one panel, plus your own saved emotes in any channel, no account needed",
   "private": true,
   "license": "MIT",
   "homepage": "https://heatsync.org",
@@ -32,6 +32,7 @@
     "build:firefox": "bun run build.js firefox",
     "package": "bun run build.js --package",
     "publish": "bun scripts/publish.js",
+    "check:copy": "bun scripts/check-copy-words.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check src/ tests/ build.js",
     "lint:fix": "biome check --write src/ tests/ build.js",

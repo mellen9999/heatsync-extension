@@ -6,7 +6,7 @@
  *
  * Real code: 09-irc.js (bgIrcLivePick, bgIrcPendingPick, bgIrcHeldPick, the key), hs-origins.js (hsPendingRefsSend).
  */
-import { beforeEach, describe, expect, setSystemTime, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, setSystemTime, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { stripWireMarks } from '../src/lib/emote-ticket.js'
@@ -77,6 +77,8 @@ const line = (text, over = {}) => ({
 })
 
 beforeEach(() => setSystemTime(new Date('2026-12-23T12:00:00Z')))
+// the real clock back: a frozen one starves every later file's timeout (edge-addons' poll loop never gave up)
+afterEach(() => setSystemTime())
 
 describe('the key', () => {
   test('is the server vector', () => {

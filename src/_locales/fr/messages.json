@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "relier"
   },
-  "mc_signed_out_notice": {
-    "message": "déconnecté de heatsync — tes emotes heatsync sont masqués"
-  },
-  "mc_signed_out_action": {
-    "message": "connexion"
-  },
   "common_clipboard_blocked": {
     "message": "presse-papiers bloqué"
   },

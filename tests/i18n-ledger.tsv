@@ -1685,8 +1685,6 @@ mc_sfx_play	c2cbd863	5d7dd3e9
 mc_sfx_remove	2882e819	a56f6276
 mc_sfx_volume	2ee0698f	dc8f9e73
 mc_sign_in	2901a203	0645548c
-mc_signed_out_action	cd6e6cf0	436e9a0a
-mc_signed_out_notice	0d5fd9b0	932c8966
 mc_slash_leg_many	a13b3fd6	1c83440f
 mc_social_all	13254bc4	c956f58f
 mc_social_anonymous	d37775ce	3897d3b1

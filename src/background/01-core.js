@@ -1754,12 +1754,8 @@ let lastInventoryFetch = 0 // Timestamp of last successful inventory fetch
 let inventoryRefreshTimer = null // Debounce WS-triggered inventory refreshes
 let inventoryFetchPromise = null // In-flight guard for fetchEmoteInventory
 let inventoryFetchOK = false // Last fetch succeeded — gate persist writes so transient failures don't store []
-// Consecutive auth failures (null cookie / 401 / 403) on inventory fetch.
-// The session JWT routinely crosses expiry between site visits; the site
-// rolls the cookie on the next request and cookies.onChanged refetches. A
-// single stale-token fetch in that gap must NOT strip every rendered emote
-// on every open tab — only wipe after 2 consecutive auth failures. (This
-// fix was once in and silently dropped in a later rewrite.)
+// Consecutive auth failures (null cookie / 401 / 403) on inventory fetch. The first one leaves the warm cache as it
+// is (it may not be loaded yet, and a rebuild before it is would tell every page the account's emotes were gone).
 let authConsecutiveFails = 0
 let globalEmotesFetchPromise = null // In-flight guard for fetchGlobalEmotes
 

@@ -1385,12 +1385,6 @@
   "mc_automod_relink_action": {
     "message": "relink"
   },
-  "mc_signed_out_notice": {
-    "message": "signed out of heatsync — your heatsync emotes are hidden"
-  },
-  "mc_signed_out_action": {
-    "message": "log in"
-  },
   "common_clipboard_blocked": {
     "message": "clipboard blocked"
   },

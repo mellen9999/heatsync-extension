@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "prepojiť znova"
   },
-  "mc_signed_out_notice": {
-    "message": "odhlásený z heatsync — tvoje heatsync emoty sú skryté"
-  },
-  "mc_signed_out_action": {
-    "message": "prihlásiť"
-  },
   "common_clipboard_blocked": {
     "message": "schránka zablokovaná"
   },

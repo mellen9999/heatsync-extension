@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "重新绑定"
   },
-  "mc_signed_out_notice": {
-    "message": "已退出 heatsync — 你的 heatsync 表情已隐藏"
-  },
-  "mc_signed_out_action": {
-    "message": "登录"
-  },
   "common_clipboard_blocked": {
     "message": "剪贴板被阻止"
   },

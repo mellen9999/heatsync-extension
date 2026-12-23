@@ -47,7 +47,7 @@ function run(change) {
     'noop',
     `let authToken = 'tok', emoteInventory = [], blockedEmotes = new Set(), followedUsers = [], authFailedBlock = false, cwAccount = null
      let viewerShowSexual, viewerShowGore, viewerShowWeapon, viewerShowDrug, viewerShowHate
-     const log = () => {}, noteSignedOut = () => {}, pushSignedOut = noop, pingIgnoresSignedOut = () => {}
+     const log = () => {}, pushSignedOut = noop, pingIgnoresSignedOut = () => {}
      const broadcastToTabs = () => {}, storeToken = noop, fetchEmoteInventory = noop, fetchBlockedEmotes = noop
      const fetchFollowedUsers = noop, fetchUserInfo = noop, fetchViewerSettings = noop, connectWebSocket = noop
      const confirmPushIfOn = noop, refreshGoLive = noop

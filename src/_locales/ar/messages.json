@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "أعد الربط"
   },
-  "mc_signed_out_notice": {
-    "message": "تم تسجيل خروجك من heatsync — إيموتات heatsync الخاصة بك مخفية"
-  },
-  "mc_signed_out_action": {
-    "message": "تسجيل الدخول"
-  },
   "common_clipboard_blocked": {
     "message": "الحافظة محظورة"
   },

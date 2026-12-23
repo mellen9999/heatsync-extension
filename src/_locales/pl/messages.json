@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "połącz ponownie"
   },
-  "mc_signed_out_notice": {
-    "message": "wylogowano z heatsync — twoje emotki heatsync są ukryte"
-  },
-  "mc_signed_out_action": {
-    "message": "zaloguj"
-  },
   "common_clipboard_blocked": {
     "message": "schowek zablokowany"
   },

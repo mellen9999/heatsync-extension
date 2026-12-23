@@ -14,15 +14,16 @@ browser.cookies.onChanged.addListener((changeInfo) => {
     // 'set' event that re-establishes auth.
     if (changeInfo.removed && changeInfo.cause !== 'overwrite') {
       log(' Auth cookie removed — logging out')
-      // a lapse (expired, evicted) is said; a sign-out you chose is not
-      if (changeInfo.cause !== 'explicit') noteSignedOut()
+      // only a sign-out you chose forgets the account's emotes (a shared computer must not hand them on); a lapse
+      // (expired, evicted) takes the token and nothing else: the list stays drawn from this device's copy of it
+      const chosen = changeInfo.cause === 'explicit'
       // only an explicit sign-out ends the push switch and its subscription; a lapsed session
       // keeps both, and the same account signing back in carries on (see pushSignedOut)
       pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
       pingIgnoresSignedOut()
       browser.storage.session?.remove?.('hs_acct_read_at') // the next account's values are read in full
       authToken = null
-      emoteInventory = []
+      if (chosen) emoteInventory = []
       blockedEmotes = new Set()
       followedUsers = []
       viewerShowSexual = false
@@ -33,10 +34,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       cwAccount = null
       browser.storage.local
         .remove([
-          'emote_inventory',
-          'emote_favorites',
-          'emote_favorites_unsent',
-          'emote_favorites_owner',
+          ...(chosen ? ['emote_inventory', 'emote_favorites', 'emote_favorites_unsent', 'emote_favorites_owner'] : []),
           'blocked_emotes',
           'auth_token_encrypted',
           'auth_token',
@@ -50,7 +48,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
         ])
         .catch((err) => log(' storage remove failed:', err?.message))
       // the account's emotes go with the sign-in; this device's list stays, and is all that is left
-      elRebuild([]).catch((err) => log(' device list rebuild failed:', err?.message))
+      if (chosen) elRebuild([]).catch((err) => log(' device list rebuild failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: false })
     } else {
       log(' Auth cookie set — logging in')
@@ -763,7 +761,6 @@ async function retrieveToken() {
       // claiming a login that no longer exists; the next sign-in writes a new one.
       log(' Stored token is unreadable — dropping it, sign-in will replace it')
       await browser.storage.local.remove(['auth_token_encrypted', 'encryption_salt'])
-      noteSignedOut(true)
     }
   }
   // Fallback to unencrypted (migration) and re-encrypt
@@ -966,52 +963,6 @@ function emoteAddedAtMs(v) {
   return t
 }
 
-// Signed-out notice: a lapsed heatsync.org login hides the user's own emotes
-// with no hint why. Pure gate: only someone who WAS signed in (a fresh install
-// that never logged in stays quiet), and only once until the next sign-in.
-function signedOutNoticeDue(hadPrior, alreadyShown) {
-  return !!hadPrior && !alreadyShown
-}
-let _signedOutShown = false
-let _signInNoted = false
-// `known`: the caller dropped a token it held, which is the prior sign-in (the clear that follows may take the other proof)
-async function noteSignedOut(known = false) {
-  _signInNoted = false
-  try {
-    if (_signedOutShown) return
-    const s = await browser.storage.session?.get('hs_signed_out_shown')
-    if (s?.hs_signed_out_shown) {
-      _signedOutShown = true
-      return
-    }
-    const l = await browser.storage.local.get(['hs_was_signed_in', 'user_info'])
-    const hadPrior = known || l.hs_was_signed_in || l.user_info || emoteInventory.length > 0
-    if (!signedOutNoticeDue(hadPrior, false)) return
-    // Mark shown only once a tab actually received it. No tab (or a content
-    // script not up yet) = not shown; the next inventory poll retries.
-    const tabs = await getMatchingTabs()
-    const got = await Promise.all(
-      tabs.map((tab) =>
-        browser.tabs.sendMessage(tab.id, { type: 'signed_out_notice' }).then(
-          () => true,
-          () => false,
-        ),
-      ),
-    )
-    if (!got.some(Boolean)) return
-    _signedOutShown = true
-    browser.storage.session?.set({ hs_signed_out_shown: true }).catch(() => {})
-  } catch (_) {}
-}
-// Token works again: remember we were signed in, re-arm the notice.
-function noteSignedIn() {
-  if (_signInNoted) return
-  _signInNoted = true
-  _signedOutShown = false
-  browser.storage.local.set({ hs_was_signed_in: true }).catch(() => {})
-  browser.storage.session?.remove('hs_signed_out_shown').catch(() => {})
-}
-
 // A twitch room's FOLLOWER emotes: the signed-in viewer's own twitch emotes, usable in that one room
 // (/api/user/emotes?room=<broadcaster id>, the server caches it). Asked per room, on first use; kept
 // for the server's freshness window, a failure for a minute. Signed out: nothing, and nothing asked.
@@ -1089,11 +1040,11 @@ function fetchEmoteInventory() {
           log(' No auth token for inventory fetch — keeping warm cache (fail 1/2)')
           return
         }
-        log(' No auth token for inventory fetch (consecutive) — clearing')
-        await noteSignedOut() // before the clear: a warm cache proves a prior sign-in
-        // signed out the inventory is what this device keeps (nothing, until a first save); it tells the pages only when it
-        // changed, so the 60s poll stays quiet
-        await elRebuild([])
+        // no login (never had one, or it lapsed): the account's copy that is held stays drawn; this device's list goes
+        // on beside it (it tells the pages only when it changed, so the 60s poll stays quiet). only a sign-out you
+        // chose clears the account's part (the cookie listener at the top)
+        log(' No auth token for inventory fetch (consecutive) — keeping what is held')
+        await elRebuild()
         return
       }
 
@@ -1110,18 +1061,20 @@ function fetchEmoteInventory() {
         // (5xx, 429 backoff, server warm-up) must preserve the warm cache —
         // otherwise a single cold-start hiccup broadcasts an empty inventory and
         // strips every rendered emote on every open Twitch/Kick tab.
+        // Only a refused token (401/403, revoked or expired) is an auth failure; it is a lapse like any other, so the
+        // account's copy that is held stays drawn, after two in a row the device's list beside it. Transient errors
+        // (5xx, 429 backoff, server warm-up) preserve the warm cache — otherwise a single cold-start hiccup
+        // broadcasts an empty inventory and strips every rendered emote on every open Twitch/Kick tab.
+        inventoryFetchOK = false
         if (response.status === 401 || response.status === 403) {
           authConsecutiveFails++
-          inventoryFetchOK = false
           if (authConsecutiveFails < 2) {
             log(` Inventory fetch ${response.status} — keeping warm cache (auth fail 1/2)`)
             return
           }
-          await noteSignedOut()
-          await elRebuild([])
+          await elRebuild()
         } else {
           log(` Inventory fetch ${response.status} — keeping warm cache`)
-          inventoryFetchOK = false
         }
         return
       }
@@ -1184,7 +1137,6 @@ function fetchEmoteInventory() {
       }
       lastBroadcastWasEmpty = false // Reset - we have real emotes now
       authConsecutiveFails = 0
-      noteSignedIn()
       lastInventoryFetch = Date.now()
       inventoryFetchOK = true
       broadcastToTabs({ type: 'inventory_update', emotes: emoteInventory })

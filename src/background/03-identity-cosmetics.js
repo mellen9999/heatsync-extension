@@ -2,6 +2,29 @@
 // build.js concatenates src/background/* in BG_PARTS order into background.js (the service worker cannot import);
 // one scope, so a later part may read an earlier part's constants, never the reverse.
 
+// A login lasts seven days and the site extends it only on a call that carries it (/api/auth/check, once under a
+// day is left). Everything else the extension asks rides the token without extending it, so a person who lives in
+// the extension and seldom opens the site was signed out a week after each sign-in. The identity read asks too, at
+// most every six hours; the new cookie the site sets is picked up by the cookie listener like any sign-in.
+const LOGIN_RENEW_EVERY_MS = 6 * 60 * 60 * 1000
+async function renewLogin() {
+  try {
+    const token = await getAuthCookie()
+    if (!token) return
+    const last = Number((await browser.storage.local.get('hs_login_renewed_at')).hs_login_renewed_at) || 0
+    const now = Date.now()
+    if (last <= now && now - last < LOGIN_RENEW_EVERY_MS) return
+    const response = await fetchWithTimeout(`${API_URL}/api/auth/check`, {
+      credentials: 'include',
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    response.body?.cancel()
+    if (response.ok) await browser.storage.local.set({ hs_login_renewed_at: now })
+  } catch (err) {
+    log(' login renewal failed:', err?.message)
+  }
+}
+
 // Fetch user profile info for popup display
 async function fetchUserInfo(retried = false) {
   try {
@@ -10,6 +33,7 @@ async function fetchUserInfo(retried = false) {
       browser.storage.local.remove('user_info')
       return
     }
+    renewLogin() // not awaited: the identity does not wait on it
 
     const response = await fetchWithTimeout(`${API_URL}/api/auth/me`, {
       credentials: 'include',
@@ -30,7 +54,6 @@ async function fetchUserInfo(retried = false) {
       if (response.status === 401 || response.status === 403) {
         // a retired copy, not a logout — see tokenAfterRejection
         if (!retried && (await tokenAfterRejection(authToken))) return fetchUserInfo(true)
-        noteSignedOut(true) // before the identity goes: it is the proof there was a sign-in
         await browser.storage.local.remove(['user_info', 'auth_token_encrypted', 'auth_token'])
         try {
           broadcastToTabs({ type: 'auth_changed', loggedIn: false, reason: 'session_expired' })

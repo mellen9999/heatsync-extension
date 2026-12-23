@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "再連携"
   },
-  "mc_signed_out_notice": {
-    "message": "heatsync からログアウト中 — heatsync のエモートが非表示"
-  },
-  "mc_signed_out_action": {
-    "message": "ログイン"
-  },
   "common_clipboard_blocked": {
     "message": "クリップボードがブロックされました"
   },

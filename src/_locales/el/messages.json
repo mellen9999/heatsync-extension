@@ -1383,12 +1383,6 @@
   "mc_automod_relink_action": {
     "message": "επανασύνδεση"
   },
-  "mc_signed_out_notice": {
-    "message": "αποσυνδεθήκατε από το heatsync — τα emotes σας στο heatsync είναι κρυφά"
-  },
-  "mc_signed_out_action": {
-    "message": "σύνδεση"
-  },
   "common_clipboard_blocked": {
     "message": "το πρόχειρο αποκλείστηκε"
   },

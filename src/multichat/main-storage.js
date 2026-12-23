@@ -446,12 +446,6 @@ function listenForSettingsChanges() {
         hsLivePick(msg)
       } catch (_) {}
     }
-    if (msg.type === 'signed_out_notice') {
-      try {
-        HsNotifs.emit('signed-out', {})
-      } catch (_) {}
-      return
-    }
     if (msg.type === 'plus_notice') {
       try {
         hsPlusNoticeIn(msg)
@@ -461,7 +455,6 @@ function listenForSettingsChanges() {
     if (msg.type === 'auth_changed') {
       try {
         if (msg.loggedIn) {
-          HsNotifs.dismissByKey?.('signed-out', 'signed-out')
           dismissEmoteLoginNudge()
           revealFreshInstallTabsOnce()
         }

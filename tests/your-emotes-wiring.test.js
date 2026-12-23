@@ -52,7 +52,9 @@ describe("the account's warm cache is never overwritten by the device list", () 
     expect(at).toBeGreaterThan(0)
     expect(auth.slice(at, auth.indexOf('return', at))).not.toContain('elRebuild')
   })
-  test('the second poll and a 401 leave the device list alone as the whole inventory', () => {
-    expect(auth.match(/await elRebuild\(\[\]\)/g)).toHaveLength(2)
+  test('the second poll and a 401 put the device list beside what is held, never in place of it', () => {
+    // the account's part is never the thing handed over: no argument = what is held stays
+    expect(auth.match(/await elRebuild\(\)/g)).toHaveLength(2)
+    expect(auth).not.toContain('await elRebuild([])')
   })
 })

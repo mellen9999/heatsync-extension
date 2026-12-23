@@ -965,32 +965,6 @@ const HsNotifs = (() => {
     },
   })
 
-  // Signed out of heatsync.org (login lapsed): own emotes render as plain text
-  // with no hint why. Background sends 'signed_out_notice' once per browser
-  // session until the next sign-in. Persistent until dismissed.
-  registerType('signed-out', {
-    layer: 'toast-stack',
-    dedupeKey: () => 'signed-out',
-    render: () => {
-      const el = document.createElement('span')
-      el.className = 'hs-notif-toast-text hs-notif-toast-warn'
-      el.textContent = t('mc_signed_out_notice')
-      return el
-    },
-    actions: {
-      primary: {
-        label: t('mc_signed_out_action'),
-        onClick: () => {
-          try {
-            window.open(HS_LOGIN_URL, '_blank', 'noopener')
-          } catch (_) {}
-          return true
-        },
-      },
-      dismiss: {},
-    },
-  })
-
   // Plus is in trouble — payment failed, ending, ended (plus-notice.js builds the words). A card problem is not a 4s
   // toast: 20s, and the toast itself and its link open the plus page, where checkout, paypal and manage-subscription
   // already live. Once per notice per page (the same notice again collapses into the one on screen).

@@ -173,16 +173,20 @@ function whisperSaveDebounced() {
 }
 
 function saveWhispers() {
-  const users = {}
-  for (const [key, u] of whisperUsers) users[key] = u
   try {
     trimWhisperTimeline()
+    // signed-out direct rows, and the people known only from them, are never written
+    const kept = whisperTimeline.filter((m) => !m.direct)
+    const memoryOnly = new Set(whisperTimeline.filter((m) => m.direct).map((m) => m.key))
+    for (const m of kept) memoryOnly.delete(m.key)
+    const users = {}
+    for (const [key, u] of whisperUsers) if (!memoryOnly.has(key)) users[key] = u
     chrome.storage.local
       .set({
         hs_whispers_v2: {
-          timeline: whisperTimeline.slice(),
+          timeline: kept,
           users,
-          lastKey: lastWhisperKey,
+          lastKey: memoryOnly.has(lastWhisperKey) ? null : lastWhisperKey,
         },
       })
       .catch((e) => warn('whispers save failed:', e?.message))
@@ -265,6 +269,8 @@ function handleIncomingWhisper(msg) {
   // server's dm_new push (ungated). One check here covers both: a user who
   // switched whispers off gets none.
   if (gateAtBoot('whispers') === false) return
+  // one path at a time: while the signed-out socket reads whispers, the irc copy is not taken
+  if (msg.src === 'irc' && typeof wdLive === 'function' && wdLive()) return
   // Blocked users can't reach you via Twitch whisper — no timeline entry, no
   // red-dot/badge, no popup. (These are Twitch whispers, not HeatSync DMs,
   // so there is no server-side gate like DMs have.) Checked BEFORE the
@@ -297,6 +303,8 @@ function handleIncomingWhisper(msg) {
     id: msg.id || '',
     // whose emotes the words may read as (the sender's own set); rows saved before this carry none
     userId: msg.userId ? String(msg.userId) : '',
+    // read with no account: memory only, never saved
+    ...(msg.direct && { direct: true }),
   })
   trimWhisperTimeline()
   lastWhisperKey = key
@@ -670,8 +678,9 @@ async function sendTwitchWhisper(toUserId, message) {
     if (isAuthFail) {
       // the heatsync route has no twitch token, and off twitch.tv there is no fallback: what
       // sends a whisper is the browser's own twitch session, which only a twitch.tv tab has
-      showToast(t('mc_whisper_open_twitch'), 'error')
-      return { ok: false, error: t('mc_whisper_open_twitch'), errorKind: 'auth' }
+      const emsg = t(hsAuthToken ? 'mc_whisper_open_twitch' : 'wd_err_connect')
+      showToast(emsg, 'error')
+      return { ok: false, error: emsg, errorKind: 'auth' }
     }
     if (serverThrew || respStatus >= 500 || !serverResp) {
       const msg = t('mc_misc_hs_unreachable')
@@ -797,8 +806,15 @@ async function sendWhisperMessage(key, text, opts = {}) {
   let errorKind = ''
   try {
     if (key.startsWith('twitch:')) {
-      const resp = await sendTwitchWhisper(userInfo.userId, text)
+      const direct = typeof wdCanSend === 'function' && wdCanSend()
+      if (direct) msg.direct = true
+      // signed out with the device's own twitch login: straight to twitch, never a second path
+      const resp = direct ? await wdSend(userInfo.userId, text, key) : await sendTwitchWhisper(userInfo.userId, text)
       ok = !!resp.ok
+      if (direct && resp.id) {
+        msg.id = resp.id
+        _whisperMarkSeen(_whisperDedupKey('twitch-sent', resp.id))
+      }
       errMsg = resp.error || ''
       errorKind = resp.errorKind || ''
     } else if (key.startsWith('hsg:')) {
@@ -961,6 +977,9 @@ function renderWhispersTab() {
   // What the server kept while this device was closed (twitch whispers; signed out, nothing is asked)
   askServerWhispers()
 
+  if (typeof wdSync === 'function') wdSync()
+  const directStatus = typeof wdStatusEl === 'function' ? wdStatusEl() : null
+
   // Mark as read — server-backed, fans out to other clients via WS.
   bumpSeen('whispers')
   dmGroupsMarkRead()
@@ -979,11 +998,13 @@ function renderWhispersTab() {
       emptyDiv.textContent = whisperHint()
     }
     msgsEl.appendChild(emptyDiv)
+    if (directStatus) msgsEl.prepend(directStatus)
     return
   }
 
   msgsEl.replaceChildren()
   const frag = document.createDocumentFragment()
+  if (directStatus) frag.appendChild(directStatus)
   const toRender = whisperTimeline.slice(-WHISPER_DRAWN_ROWS)
   let zebraCount = 0
 

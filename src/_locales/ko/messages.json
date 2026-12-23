@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ 이동 · enter 열기 · esc 닫기"
+  },
+  "wd_need": {
+    "message": "heatsync 계정 없이 귓속말: twitch에 한 번만 로그인하세요. 내용은 나와 twitch 사이에서 바로 오갑니다"
+  },
+  "wd_connect": {
+    "message": "twitch 귓속말 연결"
+  },
+  "wd_more": {
+    "message": "귓속말에는 twitch 권한이 하나 더 필요합니다"
+  },
+  "wd_steps": {
+    "message": "코드를 복사하고 열기를 누른 뒤 거기에 붙여넣고 twitch에서 승인하세요"
+  },
+  "wd_copy": {
+    "message": "코드 복사"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli 열기"
+  },
+  "wd_history": {
+    "message": "twitch는 귓속말 기록을 남기지 않아 지금부터 오는 귓속말이 표시됩니다"
+  },
+  "wd_connecting": {
+    "message": "twitch에 연결하는 중…"
+  },
+  "wd_disconnect": {
+    "message": "귓속말 연결 해제"
+  },
+  "wd_revoked": {
+    "message": "twitch가 귓속말 접근을 끝냈습니다. 다시 연결하세요"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync에 연결할 수 없습니다. 다시 시도하세요"
+  },
+  "wd_err_code": {
+    "message": "코드가 만료되었습니다. 다시 연결해 새 코드를 받으세요"
+  },
+  "wd_err_expired": {
+    "message": "twitch 로그인이 만료되었습니다. 다시 연결하세요"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch에 연결할 수 없습니다. 다시 시도하세요"
+  },
+  "wd_err_rejected": {
+    "message": "twitch가 귓속말을 거부했습니다: 빈 내용, 차단된 단어 또는 자신에게 보냄"
+  },
+  "wd_err_phone": {
+    "message": "귓속말을 보내려면 twitch 계정에 인증된 전화번호가 필요합니다: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "이 사람은 내 귓속말을 받지 않거나 계정이 제한되었습니다"
+  },
+  "wd_err_nouser": {
+    "message": "twitch에 그런 사용자가 없습니다"
+  },
+  "wd_err_rate": {
+    "message": "twitch 귓속말 한도에 도달했습니다 (하루 새 상대 40명, 분당 100개). 잠시 후 다시 시도하세요"
+  },
+  "wd_err_connect": {
+    "message": "귓속말 탭에서 twitch 귓속말을 연결한 뒤 다시 보내세요"
   }
 }

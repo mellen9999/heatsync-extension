@@ -673,6 +673,7 @@ async function loadHsAuth() {
   hsLocalFollowsInit()
   hsPostTicketsInit()
   if (hsAuthToken) hsMergeDeviceData()
+  else wdSync()
   if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
   if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
   loadHsUsername()

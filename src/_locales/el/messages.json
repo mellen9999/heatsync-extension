@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ κίνηση · enter άνοιγμα · esc κλείσιμο"
+  },
+  "wd_need": {
+    "message": "ψίθυροι χωρίς λογαριασμό heatsync: συνδέσου μία φορά στο twitch. τα λόγια σου πάνε απευθείας ανάμεσα σε εσένα και το twitch"
+  },
+  "wd_connect": {
+    "message": "σύνδεση ψιθύρων twitch"
+  },
+  "wd_more": {
+    "message": "οι ψίθυροι χρειάζονται μία ακόμη άδεια από το twitch"
+  },
+  "wd_steps": {
+    "message": "αντίγραψε τον κωδικό, πάτα άνοιγμα, επικόλλησέ τον εκεί και έγκρινε στο twitch"
+  },
+  "wd_copy": {
+    "message": "αντιγραφή κωδικού"
+  },
+  "wd_open": {
+    "message": "άνοιγμα heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "το twitch δεν κρατά ιστορικό ψιθύρων, οπότε εδώ φαίνονται οι ψίθυροι από τώρα"
+  },
+  "wd_connecting": {
+    "message": "σύνδεση με το twitch…"
+  },
+  "wd_disconnect": {
+    "message": "αποσύνδεση ψιθύρων"
+  },
+  "wd_revoked": {
+    "message": "το twitch διέκοψε την πρόσβαση στους ψιθύρους, συνδέσου ξανά"
+  },
+  "wd_err_heatsync": {
+    "message": "το heatsync δεν απαντά, δοκίμασε ξανά"
+  },
+  "wd_err_code": {
+    "message": "ο κωδικός έληξε, συνδέσου ξανά για νέο"
+  },
+  "wd_err_expired": {
+    "message": "η σύνδεση στο twitch έληξε, συνδέσου ξανά"
+  },
+  "wd_err_unreachable": {
+    "message": "το twitch δεν απαντά, δοκίμασε ξανά"
+  },
+  "wd_err_rejected": {
+    "message": "το twitch απέρριψε τον ψίθυρο: κενός, με απαγορευμένες λέξεις ή προς εσένα"
+  },
+  "wd_err_phone": {
+    "message": "το twitch θέλει επαληθευμένο τηλέφωνο στον λογαριασμό σου για αποστολή ψιθύρων: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "αυτό το άτομο δεν δέχεται ψιθύρους από εσένα ή ο λογαριασμός σου είναι περιορισμένος"
+  },
+  "wd_err_nouser": {
+    "message": "δεν υπάρχει τέτοιος χρήστης στο twitch"
+  },
+  "wd_err_rate": {
+    "message": "έφτασες το όριο ψιθύρων του twitch (40 νέα άτομα την ημέρα, 100 το λεπτό), περίμενε και δοκίμασε ξανά"
+  },
+  "wd_err_connect": {
+    "message": "σύνδεσε τους ψιθύρους twitch στην καρτέλα ψιθύρων και στείλε ξανά"
   }
 }

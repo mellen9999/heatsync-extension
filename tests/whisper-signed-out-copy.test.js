@@ -9,7 +9,7 @@ const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'whispe
 const start = SRC.indexOf('async function sendTwitchWhisper(')
 const FN = SRC.slice(start, SRC.indexOf('\n}\n', start) + 3)
 
-function run({ onTwitch, serverResp, loggedIn = false }) {
+function run({ onTwitch, serverResp, loggedIn = false, hsAuthToken = true }) {
   const toasts = []
   const f = new Function(
     't',
@@ -17,6 +17,7 @@ function run({ onTwitch, serverResp, loggedIn = false }) {
     'apiFetch',
     '_isOnTwitchPage',
     'sendTwitchWhisperDirect',
+    'hsAuthToken',
     `${FN}\nreturn sendTwitchWhisper`,
   )(
     (k, subs) => (subs ? `${k}:${subs.join(',')}` : k),
@@ -24,6 +25,7 @@ function run({ onTwitch, serverResp, loggedIn = false }) {
     async () => serverResp,
     () => onTwitch,
     async () => (loggedIn ? { ok: true } : { ok: false, noToken: true }),
+    hsAuthToken,
   )
   return { f, toasts }
 }
@@ -35,6 +37,11 @@ test('off twitch.tv, no twitch route: asks for a twitch.tv tab, not a heatsync l
   const r = await f('1', 'hi')
   expect(toasts).toEqual([['mc_whisper_open_twitch', 'error']])
   expect(r).toMatchObject({ ok: false, error: 'mc_whisper_open_twitch', errorKind: 'auth' })
+})
+
+test('off twitch.tv with no heatsync account and nothing connected: says where to connect', async () => {
+  const { f } = run({ onTwitch: false, serverResp: noToken, hsAuthToken: false })
+  expect((await f('1', 'hi')).error).toBe('wd_err_connect')
 })
 
 test('on twitch.tv with no twitch login in the browser: asks to log in on twitch.tv', async () => {

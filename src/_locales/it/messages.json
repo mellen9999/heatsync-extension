@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ muovi · enter apri · esc chiudi"
+  },
+  "wd_need": {
+    "message": "sussurri senza account heatsync: accedi a twitch una volta. le tue parole passano direttamente tra te e twitch"
+  },
+  "wd_connect": {
+    "message": "collega i sussurri di twitch"
+  },
+  "wd_more": {
+    "message": "ai sussurri serve un altro permesso di twitch"
+  },
+  "wd_steps": {
+    "message": "copia il codice, premi apri, incollalo lì e approva su twitch"
+  },
+  "wd_copy": {
+    "message": "copia codice"
+  },
+  "wd_open": {
+    "message": "apri heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch non conserva la cronologia dei sussurri, quindi qui compaiono quelli da ora in poi"
+  },
+  "wd_connecting": {
+    "message": "connessione a twitch…"
+  },
+  "wd_disconnect": {
+    "message": "scollega i sussurri"
+  },
+  "wd_revoked": {
+    "message": "twitch ha chiuso l’accesso ai sussurri, ricollega"
+  },
+  "wd_err_heatsync": {
+    "message": "impossibile raggiungere heatsync, riprova"
+  },
+  "wd_err_code": {
+    "message": "il codice è scaduto, ricollega per averne uno nuovo"
+  },
+  "wd_err_expired": {
+    "message": "l’accesso a twitch è scaduto, ricollega"
+  },
+  "wd_err_unreachable": {
+    "message": "impossibile raggiungere twitch, riprova"
+  },
+  "wd_err_rejected": {
+    "message": "twitch ha rifiutato il sussurro: vuoto, parole bloccate o inviato a te stesso"
+  },
+  "wd_err_phone": {
+    "message": "twitch richiede un telefono verificato sul tuo account per inviare sussurri: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "questa persona non accetta i tuoi sussurri, o il tuo account è limitato"
+  },
+  "wd_err_nouser": {
+    "message": "su twitch non esiste questo utente"
+  },
+  "wd_err_rate": {
+    "message": "limite di sussurri di twitch raggiunto (40 persone nuove al giorno, 100 al minuto), aspetta e riprova"
+  },
+  "wd_err_connect": {
+    "message": "collega i sussurri di twitch nella scheda sussurri, poi invia di nuovo"
   }
 }

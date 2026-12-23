@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ liiku · enter avaa · esc sulje"
+  },
+  "wd_need": {
+    "message": "kuiskaukset ilman heatsync-tiliä: kirjaudu twitchiin kerran. sanasi kulkevat suoraan sinun ja twitchin välillä"
+  },
+  "wd_connect": {
+    "message": "yhdistä twitch-kuiskaukset"
+  },
+  "wd_more": {
+    "message": "kuiskaukset tarvitsevat vielä yhden twitch-luvan"
+  },
+  "wd_steps": {
+    "message": "kopioi koodi, paina avaa, liitä se sinne ja hyväksy twitchissä"
+  },
+  "wd_copy": {
+    "message": "kopioi koodi"
+  },
+  "wd_open": {
+    "message": "avaa heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch ei säilytä kuiskaushistoriaa, joten tässä näkyvät kuiskaukset tästä eteenpäin"
+  },
+  "wd_connecting": {
+    "message": "yhdistetään twitchiin…"
+  },
+  "wd_disconnect": {
+    "message": "katkaise kuiskaukset"
+  },
+  "wd_revoked": {
+    "message": "twitch päätti pääsyn kuiskauksiin, yhdistä uudelleen"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsynciin ei saatu yhteyttä, yritä uudelleen"
+  },
+  "wd_err_code": {
+    "message": "koodi vanheni, yhdistä uudelleen saadaksesi uuden"
+  },
+  "wd_err_expired": {
+    "message": "twitch-kirjautuminen vanheni, yhdistä uudelleen"
+  },
+  "wd_err_unreachable": {
+    "message": "twitchiin ei saatu yhteyttä, yritä uudelleen"
+  },
+  "wd_err_rejected": {
+    "message": "twitch hylkäsi kuiskauksen: tyhjä, estettyjä sanoja tai lähetetty itsellesi"
+  },
+  "wd_err_phone": {
+    "message": "twitch vaatii kuiskausten lähettämiseen vahvistetun puhelinnumeron tililläsi: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "tämä henkilö ei ota vastaan kuiskauksiasi, tai tiliäsi on rajoitettu"
+  },
+  "wd_err_nouser": {
+    "message": "twitchissä ei ole tällaista käyttäjää"
+  },
+  "wd_err_rate": {
+    "message": "twitchin kuiskausraja täynnä (40 uutta ihmistä päivässä, 100 minuutissa), odota ja yritä uudelleen"
+  },
+  "wd_err_connect": {
+    "message": "yhdistä twitch-kuiskaukset kuiskausvälilehdellä ja lähetä uudelleen"
   }
 }

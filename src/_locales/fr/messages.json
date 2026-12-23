@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ déplacer · enter ouvrir · esc fermer"
+  },
+  "wd_need": {
+    "message": "chuchotements sans compte heatsync : connecte-toi à twitch une fois. tes mots passent directement entre toi et twitch"
+  },
+  "wd_connect": {
+    "message": "connecter les chuchotements twitch"
+  },
+  "wd_more": {
+    "message": "les chuchotements demandent une autorisation twitch de plus"
+  },
+  "wd_steps": {
+    "message": "copie le code, appuie sur ouvrir, colle-le là-bas puis valide sur twitch"
+  },
+  "wd_copy": {
+    "message": "copier le code"
+  },
+  "wd_open": {
+    "message": "ouvrir heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch ne garde pas d’historique des chuchotements : ceux-ci s’affichent à partir de maintenant"
+  },
+  "wd_connecting": {
+    "message": "connexion à twitch…"
+  },
+  "wd_disconnect": {
+    "message": "déconnecter les chuchotements"
+  },
+  "wd_revoked": {
+    "message": "twitch a coupé l’accès aux chuchotements, reconnecte-toi"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync est injoignable, réessaie"
+  },
+  "wd_err_code": {
+    "message": "le code a expiré, reconnecte pour en avoir un nouveau"
+  },
+  "wd_err_expired": {
+    "message": "la connexion twitch a expiré, reconnecte-toi"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch est injoignable, réessaie"
+  },
+  "wd_err_rejected": {
+    "message": "twitch a refusé ce chuchotement : vide, mots bloqués ou envoyé à toi-même"
+  },
+  "wd_err_phone": {
+    "message": "twitch exige un téléphone vérifié sur ton compte pour envoyer des chuchotements : twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "cette personne n’accepte pas tes chuchotements, ou ton compte est restreint"
+  },
+  "wd_err_nouser": {
+    "message": "cet utilisateur n’existe pas sur twitch"
+  },
+  "wd_err_rate": {
+    "message": "limite de chuchotements twitch atteinte (40 nouvelles personnes par jour, 100 par minute), patiente puis réessaie"
+  },
+  "wd_err_connect": {
+    "message": "connecte les chuchotements twitch dans l’onglet des chuchotements, puis renvoie"
   }
 }

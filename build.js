@@ -403,6 +403,7 @@ const BG_PARTS = [
   '09-irc.js',
   '10-kick-yt.js',
   '10-kick-socket-host.js',
+  '10-whisper-direct.js',
   '11-boot.js',
 ]
 // lib files the service worker shares with the page scripts, stripExports'd and put ahead of
@@ -415,6 +416,7 @@ const BG_LIB = [
   'emote-ticket.js',
   'local-follows.js',
   'emote-list-store.js',
+  'whisper-direct.js',
 ]
 let bgSourceCache = null
 function readBackgroundSource() {
@@ -1087,6 +1089,7 @@ const MULTICHAT_MODULES = [
   'feed-live-frames.js',
   'whispers.js',
   'whispers-server.js',
+  'whispers-direct.js',
   'dm-groups.js',
   'dm-refs.js',
   'cross-follow.js',

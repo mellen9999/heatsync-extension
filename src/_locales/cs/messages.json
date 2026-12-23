@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ pohyb · enter otevřít · esc zavřít"
+  },
+  "wd_need": {
+    "message": "šepoty bez účtu heatsync: přihlas se jednou na twitch. tvoje slova jdou přímo mezi tebou a twitchem"
+  },
+  "wd_connect": {
+    "message": "připojit šepoty z twitche"
+  },
+  "wd_more": {
+    "message": "šepoty potřebují ještě jedno oprávnění od twitche"
+  },
+  "wd_steps": {
+    "message": "zkopíruj kód, stiskni otevřít, vlož ho tam a potvrď na twitchi"
+  },
+  "wd_copy": {
+    "message": "kopírovat kód"
+  },
+  "wd_open": {
+    "message": "otevřít heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch neuchovává historii šepotů, takže se tu zobrazí šepoty od teď"
+  },
+  "wd_connecting": {
+    "message": "připojování k twitchi…"
+  },
+  "wd_disconnect": {
+    "message": "odpojit šepoty"
+  },
+  "wd_revoked": {
+    "message": "twitch ukončil přístup k šepotům, připoj znovu"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync je nedostupný, zkus to znovu"
+  },
+  "wd_err_code": {
+    "message": "kód vypršel, připoj znovu pro nový"
+  },
+  "wd_err_expired": {
+    "message": "přihlášení k twitchi vypršelo, připoj znovu"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch je nedostupný, zkus to znovu"
+  },
+  "wd_err_rejected": {
+    "message": "twitch tento šepot odmítl: prázdný, zakázaná slova, nebo poslaný sobě"
+  },
+  "wd_err_phone": {
+    "message": "twitch vyžaduje pro odesílání šepotů ověřený telefon na účtu: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "tento člověk od tebe šepoty nepřijímá, nebo je tvůj účet omezený"
+  },
+  "wd_err_nouser": {
+    "message": "takový uživatel na twitchi není"
+  },
+  "wd_err_rate": {
+    "message": "dosažen limit šepotů na twitchi (40 nových lidí denně, 100 za minutu), počkej a zkus to znovu"
+  },
+  "wd_err_connect": {
+    "message": "připoj šepoty z twitche na kartě šepotů a pošli znovu"
   }
 }

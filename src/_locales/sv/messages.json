@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ flytta · enter öppna · esc stäng"
+  },
+  "wd_need": {
+    "message": "viskningar utan heatsync-konto: logga in på twitch en gång. dina ord går direkt mellan dig och twitch"
+  },
+  "wd_connect": {
+    "message": "anslut twitch-viskningar"
+  },
+  "wd_more": {
+    "message": "viskningar behöver ett till tillstånd från twitch"
+  },
+  "wd_steps": {
+    "message": "kopiera koden, tryck öppna, klistra in den där och godkänn på twitch"
+  },
+  "wd_copy": {
+    "message": "kopiera kod"
+  },
+  "wd_open": {
+    "message": "öppna heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch sparar ingen viskningshistorik, så här visas viskningar från och med nu"
+  },
+  "wd_connecting": {
+    "message": "ansluter till twitch…"
+  },
+  "wd_disconnect": {
+    "message": "koppla från viskningar"
+  },
+  "wd_revoked": {
+    "message": "twitch avslutade åtkomsten till viskningar, anslut igen"
+  },
+  "wd_err_heatsync": {
+    "message": "det gick inte att nå heatsync, försök igen"
+  },
+  "wd_err_code": {
+    "message": "koden har gått ut, anslut igen för en ny"
+  },
+  "wd_err_expired": {
+    "message": "twitch-inloggningen har gått ut, anslut igen"
+  },
+  "wd_err_unreachable": {
+    "message": "det gick inte att nå twitch, försök igen"
+  },
+  "wd_err_rejected": {
+    "message": "twitch nekade viskningen: tom, blockerade ord eller skickad till dig själv"
+  },
+  "wd_err_phone": {
+    "message": "twitch kräver ett verifierat telefonnummer på kontot för att skicka viskningar: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "den här personen tar inte emot viskningar från dig, eller så är ditt konto begränsat"
+  },
+  "wd_err_nouser": {
+    "message": "twitch har ingen sådan användare"
+  },
+  "wd_err_rate": {
+    "message": "gränsen för twitch-viskningar är nådd (40 nya personer om dagen, 100 i minuten), vänta och försök igen"
+  },
+  "wd_err_connect": {
+    "message": "anslut twitch-viskningar på viskningsfliken och skicka igen"
   }
 }

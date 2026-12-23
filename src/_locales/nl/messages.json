@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ bewegen · enter openen · esc sluiten"
+  },
+  "wd_need": {
+    "message": "fluisteren zonder heatsync-account: log één keer in bij twitch. je woorden gaan rechtstreeks tussen jou en twitch"
+  },
+  "wd_connect": {
+    "message": "twitch-fluisteren koppelen"
+  },
+  "wd_more": {
+    "message": "fluisteren vraagt nog één twitch-toestemming"
+  },
+  "wd_steps": {
+    "message": "kopieer de code, druk op openen, plak hem daar en keur goed op twitch"
+  },
+  "wd_copy": {
+    "message": "code kopiëren"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli openen"
+  },
+  "wd_history": {
+    "message": "twitch bewaart geen fluistergeschiedenis, dus hier zie je berichten vanaf nu"
+  },
+  "wd_connecting": {
+    "message": "verbinden met twitch…"
+  },
+  "wd_disconnect": {
+    "message": "fluisteren loskoppelen"
+  },
+  "wd_revoked": {
+    "message": "twitch heeft de toegang tot fluisteren beëindigd, koppel opnieuw"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync niet bereikbaar, probeer het opnieuw"
+  },
+  "wd_err_code": {
+    "message": "de code is verlopen, koppel opnieuw voor een nieuwe"
+  },
+  "wd_err_expired": {
+    "message": "de twitch-aanmelding is verlopen, koppel opnieuw"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch niet bereikbaar, probeer het opnieuw"
+  },
+  "wd_err_rejected": {
+    "message": "twitch weigerde dit bericht: leeg, geblokkeerde woorden of aan jezelf"
+  },
+  "wd_err_phone": {
+    "message": "twitch vraagt een geverifieerd telefoonnummer op je account om te fluisteren: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "deze persoon accepteert geen fluisterberichten van jou, of je account is beperkt"
+  },
+  "wd_err_nouser": {
+    "message": "twitch kent die gebruiker niet"
+  },
+  "wd_err_rate": {
+    "message": "fluisterlimiet van twitch bereikt (40 nieuwe mensen per dag, 100 per minuut), wacht en probeer opnieuw"
+  },
+  "wd_err_connect": {
+    "message": "koppel twitch-fluisteren in het fluistertabblad en verstuur opnieuw"
   }
 }

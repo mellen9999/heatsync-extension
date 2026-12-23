@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ mover · enter abrir · esc fechar"
+  },
+  "wd_need": {
+    "message": "sussurros sem conta heatsync: inicia sessão na twitch uma vez. as tuas palavras vão diretamente entre ti e a twitch"
+  },
+  "wd_connect": {
+    "message": "ligar sussurros da twitch"
+  },
+  "wd_more": {
+    "message": "os sussurros precisam de mais uma permissão da twitch"
+  },
+  "wd_steps": {
+    "message": "copia o código, carrega em abrir, cola-o lá e aprova na twitch"
+  },
+  "wd_copy": {
+    "message": "copiar o código"
+  },
+  "wd_open": {
+    "message": "abrir o heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "a twitch não guarda histórico de sussurros, por isso aqui surgem os sussurros daqui em diante"
+  },
+  "wd_connecting": {
+    "message": "a ligar à twitch…"
+  },
+  "wd_disconnect": {
+    "message": "desligar sussurros"
+  },
+  "wd_revoked": {
+    "message": "a twitch terminou o acesso aos sussurros, liga outra vez"
+  },
+  "wd_err_heatsync": {
+    "message": "não foi possível contactar o heatsync, tenta de novo"
+  },
+  "wd_err_code": {
+    "message": "o código expirou, liga outra vez para obter um novo"
+  },
+  "wd_err_expired": {
+    "message": "o início de sessão na twitch expirou, liga outra vez"
+  },
+  "wd_err_unreachable": {
+    "message": "não foi possível contactar a twitch, tenta de novo"
+  },
+  "wd_err_rejected": {
+    "message": "a twitch recusou este sussurro: vazio, palavras bloqueadas ou enviado para ti"
+  },
+  "wd_err_phone": {
+    "message": "a twitch exige um telemóvel verificado na tua conta para enviar sussurros: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "esta pessoa não aceita sussurros teus, ou a tua conta está restringida"
+  },
+  "wd_err_nouser": {
+    "message": "esse utilizador não existe na twitch"
+  },
+  "wd_err_rate": {
+    "message": "atingiste o limite de sussurros da twitch (40 pessoas novas por dia, 100 por minuto), espera e tenta de novo"
+  },
+  "wd_err_connect": {
+    "message": "liga os sussurros da twitch no separador de sussurros e envia outra vez"
   }
 }

@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ mover · enter abrir · esc cerrar"
+  },
+  "wd_need": {
+    "message": "susurros sin cuenta de heatsync: inicia sesión en twitch una vez. tus palabras van directas entre tú y twitch"
+  },
+  "wd_connect": {
+    "message": "conectar susurros de twitch"
+  },
+  "wd_more": {
+    "message": "los susurros necesitan un permiso más de twitch"
+  },
+  "wd_steps": {
+    "message": "copia el código, pulsa abrir, pégalo allí y aprueba en twitch"
+  },
+  "wd_copy": {
+    "message": "copiar código"
+  },
+  "wd_open": {
+    "message": "abrir heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch no guarda historial de susurros, así que aquí verás los susurros desde ahora"
+  },
+  "wd_connecting": {
+    "message": "conectando con twitch…"
+  },
+  "wd_disconnect": {
+    "message": "desconectar susurros"
+  },
+  "wd_revoked": {
+    "message": "twitch cerró el acceso a los susurros, vuelve a conectar"
+  },
+  "wd_err_heatsync": {
+    "message": "no se pudo contactar con heatsync, inténtalo de nuevo"
+  },
+  "wd_err_code": {
+    "message": "el código caducó, conecta otra vez para obtener uno nuevo"
+  },
+  "wd_err_expired": {
+    "message": "la sesión de twitch caducó, vuelve a conectar"
+  },
+  "wd_err_unreachable": {
+    "message": "no se pudo contactar con twitch, inténtalo de nuevo"
+  },
+  "wd_err_rejected": {
+    "message": "twitch rechazó este susurro: vacío, con palabras bloqueadas o enviado a ti mismo"
+  },
+  "wd_err_phone": {
+    "message": "twitch exige un teléfono verificado en tu cuenta para enviar susurros: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "esta persona no acepta susurros tuyos, o tu cuenta está restringida"
+  },
+  "wd_err_nouser": {
+    "message": "ese usuario no existe en twitch"
+  },
+  "wd_err_rate": {
+    "message": "llegaste al límite de susurros de twitch (40 personas nuevas al día, 100 por minuto), espera y vuelve a intentarlo"
+  },
+  "wd_err_connect": {
+    "message": "conecta los susurros de twitch en la pestaña de susurros y envía otra vez"
   }
 }

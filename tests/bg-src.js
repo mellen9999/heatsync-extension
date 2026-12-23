@@ -26,6 +26,7 @@ export const BG_PART_FILES = [
   '09-irc.js',
   '10-kick-yt.js',
   '10-kick-socket-host.js',
+  '10-whisper-direct.js',
   '11-boot.js',
 ]
 
@@ -38,6 +39,7 @@ export const BG_LIB_FILES = [
   'emote-ticket.js',
   'local-follows.js',
   'emote-list-store.js',
+  'whisper-direct.js',
 ]
 const LIB_DIR = join(BG_DIR, '..', 'lib')
 

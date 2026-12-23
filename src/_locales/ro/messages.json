@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ mută · enter deschide · esc închide"
+  },
+  "wd_need": {
+    "message": "șoapte fără cont heatsync: autentifică-te o dată în twitch. cuvintele tale merg direct între tine și twitch"
+  },
+  "wd_connect": {
+    "message": "conectează șoaptele twitch"
+  },
+  "wd_more": {
+    "message": "șoaptele au nevoie de încă o permisiune twitch"
+  },
+  "wd_steps": {
+    "message": "copiază codul, apasă deschide, lipește-l acolo și aprobă pe twitch"
+  },
+  "wd_copy": {
+    "message": "copiază codul"
+  },
+  "wd_open": {
+    "message": "deschide heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch nu păstrează istoricul șoaptelor, așa că aici apar cele de acum înainte"
+  },
+  "wd_connecting": {
+    "message": "se conectează la twitch…"
+  },
+  "wd_disconnect": {
+    "message": "deconectează șoaptele"
+  },
+  "wd_revoked": {
+    "message": "twitch a oprit accesul la șoapte, conectează din nou"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync nu răspunde, încearcă din nou"
+  },
+  "wd_err_code": {
+    "message": "codul a expirat, conectează din nou pentru unul nou"
+  },
+  "wd_err_expired": {
+    "message": "autentificarea twitch a expirat, conectează din nou"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch nu răspunde, încearcă din nou"
+  },
+  "wd_err_rejected": {
+    "message": "twitch a respins șoapta: goală, cuvinte blocate sau trimisă ție"
+  },
+  "wd_err_phone": {
+    "message": "twitch cere un telefon verificat pe contul tău pentru a trimite șoapte: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "această persoană nu primește șoapte de la tine sau contul tău este restricționat"
+  },
+  "wd_err_nouser": {
+    "message": "nu există acest utilizator pe twitch"
+  },
+  "wd_err_rate": {
+    "message": "ai atins limita de șoapte twitch (40 de persoane noi pe zi, 100 pe minut), așteaptă și încearcă din nou"
+  },
+  "wd_err_connect": {
+    "message": "conectează șoaptele twitch în fila de șoapte, apoi trimite din nou"
   }
 }

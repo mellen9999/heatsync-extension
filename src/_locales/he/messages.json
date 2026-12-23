@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ הזזה · enter פתיחה · esc סגירה"
+  },
+  "wd_need": {
+    "message": "לחישות בלי חשבון heatsync: התחבר ל-twitch פעם אחת. המילים שלך עוברות ישירות בינך לבין twitch"
+  },
+  "wd_connect": {
+    "message": "חיבור לחישות twitch"
+  },
+  "wd_more": {
+    "message": "לחישות דורשות עוד הרשאה אחת מ-twitch"
+  },
+  "wd_steps": {
+    "message": "העתק את הקוד, לחץ על פתיחה, הדבק אותו שם ואשר ב-twitch"
+  },
+  "wd_copy": {
+    "message": "העתקת הקוד"
+  },
+  "wd_open": {
+    "message": "פתיחת heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch לא שומר היסטוריית לחישות, לכן כאן יופיעו לחישות מעכשיו"
+  },
+  "wd_connecting": {
+    "message": "מתחבר ל-twitch…"
+  },
+  "wd_disconnect": {
+    "message": "ניתוק לחישות"
+  },
+  "wd_revoked": {
+    "message": "twitch סגר את הגישה ללחישות, התחבר שוב"
+  },
+  "wd_err_heatsync": {
+    "message": "לא ניתן להגיע ל-heatsync, נסה שוב"
+  },
+  "wd_err_code": {
+    "message": "תוקף הקוד פג, התחבר שוב לקבלת קוד חדש"
+  },
+  "wd_err_expired": {
+    "message": "ההתחברות ל-twitch פגה, התחבר שוב"
+  },
+  "wd_err_unreachable": {
+    "message": "לא ניתן להגיע ל-twitch, נסה שוב"
+  },
+  "wd_err_rejected": {
+    "message": "twitch דחה את הלחישה: ריקה, מילים חסומות או שנשלחה לעצמך"
+  },
+  "wd_err_phone": {
+    "message": "twitch דורש טלפון מאומת בחשבון כדי לשלוח לחישות: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "האדם הזה לא מקבל ממך לחישות, או שהחשבון שלך מוגבל"
+  },
+  "wd_err_nouser": {
+    "message": "אין משתמש כזה ב-twitch"
+  },
+  "wd_err_rate": {
+    "message": "הגעת למגבלת הלחישות של twitch (40 אנשים חדשים ביום, 100 בדקה), המתן ונסה שוב"
+  },
+  "wd_err_connect": {
+    "message": "חבר את לחישות twitch בלשונית הלחישות ושלח שוב"
   }
 }

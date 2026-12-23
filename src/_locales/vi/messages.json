@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ di chuyển · enter mở · esc đóng"
+  },
+  "wd_need": {
+    "message": "thì thầm không cần tài khoản heatsync: đăng nhập twitch một lần. lời của bạn đi thẳng giữa bạn và twitch"
+  },
+  "wd_connect": {
+    "message": "kết nối thì thầm twitch"
+  },
+  "wd_more": {
+    "message": "thì thầm cần thêm một quyền của twitch"
+  },
+  "wd_steps": {
+    "message": "sao chép mã, bấm mở, dán vào đó rồi chấp thuận trên twitch"
+  },
+  "wd_copy": {
+    "message": "sao chép mã"
+  },
+  "wd_open": {
+    "message": "mở heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch không lưu lịch sử thì thầm, nên ở đây chỉ hiện tin từ bây giờ"
+  },
+  "wd_connecting": {
+    "message": "đang kết nối tới twitch…"
+  },
+  "wd_disconnect": {
+    "message": "ngắt kết nối thì thầm"
+  },
+  "wd_revoked": {
+    "message": "twitch đã ngừng quyền thì thầm, hãy kết nối lại"
+  },
+  "wd_err_heatsync": {
+    "message": "không liên lạc được với heatsync, thử lại"
+  },
+  "wd_err_code": {
+    "message": "mã đã hết hạn, kết nối lại để lấy mã mới"
+  },
+  "wd_err_expired": {
+    "message": "phiên đăng nhập twitch đã hết hạn, hãy kết nối lại"
+  },
+  "wd_err_unreachable": {
+    "message": "không liên lạc được với twitch, thử lại"
+  },
+  "wd_err_rejected": {
+    "message": "twitch từ chối tin này: trống, có từ bị chặn hoặc gửi cho chính bạn"
+  },
+  "wd_err_phone": {
+    "message": "twitch cần số điện thoại đã xác minh trên tài khoản để gửi thì thầm: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "người này không nhận thì thầm từ bạn, hoặc tài khoản của bạn bị hạn chế"
+  },
+  "wd_err_nouser": {
+    "message": "twitch không có người dùng đó"
+  },
+  "wd_err_rate": {
+    "message": "đã chạm giới hạn thì thầm của twitch (40 người mới mỗi ngày, 100 tin mỗi phút), chờ rồi thử lại"
+  },
+  "wd_err_connect": {
+    "message": "kết nối thì thầm twitch ở tab thì thầm rồi gửi lại"
   }
 }

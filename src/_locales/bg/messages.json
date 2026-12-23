@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ движение · enter отвори · esc затвори"
+  },
+  "wd_need": {
+    "message": "шепоти без акаунт в heatsync: влез в twitch веднъж. думите ти пътуват директно между теб и twitch"
+  },
+  "wd_connect": {
+    "message": "свържи шепотите на twitch"
+  },
+  "wd_more": {
+    "message": "шепотите искат още едно разрешение от twitch"
+  },
+  "wd_steps": {
+    "message": "копирай кода, натисни отвори, постави го там и одобри в twitch"
+  },
+  "wd_copy": {
+    "message": "копирай кода"
+  },
+  "wd_open": {
+    "message": "отвори heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch не пази история на шепотите, затова тук се виждат шепотите отсега нататък"
+  },
+  "wd_connecting": {
+    "message": "свързване с twitch…"
+  },
+  "wd_disconnect": {
+    "message": "прекъсни шепотите"
+  },
+  "wd_revoked": {
+    "message": "twitch спря достъпа до шепотите, свържи отново"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync не отговаря, опитай пак"
+  },
+  "wd_err_code": {
+    "message": "кодът изтече, свържи отново за нов"
+  },
+  "wd_err_expired": {
+    "message": "входът в twitch изтече, свържи отново"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch не отговаря, опитай пак"
+  },
+  "wd_err_rejected": {
+    "message": "twitch отказа този шепот: празен, със забранени думи или до самия теб"
+  },
+  "wd_err_phone": {
+    "message": "twitch изисква потвърден телефон в акаунта ти за изпращане на шепоти: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "този човек не приема шепоти от теб или акаунтът ти е ограничен"
+  },
+  "wd_err_nouser": {
+    "message": "в twitch няма такъв потребител"
+  },
+  "wd_err_rate": {
+    "message": "достигнат е лимитът за шепоти в twitch (40 нови души на ден, 100 в минута), изчакай и опитай пак"
+  },
+  "wd_err_connect": {
+    "message": "свържи шепотите на twitch в раздела за шепоти и изпрати отново"
   }
 }

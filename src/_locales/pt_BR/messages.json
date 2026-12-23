@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ mover · enter abrir · esc fechar"
+  },
+  "wd_need": {
+    "message": "sussurros sem conta heatsync: entre na twitch uma vez. suas palavras vão direto entre você e a twitch"
+  },
+  "wd_connect": {
+    "message": "conectar sussurros da twitch"
+  },
+  "wd_more": {
+    "message": "os sussurros precisam de mais uma permissão da twitch"
+  },
+  "wd_steps": {
+    "message": "copie o código, toque em abrir, cole lá e aprove na twitch"
+  },
+  "wd_copy": {
+    "message": "copiar código"
+  },
+  "wd_open": {
+    "message": "abrir heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "a twitch não guarda histórico de sussurros, então aqui aparecem os sussurros de agora em diante"
+  },
+  "wd_connecting": {
+    "message": "conectando à twitch…"
+  },
+  "wd_disconnect": {
+    "message": "desconectar sussurros"
+  },
+  "wd_revoked": {
+    "message": "a twitch encerrou o acesso aos sussurros, conecte de novo"
+  },
+  "wd_err_heatsync": {
+    "message": "não foi possível acessar o heatsync, tente de novo"
+  },
+  "wd_err_code": {
+    "message": "o código expirou, conecte de novo para gerar outro"
+  },
+  "wd_err_expired": {
+    "message": "o login da twitch expirou, conecte de novo"
+  },
+  "wd_err_unreachable": {
+    "message": "não foi possível acessar a twitch, tente de novo"
+  },
+  "wd_err_rejected": {
+    "message": "a twitch recusou este sussurro: vazio, palavras bloqueadas ou enviado para você mesmo"
+  },
+  "wd_err_phone": {
+    "message": "a twitch exige um telefone verificado na sua conta para enviar sussurros: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "essa pessoa não aceita sussurros seus, ou sua conta está restrita"
+  },
+  "wd_err_nouser": {
+    "message": "esse usuário não existe na twitch"
+  },
+  "wd_err_rate": {
+    "message": "limite de sussurros da twitch atingido (40 pessoas novas por dia, 100 por minuto), espere e tente de novo"
+  },
+  "wd_err_connect": {
+    "message": "conecte os sussurros da twitch na aba de sussurros e envie de novo"
   }
 }

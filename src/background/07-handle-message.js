@@ -38,6 +38,8 @@ function kickChannelStatusRecord(d) {
 }
 
 async function handleMessage(message, sender, sendResponse) {
+  if (message.type === 'whisper_direct') return handleWhisperDirect(message, sender, sendResponse)
+
   // YouTube chat relay — forward native-tap copies to every multichat host.
   // youtube-content.js scrapes the YT live_chat iframe and sends `channelId: videoId`.
   // Remap to the real extension channelId so the receiving tab can route — otherwise

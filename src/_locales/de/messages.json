@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ bewegen · enter öffnen · esc schließen"
+  },
+  "wd_need": {
+    "message": "flüstern ohne heatsync-konto: einmal bei twitch anmelden. deine worte gehen direkt zwischen dir und twitch hin und her"
+  },
+  "wd_connect": {
+    "message": "twitch-flüstern verbinden"
+  },
+  "wd_more": {
+    "message": "flüstern braucht noch eine twitch-berechtigung"
+  },
+  "wd_steps": {
+    "message": "code kopieren, auf öffnen drücken, dort einfügen und bei twitch bestätigen"
+  },
+  "wd_copy": {
+    "message": "code kopieren"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli öffnen"
+  },
+  "wd_history": {
+    "message": "twitch speichert keinen flüsterverlauf, hier erscheint also, was ab jetzt geflüstert wird"
+  },
+  "wd_connecting": {
+    "message": "verbinde mit twitch…"
+  },
+  "wd_disconnect": {
+    "message": "flüstern trennen"
+  },
+  "wd_revoked": {
+    "message": "twitch hat den zugriff aufs flüstern beendet, neu verbinden"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync nicht erreichbar, versuch es noch mal"
+  },
+  "wd_err_code": {
+    "message": "der code ist abgelaufen, für einen neuen erneut verbinden"
+  },
+  "wd_err_expired": {
+    "message": "die twitch-anmeldung ist abgelaufen, neu verbinden"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch nicht erreichbar, versuch es noch mal"
+  },
+  "wd_err_rejected": {
+    "message": "twitch hat die nachricht abgelehnt: leer, gesperrte wörter oder an dich selbst"
+  },
+  "wd_err_phone": {
+    "message": "zum flüstern verlangt twitch eine bestätigte telefonnummer im konto: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "diese person nimmt keine flüsternachrichten von dir an, oder dein konto ist eingeschränkt"
+  },
+  "wd_err_nouser": {
+    "message": "diesen nutzer gibt es bei twitch nicht"
+  },
+  "wd_err_rate": {
+    "message": "twitch-limit erreicht (40 neue personen am tag, 100 pro minute), warte kurz und versuch es noch mal"
+  },
+  "wd_err_connect": {
+    "message": "verbinde das twitch-flüstern im flüstern-tab und sende dann erneut"
   }
 }

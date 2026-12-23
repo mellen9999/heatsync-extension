@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ हिलाएँ · enter खोलें · esc बंद करें"
+  },
+  "wd_need": {
+    "message": "heatsync खाते के बिना व्हिस्पर: एक बार twitch में लॉग इन करें। आपके शब्द सीधे आपके और twitch के बीच जाते हैं"
+  },
+  "wd_connect": {
+    "message": "twitch व्हिस्पर जोड़ें"
+  },
+  "wd_more": {
+    "message": "व्हिस्पर के लिए twitch की एक और अनुमति चाहिए"
+  },
+  "wd_steps": {
+    "message": "कोड कॉपी करें, खोलें दबाएँ, वहाँ पेस्ट करें और twitch पर मंज़ूरी दें"
+  },
+  "wd_copy": {
+    "message": "कोड कॉपी करें"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli खोलें"
+  },
+  "wd_history": {
+    "message": "twitch व्हिस्पर का इतिहास नहीं रखता, इसलिए यहाँ अब से आने वाले व्हिस्पर दिखेंगे"
+  },
+  "wd_connecting": {
+    "message": "twitch से जुड़ रहे हैं…"
+  },
+  "wd_disconnect": {
+    "message": "व्हिस्पर हटाएँ"
+  },
+  "wd_revoked": {
+    "message": "twitch ने व्हिस्पर की पहुँच बंद कर दी, फिर से जोड़ें"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync तक पहुँच नहीं हो पाई, फिर कोशिश करें"
+  },
+  "wd_err_code": {
+    "message": "कोड की अवधि खत्म हो गई, नए कोड के लिए फिर से जोड़ें"
+  },
+  "wd_err_expired": {
+    "message": "twitch लॉगिन की अवधि खत्म हो गई, फिर से जोड़ें"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch तक पहुँच नहीं हो पाई, फिर कोशिश करें"
+  },
+  "wd_err_rejected": {
+    "message": "twitch ने यह व्हिस्पर ठुकरा दिया: खाली, प्रतिबंधित शब्द, या खुद को भेजा गया"
+  },
+  "wd_err_phone": {
+    "message": "व्हिस्पर भेजने के लिए twitch को आपके खाते पर सत्यापित फ़ोन चाहिए: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "यह व्यक्ति आपके व्हिस्पर स्वीकार नहीं करता, या आपका खाता प्रतिबंधित है"
+  },
+  "wd_err_nouser": {
+    "message": "twitch पर ऐसा कोई उपयोगकर्ता नहीं है"
+  },
+  "wd_err_rate": {
+    "message": "twitch व्हिस्पर की सीमा पूरी हो गई (दिन में 40 नए लोग, मिनट में 100), रुकें और फिर कोशिश करें"
+  },
+  "wd_err_connect": {
+    "message": "व्हिस्पर टैब में twitch व्हिस्पर जोड़ें, फिर दोबारा भेजें"
   }
 }

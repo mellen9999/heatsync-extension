@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ mozgás · enter megnyit · esc bezár"
+  },
+  "wd_need": {
+    "message": "suttogás heatsync-fiók nélkül: lépj be egyszer a twitchbe. a szavaid közvetlenül közted és a twitch között mennek"
+  },
+  "wd_connect": {
+    "message": "twitch suttogás összekötése"
+  },
+  "wd_more": {
+    "message": "a suttogáshoz még egy twitch engedély kell"
+  },
+  "wd_steps": {
+    "message": "másold ki a kódot, nyomd meg a megnyitást, illeszd be ott, majd hagyd jóvá a twitchen"
+  },
+  "wd_copy": {
+    "message": "kód másolása"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli megnyitása"
+  },
+  "wd_history": {
+    "message": "a twitch nem őriz suttogási előzményt, ezért itt a mostantól érkezők látszanak"
+  },
+  "wd_connecting": {
+    "message": "kapcsolódás a twitchhez…"
+  },
+  "wd_disconnect": {
+    "message": "suttogás leválasztása"
+  },
+  "wd_revoked": {
+    "message": "a twitch lezárta a suttogás hozzáférését, kösd össze újra"
+  },
+  "wd_err_heatsync": {
+    "message": "a heatsync nem érhető el, próbáld újra"
+  },
+  "wd_err_code": {
+    "message": "a kód lejárt, újért kösd össze ismét"
+  },
+  "wd_err_expired": {
+    "message": "a twitch bejelentkezés lejárt, kösd össze újra"
+  },
+  "wd_err_unreachable": {
+    "message": "a twitch nem érhető el, próbáld újra"
+  },
+  "wd_err_rejected": {
+    "message": "a twitch elutasította a suttogást: üres, tiltott szavak, vagy magadnak küldted"
+  },
+  "wd_err_phone": {
+    "message": "a suttogás küldéséhez a twitch ellenőrzött telefonszámot kér a fiókodon: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "ez a személy nem fogad tőled suttogást, vagy a fiókod korlátozott"
+  },
+  "wd_err_nouser": {
+    "message": "nincs ilyen felhasználó a twitchen"
+  },
+  "wd_err_rate": {
+    "message": "elérted a twitch suttogási korlátját (napi 40 új ember, percenként 100), várj és próbáld újra"
+  },
+  "wd_err_connect": {
+    "message": "kösd össze a twitch suttogást a suttogás lapon, majd küldd újra"
   }
 }

@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ gerak · enter buka · esc tutup"
+  },
+  "wd_need": {
+    "message": "bisikan tanpa akaun heatsync: log masuk twitch sekali sahaja. kata-kata anda terus antara anda dan twitch"
+  },
+  "wd_connect": {
+    "message": "sambung bisikan twitch"
+  },
+  "wd_more": {
+    "message": "bisikan perlukan satu lagi kebenaran twitch"
+  },
+  "wd_steps": {
+    "message": "salin kod, tekan buka, tampal di sana, kemudian luluskan di twitch"
+  },
+  "wd_copy": {
+    "message": "salin kod"
+  },
+  "wd_open": {
+    "message": "buka heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch tidak menyimpan sejarah bisikan, jadi di sini hanya bisikan mulai sekarang"
+  },
+  "wd_connecting": {
+    "message": "menyambung ke twitch…"
+  },
+  "wd_disconnect": {
+    "message": "putuskan bisikan"
+  },
+  "wd_revoked": {
+    "message": "twitch telah menamatkan akses bisikan, sambung semula"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync tidak dapat dihubungi, cuba lagi"
+  },
+  "wd_err_code": {
+    "message": "kod sudah tamat tempoh, sambung semula untuk kod baharu"
+  },
+  "wd_err_expired": {
+    "message": "log masuk twitch sudah tamat tempoh, sambung semula"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch tidak dapat dihubungi, cuba lagi"
+  },
+  "wd_err_rejected": {
+    "message": "twitch menolak bisikan ini: kosong, perkataan disekat, atau dihantar kepada diri sendiri"
+  },
+  "wd_err_phone": {
+    "message": "twitch perlukan telefon yang disahkan pada akaun anda untuk menghantar bisikan: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "orang ini tidak menerima bisikan anda, atau akaun anda dihadkan"
+  },
+  "wd_err_nouser": {
+    "message": "tiada pengguna itu di twitch"
+  },
+  "wd_err_rate": {
+    "message": "had bisikan twitch dicapai (40 orang baharu sehari, 100 seminit), tunggu dan cuba lagi"
+  },
+  "wd_err_connect": {
+    "message": "sambung bisikan twitch di tab bisikan, kemudian hantar semula"
   }
 }

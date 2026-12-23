@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ pindah · enter buka · esc tutup"
+  },
+  "wd_need": {
+    "message": "bisikan tanpa akun heatsync: masuk ke twitch sekali saja. kata-katamu langsung antara kamu dan twitch"
+  },
+  "wd_connect": {
+    "message": "hubungkan bisikan twitch"
+  },
+  "wd_more": {
+    "message": "bisikan perlu satu izin twitch lagi"
+  },
+  "wd_steps": {
+    "message": "salin kode, tekan buka, tempel di sana, lalu setujui di twitch"
+  },
+  "wd_copy": {
+    "message": "salin kode"
+  },
+  "wd_open": {
+    "message": "buka heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch tidak menyimpan riwayat bisikan, jadi di sini tampil bisikan mulai sekarang"
+  },
+  "wd_connecting": {
+    "message": "menghubungkan ke twitch…"
+  },
+  "wd_disconnect": {
+    "message": "putuskan bisikan"
+  },
+  "wd_revoked": {
+    "message": "twitch mengakhiri akses bisikan, hubungkan lagi"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync tidak bisa dihubungi, coba lagi"
+  },
+  "wd_err_code": {
+    "message": "kode sudah kedaluwarsa, hubungkan lagi untuk kode baru"
+  },
+  "wd_err_expired": {
+    "message": "login twitch sudah kedaluwarsa, hubungkan lagi"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch tidak bisa dihubungi, coba lagi"
+  },
+  "wd_err_rejected": {
+    "message": "twitch menolak bisikan ini: kosong, kata terlarang, atau dikirim ke dirimu sendiri"
+  },
+  "wd_err_phone": {
+    "message": "twitch butuh nomor telepon terverifikasi di akunmu untuk mengirim bisikan: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "orang ini tidak menerima bisikan darimu, atau akunmu dibatasi"
+  },
+  "wd_err_nouser": {
+    "message": "tidak ada pengguna itu di twitch"
+  },
+  "wd_err_rate": {
+    "message": "batas bisikan twitch tercapai (40 orang baru per hari, 100 per menit), tunggu lalu coba lagi"
+  },
+  "wd_err_connect": {
+    "message": "hubungkan bisikan twitch di tab bisikan, lalu kirim lagi"
   }
 }

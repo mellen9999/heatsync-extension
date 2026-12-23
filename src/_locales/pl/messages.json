@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ ruch · enter otwórz · esc zamknij"
+  },
+  "wd_need": {
+    "message": "szepty bez konta heatsync: zaloguj się raz do twitcha. twoje słowa idą prosto między tobą a twitchem"
+  },
+  "wd_connect": {
+    "message": "połącz szepty twitcha"
+  },
+  "wd_more": {
+    "message": "szepty wymagają jeszcze jednej zgody twitcha"
+  },
+  "wd_steps": {
+    "message": "skopiuj kod, naciśnij otwórz, wklej go tam i zatwierdź na twitchu"
+  },
+  "wd_copy": {
+    "message": "kopiuj kod"
+  },
+  "wd_open": {
+    "message": "otwórz heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch nie przechowuje historii szeptów, więc tu widać szepty od teraz"
+  },
+  "wd_connecting": {
+    "message": "łączenie z twitchem…"
+  },
+  "wd_disconnect": {
+    "message": "odłącz szepty"
+  },
+  "wd_revoked": {
+    "message": "twitch zakończył dostęp do szeptów, połącz ponownie"
+  },
+  "wd_err_heatsync": {
+    "message": "brak połączenia z heatsync, spróbuj ponownie"
+  },
+  "wd_err_code": {
+    "message": "kod wygasł, połącz ponownie, aby dostać nowy"
+  },
+  "wd_err_expired": {
+    "message": "logowanie do twitcha wygasło, połącz ponownie"
+  },
+  "wd_err_unreachable": {
+    "message": "brak połączenia z twitchem, spróbuj ponownie"
+  },
+  "wd_err_rejected": {
+    "message": "twitch odrzucił ten szept: pusty, zablokowane słowa lub wysłany do siebie"
+  },
+  "wd_err_phone": {
+    "message": "twitch wymaga zweryfikowanego telefonu na koncie, aby wysyłać szepty: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "ta osoba nie przyjmuje od ciebie szeptów albo twoje konto jest ograniczone"
+  },
+  "wd_err_nouser": {
+    "message": "na twitchu nie ma takiego użytkownika"
+  },
+  "wd_err_rate": {
+    "message": "osiągnięto limit szeptów twitcha (40 nowych osób dziennie, 100 na minutę), poczekaj i spróbuj ponownie"
+  },
+  "wd_err_connect": {
+    "message": "połącz szepty twitcha w karcie szeptów i wyślij ponownie"
   }
 }

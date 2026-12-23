@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ flytt · enter åpne · esc lukk"
+  },
+  "wd_need": {
+    "message": "hvisking uten heatsync-konto: logg inn på twitch én gang. ordene dine går direkte mellom deg og twitch"
+  },
+  "wd_connect": {
+    "message": "koble til twitch-hvisking"
+  },
+  "wd_more": {
+    "message": "hvisking trenger én tillatelse til fra twitch"
+  },
+  "wd_steps": {
+    "message": "kopier koden, trykk åpne, lim den inn der og godkjenn på twitch"
+  },
+  "wd_copy": {
+    "message": "kopier kode"
+  },
+  "wd_open": {
+    "message": "åpne heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch lagrer ingen hviskehistorikk, så her vises hvisking fra nå av"
+  },
+  "wd_connecting": {
+    "message": "kobler til twitch…"
+  },
+  "wd_disconnect": {
+    "message": "koble fra hvisking"
+  },
+  "wd_revoked": {
+    "message": "twitch avsluttet tilgangen til hvisking, koble til igjen"
+  },
+  "wd_err_heatsync": {
+    "message": "fikk ikke kontakt med heatsync, prøv igjen"
+  },
+  "wd_err_code": {
+    "message": "koden har utløpt, koble til igjen for en ny"
+  },
+  "wd_err_expired": {
+    "message": "twitch-innloggingen har utløpt, koble til igjen"
+  },
+  "wd_err_unreachable": {
+    "message": "fikk ikke kontakt med twitch, prøv igjen"
+  },
+  "wd_err_rejected": {
+    "message": "twitch avviste hviskingen: tom, blokkerte ord eller sendt til deg selv"
+  },
+  "wd_err_phone": {
+    "message": "twitch krever et bekreftet telefonnummer på kontoen for å sende hvisking: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "denne personen tar ikke imot hvisking fra deg, eller kontoen din er begrenset"
+  },
+  "wd_err_nouser": {
+    "message": "twitch har ingen slik bruker"
+  },
+  "wd_err_rate": {
+    "message": "grensen for twitch-hvisking er nådd (40 nye personer om dagen, 100 i minuttet), vent og prøv igjen"
+  },
+  "wd_err_connect": {
+    "message": "koble til twitch-hvisking i hviskefanen og send på nytt"
   }
 }

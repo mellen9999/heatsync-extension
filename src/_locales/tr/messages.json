@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ git · enter aç · esc kapat"
+  },
+  "wd_need": {
+    "message": "heatsync hesabı olmadan fısıltı: twitch'e bir kez giriş yap. sözlerin seninle twitch arasında doğrudan gider"
+  },
+  "wd_connect": {
+    "message": "twitch fısıltılarını bağla"
+  },
+  "wd_more": {
+    "message": "fısıltılar için twitch'ten bir izin daha gerekiyor"
+  },
+  "wd_steps": {
+    "message": "kodu kopyala, aç'a bas, oraya yapıştır ve twitch'te onayla"
+  },
+  "wd_copy": {
+    "message": "kodu kopyala"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli aç"
+  },
+  "wd_history": {
+    "message": "twitch fısıltı geçmişi tutmaz, bu yüzden burada bundan sonraki fısıltılar görünür"
+  },
+  "wd_connecting": {
+    "message": "twitch'e bağlanıyor…"
+  },
+  "wd_disconnect": {
+    "message": "fısıltı bağlantısını kes"
+  },
+  "wd_revoked": {
+    "message": "twitch fısıltı erişimini sonlandırdı, yeniden bağla"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync'e ulaşılamadı, tekrar dene"
+  },
+  "wd_err_code": {
+    "message": "kodun süresi doldu, yenisi için tekrar bağla"
+  },
+  "wd_err_expired": {
+    "message": "twitch girişinin süresi doldu, yeniden bağla"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch'e ulaşılamadı, tekrar dene"
+  },
+  "wd_err_rejected": {
+    "message": "twitch bu fısıltıyı reddetti: boş, yasaklı kelimeler ya da kendine gönderilmiş"
+  },
+  "wd_err_phone": {
+    "message": "fısıltı göndermek için twitch hesabında doğrulanmış telefon ister: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "bu kişi senden fısıltı kabul etmiyor ya da hesabın kısıtlı"
+  },
+  "wd_err_nouser": {
+    "message": "twitch'te böyle bir kullanıcı yok"
+  },
+  "wd_err_rate": {
+    "message": "twitch fısıltı sınırına ulaşıldı (günde 40 yeni kişi, dakikada 100), bekleyip tekrar dene"
+  },
+  "wd_err_connect": {
+    "message": "fısıltı sekmesinden twitch fısıltılarını bağla, sonra yeniden gönder"
   }
 }

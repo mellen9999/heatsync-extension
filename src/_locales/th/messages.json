@@ -8824,5 +8824,65 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ เลื่อน · enter เปิด · esc ปิด"
+  },
+  "wd_need": {
+    "message": "กระซิบโดยไม่ต้องมีบัญชี heatsync: เข้าสู่ระบบ twitch ครั้งเดียว ข้อความส่งตรงระหว่างคุณกับ twitch"
+  },
+  "wd_connect": {
+    "message": "เชื่อมต่อการกระซิบ twitch"
+  },
+  "wd_more": {
+    "message": "การกระซิบต้องการสิทธิ์จาก twitch อีกหนึ่งอย่าง"
+  },
+  "wd_steps": {
+    "message": "คัดลอกรหัส กดเปิด วางที่นั่น แล้วอนุมัติบน twitch"
+  },
+  "wd_copy": {
+    "message": "คัดลอกรหัส"
+  },
+  "wd_open": {
+    "message": "เปิด heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch ไม่เก็บประวัติการกระซิบ ที่นี่จึงแสดงข้อความตั้งแต่ตอนนี้เป็นต้นไป"
+  },
+  "wd_connecting": {
+    "message": "กำลังเชื่อมต่อ twitch…"
+  },
+  "wd_disconnect": {
+    "message": "ยกเลิกการเชื่อมต่อกระซิบ"
+  },
+  "wd_revoked": {
+    "message": "twitch ยุติสิทธิ์การกระซิบแล้ว เชื่อมต่ออีกครั้ง"
+  },
+  "wd_err_heatsync": {
+    "message": "ติดต่อ heatsync ไม่ได้ ลองอีกครั้ง"
+  },
+  "wd_err_code": {
+    "message": "รหัสหมดอายุ เชื่อมต่ออีกครั้งเพื่อรับรหัสใหม่"
+  },
+  "wd_err_expired": {
+    "message": "การเข้าสู่ระบบ twitch หมดอายุ เชื่อมต่ออีกครั้ง"
+  },
+  "wd_err_unreachable": {
+    "message": "ติดต่อ twitch ไม่ได้ ลองอีกครั้ง"
+  },
+  "wd_err_rejected": {
+    "message": "twitch ปฏิเสธข้อความนี้: ว่างเปล่า มีคำต้องห้าม หรือส่งถึงตัวเอง"
+  },
+  "wd_err_phone": {
+    "message": "ต้องยืนยันเบอร์โทรในบัญชี twitch ก่อนจึงจะกระซิบได้: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "คนนี้ไม่รับกระซิบจากคุณ หรือบัญชีของคุณถูกจำกัด"
+  },
+  "wd_err_nouser": {
+    "message": "ไม่มีผู้ใช้นี้บน twitch"
+  },
+  "wd_err_rate": {
+    "message": "ถึงขีดจำกัดการกระซิบของ twitch แล้ว (คนใหม่ 40 คนต่อวัน 100 ข้อความต่อนาที) รอแล้วลองใหม่"
+  },
+  "wd_err_connect": {
+    "message": "เชื่อมต่อการกระซิบ twitch ในแท็บกระซิบ แล้วส่งอีกครั้ง"
   }
 }

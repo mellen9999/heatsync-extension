@@ -422,6 +422,23 @@ let feedRendered = 0
 let feedHasMore = true
 let feedLastFetch = 0 // Timestamp of last feed fetch
 let feedFromHotFallback = false // true when /following was empty + we showed /hot instead
+// The people the follows feed is about, by lowercase name: the background's list (signed in heatsync's follows,
+// signed out this browser's). The socket hands every new post on the site to every panel (feed:new, for the
+// chat's [OP] rows), and a live post used to join the follows list whoever wrote it: strangers on top of a
+// follows-only feed (12-23). null until the background answers: nothing live joins before then.
+let feedFollowedNames = null
+function setFeedFollowedNames(users) {
+  feedFollowedNames = new Set(
+    (Array.isArray(users) ? users : []).map((u) => String(u || '').toLowerCase()).filter(Boolean),
+  )
+}
+/** What a live [OP] does to the follows feed: 'add' it on top, 'refetch' (a follow posted while the tab shows the
+ *  hot fallback: the follows list is no longer empty), or 'skip' (someone you don't follow). */
+function feedLiveOpAction(f) {
+  const name = String(f?.username || '').toLowerCase()
+  if (!name || !feedFollowedNames?.has(name)) return 'skip'
+  return feedFromHotFallback ? 'refetch' : 'add'
+}
 // /hot itself had nothing carrying heat and served newest-first instead (server sets
 // `fallback`). The banner must not call those posts hot — that is the one thing the
 // fallback exists to avoid.
@@ -1428,8 +1445,18 @@ function listenForSocialEvents() {
   // A fresh content script has no thread view: clear any room a previous page
   // life left registered for this tab (reload, extension update).
   safeSendMessage({ type: 'feed_thread', room: null })
+  chrome.runtime
+    ?.sendMessage({ type: 'get_followed_users' })
+    .then((r) => {
+      if (Array.isArray(r?.users)) setFeedFollowedNames(r.users)
+    })
+    .catch(() => {})
 
   cleanup.addListener(chrome.runtime?.onMessage, (msg) => {
+    if (msg?.type === 'followed_users_updated') {
+      setFeedFollowedNames(msg.users)
+      return
+    }
     // One listener, three subsystems — so each family checks its OWN switch
     // here instead of the whole registration hanging off one gate. Gating the
     // registration was wrong in both directions: `feed` off killed youtube
@@ -1501,9 +1528,14 @@ function listenForSocialEvents() {
       if (feedLoaded && !alreadyBuffered) {
         // Following tab is OPs only — replies still update their thread + the
         // parent's reply_count below, but never get unshifted as a top-level row.
-        if (isOpMsg(msg.data)) {
+        // And only the people you follow: the socket sends every post on the site.
+        const act = isOpMsg(msg.data) ? feedLiveOpAction(msg.data) : 'skip'
+        if (act === 'add') {
           feedMessages.unshift(msg.data)
           if (feedMessages.length > 150) feedMessages.pop()
+        } else if (act === 'refetch') {
+          feedLoaded = false
+          if (currentTab === 'feed') renderFeed()
         }
 
         // Real-time thread update: if reply to the active thread, append it

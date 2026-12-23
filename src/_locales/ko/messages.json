@@ -5075,38 +5075,6 @@
   "mc_notif_emotes_loading": {
     "message": "emote 불러오는 중…"
   },
-  "mc_inline_whisper_from": {
-    "message": "$USER$의 귓속말",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_whisper_to": {
-    "message": "$USER$에게 귓속말",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_from": {
-    "message": "$USER$의 DM",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_to": {
-    "message": "$USER$에게 DM",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_notif_rt_prefix": {
     "message": "구독"
   },

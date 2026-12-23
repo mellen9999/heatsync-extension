@@ -521,6 +521,8 @@
     .hs-mc-moment-perma:hover { background: var(--hs-fg); color: var(--hs-bg); }
     /* a whisper or dm row: no bar, no outline (cyan text only); the words and the label cyan, no fill; a link in them white and underlined */
     .hs-mc-dm-inline .hs-whisper-word { color: var(--hs-reply); font-weight: 700; }
+    /* its arrow: a big solid pointer, bold, in the same cyan */
+    .hs-mc-dm-inline .hs-whisper-dir { color: var(--hs-reply); font-weight: 700; font-size: 1.15em; line-height: 1; }
     .hs-mc-dm-inline .hs-whisper-text { color: var(--hs-reply); }
     .hs-mc-dm-inline .hs-whisper-text a { color: var(--hs-fg); text-decoration: underline; }
     /* Slash-command receipt — the command as typed, pending, then a mark.

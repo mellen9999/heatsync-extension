@@ -511,10 +511,6 @@ mc_hot_live	d9cb6452	6516c0bc
 mc_hot_loading	650fe53e	6536fe85
 mc_hot_none	d874d436	760979e6
 mc_import_from_twitch	8b611dbb	2bf58cab
-mc_inline_dm_from	9595c61f	50f3410f
-mc_inline_dm_to	1316a900	bb2775e2
-mc_inline_whisper_from	b2e6c548	879f8a9f
-mc_inline_whisper_to	c4173987	2fa004ac
 mc_input_add_note	6653ee68	d98eb837
 mc_input_all_kick	5083e34a	eeba4cbc
 mc_input_all_twitch	3ddb253b	e69a0cdb

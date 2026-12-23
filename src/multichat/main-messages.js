@@ -277,7 +277,7 @@ function buildMessageDiv(m, tabId) {
   if (m.type === 'inline-dm') {
     const div = document.createElement('div')
     // A whisper is cyan (--hs-reply, the whisper accent) sent or received, on every client: label and
-    // words only, no fill, no bar. "whisper from name:" / "whisper to name:" carries the direction.
+    // words only, no fill, no bar. the arrow carries the direction.
     div.className = `hs-mc-feed-inline hs-mc-dm-inline ${m.outgoing ? 'hs-whisper-out' : 'hs-whisper-in'}${m.failed ? ' hs-whisper-failed' : ''}`
     if (m.sendId) div.dataset.sendId = m.sendId
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
@@ -291,15 +291,15 @@ function buildMessageDiv(m, tabId) {
       colour: m.color,
       login: String(m.user || '').toLowerCase(),
     })
-    // "whisper from <name>:" coming in, "whisper to <name>:" going out (dm for a heatsync one). m.user is the OTHER
-    // party in both directions. The words go in the label colour, the name stays as drawn, the body is cyan.
+    // "name ► you:" coming in, "you ► name:" going out, a whisper or a dm alike. m.user is the OTHER party in both
+    // directions. The arrow is the solid U+25BA pointer, bold in the label colour; the name stays as drawn, the body is cyan.
     const otherName = `<span class="hs-dm-name${dm.cls ? ` ${dm.cls}` : ''}"${dm.attrs} style="${escapeHtml(dm.style)}">${dm.inner}</span>`
-    const kind = m.platform === 'twitch' ? 'whisper' : 'dm'
-    const [before, after = ''] = t(`mc_inline_${kind}_${m.outgoing ? 'to' : 'from'}`, ['\u0002']).split('\u0002')
-    const word = (w) => (w ? `<span class="hs-whisper-word">${escapeHtml(w)}</span>` : '')
+    const youTok = `<span class="hs-whisper-you">${escapeHtml(t('mc_tagcard_you'))}</span>`
+    const arrow = '<span class="hs-whisper-dir">\u25BA</span>'
     // a line in a group names the group after the name
     const groupTag = m.groupName ? `<span class="hs-whisper-word"> (${escapeHtml(m.groupName)})</span>` : ''
-    const dirPair = `${word(before)}${otherName}${groupTag}${word(after)}`
+    const them = `${otherName}${groupTag}`
+    const dirPair = m.outgoing ? `${youTok} ${arrow} ${them}` : `${them} ${arrow} ${youTok}`
     // who it is with and the words, for the row's menu (reply, copy)
     div.dataset.hsDmWho = String(m.user || '')
     div.dataset.hsDmPlatform = m.platform === 'twitch' ? 'twitch' : 'heatsync'

@@ -100,7 +100,7 @@ try {
     }
   })
   check(!!r, `the whisper is a row in the chat on screen (got ${JSON.stringify(r)})`)
-  check(!!r && /^.*whisper from .*Wollip.*: psst are you there/i.test(r.text), `it reads "whisper from Wollip: …" (got ${r?.text})`)
+  check(!!r && /^.*Wollip \u25BA you: psst are you there/i.test(r.text), `it reads "Wollip ► you: …" (got ${r?.text})`)
   check(!!r && r.word === 'rgb(0, 255, 255)' && r.body === 'rgb(0, 255, 255)', `label and words are cyan (got ${r?.word} / ${r?.body})`)
   check(!!r && r.link === 'rgb(255, 255, 255)' && r.linkLine.includes('underline'), `the link is drawn, white and underlined (got ${r?.link} ${r?.linkLine})`)
   check(!!r && (r.fill === 'rgba(0, 0, 0, 0)' || r.fill === 'transparent'), `no fill (got ${r?.fill})`)

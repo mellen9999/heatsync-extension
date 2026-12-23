@@ -5075,38 +5075,6 @@
   "mc_notif_emotes_loading": {
     "message": "emote'lar yükleniyor…"
   },
-  "mc_inline_whisper_from": {
-    "message": "$USER$ kişisinden fısıltı",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_whisper_to": {
-    "message": "$USER$ kişisine fısıltı",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_from": {
-    "message": "$USER$ kişisinden dm",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_to": {
-    "message": "$USER$ kişisine dm",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_notif_rt_prefix": {
     "message": "abone olarak"
   },

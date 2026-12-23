@@ -5075,38 +5075,6 @@
   "mc_notif_emotes_loading": {
     "message": "emotes laden…"
   },
-  "mc_inline_whisper_from": {
-    "message": "fluistering van $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_whisper_to": {
-    "message": "fluistering aan $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_from": {
-    "message": "dm van $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_to": {
-    "message": "dm aan $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_notif_rt_prefix": {
     "message": "viert"
   },

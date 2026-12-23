@@ -5075,38 +5075,6 @@
   "mc_notif_emotes_loading": {
     "message": "đang tải emote…"
   },
-  "mc_inline_whisper_from": {
-    "message": "whisper từ $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_whisper_to": {
-    "message": "whisper tới $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_from": {
-    "message": "dm từ $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_to": {
-    "message": "dm tới $USER$",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_notif_rt_prefix": {
     "message": "kỷ niệm"
   },

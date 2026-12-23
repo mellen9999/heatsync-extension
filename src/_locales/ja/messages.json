@@ -5075,38 +5075,6 @@
   "mc_notif_emotes_loading": {
     "message": "エモートを読み込み中…"
   },
-  "mc_inline_whisper_from": {
-    "message": "$USER$からささやき",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_whisper_to": {
-    "message": "$USER$へささやき",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_from": {
-    "message": "$USER$からdm",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_inline_dm_to": {
-    "message": "$USER$へdm",
-    "placeholders": {
-      "user": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_notif_rt_prefix": {
     "message": "サブスク歴"
   },

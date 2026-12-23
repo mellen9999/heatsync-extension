@@ -1,6 +1,6 @@
 /**
  * A whisper or dm to you is a row in the chat you are looking at, cyan with no fill, never a popup:
- * "whisper from name: words" coming in, "whisper to name: words" going out (dm for a heatsync one).
+ * "name ► you: words" coming in, "you ► name: words" going out (a whisper or a dm alike).
  * The row is drawn by the real buildMessageDiv; where it is raised is read off the real sources.
  */
 import { describe, expect, test } from 'bun:test'
@@ -47,20 +47,20 @@ function row(m) {
 }
 
 describe('the row', () => {
-  test('a whisper that came in reads "whisper from name: words", with no mark, arrow or you', () => {
+  test('a whisper that came in reads "name ► you: words", with no tag or badge', () => {
     const el = row(DM)
-    expect(el.textContent).toBe('whisper from zed: psst over here')
-    expect(el.querySelector('.hs-whisper-arrow, .hs-whisper-you')).toBeNull()
+    expect(el.textContent).toBe('zed \u25BA you: psst over here')
+    expect(el.querySelector('.hs-whisper-dir').textContent).toBe('\u25BA')
     expect(el.querySelector('.hs-whisper-text').textContent).toBe('psst over here')
   })
-  test('one you sent reads "whisper to name:"; a heatsync one says dm', () => {
-    expect(row({ ...DM, outgoing: true }).textContent).toBe('whisper to zed: psst over here')
-    expect(row({ ...DM, platform: 'heatsync' }).textContent).toBe('dm from zed: psst over here')
-    expect(row({ ...DM, platform: 'heatsync', outgoing: true }).textContent).toBe('dm to zed: psst over here')
+  test('one you sent reads "you ► name:"; a heatsync dm has the same shape', () => {
+    expect(row({ ...DM, outgoing: true }).textContent).toBe('you \u25BA zed: psst over here')
+    expect(row({ ...DM, platform: 'heatsync' }).textContent).toBe('zed \u25BA you: psst over here')
+    expect(row({ ...DM, platform: 'heatsync', outgoing: true }).textContent).toBe('you \u25BA zed: psst over here')
   })
   test('a line in a group names the group', () => {
     expect(row({ ...DM, platform: 'heatsync', groupName: 'raid crew' }).textContent).toBe(
-      'dm from zed (raid crew): psst over here',
+      'zed (raid crew) \u25BA you: psst over here',
     )
   })
   test('a click on the row opens the whispers tab, and the row carries who for its menu', () => {
@@ -72,6 +72,7 @@ describe('the row', () => {
     const css = read('src/multichat/styles/02-tab-bar.css')
     expect(css).toMatch(/\.hs-mc-feed-inline\.hs-mc-dm-inline \{ border-left: 0; \}/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-word \{ color: var\(--hs-reply\)/)
+    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-dir \{ color: var\(--hs-reply\); font-weight: 700; font-size: 1\.15em/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text \{ color: var\(--hs-reply\)/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)
   })

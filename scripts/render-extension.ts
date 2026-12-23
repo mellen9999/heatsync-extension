@@ -58,6 +58,7 @@ import { simulcastModCheck } from './render/simulcast-mod'
 import { soundCheck } from './render/sounds'
 import { tabCompleteCheck } from './render/tab-complete'
 import { tabLegsCheck, tabLegsYtModCheck } from './render/tab-legs'
+import { editLegsPlusCheck } from './render/edit-legs-plus'
 import { tourCheck } from './render/tour'
 import { twitchIrcCheck } from './render/twitch-send'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
@@ -140,6 +141,8 @@ try {
   // a tab holding two twitch channels: the strip, the tiles, the default target, a reply to one channel
   await section('tabLegsCheck', () => tabLegsCheck())
   await section('tabLegsYtModCheck', () => tabLegsYtModCheck())
+  // the edit panel's + is a square the height of its field, whole inside the panel, the glyph in its middle
+  await section('editLegsPlusCheck', () => editLegsPlusCheck())
   // the [T] [K] [Y] chips are the box's height on every page and width they are drawn at
   await section('sendStripHeightCheck', () => sendStripHeightCheck())
 

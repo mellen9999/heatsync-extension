@@ -515,7 +515,7 @@ function cmgPlatformRow(label, placeholder, value) {
   // to assistive tech — name it explicitly (label is 'twitch'/'kick'/'youtube').
   input.setAttribute('aria-label', label)
   input.style.cssText =
-    'flex:1;background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:6px 10px;border-radius:0;font-size:14px;outline:none;font-family:inherit;'
+    'flex:1;min-width:0;background:var(--hs-bg);color:var(--hs-fg);border:1px solid var(--hs-fg);padding:6px 10px;border-radius:0;font-size:14px;outline:none;font-family:inherit;'
   // Stop YouTube/Kick keyboard shortcuts from stealing keystrokes
   input.addEventListener('keydown', (e) => e.stopPropagation())
   row.appendChild(lbl)

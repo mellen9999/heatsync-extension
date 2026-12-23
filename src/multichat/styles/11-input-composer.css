@@ -351,9 +351,13 @@
     .hs-mc-send-chip.is-on:focus-visible { outline-color: var(--hs-bg); }
     /* a finger: padded wider, never taller */
     @media (pointer: coarse) { .hs-mc-send-chip { min-width: 32px; padding: 0 5px; } }
-    /* the edit panel's + and ×: one square knob at the end of a channel row (edit-legs.js) */
-    .hs-mc-leg-btn { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border: 1px solid var(--hs-fg); border-radius: 0; background: var(--hs-bg); color: var(--hs-fg); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+    /* the edit panel's + : one square knob at the end of a channel row (edit-legs.js). It stretches to the height of the
+       field beside it and takes that for its width, so it is always a square the field's size; the glyph is centred by
+       the box (flex, line-height 1), not by the font's own spacing. Same look as the site's (chat-tile.css). */
+    .hs-mc-leg-btn { flex: none; align-self: stretch; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--hs-fg); border-radius: 0; background: var(--hs-bg); color: var(--hs-fg); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
     .hs-mc-leg-btn:hover:not(:disabled), .hs-mc-leg-btn:active:not(:disabled) { background: var(--hs-fg); color: var(--hs-bg); }
+    /* a finger: the field and the knob beside it are 40px */
+    @media (pointer: coarse) { .hs-mc-ch-input { min-height: 40px; } }
     .hs-mc-leg-btn:disabled { border-color: var(--hs-muted); color: var(--hs-muted); cursor: default; }
     #hs-mc-charcount[data-level="over"] { color: var(--hs-red); }
     #hs-mc-input.over-limit {

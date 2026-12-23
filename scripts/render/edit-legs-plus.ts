@@ -11,6 +11,9 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from '.
  * Each of the three + knobs is a SQUARE the height of the field beside it, the glyph sits in the middle of it
  * (within 1px, box to box), nothing rounded, nothing under 28px, and the three are one size.
  *
+ * The panel is a view in the chat itself, not a floating sheet: it starts under the tab bar and every row of it is whole
+ * inside the chat's width (a narrow panel never lets a row run off its edge or sit over the tabs).
+ *
  * SHOT=<file.png> keeps a picture of the panel.
  */
 const A = 'mainroom'
@@ -50,6 +53,15 @@ export async function editLegsPlusCheck() {
     if (!(await until(p, async () => (await p.locator('#hs-mc-messages .hs-mc-leg-btn').count()) === 3, 8000)))
       fail('the edit panel should hold one + per platform (three)')
     if (process.env.SHOT) await p.locator('#hs-mc-messages').screenshot({ path: process.env.SHOT })
+
+    const under = await p.evaluate(() => {
+      const tabs = document.getElementById('hs-mc-tabbar')!.getBoundingClientRect()
+      const pane = document.getElementById('hs-mc-messages')!.getBoundingClientRect()
+      const edit = document.querySelector('#hs-mc-messages .hs-mc-ch-input')!.getBoundingClientRect()
+      return { tabsBottom: tabs.bottom, paneTop: pane.top, editTop: edit.top, paneL: pane.left, paneR: pane.right, editL: edit.left, editR: edit.right }
+    })
+    if (under.paneTop < under.tabsBottom - 1 || under.editTop < under.tabsBottom - 1) fail(`the edit view sits over the tab bar: ${JSON.stringify(under)}`)
+    if (under.editL < under.paneL - 1 || under.editR > under.paneR + 1) fail(`a field of the edit view runs off the chat's width: ${JSON.stringify(under)}`)
 
     const rows = await p.evaluate(() =>
       [...document.querySelectorAll('#hs-mc-messages .hs-mc-leg-btn')].map((b) => {

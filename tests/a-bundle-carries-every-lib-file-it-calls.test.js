@@ -16,6 +16,10 @@ const SRC = join(ROOT, 'src')
 const BUILD = readFileSync(join(ROOT, 'build.js'), 'utf8')
 const read = (...p) => readFileSync(join(SRC, ...p), 'utf8')
 
+// each walk parses a whole bundle's text; on a loaded box (a push under other builds) that passed bun's 5s
+// default, so the parser-heavy tests get room. a missing file still fails at once, it does not wait
+const PARSE_MS = 30_000
+
 /** the quoted file names of one list in build.js: `const NAME = [ ... ]` */
 const listOf = (name) => {
   const m = BUILD.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\]\\s*$`, 'm'))
@@ -78,17 +82,25 @@ test('the lists are read: a lib export is found, both bundles have parts and car
   }
 })
 
-test('the multichat bundle carries every lib file its parts call', () => {
-  const { parts, carried } = multichat()
-  expect(missing(parts, carried)).toEqual([])
-  expect(badImports(parts, carried)).toEqual([])
-})
+test(
+  'the multichat bundle carries every lib file its parts call',
+  () => {
+    const { parts, carried } = multichat()
+    expect(missing(parts, carried)).toEqual([])
+    expect(badImports(parts, carried)).toEqual([])
+  },
+  PARSE_MS,
+)
 
-test("the service worker's bundle carries every lib file its parts call", () => {
-  const { parts, carried } = background()
-  expect(missing(parts, carried)).toEqual([])
-  expect(badImports(parts, carried)).toEqual([])
-})
+test(
+  "the service worker's bundle carries every lib file its parts call",
+  () => {
+    const { parts, carried } = background()
+    expect(missing(parts, carried)).toEqual([])
+    expect(badImports(parts, carried)).toEqual([])
+  },
+  PARSE_MS,
+)
 
 test('the finder finds a call to a file the bundle leaves out, and not a comment, a property or its own copy', () => {
   const carried = ['emote-ticket.js']
@@ -125,24 +137,28 @@ test('a name read on one side of a ?: is a call, and a local of the same name is
   expect(missing(['try { x() } catch (lfRead) { lfRead.y }'], carried)).toEqual([])
 })
 
-test('the guard goes red when a bundle drops a lib file it needs: local-follows.js out of the list', () => {
-  const { parts, carried } = multichat()
-  expect(carried).toContain('local-follows.js')
-  const out = missing(
-    parts,
-    carried.filter((f) => f !== 'local-follows.js'),
-  )
-  expect(out).toContain('lfRead (src/lib/local-follows.js)')
-  expect(out.every((x) => x.endsWith('(src/lib/local-follows.js)'))).toBe(true)
-  // and on the text the build is about to write (no list: the file's text is simply not there)
-  const text = [
-    ...listOf('LIB_ORDER')
-      .filter((f) => f !== 'local-follows.js')
-      .map((f) => read('lib', f)),
-    ...parts,
-  ].join('\n')
-  expect(undefinedLibCalls(text, EXPORTS)).toContain('lfRead (src/lib/local-follows.js)')
-})
+test(
+  'the guard goes red when a bundle drops a lib file it needs: local-follows.js out of the list',
+  () => {
+    const { parts, carried } = multichat()
+    expect(carried).toContain('local-follows.js')
+    const out = missing(
+      parts,
+      carried.filter((f) => f !== 'local-follows.js'),
+    )
+    expect(out).toContain('lfRead (src/lib/local-follows.js)')
+    expect(out.every((x) => x.endsWith('(src/lib/local-follows.js)'))).toBe(true)
+    // and on the text the build is about to write (no list: the file's text is simply not there)
+    const text = [
+      ...listOf('LIB_ORDER')
+        .filter((f) => f !== 'local-follows.js')
+        .map((f) => read('lib', f)),
+      ...parts,
+    ].join('\n')
+    expect(undefinedLibCalls(text, EXPORTS)).toContain('lfRead (src/lib/local-follows.js)')
+  },
+  PARSE_MS,
+)
 
 test('a lib file named only in a comment of readMultichatModules is not carried', () => {
   expect(libNamed("// the file 'local-follows.js' is not carried\nconst x = ['paint-core.js']")).toEqual([

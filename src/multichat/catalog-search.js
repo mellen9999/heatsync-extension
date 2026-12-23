@@ -10,15 +10,60 @@
 const CATALOG_PROVIDERS = ['7tv', 'bttv', 'ffz']
 const CATALOG_ASK_MS = 4000
 const CATALOG_ASKS_MAX = 20
+// Tab's catalog answer is asked for while the word is still being typed, once typing pauses (not on every key),
+// so the first Tab finds it in hand and the next few pictures already loading.
+const CATALOG_WARM_IDLE_MS = 150
+const CATALOG_PRELOAD_IMAGES = 5 // the next pictures Tab will draw
+const CATALOG_PRELOADED_MAX = 200
+// A shorter word's answer under this many rows is the WHOLE answer (the server's cap is 400 catalog rows / 300
+// merged), so a longer word is that answer filtered, not another request.
+const CATALOG_NARROW_BELOW = 300
 
 /** query -> Promise<{results}|null>; a query is asked once for all three providers, whoever asks first */
 const catalogAsks = new Map()
 /** query -> providers the server answered for (so page 2 of them is the end, not a direct call) */
 const catalogServed = new Map()
+/** query -> { results, merged, narrowable }: what landed, and whether a longer word can be cut from it */
+const catalogDone = new Map()
+
+const catalogNameHas = (e, q) => typeof e?.name === 'string' && e.name.toLowerCase().includes(q)
+
+/** a whole answer (nothing capped, nothing cut off) every row of which holds the word: a longer word is a subset of it */
+function catalogIsNarrowable(q, results, partial) {
+  if (partial) return false
+  const lists = CATALOG_PROVIDERS.map((p) => results[p])
+  if (!lists.every(Array.isArray)) return false
+  let rows = 0
+  for (const l of lists) {
+    rows += l.length
+    if (!l.every((e) => catalogNameHas(e, q))) return false // a tag hit: the longer word may keep one this lost
+  }
+  return rows < CATALOG_NARROW_BELOW
+}
+
+/** the longest shorter word's whole answer, cut to `q`; null when none can stand in */
+function catalogNarrowed(q) {
+  for (let n = q.length - 1; n >= 2; n--) {
+    const d = catalogDone.get(q.slice(0, n))
+    if (!d?.narrowable) continue
+    const results = {}
+    for (const p of CATALOG_PROVIDERS) results[p] = d.results[p].filter((e) => catalogNameHas(e, q))
+    return { results, merged: d.merged.filter((e) => catalogNameHas(e, q)) }
+  }
+  return null
+}
 
 function catalogAsk(q) {
   const kept = catalogAsks.get(q)
   if (kept) return kept
+  const cut = catalogNarrowed(q)
+  if (cut) {
+    const ask = Promise.resolve(cut.results)
+    catalogServed.set(q, new Set(CATALOG_PROVIDERS))
+    catalogDone.set(q, { ...cut, narrowable: true })
+    catalogKeep(q, ask)
+    return ask
+  }
   let timer
   const ask = Promise.race([
     apiFetch(`/api/emote-search?q=${encodeURIComponent(q)}&p=${CATALOG_PROVIDERS.join(',')}`, { auth: false }),
@@ -33,6 +78,12 @@ function catalogAsk(q) {
         return null
       }
       catalogServed.set(q, new Set(CATALOG_PROVIDERS.filter((p) => Array.isArray(results[p]))))
+      const data = r?.data ?? r
+      catalogDone.set(q, {
+        results,
+        merged: Array.isArray(data?.merged) ? data.merged : [],
+        narrowable: catalogIsNarrowable(q, results, !!data?.partial),
+      })
       return results
     })
     .catch(() => {
@@ -40,13 +91,66 @@ function catalogAsk(q) {
       return null
     })
     .finally(() => clearTimeout(timer))
+  catalogKeep(q, ask)
+  return ask
+}
+
+function catalogKeep(q, ask) {
   if (catalogAsks.size >= CATALOG_ASKS_MAX) {
     const old = catalogAsks.keys().next().value
     catalogAsks.delete(old)
     catalogServed.delete(old)
+    catalogDone.delete(old)
   }
   catalogAsks.set(q, ask)
-  return ask
+}
+
+/** pictures already asked for, so one is never asked twice */
+const catalogPreloaded = new Set()
+
+/**
+ * Start loading the pictures a Tab is about to draw, so the press finds them decoded. Only a clean, https
+ * picture (a flagged one is never fetched before the viewer has opted in), each url once.
+ * @param {Array<{url?: string}|undefined>} items the next candidates, in the order Tab will reach them
+ */
+function catalogPreload(items) {
+  if (typeof Image !== 'function') return
+  let n = 0
+  for (const e of items) {
+    if (n >= CATALOG_PRELOAD_IMAGES) break
+    const url = e?.url
+    if (typeof url !== 'string' || !url.startsWith('https://')) continue
+    if (cwCatsOf(e)?.length) continue
+    n++
+    if (catalogPreloaded.has(url)) continue
+    if (catalogPreloaded.size >= CATALOG_PRELOADED_MAX) catalogPreloaded.delete(catalogPreloaded.values().next().value)
+    catalogPreloaded.add(url)
+    const img = new Image()
+    img.src = url
+    img.decode?.().catch(() => {})
+  }
+}
+
+let catalogWarmTimer = null
+/**
+ * Ask for the catalog's answer for the word being typed once typing pauses: every key restarts the wait, so a
+ * burst sends nothing, and the word is read when the pause ends (the caller's `readWord`, null/'' = nothing to ask).
+ * @param {() => string} readWord
+ */
+function catalogWarm(readWord) {
+  clearTimeout(catalogWarmTimer)
+  catalogWarmTimer = setTimeout(() => {
+    catalogWarmTimer = null
+    const word = readWord()
+    if (!word) return
+    catalogAsk(word)
+      .then((results) => {
+        if (!results) return
+        const merged = catalogDone.get(word)?.merged
+        catalogPreload(merged?.length ? merged : CATALOG_PROVIDERS.flatMap((p) => results[p] || []))
+      })
+      .catch(() => {})
+  }, CATALOG_WARM_IDLE_MS)
 }
 
 /**
@@ -90,4 +194,24 @@ async function catalogPage(p, q, signal, page) {
 /** @param {any} items */
 function catalogPageIsLast(items, pageSize) {
   return !!items?.exhausted || !Array.isArray(items) || items.length < pageSize
+}
+
+// The word the catalog search is warmed for when typing pauses: the one under the caret, when Tab would search it
+// and no cycle is already open on it. '' = nothing to warm.
+function acWarmWord() {
+  if (acState.active) return ''
+  const input = document.getElementById('hs-mc-input')
+  if (!input || document.activeElement !== input) return ''
+  const word = getCurrentWord(input)
+  return acRemoteEligible(word) ? word : ''
+}
+
+/** the pictures the next Tab presses will draw, loading before the press */
+function catalogPreloadAhead() {
+  const { matches, index } = acState
+  if (!matches?.length) return
+  const ahead = []
+  for (let i = 1; i <= CATALOG_PRELOAD_IMAGES && i < matches.length; i++)
+    ahead.push(matches[(index + i) % matches.length])
+  catalogPreload(ahead)
 }

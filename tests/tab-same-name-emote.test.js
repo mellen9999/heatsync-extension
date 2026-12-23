@@ -102,6 +102,7 @@ function rig({
     acState,
     hsModClassify: () => ({ kind: 'word' }),
     showCycleTooltip: () => {},
+    catalogPreloadAhead: () => {},
     mcSearchFfzApi: async () => [],
     mcSearchBttvApi: async () => [],
     mcSearch7tvApi: async (_q, _s, o) => (o.page === 1 ? stv : []),

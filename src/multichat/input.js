@@ -1140,6 +1140,7 @@ async function fetchRemoteEmoteMatches(search) {
         acState.index = 0
         insertCompletionKeepOpen(merged[0])
       }
+      catalogPreloadAhead()
       break // got new content; the next page fetches as the user nears the new end
     }
     // all duplicates — chase the next page
@@ -1428,6 +1429,7 @@ function initInput() {
   input.addEventListener('keydown', (e) => e.isTrusted && handleInputKeydown(e)) // a keydown a page script made never drives the composer
   input.addEventListener('input', (e) => {
     handleInputChange(e)
+    catalogWarm(acWarmWord)
     // a finished modifier word beside a chip is that chip's now, not when the
     // line lands: `w! Kappa` drew a plain Kappa in the box and a wide one in chat
     if (wysiwygEnabled && input.firstElementChild) scanAndApplyModifiersInInput(input, { settled: true })
@@ -3829,6 +3831,7 @@ function handleInputKeydownInner(e, input) {
       }
       acState.index = (acState.index + (e.shiftKey ? len - 1 : 1)) % len
       insertCompletionKeepOpen(acState.matches[acState.index])
+      catalogPreloadAhead()
       // Lazy 7TV/BTTV/FFZ search: when you get WITHIN AC_REMOTE_LOOKAHEAD of the
       // end (cycling either direction), pull the next catalog page so the hits
       // are already merged by the time you reach the last one — no hold, no

@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "källkod"
   },
-  "btn_auth_login": {
-    "message": "logga in"
-  },
-  "btn_auth_save_emotes": {
-    "message": "för att använda dina emotes i varje chatt"
-  },
   "btn_tab_channel": {
     "message": "kanal"
   },
@@ -112,7 +106,7 @@
     "message": "inga emotes"
   },
   "btn_login_save_emotes": {
-    "message": "logga in för att använda dina emotes i varje chatt"
+    "message": "logga in för att behålla dina emotes överallt"
   },
   "btn_cached": {
     "message": "cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "visa chatten (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "logga in på heatsync så att dina emotes funkar för alla"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org kan inte nås — återansluter"

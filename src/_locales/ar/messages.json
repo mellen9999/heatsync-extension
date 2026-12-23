@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "المصدر"
   },
-  "btn_auth_login": {
-    "message": "تسجيل دخول"
-  },
-  "btn_auth_save_emotes": {
-    "message": "لاستخدام الإيموتس الخاصة بك في كل دردشة"
-  },
   "btn_tab_channel": {
     "message": "قناة"
   },
@@ -112,7 +106,7 @@
     "message": "لا إيموتس"
   },
   "btn_login_save_emotes": {
-    "message": "سجّل دخول لاستخدام الإيموتس الخاصة بك في كل دردشة"
+    "message": "سجّل الدخول لتبقى emotes الخاصة بك في كل مكان"
   },
   "btn_cached": {
     "message": "مخزّن مؤقتًا"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "إظهار الدردشة (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "سجّل دخول إلى heatsync لتعمل إيموتساتك للجميع"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org لا يمكن الوصول إليه — جارٍ إعادة الاتصال"

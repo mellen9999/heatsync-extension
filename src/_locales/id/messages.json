@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "kode sumber"
   },
-  "btn_auth_login": {
-    "message": "login"
-  },
-  "btn_auth_save_emotes": {
-    "message": "untuk pakai emote di setiap chat"
-  },
   "btn_tab_channel": {
     "message": "channel"
   },
@@ -112,7 +106,7 @@
     "message": "tidak ada emote"
   },
   "btn_login_save_emotes": {
-    "message": "login untuk pakai emote di setiap chat"
+    "message": "masuk untuk menjaga emote-mu di mana-mana"
   },
   "btn_cached": {
     "message": "cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "tampilkan chat (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "masuk ke heatsync agar emotemu berfungsi untuk semua orang"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org tidak terjangkau — menyambung ulang"

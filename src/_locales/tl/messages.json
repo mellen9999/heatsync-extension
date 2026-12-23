@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "source code"
   },
-  "btn_auth_login": {
-    "message": "mag-login"
-  },
-  "btn_auth_save_emotes": {
-    "message": "para magamit ang emotes mo sa bawat chat"
-  },
   "btn_tab_channel": {
     "message": "channel"
   },
@@ -112,7 +106,7 @@
     "message": "walang emotes"
   },
   "btn_login_save_emotes": {
-    "message": "mag-login para magamit ang emotes mo sa bawat chat"
+    "message": "mag-log in para nasa lahat ng lugar ang mga emote mo"
   },
   "btn_cached": {
     "message": "naka-cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "ipakita ang chat (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "mag-log in sa heatsync para gumana ang mga emote mo sa lahat"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "hindi maabot ang heatsync.org — kumokonekta ulit"

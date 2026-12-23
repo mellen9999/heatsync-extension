@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "קוד מקור"
   },
-  "btn_auth_login": {
-    "message": "התחבר"
-  },
-  "btn_auth_save_emotes": {
-    "message": "כדי להשתמש באימוג'ים שלך בכל צ'אט"
-  },
   "btn_tab_channel": {
     "message": "ערוץ"
   },
@@ -112,7 +106,7 @@
     "message": "אין אימוג'ים"
   },
   "btn_login_save_emotes": {
-    "message": "התחבר כדי להשתמש באימוג'ים שלך בכל צ'אט"
+    "message": "התחבר כדי לשמור את ה-emotes שלך בכל מקום"
   },
   "btn_cached": {
     "message": "במטמון"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "הצג צ'אט (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "התחבר ל-heatsync כדי שהאימוטים שלך יעבדו אצל כולם"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org לא זמין — מתחבר מחדש"

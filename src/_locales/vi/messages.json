@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "mã nguồn"
   },
-  "btn_auth_login": {
-    "message": "đăng nhập"
-  },
-  "btn_auth_save_emotes": {
-    "message": "để dùng emote của bạn ở mọi chat"
-  },
   "btn_tab_channel": {
     "message": "kênh"
   },
@@ -112,7 +106,7 @@
     "message": "không có emote"
   },
   "btn_login_save_emotes": {
-    "message": "đăng nhập để dùng emote của bạn ở mọi chat"
+    "message": "đăng nhập để giữ emote của bạn ở mọi nơi"
   },
   "btn_cached": {
     "message": "đã lưu cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "hiện chat (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "đăng nhập heatsync để emote của bạn hiện với mọi người"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "không kết nối được heatsync.org — đang kết nối lại"

@@ -13,8 +13,6 @@ bg_loading_channel	52be9f99	624b25fd
 bg_loading_emotes	81221486	27ca91b3
 bg_loading_third	296a574c	2d317eb8
 bg_more	1f2870ae	751f7ecd
-btn_auth_login	cd6e6cf0	d119d844
-btn_auth_save_emotes	3bef1745	fe41c115
 btn_block_all	431edee5	067790bb
 btn_cached	e67b4813	25777eb8
 btn_click_expand	76b88a84	c68dafbb
@@ -25,7 +23,7 @@ btn_ctx_copy_name	84e46a47	b6d7167b
 btn_ctx_copy_url	65b85ec5	b99d6c20
 btn_ctx_remove_inventory	db9215fd	5b1070ad
 btn_ctx_unblock	e0c99f9b	558d9e2f
-btn_login_save_emotes	372c6660	a69c0b80
+btn_login_save_emotes	7f5855e5	acbfe191
 btn_no_emotes	b88f18b7	b80a07a8
 btn_recent	0ad50ede	08a3d6ad
 btn_rotate_title	61e3eadb	96c7e480
@@ -1147,7 +1145,6 @@ mc_ownname_cell	79c12d9d	48298877
 mc_ownname_empty	590b3feb	8b09de7b
 mc_ownname_pending	8006e15c	ed57a14d
 mc_ownname_timeout	45fcd29f	5f54ee32
-mc_pa_emote_login	49d91e67	1334df98
 mc_pa_heatsync_unreachable	617a75eb	8cf6b27a
 mc_pa_show_chat	a576a1e1	f28f2d6c
 mc_pa_source_unreachable	908b639c	b8184c4d

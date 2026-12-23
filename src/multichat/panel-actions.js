@@ -275,12 +275,11 @@ function showApiStatusBanner(source, state) {
   _insertPanelCallout(banner)
 }
 
-// Persistent one-click login nudge — shown when someone tries to collect/use an
-// emote while signed out of heatsync. Their emotes render for nobody and vanish
-// on refresh until they log in; a transient toast never conveys that, so people
-// conclude the ext is broken. Square, terminal, dead-simple: one button to
-// login. Auto-dismisses on successful login (auth_changed) and on any
-// successful add (emote_added). Idempotent.
+// Persistent one-click sign-in nudge — shown when an emote action needs the account (an upload
+// signed out, or a session the server no longer takes). Saving, renaming and typing your emotes
+// works with no account, so the line never says it needs one: it says an account keeps them
+// everywhere. One link, square, terminal. Auto-dismisses on successful login (auth_changed)
+// and on any successful add (emote_added). Idempotent.
 function showEmoteLoginNudge() {
   const container = document.getElementById('hs-mc-container')
   if (!container) return
@@ -290,18 +289,15 @@ function showEmoteLoginNudge() {
   banner.id = id
   banner.className = 'hs-mc-auth-banner'
   banner.style.cssText = MC_BANNER_CSS
-  const text = document.createElement('span')
-  text.textContent = t('mc_pa_emote_login')
   const link = document.createElement('a')
   link.href = HS_LOGIN_URL
   link.target = '_blank'
   link.rel = 'noopener'
-  link.textContent = t('btn_auth_login')
-  // nowrap so the link never splits across lines when the panel is narrow
-  link.style.cssText = 'color:var(--hs-bg);text-decoration:underline;font-weight:700;cursor:pointer;white-space:nowrap;'
+  link.textContent = t('btn_login_save_emotes')
+  link.style.cssText = 'color:var(--hs-bg);text-decoration:underline;font-weight:700;cursor:pointer;'
   const dismiss = hsXButton('hs-x-inline', t('mc_main_dismiss'), () => banner.remove())
   dismiss.style.marginLeft = '4px'
-  banner.append(text, link, dismiss)
+  banner.append(link, dismiss)
   _insertPanelCallout(banner)
 }
 function dismissEmoteLoginNudge() {

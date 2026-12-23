@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "πηγαίος κώδικας"
   },
-  "btn_auth_login": {
-    "message": "σύνδεση"
-  },
-  "btn_auth_save_emotes": {
-    "message": "για να χρησιμοποιείς τα emotes σου σε κάθε chat"
-  },
   "btn_tab_channel": {
     "message": "κανάλι"
   },
@@ -112,7 +106,7 @@
     "message": "δεν υπάρχουν emotes"
   },
   "btn_login_save_emotes": {
-    "message": "συνδέσου για να χρησιμοποιείς τα emotes σου σε κάθε chat"
+    "message": "συνδέσου για να έχεις τα emotes σου παντού"
   },
   "btn_cached": {
     "message": "cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "εμφάνιση συνομιλίας (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "συνδέσου στο heatsync για να φαίνονται τα emotes σου σε όλους"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "το heatsync.org δεν είναι προσβάσιμο — επανασύνδεση"

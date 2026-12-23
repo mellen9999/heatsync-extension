@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "सोर्स कोड"
   },
-  "btn_auth_login": {
-    "message": "लॉगिन"
-  },
-  "btn_auth_save_emotes": {
-    "message": "अपने इमोट हर चैट में इस्तेमाल करने के लिए"
-  },
   "btn_tab_channel": {
     "message": "चैनल"
   },
@@ -112,7 +106,7 @@
     "message": "कोई इमोट नहीं"
   },
   "btn_login_save_emotes": {
-    "message": "अपने इमोट हर चैट में इस्तेमाल करने के लिए लॉगिन करें"
+    "message": "अपने emotes हर जगह रखने के लिए साइन इन करो"
   },
   "btn_cached": {
     "message": "कैश से"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "चैट दिखाओ (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "heatsync में लॉग इन करो ताकि तुम्हारे emotes सबको दिखें"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org नहीं मिल रहा — फिर जुड़ रहे हैं"

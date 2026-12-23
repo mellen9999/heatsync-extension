@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "소스"
   },
-  "btn_auth_login": {
-    "message": "로그인"
-  },
-  "btn_auth_save_emotes": {
-    "message": "이모트를 모든 채팅에서 쓰려면"
-  },
   "btn_tab_channel": {
     "message": "채널"
   },
@@ -112,7 +106,7 @@
     "message": "이모트 없음"
   },
   "btn_login_save_emotes": {
-    "message": "이모트를 모든 채팅에서 쓰려면 로그인"
+    "message": "로그인하면 내 emote를 어디서나 유지해요"
   },
   "btn_cached": {
     "message": "캐시됨"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "채팅 보기 (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "heatsync에 로그인하면 내 emote가 모두에게 보여"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org에 연결 못 함 — 다시 연결 중"

@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "вихідний код"
   },
-  "btn_auth_login": {
-    "message": "увійти"
-  },
-  "btn_auth_save_emotes": {
-    "message": "щоб використовувати emotes у кожному чаті"
-  },
   "btn_tab_channel": {
     "message": "канал"
   },
@@ -112,7 +106,7 @@
     "message": "немає emotes"
   },
   "btn_login_save_emotes": {
-    "message": "увійди, щоб використовувати emotes у кожному чаті"
+    "message": "увійди, щоб твої emote були всюди"
   },
   "btn_cached": {
     "message": "з кешу"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "показати чат (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "увійди в heatsync, щоб твої emotes працювали для всіх"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org недоступний — перепідключення"

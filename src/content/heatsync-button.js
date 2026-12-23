@@ -2069,7 +2069,7 @@
           ? `
       <div class="heatsync-auth-banner">
         <span>▸</span>
-        <span><a href="https://heatsync.org/login" target="_blank" rel="noopener noreferrer">${t('btn_auth_login')}</a> ${t('btn_auth_save_emotes')}</span>
+        <span><a href="https://heatsync.org/login" target="_blank" rel="noopener noreferrer">${t('btn_login_save_emotes')}</a></span>
       </div>
       `
           : ''
@@ -3085,7 +3085,7 @@
       if (!isLoggedIn) {
         const msg = document.createElement('div')
         msg.className = 'heatsync-login-msg'
-        msg.textContent = t('btn_login_save_emotes')
+        msg.textContent = t('mc_needs_account')
         grid.appendChild(msg)
         return
       }

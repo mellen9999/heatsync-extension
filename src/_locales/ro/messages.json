@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "cod sursă"
   },
-  "btn_auth_login": {
-    "message": "autentifică-te"
-  },
-  "btn_auth_save_emotes": {
-    "message": "pentru a folosi emote-urile tale în orice chat"
-  },
   "btn_tab_channel": {
     "message": "canal"
   },
@@ -112,7 +106,7 @@
     "message": "fără emotes"
   },
   "btn_login_save_emotes": {
-    "message": "autentifică-te pentru a folosi emote-urile tale în orice chat"
+    "message": "autentifică-te ca să-ți ții emote-urile peste tot"
   },
   "btn_cached": {
     "message": "cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "arată chatul (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "autentifică-te pe heatsync ca emotes-urile tale să meargă pentru toți"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org nu poate fi accesat — se reconectează"

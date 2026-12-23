@@ -84,12 +84,6 @@
   "welcome_source": {
     "message": "kod źródłowy"
   },
-  "btn_auth_login": {
-    "message": "zaloguj"
-  },
-  "btn_auth_save_emotes": {
-    "message": "aby używać emotek na każdym czacie"
-  },
   "btn_tab_channel": {
     "message": "kanał"
   },
@@ -112,7 +106,7 @@
     "message": "brak emotek"
   },
   "btn_login_save_emotes": {
-    "message": "zaloguj się aby używać emotek na każdym czacie"
+    "message": "zaloguj się, by mieć swoje emote wszędzie"
   },
   "btn_cached": {
     "message": "z cache"
@@ -5656,9 +5650,6 @@
   },
   "mc_pa_show_chat": {
     "message": "pokaż czat (\\)"
-  },
-  "mc_pa_emote_login": {
-    "message": "zaloguj się do heatsync, żeby twoje emotki działały u wszystkich"
   },
   "mc_pa_heatsync_unreachable": {
     "message": "heatsync.org niedostępny — łączę ponownie"

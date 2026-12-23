@@ -137,3 +137,17 @@ test('the cycle tooltip names the list "yours", not an inventory', () => {
   expect(s).not.toMatch(/'your inventory'/)
   expect(s).toMatch(/tier === 1 \? 'yours'/)
 })
+
+test('no line says an account is needed to save or use your emotes', () => {
+  const en = JSON.parse(readFileSync(join(root, 'src/_locales/en/messages.json'), 'utf8'))
+  for (const k of ['btn_login_save_emotes', 'cs_login_manage']) {
+    expect(en[k].message, k).toBe('sign in to keep your emotes everywhere')
+  }
+  // the three lines that said "log in to use / add / work for everyone" are gone, not reworded
+  for (const k of ['btn_auth_login', 'btn_auth_save_emotes', 'mc_pa_emote_login']) expect(en[k], k).toBeUndefined()
+  // and every language says what english says
+  for (const loc of readdirSync(join(root, 'src/_locales'))) {
+    const m = JSON.parse(readFileSync(join(root, `src/_locales/${loc}/messages.json`), 'utf8'))
+    for (const k of ['btn_login_save_emotes']) expect(m[k].message, `${loc} ${k}`).toBe(m.cs_login_manage.message)
+  }
+})

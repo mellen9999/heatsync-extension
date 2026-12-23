@@ -84,6 +84,15 @@ function hsNameColourIn(c) {
   return c ? c : c === null ? null : undefined
 }
 
+/**
+ * A whisper's colour as the name rule reads it. The push carries '#fff' when twitch has no colour for the
+ * sender (chat reads an unset white the same way: setKnownColor), so that is no colour: the name takes what chat
+ * heard for the login, then the palette, as a chat row's does — never a flat white.
+ */
+function hsWhisperColour(c) {
+  return c && !/^#f{3}(f{3})?$/i.test(String(c)) ? c : ''
+}
+
 /** The name's flat colour: explicit, heard in chat, picked, or the palette. */
 function hsNameColour(o) {
   const login = o.login ? String(o.login).toLowerCase() : ''
@@ -362,4 +371,5 @@ export {
   hsNameResolveLogin,
   hsNameSweep,
   hsNameUid,
+  hsWhisperColour,
 }

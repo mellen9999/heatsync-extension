@@ -410,6 +410,7 @@ declare const hsTagTwitchSend: typeof import('../../src/multichat/hs-origins.js'
 declare const hsTieredEmotes: typeof import('../../src/content/native-emote-law.js').hsTieredEmotes
 declare const hsTrackPicks: typeof import('../../src/content/native-emote-law.js').hsTrackPicks
 declare const hsUsernameColor: typeof import('../../src/multichat/paints.js').hsUsernameColor
+declare const hsWhisperColour: typeof import('../../src/multichat/name-style.js').hsWhisperColour
 declare const hsWireGifTab: typeof import('../../src/multichat/gifs.js').hsWireGifTab
 declare const hsWirePickerNav: typeof import('../../src/multichat/picker-nav.js').hsWirePickerNav
 declare const hsWitnessOwnEcho: typeof import('../../src/multichat/hs-origins.js').hsWitnessOwnEcho

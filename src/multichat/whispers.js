@@ -1022,7 +1022,7 @@ function renderWhispersTab() {
       // over 7TV (twitch ids only), then the flat colour — one decision for
       // every surface (name-style.js); it also queues the lookups so a later
       // reopen paints even when nothing was cached this render.
-      const p = hsNameParts({ name, userId: uid, platform: m.platform, colour: color, login: lower })
+      const p = hsNameParts({ name, userId: uid, platform: m.platform, colour: hsWhisperColour(color), login: lower })
       const cls = `hs-mc-user hs-dm-name${p.cls ? ` ${p.cls}` : ''}`
       return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="${cls}" data-username="${escapeHtml(lower)}"${p.attrs} style="${escapeHtml(p.style)}">${p.inner}</a>`
     }

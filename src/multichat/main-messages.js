@@ -288,7 +288,7 @@ function buildMessageDiv(m, tabId) {
       name: m.user || '',
       userId: m.userId,
       platform: m.platform,
-      colour: m.color,
+      colour: hsWhisperColour(m.color),
       login: String(m.user || '').toLowerCase(),
     })
     // "name ► you:" coming in, "you ► name:" going out, a whisper or a dm alike. m.user is the OTHER party in both

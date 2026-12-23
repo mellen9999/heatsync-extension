@@ -40,6 +40,7 @@ function row(m) {
     streamerHidesWords: () => false,
     streamerHeldHtml: () => '',
     hsNameParts: () => ({ cls: '', attrs: '', style: '', inner: 'zed' }),
+    hsWhisperColour: (c) => c,
     dmBodyHtml: (x) => escapeHtml(x.text),
     switchTab: () => {},
   }

@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k تحرك · r إعادة تسمية · x إزالة · p تثبيت · u d f ترتيب المثبتة · c نسخ الرمز · v لصق الرمز · b انقلها إلى حسابي"
+  },
+  "mc_omni_title": {
+    "message": "ابحث في heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "القنوات"
+  },
+  "mc_omni_g_profiles": {
+    "message": "أشخاص"
+  },
+  "mc_omni_g_posts": {
+    "message": "منشورات"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "سجلات الدردشة"
+  },
+  "mc_omni_searching": {
+    "message": "جارٍ البحث..."
+  },
+  "mc_omni_failed": {
+    "message": "فشل البحث"
+  },
+  "mc_omni_none": {
+    "message": "لا نتائج"
+  },
+  "mc_omni_group_failed": {
+    "message": "تعذّر التحميل — حاول مجددًا"
+  },
+  "mc_omni_degraded": {
+    "message": "متدهور"
+  },
+  "mc_omni_live": {
+    "message": "مباشر"
+  },
+  "mc_omni_watching": {
+    "message": "$1 يشاهدون"
+  },
+  "mc_omni_active": {
+    "message": "نشط $1"
+  },
+  "mc_omni_archived": {
+    "message": "مؤرشف"
+  },
+  "mc_omni_uses": {
+    "message": "$1 استخدام"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ تنقل · enter فتح · esc إغلاق"
   }
 }

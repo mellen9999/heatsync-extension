@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k 移動 · r 重新命名 · x 移除 · p 置頂 · u d f 調整置頂順序 · c 複製代碼 · v 貼上代碼 · b 帶進我的帳號"
+  },
+  "mc_omni_title": {
+    "message": "搜尋 heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "頻道"
+  },
+  "mc_omni_g_profiles": {
+    "message": "使用者"
+  },
+  "mc_omni_g_posts": {
+    "message": "貼文"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "聊天紀錄"
+  },
+  "mc_omni_searching": {
+    "message": "搜尋中..."
+  },
+  "mc_omni_failed": {
+    "message": "搜尋失敗"
+  },
+  "mc_omni_none": {
+    "message": "無結果"
+  },
+  "mc_omni_group_failed": {
+    "message": "無法載入 — 請再試一次"
+  },
+  "mc_omni_degraded": {
+    "message": "降級"
+  },
+  "mc_omni_live": {
+    "message": "直播"
+  },
+  "mc_omni_watching": {
+    "message": "$1 人觀看"
+  },
+  "mc_omni_active": {
+    "message": "活躍 $1"
+  },
+  "mc_omni_archived": {
+    "message": "已封存"
+  },
+  "mc_omni_uses": {
+    "message": "使用 $1 次"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ 移動 · enter 開啟 · esc 關閉"
   }
 }

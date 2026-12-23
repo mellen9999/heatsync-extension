@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k hareket · r yeniden adlandır · x kaldır · p sabitle · u d f sabitleri sırala · c kodu kopyala · v kodu yapıştır · b hesabıma getir"
+  },
+  "mc_omni_title": {
+    "message": "heatsync'te ara"
+  },
+  "mc_omni_g_channels": {
+    "message": "kanallar"
+  },
+  "mc_omni_g_profiles": {
+    "message": "kişiler"
+  },
+  "mc_omni_g_posts": {
+    "message": "gönderi"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "sohbet kayıtları"
+  },
+  "mc_omni_searching": {
+    "message": "aranıyor..."
+  },
+  "mc_omni_failed": {
+    "message": "arama başarısız"
+  },
+  "mc_omni_none": {
+    "message": "sonuç yok"
+  },
+  "mc_omni_group_failed": {
+    "message": "yüklenemedi — tekrar dene"
+  },
+  "mc_omni_degraded": {
+    "message": "yavaşladı"
+  },
+  "mc_omni_live": {
+    "message": "canlı"
+  },
+  "mc_omni_watching": {
+    "message": "$1 izliyor"
+  },
+  "mc_omni_active": {
+    "message": "$1 aktif"
+  },
+  "mc_omni_archived": {
+    "message": "arşivlendi"
+  },
+  "mc_omni_uses": {
+    "message": "$1 kullanım"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ git · enter aç · esc kapat"
   }
 }

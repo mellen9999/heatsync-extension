@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k 移动 · r 重命名 · x 移除 · p 置顶 · u d f 调整置顶顺序 · c 复制代码 · v 粘贴代码 · b 带进我的账号"
+  },
+  "mc_omni_title": {
+    "message": "搜索 heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "频道"
+  },
+  "mc_omni_g_profiles": {
+    "message": "用户"
+  },
+  "mc_omni_g_posts": {
+    "message": "帖子"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "聊天记录"
+  },
+  "mc_omni_searching": {
+    "message": "搜索中..."
+  },
+  "mc_omni_failed": {
+    "message": "搜索失败"
+  },
+  "mc_omni_none": {
+    "message": "无结果"
+  },
+  "mc_omni_group_failed": {
+    "message": "无法加载 — 请重试"
+  },
+  "mc_omni_degraded": {
+    "message": "降级"
+  },
+  "mc_omni_live": {
+    "message": "直播"
+  },
+  "mc_omni_watching": {
+    "message": "$1 人观看"
+  },
+  "mc_omni_active": {
+    "message": "活跃于 $1"
+  },
+  "mc_omni_archived": {
+    "message": "已归档"
+  },
+  "mc_omni_uses": {
+    "message": "$1 次使用"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ 移动 · enter 打开 · esc 关闭"
   }
 }

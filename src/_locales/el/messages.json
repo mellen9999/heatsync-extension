@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k κίνηση · r μετονομασία · x αφαίρεση · p καρφίτσωμα · u d f σειρά καρφιτσωμένων · c αντιγραφή κωδικού · v επικόλληση κωδικού · b μεταφορά στον λογαριασμό μου"
+  },
+  "mc_omni_title": {
+    "message": "αναζήτηση heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "κανάλια"
+  },
+  "mc_omni_g_profiles": {
+    "message": "άνθρωποι"
+  },
+  "mc_omni_g_posts": {
+    "message": "αναρτήσεις"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "logs chat"
+  },
+  "mc_omni_searching": {
+    "message": "αναζήτηση..."
+  },
+  "mc_omni_failed": {
+    "message": "η αναζήτηση απέτυχε"
+  },
+  "mc_omni_none": {
+    "message": "χωρίς αποτελέσματα"
+  },
+  "mc_omni_group_failed": {
+    "message": "δεν φόρτωσε — δοκίμασε ξανά"
+  },
+  "mc_omni_degraded": {
+    "message": "υποβαθμισμένο"
+  },
+  "mc_omni_live": {
+    "message": "ζωντανά"
+  },
+  "mc_omni_watching": {
+    "message": "$1 παρακολουθούν"
+  },
+  "mc_omni_active": {
+    "message": "ενεργό $1"
+  },
+  "mc_omni_archived": {
+    "message": "αρχειοθετημένο"
+  },
+  "mc_omni_uses": {
+    "message": "$1 χρήσεις"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ κίνηση · enter άνοιγμα · esc κλείσιμο"
   }
 }

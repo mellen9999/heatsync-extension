@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k flytta · r byt namn · x ta bort · p fäst · u d f ordna fästa · c kopiera kod · v klistra in kod · b ta med dem till mitt konto"
+  },
+  "mc_omni_title": {
+    "message": "sök på heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "kanaler"
+  },
+  "mc_omni_g_profiles": {
+    "message": "personer"
+  },
+  "mc_omni_g_posts": {
+    "message": "inlägg"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "chatt-logs"
+  },
+  "mc_omni_searching": {
+    "message": "söker..."
+  },
+  "mc_omni_failed": {
+    "message": "sökning misslyckades"
+  },
+  "mc_omni_none": {
+    "message": "inga resultat"
+  },
+  "mc_omni_group_failed": {
+    "message": "kunde inte ladda — försök igen"
+  },
+  "mc_omni_degraded": {
+    "message": "nedsatt"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 tittar"
+  },
+  "mc_omni_active": {
+    "message": "aktiv $1"
+  },
+  "mc_omni_archived": {
+    "message": "arkiverad"
+  },
+  "mc_omni_uses": {
+    "message": "$1 användningar"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ flytta · enter öppna · esc stäng"
   }
 }

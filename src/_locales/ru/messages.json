@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k двигаться · r переименовать · x убрать · p закрепить · u d f порядок закреплённых · c копировать код · v вставить код · b перенести в мой аккаунт"
+  },
+  "mc_omni_title": {
+    "message": "поиск по heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "каналы"
+  },
+  "mc_omni_g_profiles": {
+    "message": "люди"
+  },
+  "mc_omni_g_posts": {
+    "message": "посты"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "логи чата"
+  },
+  "mc_omni_searching": {
+    "message": "поиск..."
+  },
+  "mc_omni_failed": {
+    "message": "поиск не удался"
+  },
+  "mc_omni_none": {
+    "message": "ничего не найдено"
+  },
+  "mc_omni_group_failed": {
+    "message": "не удалось загрузить — попробуй снова"
+  },
+  "mc_omni_degraded": {
+    "message": "сбой"
+  },
+  "mc_omni_live": {
+    "message": "эфир"
+  },
+  "mc_omni_watching": {
+    "message": "смотрят: $1"
+  },
+  "mc_omni_active": {
+    "message": "активен $1"
+  },
+  "mc_omni_archived": {
+    "message": "в архиве"
+  },
+  "mc_omni_uses": {
+    "message": "использований: $1"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ движение · enter открыть · esc закрыть"
   }
 }

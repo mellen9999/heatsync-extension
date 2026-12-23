@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k gerak · r namakan semula · x buang · p semat · u d f susun semat · c salin kod · v tampal kod · b bawa ke akaun saya"
+  },
+  "mc_omni_title": {
+    "message": "cari heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "saluran"
+  },
+  "mc_omni_g_profiles": {
+    "message": "orang"
+  },
+  "mc_omni_g_posts": {
+    "message": "pos"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "log sembang"
+  },
+  "mc_omni_searching": {
+    "message": "mencari..."
+  },
+  "mc_omni_failed": {
+    "message": "carian gagal"
+  },
+  "mc_omni_none": {
+    "message": "tiada hasil"
+  },
+  "mc_omni_group_failed": {
+    "message": "tidak dapat dimuatkan — cuba lagi"
+  },
+  "mc_omni_degraded": {
+    "message": "merosot"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 menonton"
+  },
+  "mc_omni_active": {
+    "message": "aktif $1"
+  },
+  "mc_omni_archived": {
+    "message": "diarkibkan"
+  },
+  "mc_omni_uses": {
+    "message": "$1 penggunaan"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ gerak · enter buka · esc tutup"
   }
 }

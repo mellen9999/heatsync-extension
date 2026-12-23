@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k เลื่อน · r เปลี่ยนชื่อ · x เอาออก · p ปักหมุด · u d f เรียงที่ปัก · c คัดลอกโค้ด · v วางโค้ด · b นำเข้าบัญชีของฉัน"
+  },
+  "mc_omni_title": {
+    "message": "ค้นหา heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "ช่อง"
+  },
+  "mc_omni_g_profiles": {
+    "message": "ผู้คน"
+  },
+  "mc_omni_g_posts": {
+    "message": "โพสต์"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "ล็อกแชท"
+  },
+  "mc_omni_searching": {
+    "message": "กำลังค้นหา..."
+  },
+  "mc_omni_failed": {
+    "message": "ค้นหาไม่สำเร็จ"
+  },
+  "mc_omni_none": {
+    "message": "ไม่มีผลลัพธ์"
+  },
+  "mc_omni_group_failed": {
+    "message": "โหลดไม่ได้ — ลองอีกครั้ง"
+  },
+  "mc_omni_degraded": {
+    "message": "ช้าลง"
+  },
+  "mc_omni_live": {
+    "message": "ไลฟ์"
+  },
+  "mc_omni_watching": {
+    "message": "$1 กำลังดู"
+  },
+  "mc_omni_active": {
+    "message": "ใช้งาน $1"
+  },
+  "mc_omni_archived": {
+    "message": "เก็บถาวร"
+  },
+  "mc_omni_uses": {
+    "message": "ใช้ $1 ครั้ง"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ เลื่อน · enter เปิด · esc ปิด"
   }
 }

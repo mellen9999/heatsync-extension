@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k движи · r преименувай · x махни · p закачи · u d f ред на закачените · c копирай код · v постави код · b пренеси ги в акаунта ми"
+  },
+  "mc_omni_title": {
+    "message": "търси в heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "канали"
+  },
+  "mc_omni_g_profiles": {
+    "message": "хора"
+  },
+  "mc_omni_g_posts": {
+    "message": "публикации"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "логове на чата"
+  },
+  "mc_omni_searching": {
+    "message": "търся..."
+  },
+  "mc_omni_failed": {
+    "message": "търсенето не успя"
+  },
+  "mc_omni_none": {
+    "message": "няма резултати"
+  },
+  "mc_omni_group_failed": {
+    "message": "не се зареди — опитай пак"
+  },
+  "mc_omni_degraded": {
+    "message": "влошено"
+  },
+  "mc_omni_live": {
+    "message": "на живо"
+  },
+  "mc_omni_watching": {
+    "message": "$1 гледат"
+  },
+  "mc_omni_active": {
+    "message": "активен $1"
+  },
+  "mc_omni_archived": {
+    "message": "архивиран"
+  },
+  "mc_omni_uses": {
+    "message": "$1 употреби"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ движение · enter отвори · esc затвори"
   }
 }

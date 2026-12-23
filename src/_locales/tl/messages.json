@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k galaw · r palitan ang pangalan · x alisin · p i-pin · u d f ayusin ang pin · c kopyahin ang code · v i-paste ang code · b dalhin sa account ko"
+  },
+  "mc_omni_title": {
+    "message": "maghanap sa heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "channels"
+  },
+  "mc_omni_g_profiles": {
+    "message": "mga tao"
+  },
+  "mc_omni_g_posts": {
+    "message": "posts"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "chat logs"
+  },
+  "mc_omni_searching": {
+    "message": "naghahanap..."
+  },
+  "mc_omni_failed": {
+    "message": "pumalya ang paghahanap"
+  },
+  "mc_omni_none": {
+    "message": "walang resulta"
+  },
+  "mc_omni_group_failed": {
+    "message": "hindi makuha — subukan ulit"
+  },
+  "mc_omni_degraded": {
+    "message": "may sira"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 ang nanonood"
+  },
+  "mc_omni_active": {
+    "message": "aktibo $1"
+  },
+  "mc_omni_archived": {
+    "message": "naka-archive"
+  },
+  "mc_omni_uses": {
+    "message": "$1 gamit"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ galaw · enter buksan · esc isara"
   }
 }

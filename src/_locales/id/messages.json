@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k pindah · r ganti nama · x hapus · p sematkan · u d f urutkan sematan · c salin kode · v tempel kode · b bawa ke akunku"
+  },
+  "mc_omni_title": {
+    "message": "cari di heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "channel"
+  },
+  "mc_omni_g_profiles": {
+    "message": "orang"
+  },
+  "mc_omni_g_posts": {
+    "message": "postingan"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "log chat"
+  },
+  "mc_omni_searching": {
+    "message": "mencari..."
+  },
+  "mc_omni_failed": {
+    "message": "pencarian gagal"
+  },
+  "mc_omni_none": {
+    "message": "tidak ada hasil"
+  },
+  "mc_omni_group_failed": {
+    "message": "gagal memuat — coba lagi"
+  },
+  "mc_omni_degraded": {
+    "message": "terganggu"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 menonton"
+  },
+  "mc_omni_active": {
+    "message": "aktif $1"
+  },
+  "mc_omni_archived": {
+    "message": "diarsipkan"
+  },
+  "mc_omni_uses": {
+    "message": "dipakai $1x"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ pindah · enter buka · esc tutup"
   }
 }

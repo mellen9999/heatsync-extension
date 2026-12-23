@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k चलो · r नाम बदलो · x हटाओ · p पिन · u d f पिन का क्रम · c कोड कॉपी · v कोड पेस्ट · b मेरे अकाउंट में लाओ"
+  },
+  "mc_omni_title": {
+    "message": "heatsync खोज"
+  },
+  "mc_omni_g_channels": {
+    "message": "चैनल"
+  },
+  "mc_omni_g_profiles": {
+    "message": "लोग"
+  },
+  "mc_omni_g_posts": {
+    "message": "पोस्ट"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "चैट logs"
+  },
+  "mc_omni_searching": {
+    "message": "खोज रहे हैं..."
+  },
+  "mc_omni_failed": {
+    "message": "खोज फ़ेल"
+  },
+  "mc_omni_none": {
+    "message": "कोई परिणाम नहीं"
+  },
+  "mc_omni_group_failed": {
+    "message": "लोड नहीं हुआ — दोबारा कोशिश करो"
+  },
+  "mc_omni_degraded": {
+    "message": "धीमा"
+  },
+  "mc_omni_live": {
+    "message": "लाइव"
+  },
+  "mc_omni_watching": {
+    "message": "$1 देख रहे"
+  },
+  "mc_omni_active": {
+    "message": "$1 सक्रिय"
+  },
+  "mc_omni_archived": {
+    "message": "आर्काइव"
+  },
+  "mc_omni_uses": {
+    "message": "$1 उपयोग"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ हिलाएँ · enter खोलें · esc बंद करें"
   }
 }

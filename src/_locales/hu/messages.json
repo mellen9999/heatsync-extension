@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k mozgás · r átnevezés · x eltávolítás · p kitűzés · u d f kitűzöttek sorrendje · c kód másolása · v kód beillesztése · b vidd a fiókomba"
+  },
+  "mc_omni_title": {
+    "message": "heatsync keresés"
+  },
+  "mc_omni_g_channels": {
+    "message": "csatornák"
+  },
+  "mc_omni_g_profiles": {
+    "message": "emberek"
+  },
+  "mc_omni_g_posts": {
+    "message": "posztok"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "chat logok"
+  },
+  "mc_omni_searching": {
+    "message": "keresés..."
+  },
+  "mc_omni_failed": {
+    "message": "a keresés nem sikerült"
+  },
+  "mc_omni_none": {
+    "message": "nincs eredmény"
+  },
+  "mc_omni_group_failed": {
+    "message": "nem töltődött be — próbáld újra"
+  },
+  "mc_omni_degraded": {
+    "message": "lassú"
+  },
+  "mc_omni_live": {
+    "message": "élő"
+  },
+  "mc_omni_watching": {
+    "message": "$1 néz"
+  },
+  "mc_omni_active": {
+    "message": "aktív $1"
+  },
+  "mc_omni_archived": {
+    "message": "archivált"
+  },
+  "mc_omni_uses": {
+    "message": "$1 használat"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ mozgás · enter megnyit · esc bezár"
   }
 }

@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k mover · r renomear · x remover · p fixar · u d f ordenar fixados · c copiar código · v colar código · b levar para minha conta"
+  },
+  "mc_omni_title": {
+    "message": "buscar no heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "canais"
+  },
+  "mc_omni_g_profiles": {
+    "message": "pessoas"
+  },
+  "mc_omni_g_posts": {
+    "message": "posts"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "logs do chat"
+  },
+  "mc_omni_searching": {
+    "message": "buscando..."
+  },
+  "mc_omni_failed": {
+    "message": "falha na busca"
+  },
+  "mc_omni_none": {
+    "message": "sem resultados"
+  },
+  "mc_omni_group_failed": {
+    "message": "não foi possível carregar — tente de novo"
+  },
+  "mc_omni_degraded": {
+    "message": "degradado"
+  },
+  "mc_omni_live": {
+    "message": "ao vivo"
+  },
+  "mc_omni_watching": {
+    "message": "$1 assistindo"
+  },
+  "mc_omni_active": {
+    "message": "ativo $1"
+  },
+  "mc_omni_archived": {
+    "message": "arquivado"
+  },
+  "mc_omni_uses": {
+    "message": "$1 usos"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ mover · enter abrir · esc fechar"
   }
 }

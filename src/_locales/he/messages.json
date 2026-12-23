@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k הזז · r שנה שם · x הסר · p הצמד · u d f סדר מוצמדים · c העתק קוד · v הדבק קוד · b הבא אותם לחשבון שלי"
+  },
+  "mc_omni_title": {
+    "message": "חפש ב-heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "ערוצים"
+  },
+  "mc_omni_g_profiles": {
+    "message": "אנשים"
+  },
+  "mc_omni_g_posts": {
+    "message": "פוסטים"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "לוגי צ'אט"
+  },
+  "mc_omni_searching": {
+    "message": "מחפש..."
+  },
+  "mc_omni_failed": {
+    "message": "החיפוש נכשל"
+  },
+  "mc_omni_none": {
+    "message": "אין תוצאות"
+  },
+  "mc_omni_group_failed": {
+    "message": "הטעינה נכשלה — נסה שוב"
+  },
+  "mc_omni_degraded": {
+    "message": "פגום"
+  },
+  "mc_omni_live": {
+    "message": "שידור"
+  },
+  "mc_omni_watching": {
+    "message": "$1 צופים"
+  },
+  "mc_omni_active": {
+    "message": "פעיל $1"
+  },
+  "mc_omni_archived": {
+    "message": "בארכיון"
+  },
+  "mc_omni_uses": {
+    "message": "$1 שימושים"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ הזזה · enter פתיחה · esc סגירה"
   }
 }

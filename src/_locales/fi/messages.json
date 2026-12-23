@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k siirry · r nimeä uudelleen · x poista · p kiinnitä · u d f järjestä kiinnitetyt · c kopioi koodi · v liitä koodi · b tuo ne tililleni"
+  },
+  "mc_omni_title": {
+    "message": "hae heatsyncistä"
+  },
+  "mc_omni_g_channels": {
+    "message": "kanavat"
+  },
+  "mc_omni_g_profiles": {
+    "message": "ihmiset"
+  },
+  "mc_omni_g_posts": {
+    "message": "postaukset"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "chat-logit"
+  },
+  "mc_omni_searching": {
+    "message": "haetaan..."
+  },
+  "mc_omni_failed": {
+    "message": "haku epäonnistui"
+  },
+  "mc_omni_none": {
+    "message": "ei tuloksia"
+  },
+  "mc_omni_group_failed": {
+    "message": "lataus ei onnistunut — yritä uudelleen"
+  },
+  "mc_omni_degraded": {
+    "message": "heikentynyt"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 katsoo"
+  },
+  "mc_omni_active": {
+    "message": "aktiivinen $1"
+  },
+  "mc_omni_archived": {
+    "message": "arkistoitu"
+  },
+  "mc_omni_uses": {
+    "message": "$1 käyttöä"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ liiku · enter avaa · esc sulje"
   }
 }

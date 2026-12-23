@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k di chuyển · r đổi tên · x xóa · p ghim · u d f sắp xếp ghim · c sao chép mã · v dán mã · b đưa vào tài khoản của tôi"
+  },
+  "mc_omni_title": {
+    "message": "tìm trên heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "kênh"
+  },
+  "mc_omni_g_profiles": {
+    "message": "người"
+  },
+  "mc_omni_g_posts": {
+    "message": "bài đăng"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "logs chat"
+  },
+  "mc_omni_searching": {
+    "message": "đang tìm..."
+  },
+  "mc_omni_failed": {
+    "message": "tìm thất bại"
+  },
+  "mc_omni_none": {
+    "message": "không có kết quả"
+  },
+  "mc_omni_group_failed": {
+    "message": "không tải được — thử lại"
+  },
+  "mc_omni_degraded": {
+    "message": "suy giảm"
+  },
+  "mc_omni_live": {
+    "message": "trực tiếp"
+  },
+  "mc_omni_watching": {
+    "message": "$1 đang xem"
+  },
+  "mc_omni_active": {
+    "message": "hoạt động $1"
+  },
+  "mc_omni_archived": {
+    "message": "đã lưu trữ"
+  },
+  "mc_omni_uses": {
+    "message": "$1 lượt dùng"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ di chuyển · enter mở · esc đóng"
   }
 }

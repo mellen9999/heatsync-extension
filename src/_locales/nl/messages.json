@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k bewegen · r hernoemen · x verwijderen · p vastzetten · u d f vastgezette ordenen · c code kopiëren · v code plakken · b breng ze naar mijn account"
+  },
+  "mc_omni_title": {
+    "message": "zoek in heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "kanalen"
+  },
+  "mc_omni_g_profiles": {
+    "message": "mensen"
+  },
+  "mc_omni_g_posts": {
+    "message": "posts"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "chatlogs"
+  },
+  "mc_omni_searching": {
+    "message": "zoeken..."
+  },
+  "mc_omni_failed": {
+    "message": "zoeken mislukt"
+  },
+  "mc_omni_none": {
+    "message": "geen resultaten"
+  },
+  "mc_omni_group_failed": {
+    "message": "laden mislukt — probeer opnieuw"
+  },
+  "mc_omni_degraded": {
+    "message": "verminderd"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 kijken"
+  },
+  "mc_omni_active": {
+    "message": "actief $1"
+  },
+  "mc_omni_archived": {
+    "message": "gearchiveerd"
+  },
+  "mc_omni_uses": {
+    "message": "$1 keer gebruikt"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ bewegen · enter openen · esc sluiten"
   }
 }

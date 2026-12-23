@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k mută · r redenumește · x scoate · p fixează · u d f ordonează fixatele · c copiază codul · v lipește codul · b adu-le în contul meu"
+  },
+  "mc_omni_title": {
+    "message": "caută în heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "canale"
+  },
+  "mc_omni_g_profiles": {
+    "message": "oameni"
+  },
+  "mc_omni_g_posts": {
+    "message": "postări"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "loguri de chat"
+  },
+  "mc_omni_searching": {
+    "message": "se caută..."
+  },
+  "mc_omni_failed": {
+    "message": "căutare eșuată"
+  },
+  "mc_omni_none": {
+    "message": "fără rezultate"
+  },
+  "mc_omni_group_failed": {
+    "message": "nu s-a încărcat — încearcă din nou"
+  },
+  "mc_omni_degraded": {
+    "message": "degradat"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 se uită"
+  },
+  "mc_omni_active": {
+    "message": "activ $1"
+  },
+  "mc_omni_archived": {
+    "message": "arhivat"
+  },
+  "mc_omni_uses": {
+    "message": "$1 folosiri"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ mută · enter deschide · esc închide"
   }
 }

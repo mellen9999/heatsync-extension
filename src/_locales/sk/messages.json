@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k pohyb · r premenovať · x odstrániť · p pripnúť · u d f radiť pripnuté · c kopírovať kód · v vložiť kód · b preniesť do môjho účtu"
+  },
+  "mc_omni_title": {
+    "message": "hľadať na heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "kanály"
+  },
+  "mc_omni_g_profiles": {
+    "message": "ľudia"
+  },
+  "mc_omni_g_posts": {
+    "message": "príspevky"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "logy chatu"
+  },
+  "mc_omni_searching": {
+    "message": "hľadá sa..."
+  },
+  "mc_omni_failed": {
+    "message": "hľadanie zlyhalo"
+  },
+  "mc_omni_none": {
+    "message": "žiadne výsledky"
+  },
+  "mc_omni_group_failed": {
+    "message": "nepodarilo sa načítať — skús znova"
+  },
+  "mc_omni_degraded": {
+    "message": "zhoršené"
+  },
+  "mc_omni_live": {
+    "message": "naživo"
+  },
+  "mc_omni_watching": {
+    "message": "sleduje $1"
+  },
+  "mc_omni_active": {
+    "message": "aktívny $1"
+  },
+  "mc_omni_archived": {
+    "message": "archivovaný"
+  },
+  "mc_omni_uses": {
+    "message": "$1 použití"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ pohyb · enter otvoriť · esc zavrieť"
   }
 }

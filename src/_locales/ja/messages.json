@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k 移動 · r 名前変更 · x 削除 · p ピン · u d f ピンの順 · c コードをコピー · v コードを貼り付け · b アカウントに移す"
+  },
+  "mc_omni_title": {
+    "message": "heatsyncを検索"
+  },
+  "mc_omni_g_channels": {
+    "message": "チャンネル"
+  },
+  "mc_omni_g_profiles": {
+    "message": "ユーザー"
+  },
+  "mc_omni_g_posts": {
+    "message": "投稿"
+  },
+  "mc_omni_g_emotes": {
+    "message": "エモート"
+  },
+  "mc_omni_g_logs": {
+    "message": "チャットログ"
+  },
+  "mc_omni_searching": {
+    "message": "検索中..."
+  },
+  "mc_omni_failed": {
+    "message": "検索に失敗"
+  },
+  "mc_omni_none": {
+    "message": "結果なし"
+  },
+  "mc_omni_group_failed": {
+    "message": "読み込めなかった — もう一度"
+  },
+  "mc_omni_degraded": {
+    "message": "低下中"
+  },
+  "mc_omni_live": {
+    "message": "ライブ"
+  },
+  "mc_omni_watching": {
+    "message": "$1人視聴中"
+  },
+  "mc_omni_active": {
+    "message": "$1にアクティブ"
+  },
+  "mc_omni_archived": {
+    "message": "アーカイブ"
+  },
+  "mc_omni_uses": {
+    "message": "$1回使用"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ 移動 · enter 開く · esc 閉じる"
   }
 }

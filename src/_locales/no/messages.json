@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k flytt · r gi nytt navn · x fjern · p fest · u d f ordne festede · c kopier kode · v lim inn kode · b ta dem med til kontoen min"
+  },
+  "mc_omni_title": {
+    "message": "søk i heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "kanaler"
+  },
+  "mc_omni_g_profiles": {
+    "message": "folk"
+  },
+  "mc_omni_g_posts": {
+    "message": "innlegg"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "chat-logs"
+  },
+  "mc_omni_searching": {
+    "message": "søker..."
+  },
+  "mc_omni_failed": {
+    "message": "søk feilet"
+  },
+  "mc_omni_none": {
+    "message": "ingen resultater"
+  },
+  "mc_omni_group_failed": {
+    "message": "kunne ikke laste — prøv igjen"
+  },
+  "mc_omni_degraded": {
+    "message": "degradert"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 ser på"
+  },
+  "mc_omni_active": {
+    "message": "aktiv $1"
+  },
+  "mc_omni_archived": {
+    "message": "arkivert"
+  },
+  "mc_omni_uses": {
+    "message": "$1 bruk"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ flytt · enter åpne · esc lukk"
   }
 }

@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k bewegen · r umbenennen · x entfernen · p anheften · u d f Anheftungen ordnen · c Code kopieren · v Code einfügen · b in mein Konto übernehmen"
+  },
+  "mc_omni_title": {
+    "message": "heatsync durchsuchen"
+  },
+  "mc_omni_g_channels": {
+    "message": "Kanäle"
+  },
+  "mc_omni_g_profiles": {
+    "message": "Leute"
+  },
+  "mc_omni_g_posts": {
+    "message": "Posts"
+  },
+  "mc_omni_g_emotes": {
+    "message": "Emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "Chat-Logs"
+  },
+  "mc_omni_searching": {
+    "message": "suche..."
+  },
+  "mc_omni_failed": {
+    "message": "Suche fehlgeschlagen"
+  },
+  "mc_omni_none": {
+    "message": "keine Ergebnisse"
+  },
+  "mc_omni_group_failed": {
+    "message": "konnte nicht laden — versuch's nochmal"
+  },
+  "mc_omni_degraded": {
+    "message": "eingeschränkt"
+  },
+  "mc_omni_live": {
+    "message": "live"
+  },
+  "mc_omni_watching": {
+    "message": "$1 schauen zu"
+  },
+  "mc_omni_active": {
+    "message": "aktiv $1"
+  },
+  "mc_omni_archived": {
+    "message": "archiviert"
+  },
+  "mc_omni_uses": {
+    "message": "$1 Nutzungen"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ bewegen · enter öffnen · esc schließen"
   }
 }

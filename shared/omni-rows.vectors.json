@@ -1,0 +1,916 @@
+{
+ "_doc": "ctrl+k search, the answer of GET /api/search?mode=all read as rows, and the keys over them. every app that has ctrl+k (heatsync-extension, heatsync-chat) holds this file byte for byte and runs it; the site draws the same answer from its own dom. parse: now is the clock the \"ago\" is read against; out null = a failure (no groups in the answer). keys: st is the list state, out what the key did (open = row to open, -1 none; took false = the key is not the list's).",
+ "now": "2026-12-23T12:00:00Z",
+ "parse": [
+  {
+   "name": "a live channel says its viewers, an offline one when it was last active",
+   "data": {
+    "groups": [
+     {
+      "type": "channels",
+      "results": [
+       {
+        "platform": "twitch",
+        "channel": "amy",
+        "label": "Amy",
+        "isLive": true,
+        "viewerCount": 1234,
+        "lastActive": "2026-12-23T11:00:00Z"
+       },
+       {
+        "platform": "kick",
+        "channel": "a b",
+        "label": "",
+        "isLive": false,
+        "viewerCount": 0,
+        "lastActive": "2026-12-23T09:00:00Z"
+       },
+       {
+        "platform": "youtube",
+        "channel": "UCx",
+        "label": "Zed",
+        "isLive": false,
+        "lastActive": "2026-12-14T09:00:00Z"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "channels",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "channels",
+       "name": "#Amy",
+       "sub": "",
+       "line": "",
+       "plat": "twitch",
+       "live": true,
+       "viewers": 1234,
+       "ago": "1h",
+       "uses": 0,
+       "url": "https://heatsync.org/search/logs/twitch/amy"
+      },
+      {
+       "kind": "channels",
+       "name": "#a b",
+       "sub": "",
+       "line": "",
+       "plat": "kick",
+       "live": false,
+       "viewers": 0,
+       "ago": "3h",
+       "uses": 0,
+       "url": "https://heatsync.org/search/logs/kick/a%20b"
+      },
+      {
+       "kind": "channels",
+       "name": "#Zed",
+       "sub": "",
+       "line": "",
+       "plat": "youtube",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/search/logs/youtube/UCx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a channel on no platform of ours, with no name, or whose name has a slash, is left out",
+   "data": {
+    "groups": [
+     {
+      "type": "channels",
+      "results": [
+       {
+        "platform": "mixer",
+        "channel": "x"
+       },
+       {
+        "platform": "twitch",
+        "channel": ""
+       },
+       {
+        "platform": "twitch",
+        "channel": "a/b"
+       },
+       {
+        "platform": "twitch",
+        "channel": "ok"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "channels",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "channels",
+       "name": "#ok",
+       "sub": "",
+       "line": "",
+       "plat": "twitch",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/search/logs/twitch/ok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a person opens their profile, built from the username, never from the link the answer carried",
+   "data": {
+    "groups": [
+     {
+      "type": "profiles",
+      "results": [
+       {
+        "username": "amy",
+        "displayName": "Amy",
+        "profileUrl": "https://evil.example/x",
+        "platform": "twitch"
+       },
+       {
+        "username": "bob",
+        "displayName": "",
+        "profileUrl": "/profile/bob"
+       },
+       {
+        "username": "",
+        "displayName": "Nobody"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "profiles",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "profiles",
+       "name": "Amy",
+       "sub": "@amy",
+       "line": "",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/profile/amy"
+      },
+      {
+       "kind": "profiles",
+       "name": "bob",
+       "sub": "@bob",
+       "line": "",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/profile/bob"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a post is one line, opens its thread by the id without its leading zeros, and a bad id is left out",
+   "data": {
+    "groups": [
+     {
+      "type": "posts",
+      "results": [
+       {
+        "base36_id": "00002m",
+        "content": "hi\n\tthere   you",
+        "display_name": "Amy",
+        "username": "amy"
+       },
+       {
+        "base36_id": "../x",
+        "content": "no",
+        "username": "bad"
+       },
+       {
+        "base36_id": "000000",
+        "content": "zero",
+        "username": "z"
+       },
+       {
+        "base36_id": "00002n",
+        "content": "   ",
+        "username": "blank"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "posts",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "posts",
+       "name": "Amy",
+       "sub": "",
+       "line": "hi there you",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/thread/2m"
+      },
+      {
+       "kind": "posts",
+       "name": "z",
+       "sub": "",
+       "line": "zero",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/thread/0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an emote opens its page by hash; a hash with a slash is left out; uses are a whole number",
+   "data": {
+    "groups": [
+     {
+      "type": "emotes",
+      "results": [
+       {
+        "hash": "abc_1-2",
+        "name": "Kappa",
+        "uses": 1500.9
+       },
+       {
+        "hash": "a/b",
+        "name": "Bad",
+        "uses": 1
+       },
+       {
+        "hash": "h2",
+        "name": "Pog",
+        "uses": -4
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "emotes",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "emotes",
+       "name": "Kappa",
+       "sub": "",
+       "line": "",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 1500,
+       "url": "https://heatsync.org/search/emotes/abc_1-2"
+      },
+      {
+       "kind": "emotes",
+       "name": "Pog",
+       "sub": "",
+       "line": "",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/search/emotes/h2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "unscoped chat logs are only the hint; an empty hint leaves the group out",
+   "data": {
+    "groups": [
+     {
+      "type": "logs",
+      "scoped": false,
+      "results": [],
+      "hint": "add from:user or in:channel"
+     },
+     {
+      "type": "posts",
+      "results": []
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "logs",
+     "degraded": false,
+     "hint": "add from:user or in:channel",
+     "rows": []
+    }
+   ]
+  },
+  {
+   "name": "a chat log line opens the permalink the server built, but only one under /search/logs/",
+   "data": {
+    "groups": [
+     {
+      "type": "logs",
+      "scoped": true,
+      "results": [
+       {
+        "platform": "twitch",
+        "channel": "amy",
+        "username": "bob",
+        "display_name": "Bob",
+        "message": "hello chat",
+        "permalink": "/search/logs/twitch/amy/2026-12-23"
+       },
+       {
+        "platform": "twitch",
+        "channel": "amy",
+        "username": "eve",
+        "message": "x",
+        "permalink": "//evil.example/x"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "logs",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "logs",
+       "name": "#amy · Bob",
+       "sub": "",
+       "line": "hello chat",
+       "plat": "twitch",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/search/logs/twitch/amy/2026-12-23"
+      },
+      {
+       "kind": "logs",
+       "name": "#amy · eve",
+       "sub": "",
+       "line": "x",
+       "plat": "twitch",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a group that timed out stays, said so; an unknown or repeated group is dropped",
+   "data": {
+    "groups": [
+     {
+      "type": "posts",
+      "results": [],
+      "degraded": true
+     },
+     {
+      "type": "ads",
+      "results": [
+       {
+        "name": "x"
+       }
+      ]
+     },
+     {
+      "type": "posts",
+      "results": [
+       {
+        "base36_id": "1",
+        "content": "a",
+        "username": "u"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "posts",
+     "degraded": true,
+     "hint": "",
+     "rows": []
+    }
+   ]
+  },
+  {
+   "name": "a stranger's name has no control or bidi characters",
+   "data": {
+    "groups": [
+     {
+      "type": "profiles",
+      "results": [
+       {
+        "username": "u",
+        "displayName": "a‮b\u0007c"
+       }
+      ]
+     }
+    ]
+   },
+   "out": [
+    {
+     "kind": "profiles",
+     "degraded": false,
+     "hint": "",
+     "rows": [
+      {
+       "kind": "profiles",
+       "name": "a b c",
+       "sub": "@u",
+       "line": "",
+       "plat": "",
+       "live": false,
+       "viewers": 0,
+       "ago": "",
+       "uses": 0,
+       "url": "https://heatsync.org/profile/u"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an answer with no groups is a failure; groups with nothing in them is an empty list",
+   "data": {
+    "error": "x"
+   },
+   "out": null
+  },
+  {
+   "name": "no groups at all",
+   "data": {
+    "groups": []
+   },
+   "out": []
+  }
+ ],
+ "keys": [
+  {
+   "name": "down from the box with nothing picked picks the first",
+   "st": {
+    "n": 3,
+    "at": -1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "ArrowDown",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 0,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "up with nothing picked picks the last",
+   "st": {
+    "n": 3,
+    "at": -1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "ArrowUp",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 2,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "down at the last stays",
+   "st": {
+    "n": 3,
+    "at": 2,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "ArrowDown",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 2,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "up at the first stays",
+   "st": {
+    "n": 3,
+    "at": 0,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "ArrowUp",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 0,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "arrows with no rows do nothing but are taken",
+   "st": {
+    "n": 0,
+    "at": -1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "ArrowDown",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": -1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "a letter in the box is text, not a key",
+   "st": {
+    "n": 3,
+    "at": 1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "j",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": false
+   }
+  },
+  {
+   "name": "enter with nothing picked opens the top hit",
+   "st": {
+    "n": 3,
+    "at": -1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "Enter",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": -1,
+    "field": true,
+    "open": 0,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "enter opens the picked row",
+   "st": {
+    "n": 3,
+    "at": 2,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "Enter",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 2,
+    "field": true,
+    "open": 2,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "enter with no rows opens nothing",
+   "st": {
+    "n": 0,
+    "at": -1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "Enter",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": -1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "a held enter opens nothing",
+   "st": {
+    "n": 3,
+    "at": 1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "Enter",
+   "now": 0,
+   "repeat": true,
+   "out": {
+    "at": 1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "tab leaves the box for the list",
+   "st": {
+    "n": 3,
+    "at": 1,
+    "field": true,
+    "armedG": 0
+   },
+   "key": "Tab",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 1,
+    "field": false,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "j moves down in the list",
+   "st": {
+    "n": 3,
+    "at": 0,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "j",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 1,
+    "field": false,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "k moves up in the list, stopping at the first",
+   "st": {
+    "n": 3,
+    "at": 0,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "k",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 0,
+    "field": false,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "G jumps to the last",
+   "st": {
+    "n": 5,
+    "at": 1,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "G",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 4,
+    "field": false,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "the first g arms",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "g",
+   "now": 5000,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": false,
+    "open": -1,
+    "armedG": 5000,
+    "took": true
+   }
+  },
+  {
+   "name": "a second g inside a second jumps to the first",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 5000
+   },
+   "key": "g",
+   "now": 5800,
+   "repeat": false,
+   "out": {
+    "at": 0,
+    "field": false,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "a second g too late arms again",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 5000
+   },
+   "key": "g",
+   "now": 6500,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": false,
+    "open": -1,
+    "armedG": 6500,
+    "took": true
+   }
+  },
+  {
+   "name": "slash, i and tab bring the box back",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "/",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "i brings the box back",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "i",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "tab in the list brings the box back",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "Tab",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "enter in the list opens the picked row",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "Enter",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": false,
+    "open": 3,
+    "armedG": 0,
+    "took": true
+   }
+  },
+  {
+   "name": "any other key in the list is not ours",
+   "st": {
+    "n": 5,
+    "at": 3,
+    "field": false,
+    "armedG": 0
+   },
+   "key": "x",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 3,
+    "field": false,
+    "open": -1,
+    "armedG": 0,
+    "took": false
+   }
+  }
+ ]
+}

@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k 이동 · r 이름 변경 · x 제거 · p 고정 · u d f 고정 순서 · c 코드 복사 · v 코드 붙여넣기 · b 내 계정으로 가져오기"
+  },
+  "mc_omni_title": {
+    "message": "heatsync 검색"
+  },
+  "mc_omni_g_channels": {
+    "message": "채널"
+  },
+  "mc_omni_g_profiles": {
+    "message": "사람"
+  },
+  "mc_omni_g_posts": {
+    "message": "게시글"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "채팅 로그"
+  },
+  "mc_omni_searching": {
+    "message": "검색 중..."
+  },
+  "mc_omni_failed": {
+    "message": "검색 실패"
+  },
+  "mc_omni_none": {
+    "message": "결과 없음"
+  },
+  "mc_omni_group_failed": {
+    "message": "불러오지 못했어 — 다시 시도해"
+  },
+  "mc_omni_degraded": {
+    "message": "일부 저하"
+  },
+  "mc_omni_live": {
+    "message": "라이브"
+  },
+  "mc_omni_watching": {
+    "message": "$1 시청 중"
+  },
+  "mc_omni_active": {
+    "message": "$1 활동"
+  },
+  "mc_omni_archived": {
+    "message": "보관됨"
+  },
+  "mc_omni_uses": {
+    "message": "$1회 사용"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ 이동 · enter 열기 · esc 닫기"
   }
 }

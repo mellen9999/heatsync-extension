@@ -8779,5 +8779,56 @@
   },
   "mc_yours_keys": {
     "message": "j k рух · r перейменувати · x прибрати · p закріпити · u d f порядок закріплених · c копіювати код · v вставити код · b перенести в мій акаунт"
+  },
+  "mc_omni_title": {
+    "message": "пошук heatsync"
+  },
+  "mc_omni_g_channels": {
+    "message": "канали"
+  },
+  "mc_omni_g_profiles": {
+    "message": "люди"
+  },
+  "mc_omni_g_posts": {
+    "message": "дописи"
+  },
+  "mc_omni_g_emotes": {
+    "message": "emotes"
+  },
+  "mc_omni_g_logs": {
+    "message": "логи чату"
+  },
+  "mc_omni_searching": {
+    "message": "пошук..."
+  },
+  "mc_omni_failed": {
+    "message": "пошук не вдався"
+  },
+  "mc_omni_none": {
+    "message": "нічого не знайдено"
+  },
+  "mc_omni_group_failed": {
+    "message": "не вдалося завантажити — спробуй знову"
+  },
+  "mc_omni_degraded": {
+    "message": "деградовано"
+  },
+  "mc_omni_live": {
+    "message": "ефір"
+  },
+  "mc_omni_watching": {
+    "message": "дивляться: $1"
+  },
+  "mc_omni_active": {
+    "message": "активність $1"
+  },
+  "mc_omni_archived": {
+    "message": "в архіві"
+  },
+  "mc_omni_uses": {
+    "message": "використань: $1"
+  },
+  "mc_omni_hint": {
+    "message": "↑↓ рух · enter відкрити · esc закрити"
   }
 }

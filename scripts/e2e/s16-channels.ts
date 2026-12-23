@@ -187,7 +187,11 @@ export async function s16Channels() {
           })
         if (!(await saved()).some((c) => c.id === id)) bad(`${host}: a fresh install did not save the first stream it opened`)
         else await gone(`the saved stream removed, its chat unbroken`)
-        await step(`the stream's own channel added from the form`, async () => {
+        // a remove that never happened (its click timed out on a busy page) leaves the tab saved, and the form's
+        // "already exists" is then the right answer: the add is judged only once the channel is really gone
+        if ((await tabs()).includes(id) || (await saved()).some((c) => c.id === id))
+          info(`${host}: skipped: ${id} was never removed, not counted: the stream's own channel added from the form`)
+        else await step(`the stream's own channel added from the form`, async () => {
           const why: string[] = []
           const err = await add(mine)
           if (err) why.push(`refused: ${err}`)

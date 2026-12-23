@@ -121,17 +121,19 @@ function omniParse(data, now = Date.now()) {
 const omniFlat = (groups) => groups.flatMap((g) => g.rows)
 
 /**
- * A key over the list. st = { n rows, at selected (-1 none), field (the query box has focus), armedG (ms of a first g) }.
- * → { at, field, open (row index to open or -1), armedG, took } — took false = not ours, the key goes where it was.
+ * A key over the list. st = { n rows, at selected (-1 none), field (the query box has focus), armedG (ms of a first g), q (the box has words) }.
+ * → { at, field, open (row index to open or -1), armedG, took, clear (wipe the words), close } — took false = not ours, the key goes where it was.
  * Arrows move from the box; j/k/g/G only once focus has left it (a letter there is part of the search, so Tab
  * leaves). Enter opens the selected row, or the top hit when none is selected. A held key is a move or nothing.
  */
 function omniKey(st, key, now = 0, repeat = false) {
-  const none = { at: st.at, field: st.field, open: -1, armedG: 0, took: false }
+  const none = { at: st.at, field: st.field, open: -1, armedG: 0, took: false, clear: false, close: false }
   const down = key === 'ArrowDown' || (!st.field && key === 'j')
   const up = key === 'ArrowUp' || (!st.field && key === 'k')
   const gg = !st.field && key === 'g' && st.armedG > 0 && now - st.armedG < 1000
   const r = { ...none, took: true }
+  // esc, one rule in every app: from the list, back to the box; in the box a first esc clears the words, with none it closes
+  if (key === 'Escape') return st.field ? (st.q ? { ...r, clear: true } : { ...r, close: true }) : { ...r, field: true }
   if (gg) return { ...r, at: st.n ? 0 : -1 }
   if (!st.field && key === 'g') return { ...r, armedG: now || 1 }
   if (!st.field && key === 'G') return { ...r, at: st.n - 1 }
@@ -146,8 +148,8 @@ function omniKey(st, key, now = 0, repeat = false) {
   return none
 }
 
-// ctrl+k, and only ctrl+k (the site's rule; cmd+k is the page's own on a mac). Leaves the key to a host page's own
+// ctrl+k, and cmd+k on a mac (the site's rule). Leaves the key to a host page's own
 // input: twitch's, kick's and youtube's chat boxes keep their keys; the overlay's own box and the page body open it.
 function omniOpensOn(e, targetOk) {
-  return e.key === 'k' && e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !e.isComposing && targetOk
+  return e.key === 'k' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && !e.isComposing && targetOk
 }

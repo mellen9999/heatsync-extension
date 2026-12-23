@@ -104,8 +104,9 @@ try {
 
   // c2. down down enter = the second row; j k work after tab
   await p.bringToFront()
-  await p.keyboard.press('Control+k')
+  await p.keyboard.press('Meta+k')
   await p.waitForSelector('.hs-os')
+  check(true, 'c. cmd+k opens it like ctrl+k')
   await p.keyboard.type('amy')
   await p.waitForSelector('.hs-os .hs-fl-row', { timeout: 8000 })
   await p.keyboard.press('Tab')
@@ -124,7 +125,11 @@ try {
   check(true, 'd. a refused ask says "search failed"')
   await p.keyboard.press('Escape')
   await p.waitForTimeout(200)
-  check(!(await open()), 'd. esc closes the panel')
+  const left = await p.evaluate(() => ({ open: !!document.querySelector('.hs-os'), q: (document.querySelector('.hs-os-q') as HTMLInputElement | null)?.value }))
+  check(left.open && left.q === '', `d. a first esc clears the words and stays (got ${JSON.stringify(left)})`)
+  await p.keyboard.press('Escape')
+  await p.waitForTimeout(200)
+  check(!(await open()), 'd. a second esc closes the panel')
 } finally {
   try {
     await Promise.race([c.close(), new Promise((r) => setTimeout(r, 8000))])

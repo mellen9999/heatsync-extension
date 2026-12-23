@@ -129,7 +129,7 @@ function openOmniSearch() {
   })
   const keys = (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.keyCode === 229) return
-    const r = omniKey(st, e.key, e.timeStamp, e.repeat)
+    const r = omniKey({ ...st, q: !!box.value.trim() }, e.key, e.timeStamp, e.repeat)
     if (!r.took) return
     st = { ...st, at: r.at, field: r.field, armedG: r.armedG }
     if (r.open >= 0) open(flat[r.open])
@@ -142,11 +142,27 @@ function openOmniSearch() {
     e.stopPropagation()
     ownKeyup(e)
   }
+  // esc, one rule in every app: from the list back to the box; in the box a first esc clears the words, with none it
+  // closes (the pane panel does that when this says it took nothing)
+  const onEsc = (e) => {
+    const r = omniKey({ ...st, q: !!box.value.trim() }, 'Escape')
+    if (r.close) return false
+    if (r.clear) {
+      box.value = ''
+      box.dispatchEvent(new Event('input'))
+    }
+    st = { ...st, field: true }
+    box.focus()
+    render()
+    ownKeyup(e)
+    return true
+  }
   const el = hsPanePanelOpenWith({
     label: t('mc_omni_title'),
     body: page,
     buttons: [],
     onKey: keys,
+    onEsc,
     onDone: () => clearTimeout(timer),
   })
   if (!el) return false

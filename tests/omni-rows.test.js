@@ -54,7 +54,8 @@ describe('where ctrl+k starts', () => {
   test("ctrl+k and only ctrl+k, the site's rule", () => {
     expect(O.omniOpensOn(ev(), true)).toBe(true)
     expect(O.omniOpensOn(ev({ ctrlKey: false }), true)).toBe(false)
-    expect(O.omniOpensOn(ev({ ctrlKey: false, metaKey: true }), true)).toBe(false)
+    expect(O.omniOpensOn(ev({ ctrlKey: false, metaKey: true }), true)).toBe(true)
+    expect(O.omniOpensOn(ev({ ctrlKey: false, metaKey: true, shiftKey: true }), true)).toBe(false)
     expect(O.omniOpensOn(ev({ shiftKey: true }), true)).toBe(false)
     expect(O.omniOpensOn(ev({ altKey: true }), true)).toBe(false)
     expect(O.omniOpensOn(ev({ key: 'j' }), true)).toBe(false)

@@ -1,5 +1,5 @@
 {
- "_doc": "ctrl+k search, the answer of GET /api/search?mode=all read as rows, and the keys over them. every app that has ctrl+k (heatsync-extension, heatsync-chat) holds this file byte for byte and runs it; the site draws the same answer from its own dom. parse: now is the clock the \"ago\" is read against; out null = a failure (no groups in the answer). keys: st is the list state, out what the key did (open = row to open, -1 none; took false = the key is not the list's).",
+ "_doc": "ctrl+k search, the answer of GET /api/search?mode=all read as rows, and the keys over them. every app that has ctrl+k (heatsync-extension, heatsync-chat) holds this file byte for byte and runs it; the site draws the same answer from its own dom. parse: now is the clock the \"ago\" is read against; out null = a failure (no groups in the answer). keys: st is the list state (q: the box has words), out what the key did (open = row to open, -1 none; clear = wipe the words; close = leave the search; took false = the key is not the list's). esc is one rule in every app: in the box, a first esc clears the words, with none it closes; from the list it goes back to the box. ctrl+k and cmd+k both open the search.",
  "now": "2026-12-23T12:00:00Z",
  "parse": [
   {
@@ -500,7 +500,8 @@
     "n": 3,
     "at": -1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "ArrowDown",
    "now": 0,
@@ -510,7 +511,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -519,7 +522,8 @@
     "n": 3,
     "at": -1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "ArrowUp",
    "now": 0,
@@ -529,7 +533,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -538,7 +544,8 @@
     "n": 3,
     "at": 2,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "ArrowDown",
    "now": 0,
@@ -548,7 +555,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -557,7 +566,8 @@
     "n": 3,
     "at": 0,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "ArrowUp",
    "now": 0,
@@ -567,7 +577,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -576,7 +588,8 @@
     "n": 0,
     "at": -1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "ArrowDown",
    "now": 0,
@@ -586,7 +599,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -595,7 +610,8 @@
     "n": 3,
     "at": 1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "j",
    "now": 0,
@@ -605,7 +621,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": false
+    "took": false,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -614,7 +632,8 @@
     "n": 3,
     "at": -1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Enter",
    "now": 0,
@@ -624,7 +643,9 @@
     "field": true,
     "open": 0,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -633,7 +654,8 @@
     "n": 3,
     "at": 2,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Enter",
    "now": 0,
@@ -643,7 +665,9 @@
     "field": true,
     "open": 2,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -652,7 +676,8 @@
     "n": 0,
     "at": -1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Enter",
    "now": 0,
@@ -662,7 +687,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -671,7 +698,8 @@
     "n": 3,
     "at": 1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Enter",
    "now": 0,
@@ -681,7 +709,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -690,7 +720,8 @@
     "n": 3,
     "at": 1,
     "field": true,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Tab",
    "now": 0,
@@ -700,7 +731,9 @@
     "field": false,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -709,7 +742,8 @@
     "n": 3,
     "at": 0,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "j",
    "now": 0,
@@ -719,7 +753,9 @@
     "field": false,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -728,7 +764,8 @@
     "n": 3,
     "at": 0,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "k",
    "now": 0,
@@ -738,7 +775,9 @@
     "field": false,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -747,7 +786,8 @@
     "n": 5,
     "at": 1,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "G",
    "now": 0,
@@ -757,7 +797,9 @@
     "field": false,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -766,7 +808,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "g",
    "now": 5000,
@@ -776,7 +819,9 @@
     "field": false,
     "open": -1,
     "armedG": 5000,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -785,7 +830,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 5000
+    "armedG": 5000,
+    "q": false
    },
    "key": "g",
    "now": 5800,
@@ -795,7 +841,9 @@
     "field": false,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -804,7 +852,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 5000
+    "armedG": 5000,
+    "q": false
    },
    "key": "g",
    "now": 6500,
@@ -814,7 +863,9 @@
     "field": false,
     "open": -1,
     "armedG": 6500,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -823,7 +874,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "/",
    "now": 0,
@@ -833,7 +885,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -842,7 +896,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "i",
    "now": 0,
@@ -852,7 +907,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -861,7 +918,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Tab",
    "now": 0,
@@ -871,7 +929,9 @@
     "field": true,
     "open": -1,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -880,7 +940,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "Enter",
    "now": 0,
@@ -890,7 +951,75 @@
     "field": false,
     "open": 3,
     "armedG": 0,
-    "took": true
+    "took": true,
+    "clear": false,
+    "close": false
+   }
+  },
+  {
+   "name": "esc in the box with words clears them and stays",
+   "st": {
+    "n": 3,
+    "at": 1,
+    "field": true,
+    "armedG": 0,
+    "q": true
+   },
+   "key": "Escape",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true,
+    "clear": true,
+    "close": false
+   }
+  },
+  {
+   "name": "esc in an empty box closes",
+   "st": {
+    "n": 3,
+    "at": 1,
+    "field": true,
+    "armedG": 0,
+    "q": false
+   },
+   "key": "Escape",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true,
+    "clear": false,
+    "close": true
+   }
+  },
+  {
+   "name": "esc in the list goes back to the box, words kept",
+   "st": {
+    "n": 3,
+    "at": 1,
+    "field": false,
+    "armedG": 0,
+    "q": true
+   },
+   "key": "Escape",
+   "now": 0,
+   "repeat": false,
+   "out": {
+    "at": 1,
+    "field": true,
+    "open": -1,
+    "armedG": 0,
+    "took": true,
+    "clear": false,
+    "close": false
    }
   },
   {
@@ -899,7 +1028,8 @@
     "n": 5,
     "at": 3,
     "field": false,
-    "armedG": 0
+    "armedG": 0,
+    "q": false
    },
    "key": "x",
    "now": 0,
@@ -909,7 +1039,9 @@
     "field": false,
     "open": -1,
     "armedG": 0,
-    "took": false
+    "took": false,
+    "clear": false,
+    "close": false
    }
   }
  ]

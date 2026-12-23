@@ -109,11 +109,9 @@ try {
   await p.keyboard.type('amy')
   await p.waitForSelector('.hs-os .hs-fl-row', { timeout: 8000 })
   await p.keyboard.press('Tab')
-  await p.keyboard.press('j')
-  await p.keyboard.press('j')
-  await p.keyboard.press('j')
+  for (let i = 0; i < 4; i++) await p.keyboard.press('j')
   const [tab2] = await Promise.all([c.waitForEvent('page', { timeout: 8000 }), p.keyboard.press('Enter')])
-  check(tab2.url().startsWith('https://heatsync.org/search/emotes/abc123'), `c. tab, j j j, enter opens the fourth row, the emote's page (${tab2.url()})`)
+  check(tab2.url().startsWith('https://heatsync.org/search/emotes/abc123'), `c. tab, j four times, enter opens the fourth row, the emote's page (${tab2.url()})`)
   await tab2.close()
 
   // d. a failed ask says so; esc closes

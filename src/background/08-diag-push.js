@@ -159,6 +159,8 @@ async function initialize() {
       emoteInventory = stored.emote_inventory
       log(' ✓ Warm cache:', emoteInventory.length, 'inventory emotes from storage')
     }
+    // signed out on the site while this was off: the account's copy goes before anything draws or asks again
+    await checkSignOutWhileOff()
     if (Array.isArray(stored.blocked_emotes)) {
       blockedEmotes = new Set(stored.blocked_emotes)
       log(' ✓ Warm cache:', blockedEmotes.size, 'blocked emotes from storage')

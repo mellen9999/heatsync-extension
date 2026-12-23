@@ -6,6 +6,11 @@
 browser.cookies.onChanged.addListener((changeInfo) => {
   try {
     const c = changeInfo.cookie
+    // the site's sign-out marker: noted, so the next start knows this sign-out was already heard
+    if (c.name === 'hs_out' && c.domain.includes('heatsync.org')) {
+      if (!changeInfo.removed) browser.storage.local.set({ [HS_OUT_SEEN]: c.value }).catch(() => {})
+      return
+    }
     if (c.name !== 'auth' || !c.domain.includes('heatsync.org')) return
 
     // changeInfo.removed fires both for actual deletion AND for overwrite
@@ -22,34 +27,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
       pingIgnoresSignedOut()
       browser.storage.session?.remove?.('hs_acct_read_at') // the next account's values are read in full
-      authToken = null
-      if (chosen) emoteInventory = []
-      blockedEmotes = new Set()
-      followedUsers = []
-      viewerShowSexual = false
-      viewerShowGore = false
-      viewerShowWeapon = false
-      viewerShowDrug = false
-      viewerShowHate = false
-      cwAccount = null
-      browser.storage.local
-        .remove([
-          ...(chosen ? ['emote_inventory', 'emote_favorites', 'emote_favorites_unsent', 'emote_favorites_owner'] : []),
-          'blocked_emotes',
-          'auth_token_encrypted',
-          'auth_token',
-          'user_info',
-          'viewer_show_sexual',
-          'viewer_show_gore',
-          'viewer_show_weapon',
-          'viewer_show_drug',
-          'viewer_show_hate',
-          ...accountCacheKeys(),
-        ])
-        .catch((err) => log(' storage remove failed:', err?.message))
-      // the account's emotes go with the sign-in; this device's list stays, and is all that is left
-      if (chosen) elRebuild([]).catch((err) => log(' device list rebuild failed:', err?.message))
-      broadcastToTabs({ type: 'auth_changed', loggedIn: false })
+      forgetAccount(chosen)
     } else {
       log(' Auth cookie set — logging in')
       authToken = c.value
@@ -75,6 +53,58 @@ browser.cookies.onChanged.addListener((changeInfo) => {
     log(' cookies.onChanged error:', err?.message)
   }
 })
+// The login is gone from this device: the token and what hangs off it. `chosen` (a sign-out you pressed) also forgets the
+// account's emotes, so the next person on this computer is never offered them; a lapse keeps them, and the list stays drawn.
+function forgetAccount(chosen) {
+  authToken = null
+  if (chosen) emoteInventory = []
+  blockedEmotes = new Set()
+  followedUsers = []
+  viewerShowSexual = false
+  viewerShowGore = false
+  viewerShowWeapon = false
+  viewerShowDrug = false
+  viewerShowHate = false
+  cwAccount = null
+  browser.storage.local
+    .remove([
+      ...(chosen ? ['emote_inventory', 'emote_favorites', 'emote_favorites_unsent', 'emote_favorites_owner'] : []),
+      'blocked_emotes',
+      'auth_token_encrypted',
+      'auth_token',
+      'user_info',
+      'viewer_show_sexual',
+      'viewer_show_gore',
+      'viewer_show_weapon',
+      'viewer_show_drug',
+      'viewer_show_hate',
+      ...accountCacheKeys(),
+    ])
+    .catch((err) => log(' storage remove failed:', err?.message))
+  // the account's emotes go with the sign-in; this device's list stays, and is all that is left
+  if (chosen) elRebuild([]).catch((err) => log(' device list rebuild failed:', err?.message))
+  broadcastToTabs({ type: 'auth_changed', loggedIn: false })
+}
+
+// A sign-out made while the extension was off leaves no cookie event to hear. The site's sign-out leaves `hs_out` (the
+// time, nothing else); a marker this device has not seen is a sign-out that happened while off, and is treated as one.
+// A lapse leaves no marker, so it keeps the list. The first marker ever met is only noted: nothing says when it was.
+const HS_OUT_SEEN = 'hs_out_seen'
+async function checkSignOutWhileOff() {
+  try {
+    const marker = (await browser.cookies.get({ url: 'https://heatsync.org', name: 'hs_out' }))?.value
+    if (!marker) return
+    const seen = (await browser.storage.local.get(HS_OUT_SEEN))[HS_OUT_SEEN]
+    if (seen === marker) return
+    await browser.storage.local.set({ [HS_OUT_SEEN]: marker })
+    if (seen === undefined) return
+    log(' Signed out while the extension was off — forgetting the account')
+    browser.storage.session?.remove?.('hs_acct_read_at')
+    forgetAccount(true)
+  } catch (err) {
+    log(' sign-out check failed:', err?.message)
+  }
+}
 const API_URL = 'https://heatsync.org' // Production
 const WS_URL = 'wss://heatsync.org' // Production WebSocket
 

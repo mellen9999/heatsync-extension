@@ -341,23 +341,11 @@
     .hs-mc-dm-inline.hs-whisper-failed { text-decoration: line-through; }
     .hs-mc-dm-inline.hs-whisper-failed .hs-cmd-mark { text-decoration: none; }
     .hs-whisper-msg.hs-whisper-in { border-left: 3px solid var(--hs-reply); }
+    /* the whispers tab's arrow: the solid U+25BA pointer, bold, one line tall (the thin → needed a 24px box to read) */
     .hs-whisper-arrow {
-      font-family: monospace;
-      font-size: 24px;
       font-weight: 700;
-      /* The box is pinned to the row's own line-height (a taller glyph box grew
-         the line by 1px, and uniform row height is the point of the density
-         grid) and middle-aligned, so it centres on the text's x-height. The arrow
-         ink sits low inside its own box (measured: 10.6-16.6 of 18px), so the
-         glyph is lifted by 0.19em to land its centre on the box centre. */
-      display: inline-block;
-      height: 18px;
-      line-height: 18px;
-      text-align: center;
-      overflow: visible;
-      vertical-align: middle;
-      position: relative;
-      top: -0.19em;
+      font-size: 1.15em;
+      line-height: 1;
       margin: 0 3px;
     }
     .hs-whisper-you {

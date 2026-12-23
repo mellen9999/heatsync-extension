@@ -764,7 +764,7 @@ async function sendWhisperMessage(key, text, opts = {}) {
   // own message off the whispers tab is an inline row — mirror the incoming
   // path's else-branch. Without this a /r from a channel tab
   // stored the message silently and the user couldn't tell anything sent.
-  // outgoing:true flips the render to "→ recipient" (see main.js inline-dm).
+  // outgoing:true flips the render to "► recipient" (see main.js inline-dm).
   // force: shown whatever the inline-dm switch says. A whisper that comes in is forced the same way: there is no
   // popup and no switch, the row is how one is shown.
   /** @type {Record<string, any>|null} */
@@ -1028,7 +1028,7 @@ function renderWhispersTab() {
     }
 
     // Self side is a plain "you" token (matches the inline-dm row) — in a mixed
-    // inbox "you → tidolar" / "tidolar → you" reads direction instantly, and the
+    // inbox "you ► tidolar" / "tidolar ► you" reads direction instantly, and the
     // white/cyan border + arrow reinforce it. The OTHER party keeps their
     // painted, clickable link.
     const themUid = target?.userId || ''
@@ -1075,7 +1075,7 @@ function renderWhispersTab() {
     // replying to an older conversation retargets lastWhisperKey to it.
     const replyBtn = `<button class="hs-mc-reply-btn hs-whisper-reply" data-wkey="${escapeHtml(m.key)}" title="${escapeHtml(t('mc_misc_reply_to', [them]))}">↩︎</button>`
     const dirColor = m.self ? 'var(--hs-brand)' : 'var(--hs-reply)'
-    const arrow = `<span class="hs-whisper-arrow" style="color:${dirColor}">→</span>`
+    const arrow = `<span class="hs-whisper-arrow" style="color:${dirColor}">\u25BA</span>`
     div.innerHTML = `${tsHtml}<span style="color:${wmark.color};font-size:13px;font-weight:700">${wmark.label}</span> ${senderLink}${arrow}${recipientLink}: ${whisperBody}${statusHtml}${replyBtn}`
     frag.appendChild(div)
   }

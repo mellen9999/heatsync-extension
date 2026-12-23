@@ -20,3 +20,11 @@ test('the arrow still says which way it went', () => {
   expect(row).toContain('hs-whisper-dir')
   expect(row).toContain('m.outgoing ? `${youTok} ${arrow} ${them}` : `${them} ${arrow} ${youTok}`')
 })
+
+test('the whispers tab draws the same big solid arrow, bold, never the thin one', () => {
+  const tab = readFileSync(new URL('../src/multichat/whispers.js', import.meta.url), 'utf8')
+  expect(tab).toContain('hs-whisper-arrow" style="color:${dirColor}">\\u25BA</span>')
+  expect(tab).not.toContain('>→</span>')
+  const css = readFileSync(new URL('../src/multichat/styles/02-tab-bar.css', import.meta.url), 'utf8')
+  expect(css).toMatch(/\.hs-whisper-arrow \{\s*font-weight: 700;/)
+})

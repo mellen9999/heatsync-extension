@@ -10,6 +10,7 @@ import { beforeEach, describe, expect, setSystemTime, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { bgSource } from './bg-src.js'
+import { stripWireMarks } from '../src/lib/emote-ticket.js'
 import { CW_LIB } from './helpers/ticket-lib.js'
 
 const SRC = bgSource()
@@ -25,16 +26,20 @@ const ROOM_URL = 'https://cdn.7tv.app/emote/01F9QA364G000FDKMANSA0PZ5D/1x.webp'
 function bg() {
   const sent = []
   const buf = []
+  const kbuf = []
   const make = new Function(
     'API_URL',
     'BG_IRC',
     'bgIrcBroadcast',
     'bgIrcPersistChannel',
     'bgIrcSafeChannel',
+    'BG_KICK',
+    'bgKickPersistChannel',
+    'stripWireMarks',
     `const bgPicksHeld = new Map(); const BG_PICKS_HELD_MAX = 300
 const bgPendingPicks = new Map(); const BG_PENDING_MAX = 200; const BG_PENDING_TTL_MS = 30000
-${CW_LIB}\n${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptPicks')}\n${fn('bgPendingTextKey')}\n${fn('bgPendingKeysOf')}\n${fn('bgPendingPickFor')}\n${fn('bgIrcHeldPick')}\n${fn('bgIrcPendingPick')}\n${fn('bgIrcLivePick')}
-return { bgIrcLivePick, bgIrcHeldPick, bgPendingTextKey, bgPendingPicks }`,
+${CW_LIB}\n${fn('absUrl')}\n${fn('bgIrcHistoryRefs')}\n${fn('bgIrcAdoptPicks')}\n${fn('bgPendingTextKey')}\n${fn('bgPendingKeysOf')}\n${fn('bgPendingPickFor')}\n${fn('bgIrcHeldPick')}\n${fn('bgIrcPendingPick')}\n${fn('bgIrcLivePick')}\n${fn('bgKickPendingPick')}\n${fn('bgKickBornWithPick')}
+return { bgIrcLivePick, bgIrcHeldPick, bgKickBornWithPick, bgPendingTextKey, bgPendingPicks }`,
   )
   const api = make(
     'https://heatsync.org',
@@ -45,8 +50,11 @@ return { bgIrcLivePick, bgIrcHeldPick, bgPendingTextKey, bgPendingPicks }`,
       String(c)
         .toLowerCase()
         .replace(/[^a-z0-9_]/g, ''),
+    { channels: new Map([['kickchan', { getAll: () => kbuf }]]) },
+    () => {},
+    stripWireMarks,
   )
-  return { ...api, sent, buf }
+  return { ...api, sent, buf, kbuf }
 }
 
 const frame = (text, over = {}) => ({
@@ -138,7 +146,7 @@ test('junk frames hold nothing: no login, no hash, a bad hash, a pick of nothing
   r.bgIrcLivePick(frame('x', { th: '' }))
   r.bgIrcLivePick(frame('x', { th: 'a'.repeat(40) }))
   r.bgIrcLivePick(frame('x', { refs: [1] }))
-  r.bgIrcLivePick(frame('x', { platform: 'kick' }))
+  r.bgIrcLivePick(frame('x', { platform: 'youtube' }))
   expect(r.bgPendingPicks.size).toBe(0)
 })
 
@@ -180,6 +188,60 @@ describe('the sender files it before the write', () => {
 
   test('every twitch write in the composer is preceded by it', () => {
     const calls = (re) => [...INPUT.matchAll(re)].length
-    expect(calls(/hsPendingRefsSend\(/g)).toBe(calls(/(?<!function )sendIrcMessage\(/g))
+    // every twitch write and every kick write has its filing ahead (the third filing is the second twitch door's)
+    expect(calls(/hsPendingRefsSend\(/g)).toBe(calls(/(?<!function )sendIrcMessage\(/g) + calls(/(?<!function )sendKickMessage\(/g))
+  })
+})
+
+describe('a kick line: the same, in the kick ring', () => {
+  const kframe = (text, over = {}) => frame(text, { platform: 'kick', channel: 'kickchan', ...over })
+  const kdata = (text, over = {}) => ({ id: 'k1', channel: 'kickchan', username: 'Zed', content: text, ...over })
+
+  test('the pick first: the relayed line is born with it', () => {
+    const r = bg()
+    r.bgIrcLivePick(kframe('hi YEPPERS'))
+    const d = kdata('hi YEPPERS')
+    r.bgKickBornWithPick(d)
+    expect(d.hsEmotes.YEPPERS.url).toBe(XMAS_URL)
+  })
+
+  test('a twitch pick is not a kick pick, and another sender, text or room takes none of it', () => {
+    const r = bg()
+    r.bgIrcLivePick(kframe('hi YEPPERS'))
+    for (const other of [kdata('hi YEPPERS', { username: 'ann' }), kdata('hi YEPPERS!'), kdata('hi YEPPERS', { channel: 'other' })]) {
+      r.bgKickBornWithPick(other)
+      expect(other.hsEmotes).toBeUndefined()
+    }
+    const t = line('hi YEPPERS', { channel: 'kickchan' })
+    r.bgIrcHeldPick(t)
+    expect(t.hsEmotes).toBeUndefined()
+  })
+
+  test('the line first: the held kick copy takes the pick and the open chats are told by id', () => {
+    const r = bg()
+    const m = { id: 'k1', user: 'Zed', text: 'hi YEPPERS', time: Date.now(), hsEmotes: { YEPPERS: { url: ROOM_URL, provider: '7tv' } } }
+    r.kbuf.push(m)
+    r.bgIrcLivePick(kframe('hi YEPPERS'))
+    expect(m.hsEmotes.YEPPERS.url).toBe(XMAS_URL)
+    expect(r.sent).toEqual([{ type: 'bg_irc_pick', channel: 'kickchan', id: 'k1', hsEmotes: m.hsEmotes }])
+  })
+
+  test('a kick room name keeps its hyphen, a bad one holds nothing', () => {
+    const r = bg()
+    r.bgIrcLivePick(kframe('hi YEPPERS', { channel: 'kick-chan' }))
+    const d = kdata('hi YEPPERS', { channel: 'kick-chan' })
+    r.bgKickBornWithPick(d)
+    expect(d.hsEmotes.YEPPERS.url).toBe(XMAS_URL)
+  })
+
+  test('the sender files it as kick: platform on the frame, the wire text, the slug', () => {
+    const sent = []
+    const { hsPendingRefsSend } = new Function(
+      'safeSendMessage',
+      'lawStored',
+      `${fn('hsPendingRefsSend', readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'hs-origins.js'), 'utf8'))}\nreturn { hsPendingRefsSend }`,
+    )((m) => sent.push(m), (r) => r)
+    hsPendingRefsSend('hi YEPPERS', 'Kick-Chan', { YEPPERS: { p: '7tv', id: XMAS } }, 'kick')
+    expect(sent[0].data).toEqual({ type: 'chat:pending_refs', text: 'hi YEPPERS', channel: 'kick-chan', platform: 'kick', refs: { YEPPERS: { p: '7tv', id: XMAS } } })
   })
 })

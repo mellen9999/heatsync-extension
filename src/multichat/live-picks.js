@@ -25,14 +25,18 @@ function livePickAdopt(m, hs) {
 /** one `bg_irc_pick` {channel, id, hsEmotes} */
 function hsLivePick(msg) {
   if (!msg?.id || !msg.hsEmotes || typeof msg.hsEmotes !== 'object') return
-  const rows = irc?.getMessages ? irc.getMessages(String(msg.channel || '').toLowerCase()) : null
-  if (!rows) return
-  for (const m of rows) {
-    if (!m || m.id !== msg.id) continue
-    if (livePickAdopt(m, msg.hsEmotes)) {
-      m._renderedHtml = null
-      if (typeof queueImmediateReprocess === 'function') queueImmediateReprocess()
+  const ch = String(msg.channel || '').toLowerCase()
+  // twitch's rows, then kick's (a kick line's pick is told the same way)
+  for (const src of [typeof irc !== 'undefined' ? irc : null, typeof kickChat !== 'undefined' ? kickChat : null]) {
+    const rows = src?.getMessages ? src.getMessages(ch) : null
+    if (!rows) continue
+    for (const m of rows) {
+      if (!m || m.id !== msg.id) continue
+      if (livePickAdopt(m, msg.hsEmotes)) {
+        m._renderedHtml = null
+        if (typeof queueImmediateReprocess === 'function') queueImmediateReprocess()
+      }
+      return
     }
-    return
   }
 }

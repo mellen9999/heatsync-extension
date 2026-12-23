@@ -9136,6 +9136,7 @@ async function sendMessage(retry) {
     // Kick-native emotes need their [emote:id:name] wire form — see
     // the law's kick wire. Only the kick leg gets rewritten; twitchText/ytText
     // below still carry the bare words.
+    hsPendingRefsSend(kickWire, slug, shipped.refs, 'kick')
     const kickPromise = sendKickMessage(slug, kickWire, kickReply, _sendId, restText)
     const twitchPromise = sendToTwitch
       ? getTwitchAuthTokenAsync().then(async ({ token: tok, username: twitchNick }) => {
@@ -9388,6 +9389,7 @@ function sendRestLegs(
         .catch(() => failed(l, 'send_failed'))
     } else if (l.platform === 'kick') {
       const wire = ticketedWire(shipped.legWire?.[`kick:${l.channel}`] ?? shipped.wire.kick ?? restText, ticket, 'kick')
+      hsPendingRefsSend(wire, l.channel, shipped.refs, 'kick')
       sendKickMessage(l.channel, wire, null, sendId, restText)
         .then((r) => r === true || failed(l, r))
         .catch(() => failed(l, 'send_failed'))

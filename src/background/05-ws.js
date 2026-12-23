@@ -2434,6 +2434,9 @@ function handleWSMessage(msg) {
       case 'kick-chat-message':
         // Tee into BG buffer first so reload-history is instant
         try {
+          bgKickBornWithPick(msg.data)
+        } catch {}
+        try {
           bgKickIngest(msg.data)
         } catch {}
         _kickSrcBump(_kickSrcStats.relay, (msg.data?.channel || '').toLowerCase(), msg.data?.id)

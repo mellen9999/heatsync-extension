@@ -1173,8 +1173,10 @@ function bgIrcHeldPick(msg) {
 // One `chat:refs` {platform, channel, messageId, refs}: the row in the ring takes the pick, the open chats are
 // told (they redraw that one row), and a line that has not come yet is born with it.
 function bgIrcLivePick(msg) {
-  if (!msg || msg.platform !== 'twitch') return
-  if (typeof msg.messageId !== 'string' || !msg.messageId) return bgIrcPendingPick(msg)
+  if (!msg || (msg.platform !== 'twitch' && msg.platform !== 'kick')) return
+  if (typeof msg.messageId !== 'string' || !msg.messageId)
+    return msg.platform === 'kick' ? bgKickPendingPick(msg) : bgIrcPendingPick(msg)
+  if (msg.platform !== 'twitch') return
   const ch = bgIrcSafeChannel(msg.channel)
   const hs = ch && bgIrcHistoryRefs(msg.refs)
   if (!hs) return

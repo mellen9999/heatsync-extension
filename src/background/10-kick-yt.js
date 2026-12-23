@@ -319,6 +319,42 @@ function bgKickIngest(data) {
   bgKickPersistChannel(ch)
 }
 
+// A pick told ahead of a kick line (`chat:refs` with no message id yet, 09-irc.js bgIrcLivePick): held in the same
+// pending cache as twitch's under a "k:" room, keyed by room + the sender's kick login + the hash of the exact wire
+// text. A copy of the line already in the ring takes it and the open chats redraw that row; a line that has not come
+// is born with it (bgKickBornWithPick).
+function bgKickPendingPick(msg) {
+  const ch = typeof msg.channel === 'string' ? msg.channel.toLowerCase().slice(0, 64) : ''
+  const user = typeof msg.user === 'string' ? msg.user.toLowerCase() : ''
+  const th = typeof msg.th === 'string' && msg.th.length <= 24 ? msg.th : ''
+  const hs = ch && user && th && bgIrcHistoryRefs(msg.refs)
+  if (!hs) return
+  const key = `k:${ch}:${user}:${th}`
+  bgPendingPicks.delete(key)
+  while (bgPendingPicks.size >= BG_PENDING_MAX) bgPendingPicks.delete(bgPendingPicks.keys().next().value)
+  bgPendingPicks.set(key, { hs, exp: Date.now() + BG_PENDING_TTL_MS })
+  const buf = BG_KICK.channels.get(ch)
+  if (!buf) return
+  const now = Date.now()
+  for (const m of buf.getAll()) {
+    if (!m || !m.id || String(m.user || '').toLowerCase() !== user || now - (m.time || 0) > BG_PENDING_TTL_MS) continue
+    if (!bgPendingKeysOf(m.text).includes(th)) continue
+    if (bgIrcAdoptPicks(m, hs)) bgKickPersistChannel(ch)
+    bgIrcBroadcast({ type: 'bg_irc_pick', channel: ch, id: m.id, hsEmotes: hs })
+    break
+  }
+}
+
+// a kick line arriving now (the relay's or the tap's payload) is born with the pick its sender told the room first
+function bgKickBornWithPick(data) {
+  if (!data?.channel || !bgPendingPicks.size) return
+  const ch = String(data.channel).toLowerCase()
+  const user = String(data.username || data.user || '')
+  const raw = data.content || data.message || data.text || ''
+  const hs = bgPendingPickFor(`k:${ch}`, user, raw) || bgPendingPickFor(`k:${ch}`, user, stripWireMarks(raw).text)
+  if (hs) bgIrcAdoptPicks(data, hs)
+}
+
 // chat_archive postgres pull for Kick — heatsync persists every Kick msg
 // permanently. /api/archive/search returns up to 100 newest msgs DESC, with
 // cursor for older pages. Used to seed the BG buffer beyond the 200-msg ring.
@@ -1886,6 +1922,9 @@ function _kpHandleChatEvent(d) {
   // Tee into the BG buffer — for tap-only channels this is the ONLY live
   // source, so without it bg_kick_history serves the SW-boot-age snapshot.
   // bgKickIngest dedups by id, so relay+tap doubles don't double-buffer.
+  try {
+    bgKickBornWithPick(payload)
+  } catch {}
   try {
     bgKickIngest(payload)
   } catch {}

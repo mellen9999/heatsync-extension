@@ -1,7 +1,7 @@
 // Whispers — unified chronological timeline of all whispers + DMs
 
 const whisperTimeline = [] // { user, text, color, time, self, platform, key, status?, id? }
-const whisperUsers = new Map() // key → { platform, userId, displayName, color }
+const whisperUsers = new Map() // key → { platform, userId, displayName, color, login? }
 const WHISPER_USERS_MAX = 200
 const WHISPER_TIMELINE_MAX_READ = 500 // hard cap on READ messages
 const WHISPER_TIMELINE_MAX_UNREAD = 500 // hard cap on UNREAD messages
@@ -281,10 +281,13 @@ function handleIncomingWhisper(msg) {
     userId: msg.userId,
     displayName: msg.user,
     color: msg.color,
+    login: msg.login || '',
   })
 
   whisperTimeline.push({
     user: msg.user,
+    // the sender's login, the key chat's colour cache is read by; rows saved before this carry none
+    login: msg.login || '',
     text: msg.text,
     color: msg.color,
     time: msg.time,
@@ -309,6 +312,7 @@ function handleIncomingWhisper(msg) {
       {
         type: 'inline-dm',
         user: msg.user,
+        login: msg.login || '',
         userId: msg.userId,
         text: msg.text,
         color: msg.color,
@@ -328,6 +332,7 @@ function handleIncomingWhisper(msg) {
 function handleServerWhisperPush(data) {
   handleIncomingWhisper({
     user: data.from_display_name || data.from_twitch_login || 'unknown',
+    login: String(data.from_twitch_login || '').toLowerCase(),
     userId: data.from_twitch_id,
     text: data.content,
     color: data.from_color || '',
@@ -1007,7 +1012,13 @@ function renderWhispersTab() {
     const them = target?.displayName || m.user || m.key
     if (m.platform === 'twitch' && !m.self && !m.userId && target?.userId) m.userId = String(target.userId)
     const theirColor = (target ? target.color : m.color) ? sanitizeColor(target ? target.color : m.color) : undefined
-    const theirUsername = (target?.displayName || m.user || '').toLowerCase()
+    // a twitch sender is found by login (what chat's colour cache and the profile link are keyed by); rows saved before the login was kept fall back to the name
+    const theirUsername = (
+      (m.platform === 'twitch' && (target?.login || m.login)) ||
+      target?.displayName ||
+      m.user ||
+      ''
+    ).toLowerCase()
 
     // Build username links with hs-mc-user class for tooltip + click.
     // Paint the name with the user's 7TV cosmetic when known (Twitch only —

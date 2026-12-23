@@ -469,9 +469,12 @@ function parseIrcLine(raw, channel) {
     // WHISPER: @tags :user!user@user.tmi.twitch.tv WHISPER yourname :message
     const whisper = raw.match(/WHISPER \S+ :(.+)$/)
     if (whisper) {
+      // the login is what chat's colour cache is keyed by; the display name can differ from it
+      const from = raw.match(/ :([^!@ ]+)!/)
       return {
         type: 'whisper',
         user: tags['display-name'] || 'anonymous',
+        login: from ? from[1].toLowerCase() : '',
         userId: tags['user-id'],
         text: flatStr(whisper[1]),
         color: tags.color ? sanitizeColor(tags.color) : '',

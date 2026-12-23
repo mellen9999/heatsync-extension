@@ -289,7 +289,7 @@ function buildMessageDiv(m, tabId) {
       userId: m.userId,
       platform: m.platform,
       colour: hsWhisperColour(m.color),
-      login: String(m.user || '').toLowerCase(),
+      login: m.login || String(m.user || '').toLowerCase(),
     })
     // "name ► you:" coming in, "you ► name:" going out, a whisper or a dm alike. m.user is the OTHER party in both
     // directions. The arrow is the solid U+25BA pointer, bold in the label colour; the name stays as drawn, the body is cyan.

@@ -138,6 +138,9 @@ describe('every chip the box draws goes through it', () => {
       'blockedEmoteNames',
       'markInputEmoteBlocked',
       'hsAttachInputEmoteSnap',
+      'lawScopeOf',
+      'activeTabEmotePools',
+      'emoteCache',
       `${fn(EMOTES, 'createInputEmoteImg')}\nreturn createInputEmoteImg`,
     )(
       doc,
@@ -154,6 +157,9 @@ describe('every chip the box draws goes through it', () => {
       new Set(),
       () => {},
       () => {},
+      () => '',
+      () => [],
+      new Map(),
     )
     // the chip is built detached and not yet loaded
     Object.defineProperty(doc.defaultView.HTMLImageElement.prototype, 'complete', {

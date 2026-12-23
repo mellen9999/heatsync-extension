@@ -29,9 +29,9 @@ globalThis[USER_REGEX_GLOBAL] = new Function(`${userRegexSource(ROOT)}\nreturn $
 globalThis[FOLLOW_EVT_GLOBAL] = new Function(`${followEventFiltersSource(ROOT)}\nreturn ${FOLLOW_EVT_GLOBAL}`)()
 
 globalThis[LAW_GLOBAL] = new Function(`${emoteLawSource(ROOT)}\nreturn ${LAW_GLOBAL}`)()
-const { lawReadCtx, lawReadWord, hsMsgRefsMap } = new Function(
+const { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit } = new Function(
   LAW_GLOBAL,
-  `${READ}\nreturn { lawReadCtx, lawReadWord, hsMsgRefsMap }`,
+  `${READ}\nreturn { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit }`,
 )(globalThis[LAW_GLOBAL])
 const ROOMS = readFileSync(join(ROOT, 'src', 'multichat', 'emote-rooms.js'), 'utf8')
 const rooms = new Function(`${ROOMS}\nreturn { channelLeg, channelRoomNames, channelLegPut, channelScanPut }`)()
@@ -53,4 +53,14 @@ const big = new Function(
 const LEGS = readFileSync(join(ROOT, 'src', 'multichat', 'tab-legs.js'), 'utf8')
 const LEG_NAMES = [...LEGS.matchAll(/^(?:async )?function (\w+)|^const (yt\w+|tab\w+) =/gm)].map((m) => m[1] || m[2])
 const tabLegsApi = new Function('hsTabLegs', `${LEGS}\nreturn { ${LEG_NAMES.join(', ')} }`)(globalThis.hsTabLegs)
-Object.assign(globalThis, { ...tabLegsApi, lawReadCtx, lawReadWord, hsMsgRefsMap, _acPicKey, ...rooms, ...big })
+Object.assign(globalThis, {
+  ...tabLegsApi,
+  lawReadCtx,
+  lawReadWord,
+  hsMsgRefsMap,
+  lawScopeOf,
+  lawScopedHit,
+  _acPicKey,
+  ...rooms,
+  ...big,
+})

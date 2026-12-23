@@ -854,7 +854,8 @@ function _fillChunk(el) {
   const key = el.dataset.chunkKey
   const data = _chunkStore.get(key)
   if (!data) return false
-  el.innerHTML = data.map(emoteImgHtml).join('')
+  const pools = activeTabEmotePools()
+  el.innerHTML = data.map((tile) => emoteImgHtml(tile, pools)).join('')
   el.style.minHeight = ''
   el.classList.add('hs-mc-chunk-ready')
   _chunkStore.delete(key)
@@ -1036,7 +1037,7 @@ async function hsMcImportChannelEmotes(btn, channel) {
 // youtube: only its viewers see it), an addon's users-only picture that addon's (7 B F), a heatsync-only
 // picture H, no mark for what everyone sees. a picture the room answers its name with another of is
 // never drawn (lawTileHidden)
-function emoteImgHtml([name, emote]) {
+function emoteImgHtml([name, emote], pools) {
   // Filtered out for this viewer: the same labeled dashed box chat draws, no
   // image — you still see that the emote is in your set, just not what it is.
   const hiddenCat = hsEmoteHiddenForViewer(emote)
@@ -1068,8 +1069,9 @@ function emoteImgHtml([name, emote]) {
   // — it does not move with the emote-size setting, so it asks for the rung the
   // SCREEN needs and nothing else. Same reasoning as getChatResUrl: max-height
   // only shrinks, so a denser file changes the pixels and not the layout.
+  const scope = pools ? lawScopeOf(emote, pools, emoteCache) : emote.scope
   const pickerUrl = hsRungUrl(emote.url, typeof devicePixelRatio === 'number' && devicePixelRatio >= 1.5 ? 2 : 1)
-  return `<span class="${wrapCls}" role="option" aria-selected="false" aria-label="${safeName} · ${escapeHtml(who)}" data-name="${safeName}"${cwAttr}${markAttr}><img src="${escapeHtml(pickerUrl)}" alt="${safeName}" title="${safeName} (${escapeHtml(emote.source)} · ${escapeHtml(who)})" class="hs-mc-picker-emote hs-emote-${escapeHtml(emote.source)}" data-name="${safeName}"${emote.variant ? ` data-variant="${escapeHtml(emote.variant)}"` : ''} data-source="${escapeHtml(emote.source)}"${emote.scope ? ` data-scope="${escapeHtml(emote.scope)}"` : ''} data-state="${escapeHtml(state)}" loading="lazy"></span>`
+  return `<span class="${wrapCls}" role="option" aria-selected="false" aria-label="${safeName} · ${escapeHtml(who)}" data-name="${safeName}"${cwAttr}${markAttr}><img src="${escapeHtml(pickerUrl)}" alt="${safeName}" title="${safeName} (${escapeHtml(emote.source)} · ${escapeHtml(who)})" class="hs-mc-picker-emote hs-emote-${escapeHtml(emote.source)}" data-name="${safeName}"${emote.variant ? ` data-variant="${escapeHtml(emote.variant)}"` : ''} data-source="${escapeHtml(emote.source)}"${scope ? ` data-scope="${escapeHtml(scope)}"` : ''} data-state="${escapeHtml(state)}" loading="lazy"></span>`
 }
 
 /**
@@ -1796,6 +1798,8 @@ function createInputEmoteImg(emoteName) {
   // names, so the page script's [data-emote-hash] passes never take a chip for a chat emote.
   const _resolvedSource = emote.source || detectEmoteSource(emote.url)
   img.dataset.source = _resolvedSource
+  const _sc = lawScopeOf(emote, activeTabEmotePools(), emoteCache)
+  if (_sc) img.dataset.scope = _sc
   hsChipIs(img, emote.url, emote.hash, key)
   // Yours = this very picture (rule 10), not the name: the room's emote under a name you also
   // own read 'owned', and a right-click on its chip removed YOUR copy.
@@ -4381,7 +4385,9 @@ function processEmotes(
     gate: _sGate,
     unesc: unescapeHtml,
   })
-  const _lookup = (name) => {
+  // every copy a row draws (a pick, a saved or past copy) says where its picture sits (lawScopedHit)
+  const _lookup = (name) => lawScopedHit(_lookupWord(name), [_lawCtx.room?.names, lastResort], emoteCache)
+  const _lookupWord = (name) => {
     const hit = lawReadWord(name, _lawCtx, unescapeHtml)
     if (hit) return hit
     // `name` is an HTML-escaped token; the removed/past-ownership stores are keyed by RAW names
@@ -5054,6 +5060,7 @@ export {
   dropEmoteFromAllSenders,
   emoteBlockKey,
   emoteCache,
+  emoteImgHtml,
   emoteIsBlocked,
   ensureHsEmoteIdleObserver,
   getEmoteState,

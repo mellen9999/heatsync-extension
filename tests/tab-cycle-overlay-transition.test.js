@@ -279,6 +279,9 @@ const api = new Function(
   'blockedEmoteNames',
   'getChatResUrl',
   'hsPictureReady',
+  'lawScopeOf',
+  'activeTabEmotePools',
+  'emoteCache',
   `let pendingMessage = ''
    ${parts.join('\n')}
    return { insertCompletionWysiwyg, caretOnActiveCompletion }`,
@@ -304,6 +307,9 @@ const api = new Function(
     'getComputedStyle',
     `${scopeSiteModule(readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')}\nreturn hsPictureReady`,
   )(fakeDocument, () => ({ color: 'rgb(255, 255, 255)' })),
+  () => '',
+  () => [],
+  new Map(),
 )
 
 // ─── scenario ───────────────────────────────────────────────────────────────

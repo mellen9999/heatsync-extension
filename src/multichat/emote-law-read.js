@@ -77,6 +77,77 @@ function lawReadWord(word, ctx, unesc) {
   }
 }
 
+// ── where an emote sits ────────────────────────────────────────────────────────────────────────
+// The hover card words "7tv channel" / "7tv global" from the emote's `scope`, which the set builders
+// stamp on the room's and the globals' entries. A copy of the same picture that came another way (a
+// sender's pick, a saved copy, a composer chip, a picker tile) carries none, and the card fell back to
+// "7tv". The scope of such a copy is the one of the same PICTURE in the room, then in the globals:
+// found by what the picture is (provider + the provider's own id), never by its name or a guess.
+// What neither pool holds stays unscoped: the provider alone.
+
+const SCOPE_POOLS = new WeakMap()
+const SCOPE_PIC_RE = [
+  /(cdn\.7tv\.app|cdn\.betterttv\.net|cdn\.frankerfacez\.com)\/emote\/([^/?#]+)/,
+  /(files\.kick\.com)\/emotes\/(\d+)\//,
+  /(static-cdn\.jtvnw\.net)\/emoticons\/v2\/([^/?#]+)/,
+]
+
+/** a picture across copies, sizes and names: its provider's host + the provider's own id. '' = nothing to compare */
+function lawPicId(e) {
+  const url = e?.url
+  if (typeof url !== 'string' || !url) return ''
+  for (const re of SCOPE_PIC_RE) {
+    const m = re.exec(url)
+    if (m) return `${m[1]}/${m[2]}`
+  }
+  return ''
+}
+
+/** a pool's pictures -> the scope each entry was stamped with. Kept per pool; rebuilt when its size or first entry changes */
+function lawPoolPics(pool) {
+  let first
+  for (const v of pool.values()) {
+    first = v
+    break
+  }
+  const hit = SCOPE_POOLS.get(pool)
+  if (hit && hit.size === pool.size && hit.first === first) return hit.ids
+  const ids = new Map()
+  for (const v of pool.values()) {
+    const id = lawPicId(v)
+    if (id && v.scope && !ids.has(id)) ids.set(id, v.scope)
+  }
+  SCOPE_POOLS.set(pool, { size: pool.size, first, ids })
+  return ids
+}
+
+/**
+ * The scope of an emote: what it carries, else the scope the same picture was stamped with in the room's pool
+ * (the room first: a typed word in a room is the room's), then the globals', else '' (unknown).
+ * @param {object|null|undefined} e
+ * @param {Array<Map|null|undefined>} rooms the room pools the row or tile reads
+ * @param {Map|null|undefined} globals
+ * @returns {'channel'|'global'|'sub'|''}
+ */
+function lawScopeOf(e, rooms, globals) {
+  if (!e) return ''
+  if (e.scope) return e.scope
+  const id = lawPicId(e)
+  if (!id) return ''
+  for (const room of rooms || []) {
+    const sc = room?.size ? lawPoolPics(room).get(id) : undefined
+    if (sc) return sc
+  }
+  return (globals?.size && lawPoolPics(globals).get(id)) || ''
+}
+
+/** a read's answer, its emote carrying the scope of its picture (a copy: the pools' own entries are never touched) */
+function lawScopedHit(hit, rooms, globals) {
+  if (!hit?.e || hit.e.scope) return hit
+  const scope = lawScopeOf(hit.e, rooms, globals)
+  return scope ? { ...hit, e: { ...hit.e, scope } } : hit
+}
+
 function lawHasLiteral(raw, ctx) {
   return !!(
     ctx.refs[raw] ||

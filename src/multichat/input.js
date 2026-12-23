@@ -5465,6 +5465,10 @@ function insertCompletionWysiwyg(match) {
     // the step's own picture, for a right-click on the chip: a reused chip never keeps the last step's
     hsChipIs(img, match.url, match.hash, match._synthOverlay && match.name.slice(0, -1))
     img.dataset.source = match.source || 'unknown'
+    // where this step's picture sits in the tab, for the hover card (never the last step's)
+    delete img.dataset.scope
+    const scope = lawScopeOf(match, activeTabEmotePools(), emoteCache)
+    if (scope) img.dataset.scope = scope
     if (
       match.name &&
       // synth trailing-0 overlays carry "name0" but the block set holds the

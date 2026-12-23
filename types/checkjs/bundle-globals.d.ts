@@ -237,6 +237,7 @@ declare const effectConflict: typeof import('../../src/lib/paint-authoring.js').
 declare const effectNeedsStops: typeof import('../../src/lib/paint-authoring.js').effectNeedsStops
 declare const emoteBlockKey: typeof import('../../src/multichat/emotes.js').emoteBlockKey
 declare const emoteCache: typeof import('../../src/multichat/emotes.js').emoteCache
+declare const emoteImgHtml: typeof import('../../src/multichat/emotes.js').emoteImgHtml
 declare const emoteIsBlocked: typeof import('../../src/multichat/emotes.js').emoteIsBlocked
 declare const emoteNotice: typeof import('../../src/lib/emote-notice.js').emoteNotice
 declare const emoteNoticeId: typeof import('../../src/lib/emote-notice.js').emoteNoticeId

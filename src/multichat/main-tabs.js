@@ -1683,14 +1683,19 @@ function reprocessEmoteTextInPlace() {
   if (!msgsEl) return
   // Snapshot rows ONCE — DOM may mutate across async chunks. Newest first: those are the
   // rows on screen, and they swap in one task; every older chunk lands above the viewport.
-  const rows = [...msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key]')].reverse()
+  // a whisper to you is a row of its own kind (no msg-key, no .hs-mc-text): its words are repainted too
+  const rows = [...msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key], .hs-mc-dm-inline')].reverse()
   if (rows.length === 0) return
 
   const CHUNK = 50
 
   function _processRow(div) {
     if (!div.isConnected) return // removed mid-iteration — skip
-    const span = div.querySelector(':scope > .hs-mc-text')
+    // An inline whisper row keeps its words in .hs-whisper-text and draws them from dmBodyHtml, the call a fresh
+    // draw makes: a sender's set that landed after the row was drawn turns its names into pictures in place, so
+    // a reader scrolled up sees it without the list being rebuilt.
+    const dm = div.classList.contains('hs-mc-dm-inline')
+    const span = div.querySelector(dm ? '.hs-whisper-text' : ':scope > .hs-mc-text')
     const m = div._hsMsg
     if (!span || !m) return
     // The row can hold an older copy of its line than the ring does: a history
@@ -1699,18 +1704,21 @@ function reprocessEmoteTextInPlace() {
     // That memo handed back the text the row was first drawn with, so history
     // drawn before the channel's set landed kept its emote names as text.
     m._renderedHtml = null
-    let html = computeMessageText(m)
+    let html = dm ? dmBodyHtml(m) : computeMessageText(m)
+    if (dm) m._renderedHtml = html
     // a plain line of only pictures draws them big (emote-big.js); the mark follows the line
-    const big = hsBigRowOk(m, div)
+    const big = !dm && hsBigRowOk(m, div)
     if (big) html = computeMessageText(m, true)
-    hsMarkBigRow(div, big)
+    if (!dm) hsMarkBigRow(div, big)
     // No-op when the recompute produced identical HTML — innerHTML assignment
     // recreates every <img> even for byte-identical markup, and a recreated
     // emote paints its alt TEXT for a frame before the image decodes (the
     // "emotes flash to text" jank on every emote-set broadcast).
     if (div._hsAppliedText === html) return
-    span.innerHTML = html
+    // streamer mode shows who and when, never the words: the row keeps what it holds, the memo is fresh for later
+    if (!(dm && streamerHidesWords())) span.innerHTML = html
     div._hsAppliedText = html
+    if (dm) return // no mention index, no heatsync emote states on a whisper row
     if (html.includes('data-source="heatsync"')) reconcileHeatsyncEmoteStates(span)
     // The swap recreated mention anchors — re-index so updateCosmeticsInPlace
     // still finds them (stale refs would silently fail to repaint paints).

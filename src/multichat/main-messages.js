@@ -309,6 +309,10 @@ function buildMessageDiv(m, tabId) {
     // double-anchor bug), reusing the sender path's HS-paint → 7TV → color
     // precedence + twitch-space id-guard rather than the plain fallback.
     if (m._renderedHtml == null) m._renderedHtml = dmBodyHtml(m)
+    // back-ref for reprocessEmoteTextInPlace: a set that lands late repaints the words in place
+    const kept = /** @type {any} */ (div)
+    kept._hsMsg = m
+    kept._hsAppliedText = m._renderedHtml
     // All values already sanitized via escapeHtml/processEmotes — safe innerHTML (existing pattern)
     const failMark = m.failed
       ? ` <span class="hs-cmd-mark hs-cmd-fail">${escapeHtml(`✗${m.error ? ` ${m.error}` : ''}`)}</span>`

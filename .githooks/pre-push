@@ -48,6 +48,36 @@ if [ -d "$site/client/chat" ]; then
   done
 fi
 
+# the other way: site-owned files we copy (scripts/sync-site-copies.sh). ci reads the site's
+# pushed main, so a copy pushed before its site twin is a red main for as long as the gap
+# (12-21, 12-22, 12-23). the site checks most of them nowhere, so landing the site first is
+# always green: a one-way copy that differs from the site's main blocks. a copy the site checks
+# back (its tests/client/ext-*parity*) reddens one side whatever the order, so it only warns.
+# the ref is fetched first — a stale origin/main proved nothing once (10-17).
+if [ -d "$site/client/chat" ]; then
+  if timeout 20 env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE git -C "$site" fetch -q origin main 2>/dev/null; then
+    ahead=""
+    while read -r pair; do
+      src_rel="${pair%%:*}" dst_rel="${pair##*:}"
+      theirs="$(env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE git -C "$site" show "origin/main:$src_rel" 2>/dev/null || echo "<missing>")"
+      [ "$(git show "HEAD:$dst_rel" 2>/dev/null || true)" = "$theirs" ] && continue
+      if grep -qsF "'$src_rel'" "$site"/tests/client/ext-*parity*.test.js; then
+        echo "  !! $dst_rel differs from the site's main $src_rel — the site checks it back, so land both halves back to back"
+      else
+        ahead="$ahead $dst_rel"
+      fi
+    done < <(sed -n '/^for pair in/,/^do$/{s/^[[:space:]]*\([^[:space:]]*:[^[:space:]]*\).*/\1/p}' scripts/sync-site-copies.sh)
+    if [ -n "$ahead" ]; then
+      printf '  %-12sFAIL\n' sitefirst
+      echo "     these site copies differ from the site's pushed main:$ahead"
+      echo "     land the site half first (ext ci reads the site's main), then push this"
+      fail=1
+    fi
+  else
+    echo "  !! could not fetch the site's main — site copies not checked against it"
+  fi
+fi
+
 if [ "$fail" -ne 0 ]; then
   echo "push blocked — fix above (or 'git push --no-verify' to override)."
   exit 1

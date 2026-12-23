@@ -77,7 +77,7 @@ describe('the login rides the transport', () => {
       bumpSeen: () => {},
       renderWhispersTab: () => {},
       whisperSaveDebounced: () => {},
-      injectInlineNotif: (type, m) => injected.push(m),
+      injectInlineNotif: (_type, m) => injected.push(m),
       currentTab: 'live',
     }
     // lastWhisperKey is assigned inside; give it a binding

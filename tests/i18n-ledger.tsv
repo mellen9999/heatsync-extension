@@ -1807,8 +1807,11 @@ mc_tip_row_followers	e8f5555c	3c3edc42
 mc_tip_row_logs	cf02b886	5c3e9ca1
 mc_tip_row_they	d822d4ff	aefef9e4
 mc_tip_row_you	50b8d09c	82746138
+mc_tip_src_bits	f8ba9307	8ca39398
 mc_tip_src_channel	36f28d6a	34f4970f
+mc_tip_src_follower	56cb5de1	42c770d3
 mc_tip_src_global	b10b8bd8	33c10a57
+mc_tip_src_personal	71d8ac93	d5148252
 mc_tip_src_sub	a8021707	564d2b5e
 mc_tip_sub_to_you	4c792072	a4453077
 mc_toast_follow_events_hidden	ce4d5d80	747a2d80

@@ -5252,6 +5252,30 @@
       }
     }
   },
+  "mc_tip_src_follower": {
+    "message": "$SRC$ ผู้ติดตาม",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_bits": {
+    "message": "$SRC$ บิทส์",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_personal": {
+    "message": "$SRC$ ส่วนตัว",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · ลบโดย @$ACTOR$",
     "placeholders": {

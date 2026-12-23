@@ -5252,6 +5252,30 @@
       }
     }
   },
+  "mc_tip_src_follower": {
+    "message": "$SRC$ 팔로워",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_bits": {
+    "message": "$SRC$ 비트",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_personal": {
+    "message": "$SRC$ 개인",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · @$ACTOR$이(가) 제거함",
     "placeholders": {

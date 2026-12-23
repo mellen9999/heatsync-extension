@@ -324,7 +324,7 @@ function hsTtModsOf(el) {
 
 /**
  * What an emote's hover label says about where it really comes from: its provider, and its scope ("7tv
- * channel") when the emote carries one (data-scope, stamped where the global and channel sets are built;
+ * channel", "twitch follower", "7tv personal") when the emote carries one (data-scope, stamped where the global and channel sets are built;
  * shared/emote-source-label.ts decides which). The scope word is translated, the provider's name is not.
  * An emote in a heatsync inventory with no other origin on record is heatsync's own. '' words = unknown.
  * @returns {{provider: string, words: string}}
@@ -334,14 +334,7 @@ function hsTipSourceWords(source, scope, url, fromInv) {
   const provider = named.provider || (fromInv ? 'heatsync' : '')
   if (!provider) return { provider: '', words: '' }
   const sc = named.provider ? named.scope : ''
-  const words =
-    sc === 'global'
-      ? t('mc_tip_src_global', [provider])
-      : sc === 'channel'
-        ? t('mc_tip_src_channel', [provider])
-        : sc === 'sub'
-          ? t('mc_tip_src_sub', [provider])
-          : provider
+  const words = sc ? t(`mc_tip_src_${sc}`, [provider]) : provider
   return { provider, words }
 }
 

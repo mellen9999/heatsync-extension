@@ -3440,12 +3440,17 @@ function _buildChannelEmoteCache(ch, emotes, platform) {
     if (
       e.source === 'twitch' &&
       (e.tier || e.emote_type === 'subscriptions' || e.emote_type === 'follower' || e.emote_type === 'bitstier')
-    )
+    ) {
+      lawNoteTier(e) // out of the pool, but a row's copy of it still says which tier
       continue
+    }
     // Same gating for Kick: subscribers_only emotes can't be sent/rendered by
     // non-subs, so they're excluded from the usable pool exactly like
     // tier-gated Twitch emotes above (no per-viewer sub-status to check here).
-    if (e.source === 'kick' && e.subscribersOnly) continue
+    if (e.source === 'kick' && e.subscribersOnly) {
+      lawNoteTier(e)
+      continue
+    }
     const source = e.source || detectEmoteSource(e.url, '7tv')
     const state = inventoryEmotes.has(e.name) ? 'owned' : 'channel'
     _hsRegisterOversize(e)
@@ -3458,8 +3463,8 @@ function _buildChannelEmoteCache(ch, emotes, platform) {
       url: e.url,
       source,
       state,
-      // the pool it came out of: the hover card words "7tv channel" only for what a room's own list holds
-      scope: 'channel',
+      // the pool it came out of: the hover card words "7tv channel" for what a room's own list holds, "kick global" for kick's own global set
+      scope: e.scope === 'global' ? 'global' : 'channel',
       zeroWidth: !!e.zeroWidth,
       animated: e.animated === true,
       os: e.os,
@@ -4600,7 +4605,8 @@ function processEmotes(
       const safeProvider = escapeHtml(provider)
       const safeHash = cached?.hash ? escapeHtml(cached.hash) : ''
       const ownerAttr = cached?.ownerDisplay ? ` data-owner="${escapeHtml(cached.ownerDisplay)}"` : ''
-      const scopeAttr = cached?.scope ? ` data-scope="${escapeHtml(cached.scope)}"` : ''
+      const _ks = cached?.scope || lawScopeOf({ url: kickUrl, source: 'kick' }, [_lawCtx.room?.names], emoteCache)
+      const scopeAttr = _ks ? ` data-scope="${escapeHtml(_ks)}"` : ''
       const nsfwClass = cached?.nsfw ? ' hs-state-nsfw' : ''
       // a big line's box: twice the width learned for this picture at the normal rung, if it was ever seen there
       const _boxW = _big

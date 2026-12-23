@@ -86,21 +86,28 @@ function lawReadWord(word, ctx, unesc) {
 // What neither pool holds stays unscoped: the provider alone.
 
 const SCOPE_POOLS = new WeakMap()
-const SCOPE_PIC_RE = [
-  /(cdn\.7tv\.app|cdn\.betterttv\.net|cdn\.frankerfacez\.com)\/emote\/([^/?#]+)/,
-  /(files\.kick\.com)\/emotes\/(\d+)\//,
-  /(static-cdn\.jtvnw\.net)\/emoticons\/v2\/([^/?#]+)/,
-]
+// twitch's own tiers (sub, follower, bits) and kick's sub emotes are kept OUT of a room's pool (a viewer may not send
+// them), so a copy that shows up on a row (a twitch tag, a kick token) finds its tier here: the picture's id -> tier.
+// A twitch or kick emote id belongs to one channel's tier for good, so one map serves every room.
+const TIER_PICS = new Map()
+const lawPicId = (e) => hsEmoteLaw.emotePicId(e?.url)
 
-/** a picture across copies, sizes and names: its provider's host + the provider's own id. '' = nothing to compare */
-function lawPicId(e) {
-  const url = e?.url
-  if (typeof url !== 'string' || !url) return ''
-  for (const re of SCOPE_PIC_RE) {
-    const m = re.exec(url)
-    if (m) return `${m[1]}/${m[2]}`
-  }
-  return ''
+/** note a tier emote (twitch emote_type, kick subscribers-only) that a room's pool leaves out */
+function lawNoteTier(e) {
+  const t =
+    e?.emote_type === 'subscriptions'
+      ? 'sub'
+      : e?.emote_type === 'follower'
+        ? 'follower'
+        : e?.emote_type === 'bitstier'
+          ? 'bits'
+          : e?.tier || e?.subscribersOnly
+            ? 'sub'
+            : ''
+  const id = lawPicId(e)
+  if (!t || !id) return
+  if (TIER_PICS.size > 20000) TIER_PICS.delete(TIER_PICS.keys().next().value)
+  TIER_PICS.set(id, t)
 }
 
 /** a pool's pictures -> the scope each entry was stamped with. Kept per pool; rebuilt when its size or first entry changes */
@@ -127,18 +134,20 @@ function lawPoolPics(pool) {
  * @param {object|null|undefined} e
  * @param {Array<Map|null|undefined>} rooms the room pools the row or tile reads
  * @param {Map|null|undefined} globals
- * @returns {'channel'|'global'|'sub'|''}
+ * @returns {'channel'|'global'|'sub'|'follower'|'bits'|'personal'|''}
  */
 function lawScopeOf(e, rooms, globals) {
   if (!e) return ''
   if (e.scope) return e.scope
+  // a personal set is its owner's, whatever room it is drawn in
+  if (e.personal === true && (e.source === '7tv' || e.source === 'bttv')) return 'personal'
   const id = lawPicId(e)
   if (!id) return ''
   for (const room of rooms || []) {
     const sc = room?.size ? lawPoolPics(room).get(id) : undefined
     if (sc) return sc
   }
-  return (globals?.size && lawPoolPics(globals).get(id)) || ''
+  return (globals?.size && lawPoolPics(globals).get(id)) || TIER_PICS.get(id) || ''
 }
 
 /** a read's answer, its emote carrying the scope of its picture (a copy: the pools' own entries are never touched) */

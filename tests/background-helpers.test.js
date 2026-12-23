@@ -593,6 +593,7 @@ describe('fetchKickChannelEmotes', () => {
         source: 'kick',
         hash: '200',
         subscribersOnly: false,
+        scope: 'global',
       },
     ])
   })

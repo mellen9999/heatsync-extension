@@ -5252,6 +5252,30 @@
       }
     }
   },
+  "mc_tip_src_follower": {
+    "message": "$SRC$ follower",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_bits": {
+    "message": "$SRC$ bits",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_personal": {
+    "message": "$SRC$ personale",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · rimossa da @$ACTOR$",
     "placeholders": {

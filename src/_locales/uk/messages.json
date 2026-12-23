@@ -5252,6 +5252,30 @@
       }
     }
   },
+  "mc_tip_src_follower": {
+    "message": "$SRC$ фоловер",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_bits": {
+    "message": "$SRC$ бітси",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_tip_src_personal": {
+    "message": "$SRC$ особистий",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · видалив @$ACTOR$",
     "placeholders": {

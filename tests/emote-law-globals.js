@@ -29,9 +29,9 @@ globalThis[USER_REGEX_GLOBAL] = new Function(`${userRegexSource(ROOT)}\nreturn $
 globalThis[FOLLOW_EVT_GLOBAL] = new Function(`${followEventFiltersSource(ROOT)}\nreturn ${FOLLOW_EVT_GLOBAL}`)()
 
 globalThis[LAW_GLOBAL] = new Function(`${emoteLawSource(ROOT)}\nreturn ${LAW_GLOBAL}`)()
-const { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit } = new Function(
+const { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit, lawNoteTier } = new Function(
   LAW_GLOBAL,
-  `${READ}\nreturn { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit }`,
+  `${READ}\nreturn { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit, lawNoteTier }`,
 )(globalThis[LAW_GLOBAL])
 const ROOMS = readFileSync(join(ROOT, 'src', 'multichat', 'emote-rooms.js'), 'utf8')
 const rooms = new Function(`${ROOMS}\nreturn { channelLeg, channelRoomNames, channelLegPut, channelScanPut }`)()
@@ -60,6 +60,7 @@ Object.assign(globalThis, {
   hsMsgRefsMap,
   lawScopeOf,
   lawScopedHit,
+  lawNoteTier,
   _acPicKey,
   ...rooms,
   ...big,

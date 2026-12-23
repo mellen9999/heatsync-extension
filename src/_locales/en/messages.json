@@ -5278,6 +5278,33 @@
     },
     "description": "the hover label of a twitch subscriber emote: $SRC$ = the provider, kept as is"
   },
+  "mc_tip_src_follower": {
+    "message": "$SRC$ follower",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    },
+    "description": "the hover label of a twitch follower emote: $SRC$ = the provider, kept as is"
+  },
+  "mc_tip_src_bits": {
+    "message": "$SRC$ bits",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    },
+    "description": "the hover label of a twitch bits-tier emote: $SRC$ = the provider, kept as is"
+  },
+  "mc_tip_src_personal": {
+    "message": "$SRC$ personal",
+    "placeholders": {
+      "src": {
+        "content": "$1"
+      }
+    },
+    "description": "the hover label of an emote from a personal set (7tv, bttv): $SRC$ = the provider, kept as is"
+  },
   "mc_tip_removed_by": {
     "message": "$LABEL$ · removed by @$ACTOR$",
     "placeholders": {

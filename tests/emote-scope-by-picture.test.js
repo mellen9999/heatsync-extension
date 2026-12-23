@@ -176,3 +176,93 @@ describe('the composer chip says it too', () => {
     expect(chip).toContain('img.dataset.scope =')
   })
 })
+
+// ── every scope the data really has, to the words on the card ──────────────────────────────────────────────────
+const en = JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', 'en', 'messages.json'), 'utf8'))
+const TIPS = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'tooltips.js'), 'utf8')
+const tipWords = new Function(
+  't',
+  'hsEmoteLaw',
+  `${TIPS.slice(TIPS.indexOf('function hsTipSourceWords('), TIPS.indexOf('function showEmoteTooltip('))}\nreturn hsTipSourceWords`,
+)((key, subs = []) => (en[key]?.message ?? key).replace(/\$SRC\$/g, subs[0]), globalThis.hsEmoteLaw)
+const cardSays = (html) => {
+  const w = (a) => new RegExp(`data-${a}="([^"]*)"`).exec(html)?.[1] ?? ''
+  return tipWords(w('source'), w('scope'), w('emote-url'), false).words
+}
+const twTag = (id) => `https://static-cdn.jtvnw.net/emoticons/v2/${id}/default/dark/2.0`
+const tagRow = (word, id) =>
+  processEmotes(
+    word,
+    'chan',
+    new Map([[word, { url: twTag(id), source: 'twitch', state: 'global', zeroWidth: false }]]),
+    null,
+    1,
+    true,
+    null,
+    null,
+    'twitch',
+  )
+
+describe('LUL and billyapprove', () => {
+  test('LUL (a twitch tag, the globals loaded) says twitch global', () => {
+    emoteCache.set('LUL', {
+      url: twTag('425618').replace('2.0', '1.0'),
+      source: 'twitch',
+      state: 'global',
+      scope: 'global',
+      hash: '425618',
+    })
+    expect(cardSays(tagRow('LUL', '425618'))).toBe('twitch global')
+  })
+  test('billyapprove (a 7tv global, drawn from a sender pick at another size) says 7tv global', () => {
+    glob('billyapprove', '01F6MQ33FG000FSYMGX2NPFPVK')
+    const html = rowRefs('billyapprove', {
+      billyapprove: { url: 'https://cdn.7tv.app/emote/01F6MQ33FG000FSYMGX2NPFPVK/4x.avif', provider: '7tv' },
+    })
+    expect(cardSays(html)).toBe('7tv global')
+  })
+  test('a picture no pool holds says the provider alone, never a scope it cannot know', () => {
+    expect(cardSays(tagRow('Unknown', '999999'))).toBe('twitch')
+  })
+})
+
+describe('twitch tiers, personal sets and kick', () => {
+  test('a twitch sub / follower / bits emote on a tag says its tier', () => {
+    build(
+      'chan',
+      [
+        { name: 'chanSub', url: twTag('1001'), source: 'twitch', emote_type: 'subscriptions', tier: 1 },
+        { name: 'chanFol', url: twTag('1002'), source: 'twitch', emote_type: 'follower' },
+        { name: 'chanBit', url: twTag('1003'), source: 'twitch', emote_type: 'bitstier' },
+      ],
+      'twitch',
+    )
+    expect(cardSays(tagRow('chanSub', '1001'))).toBe('twitch sub')
+    expect(cardSays(tagRow('chanFol', '1002'))).toBe('twitch follower')
+    expect(cardSays(tagRow('chanBit', '1003'))).toBe('twitch bits')
+  })
+  test('a 7tv or bttv personal set emote says personal', () => {
+    const sender = new Map([
+      ['mine', { url: pic('01PERSONAL000000000000000'), source: '7tv', state: 'global', personal: true }],
+    ])
+    const html = processEmotes('mine', 'chan', null, sender, 1, true, null, null, 'twitch')
+    expect(cardSays(html)).toBe('7tv personal')
+  })
+  test("kick's own global set says kick global, its subscriber emote kick sub, its channel emote kick channel", () => {
+    const k = (id) => `https://files.kick.com/emotes/${id}/fullsize`
+    build(
+      'chan',
+      [
+        { name: 'kGlobal', url: k(2001), source: 'kick', hash: '2001', scope: 'global' },
+        { name: 'kChan', url: k(2002), source: 'kick', hash: '2002' },
+        { name: 'kSub', url: k(2003), source: 'kick', hash: '2003', subscribersOnly: true },
+      ],
+      'kick',
+    )
+    const kickRow = (id, name) =>
+      processEmotes(`[emote:${id}:${name}]`, 'chan', null, null, 1, true, null, null, 'kick')
+    expect(cardSays(kickRow(2001, 'kGlobal'))).toBe('kick global')
+    expect(cardSays(kickRow(2002, 'kChan'))).toBe('kick channel')
+    expect(cardSays(kickRow(2003, 'kSub'))).toBe('kick sub')
+  })
+})

@@ -52,14 +52,14 @@ describe('the tooltip label', () => {
     expect(words('unknown', '', '', false)).toEqual({ provider: '', words: '' })
   })
   test('every scope word has its key in the english file, with the provider as its one placeholder', () => {
-    for (const k of ['mc_tip_src_global', 'mc_tip_src_channel', 'mc_tip_src_sub']) {
+    for (const k of ['global', 'channel', 'sub', 'follower', 'bits', 'personal'].map((s) => `mc_tip_src_${s}`)) {
       expect(en[k].message).toContain('$SRC$')
       expect(en[k].placeholders.src.content).toBe('$1')
     }
   })
   test('the scope is stamped where the sets are built, and carried to the tooltip as data-scope', () => {
     const emotes = readFileSync(join(ROOT, 'src', 'multichat', 'emotes.js'), 'utf8')
-    expect(emotes).toContain("scope: 'channel'")
+    expect(emotes).toContain("scope: e.scope === 'global' ? 'global' : 'channel'")
     expect(emotes).toContain("scope: 'global'")
     expect(emotes.split('data-scope=').length - 1).toBeGreaterThanOrEqual(3)
   })

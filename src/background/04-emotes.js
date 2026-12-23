@@ -722,6 +722,8 @@ async function fetchKickChannelEmotes(channelName) {
           // the same way it excludes tier-gated Twitch emotes — mirrors
           // fetchTwitchChannelEmotes's tier/emote_type fields above.
           subscribersOnly: !!e.subscribers_only,
+          // kick's own global set rides in the same answer: the hover card says "kick global" for it
+          ...(set?.name === 'Global' || set?.id === 'Global' ? { scope: 'global' } : null),
         })
       }
     }

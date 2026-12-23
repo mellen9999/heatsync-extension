@@ -12,22 +12,22 @@ paste-ready copy and per-store limits. `scripts/amo-update-listing.js` reads the
 - name: bare `heatsync` (en value). the toolbar name is the same via `short_name`.
 - short description (CWS limit 132, AMO manifest description), en value:
 ```
-one panel for twitch, kick + youtube live chat. plus a free 5,000-slot emote inventory that follows you into any channel
+one panel for twitch, kick + youtube live chat. save your own emotes on this device and use them in any channel, no account needed
 ```
 
 ## AMO Summary (dashboard, ≤250, paste-ready)
 ```
-twitch, kick + youtube live chat in one tabbed panel — per-channel tabs, mentions, whispers, no account needed to read. plus your own emotes in any channel: 5,000 free slots, one-click 7tv/bttv/ffz import. free, open source.
+twitch, kick + youtube live chat in one tabbed panel: tabs, mentions, whispers, no account needed to read. save your own emotes on your device for any channel, no account needed; sign in to keep them everywhere. free, open source.
 ```
 
 ## AMO / CWS Description (long, identical for both stores, paste-ready)
-No versions, sizes or dates in copy. 5,000 is `MAX_EMOTES_PER_SOURCE` in `src/lib/config.js`, guarded by `tests/config.test.js`.
+No versions, sizes, counts or dates in copy. `scripts/check-copy-words.ts` fails the test run when a retired word comes back into any copy path.
 ```
-twitch, kick + youtube live chat in one panel — read all your channels at once and reply into any of them without alt-tabbing. a streamer live on all three is one tab. plus your own emotes in any channel: 5,000 free slots, no sub, no streamer setup. other heatsync users see them; everyone else sees the plain name. free.
+twitch, kick + youtube live chat in one panel — read all your channels at once and reply into any of them without alt-tabbing. a streamer live on all three is one tab. plus your own emotes in any channel: saved on your device, no account, no sub, no streamer setup. other heatsync users see them; everyone else sees the plain name. free.
 
 • cross-platform multichat — twitch, kick + youtube live chat in one tabbed panel: a tab per channel, or one per streamer with all three chats merged. mentions + whispers tabs, a live-follows list, and an import of your twitch + kick follows. resize it, dock it to any edge, or pop it out. no account needed to read.
 
-• your emotes, any channel — upload or import any emote (7tv, bttv, ffz, or your own) into a free 5,000-slot inventory that works in twitch + kick's own chat and in the panel, any channel. tab-complete any 7tv emote and send it — it's added for you. one click copies a whole channel's emotes. gifs + emoji in the picker.
+• your emotes, any channel — save any 7tv, bttv or ffz emote on your device and type it in twitch + kick's own chat and in the panel, any channel, no account needed. tab-complete any 7tv emote and send it — it's saved for you. one click saves a whole channel's emotes. sign in to keep them everywhere; uploading your own needs an account. gifs + emoji in the picker.
 
 • 7tv / bttv / ffz built in — their emotes, paints + badges render on their own, channel, global and personal. no other extension needed.
 

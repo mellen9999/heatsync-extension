@@ -1,8 +1,8 @@
-twitch, kick + youtube živý chat v jednom panelu — čti všechny své kanály najednou a odpovídej v kterémkoli bez alt-tabu. streamer živě na všech třech je jedna karta. k tomu tvoje vlastní emoty v každém kanálu: 5 000 volných míst zdarma, žádný sub, žádné nastavování u streamera. ostatní uživatelé heatsync je vidí; všichni ostatní vidí obyčejný název. zdarma.
+twitch, kick + youtube živý chat v jednom panelu — čti všechny své kanály najednou a odpovídej v kterémkoli bez alt-tabu. streamer živě na všech třech je jedna karta. k tomu tvoje vlastní emoty v každém kanálu: uložené v tvém zařízení, bez účtu, bez subu, bez nastavování u streamera. ostatní uživatelé heatsync je vidí; všichni ostatní vidí obyčejný název. zdarma.
 
 • multichat napříč platformami — živý chat z twitch, kick + youtube v jednom panelu s kartami: karta na kanál, nebo jedna na streamera se všemi třemi chaty dohromady. karty zmínek + šeptání, seznam sledovaných živě a import tvých sledování z twitch + kick. změň velikost, přichyť k libovolnému okraji nebo odpoj do vlastního okna. ke čtení není potřeba účet.
 
-• tvoje emoty, každý kanál — nahraj nebo importuj jakýkoli emote (7tv, bttv, ffz nebo vlastní) do bezplatného inventáře o 5 000 místech, který funguje v chatu twitch + kick i v panelu, v každém kanálu. doplň tabem libovolný emote ze 7tv a odešli ho — přidá se ti sám. jedno kliknutí zkopíruje všechny emoty kanálu. gify + emoji ve výběru.
+• tvoje emoty, každý kanál — ulož si jakýkoli emote ze 7tv, bttv nebo ffz do zařízení a piš ho v chatu twitch + kick i v panelu, v každém kanálu, bez účtu. doplň tabem libovolný emote ze 7tv a odešli ho — uloží se ti sám. jedno kliknutí uloží všechny emoty kanálu. přihlas se, abys je měl všude; nahrávání vlastních emotů vyžaduje účet. gify + emoji ve výběru.
 
 • 7tv / bttv / ffz zabudované — jejich emoty, paints + badges se zobrazují samy, kanálové, globální i osobní. žádné další rozšíření není potřeba.
 

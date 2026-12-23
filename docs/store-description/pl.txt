@@ -1,8 +1,8 @@
-twitch, kick + youtube czat na żywo w jednym panelu — czytaj wszystkie swoje kanały naraz i odpowiadaj w dowolnym bez alt-tab. streamer na żywo na wszystkich trzech to jedna karta. do tego twoje własne emotki na każdym kanale: 5 000 darmowych miejsc, bez suba, bez konfiguracji po stronie streamera. inni użytkownicy heatsync je widzą; wszyscy pozostali widzą zwykłą nazwę. za darmo.
+twitch, kick + youtube czat na żywo w jednym panelu — czytaj wszystkie swoje kanały naraz i odpowiadaj w dowolnym bez alt-tab. streamer na żywo na wszystkich trzech to jedna karta. do tego twoje własne emotki na każdym kanale: zapisane na twoim urządzeniu, bez konta, bez suba, bez konfiguracji po stronie streamera. inni użytkownicy heatsync je widzą; wszyscy pozostali widzą zwykłą nazwę. za darmo.
 
 • multichat na wielu platformach — czat na żywo z twitch, kick + youtube w jednym panelu z kartami: karta na kanał albo jedna na streamera ze wszystkimi trzema czatami razem. karty wzmianek + szeptów, lista śledzonych na żywo i import twoich obserwowanych z twitch + kick. zmieniaj rozmiar, dokuj do dowolnej krawędzi albo odepnij w osobne okno. do czytania nie trzeba konta.
 
-• twoje emotki, każdy kanał — wgraj lub zaimportuj dowolną emotkę (7tv, bttv, ffz albo własną) do darmowego ekwipunku na 5 000 miejsc, który działa w czacie twitch + kick i w panelu, na każdym kanale. uzupełnij tabem dowolną emotkę 7tv i wyślij ją — zostanie dodana za ciebie. jedno kliknięcie kopiuje wszystkie emotki kanału. gify + emoji w selektorze.
+• twoje emotki, każdy kanał — zapisz dowolną emotkę z 7tv, bttv lub ffz na swoim urządzeniu i wpisuj ją w czacie twitch + kick i w panelu, na każdym kanale, bez konta. uzupełnij tabem dowolną emotkę 7tv i wyślij ją — zapisze się za ciebie. jedno kliknięcie zapisuje wszystkie emotki kanału. zaloguj się, by mieć je wszędzie; wgrywanie własnych wymaga konta. gify + emoji w selektorze.
 
 • 7tv / bttv / ffz wbudowane — ich emotki, paints + badges wyświetlają się same, kanałowe, globalne i osobiste. nie potrzeba żadnego innego rozszerzenia.
 

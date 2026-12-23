@@ -1,8 +1,8 @@
-twitch, kick + youtube chat en vivo en un solo panel — lee todos tus canales a la vez y responde en cualquiera sin hacer alt-tab. un streamer en directo en los tres es una sola pestaña. además, tus propios emotes en cualquier canal: 5.000 espacios gratis, sin sub, sin configuración del streamer. otros usuarios de heatsync los ven; todos los demás ven el nombre normal. gratis.
+twitch, kick + youtube chat en vivo en un solo panel — lee todos tus canales a la vez y responde en cualquiera sin hacer alt-tab. un streamer en directo en los tres es una sola pestaña. además, tus propios emotes en cualquier canal: guardados en tu dispositivo, sin cuenta, sin sub, sin configuración del streamer. otros usuarios de heatsync los ven; todos los demás ven el nombre normal. gratis.
 
 • multichat multiplataforma — chat en vivo de twitch, kick + youtube en un panel con pestañas: una pestaña por canal, o una por streamer con los tres chats juntos. pestañas de menciones + susurros, una lista de seguidos en directo y una importación de tus seguidos de twitch + kick. cámbialo de tamaño, acóplalo a cualquier borde o sácalo en una ventana aparte. no hace falta cuenta para leer.
 
-• tus emotes, cualquier canal — sube o importa cualquier emote (7tv, bttv, ffz o el tuyo) a un inventario gratuito de 5.000 espacios que funciona en el chat propio de twitch + kick y en el panel, en cualquier canal. autocompleta con tab cualquier emote de 7tv y envíalo: se añade por ti. un clic copia todos los emotes de un canal. gifs + emoji en el selector.
+• tus emotes, cualquier canal — guarda cualquier emote de 7tv, bttv o ffz en tu dispositivo y escríbelo en el chat propio de twitch + kick y en el panel, en cualquier canal, sin cuenta. autocompleta con tab cualquier emote de 7tv y envíalo: se guarda por ti. un clic guarda todos los emotes de un canal. inicia sesión para tenerlos en todas partes; subir los tuyos requiere cuenta. gifs + emoji en el selector.
 
 • 7tv / bttv / ffz integrados — sus emotes, paints + badges se muestran solos, de canal, globales y personales. no hace falta otra extensión.
 

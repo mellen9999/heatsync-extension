@@ -1,8 +1,8 @@
-twitch, kick + youtube élő chat egyetlen panelben — olvasd az összes csatornádat egyszerre, és válaszolj bármelyikben alt-tab nélkül. az a streamer, aki mindhárom helyen élőben van, egyetlen fül. emellett a saját emote-jaid bármelyik csatornán: 5 000 ingyenes hely, nincs sub, nem kell a streamernek beállítania semmit. a többi heatsync-felhasználó látja őket; mindenki más a sima nevet látja. ingyenes.
+twitch, kick + youtube élő chat egyetlen panelben — olvasd az összes csatornádat egyszerre, és válaszolj bármelyikben alt-tab nélkül. az a streamer, aki mindhárom helyen élőben van, egyetlen fül. emellett a saját emote-jaid bármelyik csatornán: az eszközödön mentve, fiók nélkül, sub nélkül, a streamernek nem kell semmit beállítania. a többi heatsync-felhasználó látja őket; mindenki más a sima nevet látja. ingyenes.
 
 • platformok közötti multichat — twitch, kick + youtube élő chat egyetlen füles panelben: egy fül csatornánként, vagy egy streamerenként mindhárom chattel összevonva. említések + suttogások fül, élő követések listája és a twitch- + kick-követéseid importja. átméretezheted, bármelyik szélre rögzítheted, vagy külön ablakba emelheted. olvasáshoz nem kell fiók.
 
-• a te emote-jaid, bármelyik csatorna — tölts fel vagy importálj bármilyen emote-ot (7tv, bttv, ffz vagy saját) egy ingyenes, 5 000 helyes tárba, amely a twitch + kick saját chatjében és a panelben is működik, bármelyik csatornán. egészíts ki tabbal bármilyen 7tv-emote-ot, és küldd el — hozzáadjuk neked. egy kattintással lemásolhatod egy csatorna összes emote-ját. gifek + emoji a választóban.
+• a te emote-jaid, bármelyik csatorna — mentsd el bármelyik 7tv-, bttv- vagy ffz-emote-ot az eszközödre, és írd be a twitch + kick saját chatjében és a panelben, bármelyik csatornán, fiók nélkül. egészíts ki tabbal bármilyen 7tv-emote-ot, és küldd el — elmentjük neked. egy kattintással elmented egy csatorna összes emote-ját. jelentkezz be, hogy mindenhol megmaradjanak; a saját feltöltéshez fiók kell. gifek + emoji a választóban.
 
 • 7tv / bttv / ffz beépítve — az emote-jaik, paints + badges maguktól megjelennek, csatornaiak, globálisak és személyesek. nincs szükség másik bővítményre.
 

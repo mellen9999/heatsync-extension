@@ -1,8 +1,8 @@
-twitch, kick + youtube livechatt i en panel — läs alla dina kanaler samtidigt och svara i vilken som helst utan alt-tab. en streamer som är live på alla tre är en flik. plus dina egna emotes i alla kanaler: 5 000 gratisplatser, ingen sub, ingen inställning hos streamern. andra heatsync-användare ser dem; alla andra ser det vanliga namnet. gratis.
+twitch, kick + youtube livechatt i en panel — läs alla dina kanaler samtidigt och svara i vilken som helst utan alt-tab. en streamer som är live på alla tre är en flik. plus dina egna emotes i alla kanaler: sparade på din enhet, inget konto, ingen sub, ingen inställning hos streamern. andra heatsync-användare ser dem; alla andra ser det vanliga namnet. gratis.
 
 • multichatt över plattformar — livechatt från twitch, kick + youtube i en panel med flikar: en flik per kanal, eller en per streamer med alla tre chattarna ihopslagna. flikar för omnämnanden + viskningar, en lista över live-följda och import av dina twitch- + kick-följda. ändra storlek, docka den mot valfri kant eller lyft ut den. inget konto behövs för att läsa.
 
-• dina emotes, alla kanaler — ladda upp eller importera vilken emote som helst (7tv, bttv, ffz eller din egen) till ett gratis förråd med 5 000 platser som fungerar i twitch + kicks egen chatt och i panelen, i alla kanaler. tab-komplettera vilken 7tv-emote som helst och skicka den — den läggs till åt dig. ett klick kopierar alla emotes i en kanal. gifs + emoji i väljaren.
+• dina emotes, alla kanaler — spara vilken 7tv-, bttv- eller ffz-emote som helst på din enhet och skriv den i twitch + kicks egen chatt och i panelen, i alla kanaler, utan konto. tab-komplettera vilken 7tv-emote som helst och skicka den — den sparas åt dig. ett klick sparar alla emotes i en kanal. logga in för att behålla dem överallt; att ladda upp egna kräver konto. gifs + emoji i väljaren.
 
 • 7tv / bttv / ffz inbyggt — deras emotes, paints + badges visas av sig själva, kanal-, globala och personliga. inget annat tillägg behövs.
 

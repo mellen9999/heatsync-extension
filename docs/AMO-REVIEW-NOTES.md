@@ -30,7 +30,7 @@ DATA CATEGORIES (data_collection_permissions, Firefox 140+ so the built-in
 consent covers every user). Required, because the extension cannot do its job
 without them, and each leaves the browser on its own rather than on one command:
 - authenticationInfo: the heatsync.org session and account, and the account
-  data synced to it (emote inventory, blocked emotes, channel list, settings, private profile
+  data synced to it (saved emotes, blocked emotes, channel list, settings, private profile
   notes).
 - personalCommunications: heatsync DMs (/api/dm), Twitch whispers sent through
   heatsync.org (/api/twitch/whisper), heatsync feed posts and replies, and the
@@ -60,8 +60,8 @@ and discarded, aggregate counts kept 90 days. On Firefox the id and surfaces
 and follow results are sent only with the optional technicalAndInteraction permission; without it
 the poll still runs (the kill-switch must not depend on consent) but carries
 none of them. Full detail in the privacy policy
-(https://heatsync.org/legal/privacy, "the extension check-in"). The user's emote
-inventory, preferences, blocked-emote list and channel/tab list are stored in
+(https://heatsync.org/legal/privacy, "the extension check-in"). The user's saved
+emote list, preferences, blocked-emote list and channel/tab list are stored in
 browser.storage.local and, when signed in, synced to heatsync.org; display
 preferences also sit in browser.storage.sync (Firefox Sync, if the user has it
 on). The heatsync auth token is sealed with a non-extractable key. Twitch, Kick
@@ -75,14 +75,14 @@ the linked site. The extension also tells heatsync.org which channels are open
 WHY THE PERMISSIONS (summary; details below):
 - cookies: read the user's EXISTING twitch.tv / kick.com / youtube.com /
   heatsync.org session cookies, to act on their behalf in chat (send messages,
-  mod actions) and load their emote inventory — no second login; each site's
+  mod actions) and load their saved emote list — no second login; each site's
   cookies go only to that site.
 - broad hosts: render the user's emotes + read PUBLIC chat on Twitch/Kick/YouTube,
   and fetch emote/badge assets from public emote-provider CDNs (read-only).
 
 Test account / how to exercise: install, then open any twitch.tv or kick.com
 channel — emotes + the multichat panel work with no login (watch-only). To test
-the emote inventory, sign in with the free Twitch/Kick OAuth at heatsync.org.
+the saved emote list across devices, sign in with the free Twitch/Kick OAuth at heatsync.org.
 ```
 
 ---
@@ -91,9 +91,9 @@ the emote inventory, sign in with the free Twitch/Kick OAuth at heatsync.org.
 
 | permission | why it's needed |
 |---|---|
-| `storage` | persist the user's emote inventory, preferences, blocked-emote list, and channel/tab state (`browser.storage.local`; display preferences in `browser.storage.sync`). Synced to heatsync.org when signed in. |
-| `unlimitedStorage` | an emote inventory holds up to 5,000 emotes plus cached image metadata and chat history, which can outgrow the default quota; keeps the browser from evicting the user's inventory. |
-| `cookies` | read the user's EXISTING session cookies for **twitch.tv, kick.com, youtube.com and heatsync.org only**, to act on their behalf in chat (send messages, mod actions; YouTube mod actions are signed with the user's own session the way youtube.com signs them) and load their inventory without a second login. `cookies.onChanged` detects logout to clear local session state. Each site's cookies are sent only to that site. |
+| `storage` | persist the user's saved emote list, preferences, blocked-emote list, and channel/tab state (`browser.storage.local`; display preferences in `browser.storage.sync`). Synced to heatsync.org when signed in. |
+| `unlimitedStorage` | the saved emote list plus cached image metadata and chat history can outgrow the default quota; keeps the browser from evicting the user's saved emotes. |
+| `cookies` | read the user's EXISTING session cookies for **twitch.tv, kick.com, youtube.com and heatsync.org only**, to act on their behalf in chat (send messages, mod actions; YouTube mod actions are signed with the user's own session the way youtube.com signs them) and load their saved emotes without a second login. `cookies.onChanged` detects logout to clear local session state. Each site's cookies are sent only to that site. |
 | `alarms` | periodic background work that survives the worker being unloaded: emote refresh, live polling, followed-users refresh, socket watchdogs, the health check-in, Kick follow sync, mute expiry. |
 | `notifications` | desktop notifications: a followed channel going live, an @-mention (opt-in), and a heads-up when the signed-in heatsync account changes. |
 | `offscreen` (Chrome only) | hosts one hidden web.kick.com frame that opens Kick's public chat socket (Kick only accepts it from a kick.com page); Firefox does the same from its background page. |
@@ -105,7 +105,7 @@ the emote inventory, sign in with the free Twitch/Kick OAuth at heatsync.org.
 | `*.twitch.tv`, `api.twitch.tv` | read the public Twitch chat DOM, send chat/mod actions as the user. (native Twitch emote images load from `static-cdn.jtvnw.net` under the CSP's `img-src`, not a host permission.) |
 | `kick.com`, `*.kick.com` | read public Kick chat, send chat/mod actions, render emotes. |
 | `www.youtube.com` (incl. `/live_chat*`) | read public YouTube live-chat DOM for the multichat panel, fetch public oEmbed metadata to route chat to the correct tab, and send chat / mod actions as the user through youtube.com itself. |
-| `heatsync.org` | sync the user's own emote inventory + account, and first-party proxy for recent-message history, chat-log archives, chatterino badges, pronouns, link previews and embeds (so those requests aren't made from the user's IP). |
+| `heatsync.org` | sync the user's own saved emote list + account, and first-party proxy for recent-message history, chat-log archives, chatterino badges, pronouns, link previews and embeds (so those requests aren't made from the user's IP). |
 | `7tv.io`, `api.7tv.app`, `api.betterttv.net`, `api.frankerfacez.com` | read-only public APIs for emote sets, paints, and badges. Only emote names and numeric user ids are sent (see the privacy policy). |
 
 ---

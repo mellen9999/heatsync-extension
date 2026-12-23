@@ -1,8 +1,8 @@
-twitch, kick + youtube sembang langsung dalam satu panel — baca semua saluran anda sekaligus dan balas di mana-mana tanpa alt-tab. streamer yang live di ketiga-tiganya jadi satu tab. tambah emote anda sendiri di mana-mana saluran: 5,000 slot percuma, tanpa sub, tanpa tetapan oleh streamer. pengguna heatsync lain dapat melihatnya; semua orang lain nampak nama biasa. percuma.
+twitch, kick + youtube sembang langsung dalam satu panel — baca semua saluran anda sekaligus dan balas di mana-mana tanpa alt-tab. streamer yang live di ketiga-tiganya jadi satu tab. tambah emote anda sendiri di mana-mana saluran: disimpan pada peranti anda, tanpa akaun, tanpa sub, tanpa tetapan oleh streamer. pengguna heatsync lain dapat melihatnya; semua orang lain nampak nama biasa. percuma.
 
 • multichat merentas platform — sembang langsung twitch, kick + youtube dalam satu panel bertab: satu tab setiap saluran, atau satu setiap streamer dengan ketiga-tiga sembang digabung. tab sebutan + bisikan, senarai follow yang sedang live, dan import follow twitch + kick anda. ubah saiznya, lekatkan pada mana-mana tepi, atau keluarkan sebagai tetingkap sendiri. tak perlu akaun untuk membaca.
 
-• emote anda, mana-mana saluran — muat naik atau import mana-mana emote (7tv, bttv, ffz, atau buatan sendiri) ke dalam inventori percuma 5,000 slot yang berfungsi dalam sembang asal twitch + kick dan dalam panel, di mana-mana saluran. lengkapkan mana-mana emote 7tv dengan tab dan hantar — ia ditambah untuk anda. satu klik menyalin semua emote sesebuah saluran. gif + emoji dalam pemilih.
+• emote anda, mana-mana saluran — simpan mana-mana emote 7tv, bttv atau ffz pada peranti anda dan taip dalam sembang asal twitch + kick dan dalam panel, di mana-mana saluran, tanpa akaun. lengkapkan mana-mana emote 7tv dengan tab dan hantar — ia disimpan untuk anda. satu klik menyimpan semua emote sesebuah saluran. log masuk untuk simpan di mana-mana; memuat naik emote sendiri perlukan akaun. gif + emoji dalam pemilih.
 
 • 7tv / bttv / ffz terbina dalam — emote, paints + badges mereka dipaparkan sendiri, milik saluran, global dan peribadi. tak perlu sambungan lain.
 

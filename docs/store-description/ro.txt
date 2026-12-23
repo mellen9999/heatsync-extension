@@ -1,8 +1,8 @@
-twitch, kick + youtube chat live într-un singur panou — citește toate canalele tale deodată și răspunde în oricare fără alt-tab. un streamer live pe toate trei este un singur tab. în plus, emote-urile tale în orice canal: 5.000 de locuri gratuite, fără sub, fără configurare la streamer. ceilalți utilizatori heatsync le văd; toți ceilalți văd numele simplu. gratis.
+twitch, kick + youtube chat live într-un singur panou — citește toate canalele tale deodată și răspunde în oricare fără alt-tab. un streamer live pe toate trei este un singur tab. în plus, emote-urile tale în orice canal: salvate pe dispozitivul tău, fără cont, fără sub, fără configurare la streamer. ceilalți utilizatori heatsync le văd; toți ceilalți văd numele simplu. gratis.
 
 • multichat multiplatformă — chat live de pe twitch, kick + youtube într-un panou cu taburi: un tab pe canal sau unul pe streamer, cu toate trei chaturile unite. taburi pentru mențiuni + șoapte, o listă cu follow-urile live și import al follow-urilor tale de pe twitch + kick. redimensionează-l, ancorează-l la orice margine sau scoate-l în fereastră separată. nu ai nevoie de cont ca să citești.
 
-• emote-urile tale, orice canal — încarcă sau importă orice emote (7tv, bttv, ffz sau al tău) într-un inventar gratuit de 5.000 de locuri care funcționează în chatul propriu twitch + kick și în panou, în orice canal. completează cu tab orice emote 7tv și trimite-l — se adaugă pentru tine. un clic copiază toate emote-urile unui canal. gif-uri + emoji în selector.
+• emote-urile tale, orice canal — salvează orice emote 7tv, bttv sau ffz pe dispozitivul tău și scrie-l în chatul propriu twitch + kick și în panou, în orice canal, fără cont. completează cu tab orice emote 7tv și trimite-l — se salvează pentru tine. un clic salvează toate emote-urile unui canal. autentifică-te ca să le ții peste tot; încărcarea celor proprii cere cont. gif-uri + emoji în selector.
 
 • 7tv / bttv / ffz integrate — emote-urile, paints + badges lor apar de la sine, de canal, globale și personale. nu ai nevoie de altă extensie.
 

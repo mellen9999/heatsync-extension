@@ -1,8 +1,8 @@
-twitch, kick + youtube live-chat yhdessä paneelissa — lue kaikkia kanaviasi yhtä aikaa ja vastaa mihin tahansa ilman alt-tabia. striimaaja, joka on livenä kaikilla kolmella, on yksi välilehti. lisäksi omat emotesi millä tahansa kanavalla: 5 000 ilmaista paikkaa, ei subia, ei asetuksia striimaajan puolella. muut heatsync-käyttäjät näkevät ne; kaikki muut näkevät pelkän nimen. ilmainen.
+twitch, kick + youtube live-chat yhdessä paneelissa — lue kaikkia kanaviasi yhtä aikaa ja vastaa mihin tahansa ilman alt-tabia. striimaaja, joka on livenä kaikilla kolmella, on yksi välilehti. lisäksi omat emotesi millä tahansa kanavalla: tallennettuna laitteellesi, ei tiliä, ei subia, ei asetuksia striimaajan puolella. muut heatsync-käyttäjät näkevät ne; kaikki muut näkevät pelkän nimen. ilmainen.
 
 • alustat ylittävä multichat — twitchin, kickin + youtuben live-chat yhdessä välilehtipaneelissa: välilehti per kanava tai yksi per striimaaja kaikki kolme chattia yhdistettynä. maininnat + kuiskaukset -välilehdet, lista livenä olevista seuratuista ja twitch- + kick-seuraustesi tuonti. muuta kokoa, telakoi mihin tahansa reunaan tai irrota omaksi ikkunaksi. lukemiseen ei tarvita tiliä.
 
-• omat emotesi, mikä tahansa kanava — lataa tai tuo mikä tahansa emote (7tv, bttv, ffz tai oma) ilmaiseen 5 000 paikan varastoon, joka toimii twitchin + kickin omassa chatissa ja paneelissa, millä tahansa kanavalla. täydennä tabilla mikä tahansa 7tv-emote ja lähetä se — se lisätään sinulle. yhdellä klikkauksella kopioit kanavan kaikki emotet. gifit + emoji valitsimessa.
+• omat emotesi, mikä tahansa kanava — tallenna mikä tahansa 7tv-, bttv- tai ffz-emote laitteellesi ja kirjoita se twitchin + kickin omassa chatissa ja paneelissa, millä tahansa kanavalla, ilman tiliä. täydennä tabilla mikä tahansa 7tv-emote ja lähetä se — se tallentuu sinulle. yhdellä klikkauksella tallennat kanavan kaikki emotet. kirjaudu sisään pitääksesi ne kaikkialla; omien lataaminen vaatii tilin. gifit + emoji valitsimessa.
 
 • 7tv / bttv / ffz sisäänrakennettuna — niiden emotet, paints + badges näkyvät itsestään, kanavakohtaiset, yleiset ja henkilökohtaiset. muuta laajennusta ei tarvita.
 

@@ -21,7 +21,7 @@ because a nonce cannot be kept secret in a realm shared with the page, the init 
 
 extension-side processing happens in the browser. the extension talks to:
 
-- **heatsync.org** — your account, inventory and settings sync; first-party proxies for username→id, recent messages, chatterino badges, pronouns, link previews and embeds; your kick follow list, mirrored into your heatsync follows; and, for a line you send through heatsync, its message id and the emotes it used (the text too on twitch, and on kick when the line has emotes — used to match twitch's echo or check the emotes, never stored), so other heatsync viewers see them and the [H] mark
+- **heatsync.org** — your account, saved emotes and settings sync; first-party proxies for username→id, recent messages, chatterino badges, pronouns, link previews and embeds; your kick follow list, mirrored into your heatsync follows; and, for a line you send through heatsync, its message id and the emotes it used (the text too on twitch, and on kick when the line has emotes — used to match twitch's echo or check the emotes, never stored), so other heatsync viewers see them and the [H] mark
 - **7TV / FFZ / BTTV** directly, for emotes, paints and badges
 - **twitch, kick and youtube** themselves — including kick's own chat socket (`wss://*.platform.kick.com`), opened from a hidden web.kick.com frame because kick only accepts that socket from a kick.com page
 
@@ -34,7 +34,7 @@ cross-platform chat extension and nothing speculative.
 
 | permission | why |
 |---|---|
-| `storage`, `unlimitedStorage` | keep settings, the emote inventory, the blocked-emote list and caches locally (the inventory can exceed the sync-storage per-item quota). display settings sit in `storage.sync`, which the browser's own sync carries between your devices if you have it on |
+| `storage`, `unlimitedStorage` | keep settings, your saved emote list, the blocked-emote list and caches locally (the list can exceed the sync-storage per-item quota). display settings sit in `storage.sync`, which the browser's own sync carries between your devices if you have it on |
 | `cookies` | read your *own* logins to act on your behalf: heatsync.org's httpOnly session (content scripts cannot read it), twitch and kick (send chat, follow, mod actions, set color), and youtube (mod actions are signed with your own session, the way youtube's page signs them). each platform's cookies go only to that platform, never to heatsync |
 | `alarms` | run periodic work after the worker is evicted: emote refresh, live polling, follows refresh, socket watchdogs, the health check-in, kick follow sync, mute expiry |
 | `notifications` | desktop notifications: a channel you follow going live, an @-mention (opt-in), and a heads-up when the signed-in account changes |

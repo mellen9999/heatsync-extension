@@ -1,8 +1,8 @@
-twitch, kick + youtube chat em direto num só painel — lê todos os teus canais ao mesmo tempo e responde em qualquer um sem alt-tab. um streamer em direto nos três é um separador só. além disso, os teus próprios emotes em qualquer canal: 5 000 espaços grátis, sem sub, sem configuração do streamer. outros utilizadores do heatsync veem-nos; todos os outros veem o nome normal. grátis.
+twitch, kick + youtube chat em direto num só painel — lê todos os teus canais ao mesmo tempo e responde em qualquer um sem alt-tab. um streamer em direto nos três é um separador só. além disso, os teus próprios emotes em qualquer canal: guardados no teu dispositivo, sem conta, sem sub, sem configuração do streamer. outros utilizadores do heatsync veem-nos; todos os outros veem o nome normal. grátis.
 
 • multichat multiplataforma — chat em direto de twitch, kick + youtube num painel com separadores: um separador por canal, ou um por streamer com os três chats juntos. separadores de menções + sussurros, uma lista de seguidos em direto e importação dos teus seguidos de twitch + kick. redimensiona, encaixa em qualquer margem ou solta numa janela própria. não precisas de conta para ler.
 
-• os teus emotes, qualquer canal — carrega ou importa qualquer emote (7tv, bttv, ffz ou o teu) para um inventário grátis de 5 000 espaços que funciona no chat próprio da twitch + kick e no painel, em qualquer canal. completa qualquer emote do 7tv com tab e envia — é adicionado por ti. um clique copia todos os emotes de um canal. gifs + emoji no seletor.
+• os teus emotes, qualquer canal — guarda qualquer emote de 7tv, bttv ou ffz no teu dispositivo e escreve-o no chat próprio da twitch + kick e no painel, em qualquer canal, sem conta. completa qualquer emote do 7tv com tab e envia — é guardado por ti. um clique guarda todos os emotes de um canal. entra para os manteres em todo o lado; carregar os teus próprios exige conta. gifs + emoji no seletor.
 
 • 7tv / bttv / ffz integrados — os emotes, paints + badges deles aparecem sozinhos, do canal, globais e pessoais. não precisas de outra extensão.
 

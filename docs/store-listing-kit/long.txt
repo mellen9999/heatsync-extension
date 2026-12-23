@@ -4,7 +4,7 @@ twitch, kick and youtube live chat in one panel. read every channel you watch at
 
 • send as yourself: lines go out with the login your browser already has on twitch, kick or youtube. nothing to sign up for. what does need a heatsync account (uploading emotes, mention rules) says so plainly and waits for you.
 
-• emotes everywhere: 7tv, bttv and ffz emotes, paints and badges draw on their own, in twitch, kick and youtube chat. type a word and press tab to turn it into the picture. a corner letter in the picker says where each emote comes from. with a free heatsync account, a 5,000-slot inventory of your own follows you into any channel.
+• emotes everywhere: 7tv, bttv and ffz emotes, paints and badges draw on their own, in twitch, kick and youtube chat. type a word and press tab to turn it into the picture. save your own emotes on your device and type them in any channel, no account needed; sign in to keep them everywhere.
 
 • keyboard first: message history, replies, a search box that narrows live chat to a word or @name, and opt-in vim keys in the chat box.
 

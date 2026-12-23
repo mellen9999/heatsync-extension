@@ -14,7 +14,7 @@ prepared only. nothing here is submitted and no store metadata was changed. `doc
 | `images/marquee-1400x560.png` | marquee promo tile | large promo tile | |
 
 - category: cws social & communication, edge social. cws tags: `chat, streaming, twitch, kick, youtube, emotes, 7tv`. edge search terms (≤7): `twitch chat, kick chat, youtube live chat, multichat, 7tv emotes, bttv, ffz`. amo tags (fixed list): `chat, social media, streaming, twitch, youtube`.
-- translated long descriptions in `docs/store-description/<locale>.txt` are the old text: re-translate them in the commit that swaps `long.txt` in.
+- translated long descriptions in `docs/store-description/<locale>.txt` follow the english block in `docs/STORE-LISTING.md` (the lead line and the emotes bullet): re-translate them in the same commit that changes it.
 - words people search (multichat, twitch, kick, youtube, 7tv, bttv, ffz) are used where they are literally true. the copy never prices or compares against any emote tool, never says how much is stored or how youtube is read.
 
 ## the pictures
@@ -34,7 +34,7 @@ shots 01-06 were retaken on 1.7.209 for the `[T] [K] [Y]` chips at the box's lef
 
 ## claims checked in code
 
-- 5,000 slots: `MAX_EMOTES_PER_SOURCE` in `src/lib/config.js`, `tests/config.test.js`
+- save on the device, no account: `src/lib/emote-list-store.js`, `tests/emote-list-store.test.js`; the guard on its size is a silent cap, never copy
 - read with no account: `tests/youtube-reads-signed-out.test.js` and the signed-out multichat tests
 - send with the browser's own login: twitch irc in `src/multichat/auth-irc.js` + `src/background/09-irc.js`, kick `kick_send_message`, youtube `youtube_send_message` (`src/background/07-handle-message.js`)
 - needs an account, says so: emote upload (`mc_needs_account`), mention rules (`mc_mr_signin`)
@@ -45,4 +45,4 @@ shots 01-06 were retaken on 1.7.209 for the `[T] [K] [Y]` chips at the box's lef
 - nothing was skipped from the ask. the user card shot has no heatsync profile data (no account in the fixture), so it shows the plain card: session, first seen, recent line, note, actions.
 - 07 shows the card's own `logs` and `chatter` buttons: they are the real ui, never part of any caption or copy. drop 07 if that is a worry.
 - no firefox-specific or edge-specific frame: all three take the same 1280x800 files.
-- the translated long descriptions (34 locales) were not redrafted.
+- the translated long descriptions were redrafted with the english lead line and emotes bullet (12-22).

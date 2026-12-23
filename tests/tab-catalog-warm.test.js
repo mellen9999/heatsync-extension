@@ -89,7 +89,7 @@ describe('the request starts before Tab', () => {
   test('typing "bbq" and pausing asks the catalog once; Tab then finds it in hand with no new request', async () => {
     rig.catalogWarm(() => 'bbq')
     expect(asks).toHaveLength(0) // not on the key itself
-    tick(149)
+    tick(249)
     expect(asks).toHaveLength(0)
     tick(1)
     expect(asks).toEqual(['/api/emote-search?q=bbq&p=7tv,bttv,ffz'])
@@ -107,12 +107,12 @@ describe('the request starts before Tab', () => {
   test('a burst of keys sends nothing until it stops, and asks for the word as it is THEN', async () => {
     let word = 'bb'
     rig.catalogWarm(() => word)
-    tick(100)
+    tick(150)
     word = 'bbq'
     rig.catalogWarm(() => word) // the next key restarts the wait
-    tick(100)
+    tick(150)
     expect(asks).toHaveLength(0)
-    tick(50)
+    tick(100)
     expect(asks).toEqual(['/api/emote-search?q=bbq&p=7tv,bttv,ffz'])
   })
 
@@ -167,7 +167,7 @@ describe('a longer word is cut from a shorter whole answer', () => {
 describe('the next pictures load before the press', () => {
   test('the first five clean pictures start loading when the answer lands, each url once', async () => {
     rig.catalogWarm(() => 'bbq')
-    tick(150)
+    tick(250)
     await settle()
     expect(images).toHaveLength(5)
     expect(images[0]).toBe('https://cdn.example/7tv/bbqSauce.webp')

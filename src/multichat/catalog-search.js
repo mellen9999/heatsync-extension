@@ -12,7 +12,7 @@ const CATALOG_ASK_MS = 4000
 const CATALOG_ASKS_MAX = 20
 // Tab's catalog answer is asked for while the word is still being typed, once typing pauses (not on every key),
 // so the first Tab finds it in hand and the next few pictures already loading.
-const CATALOG_WARM_IDLE_MS = 150
+const CATALOG_WARM_IDLE_MS = 250
 const CATALOG_PRELOAD_IMAGES = 5 // the next pictures Tab will draw
 const CATALOG_PRELOADED_MAX = 200
 // A shorter word's answer under this many rows is the WHOLE answer (the server's cap is 400 catalog rows / 300

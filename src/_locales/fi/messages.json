@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "seuraa ihmisiä tai postaa jotain täyttääksesi tämän välilehden"
   },
+  "mc_feed_follows_empty": {
+    "message": "kukaan seuraamasi ei ole vielä postannut"
+  },
+  "mc_feed_see_hot": {
+    "message": "katso mikä on kuumaa"
+  },
   "mc_social_import_follows": {
     "message": "tuo seurannat twitchistä"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "postaa jotain"
-  },
-  "mc_social_banner_newest": {
-    "message": "uusimmat postaukset · seuraa ihmisiä täyttääksesi feedisi"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "kuumaa tässä kuussa · seuraa ihmisiä täyttääksesi feedisi"
   },
   "mc_social_edited": {
     "message": "(muokattu)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "vaatii twitchiin yhdistetyn heatsync-tilin · porttikielto, timeout ja poisto toimivat ilman sitä"
-  },
-  "mc_social_empty_title": {
-    "message": "ei vielä julkaisuja — seuraa ihmisiä tai julkaise"
   },
   "mc_whisper_open_twitch": {
     "message": "avaa twitch.tv-välilehti kuiskataksesi"

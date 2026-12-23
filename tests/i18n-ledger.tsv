@@ -442,6 +442,7 @@ mc_feed_close_player	1e6414c4	f6d5aaf7
 mc_feed_delete_failed	1a90b2d1	370fc2cc
 mc_feed_embed_load	bacd5a7b	734a9728
 mc_feed_fill_chat	2002b89e	7637c3a3
+mc_feed_follows_empty	6f7296c3	ded90f6b
 mc_feed_image_unavailable	00befd50	8d7ebae9
 mc_feed_loading_chat_line	e07239a5	0429623f
 mc_feed_loading_name	82bd33d0	7754a9b0
@@ -465,6 +466,7 @@ mc_feed_report_spam	26017e08	af93c9e9
 mc_feed_reported	a5f0d7aa	2d7bae54
 mc_feed_repost	1bb8f97a	df79e75d
 mc_feed_reposted	edd4bb0b	056ec95f
+mc_feed_see_hot	6a5aba27	625a93e1
 mc_feed_share	a9c9fc38	4632dd36
 mc_feed_upvote	d14d2254	f854c0a5
 mc_feed_upvote_remove	b74994d6	2d934ef5
@@ -1689,15 +1691,12 @@ mc_slash_leg_many	a13b3fd6	1c83440f
 mc_social_all	13254bc4	c956f58f
 mc_social_anonymous	d37775ce	3897d3b1
 mc_social_back	f3f4be95	fec2b1e6
-mc_social_banner_hot_month	1c2b89b2	db94ca1e
-mc_social_banner_newest	25176cd8	335fb910
 mc_social_confirm_delete	dfb60c51	8827b15d
 mc_social_discover_people	fdfd459f	b23d82b0
 mc_social_duplicate	34aff229	907e3842
 mc_social_edit_empty	800ccdff	06abea6e
 mc_social_edit_failed	1f71f3fe	eada68da
 mc_social_edited	ee60fcc9	da766427
-mc_social_empty_title	c370d5b8	087d27f8
 mc_social_failed	e0accfb4	db68091e
 mc_social_failed_feed	c0de5465	70e9fcfc
 mc_social_failed_feed_auth	c395848e	78c29a7b

@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "theo dõi ai đó hoặc đăng gì đó để lấp đầy tab này"
   },
+  "mc_feed_follows_empty": {
+    "message": "chưa ai bạn theo dõi đăng bài"
+  },
+  "mc_feed_see_hot": {
+    "message": "xem gì đang nổi bật"
+  },
   "mc_social_import_follows": {
     "message": "nhập danh sách theo dõi từ twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "đăng gì đó"
-  },
-  "mc_social_banner_newest": {
-    "message": "bài mới nhất · theo dõi người dùng để lấp đầy bảng tin"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "nổi bật tháng này · theo dõi người dùng để lấp đầy bảng tin"
   },
   "mc_social_edited": {
     "message": "(đã sửa)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "cần tài khoản heatsync đã liên kết với twitch · ban, timeout và xoá vẫn dùng được khi không có"
-  },
-  "mc_social_empty_title": {
-    "message": "chưa có bài đăng — theo dõi mọi người hoặc đăng bài"
   },
   "mc_whisper_open_twitch": {
     "message": "mở một tab twitch.tv để nhắn thì thầm"

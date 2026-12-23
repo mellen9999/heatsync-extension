@@ -26,8 +26,6 @@ function feed(count, { saysMore = true } = {}) {
     feedRendered: 0,
     feedHasMore: true,
     feedLastFetch: 0,
-    feedFromHotFallback: false,
-    feedFallbackIsCold: false,
     currentTab: 'feed',
     isOpMsg: () => true,
     hsLocalFollowMode: () => false,
@@ -89,4 +87,12 @@ test('a full page with repeats in it still means there is more, when the server 
   await f.fetchFeed(true)
   expect(f.scope.feedMessages.length).toBe(58)
   expect(f.scope.feedHasMore).toBe(true)
+})
+
+test('signed in, nobody you follow has posted: the feed asks for follows only and stays empty, no hot list in it', async () => {
+  const f = feed(0)
+  await f.fetchFeed()
+  expect(f.asked).toEqual(['/api/messages?sort=time&limit=30&page=1&following=true'])
+  expect(f.scope.feedMessages).toEqual([])
+  expect(f.scope.feedLoaded).toBe(true)
 })

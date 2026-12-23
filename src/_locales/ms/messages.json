@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "ikut orang atau kirim sesuatu untuk isi tab ini"
   },
+  "mc_feed_follows_empty": {
+    "message": "belum ada orang yang anda ikuti membuat kiriman"
+  },
+  "mc_feed_see_hot": {
+    "message": "lihat apa yang hangat"
+  },
   "mc_social_import_follows": {
     "message": "import ikutan dari twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "kirim sesuatu"
-  },
-  "mc_social_banner_newest": {
-    "message": "kiriman terbaru · ikut orang untuk isi suapan anda"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "hangat bulan ini · ikut orang untuk isi suapan anda"
   },
   "mc_social_edited": {
     "message": "(diedit)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "perlukan akaun heatsync yang dipautkan ke twitch · ban, timeout dan padam berfungsi tanpanya"
-  },
-  "mc_social_empty_title": {
-    "message": "belum ada siaran — ikut orang atau siarkan"
   },
   "mc_whisper_open_twitch": {
     "message": "buka tab twitch.tv untuk berbisik"

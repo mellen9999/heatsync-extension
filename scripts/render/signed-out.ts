@@ -107,12 +107,16 @@ export async function signedOutCheck() {
     const tab = (name: string) =>
       p.evaluate((n) => (document.querySelector(`.hs-mc-tab[data-tab="${n}"]`) as HTMLElement).click(), name)
 
-    // the feed's own line: no "log in to follow people" (the device keeps follows), and the public read is shown
+    // the feed is follows only: none yet, so its card says so with no "log in" (the device keeps follows), no
+    // stranger's post fills it, and what's hot is one link to the site
     await tab('feed')
-    await p.waitForSelector('.hs-mc-feed-fallback-banner', { timeout: 15_000 })
-    const banner = await p.locator('.hs-mc-feed-fallback-banner').innerText()
-    if (/log in/i.test(banner)) fail(`the feed banner sends a signed-out reader to log in: ${JSON.stringify(banner)}`)
-    ok(`the feed banner does not ask for a login (${JSON.stringify(banner)})`)
+    await p.waitForSelector('.hs-mc-empty-card .hs-mc-empty-title', { timeout: 15_000 })
+    const title = await p.locator('.hs-mc-empty-card .hs-mc-empty-title').innerText()
+    if (/log in/i.test(title)) fail(`the empty feed sends a signed-out reader to log in: ${JSON.stringify(title)}`)
+    if (await p.$('#hs-mc-messages [data-msg-id]')) fail('a post sits in a follows feed that follows nobody')
+    const hot = await p.getAttribute('.hs-mc-empty-card a.hs-mc-empty-btn.primary', 'href')
+    if (hot !== 'https://heatsync.org/feed') fail(`the empty feed's hot link goes to ${hot}`)
+    ok(`the empty feed asks no login (${JSON.stringify(title)}), shows no stranger, and links to what's hot`)
 
     // a post from the feed with no account goes out as anonymous: sent, with no token, and no login sentence
     const posts = () => asked.filter((a) => a.startsWith('POST /api/messages'))

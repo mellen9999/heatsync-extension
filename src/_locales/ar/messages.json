@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "تابع الناس أو انشر شيئًا لملء هذا التبويب"
   },
+  "mc_feed_follows_empty": {
+    "message": "لم ينشر أحد ممن تتابعهم بعد"
+  },
+  "mc_feed_see_hot": {
+    "message": "شاهد الرائج"
+  },
   "mc_social_import_follows": {
     "message": "استيراد المتابَعين من twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "انشر شيئًا"
-  },
-  "mc_social_banner_newest": {
-    "message": "أحدث المنشورات · تابع الناس لملء خلاصتك"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "الأكثر رواجًا هذا الشهر · تابع الناس لملء خلاصتك"
   },
   "mc_social_edited": {
     "message": "(معدّل)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "يحتاج إلى حساب heatsync مرتبط بتويتش · الحظر والكتم المؤقت والحذف تعمل بدونه"
-  },
-  "mc_social_empty_title": {
-    "message": "لا منشورات بعد — تابع أشخاصًا أو انشر"
   },
   "mc_whisper_open_twitch": {
     "message": "افتح تبويب twitch.tv لإرسال همسة"

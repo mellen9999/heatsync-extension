@@ -176,14 +176,14 @@ describe('the feed signed out', () => {
       `const { apiFetch, isOpMsg, hsPaneTaken, feedBookmarksLoad, log, api } = env
 const hsAuthToken = false
 let feedLoading = false, feedLoaded = false, feedMessages = [], feedPage = 1, feedCursor = null, feedHasMore = true
-let feedRendered = 0, feedFromHotFallback = false, feedFallbackIsCold = false, feedLastFetch = 0, currentTab = 'x'
+let feedRendered = 0, feedLastFetch = 0, currentTab = 'x'
 ${LIB}
 ${LOCAL_FEED}
 const noteSeenEvent = () => {}
 const renderFeed = () => {}
 const renderFeedAppend = () => {}
 ${FEED}
-return { fetchFeed, get: () => ({ feedMessages, feedCursor, feedHasMore, feedFromHotFallback }) }`,
+return { fetchFeed, get: () => ({ feedMessages, feedCursor, feedHasMore, feedLoaded }) }`,
     )({
       apiFetch: async (path) => {
         asked.push(path)
@@ -215,11 +215,12 @@ return { fetchFeed, get: () => ({ feedMessages, feedCursor, feedHasMore, feedFro
     await r.fetchFeed(true)
     expect(r.asked[1]).toBe('/api/messages?authors=u1,kick_9&sort=time&limit=30&cursor=c1')
   })
-  test('no follows: no request for them, the hot fallback fills the tab', async () => {
+  test('no follows: no request, and no stranger fills the feed (it is follows only, hot is a link)', async () => {
     const r = rig([])
     await r.fetchFeed()
-    expect(r.asked).toEqual(['/api/messages/hot?limit=30&hours=720'])
-    expect(r.get().feedFromHotFallback).toBe(true)
+    expect(r.asked).toEqual([])
+    expect(r.get().feedMessages).toEqual([])
+    expect(r.get().feedLoaded).toBe(true)
   })
 })
 

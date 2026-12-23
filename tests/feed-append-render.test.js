@@ -47,7 +47,7 @@ describe('feed append render', () => {
   })
 
   test('feedHasMore goes false at the 150 cap', () => {
-    expect(fetchFeedSrc).toMatch(/usedHotFallback \|\| feedMessages\.length >= 150/)
+    expect(fetchFeedSrc).toMatch(/feedHasMore =\s*feedMessages\.length >= 150/)
   })
 
   test('full renderFeed still resets scroll (fresh-load behavior unchanged)', () => {

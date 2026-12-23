@@ -421,7 +421,6 @@ const FEED_REVEAL_STEP = 12
 let feedRendered = 0
 let feedHasMore = true
 let feedLastFetch = 0 // Timestamp of last feed fetch
-let feedFromHotFallback = false // true when /following was empty + we showed /hot instead
 // The people the follows feed is about, by lowercase name: the background's list (signed in heatsync's follows,
 // signed out this browser's). The socket hands every new post on the site to every panel (feed:new, for the
 // chat's [OP] rows), and a live post used to join the follows list whoever wrote it: strangers on top of a
@@ -432,17 +431,11 @@ function setFeedFollowedNames(users) {
     (Array.isArray(users) ? users : []).map((u) => String(u || '').toLowerCase()).filter(Boolean),
   )
 }
-/** What a live [OP] does to the follows feed: 'add' it on top, 'refetch' (a follow posted while the tab shows the
- *  hot fallback: the follows list is no longer empty), or 'skip' (someone you don't follow). */
+/** What a live [OP] does to the follows feed: 'add' it on top, or 'skip' it (someone you don't follow). */
 function feedLiveOpAction(f) {
   const name = String(f?.username || '').toLowerCase()
-  if (!name || !feedFollowedNames?.has(name)) return 'skip'
-  return feedFromHotFallback ? 'refetch' : 'add'
+  return name && feedFollowedNames?.has(name) ? 'add' : 'skip'
 }
-// /hot itself had nothing carrying heat and served newest-first instead (server sets
-// `fallback`). The banner must not call those posts hot — that is the one thing the
-// fallback exists to avoid.
-let feedFallbackIsCold = false
 const FEED_STALE_MS = 120000 // 2 minutes
 
 // Feed scroll state — handler ref for teardown only, infinite-scroll trigger
@@ -1529,13 +1522,9 @@ function listenForSocialEvents() {
         // Following tab is OPs only — replies still update their thread + the
         // parent's reply_count below, but never get unshifted as a top-level row.
         // And only the people you follow: the socket sends every post on the site.
-        const act = isOpMsg(msg.data) ? feedLiveOpAction(msg.data) : 'skip'
-        if (act === 'add') {
+        if (isOpMsg(msg.data) && feedLiveOpAction(msg.data) === 'add') {
           feedMessages.unshift(msg.data)
           if (feedMessages.length > 150) feedMessages.pop()
-        } else if (act === 'refetch') {
-          feedLoaded = false
-          if (currentTab === 'feed') renderFeed()
         }
 
         // Real-time thread update: if reply to the active thread, append it
@@ -2010,48 +1999,8 @@ async function fetchFeed(append = false) {
     }
     return
   }
-  let msgs = (resp.data?.messages || []).filter((m) => m.username !== 'Anonymous' && isOpMsg(m))
-  let usedHotFallback = false
-  let hotWasCold = false
-
-  // Following empty → fallback to /api/messages/hot (heat-sorted, last 30d) so
-  // the tab shows SOMETHING discoverable instead of an empty wall. Only on the
-  // initial page (append=false) — paginating shouldn't trigger fallback.
-  //
-  // NO auth gate. There used to be one (`&& hsAuthToken`), on the reasoning that
-  // a logged-out user gets the empty card's login CTA instead. That was sound
-  // while it lasted: /api/messages/hot itself returned [] for weeks, so the gate
-  // was choosing between a login card and a blank wall, and the card won. It now
-  // serves 30 real rows anonymously (fixed 2026-08-16, server-side), so the
-  // choice is between a login card and actual content, and the card loses.
-  //
-  // A logged-out session is EVERY brand-new install — someone who just did the
-  // hard part and installed a browser extension. Demanding OAuth before showing
-  // them a single post is the highest-friction possible first screen, and it is
-  // the opposite of what every other heatsync surface promises ("no account
-  // needed"). The ask isn't lost: the
-  // fallback banner below carries the login nudge for logged-out sessions, so
-  // they get the proof AND the CTA instead of the CTA alone.
-  //
-  // Anon rows are safe to show here — the server scrubs them (lib/scrub-identity).
-  if (!append && msgs.length === 0) {
-    try {
-      const hotResp = await apiFetch('/api/messages/hot?limit=30&hours=720', { auth: true })
-      if (hotResp.ok) {
-        // No anon filter here, deliberately: this path runs only when the follows feed
-        // came back empty, i.e. on every new install, and its whole job is to avoid a
-        // blank wall. Dropping anon posts threw away ~a sixth of everything available.
-        // The server serves anon rows fully scrubbed (lib/scrub-identity), so there is
-        // nothing to hide from here.
-        const hotMsgs = (hotResp.data?.messages || []).filter((m) => isOpMsg(m))
-        if (hotMsgs.length > 0) {
-          msgs = hotMsgs.map((m) => Object.assign({}, m, { _fromHotFallback: true }))
-          usedHotFallback = true
-          hotWasCold = hotResp.data?.fallback === true
-        }
-      }
-    } catch (_) {}
-  }
+  // the feed is the people you follow and nobody else: an empty answer stays empty (its card links to what's hot)
+  const msgs = (resp.data?.messages || []).filter((m) => m.username !== 'Anonymous' && isOpMsg(m))
 
   if (append) {
     // pages count from the newest post: one that arrived since shifts them, and a page repeats rows
@@ -2069,24 +2018,16 @@ async function fetchFeed(append = false) {
     } else {
       feedMessages = msgs
     }
-    feedCursor = usedHotFallback ? null : resp.data?.pagination?.nextCursor || null
+    feedCursor = resp.data?.pagination?.nextCursor || null
     feedPage = 1
     feedRendered = 0
-    feedFromHotFallback = usedHotFallback
-    feedFallbackIsCold = hotWasCold
   }
   // Clamp after bulk load — push-path uses .pop() cap but server can return >150 in one fetch.
   if (feedMessages.length > 150) feedMessages.length = 150
-  // Hot fallback returns sorted-by-heat from past 30d — never paginate that;
-  // would conflict with the heat ranking on subsequent pages. At the 150 cap
-  // the clamp above discards everything further fetches return, so hasMore
-  // must go false with it or the scroll sentinel fetches-and-drops forever.
+  // At the 150 cap the clamp above discards everything further fetches return,
+  // so hasMore must go false with it or the scroll sentinel fetches-and-drops forever.
   feedHasMore =
-    usedHotFallback || feedMessages.length >= 150
-      ? false
-      : local
-        ? !!feedCursor
-        : (resp.data?.pagination?.hasMore ?? msgs.length >= 30)
+    feedMessages.length >= 150 ? false : local ? !!feedCursor : (resp.data?.pagination?.hasMore ?? msgs.length >= 30)
   feedLoaded = true
   feedLastFetch = Date.now()
   // Seed latestAt.live from the newest post we just got. Without this, the
@@ -2110,7 +2051,8 @@ async function fetchFeed(append = false) {
 
 // Onboarding card shown when feed has no posts. Replaces the bare
 // "no posts yet" sentinel that produced an immediate uninstall cliff.
-// Variants: anonymous (what to do here; the login is a small note) vs authed (import-twitch + discover + post).
+// The feed is follows only: the card says nobody you follow has posted and links to what's hot on the site,
+// never mixing strangers in. Variants: anonymous (the login is a small note) vs authed (import-twitch).
 function _renderFeedEmptyCard() {
   const card = document.createElement('div')
   card.className = 'hs-mc-empty-card'
@@ -2121,17 +2063,25 @@ function _renderFeedEmptyCard() {
   sub.className = 'hs-mc-empty-sub'
   const actions = document.createElement('div')
   actions.className = 'hs-mc-empty-actions'
+  // what's hot lives on the site; the feed here stays the people you follow
+  const hot = document.createElement('a')
+  hot.className = 'hs-mc-empty-btn primary'
+  hot.textContent = t('mc_feed_see_hot')
+  hot.href = 'https://heatsync.org/feed'
+  hot.target = '_blank'
+  hot.rel = 'noopener noreferrer'
+  actions.appendChild(hot)
 
   // signed out is every fresh install: say what to do here (follow, post), not "log in".
   // The account is one small line at the foot, the rest works on the device.
+  title.textContent = t('mc_feed_follows_empty')
   if (!hsAuthToken) {
-    title.textContent = t('mc_social_empty_title')
     sub.textContent = t('mc_social_home_sub')
 
     // no account: the follows can still come from the browser's twitch login, kept on this device
     if (hsLocalFollowMode()) {
       const syncBtn = document.createElement('button')
-      syncBtn.className = 'hs-mc-empty-btn primary'
+      syncBtn.className = 'hs-mc-empty-btn'
       syncBtn.textContent = t('mc_social_import_follows')
       syncBtn.addEventListener('click', async () => {
         if (syncBtn.disabled) return
@@ -2149,7 +2099,6 @@ function _renderFeedEmptyCard() {
       actions.appendChild(syncBtn)
     }
   } else {
-    title.textContent = t('mc_social_no_posts')
     sub.textContent = t('mc_social_no_posts_sub')
     actions.appendChild(_feedImportFollowsBtn())
   }
@@ -2201,7 +2150,7 @@ function _renderFeedEmptyCard() {
 // the signed-in "import follows from twitch" button of the empty feed card
 function _feedImportFollowsBtn() {
   const importBtn = document.createElement('button')
-  importBtn.className = 'hs-mc-empty-btn primary'
+  importBtn.className = 'hs-mc-empty-btn'
   importBtn.textContent = t('mc_social_import_follows')
   importBtn.addEventListener('click', async () => {
     if (importBtn.disabled) return
@@ -2264,6 +2213,13 @@ function feedPlaceRestore(msgsEl, p) {
   } else msgsEl.scrollTop = p.top
 }
 
+function feedLoadingLine(msgsEl) {
+  const loading = document.createElement('div')
+  loading.className = 'hs-mc-empty'
+  loading.textContent = t('mc_social_loading_feed')
+  msgsEl.appendChild(loading)
+}
+
 function renderFeed() {
   if (currentTab !== 'feed') return // a late answer (saved edit, thread fetch) must not paint over another tab
   if (hsPaneTaken()) return // a card, a panel, a picture or a form owns the pane
@@ -2308,11 +2264,15 @@ function renderFeed() {
       fetchFeed()
       return
     }
-    const loading = document.createElement('div')
-    loading.className = 'hs-mc-empty'
-    loading.textContent = t('mc_social_loading_feed')
-    msgsEl.appendChild(loading)
+    feedLoadingLine(msgsEl)
     fetchFeed()
+    return
+  }
+  // the first answer is still on its way: the empty card now would say nobody you follow posted, too early
+  if (!feedLoaded) {
+    _feedVirtualTeardown(msgsEl)
+    msgsEl.textContent = ''
+    feedLoadingLine(msgsEl)
     return
   }
 
@@ -2346,20 +2306,6 @@ function renderFeed() {
   msgsEl.style.position = ''
 
   const frag = document.createDocumentFragment()
-  // Hot-fallback banner — set when following=true returned 0 and we filled the
-  // tab with /api/messages/hot. Says "no follows yet" + invites action. Pure
-  // DOM construction (no innerHTML) — both strings are static, the hook flags
-  // any innerHTML anyway.
-  if (feedFromHotFallback) {
-    // One reverse-video line: reads as a section header, not a post.
-    const banner = document.createElement('div')
-    banner.className = 'hs-mc-feed-fallback-banner'
-    banner.style.cssText =
-      'padding:2px 10px;background:var(--hs-fg);color:var(--hs-bg);font-size:13px;margin-bottom:4px;line-height:18px'
-    // signed out follows too: they live on this device, so the nudge is the same one
-    banner.textContent = feedFallbackIsCold ? t('mc_social_banner_newest') : t('mc_social_banner_hot_month')
-    frag.appendChild(banner)
-  }
   let zebraCount = 0
   for (let i = 0; i < items.length; i++) {
     const div = buildFeedMessageDiv(items[i])

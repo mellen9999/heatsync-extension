@@ -41,25 +41,46 @@ function card({ token, localFollows = false } = {}) {
 
 const buttons = (c) => [...c.querySelectorAll('.hs-mc-empty-actions > *')].map((b) => b.textContent)
 
-test('signed out: the title says what to do, no login button in the actions, login is a small note', () => {
+test('signed out: nobody you follow has posted, no login button in the actions, login is a small note', () => {
   const c = card({ token: null })
-  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_social_empty_title')
-  expect(buttons(c)).toEqual(['mc_social_discover_people', 'mc_social_post_something'])
-  expect(c.querySelector('.hs-mc-empty-actions a')).toBeNull()
+  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_feed_follows_empty')
+  expect(buttons(c)).toEqual(['mc_feed_see_hot', 'mc_social_discover_people', 'mc_social_post_something'])
+  // the one link in the actions is what's hot on the site, never the login
+  expect([...c.querySelectorAll('.hs-mc-empty-actions a')].map((x) => x.getAttribute('href'))).toEqual([
+    'https://heatsync.org/feed',
+  ])
   const note = c.querySelector('.hs-mc-empty-note')
   expect(note.textContent).toContain('mc_social_home_note')
   expect(note.querySelector('a').getAttribute('href')).toBe('https://heatsync.org/login')
 })
 
-test('signed out with a twitch login in the browser: import follows leads, on the device', () => {
+test('signed out with a twitch login in the browser: what is hot leads, import follows next, on the device', () => {
   const c = card({ token: null, localFollows: true })
-  expect(buttons(c)).toEqual(['mc_social_import_follows', 'mc_social_discover_people', 'mc_social_post_something'])
-  expect(c.querySelector('.hs-mc-empty-btn.primary').textContent).toBe('mc_social_import_follows')
+  expect(buttons(c)).toEqual([
+    'mc_feed_see_hot',
+    'mc_social_import_follows',
+    'mc_social_discover_people',
+    'mc_social_post_something',
+  ])
+  expect([...c.querySelectorAll('.hs-mc-empty-btn.primary')].map((b) => b.textContent)).toEqual(['mc_feed_see_hot'])
 })
 
-test('signed in: unchanged — import, discover, post, no login note', () => {
+test('signed in: see what is hot, import, discover, post, no login note', () => {
   const c = card({ token: 'tok' })
-  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_social_no_posts')
-  expect(buttons(c)).toEqual(['mc_social_import_follows', 'mc_social_discover_people', 'mc_social_post_something'])
+  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_feed_follows_empty')
+  expect(buttons(c)).toEqual([
+    'mc_feed_see_hot',
+    'mc_social_import_follows',
+    'mc_social_discover_people',
+    'mc_social_post_something',
+  ])
   expect(c.querySelector('.hs-mc-empty-note')).toBeNull()
+})
+
+test("what's hot is a link to the site's hot feed in a new tab: the feed here stays the people you follow", () => {
+  const a = card({ token: 'tok' }).querySelector('.hs-mc-empty-btn.primary')
+  expect(a.tagName).toBe('A')
+  expect(a.getAttribute('href')).toBe('https://heatsync.org/feed')
+  expect(a.getAttribute('target')).toBe('_blank')
+  expect(a.getAttribute('rel')).toBe('noopener noreferrer')
 })

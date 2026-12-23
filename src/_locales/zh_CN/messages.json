@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "关注用户或发点什么来填充此标签页"
   },
+  "mc_feed_follows_empty": {
+    "message": "你关注的人还没有发帖"
+  },
+  "mc_feed_see_hot": {
+    "message": "看看什么最热门"
+  },
   "mc_social_import_follows": {
     "message": "从 twitch 导入关注"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "发点什么"
-  },
-  "mc_social_banner_newest": {
-    "message": "最新帖子 · 关注用户来充实你的动态"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "本月热门 · 关注用户来充实你的动态"
   },
   "mc_social_edited": {
     "message": "（已编辑）"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "需要关联 twitch 的 heatsync 账号 · 封禁、禁言和删除无需账号也能用"
-  },
-  "mc_social_empty_title": {
-    "message": "还没有帖子 — 关注别人或发一条"
   },
   "mc_whisper_open_twitch": {
     "message": "打开 twitch.tv 标签页才能发私信"

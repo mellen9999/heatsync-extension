@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "ακολούθησε άτομα ή ανάρτησε κάτι για να γεμίσει η καρτέλα"
   },
+  "mc_feed_follows_empty": {
+    "message": "κανείς απ’ όσους ακολουθείς δεν έχει αναρτήσει ακόμα"
+  },
+  "mc_feed_see_hot": {
+    "message": "δες τι είναι δημοφιλές"
+  },
   "mc_social_import_follows": {
     "message": "εισαγωγή ακολούθων από το twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "ανάρτησε κάτι"
-  },
-  "mc_social_banner_newest": {
-    "message": "νεότερες αναρτήσεις · ακολούθησε άτομα για να γεμίσει το feed σου"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "δημοφιλή αυτόν τον μήνα · ακολούθησε άτομα για να γεμίσει το feed σου"
   },
   "mc_social_edited": {
     "message": "(επεξεργασμένο)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "απαιτεί λογαριασμό heatsync συνδεδεμένο με το twitch · το ban, το timeout και η διαγραφή λειτουργούν και χωρίς αυτόν"
-  },
-  "mc_social_empty_title": {
-    "message": "καμία ανάρτηση ακόμα — ακολούθησε άτομα ή ανάρτησε"
   },
   "mc_whisper_open_twitch": {
     "message": "άνοιξε μια καρτέλα twitch.tv για να στείλεις ψίθυρο"

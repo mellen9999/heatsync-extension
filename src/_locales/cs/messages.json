@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "sleduj lidi nebo něco napiš, ať se tab zaplní"
   },
+  "mc_feed_follows_empty": {
+    "message": "nikdo, koho sleduješ, zatím nic nezveřejnil"
+  },
+  "mc_feed_see_hot": {
+    "message": "podívej se, co je žhavé"
+  },
   "mc_social_import_follows": {
     "message": "importovat sledované z twitche"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "napsat příspěvek"
-  },
-  "mc_social_banner_newest": {
-    "message": "nejnovější příspěvky · sleduj lidi a naplň si feed"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "žhavé tento měsíc · sleduj lidi a naplň si feed"
   },
   "mc_social_edited": {
     "message": "(upraveno)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "vyžaduje účet heatsync propojený s twitchem · ban, timeout a smazání fungují i bez něj"
-  },
-  "mc_social_empty_title": {
-    "message": "zatím žádné příspěvky — sleduj lidi nebo napiš"
   },
   "mc_whisper_open_twitch": {
     "message": "otevři kartu twitch.tv a pošli šeptání"

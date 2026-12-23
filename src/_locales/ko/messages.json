@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "사람을 팔로우하거나 글을 써서 이 탭을 채워봐"
   },
+  "mc_feed_follows_empty": {
+    "message": "팔로우한 사람이 아직 글을 올리지 않았어"
+  },
+  "mc_feed_see_hot": {
+    "message": "지금 인기 있는 글 보기"
+  },
   "mc_social_import_follows": {
     "message": "twitch 팔로우 가져오기"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "글 쓰기"
-  },
-  "mc_social_banner_newest": {
-    "message": "최신 글 · 사람을 팔로우해 피드를 채워봐"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "이번 달 인기 · 사람을 팔로우해 피드를 채워봐"
   },
   "mc_social_edited": {
     "message": "(수정됨)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch와 연결된 heatsync 계정이 필요해요 · 밴, 타임아웃, 삭제는 계정 없이도 돼요"
-  },
-  "mc_social_empty_title": {
-    "message": "아직 글이 없어요 — 사람을 팔로우하거나 글을 올려요"
   },
   "mc_whisper_open_twitch": {
     "message": "귓속말을 보내려면 twitch.tv 탭을 여세요"

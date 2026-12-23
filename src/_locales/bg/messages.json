@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "следвай хора или публикувай нещо, за да се напълни този таб"
   },
+  "mc_feed_follows_empty": {
+    "message": "никой, когото следваш, още не е публикувал"
+  },
+  "mc_feed_see_hot": {
+    "message": "виж какво е горещо"
+  },
   "mc_social_import_follows": {
     "message": "импортирай последваните от twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "публикувай нещо"
-  },
-  "mc_social_banner_newest": {
-    "message": "най-нови постове · следвай хора, за да напълниш feed-а си"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "горещо този месец · следвай хора, за да напълниш feed-а си"
   },
   "mc_social_edited": {
     "message": "(редактиран)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "изисква heatsync акаунт, свързан с twitch · бан, таймаут и изтриване работят и без него"
-  },
-  "mc_social_empty_title": {
-    "message": "още няма публикации — последвай хора или публикувай"
   },
   "mc_whisper_open_twitch": {
     "message": "отвори раздел twitch.tv, за да пишеш шепот"

@@ -16,9 +16,8 @@ const start = SRC.indexOf('let feedFollowedNames = null')
 const end = SRC.indexOf('\n}\n', SRC.indexOf('function feedLiveOpAction')) + 3
 const block = SRC.slice(start, end)
 
-function harness(fallback = false) {
-  const make = new Function('feedFromHotFallback', `${block}\nreturn { setFeedFollowedNames, feedLiveOpAction }`)
-  return make(fallback)
+function harness() {
+  return new Function(`${block}\nreturn { setFeedFollowedNames, feedLiveOpAction }`)()
 }
 
 describe('feedLiveOpAction', () => {
@@ -46,13 +45,6 @@ describe('feedLiveOpAction', () => {
     expect(h.feedLiveOpAction({ username: '' })).toBe('skip')
     expect(h.feedLiveOpAction(null)).toBe('skip')
   })
-
-  test('a follow posting while the tab shows the hot fallback asks for the follows list again', () => {
-    const h = harness(true)
-    h.setFeedFollowedNames(['alice'])
-    expect(h.feedLiveOpAction({ username: 'alice' })).toBe('refetch')
-    expect(h.feedLiveOpAction({ username: 'carol' })).toBe('skip')
-  })
 })
 
 describe('the new-message handler', () => {
@@ -62,8 +54,7 @@ describe('the new-message handler', () => {
   )
 
   test('unshifts a live [OP] only on the answer add', () => {
-    expect(handler).toContain('feedLiveOpAction(msg.data)')
-    expect(handler).toMatch(/if \(act === 'add'\) \{\s*feedMessages\.unshift\(msg\.data\)/)
+    expect(handler).toMatch(/feedLiveOpAction\(msg\.data\) === 'add'\) \{\s*feedMessages\.unshift\(msg\.data\)/)
     expect(handler.match(/feedMessages\.unshift/g)?.length).toBe(1)
   })
 

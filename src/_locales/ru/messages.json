@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "подпишись на людей или запости что-нибудь, чтобы наполнить вкладку"
   },
+  "mc_feed_follows_empty": {
+    "message": "никто из твоих подписок ещё ничего не опубликовал"
+  },
+  "mc_feed_see_hot": {
+    "message": "посмотреть, что горячее"
+  },
   "mc_social_import_follows": {
     "message": "импорт подписок из twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "запостить что-нибудь"
-  },
-  "mc_social_banner_newest": {
-    "message": "новые посты · подпишись на людей, чтобы наполнить ленту"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "горячее за месяц · подпишись на людей, чтобы наполнить ленту"
   },
   "mc_social_edited": {
     "message": "(изменено)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "нужен аккаунт heatsync, привязанный к twitch · бан, таймаут и удаление работают и без него"
-  },
-  "mc_social_empty_title": {
-    "message": "пока нет постов — подпишись на людей или напиши сам"
   },
   "mc_whisper_open_twitch": {
     "message": "открой вкладку twitch.tv, чтобы отправить шёпот"

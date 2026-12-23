@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "segui persone o pubblica qualcosa per riempire questo tab"
   },
+  "mc_feed_follows_empty": {
+    "message": "nessuno che segui ha ancora postato"
+  },
+  "mc_feed_see_hot": {
+    "message": "guarda cosa c'è di caldo"
+  },
   "mc_social_import_follows": {
     "message": "importa i follow da twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "pubblica qualcosa"
-  },
-  "mc_social_banner_newest": {
-    "message": "post più recenti · segui persone per riempire il feed"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "più caldi del mese · segui persone per riempire il feed"
   },
   "mc_social_edited": {
     "message": "(modificato)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "serve un account heatsync collegato a twitch · ban, timeout ed elimina funzionano anche senza"
-  },
-  "mc_social_empty_title": {
-    "message": "ancora nessun post — segui qualcuno o scrivi"
   },
   "mc_whisper_open_twitch": {
     "message": "apri una scheda twitch.tv per sussurrare"

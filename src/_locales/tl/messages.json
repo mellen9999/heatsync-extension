@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "mag-follow ng mga tao o mag-post para mapunan ang tab na ito"
   },
+  "mc_feed_follows_empty": {
+    "message": "wala pang nag-post sa mga sinusundan mo"
+  },
+  "mc_feed_see_hot": {
+    "message": "tingnan kung ano ang patok"
+  },
   "mc_social_import_follows": {
     "message": "i-import ang follows mula sa twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "mag-post ng kahit ano"
-  },
-  "mc_social_banner_newest": {
-    "message": "pinakabagong post · mag-follow ng mga tao para mapunan ang feed mo"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "hot ngayong buwan · mag-follow ng mga tao para mapunan ang feed mo"
   },
   "mc_social_edited": {
     "message": "(na-edit)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "kailangan ng heatsync account na naka-link sa twitch · gumagana ang ban, timeout at delete kahit wala nito"
-  },
-  "mc_social_empty_title": {
-    "message": "wala pang post — mag-follow ng tao o mag-post"
   },
   "mc_whisper_open_twitch": {
     "message": "magbukas ng twitch.tv tab para mag-whisper"

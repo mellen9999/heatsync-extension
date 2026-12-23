@@ -69,8 +69,8 @@ function page(initial) {
   const api = new Function(
     ...names,
     `let currentTab = 'feed', tabBarElement = null, activeThread = null, feedLoaded = true, feedLoading = false
-     let feedLastFetch = Date.now(), feedRendered = 0, feedHasMore = false, feedFromHotFallback = true
-     let feedFallbackIsCold = false, zebraEnabled = false, isProgrammaticScroll = false
+     let feedLastFetch = Date.now(), feedRendered = 0, feedHasMore = false
+     let zebraEnabled = false, isProgrammaticScroll = false
      const ResizeObserver = undefined, resolvePendingFeedEmbeds = undefined, config = { channels: [] }
      let feedMessages = []
      ${BODY}

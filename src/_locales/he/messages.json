@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "עקוב אחרי אנשים או פרסם משהו כדי למלא את הלשונית"
   },
+  "mc_feed_follows_empty": {
+    "message": "אף אחד שאתה עוקב אחריו עוד לא פרסם"
+  },
+  "mc_feed_see_hot": {
+    "message": "ראה מה חם"
+  },
   "mc_social_import_follows": {
     "message": "ייבא עוקבים מ-twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "פרסם משהו"
-  },
-  "mc_social_banner_newest": {
-    "message": "הפוסטים החדשים · עקוב אחרי אנשים כדי למלא את הפיד"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "חם החודש · עקוב אחרי אנשים כדי למלא את הפיד"
   },
   "mc_social_edited": {
     "message": "(נערך)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "דורש חשבון heatsync מקושר ל-twitch · חסימה, טיימאאוט ומחיקה עובדים גם בלי"
-  },
-  "mc_social_empty_title": {
-    "message": "אין פוסטים עדיין — עקוב אחרי אנשים או פרסם"
   },
   "mc_whisper_open_twitch": {
     "message": "פתח לשונית twitch.tv כדי ללחוש"

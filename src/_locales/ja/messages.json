@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "誰かをフォローするか投稿すると、このタブが埋まる"
   },
+  "mc_feed_follows_empty": {
+    "message": "フォロー中の人はまだ投稿していません"
+  },
+  "mc_feed_see_hot": {
+    "message": "人気の投稿を見る"
+  },
   "mc_social_import_follows": {
     "message": "twitch からフォローを取り込む"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "投稿する"
-  },
-  "mc_social_banner_newest": {
-    "message": "新着の投稿 · フォローしてフィードを充実させよう"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "今月の人気 · フォローしてフィードを充実させよう"
   },
   "mc_social_edited": {
     "message": "(編集済み)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch と連携した heatsync アカウントが必要です · ban・timeout・削除はアカウントなしで使えます"
-  },
-  "mc_social_empty_title": {
-    "message": "まだ投稿はありません — 誰かをフォローするか投稿しよう"
   },
   "mc_whisper_open_twitch": {
     "message": "ささやくには twitch.tv のタブを開いてください"

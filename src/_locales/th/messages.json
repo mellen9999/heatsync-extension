@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "ติดตามคนหรือโพสต์อะไรสักอย่างเพื่อเติมแท็บนี้"
   },
+  "mc_feed_follows_empty": {
+    "message": "คนที่คุณติดตามยังไม่ได้โพสต์"
+  },
+  "mc_feed_see_hot": {
+    "message": "ดูว่าอะไรกำลังฮิต"
+  },
   "mc_social_import_follows": {
     "message": "นำเข้าช่องที่ติดตามจาก twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "โพสต์อะไรสักอย่าง"
-  },
-  "mc_social_banner_newest": {
-    "message": "โพสต์ล่าสุด · ติดตามคนเพื่อเติมฟีดของคุณ"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "ฮิตเดือนนี้ · ติดตามคนเพื่อเติมฟีดของคุณ"
   },
   "mc_social_edited": {
     "message": "(แก้ไขแล้ว)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "ต้องมีบัญชี heatsync ที่เชื่อมกับ twitch · แบน ไทม์เอาต์ และลบ ใช้ได้โดยไม่ต้องมีบัญชี"
-  },
-  "mc_social_empty_title": {
-    "message": "ยังไม่มีโพสต์ — ติดตามผู้คนหรือโพสต์เอง"
   },
   "mc_whisper_open_twitch": {
     "message": "เปิดแท็บ twitch.tv เพื่อกระซิบ"

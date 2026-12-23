@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "följ folk eller posta något för att fylla den här fliken"
   },
+  "mc_feed_follows_empty": {
+    "message": "ingen du följer har postat än"
+  },
+  "mc_feed_see_hot": {
+    "message": "se vad som är hett"
+  },
   "mc_social_import_follows": {
     "message": "importera följda från twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "posta något"
-  },
-  "mc_social_banner_newest": {
-    "message": "nyaste inlägg · följ folk för att fylla ditt flöde"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "hett den här månaden · följ folk för att fylla ditt flöde"
   },
   "mc_social_edited": {
     "message": "(ändrat)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "kräver ett heatsync-konto kopplat till twitch · ban, timeout och radera funkar utan"
-  },
-  "mc_social_empty_title": {
-    "message": "inga inlägg än — följ folk eller posta själv"
   },
   "mc_whisper_open_twitch": {
     "message": "öppna en twitch.tv-flik för att viska"

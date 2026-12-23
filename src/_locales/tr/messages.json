@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "bu tabı doldurmak için insanları takip et veya bir şey paylaş"
   },
+  "mc_feed_follows_empty": {
+    "message": "takip ettiğin kimse henüz paylaşım yapmadı"
+  },
+  "mc_feed_see_hot": {
+    "message": "popüler olanlara bak"
+  },
   "mc_social_import_follows": {
     "message": "takipleri twitch'ten içe aktar"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "bir şey paylaş"
-  },
-  "mc_social_banner_newest": {
-    "message": "en yeni gönderiler · akışını doldurmak için insanları takip et"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "bu ayın popülerleri · akışını doldurmak için insanları takip et"
   },
   "mc_social_edited": {
     "message": "(düzenlendi)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch'e bağlı bir heatsync hesabı gerekir · ban, timeout ve silme hesapsız da çalışır"
-  },
-  "mc_social_empty_title": {
-    "message": "henüz gönderi yok — insanları takip et ya da paylaş"
   },
   "mc_whisper_open_twitch": {
     "message": "fısıldamak için bir twitch.tv sekmesi aç"

@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "sleduj ľudí alebo niečo pridaj a karta sa naplní"
   },
+  "mc_feed_follows_empty": {
+    "message": "nikto, koho sleduješ, ešte nič nezverejnil"
+  },
+  "mc_feed_see_hot": {
+    "message": "pozri, čo je top"
+  },
   "mc_social_import_follows": {
     "message": "importovať sledovania z twitchu"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "pridaj príspevok"
-  },
-  "mc_social_banner_newest": {
-    "message": "najnovšie príspevky · sleduj ľudí a naplň si feed"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "top tento mesiac · sleduj ľudí a naplň si feed"
   },
   "mc_social_edited": {
     "message": "(upravené)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "vyžaduje účet heatsync prepojený s twitchom · ban, timeout a zmazanie fungujú aj bez neho"
-  },
-  "mc_social_empty_title": {
-    "message": "zatiaľ žiadne príspevky — sleduj ľudí alebo napíš"
   },
   "mc_whisper_open_twitch": {
     "message": "otvor kartu twitch.tv a pošli šepkanie"

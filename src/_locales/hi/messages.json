@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "इस टैब को भरने के लिए लोगों को फ़ॉलो करो या कुछ पोस्ट करो"
   },
+  "mc_feed_follows_empty": {
+    "message": "जिन्हें तुम फ़ॉलो करते हो, उन्होंने अभी तक कुछ पोस्ट नहीं किया"
+  },
+  "mc_feed_see_hot": {
+    "message": "देखो क्या हॉट है"
+  },
   "mc_social_import_follows": {
     "message": "twitch से फ़ॉलो इम्पोर्ट करो"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "कुछ पोस्ट करो"
-  },
-  "mc_social_banner_newest": {
-    "message": "नई पोस्ट · फ़ीड भरने के लिए लोगों को फ़ॉलो करो"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "इस महीने हॉट · फ़ीड भरने के लिए लोगों को फ़ॉलो करो"
   },
   "mc_social_edited": {
     "message": "(बदला गया)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "twitch से जुड़ा heatsync खाता चाहिए · बैन, टाइमआउट और डिलीट बिना खाते के भी चलते हैं"
-  },
-  "mc_social_empty_title": {
-    "message": "अभी कोई पोस्ट नहीं — लोगों को फ़ॉलो करें या पोस्ट करें"
   },
   "mc_whisper_open_twitch": {
     "message": "फुसफुसाने के लिए twitch.tv टैब खोलें"

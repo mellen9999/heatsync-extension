@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "kövess embereket vagy posztolj valamit, hogy megteljen ez a lap"
   },
+  "mc_feed_follows_empty": {
+    "message": "senki, akit követsz, nem posztolt még"
+  },
+  "mc_feed_see_hot": {
+    "message": "nézd meg, mi a felkapott"
+  },
   "mc_social_import_follows": {
     "message": "követések importálása twitchről"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "posztolj valamit"
-  },
-  "mc_social_banner_newest": {
-    "message": "legújabb posztok · kövess embereket a feeded megtöltéséhez"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "e havi felkapottak · kövess embereket a feeded megtöltéséhez"
   },
   "mc_social_edited": {
     "message": "(szerkesztve)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "twitchhez kapcsolt heatsync-fiók kell hozzá · a ban, a timeout és a törlés nélküle is megy"
-  },
-  "mc_social_empty_title": {
-    "message": "még nincs bejegyzés — kövess embereket vagy írj te"
   },
   "mc_whisper_open_twitch": {
     "message": "nyiss meg egy twitch.tv lapot a suttogáshoz"

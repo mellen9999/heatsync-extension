@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "urmărește oameni sau postează ceva ca să umpli acest tab"
   },
+  "mc_feed_follows_empty": {
+    "message": "nimeni din cei pe care îi urmărești n-a postat încă"
+  },
+  "mc_feed_see_hot": {
+    "message": "vezi ce e popular"
+  },
   "mc_social_import_follows": {
     "message": "importă urmăririle din twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "postează ceva"
-  },
-  "mc_social_banner_newest": {
-    "message": "cele mai noi postări · urmărește oameni ca să-ți umpli feedul"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "populare luna asta · urmărește oameni ca să-ți umpli feedul"
   },
   "mc_social_edited": {
     "message": "(editat)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "are nevoie de un cont heatsync legat de twitch · ban, timeout și ștergerea merg și fără el"
-  },
-  "mc_social_empty_title": {
-    "message": "încă nicio postare — urmărește oameni sau postează"
   },
   "mc_whisper_open_twitch": {
     "message": "deschide o filă twitch.tv ca să șoptești"

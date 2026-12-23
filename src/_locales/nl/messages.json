@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "volg mensen of post iets om deze tab te vullen"
   },
+  "mc_feed_follows_empty": {
+    "message": "niemand die je volgt heeft al iets gepost"
+  },
+  "mc_feed_see_hot": {
+    "message": "bekijk wat populair is"
+  },
   "mc_social_import_follows": {
     "message": "volgers importeren van twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "post iets"
-  },
-  "mc_social_banner_newest": {
-    "message": "nieuwste posts · volg mensen om je feed te vullen"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "hot deze maand · volg mensen om je feed te vullen"
   },
   "mc_social_edited": {
     "message": "(bewerkt)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "heeft een heatsync-account nodig dat aan twitch gekoppeld is · ban, timeout en verwijderen werken ook zonder"
-  },
-  "mc_social_empty_title": {
-    "message": "nog geen berichten — volg mensen of post zelf"
   },
   "mc_whisper_open_twitch": {
     "message": "open een twitch.tv-tab om te fluisteren"

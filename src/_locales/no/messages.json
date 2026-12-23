@@ -4101,6 +4101,12 @@
   "mc_social_no_posts_sub": {
     "message": "følg folk eller post noe for å fylle denne fanen"
   },
+  "mc_feed_follows_empty": {
+    "message": "ingen du følger, har postet ennå"
+  },
+  "mc_feed_see_hot": {
+    "message": "se hva som er populært"
+  },
   "mc_social_import_follows": {
     "message": "importer følgere fra twitch"
   },
@@ -4126,12 +4132,6 @@
   },
   "mc_social_post_something": {
     "message": "post noe"
-  },
-  "mc_social_banner_newest": {
-    "message": "nyeste innlegg · følg folk for å fylle feeden din"
-  },
-  "mc_social_banner_hot_month": {
-    "message": "populært denne måneden · følg folk for å fylle feeden din"
   },
   "mc_social_edited": {
     "message": "(redigert)"
@@ -8401,9 +8401,6 @@
   },
   "mc_mod_needs_account": {
     "message": "krever en heatsync-konto koblet til twitch · ban, timeout og sletting fungerer uten"
-  },
-  "mc_social_empty_title": {
-    "message": "ingen innlegg ennå — følg folk eller skriv selv"
   },
   "mc_whisper_open_twitch": {
     "message": "åpne en twitch.tv-fane for å hviske"

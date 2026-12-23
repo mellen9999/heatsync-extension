@@ -367,23 +367,36 @@ export async function liveKickCalmer(n: number): Promise<string[]> {
   const past = await liveChannels('kick', KICK_SKIP + n).catch(() => null)
   return past ? past.slice(KICK_SKIP) : liveChannels('kick', n)
 }
-/** A youtube video that is live right now (canonical url of the handle's /live). Busy news chats first: a quiet chat can't prove flow. */
+async function ytGet(url: string) {
+  const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'en', cookie: 'SOCS=CAI' } }).catch(() => null)
+  return res?.ok ? await res.text().catch(() => '') : ''
+}
+/** messages youtube's own chat page holds for a live video right now */
+async function ytChatMessages(id: string) {
+  return (await ytGet(`https://www.youtube.com/live_chat?is_popout=1&v=${id}`)).split('"liveChatTextMessageRenderer"').length - 1
+}
+const YT_BUSY = 5
+/** A youtube video that is live right now (canonical url of the handle's /live) and whose own chat holds messages: a quiet chat can't prove flow. Busy news chats first. */
 export async function liveYtVideo(handles = ['aljazeeraenglish', 'SkyNews', 'LofiGirl', 'lofigirl', 'chillhopmusic', 'SpaceVideosHD']) {
+  const quiet: string[] = []
   for (const h of handles) {
-    const res = await fetch(`https://www.youtube.com/@${h}/live`, {
-      headers: { 'user-agent': UA, 'accept-language': 'en', cookie: 'SOCS=CAI' },
-    }).catch(() => null)
-    const html = res?.ok ? await res.text() : ''
+    const html = await ytGet(`https://www.youtube.com/@${h}/live`)
     const id = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/)?.[1]
-    if (id && /"isLiveNow":true|"isLive":true/.test(html)) return { handle: h, id }
+    if (!id || !/"isLiveNow":true|"isLive":true/.test(html)) continue
+    // a 24/7 stream can be live with an empty chat (12-23 SpaceVideosHD: 0 messages), which read
+    // as "chat never flowed" in every youtube leg
+    const n = await ytChatMessages(id)
+    if (n >= YT_BUSY) return { handle: h, id }
+    quiet.push(`${h} (${n})`)
   }
-  // youtube serves datacenter ips (the nightly's runner) no live page: there the youtube legs
-  // are skipped out loud; on a home line no live stream is a broken scenario
+  const why = quiet.length ? `live but chat quiet: ${quiet.join(', ')}` : 'no live stream'
+  // youtube serves datacenter ips (the nightly's runner) no live page, or only quiet ones: there
+  // the youtube legs are skipped out loud; on a home line it is a broken scenario
   if (process.env.CI) {
-    info('skipped: youtube shows this ip no live stream, youtube legs not run')
+    info(`skipped: youtube shows this ip ${why}, youtube legs not run`)
     return null
   }
-  throw new Error('no live youtube stream found')
+  throw new Error(`no busy live youtube stream found (${why})`)
 }
 export const YT_VOD = 'jNQXAC9IVRw' // "me at the zoo" — a plain upload, never live
 

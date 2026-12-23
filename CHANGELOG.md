@@ -1,5 +1,25 @@
 # changelog
 
+## [1.7.224] — 2026-12-23
+
+### added
+- **your emotes on this device**: save, rename, remove, and copy or paste an emote code with no account. signing in brings them along.
+- **ctrl+k (cmd+k on a mac) opens heatsync search** in the panel: people, channels, posts, emotes and chat logs, opened on heatsync.org.
+- **every emote's hover label names its source and scope**: twitch global, sub, follower or bits, 7tv and bttv personal, kick global or sub, the same for a saved copy.
+
+### changed
+- **a whisper or dm row reads name ► you: words**, and you ► name: words when you send, with a big solid arrow. the whispers tab reads the same.
+- **the emote words say save**, not inventory or slots, in every language, and no line says you need an account to save or use your emotes.
+- **tab completion answers sooner**: the emote list is asked while you type, and the next pictures load before you press tab.
+
+### fixed
+- **the follows feed shows only people you follow**: a new post by someone else no longer lands on top of it.
+- **a whisper sender wears the colour chat heard for them**, and a sender's emotes that arrive late fill the row in place.
+- **your emotes no longer blink away** when the panel starts before your account is read.
+- **the login stays alive while you use the extension**, so it no longer signs you out every week, and a login that does lapse keeps your emotes drawn with no popup.
+- **a heatsync sender's emote draws once, as the one they picked**, never the room's copy first.
+- **the edit panel's +** is a square the size of its field and sits inside the panel.
+
 ## [1.7.223] — 2026-12-22
 
 ### added

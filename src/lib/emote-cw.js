@@ -10,7 +10,6 @@
 export const CW_SETTING_BY_CAT = Object.freeze({
   sexual: 'viewer_show_sexual',
   gore: 'viewer_show_gore',
-  weapons: 'viewer_show_weapon',
   drugs: 'viewer_show_drug',
   hate: 'viewer_show_hate',
 })
@@ -19,7 +18,6 @@ export const CW_SETTING_BY_CAT = Object.freeze({
 export const CW_ACCOUNT_HALVES = Object.freeze({
   viewer_show_sexual: ['show_sexual_emotes', 'allow_nsfw_images'],
   viewer_show_gore: ['show_gore_emotes', 'allow_violent_content'],
-  viewer_show_weapon: ['show_weapon_emotes', 'allow_weapons'],
   viewer_show_drug: ['show_drug_emotes', 'allow_drugs'],
   viewer_show_hate: ['show_hate_emotes', 'allow_hate_speech'],
 })

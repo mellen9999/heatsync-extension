@@ -62,7 +62,6 @@ function forgetAccount(chosen) {
   followedUsers = []
   viewerShowSexual = false
   viewerShowGore = false
-  viewerShowWeapon = false
   viewerShowDrug = false
   viewerShowHate = false
   cwAccount = null
@@ -75,7 +74,6 @@ function forgetAccount(chosen) {
       'user_info',
       'viewer_show_sexual',
       'viewer_show_gore',
-      'viewer_show_weapon',
       'viewer_show_drug',
       'viewer_show_hate',
       ...accountCacheKeys(),

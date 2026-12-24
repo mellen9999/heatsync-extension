@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emote yang ditanda keganasan/gore (≥ 70%) disorok secara lalai. dipaparkan dengan sempadan putus-putus bila hidup."
   },
-  "mc_settings_show_weapon": {
-    "message": "tunjuk emote senjata"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emote yang ditanda imejan senjata. mati secara lalai."
-  },
   "mc_settings_show_drug": {
     "message": "tunjuk emote dadah"
   },

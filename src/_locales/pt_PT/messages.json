@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes sinalizadas como violência/gore (≥ 70%) ficam ocultas por defeito. ligado, aparecem com borda tracejada."
   },
-  "mc_settings_show_weapon": {
-    "message": "mostrar emotes de armas"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes sinalizadas com imagens de armas. desligado por defeito."
-  },
   "mc_settings_show_drug": {
     "message": "mostrar emotes de drogas"
   },

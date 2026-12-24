@@ -1866,23 +1866,6 @@ const SETTINGS = [
     cw: { stateKey: 'gore', serverBody: 'show_gore_emotes', noun: 'gore emotes setting' },
   },
   {
-    // noRow: the server never flags weapons (sub-score ignored, migration 360 stripped the labels), so the pill did
-    // nothing while reading as a filter. The key, its default and any stored value stay; one line back brings it.
-    key: 'viewer_show_weapon',
-    noRow: true,
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'filters',
-    section: 'content',
-    sectionKey: 'lib_sec_content',
-    labelKey: 'mc_settings_show_weapon',
-    tipKey: 'mc_settings_show_weapon_desc',
-    apply: 'cwServerPatch',
-    syncSilent: true,
-    cw: { stateKey: 'weapon', serverBody: 'show_weapon_emotes', noun: 'weapons setting' },
-  },
-  {
     key: 'viewer_show_drug',
     basic: true,
     type: 'bool',

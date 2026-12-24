@@ -29,7 +29,7 @@ describe('hsEmoteHiddenForViewer', () => {
     expect(make({})({ cwCats: ['drugs'] })).toBe('drugs')
   })
   test('a category no toggle covers is hidden even with every toggle on', () => {
-    const all = { viewer_show_sexual: true, viewer_show_gore: true, viewer_show_weapon: true }
+    const all = { viewer_show_sexual: true, viewer_show_gore: true }
     expect(make(all)({ cwCats: ['csam'] })).toBe('csam')
   })
   test('unflagged emotes are never hidden', () => {

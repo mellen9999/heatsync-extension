@@ -148,7 +148,7 @@ test('coerce: boolmap merges partial stored map over full defaults', () => {
 
 test('cw entries carry complete server-patch sub-shapes', () => {
   const cw = SETTINGS.filter((d) => d.cw)
-  expect(cw.length).toBe(5)
+  expect(cw.length).toBe(4)
   for (const def of cw) {
     expect(def.scope).toBe('local')
     expect(def.key.startsWith('viewer_show_')).toBe(true)
@@ -223,16 +223,10 @@ test('mentionSoundVolume: silent by default, no default-flip migration (nothing 
   expect(rangeDef.migrate).toBeUndefined()
 })
 
-// the server never flags weapons, so the pill did nothing while reading as a filter: no row, key and stored value stay
-test('weapons setting has no settings row but keeps its key and default', () => {
-  const def = SETTINGS.find((d) => d.key === 'viewer_show_weapon')
-  expect(def.noRow).toBe(true)
-  expect(def.default).toBe(false)
-  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual([
-    'pickerRoomOnly',
-    'hs_acct_loaded',
-    'viewer_show_weapon',
-  ])
+// the server never flags weapons, so the switch did nothing while reading as a filter: it is gone, not hidden
+test('there is no weapons setting at all', () => {
+  expect(SETTINGS.some((d) => /weapon/.test(d.key))).toBe(false)
+  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual(['pickerRoomOnly', 'hs_acct_loaded'])
 })
 
 test('the settings page skips a noRow setting', async () => {

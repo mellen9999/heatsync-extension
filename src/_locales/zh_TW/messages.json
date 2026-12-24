@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "被標記為暴力/血腥的 emote（≥ 70%）預設隱藏。開啟後以虛線邊框顯示。"
   },
-  "mc_settings_show_weapon": {
-    "message": "顯示武器 emote"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "被標記為武器圖像的 emote。預設關閉。"
-  },
   "mc_settings_show_drug": {
     "message": "顯示毒品 emote"
   },

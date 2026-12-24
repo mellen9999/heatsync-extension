@@ -152,7 +152,6 @@ async function fetchViewerSettings() {
 function viewerShowOf(key) {
   if (key === 'viewer_show_sexual') return viewerShowSexual
   if (key === 'viewer_show_gore') return viewerShowGore
-  if (key === 'viewer_show_weapon') return viewerShowWeapon
   if (key === 'viewer_show_drug') return viewerShowDrug
   if (key === 'viewer_show_hate') return viewerShowHate
   return false
@@ -160,7 +159,6 @@ function viewerShowOf(key) {
 function setViewerShow(key, on) {
   if (key === 'viewer_show_sexual') viewerShowSexual = on
   else if (key === 'viewer_show_gore') viewerShowGore = on
-  else if (key === 'viewer_show_weapon') viewerShowWeapon = on
   else if (key === 'viewer_show_drug') viewerShowDrug = on
   else if (key === 'viewer_show_hate') viewerShowHate = on
 }
@@ -191,10 +189,10 @@ function applyCwAccount(halves, full = false) {
 }
 
 // Append content-filter params to an emote-fetch URL. URL may already have a query.
-// Covers include_sexual + include_gore (default hide) + include_weapons/drugs/hate (default show).
+// Covers include_sexual, include_gore, include_drugs and include_hate (each hidden unless on); weapons are never sent, so never shown.
 function withNsfwParam(url) {
   const sep = url.includes('?') ? '&' : '?'
-  return `${url}${sep}include_sexual=${viewerShowSexual ? 'true' : 'false'}&include_gore=${viewerShowGore ? 'true' : 'false'}&include_weapons=${viewerShowWeapon ? 'true' : 'false'}&include_drugs=${viewerShowDrug ? 'true' : 'false'}&include_hate=${viewerShowHate ? 'true' : 'false'}`
+  return `${url}${sep}include_sexual=${viewerShowSexual ? 'true' : 'false'}&include_gore=${viewerShowGore ? 'true' : 'false'}&include_drugs=${viewerShowDrug ? 'true' : 'false'}&include_hate=${viewerShowHate ? 'true' : 'false'}`
 }
 
 // Validate emote objects from third-party APIs to bound string sizes and URL patterns

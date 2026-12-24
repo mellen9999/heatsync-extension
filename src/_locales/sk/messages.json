@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes označené ako násilie/gore (≥ 70%) sú predvolene skryté. keď je zapnuté, majú prerušovaný rámik."
   },
-  "mc_settings_show_weapon": {
-    "message": "zobrazovať emotes so zbraňami"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes označené ako zbrane. predvolene vypnuté."
-  },
   "mc_settings_show_drug": {
     "message": "zobrazovať emotes s drogami"
   },

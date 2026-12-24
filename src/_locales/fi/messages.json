@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "väkivallasta/gorest liputetut emotet (≥ 70 %) piilotetaan oletuksena. näytetään katkoviivareunalla kun päällä."
   },
-  "mc_settings_show_weapon": {
-    "message": "näytä aseemotet"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "aseaiheisesta kuvastosta liputetut emotet. oletuksena pois."
-  },
   "mc_settings_show_drug": {
     "message": "näytä huumeemotet"
   },

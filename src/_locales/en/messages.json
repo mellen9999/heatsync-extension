@@ -1277,12 +1277,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes flagged for violence/gore (≥ 70%) are hidden by default. shown with a dashed border when on."
   },
-  "mc_settings_show_weapon": {
-    "message": "show weapons emotes"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes flagged for weapons imagery. off by default."
-  },
   "mc_settings_show_drug": {
     "message": "show drugs emotes"
   },

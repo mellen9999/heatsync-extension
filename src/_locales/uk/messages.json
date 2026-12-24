@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes із позначкою насильства/gore (≥ 70%) за замовчуванням приховані. коли ввімкнено — показуються з пунктирною рамкою."
   },
-  "mc_settings_show_weapon": {
-    "message": "показувати emotes зі зброєю"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes із позначкою зображень зброї. вимкнено за замовчуванням."
-  },
   "mc_settings_show_drug": {
     "message": "показувати emotes з наркотиками"
   },

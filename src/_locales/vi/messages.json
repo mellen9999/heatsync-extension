@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emote bị gắn cờ bạo lực/máu me (≥ 70%) mặc định bị ẩn. khi bật sẽ hiện với viền nét đứt."
   },
-  "mc_settings_show_weapon": {
-    "message": "hiện emote vũ khí"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emote bị gắn cờ hình ảnh vũ khí. mặc định tắt."
-  },
   "mc_settings_show_drug": {
     "message": "hiện emote ma túy"
   },

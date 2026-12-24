@@ -54,7 +54,7 @@ describe('the gate', () => {
   test('nothing shows before the settings are read, and only a real true opts in', () => {
     const g = gate({})
     expect(g.pickerShown([lewd, gun, bare, calm]).map((e) => e.name)).toEqual(['catJAM'])
-    const g2 = gate({ viewer_show_sexual: 'true', viewer_show_weapon: 1 })
+    const g2 = gate({ viewer_show_sexual: 'true', viewer_show_gore: 1 })
     expect(g2.pickerShown([lewd, gun, bare, calm]).map((e) => e.name)).toEqual(['catJAM'])
   })
 

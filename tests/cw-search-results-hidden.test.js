@@ -48,11 +48,11 @@ describe('a content-warning search answer', () => {
     const r = rig({
       viewer_show_sexual: true,
       viewer_show_gore: true,
-      viewer_show_weapon: true,
       viewer_show_drug: true,
       viewer_show_hate: true,
     })
     expect(picker(r)).not.toContain('PogNew')
-    expect(picker(r)).toContain('PogGun')
+    // weapons has no toggle either: held for good
+    expect(picker(r)).not.toContain('PogGun')
   })
 })

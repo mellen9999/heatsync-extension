@@ -234,7 +234,7 @@ describe('content filters (a server setting that changes what the worker asks fo
     expect(stored.viewer_show_sexual).toBe(false)
     expect(stored.viewer_show_gore).toBe(false)
     // every category, not two of them
-    expect([stored.viewer_show_weapon, stored.viewer_show_drug, stored.viewer_show_hate]).toEqual([false, false, false])
+    expect([stored.viewer_show_drug, stored.viewer_show_hate]).toEqual([false, false])
     await sw.send({ type: 'refresh_all' }, tab)
     expect(sw.net.callsTo('/api/emotes?').at(-1).url).toContain('include_sexual=false')
   })

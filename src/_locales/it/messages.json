@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "le emote segnalate per violenza/gore (≥ 70%) sono nascoste di default. se on, appaiono con bordo tratteggiato."
   },
-  "mc_settings_show_weapon": {
-    "message": "mostra emote di armi"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emote segnalate per immagini di armi. off di default."
-  },
   "mc_settings_show_drug": {
     "message": "mostra emote di droghe"
   },

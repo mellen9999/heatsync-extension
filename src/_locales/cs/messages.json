@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes označené jako násilí/gore (≥ 70%) jsou ve výchozím stavu skryté. po zapnutí se ukážou s čárkovaným okrajem."
   },
-  "mc_settings_show_weapon": {
-    "message": "zobrazit emotes se zbraněmi"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes označené jako zbraně. ve výchozím stavu vypnuto."
-  },
   "mc_settings_show_drug": {
     "message": "zobrazit emotes s drogami"
   },

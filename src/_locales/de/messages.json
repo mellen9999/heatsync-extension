@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "als Gewalt/Gore markierte Emotes (≥ 70%) sind standardmäßig ausgeblendet. bei an mit gestricheltem Rahmen sichtbar."
   },
-  "mc_settings_show_weapon": {
-    "message": "waffen-Emotes zeigen"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "als Waffenbilder markierte Emotes. standardmäßig aus."
-  },
   "mc_settings_show_drug": {
     "message": "drogen-Emotes zeigen"
   },

@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes gemarkeerd voor geweld/gore (≥ 70%) zijn standaard verborgen. aan toont ze met een streepjesrand."
   },
-  "mc_settings_show_weapon": {
-    "message": "toon wapen-emotes"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes gemarkeerd voor wapenbeelden. standaard uit."
-  },
   "mc_settings_show_drug": {
     "message": "toon drugs-emotes"
   },

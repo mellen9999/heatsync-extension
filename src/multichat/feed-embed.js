@@ -939,7 +939,6 @@ function _fetchFeedResolve(url) {
 const HS_MEDIA_SETTING = {
   nsfw: 'viewer_show_sexual',
   violence: 'viewer_show_gore',
-  weapons: 'viewer_show_weapon',
   drugs: 'viewer_show_drug',
   hate: 'viewer_show_hate',
 }
@@ -956,7 +955,8 @@ const hsHeldLabel = (cat) => (HS_MEDIA_LABEL_KEY[cat] ? t(HS_MEDIA_LABEL_KEY[cat
 function hsHeldMediaCat(flagged) {
   if (!Array.isArray(flagged)) return ''
   for (const cat of flagged) {
-    if (cat === 'csam') return 'csam'
+    // csam and weapons have no switch: held always (the server never flags weapons; if it did, nothing here lets it through)
+    if (cat === 'csam' || cat === 'weapons') return cat
     const key = HS_MEDIA_SETTING[cat]
     if (!key) continue
     if (typeof getSetting !== 'function' || getSetting(key) !== true) return cat

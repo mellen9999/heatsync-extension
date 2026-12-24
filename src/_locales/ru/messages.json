@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "emotes с пометкой насилия/жести (≥ 70%) по умолчанию скрыты. при вкл показываются с пунктирной рамкой."
   },
-  "mc_settings_show_weapon": {
-    "message": "показывать emotes с оружием"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes с пометкой изображений оружия. по умолчанию выкл."
-  },
   "mc_settings_show_drug": {
     "message": "показывать emotes с наркотиками"
   },

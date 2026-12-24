@@ -1260,11 +1260,10 @@ let globalEmotes = [] // BTTV, FFZ, 7TV global emotes
 // onChanged listener below keeps in-memory state in sync when the settings
 // UI or other tabs flip a toggle.
 browser.storage.local
-  .get(['viewer_show_sexual', 'viewer_show_gore', 'viewer_show_weapon', 'viewer_show_drug', 'viewer_show_hate'])
+  .get(['viewer_show_sexual', 'viewer_show_gore', 'viewer_show_drug', 'viewer_show_hate'])
   .then((d) => {
     if (typeof d?.viewer_show_sexual === 'boolean') viewerShowSexual = d.viewer_show_sexual
     if (typeof d?.viewer_show_gore === 'boolean') viewerShowGore = d.viewer_show_gore
-    if (typeof d?.viewer_show_weapon === 'boolean') viewerShowWeapon = d.viewer_show_weapon
     if (typeof d?.viewer_show_drug === 'boolean') viewerShowDrug = d.viewer_show_drug
     if (typeof d?.viewer_show_hate === 'boolean') viewerShowHate = d.viewer_show_hate
   })
@@ -1280,11 +1279,6 @@ browser.storage.onChanged.addListener((changes, area) => {
   if (cg && typeof cg.newValue === 'boolean' && cg.newValue !== viewerShowGore) {
     viewerShowGore = cg.newValue
     log(' viewer_show_gore changed →', viewerShowGore)
-  }
-  const cw = changes.viewer_show_weapon
-  if (cw && typeof cw.newValue === 'boolean' && cw.newValue !== viewerShowWeapon) {
-    viewerShowWeapon = cw.newValue
-    log(' viewer_show_weapon changed →', viewerShowWeapon)
   }
   const cd = changes.viewer_show_drug
   if (cd && typeof cd.newValue === 'boolean' && cd.newValue !== viewerShowDrug) {
@@ -1720,11 +1714,10 @@ let currentUsername = null // Logged-in user's username
 // Content filters, one per category. Every category defaults hidden, same as the
 // server and the site; shown only after the viewer turns it on (the multichat
 // panel ⚙ → Content toggles, which PATCH /api/user/settings and write to
-// storage). Every emote-fetch BG call appends include_sexual/gore/weapons/drugs/hate
+// storage). Every emote-fetch BG call appends include_sexual/gore/drugs/hate
 // params via withNsfwParam().
 let viewerShowSexual = false
 let viewerShowGore = false
-let viewerShowWeapon = false
 let viewerShowDrug = false
 let viewerShowHate = false
 // The account's two halves of each category (lib/emote-cw.js CW_ACCOUNT_HALVES)

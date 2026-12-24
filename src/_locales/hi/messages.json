@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "हिंसा/गोर के लिए फ़्लैग किए emotes (≥ 70%) डिफ़ॉल्ट रूप से छिपे रहते हैं। चालू होने पर डैश वाले बॉर्डर के साथ दिखते हैं।"
   },
-  "mc_settings_show_weapon": {
-    "message": "हथियार वाले emotes दिखाओ"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "हथियारों की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट बंद।"
-  },
   "mc_settings_show_drug": {
     "message": "ड्रग्स वाले emotes दिखाओ"
   },

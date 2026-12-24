@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "les emotes signalés pour violence/gore (≥ 70 %) sont masqués par défaut. affichés avec une bordure en pointillés si activé."
   },
-  "mc_settings_show_weapon": {
-    "message": "afficher les emotes d'armes"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "emotes signalés pour imagerie d'armes. désactivé par défaut."
-  },
   "mc_settings_show_drug": {
     "message": "afficher les emotes de drogues"
   },

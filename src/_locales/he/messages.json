@@ -1275,12 +1275,6 @@
   "mc_settings_show_gore_desc": {
     "message": "אימוטים שסומנו כאלימות/gore (≥ 70%) מוסתרים כברירת מחדל. מוצגים עם מסגרת מקווקוות כשפעיל."
   },
-  "mc_settings_show_weapon": {
-    "message": "הצג אימוטים של נשק"
-  },
-  "mc_settings_show_weapon_desc": {
-    "message": "אימוטים שסומנו כדימויי נשק. כבוי כברירת מחדל."
-  },
   "mc_settings_show_drug": {
     "message": "הצג אימוטים של סמים"
   },

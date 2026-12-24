@@ -160,11 +160,11 @@ describe('processEmotes — own emotes honor the owner cw toggles (cwCats)', () 
     expect(html).not.toContain('hs-mc-emote-cw')
   })
 
-  test('plural server cats map to singular setting keys (weapons→viewer_show_weapon)', () => {
+  test('weapons has no switch: the box stays shut whatever is on', () => {
     const html = render(
       'Gun',
       { url: URL, state: 'owned', cwCats: ['weapons'] },
-      { getSetting: settings(['viewer_show_weapon']) },
+      { getSetting: settings(['viewer_show_sexual', 'viewer_show_gore', 'viewer_show_drug', 'viewer_show_hate']) },
     )
     expect(html).toContain('data-cw="weapons"')
   })

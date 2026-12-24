@@ -41,7 +41,6 @@ describe('hsHeldMediaCat', () => {
   for (const [cat, key] of [
     ['nsfw', 'viewer_show_sexual'],
     ['violence', 'viewer_show_gore'],
-    ['weapons', 'viewer_show_weapon'],
     ['drugs', 'viewer_show_drug'],
     ['hate', 'viewer_show_hate'],
   ]) {
@@ -57,15 +56,20 @@ describe('hsHeldMediaCat', () => {
     expect(hsHeldMediaCat(['nsfw', 'drugs'])).toBe('drugs')
   })
 
-  test('csam is held whatever is on', () => {
+  test('weapons has no switch and is held whatever is on', () => {
     for (const k of [
       'viewer_show_sexual',
       'viewer_show_gore',
-      'viewer_show_weapon',
       'viewer_show_drug',
       'viewer_show_hate',
+      'viewer_show_weapon',
     ])
       on.add(k)
+    expect(hsHeldMediaCat(['weapons'])).toBe('weapons')
+  })
+
+  test('csam is held whatever is on', () => {
+    for (const k of ['viewer_show_sexual', 'viewer_show_gore', 'viewer_show_drug', 'viewer_show_hate']) on.add(k)
     expect(hsHeldMediaCat(['csam'])).toBe('csam')
   })
 

@@ -9,8 +9,8 @@ import { SETTINGS } from '../src/lib/settings-schema.js'
 describe('default button and the content filters', () => {
   const cw = SETTINGS.filter((d) => d.apply === 'cwServerPatch')
 
-  test('there are five, one per mature category', () => {
-    expect(cw.map((d) => d.cw.stateKey).sort()).toEqual(['drug', 'gore', 'hate', 'sexual', 'weapon'])
+  test('there are four, one per flagged category', () => {
+    expect(cw.map((d) => d.cw.stateKey).sort()).toEqual(['drug', 'gore', 'hate', 'sexual'])
   })
 
   test('each is off by default and is reset by default', () => {

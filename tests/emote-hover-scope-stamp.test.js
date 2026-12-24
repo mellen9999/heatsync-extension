@@ -35,7 +35,7 @@ const {
 } = await import('../src/multichat/emotes.js')
 
 const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
-const row = (text, platform) => processEmotes(text, 'chan', null, null, 1, true, null, null, platform)
+const row = (text, platform) => processEmotes(text, 'chan', null, null, 1, true, null, platform)
 
 beforeEach(() => {
   for (const k of Object.keys(channelEmoteCaches)) delete channelEmoteCaches[k]

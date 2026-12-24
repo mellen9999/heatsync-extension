@@ -80,7 +80,7 @@ function row(line, world) {
   )
   try {
     const out = { read: [], big: false, yt: null }
-    const html = processEmotes(escapeHtml(line), 'chan-box', null, null, null, true, null, null, 'twitch', out)
+    const html = processEmotes(escapeHtml(line), 'chan-box', null, null, null, true, null, 'twitch', out)
     const root = new Window().document.createElement('div')
     root.innerHTML = html
     const stacks = []

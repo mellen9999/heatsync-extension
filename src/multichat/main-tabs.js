@@ -1609,7 +1609,6 @@ function computeMessageText(m, big) {
     m.time,
     true,
     hsMsgRefs,
-    null,
     room.platform,
     line,
   )

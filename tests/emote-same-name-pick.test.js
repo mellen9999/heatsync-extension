@@ -32,7 +32,7 @@ globalThis.linksEnabled = false
 let _settings = {}
 globalThis.getSetting = (k) => _settings[k]
 
-const { processEmotes, channelEmoteCaches, emoteCache, hsAnyChannelEmotes } = await import('../src/multichat/emotes.js')
+const { processEmotes, channelEmoteCaches, emoteCache } = await import('../src/multichat/emotes.js')
 
 const T = 1700000000000
 const SKEW = 120000 // EMOTE_ADDED_SKEW_MS
@@ -64,12 +64,8 @@ describe('same-name emote pick: what a line draws', () => {
       const gone = new Map([['IDK', { gone: true }]])
       const out = processEmotes('IDK', 'chan-x', null, senderSet({ addedAt: T }), T + 5000, true, gone)
       expect(out).toBe('IDK')
-      const roomless = processEmotes('IDK', null, null, undefined, T, true, gone, hsAnyChannelEmotes())
+      const roomless = processEmotes('IDK', null, null, undefined, T, true, gone)
       expect(roomless).toBe('IDK')
-      // the same word with no marker still draws: the marker is what stops it
-      expect(draws(processEmotes('IDK', null, null, undefined, T, true, null, hsAnyChannelEmotes()), CHANNEL)).toBe(
-        true,
-      )
     }))
 
   test('no ref: the sender own IDK is drawn, not the channel IDK', () =>
@@ -176,16 +172,17 @@ describe('the law: a line with no room (a whisper, a dm)', () => {
   const A = '01ROOMAIDK0000000000000000'
   const B = '01ROOMBIDK0000000000000000'
   const set = (id) => new Map([['IDK', { url: url(id), source: '7tv', state: 'channel' }]])
-  const roomless = (text) => processEmotes(text, null, null, undefined, undefined, true, null, hsAnyChannelEmotes())
+  const roomless = (text) => processEmotes(text, null, null, undefined, undefined, true, null)
   const clear = () => {
     for (const k of ['room-b', 'room-a']) delete channelEmoteCaches[k]
     emoteCache.delete('IDK')
   }
 
-  test('a word only some loaded channel has still draws: it is the last resort, not text', () => {
+  // 12-24: a whisper's plain "hey" drew some open channel's "hey"; a line with no room never takes a channel's emote
+  test('a word only some loaded channel has stays text: no channel answers a line with no room', () => {
     channelEmoteCaches['room-a'] = set(A)
     try {
-      expect(draws(roomless('IDK'), A)).toBe(true)
+      expect(roomless('IDK')).toBe('IDK')
     } finally {
       clear()
     }
@@ -201,11 +198,11 @@ describe('the law: a line with no room (a whisper, a dm)', () => {
     }
   })
 
-  test('which channel supplies the word never depends on which loaded first', () => {
+  test('two channels holding the word still leave it text', () => {
     channelEmoteCaches['room-b'] = set(B)
     channelEmoteCaches['room-a'] = set(A)
     try {
-      expect(draws(roomless('IDK'), A)).toBe(true)
+      expect(roomless('IDK')).toBe('IDK')
     } finally {
       clear()
     }

@@ -56,7 +56,7 @@ function draw(text, { yt = null } = {}) {
   globalThis.EMOJI_BY_NAME = EMOJI
   try {
     const line = { read: [], big: false, yt }
-    const html = processEmotes(escapeHtml(text), CH, null, null, null, true, null, null, 'twitch', line)
+    const html = processEmotes(escapeHtml(text), CH, null, null, null, true, null, 'twitch', line)
     return { html, read: line.read }
   } finally {
     delete channelEmoteCaches[CH]
@@ -219,7 +219,7 @@ describe('a platform emote as the base', () => {
     room()
     try {
       const line = { read: [], big: false, yt }
-      const html = processEmotes(escapeHtml(text), CH, tags, null, null, true, null, null, platform, line)
+      const html = processEmotes(escapeHtml(text), CH, tags, null, null, true, null, platform, line)
       return { html, read: line.read }
     } finally {
       delete channelEmoteCaches[CH]

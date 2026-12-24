@@ -55,7 +55,7 @@ const room = (entries) => {
 }
 const draw = (text, { extra = null, yt = null, big = false, platform = 'twitch' } = {}) => {
   const line = { read: big ? null : [], big, yt }
-  const html = processEmotes(escapeHtml(text), CH, extra, null, null, true, null, null, platform, line)
+  const html = processEmotes(escapeHtml(text), CH, extra, null, null, true, null, platform, line)
   return { html, read: line.read }
 }
 const verdict = (read) => hsEmoteLaw.emoteOnly(read)
@@ -223,7 +223,7 @@ describe('what the row does not count', () => {
     emoteCache.clear()
     try {
       const line = { read: [], big: false, yt: null }
-      expect(processEmotes('Kappa', CH, null, null, null, true, null, null, 'twitch', line)).toBe('Kappa')
+      expect(processEmotes('Kappa', CH, null, null, null, true, null, 'twitch', line)).toBe('Kappa')
       expect(line.read).toEqual([])
     } finally {
       expect(had).toBeGreaterThanOrEqual(0)

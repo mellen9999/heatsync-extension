@@ -6,7 +6,7 @@
  *   send     the body of POST /api/dm carries emoteRefs: a typed inventory emote, a 7tv pick; never a
  *            twitch emote you cannot use; a twitch whisper (twitch's api) carries nothing
  *   keep     a ref that arrives (history, dm:new, a thread frame) is cleaned to the shape a row keeps
- *   draw     the line's refs first, then (your own dm) your own set, globals, and last the any-channel map
+ *   draw     the line's refs first, then (your own dm) your own set, then globals; never a channel's set (a dm has no room)
  *   retry    a failed send goes again with the refs it was written with
  */
 import { describe, expect, test } from 'bun:test'
@@ -33,7 +33,7 @@ globalThis.getSetting = () => undefined
 globalThis.t = (k) => k
 globalThis.hsXButtonHtml = () => ''
 
-const { processEmotes, channelEmoteCaches, emoteCache, viewerPersonalEmotes, hsAnyChannelEmotes } = await import(
+const { processEmotes, channelEmoteCaches, emoteCache, viewerPersonalEmotes } = await import(
   '../src/multichat/emotes.js'
 )
 const ML = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
@@ -51,7 +51,6 @@ const dm = new Function(
   'processEmotes',
   'escapeHtml',
   'hsMsgRefsMap',
-  'hsAnyChannelEmotes',
   'viewerPersonalEmotes',
   'resolveSenderEmoteKey',
   'getSenderEmotes',
@@ -66,7 +65,6 @@ const dm = new Function(
   processEmotes,
   escapeHtml,
   globalThis.hsMsgRefsMap,
-  hsAnyChannelEmotes,
   viewerPersonalEmotes,
   (m) => (m?.userId ? `twitch:${m.userId}` : null),
   (key) => senderSets.get(key),
@@ -329,15 +327,19 @@ describe('draw: the order a dm line reads in', () => {
     expect(img(draw({ text: 'MyEmote', outgoing: true, time: Date.now() }), 'MyEmote')).toBe(true)
   })
 
-  test('globals draw, and the any-channel fallback is still last', () => {
+  // 12-24: "hey" and "clauding" in a whisper drew some open channel's emotes the sender never sent
+  test('globals draw; a word only an open channel has stays text, in the whispers tab and the inline row', () => {
     reset()
     emoteCache.set('KEKW', { url: stvUrl(STV), source: '7tv', state: 'global' })
     channelEmoteCaches['chan-a'] = new Map([
-      ['Loaded', { url: stvUrl('01BBBBBBBBBBBBBBBBBBBBBBBB'), source: '7tv', state: 'channel' }],
+      ['hey', { url: stvUrl('01BBBBBBBBBBBBBBBBBBBBBBBB'), source: '7tv', state: 'channel' }],
     ])
-    const html = draw({ text: 'KEKW Loaded' })
-    expect(img(html, 'KEKW')).toBe(true)
-    expect(img(html, 'Loaded')).toBe(true)
+    for (const platform of ['twitch', 'heatsync']) {
+      const html = dm.dmBodyHtml({ platform, text: 'KEKW hey', userId: '1' })
+      expect(img(html, 'KEKW')).toBe(true)
+      expect(img(html, 'hey')).toBe(false)
+      expect(html).not.toContain('01BBBBBBBBBBBBBBBBBBBBBBBB')
+    }
   })
 
   test('your own twitch whisper reads your own set (no refs: only text travels), never a ref', () => {

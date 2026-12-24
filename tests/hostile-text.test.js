@@ -26,7 +26,7 @@ globalThis.hsXButtonHtml = () => ''
 const { bidiClosers } = await import('../src/multichat/bidi.js')
 const { processEmotes } = await import('../src/multichat/emotes.js')
 const room = new Map([['Zzz', { url: 'https://cdn.7tv.app/emote/z/1x.webp', source: '7tv', zeroWidth: false }]])
-const draw = (text) => processEmotes(escapeHtml(text), 'chan-a', room, null, 0, true, null, null, 'twitch')
+const draw = (text) => processEmotes(escapeHtml(text), 'chan-a', room, null, 0, true, null, 'twitch')
 const hrefs = (html) => [...html.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1])
 
 const HONEST = [

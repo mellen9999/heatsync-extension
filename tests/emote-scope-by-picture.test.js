@@ -50,7 +50,7 @@ beforeEach(() => {
 
 const pic = (id) => `https://cdn.7tv.app/emote/${id}/2x.webp`
 const refs = (o) => hsMsgRefsMap(o)
-const rowRefs = (text, o, ch = 'twitch') => processEmotes(text, 'chan', null, null, 1, true, refs(o), null, ch)
+const rowRefs = (text, o, ch = 'twitch') => processEmotes(text, 'chan', null, null, 1, true, refs(o), ch)
 const scopeOf = (html) => /data-scope="([^"]*)"/.exec(html)?.[1] ?? null
 const glob = (name, id) =>
   emoteCache.set(name, { url: pic(id), source: '7tv', state: 'global', scope: 'global', hash: id })
@@ -87,7 +87,7 @@ describe('a copy of a room emote says channel, a copy of a global says global', 
   test('your saved copy of the room emote (an inventory entry with no pool) says channel', () => {
     build('chan', [stv('catJAM', '01CHANNELEMOTE0000000000')], 'twitch')
     viewerPersonalEmotes.set('catJAM', { url: pic('01CHANNELEMOTE0000000000'), source: '7tv', state: 'owned' })
-    const html = processEmotes('catJAM', 'chan', null, viewerPersonalEmotes, 1, true, null, null, 'twitch')
+    const html = processEmotes('catJAM', 'chan', null, viewerPersonalEmotes, 1, true, null, 'twitch')
     expect(scopeOf(html)).toBe('channel')
   })
   test('a kick row: a pick of the room emote says channel', () => {
@@ -118,7 +118,6 @@ describe('what no pool holds stays unscoped, never guessed', () => {
       1,
       true,
       refs({ Other: { url: pic('01X0000000000000000000000'), provider: '7tv' } }),
-      null,
       undefined,
     )
     expect(scopeOf(html)).toBeNull()
@@ -199,7 +198,6 @@ const tagRow = (word, id) =>
     1,
     true,
     null,
-    null,
     'twitch',
   )
 
@@ -245,7 +243,7 @@ describe('twitch tiers, personal sets and kick', () => {
     const sender = new Map([
       ['mine', { url: pic('01PERSONAL000000000000000'), source: '7tv', state: 'global', personal: true }],
     ])
-    const html = processEmotes('mine', 'chan', null, sender, 1, true, null, null, 'twitch')
+    const html = processEmotes('mine', 'chan', null, sender, 1, true, null, 'twitch')
     expect(cardSays(html)).toBe('7tv personal')
   })
   test("kick's own global set says kick global, its subscriber emote kick sub, its channel emote kick channel", () => {
@@ -259,8 +257,7 @@ describe('twitch tiers, personal sets and kick', () => {
       ],
       'kick',
     )
-    const kickRow = (id, name) =>
-      processEmotes(`[emote:${id}:${name}]`, 'chan', null, null, 1, true, null, null, 'kick')
+    const kickRow = (id, name) => processEmotes(`[emote:${id}:${name}]`, 'chan', null, null, 1, true, null, 'kick')
     expect(cardSays(kickRow(2001, 'kGlobal'))).toBe('kick global')
     expect(cardSays(kickRow(2002, 'kChan'))).toBe('kick channel')
     expect(cardSays(kickRow(2003, 'kSub'))).toBe('kick sub')

@@ -60,7 +60,7 @@ function own(name, url, hash = LICK) {
 }
 /** one line, drawn in `ch` (a room with no set of its own unless knownFrom made one) */
 const draw = (text, { ch = 'quiet', sender = viewerPersonalEmotes, refs = null } = {}) =>
-  processEmotes(escapeHtml(text), ch, null, sender, undefined, true, refs, null, 'kick')
+  processEmotes(escapeHtml(text), ch, null, sender, undefined, true, refs, 'kick')
 
 beforeEach(() => {
   LICK = pic()

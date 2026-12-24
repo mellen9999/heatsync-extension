@@ -43,7 +43,7 @@ const send = lawSendRig({ viewerPersonalEmotes, emoteCache, channelEmoteCaches }
 
 const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
 const kickOwn = (name, id) => ({ name, url: `https://files.kick.com/emotes/${id}/fullsize`, source: 'kick' })
-const row = (text, platform) => processEmotes(text, 'chan', null, null, 1, true, null, null, platform)
+const row = (text, platform) => processEmotes(text, 'chan', null, null, 1, true, null, platform)
 const TW = '01TWITCHSIDE0000000000000'
 const KI = '01KICKSIDE000000000000000'
 
@@ -157,7 +157,7 @@ describe('the set', () => {
     expect(channelRoomNames(channelEmoteCaches.handle, 'yt')).toBe(
       channelRoomNames(channelEmoteCaches['@handle'], 'youtube'),
     )
-    expect(processEmotes('KEKW', 'handle', null, null, 1, true, null, null, 'youtube')).toContain(TW)
+    expect(processEmotes('KEKW', 'handle', null, null, 1, true, null, 'youtube')).toContain(TW)
   })
 
   test('a chat row names its platform, and a twitch row (which carries none) is twitch', () => {
@@ -167,7 +167,7 @@ describe('the set', () => {
     expect(flat).toContain(
       "const room = lentRoom || { channel: m.emoteChannel || m.channel, platform: m.platform || 'twitch' }",
     )
-    expect(flat).toContain('hsMsgRefs, null, room.platform, line, )')
+    expect(flat).toContain('hsMsgRefs, room.platform, line, )')
     build('chan', [stv('KEKW', TW)], 'twitch')
     build('chan', [stv('KiOnly', KI)], 'kick')
     expect(row('KiOnly', undefined)).toContain(KI)

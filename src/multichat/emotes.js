@@ -4286,31 +4286,6 @@ if (typeof document !== 'undefined' && document?.addEventListener) {
 // the picker): cwStubHtml in lib/emote-cw.js, shared with twitch's and kick's own chat. boxW is a previously-observed
 // rendered box width for this emote URL (_hsEmoteBoxW), so a filter-pref toggle shifts nothing.
 
-// A whisper / DM belongs to no channel, so a channel-only emote ("BillyLift" from
-// the channel you typed it in) found nothing to resolve against and stayed plain
-// text. This is every loaded channel's set in one map (names escaped), rebuilt
-// only when a set changes size. It is processEmotes' LAST RESORT for a roomless
-// line: the emote law gives such a line no room (pick, yours, globals), so a
-// channel's emote only fills a word nothing else answers, and of two channels
-// holding the word the first by name supplies it, never the first to load.
-let _anyChanEmotes = null
-let _anyChanSig = ''
-function hsAnyChannelEmotes() {
-  let sig = ''
-  for (const k in channelEmoteCaches) sig += `${k}:${channelEmoteCaches[k]?.size || 0};`
-  if (_anyChanEmotes && sig === _anyChanSig) return _anyChanEmotes
-  const all = new Map()
-  for (const k of Object.keys(channelEmoteCaches).sort()) {
-    for (const [name, e] of channelEmoteCaches[k] || []) {
-      const key = escapeHtml(name)
-      if (!all.has(key)) all.set(key, e)
-    }
-  }
-  _anyChanEmotes = all
-  _anyChanSig = sig
-  return all
-}
-
 // `line` (optional) is how a big emote-only line (emote-big.js) is read and drawn: `read` is filled with one
 // kind per word drawn (shared/emote-only.ts), `big` draws every picture at the next rung up, `yt` holds the
 // escaped names of the youtube pictures a later pass draws over this text.
@@ -4322,7 +4297,6 @@ function processEmotes(
   msgTime,
   skipMentions = false,
   msgRefs = null,
-  lastResort = null,
   platform = undefined,
   line = null,
 ) {
@@ -4331,8 +4305,7 @@ function processEmotes(
     !channelEmoteCaches[channel] &&
     !extraCache?.size &&
     !senderEmotes?.size &&
-    !msgRefs?.size &&
-    !lastResort?.size
+    !msgRefs?.size
   )
     return text
   // Removed-emote render fallback applies ONLY to the viewer's own messages
@@ -4391,7 +4364,7 @@ function processEmotes(
     unesc: unescapeHtml,
   })
   // every copy a row draws (a pick, a saved or past copy) says where its picture sits (lawScopedHit)
-  const _lookup = (name) => lawScopedHit(_lookupWord(name), [_lawCtx.room?.names, lastResort], emoteCache)
+  const _lookup = (name) => lawScopedHit(_lookupWord(name), [_lawCtx.room?.names], emoteCache)
   const _lookupWord = (name) => {
     const hit = lawReadWord(name, _lawCtx, unescapeHtml)
     if (hit) return hit
@@ -4400,10 +4373,7 @@ function processEmotes(
     // a pick taken down since the line was sent is text: no past copy of it, no look-alike
     if (_lawCtx.refs[raw]?.gone) return null
     const e = _rfGate(_rf?.get(raw)) || (_rf ? pastOwnershipAt(raw, msgTime) : null)
-    if (e) return { e, inv: true }
-    // a roomless line's last resort (hsAnyChannelEmotes): only a word nothing above answered
-    const any = lastResort?.get(name)
-    return any ? { e: any, inv: false } : null
+    return e ? { e, inv: true } : null
   }
 
   // Kick emote splits gated by indexOf — Kick text is <5% of overall msg volume;
@@ -5071,7 +5041,6 @@ export {
   ensureHsEmoteIdleObserver,
   getEmoteState,
   getSenderEmotes,
-  hsAnyChannelEmotes,
   hsOwnCwHiddenCat,
   hsSnapEmoteBox,
   hsSwapRowEmotesForIdle,

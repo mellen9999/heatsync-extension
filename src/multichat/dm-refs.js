@@ -88,8 +88,9 @@ function dmSenderSet(m) {
 
 /**
  * A dm line's words as html: the line's own refs first, then the sender's own set (yours on your own dm,
- * theirs on an incoming twitch whisper), then the globals, and last the any-loaded-channel fallback every
- * whisper still has. A twitch whisper carries no refs, and what you wrote to twitch is plain text to them.
+ * theirs on an incoming twitch whisper), then the globals. A dm has no room, so no channel's emote ever
+ * fills a word (a plain "hey" stays "hey"). A twitch whisper carries no refs, and what you wrote to twitch
+ * is plain text to them.
  * @param {{text:string, platform?:string, refs?:object|null, self?:boolean, outgoing?:boolean, time?:number, userId?:string|number}} m a timeline row or an inline-dm row
  */
 function dmBodyHtml(m) {
@@ -105,7 +106,6 @@ function dmBodyHtml(m) {
         sender ? m.time : undefined,
         true,
         /** @type {any} */ (dm ? hsMsgRefsMap(m.refs) : null),
-        hsAnyChannelEmotes(),
       ),
       m.platform,
     ),

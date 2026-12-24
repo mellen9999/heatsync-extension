@@ -4555,6 +4555,17 @@ if (_isOnTwitchPage() && typeof chrome !== 'undefined' && chrome.runtime?.onMess
           const { targetID, follow, disableNotifications } = msg.args || {}
           const result = await _followMutation(targetID, follow, disableNotifications)
           sendResponse({ ok: true, result })
+        } else if (msg.op === 'follows_page') {
+          // one page of the logged-in user's follows, by twitch's own ChannelFollows query (the background's
+          // "sync twitch follows" fallback when twitch refuses its direct read); the background parses it
+          const login = String(msg.args?.login || '')
+          const cursor = typeof msg.args?.cursor === 'string' ? msg.args.cursor.slice(0, 300) : null
+          if (!/^[a-z0-9_]{1,25}$/.test(login)) {
+            sendResponse({ ok: false, error: 'bad login' })
+          } else {
+            const data = await gqlProxy('ChannelFollows', { login, limit: 100, order: 'DESC', cursor })
+            sendResponse({ ok: true, result: Array.isArray(data) ? data[0] : data })
+          }
         } else {
           sendResponse({ ok: false, error: 'unknown op' })
         }

@@ -70,5 +70,19 @@ async function hsImportTwitchFollowsLocal() {
     r = await safeSendMessage({ type: 'import_twitch_follows_local' })
   } catch (_) {}
   if (r?.ok) return { ok: true, text: r.full ? t('mc_local_follow_full') : t('mc_social_synced', [String(r.added)]) }
-  return { ok: false, text: t(r?.error === 'twitch_login' ? 'mc_local_import_twitch_login' : 'mc_social_try_again') }
+  return { ok: false, text: hsImportFailText(r) }
+}
+
+/** the real reason a device sync failed, in words: the sender gate refused, no twitch login here, twitch refused
+ *  (its own words when it gave some), or the browser would not keep the list. Anything else: try again. */
+function hsImportFailText(r) {
+  const why = r?.error
+  if (why === 'twitch_login') return t('mc_local_import_twitch_login')
+  if (why === 'unauthorized sender') return t('mc_local_import_sender')
+  if (why === 'storage') return t('mc_local_import_storage')
+  if (why === 'twitch_unavailable')
+    return r.reason
+      ? t('mc_local_import_twitch_said', [String(r.reason).slice(0, 60)])
+      : t('mc_local_import_twitch_down')
+  return t('mc_social_try_again')
 }

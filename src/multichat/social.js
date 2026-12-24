@@ -2090,7 +2090,7 @@ function _renderFeedEmptyCard() {
         syncBtn.disabled = true
         syncBtn.textContent = t('mc_social_syncing')
         const r = await hsImportTwitchFollowsLocal()
-        syncBtn.textContent = r.text.slice(0, 40)
+        syncBtn.textContent = r.text.slice(0, 80)
         if (!r.ok) syncBtn.disabled = false
         else
           cleanup.setTimeout(() => {
@@ -2149,6 +2149,15 @@ function _renderFeedEmptyCard() {
   return card
 }
 
+// What a failed signed-in "sync twitch follows" says: a refused login (401) says to log in, the server's own words
+// when it gave some ("no twitch token, re-login with twitch"), else a plain try again. A bare status code is
+// never a sentence.
+function hsSyncFailText(r, fallbackKey = 'mc_social_try_again') {
+  if (r?.status === 401) return t('mc_social_home_login')
+  const said = String(r?.error || r?.data?.error || '')
+  return said && !/^\d+$/.test(said) ? said : t(fallbackKey)
+}
+
 // the signed-in "import follows from twitch" button of the empty feed card
 function _feedImportFollowsBtn() {
   const importBtn = document.createElement('button')
@@ -2171,7 +2180,7 @@ function _feedImportFollowsBtn() {
         }, 1200)
       } else {
         importBtn.disabled = false
-        importBtn.textContent = (r?.error || r?.data?.error || t('mc_social_try_again')).slice(0, 40)
+        importBtn.textContent = hsSyncFailText(r).slice(0, 80)
       }
     } catch (_) {
       importBtn.disabled = false
@@ -3756,7 +3765,7 @@ function renderDiscoverTab() {
               a.textContent = t('mc_social_syncing')
               if (hsLocalFollowMode()) {
                 const local = await hsImportTwitchFollowsLocal()
-                a.textContent = local.text.slice(0, 30)
+                a.textContent = local.text.slice(0, 80)
                 if (local.ok) cleanup.setTimeout(() => renderDiscoverTab(), 1500)
                 return
               }
@@ -3769,7 +3778,7 @@ function renderDiscoverTab() {
                   } catch {}
                   cleanup.setTimeout(() => renderDiscoverTab(), 1500)
                 } else {
-                  a.textContent = (r?.error || r?.data?.error || t('mc_social_failed')).slice(0, 30)
+                  a.textContent = hsSyncFailText(r, 'mc_social_failed').slice(0, 80)
                 }
               } catch (_) {
                 a.textContent = t('mc_social_failed')

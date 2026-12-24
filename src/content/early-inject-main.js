@@ -271,6 +271,9 @@
       // cross-follow.js to propagate heatsync follows onto twitch.
       FollowButton_FollowUser: '800e7346bdf7e5278a3c1d3f21b2b56e2639928f86815677a7126b093b2fdd08',
       FollowButton_UnfollowUser: 'f7dae976ebf41c755ae2d758546bfd176b4eeb856656098bb40e0a672ca0d880',
+      // The people the logged-in user follows: the query behind twitch's own following page, read through the
+      // page so it carries the page's session + integrity (the background's sync-twitch-follows fallback).
+      ChannelFollows: 'eecf815273d3d949e5cf0085cc5084cd8a1b5b7b6f7990cf43cb0beadf546907',
     },
     integrity: null, // Client-Integrity token
     // The integrity token is BOUND to the exact device-id + session-id + client
@@ -1056,10 +1059,11 @@
         'SetFollowersOnlyModeSetting',
         'FollowButton_FollowUser',
         'FollowButton_UnfollowUser',
+        'ChannelFollows',
       ]
       // Reads (points/context) stay unlimited so legit channel-load bursts never
       // throttle; everything else mutates and spends the user's token.
-      const GQL_READ_OPS = new Set(['CommunityPointsContext', 'ChannelPointsContext'])
+      const GQL_READ_OPS = new Set(['CommunityPointsContext', 'ChannelPointsContext', 'ChannelFollows'])
       // Every operation the request names is checked: each batch entry AND the top-level one (its hash
       // is the fallback and the queue key), so a batch cannot carry a name the single form would refuse.
       const gqlOps = req.batch

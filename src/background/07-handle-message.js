@@ -625,7 +625,8 @@ async function handleMessage(message, sender, sendResponse) {
 
   // Signed out, "sync twitch follows": the browser's twitch login reads the follow list, the heatsync
   // accounts among it land on the device list. Runs as the twitch login, so only the overlay's top frame
-  // on a twitch / kick / youtube tab may ask (same rule as twitch_gql_authed).
+  // on a twitch / kick / youtube tab, or this extension's side panel, may ask (twitchSessionSenderOk, the same
+  // rule as twitch_gql_authed).
   if (message.type === 'import_twitch_follows_local') {
     if (!twitchSessionSenderOk(sender)) {
       sendResponse({ ok: false, error: 'unauthorized sender' })
@@ -1427,41 +1428,13 @@ async function handleMessage(message, sender, sendResponse) {
     // Relay a Twitch API call through an open twitch.tv tab. Used for
     // mutations (ban/timeout/delete/follow) that require a Client-Integrity
     // token which can only be minted from a Twitch page context.
-    ;(async () => {
-      try {
-        const tabs = await browser.tabs.query({ url: '*://*.twitch.tv/*' })
-        if (!tabs || tabs.length === 0) {
-          sendResponse({ ok: false, error: 'no_twitch_tab' })
-          return
-        }
-        // Try every Twitch tab — after an extension reload, content scripts
-        // in existing tabs become orphans (no listener for new message types)
-        // until the page is refreshed.
-        const candidates = [...tabs.filter((t) => t.active), ...tabs.filter((t) => !t.active)]
-        let lastErr = null
-        for (const tab of candidates) {
-          try {
-            const result = await browser.tabs.sendMessage(tab.id, {
-              type: 'twitch_relay_exec',
-              op: message.op,
-              args: message.args || {},
-            })
-            if (result) {
-              sendResponse(result)
-              return
-            }
-          } catch (e) {
-            lastErr = e?.message || ''
-            if (/Could not establish connection|Receiving end does not exist/i.test(lastErr)) continue
-            sendResponse({ ok: false, error: lastErr })
-            return
-          }
-        }
-        sendResponse({ ok: false, error: 'stale_twitch_tab' })
-      } catch (e) {
-        sendResponse({ ok: false, error: e.message })
-      }
-    })()
+    // Only the two ops a page may ask for: the follow-list read relays through here too (relayToTwitchTab) but
+    // is only ever started by the worker itself, after the sender gate.
+    if (message.op !== 'mod_action' && message.op !== 'follow_action') {
+      sendResponse({ ok: false, error: 'unknown op' })
+      return true
+    }
+    relayToTwitchTab(message.op, message.args).then(sendResponse)
     return true
   } else if (message.type === 'kick_channel_badges') {
     // Fetch kick.com/api/v2/channels/{slug}.subscriber_badges → [{months, src}].

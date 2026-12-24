@@ -24,33 +24,69 @@ function fakeStore(init) {
   }
 }
 
-/** twitch follows: pages of [{id, login}]; heatsync: login -> identity */
+/**
+ * twitch follows: pages of [{id, login}]; heatsync: login -> identity.
+ * direct: how twitch answers the worker's raw read: 'ok' | { status, body } (an http refusal) | { body } (a 200
+ * carrying that body) | 'throw'. tab: the open twitch tab's side: 'none' (no tab open) | 'ok' (answers the
+ * persisted read from the same pages) | { error } (the relay says that) | { body } (answers that body).
+ */
 function world({
-  session = { token: 'tw-tok' },
+  session = { token: 'tw-tok', username: 'streamer' },
   pages = [],
   heatsync = {},
   store = fakeStore(),
-  gqlDown = false,
+  direct = 'ok',
+  tab = 'none',
   idsStatus = 200,
 } = {}) {
-  const w = { gql: [], ids: [], store }
+  const w = { gql: [], ids: [], relayed: [], store }
+  const pageAt = (cursor) => {
+    const i = cursor ? Number(cursor) : 0
+    // twitch answers an edge's cursor only when the query asks for one
+    return { i, edges: (pages[i] || []).map((n) => ({ cursor: String(i + 1), node: n })) }
+  }
   const env = {
     API_URL: 'https://heatsync.org',
     LIVE_FETCH_TIMEOUT_MS: 8000,
     TWITCH_WEB_CLIENT_ID: 'cid',
     readTwitchSession: async () => session,
-    browser: { storage: { local: store } },
+    browser: {
+      storage: { local: store },
+      tabs: {
+        query: async () => (tab === 'none' ? [] : [{ id: 5, active: true }]),
+        sendMessage: async (_id, msg) => {
+          w.relayed.push(msg)
+          if (tab.error) return { ok: false, error: tab.error }
+          if (tab.body) return { ok: true, result: tab.body }
+          const { i, edges } = pageAt(msg.args.cursor)
+          return {
+            ok: true,
+            result: { data: { user: { follows: { edges, pageInfo: { hasNextPage: i + 1 < pages.length } } } } },
+          }
+        },
+      },
+    },
     fetchWithTimeout: async (url, opts) => {
       if (url === 'https://gql.twitch.tv/gql') {
         const body = JSON.parse(opts.body)
         w.gql.push({ body, headers: opts.headers })
-        if (gqlDown) return { ok: false }
-        const i = body.variables.cursor ? Number(body.variables.cursor) : 0
-        const edges = (pages[i] || []).map((n, j) => ({ cursor: String(i + 1), node: n, j }))
+        if (direct === 'throw') throw new Error('network down')
+        if (direct !== 'ok' && direct.status) return { ok: false, status: direct.status, json: async () => direct.body }
+        if (direct !== 'ok') return { ok: true, status: 200, json: async () => direct.body }
+        const { i, edges } = pageAt(body.variables.cursor)
+        const asked = body.query.includes('edges { cursor node')
         return {
           ok: true,
+          status: 200,
           json: async () => ({
-            data: { currentUser: { follows: { edges, pageInfo: { hasNextPage: i + 1 < pages.length } } } },
+            data: {
+              currentUser: {
+                follows: {
+                  edges: edges.map((e) => (asked ? e : { node: e.node })),
+                  pageInfo: { hasNextPage: i + 1 < pages.length },
+                },
+              },
+            },
           }),
         }
       }
@@ -77,7 +113,7 @@ describe('import twitch follows, signed out', () => {
     const q = w.gql[0]
     expect(q.headers.Authorization).toBe('OAuth tw-tok')
     expect(q.body.query).toContain('follows(first: $limit, after: $cursor, order: $order)')
-    expect(q.body.query).toContain('edges { node { id login } }')
+    expect(q.body.query).toContain('edges { cursor node { id login } }')
     expect(q.body.variables).toEqual({ limit: 100, cursor: null, order: 'DESC' })
   })
   test('not logged in to twitch here: says so, asks nobody', async () => {
@@ -86,9 +122,13 @@ describe('import twitch follows, signed out', () => {
     expect(w.gql).toEqual([])
     expect(w.ids).toEqual([])
   })
-  test('twitch refusing the first page is unavailable, nothing written', async () => {
-    const w = world({ gqlDown: true })
-    expect(await w.run()).toEqual({ ok: false, error: 'twitch_unavailable' })
+  test('twitch refusing the first page, with no twitch tab to try, is unavailable and says why, nothing written', async () => {
+    const w = world({ direct: { status: 401, body: { message: 'The "Authorization" token is invalid.' } } })
+    expect(await w.run()).toEqual({
+      ok: false,
+      error: 'twitch_unavailable',
+      reason: 'the "authorization" token is invalid.',
+    })
     expect(w.store.data).toEqual({})
   })
   test('only people with a heatsync account land, under their twitch id', async () => {
@@ -157,21 +197,154 @@ describe('import twitch follows, signed out', () => {
   })
 })
 
+describe('the way in: straight from the worker, then through an open twitch tab', () => {
+  const two = [[person(1, 'a1')], [person(2, 'a2')]]
+  const known = { a1: { uid: '1' }, a2: { uid: '2' } }
+  const refusal = { status: 200, body: { errors: [{ message: 'Failed integrity check' }] } }
+
+  test('twitch answering the direct read: the tab is never asked', async () => {
+    const w = world({ pages: two, heatsync: known, tab: 'ok' })
+    expect((await w.run()).added).toBe(2)
+    expect(w.relayed).toEqual([])
+  })
+  test('a refusal of the direct read goes to the twitch tab, and the rest of the walk stays there', async () => {
+    const w = world({ pages: two, heatsync: known, direct: { body: refusal.body }, tab: 'ok' })
+    const r = await w.run()
+    expect(r).toEqual({ ok: true, added: 2, have: 0, full: false, partial: false })
+    expect(w.gql).toHaveLength(1) // asked once, refused, not asked again
+    expect(w.relayed.map((m) => m.args)).toEqual([
+      { login: 'streamer', cursor: null },
+      { login: 'streamer', cursor: '1' },
+    ])
+    expect(w.relayed[0]).toMatchObject({ type: 'twitch_relay_exec', op: 'follows_page' })
+    expect(ids(w.store)).toEqual(['1', '2'])
+  })
+  test('an http refusal, a thrown request and an unreadable answer each go to the tab too', async () => {
+    for (const direct of [{ status: 403, body: null }, 'throw', { body: { data: {} } }]) {
+      const w = world({ pages: two, heatsync: known, direct, tab: 'ok' })
+      expect((await w.run()).added).toBe(2)
+      expect(w.relayed.length).toBeGreaterThan(0)
+    }
+  })
+  test("refused, and no twitch tab open: twitch's own words are the reason", async () => {
+    const w = world({ direct: refusal, tab: 'none' })
+    expect(await w.run()).toEqual({ ok: false, error: 'twitch_unavailable', reason: 'failed integrity check' })
+    expect(w.relayed).toEqual([])
+  })
+  test('refused, and the tab is stale or refuses too: the first words twitch gave', async () => {
+    const stale = world({ direct: refusal, tab: { error: 'stale_twitch_tab' } })
+    expect((await stale.run()).reason).toBe('failed integrity check')
+    const both = world({ direct: refusal, tab: { body: { errors: [{ message: 'Service Unavailable' }] } } })
+    expect((await both.run()).reason).toBe('service unavailable')
+  })
+  test('twitch saying nothing at all is a reason-less unavailable', async () => {
+    const w = world({ direct: 'throw', tab: 'none' })
+    expect(await w.run()).toEqual({ ok: false, error: 'twitch_unavailable' })
+  })
+  test("twitch's words are one short lowercase line", async () => {
+    const long = `Some  Very\nLong ${'x'.repeat(200)}`
+    const w = world({ direct: { status: 400, body: { message: long } } })
+    const r = await w.run()
+    expect(r.reason).toBe(`some very long ${'x'.repeat(45)}`)
+    expect(r.reason).toHaveLength(60)
+  })
+  test('a login twitch does not know (a 200 with no current user) is the log in sentence, and no tab is asked', async () => {
+    const w = world({ direct: { body: { data: { currentUser: null } } }, tab: 'ok', pages: two })
+    expect(await w.run()).toEqual({ ok: false, error: 'twitch_login' })
+    expect(w.relayed).toEqual([])
+  })
+  test('the tab needs a login name to ask by; without one nothing is relayed', async () => {
+    const w = world({ session: { token: 'tw-tok', username: null }, direct: refusal, tab: 'ok' })
+    expect((await w.run()).error).toBe('twitch_unavailable')
+    expect(w.relayed).toEqual([])
+  })
+  test('the persisted answer carries the same people: its user.follows shape is read', async () => {
+    const body = {
+      data: {
+        user: {
+          follows: { edges: [{ cursor: 'c', node: { id: '7', login: 'Seven' } }], pageInfo: { hasNextPage: false } },
+        },
+      },
+    }
+    const w = world({ direct: refusal, tab: { body }, heatsync: { seven: { uid: '7' } } })
+    expect((await w.run()).added).toBe(1)
+    expect(ids(w.store)).toEqual(['7'])
+  })
+  test('the page the tab reads is one only the worker can ask for: a page cannot relay it', async () => {
+    const at = MSG.indexOf("} else if (message.type === 'twitch_relay') {")
+    const branch = MSG.slice(at, MSG.indexOf("} else if (message.type === 'kick_channel_badges')", at))
+    const sent = []
+    const relayToTwitchTab = async (...a) => {
+      sent.push(a)
+      return { ok: true, result: 'did' }
+    }
+    const handle = new Function(
+      'relayToTwitchTab',
+      `return function (message, sendResponse) { if (message.type === '__none__') {\n${branch} } }`,
+    )(relayToTwitchTab)
+    const run = (op) => new Promise((resolve) => handle({ type: 'twitch_relay', op, args: {} }, resolve))
+    expect((await run('follows_page')).error).toBe('unknown op')
+    expect((await run('mod_action')).ok).toBe(true)
+    expect((await run('follow_action')).ok).toBe(true)
+    expect(sent.map((a) => a[0])).toEqual(['mod_action', 'follow_action'])
+  })
+})
+
 describe('the button and the message', () => {
   const SOCIAL = read('multichat/local-follows.js')
   const fn = SOCIAL.slice(SOCIAL.indexOf('async function hsImportTwitchFollowsLocal'))
   const ask = (reply) =>
     new Function('safeSendMessage', 't', `${fn}\nreturn hsImportTwitchFollowsLocal`)(async () => reply, t)()
-  test('words for done, full, no twitch login and a failure', async () => {
+  test('words for done, full, and each reason a sync failed', async () => {
     expect(await ask({ ok: true, added: 7 })).toEqual({ ok: true, text: 'synced 7 ✓' })
     expect((await ask({ ok: true, added: 2, full: true })).text).toBe('200 follows is the limit without an account')
     expect((await ask({ ok: false, error: 'twitch_login' })).text).toBe('log in to twitch in this browser first')
-    expect(await ask({ ok: false, error: 'twitch_unavailable' })).toEqual({ ok: false, text: 'try again' })
-    expect((await ask(undefined)).ok).toBe(false)
+    // the sender gate refused this page
+    expect(await ask({ ok: false, error: 'unauthorized sender' })).toEqual({
+      ok: false,
+      text: "can't use your twitch login from this page",
+    })
+    // twitch refused, and said why / said nothing
+    expect(await ask({ ok: false, error: 'twitch_unavailable', reason: 'failed integrity check' })).toEqual({
+      ok: false,
+      text: 'twitch said: failed integrity check',
+    })
+    expect(await ask({ ok: false, error: 'twitch_unavailable' })).toEqual({
+      ok: false,
+      text: "twitch didn't answer · try again",
+    })
+    // the browser would not keep the list
+    expect((await ask({ ok: false, error: 'storage' })).text).toBe("couldn't save follows in this browser")
+    // anything unknown, or no answer at all
+    expect((await ask({ ok: false, error: 'context invalidated' })).text).toBe('try again')
+    expect(await ask(undefined)).toEqual({ ok: false, text: 'try again' })
+  })
+  test("twitch's words are cut to a line that fits the button", async () => {
+    const r = await ask({ ok: false, error: 'twitch_unavailable', reason: 'y'.repeat(300) })
+    expect(r.text).toBe(`twitch said: ${'y'.repeat(60)}`)
   })
   test('the message is only answered to the overlay on a twitch, kick or youtube tab', () => {
     const at = MSG.indexOf("message.type === 'import_twitch_follows_local'")
     expect(MSG.slice(at, at + 200)).toContain('twitchSessionSenderOk(sender)')
+  })
+  test('the handler answers a refused sender with the sender words key, an allowed one with the import', async () => {
+    const at = MSG.indexOf("if (message.type === 'import_twitch_follows_local') {")
+    const branch = MSG.slice(at, MSG.indexOf("if (message.type === 'fetch_live_status')", at))
+    const handle = (allowed, run) =>
+      new Promise((resolve) =>
+        new Function(
+          'twitchSessionSenderOk',
+          'importTwitchFollowsToDevice',
+          `return function (message, sender, sendResponse) { ${branch} }`,
+        )(() => allowed, run)({ type: 'import_twitch_follows_local' }, {}, resolve),
+      )
+    expect(await handle(false, async () => ({ ok: true }))).toEqual({ ok: false, error: 'unauthorized sender' })
+    expect(await handle(true, async () => ({ ok: false, error: 'storage' }))).toEqual({ ok: false, error: 'storage' })
+    expect(
+      await handle(true, async () => {
+        throw new Error('x')
+      }),
+    ).toEqual({ ok: false, error: 'twitch_unavailable' })
   })
   test('the empty feed card and the discover nudge send a signed-out click down this path', () => {
     const social = read('multichat/social.js')

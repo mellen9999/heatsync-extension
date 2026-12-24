@@ -1289,14 +1289,39 @@ async function mergeLocalFollows(token) {
 // its answer must name the SAME twitch id (a heatsync handle that equals somebody else's twitch login
 // is a different person). Nobody gets a heatsync account made for them by this.
 const TWITCH_FOLLOWS_QUERY =
-  'query($limit: Int, $cursor: Cursor, $order: SortOrder) { currentUser { follows(first: $limit, after: $cursor, order: $order) { edges { node { id login } } pageInfo { hasNextPage } } } }'
+  'query($limit: Int, $cursor: Cursor, $order: SortOrder) { currentUser { follows(first: $limit, after: $cursor, order: $order) { edges { cursor node { id login } } pageInfo { hasNextPage } } } }'
 const TWITCH_FOLLOW_PAGE = 100
 const TWITCH_FOLLOW_MAX_PAGES = 20 // 2000 follows looked at; the device list takes 200
 const USERS_IDS_BATCH = 50 // names per call the public route takes
 const TWITCH_LOGIN = /^[a-z0-9_]{1,25}$/
+const TWITCH_SAID_MAX = 60
 
-// One page of the follow list, newest first. null = twitch said no / not signed in / down.
-async function twitchFollowsPage(token, cursor) {
+// What twitch itself said about a refusal, as one short lowercase line ('' = it said nothing): its GraphQL
+// error, or the message of an http error body. Shown to the person, so bounded and never markup.
+function twitchSaid(body) {
+  const raw = body?.errors?.[0]?.message || body?.message || (typeof body?.error === 'string' ? body.error : '')
+  return typeof raw === 'string' ? raw.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, TWITCH_SAID_MAX) : ''
+}
+
+// One page of a follow list answer, from either shape (the raw currentUser read, or twitch's own persisted
+// ChannelFollows read in a twitch tab). null = no follow list in it.
+function twitchFollowsFrom(body) {
+  const follows = body?.data?.currentUser?.follows || body?.data?.user?.follows
+  if (!follows || !Array.isArray(follows.edges)) return null
+  const people = []
+  for (const e of follows.edges) {
+    const id = String(e?.node?.id ?? '')
+    const login = String(e?.node?.login ?? '').toLowerCase()
+    if (/^\d{1,20}$/.test(id) && TWITCH_LOGIN.test(login)) people.push({ id, login })
+  }
+  const last = follows.edges[follows.edges.length - 1]
+  return { people, cursor: follows.pageInfo?.hasNextPage ? last?.cursor || null : null }
+}
+
+// One page of the follow list, newest first, asked straight from this worker with the browser's twitch login.
+// { people, cursor } or { fail: what twitch said ('' = nothing) } or { noLogin: true } (twitch answered, and
+// knows no login behind the token).
+async function twitchFollowsDirect(token, cursor) {
   try {
     const resp = await fetchWithTimeout(
       'https://gql.twitch.tv/gql',
@@ -1315,20 +1340,67 @@ async function twitchFollowsPage(token, cursor) {
       },
       10000,
     )
-    if (!resp.ok) return null
-    const follows = (await resp.json())?.data?.currentUser?.follows
-    if (!follows || !Array.isArray(follows.edges)) return null
-    const people = []
-    for (const e of follows.edges) {
-      const id = String(e?.node?.id ?? '')
-      const login = String(e?.node?.login ?? '').toLowerCase()
-      if (/^\d{1,20}$/.test(id) && TWITCH_LOGIN.test(login)) people.push({ id, login })
-    }
-    const last = follows.edges[follows.edges.length - 1]
-    return { people, cursor: follows.pageInfo?.hasNextPage ? last?.cursor || null : null }
+    let body = null
+    try {
+      body = await resp.json()
+    } catch {}
+    if (!resp.ok) return { fail: twitchSaid(body) || `http ${resp.status}` }
+    const got = twitchFollowsFrom(body)
+    if (got) return got
+    if (body?.data && body.data.currentUser === null && !body.errors) return { noLogin: true }
+    return { fail: twitchSaid(body) }
   } catch (e) {
     console.warn('[heatsync] twitch follows page failed:', e?.message)
-    return null
+    return { fail: '' }
+  }
+}
+
+// The same page read inside an open twitch.tv tab, by twitch's own persisted ChannelFollows query with the
+// page's own session headers and integrity (what twitch's following page sends). A refusal of the worker's
+// direct read does not bind a request that comes from the page itself.
+async function twitchFollowsViaTab(login, cursor) {
+  if (!TWITCH_LOGIN.test(login || '')) return { fail: '' }
+  const r = await relayToTwitchTab('follows_page', { login, cursor })
+  if (!r?.ok) return { fail: '', noTab: r?.error === 'no_twitch_tab' }
+  return twitchFollowsFrom(r.result) || { fail: twitchSaid(r.result) }
+}
+
+// One page, by the first way that answers: straight from here, then through an open twitch tab. `st` carries
+// the walk's state (once the direct read was refused it is not tried again, and its refusal is what is said
+// when the tab cannot help either). Answers { people, cursor } or { fail } or { noLogin }.
+async function twitchFollowsPage(session, cursor, st) {
+  if (st.via === 'direct') {
+    const got = await twitchFollowsDirect(session.token, cursor)
+    if (got.people || got.noLogin) return got
+    st.why = got
+    st.via = 'tab'
+  }
+  const got = await twitchFollowsViaTab(session.username, cursor)
+  if (got.people || got.fail) return got
+  return st.why || got
+}
+
+// Ask a twitch.tv tab to run one relayed op (twitch-api.js, twitch_relay_exec) and answer what it answered:
+// { ok, result } or { ok: false, error }. Every twitch tab is tried (after an extension reload the older ones
+// have no listener until the page is refreshed).
+async function relayToTwitchTab(op, args) {
+  try {
+    const tabs = await browser.tabs.query({ url: '*://*.twitch.tv/*' })
+    if (!tabs || tabs.length === 0) return { ok: false, error: 'no_twitch_tab' }
+    const candidates = [...tabs.filter((t) => t.active), ...tabs.filter((t) => !t.active)]
+    for (const tab of candidates) {
+      try {
+        const result = await browser.tabs.sendMessage(tab.id, { type: 'twitch_relay_exec', op, args: args || {} })
+        if (result) return result
+      } catch (e) {
+        const msg = e?.message || ''
+        if (/Could not establish connection|Receiving end does not exist/i.test(msg)) continue
+        return { ok: false, error: msg }
+      }
+    }
+    return { ok: false, error: 'stale_twitch_tab' }
+  } catch (e) {
+    return { ok: false, error: e.message }
   }
 }
 
@@ -1362,20 +1434,25 @@ async function heatsyncAmong(people) {
 }
 
 /**
- * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage'}>}
+ * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage', reason?: string}>}
+ * reason: what twitch itself said about a refusal (lowercase, short), when it said anything
  */
 async function importTwitchFollowsToDevice() {
-  const { token } = await readTwitchSession()
-  if (!token) return { ok: false, error: 'twitch_login' }
+  const session = await readTwitchSession()
+  if (!session.token) return { ok: false, error: 'twitch_login' }
+  const st = { via: 'direct', why: null }
   let cursor = null
   let added = 0
   let have = 0
   let full = false
   let partial = false
   for (let page = 0; page < TWITCH_FOLLOW_MAX_PAGES && !full; page++) {
-    const got = await twitchFollowsPage(token, cursor)
-    if (!got) {
-      if (page === 0) return { ok: false, error: 'twitch_unavailable' }
+    const got = await twitchFollowsPage(session, cursor, st)
+    if (!got.people) {
+      if (page === 0) {
+        if (got.noLogin) return { ok: false, error: 'twitch_login' }
+        return { ok: false, error: 'twitch_unavailable', reason: got.fail || undefined }
+      }
       partial = true
       break
     }
@@ -1415,14 +1492,15 @@ lfRead(browser.storage.local)
 // newest first (the same read as importTwitchFollowsToDevice, kept whole instead of filtered to heatsync
 // accounts). { channels: [{ login }], truncated } or { error: 'twitch_login' | 'twitch_unavailable' }.
 async function twitchFollowedFromSession() {
-  const { token } = await readTwitchSession()
-  if (!token) return { error: 'twitch_login' }
+  const session = await readTwitchSession()
+  if (!session.token) return { error: 'twitch_login' }
+  const st = { via: 'direct', why: null }
   const channels = []
   let cursor = null
   for (let page = 0; page < TWITCH_FOLLOW_MAX_PAGES; page++) {
-    const got = await twitchFollowsPage(token, cursor)
-    if (!got) {
-      if (page === 0) return { error: 'twitch_unavailable' }
+    const got = await twitchFollowsPage(session, cursor, st)
+    if (!got.people) {
+      if (page === 0) return { error: got.noLogin ? 'twitch_login' : 'twitch_unavailable' }
       return { channels, truncated: true }
     }
     for (const p of got.people) channels.push({ login: p.login })

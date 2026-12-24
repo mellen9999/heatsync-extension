@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "แสดงแผง multichat บน VOD หน้าแรก และหน้าค้นหาของ youtube ด้วย — ปิดเป็นค่าเริ่มต้น แผงจึงโผล่เฉพาะไลฟ์ (ที่มีแชทสด)"
   },
-  "mc_settings_message_density": {
-    "message": "ความหนาแน่นข้อความ"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "ระยะห่างแถว — compact คือแบบแน่นคลาสสิก"
-  },
   "mc_settings_name_paints": {
     "message": "name paints ของ heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "เลย์เอาต์"
   },
-  "lib_sec_density": {
-    "message": "ความหนาแน่น"
-  },
   "lib_sec_messages": {
     "message": "ข้อความ"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "ซ่อน"
-  },
-  "lib_opt_compact": {
-    "message": "กะทัดรัด"
-  },
-  "lib_opt_cozy": {
-    "message": "โปร่ง"
   },
   "lib_opt_always": {
     "message": "เสมอ"

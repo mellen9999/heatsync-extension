@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "visa multichat-panelen även på youtube VOD, startsida och sök — av som standard, så panelen syns bara på livesändningar (där det finns livechatt)"
   },
-  "mc_settings_message_density": {
-    "message": "meddelandetäthet"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "radavstånd — compact är det klassiska täta utseendet"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync namnpaints"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "layout"
   },
-  "lib_sec_density": {
-    "message": "täthet"
-  },
   "lib_sec_messages": {
     "message": "meddelanden"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "dold"
-  },
-  "lib_opt_compact": {
-    "message": "kompakt"
-  },
-  "lib_opt_cozy": {
-    "message": "luftig"
   },
   "lib_opt_always": {
     "message": "alltid"

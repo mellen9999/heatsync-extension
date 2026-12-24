@@ -626,14 +626,6 @@ const _APPLIERS = {
   hiddenTabs: () => {
     applyHiddenTabs()
   },
-  // density — pure CSS vars, no re-render needed
-  density: () => {
-    // the shared row layer's vertical gutter (brand tokens: compact 0, cozy 3px — as on the site)
-    document.documentElement.style.setProperty(
-      '--brand-row-pad-y',
-      getSetting('messageDensity') === 'cozy' ? BRAND.row.padYCozy : BRAND.row.padY,
-    )
-  },
   // rendered html is cached per message — a src change needs a cache
   // flush before the re-render or old animated imgs survive the toggle
   emoteAnimation: (v, _def, onLoad) => {

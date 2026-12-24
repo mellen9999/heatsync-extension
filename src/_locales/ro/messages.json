@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "arată panoul multichat și pe VOD-urile youtube, acasă și căutare — oprit implicit, deci panoul apare doar la livestream-uri (unde există chat live)"
   },
-  "mc_settings_message_density": {
-    "message": "densitate mesaje"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "spațiere rânduri — compact e look-ul clasic, strâns"
-  },
   "mc_settings_name_paints": {
     "message": "culori de nume heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "aspect"
   },
-  "lib_sec_density": {
-    "message": "densitate"
-  },
   "lib_sec_messages": {
     "message": "mesaje"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "ascuns"
-  },
-  "lib_opt_compact": {
-    "message": "compact"
-  },
-  "lib_opt_cozy": {
-    "message": "relaxat"
   },
   "lib_opt_always": {
     "message": "mereu"

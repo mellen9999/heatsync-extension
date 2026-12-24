@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "zobraz panel multichatu aj na VOD, domovskej stránke a vyhľadávaní youtube — predvolene vypnuté, takže panel je len pri livestreamoch (kde je živý chat)"
   },
-  "mc_settings_message_density": {
-    "message": "hustota správ"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "odsadenie riadkov — compact je klasický úsporný vzhľad"
-  },
   "mc_settings_name_paints": {
     "message": "name paints heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "rozloženie"
   },
-  "lib_sec_density": {
-    "message": "hustota"
-  },
   "lib_sec_messages": {
     "message": "správy"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "skryté"
-  },
-  "lib_opt_compact": {
-    "message": "kompaktné"
-  },
-  "lib_opt_cozy": {
-    "message": "priestranné"
   },
   "lib_opt_always": {
     "message": "vždy"

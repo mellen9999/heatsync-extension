@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "youtube の VOD・ホーム・検索でも multichat パネルを表示 — 既定はオフで、パネルはライブ配信 (ライブチャットがある所) だけに出る"
   },
-  "mc_settings_message_density": {
-    "message": "メッセージ密度"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "行の余白 — compact は従来の詰めた見た目"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync ネームペイント"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "レイアウト"
   },
-  "lib_sec_density": {
-    "message": "密度"
-  },
   "lib_sec_messages": {
     "message": "メッセージ"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "非表示"
-  },
-  "lib_opt_compact": {
-    "message": "コンパクト"
-  },
-  "lib_opt_cozy": {
-    "message": "ゆったり"
   },
   "lib_opt_always": {
     "message": "常に"

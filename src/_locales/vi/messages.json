@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "hiện bảng multichat cả trên vod, trang chủ và tìm kiếm của youtube — mặc định tắt, nên bảng chỉ xuất hiện ở livestream (nơi có chat trực tiếp)"
   },
-  "mc_settings_message_density": {
-    "message": "mật độ tin nhắn"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "khoảng đệm dòng — gọn là kiểu chật cổ điển"
-  },
   "mc_settings_name_paints": {
     "message": "name paint của heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "bố cục"
   },
-  "lib_sec_density": {
-    "message": "mật độ"
-  },
   "lib_sec_messages": {
     "message": "tin nhắn"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "ẩn"
-  },
-  "lib_opt_compact": {
-    "message": "gọn"
-  },
-  "lib_opt_cozy": {
-    "message": "thoáng"
   },
   "lib_opt_always": {
     "message": "luôn luôn"

@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "zeigt das multichat-Panel auch auf youtube-VODs, Startseite und Suche — standardmäßig aus, damit das Panel nur bei Livestreams erscheint (wo es Live-Chat gibt)"
   },
-  "mc_settings_message_density": {
-    "message": "nachrichtendichte"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "zeilenabstand — compact ist der klassische enge Look"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync-Name-Paints"
   },
@@ -6418,9 +6412,6 @@
   "lib_sec_layout": {
     "message": "layout"
   },
-  "lib_sec_density": {
-    "message": "dichte"
-  },
   "lib_sec_messages": {
     "message": "nachrichten"
   },
@@ -6477,12 +6468,6 @@
   },
   "lib_opt_hidden": {
     "message": "versteckt"
-  },
-  "lib_opt_compact": {
-    "message": "kompakt"
-  },
-  "lib_opt_cozy": {
-    "message": "gemütlich"
   },
   "lib_opt_always": {
     "message": "immer"

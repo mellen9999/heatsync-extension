@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "vis multichat-panelet også på youtube-VODs, forsiden og søgning — slået fra som standard, så panelet kun vises ved livestreams (hvor der er livechat)"
   },
-  "mc_settings_message_density": {
-    "message": "beskedtæthed"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "rækkeafstand — compact er det klassiske stramme look"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync-navnemaling"
   },
@@ -6418,9 +6412,6 @@
   "lib_sec_layout": {
     "message": "layout"
   },
-  "lib_sec_density": {
-    "message": "tæthed"
-  },
   "lib_sec_messages": {
     "message": "beskeder"
   },
@@ -6477,12 +6468,6 @@
   },
   "lib_opt_hidden": {
     "message": "skjult"
-  },
-  "lib_opt_compact": {
-    "message": "kompakt"
-  },
-  "lib_opt_cozy": {
-    "message": "luftig"
   },
   "lib_opt_always": {
     "message": "altid"

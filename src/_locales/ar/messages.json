@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "عرض لوحة multichat أيضًا في youtube VODs والرئيسية والبحث — متوقف افتراضيًا، فتظهر اللوحة فقط في البث المباشر (حيث توجد دردشة مباشرة)"
   },
-  "mc_settings_message_density": {
-    "message": "كثافة الرسائل"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "حشوة الأسطر — compact هو المظهر الضيق الكلاسيكي"
-  },
   "mc_settings_name_paints": {
     "message": "ألوان أسماء heatsync"
   },
@@ -6418,9 +6412,6 @@
   "lib_sec_layout": {
     "message": "التخطيط"
   },
-  "lib_sec_density": {
-    "message": "الكثافة"
-  },
   "lib_sec_messages": {
     "message": "الرسائل"
   },
@@ -6477,12 +6468,6 @@
   },
   "lib_opt_hidden": {
     "message": "مخفي"
-  },
-  "lib_opt_compact": {
-    "message": "مضغوط"
-  },
-  "lib_opt_cozy": {
-    "message": "مريح"
   },
   "lib_opt_always": {
     "message": "دائمًا"

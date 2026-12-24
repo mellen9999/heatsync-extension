@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "pokaż panel multichatu także na youtube VOD-ach, stronie głównej i w wyszukiwarce — domyślnie wyłączone, więc panel pojawia się tylko na transmisjach na żywo (tam, gdzie jest czat)"
   },
-  "mc_settings_message_density": {
-    "message": "gęstość wiadomości"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "odstępy wierszy — compact to klasyczny ciasny wygląd"
-  },
   "mc_settings_name_paints": {
     "message": "kolory nicków heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "układ"
   },
-  "lib_sec_density": {
-    "message": "gęstość"
-  },
   "lib_sec_messages": {
     "message": "wiadomości"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "ukryte"
-  },
-  "lib_opt_compact": {
-    "message": "zwarty"
-  },
-  "lib_opt_cozy": {
-    "message": "luźny"
   },
   "lib_opt_always": {
     "message": "zawsze"

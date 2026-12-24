@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "在 youtube 的 vod、首頁和搜尋頁也顯示 multichat 面板 — 預設關閉，面板只在直播（有即時聊天）時出現"
   },
-  "mc_settings_message_density": {
-    "message": "訊息密度"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "列內距 — 緊湊是經典的緊密樣式"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync 名字塗裝"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "版面"
   },
-  "lib_sec_density": {
-    "message": "密度"
-  },
   "lib_sec_messages": {
     "message": "訊息"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "隱藏"
-  },
-  "lib_opt_compact": {
-    "message": "緊湊"
-  },
-  "lib_opt_cozy": {
-    "message": "舒適"
   },
   "lib_opt_always": {
     "message": "一律"

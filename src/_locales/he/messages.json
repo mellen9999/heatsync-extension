@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "הצג את פאנל multichat גם ב-vod, בדף הבית ובחיפוש של youtube — כבוי כברירת מחדל, כך שהפאנל מופיע רק בשידורים חיים (שיש בהם צ'אט חי)"
   },
-  "mc_settings_message_density": {
-    "message": "צפיפות הודעות"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "ריווח שורות — compact הוא המראה הצפוף הקלאסי"
-  },
   "mc_settings_name_paints": {
     "message": "name paints של heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "פריסה"
   },
-  "lib_sec_density": {
-    "message": "צפיפות"
-  },
   "lib_sec_messages": {
     "message": "הודעות"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "מוסתר"
-  },
-  "lib_opt_compact": {
-    "message": "צפוף"
-  },
-  "lib_opt_cozy": {
-    "message": "נוח"
   },
   "lib_opt_always": {
     "message": "תמיד"

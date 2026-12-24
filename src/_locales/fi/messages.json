@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "näytä multichat-paneeli myös youtuben vodeilla, etusivulla ja haussa — oletuksena pois, jolloin paneeli näkyy vain livelähetyksissä (joissa on live-chat)"
   },
-  "mc_settings_message_density": {
-    "message": "viestien tiheys"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "rivien täyte — compact on klassinen tiivis ulkoasu"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync name paintit"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "asettelu"
   },
-  "lib_sec_density": {
-    "message": "tiheys"
-  },
   "lib_sec_messages": {
     "message": "viestit"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "piilotettu"
-  },
-  "lib_opt_compact": {
-    "message": "kompakti"
-  },
-  "lib_opt_cozy": {
-    "message": "väljä"
   },
   "lib_opt_always": {
     "message": "aina"

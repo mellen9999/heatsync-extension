@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "ipakita ang multichat panel sa youtube VOD, home at search din — off bilang default, kaya sa mga livestream lang lalabas ang panel (kung saan may live chat)"
   },
-  "mc_settings_message_density": {
-    "message": "siksik ng mensahe"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "padding ng row — compact ang klasikong siksik na itsura"
-  },
   "mc_settings_name_paints": {
     "message": "name paints ng heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "layout"
   },
-  "lib_sec_density": {
-    "message": "density"
-  },
   "lib_sec_messages": {
     "message": "mga mensahe"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "nakatago"
-  },
-  "lib_opt_compact": {
-    "message": "compact"
-  },
-  "lib_opt_cozy": {
-    "message": "cozy"
   },
   "lib_opt_always": {
     "message": "palagi"

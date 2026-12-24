@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "toon het multichat-paneel ook op youtube-VODs, home en zoeken — standaard uit, zodat het paneel alleen bij livestreams verschijnt (waar live chat is)"
   },
-  "mc_settings_message_density": {
-    "message": "berichtdichtheid"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "regelmarge — compact is de klassieke strakke look"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync naamkleuren"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "indeling"
   },
-  "lib_sec_density": {
-    "message": "dichtheid"
-  },
   "lib_sec_messages": {
     "message": "berichten"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "verborgen"
-  },
-  "lib_opt_compact": {
-    "message": "compact"
-  },
-  "lib_opt_cozy": {
-    "message": "ruim"
   },
   "lib_opt_always": {
     "message": "altijd"

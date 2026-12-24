@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "a multichat panel megjelenítése youtube VOD-okon, a főoldalon és a keresőben is — alapból ki, így a panel csak élő adásokon jelenik meg (ahol van élő chat)"
   },
-  "mc_settings_message_density": {
-    "message": "üzenetsűrűség"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "sorok kitöltése — a compact a klasszikus szoros kinézet"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync névfestékek"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "elrendezés"
   },
-  "lib_sec_density": {
-    "message": "sűrűség"
-  },
   "lib_sec_messages": {
     "message": "üzenetek"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "rejtett"
-  },
-  "lib_opt_compact": {
-    "message": "kompakt"
-  },
-  "lib_opt_cozy": {
-    "message": "kényelmes"
   },
   "lib_opt_always": {
     "message": "mindig"

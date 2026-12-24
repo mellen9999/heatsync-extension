@@ -42,7 +42,6 @@ const BRIDGED = [
   ['mentionSoundVolume', 'mentionSoundVolume'],
   ['mentionSoundWhen', 'mentionSoundWhen'],
   ['mentionTitleFlash', 'mentionTitleFlash'],
-  ['messageDensity', 'messageDensity'],
   ['modBanReasons', 'banReasons'],
   ['modConfirmBan', 'confirmBan'],
   ['renderInventoryEmotes', 'renderInventoryEmotes'],

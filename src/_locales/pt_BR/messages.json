@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "mostra o painel do multichat também em vods, início e busca do youtube — desligado por padrão, assim o painel só aparece em lives (onde há chat ao vivo)"
   },
-  "mc_settings_message_density": {
-    "message": "densidade de mensagens"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "espaçamento das linhas — compacto é o visual apertado clássico"
-  },
   "mc_settings_name_paints": {
     "message": "name paints do heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "layout"
   },
-  "lib_sec_density": {
-    "message": "densidade"
-  },
   "lib_sec_messages": {
     "message": "mensagens"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "oculto"
-  },
-  "lib_opt_compact": {
-    "message": "compacto"
-  },
-  "lib_opt_cozy": {
-    "message": "confortável"
   },
   "lib_opt_always": {
     "message": "sempre"

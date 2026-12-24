@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "δείξε το πάνελ multichat και σε vod, αρχική και αναζήτηση του youtube — off από προεπιλογή, ώστε το πάνελ να εμφανίζεται μόνο σε livestreams (όπου υπάρχει live chat)"
   },
-  "mc_settings_message_density": {
-    "message": "πυκνότητα μηνυμάτων"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "padding γραμμών — το compact είναι το κλασικό σφιχτό look"
-  },
   "mc_settings_name_paints": {
     "message": "name paints του heatsync"
   },
@@ -6418,9 +6412,6 @@
   "lib_sec_layout": {
     "message": "διάταξη"
   },
-  "lib_sec_density": {
-    "message": "πυκνότητα"
-  },
   "lib_sec_messages": {
     "message": "μηνύματα"
   },
@@ -6477,12 +6468,6 @@
   },
   "lib_opt_hidden": {
     "message": "κρυφό"
-  },
-  "lib_opt_compact": {
-    "message": "συμπαγές"
-  },
-  "lib_opt_cozy": {
-    "message": "άνετο"
   },
   "lib_opt_always": {
     "message": "πάντα"

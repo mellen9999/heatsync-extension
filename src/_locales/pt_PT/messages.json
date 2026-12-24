@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "mostrar o painel multichat também em VODs do youtube, início e pesquisa — desligado por defeito, por isso o painel só aparece em diretos (onde há chat em direto)"
   },
-  "mc_settings_message_density": {
-    "message": "densidade das mensagens"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "espaçamento das linhas — compact é o visual apertado clássico"
-  },
   "mc_settings_name_paints": {
     "message": "cores de nome heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "disposição"
   },
-  "lib_sec_density": {
-    "message": "densidade"
-  },
   "lib_sec_messages": {
     "message": "mensagens"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "oculto"
-  },
-  "lib_opt_compact": {
-    "message": "compacto"
-  },
-  "lib_opt_cozy": {
-    "message": "confortável"
   },
   "lib_opt_always": {
     "message": "sempre"

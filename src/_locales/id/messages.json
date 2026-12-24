@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "tampilkan panel multichat juga di VOD, beranda, dan pencarian youtube — default mati, jadi panel hanya muncul di livestream (yang punya chat live)"
   },
-  "mc_settings_message_density": {
-    "message": "kerapatan pesan"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "padding baris — compact adalah tampilan rapat klasik"
-  },
   "mc_settings_name_paints": {
     "message": "cat nama heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "tata letak"
   },
-  "lib_sec_density": {
-    "message": "kepadatan"
-  },
   "lib_sec_messages": {
     "message": "pesan"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "tersembunyi"
-  },
-  "lib_opt_compact": {
-    "message": "ringkas"
-  },
-  "lib_opt_cozy": {
-    "message": "nyaman"
   },
   "lib_opt_always": {
     "message": "selalu"

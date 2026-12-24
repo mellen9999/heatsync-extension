@@ -636,6 +636,8 @@ const RETIRED_UI_KEYS = new Set([
   'bigEmoteLines',
   // 12-24: the 🔥 before a heatsync user's name is gone (heatsync plus members wear the logo badge instead)
   'flame',
+  // 12-24: the roomier-rows switch; rows keep the compact gutter (brand token padY)
+  'messageDensity',
 ])
 
 // registry key → chrome.storage.local key name, for every UI_SYNC_BLOCKLIST

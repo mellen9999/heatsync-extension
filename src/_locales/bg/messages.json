@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "показва панела на multichat и на youtube VOD, началната страница и търсенето — изключено по подразбиране, така че панелът се появява само при livestream (където има чат на живо)"
   },
-  "mc_settings_message_density": {
-    "message": "гъстота на съобщенията"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "отстъп на редовете — compact е класическият плътен вид"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync цветове на имена"
   },
@@ -6418,9 +6412,6 @@
   "lib_sec_layout": {
     "message": "оформление"
   },
-  "lib_sec_density": {
-    "message": "плътност"
-  },
   "lib_sec_messages": {
     "message": "съобщения"
   },
@@ -6477,12 +6468,6 @@
   },
   "lib_opt_hidden": {
     "message": "скрито"
-  },
-  "lib_opt_compact": {
-    "message": "компактно"
-  },
-  "lib_opt_cozy": {
-    "message": "уютно"
   },
   "lib_opt_always": {
     "message": "винаги"

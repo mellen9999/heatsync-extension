@@ -264,7 +264,7 @@ try {
     // @ts-ignore — flip a setting whose change re-renders the pane
     const cur = (await chrome.storage.sync.get('ui_settings')).ui_settings || {}
     // @ts-ignore
-    await chrome.storage.sync.set({ ui_settings: { ...cur, messageDensity: cur.messageDensity === 'cozy' ? 'compact' : 'cozy' } })
+    await chrome.storage.sync.set({ ui_settings: { ...cur, zebra: !cur.zebra } })
   })
   await page.waitForTimeout(700)
   const after: string[] = await settled()

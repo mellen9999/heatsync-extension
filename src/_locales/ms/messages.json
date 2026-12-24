@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "tunjuk panel multichat di VOD youtube, laman utama dan carian juga — mati secara lalai, jadi panel hanya muncul pada siaran langsung (yang ada sembang langsung)"
   },
-  "mc_settings_message_density": {
-    "message": "kepadatan mesej"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "lapik baris — compact ialah rupa rapat klasik"
-  },
   "mc_settings_name_paints": {
     "message": "warna nama heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "susun atur"
   },
-  "lib_sec_density": {
-    "message": "kepadatan"
-  },
   "lib_sec_messages": {
     "message": "mesej"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "disorok"
-  },
-  "lib_opt_compact": {
-    "message": "padat"
-  },
-  "lib_opt_cozy": {
-    "message": "selesa"
   },
   "lib_opt_always": {
     "message": "sentiasa"

@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "multichat पैनल youtube के vod, होम और सर्च पर भी दिखाओ — डिफ़ॉल्ट बंद, तो पैनल सिर्फ़ लाइवस्ट्रीम पर दिखता है (जहाँ लाइव चैट होती है)"
   },
-  "mc_settings_message_density": {
-    "message": "मैसेज डेंसिटी"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "पंक्ति पैडिंग — compact वही क्लासिक कसा हुआ लुक है"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync नेम पेंट्स"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "लेआउट"
   },
-  "lib_sec_density": {
-    "message": "घनत्व"
-  },
   "lib_sec_messages": {
     "message": "मैसेज"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "छिपा"
-  },
-  "lib_opt_compact": {
-    "message": "कॉम्पैक्ट"
-  },
-  "lib_opt_cozy": {
-    "message": "आरामदेह"
   },
   "lib_opt_always": {
     "message": "हमेशा"

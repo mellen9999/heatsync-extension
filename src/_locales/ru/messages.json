@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "показывать панель multichat и на VOD, главной и поиске youtube — по умолчанию выкл, так что панель только на прямых эфирах (где есть живой чат)"
   },
-  "mc_settings_message_density": {
-    "message": "плотность сообщений"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "отступы строк — compact это классический плотный вид"
-  },
   "mc_settings_name_paints": {
     "message": "name paints heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "раскладка"
   },
-  "lib_sec_density": {
-    "message": "плотность"
-  },
   "lib_sec_messages": {
     "message": "сообщения"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "скрыто"
-  },
-  "lib_opt_compact": {
-    "message": "компактно"
-  },
-  "lib_opt_cozy": {
-    "message": "уютно"
   },
   "lib_opt_always": {
     "message": "всегда"

@@ -641,29 +641,6 @@ const SETTINGS = [
     applyOnLoad: true,
   },
 
-  // ── display / density ─────────────────────────────────────────────────
-  {
-    key: 'messageDensity',
-    basic: true, // day-one row — shows in the default (basic) settings view
-    type: 'enum',
-    default: 'compact',
-    scope: 'sync',
-    category: 'display',
-    section: 'density',
-    sectionKey: 'lib_sec_density',
-    labelKey: 'mc_settings_message_density',
-    tipKey: 'mc_settings_message_density_desc',
-    control: 'sizebtns',
-    apply: 'density',
-    applyOnLoad: true,
-    // the retired lineHeight knob did the same job: a taller line reads as cozy
-    legacy: (ui) => (ui.lineHeight === '22' || ui.lineHeight === '26' ? 'cozy' : undefined),
-    options: [
-      { value: 'compact', label: 'compact', labelKey: 'lib_opt_compact' },
-      { value: 'cozy', label: 'cozy', labelKey: 'lib_opt_cozy' },
-    ],
-  },
-
   // ── display / cosmetics (per-provider) ────────────────────────────────
   {
     key: 'showNamePaints',

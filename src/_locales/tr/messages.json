@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "multichat panelini youtube VOD, ana sayfa ve aramada da göster — varsayılan kapalı, panel sadece canlı yayınlarda (canlı sohbet olan yerde) çıkar"
   },
-  "mc_settings_message_density": {
-    "message": "mesaj yoğunluğu"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "satır boşluğu — compact klasik sıkı görünümdür"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync isim boyaları"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "yerleşim"
   },
-  "lib_sec_density": {
-    "message": "yoğunluk"
-  },
   "lib_sec_messages": {
     "message": "mesajlar"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "gizli"
-  },
-  "lib_opt_compact": {
-    "message": "sıkı"
-  },
-  "lib_opt_cozy": {
-    "message": "rahat"
   },
   "lib_opt_always": {
     "message": "her zaman"

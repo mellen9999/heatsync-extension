@@ -174,8 +174,6 @@ lib_opt_bottom	4ea76b2a	1c325113
 lib_opt_colon_emoji	77b39f63	1a98f147
 lib_opt_colon_emoji_only	15be6429	18587f36
 lib_opt_colon_emotes	955ce77e	5fc3d78b
-lib_opt_compact	a14286e6	b5ebd533
-lib_opt_cozy	e971fb1a	db95c670
 lib_opt_custom	f839a5cc	798477d7
 lib_opt_ext_images_all	2cbcefdd	410c1b04
 lib_opt_ext_images_trusted	bf126a0f	1aeb8cf3
@@ -196,7 +194,6 @@ lib_sec_alerts	d284613e	274d959b
 lib_sec_chat_messages	5f4f0741	6a68e1de
 lib_sec_content	90bec3c2	7d5fe7c1
 lib_sec_cross_follow	cba80c0e	896009ea
-lib_sec_density	72b9059b	2ce17e47
 lib_sec_font	274e1290	01c885fc
 lib_sec_language	b9ef387b	9ab6988f
 lib_sec_layout	cac17cff	f50b4ff8
@@ -1550,8 +1547,6 @@ mc_settings_mention_sound_when	1457eacd	4998163d
 mc_settings_mention_sound_when_desc	2f463151	14615d4d
 mc_settings_mention_volume	41e337a4	7e0aca14
 mc_settings_mention_volume_desc	2b74ef59	2d97d522
-mc_settings_message_density	5592b1f4	a7d23b4b
-mc_settings_message_density_desc	83df0cff	824c2980
 mc_settings_mod_btn_ban	c3b7f2d4	ead74d78
 mc_settings_mod_btn_blocked_terms	d4720510	7d467ad5
 mc_settings_mod_btn_delete	a9a55979	d5624867

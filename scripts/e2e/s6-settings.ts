@@ -88,7 +88,6 @@ const CASES: Case[] = [
     probe: ownBadgeShare('twitch'),
     what: "this page's own rows with a platform badge (other platforms' marks always stay)",
   },
-  { key: 'messageDensity', from: 'compact', to: 'cozy', probe: rowStyle('paddingTop'), what: 'row padding' },
   { key: 'fontSize', from: 15, to: 18, probe: rowStyle('fontSize'), what: 'row font size' },
   { key: 'chatPosition', from: 'right', to: 'left', probe: box('#hs-mc-container'), what: 'panel box' },
   { key: 'tabPosition', from: 'top', to: 'left', probe: box('#hs-mc-tabbar'), what: 'tab strip box' },

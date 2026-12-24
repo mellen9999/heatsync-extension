@@ -1031,12 +1031,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "show the multichat panel on youtube VODs, home and search too — off by default, so the panel only appears on livestreams (where there is live chat)"
   },
-  "mc_settings_message_density": {
-    "message": "message density"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "row padding — compact is the classic tight look"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync name paints"
   },
@@ -6437,9 +6431,6 @@
   "lib_sec_layout": {
     "message": "layout"
   },
-  "lib_sec_density": {
-    "message": "density"
-  },
   "lib_sec_messages": {
     "message": "messages"
   },
@@ -6496,12 +6487,6 @@
   },
   "lib_opt_hidden": {
     "message": "hidden"
-  },
-  "lib_opt_compact": {
-    "message": "compact"
-  },
-  "lib_opt_cozy": {
-    "message": "cozy"
   },
   "lib_opt_always": {
     "message": "always"

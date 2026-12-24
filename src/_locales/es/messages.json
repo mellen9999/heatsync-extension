@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "muestra el panel de multichat también en vods, inicio y búsqueda de youtube — apagado por defecto, así el panel solo aparece en transmisiones en vivo (donde hay chat en vivo)"
   },
-  "mc_settings_message_density": {
-    "message": "densidad de mensajes"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "relleno de filas — compacto es el look apretado de siempre"
-  },
   "mc_settings_name_paints": {
     "message": "name paints de heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "diseño"
   },
-  "lib_sec_density": {
-    "message": "densidad"
-  },
   "lib_sec_messages": {
     "message": "mensajes"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "oculto"
-  },
-  "lib_opt_compact": {
-    "message": "compacto"
-  },
-  "lib_opt_cozy": {
-    "message": "cómodo"
   },
   "lib_opt_always": {
     "message": "siempre"

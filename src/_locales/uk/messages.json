@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "показує панель multichat також на vod, головній та пошуку youtube — вимкнено за замовчуванням, тож панель з’являється лише на трансляціях (де є живий чат)"
   },
-  "mc_settings_message_density": {
-    "message": "щільність повідомлень"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "відступи рядків — compact це класичний щільний вигляд"
-  },
   "mc_settings_name_paints": {
     "message": "name paints heatsync"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "розкладка"
   },
-  "lib_sec_density": {
-    "message": "щільність"
-  },
   "lib_sec_messages": {
     "message": "повідомлення"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "приховано"
-  },
-  "lib_opt_compact": {
-    "message": "компактно"
-  },
-  "lib_opt_cozy": {
-    "message": "просторо"
   },
   "lib_opt_always": {
     "message": "завжди"

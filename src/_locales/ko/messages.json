@@ -1029,12 +1029,6 @@
   "mc_settings_yt_chat_non_live_desc": {
     "message": "youtube VOD, 홈, 검색에서도 multichat 패널 표시 — 기본은 꺼짐이라 패널은 라이브 방송(라이브 채팅이 있는 곳)에만 나와"
   },
-  "mc_settings_message_density": {
-    "message": "메시지 밀도"
-  },
-  "mc_settings_message_density_desc": {
-    "message": "줄 여백 — compact가 예전의 촘촘한 모양"
-  },
   "mc_settings_name_paints": {
     "message": "heatsync 이름 페인트"
   },
@@ -6407,9 +6401,6 @@
   "lib_sec_layout": {
     "message": "레이아웃"
   },
-  "lib_sec_density": {
-    "message": "밀도"
-  },
   "lib_sec_messages": {
     "message": "메시지"
   },
@@ -6466,12 +6457,6 @@
   },
   "lib_opt_hidden": {
     "message": "숨김"
-  },
-  "lib_opt_compact": {
-    "message": "촘촘하게"
-  },
-  "lib_opt_cozy": {
-    "message": "여유롭게"
   },
   "lib_opt_always": {
     "message": "항상"

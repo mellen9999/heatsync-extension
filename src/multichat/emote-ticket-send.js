@@ -8,7 +8,7 @@
 //
 // The hello ticket: a person signed out who sends no pick still shows up as a heatsync user. The first line they send
 // each day (per chat identity they send as) carries a ticket with no picks (POST body {refs: {}, hello: true}); the
-// server answers it 200 {refs: {}} and every viewer draws the flame on their name. A line with picks carries a ticket
+// server answers it 200 {refs: {}} and every viewer knows the sender uses heatsync. A line with picks carries a ticket
 // already, so it counts as the day's hello.
 //
 // The off switch: hs_share_emotes (settings-schema.js, this device only). Off, a signed-out send files nothing, says no

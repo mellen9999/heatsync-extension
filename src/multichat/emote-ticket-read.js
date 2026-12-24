@@ -41,7 +41,7 @@ function ticketAdopt(m, refs) {
   return gained
 }
 
-/** a real ticket (even a hello one, with no refs) means its sender uses heatsync: they wear the flame */
+/** a real ticket (even a hello one, with no refs) means its sender uses heatsync: known to this tab (nothing draws it since the flame went) */
 function ticketMarkSender(m) {
   const key = typeof resolveSenderEmoteKey === 'function' ? resolveSenderEmoteKey(m) : null
   if (!key || !hsMarksNoteKnown(key)) return false

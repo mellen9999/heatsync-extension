@@ -12,6 +12,8 @@ const carve = (from, to) => SRC.slice(SRC.indexOf(from), SRC.indexOf(to, SRC.ind
 const LIST = carve('    function renderSetsList(', "    // the sets tab's apply / save")
 // the save / star / delete / apply logic is its own embedded file (native-set-edit.js); the picker binds its helpers
 const EDIT = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'native-set-edit.js'), 'utf8')
+// signed out, the same buttons keep the device list's sets (native-device-trail.js, embedded before it)
+const DEVICE = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'native-device-trail.js'), 'utf8')
 const BIND = carve('    hsSetEditBind({', '    async function loadSets() {')
 
 function load({ sets = [], loggedIn = true, answer = () => ({ ok: true, data: {} }) } = {}) {
@@ -25,6 +27,7 @@ function load({ sets = [], loggedIn = true, answer = () => ({ ok: true, data: {}
   const g = {
     document,
     t,
+    cachedAuthToken: loggedIn ? 'tok' : null,
     browser: {
       runtime: {
         sendMessage: async (m) => {
@@ -51,6 +54,7 @@ function load({ sets = [], loggedIn = true, answer = () => ({ ok: true, data: {}
     ...Object.keys(g),
     `const __get = () => getCache() // the list lives in the page's closure: read through a getter
      ${LIST.replaceAll('savedSetsCache', '__get()')}
+     ${DEVICE}
      ${EDIT}
      ${BIND}
      return { renderSetsList, hsSetEditClick, hsSetApplyClick }`,
@@ -66,10 +70,14 @@ function load({ sets = [], loggedIn = true, answer = () => ({ ok: true, data: {}
 
 const SET = { id: 7, name: 'mine', emote_count: 3, starred: false }
 
-test('signed out: only the login line, no save row', () => {
-  const h = load({ loggedIn: false })
-  expect(h.grid.querySelector('.heatsync-set-save')).toBeNull()
-  expect(h.grid.querySelector('.heatsync-login-msg')).not.toBeNull()
+test('signed out: the save row is there (the sets live on this device), no star, no account call', async () => {
+  const h = load({ loggedIn: false, sets: [{ id: 'mix', name: 'mix', starred: false, emote_count: 2 }] })
+  expect(h.grid.querySelector('.heatsync-set-save-input')).not.toBeNull()
+  expect(h.grid.querySelector('.heatsync-set-star')).toBeNull()
+  const input = h.grid.querySelector('.heatsync-set-save-input')
+  input.value = ' night '
+  await h.click(h.grid.querySelector('.heatsync-set-save-btn'))
+  expect(h.asked).toEqual([{ type: 'emote_list', op: 'set_save', name: 'night' }])
 })
 
 test('signed in with no sets: the save row is there, with the empty line under it', () => {

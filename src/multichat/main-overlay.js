@@ -750,77 +750,58 @@ let scrollWheelVolumeEnabled = false
 
 // User-hidable tabs — persisted in ui_settings.hiddenTabs (auto-syncs cross-device)
 const HIDABLE_TABS = ['feed', 'discover', 'whispers', 'mentions', 'pinned', 'modlog']
-// Real steady-state default is STEADY_HIDDEN_TABS (see hiddenTabs registry entry
-// in settings-schema.js) — this wider set is the fresh-install-only target:
-// whispers/mentions/modlog are genuinely login-walled for a signed-out
-// first-run user, so applyFreshInstallHiddenTabs() pushes new installs here
-// once, and revealFreshInstallTabsOnce() un-hides them on first login.
+// Fresh installs start on STEADY_HIDDEN_TABS (the hiddenTabs registry default).
+// whispers and mentions are NOT hidden for a signed-out first run: both work
+// with no heatsync account (twitch/kick whispers and @-mentions read the
+// browser's own login), and when one has nothing to show it says what it needs.
 //
-// `feed` was on this list until 2026-08-25 and must never go back on it. It
-// was correct when written (2026-07-27): the feed really was an empty wall
-// for a signed-out user. The 2026-08-16 cold-start fix ended that — /hot
-// serves 30 real rows anonymously and social.js dropped its auth gate on the
-// explicit reasoning that "a logged-out session is EVERY brand-new install"
+// `feed` was on the old fresh-install list until 2026-08-25 and must never go
+// back on it. It was correct when written (2026-07-27): the feed really was an
+// empty wall for a signed-out user. The 2026-08-16 cold-start fix ended that —
+// /hot serves 30 real rows anonymously and social.js dropped its auth gate on
+// the explicit reasoning that "a logged-out session is EVERY brand-new install"
 // — but this list was not revisited, so the tab showing that feed stayed off
 // the bar until first login. Every new install therefore had no feed tab at
 // all, which is why prod measured ~5 live installs a day and ZERO requests to
 // the feed endpoint over three days. Same bug as the other three layers, one
-// repo up: each looked fixed from the layer above.
-const DEFAULT_HIDDEN_TABS = mcDefaultHiddenTabs()
+// repo up: each looked fixed from the layer above. whispers and mentions made
+// the same mistake until 2026-12-24 ("login-walled" — a fresh Firefox install
+// signed out of heatsync had neither tab).
+//
+// Shapes the retired fresh-install stamp left in hiddenTabs. Installs still
+// sitting on one with hiddenTabsRevealPending set never customised the list.
+// The set stamped 2026-08-25 → 2026-12-24 (discover joined the list):
+const FRESH_STAMP_HIDDEN_TABS = ['discover', 'whispers', 'mentions', 'pinned', 'modlog']
 // The set stamped on installs from 2026-07-27 to 2026-08-25. Still recognised
 // so those installs are treated as "never customised" rather than stranded
 // with a hidden feed forever.
 const LEGACY_FRESH_HIDDEN_TABS = ['pinned', 'feed', 'whispers', 'mentions', 'modlog']
-// The set stamped by the release before discover joined the list — still untouched
-// until first login, so it must still count as "never customised".
+// The set stamped by the release before discover joined the list.
 const PREV_FRESH_HIDDEN_TABS = ['pinned', 'whispers', 'mentions', 'modlog']
-// What a signed-in user who never touched Tabs sees hidden: pinned (opt-in),
-// modlog (mods only) and discover (a destination, not a daily surface) — all
-// off until asked, so the strip stays short.
-const STEADY_HIDDEN_TABS = ['pinned', 'modlog', 'discover']
+// What a user who never touched Tabs sees hidden: pinned (opt-in), modlog
+// (mods only) and discover (a destination, not a daily surface) — all off
+// until asked, so the strip stays short.
+const STEADY_HIDDEN_TABS = mcDefaultHiddenTabs()
 let hiddenTabs = new Set(STEADY_HIDDEN_TABS)
 
-// One-time fresh-install tab hiding: background.js stamps hs_fresh_install_hidden_tabs
-// on chrome.runtime.onInstalled(reason:'install') only — never on update, so
-// existing users who never touched the Tabs setting are untouched. Consumes
-// the flag immediately so this can never re-fire, and only applies if the
-// user hasn't already customized hiddenTabs (never fights a manual choice).
-async function applyFreshInstallHiddenTabs() {
-  try {
-    const { hs_fresh_install_hidden_tabs } = await browser.storage.local.get('hs_fresh_install_hidden_tabs')
-    if (!hs_fresh_install_hidden_tabs) return
-    // Settings lost the 5s boot race: hiddenTabs would read as its default and
-    // this would stamp against a value the user never had. Leave the flag so
-    // the next boot does it for real.
-    if (!_settingsHydrated) return
-    browser.storage.local.remove('hs_fresh_install_hidden_tabs').catch(() => {})
-    const cur = getSetting('hiddenTabs')
-    if (
-      Array.isArray(cur) &&
-      cur.length === STEADY_HIDDEN_TABS.length &&
-      STEADY_HIDDEN_TABS.every((id) => cur.includes(id))
-    ) {
-      setSetting('hiddenTabs', DEFAULT_HIDDEN_TABS)
-      saveUiSetting('hiddenTabsRevealPending', true)
-    }
-  } catch (_) {}
-}
-// Reveals the fresh-install-hidden tabs on first successful heatsync login.
-// One-shot (guard flag consumed on first call) and only reveals if the user
-// hasn't since customized hiddenTabs themselves — otherwise leaves their
-// choice alone. Called both from the auth_changed broadcast and the
-// get_auth_state boot probe (covers "already logged in before install finished").
+// One-shot per install: gives whispers and mentions back to an install a
+// retired release stamped with a fresh-install hidden set (hiddenTabsRevealPending
+// was set then, and is spent here). Only an EXACT untouched shape is changed —
+// a list the user edited since is left alone. Runs at boot, signed in or not
+// (it used to wait for the first heatsync login, which a signed-out user never
+// makes), and again from the login paths for the same flag. Gated on
+// _settingsHydrated BEFORE the flag is spent: boot races loadAllSettings()
+// against a 5s timeout, and an empty cache reads hiddenTabs as the registry
+// default, which would burn the flag against a value the install never had.
 async function revealFreshInstallTabsOnce() {
   try {
+    if (!_settingsHydrated) return
     const { ui_settings } = await browser.storage.sync.get('ui_settings')
     if (!ui_settings?.hiddenTabsRevealPending) return
     saveUiSetting('hiddenTabsRevealPending', false)
     const cur = getSetting('hiddenTabs')
     const matches = (set) => Array.isArray(cur) && cur.length === set.length && set.every((id) => cur.includes(id))
-    // Either shape counts as untouched: an install stamped before feed came
-    // off the list still carries the legacy set, and comparing only against
-    // the current one would leave it hidden-forever instead of revealed.
-    if (matches(DEFAULT_HIDDEN_TABS) || matches(PREV_FRESH_HIDDEN_TABS) || matches(LEGACY_FRESH_HIDDEN_TABS))
+    if (matches(FRESH_STAMP_HIDDEN_TABS) || matches(PREV_FRESH_HIDDEN_TABS) || matches(LEGACY_FRESH_HIDDEN_TABS))
       setSetting('hiddenTabs', STEADY_HIDDEN_TABS)
   } catch (_) {}
 }
@@ -833,8 +814,8 @@ async function revealFreshInstallTabsOnce() {
 // in, which is the exact wall being removed — and they are the only users
 // there are. Acts solely on an EXACT match of the legacy set, which no manual
 // edit can leave behind, so a deliberate choice to hide the feed is never
-// overridden. Removes only `feed`; whispers/mentions/modlog stay hidden until
-// login, because those really are login-walled.
+// overridden. Removes only `feed`; revealFreshInstallTabsOnce hands back the
+// rest of the stamp.
 async function unhideFeedOnce() {
   try {
     // v2 deliberately ignores the v1 key. 1.7.65/66 shipped this migration
@@ -862,7 +843,11 @@ async function unhideFeedOnce() {
       Array.isArray(cur) &&
       cur.length === LEGACY_FRESH_HIDDEN_TABS.length &&
       LEGACY_FRESH_HIDDEN_TABS.every((id) => cur.includes(id))
-    if (isLegacy) setSetting('hiddenTabs', DEFAULT_HIDDEN_TABS)
+    if (isLegacy)
+      setSetting(
+        'hiddenTabs',
+        cur.filter((id) => id !== 'feed'),
+      )
   } catch (_) {}
 }
 

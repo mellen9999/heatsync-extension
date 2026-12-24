@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm 유저 메시지 · /r 메시지"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w 유저 메시지 · /r 메시지 · dm은 heatsync 계정이 필요해요"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "이 브라우저에서 twitch에 로그인하면 twitch 귓속말을 볼 수 있어요 · dm은 heatsync 계정이 필요해요"
+  },
+  "mc_mentions_need_name": {
+    "message": "이 브라우저에서 twitch나 kick에 로그인하면 내 이름을 말한 사람을 볼 수 있어요"
+  },
   "mc_layout_copied": {
     "message": "레이아웃 링크 복사됨"
   },

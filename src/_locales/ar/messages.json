@@ -3493,6 +3493,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm مستخدم رسالة · /r رسالة"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w مستخدم رسالة · /r رسالة · الرسائل المباشرة تحتاج حساب heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "سجّل الدخول إلى twitch في هذا المتصفح لترى همسات twitch الخاصة بك · الرسائل المباشرة تحتاج حساب heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "سجّل الدخول إلى twitch أو kick في هذا المتصفح لترى من يذكر اسمك"
+  },
   "mc_layout_copied": {
     "message": "تم نسخ رابط التخطيط"
   },

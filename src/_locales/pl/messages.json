@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm user wiad. · /r wiad."
   },
+  "mc_whisper_empty_out": {
+    "message": "/w użytkownik wiadomość · /r wiadomość · dm wymagają konta heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "zaloguj się do twitcha w tej przeglądarce, żeby widzieć swoje szepty z twitcha · dm wymagają konta heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "zaloguj się do twitcha lub kicka w tej przeglądarce, żeby zobaczyć, kto mówi twój nick"
+  },
   "mc_layout_copied": {
     "message": "link do układu skopiowany"
   },

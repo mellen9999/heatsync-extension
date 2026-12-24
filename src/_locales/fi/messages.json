@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm käyttäjä viesti · /r viesti"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w käyttäjä viesti · /r viesti · dm:t vaativat heatsync-tilin"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "kirjaudu twitchiin tässä selaimessa nähdäksesi twitch-whisperisi · dm:t vaativat heatsync-tilin"
+  },
+  "mc_mentions_need_name": {
+    "message": "kirjaudu twitchiin tai kickiin tässä selaimessa nähdäksesi, kuka sanoo nimesi"
+  },
   "mc_layout_copied": {
     "message": "asettelulinkki kopioitu"
   },

@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm pengguna mesej · /r mesej"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w pengguna mesej · /r mesej · dm perlukan akaun heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "log masuk ke twitch dalam pelayar ini untuk melihat whisper twitch anda · dm perlukan akaun heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "log masuk ke twitch atau kick dalam pelayar ini untuk melihat siapa yang menyebut nama anda"
+  },
   "mc_layout_copied": {
     "message": "pautan susun atur disalin"
   },

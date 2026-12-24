@@ -1194,11 +1194,6 @@ browser.runtime.onInstalled.addListener((details) => {
     channelEmotesFetchedAt = {}
     channelEmotesStale = {}
     bgIdbTx(BG_IDB_EMOTES, 'readwrite', (st) => st.clear()).catch(() => {})
-    // Tells multichat's first init to hide feed/whispers/mentions/modlog —
-    // empty/login-walled for a signed-out first-run user — until first login.
-    // Only stamped here (reason:'install'), never on update, so existing
-    // users who never touched the Tabs setting are never affected.
-    browser.storage.local.set({ hs_fresh_install_hidden_tabs: true }).catch(() => {})
   }
   // Don't re-inject content scripts on update. Soft-reinjection of 1.5MB of
   // bundled JS on top of a live React-mounted Twitch DOM was blanking the

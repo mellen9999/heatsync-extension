@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm kullanıcı mesaj · /r mesaj"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w kullanıcı mesaj · /r mesaj · dm için heatsync hesabı gerekir"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "twitch fısıltılarını görmek için bu tarayıcıda twitch'e giriş yap · dm için heatsync hesabı gerekir"
+  },
+  "mc_mentions_need_name": {
+    "message": "adını kimin söylediğini görmek için bu tarayıcıda twitch veya kick'e giriş yap"
+  },
   "mc_layout_copied": {
     "message": "düzen linki kopyalandı"
   },

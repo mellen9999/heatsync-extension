@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm utilizator mesaj · /r mesaj"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w utilizator mesaj · /r mesaj · dm-urile au nevoie de un cont heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "conectează-te la twitch în acest browser ca să vezi whisper-urile tale de pe twitch · dm-urile au nevoie de un cont heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "conectează-te la twitch sau kick în acest browser ca să vezi cine îți spune numele"
+  },
   "mc_layout_copied": {
     "message": "linkul layoutului a fost copiat"
   },

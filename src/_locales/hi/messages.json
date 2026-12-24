@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm यूज़र मैसेज · /r मैसेज"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w उपयोगकर्ता संदेश · /r संदेश · dm के लिए heatsync अकाउंट चाहिए"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "अपने twitch व्हिस्पर देखने के लिए इस ब्राउज़र में twitch में साइन इन करें · dm के लिए heatsync अकाउंट चाहिए"
+  },
+  "mc_mentions_need_name": {
+    "message": "यह देखने के लिए कि आपका नाम कौन लेता है, इस ब्राउज़र में twitch या kick में साइन इन करें"
+  },
   "mc_layout_copied": {
     "message": "लेआउट लिंक कॉपी हो गया"
   },

@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm user mensahe · /r mensahe"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w user mensahe · /r mensahe · kailangan ng heatsync account ang dm"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "mag-sign in sa twitch sa browser na ito para makita ang mga twitch whisper mo · kailangan ng heatsync account ang dm"
+  },
+  "mc_mentions_need_name": {
+    "message": "mag-sign in sa twitch o kick sa browser na ito para makita kung sino ang bumabanggit ng pangalan mo"
+  },
   "mc_layout_copied": {
     "message": "nakopya ang layout link"
   },

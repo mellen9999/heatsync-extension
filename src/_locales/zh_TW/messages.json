@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm 使用者 訊息 · /r 訊息"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w 使用者 訊息 · /r 訊息 · 私訊需要 heatsync 帳號"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "在此瀏覽器登入 twitch，即可查看你的 twitch 私語 · 私訊需要 heatsync 帳號"
+  },
+  "mc_mentions_need_name": {
+    "message": "在此瀏覽器登入 twitch 或 kick，即可看到誰提到了你的名字"
+  },
   "mc_layout_copied": {
     "message": "版面連結已複製"
   },

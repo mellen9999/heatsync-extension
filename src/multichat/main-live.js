@@ -258,7 +258,7 @@ function _renderMessagesImpl(id, opts) {
       // haven't actually connected to.
       empty.textContent = t('mc_connecting')
     } else {
-      empty.textContent = id === 'vod' ? vodEmptyText() : t('mc_no_messages')
+      empty.textContent = id === 'vod' ? vodEmptyText() : id === 'mentions' ? mentionsEmptyText() : t('mc_no_messages')
     }
     msgsEl.appendChild(empty)
     return

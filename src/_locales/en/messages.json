@@ -3487,6 +3487,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm user msg · /r msg"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w user msg · /r msg · dms need a heatsync account"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "sign in to twitch in this browser to see your twitch whispers · dms need a heatsync account"
+  },
+  "mc_mentions_need_name": {
+    "message": "sign in to twitch or kick in this browser to see who says your name"
+  },
   "mc_layout_copied": {
     "message": "layout link copied",
     "description": "Toast after /sharelayout copies the tab-lineup link"

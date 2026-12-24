@@ -3493,6 +3493,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm име текст · /r текст"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w потребител съобщение · /r съобщение · личните съобщения изискват акаунт в heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "влез в twitch в този браузър, за да виждаш шепотите си в twitch · личните съобщения изискват акаунт в heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "влез в twitch или kick в този браузър, за да виждаш кой споменава името ти"
+  },
   "mc_layout_copied": {
     "message": "линкът към подредбата е копиран"
   },

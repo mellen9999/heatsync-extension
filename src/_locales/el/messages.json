@@ -3493,6 +3493,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm χρήστης μήνυμα · /r μήνυμα"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w χρήστης μήνυμα · /r μήνυμα · τα dm χρειάζονται λογαριασμό heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "συνδέσου στο twitch σε αυτόν τον browser για να δεις τα whispers σου στο twitch · τα dm χρειάζονται λογαριασμό heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "συνδέσου στο twitch ή στο kick σε αυτόν τον browser για να δεις ποιος λέει το όνομά σου"
+  },
   "mc_layout_copied": {
     "message": "ο σύνδεσμος διάταξης αντιγράφηκε"
   },

@@ -139,7 +139,7 @@ export async function s19FirstRun() {
     const st0 = await stored(env, ['hs_fresh_install_hidden_tabs', 'hs_tour_seen', 'hs_tour_card', 'auth_token_encrypted'])
     if (st0.hs_tour_seen !== undefined || st0.hs_tour_card !== undefined) bad('welcome marked the tour seen/stepped', st0)
     else ok('welcome did not touch the tour flags', 'welcome marked the tour seen/stepped')
-    if (st0.hs_fresh_install_hidden_tabs !== true) bad('install did not stamp hs_fresh_install_hidden_tabs', st0)
+    if (st0.hs_fresh_install_hidden_tabs !== undefined) bad('install still stamps hs_fresh_install_hidden_tabs (whispers + mentions are no longer hidden)', st0)
     const focusedId = await w.evaluate(() => document.activeElement?.id || '')
     if (focusedId !== 'hs-close-btn') bad('close should hold the focus on load', focusedId)
     else ok('close holds the focus on load', 'close should hold the focus on load')

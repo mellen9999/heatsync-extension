@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm ผู้ใช้ ข้อความ · /r ข้อความ"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w ผู้ใช้ ข้อความ · /r ข้อความ · dm ต้องใช้บัญชี heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "เข้าสู่ระบบ twitch ในเบราว์เซอร์นี้เพื่อดูวิสเปอร์ twitch ของคุณ · dm ต้องใช้บัญชี heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "เข้าสู่ระบบ twitch หรือ kick ในเบราว์เซอร์นี้เพื่อดูว่าใครพูดชื่อคุณ"
+  },
   "mc_layout_copied": {
     "message": "คัดลอกลิงก์เลย์เอาต์แล้ว"
   },

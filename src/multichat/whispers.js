@@ -137,6 +137,14 @@ function whisperHint() {
   return t(hasTwitch ? 'mc_whisper_hint' : 'mc_whisper_hint_dm')
 }
 
+// What the empty whispers tab says. Signed out of heatsync, twitch whispers still work (the browser's own twitch
+// login) but dms do not: it says which of the two is missing instead of a command line that cannot work yet.
+function whisperEmptyText() {
+  if (hsAuthToken) return whisperHint()
+  const hasTwitch = !!(currentUsername || (typeof authState !== 'undefined' && authState?.nick))
+  return t(hasTwitch ? 'mc_whisper_empty_out' : 'mc_whisper_need_twitch')
+}
+
 // Resolve own color from IRC buffers, chat DOM, or Twitch cookie color
 function resolveSelfColor() {
   if (selfWhisperColor) return
@@ -976,7 +984,7 @@ function renderWhispersTab() {
     if (whisperDmsLoaded && hsAuthToken) {
       emptyDiv.textContent = t('common_loading') || 'loading…'
     } else {
-      emptyDiv.textContent = whisperHint()
+      emptyDiv.textContent = whisperEmptyText()
     }
     msgsEl.appendChild(emptyDiv)
     return

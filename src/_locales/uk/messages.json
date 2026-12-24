@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm ім'я текст · /r текст"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w користувач повідомлення · /r повідомлення · для особистих повідомлень потрібен акаунт heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "увійди в twitch у цьому браузері, щоб бачити свої шепоти twitch · для особистих повідомлень потрібен акаунт heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "увійди в twitch або kick у цьому браузері, щоб бачити, хто називає твоє ім'я"
+  },
   "mc_layout_copied": {
     "message": "посилання на розкладку скопійовано"
   },

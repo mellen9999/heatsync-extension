@@ -65,7 +65,7 @@ function makeHarness({ hiddenTabs, local = {}, sync = {}, hydrated = true } = {}
     'setSetting',
     'saveUiSetting',
     '_settingsHydrated',
-    `${TABS_SRC}\nreturn { DEFAULT_HIDDEN_TABS, LEGACY_FRESH_HIDDEN_TABS, applyFreshInstallHiddenTabs, revealFreshInstallTabsOnce, unhideFeedOnce, hideSecondaryTabsOnce }`,
+    `${TABS_SRC}\nreturn { STEADY_HIDDEN_TABS, mcDefaultHiddenTabs, LEGACY_FRESH_HIDDEN_TABS, revealFreshInstallTabsOnce, unhideFeedOnce, hideSecondaryTabsOnce }`,
   )(
     browser,
     (k) => settings[k],
@@ -74,10 +74,12 @@ function makeHarness({ hiddenTabs, local = {}, sync = {}, hydrated = true } = {}
     },
     (k, v) => {
       settings[k] = v
+      // saveUiSetting is what writes ui_settings in storage.sync (hiddenTabsRevealPending lives there)
+      sync.ui_settings = { ...(sync.ui_settings || {}), [k]: v }
     },
     hydrated,
   )
-  return { ...api, settings, localStore }
+  return { ...api, settings, localStore, sync }
 }
 
 const LEGACY = ['pinned', 'feed', 'whispers', 'mentions', 'modlog']
@@ -85,24 +87,22 @@ const LEGACY = ['pinned', 'feed', 'whispers', 'mentions', 'modlog']
 describe('fresh-install hidden tabs', () => {
   test('feed is NOT hidden on a fresh install', () => {
     const h = makeHarness({ hiddenTabs: ['pinned', 'modlog', 'discover'] })
-    expect(h.DEFAULT_HIDDEN_TABS).not.toContain('feed')
+    expect(h.mcDefaultHiddenTabs()).not.toContain('feed')
   })
 
-  test('the genuinely login-walled tabs stay hidden', () => {
+  // whispers and mentions work with no heatsync account (the browser's own twitch/kick login),
+  // so a signed-out first run must not start without them
+  test('whispers and mentions are NOT hidden on a fresh install', () => {
     const h = makeHarness({ hiddenTabs: ['pinned', 'modlog', 'discover'] })
-    for (const id of ['whispers', 'mentions', 'modlog', 'pinned']) {
-      expect(h.DEFAULT_HIDDEN_TABS).toContain(id)
-    }
+    expect(h.mcDefaultHiddenTabs()).not.toContain('whispers')
+    expect(h.mcDefaultHiddenTabs()).not.toContain('mentions')
+    expect(h.STEADY_HIDDEN_TABS).not.toContain('whispers')
+    expect(h.STEADY_HIDDEN_TABS).not.toContain('mentions')
   })
 
-  test('a fresh install is stamped without feed', async () => {
-    const h = makeHarness({
-      hiddenTabs: ['pinned', 'modlog', 'discover'],
-      local: { hs_fresh_install_hidden_tabs: true },
-    })
-    await h.applyFreshInstallHiddenTabs()
-    expect(h.settings.hiddenTabs).not.toContain('feed')
-    expect(h.settings.hiddenTabs).toContain('whispers')
+  test('pinned, mod log and discover stay off until asked', () => {
+    const h = makeHarness({ hiddenTabs: ['pinned', 'modlog', 'discover'] })
+    expect([...h.mcDefaultHiddenTabs()].sort()).toEqual(['discover', 'modlog', 'pinned'])
   })
 })
 
@@ -111,10 +111,8 @@ describe('unhideFeedOnce', () => {
     const h = makeHarness({ hiddenTabs: [...LEGACY] })
     await h.unhideFeedOnce()
     expect(h.settings.hiddenTabs).not.toContain('feed')
-    // the rest are untouched — they really are login-walled
-    expect(h.settings.hiddenTabs).toContain('whispers')
-    expect(h.settings.hiddenTabs).toContain('mentions')
-    expect(h.settings.hiddenTabs).toContain('modlog')
+    // only feed comes back here; the rest of the old stamp is revealFreshInstallTabsOnce's
+    expect([...h.settings.hiddenTabs].sort()).toEqual(['mentions', 'modlog', 'pinned', 'whispers'])
   })
 
   test('runs exactly once', async () => {
@@ -156,7 +154,7 @@ describe('revealFreshInstallTabsOnce', () => {
       sync: { ui_settings: { hiddenTabsRevealPending: true } },
     })
     await h.revealFreshInstallTabsOnce()
-    expect(h.settings.hiddenTabs).toEqual(['pinned', 'modlog', 'discover'])
+    expect([...h.settings.hiddenTabs].sort()).toEqual(['discover', 'modlog', 'pinned'])
   })
 
   test('reveals an install stamped with the the previous set (no discover)', async () => {
@@ -165,7 +163,7 @@ describe('revealFreshInstallTabsOnce', () => {
       sync: { ui_settings: { hiddenTabsRevealPending: true } },
     })
     await h.revealFreshInstallTabsOnce()
-    expect(h.settings.hiddenTabs).toEqual(['pinned', 'modlog', 'discover'])
+    expect([...h.settings.hiddenTabs].sort()).toEqual(['discover', 'modlog', 'pinned'])
   })
 
   test('leaves a customised set alone', async () => {
@@ -202,15 +200,14 @@ describe('one-shots vs an unhydrated settings cache', () => {
     expect(h.localStore.hs_feed_unhidden_v2).toBe(true)
   })
 
-  test('applyFreshInstallHiddenTabs keeps its flag when settings never loaded', async () => {
+  test('revealFreshInstallTabsOnce keeps its flag when settings never loaded', async () => {
     const h = makeHarness({
-      hiddenTabs: ['pinned', 'modlog', 'discover'],
-      local: { hs_fresh_install_hidden_tabs: true },
+      hiddenTabs: ['pinned', 'modlog', 'discover'], // what an empty cache reads as, not what the install has
+      sync: { ui_settings: { hiddenTabsRevealPending: true } },
       hydrated: false,
     })
-    await h.applyFreshInstallHiddenTabs()
-    expect(h.localStore.hs_fresh_install_hidden_tabs).toBe(true)
-    expect(h.settings.hiddenTabs).toEqual(['pinned', 'modlog', 'discover'])
+    await h.revealFreshInstallTabsOnce()
+    expect(h.sync.ui_settings.hiddenTabsRevealPending).toBe(true)
   })
 })
 
@@ -269,5 +266,75 @@ describe('hideSecondaryTabsOnce', () => {
     await h.hideSecondaryTabsOnce()
     expect(h.settings.hiddenTabs).toEqual(['pinned'])
     expect(h.localStore.hs_secondary_tabs_hidden_v2).toBeUndefined()
+  })
+})
+
+// An install from 1.7.181 (2026-12-07) that never signed in to heatsync, updated to the build that stops
+// hiding whispers and mentions. 1.7.181's first boot stamped hiddenTabs with the five-tab set below and
+// set ui_settings.hiddenTabsRevealPending, and only a heatsync login ever spent it. This is that stored
+// state, replayed through the boot sequence main.js runs, signed out the whole time.
+describe('an install stamped by 1.7.181 that never signed in', () => {
+  const STAMP_1_7_181 = ['discover', 'whispers', 'mentions', 'pinned', 'modlog']
+  const boot = async (h) => {
+    await h.unhideFeedOnce()
+    await h.hideSecondaryTabsOnce()
+    await h.revealFreshInstallTabsOnce()
+  }
+
+  test('boot spends the restore itself, not a heatsync login', () => {
+    const init = MAIN_SRC.slice(MAIN_SRC.indexOf('await unhideFeedOnce()'), MAIN_SRC.indexOf("_initMark('settings')"))
+    expect(init).toContain('await revealFreshInstallTabsOnce()')
+  })
+
+  test('gets whispers and mentions back on the next boot, no login', async () => {
+    const h = makeHarness({
+      hiddenTabs: [...STAMP_1_7_181],
+      sync: { ui_settings: { hiddenTabs: [...STAMP_1_7_181], hiddenTabsRevealPending: true } },
+    })
+    await boot(h)
+    expect(h.settings.hiddenTabs).not.toContain('whispers')
+    expect(h.settings.hiddenTabs).not.toContain('mentions')
+    expect([...h.settings.hiddenTabs].sort()).toEqual(['discover', 'modlog', 'pinned'])
+    expect(h.sync.ui_settings.hiddenTabsRevealPending).toBe(false)
+  })
+
+  test('a tab they hid themselves stays hidden', async () => {
+    // they also hid feed: not the stamped set any more
+    const mine = ['discover', 'whispers', 'mentions', 'pinned', 'modlog', 'feed']
+    const h = makeHarness({
+      hiddenTabs: [...mine],
+      sync: { ui_settings: { hiddenTabs: [...mine], hiddenTabsRevealPending: true } },
+    })
+    await boot(h)
+    expect(h.settings.hiddenTabs).toEqual(mine)
+  })
+
+  test('the oldest stamp (feed hidden too) comes back whole, once', async () => {
+    const h = makeHarness({
+      hiddenTabs: [...LEGACY],
+      sync: { ui_settings: { hiddenTabs: [...LEGACY], hiddenTabsRevealPending: true } },
+    })
+    await boot(h)
+    expect([...h.settings.hiddenTabs].sort()).toEqual(['discover', 'modlog', 'pinned'])
+    // they hide whispers again on purpose: the spent flag keeps the next boot off it
+    h.settings.hiddenTabs = ['whispers', 'discover', 'pinned', 'modlog', 'mentions']
+    await boot(h)
+    expect(h.settings.hiddenTabs).toContain('whispers')
+  })
+
+  test('a slow storage boot does not spend the flag', async () => {
+    const slow = makeHarness({
+      hiddenTabs: ['pinned', 'modlog', 'discover'],
+      sync: { ui_settings: { hiddenTabs: [...STAMP_1_7_181], hiddenTabsRevealPending: true } },
+      hydrated: false,
+    })
+    await boot(slow)
+    const h = makeHarness({
+      hiddenTabs: [...STAMP_1_7_181],
+      local: slow.localStore,
+      sync: slow.sync,
+    })
+    await boot(h)
+    expect(h.settings.hiddenTabs).not.toContain('whispers')
   })
 })

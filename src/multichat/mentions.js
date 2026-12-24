@@ -64,6 +64,12 @@ function pingNames(targets) {
   })
 }
 
+// What the empty mentions tab says: with no name to look for (no twitch or kick login in this browser, no heatsync
+// account) nothing can ever land here, so it says what gives it a name; with one, an empty list is just empty
+function mentionsEmptyText() {
+  return pingNames(getMentionTargets()).length ? t('mc_no_messages') : t('mc_mentions_need_name')
+}
+
 function isMention(msg) {
   if (!isEnabled('mentions')) return false // live subsystem gate
   if (msg.replay) return false // a vod's replayed chat names nobody to you: no row mark, no ping, no list

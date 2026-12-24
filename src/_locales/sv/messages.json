@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm användare meddelande · /r meddelande"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w användare meddelande · /r meddelande · dm kräver ett heatsync-konto"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "logga in på twitch i den här webbläsaren för att se dina twitch-viskningar · dm kräver ett heatsync-konto"
+  },
+  "mc_mentions_need_name": {
+    "message": "logga in på twitch eller kick i den här webbläsaren för att se vem som säger ditt namn"
+  },
   "mc_layout_copied": {
     "message": "layoutlänk kopierad"
   },

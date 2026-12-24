@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm ユーザー メッセージ · /r メッセージ"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w ユーザー メッセージ · /r メッセージ · DMにはheatsyncアカウントが必要です"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "このブラウザでtwitchにログインすると、twitchのウィスパーが表示されます · DMにはheatsyncアカウントが必要です"
+  },
+  "mc_mentions_need_name": {
+    "message": "このブラウザでtwitchまたはkickにログインすると、あなたの名前を呼んだ人が表示されます"
+  },
   "mc_layout_copied": {
     "message": "レイアウトのリンクをコピーした"
   },

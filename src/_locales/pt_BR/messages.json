@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm usuário msg · /r msg"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w usuário msg · /r msg · dms precisam de uma conta heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "entre na twitch neste navegador para ver seus sussurros da twitch · dms precisam de uma conta heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "entre na twitch ou na kick neste navegador para ver quem diz seu nome"
+  },
   "mc_layout_copied": {
     "message": "link do layout copiado"
   },

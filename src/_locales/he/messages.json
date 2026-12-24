@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm משתמש הודעה · /r הודעה"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w משתמש הודעה · /r הודעה · הודעות פרטיות דורשות חשבון heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "התחבר ל-twitch בדפדפן הזה כדי לראות את הלחישות שלך ב-twitch · הודעות פרטיות דורשות חשבון heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "התחבר ל-twitch או ל-kick בדפדפן הזה כדי לראות מי אומר את השם שלך"
+  },
   "mc_layout_copied": {
     "message": "קישור הפריסה הועתק"
   },

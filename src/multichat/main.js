@@ -401,14 +401,13 @@ async function init() {
       })
       .catch(() => {})
   }
-  // Fresh-install-only: hide feed/whispers/mentions/modlog until first login
-  // (see applyFreshInstallHiddenTabs above). Must land before the tab bar's
-  // first real paint, so it runs right after settings hydration.
-  await applyFreshInstallHiddenTabs()
-  // Then hand the feed tab back to installs stamped while it was on that
-  // list — must also land before the tab bar's first paint.
+  // Hand the feed tab back to installs stamped while it was on the old
+  // fresh-install hidden list — must land before the tab bar's first paint.
   await unhideFeedOnce()
   await hideSecondaryTabsOnce()
+  // whispers + mentions back to an install a retired release stamped hidden
+  // until a heatsync login: signed out they work, so they are not waited on one.
+  await revealFreshInstallTabsOnce()
   _initMark('settings')
   // Init done — drop the cache so subsequent reads see fresh data.
   invalidateUiSettingsCache()

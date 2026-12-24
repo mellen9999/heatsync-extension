@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm người tin · /r tin"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w người tin · /r tin · dm cần tài khoản heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "đăng nhập twitch trong trình duyệt này để xem whisper twitch của bạn · dm cần tài khoản heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "đăng nhập twitch hoặc kick trong trình duyệt này để xem ai nhắc tên bạn"
+  },
   "mc_layout_copied": {
     "message": "đã sao chép liên kết bố cục"
   },

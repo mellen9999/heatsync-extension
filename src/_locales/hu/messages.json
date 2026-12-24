@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm felhasználó üzenet · /r üzenet"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w felhasználó üzenet · /r üzenet · a dm-ekhez heatsync-fiók kell"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "jelentkezz be a twitchre ebben a böngészőben, hogy lásd a twitch whispereidet · a dm-ekhez heatsync-fiók kell"
+  },
+  "mc_mentions_need_name": {
+    "message": "jelentkezz be a twitchre vagy a kickre ebben a böngészőben, hogy lásd, ki mondja a neved"
+  },
   "mc_layout_copied": {
     "message": "elrendezés-link másolva"
   },

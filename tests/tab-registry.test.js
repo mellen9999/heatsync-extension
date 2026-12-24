@@ -26,8 +26,8 @@ describe('tab registry', () => {
     expect(api.mcIsReservedTab('popout')).toBe(false)
   })
 
-  test('fresh installs hide the login-walled tabs, feed stays', () => {
-    expect(api.mcDefaultHiddenTabs().sort()).toEqual(['discover', 'mentions', 'modlog', 'pinned', 'whispers'])
+  test('fresh installs hide only pinned, mod log and discover', () => {
+    expect(api.mcDefaultHiddenTabs().sort()).toEqual(['discover', 'modlog', 'pinned'])
     expect(api.mcRestorableTabs()).toContain('discover') // its own tab, restores on reload
     expect(api.mcRestorableTabs()).not.toContain('settings')
   })

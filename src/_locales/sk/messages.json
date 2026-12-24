@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm používateľ správa · /r správa"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w používateľ správa · /r správa · dm potrebujú účet heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "prihlás sa na twitch v tomto prehliadači, aby si videl svoje whispery z twitchu · dm potrebujú účet heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "prihlás sa na twitch alebo kick v tomto prehliadači, aby si videl, kto hovorí tvoje meno"
+  },
   "mc_layout_copied": {
     "message": "odkaz na rozloženie skopírovaný"
   },

@@ -3482,6 +3482,15 @@
   "mc_whisper_hint_dm": {
     "message": "/dm user pesan · /r pesan"
   },
+  "mc_whisper_empty_out": {
+    "message": "/w user pesan · /r pesan · dm butuh akun heatsync"
+  },
+  "mc_whisper_need_twitch": {
+    "message": "masuk ke twitch di browser ini untuk melihat whisper twitch kamu · dm butuh akun heatsync"
+  },
+  "mc_mentions_need_name": {
+    "message": "masuk ke twitch atau kick di browser ini untuk melihat siapa yang menyebut namamu"
+  },
   "mc_layout_copied": {
     "message": "tautan tata letak disalin"
   },

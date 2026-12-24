@@ -917,6 +917,7 @@ mc_mention_not_open	ba1e03d5	286a8e56
 mc_mention_reply_post	8cdea540	0dec4d9c
 mc_mention_reply_reply	cac73412	00a33ee2
 mc_mention_reply_you	488d882c	6b68841d
+mc_mentions_need_name	9c0ff807	7d297d50
 mc_misc_click_retry	9f4dfd4e	1af82697
 mc_misc_err_retry	a656513d	ab73353a
 mc_misc_follow_title	6651ebab	730ec071
@@ -1979,12 +1980,14 @@ mc_vis_nothing	c5361f38	7dbf6ece
 mc_vis_status	7c03efd2	9d26c822
 mc_vod_no_replay	46154fb4	4e4ff9a9
 mc_vod_seek	105392be	3f1b686a
+mc_whisper_empty_out	e18df61a	07ad09bb
 mc_whisper_failed	b311e46b	a95f3a69
 mc_whisper_follow_to_dm	27b8f9d9	c5b64a8d
 mc_whisper_hint	987fee3b	874f9a23
 mc_whisper_hint_dm	e42d4034	b9d617cf
 mc_whisper_hs_not_found	81d9ae53	782c2879
 mc_whisper_hs_unreachable	e78038fe	f67fe36a
+mc_whisper_need_twitch	2ed5c61f	8094d48c
 mc_whisper_not_enabled	df449fe1	471cf8e8
 mc_whisper_open_twitch	0202087f	12c6e6f6
 mc_whisper_resolve_failed	bee830eb	4c9ffb36

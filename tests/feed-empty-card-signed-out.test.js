@@ -15,13 +15,14 @@ beforeEach(() => {
   win = new Window()
 })
 
-function card({ token, localFollows = false } = {}) {
+function card({ token, localFollows = false, saved = [] } = {}) {
   const t = (k) => k
   return new Function(
     'document',
     't',
     'hsAuthToken',
     'hsLocalFollowMode',
+    'hsLocalFollows',
     'HS_LOGIN_URL',
     'getSetting',
     'setSetting',
@@ -32,6 +33,7 @@ function card({ token, localFollows = false } = {}) {
     t,
     token,
     () => localFollows,
+    saved,
     'https://heatsync.org/login',
     () => [],
     () => {},
@@ -55,7 +57,7 @@ test('signed out: nobody you follow has posted, no login button in the actions, 
 })
 
 test('signed out with a twitch login in the browser: what is hot leads, import follows next, on the device', () => {
-  const c = card({ token: null, localFollows: true })
+  const c = card({ token: null, localFollows: true, saved: [{ id: '1', username: 'a' }] })
   expect(buttons(c)).toEqual([
     'mc_feed_see_hot',
     'mc_social_import_follows',
@@ -83,4 +85,31 @@ test("what's hot is a link to the site's hot feed in a new tab: the feed here st
   expect(a.getAttribute('href')).toBe('https://heatsync.org/feed')
   expect(a.getAttribute('target')).toBe('_blank')
   expect(a.getAttribute('rel')).toBe('noopener noreferrer')
+})
+
+// the three states of an empty follows feed say different true things
+test('signed out, nobody followed on this device: says it is signed out and the feed is the device follows', () => {
+  const c = card({ token: false, localFollows: true, saved: [] })
+  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_feed_signed_out_empty')
+  expect(c.querySelector('.hs-mc-empty-sub').textContent).toBe('mc_feed_signed_out_sub')
+  // import twitch follows is offered, what is hot stays one link, and the log in is the foot's link to the login url
+  expect(buttons(c)).toEqual([
+    'mc_feed_see_hot',
+    'mc_social_import_follows',
+    'mc_social_discover_people',
+    'mc_social_post_something',
+  ])
+  expect(c.querySelector('.hs-mc-empty-note a').getAttribute('href')).toBe('https://heatsync.org/login')
+})
+
+test('signed out with follows on the device but no posts: nobody you follow has posted yet', () => {
+  const c = card({ token: false, localFollows: true, saved: [{ id: '1', username: 'a' }] })
+  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_feed_follows_empty')
+  expect(c.querySelector('.hs-mc-empty-sub').textContent).toBe('mc_social_home_sub')
+})
+
+test('signed in with no posts: nobody you follow has posted yet, never the signed out words', () => {
+  const c = card({ token: 'tok', localFollows: false, saved: [] })
+  expect(c.querySelector('.hs-mc-empty-title').textContent).toBe('mc_feed_follows_empty')
+  expect(c.querySelector('.hs-mc-empty-sub').textContent).toBe('mc_social_no_posts_sub')
 })

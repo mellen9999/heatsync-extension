@@ -2074,9 +2074,11 @@ function _renderFeedEmptyCard() {
 
   // signed out is every fresh install: say what to do here (follow, post), not "log in".
   // The account is one small line at the foot, the rest works on the device.
-  title.textContent = t('mc_feed_follows_empty')
+  // signed out with nobody followed on this device says so: this feed is the device's follows, not the account's
+  const deviceEmpty = hsLocalFollowMode() && hsLocalFollows.length === 0
+  title.textContent = t(deviceEmpty ? 'mc_feed_signed_out_empty' : 'mc_feed_follows_empty')
   if (!hsAuthToken) {
-    sub.textContent = t('mc_social_home_sub')
+    sub.textContent = t(deviceEmpty ? 'mc_feed_signed_out_sub' : 'mc_social_home_sub')
 
     // no account: the follows can still come from the browser's twitch login, kept on this device
     if (hsLocalFollowMode()) {

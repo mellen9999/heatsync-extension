@@ -1,5 +1,19 @@
 # changelog
 
+## [1.7.226] — 2026-12-24
+
+### added
+- **a connected twitch streamer's poll and prediction are rows in any tab**, from heatsync's own feed, and one the twitch page already said isn't said twice.
+
+### changed
+- **the install page is just "installed!"**, one line and close. the popup's set up link opens the sign-in page, and the tour's last card teaches hide and show.
+
+### fixed
+- **whispers and mentions are on the bar with no heatsync account**, and an install an older release hid them on gets them back. each says what it needs when empty.
+- **signed out, an import that finds none of your twitch follows on heatsync says so**, and the empty feed card keeps the words instead of offering the same import again.
+- **a tabbed emote lands as the picture**, not the name for a second first.
+- **the kick resize bar drags smoothly** (the youtube one too).
+
 ## [1.7.225] — 2026-12-24
 
 ### added

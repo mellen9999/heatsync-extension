@@ -97,6 +97,7 @@ the saved emote list across devices, sign in with the free Twitch/Kick OAuth at 
 | `alarms` | periodic background work that survives the worker being unloaded: emote refresh, live polling, followed-users refresh, socket watchdogs, the health check-in, Kick follow sync, mute expiry. |
 | `notifications` | desktop notifications: a followed channel going live, an @-mention (opt-in), and a heads-up when the signed-in heatsync account changes. |
 | `offscreen` (Chrome only) | hosts one hidden web.kick.com frame that opens Kick's public chat socket (Kick only accepts it from a kick.com page); Firefox does the same from its background page. |
+| `sidePanel` (Chrome only) | shows heatsync's multichat in Chrome's side panel when the user picks "chat in the sidebar" in the popup; the panel is an extension page and reads nothing from the page beside it. Firefox uses a sidebar_action for the same. |
 
 ## Host permission justifications
 

@@ -18,6 +18,8 @@
 
 const EL_KEY = 'emote_list'
 const EL_BAD = 'emote_list_bad' // an unreadable stored list, kept whole before anything can overwrite it
+const EL_TRAIL = 'emote_history' // what undo, redo, removed pictures and named sets keep (shared/emote-history.ts)
+const EL_TRAIL_BAD = 'emote_history_bad' // unreadable trail text, kept whole before anything can overwrite it
 const EL_URLS = 'emote_list_urls' // { hash: address } of the heatsync pictures the list holds
 const EL_ASKED = 'emote_list_asked' // the account id asked once about bringing the list
 const EL_URLS_MAX = 5000
@@ -103,10 +105,63 @@ async function elRead() {
   return []
 }
 
-/** write the list; false = the browser refused, and the list is as it was */
-async function elWrite(entries) {
+/**
+ * The trail: undo, redo, removed pictures and named sets (hsEmoteHistory). Never trusted: what does not read is dropped,
+ * and text that is no state at all is kept whole under another key before anything can write over it.
+ * @returns {Promise<{h: object, text: string|null, bad: boolean}>}
+ */
+async function elReadTrail() {
+  const got = await elStore().get([EL_TRAIL, EL_TRAIL_BAD])
+  const text = got[EL_TRAIL] ?? null
+  const d = hsEmoteHistory.decodeHistory(text)
+  if (d.bad && got[EL_TRAIL_BAD] == null)
+    await elStore()
+      .set({ [EL_TRAIL_BAD]: text })
+      .catch(() => {})
+  return { h: d.h, text, bad: d.bad }
+}
+
+/**
+ * Write the list, and with it the trail, in ONE storage write (so a list and its trail never disagree). `before` is the
+ * list this change came from: it is kept for undo. `forget` is entries that left for the account: what the trail kept of
+ * them goes (sets stay). Neither = the list alone (a flag turned on). false = the browser refused, nothing changed.
+ * @param {object[]} entries
+ * @param {{before?: object[], forget?: boolean}} [how]
+ */
+async function elWrite(entries, how = {}) {
   try {
-    await elStore().set({ [EL_KEY]: hsEmoteList.encodeCode({ entries, favs: [] }) })
+    const out = { [EL_KEY]: hsEmoteList.encodeCode({ entries, favs: [] }) }
+    if (how.before || how.forget) {
+      const t = await elReadTrail()
+      const next = how.forget ? hsEmoteHistory.forgetTrail(t.h) : hsEmoteHistory.record(t.h, how.before, entries)
+      out[EL_TRAIL] = hsEmoteHistory.encodeHistory(next)
+    }
+    await elStore().set(out)
+    return true
+  } catch (err) {
+    log(' your emotes would not write:', err?.message)
+    return false
+  }
+}
+
+/** write the list and an already-made trail together; false = refused, nothing changed */
+async function elWriteBoth(entries, h) {
+  try {
+    await elStore().set({
+      [EL_KEY]: hsEmoteList.encodeCode({ entries, favs: [] }),
+      [EL_TRAIL]: hsEmoteHistory.encodeHistory(h),
+    })
+    return true
+  } catch (err) {
+    log(' your emotes would not write:', err?.message)
+    return false
+  }
+}
+
+/** write the trail alone (a set made or dropped); false = refused */
+async function elWriteTrail(h) {
+  try {
+    await elStore().set({ [EL_TRAIL]: hsEmoteHistory.encodeHistory(h) })
     return true
   } catch (err) {
     log(' your emotes would not write:', err?.message)
@@ -150,6 +205,9 @@ async function elLearnUrl(hash, url) {
 async function elTrimUrls(entries) {
   const urls = await elReadUrls()
   const held = new Set(entries.filter((e) => e.p === 'hs').map((e) => e.id))
+  // a picture undo or a restore can bring back keeps its address too
+  const { h } = await elReadTrail()
+  for (const e of [...h.removed, ...h.undo.flat(), ...h.redo.flat()]) if (e.p === 'hs') held.add(e.id)
   let n = 0
   const keep = {}
   for (const k of Object.keys(urls)) {
@@ -263,7 +321,7 @@ function elSave(emote, { takeWord = false } = {}) {
         list = entries.map((x) => (x === holder ? elNamed(x, spare) : x))
       } else out = elNamed(entry, hsEmoteList.freeWord(taken, entry.n))
     }
-    if (!(await elWrite([...list, out]))) return { result: 'failed' }
+    if (!(await elWrite([...list, out], { before: entries }))) return { result: 'failed' }
     if (out.p === 'hs') await elLearnUrl(out.id, emote.url)
     return { result: 'saved', word: elWordOf(out), ...(out.p === 'hs' ? { hash: out.id } : {}) }
   })
@@ -282,7 +340,7 @@ function elSaveMany(emotes) {
     const plan = hsEmoteList.planUnion({ entries }, { entries: incoming })
     const out = { result: 'saved', added: plan.post.length, have: plan.counts.have, left: plan.counts.left, skipped }
     if (!plan.post.length) return out
-    if (!(await elWrite(plan.entries))) return { ...out, result: 'failed', added: 0 }
+    if (!(await elWrite(plan.entries, { before: entries }))) return { ...out, result: 'failed', added: 0 }
     for (const e of emotes) if (e.hash) await elLearnUrl(e.hash, e.url)
     return out
   })
@@ -297,7 +355,7 @@ function elRemove(key) {
     const entries = await elRead()
     const next = entries.filter((e) => `${e.p}:${e.id}` !== key)
     if (next.length === entries.length) return false
-    if (!(await elWrite(next))) return false
+    if (!(await elWrite(next, { before: entries }))) return false
     await elTrimUrls(next)
     return true
   })
@@ -318,7 +376,7 @@ function elRename(key, word) {
     if (elWords(entries, key).has(elFold(w))) return 'taken'
     const list = entries.slice()
     list[at] = elNamed(entries[at], w)
-    return (await elWrite(list)) ? 'ok' : 'failed'
+    return (await elWrite(list, { before: entries })) ? 'ok' : 'failed'
   })
 }
 
@@ -356,7 +414,7 @@ function elApply(text) {
     const mine = hsEmoteList.planUnion({ entries: elHeldByAccount() }, { entries: device }).entries
     const plan = hsEmoteList.planUnion({ entries: mine }, d.list)
     const next = hsEmoteList.cleanList([...device, ...plan.post], hsEmoteList.LIST_MAX).entries
-    if (!(await elWrite(next))) return { ok: false, kind: 'failed' }
+    if (!(await elWrite(next, { before: device }))) return { ok: false, kind: 'failed' }
     return { ok: true, counts: plan.counts, added: plan.post.length, favs: d.list.favs }
   })
 }
@@ -496,7 +554,7 @@ function elBring() {
       rest = device.filter((e) => !held.has(`${e.p}:${e.id}`))
       brought = device.length - rest.length
       if (rest.length !== device.length) {
-        if (await elWrite(rest)) await elTrimUrls(rest)
+        if (await elWrite(rest, { forget: true })) await elTrimUrls(rest)
         else failed = true
       }
     }
@@ -507,6 +565,81 @@ function elBring() {
 /** the account ids this device was already asked about (one question each, ever) */
 async function elAsked() {
   return (await elStore().get(EL_ASKED))[EL_ASKED] ?? null
+}
+
+// ── undo, redo, removed pictures and named sets (hsEmoteHistory) ──────────────
+// The trail lives beside the list and is changed with it. Every move is one change at a time (elMutate) and ends in a
+// rebuild, so every page sees the list the move left. Nothing here asks a network; nothing is posted.
+
+/** what the page needs to draw undo, redo, removed and the sets */
+async function elTrailState() {
+  const [{ h }, urls] = await Promise.all([elReadTrail(), elReadUrls()])
+  return {
+    ok: true,
+    canUndo: h.undo.length > 0,
+    canRedo: h.redo.length > 0,
+    removed: h.removed.map((e) => ({ key: `${e.p}:${e.id}`, word: elWordOf(e), real: e.a !== undefined ? e.n : '', item: elItemOf(e, urls) })),
+    sets: h.sets.map((x) => ({ name: x.name, count: x.entries.length })),
+  }
+}
+
+/** undo (`again` false) or redo: the list the trail holds, the one it replaces kept for the other way */
+function elStep(again) {
+  return elMutate(async () => {
+    const [entries, { h }] = await Promise.all([elRead(), elReadTrail()])
+    const step = again ? hsEmoteHistory.redo(h, entries) : hsEmoteHistory.undo(h, entries)
+    if (!step) return { ok: false, result: 'nothing' }
+    if (!(await elWriteBoth(step.entries, step.h))) return { ok: false, result: 'failed' }
+    await elTrimUrls(step.entries)
+    await elRebuild()
+    return { ok: true, result: again ? 'redone' : 'undone' }
+  })
+}
+
+/** a removed picture back on the list, by its key; a word another picture holds is not taken (it comes back as `word2`) */
+function elRestore(key) {
+  return elMutate(async () => {
+    const [entries, { h }] = await Promise.all([elRead(), elReadTrail()])
+    const r = hsEmoteHistory.restore(h, entries, String(key), hsEmoteList.LIST_MAX)
+    if (!r.ok) return { ok: false, result: r.why }
+    if (!(await elWriteBoth(r.entries, r.h))) return { ok: false, result: 'failed' }
+    await elRebuild()
+    return { ok: true, result: 'restored', word: r.word, renamed: r.renamed }
+  })
+}
+
+/** keep the list as a named set */
+function elSetSave(name) {
+  return elMutate(async () => {
+    const [entries, { h }] = await Promise.all([elRead(), elReadTrail()])
+    const r = hsEmoteHistory.saveSet(h, entries, name)
+    if (!r.ok) return { ok: false, result: r.why }
+    if (!(await elWriteTrail(r.h))) return { ok: false, result: 'failed' }
+    return { ok: true, result: 'saved', name: r.h.sets[r.h.sets.length - 1].name, count: entries.length }
+  })
+}
+
+/** a set's pictures added to the list: a union, nothing replaced */
+function elSetApply(name) {
+  return elMutate(async () => {
+    const [entries, { h }] = await Promise.all([elRead(), elReadTrail()])
+    const r = hsEmoteHistory.applySet(h, entries, String(name), hsEmoteList.LIST_MAX)
+    if (!r.ok) return { ok: false, result: r.why }
+    if (!(await elWriteBoth(r.entries, r.h))) return { ok: false, result: 'failed' }
+    await elRebuild()
+    return { ok: true, result: 'applied', added: r.added, have: r.have, renamed: r.renamed, left: r.left }
+  })
+}
+
+/** forget a set; the pictures it named stay wherever they are */
+function elSetDelete(name) {
+  return elMutate(async () => {
+    const { h } = await elReadTrail()
+    const r = hsEmoteHistory.deleteSet(h, String(name))
+    if (!r.ok) return { ok: false, result: 'missing' }
+    if (!(await elWriteTrail(r.h))) return { ok: false, result: 'failed' }
+    return { ok: true, result: 'deleted' }
+  })
 }
 
 // ── what the page asks of the list ───────────────────────────────────────────
@@ -616,6 +749,20 @@ async function elHandle(m) {
       await fetchEmoteInventory().catch(() => {})
       return { ok: true, ...r }
     }
+    case 'trail_state':
+      return elTrailState()
+    case 'undo':
+      return elStep(false)
+    case 'redo':
+      return elStep(true)
+    case 'restore':
+      return elRestore(m.key)
+    case 'set_save':
+      return elSetSave(m.name)
+    case 'set_apply':
+      return elSetApply(m.name)
+    case 'set_delete':
+      return elSetDelete(m.name)
     case 'asked':
       // one question per account: "keep on this device" is remembered, and nothing is posted
       if (m.accountId != null) await elStore().set({ [EL_ASKED]: String(m.accountId) })

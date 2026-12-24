@@ -27,6 +27,7 @@ import { chatGifsSource } from './scripts/lib/chat-gifs-bundle.mjs'
 import { rebindBgDebugLog, rebindDebugLog, unbindBgDebugLog, unbindDebugLog } from './scripts/lib/debug-log.mjs'
 import { emojiPairsSource } from './scripts/lib/emoji-pairs.mjs'
 import { emoteLawSource, lawIsUsed, seasonsSource } from './scripts/lib/emote-law-bundle.mjs'
+import { emoteHistorySource } from './scripts/lib/emote-history-bundle.mjs'
 import { emoteListSource } from './scripts/lib/emote-list-bundle.mjs'
 import { followEventFiltersSource } from './scripts/lib/follow-event-filters-bundle.mjs'
 import { scopeSiteModule } from './scripts/lib/scope-site-module.mjs'
@@ -437,6 +438,7 @@ function readBackgroundSource() {
     head +
     seasonsSource(__dirname) +
     emoteListSource(__dirname) +
+    emoteHistorySource(__dirname) +
     lib +
     BG_PARTS.map((f) => readFileSync(join(dir, f), 'utf8')).join('\n')
   return bgSourceCache
@@ -915,6 +917,7 @@ const ENTRY_MODULES = {
     'multichat/emote-upload-core.js',
     'content/native-emote-upload.js',
     'content/native-device-favs.js',
+    'content/native-device-trail.js',
     'content/native-set-edit.js',
   ],
 }

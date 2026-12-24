@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { seasonsSource } from '../scripts/lib/emote-law-bundle.mjs'
+import { emoteHistorySource } from '../scripts/lib/emote-history-bundle.mjs'
 import { emoteListSource } from '../scripts/lib/emote-list-bundle.mjs'
 
 const BG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'background')
@@ -55,6 +56,7 @@ export function bgLibSource() {
   return (
     seasonsSource(join(BG_DIR, '..', '..')) +
     emoteListSource(join(BG_DIR, '..', '..')) +
+    emoteHistorySource(join(BG_DIR, '..', '..')) +
     BG_LIB_FILES.map(
       (f) =>
         // as build.js's stripExports: exports go, and so do relative imports (the files share one scope)

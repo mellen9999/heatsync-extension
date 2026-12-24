@@ -1,0 +1,4 @@
+# every version the emote history's vector file (emote-history.vectors.json) has had, oldest first.
+# one line each: <sha256 of the file>  <date>  <what changed>. the last line is the file as it is now.
+# append a line whenever the vector file changes (tests/unit/emote-history-vectors.test.ts fails until you do). a client holds this file once it ports the history; the audit (bun run check:api-contract) judges each copy against it.
+394dd503ca6d3467779d9cf50cb2f2fcd0941794612ff8772c3b75b0e30a8e38  2026-12-23  undo, redo, removed pictures and named sets for a list kept on a device with no account, and the json text a device keeps them in. version 1

@@ -8920,5 +8920,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ κίνηση · enter άνοιγμα · esc κλείσιμο"
+  },
+  "hsbtn_dev_undone": {
+    "message": "η τελευταία αλλαγή αναιρέθηκε · το redo την επαναφέρει"
+  },
+  "hsbtn_dev_redone": {
+    "message": "η αλλαγή έγινε ξανά"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "τίποτα για αναίρεση ή επανάληψη"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "το $1 επέστρεψε ως $2 · άλλη εικόνα έχει αυτή τη λέξη"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "το σετ θέλει όνομα έως 100 χαρακτήρες και τουλάχιστον ένα emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 σετ είναι το μέγιστο που κρατά αυτή η συσκευή"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "εφαρμόστηκε το σετ $1 · $2 προστέθηκαν · $3 υπήρχαν ήδη"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "κανένα σετ ακόμα"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z αναίρεση · Z επανάληψη · o ιστορικό · s σετ"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter προσθήκη ή επαναφορά · n αποθήκευση λίστας ως σετ · x διαγραφή σετ · esc πίσω"
   }
 }

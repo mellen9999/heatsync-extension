@@ -60,7 +60,7 @@ const HS_SET_EDIT_CSS = `
       }
 `
 
-/** @type {{toast: (msg: string) => void, acctErr: (resp: any, key?: string) => string | undefined, reload: () => Promise<void>, redraw: () => void, apply: (id: string) => Promise<boolean>}} */
+/** @type {{device?: () => boolean, toast: (msg: string) => void, acctErr: (resp: any, key?: string) => string | undefined, reload: () => Promise<void>, redraw: () => void, apply: (id: string) => Promise<boolean>}} */
 let hsSetEdit
 
 /** the picker hands over what only it owns: its toast, its error words, the list reload, the redraw, the apply call */
@@ -101,15 +101,18 @@ function hsSetEditSaveRow(typed) {
 
 /** the star and delete buttons at the end of a set's row */
 function hsSetEditButtons(item, s) {
-  const star = document.createElement('button')
-  star.className = `heatsync-set-icon heatsync-set-star${s.starred ? ' on' : ''}`
-  star.type = 'button'
-  star.textContent = s.starred ? '★' : '☆'
-  star.title = t('hsbtn_set_star')
-  star.setAttribute('aria-label', t('hsbtn_set_star'))
-  star.setAttribute('aria-pressed', s.starred ? 'true' : 'false')
-  star.dataset.setId = String(s.id)
-  item.appendChild(star)
+  // a set kept on this device has no star: the star is the account's
+  if (!hsSetEdit.device?.()) {
+    const star = document.createElement('button')
+    star.className = `heatsync-set-icon heatsync-set-star${s.starred ? ' on' : ''}`
+    star.type = 'button'
+    star.textContent = s.starred ? '★' : '☆'
+    star.title = t('hsbtn_set_star')
+    star.setAttribute('aria-label', t('hsbtn_set_star'))
+    star.setAttribute('aria-pressed', s.starred ? 'true' : 'false')
+    star.dataset.setId = String(s.id)
+    item.appendChild(star)
+  }
 
   const del = document.createElement('button')
   del.className = 'heatsync-set-icon heatsync-set-del'
@@ -133,6 +136,12 @@ async function hsSetEditCall(path, method, body) {
 async function hsSetEditSave(input) {
   const name = input.value.trim()
   if (!name) return input.focus()
+  if (hsSetEdit.device?.()) {
+    const r = await hsDeviceTrail({ op: 'set_save', name })
+    hsSetEdit.toast(hsDeviceSetSaveWords(r))
+    if (r?.ok) input.value = ''
+    return r?.ok ? hsSetEdit.reload() : undefined
+  }
   const resp = await hsSetEditCall('/api/user/sets', 'POST', { name, sourceType: 'snapshot' })
   if (!resp) return
   input.value = ''
@@ -181,6 +190,13 @@ async function hsSetEditClick(e) {
   }
   clearTimeout(parseInt(del.dataset.confirmTimer || '0', 10))
   del.disabled = true
+  if (hsSetEdit.device?.()) {
+    const r = await hsDeviceTrail({ op: 'set_delete', name: del.dataset.setId })
+    if (r?.ok) await hsSetEdit.reload()
+    else hsSetEdit.toast(t('hsbtn_failed'))
+    del.disabled = false
+    return
+  }
   if (await hsSetEditCall(`/api/user/sets/${encodeURIComponent(del.dataset.setId)}`, 'DELETE')) await hsSetEdit.reload()
   del.disabled = false
 }

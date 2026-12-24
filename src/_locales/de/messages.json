@@ -8920,5 +8920,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ bewegen · enter öffnen · esc schließen"
+  },
+  "hsbtn_dev_undone": {
+    "message": "letzte änderung rückgängig gemacht · redo bringt sie zurück"
+  },
+  "hsbtn_dev_redone": {
+    "message": "änderung nochmal gemacht"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "nichts zum rückgängig machen oder wiederholen"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 ist zurück als $2 · ein anderes bild hat dieses wort"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "ein set braucht einen namen bis 100 zeichen und mindestens ein emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sets sind das meiste, was dieses gerät behält"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "set $1 angewendet · $2 neu · $3 schon da"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "noch keine sets"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z rückgängig · Z wiederholen · o Verlauf · s Sets"
+  },
+  "mc_yours_keys_sub": {
+    "message": "Enter hinzufügen oder zurücklegen · n Liste als Set behalten · x Set löschen · Esc zurück"
   }
 }

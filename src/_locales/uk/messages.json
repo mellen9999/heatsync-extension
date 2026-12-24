@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ рух · enter відкрити · esc закрити"
+  },
+  "hsbtn_dev_undone": {
+    "message": "останню зміну скасовано · redo поверне її"
+  },
+  "hsbtn_dev_redone": {
+    "message": "зміну зроблено знову"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "нічого скасовувати чи повторювати"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 повернувся як $2 · це слово має інша картинка"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "набору потрібна назва до 100 символів і хоча б один емодзі"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 наборів — максимум, що зберігає цей пристрій"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "набір $1 застосовано · додано $2 · уже було $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "наборів ще немає"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z скасувати · Z повторити · o історія · s набори"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter додає або повертає · n зберігає список як набір · x видаляє набір · esc назад"
   }
 }

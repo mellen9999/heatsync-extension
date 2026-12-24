@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ 移動 · enter 開啟 · esc 關閉"
+  },
+  "hsbtn_dev_undone": {
+    "message": "已復原上一次變更 · redo 可還原"
+  },
+  "hsbtn_dev_redone": {
+    "message": "已重做你的變更"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "沒有可復原或重做的內容"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 以 $2 回來了 · 該詞已被另一張圖佔用"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "套組需要不超過 100 個字元的名稱和至少一個表情"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "這台裝置最多保存 50 個套組"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "已套用套組 $1 · 新增 $2 · 已有 $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "還沒有套組"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z 復原 · Z 重做 · o 歷史 · s 套組"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter 加入或放回 · n 把這個清單存為套組 · x 刪除套組 · esc 返回"
   }
 }

@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ flytt · enter åpne · esc lukk"
+  },
+  "hsbtn_dev_undone": {
+    "message": "siste endring angret · redo henter den tilbake"
+  },
+  "hsbtn_dev_redone": {
+    "message": "endringen gjort på nytt"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "ingenting å angre eller gjøre på nytt"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 er tilbake som $2 · et annet bilde har det ordet"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "et sett trenger et navn på opptil 100 tegn og minst én emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sett er det meste denne enheten beholder"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "sett $1 brukt · $2 lagt til · $3 var der fra før"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "ingen sett ennå"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z angre · Z gjør om · o historikk · s sett"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter legger til eller setter tilbake · n lagrer listen som sett · x sletter et sett · esc tilbake"
   }
 }

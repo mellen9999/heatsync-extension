@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ di chuyển · enter mở · esc đóng"
+  },
+  "hsbtn_dev_undone": {
+    "message": "đã hoàn tác thay đổi gần nhất · redo đưa nó trở lại"
+  },
+  "hsbtn_dev_redone": {
+    "message": "đã làm lại thay đổi của bạn"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "không có gì để hoàn tác hay làm lại"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 đã trở lại với tên $2 · ảnh khác đang giữ từ đó"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "bộ cần tên tối đa 100 ký tự và ít nhất một emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "thiết bị này giữ tối đa 50 bộ"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "đã áp dụng bộ $1 · thêm $2 · đã có sẵn $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "chưa có bộ nào"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z hoàn tác · Z làm lại · o lịch sử · s bộ"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter thêm hoặc đặt lại · n giữ danh sách này làm bộ · x xóa một bộ · esc quay lại"
   }
 }

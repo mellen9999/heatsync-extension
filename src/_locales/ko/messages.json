@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ 이동 · enter 열기 · esc 닫기"
+  },
+  "hsbtn_dev_undone": {
+    "message": "마지막 변경을 되돌렸어요 · redo로 다시 돌려요"
+  },
+  "hsbtn_dev_redone": {
+    "message": "변경을 다시 했어요"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "되돌리거나 다시 할 것이 없어요"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 이(가) $2 로 돌아왔어요 · 다른 그림이 그 단어를 써요"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "세트에는 100자 이하 이름과 이모티콘 1개 이상이 필요해요"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "이 기기는 세트를 50개까지 보관해요"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "세트 $1 적용 · $2개 추가 · $3개는 이미 있음"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "아직 세트가 없어요"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z 되돌리기 · Z 다시 실행 · o 기록 · s 세트"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter 추가 또는 되돌리기 · n 이 목록을 세트로 저장 · x 세트 삭제 · esc 뒤로"
   }
 }

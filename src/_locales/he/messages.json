@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ הזזה · enter פתיחה · esc סגירה"
+  },
+  "hsbtn_dev_undone": {
+    "message": "השינוי האחרון בוטל · redo מחזיר אותו"
+  },
+  "hsbtn_dev_redone": {
+    "message": "השינוי בוצע שוב"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "אין מה לבטל או לבצע שוב"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 חזר בשם $2 · תמונה אחרת מחזיקה את המילה הזו"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "סט צריך שם עד 100 תווים ואימוג'י אחד לפחות"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 סטים זה המקסימום שהמכשיר הזה שומר"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "הסט $1 הוחל · נוספו $2 · כבר היו $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "אין סטים עדיין"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z ביטול · Z שחזור · o היסטוריה · s סטים"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter הוספה או החזרה · n שמירת הרשימה כסט · x מחיקת סט · esc חזרה"
   }
 }

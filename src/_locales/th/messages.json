@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ เลื่อน · enter เปิด · esc ปิด"
+  },
+  "hsbtn_dev_undone": {
+    "message": "ยกเลิกการเปลี่ยนแปลงล่าสุดแล้ว · redo นำกลับมา"
+  },
+  "hsbtn_dev_redone": {
+    "message": "ทำการเปลี่ยนแปลงซ้ำแล้ว"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "ไม่มีอะไรให้ยกเลิกหรือทำซ้ำ"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 กลับมาในชื่อ $2 · มีรูปอื่นใช้คำนั้นอยู่"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "ชุดต้องมีชื่อไม่เกิน 100 ตัวอักษรและอีโมตอย่างน้อยหนึ่งอัน"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "อุปกรณ์นี้เก็บได้สูงสุด 50 ชุด"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "ใช้ชุด $1 แล้ว · เพิ่ม $2 · มีอยู่แล้ว $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "ยังไม่มีชุด"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z เลิกทำ · Z ทำซ้ำ · o ประวัติ · s ชุด"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter เพิ่มหรือใส่คืน · n เก็บรายการนี้เป็นชุด · x ลบชุด · esc กลับ"
   }
 }

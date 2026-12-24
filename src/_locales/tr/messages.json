@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ git · enter aç · esc kapat"
+  },
+  "hsbtn_dev_undone": {
+    "message": "son değişiklik geri alındı · redo geri getirir"
+  },
+  "hsbtn_dev_redone": {
+    "message": "değişiklik yeniden yapıldı"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "geri alınacak ya da yinelenecek bir şey yok"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 artık $2 adıyla geri geldi · o sözcüğü başka bir resim tutuyor"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "bir sete en çok 100 karakterlik ad ve en az bir emote gerekir"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "bu cihaz en çok 50 set tutar"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "$1 seti uygulandı · $2 eklendi · $3 zaten vardı"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "henüz set yok"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z geri al · Z yinele · o geçmiş · s setler"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter ekler veya geri koyar · n listeyi set olarak saklar · x seti siler · esc geri"
   }
 }

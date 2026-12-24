@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ mozgás · enter megnyit · esc bezár"
+  },
+  "hsbtn_dev_undone": {
+    "message": "az utolsó módosítás visszavonva · a redo visszahozza"
+  },
+  "hsbtn_dev_redone": {
+    "message": "a módosítás újra megtörtént"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "nincs mit visszavonni vagy újra megtenni"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 visszajött $2 néven · egy másik képnek már megvan ez a szó"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "a készlethez legfeljebb 100 karakteres név és legalább egy emote kell"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 készlet a legtöbb, amit ez az eszköz tart"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "$1 készlet alkalmazva · $2 hozzáadva · $3 már megvolt"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "még nincs készlet"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z visszavonás · Z újra · o előzmények · s szettek"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter hozzáad vagy visszatesz · n a listát szettként menti · x szettet töröl · esc vissza"
   }
 }

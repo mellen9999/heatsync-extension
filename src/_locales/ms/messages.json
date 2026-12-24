@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ gerak · enter buka · esc tutup"
+  },
+  "hsbtn_dev_undone": {
+    "message": "perubahan terakhir dibatalkan · redo mengembalikannya"
+  },
+  "hsbtn_dev_redone": {
+    "message": "perubahan anda dibuat semula"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "tiada apa untuk dibatalkan atau dibuat semula"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 kembali sebagai $2 · gambar lain memegang perkataan itu"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "set perlukan nama sehingga 100 aksara dan sekurang-kurangnya satu emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 set ialah paling banyak peranti ini simpan"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "set $1 digunakan · $2 ditambah · $3 sudah ada"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "belum ada set"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z buat asal · Z buat semula · o sejarah · s set"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter tambah atau pulihkan · n simpan senarai ini sebagai set · x padam set · esc kembali"
   }
 }

@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ bewegen · enter openen · esc sluiten"
+  },
+  "hsbtn_dev_undone": {
+    "message": "laatste wijziging ongedaan gemaakt · redo zet hem terug"
+  },
+  "hsbtn_dev_redone": {
+    "message": "wijziging opnieuw gedaan"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "niets om ongedaan te maken of opnieuw te doen"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 is terug als $2 · een ander plaatje heeft dat woord"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "een set heeft een naam van maximaal 100 tekens en minstens één emote nodig"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sets is het meeste dat dit apparaat bewaart"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "set $1 toegepast · $2 toegevoegd · $3 stonden er al"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "nog geen sets"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z ongedaan · Z opnieuw · o geschiedenis · s sets"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter voegt toe of zet terug · n bewaart deze lijst als set · x verwijdert een set · esc terug"
   }
 }

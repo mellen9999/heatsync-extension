@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ 移動 · enter 開く · esc 閉じる"
+  },
+  "hsbtn_dev_undone": {
+    "message": "直前の変更を取り消しました · redo で戻せます"
+  },
+  "hsbtn_dev_redone": {
+    "message": "変更をやり直しました"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "取り消す・やり直すものがありません"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 は $2 として戻りました · その名前は別の画像が使用中"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "セットには100文字までの名前とエモート1つ以上が必要です"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "この端末が保てるセットは50個までです"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "セット $1 を適用 · $2 件追加 · $3 件は既にあり"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "セットはまだありません"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z 元に戻す · Z やり直す · o 履歴 · s セット"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter 追加または戻す · n このリストをセットとして保存 · x セットを削除 · esc 戻る"
   }
 }

@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ движение · enter открыть · esc закрыть"
+  },
+  "hsbtn_dev_undone": {
+    "message": "последнее изменение отменено · redo вернёт его"
+  },
+  "hsbtn_dev_redone": {
+    "message": "изменение сделано снова"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "нечего отменять или повторять"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 вернулся как $2 · это слово занято другой картинкой"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "набору нужно имя до 100 символов и хотя бы один эмодзи"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 наборов — максимум, что хранит это устройство"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "набор $1 применён · добавлено $2 · уже было $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "наборов пока нет"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z отмена · Z повтор · o история · s наборы"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter добавляет или возвращает · n сохраняет список как набор · x удаляет набор · esc назад"
   }
 }

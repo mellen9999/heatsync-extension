@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ liiku · enter avaa · esc sulje"
+  },
+  "hsbtn_dev_undone": {
+    "message": "viimeisin muutos kumottu · redo palauttaa sen"
+  },
+  "hsbtn_dev_redone": {
+    "message": "muutos tehtiin uudelleen"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "ei mitään kumottavaa tai tehtävää uudelleen"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 on takaisin nimellä $2 · toisella kuvalla on se sana"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "sarja tarvitsee nimen enintään 100 merkkiä ja vähintään yhden emoten"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sarjaa on enimmäismäärä, jonka tämä laite pitää"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "sarja $1 käytetty · $2 lisätty · $3 oli jo"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "ei vielä sarjoja"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z kumoa · Z tee uudelleen · o historia · s sarjat"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter lisää tai palauttaa · n tallentaa listan sarjaksi · x poistaa sarjan · esc takaisin"
   }
 }

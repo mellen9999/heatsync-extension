@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ galaw · enter buksan · esc isara"
+  },
+  "hsbtn_dev_undone": {
+    "message": "na-undo ang huling pagbabago · ibinabalik ito ng redo"
+  },
+  "hsbtn_dev_redone": {
+    "message": "inulit ang pagbabago mo"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "walang i-undo o i-redo"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "bumalik ang $1 bilang $2 · hawak ng ibang larawan ang salitang iyon"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "kailangan ng set ng pangalang hanggang 100 character at kahit isang emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 set ang pinakamarami na itinatago ng device na ito"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "nailapat ang set na $1 · $2 idinagdag · $3 nandoon na"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "wala pang set"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z i-undo · Z ulitin · o history · s mga set"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter magdagdag o ibalik · n itago ang listahang ito bilang set · x burahin ang set · esc balik"
   }
 }

@@ -8920,5 +8920,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ движение · enter отвори · esc затвори"
+  },
+  "hsbtn_dev_undone": {
+    "message": "последната промяна е отменена · redo я връща"
+  },
+  "hsbtn_dev_redone": {
+    "message": "промяната е направена отново"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "няма какво да се отмени или върне"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 е обратно като $2 · друга картинка държи тази дума"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "наборът иска име до 100 знака и поне един емотикон"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 набора е максимумът на това устройство"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "наборът $1 е приложен · $2 добавени · $3 вече там"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "още няма набори"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z отмяна · Z връщане · o история · s комплекти"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter добавя или връща · n запазва списъка като комплект · x изтрива комплект · esc назад"
   }
 }

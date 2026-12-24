@@ -8920,5 +8920,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ flyt · enter åbn · esc luk"
+  },
+  "hsbtn_dev_undone": {
+    "message": "din sidste ændring er fortrudt · redo henter den tilbage"
+  },
+  "hsbtn_dev_redone": {
+    "message": "din ændring er gjort igen"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "intet at fortryde eller gøre igen"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 er tilbage som $2 · et andet billede har det ord"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "et sæt skal have et navn på op til 100 tegn og mindst én emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sæt er det meste, denne enhed gemmer"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "sæt $1 brugt · $2 tilføjet · $3 var der allerede"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "ingen sæt endnu"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z fortryd · Z gentag · o historik · s sæt"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter tilføjer eller sætter tilbage · n gemmer listen som sæt · x sletter et sæt · esc tilbage"
   }
 }

@@ -111,6 +111,14 @@ hsbtn_cold_sub_chan	8614b358	91094534
 hsbtn_cold_sub_open	d69159e6	d9c00c63
 hsbtn_cold_title	6e8d9997	86175416
 hsbtn_copy_markdown	dfcfe835	3aa0ee6d
+hsbtn_dev_no_sets	f4a8471d	a95ecc7e
+hsbtn_dev_nothing	f9611188	2fdd8ecf
+hsbtn_dev_redone	8bf749c3	a7de419c
+hsbtn_dev_restored_as	bdd78e54	6fac4ce3
+hsbtn_dev_set_applied	de5e4050	cd941973
+hsbtn_dev_set_bad	4f312d5f	4fa1bad9
+hsbtn_dev_set_full	f6d23bdf	01323f0c
+hsbtn_dev_undone	e0d11ad8	67d1193a
 hsbtn_emote_many	06eed6af	19232dd2
 hsbtn_emote_one	b1467786	d2cd2bc9
 hsbtn_err_channel	9281ca55	be973390
@@ -1996,6 +2004,8 @@ mc_yours_home_account	47fafa78	5ddfed6f
 mc_yours_home_device	29e6bbac	d0f0ef54
 mc_yours_in_account	ac69e04a	e9e8152c
 mc_yours_keys	ff933a13	e5db103e
+mc_yours_keys_sub	f04a5fba	86acfb02
+mc_yours_keys_trail	de3f645b	ba4f76c7
 mc_yours_left	ca91985c	bf467955
 mc_yours_load_failed	c3e6cc87	83317d40
 mc_yours_name_bad	e20e838b	b21dfb6a

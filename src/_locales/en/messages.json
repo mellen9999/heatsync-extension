@@ -8937,5 +8937,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ move · enter open · esc close"
+  },
+  "hsbtn_dev_undone": {
+    "message": "undid your last change · redo brings it back"
+  },
+  "hsbtn_dev_redone": {
+    "message": "did your change again"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "nothing to undo or redo"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 is back as $2 · another picture has that word"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "a set needs a name up to 100 characters and at least one emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sets is the most this device keeps"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "set $1 applied · $2 added · $3 already there"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "no sets yet"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z undo · Z redo · o history · s sets"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter add or put back · n keep this list as a set · x delete a set · esc back"
   }
 }

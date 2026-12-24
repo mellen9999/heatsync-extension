@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ ruch · enter otwórz · esc zamknij"
+  },
+  "hsbtn_dev_undone": {
+    "message": "ostatnia zmiana cofnięta · redo ją przywraca"
+  },
+  "hsbtn_dev_redone": {
+    "message": "zmiana wykonana ponownie"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "nie ma czego cofnąć ani powtórzyć"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 wrócił jako $2 · inny obrazek ma to słowo"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "zestaw potrzebuje nazwy do 100 znaków i co najmniej jednej emotki"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 zestawów to najwięcej, ile trzyma to urządzenie"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "zestaw $1 zastosowany · dodano $2 · już było $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "jeszcze nie ma zestawów"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z cofnij · Z ponów · o historia · s zestawy"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter dodaje lub przywraca · n zapisuje listę jako zestaw · x usuwa zestaw · esc wstecz"
   }
 }

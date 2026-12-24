@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ flytta · enter öppna · esc stäng"
+  },
+  "hsbtn_dev_undone": {
+    "message": "senaste ändringen ångrad · redo tar tillbaka den"
+  },
+  "hsbtn_dev_redone": {
+    "message": "ändringen gjordes om"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "inget att ångra eller göra om"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 är tillbaka som $2 · en annan bild har det ordet"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "ett set behöver ett namn på upp till 100 tecken och minst en emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 set är det mesta den här enheten behåller"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "set $1 använt · $2 tillagda · $3 fanns redan"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "inga set än"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z ångra · Z gör om · o historik · s set"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter lägger till eller sätter tillbaka · n sparar listan som set · x tar bort ett set · esc tillbaka"
   }
 }

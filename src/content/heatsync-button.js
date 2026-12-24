@@ -1927,8 +1927,8 @@
     // rename / move landed their change and then reported failure, because the
     // throw dropped into the caller's catch.
     //
-    // Undo and redo walk the ACCOUNT's emote history: with no login there is no history, so the
-    // pair is hidden rather than left as dead buttons, and a 401 (a lapsed login) hides it too.
+    // Undo and redo walk the ACCOUNT's emote history; with no login they walk the list on this device
+    // (native-device-trail.js), and a 401 (a lapsed login) hides the pair.
     async function fetchHistoryStatus() {
       const undo = document.getElementById('heatsync-undo-btn')
       const redo = document.getElementById('heatsync-redo-btn')
@@ -1936,7 +1936,15 @@
         if (undo) undo.hidden = !on
         if (redo) redo.hidden = !on
       }
-      if (cachedAuthToken === null) return show(false)
+      if (cachedAuthToken === null) {
+        const st = await hsDeviceTrail({ op: 'trail_state' })
+        show(!!st?.ok)
+        if (st?.ok) {
+          if (undo) undo.disabled = !st.canUndo
+          if (redo) redo.disabled = !st.canRedo
+        }
+        return
+      }
       try {
         const resp = await browser.runtime.sendMessage({
           type: 'api_fetch',
@@ -2115,10 +2123,10 @@
             <button class="heatsync-size-btn active" data-size="4x">${t('btn_size_4x')}</button>
           </div>
           <div style="display:flex;gap:4px;align-items:center;">
-            <button class="heatsync-settings-cog" id="heatsync-undo-btn" title="${t('hsbtn_undo')}" disabled${isLoggedIn ? '' : ' hidden'}>
+            <button class="heatsync-settings-cog" id="heatsync-undo-btn" title="${t('hsbtn_undo')}" disabled>
               <span class="hs-glyph" aria-hidden="true">↶</span>
             </button>
-            <button class="heatsync-settings-cog" id="heatsync-redo-btn" title="${t('hsbtn_redo')}" disabled${isLoggedIn ? '' : ' hidden'}>
+            <button class="heatsync-settings-cog" id="heatsync-redo-btn" title="${t('hsbtn_redo')}" disabled>
               <span class="hs-glyph" aria-hidden="true">↷</span>
             </button>
             <button class="heatsync-settings-cog" id="heatsync-rotate-btn" title="${t('btn_rotate_title')}">
@@ -2212,12 +2220,16 @@
         undoBtn.disabled = true
         redoBtn.disabled = true
         try {
-          const resp = await browser.runtime.sendMessage({
-            type: 'api_fetch',
-            path,
-            method: 'POST',
-            auth: true,
-          })
+          const device = cachedAuthToken === null
+          const resp = device
+            ? await hsDeviceTrail({ op: path.endsWith('/redo') ? 'redo' : 'undo' })
+            : await browser.runtime.sendMessage({
+                type: 'api_fetch',
+                path,
+                method: 'POST',
+                auth: true,
+              })
+          if (device && resp && !resp.ok) showPickerToast(hsDeviceStepWords(resp, path.endsWith('/redo')))
           if (!resp || resp.ok === false) {
             flashErr(btn)
             undoBtn.disabled = wasUndoDisabled
@@ -3082,14 +3094,6 @@
       const typed = hsSetEditTyped(grid)
       while (grid.firstChild) grid.removeChild(grid.firstChild)
 
-      if (!isLoggedIn) {
-        const msg = document.createElement('div')
-        msg.className = 'heatsync-login-msg'
-        msg.textContent = t('mc_needs_account')
-        grid.appendChild(msg)
-        return
-      }
-
       if (!setsLoaded && !isLoading.sets) {
         isLoading.sets = true
         const loadingEl = document.createElement('div')
@@ -3123,7 +3127,7 @@
       if (!savedSetsCache.length) {
         const empty = document.createElement('div')
         empty.className = 'heatsync-empty'
-        empty.textContent = t('hsbtn_no_sets')
+        empty.textContent = t(isLoggedIn ? 'hsbtn_no_sets' : 'hsbtn_dev_no_sets')
         grid.appendChild(empty)
         return
       }
@@ -3169,6 +3173,7 @@
 
     // the sets tab's apply / save / star / delete live in native-set-edit.js; they ask through the tab's own helpers
     hsSetEditBind({
+      device: () => cachedAuthToken === null,
       toast: showPickerToast,
       acctErr,
       apply: applySet,
@@ -3182,6 +3187,16 @@
     })
 
     async function loadSets() {
+      if (cachedAuthToken === null) {
+        // no login: the sets kept on this device (the list's own trail, native-device-trail.js)
+        const st = await hsDeviceTrail({ op: 'trail_state' })
+        savedSetsCache = st?.ok ? hsDeviceSetRows(st) : []
+        loadErrors.sets = st?.ok ? null : t('hsbtn_err_sets')
+        setsLoaded = !!st?.ok
+        const countEl = document.getElementById('count-sets')
+        if (countEl) countEl.textContent = String(savedSetsCache.length)
+        return
+      }
       try {
         const resp = await browser.runtime.sendMessage({
           type: 'api_fetch',
@@ -3207,6 +3222,12 @@
     }
 
     async function applySet(setId) {
+      if (cachedAuthToken === null) {
+        const r = await hsDeviceTrail({ op: 'set_apply', name: setId })
+        showPickerToast(hsDeviceSetApplyWords(r, setId))
+        if (r?.ok) await Promise.all([loadInventoryEmotes(), loadSets()])
+        return !!r?.ok
+      }
       // NOTE: do NOT call renderEmoteGrid() inside this function — the caller
       // handleSetApplyClick mutates the apply button's classes/text after the
       // promise resolves. Re-rendering here destroys the button before the
@@ -3230,16 +3251,8 @@
 
     // ===== Removed Emotes History =====
     // Render list of removed emotes with inline confirm restore.
-    function renderHistoryList(grid, isLoggedIn) {
+    function renderHistoryList(grid, _isLoggedIn) {
       while (grid.firstChild) grid.removeChild(grid.firstChild)
-
-      if (!isLoggedIn) {
-        const msg = document.createElement('div')
-        msg.className = 'heatsync-login-msg'
-        msg.textContent = t('hsbtn_login_removed')
-        grid.appendChild(msg)
-        return
-      }
 
       if (!historyLoaded && !isLoading.history) {
         isLoading.history = true
@@ -3348,14 +3361,13 @@
       btn.classList.add('restoring')
       btn.disabled = true
       btn.textContent = t('hsbtn_restoring')
-      const ok = await restoreEmote(btn.dataset.emoteId)
+      const ok = await restoreEmote(btn.dataset.emoteId, btn.dataset.emoteName)
       if (ok) {
         btn.classList.remove('restoring')
         btn.classList.add('restored')
         btn.textContent = t('hsbtn_restored')
         // Remove from local cache so it disappears from list
-        const id = parseInt(btn.dataset.emoteId, 10)
-        removedEmotesCache = removedEmotesCache.filter((x) => x.id !== id)
+        removedEmotesCache = removedEmotesCache.filter((x) => String(x.id) !== btn.dataset.emoteId)
         const countEl = document.getElementById('count-history')
         if (countEl) countEl.textContent = String(pickerShown(removedEmotesCache).length)
         // Refresh inventory so the emote shows up in mine tab
@@ -3374,6 +3386,16 @@
     }
 
     async function loadHistory() {
+      if (cachedAuthToken === null) {
+        // no login: the pictures that left the list on this device (native-device-trail.js)
+        const st = await hsDeviceTrail({ op: 'trail_state' })
+        removedEmotesCache = st?.ok ? hsDeviceRemovedRows(st) : []
+        loadErrors.history = st?.ok ? null : t('hsbtn_err_history')
+        historyLoaded = !!st?.ok
+        const countEl = document.getElementById('count-history')
+        if (countEl) countEl.textContent = String(removedEmotesCache.length)
+        return
+      }
       try {
         const resp = await browser.runtime.sendMessage({
           type: 'api_fetch',
@@ -3398,7 +3420,12 @@
       }
     }
 
-    async function restoreEmote(emoteId) {
+    async function restoreEmote(emoteId, word) {
+      if (cachedAuthToken === null) {
+        const r = await hsDeviceTrail({ op: 'restore', key: emoteId })
+        showPickerToast(hsDeviceRestoreWords(r, word))
+        return !!r?.ok
+      }
       try {
         const resp = await browser.runtime.sendMessage({
           type: 'api_fetch',

@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ 移动 · enter 打开 · esc 关闭"
+  },
+  "hsbtn_dev_undone": {
+    "message": "已撤销上一次更改 · redo 可恢复"
+  },
+  "hsbtn_dev_redone": {
+    "message": "已重做你的更改"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "没有可撤销或重做的内容"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 以 $2 回来了 · 该词已被另一张图占用"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "套装需要不超过 100 个字符的名字和至少一个表情"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "这台设备最多保存 50 个套装"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "已应用套装 $1 · 新增 $2 · 已有 $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "还没有套装"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z 撤销 · Z 重做 · o 历史 · s 套组"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter 添加或放回 · n 把这个列表存为套组 · x 删除套组 · esc 返回"
   }
 }

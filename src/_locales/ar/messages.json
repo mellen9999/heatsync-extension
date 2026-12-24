@@ -8920,5 +8920,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ تنقل · enter فتح · esc إغلاق"
+  },
+  "hsbtn_dev_undone": {
+    "message": "تم التراجع عن آخر تغيير · الإعادة تعيده"
+  },
+  "hsbtn_dev_redone": {
+    "message": "تمت إعادة تغييرك"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "لا شيء للتراجع عنه أو إعادته"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 عاد باسم $2 · صورة أخرى تحمل هذه الكلمة"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "تحتاج المجموعة إلى اسم حتى 100 حرف وإيموجي واحد على الأقل"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 مجموعة هو أقصى ما يحفظه هذا الجهاز"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "طُبقت المجموعة $1 · أُضيف $2 · موجود $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "لا توجد مجموعات بعد"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z تراجع · Z إعادة · o السجل · s المجموعات"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter إضافة أو إرجاع · n حفظ هذه القائمة كمجموعة · x حذف مجموعة · esc رجوع"
   }
 }

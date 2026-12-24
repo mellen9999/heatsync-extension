@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ pohyb · enter otvoriť · esc zavrieť"
+  },
+  "hsbtn_dev_undone": {
+    "message": "posledná zmena vrátená · redo ju vráti späť"
+  },
+  "hsbtn_dev_redone": {
+    "message": "zmena urobená znova"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "nie je čo vrátiť ani zopakovať"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 je späť ako $2 · to slovo má iný obrázok"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "sada potrebuje meno do 100 znakov a aspoň jeden emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sád je najviac, čo toto zariadenie drží"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "sada $1 použitá · pridané $2 · už tam bolo $3"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "zatiaľ žiadne sady"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z späť · Z znova · o história · s sady"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter pridá alebo vráti · n uloží zoznam ako sadu · x zmaže sadu · esc späť"
   }
 }

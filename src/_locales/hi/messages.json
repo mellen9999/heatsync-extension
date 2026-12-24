@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ हिलाएँ · enter खोलें · esc बंद करें"
+  },
+  "hsbtn_dev_undone": {
+    "message": "आपका आखिरी बदलाव वापस हुआ · redo उसे लौटाता है"
+  },
+  "hsbtn_dev_redone": {
+    "message": "आपका बदलाव फिर किया गया"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "वापस करने या दोहराने को कुछ नहीं"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 अब $2 नाम से वापस है · उस शब्द पर दूसरी तस्वीर है"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "सेट को 100 अक्षर तक का नाम और कम से कम एक इमोट चाहिए"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "इस डिवाइस पर अधिकतम 50 सेट रहते हैं"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "सेट $1 लागू हुआ · $2 जुड़े · $3 पहले से थे"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "अभी कोई सेट नहीं"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z पूर्ववत · Z फिर से · o इतिहास · s सेट"
+  },
+  "mc_yours_keys_sub": {
+    "message": "enter जोड़ें या वापस रखें · n इस सूची को सेट के रूप में रखें · x सेट हटाएँ · esc वापस"
   }
 }

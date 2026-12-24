@@ -8906,5 +8906,35 @@
   },
   "mc_omni_hint": {
     "message": "↑↓ déplacer · enter ouvrir · esc fermer"
+  },
+  "hsbtn_dev_undone": {
+    "message": "dernier changement annulé · redo le rétablit"
+  },
+  "hsbtn_dev_redone": {
+    "message": "changement refait"
+  },
+  "hsbtn_dev_nothing": {
+    "message": "rien à annuler ni à refaire"
+  },
+  "hsbtn_dev_restored_as": {
+    "message": "$1 est de retour sous $2 · une autre image a ce mot"
+  },
+  "hsbtn_dev_set_bad": {
+    "message": "un set veut un nom de 100 caractères max et au moins un emote"
+  },
+  "hsbtn_dev_set_full": {
+    "message": "50 sets, c'est le maximum que cet appareil garde"
+  },
+  "hsbtn_dev_set_applied": {
+    "message": "set $1 appliqué · $2 ajoutés · $3 déjà là"
+  },
+  "hsbtn_dev_no_sets": {
+    "message": "aucun set pour l'instant"
+  },
+  "mc_yours_keys_trail": {
+    "message": "z annuler · Z rétablir · o historique · s sets"
+  },
+  "mc_yours_keys_sub": {
+    "message": "entrée ajoute ou remet · n garde cette liste comme set · x supprime un set · échap retour"
   }
 }

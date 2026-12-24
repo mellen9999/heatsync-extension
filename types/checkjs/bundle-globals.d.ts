@@ -277,6 +277,7 @@ declare const foldedLegsOf: typeof import('../../src/multichat/merged-tab.js').f
 declare const forgetPickedEmote: typeof import('../../src/lib/emote-refs.js').forgetPickedEmote
 declare const formatDuration: typeof import('../../src/multichat/mod-log.js').formatDuration
 declare const frameNow: typeof import('../../src/lib/animation-phase.js').frameNow
+declare const getChatResUrl: typeof import('../../src/multichat/emotes.js').getChatResUrl
 declare const getEmoteState: typeof import('../../src/multichat/emotes.js').getEmoteState
 declare const getFiber: typeof import('../../src/lib/utils.js').getFiber
 declare const getHsBadgeId: typeof import('../../src/multichat/badges.js').getHsBadgeId

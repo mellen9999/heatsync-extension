@@ -5039,6 +5039,7 @@ export {
   emoteImgHtml,
   emoteIsBlocked,
   ensureHsEmoteIdleObserver,
+  getChatResUrl,
   getEmoteState,
   getSenderEmotes,
   hsOwnCwHiddenCat,

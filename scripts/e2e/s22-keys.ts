@@ -103,8 +103,11 @@ const tailGap = (p: any): Promise<number> =>
     return Math.round(m.scrollHeight - m.scrollTop - m.clientHeight)
   })
 
+/** the composer must take a click. on the hosted runner kick's page stalls past 5s (12-18 → 12-24); a panel that cannot be clicked still fails */
+const COMPOSER_CLICK_MS = 30_000
+
 async function clearComposer(p: any) {
-  await p.click('#hs-mc-input', { timeout: 5000 })
+  await p.click('#hs-mc-input', { timeout: COMPOSER_CLICK_MS })
   await p.keyboard.press('Control+A')
   await p.keyboard.press('Backspace')
   await sleep(200)
@@ -350,7 +353,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   const tabFails: string[] = []
   const savedIds = saved.map((s) => s.id)
   for (const id of savedIds) if (!ids.includes(id)) tabFails.push(`saved tab ${id} is not in the tab bar`)
-  await p.click('#hs-mc-input', { timeout: 15_000 })
+  await p.click('#hs-mc-input', { timeout: COMPOSER_CLICK_MS })
   for (const id of savedIds) {
     const i = ids.indexOf(id)
     if (i < 0 || i > 8) continue
@@ -607,7 +610,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   // the keys that edit, switch tabs and leave: the player is judged on these alone. Starts from the
   // composer in insert mode (a second round finds it in normal mode and goes back first)
   const viKeys = async (fails: string[]) => {
-    await p.click('#hs-mc-input', { timeout: 5000 })
+    await p.click('#hs-mc-input', { timeout: COMPOSER_CLICK_MS })
     if (await normal()) await p.keyboard.press('i')
     await clearComposer(p)
     await p.keyboard.type('hello', { delay: 30 })
@@ -705,7 +708,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     inTheatre = (await snap(p)).theatre
     if (!inTheatre) info(`${name}: t no longer reaches theatre mode here, theatre leg not run`)
   } else info(`${name}: no theatre binding on this page, escape runs outside theatre`)
-  await p.click('#hs-mc-input', { timeout: 5000 }).catch(() => escFails.push('the composer could not be clicked'))
+  await p.click('#hs-mc-input', { timeout: COMPOSER_CLICK_MS }).catch(() => escFails.push('the composer could not be clicked'))
   await p.keyboard.type('a', { delay: 30 })
   const e0 = await snap(p)
   await p.keyboard.press('Escape')

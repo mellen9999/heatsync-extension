@@ -6,7 +6,6 @@ import { bgLibSource } from './bg-src.js'
 const SRC = bgLibSource()
 const A = 'a'.repeat(24)
 const B = 'b'.repeat(24)
-const C = 'c'.repeat(24)
 const url = (id) => `https://cdn.7tv.app/emote/${id}/2x.webp`
 const em = (name, id, more = {}) => ({ name, url: url(id), ...more })
 
@@ -91,7 +90,6 @@ return {
   return world
 }
 
-
 const seen = async (rg) => void (await rg.api.elRebuild([]))
 
 let w
@@ -154,7 +152,11 @@ describe('removed pictures', () => {
     const st = await w.api.elHandle({ op: 'trail_state' })
     expect(st.removed.map((r) => [r.key, r.word])).toEqual([[`7tv:${A}`, 'Kappa']])
     expect(st.removed[0].item.url).toBe(url(A))
-    expect(await w.api.elHandle({ op: 'restore', key: `7tv:${A}` })).toMatchObject({ ok: true, word: 'Kappa', renamed: false })
+    expect(await w.api.elHandle({ op: 'restore', key: `7tv:${A}` })).toMatchObject({
+      ok: true,
+      word: 'Kappa',
+      renamed: false,
+    })
     expect(await words()).toEqual(['Kappa', 'Pog'])
     expect((await w.api.elHandle({ op: 'trail_state' })).removed).toEqual([])
     expect(await w.api.elHandle({ op: 'restore', key: `7tv:${A}` })).toMatchObject({ ok: false, result: 'gone' })
@@ -164,7 +166,11 @@ describe('removed pictures', () => {
     await w.api.elSave(em('Kappa', A))
     await w.api.elRemove(`7tv:${A}`)
     await w.api.elSave(em('Kappa', B))
-    expect(await w.api.elHandle({ op: 'restore', key: `7tv:${A}` })).toMatchObject({ ok: true, word: 'Kappa2', renamed: true })
+    expect(await w.api.elHandle({ op: 'restore', key: `7tv:${A}` })).toMatchObject({
+      ok: true,
+      word: 'Kappa2',
+      renamed: true,
+    })
     expect(await words()).toEqual(['Kappa', 'Kappa2'])
   })
 })
@@ -187,7 +193,6 @@ describe('named sets', () => {
     expect(await w.api.elHandle({ op: 'set_apply', name: 'mix' })).toMatchObject({ ok: true, added: 1, have: 0 })
     expect(await words()).toEqual(['Kappa', 'Pog'])
     expect(await w.api.elHandle({ op: 'set_apply', name: 'mix' })).toMatchObject({ ok: true, added: 0, have: 1 })
-    await w.api.elHandle({ op: 'undo' })
     await w.api.elHandle({ op: 'undo' })
     expect(await words()).toEqual(['Pog'])
     expect(await w.api.elHandle({ op: 'set_apply', name: 'gone' })).toMatchObject({ ok: false, result: 'missing' })

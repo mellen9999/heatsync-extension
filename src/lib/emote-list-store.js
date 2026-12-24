@@ -578,7 +578,12 @@ async function elTrailState() {
     ok: true,
     canUndo: h.undo.length > 0,
     canRedo: h.redo.length > 0,
-    removed: h.removed.map((e) => ({ key: `${e.p}:${e.id}`, word: elWordOf(e), real: e.a !== undefined ? e.n : '', item: elItemOf(e, urls) })),
+    removed: h.removed.map((e) => ({
+      key: `${e.p}:${e.id}`,
+      word: elWordOf(e),
+      real: e.a !== undefined ? e.n : '',
+      item: elItemOf(e, urls),
+    })),
     sets: h.sets.map((x) => ({ name: x.name, count: x.entries.length })),
   }
 }

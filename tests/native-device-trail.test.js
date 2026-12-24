@@ -44,7 +44,9 @@ test('every answer has words: undone, redone, nothing to do, a restore as word2,
   expect(w.hsDeviceStepWords({ ok: false, result: 'nothing' }, false)).toBe('hsbtn_dev_nothing')
   expect(w.hsDeviceStepWords(null, false)).toBe('hsbtn_failed')
   expect(w.hsDeviceRestoreWords({ ok: true, word: 'Kappa' }, 'Kappa')).toBe('hsbtn_restored')
-  expect(w.hsDeviceRestoreWords({ ok: true, word: 'Kappa2', renamed: true }, 'Kappa')).toBe('hsbtn_dev_restored_as:Kappa|Kappa2')
+  expect(w.hsDeviceRestoreWords({ ok: true, word: 'Kappa2', renamed: true }, 'Kappa')).toBe(
+    'hsbtn_dev_restored_as:Kappa|Kappa2',
+  )
   expect(w.hsDeviceSetSaveWords({ ok: true })).toBe('hsbtn_set_saved')
   expect(w.hsDeviceSetSaveWords({ ok: false, result: 'exists' })).toBe('hsbtn_set_already')
   expect(w.hsDeviceSetSaveWords({ ok: false, result: 'full' })).toBe('hsbtn_dev_set_full')
@@ -55,7 +57,10 @@ test('every answer has words: undone, redone, nothing to do, a restore as word2,
 test('the removed pictures and the sets are read into the rows the picker already draws', () => {
   const w = load()
   const state = {
-    removed: [{ key: '7tv:abc', word: 'Kappa', item: { url: 'https://cdn.7tv.app/emote/abc/2x.webp' } }, { key: 'hs:h', word: 'x', item: null }],
+    removed: [
+      { key: '7tv:abc', word: 'Kappa', item: { url: 'https://cdn.7tv.app/emote/abc/2x.webp' } },
+      { key: 'hs:h', word: 'x', item: null },
+    ],
     sets: [{ name: 'mix', count: 3 }],
   }
   expect(w.hsDeviceRemovedRows(state)).toEqual([
@@ -87,10 +92,11 @@ test('the picker module is embedded in the heatsync-button bundle ahead of the s
 
 test('the overlay list answers z Z o s n x with no login, never with one (the account has its own)', () => {
   const panel = read('src/multichat/your-emotes.js')
-  expect(panel).toContain("const device = () => !hsAuthToken")
+  expect(panel).toContain('const device = () => !hsAuthToken')
   expect(panel).toContain("device() && (e.key === 'z' || e.key === 'Z')")
   expect(panel).toContain("device() && (e.key === 'o' || e.key === 's')")
   expect(panel).toContain("trailMove('set_save'")
   expect(panel).toContain('changes.emote_history')
-  for (const k of ['mc_yours_keys_trail', 'mc_yours_keys_sub', 'hsbtn_dev_undone', 'hsbtn_dev_set_applied']) expect(panel + SRC).toContain(k)
+  for (const k of ['mc_yours_keys_trail', 'mc_yours_keys_sub', 'hsbtn_dev_undone', 'hsbtn_dev_set_applied'])
+    expect(panel + SRC).toContain(k)
 })

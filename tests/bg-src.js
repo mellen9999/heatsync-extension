@@ -8,8 +8,8 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { seasonsSource } from '../scripts/lib/emote-law-bundle.mjs'
 import { emoteHistorySource } from '../scripts/lib/emote-history-bundle.mjs'
+import { seasonsSource } from '../scripts/lib/emote-law-bundle.mjs'
 import { emoteListSource } from '../scripts/lib/emote-list-bundle.mjs'
 
 const BG_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'background')

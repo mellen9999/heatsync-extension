@@ -94,7 +94,8 @@ function hsYoursTrailWords(op, r, name) {
     if (r?.result === 'full') return t('hsbtn_dev_set_full')
     return r?.result === 'empty' || r?.result === 'name' ? t('hsbtn_dev_set_bad') : t('hsbtn_failed')
   }
-  if (op === 'set_apply') return r?.ok ? t('hsbtn_dev_set_applied', [name, String(r.added), String(r.have)]) : t('hsbtn_failed')
+  if (op === 'set_apply')
+    return r?.ok ? t('hsbtn_dev_set_applied', [name, String(r.added), String(r.have)]) : t('hsbtn_failed')
   return r?.ok ? t('btn_toast_removed') : t('hsbtn_failed')
 }
 
@@ -191,7 +192,12 @@ async function hsYoursOpen() {
 
   // a change from another tab, or the account arriving, redraws the open list
   const redraw = (changes, area) => {
-    if (area === 'local' && (changes.emote_list || changes.emote_history || changes.emote_inventory) && hsYoursPanel === panel) reload()
+    if (
+      area === 'local' &&
+      (changes.emote_list || changes.emote_history || changes.emote_inventory) &&
+      hsYoursPanel === panel
+    )
+      reload()
   }
   let panel = hsListPanel({
     title: t('mc_yours_title'),
@@ -202,7 +208,8 @@ async function hsYoursOpen() {
       view === 'list'
         ? `${rows.length} · ${home()}`
         : `${view === 'removed' ? t('hsbtn_restore') : t('btn_tab_sets')} · ${shown().length} · ${t('mc_yours_keys_sub')}`,
-    note: () => (view === 'removed' ? t('hsbtn_no_removed') : view === 'sets' ? t('hsbtn_dev_no_sets') : t('mc_yours_empty')),
+    note: () =>
+      view === 'removed' ? t('hsbtn_no_removed') : view === 'sets' ? t('hsbtn_dev_no_sets') : t('mc_yours_empty'),
     row: (r) => {
       if (r.kind === 'set') return [hsListCell('hs-fl-name', r.word), hsListCell('hs-fl-dim', String(r.count))]
       const cells = []

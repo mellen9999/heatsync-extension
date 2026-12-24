@@ -230,6 +230,7 @@ test('there is no weapons setting at all', () => {
   expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual([
     'pickerRoomOnly',
     'timestampFormat',
+    'crossFollowTwitch',
     'hs_acct_loaded',
   ])
 })

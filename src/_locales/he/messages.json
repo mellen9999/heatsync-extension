@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "עוצמת צליל האזכור. 0 = שקט"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "עקוב גם ב-kick"
+  "mc_settings_cross_follow": {
+    "message": "עקוב גם בפלטפורמה השנייה"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "כשאתה עוקב ב-heatsync, עקוב גם ב-kick אם יש חשבון kick מקושר. דורש התחברות ל-kick.com; אחרת נכנס לתור"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "עקוב גם ב-twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "כשאתה עוקב ב-heatsync, עקוב גם ב-twitch אם יש חשבון twitch מקושר. דורש לשונית twitch.tv פתוחה; אחרת נכנס לתור"
+  "mc_settings_cross_follow_desc": {
+    "message": "כשאתה עוקב ב-heatsync, עקוב גם ב-kick וב-twitch אם יש חשבון מקושר. kick דורש התחברות ל-kick.com ו-twitch לשונית twitch.tv פתוחה; אחרת נכנס לתור"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "כפתורי סרגל mod"

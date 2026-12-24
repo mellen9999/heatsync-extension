@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "seberapa keras suara sebutan. 0 = senyap"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "ikuti juga di kick"
+  "mc_settings_cross_follow": {
+    "message": "ikuti juga di platform lain"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "saat kamu mengikuti di heatsync, ikuti juga di kick kalau mereka punya akun kick tertaut. perlu login kick.com; kalau tidak, masuk antrean"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "ikuti juga di twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "saat kamu mengikuti di heatsync, ikuti juga di twitch kalau mereka punya akun twitch tertaut. perlu tab twitch.tv terbuka; kalau tidak, masuk antrean"
+  "mc_settings_cross_follow_desc": {
+    "message": "saat kamu mengikuti di heatsync, ikuti juga di kick dan twitch kalau mereka punya akun tertaut. kick perlu login kick.com, twitch perlu tab twitch.tv terbuka; kalau tidak, masuk antrean"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "tombol toolbar mod"

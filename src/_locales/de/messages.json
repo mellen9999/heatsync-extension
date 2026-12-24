@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "wie laut der Erwähnungston ist. 0 = stumm"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "auch auf kick folgen"
+  "mc_settings_cross_follow": {
+    "message": "auch auf der anderen Plattform folgen"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "wenn du auf heatsync folgst, auch auf kick folgen, falls ein kick-Account verknüpft ist. braucht ein kick.com-Login; sonst wird vorgemerkt"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "auch auf twitch folgen"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "wenn du auf heatsync folgst, auch auf twitch folgen, falls ein twitch-Account verknüpft ist. braucht einen offenen twitch.tv-Tab; sonst wird vorgemerkt"
+  "mc_settings_cross_follow_desc": {
+    "message": "wenn du auf heatsync folgst, auch auf kick und twitch folgen, falls ein Account verknüpft ist. kick braucht ein kick.com-Login, twitch einen offenen twitch.tv-Tab; sonst wird vorgemerkt"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod-Toolbar-Buttons"

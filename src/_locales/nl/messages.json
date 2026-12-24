@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "hoe hard het vermeldingsgeluid is. 0 = stil"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "volg ook op kick"
+  "mc_settings_cross_follow": {
+    "message": "volg ook op het andere platform"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "als je op heatsync volgt, volg ook op kick als er een gekoppeld kick-account is. vereist een kick.com-login; anders in de wachtrij"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "volg ook op twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "als je op heatsync volgt, volg ook op twitch als er een gekoppeld twitch-account is. vereist een open twitch.tv-tab; anders in de wachtrij"
+  "mc_settings_cross_follow_desc": {
+    "message": "als je op heatsync volgt, volg ook op kick en twitch als er een gekoppeld account is. kick vereist een kick.com-login, twitch een open twitch.tv-tab; anders in de wachtrij"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod-werkbalkknoppen"

@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "kuinka kovaa maininta-ääni on. 0 = hiljainen"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "seuraa myös kickissä"
+  "mc_settings_cross_follow": {
+    "message": "seuraa myös toisella alustalla"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "kun seuraat heatsyncissä, seuraa myös kickissä jos heillä on yhdistetty kick-tili. vaatii kick.com-kirjautumisen; muuten jonoon"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "seuraa myös twitchissä"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "kun seuraat heatsyncissä, seuraa myös twitchissä jos heillä on yhdistetty twitch-tili. vaatii avoimen twitch.tv-välilehden; muuten jonoon"
+  "mc_settings_cross_follow_desc": {
+    "message": "kun seuraat heatsyncissä, seuraa myös kickissä ja twitchissä jos heillä on yhdistetty tili. kick vaatii kick.com-kirjautumisen, twitch avoimen twitch.tv-välilehden; muuten jonoon"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod-työkalupalkin napit"

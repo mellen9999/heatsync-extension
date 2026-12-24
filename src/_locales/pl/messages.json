@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "jak głośny jest dźwięk wzmianki. 0 = cisza"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "obserwuj też na kick"
+  "mc_settings_cross_follow": {
+    "message": "obserwuj też na drugiej platformie"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "gdy obserwujesz na heatsync, obserwuj też na kick, jeśli ma połączone konto kick. wymaga zalogowania na kick.com; inaczej czeka w kolejce"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "obserwuj też na twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "gdy obserwujesz na heatsync, obserwuj też na twitch, jeśli ma połączone konto twitch. wymaga otwartej karty twitch.tv; inaczej czeka w kolejce"
+  "mc_settings_cross_follow_desc": {
+    "message": "gdy obserwujesz na heatsync, obserwuj też na kick i twitch, jeśli ma połączone konto. kick wymaga zalogowania na kick.com, twitch otwartej karty twitch.tv; inaczej czeka w kolejce"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "przyciski paska moda"

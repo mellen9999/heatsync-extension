@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "bahsedilme sesinin ne kadar yüksek olduğu. 0 = sessiz"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "kick'te de takip et"
+  "mc_settings_cross_follow": {
+    "message": "diğer platformda da takip et"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "heatsync'te takip edince, bağlı kick hesabı varsa kick'te de takip et. kick.com girişi gerekir; yoksa kuyruğa alınır"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "twitch'te de takip et"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "heatsync'te takip edince, bağlı twitch hesabı varsa twitch'te de takip et. açık bir twitch.tv sekmesi gerekir; yoksa kuyruğa alınır"
+  "mc_settings_cross_follow_desc": {
+    "message": "heatsync'te takip edince, bağlı hesabı varsa kick'te ve twitch'te de takip et. kick için kick.com girişi, twitch için açık bir twitch.tv sekmesi gerekir; yoksa kuyruğa alınır"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod araç çubuğu düğmeleri"

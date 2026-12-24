@@ -168,6 +168,17 @@ describe('merged rows', () => {
     expect(settingsUi).toContain('button.hs-mc-toggle-pill[data-set-merged]')
   })
 
+  test('a row with a second carrier, or no carrier, fails lint', () => {
+    const def = SETTINGS.find((d) => d.key === 'crossFollowTwitch')
+    const noRow = def.noRow
+    try {
+      def.noRow = false
+      expect(lintSettings(UI_SYNC_BLOCKLIST).join('\n')).toContain('followBoth')
+    } finally {
+      def.noRow = noRow
+    }
+  })
+
   describe('youtube paid events (1 row, 5 stored flags)', () => {
     test('draws ONE row where five were, and nothing for the other four flags', () => {
       const r = rig()
@@ -233,6 +244,30 @@ describe('merged rows', () => {
     test('the tour and the settings pick through the same rule', () => {
       expect(src('src/multichat/tour.js')).toMatch(/setMerged\(key,/)
       expect(MERGED_ROWS.clock.options.map((o) => o.value)).toEqual(['off', '24h', '12h'])
+    })
+  })
+
+  describe('follow on the other platform too (crossFollowKick + crossFollowTwitch)', () => {
+    test('one switch, on by default; no row for the twitch key', () => {
+      const r = rig()
+      expect(r.rows('crossFollowTwitch')).toEqual([])
+      expect(r.draw('crossFollowKick').querySelectorAll('[data-set-merged="followBoth"]').length).toBe(1)
+      expect(r.api.getMerged('followBoth')).toBe(true)
+      expect(r.api.mergedIsDefault('followBoth')).toBe(true)
+    })
+    test('one click writes both keys, both ways', () => {
+      const r = rig()
+      const click = () => r.draw('crossFollowKick').querySelector('[data-set-merged="followBoth"]').click()
+      click()
+      expect(r.writes).toEqual([
+        ['crossFollowKick', false],
+        ['crossFollowTwitch', false],
+      ])
+      click()
+      expect(r.writes.slice(2)).toEqual([
+        ['crossFollowKick', true],
+        ['crossFollowTwitch', true],
+      ])
     })
   })
 })

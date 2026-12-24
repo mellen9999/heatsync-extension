@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "колко силен е звукът при споменаване. 0 = без звук"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "следвай и в kick"
+  "mc_settings_cross_follow": {
+    "message": "следвай и в другата платформа"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "когато следваш в heatsync, следвай и в kick, ако имат свързан kick акаунт. иска вход в kick.com; иначе влиза в опашка"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "следвай и в twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "когато следваш в heatsync, следвай и в twitch, ако имат свързан twitch акаунт. иска отворен таб twitch.tv; иначе влиза в опашка"
+  "mc_settings_cross_follow_desc": {
+    "message": "когато следваш в heatsync, следвай и в kick и twitch, ако имат свързан акаунт. kick иска вход в kick.com, twitch — отворен таб twitch.tv; иначе влиза в опашка"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "бутони на mod лентата"

@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "hur högt nämnljudet är. 0 = tyst"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "följ även på kick"
+  "mc_settings_cross_follow": {
+    "message": "följ även på den andra plattformen"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "när du följer på heatsync, följ även på kick om de har ett länkat kick-konto. kräver inloggning på kick.com; köas annars"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "följ även på twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "när du följer på heatsync, följ även på twitch om de har ett länkat twitch-konto. kräver en öppen twitch.tv-flik; köas annars"
+  "mc_settings_cross_follow_desc": {
+    "message": "när du följer på heatsync, följ även på kick och twitch om de har ett länkat konto. kick kräver inloggning på kick.com, twitch en öppen twitch.tv-flik; köas annars"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod-verktygsknappar"

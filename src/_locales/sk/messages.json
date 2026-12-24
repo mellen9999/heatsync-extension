@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "ako hlasný je zvuk zmienky. 0 = ticho"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "nasledovať aj na kick"
+  "mc_settings_cross_follow": {
+    "message": "nasledovať aj na druhej platforme"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "keď nasleduješ na heatsync, nasleduj aj na kick, ak majú prepojený účet kick. treba prihlásenie na kick.com; inak sa zaradí do fronty"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "nasledovať aj na twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "keď nasleduješ na heatsync, nasleduj aj na twitch, ak majú prepojený účet twitch. treba otvorenú kartu twitch.tv; inak sa zaradí do fronty"
+  "mc_settings_cross_follow_desc": {
+    "message": "keď nasleduješ na heatsync, nasleduj aj na kick a twitch, ak majú prepojený účet. kick potrebuje prihlásenie na kick.com, twitch otvorenú kartu twitch.tv; inak sa zaradí do fronty"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "tlačidlá modov"

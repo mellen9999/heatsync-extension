@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "เสียงเมนชันดังแค่ไหน 0 = เงียบ"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "ติดตามบน kick ด้วย"
+  "mc_settings_cross_follow": {
+    "message": "ติดตามบนอีกแพลตฟอร์มด้วย"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "เมื่อติดตามบน heatsync ให้ติดตามบน kick ด้วยถ้าเขาผูกบัญชี kick ไว้ ต้องล็อกอิน kick.com ไม่งั้นเข้าคิว"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "ติดตามบน twitch ด้วย"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "เมื่อติดตามบน heatsync ให้ติดตามบน twitch ด้วยถ้าเขาผูกบัญชี twitch ไว้ ต้องเปิดแท็บ twitch.tv ไว้ ไม่งั้นเข้าคิว"
+  "mc_settings_cross_follow_desc": {
+    "message": "เมื่อติดตามบน heatsync ให้ติดตามบน kick และ twitch ด้วยถ้าเขาผูกบัญชีไว้ kick ต้องล็อกอิน kick.com ส่วน twitch ต้องเปิดแท็บ twitch.tv ไว้ ไม่งั้นเข้าคิว"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "ปุ่มเครื่องมือ mod"

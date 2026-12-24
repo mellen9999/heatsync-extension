@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "提及提示音有多大聲。0 = 靜音"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "同時在 kick 追蹤"
+  "mc_settings_cross_follow": {
+    "message": "同時在另一個平台追蹤"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "在 heatsync 追蹤時，若對方綁定了 kick 帳號，也會在 kick 追蹤。需要登入 kick.com，否則排隊等待"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "同時在 twitch 追蹤"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "在 heatsync 追蹤時，若對方綁定了 twitch 帳號，也會在 twitch 追蹤。需要開啟一個 twitch.tv 分頁，否則排隊等待"
+  "mc_settings_cross_follow_desc": {
+    "message": "在 heatsync 追蹤時，若對方綁定了帳號，也會在 kick 和 twitch 追蹤。kick 需要登入 kick.com，twitch 需要開啟一個 twitch.tv 分頁，否則排隊等待"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod 工具列按鈕"

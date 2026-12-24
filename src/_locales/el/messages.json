@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "πόσο δυνατός είναι ο ήχος αναφοράς. 0 = σιωπή"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "follow και στο kick"
+  "mc_settings_cross_follow": {
+    "message": "follow και στην άλλη πλατφόρμα"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "όταν κάνεις follow στο heatsync, κάνε follow και στο kick αν έχει συνδεδεμένο λογαριασμό kick. θέλει login στο kick.com· αλλιώς μπαίνει σε ουρά"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "follow και στο twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "όταν κάνεις follow στο heatsync, κάνε follow και στο twitch αν έχει συνδεδεμένο λογαριασμό twitch. θέλει ανοιχτή καρτέλα twitch.tv· αλλιώς μπαίνει σε ουρά"
+  "mc_settings_cross_follow_desc": {
+    "message": "όταν κάνεις follow στο heatsync, κάνε follow και στο kick και στο twitch αν έχει συνδεδεμένο λογαριασμό. το kick θέλει login στο kick.com, το twitch ανοιχτή καρτέλα twitch.tv· αλλιώς μπαίνει σε ουρά"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "κουμπιά toolbar mod"

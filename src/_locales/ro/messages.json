@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "cât de tare e sunetul de mențiune. 0 = mut"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "urmărește și pe kick"
+  "mc_settings_cross_follow": {
+    "message": "urmărește și pe cealaltă platformă"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "când urmărești pe heatsync, urmărești și pe kick dacă are un cont kick legat. cere login pe kick.com; altfel stă la coadă"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "urmărește și pe twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "când urmărești pe heatsync, urmărești și pe twitch dacă are un cont twitch legat. cere un tab twitch.tv deschis; altfel stă la coadă"
+  "mc_settings_cross_follow_desc": {
+    "message": "când urmărești pe heatsync, urmărești și pe kick și twitch dacă are un cont legat. kick cere login pe kick.com, twitch un tab twitch.tv deschis; altfel stă la coadă"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "butoane bară mod"

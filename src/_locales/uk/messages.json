@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "наскільки гучний звук згадки. 0 = без звуку"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "також підписуватися на kick"
+  "mc_settings_cross_follow": {
+    "message": "також підписуватися на іншій платформі"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "коли підписуєшся на heatsync, підписується й на kick, якщо є прив’язаний акаунт kick. потрібен вхід на kick.com; інакше стає в чергу"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "також підписуватися на twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "коли підписуєшся на heatsync, підписується й на twitch, якщо є прив’язаний акаунт twitch. потрібна відкрита вкладка twitch.tv; інакше стає в чергу"
+  "mc_settings_cross_follow_desc": {
+    "message": "коли підписуєшся на heatsync, підписується й на kick та twitch, якщо є прив’язаний акаунт. для kick потрібен вхід на kick.com, для twitch відкрита вкладка twitch.tv; інакше стає в чергу"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "кнопки панелі mod"

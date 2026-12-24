@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "gaano kalakas ang tunog ng mention. 0 = tahimik"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "i-follow din sa kick"
+  "mc_settings_cross_follow": {
+    "message": "i-follow din sa kabilang platform"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "kapag nag-follow ka sa heatsync, mag-follow din sa kick kung may naka-link silang kick account. kailangan ng kick.com login; ipapila kung wala"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "i-follow din sa twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "kapag nag-follow ka sa heatsync, mag-follow din sa twitch kung may naka-link silang twitch account. kailangan ng bukas na twitch.tv tab; ipapila kung wala"
+  "mc_settings_cross_follow_desc": {
+    "message": "kapag nag-follow ka sa heatsync, mag-follow din sa kick at twitch kung may naka-link silang account. kailangan ng kick ng kick.com login, ng twitch ng bukas na twitch.tv tab; ipapila kung wala"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mga button ng mod toolbar"

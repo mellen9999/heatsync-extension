@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "مدى علو صوت الإشارة. 0 = صامت"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "تابع أيضًا على kick"
+  "mc_settings_cross_follow": {
+    "message": "تابع أيضًا على المنصة الأخرى"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "عندما تتابع على heatsync، تابع أيضًا على kick إن كان لديهم حساب kick مربوط. يحتاج تسجيل دخول kick.com؛ وإلا يُوضع في الطابور"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "تابع أيضًا على twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "عندما تتابع على heatsync، تابع أيضًا على twitch إن كان لديهم حساب twitch مربوط. يحتاج تبويب twitch.tv مفتوحًا؛ وإلا يُوضع في الطابور"
+  "mc_settings_cross_follow_desc": {
+    "message": "عندما تتابع على heatsync، تابع أيضًا على kick وtwitch إن كان لديهم حساب مربوط. kick يحتاج تسجيل دخول kick.com وtwitch يحتاج تبويب twitch.tv مفتوحًا؛ وإلا يُوضع في الطابور"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "أزرار شريط mod"

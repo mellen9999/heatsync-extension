@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "提及提示音有多响。0 = 静音"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "同时在 kick 关注"
+  "mc_settings_cross_follow": {
+    "message": "同时在另一个平台关注"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "在 heatsync 关注时，若对方绑定了 kick 账号，也会在 kick 关注。需要登录 kick.com，否则排队等待"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "同时在 twitch 关注"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "在 heatsync 关注时，若对方绑定了 twitch 账号，也会在 twitch 关注。需要打开一个 twitch.tv 标签页，否则排队等待"
+  "mc_settings_cross_follow_desc": {
+    "message": "在 heatsync 关注时，若对方绑定了账号，也会在 kick 和 twitch 关注。kick 需要登录 kick.com，twitch 需要打开一个 twitch.tv 标签页，否则排队等待"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod 工具栏按钮"

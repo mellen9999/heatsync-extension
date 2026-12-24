@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "âm báo nhắc tên to cỡ nào. 0 = im lặng"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "theo dõi cả trên kick"
+  "mc_settings_cross_follow": {
+    "message": "theo dõi cả trên nền tảng kia"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "khi bạn theo dõi trên heatsync, cũng theo dõi trên kick nếu họ có tài khoản kick liên kết. cần đăng nhập kick.com; không thì xếp hàng chờ"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "theo dõi cả trên twitch"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "khi bạn theo dõi trên heatsync, cũng theo dõi trên twitch nếu họ có tài khoản twitch liên kết. cần mở một tab twitch.tv; không thì xếp hàng chờ"
+  "mc_settings_cross_follow_desc": {
+    "message": "khi bạn theo dõi trên heatsync, cũng theo dõi trên kick và twitch nếu họ có tài khoản liên kết. kick cần đăng nhập kick.com, twitch cần mở một tab twitch.tv; không thì xếp hàng chờ"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "nút thanh công cụ mod"

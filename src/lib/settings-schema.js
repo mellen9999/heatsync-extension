@@ -1617,21 +1617,20 @@ const SETTINGS = [
     category: 'notifs',
     section: 'cross-platform follow',
     sectionKey: 'lib_sec_cross_follow',
-    labelKey: 'mc_settings_cross_follow_kick',
-    tipKey: 'mc_settings_cross_follow_kick_desc',
-    control: 'pill',
+    label: 'also follow on kick',
+    merged: 'followBoth', // one switch over this key and crossFollowTwitch
   },
   {
+    // no row of its own: the follow row (MERGED_ROWS.followBoth) writes it with crossFollowKick
     key: 'crossFollowTwitch',
+    noRow: true,
     type: 'bool',
     default: true,
     scope: 'sync',
     category: 'notifs',
     section: 'cross-platform follow',
     sectionKey: 'lib_sec_cross_follow',
-    labelKey: 'mc_settings_cross_follow_twitch',
-    tipKey: 'mc_settings_cross_follow_twitch_desc',
-    control: 'pill',
+    label: 'also follow on twitch',
   },
 
   // ── mod / mod toolbar ─────────────────────────────────────────────────
@@ -2309,6 +2308,18 @@ const MERGED_ROWS = Object.freeze({
     read: (get) => (!get('timestamps') ? 'off' : get('timestampFormat') === '12h' ? '12h' : '24h'),
     write: (v) => (v === 'off' ? { timestamps: false } : { timestamps: true, timestampFormat: v }),
     isDefault: (get) => !get('timestamps'),
+  },
+  // on while either follow is on; a click sets both the same way
+  followBoth: {
+    type: 'bool',
+    default: true,
+    keys: ['crossFollowKick', 'crossFollowTwitch'],
+    labelKey: 'mc_settings_cross_follow',
+    tipKey: 'mc_settings_cross_follow_desc',
+    alias: 'cross follow kick twitch both',
+    read: (get) => get('crossFollowKick') === true || get('crossFollowTwitch') === true,
+    write: (v) => ({ crossFollowKick: v, crossFollowTwitch: v }),
+    isDefault: (get) => get('crossFollowKick') === true && get('crossFollowTwitch') === true,
   },
 })
 

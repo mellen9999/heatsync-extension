@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "मेंशन की आवाज़ कितनी तेज़ हो। 0 = मौन"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "kick पर भी फ़ॉलो करो"
+  "mc_settings_cross_follow": {
+    "message": "दूसरे प्लेटफ़ॉर्म पर भी फ़ॉलो करो"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "heatsync पर फ़ॉलो करो तो kick पर भी फ़ॉलो करो, अगर उनका kick अकाउंट लिंक है। kick.com लॉगिन चाहिए; वरना कतार में रहता है"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "twitch पर भी फ़ॉलो करो"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "heatsync पर फ़ॉलो करो तो twitch पर भी फ़ॉलो करो, अगर उनका twitch अकाउंट लिंक है। खुला twitch.tv टैब चाहिए; वरना कतार में रहता है"
+  "mc_settings_cross_follow_desc": {
+    "message": "heatsync पर फ़ॉलो करो तो kick और twitch पर भी फ़ॉलो करो, अगर उनका अकाउंट लिंक है। kick के लिए kick.com लॉगिन, twitch के लिए खुला twitch.tv टैब चाहिए; वरना कतार में रहता है"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod टूलबार बटन"

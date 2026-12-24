@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "멘션 소리의 크기. 0 = 무음"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "kick에서도 팔로우"
+  "mc_settings_cross_follow": {
+    "message": "다른 플랫폼에서도 팔로우"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "heatsync에서 팔로우하면 연결된 kick 계정이 있을 때 kick에서도 팔로우. kick.com 로그인이 필요해; 아니면 대기열에 들어가"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "twitch에서도 팔로우"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "heatsync에서 팔로우하면 연결된 twitch 계정이 있을 때 twitch에서도 팔로우. twitch.tv 탭이 열려 있어야 해; 아니면 대기열에 들어가"
+  "mc_settings_cross_follow_desc": {
+    "message": "heatsync에서 팔로우하면 연결된 계정이 있을 때 kick과 twitch에서도 팔로우. kick은 kick.com 로그인이, twitch는 twitch.tv 탭이 열려 있어야 해; 아니면 대기열에 들어가"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod 툴바 버튼"

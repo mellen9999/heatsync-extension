@@ -1176,17 +1176,11 @@
   "mc_settings_mention_volume_desc": {
     "message": "milyen hangos a megemlítés hangja. 0 = néma"
   },
-  "mc_settings_cross_follow_kick": {
-    "message": "kövesd kicken is"
+  "mc_settings_cross_follow": {
+    "message": "kövesd a másik platformon is"
   },
-  "mc_settings_cross_follow_kick_desc": {
-    "message": "ha a heatsync-en követsz, kövesd kicken is, ha van összekötött kick fiókja. kick.com bejelentkezés kell; különben sorba kerül"
-  },
-  "mc_settings_cross_follow_twitch": {
-    "message": "kövesd twitchen is"
-  },
-  "mc_settings_cross_follow_twitch_desc": {
-    "message": "ha a heatsync-en követsz, kövesd twitchen is, ha van összekötött twitch fiókja. nyitott twitch.tv lap kell; különben sorba kerül"
+  "mc_settings_cross_follow_desc": {
+    "message": "ha a heatsync-en követsz, kövesd kicken és twitchen is, ha van összekötött fiókja. kicknek kick.com bejelentkezés kell, twitchnek nyitott twitch.tv lap; különben sorba kerül"
   },
   "mc_settings_mod_toolbar_buttons": {
     "message": "mod eszköztár gombok"

@@ -6846,12 +6846,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "so other heatsync apps draw them and mark your name. only when signed out of heatsync. off: a line leaves exactly as typed"
   },
-  "mc_settings_spellcheck": {
-    "message": "spellcheck"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "underline misspelled words in the message box"
-  },
   "mc_set_clear_sent": {
     "message": "clear sent history"
   },

@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "เพื่อให้แอป heatsync อื่นวาดอีโมตและทำเครื่องหมายที่ชื่อคุณ เฉพาะเมื่อออกจากระบบ heatsync ปิด: ข้อความออกไปตรงตามที่พิมพ์"
   },
-  "mc_settings_spellcheck": {
-    "message": "ตรวจการสะกด"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "ขีดเส้นใต้คำที่สะกดผิดในช่องข้อความ"
-  },
   "mc_set_clear_sent": {
     "message": "ล้างประวัติที่ส่งแล้ว"
   },

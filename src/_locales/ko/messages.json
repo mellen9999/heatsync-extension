@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "다른 heatsync 앱이 이모트를 그리고 이름에 표시를 달 수 있도록. heatsync에서 로그아웃된 경우에만. 끄면 줄이 입력한 그대로 나감"
   },
-  "mc_settings_spellcheck": {
-    "message": "맞춤법 검사"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "메시지 입력창에서 철자가 틀린 단어에 밑줄 표시"
-  },
   "mc_set_clear_sent": {
     "message": "보낸 기록 지우기"
   },

@@ -6830,12 +6830,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "så andre heatsync-apps tegner dem og mærker dit navn. kun når du er logget ud af heatsync. fra: linjen sendes præcis som den er skrevet"
   },
-  "mc_settings_spellcheck": {
-    "message": "stavekontrol"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "understreger forkert stavede ord i beskedfeltet"
-  },
   "mc_set_clear_sent": {
     "message": "ryd sendt historik"
   },

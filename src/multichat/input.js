@@ -1245,7 +1245,7 @@ function rebuildInput() {
     div.id = 'hs-mc-input'
     div.contentEditable = 'true'
     div.setAttribute('data-placeholder', t('mc_input_send_message'))
-    div.spellcheck = hsSpellcheckOn()
+    div.spellcheck = false
     if (emoteBtn) bar.insertBefore(div, emoteBtn)
   } else {
     const input = document.createElement('input')
@@ -1253,7 +1253,7 @@ function rebuildInput() {
     input.id = 'hs-mc-input'
     input.placeholder = t('mc_input_send_message')
     input.autocomplete = 'off'
-    input.spellcheck = hsSpellcheckOn()
+    input.spellcheck = false
     if (emoteBtn) bar.insertBefore(input, emoteBtn)
   }
 
@@ -1280,8 +1280,8 @@ function createInputBar() {
   const iconBlackUrl = chrome.runtime.getURL('icon-48-black.png')
 
   const inputHtml = wysiwygEnabled
-    ? `<div id="hs-mc-input" contenteditable="true" data-placeholder="${t('mc_input_send_message')}" spellcheck="${hsSpellcheckOn()}"></div>`
-    : `<input type="text" id="hs-mc-input" placeholder="${t('mc_input_send_message')}" autocomplete="off" spellcheck="${hsSpellcheckOn()}">`
+    ? `<div id="hs-mc-input" contenteditable="true" data-placeholder="${t('mc_input_send_message')}" spellcheck="false"></div>`
+    : `<input type="text" id="hs-mc-input" placeholder="${t('mc_input_send_message')}" autocomplete="off" spellcheck="false">`
 
   bar.innerHTML = `
     <span id="hs-mc-send-strip" hidden></span>

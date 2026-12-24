@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "这样其他 heatsync 应用会画出它们并在你的名字上加标记。仅在退出 heatsync 时。关闭：消息按输入的原样发出"
   },
-  "mc_settings_spellcheck": {
-    "message": "拼写检查"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "在消息框里给拼错的词加下划线"
-  },
   "mc_set_clear_sent": {
     "message": "清除发送记录"
   },

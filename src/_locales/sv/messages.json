@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "så att andra heatsync-appar ritar dem och märker ditt namn. bara när du är utloggad från heatsync. av: raden skickas precis som den skrevs"
   },
-  "mc_settings_spellcheck": {
-    "message": "stavningskontroll"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "stryker under felstavade ord i meddelanderutan"
-  },
   "mc_set_clear_sent": {
     "message": "rensa skickad historik"
   },

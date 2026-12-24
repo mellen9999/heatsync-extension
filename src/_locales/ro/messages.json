@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "ca celelalte aplicații heatsync să le deseneze și să-ți marcheze numele. doar când ești deconectat de la heatsync. oprit: rândul pleacă exact cum a fost scris"
   },
-  "mc_settings_spellcheck": {
-    "message": "verificare ortografică"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "subliniază cuvintele scrise greșit în caseta de mesaj"
-  },
   "mc_set_clear_sent": {
     "message": "șterge istoricul trimiselor"
   },

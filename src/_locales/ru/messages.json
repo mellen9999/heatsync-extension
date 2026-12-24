@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "чтобы другие приложения heatsync рисовали их и отмечали твоё имя. только после выхода из heatsync. выкл: строка уходит ровно так, как набрана"
   },
-  "mc_settings_spellcheck": {
-    "message": "проверка орфографии"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "подчёркивает слова с ошибками в поле сообщения"
-  },
   "mc_set_clear_sent": {
     "message": "очистить историю отправленного"
   },

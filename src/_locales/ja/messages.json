@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "ほかの heatsync アプリがエモートを描き、名前に印を付けるため。heatsync からログアウト中のみ。オフ: 行は入力したとおりに送られる"
   },
-  "mc_settings_spellcheck": {
-    "message": "スペルチェック"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "メッセージ欄のつづりの誤りに下線を引く"
-  },
   "mc_set_clear_sent": {
     "message": "送信履歴を消去"
   },

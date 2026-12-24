@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "để các ứng dụng heatsync khác vẽ chúng và đánh dấu tên bạn. chỉ khi đã đăng xuất heatsync. tắt: dòng được gửi đúng như đã gõ"
   },
-  "mc_settings_spellcheck": {
-    "message": "kiểm tra chính tả"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "gạch chân từ sai chính tả trong ô tin nhắn"
-  },
   "mc_set_clear_sent": {
     "message": "xóa lịch sử đã gửi"
   },

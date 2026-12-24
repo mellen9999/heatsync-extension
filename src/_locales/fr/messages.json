@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "pour que les autres apps heatsync les dessinent et marquent ton nom. seulement quand tu es déconnecté de heatsync. désactivé : la ligne part exactement comme tapée"
   },
-  "mc_settings_spellcheck": {
-    "message": "correcteur orthographique"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "souligne les mots mal orthographiés dans la zone de message"
-  },
   "mc_set_clear_sent": {
     "message": "effacer l'historique des envois"
   },

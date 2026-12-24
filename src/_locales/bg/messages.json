@@ -6830,12 +6830,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "за да ги рисуват другите приложения на heatsync и да отбелязват името ти. само когато си излязъл от heatsync. изключено: редът излиза точно както е написан"
   },
-  "mc_settings_spellcheck": {
-    "message": "проверка на правописа"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "подчертава думите с грешки в полето за съобщение"
-  },
   "mc_set_clear_sent": {
     "message": "изчисти историята на изпратеното"
   },

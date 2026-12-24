@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "hogy a többi heatsync app kirajzolja őket és megjelölje a neved. csak ha ki vagy jelentkezve a heatsyncről. ki: a sor pontosan úgy megy ki, ahogy beírtad"
   },
-  "mc_settings_spellcheck": {
-    "message": "helyesírás-ellenőrzés"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "aláhúzza a hibásan írt szavakat az üzenetmezőben"
-  },
   "mc_set_clear_sent": {
     "message": "elküldött előzmények törlése"
   },

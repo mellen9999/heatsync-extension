@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "slik at andre heatsync-apper tegner dem og merker navnet ditt. bare når du er logget ut av heatsync. av: linjen sendes nøyaktig slik den ble skrevet"
   },
-  "mc_settings_spellcheck": {
-    "message": "stavekontroll"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "understreker feilstavede ord i meldingsfeltet"
-  },
   "mc_set_clear_sent": {
     "message": "tøm sendt-historikk"
   },

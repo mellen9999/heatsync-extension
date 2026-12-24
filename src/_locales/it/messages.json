@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "così le altre app heatsync le disegnano e segnano il tuo nome. solo quando sei disconnesso da heatsync. spento: la riga parte esattamente come scritta"
   },
-  "mc_settings_spellcheck": {
-    "message": "correttore ortografico"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "sottolinea le parole scritte male nella casella del messaggio"
-  },
   "mc_set_clear_sent": {
     "message": "cancella cronologia inviati"
   },

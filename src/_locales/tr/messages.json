@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "diğer heatsync uygulamaları onları çizsin ve adını işaretlesin diye. yalnızca heatsync oturumu kapalıyken. kapalı: satır tam yazıldığı gibi gider"
   },
-  "mc_settings_spellcheck": {
-    "message": "yazım denetimi"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "mesaj kutusunda yanlış yazılan kelimelerin altını çizer"
-  },
   "mc_set_clear_sent": {
     "message": "gönderilenler geçmişini temizle"
   },

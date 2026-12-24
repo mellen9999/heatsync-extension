@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "כדי שאפליקציות heatsync אחרות יציירו אותם ויסמנו את השם שלך. רק כשמנותקים מ-heatsync. כבוי: השורה יוצאת בדיוק כפי שהוקלדה"
   },
-  "mc_settings_spellcheck": {
-    "message": "בדיקת איות"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "מסמן בקו תחתון מילים עם שגיאות כתיב בתיבת ההודעה"
-  },
   "mc_set_clear_sent": {
     "message": "נקה היסטוריית שליחה"
   },

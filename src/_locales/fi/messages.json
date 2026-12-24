@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "jotta muut heatsync-sovellukset piirtävät ne ja merkitsevät nimesi. vain kun olet kirjautunut ulos heatsyncistä. pois: rivi lähtee täsmälleen kirjoitettuna"
   },
-  "mc_settings_spellcheck": {
-    "message": "oikoluku"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "alleviivaa väärin kirjoitetut sanat viestikentässä"
-  },
   "mc_set_clear_sent": {
     "message": "tyhjennä lähetetty historia"
   },

@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "supaya aplikasi heatsync lain melukisnya dan menanda nama anda. hanya apabila dilog keluar dari heatsync. mati: baris dihantar tepat seperti ditaip"
   },
-  "mc_settings_spellcheck": {
-    "message": "semakan ejaan"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "garis bawah perkataan yang salah eja dalam kotak mesej"
-  },
   "mc_set_clear_sent": {
     "message": "kosongkan sejarah dihantar"
   },

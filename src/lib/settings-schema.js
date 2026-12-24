@@ -996,23 +996,6 @@ const SETTINGS = [
     alias: 'privacy ticket hello signed out send tell',
   },
   {
-    // Default off, as the composer has always been. Read at build time of the composer and
-    // pushed live by the applier, so it takes effect without a reload.
-    key: 'hs_spellcheck',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'chat',
-    section: 'input',
-    sectionKey: 'btn_settings_input',
-    labelKey: 'mc_settings_spellcheck',
-    tipKey: 'mc_settings_spellcheck_desc',
-    control: 'pill',
-    alias: 'spell check squiggle typo red underline',
-    apply: 'spellcheck',
-    applyOnLoad: true,
-  },
-  {
     // Your own slash commands (`/gg` → `good game {1}`): name → text. Edited in its own block under
     // chat › input (user-commands-ui.js); the rules are the site's shared/user-commands.ts, which the reader
     // (user-commands.js) applies, so a damaged list expands nothing. This device only, like the site's: a list

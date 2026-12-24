@@ -232,30 +232,21 @@ export async function composerAndPickerCheck() {
     if ((await composerText()) !== '') fail('ArrowUp still recalled a message after "clear sent history" and a reload')
     ok('settings has "remember sent messages" (on) and "clear sent history" wipes the stored list for good')
 
-    // ── 2. spellcheck is a live setting ─────────────────────────────────────
+    // ── 2. spellcheck is always off (no setting: emote names never get a squiggle) ─────────
     const spell = (): Promise<boolean | null> =>
       p.evaluate(() => {
         const i = document.getElementById('hs-mc-input') as any
         return i ? !!i.spellcheck : null
       })
-    await p.evaluate(() => {
-      ;(document.getElementById('hs-mc-input') as any).__probe = 'same node'
-    })
-    if ((await spell()) !== false) fail('spellcheck should be OFF by default')
-    ok('spellcheck is off by default')
-    for (const want of [true, false]) {
-      await onExt(
-        // @ts-ignore — extension page
-        (v: boolean) => chrome.storage.local.set({ hs_spellcheck: v }),
-        want,
-      )
-      if (!(await until(p, async () => (await spell()) === want, 8000))) {
-        fail(`setting hs_spellcheck=${want} never reached the live composer (spellcheck is ${await spell()})`)
-      }
-    }
-    const sameNode = await p.evaluate(() => (document.getElementById('hs-mc-input') as any).__probe === 'same node')
-    if (!sameNode) fail('flipping spellcheck rebuilt the composer instead of updating it in place')
-    ok('flipping hs_spellcheck on then off reaches the live composer, same node, no reload')
+    if ((await spell()) !== false) fail('spellcheck should be OFF')
+    // a value an old build left in storage changes nothing
+    await onExt(
+      // @ts-ignore — extension page
+      () => chrome.storage.local.set({ hs_spellcheck: true }),
+    )
+    await p.waitForTimeout(800)
+    if ((await spell()) !== false) fail('a stored hs_spellcheck=true turned spellcheck on, and nothing should read it')
+    ok('spellcheck is off, and a stored old switch changes nothing')
 
     // ── 3. the autocomplete list is a combobox ──────────────────────────────
     await clearComposer()

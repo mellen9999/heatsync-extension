@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "agar aplikasi heatsync lain menggambarnya dan menandai namamu. hanya saat keluar dari heatsync. mati: baris terkirim persis seperti diketik"
   },
-  "mc_settings_spellcheck": {
-    "message": "pemeriksa ejaan"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "garis bawahi kata yang salah eja di kotak pesan"
-  },
   "mc_set_clear_sent": {
     "message": "hapus riwayat terkirim"
   },

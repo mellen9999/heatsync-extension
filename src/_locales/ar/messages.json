@@ -6830,12 +6830,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "لترسمها تطبيقات heatsync الأخرى وتضع علامة على اسمك. فقط عند تسجيل الخروج من heatsync. إيقاف: يخرج السطر كما كُتب تمامًا"
   },
-  "mc_settings_spellcheck": {
-    "message": "التدقيق الإملائي"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "ضع خطًا تحت الكلمات الخاطئة في مربع الرسالة"
-  },
   "mc_set_clear_sent": {
     "message": "مسح سجل الرسائل المرسلة"
   },

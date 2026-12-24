@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "para iguhit ng ibang heatsync app at markahan ang pangalan mo. kapag naka-sign out sa heatsync lang. naka-off: lalabas ang linya nang eksakto sa pagkaka-type"
   },
-  "mc_settings_spellcheck": {
-    "message": "spellcheck"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "inuunderline ang mga maling baybay na salita sa message box"
-  },
   "mc_set_clear_sent": {
     "message": "i-clear ang history ng naipadala"
   },

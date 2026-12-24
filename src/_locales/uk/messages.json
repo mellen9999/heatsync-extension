@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "щоб інші застосунки heatsync малювали їх і позначали твоє ім'я. лише після виходу з heatsync. вимк.: рядок іде точно так, як набрано"
   },
-  "mc_settings_spellcheck": {
-    "message": "перевірка правопису"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "підкреслює слова з помилками в полі повідомлення"
-  },
   "mc_set_clear_sent": {
     "message": "очистити історію надісланого"
   },

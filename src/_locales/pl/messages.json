@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "żeby inne aplikacje heatsync je rysowały i oznaczały twoją nazwę. tylko po wylogowaniu z heatsync. wyłączone: linia wychodzi dokładnie tak, jak została wpisana"
   },
-  "mc_settings_spellcheck": {
-    "message": "sprawdzanie pisowni"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "podkreśla błędnie napisane słowa w polu wiadomości"
-  },
   "mc_set_clear_sent": {
     "message": "wyczyść historię wysłanych"
   },

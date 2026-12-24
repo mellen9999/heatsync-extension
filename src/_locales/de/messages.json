@@ -6830,12 +6830,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "damit andere heatsync-apps sie zeichnen und deinen namen markieren. nur wenn du von heatsync abgemeldet bist. aus: die zeile geht genau so raus, wie sie getippt wurde"
   },
-  "mc_settings_spellcheck": {
-    "message": "rechtschreibprüfung"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "unterstreicht falsch geschriebene wörter im nachrichtenfeld"
-  },
   "mc_set_clear_sent": {
     "message": "gesendeten verlauf löschen"
   },

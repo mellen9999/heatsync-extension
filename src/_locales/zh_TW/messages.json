@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "這樣其他 heatsync 應用程式會畫出它們並在你的名字上加標記。僅在登出 heatsync 時。關閉：訊息按輸入的原樣送出"
   },
-  "mc_settings_spellcheck": {
-    "message": "拼字檢查"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "在訊息框裡替拼錯的字加底線"
-  },
   "mc_set_clear_sent": {
     "message": "清除傳送紀錄"
   },

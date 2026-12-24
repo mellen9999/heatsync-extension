@@ -511,7 +511,6 @@ const _RUNTIME_BRIDGE = {
 // skips work that only makes sense on an interactive change.
 const _APPLIERS = {
   rebuildInput: () => rebuildInput(),
-  spellcheck: (v) => hsApplySpellcheck(v),
   pageBg: (v) => hsApplyPageBg(v),
   theme: (v) => hsThemeApply(v),
   // turned on: the season's copies of every built room's names are asked for now
@@ -1168,7 +1167,7 @@ async function loadAllSettings() {
 
 // Per-device keys whose setting is gone (the sync-store ones go through RETIRED_UI_KEYS). Nothing reads them, so
 // the settings pass lets go of what an old build left in this device's storage.
-const ORPHAN_LOCAL_KEYS = ['viewer_show_weapon']
+const ORPHAN_LOCAL_KEYS = ['viewer_show_weapon', 'hs_spellcheck']
 
 // The settings pass retired keys (RETIRED_UI_KEYS). Runs after the boot seed
 // — the server's ui_state is written over local storage there, so anything

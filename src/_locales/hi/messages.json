@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "ताकि heatsync के बाकी ऐप उन्हें दिखाएँ और तुम्हारे नाम पर निशान लगाएँ। सिर्फ़ heatsync से साइन आउट होने पर। बंद: संदेश ठीक वैसा ही जाता है जैसा लिखा गया"
   },
-  "mc_settings_spellcheck": {
-    "message": "वर्तनी जाँच"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "संदेश बॉक्स में गलत वर्तनी वाले शब्दों के नीचे रेखा खींचता है"
-  },
   "mc_set_clear_sent": {
     "message": "भेजे गए का इतिहास साफ़ करो"
   },

@@ -299,7 +299,6 @@ declare const heldPick: typeof import('../../src/lib/emote-refs.js').heldPick
 declare const historyWentLiveEvent: typeof import('../../src/multichat/stream-line-ids.js').historyWentLiveEvent
 declare const hotRows: typeof import('../../src/multichat/hot-streams.js').hotRows
 declare const hsApplyPageBg: typeof import('../../src/multichat/page-bg.js').hsApplyPageBg
-declare const hsApplySpellcheck: typeof import('../../src/multichat/composer-attrs.js').hsApplySpellcheck
 declare const hsBadgeTitle: typeof import('../../src/multichat/badges.js').hsBadgeTitle
 declare const hsBgLuma: typeof import('../../src/multichat/page-bg.js').hsBgLuma
 declare const hsCardAccountAge: typeof import('../../src/lib/card-time.js').hsCardAccountAge
@@ -410,7 +409,6 @@ declare const hsSentHistoryRecord: typeof import('../../src/multichat/sent-histo
 declare const hsSentHistoryStep: typeof import('../../src/multichat/sent-history.js').hsSentHistoryStep
 declare const hsSetGifAnimated: typeof import('../../src/multichat/gifs.js').hsSetGifAnimated
 declare const hsSnapEmoteBox: typeof import('../../src/multichat/emotes.js').hsSnapEmoteBox
-declare const hsSpellcheckOn: typeof import('../../src/multichat/composer-attrs.js').hsSpellcheckOn
 declare const hsSwapRowEmotesForIdle: typeof import('../../src/multichat/emotes.js').hsSwapRowEmotesForIdle
 declare const hsTagTwitchSend: typeof import('../../src/multichat/hs-origins.js').hsTagTwitchSend
 declare const hsTieredEmotes: typeof import('../../src/content/native-emote-law.js').hsTieredEmotes

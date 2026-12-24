@@ -1,14 +1,12 @@
 // composer-attrs.js — what the composer carries that is not behaviour:
-// spellcheck, and the ARIA that makes its autocomplete readable by a screen reader.
+// the ARIA that makes its autocomplete readable by a screen reader.
 //
 // AUTOCAPITALIZE
 // Always off, on both shapes: the combobox identity below carries it, and initInput runs that for every rebuilt composer.
 //
 // SPELLCHECK
-// Off unless the person turns it on (hs_spellcheck), as the composer always was.
-// Both composer shapes (contenteditable div, plain input) take the same
-// property, and the setting applier pushes it onto the live node, so a flip
-// needs no reload and no rebuild.
+// Always off, on both composer shapes (contenteditable div, plain input), so emote names never get a squiggle.
+// There is no setting for it: the browser's own spellcheck is not asked here.
 //
 // ARIA — the WAI-ARIA 1.2 editable combobox with a list popup.
 // The composer IS the combobox: role=combobox, aria-autocomplete=list,
@@ -26,15 +24,6 @@ const HS_AC_LIST_LABELS = {
   'hs-mc-emoji-dropdown': 'mc_a11y_ac_emotes',
   'hs-mc-mention-dropdown': 'mc_a11y_ac_names',
   'hs-mc-slash-dropdown': 'mc_a11y_ac_commands',
-}
-
-function hsSpellcheckOn() {
-  return getSetting('hs_spellcheck') === true
-}
-
-function hsApplySpellcheck(on) {
-  const input = document.getElementById('hs-mc-input')
-  if (input) input.spellcheck = !!on
 }
 
 /** The composer's combobox identity. Idempotent: initInput runs for every rebuilt composer. */
@@ -113,12 +102,4 @@ function hsListboxHide(dd) {
   input.removeAttribute('aria-activedescendant')
 }
 
-export {
-  hsApplySpellcheck,
-  hsComposerCombobox,
-  hsListboxHide,
-  hsListboxReuse,
-  hsListboxSelect,
-  hsListboxSync,
-  hsSpellcheckOn,
-}
+export { hsComposerCombobox, hsListboxHide, hsListboxReuse, hsListboxSelect, hsListboxSync }

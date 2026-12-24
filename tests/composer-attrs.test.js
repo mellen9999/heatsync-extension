@@ -1,9 +1,7 @@
 /**
- * The composer's spellcheck switch and its autocomplete ARIA (composer-attrs.js).
+ * The composer's spellcheck and its autocomplete ARIA (composer-attrs.js).
  *
- * SPELLCHECK. Off by default (the composer always was), one registry setting
- * for both composer shapes, and flipping it reaches the LIVE node: no reload, no
- * rebuild, the same element.
+ * SPELLCHECK. Always off, on both composer shapes (an emote name never gets a squiggle). No setting.
  *
  * ARIA. The ":" "@" "/" lists are the WAI-ARIA editable combobox with a list
  * popup. These run the real helpers against a small stand-in DOM and pin the
@@ -80,47 +78,25 @@ beforeEach(() => {
 })
 
 const attrs = await import(`../src/multichat/composer-attrs.js?t=${Date.now()}`)
-const { hsApplySpellcheck, hsComposerCombobox, hsListboxHide, hsListboxReuse, hsListboxSelect, hsListboxSync } = attrs
-const { hsSpellcheckOn } = attrs
+const { hsComposerCombobox, hsListboxHide, hsListboxReuse, hsListboxSelect, hsListboxSync } = attrs
 
-describe('spellcheck setting', () => {
-  test('is a registry setting, off by default, applied live', () => {
-    const def = SETTINGS.find((d) => d.key === 'hs_spellcheck')
-    expect(def).toBeTruthy()
-    expect(def.type).toBe('bool')
-    expect(def.default).toBe(false)
-    expect(def.scope).toBe('local')
-    expect(def.apply).toBe('spellcheck')
-    expect(def.applyOnLoad).toBe(true)
-    expect(mainSource()).toMatch(/spellcheck: \(v\) => hsApplySpellcheck\(v\)/)
+describe('spellcheck', () => {
+  test('is not a setting: the key is gone from the registry, the applier and the composer module', () => {
+    expect(SETTINGS.some((d) => d.key === 'hs_spellcheck')).toBe(false)
+    expect(mainSource()).not.toMatch(/hsApplySpellcheck|spellcheck: \(v\)/)
+    expect(read('src/multichat/composer-attrs.js')).not.toMatch(/hs_spellcheck|hsSpellcheckOn|hsApplySpellcheck/)
   })
 
-  test('only an explicit true turns it on', () => {
-    expect(hsSpellcheckOn()).toBe(false)
-    settings.hs_spellcheck = 'yes'
-    expect(hsSpellcheckOn()).toBe(false)
-    settings.hs_spellcheck = true
-    expect(hsSpellcheckOn()).toBe(true)
+  test('an old device lets go of the stored switch', () => {
+    expect(mainSource()).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'hs_spellcheck'/)
   })
 
-  test('flipping it reaches the live composer, the same element, no rebuild', () => {
-    const input = el('hs-mc-input')
-    hsApplySpellcheck(true)
-    expect(input.spellcheck).toBe(true)
-    expect(nodes.get('hs-mc-input')).toBe(input)
-    hsApplySpellcheck(false)
-    expect(input.spellcheck).toBe(false)
-  })
-
-  test('no composer yet is not an error', () => {
-    expect(() => hsApplySpellcheck(true)).not.toThrow()
-  })
-
-  test('both composer shapes read the setting at creation, none hardcodes it', () => {
+  test('both composer shapes are built with spellcheck off, in code and in the template', () => {
     const src = read('src/multichat/input.js')
-    expect(src).not.toMatch(/spellcheck\s*=\s*false/)
-    expect(src).not.toMatch(/spellcheck="false"/)
-    expect((src.match(/hsSpellcheckOn\(\)/g) || []).length).toBeGreaterThanOrEqual(4)
+    expect(src).not.toMatch(/hsSpellcheckOn|getSetting\('hs_spellcheck'\)/)
+    expect((src.match(/\.spellcheck = false/g) || []).length).toBe(2)
+    expect((src.match(/spellcheck="false"/g) || []).length).toBe(2)
+    expect(src).not.toMatch(/spellcheck="true"|spellcheck = true/)
   })
 })
 

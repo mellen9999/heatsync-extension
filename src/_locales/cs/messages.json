@@ -6830,12 +6830,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "aby je ostatní aplikace heatsync vykreslily a označily tvé jméno. jen když jsi odhlášen z heatsync. vypnuto: řádek odejde přesně tak, jak byl napsán"
   },
-  "mc_settings_spellcheck": {
-    "message": "kontrola pravopisu"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "podtrhne chybně napsaná slova v poli zprávy"
-  },
   "mc_set_clear_sent": {
     "message": "smazat historii odeslaného"
   },

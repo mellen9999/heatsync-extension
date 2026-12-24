@@ -6816,12 +6816,6 @@
   "mc_settings_share_emotes_desc": {
     "message": "zodat andere heatsync-apps ze tekenen en je naam markeren. alleen als je bij heatsync bent uitgelogd. uit: de regel gaat precies zo weg als getypt"
   },
-  "mc_settings_spellcheck": {
-    "message": "spellingcontrole"
-  },
-  "mc_settings_spellcheck_desc": {
-    "message": "onderstreept verkeerd gespelde woorden in het berichtvak"
-  },
   "mc_set_clear_sent": {
     "message": "verzonden geschiedenis wissen"
   },

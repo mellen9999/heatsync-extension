@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 ani $2 l pe heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "permalink — click pentru a deschide, shift+click pentru a lipi în chat"
-  },
   "mc_kms_title": {
     "message": "unelte de moderare kick"
   },

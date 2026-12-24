@@ -12,7 +12,7 @@ const src = (f) =>
   f === 'main.js' ? mainSource() : readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')
 
 const USES = {
-  'main.js': ['mc_bits_n', 'mc_reply_blocked', 'mc_moment_permalink'],
+  'main.js': ['mc_bits_n', 'mc_reply_blocked'],
   'settings-ui.js': ['mc_set_reload'],
   'sound-ui.js': ['mc_set_snd_ping', 'mc_set_snd_blip', 'mc_set_snd_knock', 'mc_set_snd_chime'],
   'mentions.js': [

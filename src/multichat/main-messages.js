@@ -361,43 +361,15 @@ function buildMessageDiv(m, tabId) {
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
     const label = `<span style="color:${escapeHtml(m.inlineNotifColor || 'var(--hs-fg)')};font-size:13px;font-weight:700;margin-right:3px">[🔥]</span>`
-    // ¶ permalink → shareable SSR page (right-click copy-link works natively);
-    // the row click handler ignores anchors, mirrors the site's moment-card.
-    // Shift-click pastes the URL into the chat input instead — the in-chat
-    // visibility loop: non-users see a plain heatsync.org link, click =
-    // instant value, no wall. Never auto-sends; the user owns the enter key.
-    const perma =
-      m.momentId && /^\d+$/.test(m.momentId)
-        ? ` <a class="hs-mc-moment-perma" href="https://heatsync.org/moment/${encodeURIComponent(m.momentId)}" target="_blank" rel="noopener" title="${t('mc_moment_permalink')}">¶</a>`
-        : ''
-    div.innerHTML = `${tsSpan}${label}<span style="color:var(--hs-fg)">${escapeHtml(m.text || '')}</span>${perma}`
-    // Same deal as the inline DM row: clickable, contains an anchor (¶ perma),
-    // so it opts into the universal hover via the attribute, not role.
+    // no permalink (the site's row has none either): the row itself opens that chat
+    div.innerHTML = `${tsSpan}${label}<span style="color:var(--hs-fg)">${escapeHtml(m.text || '')}</span>`
+    // Same deal as the inline DM row: clickable, so it opts into the universal hover via the attribute, not role.
     div.dataset.hsClickable = ''
     div.style.cursor = 'pointer'
     const ch = m.momentChannel
     const plat = m.momentPlatform || 'twitch'
     div.title = t('mc_main_open_chat', [ch])
     div.addEventListener('click', (e) => {
-      const permaEl = e.target.closest?.('a.hs-mc-moment-perma')
-      if (permaEl && e.shiftKey) {
-        e.preventDefault()
-        const input = document.getElementById('hs-mc-input')
-        if (!input) return
-        const momentUrl = permaEl.getAttribute('href')
-        const cur = (typeof getInputText === 'function' ? getInputText() : input.value) || ''
-        const next = `${(cur.trim() ? `${cur.trimEnd()} ` : '') + momentUrl} `
-        if (typeof wysiwygEnabled !== 'undefined' && wysiwygEnabled && typeof restoreWysiwygText === 'function') {
-          restoreWysiwygText(input, next)
-        } else {
-          input.value = next
-        }
-        try {
-          input.focus()
-        } catch (_) {}
-        return
-      }
-      if (e.target.closest('a')) return
       // A spike row lands you in the CHAT ROOM, not the stream page: the
       // relevance filter (handleMomentSpike) only surfaces spikes for
       // channels in your tabs or the one you're watching, so a chat tab

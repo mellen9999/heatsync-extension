@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 năm $2 th trên heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "liên kết cố định — bấm để mở, giữ shift và bấm để dán vào chat"
-  },
   "mc_kms_title": {
     "message": "công cụ mod kick"
   },

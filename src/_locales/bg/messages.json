@@ -7110,9 +7110,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 г. $2 мес. в heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "постоянна връзка — клик за отваряне, shift-клик за поставяне в чата"
-  },
   "mc_kms_title": {
     "message": "модераторски инструменти за kick"
   },

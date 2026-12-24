@@ -7110,9 +7110,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 χρόνια $2 μ. στο heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "permalink — κλικ για άνοιγμα, shift-κλικ για επικόλληση στο chat"
-  },
   "mc_kms_title": {
     "message": "εργαλεία συντονιστή kick"
   },

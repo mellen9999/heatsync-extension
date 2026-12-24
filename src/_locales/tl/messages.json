@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 taon $2 buwan sa heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "permalink — i-click para buksan, shift-click para i-paste sa chat"
-  },
   "mc_kms_title": {
     "message": "mga tool ng mod sa kick"
   },

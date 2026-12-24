@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "heatsync plus $1年$2か月"
   },
-  "mc_moment_permalink": {
-    "message": "パーマリンク — クリックで開く、shift+クリックでチャットに貼り付け"
-  },
   "mc_kms_title": {
     "message": "kick モデレーションツール"
   },

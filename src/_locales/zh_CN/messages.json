@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "heatsync plus $1 年 $2 个月"
   },
-  "mc_moment_permalink": {
-    "message": "永久链接 — 点击打开，shift 点击粘贴到聊天"
-  },
   "mc_kms_title": {
     "message": "kick 管理工具"
   },

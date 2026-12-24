@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "heatsync plus tag $1 éve és $2 hónapja"
   },
-  "mc_moment_permalink": {
-    "message": "permalink — kattints a megnyitáshoz, shift+kattintás a chatbe illesztéshez"
-  },
   "mc_kms_title": {
     "message": "kick moderátoreszközök"
   },

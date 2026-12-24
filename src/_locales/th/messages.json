@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 ปี $2 ด. บน heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "ลิงก์ถาวร — คลิกเพื่อเปิด, shift+คลิกเพื่อวางในแชท"
-  },
   "mc_kms_title": {
     "message": "เครื่องมือม็อด kick"
   },

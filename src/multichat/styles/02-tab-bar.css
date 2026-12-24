@@ -508,8 +508,6 @@
     .hs-mc-feed-inline .hs-mc-user:hover {
       background: var(--hs-fg) !important; color: var(--hs-bg) !important; -webkit-text-fill-color: var(--hs-bg) !important;
     }
-    .hs-mc-moment-perma { color: var(--hs-border); margin-left: 4px; text-decoration: none; }
-    .hs-mc-moment-perma:hover { background: var(--hs-fg); color: var(--hs-bg); }
     /* a whisper or dm row: no bar, no outline (cyan text only); the words and the label cyan, no fill; a link in them white and underlined */
     .hs-mc-dm-inline .hs-whisper-word { color: var(--hs-reply); font-weight: 700; }
     /* its arrow: a big solid pointer, bold, in the same cyan; white on one you sent, as in the whispers tab */

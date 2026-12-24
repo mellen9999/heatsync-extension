@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 שנים ו-$2 ח׳ ב-heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "קישור קבוע — לחץ לפתיחה, shift+לחיצה להדבקה בצ'אט"
-  },
   "mc_kms_title": {
     "message": "כלי מודרציה של kick"
   },

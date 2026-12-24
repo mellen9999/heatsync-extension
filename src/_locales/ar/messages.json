@@ -7110,9 +7110,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 سنوات و$2 شهر على heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "رابط دائم — انقر للفتح، أو انقر مع shift للصق في الدردشة"
-  },
   "mc_kms_title": {
     "message": "أدوات مشرف kick"
   },

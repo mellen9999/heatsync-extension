@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "heatsync plus'ta $1 yıl $2 ay"
   },
-  "mc_moment_permalink": {
-    "message": "kalıcı bağlantı — açmak için tıkla, sohbete yapıştırmak için shift+tıkla"
-  },
   "mc_kms_title": {
     "message": "kick mod araçları"
   },

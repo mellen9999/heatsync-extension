@@ -7110,9 +7110,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 år $2 md. på heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "permalink — klik for at åbne, shift-klik for at indsætte i chatten"
-  },
   "mc_kms_title": {
     "message": "kick-modværktøjer"
   },

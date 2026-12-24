@@ -7110,9 +7110,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "na heatsync plus: $1 r. $2 měs."
   },
-  "mc_moment_permalink": {
-    "message": "trvalý odkaz — klik otevře, shift-klik vloží do chatu"
-  },
   "mc_kms_title": {
     "message": "moderátorské nástroje kick"
   },

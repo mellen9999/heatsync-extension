@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "heatsync plus $1년 $2개월"
   },
-  "mc_moment_permalink": {
-    "message": "고유 링크 — 클릭하면 열기, shift+클릭하면 채팅에 붙여넣기"
-  },
   "mc_kms_title": {
     "message": "kick 관리자 도구"
   },

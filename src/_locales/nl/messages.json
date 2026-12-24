@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 jaar $2 mnd op heatsync plus"
   },
-  "mc_moment_permalink": {
-    "message": "permalink — klik om te openen, shift-klik om in de chat te plakken"
-  },
   "mc_kms_title": {
     "message": "kick-modtools"
   },

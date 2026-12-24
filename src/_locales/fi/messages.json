@@ -7096,9 +7096,6 @@
   "mc_sub_badge_year_month_many": {
     "message": "$1 vuotta $2 kk heatsync plus -jäsenenä"
   },
-  "mc_moment_permalink": {
-    "message": "pysyvä linkki — klikkaa avataksesi, shift-klikkaa liittääksesi chattiin"
-  },
   "mc_kms_title": {
     "message": "kickin moderointityökalut"
   },

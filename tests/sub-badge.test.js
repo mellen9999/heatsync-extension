@@ -188,6 +188,37 @@ describe('the picture ships', () => {
   })
 })
 
+describe('wired into the overlay', () => {
+  const read = (f) => readFileSync(join(ROOT, f), 'utf8')
+  test('a plus answer that lands repaints the marks span; a restored row gets the same pass', () => {
+    expect(read('src/multichat/paints.js')).toContain(
+      "hsGuard('marks repaint', () => hsMarksRepaint(new Set(plusChanged)))",
+    )
+    expect(read('src/multichat/main-live.js')).toContain('hsMarksRepaint(new Set(plusUids))')
+  })
+  test('the cards draw the badge where they drew the +', () => {
+    for (const f of ['src/multichat/tooltips.js', 'src/multichat/profile-card.js'])
+      expect(read(f)).toContain("renderPlusBadge: typeof subBadgeHtml === 'function' ? subBadgeHtml : () => ''")
+  })
+  test('no flame, no +, anywhere a name is drawn', () => {
+    const files = [
+      'src/multichat/name-marks.js',
+      'src/multichat/name-marks-data.js',
+      'src/multichat/main-messages.js',
+      'src/multichat/cosmetics.js',
+      'src/multichat/badges.js',
+      'src/multichat/styles/08-message-rows.css',
+      'src/content/content.js',
+    ]
+    for (const f of files) {
+      const code = read(f)
+      expect(code, `${f} draws the flame`).not.toContain('hs-mark-flame')
+      expect(code, `${f} draws the + mark`).not.toMatch(/hs-plus-tenure|renderPlusTenureToken|buildPlusTenureToken/)
+    }
+    expect(read('src/_locales/en/messages.json')).not.toMatch(/mc_settings_flame_mark|mc_mark_user/)
+  })
+})
+
 describe('the words are in every locale', () => {
   const dir = join(ROOT, 'src', '_locales')
   for (const loc of ['en', 'de', 'ja', 'ar', 'ru', 'zh_TW', 'tl']) {

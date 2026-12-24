@@ -13,6 +13,7 @@
 - **a lapsed login on the follows feed says log in**, not that nobody you follow has posted.
 - **a whisper never draws some open channel's emote**: a plain "hey" stays text.
 - **tab on ":3" in the whispers tab stays ":3"**, never "<3".
+- **an emote you pick with tab in a whisper from a channel's chat box is saved to your emotes**, signed out too, so the whisper shows it.
 - **a whisper's words are cyan in the whispers tab too**, yours and theirs, and a link in them is white and underlined.
 - **a youtube send with no stream tab says why** it couldn't post (not linked, no permission, not live, chat off, paused for today, too fast).
 - **a sender's picked emote arrives ahead of its line**, on twitch and kick, so the line draws with it the first time.

@@ -790,16 +790,7 @@ const COPY_FILES = [
 ]
 
 // Assets (images, etc)
-// heatsync_logo_18/72.webp: the sub badge's picture (lib/sub-badge.js), the site's own logo files at 1x and hi-dpi
-const ASSETS = [
-  'icon-16.png',
-  'icon-48.png',
-  'icon-96.png',
-  'icon-128.png',
-  'icon-48-black.png',
-  'heatsync_logo_18.webp',
-  'heatsync_logo_72.webp',
-]
+const ASSETS = ['icon-16.png', 'icon-48.png', 'icon-96.png', 'icon-128.png', 'icon-48-black.png']
 
 // Strip ES module syntax from bundled files
 function stripExports(content) {

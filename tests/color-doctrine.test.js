@@ -382,13 +382,6 @@ describe('colour doctrine — 8 colours', () => {
       'src/lib/palette.js',
       [4, 'HS_PLAT_COLORS: platform marks and the name-colour default, plain data read by JS colour code'],
     ],
-    [
-      'src/lib/sub-badge.js',
-      [
-        5,
-        "the sub badge's four ring colours (the site's subBadgeRing, until its plus-tenure.js carries it) and its black tile: the badge must look the same on twitch's light chat, so no theme slot reaches it",
-      ],
-    ],
     ['src/lib/utils.js', [1, USER_COLOUR]],
     ['src/content/content.js', [9, USER_COLOUR]],
     ['src/lib/card-model.js', [1, 'the site card model, byte-synced']],

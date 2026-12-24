@@ -310,9 +310,7 @@
       "resources": [
         "icon-16.png",
         "icon-48.png",
-        "icon-48-black.png",
-        "heatsync_logo_18.webp",
-        "heatsync_logo_72.webp"
+        "icon-48-black.png"
       ],
       "matches": [
         "https://*.twitch.tv/*",

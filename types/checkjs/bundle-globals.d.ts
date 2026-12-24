@@ -146,6 +146,8 @@ declare const SPRITE_ON_CLASS: typeof import('../../src/lib/animated-texture.js'
 declare const SPRITE_RUN_CLASS: typeof import('../../src/lib/animated-texture.js').SPRITE_RUN_CLASS
 declare const STV_PAINT_IMG: typeof import('../../src/lib/stv-paint-css.js').STV_PAINT_IMG
 declare const SUBSYSTEMS_ALWAYS_ON: typeof import('../../src/lib/settings-schema.js').SUBSYSTEMS_ALWAYS_ON
+declare const SUB_BADGE_MOVING_FROM: typeof import('../../src/lib/sub-badge.js').SUB_BADGE_MOVING_FROM
+declare const SUB_BADGE_TIERS: typeof import('../../src/lib/sub-badge.js').SUB_BADGE_TIERS
 declare const SettingDef: typeof import('../../src/lib/settings-schema.js').SettingDef
 declare const SettingOption: typeof import('../../src/lib/settings-schema.js').SettingOption
 declare const TICKET_SPACE: typeof import('../../src/lib/emote-ticket.js').TICKET_SPACE
@@ -187,6 +189,7 @@ declare const buildHsBadgeToken: typeof import('../../src/multichat/badges.js').
 declare const buildLiveSearchMatcher: typeof import('../../src/multichat/live-search.js').buildLiveSearchMatcher
 declare const buildPlusTenureToken: typeof import('../../src/lib/plus-tenure.js').buildPlusTenureToken
 declare const buildSceneCss: typeof import('../../src/lib/scene-spec.js').buildSceneCss
+declare const buildSubBadge: typeof import('../../src/lib/sub-badge.js').buildSubBadge
 declare const canCompositeHsFills: typeof import('../../src/multichat/paints.js').canCompositeHsFills
 declare const canonPlatform: typeof import('../../src/lib/user-key.js').canonPlatform
 declare const canonicalFillSpec: typeof import('../../src/lib/paint-authoring.js').canonicalFillSpec
@@ -677,6 +680,10 @@ declare const stvPaintCss: typeof import('../../src/lib/stv-paint-css.js').stvPa
 declare const stvRgba: typeof import('../../src/lib/stv-paint-css.js').stvRgba
 declare const stvShadowList: typeof import('../../src/lib/stv-paint-css.js').stvShadowList
 declare const stvStillOf: typeof import('../../src/lib/stv-paint-css.js').stvStillOf
+declare const subBadgeHtml: typeof import('../../src/lib/sub-badge.js').subBadgeHtml
+declare const subBadgeTier: typeof import('../../src/lib/sub-badge.js').subBadgeTier
+declare const subBadgeTitle: typeof import('../../src/lib/sub-badge.js').subBadgeTitle
+declare const subBadgeUrl: typeof import('../../src/lib/sub-badge.js').subBadgeUrl
 declare const swallow: typeof import('../../src/lib/diag.js').swallow
 declare const sweepHsEmoteIdleRows: typeof import('../../src/multichat/emotes.js').sweepHsEmoteIdleRows
 declare const sweepHsPaintedNames: typeof import('../../src/multichat/paints.js').sweepHsPaintedNames

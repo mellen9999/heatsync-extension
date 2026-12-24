@@ -1,5 +1,23 @@
 # changelog
 
+## [1.7.225] — 2026-12-24
+
+### added
+- **heatsync chat in the browser's side panel** (chrome, edge) or sidebar (firefox): "chat in the sidebar" in the popup opens it.
+- **mod tools with no heatsync account**: chat modes, shield, shoutout, blocked terms and raid sign in to twitch from this browser, and each tool asks for its permission the first time.
+- **your emotes on this device keep undo, redo, history and named sets** with no account, in the picker and the overlay list.
+
+### fixed
+- **the follows feed never fills with hot posts**: an empty one says nobody you follow has posted yet, and signed out it shows the follows kept on this device with log in and import offered.
+- **sync twitch follows works signed out**: it reads the whole list, falls back to an open twitch tab when twitch refuses, and says the real reason when it can't.
+- **a lapsed login on the follows feed says log in**, not that nobody you follow has posted.
+- **a whisper never draws some open channel's emote**: a plain "hey" stays text.
+- **tab on ":3" in the whispers tab stays ":3"**, never "<3".
+- **a whisper's words are cyan in the whispers tab too**, yours and theirs, and a link in them is white and underlined.
+- **a youtube send with no stream tab says why** it couldn't post (not linked, no permission, not live, chat off, paused for today, too fast).
+- **a sender's picked emote arrives ahead of its line**, on twitch and kick, so the line draws with it the first time.
+- **a sign-out made on the site while the extension was off** forgets the account's emotes at the next start.
+
 ## [1.7.224] — 2026-12-23
 
 ### added

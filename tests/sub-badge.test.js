@@ -1,6 +1,6 @@
 /**
  * The heatsync sub badge (src/lib/sub-badge.js): the one mark an active plus member wears before their name.
- * Heatsync's logo tile, and the step they have reached picks the art (new, then 1 month ... 20 years; the steps
+ * Heatsync's logo tile, and the step they have reached picks the art (new, then 1 month ... 10 years; the steps
  * from 60 months move), the months in the hover words, one drawing for the overlay's markup and native chat's
  * element. Who is a member is the plus cache's call (plus_since, present only while entitled); months are
  * plusTenureMonths from the site's file, never made up here.
@@ -41,8 +41,8 @@ afterEach(() => {
 })
 
 describe('the steps', () => {
-  test("the table is the site's: twenty steps, new to 20 years, moving from 60 months", () => {
-    expect(SUB_BADGE_TIERS).toEqual([0, 1, 2, 3, 6, 9, 12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120, 144, 180, 240])
+  test("the table is the site's: seventeen steps, new to 10 years, moving from 60 months", () => {
+    expect(SUB_BADGE_TIERS).toEqual([0, 1, 2, 3, 6, 9, 12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120])
     expect(SUB_BADGE_MOVING_FROM).toBe(60)
   })
   test('subBadgeTier: the largest step the months cover', () => {
@@ -61,9 +61,9 @@ describe('the steps', () => {
       [35, 24],
       [59, 48],
       [60, 60],
-      [239, 180],
-      [240, 240],
-      [999, 240],
+      [119, 108],
+      [120, 120],
+      [999, 120],
     ]
     for (const [m, tier] of rows) expect(subBadgeTier(m), `${m} months`).toBe(tier)
     for (const step of SUB_BADGE_TIERS) expect(subBadgeTier(step), `step ${step}`).toBe(step)
@@ -78,7 +78,7 @@ describe('the picture addresses', () => {
   test("heatsync.org's badge art, the step zero-padded to three digits", () => {
     expect(subBadgeUrl(0, 18, 'png')).toBe(`${ART}/sub-000-18.png`)
     expect(subBadgeUrl(60, 36, 'webp')).toBe(`${ART}/sub-060-36.webp`)
-    expect(subBadgeUrl(240, 18, 'png')).toBe(`${ART}/sub-240-18.png`)
+    expect(subBadgeUrl(120, 18, 'png')).toBe(`${ART}/sub-120-18.png`)
   })
   test("the origin is the extension's one (CONFIG.API_URL), the art is not bundled", () => {
     globalThis.CONFIG = { API_URL: 'https://example.test' }
@@ -109,8 +109,8 @@ describe('the badge for an active member', () => {
     for (const [months, tier] of [
       [60, '060'],
       [100, '096'],
-      [240, '240'],
-      [999, '240'],
+      [120, '120'],
+      [999, '120'],
     ]) {
       const el = pic(months)
       const sources = el.querySelectorAll('source')
@@ -188,7 +188,7 @@ describe('no badge', () => {
 
 describe('the markup (the overlay) is the element (native chat)', () => {
   test('one drawing', () => {
-    for (const m of [0, 12, 60, 240]) {
+    for (const m of [0, 12, 60, 120]) {
       const s = since(m)
       expect(subBadgeHtml(s)).toBe(buildSubBadge(s).outerHTML)
     }

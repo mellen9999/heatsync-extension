@@ -1,6 +1,6 @@
 /**
  * sub-badge.js — the one mark a heatsync plus member wears before their name: a small tile of heatsync's logo
- * (the flame inside the globe) whose colours and motion are the step they have reached, new through twenty years.
+ * (the flame inside the globe) whose colours and motion are the step they have reached, new through ten years.
  *
  * Who wears it, and the months, are not decided here: `since` is `plus_since`, present only while the member is
  * entitled, and months come from plusTenureMonths (lib/plus-tenure.js, the site's file). This file only draws.
@@ -17,8 +17,8 @@
  * @module lib/sub-badge
  */
 
-/** The steps, in months: new, then 1 2 3 6 9 months, years 1 1.5 2 3 4 5 6 7 8 9 10 12 15 20. The site holds the same table. */
-export const SUB_BADGE_TIERS = [0, 1, 2, 3, 6, 9, 12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120, 144, 180, 240]
+/** The steps, in months: new, then 1 2 3 6 9 months, years 1 1.5 2 3 4 5 6 7 8 9 10 (the ultimate, the last). The site holds the same table. */
+export const SUB_BADGE_TIERS = [0, 1, 2, 3, 6, 9, 12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120]
 /** From this many months the step's art moves. */
 export const SUB_BADGE_MOVING_FROM = 60
 

@@ -301,7 +301,7 @@ const drawNative = new Function(
   ${SRC.slice(start, end + 4)}\nreturn replaceEmotesWithStacking`,
 )(
   doc,
-  { emoteModifiers: true },
+  {},
   /(\s+)/,
   /^[\p{Extended_Pictographic}\p{Emoji_Presentation}️‍]+$/u,
   EMOJI,

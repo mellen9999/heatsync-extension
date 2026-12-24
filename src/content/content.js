@@ -979,7 +979,7 @@
   }
 
   function applyInputModifierPreview(editor) {
-    if (!editor || !_uiPrefs.emoteModifiers) return
+    if (!editor) return
     const spans = editor.querySelectorAll(HS_INPUT_EMOTE_SELECTOR)
     for (const span of spans) {
       const img = span.querySelector('img')
@@ -1121,7 +1121,6 @@
     document,
     'input',
     (e) => {
-      if (!_uiPrefs.emoteModifiers) return
       if (e.target.closest?.(HS_INPUT_EDITOR_SELECTOR)) scheduleInputModifierPreview()
     },
     'input-modifier-preview',
@@ -1133,7 +1132,6 @@
     document,
     'keydown',
     (e) => {
-      if (!_uiPrefs.emoteModifiers) return
       if (e.key !== 'Backspace' && e.key !== 'Delete') return
       const editor = e.target.closest?.(HS_INPUT_EDITOR_SELECTOR)
       if (!editor) return
@@ -1182,7 +1180,6 @@
     document,
     'keyup',
     (e) => {
-      if (!_uiPrefs.emoteModifiers) return
       if (e.target.closest?.(HS_INPUT_EDITOR_SELECTOR)) scheduleInputModifierPreview()
     },
     'input-modifier-preview-keyup',
@@ -1190,7 +1187,6 @@
   // Also catch programmatic changes (Slate void inserts) via observer
   const _hsInputObserver = cleanup.trackObserver(new MutationObserver(scheduleInputModifierPreview))
   function attachInputModifierObserver() {
-    if (!_uiPrefs.emoteModifiers) return
     document.querySelectorAll(HS_INPUT_EDITOR_SELECTOR).forEach((ed) => {
       if (ed.dataset.hsInputModObserver) return
       ed.dataset.hsInputModObserver = '1'
@@ -1366,7 +1362,7 @@
       }
 
       // Predictions/polls chip from MAIN-world GQL interception
-      if (event.data?.type === 'heatsync-gql-data' && _uiPrefs.showPredictionsChip) {
+      if (event.data?.type === 'heatsync-gql-data') {
         const expected = window.HS?.getMainWorldNonce?.()
         if (!expected || event.data.nonce !== expected) return
         const op = String(event.data.operation || '')
@@ -1977,18 +1973,6 @@
     background-color: var(--brand-fill-red) !important;
   }
 
-  /* Show deleted/timeout messages (toggle .hs-show-cleared on <html>) */
-  .hs-show-cleared .chat-line__message--deleted,
-  .hs-show-cleared [class*="chat-line__message"][class*="deleted"],
-  .hs-show-cleared .chat-line__message--moderated {
-    display: block !important;
-    opacity: 0.55 !important;
-  }
-  .hs-show-cleared .chat-line__message--deleted *,
-  .hs-show-cleared [class*="chat-line__message"][class*="deleted"] * {
-    text-decoration: line-through !important;
-  }
-
   /* Per-user color override (right-click username → set color) */
   .hs-user-colored {
     color: var(--hs-user-color, inherit) !important;
@@ -2407,10 +2391,6 @@
 
   // Cached UI prefs for runtime feature gating (default-on except where noted)
   const _uiPrefs = {
-    emoteModifiers: true,
-    userColors: true,
-    showClearedMessages: false,
-    showPredictionsChip: true,
     anonChat: false,
     personalEmotes: true,
   }
@@ -2423,75 +2403,50 @@
   const CHAT_COLUMN = ':is(.stream-chat, [class*="chat-shell"], [class*="chat-room"])'
   const inChatColumn = (sel) => `${CHAT_COLUMN} ${sel}:not(.chat-line__message, .chat-line__message *)`
 
-  /** the css rules that hide twitch's own chat-column clutter, one or more per switch that is on */
-  function nativeHideRules(settings) {
+  /** the css rules that hide twitch's own chat-column clutter. These elements live inside chat-room__content, which
+   *  the overlay hides entirely, so each is hidden always: it also guards them through the cold-boot / SPA-nav flash
+   *  before hs-native-hidden engages. No setting turns one back on. */
+  function nativeHideRules() {
     const rules = []
 
-    // ─── anti-features pack — Twitch UI noise toggles ─────────────────────────
-    // Each toggle adds one or more selectors to the hide rules block. Pure CSS,
-    // no JS observer — Twitch DOM regenerates and our display:none re-matches.
+    // ─── twitch UI noise ──────────────────────────────────────────────────────
+    // Pure CSS, no JS observer — Twitch DOM regenerates and our display:none re-matches.
     // Selectors target both data-a-target attrs (stable) and class substrings.
-    if (settings.hideChannelPoints) {
-      rules.push('[data-test-selector="community-points-summary"] { display: none !important; }')
-      rules.push('.community-points-summary { display: none !important; }')
-      rules.push(`${inChatColumn('button[aria-label*="Channel Points"i]')} { display: none !important; }`)
-    }
-    if (settings.hideHypeTrain) {
-      rules.push(
-        '[class*="hype-train-banner"], [class*="hype-train-rewards"], [class*="hype-train-progress"] { display: none !important; }',
-      )
-    }
-    if (settings.hideHypeChat) {
-      rules.push(
-        `[data-a-target="hype-chat-button"], ${inChatColumn('[aria-label*="Hype Chat"i]')} { display: none !important; }`,
-      )
-    }
-    if (settings.hidePinnedHypeChats) {
-      rules.push('[class*="pinned-paid-chat"], [class*="paid-pinned-chat"] { display: none !important; }')
-    }
-    if (settings.hideCharity) {
-      rules.push(
-        '[data-test-selector*="charity"i], [class*="charity-callout"], [class*="charity-banner"] { display: none !important; }',
-      )
-    }
-    if (settings.hideDrops) {
-      rules.push(
-        `[data-test-selector*="drops"i], [class*="drops-callout"], [class*="drops-banner"], ${inChatColumn('[aria-label*="Drops"i]')} { display: none !important; }`,
-      )
-    }
-    if (settings.hidePolls) {
-      rules.push(
-        '[data-test-selector*="poll"i]:not([data-test-selector*="settings"i]), [class*="poll-banner"], [class*="active-poll"] { display: none !important; }',
-      )
-    }
-    if (settings.hidePredictions) {
-      rules.push(
-        `[data-test-selector*="prediction"i], [class*="prediction-banner"], [class*="active-prediction"], ${inChatColumn('[aria-label*="Prediction"i]')} { display: none !important; }`,
-      )
-    }
-    if (settings.hideGiftBanner) {
-      rules.push(
-        '[class*="gift-sub-banner"], [class*="mass-gift-sub"], [class*="community-gift"] { display: none !important; }',
-      )
-    }
-    if (settings.hideCommunityHighlights) {
-      rules.push(
-        '.community-highlight-stack__top, .community-highlight-stack__backlog, [class*="community-highlight"] { display: none !important; }',
-      )
-    }
-    if (settings.hideSharedChatBanner) {
-      rules.push('[class*="shared-chat-banner"], [data-test-selector*="shared-chat"i] { display: none !important; }')
-    }
-    if (settings.hideCombos) {
-      rules.push(
-        '[data-a-target="combo-button"], [class*="combo-button"], [class*="combos-bar"] { display: none !important; }',
-      )
-    }
-    if (settings.hideBitsBtns) {
-      rules.push(
-        '[data-a-target="bits-button"], button[aria-label^="Cheer with Bits"i], button[aria-label^="Get Bits"i] { display: none !important; }',
-      )
-    }
+    rules.push('[data-test-selector="community-points-summary"] { display: none !important; }')
+    rules.push('.community-points-summary { display: none !important; }')
+    rules.push(`${inChatColumn('button[aria-label*="Channel Points"i]')} { display: none !important; }`)
+    rules.push(
+      '[class*="hype-train-banner"], [class*="hype-train-rewards"], [class*="hype-train-progress"] { display: none !important; }',
+    )
+    rules.push(
+      `[data-a-target="hype-chat-button"], ${inChatColumn('[aria-label*="Hype Chat"i]')} { display: none !important; }`,
+    )
+    rules.push('[class*="pinned-paid-chat"], [class*="paid-pinned-chat"] { display: none !important; }')
+    rules.push(
+      '[data-test-selector*="charity"i], [class*="charity-callout"], [class*="charity-banner"] { display: none !important; }',
+    )
+    rules.push(
+      `[data-test-selector*="drops"i], [class*="drops-callout"], [class*="drops-banner"], ${inChatColumn('[aria-label*="Drops"i]')} { display: none !important; }`,
+    )
+    rules.push(
+      '[data-test-selector*="poll"i]:not([data-test-selector*="settings"i]), [class*="poll-banner"], [class*="active-poll"] { display: none !important; }',
+    )
+    rules.push(
+      `[data-test-selector*="prediction"i], [class*="prediction-banner"], [class*="active-prediction"], ${inChatColumn('[aria-label*="Prediction"i]')} { display: none !important; }`,
+    )
+    rules.push(
+      '[class*="gift-sub-banner"], [class*="mass-gift-sub"], [class*="community-gift"] { display: none !important; }',
+    )
+    rules.push(
+      '.community-highlight-stack__top, .community-highlight-stack__backlog, [class*="community-highlight"] { display: none !important; }',
+    )
+    rules.push('[class*="shared-chat-banner"], [data-test-selector*="shared-chat"i] { display: none !important; }')
+    rules.push(
+      '[data-a-target="combo-button"], [class*="combo-button"], [class*="combos-bar"] { display: none !important; }',
+    )
+    rules.push(
+      '[data-a-target="bits-button"], button[aria-label^="Cheer with Bits"i], button[aria-label^="Get Bits"i] { display: none !important; }',
+    )
 
     return rules
   }
@@ -2507,30 +2462,6 @@
     }
     // the 7tv personal-emotes switch: off drops the held personal sets, on asks for them again
     if (_uiPrefs.personalEmotes !== wasPersonal) setPersonalEmotes(_uiPrefs.personalEmotes)
-    // These native chat-column elements live inside chat-room__content, which the
-    // overlay hides entirely — so their per-element toggles were dead UI clutter and
-    // were removed from the settings schema. Force-hide them unconditionally: this
-    // still guards each element during the brief cold-boot / SPA-nav flash before
-    // hs-native-hidden engages, at zero settings-UI cost.
-    for (const k of [
-      'hideChannelPoints',
-      'hideHypeTrain',
-      'hideHypeChat',
-      'hidePinnedHypeChats',
-      'hideCombos',
-      'hideBitsBtns',
-      'hideCharity',
-      'hideDrops',
-      'hidePolls',
-      'hidePredictions',
-      'hideGiftBanner',
-      'hideCommunityHighlights',
-      'hideSharedChatBanner',
-    ]) {
-      settings[k] = true
-    }
-    // Toggle deleted-message visibility CSS
-    document.documentElement.classList.toggle('hs-show-cleared', !!_uiPrefs.showClearedMessages)
     // Anon-mode flag — read by typing/presence interceptors
     document.documentElement.classList.toggle('hs-anon-chat', !!_uiPrefs.anonChat)
 
@@ -2544,7 +2475,7 @@
     document.getElementById('heatsync-hide-header')?.remove()
 
     // Build CSS for enabled settings
-    const rules = nativeHideRules(settings)
+    const rules = nativeHideRules()
 
     // The native chat header is always hidden (popout: the bar is useless; normal:
     // the collapse arrow is a separate element and survives).
@@ -5567,7 +5498,7 @@
 
     // A modifier word beside the platform's own emote sits alone in its text run: the
     // message is read once more as one line, and what is left binds by the same rule.
-    if (_uiPrefs.emoteModifiers) applyModifiersAcrossMessage(messageElement)
+    applyModifiersAcrossMessage(messageElement)
 
     // Color all @username mentions (Chatterino-style) - AFTER emote replacement
     // so replaceChildren() doesn't wipe out the colored spans
@@ -6049,7 +5980,7 @@
     // This loop reached back first and swallowed the word when nothing took it:
     // `Kappa w! Keepo` widened Kappa here and Keepo in the overlay.
     const binds =
-      _uiPrefs.emoteModifiers && (text.includes('!') || text.includes('ffz'))
+      text.includes('!') || text.includes('ffz')
         ? hsModBind(words, (k, ahead) => !!emoteOf(words[k].trim()) || (!ahead && emojiOf(words[k].trim())))
         : null
     // word index of an emote → what its words add up to
@@ -7323,7 +7254,6 @@
     document.addEventListener(
       'contextmenu',
       (e) => {
-        if (!_uiPrefs.userColors) return
         // Multichat panel messages own their own right-click menu (mute/whisper/
         // copy/profile). Don't hijack panel usernames for the color picker.
         if (e.target.closest('.hs-mc-msg')) return

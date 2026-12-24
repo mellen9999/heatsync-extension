@@ -26,3 +26,39 @@ describe('weapons switch (viewer_show_weapon)', () => {
     expect(fn).toContain('browser.storage.local.remove(ORPHAN_LOCAL_KEYS)')
   })
 })
+
+describe('native twitch page flags content.js used to read', () => {
+  const content = strings(src('src/content/content.js'))
+  test('the four flags no screen could set are plain code now', () => {
+    expect(content).not.toMatch(/_uiPrefs\.(emoteModifiers|userColors|showClearedMessages|showPredictionsChip)/)
+    expect(content).not.toMatch(/hs-show-cleared/)
+    const prefs = content.slice(content.indexOf('const _uiPrefs = {'), content.indexOf('const CHAT_COLUMN'))
+    expect(prefs).not.toMatch(/emoteModifiers|userColors|showClearedMessages|showPredictionsChip/)
+  })
+  test('the thirteen forced hide* flags are gone, their rules are written out unconditionally', () => {
+    expect(content).not.toMatch(
+      /\bhide(ChannelPoints|HypeTrain|HypeChat|PinnedHypeChats|Charity|Drops|Polls|Predictions|GiftBanner|CommunityHighlights|SharedChatBanner|Combos|BitsBtns)\b/,
+    )
+    expect(content).not.toMatch(/nativeHideRules\(settings\)|settings\.hide/)
+    const from = content.indexOf("  const CHAT_COLUMN = '")
+    const to = content.indexOf('  function applyUiSettings(settings) {')
+    const { rules } = new Function(`${content.slice(from, to)}\nreturn { rules: nativeHideRules() }`)()
+    const css = rules.join('\n')
+    for (const sel of [
+      'community-points-summary',
+      'hype-train-banner',
+      'hype-chat-button',
+      'pinned-paid-chat',
+      'charity',
+      'drops',
+      'poll-banner',
+      'prediction-banner',
+      'gift-sub-banner',
+      'community-highlight',
+      'shared-chat-banner',
+      'combo-button',
+      'bits-button',
+    ])
+      expect(css, sel).toContain(sel)
+  })
+})

@@ -47,7 +47,7 @@ function page(stored = {}) {
     const updateEmoteBridge = () => {}
     const { emoteInventory, channelEmotes, globalEmotes } = state
     const HS_WS_SPLIT = /(\\s+)/
-    const _uiPrefs = { emoteModifiers: false }
+    const _uiPrefs = {}
     const UNICODE_EMOJI_RE = /^$/
     const log = () => {}
     const isZeroWidthEmote = () => false

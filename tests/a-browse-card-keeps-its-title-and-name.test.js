@@ -22,7 +22,7 @@ const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.
 const from = SRC.indexOf("  const CHAT_COLUMN = '")
 const to = SRC.indexOf('  function applyUiSettings(settings) {')
 const { rules, CHAT_COLUMN } = new Function(
-  `${SRC.slice(from, to)}\nreturn { rules: nativeHideRules(new Proxy({}, { get: () => true })), CHAT_COLUMN }`,
+  `${SRC.slice(from, to)}\nreturn { rules: nativeHideRules(), CHAT_COLUMN }`,
 )()
 
 /** a selector list split on its own commas, not the ones inside :is() or :not() */

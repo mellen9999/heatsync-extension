@@ -26,7 +26,7 @@ if (start === -1 || end === -1) throw new Error('replaceEmotesWithStacking carve
 
 const win = new Window()
 const doc = win.document
-const prefs = { emoteModifiers: true }
+const prefs = {}
 const EMOJI = new Map([['smile', { emoji: '😀' }]])
 // an emote as a span that says what it was drawn with (the real builder needs the page)
 const emoteEl = (emote, isOverlay, modifiers, hue) => {
@@ -157,13 +157,5 @@ describe('what this row used to do', () => {
     expect(row('😀 ffzX', ROOM)).toEqual({ emotes: [], emoji: ['😀:changed'], text: [] })
     expect(row(':smile: w!', ROOM)).toEqual({ emotes: [], emoji: ['😀:changed'], text: [] })
     expect(row('ffzX 😀', ROOM)).toEqual({ emotes: [], emoji: ['😀:'], text: ['ffzX'] })
-  })
-  test('with modifiers switched off every word is a word', () => {
-    prefs.emoteModifiers = false
-    try {
-      expect(row('Kappa w!', ROOM)).toEqual({ emotes: [{ name: 'Kappa', fx: '' }], emoji: [], text: ['w!'] })
-    } finally {
-      prefs.emoteModifiers = true
-    }
   })
 })

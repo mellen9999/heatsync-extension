@@ -96,7 +96,7 @@ const draw = () =>
   ${ZW}\n${SRC.slice(RS, RE + 4)}\nreturn replaceEmotesWithStacking`,
   )(
     doc,
-    { emoteModifiers: true },
+    {},
     /(\s+)/,
     /^$/,
     new Map(),

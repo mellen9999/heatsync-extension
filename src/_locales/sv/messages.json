@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "sänder du? döljer orden i viskningar och dm, länkförhandsvisningar och bilder, text i aviseringar och ljud. bara den här webbläsaren, synkas aldrig"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "behåll ljud i streamerläge"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "av: streamerläge tystar alla chattljud"
-  },
   "mc_feed_report": {
     "message": "anmäl"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "döljer personer som många tittare har mutat i den kanalen. bara kanalens namn skickas till heatsync.org, aldrig din inloggning"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "mutad av minst"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "hur många tittare som måste ha mutat någon innan personen döljs. lägre döljer fler"
   },
   "mc_settings_ext_images": {
     "message": "bilder från länkar"

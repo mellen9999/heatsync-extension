@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "yayında mısın? fısıltı ve dm sözlerini, bağlantı önizlemelerini ve resimleri, bildirim metnini ve sesleri gizler. yalnızca bu tarayıcı, asla eşitlenmez"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "yayıncı modunda sesleri koru"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "kapalı: yayıncı modu tüm sohbet seslerini kapatır"
-  },
   "mc_feed_report": {
     "message": "şikayet et"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "o kanalda çok sayıda izleyicinin sustuğu kişileri gizler. heatsync.org’a yalnızca kanalın adı gider, girişin asla"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "en az şu kadar kişi susturdu"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "birini gizlemeden önce kaç izleyicinin susturmuş olması gerektiği. düşük sayı daha çok kişiyi gizler"
   },
   "mc_settings_ext_images": {
     "message": "bağlantılardan görseller"

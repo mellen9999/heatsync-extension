@@ -7870,12 +7870,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "vysíláš? skryje text šepotů a zpráv, náhledy odkazů a obrázky, text oznámení a zvuky. jen tento prohlížeč, nesynchronizuje se"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "ponechat zvuky ve streamer režimu"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "vypnuto: streamer režim ztlumí všechny zvuky chatu"
-  },
   "mc_feed_report": {
     "message": "nahlásit"
   },
@@ -8564,12 +8558,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "skryje lidi, které v tom kanálu ztlumilo hodně diváků. na heatsync.org se posílá jen název kanálu, nikdy tvoje přihlášení"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "ztlumeno alespoň"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "kolik diváků musí někoho ztlumit, než se skryje. nižší číslo skryje víc lidí"
   },
   "mc_settings_ext_images": {
     "message": "obrázky z odkazů"

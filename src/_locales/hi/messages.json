@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "लाइव हैं? व्हिस्पर और डीएम के शब्द, लिंक प्रीव्यू और तस्वीरें, पॉपअप का टेक्स्ट और आवाज़ें छिपाता है। सिर्फ़ यह ब्राउज़र, कभी सिंक नहीं होता"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "स्ट्रीमर मोड में आवाज़ें रखें"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "बंद: स्ट्रीमर मोड चैट की सभी आवाज़ें म्यूट कर देता है"
-  },
   "mc_feed_report": {
     "message": "रिपोर्ट"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "उस चैनल में जिन्हें कई दर्शकों ने म्यूट किया है, उन्हें छिपाता है। heatsync.org को सिर्फ़ चैनल का नाम भेजा जाता है, आपका लॉगिन कभी नहीं"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "कम से कम इतनों ने म्यूट किया"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "किसी को छिपाने से पहले कितने दर्शकों ने उसे म्यूट किया होना चाहिए। कम संख्या से ज़्यादा लोग छिपते हैं"
   },
   "mc_settings_ext_images": {
     "message": "लिंक की तस्वीरें"

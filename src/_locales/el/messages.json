@@ -7870,12 +7870,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "κάνεις stream; κρύβει τα λόγια από ψιθύρους και dm, προεπισκοπήσεις συνδέσμων και εικόνες, κείμενο ειδοποιήσεων και ήχους. μόνο αυτό το πρόγραμμα περιήγησης, δεν συγχρονίζεται"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "διατήρηση ήχων σε λειτουργία streamer"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "off: η λειτουργία streamer σιγάζει όλους τους ήχους του chat"
-  },
   "mc_feed_report": {
     "message": "αναφορά"
   },
@@ -8564,12 +8558,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "κρύβει άτομα που πολλοί θεατές έχουν σιγήσει σε αυτό το κανάλι. στο heatsync.org στέλνεται μόνο το όνομα του καναλιού, ποτέ η σύνδεσή σου"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "σιγασμένος από τουλάχιστον"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "πόσοι θεατές πρέπει να έχουν σιγήσει κάποιον πριν κρυφτεί. χαμηλότερο κρύβει περισσότερα άτομα"
   },
   "mc_settings_ext_images": {
     "message": "εικόνες από συνδέσμους"

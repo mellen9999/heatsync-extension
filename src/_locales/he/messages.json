@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "בשידור? מסתיר מילים מלחישות והודעות פרטיות, תצוגות מקדימות של קישורים ותמונות, טקסט התראות וצלילים. הדפדפן הזה בלבד, לא מסתנכרן"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "השאר צלילים במצב סטרימר"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "כבוי: מצב סטרימר משתיק את כל צלילי הצ'אט"
-  },
   "mc_feed_report": {
     "message": "דווח"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "מסתיר אנשים שצופים רבים השתיקו באותו ערוץ. רק שם הערוץ נשלח אל heatsync.org, לעולם לא ההתחברות שלך"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "הושתק על ידי לפחות"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "כמה צופים צריכים להשתיק מישהו לפני שהוא מוסתר. מספר נמוך יותר מסתיר יותר אנשים"
   },
   "mc_settings_ext_images": {
     "message": "תמונות מקישורים"

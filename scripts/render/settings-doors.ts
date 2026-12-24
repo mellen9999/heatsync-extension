@@ -10,7 +10,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok } from './lib'
  *  1. privacy › two plain lines that say where your data is: erase your chat lines (heatsync.org/erase,
  *     no account) and export or delete your account (heatsync.org/settings). Links, new tab, no opener,
  *     found by search, and present in the basic view too (no privacy switch needs to be showing)
- *  2. community mutes: off, found by search ("crowd"); its count row shows only while it is on
+ *  2. community mutes: off, found by search ("crowd"); no count row (the count is a fixed 25)
  *  3. images from links: three buttons, off / trusted hosts / all links, all links chosen to start,
  *     found by search ("strangers"); it hides with the inline media switch
  */
@@ -143,13 +143,8 @@ export async function settingsDoorsCheck() {
     ok('search "crowd" finds community mutes, off')
     await p.click('[data-set-row="hs_community_mutes"] .hs-mc-toggle-pill')
     await search('muted by at least')
-    await p.waitForSelector('[data-set-row="hs_community_mute_threshold"]', { timeout: 10_000 })
-    const range = await p.evaluate(() => {
-      const r = document.querySelector('[data-set-row="hs_community_mute_threshold"] input[type="range"]') as HTMLInputElement
-      return { min: r.min, max: r.max, value: r.value }
-    })
-    if (range.min !== '2' || range.max !== '500' || range.value !== '25') fail(`the count slider is ${JSON.stringify(range)}`)
-    ok('with community mutes on, the count row shows: 2 to 500, 25 to start')
+    if (await p.$('[data-set-row="hs_community_mute_threshold"]')) fail('the community mutes count row is gone')
+    ok('no count row: the count is a fixed 25')
 
     // ── 3. images from links ─────────────────────────────────────────────────
     await search('strangers')

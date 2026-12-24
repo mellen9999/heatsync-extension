@@ -1,8 +1,8 @@
 // Streamer mode: "my browser is on stream, nothing private shows". The one place that decides;
 // every surface asks it (the site's client/utils/streamer.js, the desktop's app/streamer.rs).
 // Held while on: whisper and dm words (who and when stay), link and picture previews, popup
-// body text, and sounds unless hs_streamer_sounds. This browser only: both settings are
-// scope:'local', never synced, never in a vectors file. Holding changes what is drawn or
+// body text, and sounds. This browser only: the switch is scope:'local', never synced, never in a
+// vectors file. Holding changes what is drawn or
 // sounded, never what is kept: rows, the mentions list and unread counts stay complete.
 
 // "show" was pressed: words stay on screen until the mode goes off and on again
@@ -24,7 +24,7 @@ function streamerHidesWords() {
   return streamerOn() && !streamerShown
 }
 function streamerSoundMuted() {
-  return streamerOn() && getSetting('hs_streamer_sounds') !== true
+  return streamerOn()
 }
 /** a popup's body text: nothing while on (its title says who and where) */
 function streamerPopupBody(body) {
@@ -87,21 +87,20 @@ function streamerLost() {
   streamerUnknown = true
 }
 
-/** a good read of the two keys: absent is a real "off" (a read that answered), only a failure is unknown */
+/** a good read of the switch: absent is a real "off" (a read that answered), only a failure is unknown */
 function streamerLearn(got) {
   _settingsCache.hs_streamer_mode = got?.hs_streamer_mode === true
-  _settingsCache.hs_streamer_sounds = got?.hs_streamer_sounds === true
   streamerSet()
 }
 
-/** read the two keys again, a few times with a growing wait; the storage listener below is the last way out */
+/** read the switch again, a few times with a growing wait; the storage listener below is the last way out */
 async function streamerRetry() {
   for (const ms of STREAMER_RETRY_MS) {
     if (!streamerUnknown) return
     await new Promise((r) => cleanup.setTimeout(() => r(undefined), ms))
     if (!streamerUnknown) return
     try {
-      streamerLearn(await browser.storage.local.get(['hs_streamer_mode', 'hs_streamer_sounds']))
+      streamerLearn(await browser.storage.local.get('hs_streamer_mode'))
       return
     } catch {} // still unknown: the next try, then the storage listener
   }
@@ -112,10 +111,8 @@ async function streamerRetry() {
 if (typeof browser !== 'undefined' && browser.storage?.onChanged) {
   // @ts-expect-error HsCleanup's d.ts lacks addListener, as for every other storage listener here
   cleanup.addListener(browser.storage.onChanged, (changes, area) => {
-    if (area !== 'local' || !(changes.hs_streamer_mode || changes.hs_streamer_sounds)) return
-    for (const k of ['hs_streamer_mode', 'hs_streamer_sounds']) {
-      if (changes[k]) _settingsCache[k] = changes[k].newValue === true
-    }
+    if (area !== 'local' || !changes.hs_streamer_mode) return
+    _settingsCache.hs_streamer_mode = changes.hs_streamer_mode.newValue === true
     streamerSet()
   })
 }

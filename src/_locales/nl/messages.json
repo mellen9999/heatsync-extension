@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "live bezig? verbergt woorden uit fluisteren en dm's, linkvoorbeelden en plaatjes, tekst van meldingen en geluiden. alleen deze browser, nooit gesynchroniseerd"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "geluiden houden in streamermodus"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "uit: streamermodus dempt alle chatgeluiden"
-  },
   "mc_feed_report": {
     "message": "melden"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "verbergt mensen die veel kijkers in dat kanaal hebben gemuteerd. alleen de naam van het kanaal gaat naar heatsync.org, nooit je login"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "gemuteerd door minstens"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "hoeveel kijkers iemand gemuteerd moeten hebben voordat die verborgen wordt. lager verbergt meer mensen"
   },
   "mc_settings_ext_images": {
     "message": "afbeeldingen uit links"

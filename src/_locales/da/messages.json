@@ -7870,12 +7870,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "streamer du? skjuler ord i hvisken og dm, linkvisninger og billeder, tekst i pop op og lyde. kun denne browser, synkroniseres aldrig"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "behold lyde i streamertilstand"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "fra: streamertilstand dæmper alle chatlyde"
-  },
   "mc_feed_report": {
     "message": "anmeld"
   },
@@ -8564,12 +8558,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "skjuler folk, som mange seere har mutet i den kanal. kun kanalens navn sendes til heatsync.org, aldrig dit login"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "mutet af mindst"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "hvor mange seere der skal have mutet nogen, før de skjules. lavere skjuler flere"
   },
   "mc_settings_ext_images": {
     "message": "billeder fra links"

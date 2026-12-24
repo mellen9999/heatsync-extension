@@ -326,3 +326,36 @@ describe('the subsystems row (popup keeps the three site buttons)', () => {
     }
   })
 })
+
+describe('streamer sounds + the community mute count', () => {
+  test('both settings are gone and an old device lets go of them', () => {
+    expect(keys.has('hs_streamer_sounds')).toBe(false)
+    expect(keys.has('hs_community_mute_threshold')).toBe(false)
+    const fn = mainSource()
+    expect(fn).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'hs_streamer_sounds'/)
+    expect(fn).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'hs_community_mute_threshold'/)
+  })
+  test('streamer mode on is quiet, with no setting read for it', () => {
+    const code = strings(src('src/multichat/streamer.js'))
+    expect(code).not.toContain('hs_streamer_sounds')
+    expect(code).toContain('return streamerOn()')
+  })
+  test('the crowd count is a fixed 25 in the ask, and nothing reads a count setting', () => {
+    const code = strings(src('src/multichat/community-mutes.js'))
+    expect(code).toContain('const CM_COUNT = 25')
+    expect(code).toContain('threshold=${CM_COUNT}')
+    expect(code).not.toMatch(/mute_threshold|communityMuteCount/)
+  })
+  test('their words are gone from every language', () => {
+    for (const code of ['en', 'de', 'ja', 'pt_BR']) {
+      const loc = JSON.parse(src(`src/_locales/${code}/messages.json`))
+      for (const k of [
+        'mc_settings_streamer_sounds',
+        'mc_settings_streamer_sounds_desc',
+        'mc_settings_community_mute_count',
+        'mc_settings_community_mute_count_desc',
+      ])
+        expect(loc[k], `${code}:${k}`).toBeUndefined()
+    }
+  })
+})

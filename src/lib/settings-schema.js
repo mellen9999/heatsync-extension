@@ -1169,20 +1169,6 @@ const SETTINGS = [
     apply: 'streamer', // run once by loadAllSettings after hydration, not in its applier pass
     noReset: true,
   },
-  {
-    key: 'hs_streamer_sounds',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'chat',
-    section: 'privacy',
-    sectionKey: 'welcome_privacy',
-    labelKey: 'mc_settings_streamer_sounds',
-    tipKey: 'mc_settings_streamer_sounds_desc',
-    control: 'pill',
-    alias: 'streamersounds',
-    noReset: true,
-  },
 
   // ── chat / native chat — the platform's own chat input + messages ─────
   // Consumed by heatsync-button.js + autocomplete-hook.js (via the
@@ -1805,24 +1791,6 @@ const SETTINGS = [
     control: 'pill',
     alias: 'communitymutes crowd muted many people spam bots hide muted by others',
     apply: 'communityMutes',
-  },
-  {
-    // How many people must have muted a name in a channel before it is hidden there: the site's
-    // `communityMuteThreshold` (2 to 500, 25 to start).
-    key: 'hs_community_mute_threshold',
-    type: 'range',
-    default: 25,
-    scope: 'local',
-    category: 'filters',
-    section: 'messages',
-    sectionKey: 'lib_sec_messages',
-    labelKey: 'mc_settings_community_mute_count',
-    tipKey: 'mc_settings_community_mute_count_desc',
-    control: 'range',
-    alias: 'communitymutethreshold how many people muted',
-    apply: 'communityMutes',
-    dependsOn: { key: 'hs_community_mutes' },
-    options: { min: 2, max: 500, step: 1 },
   },
 
   // ── filters / rules — per-rule highlight/hide engine ─────────────────

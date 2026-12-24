@@ -22,7 +22,6 @@ function rig(over = {}) {
   env = {
     now: 1_000_000,
     on: true,
-    count: 25,
     twitch: ['forsen'],
     kick: ['xqc'],
     live: { twitch: '', kick: '' },
@@ -42,7 +41,7 @@ function rig(over = {}) {
     const Date = { now: () => env.now }
     let currentTab = env.tab
     const document = { getElementById: () => ({}) }
-    const getSetting = (k) => (k === 'hs_community_mutes' ? env.on : k === 'hs_community_mute_threshold' ? env.count : undefined)
+    const getSetting = (k) => (k === 'hs_community_mutes' ? env.on : undefined)
     const getChannelLookup = () => ({ twitch: new Map(env.twitch.map((n) => [n, {}])), kick: new Map(env.kick.map((n) => [n, {}])) })
     const getLivePlatformNames = () => env.live
     const isSelf = (m) => !!env.me && m.user.toLowerCase() === env.me
@@ -132,12 +131,11 @@ describe('asking', () => {
     expect(env.asked).toEqual([])
   })
 
-  test('the count in the query is the setting, held to the server range', async () => {
-    env.count = 3
+  test('the count in the query is a fixed 25 (the count row is gone; no setting moves it)', async () => {
     env.twitch = ['forsen']
     env.kick = []
     await api.communityMutesPump()
-    expect(env.asked[0].path).toContain('threshold=3&')
+    expect(env.asked[0].path).toContain('threshold=25&')
   })
 
   test('off: nothing is asked', async () => {
@@ -280,15 +278,14 @@ describe('the switch', () => {
     expect(env.repaints).toEqual([])
   })
 
-  test('on, or a new count: every room is asked again, once the slider has stopped', async () => {
+  test('on again: every room is asked again, once the flips have stopped', async () => {
     env.kick = []
     await api.communityMutesPump()
-    env.count = 40
     api.communityMutesSettingChanged()
     expect(env.timers.at(-1).ms).toBeGreaterThanOrEqual(500) // debounced
     await env.timers.at(-1).fn()
     expect(env.asked.length).toBe(2)
-    expect(env.asked[1].path).toContain('threshold=40&')
+    expect(env.asked[1].path).toContain('threshold=25&')
   })
 
   test('an answer that lands after the switch went off is thrown away', async () => {
@@ -346,16 +343,13 @@ describe('wired into the page', () => {
     )
   })
 
-  test('two local settings in the filters section: the switch is off, the count is 25 (2 to 500), and shows only while it is on', () => {
+  test('one local setting in the filters section, off; the count row is gone and the count stays 25', () => {
     const schema = read('src', 'lib', 'settings-schema.js')
     expect(schema).toMatch(
       /key: 'hs_community_mutes',\s+type: 'bool',\s+default: false,\s+scope: 'local',\s+category: 'filters'/,
     )
-    expect(schema).toMatch(
-      /key: 'hs_community_mute_threshold',\s+type: 'range',\s+default: 25,\s+scope: 'local',\s+category: 'filters'/,
-    )
-    expect(schema).toContain('options: { min: 2, max: 500, step: 1 }')
-    expect(schema).toContain("dependsOn: { key: 'hs_community_mutes' }")
+    expect(schema).not.toContain('hs_community_mute_threshold')
+    expect(read('src', 'multichat', 'community-mutes.js')).not.toMatch(/getSetting\('hs_community_mute_threshold/)
   })
 
   test('every new word is in all 34 catalogs', () => {
@@ -363,12 +357,7 @@ describe('wired into the page', () => {
     expect(dirs.length).toBe(34)
     for (const d of dirs) {
       const cat = JSON.parse(read('src', '_locales', d, 'messages.json'))
-      for (const k of [
-        'mc_settings_community_mutes',
-        'mc_settings_community_mutes_desc',
-        'mc_settings_community_mute_count',
-        'mc_settings_community_mute_count_desc',
-      ])
+      for (const k of ['mc_settings_community_mutes', 'mc_settings_community_mutes_desc'])
         expect(cat[k]?.message, `${d}.${k}`).toBeTruthy()
     }
   })

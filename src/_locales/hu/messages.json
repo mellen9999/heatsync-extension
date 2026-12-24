@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "élőben vagy? elrejti a suttogások és dm-ek szavait, a linkelőnézeteket és képeket, az értesítések szövegét és a hangokat. csak ez a böngésző, soha nem szinkronizál"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "hangok megtartása streamer módban"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "ki: a streamer mód elnémít minden csevegőhangot"
-  },
   "mc_feed_report": {
     "message": "bejelentés"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "elrejti azokat, akiket sok néző elnémított abban a csatornában. csak a csatorna neve megy a heatsync.org-ra, a bejelentkezésed soha"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "elnémította legalább"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "hány nézőnek kell elnémítania valakit, mielőtt elrejtjük. az alacsonyabb szám több embert rejt el"
   },
   "mc_settings_ext_images": {
     "message": "képek a linkekből"

@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "¿en directo? oculta las palabras de susurros y dms, vistas previas de enlaces e imágenes, texto de avisos y sonidos. solo este navegador, nunca se sincroniza"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "mantener sonidos en modo streamer"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "apagado: el modo streamer silencia todos los sonidos del chat"
-  },
   "mc_feed_report": {
     "message": "denunciar"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "oculta a quienes muchos espectadores silenciaron en ese canal. solo el nombre del canal se envía a heatsync.org, nunca tu inicio de sesión"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "silenciado por al menos"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "cuántos espectadores deben haber silenciado a alguien antes de ocultarlo. más bajo oculta a más gente"
   },
   "mc_settings_ext_images": {
     "message": "imágenes de enlaces"

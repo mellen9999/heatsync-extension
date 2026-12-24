@@ -7870,12 +7870,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "du streamst? hält worte aus flüstern und dms, linkvorschauen und bilder, text von hinweisen und töne zurück. nur dieser browser, nie synchronisiert"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "töne im streamer-modus behalten"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "aus: der streamer-modus schaltet alle chat-töne stumm"
-  },
   "mc_feed_report": {
     "message": "melden"
   },
@@ -8564,12 +8558,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "blendet leute aus, die viele zuschauer in diesem kanal stummgeschaltet haben. nur der kanalname geht an heatsync.org, nie dein login"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "stummgeschaltet von mindestens"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "wie viele zuschauer jemanden stummgeschaltet haben müssen, bevor er ausgeblendet wird. weniger blendet mehr leute aus"
   },
   "mc_settings_ext_images": {
     "message": "bilder aus links"

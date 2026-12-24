@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "配信中? ささやき・dmの本文、リンクのプレビューと画像、通知の本文、音を隠します。このブラウザだけ、同期されません"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "配信モードでも音を鳴らす"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "オフ: 配信モードはチャットの音をすべてミュートします"
-  },
   "mc_feed_report": {
     "message": "報告"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "そのチャンネルで多くの視聴者がミュートした人を隠します。heatsync.org に送るのはチャンネル名だけで、ログイン情報は送りません"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "ミュートした人数の下限"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "何人の視聴者がミュートしたら隠すか。小さいほど多くの人が隠れます"
   },
   "mc_settings_ext_images": {
     "message": "リンクの画像"

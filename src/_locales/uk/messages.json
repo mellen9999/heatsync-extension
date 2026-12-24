@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "в ефірі? ховає слова шепотів і лс, превʼю посилань і картинки, текст сповіщень і звуки. лише цей браузер, не синхронізується"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "залишити звуки в режимі стрімера"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "вимк.: режим стрімера вимикає всі звуки чату"
-  },
   "mc_feed_report": {
     "message": "поскаржитися"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "ховає тих, кого в цьому каналі заглушили багато глядачів. на heatsync.org йде лише назва каналу, ніколи твій вхід"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "заглушений щонайменше"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "скільки глядачів мають заглушити людину, перш ніж її буде приховано. менше число ховає більше людей"
   },
   "mc_settings_ext_images": {
     "message": "зображення з посилань"

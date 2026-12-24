@@ -1,7 +1,7 @@
 // Community mutes — the people many others muted in a channel, hidden there. Opt-in, off by default.
 //
 // With the switch on, each twitch and kick channel in a tab (and the page's own) asks heatsync.org
-// which names at least `hs_community_mute_threshold` people muted there (the count is 25 to start),
+// which names at least 25 people muted there (a fixed count, as the site's is until it is changed there),
 // and asks again every ten minutes. Those names' lines are hidden in that channel only, the way a
 // block hides them (isMsgUserDropped): the buffers keep the lines, so turning it off brings them
 // back. The site (community-mute-manager.js) and the terminal (crowd.rs) have the same switch.
@@ -10,6 +10,7 @@
 // live in memory, never stored; turning the switch off drops every one at once. Your own lines are
 // never hidden. The site writes these as account mutes; here nothing is kept.
 
+const CM_COUNT = 25 // how many people must have muted a name in a channel before it is hidden there
 const CM_EVERY_MS = 10 * 60 * 1000 // how often a channel's list is asked again (the site's refresh)
 const CM_RETRY_MS = 60 * 1000 // a failed ask is tried again after this, not after ten minutes
 const CM_TICK_MS = 30 * 1000
@@ -25,11 +26,6 @@ let _cmBusy = false
 let _cmDebounce = 0
 
 const communityMutesOn = () => getSetting('hs_community_mutes') === true
-
-function communityMuteCount() {
-  const n = Math.round(Number(getSetting('hs_community_mute_threshold')))
-  return Number.isFinite(n) ? Math.min(500, Math.max(2, n)) : 25
-}
 
 /** The twitch and kick rooms open right now: every tab's legs, and the page's own. */
 function communityMuteRooms() {
@@ -80,7 +76,6 @@ async function communityMutesPump() {
   if (_cmBusy || !communityMutesOn()) return
   _cmBusy = true
   try {
-    const n = communityMuteCount()
     let changed = false
     const rooms = communityMuteRooms()
     for (const room of rooms.slice(0, CM_MAX_ROOMS)) {
@@ -88,10 +83,10 @@ async function communityMutesPump() {
       _cmAsked.set(room, Date.now())
       const res = await safeSendMessage({
         type: 'api_fetch',
-        path: `/api/community-mutes/${room}?threshold=${n}&limit=${CM_MAX_NAMES}`,
+        path: `/api/community-mutes/${room}?threshold=${CM_COUNT}&limit=${CM_MAX_NAMES}`,
       })
-      // the switch or the count moved while it was out: that answer is for something else now
-      if (!communityMutesOn() || n !== communityMuteCount()) break
+      // the switch moved while it was out: that answer is for something else now
+      if (!communityMutesOn()) break
       const names = res?.ok ? communityMuteNames(res.data) : null
       if (!names) {
         // a failed ask keeps what the channel had, and is tried again soon
@@ -117,7 +112,7 @@ async function communityMutesPump() {
   }
 }
 
-/** The switch or the count moved: off drops every list now; a new count asks every room again. */
+/** The switch moved: off drops every list now; on asks every room again. */
 function communityMutesSettingChanged() {
   if (!communityMutesOn()) {
     const had = _cmLists.size > 0
@@ -126,8 +121,8 @@ function communityMutesSettingChanged() {
     if (had) _cmRepaint()
     return
   }
-  _cmAsked.clear() // the count may have moved: what was asked at the old one is stale
-  cleanup.clearTimeout(_cmDebounce) // a slider sends many; ask once it stops
+  _cmAsked.clear()
+  cleanup.clearTimeout(_cmDebounce) // ask once, a moment after the last flip
   _cmDebounce = cleanup.setTimeout(communityMutesPump, 800)
 }
 

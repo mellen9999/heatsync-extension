@@ -1163,6 +1163,8 @@ const ORPHAN_LOCAL_KEYS = [
   'hs_hide_chat_logs',
   'hs_delist_channel_logs',
   'hs_own_name_alerts',
+  'hs_streamer_sounds',
+  'hs_community_mute_threshold',
 ]
 
 // The settings pass retired keys (RETIRED_UI_KEYS). Runs after the boot seed

@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "ești live? ascunde cuvintele din șoapte și dm, previzualizările de linkuri și imaginile, textul notificărilor și sunetele. doar acest browser, nu se sincronizează"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "păstrează sunetele în modul streamer"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "oprit: modul streamer reduce la tăcere toate sunetele chatului"
-  },
   "mc_feed_report": {
     "message": "raportează"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "ascunde oamenii pe care mulți spectatori i-au dat pe mute în acel canal. la heatsync.org ajunge doar numele canalului, niciodată autentificarea ta"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "dat pe mute de cel puțin"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "câți spectatori trebuie să fi dat pe mute pe cineva înainte să fie ascuns. mai puțin ascunde mai mulți oameni"
   },
   "mc_settings_ext_images": {
     "message": "imagini din linkuri"

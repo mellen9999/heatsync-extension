@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "방송 중이신가요? 귓속말과 dm 내용, 링크 미리보기와 이미지, 팝업 텍스트, 소리를 숨깁니다. 이 브라우저에서만, 동기화되지 않음"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "스트리머 모드에서 소리 유지"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "끔: 스트리머 모드가 모든 채팅 소리를 음소거합니다"
-  },
   "mc_feed_report": {
     "message": "신고"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "그 채널에서 많은 시청자가 뮤트한 사람을 숨깁니다. heatsync.org로는 채널 이름만 보내고, 로그인 정보는 보내지 않습니다"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "뮤트한 최소 인원"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "몇 명의 시청자가 뮤트해야 숨길지 정합니다. 숫자가 낮을수록 더 많은 사람이 숨겨집니다"
   },
   "mc_settings_ext_images": {
     "message": "링크의 이미지"

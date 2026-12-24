@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "กำลังไลฟ์? ซ่อนข้อความกระซิบและดีเอ็ม ตัวอย่างลิงก์และรูป ข้อความแจ้งเตือน และเสียง เฉพาะเบราว์เซอร์นี้ ไม่ซิงก์"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "คงเสียงไว้ในโหมดสตรีมเมอร์"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "ปิด: โหมดสตรีมเมอร์ปิดเสียงแชททั้งหมด"
-  },
   "mc_feed_report": {
     "message": "รายงาน"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "ซ่อนคนที่ผู้ชมจำนวนมากปิดเสียงในช่องนั้น ส่งเฉพาะชื่อช่องไปที่ heatsync.org ไม่ส่งการล็อกอินของคุณเลย"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "ถูกปิดเสียงโดยอย่างน้อย"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "ต้องมีผู้ชมกี่คนปิดเสียงใครสักคนก่อนจะถูกซ่อน ตัวเลขน้อยลงจะซ่อนคนมากขึ้น"
   },
   "mc_settings_ext_images": {
     "message": "รูปภาพจากลิงก์"

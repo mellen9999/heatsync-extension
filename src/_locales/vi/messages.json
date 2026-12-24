@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "đang phát trực tiếp? ẩn nội dung thì thầm và dm, xem trước liên kết và hình ảnh, nội dung thông báo và âm thanh. chỉ trình duyệt này, không đồng bộ"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "giữ âm thanh trong chế độ streamer"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "tắt: chế độ streamer tắt mọi âm thanh chat"
-  },
   "mc_feed_report": {
     "message": "báo cáo"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "ẩn những người mà nhiều người xem đã tắt tiếng trong kênh đó. chỉ tên kênh được gửi tới heatsync.org, không bao giờ là đăng nhập của bạn"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "bị tắt tiếng bởi ít nhất"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "cần bao nhiêu người xem tắt tiếng một người thì mới ẩn họ. số nhỏ hơn thì ẩn nhiều người hơn"
   },
   "mc_settings_ext_images": {
     "message": "ảnh từ liên kết"

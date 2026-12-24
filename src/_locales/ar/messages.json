@@ -7870,12 +7870,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "تبث الآن؟ يخفي كلمات الهمسات والرسائل الخاصة ومعاينات الروابط والصور ونص الإشعارات والأصوات. هذا المتصفح فقط، لا يُزامَن"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "إبقاء الأصوات في وضع البث"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "إيقاف: وضع البث يكتم كل أصوات الدردشة"
-  },
   "mc_feed_report": {
     "message": "إبلاغ"
   },
@@ -8564,12 +8558,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "إخفاء من كتمه كثير من المشاهدين في تلك القناة. يُرسل اسم القناة فقط إلى heatsync.org، ولا يُرسل تسجيل دخولك أبدًا"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "كتمه على الأقل"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "كم مشاهدًا يجب أن يكون قد كتم شخصًا قبل إخفائه. الرقم الأقل يخفي أشخاصًا أكثر"
   },
   "mc_settings_ext_images": {
     "message": "صور من الروابط"

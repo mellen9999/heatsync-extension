@@ -7870,12 +7870,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "на стрийм си? скрива думите на шепотите и лс, прегледите на връзки и картинките, текста на известията и звуците. само този браузър, не се синхронизира"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "звуци в стрийм режим"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "изкл.: стрийм режимът заглушава всички звуци на чата"
-  },
   "mc_feed_report": {
     "message": "докладвай"
   },
@@ -8564,12 +8558,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "скрива хората, които много зрители са заглушили в този канал. към heatsync.org се изпраща само името на канала, никога входът ти"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "заглушен от поне"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "колко зрители трябва да са заглушили някого, преди да бъде скрит. по-малко число скрива повече хора"
   },
   "mc_settings_ext_images": {
     "message": "снимки от връзки"

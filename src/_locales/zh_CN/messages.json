@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "正在直播？隐藏私语和私信的内容、链接预览和图片、弹窗文字和声音。仅限此浏览器，不会同步"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "主播模式下保留声音"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "关闭：主播模式会静音所有聊天声音"
-  },
   "mc_feed_report": {
     "message": "举报"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "隐藏该频道里很多观众屏蔽过的人。只会把频道名发送到 heatsync.org，绝不发送你的登录信息"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "至少被这么多人屏蔽"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "要有多少观众屏蔽某人，才会把他隐藏。数字越小，隐藏的人越多"
   },
   "mc_settings_ext_images": {
     "message": "链接中的图片"

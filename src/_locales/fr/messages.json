@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "en direct ? masque les mots des chuchotements et mp, aperçus de liens et images, texte des alertes et sons. ce navigateur seulement, jamais synchronisé"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "garder les sons en mode streamer"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "off : le mode streamer coupe tous les sons du chat"
-  },
   "mc_feed_report": {
     "message": "signaler"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "masque les gens que beaucoup de spectateurs ont masqués dans ce canal. seul le nom du canal part vers heatsync.org, jamais ta connexion"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "masqué par au moins"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "combien de spectateurs doivent avoir masqué quelqu’un avant qu’il soit caché. plus bas cache plus de monde"
   },
   "mc_settings_ext_images": {
     "message": "images des liens"

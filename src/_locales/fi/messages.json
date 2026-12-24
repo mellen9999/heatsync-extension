@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "lähetyksessä? piilottaa kuiskausten ja dm-viestien sanat, linkkien esikatselut ja kuvat, ilmoitusten tekstin ja äänet. vain tämä selain, ei synkronoidu"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "pidä äänet streamer-tilassa"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "pois: streamer-tila mykistää kaikki chatin äänet"
-  },
   "mc_feed_report": {
     "message": "ilmoita"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "piilottaa ihmiset, jotka moni katsoja on mykistänyt siinä kanavassa. heatsync.orgille lähtee vain kanavan nimi, ei koskaan kirjautumistasi"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "mykistänyt vähintään"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "kuinka monen katsojan on pitänyt mykistää joku, ennen kuin hänet piilotetaan. pienempi piilottaa useampia"
   },
   "mc_settings_ext_images": {
     "message": "kuvat linkeistä"

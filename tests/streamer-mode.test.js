@@ -15,7 +15,6 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 const ML = (f) => read(`src/multichat/${f}`)
 const SECRET = 'my secret words'
 const KEY = 'hs_streamer_mode'
-const SOUNDS = 'hs_streamer_sounds'
 
 /** one top-level function (or `async function`) cut out of a file, by its first line */
 function carve(src, head) {
@@ -91,12 +90,14 @@ describe('1 · one decision point', () => {
     expect(w.streamerPopupBody(SECRET)).toBe('')
     w.stop()
   })
-  test('keep sounds lets sounds through and nothing else', () => {
-    const w = world({ [KEY]: true, [SOUNDS]: true })
-    expect(w.streamerSoundMuted()).toBe(false)
-    expect(w.streamerHidesWords()).toBe(true)
-    expect(w.streamerPopupBody(SECRET)).toBe('')
-    w.stop()
+  test('there is no keep-sounds switch: on = quiet, off = sounds play', () => {
+    expect(SETTINGS.some((d) => d.key === 'hs_streamer_sounds')).toBe(false)
+    const on = world({ [KEY]: true })
+    expect(on.streamerSoundMuted()).toBe(true)
+    on.stop()
+    const off = world()
+    expect(off.streamerSoundMuted()).toBe(false)
+    off.stop()
   })
   test("the held line is the site's words, with a real show button", () => {
     const w = world()
@@ -167,9 +168,8 @@ describe('3 · the ● streamer mark', () => {
 
 describe('4 · the switch is this browser only and survives a reload', () => {
   const def = SETTINGS.find((d) => d.key === KEY)
-  const sounds = SETTINGS.find((d) => d.key === SOUNDS)
-  test('both rows are local-scope bools, off by default, sitting in privacy, and /set streamer reaches them', () => {
-    for (const d of [def, sounds]) {
+  test('the row is a local-scope bool, off by default, sitting in privacy, and /set streamer reaches it', () => {
+    for (const d of [def]) {
       expect(d.scope).toBe('local')
       expect(d.type).toBe('bool')
       expect(d.default).toBe(false)
@@ -488,11 +488,8 @@ describe('7 · sounds follow the sounds setting', () => {
     expect(played).toEqual([])
     w.stop()
   })
-  test('keep sounds, a settings preview, and the mode off all let it through', async () => {
-    const w = world({ [KEY]: true, [SOUNDS]: true })
-    const a = sfx(w)
-    expect(await a.fn({ name: 'ping', volume: 0.5 }, 'mention', false)).toBe('blocked')
-    expect(a.played).toEqual(['ctx'])
+  test('a settings preview and the mode off let it through', async () => {
+    const w = world({ [KEY]: true })
     const b = sfx(world({ [KEY]: true }))
     expect(await b.fn({ name: 'ping', volume: 0.5 }, 'mention', true)).toBe('blocked')
     const c = sfx(world())
@@ -756,16 +753,6 @@ describe('12 · two panels share one switch', () => {
     a.setStreamer(false)
     expect(b.streamerHidesWords()).toBe(false)
     expect(b.doc.getElementById('hs-mc-streamer-mark').hidden).toBe(true)
-    a.stop()
-    b.stop()
-  })
-  test('the sounds switch crosses too', () => {
-    const bus = makeBus()
-    const a = world({ [KEY]: true }, bus)
-    const b = world({ [KEY]: true }, bus)
-    expect(b.streamerSoundMuted()).toBe(true)
-    a.env.setSetting(SOUNDS, true)
-    expect(b.streamerSoundMuted()).toBe(false)
     a.stop()
     b.stop()
   })

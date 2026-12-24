@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "na żywo? ukrywa słowa szeptów i dm, podglądy linków i obrazy, tekst powiadomień i dźwięki. tylko ta przeglądarka, nigdy nie jest synchronizowane"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "zostaw dźwięki w trybie streamera"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "wył.: tryb streamera wycisza wszystkie dźwięki czatu"
-  },
   "mc_feed_report": {
     "message": "zgłoś"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "ukrywa osoby, które wielu widzów wyciszyło na tym kanale. do heatsync.org trafia tylko nazwa kanału, nigdy twoje logowanie"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "wyciszony przez co najmniej"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "ilu widzów musi kogoś wyciszyć, zanim zostanie ukryty. niższa liczba ukrywa więcej osób"
   },
   "mc_settings_ext_images": {
     "message": "obrazy z linków"

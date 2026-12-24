@@ -7887,12 +7887,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "on stream? holds back whisper and dm words, link previews and pictures, popup text and sounds. this browser only, never synced"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "keep sounds in streamer mode"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "off: streamer mode mutes every chat sound"
-  },
   "mc_feed_report": {
     "message": "report"
   },
@@ -8581,12 +8575,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "hide people that many viewers muted in that channel. only the channel's name is sent to heatsync.org, never your login"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "muted by at least"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "how many viewers must have muted someone before they are hidden. lower hides more people"
   },
   "mc_settings_ext_images": {
     "message": "images from links"

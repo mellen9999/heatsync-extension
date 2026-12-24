@@ -1473,8 +1473,6 @@ mc_settings_clickable_links	c01712f2	7990584a
 mc_settings_clickable_links_desc	d394cfdd	432e4276
 mc_settings_colon_list	43b0a6d5	7e195ae7
 mc_settings_colon_list_desc	c3e550ce	ff3f4165
-mc_settings_community_mute_count	bda7c617	a57ba7a4
-mc_settings_community_mute_count_desc	c857f622	479e592c
 mc_settings_community_mutes	1c96fba8	454dded3
 mc_settings_community_mutes_desc	37220038	d5f4806f
 mc_settings_confirm_ban	e34531f7	8be74d55
@@ -1609,8 +1607,6 @@ mc_settings_start_hidden_desc	3bf71773	651fdeb9
 mc_settings_stream_tab_highlight	74d82b22	b40c6d62
 mc_settings_streamer_mode	401460c9	ecf67435
 mc_settings_streamer_mode_desc	cb7b38b2	5994e5fa
-mc_settings_streamer_sounds	684e32dd	77b5f682
-mc_settings_streamer_sounds_desc	5ab87808	489ce87d
 mc_settings_sub_flair	72926817	010bc4b8
 mc_settings_sub_flair_desc	73ece932	cb357da7
 mc_settings_suggest_inventory_emotes	505dc6af	b0e5cc92

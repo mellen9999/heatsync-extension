@@ -7856,12 +7856,6 @@
   "mc_settings_streamer_mode_desc": {
     "message": "sedang siaran? menyembunyikan isi bisikan dan dm, pratinjau tautan dan gambar, teks popup, dan suara. hanya peramban ini, tidak pernah disinkronkan"
   },
-  "mc_settings_streamer_sounds": {
-    "message": "pertahankan suara di mode streamer"
-  },
-  "mc_settings_streamer_sounds_desc": {
-    "message": "mati: mode streamer membisukan semua suara chat"
-  },
   "mc_feed_report": {
     "message": "laporkan"
   },
@@ -8550,12 +8544,6 @@
   },
   "mc_settings_community_mutes_desc": {
     "message": "menyembunyikan orang yang dibisukan banyak penonton di kanal itu. hanya nama kanal yang dikirim ke heatsync.org, tidak pernah loginmu"
-  },
-  "mc_settings_community_mute_count": {
-    "message": "dibisukan oleh minimal"
-  },
-  "mc_settings_community_mute_count_desc": {
-    "message": "berapa banyak penonton yang harus membisukan seseorang sebelum disembunyikan. makin kecil makin banyak yang disembunyikan"
   },
   "mc_settings_ext_images": {
     "message": "gambar dari tautan"

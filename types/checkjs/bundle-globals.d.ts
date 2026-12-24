@@ -155,6 +155,7 @@ declare const UNDERLAY_NAME_FLOOR_GREY: typeof import('../../src/lib/paint-core.
 declare const UNDERLAY_NAME_MIN_LUM: typeof import('../../src/lib/paint-core.js').UNDERLAY_NAME_MIN_LUM
 declare const UndoManager: typeof import('../../src/lib/undo-manager.js').UndoManager
 declare const VECTOR_SIZES: typeof import('../../src/lib/font-grid.js').VECTOR_SIZES
+declare const WD_PAIR_URL: typeof import('../../src/lib/whisper-direct.js').WD_PAIR_URL
 declare const _applyHsGlyphMasksForTests: typeof import('../../src/multichat/paints.js')._applyHsGlyphMasksForTests
 declare const _buildChannelEmoteCache: typeof import('../../src/multichat/emotes.js')._buildChannelEmoteCache
 declare const _flushHsPaintBatchForTests: typeof import('../../src/multichat/paints.js')._flushHsPaintBatchForTests
@@ -215,6 +216,7 @@ declare const createGoLivePairing: typeof import('../../src/lib/stream-event-tex
 declare const createModLogStore: typeof import('../../src/multichat/mod-log.js').createModLogStore
 declare const createNativeFilterRules: typeof import('../../src/content/native-filter-rules.js').createNativeFilterRules
 declare const createSiteText: typeof import('../../src/content/site-nodes.js').createSiteText
+declare const createWhisperDirect: typeof import('../../src/lib/whisper-direct.js').createWhisperDirect
 declare const crowdTierRules: typeof import('../../src/lib/scene-spec.js').crowdTierRules
 declare const cwAccountPick: typeof import('../../src/lib/emote-cw.js').cwAccountPick
 declare const cwCatsOf: typeof import('../../src/lib/emote-cw.js').cwCatsOf
@@ -716,6 +718,7 @@ declare const vodRowToMsg: typeof import('../../src/multichat/vod-replay.js').vo
 declare const vodStampHtml: typeof import('../../src/multichat/vod-replay.js').vodStampHtml
 declare const vodSync: typeof import('../../src/multichat/vod-replay.js').vodSync
 declare const warn: typeof import('../../src/lib/utils.js').warn
+declare const wdSendError: typeof import('../../src/lib/whisper-direct.js').wdSendError
 declare const whyEmote: typeof import('../../src/multichat/emotes.js').whyEmote
 declare const withLegacyFallback: typeof import('../../src/lib/paint-authoring.js').withLegacyFallback
 declare const withLegacyGlow: typeof import('../../src/lib/paint-authoring.js').withLegacyGlow

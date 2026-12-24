@@ -79,7 +79,8 @@ function wdSync() {
   if (hsAuthToken || wdPhase || gateAtBoot('whispers') === false) return
   if (!wdListening) {
     wdListening = true
-    cleanup.addListener(chrome.runtime?.onMessage, wdOnMessage)
+    const reg = /** @type {any} */ (cleanup)
+    reg.addListener(chrome.runtime?.onMessage, wdOnMessage)
   }
   wdPhase = 'asking'
   wdAsk('state').catch((e) => {

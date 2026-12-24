@@ -1084,6 +1084,7 @@ const MULTICHAT_MODULES = [
   'tag-card.js',
   'tag-follow.js',
   'twitch-api.js',
+  'banner-close.js',
   'platform-tabs.js',
   'ext-images.js',
   'feed-embed.js',

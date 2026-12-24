@@ -1558,8 +1558,13 @@ function updateChatBanners(predResult, pollData) {
   const toggles = typeof hermesToggles !== 'undefined' ? hermesToggles : {}
 
   const pred = predResult?.prediction
-  const hasPred = toggles.pred !== false && pred && (pred.status === 'ACTIVE' || pred.status === 'LOCKED')
-  const hasPoll = toggles.poll !== false && pollData && pollData.status === 'ACTIVE'
+  const hasPred =
+    toggles.pred !== false &&
+    pred &&
+    (pred.status === 'ACTIVE' || pred.status === 'LOCKED') &&
+    !_bannerIsClosed('pred', pred.id)
+  const hasPoll =
+    toggles.poll !== false && pollData && pollData.status === 'ACTIVE' && !_bannerIsClosed('poll', pollData.id)
   const hasHype = toggles.hype !== false && _hypeTrainActive
 
   // Fingerprint to avoid unnecessary rebuilds (prevents flash on bet/refresh)
@@ -1638,6 +1643,7 @@ function updateChatBanners(predResult, pollData) {
       row.appendChild(badge)
     }
 
+    row.appendChild(_bannerCloseButton('pred', pred.id))
     banner.appendChild(row)
   }
 
@@ -1672,6 +1678,7 @@ function updateChatBanners(predResult, pollData) {
     _startBannerTimer(timer, pollEndTime)
     row.appendChild(timer)
 
+    row.appendChild(_bannerCloseButton('poll', pollData.id))
     banner.appendChild(row)
   }
 

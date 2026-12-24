@@ -195,6 +195,25 @@
     .hs-mc-chat-banner-item:hover * {
       color: var(--hs-bg) !important;
     }
+    /* The close × (shared .hs-x glyph) sits at the right end. Its negative block margin
+       cancels the row padding and align-self stretches it back over it, so it adds no row
+       height; the row plate is white on hover, so the × takes the plate with a black edge and
+       reverses on its own hover/focus. */
+    .hs-mc-chat-banner-x {
+      align-self: stretch;
+      margin-block: -5px;
+    }
+    .hs-mc-chat-banner-item:hover .hs-mc-chat-banner-x {
+      background: var(--hs-fg);
+      color: var(--hs-bg) !important;
+      border-color: var(--hs-bg);
+    }
+    .hs-mc-chat-banner-item:hover .hs-mc-chat-banner-x:hover,
+    .hs-mc-chat-banner-item:hover .hs-mc-chat-banner-x:focus-visible {
+      background: var(--hs-bg);
+      color: var(--hs-fg) !important;
+      border-color: var(--hs-fg);
+    }
     .hs-mc-chat-banner-pred {
       background: var(--hs-bg);
       border-bottom: 1px solid var(--hs-fg);

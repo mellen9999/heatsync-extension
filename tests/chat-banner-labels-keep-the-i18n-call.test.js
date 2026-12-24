@@ -10,12 +10,10 @@ import ts from 'typescript'
 
 const ROOT = join(import.meta.dir, '..')
 const API = readFileSync(join(ROOT, 'src', 'multichat', 'twitch-api.js'), 'utf8')
-const FN = API.slice(
-  API.indexOf('function updateChatBanners('),
-  API.indexOf('// Called from main.js hermes event handler'),
-)
+const CLOSE = readFileSync(join(ROOT, 'src', 'multichat', 'banner-close.js'), 'utf8')
+const FN = `${API.slice(API.indexOf('function updateChatBanners('), API.indexOf('// Called from main.js hermes event handler'))}\n${CLOSE}`
 
-function draw({ pred, hype, bet, toggles }) {
+async function draw({ pred, hype, bet, toggles }) {
   const win = new Window()
   const doc = win.document
   doc.body.innerHTML = '<div id="hs-mc-overlay"><div id="hs-mc-messages"></div></div>'
@@ -27,11 +25,25 @@ function draw({ pred, hype, bet, toggles }) {
     '_hypeTrainActive',
     '_userBets',
     'formatPoints',
+    'browser',
+    'hsXButton',
     `let _bannerFingerprint = ''
+     let _lastPredResult = null
+     let _lastPollData = null
      const clearBannerTimers = () => {}
      const _startBannerTimer = () => {}
-     ${FN}; updateChatBanners({ prediction: ${JSON.stringify(pred ?? null)} }, null)`,
-  )(doc, (k, subs = []) => `${k}${subs.length ? `:${subs.join(',')}` : ''}`, toggles, hype ?? null, bets, String)
+     ${FN}; _lastPredResult = { prediction: ${JSON.stringify(pred ?? null)} }; updateChatBanners(_lastPredResult, null)`,
+  )(
+    doc,
+    (k, subs = []) => `${k}${subs.length ? `:${subs.join(',')}` : ''}`,
+    toggles,
+    hype ?? null,
+    bets,
+    String,
+    { storage: { local: { get: async () => ({}), set: async () => {} } } },
+    () => doc.createElement('button'),
+  )
+  await new Promise((r) => setTimeout(r, 0)) // the closed ids are read from storage before rows draw
   return doc.querySelector('.hs-mc-chat-banner')?.textContent ?? null
 }
 
@@ -47,19 +59,19 @@ const PRED = {
 }
 
 describe('chat banner labels', () => {
-  test('a locked prediction draws its locked label', () => {
-    expect(draw({ pred: PRED })).toContain('mc_pred_locked')
+  test('a locked prediction draws its locked label', async () => {
+    expect(await draw({ pred: PRED })).toContain('mc_pred_locked')
   })
-  test('a placed bet draws its bet label', () => {
-    expect(draw({ pred: { ...PRED, status: 'ACTIVE' }, bet: { points: 100, outcomeId: 'a' } })).toContain(
+  test('a placed bet draws its bet label', async () => {
+    expect(await draw({ pred: { ...PRED, status: 'ACTIVE' }, bet: { points: 100, outcomeId: 'a' } })).toContain(
       'mc_twapi_banner_bet:100,yes',
     )
   })
-  test('a hype train draws its level', () => {
-    expect(draw({ hype: { level: 3 } })).toContain('mc_chat_hype_level:3')
+  test('a hype train draws its level', async () => {
+    expect(await draw({ hype: { level: 3 } })).toContain('mc_chat_hype_level:3')
   })
-  test('the toggles still switch each row off', () => {
-    expect(draw({ pred: PRED, hype: { level: 2 }, toggles: { pred: false, hype: false } })).toBeNull()
+  test('the toggles still switch each row off', async () => {
+    expect(await draw({ pred: PRED, hype: { level: 2 }, toggles: { pred: false, hype: false } })).toBeNull()
   })
 })
 

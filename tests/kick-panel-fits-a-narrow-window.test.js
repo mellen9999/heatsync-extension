@@ -122,7 +122,9 @@ test('a panel docked at the top or bottom is not squeezed: its width is not the 
 test('wired: a resize refits it, the drag stops at the same limit, and the page may not grow past the window', () => {
   const src = read('kick-host.js')
   expect(fn(src, 'watchKickViewportClamp')).toContain('applyKickChatWidth()')
-  expect(src).toContain('Math.min(getKickMaxChatWidth(), Math.max(MIN_CHAT_WIDTH, startWidth + delta))')
+  // the same limit, read once when the drag starts (resize-drag-measures-once.test.js)
+  expect(src).toContain('dragMax = getKickMaxChatWidth()')
+  expect(src).toContain('Math.min(dragMax, Math.max(MIN_CHAT_WIDTH, startWidth + delta))')
   expect(read('styles/16-social-feed.css')).toContain(
     'max-width: calc(100vw - var(--hs-kick-chat-width, 340px) - var(--hs-kick-sidebar-w, 0px)) !important;',
   )

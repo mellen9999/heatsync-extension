@@ -85,6 +85,9 @@ function setupKickResizeHandle() {
   let activePointerId = -1
   let overlay = null
   let ghost = null
+  // the widest the drag may go, read once when it starts: getKickMaxChatWidth reads kick's sidebar width, and a read
+  // on every move came right after the frame's ghost write, so each move laid the whole page out again (the lag)
+  let dragMax = 0
 
   function applyResize() {
     rafId = 0
@@ -105,6 +108,7 @@ function setupKickResizeHandle() {
       } catch (_) {}
       startX = e.clientX
       startWidth = chatWidth
+      dragMax = getKickMaxChatWidth()
       const rect = (
         document.body.classList.contains('hs-kick-native-hidden') ? mcContainer : chatroom
       ).getBoundingClientRect()
@@ -134,7 +138,7 @@ function setupKickResizeHandle() {
     (e) => {
       if (!isResizing || e.pointerId !== activePointerId) return
       const delta = startX - e.clientX
-      pendingWidth = Math.min(getKickMaxChatWidth(), Math.max(MIN_CHAT_WIDTH, startWidth + delta))
+      pendingWidth = Math.min(dragMax, Math.max(MIN_CHAT_WIDTH, startWidth + delta))
       if (!rafId) rafId = requestAnimationFrame(applyResize)
     },
     { signal: mcSignal },

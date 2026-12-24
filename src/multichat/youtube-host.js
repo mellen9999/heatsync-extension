@@ -140,6 +140,9 @@ function setupYouTubeResizeHandle(_tries) {
   let activePointerId = -1
   let overlay = null
   let ghost = null
+  // the cap is read once when the drag starts: getYtMaxChatWidth measures the page, and a measure on every move
+  // after the frame's ghost write lays the page out again each time
+  let dragMax = 0
 
   function applyResize() {
     rafId = 0
@@ -160,6 +163,7 @@ function setupYouTubeResizeHandle(_tries) {
       } catch (_) {}
       startX = e.clientX
       startWidth = chatWidth
+      dragMax = getYtMaxChatWidth()
       const rect = secondary.getBoundingClientRect()
       const w0 = Math.round(rect.width)
       pendingWidth = chatWidth
@@ -186,10 +190,9 @@ function setupYouTubeResizeHandle(_tries) {
     (e) => {
       if (!isResizing || e.pointerId !== activePointerId) return
       const delta = startX - e.clientX
-      // Use the viewport-aware cap so a small window can't be dragged past the
-      // point where the video column gets crushed.
-      const ytMax = getYtMaxChatWidth()
-      pendingWidth = Math.min(ytMax, Math.max(MIN_CHAT_WIDTH, startWidth + delta))
+      // the viewport-aware cap (read at pointerdown) so a small window can't be dragged past the
+      // point where the video column gets crushed
+      pendingWidth = Math.min(dragMax, Math.max(MIN_CHAT_WIDTH, startWidth + delta))
       if (!rafId) rafId = requestAnimationFrame(applyResize)
     },
     { signal: mcSignal },

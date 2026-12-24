@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "看看什麼最熱門"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "未登入 · 此動態顯示你在這台裝置上追蹤的人"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "匯入你的 twitch 追蹤，在這裡追蹤別人，或登入查看帳號的追蹤"
+  },
   "mc_social_import_follows": {
     "message": "從 twitch 匯入追隨"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "請先在此瀏覽器登入 twitch"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch 回應: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch 沒有回應 · 重試"
+  },
+  "mc_local_import_sender": {
+    "message": "無法在此頁面使用你的 twitch 登入"
+  },
+  "mc_local_import_storage": {
+    "message": "無法在此瀏覽器中儲存追蹤"
   },
   "mc_input_ping_off": {
     "message": "不接收 $USER$ 的提醒",

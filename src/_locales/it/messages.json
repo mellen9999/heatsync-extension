@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "guarda cosa c'è di caldo"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "non hai effettuato l’accesso · questo feed mostra le persone che segui su questo dispositivo"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "importa i tuoi seguiti di twitch, segui persone qui o accedi per vedere i seguiti del tuo account"
+  },
   "mc_social_import_follows": {
     "message": "importa i follow da twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "accedi prima a twitch in questo browser"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch ha detto: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch non ha risposto · riprova"
+  },
+  "mc_local_import_sender": {
+    "message": "non puoi usare il tuo accesso a twitch da questa pagina"
+  },
+  "mc_local_import_storage": {
+    "message": "impossibile salvare i seguiti in questo browser"
   },
   "mc_input_ping_off": {
     "message": "niente ping da $USER$",

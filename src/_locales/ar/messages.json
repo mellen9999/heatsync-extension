@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "شاهد الرائج"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "غير مسجّل الدخول · يعرض هذا الخلاصة من تتابعهم على هذا الجهاز"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "استورد متابعاتك من تويتش، أو تابع أشخاصاً هنا، أو سجّل الدخول لرؤية متابعات حسابك"
+  },
   "mc_social_import_follows": {
     "message": "استيراد المتابَعين من twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "سجّل الدخول إلى تويتش في هذا المتصفح أولاً"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "تويتش قال: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "لم يرد تويتش · حاول مرة أخرى"
+  },
+  "mc_local_import_sender": {
+    "message": "لا يمكن استخدام تسجيل دخولك إلى تويتش من هذه الصفحة"
+  },
+  "mc_local_import_storage": {
+    "message": "تعذّر حفظ المتابعات في هذا المتصفح"
   },
   "mc_input_ping_off": {
     "message": "لا إشعارات من $USER$",

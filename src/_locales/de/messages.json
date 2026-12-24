@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "sieh, was beliebt ist"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "abgemeldet · dieser feed zeigt leute, denen du auf diesem gerät folgst"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "importiere deine twitch-follows, folge hier leuten oder melde dich an, um die follows deines kontos zu sehen"
+  },
   "mc_social_import_follows": {
     "message": "follows von twitch importieren"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "melde dich zuerst in diesem browser bei twitch an"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch sagte: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch hat nicht geantwortet · nochmal versuchen"
+  },
+  "mc_local_import_sender": {
+    "message": "dein twitch-login kann von dieser seite nicht genutzt werden"
+  },
+  "mc_local_import_storage": {
+    "message": "follows konnten in diesem browser nicht gespeichert werden"
   },
   "mc_input_ping_off": {
     "message": "keine pings von $USER$",

@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "se vad som är hett"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "utloggad · det här flödet visar folk du följer på den här enheten"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "importera dina twitch-följningar, följ folk här eller logga in för att se kontots följningar"
+  },
   "mc_social_import_follows": {
     "message": "importera följda från twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "logga in på twitch i den här webbläsaren först"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch sa: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch svarade inte · försök igen"
+  },
+  "mc_local_import_sender": {
+    "message": "ditt twitch-inlogg kan inte användas från den här sidan"
+  },
+  "mc_local_import_storage": {
+    "message": "kunde inte spara följningar i den här webbläsaren"
   },
   "mc_input_ping_off": {
     "message": "inga pingar från $USER$",

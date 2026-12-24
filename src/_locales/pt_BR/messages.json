@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "veja o que está em alta"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "sem login · este feed mostra quem você segue neste dispositivo"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "importe seus seguidos da twitch, siga gente aqui ou entre para ver os seguidos da sua conta"
+  },
   "mc_social_import_follows": {
     "message": "importar seguindo do twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "entre na twitch neste navegador primeiro"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "a twitch disse: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "a twitch não respondeu · tentar de novo"
+  },
+  "mc_local_import_sender": {
+    "message": "não dá para usar seu login da twitch a partir desta página"
+  },
+  "mc_local_import_storage": {
+    "message": "não foi possível salvar os seguidos neste navegador"
   },
   "mc_input_ping_off": {
     "message": "sem pings de $USER$",

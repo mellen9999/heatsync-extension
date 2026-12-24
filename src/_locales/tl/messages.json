@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "tingnan kung ano ang patok"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "naka-log out · ipinapakita ng feed na ito ang mga sinusundan mo sa device na ito"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "i-import ang mga sinusundan mo sa twitch, sumunod sa mga tao rito, o mag-log in para makita ang mga sinusundan ng account mo"
+  },
   "mc_social_import_follows": {
     "message": "i-import ang follows mula sa twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "mag-log in muna sa twitch sa browser na ito"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "sabi ng twitch: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "hindi sumagot ang twitch · subukan ulit"
+  },
+  "mc_local_import_sender": {
+    "message": "hindi magagamit ang twitch login mo mula sa page na ito"
+  },
+  "mc_local_import_storage": {
+    "message": "hindi mai-save ang mga sinusundan sa browser na ito"
   },
   "mc_input_ping_off": {
     "message": "walang ping mula kay $USER$",

@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "人気の投稿を見る"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "ログアウト中 · このフィードはこの端末でフォローした人を表示します"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "twitchのフォローを取り込む、ここで人をフォローする、またはログインしてアカウントのフォローを表示"
+  },
   "mc_social_import_follows": {
     "message": "twitch からフォローを取り込む"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "先にこのブラウザでtwitchにログインしてください"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitchの応答: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitchが応答しませんでした · もう一度試す"
+  },
+  "mc_local_import_sender": {
+    "message": "このページからはtwitchのログインを使えません"
+  },
+  "mc_local_import_storage": {
+    "message": "このブラウザにフォローを保存できませんでした"
   },
   "mc_input_ping_off": {
     "message": "$USER$ からの通知なし",

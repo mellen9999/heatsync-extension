@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "lihat yang lagi panas"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "belum masuk · feed ini menampilkan orang yang kamu ikuti di perangkat ini"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "impor ikutan twitch-mu, ikuti orang di sini, atau masuk untuk melihat ikutan akunmu"
+  },
   "mc_social_import_follows": {
     "message": "impor follow dari twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "masuk ke twitch di browser ini dulu"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch bilang: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch tidak menjawab · coba lagi"
+  },
+  "mc_local_import_sender": {
+    "message": "login twitch-mu tidak bisa dipakai dari halaman ini"
+  },
+  "mc_local_import_storage": {
+    "message": "tidak bisa menyimpan ikutan di browser ini"
   },
   "mc_input_ping_off": {
     "message": "tanpa ping dari $USER$",

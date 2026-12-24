@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "ראה מה חם"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "לא מחובר · הפיד הזה מציג את מי שאתה עוקב אחריו במכשיר הזה"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "ייבא את העוקבים שלך מטוויץ׳, עקוב אחרי אנשים כאן, או התחבר כדי לראות את מי שהחשבון שלך עוקב אחריו"
+  },
   "mc_social_import_follows": {
     "message": "ייבא עוקבים מ-twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "התחבר קודם לטוויץ׳ בדפדפן הזה"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "טוויץ׳ אמר: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "טוויץ׳ לא ענה · נסה שוב"
+  },
+  "mc_local_import_sender": {
+    "message": "אי אפשר להשתמש בחיבור שלך לטוויץ׳ מהדף הזה"
+  },
+  "mc_local_import_storage": {
+    "message": "לא ניתן לשמור את המעקבים בדפדפן הזה"
   },
   "mc_input_ping_off": {
     "message": "בלי פינגים מ-$USER$",

@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "vezi ce e popular"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "deconectat · acest feed arată persoanele pe care le urmărești pe acest dispozitiv"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "importă urmăririle tale de pe twitch, urmărește oameni aici sau conectează-te ca să vezi urmăririle contului tău"
+  },
   "mc_social_import_follows": {
     "message": "importă urmăririle din twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "conectează-te mai întâi la twitch în acest browser"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch a spus: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch n-a răspuns · încearcă din nou"
+  },
+  "mc_local_import_sender": {
+    "message": "conectarea ta la twitch nu poate fi folosită din această pagină"
+  },
+  "mc_local_import_storage": {
+    "message": "urmăririle nu au putut fi salvate în acest browser"
   },
   "mc_input_ping_off": {
     "message": "fără ping-uri de la $USER$",

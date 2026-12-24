@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "देखो क्या हॉट है"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "लॉग आउट · यह फ़ीड इस डिवाइस पर तुम्हारे फ़ॉलो किए लोगों को दिखाता है"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "अपने twitch फ़ॉलो इम्पोर्ट करो, यहाँ लोगों को फ़ॉलो करो, या अपने खाते के फ़ॉलो देखने के लिए लॉग इन करो"
+  },
   "mc_social_import_follows": {
     "message": "twitch से फ़ॉलो इम्पोर्ट करो"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "पहले इस ब्राउज़र में twitch में लॉग इन करें"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch ने कहा: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch ने जवाब नहीं दिया · फिर कोशिश करो"
+  },
+  "mc_local_import_sender": {
+    "message": "इस पेज से तुम्हारा twitch लॉगिन इस्तेमाल नहीं हो सकता"
+  },
+  "mc_local_import_storage": {
+    "message": "इस ब्राउज़र में फ़ॉलो सेव नहीं हो सके"
   },
   "mc_input_ping_off": {
     "message": "$USER$ से कोई पिंग नहीं",

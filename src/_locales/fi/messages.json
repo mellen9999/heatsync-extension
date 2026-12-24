@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "katso mikä on kuumaa"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "et ole kirjautunut · tämä syöte näyttää tällä laitteella seuraamasi ihmiset"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "tuo twitch-seurattavasi, seuraa ihmisiä täällä tai kirjaudu nähdäksesi tilisi seurattavat"
+  },
   "mc_social_import_follows": {
     "message": "tuo seurannat twitchistä"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "kirjaudu ensin twitchiin tässä selaimessa"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch sanoi: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch ei vastannut · yritä uudelleen"
+  },
+  "mc_local_import_sender": {
+    "message": "twitch-kirjautumistasi ei voi käyttää tältä sivulta"
+  },
+  "mc_local_import_storage": {
+    "message": "seurattavia ei voitu tallentaa tähän selaimeen"
   },
   "mc_input_ping_off": {
     "message": "ei pingejä käyttäjältä $USER$",

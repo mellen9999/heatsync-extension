@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "pozri, čo je top"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "nie si prihlásený · tento kanál ukazuje ľudí, ktorých sleduješ na tomto zariadení"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "naimportuj svoje sledované z twitchu, sleduj tu ľudí alebo sa prihlás a uvidíš sledovaných zo svojho účtu"
+  },
   "mc_social_import_follows": {
     "message": "importovať sledovania z twitchu"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "najprv sa v tomto prehliadači prihlás na twitch"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch povedal: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch neodpovedal · skús znova"
+  },
+  "mc_local_import_sender": {
+    "message": "z tejto stránky sa nedá použiť tvoje prihlásenie na twitch"
+  },
+  "mc_local_import_storage": {
+    "message": "sledovaných sa v tomto prehliadači nepodarilo uložiť"
   },
   "mc_input_ping_off": {
     "message": "žiadne upozornenia od $USER$",

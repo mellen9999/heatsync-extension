@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "zobacz, co jest gorące"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "niezalogowany · ten kanał pokazuje osoby, które obserwujesz na tym urządzeniu"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "zaimportuj obserwowanych z twitcha, obserwuj tu ludzi albo zaloguj się, by zobaczyć obserwowanych z konta"
+  },
   "mc_social_import_follows": {
     "message": "importuj obserwowanych z twitcha"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "najpierw zaloguj się w twitchu w tej przeglądarce"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch odpowiedział: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch nie odpowiedział · spróbuj ponownie"
+  },
+  "mc_local_import_sender": {
+    "message": "nie można użyć logowania do twitcha z tej strony"
+  },
+  "mc_local_import_storage": {
+    "message": "nie udało się zapisać obserwowanych w tej przeglądarce"
   },
   "mc_input_ping_off": {
     "message": "bez pingów od $USER$",

@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "δες τι είναι δημοφιλές"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "δεν έχεις συνδεθεί · αυτό το feed δείχνει όσους ακολουθείς σε αυτή τη συσκευή"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "εισήγαγε τα follows σου από το twitch, ακολούθησε άτομα εδώ ή συνδέσου για να δεις τα follows του λογαριασμού σου"
+  },
   "mc_social_import_follows": {
     "message": "εισαγωγή ακολούθων από το twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "συνδέσου πρώτα στο twitch σε αυτό το πρόγραμμα περιήγησης"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "το twitch είπε: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "το twitch δεν απάντησε · δοκίμασε ξανά"
+  },
+  "mc_local_import_sender": {
+    "message": "δεν μπορεί να χρησιμοποιηθεί η σύνδεσή σου στο twitch από αυτή τη σελίδα"
+  },
+  "mc_local_import_storage": {
+    "message": "δεν ήταν δυνατή η αποθήκευση των follows σε αυτό το πρόγραμμα περιήγησης"
   },
   "mc_input_ping_off": {
     "message": "χωρίς ping από $USER$",

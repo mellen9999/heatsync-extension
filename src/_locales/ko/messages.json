@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "지금 인기 있는 글 보기"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "로그아웃 상태 · 이 피드는 이 기기에서 팔로우한 사람을 보여줘요"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "twitch 팔로우를 가져오거나, 여기서 사람을 팔로우하거나, 로그인해서 계정의 팔로우를 확인하세요"
+  },
   "mc_social_import_follows": {
     "message": "twitch 팔로우 가져오기"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "먼저 이 브라우저에서 twitch에 로그인하세요"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch 응답: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch가 응답하지 않았어요 · 다시 시도"
+  },
+  "mc_local_import_sender": {
+    "message": "이 페이지에서는 twitch 로그인을 사용할 수 없어요"
+  },
+  "mc_local_import_storage": {
+    "message": "이 브라우저에 팔로우를 저장하지 못했어요"
   },
   "mc_input_ping_off": {
     "message": "$USER$ 알림 끄기",

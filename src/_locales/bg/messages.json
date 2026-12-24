@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "виж какво е горещо"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "не си влязъл · този поток показва хората, които следваш на това устройство"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "импортирай следваните си в twitch, следвай хора тук или влез, за да видиш следваните от акаунта си"
+  },
   "mc_social_import_follows": {
     "message": "импортирай последваните от twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "първо влез в twitch в този браузър"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch каза: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch не отговори · опитай пак"
+  },
+  "mc_local_import_sender": {
+    "message": "не може да се ползва входът ти в twitch от тази страница"
+  },
+  "mc_local_import_storage": {
+    "message": "следваните не можаха да се запазят в този браузър"
   },
   "mc_input_ping_off": {
     "message": "без пингове от $USER$",

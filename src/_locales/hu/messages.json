@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "nézd meg, mi a felkapott"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "kijelentkezve · ez a feed az ezen az eszközön követett embereket mutatja"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "importáld a twitch-követéseidet, kövess embereket itt, vagy jelentkezz be a fiókod követéseinek megtekintéséhez"
+  },
   "mc_social_import_follows": {
     "message": "követések importálása twitchről"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "előbb jelentkezz be a twitchre ebben a böngészőben"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "a twitch ezt mondta: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "a twitch nem válaszolt · próbáld újra"
+  },
+  "mc_local_import_sender": {
+    "message": "a twitch-bejelentkezésed nem használható erről az oldalról"
+  },
+  "mc_local_import_storage": {
+    "message": "a követéseket nem sikerült elmenteni ebben a böngészőben"
   },
   "mc_input_ping_off": {
     "message": "ne pingeljen $USER$",

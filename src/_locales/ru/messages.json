@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "посмотреть, что горячее"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "ты не вошёл · эта лента показывает людей, на которых ты подписан на этом устройстве"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "импортируй свои подписки из twitch, подписывайся на людей здесь или войди, чтобы увидеть подписки аккаунта"
+  },
   "mc_social_import_follows": {
     "message": "импорт подписок из twitch"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "сначала войди в twitch в этом браузере"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch ответил: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch не ответил · попробуй ещё раз"
+  },
+  "mc_local_import_sender": {
+    "message": "с этой страницы нельзя использовать твой вход в twitch"
+  },
+  "mc_local_import_storage": {
+    "message": "не удалось сохранить подписки в этом браузере"
   },
   "mc_input_ping_off": {
     "message": "без пингов от $USER$",

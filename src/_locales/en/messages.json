@@ -4147,6 +4147,12 @@
   "mc_feed_see_hot": {
     "message": "see what's hot"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "signed out · this feed shows people you follow on this device"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "import your twitch follows, follow people here, or log in to see your account's follows"
+  },
   "mc_social_import_follows": {
     "message": "import follows from twitch"
   },
@@ -8004,6 +8010,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "log in to twitch in this browser first"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch said: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch didn't answer · try again"
+  },
+  "mc_local_import_sender": {
+    "message": "can't use your twitch login from this page"
+  },
+  "mc_local_import_storage": {
+    "message": "couldn't save follows in this browser"
   },
   "mc_input_ping_off": {
     "message": "no pings from $USER$",

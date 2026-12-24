@@ -4128,6 +4128,12 @@
   "mc_feed_see_hot": {
     "message": "看看什么最热门"
   },
+  "mc_feed_signed_out_empty": {
+    "message": "未登录 · 此动态显示你在这台设备上关注的人"
+  },
+  "mc_feed_signed_out_sub": {
+    "message": "导入你的 twitch 关注，在这里关注别人，或登录查看账号的关注"
+  },
   "mc_social_import_follows": {
     "message": "从 twitch 导入关注"
   },
@@ -7973,6 +7979,23 @@
   },
   "mc_local_import_twitch_login": {
     "message": "请先在此浏览器登录 twitch"
+  },
+  "mc_local_import_twitch_said": {
+    "message": "twitch 返回: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_local_import_twitch_down": {
+    "message": "twitch 没有响应 · 重试"
+  },
+  "mc_local_import_sender": {
+    "message": "无法在此页面使用你的 twitch 登录"
+  },
+  "mc_local_import_storage": {
+    "message": "无法在此浏览器中保存关注"
   },
   "mc_input_ping_off": {
     "message": "不接收 $USER$ 的提醒",

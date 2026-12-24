@@ -9602,6 +9602,7 @@
     // Store reference for cleanup on extension reload
     window._heatsyncTabHandler = tabHandler
     document.addEventListener('keydown', tabHandler, { capture: true, signal }) // CAPTURE phase - runs before Twitch handlers
+    document.addEventListener('heatsync-vi-escape', resetTabComplete, { signal })
 
     log(' Tab completion ready')
   }

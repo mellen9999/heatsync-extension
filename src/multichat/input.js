@@ -1201,12 +1201,10 @@ const SLASH_COMMANDS = slashCommandsFor('ext')
 
 const slashAcState = { active: false, matches: [], index: 0 }
 
-// vi-mode (src/content/vi-mode.js, same isolated world) asks this before treating
-// Escape as enter-normal-mode. Every composer overlay closes on Escape via
-// its own handler — vi's window-capture intercept starved them all: the
-// dropdown stayed open, the user got dumped into normal mode mid-message,
-// and the next letters silently ran as vim motions. Any new Escape-owning
-// overlay must add its open-state here.
+// vi-mode (src/content/vi-mode.js, same isolated world) asks this on Escape: a
+// composer overlay closes through its own handler, so vi switches to normal mode
+// AND lets the key through; otherwise vi keeps the key to itself. Any new
+// Escape-owning overlay must add its open-state here.
 window.__hsEscOwned = () => {
   try {
     if (emojiAcState.active || mentionAcState.active || slashAcState.active || acState.active) return true

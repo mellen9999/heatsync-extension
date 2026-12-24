@@ -742,16 +742,19 @@
   function handleInsertMode(e) {
     // Only intercept Escape in insert mode
     if (e.key === 'Escape') {
-      // A composer overlay owns this Escape (autocomplete dropdown, emote
-      // picker, ctx menu, armed reply) — pass it through so the overlay's
-      // own handler closes it. Intercepting here starved them all AND
-      // dumped the user into normal mode mid-message, where the next
-      // letters silently ran as motions instead of typing.
+      // One Escape always leaves insert, popup or not. A multichat overlay
+      // (dropdown, picker, ctx menu, armed reply, or a Tab cycle with nothing
+      // left on screen) closes through its own handler, so the key goes on to it.
+      // Passing it through INSTEAD of switching cost a second press.
+      let owned = false
       try {
-        if (window.__hsEscOwned?.()) return
+        owned = !!window.__hsEscOwned?.()
       } catch (_) {}
-      e.preventDefault()
-      e.stopImmediatePropagation()
+      if (!owned) {
+        // the key stops here, so the kick / youtube popups are told directly
+        document.dispatchEvent(new Event('heatsync-vi-escape'))
+        blockEvent(e)
+      }
       // Finalize . repeat recording
       if (recording) {
         const afterText = getText(activeEl)
@@ -768,7 +771,13 @@
       // Read current cursor position from DOM
       cursor = getCursorPos(activeEl)
       if (cursor > 0) cursor-- // vim: back one on escape
-      enterNormal(activeEl)
+      const el = activeEl
+      enterNormal(el)
+      // closing a Tab cycle rewraps the completion and can drop the block cursor
+      if (owned)
+        setTimeout(() => {
+          if (activeEl === el && mode === 'normal') syncCursor(el)
+        })
     }
     // Everything else passes through (Tab, Enter, typing, etc.)
   }
@@ -819,9 +828,9 @@
       return
     }
 
-    // Overlay-owned Escape (dropdown/picker/ctx/reply) closes the overlay —
-    // same pass-through as insert mode; blocking it here stranded open
-    // overlays whenever the user was in normal mode.
+    // Overlay-owned Escape (dropdown/picker/ctx/reply) closes the overlay;
+    // blocking it here stranded open overlays whenever the user was in
+    // normal mode.
     if (key === 'Escape' && !pendingCmd && !operator) {
       try {
         if (window.__hsEscOwned?.()) return

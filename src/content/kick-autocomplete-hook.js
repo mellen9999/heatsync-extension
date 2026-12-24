@@ -585,6 +585,7 @@
   }
   document.addEventListener('input', onEditor(handleInput), { signal: sig, capture: true })
   document.addEventListener('keydown', onEditor(handleKeydown), { capture: true, signal: sig })
+  document.addEventListener('heatsync-vi-escape', hideEmoteDropdown, { signal: sig })
   document.addEventListener(
     'focusout',
     onEditor(() => {

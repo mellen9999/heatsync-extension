@@ -1568,6 +1568,7 @@
       { capture: true, signal },
     )
 
+    document.addEventListener('heatsync-vi-escape', hideAutocomplete, { signal })
     document.addEventListener('paste', (e) => chatInputOf(e) && handleMediaPaste(e), { signal, capture: true })
     document.addEventListener('drop', (e) => chatInputOf(e) && handleMediaDrop(e), { signal, capture: true })
 

@@ -326,15 +326,16 @@ function hsTtModsOf(el) {
  * What an emote's hover label says about where it really comes from: its provider, and its scope ("7tv
  * channel", "twitch follower", "7tv personal") when the emote carries one (data-scope, stamped where the global and channel sets are built;
  * shared/emote-source-label.ts decides which). The scope word is translated, the provider's name is not.
- * An emote in a heatsync inventory with no other origin on record is heatsync's own. '' words = unknown.
+ * "heatsync" only for a file heatsync itself hosts (an upload); a saved copy of a 7tv emote, a sender's inventory
+ * row and a ticket's pick say 7tv, because the address they draw from does. An origin nothing says = no words:
+ * the card shows the name alone, never a guess and never "heatsync".
  * @returns {{provider: string, words: string}}
  */
-function hsTipSourceWords(source, scope, url, fromInv) {
+function hsTipSourceWords(source, scope, url) {
   const named = hsEmoteLaw.emoteSourceLabel({ provider: source, scope, url })
-  const provider = named.provider || (fromInv ? 'heatsync' : '')
+  const provider = named.provider
   if (!provider) return { provider: '', words: '' }
-  const sc = named.provider ? named.scope : ''
-  const words = sc ? t(`mc_tip_src_${sc}`, [provider]) : provider
+  const words = named.scope ? t(`mc_tip_src_${named.scope}`, [provider]) : provider
   return { provider, words }
 }
 
@@ -452,18 +453,16 @@ function showEmoteTooltip(e, emoteName, emoteUrl, state, source, hoveredImg, own
   // Show state with source for globals. 2-state model: 'unadded' is no
   // longer a user-facing tier (click pastes, doesn't add — auto-add fires
   // at send time silently), so fall it through to the source-label branch.
-  // data-inv marks emotes that render via a heatsync inventory (stamped by
-  // processEmotes' _lookup). The VIEWER-relative label is "inventory" only
-  // when it's in YOUR set (state 'owned'). Any other emote says where it
-  // really comes from: its provider, and its scope ("7tv channel") when the
-  // emote carries one (data-scope, stamped where the global and channel sets
-  // are built; shared/emote-source-label.ts decides the words). An inventory
-  // emote named "heatsync" only when it really is heatsync's own; a saved
-  // copy of a 7tv emote says 7tv.
+  // The VIEWER-relative label is "saved" only when it's in YOUR set (state
+  // 'owned'). Any other emote says where it really comes from: its provider,
+  // and its scope ("7tv channel") when the emote carries one (data-scope,
+  // stamped where the global and channel sets are built;
+  // shared/emote-source-label.ts decides the words). Where an inventory kept
+  // it (data-inv) is no origin: "heatsync" only for a file heatsync hosts, a
+  // saved copy of a 7tv emote says 7tv, and an unplaceable one says nothing.
   const wrapper = (hoveredImg || e.target)?.closest?.('.hs-mc-emote-wrapper')
-  const fromInv = wrapper?.dataset.inv === '1' || hoveredImg?.dataset?.inv === '1'
   const scope = wrapper?.dataset.scope || hoveredImg?.dataset?.scope || ''
-  const { provider, words: providerWords } = hsTipSourceWords(source, scope, emoteUrl, fromInv)
+  const { provider, words: providerWords } = hsTipSourceWords(source, scope, emoteUrl)
   let label
   if (state === 'owned') {
     label = t('mc_emote_in_set')
@@ -472,11 +471,11 @@ function showEmoteTooltip(e, emoteName, emoteUrl, state, source, hoveredImg, own
   } else if (state === 'cw') {
     label = (hoveredImg || e.target)?.closest?.('.hs-mc-emote-cw')?.dataset.cw || t('mc_tip_hidden')
   } else {
-    // Global / channel / sub - show source with appropriate scope
-    const sourceName = providerWords || source || t('mc_common_unknown')
+    // Global / channel / sub - show source with appropriate scope; no known origin = no provider word
+    const sourceName = providerWords
     if (state === 'sub') {
       // Twitch sub emote — show broadcaster as scope so it's specific
-      label = owner ? t('mc_tip_owner_sub', [owner, sourceName]) : sourceName
+      label = owner && sourceName ? t('mc_tip_owner_sub', [owner, sourceName]) : sourceName
     } else {
       label = sourceName
     }
@@ -497,13 +496,9 @@ function showEmoteTooltip(e, emoteName, emoteUrl, state, source, hoveredImg, own
     hoveredImg?.classList?.contains?.('hs-state-nsfw')
   if (isNsfw) label = t('mc_tip_nsfw', [label])
   stateEl.textContent = label
-  // the fill follows the provider the label names (an unnamed source keeps its own word)
-  const fillKey = provider
-    ? hsEmoteLaw.emoteSourceClass(provider)
-    : `src-${String(source || '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, '')}`
-  const srcClass = state !== 'owned' && state !== 'blocked' && fillKey !== 'src-' ? ` ${fillKey}` : ''
+  // the fill follows the provider the label names; no provider named = no fill (never the raw source word)
+  const fillKey = provider ? hsEmoteLaw.emoteSourceClass(provider) : ''
+  const srcClass = state !== 'owned' && state !== 'blocked' && fillKey ? ` ${fillKey}` : ''
   stateEl.className = `tooltip-source ${state || 'global'}${srcClass}${isStale ? ' stale' : ''}${isNsfw ? ' nsfw' : ''}`
 
   // Position: anchor above the emote element

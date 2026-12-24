@@ -656,6 +656,8 @@
       box-sizing: border-box; /* padding + border sit inside the 100% + 16px, or the chip pokes 6px out of each side */
       text-align: center;
     }
+    /* an emote whose origin nothing says has no label: no empty bar under its name */
+    #hs-emote-tooltip .tooltip-source:empty { display: none; }
     /* 2-state tooltip source chip: pasteable states use the project's
        hover convention (white bg + black text). Per-provider chips below
        (src-7tv, src-bttv, etc.) still carry their brand colors as the

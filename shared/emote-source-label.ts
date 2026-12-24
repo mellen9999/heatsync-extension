@@ -6,10 +6,15 @@
  * The words themselves ("global", "channel", "sub") are each client's own translation; this file
  * only decides WHICH provider and WHICH scope, never the sentence.
  *
- * Provider: what the emote object says it is, else what the address it is drawn from says. A saved
- * copy of a 7tv emote lives in a heatsync inventory and used to be called "heatsync" there; its
- * address (cdn.7tv.app) is the truth. "heatsync" is only for what really is heatsync's: an upload,
- * or a picture heatsync hosts with no other origin.
+ * Provider, in this order, first answer wins:
+ *   1. the picture's own address: a third-party host (cdn.7tv.app, cdn.betterttv.net...) or heatsync's own mirror
+ *      of one (/e/7tv/<id>) names its provider, whatever the emote object, a saved copy or a ticket claims. A
+ *      saved copy of a 7tv emote is 7tv; a sender's ticket cannot relabel a picture.
+ *   2. what the emote object says it is, when that is a real origin (7tv, bttv, ffz, twitch, kick, youtube, emoji).
+ *   3. "heatsync", only when the file is literally on heatsync's own servers (an upload: /uploads/, /emotes/ on
+ *      heatsync.org, cdn.heatsync.org or relative). A word like "inventory", "extension" or "hs" is a place the
+ *      emote was kept, never where it comes from.
+ *   4. nothing: '' = unknown, and the card draws no provider. Never a guess, never a fallback to heatsync.
  *
  * Scope: only when the emote object CARRIES it (`scope`: the pool it came out of, stamped where the
  * global and channel sets are built; or a twitch set type in `provider`/`kind`; or a flag the emote holds:
@@ -59,11 +64,16 @@ const DIRECT: Readonly<Record<string, SourceProvider>> = {
   youtube: 'youtube',
   yt: 'youtube',
   emoji: 'emoji',
-  heatsync: 'heatsync',
 }
 
-/** our own: an upload, a saved copy, an imported one. The address decides whose it was before */
-const OURS: ReadonlySet<string> = new Set(['inventory', 'upload', 'imported', 'hs', 'custom'])
+/** the origins heatsync's own address mirrors under /e/<provider>/<id> (server/routes/emote-mirror.ts) */
+const MIRRORED: Readonly<Record<string, SourceProvider>> = { '7tv': '7tv', bttv: 'bttv', ffz: 'ffz' }
+
+/** heatsync's own origins (config/env.ts: BASE_URL, CDN_ORIGIN), or no host at all (a path on whichever one served it) */
+const OWN = String.raw`(?:(?:https?:)?\/\/(?:cdn\.)?heatsync\.org)?`
+const MIRROR_RE = new RegExp(`^${OWN}\\/e\\/(7tv|bttv|ffz)\\/([^/?#]+)`)
+/** a file heatsync stores itself: an upload, or a seeded asset */
+const HOSTED_RE = new RegExp(`^${OWN}\\/(?:uploads|emotes)\\/`)
 
 /** twitch's set types, by where they are offered: a sub emote is the broadcaster's tier, a follower or bits one is that tier's own */
 const TWITCH_KIND: Readonly<Record<string, SourceScope | ''>> = {
@@ -81,15 +91,22 @@ const TWITCH_KIND: Readonly<Record<string, SourceScope | ''>> = {
   rewards: '',
 }
 
-/** the provider a picture's address names, or '' */
+/** the provider a picture's address names, or '': a third-party host, or heatsync's own mirror of one */
 export function providerOfUrl(url: string | null | undefined): SourceProvider | '' {
   if (!url) return ''
+  const mirror = MIRROR_RE.exec(url)
+  if (mirror) return MIRRORED[mirror[1]]
   if (url.includes('cdn.7tv.app')) return '7tv'
   if (url.includes('cdn.betterttv.net')) return 'bttv'
   if (url.includes('cdn.frankerfacez.com')) return 'ffz'
   if (url.includes('static-cdn.jtvnw.net')) return 'twitch'
   if (url.includes('kick.com') || url.includes('kick-static')) return 'kick'
   return ''
+}
+
+/** true only for a file on heatsync's own servers: the one thing "heatsync" may say */
+export function isHeatsyncHosted(url: string | null | undefined): boolean {
+  return !!url && HOSTED_RE.test(url)
 }
 
 const SCOPED: ReadonlySet<SourceProvider> = new Set(['7tv', 'bttv', 'ffz', 'twitch', 'kick'])
@@ -101,18 +118,15 @@ export function emoteSourceClass(provider: SourceProvider | ''): string {
 
 export function emoteSourceLabel(e: SourceInput | null | undefined): SourceLabel {
   const raw = String(e?.provider ?? '').toLowerCase()
-  let provider: SourceProvider | '' = DIRECT[raw] ?? ''
   let scope: SourceScope | '' = ''
-  if (!provider && raw in TWITCH_KIND) {
-    provider = 'twitch'
-    scope = TWITCH_KIND[raw] as SourceScope | ''
-  }
-  if (!provider && OURS.has(raw)) provider = providerOfUrl(e?.url) || 'heatsync'
-  if (!provider && !raw) provider = providerOfUrl(e?.url)
-  if (provider === 'heatsync') provider = providerOfUrl(e?.url) || 'heatsync'
+  const known = Object.hasOwn(TWITCH_KIND, raw)
+  let provider: SourceProvider | '' = providerOfUrl(e?.url) || (Object.hasOwn(DIRECT, raw) ? DIRECT[raw] : '')
+  if (!provider && known) provider = 'twitch'
+  if (provider === 'twitch' && known) scope = TWITCH_KIND[raw] as SourceScope | ''
+  if (!provider && isHeatsyncHosted(e?.url)) provider = 'heatsync'
   if (!SCOPED.has(provider as SourceProvider)) return { provider, scope: '' }
   const kind = String(e?.kind ?? '').toLowerCase()
-  if (!scope && provider === 'twitch' && kind in TWITCH_KIND) scope = TWITCH_KIND[kind] as SourceScope | ''
+  if (!scope && provider === 'twitch' && Object.hasOwn(TWITCH_KIND, kind)) scope = TWITCH_KIND[kind] as SourceScope | ''
   const given = String(e?.scope ?? '').toLowerCase()
   // a twitch set type is more exact than the pool it sat in (a sub emote is the broadcaster's own tier)
   if (!scope && (given === 'global' || given === 'channel')) scope = given
@@ -125,6 +139,8 @@ export function emoteSourceLabel(e: SourceInput | null | undefined): SourceLabel
   return { provider, scope }
 }
 
+const MIRROR_HOST: Readonly<Record<string, string>> = { '7tv': 'cdn.7tv.app', bttv: 'cdn.betterttv.net', ffz: 'cdn.frankerfacez.com' }
+
 const PIC_RE: readonly RegExp[] = [
   /(cdn\.7tv\.app|cdn\.betterttv\.net|cdn\.frankerfacez\.com)\/emote\/([^/?#]+)/,
   /(files\.kick\.com)\/emotes\/(\d+)\//,
@@ -134,6 +150,9 @@ const PIC_RE: readonly RegExp[] = [
 /** a picture across copies, sizes and names: its provider's host + the provider's own id. '' = nothing to compare */
 export function emotePicId(url: string | null | undefined): string {
   if (!url) return ''
+  // heatsync's own mirror of a third-party picture is that picture
+  const mirror = MIRROR_RE.exec(url)
+  if (mirror) return `${MIRROR_HOST[mirror[1]]}/${mirror[2]}`
   for (const re of PIC_RE) {
     const m = re.exec(url)
     if (m) return `${m[1]}/${m[2]}`

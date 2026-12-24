@@ -37,9 +37,18 @@ const pick = (name = 'DmPick', url = seven, source = '7tv') => ({
   variant: true,
 })
 
-function rig({ blocked = [], addOk = true, global = [] } = {}) {
+// the send path's own slash parse, cut down to what this file needs: the command word, whisper read as w
+const resolveSlashCmd = (text) => {
+  const m = /^\/(\w+)(?:\s+([\s\S]*))?$/.exec(text)
+  return m ? { cmd: m[1].toLowerCase() === 'whisper' ? 'w' : m[1].toLowerCase(), rest: m[2] || '' } : null
+}
+function rig({ blocked = [], addOk = true, global = [], signedOut = false, room = [] } = {}) {
   const calls = { add: [] }
+  const roomPool = new Map(room.map((n) => [n, { url: seven, source: '7tv' }]))
   const env = {
+    hsAuthToken: signedOut ? false : 'tok',
+    resolveSlashCmd,
+    activeTabEmotePools: () => [roomPool],
     ...pickRig(),
     putBackPick,
     acState: { active: true, matches: [], index: 0, search: '' },
@@ -112,6 +121,35 @@ describe("a dm line adds its picks through chat's own function and gate", () => 
       expect(await r.autoAddInputEmotes('/dm bob DmPick')).toEqual([])
       expect(r.env.viewerPersonalEmotes.has('DmPick')).toBe(false)
     }
+  })
+})
+
+describe("signed out, a whisper's pick of the room's own emote is saved: the whisper has no room", () => {
+  // the room's DmPick, picked with tab in a channel's box (the room already draws it there)
+  for (const line of ['/w bob DmPick hi', '/whisper bob DmPick', '/dm bob DmPick', '/r DmPick hi']) {
+    test(`${line.split(' ')[0]}: added to this device's emotes, so the sent row draws it`, async () => {
+      const r = rig({ signedOut: true, room: ['DmPick'] })
+      r.insertCompletionKeepOpen(pick('DmPick', seven, '7tv'))
+      expect(await r.autoAddInputEmotes(line)).toEqual(['DmPick'])
+      expect(r.env.viewerPersonalEmotes.get('DmPick')?.url).toBe(seven)
+    })
+  }
+  test('the same pick sent into the room is not saved: the room gives it already', () => {
+    const r = rig({ signedOut: true, room: ['DmPick'] })
+    r.insertCompletionKeepOpen(pick('DmPick', seven, '7tv'))
+    expect(r.autoAddInputEmotes('DmPick hi')).toBeNull()
+    expect(r.calls.add).toEqual([])
+  })
+  test('"//w" is a line sent into the room, not a whisper', () => {
+    const r = rig({ signedOut: true, room: ['DmPick'] })
+    r.insertCompletionKeepOpen(pick('DmPick', seven, '7tv'))
+    expect(r.autoAddInputEmotes('//w bob DmPick')).toBeNull()
+  })
+  test('a word typed by hand in a whisper is still never saved', () => {
+    const r = rig({ signedOut: true, room: ['hey'] })
+    r.recentRemoteCompletions.set('hey', { url: seven, source: '7tv' })
+    expect(r.autoAddInputEmotes('/w bob hey')).toBeNull()
+    expect(r.calls.add).toEqual([])
   })
 })
 

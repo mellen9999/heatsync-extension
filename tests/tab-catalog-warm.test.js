@@ -12,6 +12,7 @@ import { cwCatsOf } from '../src/lib/emote-cw.js'
 const ROOT = join(import.meta.dir, '..', 'src', 'multichat')
 const CATALOG = readFileSync(join(ROOT, 'catalog-search.js'), 'utf8')
 const EMOTES = readFileSync(join(ROOT, 'emotes.js'), 'utf8')
+const RUNGS = readFileSync(join(ROOT, 'emote-rungs.js'), 'utf8')
 const from = EMOTES.indexOf('async function mcSearch7tvApi')
 const to = EMOTES.indexOf('// Native HeatSync emote directory.')
 
@@ -81,7 +82,8 @@ beforeEach(() => {
     'Image',
     'setTimeout',
     'clearTimeout',
-    `${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { catalogAsk, catalogWarm, catalogPreload, mcSearch7tvApi, mcSearchBttvApi, mcSearchFfzApi }`,
+    // the chip's file at the 1x rung: emotes.js getChatResUrl over the real ladders
+    `${RUNGS}\nconst getChatResUrl = (u, v) => hsEmoteFileUrl(u, 1, v)\n${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { catalogAsk, catalogWarm, catalogPreload, mcSearch7tvApi, mcSearchBttvApi, mcSearchFfzApi }`,
   )(apiFetch, { '7tv': 24, bttv: 100, ffz: 200 }, cwCatsOf, FakeImage, fakeSetTimeout, fakeClear)
 })
 
@@ -173,6 +175,16 @@ describe('the next pictures load before the press', () => {
     expect(images[0]).toBe('https://cdn.example/7tv/bbqSauce.webp')
     rig.catalogPreload([hit('7tv', 'bbqSauce'), hit('bttv', 'bbqPls')]) // the cycle asks again
     expect(images).toHaveLength(5)
+  })
+
+  test('the file warmed is the file the Tab chip draws (its rung, webp), not the catalog raw one', () => {
+    // a 7tv search hit comes as the 4x avif; the chip asks getChatResUrl for the 1x webp, so warming the raw
+    // file left the chip's own file to load at the press, drawn as the name until it landed
+    rig.catalogPreload([
+      { ...hit('7tv', 'bbqSauce'), url: 'https://cdn.7tv.app/emote/01ABC/4x.avif' },
+      { ...hit('bttv', 'bbqPls'), url: 'https://cdn.betterttv.net/emote/5f1/3x.webp' },
+    ])
+    expect(images).toEqual(['https://cdn.7tv.app/emote/01ABC/1x.webp', 'https://cdn.betterttv.net/emote/5f1/1x.webp'])
   })
 
   test('a flagged or non-https picture is never fetched ahead', () => {

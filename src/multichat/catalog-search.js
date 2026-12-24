@@ -122,11 +122,14 @@ function catalogPreload(items) {
     if (typeof url !== 'string' || !url.startsWith('https://')) continue
     if (cwCatsOf(e)?.length) continue
     n++
-    if (catalogPreloaded.has(url)) continue
+    // the file the Tab chip will draw (its rung, webp for 7tv), not the catalog's raw one: warming another
+    // file left the chip waiting on its own, drawn as the name until it landed
+    const src = getChatResUrl(url, /** @type {any} */ (e).variants)
+    if (catalogPreloaded.has(src)) continue
     if (catalogPreloaded.size >= CATALOG_PRELOADED_MAX) catalogPreloaded.delete(catalogPreloaded.values().next().value)
-    catalogPreloaded.add(url)
+    catalogPreloaded.add(src)
     const img = new Image()
-    img.src = url
+    img.src = src
     img.decode?.().catch(() => {})
   }
 }

@@ -29,7 +29,6 @@ const BRIDGED = [
   ['chatFilterRules', 'chatFilterRules'],
   ['colonListOrder', 'colonListOrder'],
   ['firstChatterGlow', 'firstChatterGlow'],
-  ['flame', 'flame'],
   ['heatBars', 'heatBars'],
   ['hiddenPaintUsers', 'hiddenPaintUsers'],
   ['hideBots', 'hideBots'],

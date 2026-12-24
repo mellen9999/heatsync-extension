@@ -120,7 +120,7 @@ async function sweep(host: string, url: string) {
 
     const t0 = Date.now()
     let errBase = await hsErrors()
-    // E2E_S13_KEYS=flame,heatBars runs just those settings
+    // E2E_S13_KEYS=subFlair,heatBars runs just those settings
     const keys = (process.env.E2E_S13_KEYS || '').split(',').filter(Boolean)
     const all = steps().filter((s) => !keys.length || keys.includes(s.key))
     // one name for the sweep's pass and every fail inside it, so a change that tripped once and a rerun that

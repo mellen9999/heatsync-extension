@@ -757,7 +757,7 @@ const SETTINGS = [
     ],
   },
 
-  // name marks (name-marks.js): sub flair, 🔥, heat bar before a twitch chatter's name
+  // name marks (name-marks.js): sub flair, heat bar before a twitch chatter's name
   {
     key: 'subFlair',
     type: 'bool',
@@ -768,19 +768,6 @@ const SETTINGS = [
     sectionKey: 'btn_settings_cosmetics',
     labelKey: 'mc_settings_sub_flair',
     tipKey: 'mc_settings_sub_flair_desc',
-    control: 'pill',
-    rerender: true,
-  },
-  {
-    key: 'flame',
-    type: 'bool',
-    default: true,
-    scope: 'sync',
-    category: 'display',
-    section: 'cosmetics',
-    sectionKey: 'btn_settings_cosmetics',
-    labelKey: 'mc_settings_flame_mark',
-    tipKey: 'mc_settings_flame_mark_desc',
     control: 'pill',
     rerender: true,
   },
@@ -1008,7 +995,7 @@ const SETTINGS = [
     labelKey: 'mc_settings_share_emotes',
     tipKey: 'mc_settings_share_emotes_desc',
     control: 'pill',
-    alias: 'privacy ticket hello mark flame signed out send tell',
+    alias: 'privacy ticket hello signed out send tell',
   },
   {
     // Default off, as the composer has always been. Read at build time of the composer and

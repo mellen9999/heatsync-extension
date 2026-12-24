@@ -43,28 +43,12 @@ describe('heat bar tiers (heatsync-chat contract)', () => {
 })
 
 describe('who wears what', () => {
-  test('the flame never sits with a bar', () => {
-    for (const f of [false, true])
-      for (const b of [false, true])
-        for (const k of [false, true])
-          for (const mine of [false, true])
-            for (const h of [0, 4, 5, 49, 50, 999, 1000, 5000]) {
-              const w = hsMarksWear(f, b, k, mine, h)
-              expect(w.flame && w.bar).toBeFalsy()
-            }
-  })
-  test('cases', () => {
-    expect(hsMarksWear(true, true, true, false, 3)).toEqual({ flame: true, bar: null })
-    expect(hsMarksWear(true, true, true, false, 7).flame).toBe(false)
-    expect(hsMarksWear(true, true, true, false, 7).bar).not.toBeNull()
-    expect(hsMarksWear(true, true, false, false, 0)).toEqual({ flame: false, bar: null })
-    // your own line wears it too, even before your emote set is known (2026-11-05)
-    expect(hsMarksWear(true, true, true, true, 3).flame).toBe(true)
-    expect(hsMarksWear(true, true, false, true, 0).flame).toBe(true)
-    expect(hsMarksWear(false, true, false, true, 0).flame).toBe(false)
-    expect(hsMarksWear(true, true, true, true, 300).bar).not.toBeNull()
-    expect(hsMarksWear(true, false, true, false, 300).flame).toBe(true)
-    expect(hsMarksWear(false, false, true, false, 300)).toEqual({ flame: false, bar: null })
+  test('a bar for a score, when bars are on; never a flame', () => {
+    expect(hsMarksWear(true, 7).bar).not.toBeNull()
+    expect(hsMarksWear(true, 3)).toEqual({ bar: null })
+    expect(hsMarksWear(false, 300)).toEqual({ bar: null })
+    for (const on of [false, true])
+      for (const h of [0, 4, 5, 999, 5000]) expect(hsMarksWear(on, h)).not.toHaveProperty('flame')
   })
 })
 
@@ -107,15 +91,19 @@ describe('logins and flair rows are validated', () => {
 })
 
 describe('markup', () => {
-  test('order: flair, flame, bar; escaped; no flame beside a bar', () => {
+  test("order: flair, the host's sub badge, bar; escaped; no flame", () => {
     const flair = { url: 'https://static-cdn.jtvnw.net/a"b', title: 'x" onerror="y sub' }
-    const html = hsMarksHtml(flair, hsMarksWear(true, true, true, false, 120))
-    expect(html.indexOf('hs-mark-flair')).toBeLessThan(html.indexOf('hs-mark-heat'))
+    const html = hsMarksHtml(flair, hsMarksWear(true, 120), '<img class="hs-sub-badge">')
+    expect(html.indexOf('hs-mark-flair')).toBeLessThan(html.indexOf('hs-sub-badge'))
+    expect(html.indexOf('hs-sub-badge')).toBeLessThan(html.indexOf('hs-mark-heat'))
     expect(html).not.toContain('"b')
     expect(html).not.toContain('onerror="y')
     expect(html).not.toContain('\u{1F525}')
-    expect(hsMarksHtml(null, hsMarksWear(true, true, true, false, 2))).toContain('\u{1F525}')
-    expect(hsMarksHtml(null, hsMarksWear(true, true, false, false, 2))).toBe('')
+    expect(html).not.toContain('hs-mark-flame')
+  })
+  test('nothing to wear: nothing drawn', () => {
+    expect(hsMarksHtml(null, hsMarksWear(true, 2))).toBe('')
+    expect(hsMarksHtml(null, hsMarksWear(true, 2), '')).toBe('')
   })
 })
 
@@ -136,9 +124,12 @@ describe('wiring', () => {
     expect(m).toMatch(/plat === 'twitch'\s*\?\s*hsMarksRowHtml\(/)
     expect(m).toContain('${badges}${marksHtml}${avatarHtml}')
   })
-  test('three switches, on by default', () => {
+  test('two switches, on by default; the flame switch is retired', () => {
     const s = read('src/lib/settings-schema.js')
-    for (const k of ['subFlair', 'flame', 'heatBars']) expect(s).toContain(`'${k}'`)
+    for (const k of ['subFlair', 'heatBars']) expect(s).toContain(`'${k}'`)
+    expect(s).not.toContain("key: 'flame'")
+    expect(read('src/lib/utils.js')).toContain("'flame',")
+    expect(read('src/background/01-core.js')).toContain("'flame',")
   })
   test('the background relay validates what it forwards', () => {
     const bg = bgSource()

@@ -5,7 +5,7 @@
  * Each on/off setting to its other value and back, each choice setting through its choices.
  *
  *   bun run build.js firefox --no-test && bun scripts/e2e/run.ts --only s14
- *   E2E_S14_HOSTS=twitch  one host (default twitch,kick); E2E_S14_KEYS=zebra,flame  just those
+ *   E2E_S14_HOSTS=twitch  one host (default twitch,kick); E2E_S14_KEYS=zebra,heatBars  just those
  *
  * After each change, and again after setting it back (judged with the stream's tab in front):
  *   - nothing threw: no new add-on error in firefox's console, nothing new in hs_errors

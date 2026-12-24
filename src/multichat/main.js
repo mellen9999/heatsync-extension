@@ -1413,6 +1413,13 @@ async function init() {
           if (!hermesToggles?.pred) return
           text = `[${channel}] \u25C6 ${msg.title ? t('mc_main_ev_pred_titled', [String(msg.title)]) : t('mc_main_ev_pred')}`
           eventClass = 'event-pred'
+        } else if (msg.eventType === 'stream:poll' || msg.eventType === 'stream:prediction') {
+          const poll = msg.eventType === 'stream:poll'
+          const said = typeof msg.message === 'string' ? msg.message.slice(0, NOTE_MAX) : ''
+          if (!(poll ? hermesToggles?.poll : hermesToggles?.pred) || !said) return
+          eventClass = poll ? 'event-poll' : 'event-pred'
+          if (msg.phase === 'begin' && openingAlreadySaid(channel, eventClass, 'server')) return
+          text = `[${channel}] \u25C6 ${said}`
         } else if (msg.eventType === 'stream:hype-start') {
           if (!hermesToggles?.hype) return
           text = `[${channel}] \u25C6 ${t('mc_main_ev_hype_start')}`
@@ -1629,6 +1636,8 @@ async function init() {
       } else return
 
       if (!hermesToggles[toggleKey]) return
+      const opening = eventType === 'poll-start' || eventType === 'prediction-start'
+      if (opening && openingAlreadySaid(channel, eventClass, 'page')) return
 
       const actor = eventType === 'redeem' ? data.user : null
       const evt = { type: 'stream-event', eventClass, text, channel, actor, time: Date.now() }

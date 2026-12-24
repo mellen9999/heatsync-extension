@@ -999,6 +999,7 @@ const MULTICHAT_MODULES = [
   'leg-unlinked.js',
   'stream-tab-light.js',
   'hype-row.js',
+  'room-note.js',
   'dm-delete.js',
   'chat-lock.js',
   'emoji-tab.js',

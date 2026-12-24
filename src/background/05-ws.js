@@ -2794,6 +2794,19 @@ function handleWSMessage(msg) {
         })
         break
 
+      // a connected twitch streamer's poll or prediction, in the server's words
+      case 'stream:poll':
+      case 'stream:prediction':
+        broadcastToTabs({
+          type: 'stream_event',
+          eventType: msg.type,
+          platform: msg.platform,
+          channel: msg.channel,
+          phase: typeof msg.phase === 'string' ? msg.phase : '',
+          message: typeof msg.message === 'string' ? msg.message.slice(0, 600) : '',
+        })
+        break
+
       case 'stream:hype-progress':
         broadcastToTabs({
           type: 'stream_event',

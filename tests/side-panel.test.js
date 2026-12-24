@@ -179,7 +179,9 @@ describe('the manifests and the build carry the panel', () => {
     // the toolbar button still opens the popup, not the panel
     expect(chrome.action.default_popup).toBe('popup.html')
     expect(chrome.minimum_chrome_version >= '116').toBe(true) // sidePanel.open
-    expect(JSON.parse(read('chrome', 'manifest.json'))).toEqual(chrome)
+    // the tracked copy is the src manifest; only the version may run ahead in src, where a release's bump
+    // writes it before the build copies the manifest over (scripts/publish.js, then build.js --package)
+    expect({ ...JSON.parse(read('chrome', 'manifest.json')), version: chrome.version }).toEqual(chrome)
   })
 
   test('firefox: the sidebar is sidepanel.html and does not open itself on install', () => {

@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitch yanıt vermedi · tekrar dene"
   },
+  "mc_local_import_none": {
+    "message": "twitch'te takip ettiklerinden henüz kimse heatsync'te paylaşmıyor"
+  },
   "mc_local_import_open_twitch": {
     "message": "twitch.tv'yi bir sekmede aç, sonra tekrar dene"
   },

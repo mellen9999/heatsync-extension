@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitch 没有响应 · 重试"
   },
+  "mc_local_import_none": {
+    "message": "你在 twitch 关注的人还没有人在 heatsync 发帖"
+  },
   "mc_local_import_open_twitch": {
     "message": "在标签页中打开 twitch.tv，然后重试"
   },

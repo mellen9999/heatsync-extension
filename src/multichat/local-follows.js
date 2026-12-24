@@ -63,12 +63,15 @@ async function hsLocalFeedFetch(cursor) {
 }
 
 /** "sync twitch follows" with no account: the background reads the browser's own twitch login and keeps the
- *  heatsync people among your follows on this device. Answers { ok, text } (text: the button's next words). */
+ *  heatsync people among your follows on this device. Answers { ok, none?, text } (text: the button's next words). */
 async function hsImportTwitchFollowsLocal() {
   let r = null
   try {
     r = await safeSendMessage({ type: 'import_twitch_follows_local' })
   } catch (_) {}
+  // twitch answered and nobody you follow there has a heatsync account yet: say so (none: the feed stays empty, an
+  // import again would find the same)
+  if (r?.ok && !r.added && !r.have && !r.partial) return { ok: true, none: true, text: t('mc_local_import_none') }
   if (r?.ok) return { ok: true, text: r.full ? t('mc_local_follow_full') : t('mc_social_synced', [String(r.added)]) }
   return { ok: false, text: hsImportFailText(r) }
 }

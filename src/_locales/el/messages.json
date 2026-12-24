@@ -8046,6 +8046,9 @@
   "mc_local_import_twitch_down": {
     "message": "το twitch δεν απάντησε · δοκίμασε ξανά"
   },
+  "mc_local_import_none": {
+    "message": "κανείς απ' όσους ακολουθείς στο twitch δεν δημοσιεύει ακόμα στο heatsync"
+  },
   "mc_local_import_open_twitch": {
     "message": "άνοιξε το twitch.tv σε μια καρτέλα και δοκίμασε ξανά"
   },

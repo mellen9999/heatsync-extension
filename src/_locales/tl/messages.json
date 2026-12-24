@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "hindi sumagot ang twitch · subukan ulit"
   },
+  "mc_local_import_none": {
+    "message": "wala pang sinusundan mo sa twitch ang nagpo-post sa heatsync"
+  },
   "mc_local_import_open_twitch": {
     "message": "buksan ang twitch.tv sa isang tab, saka subukan ulit"
   },

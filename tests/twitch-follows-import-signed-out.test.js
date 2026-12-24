@@ -337,6 +337,20 @@ describe('the button and the message', () => {
     expect((await ask({ ok: false, error: 'context invalidated' })).text).toBe('try again')
     expect(await ask(undefined)).toEqual({ ok: false, text: 'try again' })
   })
+  test('twitch answered and nobody you follow there is on heatsync: it says so, and the card keeps the words', async () => {
+    expect(await ask({ ok: true, added: 0, have: 0, full: false, partial: false })).toEqual({
+      ok: true,
+      none: true,
+      text: 'none of your twitch follows post on heatsync yet',
+    })
+    // some were already here, or the read stopped part way: not "none"
+    expect(await ask({ ok: true, added: 0, have: 3 })).toEqual({ ok: true, text: 'synced 0 ✓' })
+    expect((await ask({ ok: true, added: 0, have: 0, partial: true })).none).toBeUndefined()
+    // neither the feed card nor the discover nudge redraws over the words (a redraw offers the same import again)
+    const social = read('multichat/social.js')
+    expect(social).toContain('else if (!r.none)')
+    expect(social).toContain('if (local.ok && !local.none) cleanup.setTimeout(() => renderDiscoverTab(), 1500)')
+  })
   test("twitch's words are cut to a line that fits the button", async () => {
     const r = await ask({ ok: false, error: 'twitch_unavailable', reason: 'y'.repeat(300) })
     expect(r.text).toBe(`twitch said: ${'y'.repeat(60)}`)

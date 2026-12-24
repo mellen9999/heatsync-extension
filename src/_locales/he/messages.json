@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "טוויץ׳ לא ענה · נסה שוב"
   },
+  "mc_local_import_none": {
+    "message": "אף אחד ממי שאתה עוקב אחריו ב-twitch עוד לא מפרסם ב-heatsync"
+  },
   "mc_local_import_open_twitch": {
     "message": "פתחו את twitch.tv בכרטיסייה ונסו שוב"
   },

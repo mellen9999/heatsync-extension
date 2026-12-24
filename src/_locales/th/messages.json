@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitch ไม่ตอบกลับ · ลองใหม่"
   },
+  "mc_local_import_none": {
+    "message": "ยังไม่มีใครที่คุณติดตามบน twitch โพสต์บน heatsync"
+  },
   "mc_local_import_open_twitch": {
     "message": "เปิด twitch.tv ในแท็บ แล้วลองอีกครั้ง"
   },

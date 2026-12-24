@@ -2092,7 +2092,8 @@ function _renderFeedEmptyCard() {
         const r = await hsImportTwitchFollowsLocal()
         syncBtn.textContent = r.text.slice(0, 80)
         if (!r.ok) syncBtn.disabled = false
-        else
+        // none of them post here yet: the words stay, a redraw would offer the same import again
+        else if (!r.none)
           cleanup.setTimeout(() => {
             feedLoaded = false
             if (currentTab === 'feed') renderFeed()
@@ -3766,7 +3767,7 @@ function renderDiscoverTab() {
               if (hsLocalFollowMode()) {
                 const local = await hsImportTwitchFollowsLocal()
                 a.textContent = local.text.slice(0, 80)
-                if (local.ok) cleanup.setTimeout(() => renderDiscoverTab(), 1500)
+                if (local.ok && !local.none) cleanup.setTimeout(() => renderDiscoverTab(), 1500)
                 return
               }
               try {

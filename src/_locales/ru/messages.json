@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitch не ответил · попробуй ещё раз"
   },
+  "mc_local_import_none": {
+    "message": "никто из твоих подписок на twitch пока не пишет в heatsync"
+  },
   "mc_local_import_open_twitch": {
     "message": "открой twitch.tv во вкладке и попробуй снова"
   },

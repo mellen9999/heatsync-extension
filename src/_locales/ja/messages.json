@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitchが応答しませんでした · もう一度試す"
   },
+  "mc_local_import_none": {
+    "message": "twitch のフォロー先はまだ誰も heatsync に投稿していない"
+  },
   "mc_local_import_open_twitch": {
     "message": "twitch.tvをタブで開いてからもう一度試す"
   },

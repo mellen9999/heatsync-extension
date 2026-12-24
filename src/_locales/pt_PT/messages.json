@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "a twitch não respondeu · tenta de novo"
   },
+  "mc_local_import_none": {
+    "message": "ninguém que segues na twitch publica no heatsync ainda"
+  },
   "mc_local_import_open_twitch": {
     "message": "abre twitch.tv num separador e tenta de novo"
   },

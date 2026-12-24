@@ -8063,6 +8063,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitch didn't answer · try again"
   },
+  "mc_local_import_none": {
+    "message": "none of your twitch follows post on heatsync yet"
+  },
   "mc_local_import_open_twitch": {
     "message": "open twitch.tv in a tab, then try again"
   },

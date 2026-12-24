@@ -8032,6 +8032,9 @@
   "mc_local_import_twitch_down": {
     "message": "twitch가 응답하지 않았어요 · 다시 시도"
   },
+  "mc_local_import_none": {
+    "message": "twitch 팔로우 중 아직 heatsync에 글을 쓰는 사람이 없어요"
+  },
   "mc_local_import_open_twitch": {
     "message": "twitch.tv를 탭에서 연 다음 다시 시도"
   },

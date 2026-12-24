@@ -112,7 +112,9 @@ test('a no at twitch ends the wait; an unknown tool starts nothing', async () =>
 test('a raid asks for its own permission, then goes from this channel to the other', async () => {
   const raid = { method: 'POST', body: JSON.stringify({ channel: 'chan', to_user: 'other' }) }
   store.twitch_device_grant = grant
-  expect(await (await dev.modFetch(null, 'https://heatsync.org/twitch/raid', raid)).json()).toMatchObject({ device_tool: 'raids' })
+  expect(await (await dev.modFetch(null, 'https://heatsync.org/twitch/raid', raid)).json()).toMatchObject({
+    device_tool: 'raids',
+  })
   scopes = ['channel:manage:raids']
   expect((await dev.modFetch(null, 'https://heatsync.org/twitch/raid', raid)).ok).toBe(true)
   expect(helix().map((c) => [c.method, c.path])).toEqual([['POST', '/helix/raids']])

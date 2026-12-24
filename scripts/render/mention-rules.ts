@@ -125,6 +125,10 @@ export async function mentionRulesPreviewCheck() {
     await p.press('.hs-mc-mr-form [data-mr-field="pattern"]', 'Enter')
     if (!(await until(p, () => previews.length === 2, 10_000))) fail('enter in the pattern box did not preview')
     if (previews[1].pattern !== 'kappa') fail(`enter previewed ${JSON.stringify(previews[1])}, not the typed word`)
+    // the request leaving is not the answer landing: on a slow box the busy line is still up
+    if (!(await until(p, async () => (await text()).includes('3 hits in the last 24h'), 10_000))) {
+      fail(`the "kappa" preview never landed, got ${JSON.stringify(await text())}`)
+    }
     ok('enter in the pattern box previews the typed word')
 
     await p.fill('.hs-mc-mr-form [data-mr-field="pattern"]', 'lul')

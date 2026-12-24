@@ -221,6 +221,31 @@ describe('name0 and the colon', () => {
   })
 })
 
+describe('a colon and one character is a word', () => {
+  // 12-24: Tab on ":3" in the whispers tab gave "<3" (":3" was read as a search for "3"; a whisper holds no room ":3")
+  const heart = { '<3': e('g1', 'twitch') }
+  test('":3" in a room is the room\'s ":3", and no search for "3"', () => {
+    const rig = world({ room: { ':3': e('r1'), x3x: e('r2') }, globals: heart })
+    expect(names(rig.findEmoteMatches(':3'))).toEqual([':3'])
+  })
+
+  test('a whisper (no room): your own ":3" is offered, and "<3" never stands in for a ":3" nothing holds', () => {
+    const rig = world({ room: { ':3': e('r1') }, globals: heart })
+    rig.legs = {}
+    expect(names(rig.findEmoteMatches(':3'))).toEqual([])
+    const own = world({ own: { ':3': mine('m1') }, globals: heart })
+    own.legs = {}
+    expect(names(own.findEmoteMatches(':3'))).toEqual([':3'])
+  })
+
+  test('":D" finds the emote named ":D", and two characters after the colon still search', () => {
+    const rig = world({ room: { DinoDance: e('r1') }, globals: { ':D': e('g2', 'twitch') } })
+    rig.emoji.push({ name: 'dino', emoji: '🦕' })
+    expect(names(rig.findEmoteMatches(':D'))).toEqual([':D'])
+    expect(names(rig.findEmoteMatches(':di'))).toEqual(['DinoDance', ':dino:'])
+  })
+})
+
 describe('one picture under two names', () => {
   test('each name is its own row; the same name and picture in two sets is one', () => {
     const pic = e('same')

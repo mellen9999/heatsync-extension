@@ -449,7 +449,9 @@ function findEmoteMatches(search, more, src) {
   // an ffz-style modifier token ("w!") never completes, even when an emote is literally named that
   if (hsModClassify(search, { allowPrefix: false }).kind === 'modifier') return []
   const isUserSearch = search.startsWith('@')
-  const isColonSearch = !isUserSearch && search.startsWith(':')
+  // a colon and one character (":3", ":D") is a word, as the `:` list reads it (it opens at two): read as a search
+  // for "3", Tab put "<3" in for a ":3" the whispers tab holds none of
+  const isColonSearch = !isUserSearch && search.length > 2 && search.startsWith(':')
   const term = isUserSearch || isColonSearch ? search.slice(1) : search
   const q = term.toLowerCase()
   if (isUserSearch) return src ? [] : lawAtPeople(q)

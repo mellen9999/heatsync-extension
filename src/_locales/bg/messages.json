@@ -1302,9 +1302,6 @@
   "mc_settings_ui_locale_desc": {
     "message": "език на ui на multichat — преименува всичко след презареждане"
   },
-  "mc_settings_subsystems": {
-    "message": "подсистеми"
-  },
   "mc_automod_label": {
     "message": "automod задържа"
   },
@@ -3412,18 +3409,6 @@
   },
   "mc_tagcard_not_following": {
     "message": "не следваш"
-  },
-  "mc_settings_sub_overlay_twitch": {
-    "message": "heatsync в twitch"
-  },
-  "mc_settings_sub_overlay_kick": {
-    "message": "heatsync в kick"
-  },
-  "mc_settings_sub_overlay_youtube": {
-    "message": "heatsync в youtube"
-  },
-  "mc_settings_sub_overlay_desc": {
-    "message": "изкл.: сайтът запазва собствения си чат и heatsync не се зарежда там — презареди за прилагане"
   },
   "mc_send_skipped": {
     "message": "изпратено в $SENT$ · $SKIPPED$ пропуснат, не си влязъл",

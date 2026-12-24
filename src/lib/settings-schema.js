@@ -2015,12 +2015,12 @@ const SETTINGS = [
   // the server health kill-switch (__hsHealth.disabled) turns one off.
   {
     key: 'subsystems',
+    noRow: true, // no settings row: the popup's three site buttons write it (site_overlay_set); boot and the gates read it
     type: 'boolmap',
     scope: 'sync',
     category: 'system',
     section: 'subsystems',
-    sectionKey: 'mc_settings_subsystems',
-    labelKey: 'mc_settings_subsystems',
+    label: 'heatsync chat on each site',
     apply: 'subsystemToggle',
     control: 'pill',
     default: {
@@ -2036,24 +2036,18 @@ const SETTINGS = [
         default: true,
         color: HS_PLAT_COLORS.twitch,
         applies: 'reload',
-        labelKey: 'mc_settings_sub_overlay_twitch',
-        tipKey: 'mc_settings_sub_overlay_desc',
       },
       {
         value: 'overlay-kick',
         default: true,
         color: HS_PLAT_COLORS.kick,
         applies: 'reload',
-        labelKey: 'mc_settings_sub_overlay_kick',
-        tipKey: 'mc_settings_sub_overlay_desc',
       },
       {
         value: 'overlay-youtube',
         default: true,
         color: HS_PLAT_COLORS.youtube,
         applies: 'reload',
-        labelKey: 'mc_settings_sub_overlay_youtube',
-        tipKey: 'mc_settings_sub_overlay_desc',
       },
     ],
   },

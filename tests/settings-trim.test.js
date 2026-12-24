@@ -299,3 +299,30 @@ describe('the clock is honoured wherever a stamp is drawn', () => {
     expect(src('src/multichat/profile-card.js')).toContain('formatTimeFromTs(')
   })
 })
+
+describe('the subsystems row (popup keeps the three site buttons)', () => {
+  const def = SETTINGS.find((d) => d.key === 'subsystems')
+  test('no row in the settings tab, but the key, default and the three overlay values stay', () => {
+    expect(def.noRow).toBe(true)
+    expect(Object.keys(def.default)).toEqual(['overlay-twitch', 'overlay-kick', 'overlay-youtube'])
+    expect(src('src/multichat/settings-ui.js')).toContain("_regSections(cat, ['tabs', 'language', 'privacy'])")
+    expect(src('src/multichat/settings-ui.js')).not.toContain("'subsystems'")
+  })
+  test('the popup still writes it and boot still reads it', () => {
+    expect(src('src/content/popup.js')).toContain("type: 'site_overlay_set'")
+    expect(src('src/multichat/main-settings.js')).toContain('_gatesAtBoot = userSubsystemGates(stored)')
+  })
+  test('its words are gone from every language', () => {
+    const gone = [
+      'mc_settings_subsystems',
+      'mc_settings_sub_overlay_twitch',
+      'mc_settings_sub_overlay_kick',
+      'mc_settings_sub_overlay_youtube',
+      'mc_settings_sub_overlay_desc',
+    ]
+    for (const code of ['en', 'de', 'ja', 'pt_BR']) {
+      const loc = JSON.parse(src(`src/_locales/${code}/messages.json`))
+      for (const k of gone) expect(loc[k], `${code}:${k}`).toBeUndefined()
+    }
+  })
+})

@@ -702,17 +702,11 @@ const _APPLIERS = {
   // optimistic (setSetting persisted it) — roll back on failure. BG picks
   // up the storage change via onChanged and re-appends include_* params;
   // refresh_all flushes inline emote caches on success.
-  // Subsystem pills — live gates apply immediately (their code paths
-  // check isEnabled at use time); reload-tagged flips get a toast. Tab
-  // affordances of gated subsystems hide/show right away.
+  // The per-site overlay switches (the popup writes them): a flip hides or shows the tab affordances of gated
+  // subsystems right away.
   subsystemToggle: () => {
     applyHiddenTabs()
-    // persistent [reload] chips (rendered per-row from _gatesAtBoot)
-    // replace the old one-shot toast
-    if (currentTab === 'settings') renderSettingsTab()
   },
-  // the push switch: a click subscribes (or unsubscribes, server row too) in the background; a no
-  // puts the pill back and says why. A remote echo (another tab, the background's own write) does nothing.
   pushToggle: (v, def, _local, isRemote, prev) => {
     if (isRemote) return
     _bgSettingCall(def, { type: 'push_set', on: v === true }, v, prev)
@@ -999,7 +993,7 @@ function isEnabled(id) {
 // getSetting(): the settings registry is not hydrated this early and would
 // hand back the all-true schema default — the same silent yes by another
 // route. Merged OVER that default so an unknown/absent key still resolves.
-// The per-site "hs off" (settings › subsystems › hs chat on <site>). Off means heatsync does not mount
+// The per-site "hs off" (the popup's site buttons). Off means heatsync does not mount
 // here at all and the page keeps its own chat — decided once, at boot, before anything paints.
 function overlayEnabledHere(gates) {
   const gate = { twitch: 'overlay-twitch', kick: 'overlay-kick', yt: 'overlay-youtube' }[hostPlatform]

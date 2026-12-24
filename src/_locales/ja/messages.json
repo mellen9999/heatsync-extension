@@ -1302,9 +1302,6 @@
   "mc_settings_ui_locale_desc": {
     "message": "multichat の ui 言語 — リロードで完全に切り替わる"
   },
-  "mc_settings_subsystems": {
-    "message": "サブシステム"
-  },
   "mc_automod_label": {
     "message": "automod 保留"
   },
@@ -3401,18 +3398,6 @@
   },
   "mc_tagcard_not_following": {
     "message": "未フォロー"
-  },
-  "mc_settings_sub_overlay_twitch": {
-    "message": "twitch で heatsync"
-  },
-  "mc_settings_sub_overlay_kick": {
-    "message": "kick で heatsync"
-  },
-  "mc_settings_sub_overlay_youtube": {
-    "message": "youtube で heatsync"
-  },
-  "mc_settings_sub_overlay_desc": {
-    "message": "オフ: サイト本来のチャットがそのまま使われ、そこでは heatsync が読み込まれません — 反映には再読み込み"
   },
   "mc_send_skipped": {
     "message": "$SENT$ に送信した · $SKIPPED$ はログインしていないのでスキップ",

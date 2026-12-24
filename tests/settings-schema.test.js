@@ -231,6 +231,7 @@ test('there is no weapons setting at all', () => {
     'pickerRoomOnly',
     'timestampFormat',
     'crossFollowTwitch',
+    'subsystems',
   ])
 })
 

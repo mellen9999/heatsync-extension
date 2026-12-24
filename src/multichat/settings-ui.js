@@ -176,9 +176,6 @@ function _rowModified(def, opt) {
 
 // Does this row need a page reload before its current value takes effect?
 function _reloadPending(def, opt) {
-  if (def.key === 'subsystems' && opt && opt.applies === 'reload' && _gatesAtBoot) {
-    return (getSetting('subsystems')[opt.value] !== false) !== (_gatesAtBoot[opt.value] !== false)
-  }
   if (def.reloadApply && def.key in _bootVals) {
     return JSON.stringify(getSetting(def.key)) !== JSON.stringify(_bootVals[def.key])
   }
@@ -1082,7 +1079,7 @@ function _renderCategoryPaneInner(cat) {
   }
   if (cat === 'system') {
     return (
-      _regSections(cat, ['tabs', 'subsystems', 'language', 'privacy']) +
+      _regSections(cat, ['tabs', 'language', 'privacy']) +
       _renderMutedGroup() +
       _renderBlockedGroup() +
       _renderPingIgnoreGroup() +

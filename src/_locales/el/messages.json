@@ -8046,6 +8046,18 @@
   "mc_local_import_twitch_down": {
     "message": "το twitch δεν απάντησε · δοκίμασε ξανά"
   },
+  "mc_local_import_open_twitch": {
+    "message": "άνοιξε το twitch.tv σε μια καρτέλα και δοκίμασε ξανά"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "φόρτωσε ξανά την καρτέλα του twitch και δοκίμασε ξανά"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "το twitch άργησε πολύ · δοκίμασε ξανά"
+  },
+  "mc_local_import_offline": {
+    "message": "δεν ήταν δυνατή η σύνδεση με το twitch · έλεγξε τη σύνδεσή σου"
+  },
   "mc_local_import_sender": {
     "message": "δεν μπορεί να χρησιμοποιηθεί η σύνδεσή σου στο twitch από αυτή τη σελίδα"
   },

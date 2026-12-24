@@ -8046,6 +8046,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch neodpověděl · zkus to znovu"
   },
+  "mc_local_import_open_twitch": {
+    "message": "otevři twitch.tv v kartě a zkus to znovu"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "obnov kartu s twitchem a zkus to znovu"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch odpovídal moc dlouho · zkus to znovu"
+  },
+  "mc_local_import_offline": {
+    "message": "twitch není dostupný · zkontroluj připojení"
+  },
   "mc_local_import_sender": {
     "message": "z této stránky nelze použít tvé přihlášení na twitch"
   },

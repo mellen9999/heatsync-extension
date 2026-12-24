@@ -1319,8 +1319,9 @@ function twitchFollowsFrom(body) {
 }
 
 // One page of the follow list, newest first, asked straight from this worker with the browser's twitch login.
-// { people, cursor } or { fail: what twitch said ('' = nothing) } or { noLogin: true } (twitch answered, and
-// knows no login behind the token).
+// { people, cursor } or { fail: what twitch said ('' = nothing), why? } or { noLogin: true } (twitch answered,
+// and knows no login behind the token). why, when no answer came at all: 'slow' (the timeout cut it) or
+// 'offline' (it never reached twitch).
 async function twitchFollowsDirect(token, cursor) {
   try {
     const resp = await fetchWithTimeout(
@@ -1351,23 +1352,28 @@ async function twitchFollowsDirect(token, cursor) {
     return { fail: twitchSaid(body) }
   } catch (e) {
     console.warn('[heatsync] twitch follows page failed:', e?.message)
-    return { fail: '' }
+    return { fail: '', why: e?.name === 'AbortError' ? 'slow' : 'offline' }
   }
 }
 
 // The same page read inside an open twitch.tv tab, by twitch's own persisted ChannelFollows query with the
 // page's own session headers and integrity (what twitch's following page sends). A refusal of the worker's
-// direct read does not bind a request that comes from the page itself.
+// direct read does not bind a request that comes from the page itself. why, when no tab could ask: 'no_tab'
+// (none open) or 'stale_tab' (every one was opened before this extension last started, so none listens yet).
 async function twitchFollowsViaTab(login, cursor) {
   if (!TWITCH_LOGIN.test(login || '')) return { fail: '' }
   const r = await relayToTwitchTab('follows_page', { login, cursor })
-  if (!r?.ok) return { fail: '', noTab: r?.error === 'no_twitch_tab' }
+  if (!r?.ok) {
+    const why = r?.error === 'no_twitch_tab' ? 'no_tab' : r?.error === 'stale_twitch_tab' ? 'stale_tab' : undefined
+    return { fail: '', why }
+  }
   return twitchFollowsFrom(r.result) || { fail: twitchSaid(r.result) }
 }
 
 // One page, by the first way that answers: straight from here, then through an open twitch tab. `st` carries
 // the walk's state (once the direct read was refused it is not tried again, and its refusal is what is said
-// when the tab cannot help either). Answers { people, cursor } or { fail } or { noLogin }.
+// when the tab cannot help either; when twitch gave no words and the tab only needs opening or reloading, that
+// step is what is said). Answers { people, cursor } or { fail, why? } or { noLogin }.
 async function twitchFollowsPage(session, cursor, st) {
   if (st.via === 'direct') {
     const got = await twitchFollowsDirect(session.token, cursor)
@@ -1377,6 +1383,7 @@ async function twitchFollowsPage(session, cursor, st) {
   }
   const got = await twitchFollowsViaTab(session.username, cursor)
   if (got.people || got.fail) return got
+  if ((got.why === 'no_tab' || got.why === 'stale_tab') && !st.why?.fail) return got
   return st.why || got
 }
 
@@ -1434,8 +1441,9 @@ async function heatsyncAmong(people) {
 }
 
 /**
- * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage', reason?: string}>}
- * reason: what twitch itself said about a refusal (lowercase, short), when it said anything
+ * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage', reason?: string, why?: string}>}
+ * reason: what twitch itself said about a refusal (lowercase, short), when it said anything. why, when it said
+ * nothing: 'no_tab' | 'stale_tab' | 'slow' | 'offline' (twitchFollowsDirect, twitchFollowsViaTab)
  */
 async function importTwitchFollowsToDevice() {
   const session = await readTwitchSession()
@@ -1451,7 +1459,7 @@ async function importTwitchFollowsToDevice() {
     if (!got.people) {
       if (page === 0) {
         if (got.noLogin) return { ok: false, error: 'twitch_login' }
-        return { ok: false, error: 'twitch_unavailable', reason: got.fail || undefined }
+        return { ok: false, error: 'twitch_unavailable', reason: got.fail || undefined, why: got.why }
       }
       partial = true
       break

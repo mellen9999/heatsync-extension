@@ -27,7 +27,7 @@ function fakeStore(init) {
 /**
  * twitch follows: pages of [{id, login}]; heatsync: login -> identity.
  * direct: how twitch answers the worker's raw read: 'ok' | { status, body } (an http refusal) | { body } (a 200
- * carrying that body) | 'throw'. tab: the open twitch tab's side: 'none' (no tab open) | 'ok' (answers the
+ * carrying that body) | 'throw' (never reached twitch) | 'abort' (the timeout cut it). tab: the open twitch tab's side: 'none' (no tab open) | 'ok' (answers the
  * persisted read from the same pages) | { error } (the relay says that) | { body } (answers that body).
  */
 function world({
@@ -71,6 +71,7 @@ function world({
         const body = JSON.parse(opts.body)
         w.gql.push({ body, headers: opts.headers })
         if (direct === 'throw') throw new Error('network down')
+        if (direct === 'abort') throw Object.assign(new Error('aborted'), { name: 'AbortError' })
         if (direct !== 'ok' && direct.status) return { ok: false, status: direct.status, json: async () => direct.body }
         if (direct !== 'ok') return { ok: true, status: 200, json: async () => direct.body }
         const { i, edges } = pageAt(body.variables.cursor)
@@ -237,9 +238,19 @@ describe('the way in: straight from the worker, then through an open twitch tab'
     const both = world({ direct: refusal, tab: { body: { errors: [{ message: 'Service Unavailable' }] } } })
     expect((await both.run()).reason).toBe('service unavailable')
   })
-  test('twitch saying nothing at all is a reason-less unavailable', async () => {
+  test('twitch saying nothing, and no twitch tab open: opening one is the step that is said', async () => {
     const w = world({ direct: 'throw', tab: 'none' })
-    expect(await w.run()).toEqual({ ok: false, error: 'twitch_unavailable' })
+    expect(await w.run()).toEqual({ ok: false, error: 'twitch_unavailable', why: 'no_tab' })
+  })
+  test('twitch saying nothing, and every twitch tab older than this extension: reloading one is said', async () => {
+    const w = world({ direct: 'abort', tab: { error: 'stale_twitch_tab' } })
+    expect(await w.run()).toEqual({ ok: false, error: 'twitch_unavailable', why: 'stale_tab' })
+  })
+  test('twitch saying nothing, and the tab failing some other way: what the direct read hit is said', async () => {
+    const slow = world({ direct: 'abort', tab: { error: 'gql timeout' } })
+    expect(await slow.run()).toEqual({ ok: false, error: 'twitch_unavailable', why: 'slow' })
+    const offline = world({ direct: 'throw', tab: { error: 'gql timeout' } })
+    expect(await offline.run()).toEqual({ ok: false, error: 'twitch_unavailable', why: 'offline' })
   })
   test("twitch's words are one short lowercase line", async () => {
     const long = `Some  Very\nLong ${'x'.repeat(200)}`
@@ -313,6 +324,13 @@ describe('the button and the message', () => {
       ok: false,
       text: "twitch didn't answer · try again",
     })
+    // twitch said nothing: the step that still works, or what the read hit
+    const why = async (w) => (await ask({ ok: false, error: 'twitch_unavailable', why: w })).text
+    expect(await why('no_tab')).toBe('open twitch.tv in a tab, then try again')
+    expect(await why('stale_tab')).toBe('reload your twitch tab, then try again')
+    expect(await why('slow')).toBe('twitch took too long · try again')
+    expect(await why('offline')).toBe("couldn't reach twitch · check your connection")
+    expect(await why('constructor')).toBe("twitch didn't answer · try again")
     // the browser would not keep the list
     expect((await ask({ ok: false, error: 'storage' })).text).toBe("couldn't save follows in this browser")
     // anything unknown, or no answer at all

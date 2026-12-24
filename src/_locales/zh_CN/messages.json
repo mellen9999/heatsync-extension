@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch 没有响应 · 重试"
   },
+  "mc_local_import_open_twitch": {
+    "message": "在标签页中打开 twitch.tv，然后重试"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "刷新你的 twitch 标签页，然后重试"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch 响应太慢 · 重试"
+  },
+  "mc_local_import_offline": {
+    "message": "无法连接 twitch · 请检查网络连接"
+  },
   "mc_local_import_sender": {
     "message": "无法在此页面使用你的 twitch 登录"
   },

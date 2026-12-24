@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch svarade inte · försök igen"
   },
+  "mc_local_import_open_twitch": {
+    "message": "öppna twitch.tv i en flik och försök igen"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "ladda om din twitch-flik och försök igen"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch tog för lång tid · försök igen"
+  },
+  "mc_local_import_offline": {
+    "message": "kunde inte nå twitch · kontrollera anslutningen"
+  },
   "mc_local_import_sender": {
     "message": "ditt twitch-inlogg kan inte användas från den här sidan"
   },

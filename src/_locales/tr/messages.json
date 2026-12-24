@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch yanıt vermedi · tekrar dene"
   },
+  "mc_local_import_open_twitch": {
+    "message": "twitch.tv'yi bir sekmede aç, sonra tekrar dene"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "twitch sekmeni yenile, sonra tekrar dene"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch çok geç yanıt verdi · tekrar dene"
+  },
+  "mc_local_import_offline": {
+    "message": "twitch'e ulaşılamadı · bağlantını kontrol et"
+  },
   "mc_local_import_sender": {
     "message": "twitch girişin bu sayfadan kullanılamıyor"
   },

@@ -8046,6 +8046,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch не отговори · опитай пак"
   },
+  "mc_local_import_open_twitch": {
+    "message": "отвори twitch.tv в раздел и опитай пак"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "презареди раздела с twitch и опитай пак"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch се забави твърде много · опитай пак"
+  },
+  "mc_local_import_offline": {
+    "message": "няма връзка с twitch · провери връзката си"
+  },
   "mc_local_import_sender": {
     "message": "не може да се ползва входът ти в twitch от тази страница"
   },

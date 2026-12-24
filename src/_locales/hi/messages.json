@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch ने जवाब नहीं दिया · फिर कोशिश करो"
   },
+  "mc_local_import_open_twitch": {
+    "message": "twitch.tv को एक टैब में खोलें, फिर दोबारा कोशिश करें"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "अपना twitch टैब रीलोड करें, फिर दोबारा कोशिश करें"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch ने बहुत देर लगाई · दोबारा कोशिश करें"
+  },
+  "mc_local_import_offline": {
+    "message": "twitch तक नहीं पहुँच सके · अपना कनेक्शन जाँचें"
+  },
   "mc_local_import_sender": {
     "message": "इस पेज से तुम्हारा twitch लॉगिन इस्तेमाल नहीं हो सकता"
   },

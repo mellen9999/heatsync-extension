@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch 沒有回應 · 重試"
   },
+  "mc_local_import_open_twitch": {
+    "message": "在分頁中開啟 twitch.tv，然後再試一次"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "重新載入你的 twitch 分頁，然後再試一次"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch 回應太慢 · 再試一次"
+  },
+  "mc_local_import_offline": {
+    "message": "無法連上 twitch · 請檢查網路連線"
+  },
   "mc_local_import_sender": {
     "message": "無法在此頁面使用你的 twitch 登入"
   },

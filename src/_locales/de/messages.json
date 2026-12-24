@@ -8046,6 +8046,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch hat nicht geantwortet · nochmal versuchen"
   },
+  "mc_local_import_open_twitch": {
+    "message": "öffne twitch.tv in einem tab, dann nochmal versuchen"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "lade deinen twitch-tab neu, dann nochmal versuchen"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch hat zu lange gebraucht · nochmal versuchen"
+  },
+  "mc_local_import_offline": {
+    "message": "twitch nicht erreichbar · prüfe deine verbindung"
+  },
   "mc_local_import_sender": {
     "message": "dein twitch-login kann von dieser seite nicht genutzt werden"
   },

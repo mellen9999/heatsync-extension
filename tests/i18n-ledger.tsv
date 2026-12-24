@@ -803,11 +803,15 @@ mc_leg_full	40d12d58	17d99f5c
 mc_leg_remove	9723f084	0e9b12f3
 mc_leg_yt_full	54cce2af	c15caebc
 mc_local_follow_full	36f8e913	c664e66c
+mc_local_import_offline	224b3adf	e417c524
+mc_local_import_open_twitch	6fc72da1	c63ab4d2
+mc_local_import_reload_twitch	4ced99ff	5e8a9101
 mc_local_import_sender	607f9b85	663cb482
 mc_local_import_storage	3f89f6af	7f2c4cba
 mc_local_import_twitch_down	53c8a78c	223e84ae
 mc_local_import_twitch_login	6342905f	a44bb3b8
 mc_local_import_twitch_said	12067521	c42a6ced
+mc_local_import_twitch_slow	33ddc047	e2985146
 mc_lock_banned	9ba0c735	7bcb4ebf
 mc_lock_emote	c74e269f	02e3d782
 mc_lock_followers	16106235	89f3f68c

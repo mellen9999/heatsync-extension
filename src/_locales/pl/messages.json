@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch nie odpowiedział · spróbuj ponownie"
   },
+  "mc_local_import_open_twitch": {
+    "message": "otwórz twitch.tv w karcie i spróbuj ponownie"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "odśwież kartę twitcha i spróbuj ponownie"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch odpowiadał za długo · spróbuj ponownie"
+  },
+  "mc_local_import_offline": {
+    "message": "nie można połączyć się z twitchem · sprawdź połączenie"
+  },
   "mc_local_import_sender": {
     "message": "nie można użyć logowania do twitcha z tej strony"
   },

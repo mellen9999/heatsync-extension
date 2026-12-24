@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "a twitch não respondeu · tenta de novo"
   },
+  "mc_local_import_open_twitch": {
+    "message": "abre twitch.tv num separador e tenta de novo"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "recarrega o separador da twitch e tenta de novo"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "a twitch demorou demasiado · tenta de novo"
+  },
+  "mc_local_import_offline": {
+    "message": "não foi possível chegar à twitch · verifica a ligação"
+  },
   "mc_local_import_sender": {
     "message": "não é possível usar a tua sessão da twitch a partir desta página"
   },

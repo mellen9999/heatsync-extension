@@ -8046,6 +8046,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch svarede ikke · prøv igen"
   },
+  "mc_local_import_open_twitch": {
+    "message": "åbn twitch.tv i en fane, og prøv igen"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "genindlæs din twitch-fane, og prøv igen"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch var for længe om at svare · prøv igen"
+  },
+  "mc_local_import_offline": {
+    "message": "kunne ikke nå twitch · tjek din forbindelse"
+  },
   "mc_local_import_sender": {
     "message": "kan ikke bruge dit twitch-login fra denne side"
   },

@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch ei vastannut · yritä uudelleen"
   },
+  "mc_local_import_open_twitch": {
+    "message": "avaa twitch.tv välilehdelle ja yritä uudelleen"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "lataa twitch-välilehti uudelleen ja yritä uudelleen"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch vastasi liian hitaasti · yritä uudelleen"
+  },
+  "mc_local_import_offline": {
+    "message": "twitchiin ei saatu yhteyttä · tarkista yhteytesi"
+  },
   "mc_local_import_sender": {
     "message": "twitch-kirjautumistasi ei voi käyttää tältä sivulta"
   },

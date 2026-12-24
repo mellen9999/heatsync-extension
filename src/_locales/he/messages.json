@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "טוויץ׳ לא ענה · נסה שוב"
   },
+  "mc_local_import_open_twitch": {
+    "message": "פתחו את twitch.tv בכרטיסייה ונסו שוב"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "טענו מחדש את כרטיסיית טוויץ' ונסו שוב"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "טוויץ' התעכב יותר מדי · נסו שוב"
+  },
+  "mc_local_import_offline": {
+    "message": "אין חיבור לטוויץ' · בדקו את החיבור"
+  },
   "mc_local_import_sender": {
     "message": "אי אפשר להשתמש בחיבור שלך לטוויץ׳ מהדף הזה"
   },

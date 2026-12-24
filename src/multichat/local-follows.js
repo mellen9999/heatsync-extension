@@ -74,15 +74,22 @@ async function hsImportTwitchFollowsLocal() {
 }
 
 /** the real reason a device sync failed, in words: the sender gate refused, no twitch login here, twitch refused
- *  (its own words when it gave some), or the browser would not keep the list. Anything else: try again. */
+ *  (its own words when it gave some), the twitch tab it can ask through needs opening or reloading, twitch was
+ *  too slow or out of reach, or the browser would not keep the list. Anything else: try again. */
+const IMPORT_WHY_KEY = {
+  no_tab: 'mc_local_import_open_twitch',
+  stale_tab: 'mc_local_import_reload_twitch',
+  slow: 'mc_local_import_twitch_slow',
+  offline: 'mc_local_import_offline',
+}
 function hsImportFailText(r) {
   const why = r?.error
   if (why === 'twitch_login') return t('mc_local_import_twitch_login')
   if (why === 'unauthorized sender') return t('mc_local_import_sender')
   if (why === 'storage') return t('mc_local_import_storage')
-  if (why === 'twitch_unavailable')
-    return r.reason
-      ? t('mc_local_import_twitch_said', [String(r.reason).slice(0, 60)])
-      : t('mc_local_import_twitch_down')
+  if (why === 'twitch_unavailable') {
+    if (r.reason) return t('mc_local_import_twitch_said', [String(r.reason).slice(0, 60)])
+    return t(Object.hasOwn(IMPORT_WHY_KEY, r.why) ? IMPORT_WHY_KEY[r.why] : 'mc_local_import_twitch_down')
+  }
   return t('mc_social_try_again')
 }

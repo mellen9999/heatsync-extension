@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch tidak menjawab · cuba lagi"
   },
+  "mc_local_import_open_twitch": {
+    "message": "buka twitch.tv dalam tab, kemudian cuba lagi"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "muat semula tab twitch anda, kemudian cuba lagi"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch mengambil masa terlalu lama · cuba lagi"
+  },
+  "mc_local_import_offline": {
+    "message": "tidak dapat mencapai twitch · semak sambungan anda"
+  },
   "mc_local_import_sender": {
     "message": "log masuk twitch anda tidak boleh digunakan dari halaman ini"
   },

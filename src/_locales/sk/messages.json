@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch neodpovedal · skús znova"
   },
+  "mc_local_import_open_twitch": {
+    "message": "otvor twitch.tv v karte a skús to znova"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "obnov kartu s twitchom a skús to znova"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch odpovedal príliš dlho · skús to znova"
+  },
+  "mc_local_import_offline": {
+    "message": "twitch nie je dostupný · skontroluj pripojenie"
+  },
   "mc_local_import_sender": {
     "message": "z tejto stránky sa nedá použiť tvoje prihlásenie na twitch"
   },

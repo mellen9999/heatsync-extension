@@ -8046,6 +8046,18 @@
   "mc_local_import_twitch_down": {
     "message": "لم يرد تويتش · حاول مرة أخرى"
   },
+  "mc_local_import_open_twitch": {
+    "message": "افتح twitch.tv في علامة تبويب ثم حاول مرة أخرى"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "أعد تحميل علامة تبويب تويتش ثم حاول مرة أخرى"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "تأخر تويتش في الرد · حاول مرة أخرى"
+  },
+  "mc_local_import_offline": {
+    "message": "تعذر الوصول إلى تويتش · تحقق من اتصالك"
+  },
   "mc_local_import_sender": {
     "message": "لا يمكن استخدام تسجيل دخولك إلى تويتش من هذه الصفحة"
   },

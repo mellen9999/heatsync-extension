@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "hindi sumagot ang twitch · subukan ulit"
   },
+  "mc_local_import_open_twitch": {
+    "message": "buksan ang twitch.tv sa isang tab, saka subukan ulit"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "i-reload ang twitch tab mo, saka subukan ulit"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "masyadong natagalan ang twitch · subukan ulit"
+  },
+  "mc_local_import_offline": {
+    "message": "hindi maabot ang twitch · tingnan ang koneksyon mo"
+  },
   "mc_local_import_sender": {
     "message": "hindi magagamit ang twitch login mo mula sa page na ito"
   },

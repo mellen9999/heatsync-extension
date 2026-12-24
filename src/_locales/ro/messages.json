@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "twitch n-a răspuns · încearcă din nou"
   },
+  "mc_local_import_open_twitch": {
+    "message": "deschide twitch.tv într-o filă, apoi încearcă din nou"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "reîncarcă fila twitch, apoi încearcă din nou"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "twitch a răspuns prea greu · încearcă din nou"
+  },
+  "mc_local_import_offline": {
+    "message": "twitch nu poate fi accesat · verifică-ți conexiunea"
+  },
   "mc_local_import_sender": {
     "message": "conectarea ta la twitch nu poate fi folosită din această pagină"
   },

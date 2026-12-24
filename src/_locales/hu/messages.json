@@ -8032,6 +8032,18 @@
   "mc_local_import_twitch_down": {
     "message": "a twitch nem válaszolt · próbáld újra"
   },
+  "mc_local_import_open_twitch": {
+    "message": "nyisd meg a twitch.tv-t egy lapon, majd próbáld újra"
+  },
+  "mc_local_import_reload_twitch": {
+    "message": "töltsd újra a twitch lapot, majd próbáld újra"
+  },
+  "mc_local_import_twitch_slow": {
+    "message": "a twitch túl lassan válaszolt · próbáld újra"
+  },
+  "mc_local_import_offline": {
+    "message": "a twitch nem érhető el · ellenőrizd a kapcsolatot"
+  },
   "mc_local_import_sender": {
     "message": "a twitch-bejelentkezésed nem használható erről az oldalról"
   },

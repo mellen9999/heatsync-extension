@@ -2438,6 +2438,18 @@ function feedAuthorLink(m) {
   return `<a href="https://heatsync.org/user/${encodeURIComponent(m.username)}" target="_blank" rel="noopener noreferrer" class="${cls}" data-username="${escapeHtml(lower)}" data-platform="${escapeHtml(m.platform || '')}"${uidAttr}${p.attrs} style="${escapeHtml(p.style)}">${p.inner}${bidiClosers(name)}</a>`
 }
 
+// an anonymous post's per-thread id (the site's client/utils/poster-id.js): one of the ansi colours picked
+// from the id, never black
+const HS_POSTER_COLORS = ['red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'fg']
+function feedPosterIdHtml(m) {
+  const id = String(m.poster_id ?? '')
+  if (!/^[a-z0-9]{4,8}$/.test(id)) return ''
+  let h = 0
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0
+  const op = m.poster_op === true ? ' <b>op</b>' : ''
+  return ` <span class="hs-poster-id" style="color:var(--hs-${HS_POSTER_COLORS[h % HS_POSTER_COLORS.length]})">id:${id}${op}</span>`
+}
+
 function buildFeedMessageDiv(m, opUsername) {
   const div = document.createElement('div')
   div.className = 'hs-feed-msg'
@@ -2530,7 +2542,7 @@ function buildFeedMessageDiv(m, opUsername) {
     : ''
   const tripcodeHtml = m.tripcode ? `<span class="hs-tripcode">${escapeHtml(m.tripcode)}</span>` : ''
   const userHtml = isAnon
-    ? `${anonAvatar}<span class="hs-feed-user" style="color:var(--hs-fg)">${t('mc_social_anonymous')}</span>${tripcodeHtml}`
+    ? `${anonAvatar}<span class="hs-feed-user" style="color:var(--hs-fg)">${t('mc_social_anonymous')}</span>${feedPosterIdHtml(m)}${tripcodeHtml}`
     : `${userAvatar}${feedAuthorLink(m)}${tripcodeHtml}`
 
   // Media/embeds (img, video, iframe) — values inside are pre-sanitized via escapeHtml/safeUrl/sanitizeEmbedId

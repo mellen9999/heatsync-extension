@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "भेजने के लिए youtube स्ट्रीम खोलो"
   },
+  "mc_yt_send_no_tab": {
+    "message": "youtube पर स्ट्रीम खोलो, या heatsync.org में साइन इन करके youtube जोड़ो"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "बिना उसके टैब के यहाँ भेजने के लिए heatsync.org पर youtube जोड़ो"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "heatsync.org पर heatsync को अपनी ओर से youtube पर पोस्ट करने दो"
+  },
+  "mc_yt_send_not_live": {
+    "message": "वह स्ट्रीम लाइव नहीं है"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "उस स्ट्रीम में चैट बंद है"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube पर भेजना आज के लिए रुका है, भेजने के लिए स्ट्रीम खोलो"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "बहुत तेज़ भेज रहे हो, थोड़ा रुको"
+  },
   "mc_yt_send_restricted": {
     "message": "इस स्ट्रीम में youtube चैट पर पाबंदी है"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick ने भेजना ठुकराया"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "youtube टैब खुला नहीं है"
   },
   "mc_notif_r_no_input": {
     "message": "youtube चैट अभी लोड हो रही है"

@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "otwórz stream youtube, żeby pisać"
   },
+  "mc_yt_send_no_tab": {
+    "message": "otwórz stream na youtube albo zaloguj się na heatsync.org i połącz youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "połącz youtube na heatsync.org, żeby pisać tu bez jego karty"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "pozwól na heatsync.org, żeby heatsync pisał na youtube za ciebie"
+  },
+  "mc_yt_send_not_live": {
+    "message": "ten stream nie jest na żywo"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "czat jest wyłączony na tym streamie"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "wysyłanie na youtube jest dziś wstrzymane, otwórz stream, żeby pisać"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "piszesz za szybko, poczekaj chwilę"
+  },
   "mc_yt_send_restricted": {
     "message": "czat youtube jest ograniczony na tym streamie"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick odrzucił wysyłkę"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "brak otwartej karty youtube"
   },
   "mc_notif_r_no_input": {
     "message": "czat youtube jeszcze się wczytuje"

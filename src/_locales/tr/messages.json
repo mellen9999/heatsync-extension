@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "göndermek için youtube yayınını aç"
   },
+  "mc_yt_send_no_tab": {
+    "message": "yayını youtube'da aç, ya da heatsync.org'a giriş yapıp youtube'u bağla"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "tabı olmadan buraya göndermek için heatsync.org'da youtube'u bağla"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "heatsync.org'da heatsync'in senin yerine youtube'a göndermesine izin ver"
+  },
+  "mc_yt_send_not_live": {
+    "message": "o yayın canlı değil"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "o yayında sohbet kapalı"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube'a gönderim bugünlük durduruldu, göndermek için yayını aç"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "çok hızlı gönderiyorsun, biraz bekle"
+  },
   "mc_yt_send_restricted": {
     "message": "bu yayında youtube sohbeti kısıtlı"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick gönderimi reddetti"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "açık youtube tabı yok"
   },
   "mc_notif_r_no_input": {
     "message": "youtube sohbeti hâlâ yükleniyor"

@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "åpne youtube-streamen for å sende"
   },
+  "mc_yt_send_no_tab": {
+    "message": "åpne streamen på youtube, eller logg inn på heatsync.org og koble til youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "koble til youtube på heatsync.org for å sende hit uten fanen"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "la heatsync poste på youtube for deg på heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "den streamen er ikke live"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "chatten er av på den streamen"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube-sending er satt på pause for i dag, åpne streamen for å sende"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "du sender for fort, vent et øyeblikk"
+  },
   "mc_yt_send_restricted": {
     "message": "youtube-chatten er begrenset for denne streamen"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick avviste sendingen"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "ingen youtube-fane åpen"
   },
   "mc_notif_r_no_input": {
     "message": "youtube-chatten laster fortsatt"

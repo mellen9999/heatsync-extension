@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "open de youtube-stream om te sturen"
   },
+  "mc_yt_send_no_tab": {
+    "message": "open de stream op youtube, of log in op heatsync.org en koppel youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "koppel youtube op heatsync.org om hier te sturen zonder de tab ervan"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "laat heatsync op heatsync.org voor jou op youtube posten"
+  },
+  "mc_yt_send_not_live": {
+    "message": "die stream is niet live"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "de chat staat uit op die stream"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube-verzenden is voor vandaag gepauzeerd, open de stream om te sturen"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "je stuurt te snel, wacht even"
+  },
   "mc_yt_send_restricted": {
     "message": "youtube-chat is beperkt voor deze stream"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick weigerde het bericht"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "geen youtube-tab open"
   },
   "mc_notif_r_no_input": {
     "message": "youtube-chat laadt nog"

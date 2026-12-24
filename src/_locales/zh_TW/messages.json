@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "請開啟 youtube 直播以傳送"
   },
+  "mc_yt_send_no_tab": {
+    "message": "請在 youtube 上開啟直播，或登入 heatsync.org 並綁定 youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "在 heatsync.org 綁定 youtube，就能不開其分頁直接傳送"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "請在 heatsync.org 允許 heatsync 代你在 youtube 發訊息"
+  },
+  "mc_yt_send_not_live": {
+    "message": "該直播未開播"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "該直播已關閉聊天"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube 傳送今天已暫停，請開啟直播再傳送"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "傳送太快了，請稍等"
+  },
   "mc_yt_send_restricted": {
     "message": "youtube 聊天在這場直播中受限"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick 拒絕了傳送"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "沒有開啟的 youtube 分頁"
   },
   "mc_notif_r_no_input": {
     "message": "youtube 聊天仍在載入"

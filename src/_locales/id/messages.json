@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "buka stream youtube untuk mengirim"
   },
+  "mc_yt_send_no_tab": {
+    "message": "buka stream di youtube, atau masuk di heatsync.org dan tautkan youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "tautkan youtube di heatsync.org untuk mengirim ke sini tanpa tab-nya"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "izinkan heatsync memposting ke youtube untukmu di heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "stream itu tidak sedang live"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "chat dimatikan di stream itu"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "pengiriman youtube dijeda untuk hari ini, buka stream untuk mengirim"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "mengirim terlalu cepat, tunggu sebentar"
+  },
   "mc_yt_send_restricted": {
     "message": "chat youtube dibatasi untuk stream ini"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "pengiriman kick ditolak"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "tidak ada tab youtube yang terbuka"
   },
   "mc_notif_r_no_input": {
     "message": "chat youtube masih memuat"

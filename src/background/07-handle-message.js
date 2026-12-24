@@ -1854,7 +1854,8 @@ async function handleMessage(message, sender, sendResponse) {
           return
         }
         const viaTab = await sendYoutubeChat({ videoId, text, senderTabId: sender?.tab?.id })
-        // no tab on the stream: heatsync's own route, when the account has linked youtube
+        // no tab on the stream: heatsync's own route, when the account has linked youtube. Its refusals are
+        // said as 'yt_<code>'; null (no session, unreachable) keeps the tab's own 'no_youtube_tab'
         sendResponse(viaTab.error === 'no_youtube_tab' ? (await sendYoutubeViaApi(videoId, text)) || viaTab : viaTab)
       } catch (e) {
         log('youtube_send_message error:', e.message)

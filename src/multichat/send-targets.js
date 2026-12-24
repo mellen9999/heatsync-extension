@@ -342,9 +342,9 @@ function replyAsideLeg(resolved, linkedPlatforms, replyTo) {
 
 /**
  * Map a YouTube send-relay error code → a short, lowercase, actionable line.
- * YouTube has no send API usable at scale (Data API ≈ 50 msgs/day per project),
- * so every send drives a real logged-in youtube.com tab; each failure is about
- * that tab — missing, logged-out, still loading, or YT refusing the message.
+ * A send drives a real logged-in youtube.com tab; each failure is about that
+ * tab — missing, logged-out, still loading, or YT refusing the message. With no
+ * tab, heatsync's own route may post instead; its refusals ride as 'yt_<code>'.
  * @param {string} err
  * @returns {string}
  */
@@ -357,9 +357,24 @@ function youtubeSendErrorMessage(err) {
     return reason ? t('mc_yt_send_restricted_reason', [reason.toLowerCase()]) : t('mc_yt_send_restricted')
   }
   switch (err) {
-    case 'no_youtube_tab':
     case 'no_video':
       return t('mc_yt_send_open_stream')
+    case 'no_youtube_tab':
+      return t('mc_yt_send_no_tab')
+    // heatsync's own route answered with no tab on the stream: 'yt_' keeps these apart from the tab path's
+    // codes ('chat_disabled' below means "log in to youtube"). Same words as the row (send-mark.js).
+    case 'yt_not_linked':
+      return t('mc_yt_send_not_linked')
+    case 'yt_needs_post_permission':
+      return t('mc_yt_send_needs_post_permission')
+    case 'yt_not_live':
+      return t('mc_yt_send_not_live')
+    case 'yt_chat_disabled':
+      return t('mc_yt_send_chat_off')
+    case 'yt_quota_exhausted':
+      return t('mc_yt_send_quota_exhausted')
+    case 'yt_rate_limited':
+      return t('mc_yt_send_rate_limited')
     case 'chat_disabled':
       return t('mc_yt_send_login')
     case 'no_input':

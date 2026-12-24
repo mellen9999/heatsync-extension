@@ -82,6 +82,29 @@ describe('which mark', () => {
     expect(api.sendFailWhy('no_echo', ['kick'])).toBe(t('mc_notif_r_no_echo', ['kick']))
     expect(api.sendFailWhy('kick_not_logged_in')).toBe(t('mc_notif_r_kick_not_logged_in'))
   })
+
+  test('a youtube leg with no tab says why, in the same words as the toast', () => {
+    const words = {
+      no_youtube_tab: 'open the stream on youtube, or sign in at heatsync.org and link youtube',
+      yt_not_linked: 'link youtube at heatsync.org to send here without its tab',
+      yt_needs_post_permission: 'let heatsync post to youtube for you at heatsync.org',
+      yt_not_live: 'that stream isn’t live',
+      yt_chat_disabled: 'chat is off on that stream',
+      yt_quota_exhausted: 'youtube sending is paused for today, open the stream to send',
+      yt_rate_limited: 'sending too fast, wait a moment',
+    }
+    for (const [code, text] of Object.entries(words)) {
+      expect(api.sendFailWhy(code)).toBe(text)
+      expect(api.sendMarkKind(code)).toBe('refused')
+    }
+    // the tab path's chat_disabled keeps its own meaning
+    expect(api.sendFailWhy('chat_disabled')).toBe(t('mc_notif_r_chat_disabled'))
+  })
+
+  test('the row for a refused youtube send names the reason and keeps what you typed', () => {
+    api.injectSendMark(entry({ platforms: ['yt'] }), 'yt_not_linked')
+    expect(heard[0].text).toBe('✗ link youtube at heatsync.org to send here without its tab: "hello there"')
+  })
 })
 
 describe('the row', () => {

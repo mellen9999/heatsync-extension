@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "küldéshez nyisd meg a youtube streamet"
   },
+  "mc_yt_send_no_tab": {
+    "message": "nyisd meg a streamet youtube-on, vagy jelentkezz be a heatsync.org-on és kösd össze a youtube-ot"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "kösd össze a youtube-ot a heatsync.org-on, hogy a lapja nélkül is küldhess ide"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "engedd meg a heatsync.org-on, hogy a heatsync a nevedben írjon a youtube-ra"
+  },
+  "mc_yt_send_not_live": {
+    "message": "az a stream nem élő"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "a chat ki van kapcsolva azon a streamen"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "a youtube-küldés mára szünetel, küldéshez nyisd meg a streamet"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "túl gyorsan küldesz, várj egy kicsit"
+  },
   "mc_yt_send_restricted": {
     "message": "a youtube chat korlátozott ennél a streamnél"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "a kick elutasította a küldést"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "nincs megnyitott youtube lap"
   },
   "mc_notif_r_no_input": {
     "message": "a youtube chat még tölt"

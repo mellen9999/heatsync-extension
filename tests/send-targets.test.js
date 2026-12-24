@@ -153,11 +153,28 @@ test('extractYoutubeVideoId rejects too-short / too-long ids at the boundary', (
 // ─── youtubeSendErrorMessage ──────────────────────────────────────────────────
 
 test('youtubeSendErrorMessage maps known codes to actionable lines', () => {
-  expect(youtubeSendErrorMessage('no_youtube_tab')).toBe('open the youtube stream to send')
+  expect(youtubeSendErrorMessage('no_youtube_tab')).toBe(
+    'open the stream on youtube, or sign in at heatsync.org and link youtube',
+  )
   expect(youtubeSendErrorMessage('no_video')).toBe('open the youtube stream to send')
   expect(youtubeSendErrorMessage('chat_disabled')).toBe('log into youtube to send')
   expect(youtubeSendErrorMessage('no_input')).toBe('youtube chat still loading — try again')
   expect(youtubeSendErrorMessage('bridge_timeout')).toBe('couldn’t reach youtube chat — try again')
+})
+
+test('youtubeSendErrorMessage says why heatsync could not post for a stream with no tab', () => {
+  expect(youtubeSendErrorMessage('yt_not_linked')).toBe('link youtube at heatsync.org to send here without its tab')
+  expect(youtubeSendErrorMessage('yt_needs_post_permission')).toBe(
+    'let heatsync post to youtube for you at heatsync.org',
+  )
+  expect(youtubeSendErrorMessage('yt_not_live')).toBe('that stream isn’t live')
+  expect(youtubeSendErrorMessage('yt_chat_disabled')).toBe('chat is off on that stream')
+  expect(youtubeSendErrorMessage('yt_quota_exhausted')).toBe(
+    'youtube sending is paused for today, open the stream to send',
+  )
+  expect(youtubeSendErrorMessage('yt_rate_limited')).toBe('sending too fast, wait a moment')
+  // the tab path's own chat_disabled still means "log in to youtube"
+  expect(youtubeSendErrorMessage('chat_disabled')).toBe('log into youtube to send')
 })
 
 test('youtubeSendErrorMessage falls back for unknown/undefined codes', () => {

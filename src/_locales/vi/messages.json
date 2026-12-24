@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "mở stream youtube để gửi"
   },
+  "mc_yt_send_no_tab": {
+    "message": "mở stream trên youtube, hoặc đăng nhập heatsync.org và liên kết youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "liên kết youtube tại heatsync.org để gửi vào đây mà không cần tab của nó"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "cho phép heatsync đăng lên youtube thay bạn tại heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "stream đó không phát trực tiếp"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "chat đang tắt ở stream đó"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "gửi sang youtube tạm dừng trong hôm nay, mở stream để gửi"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "bạn gửi quá nhanh, chờ một chút"
+  },
   "mc_yt_send_restricted": {
     "message": "chat youtube bị hạn chế ở stream này"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick từ chối gửi"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "chưa mở tab youtube"
   },
   "mc_notif_r_no_input": {
     "message": "chat youtube vẫn đang tải"

@@ -1,8 +1,8 @@
 /**
  * Youtube sends and the bridge sweep (src/background/06-message-gate.js), 12-06 rules:
  *   - the extension never opens a window or a tab to send. No tab on the stream = 'no_youtube_tab'.
- *   - with no tab, a send tries heatsync's own youtube route; it says "cannot" (null) for anything the
- *     caller should answer with its plain "open the stream" line.
+ *   - with no tab, a send tries heatsync's own youtube route; it says "cannot" (null) only when there is no
+ *     heatsync session (or the route is unreachable); every refusal the route names comes back as 'yt_<code>'.
  *   - the sweep closes bridge tabs an OLDER build left open (youtube live_chat, kick privacy page), never a
  *     page of the user's.
  * The real code is carved out of the background parts and run against a fake browser.
@@ -71,8 +71,14 @@ function world({ tabs: initial = [], token = 'tok', replies = [], live = null } 
   const queue = [...replies]
   const fetchWithTimeout = async (url, opts) => {
     posts.push({ url, auth: opts.headers.Authorization, body: JSON.parse(opts.body) })
-    const status = queue.shift() ?? 200
-    return { ok: status >= 200 && status < 300, status }
+    // a reply is a status, or { status, body } (json), or { status, text } (a body that is not json)
+    const r = queue.shift() ?? 200
+    const { status, body, text } = typeof r === 'number' ? { status: r } : r
+    return {
+      ok: status >= 200 && status < 300,
+      status,
+      json: async () => (text !== undefined ? JSON.parse(text) : body),
+    }
   }
   const api = new Function(
     'browser',
@@ -178,13 +184,83 @@ describe("heatsync's own youtube route (no tab on the stream)", () => {
     ])
   })
 
-  test.each([401, 403, 409, 503])('%i means "cannot": null, the caller keeps its own answer', async (status) => {
-    const w = world({ replies: [status] })
-    expect(await w.sendYoutubeViaApi(VID, 'hi')).toBeNull()
+  test('no session (401 twice) or no live token after a 401: null, the caller keeps its own answer', async () => {
+    const twice = world({ replies: [401, 401], live: 'tok2' })
+    expect(await twice.sendYoutubeViaApi(VID, 'hi')).toBeNull()
+    expect(twice.posts.length).toBe(2)
+    const once = world({ replies: [401] })
+    expect(await once.sendYoutubeViaApi(VID, 'hi')).toBeNull()
+    expect(once.posts.length).toBe(1)
   })
 
-  test.each([422, 429, 502])('%i is youtube refusing: a failed send, said so', async (status) => {
-    expect(await world({ replies: [status] }).sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: 'send_failed' })
+  test('a network error is null, never thrown', async () => {
+    const w = world()
+    const boom = new Function(
+      'browser',
+      'log',
+      'fetchWithTimeout',
+      'API_URL',
+      'authToken',
+      'getAuthCookie',
+      'tokenAfterRejection',
+      PROGRAM,
+    )(
+      {},
+      () => {},
+      async () => {
+        throw new Error('offline')
+      },
+      'https://heatsync.org',
+      'tok',
+      async () => 'tok',
+      async () => null,
+    )
+    expect(await boom.sendYoutubeViaApi(VID, 'hi')).toBeNull()
+    expect(w.posts).toEqual([])
+  })
+
+  test.each([
+    ['not_linked', 403],
+    ['needs_post_permission', 403],
+    ['not_live', 409],
+    ['chat_disabled', 409],
+    ['quota_exhausted', 503],
+    ['rate_limited', 429],
+  ])("the route says %s (%i): yt_%s, never the tab path's own code", async (code, status) => {
+    const w = world({ replies: [{ status, body: { error: 'x', error_code: code } }] })
+    expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: `yt_${code}` })
+    expect(w.posts.length).toBe(1)
+  })
+
+  test('the route names a reason after a 401 retry: that reason is said', async () => {
+    const w = world({ replies: [401, { status: 403, body: { error_code: 'not_linked' } }], live: 'tok2' })
+    expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: 'yt_not_linked' })
+  })
+
+  test.each([
+    ['rejected', 422],
+    ['upstream', 502],
+    ['duplicate', 409],
+    ['something_new', 418],
+  ])('%s (%i) has no next step to name: send_failed', async (code, status) => {
+    const w = world({ replies: [{ status, body: { error_code: code } }] })
+    expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: 'send_failed' })
+  })
+
+  test('a body that is not json, or has no code, or a non-string one: send_failed', async () => {
+    for (const reply of [
+      { status: 403, text: '<html>nope' },
+      { status: 503, body: null },
+      { status: 409, body: { error: 'conflict' } },
+      { status: 403, body: { error_code: { not_linked: true } } },
+      { status: 403, body: { error_code: '__proto__' } },
+      { status: 500 },
+    ]) {
+      expect(await world({ replies: [reply] }).sendYoutubeViaApi(VID, 'hi')).toEqual({
+        ok: false,
+        error: 'send_failed',
+      })
+    }
   })
 
   test('a 401 retries once under the live cookie', async () => {

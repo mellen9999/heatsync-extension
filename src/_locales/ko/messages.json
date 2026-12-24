@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "보내려면 youtube 방송을 열어"
   },
+  "mc_yt_send_no_tab": {
+    "message": "youtube에서 방송을 열거나, heatsync.org에 로그인해서 youtube를 연결해"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "탭 없이 여기로 보내려면 heatsync.org에서 youtube를 연결해"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "heatsync.org에서 heatsync가 youtube에 대신 글을 올리도록 허용해"
+  },
+  "mc_yt_send_not_live": {
+    "message": "그 방송은 라이브가 아니야"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "그 방송은 채팅이 꺼져 있어"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube 전송은 오늘은 중지됐어, 보내려면 방송을 열어"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "너무 빨리 보내고 있어, 잠깐 기다려"
+  },
   "mc_yt_send_restricted": {
     "message": "이 방송은 youtube 채팅이 제한됨"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick이 전송을 거부함"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "열린 youtube 탭 없음"
   },
   "mc_notif_r_no_input": {
     "message": "youtube 채팅 아직 불러오는 중"

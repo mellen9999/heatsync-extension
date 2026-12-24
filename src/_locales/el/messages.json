@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "άνοιξε το stream του youtube για αποστολή"
   },
+  "mc_yt_send_no_tab": {
+    "message": "άνοιξε το stream στο youtube ή συνδέσου στο heatsync.org και σύνδεσε το youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "σύνδεσε το youtube στο heatsync.org για να στέλνεις εδώ χωρίς την καρτέλα του"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "επίτρεψε στο heatsync να δημοσιεύει στο youtube για σένα από το heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "αυτό το stream δεν είναι ζωντανό"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "το chat είναι κλειστό σε αυτό το stream"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "η αποστολή στο youtube είναι σε παύση για σήμερα, άνοιξε το stream για αποστολή"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "στέλνεις πολύ γρήγορα, περίμενε λίγο"
+  },
   "mc_yt_send_restricted": {
     "message": "η συνομιλία του youtube είναι περιορισμένη σε αυτό το stream"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "το kick απέρριψε την αποστολή"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "δεν υπάρχει ανοιχτή καρτέλα youtube"
   },
   "mc_notif_r_no_input": {
     "message": "η συνομιλία youtube φορτώνει ακόμα"

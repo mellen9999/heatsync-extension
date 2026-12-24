@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "отвори youtube стрийма, за да пишеш"
   },
+  "mc_yt_send_no_tab": {
+    "message": "отвори стрийма в youtube или влез в heatsync.org и свържи youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "свържи youtube в heatsync.org, за да пишеш тук без неговия таб"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "позволи на heatsync да пише в youtube вместо теб от heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "този стрийм не е на живо"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "чатът е изключен в този стрийм"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "изпращането към youtube е спряно за днес, отвори стрийма, за да пишеш"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "пишеш твърде бързо, изчакай малко"
+  },
   "mc_yt_send_restricted": {
     "message": "чатът в youtube е ограничен за този стрийм"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick отхвърли изпращането"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "няма отворен youtube таб"
   },
   "mc_notif_r_no_input": {
     "message": "youtube чатът още се зарежда"

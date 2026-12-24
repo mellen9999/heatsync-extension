@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "ouvre le stream youtube pour envoyer"
   },
+  "mc_yt_send_no_tab": {
+    "message": "ouvre le stream sur youtube, ou connecte-toi à heatsync.org et lie youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "lie youtube sur heatsync.org pour envoyer ici sans son onglet"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "autorise heatsync à poster sur youtube pour toi sur heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "ce stream n’est pas en direct"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "le chat est désactivé sur ce stream"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "l’envoi vers youtube est en pause pour aujourd’hui, ouvre le stream pour envoyer"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "tu envoies trop vite, attends un instant"
+  },
   "mc_yt_send_restricted": {
     "message": "le chat youtube est restreint pour ce stream"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "envoi kick refusé"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "aucun onglet youtube ouvert"
   },
   "mc_notif_r_no_input": {
     "message": "le chat youtube charge encore"

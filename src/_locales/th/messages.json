@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "เปิดสตรีม youtube เพื่อส่ง"
   },
+  "mc_yt_send_no_tab": {
+    "message": "เปิดสตรีมบน youtube หรือเข้าสู่ระบบที่ heatsync.org แล้วเชื่อม youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "เชื่อม youtube ที่ heatsync.org เพื่อส่งมาที่นี่ได้โดยไม่ต้องมีแท็บของมัน"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "อนุญาตให้ heatsync โพสต์ไป youtube แทนคุณที่ heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "สตรีมนั้นไม่ได้ไลฟ์อยู่"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "สตรีมนั้นปิดแชทอยู่"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "การส่งไป youtube หยุดไว้สำหรับวันนี้ เปิดสตรีมเพื่อส่ง"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "ส่งเร็วเกินไป รอสักครู่"
+  },
   "mc_yt_send_restricted": {
     "message": "แชท youtube ถูกจำกัดในสตรีมนี้"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick ปฏิเสธการส่ง"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "ไม่มีแท็บ youtube ที่เปิดอยู่"
   },
   "mc_notif_r_no_input": {
     "message": "แชท youtube ยังโหลดไม่เสร็จ"

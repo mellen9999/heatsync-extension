@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "na odosielanie otvor stream youtube"
   },
+  "mc_yt_send_no_tab": {
+    "message": "otvor stream na youtube alebo sa prihlás na heatsync.org a prepoj youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "prepoj youtube na heatsync.org a posielaj sem aj bez jeho karty"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "povoľ na heatsync.org, aby heatsync písal na youtube za teba"
+  },
+  "mc_yt_send_not_live": {
+    "message": "tento stream nie je naživo"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "chat je v tomto streame vypnutý"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "odosielanie na youtube je dnes pozastavené, na odoslanie otvor stream"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "posielaš príliš rýchlo, chvíľu počkaj"
+  },
   "mc_yt_send_restricted": {
     "message": "chat youtube je pre tento stream obmedzený"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick odmietol odoslanie"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "nie je otvorená karta youtube"
   },
   "mc_notif_r_no_input": {
     "message": "chat youtube sa ešte načítava"

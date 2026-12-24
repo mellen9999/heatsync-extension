@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "deschide streamul youtube ca să trimiți"
   },
+  "mc_yt_send_no_tab": {
+    "message": "deschide streamul pe youtube sau conectează-te pe heatsync.org și leagă youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "leagă youtube pe heatsync.org ca să trimiți aici fără tabul lui"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "lasă heatsync să posteze pe youtube în locul tău, pe heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "streamul acela nu e live"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "chatul e oprit pe streamul acela"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "trimiterea pe youtube e oprită pentru azi, deschide streamul ca să trimiți"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "trimiți prea repede, așteaptă puțin"
+  },
   "mc_yt_send_restricted": {
     "message": "chatul youtube e restricționat pentru acest stream"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "trimiterea pe kick a fost respinsă"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "niciun tab youtube deschis"
   },
   "mc_notif_r_no_input": {
     "message": "chatul youtube încă se încarcă"

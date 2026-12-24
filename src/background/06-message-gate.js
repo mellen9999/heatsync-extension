@@ -67,10 +67,24 @@ function sendYoutubeChat({ videoId, text, senderTabId }) {
   return driveYoutubeChat({ videoId, senderTabId, payload: { type: 'youtube_send_relay', text, awaitConfirm: true } })
 }
 
+// The reasons heatsync's youtube route gives for a refused send (its error_code), said to the panel as
+// 'yt_<code>' so they never collide with the tab path's own codes ('chat_disabled' there means "log in to
+// youtube"). rejected / upstream stay the plain send_failed: youtube's own refusal has no next step to name.
+const YT_API_REASONS = new Set([
+  'not_linked',
+  'needs_post_permission',
+  'not_live',
+  'chat_disabled',
+  'quota_exhausted',
+  'rate_limited',
+])
+
 // With no youtube tab on the stream, a send goes through heatsync's own route when the account has linked youtube
-// (the site's youtube chat route: the account's own grant, one shared daily quota). null = it cannot, the caller
-// keeps its plain "open the stream" answer: not linked or no permission (403), no session (401), the day's quota
-// spent (503), not live (409). Anything else is youtube refusing, said as a failed send.
+// (the site's youtube chat route: the account's own grant, one shared daily quota). null = it cannot be tried,
+// the caller keeps its plain "open the stream" answer: no heatsync session (no token, or a 401 that survived the
+// token retry) or the route unreachable. Any other refusal is said: { ok:false, error:'yt_<code>' } for a reason
+// the route names (not linked, no permission, not live, chat off, paused for today, too fast), else send_failed.
+// The body is read defensively (it may not be json) and never logged.
 async function sendYoutubeViaApi(videoId, text) {
   if (!YT_VIDEO_ID.test(videoId || '')) return null
   const post = async (token) =>
@@ -88,7 +102,10 @@ async function sendYoutubeViaApi(videoId, text) {
       if (live) resp = await post(live)
     }
     if (resp.ok) return { ok: true }
-    return [401, 403, 409, 503].includes(resp.status) ? null : { ok: false, error: 'send_failed' }
+    if (resp.status === 401) return null
+    const body = await resp.json().catch(() => null)
+    const code = typeof body?.error_code === 'string' ? body.error_code : ''
+    return { ok: false, error: YT_API_REASONS.has(code) ? `yt_${code}` : 'send_failed' }
   } catch (e) {
     log('youtube send via heatsync failed:', e?.message)
     return null

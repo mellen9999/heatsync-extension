@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "buka strim youtube untuk hantar"
   },
+  "mc_yt_send_no_tab": {
+    "message": "buka strim di youtube, atau log masuk di heatsync.org dan pautkan youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "pautkan youtube di heatsync.org untuk hantar ke sini tanpa tabnya"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "benarkan heatsync menyiarkan ke youtube bagi pihak anda di heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "strim itu tidak sedang live"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "sembang dimatikan pada strim itu"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "hantar ke youtube dijeda untuk hari ini, buka strim untuk hantar"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "hantar terlalu laju, tunggu sebentar"
+  },
   "mc_yt_send_restricted": {
     "message": "sembang youtube dihadkan untuk strim ini"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick menolak penghantaran"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "tiada tab youtube dibuka"
   },
   "mc_notif_r_no_input": {
     "message": "sembang youtube masih dimuat"

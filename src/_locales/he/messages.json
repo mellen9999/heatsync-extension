@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "פתח את הסטרים ב-youtube כדי לשלוח"
   },
+  "mc_yt_send_no_tab": {
+    "message": "פתח את הסטרים ב-youtube, או התחבר ל-heatsync.org וחבר את youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "חבר את youtube ב-heatsync.org כדי לשלוח לכאן בלי הלשונית שלו"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "אפשר ל-heatsync לפרסם ב-youtube במקומך דרך heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "הסטרים הזה לא בשידור חי"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "הצ׳אט כבוי בסטרים הזה"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "השליחה ל-youtube מושהית להיום, פתח את הסטרים כדי לשלוח"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "שולח מהר מדי, חכה רגע"
+  },
   "mc_yt_send_restricted": {
     "message": "הצ'אט ב-youtube מוגבל בשידור הזה"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick דחה את השליחה"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "אין לשונית youtube פתוחה"
   },
   "mc_notif_r_no_input": {
     "message": "הצ'אט של youtube עדיין נטען"

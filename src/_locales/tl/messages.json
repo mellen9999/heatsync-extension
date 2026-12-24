@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "buksan ang youtube stream para magpadala"
   },
+  "mc_yt_send_no_tab": {
+    "message": "buksan ang stream sa youtube, o mag-log in sa heatsync.org at i-link ang youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "i-link ang youtube sa heatsync.org para makapagpadala rito nang walang tab nito"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "payagan ang heatsync na mag-post sa youtube para sa iyo sa heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "hindi live ang stream na iyon"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "patay ang chat sa stream na iyon"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "naka-pause ang pagpapadala sa youtube ngayong araw, buksan ang stream para magpadala"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "masyadong mabilis ang pagpapadala, maghintay sandali"
+  },
   "mc_yt_send_restricted": {
     "message": "limitado ang youtube chat sa stream na ito"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "tinanggihan ng kick ang pagpapadala"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "walang bukas na youtube tab"
   },
   "mc_notif_r_no_input": {
     "message": "nilo-load pa ang youtube chat"

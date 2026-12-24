@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "افتح بث youtube للإرسال"
   },
+  "mc_yt_send_no_tab": {
+    "message": "افتح البث على youtube، أو سجّل الدخول في heatsync.org واربط youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "اربط youtube في heatsync.org لتتمكن من الإرسال هنا بدون تبويبه"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "اسمح لـ heatsync بالنشر في youtube نيابةً عنك من heatsync.org"
+  },
+  "mc_yt_send_not_live": {
+    "message": "هذا البث ليس مباشرًا الآن"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "الدردشة متوقفة في هذا البث"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "الإرسال إلى youtube متوقف لليوم، افتح البث للإرسال"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "ترسل بسرعة كبيرة، انتظر قليلًا"
+  },
   "mc_yt_send_restricted": {
     "message": "دردشة youtube مقيّدة في هذا البث"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick رفض الإرسال"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "لا تبويب youtube مفتوح"
   },
   "mc_notif_r_no_input": {
     "message": "دردشة youtube لا تزال قيد التحميل"

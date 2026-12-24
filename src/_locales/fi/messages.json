@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "avaa youtube-stream lähettääksesi"
   },
+  "mc_yt_send_no_tab": {
+    "message": "avaa stream youtubessa tai kirjaudu heatsync.orgiin ja yhdistä youtube"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "yhdistä youtube heatsync.orgissa, niin voit lähettää tänne ilman sen välilehteä"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "anna heatsyncin postata youtubeen puolestasi heatsync.orgissa"
+  },
+  "mc_yt_send_not_live": {
+    "message": "tuo stream ei ole livenä"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "chat on pois päältä tuossa streamissa"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube-lähetys on tänään tauolla, avaa stream lähettääksesi"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "lähetät liian nopeasti, odota hetki"
+  },
   "mc_yt_send_restricted": {
     "message": "youtuben chat on rajoitettu tälle streamille"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick hylkäsi lähetyksen"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "youtube-välilehteä ei ole auki"
   },
   "mc_notif_r_no_input": {
     "message": "youtube-chat latautuu vielä"

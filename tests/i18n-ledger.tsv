@@ -1121,7 +1121,6 @@ mc_notif_r_no_echo	3c46f599	6fd09e6b
 mc_notif_r_no_input	2b5d9c56	6642522a
 mc_notif_r_no_kick_tab	3c74ff29	c18f85e2
 mc_notif_r_no_user	4027e9b7	69bc97a1
-mc_notif_r_no_youtube_tab	194eda98	9cb6c19e
 mc_notif_r_platform	2a4a32b2	13dc6a36
 mc_notif_r_restricted	35de9020	e397f3f9
 mc_notif_r_restricted_detail	c23d2d09	51d932f4
@@ -2007,11 +2006,18 @@ mc_yt_mod_not_signed_in	795de01e	89386041
 mc_yt_mod_rejected	58b9771b	1f266489
 mc_yt_send_blocked	c997b3e7	df688e73
 mc_yt_send_bridge_timeout	609ba896	2a2a71ad
+mc_yt_send_chat_off	a21cc1ce	afc6c81d
 mc_yt_send_failed	f08150bd	9c80ea71
 mc_yt_send_loading	48221095	26b6fdf7
 mc_yt_send_login	be2abf95	50a81eb3
+mc_yt_send_needs_post_permission	1961aad3	4865617e
+mc_yt_send_no_tab	8a93e259	a6faa264
 mc_yt_send_not_confirmed	67825787	6c2e8667
+mc_yt_send_not_linked	9e9818ce	96404c7f
+mc_yt_send_not_live	b57bd699	bade1d24
 mc_yt_send_open_stream	911729ec	eb4978ea
+mc_yt_send_quota_exhausted	84aa3ffc	c084ab08
+mc_yt_send_rate_limited	ae3bc74b	83d47162
 mc_yt_send_restricted	ded7e122	15479256
 mc_yt_send_restricted_reason	4c674077	5fb7bc2f
 popup_btn_popout	b915770a	99e600c4

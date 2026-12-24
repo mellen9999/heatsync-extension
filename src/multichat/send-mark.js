@@ -26,7 +26,14 @@ function sendFailWhy(reason, platforms) {
     // not worded as a failure: kick may well have posted it (kick-send.js KICK_SEND_TIMEOUT_MS)
     kick_unconfirmed: 'mc_notif_r_kick_unconfirmed',
     'missing params': 'mc_notif_r_missing_params',
-    no_youtube_tab: 'mc_notif_r_no_youtube_tab',
+    no_youtube_tab: 'mc_yt_send_no_tab',
+    // heatsync's own youtube route said why it could not post with no tab on the stream (06-message-gate.js)
+    yt_not_linked: 'mc_yt_send_not_linked',
+    yt_needs_post_permission: 'mc_yt_send_needs_post_permission',
+    yt_not_live: 'mc_yt_send_not_live',
+    yt_chat_disabled: 'mc_yt_send_chat_off',
+    yt_quota_exhausted: 'mc_yt_send_quota_exhausted',
+    yt_rate_limited: 'mc_yt_send_rate_limited',
     no_input: 'mc_notif_r_no_input',
     chat_disabled: 'mc_notif_r_chat_disabled',
     send_disabled: 'mc_notif_r_send_disabled',

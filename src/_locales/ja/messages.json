@@ -2587,6 +2587,27 @@
   "mc_yt_send_open_stream": {
     "message": "送信するには youtube の配信を開いて"
   },
+  "mc_yt_send_no_tab": {
+    "message": "youtube で配信を開くか、heatsync.org にログインして youtube を連携して"
+  },
+  "mc_yt_send_not_linked": {
+    "message": "タブなしでここに送るには、heatsync.org で youtube を連携して"
+  },
+  "mc_yt_send_needs_post_permission": {
+    "message": "heatsync.org で、heatsync が youtube に代わりに投稿するのを許可して"
+  },
+  "mc_yt_send_not_live": {
+    "message": "その配信は今ライブではない"
+  },
+  "mc_yt_send_chat_off": {
+    "message": "その配信ではチャットがオフ"
+  },
+  "mc_yt_send_quota_exhausted": {
+    "message": "youtube への送信は今日は停止中、送信するには配信を開いて"
+  },
+  "mc_yt_send_rate_limited": {
+    "message": "送信が速すぎる、少し待って"
+  },
   "mc_yt_send_restricted": {
     "message": "この配信の youtube チャットは制限されている"
   },
@@ -5156,9 +5177,6 @@
   },
   "mc_notif_r_missing_params": {
     "message": "kick が送信を拒否"
-  },
-  "mc_notif_r_no_youtube_tab": {
-    "message": "youtube のタブが開いていない"
   },
   "mc_notif_r_no_input": {
     "message": "youtube のチャットを読み込み中"

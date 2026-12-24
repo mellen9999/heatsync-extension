@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "bannière de sondage actif, voter directement"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chats"
+  "mc_settings_yt_paid": {
+    "message": "événements payants youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "bannière pour les super chats youtube, avec le montant"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super stickers"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "bannière pour les super stickers youtube, avec le montant"
-  },
-  "mc_settings_yt_membership": {
-    "message": "nouveaux membres"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "bannière quand quelqu'un devient membre de la chaîne"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "paliers de membres"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "bannière pour les paliers de mois de membre"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "abonnements offerts"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "bannière pour les abonnements offerts, avec le nombre"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chats, super stickers, nouveaux membres, paliers de membres et abonnements offerts en lignes dans le chat"
   },
   "mc_settings_dim_timeouts": {
     "message": "atténuer messages timeout"

@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "แบนเนอร์โหวตที่ใช้งานอยู่ โหวตได้เลย"
   },
-  "mc_settings_yt_superchat": {
-    "message": "ซูเปอร์แชต"
+  "mc_settings_yt_paid": {
+    "message": "เหตุการณ์ที่เสียเงินบน youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "แบนเนอร์ super chats ของ youtube พร้อมยอด"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "ซูเปอร์สติกเกอร์"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "แบนเนอร์ super stickers ของ youtube พร้อมยอด"
-  },
-  "mc_settings_yt_membership": {
-    "message": "สมาชิกใหม่"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "แบนเนอร์เมื่อมีคนเข้าร่วมเป็นสมาชิกช่อง"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "หมุดหมายสมาชิก"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "แบนเนอร์เดือนครบรอบของสมาชิก"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "สมาชิกที่ส่งเป็นของขวัญ"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "แบนเนอร์สมาชิกที่ส่งเป็นของขวัญ พร้อมจำนวน"
+  "mc_settings_yt_paid_desc": {
+    "message": "ซูเปอร์แชต ซูเปอร์สติกเกอร์ สมาชิกใหม่ หมุดหมายสมาชิก และสมาชิกที่ส่งเป็นของขวัญ เป็นบรรทัดในแชต"
   },
   "mc_settings_dim_timeouts": {
     "message": "หรี่ข้อความที่ถูก timeout"

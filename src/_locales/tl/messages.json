@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "aktibong banner ng boto, bumoto nang direkta"
   },
-  "mc_settings_yt_superchat": {
-    "message": "mga super chat"
+  "mc_settings_yt_paid": {
+    "message": "mga bayad na event sa youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "banner para sa youtube super chats kasama ang halaga"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "mga super sticker"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "banner para sa youtube super stickers kasama ang halaga"
-  },
-  "mc_settings_yt_membership": {
-    "message": "mga bagong miyembro"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "banner kapag may sumali bilang miyembro ng channel"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "mga milestone ng miyembro"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "banner para sa mga milestone na buwan ng miyembro"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "mga ni-regalong membership"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "banner para sa mga ni-regalong membership kasama ang bilang"
+  "mc_settings_yt_paid_desc": {
+    "message": "mga super chat, super sticker, bagong miyembro, milestone ng miyembro at ni-regalong membership bilang linya sa chat"
   },
   "mc_settings_dim_timeouts": {
     "message": "i-dim ang timed-out messages"

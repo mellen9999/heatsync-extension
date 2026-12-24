@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "banner khảo sát đang hoạt động, bỏ phiếu trực tiếp"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chat"
+  "mc_settings_yt_paid": {
+    "message": "sự kiện trả phí trên youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "banner cho super chat youtube kèm số tiền"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super sticker"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "banner cho super sticker youtube kèm số tiền"
-  },
-  "mc_settings_yt_membership": {
-    "message": "thành viên mới"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "banner khi có người tham gia làm thành viên kênh"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "mốc thành viên"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "banner cho các mốc tháng thành viên"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "tặng thành viên"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "banner cho thành viên được tặng kèm số lượng"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chat, super sticker, thành viên mới, mốc thành viên và tặng thành viên dưới dạng dòng trong chat"
   },
   "mc_settings_dim_timeouts": {
     "message": "làm mờ tin nhắn timeout"

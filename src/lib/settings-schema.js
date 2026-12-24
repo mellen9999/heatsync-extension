@@ -67,14 +67,17 @@ import { namePaintsOn } from './utils.js'
 //              shows a [reload] chip when current differs from boot
 //   hosts      ['twitch'|'kick'|'youtube'] — the sites the row affects; the
 //              settings page shows it only there (absent = every site)
-//   noRow      no settings row at all; the key, default and stored value stay (nothing deleted)
+//   noRow      no settings row at all; the key, default and stored value stay (nothing deleted). On a boolmap
+//              option: that one switch has no row of its own
+//   merged     id of a MERGED_ROWS row this entry (or boolmap option) carries: ONE row that writes several stored
+//              keys at once, drawn where the carrier is; the other keys it writes are noRow
 //   chromeOnly row shows only where the extension has a service worker (chrome); firefox has no push
 //   cw         {stateKey, serverBody, noun} — per-viewer content-warning
 //              filter: local bool + server PATCH /api/user/settings with
 //              rollback; main-settings.js reads these (CW_ACCOUNT_HALVES)
 
 /**
- * @typedef {{ value: *, label?: string, labelKey?: string, tip?: string, tipKey?: string, default?: boolean, tag?: string, tagKey?: string, color?: string, borderColor?: string, applies?: 'live'|'reload' }} SettingOption
+ * @typedef {{ value: *, label?: string, labelKey?: string, tip?: string, tipKey?: string, default?: boolean, tag?: string, tagKey?: string, color?: string, borderColor?: string, applies?: 'live'|'reload', noRow?: boolean, merged?: string }} SettingOption
  */
 
 /**
@@ -121,6 +124,8 @@ import { namePaintsOn } from './utils.js'
  * @property {number} [displayScale]
  * @property {('twitch'|'kick'|'youtube')[]} [hosts] sites the row affects
  * @property {boolean} [noRow] no settings row; the key, default and stored value stay
+ * @property {string} [merged] id of a MERGED_ROWS row this entry carries: the one row that writes this key and its
+ *   siblings is drawn here, in this entry's section (the siblings are noRow)
  * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
  * @property {boolean} [account] needs an account: signed out (or before the account's values are read) the rows give way to one line that says so (account-rows-ui.js), as the site's do
  * @property {boolean} [accountFirst] the row that carries that line
@@ -1360,41 +1365,12 @@ const SETTINGS = [
         labelKey: 'mc_settings_poll_banner',
         tipKey: 'mc_settings_poll_banner_desc',
       },
-      {
-        value: 'ytSuperchat',
-        default: true,
-        color: 'var(--hs-yellow)',
-        labelKey: 'mc_settings_yt_superchat',
-        tipKey: 'mc_settings_yt_superchat_desc',
-      },
-      {
-        value: 'ytSupersticker',
-        default: true,
-        color: 'var(--hs-red)',
-        labelKey: 'mc_settings_yt_supersticker',
-        tipKey: 'mc_settings_yt_supersticker_desc',
-      },
-      {
-        value: 'ytMembership',
-        default: true,
-        color: 'var(--hs-green)',
-        labelKey: 'mc_settings_yt_membership',
-        tipKey: 'mc_settings_yt_membership_desc',
-      },
-      {
-        value: 'ytMilestone',
-        default: true,
-        color: 'var(--hs-cyan)',
-        labelKey: 'mc_settings_yt_milestone',
-        tipKey: 'mc_settings_yt_milestone_desc',
-      },
-      {
-        value: 'ytGiftMemberships',
-        default: true,
-        color: 'var(--hs-red)',
-        labelKey: 'mc_settings_yt_gift_memberships',
-        tipKey: 'mc_settings_yt_gift_memberships_desc',
-      },
+      // the five youtube paid events are ONE row (MERGED_ROWS.ytPaid), drawn here; each flag stays stored and synced
+      { value: 'ytSuperchat', default: true, color: 'var(--hs-yellow)', merged: 'ytPaid' },
+      { value: 'ytSupersticker', default: true, color: 'var(--hs-red)', noRow: true },
+      { value: 'ytMembership', default: true, color: 'var(--hs-green)', noRow: true },
+      { value: 'ytMilestone', default: true, color: 'var(--hs-cyan)', noRow: true },
+      { value: 'ytGiftMemberships', default: true, color: 'var(--hs-red)', noRow: true },
     ],
   },
 
@@ -2277,6 +2253,64 @@ const SETTINGS = [
   },
 ]
 
+// ── merged rows ───────────────────────────────────────────────────────────
+// One row over several stored keys (the 12-24 settings trim). Every stored key stays: its own entry (noRow) or
+// its own boolmap option (noRow), still synced and still bridged to the site, so only the CONTROL is one. The
+// entry or option that names a row with `merged` is where it draws. read/write/isDefault are pure over `get`
+// (a key -> its current value); write returns { storedKey: value } for EVERY key the row sets, and the caller
+// writes each through the one write path (setMerged in main-settings.js).
+
+/** the five youtube paid events, as they are stored in the hermesEvents map */
+const YT_PAID_FLAGS = ['ytSuperchat', 'ytSupersticker', 'ytMembership', 'ytMilestone', 'ytGiftMemberships']
+
+/**
+ * @typedef {Object} MergedRow
+ * @property {'bool'|'enum'} type
+ * @property {*} default what the row reads on a fresh install
+ * @property {string[]} keys the stored keys this row writes (hermesEvents: the five flags inside it)
+ * @property {string} labelKey
+ * @property {string} tipKey
+ * @property {string} [alias] extra search words
+ * @property {string} [color] the diamond before a switch row's label
+ * @property {SettingOption[]} [options] enum only
+ * @property {(get: (key: string) => any) => *} read
+ * @property {(value: *, get: (key: string) => any) => Record<string, *>} write
+ * @property {(get: (key: string) => any) => boolean} isDefault
+ */
+
+/** @type {Readonly<Record<string, MergedRow>>} */
+const MERGED_ROWS = Object.freeze({
+  // on while any of the five shows a line; a click sets all five the same way, so it is the same state after
+  ytPaid: {
+    type: 'bool',
+    default: true,
+    keys: ['hermesEvents'],
+    labelKey: 'mc_settings_yt_paid',
+    tipKey: 'mc_settings_yt_paid_desc',
+    alias: 'youtube super chat super sticker membership member milestone gift memberships paid',
+    color: 'var(--hs-yellow)',
+    read: (get) => YT_PAID_FLAGS.some((f) => get('hermesEvents')?.[f] === true),
+    write: (v, get) => ({
+      hermesEvents: { ...get('hermesEvents'), ...Object.fromEntries(YT_PAID_FLAGS.map((f) => [f, v])) },
+    }),
+    isDefault: (get) => YT_PAID_FLAGS.every((f) => get('hermesEvents')?.[f] === true),
+  },
+})
+
+/**
+ * The writes a merged row's new value comes to, or null when the id or the value is not the row's.
+ * @param {string} id
+ * @param {*} value
+ * @param {(key: string) => any} get
+ * @returns {Record<string, *>|null}
+ */
+function mergedWrites(id, value, get) {
+  const row = MERGED_ROWS[id]
+  if (!row) return null
+  if (row.type === 'bool' ? typeof value !== 'boolean' : !row.options?.some((o) => o.value === value)) return null
+  return row.write(value, get)
+}
+
 // ── pure validators / helpers ─────────────────────────────────────────────
 
 /**
@@ -2504,6 +2538,28 @@ function lintSettings(syncBlocklist) {
     }
     if (def.scope === 'sync') syncDefaults[def.key] = def.default
   }
+  // merged rows: each has ONE carrier (an entry or a boolmap option) and every other key it writes has no row
+  var carriers = {}
+  var carry = (id, who) => {
+    if (!MERGED_ROWS[id]) problems.push(`merged names no row: ${who} -> ${id}`)
+    else (carriers[id] = carriers[id] || []).push(who)
+  }
+  SETTINGS.forEach((d) => {
+    if (d.merged) carry(d.merged, d.key)
+    if (Array.isArray(d.options))
+      d.options.forEach((o) => {
+        if (o && o.merged) carry(o.merged, `${d.key}.${o.value}`)
+      })
+  })
+  Object.keys(MERGED_ROWS).forEach((id) => {
+    if ((carriers[id] || []).length !== 1) problems.push(`merged row needs exactly one carrier: ${id}`)
+    MERGED_ROWS[id].keys.forEach((k) => {
+      var d = SETTINGS.find((x) => x.key === k)
+      if (!d) problems.push(`merged row writes an unknown key: ${id} -> ${k}`)
+      else if (d.type !== 'boolmap' && d.merged !== id && !d.noRow)
+        problems.push(`merged row's key still has a row: ${id} -> ${k}`)
+    })
+  })
   // 8 KB sync quota headroom — defaults must leave room for user values
   var size = JSON.stringify(syncDefaults).length
   if (size > 7000) problems.push(`sync defaults too large: ${size} bytes`)
@@ -2514,6 +2570,8 @@ function lintSettings(syncBlocklist) {
 if (typeof window !== 'undefined') {
   window.heatsyncSettingsSchema = {
     SETTINGS,
+    MERGED_ROWS,
+    mergedWrites,
     validateSettingValue,
     coerceSettingValue,
     lintSettings,
@@ -2535,6 +2593,8 @@ const SUBSYSTEMS_ALWAYS_ON = [
 export {
   coerceSettingValue,
   lintSettings,
+  MERGED_ROWS,
+  mergedWrites,
   SETTINGS,
   SUBSYSTEMS_ALWAYS_ON,
   settingShowsOnHost,

@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "aktivt afstemningsbanner, stem direkte"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chats"
+  "mc_settings_yt_paid": {
+    "message": "betalte youtube-events"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "banner for youtube super chats med beløb"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super stickers"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "banner for youtube super stickers med beløb"
-  },
-  "mc_settings_yt_membership": {
-    "message": "nye medlemmer"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "banner når nogen bliver medlem af kanalen"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "medlemsmilepæle"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "banner for milepælsmåneder som medlem"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "gavemedlemskaber"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "banner for gavemedlemskaber med antal"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chats, super stickers, nye medlemmer, medlemsmilepæle og gavemedlemskaber som linjer i chatten"
   },
   "mc_settings_dim_timeouts": {
     "message": "dæmp timeoutede beskeder"

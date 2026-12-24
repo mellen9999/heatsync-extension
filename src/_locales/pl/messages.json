@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "banner aktywnej ankiety, głosuj bezpośrednio"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chaty"
+  "mc_settings_yt_paid": {
+    "message": "płatne zdarzenia youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "baner dla youtube super chatów z kwotą"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super stickery"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "baner dla youtube super stickerów z kwotą"
-  },
-  "mc_settings_yt_membership": {
-    "message": "nowi członkowie"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "baner, gdy ktoś zostaje członkiem kanału"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "rocznice członków"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "baner dla kolejnych miesięcy członkostwa"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "prezentowe członkostwa"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "baner dla podarowanych członkostw z liczbą"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chaty, super stickery, nowi członkowie, rocznice członków i prezentowe członkostwa jako wiersze na czacie"
   },
   "mc_settings_dim_timeouts": {
     "message": "przyciemnij wiadomości z timeoutem"

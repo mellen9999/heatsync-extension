@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "活躍投票橫幅，直接投票"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chat"
+  "mc_settings_yt_paid": {
+    "message": "youtube 付費事件"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "顯示 youtube super chat 橫幅及金額"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super sticker"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "顯示 youtube super sticker 橫幅及金額"
-  },
-  "mc_settings_yt_membership": {
-    "message": "新會員"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "有人成為頻道會員時顯示橫幅"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "會員里程碑"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "會員里程碑月數橫幅"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "贈送會員"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "顯示贈送會員橫幅及數量"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chat、super sticker、新會員、會員里程碑和贈送會員，以行的形式顯示在聊天中"
   },
   "mc_settings_dim_timeouts": {
     "message": "淡化禁言訊息"

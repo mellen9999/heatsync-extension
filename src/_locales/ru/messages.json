@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "баннер активного голосования, голосуйте напрямую"
   },
-  "mc_settings_yt_superchat": {
-    "message": "суперчаты"
+  "mc_settings_yt_paid": {
+    "message": "платные события youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "баннер для super chats youtube с суммой"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "суперстикеры"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "баннер для super stickers youtube с суммой"
-  },
-  "mc_settings_yt_membership": {
-    "message": "новые участники"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "баннер, когда кто-то становится участником канала"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "юбилеи участников"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "баннер для юбилейных месяцев участников"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "подарочные подписки"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "баннер для подаренных подписок с количеством"
+  "mc_settings_yt_paid_desc": {
+    "message": "суперчаты, суперстикеры, новые участники, юбилеи участников и подарочные подписки строками в чате"
   },
   "mc_settings_dim_timeouts": {
     "message": "затемнять сообщения с таймаутом"

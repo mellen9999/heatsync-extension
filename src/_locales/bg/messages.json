@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "банер за активно гласуване, гласувай директно"
   },
-  "mc_settings_yt_superchat": {
-    "message": "суперчатове"
+  "mc_settings_yt_paid": {
+    "message": "платени събития в youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "банер за youtube super chats със сума"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "суперстикери"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "банер за youtube super stickers със сума"
-  },
-  "mc_settings_yt_membership": {
-    "message": "нови членове"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "банер, когато някой стане член на канала"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "членски етапи"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "банер за етапни месеци на членство"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "подарени членства"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "банер за подарени членства с брой"
+  "mc_settings_yt_paid_desc": {
+    "message": "суперчатове, суперстикери, нови членове, членски етапи и подарени членства като редове в чата"
   },
   "mc_settings_dim_timeouts": {
     "message": "затъмни timeoutнатите съобщения"

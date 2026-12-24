@@ -202,7 +202,7 @@ test('basic view: every everyday toggle, none of the tuning', () => {
 
 test('basic rows are renderable and never gated behind another setting', () => {
   for (const def of SETTINGS.filter((d) => d.basic)) {
-    expect(def.control).toBeTruthy()
+    expect(def.control || def.merged).toBeTruthy()
     // a gated row is fine when its parent is on the basic page too
     if (def.dependsOn) expect(SETTINGS.find((p) => p.key === def.dependsOn.key)?.basic).toBe(true)
     expect(def.labelKey || def.label).toBeTruthy()
@@ -226,6 +226,7 @@ test('mentionSoundVolume: silent by default, no default-flip migration (nothing 
 // the server never flags weapons, so the switch did nothing while reading as a filter: it is gone, not hidden
 test('there is no weapons setting at all', () => {
   expect(SETTINGS.some((d) => /weapon/.test(d.key))).toBe(false)
+  // what has no row: the picker's own button, and the second key of each merged row (below)
   expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual(['pickerRoomOnly', 'hs_acct_loaded'])
 })
 

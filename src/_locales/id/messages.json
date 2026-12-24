@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "banner polling aktif, vote langsung"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chat"
+  "mc_settings_yt_paid": {
+    "message": "event berbayar youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "banner untuk super chat youtube beserta jumlahnya"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super sticker"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "banner untuk super sticker youtube beserta jumlahnya"
-  },
-  "mc_settings_yt_membership": {
-    "message": "member baru"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "banner saat seseorang bergabung sebagai member channel"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "tonggak member"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "banner untuk bulan tonggak member"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "member hadiah"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "banner untuk member hadiah beserta jumlahnya"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chat, super sticker, member baru, tonggak member, dan member hadiah sebagai baris di chat"
   },
   "mc_settings_dim_timeouts": {
     "message": "redupkan pesan timeout"

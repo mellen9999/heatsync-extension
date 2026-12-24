@@ -955,6 +955,33 @@ function setSetting(key, value, opts) {
   }
   return true
 }
+
+// ─── merged rows ───────────────────────────────────────────────────────
+// One row over several stored keys (MERGED_ROWS in settings-schema.js). Reads and writes go through the same
+// getSetting / setSetting as any row, once per stored key, so each key keeps its own storage, sync, bridge and applier.
+/** the row's current value (a bool, or one of its options) */
+function getMerged(id) {
+  return MERGED_ROWS[id]?.read(getSetting)
+}
+/** is every key the row writes at its default? */
+function mergedIsDefault(id) {
+  return !!MERGED_ROWS[id]?.isDefault(getSetting)
+}
+/**
+ * @param {string} id MERGED_ROWS id
+ * @param {*} value a bool, or one of the row's options
+ * @returns {boolean} false when the id or value is not the row's, or any key refused its write
+ */
+function setMerged(id, value) {
+  const writes = mergedWrites(id, value, getSetting)
+  if (!writes) {
+    warn('setMerged: invalid', id, value)
+    return false
+  }
+  let ok = true
+  for (const [key, v] of Object.entries(writes)) if (!setSetting(key, v)) ok = false
+  return ok
+}
 const _DEPENDS_PARENTS = new Set(SETTINGS.filter((d) => d.dependsOn).map((d) => d.dependsOn.key))
 
 // ─── subsystem gates ────────────────────────────────────────────────────
@@ -1188,6 +1215,25 @@ function resetSettingsToDefaults(cat) {
     setSetting(def.key, def.default)
   }
   renderSettingsTab()
+}
+
+// A click on a merged row's switch or pick (data-set-merged): one write per key it sets, the row repainted in place.
+function handleMergedControl(el) {
+  const id = el.dataset.setMerged
+  const m = MERGED_ROWS[id]
+  if (!m) return false
+  const next = m.type === 'bool' ? !getMerged(id) : el.dataset.setValue
+  if (!setMerged(id, next)) return true
+  const now = getMerged(id)
+  if (m.type === 'bool') el.classList.toggle('active', !!now)
+  else
+    el.closest('.hs-mc-setting-row')
+      ?.querySelectorAll('[data-set-value]')
+      .forEach((b) => {
+        b.classList.toggle('active', b.dataset.setValue === String(now))
+      })
+  _syncRowModEdge(el, null, undefined, !mergedIsDefault(id))
+  return true
 }
 
 // Generic control dispatch — resolves a clicked/changed element to its

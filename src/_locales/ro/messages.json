@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "banner sondaj activ, votează direct"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chat-uri"
+  "mc_settings_yt_paid": {
+    "message": "evenimente plătite youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "banner pentru super chat-urile youtube, cu suma"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super sticker-e"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "banner pentru super sticker-ele youtube, cu suma"
-  },
-  "mc_settings_yt_membership": {
-    "message": "membri noi"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "banner când cineva devine membru al canalului"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "borne de membru"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "banner pentru lunile-borne de membru"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "abonamente cadou"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "banner pentru abonamente oferite cadou, cu număr"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chat-uri, super sticker-e, membri noi, borne de membru și abonamente cadou ca rânduri în chat"
   },
   "mc_settings_dim_timeouts": {
     "message": "atenuează mesajele cu timeout"

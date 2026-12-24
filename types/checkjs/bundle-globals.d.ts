@@ -82,6 +82,7 @@ declare const MAX_SHADOW_BLUR: typeof import('../../src/lib/paint-spec.js').MAX_
 declare const MAX_SPEED: typeof import('../../src/lib/paint-core.js').MAX_SPEED
 declare const MAX_STOPS: typeof import('../../src/lib/paint-spec.js').MAX_STOPS
 declare const MAX_TILE_WIDTH: typeof import('../../src/lib/paint-spec.js').MAX_TILE_WIDTH
+declare const MERGED_ROWS: typeof import('../../src/lib/settings-schema.js').MERGED_ROWS
 declare const MIN_FILL_LAYERS: typeof import('../../src/lib/paint-spec.js').MIN_FILL_LAYERS
 declare const MIN_FILL_STEPS: typeof import('../../src/lib/paint-spec.js').MIN_FILL_STEPS
 declare const MIN_FILL_STOPS: typeof import('../../src/lib/paint-spec.js').MIN_FILL_STOPS
@@ -100,6 +101,7 @@ declare const MOD_LOG_PER_CHANNEL: typeof import('../../src/multichat/mod-log.js
 declare const MOD_NOTICE_TYPES: typeof import('../../src/multichat/mod-log.js').MOD_NOTICE_TYPES
 declare const MT_OVERSHOOT: typeof import('../../src/multichat/merged-tab.js').MT_OVERSHOOT
 declare const MT_RECONCILE_MS: typeof import('../../src/multichat/merged-tab.js').MT_RECONCILE_MS
+declare const MergedRow: typeof import('../../src/lib/settings-schema.js').MergedRow
 declare const NAME_BOX_CLASS: typeof import('../../src/lib/paint-spec.js').NAME_BOX_CLASS
 declare const NAME_STRIPE: typeof import('../../src/lib/utils.js').NAME_STRIPE
 declare const NATIVE_HL_CLASS: typeof import('../../src/content/native-filter-rules.js').NATIVE_HL_CLASS
@@ -517,6 +519,7 @@ declare const mergeFilterRules: typeof import('../../src/multichat/filter-rules-
 declare const mergeModLogs: typeof import('../../src/multichat/mod-log.js').mergeModLogs
 declare const mergeSenderEmotes: typeof import('../../src/multichat/emotes.js').mergeSenderEmotes
 declare const mergedTabSources: typeof import('../../src/multichat/merged-tab.js').mergedTabSources
+declare const mergedWrites: typeof import('../../src/lib/settings-schema.js').mergedWrites
 declare const midpointOfLargestGap: typeof import('../../src/lib/paint-authoring.js').midpointOfLargestGap
 declare const mixFillColors: typeof import('../../src/lib/paint-authoring.js').mixFillColors
 declare const modLenWords: typeof import('../../src/multichat/mod-log.js').modLenWords

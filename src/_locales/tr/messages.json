@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "aktif anket baneri, doğrudan oy ver"
   },
-  "mc_settings_yt_superchat": {
-    "message": "super chats"
+  "mc_settings_yt_paid": {
+    "message": "youtube ücretli etkinlikleri"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "youtube super chats için tutar gösteren banner"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "super stickers"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "youtube super stickers için tutar gösteren banner"
-  },
-  "mc_settings_yt_membership": {
-    "message": "yeni üyeler"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "biri kanal üyesi olunca banner"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "üyelik kilometre taşları"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "üyelik kilometre taşı aylarında banner"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "hediye üyelikler"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "hediye edilen üyelikler için sayı gösteren banner"
+  "mc_settings_yt_paid_desc": {
+    "message": "super chats, super stickers, yeni üyeler, üyelik kilometre taşları ve hediye üyelikler sohbette satır olarak"
   },
   "mc_settings_dim_timeouts": {
     "message": "timeout mesajlarını soluklaştır"

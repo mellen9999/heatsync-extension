@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "банер активного голосування, голосуйте напряму"
   },
-  "mc_settings_yt_superchat": {
-    "message": "суперчати"
+  "mc_settings_yt_paid": {
+    "message": "платні події youtube"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "банер для super chats youtube із сумою"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "суперстікери"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "банер для super stickers youtube із сумою"
-  },
-  "mc_settings_yt_membership": {
-    "message": "нові учасники"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "банер, коли хтось стає учасником каналу"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "віхи учасників"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "банер для віх у місяцях членства"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "подаровані членства"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "банер для подарованих членств із кількістю"
+  "mc_settings_yt_paid_desc": {
+    "message": "суперчати, суперстікери, нові учасники, віхи учасників і подаровані членства рядками в чаті"
   },
   "mc_settings_dim_timeouts": {
     "message": "затемнити таймаут-повідомлення"

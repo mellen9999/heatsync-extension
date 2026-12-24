@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "सक्रिय पोल बैनर, सीधे वोट करें"
   },
-  "mc_settings_yt_superchat": {
-    "message": "सुपर चैट"
+  "mc_settings_yt_paid": {
+    "message": "youtube के पेड इवेंट"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "youtube सुपर चैट के लिए रकम के साथ बैनर"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "सुपर स्टिकर"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "youtube सुपर स्टिकर के लिए रकम के साथ बैनर"
-  },
-  "mc_settings_yt_membership": {
-    "message": "नए मेंबर"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "जब कोई चैनल मेंबर बने तब बैनर"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "मेंबर माइलस्टोन"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "मेंबरशिप के माइलस्टोन महीनों के लिए बैनर"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "गिफ़्ट मेंबरशिप"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "गिफ़्ट की गई मेंबरशिप के लिए गिनती के साथ बैनर"
+  "mc_settings_yt_paid_desc": {
+    "message": "सुपर चैट, सुपर स्टिकर, नए मेंबर, मेंबर माइलस्टोन और गिफ़्ट मेंबरशिप चैट में लाइन के रूप में"
   },
   "mc_settings_dim_timeouts": {
     "message": "टाइमआउट संदेशों को धुंधला करें"

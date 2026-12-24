@@ -187,10 +187,10 @@ function _reloadPending(def, opt) {
 
 // In-place update of the modified edge + the section's white counter
 // after a control change (no full re-render needed for plain pills).
-function _syncRowModEdge(el, def, opt) {
+function _syncRowModEdge(el, def, opt, modified) {
   const row = el.closest('.hs-mc-setting-row')
   if (!row) return
-  row.classList.toggle('hs-mc-set-mod', _rowModified(def, opt))
+  row.classList.toggle('hs-mc-set-mod', modified ?? _rowModified(def, opt))
   const group = row.closest('.hs-mc-settings-group')
   const title = group?.querySelector('[data-set-fold]')
   if (!title) return
@@ -209,10 +209,71 @@ function _syncRowModEdge(el, def, opt) {
   cnt.textContent = `${count}*`
 }
 
+// A merged row (MERGED_ROWS): one switch or pick over several stored keys, drawn where its carrier is.
+function _mergedRowOf(id, def) {
+  var m = MERGED_ROWS[id]
+  var val = getMerged(id)
+  var mod = !mergedIsDefault(id)
+  var label = t(m.labelKey)
+  var tip = t(m.tipKey)
+  var labelSpan =
+    '<span class="hs-mc-setting-label"' +
+    (tip ? ` data-tip="${escapeHtml(tip)}"` : '') +
+    '>' +
+    (m.color ? `<span style="color:${m.color}">◆</span> ` : '') +
+    escapeHtml(label) +
+    '</span>'
+  var inner
+  if (m.type === 'bool') {
+    inner =
+      '<button class="hs-mc-toggle-pill' +
+      (val ? ' active' : '') +
+      '" data-set-merged="' +
+      id +
+      '"><span class="hs-mc-toggle-knob"></span></button>' +
+      labelSpan
+  } else {
+    inner =
+      labelSpan +
+      '<div class="hs-mc-size-btns">' +
+      (m.options || [])
+        .map(
+          (o) =>
+            '<button class="hs-mc-size-btn' +
+            (o.value === val ? ' active' : '') +
+            '" data-set-merged="' +
+            id +
+            '" data-set-value="' +
+            escapeHtml(String(o.value)) +
+            '">' +
+            escapeHtml(_optLabel(o)) +
+            '</button>',
+        )
+        .join('') +
+      '</div>'
+  }
+  var optWords = (m.options || []).map((o) => `${_optLabel(o)} ${o.value}`).join(' ')
+  return {
+    id: id,
+    mod: mod,
+    hay: `${label} ${tip} ${m.alias || ''} ${def.category} ${id} ${optWords}`.toLowerCase(),
+    html:
+      '<div class="hs-mc-setting-row' +
+      (m.type === 'enum' ? ' hs-mc-setting-row-split' : '') +
+      (mod ? ' hs-mc-set-mod' : '') +
+      '" data-set-row="' +
+      id +
+      '">' +
+      inner +
+      '</div>',
+  }
+}
+
 function _rowsForDef(def) {
   var rows = []
   var note = acctNoteRows(def) // an account-only row, no account (or not read yet): the one line that says so
   if (note) return note
+  if (def.merged) return [_mergedRowOf(def.merged, def)]
   // Custom-rendered entries (e.g. filter rules editor) skip auto-row generation;
   // the one exception hand-renders its own row (sound-ui.js).
   if (def.control === 'custom') {
@@ -239,6 +300,11 @@ function _rowsForDef(def) {
 
   if (def.type === 'boolmap') {
     for (const o of def.options) {
+      if (o.noRow) continue // its switch is another row's (a merged row writes it)
+      if (o.merged) {
+        rows.push(_mergedRowOf(o.merged, def))
+        continue
+      }
       var on = !!getSetting(def.key)[o.value]
       var prefix = `<span style="color:${o.color}">${o.tag || '◆'}</span> `
       var lbl = _optLabel(o)
@@ -1291,16 +1357,17 @@ function _setFocusMove(rows, i) {
 }
 function _setRowDef(row) {
   const key = (row.dataset.setRow || '').split(':')[0]
-  return _SETTINGS_BY_KEY.get(key)
+  // a merged row is no registry key: the row stands in for its def (merged: true), read and written through getMerged / setMerged
+  return _SETTINGS_BY_KEY.get(key) || (MERGED_ROWS[key] ? { ...MERGED_ROWS[key], key, merged: true } : undefined)
 }
 function _setRowActivate(row) {
   if (ucRowKey(row, 'Enter') || feRowKey(row, 'Enter')) return // a command of yours: load it; the follow list: open it
-  const pill = row.querySelector('button.hs-mc-toggle-pill[data-set-key]')
+  const pill = row.querySelector('button.hs-mc-toggle-pill[data-set-key], button.hs-mc-toggle-pill[data-set-merged]')
   if (pill) {
     pill.click()
     return
   }
-  const seg = row.querySelector('.hs-mc-size-btn[data-set-key]')
+  const seg = row.querySelector('.hs-mc-size-btn[data-set-key], .hs-mc-size-btn[data-set-merged]')
   if (seg) {
     _setRowAdjust(row, 1)
     return
@@ -1318,9 +1385,10 @@ function _setRowAdjust(row, dir) {
   const def = _setRowDef(row)
   if (!def) return
   if (def.type === 'enum') {
-    const i = def.options.findIndex((o) => o.value === getSetting(def.key))
+    const i = def.options.findIndex((o) => o.value === (def.merged ? getMerged(def.key) : getSetting(def.key)))
     const o = def.options[(i + dir + def.options.length) % def.options.length]
-    setSetting(def.key, o.value)
+    if (def.merged) setMerged(def.key, o.value)
+    else setSetting(def.key, o.value)
     renderSettingsTab()
   } else if (def.type === 'range') {
     const v = getSetting(def.key) + dir * def.options.step
@@ -1330,7 +1398,12 @@ function _setRowAdjust(row, dir) {
 }
 function _setRowReset(row) {
   const def = _setRowDef(row)
-  if (!def || def.noReset) return
+  if (!def || ('noReset' in def && def.noReset)) return
+  if (def.merged) {
+    setMerged(def.key, def.default)
+    renderSettingsTab()
+    return
+  }
   // sub-rows (boolmap/multiselect options) reset exactly that option,
   // not the whole map
   const sub = (row.dataset.setRow || '').split(':')[1]
@@ -1702,6 +1775,11 @@ function renderSettingsTab() {
     // Registry controls — data-set-key (registry-rendered) covers every
     // pill, size button, and multiselect chip; selects/inputs/textareas
     // are handled by the change/input listeners below.
+    var mergedCtl = e.target.closest('[data-set-merged]')
+    if (mergedCtl) {
+      handleMergedControl(mergedCtl)
+      return
+    }
     var regCtl = e.target.closest('[data-set-key]')
     if (regCtl && !/^(SELECT|INPUT|TEXTAREA)$/.test(regCtl.tagName)) {
       handleRegistryControl(regCtl)

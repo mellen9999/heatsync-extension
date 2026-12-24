@@ -519,35 +519,11 @@
   "mc_settings_poll_banner_desc": {
     "message": "활성 투표 배너, 직접 투표 가능"
   },
-  "mc_settings_yt_superchat": {
-    "message": "슈퍼챗"
+  "mc_settings_yt_paid": {
+    "message": "youtube 유료 이벤트"
   },
-  "mc_settings_yt_superchat_desc": {
-    "message": "금액이 보이는 youtube 슈퍼챗 배너"
-  },
-  "mc_settings_yt_supersticker": {
-    "message": "슈퍼 스티커"
-  },
-  "mc_settings_yt_supersticker_desc": {
-    "message": "금액이 보이는 youtube 슈퍼 스티커 배너"
-  },
-  "mc_settings_yt_membership": {
-    "message": "새 멤버"
-  },
-  "mc_settings_yt_membership_desc": {
-    "message": "누가 채널 멤버로 가입하면 배너"
-  },
-  "mc_settings_yt_milestone": {
-    "message": "멤버 기념일"
-  },
-  "mc_settings_yt_milestone_desc": {
-    "message": "멤버십 기념 개월 배너"
-  },
-  "mc_settings_yt_gift_memberships": {
-    "message": "멤버십 선물"
-  },
-  "mc_settings_yt_gift_memberships_desc": {
-    "message": "수량이 보이는 멤버십 선물 배너"
+  "mc_settings_yt_paid_desc": {
+    "message": "슈퍼챗, 슈퍼 스티커, 새 멤버, 멤버 기념일, 멤버십 선물을 채팅 줄로 표시"
   },
   "mc_settings_dim_timeouts": {
     "message": "타임아웃 메시지 흐리게"

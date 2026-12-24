@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { SETTINGS } from '../src/lib/settings-schema.js'
+import { Window } from 'happy-dom'
+import { lintSettings, MERGED_ROWS, mergedWrites, SETTINGS } from '../src/lib/settings-schema.js'
+import { UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
 // the 12-24 settings audit: what was cut or merged, and that nothing still reads or writes what is gone.
@@ -60,5 +62,138 @@ describe('native twitch page flags content.js used to read', () => {
       'bits-button',
     ])
       expect(css, sel).toContain(sel)
+  })
+})
+
+// ── merged rows: one control over several stored keys ────────────────────────
+// the stored keys stay (synced, bridged); the row writes every one of them, and nothing else draws a row for them
+describe('merged rows', () => {
+  const settingsUi = src('src/multichat/settings-ui.js')
+  const mainSettings = src('src/multichat/main-settings.js')
+  const slice = (text, from, to) => {
+    const a = text.indexOf(from)
+    const b = text.indexOf(to, a)
+    if (a < 0 || b < 0) throw new Error(`carve markers not found: ${from} .. ${to}`)
+    return text.slice(a, b)
+  }
+  const YT = ['ytSuperchat', 'ytSupersticker', 'ytMembership', 'ytMilestone', 'ytGiftMemberships']
+
+  // the real renderer and the real click handler, over a fake settings store that records every write
+  function rig(initial = {}) {
+    const values = {}
+    for (const d of SETTINGS) values[d.key] = d.default
+    Object.assign(values, initial)
+    const writes = []
+    const doc = new Window().document
+    const names = [
+      'MERGED_ROWS',
+      'mergedWrites',
+      'SETTINGS',
+      'resolveOptions',
+      'document',
+      'getSetting',
+      'setSetting',
+      't',
+      'escapeHtml',
+      'settingShowsOnHost',
+      'acctNoteRows',
+      'warn',
+    ]
+    const make = new Function(
+      ...names,
+      `const _gatesAtBoot = null
+      let currentTab = 'live'
+      const _setShowAll = true
+      ${slice(settingsUi, 'function _setLabel(def) {', 'function _setQueryTokens() {')}
+      ${slice(mainSettings, "/** the row's current value", 'const _DEPENDS_PARENTS')}
+      ${slice(mainSettings, '// A click on a merged row', '// Generic control dispatch')}
+      return { _rowsForDef, _rowApplies, handleMergedControl, getMerged, setMerged, mergedIsDefault }`,
+    )
+    const get = (k) => values[k]
+    const api = make(
+      MERGED_ROWS,
+      mergedWrites,
+      SETTINGS,
+      () => [],
+      doc,
+      get,
+      (k, v) => {
+        writes.push([k, v])
+        values[k] = v
+        return true
+      },
+      (k) => k,
+      (s) => String(s),
+      () => true,
+      () => null,
+      () => {},
+    )
+    // what the panel does for each entry: no row at all for a noRow one, else its rows
+    const rows = (key) => {
+      const def = SETTINGS.find((d) => d.key === key)
+      return api._rowApplies(def) ? api._rowsForDef(def) : []
+    }
+    const draw = (key) => {
+      const host = doc.createElement('div')
+      host.innerHTML = rows(key)
+        .map((r) => r.html)
+        .join('')
+      // settingsClick's own route for a merged control (checked against the source below)
+      host.addEventListener('click', (e) => {
+        const c = e.target.closest('[data-set-merged]')
+        if (c) api.handleMergedControl(c)
+      })
+      return host
+    }
+    return { api, values, writes, rows, draw }
+  }
+
+  test('the registry says it: one carrier per row, the other keys have none, lint is clean', () => {
+    expect(lintSettings(UI_SYNC_BLOCKLIST)).toEqual([])
+    const flags = SETTINGS.find((d) => d.key === 'hermesEvents').options
+    expect(flags.filter((o) => o.merged === 'ytPaid').map((o) => o.value)).toEqual(['ytSuperchat'])
+    expect(flags.filter((o) => YT.includes(o.value) && o.noRow).map((o) => o.value)).toEqual(YT.slice(1))
+    // each stored flag is still in the map and still carried to the site
+    for (const f of YT) expect(flags.some((o) => o.value === f)).toBe(true)
+  })
+
+  test('the panel routes a click on a merged control to handleMergedControl, ahead of the registry controls', () => {
+    const click = slice(
+      settingsUi,
+      'msgsEl._hsSettingsClick = function settingsClick',
+      "msgsEl.addEventListener('click'",
+    )
+    expect(click.indexOf("closest('[data-set-merged]')")).toBeGreaterThan(0)
+    expect(click.indexOf('handleMergedControl(mergedCtl)')).toBeLessThan(click.indexOf('handleRegistryControl(regCtl)'))
+    expect(settingsUi).toContain('button.hs-mc-toggle-pill[data-set-merged]')
+  })
+
+  describe('youtube paid events (1 row, 5 stored flags)', () => {
+    test('draws ONE row where five were, and nothing for the other four flags', () => {
+      const r = rig()
+      const ids = r.rows('hermesEvents').map((x) => x.id)
+      expect(ids).toContain('ytPaid')
+      for (const f of YT) expect(ids.join(' ')).not.toContain(f)
+      expect(ids.filter((id) => id.startsWith('hermesEvents:')).length).toBe(9)
+      expect(r.draw('hermesEvents').querySelectorAll('[data-set-merged="ytPaid"]').length).toBe(1)
+    })
+    test('one click writes all five flags, and leaves the other events alone', () => {
+      const r = rig()
+      const before = { ...r.values.hermesEvents }
+      r.draw('hermesEvents').querySelector('[data-set-merged="ytPaid"]').click()
+      expect(r.writes.length).toBe(1)
+      expect(r.writes[0][0]).toBe('hermesEvents')
+      for (const f of YT) expect(r.writes[0][1][f], f).toBe(false)
+      for (const k of Object.keys(before)) if (!YT.includes(k)) expect(r.writes[0][1][k], k).toBe(before[k])
+      r.draw('hermesEvents').querySelector('[data-set-merged="ytPaid"]').click()
+      for (const f of YT) expect(r.values.hermesEvents[f], f).toBe(true)
+    })
+    test('a map the site left mixed reads on, and one click makes all five the same', () => {
+      const r = rig({ hermesEvents: { ...SETTINGS.find((d) => d.key === 'hermesEvents').default, ytSuperchat: false } })
+      expect(r.api.getMerged('ytPaid')).toBe(true)
+      expect(r.api.mergedIsDefault('ytPaid')).toBe(false)
+      r.draw('hermesEvents').querySelector('[data-set-merged="ytPaid"]').click()
+      for (const f of YT) expect(r.values.hermesEvents[f], f).toBe(false)
+    })
   })
 })

@@ -15,6 +15,7 @@
 - **tab on ":3" in the whispers tab stays ":3"**, never "<3".
 - **an emote you pick with tab in a whisper from a channel's chat box is saved to your emotes**, signed out too, so the whisper shows it.
 - **a whisper's words are cyan in the whispers tab too**, yours and theirs, and a link in them is white and underlined.
+- **the arrow on a whisper you sent is white in a chat tab too**, as in the whispers tab; one you got keeps the cyan arrow.
 - **a youtube send with no stream tab says why** it couldn't post (not linked, no permission, not live, chat off, paused for today, too fast).
 - **a sender's picked emote arrives ahead of its line**, on twitch and kick, so the line draws with it the first time.
 - **a sign-out made on the site while the extension was off** forgets the account's emotes at the next start.

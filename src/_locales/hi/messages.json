@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "मॉड टूल्स के लिए twitch की एक और अनुमति चाहिए"
   },
+  "mc_dc_ask": {
+    "message": "$p1$ को twitch की एक और अनुमति चाहिए — अनुमति दें",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ बंद रहेगा — twitch की अनुमति नहीं दी गई",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "अभी खुले twitch टैब में $p1$ डालें",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "अनुमति दें"
+  },
   "mc_ms_allow": {
     "message": "मॉड टूल्स की अनुमति दें"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "उपयोग: /shoutout <यूज़र>"
+  },
+  "mc_ms_raiding": {
+    "message": "$P1$ पर रेड जारी",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "उपयोग: /raid <चैनल>"
   },
   "mc_ms_shield_on": {
     "message": "शील्ड मोड चालू है"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "मॉडरेटर हटाओ"
+  },
+  "slash_desc_raid": {
+    "message": "दूसरे चैनल पर रेड करें"
   },
   "slash_desc_blocked": {
     "message": "इस चैनल के ब्लॉक किए शब्दों की लिस्ट खोलो"

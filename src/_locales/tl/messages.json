@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "kailangan pa ng mga mod tool ng isa pang pahintulot sa twitch"
   },
+  "mc_dc_ask": {
+    "message": "kailangan ng $p1$ ng isa pang pahintulot ng twitch — payagan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "nananatiling naka-off ang $p1$ — hindi ibinigay ang pahintulot ng twitch",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "ilagay ang $p1$ sa twitch tab na kabubukas lang",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "payagan"
+  },
   "mc_ms_allow": {
     "message": "payagan ang mga mod tool"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "gamit: /shoutout <user>"
+  },
+  "mc_ms_raiding": {
+    "message": "nire-raid si $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "paggamit: /raid <channel>"
   },
   "mc_ms_shield_on": {
     "message": "naka-on ang shield mode"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "alisin ang moderator"
+  },
+  "slash_desc_raid": {
+    "message": "i-raid ang ibang channel"
   },
   "slash_desc_blocked": {
     "message": "buksan ang listahan ng blocked terms ng channel na ito"

@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "las herramientas de mod necesitan un permiso más de twitch"
   },
+  "mc_dc_ask": {
+    "message": "$p1$ necesita un permiso más de twitch — permitir",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ sigue desactivado — no se dio el permiso de twitch",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "escribe $p1$ en la pestaña de twitch que se acaba de abrir",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "permitir"
+  },
   "mc_ms_allow": {
     "message": "permitir herramientas de mod"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "uso: /shoutout <usuario>"
+  },
+  "mc_ms_raiding": {
+    "message": "haciendo raid a $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "uso: /raid <canal>"
   },
   "mc_ms_shield_on": {
     "message": "el modo escudo está activado"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "quita moderador"
+  },
+  "slash_desc_raid": {
+    "message": "hacer raid a otro canal"
   },
   "slash_desc_blocked": {
     "message": "abre la lista de términos bloqueados de este canal"

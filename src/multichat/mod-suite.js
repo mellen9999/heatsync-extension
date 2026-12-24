@@ -126,7 +126,7 @@ async function openModSuite(login, cell = 'shield') {
   function route(res, c = s.cell) {
     const view = msViewFor(res)
     if (view) {
-      s.v[c] = { status: view }
+      s.v[c] = { status: view, tool: res.device_tool }
       render()
       return true
     }
@@ -453,7 +453,11 @@ async function openModSuite(login, cell = 'shield') {
     if (v.status === 'perm')
       return note(
         t('mc_ms_need_perm'),
-        btn(t('mc_ms_allow'), msAllow, 'hs-ms-primary'),
+        btn(
+          t('mc_ms_allow'),
+          () => (v.tool ? dcAllow(v.tool, () => openModSuite(channel, s.cell)) : msAllow()),
+          'hs-ms-primary',
+        ),
         btn(t('mc_ms_retry'), () => load()),
       )
     if (v.status === 'error')

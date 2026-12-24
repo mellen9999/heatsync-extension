@@ -22,6 +22,7 @@ export const BG_PART_FILES = [
   '04-emotes.js',
   '05-ws.js',
   '06-message-gate.js',
+  '06-twitch-device.js',
   '07-handle-message.js',
   '08-diag-push.js',
   '09-irc.js',

@@ -532,7 +532,7 @@ function makeSynthId() {
 // as literal text. vip/unvip and color left OFF this list — they're now wired via
 // GQL (VIPUser/UnVIPUser, updateChatColor), so they must reach their handler
 // instead of being refused.
-const DEAD_TWITCH_CHAT_COMMANDS = new Set(['clear', 'raid', 'unraid', 'commercial', 'marker'])
+const DEAD_TWITCH_CHAT_COMMANDS = new Set(['clear', 'unraid', 'commercial', 'marker'])
 
 /**
  * @param {{sendId?: string|null, text: string, channel: string, platforms: string[], replyParentId?: any, replyUser?: any,
@@ -6701,6 +6701,7 @@ const COMMAND_RECEIPT_SCOPE = {
   shield: 'channel',
   warn: 'channel',
   shoutout: 'channel',
+  raid: 'channel',
   lclear: 'none',
   shrug: 'none',
   tableflip: 'none',
@@ -8115,19 +8116,32 @@ async function handleSlashCommand(text, input) {
     if (typeof login !== 'string') return login
     let on = word === 'on'
     if (!word) {
-      const cur = await msCall(login, 'shield_get')
+      const cur = await msCall(login, 'shield_get', {}, true)
       if (!cur.ok) {
         msToastFail(cur, login)
         return { ok: false, error: msWords(cur) }
       }
       on = !cur.data.is_active
     }
-    const res = await msCall(login, 'shield_set', { active: on })
+    const res = await msCall(login, 'shield_set', { active: on }, true)
     if (!res.ok) {
       msToastFail(res, login)
       return { ok: false, error: msWords(res) }
     }
     showToast(t(on ? 'mc_ms_shield_now_on' : 'mc_ms_shield_now_off'), 'success')
+    clearInput(input)
+    return true
+  }
+  if (cmd === 'raid') {
+    const m = rest.match(/^@?(\S+)\s*$/)
+    if (!m) {
+      showToast(t('mc_ms_usage_raid'), 'error')
+      return { ok: false, error: t('mc_ms_usage_raid') }
+    }
+    const channel = await _msGate()
+    if (typeof channel !== 'string') return channel
+    const res = await msRaid(channel, m[1].toLowerCase())
+    if (!res.ok) return { ok: false, error: msWords(res) }
     clearInput(input)
     return true
   }

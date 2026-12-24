@@ -341,6 +341,10 @@ mc_ctx_move_up	3357b8a1	d5e5ac0a
 mc_ctx_remove	db9215fd	5b1070ad
 mc_cycle_catalog	71ee0cae	bebe2d70
 mc_cycle_wont_show	f83212f9	084a6008
+mc_dc_allow	aeb1a832	6fb964ea
+mc_dc_ask	586a81df	0365d6c3
+mc_dc_code	ce3d18a6	65c1acb9
+mc_dc_off	2b8341d7	7b7fc78e
 mc_dm_delete_ask	91f82ae6	64567e3d
 mc_dm_delete_failed	19653c7f	5d081df9
 mc_dmgroup_fallback	5fb91e8c	2e240c8c
@@ -1038,6 +1042,7 @@ mc_ms_no	62366ffa	1f29b91e
 mc_ms_no_channel	4238f96b	87b3d174
 mc_ms_no_match	997e7de7	a188711d
 mc_ms_not_mod	050693df	09c9bae3
+mc_ms_raiding	adb9978c	b50a0cf4
 mc_ms_reason_ph	cb67e8f1	946ee379
 mc_ms_retry	da79aab9	e1cf54e1
 mc_ms_shield_confirm	e39c3cb4	7959a28f
@@ -1062,6 +1067,7 @@ mc_ms_ub_denied	3c4acde3	7e890040
 mc_ms_ub_deny	a0f66367	d315587f
 mc_ms_ub_empty	b06bc768	f48c9df3
 mc_ms_ub_reason_ph	5c4b2f54	93352ed8
+mc_ms_usage_raid	9d2d65b4	7b8f6452
 mc_ms_usage_shield	3bca5342	360dd8ec
 mc_ms_usage_shoutout	2cbaac47	137ebc57
 mc_ms_usage_warn	4f87fdec	99cd2e38
@@ -2093,6 +2099,7 @@ slash_desc_part	242e239a	ebe69605
 slash_desc_poll	f13d1285	78becf8e
 slash_desc_prediction	9e0c013e	e2fa3c3e
 slash_desc_r	299f386b	df4b3986
+slash_desc_raid	e0b0bf39	bd460681
 slash_desc_re	b36bacf1	5baa363a
 slash_desc_resolvepred	7b287c08	f5f8bc8a
 slash_desc_saved	4a7f2ec1	c7a7d37e

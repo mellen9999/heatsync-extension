@@ -63,9 +63,7 @@ async function cmGet(channel) {
 async function cmSet(channel, cmd, value) {
   const settings = cmBody(cmd, value)
   if (!settings) return { ok: false, error: 'unknown chat mode' }
-  return (
-    (await safeSendMessage({ type: 'chat_settings', op: 'set', channel, settings })) || { ok: false, error: 'no reply' }
-  )
+  return (await dcSend({ type: 'chat_settings', op: 'set', channel, settings })) || { ok: false, error: 'no reply' }
 }
 
 // the account isn't linked for mod calls: 401 either way (no heatsync session,
@@ -98,6 +96,7 @@ async function cmMountControls(grid, status, channel) {
       const b = cmEl('button', 'hs-cm-btn', t('mc_cm_link_btn'))
       b.type = 'button'
       b.addEventListener('click', () => {
+        if (res.device_tool) return dcAllow(res.device_tool, () => cmMountControls(grid, status, channel))
         try {
           window.open(CM_RELINK_URL, '_blank', 'noopener')
         } catch (_) {}

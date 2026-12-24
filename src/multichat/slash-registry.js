@@ -294,6 +294,7 @@ export const SLASH_REGISTRY = [
   { cmd: 'unvip', args: '<user>', desc: 'remove VIP', on: 'both', needs: 'broadcaster', does: 'twitch' },
   { cmd: 'mod', args: '<user>', desc: 'grant moderator', on: 'both', needs: 'broadcaster', does: 'twitch' },
   { cmd: 'unmod', args: '<user>', desc: 'remove moderator', on: 'both', needs: 'broadcaster', does: 'twitch' },
+  { cmd: 'raid', args: '<channel>', desc: 'raid another channel', on: 'both', needs: 'broadcaster', does: 'twitch' },
   {
     cmd: 'blocked',
     args: '',
@@ -541,6 +542,7 @@ export const SLASH_SECTIONS = [
       'unvip',
       'mod',
       'unmod',
+      'raid',
       'blocked',
       'modtools',
       'kickmod',

@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "モツールには twitch の権限がもう1つ必要です"
   },
+  "mc_dc_ask": {
+    "message": "$p1$にはtwitchの追加の権限が必要です — 許可する",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$はオフのままです — twitchの権限が許可されませんでした",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "開いたtwitchのタブで $p1$ を入力してください",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "許可する"
+  },
   "mc_ms_allow": {
     "message": "モツールを許可"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "使い方: /shoutout <ユーザー>"
+  },
+  "mc_ms_raiding": {
+    "message": "$P1$ にレイド中",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "使い方: /raid <チャンネル>"
   },
   "mc_ms_shield_on": {
     "message": "シールドモードはオンです"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "モデレーターを解除"
+  },
+  "slash_desc_raid": {
+    "message": "別のチャンネルにレイドする"
   },
   "slash_desc_blocked": {
     "message": "このチャンネルのブロック語リストを開く"

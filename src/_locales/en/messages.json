@@ -2965,6 +2965,33 @@
   "mc_ms_need_perm": {
     "message": "mod tools need one more twitch permission"
   },
+  "mc_dc_ask": {
+    "message": "$p1$ needs one more twitch permission — allow",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ stays off — twitch permission not given",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "enter $p1$ on the twitch tab that just opened",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "allow"
+  },
   "mc_ms_allow": {
     "message": "allow mod tools"
   },
@@ -3003,6 +3030,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "usage: /shoutout <user>"
+  },
+  "mc_ms_raiding": {
+    "message": "raiding $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "usage: /raid <channel>"
   },
   "mc_ms_shield_on": {
     "message": "shield mode is on"
@@ -6608,6 +6646,9 @@
   },
   "slash_desc_unmod": {
     "message": "remove moderator"
+  },
+  "slash_desc_raid": {
+    "message": "raid another channel"
   },
   "slash_desc_blocked": {
     "message": "open the blocked terms list for this channel"

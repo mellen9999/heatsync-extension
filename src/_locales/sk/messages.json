@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "nástroje moda potrebujú ešte jedno povolenie twitchu"
   },
+  "mc_dc_ask": {
+    "message": "$p1$ potrebuje ešte jedno povolenie twitch — povoliť",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ zostáva vypnuté — povolenie twitch nebolo udelené",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "zadajte $p1$ na práve otvorenej karte twitch",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "povoliť"
+  },
   "mc_ms_allow": {
     "message": "povoliť nástroje moda"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "použitie: /shoutout <používateľ>"
+  },
+  "mc_ms_raiding": {
+    "message": "raid na $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "použitie: /raid <kanál>"
   },
   "mc_ms_shield_on": {
     "message": "štítový režim je zapnutý"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "odoberie moderátora"
+  },
+  "slash_desc_raid": {
+    "message": "raid na iný kanál"
   },
   "slash_desc_blocked": {
     "message": "otvorí zoznam blokovaných výrazov kanála"

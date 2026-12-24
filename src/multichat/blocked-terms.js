@@ -51,7 +51,7 @@ async function openBlockedTerms(login) {
     return false
   }
 
-  const s = { terms: [], filter: '', sel: 0, confirm: null, view: 'loading', busy: false }
+  const s = { terms: [], filter: '', sel: 0, confirm: null, view: 'loading', busy: false, tool: '' }
   const page = btEl('div', 'hs-bt')
   page.tabIndex = -1
   const head = btEl('div', 'hs-bt-head')
@@ -154,6 +154,7 @@ async function openBlockedTerms(login) {
   }
 
   function allow() {
+    if (s.tool) return dcAllow(s.tool, () => openBlockedTerms(channel))
     try {
       window.open(BT_RELINK_URL, '_blank', 'noopener')
     } catch (_) {}
@@ -166,6 +167,7 @@ async function openBlockedTerms(login) {
     const view = btViewFor(error)
     if (view === 'error') return say(t('mc_bt_err'), true)
     s.view = view
+    s.tool = res.device_tool
     render()
   }
 
@@ -175,6 +177,7 @@ async function openBlockedTerms(login) {
     const res = await safeSendMessage({ type: 'blocked_terms', op: 'list', broadcasterId })
     if (!res?.ok) {
       s.view = btViewFor(res?.error)
+      s.tool = res?.device_tool
       return render()
     }
     s.terms = res.terms
@@ -201,7 +204,7 @@ async function openBlockedTerms(login) {
     if (text.length < BT_MIN || text.length > BT_MAX) return say(t('mc_bt_short'), true)
     s.busy = true
     try {
-      const res = await safeSendMessage({ type: 'blocked_terms', op: 'add', broadcasterId, text })
+      const res = await dcSend({ type: 'blocked_terms', op: 'add', broadcasterId, text })
       if (!res?.ok || !res.term) return fail(res)
       s.terms = [res.term, ...s.terms.filter((x) => x.id !== res.term.id)]
       s.sel = 0
@@ -217,7 +220,7 @@ async function openBlockedTerms(login) {
     if (s.busy) return
     s.busy = true
     try {
-      const res = await safeSendMessage({ type: 'blocked_terms', op: 'remove', broadcasterId, id: term.id })
+      const res = await dcSend({ type: 'blocked_terms', op: 'remove', broadcasterId, id: term.id })
       s.confirm = null
       // already gone is the state the mod wanted
       if (res?.ok || res?.error === 'gone') {

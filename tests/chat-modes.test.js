@@ -12,7 +12,9 @@ import { bgSource } from './bg-src.js'
  */
 const ROOT = join(import.meta.dir, '..')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
-const MODES = `${read('src', 'multichat', 'mod-panel-live.js')}\n${read('src', 'multichat', 'chat-modes.js')}`
+const MODES = ['mod-panel-live.js', 'device-consent.js', 'chat-modes.js']
+  .map((f) => read('src', 'multichat', f))
+  .join('\n')
 const INPUT = read('src', 'multichat', 'input.js')
 const API = read('src', 'multichat', 'twitch-api.js')
 const BG = bgSource()
@@ -207,7 +209,7 @@ describe('background handler', () => {
     expect(h).toContain('/api/mod/chat-settings')
     expect(h).toContain('?channel=${encodeURIComponent(channel)}')
     expect(h).toContain("method: 'POST'")
-    expect(h).toContain('Authorization: `Bearer ${authToken}`')
+    expect(h).toContain('modFetch(authToken, url')
     for (const k of [
       'emote_mode',
       'subscriber_mode',
@@ -231,7 +233,9 @@ describe('background handler', () => {
       'getAuthCookie',
       'API_URL',
       'fetchWithTimeout',
-      `${code}\n return false`,
+      // the account path of background/06-twitch-device.js modFetch
+      `const modFetch = (a, u, i = {}) => fetchWithTimeout(u, { ...i, headers: { ...i.headers, Authorization: \`Bearer \${a}\` } })
+      ${code}\n return false`,
     )
     const out = await new Promise((resolve) => {
       run(

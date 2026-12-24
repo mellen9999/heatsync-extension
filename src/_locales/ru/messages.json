@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "для инструментов модера нужно ещё одно разрешение twitch"
   },
+  "mc_dc_ask": {
+    "message": "для $p1$ нужно ещё одно разрешение twitch — разрешить",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ остаётся выключенным — разрешение twitch не дано",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "введите $p1$ на открывшейся вкладке twitch",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "разрешить"
+  },
   "mc_ms_allow": {
     "message": "разрешить инструменты модера"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "использование: /shoutout <пользователь>"
+  },
+  "mc_ms_raiding": {
+    "message": "рейд на $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "использование: /raid <канал>"
   },
   "mc_ms_shield_on": {
     "message": "режим защиты включён"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "снять модератора"
+  },
+  "slash_desc_raid": {
+    "message": "рейд на другой канал"
   },
   "slash_desc_blocked": {
     "message": "открыть список запрещённых слов этого канала"

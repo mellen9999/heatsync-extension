@@ -15,9 +15,13 @@
 const MS_RELINK_URL = 'https://heatsync.org/api/auth/login?scopes=modsuite&return_to=%2Fhome%2Fhot'
 const MS_REASON_MAX = 500
 
-async function msCall(channel, op, extra = {}) {
+async function msCall(channel, op, extra = {}, ask = false) {
   return (
-    (await safeSendMessage({ type: 'mod_suite', channel, op, ...extra })) || { ok: false, error: 'error', message: '' }
+    (await (ask ? dcSend : safeSendMessage)({ type: 'mod_suite', channel, op, ...extra })) || {
+      ok: false,
+      error: 'error',
+      message: '',
+    }
   )
 }
 
@@ -52,8 +56,16 @@ function msToastFail(res, channel) {
 }
 
 async function msShoutout(channel, login) {
-  const res = await msCall(channel, 'shoutout', { user: login })
+  const res = await msCall(channel, 'shoutout', { user: login }, true)
   if (res.ok) showToast(t('mc_ms_shouted', [login]), 'success')
+  else msToastFail(res, channel)
+  return res
+}
+
+// runs on this device's own twitch login (there is no heatsync route for it)
+async function msRaid(channel, login) {
+  const res = await msCall(channel, 'raid', { user: login }, true)
+  if (res.ok) showToast(t('mc_ms_raiding', [login]), 'success')
   else msToastFail(res, channel)
   return res
 }

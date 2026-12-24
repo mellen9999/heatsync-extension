@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "관리 도구에는 twitch 권한이 하나 더 필요해요"
   },
+  "mc_dc_ask": {
+    "message": "$p1$에는 twitch 권한이 하나 더 필요해요 — 허용",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$은 꺼진 상태예요 — twitch 권한이 허용되지 않았어요",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "방금 열린 twitch 탭에 $p1$ 을(를) 입력하세요",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "허용"
+  },
   "mc_ms_allow": {
     "message": "관리 도구 허용"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "사용법: /shoutout <사용자>"
+  },
+  "mc_ms_raiding": {
+    "message": "$P1$ 레이드 중",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "사용법: /raid <채널>"
   },
   "mc_ms_shield_on": {
     "message": "실드 모드 켜짐"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "mod 권한 해제"
+  },
+  "slash_desc_raid": {
+    "message": "다른 채널에 레이드"
   },
   "slash_desc_blocked": {
     "message": "이 채널의 차단 단어 목록 열기"

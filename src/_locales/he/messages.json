@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "כלי הניהול דורשים עוד הרשאה אחת מ-twitch"
   },
+  "mc_dc_ask": {
+    "message": "$p1$ צריך עוד הרשאת twitch אחת — לאשר",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ נשאר כבוי — לא ניתנה הרשאת twitch",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "הזינו $p1$ בלשונית twitch שנפתחה עכשיו",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "לאשר"
+  },
   "mc_ms_allow": {
     "message": "אפשר כלי ניהול"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "שימוש: /shoutout <משתמש>"
+  },
+  "mc_ms_raiding": {
+    "message": "פשיטה על $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "שימוש: /raid <ערוץ>"
   },
   "mc_ms_shield_on": {
     "message": "מצב מגן פעיל"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "הסר הרשאת mod"
+  },
+  "slash_desc_raid": {
+    "message": "פשיטה על ערוץ אחר"
   },
   "slash_desc_blocked": {
     "message": "פתח את רשימת המונחים החסומים של הערוץ"

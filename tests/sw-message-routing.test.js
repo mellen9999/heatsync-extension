@@ -398,11 +398,11 @@ describe('blocked_terms (server error -> what the overlay is told)', () => {
     expect(sw.net.callsTo('/api/mod/blocked-terms')).toHaveLength(0)
   })
 
-  test('signed out means auth_required without touching the network', async () => {
+  test('signed out with no twitch login here: the permission is named, and nothing is sent', async () => {
     const sw = await bootSw({ tabs: [{ id: 7, url: twitchTab.tab.url }] }) // no cookie
     await sw.connect()
     route(sw, () => json({ terms: [] }))
-    expect(await ask(sw)).toEqual({ ok: false, error: 'auth_required' })
+    expect(await ask(sw)).toEqual({ ok: false, error: 'relink_required', device_tool: 'blocked_terms' })
     expect(sw.net.callsTo('/api/mod/blocked-terms')).toHaveLength(0)
   })
 

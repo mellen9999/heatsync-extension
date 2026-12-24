@@ -15,7 +15,14 @@ import { bgSource } from './bg-src.js'
 const ROOT = join(import.meta.dir, '..')
 const dir = join(ROOT, 'src', 'multichat')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
-const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-panel-live.js', 'mod-suite-calls.js', 'mod-suite.js']
+const PANEL = [
+  'x-glyph.js',
+  'pane-panel.js',
+  'mod-panel-live.js',
+  'device-consent.js',
+  'mod-suite-calls.js',
+  'mod-suite.js',
+]
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n')
 const INPUT = read('src', 'multichat', 'input.js')
@@ -474,7 +481,7 @@ describe('mod suite wiring', () => {
     expect(gate).toContain('mc_ms_no_channel')
     expect(gate).toContain('isModFor(login, { fresh: true })')
     expect(INPUT).toContain("openModSuite(login, cmd === 'modtools' ? 'shield' : 'unban')")
-    expect(INPUT).toContain("msCall(login, 'shield_set', { active: on })")
+    expect(INPUT).toContain("msCall(login, 'shield_set', { active: on }, true)")
   })
 
   test('a tab name is never read as a twitch login: the gate uses the resolved twitch leg only', () => {
@@ -516,7 +523,7 @@ describe('mod suite wiring', () => {
       expect(h).toContain(c)
     expect(h).toContain("'PUT'")
     expect(h).toContain("credentials: 'omit'")
-    expect(h).toContain('Bearer')
+    expect(h).toContain("modFetch(op === 'raid' ? null : authToken,")
     expect(h).toContain('slice(0, 500)')
   })
 

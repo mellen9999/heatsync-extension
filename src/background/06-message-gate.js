@@ -170,6 +170,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }, 50)
     return true
   }
+  if (message.type === 'device_login_start' || message.type === 'device_login_poll') {
+    const run = message.type === 'device_login_start' ? deviceLoginStart(String(message.tool || '')) : deviceLoginPoll()
+    run.then(sendResponse).catch(() => sendResponse({ ok: false, state: 'no' }))
+    return true
+  }
   if (message.type === 'blocked_terms') {
     // A twitch channel's blocked terms (blocked-terms-panel in multichat).
     // op: list | add | remove. The server's helix call is the moderator check,
@@ -183,21 +188,17 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           return
         }
         const authToken = await getAuthCookie()
-        if (!authToken) {
-          sendResponse({ ok: false, error: 'auth_required' })
-          return
-        }
         const url = `${API_URL}/api/mod/blocked-terms`
-        const headers = { Authorization: `Bearer ${authToken}` }
+        const headers = {}
         let res
         if (op === 'list') {
-          res = await fetchWithTimeout(`${url}?broadcaster_id=${broadcasterId}`, { credentials: 'omit', headers })
+          res = await modFetch(authToken, `${url}?broadcaster_id=${broadcasterId}`, { credentials: 'omit', headers })
         } else {
           const body =
             op === 'add'
               ? { broadcaster_id: broadcasterId, text: String(message.text || '').trim() }
               : { broadcaster_id: broadcasterId, id: String(message.id || '') }
-          res = await fetchWithTimeout(url, {
+          res = await modFetch(authToken, url, {
             method: op === 'add' ? 'POST' : 'DELETE',
             credentials: 'omit',
             headers: { ...headers, 'Content-Type': 'application/json' },
@@ -217,6 +218,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           // expired session, which relinking twitch cannot fix.
           sendResponse({
             ok: false,
+            device_tool: data?.device_tool,
             error:
               data?.error === 'relink_required' || data?.relink_required === true ? 'relink_required' : 'auth_required',
           })
@@ -313,15 +315,11 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           return
         }
         const authToken = await getAuthCookie()
-        if (!authToken) {
-          sendResponse({ ok: false, error: 'auth_required' })
-          return
-        }
         const url = `${API_URL}/api/mod/chat-settings`
-        const headers = { Authorization: `Bearer ${authToken}` }
+        const headers = {}
         let res
         if (op === 'get') {
-          res = await fetchWithTimeout(`${url}?channel=${encodeURIComponent(channel)}`, {
+          res = await modFetch(authToken, `${url}?channel=${encodeURIComponent(channel)}`, {
             credentials: 'omit',
             headers,
           })
@@ -334,7 +332,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           for (const k of ['slow_mode_wait_time', 'follower_mode_duration']) {
             if (Number.isFinite(message.settings?.[k])) settings[k] = Math.trunc(message.settings[k])
           }
-          res = await fetchWithTimeout(url, {
+          res = await modFetch(authToken, url, {
             method: 'POST',
             credentials: 'omit',
             headers: { ...headers, 'Content-Type': 'application/json' },
@@ -348,6 +346,7 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         } else if (res.status === 401) {
           sendResponse({
             ok: false,
+            device_tool: data?.device_tool,
             error:
               data?.error === 'relink_required' || data?.relink_required === true ? 'relink_required' : 'auth_required',
           })
@@ -402,6 +401,8 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
             `${base}/warn`,
             { channel, user: clean(message.user), reason: String(message.reason).trim().slice(0, 500) },
           ]
+        else if (op === 'raid' && clean(message.user))
+          req = ['POST', `${API_URL}/twitch/raid`, { channel, to_user: clean(message.user) }] // device only
         else if (op === 'shoutout' && clean(message.user))
           req = ['POST', `${base}/shoutout`, { channel, to_user: clean(message.user) }]
         else if (op === 'unban_list') {
@@ -423,18 +424,14 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
           return
         }
         const authToken = await getAuthCookie()
-        if (!authToken) {
-          sendResponse({ ok: false, error: 'auth_required' })
-          return
-        }
-        const headers = { Authorization: `Bearer ${authToken}` }
+        const headers = {}
         const init = { credentials: 'omit', headers }
         if (req[0] !== 'GET') {
           init.method = req[0]
           init.headers = { ...headers, 'Content-Type': 'application/json' }
           init.body = JSON.stringify(req[2])
         }
-        const res = await fetchWithTimeout(req[1], init)
+        const res = await modFetch(op === 'raid' ? null : authToken, req[1], init)
         const data = await res.json().catch(() => null)
         if (res.ok) {
           sendResponse({ ok: true, data: data && typeof data === 'object' ? data : {} })
@@ -455,7 +452,13 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 : res.status === 429
                   ? 'rate_limited'
                   : 'error'
-        sendResponse({ ok: false, error, message: error === 'relink_required' ? '' : words, status: res.status })
+        sendResponse({
+          ok: false,
+          error,
+          message: error === 'relink_required' ? '' : words,
+          status: res.status,
+          device_tool: data?.device_tool,
+        })
       } catch (e) {
         sendResponse({ ok: false, error: 'error', message: e?.message || 'network error' })
       }

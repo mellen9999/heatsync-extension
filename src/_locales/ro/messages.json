@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "uneltele de mod mai au nevoie de o permisiune twitch"
   },
+  "mc_dc_ask": {
+    "message": "$p1$ are nevoie de încă o permisiune twitch — permite",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$ rămâne oprit — permisiunea twitch nu a fost dată",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "introdu $p1$ în fila twitch care tocmai s-a deschis",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "permite"
+  },
   "mc_ms_allow": {
     "message": "permite uneltele de mod"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "utilizare: /shoutout <utilizator>"
+  },
+  "mc_ms_raiding": {
+    "message": "raid către $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "utilizare: /raid <canal>"
   },
   "mc_ms_shield_on": {
     "message": "modul scut este pornit"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "scoate moderator"
+  },
+  "slash_desc_raid": {
+    "message": "fă raid pe alt canal"
   },
   "slash_desc_blocked": {
     "message": "deschide lista de termeni blocați a acestui canal"

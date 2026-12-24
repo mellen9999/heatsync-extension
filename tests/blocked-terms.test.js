@@ -14,7 +14,7 @@ import { bgSource } from './bg-src.js'
 const ROOT = join(import.meta.dir, '..')
 const dir = join(ROOT, 'src', 'multichat')
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
-const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-panel-live.js', 'blocked-terms.js']
+const PANEL = ['x-glyph.js', 'pane-panel.js', 'mod-panel-live.js', 'device-consent.js', 'blocked-terms.js']
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n')
 const INPUT = read('src', 'multichat', 'input.js')

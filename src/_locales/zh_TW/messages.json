@@ -2961,6 +2961,33 @@
   "mc_ms_need_perm": {
     "message": "管理工具還需要一項 twitch 權限"
   },
+  "mc_dc_ask": {
+    "message": "$p1$需要再授予一項 twitch 權限 — 允許",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_off": {
+    "message": "$p1$維持關閉 — 未授予 twitch 權限",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_code": {
+    "message": "在剛開啟的 twitch 分頁中輸入 $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_dc_allow": {
+    "message": "允許"
+  },
   "mc_ms_allow": {
     "message": "允許管理工具"
   },
@@ -2999,6 +3026,17 @@
   },
   "mc_ms_usage_shoutout": {
     "message": "用法：/shoutout <使用者>"
+  },
+  "mc_ms_raiding": {
+    "message": "正在突襲 $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "mc_ms_usage_raid": {
+    "message": "用法：/raid <頻道>"
   },
   "mc_ms_shield_on": {
     "message": "護盾模式已開啟"
@@ -6578,6 +6616,9 @@
   },
   "slash_desc_unmod": {
     "message": "移除管理員"
+  },
+  "slash_desc_raid": {
+    "message": "突襲另一個頻道"
   },
   "slash_desc_blocked": {
     "message": "開啟此頻道的封鎖詞清單"

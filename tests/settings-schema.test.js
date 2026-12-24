@@ -227,7 +227,11 @@ test('mentionSoundVolume: silent by default, no default-flip migration (nothing 
 test('there is no weapons setting at all', () => {
   expect(SETTINGS.some((d) => /weapon/.test(d.key))).toBe(false)
   // what has no row: the picker's own button, and the second key of each merged row (below)
-  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual(['pickerRoomOnly', 'hs_acct_loaded'])
+  expect(SETTINGS.filter((d) => d.noRow).map((d) => d.key)).toEqual([
+    'pickerRoomOnly',
+    'timestampFormat',
+    'hs_acct_loaded',
+  ])
 })
 
 test('the settings page skips a noRow setting', async () => {

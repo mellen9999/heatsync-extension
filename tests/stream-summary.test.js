@@ -42,6 +42,7 @@ function load({ enabled = true } = {}) {
     'requestIdleCallback',
     'hsXButton',
     't',
+    'formatTimeFromTs',
     `${SRC}; return { bumpStreamStats, buildStreamSummary, markStreamEnded, streamStats, _flushStatsScanQueue }`,
   )(
     document,
@@ -51,6 +52,7 @@ function load({ enabled = true } = {}) {
     () => {},
     (cls) => Object.assign(el('button'), { className: `hs-x ${cls}`, setAttribute() {} }),
     t,
+    (ms) => (ms ? 'clock' : ''),
   )
 }
 

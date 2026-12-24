@@ -312,25 +312,23 @@ const SETTINGS = [
     sectionKey: 'lib_sec_chat_messages',
     labelKey: 'mc_settings_timestamps',
     tipKey: 'mc_settings_timestamps_desc',
-    control: 'pill',
+    merged: 'clock', // one pick (off, 24h, 12h) over this key and timestampFormat
     alias: 'timestamps',
     runtimeVar: 'timestampsEnabled',
     rerender: true,
   },
   {
+    // no row of its own: the clock row (MERGED_ROWS.clock) writes it with timestamps
     key: 'timestampFormat',
-    basic: true,
+    noRow: true,
     type: 'enum',
     default: '24h',
     scope: 'sync',
     category: 'display',
     section: 'chat messages',
     sectionKey: 'lib_sec_chat_messages',
-    labelKey: 'mc_settings_timestamp_format',
-    tipKey: 'mc_settings_timestamp_format_desc',
-    control: 'sizebtns',
+    label: 'clock format',
     rerender: true,
-    dependsOn: { key: 'timestamps' },
     options: [
       { value: '24h', label: '24h' },
       { value: '12h', label: '12h' },
@@ -2294,6 +2292,23 @@ const MERGED_ROWS = Object.freeze({
       hermesEvents: { ...get('hermesEvents'), ...Object.fromEntries(YT_PAID_FLAGS.map((f) => [f, v])) },
     }),
     isDefault: (get) => YT_PAID_FLAGS.every((f) => get('hermesEvents')?.[f] === true),
+  },
+  // off, or on in the chosen clock. Off leaves the chosen clock alone, so turning it back on remembers it
+  clock: {
+    type: 'enum',
+    default: 'off',
+    keys: ['timestamps', 'timestampFormat'],
+    labelKey: 'mc_settings_timestamps',
+    tipKey: 'mc_settings_timestamps_desc',
+    alias: 'timestamps time clock 12h 24h am pm',
+    options: [
+      { value: 'off', labelKey: 'mc_cm_off' },
+      { value: '24h', label: '24h' },
+      { value: '12h', label: '12h' },
+    ],
+    read: (get) => (!get('timestamps') ? 'off' : get('timestampFormat') === '12h' ? '12h' : '24h'),
+    write: (v) => (v === 'off' ? { timestamps: false } : { timestamps: true, timestampFormat: v }),
+    isDefault: (get) => !get('timestamps'),
   },
 })
 

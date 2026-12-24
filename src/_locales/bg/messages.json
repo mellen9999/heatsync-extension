@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "размер на emoji — 1x нативен, 2x (по подразбиране)/4x увеличава unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "формат на часа"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "формат на часовника за времената на редовете в чата"
-  },
   "mc_settings_readable_names": {
     "message": "поправи тъмни имена"
   },

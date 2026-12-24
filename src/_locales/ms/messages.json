@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "saiz emoji — 1x asal, 2x (lalai)/4x skala emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "format masa"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "format jam untuk cap masa baris sembang"
-  },
   "mc_settings_readable_names": {
     "message": "baiki nama pengguna malap"
   },

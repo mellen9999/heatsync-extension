@@ -110,9 +110,9 @@ function fmtDuration(ms) {
   const h = Math.floor(m / 60)
   return h > 0 ? `${h}h ${m % 60}m` : `${m}m`
 }
+// the clock the viewer picked (24h or 12h): the one stamp rule (formatTimeFromTs, social.js)
 function fmtClock(ms) {
-  const d = new Date(ms)
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  return formatTimeFromTs(ms)
 }
 
 // One summary card for `channel`, read fresh from the counters. `ended` (or a

@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "גודל אמוג'י — 1x מקורי, 2x (ברירת מחדל)/4x מגדיל אמוג'י unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "פורמט זמן"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "פורמט השעון בחותמות הזמן של שורות הצ'אט"
-  },
   "mc_settings_readable_names": {
     "message": "תקן שמות עמומים"
   },

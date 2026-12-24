@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "rozmiar emoji — 1x natywny, 2x (domyślnie)/4x skaluje emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "format czasu"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "format zegara przy wiadomościach na czacie"
-  },
   "mc_settings_readable_names": {
     "message": "popraw ciemne nicki"
   },

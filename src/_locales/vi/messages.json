@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "cỡ emoji — 1x gốc, 2x (mặc định)/4x phóng to emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "định dạng giờ"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "định dạng đồng hồ cho giờ trên mỗi dòng chat"
-  },
   "mc_settings_readable_names": {
     "message": "sửa tên bị mờ"
   },

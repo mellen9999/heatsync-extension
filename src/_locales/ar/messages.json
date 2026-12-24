@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "حجم emoji — 1x أصلي، 2x (افتراضي)/4x يكبّر unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "تنسيق الوقت"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "تنسيق الساعة لطوابع أسطر الدردشة"
-  },
   "mc_settings_readable_names": {
     "message": "إصلاح الأسماء الباهتة"
   },

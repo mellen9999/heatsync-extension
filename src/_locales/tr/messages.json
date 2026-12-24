@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji boyutu — 1x yerel, 2x (varsayılan)/4x unicode emoji'yi büyütür"
   },
-  "mc_settings_timestamp_format": {
-    "message": "zaman damgası biçimi"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "sohbet satırı zaman damgaları için saat biçimi"
-  },
   "mc_settings_readable_names": {
     "message": "soluk adları düzelt"
   },

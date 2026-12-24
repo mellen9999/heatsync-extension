@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "laki ng emoji — 1x native, 2x (default)/4x ang nagpapalaki ng unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "format ng timestamp"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "format ng orasan para sa timestamp ng mga row ng chat"
-  },
   "mc_settings_readable_names": {
     "message": "ayusin ang malabong username"
   },

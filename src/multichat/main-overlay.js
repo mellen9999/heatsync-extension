@@ -2333,7 +2333,7 @@ function renderSearchResults(msgsEl, results, query) {
     const div = document.createElement('div')
     div.className = 'hs-mc-search-result'
 
-    const ts = r.created_at ? new Date(r.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
+    const ts = r.created_at ? formatTimeFromTs(new Date(r.created_at).getTime()) : ''
     const user = r.display_name || r.username || ''
     const content = r.content || ''
     const msgId = r.base36_id || ''

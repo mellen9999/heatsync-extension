@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji 大小 — 1x 原生，2x（默认）/4x 放大 unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "时间格式"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "聊天行时间戳的时钟格式"
-  },
   "mc_settings_readable_names": {
     "message": "修复暗淡用户名"
   },

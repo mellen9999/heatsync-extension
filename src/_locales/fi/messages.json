@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emojin koko — 1x natiivi, 2x (oletus)/4x skaalaa unicode-emojit"
   },
-  "mc_settings_timestamp_format": {
-    "message": "aikaleiman muoto"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "kellonajan muoto chatin riviaikaleimoissa"
-  },
   "mc_settings_readable_names": {
     "message": "korjaa himmeät nimet"
   },

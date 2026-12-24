@@ -850,7 +850,7 @@ function pcBuildSessionSheetRows(username) {
     rows.push({
       k: 'session-first',
       label: t('mc_pcard_first'),
-      value: new Date(firstTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      value: formatTimeFromTs(firstTime),
     })
   }
   if (channels.size) rows.push({ k: 'session-channels', label: t('mc_pcard_channels'), value: String(channels.size) })

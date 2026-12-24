@@ -947,12 +947,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji size — 1x native, 2x (default)/4x scale unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "timestamp format"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "clock format for chat row timestamps"
-  },
   "mc_settings_readable_names": {
     "message": "fix dim usernames"
   },

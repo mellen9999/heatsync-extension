@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "розмір емодзі — 1x рідний, 2x (за замовчуванням)/4x масштабують unicode-емодзі"
   },
-  "mc_settings_timestamp_format": {
-    "message": "формат часу"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "формат годинника для часу в рядках чату"
-  },
   "mc_settings_readable_names": {
     "message": "виправити тьмяні імена"
   },

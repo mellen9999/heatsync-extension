@@ -196,4 +196,73 @@ describe('merged rows', () => {
       for (const f of YT) expect(r.values.hermesEvents[f], f).toBe(false)
     })
   })
+
+  describe('the clock (timestamps + timestampFormat)', () => {
+    test('one row with off, 24h, 12h; no row for the format', () => {
+      const r = rig()
+      expect(r.rows('timestampFormat')).toEqual([])
+      const host = r.draw('timestamps')
+      expect([...host.querySelectorAll('[data-set-merged="clock"]')].map((b) => b.dataset.setValue)).toEqual([
+        'off',
+        '24h',
+        '12h',
+      ])
+      expect(host.querySelector('.active').dataset.setValue).toBe('off')
+    })
+    test('12h writes the switch AND the format; 24h likewise; off turns the switch off and keeps the format', () => {
+      const r = rig()
+      const pick = (v) => r.draw('timestamps').querySelector(`[data-set-merged="clock"][data-set-value="${v}"]`).click()
+      pick('12h')
+      expect(r.writes).toEqual([
+        ['timestamps', true],
+        ['timestampFormat', '12h'],
+      ])
+      expect(r.api.getMerged('clock')).toBe('12h')
+      pick('24h')
+      expect(r.writes.slice(2)).toEqual([
+        ['timestamps', true],
+        ['timestampFormat', '24h'],
+      ])
+      pick('12h')
+      pick('off')
+      expect(r.writes.at(-1)).toEqual(['timestamps', false])
+      expect(r.values.timestampFormat).toBe('12h')
+      expect(r.api.getMerged('clock')).toBe('off')
+      expect(r.api.mergedIsDefault('clock')).toBe(true)
+    })
+    test('the tour and the settings pick through the same rule', () => {
+      expect(src('src/multichat/tour.js')).toMatch(/setMerged\(key,/)
+      expect(MERGED_ROWS.clock.options.map((o) => o.value)).toEqual(['off', '24h', '12h'])
+    })
+  })
+})
+
+describe('the clock is honoured wherever a stamp is drawn', () => {
+  const social = src('src/multichat/social.js')
+  const fn = social.slice(
+    social.indexOf('function formatTimeFromTs(ts) {'),
+    social.indexOf('// Feed + thread media URLs'),
+  )
+  const at = (h, m, format) => {
+    const d = new Date(2026, 11, 24, h, m)
+    return new Function('getSetting', `${fn}\nreturn formatTimeFromTs`)((k) =>
+      k === 'timestampFormat' ? format : undefined,
+    )(d.getTime())
+  }
+  test('24h and 12h, midnight and noon included', () => {
+    expect(at(0, 5, '24h')).toBe('00:05')
+    expect(at(13, 7, '24h')).toBe('13:07')
+    expect(at(0, 5, '12h')).toBe('12:05am')
+    expect(at(12, 0, '12h')).toBe('12:00pm')
+    expect(at(13, 7, '12h')).toBe('1:07pm')
+    expect(at(23, 59, '12h')).toBe('11:59pm')
+  })
+  test('the stream summary, search results and the profile card go through it, not their own clock', () => {
+    expect(strings(src('src/multichat/stream-stats.js'))).not.toMatch(/getHours|toLocaleTimeString/)
+    expect(strings(src('src/multichat/main-overlay.js'))).not.toMatch(/toLocaleTimeString/)
+    expect(strings(src('src/multichat/profile-card.js'))).not.toMatch(/toLocaleTimeString/)
+    expect(src('src/multichat/stream-stats.js')).toContain('formatTimeFromTs(ms)')
+    expect(src('src/multichat/main-overlay.js')).toContain('formatTimeFromTs(new Date(r.created_at).getTime())')
+    expect(src('src/multichat/profile-card.js')).toContain('formatTimeFromTs(')
+  })
 })

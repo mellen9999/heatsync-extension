@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji-storlek — 1x inbyggd, 2x (standard)/4x skalar unicode-emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "tidsformat"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "klockformat för tidsstämplar på chattrader"
-  },
   "mc_settings_readable_names": {
     "message": "fixa svaga namn"
   },

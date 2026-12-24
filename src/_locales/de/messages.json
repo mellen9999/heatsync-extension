@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji-Größe — 1x nativ, 2x (Standard)/4x skaliert Unicode-Emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "zeitstempel-Format"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "uhrzeitformat für Zeitstempel der Chatzeilen"
-  },
   "mc_settings_readable_names": {
     "message": "blasse Usernamen fixen"
   },

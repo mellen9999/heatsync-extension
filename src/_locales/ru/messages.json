@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "размер эмодзи — 1x родной, 2x (по умолчанию)/4x масштабируют юникод-эмодзи"
   },
-  "mc_settings_timestamp_format": {
-    "message": "формат времени"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "формат часов для времени у сообщений чата"
-  },
   "mc_settings_readable_names": {
     "message": "поправить тусклые ники"
   },

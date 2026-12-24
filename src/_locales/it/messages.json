@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "dimensione emoji — 1x nativa, 2x (default)/4x ingrandisce le emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "formato orario"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "formato dell'orologio per gli orari delle righe di chat"
-  },
   "mc_settings_readable_names": {
     "message": "correggi nomi scuri"
   },

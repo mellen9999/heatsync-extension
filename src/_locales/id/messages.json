@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "ukuran emoji — 1x asli, 2x (default)/4x memperbesar emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "format waktu"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "format jam untuk stempel waktu baris chat"
-  },
   "mc_settings_readable_names": {
     "message": "perbaiki nama pudar"
   },

@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "veľkosť emoji — 1x natívna, 2x (predvolená)/4x zväčší unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "formát času"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "formát hodín pre časy pri riadkoch chatu"
-  },
   "mc_settings_readable_names": {
     "message": "opraviť tmavé mená"
   },

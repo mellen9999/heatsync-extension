@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji-grootte — 1x native, 2x (standaard)/4x schaalt unicode-emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "tijdnotatie"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "klokformaat voor tijdstempels in chatregels"
-  },
   "mc_settings_readable_names": {
     "message": "fix doffe gebruikersnamen"
   },

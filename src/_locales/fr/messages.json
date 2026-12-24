@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "taille des emojis — 1x natif, 2x (défaut)/4x agrandit les emojis unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "format de l'heure"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "format de l'horloge pour les horodatages du chat"
-  },
   "mc_settings_readable_names": {
     "message": "corriger les pseudos ternes"
   },

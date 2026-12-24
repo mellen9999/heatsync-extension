@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "mărime emoji — 1x nativ, 2x (implicit)/4x scalează emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "format oră"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "formatul orei pentru rândurile din chat"
-  },
   "mc_settings_readable_names": {
     "message": "repară numele șterse"
   },

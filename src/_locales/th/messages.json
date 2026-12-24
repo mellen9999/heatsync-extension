@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "ขนาด emoji — 1x ตามเดิม, 2x (ค่าเริ่มต้น)/4x ขยาย emoji unicode"
   },
-  "mc_settings_timestamp_format": {
-    "message": "รูปแบบเวลา"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "รูปแบบนาฬิกาของเวลาในแต่ละแถวแชท"
-  },
   "mc_settings_readable_names": {
     "message": "แก้ชื่อสีจาง"
   },

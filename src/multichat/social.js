@@ -2846,9 +2846,10 @@ function formatRelativeMs(diff) {
   return `${days}d`
 }
 
-// Chat-row timestamp = wall-clock HH:MM (24h, local). The "timestamps" toggle
-// promises "timestamp on each message" — a clock time, not a relative age. A
-// past message's clock time never changes, so no periodic refresh is needed.
+// Every stamp the panel draws = the wall-clock time, local, in the clock the viewer picked in the clock row
+// (settings › timestamps): HH:MM, or h:MMam / h:MMpm. A clock time, not a relative age. A past message's clock time
+// never changes, so no periodic refresh is needed. Anything that shows a time of day goes through here, so
+// the pick holds wherever a stamp is drawn (chat rows, the stream summary, search results, the profile card).
 function formatTimeFromTs(ts) {
   if (!ts) return ''
   const d = new Date(ts)

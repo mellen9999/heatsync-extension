@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "이모지 크기 — 1x는 기본, 2x(기본값)/4x는 유니코드 이모지를 확대"
   },
-  "mc_settings_timestamp_format": {
-    "message": "시간 형식"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "채팅 줄 타임스탬프의 시계 형식"
-  },
   "mc_settings_readable_names": {
     "message": "어두운 닉네임 보정"
   },

@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "μέγεθος emoji — 1x native, 2x (προεπιλογή)/4x μεγεθύνει τα unicode emoji"
   },
-  "mc_settings_timestamp_format": {
-    "message": "μορφή ώρας"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "μορφή ρολογιού για τις ώρες των γραμμών chat"
-  },
   "mc_settings_readable_names": {
     "message": "διόρθωση θαμπών ονομάτων"
   },

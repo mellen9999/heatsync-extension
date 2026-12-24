@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "emoji méret — 1x natív, 2x (alap)/4x felnagyítja az unicode emojit"
   },
-  "mc_settings_timestamp_format": {
-    "message": "időbélyeg formátum"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "óraformátum a chatsorok időbélyegéhez"
-  },
   "mc_settings_readable_names": {
     "message": "halvány nevek javítása"
   },

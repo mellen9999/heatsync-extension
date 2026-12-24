@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SETTINGS } from '../src/lib/settings-schema.js'
+import { MERGED_ROWS, mergedWrites, SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
 
 /**
@@ -28,11 +28,12 @@ const def = (key) => SETTINGS.find((s) => s.key === key)
 const STEPS = JSON.parse(/const TOUR_STEPS = (\[[^\]]*\])/.exec(SRC)[1].replace(/'/g, '"'))
 
 describe('tour: the switches are the real settings', () => {
-  const ROWS = ['timestamps', 'hoverReply', 'viMode', 'hs_mod_toolbar_buttons']
+  const ROWS = ['clock', 'hoverReply', 'viMode', 'hs_mod_toolbar_buttons']
   const LOOK = ['hs_page_bg', 'zebra', 'fontSize']
 
   test('every row key is a registry key, and the tour source names exactly these', () => {
-    for (const key of ROWS) expect(def(key), key).toBeDefined()
+    // the clock is the settings' merged row (off, 24h, 12h), the others are registry keys
+    for (const key of ROWS) expect(key === 'clock' ? MERGED_ROWS.clock : def(key), key).toBeDefined()
     const named = [...SRC.matchAll(/key: ('[A-Za-z_]+'|TOUR_MOD_KEY)/g)].map((m) => m[1])
     expect(named.length).toBe(ROWS.length + LOOK.length)
     for (const key of LOOK) expect(named).toContain(`'${key}'`)
@@ -42,6 +43,7 @@ describe('tour: the switches are the real settings', () => {
 
   test('the tour offers three opt-ins that ship off, and hover copy + reply, which ships on (12-06) and is one tap to turn off', () => {
     expect(def('timestamps').default).toBe(false)
+    expect(MERGED_ROWS.clock.default).toBe('off')
     expect(def('hoverReply').default).toBe(true)
     expect(def('viMode').default).toBe(false)
     expect(def('hs_mod_toolbar_buttons').default).toEqual([])
@@ -49,9 +51,9 @@ describe('tour: the switches are the real settings', () => {
 
   test("each row wears the settings' own label, so the two places read the same", () => {
     for (const key of ROWS) {
-      const label = def(key).labelKey
+      const label = key === 'clock' ? MERGED_ROWS.clock.labelKey : def(key).labelKey
       expect(FLAT).toContain(
-        `key: ${key === 'hs_mod_toolbar_buttons' ? 'TOUR_MOD_KEY' : `'${key}'`}, labelKey: '${label}'`,
+        `key: ${key === 'hs_mod_toolbar_buttons' ? 'TOUR_MOD_KEY' : `'${key}'`},${key === 'clock' ? ' merged: true,' : ''} labelKey: '${label}'`,
       )
       expect(EN[label], label).toBeDefined()
     }
@@ -190,6 +192,9 @@ describe('tour: behavior', () => {
       't',
       'getSetting',
       'setSetting',
+      'getMerged',
+      'setMerged',
+      'MERGED_ROWS',
       'MC_WIRE_CTX',
       'scheduleScrollPin',
       'showToast',
@@ -223,6 +228,18 @@ describe('tour: behavior', () => {
         values[k] = v
         return true
       },
+      (id) => MERGED_ROWS[id].read((k) => values[k]),
+      // the real rule for what a merged row writes, each key written like any setting
+      (id, v) => {
+        const writes = mergedWrites(id, v, (k) => values[k])
+        if (!writes) return false
+        for (const [k, w] of Object.entries(writes)) {
+          sets.push([k, w])
+          values[k] = w
+        }
+        return true
+      },
+      MERGED_ROWS,
       'ctx-a',
       () => {
         calls.pins++
@@ -311,6 +328,7 @@ describe('tour: behavior', () => {
       zebra: false,
       fontSize: 15,
       timestamps: false,
+      timestampFormat: '24h',
       hoverReply: false,
       viMode: false,
       hs_mod_toolbar_buttons: [],
@@ -367,19 +385,11 @@ describe('tour: behavior', () => {
     expect(card()).toBeNull()
   })
 
-  test('four rows: timestamps, copy + reply, vim, and the mod row only for mods', async () => {
+  test('four rows: the clock, copy + reply, vim, and the mod row only for mods', async () => {
     api = await bootSwitches()
     const keys = [...card().querySelectorAll('.hs-mc-tour-row')].map((b) => b.dataset.tourKey)
-    expect(keys).toEqual([
-      'hs_page_bg',
-      'zebra',
-      'fontSize',
-      'timestamps',
-      'hoverReply',
-      'viMode',
-      'hs_mod_toolbar_buttons',
-    ])
-    expect(rowEl('timestamps').hidden).toBe(false)
+    expect(keys).toEqual(['hs_page_bg', 'zebra', 'fontSize', 'clock', 'hoverReply', 'viMode', 'hs_mod_toolbar_buttons'])
+    expect(rowEl('clock').hidden).toBe(false)
     expect(rowEl('hs_mod_toolbar_buttons').hidden).toBe(true)
   })
 
@@ -389,7 +399,7 @@ describe('tour: behavior', () => {
     await flush()
     for (let i = 0; i <= LAST; i++) {
       expect(stepNow()).toBe(i)
-      const own = i === 0 ? LOOK_KEYS : i === LAST ? ['timestamps', 'hoverReply', 'viMode'] : []
+      const own = i === 0 ? LOOK_KEYS : i === LAST ? ['clock', 'hoverReply', 'viMode'] : []
       for (const b of card().querySelectorAll('.hs-mc-tour-row')) {
         expect(b.hidden, `card ${i + 1} ${b.dataset.tourKey}`).toBe(!own.includes(b.dataset.tourKey))
       }
@@ -400,7 +410,7 @@ describe('tour: behavior', () => {
 
   test('clicking a switch writes the REAL key, both directions, and repaints', async () => {
     api = await bootSwitches()
-    for (const key of ['timestamps', 'hoverReply', 'viMode']) {
+    for (const key of ['hoverReply', 'viMode']) {
       expect(rowEl(key).getAttribute('aria-checked')).toBe('false')
       rowEl(key).click()
       expect(sets.at(-1)).toEqual([key, true])
@@ -410,7 +420,31 @@ describe('tour: behavior', () => {
       expect(sets.at(-1)).toEqual([key, false])
       expect(rowEl(key).getAttribute('aria-checked')).toBe('false')
     }
-    expect(sets.length).toBe(6)
+    expect(sets.length).toBe(4)
+  })
+
+  test('the clock row is the settings clock: one tap goes off, 24h, 12h, off, and writes every key it sets', async () => {
+    api = await bootSwitches()
+    const word = () => rowEl('clock').firstChild.textContent
+    expect([rowEl('clock').getAttribute('aria-checked'), word()]).toEqual(['false', 'mc_cm_off'])
+    rowEl('clock').click()
+    expect(sets).toEqual([
+      ['timestamps', true],
+      ['timestampFormat', '24h'],
+    ])
+    expect([rowEl('clock').getAttribute('aria-checked'), word()]).toEqual(['true', '24h'])
+    rowEl('clock').click()
+    expect(sets.slice(2)).toEqual([
+      ['timestamps', true],
+      ['timestampFormat', '12h'],
+    ])
+    // 24h to 12h is still "on": the word moves, the switch does not
+    expect([rowEl('clock').getAttribute('aria-checked'), word()]).toEqual(['true', '12h'])
+    rowEl('clock').click()
+    expect(sets.at(-1)).toEqual(['timestamps', false])
+    expect([rowEl('clock').getAttribute('aria-checked'), word()]).toEqual(['false', 'mc_cm_off'])
+    // off keeps the chosen clock for the next time it is on
+    expect(values.timestampFormat).toBe('12h')
   })
 
   test('a switch flipped in settings (or another tab) shows up on the card', async () => {
@@ -418,7 +452,7 @@ describe('tour: behavior', () => {
     values.timestamps = true
     fire('sync', { ui_settings: { oldValue: {}, newValue: { timestamps: true } } })
     await flush()
-    expect(rowEl('timestamps').getAttribute('aria-checked')).toBe('true')
+    expect(rowEl('clock').getAttribute('aria-checked')).toBe('true')
     values.hs_mod_toolbar_buttons = ['ban']
     fire('local', { hs_mod_toolbar_buttons: { newValue: ['ban'] } })
     await flush()
@@ -902,16 +936,16 @@ describe('tour: behavior', () => {
     test('Space toggles once, and is claimed so the page does not type it into the composer', async () => {
       api = await bootSwitches()
       const down = new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true })
-      rowEl('timestamps').dispatchEvent(down)
+      rowEl('hoverReply').dispatchEvent(down)
       expect(down.defaultPrevented).toBe(true)
-      expect(sets).toEqual([['timestamps', true]])
+      expect(sets).toEqual([['hoverReply', true]])
       const up = new win.KeyboardEvent('keyup', { key: ' ', bubbles: true, cancelable: true })
-      rowEl('timestamps').dispatchEvent(up)
+      rowEl('hoverReply').dispatchEvent(up)
       expect(up.defaultPrevented).toBe(true)
       expect(sets.length).toBe(1)
       // a held key does not flicker the switch
       const held = new win.KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true, repeat: true })
-      rowEl('timestamps').dispatchEvent(held)
+      rowEl('hoverReply').dispatchEvent(held)
       expect(sets.length).toBe(1)
     })
 

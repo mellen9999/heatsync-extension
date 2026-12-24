@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "इमोजी साइज़ — 1x नेटिव, 2x (डिफ़ॉल्ट)/4x unicode इमोजी बड़े करता है"
   },
-  "mc_settings_timestamp_format": {
-    "message": "टाइमस्टैम्प फ़ॉर्मैट"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "चैट पंक्तियों के टाइमस्टैम्प का घड़ी फ़ॉर्मैट"
-  },
   "mc_settings_readable_names": {
     "message": "फीके नाम ठीक करो"
   },

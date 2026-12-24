@@ -49,6 +49,8 @@ const TOUR_MOD_STARTER = ['delete_message', 'timeout_10m', 'ban']
 const TOUR_MOD_RETRY_MS = 15000
 // key = the registry key, label = the SAME label settings shows for it, card = the card it lives on.
 // A row with `sizes` is the font size read as a switch: on = the first size, off = the second.
+// A row with `merged` is a settings row over several keys (MERGED_ROWS: the clock): key = its id, one tap goes to the
+// next of its options (off, 24h, 12h) and the state word is the option.
 const TOUR_ROWS = [
   { card: 'look', key: 'hs_page_bg', labelKey: 'mc_settings_page_bg', tipKey: 'mc_tour_page_bg_tip' },
   { card: 'look', key: 'zebra', labelKey: 'mc_settings_zebra', tipKey: 'mc_tour_zebra_tip' },
@@ -59,7 +61,13 @@ const TOUR_ROWS = [
     tipKey: 'mc_tour_font_size_tip',
     sizes: [13, 15],
   },
-  { card: 'switches', key: 'timestamps', labelKey: 'mc_settings_timestamps', tipKey: 'mc_tour_timestamps_tip' },
+  {
+    card: 'switches',
+    key: 'clock',
+    merged: true,
+    labelKey: 'mc_settings_timestamps',
+    tipKey: 'mc_tour_timestamps_tip',
+  },
   { card: 'switches', key: 'hoverReply', labelKey: 'mc_settings_hover_reply', tipKey: 'mc_tour_hover_reply_tip' },
   { card: 'switches', key: 'viMode', labelKey: 'mc_settings_vi_mode', tipKey: 'mc_tour_vi_tip' },
   {
@@ -199,10 +207,20 @@ function tourEl(tag, cls, text) {
 
 // a registry value read as a switch: bools as they are, the mod list is on when it has any button
 function tourIsOn(key) {
+  if (tourRowOf(key)?.merged) return getMerged(key) !== 'off'
   const v = getSetting(key)
   const sizes = tourRowOf(key)?.sizes
   if (sizes) return v === sizes[0]
   return Array.isArray(v) ? v.length > 0 : !!v
+}
+
+// the word a row shows for its state: on / off, or for a merged row the option it is on (off, 24h, 12h)
+function tourWord(key, on) {
+  if (tourRowOf(key)?.merged) {
+    const o = (MERGED_ROWS[key]?.options || []).find((x) => x.value === getMerged(key))
+    if (o) return o.labelKey ? t(o.labelKey) : o.label
+  }
+  return t(on ? 'mc_cm_on' : 'mc_cm_off')
 }
 
 // the pane just got shorter or taller: keep the tail in view if it was
@@ -291,14 +309,14 @@ function tourPaint() {
     n.querySelector('.hs-mc-tour-more').hidden = !last
     n.querySelector('.hs-mc-tour-done').textContent = t(last ? 'mc_tour_done' : 'mc_tour_skip')
   }
-  const stateOf = (on) => t(on ? 'mc_cm_on' : 'mc_cm_off')
   for (const b of n.querySelectorAll('.hs-mc-tour-row')) {
     b.hidden = b.dataset.tourCard !== id || (!!b.dataset.tourMod && !tourModOk)
     const on = tourIsOn(b.dataset.tourKey)
-    if (b.getAttribute('aria-checked') === String(on)) continue
+    const word = tourWord(b.dataset.tourKey, on)
+    if (b.getAttribute('aria-checked') === String(on) && b.firstChild.textContent === word) continue
     b.setAttribute('aria-checked', String(on))
     b.classList.toggle('on', on)
-    b.firstChild.textContent = stateOf(on)
+    b.firstChild.textContent = word
   }
   tourArrowPaint()
 }
@@ -409,8 +427,14 @@ function tourReopen() {
 function tourToggle(key) {
   const on = tourIsOn(key)
   const sizes = tourRowOf(key)?.sizes
-  const next = sizes ? sizes[on ? 1 : 0] : key === TOUR_MOD_KEY ? (on ? [] : TOUR_MOD_STARTER.slice()) : !on
-  if (!setSetting(key, next)) tourSaveFailed()
+  let ok
+  if (tourRowOf(key)?.merged) {
+    const opts = (MERGED_ROWS[key]?.options || []).map((o) => o.value)
+    ok = setMerged(key, opts[(opts.indexOf(getMerged(key)) + 1) % opts.length])
+  } else {
+    ok = setSetting(key, sizes ? sizes[on ? 1 : 0] : key === TOUR_MOD_KEY ? (on ? [] : TOUR_MOD_STARTER.slice()) : !on)
+  }
+  if (!ok) tourSaveFailed()
   tourPaint()
   // the settings panel may be open underneath: its switch must flip too
   if (currentTab === 'settings' && typeof renderSettingsTab === 'function') renderSettingsTab()

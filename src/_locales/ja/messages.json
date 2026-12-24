@@ -945,12 +945,6 @@
   "mc_settings_emoji_size_desc": {
     "message": "絵文字サイズ — 1x はネイティブ、2x (既定)/4x は unicode 絵文字を拡大"
   },
-  "mc_settings_timestamp_format": {
-    "message": "時刻形式"
-  },
-  "mc_settings_timestamp_format_desc": {
-    "message": "チャット行のタイムスタンプの時計形式"
-  },
   "mc_settings_readable_names": {
     "message": "暗いユーザー名を直す"
   },

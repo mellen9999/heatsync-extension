@@ -132,6 +132,7 @@ const EXT_ONLY = {
     'avatars',
     'channelVolumeDefault',
     'channelVolumeMemory',
+    'chatFilterBar',
     'chatPositionPrevious',
     'crossFollowKick',
     'crossFollowTwitch',

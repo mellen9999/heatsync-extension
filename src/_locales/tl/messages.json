@@ -7644,7 +7644,7 @@
     "message": "maghanap ng mensahe"
   },
   "mc_tour_find_d": {
-    "message": "mag-type ng salita o pangalan sa kahon sa itaas. mga tugmang mensahe lang ang matitira"
+    "message": "pindutin ang ctrl+f o / para buksan ang kahon ng filter. mag-type ng salita o pangalan at mga tugmang mensahe lang ang matitira"
   },
   "mc_tour_tabs_t": {
     "message": "mas maraming channel"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter magdagdag o ibalik · n itago ang listahang ito bilang set · x burahin ang set · esc balik"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "ipakita ang kahon ng filter ng chat"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "panatilihing nakikita ang kahon ng filter. naka-off: bubuksan ito ng ctrl+f o /, isasara ng esc"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "buksan ang kahon ng filter ng chat"
   }
 }

@@ -7658,7 +7658,7 @@
     "message": "najdi zprávu"
   },
   "mc_tour_find_d": {
-    "message": "napiš slovo nebo jméno do pole nahoře. zůstanou jen odpovídající zprávy"
+    "message": "stiskni ctrl+f nebo / a otevře se pole filtru. napiš slovo nebo jméno a zůstanou jen odpovídající zprávy"
   },
   "mc_tour_tabs_t": {
     "message": "další kanály"
@@ -8962,5 +8962,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter přidá nebo vrátí · n uloží seznam jako sadu · x smaže sadu · esc zpět"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "zobrazit pole filtru chatu"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "nech pole filtru stále zobrazené. vypnuto: ctrl+f nebo / ho otevře, esc zavře"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "otevřít pole filtru chatu"
   }
 }

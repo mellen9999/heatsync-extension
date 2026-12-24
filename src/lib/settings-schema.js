@@ -587,6 +587,24 @@ const SETTINGS = [
     alias: 'hide hidden backslash start collapsed off',
   },
   {
+    // the filter box over the message list ships hidden: ctrl+f, / or <Space> / open it, esc puts it
+    // away (multichat/search-bar.js). On keeps it showing on every tab. Extension only: the site's
+    // chat has no such box.
+    key: 'chatFilterBar',
+    type: 'bool',
+    default: false,
+    scope: 'sync',
+    category: 'display',
+    section: 'layout',
+    sectionKey: 'lib_sec_layout',
+    labelKey: 'mc_settings_chat_filter_bar',
+    tipKey: 'mc_settings_chat_filter_bar_desc',
+    control: 'pill',
+    apply: 'chatFilterBar',
+    applyOnLoad: true,
+    alias: 'search filter find box bar messages regex ctrl f slash hide show',
+  },
+  {
     key: 'ytShowSuggestions',
     hosts: ['youtube'],
     type: 'bool',

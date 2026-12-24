@@ -865,8 +865,9 @@ function ensureUIElements() {
     // positioning + HsNotifs geometry read.
     const _containerEl = document.getElementById('hs-mc-container')
     // Search-bar visibility feeds the statusbar layer's top offset — include
-    // it in the signature or a mentions↔chat tab hop with identical channel
-    // sets would skip the recompute and leave the toast strip misanchored.
+    // it in the signature or the box showing/hiding (a tab hop, a key, the
+    // setting) with identical channel sets would skip the recompute and leave
+    // the toast strip misanchored. search-bar.js re-runs this when it flips.
     const _searchVis = document.getElementById('hs-mc-search-bar')?.classList.contains('visible') ? 1 : 0
     const _sig = `${tabPosition}|${tw}|${th}|${ih}|${_searchVis}|${_containerEl ? _containerEl.offsetHeight : 0}|${[...getActiveViewedChannels()].join(',')}`
     // Panel width (chat + tab strip) drives the chat-left player inset via
@@ -1158,16 +1159,15 @@ function switchTab(id, sub, subOpts) {
   }
   if (id === 'feed') bumpSeen('live')
 
-  // Search bar: server search on mentions, instant local filter on live/channel tabs.
-  const searchBar = document.getElementById('hs-mc-search-bar')
-  if (searchBar) searchBar.classList.toggle('visible', id === 'mentions' || isLiveSearchTab(id))
-  // Reset the query on tab switch so a live filter doesn't bleed across
-  // channels; placeholder reflects the active mode.
+  // Search bar: server search on mentions, instant local filter on live/channel tabs. Reset the
+  // query on tab switch so a live filter doesn't bleed across channels; placeholder reflects the
+  // active mode. Whether the box shows is search-bar.js's call (setting, opened by a key, a query).
   const _searchInputEl = document.getElementById('hs-mc-search-input')
   if (_searchInputEl) {
     _searchInputEl.value = ''
     _searchInputEl.placeholder = isLiveSearchTab(id) ? t('mc_main_filter_ph') : t('mc_main_search_ph')
   }
+  searchBarTabChanged(id)
   const _searchCountEl = document.getElementById('hs-mc-search-count')
   if (_searchCountEl) _searchCountEl.classList.remove('visible')
 

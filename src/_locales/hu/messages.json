@@ -7644,7 +7644,7 @@
     "message": "üzenet keresése"
   },
   "mc_tour_find_d": {
-    "message": "írj egy szót vagy nevet a felső mezőbe. csak a találatok maradnak"
+    "message": "nyomd meg a ctrl+f-et vagy a /-t a szűrőmező megnyitásához. írj be egy szót vagy nevet, és csak a találatok maradnak"
   },
   "mc_tour_tabs_t": {
     "message": "több csatorna"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter hozzáad vagy visszatesz · n a listát szettként menti · x szettet töröl · esc vissza"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "a chat szűrőmezőjének mutatása"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "a szűrőmező maradjon látható. kikapcsolva: a ctrl+f vagy a / megnyitja, az esc bezárja"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "a chat szűrőmezőjének megnyitása"
   }
 }

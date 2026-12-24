@@ -7644,7 +7644,7 @@
     "message": "encontra uma mensagem"
   },
   "mc_tour_find_d": {
-    "message": "escreve uma palavra ou um nome na caixa lá em cima. ficam só as mensagens que combinam"
+    "message": "carrega em ctrl+f ou / para abrir a caixa de filtro. escreve uma palavra ou um nome e ficam só as mensagens que combinam"
   },
   "mc_tour_tabs_t": {
     "message": "mais canais"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter adiciona ou devolve · n guarda esta lista como conjunto · x apaga um conjunto · esc voltar"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "mostrar a caixa de filtro do chat"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "mantém a caixa de filtro sempre visível. desligado: ctrl+f ou / abre-a, esc fecha-a"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "abrir a caixa de filtro do chat"
   }
 }

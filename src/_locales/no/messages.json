@@ -7644,7 +7644,7 @@
     "message": "finn en melding"
   },
   "mc_tour_find_d": {
-    "message": "skriv et ord eller et navn i boksen øverst. bare meldinger som passer blir igjen"
+    "message": "trykk ctrl+f eller / for å åpne filterboksen. skriv et ord eller et navn, så blir bare meldinger som passer igjen"
   },
   "mc_tour_tabs_t": {
     "message": "flere kanaler"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter legger til eller setter tilbake · n lagrer listen som sett · x sletter et sett · esc tilbake"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "vis filterboksen for chatten"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "hold filterboksen synlig. av: ctrl+f eller / åpner den, esc lukker den"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "åpne filterboksen for chatten"
   }
 }

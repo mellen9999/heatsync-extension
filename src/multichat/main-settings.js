@@ -579,6 +579,7 @@ const _APPLIERS = {
       applyPlatformPositionOverrides()
     } catch (_) {}
   },
+  chatFilterBar: () => syncSearchBar(),
   startChatHidden: (v) => {
     // early-layout.js reads this at document_start to skip the prepaint in a tab that starts hidden
     try {

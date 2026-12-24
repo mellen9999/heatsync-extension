@@ -7644,7 +7644,7 @@
     "message": "מצא הודעה"
   },
   "mc_tour_find_d": {
-    "message": "הקלד מילה או שם בתיבה שלמעלה. רק הודעות מתאימות יישארו"
+    "message": "לחץ ctrl+f או / כדי לפתוח את תיבת הסינון. הקלד מילה או שם ורק הודעות מתאימות יישארו"
   },
   "mc_tour_tabs_t": {
     "message": "עוד ערוצים"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter הוספה או החזרה · n שמירת הרשימה כסט · x מחיקת סט · esc חזרה"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "הצג את תיבת סינון הצ'אט"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "השאר את תיבת הסינון גלויה. כבוי: ctrl+f או / פותח אותה, esc סוגר אותה"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "פתח את תיבת סינון הצ'אט"
   }
 }

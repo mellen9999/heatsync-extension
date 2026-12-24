@@ -7658,7 +7658,7 @@
     "message": "eine Nachricht finden"
   },
   "mc_tour_find_d": {
-    "message": "tippe ein Wort oder einen Namen in das Feld oben. nur passende Nachrichten bleiben"
+    "message": "drücke ctrl+f oder /, um das filterfeld zu öffnen. tippe ein Wort oder einen Namen, dann bleiben nur passende Nachrichten"
   },
   "mc_tour_tabs_t": {
     "message": "mehr Kanäle"
@@ -8962,5 +8962,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "Enter hinzufügen oder zurücklegen · n Liste als Set behalten · x Set löschen · Esc zurück"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "chat-filterfeld anzeigen"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "das filterfeld dauerhaft zeigen. aus: ctrl+f oder / öffnet es, esc schließt es"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "chat-filterfeld öffnen"
   }
 }

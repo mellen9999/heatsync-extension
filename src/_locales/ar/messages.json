@@ -7658,7 +7658,7 @@
     "message": "ابحث عن رسالة"
   },
   "mc_tour_find_d": {
-    "message": "اكتب كلمة أو اسمًا في المربع في الأعلى. تبقى الرسائل المطابقة فقط"
+    "message": "اضغط ctrl+f أو / لفتح مربع التصفية. اكتب كلمة أو اسمًا وتبقى الرسائل المطابقة فقط"
   },
   "mc_tour_tabs_t": {
     "message": "قنوات أكثر"
@@ -8962,5 +8962,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter إضافة أو إرجاع · n حفظ هذه القائمة كمجموعة · x حذف مجموعة · esc رجوع"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "إظهار مربع تصفية الدردشة"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "إبقاء مربع التصفية ظاهرًا. إيقاف: ctrl+f أو / يفتحه و esc يغلقه"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "فتح مربع تصفية الدردشة"
   }
 }

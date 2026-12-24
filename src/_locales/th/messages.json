@@ -7644,7 +7644,7 @@
     "message": "หาข้อความ"
   },
   "mc_tour_find_d": {
-    "message": "พิมพ์คำหรือชื่อในช่องด้านบน จะเหลือแต่ข้อความที่ตรงกัน"
+    "message": "กด ctrl+f หรือ / เพื่อเปิดช่องกรอง พิมพ์คำหรือชื่อ จะเหลือแต่ข้อความที่ตรงกัน"
   },
   "mc_tour_tabs_t": {
     "message": "ช่องเพิ่มเติม"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter เพิ่มหรือใส่คืน · n เก็บรายการนี้เป็นชุด · x ลบชุด · esc กลับ"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "แสดงช่องกรองแชท"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "แสดงช่องกรองไว้ตลอด ปิดอยู่: ctrl+f หรือ / เปิดช่อง และ esc ปิด"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "เปิดช่องกรองแชท"
   }
 }

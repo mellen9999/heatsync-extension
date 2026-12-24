@@ -7644,7 +7644,7 @@
     "message": "hitta ett meddelande"
   },
   "mc_tour_find_d": {
-    "message": "skriv ett ord eller ett namn i rutan högst upp. bara matchande meddelanden blir kvar"
+    "message": "tryck ctrl+f eller / för att öppna filterrutan. skriv ett ord eller ett namn, så blir bara matchande meddelanden kvar"
   },
   "mc_tour_tabs_t": {
     "message": "fler kanaler"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter lägger till eller sätter tillbaka · n sparar listan som set · x tar bort ett set · esc tillbaka"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "visa chattens filterruta"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "låt filterrutan synas hela tiden. av: ctrl+f eller / öppnar den, esc stänger den"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "öppna chattens filterruta"
   }
 }

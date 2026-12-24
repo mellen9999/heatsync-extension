@@ -7644,7 +7644,7 @@
     "message": "trouver un message"
   },
   "mc_tour_find_d": {
-    "message": "tape un mot ou un nom dans la zone en haut. seuls les messages qui correspondent restent"
+    "message": "appuie sur ctrl+f ou / pour ouvrir la zone de filtre. tape un mot ou un nom et seuls les messages qui correspondent restent"
   },
   "mc_tour_tabs_t": {
     "message": "plus de chaînes"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "entrée ajoute ou remet · n garde cette liste comme set · x supprime un set · échap retour"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "afficher la zone de filtre du chat"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "garde la zone de filtre affichée. désactivé : ctrl+f ou / l'ouvre, esc la ferme"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "ouvrir la zone de filtre du chat"
   }
 }

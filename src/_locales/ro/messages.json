@@ -7644,7 +7644,7 @@
     "message": "caută un mesaj"
   },
   "mc_tour_find_d": {
-    "message": "scrie un cuvânt sau un nume în caseta de sus. rămân doar mesajele care se potrivesc"
+    "message": "apasă ctrl+f sau / ca să deschizi caseta de filtrare. scrie un cuvânt sau un nume și rămân doar mesajele care se potrivesc"
   },
   "mc_tour_tabs_t": {
     "message": "mai multe canale"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter adaugă sau pune înapoi · n păstrează lista ca set · x șterge un set · esc înapoi"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "arată caseta de filtrare a chatului"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "ține caseta de filtrare la vedere. oprit: ctrl+f sau / o deschide, esc o închide"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "deschide caseta de filtrare a chatului"
   }
 }

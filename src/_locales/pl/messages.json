@@ -7644,7 +7644,7 @@
     "message": "znajdź wiadomość"
   },
   "mc_tour_find_d": {
-    "message": "wpisz słowo lub nazwę w polu na górze. zostaną tylko pasujące wiadomości"
+    "message": "naciśnij ctrl+f lub /, żeby otworzyć pole filtra. wpisz słowo lub nazwę, a zostaną tylko pasujące wiadomości"
   },
   "mc_tour_tabs_t": {
     "message": "więcej kanałów"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter dodaje lub przywraca · n zapisuje listę jako zestaw · x usuwa zestaw · esc wstecz"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "pokaż pole filtra czatu"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "trzymaj pole filtra na wierzchu. wyłączone: ctrl+f lub / otwiera je, esc zamyka"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "otwórz pole filtra czatu"
   }
 }

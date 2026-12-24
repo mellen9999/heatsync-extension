@@ -7644,7 +7644,7 @@
     "message": "メッセージを探す"
   },
   "mc_tour_find_d": {
-    "message": "上のボックスに言葉か名前を入力。合うメッセージだけが残ります"
+    "message": "ctrl+f か / を押すとフィルター欄が開きます。言葉か名前を入力すると、合うメッセージだけが残ります"
   },
   "mc_tour_tabs_t": {
     "message": "ほかのチャンネル"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter 追加または戻す · n このリストをセットとして保存 · x セットを削除 · esc 戻る"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "チャットのフィルター欄を表示"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "フィルター欄を出したままにします。オフのとき: ctrl+f か / で開き、esc で閉じます"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "チャットのフィルター欄を開く"
   }
 }

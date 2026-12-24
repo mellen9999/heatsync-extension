@@ -7644,7 +7644,7 @@
     "message": "busca un mensaje"
   },
   "mc_tour_find_d": {
-    "message": "escribe una palabra o un nombre en la caja de arriba. solo quedan los mensajes que coinciden"
+    "message": "pulsa ctrl+f o / para abrir la caja de filtro. escribe una palabra o un nombre y solo quedan los mensajes que coinciden"
   },
   "mc_tour_tabs_t": {
     "message": "más canales"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter añade o devuelve · n guarda esta lista como conjunto · x borra un conjunto · esc atrás"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "mostrar la caja de filtro del chat"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "mantén la caja de filtro a la vista. desactivado: ctrl+f o / la abre, esc la cierra"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "abrir la caja de filtro del chat"
   }
 }

@@ -7644,7 +7644,7 @@
     "message": "找一条消息"
   },
   "mc_tour_find_d": {
-    "message": "在顶部的框里输入一个词或名字。只留下匹配的消息"
+    "message": "按 ctrl+f 或 / 打开筛选框。输入一个词或名字，只留下匹配的消息"
   },
   "mc_tour_tabs_t": {
     "message": "更多频道"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter 添加或放回 · n 把这个列表存为套组 · x 删除套组 · esc 返回"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "显示聊天筛选框"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "让筛选框一直显示。关闭时：ctrl+f 或 / 打开，esc 关闭"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "打开聊天筛选框"
   }
 }

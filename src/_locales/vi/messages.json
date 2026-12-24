@@ -7644,7 +7644,7 @@
     "message": "tìm một tin nhắn"
   },
   "mc_tour_find_d": {
-    "message": "gõ một từ hoặc một tên vào ô ở trên cùng. chỉ tin nhắn khớp được giữ lại"
+    "message": "nhấn ctrl+f hoặc / để mở ô lọc. gõ một từ hoặc một tên, chỉ tin nhắn khớp được giữ lại"
   },
   "mc_tour_tabs_t": {
     "message": "nhiều kênh hơn"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter thêm hoặc đặt lại · n giữ danh sách này làm bộ · x xóa một bộ · esc quay lại"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "hiện ô lọc chat"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "giữ ô lọc luôn hiện. tắt: ctrl+f hoặc / mở ô, esc đóng ô"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "mở ô lọc chat"
   }
 }

@@ -1385,6 +1385,7 @@ mc_set_h_category	cf2f4271	28ec09dd
 mc_set_h_chat	a24bf9ab	fd578844
 mc_set_h_close_clear	71be6977	5ff031be
 mc_set_h_commands	b690add3	3c060e24
+mc_set_h_filter_chat	f76e8607	4f81438d
 mc_set_h_first_last	45783c0c	fd877632
 mc_set_h_fold	5e4c5c21	4f3472e7
 mc_set_h_full_list	724719d7	7d2a57d5
@@ -1476,6 +1477,8 @@ mc_settings_channel_volume	b1d0fdb9	f86cc706
 mc_settings_channel_volume_default	e7df58e3	940b49ac
 mc_settings_channel_volume_default_desc	15882953	99c68055
 mc_settings_channel_volume_desc	da92fd56	a830a0cc
+mc_settings_chat_filter_bar	fed63036	16d05f14
+mc_settings_chat_filter_bar_desc	561aaf5b	88010eea
 mc_settings_chat_position	1d8796da	e02dd633
 mc_settings_chat_position_desc	00302e40	732ad308
 mc_settings_checkin	b7f62f3b	339cf2b4
@@ -1864,7 +1867,7 @@ mc_tour_cmd_d	e912fccd	5128d5e1
 mc_tour_cmd_t	c6355a93	8faf2616
 mc_tour_done	90a193ca	056fea06
 mc_tour_done_tip	c30921ce	ff7b93e1
-mc_tour_find_d	9a6a4c19	a9852909
+mc_tour_find_d	92aa6a01	e687510d
 mc_tour_find_t	3d76d986	9489c3a5
 mc_tour_font_size_tip	c93f41b7	c744691e
 mc_tour_hide_d	8e1e4541	0608f54a

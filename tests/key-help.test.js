@@ -56,12 +56,13 @@ function sections(html) {
 const section = (html, title) => sections(html).find((s) => s[0] === title)?.[1]
 
 describe('the help pane', () => {
-  test('a "chat" section names alt 1-9, alt [ ], alt r and alt l', () => {
+  test('a "chat" section names alt 1-9, alt [ ], alt r, alt l and ctrl f /', () => {
     expect(section(api.render(), 'chat')).toEqual([
       ['alt 1-9', 'go to that tab'],
       ['alt [ ]', 'previous / next tab'],
       ['alt r', 'row mode'],
       ['alt l', 'jump to the read line'],
+      ['ctrl f /', 'open the chat filter box'],
       ['alt t', 'send to the next channel of this tab (in the composer)'],
       ['alt shift 1-6', 'switch that channel on or off as a send target (in the composer)'],
       ['? ctrl / f1', 'this help'],
@@ -147,6 +148,7 @@ describe('in every language', () => {
     'mc_set_h_tab_cycle',
     'mc_set_h_rows',
     'mc_set_h_readline',
+    'mc_set_h_filter_chat',
     'mc_set_h_row_menu',
     'mc_set_h_row_mention',
     'mc_set_h_row_reply',

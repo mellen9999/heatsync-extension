@@ -2235,6 +2235,7 @@ function createOverlay() {
     searchInput.addEventListener(
       'input',
       () => {
+        syncSearchBar() // a query set from outside (a row menu's "filter to") brings the box up
         // Live/channel tabs: instant local buffer filter — no server call, no spinner.
         if (isLiveSearchTab(currentTab)) {
           if (_searchTimer) {
@@ -2289,6 +2290,9 @@ function createOverlay() {
       },
       { signal: mcSignal },
     )
+
+    // leaving the box with nothing typed puts it away (search-bar.js)
+    searchInput.addEventListener('blur', () => searchBarLeft(), { signal: mcSignal })
 
     // Clear search state when input is cleared via keyboard
     searchInput.addEventListener(
@@ -2433,17 +2437,10 @@ initTypeToFocus(mcSignal)
 // people used to live alongside these and fired off whatever row the mouse
 // happened to rest on — see the note at the bottom of mod-toolbar.js.
 
-// '/' focuses the live-tab chat filter (vim-style) — only when the filter
-// bar is actually showing.
+// '/' opens the chat filter box and focuses it (vim-style): the box is hidden until asked for
+// (search-bar.js), so this is its way in as much as a way to the cursor. False on a tab with no box.
 function focusLiveSearch() {
-  if (!isLiveSearchTab(currentTab)) return false
-  const bar = document.getElementById('hs-mc-search-bar')
-  if (!bar?.classList.contains('visible')) return false
-  const input = document.getElementById('hs-mc-search-input')
-  if (!input) return false
-  input.focus()
-  input.select()
-  return true
+  return openSearchBar()
 }
 
 // n / N — vim-style cycling through the live-tab search filter's matches.
@@ -2521,6 +2518,7 @@ document.addEventListener(
   { signal: mcSignal },
 )
 initSearchWalkKeys(mcSignal, cycleLiveSearch)
+initFindKey(mcSignal)
 // ? / ctrl+/ / f1: the key help. Inside settings the pane owns a bare ? (it toggles back).
 initKeyHelpKeys(mcSignal, (key) => {
   if (currentTab === 'settings' && (key === '?' || _settingsSubtab === 'help')) return false

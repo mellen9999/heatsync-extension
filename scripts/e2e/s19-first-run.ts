@@ -4,7 +4,8 @@
  *   1 the welcome page that opens by itself on install: "installed!", one line, one close button
  *     that closes the tab; no raw translation keys, no links, the page writes nothing it shouldn't
  *   2 the first stream on each site: the panel mounts, the tour shows on the FIRST site only,
- *     every card sits fully on screen with its arrow on a real, visible target, the tour is
+ *     every card sits fully on screen with its arrow on a real, visible target (the find card
+ *     teaches ctrl+f and / and has none: the filter box is hidden until asked for), the tour is
  *     once per device (seen flag in storage; not back after a reload or on the other sites)
  *   3 the signed-out tabs: feed, discover, saved draw something (rows or an explicit state,
  *     never a blank pane or a spinner left up), no broken pictures, a post opens its thread and
@@ -46,6 +47,8 @@ const L = (k: string): string => MSG[k]?.message ?? k
 // the cards in order (multichat/tour.js TOUR_STEPS); the two that hold switches have no line and no arrow
 const TOUR_IDS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
 const ROW_CARDS = new Set(['look', 'switches'])
+// the filter box is hidden until ctrl+f or / (setting chatFilterBar): its card teaches the key and points at nothing
+const KEY_CARDS = new Set(['find'])
 // tabs that are not a chat: whatever else is visible is the stream's own tab
 const NOT_CHAT = new Set(['feed', 'discover', 'whispers', 'mentions', 'pinned', 'modlog', 'add', 'settings', 'popout', 'collapse', 'actions', 'subscribe'])
 
@@ -230,7 +233,7 @@ export async function s19FirstRun() {
       // the arrow is drawn by an observer a frame or two after the card
       const c: any = await until(async () => {
         const s: any = await card(p1)
-        return s && (ROW_CARDS.has(id) || s.arrow) ? s : null
+        return s && (ROW_CARDS.has(id) || KEY_CARDS.has(id) || s.arrow) ? s : null
       }, 4000, 200) || (await card(p1))
       if (!c) {
         bad(`tour card ${i + 1}/${TOUR_IDS.length} (${id}) vanished`, await tourState(p1))
@@ -240,7 +243,11 @@ export async function s19FirstRun() {
       if (c.idx !== i) bad(`${where}: expected card ${i + 1}`, c.num)
       if (!c.cardIn) bad(`${where}: the card is not fully on screen`, { card: c.cardRect, viewport: c.viewport })
       if (RAW_KEY.test(c.text) || !c.title.trim() || (!ROW_CARDS.has(id) && !c.line.trim())) bad(`${where}: card text is raw or empty`, c.text)
-      if (!ROW_CARDS.has(id)) {
+      if (KEY_CARDS.has(id)) {
+        if (!/ctrl\+f/.test(c.line) || !c.line.includes('/')) bad(`${where}: the find card does not teach the keys`, c.line)
+        else if (c.arrow) bad(`${where}: the filter box is hidden by default, yet the card points an arrow`, c.arrow)
+        else ok(`${where}: card on screen, teaches ctrl+f and /, no arrow at a hidden box`, `${where}: the find card does not teach the keys`)
+      } else if (!ROW_CARDS.has(id)) {
         if (!c.target) bad(`${where}: the thing it points at is not on screen`, { tgt: c.tgtRect })
         else if (!c.arrow) bad(`${where}: the target is there but no arrow is drawn`, { tgt: c.tgtRect, card: c.cardRect })
         else if (!c.arrow.in || c.arrow.onCard) bad(`${where}: the arrow is off screen or on top of the card`, { arrow: c.arrow, card: c.cardRect })

@@ -7644,7 +7644,7 @@
     "message": "etsi viesti"
   },
   "mc_tour_find_d": {
-    "message": "kirjoita sana tai nimi ylhäällä olevaan kenttään. vain osuvat viestit jäävät näkyviin"
+    "message": "avaa suodatuskenttä painamalla ctrl+f tai /. kirjoita sana tai nimi, niin vain osuvat viestit jäävät näkyviin"
   },
   "mc_tour_tabs_t": {
     "message": "lisää kanavia"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter lisää tai palauttaa · n tallentaa listan sarjaksi · x poistaa sarjan · esc takaisin"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "näytä chatin suodatuskenttä"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "pidä suodatuskenttä näkyvissä. pois: ctrl+f tai / avaa sen, esc sulkee sen"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "avaa chatin suodatuskenttä"
   }
 }

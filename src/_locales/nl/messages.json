@@ -7644,7 +7644,7 @@
     "message": "vind een bericht"
   },
   "mc_tour_find_d": {
-    "message": "typ een woord of een naam in het vak bovenaan. alleen berichten die passen blijven staan"
+    "message": "druk op ctrl+f of / om het filtervak te openen. typ een woord of een naam en alleen berichten die passen blijven staan"
   },
   "mc_tour_tabs_t": {
     "message": "meer kanalen"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter voegt toe of zet terug · n bewaart deze lijst als set · x verwijdert een set · esc terug"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "toon het filtervak van de chat"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "houd het filtervak zichtbaar. uit: ctrl+f of / opent het, esc sluit het"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "open het filtervak van de chat"
   }
 }

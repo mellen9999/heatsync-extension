@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
@@ -107,6 +107,19 @@ describe('tour: the switches are the real settings', () => {
     expect(body('hide')).toMatch(/hide/)
     expect(body('hide')).toMatch(/strip/)
     expect(body('hide')).toMatch(/back/)
+  })
+
+  test('the find card teaches the keys that open the filter box (it is hidden by default), in every language, and keeps its arrow for when it is showing', () => {
+    expect(EN.mc_tour_find_d.message).toContain('ctrl+f')
+    expect(EN.mc_tour_find_d.message).toContain('/')
+    expect(EN.mc_tour_find_d.message).not.toContain('at the top')
+    for (const l of readdirSync(join(ROOT, 'src', '_locales'))) {
+      const m = JSON.parse(read('src', '_locales', l, 'messages.json')).mc_tour_find_d.message
+      expect(m, l).toContain('ctrl+f')
+      expect(m, l).toContain('/')
+    }
+    // no arrow at a hidden box (display none has no size, tour-arrow.test.js); with the setting on or the box opened it points at it
+    expect(SRC).toContain("find: '#hs-mc-search-bar'")
   })
 
   test('each teaching card is one or two short lines', () => {

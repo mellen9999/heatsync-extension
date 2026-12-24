@@ -19,6 +19,7 @@
     "caseInsensitiveEmotes": {"type":"bool","scope":"sync","default":false},
     "channelVolumeDefault": {"type":"range","scope":"sync","default":0,"min":0,"max":1},
     "channelVolumeMemory": {"type":"bool","scope":"sync","default":true},
+    "chatFilterBar": {"type":"bool","scope":"sync","default":false},
     "chatFilterRules": {"type":"text","scope":"local-mirror","default":"[]","maxLen":524288},
     "chatPosition": {"type":"enum","scope":"sync","default":"right","options":["right","bottom","left","top","hidden"]},
     "chatPositionPrevious": {"type":"enum","scope":"sync","default":"right","options":["right","bottom","left","top"]},
@@ -133,7 +134,7 @@
     "a layout choice is per place: the extension sits inside another site's page and the website is its own page, so where chat sits, which side the tab bar is on and whether an empty input hides are chosen for each place (the website keeps chatTilePosition, chatTabbarSide and chatTileAutoHideInput per browser)": ["autoHideEmpty","chatPosition","tabPosition"],
     "the website has a different thing under a near name, per browser there: a url tooltip (linkTooltips) is not the extension's link card, and 19 per-service embed switches (embedsEnabled) are not one master switch": ["linkPreviewsEnabled","mediaEmbedsEnabled"],
     "the website folds it into showNamePaints (full, static, off): the same idea in another shape": ["animatePaints"],
-    "the extension's own overlay, tab, video, host-page and follow state; the website has no such setting": ["activeTab","anonChat","avatars","channelVolumeDefault","channelVolumeMemory","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hs_show_pronouns","liveChannel","scrollWheelVolume","startChatHidden","subsystems","ytChatOnNonLive","ytShowSuggestions"]
+    "the extension's own overlay, tab, video, host-page and follow state; the website has no such setting": ["activeTab","anonChat","avatars","channelVolumeDefault","channelVolumeMemory","chatFilterBar","chatPositionPrevious","crossFollowKick","crossFollowTwitch","hs_show_pronouns","liveChannel","scrollWheelVolume","startChatHidden","subsystems","ytChatOnNonLive","ytShowSuggestions"]
   },
   "siteOnly": {
     "same key on the site with another type or default (or kept per device there); the bridge does not carry it, so it must never be added without making both sides one shape first": ["hiddenTabs","showNamePaints"],

@@ -7644,7 +7644,7 @@
     "message": "cari mesej"
   },
   "mc_tour_find_d": {
-    "message": "taip satu perkataan atau nama dalam kotak di atas. hanya mesej yang sepadan kekal"
+    "message": "tekan ctrl+f atau / untuk membuka kotak tapis. taip satu perkataan atau nama dan hanya mesej yang sepadan kekal"
   },
   "mc_tour_tabs_t": {
     "message": "lebih banyak saluran"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter tambah atau pulihkan · n simpan senarai ini sebagai set · x padam set · esc kembali"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "tunjuk kotak tapis sembang"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "kekalkan kotak tapis kelihatan. mati: ctrl+f atau / membukanya, esc menutupnya"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "buka kotak tapis sembang"
   }
 }

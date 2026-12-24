@@ -496,9 +496,11 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     const f = await p.evaluate((q: string) => {
       const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg[data-msg-key]')] as HTMLElement[]
       const stray = rows.filter((r) => !(r.textContent || '').toLowerCase().includes(q))
-      return { n: rows.length, stray: stray.length, sample: stray.slice(0, 2).map((r) => `${r.className} | ${(r.textContent || '').trim().length} long`) }
+      return { box: !!document.getElementById('hs-mc-search-bar')?.classList.contains('visible'), n: rows.length, stray: stray.length, sample: stray.slice(0, 2).map((r) => `${r.className} | ${(r.textContent || '').trim().length} long`) }
     }, rowsBefore.q)
     searchSeen.stray = f.sample
+    // the box is hidden until asked for: the / above opened it, and a query keeps it up
+    if (!f.box) searchFails.push('the filter box is not showing while it holds a query')
     if (!f.n) searchFails.push(`the filter "${rowsBefore.q}" left no rows`)
     if (f.stray) searchFails.push(`${f.stray} of ${f.n} rows do not mention "${rowsBefore.q}"`)
     if (f.n >= rowsBefore.n) info(`${name}: the filter did not narrow the list (${rowsBefore.n} → ${f.n})`)
@@ -545,12 +547,14 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
         missing: keys.filter((k) => !have.has(k)).length,
         missingAt: keys.map((k, i) => (have.has(k) ? -1 : i)).filter((i) => i >= 0),
         input: (document.getElementById('hs-mc-search-input') as HTMLInputElement | null)?.value,
+        box: !!document.getElementById('hs-mc-search-bar')?.classList.contains('visible'),
         mark: !!document.querySelector('.hs-mc-search-current'),
         gap: m.scrollHeight - m.scrollTop - m.clientHeight,
         focus: document.activeElement?.id || '',
       }
     }, rowsBefore.keys)
     if (r.input) searchFails.push(`Escape left "${r.input}" in the filter`)
+    if (r.box) searchFails.push('the filter box stayed up after Escape (hidden by default)')
     if (r.mark) searchFails.push('the current-match mark stayed after Escape')
     if (r.focus === 'hs-mc-search-input') searchFails.push('the filter kept focus after Escape')
     if (r.n < rowsBefore.n * 0.9) {

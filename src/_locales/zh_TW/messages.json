@@ -7644,7 +7644,7 @@
     "message": "找一則訊息"
   },
   "mc_tour_find_d": {
-    "message": "在頂部的框裡輸入一個詞或名字。只留下符合的訊息"
+    "message": "按 ctrl+f 或 / 開啟篩選框。輸入一個詞或名字，只留下符合的訊息"
   },
   "mc_tour_tabs_t": {
     "message": "更多頻道"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter 加入或放回 · n 把這個清單存為套組 · x 刪除套組 · esc 返回"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "顯示聊天篩選框"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "讓篩選框一直顯示。關閉時：ctrl+f 或 / 開啟，esc 關閉"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "開啟聊天篩選框"
   }
 }

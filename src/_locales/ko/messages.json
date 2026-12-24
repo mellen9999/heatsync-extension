@@ -7644,7 +7644,7 @@
     "message": "메시지 찾기"
   },
   "mc_tour_find_d": {
-    "message": "맨 위 칸에 단어나 이름을 입력해요. 맞는 메시지만 남아요"
+    "message": "ctrl+f 또는 /를 누르면 필터 칸이 열려요. 단어나 이름을 입력하면 맞는 메시지만 남아요"
   },
   "mc_tour_tabs_t": {
     "message": "다른 채널"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter 추가 또는 되돌리기 · n 이 목록을 세트로 저장 · x 세트 삭제 · esc 뒤로"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "채팅 필터 칸 표시"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "필터 칸을 계속 보여줘요. 꺼짐: ctrl+f 또는 /로 열고 esc로 닫아요"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "채팅 필터 칸 열기"
   }
 }

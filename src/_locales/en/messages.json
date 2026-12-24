@@ -7675,7 +7675,7 @@
     "message": "find a message"
   },
   "mc_tour_find_d": {
-    "message": "type a word or a name in the box at the top. only matching messages stay"
+    "message": "press ctrl+f or / to open the filter box. type a word or a name, only matches stay"
   },
   "mc_tour_tabs_t": {
     "message": "more channels"
@@ -8979,5 +8979,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter add or put back · n keep this list as a set · x delete a set · esc back"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "show the chat filter box"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "keep the filter box showing. off: ctrl+f or / opens it, esc closes it"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "open the chat filter box"
   }
 }

@@ -7644,7 +7644,7 @@
     "message": "bir mesaj bul"
   },
   "mc_tour_find_d": {
-    "message": "en üstteki kutuya bir kelime veya isim yaz. sadece uyan mesajlar kalır"
+    "message": "filtre kutusunu açmak için ctrl+f veya / tuşuna bas. bir kelime veya isim yaz, sadece uyan mesajlar kalır"
   },
   "mc_tour_tabs_t": {
     "message": "daha fazla kanal"
@@ -8948,5 +8948,14 @@
   },
   "mc_yours_keys_sub": {
     "message": "enter ekler veya geri koyar · n listeyi set olarak saklar · x seti siler · esc geri"
+  },
+  "mc_settings_chat_filter_bar": {
+    "message": "sohbet filtre kutusunu göster"
+  },
+  "mc_settings_chat_filter_bar_desc": {
+    "message": "filtre kutusu hep görünsün. kapalıyken: ctrl+f veya / açar, esc kapatır"
+  },
+  "mc_set_h_filter_chat": {
+    "message": "sohbet filtre kutusunu aç"
   }
 }

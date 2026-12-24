@@ -1205,6 +1205,7 @@ const _SET_HELP_CHAT = [
   ['alt [ ]', 'mc_set_h_tab_cycle'],
   ['alt r', 'mc_set_h_rows'],
   ['alt l', 'mc_set_h_readline'],
+  ['ctrl f /', 'mc_set_h_filter_chat'],
   ['alt t', 'mc_set_h_send_next'],
   ['alt shift 1-6', 'mc_set_h_send_switch'],
   ['? ctrl / f1', 'mc_set_h_this_help'],

@@ -15,7 +15,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { launch, liveChannels, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPanel } from '../e2e/lib'
+import { launch, liveChannels, liveKickCalmer, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPanel } from '../e2e/lib'
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { blankChat, chatIsBlank } from './blank'
 import { plain } from './plain'
@@ -40,7 +40,9 @@ export async function target(host: Host): Promise<{ url: string } | { why: strin
       const v = await liveYtVideo()
       return v ? { url: `https://www.youtube.com/watch?v=${v.id}` } : { why: 'no live page from this address' }
     }
-    const [ch] = await liveChannels(host, 1)
+    // kick's busiest room starves its own page (the s25 known entry), so a click there times out
+    // and says nothing about the extension: the canary reads a busy room past the busiest, as the legs do
+    const [ch] = host === 'kick' ? await liveKickCalmer(1) : await liveChannels(host, 1)
     return { url: host === 'kick' ? `https://kick.com/${ch}` : `https://www.twitch.tv/${ch}` }
   } catch (e) {
     return { why: `no live page found (${plain(e, 80)})` }

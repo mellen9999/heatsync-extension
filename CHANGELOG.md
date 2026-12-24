@@ -9,7 +9,7 @@
 
 ### fixed
 - **the follows feed never fills with hot posts**: an empty one says nobody you follow has posted yet, and signed out it shows the follows kept on this device with log in and import offered.
-- **sync twitch follows works signed out**: it reads the whole list, falls back to an open twitch tab when twitch refuses, and says the real reason when it can't.
+- **sync twitch follows works signed out**: it reads the whole list, falls back to an open twitch tab when twitch refuses, and says the real reason when it can't, such as reload your twitch tab or open twitch.tv in a tab.
 - **a lapsed login on the follows feed says log in**, not that nobody you follow has posted.
 - **a whisper never draws some open channel's emote**: a plain "hey" stays text.
 - **tab on ":3" in the whispers tab stays ":3"**, never "<3".

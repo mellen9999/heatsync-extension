@@ -1902,22 +1902,31 @@ async function handleMessage(message, sender, sendResponse) {
       try {
         const token = message.auth ? authToken || (await getAuthCookie()) : null
         let { resp, data } = await doFetch(token)
+        // The follows filter answers a missing or refused login with a 200 and an error line (see
+        // authRequiredAnswer). It is a 401 said softly: it takes the 401 paths below, and the page is told 401.
+        let softAuth = authRequiredAnswer(resp, data)
         // Self-heal: a 401 with auth may be a retired copy of the token
         // (see tokenAfterRejection) — retry once under the live cookie.
-        if (message.auth && resp.status === 401) {
+        if (message.auth && (resp.status === 401 || softAuth)) {
           const live = await tokenAfterRejection(token)
-          if (live) ({ resp, data } = await doFetch(live))
+          if (live) {
+            ;({ resp, data } = await doFetch(live))
+            softAuth = authRequiredAnswer(resp, data)
+          }
         }
         // Still 401 after the cookie retry: the login is lapsed or stale. A GET
         // is a read the public can make, so ask once more with no
         // Authorization header and let the page see the public answer. A write
         // is never retried anonymously — it needs the account and says so.
-        if (message.auth && resp.status === 401 && reqMethod === 'GET') ({ resp, data } = await doFetch(null))
-        if (!resp.ok) {
+        if (message.auth && (resp.status === 401 || softAuth) && reqMethod === 'GET') {
+          ;({ resp, data } = await doFetch(null))
+          softAuth = authRequiredAnswer(resp, data)
+        }
+        if (!resp.ok || softAuth) {
           // resetIn: a post with no account that came too fast says how long to wait
           sendResponse({
             ok: false,
-            status: resp.status,
+            status: softAuth ? 401 : resp.status,
             error: data?.error || `${resp.status}`,
             code: data?.code,
             resetIn: data?.resetIn,

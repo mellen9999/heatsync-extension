@@ -110,8 +110,9 @@ test('every connect reads the cookie fresh, and the cookie is read in exactly tw
   // getAuthCookie and tokenAfterRejection — the api_fetch / api_upload copies are gone
   const reads = SRC.match(/browser\.cookies\.get\(\{ url: 'https:\/\/heatsync\.org', name: 'auth' \}\)/g) || []
   expect(reads).toHaveLength(2)
-  expect(SRC).toContain(
-    'const live = await tokenAfterRejection(token)\n          if (live) ({ resp, data } = await doFetch(live))',
+  // api_fetch retries under the live cookie too (also when the 401 came as the follows filter's soft 200)
+  expect(SRC).toMatch(
+    /const live = await tokenAfterRejection\(token\)\n\s+if \(live\) \{\n\s+;\(\{ resp, data \} = await doFetch\(live\)\)/,
   )
   expect(SRC).toContain(
     'const live = await tokenAfterRejection(token)\n          if (live) ({ resp, data } = await doUpload(live))',

@@ -763,6 +763,15 @@ async function tokenAfterRejection(rejected) {
   }
 }
 
+// The messages route answers the follows / followed-tags filter with no valid login as a 200 carrying
+// { messages: [], error: 'Authentication required for following filter' } instead of a 401 (a server quirk the
+// site should fix). Matched narrowly, on exactly that line and a 200, so no other body is ever read as a lapsed
+// login. true = this answer is a refused login.
+const AUTH_REQUIRED_FILTER = /^Authentication required for (following|followed tags) filter$/
+function authRequiredAnswer(resp, data) {
+  return resp?.status === 200 && typeof data?.error === 'string' && AUTH_REQUIRED_FILTER.test(data.error)
+}
+
 async function retrieveToken() {
   const data = await browser.storage.local.get(['auth_token_encrypted', 'auth_token', 'encryption_salt'])
   const blob = data.auth_token_encrypted

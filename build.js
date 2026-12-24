@@ -1150,7 +1150,7 @@ const MULTICHAT_MODULES = [
   'follow-event-hide.js',
   'plus-notice.js',
   'follow-events.js',
-  'account-rows-ui.js',
+  'push-test-ui.js',
   'settings-ui.js',
   'user-commands-ui.js',
   'follow-events-ui.js',

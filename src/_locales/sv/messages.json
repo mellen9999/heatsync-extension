@@ -8515,30 +8515,6 @@
   "lib_sec_privacy": {
     "message": "integritet"
   },
-  "mc_set_priv_public": {
-    "message": "offentlig identitet över plattformar"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "låt vem som helst se att dina twitch-, kick- och youtube-konton är länkade — alla namn på din profil plus din sammanslagna chatthistorik. av = bara du (och personalen) ser länken; varje plattformsidentitet förblir offentlig för sig"
-  },
-  "mc_set_priv_stats": {
-    "message": "dölj chat wrapped-statistik"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "dölj din offentliga statistiksida för chatthistorik (första meddelande, antal meddelanden, aktiva timmar) för alla dina länkade plattformsidentiteter. på = statistiksidan ger 404 för alla, även dig"
-  },
-  "mc_set_priv_logs": {
-    "message": "dölj mina meddelanden i offentliga chattloggar"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "dina meddelanden försvinner från heatsync.org/search/logs, loggsök och topplistor för alla länkade plattformsidentiteter, och arkiveras inte längre. går att ångra — befintliga rader döljs, de raderas inte"
-  },
-  "mc_set_priv_delist": {
-    "message": "ta bort min kanals chattloggar från listor"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "för streamers: tar bort din kanals offentliga loggsidor, topplista, moments, sökträffar och sitemap-poster, och slutar arkivera din chatt. gäller varje kanal ditt länkade twitch/kick/youtube-konto äger. går att ångra"
-  },
   "mc_ownname_cell": {
     "message": "ditt namn"
   },
@@ -8550,18 +8526,6 @@
   },
   "mc_ownname_timeout": {
     "message": "kunde inte kolla senaste dygnet. nya rader dyker ändå upp här"
-  },
-  "mc_set_priv_ownname": {
-    "message": "behåll rader som nämner mitt namn"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync läser chatten den redan bevakar efter ditt namn på twitch, kick och youtube och behåller de raderna åt dig, upp till 500 och 30 dagar, för att visa när du kommer tillbaka. av stoppar det och raderar det som sparats"
-  },
-  "mc_set_priv_login": {
-    "message": "integritetsreglagen kräver ett heatsync-konto: logga in på heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "dina integritetsinställningar kunde inte laddas — ladda om för att försöka igen"
   },
   "mc_set_push_test": {
     "message": "skicka en testavisering"
@@ -8625,6 +8589,9 @@
   },
   "mc_set_door_account": {
     "message": "exportera dina data eller radera ditt konto på heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "sekretessreglagen finns på heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "hetaste live"

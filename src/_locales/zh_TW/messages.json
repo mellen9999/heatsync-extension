@@ -8515,30 +8515,6 @@
   "lib_sec_privacy": {
     "message": "隱私"
   },
-  "mc_set_priv_public": {
-    "message": "公開跨平台身分"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "讓任何人看到你的 twitch、kick 和 youtube 帳號已連結——個人檔案會顯示所有帳號名稱，以及合併後的聊天紀錄。off = 只有你（和工作人員）看得到連結；各平台身分仍各自公開"
-  },
-  "mc_set_priv_stats": {
-    "message": "隱藏聊天年度回顧"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "對你所有已連結的平台身分，隱藏公開的聊天紀錄統計頁（第一則訊息、訊息數、活躍時段）。on = 統計頁對所有人（包含你）都是 404"
-  },
-  "mc_set_priv_logs": {
-    "message": "從公開聊天紀錄隱藏我的訊息"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "你在所有已連結平台身分的訊息，會從 heatsync.org/search/logs 頁面、紀錄搜尋和排行榜消失，也不再被封存。可還原——既有訊息只是隱藏，沒有刪除"
-  },
-  "mc_set_priv_delist": {
-    "message": "下架我頻道的聊天紀錄"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "給實況主：移除你頻道的公開紀錄頁、排行榜、精彩時刻、搜尋結果和 sitemap 項目，並停止封存你的聊天。適用於你所連結的 twitch/kick/youtube 帳號擁有的每個頻道。可還原"
-  },
   "mc_ownname_cell": {
     "message": "你的名字"
   },
@@ -8550,18 +8526,6 @@
   },
   "mc_ownname_timeout": {
     "message": "沒能檢查過去一天。新訊息仍會顯示在這裡"
-  },
-  "mc_set_priv_ownname": {
-    "message": "保留提到我名字的行"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync 會在它本來就在看的聊天裡，依你的名字在 twitch、kick 和 youtube 上尋找，並幫你保留這些行，最多 500 條、30 天，等你回來時顯示。關閉後會停止並刪除已保留的內容"
-  },
-  "mc_set_priv_login": {
-    "message": "隱私開關需要 heatsync 帳號：請到 heatsync.org 登入"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "無法載入你的隱私設定 — 請重新整理再試一次"
   },
   "mc_set_push_test": {
     "message": "傳送測試通知"
@@ -8625,6 +8589,9 @@
   },
   "mc_set_door_account": {
     "message": "在 heatsync.org 匯出你的資料或刪除你的帳號"
+  },
+  "mc_set_door_privacy": {
+    "message": "隱私開關在 heatsync.org：settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "最熱直播"

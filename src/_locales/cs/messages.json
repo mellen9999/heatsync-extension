@@ -8529,30 +8529,6 @@
   "lib_sec_privacy": {
     "message": "soukromí"
   },
-  "mc_set_priv_public": {
-    "message": "veřejná propojená identita"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "nechá kohokoli vidět, že tvoje účty twitch, kick a youtube jsou propojené — všechny nicky na profilu i sloučená historie chatu. off = vidíš to jen ty (a staff); každá platformní identita zůstává veřejná sama o sobě"
-  },
-  "mc_set_priv_stats": {
-    "message": "skrýt chat wrapped statistiky"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "skryje veřejnou stránku statistik historie chatu (první zpráva, počty zpráv, aktivní hodiny) pro všechny tvoje propojené identity. on = stránka vrací 404 všem, i tobě"
-  },
-  "mc_set_priv_logs": {
-    "message": "skrýt moje zprávy z veřejných logů chatu"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "tvoje zprávy zmizí ze stránek heatsync.org/search/logs, z hledání v logách i z žebříčků u všech propojených identit a přestanou se archivovat. vratné — stávající řádky se skryjí, nesmažou"
-  },
-  "mc_set_priv_delist": {
-    "message": "vyřadit logy chatu mého kanálu"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "pro streamery: odstraní veřejné stránky logů kanálu, žebříček, momenty, výsledky hledání i záznamy v sitemapě a přestane archivovat tvůj chat. platí pro každý kanál, který vlastní tvůj propojený účet twitch/kick/youtube. vratné"
-  },
   "mc_ownname_cell": {
     "message": "tvé jméno"
   },
@@ -8564,18 +8540,6 @@
   },
   "mc_ownname_timeout": {
     "message": "poslední den se nepodařilo zkontrolovat. nové řádky se tu přesto objeví"
-  },
-  "mc_set_priv_ownname": {
-    "message": "ponech řádky s mým jménem"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync čte chat, který už sleduje, kvůli tvému jménu na twitch, kick a youtube a ty řádky ti uchová, až 500 a 30 dní, aby ti je ukázal, až se vrátíš. vypnutím to přestane a smaže se, co bylo uloženo"
-  },
-  "mc_set_priv_login": {
-    "message": "přepínače soukromí potřebují účet heatsync: přihlas se na heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "nastavení soukromí se nepodařilo načíst — obnov stránku a zkus to znovu"
   },
   "mc_set_push_test": {
     "message": "poslat zkušební oznámení"
@@ -8639,6 +8603,9 @@
   },
   "mc_set_door_account": {
     "message": "exportuj svá data nebo smaž svůj účet na heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "přepínače soukromí jsou na heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "nejžhavější živě"

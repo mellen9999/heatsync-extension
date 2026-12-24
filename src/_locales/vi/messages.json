@@ -8515,30 +8515,6 @@
   "lib_sec_privacy": {
     "message": "riêng tư"
   },
-  "mc_set_priv_public": {
-    "message": "danh tính liên nền tảng công khai"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "cho mọi người thấy tài khoản twitch, kick và youtube của bạn được liên kết — mọi handle trên hồ sơ cùng lịch sử chat gộp. off = chỉ bạn (và staff) thấy liên kết; mỗi danh tính nền tảng vẫn công khai riêng"
-  },
-  "mc_set_priv_stats": {
-    "message": "ẩn thống kê chat wrapped"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "ẩn trang thống kê lịch sử chat công khai (tin đầu tiên, số tin nhắn, giờ hoạt động) của mọi danh tính nền tảng bạn đã liên kết. on = trang thống kê trả 404 cho tất cả mọi người, kể cả bạn"
-  },
-  "mc_set_priv_logs": {
-    "message": "ẩn tin nhắn của tôi khỏi log chat công khai"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "tin nhắn của bạn biến khỏi các trang heatsync.org/search/logs, tìm kiếm log và bảng xếp hạng cho mọi danh tính nền tảng đã liên kết, và không còn được lưu trữ. đảo ngược được — các dòng cũ chỉ bị ẩn, không bị xoá"
-  },
-  "mc_set_priv_delist": {
-    "message": "gỡ log chat kênh của tôi"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "dành cho streamer: gỡ các trang log công khai, bảng xếp hạng, moment, kết quả tìm kiếm và mục sitemap của kênh bạn, và ngừng lưu trữ chat của bạn. áp dụng cho mọi kênh mà tài khoản twitch/kick/youtube đã liên kết của bạn sở hữu. đảo ngược được"
-  },
   "mc_ownname_cell": {
     "message": "tên bạn"
   },
@@ -8550,18 +8526,6 @@
   },
   "mc_ownname_timeout": {
     "message": "không kiểm tra được một ngày qua. dòng mới vẫn sẽ hiện ở đây"
-  },
-  "mc_set_priv_ownname": {
-    "message": "giữ các dòng nhắc tên mình"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync đọc khung chat nó vốn đang theo dõi để tìm tên bạn trên twitch, kick và youtube, rồi giữ các dòng đó cho bạn, tối đa 500 dòng và 30 ngày, để hiện khi bạn quay lại. tắt thì nó dừng và xóa phần đã giữ"
-  },
-  "mc_set_priv_login": {
-    "message": "các công tắc quyền riêng tư cần tài khoản heatsync: đăng nhập tại heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "không tải được cài đặt quyền riêng tư — tải lại để thử lần nữa"
   },
   "mc_set_push_test": {
     "message": "gửi thông báo thử"
@@ -8625,6 +8589,9 @@
   },
   "mc_set_door_account": {
     "message": "xuất dữ liệu của bạn hoặc xóa tài khoản trên heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "công tắc quyền riêng tư nằm ở heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "nóng nhất đang phát trực tiếp"

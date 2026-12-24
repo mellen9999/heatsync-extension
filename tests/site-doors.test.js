@@ -18,12 +18,12 @@ function rig(strings = {}) {
   const b = UI.indexOf('\n}\n', UI.indexOf('function _siteDoorRows(')) + 3
   const escapeHtml = (s) =>
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-  const scope = { t: (k) => strings[k] ?? k, escapeHtml }
+  const scope = { t: (k) => strings[k] ?? k, escapeHtml, hsAuthToken: false }
   return new Function('scope', `with (scope) { ${UI.slice(a, b)}\nreturn { _SITE_DOORS, _siteDoorRows } }`)(scope)
 }
 
 describe('the rows', () => {
-  test('two plain lines, each a link to a fixed page of the site: new tab, no opener', () => {
+  test('plain lines (the privacy one only signed in), each a link to a fixed page of the site: new tab, no opener', () => {
     const r = rig({ mc_set_door_erase: 'erase line', mc_set_door_account: 'account line' })
     const rows = r._siteDoorRows()
     expect(rows.length).toBe(2)
@@ -32,11 +32,11 @@ describe('the rows', () => {
     expect(rows[0].html).toContain('erase line')
     expect(rows[1].html).toContain('account line')
     expect(rows.map((x) => x.html.match(/<a /g)?.length)).toEqual([1, 1])
-    expect(r._SITE_DOORS.map((d) => d.id)).toEqual(['door_erase', 'door_account'])
+    expect(r._SITE_DOORS.map((d) => d.id)).toEqual(['door_privacy', 'door_erase', 'door_account'])
   })
 
   test('the urls are https, on the site, and never built from data', () => {
-    for (const d of rig()._SITE_DOORS) expect(d.url).toMatch(/^https:\/\/heatsync\.org\/[a-z]+$/)
+    for (const d of rig()._SITE_DOORS) expect(d.url).toMatch(/^https:\/\/heatsync\.org\/[a-z]+(\/[a-z]+)?$/)
   })
 
   test('a locale string is data: its text is escaped', () => {

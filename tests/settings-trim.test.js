@@ -96,7 +96,6 @@ describe('merged rows', () => {
       't',
       'escapeHtml',
       'settingShowsOnHost',
-      'acctNoteRows',
       'warn',
     ]
     const make = new Function(
@@ -125,7 +124,6 @@ describe('merged rows', () => {
       (k) => k,
       (s) => String(s),
       () => true,
-      () => null,
       () => {},
     )
     // what the panel does for each entry: no row at all for a noRow one, else its rows

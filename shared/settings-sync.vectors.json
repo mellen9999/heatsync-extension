@@ -78,7 +78,7 @@
     "ytShowSuggestions": {"type":"bool","scope":"sync","default":false},
     "zebra": {"type":"bool","scope":"sync","default":false}
   },
-  "local": ["hs_acct_loaded","hs_auto_claim_points","hs_checkin","hs_community_mute_threshold","hs_community_mutes","hs_delist_channel_logs","hs_dim_timeouts","hs_emoji_size","hs_emote_size","hs_ext_images","hs_golive_mode","hs_hide_chat_logs","hs_hide_chatter_stats","hs_mod_toolbar_buttons","hs_notifications","hs_own_name_alerts","hs_page_bg","hs_public_cross_platform","hs_push_dms","hs_push_live","hs_push_mentions","hs_push_on","hs_push_streamer","hs_push_test","hs_read_line","hs_readable_names","hs_remember_sent","hs_share_emotes","hs_sr_announce","hs_streamer_mode","hs_streamer_sounds","hs_ui_locale","hs_user_commands","viewer_show_drug","viewer_show_gore","viewer_show_hate","viewer_show_sexual"],
+  "local": ["hs_auto_claim_points","hs_checkin","hs_community_mute_threshold","hs_community_mutes","hs_dim_timeouts","hs_emoji_size","hs_emote_size","hs_ext_images","hs_golive_mode","hs_mod_toolbar_buttons","hs_notifications","hs_page_bg","hs_push_dms","hs_push_live","hs_push_mentions","hs_push_on","hs_push_streamer","hs_push_test","hs_read_line","hs_readable_names","hs_remember_sent","hs_share_emotes","hs_sr_announce","hs_streamer_mode","hs_streamer_sounds","hs_ui_locale","hs_user_commands","viewer_show_drug","viewer_show_gore","viewer_show_hate","viewer_show_sexual"],
   "retired": ["automodAllCaps","automodRegex","bigEmoteLines","bttvBadges","channelVolumeKick","channelVolumeTwitch","channelVolumeYouTube","chatterinoBadges","compactChatInput","crashTelemetry","crossFollowTwitchNotify","customPresets","debugLogging","emoteProviderPriority","emoteSpaceAfter","emoteWysiwyg","ffzBadges","flame","hideChatHeader","highlightMentions","keywordHighlights","lineHeight","messageDensity","nativeVisible","partialLinksEnabled","rightClickBlockMode","showCosmetics","ytFeedShelves"],
   "deviceLocal": ["platformFilters"],
   "largeKeys": ["chatFilterRules"],
@@ -140,7 +140,7 @@
     "the website's own pages, nav and live-grid state": ["liveGridSort","navTabOrder","navTabsHidden"],
     "the per-tab platform strip: the website keeps it on the account under its own tab ids, the extension keeps its own per browser under its own (the server refuses it from the extension, deviceLocal); the two sets of ids never match, so it is not shared": ["platformFilters"],
     "the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state": ["emoteFavorites"],
-    "account privacy switches the server holds; the extension reads them from the account into copies kept on the device (hs_*) and never syncs one of its own": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","ownNameAlerts","public_cross_platform"],
+    "account privacy switches the server holds; the extension keeps no copy of them and only opens the site page for them": ["delist_channel_logs","hide_chat_logs","hide_chatter_stats","ownNameAlerts","public_cross_platform"],
     "follow event filters the server applies before a line is sent (shared/follow-event-filters.ts): which followed channels and games show lines; every client obeys without reading them": ["followEventChannels","followEventGames"]
   }
 }

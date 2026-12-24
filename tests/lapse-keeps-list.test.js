@@ -41,7 +41,7 @@ function removal(cause) {
      const log = () => {}, pushSignedOut = noop, pingIgnoresSignedOut = () => {}, accountCacheKeys = () => []
      const broadcastToTabs = (m) => state.told.push(m), storeToken = noop, fetchEmoteInventory = noop, fetchBlockedEmotes = noop
      const fetchFollowedUsers = noop, fetchUserInfo = noop, fetchViewerSettings = noop, connectWebSocket = noop
-     const confirmPushIfOn = noop, refreshGoLive = noop, accountPrefsRefresh = noop
+     const confirmPushIfOn = noop, refreshGoLive = noop
      const elRebuild = async (a) => { state.rebuilt.push(a) }
      ${LISTENER}
      return () => emoteInventory`,

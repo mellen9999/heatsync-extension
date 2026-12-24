@@ -1,4 +1,4 @@
-// The panel keeps copies of the account's values (privacy switches, push kinds, the "loaded" note). They went on
+// The panel keeps copies of the account's values (the push kinds). They went on
 // outliving a sign-out, so the next account saw the last one's as its own until its own answer landed (or for good
 // when that answer failed). The real cookie listener runs here against a stub browser; the key list is read from the
 // real tables, so a new switch is forgotten by nobody.
@@ -12,8 +12,8 @@ const LISTENER = SRC.slice(a, b)
 const tables = (() => {
   const from = SRC.indexOf('const PUSH_PREF_CACHE')
   const to = SRC.indexOf('async function pushPrefSet')
-  const from2 = SRC.indexOf('const ACCOUNT_PREF_CACHE')
-  const to2 = SRC.indexOf('async function accountPrefSet')
+  const from2 = SRC.indexOf('const accountCacheKeys')
+  const to2 = SRC.indexOf('async function goLiveSetMode')
   return `${SRC.slice(from, to)}\n${SRC.slice(from2, to2)}`
 })()
 
@@ -51,7 +51,6 @@ function run(change) {
      const broadcastToTabs = () => {}, storeToken = noop, fetchEmoteInventory = noop, fetchBlockedEmotes = noop
      const fetchFollowedUsers = noop, fetchUserInfo = noop, fetchViewerSettings = noop, connectWebSocket = noop
      const confirmPushIfOn = noop, refreshGoLive = noop
-     const accountPrefsRefresh = async () => { events.push(['refresh']) }
      ${tables}
      ${LISTENER}`,
   )(browser, events, noop)
@@ -60,34 +59,21 @@ function run(change) {
 }
 
 describe("an account's cached values", () => {
-  test('a sign-out removes the loaded note, the five privacy caches and the four push kinds', async () => {
+  test('a sign-out removes the four push kinds', async () => {
     const events = await run({
       removed: true,
       cause: 'explicit',
       cookie: { name: 'auth', domain: 'heatsync.org', value: '' },
     })
     const removed = events.find((e) => e[0] === 'remove')[1]
-    for (const k of [
-      'hs_acct_loaded',
-      'hs_public_cross_platform',
-      'hs_hide_chatter_stats',
-      'hs_hide_chat_logs',
-      'hs_delist_channel_logs',
-      'hs_own_name_alerts',
-      'hs_push_mentions',
-      'hs_push_dms',
-      'hs_push_live',
-      'hs_push_streamer',
-    ])
+    for (const k of ['hs_push_mentions', 'hs_push_dms', 'hs_push_live', 'hs_push_streamer'])
       expect(removed).toContain(k)
     expect(removed).toContain('user_info') // what it always removed
     expect(removed).not.toContain('hs_push_on') // a lapse keeps the push switch (pushSignedOut decides)
   })
-  test('a sign-in says "not loaded" before it asks for the account, never after', async () => {
+  test('a sign-in reads and caches no privacy values (they live on the site)', async () => {
     const events = await run({ removed: false, cookie: { name: 'auth', domain: 'heatsync.org', value: 'new' } })
-    const flag = events.findIndex((e) => e[0] === 'set' && e[1].hs_acct_loaded === false)
-    const refresh = events.findIndex((e) => e[0] === 'refresh')
-    expect(flag).toBeGreaterThanOrEqual(0)
-    expect(refresh).toBeGreaterThan(flag)
+    expect(events.filter((e) => e[0] === 'set')).toEqual([])
+    expect(events.find((e) => e[0] === 'refresh')).toBeUndefined()
   })
 })

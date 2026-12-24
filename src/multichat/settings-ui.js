@@ -271,8 +271,6 @@ function _mergedRowOf(id, def) {
 
 function _rowsForDef(def) {
   var rows = []
-  var note = acctNoteRows(def) // an account-only row, no account (or not read yet): the one line that says so
-  if (note) return note
   if (def.merged) return [_mergedRowOf(def.merged, def)]
   // Custom-rendered entries (e.g. filter rules editor) skip auto-row generation;
   // the one exception hand-renders its own row (sound-ui.js).
@@ -970,9 +968,18 @@ function _paintBuilderRow() {
 
 // "your data": erasing your chat lines, exporting your data and deleting the account are pages of the site, not
 // settings, so the privacy section says where they live in one plain line each and links there (the same row and
-// look as the paint builder's). The urls are fixed, never from data. /erase needs no account; the account page asks
-// for the sign-in itself.
+// look as the paint builder's), and so does the account's privacy switches. The urls are fixed, never from data.
+// /erase needs no account; the account page asks for the sign-in itself.
 const _SITE_DOORS = [
+  // the account's privacy switches (settings › safety › privacy) are the site's, not copied here: signed out there is
+  // no account to hold them, so this line is not drawn
+  {
+    id: 'door_privacy',
+    url: 'https://heatsync.org/settings/safety',
+    key: 'mc_set_door_privacy',
+    account: true,
+    hay: 'privacy safety public identity chatter stats chat logs delist channel own name',
+  },
   {
     id: 'door_erase',
     url: 'https://heatsync.org/erase',
@@ -987,17 +994,19 @@ const _SITE_DOORS = [
   },
 ]
 function _siteDoorRows() {
-  return _SITE_DOORS.map((d) => {
-    const line = t(d.key)
-    return {
-      id: d.id,
-      hay: `${line} ${d.hay} heatsync.org`.toLowerCase(),
-      html:
-        `<div class="hs-mc-setting-row hs-mc-paint-link" data-set-row="${d.id}">` +
-        `<a href="${d.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(line)} \u2197\uFE0E</a>` +
-        '</div>',
-    }
-  })
+  return _SITE_DOORS
+    .filter((d) => !d.account || hsAuthToken)
+    .map((d) => {
+      const line = t(d.key)
+      return {
+        id: d.id,
+        hay: `${line} ${d.hay} heatsync.org`.toLowerCase(),
+        html:
+          `<div class="hs-mc-setting-row hs-mc-paint-link" data-set-row="${d.id}">` +
+          `<a href="${d.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(line)} \u2197\uFE0E</a>` +
+          '</div>',
+      }
+    })
 }
 
 function _renderBackupGroup() {

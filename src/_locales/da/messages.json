@@ -8529,30 +8529,6 @@
   "lib_sec_privacy": {
     "message": "privatliv"
   },
-  "mc_set_priv_public": {
-    "message": "offentlig identitet på tværs af platforme"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "lad alle se, at dine twitch-, kick- og youtube-konti er koblet sammen — alle navne på din profil plus din samlede chathistorik. fra = kun du (og staff) ser koblingen; hver platformsidentitet forbliver offentlig for sig"
-  },
-  "mc_set_priv_stats": {
-    "message": "skjul chat wrapped-statistik"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "skjul din offentlige chathistorik-statistikside (første besked, antal beskeder, aktive timer) for alle dine koblede platformsidentiteter. til = statistiksiden giver 404 for alle, også dig"
-  },
-  "mc_set_priv_logs": {
-    "message": "skjul mine beskeder fra offentlige chatlogs"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "dine beskeder forsvinder fra heatsync.org/search/logs-sider, logsøgning og ranglister for alle koblede platformsidentiteter og arkiveres ikke længere. kan fortrydes — eksisterende linjer er skjult, ikke slettet"
-  },
-  "mc_set_priv_delist": {
-    "message": "fjern min kanals chatlogs fra listen"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "til streamere: fjerner din kanals offentlige logsider, rangliste, øjeblikke, søgehits og sitemap-poster og stopper arkivering af din chat. gælder alle kanaler, din koblede twitch/kick/youtube-konto ejer. kan fortrydes"
-  },
   "mc_ownname_cell": {
     "message": "dit navn"
   },
@@ -8564,18 +8540,6 @@
   },
   "mc_ownname_timeout": {
     "message": "kunne ikke tjekke det sidste døgn. nye linjer dukker stadig op her"
-  },
-  "mc_set_priv_ownname": {
-    "message": "behold linjer med mit navn"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync læser den chat, den allerede følger, efter dit navn på twitch, kick og youtube og beholder de linjer til dig, op til 500 og 30 dage, så du kan se dem, når du kommer tilbage. slår du det fra, stopper det, og det gemte slettes"
-  },
-  "mc_set_priv_login": {
-    "message": "privatlivsindstillingerne kræver en heatsync-konto: log ind på heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "kunne ikke hente dine privatlivsindstillinger — genindlæs for at prøve igen"
   },
   "mc_set_push_test": {
     "message": "send en testnotifikation"
@@ -8639,6 +8603,9 @@
   },
   "mc_set_door_account": {
     "message": "eksporter dine data eller slet din konto på heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "privatlivsvalgene ligger på heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "hotteste live"

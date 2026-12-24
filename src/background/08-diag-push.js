@@ -432,7 +432,6 @@ async function initialize() {
     .then(() => (authToken ? confirmPushIfOn(authToken) : undefined))
     .catch((err) => log(' push confirm failed:', err?.message))
   if (authToken) refreshGoLive(authToken).catch(() => {})
-  if (authToken) accountPrefsRefreshIfStale(authToken).catch(() => {})
 
   // Inventory refresh driven by chrome.alarms 'refresh-emote-inventory' (MV3 setInterval dies with SW)
 
@@ -851,73 +850,9 @@ async function pushPrefSet(key, on) {
   }
 }
 
-// the account's five privacy switches (PUT / GET /api/settings, the site's own store): the same cache idea as the
-// push switches. A write took only when the answer says when (ts): a server that does not know the key answers ok
-// and keeps nothing.
-const ACCOUNT_PREF_CACHE = {
-  public_cross_platform: 'hs_public_cross_platform',
-  hide_chatter_stats: 'hs_hide_chatter_stats',
-  hide_chat_logs: 'hs_hide_chat_logs',
-  delist_channel_logs: 'hs_delist_channel_logs',
-  ownNameAlerts: 'hs_own_name_alerts',
-}
-// the one switch that is on until the account says off (the site's default for ownNameAlerts)
-const ACCOUNT_PREF_DEFAULT_ON = new Set(['ownNameAlerts'])
-// every copy of the account's values the panel keeps (the privacy switches, the push kinds, the loaded note): a
-// sign-out removes them all, so the next account never sees the last one's
-const accountCacheKeys = () => [
-  'hs_acct_loaded',
-  ...Object.values(ACCOUNT_PREF_CACHE),
-  ...Object.values(PUSH_PREF_CACHE),
-]
-
-async function accountPrefSet(key, on) {
-  const cache = Object.hasOwn(ACCOUNT_PREF_CACHE, key) ? ACCOUNT_PREF_CACHE[key] : null
-  if (!cache) return { ok: false, error: 'bad_key' }
-  const token = authToken || (await getAuthCookie())
-  if (!token) return { ok: false, error: 'auth_required' }
-  try {
-    const r = await goLiveApi(token, 'PUT', '/api/settings', { patches: { [key]: on } })
-    if (typeof r?.ts !== 'number') throw new Error('not stored')
-    await browser.storage.local.set({ [cache]: on })
-    return { ok: true }
-  } catch (err) {
-    log(' account preference save failed:', err?.message)
-    return { ok: false, error: 'save_failed' }
-  }
-}
-
-// Copy the account's four switches into the cache the settings rows show.
-async function accountPrefsRefresh(token) {
-  if (!token) return
-  const s = (await goLiveApi(token, 'GET', '/api/settings'))?.settings
-  if (!s || typeof s !== 'object') throw new Error('no settings in the answer') // not loaded: the rows say so
-  const cached = {}
-  for (const [key, cache] of Object.entries(ACCOUNT_PREF_CACHE))
-    cached[cache] = ACCOUNT_PREF_DEFAULT_ON.has(key) ? s?.[key] !== false : s?.[key] === true
-  cached.hs_acct_loaded = true // the rows may show these values as the account's
-  await browser.storage.local.set(cached)
-  try {
-    await browser.storage.session?.set?.({ hs_acct_read_at: Date.now() }) // when it was read: see ...IfStale
-  } catch {}
-}
-
-// The worker starts again and again (MV3 sleeps it): the whole settings answer is asked for at a sign-in and then
-// at most once an hour, not at every start. The stamp is in session storage (gone when the browser closes, removed
-// at sign-out); an account whose values were never read in full is read now.
-const ACCOUNT_PREFS_FRESH_MS = 60 * 60 * 1000
-async function accountPrefsRefreshIfStale(token) {
-  if (!token) return
-  let at = 0
-  let loaded = false
-  try {
-    at = Number((await browser.storage.session?.get?.('hs_acct_read_at'))?.hs_acct_read_at) || 0
-    loaded = (await browser.storage.local.get('hs_acct_loaded')).hs_acct_loaded === true
-  } catch {}
-  const age = Date.now() - at
-  if (loaded && age >= 0 && age < ACCOUNT_PREFS_FRESH_MS) return
-  await accountPrefsRefresh(token)
-}
+// every copy of the account's values the panel keeps (the push kinds): a sign-out removes them all, so the next
+// account never sees the last one's
+const accountCacheKeys = () => [...Object.values(PUSH_PREF_CACHE)]
 
 async function goLiveSetMode(mode) {
   const token = authToken || (await getAuthCookie())

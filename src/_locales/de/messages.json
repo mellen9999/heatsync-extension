@@ -8529,30 +8529,6 @@
   "lib_sec_privacy": {
     "message": "Datenschutz"
   },
-  "mc_set_priv_public": {
-    "message": "öffentliche plattformübergreifende Identität"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "lässt jeden sehen, dass deine twitch-, kick- und youtube-Konten verknüpft sind — alle Namen in deinem Profil plus dein zusammengeführter Chatverlauf. aus = nur du (und das Team) siehst die Verknüpfung; jede Plattform-Identität bleibt für sich öffentlich"
-  },
-  "mc_set_priv_stats": {
-    "message": "Chat-Wrapped-Statistik ausblenden"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "blendet deine öffentliche Chatverlauf-Statistikseite (erste Nachricht, Nachrichtenzahlen, aktive Stunden) für alle deine verknüpften Plattform-Identitäten aus. an = die Statistikseite gibt für alle 404 zurück, auch für dich"
-  },
-  "mc_set_priv_logs": {
-    "message": "meine Nachrichten aus öffentlichen Chat-Logs ausblenden"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "deine Nachrichten verschwinden von den heatsync.org/search/logs-Seiten, aus der Log-Suche und den Ranglisten für jede verknüpfte Plattform-Identität und werden nicht mehr archiviert. umkehrbar — vorhandene Zeilen werden ausgeblendet, nicht gelöscht"
-  },
-  "mc_set_priv_delist": {
-    "message": "Chat-Logs meines Kanals austragen"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "für Streamer: entfernt die öffentlichen Log-Seiten, Rangliste, Momente, Suchtreffer und Sitemap-Einträge deines Kanals und hört auf, deinen Chat zu archivieren. gilt für jeden Kanal, den dein verknüpftes twitch-/kick-/youtube-Konto besitzt. umkehrbar"
-  },
   "mc_ownname_cell": {
     "message": "dein Name"
   },
@@ -8564,18 +8540,6 @@
   },
   "mc_ownname_timeout": {
     "message": "die letzten 24 Stunden ließen sich nicht prüfen. neue Zeilen erscheinen trotzdem hier"
-  },
-  "mc_set_priv_ownname": {
-    "message": "Zeilen mit meinem Namen behalten"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync liest den Chat, den es ohnehin beobachtet, nach deinem Namen auf twitch, kick und youtube und behält diese Zeilen für dich, bis zu 500 und 30 Tage, um sie zu zeigen, wenn du zurückkommst. aus stoppt das und löscht das Gespeicherte"
-  },
-  "mc_set_priv_login": {
-    "message": "die Datenschutz-Schalter brauchen ein heatsync-Konto: melde dich auf heatsync.org an"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "Datenschutz-Einstellungen konnten nicht geladen werden — neu laden, um es erneut zu versuchen"
   },
   "mc_set_push_test": {
     "message": "Testbenachrichtigung senden"
@@ -8639,6 +8603,9 @@
   },
   "mc_set_door_account": {
     "message": "exportiere deine daten oder lösche dein konto auf heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "die Datenschutz-Schalter liegen auf heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "heißeste live"

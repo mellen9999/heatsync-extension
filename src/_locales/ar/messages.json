@@ -8529,30 +8529,6 @@
   "lib_sec_privacy": {
     "message": "الخصوصية"
   },
-  "mc_set_priv_public": {
-    "message": "هوية عامة عبر المنصات"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "اسمح لأي شخص برؤية أن حسابات twitch وkick وyoutube مربوطة — كل الأسماء في ملفك مع سجل شاتك المدمج. إيقاف = أنت (والفريق) فقط ترون الربط؛ وتبقى هوية كل منصة عامة وحدها"
-  },
-  "mc_set_priv_stats": {
-    "message": "إخفاء إحصائيات الشات"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "أخفِ صفحة إحصائيات سجل شاتك العامة (أول رسالة، عدد الرسائل، ساعات النشاط) لأي من هوياتك المربوطة. تشغيل = الصفحة تعطي 404 للجميع، بمن فيهم أنت"
-  },
-  "mc_set_priv_logs": {
-    "message": "إخفاء رسائلي من سجلات الشات العامة"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "تختفي رسائلك من صفحات heatsync.org/search/logs وبحث السجلات ولوحات الصدارة لكل هوية مربوطة، وتتوقف عن الأرشفة. قابل للتراجع — الأسطر الحالية تُخفى ولا تُحذف"
-  },
-  "mc_set_priv_delist": {
-    "message": "إزالة سجلات شات قناتي من الفهرسة"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "للبثّاثين: يزيل صفحات سجل قناتك العامة ولوحة الصدارة واللحظات ونتائج البحث وروابط خريطة الموقع، ويوقف أرشفة شاتك. ينطبق على كل قناة يملكها حسابك المربوط في twitch/kick/youtube. قابل للتراجع"
-  },
   "mc_ownname_cell": {
     "message": "اسمك"
   },
@@ -8564,18 +8540,6 @@
   },
   "mc_ownname_timeout": {
     "message": "تعذّر فحص آخر يوم. ستظهر السطور الجديدة هنا رغم ذلك"
-  },
-  "mc_set_priv_ownname": {
-    "message": "احتفظ بالسطور التي تذكر اسمي"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync يقرأ الدردشة التي يراقبها أصلًا بحثًا عن اسمك على twitch وkick وyoutube ويحتفظ بتلك السطور لك، حتى 500 سطر و30 يومًا، ليعرضها عند عودتك. الإيقاف يوقف ذلك ويحذف ما حُفظ"
-  },
-  "mc_set_priv_login": {
-    "message": "مفاتيح الخصوصية تحتاج إلى حساب heatsync: سجّل الدخول من heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "تعذّر تحميل إعدادات الخصوصية — أعد تحميل الصفحة للمحاولة مجددًا"
   },
   "mc_set_push_test": {
     "message": "أرسل إشعارًا تجريبيًا"
@@ -8639,6 +8603,9 @@
   },
   "mc_set_door_account": {
     "message": "صدّر بياناتك أو احذف حسابك على heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "مفاتيح الخصوصية على heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "الأسخن مباشر الآن"

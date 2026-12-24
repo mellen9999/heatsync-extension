@@ -727,13 +727,6 @@ const _APPLIERS = {
     if (isRemote) return
     _bgSettingCall(def, { type: 'push_pref', key: def.pushKey, on: v === true }, v, prev)
   },
-  // the account's privacy switches: saved to the account like the site's; a no puts the old value back
-  accountPref: (v, def, _local, isRemote, prev) => {
-    if (isRemote) return
-    _bgSettingCall(def, { type: 'acct_pref', key: def.accountKey, on: v === true }, v, prev)
-    // the said-your-name list follows its switch (off deletes what was kept, on looks back again)
-    if (def.accountKey === 'ownNameAlerts' && typeof ownNameRefreshSoon === 'function') ownNameRefreshSoon()
-  },
   cwServerPatch: (v, def, _local, _isRemote, prev) => {
     // signed out there is no account holding another answer: a reset on the default changes nothing, so it
     // asks nothing and says nothing (it used to toast "sign in" once per category)
@@ -1167,7 +1160,16 @@ async function loadAllSettings() {
 
 // Per-device keys whose setting is gone (the sync-store ones go through RETIRED_UI_KEYS). Nothing reads them, so
 // the settings pass lets go of what an old build left in this device's storage.
-const ORPHAN_LOCAL_KEYS = ['viewer_show_weapon', 'hs_spellcheck']
+const ORPHAN_LOCAL_KEYS = [
+  'viewer_show_weapon',
+  'hs_spellcheck',
+  'hs_acct_loaded',
+  'hs_public_cross_platform',
+  'hs_hide_chatter_stats',
+  'hs_hide_chat_logs',
+  'hs_delist_channel_logs',
+  'hs_own_name_alerts',
+]
 
 // The settings pass retired keys (RETIRED_UI_KEYS). Runs after the boot seed
 // — the server's ui_state is written over local storage there, so anything

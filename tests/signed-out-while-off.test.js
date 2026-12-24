@@ -41,7 +41,7 @@ function mk({ marker, seen, auth = null } = {}) {
      const log = () => {}, pushSignedOut = noop, pingIgnoresSignedOut = () => {}, accountCacheKeys = () => []
      const broadcastToTabs = (m) => ev.told.push(m), storeToken = noop, fetchEmoteInventory = noop, fetchBlockedEmotes = noop
      const fetchFollowedUsers = noop, fetchUserInfo = noop, fetchViewerSettings = noop, connectWebSocket = noop
-     const confirmPushIfOn = noop, refreshGoLive = noop, accountPrefsRefresh = noop
+     const confirmPushIfOn = noop, refreshGoLive = noop
      const elRebuild = async (x) => { ev.rebuilt.push(x) }
      ${REGION}
      return { check: checkSignOutWhileOff, inv: () => emoteInventory }`,

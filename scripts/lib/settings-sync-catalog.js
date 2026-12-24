@@ -157,7 +157,7 @@ const SITE_ONLY = {
     'platformFilters',
   ],
   'the extension syncs emote favorites over its own channel (emote_favorites), not through ui_state': ['emoteFavorites'],
-  'account privacy switches the server holds; the extension reads them from the account into copies kept on the device (hs_*) and never syncs one of its own': [
+  'account privacy switches the server holds; the extension keeps no copy of them and only opens the site page for them': [
     'delist_channel_logs',
     'hide_chat_logs',
     'hide_chatter_stats',

@@ -8515,30 +8515,6 @@
   "lib_sec_privacy": {
     "message": "yksityisyys"
   },
-  "mc_set_priv_public": {
-    "message": "julkinen alustat ylittävä identiteetti"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "anna kenen tahansa nähdä, että twitch-, kick- ja youtube-tilisi on linkitetty — kaikki nimet profiilissasi sekä yhdistetty chat-historiasi. off = vain sinä (ja henkilökunta) näet linkityksen; jokainen alustaidentiteetti pysyy julkisena omillaan"
-  },
-  "mc_set_priv_stats": {
-    "message": "piilota chat wrapped -tilastot"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "piilota julkinen chat-historiatilastosivusi (ensimmäinen viesti, viestimäärät, aktiiviset tunnit) kaikilta linkitetyiltä alustaidentiteeteiltäsi. päällä = tilastosivu antaa 404 kaikille, myös sinulle"
-  },
-  "mc_set_priv_logs": {
-    "message": "piilota viestini julkisista chat-lokeista"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "viestisi katoavat heatsync.org/search/logs-sivuilta, lokihausta ja tulostauluilta kaikilta linkitetyiltä alustaidentiteeteiltäsi, eikä niitä enää arkistoida. palautettavissa — olemassa olevat rivit piilotetaan, ei poisteta"
-  },
-  "mc_set_priv_delist": {
-    "message": "poista kanavani chat-lokit listalta"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "striimaajille: poistaa kanavasi julkiset lokisivut, tulostaulun, hetket, hakuosumat ja sitemap-merkinnät, ja lopettaa chatin arkistoinnin. koskee jokaista kanavaa, jonka linkitetty twitch/kick/youtube-tilisi omistaa. palautettavissa"
-  },
   "mc_ownname_cell": {
     "message": "nimesi"
   },
@@ -8550,18 +8526,6 @@
   },
   "mc_ownname_timeout": {
     "message": "viimeistä vuorokautta ei voitu tarkistaa. uudet rivit näkyvät silti tässä"
-  },
-  "mc_set_priv_ownname": {
-    "message": "säilytä rivit, joilla mainitaan nimeni"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync etsii nimeäsi chatista, jota se jo seuraa (twitch, kick ja youtube), ja säilyttää ne rivit sinulle, enintään 500 ja 30 päivää, näytettäväksi kun palaat. pois päältä pysäyttää sen ja poistaa säilytetyn"
-  },
-  "mc_set_priv_login": {
-    "message": "yksityisyyskytkimet vaativat heatsync-tilin: kirjaudu sisään osoitteessa heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "yksityisyysasetuksia ei voitu ladata — lataa sivu uudelleen ja yritä uudestaan"
   },
   "mc_set_push_test": {
     "message": "lähetä testi-ilmoitus"
@@ -8625,6 +8589,9 @@
   },
   "mc_set_door_account": {
     "message": "vie tietosi tai poista tilisi osoitteessa heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "yksityisyyskytkimet ovat heatsync.orgissa: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "kuumimmat livenä"

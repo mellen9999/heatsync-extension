@@ -116,7 +116,7 @@ describe('the settings rows', () => {
 
 // the "send a test notification" button: the site's own test (POST /api/push/test), after the push switch
 describe('the test button', () => {
-  const UI = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'account-rows-ui.js'), 'utf8')
+  const UI = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'push-test-ui.js'), 'utf8')
   const PART = UI.slice(UI.indexOf('function pushTestRow('))
   const row = SETTINGS.find((d) => d.key === 'hs_push_test')
 

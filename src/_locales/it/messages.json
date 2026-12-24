@@ -8515,30 +8515,6 @@
   "lib_sec_privacy": {
     "message": "privacy"
   },
-  "mc_set_priv_public": {
-    "message": "identità cross-platform pubblica"
-  },
-  "mc_set_priv_public_desc": {
-    "message": "fai vedere a chiunque che i tuoi account twitch, kick e youtube sono collegati — tutti i nomi sul profilo più la cronologia chat unita. off = solo tu (e lo staff) vedi il collegamento; ogni identità di piattaforma resta pubblica da sola"
-  },
-  "mc_set_priv_stats": {
-    "message": "nascondi stats chat wrapped"
-  },
-  "mc_set_priv_stats_desc": {
-    "message": "nascondi la tua pagina pubblica di statistiche della cronologia chat (primo messaggio, conteggi, ore attive) per tutte le tue identità collegate. on = la pagina dà 404 a tutti, anche a te"
-  },
-  "mc_set_priv_logs": {
-    "message": "nascondi i miei messaggi dai log pubblici"
-  },
-  "mc_set_priv_logs_desc": {
-    "message": "i tuoi messaggi spariscono dalle pagine heatsync.org/search/logs, dalla ricerca nei log e dalle classifiche per ogni identità collegata, e non vengono più archiviati. reversibile — le righe esistenti sono nascoste, non cancellate"
-  },
-  "mc_set_priv_delist": {
-    "message": "togli dall'elenco i log del mio canale"
-  },
-  "mc_set_priv_delist_desc": {
-    "message": "per streamer: rimuove le pagine log pubbliche del tuo canale, classifica, momenti, risultati di ricerca e voci della sitemap, e smette di archiviare la tua chat. vale per ogni canale posseduto dai tuoi account twitch/kick/youtube collegati. reversibile"
-  },
   "mc_ownname_cell": {
     "message": "il tuo nome"
   },
@@ -8550,18 +8526,6 @@
   },
   "mc_ownname_timeout": {
     "message": "non sono riuscito a controllare l'ultimo giorno. le nuove righe compariranno comunque qui"
-  },
-  "mc_set_priv_ownname": {
-    "message": "tieni le righe che dicono il mio nome"
-  },
-  "mc_set_priv_ownname_desc": {
-    "message": "heatsync legge la chat che già guarda per cercare il tuo nome su twitch, kick e youtube e tiene quelle righe per te, fino a 500 e 30 giorni, per mostrartele quando torni. se lo spegni si ferma e cancella quello che aveva tenuto"
-  },
-  "mc_set_priv_login": {
-    "message": "gli interruttori della privacy richiedono un account heatsync: accedi su heatsync.org"
-  },
-  "mc_set_priv_unloaded": {
-    "message": "impossibile caricare le impostazioni sulla privacy — ricarica per riprovare"
   },
   "mc_set_push_test": {
     "message": "invia una notifica di prova"
@@ -8625,6 +8589,9 @@
   },
   "mc_set_door_account": {
     "message": "esporta i tuoi dati o elimina il tuo account su heatsync.org"
+  },
+  "mc_set_door_privacy": {
+    "message": "gli interruttori della privacy sono su heatsync.org: settings › safety › privacy"
   },
   "mc_hot_live": {
     "message": "i più caldi in diretta"

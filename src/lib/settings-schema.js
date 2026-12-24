@@ -127,9 +127,6 @@ import { namePaintsOn } from './utils.js'
  * @property {string} [merged] id of a MERGED_ROWS row this entry carries: the one row that writes this key and its
  *   siblings is drawn here, in this entry's section (the siblings are noRow)
  * @property {boolean} [chromeOnly] row shows only where the extension has a service worker (chrome)
- * @property {boolean} [account] needs an account: signed out (or before the account's values are read) the rows give way to one line that says so (account-rows-ui.js), as the site's do
- * @property {boolean} [accountFirst] the row that carries that line
- * @property {string} [accountKey] the account setting this row is (apply 'accountPref'): PUT /api/settings { patches }
  * @property {string} [pushKey] the account's push preference this row is (apply 'pushPref'): PUT /api/push/preferences
  * @property {{stateKey:string,serverBody:string,noun:string}} [cw]
  */
@@ -1678,112 +1675,6 @@ const SETTINGS = [
     control: 'textarea',
     runtimeVar: 'modBanReasons',
     applyOnLoad: true,
-  },
-
-  // set when the account's privacy values were read (background/08-diag-push.js accountPrefsRefresh): until then the
-  // rows would show the defaults as if they were the account's, so they say "couldn't load" instead (as the site's do)
-  {
-    key: 'hs_acct_loaded',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'filters',
-    section: 'privacy',
-    sectionKey: 'lib_sec_privacy',
-    labelKey: 'mc_set_priv_unloaded',
-    control: 'pill',
-    noRow: true,
-    noReset: true,
-  },
-  // ── filters / privacy — the account's privacy switches (the site's settings › safety › privacy) ──
-  // kept on the account by PUT /api/settings { patches } (NOT PATCH /api/user/settings: that route drops them);
-  // hs_* here is a cache of them, refreshed at sign-in (background/08-diag-push.js accountPrefsRefresh).
-  // account: true = the rows are not drawn signed out (there is no account to hold them)
-  {
-    key: 'hs_public_cross_platform',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'filters',
-    section: 'privacy',
-    sectionKey: 'lib_sec_privacy',
-    labelKey: 'mc_set_priv_public',
-    tipKey: 'mc_set_priv_public_desc',
-    control: 'pill',
-    alias: 'privacy public cross platform id',
-    apply: 'accountPref',
-    accountKey: 'public_cross_platform',
-    account: true,
-    accountFirst: true,
-    noReset: true, // the account's, not this device's: a reset here would only repaint them
-  },
-  {
-    key: 'hs_hide_chatter_stats',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'filters',
-    section: 'privacy',
-    sectionKey: 'lib_sec_privacy',
-    labelKey: 'mc_set_priv_stats',
-    tipKey: 'mc_set_priv_stats_desc',
-    control: 'pill',
-    alias: 'privacy hide chatter stats wrapped',
-    apply: 'accountPref',
-    accountKey: 'hide_chatter_stats',
-    account: true,
-    noReset: true, // the account's, not this device's: a reset here would only repaint them
-  },
-  {
-    key: 'hs_hide_chat_logs',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'filters',
-    section: 'privacy',
-    sectionKey: 'lib_sec_privacy',
-    labelKey: 'mc_set_priv_logs',
-    tipKey: 'mc_set_priv_logs_desc',
-    control: 'pill',
-    alias: 'privacy hide lines chat logs',
-    apply: 'accountPref',
-    accountKey: 'hide_chat_logs',
-    account: true,
-    noReset: true, // the account's, not this device's: a reset here would only repaint them
-  },
-  {
-    key: 'hs_delist_channel_logs',
-    type: 'bool',
-    default: false,
-    scope: 'local',
-    category: 'filters',
-    section: 'privacy',
-    sectionKey: 'lib_sec_privacy',
-    labelKey: 'mc_set_priv_delist',
-    tipKey: 'mc_set_priv_delist_desc',
-    control: 'pill',
-    alias: 'privacy delist channel logs',
-    apply: 'accountPref',
-    accountKey: 'delist_channel_logs',
-    account: true,
-    noReset: true, // the account's, not this device's: a reset here would only repaint them
-  },
-  {
-    key: 'hs_own_name_alerts',
-    type: 'bool',
-    default: true,
-    scope: 'local',
-    category: 'filters',
-    section: 'privacy',
-    sectionKey: 'lib_sec_privacy',
-    labelKey: 'mc_set_priv_ownname',
-    tipKey: 'mc_set_priv_ownname_desc',
-    control: 'pill',
-    alias: 'privacy own name said your name lines keep',
-    apply: 'accountPref',
-    accountKey: 'ownNameAlerts',
-    account: true,
-    noReset: true, // the account's, not this device's: a reset here would only repaint them
   },
 
   // ── filters / content — per-viewer content-warning emote filters ──────

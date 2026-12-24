@@ -26,7 +26,6 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       // keeps both, and the same account signing back in carries on (see pushSignedOut)
       pushSignedOut(changeInfo.cause, authToken).catch((err) => log(' push sign-out failed:', err?.message))
       pingIgnoresSignedOut()
-      browser.storage.session?.remove?.('hs_acct_read_at') // the next account's values are read in full
       forgetAccount(chosen)
     } else {
       log(' Auth cookie set — logging in')
@@ -42,11 +41,6 @@ browser.cookies.onChanged.addListener((changeInfo) => {
       browser.storage.session?.remove?.('hs_push_acct_ok')
       confirmPushIfOn(c.value).catch((err) => log(' push confirm failed:', err?.message))
       refreshGoLive(c.value).catch((err) => log(' going-live refresh failed:', err?.message))
-      // the last account's values are not this one's: the rows say "not loaded" until the answer lands
-      browser.storage.local
-        .set({ hs_acct_loaded: false })
-        .then(() => accountPrefsRefresh(c.value))
-        .catch((err) => log(' account preferences refresh failed:', err?.message))
       broadcastToTabs({ type: 'auth_changed', loggedIn: true })
     }
   } catch (err) {
@@ -97,7 +91,6 @@ async function checkSignOutWhileOff() {
     await browser.storage.local.set({ [HS_OUT_SEEN]: marker })
     if (seen === undefined) return
     log(' Signed out while the extension was off — forgetting the account')
-    browser.storage.session?.remove?.('hs_acct_read_at')
     forgetAccount(true)
   } catch (err) {
     log(' sign-out check failed:', err?.message)

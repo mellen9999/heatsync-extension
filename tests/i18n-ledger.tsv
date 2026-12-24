@@ -1337,6 +1337,7 @@ mc_set_clear_sent_tip	a6ef9107	7a5b7a80
 mc_set_default	933b5bde	66a0ac2d
 mc_set_door_account	df833cac	1888d9e0
 mc_set_door_erase	6c3867e8	4a748a7a
+mc_set_door_privacy	df1062de	d57c908e
 mc_set_export	7d028e34	ec0334a0
 mc_set_export_btn	7a0f8934	e4a3ace2
 mc_set_export_tip	df562dce	5eb4a130
@@ -1410,18 +1411,6 @@ mc_set_msw_always	6736afe4	27ab6f17
 mc_set_msw_away	e6866d5c	3b593c1f
 mc_set_page_reset_title	15334b66	ebdbb1df
 mc_set_paint_builder	728fbce3	e9a419b3
-mc_set_priv_delist	cb8fc8dc	3a9e2edf
-mc_set_priv_delist_desc	3a9fca64	bc34da55
-mc_set_priv_login	f15e7683	ed8fcc7e
-mc_set_priv_logs	754b0563	11fa7119
-mc_set_priv_logs_desc	29b7b173	fdbca098
-mc_set_priv_ownname	2ab1c9ae	bf2359a6
-mc_set_priv_ownname_desc	b69338cb	2dd80bc5
-mc_set_priv_public	be500ce2	a83ebe69
-mc_set_priv_public_desc	12d8e696	21f85e81
-mc_set_priv_stats	79fc365b	8c631c47
-mc_set_priv_stats_desc	2d3d520f	9ee6f473
-mc_set_priv_unloaded	1a81b484	5c356df1
 mc_set_push	eda21bd8	589dcfe7
 mc_set_push_desc	e1b07f3c	bc186d02
 mc_set_push_dms	f5ae12a0	c87d141a

@@ -43,6 +43,9 @@ const CONTENT_MOTION = [
 const ALLOWED_DECORATION = [
   join('src', 'multichat', 'styles', '05-notif-layers.css'),
   join('src', 'multichat', 'styles', '06-statusbar-callouts.css'),
+  // the sub badge is heatsync's own art, not a sender's choice; a forced flag only leaves the still png
+  // (the same badge, not a frozen layer), so the picture may offer its moving webp only without the flag
+  join('src', 'lib', 'sub-badge.js'),
 ]
 
 function sourceFiles() {

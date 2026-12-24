@@ -53,6 +53,6 @@ describe('empty mentions tab', () => {
     expect(text(['me'])).toBe('mc_no_messages')
   })
   test('the mentions tab draws it', () => {
-    expect(mc('main-live.js')).toContain("id === 'mentions' ? mentionsEmptyText()")
+    expect(mc('main-live.js')).toMatch(/id === 'mentions'\) \{\s*empty\.textContent = mentionsEmptyText\(\)/)
   })
 })

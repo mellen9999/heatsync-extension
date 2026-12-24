@@ -311,6 +311,12 @@ async function toTail(p: any) {
   await sleep(500)
 }
 
+/** one check, one name, both ways: a rerun that sees it hold forgives the first miss (confirm.ts) */
+function judge(check: string, fail: string | false, detail?: unknown) {
+  if (fail) badAs(check, fail, detail)
+  else ok(check)
+}
+
 async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
   const LOC = load(lang)
   const dir = (lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr'
@@ -349,11 +355,9 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     const w0 = env.worker()
     const ui: string = await w0.evaluate(() => (globalThis as any).chrome.i18n.getUILanguage())
     const sample = await w0.evaluate(() => (globalThis as any).chrome.i18n.getMessage('mc_input_send_message'))
-    if (!ui.toLowerCase().startsWith(lang.toLowerCase().split('_')[0]) || sample !== L('mc_input_send_message')) {
-      bad(`${tag}: the browser did not take the language (ui "${ui}", send-box message "${String(sample).slice(0, 40)}", wanted "${L('mc_input_send_message').slice(0, 40)}")`)
-      return
-    }
-    ok(`${tag}: browser ui language is ${ui}`)
+    const took = ui.toLowerCase().startsWith(lang.toLowerCase().split('_')[0]) && sample === L('mc_input_send_message')
+    judge(`${tag}: the browser takes the language`, !took && `it did not (ui "${ui}", send-box message "${String(sample).slice(0, 40)}", wanted "${L('mc_input_send_message').slice(0, 40)}")`)
+    if (!took) return
     // nobody chose a language shows english since 12-06 (the ext reads a language only once a person has reviewed it);
     // this run is "a person in that country", so the choice is made, as the settings picker makes it
     await w0.evaluate((l: string) => (globalThis as any).chrome.storage.local.set({ hs_ui_locale: l }), lang)
@@ -368,7 +372,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
       let clean = true
       if (!r.texts.length) {
         clean = false
-        bad(`${where}: nothing readable on the surface (roots ${roots})`)
+        badAs(where, `nothing readable on the surface (roots ${roots})`)
       }
       if (r.raw.length) {
         clean = false
@@ -422,14 +426,14 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
       const pdir = await dirInfo(pop, '')
       info(`${tag} popup: html dir="${pdir?.attr}" computed ${pdir?.computed}`)
       // the welcome page already follows the language's direction; the popup must too
-      if (pdir?.computed !== 'rtl') bad(`${tag} popup: draws ${pdir?.computed} (dir="${pdir?.attr}") in a right-to-left language`)
+      judge(`${tag} popup: draws right to left`, pdir?.computed !== 'rtl' && `draws ${pdir?.computed} (dir="${pdir?.attr}")`)
     }
     // every setting, not only the day-one ones
     // @ts-ignore — extension page
     await pop.evaluate(() => chrome.storage.local.set({ hs_set_show_all: true }))
     for (const [pg, label] of [[wp, 'welcome'], [pop, 'popup']] as [any, string][]) {
       const mine = extErrs.get(pg) || []
-      if (mine.length) bad(`${tag} ${label}: page threw`, mine)
+      judge(`${tag} ${label}: the page does not throw`, !!mine.length && 'it threw', mine)
     }
     await pop.close()
 
@@ -442,8 +446,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     ok(`${tag}: panel mounted, chat flows`)
     const place = await p.evaluate(() => document.getElementById('hs-mc-input')?.getAttribute('data-placeholder') || '')
     // signed out the box says to sign in first: whichever line it shows must be this language's own words
-    if (!isLocText(norm(place)))
-      bad(`${tag}: the composer's placeholder "${place}" is not a message of the ${lang} file`)
+    judge(`${tag}: the composer's placeholder is this language's`, !isLocText(norm(place)) && `"${place}" is not a message of the ${lang} file`)
     if (lang === 'ar') {
       const pd = await p.evaluate(() => {
         const c = document.getElementById('hs-mc-container') as HTMLElement
@@ -453,13 +456,13 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
       info(`${tag} panel: dir="${pd.panelAttr}" computed ${pd.panelComputed}; tab bar dir="${pd.barAttr}" computed ${pd.barComputed}; host page ${pd.page}`)
     } else if (dir === 'ltr') {
       const d = await p.evaluate(() => getComputedStyle(document.getElementById('hs-mc-container') as HTMLElement).direction)
-      if (d !== 'ltr') bad(`${tag}: the panel draws ${d}`)
+      judge(`${tag}: the panel draws left to right`, d !== 'ltr' && `draws ${d}`)
     }
 
     // the first-run tour: every card
-    if (!(await p.waitForSelector('#hs-mc-tour:not([hidden])', { timeout: 30_000 }).then(() => true, () => false)))
-      bad(`${tag}: the first-run tour never showed`)
-    else {
+    const toured = await p.waitForSelector('#hs-mc-tour:not([hidden])', { timeout: 30_000 }).then(() => true, () => false)
+    judge(`${tag}: the first-run tour shows`, !toured && 'it never showed')
+    if (toured) {
       for (let i = 1; i <= 6; i++) {
         await sleep(500)
         await look(p, `tour card ${i}`, '#hs-mc-tour', '#hs-mc-tour')
@@ -468,8 +471,8 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         else break
       }
       const missed = await p.click('.hs-mc-tour-done', { timeout: 5000 }).then(() => null, (e: unknown) => clickMiss(p, '.hs-mc-tour-done', e))
+      judge(`${tag}: the tour's last button takes a click`, !!missed && 'it did not', missed)
       if (missed) {
-        bad(`${tag}: the tour's last button is not clickable`, missed)
         // Esc closes the tour too: without it the card stays over the panel and every later click is its echo
         await p.keyboard.press('Escape')
       }
@@ -478,7 +481,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
 
     // a fresh install per language: each is one more first load, and the bar must be reachable on every one
     const hit = await tabBarHit(p)
-    if (hit) bad(`${tag}: the tab bar cannot be reached on a first load`, hit)
+    judge(`${tag}: the tab bar can be reached on a first load`, !!hit && 'it cannot', hit)
     // the panel itself: tab bar, second row, composer (chat rows are other people's words)
     await look(p, 'panel tab bar, second row, composer', '#hs-mc-tabbar, #hs-mc-subrow, #hs-mc-inputbar')
 
@@ -516,12 +519,14 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     if (!tailHeld) info(`${tag}: the list did not pause on a wheel up, the menus and card aim at a moving chat`)
     for (const what of ['row', 'name'] as const) {
       let seen = false
+      let aimed = 0
       for (let tries = 0; tries < 3 && !seen; tries++) {
         const at = await aim(what)
         if (!at) {
           await sleep(1500)
           continue
         }
+        aimed++
         await clearHostDialogOn(p)
         await p.mouse.move(at.x, at.y)
         await p.mouse.click(at.x, at.y, { button: 'right' })
@@ -531,7 +536,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         await p.keyboard.press('Escape')
         await sleep(400)
       }
-      if (!seen) bad(`${tag}: right-click on a ${what} opened no menu with items in 3 tries`)
+      judge(`${tag}: right-click on a ${what} opens a menu with items`, !seen && `none in 3 tries (${aimed} found something to aim at)`)
     }
 
     // the profile card: a name's left click. The card is a pane over the list: it shows "name…" while its one
@@ -574,9 +579,11 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         heldFor = Date.now() - t0
       }
       const st = opened ? await cardState() : null
-      if (!opened) bad(`${tag}: no profile card in 3 tries of clicking a name`)
-      else if (!st?.card) bad(`${tag}: the profile card never drew a card, ${Math.round(heldFor / 1000)}s after the click (${st?.loading ? 'still loading' : 'nothing on the pane'})`)
-      else {
+      judge(
+        `${tag}: a click on a name draws a profile card`,
+        !opened ? 'no card in 3 tries' : !st?.card && `none ${Math.round(heldFor / 1000)}s after the click (${st?.loading ? 'still loading' : 'nothing on the pane'})`,
+      )
+      if (st?.card) {
         if (await p.$('#hs-mc-messages .hs-card-empty')) info(`${tag}: the profile card shows its failure card (the site's lookup failed ${Math.round(heldFor / 1000)}s in), read as it is`)
         await sleep(2500)
         await look(p, 'profile card', '#hs-mc-container')
@@ -589,8 +596,9 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
 
     // the add-channel form
     const addMiss = await p.click('.hs-mc-tab[data-tab="add"]', { timeout: 8000 }).then(() => null, (e: unknown) => clickMiss(p, '.hs-mc-tab[data-tab="add"]', e))
-    if (await p.waitForSelector('.hs-mc-add-pane', { timeout: 6000 }).then(() => true, () => false)) await look(p, 'add-channel form', '#hs-mc-container')
-    else bad(`${tag}: the + tab opened no add-channel form`, addMiss ?? undefined)
+    const added = await p.waitForSelector('.hs-mc-add-pane', { timeout: 6000 }).then(() => true, () => false)
+    judge(`${tag}: the + tab opens the add-channel form`, !added && 'no form', addMiss ?? undefined)
+    if (added) await look(p, 'add-channel form', '#hs-mc-container')
     await p.keyboard.press('Escape')
     await sleep(300)
     await p.evaluate(() => (document.querySelector('#hs-mc-tabbar .hs-mc-tabs-scroll .hs-mc-tab[data-tab]:not([data-tab="add"]):not([data-tab="feed"]):not([data-tab="discover"])') as HTMLElement | null)?.click())
@@ -600,7 +608,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     await p.click('.hs-mc-tab[data-tab="settings"]', { timeout: 10_000 }).catch(() => {})
     await sleep(1500)
     const subs: string[] = await p.$$eval('.hs-mc-set-subtab[data-set-subtab]', (b: Element[]) => b.map((x) => (x as HTMLElement).dataset.setSubtab || '').filter(Boolean))
-    if (subs.length < 5) bad(`${tag}: only ${subs.length} settings categories found`, subs)
+    judge(`${tag}: the settings categories are all there`, subs.length < 5 && `only ${subs.length} found`, subs)
     for (const sub of subs) {
       if (!(await p.$('.hs-mc-tab[data-tab="settings"].active'))) await p.click('.hs-mc-tab[data-tab="settings"]').catch(() => {})
       await p.click(`.hs-mc-set-subtab[data-set-subtab="${sub}"]`, { timeout: 5000 }).catch(() => {})
@@ -623,12 +631,14 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     else ok(`${tag}: watchdog ring quiet`)
 
     // ── e: english in a translated language ──
+    const quiet = `${tag}: no english leaking in`
     if (leaks.size) {
-      bad(
-        `${tag}: ${leaks.size} string(s) in english although the ${lang} file translates them`,
+      badAs(
+        quiet,
+        `${leaks.size} string(s) in english although the ${lang} file translates them`,
         [...leaks].slice(0, 10).map(([s, v]) => ({ text: s.slice(0, 60), key: v.key, surface: v.surface, el: v.el, loc: L(v.key).slice(0, 40) })),
       )
-    } else ok(`${tag}: no english leaking in (${surfacesDone.length} surfaces)`)
+    } else ok(`${quiet} (${surfacesDone.length} surfaces)`, quiet)
   } finally {
     await env.close()
   }

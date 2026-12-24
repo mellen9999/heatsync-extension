@@ -100,3 +100,11 @@ test('every "overlay watchdogs fired" fail has a pass under its name on the next
   }
   expect(alone).toEqual([])
 })
+
+// s27 named its misses apart from anything it passed, so a one-off counted with a clean rerun (12-24, the
+// kick ar menus): every fail there carries a name that the same run also passes. bare bad() is left for
+// the two that end the leg before anything can hold
+test('s27 judges its checks under one name, pass and fail', () => {
+  const s27 = readFileSync(join(DIR, 's27-locale.ts'), 'utf8')
+  expect(s27.match(/\bbad\(.*/g).map((l) => /welcome page|chat never flowed/.test(l))).not.toContain(false)
+})

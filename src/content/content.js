@@ -8175,7 +8175,7 @@
       hsSubCache.set(id, since)
     }
     if (changed.size) {
-      for (const el of document.querySelectorAll('[data-hs-sub-uid]')) {
+      for (const el of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-hs-sub-uid]'))) {
         if (changed.has(el.dataset.hsSubUid)) placeHsNativeSub(el, hsSubCache.get(el.dataset.hsSubUid))
       }
     }

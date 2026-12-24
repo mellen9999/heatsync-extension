@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "sign in →"
+  "welcome_installed": {
+    "message": "installed!"
   },
-  "welcome_done_title": {
-    "message": "you're in"
+  "welcome_open": {
+    "message": "open any twitch, kick or youtube stream"
   },
   "welcome_close": {
     "message": "close"
   },
   "welcome_privacy": {
     "message": "privacy"
-  },
-  "welcome_source": {
-    "message": "source"
   },
   "btn_tab_channel": {
     "message": "channel"
@@ -6843,12 +6840,6 @@
   "mc_set_tour_btn": {
     "message": "show the tour again"
   },
-  "welcome_get_2": {
-    "message": "reading chat needs no account"
-  },
-  "welcome_start_1": {
-    "message": "open any twitch, kick or youtube stream. heatsync chat appears by itself"
-  },
   "mc_settings_mention_sound": {
     "message": "mention sound"
   },
@@ -7680,6 +7671,12 @@
   "mc_tour_settings_d": {
     "message": "the ⚙︎ button. ? inside has help, your sign-in checks and this tour again"
   },
+  "mc_tour_hide_t": {
+    "message": "hide and show the chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "the hide button, or \\, tucks it away. the thin white strip at the edge brings it back"
+  },
   "mc_tour_switches_t": {
     "message": "these start off. click one to turn it on"
   },
@@ -7703,24 +7700,6 @@
   },
   "mc_tour_skip": {
     "message": "skip"
-  },
-  "welcome_s1_t": {
-    "message": "open a stream"
-  },
-  "welcome_s1_tour": {
-    "message": "a short tour shows up the first time. skip it any time"
-  },
-  "welcome_s2_t": {
-    "message": "hide and show the chat"
-  },
-  "welcome_s2_d": {
-    "message": "the hide button in the chat's tab bar tucks it away. click the thin white strip at the edge of the page to bring it back"
-  },
-  "welcome_s3_t": {
-    "message": "sign in (optional)"
-  },
-  "welcome_s3_d": {
-    "message": "an account lets you send to twitch, kick and youtube at once, and use your own emotes on every device"
   },
   "mc_mtb_l_purge": {
     "message": "clear"

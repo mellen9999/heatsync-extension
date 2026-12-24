@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "добре дошъл в heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "влез →"
+  "welcome_installed": {
+    "message": "инсталирано!"
   },
-  "welcome_done_title": {
-    "message": "вътре си"
+  "welcome_open": {
+    "message": "отвори стрийм в twitch, kick или youtube"
   },
   "welcome_close": {
     "message": "затвори"
   },
   "welcome_privacy": {
     "message": "поверителност"
-  },
-  "welcome_source": {
-    "message": "изходен код"
   },
   "btn_tab_channel": {
     "message": "канал"
@@ -6827,12 +6824,6 @@
   "mc_set_tour_btn": {
     "message": "покажи обиколката отново"
   },
-  "welcome_get_2": {
-    "message": "за четене на чат не ти трябва акаунт"
-  },
-  "welcome_start_1": {
-    "message": "отвори стрийм в twitch, kick или youtube. чатът на heatsync се появява сам"
-  },
   "mc_settings_mention_sound": {
     "message": "звук при споменаване"
   },
@@ -7663,6 +7654,12 @@
   "mc_tour_settings_d": {
     "message": "бутонът ⚙︎. в ? има помощ, проверка дали си влязъл и тази обиколка отново"
   },
+  "mc_tour_hide_t": {
+    "message": "скрий и покажи чата"
+  },
+  "mc_tour_hide_d": {
+    "message": "бутонът за скриване, или \\, го прибира. тънката бяла ивица на края го връща"
+  },
   "mc_tour_switches_t": {
     "message": "тези са изключени. кликни един, за да го включиш"
   },
@@ -7686,24 +7683,6 @@
   },
   "mc_tour_skip": {
     "message": "пропусни"
-  },
-  "welcome_s1_t": {
-    "message": "отвори стрийм"
-  },
-  "welcome_s1_tour": {
-    "message": "първия път се показва кратка обиколка. можеш да я пропуснеш по всяко време"
-  },
-  "welcome_s2_t": {
-    "message": "скрий и покажи чата"
-  },
-  "welcome_s2_d": {
-    "message": "бутонът за скриване в лентата с табове на чата го прибира. кликни тънката бяла ивица на края на страницата, за да го върнеш"
-  },
-  "welcome_s3_t": {
-    "message": "влез (по желание)"
-  },
-  "welcome_s3_d": {
-    "message": "с акаунт можеш да пишеш в twitch, kick и youtube наведнъж и да ползваш свои emotes на всяко устройство"
   },
   "mc_mtb_l_purge": {
     "message": "изчисти"

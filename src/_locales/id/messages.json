@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "selamat datang di heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "masuk →"
+  "welcome_installed": {
+    "message": "terpasang!"
   },
-  "welcome_done_title": {
-    "message": "kamu sudah masuk"
+  "welcome_open": {
+    "message": "buka stream twitch, kick, atau youtube mana saja"
   },
   "welcome_close": {
     "message": "tutup"
   },
   "welcome_privacy": {
     "message": "privasi"
-  },
-  "welcome_source": {
-    "message": "kode sumber"
   },
   "btn_tab_channel": {
     "message": "channel"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "tampilkan tur lagi"
   },
-  "welcome_get_2": {
-    "message": "membaca chat tidak perlu akun"
-  },
-  "welcome_start_1": {
-    "message": "buka stream twitch, kick, atau youtube mana saja. chat heatsync muncul sendiri"
-  },
   "mc_settings_mention_sound": {
     "message": "suara sebutan"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "tombol ⚙︎. di dalamnya, ? berisi bantuan, cek masuk akunmu, dan tur ini lagi"
   },
+  "mc_tour_hide_t": {
+    "message": "sembunyikan dan tampilkan chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "tombol sembunyikan, atau \\, menyimpannya. garis putih tipis di tepi memunculkannya lagi"
+  },
   "mc_tour_switches_t": {
     "message": "ini mati dulu. klik salah satu untuk menyalakannya"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "lewati"
-  },
-  "welcome_s1_t": {
-    "message": "buka sebuah stream"
-  },
-  "welcome_s1_tour": {
-    "message": "tur singkat muncul saat pertama kali. lewati kapan saja"
-  },
-  "welcome_s2_t": {
-    "message": "sembunyikan dan tampilkan chat"
-  },
-  "welcome_s2_d": {
-    "message": "tombol sembunyikan di bar tab chat menyimpannya. klik garis putih tipis di tepi halaman untuk memunculkannya lagi"
-  },
-  "welcome_s3_t": {
-    "message": "masuk (tidak wajib)"
-  },
-  "welcome_s3_d": {
-    "message": "dengan akun, kamu bisa kirim ke twitch, kick, dan youtube sekaligus, dan memakai emote sendiri di semua perangkat"
   },
   "mc_mtb_l_purge": {
     "message": "bersih"

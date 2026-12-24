@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "καλώς ήρθες στο heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "σύνδεση →"
+  "welcome_installed": {
+    "message": "εγκαταστάθηκε!"
   },
-  "welcome_done_title": {
-    "message": "μπήκες"
+  "welcome_open": {
+    "message": "άνοιξε οποιοδήποτε stream σε twitch, kick ή youtube"
   },
   "welcome_close": {
     "message": "κλείσιμο"
   },
   "welcome_privacy": {
     "message": "απόρρητο"
-  },
-  "welcome_source": {
-    "message": "πηγαίος κώδικας"
   },
   "btn_tab_channel": {
     "message": "κανάλι"
@@ -6827,12 +6824,6 @@
   "mc_set_tour_btn": {
     "message": "εμφάνιση της ξενάγησης ξανά"
   },
-  "welcome_get_2": {
-    "message": "για να διαβάζεις τη συνομιλία δεν χρειάζεσαι λογαριασμό"
-  },
-  "welcome_start_1": {
-    "message": "άνοιξε οποιοδήποτε stream σε twitch, kick ή youtube. η συνομιλία heatsync εμφανίζεται μόνη της"
-  },
   "mc_settings_mention_sound": {
     "message": "ήχος αναφοράς"
   },
@@ -7663,6 +7654,12 @@
   "mc_tour_settings_d": {
     "message": "το κουμπί ⚙︎. το ? μέσα έχει βοήθεια, τον έλεγχο σύνδεσης και ξανά αυτή την ξενάγηση"
   },
+  "mc_tour_hide_t": {
+    "message": "κρύψε και δείξε τη συνομιλία"
+  },
+  "mc_tour_hide_d": {
+    "message": "το κουμπί απόκρυψης, ή \\, την κρύβει. η λεπτή λευκή λωρίδα στην άκρη τη φέρνει πίσω"
+  },
   "mc_tour_switches_t": {
     "message": "αυτά ξεκινούν κλειστά. κάνε κλικ σε ένα για να το ανοίξεις"
   },
@@ -7686,24 +7683,6 @@
   },
   "mc_tour_skip": {
     "message": "παράλειψη"
-  },
-  "welcome_s1_t": {
-    "message": "άνοιξε ένα stream"
-  },
-  "welcome_s1_tour": {
-    "message": "την πρώτη φορά εμφανίζεται μια σύντομη ξενάγηση. παράλειψέ την όποτε θες"
-  },
-  "welcome_s2_t": {
-    "message": "κρύψε και δείξε τη συνομιλία"
-  },
-  "welcome_s2_d": {
-    "message": "το κουμπί απόκρυψης στη μπάρα καρτελών της συνομιλίας την κρύβει. κάνε κλικ στη λεπτή λευκή λωρίδα στην άκρη της σελίδας για να τη φέρεις πίσω"
-  },
-  "welcome_s3_t": {
-    "message": "σύνδεση (προαιρετικά)"
-  },
-  "welcome_s3_d": {
-    "message": "με έναν λογαριασμό στέλνεις σε twitch, kick και youtube μαζί και χρησιμοποιείς τα δικά σου emotes σε κάθε συσκευή"
   },
   "mc_mtb_l_purge": {
     "message": "σβήσιμο"

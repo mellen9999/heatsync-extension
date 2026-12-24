@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "welkom bij heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "inloggen →"
+  "welcome_installed": {
+    "message": "geïnstalleerd!"
   },
-  "welcome_done_title": {
-    "message": "je bent binnen"
+  "welcome_open": {
+    "message": "open een willekeurige stream op twitch, kick of youtube"
   },
   "welcome_close": {
     "message": "sluiten"
   },
   "welcome_privacy": {
     "message": "privacy"
-  },
-  "welcome_source": {
-    "message": "broncode"
   },
   "btn_tab_channel": {
     "message": "kanaal"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "toon de rondleiding opnieuw"
   },
-  "welcome_get_2": {
-    "message": "chat lezen kan zonder account"
-  },
-  "welcome_start_1": {
-    "message": "open een willekeurige stream op twitch, kick of youtube. de heatsync-chat verschijnt vanzelf"
-  },
   "mc_settings_mention_sound": {
     "message": "vermeldingsgeluid"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "de ⚙︎-knop. de ? daarin heeft hulp, je inlogcontroles en deze rondleiding nog eens"
   },
+  "mc_tour_hide_t": {
+    "message": "verberg en toon de chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "de verbergknop, of \\, bergt hem op. de dunne witte streep aan de rand haalt hem terug"
+  },
   "mc_tour_switches_t": {
     "message": "deze staan eerst uit. klik op een schakelaar om hem aan te zetten"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "overslaan"
-  },
-  "welcome_s1_t": {
-    "message": "open een stream"
-  },
-  "welcome_s1_tour": {
-    "message": "de eerste keer komt er een korte rondleiding. je kunt hem altijd overslaan"
-  },
-  "welcome_s2_t": {
-    "message": "verberg en toon de chat"
-  },
-  "welcome_s2_d": {
-    "message": "met de verbergknop in de tabbalk van de chat berg je hem op. klik op de dunne witte streep aan de rand van de pagina om hem terug te halen"
-  },
-  "welcome_s3_t": {
-    "message": "inloggen (niet verplicht)"
-  },
-  "welcome_s3_d": {
-    "message": "met een account kun je tegelijk naar twitch, kick en youtube sturen, en je eigen emotes op elk apparaat gebruiken"
   },
   "mc_mtb_l_purge": {
     "message": "wis"

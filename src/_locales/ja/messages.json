@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "heatsyncへようこそ"
   },
-  "welcome_cta_kick": {
-    "message": "ログイン →"
+  "welcome_installed": {
+    "message": "インストールしました！"
   },
-  "welcome_done_title": {
-    "message": "準備完了"
+  "welcome_open": {
+    "message": "twitch・kick・youtube のどの配信でも開いてください"
   },
   "welcome_close": {
     "message": "閉じる"
   },
   "welcome_privacy": {
     "message": "プライバシー"
-  },
-  "welcome_source": {
-    "message": "ソース"
   },
   "btn_tab_channel": {
     "message": "チャンネル"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "ツアーをもう一度見る"
   },
-  "welcome_get_2": {
-    "message": "チャットを読むだけならアカウントは不要です"
-  },
-  "welcome_start_1": {
-    "message": "twitch・kick・youtube のどの配信でも開いてください。heatsync のチャットが自動で表示されます"
-  },
   "mc_settings_mention_sound": {
     "message": "メンション音"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎ ボタン。中の ? にヘルプ、ログインの確認、このツアーがあります"
   },
+  "mc_tour_hide_t": {
+    "message": "チャットを隠す・表示する"
+  },
+  "mc_tour_hide_d": {
+    "message": "隠すボタン、または \\ でしまえます。端にある細い白い線で戻せます"
+  },
   "mc_tour_switches_t": {
     "message": "これらは最初オフ。押すとオンになります"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "スキップ"
-  },
-  "welcome_s1_t": {
-    "message": "配信を開く"
-  },
-  "welcome_s1_tour": {
-    "message": "最初に短いツアーが出ます。いつでもスキップできます"
-  },
-  "welcome_s2_t": {
-    "message": "チャットを隠す・表示する"
-  },
-  "welcome_s2_d": {
-    "message": "チャットのタブバーにある隠すボタンでしまえます。戻すには、ページの端にある細い白い線をクリック"
-  },
-  "welcome_s3_t": {
-    "message": "ログイン (任意)"
-  },
-  "welcome_s3_d": {
-    "message": "アカウントがあれば、twitch・kick・youtube に一度に送れて、自分のエモートをどの端末でも使えます"
   },
   "mc_mtb_l_purge": {
     "message": "消す"

@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "bem-vindo ao heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "entrar →"
+  "welcome_installed": {
+    "message": "instalado!"
   },
-  "welcome_done_title": {
-    "message": "você está dentro"
+  "welcome_open": {
+    "message": "abra qualquer live da twitch, kick ou youtube"
   },
   "welcome_close": {
     "message": "fechar"
   },
   "welcome_privacy": {
     "message": "privacidade"
-  },
-  "welcome_source": {
-    "message": "código-fonte"
   },
   "btn_tab_channel": {
     "message": "canal"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "mostrar o tour de novo"
   },
-  "welcome_get_2": {
-    "message": "ler o chat não precisa de conta"
-  },
-  "welcome_start_1": {
-    "message": "abra qualquer live da twitch, kick ou youtube. o chat do heatsync aparece sozinho"
-  },
   "mc_settings_mention_sound": {
     "message": "som de menção"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "o botão ⚙︎. o ? lá dentro tem ajuda, a checagem dos seus logins e este tour de novo"
   },
+  "mc_tour_hide_t": {
+    "message": "esconda e mostre o chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "o botão de esconder, ou \\, guarda ele. a faixa branca fina na borda traz de volta"
+  },
   "mc_tour_switches_t": {
     "message": "estes começam desligados. clique num para ligar"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "pular"
-  },
-  "welcome_s1_t": {
-    "message": "abra uma live"
-  },
-  "welcome_s1_tour": {
-    "message": "um tour rápido aparece na primeira vez. pule quando quiser"
-  },
-  "welcome_s2_t": {
-    "message": "esconda e mostre o chat"
-  },
-  "welcome_s2_d": {
-    "message": "o botão de esconder na barra de abas do chat guarda ele. clique na faixa branca fina na borda da página para trazer de volta"
-  },
-  "welcome_s3_t": {
-    "message": "entre (opcional)"
-  },
-  "welcome_s3_d": {
-    "message": "com uma conta, você envia para twitch, kick e youtube de uma vez e usa seus próprios emotes em qualquer aparelho"
   },
   "mc_mtb_l_purge": {
     "message": "limpar"

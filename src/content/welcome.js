@@ -17,25 +17,24 @@ function t(k) {
   document.title = t('welcome_title')
 })()
 
-// Live success state: the moment oauth completes (in the tab we open), the
-// background script writes auth_token_encrypted to storage.local. Swap the
-// sign-in elements for the "you're in + next action" block so this tab closes
-// the loop instead of sitting stale. Fail-safe: if storage is unavailable we
-// never hide the CTA, so the logged-out path always works.
-;(() => {
-  const KEY = 'auth_token_encrypted'
-  const api = typeof browser !== 'undefined' && browser.storage ? browser : chrome
-  if (!api?.storage?.local) return
-  const render = (loggedIn) => {
-    for (const el of document.querySelectorAll('[data-when]')) el.hidden = (el.dataset.when === 'in') !== !!loggedIn
-  }
-  api.storage.local
-    .get(KEY)
-    .then((o) => render(!!o[KEY]))
-    .catch(() => {})
-  api.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && KEY in changes) render(!!changes[KEY].newValue)
-  })
-})()
-
-document.getElementById('hs-close-btn')?.addEventListener('click', () => window.close())
+// close: window.close() works when the page was script-opened; a tab the browser opened for an install may
+// refuse it, so if the page is still here a moment later, the tab is removed by id
+const api = typeof browser !== 'undefined' && browser.tabs ? browser : chrome
+function closeMe() {
+  window.close()
+  setTimeout(async () => {
+    try {
+      const tab = await api.tabs.getCurrent()
+      if (tab?.id != null) await api.tabs.remove(tab.id)
+    } catch {}
+  }, 150)
+}
+const closeBtn = document.getElementById('hs-close-btn')
+closeBtn?.addEventListener('click', closeMe)
+// the button holds focus from the start; Enter and Esc close from anywhere
+closeBtn?.focus()
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' && e.key !== 'Enter') return
+  e.preventDefault() // Enter on the focused button would click it a second time
+  closeMe()
+})

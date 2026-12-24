@@ -1,9 +1,8 @@
 /**
- * The welcome page a new install opens. A 9-year-old has to be able to drive it end to end, so:
- * the first thing it says is how to START (open a stream — reading chat needs no account), with
- * real links to try; step 2 is how to hide and show the chat; signing in comes last and says
- * it is optional. Run for real against happy-dom with chrome.storage faked: the logged-in swap
- * and the language hydrate are behaviour, not text.
+ * The welcome page a new install opens: "installed!", one line (open a stream), one close button. Nothing
+ * else: people close a wall of words, hiding and showing the chat is taught by the first-run tour, and the
+ * popup's "set up heatsync" link goes straight to sign-in. Run for real against happy-dom with the
+ * extension apis faked: the language hydrate and the close paths are behaviour, not text.
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -15,107 +14,122 @@ const HTML = readFileSync(join(ROOT, 'chrome', 'welcome.html'), 'utf8')
 const JS = readFileSync(join(ROOT, 'src', 'content', 'welcome.js'), 'utf8')
 const EN = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 
-const flush = () => new Promise((r) => setTimeout(r, 5))
+const flush = (ms = 5) => new Promise((r) => setTimeout(r, ms))
 
 // the page as the browser builds it: markup, then the script, with the extension apis faked
-async function openPage({ token } = {}) {
+async function openPage({ closeWorks = true, tab = { id: 7 } } = {}) {
   const win = new Window()
   const doc = win.document
   doc.write(HTML.replace(/<script[^>]*src="welcome.js"[^>]*><\/script>/, ''))
-  const store = token ? { auth_token_encrypted: token } : {}
-  const listeners = []
+  const calls = { windowClose: 0, removed: [] }
+  let closed = false
   const chrome = {
     i18n: { getMessage: (k) => `«${k}»` },
-    storage: {
-      local: { get: async (k) => (k in store ? { [k]: store[k] } : {}) },
-      onChanged: { addListener: (fn) => listeners.push(fn) },
+    tabs: {
+      getCurrent: async () => (closed ? undefined : tab), // a closed page has no current tab
+      remove: async (id) => calls.removed.push(id),
     },
   }
-  win.close = () => {}
+  win.close = () => {
+    calls.windowClose++
+    if (closeWorks) closed = true // a browser that honours it takes the page with it
+  }
   new Function('window', 'document', 'chrome', 'browser', JS)(win, doc, chrome, undefined)
   await flush()
-  return { win, doc, listeners, store }
+  return { win, doc, calls }
 }
 
-describe('welcome page: the way a first minute goes', () => {
-  test('it opens with how to start, not with a login: steps are 1 open a stream, 2 hide/show, 3 sign in', async () => {
+describe('welcome page: installed, open a stream, close', () => {
+  test('exactly three things: a heading, one line, one close button', async () => {
     const { doc } = await openPage()
-    const steps = [...doc.querySelectorAll('.steps > li')]
-    expect(steps.length).toBe(3)
-    expect(steps[0].querySelector('h2').getAttribute('data-i18n')).toBe('welcome_s1_t')
-    expect(steps[1].querySelector('h2').getAttribute('data-i18n')).toBe('welcome_s2_t')
-    expect(steps[2].querySelector('h2').getAttribute('data-i18n')).toBe('welcome_s3_t')
-    // nothing about signing in comes before the third step
-    const login = doc.querySelector('a[href="https://heatsync.org/login"]')
-    expect(steps[2].contains(login)).toBe(true)
-    expect(doc.querySelector('.steps').previousElementSibling.querySelector('a')).toBeNull()
+    const main = doc.querySelector('main')
+    expect([...main.children].map((el) => el.tagName)).toEqual(['H1', 'P', 'BUTTON'])
+    expect(doc.querySelectorAll('a, img, footer, ol, ul, h2').length).toBe(0)
+    expect(main.children[0].dataset.i18n).toBe('welcome_installed')
+    expect(main.children[1].dataset.i18n).toBe('welcome_open')
+    expect(main.children[2].id).toBe('hs-close-btn')
+    expect(EN.welcome_installed.message).toBe('installed!')
+    expect(EN.welcome_open.message).toBe('open any twitch, kick or youtube stream')
+    expect(EN.welcome_close.message).toBe('close')
   })
 
-  test('step 1 carries direct links to a twitch, a kick and a youtube page, in new tabs', async () => {
-    const { doc } = await openPage()
-    const links = [...doc.querySelectorAll('.steps > li:first-child a')]
-    const hosts = links.map((a) => new URL(a.href).hostname)
-    expect(hosts).toEqual(['www.twitch.tv', 'kick.com', 'www.youtube.com'])
-    for (const a of links) {
-      expect(a.target).toBe('_blank')
-      expect(a.rel).toContain('noopener')
-      expect(new URL(a.href).protocol).toBe('https:')
-    }
-  })
-
-  test('the primary (white) buttons are the stream links; sign-in is the quiet one, and says optional', async () => {
-    const { doc } = await openPage()
-    const primary = [...doc.querySelectorAll('a.cta')].map((a) => new URL(a.href).hostname)
-    expect(primary).toEqual(['www.twitch.tv', 'kick.com', 'www.youtube.com'])
-    const signIn = doc.querySelector('a[href="https://heatsync.org/login"]')
-    expect(signIn.classList.contains('cta')).toBe(false)
-    expect(EN.welcome_s3_t.message).toContain('optional')
-    expect(EN.welcome_get_2.message).toContain('no account') // the page leads with it
-  })
-
-  test('step 3 says in one line what an account adds', () => {
-    const line = EN.welcome_s3_d.message
-    expect(line).toMatch(/twitch, kick and youtube at once/)
-    expect(line).toMatch(/emotes/)
-    expect(line.length).toBeLessThan(120)
-  })
-
-  test('step 2 teaches both halves: the hide button, and the strip that brings the chat back', () => {
-    expect(EN.welcome_s2_d.message).toMatch(/hide/)
-    expect(EN.welcome_s2_d.message).toMatch(/strip/)
-    expect(EN.welcome_s2_d.message).toMatch(/back/)
-  })
-
-  test('every string on the page is in the catalog, and the page speaks the viewer’s language', async () => {
+  test('the page speaks the viewer’s language: every string is a catalog key, hydrated', async () => {
     const { doc } = await openPage()
     const keys = [...doc.querySelectorAll('[data-i18n]')].map((el) => el.dataset.i18n)
-    expect(keys.length).toBeGreaterThan(8)
+    expect(keys).toEqual(['welcome_installed', 'welcome_open', 'welcome_close'])
     for (const k of keys) expect(EN[k], k).toBeDefined()
     for (const el of doc.querySelectorAll('[data-i18n]')) expect(el.textContent).toBe(`«${el.dataset.i18n}»`)
   })
 
-  test('signing in swaps the button for "you’re in" the moment the token lands, and back on sign-out', async () => {
-    const { doc, listeners } = await openPage()
-    const out = doc.querySelector('[data-when="out"]')
-    const inn = doc.querySelector('[data-when="in"]')
-    expect(out.hidden).toBe(false)
-    expect(inn.hidden).toBe(true)
-    for (const fn of listeners) fn({ auth_token_encrypted: { newValue: 'x' } }, 'local')
-    expect(out.hidden).toBe(true)
-    expect(inn.hidden).toBe(false)
-    for (const fn of listeners) fn({ auth_token_encrypted: { newValue: undefined } }, 'local')
-    expect(out.hidden).toBe(false)
+  test('close holds the focus from the start', async () => {
+    const { doc } = await openPage()
+    expect(doc.activeElement.id).toBe('hs-close-btn')
   })
 
-  test('an already signed-in page opens on "you’re in" with no sign-in button', async () => {
-    const { doc } = await openPage({ token: 'abc' })
-    expect(doc.querySelector('[data-when="out"]').hidden).toBe(true)
-    expect(doc.querySelector('[data-when="in"]').hidden).toBe(false)
+  test('clicking close closes the window', async () => {
+    const { doc, calls } = await openPage()
+    doc.getElementById('hs-close-btn').click()
+    expect(calls.windowClose).toBe(1)
+  })
+
+  test('Esc and Enter close it too', async () => {
+    for (const key of ['Escape', 'Enter']) {
+      const { win, doc, calls } = await openPage()
+      doc.dispatchEvent(new win.KeyboardEvent('keydown', { key, bubbles: true }))
+      expect(calls.windowClose, key).toBe(1)
+    }
+    const { win, doc, calls } = await openPage()
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'a', bubbles: true }))
+    expect(calls.windowClose).toBe(0)
+  })
+
+  test('a browser that refuses window.close() still loses the tab: it is removed by id', async () => {
+    const { doc, calls } = await openPage({ closeWorks: false })
+    doc.getElementById('hs-close-btn').click()
+    expect(calls.removed).toEqual([])
+    await flush(300)
+    expect(calls.removed).toEqual([7])
+  })
+
+  test('a browser that honours window.close() leaves nothing for the fallback to remove', async () => {
+    const { doc, calls } = await openPage({ closeWorks: true })
+    doc.getElementById('hs-close-btn').click()
+    await flush(300)
+    expect(calls.removed).toEqual([])
+  })
+
+  test('the page does not write anything or ask for anything: no storage, no permissions, no sign-in', () => {
+    expect(JS).not.toMatch(/storage|permissions|fetch\(|XMLHttpRequest/)
+    expect(HTML).not.toMatch(/data-when|heatsync\.org|<a /)
   })
 
   test('the words the page dropped are gone from the catalog, not left to rot in 34 files', () => {
-    for (const k of ['welcome_explain', 'welcome_get_title', 'welcome_get_1', 'welcome_get_3', 'welcome_start_title']) {
+    for (const k of [
+      'welcome_explain',
+      'welcome_get_title',
+      'welcome_get_1',
+      'welcome_get_3',
+      'welcome_start_title',
+      'welcome_get_2',
+      'welcome_s1_t',
+      'welcome_s1_tour',
+      'welcome_s2_t',
+      'welcome_s2_d',
+      'welcome_s3_t',
+      'welcome_s3_d',
+      'welcome_start_1',
+      'welcome_optional',
+      'welcome_cta_kick',
+      'welcome_done_title',
+      'welcome_source',
+    ]) {
       expect(EN[k], k).toBeUndefined()
     }
+  })
+
+  test('hiding and showing the chat is the tour’s job, both halves', () => {
+    expect(EN.mc_tour_hide_d.message).toMatch(/hide/)
+    expect(EN.mc_tour_hide_d.message).toMatch(/strip/)
+    expect(EN.mc_tour_hide_d.message).toMatch(/back/)
   })
 })

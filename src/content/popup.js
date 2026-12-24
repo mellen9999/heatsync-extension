@@ -418,7 +418,8 @@ const browser = globalThis.browser || chrome
   }
   setupLink.addEventListener('click', (e) => {
     e.preventDefault()
-    chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') })
+    // the welcome page no longer carries a sign-in: this link goes straight to it
+    chrome.tabs.create({ url: 'https://heatsync.org/login' })
   })
   updateAuthUI()
 

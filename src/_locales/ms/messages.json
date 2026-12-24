@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "selamat datang ke heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "log masuk →"
+  "welcome_installed": {
+    "message": "dipasang!"
   },
-  "welcome_done_title": {
-    "message": "dah masuk"
+  "welcome_open": {
+    "message": "buka mana-mana strim twitch, kick atau youtube"
   },
   "welcome_close": {
     "message": "tutup"
   },
   "welcome_privacy": {
     "message": "privasi"
-  },
-  "welcome_source": {
-    "message": "kod sumber"
   },
   "btn_tab_channel": {
     "message": "saluran"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "tunjukkan lawatan lagi"
   },
-  "welcome_get_2": {
-    "message": "membaca sembang tidak perlukan akaun"
-  },
-  "welcome_start_1": {
-    "message": "buka mana-mana strim twitch, kick atau youtube. sembang heatsync muncul dengan sendirinya"
-  },
   "mc_settings_mention_sound": {
     "message": "bunyi sebutan"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "butang ⚙︎. ? di dalamnya ada bantuan, semakan log masuk anda dan lawatan ini sekali lagi"
   },
+  "mc_tour_hide_t": {
+    "message": "sorok dan tunjuk sembang"
+  },
+  "mc_tour_hide_d": {
+    "message": "butang sorok, atau \\, menyimpannya. jalur putih nipis di tepi membawanya balik"
+  },
   "mc_tour_switches_t": {
     "message": "ini bermula dalam keadaan mati. klik satu untuk hidupkan"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "langkau"
-  },
-  "welcome_s1_t": {
-    "message": "buka satu strim"
-  },
-  "welcome_s1_tour": {
-    "message": "lawatan ringkas muncul kali pertama. langkau bila-bila masa"
-  },
-  "welcome_s2_t": {
-    "message": "sorok dan tunjuk sembang"
-  },
-  "welcome_s2_d": {
-    "message": "butang sorok dalam bar tab sembang menyimpannya. klik jalur putih nipis di tepi halaman untuk membawanya balik"
-  },
-  "welcome_s3_t": {
-    "message": "log masuk (pilihan)"
-  },
-  "welcome_s3_d": {
-    "message": "dengan akaun, anda boleh hantar ke twitch, kick dan youtube serentak, dan guna emote sendiri di setiap peranti"
   },
   "mc_mtb_l_purge": {
     "message": "kosong"

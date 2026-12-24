@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "مرحبًا بك في heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "سجّل الدخول →"
+  "welcome_installed": {
+    "message": "تم التثبيت!"
   },
-  "welcome_done_title": {
-    "message": "أنت جاهز"
+  "welcome_open": {
+    "message": "افتح أي بث على twitch أو kick أو youtube"
   },
   "welcome_close": {
     "message": "إغلاق"
   },
   "welcome_privacy": {
     "message": "الخصوصية"
-  },
-  "welcome_source": {
-    "message": "المصدر"
   },
   "btn_tab_channel": {
     "message": "قناة"
@@ -6827,12 +6824,6 @@
   "mc_set_tour_btn": {
     "message": "أظهر الجولة مجددًا"
   },
-  "welcome_get_2": {
-    "message": "قراءة الدردشة لا تحتاج إلى حساب"
-  },
-  "welcome_start_1": {
-    "message": "افتح أي بث على twitch أو kick أو youtube. تظهر دردشة heatsync من تلقاء نفسها"
-  },
   "mc_settings_mention_sound": {
     "message": "صوت الإشارة"
   },
@@ -7663,6 +7654,12 @@
   "mc_tour_settings_d": {
     "message": "زر ⚙︎. في ? بالداخل مساعدة وفحص تسجيل الدخول وهذه الجولة مرة أخرى"
   },
+  "mc_tour_hide_t": {
+    "message": "أخفِ الدردشة وأظهرها"
+  },
+  "mc_tour_hide_d": {
+    "message": "زر الإخفاء، أو \\، يخفيها. الشريط الأبيض الرفيع عند الحافة يعيدها"
+  },
   "mc_tour_switches_t": {
     "message": "هذه مطفأة في البداية. اضغط على واحد لتشغيله"
   },
@@ -7686,24 +7683,6 @@
   },
   "mc_tour_skip": {
     "message": "تخطي"
-  },
-  "welcome_s1_t": {
-    "message": "افتح بثًّا"
-  },
-  "welcome_s1_tour": {
-    "message": "تظهر جولة قصيرة في أول مرة. يمكنك تخطيها في أي وقت"
-  },
-  "welcome_s2_t": {
-    "message": "أخفِ الدردشة وأظهرها"
-  },
-  "welcome_s2_d": {
-    "message": "زر الإخفاء في شريط تبويبات الدردشة يخفيها. اضغط على الشريط الأبيض الرفيع عند حافة الصفحة لإعادتها"
-  },
-  "welcome_s3_t": {
-    "message": "سجّل الدخول (اختياري)"
-  },
-  "welcome_s3_d": {
-    "message": "الحساب يتيح لك الإرسال إلى twitch وkick وyoutube معًا، واستخدام إيموتسك الخاصة على كل جهاز"
   },
   "mc_mtb_l_purge": {
     "message": "مسح"

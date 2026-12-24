@@ -126,7 +126,8 @@ describe('sign-in goes to the chooser', () => {
   test('no surface links the twitch-only oauth route for a plain sign-in', () => {
     for (const f of ['notifs.js', 'whispers.js']) expect(mc(f)).not.toMatch(/api\/auth\/login(?!\?scopes)/)
     expect(mc('bootstrap.js')).toContain("const HS_LOGIN_URL = 'https://heatsync.org/login'")
-    expect(read('chrome', 'welcome.html')).toContain('href="https://heatsync.org/login"')
+    // the popup's "set up heatsync" link goes straight to the chooser (the welcome page no longer carries a sign-in)
+    expect(read('src', 'content', 'popup.js')).toContain("chrome.tabs.create({ url: 'https://heatsync.org/login' })")
     expect(read('src', 'content', 'heatsync-button.js')).not.toContain('api/auth/login')
   })
 })

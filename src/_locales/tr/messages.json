@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "heatsync'e hoş geldin"
   },
-  "welcome_cta_kick": {
-    "message": "giriş yap →"
+  "welcome_installed": {
+    "message": "yüklendi!"
   },
-  "welcome_done_title": {
-    "message": "içerdesin"
+  "welcome_open": {
+    "message": "twitch, kick veya youtube'da herhangi bir yayını aç"
   },
   "welcome_close": {
     "message": "kapat"
   },
   "welcome_privacy": {
     "message": "gizlilik"
-  },
-  "welcome_source": {
-    "message": "kaynak kod"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "turu tekrar göster"
   },
-  "welcome_get_2": {
-    "message": "sohbeti okumak için hesap gerekmez"
-  },
-  "welcome_start_1": {
-    "message": "twitch, kick veya youtube'da herhangi bir yayını aç. heatsync sohbeti kendiliğinden çıkar"
-  },
   "mc_settings_mention_sound": {
     "message": "bahsedilme sesi"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎ düğmesi. içindeki ? yardımı, giriş kontrollerini ve bu turu tekrar gösterir"
   },
+  "mc_tour_hide_t": {
+    "message": "sohbeti gizle ve göster"
+  },
+  "mc_tour_hide_d": {
+    "message": "gizle düğmesi veya \\ onu saklar. kenardaki ince beyaz şerit geri getirir"
+  },
   "mc_tour_switches_t": {
     "message": "bunlar başta kapalı. açmak için birine tıkla"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "geç"
-  },
-  "welcome_s1_t": {
-    "message": "bir yayın aç"
-  },
-  "welcome_s1_tour": {
-    "message": "ilk seferde kısa bir tur çıkar. istediğin zaman geçebilirsin"
-  },
-  "welcome_s2_t": {
-    "message": "sohbeti gizle ve göster"
-  },
-  "welcome_s2_d": {
-    "message": "sohbetin sekme çubuğundaki gizle düğmesi onu saklar. geri getirmek için sayfanın kenarındaki ince beyaz şeride tıkla"
-  },
-  "welcome_s3_t": {
-    "message": "giriş yap (isteğe bağlı)"
-  },
-  "welcome_s3_d": {
-    "message": "bir hesapla twitch, kick ve youtube'a aynı anda mesaj gönderebilir, kendi emote'larını her cihazda kullanabilirsin"
   },
   "mc_mtb_l_purge": {
     "message": "temizle"

@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "добро пожаловать в heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "войти →"
+  "welcome_installed": {
+    "message": "установлено!"
   },
-  "welcome_done_title": {
-    "message": "ты в деле"
+  "welcome_open": {
+    "message": "открой любую трансляцию на twitch, kick или youtube"
   },
   "welcome_close": {
     "message": "закрыть"
   },
   "welcome_privacy": {
     "message": "конфиденциальность"
-  },
-  "welcome_source": {
-    "message": "исходный код"
   },
   "btn_tab_channel": {
     "message": "канал"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "показать тур снова"
   },
-  "welcome_get_2": {
-    "message": "чтобы читать чат, аккаунт не нужен"
-  },
-  "welcome_start_1": {
-    "message": "открой любую трансляцию на twitch, kick или youtube. чат heatsync появится сам"
-  },
   "mc_settings_mention_sound": {
     "message": "звук упоминания"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "кнопка ⚙︎. внутри ? — там справка, проверка входа и этот тур ещё раз"
   },
+  "mc_tour_hide_t": {
+    "message": "скрыть и показать чат"
+  },
+  "mc_tour_hide_d": {
+    "message": "кнопка скрытия или \\ убирает чат. тонкая белая полоска у края возвращает его"
+  },
   "mc_tour_switches_t": {
     "message": "эти выключены. нажми на нужную, чтобы включить"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "пропустить"
-  },
-  "welcome_s1_t": {
-    "message": "открой стрим"
-  },
-  "welcome_s1_tour": {
-    "message": "в первый раз покажется короткий тур. его можно пропустить в любой момент"
-  },
-  "welcome_s2_t": {
-    "message": "скрыть и показать чат"
-  },
-  "welcome_s2_d": {
-    "message": "кнопка скрытия в панели вкладок чата убирает его. нажми на тонкую белую полоску у края страницы, чтобы вернуть"
-  },
-  "welcome_s3_t": {
-    "message": "войди (по желанию)"
-  },
-  "welcome_s3_d": {
-    "message": "с аккаунтом можно писать сразу в twitch, kick и youtube и пользоваться своими эмоутами на всех устройствах"
   },
   "mc_mtb_l_purge": {
     "message": "очистка"

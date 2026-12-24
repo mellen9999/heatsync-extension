@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "heatsync에 오신 걸 환영합니다"
   },
-  "welcome_cta_kick": {
-    "message": "로그인 →"
+  "welcome_installed": {
+    "message": "설치됐어요!"
   },
-  "welcome_done_title": {
-    "message": "준비 완료"
+  "welcome_open": {
+    "message": "twitch, kick, youtube 방송 아무거나 여세요"
   },
   "welcome_close": {
     "message": "닫기"
   },
   "welcome_privacy": {
     "message": "개인정보처리방침"
-  },
-  "welcome_source": {
-    "message": "소스"
   },
   "btn_tab_channel": {
     "message": "채널"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "투어 다시 보기"
   },
-  "welcome_get_2": {
-    "message": "채팅을 읽는 데는 계정이 필요 없어요"
-  },
-  "welcome_start_1": {
-    "message": "twitch, kick, youtube 방송 아무거나 여세요. heatsync 채팅이 저절로 나타나요"
-  },
   "mc_settings_mention_sound": {
     "message": "멘션 소리"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎ 버튼이에요. 안의 ? 에 도움말, 로그인 확인, 이 투어가 있어요"
   },
+  "mc_tour_hide_t": {
+    "message": "채팅 숨기기와 보이기"
+  },
+  "mc_tour_hide_d": {
+    "message": "숨김 버튼이나 \\ 로 치워요. 가장자리의 얇은 흰 띠로 다시 불러와요"
+  },
   "mc_tour_switches_t": {
     "message": "이 스위치들은 꺼져 있어요. 눌러서 켜요"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "건너뛰기"
-  },
-  "welcome_s1_t": {
-    "message": "방송 열기"
-  },
-  "welcome_s1_tour": {
-    "message": "처음에 짧은 투어가 나와요. 언제든 건너뛸 수 있어요"
-  },
-  "welcome_s2_t": {
-    "message": "채팅 숨기기와 보이기"
-  },
-  "welcome_s2_d": {
-    "message": "채팅 탭 바의 숨김 버튼으로 치워요. 다시 보려면 페이지 가장자리의 얇은 흰 띠를 눌러요"
-  },
-  "welcome_s3_t": {
-    "message": "로그인 (선택)"
-  },
-  "welcome_s3_d": {
-    "message": "계정이 있으면 twitch, kick, youtube에 한 번에 보내고, 내 이모트를 모든 기기에서 쓸 수 있어요"
   },
   "mc_mtb_l_purge": {
     "message": "지우기"

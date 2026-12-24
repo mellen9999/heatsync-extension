@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "chào mừng đến với heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "đăng nhập →"
+  "welcome_installed": {
+    "message": "đã cài đặt!"
   },
-  "welcome_done_title": {
-    "message": "bạn đã vào rồi"
+  "welcome_open": {
+    "message": "mở bất kỳ luồng nào trên twitch, kick hoặc youtube"
   },
   "welcome_close": {
     "message": "đóng"
   },
   "welcome_privacy": {
     "message": "quyền riêng tư"
-  },
-  "welcome_source": {
-    "message": "mã nguồn"
   },
   "btn_tab_channel": {
     "message": "kênh"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "xem lại tour"
   },
-  "welcome_get_2": {
-    "message": "đọc chat không cần tài khoản"
-  },
-  "welcome_start_1": {
-    "message": "mở bất kỳ luồng nào trên twitch, kick hoặc youtube. chat heatsync tự hiện ra"
-  },
   "mc_settings_mention_sound": {
     "message": "âm báo nhắc tên"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "nút ⚙︎. bên trong, ? có phần trợ giúp, kiểm tra đăng nhập và hướng dẫn này một lần nữa"
   },
+  "mc_tour_hide_t": {
+    "message": "ẩn và hiện chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "nút ẩn, hoặc \\, sẽ giấu chat đi. dải trắng mỏng ở mép đưa nó trở lại"
+  },
   "mc_tour_switches_t": {
     "message": "mấy cái này lúc đầu đang tắt. bấm vào một cái để bật"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "bỏ qua"
-  },
-  "welcome_s1_t": {
-    "message": "mở một stream"
-  },
-  "welcome_s1_tour": {
-    "message": "lần đầu sẽ hiện một hướng dẫn ngắn. bạn bỏ qua lúc nào cũng được"
-  },
-  "welcome_s2_t": {
-    "message": "ẩn và hiện chat"
-  },
-  "welcome_s2_d": {
-    "message": "nút ẩn trên thanh tab của chat sẽ giấu chat đi. bấm vào dải trắng mỏng ở mép trang để đưa nó trở lại"
-  },
-  "welcome_s3_t": {
-    "message": "đăng nhập (không bắt buộc)"
-  },
-  "welcome_s3_d": {
-    "message": "có tài khoản, bạn gửi được tin tới twitch, kick và youtube cùng lúc, và dùng emote của riêng mình trên mọi thiết bị"
   },
   "mc_mtb_l_purge": {
     "message": "dọn"

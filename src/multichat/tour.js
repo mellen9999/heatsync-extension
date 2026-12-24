@@ -1,8 +1,8 @@
 // first-run tour — one small card above the chat pane, shown once per device.
 //
 // The overlay replaces the site's own chat, so a new viewer could not see what it
-// does: the row menu, the commands, the search box, the tabs, where settings are,
-// and three useful switches that ship OFF (timestamps, vi
+// does: the row menu, the commands, the search box, the tabs, where settings are, how to
+// hide the chat and get it back, and three useful switches that ship OFF (timestamps, vi
 // keys, the mod hover buttons; the hover copy + reply buttons ship ON, the card still offers the switch). The card walks through them one card at a time,
 // one idea each, one or two short lines; the last card holds the switches.
 //
@@ -39,7 +39,7 @@ const TOUR_STEP_KEY_OLD = 'hs_tour_step'
 // The cards, in order. A card's words are mc_tour_<id>_t (title) and mc_tour_<id>_d (one or
 // two short lines). A card that owns switches (TOUR_ROWS .card) has no line of its own: the
 // switches are its body. 'look' comes first: the chat's looks are judged in the first seconds.
-const TOUR_STEPS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
+const TOUR_STEPS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'hide', 'switches']
 const TOUR_LAST = TOUR_STEPS.length - 1
 const TOUR_MOD_KEY = 'hs_mod_toolbar_buttons'
 // What the mod switch turns on. The full list stays off by default on purpose
@@ -146,6 +146,7 @@ function tourTargetRect(id) {
     find: '#hs-mc-search-bar',
     tabs: '.hs-mc-tabs-scroll .hs-mc-tab.active',
     settings: '#hs-mc-tabbar [data-tab="settings"]',
+    hide: '#hs-mc-collapse-btn',
   }[id]
   const el = sel && (q(sel) ?? (id === 'tabs' ? q('.hs-mc-tabs-scroll') : null))
   return el?.getBoundingClientRect() ?? null

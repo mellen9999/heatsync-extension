@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "bienvenue sur heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "se connecter →"
+  "welcome_installed": {
+    "message": "installé !"
   },
-  "welcome_done_title": {
-    "message": "c'est bon"
+  "welcome_open": {
+    "message": "ouvre n'importe quel live twitch, kick ou youtube"
   },
   "welcome_close": {
     "message": "fermer"
   },
   "welcome_privacy": {
     "message": "confidentialité"
-  },
-  "welcome_source": {
-    "message": "code source"
   },
   "btn_tab_channel": {
     "message": "chaîne"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "revoir la visite"
   },
-  "welcome_get_2": {
-    "message": "lire le chat ne demande aucun compte"
-  },
-  "welcome_start_1": {
-    "message": "ouvre n'importe quel live twitch, kick ou youtube. le chat heatsync apparaît tout seul"
-  },
   "mc_settings_mention_sound": {
     "message": "son de mention"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "le bouton ⚙︎. dedans, ? montre l'aide, l'état de tes connexions et cette visite"
   },
+  "mc_tour_hide_t": {
+    "message": "cache et montre le chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "le bouton cacher, ou \\, le range. la fine bande blanche au bord le fait revenir"
+  },
   "mc_tour_switches_t": {
     "message": "ceux-ci sont éteints au départ. clique sur un pour l'allumer"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "passer"
-  },
-  "welcome_s1_t": {
-    "message": "ouvre un stream"
-  },
-  "welcome_s1_tour": {
-    "message": "une petite visite s'affiche la première fois. passe-la quand tu veux"
-  },
-  "welcome_s2_t": {
-    "message": "cache et montre le chat"
-  },
-  "welcome_s2_d": {
-    "message": "le bouton cacher dans la barre d'onglets du chat le range. clique sur la fine bande blanche au bord de la page pour le faire revenir"
-  },
-  "welcome_s3_t": {
-    "message": "connecte-toi (facultatif)"
-  },
-  "welcome_s3_d": {
-    "message": "un compte te permet d'écrire sur twitch, kick et youtube en même temps, et d'utiliser tes emotes sur tous tes appareils"
   },
   "mc_mtb_l_purge": {
     "message": "vider"

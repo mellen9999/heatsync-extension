@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "välkommen till heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "logga in →"
+  "welcome_installed": {
+    "message": "installerat!"
   },
-  "welcome_done_title": {
-    "message": "du är med"
+  "welcome_open": {
+    "message": "öppna vilken ström som helst på twitch, kick eller youtube"
   },
   "welcome_close": {
     "message": "stäng"
   },
   "welcome_privacy": {
     "message": "integritet"
-  },
-  "welcome_source": {
-    "message": "källkod"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "visa rundturen igen"
   },
-  "welcome_get_2": {
-    "message": "du behöver inget konto för att läsa chatten"
-  },
-  "welcome_start_1": {
-    "message": "öppna vilken ström som helst på twitch, kick eller youtube. heatsync-chatten dyker upp av sig själv"
-  },
   "mc_settings_mention_sound": {
     "message": "nämnljud"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎-knappen. ? där inne har hjälp, kontroll av din inloggning och den här rundturen igen"
   },
+  "mc_tour_hide_t": {
+    "message": "dölj och visa chatten"
+  },
+  "mc_tour_hide_d": {
+    "message": "dölj-knappen, eller \\, gömmer den. den smala vita remsan i kanten tar tillbaka den"
+  },
   "mc_tour_switches_t": {
     "message": "de här är avstängda från start. klicka på en för att slå på den"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "hoppa över"
-  },
-  "welcome_s1_t": {
-    "message": "öppna en stream"
-  },
-  "welcome_s1_tour": {
-    "message": "en kort rundtur visas första gången. hoppa över den när du vill"
-  },
-  "welcome_s2_t": {
-    "message": "dölj och visa chatten"
-  },
-  "welcome_s2_d": {
-    "message": "dölj-knappen i chattens flikrad gömmer den. klicka på den smala vita remsan i sidans kant för att få tillbaka den"
-  },
-  "welcome_s3_t": {
-    "message": "logga in (valfritt)"
-  },
-  "welcome_s3_d": {
-    "message": "med ett konto kan du skicka till twitch, kick och youtube på en gång och använda dina egna emotes på alla enheter"
   },
   "mc_mtb_l_purge": {
     "message": "rensa"

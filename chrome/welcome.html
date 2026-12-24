@@ -30,107 +30,38 @@
       flex-direction: column;
       gap: 18px;
     }
-    header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-    }
-    header img { width: 48px; height: 48px; }
     h1 {
       font-size: 18px;
-      font-weight: 400;
-    }
-    .lead { text-align: center; }
-    .steps { list-style: none; display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
-    .steps li { display: flex; flex-direction: column; gap: 6px; padding-left: 3ch; position: relative; }
-    .steps li::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      left: 0;
       font-weight: 700;
+      text-align: center;
     }
-    .steps h2 { font-size: 15px; font-weight: 700; text-decoration: underline; }
-    .go { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cta, .cta-alt, .cta-close {
+    p { font-size: 15px; text-align: center; }
+    .cta-close {
       font: inherit;
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.5;
-      padding: 6px 14px;
-      text-decoration: none;
+      padding: 10px 14px;
       text-align: center;
       border-radius: 0;
       cursor: pointer;
+      align-self: center;
+      background: var(--hs-bg);
+      color: var(--hs-fg);
+      border: 1px solid var(--hs-fg);
     }
-    .cta { background: var(--hs-fg); color: var(--hs-bg); border: 1px solid var(--hs-fg); }
-    .cta-alt, .cta-close { background: var(--hs-bg); color: var(--hs-fg); border: 1px solid var(--hs-fg); }
-    .cta-alt { align-self: flex-start; }
-    .cta-close { align-self: center; }
-    .cta:hover, .cta:focus-visible, .cta:active,
-    .cta-alt:hover, .cta-alt:focus-visible, .cta-alt:active,
     .cta-close:hover, .cta-close:focus-visible, .cta-close:active {
       background: var(--hs-fg);
       color: var(--hs-bg);
       border-color: var(--hs-fg);
       outline: none;
     }
-    .ok { color: var(--hs-green); font-size: 15px; }
-    [hidden] { display: none !important; }
-    footer {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      color: var(--hs-fg);
-    }
-    footer a { color: var(--hs-fg); text-decoration: underline; }
-    footer a:hover, footer a:focus-visible {
-      background: var(--hs-fg);
-      color: var(--hs-bg);
-      outline: none;
-    }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <img src="icon-48.png" alt="">
-      <h1 data-i18n="welcome_title">heatsync</h1>
-      <p class="lead" data-i18n="welcome_get_2">reading chat needs no account</p>
-    </header>
-
-    <ol class="steps">
-      <li>
-        <h2 data-i18n="welcome_s1_t">open a stream</h2>
-        <p data-i18n="welcome_start_1">open any twitch, kick or youtube stream. heatsync chat appears by itself</p>
-        <div class="go">
-          <a class="cta" href="https://www.twitch.tv/" target="_blank" rel="noopener">twitch.tv</a>
-          <a class="cta" href="https://kick.com/" target="_blank" rel="noopener">kick.com</a>
-          <a class="cta" href="https://www.youtube.com/live" target="_blank" rel="noopener">youtube.com/live</a>
-        </div>
-        <p class="hint" data-i18n="welcome_s1_tour">a short tour shows up the first time. skip it any time</p>
-      </li>
-      <li>
-        <h2 data-i18n="welcome_s2_t">hide and show the chat</h2>
-        <p data-i18n="welcome_s2_d">the hide button in the chat's tab bar tucks it away. click the thin white strip at the edge of the page to bring it back</p>
-      </li>
-      <li>
-        <h2 data-i18n="welcome_s3_t">sign in (optional)</h2>
-        <p data-i18n="welcome_s3_d">an account lets you send to twitch, kick and youtube at once, and use your own emotes on every device</p>
-        <a class="cta-alt" data-when="out" href="https://heatsync.org/login"
-           target="_blank" rel="noopener" data-i18n="welcome_cta_kick">sign in →</a>
-        <p class="ok" data-when="in" hidden><span class="check">✓</span> <span data-i18n="welcome_done_title">you're in</span></p>
-      </li>
-    </ol>
-
-    <button type="button" class="cta-close" id="hs-close-btn" data-i18n="welcome_close">close</button>
-
-    <footer>
-      <a href="https://heatsync.org/legal/privacy" target="_blank" rel="noopener" data-i18n="welcome_privacy">privacy</a>
-      ·
-      <a href="https://github.com/mellen9999/heatsync-extension" target="_blank" rel="noopener" data-i18n="welcome_source">source</a>
-    </footer>
+    <h1 data-i18n="welcome_installed">installed!</h1>
+    <p data-i18n="welcome_open">open any twitch, kick or youtube stream</p>
+    <button type="button" class="cta-close" id="hs-close-btn" autofocus data-i18n="welcome_close">close</button>
   </main>
 
   <script src="theme-boot.js"></script>

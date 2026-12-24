@@ -1,8 +1,8 @@
 /**
  * s19 — a brand-new user's first five minutes, on a fresh profile, signed out. Everything a
  * person meets before they have set anything up, in the order they meet it:
- *   1 the welcome page that opens by itself on install: renders clean, every link and button
- *     does what it says, no raw translation keys, the page writes nothing it shouldn't
+ *   1 the welcome page that opens by itself on install: "installed!", one line, one close button
+ *     that closes the tab; no raw translation keys, no links, the page writes nothing it shouldn't
  *   2 the first stream on each site: the panel mounts, the tour shows on the FIRST site only,
  *     every card sits fully on screen with its arrow on a real, visible target, the tour is
  *     once per device (seen flag in storage; not back after a reload or on the other sites)
@@ -135,55 +135,14 @@ export async function s19FirstRun() {
     const mine = extErrs.get(w) || []
     if (mine.length) bad('welcome threw', mine)
     else ok('welcome: no page errors, no console errors', 'welcome threw')
-    // what the page and the install wrote (read before any link opens a site: a site's panel consumes the flag)
+    // what the page and the install wrote (read before any site opens: a site's panel consumes the flag)
     const st0 = await stored(env, ['hs_fresh_install_hidden_tabs', 'hs_tour_seen', 'hs_tour_card', 'auth_token_encrypted'])
     if (st0.hs_tour_seen !== undefined || st0.hs_tour_card !== undefined) bad('welcome marked the tour seen/stepped', st0)
     else ok('welcome did not touch the tour flags', 'welcome marked the tour seen/stepped')
     if (st0.hs_fresh_install_hidden_tabs !== true) bad('install did not stamp hs_fresh_install_hidden_tabs', st0)
-    // every link: a click opens the place it names, in a new tab, never in the welcome tab
-    const DOMAINS = ['twitch.tv', 'kick.com', 'youtube.com', 'heatsync.org', 'github.com']
-    for (const l of wp.links) {
-      const dom = DOMAINS.find((d) => new URL(l.href).hostname.endsWith(d))
-      if (!dom || l.target !== '_blank' || !/noopener/.test(l.rel)) {
-        bad(`welcome link "${l.text}" is not a safe new-tab link to a known site`, l)
-        continue
-      }
-      const [pop] = await Promise.all([env.ctx.waitForEvent('page', { timeout: 10_000 }).catch(() => null), w.click(`a[href="${l.href.replace(/"/g, '\\"')}"]`)])
-      if (!pop) {
-        bad(`welcome link "${l.text}" opened nothing`, l)
-        continue
-      }
-      await pop.waitForURL((u: URL) => u.toString() !== 'about:blank', { timeout: 15_000 }).catch(() => {})
-      const got = pop.url()
-      if (!new URL(got || 'about:blank').hostname.endsWith(dom)) bad(`welcome link "${l.text}" went to ${got}`, l)
-      else ok(`welcome link "${l.text}" → ${new URL(got).hostname}`, `welcome link "${l.text}" went to ${got}`)
-      await pop.close().catch(() => {})
-    }
-    if (!w.url().includes('welcome')) bad('a welcome link navigated the welcome tab away', w.url())
-    // the live success state: the sign-in link swaps for "you're in" when a token lands, and back
-    const swap = async (v: boolean) => {
-      await w.evaluate(
-        // @ts-ignore — extension page
-        async (on: boolean) => (on ? chrome.storage.local.set({ auth_token_encrypted: 'e2e-fake' }) : chrome.storage.local.remove('auth_token_encrypted')),
-        v,
-      )
-      return until(
-        () => w.evaluate((on: boolean) => {
-          const vis = (s: string) => !!(document.querySelector(s) as HTMLElement | null)?.offsetParent
-          return vis('[data-when="in"]') === on && vis('[data-when="out"]') === !on
-        }, v),
-        4000,
-      )
-    }
-    const errCount = async () => ((await stored(env, 'hs_errors')).hs_errors || []).length
-    const e0 = await errCount()
-    if (await swap(true)) ok('welcome swaps to "you\'re in" when a token lands')
-    else bad('welcome did not swap sign-in for "you\'re in"', await w.evaluate(() => document.body.innerText))
-    if (await swap(false)) ok('welcome swaps back to sign in when the token goes')
-    else bad('welcome did not swap back to sign in', await w.evaluate(() => document.body.innerText))
-    await sleep(1500)
-    if ((await stored(env, 'auth_token_encrypted')).auth_token_encrypted !== undefined) bad('the test token is still in storage (something rewrote it)')
-    if ((await errCount()) > e0) bad('a token appearing and going logged add-on errors', (await stored(env, 'hs_errors')).hs_errors?.slice(-3))
+    const focusedId = await w.evaluate(() => document.activeElement?.id || '')
+    if (focusedId !== 'hs-close-btn') bad('close should hold the focus on load', focusedId)
+    else ok('close holds the focus on load', 'close should hold the focus on load')
     // the click closes the tab it is on: the driver can lose the page before it reports the click done
     await w.click('#hs-close-btn').catch((e: unknown) => {
       if (!w.isClosed()) throw e

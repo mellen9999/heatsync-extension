@@ -1863,6 +1863,8 @@ mc_tour_done_tip	c30921ce	ff7b93e1
 mc_tour_find_d	9a6a4c19	a9852909
 mc_tour_find_t	3d76d986	9489c3a5
 mc_tour_font_size_tip	c93f41b7	c744691e
+mc_tour_hide_d	8e1e4541	0608f54a
+mc_tour_hide_t	03dacb44	8ec111ed
 mc_tour_hover_reply_tip	609ba731	e0a25e02
 mc_tour_look_t	a6330860	42d06cd0
 mc_tour_menu_d	db01cc96	5ebef155
@@ -2151,16 +2153,7 @@ slash_sec_local	031b150b	461f03ad
 slash_sec_mod	1f1946ad	2e768bb5
 slash_sec_modes	6fda43a7	59fc7ed3
 welcome_close	27cb3b23	fb7d8116
-welcome_cta_kick	ecfc0f55	2de88bac
-welcome_done_title	7c392443	18ce30cf
-welcome_get_2	c39afd3a	15f64cb6
+welcome_installed	b501ad80	3f147fc4
+welcome_open	7d10de38	aae79417
 welcome_privacy	7ea66847	565d2197
-welcome_s1_t	76f291c2	0a5a908d
-welcome_s1_tour	69eb35ea	9261a70f
-welcome_s2_d	29d9b339	66265fbd
-welcome_s2_t	03dacb44	8ec111ed
-welcome_s3_d	66ddb22a	6a2e2efb
-welcome_s3_t	3ca68fae	6cd111f1
-welcome_source	1bcf29d8	9fe5fae0
-welcome_start_1	1f16f205	7051a779
 welcome_title	663ea324	cb499ebc

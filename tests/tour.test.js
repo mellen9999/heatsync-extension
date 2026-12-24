@@ -5,8 +5,8 @@ import { SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
 
 /**
- * First-run tour card (tour.js): seven cards, one idea each (your look, the row menu, commands, search, tabs,
- * settings, then four switches). The switches are a thin skin over the real settings: every one
+ * First-run tour card (tour.js): eight cards, one idea each (your look, the row menu, commands, search, tabs,
+ * settings, hide and show, then four switches). The switches are a thin skin over the real settings: every one
  * writes the registry key the settings panel writes. tour.js runs for real against a happy-dom
  * document with the registry, storage and mod caches faked; wiring checks read the sources.
  */
@@ -93,7 +93,7 @@ describe('tour: the switches are the real settings', () => {
   })
 
   test('the cards teach what the audit said a new viewer cannot find', () => {
-    expect(STEPS).toEqual(['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches'])
+    expect(STEPS).toEqual(['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'hide', 'switches'])
     const body = (id) => EN[`mc_tour_${id}_d`].message
     expect(body('menu')).toMatch(/right-click|menu/)
     expect(`${EN.mc_tour_menu_t.message} ${body('menu')}`).toContain('right-click')
@@ -103,6 +103,10 @@ describe('tour: the switches are the real settings', () => {
     expect(body('tabs')).toContain('alt+9')
     expect(body('tabs')).toContain('+')
     expect(body('settings')).toContain('⚙')
+    // the welcome page no longer teaches this: the tour does, both halves (the button, the strip back)
+    expect(body('hide')).toMatch(/hide/)
+    expect(body('hide')).toMatch(/strip/)
+    expect(body('hide')).toMatch(/back/)
   })
 
   test('each teaching card is one or two short lines', () => {
@@ -418,12 +422,12 @@ describe('tour: behavior', () => {
   })
 
   describe('the cards', () => {
-    test('card 1 is your look, counted "1/7", with next and skip but no back, and no arrow', async () => {
+    test('card 1 is your look, counted "1/8", with next and skip but no back, and no arrow', async () => {
       api = await boot()
       api.initTour()
       await flush()
       expect(reading()).toEqual({
-        n: '1/7',
+        n: '1/8',
         title: 'mc_tour_look_t',
         line: '',
       })
@@ -477,7 +481,7 @@ describe('tour: behavior', () => {
       again.initTour()
       await flush()
       expect(stepNow()).toBe(2)
-      expect(reading().n).toBe('3/7')
+      expect(reading().n).toBe('3/8')
     })
 
     test('a saved step that is not a card starts over rather than showing a blank one', async () => {

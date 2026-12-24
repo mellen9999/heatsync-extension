@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "velkommen til heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "log ind →"
+  "welcome_installed": {
+    "message": "installeret!"
   },
-  "welcome_done_title": {
-    "message": "du er med"
+  "welcome_open": {
+    "message": "åbn en hvilken som helst stream på twitch, kick eller youtube"
   },
   "welcome_close": {
     "message": "luk"
   },
   "welcome_privacy": {
     "message": "privatliv"
-  },
-  "welcome_source": {
-    "message": "kildekode"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -6827,12 +6824,6 @@
   "mc_set_tour_btn": {
     "message": "vis rundvisningen igen"
   },
-  "welcome_get_2": {
-    "message": "du behøver ikke en konto for at læse chatten"
-  },
-  "welcome_start_1": {
-    "message": "åbn en hvilken som helst stream på twitch, kick eller youtube. heatsync-chatten dukker op af sig selv"
-  },
   "mc_settings_mention_sound": {
     "message": "omtalelyd"
   },
@@ -7663,6 +7654,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎-knappen. ? indeni har hjælp, dine login-tjek og denne rundvisning igen"
   },
+  "mc_tour_hide_t": {
+    "message": "skjul og vis chatten"
+  },
+  "mc_tour_hide_d": {
+    "message": "skjul-knappen, eller \\, gemmer den væk. den tynde hvide stribe i kanten henter den tilbage"
+  },
   "mc_tour_switches_t": {
     "message": "disse er slået fra. klik på en for at slå den til"
   },
@@ -7686,24 +7683,6 @@
   },
   "mc_tour_skip": {
     "message": "spring over"
-  },
-  "welcome_s1_t": {
-    "message": "åbn en stream"
-  },
-  "welcome_s1_tour": {
-    "message": "en kort rundvisning dukker op første gang. spring den over når som helst"
-  },
-  "welcome_s2_t": {
-    "message": "skjul og vis chatten"
-  },
-  "welcome_s2_d": {
-    "message": "skjul-knappen i chattens fanelinje gemmer den væk. klik på den tynde hvide stribe i kanten af siden for at få den tilbage"
-  },
-  "welcome_s3_t": {
-    "message": "log ind (valgfrit)"
-  },
-  "welcome_s3_d": {
-    "message": "en konto lader dig sende til twitch, kick og youtube på én gang og bruge dine egne emotes på alle enheder"
   },
   "mc_mtb_l_purge": {
     "message": "ryd"

@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "benvenuto in heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "accedi →"
+  "welcome_installed": {
+    "message": "installato!"
   },
-  "welcome_done_title": {
-    "message": "sei dentro"
+  "welcome_open": {
+    "message": "apri una qualsiasi diretta su twitch, kick o youtube"
   },
   "welcome_close": {
     "message": "chiudi"
   },
   "welcome_privacy": {
     "message": "privacy"
-  },
-  "welcome_source": {
-    "message": "codice sorgente"
   },
   "btn_tab_channel": {
     "message": "canale"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "mostra di nuovo il tour"
   },
-  "welcome_get_2": {
-    "message": "per leggere la chat non serve un account"
-  },
-  "welcome_start_1": {
-    "message": "apri una qualsiasi diretta su twitch, kick o youtube. la chat heatsync compare da sola"
-  },
   "mc_settings_mention_sound": {
     "message": "suono di menzione"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "il pulsante ⚙︎. dentro, ? ha l'aiuto, i controlli degli accessi e di nuovo questo tour"
   },
+  "mc_tour_hide_t": {
+    "message": "nascondi e mostra la chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "il pulsante nascondi, o \\, la mette via. la sottile striscia bianca al bordo la fa tornare"
+  },
   "mc_tour_switches_t": {
     "message": "questi partono spenti. clicca su uno per accenderlo"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "salta"
-  },
-  "welcome_s1_t": {
-    "message": "apri uno stream"
-  },
-  "welcome_s1_tour": {
-    "message": "la prima volta compare un breve tour. saltalo quando vuoi"
-  },
-  "welcome_s2_t": {
-    "message": "nascondi e mostra la chat"
-  },
-  "welcome_s2_d": {
-    "message": "il pulsante nascondi nella barra delle schede della chat la mette via. clicca la sottile striscia bianca al bordo della pagina per farla tornare"
-  },
-  "welcome_s3_t": {
-    "message": "accedi (facoltativo)"
-  },
-  "welcome_s3_d": {
-    "message": "con un account puoi scrivere su twitch, kick e youtube insieme, e usare le tue emote su ogni dispositivo"
   },
   "mc_mtb_l_purge": {
     "message": "pulisci"

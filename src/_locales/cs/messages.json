@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "vítej v heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "přihlásit se →"
+  "welcome_installed": {
+    "message": "nainstalováno!"
   },
-  "welcome_done_title": {
-    "message": "jsi uvnitř"
+  "welcome_open": {
+    "message": "otevři jakýkoli stream na twitchi, kicku nebo youtube"
   },
   "welcome_close": {
     "message": "zavřít"
   },
   "welcome_privacy": {
     "message": "soukromí"
-  },
-  "welcome_source": {
-    "message": "zdrojový kód"
   },
   "btn_tab_channel": {
     "message": "kanál"
@@ -6827,12 +6824,6 @@
   "mc_set_tour_btn": {
     "message": "ukázat prohlídku znovu"
   },
-  "welcome_get_2": {
-    "message": "ke čtení chatu nepotřebuješ účet"
-  },
-  "welcome_start_1": {
-    "message": "otevři jakýkoli stream na twitchi, kicku nebo youtube. chat heatsync se objeví sám"
-  },
   "mc_settings_mention_sound": {
     "message": "zvuk zmínky"
   },
@@ -7663,6 +7654,12 @@
   "mc_tour_settings_d": {
     "message": "tlačítko ⚙︎. ? uvnitř má nápovědu, kontrolu přihlášení a tuto prohlídku znovu"
   },
+  "mc_tour_hide_t": {
+    "message": "schovej a ukaž chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "tlačítko skrýt, nebo \\, chat schová. tenký bílý proužek na kraji ho vrátí"
+  },
   "mc_tour_switches_t": {
     "message": "tyhle jsou vypnuté. klikni na jeden a zapneš ho"
   },
@@ -7686,24 +7683,6 @@
   },
   "mc_tour_skip": {
     "message": "přeskočit"
-  },
-  "welcome_s1_t": {
-    "message": "otevři stream"
-  },
-  "welcome_s1_tour": {
-    "message": "poprvé se ukáže krátká prohlídka. můžeš ji kdykoli přeskočit"
-  },
-  "welcome_s2_t": {
-    "message": "schovej a ukaž chat"
-  },
-  "welcome_s2_d": {
-    "message": "tlačítko skrýt na liště tabů chatu ho schová. klikni na tenký bílý proužek na kraji stránky a chat se vrátí"
-  },
-  "welcome_s3_t": {
-    "message": "přihlas se (nepovinné)"
-  },
-  "welcome_s3_d": {
-    "message": "s účtem můžeš psát na twitch, kick a youtube naráz a používat svoje emotky na každém zařízení"
   },
   "mc_mtb_l_purge": {
     "message": "smazat"

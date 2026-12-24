@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "ยินดีต้อนรับสู่ heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "ล็อกอิน →"
+  "welcome_installed": {
+    "message": "ติดตั้งแล้ว!"
   },
-  "welcome_done_title": {
-    "message": "เข้าแล้ว"
+  "welcome_open": {
+    "message": "เปิดสตรีม twitch, kick หรือ youtube ไหนก็ได้"
   },
   "welcome_close": {
     "message": "ปิด"
   },
   "welcome_privacy": {
     "message": "ความเป็นส่วนตัว"
-  },
-  "welcome_source": {
-    "message": "ซอร์สโค้ด"
   },
   "btn_tab_channel": {
     "message": "ช่อง"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "แสดงทัวร์อีกครั้ง"
   },
-  "welcome_get_2": {
-    "message": "อ่านแชตไม่ต้องมีบัญชี"
-  },
-  "welcome_start_1": {
-    "message": "เปิดสตรีม twitch, kick หรือ youtube ไหนก็ได้ แชต heatsync จะขึ้นมาเอง"
-  },
   "mc_settings_mention_sound": {
     "message": "เสียงเมนชัน"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "ปุ่ม ⚙︎ ข้างในมี ? ซึ่งมีวิธีใช้ ตัวเช็กการเข้าสู่ระบบ และทัวร์นี้อีกครั้ง"
   },
+  "mc_tour_hide_t": {
+    "message": "ซ่อนและแสดงแชท"
+  },
+  "mc_tour_hide_d": {
+    "message": "ปุ่มซ่อนหรือ \\ จะเก็บแชทไว้ แถบสีขาวบาง ๆ ที่ขอบเรียกกลับมา"
+  },
   "mc_tour_switches_t": {
     "message": "สวิตช์เหล่านี้ปิดอยู่ตอนแรก คลิกอันที่ต้องการเพื่อเปิด"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "ข้าม"
-  },
-  "welcome_s1_t": {
-    "message": "เปิดสตรีม"
-  },
-  "welcome_s1_tour": {
-    "message": "ครั้งแรกจะมีทัวร์สั้น ๆ โผล่ขึ้นมา ข้ามได้ทุกเมื่อ"
-  },
-  "welcome_s2_t": {
-    "message": "ซ่อนและแสดงแชท"
-  },
-  "welcome_s2_d": {
-    "message": "ปุ่มซ่อนในแถบแท็บของแชทจะเก็บแชทไว้ คลิกแถบสีขาวบาง ๆ ที่ขอบหน้าเพื่อเรียกกลับมา"
-  },
-  "welcome_s3_t": {
-    "message": "เข้าสู่ระบบ (ไม่บังคับ)"
-  },
-  "welcome_s3_d": {
-    "message": "มีบัญชีแล้วส่งข้อความไป twitch, kick และ youtube พร้อมกันได้ และใช้อีโมตของคุณเองได้ในทุกอุปกรณ์"
   },
   "mc_mtb_l_purge": {
     "message": "ล้าง"

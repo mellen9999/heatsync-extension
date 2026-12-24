@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "tervetuloa heatsynciin"
   },
-  "welcome_cta_kick": {
-    "message": "kirjaudu →"
+  "welcome_installed": {
+    "message": "asennettu!"
   },
-  "welcome_done_title": {
-    "message": "olet sisällä"
+  "welcome_open": {
+    "message": "avaa mikä tahansa twitch-, kick- tai youtube-lähetys"
   },
   "welcome_close": {
     "message": "sulje"
   },
   "welcome_privacy": {
     "message": "yksityisyys"
-  },
-  "welcome_source": {
-    "message": "lähdekoodi"
   },
   "btn_tab_channel": {
     "message": "kanava"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "näytä esittely uudelleen"
   },
-  "welcome_get_2": {
-    "message": "chatin lukemiseen ei tarvita tiliä"
-  },
-  "welcome_start_1": {
-    "message": "avaa mikä tahansa twitch-, kick- tai youtube-lähetys. heatsync-chat ilmestyy itsestään"
-  },
   "mc_settings_mention_sound": {
     "message": "maininta-ääni"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎-nappi. sen sisällä ? näyttää ohjeen, kirjautumistarkistukset ja tämän esittelyn uudestaan"
   },
+  "mc_tour_hide_t": {
+    "message": "piilota ja näytä chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "piilotusnappi tai \\ kätkee chatin. reunan ohut valkoinen kaista tuo sen takaisin"
+  },
   "mc_tour_switches_t": {
     "message": "nämä ovat aluksi pois päältä. napsauta yhtä laittaaksesi sen päälle"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "ohita"
-  },
-  "welcome_s1_t": {
-    "message": "avaa lähetys"
-  },
-  "welcome_s1_tour": {
-    "message": "lyhyt esittely ilmestyy ensimmäisellä kerralla. ohita se milloin vain"
-  },
-  "welcome_s2_t": {
-    "message": "piilota ja näytä chat"
-  },
-  "welcome_s2_d": {
-    "message": "chatin välilehtipalkin piilotusnappi kätkee sen. tuo se takaisin napsauttamalla sivun reunan ohutta valkoista kaistaa"
-  },
-  "welcome_s3_t": {
-    "message": "kirjaudu sisään (vapaaehtoista)"
-  },
-  "welcome_s3_d": {
-    "message": "tilillä voit lähettää viestejä twitchiin, kickiin ja youtubeen kerralla ja käyttää omia emotejasi joka laitteella"
   },
   "mc_mtb_l_purge": {
     "message": "tyhjennä"

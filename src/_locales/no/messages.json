@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "velkommen til heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "logg inn →"
+  "welcome_installed": {
+    "message": "installert!"
   },
-  "welcome_done_title": {
-    "message": "du er inne"
+  "welcome_open": {
+    "message": "åpne en hvilken som helst strøm på twitch, kick eller youtube"
   },
   "welcome_close": {
     "message": "lukk"
   },
   "welcome_privacy": {
     "message": "personvern"
-  },
-  "welcome_source": {
-    "message": "kildekode"
   },
   "btn_tab_channel": {
     "message": "kanal"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "vis omvisningen igjen"
   },
-  "welcome_get_2": {
-    "message": "du trenger ikke konto for å lese chatten"
-  },
-  "welcome_start_1": {
-    "message": "åpne en hvilken som helst strøm på twitch, kick eller youtube. heatsync-chatten dukker opp av seg selv"
-  },
   "mc_settings_mention_sound": {
     "message": "omtalelyd"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎-knappen. ? der inne har hjelp, innloggingssjekkene dine og denne omvisningen igjen"
   },
+  "mc_tour_hide_t": {
+    "message": "skjul og vis chatten"
+  },
+  "mc_tour_hide_d": {
+    "message": "skjul-knappen, eller \\, gjemmer den unna. den tynne hvite stripen ved kanten henter den tilbake"
+  },
   "mc_tour_switches_t": {
     "message": "disse er av til å begynne med. klikk på en for å slå den på"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "hopp over"
-  },
-  "welcome_s1_t": {
-    "message": "åpne en strøm"
-  },
-  "welcome_s1_tour": {
-    "message": "en kort omvisning dukker opp første gang. hopp over den når som helst"
-  },
-  "welcome_s2_t": {
-    "message": "skjul og vis chatten"
-  },
-  "welcome_s2_d": {
-    "message": "skjul-knappen i chattens fanelinje gjemmer den unna. klikk den tynne hvite stripen ved kanten av siden for å få den tilbake"
-  },
-  "welcome_s3_t": {
-    "message": "logg inn (valgfritt)"
-  },
-  "welcome_s3_d": {
-    "message": "med en konto kan du sende til twitch, kick og youtube samtidig, og bruke dine egne emotes på alle enheter"
   },
   "mc_mtb_l_purge": {
     "message": "tøm"

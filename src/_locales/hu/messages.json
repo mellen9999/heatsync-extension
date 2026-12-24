@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "üdv a heatsync-en"
   },
-  "welcome_cta_kick": {
-    "message": "jelentkezz be →"
+  "welcome_installed": {
+    "message": "telepítve!"
   },
-  "welcome_done_title": {
-    "message": "bent vagy"
+  "welcome_open": {
+    "message": "nyiss meg bármilyen twitch, kick vagy youtube streamet"
   },
   "welcome_close": {
     "message": "bezár"
   },
   "welcome_privacy": {
     "message": "adatvédelem"
-  },
-  "welcome_source": {
-    "message": "forráskód"
   },
   "btn_tab_channel": {
     "message": "csatorna"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "túra újra megjelenítése"
   },
-  "welcome_get_2": {
-    "message": "a chat olvasásához nem kell fiók"
-  },
-  "welcome_start_1": {
-    "message": "nyiss meg bármilyen twitch, kick vagy youtube streamet. a heatsync chat magától megjelenik"
-  },
   "mc_settings_mention_sound": {
     "message": "megemlítés hangja"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "a ⚙︎ gomb. benne a ? súgót, a bejelentkezés-ellenőrzést és ezt a túrát mutatja újra"
   },
+  "mc_tour_hide_t": {
+    "message": "rejtsd el és mutasd meg a chatet"
+  },
+  "mc_tour_hide_d": {
+    "message": "az elrejtés gomb vagy a \\ eltünteti. a szélén lévő vékony fehér csík visszahozza"
+  },
   "mc_tour_switches_t": {
     "message": "ezek alapból ki vannak kapcsolva. kattints egyre a bekapcsoláshoz"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "kihagyás"
-  },
-  "welcome_s1_t": {
-    "message": "nyiss meg egy streamet"
-  },
-  "welcome_s1_tour": {
-    "message": "először egy rövid túra jelenik meg. bármikor kihagyhatod"
-  },
-  "welcome_s2_t": {
-    "message": "rejtsd el és mutasd meg a chatet"
-  },
-  "welcome_s2_d": {
-    "message": "a chat lapsávjában lévő elrejtés gomb eltünteti. kattints az oldal szélén lévő vékony fehér csíkra, hogy visszahozd"
-  },
-  "welcome_s3_t": {
-    "message": "jelentkezz be (nem kötelező)"
-  },
-  "welcome_s3_d": {
-    "message": "fiókkal egyszerre küldhetsz twitchre, kickre és youtube-ra, és minden eszközön használhatod a saját emote-jaidat"
   },
   "mc_mtb_l_purge": {
     "message": "töröl"

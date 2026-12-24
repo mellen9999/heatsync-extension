@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "bun venit la heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "conectează-te →"
+  "welcome_installed": {
+    "message": "instalat!"
   },
-  "welcome_done_title": {
-    "message": "ești înăuntru"
+  "welcome_open": {
+    "message": "deschide orice stream de pe twitch, kick sau youtube"
   },
   "welcome_close": {
     "message": "închide"
   },
   "welcome_privacy": {
     "message": "confidențialitate"
-  },
-  "welcome_source": {
-    "message": "cod sursă"
   },
   "btn_tab_channel": {
     "message": "canal"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "arată turul din nou"
   },
-  "welcome_get_2": {
-    "message": "pentru a citi chatul nu ai nevoie de cont"
-  },
-  "welcome_start_1": {
-    "message": "deschide orice stream de pe twitch, kick sau youtube. chatul heatsync apare singur"
-  },
   "mc_settings_mention_sound": {
     "message": "sunet de mențiune"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "butonul ⚙︎. ? dinăuntru are ajutor, verificările conectării tale și acest tur din nou"
   },
+  "mc_tour_hide_t": {
+    "message": "ascunde și arată chatul"
+  },
+  "mc_tour_hide_d": {
+    "message": "butonul de ascundere, sau \\, îl strânge. fâșia albă subțire de la margine îl aduce înapoi"
+  },
   "mc_tour_switches_t": {
     "message": "astea pornesc oprite. dă clic pe una ca s-o pornești"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "sari peste"
-  },
-  "welcome_s1_t": {
-    "message": "deschide un stream"
-  },
-  "welcome_s1_tour": {
-    "message": "prima dată apare un tur scurt. îl poți sări oricând"
-  },
-  "welcome_s2_t": {
-    "message": "ascunde și arată chatul"
-  },
-  "welcome_s2_d": {
-    "message": "butonul de ascundere din bara de taburi a chatului îl strânge. dă clic pe fâșia albă subțire de la marginea paginii ca să-l aduci înapoi"
-  },
-  "welcome_s3_t": {
-    "message": "conectează-te (opțional)"
-  },
-  "welcome_s3_d": {
-    "message": "cu un cont poți trimite pe twitch, kick și youtube deodată și îți folosești emoturile pe orice dispozitiv"
   },
   "mc_mtb_l_purge": {
     "message": "șterge"

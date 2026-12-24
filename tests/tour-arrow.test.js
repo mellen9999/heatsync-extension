@@ -65,6 +65,7 @@ describe('tour arrow: targets', () => {
     find: ['hs-mc-search-bar'],
     tabs: ['hs-mc-tabs-scroll', 'hs-mc-tab'],
     settings: ['hs-mc-tabbar', 'data-tab="settings"'],
+    hide: ['hs-mc-collapse-btn'],
     menu: ['hs-mc-messages', 'hs-mc-msg'],
   }
   test('every card with an arrow names something the overlay really builds', () => {
@@ -79,7 +80,7 @@ describe('tour arrow: targets', () => {
   const build = () => {
     doc.body.innerHTML =
       '<div id="hs-mc-tabbar"><div class="hs-mc-tabs-scroll"><button class="hs-mc-tab">a</button><button class="hs-mc-tab active">b</button></div>' +
-      '<button data-tab="settings"></button></div><div id="hs-mc-overlay"><div id="hs-mc-search-bar"></div><div id="hs-mc-tour"></div>' +
+      '<button data-tab="settings"></button><button id="hs-mc-collapse-btn" data-tab="collapse"></button></div><div id="hs-mc-overlay"><div id="hs-mc-search-bar"></div><div id="hs-mc-tour"></div>' +
       '<div id="hs-mc-messages"><div class="hs-mc-msg" id="r1"></div><div class="hs-mc-msg" id="r2"></div><div class="hs-mc-msg" id="r3"></div></div></div><div id="hs-mc-input"></div>'
     const at = (sel, r) => {
       doc.querySelector(sel).getBoundingClientRect = () => r
@@ -93,6 +94,7 @@ describe('tour arrow: targets', () => {
     at('.hs-mc-tab.active', rect(50, 0, 40, 30))
     at('.hs-mc-tabs-scroll', rect(0, 0, 300, 30))
     at('[data-tab="settings"]', rect(350, 0, 30, 30))
+    at('#hs-mc-collapse-btn', rect(320, 0, 30, 30))
     at('#hs-mc-tour', rect(0, 90, 400, 10))
   }
   test('each card resolves to a live rect', () => {

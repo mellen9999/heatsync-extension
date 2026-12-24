@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "欢迎使用 heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "登录 →"
+  "welcome_installed": {
+    "message": "已安装！"
   },
-  "welcome_done_title": {
-    "message": "你已就绪"
+  "welcome_open": {
+    "message": "打开任意 twitch、kick 或 youtube 直播"
   },
   "welcome_close": {
     "message": "关闭"
   },
   "welcome_privacy": {
     "message": "隐私政策"
-  },
-  "welcome_source": {
-    "message": "源码"
   },
   "btn_tab_channel": {
     "message": "频道"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "再看一次导览"
   },
-  "welcome_get_2": {
-    "message": "只看聊天不需要账号"
-  },
-  "welcome_start_1": {
-    "message": "打开任意 twitch、kick 或 youtube 直播。heatsync 聊天会自动出现"
-  },
   "mc_settings_mention_sound": {
     "message": "提及提示音"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎ 按钮。里面的 ? 有帮助、登录检查和再看一遍这个导览"
   },
+  "mc_tour_hide_t": {
+    "message": "隐藏和显示聊天"
+  },
+  "mc_tour_hide_d": {
+    "message": "隐藏按钮或 \\ 可以把它收起来。边缘那条细白条能把它请回来"
+  },
   "mc_tour_switches_t": {
     "message": "这些一开始是关的。点一下就能打开"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "跳过"
-  },
-  "welcome_s1_t": {
-    "message": "打开一个直播"
-  },
-  "welcome_s1_tour": {
-    "message": "第一次会出现一个简短导览。随时都可以跳过"
-  },
-  "welcome_s2_t": {
-    "message": "隐藏和显示聊天"
-  },
-  "welcome_s2_d": {
-    "message": "聊天标签栏里的隐藏按钮可以把它收起来。点页面边缘那条细白条就能把它请回来"
-  },
-  "welcome_s3_t": {
-    "message": "登录（可选）"
-  },
-  "welcome_s3_d": {
-    "message": "有了账号，就能一次发消息到 twitch、kick 和 youtube，还能在每台设备上用你自己的表情"
   },
   "mc_mtb_l_purge": {
     "message": "清除"

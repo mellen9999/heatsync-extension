@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "heatsync में आपका स्वागत है"
   },
-  "welcome_cta_kick": {
-    "message": "साइन इन करो →"
+  "welcome_installed": {
+    "message": "इंस्टॉल हो गया!"
   },
-  "welcome_done_title": {
-    "message": "तुम अंदर हो"
+  "welcome_open": {
+    "message": "twitch, kick या youtube की कोई भी स्ट्रीम खोलें"
   },
   "welcome_close": {
     "message": "बंद करें"
   },
   "welcome_privacy": {
     "message": "गोपनीयता"
-  },
-  "welcome_source": {
-    "message": "सोर्स कोड"
   },
   "btn_tab_channel": {
     "message": "चैनल"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "टूर फिर से दिखाएँ"
   },
-  "welcome_get_2": {
-    "message": "चैट पढ़ने के लिए अकाउंट नहीं चाहिए"
-  },
-  "welcome_start_1": {
-    "message": "twitch, kick या youtube की कोई भी स्ट्रीम खोलें। heatsync चैट अपने आप दिखती है"
-  },
   "mc_settings_mention_sound": {
     "message": "मेंशन की आवाज़"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "⚙︎ बटन। इसके अंदर ? में मदद, आपके साइन इन की जाँच और यह टूर फिर से है"
   },
+  "mc_tour_hide_t": {
+    "message": "चैट छिपाएँ और दिखाएँ"
+  },
+  "mc_tour_hide_d": {
+    "message": "छिपाने वाला बटन, या \\, उसे हटा देता है। किनारे की पतली सफ़ेद पट्टी उसे वापस लाती है"
+  },
   "mc_tour_switches_t": {
     "message": "ये पहले से बंद हैं। चालू करने के लिए किसी पर क्लिक करें"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "छोड़ें"
-  },
-  "welcome_s1_t": {
-    "message": "कोई स्ट्रीम खोलें"
-  },
-  "welcome_s1_tour": {
-    "message": "पहली बार एक छोटा टूर दिखता है। इसे कभी भी छोड़ सकते हैं"
-  },
-  "welcome_s2_t": {
-    "message": "चैट छिपाएँ और दिखाएँ"
-  },
-  "welcome_s2_d": {
-    "message": "चैट के टैब बार में छिपाने वाला बटन उसे हटा देता है। उसे वापस लाने के लिए पेज के किनारे की पतली सफ़ेद पट्टी पर क्लिक करें"
-  },
-  "welcome_s3_t": {
-    "message": "साइन इन करें (ज़रूरी नहीं)"
-  },
-  "welcome_s3_d": {
-    "message": "अकाउंट से आप twitch, kick और youtube पर एक साथ भेज सकते हैं, और हर डिवाइस पर अपने emotes इस्तेमाल कर सकते हैं"
   },
   "mc_mtb_l_purge": {
     "message": "साफ़"

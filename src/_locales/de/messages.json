@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "willkommen bei heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "anmelden →"
+  "welcome_installed": {
+    "message": "installiert!"
   },
-  "welcome_done_title": {
-    "message": "du bist drin"
+  "welcome_open": {
+    "message": "öffne einen beliebigen Stream auf twitch, kick oder youtube"
   },
   "welcome_close": {
     "message": "schließen"
   },
   "welcome_privacy": {
     "message": "datenschutz"
-  },
-  "welcome_source": {
-    "message": "quellcode"
   },
   "btn_tab_channel": {
     "message": "Kanal"
@@ -6827,12 +6824,6 @@
   "mc_set_tour_btn": {
     "message": "tour nochmal zeigen"
   },
-  "welcome_get_2": {
-    "message": "zum Chat lesen brauchst du kein Konto"
-  },
-  "welcome_start_1": {
-    "message": "öffne einen beliebigen Stream auf twitch, kick oder youtube. der heatsync-Chat erscheint von selbst"
-  },
   "mc_settings_mention_sound": {
     "message": "erwähnungston"
   },
@@ -7663,6 +7654,12 @@
   "mc_tour_settings_d": {
     "message": "der ⚙︎-Button. ? darin hat Hilfe, den Anmelde-Check und diese Tour noch einmal"
   },
+  "mc_tour_hide_t": {
+    "message": "chat ausblenden und einblenden"
+  },
+  "mc_tour_hide_d": {
+    "message": "der Ausblenden-Button oder \\ versteckt ihn. der dünne weiße Streifen am Rand holt ihn zurück"
+  },
   "mc_tour_switches_t": {
     "message": "diese sind am Anfang aus. klick auf einen zum Einschalten"
   },
@@ -7686,24 +7683,6 @@
   },
   "mc_tour_skip": {
     "message": "überspringen"
-  },
-  "welcome_s1_t": {
-    "message": "öffne einen Stream"
-  },
-  "welcome_s1_tour": {
-    "message": "beim ersten Mal erscheint eine kurze Tour. du kannst sie jederzeit überspringen"
-  },
-  "welcome_s2_t": {
-    "message": "chat ausblenden und einblenden"
-  },
-  "welcome_s2_d": {
-    "message": "der Ausblenden-Button in der Tab-Leiste des Chats versteckt ihn. klick auf den dünnen weißen Streifen am Seitenrand, um ihn zurückzuholen"
-  },
-  "welcome_s3_t": {
-    "message": "melde dich an (optional)"
-  },
-  "welcome_s3_d": {
-    "message": "mit einem Konto kannst du an twitch, kick und youtube gleichzeitig senden und deine eigenen Emotes auf jedem Gerät nutzen"
   },
   "mc_mtb_l_purge": {
     "message": "löschen"

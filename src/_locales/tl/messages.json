@@ -72,20 +72,17 @@
   "welcome_title": {
     "message": "welcome sa heatsync"
   },
-  "welcome_cta_kick": {
-    "message": "mag-sign in →"
+  "welcome_installed": {
+    "message": "na-install na!"
   },
-  "welcome_done_title": {
-    "message": "nandito ka na"
+  "welcome_open": {
+    "message": "magbukas ng kahit anong stream sa twitch, kick o youtube"
   },
   "welcome_close": {
     "message": "isara"
   },
   "welcome_privacy": {
     "message": "privacy"
-  },
-  "welcome_source": {
-    "message": "source code"
   },
   "btn_tab_channel": {
     "message": "channel"
@@ -6813,12 +6810,6 @@
   "mc_set_tour_btn": {
     "message": "ipakita ulit ang tour"
   },
-  "welcome_get_2": {
-    "message": "hindi kailangan ng account para magbasa ng chat"
-  },
-  "welcome_start_1": {
-    "message": "magbukas ng kahit anong stream sa twitch, kick o youtube. kusang lalabas ang heatsync chat"
-  },
   "mc_settings_mention_sound": {
     "message": "tunog ng mention"
   },
@@ -7649,6 +7640,12 @@
   "mc_tour_settings_d": {
     "message": "ang ⚙︎ button. may tulong ang ? sa loob, mga check ng sign-in mo, at ang tour na ito ulit"
   },
+  "mc_tour_hide_t": {
+    "message": "itago at ipakita ang chat"
+  },
+  "mc_tour_hide_d": {
+    "message": "itinatago ito ng hide button, o \\. ibinabalik ito ng manipis na puting guhit sa gilid"
+  },
   "mc_tour_switches_t": {
     "message": "naka-off ang mga ito sa simula. i-click ang isa para i-on"
   },
@@ -7672,24 +7669,6 @@
   },
   "mc_tour_skip": {
     "message": "laktawan"
-  },
-  "welcome_s1_t": {
-    "message": "magbukas ng stream"
-  },
-  "welcome_s1_tour": {
-    "message": "may maikling tour na lalabas sa unang beses. puwede mo itong laktawan anumang oras"
-  },
-  "welcome_s2_t": {
-    "message": "itago at ipakita ang chat"
-  },
-  "welcome_s2_d": {
-    "message": "itinatago ito ng hide button sa tab bar ng chat. i-click ang manipis na puting guhit sa gilid ng page para maibalik ito"
-  },
-  "welcome_s3_t": {
-    "message": "mag-sign in (opsyonal)"
-  },
-  "welcome_s3_d": {
-    "message": "sa isang account, makakapagpadala ka sa twitch, kick at youtube nang sabay, at magagamit ang sarili mong mga emote sa bawat device"
   },
   "mc_mtb_l_purge": {
     "message": "burahin"

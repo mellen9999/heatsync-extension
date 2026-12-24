@@ -8385,8 +8385,9 @@ function autoAddInputEmotes(text, { relayed = false } = {}) {
   // signed out the add lands on this device's list (emote-list-store.js), and the line's picks ride its ticket as well
   if (!text || !recentRemoteCompletions.size) return null
   const noAccount = typeof hsAuthToken !== 'undefined' && hsAuthToken === false
-  // a whisper or dm sent from a channel's box (/w, /dm, /r) has no room: the room's emote does not draw in it
-  const roomless = !relayed && ['w', 'dm', 'r'].includes(resolveSlashCmd(text)?.cmd)
+  // no account, a room line skips the room's own emotes (the room gives them); a /w, /dm or /r line has no room to give them
+  const roomless = !relayed && noAccount && ['w', 'dm', 'r'].includes(resolveSlashCmd(text)?.cmd)
+  const roomPools = noAccount && !roomless ? activeTabEmotePools() : []
   const adds = []
   const seen = new Set()
   const box = relayed ? null : lawBox()
@@ -8418,14 +8419,8 @@ function autoAddInputEmotes(text, { relayed = false } = {}) {
       swap = true
     }
     if (pendingEmoteOps?.has(word)) continue
-    // no account: only a catalog pick you sent is saved, never what the room or the globals already give you.
-    // A whisper's pick of the room's emote is saved: the line has no room to give it
-    if (
-      noAccount &&
-      !roomless &&
-      activeTabEmotePools().some((p) => p?.get?.(word)?.url && _acPicKey(p.get(word).url) === _acPicKey(rec.url))
-    )
-      continue
+    // no account: only a catalog pick you sent is saved, never what the room or the globals already give you
+    if (roomPools.some((p) => p?.get?.(word)?.url && _acPicKey(p.get(word).url) === _acPicKey(rec.url))) continue
     // Skip heatsync curated globals — server rejects with "global emotes cannot
     // be added to personal inventory" and they already render for everyone, so
     // the POST is wasted and the failure toast misleads ("failed to add Wave"

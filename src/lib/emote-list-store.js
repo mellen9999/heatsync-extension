@@ -112,7 +112,7 @@ async function elRead() {
  */
 async function elReadTrail() {
   const got = await elStore().get([EL_TRAIL, EL_TRAIL_BAD])
-  const text = got[EL_TRAIL] ?? null
+  const text = /** @type {string | null} */ (got[EL_TRAIL] ?? null)
   const d = hsEmoteHistory.decodeHistory(text)
   if (d.bad && got[EL_TRAIL_BAD] == null)
     await elStore()

@@ -1930,8 +1930,8 @@
     // Undo and redo walk the ACCOUNT's emote history; with no login they walk the list on this device
     // (native-device-trail.js), and a 401 (a lapsed login) hides the pair.
     async function fetchHistoryStatus() {
-      const undo = document.getElementById('heatsync-undo-btn')
-      const redo = document.getElementById('heatsync-redo-btn')
+      const undo = /** @type {HTMLButtonElement | null} */ (document.getElementById('heatsync-undo-btn'))
+      const redo = /** @type {HTMLButtonElement | null} */ (document.getElementById('heatsync-redo-btn'))
       const show = (on) => {
         if (undo) undo.hidden = !on
         if (redo) redo.hidden = !on

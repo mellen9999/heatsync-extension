@@ -2,10 +2,10 @@
 // one scope with the other main-*.js parts and main.js at bundle time (build.js MAIN_PARTS, in list order).
 // no wrapper here: the IIFE is the bundle's.
 
-// The marks that follow a name on every surface that draws the plus mark (chat
-// row, feed quote, reply header): the plus tenure, then the picked heatsync badge.
+// The mark that follows a name: the picked heatsync badge. A plus member wears the sub badge before the name
+// instead (subBadgeHtml; the chat row's is in name-marks-data.js) — one heatsync mark per name.
 function hsNameMarksHtml(since, badgeId) {
-  return (since ? renderPlusTenureToken(since) : '') + renderHsBadgeToken(badgeId)
+  return since ? '' : renderHsBadgeToken(badgeId)
 }
 
 // A blocked person, one hidden in this tab (/hide, per tab only), or one the channel's community
@@ -207,12 +207,16 @@ function buildMessageDiv(m, tabId) {
     if (feedUid && !feedHsPaint && mcCosmeticsNeedLookup(feedUid)) queueMcCosmeticsLookup(feedUid)
     const feedPaintStyle = feedHsPaint ? '' : feedUid ? getMcPaintStyle(feedUid) : ''
     const userLink = buildFeedQuoteUserLink(m.feedUser, feedUid, feedHsPaint, feedPaintStyle, m.color)
-    // Plus tenure — same uid this row's paint already resolved above.
+    // Plus member: the sub badge before the name; anyone else's picked badge after it. Same uid this row's paint already resolved above.
     let feedPlusHtml = ''
+    let feedSubHtml = ''
     if (feedUid) {
       const feedSince = getHsPlusTenureSince(feedUid)
       if (feedSince === undefined) queuePlusTenureLookup(feedUid)
-      else feedPlusHtml = hsNameMarksHtml(feedSince, getHsBadgeId(feedUid))
+      else {
+        feedSubHtml = feedSince ? subBadgeHtml(feedSince) : ''
+        feedPlusHtml = hsNameMarksHtml(feedSince, getHsBadgeId(feedUid))
+      }
     }
     const content = m.gone ? escapeHtml(t('mc_profile_deleted_message')) : renderFeedContent(m.text, m.emote_refs)
     // Canonical heat: formatHeat + ° suffix (≥10) + tier color/glow/breathe via heatSpanHtml. Hidden at the baseline 1 — every fresh post starts there and this row never updates, so "name 1:" read as noise.
@@ -229,7 +233,7 @@ function buildMessageDiv(m, tabId) {
     const mediaTagHtml = m.mediaTag
       ? ` <span class="hs-feed-media-tag"${mediaSrc ? ` data-src="${escapeHtml(hsProxyImg(mediaSrc))}" data-cats="${escapeHtml(mediaCats)}"` : ''}>[${escapeHtml(m.mediaTag)}]</span>`
       : ''
-    div.innerHTML = `${tsSpan}${threadLink}${typeTag}${userLink}${feedPlusHtml}${heatHtml}: <span class="hs-feed-body">${content}</span>${mediaTagHtml}`
+    div.innerHTML = `${tsSpan}${threadLink}${typeTag}${feedSubHtml}${userLink}${feedPlusHtml}${heatHtml}: <span class="hs-feed-body">${content}</span>${mediaTagHtml}`
     div.addEventListener('click', (e) => {
       const spoiler = e.target.closest('.hs-spoiler')
       if (spoiler) {
@@ -678,8 +682,8 @@ function buildMessageDiv(m, tabId) {
   // sent through heatsync (by message id, any viewer's): [H] whatever platform echoed it
   const markPlat = hsOriginStamp(m) ? 'heatsync' : m.sentHost || m.platform || 'twitch'
   const plat = mark.cls
-  // after the chatterino badge, before the name: sub flair, 🔥, heat bar. twitch rows; kick and youtube rows wear
-  // the 🔥 only. your own line on any chat (the first echo of a multi-chat send is the one kept, often the kick or youtube copy)
+  // after the chatterino badge, before the name: sub flair, sub badge, heat bar. twitch rows; kick and youtube rows wear
+  // the sub badge only. your own line on any chat (the first echo of a multi-chat send is the one kept, often the kick or youtube copy)
   const marksHtml =
     plat === 'twitch'
       ? hsMarksRowHtml(m, String(uidTwitch || ''))
@@ -714,8 +718,8 @@ function buildMessageDiv(m, tabId) {
   // 7TV paint: twitch-space uid, else the kick_/yt_ namespaced uid (so a re-render
   // keeps a paint that only resolved through the name lookups)
   const paintStyle = hsPaint ? '' : uidTwitch || m.hsPaintUid ? getMcPaintStyle(uidTwitch || m.hsPaintUid) : ''
-  // Plus tenure ("+5mo"/"+3y" beside an active Plus member's name) — an
-  // identity signal, not a cosmetic, so it resolves regardless of the
+  // Plus membership (the sub badge before the name, in marksHtml above; the picked badge after it for everyone
+  // else) — an identity signal, not a cosmetic, so it resolves regardless of the
   // showNamePaints setting. Same uid precedence as hsPaint above: resolved
   // twitch-space uid first, kick/yt-namespaced hsPaintUid fallback.
   const hsPlusUid = uidTwitch || m.hsPaintUid || ''
@@ -919,13 +923,17 @@ function buildMessageDiv(m, tabId) {
   const replyUserCls = `hs-mc-user hs-mc-reply-user${replyHsPaint ? ` ${replyHsPaint.cls}` : ''}`
   const replyUserSplitAttr = replyHsPaint ? replyHsPaint.splitAttr : ''
   const replyUserHtml = replyHsPaint ? replyHsPaint.html : `@${escapeHtml(replyTo?.user || '')}`
-  // Plus tenure ("+5mo"/"+3y") — identity signal, resolves regardless of
-  // the paint setting. Same replyUid the reply-bar paint already resolved.
+  // Plus membership — identity signal, resolves regardless of the paint setting: the sub badge before the
+  // name, the picked badge after it for everyone else. Same replyUid the reply-bar paint already resolved.
   let replyPlusHtml = ''
+  let replySubHtml = ''
   if (replyUid) {
     const replySince = getHsPlusTenureSince(replyUid)
     if (replySince === undefined) queuePlusTenureLookup(replyUid)
-    else replyPlusHtml = hsNameMarksHtml(replySince, getHsBadgeId(replyUid))
+    else {
+      replySubHtml = replySince ? subBadgeHtml(replySince) : ''
+      replyPlusHtml = hsNameMarksHtml(replySince, getHsBadgeId(replyUid))
+    }
   }
   // A blocked user's name + message snippet must not leak through a reply
   // context bar when someone else replies to them. Show a neutral marker
@@ -943,7 +951,7 @@ function buildMessageDiv(m, tabId) {
         // already knew. The trailing caret is the affordance, aria-expanded is
         // the state, and both the universal hover invert and keyboard
         // activation come free once it is a button.
-        `<span class="hs-mc-reply-ctx hs-reply-ctx" role="button" tabindex="0" aria-expanded="false" title="${escapeHtml(replyTo.user)}: ${escapeHtml(replyText)}">&#8618;<a href="https://heatsync.org/user/${encodeURIComponent(replyTo.user)}" target="_blank" rel="noopener noreferrer" class="${replyUserCls}" data-username="${escapeHtml(replyLower)}" data-platform="${escapeHtml(m.platform || 'twitch')}"${replyUidAttr}${replyUserSplitAttr} style="${escapeHtml(replyStyle)}">${replyUserHtml}${bidiClosers(replyTo.user)}</a>${replyPlusHtml}${replyText ? `<span class="hs-mc-reply-snippet">: ${escapeHtml(replyText)}${bidiClosers(replyText)}</span>` : ''}</span> `
+        `<span class="hs-mc-reply-ctx hs-reply-ctx" role="button" tabindex="0" aria-expanded="false" title="${escapeHtml(replyTo.user)}: ${escapeHtml(replyText)}">&#8618;${replySubHtml}<a href="https://heatsync.org/user/${encodeURIComponent(replyTo.user)}" target="_blank" rel="noopener noreferrer" class="${replyUserCls}" data-username="${escapeHtml(replyLower)}" data-platform="${escapeHtml(m.platform || 'twitch')}"${replyUidAttr}${replyUserSplitAttr} style="${escapeHtml(replyStyle)}">${replyUserHtml}${bidiClosers(replyTo.user)}</a>${replyPlusHtml}${replyText ? `<span class="hs-mc-reply-snippet">: ${escapeHtml(replyText)}${bidiClosers(replyText)}</span>` : ''}</span> `
       : ''
   // Redeem label — look up reward title from Hermes cache
   let redeemLabel = ''

@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "lencana sub twitch pengguna heatsync sebelum namanya"
   },
-  "mc_settings_flame_mark": {
-    "message": "api"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 sebelum nama pengguna heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "bar haba"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Tanpa nama"
   },
-  "mc_mark_user": {
-    "message": "pengguna heatsync"
+  "mc_sub_badge_new": {
+    "message": "pelanggan heatsync · baharu"
+  },
+  "mc_sub_badge_one": {
+    "message": "pelanggan heatsync · 1 bulan"
+  },
+  "mc_sub_badge_n": {
+    "message": "pelanggan heatsync · $COUNT$ bulan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "permalink — klik untuk buka, shift-klik untuk tampal dalam sembang"

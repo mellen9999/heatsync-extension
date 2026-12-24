@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "egy heatsync-felhasználó twitch sub jelvénye a neve előtt"
   },
-  "mc_settings_flame_mark": {
-    "message": "láng"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 a heatsync-felhasználó neve előtt"
-  },
   "mc_settings_heat_bars": {
     "message": "hősávok"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Anonim"
   },
-  "mc_mark_user": {
-    "message": "heatsync felhasználó"
+  "mc_sub_badge_new": {
+    "message": "heatsync-előfizető · új"
+  },
+  "mc_sub_badge_one": {
+    "message": "heatsync-előfizető · 1 hónap"
+  },
+  "mc_sub_badge_n": {
+    "message": "heatsync-előfizető · $COUNT$ hónap",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "permalink — kattints a megnyitáshoz, shift+kattintás a chatbe illesztéshez"

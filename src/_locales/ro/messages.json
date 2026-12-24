@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "insigna de abonat twitch a unui utilizator heatsync înaintea numelui"
   },
-  "mc_settings_flame_mark": {
-    "message": "flacără"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 înaintea numelui unui utilizator heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "bare de căldură"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Anonim"
   },
-  "mc_mark_user": {
-    "message": "utilizator heatsync"
+  "mc_sub_badge_new": {
+    "message": "abonat heatsync · nou"
+  },
+  "mc_sub_badge_one": {
+    "message": "abonat heatsync · 1 lună"
+  },
+  "mc_sub_badge_n": {
+    "message": "abonat heatsync · $COUNT$ luni",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "permalink — click pentru a deschide, shift+click pentru a lipi în chat"

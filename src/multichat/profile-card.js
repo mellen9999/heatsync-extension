@@ -1029,7 +1029,7 @@ function renderProfileCardView() {
     navInBar: !floating,
     escapeHtml,
     renderBio: hsExtRenderBio,
-    renderPlusBadge: typeof renderPlusTenureToken === 'function' ? renderPlusTenureToken : undefined,
+    renderPlusBadge: typeof subBadgeHtml === 'function' ? subBadgeHtml : () => '',
     renderBadge: typeof renderHsBadgeToken === 'function' ? renderHsBadgeToken : undefined,
     paintColor: typeof sanitizeColor === 'function' ? sanitizeColor : undefined,
     renderBadges: () => pcRenderBadgesHtml(data, username),

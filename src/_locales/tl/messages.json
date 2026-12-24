@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "ang twitch sub badge ng isang heatsync user bago ang pangalan"
   },
-  "mc_settings_flame_mark": {
-    "message": "apoy"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 bago ang pangalan ng isang heatsync user"
-  },
   "mc_settings_heat_bars": {
     "message": "heat bar"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Anonymous"
   },
-  "mc_mark_user": {
-    "message": "user ng heatsync"
+  "mc_sub_badge_new": {
+    "message": "heatsync sub · bago"
+  },
+  "mc_sub_badge_one": {
+    "message": "heatsync sub · 1 buwan"
+  },
+  "mc_sub_badge_n": {
+    "message": "heatsync sub · $COUNT$ buwan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "permalink — i-click para buksan, shift-click para i-paste sa chat"

@@ -462,10 +462,10 @@ function _renderMessagesImpl(id, opts) {
     // restored rows (reload, tab-switch-back) stay unpainted forever: the
     // cache-restored fast path returns below and never calls
     // buildMessageDiv, which is the only other place that applies a paint.
-    // Plus tenure has the exact same restored-fragment gap as HeatSync
+    // Plus membership has the exact same restored-fragment gap as HeatSync
     // paints above — a cached fragment predates this session's tenure
     // resolution, so an already-active Plus member's restored rows never
-    // show the token without this pass.
+    // show the sub badge without this pass.
     const _restoredCosUids = []
     const _restoredPaintUids = []
     const _restoredPlusUids = []
@@ -483,7 +483,11 @@ function _renderMessagesImpl(id, opts) {
     const _rp4 = performance.now()
     if (_restoredPaintUids.length) updateHsPaintsInPlace([...new Set(_restoredPaintUids)])
     const _rp5 = performance.now()
-    if (_restoredPlusUids.length) applyHsPlusTenureToVisible([...new Set(_restoredPlusUids)])
+    if (_restoredPlusUids.length) {
+      const plusUids = [...new Set(_restoredPlusUids)]
+      applyHsPlusTenureToVisible(plusUids)
+      hsMarksRepaint(new Set(plusUids)) // the sub badge is in the row's marks span
+    }
     const _rp6 = performance.now()
     _restoreParts = {
       prep: Math.round(_rp0 - _renderT0),

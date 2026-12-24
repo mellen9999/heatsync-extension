@@ -113,12 +113,11 @@ globalThis.mcUserCosmetics = new Map()
 globalThis.mcCosmeticsNeedLookup = (uid) => !globalThis.mcUserCosmetics.has(uid)
 globalThis.queueMcCosmeticsLookup = () => {}
 globalThis.getMcPaintStyle = () => null
-// Plus tenure ("+5mo"/"+3y") rides the same mention render site but is a
+// Plus membership (the sub badge) rides the same mention render site but is a
 // separate signal — no active tenure in these double-anchor-bug tests
-// (covered by the dedicated plus-tenure test file).
+// (covered by tests/sub-badge.test.js).
 globalThis.getHsPlusTenureSince = () => null
 globalThis.queuePlusTenureLookup = () => {}
-globalThis.renderPlusTenureToken = () => ''
 
 const TEST_UID = '73266147'
 const TEST_LOWER = 'mellen'

@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "il badge sub di twitch di un utente heatsync prima del nome"
   },
-  "mc_settings_flame_mark": {
-    "message": "fiamma"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 prima del nome di un utente heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "barre di calore"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Anonimo"
   },
-  "mc_mark_user": {
-    "message": "utente heatsync"
+  "mc_sub_badge_new": {
+    "message": "abbonato heatsync · nuovo"
+  },
+  "mc_sub_badge_one": {
+    "message": "abbonato heatsync · 1 mese"
+  },
+  "mc_sub_badge_n": {
+    "message": "abbonato heatsync · $COUNT$ mesi",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "permalink — clic per aprire, maiusc+clic per incollare in chat"

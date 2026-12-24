@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "תג המנוי של twitch של משתמש heatsync לפני שמו"
   },
-  "mc_settings_flame_mark": {
-    "message": "להבה"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 לפני השם של משתמש heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "פסי חום"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "אנונימי"
   },
-  "mc_mark_user": {
-    "message": "משתמש heatsync"
+  "mc_sub_badge_new": {
+    "message": "מנוי heatsync · חדש"
+  },
+  "mc_sub_badge_one": {
+    "message": "מנוי heatsync · חודש 1"
+  },
+  "mc_sub_badge_n": {
+    "message": "מנוי heatsync · $COUNT$ חודשים",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "קישור קבוע — לחץ לפתיחה, shift+לחיצה להדבקה בצ'אט"

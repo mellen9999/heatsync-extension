@@ -4411,6 +4411,11 @@
   let hsPaintSheet = null
   let hsPaintsEnabled = true // showNamePaints
 
+  // the heatsync sub badge on native rows (block below stampHsNativePaint): uid -> ISO plus_since | null
+  const hsSubCache = new Map()
+  const hsSubPending = new Set()
+  let hsSubTimer = null
+
   // Kick cosmetics (7TV paints/badges by username)
   const kickCosmeticsCache = new Map() // username → { paint, badge, fetchedAt }
   const kickCosmeticsPending = new Set()
@@ -5402,7 +5407,7 @@
 
     // The user's own heatsync paint is not a third-party cosmetic: it rides
     // outside the cosmetics gate, like the overlay's.
-    if (!isKick && twitchUid && usernameElement) stampHsNativePaint(usernameElement, twitchUid)
+    if (!isKick && twitchUid && usernameElement) stampHsNativeSender(usernameElement, twitchUid)
 
     // Apply third-party cosmetics (BTTV/FFZ badges + 7TV paints/badges)
     if (isKick) {
@@ -7523,7 +7528,7 @@
     const nameEl =
       preQueriedNameEl || el.querySelector('.chat-author__display-name, [data-a-target="chat-message-username"]')
     if (!nameEl) return
-    stampHsNativePaint(nameEl, userId)
+    stampHsNativeSender(nameEl, userId)
 
     // BTTV badge — dataset flag avoids querySelector
     if (!el.dataset.hsBttvDone && !_peerExts.includes('bttv') && bttvBadgeMap.has(userId)) {
@@ -8128,6 +8133,88 @@
     else queueHsNativePaint(uid)
   }
 
+  // ─── the heatsync sub badge on native rows ───────────────────────────────────
+  // An active heatsync plus member wears the logo badge (lib/sub-badge.js) before the name on twitch's and kick's own
+  // chat, as in the overlay. `plus` rides the same fetch_paints answer the paints do, but it is an identity signal,
+  // not a cosmetic: it is asked whether or not name paints are on. Same id spaces as the paints (twitch id, kick_<id>).
+  // Only a sender's own name takes it, never an @mention of them.
+
+  function queueHsNativeSub(uid) {
+    if (!uid || hsSubCache.has(uid) || hsSubPending.has(uid)) return
+    hsSubPending.add(uid)
+    if (!hsSubTimer) {
+      hsSubTimer = cleanup.setTimeout(() => {
+        hsSubTimer = null
+        flushHsNativeSubBatch()
+      }, 400)
+    }
+  }
+
+  async function flushHsNativeSubBatch() {
+    if (!hsSubPending.size) return
+    const batch = [...hsSubPending].slice(0, HS_PAINT_BATCH)
+    for (const id of batch) hsSubPending.delete(id)
+    let resp = null
+    try {
+      resp = await safeSendMessage({ type: 'fetch_paints', userIds: batch })
+    } catch (_) {}
+    const answered = resp?.paints && typeof resp.paints === 'object' ? resp.paints : null
+    const plus = resp?.plus && typeof resp.plus === 'object' ? resp.plus : {}
+    const changed = new Set()
+    for (const id of batch) {
+      // an id the answer leaves out was not confirmed (a hiccup, not "no membership"): asked again, never cached
+      if (!answered || !Object.hasOwn(answered, id)) {
+        hsSubPending.add(id)
+        continue
+      }
+      if (!hsSubCache.has(id) && hsSubCache.size >= HS_PAINT_CACHE_MAX) {
+        hsSubCache.delete(hsSubCache.keys().next().value)
+      }
+      const since = typeof plus[id] === 'string' && plus[id] ? plus[id] : null
+      if (since) changed.add(id)
+      hsSubCache.set(id, since)
+    }
+    if (changed.size) {
+      for (const el of document.querySelectorAll('[data-hs-sub-uid]')) {
+        if (changed.has(el.dataset.hsSubUid)) placeHsNativeSub(el, hsSubCache.get(el.dataset.hsSubUid))
+      }
+    }
+    if (hsSubPending.size && !hsSubTimer) {
+      hsSubTimer = cleanup.setTimeout(() => {
+        hsSubTimer = null
+        flushHsNativeSubBatch()
+      }, 2000)
+    }
+  }
+
+  /** The badge right before a sender's name: put there for an active member, taken away otherwise. Idempotent. */
+  function placeHsNativeSub(nameEl, since) {
+    const prev = nameEl.previousElementSibling
+    const cur = prev?.classList.contains('hs-sub-badge') ? prev : null
+    if (!since) {
+      cur?.remove()
+      return
+    }
+    if (cur || !nameEl.parentNode) return
+    const badge = buildSubBadge(since)
+    if (badge) nameEl.parentNode.insertBefore(badge, nameEl)
+  }
+
+  /** Register a sender's name for the sub badge: place it now if known, else ask. */
+  function stampHsNativeSub(nameEl, uid) {
+    if (!nameEl || !uid) return
+    if (nameEl.dataset.hsSubUid && nameEl.dataset.hsSubUid !== uid) placeHsNativeSub(nameEl, null)
+    nameEl.dataset.hsSubUid = uid
+    if (hsSubCache.has(uid)) placeHsNativeSub(nameEl, hsSubCache.get(uid))
+    else queueHsNativeSub(uid)
+  }
+
+  /** A sender's name on a native row: their paint and their sub badge. */
+  function stampHsNativeSender(nameEl, uid) {
+    stampHsNativePaint(nameEl, uid)
+    stampHsNativeSub(nameEl, uid)
+  }
+
   function applyKickCosmeticsToMessage(el, kickSlug) {
     if (!kickSlug) return
     const prevSlug = el.dataset.hsCosmeticAppliedFor
@@ -8156,7 +8243,7 @@
 
     // heatsync paint, keyed kick_<id> — the numeric id only ever appears inside
     // that namespaced string (ID-SPACE SAFETY, paints.js)
-    if (/^\d{1,12}$/.test(String(cosmetic.kickId ?? ''))) stampHsNativePaint(nameEl, `kick_${cosmetic.kickId}`)
+    if (/^\d{1,12}$/.test(String(cosmetic.kickId ?? ''))) stampHsNativeSender(nameEl, `kick_${cosmetic.kickId}`)
 
     // 7TV badge (skip when the real 7TV ext is co-installed — duplicate render)
     if (cosmetic.badge && !_peerExts.includes('7tv') && !el.querySelector('.hs-7tv-badge')) {

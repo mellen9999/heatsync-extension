@@ -36,7 +36,7 @@ function carve(src, a, b) {
 const ID_BLOCK = [
   carve(MSG, "if (m.platform === 'kick' && m.user && !m._uidTwitch) {", '  const safeScColor'),
   carve(MSG, '  const hsPaint =\n', '  // 7TV paint: twitch-space').replace('  const hsPaint =\n', '  hsPaint =\n'),
-  carve(MSG, '  const paintStyle =', '  // Plus tenure').replace('  const paintStyle =', '  paintStyle ='),
+  carve(MSG, '  const paintStyle =', '  // Plus membership').replace('  const paintStyle =', '  paintStyle ='),
   carve(MSG, '  let userHref', '  // When painted, drop'),
 ].join('\n')
 
@@ -58,11 +58,11 @@ function identity(m) {
     },
     hsMarksRowHtml: (_m, uid) => {
       calls.marks.push(uid)
-      return '🔥'
+      return 'marks'
     },
     hsMarksSelfRowHtml: (uid) => {
       calls.selfMarks.push(uid)
-      return '🔥'
+      return 'marks'
     },
     isSelf: (r) => r.user === 'me',
     hsPaintRender: (uid) => {
@@ -95,12 +95,12 @@ const SELF_ID = '4242'
 const KICK_ID = '99'
 
 describe('own echo identity vs visible tag', () => {
-  test('(a) own twitch echo typed on kick: [K] tag, twitch identity, flame kept', () => {
+  test('(a) own twitch echo typed on kick: [K] tag, twitch identity, marks kept', () => {
     const m = { user: 'me', userId: SELF_ID, text: 'gm' }
     stampSentHost(m, 'kick')
     const r = identity(m)
     expect(r.platformBadge).toBe('[kick]')
-    expect(r.marksHtml).toBe('🔥')
+    expect(r.marksHtml).toBe('marks')
     expect(r.calls.marks).toEqual([SELF_ID])
     expect(r.userHref).toBe('https://twitch.tv/me')
     expect(r.plat).toBe('twitch')
@@ -115,7 +115,7 @@ describe('own echo identity vs visible tag', () => {
     const r = identity(m)
     expect(r.platformBadge).toBe('[twitch]')
     // your own kick row wears your marks (a multi-chat send keeps whichever echo lands first)...
-    expect(r.marksHtml).toBe('🔥')
+    expect(r.marksHtml).toBe('marks')
     expect(r.uidTwitch).toBe('')
     expect(r.calls.marks).toEqual([])
     expect(r.calls.selfMarks).toEqual(['']) // ...keyed on the twitch-space uid, never the kick id

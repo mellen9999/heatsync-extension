@@ -696,52 +696,46 @@ function updateHsColorsInPlace(userIds) {
   }
 }
 
-// Idempotent single-token placement — skips an anchor that already has a
-// `.hs-plus-tenure` next sibling (a second resolution of the same batch, or a
-// re-render that already inlined the token synchronously).
-function _placeHsPlusTenureToken(el, since) {
+// The reply header's sub badge sits before the name anchor (a row's own is in its marks span, name-marks-data.js).
+// Idempotent: a badge already there stays, one that is not wanted any more (the membership lapsed) goes.
+function _placeHsSubBadge(el, since) {
   if (!el) return
-  const next = el.nextElementSibling
-  if (next?.classList.contains('hs-plus-tenure')) return
-  const token = buildPlusTenureToken(since)
-  if (token) el.insertAdjacentElement('afterend', token)
+  const prev = el.previousElementSibling
+  const cur = prev?.classList?.contains('hs-sub-badge') ? prev : null
+  if (!since) {
+    cur?.remove()
+    return
+  }
+  if (cur) return
+  const badge = buildSubBadge(since)
+  if (badge) el.insertAdjacentElement('beforebegin', badge)
 }
 
-/**
- * Take the tenure token back off. Tenure is public only while entitled (the
- * server re-checks on every read), so "no tenure" for a uid that HAD a token
- * means the membership lapsed — leaving it would keep advertising a paid
- * membership that ended.
- */
-function _removeHsPlusTenureToken(el) {
-  const stale = el?.nextElementSibling
-  if (stale?.classList?.contains('hs-plus-tenure')) stale.remove()
-}
-
-// Apply a resolved PLUS TENURE token (and the heatsync badge, see badges.js) beside visible rows in place — the
-// counterpart to updateHsPaintsInPlace above, fired from its own independent
-// batch (queuePlusTenureLookup/flushHsPaintBatch in paints.js) once tenure
-// resolves. Repaints both the sender username anchor (_uidIndex for a
+// Apply a resolved plus membership (and the picked heatsync badge, see badges.js) beside visible rows in place —
+// the counterpart to updateHsPaintsInPlace above, fired from its own independent
+// batch (queuePlusTenureLookup/flushHsPaintBatch in paints.js) once it
+// resolves. A row's sub badge lives in its marks span (hsMarksRepaint, same batch); this repaints the picked
+// badge after the sender username anchor (_uidIndex for a
 // twitch-space uid, or a data-hs-paint-uid query for a kick/yt-space uid —
-// same lookup updateHsPaintsInPlace uses) and any inline @mention/reply-
-// context anchors (_mentionIndex) for this uid.
+// same lookup updateHsPaintsInPlace uses) and the sub badge + picked badge of reply-context anchors
+// (_mentionIndex) for this uid. A plus member shows the sub badge and no picked badge: one mark per name.
 function applyHsPlusTenureToVisible(userIds) {
   try {
     const container = document.getElementById('hs-mc-messages')
     if (!container) return
     for (const uid of userIds) {
       const since = getHsPlusTenureSince(uid)
+      const badgeId = since ? null : getHsBadgeId(uid)
       const mentionSet = _mentionIndex.get(uid)
       if (mentionSet) {
-        // The "+" tenure token is a sender-identity mark, not part of a name
-        // wherever it appears. Keep it on the reply-context anchor (a reply
-        // header), but NOT on inline @mentions inside message content — a name
-        // typed in someone's message shouldn't sprout a "+".
+        // The sub badge is a sender-identity mark, not part of a name wherever
+        // it appears. Keep it on the reply-context anchor (a reply header), but
+        // NOT on inline @mentions inside message content — a name typed in
+        // someone's message shouldn't sprout a badge.
         for (const el of mentionSet) {
           if (!el.classList.contains('hs-mc-reply-user')) continue
-          if (since) _placeHsPlusTenureToken(el, since)
-          else _removeHsPlusTenureToken(el)
-          placeHsBadgeToken(el, getHsBadgeId(uid))
+          _placeHsSubBadge(el, since)
+          placeHsBadgeToken(el, badgeId)
         }
       }
       const isNamespacedUid = uid.startsWith('kick_') || uid.startsWith('yt_')
@@ -749,13 +743,8 @@ function applyHsPlusTenureToVisible(userIds) {
         ? container.querySelectorAll(`[data-hs-paint-uid="${CSS.escape(uid)}"]`)
         : _uidIndex.get(uid)
       if (!divs) continue
-      const badgeId = getHsBadgeId(uid)
       for (const div of divs) {
-        const userLink = div.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
-        if (since) _placeHsPlusTenureToken(userLink, since)
-        else _removeHsPlusTenureToken(userLink)
-        // the heatsync badge rides this same pass: it sits after the plus mark
-        placeHsBadgeToken(userLink, badgeId)
+        placeHsBadgeToken(div.querySelector('.hs-mc-user:not(.hs-mc-reply-user)'), badgeId)
       }
     }
   } finally {

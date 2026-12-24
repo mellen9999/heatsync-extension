@@ -1,6 +1,6 @@
 /**
- * The flame for someone signed out of heatsync: the first line they send each day carries a hello ticket (no picks),
- * the server answers it 200 {refs: {}}, and every viewer marks the sender known. Real code: emote-ticket-send.js,
+ * Someone signed out of heatsync is still known to use it: the first line they send each day carries a hello ticket (no picks),
+ * the server answers it 200 {refs: {}}, and every viewer marks the sender known (nothing draws that now: the flame is gone). Real code: emote-ticket-send.js,
  * emote-ticket-read.js, name-marks-data.js, the batch parse in the background handler. Stubs: storage, the background.
  */
 import { expect, test } from 'bun:test'

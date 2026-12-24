@@ -710,18 +710,7 @@
       text-decoration: none;
       cursor: pointer;
     }
-    /* plus tenure token — "+5mo"/"+3y" beside a Plus member's name (the "+" is
-       the plus brand mark). Mirrors the site's .hs-plus-tenure (public/css/core/
-       base.css): square, no border-radius, bare color-graded text sitting
-       inline after the name. Colour is set inline per-tenure (warm ramp). */
-    .hs-plus-tenure {
-      display: inline-block;
-      margin: 0 2px 0 4px;
-      font-weight: 700;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-    /* heatsync badge (badges.js) - one catalogue glyph after the name / plus mark,
+    /* heatsync badge (badges.js) - one catalogue glyph after the name,
        colour set inline from the catalogue (ANSI only); the one 13px badge size. */
     .hs-badge {
       display: inline-block;
@@ -784,7 +773,7 @@
       margin-right: 2px;
       cursor: default;
     }
-    /* name marks (name-marks.js): sub flair, flame, heat bar — before the name, twitch rows */
+    /* name marks (name-marks.js): sub flair, heatsync sub badge (lib/sub-badge.js, styled inline), heat bar — before the name */
     .hs-mark-flair {
       display: inline;
       width: var(--hs-badge-img, 18px);
@@ -793,7 +782,6 @@
       margin-right: 2px;
       cursor: default;
     }
-    .hs-mark-flame,
     .hs-mark-heat {
       margin-right: 2px;
       cursor: default;

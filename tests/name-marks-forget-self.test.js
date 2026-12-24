@@ -46,14 +46,12 @@ function rig(tr = t, extra = {}) {
     isSelf: (m) => m.user === 'me',
     pinAfterInPlaceUpdate: () => {},
     t: tr,
-    getHsBadgeId: undefined,
-    badgeById: undefined,
     ...extra,
   }
   const names = Object.keys(env)
   const api = new Function(
     ...names,
-    `${code}; return { _hsmSets, hsMarksRowHtml, hsMarksSelfRowHtml, hsMarksRepaint }`,
+    `${code}; return { _hsmSets, hsMarksRowHtml, hsMarksSelfRowHtml, hsMarksRepaint, hsMarksNoteKnown }`,
   )(...names.map((k) => env[k]))
   const badge = { url: 'https://static-cdn.jtvnw.net/badges/v1/x/1', title: 'sub' }
   const row = (user, userId) => {
@@ -66,21 +64,80 @@ function rig(tr = t, extra = {}) {
   return { api, row, rows, send: (msg) => onMessage(msg) }
 }
 
-describe("a picked heatsync badge takes the flame's place", () => {
-  const flameFor = (badges) => {
-    const r = rig(t, {
-      getHsBadgeId: (uid) => badges[uid] ?? null,
-      badgeById: (id) => (id === 'ember' ? { id } : null),
+// the sub badge: an active plus member's mark, drawn into the marks span from the plus cache's answer
+const MEMBER_SINCE = '2026-01-01T00:00:00.000Z'
+const subRig = (plus, extra = {}) => {
+  const asked = []
+  const r = rig(t, {
+    getHsPlusTenureSince: (id) => (Object.hasOwn(plus, id) ? plus[id] : undefined),
+    queuePlusTenureLookup: (id) => asked.push(id),
+    subBadgeHtml: (since) => `<img class="hs-sub-badge" data-since="${since}">`,
+    ...extra,
+  })
+  return { ...r, asked }
+}
+const twitchRow = (api, uid = '42') => api.hsMarksRowHtml({ user: 'me', userId: uid, platform: 'twitch' }, uid)
+
+describe('the sub badge sits in the marks span', () => {
+  test('an active member wears it, a chatter with no plus does not', () => {
+    const { api } = subRig({ 42: MEMBER_SINCE, 43: null })
+    expect(twitchRow(api, '42')).toContain(`<img class="hs-sub-badge" data-since="${MEMBER_SINCE}">`)
+    expect(twitchRow(api, '43')).not.toContain('hs-sub-badge')
+  })
+  test('before the answer is in: nothing drawn, the plus cache is asked', () => {
+    const { api, asked } = subRig({})
+    expect(twitchRow(api, '42')).not.toContain('hs-sub-badge')
+    expect(asked).toEqual(['42'])
+  })
+  test('after the flair, before the heat bar', () => {
+    const { api } = subRig({ 42: MEMBER_SINCE })
+    api._hsmSets.flair.map.set('42', {
+      v: { url: 'https://static-cdn.jtvnw.net/b/1', title: 'x sub' },
+      at: Date.now(),
+      asked: 0,
     })
-    return r.api.hsMarksRowHtml({ user: 'me', userId: '42', platform: 'twitch' }, '42')
-  }
-  test('no badge: the flame shows', () => expect(flameFor({})).toContain('hs-mark-flame'))
-  test('a badge: no flame', () => expect(flameFor({ 42: 'ember' })).not.toContain('hs-mark-flame'))
-  test('an id this build cannot draw keeps the flame', () =>
-    expect(flameFor({ 42: 'from_the_future' })).toContain('hs-mark-flame'))
+    api._hsmSets.heat.map.set('me', { v: 120, at: Date.now(), asked: 0 })
+    const html = twitchRow(api)
+    expect(html.indexOf('hs-mark-flair')).toBeLessThan(html.indexOf('hs-sub-badge'))
+    expect(html.indexOf('hs-sub-badge')).toBeLessThan(html.indexOf('hs-mark-heat'))
+  })
+  test('with flair and bars switched off the badge still shows: it has no switch', () => {
+    const { api } = subRig(
+      { 42: MEMBER_SINCE },
+      { getSetting: (k) => (k === 'subFlair' || k === 'heatBars' ? false : undefined) },
+    )
+    expect(twitchRow(api)).toContain('hs-sub-badge')
+  })
+  test('the span is always there, so a late answer has a slot to land in', () => {
+    const { api } = subRig({})
+    expect(twitchRow(api)).toBe('<span class="hs-mc-marks"></span>')
+  })
+  test('never a flame or a plus, for anyone', () => {
+    const { api } = subRig({ 42: MEMBER_SINCE })
+    api.hsMarksNoteKnown?.('twitch:42')
+    for (const uid of ['42', '43']) {
+      const html = twitchRow(api, uid)
+      expect(html).not.toContain('hs-mark-flame')
+      expect(html).not.toContain('\u{1F525}')
+      expect(html).not.toContain('hs-plus-tenure')
+    }
+  })
+  test('a late answer repaints the row, and a lapse takes the badge off again', () => {
+    const plus = {}
+    const { api, rows } = subRig(plus)
+    const slot = { innerHTML: '' }
+    const m = { user: 'me', userId: '42', platform: 'twitch' }
+    rows.push({ _hsMsg: m, querySelector: () => slot })
+    plus['42'] = MEMBER_SINCE
+    api.hsMarksRepaint(new Set(['42']))
+    expect(slot.innerHTML).toContain('hs-sub-badge')
+    plus['42'] = null
+    api.hsMarksRepaint(new Set(['42']))
+    expect(slot.innerHTML).not.toContain('hs-sub-badge')
+  })
 })
 
-describe('the flame and heat titles speak the viewer language', () => {
+describe('the heat title speaks the viewer language', () => {
   const pseudo = (key) => `<${key}>`
   const wearer = (tr, heat) => {
     const { api } = rig(tr)
@@ -89,12 +146,10 @@ describe('the flame and heat titles speak the viewer language', () => {
   }
 
   test('english is exactly what the vendored module prints', () => {
-    expect(wearer(t, 0)).toContain('class="hs-mark-flame" title="heatsync user"')
     expect(wearer(t, 120)).toContain(' title="heat">')
   })
 
-  test('another locale replaces both, escaped', () => {
-    expect(wearer(pseudo, 0)).toContain('class="hs-mark-flame" title="&#60;mc_mark_user&#62;"')
+  test('another locale replaces it, escaped', () => {
     expect(wearer(pseudo, 120)).toContain(' title="&#60;lib_opt_heat&#62;">')
   })
 })
@@ -127,15 +182,21 @@ describe('your own line on kick or youtube wears your marks', () => {
       selfNamesFor: (p) => (p === 'twitch' ? ['me'] : ['mekick']),
       ...extra,
     })
-  test('the flame shows on your kick row', () => {
-    expect(selfRig().api.hsMarksSelfRowHtml('')).toContain('hs-mark-flame')
+  test('your sub badge shows on your kick row, by your twitch id', () => {
+    const plus = { 42: MEMBER_SINCE }
+    const { api } = selfRig({
+      getHsPlusTenureSince: (id) => plus[id],
+      queuePlusTenureLookup: () => {},
+      subBadgeHtml: () => '<img class="hs-sub-badge">',
+    })
+    expect(api.hsMarksSelfRowHtml('42')).toContain('hs-sub-badge')
+    expect(api.hsMarksSelfRowHtml('')).not.toContain('hs-sub-badge')
   })
   test('your twitch heat drives the bar there too', () => {
     const { api } = selfRig()
     api._hsmSets.heat.map.set('me', { v: 120, at: Date.now(), asked: 0 })
     const html = api.hsMarksSelfRowHtml('')
     expect(html).toContain('hs-mark-heat')
-    expect(html).not.toContain('hs-mark-flame')
   })
   test('a heat change repaints your kick row; a stranger on kick stays bare', () => {
     const { api, rows } = selfRig()

@@ -126,23 +126,10 @@ describe('the mark', () => {
 })
 
 describe('placement', () => {
-  test('goes straight after the name, and after the plus mark when there is one', () => {
+  test('goes straight after the name', () => {
     const name = new El('hs-mc-user')
     placeHsBadgeToken(name, 'staff')
     expect(chain(name)).toEqual(['hs-mc-user', 'hs-badge:staff'])
-
-    const name2 = new El('hs-mc-user')
-    name2.insertAdjacentElement('afterend', new El('hs-plus-tenure'))
-    placeHsBadgeToken(name2, 'staff')
-    expect(chain(name2)).toEqual(['hs-mc-user', 'hs-plus-tenure', 'hs-badge:staff'])
-  })
-
-  test('a plus mark that lands later still ends up before the badge', () => {
-    const name = new El('hs-mc-user')
-    placeHsBadgeToken(name, 'staff')
-    name.insertAdjacentElement('afterend', new El('hs-plus-tenure')) // what _placeHsPlusTenureToken does
-    placeHsBadgeToken(name, 'staff')
-    expect(chain(name)).toEqual(['hs-mc-user', 'hs-plus-tenure', 'hs-badge:staff'])
   })
 
   test('is idempotent, replaces a changed badge, and removes one that went away', () => {

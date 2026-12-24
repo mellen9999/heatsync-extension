@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "абонаментната значка в twitch на потребител на heatsync преди името му"
   },
-  "mc_settings_flame_mark": {
-    "message": "пламък"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 пред името на потребител на heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "ленти за топлина"
   },
@@ -7095,8 +7089,19 @@
   "mc_social_anonymous": {
     "message": "Анонимен"
   },
-  "mc_mark_user": {
-    "message": "потребител на heatsync"
+  "mc_sub_badge_new": {
+    "message": "абонат на heatsync · нов"
+  },
+  "mc_sub_badge_one": {
+    "message": "абонат на heatsync · 1 месец"
+  },
+  "mc_sub_badge_n": {
+    "message": "абонат на heatsync · $COUNT$ месеца",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "постоянна връзка — клик за отваряне, shift-клик за поставяне в чата"

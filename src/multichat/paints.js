@@ -162,11 +162,11 @@ const hsPaintPriority = new Set()
 let hsPaintBatchTimer = null
 let hsPaintSheetEl = null
 
-// ── plus tenure ("+5mo" / "+3y" beside an active Plus member's name) ───────
+// ── plus tenure (the sub badge before an active Plus member's name) ─────────
 // Rides the same /api/paints batch (server now returns a `plus` map of
 // per-id ISO plus_since). Identity signal, not a cosmetic — resolves
 // regardless of the showNamePaints setting, mirrors queueNameColorLookup's
-// un-gated queueing below. See lib/plus-tenure.js for the token itself.
+// un-gated queueing below. See lib/sub-badge.js for the badge itself.
 const hsPlusCache = new Map() // uid -> ISO plus_since string | null (cached-negative)
 
 // ── picked name colour (users.color) ────────────────────────────────────────
@@ -782,6 +782,9 @@ async function flushHsPaintBatch() {
     }
     if (plusChanged.length && typeof applyHsPlusTenureToVisible === 'function')
       hsGuard('plus repaint', () => applyHsPlusTenureToVisible(plusChanged))
+    // the sub badge sits in the row's marks span (name-marks-data.js): it arrives, or goes, with the tenure
+    if (plusChanged.length && typeof hsMarksRepaint === 'function')
+      hsGuard('marks repaint', () => hsMarksRepaint(new Set(plusChanged)))
   }
 
   // The heatsync badge rides the same response (badges.js). An older server
@@ -796,9 +799,6 @@ async function flushHsPaintBatch() {
     }
     if (badgeChanged.length && typeof applyHsPlusTenureToVisible === 'function')
       hsGuard('badge repaint', () => applyHsPlusTenureToVisible(badgeChanged))
-    // the flame steps aside for a badge (name-marks-data.js), and comes back when it goes
-    if (badgeChanged.length && typeof hsMarksRepaint === 'function')
-      hsGuard('marks repaint', () => hsMarksRepaint(new Set(badgeChanged)))
   }
 
   if (paints) {

@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "شارة اشتراك twitch لمستخدم heatsync قبل اسمه"
   },
-  "mc_settings_flame_mark": {
-    "message": "لهب"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 قبل اسم مستخدم heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "أشرطة الحرارة"
   },
@@ -7095,8 +7089,19 @@
   "mc_social_anonymous": {
     "message": "مجهول"
   },
-  "mc_mark_user": {
-    "message": "مستخدم heatsync"
+  "mc_sub_badge_new": {
+    "message": "مشترك heatsync · جديد"
+  },
+  "mc_sub_badge_one": {
+    "message": "مشترك heatsync · شهر واحد"
+  },
+  "mc_sub_badge_n": {
+    "message": "مشترك heatsync · الأشهر: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "رابط دائم — انقر للفتح، أو انقر مع shift للصق في الدردشة"

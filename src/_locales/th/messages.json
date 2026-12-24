@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "ป้ายซับ twitch ของผู้ใช้ heatsync ก่อนชื่อ"
   },
-  "mc_settings_flame_mark": {
-    "message": "เปลวไฟ"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 ก่อนชื่อของผู้ใช้ heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "แถบความร้อน"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "ไม่ระบุชื่อ"
   },
-  "mc_mark_user": {
-    "message": "ผู้ใช้ heatsync"
+  "mc_sub_badge_new": {
+    "message": "สมาชิก heatsync · ใหม่"
+  },
+  "mc_sub_badge_one": {
+    "message": "สมาชิก heatsync · 1 เดือน"
+  },
+  "mc_sub_badge_n": {
+    "message": "สมาชิก heatsync · $COUNT$ เดือน",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "ลิงก์ถาวร — คลิกเพื่อเปิด, shift+คลิกเพื่อวางในแชท"

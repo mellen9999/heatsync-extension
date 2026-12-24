@@ -7,8 +7,8 @@
 // mc_badge_<id>_label / _how strings. An id this build does not know draws
 // nothing, so a badge added later never shows a broken mark on an older build.
 //
-// Placement matches the plus mark: right after the sender's name, and after the
-// plus mark when there is one. main.js bakes it at render time from the cache;
+// Placement: right after the sender's name. A plus member wears the sub badge (lib/sub-badge.js) before the name
+// instead, never both. main.js bakes it at render time from the cache;
 // applyHsPlusTenureToVisible (cosmetics.js) places it when it resolves late.
 // Same 13px text-badge spec as every other text badge (styles/08-message-rows.css).
 
@@ -55,18 +55,16 @@ function buildHsBadgeToken(id) {
 }
 
 /**
- * Put the right mark after `nameEl` (and after its plus mark). Idempotent;
+ * Put the right mark after `nameEl`. Idempotent;
  * replaces a changed badge and takes one off that went away.
  */
 function placeHsBadgeToken(nameEl, id) {
   if (!nameEl) return
-  let anchor = nameEl
-  if (anchor.nextElementSibling?.classList?.contains('hs-plus-tenure')) anchor = anchor.nextElementSibling
-  const cur = anchor.nextElementSibling?.classList?.contains('hs-badge') ? anchor.nextElementSibling : null
+  const cur = nameEl.nextElementSibling?.classList?.contains('hs-badge') ? nameEl.nextElementSibling : null
   if (cur && cur.dataset.badge === id) return
   cur?.remove()
   const token = id ? buildHsBadgeToken(id) : null
-  if (token) anchor.insertAdjacentElement('afterend', token)
+  if (token) nameEl.insertAdjacentElement('afterend', token)
 }
 
 export { buildHsBadgeToken, getHsBadgeId, hsBadgeTitle, placeHsBadgeToken, renderHsBadgeToken, setHsBadgeEntry }

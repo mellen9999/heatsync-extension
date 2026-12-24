@@ -908,7 +908,6 @@ mc_main_status_no_yt	1d914883	c43f58e5
 mc_main_subscribe_title	70c5cc65	306da6b0
 mc_main_tabs_aria	ba239061	b6517845
 mc_main_views_aria	4facf6d1	79830f94
-mc_mark_user	5ab478af	8452a52c
 mc_mention_fixed	eb43126f	9ed43cc3
 mc_mention_go	31dce84a	1ab9814f
 mc_mention_gone	940f3896	f1a73239
@@ -1515,8 +1514,6 @@ mc_settings_filter_rules	a56f7d90	51207a9a
 mc_settings_filter_rules_desc	d519b5fc	e00fc6db
 mc_settings_first_chatter	6b10e660	2c7fe366
 mc_settings_first_chatter_desc	30c1f1f4	252a76d2
-mc_settings_flame_mark	86584d00	7bf36fa0
-mc_settings_flame_mark_desc	a41add46	2470e48e
 mc_settings_font_family	65d24100	31219d80
 mc_settings_font_family_desc	5dfebfe3	0800d81d
 mc_settings_font_size	0dbb9961	0e3f8684
@@ -1789,6 +1786,9 @@ mc_streamer_held	e5eff1ff	7ddd447a
 mc_streamer_mark	8aa66876	a7c444cf
 mc_streamer_mark_tip	b4f5bb19	25cb2800
 mc_streamer_show	a947e23c	cf650a0f
+mc_sub_badge_n	b98aed5b	ab7fa04a
+mc_sub_badge_new	c9cac5d7	0dfeff26
+mc_sub_badge_one	53ccfd20	e54ae2ac
 mc_sub_link	45095304	9758c43f
 mc_tab_discover	52780bce	29eb34f7
 mc_tab_feed	ab356625	19100a1c

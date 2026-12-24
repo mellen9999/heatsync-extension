@@ -1162,7 +1162,7 @@ function renderProfileCard(p, platform, extras = {}) {
     variant: 'peek',
     escapeHtml,
     renderBio: hsExtRenderBio,
-    renderPlusBadge: typeof renderPlusTenureToken === 'function' ? renderPlusTenureToken : undefined,
+    renderPlusBadge: typeof subBadgeHtml === 'function' ? subBadgeHtml : () => '',
     renderBadge: typeof renderHsBadgeToken === 'function' ? renderHsBadgeToken : undefined,
     paintColor: typeof sanitizeColor === 'function' ? sanitizeColor : undefined,
   })

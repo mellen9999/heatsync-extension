@@ -1,11 +1,10 @@
-// What a TWITCH chat line wears before the name, besides badges: the sub flair, 🔥 for a known heatsync
-// user, a heat bar. Every decision lives here so the extension, the site and the rust app agree
+// What a TWITCH chat line wears before the name, besides badges: the sub flair, the heatsync sub badge
+// (the host draws it and hands it in), a heat bar. Every decision lives here so the extension, the site and the rust app agree
 // (heatsync-chat docs/contract.md "render rules"). Self-contained — no imports: the site vendors
 // this file byte for byte (scripts/sync-ext-copies.sh), so it must stay free of bundle-scope names.
 //
-// order before the name: chatterino badge (the callers' third-party badges), sub flair, 🔥, heat bar.
-// 🔥 and the bar never sit together (someone whose bar shows is plainly on heatsync), and 🔥 is never
-// on or beside a heat score. your own lines wear it too: you are a heatsync user by definition. all server data here is hostile: bounded + validated.
+// order before the name: chatterino badge (the callers' third-party badges), sub flair, heatsync sub badge, heat bar.
+// all server data here is hostile: bounded + validated.
 
 const HSM_FLAIR_BATCH = 50
 const HSM_FLAIR_TTL = 600000
@@ -52,11 +51,9 @@ function hsMarksBar(heat) {
   return { glyph: '▊', ink: 'r' }
 }
 
-/** Which heat marks a line wears. known: a heatsync user as far as this client can tell;
- * mine: it is your own line (signed in, so known whether or not your emote set has loaded). */
-function hsMarksWear(flameOn, barsOn, known, mine, heat) {
-  const bar = barsOn ? hsMarksBar(heat) : null
-  return { flame: !!(flameOn && (known || mine) && !bar), bar }
+/** Which heat marks a line wears: the bar for a score, when bars are on. */
+function hsMarksWear(barsOn, heat) {
+  return { bar: barsOn ? hsMarksBar(heat) : null }
 }
 
 /** An image on the shared allowlist: https, no userinfo / port / control bytes, <= 512, exact host or `.`-suffix. */
@@ -82,14 +79,15 @@ function _hsmEsc(s) {
   return String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 }
 
-/** The markup for the marks a line wears (flair already validated by hsMarksFlair), '' for none. */
-function hsMarksHtml(flair, wear) {
+/** The markup for the marks a line wears (flair already validated by hsMarksFlair), '' for none.
+ * sub: the host's own markup for the heatsync sub badge ('' for none), set between the flair and the bar. */
+function hsMarksHtml(flair, wear, sub = '') {
   let out = ''
   if (flair) {
     const t = _hsmEsc(flair.title)
     out += `<img class="hs-mark-flair" src="${_hsmEsc(flair.url)}" alt="${t}" title="${t}" width="18" height="18" decoding="async">`
   }
-  if (wear?.flame) out += '<span class="hs-mark-flame" title="heatsync user">\u{1F525}</span>'
+  out += sub
   if (wear?.bar) out += `<span class="hs-mark-heat hs-mark-heat-${wear.bar.ink}" title="heat">${wear.bar.glyph}</span>`
   return out
 }

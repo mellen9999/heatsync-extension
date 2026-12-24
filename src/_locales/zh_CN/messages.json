@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "在 heatsync 用户名字前显示其 twitch 订阅徽章"
   },
-  "mc_settings_flame_mark": {
-    "message": "火焰"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "在 heatsync 用户名字前显示 🔥"
-  },
   "mc_settings_heat_bars": {
     "message": "热度条"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "匿名用户"
   },
-  "mc_mark_user": {
-    "message": "heatsync 用户"
+  "mc_sub_badge_new": {
+    "message": "heatsync 订阅者 · 新"
+  },
+  "mc_sub_badge_one": {
+    "message": "heatsync 订阅者 · 1 个月"
+  },
+  "mc_sub_badge_n": {
+    "message": "heatsync 订阅者 · $COUNT$ 个月",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "永久链接 — 点击打开，shift 点击粘贴到聊天"

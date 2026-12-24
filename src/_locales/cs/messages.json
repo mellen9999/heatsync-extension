@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "twitch sub odznak uživatele heatsync před jeho jménem"
   },
-  "mc_settings_flame_mark": {
-    "message": "plamen"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 před jménem uživatele heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "pruhy žáru"
   },
@@ -7095,8 +7089,19 @@
   "mc_social_anonymous": {
     "message": "Anonym"
   },
-  "mc_mark_user": {
-    "message": "uživatel heatsync"
+  "mc_sub_badge_new": {
+    "message": "odběratel heatsync · nový"
+  },
+  "mc_sub_badge_one": {
+    "message": "odběratel heatsync · 1 měsíc"
+  },
+  "mc_sub_badge_n": {
+    "message": "odběratel heatsync · $COUNT$ měs.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "trvalý odkaz — klik otevře, shift-klik vloží do chatu"

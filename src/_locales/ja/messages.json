@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "heatsync ユーザーの twitch サブバッジを名前の前に表示"
   },
-  "mc_settings_flame_mark": {
-    "message": "炎"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "heatsync ユーザーの名前の前に 🔥"
-  },
   "mc_settings_heat_bars": {
     "message": "ヒートバー"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "匿名"
   },
-  "mc_mark_user": {
-    "message": "heatsync ユーザー"
+  "mc_sub_badge_new": {
+    "message": "heatsync サブスク · 新規"
+  },
+  "mc_sub_badge_one": {
+    "message": "heatsync サブスク · 1 か月"
+  },
+  "mc_sub_badge_n": {
+    "message": "heatsync サブスク · $COUNT$ か月",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "パーマリンク — クリックで開く、shift+クリックでチャットに貼り付け"

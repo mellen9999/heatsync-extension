@@ -1,6 +1,7 @@
-// Sub flair + heat for TWITCH chat rows: what is known about each chatter, asked in batches through the
-// background (a content-script fetch to heatsync.org trips the edge), kept briefly, bounded. The decisions
-// (tiers, order, validation) are name-marks.js; this file only holds data and paints rows.
+// Sub flair + heat for TWITCH chat rows, and the heatsync sub badge on every platform's rows: what is known about
+// each chatter, asked in batches through the background (a content-script fetch to heatsync.org trips the edge),
+// kept briefly, bounded. The decisions (tiers, order, validation) are name-marks.js; this file only holds data and
+// paints rows. The sub badge's own data is the plus cache (paints.js), its picture lib/sub-badge.js.
 //
 // flair: keyed by twitch id, ttl 600s, <=500 chatters, 50 per request. heat: keyed by login, ttl 120s,
 // <=1000 logins, 25 per request, kept live by the server's heat push. never a request per row.
@@ -15,7 +16,7 @@ let _hsmTimer = null
 let _hsmFails = 0
 let _hsmWaitUntil = 0
 
-/** the three switches, all on by default; false only when the viewer turned it off */
+/** the two switches (subFlair, heatBars), both on by default; false only when the viewer turned it off */
 function hsMarksOn(key) {
   return getSetting(key) !== false
 }
@@ -130,12 +131,6 @@ function hsMarksOnHeatPush(updates) {
   if (changed.size) hsMarksRepaint(changed)
 }
 
-/** does this chatter show a heatsync badge this build can draw? (badges.js, lib/badge-catalogue.js) */
-function hsMarksBadged(uid) {
-  if (!uid || typeof getHsBadgeId !== 'function' || typeof badgeById !== 'function') return false
-  return !!badgeById(getHsBadgeId(uid))
-}
-
 // sender keys (twitch:<id>) seen to use heatsync without a live emote set: the server's `present` answer, or a ticket
 // they sent that the server stood behind (a hello ticket holds no emotes). kept all session, never un-known
 const _hsmKnownKeys = new Set()
@@ -174,50 +169,53 @@ function hsMarksOtherKnown(m, uidTwitch) {
   return !!uidTwitch && hsMarksKnown(uidTwitch)
 }
 
-// name-marks.js is vendored byte for byte and prints these two titles in english; the host says them in the viewer's
+// name-marks.js is vendored byte for byte and prints the heat title in english; the host says it in the viewer's
 // language. anchored on the class so no escaped user text can match
 function hsMarksL10n(html) {
-  return html
-    .replace(
-      'class="hs-mark-flame" title="heatsync user"',
-      () => `class="hs-mark-flame" title="${_hsmEsc(t('mc_mark_user'))}"`,
-    )
-    .replace(
-      /(class="hs-mark-heat hs-mark-heat-\w+") title="heat"/,
-      (_, cls) => `${cls} title="${_hsmEsc(t('lib_opt_heat'))}"`,
-    )
+  return html.replace(
+    /(class="hs-mark-heat hs-mark-heat-\w+") title="heat"/,
+    (_, cls) => `${cls} title="${_hsmEsc(t('lib_opt_heat'))}"`,
+  )
 }
 
-/** the marks span a twitch row carries before its name ('' when all three switches are off) */
-function hsMarksRowHtml(m, uid, mine = isSelf(m)) {
+/** the sub badge of an active heatsync plus member ('' for anyone else, and while the answer is on its way: the
+ * plus cache asks, and the repaint puts the badge in the row's marks span when it lands). uid is the chatter's
+ * twitch id; a kick or youtube chatter with no linked twitch id is known by their own namespaced id. */
+function hsMarksSub(m, uid) {
+  const id = uid || m?.hsPaintUid || ''
+  if (!id || typeof getHsPlusTenureSince !== 'function') return ''
+  const since = getHsPlusTenureSince(id)
+  if (since === undefined) {
+    if (typeof queuePlusTenureLookup === 'function') queuePlusTenureLookup(id)
+    return ''
+  }
+  return since ? subBadgeHtml(since) : ''
+}
+
+/** the marks span a twitch row carries before its name: sub flair, sub badge, heat bar. Always there, even empty:
+ * hsMarksRepaint fills it when an answer lands */
+function hsMarksRowHtml(m, uid) {
   const flairOn = hsMarksOn('subFlair')
-  const flameOn = hsMarksOn('flame')
   const barsOn = hsMarksOn('heatBars')
-  if (!flairOn && !flameOn && !barsOn) return ''
   const login = String(m?.user ?? '').toLowerCase()
   const flair = flairOn && /^\d{1,20}$/.test(uid) ? _hsmGet('flair', uid) : null
-  const heat = (flameOn || barsOn) && hsMarksValidLogin(login) ? _hsmGet('heat', login) : 0
-  // a picked heatsync badge takes the flame's place: one heatsync mark per name
-  const wear = hsMarksWear(flameOn && !hsMarksBadged(uid), barsOn, flameOn && hsMarksKnown(uid), mine, heat)
-  return `<span class="hs-mc-marks">${hsMarksL10n(hsMarksHtml(flair, wear))}</span>`
+  const heat = barsOn && hsMarksValidLogin(login) ? _hsmGet('heat', login) : 0
+  return `<span class="hs-mc-marks">${hsMarksL10n(hsMarksHtml(flair, hsMarksWear(barsOn, heat), hsMarksSub(m, uid)))}</span>`
 }
 
-/** the marks span of someone else's kick or youtube row: the flame only (flair and heat are twitch's), shown
- * for a known heatsync user, and replaced by a picked badge. '' when the flame switch is off */
+/** the marks span of someone else's kick or youtube row: the sub badge only (flair and heat are twitch's) */
 function hsMarksOtherRowHtml(m, uidTwitch) {
-  if (!hsMarksOn('flame') || (m?.platform !== 'kick' && m?.platform !== 'youtube')) return ''
-  const badged = hsMarksBadged(uidTwitch) || hsMarksBadged(m?.hsPaintUid)
-  const wear = hsMarksWear(!badged, false, hsMarksOtherKnown(m, uidTwitch), false, 0)
-  return `<span class="hs-mc-marks">${hsMarksL10n(hsMarksHtml(null, wear))}</span>`
+  if (m?.platform !== 'kick' && m?.platform !== 'youtube') return ''
+  return `<span class="hs-mc-marks">${hsMarksSub(m, uidTwitch)}</span>`
 }
 
 /** your own line on kick or youtube. a send to several chats keeps whichever echo lands first, so the row
  * standing for your send is often not the twitch copy. it wears your twitch self's marks (your twitch login
- * for the heat bar, the row's twitch-space uid for flair and badge, never a kick or youtube id), so every
- * one of your lines carries the same mark */
+ * for the heat bar, the row's twitch-space uid for flair and sub badge, never a kick or youtube id), so every
+ * one of your lines carries the same marks */
 function hsMarksSelfRowHtml(uidTwitch) {
   const login = typeof selfNamesFor === 'function' ? selfNamesFor('twitch')[0] || '' : ''
-  return hsMarksRowHtml({ user: login }, String(uidTwitch || ''), true)
+  return hsMarksRowHtml({ user: login }, String(uidTwitch || ''))
 }
 
 /** logins or ids whose marks changed: repaint the drawn rows in place (rows built later read the caches) */

@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "huy hiệu sub twitch của người dùng heatsync trước tên"
   },
-  "mc_settings_flame_mark": {
-    "message": "ngọn lửa"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 trước tên người dùng heatsync"
-  },
   "mc_settings_heat_bars": {
     "message": "thanh nhiệt"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Ẩn danh"
   },
-  "mc_mark_user": {
-    "message": "người dùng heatsync"
+  "mc_sub_badge_new": {
+    "message": "người đăng ký heatsync · mới"
+  },
+  "mc_sub_badge_one": {
+    "message": "người đăng ký heatsync · 1 tháng"
+  },
+  "mc_sub_badge_n": {
+    "message": "người đăng ký heatsync · $COUNT$ tháng",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "liên kết cố định — bấm để mở, giữ shift và bấm để dán vào chat"

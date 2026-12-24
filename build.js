@@ -313,6 +313,8 @@ function checkScopeCollisions() {
     'card-time.js',
     'card-model.js',
     'card-render.js',
+    // the sub badge: multichat-only like plus-tenure.js it draws from, and content.js (native rows)
+    'sub-badge.js',
   ]
   const libDir = join(__dirname, 'src', 'lib')
   const mcDir = join(__dirname, 'src', 'multichat')
@@ -788,7 +790,16 @@ const COPY_FILES = [
 ]
 
 // Assets (images, etc)
-const ASSETS = ['icon-16.png', 'icon-48.png', 'icon-96.png', 'icon-128.png', 'icon-48-black.png']
+// heatsync_logo_18/72.webp: the sub badge's picture (lib/sub-badge.js), the site's own logo files at 1x and hi-dpi
+const ASSETS = [
+  'icon-16.png',
+  'icon-48.png',
+  'icon-96.png',
+  'icon-128.png',
+  'icon-48-black.png',
+  'heatsync_logo_18.webp',
+  'heatsync_logo_72.webp',
+]
 
 // Strip ES module syntax from bundled files
 function stripExports(content) {
@@ -903,6 +914,8 @@ const ENTRY_MODULES = {
     'multichat/emote-rungs.js',
   ],
   'content.js': [
+    'lib/plus-tenure.js',
+    'lib/sub-badge.js',
     'lib/kick-mod-wire.js',
     'multichat/filter-rules.js',
     'multichat/filter-rules-legacy.js',
@@ -1247,6 +1260,9 @@ function readMultichatModules() {
   if (existsSync(plusTenurePath)) {
     combined += `\n// --- lib/plus-tenure.js ---\n${stripExports(readFileSync(plusTenurePath, 'utf8'))}\n`
   }
+  // the sub badge (src/lib/sub-badge.js) draws from plusTenureMonths above; name-marks-data.js, main-messages.js, cosmetics.js
+  // and the cards call it
+  combined += `\n// --- lib/sub-badge.js ---\n${stripExports(readFileSync(join(SRC_DIR, 'lib', 'sub-badge.js'), 'utf8'))}\n`
 
   // The badge catalogue (src/lib/badge-catalogue.js) — verbatim site copy, same
   // reasoning as plus-tenure above: only the overlay draws badge marks, and

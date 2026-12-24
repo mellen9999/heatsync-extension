@@ -1074,12 +1074,6 @@
   "mc_settings_sub_flair_desc": {
     "message": "bir heatsync kullanıcısının twitch sub rozeti, adının önünde"
   },
-  "mc_settings_flame_mark": {
-    "message": "alev"
-  },
-  "mc_settings_flame_mark_desc": {
-    "message": "🔥 bir heatsync kullanıcısının adının önünde"
-  },
   "mc_settings_heat_bars": {
     "message": "ısı çubukları"
   },
@@ -7081,8 +7075,19 @@
   "mc_social_anonymous": {
     "message": "Anonim"
   },
-  "mc_mark_user": {
-    "message": "heatsync kullanıcısı"
+  "mc_sub_badge_new": {
+    "message": "heatsync abonesi · yeni"
+  },
+  "mc_sub_badge_one": {
+    "message": "heatsync abonesi · 1 ay"
+  },
+  "mc_sub_badge_n": {
+    "message": "heatsync abonesi · $COUNT$ ay",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "mc_moment_permalink": {
     "message": "kalıcı bağlantı — açmak için tıkla, sohbete yapıştırmak için shift+tıkla"

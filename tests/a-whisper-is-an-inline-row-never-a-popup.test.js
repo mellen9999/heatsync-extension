@@ -76,6 +76,9 @@ describe('the row', () => {
     expect(css).toMatch(
       /\.hs-mc-dm-inline \.hs-whisper-dir \{ color: var\(--hs-reply\); font-weight: 700; font-size: 1\.15em/,
     )
+    // the arrow on one you sent is white, the whispers tab's own colour for it (whispers.js dirColor)
+    expect(css).toMatch(/\.hs-mc-dm-inline\.hs-whisper-out \.hs-whisper-dir \{ color: var\(--hs-brand\); \}/)
+    expect(ML('whispers.js')).toContain("const dirColor = m.self ? 'var(--hs-brand)' : 'var(--hs-reply)'")
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text \{ color: var\(--hs-reply\)/)
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)
   })

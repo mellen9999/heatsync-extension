@@ -1778,12 +1778,13 @@
         // Ensure our fire button stays on far right
         rules.push('#heatsync-fire-button { order: 999 !important; margin-left: auto !important; }')
       }
-      // Chatterino-style: Red background on ENTIRE message line when mentioned
+      // Red background on ENTIRE message line when mentioned: the one for-you red (--brand-fill-red, the same
+      // fill every heatsync chat wears), and it wins over a highlight-rule ring on the same line (content.js css)
       log(' 🔴 INJECTING RED BACKGROUND CSS FOR MENTIONS')
 
-      // Primary rule: entire message line gets dark blood-red bg so full-color usernames read on top
-      rules.push('.chat-line__message.hs-mentioned { background-color: var(--hs-bg) !important; }')
-      rules.push('.hs-mentioned.chat-line__message { background-color: var(--hs-bg) !important; }')
+      // Primary rule: entire message line gets the dark red bg so full-color usernames read on top
+      rules.push('.chat-line__message.hs-mentioned { background-color: var(--brand-fill-red) !important; }')
+      rules.push('.hs-mentioned.chat-line__message { background-color: var(--brand-fill-red) !important; }')
 
       // All children must be transparent so red shows through
       rules.push(
@@ -1791,7 +1792,7 @@
       )
 
       // Generic fallback if class is on wrong element
-      rules.push('.hs-mentioned { background-color: var(--hs-bg) !important; }')
+      rules.push('.hs-mentioned { background-color: var(--brand-fill-red) !important; }')
       rules.push('.hs-mentioned * { background-color: transparent !important; background: transparent !important; }')
 
       // ALWAYS kill Twitch's ugly white mention backgrounds (even if highlight disabled)

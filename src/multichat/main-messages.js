@@ -534,7 +534,7 @@ function buildMessageDiv(m, tabId) {
     }
     return null
   }
-  const cls =
+  const rowCls =
     tabId === 'mentions'
       ? 'hs-mc-msg mention hs-row-mention'
       : isKicksEvent
@@ -552,6 +552,9 @@ function buildMessageDiv(m, tabId) {
                   : isMention(m)
                     ? 'hs-mc-msg mention hs-row-mention'
                     : 'hs-mc-msg'
+  // a line aimed at you is red whatever else it is: twitch's highlighted message, a redeem and a super chat
+  // used to take the row's one class and the mention never showed. They keep their own label and chip
+  const cls = HIGHLIGHT_KINDS.test(rowCls) && isMention(m) ? `${rowCls} mention hs-row-mention` : rowCls
   const channelSpan = showChannel && m.channel ? `<span class="hs-mc-channel">${escapeHtml(m.channel)}</span>` : ''
   // Render badges — YouTube sends array of {type,label,url}, Twitch/Kick send IRC badge string
   let badges = ''

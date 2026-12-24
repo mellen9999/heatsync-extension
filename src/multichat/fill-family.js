@@ -22,6 +22,10 @@ function eventFill(eventClass) {
 const NAVY_NOTICES =
   /\bhs-mc-notice-(?:sub|gift|bits|milestone|watchstreak|charity)\b|\bhs-mc-kicks\b|\bhs-mc-superchat\b/
 
+// the said lines that carry a fill of their own (twitch's highlighted message, a redeem, a super chat): a mention
+// of you still wins the row; their label says what else they are
+const HIGHLIGHT_KINDS = /\bhs-mc-(?:highlighted|redeemed|superchat)\b/
+
 /** the fill a chat / system row wears ('' = a plain row) */
 function rowFill(el) {
   const k = el.classList

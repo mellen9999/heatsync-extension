@@ -1971,6 +1971,11 @@
     background-color: var(--hs-bg) !important;
     box-shadow: inset 0 0 0 1px var(--hs-fg) !important;
   }
+  /* a line that is both: the for-you red wins the fill (heatsync-button.js), the ring stays as the rule's mark */
+  .chat-line__message.hs-keyword-match.hs-mentioned,
+  .hs-keyword-match.hs-mentioned {
+    background-color: var(--brand-fill-red) !important;
+  }
 
   /* Show deleted/timeout messages (toggle .hs-show-cleared on <html>) */
   .hs-show-cleared .chat-line__message--deleted,

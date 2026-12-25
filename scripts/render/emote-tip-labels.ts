@@ -12,9 +12,11 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok } from './lib'
  * TIP_LABELS_SHOT=<path.png> also writes one picture of every tooltip side by side.
  * TIP_LABELS_NOCHECK=1 only draws (the picture of a build that is not meant to pass).
  */
-const PROVIDERS: Array<{ source: string; scope?: string; inv?: boolean; label: string }> = [
-  { source: 'heatsync', label: 'heatsync' },
-  { source: 'heatsync', inv: true, label: 'heatsync' },
+/** "heatsync" is only for a file heatsync hosts (shared/emote-source-label.ts), so its rows draw from an upload address */
+const HS_UPLOAD = 'https://cdn.heatsync.org/uploads/tip-label-check'
+const PROVIDERS: Array<{ source: string; scope?: string; inv?: boolean; hosted?: boolean; label: string }> = [
+  { source: 'heatsync', hosted: true, label: 'heatsync' },
+  { source: 'heatsync', inv: true, hosted: true, label: 'heatsync' },
   { source: '7tv', inv: true, label: '7tv' },
   { source: 'twitch', scope: 'global', label: 'twitch global' },
   { source: 'twitch', label: 'twitch' },
@@ -50,7 +52,7 @@ export async function emoteTipLabelsCheck() {
     p.on('pageerror', (e: unknown) => errors.push(`emote-tip-labels: ${String(e).slice(0, 300)}`))
     await p.goto(PLATFORMS[0].url, { waitUntil: 'domcontentloaded' })
     await p.waitForSelector('#hs-mc-messages', { state: 'attached', timeout: 25_000 })
-    await p.evaluate((list: typeof PROVIDERS) => {
+    const png = await p.evaluate(({ list, hsUpload }: { list: typeof PROVIDERS; hsUpload: string }) => {
       const c = document.createElement('canvas')
       c.width = c.height = 28
       const g = c.getContext('2d')!
@@ -66,7 +68,7 @@ export async function emoteTipLabelsCheck() {
         const w = document.createElement('span')
         w.className = 'hs-mc-emote-wrapper'
         w.dataset.emoteName = `emote${i}`
-        w.dataset.emoteUrl = url
+        w.dataset.emoteUrl = k.hosted ? `${hsUpload}-${i}-1x.png` : url
         w.dataset.state = 'global'
         w.dataset.source = k.source
         if (k.scope) w.dataset.scope = k.scope
@@ -84,7 +86,9 @@ export async function emoteTipLabelsCheck() {
         row.appendChild(w)
       })
       document.body.appendChild(row)
-    }, PROVIDERS)
+      return url.slice(url.indexOf(',') + 1)
+    }, { list: PROVIDERS, hsUpload: HS_UPLOAD })
+    await c.route(`${HS_UPLOAD}-*`, (r: any) => r.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from(png, 'base64') }))
     const shots: Buffer[] = []
     const boxes: string[] = []
     for (const [i, k] of PROVIDERS.entries()) {

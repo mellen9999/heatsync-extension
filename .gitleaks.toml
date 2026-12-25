@@ -47,3 +47,7 @@ paths = ['''tests/kick-gift-names-are-bounded-in-the-worker\.test\.js''']
 [[allowlists]]
 description = "one commit that carried a fake session-shaped jwt in a test (alg HS256, id 123, the signature is a made-up word); the file now builds it from parts, so only that one commit is named, not the path"
 commits = ['''1b5c06943a5f6603c5a503198b7418855ff7c00d''']
+
+[[allowlists]]
+description = "storage key names (const X_KEY = 'hs_banner_closed_v1'): lowercase words joined by _, the name of a storage.local slot, never a credential"
+regexes = ['''^hs_[a-z0-9_]+$''']

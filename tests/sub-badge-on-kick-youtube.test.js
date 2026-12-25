@@ -1,8 +1,7 @@
 /**
  * The sub badge on kick and youtube rows: a plus member is known by THEIR OWN id (the twitch id the server linked to
  * the row, or the kick_ / yt_ id of their heatsync account), never by a display name matched across platforms
- * (2026-12-09 for the flame this replaced). The flame is gone: knowing a chatter uses heatsync still reads
- * (hsMarksNoteKnown, tickets, `present`) but nothing draws it.
+ * (2026-12-09 for the flame this replaced). The flame is gone: only the badge is drawn.
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -48,7 +47,7 @@ function rig(plus = {}, extra = {}) {
     ...extra,
   }
   const names = Object.keys(env)
-  const api = new Function(...names, `${code}; return { hsMarksOtherRowHtml, hsMarksNoteKnown, hsMarksRowHtml }`)(
+  const api = new Function(...names, `${code}; return { hsMarksOtherRowHtml, hsMarksRowHtml }`)(
     ...names.map((k) => env[k]),
   )
   return { ...api, asked }
@@ -93,21 +92,6 @@ describe('sub badge on kick and youtube rows', () => {
   test('other platforms draw nothing', () => {
     const r = rig({ 99: SINCE })
     expect(r.hsMarksOtherRowHtml({ platform: 'tiktok', userId: '99', user: 'x' }, '99')).toBe('')
-  })
-  test('a heatsync user with no plus wears no mark at all: the flame is gone, knowing them is not drawing them', () => {
-    const r = rig({})
-    r.hsMarksNoteKnown('kick:chatter')
-    r.hsMarksNoteKnown(`ytc:${UC}`)
-    r.hsMarksNoteKnown('twitch:555')
-    for (const html of [
-      r.hsMarksOtherRowHtml(kick, ''),
-      r.hsMarksOtherRowHtml(kick, '555'),
-      r.hsMarksOtherRowHtml(yt, ''),
-      r.hsMarksRowHtml({ user: 'x', userId: '555', platform: 'twitch' }, '555'),
-    ]) {
-      expect(html).not.toContain('hs-mark-flame')
-      expect(html).not.toContain('\u{1F525}')
-    }
   })
   test('one mark per name: the row carries one sub badge and nothing in its place', () => {
     const r = rig({ 555: SINCE })

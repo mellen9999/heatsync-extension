@@ -131,28 +131,6 @@ function hsMarksOnHeatPush(updates) {
   if (changed.size) hsMarksRepaint(changed)
 }
 
-// sender keys (twitch:<id>) seen to use heatsync without a live emote set: the server's `present` answer, or a ticket
-// they sent that the server stood behind (a hello ticket holds no emotes). kept all session, never un-known
-const _hsmKnownKeys = new Set()
-const HSM_KNOWN_MAX = 5000
-
-/** remember that this sender key uses heatsync; true when it is news */
-function hsMarksNoteKnown(key) {
-  if (typeof key !== 'string' || !key || _hsmKnownKeys.has(key)) return false
-  if (_hsmKnownKeys.size >= HSM_KNOWN_MAX) _hsmKnownKeys.delete(_hsmKnownKeys.keys().next().value)
-  _hsmKnownKeys.add(key)
-  return true
-}
-
-/** known: a live emote in their set, a `present` answer, or a resolved ticket on one of their rows */
-function hsMarksKnown(uid) {
-  if (uid && _hsmKnownKeys.has(`twitch:${uid}`)) return true
-  const set = uid && typeof getSenderEmotes === 'function' ? getSenderEmotes(`twitch:${uid}`) : null
-  if (!set?.size) return false
-  for (const e of set.values()) if (!e?.removedAt) return true
-  return false
-}
-
 /** the sender key of a kick or youtube row (kick slug, ytc channel id, or the twitch id the server linked to it),
  * never a display name matched across platforms */
 function hsMarksOtherKey(m) {

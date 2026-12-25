@@ -2072,12 +2072,6 @@ function flushSenderEmoteBatch() {
       const emotes = resp?.emotes || {}
       const errored = new Set(resp?.errored || [])
       const vers = resp?.vers || {}
-      // the server's `present`: keys that use heatsync with no emote in their set (no pictures)
-      const newlyKnown = new Set()
-      for (const k of Object.keys(resp?.present || {})) {
-        if (resp.present[k] === true && hsMarksNoteKnown(k)) newlyKnown.add(k.startsWith('twitch:') ? k.slice(7) : k)
-      }
-      if (newlyKnown.size) hsMarksRepaint(newlyKnown)
       const changedKeys = []
       let anyDropped = false
       // Stamp freshness for EVERY batch key (even empty ones) so we don't re-fetch

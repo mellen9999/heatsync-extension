@@ -51,7 +51,7 @@ function rig(tr = t, extra = {}) {
   const names = Object.keys(env)
   const api = new Function(
     ...names,
-    `${code}; return { _hsmSets, hsMarksRowHtml, hsMarksSelfRowHtml, hsMarksRepaint, hsMarksNoteKnown }`,
+    `${code}; return { _hsmSets, hsMarksRowHtml, hsMarksSelfRowHtml, hsMarksRepaint }`,
   )(...names.map((k) => env[k]))
   const badge = { url: 'https://static-cdn.jtvnw.net/badges/v1/x/1', title: 'sub' }
   const row = (user, userId) => {
@@ -114,7 +114,6 @@ describe('the sub badge sits in the marks span', () => {
   })
   test('never a flame or a plus, for anyone', () => {
     const { api } = subRig({ 42: MEMBER_SINCE })
-    api.hsMarksNoteKnown?.('twitch:42')
     for (const uid of ['42', '43']) {
       const html = twitchRow(api, uid)
       expect(html).not.toContain('hs-mark-flame')

@@ -38,7 +38,7 @@ export async function whisperEmotesCheck() {
       asked.push(...ids)
       const sets: Record<string, unknown[]> = {}
       for (const id of ids) sets[id] = id === 'twitch:555' ? [{ name: 'TheirPog', url: 'https://cdn.heatsync.org/e/their.png' }] : []
-      r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ sets, vers: {}, present: {} }) })
+      r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ sets, vers: {} }) })
     })
     await c.route(PLATFORMS[0].glob, (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: fixtureHtml(PLATFORMS[0].body) }))
     await c.addCookies([

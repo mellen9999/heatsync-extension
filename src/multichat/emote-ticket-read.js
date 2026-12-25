@@ -8,8 +8,8 @@
 // An old row (history) never waits: it draws as it is and repaints when the answer lands.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); safeSendMessage,
-// scheduleMergedRender, queueImmediateReprocess, resolveSenderEmoteKey, hsMarksNoteKnown and hsMarksRepaint are bundle
-// globals, as is the lib's ticketRefsToEmotes. A 200 with empty refs (the hello ticket) is a real answer, kept.
+// scheduleMergedRender and queueImmediateReprocess are bundle globals, as is the lib's ticketRefsToEmotes.
+// A 200 with empty refs (the hello ticket) is a real answer, kept.
 
 const TICKET_HOLD_MS = 400
 const TICKET_LIVE_MS = 10_000 // a row older than this when first seen is history: it never waits
@@ -41,14 +41,6 @@ function ticketAdopt(m, refs) {
   return gained
 }
 
-/** a real ticket (even a hello one, with no refs) means its sender uses heatsync: known to this tab (nothing draws it since the flame went) */
-function ticketMarkSender(m) {
-  const key = typeof resolveSenderEmoteKey === 'function' ? resolveSenderEmoteKey(m) : null
-  if (!key || !hsMarksNoteKnown(key)) return false
-  hsMarksRepaint(new Set([key.startsWith('twitch:') ? key.slice(7) : key]))
-  return true
-}
-
 function ticketFetch(id) {
   let timer
   return Promise.race([
@@ -78,7 +70,6 @@ function ticketLanded(id, refs) {
   let gained = false
   for (const m of rows || []) {
     m.ticketHeldUntil = 0
-    if (refs) ticketMarkSender(m)
     if (refs && ticketAdopt(m, refs)) {
       m._renderedHtml = null
       gained = true
@@ -98,10 +89,7 @@ function ticketHeld(m) {
   const kept = ticketAnswers.get(m.ticket)
   if (kept) {
     m.ticketDone = true
-    if (kept.refs) {
-      ticketMarkSender(m)
-      if (ticketAdopt(m, kept.refs)) m._renderedHtml = null
-    }
+    if (kept.refs && ticketAdopt(m, kept.refs)) m._renderedHtml = null
     return false
   }
   const now = Date.now()

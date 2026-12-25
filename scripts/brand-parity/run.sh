@@ -6,10 +6,10 @@
 # (vite), playwright-core (this repo's). ~2 min — the extension holds a went-live row for a 90s grace.
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-site=${HS_SITE_DIR:-/home/mellen/projects/heatsync}
+site=${HS_SITE_DIR:-$HOME/projects/heatsync}
 out=${1:-/tmp/brand-parity}; mkdir -p "$out"
 export HS_PW=${HS_PW:-$here/node_modules/playwright-core}
-[ -d "$HS_PW" ] || HS_PW=/home/mellen/projects/heatsync-extension/node_modules/playwright-core; export HS_PW
+[ -d "$HS_PW" ] || HS_PW=$HOME/projects/heatsync-extension/node_modules/playwright-core; export HS_PW
 (cd "$site" && exec bunx vite --port 5199 --host 127.0.0.1 >"$out/vite.log" 2>&1) &
 vite=$!
 trap 'kill $vite 2>/dev/null || true' EXIT

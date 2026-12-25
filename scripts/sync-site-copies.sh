@@ -152,7 +152,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 site=${HS_SITE_DIR:-$(cd "$here/../.." 2>/dev/null && pwd)/heatsync}
-[ -d "$site/client/utils" ] || site=${HS_SITE_DIR:-/home/mellen/projects/heatsync}
+[ -d "$site/client/utils" ] || site=${HS_SITE_DIR:-$HOME/projects/heatsync}
 [ -f "$site/client/utils/gif-search-remote.js" ] || { echo "sync-site-copies: site repo not found at $site (set HS_SITE_DIR)" >&2; exit 1; }
 for pair in \
   client/utils/gif-search-remote.js:src/lib/gif-search-remote.js \

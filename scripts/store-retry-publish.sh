@@ -15,8 +15,8 @@
 #   version: the newer of the one publish.js armed it for (store-retry-<store>.version beside the log) and main's package.json
 set -uo pipefail
 
-REPO=/home/mellen/projects/heatsync-extension
-LOG=/home/mellen/.local/state/heatsync/store-retry.log
+REPO=$HOME/projects/heatsync-extension
+LOG=$HOME/.local/state/heatsync/store-retry.log
 STORE="${1:-}"
 case "$STORE" in
   chrome) LOCKED='ITEM_NOT_UPDATABLE' ;;

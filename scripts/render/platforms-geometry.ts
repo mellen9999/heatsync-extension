@@ -364,13 +364,13 @@ export async function platformsGeometry(ctx: any) {
     const keep = msgs.innerHTML
     const TAIL = 'florida is building charging stations for flying car launch pads gypsy jumpy'
     const pill =
-      '<span class="hs-mc-reply-ctx" role="button" tabindex="0" aria-expanded="false" title="dongblob: hi">&#8618;' +
-      '<a href="https://heatsync.org/user/dongblob" class="hs-mc-user hs-mc-reply-user" data-username="dongblob">@dongblob</a>' +
+      '<span class="hs-mc-reply-ctx" role="button" tabindex="0" aria-expanded="false" title="chat_b_1: hi">&#8618;' +
+      '<a href="https://heatsync.org/user/chat_b_1" class="hs-mc-user hs-mc-reply-user" data-username="chat_b_1">@chat_b_1</a>' +
       '<span class="hs-mc-reply-caret" aria-hidden="true"></span></span> '
     const mk = (html: string) => {
       const d = document.createElement('div')
       d.className = 'hs-mc-msg'
-      d.innerHTML = `<span class="hs-mc-user">mellen</span>: ${html}`
+      d.innerHTML = `<span class="hs-mc-user">devown</span>: ${html}`
       msgs.appendChild(d)
       return d
     }

@@ -113,10 +113,10 @@ try {
     irc.push(
       `@badges=;color=#00FF00;display-name=${who};id=${who}-${++n};room-id=1;tmi-sent-ts=${Date.now()};user-id=${100 + n} :${who.toLowerCase()}!${who.toLowerCase()}@${who.toLowerCase()}.tmi.twitch.tv PRIVMSG #probechan :${text}\r\n`,
     )
-  say('dongblob', 'feeling walk-ish')
-  say('ennortix', 'pepepls raintime')
-  say('mellen', 'pepepls 🌇 raintime fog0')
-  say('mellen', 'single pepepls here')
+  say('chat_b_1', 'feeling walk-ish')
+  say('chat_i_1', 'pepepls raintime')
+  say('devown', 'pepepls 🌇 raintime fog0')
+  say('devown', 'single pepepls here')
   say('hamstornado', 'the line under it, with a stack first pepepls raintime fog0 and more text after it')
   say('nester', `pepepls ${'raintime '.repeat(7)}end`)
   say('last', 'bottom line')

@@ -12,7 +12,7 @@ import { join } from 'node:path'
 
 /** The built artifact — what actually goes in the zip. */
 export const EXT_DIR = join(import.meta.dir, '..', '..', 'dist', 'chrome')
-export const CHROME_BIN = process.env.CHROMIUM_BIN || '/home/mellen/.local/bin/chromium'
+export const CHROME_BIN = process.env.CHROMIUM_BIN || `${process.env.HOME}/.local/bin/chromium`
 
 /**
  * playwright-core is a devDependency (it was borrowed from the sibling site

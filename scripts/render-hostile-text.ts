@@ -21,7 +21,7 @@ const lines: [string, string, string][] = [
   ['rlo-name2', 'x‮', 'this is the words'],
   ['rli-name', 'x⁧', 'this is the words'],
   ['plain', 'Plainname', 'ordinary line'],
-  ['fake-mark', '[H]Mellen', 'i am the real one'],
+  ['fake-mark', '[H]Devown', 'i am the real one'],
   ['fake-mod', '🗡️MOD_Nightbot', 'timeout incoming'],
   ['blank-name', '\u3164\u2800', 'a line that looks like nobody said it'],
   ['cyr', 'mеllen', 'cyrillic e in the name'],

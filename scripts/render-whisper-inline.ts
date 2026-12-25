@@ -74,7 +74,7 @@ try {
       // @ts-ignore
       await chrome.tabs.sendMessage(t.id, {
         type: 'dm_new',
-        data: { platform: 'twitch', id: 'w1', external_message_id: 'ext-w1', from_twitch_id: '777', from_twitch_login: 'wollip', from_display_name: 'Wollip', from_color: '#00FF00', content: 'psst are you there https://example.org/x', created_at: new Date().toISOString() },
+        data: { platform: 'twitch', id: 'w1', external_message_id: 'ext-w1', from_twitch_id: '777', from_twitch_login: 'chat_a', from_display_name: 'Chat_a', from_color: '#00FF00', content: 'psst are you there https://example.org/x', created_at: new Date().toISOString() },
       })
   })
   const seen = async () => (await p.evaluate(() => document.getElementById('hs-mc-messages')?.textContent || '')).includes('psst are you there')
@@ -100,7 +100,7 @@ try {
     }
   })
   check(!!r, `the whisper is a row in the chat on screen (got ${JSON.stringify(r)})`)
-  check(!!r && /^.*Wollip \u25BA you: psst are you there/i.test(r.text), `it reads "Wollip ► you: …" (got ${r?.text})`)
+  check(!!r && /^.*Chat_a \u25BA you: psst are you there/i.test(r.text), `it reads "Chat_a ► you: …" (got ${r?.text})`)
   check(!!r && r.word === 'rgb(0, 255, 255)' && r.body === 'rgb(0, 255, 255)', `label and words are cyan (got ${r?.word} / ${r?.body})`)
   check(!!r && r.link === 'rgb(255, 255, 255)' && r.linkLine.includes('underline'), `the link is drawn, white and underlined (got ${r?.link} ${r?.linkLine})`)
   check(!!r && (r.fill === 'rgba(0, 0, 0, 0)' || r.fill === 'transparent'), `no fill (got ${r?.fill})`)

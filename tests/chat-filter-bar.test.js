@@ -6,7 +6,7 @@
  * isLiveSearchTab, focusLiveSearch and the bare-`/` listener run on a happy-dom page; names a function reads from the
  * rest of the bundle are stubs that answer, so each one is only as real as the test needs.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
@@ -25,6 +25,13 @@ const slice = (src, from, to) => {
   return src.slice(a, b)
 }
 const CREATE = slice(OVERLAY, 'function createOverlay()', 'function renderSearchResults')
+// createOverlay defers its message-list wiring through cleanup.setTimeout; a timer left running fired in the
+// NEXT file (tour.test.js) and threw there, failing 26 of its tests. timers end with their test
+const pending = new Set()
+afterEach(() => {
+  for (const id of pending) clearTimeout(id)
+  pending.clear()
+})
 const FOCUS = slice(OVERLAY, 'function focusLiveSearch()', '// n / N')
 const SLASH = slice(OVERLAY, '// Bare-key entry points, composer blurred.', 'initSearchWalkKeys(mcSignal')
 const LIVE = slice(MESSAGES, 'const _SERVER_TABS', '// Clear the n/N match cursor')
@@ -48,7 +55,21 @@ function page({ tab = 'live', on = false, popout = false } = {}) {
     t: (k) => k,
     HS_DIR: () => 'ltr',
     srLogLiveAttr: () => '',
-    cleanup: { setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout },
+    cleanup: {
+      setTimeout: (f, ms) => {
+        const id = setTimeout(() => {
+          pending.delete(id)
+          f()
+        }, ms)
+        pending.add(id)
+        return id
+      },
+      clearTimeout: (id) => {
+        pending.delete(id)
+        clearTimeout(id)
+      },
+      addEventListener: (el, ev, fn, opts) => el.addEventListener(ev, fn, opts),
+    },
     renderMessages: () => {
       calls.render++
     },

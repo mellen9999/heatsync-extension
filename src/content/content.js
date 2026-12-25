@@ -2117,13 +2117,15 @@
     const tooltip = document.getElementById('hs-badge-tooltip') || createBadgeTooltip()
     const img = tooltip.querySelector('img')
     // 1x first (always renders), then silently upgrade to the crispest variant.
-    img.dataset.hsBadgeOrig = badgeImg.src
-    img.src = badgeImg.src
-    upgradeBadgeImg(img, badgeImg.src)
+    // currentSrc: the file a <picture> chose (the sub badge's moving webp unless motion is reduced)
+    const shown = badgeImg.currentSrc || badgeImg.src
+    img.dataset.hsBadgeOrig = shown
+    img.src = shown
+    upgradeBadgeImg(img, shown)
     img.alt = badgeImg.alt || ''
     const nameEl = tooltip.querySelector('.hs-badge-tooltip-name')
     if (nameEl) nameEl.textContent = badgeImg.title || badgeImg.alt || ''
-    const src = badgeImg.src
+    const src = shown
     const sourceLabel = src.includes('betterttv')
       ? 'BTTV'
       : src.includes('frankerfacez')
@@ -2169,12 +2171,14 @@
     const tooltip = document.getElementById('hs-badge-tooltip')
     if (tooltip) tooltip.classList.remove('active')
   }
-  // Delegated badge tooltip — single listener on document instead of per-image
+  // Delegated badge tooltip — single listener on document instead of per-image.
+  // A cosmetic badge, or the img of heatsync's sub badge <picture>.
+  const BADGE_TIP = '.hs-cosmetic-badge, .hs-sub-badge > img'
   ;(function setupBadgeTooltipDelegation() {
     document.addEventListener(
       'mouseover',
       (e) => {
-        const badge = e.target.closest('.hs-cosmetic-badge')
+        const badge = e.target.closest(BADGE_TIP)
         if (badge) showBadgeTooltip(badge)
       },
       { capture: true, signal },
@@ -2182,7 +2186,7 @@
     document.addEventListener(
       'mouseout',
       (e) => {
-        if (e.target.closest('.hs-cosmetic-badge')) hideBadgeTooltip()
+        if (e.target.closest(BADGE_TIP)) hideBadgeTooltip()
       },
       { capture: true, signal },
     )

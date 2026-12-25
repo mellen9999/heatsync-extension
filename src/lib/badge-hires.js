@@ -3,9 +3,13 @@
 // tooltip shows them at 72px, so we want the CDN's largest variant. Only
 // 7TV/FFZ/twitch expose size variants and their max differs (7TV 3x-4x, FFZ 4,
 // twitch 3), so candidates are listed descending and probed in turn. BTTV and
-// Chatterino are single-resolution: nothing to upgrade.
+// Chatterino are single-resolution: nothing to upgrade. Heatsync's sub badge
+// art (heatsync.org/assets/badges/sub/sub-NNN-18.png|webp) has a 72px and a
+// 36px of the same file, the moving webp too.
 function hiResBadgeCandidates(src) {
   if (!src) return []
+  if (/\/assets\/badges\/sub\/sub-\d{3}-18\.(png|webp)$/.test(src))
+    return ['72', '36'].map((s) => src.replace(/-18\.(png|webp)$/, `-${s}.$1`))
   if (src.includes('7tv'))
     return ['4x', '3x', '2x'].map((s) =>
       src.replace(/\/[1-4]x(\.\w+)?(\?.*)?$/i, (_m, ext, q) => `/${s}${ext || ''}${q || ''}`),

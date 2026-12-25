@@ -49,20 +49,30 @@ function ensureBadgeTooltip() {
   return badgeTooltip
 }
 
+/** a badge picture the 4x preview opens on: a chat badge, or the img of heatsync's sub badge <picture> */
+function isBadgeImg(el) {
+  return (
+    el?.tagName === 'IMG' &&
+    (el.classList?.contains('hs-mc-badge-img') || el.parentElement?.classList?.contains('hs-sub-badge') === true)
+  )
+}
+
 function showBadgeTooltip(badgeImg, badgeName) {
   const tooltip = ensureBadgeTooltip()
   hsAppendLastIfNeeded(tooltip)
   const img = tooltip.querySelector('img')
-  img.dataset.hsBadgeOrig = badgeImg.src
-  img.src = badgeImg.src
-  upgradeBadgeImg(img, badgeImg.src)
+  // currentSrc: the file a <picture> chose (the sub badge's moving webp unless motion is reduced)
+  const shown = badgeImg.currentSrc || badgeImg.src
+  img.dataset.hsBadgeOrig = shown
+  img.src = shown
+  upgradeBadgeImg(img, shown)
   img.alt = badgeName
   img.style.width = '72px'
   img.style.height = '72px'
   const nameEl = tooltip.querySelector('.tooltip-name')
   if (nameEl) nameEl.textContent = badgeName
   // Detect source from URL
-  const src = badgeImg.src
+  const src = shown
   const sourceLabel = src.includes('betterttv')
     ? 'BTTV'
     : src.includes('frankerfacez')
@@ -611,7 +621,7 @@ function setupEmoteTooltipHandlers() {
       const target = e.target
 
       // Badge hover: show 4x preview with name
-      const badgeImg = target.tagName === 'IMG' && target.classList.contains('hs-mc-badge-img') ? target : null
+      const badgeImg = isBadgeImg(target) ? target : null
       if (badgeImg) {
         const badgeName = badgeImg.title || badgeImg.alt || ''
         if (badgeName) {
@@ -701,7 +711,7 @@ function setupEmoteTooltipHandlers() {
       const target = e.target
 
       // Badge mouseout
-      if (target.tagName === 'IMG' && target.classList.contains('hs-mc-badge-img')) {
+      if (isBadgeImg(target)) {
         hideBadgeTooltip()
         return
       }
@@ -790,7 +800,7 @@ function setupEmoteTooltipHandlers() {
               // preview opened dismissed it, so they could never be hovered
               isLogEmoteImg(target)))
         const onUser = target?.closest?.('.hs-mc-user') || target?.closest?.('.hs-hashtag')
-        const onBadge = target?.tagName === 'IMG' && target.classList?.contains('hs-mc-badge-img')
+        const onBadge = isBadgeImg(target)
 
         // Kill badge tooltip if not on a badge (or the tooltip itself).
         // The 4x tooltip lands under the cursor on small badges; without the

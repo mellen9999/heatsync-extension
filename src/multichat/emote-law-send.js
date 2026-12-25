@@ -302,7 +302,9 @@ function lawPin(name, e) {
   if (!box || !name || !e?.url) return
   // refOf (inside the pin) keeps only what is really there: a hash, a string id, a boolean animated
   const { url, zeroWidth, hash, id, animated } = e
-  pinPickedEmote({ name, url, provider: e.provider || e.source, zeroWidth, hash, id, animated }, box)
+  // a pick of the season's own picture says its season: a line brought back later reads it (hsSentHistoryPicks)
+  const season = e.season || e._c?.emote?.season
+  pinPickedEmote({ name, url, provider: e.provider || e.source, zeroWidth, hash, id, animated, season }, box)
   followPicks()
 }
 

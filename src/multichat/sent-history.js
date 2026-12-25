@@ -145,8 +145,11 @@ function hsSentHistoryRecord(text, chosen) {
  * (resumeDraftPicks): a fresh one each recall. null when it had none.
  */
 function hsSentHistoryPicks(line) {
-  const p = mcSentPicks.get(line)
-  return p ? { picked: new Map(p), remote: new Map(), away: new Map() } : null
+  // a season copy comes back only while its season and the setting are both on: out of season the word is typed as
+  // any word, and reads the room's, yours or the globals' copy of it
+  const inSeason = (season) => lawSeason(getSetting('holidayEmotesFirst'))?.season === season
+  const p = mcSentPicks.get(line)?.filter(([, ref]) => !ref.season || inSeason(ref.season))
+  return p?.length ? { picked: new Map(p), remote: new Map(), away: new Map() } : null
 }
 
 /**

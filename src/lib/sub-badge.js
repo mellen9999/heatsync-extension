@@ -30,12 +30,15 @@ export function subBadgeTier(months) {
   return t
 }
 
-/** Hover words: "heatsync sub · new" under a month, "· 1 month", "· 14 months", in the viewer's language. */
+/** Hover words, the site's own: "heatsync plus member" under a month, "7 months on heatsync plus", "1 year 3mo on heatsync plus", in the viewer's language. */
 export function subBadgeTitle(months) {
-  const m = Number(months) || 0
-  if (m < 1) return t('mc_sub_badge_new')
-  if (m === 1) return t('mc_sub_badge_one')
-  return t('mc_sub_badge_n', [m])
+  const m = Math.max(0, Math.floor(Number(months) || 0))
+  if (m < 1) return t('mc_sub_badge_member')
+  if (m < 12) return t(m === 1 ? 'mc_sub_badge_month_one' : 'mc_sub_badge_month_many', [m])
+  const y = Math.floor(m / 12)
+  const r = m % 12
+  if (r > 0) return t(y === 1 ? 'mc_sub_badge_year_month_one' : 'mc_sub_badge_year_month_many', [y, r])
+  return t(y === 1 ? 'mc_sub_badge_year_one' : 'mc_sub_badge_year_many', [y])
 }
 
 /** The address of a step's picture: size 18 or 36, ext png (every step) or webp (moving steps only). */

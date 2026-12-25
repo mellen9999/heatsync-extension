@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Anónimo"
   },
-  "mc_sub_badge_new": {
-    "message": "suscriptor de heatsync · nuevo"
+  "mc_sub_badge_member": {
+    "message": "miembro de heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "suscriptor de heatsync · 1 mes"
+  "mc_sub_badge_month_one": {
+    "message": "$1 mes en heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "suscriptor de heatsync · $COUNT$ meses",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 meses en heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 año en heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 años en heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 año $2m en heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 años $2m en heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "enlace permanente — clic para abrir, mayús+clic para pegar en el chat"

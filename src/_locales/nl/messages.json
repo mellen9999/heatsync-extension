@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Anoniem"
   },
-  "mc_sub_badge_new": {
-    "message": "heatsync-abonnee · nieuw"
+  "mc_sub_badge_member": {
+    "message": "heatsync plus-lid"
   },
-  "mc_sub_badge_one": {
-    "message": "heatsync-abonnee · 1 maand"
+  "mc_sub_badge_month_one": {
+    "message": "$1 maand op heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "heatsync-abonnee · $COUNT$ maanden",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 maanden op heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 jaar op heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 jaar op heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 jaar $2 mnd op heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 jaar $2 mnd op heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "permalink — klik om te openen, shift-klik om in de chat te plakken"

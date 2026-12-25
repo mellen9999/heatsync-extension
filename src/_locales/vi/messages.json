@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Ẩn danh"
   },
-  "mc_sub_badge_new": {
-    "message": "người đăng ký heatsync · mới"
+  "mc_sub_badge_member": {
+    "message": "thành viên heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "người đăng ký heatsync · 1 tháng"
+  "mc_sub_badge_month_one": {
+    "message": "$1 tháng trên heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "người đăng ký heatsync · $COUNT$ tháng",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 tháng trên heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 năm trên heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 năm trên heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 năm $2 th trên heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 năm $2 th trên heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "liên kết cố định — bấm để mở, giữ shift và bấm để dán vào chat"

@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "अनाम"
   },
-  "mc_sub_badge_new": {
-    "message": "heatsync सब्सक्राइबर · नया"
+  "mc_sub_badge_member": {
+    "message": "heatsync plus सदस्य"
   },
-  "mc_sub_badge_one": {
-    "message": "heatsync सब्सक्राइबर · 1 महीना"
+  "mc_sub_badge_month_one": {
+    "message": "heatsync plus पर $1 महीना"
   },
-  "mc_sub_badge_n": {
-    "message": "heatsync सब्सक्राइबर · $COUNT$ महीने",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "heatsync plus पर $1 महीने"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "heatsync plus पर $1 साल"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "heatsync plus पर $1 साल"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "heatsync plus पर $1 साल $2 माह"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "heatsync plus पर $1 साल $2 माह"
   },
   "mc_moment_permalink": {
     "message": "permalink — खोलने के लिए क्लिक करो, चैट में पेस्ट करने के लिए shift-क्लिक"

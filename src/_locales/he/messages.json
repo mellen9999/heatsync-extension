@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "אנונימי"
   },
-  "mc_sub_badge_new": {
-    "message": "מנוי heatsync · חדש"
+  "mc_sub_badge_member": {
+    "message": "חבר heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "מנוי heatsync · חודש 1"
+  "mc_sub_badge_month_one": {
+    "message": "$1 חודש ב-heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "מנוי heatsync · $COUNT$ חודשים",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 חודשים ב-heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 שנה ב-heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 שנים ב-heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 שנה ו-$2 ח׳ ב-heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 שנים ו-$2 ח׳ ב-heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "קישור קבוע — לחץ לפתיחה, shift+לחיצה להדבקה בצ'אט"

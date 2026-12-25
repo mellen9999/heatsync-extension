@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Anonym"
   },
-  "mc_sub_badge_new": {
-    "message": "heatsync-prenumerant · ny"
+  "mc_sub_badge_member": {
+    "message": "heatsync plus-medlem"
   },
-  "mc_sub_badge_one": {
-    "message": "heatsync-prenumerant · 1 månad"
+  "mc_sub_badge_month_one": {
+    "message": "$1 månad på heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "heatsync-prenumerant · $COUNT$ månader",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 månader på heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 år på heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 år på heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 år $2 mån på heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 år $2 mån på heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "permalänk — klicka för att öppna, shift-klicka för att klistra in i chatten"

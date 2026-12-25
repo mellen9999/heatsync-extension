@@ -1786,9 +1786,13 @@ mc_streamer_held	e5eff1ff	7ddd447a
 mc_streamer_mark	8aa66876	a7c444cf
 mc_streamer_mark_tip	b4f5bb19	25cb2800
 mc_streamer_show	a947e23c	cf650a0f
-mc_sub_badge_n	b98aed5b	ab7fa04a
-mc_sub_badge_new	c9cac5d7	0dfeff26
-mc_sub_badge_one	53ccfd20	e54ae2ac
+mc_sub_badge_member	71111086	d0ca4c1d
+mc_sub_badge_month_many	145d21f9	84df5cdb
+mc_sub_badge_month_one	8731a672	2ede1caa
+mc_sub_badge_year_many	b242c4c2	04d36eca
+mc_sub_badge_year_month_many	06fdc054	c96d78f1
+mc_sub_badge_year_month_one	e37e257f	edfa564c
+mc_sub_badge_year_one	927c2e97	2fbee741
 mc_sub_link	45095304	9758c43f
 mc_tab_discover	52780bce	29eb34f7
 mc_tab_feed	ab356625	19100a1c

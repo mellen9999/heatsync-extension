@@ -6,7 +6,7 @@
  * plusTenureMonths from the site's file, never made up here.
  */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { plusTenureMonths } from '../src/lib/plus-tenure.js'
@@ -127,11 +127,11 @@ describe('the badge for an active member', () => {
 
   test("at 0, 3, 6, 12 and 24 months: that step's art and its months in the title", () => {
     const rows = [
-      [0, '000', 'heatsync sub · new'],
-      [3, '003', 'heatsync sub · 3 months'],
-      [6, '006', 'heatsync sub · 6 months'],
-      [12, '012', 'heatsync sub · 12 months'],
-      [24, '024', 'heatsync sub · 24 months'],
+      [0, '000', 'heatsync plus member'],
+      [3, '003', '3 months on heatsync plus'],
+      [6, '006', '6 months on heatsync plus'],
+      [12, '012', '1 year on heatsync plus'],
+      [24, '024', '2 years on heatsync plus'],
     ]
     for (const [m, tier, title] of rows) {
       const img = pic(m).querySelector('img')
@@ -153,16 +153,26 @@ describe('the badge for an active member', () => {
     expect(style).not.toMatch(/box-shadow|outline|border:|background/)
   })
 
-  test('the words: a month, months, under a month', () => {
-    expect(subBadgeTitle(0)).toBe('heatsync sub · new')
-    expect(subBadgeTitle(1)).toBe('heatsync sub · 1 month')
-    expect(subBadgeTitle(14)).toBe('heatsync sub · 14 months')
-    expect(subBadgeTitle(undefined)).toBe('heatsync sub · new')
+  test("the words are the site's: member, months, years and months", () => {
+    const rows = [
+      [0, 'heatsync plus member'],
+      [1, '1 month on heatsync plus'],
+      [2, '2 months on heatsync plus'],
+      [7, '7 months on heatsync plus'],
+      [11, '11 months on heatsync plus'],
+      [12, '1 year on heatsync plus'],
+      [14, '1 year 2mo on heatsync plus'],
+      [24, '2 years on heatsync plus'],
+      [27, '2 years 3mo on heatsync plus'],
+      [120, '10 years on heatsync plus'],
+      [undefined, 'heatsync plus member'],
+    ]
+    for (const [m, words] of rows) expect(subBadgeTitle(m), `${m}`).toBe(words)
   })
 
   test("months are the site's plusTenureMonths, not a count of ours", () => {
     expect(plusTenureMonths(since(14))).toBe(14)
-    expect(pic(14).querySelector('img').getAttribute('title')).toBe('heatsync sub · 14 months')
+    expect(pic(14).querySelector('img').getAttribute('title')).toBe('1 year 2mo on heatsync plus')
     // a date from the future is no months, not a negative
     const future = buildSubBadge(new Date(Date.now() + 9 * MONTH_MS).toISOString())
     expect(future.querySelector('img').getAttribute('src')).toBe(`${ART}/sub-000-18.png`)
@@ -227,14 +237,34 @@ describe('wired into the overlay', () => {
   })
 })
 
+const TITLE_KEYS_SITE = {
+  mc_sub_badge_member: 'web_common_plus_member',
+  mc_sub_badge_month_one: 'web_common_plus_month_one',
+  mc_sub_badge_month_many: 'web_common_plus_month_many',
+  mc_sub_badge_year_one: 'web_common_plus_year_one',
+  mc_sub_badge_year_many: 'web_common_plus_year_many',
+  mc_sub_badge_year_month_one: 'web_common_plus_year_month_one',
+  mc_sub_badge_year_month_many: 'web_common_plus_year_month_many',
+}
+const TITLE_KEYS = Object.keys(TITLE_KEYS_SITE)
+/** the site checkout next to this one, when there is one (sibling mains are on disk in dev and ci) */
+const SITE = join(ROOT, '..', 'heatsync')
+
 describe('the words are in every locale', () => {
   const dir = join(ROOT, 'src', '_locales')
   for (const loc of ['en', 'de', 'ja', 'ar', 'ru', 'zh_TW', 'tl']) {
     test(loc, () => {
       const m = JSON.parse(readFileSync(join(dir, loc, 'messages.json'), 'utf8'))
-      for (const k of ['mc_sub_badge_new', 'mc_sub_badge_one', 'mc_sub_badge_n']) expect(m[k]?.message, k).toBeTruthy()
-      expect(m.mc_sub_badge_n.message).toContain('$COUNT$')
-      expect(m.mc_sub_badge_n.placeholders.count.content).toBe('$1')
+      for (const k of TITLE_KEYS) expect(m[k]?.message, k).toBeTruthy()
+      expect(m.mc_sub_badge_month_many.message).toContain('$1')
+      expect(m.mc_sub_badge_year_month_many.message).toMatch(/\$1.*\$2|\$2.*\$1/)
+      // the same words as the site's, language for language
+      const site = join(SITE, 'public', '_locales', loc, 'messages.json')
+      if (existsSync(site)) {
+        const sm = JSON.parse(readFileSync(site, 'utf8'))
+        for (const [ek, sk] of Object.entries(TITLE_KEYS_SITE))
+          expect(m[ek].message, `${loc} ${ek}`).toBe(sm[sk].message)
+      }
     })
   }
 })

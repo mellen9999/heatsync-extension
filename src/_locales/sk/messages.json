@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Anonym"
   },
-  "mc_sub_badge_new": {
-    "message": "odberateľ heatsync · nový"
+  "mc_sub_badge_member": {
+    "message": "člen heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "odberateľ heatsync · 1 mesiac"
+  "mc_sub_badge_month_one": {
+    "message": "na heatsync plus: $1 mesiac"
   },
-  "mc_sub_badge_n": {
-    "message": "odberateľ heatsync · $COUNT$ mes.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "na heatsync plus: $1 mes."
+  },
+  "mc_sub_badge_year_one": {
+    "message": "na heatsync plus: $1 rok"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "na heatsync plus: $1 r."
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "na heatsync plus: $1 rok $2 mes."
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "na heatsync plus: $1 r. $2 mes."
   },
   "mc_moment_permalink": {
     "message": "trvalý odkaz — klik otvorí, shift-klik vloží do chatu"

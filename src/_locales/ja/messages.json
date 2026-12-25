@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "匿名"
   },
-  "mc_sub_badge_new": {
-    "message": "heatsync サブスク · 新規"
+  "mc_sub_badge_member": {
+    "message": "heatsync plusメンバー"
   },
-  "mc_sub_badge_one": {
-    "message": "heatsync サブスク · 1 か月"
+  "mc_sub_badge_month_one": {
+    "message": "heatsync plus $1か月"
   },
-  "mc_sub_badge_n": {
-    "message": "heatsync サブスク · $COUNT$ か月",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "heatsync plus $1か月"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "heatsync plus $1年"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "heatsync plus $1年"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "heatsync plus $1年$2か月"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "heatsync plus $1年$2か月"
   },
   "mc_moment_permalink": {
     "message": "パーマリンク — クリックで開く、shift+クリックでチャットに貼り付け"

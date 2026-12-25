@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Анонім"
   },
-  "mc_sub_badge_new": {
-    "message": "підписник heatsync · новий"
+  "mc_sub_badge_member": {
+    "message": "учасник heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "підписник heatsync · 1 міс."
+  "mc_sub_badge_month_one": {
+    "message": "heatsync plus: $1 міс."
   },
-  "mc_sub_badge_n": {
-    "message": "підписник heatsync · $COUNT$ міс.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "heatsync plus: $1 міс."
+  },
+  "mc_sub_badge_year_one": {
+    "message": "heatsync plus: $1 р."
+  },
+  "mc_sub_badge_year_many": {
+    "message": "heatsync plus: $1 р."
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "heatsync plus: $1 р. $2 міс."
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "heatsync plus: $1 р. $2 міс."
   },
   "mc_moment_permalink": {
     "message": "постійне посилання — клік: відкрити, shift-клік: вставити в чат"

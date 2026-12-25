@@ -7089,19 +7089,26 @@
   "mc_social_anonymous": {
     "message": "Ανώνυμος"
   },
-  "mc_sub_badge_new": {
-    "message": "συνδρομητής heatsync · νέος"
+  "mc_sub_badge_member": {
+    "message": "μέλος heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "συνδρομητής heatsync · 1 μήνας"
+  "mc_sub_badge_month_one": {
+    "message": "$1 μήνας στο heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "συνδρομητής heatsync · $COUNT$ μήνες",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 μήνες στο heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 χρόνος στο heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 χρόνια στο heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 χρόνος $2 μ. στο heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 χρόνια $2 μ. στο heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "permalink — κλικ για άνοιγμα, shift-κλικ για επικόλληση στο chat"

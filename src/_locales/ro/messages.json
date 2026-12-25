@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Anonim"
   },
-  "mc_sub_badge_new": {
-    "message": "abonat heatsync · nou"
+  "mc_sub_badge_member": {
+    "message": "membru heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "abonat heatsync · 1 lună"
+  "mc_sub_badge_month_one": {
+    "message": "$1 lună pe heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "abonat heatsync · $COUNT$ luni",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 luni pe heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 an pe heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 ani pe heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 an $2 l pe heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 ani $2 l pe heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "permalink — click pentru a deschide, shift+click pentru a lipi în chat"

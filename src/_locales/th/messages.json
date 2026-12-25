@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "ไม่ระบุชื่อ"
   },
-  "mc_sub_badge_new": {
-    "message": "สมาชิก heatsync · ใหม่"
+  "mc_sub_badge_member": {
+    "message": "สมาชิก heatsync plus"
   },
-  "mc_sub_badge_one": {
-    "message": "สมาชิก heatsync · 1 เดือน"
+  "mc_sub_badge_month_one": {
+    "message": "$1 เดือนบน heatsync plus"
   },
-  "mc_sub_badge_n": {
-    "message": "สมาชิก heatsync · $COUNT$ เดือน",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "$1 เดือนบน heatsync plus"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "$1 ปีบน heatsync plus"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "$1 ปีบน heatsync plus"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "$1 ปี $2 ด. บน heatsync plus"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "$1 ปี $2 ด. บน heatsync plus"
   },
   "mc_moment_permalink": {
     "message": "ลิงก์ถาวร — คลิกเพื่อเปิด, shift+คลิกเพื่อวางในแชท"

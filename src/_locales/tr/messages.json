@@ -7075,19 +7075,26 @@
   "mc_social_anonymous": {
     "message": "Anonim"
   },
-  "mc_sub_badge_new": {
-    "message": "heatsync abonesi · yeni"
+  "mc_sub_badge_member": {
+    "message": "heatsync plus üyesi"
   },
-  "mc_sub_badge_one": {
-    "message": "heatsync abonesi · 1 ay"
+  "mc_sub_badge_month_one": {
+    "message": "heatsync plus'ta $1 ay"
   },
-  "mc_sub_badge_n": {
-    "message": "heatsync abonesi · $COUNT$ ay",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "mc_sub_badge_month_many": {
+    "message": "heatsync plus'ta $1 ay"
+  },
+  "mc_sub_badge_year_one": {
+    "message": "heatsync plus'ta $1 yıl"
+  },
+  "mc_sub_badge_year_many": {
+    "message": "heatsync plus'ta $1 yıl"
+  },
+  "mc_sub_badge_year_month_one": {
+    "message": "heatsync plus'ta $1 yıl $2 ay"
+  },
+  "mc_sub_badge_year_month_many": {
+    "message": "heatsync plus'ta $1 yıl $2 ay"
   },
   "mc_moment_permalink": {
     "message": "kalıcı bağlantı — açmak için tıkla, sohbete yapıştırmak için shift+tıkla"

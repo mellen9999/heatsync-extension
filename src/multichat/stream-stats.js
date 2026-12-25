@@ -194,12 +194,23 @@ function markStreamEnded(channel) {
   return true
 }
 
-// Live summary mounted in `slot`, redrawn every 2s while it stays attached.
+// Live summary mounted in `slot`, redrawn every 2s while it stays attached and the tab is shown;
+// a hidden tab draws nothing and catches up the moment it is shown again.
 function mountLiveStreamSummary(slot, channel, onClose) {
   const draw = () => slot.replaceChildren(buildStreamSummary(channel, false, onClose))
-  const timer = cleanup.setInterval(() => {
-    if (!slot.isConnected) return cleanup.clearInterval(timer)
+  const stop = () => {
+    cleanup.clearInterval(timer)
+    offShow()
+  }
+  const onShow = () => {
+    if (document.hidden) return
+    if (!slot.isConnected) return stop()
     draw()
+  }
+  const timer = cleanup.setInterval(() => {
+    if (!slot.isConnected) return stop()
+    if (!document.hidden) draw()
   }, 2000)
+  const offShow = cleanup.addEventListener(document, 'visibilitychange', onShow)
   draw()
 }

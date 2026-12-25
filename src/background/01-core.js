@@ -1750,6 +1750,7 @@ function recentBlockToggleState(hash) {
 let lastInventoryFetch = 0 // Timestamp of last successful inventory fetch
 let inventoryRefreshTimer = null // Debounce WS-triggered inventory refreshes
 let inventoryFetchPromise = null // In-flight guard for fetchEmoteInventory
+let inventoryTold = null // the array the tabs were last sent (inventory_update); null until the first fetch tells them
 let inventoryFetchOK = false // Last fetch succeeded — gate persist writes so transient failures don't store []
 // Consecutive auth failures (null cookie / 401 / 403) on inventory fetch. The first one leaves the warm cache as it
 // is (it may not be loaded yet, and a rebuild before it is would tell every page the account's emotes were gone).

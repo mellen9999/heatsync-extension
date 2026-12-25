@@ -13,7 +13,7 @@ const slice = (from, to) => {
   return SRC.slice(a, b)
 }
 const LISTENER = slice('browser.cookies.onChanged.addListener(', '\nconst API_URL')
-const POLL = slice('function fetchEmoteInventory(', '// Fetch blocked emotes')
+const POLL = slice('function sameEmoteList(', '// Fetch blocked emotes')
 const ACCOUNT = [{ name: 'KEKW', url: 'https://x/k.webp', hash: 'a' }]
 
 function removal(cause) {
@@ -78,7 +78,7 @@ function poll(responses) {
     'state',
     'getAuthCookie',
     'fetchWithTimeout',
-    `let lastInventoryFetch = 0, inventoryFetchPromise = null, authConsecutiveFails = 0, inventoryFetchOK = true
+    `let lastInventoryFetch = 0, inventoryTold = null, inventoryFetchPromise = null, authConsecutiveFails = 0, inventoryFetchOK = true
      let emoteInventory = state.inv, lastBroadcastWasEmpty = false
      const log = () => {}, API_URL = 'https://x', withNsfwParam = (u) => u, absUrl = (u) => u, emoteAddedAtMs = () => 0
      const sanitizeEmoteList = (l) => l, elItems = async () => [], noteSignedIn = () => {}

@@ -1055,6 +1055,14 @@ function fetchFollowerEmotes(login) {
   return pending
 }
 
+// the same list, field for field (every field the pages read rides in the row, so a changed count, slot or flag is a change)
+function sameEmoteList(a, b) {
+  if (a === b) return true
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false
+  for (let i = 0; i < a.length; i++) if (JSON.stringify(a[i]) !== JSON.stringify(b[i])) return false
+  return true
+}
+
 function fetchEmoteInventory() {
   // Skip if fetched within 10s (WS events already deliver fresh data)
   if (Date.now() - lastInventoryFetch < 10000) {
@@ -1158,7 +1166,12 @@ function fetchEmoteInventory() {
 
       // Combine inventory + subscription emotes, then what this device keeps beside them (an account's word wins that word)
       const accountPart = sanitizeEmoteList([...inventoryEmotes, ...subEmotes])
-      emoteInventory = sanitizeEmoteList([...accountPart, ...(await elItems(accountPart.map((e) => e.name)))])
+      const nextInventory = sanitizeEmoteList([...accountPart, ...(await elItems(accountPart.map((e) => e.name)))])
+      // what the pages hold is what was last told them: an unchanged list says nothing (no tab rebuild, no storage write), the
+      // 60s poll costs one request and one compare. A held list that moved on its own (add, remove, sign-out, warm cache)
+      // is not that array any more, so it still gets told. The first fetch after the worker starts always tells.
+      const unchanged = emoteInventory === inventoryTold && sameEmoteList(emoteInventory, nextInventory)
+      if (!unchanged) emoteInventory = nextInventory
 
       log(' Loaded', inventoryEmotes.length, 'inventory emotes')
       log(' Loaded', subEmotes.length, 'subscription emotes')
@@ -1172,6 +1185,8 @@ function fetchEmoteInventory() {
       authConsecutiveFails = 0
       lastInventoryFetch = Date.now()
       inventoryFetchOK = true
+      if (unchanged) return
+      inventoryTold = emoteInventory
       broadcastToTabs({ type: 'inventory_update', emotes: emoteInventory })
     } catch (error) {
       // AbortError = SW reinit / ext-reload cancelled an in-flight fetch.

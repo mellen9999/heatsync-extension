@@ -109,6 +109,15 @@ describe('holiday emotes first on', () => {
     expect(w.calls).toEqual([['add', 'oh', SEARCH.url]])
   })
 
+  test('the pick carries the plain copy it stood beside, and the wire does not', async () => {
+    const w = world({ holidayEmotesFirst: true })
+    await takeSeason(w)
+    const [pick] = heldPick('oh', w.rig.box)
+    expect(pick.season).toBe('christmas')
+    expect(pick.plain).toMatchObject({ name: 'oh', url: SEARCH.url, provider: '7tv' })
+    expect(JSON.stringify(w.rig.lawShip('oh', w.rig.legs, w.rig.box).refs)).not.toContain('plainsearch')
+  })
+
   test('the room already has a plain oh: nothing is saved', async () => {
     const w = world({ holidayEmotesFirst: true }, { room: true })
     await takeSeason(w)

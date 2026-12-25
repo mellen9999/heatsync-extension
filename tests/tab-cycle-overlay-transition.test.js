@@ -46,6 +46,8 @@ const carve = (src, startMarker, endMarker) => {
 // a collapsed-selection stand-in.
 
 const TEXT_NODE = 3
+/** the stand-in's timers (picture-ready.js STAND_IN_AFTER_MS): held here, run by the test that needs them */
+const standInTimers = []
 const ELEMENT_NODE = 1
 
 class TextNode {
@@ -305,8 +307,15 @@ const api = new Function(
   new Function(
     'document',
     'getComputedStyle',
+    'setTimeout',
+    'clearTimeout',
     `${scopeSiteModule(readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')}\nreturn hsPictureReady`,
-  )(fakeDocument, () => ({ color: 'rgb(255, 255, 255)' })),
+  )(
+    fakeDocument,
+    () => ({ color: 'rgb(255, 255, 255)' }),
+    (fn) => standInTimers.push(fn),
+    () => {},
+  ),
   () => '',
   () => [],
   new Map(),
@@ -405,13 +414,19 @@ describe('Tab-cycle: overlay matches then a non-overlay match', () => {
 })
 
 describe('Tab-cycle: a picture still downloading', () => {
+  // the stand-in's wait (STAND_IN_AFTER_MS), run out by hand
+  const waitOut = () => {
+    for (const fn of standInTimers.splice(0)) fn()
+  }
   test("the chip holds the emote's name and room for it, never an empty box, on a new step and an in-place one", () => {
     const { input } = buildComposer()
     api.insertCompletionWysiwyg(emote('SlowFrog0', false))
     const chip = input.querySelector('img.hs-cycling-emote')
     expect(chip.src, 'identity: the real emote from the first frame').toBe('https://cdn.7tv.app/SlowFrog0')
     expect(chip.dataset.pending, 'waiting').toBe('')
-    expect(Number.parseInt(chip.style.minWidth, 10), 'room for the name').toBeGreaterThan(40)
+    expect(chip.style.minWidth, 'an emote square held at once, never an empty box').toBe('28px')
+    waitOut()
+    expect(Number.parseInt(chip.style.minWidth, 10), 'past the wait, room for the name').toBeGreaterThan(40)
     // the next Tab reuses the chip: its name and file swap together, the wait goes on
     api.insertCompletionWysiwyg(emote('SlowFrog1', false))
     expect(input.querySelector('img.hs-cycling-emote')).toBe(chip)

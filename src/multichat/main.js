@@ -1991,7 +1991,11 @@ async function init() {
   // scripts become orphaned. Defer reload until tab is visible so background
   // tabs don't all reload at once and crash Chrome. Dedupe via global flag —
   // bootstrap.js + content.js may also schedule.
-  cleanup.setInterval(() => {
+  // Only a shown tab asks: the answer's one use is arming a reload that waits for the tab to be seen anyway, and a hidden
+  // tab's context death is caught at once by the port detector in bootstrap.js (it fires whatever the visibility, and
+  // its reconnect is what wakes a service worker that idled). The service worker's own 30s alarm keeps it alive while
+  // any heatsync tab is open, so the ping was never what held it up.
+  cleanup.setIntervalIfVisible(() => {
     const scheduleReload = () => hsScheduleCtxReload()
     try {
       if (!chrome.runtime?.id) throw new Error('dead')

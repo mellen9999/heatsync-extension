@@ -159,16 +159,6 @@ function hsMarksOtherKey(m) {
   return typeof resolveSenderEmoteKey === 'function' ? resolveSenderEmoteKey(m) : null
 }
 
-/** is this kick or youtube chatter known to use heatsync, by THEIR platform key (or the linked twitch id the
- * server gave the row)? the same sources as a twitch row: a live emote, a `present` answer, a resolved ticket */
-function hsMarksOtherKnown(m, uidTwitch) {
-  const key = hsMarksOtherKey(m)
-  if (key && _hsmKnownKeys.has(key)) return true
-  const set = key && typeof getSenderEmotes === 'function' ? getSenderEmotes(key) : null
-  if (set?.size) for (const e of set.values()) if (!e?.removedAt) return true
-  return !!uidTwitch && hsMarksKnown(uidTwitch)
-}
-
 // name-marks.js is vendored byte for byte and prints the heat title in english; the host says it in the viewer's
 // language. anchored on the class so no escaped user text can match
 function hsMarksL10n(html) {

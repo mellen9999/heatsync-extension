@@ -107,6 +107,13 @@ export function refOf(e) {
 }
 
 /**
+ * A pick of the season's own picture of a name (the christmas `oh`, taken with Tab or the picker) says so, on the
+ * pick only: it is this line's ref and the send never saves it (commit-remote-picks.js). refOf never carries the
+ * marker, so it is not on the wire.
+ */
+const seasoned = (ref, e) => (e.season ? { ...ref, season: e.season } : ref)
+
+/**
  * @param {{name?:string,url?:string,provider?:string,id?:string,animated?:boolean,zeroWidth?:boolean,overlayOf?:string,width?:number,height?:number}} emote
  *        a catalog search result the user completed via Tab or clicked in the picker
  * @param {object} [owner] the box it was picked into
@@ -116,7 +123,7 @@ export function registerRemoteEmoteRef(emote, owner) {
   if (!emote?.name || !emote?.url || owner === null) return
   // a catalog base offered as its `name0` overlay is picked under the base's word: the line ships the base, read as an overlay
   const name = emote.overlayOf || emote.name
-  draftPicks(owner).remote.set(name, refOf({ ...emote, name, zeroWidth: emote.overlayOf ? false : emote.zeroWidth }))
+  draftPicks(owner).remote.set(name, seasoned(refOf({ ...emote, name, zeroWidth: emote.overlayOf ? false : emote.zeroWidth }), emote))
 }
 
 /**
@@ -136,7 +143,7 @@ export function pinPickedEmote(emote, owner) {
   // otherwise survive and the send's commit step would add THAT one to the
   // inventory in place of the pick.
   if (d.remote.get(key)?.url !== emote.url) d.remote.delete(key)
-  d.picked.set(key, refOf(emote))
+  d.picked.set(key, seasoned(refOf(emote), emote))
 }
 
 /**

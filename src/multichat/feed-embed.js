@@ -79,12 +79,25 @@ function ytEmbed(videoId) {
     </a>`
   }
   return `<div class="hs-feed-embed-container hs-feed-embed-youtube">
-    <iframe src="https://www.youtube.com/embed/${id}?modestbranding=1&playsinline=1&rel=0&enablejsapi=1"
+    <iframe src="${attr(ytFrame(id, { params: 'modestbranding=1&playsinline=1&rel=0&enablejsapi=1' }).src)}"
       sandbox="${EMBED_SANDBOX}"
       allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
       loading="lazy"
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>`
+}
+
+// The side panel is an extension page: the browser sends no referrer from one, and youtube refuses an embed that
+// names no asker ("Error 153"), whatever is put on the frame's url. So the panel frames heatsync's own page for it
+// (the site's /embed/youtube, an https page that frames the player and carries the chat's play, pause and volume
+// across). Anywhere else the player is framed directly, as before. Its frame is named once, in this one place.
+const YT_PLAYER_ORIGIN = 'https://www.youtube.com'
+const YT_PANEL_ORIGIN = 'https://heatsync.org'
+/** where a youtube frame points, and the origin its messages come from: the site's page in the panel, youtube's otherwise */
+function ytFrame(id, opts) {
+  return isPanelPage
+    ? { origin: YT_PANEL_ORIGIN, src: `${YT_PANEL_ORIGIN}/embed/youtube/${id}${opts.autoplay ? '?autoplay=1' : ''}` }
+    : { origin: YT_PLAYER_ORIGIN, src: `${YT_PLAYER_ORIGIN}/embed/${id}?${opts.params}` }
 }
 
 // ── CHANNEL CARDS: twitch live + vod, kick live ────────────────────────────
@@ -1239,13 +1252,16 @@ const _AUDIO_PROVIDERS = [
   {
     id: 'youtube',
     test: /youtu\.be\/|youtube\.com\/(watch\?v=|shorts\/)/i,
-    origin: 'https://www.youtube.com',
+    // read at the message, not at load: whether this is the panel is declared in a later part of the bundle
+    get origin() {
+      return ytFrame('', {}).origin
+    },
     video: true,
     volume: true,
     frameUrl: (u) => {
       const id = sanitizeEmbedId((String(u).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/) || [])[1] || '')
       return id
-        ? `https://www.youtube.com/embed/${id}?enablejsapi=1&modestbranding=1&playsinline=1&rel=0&autoplay=1`
+        ? ytFrame(id, { autoplay: true, params: 'enablejsapi=1&modestbranding=1&playsinline=1&rel=0&autoplay=1' }).src
         : ''
     },
     // youtube answers nothing until it's been told someone is listening; the

@@ -26,6 +26,7 @@ const { hsFacadeIframes, ytEmbed, vimeoEmbed, soundcloudEmbed } = new Function(
   'location',
   'safeUrl',
   'hsProxyImg',
+  'isPanelPage',
   `${slice('function hsFacadeIframes', '\nfunction attr(')}\n${slice('function ytEmbed', '\n// Giphy')}\nreturn { hsFacadeIframes, ytEmbed, vimeoEmbed, soundcloudEmbed }`,
 )(
   escapeHtml,
@@ -34,6 +35,7 @@ const { hsFacadeIframes, ytEmbed, vimeoEmbed, soundcloudEmbed } = new Function(
   location,
   (u) => u,
   (u) => u,
+  false,
 )
 
 describe('feed embeds load on click', () => {

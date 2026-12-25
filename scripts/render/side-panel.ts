@@ -123,6 +123,43 @@ export async function sidePanelCheck() {
     const shot = process.env.SIDE_PANEL_SHOT
     if (shot) await Bun.write(shot, Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'))
 
+    // a youtube card pressed in the panel: the panel is an extension page, so youtube is framed through heatsync's own
+    // https page (youtube answers an embed that names no referrer with Error 153, and the panel's own CSP once let no
+    // frame but kick's through, which drew a black box). The page is a stand-in that answers youtube's handshake the way
+    // the real one relays it (the real page: heatsync's server/lib/youtube-player-page.ts), so this proves the CSP lets
+    // the frame load, the frame is the site's page and the chat's play/pause/volume handshake comes back through it
+    // (a side panel is no playwright page, so the stand-in is served over the same debugging port)
+    const stub = Buffer.from(
+      `<!doctype html><script>addEventListener('message', (e) => { if (e.source === parent && String(e.data).includes('listening')) parent.postMessage(JSON.stringify({ event: 'onReady' }), '*') })</script>`,
+    ).toString('base64')
+    const prevMsg = ws!.onmessage as any
+    ws!.onmessage = (e: any) => {
+      prevMsg(e)
+      const m = JSON.parse(e.data)
+      if (m.method === 'Fetch.requestPaused')
+        cdp('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/html' }], body: stub })
+    }
+    await cdp('Fetch.enable', { patterns: [{ urlPattern: 'https://heatsync.org/embed/youtube/*' }] })
+    await panel(`window.__yt = []; window.addEventListener('message', (e) => window.__yt.push(e.origin + ' ' + String(e.data)))`)
+    await panel(`window.__cspHits = []; document.addEventListener('securitypolicyviolation', (e) => window.__cspHits.push(e.violatedDirective + ' ' + e.blockedURI))`)
+    irc.push(
+      `@badge-info=;badges=;color=#FF4500;display-name=Alice;emotes=;id=sp2;mod=0;room-id=1;subscriber=0;tmi-sent-ts=${Date.now()};turbo=0;user-id=5;user-type= :alice!alice@alice.tmi.twitch.tv PRIVMSG #sbchan :watch https://youtu.be/dQw4w9WgXcQ\r\n`,
+    )
+    if (!(await panelUntil(`!!document.querySelector('#hs-mc-messages .hs-mc-playable')`))) fail('a youtube link in the panel drew no card to press')
+    await panel(`document.querySelector('#hs-mc-messages .hs-mc-playable').click()`)
+    const ytSrc = await panelUntil(`!!document.querySelector('#hs-mc-embed-player iframe')`)
+    if (!ytSrc) fail('pressing the youtube card in the panel made no player frame')
+    const frameSrc = await panel<string>(`document.querySelector('#hs-mc-embed-player iframe').src`)
+    if (frameSrc !== 'https://heatsync.org/embed/youtube/dQw4w9WgXcQ?autoplay=1')
+      fail(`the panel's youtube frame points at ${frameSrc}, not heatsync's page (youtube refuses an embed with no referrer)`)
+    ok("the panel frames heatsync's youtube page, not youtube itself")
+    if (!(await panelUntil(`window.__yt.includes('https://heatsync.org {"event":"onReady"}')`)))
+      fail(`the youtube frame never answered the chat's handshake (csp: ${JSON.stringify(await panel(`window.__cspHits`))})`)
+    const hits = await panel<string[]>(`window.__cspHits`)
+    if (hits.length) fail(`the panel's own policy blocked ${hits.join(', ')}`)
+    ok('the frame loads under the panel policy and answers the chat's handshake through the page')
+    await panel(`document.getElementById('hs-mc-embed-player')?.remove()`)
+
     // a send: the panel has no twitch cookie of its own, so its first send asks the worker for the login (handed to
     // twitch, kick and youtube tabs and this page, nothing else) and opens the logged-in socket with it
     await panel(`document.getElementById('hs-mc-input').focus()`)

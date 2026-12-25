@@ -1,7 +1,7 @@
 /**
  * Kick server-renders its chat input and hydrates it later; a pop-out window has the input in
  * its first html. The chat button went inside it before kick's React had hydrated it, which
- * broke the hydration: React #418 on every kick pop-out, the page redrawn client-side (11-16).
+ * broke the hydration: React #418 on every kick pop-out, the page redrawn client-side.
  * Runs the real injectButton from src/content/heatsync-button.js against kick's input before
  * and after its editor comes alive.
  */

@@ -1,7 +1,7 @@
 /**
  * Feed posts vouch their emotes (emote_refs).
  *
- * Regression anchor (2026-10-09): every feed post made from the extension
+ * Regression anchor: every feed post made from the extension
  * stored emote_refs NULL, so an FFZ emote picked from the composer's search
  * ("goodluck") rendered as plain text for everyone but the sender. The body
  * postFeedMessage / _quickOpToFeed sent carried only content (+ media/reply).

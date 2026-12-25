@@ -2,7 +2,7 @@
  * Paused above the tail, the reader scrolls to the top and older rows load. The window used to
  * be counted back from the LIVE tail: every line that arrived since the pause pushed it forward.
  * On a fast chat "load older" drew the new lines at the bottom, added nothing above, and past
- * ~250 new lines took the very rows on screen away (real kick, e2e s20, 11-17). It is counted
+ * ~250 new lines took the very rows on screen away. It is counted
  * back from the newest row the reader had; the new lines stay behind the "N new" pill.
  *
  * Real code: fairMerge, cutSourcesAsOf, newestOrdOnScreen, resetScrollback and

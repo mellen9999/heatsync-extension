@@ -1,5 +1,5 @@
 // Right-click on a zero-width stack opens it in place. It drew a tall one-per-row column on a WHITE fill
-// (mellen, 12-21): the closed stack's width is pinned inline by hsSnapEmoteBox (one cell wide), the open
+// the closed stack's width is pinned inline by hsSnapEmoteBox (one cell wide), the open
 // box is a wrapping flex row, and a row held to one layer's width wraps after every layer; the fill was a
 // grey (#808080) the palette pass turned into var(--hs-border), which is the foreground, white. The site's
 // popout is a row on black with a 1px white line. scripts/render-emote-stack-open.ts measures it in a real

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 // A switched-to / went-live row inverts on hover; its name sits on a black cutout. The
-// row's descendant rule made the name black on black (2026-11-25). The name rule must
+// row's descendant rule made the name black on black. The name rule must
 // out-rank that descendant rule, both being !important.
 const css = readFileSync(join(import.meta.dir, '../src/multichat/styles/17-platform-position.css'), 'utf8')
 

@@ -29,7 +29,7 @@ export const KNOWN: Known[] = [
     scenario: /^s25 /,
     what: /^kick: working out styles takes under 25% of the main thread while chat flows/,
     until: '2027-01-30',
-    why: 'kick re-checks its :has rules over the whole page on every row added: 25-33% on a desk, 75-85% on this runner (12-15). the fix is the parked claude/kick-dock branch',
+    why: 'kick re-checks its :has rules over the whole page on every row added: 25-33% on a desk, 75-85% on this runner (12-15). the fix is a parked change to the dock',
   },
   {
     scenario: /^s16 /,

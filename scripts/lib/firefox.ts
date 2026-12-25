@@ -84,7 +84,7 @@ export async function launchFirefox(opts: { profile?: string; headed?: boolean; 
     return value
   }
 
-  // A cold firefox on a busy CI runner has taken over 30s to start (11-15). If it never answers,
+  // A cold firefox on a busy CI runner has taken over 30s to start. If it never answers,
   // geckodriver must not outlive the throw: a live child keeps the process up until the CI step's
   // own timeout, and the real error scrolls past three minutes later.
   const created = await call<{ sessionId: string; capabilities: { browserVersion: string } }>(
@@ -142,7 +142,7 @@ export async function launchFirefox(opts: { profile?: string; headed?: boolean; 
   /**
    * Headless firefox can load a page believing itself hidden, and a hidden panel rightly skips
    * drawing until shown: a tab opened and closed over it makes it the shown one, the way a
-   * person's tab is. One flip is sometimes not enough (~1 run in 3, 11-16). True once visible.
+   * person's tab is. One flip is sometimes not enough (~1 run in 3). True once visible.
    */
   async function ensureVisible() {
     for (let i = 0; i < 4; i++) {

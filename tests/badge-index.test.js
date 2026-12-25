@@ -1,7 +1,7 @@
 /**
  * BadgeIndex (src/lib/badge-index.js) — the ffz/chatterino badge maps as a
  * sorted id column + a badge column. The per-user Map it replaced cost ~8MB
- * in every tab (heap-snapshot diff on twitch.tv/directory, 2026-10-13: 83k
+ * in every tab (heap-snapshot diff on twitch.tv/directory: 83k
  * per-user copies of one badge url, 97k username/id strings).
  */
 import { describe, expect, test } from 'bun:test'

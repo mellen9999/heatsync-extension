@@ -6,7 +6,7 @@
  * tap DROPPED its copy so the reader's richer one would win — but a reader
  * twitch had throttled to a trickle still counted as healthy, and every line
  * it missed was shown nowhere. The chat then sat minutes behind the stream
- * until a refresh (reported by a viewer, 2026-11-11).
+ * until a refresh (reported by a viewer).
  *
  * Now a native line waits TAP_GRACE_MS for the reader's copy and is shown
  * itself if that never comes; a reader that keeps missing lines is asked to

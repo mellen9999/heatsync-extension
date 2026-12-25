@@ -1,7 +1,7 @@
 /**
  * History drawn before the channel's emote set landed must pick the set up when it lands.
  *
- * Found on live twitch (s4 e2e, 11-15): a page load draws the server's history rows, the
+ * Found on live twitch (s4 e2e): a page load draws the server's history rows, the
  * channel's 7tv set arrives a beat later, and a third of those rows kept names like ALMOST
  * as plain text for as long as they stayed on screen. The worker's 3s/8s/20s history
  * re-pull swaps fresh copies of the same lines into the ring (mergeIntoRing, replace mode);

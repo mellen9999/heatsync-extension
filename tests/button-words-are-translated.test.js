@@ -1,5 +1,5 @@
 // Words that reached the screen in english in every language, found by driving the real ui in
-// german, japanese, arabic, russian and greek (e2e s27, 11-17): the add / cancel / save / reset
+// german, japanese, arabic, russian and greek: the add / cancel / save / reset
 // buttons of the channel forms, the four sound names in the settings select, and a popup that
 // stayed left-to-right in arabic while the welcome page and the panel mirrored. Each one sat
 // behind a helper or a table, where a plain "is this string a literal" look never reaches.

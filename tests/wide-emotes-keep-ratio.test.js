@@ -37,7 +37,7 @@ describe('wide emotes keep their ratio', () => {
   }
 })
 
-// nl_kripp's `classic` (7tv 01GBPSCGR00007Q17796BDN5AJ): animated, 41x32 at 1x. At the 32px row it
+// a channel's `classic` (7tv 01GBPSCGR00007Q17796BDN5AJ): animated, 41x32 at 1x. At the 32px row it
 // is a 45x36 box (2px padding a side). A wrapper pinned to a width learned at another emote size
 // (31, say) read back as itself, never healed, and the animated strip's window (the wrapper's box)
 // drew it 27x32, squeezed 34%. The pin must be the picture's own width.

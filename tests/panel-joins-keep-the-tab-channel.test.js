@@ -1,7 +1,7 @@
 /**
  * The panel beside a stream shows other channels too, but the tab stays booked as its page's
  * channel. join_channel books the sender's tab, and the last one sent won: a kick tab with a
- * saved twitch channel was booked as that twitch channel (s3 e2e, 11-15). The worker side is
+ * saved twitch channel was booked as that twitch channel (s3 e2e). The worker side is
  * run in sw-message-routing.test.js; this runs the panel side.
  */
 import { describe, expect, test } from 'bun:test'

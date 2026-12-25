@@ -108,7 +108,7 @@ test('leaving the window forgets the pointer and lets go, showing what was held 
 
 // Under a hold every re-pin is skipped. The composer comes back after a card or the logs close and
 // the list gets 39px shorter: if that lands while the pointer rests on a name, the release was the
-// only chance to pin, and it only pinned when a line had been missed (real twitch + kick, e2e s23).
+// only chance to pin, and it only pinned when a line had been missed.
 test('letting go pins the list to its end even when no line was missed', () => {
   const p = pane()
   p.fire('text', 'mousemove', 100, 50)
@@ -133,7 +133,7 @@ test('letting go over a card that took the pane neither redraws nor scrolls it',
 })
 
 // the one thing in a row a reader means to click: in a fast chat it slid off the pointer before
-// its tooltip could show (real kick, e2e s23)
+// its tooltip could show
 test('moving the pointer onto a link holds the feed too', () => {
   const p = pane()
   p.fire('text', 'mousemove', 100, 50)

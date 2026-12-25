@@ -5,7 +5,7 @@ import { join } from 'node:path'
 /**
  * ← back closes the NEWEST surface. A card opened over a playing video used to
  * lose to the filled player: back un-filled the video behind it and the card
- * stayed on screen (popout, 2026-10-23).
+ * stayed on screen.
  */
 
 const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'pane-panel.js'), 'utf8')

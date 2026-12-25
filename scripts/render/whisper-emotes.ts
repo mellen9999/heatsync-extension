@@ -103,7 +103,7 @@ export async function whisperEmotesCheck() {
     await p.evaluate(() => (document.querySelector('.hs-mc-tab[data-tab="whispers"]') as HTMLElement)?.click())
     await p.waitForSelector('#hs-mc-messages .hs-whisper-arrow', { timeout: 15_000 })
 
-    // 12-23 (mellen): "always cyan on everything" — a whisper's words are cyan in this tab too, in and out
+    // always cyan on everything: a whisper's words are cyan in this tab too, in and out
     const wordColours = await p.evaluate(() =>
       [...document.querySelectorAll('#hs-mc-messages .hs-whisper-msg .hs-whisper-words')].map((e) => getComputedStyle(e).color),
     )

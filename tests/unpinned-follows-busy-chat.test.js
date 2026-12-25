@@ -2,7 +2,7 @@
  * The unpinned watchdog heals a pane whose pin never runs: rows land below a view that no
  * longer follows them. On a busy merged chat a pin is nearly always in flight, a frame behind
  * the newest rows; sampled twice mid-flight, that read as stuck and filed a false 'unpinned'
- * (s10 on a slow CI runner, 11-16). Runs the real unpinnedCheck from main-messages.js.
+ * (s10 on a slow CI runner). Runs the real unpinnedCheck from main-messages.js.
  */
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

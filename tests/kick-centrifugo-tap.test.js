@@ -429,7 +429,7 @@ describe('page-level tap (kick-chat-intercept.js)', () => {
 
 // kick puts a room's predictions on a channel of their own, predictions-channel-<channelId>, neither the
 // chatroom's nor channel_<id>: the handlers were here and never heard a frame (12-19 recording: 3286
-// PredictionUpdated and 2 PredictionCreated on it, none on the other two). Frames recorded live, 12-19.
+// PredictionUpdated and 2 PredictionCreated on it, none on the other two). Frames recorded live.
 describe('predictions ride predictions-channel-<channelId>', () => {
   const PRED = JSON.parse(readFileSync(join(import.meta.dir, 'fixtures', 'kick-prediction-frames.json'), 'utf8')).frames
   const frame = (event, state) => PRED.find((f) => f.event === event && f.state === state)

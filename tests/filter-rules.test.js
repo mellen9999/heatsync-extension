@@ -91,7 +91,7 @@ test('keyword: case-sensitive when set', () => {
   expect(res.highlight).toBe(null)
 })
 
-// a hide rule for "here" let "I was here🥹" through on real youtube (e2e s25, 11-17): only a
+// a hide rule for "here" let "I was here🥹" through on real youtube: only a
 // space and a few marks counted as the edge of a word
 test('keyword: a word ends where letters and digits end, whatever comes next', () => {
   compileFilterRules([rule({ match: { type: 'keyword', value: 'here' } })])
@@ -522,7 +522,7 @@ test('badge rule matches youtube list badges (owner / moderator / mod alias)', (
 // Rules read the first 256 characters only. A word late in a long line, the pasted spam a hide
 // rule is written for, got past it: 13 times "pon cocoteo en la radio" with no gap, where the
 // only whole word "radio" is the last one, stayed on screen under a hide rule for "radio"
-// (kick), and a twitch line with the emote name at character 280 did too (e2e s25 + s26, 11-18).
+// (kick), and a twitch line with the emote name at character 280 did too (e2e s25 + s26).
 const SPAM = 'pon cocoteo en la radio'.repeat(13)
 
 test('keyword: a word past character 256 of a long line is still found', () => {

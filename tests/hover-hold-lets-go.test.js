@@ -2,7 +2,7 @@
  * A hover hold is only valid while the pointer is really over the held thing. One whose pointer
  * left without a mouseleave on it (the row went away, the panel moved in a soft nav, the window
  * lost the pointer) froze the pane on old rows, with no "N new" pill, until a tab switch (ext
- * report, 11-22). Runs the real hold block, the stale-hold backstop and the render's pause branch.
+ * report). Runs the real hold block, the stale-hold backstop and the render's pause branch.
  */
 import { afterEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

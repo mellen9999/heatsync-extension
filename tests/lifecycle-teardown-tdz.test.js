@@ -2,7 +2,7 @@
  * Lifecycle teardown must survive an abort fired MID-EVALUATION
  * (src/multichat/bootstrap.js).
  *
- * Regression anchor (2026-07-20): the abort handler read `irc` / `kickChat`
+ * Regression anchor: the abort handler read `irc` / `kickChat`
  * bare. Those are declared in main.js, which the build flattens BELOW
  * bootstrap.js into one shared scope, so while the bundle is still evaluating
  * they sit in their temporal dead zone. Both context-death detectors call

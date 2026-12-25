@@ -7,7 +7,7 @@ import { mainSource } from './main-src.js'
  * Saved channels changed in another tab (or on another device) reach every open panel. A reader
  * whose channel tab was removed is moved to the stream's tab. The check for "was it removed" named
  * four built-in tabs by hand, so a reader on settings, the + form, discover, pinned or the mod log
- * was moved too: half a channel name typed into the + form was gone (real twitch, 11-17).
+ * was moved too: half a channel name typed into the + form was gone.
  * tabRemovedBySync runs for real against the real tab list.
  */
 const REG = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'tab-registry.js'), 'utf8')

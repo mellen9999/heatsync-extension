@@ -8,7 +8,7 @@ import { Window } from 'happy-dom'
  * the re-check costs is set by the host page's css, not ours: with one rule of kick's in play,
  * `#hs-mc-overlay:has(> #hs-mc-messages > …)` and `body:has(#hs-resize-overlay) …` turned each
  * new row into a re-style of every row on screen (40 of 60 cpu-seconds on a cpu four times
- * slower, 5 frames a second against kick's own 55, 11-18). Both are classes now.
+ * slower, 5 frames a second against kick's own 55). Both are classes now.
  */
 const dir = join(import.meta.dir, '..', 'src', 'multichat')
 const CSS = readdirSync(join(dir, 'styles'))

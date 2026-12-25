@@ -1,7 +1,7 @@
 /**
  * One line sent from the site to twitch and kick shows as one row, the earliest leg standing for
  * the rest. Kick's copy relays through this extension and usually lands first, so the row was
- * kick's: no twitch mod or sub badge on your own twitch line (11-20). The site's fold
+ * kick's: no twitch mod or sub badge on your own twitch line. The site's fold
  * takes the absorbed leg's badges when the kept row has none; the pane now does the same, and
  * keeps the platform they belong to (a twitch badge resolved as kick's is the wrong picture). The
  * same borrow carries the twitch leg's room (folded-send-reads-the-twitch-room.test.js).

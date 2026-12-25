@@ -3,7 +3,7 @@
  *
  * `getChatResUrl` picked a rung from the emote-size SETTING alone. Nothing in
  * the extension read `devicePixelRatio`, and `grep -rn srcset src/` returned
- * nothing at all. Measured on the live extension in Chrome, twitch.tv/xqc,
+ * nothing at all. Measured on the live extension in Chrome, a busy channel,
  * 2026-09-23:
  *
  *     247  img.hs-mc-emote on the page

@@ -3,7 +3,7 @@
  * all. The line was already in its channel's buffer (and in the worker's, which a reload reads
  * history from), and no redraw asked the rule again — so a hidden line came back on the next
  * full draw (a trim, older rows loading, a mute, a tab switch, a reload), and a rule written
- * after a line never touched it. Real twitch, kick and youtube, e2e s25, 11-17.
+ * after a line never touched it. Real twitch, kick and youtube.
  *
  * Runs the real rule engine and the real ruleHides / ruleScopeOf / useFilterRules.
  */

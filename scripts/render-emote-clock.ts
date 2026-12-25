@@ -4,7 +4,7 @@
  *
  *   bun run build.js chrome --minify && bun scripts/render-emote-clock.ts
  *
- * 2026-11-28, nl_kripp, `IHaveAHotdog`: copies played out of step. The shared clock is the sprite
+ * Copies played out of step. The shared clock is the sprite
  * (emote-sprite.js); a row only gets one when the idle gate is asked about it, and the gate was asked on
  * a scroll and nothing else. Neither case below scrolls anything:
  *

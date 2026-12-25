@@ -1,9 +1,9 @@
 /**
  * A tab whose twitch channel the page dropped comes back without a refresh.
  *
- * A viewer's nl_kripp tab stopped on its 03:36 line for hours while every other
- * tab kept flowing; a refresh showed the 03:36→06:34 lines it never got
- * (2026-11-14). A tab's feed lives as long as the page's irc holds the channel,
+ * A viewer's tab stopped on its 03:36 line for hours while every other
+ * tab kept flowing; a refresh showed the 03:36→06:34 lines it never got.
+ * A tab's feed lives as long as the page's irc holds the channel,
  * and nothing ever joined a dropped channel again. Now:
  * - main.js rejoins any channel a saved tab (or the page) still shows, every 15s;
  * - a config change does not part a name another tab or the page still shows;

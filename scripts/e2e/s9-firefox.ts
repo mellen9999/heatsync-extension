@@ -98,7 +98,7 @@ async function kick(ff: FF, p: Page) {
   else ok(`ff kick: kick's own chat socket delivers ${a}`, `ff kick: kick's own chat socket never delivered ${a}`)
   await ff.page(`document.querySelector('a[href="/browse"], a[href^="/browse"]')?.click(); return 1`)
   await sleep(8000)
-  // a page with no chat shows no panel and keeps the whole window (12-21): the panel is hidden, not
+  // a page with no chat shows no panel and keeps the whole window: the panel is hidden, not
   // unmounted, so its box has no size here and the next channel brings it back as it was
   const br = await ff.page<{ path: string; noChannel: boolean; mounted: boolean; shown: boolean; gutter: number }>(`
     const c = document.getElementById('hs-mc-container')

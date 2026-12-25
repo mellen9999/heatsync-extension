@@ -6,7 +6,7 @@ import { mainSource } from './main-src.js'
  * to its tail hid that pill and zeroed its count before it looked at the pause, and then left
  * the list where it was. Pins are asked for from all over (a tour card closing, a badge landing,
  * the pin bar, a resize), so a paused list could stand still with nothing on screen saying so
- * until the next line came: on a slow youtube chat, the whole wait (e2e s20, 11-18).
+ * until the next line came: on a slow youtube chat, the whole wait.
  *
  * Runs the real scrollMsgsToBottom.
  */

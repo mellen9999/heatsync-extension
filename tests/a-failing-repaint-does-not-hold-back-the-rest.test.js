@@ -1,7 +1,7 @@
 /**
  * One chatter's failing repaint must not leave the other chatters in the same batch unpainted.
  *
- * Found on live twitch (ext 1.7.221): a chatter's name showed no paint and mellen's own name stayed
+ * Found on live twitch (ext 1.7.221): a chatter's name showed no paint and the viewer's own name stayed
  * on its first colour until he switched tabs. The paint answer had landed (the cache held it, so a
  * rebuilt row drew it); the rows already on screen were never touched. flushHsPaintBatch fills the
  * cache and then repaints the rows in place, uid after uid, and nothing caught a throw: the first

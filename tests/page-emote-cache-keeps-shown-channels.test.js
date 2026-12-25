@@ -1,7 +1,7 @@
 /**
  * The page's channel emote sets: past 20, only a set nothing on the page shows may go.
  *
- * Found on live twitch (s4 e2e, 11-15): 25 saved channels, each twitch one with its kick
+ * Found on live twitch (s4 e2e): 25 saved channels, each twitch one with its kick
  * leg, so ~47 sets arrive at boot. The page dropped the oldest set past 20, the watched
  * stream's among them, and its rows drew 7tv names as text until the set came round again.
  * Runs the real eviction from src/multichat/emote-cache-evict.js.

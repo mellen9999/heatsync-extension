@@ -1,6 +1,6 @@
 // Moderation notices must never claim a ban that didn't happen.
 //
-// Observed in a live kripp tab: a single `!vanish` (a 1-second timeout) rendered
+// Observed in a live tab: a single `!vanish` (a 1-second timeout) rendered
 // THREE rows —
 //     alice timed out for 1s
 //     alice has been timed out for 1s.         ← twitch's own NOTICE wording

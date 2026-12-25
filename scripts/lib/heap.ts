@@ -9,7 +9,7 @@
  *   - shared memory (decoded images, tiles, network pipes): off every JS heap.
  *     Playwright passes --disable-dev-shm-usage, so chromium keeps it in /tmp as
  *     unlinked files — counted per process through /proc/<pid>/fd. This is what
- *     caught the SW pinning 1.8GB of unread fetch replies (2026-10-13); no heap
+ *     caught the SW pinning 1.8GB of unread fetch replies; no heap
  *     number moved.
  */
 import { existsSync, readdirSync, readFileSync, readlinkSync, statSync } from 'node:fs'
@@ -20,7 +20,7 @@ const CDP_TIMEOUT_MS = 60_000
 
 /** A tab's retained JS heap, MB (forces a GC first). */
 export async function tabHeapMB(ctx: any, page: any): Promise<number> {
-  // every call bounded: the first ci nightly (2026-10-14) hung 14min inside
+  // every call bounded: the first ci nightly hung 14min inside
   // this function with no output — the one unbounded send was the stall
   await withTimeout(page.bringToFront(), CDP_TIMEOUT_MS, 'bringToFront')
   const cdp = await withTimeout(ctx.newCDPSession(page), CDP_TIMEOUT_MS, 'newCDPSession')

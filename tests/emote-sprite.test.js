@@ -1,7 +1,7 @@
 /**
  * The sprite rung in the extension's multichat: every copy of an animated emote shows the SAME frame.
  *
- * The bug (2026-11-25, nl_kripp): two rows drew the identical 7tv `67` url and animated out of phase
+ * The bug: two rows drew the identical 7tv `67` url and animated out of phase
  * once the reader scrolled up to them. Two <img> with one src share a timeline only while both stay
  * mounted together; the idle gate parks offscreen rows on a static file and restores them, and each
  * restore restarts that img's own clock. The site fixed this for good (animated-texture.js, a strip

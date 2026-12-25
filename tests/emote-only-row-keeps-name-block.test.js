@@ -2,7 +2,7 @@
  * Native mode: an emote blocked by name is marked in every row. processMessage did that as its
  * last step, after "this row has no text element: nothing to do" — and a line that is only
  * emotes has no text element. Every emote-only line that arrived after the block drew the
- * emote unblocked (real twitch, two tabs, e2e s24, 11-18).
+ * emote unblocked (real twitch, two tabs).
  */
 import { afterEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

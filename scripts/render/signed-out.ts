@@ -27,7 +27,7 @@ export async function signedOutCheck() {
       const req = r.request()
       const authed = !!req.headers().authorization
       asked.push(`${req.method()} ${new URL(req.url()).pathname}${authed ? ' authed' : ''}`)
-      // a post with no account goes out as anonymous (12-09); the server takes it
+      // a post with no account goes out as anonymous; the server takes it
       if (req.method() === 'POST' && new URL(req.url()).pathname === '/api/messages') {
         return r.fulfill(json({ success: true, data: { base36_id: 'anon1', content: 'x', username: 'anonymous' } }, 201))
       }

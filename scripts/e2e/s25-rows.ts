@@ -249,7 +249,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[]): Promise<
     // the cost of a row: how much of the main thread goes to working out styles while chat flows.
     // a row added to the list should re-style that row. kick's sheet has rules that make chrome
     // re-style the whole page instead (kick-css-fix.js rewrites them); a new shape of that rule got
-    // past the rewrite and took 27% of a desk's main thread, all of a slower one (11-18)
+    // past the rewrite and took 27% of a desk's main thread, all of a slower one
     const cdp = await env.ctx.newCDPSession(p)
     await cdp.send('Performance.enable')
     const styleS = async () => ((await cdp.send('Performance.getMetrics')) as any).metrics.find((x: any) => x.name === 'RecalcStyleDuration')?.value || 0
@@ -336,7 +336,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[]): Promise<
       const [hideW, hlW] = [words[0], words[1]]
       const rule = (id: string, action: string, value: string) => ({ id, enabled: true, action, color: '#ffff00', scope: 'all', match: { type: 'keyword', value } })
       const hideRe = wordRe(hideW.word)
-      // where in the line the word sits: a rule that stops reading part-way shows up as a late position (the 256 cap, 11-18)
+      // where in the line the word sits: a rule that stops reading part-way shows up as a late position (the 256 cap)
       const where = (body: string) => {
         const at = body.search(hideRe)
         return `"…${body.slice(Math.max(0, at - 30), at + 30)}…" (line ${body.length} long, word at ${at})`

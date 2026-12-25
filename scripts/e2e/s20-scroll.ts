@@ -635,7 +635,7 @@ async function leg(env: any, name: string, url: string, errs: string[], cons: st
     // A channel live on two sites is one list with two histories of unequal depth: a quiet kick
     // side reaches back a day, the twitch side eight minutes. The rows at the very top are then
     // older than anything a load brings, and the older rows land under them, in time order
-    // (real twitch+kick channel, 11-18). Told apart by what the list sorts by.
+    // (real twitch+kick channel). Told apart by what the list sorts by.
     let underOlder = 0
     if (olderExist && after.rows > before && row >= 0 && row <= anchorAt) {
       const had = new Set(keysWere)

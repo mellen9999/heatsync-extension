@@ -1,6 +1,6 @@
 // The vod tab: on twitch /videos/<id> the pane mirrors twitch's own replay rows into a temp tab.
 // The module runs as shipped (the bundle's free identifiers are the harness's stubs); the DOM is
-// the row structure read off a live VOD (kripp, 11-26).
+// the row structure read off a live VOD.
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'

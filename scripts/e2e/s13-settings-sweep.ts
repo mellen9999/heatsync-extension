@@ -155,7 +155,7 @@ async function sweep(host: string, url: string) {
       await sleep(900)
       let off = await look()
       // a panel not back 900ms after the set-back: how long it takes is the finding (youtube, the
-      // full sweep only, old builds too: gone at 900ms, there later, 11-18)
+      // full sweep only, old builds too: gone at 900ms, there later)
       if (!off.mounted) {
         const t = Date.now()
         while (Date.now() - t < 8000 && !off.mounted) {
@@ -198,7 +198,7 @@ async function sweep(host: string, url: string) {
     // (a thin youtube chat can say nothing for 30s: a minute and a half of silence is a stop)
     if (!(await rowsFlow(p, 90_000))) bad(`${host}: chat stopped after the sweep`, await panel(p))
     else ok(`${host}: chat still flows after the sweep`, `${host}: chat stopped after the sweep`)
-    // a settings repaint is not thrash (11-16): every watchdog counts here
+    // a settings repaint is not thrash: every watchdog counts here
     const ring = await ringSince(p, t0)
     const fired = ring.bad
     if (fired.length) bad(`${host}: overlay watchdogs fired during the sweep`, fired.slice(0, 6))

@@ -1,6 +1,6 @@
 // channel emote fetch + retry, executed against the real service worker (tests/harness/sw.js).
 //
-// the bug this guards (nl_kripp "clop" incident, 2026-08-02): one transient provider failure deleted
+// the bug this guards (a channel emote vanishing): one transient provider failure deleted
 // the channel's 7TV set mapping. With the mapping gone the channel had no EventAPI subscription AND
 // was invisible to the fallback poll, while the heatsync socket stayed "healthy" — emote adds and
 // removes never arrived again until the tab rejoined, because nothing retried. The fix is three

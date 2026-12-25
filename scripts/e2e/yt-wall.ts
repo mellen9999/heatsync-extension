@@ -1,6 +1,6 @@
 /**
- * Youtube's captcha wall (google.com/sorry) for an ip it distrusts: the nightly's datacenter runner
- * (11-21, 11-22, 12-15). One rule for every browser the scenarios drive: a scenario whose youtube
+ * Youtube's captcha wall (google.com/sorry) for an ip it distrusts: the nightly's datacenter runner.
+ * One rule for every browser the scenarios drive: a scenario whose youtube
  * page ended on the wall is marked, and on CI a youtube finding in it is youtube refusing the
  * runner, not the extension: said out loud, not counted. On a home line it still counts.
  * Nothing here gets past the wall; skipping is all it does.

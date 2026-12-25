@@ -1,5 +1,5 @@
 // A base word with a pick draws as its emote when the overlay after it (`waga0`) resolves to nothing for this
-// viewer: a chatter's "icecreamsogood waga0" in nl_kripp (2026-12-08) showed the base as text. When the
+// viewer: a chatter's "icecreamsogood waga0" in a busy chat showed the base as text. When the
 // overlay does resolve (its own ref, or the room), it stacks on the base.
 
 import { describe, expect, test } from 'bun:test'

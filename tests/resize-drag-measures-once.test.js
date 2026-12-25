@@ -1,5 +1,5 @@
 /**
- * The resize bar on kick lagged while dragged (12-24): every pointermove asked getKickMaxChatWidth for the cap, which
+ * The resize bar on kick lagged while dragged: every pointermove asked getKickMaxChatWidth for the cap, which
  * queries kick's sidebar and reads its offsetWidth: a document query and a layout read on each move, while the chat
  * keeps changing the page. The cap cannot change mid-drag (the window does not resize under a held mouse), so it is
  * read once on pointerdown and a move is arithmetic. The youtube bar had the same read (getYtMaxChatWidth measures

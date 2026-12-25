@@ -1,7 +1,7 @@
 // A tab hidden with \ keeps that through a reload (sessionStorage). Boot reads the tab's own
 // flag in loadChatPosition and the stored position in loadAllSettings, side by side; the settings
 // load lands last and wrote the stored side ('right') over the tab's 'hidden', so every reload
-// brought chat back (seen on twitch and kick, 11-17). The registry's own binding and applier
+// brought chat back (seen on twitch and kick). The registry's own binding and applier
 // run here for real.
 
 import { describe, expect, test } from 'bun:test'

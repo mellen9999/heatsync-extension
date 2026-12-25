@@ -7,7 +7,7 @@ import { Window } from 'happy-dom'
  * A letter pressed while reading our chat goes into the composer. The site under us binds single
  * letters on its player (k and space pause, m mutes, f is fullscreen), and its listeners heard
  * the same key: with the pointer over chat, `k` paused the stream on twitch and kick, and on
- * twitch the letter was not typed either (e2e s22, 11-17). The key is now taken on the root
+ * twitch the letter was not typed either. The key is now taken on the root
  * element, in the capture phase: after our own capture handlers (which may claim it first),
  * before every listener the host has on the way back up. The real module runs on a real page
  * with real key events.
@@ -105,7 +105,7 @@ test('shortcuts, named keys and a field that is already taking text are left alo
 
 // A control of ours with the focus handles its own keys, below the root on the event's path
 // (tour.js tourOnKey, pin-bar.js pinOnKey, the reply pill). Taking the key on the root first
-// typed a space into the composer and the focused tour switch never flipped (render check, 11-18).
+// typed a space into the composer and the focused tour switch never flipped (render check).
 function panelWith(p) {
   const panel = p.document.createElement('div')
   panel.id = 'hs-mc-container'

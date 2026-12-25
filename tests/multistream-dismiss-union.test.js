@@ -1,5 +1,5 @@
 // A dismissed "also live on" banner stays dismissed with two tabs open: each
-// dismissal is added into what storage holds, not written over it (11-17).
+// dismissal is added into what storage holds, not written over it.
 import { expect, test } from 'bun:test'
 import { mainSource } from './main-src.js'
 

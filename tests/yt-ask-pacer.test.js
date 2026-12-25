@@ -4,7 +4,7 @@
  * The server takes five asks at once from one socket, then one every 12s, and answers the rest
  * "no-slot". A wake or a reconnect replayed every tab's youtube leg in one go, so the sixth leg was
  * refused every time and its tab said "youtube: relay is full, retrying later" about a channel that
- * was merely offline (2026-11-30). makeYtAskPacer runs for real here, sliced out of the background,
+ * was merely offline. makeYtAskPacer runs for real here, sliced out of the background,
  * against a copy of the server's own bucket.
  */
 import { describe, expect, test } from 'bun:test'

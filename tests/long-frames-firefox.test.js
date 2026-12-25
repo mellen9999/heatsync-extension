@@ -1,6 +1,6 @@
 /**
  * The long-frame watchdog observes 'long-animation-frame', which only chromium has: firefox
- * logged "Ignoring unsupported entryTypes" on every page (s9, 11-16). Runs the real
+ * logged "Ignoring unsupported entryTypes" on every page. Runs the real
  * watchLongFrames from src/multichat/main-messages.js against both browsers' observers.
  */
 import { expect, test } from 'bun:test'

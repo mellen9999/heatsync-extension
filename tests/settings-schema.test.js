@@ -240,7 +240,7 @@ test('the settings page skips a noRow setting', async () => {
   expect(src).toMatch(/function _rowApplies\(def\) \{\s*return \(\s*!def\.noRow &&/)
 })
 
-// ── stream-event rows: what ships on (mellen, 12-20) ─────────────────────────
+// ── stream-event rows: what ships on ─────────────────────────
 
 test('hype train and channel point redeem rows ship on, each with its own switch and a plain label', () => {
   const def = SETTINGS.find((d) => d.key === 'hermesEvents')

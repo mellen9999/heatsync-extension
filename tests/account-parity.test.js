@@ -47,7 +47,7 @@ describe('isSelf is keyed by platform', () => {
     expect(s.isSelf({ user: 'ytguy', platform: 'yt' })).toBe(true)
   })
   test('a youtube line names its sender @handle and the account stores it bare: still me', () => {
-    // the site's youtube sweep found it there first (11-18); here the same two spellings met
+    // the site's youtube sweep found it there first; here the same two spellings met
     const s = loadSelf({ currentUsername: null, authState: undefined })
     s.setSelfHsNames({ youtube_username: 'YtGuy' })
     expect(s.isSelf({ user: '@YtGuy', platform: 'youtube' })).toBe(true)

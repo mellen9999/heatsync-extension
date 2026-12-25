@@ -2,7 +2,7 @@
  * A pane nobody can see draws nothing. The merged-tab render had a 500ms fallback timer that
  * fired in background tabs, so every hidden tab showing a merged channel (any kick channel
  * whose name also has twitch chat) rebuilt its whole pane twice a second: 700 rows drawn in
- * 40s behind another tab (s11, firefox, 11-16). Runs the real schedulers from
+ * 40s behind another tab (s11, firefox). Runs the real schedulers from
  * src/multichat/main-messages.js against a hidden and a shown document.
  */
 import { expect, test } from 'bun:test'

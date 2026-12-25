@@ -2,7 +2,7 @@
 // been for 4s, reports a stall and redraws. It never asked whether that line is MEANT to be on
 // screen. On a slow chat with a hide rule, the hidden line stays the newest for a while: a false
 // render_stall in the diag ring and a full redraw every 2.5s until someone else speaks (real
-// kick, e2e s25, 11-18). The same for a muted chatter, a filter, /lclear, a repeat, a search.
+// kick). The same for a muted chatter, a filter, /lclear, a repeat, a search.
 import { describe, expect, test } from 'bun:test'
 import { mainSource } from './main-src.js'
 

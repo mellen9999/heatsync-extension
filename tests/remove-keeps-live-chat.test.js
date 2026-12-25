@@ -2,7 +2,7 @@
  * Removing (or re-pointing) a saved tab never leaves the chat the page's own stream reads.
  * A fresh install saves the first stream it opens; removing that tab parted the stream's
  * twitch/kick room, so the live tab under it sat empty until a rejoin (kick: none, twitch:
- * the 15s tick), 11-17. Found by e2e s16.
+ * the 15s tick). Found by.
  */
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

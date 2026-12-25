@@ -1,5 +1,5 @@
 /**
- * Saving a tab's edit panel (12-07): "channel already added" fired on the tab being
+ * Saving a tab's edit panel: "channel already added" fired on the tab being
  * edited. The panel holds the tab's object; a config sync from another tab or device
  * (or the heal pass) swaps config.channels for fresh objects, so the duplicate check —
  * which skipped "self" by reference — found the tab itself. The check goes by tab id

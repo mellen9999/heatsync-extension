@@ -532,7 +532,7 @@ describe('the poll never reads an unreadable answer as "every emote was removed"
 
 // A twitch account with no 7TV answers 404. The old follow-up lookup by login always got a 400
 // (/v3/users/<x> takes a 7TV id), so every channel without 7TV read as a transient failure and
-// its whole set refetched every 90s for as long as anyone watched it (hasanabi, 11-16).
+// its whole set refetched every 90s for as long as anyone watched it.
 describe('a twitch channel with no 7TV', () => {
   const answer = (status, body = {}) => ({
     ok: status >= 200 && status < 300,

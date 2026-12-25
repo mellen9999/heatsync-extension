@@ -98,7 +98,7 @@ test('the form takes the caret one frame later, but never out of a field the rea
   const twitch = a.msgsEl.querySelector('input')
   expect(a.msgsEl.ownerDocument.activeElement).toBe(twitch)
 
-  // a slow frame: they are in the kick field before it comes (real twitch, 11-17: the link
+  // a slow frame: they are in the kick field before it comes (real twitch: the link
   // typed for kick was appended to the twitch name)
   const b = page()
   b.render(b.msgsEl)

@@ -2,7 +2,7 @@
  * The push-time render suite's kick page is kick's real shape (scripts/render/skeleton-html.ts, built
  * from tests/fixtures/host/kick.skeleton.json), not a chatroom in a bare div. Until 12-18 it had no
  * top bar, no sidebar, no main column and no player, so the geometry check could not see a panel
- * that came up 0px tall under a page wrapper read as the bar (kick, 12-17): a container 340x0
+ * that came up 0px tall under a page wrapper read as the bar: a container 340x0
  * satisfies "overlay = container minus bars". platformsGeometry now holds the panel to a size, to
  * the window, and to the bar's edge.
  */

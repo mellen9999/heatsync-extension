@@ -1,5 +1,5 @@
 /**
- * Owner flow (2026-10-09): tap an emote someone used in a chat row (a CHANNEL
+ * Owner flow: tap an emote someone used in a chat row (a CHANNEL
  * emote: ffz/7tv/bttv, state 'channel'), send it later - maybe from another
  * channel's tab. Send must add it to the inventory exactly once (so it renders
  * for the sender and survives a reload) and seed the own-echo, and must never

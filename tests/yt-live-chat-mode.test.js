@@ -3,7 +3,7 @@
  * the relay reads a filtered stream instead of everything. ensureLiveChatMode
  * (src/content/youtube-content.js) switches the view-selector dropdown to 'Live
  * chat' on attach. DOM shape below is copied from a live capture (lofi girl's
- * 24/7 stream, 2026-09-06): yt-live-chat-header-renderer > #view-selector >
+ * 24/7 stream): yt-live-chat-header-renderer > #view-selector >
  * yt-sort-filter-sub-menu-renderer#live-chat-view-selector-sub-menu >
  * yt-dropdown-menu > tp-yt-paper-menu-button#menu-button, holding a #trigger
  * div and two <a class="yt-simple-endpoint"> items (Top chat, Live chat) —

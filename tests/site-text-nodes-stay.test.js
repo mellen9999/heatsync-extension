@@ -3,7 +3,7 @@
  * the message kick takes every child out of the text span, one removeChild each — and a node we
  * had swapped for our own made that throw inside kick's renderer. Its error screen replaced the
  * whole chat ("We are sorry, but something went wrong") on every moderated channel, within a
- * minute (real kick, e2e s24 + a side-by-side run with no extension, 11-18).
+ * minute (real kick, e2e s24 + a side-by-side run with no extension).
  *
  * Runs src/content/site-nodes.js (the file build.js embeds into content.js) against a happy-dom
  * span built the way kick builds one, and plays kick's own delete on it.

@@ -1,6 +1,6 @@
 /**
  * The panel on kick kept its saved width (10-800) whatever the window: at 900px wide the 340px panel covered
- * 38% of the video, at 600px more than half, and the page grew a sideways scrollbar (live, 12-18: scroll width 1240 in a
+ * 38% of the video, at 600px more than half, and the page grew a sideways scrollbar (live: scroll width 1240 in a
  * 900px window, 940 in 600px). Twitch refits the chat to the window on resize and zoom; kick does now, with the
  * same rule: the video keeps 300px (or half of what is left in a window too small for that), and the width the
  * person saved comes back when the window widens. Runs the real getKickMaxChatWidth / applyKickChatWidth from

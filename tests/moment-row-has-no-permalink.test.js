@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 /**
  * A "chat is exploding" row carries no permalink, here as on the site: the row itself opens that chat. The
- * owner's call (2026-12-24): the ¶ was noise on a row that already does the one thing it is for.
+ * owner's call: the ¶ was noise on a row that already does the one thing it is for.
  */
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-messages.js'), 'utf8')
 const start = SRC.indexOf("if (m.type === 'moment') {")

@@ -7,7 +7,7 @@ import { mainSource } from './main-src.js'
  * the scroll event, and the scroll-end handler cancelled that frame: a scroll that reached the
  * top and ended inside one frame never asked. At the top no further scroll event comes, so
  * wheeling up again did nothing either, with thousands of rows in the buffer (real twitch +
- * kick, e2e s20, 11-17). The list's own scroll, scrollend and wheel listeners run for real.
+ * kick). The list's own scroll, scrollend and wheel listeners run for real.
  */
 const MAIN = mainSource()
 const s = MAIN.indexOf('    // Near the top while paused → paint the next chunk of older history.')
@@ -127,7 +127,7 @@ test("our own scrolling never asks: a render's scroll, or one with no gesture be
 // The mirror at the other end. A paused reader can end up at the bottom of the rows drawn with
 // no scroll of their own: the rows under them shrink (a mod clears someone) and the browser
 // clamps the list. A wheel down there moves nothing, no scroll event follows it, and they stayed
-// paused with the pill counting up (real twitch, e2e s20, 11-18: 1 in 34 pauses on a fast chat).
+// paused with the pill counting up (real twitch: 1 in 34 pauses on a fast chat).
 test('paused at the bottom of the rows drawn, a wheel down moves nothing and still returns to the tail', () => {
   const r = rig({ top: 17023, atBottom: true })
   r.fire('wheel', { deltaY: 100 })
@@ -169,7 +169,7 @@ test('the same wheel over a reply stack on top of the list returns to the tail t
 })
 
 // A list with nothing to scroll: a new tab's first five lines. One wheel notch up paused it and
-// every later line waited behind the pill (the site had the same; found there first, 11-18).
+// every later line waited behind the pill (the site had the same; found there first).
 test('a wheel up on a list too short to scroll pauses nothing', () => {
   const r = rig({ paused: false, short: true })
   r.fire('wheel', { deltaY: -100 })

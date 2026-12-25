@@ -2,7 +2,7 @@
  * Emotes that share a name — the channel's IDK and another IDK from the catalog
  * (src/multichat/input.js, src/multichat/emotes.js).
  *
- * Regression anchor (nl_kripp, 2026-11): the channel has a 7tv IDK; a heatsync user
+ * Regression anchor (seen live): the channel has a 7tv IDK; a heatsync user
  * tabbed through completion to use a DIFFERENT IDK from the catalog and everyone,
  * him included, kept seeing the channel's. Four holes, one per describe below:
  *   1. which IDK the cycle offers. The emote law's offer answers it now (emote-law-offer.js):

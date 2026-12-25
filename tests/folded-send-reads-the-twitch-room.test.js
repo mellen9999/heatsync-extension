@@ -2,7 +2,7 @@
  * One send to twitch and kick shows as one row, and the row stands for both legs. The kept leg is
  * the earliest, and kick's copy (it relays through this extension) usually is. The fold already lends
  * that row the twitch leg's badges and name colour; it lends the twitch leg's ROOM too, so the row's
- * words read there: kick's room has no 7tv set (nl_kripp, 11-27), and a typed MANOFSTEEL (a 7tv emote
+ * words read there: kick's room has no 7tv set, and a typed MANOFSTEEL (a 7tv emote
  * of the twitch room) drew as plain text on the kept kick copy.
  *
  * The one place a row's room is not its own leg's (shared/emote-law.ts, "a line's room"). Anyone's

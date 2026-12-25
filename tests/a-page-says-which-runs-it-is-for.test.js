@@ -4,7 +4,7 @@
  *
  *   1. Does a HANG page?  A job killed by its own `timeout-minutes` concludes
  *      `cancelled`, not `failure`, so a notifier gated on `if: failure()` is
- *      SKIPPED. nightly-heap run 38505736893 (2026-10-13) burned 15m23s
+ *      SKIPPED. nightly-heap run 38505736893 burned 15m23s
  *      against a 15-minute ceiling and told nobody; the run that failed fast
  *      an hour earlier paged fine. The rail was blind to the expensive half,
  *      and `cancelled` reads like a human did it.

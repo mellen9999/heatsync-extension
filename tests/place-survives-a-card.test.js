@@ -3,7 +3,7 @@
  * takes the whole pane, so the rows being read are gone while it is open. The close redrew the
  * live tail and left the list wherever it fell, still paused, under a "N new" count; and a
  * wheel-up inside a card paused the chat under it, so a reader who was never paused came back
- * to a paused list (real kick and twitch, e2e s23, 11-17).
+ * to a paused list (real kick and twitch).
  *
  * Runs the real takePane, readPanePlace, paneReturn, renderAsOf, newestOrdOnScreen and
  * resetScrollback against a pane model with rows of a fixed height.
@@ -194,7 +194,7 @@ test('a cold list keeps filling for a reader who scrolled up while it did', () =
 
 // The redraw leaves the row where it was, and then the rows above it settle: a picture whose
 // width was not known wraps its line. Nothing anchors the list (overflow-anchor is off), so the
-// reader's row went down by every such line: 154px on a kick channel (e2e s20, 11-18).
+// reader's row went down by every such line: 154px on a kick channel.
 const backFromCard = () => {
   const r = room()
   r.scope.isScrolledUp = true
@@ -223,7 +223,7 @@ test('rows above the reader grow after the card closed: their row is put back be
 
 // The scroll that put the reader back comes to rest a moment later. Link cards above them had
 // filled in by then (no picture event says so), and that rest was read as the reader stopping
-// there: the pushed-down place became the one kept, 396px low on a kick channel (e2e s20, 11-18).
+// there: the pushed-down place became the one kept, 396px low on a kick channel.
 test('the scroll that put the reader back comes to rest after rows above grew: their row is put back, not the new place kept', () => {
   const { r, was } = backFromCard()
   for (const k of ['k120', 'k180', 'k240']) r.tall.add(k)
@@ -283,7 +283,7 @@ test('it ends by itself when the reader is back at the tail, and time alone does
 })
 
 // No card at all: a reader wheels up, stops, and reads. A picture above them lands a moment
-// later and their row went down a line (real twitch, e2e s20, 11-18: 15px to 36px).
+// later and their row went down a line (real twitch: 15px to 36px).
 const paused = (at = 3007) => {
   const r = room()
   r.scope.isScrolledUp = true

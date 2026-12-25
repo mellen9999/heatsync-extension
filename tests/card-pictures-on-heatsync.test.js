@@ -7,7 +7,7 @@ import { makeCardL10n } from './card-l10n-env.js'
  * The shared card renderer names heatsync's own pictures from the root: "/anon.webp" for a
  * chatter with no picture, and as the fallback when a picture fails. On twitch, kick and youtube
  * "/" is the host, so a card for anyone without a picture showed a broken image (kick + youtube
- * cards, e2e s23, 11-17), and the fallback was an attribute nothing read. The extension's wrap
+ * cards), and the fallback was an attribute nothing read. The extension's wrap
  * of the renderer puts both on heatsync's origin, and one listener does the swap.
  */
 const { hsCardHtmlL10n, cardAbsAssets, cardImgFallback } = makeCardL10n()

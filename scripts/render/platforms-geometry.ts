@@ -110,7 +110,7 @@ export async function platformsGeometry(ctx: any) {
 
   // ── the panel is where a person can use it ───────────────────────────────
   // The invariant below is internal consistency: overlay = container minus bars. A container 340px
-  // wide and 0px tall, its top on the window's bottom edge, satisfies it (kick, 12-17: its page's
+  // wide and 0px tall, its top on the window's bottom edge, satisfies it (kick: its page's
   // wrapper read as the top bar). So on a page shaped like the real one the panel itself is held
   // to a size, to the window, and to start where the page's bar ends, not under it, not below it.
   if (plat.panelMin) {

@@ -2,7 +2,7 @@
  * Kick keeps the pages it left in the DOM, hidden by an inline display:none !important on the
  * copy's root, and draws the new page in a fresh copy with its own #channel-chatroom. Every
  * chatroom lookup must skip the hidden copies: the panel sat in one at 0x0 with no chat, and
- * /browse read as a channel page (s2 kick chain, 11-16). Runs the real kickPageHidden,
+ * /browse read as a channel page. Runs the real kickPageHidden,
  * kickChatroom, kickChatroomLoose and rehomeKickPanel from src/multichat/kick-host.js.
  */
 import { afterEach, describe, expect, test } from 'bun:test'

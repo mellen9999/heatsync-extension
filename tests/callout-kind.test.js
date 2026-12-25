@@ -4,7 +4,7 @@
  * Twitch's mod-anniversary callout reads "Congrats on your 6 month Mod
  * Anniversary!". The resub fallback took the first "N month" it saw, so a
  * 100-month subscriber was told "celebrating 6 months as a subscriber" in
- * nl_kripp's chat (2026-11-08, read off the live callout: event
+ * a live chat (read off the live callout: event
  * {type:"modiversary", months:6}).
  *
  * readCalloutKind is carved out of share-callouts.js (top-level side effects,
@@ -54,7 +54,7 @@ describe('the mod anniversary has its own prompt', () => {
 
   test('its share runs heatsync’s share mode, never twitch’s button', () => {
     // twitch's button only arms twitch's composer, which heatsync replaces:
-    // the prompt closed and nothing was posted (2026-11-09, nl_kripp)
+    // the prompt closed and nothing was posted
     const i = NOTIFS.indexOf("registerType('twitch-mod-anniversary-share'")
     expect(i).toBeGreaterThan(-1)
     const block = NOTIFS.slice(i, NOTIFS.indexOf('registerType(', i + 10))

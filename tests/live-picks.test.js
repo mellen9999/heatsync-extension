@@ -3,7 +3,7 @@
  * the background (the REAL bgIrcLivePick, bgIrcHeldPick, bgIrcAdoptPicks, bgIrcHistoryRefs carved out of the
  * parts) puts it on the ring's copy of the line and relays it, and the tab (the REAL hsLivePick) puts it on the
  * row it holds and redraws it. Signed in or not: nothing here reads a login. Before this a signed-out reader
- * drew the room's YEPPERS for a christmas pick until a reload (nl_kripp, 2026-12-07).
+ * drew the room's YEPPERS for a christmas pick until a reload.
  */
 
 import { describe, expect, test } from 'bun:test'

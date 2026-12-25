@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /**
- * Two labels were cut on a real page (e2e s27, 11-18): the russian "report / gift a sub" row of
+ * Two labels were cut on a real page: the russian "report / gift a sub" row of
  * the right-click menu (one line, cut with … at the menu's 280px) and the greek "pick file"
  * button of a filter rule's sound (cut at 130px). Both only fit by luck of the font: a larger
  * chat font cut them in every language.

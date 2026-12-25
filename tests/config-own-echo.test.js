@@ -4,7 +4,7 @@
  * another (remove then add, add then remove, or the first-run seed then a remove) saw the earlier write's
  * echo as another tab's: the list was swapped for the older one. A removed channel came back in memory and
  * the add form refused it as "channel already exists"; an added one went missing, parted, its tab silent
- * (e2e s16, the kick round, 12-18). The real writer and the real echo test, on a fake storage.
+ * (e2e s16, the kick round). The real writer and the real echo test, on a fake storage.
  */
 import { describe, expect, test } from 'bun:test'
 import { mcMergeLegs } from '../src/multichat/seed-legs.js'

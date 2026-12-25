@@ -23,7 +23,7 @@ const L = (k: string) => EN[k].message as string
 // A mute or block is applied after a round trip to heatsync (the name is resolved to its linked
 // accounts first), and reaches the other tab as a message after that: how long both take is the
 // network's to say. A single read at a fixed 4s went red twice on a hosted runner over a build
-// that passes here every time (2026-11-18). So a step is read until it holds, and has to still
+// that passes here every time. So a step is read until it holds, and has to still
 // hold a moment later, or is reported as it stands at the deadline.
 const FOLLOW_MAX_MS = 20_000
 const HOLD_MS = 1000

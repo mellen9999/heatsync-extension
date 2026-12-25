@@ -1,6 +1,6 @@
 /**
  * A heap-budget probe child measures one page and needs nothing from the site. The nightly's youtube
- * probe died once on `JSON Parse error: Unrecognized token '<'` (2026-12-21): the script read the
+ * probe died once on `JSON Parse error: Unrecognized token '<'`: the script read the
  * live channel list at its top, so every probe child (--probe, no --quick) fetched it too, and a
  * challenge page for that one call failed a run that never needed a channel.
  */

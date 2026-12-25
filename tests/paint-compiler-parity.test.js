@@ -76,7 +76,7 @@ describe('paint compiler parity with the site', () => {
  * FONT-GRID IS A SHARED CONTRACT, NOT A SHARED FILE.
  *
  * Byte parity is the WRONG gate here: the extension exports ALL_SIZES for its
- * settings schema and carries a wider VECTOR_ONLY list (10-22) than the site
+ * settings schema and carries a wider VECTOR_ONLY list than the site
  * (14-20), neither of which the site needs. Neither side ships a bitmap face
  * any more, so FONT_GRID is empty on both.
  *

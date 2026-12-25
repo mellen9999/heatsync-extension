@@ -1,7 +1,7 @@
 /**
  * A tab the reader picked keeps its own chat when the page moves to another channel. The soft
  * navs on twitch and kick repainted the live tab into the pane whatever tab was open: a picked
- * saved channel blanked to "connecting" on every channel the page moved to (e2e s2, 11-16).
+ * saved channel blanked to "connecting" on every channel the page moved to.
  * Runs the real softTwitchNav / softKickNav against a happy-dom page, every other name stubbed.
  */
 import { expect, test } from 'bun:test'

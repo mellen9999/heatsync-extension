@@ -2,7 +2,7 @@
  * The add and edit channel forms save through one rule set (mcChannelInputs).
  * The edit form used to lowercase and save what was typed: a pasted
  * https://kick.com/name link became a tab that never drew anything, and a new
- * name could take another tab's id or a reserved one (11-17).
+ * name could take another tab's id or a reserved one.
  */
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

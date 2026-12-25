@@ -2,7 +2,7 @@
  * fetchWithTimeout settles error bodies and backs off a 429ing third party
  * (background.js).
  *
- * Regression anchor (2026-10-13): the sender-emote lookups drop non-OK replies
+ * Regression anchor: the sender-emote lookups drop non-OK replies
  * unread (`r.ok ? r.json() : null`). An unread response pins its network pipe —
  * a 2MB shared-memory buffer — until the SW garbage-collects it, which a small
  * SW heap almost never does: three busy twitch tabs held 900+ (1.8GB) in under

@@ -1,4 +1,4 @@
-// A network blip soon after a stream was opened lost its lines for good (e2e s29, 11-17: 25s
+// A network blip soon after a stream was opened lost its lines for good (e2e s29: 25s
 // dark, 0 of 173 missed lines came back). The worker refetches a channel's recent lines on
 // every reconnect, but skipped the fetch when one had run in the last minute, and a fetch from
 // before the socket came back cannot hold the lines of the gap. Now the refill waits for the

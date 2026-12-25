@@ -290,7 +290,7 @@ async function leg(oldDir: string, tw: string[], kk: string[]) {
     cpSync(EXT, extDir, { recursive: true })
     // An unpacked extension swapped on disk keeps its old worker: chrome holds a worker's script
     // in the profile and went on running the OLD build's worker against the new build's pages
-    // (both legs, 11-18), which then wrote the old build's keys. A store update never does that:
+    // (both legs), which then wrote the old build's keys. A store update never does that:
     // it installs the new version and registers its worker again. Dropping the profile's worker
     // cache is the same thing for an unpacked one; storage lives elsewhere and is not touched.
     // (chrome.runtime.reload() is not a way out: launched like this, the extension does not come back.)

@@ -1,6 +1,6 @@
 // Every frame type a page script hands the background as ws_send must be on the
 // background's allowlist: anything else is dropped without a word, and the
-// extension's own twitch [H] tag was (chat:origin_tag, 2026-11-11).
+// extension's own twitch [H] tag was (chat:origin_tag).
 import { describe, expect, it } from 'bun:test'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'

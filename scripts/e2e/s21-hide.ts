@@ -9,7 +9,7 @@
  *     reload keeps it shown, the next new tab is hidden again, a pop-out is never hidden;
  *     switching the setting off in a hidden tab brings the edge pill back
  *
- * Found here (11-17): a `\` hide never survived a reload (settings load wrote the stored
+ * Found here: a `\` hide never survived a reload (settings load wrote the stored
  * position over the tab's own flag), the nav re-arm painted the black bar in hidden tabs,
  * and youtube's chat stayed hidden under a hidden panel until one toggle.
  */

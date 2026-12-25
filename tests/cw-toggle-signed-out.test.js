@@ -5,7 +5,7 @@ import { CW_ACCOUNT_HALVES } from '../src/lib/emote-cw.js'
 
 // a content toggle saves to the account; signed out the server answers 401.
 // The pill rolls back and the reader is told to sign in, never "try again"
-// (that toast promised a retry that can never work, 11-17)
+// (that toast promised a retry that can never work)
 const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-settings.js'), 'utf8')
 const from = src.indexOf('async function _cwPatch(')
 const to = src.indexOf('\n}\n', src.indexOf('function _cwRollback(')) + 3

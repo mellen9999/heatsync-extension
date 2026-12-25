@@ -79,7 +79,7 @@ export async function s11FirefoxTabs() {
     const id = await ff.install(FF_EXT)
     info(`firefox ${ff.version}, add-on ${id}`)
     // the twitch and the kick stream saved as one channel, as a simulcast is: both tabs then read
-    // it merged, the render path that kept drawing in background tabs (11-16)
+    // it merged, the render path that kept drawing in background tabs
     await ff.storageSet(id, {
       heatsync_multichat: { channels: [{ id: 'merged', twitch: tw, kick: kk, youtube: '' }] },
     })
@@ -137,7 +137,7 @@ export async function s11FirefoxTabs() {
           st,
         )
       // and it is drawn on the flip, not while nobody can see it: a background tab that keeps
-      // rebuilding its pane burns the cpu of every tab left open (11-16)
+      // rebuilding its pane burns the cpu of every tab left open
       else if (s.hidAdded > owed * 0.5)
         bad(`rotation ${rot}: ${tabs[i].name} kept drawing while hidden — ${s.hidAdded} rows in ${s.hiddenS}s`)
       else ok(`rotation ${rot}: ${tabs[i].name} back after ${s.hiddenS}s, ${s.newIn2s} new rows on the flip`, `rotation ${rot}: ${tabs[i].name} kept drawing while hidden — ${s.hidAdded} rows in ${s.hiddenS}s`)

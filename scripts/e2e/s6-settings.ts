@@ -126,7 +126,7 @@ async function nativeChat(p: any) {
  * Pointing at an emote holds the feed; a pointer merely resting over the chat must not. A resting
  * pointer gets mouseover whenever a row slides an emote under it (and when the window gets the
  * pointer back after a workspace switch): the feed froze on old rows with no "new messages" until
- * the mouse moved (11-16).
+ * the mouse moved.
  */
 async function pointerHold(p: any) {
   const lastRow = () => p.evaluate(() => document.querySelector('#hs-mc-messages')?.lastElementChild?.getAttribute('data-msg-key') || '')

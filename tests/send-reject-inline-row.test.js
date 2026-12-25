@@ -2,7 +2,7 @@
  * Send-rejection NOTICEs must leave a PERSISTENT inline row, not just a toast
  * (src/multichat/auth-irc.js).
  *
- * Regression anchor (2026-07-20): twitch ate a send (automod / duplicate /
+ * Regression anchor: twitch ate a send (automod / duplicate /
  * slow-mode class) and the only feedback was a ~2s toast — easy to miss, so
  * the message simply "never appeared" with no trace. The NOTICE branch now
  * also feeds the real tagged NOTICE line through parseIrcLine → _handleMsg

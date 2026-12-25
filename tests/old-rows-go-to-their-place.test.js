@@ -6,7 +6,7 @@
  * good: so every row the list was GIVEN BACK went to the bottom too. Scroll to the top on a
  * tab open a few minutes and the 250 older lines appeared under the newest one; close a card
  * (the list refills newest hundred first) and the older four hundred followed the newest
- * (real twitch, e2e s20, 11-17: the newest row sat at index 506 of 750).
+ * (real twitch: the newest row sat at index 506 of 750).
  *
  * Runs the real newRowSlot / isLateLiveLine / ordSpanOnScreen over a pane model, walked the
  * way the renderer walks it: existing rows never move, a new row takes its slot.

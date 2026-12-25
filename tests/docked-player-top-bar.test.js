@@ -2,7 +2,7 @@
  * With chat docked, the player is sized into what is left below the host's fixed top bar. Kick
  * keeps a zero-size twin of its bar ahead of the real one, and youtube's bar was never counted:
  * both players came out a bar too tall, the bottom 56-60px (the controls) under a bottom-docked
- * panel (s7 docked, 11-16). Runs the real hostTopBarBottom from src/multichat/chat-position.js.
+ * panel (s7 docked). Runs the real hostTopBarBottom from src/multichat/chat-position.js.
  */
 import { afterEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -69,7 +69,7 @@ test('a bar that is hidden (fullscreen) or not at the top takes no room', () => 
 // kick theatre mode (any dock): the page's own wrapper, a full-height flex box whose class list
 // carries "navbar" (a utility class naming the offset it keeps for the bar), sits at top 0 and is
 // the whole window tall. Read as the top bar it said "900px of bar", the player was sized into the
-// 200px floor and came out 356x200 in the corner, the rest of the page black (live kick, 12-13).
+// 200px floor and came out 356x200 in the corner, the rest of the page black (live kick).
 test('a box that fills the window is not the top bar, whatever its class says', () => {
   const bar = page(
     '<div id="wrap" class="flex w-xvw lg:overflow-hidden pt-(--content-offset) navbar-space"></div><nav id="rail"></nav>',

@@ -2,7 +2,7 @@
  * A row's text html is kept from its first render. If an emote in it had never loaded then,
  * that html has no width for it, and the row drawn from it later was laid out narrow and
  * re-wrapped when the picture landed: after a closed card the reader's row slid down by a
- * line for every such row above it (real twitch, e2e s20, 11-17: 184px).
+ * line for every such row above it (real twitch: 184px).
  *
  * Runs the real hsReserveEmoteBoxes over a row model.
  */

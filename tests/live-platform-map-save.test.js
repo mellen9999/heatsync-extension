@@ -1,7 +1,7 @@
 /**
  * The live tab's platforms (hs_live_platform_map) are saved one channel at a
  * time into what storage holds now. The whole in-memory copy used to be written,
- * so a second open tab erased what the first saved since it loaded (11-17).
+ * so a second open tab erased what the first saved since it loaded.
  */
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

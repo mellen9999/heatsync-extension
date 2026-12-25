@@ -1,4 +1,4 @@
-// "holiday emotes first", 12-06: a santa copy you sent once is in your inventory with no 7tv season tag. The site
+// "holiday emotes first": a santa copy you sent once is in your inventory with no 7tv season tag. The site
 // and the rust app let it hide behind the room's plain copy (the picture they fetched was skipped as "already
 // held", and the tile mark dropped the held copy). The overlay does not: the fetched picture is its own candidate
 // and the held copy is the one dropped. This holds that, so a later change to the offer or the tile rule cannot

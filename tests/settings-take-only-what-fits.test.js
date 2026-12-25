@@ -1,6 +1,6 @@
 /**
  * Three ways a setting took a value it should not have, found by driving every non-switch
- * control, the import and the slash commands on the real ui (e2e s28, 11-17):
+ * control, the import and the slash commands on the real ui:
  *  - an imported file with fontSize "huge" or a volume of "loud" was stored as it came and
  *    the page said "settings imported"
  *  - "/set mentionSoundVolume 40", the number on the slider, stored 1 (full volume) and

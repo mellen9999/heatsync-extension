@@ -2,7 +2,7 @@
  * Flair set or cleared on heatsync.org: the server sends account:changed, the
  * background relays account_changed, and the panel asks again for every flair
  * it holds, so your own rows repaint as soon as the answer lands. Before, the old badge stayed up to the 10-minute flair
- * ttl after a clear (2026-11-05).
+ * ttl after a clear.
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'

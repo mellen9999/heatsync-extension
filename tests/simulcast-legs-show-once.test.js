@@ -5,7 +5,7 @@
  * carries. The pane used to fold those legs only when the send was announced
  * to it live (chat:origin_broadcast → isSentEcho); a pane opened after the
  * send, or filled from history, never heard of it and showed the line twice,
- * [T] and [K] (reported 2026-11-11). The fold is the site's rule (docs/send-fold.md): two legs
+ * [T] and [K]. The fold is the site's rule (docs/send-fold.md): two legs
  * that carry the same send id are one send. Words and names prove nothing: the same words from
  * the same name on another platform, with no id on them, are two lines.
  */

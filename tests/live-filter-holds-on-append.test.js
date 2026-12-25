@@ -1,7 +1,7 @@
 /**
  * A live filter is up and chat keeps arriving. Only merged tabs asked the filter before drawing an
  * arriving line: on a single channel every new line was drawn under the filter, so a search for
- * one name filled up with everybody else's rows within seconds (real twitch, e2e s22, 11-17).
+ * one name filled up with everybody else's rows within seconds.
  *
  * Runs the real appendMessage against a pane model: a line the filter hides draws nothing, a line
  * it keeps goes to the render (which also counts the matches), and with no filter the line is

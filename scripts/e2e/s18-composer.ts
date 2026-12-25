@@ -334,7 +334,7 @@ async function s18Composer(plat: Plat) {
       await step(`/lclear on ${where}: its rows gone and they stay gone, chat keeps coming`, async () => {
         const why: string[] = []
         // is this chat saying anything at all? a stream whose rows are all the history it loaded
-        // with cannot prove "chat keeps coming" (youtube's second video, twice, 11-17)
+        // with cannot prove "chat keeps coming" (youtube's second video, twice)
         const k0 = new Set((await screen(pg, plat)).keys)
         await sleep(12_000)
         const old = new Set((await screen(pg, plat)).keys)

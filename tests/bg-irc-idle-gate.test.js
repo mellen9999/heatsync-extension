@@ -2,7 +2,7 @@
  * SW idle-death gate — the BG IRC reader and the two 30s lifeline alarms
  * must stay platform-tab-gated (background.js).
  *
- * Regression anchor (2026-08-03): the reader connected unconditionally in the
+ * Regression anchor: the reader connected unconditionally in the
  * boot IIFE on EVERY SW wake; its 20s heartbeat extended the SW lifetime
  * forever (Chrome 116+ WS-activity rule), and the 'keepalive' +
  * 'hs-ws-watchdog' alarms (0.5min period — each fire resets the idle timer)
@@ -53,7 +53,7 @@ describe('scheduleWsIdleCheck gates the SW lifelines on platform tabs', () => {
 
   // The lifelines alone weren't the whole story: the tab-serving periodic
   // alarms (1-2min periods) fire <30s apart COMBINED, which kept the SW
-  // permanently resident with zero tabs (measured in real Chrome, 08-04).
+  // permanently resident with zero tabs (measured in real Chrome).
   test('zero-tabs branch clears the tab-gated periodic alarms; tabs-present re-arms them', () => {
     expect(IDLE_CHECK).toContain('Object.keys(TAB_GATED_ALARMS)')
     expect(IDLE_CHECK).toContain('Object.entries(TAB_GATED_ALARMS)')

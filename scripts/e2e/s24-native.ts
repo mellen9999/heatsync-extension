@@ -423,7 +423,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
           const stillUnmarked = hl.filter((x) => !x.marked).length
           const afterRepaint = await nudge()
           // the word was picked from rows that have since scrolled off a chat that does not say it
-          // often (an arabic chat, 11-18): nothing to look at is not a rule that failed
+          // often (an arabic chat): nothing to look at is not a rule that failed
           if (!hl.length) info(`${name}: no row on screen said "${hlWord}" at the check: highlight rule not observable`)
           else
             check(
@@ -555,7 +555,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
 
     // ── the site's own chat is still up after minutes of us in it ──
     // Kick's renderer came back for a text node we had swapped out (a mod deleting a message)
-    // and its error screen replaced the whole chat, 20 to 90s in on a moderated channel (11-18).
+    // and its error screen replaced the whole chat, 20 to 90s in on a moderated channel.
     // Step 1 is too early to see that; this is the end of the native-mode minutes.
     if (plat !== 'youtube') {
       const end = await rowsLook(root, plat)

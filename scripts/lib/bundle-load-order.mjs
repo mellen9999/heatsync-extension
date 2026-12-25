@@ -1,8 +1,8 @@
 // A bundle part that reads a later part's const while the bundle loads. build.js concatenates files into one
 // scope, so order in its lists is load order: a top-level statement that reads a `const`, `let` or `class` a later
 // file declares throws "Cannot access 'X' before initialization", the whole bundle stops there, and every test
-// that loads the file by itself (with the name handed in) stays green. own-name.js did it to MC_SUB_PANES
-// (12-18): no panel on twitch, kick or youtube.
+// that loads the file by itself (with the name handed in) stays green. own-name.js did it to MC_SUB_PANES:
+// no panel on twitch, kick or youtube.
 // One finder, two users: the build (on the text it is about to write) and
 // tests/a-bundle-part-reads-no-later-const-at-load.test.js (on the sources, in build.js's own order).
 //

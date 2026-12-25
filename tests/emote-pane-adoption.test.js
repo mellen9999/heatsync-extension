@@ -1,7 +1,7 @@
 /**
  * Every copy of an animated emote in the pane lands on the shared clock — however its row got there.
  *
- * The bug (2026-11-28, nl_kripp, `IHaveAHotdog`): copies played out of step. The shared clock is the
+ * The bug: copies played out of step. The shared clock is the
  * sprite (emote-sprite.js), and a row only gets one when the idle gate (emotes.js) is asked about it.
  * The gate was asked on exactly two occasions: a `scroll` event anywhere, and the animation setting
  * turning back on. Rows reach the pane from a dozen call sites and the in-place reprocess rewrites a

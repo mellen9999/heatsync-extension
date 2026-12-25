@@ -49,7 +49,7 @@ export async function youtubeDeleteCheck(ctx: any) {
           try {
             // @ts-ignore — extension page
             // Every twitch tab, not the first: a page an earlier check closed can still be listed
-            // while it goes, and a find() that picks it sends the deletion nowhere (CI, 11-08).
+            // while it goes, and a find() that picks it sends the deletion nowhere (CI).
             chrome.tabs.query({}, (tabs: any[]) => {
               const targets = tabs.filter((x) => (x.url || '').includes('twitch.tv'))
               if (!targets.length) return res('no twitch tab found')

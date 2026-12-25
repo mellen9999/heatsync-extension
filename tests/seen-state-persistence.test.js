@@ -1,7 +1,7 @@
 /**
  * Cleared tab highlights must survive a reload (src/multichat/seen-state.js).
  *
- * Regression anchor (2026-07-20): mentions / whispers / following lit up as
+ * Regression anchor: mentions / whispers / following lit up as
  * unread on EVERY extension reload and page refresh no matter how many times
  * they'd been cleared. bumpSeen() persisted both halves of the state, but
  * loadSeenState() restored only `latestAt` — `seenAt` silently reset to 0 while

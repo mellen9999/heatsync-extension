@@ -8,7 +8,7 @@ import { mainSource } from './main-src.js'
  * Scrolling to the top of a chat tab asks for older rows: the row cap grows by a step and the
  * tab is rendered again. The merge that feeds the render kept its own fixed cap (the live
  * tail's 500), so the render never saw a row past it: nothing loaded, on any site, with 1700+
- * rows sitting in the buffer (e2e s20, real twitch + kick, 11-17). The merge now takes the cap
+ * rows sitting in the buffer. The merge now takes the cap
  * the render uses. fairMerge runs for real.
  */
 const MAIN = mainSource()

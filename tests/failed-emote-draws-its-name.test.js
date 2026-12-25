@@ -1,5 +1,5 @@
 // An emote whose picture cannot be loaded from any address drew the browser's broken-picture
-// icon, in rows and on cards (a kick gif the mirror refused, real kick, 11-18). It draws as its
+// icon, in rows and on cards (a kick gif the mirror refused, real kick). It draws as its
 // name now. The retries that swap in another address still come first.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -111,7 +111,7 @@ describe('the list hands a failed emote over only when no retry took it', () => 
   })
 
   // the server draws a card's history lines itself: a kick gif its mirror refused sat there as
-  // four broken icons while the same emote in the list read as its name (real kick, e2e s23)
+  // four broken icons while the same emote in the list read as its name
   test("a card's history line and a logs line get the same stand-in", () => {
     expect(handler).toContain("t.closest('.hs-card-log-body')")
     const cl = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'chat-logs.js'), 'utf8')

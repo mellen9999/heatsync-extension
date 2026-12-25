@@ -1,7 +1,7 @@
 /**
  * Edge-block circuit breaker — background.js.
  *
- * Regression anchor (2026-07-20): a Cloudflare rate-limit ban (429 / 1015)
+ * Regression anchor: a Cloudflare rate-limit ban (429 / 1015)
  * never expired because the extension kept retrying hot — blocked requests
  * still count toward CF's rate rule, so the retries re-tripped it every
  * window. The breaker wraps the SW's global fetch for heatsync.org hosts only:

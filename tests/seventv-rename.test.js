@@ -4,7 +4,7 @@ import { bgSource } from './bg-src.js'
 /**
  * A renamed 7TV emote shows its new name, and says so.
  *
- * 2026-11-28, nl_kripp: an alias on the channel's 7TV set was changed. The desktop app drew the new
+ * An alias on the channel's 7TV set was changed. The desktop app drew the new
  * name; the extension kept the old one through a hard refresh, and no app said anything.
  *
  * 7TV sends a rename as `updated: [{ key: 'emotes', old_value, value }]` on the same emote id. The

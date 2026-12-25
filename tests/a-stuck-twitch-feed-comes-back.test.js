@@ -1,8 +1,8 @@
 /**
  * A stuck twitch feed comes back without a refresh.
  *
- * A viewer on nl_kripp saw the panel stop showing new lines until they
- * reloaded the page (2026-11-02). Two ways the background reader went quiet:
+ * A viewer on a busy channel saw the panel stop showing new lines until they
+ * reloaded the page. Two ways the background reader went quiet:
  *
  * - parked or dead with no retry armed: only a channel join reconnected it,
  *   and a tab joins once per channel, so its 15s interest ping kept the tab

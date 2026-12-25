@@ -4,8 +4,8 @@ import { mainSource } from './main-src.js'
 /**
  * A tab's rows are kept in a fragment while it is away and put back as they were; the first
  * render after only appends. A hide (or block, /lclear, a content filter) whose render was that
- * first one never reached the rows already back on screen: /hide left 3 of a chatter's 10 rows
- * (e2e s18, 11-17). Rows the render now leaves out on purpose go; rows the merge merely stopped
+ * first one never reached the rows already back on screen: /hide left 3 of a chatter's 10 rows.
+ * Rows the render now leaves out on purpose go; rows the merge merely stopped
  * picking stay, so a restore still never reshuffles. dropRestoredFiltered runs for real.
  */
 const SRC = mainSource()

@@ -103,7 +103,7 @@ const tailGap = (p: any): Promise<number> =>
     return Math.round(m.scrollHeight - m.scrollTop - m.clientHeight)
   })
 
-/** the composer must take a click. on the hosted runner kick's page stalls past 5s (12-18 → 12-24); a panel that cannot be clicked still fails */
+/** the composer must take a click. on the hosted runner kick's page stalls past 5s; a panel that cannot be clicked still fails */
 const COMPOSER_CLICK_MS = 30_000
 
 async function clearComposer(p: any) {
@@ -124,7 +124,7 @@ async function away(p: any) {
 /**
  * Wait for the player to be playing again. kick's resume is not instant: `paused` stays true
  * while the stream rebuffers, and a key pressed in that window reads as "the host did not hear
- * it" (the player toggled, the flag did not move). Probed on real kick, 11-17.
+ * it" (the player toggled, the flag did not move). Probed on real kick.
  */
 async function playing(p: any, ms = 10_000) {
   const t0 = Date.now()
@@ -247,7 +247,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     typed += k
     let d = diff(a, b, rate)
     // the player moves by itself (a rebuffer reads as paused, the resume as un-paused; on github's
-    // runner j and l, which kick binds to nothing, each "paused" it, 11-18). a key the host really
+    // runner j and l, which kick binds to nothing, each "paused" it). a key the host really
     // hears is heard every time: one that only moved the play state is asked a second time
     if (d.length && d.every((x) => x === 'paused' || x.startsWith('seek'))) {
       await playing(p)
@@ -274,7 +274,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
     await sleep(350)
     let d = diff(a, await snap(p), rate)
     // the same second ask as the letters above: a rebuffer that read as "paused" in the 350ms (local
-    // kick, 12-21: ArrowLeft and ArrowRight each) is the stream's, a key the host hears is heard again
+    // kick: ArrowLeft and ArrowRight each) is the stream's, a key the host hears is heard again
     if (d.length && d.every((x) => x === 'paused' || x.startsWith('seek'))) {
       await playing(p)
       const a2 = await snap(p)
@@ -454,7 +454,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
       if (/^[a-z0-9_]{3,}$/.test(n)) by[n] = (by[n] || 0) + 1
     }
     // not the loudest name: on a busy chat that is the spammer a mod clears mid-step, and their
-    // rows leaving looked like "rows did not come back" (kick, 11-17). The quietest name with
+    // rows leaving looked like "rows did not come back". The quietest name with
     // a few rows gives n/N something to walk.
     const few = Object.entries(by)
       .filter((e) => e[1] >= 2)
@@ -651,7 +651,7 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   await viKeys(viFails)
   let vd = diff(v0, await snap(p), rate)
   // the window above runs ~15s: a live player that rebuffers or catches up to the edge in it reads as
-  // a seek (nightly 12-19, 12-20, 12-21: "seek 6.3s" on twitch, 13.3s on kick, a rerun each time). Same rule
+  // a seek (nightly 12-19, 12-20: "seek 6.3s" on twitch, 13.3s on kick, a rerun each time). Same rule
   // as the keys above: a key the host really hears is heard every time, so a window that only
   // moved the play state or the clock is asked once more, short, from a playing player
   if (vd.length && vd.every((x) => x === 'paused' || x.startsWith('seek'))) {

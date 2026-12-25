@@ -84,7 +84,7 @@ export function info(msg: string) {
 }
 
 /**
- * A host dialog left open over the panel (kick's login, 12-18) is closed before a click meant for
+ * A host dialog left open over the panel (kick's login) is closed before a click meant for
  * the panel, with Escape as a person would, and said out loud: it is the host's, never a finding.
  * Its backdrop counts too (12-19: kick's alone sat over the composer and took the click). Bounded:
  * a dialog Escape does not close is named in the log and the click goes on to say what covers it.
@@ -209,14 +209,14 @@ export async function launch(
 export type Env = Awaited<ReturnType<typeof launch>>
 
 /**
- * Errors the sites throw with the extension off (checked in a clean chromium, 11-15):
+ * Errors the sites throw with the extension off (checked in a clean chromium):
  * twitch's keyboard-layout read from a cross-origin frame. youtube's "Unsafe attempt to
  * load URL" flood is console, not pageerror, so it never reaches here.
  */
 const HOST_OWN = [
   /getLayoutMap\(\) must be called from a top-level browsing context/,
   // kick's own rpc client, a request cut by a reload or a dropped line: the rejection is thrown
-  // from kick's chunk and nobody there catches it (s21 on github's runner, 11-18)
+  // from kick's chunk and nobody there catches it (s21 on github's runner)
   /ConnectError: \[unknown\] Failed to fetch/,
 ]
 
@@ -230,7 +230,7 @@ export function watchErrors(p: any, label: string, sink: string[]) {
       .find((l) => /^\s+at /.test(l))
       ?.trim()
     // a twitch panel extension's iframe (*.ext-twitch.tv) is a third party's code, not ours
-    // so is the ad player the site loads from google (kick, 11-18: ima3.js threw inside itself)
+    // so is the ad player the site loads from google (kick: ima3.js threw inside itself)
     if (/\.ext-twitch\.tv\/|\/\/imasdk\.googleapis\.com\//.test(at || '')) return
     if (!HOST_OWN.some((re) => re.test(msg)))
       sink.push(`${label} pageerror: ${msg.slice(0, 300)}${at ? ` (${at.slice(0, 160)})` : ''}`)
@@ -243,7 +243,7 @@ export function watchErrors(p: any, label: string, sink: string[]) {
  * and said as a note. What only shows with the extension stays, as ours.
  *
  * Kick's pop-out throws react's hydration error #418 on github's runner in every run and never
- * on a desk (0 of 12 loads, cpu 6x slower, 11-18). We broke that hydration once (b8ff6c3a), so
+ * on a desk (0 of 12 loads, cpu 6x slower). We broke that hydration once (b8ff6c3a), so
  * it is not waved through by name: the bare browser on the same machine is the judge.
  */
 export async function minusHostOwn(

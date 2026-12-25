@@ -6,7 +6,7 @@ import { bgSource } from './bg-src.js'
  * A live 7TV add or removal is announced, and never rewrites a channel's emote
  * list that is not there to patch.
  *
- * 2026-10-29, nl_kripp: the channel's list was missing in the background (a
+ * Seen live: the channel's list was missing in the background (a
  * failed fetch with nothing to fall back on) while its 7TV set stayed
  * subscribed. The removal found nothing to remove and said nothing; the add
  * became the WHOLE list, so the tab rendered that one emote and no other.

@@ -59,7 +59,7 @@ function load({ enabled = true } = {}) {
 describe('stream summary', () => {
   test('counts msgs, unique chatters, mentions, peak/s, top chatters + emotes', () => {
     // peak/s counts by the clock's whole second: on the real clock the three lines could straddle a
-    // second and read 2/s (main's ci, 12-19). Held mid-second, the three are one second's worth
+    // second and read 2/s (main's ci). Held mid-second, the three are one second's worth
     setSystemTime(new Date('2026-12-19T12:00:00.500Z'))
     try {
       const m = load()

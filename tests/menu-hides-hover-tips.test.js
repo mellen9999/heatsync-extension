@@ -1,7 +1,7 @@
 /**
  * Right-click a name and its hover card was still up: the pointer never left the name, the card
  * is drawn above everything and takes clicks, so it sat on the menu's items ("chat logs" could
- * not be clicked on kick and youtube, e2e s23, 11-17). Opening a menu now clears every hover tip,
+ * not be clicked on kick and youtube). Opening a menu now clears every hover tip,
  * and the name card does not come up under an open menu. ctx-menu.js and the tip hiders run for
  * real against a happy-dom page.
  */

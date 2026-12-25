@@ -2,7 +2,7 @@
  * The frozen-but-flashing watchdog (dom_thrash) rebuilt the pane by clearing it and leaving the
  * redraw to the scheduler: the reader saw an empty pane first. And a setting that redraws every
  * row on purpose (bumpRenderEpoch) looked like thrash on a quiet chat, so flipping display
- * settings blanked the youtube pane (e2e s13, 11-16). Runs the real domThrashCheck from
+ * settings blanked the youtube pane. Runs the real domThrashCheck from
  * src/multichat/main-messages.js over a happy-dom pane, its neighbours stubbed.
  */
 import { expect, test } from 'bun:test'

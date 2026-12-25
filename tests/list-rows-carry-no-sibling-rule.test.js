@@ -8,7 +8,7 @@ import { Window } from 'happy-dom'
  * their neighbours". From then on a row taken off the top, or put in mid-list, asks every sibling
  * rule on the page what to re-style, the host page's included: kick's sheet has `> svg ~ *`, and
  * with our `.hs-filled + .hs-filled` in play each such row re-styled every element of the list
- * (3000 elements, 30ms a time; style work 620ms of 12s against 277ms without it, 11-18). The gap
+ * (3000 elements, 30ms a time; style work 620ms of 12s against 277ms without it). The gap
  * between two touching filled rows is a class on the row now, kept by watchFillTouch.
  */
 const dir = join(import.meta.dir, '..', 'src', 'multichat')

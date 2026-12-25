@@ -9,7 +9,7 @@ import { Window } from 'happy-dom'
  * a pattern a kick pop-out matches too (/popout/<name>/chat), so on kick.com/popout/x/chat the
  * twitch channel "x" was fetched and its lines put into kick's own list. On a slow line they
  * landed before kick's React had hydrated that list: React #418 on the pop-out, the page redrawn
- * client-side (github's runner every night, 7 of 8 loads on a 1.5mbit line, 11-18).
+ * client-side (github's runner every night, 7 of 8 loads on a 1.5mbit line).
  *
  * Runs the real backfillChatHistory from src/content/content.js.
  */

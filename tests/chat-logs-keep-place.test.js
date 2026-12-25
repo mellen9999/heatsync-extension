@@ -5,7 +5,7 @@ import { join } from 'node:path'
 /**
  * The chat logs list redraws whole on every change, and a redraw starts at the top. Scroll to
  * the bottom, the next (older) page arrives, and the reader was back at the newest line: every
- * page (kick, e2e s23, 11-17). The place is now read before the redraw and put back after: the
+ * page. The place is now read before the redraw and put back after: the
  * first row in view stays where it was. clReadPlace / clRestorePlace run for real over a list
  * with real geometry (20px rows in a 100px window).
  */

@@ -128,7 +128,7 @@ export async function s28SettingsRest() {
       watchErrors(pg, label, errs)
       pg.on('console', (m: any) => {
         const text = String(m.text())
-        // youtube's own flood about a url it will not load (checked with the add-on off, 11-15): not ours
+        // youtube's own flood about a url it will not load (checked with the add-on off): not ours
         if (/^Unsafe attempt to load URL/.test(text)) return
         if (m.type() === 'error' ? /heatsync|Error in event handler/i.test(text) : m.type() === 'warning' && /^\[heatsync\].*(fail|threw|error|exception)/i.test(text))
           cons.push(`${label} ${m.type()}: ${text.slice(0, 160)}`)

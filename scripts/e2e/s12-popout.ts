@@ -3,7 +3,7 @@
  * pop-out sized window: twitch /popout/<ch>/chat, kick /popout/<ch>/chat, youtube
  * /live_chat?is_popout=1. A pop-out is all chat, renders even when its visibility flag lies,
  * and on kick arrives server-rendered for React to hydrate: a panel or button placed inside the
- * page before that broke kick's hydration (React #418) on every pop-out (11-16).
+ * page before that broke kick's hydration (React #418) on every pop-out.
  *
  * Invariants on each:
  *   - the panel fills the window, chat flows, the input bar shows, the native chat does not

@@ -269,7 +269,7 @@ describe('hideSecondaryTabsOnce', () => {
   })
 })
 
-// An install from 1.7.181 (2026-12-07) that never signed in to heatsync, updated to the build that stops
+// An install from 1.7.181 that never signed in to heatsync, updated to the build that stops
 // hiding whispers and mentions. 1.7.181's first boot stamped hiddenTabs with the five-tab set below and
 // set ui_settings.hiddenTabsRevealPending, and only a heatsync login ever spent it. This is that stored
 // state, replayed through the boot sequence main.js runs, signed out the whole time.

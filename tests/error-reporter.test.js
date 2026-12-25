@@ -970,8 +970,8 @@ describe('global handlers registered', () => {
 
 // ── chrome.* listeners ─────────────────────────────────────────────────────────
 // chrome swallows a listener's throw into a native "Error in event handler" log:
-// no window 'error', no console.error. Proven on a live twitch tab by e2e s13
-// (11-16): a settings-sync throw reached the console and nothing reached hs_errors.
+// no window 'error', no console.error. Proven on a live twitch tab by
+// a settings-sync throw reached the console and nothing reached hs_errors.
 
 function fakeEvent() {
   const fns = new Set()

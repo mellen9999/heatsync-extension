@@ -7,7 +7,7 @@
  * with "receiving end does not exist". Both send paths took empty as final: a
  * send from heatsync.org acked ok:false with no reason, and the overlay's own
  * composer said "no response from tab". Neither ever opened the bridge tab
- * built for exactly this (gauntlet, lofigirl, 2026-11-02).
+ * built for exactly this (gauntlet, lofigirl).
  *
  * The real sendYoutubeChat + bridge code is carved out of background.js and
  * run against fake tabs.

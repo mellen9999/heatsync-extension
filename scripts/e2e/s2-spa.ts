@@ -52,7 +52,7 @@ async function clickFirst(p: any, selectors: string[], label: string) {
  * The reader picks the saved tab `saved`, then the page moves to another channel (`nav`). The
  * pick stands, and the pane keeps that tab's chat: an in-page observer reads the pane after every
  * change for 8s, and no read may show the picked tab over another channel's rows or over an empty
- * "connecting" pane (a repaint of the page's channel into the picked tab, 11-16).
+ * "connecting" pane (a repaint of the page's channel into the picked tab).
  */
 async function pickHolds(p: any, label: string, saved: string, nav: () => Promise<unknown>) {
   const tab = `.hs-mc-tab[data-tab="${saved}"]`
@@ -176,7 +176,7 @@ export async function s2Twitch() {
     info(`dom counters: start ${JSON.stringify(base)} rounds ${JSON.stringify(counts)}`)
     // same kind of page each round: listeners must not climb round over round. A leak adds its
     // share every round; one round landing on a chat full of link cards adds a few hundred once
-    // (+46 then +475 with 7,600 more nodes on the page, 11-18) and is that chat, not a leak.
+    // (+46 then +475 with 7,600 more nodes on the page) and is that chat, not a leak.
     const steps = [counts[1].listeners - counts[0].listeners, counts[2].listeners - counts[1].listeners]
     const growth = steps[0] + steps[1]
     if (steps.every((d) => d > 150) || growth > 1200) bad('listeners climb with every channel → directory → channel round', { base, counts })
@@ -347,7 +347,7 @@ export async function s2Kick() {
       }
       await sleep(6000)
       // kick keeps the channel page it left hidden in the DOM: browse must still read as a no-channel
-      // page, and a page with no chat shows no panel and keeps the whole window (12-21): the panel is
+      // page, and a page with no chat shows no panel and keeps the whole window: the panel is
       // hidden, not unmounted, so the next channel brings it back as it was
       // what the page holds: the verdict, and (read only when it is wrong) the evidence for it
       const look = () =>
@@ -401,7 +401,7 @@ export async function s2Kick() {
           ),
       )
       // a card from the busiest live channels when browse shows one, so 45s of silence is never a
-      // quiet channel (a 196-viewer card went 45s without a line, 11-16)
+      // quiet channel (a 196-viewer card went 45s without a line)
       const here = new URL(p.url()).pathname.slice(1).toLowerCase()
       const fresh = [...new Set(cards)].filter((h) => ![a, here, ...seen].includes(h.slice(1).toLowerCase()))
       const target = fresh.find((h) => busy.includes(h.slice(1).toLowerCase())) || fresh[0] || cards[0]
@@ -412,7 +412,7 @@ export async function s2Kick() {
       seen.push(target.slice(1).toLowerCase())
       t0 = Date.now()
       // kick keeps the page it left in the DOM, hidden: the first match can be that copy. a visible
-      // card, and if none takes the click (seen on the nightly runner, 11-17) the
+      // card, and if none takes the click (seen on the nightly runner) the
       // same in-page nav through kick's router, so the hop is still single-page
       const go = async () => {
         await p.locator(`a[href="${target}"]:visible`).first().click({ timeout: 10_000 }).catch(() => {})
@@ -453,7 +453,7 @@ export async function s2Kick() {
       }
     }
     // kick keeps a hidden ad player on every channel page and the old page's player in a hidden
-    // copy: an offline channel reached in-page must not read live (11-16)
+    // copy: an offline channel reached in-page must not read live
     const off = 'mellen'
     const offline = await p
       .evaluate((s: string) => fetch(`/api/v2/channels/${s}`).then((r) => r.json()).then((j) => !j.livestream), off)

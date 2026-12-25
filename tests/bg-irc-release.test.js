@@ -1,7 +1,7 @@
 /**
  * The SW lets go of a twitch channel once no tab wants it (background.js).
  *
- * Regression anchor (2026-10-13): dropping a tab's interest left the channel's
+ * Regression anchor: dropping a tab's interest left the channel's
  * 3000-msg ring in RAM, still JOINed, persisting every 1.5s and re-JOINed on
  * every reconnect; every SW wake restored every ring <24h old. And because
  * "open streams" was every channel ANY tab had joined, each tab's auto-tab

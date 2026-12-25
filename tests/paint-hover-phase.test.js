@@ -6,7 +6,7 @@
  * The old freeze paused every visible copy of the name, deleted its scene
  * plates (content:none) and hid its fill boxes (display:none); the release
  * rebuilt and re-seeked all of it in the mouseout task — ~1s main-thread stall
- * with a dozen copies of a scene paint on screen (traced 2026-10-31).
+ * with a dozen copies of a scene paint on screen.
  *
  * paints.js pulls in bundle-only globals at module scope, so the pieces are
  * extracted by source slicing + `new Function` (house pattern).

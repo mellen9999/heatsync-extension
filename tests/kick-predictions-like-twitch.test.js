@@ -13,7 +13,7 @@ const a = BG.indexOf('// Kick predictions, twitch')
 const b = BG.indexOf('async function kickTapJoin')
 if (a < 0 || b < a) throw new Error('kick prediction handler markers moved')
 
-// a real latest-prediction object from kick.com (12-19), trimmed to the fields that matter
+// a real latest-prediction object from kick.com, trimmed to the fields that matter
 const PRED = {
   id: '01M8ZBZZ476N0BNHZWBM4V9WMF',
   channel_id: 668,

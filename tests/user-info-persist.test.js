@@ -1,7 +1,7 @@
 /**
  * Regression: your IDENTITY must be written the moment it is fetched.
  *
- * The bug (2026-08-07): `fetchUserInfo()` computed a correct userInfo and then
+ * The bug: `fetchUserInfo()` computed a correct userInfo and then
  * only assigned it to a module global, `pendingUserInfoToPersist`. That global
  * reached disk in exactly ONE place — the Promise.all tail of `initialize()`.
  * So the two paths that matter most both dropped it:

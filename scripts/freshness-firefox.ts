@@ -21,8 +21,8 @@
  *   update   the add-on is reinstalled with the page open (an update)
  *   nav      twitch's own router leaves the channel and comes back
  *
- * Written after a viewer reported chat going stale and sends needing a refresh
- * (2026-11-11). It exits non-zero when a step shows under MIN_PCT (default 75).
+ * Written after a viewer reported chat going stale and sends needing a refresh.
+ * It exits non-zero when a step shows under MIN_PCT (default 75).
  */
 import { assertFirefoxBuilt, FF_EXT_DIR, launchFirefox } from './lib/firefox'
 

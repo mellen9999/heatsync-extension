@@ -2,7 +2,7 @@
  * Cross-device simulcast fold — one phone send must render as ONE [H] row in
  * the extension, live and after hydration.
  *
- * Regression anchor (2026-08-03): a phone send to a twitch+kick tab painted
+ * Regression anchor: a phone send to a twitch+kick tab painted
  * [K] + [H]. The kick send relays through THIS extension, so its pusher echo
  * beats the phone's origin_tag round-trip; isSentEcho only folds echoes
  * arriving AFTER the tracked entry exists. Two halves fix it:

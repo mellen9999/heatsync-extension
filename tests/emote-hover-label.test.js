@@ -46,7 +46,7 @@ describe('the tooltip label', () => {
     expect(say('heatsync', '', 'https://cdn.7tv.app/emote/01C/2x.webp')).toBe('7tv')
     expect(say('extension', '', 'https://cdn.7tv.app/emote/01C/2x.webp')).toBe('7tv')
   })
-  test("a person's line and a bot's line say the same for the same 7tv emote (claude, 2026-12-24)", () => {
+  test("a person's line and a bot's line say the same for the same 7tv emote", () => {
     const url = 'https://cdn.7tv.app/emote/01KQWFWYNKTVRRW9S0AKV03SRC/1x.webp'
     const person = words('7tv', '', url)
     // the bot's line draws from its sender inventory (row source "extension"), a saved copy ("heatsync"), a

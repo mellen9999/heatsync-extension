@@ -2,7 +2,7 @@
  * Click-paste auto-add registration — registerClickPasteForAutoAdd
  * (src/multichat/input.js).
  *
- * Regression anchor (GODNO, 2026-07-20): clicking another sender's personal
+ * Regression anchor (GODNO): clicking another sender's personal
  * emote in a chat row pasted a chip that rendered locally (optimistic
  * viewerPersonalEmotes seed) but registered nothing for auto-add-on-send —
  * the send committed no slot, so the emote painted as an image for the

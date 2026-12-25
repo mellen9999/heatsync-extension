@@ -2,7 +2,7 @@
  * The `/` filter only looked through the newest screenful: the merge kept the row cap (500)
  * and the matcher ran on what was left. On a fast chat that is a few seconds of lines, so a
  * search for a name that spoke ten seconds ago found nothing while 3000 lines were held
- * (real twitch and kick, e2e s22, 11-17: "the filter left no rows").
+ * (real twitch and kick: "the filter left no rows").
  *
  * Runs the real renderWindow.
  */

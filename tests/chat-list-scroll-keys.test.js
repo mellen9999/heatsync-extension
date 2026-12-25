@@ -5,7 +5,7 @@ import { mainSource } from './main-src.js'
 /**
  * End, Home, the page keys and the arrows move the chat list. The list is not focusable and a
  * click on a row focuses nothing, so the key listener that sat on the list never fired: scrolled
- * up, End did not come back to the newest rows on twitch, kick or youtube (e2e s20, 11-17). The
+ * up, End did not come back to the newest rows on twitch, kick or youtube. The
  * keys are now heard on the root element and the list is moved by us. The two rules that decide
  * (what a key does, and whether it is meant for the list) run for real here.
  */

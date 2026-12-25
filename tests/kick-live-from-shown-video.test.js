@@ -3,7 +3,7 @@
  * (display:none, and from 12-14 on an offline channel drawn at banner height inside an opacity-0
  * overlay: a box and nothing to see), and in-page nav leaves the old page's player in a hidden copy. "Any <video> on the
  * page" read every offline kick channel as live within seconds (live dot lit, channel added to
- * the live set every 10s, 11-16), and the player guard measured a hidden video instead of the
+ * the live set every 10s), and the player guard measured a hidden video instead of the
  * one on screen. Runs the real shownVideo and playerEl from src/multichat/player-guard.js and
  * the real checkKickLive from src/multichat/main-storage.js.
  */
@@ -102,7 +102,7 @@ test('the player guard measures the player on screen, not the hidden ad player b
   expect(k.api.playerEl()).toBe(k.document.querySelector('#page .player'))
 })
 
-// kick, 12-14: an offline channel reached in-page draws its ad player in the 134px banner frame,
+// kick: an offline channel reached in-page draws its ad player in the 134px banner frame,
 // inside an opacity-0 overlay. It has a box; nobody sees it. Read live by the e2e for 3 nights.
 test('an offline channel whose ad player is drawn but fully transparent reads offline', () => {
   const k = kickPage({ player: false, drawnAd: true })

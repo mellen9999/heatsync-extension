@@ -102,6 +102,10 @@ function pane(over = {}) {
     getHsPlusTenureSince: () => null,
     computeMessageText: (m) => String(m.text),
     rowFill: () => '',
+    // the real one (fill-family.js): a said line with a fill of its own keeps the mention red
+    HIGHLIGHT_KINDS: new Function(
+      `${read('fill-family.js').match(/^const HIGHLIGHT_KINDS = .*$/m)[0]}\nreturn HIGHLIGHT_KINDS`,
+    )(),
     hsBigRowOk: () => false,
     formatTimeFromTs: () => '12:00',
     _unkickEmotes: (s) => s,

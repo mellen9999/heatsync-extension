@@ -125,6 +125,7 @@ function lawFilePlain(pick, filed) {
   let plain = held?.remote ? held : null
   // the picker has no cycle: its tiles of the name are its search answers
   if (!held) {
+    // @ts-expect-error — emotes.js global
     for (const [k, v] of mcRemoteEmoteIndex) {
       if (k.startsWith(`${pick.name}#`) && !v.season && v.url !== pick.url) {
         plain = { url: v.url, source: v.provider, zeroWidth: v.zeroWidth }

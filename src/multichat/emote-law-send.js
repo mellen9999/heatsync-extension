@@ -295,7 +295,7 @@ function lawYtKey(url) {
  * A Tab step, a picker tile or a clicked emote is this message's pick of that name (send rule 1):
  * filed on the composer's own draft, so it dies with the message and never reaches another.
  * @param {string} name
- * @param {{url?:string, source?:string, provider?:string, id?:string, hash?:string, zeroWidth?:boolean, animated?:boolean}} e
+ * @param {{url?:string, source?:string, provider?:string, id?:string, hash?:string, zeroWidth?:boolean, animated?:boolean, season?:string, _c?:any}} e
  */
 function lawPin(name, e) {
   const box = lawBox()
@@ -304,7 +304,10 @@ function lawPin(name, e) {
   const { url, zeroWidth, hash, id, animated } = e
   // a pick of the season's own picture says its season: a line brought back later reads it (hsSentHistoryPicks)
   const season = e.season || e._c?.emote?.season
-  pinPickedEmote({ name, url, provider: e.provider || e.source, zeroWidth, hash, id, animated, season }, box)
+  pinPickedEmote(
+    { name, url, provider: e.provider || e.source, zeroWidth, hash, id, animated, ...(season && { season }) },
+    box,
+  )
   followPicks()
 }
 

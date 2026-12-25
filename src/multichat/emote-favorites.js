@@ -384,7 +384,7 @@ function hsFavSection(maps) {
 /**
  * The emote behind a picker tile nothing here holds: a search result (mcRemoteEmoteIndex), or a
  * favorite drawn from its record.
- * @returns {{url:string, provider:string, id?:string, zeroWidth?:boolean, cwCats?:string[]|null}|undefined}
+ * @returns {{url:string, provider:string, id?:string, zeroWidth?:boolean, cwCats?:string[]|null, season?:string}|undefined}
  */
 function hsRemoteTile(name, variant) {
   const found = mcRemoteEmoteIndex.get(variant ? `${name}#${variant}` : name)

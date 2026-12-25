@@ -870,6 +870,8 @@ function trackCompletionForAutoAdd(match) {
   // this message's pick of the name, whatever the emote is. A synthesized "name0" carries the BASE's url: it picks the base, never auto-adds
   const name = match._synthOverlay ? match.name.slice(0, -1) : match.name
   lawPin(name, match)
+  // the season's own picture of a name ships as this line's ref and is never saved: a send would swap it over your plain copy
+  if ((match._c?.emote?.season || match.season) && match.remote) return void recentRemoteCompletions.delete(name)
   // a base the catalog alone has, offered as its overlay (`Base0`), is added under the base's word; a held base never is
   if (match._synthOverlay && !match.remote) return
   // The latest pick for a name is the only one that counts: cycling from a

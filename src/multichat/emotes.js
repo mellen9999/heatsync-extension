@@ -124,6 +124,7 @@ function mcRerenderSearch(query) {
       id: r.id,
       zeroWidth: r.zeroWidth,
       cwCats: r.cwCats || null,
+      ...(r.season && { season: r.season }),
     })
     return {
       name: e.name,
@@ -1462,6 +1463,8 @@ function showEmotePicker(tab = null) {
             id: remote.id,
             zeroWidth: !!remote.zeroWidth,
             remote: true,
+            // the season's own picture of the name: this line's pick, never saved (trackCompletionForAutoAdd)
+            ...(remote.season && { season: remote.season }),
           })
         }
       }

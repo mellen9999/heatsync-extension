@@ -323,6 +323,7 @@ function lawBrowseSections(pools, labels) {
       provider: r.source,
       id: r.id,
       zeroWidth: r.zeroWidth,
+      ...(r.season && { season: r.season }),
     })
     return {
       source: r.source,

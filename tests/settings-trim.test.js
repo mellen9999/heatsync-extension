@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { Window } from 'happy-dom'
 import { lintSettings, MERGED_ROWS, mergedWrites, SETTINGS } from '../src/lib/settings-schema.js'
-import { UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS, UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
 // the 12-24 settings audit: what was cut or merged, and that nothing still reads or writes what is gone.
@@ -15,17 +15,14 @@ describe('weapons switch (viewer_show_weapon)', () => {
     expect(keys.has('viewer_show_weapon')).toBe(false)
     for (const p of [
       'src/background/01-core.js',
-      'src/background/02-auth-live.js',
       'src/background/03-identity-cosmetics.js',
       'src/lib/emote-cw.js',
       'src/multichat/feed-embed.js',
     ])
       expect(strings(src(p)), p).not.toMatch(/viewer_show_weapon|viewerShowWeapon|include_weapons/)
   })
-  test('an old device lets go of the stored value', () => {
-    const fn = mainSource()
-    expect(fn).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'viewer_show_weapon'/)
-    expect(fn).toContain('browser.storage.local.remove(ORPHAN_LOCAL_KEYS)')
+  test('the settings pass leaves the stored value on the device', () => {
+    expect(mainSource()).not.toContain("'viewer_show_weapon'")
   })
 })
 
@@ -335,12 +332,12 @@ describe('the subsystems row (popup keeps the three site buttons)', () => {
 })
 
 describe('streamer sounds + the community mute count', () => {
-  test('both settings are gone and an old device lets go of them', () => {
+  test('both settings are gone and their stored values stay', () => {
     expect(keys.has('hs_streamer_sounds')).toBe(false)
     expect(keys.has('hs_community_mute_threshold')).toBe(false)
     const fn = mainSource()
-    expect(fn).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'hs_streamer_sounds'/)
-    expect(fn).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'hs_community_mute_threshold'/)
+    expect(fn).not.toContain("'hs_streamer_sounds'")
+    expect(fn).not.toContain("'hs_community_mute_threshold'")
   })
   test('streamer mode on is quiet, with no setting read for it', () => {
     const code = strings(src('src/multichat/streamer.js'))
@@ -364,5 +361,55 @@ describe('streamer sounds + the community mute count', () => {
       ])
         expect(loc[k], `${code}:${k}`).toBeUndefined()
     }
+  })
+})
+
+describe('the settings pass removes nothing the trim cut', () => {
+  const CUT = {
+    viewer_show_weapon: true,
+    hs_spellcheck: true,
+    hs_acct_loaded: true,
+    hs_public_cross_platform: true,
+    hs_hide_chatter_stats: true,
+    hs_hide_chat_logs: true,
+    hs_delist_channel_logs: true,
+    hs_own_name_alerts: false,
+    hs_streamer_sounds: true,
+    hs_community_mute_threshold: 40,
+  }
+  test('run against a device holding every cut value, all of them survive, messageDensity too', async () => {
+    const main = mainSource()
+    const a = main.indexOf('async function retireSettings()')
+    const fn = main.slice(a, main.indexOf('\n}\n', a) + 3)
+    const local = { ...CUT }
+    const ui = { messageDensity: 'cozy' }
+    const sent = []
+    const scope = {
+      _settingsHydrated: true,
+      LEGACY_LOCAL_KEYS: [],
+      RETIRED_UI_KEYS,
+      foldLegacyFilters: () => null,
+      setSetting: () => true,
+      safeSendMessage: async (m) => sent.push(m),
+      invalidateUiSettingsCache: () => {},
+      warn: (...w) => {
+        throw new Error(w.join(' '))
+      },
+      browser: {
+        storage: {
+          sync: { get: async () => ({ ui_settings: ui }) },
+          local: {
+            get: async () => ({}),
+            set: async (v) => Object.assign(local, v),
+            remove: async (keys) => {
+              for (const k of [keys].flat()) delete local[k]
+            },
+          },
+        },
+      },
+    }
+    await new Function('scope', `with (scope) { ${fn}\nreturn retireSettings() }`)(scope)
+    expect(local).toEqual(CUT)
+    expect(sent).toEqual([]) // nothing asks the worker to drop a key from the account's ui_state
   })
 })

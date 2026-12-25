@@ -87,8 +87,8 @@ describe('spellcheck', () => {
     expect(read('src/multichat/composer-attrs.js')).not.toMatch(/hs_spellcheck|hsSpellcheckOn|hsApplySpellcheck/)
   })
 
-  test('an old device lets go of the stored switch', () => {
-    expect(mainSource()).toMatch(/ORPHAN_LOCAL_KEYS = \[[^\]]*'hs_spellcheck'/)
+  test('a stored switch stays on the device: nothing names the key to remove it', () => {
+    expect(mainSource()).not.toContain("'hs_spellcheck'")
   })
 
   test('both composer shapes are built with spellcheck off, in code and in the template', () => {

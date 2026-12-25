@@ -38,12 +38,8 @@ describe('the mirror is gone', () => {
     for (const w of ['acct_pref', 'accountPrefSet', 'accountPrefsRefresh', 'ACCOUNT_PREF_CACHE', 'hs_acct_read_at'])
       expect(BG).not.toContain(w)
   })
-  test("an old build's copies are swept off the device", () => {
-    const list = SETTINGS_JS.slice(
-      SETTINGS_JS.indexOf('const ORPHAN_LOCAL_KEYS'),
-      SETTINGS_JS.indexOf(']\n', SETTINGS_JS.indexOf('const ORPHAN_LOCAL_KEYS')),
-    )
-    for (const k of GONE) expect(list).toContain(`'${k}'`)
+  test("the settings pass leaves an old build's copies where they are", () => {
+    for (const k of GONE) expect(SETTINGS_JS).not.toContain(`'${k}'`)
   })
 })
 

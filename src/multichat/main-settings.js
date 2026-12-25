@@ -1152,21 +1152,6 @@ async function loadAllSettings() {
   streamerRetry() // a failed read of the switch stays held and is read again
 }
 
-// Per-device keys whose setting is gone (the sync-store ones go through RETIRED_UI_KEYS). Nothing reads them, so
-// the settings pass lets go of what an old build left in this device's storage.
-const ORPHAN_LOCAL_KEYS = [
-  'viewer_show_weapon',
-  'hs_spellcheck',
-  'hs_acct_loaded',
-  'hs_public_cross_platform',
-  'hs_hide_chatter_stats',
-  'hs_hide_chat_logs',
-  'hs_delist_channel_logs',
-  'hs_own_name_alerts',
-  'hs_streamer_sounds',
-  'hs_community_mute_threshold',
-]
-
 // The settings pass retired keys (RETIRED_UI_KEYS). Runs after the boot seed
 // — the server's ui_state is written over local storage there, so anything
 // migrated before it could be overwritten. A retired key's value was adopted
@@ -1190,7 +1175,6 @@ async function retireSettings() {
       setSetting('chatFilterRules', json)
     }
     await browser.storage.local.remove(LEGACY_LOCAL_KEYS)
-    await browser.storage.local.remove(ORPHAN_LOCAL_KEYS)
     if (!Object.keys(ui).some((k) => RETIRED_UI_KEYS.has(k))) return
     await safeSendMessage({ type: 'ui_settings_rmw', patch: {}, dropRetired: true })
     invalidateUiSettingsCache()

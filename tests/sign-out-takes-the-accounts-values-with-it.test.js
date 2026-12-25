@@ -1,4 +1,4 @@
-// The panel keeps copies of the account's values (the push kinds). They went on
+// The device keeps copies of the account's values (the push kinds; an older build's privacy switches). They went on
 // outliving a sign-out, so the next account saw the last one's as its own until its own answer landed (or for good
 // when that answer failed). The real cookie listener runs here against a stub browser; the key list is read from the
 // real tables, so a new switch is forgotten by nobody.
@@ -59,14 +59,25 @@ function run(change) {
 }
 
 describe("an account's cached values", () => {
-  test('a sign-out removes the four push kinds', async () => {
+  test('a sign-out removes the loaded note, the five privacy copies and the four push kinds', async () => {
     const events = await run({
       removed: true,
       cause: 'explicit',
       cookie: { name: 'auth', domain: 'heatsync.org', value: '' },
     })
     const removed = events.find((e) => e[0] === 'remove')[1]
-    for (const k of ['hs_push_mentions', 'hs_push_dms', 'hs_push_live', 'hs_push_streamer'])
+    for (const k of [
+      'hs_acct_loaded',
+      'hs_public_cross_platform',
+      'hs_hide_chatter_stats',
+      'hs_hide_chat_logs',
+      'hs_delist_channel_logs',
+      'hs_own_name_alerts',
+      'hs_push_mentions',
+      'hs_push_dms',
+      'hs_push_live',
+      'hs_push_streamer',
+    ])
       expect(removed).toContain(k)
     expect(removed).toContain('user_info') // what it always removed
     expect(removed).not.toContain('hs_push_on') // a lapse keeps the push switch (pushSignedOut decides)

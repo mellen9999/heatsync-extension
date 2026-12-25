@@ -68,6 +68,7 @@ function forgetAccount(chosen) {
       'user_info',
       'viewer_show_sexual',
       'viewer_show_gore',
+      'viewer_show_weapon', // no switch reads it now; an older build's copy of the account's answer
       'viewer_show_drug',
       'viewer_show_hate',
       ...accountCacheKeys(),

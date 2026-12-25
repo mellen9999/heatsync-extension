@@ -850,9 +850,17 @@ async function pushPrefSet(key, on) {
   }
 }
 
-// every copy of the account's values the panel keeps (the push kinds): a sign-out removes them all, so the next
-// account never sees the last one's
-const accountCacheKeys = () => [...Object.values(PUSH_PREF_CACHE)]
+// every copy of the account's values this device keeps (the push kinds, and the privacy copies an older build
+// wrote): a sign-out removes them all, so the next account never sees the last one's
+const accountCacheKeys = () => [
+  'hs_acct_loaded',
+  'hs_public_cross_platform',
+  'hs_hide_chatter_stats',
+  'hs_hide_chat_logs',
+  'hs_delist_channel_logs',
+  'hs_own_name_alerts',
+  ...Object.values(PUSH_PREF_CACHE),
+]
 
 async function goLiveSetMode(mode) {
   const token = authToken || (await getAuthCookie())

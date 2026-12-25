@@ -1178,6 +1178,8 @@ fetchHealth().catch(() => {})
 browser.runtime.onInstalled.addListener((details) => {
   log(' 📦 onInstalled - extension installed/updated', details.reason)
   stampInstallDay(details.reason)
+  // the twitch device id an older version copied here had no reader left: take it away
+  if (details.reason === 'update') browser.storage.local.remove('hs_twitch_device_id').catch(() => {})
   // Spread the herd: when 30k Chrome clients auto-update around the same
   // hour, every SW will wake and try to connect /ws at once. Delay each
   // client's first connect by a random 0–60s. Skip on fresh install — that's

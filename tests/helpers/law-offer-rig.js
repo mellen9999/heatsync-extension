@@ -14,6 +14,7 @@ import { join } from 'node:path'
 import { cwCatsOf, cwHiddenCat } from '../../src/lib/emote-cw.js'
 import { draftPicks, endDraftPicks, pinPickedEmote, refOf } from '../../src/lib/emote-refs.js'
 import { normalizeEmoteRefsForSend } from '../../src/lib/emote-refs-normalize.js'
+import { SLASH_LINE_RE, slashAliasMap } from '../../src/multichat/slash-registry.js'
 
 const dir = join(import.meta.dir, '..', '..', 'src', 'multichat')
 // the shipped picture-identity helper (…/emote/<id>/1x.avif and …/emote/<id>/2x.webp are one emote)
@@ -23,6 +24,11 @@ const { _acPicKey, _AC_PIC_RE } = new Function(`${PIC}; return { _acPicKey, _AC_
 const RUNGS = readFileSync(join(dir, 'emote-rungs.js'), 'utf8')
 const CANON = RUNGS.slice(RUNGS.indexOf('function hsOwnCanonicalUrl'))
 const hsOwnCanonicalUrl = new Function(`${CANON.slice(0, CANON.indexOf('\n}\n') + 3)}; return hsOwnCanonicalUrl`)()
+// the shipped slash parser (input.js): a /w, /dm or /r line is a line with no room
+const RESOLVE = INPUT.slice(
+  INPUT.indexOf('function resolveSlashCmd'),
+  INPUT.indexOf('async function handleSlashCommand'),
+)
 const FAVS = readFileSync(join(dir, 'emote-favorites.js'), 'utf8')
 const SRC = ['emote-law-send.js', 'season-variants.js', 'emote-law-offer.js']
   .map((f) => readFileSync(join(dir, f), 'utf8'))
@@ -78,6 +84,10 @@ export function lawOfferRig({
     pinPickedEmote,
     refOf,
     normalizeEmoteRefsForSend,
+    SLASH_LINE_RE,
+    SLASH_ALIASES: slashAliasMap('ext'),
+    CHAT_MODE_OFF_FORMS: {},
+    getInputText: () => rig.box.textContent || '',
     document: {
       getElementById: () => rig.box,
       addEventListener: () => {},
@@ -155,7 +165,7 @@ export function lawOfferRig({
   const api = new Function(
     ...names,
     'rig',
-    `let hsAuthToken = true, hsCurrentUserId = '7', currentTab = ''\n${SRC}\n${FAVS}\n${usage ? USAGE : ''}\nlawOpenLegs = () => rig.legs\nreturn { setTab: (id) => { currentTab = id }, findEmoteMatches, lawFoldVariants, lawWarmChannel, lawWarmAllRooms, lawWarmNative, lawNativeMatches, lawCatalogEmote, lawPickerSearch, lawSearchSections, lawBrowseSections, lawChip, lawPin, lawBox, lawShip, lawStored, hsToggleFavorite, hsIsFavorite, hsFavClean, hsFavTiles, hsFavSection, hsRemoteTile, hsFavMenuItems, hsLoadFavorites, hsFavStorageChanged, lawFavorites, favorites: () => hsFavList, sign: (on, id = null) => { hsAuthToken = on; hsCurrentUserId = id }${usage ? ', lawNoteSent, lawRecentTiles, loadRecentEmotes, loadEmoteFrecency' : ''} }`,
+    `let hsAuthToken = true, hsCurrentUserId = '7', currentTab = ''\n${RESOLVE}\n${SRC}\n${FAVS}\n${usage ? USAGE : ''}\nlawTabLegs = () => rig.legs\nreturn { setTab: (id) => { currentTab = id }, findEmoteMatches, lawFoldVariants, lawWarmChannel, lawWarmAllRooms, lawWarmNative, lawNativeMatches, lawCatalogEmote, lawPickerSearch, lawSearchSections, lawBrowseSections, lawChip, lawPin, lawBox, lawShip, lawStored, hsToggleFavorite, hsIsFavorite, hsFavClean, hsFavTiles, hsFavSection, hsRemoteTile, hsFavMenuItems, hsLoadFavorites, hsFavStorageChanged, lawFavorites, favorites: () => hsFavList, sign: (on, id = null) => { hsAuthToken = on; hsCurrentUserId = id }${usage ? ', lawNoteSent, lawRecentTiles, loadRecentEmotes, loadEmoteFrecency' : ''} }`,
   )(...names.map((k) => scope[k]), rig)
   // a line leaves the composer: shipped against the open tab's rooms, its emotes noted, the box cleared
   rig.send = (text) => {

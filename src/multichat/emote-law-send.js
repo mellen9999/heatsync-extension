@@ -230,6 +230,22 @@ const lawBox = () => document.getElementById('hs-mc-input')
  * the send makes (composerLegs), so the chip is judged against the room the line will go to.
  */
 function lawOpenLegs() {
+  return lawRoomlessLine() ? {} : lawTabLegs()
+}
+
+/**
+ * A /w, /dm or /r line goes to a person, not a room: no room's emote is offered, drawn in the box or
+ * shipped for it, whatever tab it was typed in (the law's "no room, no room rule"). Offering the open
+ * tab's own `oh` for a whisper the row then drew from yours was a different picture sent than tabbed.
+ */
+function lawRoomlessLine() {
+  const box = lawBox()
+  if (!box || (box.value ?? box.textContent)?.[0] !== '/') return false
+  return ['w', 'dm', 'r'].includes(resolveSlashCmd(getInputText())?.cmd)
+}
+
+/** the rooms of the open tab: the send's own resolution of where a line typed there goes */
+function lawTabLegs() {
   let ch = null
   if (currentTab === 'live') {
     const live = String(getLiveChannel() || '')

@@ -1,5 +1,13 @@
 # changelog
 
+## [1.7.227] — 2026-12-25
+
+### changed
+- **heatsync plus members wear heatsync's sub badge before their name**: its own art for each step from the first month to 10 years, moving from 5 years unless reduced motion is on. hover says how long, like "7 months on heatsync plus". the 🔥 and the + by a name are gone, and so is the flame switch.
+
+### fixed
+- **one escape reaches vi normal mode** after a tab completion or with a popup open, and the popup closes on the same press.
+
 ## [1.7.226] — 2026-12-24
 
 ### added

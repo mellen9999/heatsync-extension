@@ -37,7 +37,11 @@ beforeEach(() => {
   globalThis.document = new Window().document
 })
 afterEach(() => {
-  for (const k of GLOBALS) globalThis[k] = saved[k]
+  // one left as undefined is still in globalThis, and a later test's scope reads it
+  for (const k of GLOBALS) {
+    if (saved[k] === undefined) delete globalThis[k]
+    else globalThis[k] = saved[k]
+  }
 })
 
 describe('the steps', () => {

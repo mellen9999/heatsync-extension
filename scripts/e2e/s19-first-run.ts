@@ -44,8 +44,11 @@ import {
 const RAW_KEY = /\b(mc|lib|btn|content|hsbtn|welcome|popup|common)_[a-z0-9_]{3,}\b/
 const MSG = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const L = (k: string): string => MSG[k]?.message ?? k
-// the cards in order (multichat/tour.js TOUR_STEPS); the two that hold switches have no line and no arrow
-const TOUR_IDS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'switches']
+// the cards in order, read from multichat/tour.js TOUR_STEPS so a new card can't leave this walk a card short;
+// the two that hold switches have no line and no arrow
+const TOUR_SRC = readFileSync(join(ROOT, 'src', 'multichat', 'tour.js'), 'utf8').match(/const TOUR_STEPS = \[([^\]]*)\]/)
+if (!TOUR_SRC) throw new Error('s19: TOUR_STEPS not found in src/multichat/tour.js')
+const TOUR_IDS = [...TOUR_SRC[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1])
 const ROW_CARDS = new Set(['look', 'switches'])
 // the filter box is hidden until ctrl+f or / (setting chatFilterBar): its card teaches the key and points at nothing
 const KEY_CARDS = new Set(['find'])
@@ -134,7 +137,9 @@ export async function s19FirstRun() {
     const raw = wp.text.match(RAW_KEY) || RAW_KEY.exec(wp.title)
     if (raw || wp.untranslated.length) bad('welcome shows a raw translation key', { raw: raw?.[0], untranslated: wp.untranslated, text: wp.text.slice(0, 300) })
     else ok(`welcome text is words (title "${wp.title}", ${wp.links.length} links)`, 'welcome shows a raw translation key')
-    if (!wp.links.length) bad('welcome has no visible links', wp.text.slice(0, 200))
+    // the page is "installed!", one line and close: a link on it is a step it no longer has
+    if (wp.links.length) bad('welcome shows a link, it should carry none', wp.links)
+    else ok('welcome carries no links', 'welcome shows a link, it should carry none')
     const mine = extErrs.get(w) || []
     if (mine.length) bad('welcome threw', mine)
     else ok('welcome: no page errors, no console errors', 'welcome threw')
@@ -194,7 +199,7 @@ export async function s19FirstRun() {
         const idx = Number.parseInt(num, 10) - 1
         const id = ids[idx]
         // the same things tour.js points at
-        const sel: Record<string, string> = { cmd: '#hs-mc-input', find: '#hs-mc-search-bar', tabs: '.hs-mc-tabs-scroll .hs-mc-tab.active', settings: '#hs-mc-tabbar [data-tab="settings"]' }
+        const sel: Record<string, string> = { cmd: '#hs-mc-input', find: '#hs-mc-search-bar', tabs: '.hs-mc-tabs-scroll .hs-mc-tab.active', settings: '#hs-mc-tabbar [data-tab="settings"]', hide: '#hs-mc-collapse-btn' }
         let tgt: DOMRect | null = null
         if (id === 'menu') {
           const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')] as HTMLElement[]

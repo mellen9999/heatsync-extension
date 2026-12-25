@@ -92,8 +92,25 @@ const KEEPS: Record<string, (before: any, after: any) => boolean> = {
   },
   // the synced settings record: every saved setting stays equal; the new build adds the defaults and
   // one-time markers it introduced (tabCounter, tabCounterOff_v1, ...) next to them, which is no loss
-  'sync.ui_settings': (a, b) => Object.entries(a || {}).every(([k, v]) => stable(v) === stable(b?.[k])),
+  // MIGRATION: an install an old release stamped with a fresh-install hidden set it never edited
+  // (hiddenTabsRevealPending still true) gets whispers and mentions back, once (multichat/main-overlay.js
+  // revealFreshInstallTabsOnce): that exact stamp may become the steady set, the flag spent
+  'sync.ui_settings': (a, b) =>
+    Object.entries(a || {}).every(([k, v]) => stable(v) === stable(b?.[k]) || (k in REVEALED && revealed(a, b))),
 }
+const sameSet = (x: unknown, set: string[]) => Array.isArray(x) && x.length === set.length && set.every((id) => x.includes(id))
+const FRESH_STAMPS = [
+  ['discover', 'whispers', 'mentions', 'pinned', 'modlog'],
+  ['pinned', 'whispers', 'mentions', 'modlog'],
+  ['pinned', 'feed', 'whispers', 'mentions', 'modlog'],
+]
+const STEADY_HIDDEN = ['pinned', 'modlog', 'discover']
+const REVEALED: Record<string, true> = { hiddenTabs: true, hiddenTabsRevealPending: true }
+const revealed = (a: any, b: any) =>
+  a?.hiddenTabsRevealPending === true &&
+  FRESH_STAMPS.some((set) => sameSet(a?.hiddenTabs, set)) &&
+  sameSet(b?.hiddenTabs, STEADY_HIDDEN) &&
+  b?.hiddenTabsRevealPending === false
 
 const MASK = /token|secret|auth/i
 /** a value for a finding: a list says how many it holds and its last item, so a diff of two long lists reads */

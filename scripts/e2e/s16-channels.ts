@@ -31,6 +31,7 @@ import {
   info,
   launch,
   liveChannels,
+  liveKickCalmer,
   ok,
   panel,
   ROOT,
@@ -91,7 +92,9 @@ async function watch(p: any, ms: number) {
 export async function s16Channels() {
   scenario('s16 channels added and removed from the panel')
   const [twA, twB] = await liveChannels('twitch', 2)
-  const [kkA, kkB, kkC] = await liveChannels('kick', 3)
+  // kick's busiest rooms starve their own page, so a click on the twitch round's kick page timed out
+  // (12-25) and said nothing about the extension: the rooms past the busiest, as the other legs read
+  const [kkA, kkB, kkC] = await liveKickCalmer(3)
   // each round on a fresh profile of its own: a fresh install saves the first stream it opens (main-storage.js's
   // first-run seed, the same on twitch and kick), and the kick round used to start on the twitch round's saved
   // list, so its "a fresh install did not save the first stream" was the test's, never the add-on's (12-17..12-19)
@@ -264,7 +267,9 @@ export async function s16Channels() {
             if ((await saved()).some((c) => c.id === oid)) why.push('still saved')
             const w = await watch(p, WATCH_MS)
             info(`${host}: after removing ${oid}: on ${w.tab}, longest still ${Math.round(w.still / 1000)}s, ${w.drew} new rows`)
-            if (w.tab !== 'live') why.push(`the panel went to ${w.tab}, not the stream`)
+            // a remove of the stream's own channel that failed above leaves its saved tab: that tab is the stream too
+            const ownTab = w.tab === id && (await saved()).some((c) => c.id === id)
+            if (w.tab !== 'live' && !ownTab) why.push(`the panel went to ${w.tab}, not the stream`)
             if (stalled(w)) why.push(`the stream's chat sat still ${Math.round(w.still / 1000)}s`)
             return why
           })

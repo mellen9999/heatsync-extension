@@ -115,10 +115,18 @@ async function run(locale: 'ar' | 'en') {
     const emote = await x('#hs-mc-emote-btn')
     check(`${locale}: emote button ${rtl ? 'left' : 'right'} of the input`, rtl ? emote < input : emote > input, `emote ${emote} input ${input}`)
 
-    // tabs: channel order runs from the start edge
-    const a = await x('#hs-mc-tabbar [data-tab="probechan"]')
-    const b = await x('#hs-mc-tabbar [data-tab="otherchan"]')
-    check(`${locale}: tab order runs from the ${rtl ? 'right' : 'left'}`, rtl ? a > b : a < b, `probechan ${a} otherchan ${b}`)
+    // tabs: channel order runs from the start edge. The bar wraps (02-tab-bar.css), so a later tab may
+    // start the next row: reading order is row first, then the start edge within the row
+    const box = (sel: string) =>
+      p.evaluate((s: string) => {
+        const r = document.querySelector(s)?.getBoundingClientRect()
+        return r ? { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top) } : null
+      }, sel)
+    const a = await box('#hs-mc-tabbar [data-tab="probechan"]')
+    const b = await box('#hs-mc-tabbar [data-tab="otherchan"]')
+    const sameRow = !!a && !!b && Math.abs(a.top - b.top) < 2
+    const inOrder = !!a && !!b && (sameRow ? (rtl ? a.right > b.right : a.left < b.left) : b.top > a.top)
+    check(`${locale}: tab order runs from the ${rtl ? 'right' : 'left'}`, inOrder, `probechan ${JSON.stringify(a)} otherchan ${JSON.stringify(b)}`)
 
     // the reply pill follows what it quotes in rtl, and is plain ltr behaviour in ltr
     const bidi = await css('#hs-mc-messages .hs-mc-reply-ctx', 'unicode-bidi')

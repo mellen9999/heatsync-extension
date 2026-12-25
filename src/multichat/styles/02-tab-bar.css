@@ -515,6 +515,8 @@
     .hs-mc-dm-inline.hs-whisper-out .hs-whisper-dir { color: var(--hs-brand); }
     .hs-mc-dm-inline .hs-whisper-text { color: var(--hs-reply); }
     .hs-mc-dm-inline .hs-whisper-text a { color: var(--hs-fg); text-decoration: underline; }
+    /* its words are chat words: the chat row's size and the chat-size setting, not the feed post's fixed 13px */
+    .hs-mc-feed-inline.hs-mc-dm-inline { font-size: var(--hs-chat-font, 15px); line-height: 20px; }
     /* Slash-command receipt — the command as typed, pending, then a mark.
        Muted by default; a failed command dims + strikes the command text
        itself (same treatment as a failed whisper) so a glance at the tab

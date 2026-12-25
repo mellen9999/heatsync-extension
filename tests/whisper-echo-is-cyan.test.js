@@ -28,3 +28,15 @@ test('the whispers tab draws the same big solid arrow, bold, never the thin one'
   const css = readFileSync(new URL('../src/multichat/styles/02-tab-bar.css', import.meta.url), 'utf8')
   expect(css).toMatch(/\.hs-whisper-arrow \{\s*font-weight: 700;/)
 })
+
+test('a whisper in chat is the size of a chat line and follows the chat-size setting', () => {
+  const css = readFileSync(new URL('../src/multichat/styles/02-tab-bar.css', import.meta.url), 'utf8')
+  const rows = readFileSync(new URL('../src/multichat/styles/08-message-rows.css', import.meta.url), 'utf8')
+  expect(rows).toMatch(
+    /\.hs-mc-msg \{[^}]*font-size: var\(--hs-chat-font, 15px\) !important;[^}]*line-height: 20px !important;/,
+  )
+  expect(css).toContain(
+    '.hs-mc-feed-inline.hs-mc-dm-inline { font-size: var(--hs-chat-font, 15px); line-height: 20px; }',
+  )
+  expect(row).toContain('hs-mc-feed-inline hs-mc-dm-inline')
+})

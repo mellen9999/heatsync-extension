@@ -160,5 +160,17 @@
     "layout": 3,
     "mut": 684,
     "long": 1
+  },
+  "twitch.tab-picture": {
+    "style": 9,
+    "layout": 7,
+    "mut": 45,
+    "long": 1
+  },
+  "twitch.tab-search-picture": {
+    "style": 9,
+    "layout": 7,
+    "mut": 45,
+    "long": 1
   }
 }

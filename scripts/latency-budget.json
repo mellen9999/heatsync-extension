@@ -218,6 +218,14 @@
     "firefox.twitch.whispers-open": {
       "p50": 13,
       "p95": 21
+    },
+    "chromium.twitch.tab-picture": {
+      "p50": 36.9,
+      "p95": 67.2
+    },
+    "chromium.twitch.tab-search-picture": {
+      "p50": 160.5,
+      "p95": 171.6
     }
   }
 }

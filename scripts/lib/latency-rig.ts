@@ -22,8 +22,19 @@ export const ROWS = 400
 
 export const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
 
-/** a room's emote list: enough names that a search and a Tab have a real catalog to walk */
-export const EMOTES = Array.from({ length: 900 }, (_, i) => ({ id: String(9000 + i), name: `Zork${i}`, url: `https://static-cdn.jtvnw.net/emoticons/v2/${9000 + i}/default/dark/1.0` }))
+/** a room's emote list: enough names that a search and a Tab have a real catalog to walk. The last 100 (Qux0..Qux99)
+ * are pictures nobody has drawn yet, served COLD_MS late like a cdn's first fetch: the tab-picture action times them */
+export const EMOTES = Array.from({ length: 900 }, (_, i) => ({ id: String(9000 + i), name: i < 800 ? `Zork${i}` : `Qux${i - 800}`, url: `https://static-cdn.jtvnw.net/emoticons/v2/${9000 + i}/default/dark/1.0` }))
+/** a picture's first fetch from a cdn, and heatsync's catalog search answering: what a Tab on a new word waits on */
+export const COLD_MS = 150
+export const SEARCH_MS = 90
+const isCold = (url: string) => /\/emoticons\/v2\/98\d\d\//.test(url) || url.startsWith('https://cdn.7tv.app/')
+const late = (ms: number) => new Promise((r) => setTimeout(r, ms))
+/** the catalog's answer for a word no room holds: ten 7tv rows, each a picture never fetched (its id is the word) */
+export function catalogRows(q: string) {
+  const id = (i: number) => `${Buffer.from(q).toString('hex')}${i}`
+  return Array.from({ length: 10 }, (_, i) => ({ id: id(i), name: `${q}${i || ''}`, url: `https://cdn.7tv.app/emote/${id(i)}/1x.webp` }))
+}
 
 export const seedStorage = {
   heatsync_multichat: { channels: CHANNELS.map((c) => ({ id: c, twitch: c, kick: '', youtube: '' })) },
@@ -74,7 +85,18 @@ export async function startChromiumRig(platform: Platform, opts: { cpu?: number 
     await ctx.route('https://heatsync.org/api/emotes/twitch/channel/probechan', (r: any) =>
       r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ emotes: EMOTES }) }),
     )
-    await ctx.route('https://static-cdn.jtvnw.net/**', (r: any) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }))
+    await ctx.route((u: URL) => u.hostname === 'heatsync.org' && u.pathname === '/api/emote-search', async (r: any) => {
+      const q = new URL(r.request().url()).searchParams.get('q') || ''
+      await late(SEARCH_MS)
+      // partial: a short word's answer here is never the whole catalog, so a longer word is always asked (the slow path)
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: { '7tv': catalogRows(q), bttv: [], ffz: [] }, partial: true }) })
+    })
+    const picture = async (r: any) => {
+      if (isCold(r.request().url())) await late(COLD_MS)
+      await r.fulfill({ status: 200, contentType: 'image/png', body: PNG })
+    }
+    await ctx.route('https://static-cdn.jtvnw.net/**', picture)
+    await ctx.route('https://cdn.7tv.app/**', picture)
     await ctx.route(page.glob, (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: page.html }))
     await ctx.addCookies([
       { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },

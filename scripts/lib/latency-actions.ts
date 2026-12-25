@@ -54,6 +54,19 @@ const PANE = '#hs-mc-messages'
 const tab = (id: string) => `#hs-mc-tabbar .hs-mc-tab[data-tab="${id}"]`
 const ROOM = 'probechan'
 
+/** the Tab chip shows its own picture: not the name standing in while the file is on its way (picture-ready.js) */
+const CHIP_PAINTED = `(() => { const i = document.querySelector('#hs-mc-input img.hs-input-emote'); return !!i && i.complete && i.naturalWidth > 0 && !('pending' in i.dataset) })()`
+/** a fast typist: a key every 90ms, Tab 90ms after the last, timed from the Tab to the chip's picture on screen */
+const KEY_GAP_MS = 90
+let cold = 0
+async function typedThenTab(c: Ctx, word: string): Promise<Sample> {
+  for (const ch of word) {
+    await c.d.type(ch)
+    await sleep(KEY_GAP_MS)
+  }
+  return latency(c, { from: 'keydown', key: 'Tab', done: CHIP_PAINTED }, () => c.d.press('Tab'))
+}
+
 /** one input and one answer: arm, act, wait for the frame, count what it cost */
 async function latency(c: Ctx, armed: Parameters<typeof arm>[1], act: () => Promise<void>): Promise<Sample> {
   await c.d.front()
@@ -173,6 +186,32 @@ export const ACTIONS: Action[] = [
         { from: 'keydown', key: 'Tab', done: `!!document.querySelector('#hs-mc-input img')` },
         () => c.d.press('Tab'),
       )
+      await clearInput(c)
+      return s
+    },
+  },
+  {
+    id: 'tab-picture',
+    label: 'tab a room emote never drawn yet, typed at a fast pace (key to picture)',
+    kind: 'latency',
+    platforms: ['twitch'],
+    async run(c) {
+      await home(c)
+      await clearInput(c)
+      const s = await typedThenTab(c, `Qux${cold++ % 100}`)
+      await clearInput(c)
+      return s
+    },
+  },
+  {
+    id: 'tab-search-picture',
+    label: 'tab a word only the catalog has, typed at a fast pace (key to picture)',
+    kind: 'latency',
+    platforms: ['twitch'],
+    async run(c) {
+      await home(c)
+      await clearInput(c)
+      const s = await typedThenTab(c, `Blorp${c.tag.replace(/[^a-z0-9]/gi, '').slice(-6)}`)
       await clearInput(c)
       return s
     },

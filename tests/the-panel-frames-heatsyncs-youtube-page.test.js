@@ -17,12 +17,16 @@ const slice = (name) => {
   return EMBED.slice(s, EMBED.indexOf('\n}\n', s) + 3)
 }
 const consts = EMBED.match(/^const YT_PLAYER_ORIGIN = .*\nconst YT_PANEL_ORIGIN = .*$/m)[0]
-const frame = (isPanelPage) => new Function('isPanelPage', `${consts}\n${slice('ytFrame')}\nreturn ytFrame`)(isPanelPage)
+const frame = (isPanelPage) =>
+  new Function('isPanelPage', `${consts}\n${slice('ytFrame')}\nreturn ytFrame`)(isPanelPage)
 
 describe('the frame the player is built with', () => {
   test('off the panel it is youtube itself, with the params the player takes', () => {
     const f = frame(false)('dQw4w9WgXcQ', { autoplay: true, params: 'enablejsapi=1&autoplay=1' })
-    expect(f).toEqual({ origin: 'https://www.youtube.com', src: 'https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&autoplay=1' })
+    expect(f).toEqual({
+      origin: 'https://www.youtube.com',
+      src: 'https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&autoplay=1',
+    })
   })
   test("in the panel it is heatsync's page, and its messages are heatsync.org's", () => {
     expect(frame(true)('dQw4w9WgXcQ', { autoplay: true, params: 'ignored' })).toEqual({

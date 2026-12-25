@@ -30,7 +30,12 @@ const tableSrc = slice('const _AUDIO_PROVIDERS = [', '\nfunction _audioProviderF
 // same contract (pass through what the real ones accept).
 // off the panel: youtube's frame is youtube's own (tests/the-panel-frames-heatsyncs-youtube-page.test.js holds the panel's)
 const ytSrc = `${SRC.match(/^const YT_PLAYER_ORIGIN = .*\nconst YT_PANEL_ORIGIN = .*$/m)[0]}\n${slice('function ytFrame(', '\n}\n')}\n}\n`
-const PROVIDERS = new Function('sanitizeEmbedId', 'safeUrl', 'isPanelPage', `${ytSrc}${tableSrc}\nreturn _AUDIO_PROVIDERS`)(
+const PROVIDERS = new Function(
+  'sanitizeEmbedId',
+  'safeUrl',
+  'isPanelPage',
+  `${ytSrc}${tableSrc}\nreturn _AUDIO_PROVIDERS`,
+)(
   (id) => (/^[\w-]+$/.test(String(id || '')) ? id : ''),
   (u) => String(u || ''),
   false,

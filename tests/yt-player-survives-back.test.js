@@ -21,7 +21,7 @@ const SNAP = STATE.slice(
   STATE.indexOf('function snapshotTabState('),
   STATE.indexOf('\n}\n', STATE.indexOf('function snapshotTabState(')) + 3,
 )
-const BODY = `${cut('const _AUDIO_PROVIDERS = [', '// Providers announce themselves')}\n${cut('function _hsSetFill(', '// A programmatic autoscroll')}`
+const BODY = `${cut('const YT_PLAYER_ORIGIN', '// ── CHANNEL CARDS')}\n${cut('const _AUDIO_PROVIDERS = [', '// Providers announce themselves')}\n${cut('function _hsSetFill(', '// A programmatic autoscroll')}`
 const URL_ = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 
 let win
@@ -57,6 +57,7 @@ function setup() {
     'EMBED_SANDBOX',
     'ResizeObserver',
     'hsXButton',
+    'isPanelPage',
     `${BODY}\nreturn { chatEmbedToggle, _hsSetFill, _hsPlacePlayer, _hsAudioStop, st: () => _hsAudio }`,
   )(
     d,
@@ -75,6 +76,7 @@ function setup() {
       b.addEventListener('click', onClick)
       return b
     },
+    false,
   )
   return { d, scroller, addRow, ...api }
 }

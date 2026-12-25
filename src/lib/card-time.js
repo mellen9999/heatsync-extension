@@ -70,14 +70,18 @@ export function hsCardAccountAge(createdAt) {
  * third "relative-time-adjacent" implementation the plan named for
  * consolidation, even though it's absolute, not relative.
  * @param {string|number|Date|null|undefined} timestamp
- * @param {{ now?: Date }} [opts] injectable "now" for tests
+ * @param {{ now?: Date, format?: string }} [opts] injectable "now" for tests; `format` '12h' reads
+ *   "2:05pm" (the host's clock setting), anything else the 24h "14:05"
  * @returns {string} '' when unparseable
  */
-export function hsCardLogTime(timestamp, { now = new Date() } = {}) {
+export function hsCardLogTime(timestamp, { now = new Date(), format } = {}) {
   const ts = new Date(timestamp)
   if (Number.isNaN(ts.getTime())) return ''
   const sameDay = ts.toDateString() === now.toDateString()
-  const hm = `${String(ts.getHours()).padStart(2, '0')}:${String(ts.getMinutes()).padStart(2, '0')}`
+  const mm = String(ts.getMinutes()).padStart(2, '0')
+  const hm = format === '12h'
+    ? `${ts.getHours() % 12 || 12}:${mm}${ts.getHours() >= 12 ? 'pm' : 'am'}`
+    : `${String(ts.getHours()).padStart(2, '0')}:${mm}`
   if (sameDay) return hm
   return `${String(ts.getMonth() + 1).padStart(2, '0')}-${String(ts.getDate()).padStart(2, '0')} ${hm}`
 }

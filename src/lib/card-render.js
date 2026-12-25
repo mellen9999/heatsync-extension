@@ -125,6 +125,7 @@ function relRow(esc, fmtTime, entry) {
  *   (`el.style.setProperty('color', el.dataset.color)`), same pattern every
  *   other per-user color in this app already uses under CSP. Falls back to
  *   the raw model color, unclamped, when omitted.
+ * @param {'24h'|'12h'} [opts.timeFormat] the host's clock setting for the recent-logs strip; 24h when omitted
  * @param {boolean} [opts.hotkeys] the host dispatches this card's keys (it
  *   listens and goes through `hsCardHotkeyTarget`). Only then do the cells carry
  *   `data-hs-hotkey` and their underline — an underline is a promise that the key
@@ -169,6 +170,7 @@ export function hsCardHtml(model, opts) {
     hideLogsLink,
     navInBar: !!opts.navInBar,
     keys,
+    timeFormat: opts.timeFormat,
   })
 }
 
@@ -234,10 +236,10 @@ function renderNote(note, esc, keys) {
   return `<div class="hs-card-sheet-row" data-tone="note"><dt>note</dt><dd>${text}${btn}</dd></div>`
 }
 
-function renderRecent(recent, esc) {
+function renderRecent(recent, esc, timeFormat) {
   if (!recent || !recent.length) return ''
   const rows = [...recent].reverse().map(r => {
-    const ts = hsCardLogTime(r.timestamp)
+    const ts = hsCardLogTime(r.timestamp, { format: timeFormat })
     const tsEl = `<span class="hs-card-log-ts">${esc(ts)}</span>`
     const ch = r.channel ? `<span class="hs-card-log-ch">#${esc(r.channelLabel || r.channel)}</span>` : ''
     let body = unlink(r.messageHtml) || esc(r.message)
@@ -355,7 +357,7 @@ function renderNavRow(model, esc, variant, hideLogsLink, keys) {
 
 function renderProfile(
   model,
-  { esc, variant, fmtTime, renderBio, renderPlusBadge, renderBadge, paintColor, renderBadges, clickable, hideLogsLink, navInBar, keys },
+  { esc, variant, fmtTime, renderBio, renderPlusBadge, renderBadge, paintColor, renderBadges, clickable, hideLogsLink, navInBar, keys, timeFormat },
 ) {
   const peek = variant === 'peek'
   const cls = [`hs-card`, `hs-card-${esc(variant)}`, model.isOwnProfile ? 'hs-card-own' : ''].filter(Boolean).join(' ')
@@ -444,7 +446,7 @@ function renderProfile(
     <div class="hs-card-body">
       ${inline ? `<div class="hs-card-top">${heroHtml}${topHtml}</div>` : topHtml}
       ${renderNote(model.note, esc, keys)}
-      ${renderRecent(model.recent, esc)}
+      ${renderRecent(model.recent, esc, timeFormat)}
       ${renderMod(model.mod, esc)}
     </div>
     ${renderActions(model.actions, esc, model.identity.userId, keys)}

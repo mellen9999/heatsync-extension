@@ -870,8 +870,9 @@ function trackCompletionForAutoAdd(match) {
   // this message's pick of the name, whatever the emote is. A synthesized "name0" carries the BASE's url: it picks the base, never auto-adds
   const name = match._synthOverlay ? match.name.slice(0, -1) : match.name
   lawPin(name, match)
-  // the season's own picture of a name ships as this line's ref and is never saved: a send would swap it over your plain copy
-  if ((match._c?.emote?.season || match.season) && match.remote) return void recentRemoteCompletions.delete(name)
+  // the season's own picture of a name ships as this line's ref; what a send saves is its plain copy (season-variants.js)
+  if ((match._c?.emote?.season || match.season) && match.remote)
+    return lawFilePlainOf(match, name, recentRemoteCompletions)
   // a base the catalog alone has, offered as its overlay (`Base0`), is added under the base's word; a held base never is
   if (match._synthOverlay && !match.remote) return
   // The latest pick for a name is the only one that counts: cycling from a
@@ -8403,7 +8404,7 @@ function autoAddInputEmotes(text, { relayed = false } = {}) {
     if (!relayed) {
       const held = box ? heldPick(word, box) : null
       const pick = held && (held[0] || held[1])
-      if (!pick || _acPicKey(pick.url) !== _acPicKey(rec.url)) continue
+      if (!pick || _acPicKey(pick.url) !== _acPicKey(rec.pickUrl || rec.url)) continue
     }
     if (
       typeof blockedEmoteNames !== 'undefined' &&

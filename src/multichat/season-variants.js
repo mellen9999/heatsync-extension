@@ -110,6 +110,33 @@ function lawWarmRoom(on, where, room) {
 }
 
 /**
+ * A season copy was picked (Tab or the picker): it ships as the line's ref, and what the send saves is the plain copy it
+ * stands beside, filed under the name with the pick's own url so the send still finds its pick. Only a search answer is
+ * saved: a plain copy the room, you or the globals hold needs no slot, and one you own is never swapped (no `variant`).
+ * No plain copy known = nothing is saved. The normal rules of the add (blocks, signed-out device list) run at the send.
+ * @param {{name:string, url:string}} pick the season copy
+ * @param {string} name the word it is picked under
+ * @param {Map<string, object>} filed trackCompletionForAutoAdd's record of what a send saves
+ */
+function lawFilePlainOf(pick, name, filed) {
+  filed.delete(name)
+  const same = (m) => m.name === pick.name && m.url !== pick.url && !(m._c?.emote?.season || m.season)
+  const held = findEmoteMatches(pick.name, { catalog: acState._catalog || null }).find(same)
+  let plain = held?.remote ? held : null
+  // the picker has no cycle: its tiles of the name are its search answers
+  if (!held) {
+    for (const [k, v] of mcRemoteEmoteIndex) {
+      if (k.startsWith(`${pick.name}#`) && !v.season && v.url !== pick.url) {
+        plain = { url: v.url, source: v.provider, zeroWidth: v.zeroWidth }
+        break
+      }
+    }
+  }
+  if (!plain?.url || !['7tv', 'bttv', 'ffz', 'heatsync'].includes(plain.source)) return
+  filed.set(name, { url: plain.url, source: plain.source, zeroWidth: !!plain.zeroWidth, pickUrl: pick.url })
+}
+
+/**
  * The cycle is still on its first pick, the box still holds it, and the season's copy of that very
  * name now leads the list: it takes the first slot, so the name inserted stays the same and only its
  * picture changes. Anything else keeps the rule below: nothing up to the cursor moves.

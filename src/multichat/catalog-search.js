@@ -10,9 +10,9 @@
 const CATALOG_PROVIDERS = ['7tv', 'bttv', 'ffz']
 const CATALOG_ASK_MS = 4000
 const CATALOG_ASKS_MAX = 20
-// Tab's catalog answer is asked for while the word is still being typed, once typing pauses (not on every key),
-// so the first Tab finds it in hand and the next few pictures already loading.
-const CATALOG_WARM_IDLE_MS = 250
+// Tab's catalog answer is asked for while the word is still being typed, on the key itself: one request on its way
+// at a time, and the word as it stands when that one lands is the next. A wait for typing to pause (250ms) meant a
+// fast typist's Tab found nothing asked yet, and the chip drew the name until the answer and its picture came.
 const CATALOG_PRELOAD_IMAGES = 5 // the next pictures Tab will draw
 const CATALOG_PRELOADED_MAX = 200
 // A shorter word's answer under this many rows is the WHOLE answer (the server's cap is 400 catalog rows / 300
@@ -134,26 +134,72 @@ function catalogPreload(items) {
   }
 }
 
-let catalogWarmTimer = null
+let catalogWarmBusy = false
+/** the word reader of a key pressed while an ask was on its way: read when that ask lands */
+let catalogWarmNext = null
 /**
- * Ask for the catalog's answer for the word being typed once typing pauses: every key restarts the wait, so a
- * burst sends nothing, and the word is read when the pause ends (the caller's `readWord`, null/'' = nothing to ask).
- * @param {() => string} readWord
+ * Ask for the catalog's answer for the word being typed, on the key: at once when no ask is on its way, else once
+ * the one on its way lands, for the word as it is then (never a queue: a burst of keys is at most one request per
+ * answer, and a longer word is often cut from the shorter word's answer with no request at all).
+ * @param {() => string} readWord the word under the caret, null/'' = nothing to ask
  */
 function catalogWarm(readWord) {
-  clearTimeout(catalogWarmTimer)
-  catalogWarmTimer = setTimeout(() => {
-    catalogWarmTimer = null
+  if (catalogWarmBusy) {
+    catalogWarmNext = readWord
+    return
+  }
+  catalogWarmNext = null
+  const word = readWord()
+  if (!word) return
+  catalogWarmBusy = true
+  catalogAsk(word)
+    .then((results) => {
+      if (!results) return
+      const merged = catalogDone.get(word)?.merged
+      const rows = merged?.length ? merged : CATALOG_PROVIDERS.flatMap((p) => results[p] || [])
+      // a shorter word's answer often holds the emote the word typed now lands on: its rows that hold the word as
+      // it is THEN load first, so the longer word's own answer finds its first pictures in hand
+      const now = (catalogWarmNext || readWord)()?.toLowerCase()
+      catalogPreload(now && now !== word ? rows.filter((e) => catalogNameHas(e, now)) : rows)
+    })
+    .catch(() => {})
+    .finally(() => {
+      catalogWarmBusy = false
+      if (catalogWarmNext) catalogWarm(catalogWarmNext)
+    })
+}
+
+let tabWarmBooked = false
+/**
+ * The room's own pictures the first Tab presses would land on for the word being typed, loading on the key, not on
+ * the press: a room emote no row has drawn yet was a name in the box until its file came. Read once a frame (a
+ * timer beside the frame, so a frame the browser never draws cannot leave it booked for good), and through the same
+ * lookup the chip makes (createInputEmoteImg), so the file warmed is the file drawn.
+ * @param {() => string} readWord
+ */
+function tabWarmLocal(readWord) {
+  if (tabWarmBooked) return
+  tabWarmBooked = true
+  let frame = 0
+  let timer = 0
+  const run = () => {
+    if (!tabWarmBooked) return
+    tabWarmBooked = false
+    if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame)
+    clearTimeout(timer)
     const word = readWord()
     if (!word) return
-    catalogAsk(word)
-      .then((results) => {
-        if (!results) return
-        const merged = catalogDone.get(word)?.merged
-        catalogPreload(merged?.length ? merged : CATALOG_PROVIDERS.flatMap((p) => results[p] || []))
-      })
-      .catch(() => {})
-  }, CATALOG_WARM_IDLE_MS)
+    const picks = []
+    for (const m of findEmoteMatches(word)) {
+      if (picks.length >= CATALOG_PRELOAD_IMAGES) break
+      if (m?.type === 'emoji') continue
+      const emote = lookupEmoteWithOverlay(m.name)?.emote
+      if (emote && !hsEmoteHiddenForViewer(emote)) picks.push(emote)
+    }
+    catalogPreload(picks)
+  }
+  if (typeof requestAnimationFrame === 'function') frame = requestAnimationFrame(run)
+  timer = setTimeout(run, 100)
 }
 
 /**

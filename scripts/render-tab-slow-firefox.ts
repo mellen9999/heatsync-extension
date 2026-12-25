@@ -72,12 +72,14 @@ async function leg(label: string, spoofed: boolean) {
       // the guard against a spoofed readback, in the page itself (where this browser really spoofs it): the site's module
       // as the build wraps it, asked for a card. Readback lies there, so it must draw none and still hold the room.
       const src = scopeSiteModule(readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'picture-ready.js'), 'utf8'), 'hsPictureReady')
-      const page = await s.main.evaluate((code: string) => {
+      const page = await s.main.evaluate(async (code: string) => {
         const ready = new Function(`${code}\nreturn hsPictureReady`)()
         const img = document.createElement('img')
         img.alt = 'SlowFrog9'
         document.body.appendChild(img)
         ready.pictureWhenReady(img, 'https://cdn.7tv.app/emote/never-arrives/1x.webp')
+        // past the stand-in's wait (STAND_IN_AFTER_MS): the name's room is held by then
+        await new Promise((r) => setTimeout(r, ready.STAND_IN_AFTER_MS + 50))
         const out = { pending: img.dataset.pending !== undefined, bg: img.style.backgroundImage, minW: Number.parseInt(img.style.minWidth, 10) || 0, card: ready.nameCard('SlowFrog9') }
         img.remove()
         return out

@@ -1428,6 +1428,7 @@ function initInput() {
   input.addEventListener('input', (e) => {
     handleInputChange(e)
     catalogWarm(acWarmWord)
+    tabWarmLocal(acWarmWord)
     // a finished modifier word beside a chip is that chip's now, not when the
     // line lands: `w! Kappa` drew a plain Kappa in the box and a wide one in chat
     if (wysiwygEnabled && input.firstElementChild) scanAndApplyModifiersInInput(input, { settled: true })

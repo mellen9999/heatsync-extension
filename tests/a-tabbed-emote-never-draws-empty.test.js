@@ -1,5 +1,6 @@
 /**
- * A Tab that lands on an emote whose picture has not arrived shows the emote's name, never an empty box.
+ * A Tab that lands on an emote whose picture has not arrived holds its square, and shows the emote's name once the
+ * picture has kept it waiting a moment (sooner, the name was a flash of text before the emote), never an empty box.
  *
  * "a lot of searched emotes are blank when tabbing thru because they take so long to load": a 7tv search
  * result nobody has fetched yet is a file a slow connection waits on for seconds, and an <img> whose file is
@@ -33,12 +34,32 @@ function rig() {
   }
   const canvas = { getContext: () => ctx2d, toDataURL: () => `data:image/png;base64,${drawn.length}` }
   const document = { createElement: (t) => (t === 'canvas' ? canvas : doc.createElement(t)) }
+  // a manual clock: `wait()` runs out the stand-in's wait (STAND_IN_AFTER_MS)
+  let timers = []
   const ready = new Function(
     'document',
     'getComputedStyle',
+    'setTimeout',
+    'clearTimeout',
     `${scopeSiteModule(READY, 'hsPictureReady')}\nreturn hsPictureReady`,
-  )(document, () => ({ color: 'rgb(255, 255, 255)' }))
-  return { win, doc, drawn, corner, ready, canvas, ctx2d }
+  )(
+    document,
+    () => ({ color: 'rgb(255, 255, 255)' }),
+    (fn) => {
+      const t = { fn }
+      timers.push(t)
+      return t
+    },
+    (t) => {
+      timers = timers.filter((x) => x !== t)
+    },
+  )
+  const wait = () => {
+    const due = timers
+    timers = []
+    for (const t of due) t.fn()
+  }
+  return { win, doc, drawn, corner, ready, canvas, ctx2d, wait }
 }
 // an img whose file is still on its way: not complete, nothing decoded
 const waiting = (doc, alt) => {
@@ -49,12 +70,26 @@ const waiting = (doc, alt) => {
 }
 
 describe('the picture stands in by name until it can paint', () => {
-  test('the real source is set at once; the name is drawn behind it until the picture loads', () => {
-    const { doc, drawn, ready } = rig()
+  test('a picture that lands within the wait never shows its name: the box holds a square, then the emote', () => {
+    const { doc, drawn, ready, wait } = rig()
+    const img = waiting(doc, 'ZanyfrogDance')
+    ready.pictureWhenReady(img, URL_A)
+    expect(img.dataset.pending).toBe('')
+    expect(img.style.backgroundImage, 'no name on the press').toBe('')
+    expect(img.style.minWidth, 'an emote square held').toBe('28px')
+    img.dispatchEvent(new doc.defaultView.Event('load'))
+    wait()
+    expect(drawn, 'the name was never drawn').not.toContain('ZanyfrogDance')
+    expect(img.style.minWidth).toBe('')
+  })
+
+  test('the real source is set at once; past the wait the name is drawn behind it until the picture loads', () => {
+    const { doc, drawn, ready, wait } = rig()
     const img = waiting(doc, 'ZanyfrogDance')
     ready.pictureWhenReady(img, URL_A)
     expect(img.getAttribute('src'), 'identity: the src is the real emote from the first frame').toBe(URL_A)
     expect(img.dataset.pending).toBe('')
+    wait()
     expect(img.style.backgroundImage, 'the name, as a background: no broken-image glyph').toContain('data:image/png')
     expect(drawn).toContain('ZanyfrogDance')
     expect(Number.parseInt(img.style.minWidth, 10), 'room for the name').toBeGreaterThan(40)
@@ -74,11 +109,12 @@ describe('the picture stands in by name until it can paint', () => {
   })
 
   test('a cycle step in place swaps the name and the file together', () => {
-    const { doc, drawn, ready } = rig()
+    const { doc, drawn, ready, wait } = rig()
     const img = waiting(doc, 'First')
     ready.pictureWhenReady(img, URL_A)
     img.alt = 'Second'
     ready.pictureWhenReady(img, 'https://cdn.7tv.app/emote/E2EOTHER/1x.webp')
+    wait()
     expect(img.getAttribute('src')).toBe('https://cdn.7tv.app/emote/E2EOTHER/1x.webp')
     expect(drawn.at(-1)).toBe('Second')
   })
@@ -92,12 +128,13 @@ describe('the picture stands in by name until it can paint', () => {
 
 describe('a browser that spoofs canvas readback (firefox with resistFingerprinting)', () => {
   test('draws no card (it would be a white box), still reserves the width, and a normal canvas still gets one', () => {
-    const { doc, corner, ready } = rig()
+    const { doc, corner, ready, wait } = rig()
     corner.data = [255, 255, 255, 255]
     expect(ready.nameCard('ZanyfrogDance')).toBe('')
     expect(ready.nameCard('Other'), 'asked once per session, not per name').toBe('')
     const img = waiting(doc, 'ZanyfrogDance')
     ready.pictureWhenReady(img, URL_A)
+    wait()
     expect(img.style.backgroundImage).toBe('')
     expect(Number.parseInt(img.style.minWidth, 10), 'the gap is still held').toBeGreaterThan(40)
     expect(img.getAttribute('src')).toBe(URL_A)
@@ -122,7 +159,7 @@ describe('every chip the box draws goes through it', () => {
   }
 
   test('a chip built for a picture not in yet keeps its identity and carries the name', () => {
-    const { doc, ready } = rig()
+    const { doc, ready, wait } = rig()
     const real = new Function(
       'document',
       'hsPictureReady',
@@ -171,6 +208,7 @@ describe('every chip the box draws goes through it', () => {
     expect(chip.dataset.emoteName).toBe('SlowFrog')
     expect(chip.getAttribute('src')).toBe(URL_A)
     expect(chip.dataset.pending).toBe('')
+    wait()
     expect(Number.parseInt(chip.style.minWidth, 10)).toBeGreaterThan(40)
   })
 

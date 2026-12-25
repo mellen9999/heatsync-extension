@@ -266,7 +266,7 @@ export async function tourCheck() {
         .filter((b) => !(b as HTMLElement).hidden)
         .map((b) => (b as HTMLElement).dataset.tourKey || ''),
     )
-    if (rows.join() !== 'timestamps,hoverReply,viMode') {
+    if (rows.join() !== 'clock,hoverReply,viMode') {
       fail(`the card should offer timestamps, copy + reply buttons and vi keys to a non-mod, got: ${rows.join()}`)
     }
     for (const k of rows) {
@@ -303,11 +303,11 @@ export async function tourCheck() {
 
     // ── a switch changes the real chat ───────────────────────────────────
     if ((await tsCount()) !== 0) fail('rows already showed timestamps before the switch was touched')
-    await p.click('#hs-mc-tour [data-tour-key="timestamps"]')
+    await p.click('#hs-mc-tour [data-tour-key="clock"]')
     if (!(await until(p, async () => (await tsCount()) > 0, 8000))) {
       fail('switching timestamps on in the card put no timestamp on the existing rows')
     }
-    if ((await state('timestamps')) !== 'true') fail('the timestamps switch did not show itself as on')
+    if ((await state('clock')) !== 'true') fail('the timestamps switch did not show itself as on')
     if (!(await until(p, async () => (await readSynced('timestamps')) === true, 8000))) {
       fail('the card flipped the row but never wrote ui_settings.timestamps — it would not survive a reload')
     }
@@ -315,14 +315,14 @@ export async function tourCheck() {
 
     // ── and it is the same switch as the one in settings, both ways ───────
     await p.click('#hs-mc-tabbar [data-tab="settings"]')
-    await p.waitForSelector('.hs-mc-settings-panel [data-set-key="timestamps"]', { timeout: 10_000 })
+    await p.waitForSelector('.hs-mc-settings-panel [data-set-merged="clock"]', { timeout: 10_000 })
     const pillOn = await p.evaluate(() =>
-      document.querySelector('.hs-mc-settings-panel [data-set-key="timestamps"]')?.classList.contains('active'),
+      document.querySelector('.hs-mc-settings-panel [data-set-merged="clock"][data-set-value="24h"]')?.classList.contains('active'),
     )
     if (!pillOn) fail('settings shows timestamps off while the card turned it on')
     if (!(await cardShown())) fail('the card vanished when the settings tab opened')
-    await p.click('.hs-mc-settings-panel [data-set-key="timestamps"]')
-    if (!(await until(p, async () => (await state('timestamps')) === 'false', 8000))) {
+    await p.click('.hs-mc-settings-panel [data-set-merged="clock"][data-set-value="off"]')
+    if (!(await until(p, async () => (await state('clock')) === 'false', 8000))) {
       fail('turning timestamps off in settings left the card saying on')
     }
     ok('card and settings are one switch: flipped in either place, the other follows')

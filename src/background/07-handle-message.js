@@ -2666,8 +2666,7 @@ async function handleMessage(message, sender, sendResponse) {
           if (ver != null) versOut[key] = ver
           if (!_hsBatchErrored) {
             // A late stale reply must not overwrite a newer cached set
-            if (!(ver != null && cache.get(key)?.ver > ver))
-              cache.set(key, { emotes: collected, ts: Date.now(), ver })
+            if (!(ver != null && cache.get(key)?.ver > ver)) cache.set(key, { emotes: collected, ts: Date.now(), ver })
             // LRU evict: keep most-recent 500.
             if (cache.size > 500) cache.delete(cache.keys().next().value)
           } else {

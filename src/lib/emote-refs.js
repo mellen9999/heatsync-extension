@@ -108,10 +108,11 @@ export function refOf(e) {
 
 /**
  * A pick of the season's own picture of a name (the christmas `oh`, taken with Tab or the picker) says so, on the
- * pick only: it is this line's ref and the send never saves it (commit-remote-picks.js). refOf never carries the
- * marker, so it is not on the wire.
+ * pick only: it is this line's ref and the send never saves it (commit-remote-picks.js). It also carries the plain
+ * copy of the name it stood beside in the offer (`plain`, a search answer), the one the send saves in its place.
+ * refOf never carries either, so neither is on the wire.
  */
-const seasoned = (ref, e) => (e.season ? { ...ref, season: e.season } : ref)
+const seasoned = (ref, e) => (e.season ? { ...ref, season: e.season, ...(e.plain?.url && { plain: refOf(e.plain) }) } : ref)
 
 /**
  * @param {{name?:string,url?:string,provider?:string,id?:string,animated?:boolean,zeroWidth?:boolean,overlayOf?:string,width?:number,height?:number}} emote

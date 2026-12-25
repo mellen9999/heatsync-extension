@@ -1,0 +1,164 @@
+{
+  "kick.inbox-open": {
+    "style": 12,
+    "layout": 3,
+    "mut": 679,
+    "long": 1
+  },
+  "kick.picker-open": {
+    "style": 10,
+    "layout": 4,
+    "mut": 13,
+    "long": 1
+  },
+  "kick.resize-drag": {
+    "style": 1.9,
+    "layout": 1.8,
+    "mut": 168,
+    "long": 2
+  },
+  "kick.row-menu": {
+    "style": 6,
+    "layout": 4,
+    "mut": 24,
+    "long": 1
+  },
+  "kick.scroll": {
+    "style": 1,
+    "layout": 0.6,
+    "mut": 870,
+    "long": 1
+  },
+  "kick.scroll-first": {
+    "style": 3,
+    "layout": 3,
+    "mut": 19,
+    "long": 1
+  },
+  "kick.send": {
+    "style": 3,
+    "layout": 3,
+    "mut": 16,
+    "long": 1
+  },
+  "kick.switch-channel": {
+    "style": 24,
+    "layout": 7,
+    "mut": 76,
+    "long": 1
+  },
+  "kick.tab-close": {
+    "style": 18,
+    "layout": 7,
+    "mut": 1017,
+    "long": 1
+  },
+  "kick.tab-open": {
+    "style": 12,
+    "layout": 7,
+    "mut": 108,
+    "long": 1
+  },
+  "kick.tab-switch": {
+    "style": 15,
+    "layout": 4,
+    "mut": 673,
+    "long": 1
+  },
+  "kick.user-card": {
+    "style": 13,
+    "layout": 6,
+    "mut": 27,
+    "long": 1
+  },
+  "kick.whispers-open": {
+    "style": 13,
+    "layout": 3,
+    "mut": 681,
+    "long": 1
+  },
+  "twitch.inbox-open": {
+    "style": 13,
+    "layout": 3,
+    "mut": 681,
+    "long": 1
+  },
+  "twitch.picker-open": {
+    "style": 10,
+    "layout": 4,
+    "mut": 13,
+    "long": 1
+  },
+  "twitch.resize-drag": {
+    "style": 1.8,
+    "layout": 1.8,
+    "mut": 262,
+    "long": 2
+  },
+  "twitch.row-menu": {
+    "style": 6,
+    "layout": 4,
+    "mut": 25,
+    "long": 1
+  },
+  "twitch.scroll": {
+    "style": 1.4,
+    "layout": 1,
+    "mut": 997,
+    "long": 1
+  },
+  "twitch.scroll-first": {
+    "style": 4,
+    "layout": 3,
+    "mut": 19,
+    "long": 1
+  },
+  "twitch.send": {
+    "style": 4,
+    "layout": 4,
+    "mut": 13,
+    "long": 1
+  },
+  "twitch.switch-channel": {
+    "style": 6,
+    "layout": 1,
+    "mut": 18,
+    "long": 1
+  },
+  "twitch.tab-close": {
+    "style": 19,
+    "layout": 9,
+    "mut": 1009,
+    "long": 1
+  },
+  "twitch.tab-complete": {
+    "style": 9,
+    "layout": 7,
+    "mut": 39,
+    "long": 1
+  },
+  "twitch.tab-open": {
+    "style": 12,
+    "layout": 6,
+    "mut": 144,
+    "long": 1
+  },
+  "twitch.tab-switch": {
+    "style": 15,
+    "layout": 6,
+    "mut": 673,
+    "long": 1
+  },
+  "twitch.user-card": {
+    "style": 10,
+    "layout": 3,
+    "mut": 25,
+    "long": 1
+  },
+  "twitch.whispers-open": {
+    "style": 15,
+    "layout": 3,
+    "mut": 684,
+    "long": 1
+  }
+}

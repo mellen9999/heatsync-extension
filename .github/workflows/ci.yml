@@ -345,10 +345,41 @@ jobs:
           bun scripts/render-tab-slow.ts
           bun scripts/render-ctx-reload.ts
 
+  # What an action costs the page, in counts: style recalcs and layouts per action (per frame, for a drag), nodes
+  # changed, long tasks over 50ms, each the LEAST of 5 repetitions against scripts/latency-counts.json. No
+  # milliseconds here: a shared runner's clock is not the code's, so the times run in nightly-heap.yml and report a
+  # drift. `bun scripts/latency-ext.ts --counts` locally.
+  latency:
+    needs: build-chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        run: bun install --frozen-lockfile
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist-chrome
+          path: dist/chrome
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
+      - name: action counts (twitch + kick pages)
+        timeout-minutes: 10
+        run: bun scripts/latency-ext.ts --counts
+
   # The one job that says whether the build-and-test checks passed, and the name the run
   # always had. Red when any of them is red, cancelled or never ran.
   build-and-test:
-    needs: [build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes]
+    needs: [build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes, latency]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -401,7 +432,7 @@ jobs:
   notify-failure:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [build-and-test, build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes, supply-chain]
+    needs: [build-and-test, build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes, latency, supply-chain]
     # A PR check is attended work — its author is looking at the red tick — so
     # the only run worth ringing a phone about is a merge that broke main.
     #

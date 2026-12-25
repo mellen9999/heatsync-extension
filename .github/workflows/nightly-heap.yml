@@ -7,7 +7,8 @@ name: nightly-heap
 #                   channels and an hour.
 #   browser-suites  the real-browser suites ci.yml does not run: rtl, the three
 #                   emote-collision renders, the interaction trace, and the
-#                   merged-tab bench against its recorded budget.
+#                   merged-tab bench against its recorded budget, and the action latency
+#                   (input to frame, twitch + kick pages, chromium + firefox) as a drift report.
 #   contracts       the three tests that compare this repo with the site repo,
 #                   run against the site's CURRENT main. A change on the site
 #                   side alone (no push here) turns this red within a day.
@@ -139,6 +140,23 @@ jobs:
       - name: merged-tab bench
         timeout-minutes: 5
         run: bun scripts/merged-tab-bench.ts --budget scripts/merged-tab-budget.json
+
+      # How long an action takes, input to frame: send, tab-complete, picker, tabs, channel switch, whispers, inbox,
+      # card, row menu, scroll, the resize bar's drag. Milliseconds on a shared runner are a reading, not a verdict: a
+      # median past scripts/latency-budget.json (baseline + headroom) is a warning and a table on the job's summary
+      # page, exit 0. The counts that DO gate are the per-push `latency` job in ci.yml.
+      - name: action latency (chromium, twitch + kick)
+        timeout-minutes: 8
+        run: bun scripts/latency-ext.ts --budget scripts/latency-budget.json
+
+      # firefox, on trial: its numbers show on the summary, a red here does not turn the night red until it has run clean for a week
+      - name: action latency (firefox, twitch + kick)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq libnss3-tools
+          bun run build.js firefox --minify --no-test
+          bun scripts/latency-ext.ts --browser firefox --budget scripts/latency-budget.json
 
   contracts:
     runs-on: ubuntu-latest

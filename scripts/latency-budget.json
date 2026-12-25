@@ -1,0 +1,223 @@
+{
+  "note": "ms from input to the frame that shows the result (frames kind: the gap between frames), the median of the recorded runs on a quiet box. nightly only, a drift is a warning, never a release gate. re-record with scripts/latency-baseline.ts",
+  "headroom": 0.5,
+  "floorMs": 15,
+  "baselines": {
+    "chromium.kick.inbox-open": {
+      "p50": 9.2,
+      "p95": 16.8
+    },
+    "chromium.kick.picker-open": {
+      "p50": 6,
+      "p95": 8.4
+    },
+    "chromium.kick.resize-drag": {
+      "p50": 16.7,
+      "p95": 16.7
+    },
+    "chromium.kick.row-menu": {
+      "p50": 12.7,
+      "p95": 14.8
+    },
+    "chromium.kick.scroll": {
+      "p50": 16.7,
+      "p95": 16.7
+    },
+    "chromium.kick.scroll-first": {
+      "p50": 54.2,
+      "p95": 55.8
+    },
+    "chromium.kick.send": {
+      "p50": 13.8,
+      "p95": 21
+    },
+    "chromium.kick.switch-channel": {
+      "p50": 347.3,
+      "p95": 358.5
+    },
+    "chromium.kick.tab-close": {
+      "p50": 48.7,
+      "p95": 53.8
+    },
+    "chromium.kick.tab-open": {
+      "p50": 18.8,
+      "p95": 32.5
+    },
+    "chromium.kick.tab-switch": {
+      "p50": 30,
+      "p95": 49.3
+    },
+    "chromium.kick.user-card": {
+      "p50": 33.2,
+      "p95": 37.4
+    },
+    "chromium.kick.whispers-open": {
+      "p50": 11.5,
+      "p95": 17
+    },
+    "chromium.twitch.inbox-open": {
+      "p50": 14,
+      "p95": 18.8
+    },
+    "chromium.twitch.picker-open": {
+      "p50": 14.7,
+      "p95": 19.2
+    },
+    "chromium.twitch.resize-drag": {
+      "p50": 16.7,
+      "p95": 16.8
+    },
+    "chromium.twitch.row-menu": {
+      "p50": 16.8,
+      "p95": 19.9
+    },
+    "chromium.twitch.scroll": {
+      "p50": 16.7,
+      "p95": 16.7
+    },
+    "chromium.twitch.scroll-first": {
+      "p50": 53.4,
+      "p95": 59.2
+    },
+    "chromium.twitch.send": {
+      "p50": 13.9,
+      "p95": 21.1
+    },
+    "chromium.twitch.switch-channel": {
+      "p50": 320,
+      "p95": 336.9
+    },
+    "chromium.twitch.tab-close": {
+      "p50": 86.4,
+      "p95": 105.5
+    },
+    "chromium.twitch.tab-complete": {
+      "p50": 41.5,
+      "p95": 42.4
+    },
+    "chromium.twitch.tab-open": {
+      "p50": 15.6,
+      "p95": 25.4
+    },
+    "chromium.twitch.tab-switch": {
+      "p50": 31.6,
+      "p95": 45.3
+    },
+    "chromium.twitch.user-card": {
+      "p50": 37.7,
+      "p95": 52.2
+    },
+    "chromium.twitch.whispers-open": {
+      "p50": 15.4,
+      "p95": 23.8
+    },
+    "firefox.kick.inbox-open": {
+      "p50": 14,
+      "p95": 15
+    },
+    "firefox.kick.picker-open": {
+      "p50": 2,
+      "p95": 4
+    },
+    "firefox.kick.resize-drag": {
+      "p50": 17.1,
+      "p95": 17.1
+    },
+    "firefox.kick.row-menu": {
+      "p50": 15,
+      "p95": 16
+    },
+    "firefox.kick.scroll": {
+      "p50": 17.1,
+      "p95": 17.1
+    },
+    "firefox.kick.scroll-first": {
+      "p50": 34,
+      "p95": 34
+    },
+    "firefox.kick.send": {
+      "p50": 11,
+      "p95": 21
+    },
+    "firefox.kick.switch-channel": {
+      "p50": 331,
+      "p95": 336
+    },
+    "firefox.kick.tab-close": {
+      "p50": 49,
+      "p95": 56
+    },
+    "firefox.kick.tab-open": {
+      "p50": 10,
+      "p95": 10
+    },
+    "firefox.kick.tab-switch": {
+      "p50": 23,
+      "p95": 47
+    },
+    "firefox.kick.user-card": {
+      "p50": 9,
+      "p95": 10
+    },
+    "firefox.kick.whispers-open": {
+      "p50": 14,
+      "p95": 16
+    },
+    "firefox.twitch.inbox-open": {
+      "p50": 26,
+      "p95": 43
+    },
+    "firefox.twitch.picker-open": {
+      "p50": 5,
+      "p95": 8
+    },
+    "firefox.twitch.resize-drag": {
+      "p50": 17,
+      "p95": 17.1
+    },
+    "firefox.twitch.row-menu": {
+      "p50": 14,
+      "p95": 21
+    },
+    "firefox.twitch.scroll": {
+      "p50": 17,
+      "p95": 17.1
+    },
+    "firefox.twitch.scroll-first": {
+      "p50": 32,
+      "p95": 35
+    },
+    "firefox.twitch.send": {
+      "p50": 19,
+      "p95": 20
+    },
+    "firefox.twitch.switch-channel": {
+      "p50": 317,
+      "p95": 334
+    },
+    "firefox.twitch.tab-close": {
+      "p50": 76,
+      "p95": 110
+    },
+    "firefox.twitch.tab-complete": {
+      "p50": 34,
+      "p95": 38
+    },
+    "firefox.twitch.tab-open": {
+      "p50": 11,
+      "p95": 18
+    },
+    "firefox.twitch.tab-switch": {
+      "p50": 24,
+      "p95": 30
+    },
+    "firefox.twitch.user-card": {
+      "p50": 18,
+      "p95": 23
+    },
+    "firefox.twitch.whispers-open": {
+      "p50": 13,
+      "p95": 21
+    }
+  }
+}

@@ -247,12 +247,15 @@ function catalogPageIsLast(items, pageSize) {
 
 // The word the catalog search is warmed for when typing pauses: the one under the caret, when Tab would search it
 // and no cycle is already open on it. '' = nothing to warm.
+// the alphabet /api/emote-search takes (the site's server/routes/emote-search.ts): a /command or a link asked on
+// the key was a 400
+const CATALOG_SEARCHABLE = /^[a-z0-9_\-:.]{2,50}$/i
 function acWarmWord() {
   if (acState.active) return ''
   const input = document.getElementById('hs-mc-input')
   if (!input || document.activeElement !== input) return ''
   const word = getCurrentWord(input)
-  return acRemoteEligible(word) ? word : ''
+  return CATALOG_SEARCHABLE.test(word) && acRemoteEligible(word) ? word : ''
 }
 
 /** the pictures the next Tab presses will draw, loading before the press */

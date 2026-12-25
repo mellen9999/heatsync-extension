@@ -1419,6 +1419,7 @@ function highlightMentionsInHtml(html, platform) {
       if (uid) {
         uidAttr = ` data-uid="${escapeHtml(uid)}"`
         if (mcCosmeticsNeedLookup(uid)) queueMcCosmeticsLookup(uid)
+        queuePaintLookup(uid) // the 7TV gate above skips it once 7TV answered; the paint asks on its own
         // HeatSync paint wins over 7TV — same precedence rule as the
         // sender username / reply-context bar.
         const hsPaint = hsPaintRender(uid, `${at}${name}`)
@@ -1467,6 +1468,11 @@ function reconcileMentionNames(root) {
     if (uid && !a.dataset.uid) a.dataset.uid = uid
     if (uid && hasResolvedHsPaint(uid)) {
       applyHsPaintToElement(a, uid)
+      continue
+    }
+    // wearing a paint whose entry left the cache (a busy chat): not cleared, only not known now. Keep it, ask again
+    if (uid && a.className.includes('hsp-') && hsPaintLeftCache(uid)) {
+      queuePaintLookup(uid)
       continue
     }
     if (a.className.includes('hsp-')) clearHsPaintFromElement(a)

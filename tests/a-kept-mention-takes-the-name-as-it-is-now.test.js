@@ -73,6 +73,8 @@ function setup({ colours = new Map(), uids = new Map(), stv = () => '' } = {}) {
     'hasResolvedHsPaint',
     'applyHsPaintToElement',
     'clearHsPaintFromElement',
+    'hsPaintLeftCache',
+    'queuePaintLookup',
     'getMcPaintStyle',
     'sanitizeColor',
     `${sliceFn('reconcileMentionNames')}\nreturn reconcileMentionNames`,
@@ -85,6 +87,8 @@ function setup({ colours = new Map(), uids = new Map(), stv = () => '' } = {}) {
     P.hasResolvedHsPaint,
     P.applyHsPaintToElement,
     P.clearHsPaintFromElement,
+    P.hsPaintLeftCache,
+    () => {},
     stv,
     (c) => c,
   )

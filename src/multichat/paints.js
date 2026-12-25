@@ -582,6 +582,12 @@ function hasResolvedHsPaint(userId) {
   return !!getHsPaintSpec(userId)
 }
 
+/** True when the cache holds nothing for `userId` (evicted past 500 chatters, never answered) — as opposed to
+ * knowing they wear no paint. A name on screen outlives its entry, so absent is not "gone". */
+function hsPaintLeftCache(userId) {
+  return hsPaintsEnabled() && !hsPaintCache.has(userId)
+}
+
 function setHsPaintEntry(userId, spec) {
   // hsResolvedAt shadows hsPaintCache, so it is pruned on the same beat —
   // otherwise it outgrows the LRU it describes over a long session.
@@ -1605,6 +1611,7 @@ export {
   hasResolvedHsPaint,
   hsGuard,
   hsNameColourDecl,
+  hsPaintLeftCache,
   hsPaintRender,
   hsPaintUidOfMsg,
   hsRowNameColour,

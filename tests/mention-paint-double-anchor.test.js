@@ -112,6 +112,7 @@ globalThis.userKey = userKey
 globalThis.mcUserCosmetics = new Map()
 globalThis.mcCosmeticsNeedLookup = (uid) => !globalThis.mcUserCosmetics.has(uid)
 globalThis.queueMcCosmeticsLookup = () => {}
+globalThis.queuePaintLookup = () => {}
 globalThis.getMcPaintStyle = () => null
 // Plus membership (the sub badge) rides the same mention render site but is a
 // separate signal — no active tenure in these double-anchor-bug tests

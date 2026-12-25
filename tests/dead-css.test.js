@@ -87,6 +87,9 @@ function codeCorpus() {
   }
   walk(join(ROOT, 'src'))
   walk(join(ROOT, 'chrome'))
+  // the site's shared modules the bundle carries build classes too (emoteSourceClass: `src-${provider}`)
+  for (const f of readdirSync(join(ROOT, 'shared')).filter((x) => x.endsWith('.ts')))
+    out.push(readFileSync(join(ROOT, 'shared', f), 'utf8'))
   return out.join('\n')
 }
 

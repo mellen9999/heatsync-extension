@@ -14,7 +14,13 @@ import { Window } from 'happy-dom'
 const SRC = readFileSync(new URL('../src/content/youtube-keyboard-guard.js', import.meta.url), 'utf8')
 
 let win
-afterEach(() => win?.close?.())
+// the guard patches happy-dom's shared prototypes (EventTarget, the media pause): put them back,
+// or every later file in the run gets its key listeners wrapped (vi mode's Escape went unheard)
+const undo = []
+afterEach(() => {
+  win?.close?.()
+  for (const f of undo.splice(0).reverse()) f()
+})
 
 /** the page, with a pause() that only counts, then the guard loaded over it */
 let n = 0
@@ -28,6 +34,18 @@ function load() {
   win = new Window({ url: 'https://www.youtube.com/watch?v=abc' })
   const document = win.document
   const pauses = []
+  const EventTargetOfNode = Object.getPrototypeOf(win.Node.prototype).constructor
+  const et = EventTargetOfNode.prototype
+  const { addEventListener, removeEventListener } = et
+  const media = win.HTMLMediaElement.prototype
+  const mediaPause = Object.getOwnPropertyDescriptor(media, 'pause')
+  const videoPause = Object.getOwnPropertyDescriptor(win.HTMLVideoElement.prototype, 'pause')
+  const put = (o, k, d) => (d ? Object.defineProperty(o, k, d) : delete o[k])
+  undo.push(() => {
+    Object.assign(et, { addEventListener, removeEventListener })
+    put(media, 'pause', mediaPause)
+    put(win.HTMLVideoElement.prototype, 'pause', videoPause)
+  })
   win.HTMLMediaElement.prototype.pause = function () {
     pauses.push(this.id)
   }
@@ -38,8 +56,7 @@ function load() {
       return super.observe(target, opts)
     }
   }
-  // the class the document really inherits addEventListener from (happy-dom hands out a copy as win.EventTarget)
-  const EventTargetOfNode = Object.getPrototypeOf(win.Node.prototype).constructor
+  // EventTargetOfNode (above): the class the document really inherits addEventListener from (happy-dom hands out a copy as win.EventTarget)
   new Function('window', 'document', 'EventTarget', 'HTMLMediaElement', 'HTMLVideoElement', 'MutationObserver', SRC)(
     win,
     document,

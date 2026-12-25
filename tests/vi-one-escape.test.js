@@ -44,7 +44,6 @@ function boot() {
 
 describe('vi mode: one Escape reaches normal mode', () => {
   test('with an overlay owning Escape: normal mode, and the overlay hears the same press', () => {
-    // a finished Tab completion is this case: nothing on screen, state still open
     const { input, heard, press, normal } = boot()
     let open = true
     win.__hsEscOwned = () => open
@@ -55,6 +54,55 @@ describe('vi mode: one Escape reaches normal mode', () => {
     expect(normal()).toBe(true)
     expect(heard).toEqual(['Escape'])
     expect(open).toBe(false)
+  })
+
+  // the report: vi on, part of an emote name, Tab completes it, one Escape
+  test('after a Tab completion: one Escape is normal mode and the emote stays', async () => {
+    const { doc, input: plain } = boot()
+    plain.remove()
+    const box = doc.createElement('div')
+    box.id = 'hs-mc-input'
+    box.setAttribute('contenteditable', 'true')
+    box.textContent = 'hi Kap'
+    doc.body.appendChild(box)
+    box.focus()
+    box.dispatchEvent(new win.FocusEvent('focusin', { bubbles: true }))
+
+    // the composer's own predicate, over the state a Tab leaves behind
+    const src = rd('src', 'multichat', 'input.js')
+    const from = src.indexOf('window.__hsEscOwned = () => {')
+    const predicate = src.slice(from, src.indexOf('\n}\n', from) + 3)
+    const closed = { active: false }
+    const ac = { active: false }
+    new Function(
+      'window',
+      'document',
+      'emojiAcState',
+      'mentionAcState',
+      'slashAcState',
+      'acState',
+      'replyState',
+      'quoteState',
+      predicate,
+    )(win, doc, closed, closed, closed, ac, null, null)
+
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        box.textContent = 'hi Kappa '
+        ac.active = true
+      } else if (e.key === 'Escape') ac.active = false
+    })
+    const press = (key) => box.dispatchEvent(new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+
+    press('Tab')
+    expect(win.__hsEscOwned()).toBe(true)
+    press('Escape')
+    expect(box.classList.contains('hs-vi-normal')).toBe(true)
+    expect(ac.active).toBe(false)
+    await new Promise((r) => setTimeout(r)) // the cursor resync after the overlay closed
+    expect(box.classList.contains('hs-vi-normal')).toBe(true)
+    expect(box.textContent).toBe('hi Kappa ')
   })
 
   test('the next key after that Escape is a motion, not text', () => {

@@ -32,13 +32,18 @@ const saved = {}
 const GLOBALS = ['plusTenureMonths', 'subBadgeTier', 'SUB_BADGE_MOVING_FROM', 't', 'CONFIG', 'document']
 let win
 beforeEach(() => {
-  for (const k of GLOBALS) saved[k] = globalThis[k]
+  for (const k of GLOBALS) saved[k] = Object.getOwnPropertyDescriptor(globalThis, k)
   win = new Window({ width: 1000, height: 800 })
   Object.assign(globalThis, { plusTenureMonths, subBadgeTier, SUB_BADGE_MOVING_FROM, t, document: win.document })
   globalThis.CONFIG = { API_URL: 'https://heatsync.org' }
 })
 afterEach(async () => {
-  for (const k of GLOBALS) globalThis[k] = saved[k]
+  // a name that was not there before goes again: one left as undefined is still `in globalThis`, and a later
+  // file's scope proxy reads it instead of its stub (nav-keeps-picked-tab: CONFIG.SELECTORS of undefined)
+  for (const k of GLOBALS) {
+    if (saved[k]) Object.defineProperty(globalThis, k, saved[k])
+    else delete globalThis[k]
+  }
   await win.happyDOM.close()
 })
 

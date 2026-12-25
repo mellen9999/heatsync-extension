@@ -4944,8 +4944,10 @@
       document.body.append(bar)
       // twitch mounts the column late, swaps it on navigation and folds it on its own: a watcher on one
       // node goes stale, so the bar reads the live column's box on a slow tick instead
-      cleanup.setInterval(place, 400)
+      // (a hidden tab measures nothing; it places the bar the moment it is shown again)
+      cleanup.setIntervalIfVisible(place, 400)
       window.addEventListener('resize', place, { signal: btnSignal })
+      document.addEventListener('visibilitychange', () => document.hidden || place(), { signal: btnSignal })
     }
 
     // Initialize

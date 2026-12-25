@@ -48,11 +48,11 @@ function world(settings, { own = false, room = false, blocked = false, search = 
   const recent = new Map()
   const track = new Function(
     'lawPin',
-    'lawFilePlainOf',
+    'lawFilePlain',
     'recentRemoteCompletions',
     'REMOTE_COMPLETION_CAP',
     `${carve('function trackCompletionForAutoAdd(')}\nreturn trackCompletionForAutoAdd`,
-  )(rig.lawPin, rig.lawFilePlainOf, recent, 300)
+  )(rig.lawPin, rig.lawFilePlain, recent, 300)
   const calls = []
   const auto = new Function(
     'recentRemoteCompletions',

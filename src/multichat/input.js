@@ -871,8 +871,7 @@ function trackCompletionForAutoAdd(match) {
   const name = match._synthOverlay ? match.name.slice(0, -1) : match.name
   lawPin(name, match)
   // the season's own picture of a name ships as this line's ref; what a send saves is its plain copy (season-variants.js)
-  if ((match._c?.emote?.season || match.season) && match.remote)
-    return lawFilePlainOf(match, name, recentRemoteCompletions)
+  if ((match._c?.emote?.season || match.season) && match.remote) return lawFilePlain(match, recentRemoteCompletions)
   // a base the catalog alone has, offered as its overlay (`Base0`), is added under the base's word; a held base never is
   if (match._synthOverlay && !match.remote) return
   // The latest pick for a name is the only one that counts: cycling from a

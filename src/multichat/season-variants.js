@@ -115,10 +115,10 @@ function lawWarmRoom(on, where, room) {
  * saved: a plain copy the room, you or the globals hold needs no slot, and one you own is never swapped (no `variant`).
  * No plain copy known = nothing is saved. The normal rules of the add (blocks, signed-out device list) run at the send.
  * @param {{name:string, url:string}} pick the season copy
- * @param {string} name the word it is picked under
  * @param {Map<string, object>} filed trackCompletionForAutoAdd's record of what a send saves
  */
-function lawFilePlainOf(pick, name, filed) {
+function lawFilePlain(pick, filed) {
+  const name = pick.name
   filed.delete(name)
   const same = (m) => m.name === pick.name && m.url !== pick.url && !(m._c?.emote?.season || m.season)
   const held = findEmoteMatches(pick.name, { catalog: acState._catalog || null }).find(same)
@@ -132,8 +132,8 @@ function lawFilePlainOf(pick, name, filed) {
       }
     }
   }
-  if (!plain?.url || !['7tv', 'bttv', 'ffz', 'heatsync'].includes(plain.source)) return
-  filed.set(name, { url: plain.url, source: plain.source, zeroWidth: !!plain.zeroWidth, pickUrl: pick.url })
+  if (plain?.url && ['7tv', 'bttv', 'ffz', 'heatsync'].includes(plain.source))
+    filed.set(name, { url: plain.url, source: plain.source, zeroWidth: !!plain.zeroWidth, pickUrl: pick.url })
 }
 
 /**

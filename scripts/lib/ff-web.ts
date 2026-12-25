@@ -118,7 +118,7 @@ export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
           const rows = hits.map((e) => ({ id: e.id, name: e.name, url: `https://cdn.frankerfacez.com/emote/${e.id}/1`, ...(e.zeroWidth && { zeroWidth: true }) }))
           return json({ results: { '7tv': [], bttv: [], ffz: rows } })
         }
-        if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'plus_12m' } })
+        if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'early_supporter' } })
         if (/\.(png|webp|gif)$/.test(url.pathname)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
         return json({}, 404)
       }

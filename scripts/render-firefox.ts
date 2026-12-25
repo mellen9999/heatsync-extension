@@ -188,7 +188,7 @@ await leg(
       await sleep(300)
     }
     const mark = await until(
-      () => s.main.evaluate(() => (document.querySelector('#hs-mc-messages .hs-mc-user + .hs-badge[data-badge="plus_12m"]') as HTMLElement | null)?.title || ''),
+      () => s.main.evaluate(() => (document.querySelector('#hs-mc-messages .hs-mc-user + .hs-badge[data-badge="early_supporter"]') as HTMLElement | null)?.title || ''),
       15_000,
     )
     check(mark?.includes(' — '), `twitch: the heatsync badge draws after the name ("${mark}")`, 'twitch: no heatsync badge drew on a row from the cosmetics batch', web.requests.filter((r) => /paints|cosmetic/.test(r)))

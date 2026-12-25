@@ -46,7 +46,7 @@ export async function twitchIrcCheck({ dim, full }: { dim: boolean, full: boolea
         status: 200,
         contentType: 'application/json',
         headers: { 'access-control-allow-origin': '*' },
-        body: JSON.stringify({ paints: {}, plus: {}, colors: {}, badges: { '77': 'plus_12m' } }),
+        body: JSON.stringify({ paints: {}, plus: {}, colors: {}, badges: { '77': 'early_supporter' } }),
       }),
     )
     await c.route(PLATFORMS[0].glob, (r: any) =>
@@ -140,7 +140,7 @@ export async function twitchIrcCheck({ dim, full }: { dim: boolean, full: boolea
       say('badged', 77, 'b1', 'first badge line')
       say('plainone', 78, 'b2', 'no badge here')
       await until(p, async () =>
-        (await p.evaluate(() => !!document.querySelector('#hs-mc-messages .hs-mc-user + .hs-badge[data-badge="plus_12m"]'))),
+        (await p.evaluate(() => !!document.querySelector('#hs-mc-messages .hs-mc-user + .hs-badge[data-badge="early_supporter"]'))),
       )
       say('badged', 77, 'b3', 'second badge line')
       await until(p, async () =>
@@ -164,8 +164,8 @@ export async function twitchIrcCheck({ dim, full }: { dim: boolean, full: boolea
         )
       const withBadge = badgeRows.filter((r) => /badge line/.test(r.text))
       const without = badgeRows.filter((r) => /no badge here/.test(r.text))
-      if (withBadge.length !== 2 || withBadge.some((r) => r.marks.join() !== 'plus_12m')) {
-        fail(`both lines from the badged user should show exactly one plus_12m badge: ${JSON.stringify(badgeRows)}`)
+      if (withBadge.length !== 2 || withBadge.some((r) => r.marks.join() !== 'early_supporter')) {
+        fail(`both lines from the badged user should show exactly one early_supporter badge: ${JSON.stringify(badgeRows)}`)
       }
       if (without.length !== 1 || without[0].marks.length) fail(`a chatter with no badge got one: ${JSON.stringify(without)}`)
       const b0 = withBadge[0]

@@ -10,9 +10,10 @@
 const CATALOG_PROVIDERS = ['7tv', 'bttv', 'ffz']
 const CATALOG_ASK_MS = 4000
 const CATALOG_ASKS_MAX = 20
-// Tab's catalog answer is asked for while the word is still being typed, on the key itself: one request on its way
-// at a time, and the word as it stands when that one lands is the next. A wait for typing to pause (250ms) meant a
-// fast typist's Tab found nothing asked yet, and the chip drew the name until the answer and its picture came.
+// Tab's catalog answer is asked for while the word is still being typed, once typing pauses (not on every key),
+// so the first Tab finds it in hand and the next few pictures already loading. Never per key: that sent each word
+// to the search as it was typed, letter by letter, where the promise is the word you pause on or press Tab on.
+const CATALOG_WARM_IDLE_MS = 250
 const CATALOG_PRELOAD_IMAGES = 5 // the next pictures Tab will draw
 const CATALOG_PRELOADED_MAX = 200
 // A shorter word's answer under this many rows is the WHOLE answer (the server's cap is 400 catalog rows / 300
@@ -134,39 +135,29 @@ function catalogPreload(items) {
   }
 }
 
-let catalogWarmBusy = false
-/** the word reader of a key pressed while an ask was on its way: read when that ask lands */
-let catalogWarmNext = null
+let catalogWarmTimer = null
 /**
- * Ask for the catalog's answer for the word being typed, on the key: at once when no ask is on its way, else once
- * the one on its way lands, for the word as it is then (never a queue: a burst of keys is at most one request per
- * answer, and a longer word is often cut from the shorter word's answer with no request at all).
- * @param {() => string} readWord the word under the caret, null/'' = nothing to ask
+ * Ask for the catalog's answer for the word being typed once typing pauses: every key restarts the wait, so a
+ * burst sends nothing, and the word is read when the pause ends (the caller's `readWord`, null/'' = nothing to ask).
+ * @param {() => string} readWord
  */
 function catalogWarm(readWord) {
-  if (catalogWarmBusy) {
-    catalogWarmNext = readWord
-    return
-  }
-  catalogWarmNext = null
-  const word = readWord()
-  if (!word) return
-  catalogWarmBusy = true
-  catalogAsk(word)
-    .then((results) => {
-      if (!results) return
-      const merged = catalogDone.get(word)?.merged
-      const rows = merged?.length ? merged : CATALOG_PROVIDERS.flatMap((p) => results[p] || [])
-      // a shorter word's answer often holds the emote the word typed now lands on: its rows that hold the word as
-      // it is THEN load first, so the longer word's own answer finds its first pictures in hand
-      const now = (catalogWarmNext || readWord)()?.toLowerCase()
-      catalogPreload(now && now !== word ? rows.filter((e) => catalogNameHas(e, now)) : rows)
-    })
-    .catch(() => {})
-    .finally(() => {
-      catalogWarmBusy = false
-      if (catalogWarmNext) catalogWarm(catalogWarmNext)
-    })
+  clearTimeout(catalogWarmTimer)
+  catalogWarmTimer = setTimeout(() => {
+    catalogWarmTimer = null
+    const word = readWord()
+    if (!word) return
+    catalogAsk(word)
+      .then((results) => {
+        if (!results) return
+        const merged = catalogDone.get(word)?.merged
+        const rows = merged?.length ? merged : CATALOG_PROVIDERS.flatMap((p) => results[p] || [])
+        // typing may have gone on while the answer came: its rows that hold the word as it is NOW load first
+        const now = readWord()?.toLowerCase()
+        catalogPreload(now && now !== word ? rows.filter((e) => catalogNameHas(e, now)) : rows)
+      })
+      .catch(() => {})
+  }, CATALOG_WARM_IDLE_MS)
 }
 
 let tabWarmBooked = false

@@ -1,6 +1,6 @@
 /**
- * Tab's catalog answer is asked for while the word is typed, not when Tab lands: on the key, one request on its
- * way at a time, a longer word cut from a shorter word's WHOLE answer instead of asked again, and the
+ * Tab's catalog answer is asked for while the word is typed, not when Tab lands: after a pause (never per key),
+ * one request per word, a longer word cut from a shorter word's WHOLE answer instead of asked again, and the
  * next few pictures loading before the press that draws them. Real code: catalog-search.js and the three
  * mcSearch*Api functions of emotes.js, carved. Stubs: apiFetch (the background), a manual clock, Image.
  */
@@ -108,9 +108,13 @@ beforeEach(() => {
 })
 
 describe('the request starts before Tab', () => {
-  test('typing "bbq" asks the catalog on the key; Tab then finds it in hand with no new request', async () => {
+  test('typing "bbq" and pausing asks the catalog once; Tab then finds it in hand with no new request', async () => {
     rig.catalogWarm(() => 'bbq')
-    expect(asks).toEqual(['/api/emote-search?q=bbq&p=7tv,bttv,ffz']) // no wait for typing to pause
+    expect(asks).toHaveLength(0) // not on the key itself
+    tick(249)
+    expect(asks).toHaveLength(0)
+    tick(1)
+    expect(asks).toEqual(['/api/emote-search?q=bbq&p=7tv,bttv,ffz'])
     await settle()
     // Tab: the three provider reads of the cycle answer from the held ask
     const [s, b, f] = await Promise.all([
@@ -122,45 +126,27 @@ describe('the request starts before Tab', () => {
     expect(s.length + b.length + f.length).toBe(7)
   })
 
-  test('keys pressed while an ask is on its way send nothing more until it lands, then the word as it is then, once', async () => {
-    let land
-    server = () => new Promise((r) => (land = () => r(answer(['bbqSauce']))))
+  test('a burst of keys sends nothing until it stops, and asks for the word as it is THEN', async () => {
     let word = 'bb'
     rig.catalogWarm(() => word)
+    tick(150)
     word = 'bbq'
-    rig.catalogWarm(() => word)
-    word = 'bbqs'
-    rig.catalogWarm(() => word)
-    expect(asks).toEqual(['/api/emote-search?q=bb&p=7tv,bttv,ffz'])
-    server = () => answer(['bbqSauce'])
-    land()
-    await settle()
-    await settle()
-    // "bb"'s one-row answer is whole, so "bbqs" is cut from it: no second request at all
-    expect(asks).toHaveLength(1)
-    word = 'zz'
-    rig.catalogWarm(() => word)
-    expect(asks).toEqual(['/api/emote-search?q=bb&p=7tv,bttv,ffz', '/api/emote-search?q=zz&p=7tv,bttv,ffz'])
+    rig.catalogWarm(() => word) // the next key restarts the wait
+    tick(150)
+    expect(asks).toHaveLength(0)
+    tick(100)
+    expect(asks).toEqual(['/api/emote-search?q=bbq&p=7tv,bttv,ffz'])
   })
 
-  test("when a shorter word's answer lands, its rows that hold the word typed since load first", async () => {
-    let land
-    server = () =>
-      new Promise(
-        (r) =>
-          (land = () =>
-            r({
-              ...answer(['bbqA', 'bbqSauce', 'bbqSauce2', 'bbPls']),
-              data: { ...answer(['bbqA', 'bbqSauce', 'bbqSauce2', 'bbPls']).data, partial: true },
-            })),
-      )
+  test('typing that went on while the answer came: its rows that hold the word as it is now load first', async () => {
     let word = 'bb'
+    server = () => ({
+      ...answer(['bbqA', 'bbqSauce', 'bbqSauce2', 'bbPls']),
+      data: { ...answer(['bbqA', 'bbqSauce', 'bbqSauce2', 'bbPls']).data, partial: true },
+    })
     rig.catalogWarm(() => word)
-    word = 'bbqs'
-    rig.catalogWarm(() => word)
-    server = () => new Promise(() => {}) // the longer word's own ask stays on its way
-    land()
-    await settle()
+    tick(250)
+    word = 'bbqs' // a key after the pause, before the answer
     await settle()
     expect(images).toEqual(['https://cdn.example/bttv/bbqSauce.webp', 'https://cdn.example/ffz/bbqSauce2.webp'])
   })
@@ -216,6 +202,7 @@ describe('a longer word is cut from a shorter whole answer', () => {
 describe('the next pictures load before the press', () => {
   test('the first five clean pictures start loading when the answer lands, each url once', async () => {
     rig.catalogWarm(() => 'bbq')
+    tick(250)
     await settle()
     expect(images).toHaveLength(5)
     expect(images[0]).toBe('https://cdn.example/7tv/bbqSauce.webp')

@@ -57,8 +57,8 @@ export function haveCertTools() {
 }
 
 /** Start the server and make a profile dir that trusts it. `prefs` go to launchFirefox, `profile` is its kept profile. */
-/** `imageDelayMs`: every picture host answers that much later (a slow cdn) */
-export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
+/** `imageDelayMs`: every picture host answers that much later (a slow cdn); `history`: the backlog a room sends on join; `roomEmotes`: the list a twitch room's emote route answers; `pageExtra`: html added to every fixture page */
+export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: string) => string[]; roomEmotes?: unknown[]; pageExtra?: string } = {}) {
   const dir = mkTmp('hs-ext-ffweb-')
   const profile = join(dir, 'profile')
   execFileSync('mkdir', [profile])
@@ -118,6 +118,8 @@ export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
           const rows = hits.map((e) => ({ id: e.id, name: e.name, url: `https://cdn.frankerfacez.com/emote/${e.id}/1`, ...(e.zeroWidth && { zeroWidth: true }) }))
           return json({ results: { '7tv': [], bttv: [], ffz: rows } })
         }
+        // a room's own emote list, when the run gave one (the latency bench's catalog)
+        if (opts.roomEmotes && /^\/api\/emotes\/twitch\/channel\/[^/]+$/.test(url.pathname)) return json({ emotes: opts.roomEmotes })
         if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'early_supporter' } })
         if (/\.(png|webp|gif)$/.test(url.pathname)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
         return json({}, 404)
@@ -136,7 +138,7 @@ export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
           return new Response('<!doctype html><title>prime</title>', { headers: h })
         }
         if (url.pathname.startsWith('/api/')) return json({}, 404)
-        return new Response(fixtureHtml(page.body), { headers: { 'content-type': 'text/html' } })
+        return new Response(fixtureHtml(page.body + (opts.pageExtra ?? '')), { headers: { 'content-type': 'text/html' } })
       }
       return json({}, 404)
     },
@@ -154,7 +156,7 @@ export function startFixtureWeb(opts: { imageDelayMs?: number } = {}) {
         for (const line of String(msg).split('\r\n')) {
           if (!line) continue
           frames.push(line)
-          ircRespond(line, ws, irc, () => ++echoes)
+          ircRespond(line, ws, irc, () => ++echoes, opts.history)
         }
       },
     },

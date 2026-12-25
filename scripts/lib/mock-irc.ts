@@ -7,11 +7,14 @@ import { mkTmp } from './tmp'
  * What the mock twitch says back to one client line: the handshake, the join, and the echo of your own PRIVMSG to
  * every socket (that echo is what puts a sent line on screen). Shared by startMockIrc and the firefox rig's web mock.
  */
-export function ircRespond(line: string, ws: any, sockets: Iterable<any>, nextEcho: () => number) {
+export function ircRespond(line: string, ws: any, sockets: Iterable<any>, nextEcho: () => number, history?: (chan: string) => string[]) {
   if (line.startsWith('NICK')) {
     ws.send(`:tmi.twitch.tv 001 ${line.slice(5).trim() || 'probeuser'} :Welcome, GLOBALUSERSTATE\r\n`)
   } else if (line.startsWith('JOIN')) {
-    ws.send(`:probeuser!p@p.tmi.twitch.tv JOIN ${line.slice(5).trim()}\r\n`)
+    const chan = line.slice(5).trim()
+    ws.send(`:probeuser!p@p.tmi.twitch.tv JOIN ${chan}\r\n`)
+    // the room's backlog, sent to the socket that just joined: a full pane the moment a tab opens
+    for (const raw of history?.(chan) ?? []) ws.send(raw)
   } else if (line.startsWith('PRIVMSG')) {
     // Twitch echoes your own PRIVMSG back; that echo is what renders it.
     const m = line.match(/^PRIVMSG (#\S+) :(.*)$/)
@@ -43,7 +46,7 @@ export function ircRespond(line: string, ws: any, sockets: Iterable<any>, nextEc
  * and the caller has to say out loud what is going unverified rather than
  * quietly passing.
  */
-export function startMockIrc(): {
+export function startMockIrc(opts: { history?: (chan: string) => string[] } = {}): {
   port: number
   frames: string[]
   push: (raw: string) => void
@@ -84,7 +87,7 @@ export function startMockIrc(): {
         for (const line of String(msg).split('\r\n')) {
           if (!line) continue
           frames.push(line)
-          ircRespond(line, ws, sockets, () => ++echoes)
+          ircRespond(line, ws, sockets, () => ++echoes, opts.history)
         }
       },
     },

@@ -20,10 +20,10 @@
  * and the composer are one code path for twitch, kick and youtube, so one platform
  * measures all three; only how rows ARRIVE differs.
  */
-import { execFileSync } from 'node:child_process'
-import { readFileSync, rmSync } from 'node:fs'
-import { join } from 'node:path'
+import { rmSync } from 'node:fs'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
+import { ircRow } from './lib/irc-rows'
+import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
 
 assertBuilt()
@@ -38,53 +38,8 @@ const pct = (v: number[], q: number) => {
 }
 const f = (n: number) => n.toFixed(1).padStart(7)
 
-function startMockIrc() {
-  const certDir = mkTmp('hs-ext-irc-cert-')
-  execFileSync(
-    'openssl',
-    ['req', '-x509', '-newkey', 'rsa:2048', '-keyout', join(certDir, 'key.pem'), '-out', join(certDir, 'cert.pem'), '-days', '1', '-nodes', '-subj', '/CN=irc-ws.chat.twitch.tv'],
-    { stdio: 'ignore' },
-  )
-  const sockets = new Set<any>()
-  const server = Bun.serve({
-    port: 0,
-    tls: { key: readFileSync(join(certDir, 'key.pem')), cert: readFileSync(join(certDir, 'cert.pem')) },
-    fetch(req: Request, srv: any) {
-      if (srv.upgrade(req)) return undefined as any
-      return new Response('no', { status: 400 })
-    },
-    websocket: {
-      open(ws: any) { sockets.add(ws) },
-      close(ws: any) { sockets.delete(ws) },
-      message(ws: any, msg: any) {
-        for (const line of String(msg).split('\r\n')) {
-          if (line.startsWith('NICK')) ws.send(`:tmi.twitch.tv 001 ${line.slice(5).trim() || 'probeuser'} :Welcome, GLOBUSERSTATE\r\n`)
-          else if (line.startsWith('JOIN')) {
-            ws.send(`:probeuser!p@p.tmi.twitch.tv JOIN ${line.slice(5).trim()}\r\n`)
-            // history for the channel just joined: a full pane the moment it opens
-            const chan = line.slice(5).trim()
-            for (let i = 0; i < ROWS; i++) ws.send(row(chan, i))
-          } else if (line.startsWith('PRIVMSG')) {
-            const m = line.match(/^PRIVMSG (#\S+) :(.*)$/)
-            if (m) for (const c of sockets) c.send(`@display-name=probeuser;color=#FF8700;user-id=1;id=echo-${Date.now()} :probeuser!p@p.tmi.twitch.tv PRIVMSG ${m[1]} :${m[2]}\r\n`)
-          }
-        }
-      },
-    },
-  })
-  return { port: server.port, stop() { server.stop(true); rmSync(certDir, { recursive: true, force: true }) } }
-}
-
-const WORDS = ['hello', 'chat', 'this', 'is', 'fine', 'lol', 'nice', 'play', 'gg', 'pog', 'wow', 'true']
-/** One PRIVMSG with a colour, a badge, a twitch-native emote on every third row and an @mention on every seventh. */
-function row(chan: string, i: number) {
-  const user = `viewer${i % 120}`
-  const body = `${WORDS[i % 12]} ${WORDS[(i * 7) % 12]} Kappa ${i % 7 === 0 ? `@viewer${(i + 1) % 120} ` : ''}${WORDS[(i * 5) % 12]}`
-  const emotes = i % 3 === 0 ? `emotes=25:${WORDS[i % 12].length + 1 + WORDS[(i * 7) % 12].length + 1}-${WORDS[i % 12].length + 1 + WORDS[(i * 7) % 12].length + 5};` : ''
-  return `@badge-info=;badges=subscriber/12;${emotes}display-name=${user};color=#${((i * 2654435) & 0xffffff).toString(16).padStart(6, '0')};user-id=${1000 + (i % 120)};id=msg-${chan}-${i};tmi-sent-ts=${Date.now() - (ROWS - i) * 1000} :${user}!${user}@${user}.tmi.twitch.tv PRIVMSG ${chan} :${body}\r\n`
-}
-
-const irc = startMockIrc()
+const irc = startMockIrc({ history: (chan) => Array.from({ length: ROWS }, (_, i) => ircRow(chan, i, ROWS)) })
+if (!irc) throw new Error('openssl is needed for the mock irc server\'s certificate')
 const prof = mkTmp('hs-ext-interaction-')
 const ctx = await launchWithExtension(prof, [
   '--window-size=1500,900',

@@ -119,10 +119,17 @@ try {
     const s = await look()
     judge(s)
     seen.push(`${s?.name}:${s?.painted ? 'pic' : s?.pending ? 'name' : 'EMPTY'}`)
-    if (!s || s.broken || s.width <= 8 || !(s.painted || (s.pending && s.stand)) || !s.src.includes('cdn.7tv.app')) allHeld = false
+    // inside picture-ready.js STAND_IN_AFTER_MS a step holds an emote square (no name yet: a picture a moment away
+    // never flashes its name); past it, the name is drawn on a card
+    if (!s || s.broken || s.width <= 8 || !(s.painted || (s.pending && (s.stand || s.width >= 20))) || !s.src.includes('cdn.7tv.app')) allHeld = false
     if (process.env.HS_SHOTS && i === 0) await p.locator('#hs-mc-input').screenshot({ path: `${process.env.HS_SHOTS}/tab-slow-waiting.png` })
   }
-  const last = (await look())?.name
+  // past the wait, the step still waiting on its picture shows its name on a card
+  await p.waitForTimeout(220)
+  const waited = await look()
+  seen.push(`${waited?.name}:${waited?.painted ? 'pic' : waited?.pending ? (waited?.stand ? 'name' : 'square') : 'EMPTY'}`)
+  if (!waited || !(waited.painted || (waited.pending && waited.stand))) allHeld = false
+  const last = waited?.name
   check(allHeld, `panel: every Tab onto a slow picture shows a name or a picture, never a zero-width gap or a broken box (${seen.join(' | ')})`)
   check(seen.some((x) => x.endsWith(':name')), `panel: a name stood in at least once (${seen.join(' | ')})`)
   check(new Set(seen.map((x) => x.split(':')[0])).size === 7, `panel: seven Tabs were seven different steps on the one chip (${seen.join(' | ')})`)

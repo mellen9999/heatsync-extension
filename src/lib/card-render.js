@@ -118,7 +118,7 @@ function relRow(esc, fmtTime, entry) {
  *   badge mark (utils/badge-token.js), '' for an id it does not know. Absent =
  *   no badge drawn.
  * @param {(sinceIso: string) => string} [opts.renderPlusBadge] host's own
- *   plus-badge markup — falls back to a bare glyph
+ *   sub badge markup (the heatsync logo) — absent = no badge drawn
  * @param {(hex: string) => string} [opts.paintColor] host's dark-color-boost
  *   (fixDarkColors+safeColor) — stamped as `data-color` on the name element,
  *   never as `style=`. The host applies it via CSSOM at mount
@@ -373,10 +373,9 @@ function renderProfile(
   // it has a value (often resolved asynchronously, after a banner fetch).
   const accentAttr = ` data-accent="${esc(model.accent || '')}"`
 
-  const plusBadge = model.plusSince
-    ? (renderPlusBadge ? unlink(renderPlusBadge(model.plusSince)) : `<span class="hs-card-plus" title="plus">+</span>`)
-    : ''
-  const badge = model.badge && renderBadge ? unlink(renderBadge(model.badge)) : ''
+  // a sub's badge is their one mark, drawn before the name: it replaces a picked badge
+  const plusBadge = model.plusSince && renderPlusBadge ? unlink(renderPlusBadge(model.plusSince)) : ''
+  const badge = model.badge && renderBadge && !(model.plusSince && renderPlusBadge) ? unlink(renderBadge(model.badge)) : ''
   const flair = model.flair
     ? `<img class="hs-card-flair" src="${esc(model.flair.badgeUrl)}" alt="${esc(model.flair.broadcasterLogin)} sub" title="${esc(model.flair.broadcasterLogin)} sub" width="16" height="16">`
     : ''
@@ -394,8 +393,8 @@ function renderProfile(
   const identityRow = `
     <div class="hs-card-identity">
       <img class="hs-card-avatar" src="${esc(model.avatarUrl)}" alt="${esc(model.displayName)}" data-imgerr-src="/anon.webp">
-      <strong class="hs-card-name" data-color="${esc(nameColor)}"${paintAttrs}>${esc(model.displayName)}</strong>
-      ${pronouns}${plusBadge}${badge}${flair}${ember}
+      ${plusBadge}<strong class="hs-card-name" data-color="${esc(nameColor)}"${paintAttrs}>${esc(model.displayName)}</strong>
+      ${pronouns}${badge}${flair}${ember}
     </div>`
 
   // Host-only chat-badge chip row (native + 7TV/BTTV/FFZ/Chatterino) — see

@@ -9,16 +9,14 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
-import { plusTenureMonths } from '../src/lib/plus-tenure.js'
 import {
-  buildSubBadge,
+  plusTenureMonths,
+  plusTenureTitle,
   SUB_BADGE_MOVING_FROM,
   SUB_BADGE_TIERS,
-  subBadgeHtml,
   subBadgeTier,
-  subBadgeTitle,
-  subBadgeUrl,
-} from '../src/lib/sub-badge.js'
+} from '../src/lib/plus-tenure.js'
+import { buildSubBadge, subBadgeHtml, subBadgeTitle, subBadgeUrl } from '../src/lib/sub-badge.js'
 import { t } from './en-t.js'
 
 const ROOT = join(import.meta.dir, '..')
@@ -28,10 +26,12 @@ const since = (months) => new Date(Date.now() - months * MONTH_MS - 60000).toISO
 const ART = 'https://heatsync.org/assets/badges/sub'
 
 const saved = {}
-const GLOBALS = ['plusTenureMonths', 't', 'CONFIG', 'document']
+const GLOBALS = ['plusTenureMonths', 'subBadgeTier', 'SUB_BADGE_MOVING_FROM', 't', 'CONFIG', 'document']
 beforeEach(() => {
   for (const k of GLOBALS) saved[k] = globalThis[k]
   globalThis.plusTenureMonths = plusTenureMonths
+  globalThis.subBadgeTier = subBadgeTier
+  globalThis.SUB_BADGE_MOVING_FROM = SUB_BADGE_MOVING_FROM
   globalThis.t = t
   globalThis.CONFIG = { API_URL: 'https://heatsync.org' }
   globalThis.document = new Window().document
@@ -168,6 +168,8 @@ describe('the badge for an active member', () => {
       [undefined, 'heatsync plus member'],
     ]
     for (const [m, words] of rows) expect(subBadgeTitle(m), `${m}`).toBe(words)
+    // and never a second set of words: the site's file (plusTenureTitle) says the same for every month
+    for (let m = 0; m <= 130; m++) expect(subBadgeTitle(m), `${m}`).toBe(plusTenureTitle(m))
   })
 
   test("months are the site's plusTenureMonths, not a count of ours", () => {

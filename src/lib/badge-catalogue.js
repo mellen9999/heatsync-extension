@@ -26,7 +26,7 @@
  */
 
 /** Bump when an entry is added or its rule changes. */
-export const BADGE_CATALOGUE_VERSION = 2
+export const BADGE_CATALOGUE_VERSION = 3
 
 /**
  * Accounts created before this instant are "early supporters". Taken from the
@@ -41,16 +41,11 @@ export const EARLY_SUPPORTER_CUTOFF = '2026-07-01T00:00:00.000Z'
 export const BADGE_CHOICE_NONE = 'none'
 
 /**
- * rank: which badge shows when the user has not picked one (higher wins).
- * months: plus tenure needed, for the plus_* family.
+ * rank: best first. Plus is not in this list: a plus member wears the sub badge
+ * (utils/plus-tenure.js), which replaces any pick.
  */
 export const BADGES = Object.freeze([
   { id: 'staff', glyph: '■', color: '#ffffff', rank: 100 },
-  { id: 'plus_24m', glyph: '★', color: '#ff00ff', rank: 90, months: 24 },
-  { id: 'plus_12m', glyph: '★', color: '#ffff00', rank: 80, months: 12 },
-  { id: 'plus_6m', glyph: '◆', color: '#00ff00', rank: 70, months: 6 },
-  { id: 'plus_3m', glyph: '◆', color: '#00ffff', rank: 60, months: 3 },
-  { id: 'plus_1m', glyph: '◇', color: '#00ffff', rank: 50, months: 1 },
   { id: 'ember', glyph: '▲', color: '#ff0000', rank: 25 },
   { id: 'early_supporter', glyph: '●', color: '#8888ff', rank: 20 },
 ])
@@ -65,14 +60,8 @@ export function badgeById(id) {
 /**
  * Every badge a user has earned, best first (BADGES is already in rank order).
  *
- * Plus tenure counts only while Plus is active: tenure is public only while
- * entitled everywhere else (profile, the `plus` map in /api/paints), and a
- * badge must not advertise a membership that ended.
- *
  * @param {{
  *   createdAt?: Date|string|null,
- *   plusActive?: boolean,
- *   plusMonths?: number,
  *   hasEmber?: boolean,
  *   isStaff?: boolean,
  * }} facts
@@ -89,8 +78,6 @@ export function earnedBadgeIds(facts) {
     } else if (b.id === 'early_supporter') {
       const t = f.createdAt instanceof Date ? f.createdAt.getTime() : Date.parse(f.createdAt ?? '')
       if (Number.isFinite(t) && t < Date.parse(EARLY_SUPPORTER_CUTOFF)) earned.push(b.id)
-    } else if (b.months && f.plusActive && (Number(f.plusMonths) || 0) >= b.months) {
-      earned.push(b.id)
     }
   }
   return earned
@@ -98,10 +85,11 @@ export function earnedBadgeIds(facts) {
 
 /**
  * The one badge a user shows: only what they picked, and only while they still
- * have it. Nothing is shown automatically — the 🔥 already says "heatsync user",
- * a picked badge takes its place, and two marks on one name is one too many.
- * null/undefined/'none' = nothing; a pick they no longer qualify for (Plus
- * lapsed) = nothing, never a badge they did not choose.
+ * have it. Nothing is shown automatically, and a plus member's sub badge
+ * replaces any pick (two marks on one name is one too many).
+ * null/undefined/'none' = nothing; a pick they no longer qualify for (or an
+ * id this build no longer lists, like the old plus_* ones) = nothing, never a
+ * badge they did not choose.
  *
  * @param {string[]} earned from earnedBadgeIds()
  * @param {string|null|undefined} choice

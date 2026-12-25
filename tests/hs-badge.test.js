@@ -83,8 +83,8 @@ beforeEach(() => {
 
 describe('cache', () => {
   test('keeps a plain id, treats anything else as none', () => {
-    setHsBadgeEntry('u1', 'plus_3m')
-    expect(getHsBadgeId('u1')).toBe('plus_3m')
+    setHsBadgeEntry('u1', 'early_supporter')
+    expect(getHsBadgeId('u1')).toBe('early_supporter')
     for (const bad of ['<img onerror=x>', 'X'.repeat(40), '', 5, null, undefined, { a: 1 }]) {
       setHsBadgeEntry('u2', bad)
       expect(getHsBadgeId('u2'), String(bad)).toBeNull()
@@ -137,8 +137,8 @@ describe('placement', () => {
     placeHsBadgeToken(name, 'ember')
     placeHsBadgeToken(name, 'ember')
     expect(chain(name)).toEqual(['hs-mc-user', 'hs-badge:ember'])
-    placeHsBadgeToken(name, 'plus_6m')
-    expect(chain(name)).toEqual(['hs-mc-user', 'hs-badge:plus_6m'])
+    placeHsBadgeToken(name, 'staff')
+    expect(chain(name)).toEqual(['hs-mc-user', 'hs-badge:staff'])
     placeHsBadgeToken(name, null)
     expect(chain(name)).toEqual(['hs-mc-user'])
   })

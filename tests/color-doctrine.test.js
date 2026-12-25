@@ -377,7 +377,7 @@ describe('colour doctrine — 8 colours', () => {
   const PALETTE_LITERALS = new Map([
     ['src/multichat/styles/20-card.css', [45, SITE_OWNED]],
     ['src/multichat/styles/21-brand-rows.css', [6, SITE_OWNED]],
-    ['src/lib/badge-catalogue.js', [8, 'the site badge catalogue, byte-synced: badge colours are data on both sides']],
+    ['src/lib/badge-catalogue.js', [3, 'the site badge catalogue, byte-synced: badge colours are data on both sides']],
     [
       'src/lib/palette.js',
       [4, 'HS_PLAT_COLORS: platform marks and the name-colour default, plain data read by JS colour code'],

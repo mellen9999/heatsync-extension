@@ -1243,10 +1243,9 @@ function readMultichatModules() {
     }
   }
 
-  // Plus-tenure token helpers (src/lib/plus-tenure.js) — same reasoning as
-  // paint-spec.js above: only the multichat overlay renders the token, and
-  // paints.js (below, in the modules loop) calls buildPlusTenureToken /
-  // renderPlusTenureToken, so this must land in the bundle before it.
+  // Plus-tenure rules (src/lib/plus-tenure.js, the site's file) — same reasoning as
+  // paint-spec.js above: the months, the badge's steps and the English words; the
+  // sub badge below and every surface that draws it read them, so this lands before.
   const plusTenurePath = join(SRC_DIR, 'lib', 'plus-tenure.js')
   if (existsSync(plusTenurePath)) {
     combined += `\n// --- lib/plus-tenure.js ---\n${stripExports(readFileSync(plusTenurePath, 'utf8'))}\n`

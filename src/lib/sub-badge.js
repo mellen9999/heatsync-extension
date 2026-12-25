@@ -3,7 +3,7 @@
  * (the flame inside the globe) whose colours and motion are the step they have reached, new through ten years.
  *
  * Who wears it, and the months, are not decided here: `since` is `plus_since`, present only while the member is
- * entitled, and months come from plusTenureMonths (lib/plus-tenure.js, the site's file). This file only draws.
+ * entitled, and months come from plusTenureMonths (lib/plus-tenure.js, the site's file), the step from its subBadgeTier. This file only draws.
  *
  * The art is the site's, on its own host (heatsync.org/assets/badges/sub/), never bundled: one png pair per step
  * (18px and 36px for hi-dpi), and for the steps from SUB_BADGE_MOVING_FROM months a webp pair that moves. Each tile
@@ -12,23 +12,10 @@
  * choice follows the system setting with no script. Built with DOM setters; the overlay's row markup is the same
  * element's outerHTML, so there is one drawing and one set of words.
  *
- * Needs, in scope: plusTenureMonths (lib/plus-tenure.js), t and CONFIG (browser-api.js, config.js).
+ * Needs, in scope: plusTenureMonths, subBadgeTier, SUB_BADGE_MOVING_FROM (lib/plus-tenure.js, the site's rules file: the steps and the English words live only there), t and CONFIG (browser-api.js, config.js).
  *
  * @module lib/sub-badge
  */
-
-/** The steps, in months: new, then 1 2 3 6 9 months, years 1 1.5 2 3 4 5 6 7 8 9 10 (the ultimate, the last). The site holds the same table. */
-export const SUB_BADGE_TIERS = [0, 1, 2, 3, 6, 9, 12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120]
-/** From this many months the step's art moves. */
-export const SUB_BADGE_MOVING_FROM = 60
-
-/** The step a member has reached: the largest in SUB_BADGE_TIERS that their months cover (0 for anything that is not a number of months). */
-export function subBadgeTier(months) {
-  const m = Math.max(0, Math.floor(Number(months) || 0))
-  let t = 0
-  for (const s of SUB_BADGE_TIERS) if (m >= s) t = s
-  return t
-}
 
 /** Hover words, the site's own: "heatsync plus member" under a month, "7 months on heatsync plus", "1 year 3mo on heatsync plus", in the viewer's language. */
 export function subBadgeTitle(months) {

@@ -236,7 +236,7 @@
   position: relative;
   z-index: 1;
 }
-.hs-card-top.hs-card-has-hero :is(.hs-card-name, .hs-card-pronouns, .hs-card-plus, .hs-card-sheet-row, .hs-card-badges, .hs-card-bio) {
+.hs-card-top.hs-card-has-hero :is(.hs-sub-badge, .hs-card-name, .hs-card-pronouns, .hs-card-sheet-row, .hs-card-badges, .hs-card-bio) {
   background: #000000;
 }
 
@@ -292,8 +292,7 @@
 }
 /* a #tag is magenta on every surface — its card title too */
 .hs-card-tag .hs-card-name { color: var(--hs-card-magenta); }
-.hs-card-pronouns,
-.hs-card-plus {
+.hs-card-pronouns {
   font-size: 15px;
   color: var(--hs-card-dim);
 }
@@ -852,9 +851,9 @@ html.hs-card-scroll-lock body {
     background-image: none !important;
 }
 .hs-card[data-clickable="true"] .hs-card-body:hover .hs-card-hero,
-.hs-card[data-clickable="true"] .hs-card-body:hover .hs-card-top.hs-card-has-hero :is(.hs-card-name, .hs-card-pronouns, .hs-card-plus, .hs-card-sheet-row, .hs-card-badges, .hs-card-bio),
+.hs-card[data-clickable="true"] .hs-card-body:hover .hs-card-top.hs-card-has-hero :is(.hs-sub-badge, .hs-card-name, .hs-card-pronouns, .hs-card-sheet-row, .hs-card-badges, .hs-card-bio),
 .hs-card[data-clickable="true"]:active .hs-card-body .hs-card-hero,
-.hs-card[data-clickable="true"]:active .hs-card-body .hs-card-top.hs-card-has-hero :is(.hs-card-name, .hs-card-pronouns, .hs-card-plus, .hs-card-sheet-row, .hs-card-badges, .hs-card-bio) {
+.hs-card[data-clickable="true"]:active .hs-card-body .hs-card-top.hs-card-has-hero :is(.hs-sub-badge, .hs-card-name, .hs-card-pronouns, .hs-card-sheet-row, .hs-card-badges, .hs-card-bio) {
     background: #ffffff;
 }
 .hs-card[data-clickable="true"] .hs-card-body:hover .hs-card-top.hs-card-has-hero *:not(.hs-card-ember):not([class*="hsp-"]) {

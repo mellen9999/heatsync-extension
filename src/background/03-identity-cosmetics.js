@@ -241,7 +241,9 @@ async function fetchBTTVChannelEmotes(channelName, channelId = null, platform = 
         return []
       }
       subscribeBTTVChannel(chKey('youtube', channelName), `youtube:${channelId}`)
-      const ytResponse = await fetchWithTimeout(`https://api.betterttv.net/3/cached/users/youtube/${channelId}`)
+      const ytUrl = `https://api.betterttv.net/3/cached/users/youtube/${channelId}`
+      const { resp: ytResponse, same: ytSame } = await fetchEmoteListConditional(ytUrl)
+      if (ytSame) return ytSame
       if (ytResponse.status === 404) {
         ytResponse.body?.cancel()
         return [] // genuine: user has no BTTV
@@ -252,7 +254,7 @@ async function fetchBTTVChannelEmotes(channelName, channelId = null, platform = 
       }
       const ytData = await ytResponse.json()
       const ytEmotes = [...(ytData.channelEmotes || []), ...(ytData.sharedEmotes || [])]
-      return sanitizeEmoteList(
+      const ytList = sanitizeEmoteList(
         ytEmotes.map((e) => ({
           name: e.code,
           url: `https://cdn.betterttv.net/emote/${e.id}/1x.webp`,
@@ -262,6 +264,8 @@ async function fetchBTTVChannelEmotes(channelName, channelId = null, platform = 
           hash: e.id,
         })),
       )
+      holdEmoteList(ytUrl, ytResponse, ytList)
+      return ytList
     }
     // BTTV API requires numeric Twitch user ID, not username
     let twitchId = channelId
@@ -273,7 +277,9 @@ async function fetchBTTVChannelEmotes(channelName, channelId = null, platform = 
       }
     }
     subscribeBTTVChannel(chKey('twitch', channelName), `twitch:${twitchId}`)
-    const userResponse = await fetchWithTimeout(`https://api.betterttv.net/3/cached/users/twitch/${twitchId}`)
+    const userUrl = `https://api.betterttv.net/3/cached/users/twitch/${twitchId}`
+    const { resp: userResponse, same: userSame } = await fetchEmoteListConditional(userUrl)
+    if (userSame) return userSame
     if (userResponse.status === 404) {
       userResponse.body?.cancel()
       return []
@@ -286,7 +292,7 @@ async function fetchBTTVChannelEmotes(channelName, channelId = null, platform = 
     const userData = await userResponse.json()
     const emotes = [...(userData.channelEmotes || []), ...(userData.sharedEmotes || [])]
 
-    return sanitizeEmoteList(
+    const list = sanitizeEmoteList(
       emotes.map((e) => ({
         name: e.code,
         url: `https://cdn.betterttv.net/emote/${e.id}/1x.webp`,
@@ -296,6 +302,8 @@ async function fetchBTTVChannelEmotes(channelName, channelId = null, platform = 
         os: bttvOversize(e),
       })),
     )
+    holdEmoteList(userUrl, userResponse, list)
+    return list
   } catch (error) {
     log(' BTTV channel emotes error for:', channelName, error?.message)
     return null // transient: network/timeout
@@ -311,6 +319,27 @@ const ffzRoom404At = new Map() // room key (lowercase) → ms timestamp of the 4
 const FFZ_ROOM_404_TTL = 30 * 60 * 1000 // matches CHANNEL_EMOTES_TTL — new FFZ rooms are rare
 const FFZ_ROOM_404_MAX = 500
 
+// The last parsed list of each BTTV / FFZ channel url with the ETag it came with, held in memory only (a stored ETag
+// is no use after a restart: a 304 needs the list it stands for, and a key per channel would only grow). The 60s poll
+// sends the ETag back, so an unchanged set costs headers and no body, no parse. A provider that sends no ETag is never held,
+// and every fetch of it is the plain full one, as before.
+const emoteListHeld = new Map() // url -> { etag, list }
+const EMOTE_LIST_HELD_MAX = 128
+async function fetchEmoteListConditional(url) {
+  const held = emoteListHeld.get(url)
+  const resp = await fetchWithTimeout(url, held ? { headers: { 'If-None-Match': held.etag } } : {})
+  if (held && resp.status !== 304 && !resp.ok) emoteListHeld.delete(url) // gone or failing: nothing held stands for it
+  // a 304 is answered only to the validator sent with this url, so the held list is the one it means
+  return { resp, same: resp.status === 304 && held ? held.list.slice() : null }
+}
+function holdEmoteList(url, resp, list) {
+  const etag = resp.headers?.get?.('etag')
+  emoteListHeld.delete(url)
+  if (!etag || !Array.isArray(list)) return
+  if (emoteListHeld.size >= EMOTE_LIST_HELD_MAX) emoteListHeld.delete(emoteListHeld.keys().next().value)
+  emoteListHeld.set(url, { etag, list })
+}
+
 // Fetch FFZ channel emotes
 async function fetchFFZChannelEmotes(channelName) {
   const roomKey = String(channelName || '').toLowerCase()
@@ -324,7 +353,9 @@ async function fetchFFZChannelEmotes(channelName) {
   const negAt = ffzRoom404At.get(roomKey)
   if (negAt && Date.now() - negAt < FFZ_ROOM_404_TTL) return []
   try {
-    const response = await fetchWithTimeout(`https://api.frankerfacez.com/v1/room/${roomKey}`)
+    const ffzUrl = `https://api.frankerfacez.com/v1/room/${roomKey}`
+    const { resp: response, same } = await fetchEmoteListConditional(ffzUrl)
+    if (same) return same
     if (response.status === 404) {
       response.body?.cancel()
       if (ffzRoom404At.size >= FFZ_ROOM_404_MAX) ffzRoom404At.delete(ffzRoom404At.keys().next().value)
@@ -361,7 +392,9 @@ async function fetchFFZChannelEmotes(channelName) {
         })
       }
     }
-    return sanitizeEmoteList(emotes)
+    const ffzList = sanitizeEmoteList(emotes)
+    holdEmoteList(ffzUrl, response, ffzList)
+    return ffzList
   } catch (error) {
     log(' FFZ channel emotes error for:', channelName, error?.message)
     return null // transient

@@ -90,7 +90,7 @@ export async function settingsDoorsCheck() {
     if (!account.text.startsWith('export your data or delete your account on heatsync.org')) fail(`account says ${account.text}`)
     ok(`filters › privacy: two plain lines, ${JSON.stringify(erase.text.slice(0, 40))} and ${JSON.stringify(account.text.slice(0, 40))}`)
 
-    // the full view: signed out the account's four switches give way to ONE line that says why, in the same group
+    // the full view, signed out: the account's privacy page needs an account, so no third door and no note
     await p.click('.hs-mc-set-scope-btn')
     await p.waitForTimeout(500)
     const full = await p.evaluate(() => {
@@ -102,9 +102,9 @@ export async function settingsDoorsCheck() {
         rows: [...(g?.querySelectorAll('[data-set-row]') || [])].map((n) => n.getAttribute('data-set-row')),
       }
     })
-    if (full.notes.length !== 1 || !/heatsync account/.test(full.notes[0] || '') || full.rows.length !== 2)
+    if (full.notes.length !== 0 || full.rows.join() !== 'door_erase,door_account')
       fail(`the full privacy group signed out is ${JSON.stringify(full)}`)
-    ok('full view, signed out: the one "needs a heatsync account" line sits beside the two doors, no switch that looks saved')
+    ok('full view, signed out: the two doors, no account switch and no line about one')
     await p.click('.hs-mc-set-scope-btn')
     await p.waitForTimeout(300)
 

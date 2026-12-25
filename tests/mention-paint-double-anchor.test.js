@@ -66,6 +66,7 @@ globalThis.linksEnabled = false
 // processEmotes reads the inventory-render toggle; undefined = schema default (on)
 globalThis.getSetting = () => undefined
 globalThis.knownColors = new Map()
+globalThis._ucDisplay = new Map() // who has spoken: the bare-name gate
 globalThis.sanitizeColor = (c) => c || '#fff'
 globalThis.mentionColor = () => '#fff' // shared stub — both processEmotes' fallback branch and highlightMentionsInHtml call this
 // Deterministic stub — real paintPhaseNow (lib/paint-spec.js) is Date.now()-based,

@@ -1370,7 +1370,7 @@ function highlightMentionsInHtml(html, platform) {
   // never matches the 'twitch'-scoped knownUserIds entries and every
   // twitch mention renders uid-less (unpaintable).
   platform = platform || 'twitch'
-  if (!html || (!html.includes('@') && knownColors.size === 0)) return html
+  if (!html || (!html.includes('@') && _ucDisplay.size === 0)) return html
   // Skips whole <a>…</a> spans, not just tags — a bare word or @handle inside
   // an already-linkified url must not be re-wrapped, or the nested <a> splits
   // the link (see highlightHashtagsInHtml for the same bug, reported live).
@@ -1389,13 +1389,14 @@ function highlightMentionsInHtml(html, platform) {
       // the session, and every plain "you" in every channel rendered as a
       // colored mention link. _ucDisplay is the lowercase mirror of
       // usernameCache, written only by addUsername from real sender paths,
-      // so it answers the question knownColors can't. Both are required:
-      // color-only or spoke-only would each widen what highlights today.
-      const known = knownColors.has(lower) && _ucDisplay.has(lower) && !BARE_MENTION_STOPWORDS.has(lower)
+      // so it answers the question knownColors can't. It alone decides: the
+      // colour cache drops its oldest 500 names past 2000, and a line redrawn
+      // after that (a set landing redraws the rows in place) lost a painted
+      // name that had been a mention, back to plain text.
+      const known = _ucDisplay.has(lower) && !BARE_MENTION_STOPWORDS.has(lower)
       if (!at && !known) return m
-      // @mentions resolve a color even for users we haven't seen (async);
-      // bare known names already have one in knownColors.
-      const color = at ? mentionColor(lower) : sanitizeColor(knownColors.get(lower) || '#fff')
+      // a colour even for a name the cache dropped (asked again, async)
+      const color = mentionColor(lower)
       const safeName = escapeHtml(name)
       const safeLower = escapeHtml(lower)
       // Platform-scoped lookup — a twitch and kick chatter sharing this

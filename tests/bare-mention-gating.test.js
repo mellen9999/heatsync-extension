@@ -123,9 +123,11 @@ describe('bare-word mentions — only names we actually heard speak', () => {
     expect(out).toContain('color:#ff8700')
   })
 
-  test('spoke but no color cached — still no bare highlight (would render flat white)', () => {
-    const { fn } = makeHighlighter({ colors: [], spoke: ['someguy'] })
-    expect(anchorsFor(fn('someguy said so', 'twitch'), 'someguy')).toHaveLength(0)
+  test('spoke but the colour cache dropped them — still a mention, its colour asked again', () => {
+    // the colour cache drops its oldest 500 past 2000: a row redrawn after that turned a painted name back to text
+    const { fn, resolved } = makeHighlighter({ colors: [], spoke: ['ennortix'] })
+    expect(anchorsFor(fn('tuckk ennortix', 'twitch'), 'ennortix')).toHaveLength(1)
+    expect(resolved).toContain('ennortix')
   })
 
   test('@mention of a never-seen name is untouched by the spoke gate', () => {

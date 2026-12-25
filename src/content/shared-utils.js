@@ -53,6 +53,9 @@
         _timers.intervals.add(id)
         return id
       },
+      setIntervalIfVisible(fn, ms) {
+        return cleanup.setInterval(() => document.hidden || fn(), ms)
+      },
       setTimeout(fn, ms) {
         const id = setTimeout(fn, ms)
         _timers.timeouts.add(id)

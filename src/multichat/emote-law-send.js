@@ -305,7 +305,17 @@ function lawPin(name, e) {
   // a pick of the season's own picture says its season: a line brought back later reads it (hsSentHistoryPicks)
   const season = e.season || e._c?.emote?.season
   pinPickedEmote(
-    { name, url, provider: e.provider || e.source, zeroWidth, hash, id, animated, ...(season && { season }) },
+    {
+      name,
+      url,
+      provider: e.provider || e.source,
+      zeroWidth,
+      hash,
+      id,
+      animated,
+      // the plain copy it stood beside rides on the pick, as the site's does (lawFilePlain files it for the send)
+      ...(season && { season, plain: lawPlainOf({ name, url }) }),
+    },
     box,
   )
   followPicks()

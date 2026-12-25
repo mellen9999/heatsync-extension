@@ -110,20 +110,16 @@ function lawWarmRoom(on, where, room) {
 }
 
 /**
- * A season copy was picked (Tab or the picker): it ships as the line's ref, and what the send saves is the plain copy it
- * stands beside, filed under the name with the pick's own url so the send still finds its pick. Only a search answer is
- * saved: a plain copy the room, you or the globals hold needs no slot, and one you own is never swapped (no `variant`).
- * No plain copy known = nothing is saved. The normal rules of the add (blocks, signed-out device list) run at the send.
+ * The plain copy a picked season copy stands beside: the search answer of the same name with no season (the site's
+ * `plain` on the pick). Only a search answer counts: a copy the room, you or the globals hold needs no slot. From the
+ * offer's own matches (Tab), else the picker's tiles (it has no cycle). None known = null.
  * @param {{name:string, url:string}} pick the season copy
- * @param {Map<string, object>} filed trackCompletionForAutoAdd's record of what a send saves
+ * @returns {{name:string, url:string, provider:string, zeroWidth:boolean}|null}
  */
-function lawFilePlain(pick, filed) {
-  const name = pick.name
-  filed.delete(name)
+function lawPlainOf(pick) {
   const same = (m) => m.name === pick.name && m.url !== pick.url && !(m._c?.emote?.season || m.season)
   const held = findEmoteMatches(pick.name, { catalog: acState._catalog || null }).find(same)
   let plain = held?.remote ? held : null
-  // the picker has no cycle: its tiles of the name are its search answers
   if (!held) {
     // @ts-expect-error — emotes.js global
     for (const [k, v] of mcRemoteEmoteIndex) {
@@ -133,8 +129,24 @@ function lawFilePlain(pick, filed) {
       }
     }
   }
-  if (plain?.url && ['7tv', 'bttv', 'ffz', 'heatsync'].includes(plain.source))
-    filed.set(name, { url: plain.url, source: plain.source, zeroWidth: !!plain.zeroWidth, pickUrl: pick.url })
+  const provider = plain?.source
+  if (!plain?.url || !['7tv', 'bttv', 'ffz', 'heatsync'].includes(provider)) return null
+  return { name: pick.name, url: plain.url, provider, zeroWidth: !!plain.zeroWidth }
+}
+
+/**
+ * A season copy was picked (Tab or the picker): it ships as the line's ref, and what the send saves is its plain copy
+ * (lawPlainOf), filed under the name with the pick's own url so the send still finds its pick. One you own is never
+ * swapped (no `variant`). No plain copy known = nothing is saved. The normal rules of the add (blocks, signed-out device
+ * list) run at the send.
+ * @param {{name:string, url:string}} pick the season copy
+ * @param {Map<string, object>} filed trackCompletionForAutoAdd's record of what a send saves
+ */
+function lawFilePlain(pick, filed) {
+  filed.delete(pick.name)
+  const plain = lawPlainOf(pick)
+  if (plain)
+    filed.set(pick.name, { url: plain.url, source: plain.provider, zeroWidth: plain.zeroWidth, pickUrl: pick.url })
 }
 
 /**

@@ -138,7 +138,7 @@ export async function startFirefoxRig(platform: Platform): Promise<Rig> {
     const up = await until(() => s.main.evaluate(() => document.querySelectorAll('#hs-mc-messages .hs-mc-msg').length >= 150), 60_000, 500)
     if (!up) throw new Error('firefox: the panel never drew its rows')
     await new Promise((r) => setTimeout(r, 3000))
-    const version = await s.ff.privileged<string>('return Services.appinfo.version').catch(() => 'firefox')
+    const version = String(await s.ff.privileged('return Services.appinfo.version').catch(() => 'firefox'))
     return { driver: firefoxDriver(s.ff, () => s.main.front()), platform, version: `firefox ${version}`, close }
   } catch (e) {
     await close()

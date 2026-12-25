@@ -24,6 +24,8 @@ export interface Driver {
   press(key: string): Promise<void>
   /** keys a person types, one at a time */
   type(text: string): Promise<void>
+  /** bring the page's window to the front, so its frames are drawn */
+  front(): Promise<void>
   wheel(x: number, y: number, dy: number): Promise<void>
   /** style recalcs + layouts so far; null when the browser cannot say */
   work(): Promise<Work | null>

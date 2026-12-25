@@ -1,7 +1,7 @@
 /**
  * The pure half of the latency bench: turning repetitions into one row, and judging rows against the two files
  * (latency-counts.json: per push, counts; latency-budget.json: nightly, ms). No browser, no clock, so
- * tests/latency-judge.test.js drives every edge.
+ * tests/latency-judge.test.ts drives every edge.
  *
  * The rule both halves follow is a-timing-budget-measures-the-code-not-the-box: load, a GC pause and a neighbour on
  * the runner only ever ADD time, so the number that belongs to the code is the least of several runs. A count is

@@ -23,7 +23,7 @@ run checkjs   "node scripts/check-checkjs-ratchet.mjs"
 run test      "bun test --coverage --coverage-reporter=lcov"
 run coverage  "bun scripts/coverage-floor.ts"
 # ci's supply-chain job runs gitleaks over the pushed commits; a storage key name read as
-# an api key once and reddened main (12-25). same scan, same range, before it leaves
+# an api key once and reddened main. same scan, same range, before it leaves
 if command -v gitleaks >/dev/null 2>&1; then
   run gitleaks "gitleaks git --redact --no-banner --log-opts='--no-merges --first-parent origin/main..HEAD' ."
 else
@@ -56,11 +56,11 @@ if [ -d "$site/client/chat" ]; then
 fi
 
 # the other way: site-owned files we copy (scripts/sync-site-copies.sh). ci reads the site's
-# pushed main, so a copy pushed before its site twin is a red main for as long as the gap
-# (12-21, 12-22, 12-23). the site checks most of them nowhere, so landing the site first is
+# pushed main, so a copy pushed before its site twin is a red main for as long as the gap.
+# the site checks most of them nowhere, so landing the site first is
 # always green: a one-way copy that differs from the site's main blocks. a copy the site checks
 # back (its tests/client/ext-*parity*) reddens one side whatever the order, so it only warns.
-# the ref is fetched first — a stale origin/main proved nothing once (10-17).
+# the ref is fetched first — a stale origin/main proved nothing once.
 if [ -d "$site/client/chat" ]; then
   if timeout 20 env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE git -C "$site" fetch -q origin main 2>/dev/null; then
     ahead=""

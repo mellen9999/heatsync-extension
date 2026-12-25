@@ -670,7 +670,7 @@ async function init() {
       // IRC-joined as a bogus twitch channel, BG registered it in the
       // open-channel set, and every multichat spawned a ghost
       // `auto_<videoId>` ephemeral tab — even for dead streams, even on
-      // twitch pages (wollip's ghost-tab report). Explicit links only.
+      // twitch pages (it made ghost tabs). Explicit links only.
       const urlChFallback = hostPlatform === 'yt' ? '' : currentChannel
       const twitchCh = platNames.twitch || urlChFallback
       const kickCh = platNames.kick || urlChFallback

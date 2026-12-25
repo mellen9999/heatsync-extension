@@ -606,7 +606,7 @@ let _scrollbackWindow = 0
 // The window is counted back from there, not from the live tail. Counted from the tail, every
 // line that arrived since the pause pushed it forward: on a fast chat "load older" drew the new
 // lines at the bottom, added nothing above, and past ~250 new lines took the very rows on
-// screen away (real kick, e2e s20, 11-17). The new lines stay held behind the "N new" pill.
+// screen away. The new lines stay held behind the "N new" pill.
 let _scrollbackAsOf = null
 /** Back to the live tail: no older rows, no pinned window. */
 function resetScrollback() {
@@ -659,8 +659,8 @@ function ordSpanOnScreen(msgsEl) {
 // a closed card, a lifted hide rule or mute), and it goes to its own place. Without the
 // second half every such row carrying an ord landed at the bottom: scroll to the top on a
 // tab open for a few minutes and the 250 older lines appeared under the newest one; close a
-// card and the list read newest hundred first, the older four hundred after (real twitch,
-// e2e s20, 11-17). Twice the window, since a render can trail the arrival by a moment.
+// card and the list read newest hundred first, the older four hundred after (real twitch).
+// Twice the window, since a render can trail the arrival by a moment.
 // And never a line older than every row shown: that one is above them all, given back, however
 // short a time the screen spans (a first paint of 100 rows is two seconds of a very fast chat,
 // and the next hundred handed in above it sit inside the window).
@@ -994,7 +994,7 @@ function takePane(msgsEl) {
 // A reader who had scrolled up and then opened a card, a prediction or a picture gets their
 // place back when it closes. The view takes the whole pane, so the rows being read are gone
 // while it is open; the close redrew the live tail and left the list wherever it fell, still
-// paused, under a "N new" count (real kick and twitch, e2e s23, 11-17). Kept: the first row in
+// paused, under a "N new" count (real kick and twitch). Kept: the first row in
 // view, how far under the top edge it sat, and the newest row the reader had (renderAsOf).
 // Not paused = nothing kept, and the close draws the live tail as before.
 let _paneKept = null
@@ -1038,7 +1038,7 @@ function paneReturn() {
 // The rows above a reader who scrolled up go on settling: a picture whose width was not known
 // yet wraps its line, a badge lands. The list has no scroll anchoring of its own (overflow-anchor
 // is off), so each one pushed the row being read further down: 154px after a card closed on a
-// kick channel, a line at a time for a reader who had only paused (e2e s20, 11-18). The row is
+// kick channel, a line at a time for a reader who had only paused. The row is
 // put back each time a picture in the list lands, for as long as the reader stays where they
 // stopped. Their own scroll ends it, and where that scroll stops is held next (armPaneHold).
 let _paneHold = null // { row, dy, top: the scroll position this left the list at }
@@ -1046,7 +1046,7 @@ let _paneHoldFrame = null
 /** a scroll came to rest: a paused reader's first row in view is the one to keep */
 function armPaneHold(msgsEl) {
   // the hold's own scroll coming to rest: the row it holds stays the one, wherever the rows
-  // above have pushed it since (taking it as the new place kept a row 396px low, e2e s20 11-18)
+  // above have pushed it since (taking it as the new place kept a row 396px low)
   if (_paneHold && Math.abs(msgsEl.scrollTop - _paneHold.top) <= 1) return holdPanePlace(msgsEl)
   _paneHold = null
   if (!isScrolledUp || hoverHeld) return
@@ -1230,7 +1230,7 @@ let _restoreParts = null
 // out on purpose (a block, a /hide, /lclear, a content filter: in the tab's lines, not in the
 // render) goes; a row the merge merely no longer picks is not among those lines and stays, so
 // nothing reshuffles. Trusting the fragment whole kept a hidden chatter's rows on screen when
-// the hide's render was the first after a restore (e2e s18, 11-17).
+// the hide's render was the first after a restore.
 function dropRestoredFiltered(msgsEl, lines, desiredSet) {
   let gone = null
   for (const m of lines) {

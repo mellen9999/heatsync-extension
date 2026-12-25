@@ -455,7 +455,7 @@ function exportChatLogs(format) {
 // The reader's place in the logs list: the first row in view, and how far under the list's top
 // edge it sits. Every change redraws the whole view, and a redraw starts at the top: an older
 // page arrived and the reader, who had scrolled to the bottom to ask for it, was back at the
-// newest line, with every page (kick, e2e s23, 11-17). Read before the redraw, put back after.
+// newest line, with every page. Read before the redraw, put back after.
 function clReadPlace(list) {
   if (!list) return null
   const top = list.getBoundingClientRect().top

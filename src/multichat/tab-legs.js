@@ -7,7 +7,7 @@
 // which extra legs a platform has, which leg a row came from, what number its tile wears. A tab with no extras
 // answers from the first line of each function and allocates nothing.
 //
-// A leg is one channel. A primary's id is its platform (`twitch`); an extra's id is its leg key (`twitch:forsen`).
+// A leg is one channel. A primary's id is its platform (`twitch`); an extra's id is its leg key (`twitch:name`).
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES) after send-targets.js.
 
@@ -156,7 +156,7 @@ function tabLegList(ch) {
   return out
 }
 
-/** the leg ids a tab is joined to, as send-targets.js reads them: `{twitch: true, 'twitch:forsen': true}` */
+/** the leg ids a tab is joined to, as send-targets.js reads them: `{twitch: true, 'twitch:name': true}` */
 function tabJoinedLegs(ch) {
   const out = { twitch: !!ch?.twitch, kick: !!ch?.kick, youtube: !!ch?.youtube }
   for (const l of tabExtraLegs(ch)) out[l.key] = true
@@ -357,7 +357,7 @@ function tabSendChips(ch, on, o = {}) {
 }
 
 /**
- * The words that name where a line goes: one channel as its name, several as "2: xqc, poke". A channel name two
+ * The words that name where a line goes: one channel as its name, several as "2: name, poke". A channel name two
  * targets share (the same name on twitch and kick) carries its platform.
  */
 function tabTargetWords(chips) {

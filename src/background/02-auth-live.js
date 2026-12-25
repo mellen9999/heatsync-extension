@@ -737,7 +737,7 @@ async function storeToken(token) {
 // socket pinned itself in authFailedBlock, the stored login was wiped, and
 // every panel on every platform said "log in at heatsync.org first" for a
 // browser that was logged in, until the next real login (gauntlet
-// youtube+kick row, 2026-11-01). Re-read the cookie first. Answers the live
+// youtube+kick row). Re-read the cookie first. Answers the live
 // cookie when it differs from the rejected token (memory + storage adopt it),
 // null when the browser agrees the session is gone — only then is it a logout.
 async function tokenAfterRejection(rejected) {
@@ -1630,7 +1630,7 @@ function liveLegKeys(card) {
 }
 
 // Keys for the same person: the same name on every platform (the server merges
-// those) plus the legs of its last-polled card (zackrawrr / asmongold).
+// those) plus the legs of its last-polled card (a streamer whose two handles differ).
 function samePersonKeys(key, peers) {
   const name = key.slice(key.indexOf(':') + 1)
   const out = new Set([key])

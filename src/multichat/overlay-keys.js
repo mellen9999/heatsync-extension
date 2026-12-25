@@ -89,7 +89,7 @@ function initOwnedKeyups(signal) {
 // phase: after type-to-focus (same node, set up first, so a letter the composer takes is typed
 // and never walked) and before every listener the host has. It used to sit on document in the
 // bubble phase, behind the host's: youtube's shift+n is "next video", and the press that stepped
-// a match back also changed the video (e2e s22, 11-18).
+// a match back also changed the video.
 function initSearchWalkKeys(signal, walk) {
   document.documentElement.addEventListener(
     'keydown',

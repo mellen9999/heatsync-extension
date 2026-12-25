@@ -1,6 +1,6 @@
 // The sprite rung for chat rows — every copy of an animated emote on ONE frame.
 //
-// 2026-11-25, nl_kripp: two people posted the 7tv emote `67`, both rows drew the identical src,
+// Two people posted the 7tv emote `67`, both rows drew the identical src,
 // and scrolling up to them showed the two copies out of step. Two <img> with one src share a
 // timeline only while both are alive and mounted together; here a row is parked on a static file
 // when it leaves the screen (hsSwapRowEmotesForIdle) and put back when it returns, and rows are
@@ -181,7 +181,7 @@ if (typeof document !== 'undefined' && typeof cleanup?.addEventListener === 'fun
 // handed a row to the gate at all (24 copies, 0 strips, until something scrolled), and a row the gate
 // already held kept the <img>s rebuilt under it raw, because an IntersectionObserver only speaks when
 // visibility CHANGES. A raw <img> runs on the browser's own clock and a strip on the wall clock, so the
-// two beside each other are out of step (2026-11-28, nl_kripp, IHaveAHotdog).
+// two beside each other are out of step.
 //
 // What every one of those paths does is add nodes to the pane, so the pane is what is watched, once,
 // where it is built (main-overlay.js): whoever puts an emote <img> in a row, the gate hears of it.

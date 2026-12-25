@@ -116,13 +116,13 @@ async function loadConfig() {
 // content, not by a "skip the next one" flag: chrome fires nothing for a write
 // that changes nothing, so the flag outlived a no-op save and swallowed the
 // next tab's real change (a channel removed elsewhere stayed here, then this
-// tab's next save put it back), 11-17.
+// tab's next save put it back).
 // Not only the LAST write: saves run in a chain, so an add and a remove (either
 // way round) are two writes before the first one's echo is back, and an echo
 // that was ours but not the newest read as another tab's, swapping the list for
 // the older one: a removed channel came back in memory (the add form refused it
 // as "channel already exists"), an added one went missing (parted, its tab
-// silent), e2e s16, 12-20. The last few writes within a few seconds all count.
+// silent). The last few writes within a few seconds all count.
 const OWN_WRITES_KEPT = 8
 const OWN_WRITE_MS = 10_000
 let _ownWrites = [] // [{ json, at }], newest last
@@ -145,7 +145,7 @@ function _isOwnConfigEcho(newValue) {
 // write — so the cross-tab union below can tell "another tab added this" from
 // "we deliberately removed this". Known since load, not only since our first
 // write: a tab that had never saved re-adopted every channel it removed (the
-// removal undone by its own write, 11-17, e2e s16).
+// removal undone by its own write).
 let _lastPersistedChannelKeys = null
 let _lastPersistedLegs = null
 const _cfgChannelKey = (c) =>

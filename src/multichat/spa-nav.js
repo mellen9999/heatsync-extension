@@ -1,4 +1,4 @@
-// SPA nav detection + full re-init glue — split out of main.js (2026-07-04).
+// SPA nav detection + full re-init glue — split out of main.js.
 // handleMcNav (path/search-change detection, dispatches to soft-nav per
 // platform) + fullSpaReinit (destroy+rebuild fallback path). The listener
 // registrations that DRIVE these (message listener, yt-navigate-finish,

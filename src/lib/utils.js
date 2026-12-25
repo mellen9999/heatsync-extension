@@ -1016,7 +1016,7 @@ function fillHsLiveLeg(entry, hostPlatform, cur) {
  * The OTHER platform's live handle for the page channel, read off a
  * resolveIdentity() result. Twitch↔kick only: a same-name guess is the
  * default the caller already joined, so only a VERIFIED handle that differs
- * from it is worth returning (twitch zackrawrr → kick asmongold). Anything
+ * from it is worth returning (two different handles). Anything
  * equal to the page channel, missing, or on a youtube host yields ''.
  * @param {string} hostPlatform 'twitch' | 'kick' | 'yt'
  * @param {string} urlCh page channel, lowercased by the caller or here

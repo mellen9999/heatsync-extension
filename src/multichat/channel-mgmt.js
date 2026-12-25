@@ -1,4 +1,4 @@
-// channel add/edit/remove UI — split out of main.js (2026-07-04).
+// channel add/edit/remove UI — split out of main.js.
 // renderAddChannelForm/removeChannel/showEditChannelForm/showEditLivePlatforms +
 // applyLivePlatformOverrides. loadConfig/saveConfig, the config/channels state,
 // and getLivePlatformNames/save+loadLivePlatformMap (read by the render engine
@@ -747,7 +747,7 @@ function channelMoveOptions(tabId, { vertical = false, rtl = false } = {}) {
  * Leave a twitch or kick room no tab names any more. Kept while another tab in `channels`
  * still names it, or the stream on this page reads it: removing (or re-pointing) the saved
  * tab of the stream being watched parted the live tab's own chat, which then sat empty
- * until a rejoin (kick: never by itself; twitch: up to the 15s tick), 11-17.
+ * until a rejoin (kick: never by itself; twitch: up to the 15s tick).
  * @param {'twitch'|'kick'} platform
  * @param {string} name
  * @param {object[]} channels the tabs that stay

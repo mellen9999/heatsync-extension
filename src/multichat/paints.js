@@ -396,7 +396,7 @@ function ensureHsPaintSheet() {
       // alone — the paint's animations keep running underneath, nothing is
       // paused, removed or recreated, so there is no phase to resync. Freezing
       // used to pause, rebuild and re-seek every copy in the mouseout task:
-      // ~1s main-thread stall with a dozen scene paints on screen (2026-10-31).
+      // ~1s main-thread stall with a dozen scene paints on screen.
       // (hover: hover): a real pointer only — a tap sticks :hover until the next
       // tap, which left a phone's tapped name as a plain chip (the site's rule).
       `@media (hover: hover){${hsChipRules(':hover')}}` +

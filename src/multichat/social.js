@@ -163,7 +163,7 @@ function rearmLiveYtAuto() {
 }
 
 // Zero-config cross-platform. Twitch/kick merge by same-name, but a
-// simulcaster whose handles DIVERGE (twitch zackrawrr / kick asmongold) is
+// simulcaster whose handles DIVERGE (one name on twitch, another on kick) is
 // invisible to that guess — heatsync's identity record knows the verified
 // pair, so the resolved counterpart replaces the guess (below an explicit
 // override). Youtube has no safe
@@ -424,7 +424,7 @@ let feedLastFetch = 0 // Timestamp of last feed fetch
 // The people the follows feed is about, by lowercase name: the background's list (signed in heatsync's follows,
 // signed out this browser's). The socket hands every new post on the site to every panel (feed:new, for the
 // chat's [OP] rows), and a live post used to join the follows list whoever wrote it: strangers on top of a
-// follows-only feed (12-23). null until the background answers: nothing live joins before then.
+// follows-only feed. null until the background answers: nothing live joins before then.
 let feedFollowedNames = null
 function setFeedFollowedNames(users) {
   feedFollowedNames = new Set(

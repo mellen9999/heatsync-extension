@@ -1120,7 +1120,7 @@ async function fetch7TVChannelEmotes(channelName, channelId = null, platform = '
 
       log(' 7TV: Fetching with identifier:', identifier, '(channelId:', channelId, ')')
 
-      // Try Twitch ID lookup first — large channels (kripp, xqc) can be slow,
+      // Try Twitch ID lookup first — large channels can be slow,
       // give 7TV 15s before timing out.
       const sevenTvUrl = `https://7tv.io/v3/users/twitch/${identifier}`
       response = await fetchWithTimeout(sevenTvUrl, {}, 15000)
@@ -1130,7 +1130,7 @@ async function fetch7TVChannelEmotes(channelName, channelId = null, platform = '
       // 404 = this twitch account has no 7TV. There is no second lookup: /v3/users/<x> takes a 7TV
       // id and answers 400 to a login, so the old username fallback turned every channel without
       // 7TV into a "transient" failure, refetching its whole set every 90s for as long as anyone
-      // watched it (hasanabi, 11-16).
+      // watched it.
       if (response.status === 404) {
         response.body?.cancel()
         return []

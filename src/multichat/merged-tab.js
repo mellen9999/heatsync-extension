@@ -78,7 +78,7 @@ function mergedTabSources(id, take, ensureJoined) {
   // __live_yt_auto__ bucket (the host page's auto-discovered YT, bound to
   // whatever stream is focused) must NOT merge into a per-channel tab — that
   // bleeds an unrelated stream's YT chat into this channel (e.g. a focused
-  // jynxzi tab leaking into nl_kripp). __live_yt_auto__ is the live tab's
+  // one streamer's tab leaking into another's). __live_yt_auto__ is the live tab's
   // alone. Explicitly-linked channels already get their YT via
   // channelYtMessages[id].
   return [ircMsgs, kickMsgs, channelYtMessages.get(id) || []]
@@ -227,11 +227,11 @@ function isSimulcastLeg(row, m, legs) {
 }
 // The kept leg is the earliest, and kick's copy (it relays through this extension) usually is:
 // your own line from the site then showed kick's badges, none, and lost its twitch mod and sub
-// badges (11-20). A row with none borrows a folded leg's, with the platform they resolve in. Per
+// badges. A row with none borrows a folded leg's, with the platform they resolve in. Per
 // render, never on the buffer's object: a kick-only view draws kick's copy as kick sent it.
 // The same borrow carries the twitch leg's ROOM: a folded send's row reads its words there (the
 // emote law's one exception to "a line's room is its own leg's", shared/emote-law.ts). Kick's room
-// has no 7tv set where twitch's does, so a typed 7tv word drew as text on the kept kick copy (11-27).
+// has no 7tv set where twitch's does, so a typed 7tv word drew as text on the kept kick copy.
 let _legBadges = new WeakMap()
 // The legs each row stands for, by the row's message: a delete has to reach every
 // copy (a folded twitch+kick send deleted on one platform stayed on the other).
@@ -338,7 +338,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
     }
     // A copy of a message already placed goes where its first copy went. It used to be judged as a
     // leg: the row its twin folded into already stood for that platform, so the copy stood as a
-    // second row of the send (kick's copy kept, the twitch line twice in history, 11-28).
+    // second row of the send (kick's copy kept, the twitch line twice in history).
     const key = legMessageKey(m)
     const placed = key ? byMessage.get(key) : null
     if (placed) {

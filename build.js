@@ -943,7 +943,7 @@ function readLib(extras = null) {
 
 // Guard for the bundles that embed the lib whole or by their own list (multichat-core.js, background.js): a lib
 // function the text calls and nothing in it defines would build, pass the tests that load the lib file by
-// themselves, and throw ReferenceError on the first line that reaches it (kickBadgeString, 12-18: every live
+// themselves, and throw ReferenceError on the first line that reaches it (kickBadgeString: every live
 // kick row dead). Fails the build, plain or minified, before the bundle is written.
 let _libExportsCache = null
 function verifyBundleLibCalls(bundleName, text) {
@@ -957,7 +957,7 @@ function verifyBundleLibCalls(bundleName, text) {
 
 // Guard for the same two bundles: files share one scope in list order, so a top-level statement that reads a
 // const, let or class a later file declares throws "Cannot access 'X' before initialization" and the bundle stops
-// there (own-name.js wrote into MC_SUB_PANES, 12-18: no panel on any host, every test green). Fails the build,
+// there (own-name.js wrote into MC_SUB_PANES: no panel on any host, every test green). Fails the build,
 // plain or minified, before the bundle is written.
 function verifyBundleLoadOrder(bundleName, text) {
   const breaks = loadOrderBreaks(text, bundleName)

@@ -2,7 +2,7 @@
 // later removes has to sit where it left it. Kick takes every child out of a message's text
 // span when a mod deletes the message: a text node we had swapped for our own threw inside its
 // renderer, and the whole chat fell to "something went wrong" — every moderated channel, within
-// a minute of native mode (e2e s24 and a side-by-side run with no extension, 11-18).
+// a minute of native mode (e2e s24 and a side-by-side run with no extension).
 // So the site's text node is never moved or removed. It stays in place, emptied, and its words
 // go into a span of ours right after it. When the site redraws the span, what is ours in it
 // goes and any text of its own still there gets its words back.

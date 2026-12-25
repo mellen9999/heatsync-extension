@@ -4,7 +4,7 @@
 // marks the list as "my children depend on their neighbours", and what that then costs is set by
 // the host page's own css: kick's sheet has `> svg ~ *`, and with both in play every row taken
 // off the top or put in mid-list re-styled every element of the list (30ms a time with 500 rows,
-// a third of the main thread on a slow cpu, 11-18). So the row after a filled row carries
+// a third of the main thread on a slow cpu). So the row after a filled row carries
 // hs-fill-touch (styles/21-fill-touch.css), and no selector of ours puts + or ~ on a row of the
 // list (tests/list-rows-carry-no-sibling-rule.test.js).
 

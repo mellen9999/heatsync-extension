@@ -29,7 +29,7 @@
  * listener on the way back up, which is where the host's player shortcuts
  * live. It used to listen on document in the bubble phase, behind the host:
  * on twitch and kick, `k` with the pointer over chat paused the stream, and
- * on twitch the letter was not even typed (e2e s22, 11-17). Taking the key
+ * on twitch the letter was not even typed. Taking the key
  * here and stopping it is what keeps the player from hearing it.
  */
 
@@ -93,7 +93,7 @@ export function initTypeToFocus(signal) {
   // way back. Claimed there, nothing is typed; not claimed, it is typed as any other. Either
   // way it stops at the panel, still ahead of the host's listeners on body, document and
   // window. Without this, space on a focused tour switch typed a space and flipped nothing
-  // (render check, 11-18).
+  // (render check).
   let handedDown = null
   const wired = new WeakSet()
   const onPanelKey = (e) => {

@@ -245,7 +245,7 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
 
 // The server refused the origin of a line you sent (401): this extension holds no session. Your own screen already
 // marked the line [H], so nothing looked wrong, but the room sees a plain twitch line and your emote picks never reach
-// it (dongblob, 2026-12-06: 77 refusals, three hours of lines). Say it, once an hour, in the words the panels use.
+// it (one account: 77 refusals, three hours of lines). Say it, once an hour, in the words the panels use.
 let hsSignedOutAt = 0
 function hsSignedOutNotice() {
   const now = Date.now()

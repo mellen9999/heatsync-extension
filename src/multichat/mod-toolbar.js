@@ -1,4 +1,4 @@
-// mod-toolbar + mod-action dispatch — split out of main.js (2026-07-04).
+// mod-toolbar + mod-action dispatch — split out of main.js.
 // Hover toolbar UI and the unified ban/timeout/unban/delete dispatch backbone
 // shared by every mod-action surface (toolbar/slash/ctx/card).
 

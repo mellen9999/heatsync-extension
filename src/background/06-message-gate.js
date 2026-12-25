@@ -5,7 +5,7 @@
 // ========== TAB BRIDGE (youtube sends) ==========
 //
 // A youtube send through the page drives a real, logged-in tab of youtube that is ALREADY OPEN on that stream.
-// The extension never opens a window or a tab of its own to send (12-06): a window appears on a tiling desktop
+// The extension never opens a window or a tab of its own to send: a window appears on a tiling desktop
 // as a tile, on Windows it is pulled into view, and a pinned tab double-sent. With no tab on the stream the
 // send goes through heatsync's own youtube route when the account has linked youtube (07-handle-message.js), and
 // otherwise says plainly what it needs. Kick has no bridge either: an open kick tab takes the call, else the
@@ -33,7 +33,7 @@ const YT_VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/
 // With a videoId, only ever drive an open tab on THAT stream, so a send can't land in
 // the wrong stream's chat. Without one, only the sender's own youtube tab —
 // the old active-tab / any-tab fallbacks leaked messages into unrelated
-// streams. Never guess a tab, never open one (12-06): no tab = 'no_youtube_tab', and the caller decides.
+// streams. Never guess a tab, never open one: no tab = 'no_youtube_tab', and the caller decides.
 async function driveYoutubeChat({ videoId, senderTabId, payload }) {
   try {
     let tabId = null

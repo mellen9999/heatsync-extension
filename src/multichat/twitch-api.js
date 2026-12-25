@@ -4730,7 +4730,7 @@ async function announceTwitchChat(channelLogin, message, color) {
     'sendAnnouncementMessage',
     // SendAnnouncementMessageError is a bare enum, unlike the {code} object
     // shape every other mod mutation's error type uses — confirmed live via
-    // the GQL server's own schema-validation error (2026-07-20).
+    // the GQL server's own schema-validation error.
     'mutation($input: SendAnnouncementMessageInput!) { sendAnnouncementMessage(input: $input) { error } }',
     { input: { channelID, message: text, color: color || 'PRIMARY' } },
   )

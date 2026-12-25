@@ -684,7 +684,7 @@ class ChatClient {
   }
 
   // O(1) message count — "any messages?" hot-path callers must not
-  // materialize ~6000-element buffer copies per live message (Kripp scale).
+  // materialize ~6000-element buffer copies per live message (big-channel scale).
   getCount(ch) {
     return this.channels.get(ch?.toLowerCase())?.size || 0
   }

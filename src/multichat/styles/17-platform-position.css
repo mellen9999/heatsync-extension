@@ -69,7 +69,7 @@
     }
     /* A filled row's name sits on a black cutout (21-brand-rows.css). When the row
        inverts, the rule above turned the name black too: black on its black cutout read
-       as a blacked-out bar over the name (switched-to / went-live, 2026-11-25). The name
+       as a blacked-out bar over the name (switched-to / went-live). The name
        stays white on its cutout; on the name itself it still inverts alone (rule above). */
     #hs-mc-container [data-hs-clickable]:not([data-hs-name-hover]):hover .hs-name-cut :where(a, .hs-mc-user):not(:hover),
     #hs-mc-container [data-hs-clickable]:not([data-hs-name-hover]):hover .hs-name-cut :where(a, .hs-mc-user):not(:hover) *,
@@ -308,7 +308,7 @@
        a draft and the chat buffers are kept, and the next channel page shows
        the panel as it was. Twitch keeps a panel with tabs over its no-channel
        pages and youtube hides it off a live page by default; kick never shows
-       one (mellen, 12-21). --- */
+       one. --- */
     body.hs-platform-kick.hs-kick-no-channel #hs-mc-container,
     body.hs-platform-kick.hs-kick-no-channel #hs-mc-resize-handle,
     body.hs-platform-kick.hs-kick-no-channel #hs-kick-resize-handle,

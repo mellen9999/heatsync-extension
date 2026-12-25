@@ -32,7 +32,7 @@ function mcHasExternalSource() {
 
 // Which third-party provider (7tv/bttv/ffz) wins a same-name collision within
 // a tier (channel or global): ffz — its API answers at once and its images
-// load, so Tab and the picker lead with it (2026-10-23). Read by
+// load, so Tab and the picker lead with it. Read by
 // _buildChannelEmoteCache and the global-emotes loader in loadEmotes() below.
 const emoteProviderPriority = 'ffz'
 
@@ -608,7 +608,7 @@ if (typeof document !== 'undefined' && document.addEventListener) {
  * WHICH RUNG A SCREEN ACTUALLY NEEDS.
  *
  * ⛔ The setting was the only input. Measured on the live extension in Chrome
- * 2026-09-23, twitch.tv/xqc: 247 `img.hs-mc-emote`, **0 with a srcset**, every
+ * 2026-09-23, a busy channel: 247 `img.hs-mc-emote`, **0 with a srcset**, every
  * src the 1x rung. On a DPR-2 laptop or a phone that is a 32px file drawn into
  * a 32px box and upscaled — the same defect the site carried until fc066d6bb.
  *
@@ -2882,11 +2882,11 @@ const viewerBadgesPerChannel = new Map()
 // youtube sender uses "twitch:" instead of either once cross-platform link resolves.
 // Loaded fully at boot from chrome.storage.local["sender_emote_sets"] BEFORE first render → survives hard refresh.
 const senderEmoteSets = new Map()
-// LRU cap. Was 5000 which dominated heap growth on xqc-tier channels
+// LRU cap. Was 5000 which dominated heap growth on the busiest channels
 // (thousands of unique chatters firing per session × ~50-100 names each =
 // hundreds of thousands of Map entries). 500 covers the realistic
 // sender-set re-render window; evicted senders get re-fetched on next
-// message (small API hit, big memory win). Heap growth on xqc dropped
+// message (small API hit, big memory win). Heap growth on a busy channel dropped
 // from ~14 MB/sec to a fraction of that.
 const SENDER_EMOTE_LRU_MAX = 500
 // Per-sender name cap — the outer LRU bounds sender COUNT but a single
@@ -3208,12 +3208,12 @@ async function loadSenderEmoteSets() {
 }
 
 // Channel-emote pools for the ACTIVE TAB. Pools are keyed by the FETCHED
-// owner name (e.g. 'nl_kripp'), but a merged-identity tab's id is the
-// heatsync handle (e.g. 'kripparrian') and on yt pages currentTab/currentChannel
+// owner name (e.g. 'some_name'), but a merged-identity tab's id is the
+// heatsync handle (e.g. 'somename') and on yt pages currentTab/currentChannel
 // are a videoId/@handle — none of which are pool keys. Every currentTab-keyed
 // lookup (picker grid, input preview chip, tab-complete, hover) silently lost
-// the ENTIRE channel set on those tabs (kripp's 1051-emote pool sat unused
-// under 'nl_kripp' while the chain probed 'kripparrian'). Resolve the tab's
+// the ENTIRE channel set on those tabs (a 1051-emote pool sat unused
+// under 'some_name' while the chain probed 'somename'). Resolve the tab's
 // twitch/kick slot names + yt handle as pool keys, deduped, empties skipped.
 function activeTabEmotePools() {
   const pools = []
@@ -3952,7 +3952,7 @@ async function hydrateEmoteBoxWidths() {
 // width in that html: the row redrawn from it later (a closed card, older rows loaded, a
 // cold tab) was laid out with the emote at width 0, then re-wrapped a beat later when the
 // picture landed, and a reader scrolled up watched their place slide down by a line for
-// every such row above it (real twitch: 184px, e2e s20, 11-17). The widths learned since
+// every such row above it (real twitch: 184px). The widths learned since
 // go on here, by the same rule a fresh render follows: a plain wrapper only (a stack sizes
 // itself from its members, a modifier and a kick crop carry their own box).
 function hsReserveEmoteBoxes(root) {

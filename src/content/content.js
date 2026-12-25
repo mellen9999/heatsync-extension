@@ -4795,7 +4795,7 @@
 
           // Check if this word is a known chatter
           // a word that is an emote in this row is the emote, not the chatter of the same name
-          // (wollip's personal emote "wollip")
+          // (a personal emote named like its owner)
           if (cleanWord && knownChatters.has(cleanWord) && !emotes?.has(word.trim())) {
             const color = knownChatters.get(cleanWord)
             const span = document.createElement('span')
@@ -5255,8 +5255,7 @@
     }
 
     // Before the "no text" way out below: a line that is only emotes has no text element, and a
-    // blocked emote in one drew unblocked in every row that came after the block (real twitch,
-    // e2e s24, 11-18).
+    // blocked emote in one drew unblocked in every row that came after the block (real twitch).
     markBlockedNativeEmotes(messageElement)
 
     const textElements = messageElement.querySelectorAll('.text-fragment, span.font-normal')
@@ -6518,7 +6517,7 @@
           // NOT BLOCKED → INSERT into chat via Slate (postMessage to autocomplete-hook)
           // The click is this draft's pick of THIS picture, as a picker tile is: a word the room also
           // answers is still the one clicked when the line goes (a clicked brown HEH went out as the
-          // room's HEH, 12-19). The send tells the room only of an emote of yours (hsPicksOf).
+          // room's HEH). The send tells the room only of an emote of yours (hsPicksOf).
           window.__hsNativePick?.(emoteName, hash)
           // Get emote URL and hash for Slate insertion
           const imgEl = wrapper.querySelector('img')
@@ -8334,7 +8333,7 @@
       const top = Array.from(frags).filter((f) => !Array.from(frags).some((o) => o !== f && o.contains(f)))
       const parts = []
       // Recursive walk: a fragment can interleave an inline-imagified emote and
-      // text (e.g. "<emote> Kripp, when..."). The old img-or-textContent map kept
+      // text (e.g. "<emote> Name, when..."). The old img-or-textContent map kept
       // only the emote alt and dropped the trailing text. Walk every node so both
       // land in reading order.
       const walk = (node) => {
@@ -9272,7 +9271,7 @@
     // tier rides on each emote (0=channel, 1=own inventory, 2=global) so the MAIN-world
     // Twitch autocomplete hook can rank channel > own > global. Channel emotes are
     // emitted FIRST so first-seen dedup keeps the CHANNEL image for a name you also
-    // own (e.g. nl_kripp's BTTV "SoupTime" over an owned same-named 7TV emote) — the
+    // own (e.g. a channel's BTTV "SoupTime" over an owned same-named 7TV emote) — the
     // channel emote is what actually renders in this channel.
     // Channel emotes (highest priority). source rides along so the autocomplete
     // hook can show WHO sees each emote (7tv/bttv users vs heatsync-only).

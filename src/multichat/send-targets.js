@@ -11,12 +11,12 @@ const SEND_LEGS = /** @type {const} */ (['twitch', 'kick', 'youtube'])
 /**
  * Where a line typed in a tab goes: one rule for every app (shared/send-targets.vectors.json, run by
  * tests/send-targets-vectors.test.js; the site's own port is shared/send-targets.ts). A tab joined to several
- * legs sends to ONE until you choose more (settled 12-06, 12-10): a leg is on only when `sendTargets[id] === true`.
+ * legs sends to ONE until you choose more (settled 12-06): a leg is on only when `sendTargets[id] === true`.
  * Nothing chosen → the default leg, a platform's first channel (its primary) that is live and you can send on, else
  * one you can send on; a live extra channel never outranks its own platform's primary. A reply also goes where the
  * line it answers came from, and in a platform with several channels in the tab ONLY there. Never nowhere.
  *
- * A leg is a channel: a primary's id is its platform (`twitch`), an extra's is its leg key (`twitch:forsen`). The
+ * A leg is a channel: a primary's id is its platform (`twitch`), an extra's is its leg key (`twitch:name`). The
  * tab's order is twitch, kick, youtube, then the extras as written. `skip` names a platform (every leg of it) or one
  * leg; `live` and `replyTo` name legs. A tab with extra channels passes their leg keys as well as its platforms.
  * @param {Record<string, unknown>|null|undefined} sendTargets the tab's synced choice
@@ -53,7 +53,7 @@ function joinedSendLegs(linked) {
   ]
 }
 
-/** the platform a leg id belongs to (`twitch:forsen` → `twitch`) */
+/** the platform a leg id belongs to (`twitch:name` → `twitch`) */
 function platformOfSendLeg(id) {
   return id.split(':', 1)[0]
 }
@@ -101,7 +101,7 @@ function liveLegsOf(ch) {
   if (isChannelLive(ch.twitch?.toLowerCase(), 'twitch')) live.add('twitch')
   if (isChannelLive(ch.kick?.toLowerCase(), 'kick')) live.add('kick')
   if (ch.youtube && typeof tabYtHandle === 'function' && isChannelLive(tabYtHandle(ch), 'youtube')) live.add('youtube')
-  // an extra channel is a leg of its own: its key is `twitch:forsen`
+  // an extra channel is a leg of its own: its key is `twitch:name`
   if (ch.more?.length && typeof tabExtraLegs === 'function') {
     for (const l of tabExtraLegs(ch)) {
       const name =

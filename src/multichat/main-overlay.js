@@ -657,7 +657,7 @@ function dropStaleHold() {
 // A render asked for while the pointer held the feed. Release only repaints if
 // one was: with nothing new the pane already shows everything, and the repaint
 // (a 500-row diff, then a pin that forces layout) is what made every unhover
-// cost ~16ms at cpu x4 (traced 2026-10-29).
+// cost ~16ms at cpu x4.
 let _holdMissedRender = false
 let emoteReloadTimer = null
 // Track scopes (channel:X / global / inventory) whose first emote payload
@@ -756,7 +756,7 @@ const HIDABLE_TABS = ['feed', 'discover', 'whispers', 'mentions', 'pinned', 'mod
 // browser's own login), and when one has nothing to show it says what it needs.
 //
 // `feed` was on the old fresh-install list until 2026-08-25 and must never go
-// back on it. It was correct when written (2026-07-27): the feed really was an
+// back on it. It was correct when written: the feed really was an
 // empty wall for a signed-out user. The 2026-08-16 cold-start fix ended that —
 // /hot serves 30 real rows anonymously and social.js dropped its auth gate on
 // the explicit reasoning that "a logged-out session is EVERY brand-new install"
@@ -807,7 +807,7 @@ async function revealFreshInstallTabsOnce() {
 }
 
 // One-shot: give the feed tab back to installs stamped while `feed` was on the
-// fresh-install hidden list (2026-07-27 → 2026-08-25).
+// fresh-install hidden list.
 //
 // Without this, the fix above only helps installs made after the next release:
 // everyone already carrying the legacy set keeps a hidden feed until they log
@@ -1111,7 +1111,7 @@ function hideInputBar() {
 
 // An emote picture that failed with no other address left draws as its name, the way a host's
 // own chat shows a picture it cannot load: a word, never the browser's broken-picture icon
-// (a 3.7 MB kick gif the mirror refused sat as that icon on every row and card, 11-18).
+// (a 3.7 MB kick gif the mirror refused sat as that icon on every row and card).
 // The row's kept html still holds the picture, so the next redraw tries it again; and the box itself is
 // kept against its name, to come back when the network does (emote-comeback.js).
 function hsEmoteAsName(img) {
@@ -1219,7 +1219,7 @@ function createOverlay() {
 
     // Already at the bottom of the rows drawn, a wheel down moves nothing and no scroll event
     // follows it. A paused reader gets there when the rows under them shrink (a mod clears
-    // someone): they wheeled down and stayed paused, the pill counting up (e2e s20, 11-18). A
+    // someone): they wheeled down and stayed paused, the pill counting up. A
     // feed held by the pointer sits at the bottom on purpose and stays held.
     const tailByWheel = (e) => {
       if (!(e.deltaY > 0 && !e.ctrlKey && isScrolledUp && !hoverHeld && checkAtBottom())) return false
@@ -1299,7 +1299,7 @@ function createOverlay() {
         onScrollMaybeResume()
         // The frame cancelled above was also the one that asks for older rows. A scroll that
         // reached the top and ended inside one frame never asked, and at the top no further
-        // scroll event comes: the list sat there with a full buffer above it (e2e s20, 11-17).
+        // scroll event comes: the list sat there with a full buffer above it.
         maybeLoadOlder()
         // touch-end / wheel-coast finished — clear input flag so subsequent
         // passive scroll events don't accidentally count as user-driven.
@@ -1353,7 +1353,7 @@ function createOverlay() {
     // Keys that scroll: End, Home, the page keys and the arrows. The list is not focusable and
     // a click on a row focuses nothing, so a listener on the list never heard them, and the
     // browser scrolled whatever it took for the scroller: End did not return to the tail on any
-    // site (e2e s20, 11-17). Heard on the root element instead (after our own capture handlers,
+    // site. Heard on the root element instead (after our own capture handlers,
     // which may claim the key; before the host's), and the list is moved here, not left to luck.
     document.documentElement.addEventListener(
       'keydown',
@@ -1418,7 +1418,7 @@ function createOverlay() {
     // arrow) and its tooltip stays on what you are pointing at. Messages keep
     // arriving into the buffer and show up the moment the pointer leaves.
     // A link is the one of these a reader means to click: in a fast kick chat it
-    // slid off the pointer before its tooltip could show (e2e s23, 11-18).
+    // slid off the pointer before its tooltip could show.
     const holdTarget = (el) => el.closest('.hs-mc-emote-wrapper, .hs-mc-user, .hs-mc-badge-img, .hs-mc-link')
     const releaseHold = () => {
       _hoverRelease = null
@@ -1436,7 +1436,7 @@ function createOverlay() {
       // Pinned even when no line was missed. Every re-pin is skipped under a hold, so a list whose
       // box changed meanwhile (the composer coming back after a card or the logs, a late picture)
       // sat one composer short of its end: not paused, no "new" pill, and never caught up (real
-      // twitch and kick, e2e s23, 11-18).
+      // twitch and kick).
       scrollMsgsToBottom(msgsEl)
     }
     msgsEl.addEventListener(
@@ -1459,7 +1459,7 @@ function createOverlay() {
     // Only a pointer that MOVES onto the thing holds the feed. A resting pointer gets a mouseover
     // too whenever a row slides an emote or name under it, and so does one the window gets back
     // (switching back to the browser's workspace): holding on those froze the feed on old rows,
-    // with no "new messages" to say so, until the mouse happened to move (11-16).
+    // with no "new messages" to say so, until the mouse happened to move.
     let _ptrX = Number.NaN
     let _ptrY = Number.NaN
     const forgetPointer = () => {

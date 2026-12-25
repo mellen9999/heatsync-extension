@@ -3,7 +3,7 @@
 // the line (09-irc.js bgIrcLivePick) and relays `bg_irc_pick` here. This puts it on the row this tab holds and
 // redraws that one row: the law's PICK tier, which outranks the room's own emote of the same word. Without it a
 // viewer's only sources were the room and the sender's inventory, so a christmas YEPPERS in a room with another
-// YEPPERS drew as the room's until a reload (nl_kripp, 2026-12-07), signed in or not.
+// YEPPERS drew as the room's until a reload, signed in or not.
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES); irc and
 // queueImmediateReprocess are bundle globals.

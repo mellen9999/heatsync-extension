@@ -1,5 +1,5 @@
 // avatar/paint/badge cosmetics fetch+render+cache cluster — split out of
-// main.js (2026-07-04). Covers 7TV/HeatSync-paint + native/BTTV/FFZ/Chatterino
+// main.js. Covers 7TV/HeatSync-paint + native/BTTV/FFZ/Chatterino
 // badge in-place patching, the mcUserCosmetics batch-fetch pipeline, and the
 // avatar + yt-name/kick-name -> twitch-id resolvers that feed it.
 // NOTE: HeatSync-native paints (queuePaintLookup/flushHsPaintBatch/paint cache)

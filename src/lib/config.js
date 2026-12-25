@@ -169,7 +169,7 @@ const CONFIG = {
     // list root, then the outer room) with config.js's class-based
     // defensive fallbacks appended after — a strict superset, never a
     // narrower match than either prior form. Unifies 3 forms that had
-    // drifted across config.js/platform-detector.js/content.js (2026-07-26).
+    // drifted across config.js/platform-detector.js/content.js.
     KICK_CHAT_CONTAINER: [
       '#chatroom-messages .no-scrollbar',
       '#chatroom-messages',
@@ -182,9 +182,9 @@ const CONFIG = {
     KICK_CHAT_ROOM: '#channel-chatroom, [class*="chat-room"], [class*="chatroom"]',
     KICK_CHAT_MESSAGES: '[data-index], [class*="chat-entry"]',
     // Kick username/identity element — same fallback-array treatment,
-    // most-current-first: content.js's kickChatIdentity form (2026-06-09),
-    // then this key's own prior CSV form (2026-05-25), then
-    // platform-detector.js's form (2026-04-01). Unions all 3 divergent
+    // most-current-first: content.js's kickChatIdentity form,
+    // then this key's own prior CSV form, then
+    // platform-detector.js's form. Unions all 3 divergent
     // forms found in the same audit as KICK_CHAT_CONTAINER above.
     KICK_IDENTITY: [
       '.chat-identity-name',

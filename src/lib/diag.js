@@ -329,7 +329,7 @@ const _cspSeen = new Set()
  */
 function isOurCspViolation(ev) {
   if (!ev) return false
-  // A report-only policy (youtube's img-src, 11-16) blocks nothing: the image
+  // A report-only policy (youtube's img-src) blocks nothing: the image
   // still loads. Claiming it filed "blocked" errors for emotes on screen.
   if (ev.disposition === 'report') return false
   const src = typeof ev.sourceFile === 'string' ? ev.sourceFile : ''

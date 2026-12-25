@@ -251,7 +251,7 @@
 // declarations, but cleanup.js hides its state behind an IIFE (window-keyed
 // so bundles sharing a world reuse one instance) — without this re-export,
 // bare `cleanup` is a ReferenceError in any bundle that doesn't declare its
-// own. youtube-content + heatsync-button shipped that way (04-27→07-05): yt
+// own. youtube-content + heatsync-button shipped that way: yt
 // native chat died at init, the button lost its SPA-nav/retry timers, all
 // silent behind DEBUG-gated catches. Nested bundles (content.js, multichat
 // bootstrap) legally shadow this with their own `const cleanup`.

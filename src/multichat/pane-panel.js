@@ -34,7 +34,7 @@ let activePanePanel = null // { el, finish }
 // the banner strips step aside on it. This was `#hs-mc-overlay:has(> #hs-mc-messages > …)`. A
 // :has() on an ancestor of the list is re-checked for every row added, and what that costs is
 // set by the host page's own css: on kick one rule of theirs turned each new row into a re-style
-// of every row on screen (40 of 60 cpu-seconds on a slow cpu, 5 frames a second, 11-18). No
+// of every row on screen (40 of 60 cpu-seconds on a slow cpu, 5 frames a second). No
 // ancestor of the list is the anchor of a :has() (tests/list-ancestors-carry-no-has.test.js).
 function watchPaneTaken(msgsEl) {
   const overlay = msgsEl.parentElement
@@ -70,7 +70,7 @@ function hsTakeoverCloser() {
   // is the newer, shallower surface, and ← back has to close IT. With the fill
   // checked first, a popout that held a video answered every ← back by
   // un-filling the player behind the card and left the card on screen
-  // (reported 2026-10-23, popout, wollip's card).
+  // (seen in a popout, on a user card).
   if (hsPanePanelOpen()) return () => activePanePanel?.finish(false, true)
   if (typeof activeProfileCard !== 'undefined' && activeProfileCard && !activeProfileCard.floating)
     return closeProfileCard

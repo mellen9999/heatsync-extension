@@ -538,7 +538,7 @@ function _renderMessagesImpl(id, opts) {
   // sort disagreed with DOM order — but the co-live floor/rest split (and
   // the yt pacer's commit-time stamps) can legally flip already-rendered
   // neighbors between two renders, and each flip was a visible row shuffle
-  // (a report: "order glitches after I post, heals in ~5s", 2026-07-14).
+  // (a report: "order glitches after I post, heals in ~5s").
   // Instead we leave the node where it is. New rows anchor on their own
   // desired predecessor, so an out-of-order row can never capture the
   // insertion point and bury later arrivals above it.
@@ -1106,7 +1106,7 @@ function getActiveViewedChannels() {
     const liveCh = getLiveChannel()?.toLowerCase()
     if (liveCh) {
       out.add(liveCh)
-      // Paired channel: live=zackrawrr (twitch) + kick=asmongold belong to
+      // Paired channel: a twitch name and a different kick name belong to
       // the same logical "stream" — show callouts for either side.
       for (const ch of config.channels) {
         const tw = ch.twitch?.toLowerCase()
@@ -1122,8 +1122,8 @@ function getActiveViewedChannels() {
 }
 
 // Check if a message belongs to the live tab — direct match OR paired via config
-// e.g., on twitch.tv/asmongold with config {twitch:"zackrawrr", kick:"asmongold"}
-// → shows both zackrawrr Twitch messages AND asmongold Kick messages
+// e.g., with config {twitch:"name_a", kick:"name_b"} the tab
+// shows both name_a Twitch messages AND name_b Kick messages
 function isLiveChannelMessage(msg) {
   const curCh = getLiveChannel()?.toLowerCase()
   if (!curCh) return false
@@ -1498,7 +1498,7 @@ async function resolveLiveCandidateToTab({ name, platform, youtubeUrl, _videoId 
   // streamer), assume the same username on every platform. Most streamers
   // use one handle everywhere; the user can edit the tab if the guess is wrong.
   // EXCEPT when the anchor IS a youtube identity: a yt @handle is not a
-  // twitch/kick name (kripparrian's yt vs twitch nl_kripp — the guess filled
+  // twitch/kick name (one streamer's yt and twitch names differ — the guess filled
   // all 3 slots and joined/sent to a STRANGER's twitch channel). Same rule
   // as getLivePlatformNames: cross-platform from yt is explicit-only.
   const fromYt = platform === 'youtube'

@@ -3221,7 +3221,7 @@ function _extractMcMsgText(msg) {
   const userEl = msg.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')
   const parts = []
   // Recursive walk: a node may interleave emotes and text (e.g.
-  // "<emote> Kripp, when...") inside .hs-mc-text. querySelectorAll grabbed
+  // "<emote> Name, when...") inside .hs-mc-text. querySelectorAll grabbed
   // only the emotes and dropped every text node between/after them, so a
   // message that started with an emote copied as just the emote name. Walk
   // every child in DOM order, emitting text nodes AND emote alts.
@@ -4935,7 +4935,7 @@ function mergeChipIntoWordForRecompletion(input) {
 
 // "Recently active" = talked within RECENCY_WINDOW_MS, capped at RECENCY_MAX
 // unique users. A count-only cap ages people out in seconds on ultra-fast chats
-// (xQc churns 50 unique users in a blink), so a chatter you just saw talk would
+// (a huge chat churns 50 unique users in a blink), so a chatter you just saw talk would
 // vanish from tab-complete; the time window keeps "recent" matching what a human
 // sees, the count cap bounds walk cost + how aggressively chatters beat emotes.
 const RECENCY_MAX = 150

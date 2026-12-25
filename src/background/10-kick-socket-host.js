@@ -1,7 +1,7 @@
 // ─── Kick tap socket host ────────────────────────────────────────────────────
 // Kick's realtime socket accepts a *.kick.com origin and nothing else. The worker (firefox: the
 // background page) connects as the extension and is refused before the handshake, so from the
-// move to centrifugo (11-10) until 11-17 the tap never once connected and kick rode the server
+// move to centrifugo until 11-17 the tap never once connected and kick rode the server
 // relay alone. The socket opens in a web.kick.com frame the background owns instead: chrome's
 // offscreen document, firefox's own background page. kick-socket-host.js is the frame's half;
 // a port carries the socket here, and _kpOpenSocket hands the tap something shaped like one.

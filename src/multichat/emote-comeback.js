@@ -5,7 +5,7 @@
 // 1. heatsync's copy answers first. A provider's cdn failing is retried once through heatsync's own copy by
 //    the page-wide fallback (content/shared-utils.js). That listener hears the error BEFORE the chat's, so
 //    the chat saw a picture "with no other address to try" and put its name there while the copy was still
-//    on its way: the fallback never once showed in a chat row or a log card (11-18 → 12-18).
+//    on its way: the fallback never once showed in a chat row or a log card.
 //
 // 2. the name is not for good. It lasted as long as the row stayed drawn: a laptop back from sleep, a wifi
 //    hop, one dropped request, and the line read as words until the tab was switched. The box that fell is

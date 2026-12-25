@@ -1,5 +1,5 @@
 // ghost-resize, chat width/height, and yt sidebar-width cluster — split out
-// of main.js (2026-07-04). twitch/kick/yt player-pin + layout-watch helpers
+// of main.js. twitch/kick/yt player-pin + layout-watch helpers
 // already live in twitch-host.js/kick-host.js/youtube-host.js (platform
 // modules) — see the "moved to X-host.js" markers below for the boundary.
 

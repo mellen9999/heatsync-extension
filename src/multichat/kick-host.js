@@ -275,8 +275,8 @@ function watchKickMainWidth(main) {
 // --hs-kick-topnav-h so CSS rules that offset the panel don't need to
 // hard-code the height. The bar is found by hostTopBar's rule (drawn, at the
 // top, ending in the top half of the window), never by the first match: kick's
-// page-wide wrapper carries "navbar" in its class list ahead of the bar
-// (12-17), and read as the bar it put the panel's top at the bottom of the
+// page-wide wrapper carries "navbar" in its class list ahead of the bar,
+// and read as the bar it put the panel's top at the bottom of the
 // window, 0px tall. No bar drawn: the 60px the stylesheet falls back to.
 const KICK_TOP_BAR = 'nav, [class*="navbar"]'
 function updateKickTopNavHeight() {
@@ -400,7 +400,7 @@ function armKickChatroomWatch() {
 // display:none !important on the copy's root (react's Activity, next's instant
 // back), and draws the new page in a fresh copy with its own #channel-chatroom.
 // getElementById can hand back a hidden copy's: the panel sat there at 0x0 with no
-// chat, and /browse read as a channel page (s2 kick chain, 11-16). Every chatroom
+// chat, and /browse read as a channel page. Every chatroom
 // lookup goes through kickChatroom(). Inline only: our own modes hide by class, so a
 // chat the user hid never reads as a kept copy.
 function kickPageHidden(el) {
@@ -604,7 +604,7 @@ function softKickNav(prevLiveCh) {
       if (newCh && irc && !irc.channels.has(newCh)) irc.join(newCh)
       if (newCh && kickChat && !kickChat.channels.has(newCh)) kickChat.join(newCh)
       // the live tab only: a tab the reader picked keeps its own chat (repainting live here
-      // blanked a picked saved tab to "connecting" on every channel the page moved to, 11-16)
+      // blanked a picked saved tab to "connecting" on every channel the page moved to)
       if (currentTab === 'live') renderMessages('live')
     } catch (_) {}
     cleanup.setTimeout(

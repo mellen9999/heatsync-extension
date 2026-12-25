@@ -2039,8 +2039,8 @@ async function pcAddAsChannel(username) {
   // Fallback when no heatsync profile: assume the typed name is twitch (consistent
   // with prior behaviour when adding e.g. a Twitch-only channel from chat).
   // EXCEPT from a youtube card: a yt author name is not a twitch login — same
-  // explicit-only rule as resolveLiveCandidateToTab (kripparrian's yt vs
-  // twitch nl_kripp; the guess joins/sends to a stranger's channel).
+  // explicit-only rule as resolveLiveCandidateToTab (yt and twitch names
+  // differ; the guess joins/sends to a stranger's channel).
   const fromYt = activeProfileCard?.platform === 'youtube'
   const id2 = res?.identity?.heatsync?.toLowerCase() || id
   const channel = {

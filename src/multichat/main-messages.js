@@ -496,7 +496,7 @@ function buildMessageDiv(m, tabId) {
     if (id === 'watchstreak') return 'hs-mc-notice-watchstreak'
     if (id === 'viewermilestone') return 'hs-mc-notice-milestone'
     // mod anniversary — twitch's msg-id is `modiversary` (read off its own
-    // IRC handler, 2026-11-09); the dashed spellings stay as aliases. Its own
+    // IRC handler); the dashed spellings stay as aliases. Its own
     // family: the green fill, mod green, not a sub's navy.
     if (id === 'modiversary' || id === 'mod-anniversary' || id === 'mod_anniversary')
       return 'hs-mc-notice-mod-anniversary'
@@ -915,7 +915,7 @@ function buildMessageDiv(m, tabId) {
   // with no name, no text, no profile link.
   const replyBlocked = replyTo?.user && isUserBlocked(replyTo.user, m.platform || 'twitch')
   // The quoted line is plain text, and kick sends its emotes as [emote:<id>:<name>]: by name,
-  // like every other emote in a quoted line (the raw token showed, real kick e2e s25, 11-17).
+  // like every other emote in a quoted line (the raw token showed, real kick).
   const replyText = _unkickEmotes(replyTo?.text || '')
   const replyBar = replyBlocked
     ? `<span class="hs-mc-reply-ctx hs-reply-ctx">&#8618;${t('mc_reply_blocked')}</span> `
@@ -1441,7 +1441,7 @@ function highlightMentionsInHtml(html, platform) {
       // data-platform is what the hover card reads to disambiguate a name
       // that exists on more than one platform. Without it the tooltip called
       // /api/profile/<name> with no platform and the server picked whichever
-      // identity it liked — hovering @nl_kripp in twitch chat could answer
+      // identity it liked — hovering a name in twitch chat could answer
       // with a youtube shadow user, and the card then rendered thin because
       // followage/banner/pronouns all key off the twitch id it never got.
       // Use the same platform the uid lookup two blocks up already uses, so
@@ -1551,7 +1551,7 @@ function scrollMsgsToBottom(msgsEl) {
   // A paused reader is not pinned, and the pill with its count is how they get back. This used
   // to hide the pill and zero the count first and only then see the pause: any pin asked for
   // while paused (a tour card closing, a badge landing, the pin bar, a resize) left a list
-  // that stood still with nothing saying so until the next line came (e2e s20, 11-18).
+  // that stood still with nothing saying so until the next line came.
   if (isScrolledUp) return
   const newBtn = document.getElementById('hs-mc-new-msgs')
   newMessageCount = 0
@@ -1723,7 +1723,7 @@ function _skipHiddenRender() {
 // Ask for the real render on the next frame (one request at a time).
 function scheduleMergedRender() {
   // Hidden: the 500ms fallback below would otherwise rebuild the whole pane
-  // twice a second in every background tab showing a merged channel (11-16)
+  // twice a second in every background tab showing a merged channel
   if (_skipHiddenRender()) return
   // The pending handle is only trusted for 500ms: a window the browser
   // calls hidden never runs its rAF, and a handle that never clears would
@@ -2039,7 +2039,7 @@ function appendMessage(msg, tabId) {
   // A live filter is up: the render decides what is on screen, and counts the matches. A line
   // the filter hides draws nothing; one it keeps goes to the render, a frame's worth at a time.
   // Only merged tabs used to ask: on a single channel every arriving line was drawn under the
-  // filter, and a search for one name filled with everybody's rows (real twitch, 11-17).
+  // filter, and a search for one name filled with everybody's rows.
   const _liveQ = liveSearchQuery(tabId)
   if (_liveQ) {
     if (liveSearchMatcherFor(_liveQ).test(msg)) scheduleMergedRender()
@@ -2254,7 +2254,7 @@ function fairCoLive(newestOrds) {
 
 // `limit`: how many rows the pane may hold. The live tail's cap unless the reader has scrolled
 // to the top and asked for older rows (renderRowCap). It was fixed at the live cap, so the render
-// never saw a row past it and scrolling to the top loaded nothing (real twitch + kick, 11-17).
+// never saw a row past it and scrolling to the top loaded nothing.
 function fairMerge(sources, limit = DOM_RENDER_CAP) {
   sources = sources.map(_ordSortedRun)
   if (MC_DEBUG)
@@ -2350,7 +2350,7 @@ function byTimeStable(a, b) {
 // the diff saw 500 strangers, tore the list down and rebuilt it in fresh
 // fairMerge order — a visible whole-chat flash AND a row reorder whenever
 // the fresh sort disagreed with the never-move history order (a report:
-// "posts flicker/reorder sometimes", 2026-07-17). Staleness now lives on
+// "posts flicker/reorder sometimes"). Staleness now lives on
 // the row itself (data-hs-epoch); renderMessages rebuilds stale rows IN
 // PLACE, so order and scroll survive a bump by construction.
 function msgKeyOf(m) {
@@ -2852,7 +2852,7 @@ function renderStallCheck() {
   // Not on screen because it is not meant to be: a line a hide rule, a mute or a filter takes
   // out, or one a search does not match. On a slow chat that line stays the newest for a while,
   // and each check read it as a stall: a false report in the ring and a full redraw every 2.5s
-  // (real kick with a hide rule, e2e s25, 11-18).
+  // (real kick with a hide rule).
   if (liveSearchQuery(currentTab) || lineNeverDraws(m, currentTab, msgsEl)) return
   // a hover hold whose pointer is gone is not a pause the reader asked for: let go so this paints
   if (dropStaleHold()) return scheduleRenderMessages()
@@ -3016,7 +3016,7 @@ function rowInView(msgsEl) {
 // pin handle that never settles skips every later one). The user sees a
 // frozen pane while rows append off-screen below. A pane whose pins keep
 // running is following, a frame behind a busy chat's newest rows: sampled
-// mid-flight twice in a row, that read as stuck (s10 on a slow runner, 11-16).
+// mid-flight twice in a row, that read as stuck (s10 on a slow runner).
 function unpinnedCheck(msgsEl) {
   const gap = msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight
   const following = Date.now() - _pinRanAt < 2500
@@ -3115,7 +3115,7 @@ function domThrashCheck() {
   _thrashCount = 0
   // a setting that changes how rows look redraws every row on purpose (bumpRenderEpoch): on a
   // quiet chat that churn with the newest row unchanged is the thrash signature, and the heal
-  // below blanked the pane of someone flipping display settings (e2e s13, youtube, 11-16)
+  // below blanked the pane of someone flipping display settings
   const repainted = _thrashEpoch !== _renderEpoch
   _thrashEpoch = _renderEpoch
   if (churn >= 4 && tail && tail === _thrashTail && !repainted) _thrashStreak++

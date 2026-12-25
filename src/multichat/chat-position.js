@@ -1,6 +1,6 @@
 // chat dock position (C button), theatre-mode + platform side/top-nav tracking,
 // scroll-wheel player volume, and the per-platform position overrides — split
-// out of main.js (2026-10-04). pure move; loaded after resize.js (owns the
+// out of main.js. pure move; loaded after resize.js (owns the
 // TWITCH_SIDE_NAV_WIDTH / TWITCH_TOP_NAV_HEIGHT consts its lets read at load).
 
 // ============================================

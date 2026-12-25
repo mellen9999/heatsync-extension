@@ -1,5 +1,5 @@
 // chat hide/show toggle + edge pill, popout, sub button, and the panel status
-// banners (api / auth / emote-login nudge) — split out of main.js (2026-10-04).
+// banners (api / auth / emote-login nudge) — split out of main.js.
 // pure move; loaded after chat-position.js (chatPosition state it reads).
 
 // ============================================

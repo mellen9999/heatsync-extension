@@ -1,6 +1,6 @@
 // send-strip.js — where a line goes, on a tab whose send has two or more legs (several channels, or one channel on
 // several platforms): a `[T] [K] [Y]` chip per leg at the box's left edge on the box's own line (reversed = the line goes
-// there, dim = it does not), the words in the box ("send to xqc", "send to 2: xqc,
+// there, dim = it does not), the words in the box ("send to name", "send to 2: name,
 // poke", "reply to @bob in poke"), and the keys that switch it (alt+t steps to the tab's next channel,
 // alt+shift+1..6 switches that chip). Each chip's title has the full words. The rule is send-targets.js (the shared
 // vectors); nothing here decides, it shows the answer and writes the person's choice. The one mechanism: there is

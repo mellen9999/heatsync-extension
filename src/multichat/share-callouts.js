@@ -1,5 +1,5 @@
 // resub / watch-streak share-mode + callout-token scan + callout close button —
-// split out of main.js (2026-10-04). pure move; shares main.js's closure scope
+// split out of main.js. pure move; shares main.js's closure scope
 // via the build's flat concat (loaded before main.js).
 
 // Twitch resub-share / sub-anniversary callout: hide the native Pin toggle

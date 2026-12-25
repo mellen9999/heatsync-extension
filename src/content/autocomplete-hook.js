@@ -22,6 +22,12 @@
       this._intervals.add(id)
       return id
     },
+    // a tick that only matters to what is on screen: a hidden tab skips it (same as src/lib/cleanup.js)
+    setIntervalIfVisible(fn, ms) {
+      return this.setInterval(() => {
+        if (!document.hidden) fn()
+      }, ms)
+    },
     clearInterval(id) {
       clearInterval(id)
       this._intervals.delete(id)
@@ -2554,8 +2560,13 @@
     // Safety-net polling for emote image fixes the MutationObserver might miss
     // (pre-existing images, CSS background-images on autocomplete items)
     let _lastEmoteCount = 0
+    let _emoteMapGen = 0
     let _cachedEmoteByHash = new Map()
-    cleanup.setInterval(
+    // an element looked at with no emote to put on it is not looked at again until what it could match changes: the emote
+    // map (a later list may hold its hash) or the element's own address / classes / inline style (a reused row)
+    const _imgMissed = new WeakMap() // img -> `${gen}|${src} ${srcset}`
+    const _bgMissed = new WeakMap() // element -> `${gen}|${class}|${inline style}`
+    cleanup.setIntervalIfVisible(
       () => {
         const emotes = getHeatsyncEmotes()
         if (!emotes.length) return
@@ -2563,6 +2574,7 @@
         // Only rebuild map when emote list changes
         if (emotes.length !== _lastEmoteCount) {
           _lastEmoteCount = emotes.length
+          _emoteMapGen++
           _cachedEmoteByHash = new Map()
           for (const e of emotes) {
             if (e.hash) _cachedEmoteByHash.set(e.hash, e)
@@ -2581,6 +2593,8 @@
           if (img.dataset.heatsyncFixed && !srcsetNeedsFix) continue
 
           const checkStr = `${src} ${srcset}`
+          const missKey = `${_emoteMapGen}|${checkStr}`
+          if (_imgMissed.get(img) === missKey) continue
 
           if (checkStr.includes('__FFZ__999999::')) {
             const match = checkStr.match(/__FFZ__999999::([a-zA-Z0-9]+)__FFZ__/)
@@ -2613,6 +2627,8 @@
             img.srcset = `${src} 1x`
             img.dataset.heatsyncFixed = 'true'
           }
+          // nothing above changed it: remember what was seen, so the next tick passes over it
+          if (img.src === src && img.srcset === srcset) _imgMissed.set(img, missKey)
         }
 
         // Fix CSS background-image on autocomplete dropdown items
@@ -2620,6 +2636,8 @@
           '.emote-autocomplete-provider__image, [class*="emote"][class*="image"]',
         )) {
           if (el.dataset.heatsyncBgFixed) continue
+          const missKey = `${_emoteMapGen}|${el.className}|${el.getAttribute('style') || ''}`
+          if (_bgMissed.get(el) === missKey) continue
           const bgImg = window.getComputedStyle(el).backgroundImage
           if (bgImg?.includes('__FFZ__999999::')) {
             const match = bgImg.match(/__FFZ__999999::([a-zA-Z0-9]+)__FFZ__/)
@@ -2633,10 +2651,12 @@
                 if (safeEmoteUrl) {
                   el.style.backgroundImage = `url("${safeEmoteUrl}")`
                   el.dataset.heatsyncBgFixed = 'true'
+                  continue
                 }
               }
             }
           }
+          _bgMissed.set(el, missKey)
         }
       },
       2000,

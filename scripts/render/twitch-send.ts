@@ -4,6 +4,7 @@ import { launchWithExtension } from '../lib/chromium'
 import { startMockIrc } from '../lib/mock-irc'
 import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from './lib'
 import { mkTmp } from '../lib/tmp'
+import { BADGES } from '../../src/lib/badge-catalogue.js'
 
 /**
  * Send a message for real: type in the overlay composer, press Enter, assert the
@@ -170,7 +171,8 @@ export async function twitchIrcCheck({ dim, full }: { dim: boolean, full: boolea
       if (without.length !== 1 || without[0].marks.length) fail(`a chatter with no badge got one: ${JSON.stringify(without)}`)
       const b0 = withBadge[0]
       if (!b0.after) fail('the badge is not directly after the name')
-      if (b0.glyph !== '★') fail(`wrong glyph: ${JSON.stringify(b0.glyph)}`)
+      const glyph = BADGES.find((b) => b.id === 'early_supporter')?.glyph
+      if (!glyph || b0.glyph !== glyph) fail(`wrong glyph: ${JSON.stringify(b0.glyph)}, the catalogue says ${JSON.stringify(glyph)}`)
       if (/mc_badge_/.test(b0.title) || !b0.title.includes(' — ')) fail(`the hover text is not "name — how": ${JSON.stringify(b0.title)}`)
       if (b0.size !== '13px') fail(`badge text must be the fixed 13px, got ${b0.size}`)
       ok('a badge from the cosmetics batch shows after the name, in place and at render, and only on the right chatter')

@@ -46,7 +46,7 @@ fi
 # cannot block — it names the twin to land right after. hooks export GIT_DIR, which
 # outranks -C, so it is unset for the site read.
 site="${HS_SITE_DIR:-$(dirname "$root")/heatsync}"
-[ -d "$site/client/chat" ] || site=/home/mellen/projects/heatsync
+[ -d "$site/client/chat" ] || site=$HOME/projects/heatsync
 if [ -d "$site/client/chat" ]; then
   for f in slash-registry filter-rules name-marks filter-rules-legacy; do
     theirs="$(env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE git -C "$site" show "origin/main:client/chat/$f.js" 2>/dev/null || true)"

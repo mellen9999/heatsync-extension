@@ -27,7 +27,7 @@ const { hsFacadeIframes, ytEmbed, vimeoEmbed, soundcloudEmbed } = new Function(
   'safeUrl',
   'hsProxyImg',
   'isPanelPage',
-  `${slice('function hsFacadeIframes', '\nfunction attr(')}\n${slice('function ytEmbed', '\n// Giphy')}\nreturn { hsFacadeIframes, ytEmbed, vimeoEmbed, soundcloudEmbed }`,
+  `${slice('function hsFacadeIframes', '\n// Hosts the extension')}\n${slice('function ytEmbed', '\n// Giphy')}\nreturn { hsFacadeIframes, ytEmbed, vimeoEmbed, soundcloudEmbed }`,
 )(
   escapeHtml,
   t,

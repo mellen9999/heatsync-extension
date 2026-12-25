@@ -157,7 +157,7 @@ export async function sidePanelCheck() {
       fail(`the youtube frame never answered the chat's handshake (csp: ${JSON.stringify(await panel(`window.__cspHits`))})`)
     const hits = await panel<string[]>(`window.__cspHits`)
     if (hits.length) fail(`the panel's own policy blocked ${hits.join(', ')}`)
-    ok('the frame loads under the panel policy and answers the chat's handshake through the page')
+    ok('the frame loads under the panel policy and answers the chats handshake through the page')
     await panel(`document.getElementById('hs-mc-embed-player')?.remove()`)
 
     // a send: the panel has no twitch cookie of its own, so its first send asks the worker for the login (handed to

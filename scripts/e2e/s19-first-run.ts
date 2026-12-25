@@ -132,7 +132,9 @@ export async function s19FirstRun() {
     const raw = wp.text.match(RAW_KEY) || RAW_KEY.exec(wp.title)
     if (raw || wp.untranslated.length) bad('welcome shows a raw translation key', { raw: raw?.[0], untranslated: wp.untranslated, text: wp.text.slice(0, 300) })
     else ok(`welcome text is words (title "${wp.title}", ${wp.links.length} links)`, 'welcome shows a raw translation key')
-    if (!wp.links.length) bad('welcome has no visible links', wp.text.slice(0, 200))
+    // the page is "installed!", one line and close: a link on it is a step it no longer has
+    if (wp.links.length) bad('welcome shows a link, it should carry none', wp.links)
+    else ok('welcome carries no links', 'welcome shows a link, it should carry none')
     const mine = extErrs.get(w) || []
     if (mine.length) bad('welcome threw', mine)
     else ok('welcome: no page errors, no console errors', 'welcome threw')

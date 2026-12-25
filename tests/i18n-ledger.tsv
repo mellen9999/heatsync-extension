@@ -50,7 +50,6 @@ common_retry	da79aab9	c9add580
 content_card_affiliate	a5b29714	73370b01
 content_card_ban	5ab75106	60cbe48c
 content_card_block	eb0cbd62	1a3f03e5
-content_card_clip	53118efb	62758ece
 content_card_clipping	62cd2529	8791b3ba
 content_card_copy_name	a8b8d8a7	06c5dc99
 content_card_dialog_label	cc8498cd	90a4ff32
@@ -133,7 +132,6 @@ hsbtn_import_all_of	d3822214	8b43d2ee
 hsbtn_imported	24724d34	3e714745
 hsbtn_in_inventory	e2339f44	671d5aa6
 hsbtn_login_add	dc0d79eb	176d9732
-hsbtn_login_removed	957e863b	9241c868
 hsbtn_no_match	b8551add	b1ed3099
 hsbtn_no_removed	6f3b55c7	7c212b00
 hsbtn_no_sets	491f4ca6	2c1b8d4c
@@ -649,7 +647,6 @@ mc_input_report_gift_sub	1ddfe216	c530fdf8
 mc_input_searching_7tv	e0c3569c	16d06ea1
 mc_input_send_channel	a58566fa	836db6fa
 mc_input_send_message	b89daa88	3c6b9efb
-mc_input_send_tag_title	490bf923	73bf52ba
 mc_input_server_unreachable	5ff251cc	05bc8ca9
 mc_input_set_bool	945019d9	ecd849bc
 mc_input_set_complex	33fb7645	3eb63383
@@ -892,7 +889,6 @@ mc_main_popout_title	3e4d267a	c5fe55e6
 mc_main_quota_near_limit	fbbe32c7	1178d855
 mc_main_redeem_label	2865509e	9850c0d3
 mc_main_redeem_pts	de75c82b	d51694bb
-mc_main_reply	29931627	01e56030
 mc_main_reply_stack_more	30072873	8461c4b5
 mc_main_search_none	15db7e1c	0cd1f03c
 mc_main_search_none_for	b65b4100	bad45d4d
@@ -1448,7 +1444,6 @@ mc_settings_auto_claim	ea01011f	5c8f5e51
 mc_settings_auto_claim_desc	c4aaca1e	283ddd07
 mc_settings_auto_hide	d2aa79e9	ba8aaf5a
 mc_settings_auto_hide_desc	ec126d19	c7a81109
-mc_settings_avatars	8f500b15	690c6f07
 mc_settings_avatars_desc	078e2f2a	bf73a167
 mc_settings_ban_reasons	5b112c8f	214e01c7
 mc_settings_ban_reasons_desc	463f65c0	9ad06944
@@ -1700,7 +1695,6 @@ mc_social_loading_feed	2d252613	ff7135cb
 mc_social_login_first	67af2994	4332b6d8
 mc_social_no_mod_actions	8e22265b	0525d4bc
 mc_social_no_pinned	3eaa6bf4	d7309930
-mc_social_no_posts	e980b349	c615539d
 mc_social_no_posts_filter	55386886	52bfb2cc
 mc_social_no_posts_sub	6e8b6d36	3d2cb34e
 mc_social_no_profiles_filter	c0872a03	d5aabc9b

@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "הפסק לעקוב"
   },
-  "content_card_clip": {
-    "message": "קליפ"
-  },
   "content_card_clipping": {
     "message": "יוצר clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "חותמות זמן"
-  },
-  "mc_settings_avatars": {
-    "message": "אווטרים"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x ברירת מחדל, 2x רטינה, 4x גדול"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "פרסם ב-heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "שולח אל $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "שלח אל #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "אין צורך בחשבון ל-multichat — בחר לשונית ערוץ למעלה"
   },
-  "mc_social_no_posts": {
-    "message": "אין פוסטים"
-  },
   "mc_social_no_posts_sub": {
     "message": "עקוב אחרי אנשים או פרסם משהו כדי למלא את הלשונית"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "השב"
   },
   "mc_main_also_live_on": {
     "message": "גם ב-live ב-$PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "הוחל"
-  },
-  "hsbtn_login_removed": {
-    "message": "התחבר כדי לראות אימוטים שהוסרו"
   },
   "hsbtn_no_removed": {
     "message": "אין אימוטים שהוסרו"

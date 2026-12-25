@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "เลิกติดตาม"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "กำลังสร้าง clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "เวลา"
-  },
-  "mc_settings_avatars": {
-    "message": "รูปโปรไฟล์"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x ค่าเริ่มต้น, 2x retina, 4x ใหญ่"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "โพสต์ไป heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "ส่งไปที่ $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "ส่งไป #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "multichat ไม่ต้องมีบัญชี — เลือกแท็บช่องด้านบน"
   },
-  "mc_social_no_posts": {
-    "message": "ไม่มีโพสต์"
-  },
   "mc_social_no_posts_sub": {
     "message": "ติดตามคนหรือโพสต์อะไรสักอย่างเพื่อเติมแท็บนี้"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "ตอบกลับ"
   },
   "mc_main_also_live_on": {
     "message": "live บน $PLATS$ ด้วย",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "ใช้แล้ว"
-  },
-  "hsbtn_login_removed": {
-    "message": "ล็อกอินเพื่อดูอีโมตที่ถูกลบ"
   },
   "hsbtn_no_removed": {
     "message": "ไม่มีอีโมตที่ถูกลบ"

@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "i-unfollow"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "gumagawa ng clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "mga timestamp"
-  },
-  "mc_settings_avatars": {
-    "message": "mga avatar"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x default, 2x retina, 4x malaki"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "i-post sa heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "nagpapadala sa $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "ipadala sa #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "hindi kailangan ng account para sa multichat — pumili ng channel tab sa itaas"
   },
-  "mc_social_no_posts": {
-    "message": "walang post"
-  },
   "mc_social_no_posts_sub": {
     "message": "mag-follow ng mga tao o mag-post para mapunan ang tab na ito"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "sagot"
   },
   "mc_main_also_live_on": {
     "message": "live rin sa $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "nailapat"
-  },
-  "hsbtn_login_removed": {
-    "message": "mag-log in para makita ang mga inalis na emote"
   },
   "hsbtn_no_removed": {
     "message": "walang inalis na emote"

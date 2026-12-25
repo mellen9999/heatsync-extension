@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "przestań obserwować"
   },
-  "content_card_clip": {
-    "message": "klip"
-  },
   "content_card_clipping": {
     "message": "tworzę clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "znaczniki czasu"
-  },
-  "mc_settings_avatars": {
-    "message": "awatary"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x domyślny, 2x retina, 4x duży"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "opublikuj na heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "wysyła do: $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "wyślij do #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "multichat nie wymaga konta — wybierz kartę kanału powyżej"
   },
-  "mc_social_no_posts": {
-    "message": "brak postów"
-  },
   "mc_social_no_posts_sub": {
     "message": "obserwuj ludzi lub napisz coś, żeby wypełnić tę kartę"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "odpowiedz"
   },
   "mc_main_also_live_on": {
     "message": "także na żywo na $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "zastosowano"
-  },
-  "hsbtn_login_removed": {
-    "message": "zaloguj się, żeby zobaczyć usunięte emotki"
   },
   "hsbtn_no_removed": {
     "message": "brak usuniętych emotek"

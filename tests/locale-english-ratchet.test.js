@@ -53,7 +53,6 @@ test('the list holds nothing that has been translated since (it only shrinks)', 
   expect(stale).toEqual([])
 })
 
-test('the three strings that leaked are translated everywhere', () => {
-  for (const k of ['mc_tab_temp_title', 'mc_tab_keep', 'mc_input_send_tag_title'])
-    expect([k, same[k] || []]).toEqual([k, []])
+test('the two strings that leaked are translated everywhere', () => {
+  for (const k of ['mc_tab_temp_title', 'mc_tab_keep']) expect([k, same[k] || []]).toEqual([k, []])
 })

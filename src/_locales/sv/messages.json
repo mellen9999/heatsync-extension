@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "sluta följa"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "skapar clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "tidsstämplar"
-  },
-  "mc_settings_avatars": {
-    "message": "avatarer"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x standard, 2x retina, 4x stor"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "posta på heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "skickar till $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "skicka till #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "inget konto behövs för multichat — välj en kanalflik ovan"
   },
-  "mc_social_no_posts": {
-    "message": "inga inlägg"
-  },
   "mc_social_no_posts_sub": {
     "message": "följ folk eller posta något för att fylla den här fliken"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "svara"
   },
   "mc_main_also_live_on": {
     "message": "också live på $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "använt"
-  },
-  "hsbtn_login_removed": {
-    "message": "logga in för att se borttagna emotes"
   },
   "hsbtn_no_removed": {
     "message": "inga borttagna emotes"

@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "отписаться"
   },
-  "content_card_clip": {
-    "message": "клип"
-  },
   "content_card_clipping": {
     "message": "создаю clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "временные метки"
-  },
-  "mc_settings_avatars": {
-    "message": "аватары"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x стандарт, 2x ретина, 4x большой"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "постнуть в heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "отправляет в $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "отправить в #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "для мультичата аккаунт не нужен — выбери вкладку канала выше"
   },
-  "mc_social_no_posts": {
-    "message": "нет постов"
-  },
   "mc_social_no_posts_sub": {
     "message": "подпишись на людей или запости что-нибудь, чтобы наполнить вкладку"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "ответить"
   },
   "mc_main_also_live_on": {
     "message": "также в эфире на $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "применено"
-  },
-  "hsbtn_login_removed": {
-    "message": "войди, чтобы увидеть удалённые эмоуты"
   },
   "hsbtn_no_removed": {
     "message": "нет удалённых эмоутов"

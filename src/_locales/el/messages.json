@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "άρση follow"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "δημιουργία clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "χρονοσημάνσεις"
-  },
-  "mc_settings_avatars": {
-    "message": "άβαταρ"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x προεπιλογή, 2x retina, 4x μεγάλο"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "δημοσίευση στο heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "στέλνει σε $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "στείλε στο #$CHANNEL$",
@@ -2978,17 +2964,6 @@
   "mc_ms_usage_raid": {
     "message": "χρήση: /raid <κανάλι>"
   },
-  "mc_ms_raiding": {
-    "message": "raid στο $P1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_ms_usage_raid": {
-    "message": "χρήση: /raid <κανάλι>"
-  },
   "mc_ms_shield_on": {
     "message": "η λειτουργία ασπίδας είναι ενεργή"
   },
@@ -4102,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "δεν χρειάζεται λογαριασμός για το multichat — διάλεξε καρτέλα καναλιού από πάνω"
   },
-  "mc_social_no_posts": {
-    "message": "καμία ανάρτηση"
-  },
   "mc_social_no_posts_sub": {
     "message": "ακολούθησε άτομα ή ανάρτησε κάτι για να γεμίσει η καρτέλα"
   },
@@ -4777,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "απάντηση"
   },
   "mc_main_also_live_on": {
     "message": "live και στο $PLATS$",
@@ -5924,9 +5893,6 @@
   "hsbtn_applied": {
     "message": "εφαρμόστηκε"
   },
-  "hsbtn_login_removed": {
-    "message": "συνδέσου για να δεις τα αφαιρεμένα emotes"
-  },
   "hsbtn_no_removed": {
     "message": "κανένα αφαιρεμένο emote"
   },
@@ -6555,9 +6521,6 @@
   },
   "slash_desc_unmod": {
     "message": "αφαίρεση διαχειριστή"
-  },
-  "slash_desc_raid": {
-    "message": "raid σε άλλο κανάλι"
   },
   "slash_desc_raid": {
     "message": "raid σε άλλο κανάλι"

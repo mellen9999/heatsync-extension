@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "إلغاء المتابعة"
   },
-  "content_card_clip": {
-    "message": "مقطع"
-  },
   "content_card_clipping": {
     "message": "جارٍ إنشاء clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "الطوابع الزمنية"
-  },
-  "mc_settings_avatars": {
-    "message": "الصور الرمزية"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x افتراضي، 2x شبكية، 4x كبير"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "انشر على heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "يرسل إلى $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "أرسل إلى #$CHANNEL$",
@@ -2978,17 +2964,6 @@
   "mc_ms_usage_raid": {
     "message": "الاستخدام: /raid <القناة>"
   },
-  "mc_ms_raiding": {
-    "message": "جارٍ الهجوم على $P1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "mc_ms_usage_raid": {
-    "message": "الاستخدام: /raid <القناة>"
-  },
   "mc_ms_shield_on": {
     "message": "وضع الدرع مفعّل"
   },
@@ -4102,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "لا حاجة لحساب لـ multichat — اختر تبويب قناة بالأعلى"
   },
-  "mc_social_no_posts": {
-    "message": "لا منشورات"
-  },
   "mc_social_no_posts_sub": {
     "message": "تابع الناس أو انشر شيئًا لملء هذا التبويب"
   },
@@ -4777,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "رد"
   },
   "mc_main_also_live_on": {
     "message": "مباشر أيضًا على $PLATS$",
@@ -5924,9 +5893,6 @@
   "hsbtn_applied": {
     "message": "تم التطبيق"
   },
-  "hsbtn_login_removed": {
-    "message": "سجّل دخول لعرض الإيموتس المُزالة"
-  },
   "hsbtn_no_removed": {
     "message": "لا إيموتس مُزالة"
   },
@@ -6555,9 +6521,6 @@
   },
   "slash_desc_unmod": {
     "message": "اسحب صلاحية moderator"
-  },
-  "slash_desc_raid": {
-    "message": "شن غارة على قناة أخرى"
   },
   "slash_desc_raid": {
     "message": "شن غارة على قناة أخرى"

@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "팔로우 취소"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "clip 만드는 중…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "타임스탬프"
-  },
-  "mc_settings_avatars": {
-    "message": "아바타"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x 기본, 2x 레티나, 4x 크게"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "heatsync에 포스트..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "보내는 곳: $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "#$CHANNEL$에 전송",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "멀티챗은 계정 없이 가능 — 위에서 채널 탭을 골라"
   },
-  "mc_social_no_posts": {
-    "message": "게시글 없음"
-  },
   "mc_social_no_posts_sub": {
     "message": "사람을 팔로우하거나 글을 써서 이 탭을 채워봐"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "답글"
   },
   "mc_main_also_live_on": {
     "message": "$PLATS$에서도 live",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "적용됨"
-  },
-  "hsbtn_login_removed": {
-    "message": "삭제된 emote를 보려면 로그인"
   },
   "hsbtn_no_removed": {
     "message": "삭제된 emote 없음"

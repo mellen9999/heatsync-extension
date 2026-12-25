@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "bỏ theo dõi"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "đang tạo clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "dấu thời gian"
-  },
-  "mc_settings_avatars": {
-    "message": "ảnh đại diện"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x mặc định, 2x retina, 4x lớn"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "đăng lên heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "gửi tới $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "gửi tới #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "multichat không cần tài khoản — chọn tab kênh ở trên"
   },
-  "mc_social_no_posts": {
-    "message": "chưa có bài"
-  },
   "mc_social_no_posts_sub": {
     "message": "theo dõi ai đó hoặc đăng gì đó để lấp đầy tab này"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "trả lời"
   },
   "mc_main_also_live_on": {
     "message": "cũng đang live trên $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "đã áp dụng"
-  },
-  "hsbtn_login_removed": {
-    "message": "đăng nhập để xem emote đã gỡ"
   },
   "hsbtn_no_removed": {
     "message": "không có emote nào bị gỡ"

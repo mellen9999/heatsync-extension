@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "अनफ़ॉलो"
   },
-  "content_card_clip": {
-    "message": "क्लिप"
-  },
   "content_card_clipping": {
     "message": "clip बन रहा है…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "टाइमस्टैम्प"
-  },
-  "mc_settings_avatars": {
-    "message": "अवतार"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x डिफ़ॉल्ट, 2x रेटिना, 4x बड़ा"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "heatsync पर पोस्ट करें..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "$TARGETS$ पर भेजता है",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "#$CHANNEL$ को भेजें",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "multichat के लिए अकाउंट नहीं चाहिए — ऊपर से कोई चैनल टैब चुनो"
   },
-  "mc_social_no_posts": {
-    "message": "कोई पोस्ट नहीं"
-  },
   "mc_social_no_posts_sub": {
     "message": "इस टैब को भरने के लिए लोगों को फ़ॉलो करो या कुछ पोस्ट करो"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "जवाब"
   },
   "mc_main_also_live_on": {
     "message": "$PLATS$ पर भी live",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "लग गया"
-  },
-  "hsbtn_login_removed": {
-    "message": "हटाए गए emotes देखने के लिए लॉग इन करो"
   },
   "hsbtn_no_removed": {
     "message": "कोई हटाया emote नहीं"

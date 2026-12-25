@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "取消关注"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "正在创建 clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "时间戳"
-  },
-  "mc_settings_avatars": {
-    "message": "头像"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x 默认，2x 视网膜，4x 超大"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "发布到 heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "发送到 $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "发送到 #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "multichat 无需账号 — 在上方选择频道标签页"
   },
-  "mc_social_no_posts": {
-    "message": "暂无帖子"
-  },
   "mc_social_no_posts_sub": {
     "message": "关注用户或发点什么来填充此标签页"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "回复"
   },
   "mc_main_also_live_on": {
     "message": "同时在 $PLATS$ 直播",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "已应用"
-  },
-  "hsbtn_login_removed": {
-    "message": "登录后查看已移除的表情"
   },
   "hsbtn_no_removed": {
     "message": "没有已移除的表情"

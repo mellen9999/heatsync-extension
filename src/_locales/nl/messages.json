@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "ontvolgen"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "clippen…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "tijdstempels"
-  },
-  "mc_settings_avatars": {
-    "message": "avatars"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x standaard, 2x retina, 4x groot"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "plaats op heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "stuurt naar $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "stuur naar #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "voor multichat heb je geen account nodig — kies hierboven een kanaaltab"
   },
-  "mc_social_no_posts": {
-    "message": "geen posts"
-  },
   "mc_social_no_posts_sub": {
     "message": "volg mensen of post iets om deze tab te vullen"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "reageren"
   },
   "mc_main_also_live_on": {
     "message": "ook live op $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "toegepast"
-  },
-  "hsbtn_login_removed": {
-    "message": "log in om verwijderde emotes te zien"
   },
   "hsbtn_no_removed": {
     "message": "geen verwijderde emotes"

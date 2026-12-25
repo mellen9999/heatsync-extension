@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "takibi bırak"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "clip oluşturuluyor…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "zaman damgaları"
-  },
-  "mc_settings_avatars": {
-    "message": "avatarlar"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x varsayılan, 2x retina, 4x büyük"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "heatsync'e post at..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "şuraya gönderir: $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "#$CHANNEL$ kanalına gönder",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "multichat için hesap gerekmez — yukarıdan bir kanal tabı seç"
   },
-  "mc_social_no_posts": {
-    "message": "gönderi yok"
-  },
   "mc_social_no_posts_sub": {
     "message": "bu tabı doldurmak için insanları takip et veya bir şey paylaş"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "yanıtla"
   },
   "mc_main_also_live_on": {
     "message": "ayrıca $PLATS$ üzerinde canlı",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "uygulandı"
-  },
-  "hsbtn_login_removed": {
-    "message": "kaldırılan emote'ları görmek için giriş yap"
   },
   "hsbtn_no_removed": {
     "message": "kaldırılan emote yok"

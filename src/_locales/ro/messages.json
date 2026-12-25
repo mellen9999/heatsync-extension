@@ -261,9 +261,6 @@
   "content_card_unfollow": {
     "message": "nu mai urmări"
   },
-  "content_card_clip": {
-    "message": "clip"
-  },
   "content_card_clipping": {
     "message": "se face clip…"
   },
@@ -410,9 +407,6 @@
   },
   "mc_settings_timestamps": {
     "message": "marcaje de timp"
-  },
-  "mc_settings_avatars": {
-    "message": "avataruri"
   },
   "mc_settings_emote_size_desc": {
     "message": "1x implicit, 2x retina, 4x mare"
@@ -700,14 +694,6 @@
   },
   "mc_input_post_heatsync": {
     "message": "postează pe heatsync..."
-  },
-  "mc_input_send_tag_title": {
-    "message": "trimite către $TARGETS$",
-    "placeholders": {
-      "targets": {
-        "content": "$1"
-      }
-    }
   },
   "mc_input_send_channel": {
     "message": "trimite la #$CHANNEL$",
@@ -4091,9 +4077,6 @@
   "mc_social_home_note": {
     "message": "nu ai nevoie de cont pentru multichat — alege un tab de canal de mai sus"
   },
-  "mc_social_no_posts": {
-    "message": "nicio postare"
-  },
   "mc_social_no_posts_sub": {
     "message": "urmărește oameni sau postează ceva ca să umpli acest tab"
   },
@@ -4766,9 +4749,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_main_reply": {
-    "message": "răspunde"
   },
   "mc_main_also_live_on": {
     "message": "și live pe $PLATS$",
@@ -5912,9 +5892,6 @@
   },
   "hsbtn_applied": {
     "message": "aplicat"
-  },
-  "hsbtn_login_removed": {
-    "message": "autentifică-te ca să vezi emotes eliminate"
   },
   "hsbtn_no_removed": {
     "message": "nicio emote eliminată"

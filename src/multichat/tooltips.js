@@ -1170,6 +1170,7 @@ function renderProfileCard(p, platform, extras = {}) {
     renderPlusBadge: typeof subBadgeHtml === 'function' ? subBadgeHtml : () => '',
     renderBadge: typeof renderHsBadgeToken === 'function' ? renderHsBadgeToken : undefined,
     paintColor: typeof sanitizeColor === 'function' ? sanitizeColor : undefined,
+    timeFormat: getSetting('timestampFormat') === '12h' ? '12h' : '24h', // the clock pick, in the recent-logs strip too
   })
 }
 

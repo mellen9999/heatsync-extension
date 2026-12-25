@@ -290,6 +290,13 @@ describe('the clock is honoured wherever a stamp is drawn', () => {
     expect(at(13, 7, '12h')).toBe('1:07pm')
     expect(at(23, 59, '12h')).toBe('11:59pm')
   })
+  test('the hover card recent-logs strip follows the clock pick too', async () => {
+    const { hsCardLogTime } = await import('../src/lib/card-time.js')
+    const ts = new Date(2026, 11, 24, 14, 5).toISOString()
+    expect(hsCardLogTime(ts, { now: new Date(2026, 11, 24, 15, 0), format: '12h' })).toContain('2:05pm')
+    expect(hsCardLogTime(ts, { now: new Date(2026, 11, 24, 15, 0) })).toContain('14:05')
+    expect(strings(src('src/multichat/tooltips.js'))).toContain("timeFormat: getSetting('timestampFormat') === '12h'")
+  })
   test('the stream summary, search results and the profile card go through it, not their own clock', () => {
     expect(strings(src('src/multichat/stream-stats.js'))).not.toMatch(/getHours|toLocaleTimeString/)
     expect(strings(src('src/multichat/main-overlay.js'))).not.toMatch(/toLocaleTimeString/)

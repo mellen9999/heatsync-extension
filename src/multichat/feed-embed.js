@@ -275,7 +275,7 @@ function twitchClipEmbed(clipId) {
 /**
  * The channel and clip id of a kick clip link, or null. Two shapes are kick's own: the clip's page
  * (kick.com/<channel>/clips/<clip_id>) and a channel link that opens a clip (kick.com/<channel>?clip=<clip_id>).
- * A twin of the site's kickClipOf (client/embed/embed-parser.js): tests/kick-clip-link-is-the-sites.test.js holds
+ * A twin of the site's kickClipOf (client/embed/embed-parser.js): tests/a-kick-clip-link-is-a-card-in-both-shapes.test.js holds
  * the two to one body, so a shape the site learns is a shape this learns.
  */
 function kickClipOf(url) {

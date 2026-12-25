@@ -10,7 +10,7 @@ name: release-finish
 # heartbeat, and re-dispatches release.yml, whose every step is idempotent.
 #
 # In Actions rather than a systemd user timer (the pattern
-# scripts/cws-retry-publish.sh uses) for two reasons: the AMO credentials are
+# scripts/store-retry-publish.sh uses) for two reasons: the AMO credentials are
 # already repo secrets, and a release must not depend on a desktop being
 # powered on. The chrome web store leg stays local — its credentials are.
 

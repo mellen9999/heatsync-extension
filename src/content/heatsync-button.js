@@ -298,14 +298,29 @@
       }
     }
 
-    // Prune expired IndexedDB entries (prevents unbounded storage growth)
+    // Prune expired IndexedDB entries (prevents unbounded storage growth). The sweep reads every saved list to look at its
+    // timestamp, so it runs at most once an hour across every tab of this site (a stamp in the site's localStorage, taken
+    // before the sweep starts), not in every tab every 5 minutes. A list is only ever read inside its TTL (getCachedEmotes),
+    // so one that lingers an hour past it is never drawn, only held. No schema change: an index would need a version bump,
+    // and an old tab still holding the current version open blocks that upgrade (every cache call behind it would wait).
+    const PRUNE_STAMP_KEY = 'hs-emote-prune-at'
+    const PRUNE_EVERY = 1000 * 60 * 60
+    function pruneDue(now) {
+      try {
+        const last = Number(localStorage.getItem(PRUNE_STAMP_KEY)) || 0
+        if (last && now >= last && now - last < PRUNE_EVERY) return false
+        localStorage.setItem(PRUNE_STAMP_KEY, String(now))
+      } catch {} // no localStorage: sweep (once on load, then hourly), same as before but rarer
+      return true
+    }
     async function pruneExpiredCache() {
+      const now = Date.now()
+      if (!pruneDue(now)) return
       try {
         const db = await openDB()
         const tx = db.transaction('emotes', 'readwrite')
         const store = tx.objectStore('emotes')
         const request = store.openCursor()
-        const now = Date.now()
         request.onsuccess = () => {
           const cursor = request.result
           if (!cursor) return
@@ -316,9 +331,9 @@
         }
       } catch {}
     }
-    // Prune on load and every 5 minutes
+    // Prune on load (when due) and hourly
     pruneExpiredCache()
-    cleanup.setInterval(pruneExpiredCache, 300000)
+    cleanup.setIntervalIfVisible(pruneExpiredCache, PRUNE_EVERY)
 
     // Logged-in probe — read chrome.storage directly (this script is
     // ISOLATED world). The value only ever gates UI ("log in to add

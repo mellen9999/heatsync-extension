@@ -37,8 +37,7 @@ function boot() {
 
   const heard = []
   input.addEventListener('keydown', (e) => heard.push(e.key))
-  const press = (key) =>
-    input.dispatchEvent(new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+  const press = (key) => input.dispatchEvent(new win.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
   const normal = () => input.classList.contains('hs-vi-normal')
   return { doc, input, heard, press, normal }
 }

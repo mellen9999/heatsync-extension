@@ -41,8 +41,8 @@ function setup({ mounted, held, indexed }) {
     `let _desyncLoggedAt = 0\nconst _uidIndex = new Map(), _mentionIndex = new Map()\n${INDEXER}\n${BODY}\nreturn _reconcileMsgKeyIndex`,
   )(
     index,
-    held.length ? { id: 'kripp', frag } : null,
-    'kripp',
+    held.length ? { id: 'vorbo', frag } : null,
+    'vorbo',
     { __hsDiag: (e, x) => logged.push([e, x]) },
     () => false,
     () => renders++,

@@ -18,15 +18,15 @@ function make(sw, polled) {
 }
 
 test('a live twitch name does not light the same-named kick channel', () => {
-  const h = make(null, new Set(['twitch:xqc']))
-  expect(h.isChannelLive('xqc', 'twitch')).toBe(true)
-  expect(h.isChannelLive('xqc', 'kick')).toBe(false)
-  expect(h.tabIsLiveFromSets({ id: 'k', kick: 'xqc' })).toBe(false)
+  const h = make(null, new Set(['twitch:zq7']))
+  expect(h.isChannelLive('zq7', 'twitch')).toBe(true)
+  expect(h.isChannelLive('zq7', 'kick')).toBe(false)
+  expect(h.tabIsLiveFromSets({ id: 'k', kick: 'zq7' })).toBe(false)
 })
 
 test('a youtube-only tab lights from the followed-live snapshot', () => {
-  const h = make(new Set(['youtube:drdisrespect']), new Set())
-  expect(h.tabIsLiveFromSets({ id: 'dr', youtube: 'https://www.youtube.com/@DrDisrespect/live' })).toBe(true)
+  const h = make(new Set(['youtube:streamer_d_3']), new Set())
+  expect(h.tabIsLiveFromSets({ id: 'dr', youtube: 'https://www.youtube.com/@Streamer_d_3/live' })).toBe(true)
   expect(h.tabIsLiveFromSets({ id: 'dr', youtube: 'https://www.youtube.com/@someoneelse/live' })).toBe(false)
 })
 

@@ -39,11 +39,11 @@ function page({ channels, current = '', live = '' }) {
 describe('page emote sets past 20', () => {
   test('the stream on screen keeps its set however many others arrive after it', () => {
     const saved = Array.from({ length: 25 }, (_, i) => ({ id: `c${i}`, twitch: `c${i}`, kick: `c${i}` }))
-    const p = page({ channels: [{ id: 'jynxzi', twitch: 'jynxzi', kick: '' }, ...saved], current: 'jynxzi' })
-    p.land('jynxzi')
+    const p = page({ channels: [{ id: 'st_r10', twitch: 'st_r10', kick: '' }, ...saved], current: 'st_r10' })
+    p.land('st_r10')
     for (const c of saved) p.land(c.twitch)
     for (let i = 0; i < 30; i++) p.land(`picker-lookup-${i}`)
-    expect(p.caches.jynxzi).toBeInstanceOf(Map)
+    expect(p.caches.st_r10).toBeInstanceOf(Map)
     for (const c of saved) expect(p.caches[c.twitch]).toBeInstanceOf(Map)
   })
 

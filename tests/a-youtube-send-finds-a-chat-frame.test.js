@@ -7,7 +7,7 @@
  * with "receiving end does not exist". Both send paths took empty as final: a
  * send from heatsync.org acked ok:false with no reason, and the overlay's own
  * composer said "no response from tab". Neither ever opened the bridge tab
- * built for exactly this (gauntlet, lofigirl).
+ * built for exactly this (gauntlet, strm_yt8).
  *
  * The real sendYoutubeChat + bridge code is carved out of background.js and
  * run against fake tabs.
@@ -27,7 +27,7 @@ const VID = '0sfDth4lMLc'
 function load({
   watchAnswers = undefined,
   watchThrows = null,
-  bridgeAnswers = { ok: true, ytUsername: 'mellenpvp' },
+  bridgeAnswers = { ok: true, ytUsername: 'devownpvp' },
 } = {}) {
   const tabs = new Map([[1, { id: 1, url: `https://www.youtube.com/watch?v=${VID}` }]])
   const sent = []

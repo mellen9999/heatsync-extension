@@ -34,36 +34,36 @@ function load(channels) {
 }
 
 const merged = () => ({
-  id: 'xqc',
-  twitch: 'xqc',
-  kick: 'xqc',
-  youtube: 'https://youtube.com/@xqc',
+  id: 'zq7',
+  twitch: 'zq7',
+  kick: 'zq7',
+  youtube: 'https://youtube.com/@zq7',
   sendTargets: { twitch: true },
 })
-const single = () => ({ id: 'kripp', twitch: 'nl_kripp', kick: '', youtube: '' })
+const single = () => ({ id: 'vorbo', twitch: 'nl_vorbo', kick: '', youtube: '' })
 
 test('save unchanged: a merged tab and a single-leg tab are not duplicates of themselves', () => {
   const { mcChannelInputs, cfg } = load([merged(), single()])
   const [m, s] = cfg.channels
-  expect(mcChannelInputs('xqc', 'xqc', 'https://youtube.com/@xqc', m).err).toBe(null)
-  expect(mcChannelInputs('nl_kripp', '', '', s).err).toBe(null)
+  expect(mcChannelInputs('zq7', 'zq7', 'https://youtube.com/@zq7', m).err).toBe(null)
+  expect(mcChannelInputs('nl_vorbo', '', '', s).err).toBe(null)
 })
 
 test('the panel holds a stale copy after a sync swapped the objects: still not a duplicate', () => {
   const { mcChannelInputs, cfg } = load([merged(), single()])
   const held = cfg.channels[0] // what the open panel captured
   cfg.channels = cfg.channels.map((c) => ({ ...c })) // a sync from another tab
-  expect(mcChannelInputs('xqc', 'xqc', 'https://youtube.com/@xqc', held).err).toBe(null)
-  expect(mcChannelInputs('xqc', '', '', held).err).toBe(null) // dropping legs
-  expect(mcChannelInputs('xqc', 'newkick', '', held).err).toBe(null) // changing a leg
+  expect(mcChannelInputs('zq7', 'zq7', 'https://youtube.com/@zq7', held).err).toBe(null)
+  expect(mcChannelInputs('zq7', '', '', held).err).toBe(null) // dropping legs
+  expect(mcChannelInputs('zq7', 'newkick', '', held).err).toBe(null) // changing a leg
 })
 
 test('edit to another tab’s channels is still refused, held copy or not', () => {
   const { mcChannelInputs, cfg } = load([merged(), single()])
   const held = { ...cfg.channels[0] }
-  expect(mcChannelInputs('nl_kripp', '', '', held).err).toBe('mc_twitch_exists')
-  expect(mcChannelInputs('', 'kripp', '', held).err).toBe('mc_channel_exists')
-  expect(mcChannelInputs('', '', 'https://youtube.com/@xqc', cfg.channels[1]).err).toBe('mc_channel_exists')
+  expect(mcChannelInputs('nl_vorbo', '', '', held).err).toBe('mc_twitch_exists')
+  expect(mcChannelInputs('', 'vorbo', '', held).err).toBe('mc_channel_exists')
+  expect(mcChannelInputs('', '', 'https://youtube.com/@zq7', cfg.channels[1]).err).toBe('mc_channel_exists')
 })
 
 test('a sync keeps the objects an open panel holds, carrying the new values', () => {
@@ -72,11 +72,11 @@ test('a sync keeps the objects an open panel holds, carrying the new values', ()
   const b = single()
   const old = [a, b]
   const next = mcKeepChannelObjects(old, [
-    { id: 'xqc', twitch: 'xqc', kick: '', youtube: '' },
+    { id: 'zq7', twitch: 'zq7', kick: '', youtube: '' },
     { id: 'new', twitch: 'new', kick: '', youtube: '' },
   ])
   expect(next[0]).toBe(a)
-  expect(a).toEqual({ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }) // sendTargets gone with the sync
+  expect(a).toEqual({ id: 'zq7', twitch: 'zq7', kick: '', youtube: '' }) // sendTargets gone with the sync
   expect(next[1]).toEqual({ id: 'new', twitch: 'new', kick: '', youtube: '' })
   expect(next.length).toBe(2)
 })

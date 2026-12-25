@@ -2,7 +2,7 @@
  * highlightHashtagsInHtml must never fire inside an already-linkified url.
  *
  * Reported live 2026-07-22 with a real archive permalink:
- *   https://heatsync.org/logs/twitch/nl_kripp/2026-07-22?m=<uuid>#mb812bf1a-46d8-…
+ *   https://heatsync.org/logs/twitch/nl_vorbo/2026-07-22?m=<uuid>#mb812bf1a-46d8-…
  * The "#mb812bf1a" fragment is tag-shaped, so the hashtag pass wrapped it in
  * its own <a> — INSIDE the url's <a>. Nested anchors are invalid html5, so the
  * browser closes the outer link at that point: the fragment rendered magenta
@@ -43,7 +43,7 @@ const NESTED_ANCHOR_RE = /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/
 describe('highlightHashtagsInHtml — never inside an existing link', () => {
   test('the reported url: the #fragment stays part of the link', () => {
     const url =
-      'https://heatsync.org/logs/twitch/nl_kripp/2026-07-22?m=b812bf1a-46d8-4890-bbb5-c15c436a4b40#mb812bf1a-46d8-4890-bbb5-c15c436a4b40'
+      'https://heatsync.org/logs/twitch/nl_vorbo/2026-07-22?m=b812bf1a-46d8-4890-bbb5-c15c436a4b40#mb812bf1a-46d8-4890-bbb5-c15c436a4b40'
     const html = A(url, url)
     const out = highlightHashtagsInHtml(html)
     expect(out).toBe(html)

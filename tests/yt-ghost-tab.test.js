@@ -40,7 +40,7 @@ test('resolveYtLiveLabel: unresolved videoId yields empty (generic prompt), neve
 
 test('resolveYtLiveLabel: named channels pass through untouched', () => {
   // @handle page — handle, not a videoId shape
-  expect(resolveYtLiveLabel('lofigirl', { isYtVideoPage: false, autoVideoId: null, resolvedName: '' })).toBe('lofigirl')
+  expect(resolveYtLiveLabel('strm_yt8', { isYtVideoPage: false, autoVideoId: null, resolvedName: '' })).toBe('strm_yt8')
   // explicit live override that happens to be long
   expect(
     resolveYtLiveLabel('some_channel_name', { isYtVideoPage: true, autoVideoId: 'jfKfPfyJRdk', resolvedName: 'x' }),
@@ -64,11 +64,11 @@ test('resolveYtLiveLabel: empty/null channel yields empty string', () => {
 // pcAddAsChannel used to store identity.youtube raw, breaking ws-subscribe.
 
 test('identityYtLiveUrl: profile @handle wins, @ stripped once', () => {
-  expect(identityYtLiveUrl({ profile: { youtube_username: '@Kripparrian' } })).toBe(
-    'https://www.youtube.com/@Kripparrian/live',
+  expect(identityYtLiveUrl({ profile: { youtube_username: '@Vorboarrian' } })).toBe(
+    'https://www.youtube.com/@Vorboarrian/live',
   )
-  expect(identityYtLiveUrl({ profile: { youtube_username: 'Kripparrian' } })).toBe(
-    'https://www.youtube.com/@Kripparrian/live',
+  expect(identityYtLiveUrl({ profile: { youtube_username: 'Vorboarrian' } })).toBe(
+    'https://www.youtube.com/@Vorboarrian/live',
   )
 })
 
@@ -82,11 +82,11 @@ test('identityYtLiveUrl: identity.youtube fallback disambiguates UC id vs handle
   expect(identityYtLiveUrl({ identity: { youtube: 'UCC-uu-OXVVAasgmBLKKGnOg' } })).toBe(
     'https://www.youtube.com/channel/UCC-uu-OXVVAasgmBLKKGnOg/live',
   )
-  expect(identityYtLiveUrl({ identity: { youtube: 'kripparrian' } })).toBe('https://www.youtube.com/@kripparrian/live')
+  expect(identityYtLiveUrl({ identity: { youtube: 'vorboarrian' } })).toBe('https://www.youtube.com/@vorboarrian/live')
 })
 
 test('identityYtLiveUrl: no linkage yields empty string, never a guessed URL', () => {
   expect(identityYtLiveUrl(null)).toBe('')
   expect(identityYtLiveUrl({})).toBe('')
-  expect(identityYtLiveUrl({ identity: { twitch: 'nl_kripp' }, profile: {} })).toBe('')
+  expect(identityYtLiveUrl({ identity: { twitch: 'nl_vorbo' }, profile: {} })).toBe('')
 })

@@ -59,7 +59,7 @@ const params = (u) => new URL(u).searchParams
 
 describe('device follows asked about at the public route', () => {
   const follows = [
-    follow('123', 'Shroud'),
+    follow('123', 'Strm_4'),
     follow('kick_9', 'Foo_Bar'),
     follow('yt_UCabc', 'someone'),
     follow('456', 'bad name!'),
@@ -70,7 +70,7 @@ describe('device follows asked about at the public route', () => {
     expect(w.r.urls).toHaveLength(1)
     const q = params(w.r.urls[0])
     expect(w.r.urls[0].startsWith('https://heatsync.org/api/platform/live-status?')).toBe(true)
-    expect(q.get('channels')).toBe('shroud')
+    expect(q.get('channels')).toBe('strm_4')
     expect(q.get('kick_channels')).toBe('foo-bar')
     expect(w.r.headers[0]).toBe(null)
   })
@@ -81,7 +81,7 @@ describe('device follows asked about at the public route', () => {
     expect(w.r.urls.map((u) => params(u).get('channels').split(',').length)).toEqual([20, 20, 5])
   })
   test('a live one lights the badge, the snapshot and one toast through the gate', async () => {
-    const w = rig({ follows, status: () => ({ live: ['shroud'], kickLive: ['foo-bar'] }) })
+    const w = rig({ follows, status: () => ({ live: ['strm_4'], kickLive: ['foo-bar'] }) })
     w.setInit(true)
     await w.pollFollowedLive()
     expect(w.count()).toBe(2)
@@ -90,18 +90,18 @@ describe('device follows asked about at the public route', () => {
         .snap()
         .map((s) => s.key)
         .sort(),
-    ).toEqual(['kick:foo-bar', 'twitch:shroud'])
-    expect(w.r.toasts.map((t) => t.join(':')).sort()).toEqual(['kick:foo-bar', 'twitch:shroud'])
-    expect(w.r.announced.sort()).toEqual(['kick:foo-bar', 'twitch:shroud'])
+    ).toEqual(['kick:foo-bar', 'twitch:strm_4'])
+    expect(w.r.toasts.map((t) => t.join(':')).sort()).toEqual(['kick:foo-bar', 'twitch:strm_4'])
+    expect(w.r.announced.sort()).toEqual(['kick:foo-bar', 'twitch:strm_4'])
   })
   test('the went-live pick gate still decides who toasts, the badge counts everyone', async () => {
-    const w = rig({ follows, status: () => ({ live: ['shroud'], kickLive: ['foo-bar'] }), gate: (p) => p === 'kick' })
+    const w = rig({ follows, status: () => ({ live: ['strm_4'], kickLive: ['foo-bar'] }), gate: (p) => p === 'kick' })
     await w.pollFollowedLive()
     expect(w.count()).toBe(2)
     expect(w.r.toasts).toEqual([['kick', 'foo-bar']])
   })
   test('already live and still live is no new toast; a quiet poll adopts without announcing', async () => {
-    const w = rig({ follows, status: () => ({ live: ['shroud'], kickLive: [] }) })
+    const w = rig({ follows, status: () => ({ live: ['strm_4'], kickLive: [] }) })
     await w.pollFollowedLive({ quiet: true })
     expect(w.count()).toBe(1)
     expect(w.r.toasts).toEqual([])
@@ -112,14 +112,14 @@ describe('device follows asked about at the public route', () => {
     let live = []
     const w = rig({ follows, status: () => ({ live, kickLive: [] }) })
     await w.pollFollowedLive()
-    live = ['shroud']
+    live = ['strm_4']
     await w.pollFollowedLive()
-    expect(w.r.toasts).toEqual([['twitch', 'shroud']])
+    expect(w.r.toasts).toEqual([['twitch', 'strm_4']])
     await w.pollFollowedLive()
     expect(w.r.toasts).toHaveLength(1)
   })
   test('a failed call leaves the badge and snapshot as they were', async () => {
-    let body = { live: ['shroud'], kickLive: [] }
+    let body = { live: ['strm_4'], kickLive: [] }
     const w = rig({ follows, status: () => body })
     await w.pollFollowedLive({ quiet: true })
     body = 'down'

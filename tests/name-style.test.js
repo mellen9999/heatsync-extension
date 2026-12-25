@@ -52,7 +52,7 @@ describe('hsNameUid — the paint id for a (user_id, platform) pair', () => {
 describe('hsNameColour', () => {
   test('an explicit colour wins; null means none → the shared palette', () => {
     expect(ns.hsNameColour({ colour: '#00ff00', name: 'a' })).toBe('#00ff00')
-    expect(ns.hsNameColour({ colour: null, name: 'Mellen', login: 'mellen' })).toBe(hsUsernameColor('mellen'))
+    expect(ns.hsNameColour({ colour: null, name: 'Devown', login: 'devown' })).toBe(hsUsernameColor('devown'))
   })
   test('a twitch id never takes the heatsync-picked colour; kick and youtube do', () => {
     picked.set('123', '#ff00ff')
@@ -61,7 +61,7 @@ describe('hsNameColour', () => {
     expect(ns.hsNameColour({ uid: 'kick_9', name: 'a', login: 'a', platform: 'kick' })).toBe('#00ffff')
   })
   test('the display text never colours the name — the login does', () => {
-    expect(ns.hsNameColour({ name: '@mellen', login: 'mellen' })).toBe(hsUsernameColor('mellen'))
+    expect(ns.hsNameColour({ name: '@devown', login: 'devown' })).toBe(hsUsernameColor('devown'))
   })
 })
 

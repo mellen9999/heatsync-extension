@@ -22,14 +22,14 @@ function rig(over = {}) {
   env = {
     now: 1_000_000,
     on: true,
-    twitch: ['forsen'],
-    kick: ['xqc'],
+    twitch: ['strm_2'],
+    kick: ['zq7'],
     live: { twitch: '', kick: '' },
     me: '',
     answers: {}, // room → what the background answers ({ok, data}) or a function of it
     asked: [], // every message sent to the background
     repaints: [],
-    tab: 'forsen-tab',
+    tab: 'strm_2-tab',
     timers: [],
     intervals: [],
     ...over,
@@ -106,15 +106,15 @@ describe('a list off the wire', () => {
 
 describe('asking', () => {
   test('each open twitch and kick room, anonymously, with the count and the cap in the query', async () => {
-    env.twitch = ['forsen', 'Pokimane']
-    env.kick = ['xqc']
-    env.live = { twitch: 'summit1g', kick: 'summit1g' }
+    env.twitch = ['strm_2', 'Strm_pk8']
+    env.kick = ['zq7']
+    env.live = { twitch: 'strm_s_8', kick: 'strm_s_8' }
     await api.communityMutesPump()
     expect(env.asked.map((a) => a.path).sort()).toEqual([
-      '/api/community-mutes/forsen?threshold=25&limit=500',
-      '/api/community-mutes/pokimane?threshold=25&limit=500',
-      '/api/community-mutes/summit1g?threshold=25&limit=500',
-      '/api/community-mutes/xqc?threshold=25&limit=500',
+      '/api/community-mutes/strm_2?threshold=25&limit=500',
+      '/api/community-mutes/strm_pk8?threshold=25&limit=500',
+      '/api/community-mutes/strm_s_8?threshold=25&limit=500',
+      '/api/community-mutes/zq7?threshold=25&limit=500',
     ])
     for (const a of env.asked) {
       expect(a.type).toBe('api_fetch')
@@ -132,7 +132,7 @@ describe('asking', () => {
   })
 
   test('the count in the query is a fixed 25 (the count row is gone; no setting moves it)', async () => {
-    env.twitch = ['forsen']
+    env.twitch = ['strm_2']
     env.kick = []
     await api.communityMutesPump()
     expect(env.asked[0].path).toContain('threshold=25&')
@@ -146,7 +146,7 @@ describe('asking', () => {
 
   test('a room is asked again after ten minutes, not before', async () => {
     env.kick = []
-    env.answers.forsen = list(at('twitch', 'spammer'))
+    env.answers.strm_2 = list(at('twitch', 'spammer'))
     await api.communityMutesPump()
     env.now += 9 * 60_000
     await api.communityMutesPump()
@@ -158,18 +158,18 @@ describe('asking', () => {
 
   test('a failed ask keeps the list the channel had, and is tried again in a minute', async () => {
     env.kick = []
-    env.answers.forsen = list(at('twitch', 'spammer'))
+    env.answers.strm_2 = list(at('twitch', 'spammer'))
     await api.communityMutesPump()
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(true)
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(true)
     env.now += 11 * 60_000
-    env.answers.forsen = { ok: false, status: 429 }
+    env.answers.strm_2 = { ok: false, status: 429 }
     await api.communityMutesPump()
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(true) // kept
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(true) // kept
     env.now += 30_000
     await api.communityMutesPump()
     expect(env.asked.length).toBe(2) // not yet
     env.now += 31_000
-    env.answers.forsen = list(at('twitch', 'spammer'))
+    env.answers.strm_2 = list(at('twitch', 'spammer'))
     await api.communityMutesPump()
     expect(env.asked.length).toBe(3)
   })
@@ -191,85 +191,85 @@ describe('asking', () => {
 
 describe('hiding', () => {
   beforeEach(async () => {
-    env.answers.forsen = list(at('twitch', 'spammer'), at('kick', 'kickbot'), at(null, 'everywhere'))
-    env.answers.xqc = list(at('kick', 'xqcspam'))
+    env.answers.strm_2 = list(at('twitch', 'spammer'), at('kick', 'kickbot'), at(null, 'everywhere'))
+    env.answers.zq7 = list(at('kick', 'zq7spam'))
     await api.communityMutesPump()
   })
 
   test("a name on a channel's list is hidden in that channel", () => {
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(true)
-    expect(api.communityMuteHides(line('Spammer', 'Forsen'))).toBe(true)
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(true)
+    expect(api.communityMuteHides(line('Spammer', 'Strm_2'))).toBe(true)
   })
 
   test("not in another channel: the list is the channel's own", () => {
-    expect(api.communityMuteHides(line('spammer', 'xqc'))).toBe(false)
-    expect(api.communityMuteHides(line('xqcspam', 'forsen', 'kick'))).toBe(false)
+    expect(api.communityMuteHides(line('spammer', 'zq7'))).toBe(false)
+    expect(api.communityMuteHides(line('zq7spam', 'strm_2', 'kick'))).toBe(false)
   })
 
   test('a platform-named entry hides on that platform only; a bare one on any', () => {
-    expect(api.communityMuteHides(line('kickbot', 'forsen', 'kick'))).toBe(true)
-    expect(api.communityMuteHides(line('kickbot', 'forsen', 'twitch'))).toBe(false)
-    expect(api.communityMuteHides(line('spammer', 'forsen', 'kick'))).toBe(false)
-    expect(api.communityMuteHides(line('everywhere', 'forsen', 'kick'))).toBe(true)
-    expect(api.communityMuteHides(line('everywhere', 'forsen'))).toBe(true)
+    expect(api.communityMuteHides(line('kickbot', 'strm_2', 'kick'))).toBe(true)
+    expect(api.communityMuteHides(line('kickbot', 'strm_2', 'twitch'))).toBe(false)
+    expect(api.communityMuteHides(line('spammer', 'strm_2', 'kick'))).toBe(false)
+    expect(api.communityMuteHides(line('everywhere', 'strm_2', 'kick'))).toBe(true)
+    expect(api.communityMuteHides(line('everywhere', 'strm_2'))).toBe(true)
   })
 
   test('twitch rows carry no platform and read as twitch', () => {
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(true)
-    expect(api.communityMuteHides(line('spammer', 'forsen', 'twitch'))).toBe(true)
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(true)
+    expect(api.communityMuteHides(line('spammer', 'strm_2', 'twitch'))).toBe(true)
   })
 
   test('a youtube row is never hidden by a twitch or kick list', () => {
-    expect(api.communityMuteHides(line('everywhere', 'forsen', 'youtube'))).toBe(false)
+    expect(api.communityMuteHides(line('everywhere', 'strm_2', 'youtube'))).toBe(false)
   })
 
   test('your own line is never hidden', () => {
     env.me = 'spammer'
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(false)
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(false)
   })
 
   test('a row with no author or no room (a notice) is never hidden', () => {
-    expect(api.communityMuteHides({ text: 'a raid', channel: 'forsen' })).toBe(false)
+    expect(api.communityMuteHides({ text: 'a raid', channel: 'strm_2' })).toBe(false)
     expect(api.communityMuteHides({ user: 'spammer', text: 'x' })).toBe(false)
   })
 
   test('the first answer with a list draws the open tab again; the same list again does not', async () => {
-    expect(env.repaints).toEqual(['forsen-tab'])
+    expect(env.repaints).toEqual(['strm_2-tab'])
     env.now += 11 * 60_000
     await api.communityMutesPump()
-    expect(env.repaints).toEqual(['forsen-tab'])
+    expect(env.repaints).toEqual(['strm_2-tab'])
   })
 
   test('a changed list draws it again', async () => {
     env.now += 11 * 60_000
-    env.answers.forsen = list(at('twitch', 'someone-else'))
+    env.answers.strm_2 = list(at('twitch', 'someone-else'))
     await api.communityMutesPump()
     expect(env.repaints.length).toBe(2)
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(false)
-    expect(api.communityMuteHides(line('someone-else', 'forsen'))).toBe(true)
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(false)
+    expect(api.communityMuteHides(line('someone-else', 'strm_2'))).toBe(true)
   })
 
   test('a channel that is no longer open loses its list', async () => {
     env.now += 11 * 60_000
     env.kick = []
     await api.communityMutesPump()
-    expect(api.communityMuteHides(line('xqcspam', 'xqc', 'kick'))).toBe(false)
-    expect(api.lists().has('xqc')).toBe(false)
+    expect(api.communityMuteHides(line('zq7spam', 'zq7', 'kick'))).toBe(false)
+    expect(api.lists().has('zq7')).toBe(false)
   })
 })
 
 describe('the switch', () => {
   test('off drops every list at once and draws the tab again so the lines come back', async () => {
     env.kick = []
-    env.answers.forsen = list(at('twitch', 'spammer'))
+    env.answers.strm_2 = list(at('twitch', 'spammer'))
     await api.communityMutesPump()
     env.repaints.length = 0
     env.on = false
     api.communityMutesSettingChanged()
     expect(api.lists().size).toBe(0)
     expect(api.askedAt().size).toBe(0)
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(false)
-    expect(env.repaints).toEqual(['forsen-tab'])
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(false)
+    expect(env.repaints).toEqual(['strm_2-tab'])
   })
 
   test('off with nothing held draws nothing', () => {
@@ -291,21 +291,21 @@ describe('the switch', () => {
   test('an answer that lands after the switch went off is thrown away', async () => {
     env.kick = []
     let release
-    env.answers.forsen = () => new Promise((r) => (release = () => r(list(at('twitch', 'spammer')))))
+    env.answers.strm_2 = () => new Promise((r) => (release = () => r(list(at('twitch', 'spammer')))))
     const pump = api.communityMutesPump()
     await new Promise((r) => setTimeout(r, 0))
     env.on = false
     api.communityMutesSettingChanged()
     release()
     await pump
-    expect(api.communityMuteHides(line('spammer', 'forsen'))).toBe(false)
+    expect(api.communityMuteHides(line('spammer', 'strm_2'))).toBe(false)
     expect(api.lists().size).toBe(0)
   })
 
   test('the settings tab is not drawn over', async () => {
     env.kick = []
     api.setTab('settings')
-    env.answers.forsen = list(at('twitch', 'spammer'))
+    env.answers.strm_2 = list(at('twitch', 'spammer'))
     await api.communityMutesPump()
     expect(env.repaints).toEqual([])
   })

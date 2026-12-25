@@ -11,7 +11,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8')
 const warn = async (frame) => {
   const sw = await bootSw({
     cookies: [{ name: 'auth', value: 'tok-1', domain: 'heatsync.org' }],
-    tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }],
+    tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }],
     sockets: 'open',
   })
   sw.socket().receive(frame)

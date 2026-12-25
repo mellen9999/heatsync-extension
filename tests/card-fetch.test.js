@@ -67,13 +67,13 @@ describe('fetchCardPayload — one POST /api/card, 60s LRU + in-flight dedupe', 
 
   test('fires exactly one request for a fresh identity, with the right body shape', async () => {
     const { calls, apiFetch, resolveNext } = makeFetch()
-    const fetchCardPayload = makeFn(apiFetch, { channels: [{ id: 'x', twitch: 'forsen' }] })
-    const p = fetchCardPayload('twitch', 'someone', 'forsen')
+    const fetchCardPayload = makeFn(apiFetch, { channels: [{ id: 'x', twitch: 'strm_2' }] })
+    const p = fetchCardPayload('twitch', 'someone', 'strm_2')
     expect(calls).toHaveLength(1)
     expect(calls[0].path).toBe('/api/card')
     expect(calls[0].opts).toEqual({
       method: 'POST',
-      body: { platform: 'twitch', login: 'someone', channel: 'forsen', openChannels: ['twitch:forsen'] },
+      body: { platform: 'twitch', login: 'someone', channel: 'strm_2', openChannels: ['twitch:strm_2'] },
     })
     resolveNext({ profile: { id: 1 }, followage: null, corpus: null, note: null, recent: null })
     const payload = await p
@@ -157,12 +157,12 @@ describe('fetchCardPayload — one POST /api/card, 60s LRU + in-flight dedupe', 
     const { calls, apiFetch } = makeFetch()
     const fetchCardPayload = makeFn(apiFetch, {
       channels: [
-        { id: 'a', twitch: 'Forsen', kick: 'forsen' },
-        { id: 'b', twitch: 'xQc' },
+        { id: 'a', twitch: 'Strm_2', kick: 'strm_2' },
+        { id: 'b', twitch: 'zQ7' },
       ],
     })
     fetchCardPayload('twitch', 'someone', null)
-    expect(calls[0].opts.body.openChannels.sort()).toEqual(['kick:forsen', 'twitch:forsen', 'twitch:xqc'])
+    expect(calls[0].opts.body.openChannels.sort()).toEqual(['kick:strm_2', 'twitch:strm_2', 'twitch:zq7'])
   })
 })
 
@@ -219,7 +219,7 @@ describe('resolveFollowageRows — /api/card followage, gql fallback only when d
     let rows = null
     resolveFollowageRows(
       'someone',
-      'forsen',
+      'strm_2',
       { followedAt: '2020-01-01', followerCount: 5, channelFollowedAt: null },
       (r) => {
         rows = r
@@ -239,13 +239,13 @@ describe('resolveFollowageRows — /api/card followage, gql fallback only when d
       return { followedAt: '2021-06-01', followerCount: 9, channelFollowedAt: null }
     })
     let rows = null
-    resolveFollowageRows('someone', 'forsen', { degraded: true }, (r) => {
+    resolveFollowageRows('someone', 'strm_2', { degraded: true }, (r) => {
       rows = r
     })
     await Promise.resolve()
     await Promise.resolve()
-    expect(gqlCalls).toEqual([['someone', 'forsen']])
-    expect(rows.find((r) => r.k === 'ch-follow').value).toContain('forsen')
+    expect(gqlCalls).toEqual([['someone', 'strm_2']])
+    expect(rows.find((r) => r.k === 'ch-follow').value).toContain('strm_2')
   })
 
   test('an absent payload.followage (no part at all) ALSO falls back to gql — absent and degraded are the same signal', async () => {
@@ -254,7 +254,7 @@ describe('resolveFollowageRows — /api/card followage, gql fallback only when d
       gqlCalled = true
       return { followedAt: null, followerCount: null, channelFollowedAt: null }
     })
-    resolveFollowageRows('someone', 'forsen', null, () => {})
+    resolveFollowageRows('someone', 'strm_2', null, () => {})
     await Promise.resolve()
     expect(gqlCalled).toBe(true)
   })
@@ -262,7 +262,7 @@ describe('resolveFollowageRows — /api/card followage, gql fallback only when d
   test('a gql fallback that itself resolves null never calls onRows', async () => {
     let onRowsCalled = false
     const resolveFollowageRows = makeFn(async () => null)
-    resolveFollowageRows('someone', 'forsen', { degraded: true }, () => {
+    resolveFollowageRows('someone', 'strm_2', { degraded: true }, () => {
       onRowsCalled = true
     })
     await Promise.resolve()
@@ -294,7 +294,7 @@ describe('pcMergeRecent — server /api/card recent + local buffer, deduped', ()
   test('server-only: passthrough, capped at 8, newest first', () => {
     const server = Array.from({ length: 10 }, (_, i) => ({
       timestamp: new Date(2024, 0, i + 1).toISOString(),
-      channel: 'forsen',
+      channel: 'strm_2',
       message: `msg${i}`,
       messageHtml: null,
       permalink: `https://heatsync.org/log/${i}`,
@@ -309,7 +309,7 @@ describe('pcMergeRecent — server /api/card recent + local buffer, deduped', ()
   })
 
   test('a local-only line the archive has not caught up on yet is added, with no permalink', () => {
-    const pcMergeRecent = makeFn([{ user: 'someone', text: 'brand new', time: Date.now(), channel: 'forsen' }])
+    const pcMergeRecent = makeFn([{ user: 'someone', text: 'brand new', time: Date.now(), channel: 'strm_2' }])
     const out = pcMergeRecent([], 'someone')
     expect(out).toHaveLength(1)
     expect(out[0].message).toBe('brand new')
@@ -321,9 +321,9 @@ describe('pcMergeRecent — server /api/card recent + local buffer, deduped', ()
 
   test('a local line already present on the server (same channel+text) is not duplicated', () => {
     const server = [
-      { timestamp: new Date().toISOString(), channel: 'forsen', message: 'hey', messageHtml: null, permalink: 'x' },
+      { timestamp: new Date().toISOString(), channel: 'strm_2', message: 'hey', messageHtml: null, permalink: 'x' },
     ]
-    const local = [{ user: 'someone', text: 'hey', time: Date.now(), channel: 'forsen' }]
+    const local = [{ user: 'someone', text: 'hey', time: Date.now(), channel: 'strm_2' }]
     const pcMergeRecent = makeFn(local)
     const out = pcMergeRecent(server, 'someone')
     expect(out).toHaveLength(1)
@@ -332,9 +332,9 @@ describe('pcMergeRecent — server /api/card recent + local buffer, deduped', ()
 
   test('the same text in a DIFFERENT channel is not deduped — channel is part of the key', () => {
     const server = [
-      { timestamp: new Date().toISOString(), channel: 'forsen', message: 'hey', messageHtml: null, permalink: 'x' },
+      { timestamp: new Date().toISOString(), channel: 'strm_2', message: 'hey', messageHtml: null, permalink: 'x' },
     ]
-    const local = [{ user: 'someone', text: 'hey', time: Date.now(), channel: 'xqc' }]
+    const local = [{ user: 'someone', text: 'hey', time: Date.now(), channel: 'zq7' }]
     const pcMergeRecent = makeFn(local)
     const out = pcMergeRecent(server, 'someone')
     expect(out).toHaveLength(2)
@@ -342,8 +342,8 @@ describe('pcMergeRecent — server /api/card recent + local buffer, deduped', ()
 
   test('local rows with no text or no time are dropped, not passed through as garbage', () => {
     const local = [
-      { user: 'someone', text: '', time: Date.now(), channel: 'forsen' },
-      { user: 'someone', text: 'real one', time: null, channel: 'forsen' },
+      { user: 'someone', text: '', time: Date.now(), channel: 'strm_2' },
+      { user: 'someone', text: 'real one', time: null, channel: 'strm_2' },
     ]
     const pcMergeRecent = makeFn(local)
     expect(pcMergeRecent([], 'someone')).toBeNull()

@@ -30,7 +30,7 @@ test("two tabs' dismissals both stay", async () => {
   const b = tab(store)
   await a.load()
   await b.load() // both loaded before either dismissed
-  await a.dismiss('xqc')
-  await b.dismiss('kripp')
-  expect([...store.v].sort()).toEqual(['kripp', 'xqc'])
+  await a.dismiss('zq7')
+  await b.dismiss('vorbo')
+  expect([...store.v].sort()).toEqual(['vorbo', 'zq7'])
 })

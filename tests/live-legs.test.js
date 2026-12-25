@@ -51,14 +51,14 @@ describe('liveLegKeys', () => {
   test('primary first, then the other platforms and second accounts', () => {
     const c = card(
       'twitch',
-      'ZackRawrr',
+      'Strm_tw_5',
       9,
-      { twitch: 'zackrawrr', kick: 'Asmongold' },
+      { twitch: 'strm_tw_5', kick: 'Strm_kk_6' },
       {
-        secondaryLegs: [{ platform: 'twitch', username: 'asmongold' }],
+        secondaryLegs: [{ platform: 'twitch', username: 'strm_kk_6' }],
       },
     )
-    expect(liveLegKeys(c)).toEqual(['twitch:zackrawrr', 'kick:asmongold', 'twitch:asmongold'])
+    expect(liveLegKeys(c)).toEqual(['twitch:strm_tw_5', 'kick:strm_kk_6', 'twitch:strm_kk_6'])
   })
 
   test('hostile shapes are dropped, never thrown on', () => {
@@ -81,9 +81,9 @@ describe('liveTransitions (the poll)', () => {
   test('a new card on two platforms is one go-live, on its primary', () => {
     const st = fresh()
     liveTransitions([], st, 1e9, true)
-    const r = liveTransitions([card('kick', 'xqc', 50, { twitch: 'xqc', kick: 'xqc' })], st, 1e9, false)
-    expect(names(r)).toEqual(['kick:xqc'])
-    expect(st.lastNotifiedAt['twitch:xqc']).toBe(1e9)
+    const r = liveTransitions([card('kick', 'zq7', 50, { twitch: 'zq7', kick: 'zq7' })], st, 1e9, false)
+    expect(names(r)).toEqual(['kick:zq7'])
+    expect(st.lastNotifiedAt['twitch:zq7']).toBe(1e9)
   })
 
   test('the primary changing hands as audiences cross is no news', () => {
@@ -95,10 +95,10 @@ describe('liveTransitions (the poll)', () => {
 
   test('a youtube simulcast joining a live twitch card is no news', () => {
     const st = fresh()
-    liveTransitions([card('twitch', 'esfandtv', 9000)], st, 1e9, true)
-    const r = liveTransitions([card('twitch', 'esfandtv', 9500, { youtube: 'EsfandTV' })], st, 1e9 + 120e3, false)
+    liveTransitions([card('twitch', 'strm_e18', 9000)], st, 1e9, true)
+    const r = liveTransitions([card('twitch', 'strm_e18', 9500, { youtube: 'Strm_e18' })], st, 1e9 + 120e3, false)
     expect(names(r)).toEqual([])
-    expect(st.peers['youtube:esfandtv']).toEqual(['twitch:esfandtv', 'youtube:esfandtv'])
+    expect(st.peers['youtube:strm_e18']).toEqual(['twitch:strm_e18', 'youtube:strm_e18'])
   })
 
   test('off, then live again after the throttle, is news; inside it is not', () => {
@@ -127,9 +127,9 @@ describe('pushedGoLive (the socket)', () => {
 
   test("divergent handles are one person through the last poll's card", () => {
     const st = fresh()
-    liveTransitions([card('twitch', 'zackrawrr', 9, { kick: 'asmongold' })], st, 1e9, true)
-    expect(pushedGoLive('kick:asmongold', st, 1e9 + 5e3)).toMatchObject({ peerLive: true, notify: false })
-    expect(samePersonKeys('kick:asmongold', st.peers)).toContain('twitch:zackrawrr')
+    liveTransitions([card('twitch', 'strm_tw_5', 9, { kick: 'strm_kk_6' })], st, 1e9, true)
+    expect(pushedGoLive('kick:strm_kk_6', st, 1e9 + 5e3)).toMatchObject({ peerLive: true, notify: false })
+    expect(samePersonKeys('kick:strm_kk_6', st.peers)).toContain('twitch:strm_tw_5')
   })
 
   test('an unrelated channel still notifies', () => {

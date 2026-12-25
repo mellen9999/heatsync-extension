@@ -5,7 +5,7 @@ import { mainSource } from './main-src.js'
 
 // A went-live / switch row names the streamer like a chat row: colour, paint
 // and the third-party badges keyed to the twitch id chat already resolved.
-const knownUserIds = new Map([['twitch:quin69', '71092938']])
+const knownUserIds = new Map([['twitch:usr_q9', '10000001']])
 const G = {
   isPaintLookupSafeId,
   escapeHtml,
@@ -18,7 +18,7 @@ const G = {
   queueMcCosmeticsLookup() {},
   queueNameColorLookup() {},
   hsPaintRender: (uid, name) =>
-    uid === '71092938' ? { cls: 'hs-paint-x', html: escapeHtml(name), splitAttr: ' data-hs-split="1"' } : null,
+    uid === '10000001' ? { cls: 'hs-paint-x', html: escapeHtml(name), splitAttr: ' data-hs-split="1"' } : null,
   paintPhaseNow: () => '0s',
   hsNameColourDecl: (c) => `--hs-name-c:${c}`,
   getMcPaintStyle: () => '',
@@ -39,8 +39,8 @@ afterAll(() => {
 
 describe('stream-event streamer name', () => {
   test('a known twitch id gives the name its paint and its badges', () => {
-    const p = ns.hsNameParts({ name: 'quin69', platform: 'twitch', colour: '', login: 'quin69' })
-    expect(p.uid).toBe('71092938')
+    const p = ns.hsNameParts({ name: 'usr_q9', platform: 'twitch', colour: '', login: 'usr_q9' })
+    expect(p.uid).toBe('10000001')
     expect(p.cls).toBe('hs-paint-x')
     expect(ns.hsNameBadges(p)).toContain('hs-mc-bttv-badge')
   })

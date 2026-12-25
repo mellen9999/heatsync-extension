@@ -227,62 +227,62 @@ describe('the push switch', () => {
 describe('the went-live gate', () => {
   test('all channels: every channel passes', async () => {
     const r = rig({ local: { hs_golive_mode: 'all' } })
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
-    expect(await r.api.claimGoLiveToast('kick', 'xqc', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('kick', 'zq7', 'online')).toBe(true)
   })
 
   test('only picked: an unpicked channel is refused, a picked one passes (any case)', async () => {
-    const r = rig({ local: { hs_golive_mode: 'picked', hs_golive_picks: ['twitch/shroud'] } })
-    expect(await r.api.claimGoLiveToast('twitch', 'xqc', 'online')).toBe(false)
-    expect(await r.api.claimGoLiveToast('kick', 'shroud', 'online')).toBe(false)
-    expect(await r.api.claimGoLiveToast('twitch', 'Shroud', 'online')).toBe(true)
+    const r = rig({ local: { hs_golive_mode: 'picked', hs_golive_picks: ['twitch/strm_4'] } })
+    expect(await r.api.claimGoLiveToast('twitch', 'zq7', 'online')).toBe(false)
+    expect(await r.api.claimGoLiveToast('kick', 'strm_4', 'online')).toBe(false)
+    expect(await r.api.claimGoLiveToast('twitch', 'Strm_4', 'online')).toBe(true)
   })
 
   test('a refused channel does not spend the broadcast: picking it later still toasts', async () => {
     const r = rig({ local: { hs_golive_mode: 'picked', hs_golive_picks: [] } })
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(false)
-    r.store.hs_golive_picks = ['twitch/shroud']
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(false)
+    r.store.hs_golive_picks = ['twitch/strm_4']
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
   })
 
   test('a repeat went-live for the same broadcast is refused, from any surface', async () => {
     const r = rig()
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(false) // second tab / server replay
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(false) // second tab / server replay
     r.now.t += 60_000
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(false) // a minute later still
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(false) // a minute later still
   })
 
   test('two tabs asking at the same instant get one toast between them', async () => {
     const r = rig()
-    const got = await Promise.all([1, 2, 3].map(() => r.api.claimGoLiveToast('twitch', 'shroud', 'online')))
+    const got = await Promise.all([1, 2, 3].map(() => r.api.claimGoLiveToast('twitch', 'strm_4', 'online')))
     expect(got.filter(Boolean).length).toBe(1)
   })
 
   test('offline ends the broadcast: the next go-live toasts again', async () => {
     const r = rig()
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
-    await r.api.endGoLiveBroadcast('twitch', 'shroud')
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
+    await r.api.endGoLiveBroadcast('twitch', 'strm_4')
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
   })
 
   test('a missed offline cannot silence a channel forever', async () => {
     const r = rig()
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
     r.now.t += 13 * 3600 * 1000
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
   })
 
   test('a game switch follows the pick but is not a second go-live', async () => {
-    const r = rig({ local: { hs_golive_mode: 'picked', hs_golive_picks: ['twitch/shroud'] } })
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'update')).toBe(true)
-    expect(await r.api.claimGoLiveToast('twitch', 'xqc', 'update')).toBe(false)
+    const r = rig({ local: { hs_golive_mode: 'picked', hs_golive_picks: ['twitch/strm_4'] } })
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'update')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'zq7', 'update')).toBe(false)
   })
 
   test('junk in storage reads as all channels', async () => {
     const r = rig({ local: { hs_golive_mode: 'banana', hs_golive_picks: 'nope' } })
-    expect(await r.api.claimGoLiveToast('twitch', 'shroud', 'online')).toBe(true)
+    expect(await r.api.claimGoLiveToast('twitch', 'strm_4', 'online')).toBe(true)
   })
 })
 
@@ -303,36 +303,36 @@ describe('mode + picks reach the server through the site api', () => {
   })
 
   test('pick: reads the saved set first so a pick made on the site is not wiped, then replaces it', async () => {
-    const r = rig({ server: { picks: [{ platform: 'kick', channel: 'xqc' }] } })
-    const res = await r.api.goLivePick(['twitch/shroud'], true)
+    const r = rig({ server: { picks: [{ platform: 'kick', channel: 'zq7' }] } })
+    const res = await r.api.goLivePick(['twitch/strm_4'], true)
     expect(res.ok).toBe(true)
     expect(r.calls.indexOf('GET /api/push/picks')).toBeLessThan(r.calls.indexOf('PUT /api/push/picks'))
     expect(r.state.picks).toEqual([
-      { platform: 'kick', channel: 'xqc' },
-      { platform: 'twitch', channel: 'shroud' },
+      { platform: 'kick', channel: 'zq7' },
+      { platform: 'twitch', channel: 'strm_4' },
     ])
-    expect(r.store.hs_golive_picks).toEqual(['kick/xqc', 'twitch/shroud'])
+    expect(r.store.hs_golive_picks).toEqual(['kick/zq7', 'twitch/strm_4'])
   })
 
   test('unpick removes only that channel', async () => {
     const r = rig({
       server: {
         picks: [
-          { platform: 'kick', channel: 'xqc' },
-          { platform: 'twitch', channel: 'shroud' },
+          { platform: 'kick', channel: 'zq7' },
+          { platform: 'twitch', channel: 'strm_4' },
         ],
       },
     })
-    await r.api.goLivePick(['twitch/shroud'], false)
-    expect(r.state.picks).toEqual([{ platform: 'kick', channel: 'xqc' }])
+    await r.api.goLivePick(['twitch/strm_4'], false)
+    expect(r.state.picks).toEqual([{ platform: 'kick', channel: 'zq7' }])
   })
 
   test('a failed save leaves the cached picks as they were', async () => {
-    const r = rig({ local: { hs_golive_picks: ['kick/xqc'] } })
+    const r = rig({ local: { hs_golive_picks: ['kick/zq7'] } })
     r.state.failPut = true
-    const res = await r.api.goLivePick(['twitch/shroud'], true)
+    const res = await r.api.goLivePick(['twitch/strm_4'], true)
     expect(res.ok).toBe(false)
-    expect(r.store.hs_golive_picks).toEqual(['kick/xqc'])
+    expect(r.store.hs_golive_picks).toEqual(['kick/zq7'])
   })
 
   test('refresh copies the server mode + picks into the cache', async () => {
@@ -381,11 +381,11 @@ describe('existing rate guard (kept, proven)', () => {
     const NOW = 10 * 3600 * 1000
     const state = (at) => ({
       lastSeenLive: {},
-      lastNotifiedAt: at === undefined ? {} : { 'twitch:shroud': at },
+      lastNotifiedAt: at === undefined ? {} : { 'twitch:strm_4': at },
       peers: {},
     })
-    expect(pushedGoLive('twitch:shroud', state(NOW - 60_000), NOW).notify).toBe(false)
-    expect(pushedGoLive('twitch:shroud', state(), NOW).notify).toBe(true)
+    expect(pushedGoLive('twitch:strm_4', state(NOW - 60_000), NOW).notify).toBe(false)
+    expect(pushedGoLive('twitch:strm_4', state(), NOW).notify).toBe(true)
   })
 })
 

@@ -19,8 +19,8 @@ const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8')
 const EN = JSON.parse(read('src', '_locales', 'en', 'messages.json'))
 
 const stream = (o) => ({
-  username: 'xqc',
-  displayName: 'xQc',
+  username: 'zq7',
+  displayName: 'zQ7',
   platform: 'twitch',
   category: 'Just Chatting',
   viewerCount: 1200,
@@ -30,14 +30,14 @@ const stream = (o) => ({
 
 describe('the rows', () => {
   test('a streamer live on twitch and kick is one row with both legs', () => {
-    const { rows } = hotRows([stream({ platformUsernames: { twitch: 'XQC', kick: 'xqc' } })], { adultHidden: true })
+    const { rows } = hotRows([stream({ platformUsernames: { twitch: 'ZQ7', kick: 'zq7' } })], { adultHidden: true })
     expect(rows).toHaveLength(1)
-    expect(rows[0]).toMatchObject({ name: 'xQc', legs: { twitch: 'xqc', kick: 'xqc' }, viewers: 1200, heat: 87 })
+    expect(rows[0]).toMatchObject({ name: 'zQ7', legs: { twitch: 'zq7', kick: 'zq7' }, viewers: 1200, heat: 87 })
   })
 
   test('a row with no platformUsernames is its own platform and name', () => {
-    const { rows } = hotRows([stream({ platform: 'kick', username: 'trainwreckstv' })], { adultHidden: true })
-    expect(rows[0].legs).toEqual({ kick: 'trainwreckstv' })
+    const { rows } = hotRows([stream({ platform: 'kick', username: 'streamer_t_17' })], { adultHidden: true })
+    expect(rows[0].legs).toEqual({ kick: 'streamer_t_17' })
   })
 
   test('a youtube row is its handle, else its channel id', () => {
@@ -191,25 +191,25 @@ describe('the picker', () => {
   })
 
   test('a tap adds the stream as a tab and opens it', async () => {
-    answer = { ok: true, data: { streams: [stream({ platformUsernames: { twitch: 'xqc', kick: 'xqc' } })] } }
+    answer = { ok: true, data: { streams: [stream({ platformUsernames: { twitch: 'zq7', kick: 'zq7' } })] } }
     const msgs = await mount()
     const rows = rowsOf(msgs)
     expect(rows).toHaveLength(1)
-    expect(rows[0].textContent).toContain('xQc')
+    expect(rows[0].textContent).toContain('zQ7')
     rows[0].click()
-    expect(added).toEqual([{ twitch: 'xqc', kick: 'xqc', youtube: '' }])
-    expect(switched).toEqual(['xqc'])
+    expect(added).toEqual([{ twitch: 'zq7', kick: 'zq7', youtube: '' }])
+    expect(switched).toEqual(['zq7'])
   })
 
   test('a stream you already have opens its tab and adds nothing', async () => {
-    config.channels.push({ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' })
+    config.channels.push({ id: 'zq7', twitch: 'zq7', kick: '', youtube: '' })
     answer = { ok: true, data: { streams: [stream()] } }
     const msgs = await mount()
     const rows = rowsOf(msgs)
     expect(rows[0].textContent).toContain('✓')
     rows[0].click()
     expect(added).toEqual([])
-    expect(switched).toEqual(['xqc'])
+    expect(switched).toEqual(['zq7'])
   })
 
   test('adult-flagged streams are hidden and the count is said, until the sexual category is on', async () => {

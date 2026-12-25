@@ -127,7 +127,7 @@ describe('INVALID_EMOTE degrades to plain words', () => {
       { ok: false, error: 'kick rejected the message (400)', status: 400, code: 'invalid_emote' },
       { ok: true },
     ])
-    expect(await fn('mellen', 'hi [emote:999:Ghost] there')).toBe(true)
+    expect(await fn('devown', 'hi [emote:999:Ghost] there')).toBe(true)
     expect(seen).toHaveLength(2)
     expect(seen[0].body).toBe('hi [emote:999:Ghost] there')
     // the resend carries the bare name — message delivered, just no image
@@ -141,7 +141,7 @@ describe('INVALID_EMOTE degrades to plain words', () => {
       { ok: false, error: 'kick rate limited — wait a moment', status: 429 },
       { ok: true },
     ])
-    expect(await fn('mellen', 'x [emote:1:A]')).toBe(true)
+    expect(await fn('devown', 'x [emote:1:A]')).toBe(true)
     expect(seen).toHaveLength(4)
   })
 
@@ -151,12 +151,12 @@ describe('INVALID_EMOTE degrades to plain words', () => {
       { ok: false, error: 'kick rejected the message (400)', status: 400, code: 'invalid_emote' },
       { ok: true },
     ])
-    expect(await fn('mellen', 'plain words')).toBe(true)
+    expect(await fn('devown', 'plain words')).toBe(true)
     expect(seen[1].body).toBe('plain words')
   })
 
   test('other 4xx errors are untouched by the emote path', async () => {
     const { fn } = makeSender([{ ok: false, error: 'kick_not_logged_in' }])
-    expect(await fn('mellen', 'hi [emote:1:A]')).toBe('kick_not_logged_in')
+    expect(await fn('devown', 'hi [emote:1:A]')).toBe('kick_not_logged_in')
   })
 })

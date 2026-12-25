@@ -44,7 +44,7 @@ describe('store retry', () => {
     expect(PUBLISH).toContain('`store-retry-${store}.version`')
     expect(RETRY).toContain('ARMED="$(dirname "$LOG")/store-retry-$STORE.version"')
     expect(PUBLISH).toContain("join(homedir(), '.local', 'state', 'heatsync')")
-    expect(RETRY).toContain('LOG=/home/mellen/.local/state/heatsync/store-retry.log')
+    expect(RETRY).toContain('LOG=$HOME/.local/state/heatsync/store-retry.log')
     // a boot-relative trigger already in the past fires the instant the timer is enabled
     const timer = read('scripts/systemd/heatsync-store-retry@.timer')
     expect(timer).not.toMatch(/OnBootSec|OnStartupSec/)

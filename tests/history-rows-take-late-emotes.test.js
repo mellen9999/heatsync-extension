@@ -38,7 +38,7 @@ function setup() {
     return m._renderedHtml
   }
   const ring = []
-  const irc = { channels: new Map([['jynxzi', { getAll: () => ring }]]) }
+  const irc = { channels: new Map([['st_r10', { getAll: () => ring }]]) }
   const noop = () => {}
   const fns = new Function(
     'document',

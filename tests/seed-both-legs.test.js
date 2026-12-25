@@ -121,28 +121,28 @@ describe('a parked kick name is not a leg', () => {
 
   test('the seed does not adopt a kick channel that only exists', async () => {
     for (const body of [{ exists: true, streamer: false }, { exists: true }]) {
-      const e = { id: 'nl_kripp', twitch: 'nl_kripp', kick: '', youtube: '' }
+      const e = { id: 'nl_vorbo', twitch: 'nl_vorbo', kick: '', youtube: '' }
       expect(await mcSeedAdoptLegs(e, reply(body))).toEqual([])
       expect(e.kick).toBe('')
     }
   })
   test('a guessed saved leg on a parked name is dropped once, with its kick send choice', async () => {
-    const ghost = { id: 'a', twitch: 'nl_kripp', kick: 'nl_kripp', sendTargets: { kick: true, twitch: true } }
-    const real = { id: 'b', twitch: 'xqc', kick: 'xqc' }
+    const ghost = { id: 'a', twitch: 'nl_vorbo', kick: 'nl_vorbo', sendTargets: { kick: true, twitch: true } }
+    const real = { id: 'b', twitch: 'zq7', kick: 'zq7' }
     const checked = new Set()
-    const f = info({ nl_kripp: { exists: true, streamer: false }, xqc: { exists: true, streamer: true } })
+    const f = info({ nl_vorbo: { exists: true, streamer: false }, zq7: { exists: true, streamer: true } })
     const dropped = await mcPruneGhostKick([ghost, real], f, checked)
-    expect(dropped.map((d) => [d.entry.id, d.kick])).toEqual([['a', 'nl_kripp']])
+    expect(dropped.map((d) => [d.entry.id, d.kick])).toEqual([['a', 'nl_vorbo']])
     expect(ghost).toMatchObject({ kick: '', sendTargets: { twitch: true } })
-    expect(real.kick).toBe('xqc')
+    expect(real.kick).toBe('zq7')
     expect(await mcPruneGhostKick([ghost, real], f, checked)).toEqual([])
   })
   test('typed legs, own-name legs and a kick that did not say are kept', async () => {
-    const typed = { id: 'a', twitch: 'nl_kripp', kick: 'nl_kripp', kickExplicit: true }
-    const own = { id: 'b', twitch: 'kripp', kick: 'nl_kripp' }
+    const typed = { id: 'a', twitch: 'nl_vorbo', kick: 'nl_vorbo', kickExplicit: true }
+    const own = { id: 'b', twitch: 'vorbo', kick: 'nl_vorbo' }
     const maybe = { id: 'c', twitch: 'quiet', kick: 'quiet' }
-    const f = info({ nl_kripp: { streamer: false }, quiet: { exists: true } })
+    const f = info({ nl_vorbo: { streamer: false }, quiet: { exists: true } })
     expect(await mcPruneGhostKick([typed, own, maybe], f, new Set())).toEqual([])
-    expect([typed.kick, own.kick, maybe.kick]).toEqual(['nl_kripp', 'nl_kripp', 'quiet'])
+    expect([typed.kick, own.kick, maybe.kick]).toEqual(['nl_vorbo', 'nl_vorbo', 'quiet'])
   })
 })

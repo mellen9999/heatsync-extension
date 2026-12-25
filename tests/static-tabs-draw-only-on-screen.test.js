@@ -47,7 +47,7 @@ for (const [name, own] of [
   ['renderPinnedTab', 'pinned'],
 ]) {
   test(`${name} on another tab reads nothing, draws nothing, fetches nothing`, () => {
-    for (const tab of ['live', 'kripp', 'settings', 'add', own === 'feed' ? 'discover' : 'feed']) {
+    for (const tab of ['live', 'vorbo', 'settings', 'add', own === 'feed' ? 'discover' : 'feed']) {
       expect(run(name, tab)).toEqual({ touched: [], threw: null })
     }
   })

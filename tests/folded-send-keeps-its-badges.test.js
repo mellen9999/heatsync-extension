@@ -20,7 +20,7 @@ function fn(src, name) {
   return src.slice(start, src.indexOf('\n}\n', start) + 2)
 }
 
-const SELF = { twitch: ['mellen'], kick: ['mellen'], youtube: [] }
+const SELF = { twitch: ['devown'], kick: ['devown'], youtube: [] }
 globalThis.stripDupBypass = new Function(`const DUP_BYPASS_CHAR = '\\u{E0000}'
 ${fn(IRC, 'stripDupBypass')}
 return stripDupBypass`)()
@@ -34,8 +34,8 @@ afterAll(() => {
 const T0 = 1_700_000_000_000
 const line = (platform, badges, dt = 0) => ({
   platform,
-  user: 'mellen',
-  channel: 'mellen',
+  user: 'devown',
+  channel: 'devown',
   text: 'gm chat',
   time: T0 + dt,
   badges,
@@ -48,8 +48,8 @@ test('the kick leg stands; the twitch leg folded into it lends its badges, with 
   expect(lib.foldSimulcastLegs([kick, twitch])).toEqual([kick])
   expect(lib.legBadgesOf(kick)).toEqual({
     badges: 'moderator/1,subscriber/12',
-    room: { channel: 'mellen', platform: 'twitch' },
-    channel: 'mellen',
+    room: { channel: 'devown', platform: 'twitch' },
+    channel: 'devown',
     platform: 'twitch',
   })
   // the buffer's copy is not touched: another view draws kick's line as kick sent it
@@ -63,8 +63,8 @@ test("origin-badges: a kick row that stands for your twitch send draws twitch's 
   expect(lib.legBadgesOf(kick)).toEqual({
     badges: 'moderator/1,subscriber/12',
     color: '#ff8700',
-    room: { channel: 'mellen', platform: 'twitch' },
-    channel: 'mellen',
+    room: { channel: 'devown', platform: 'twitch' },
+    channel: 'devown',
     platform: 'twitch',
   })
   expect(kick.color).toBe('#00ff00')
@@ -76,8 +76,8 @@ test("origin-badges: a kick row that stands for your twitch send draws twitch's 
   expect(lib.legBadgesOf(kick2)).toEqual({
     badges: 'moderator/1',
     color: '#ff8700',
-    room: { channel: 'mellen', platform: 'twitch' },
-    channel: 'mellen',
+    room: { channel: 'devown', platform: 'twitch' },
+    channel: 'devown',
     platform: 'twitch',
   })
   const MSG = readFileSync(join(MC, 'main-messages.js'), 'utf8')
@@ -138,8 +138,8 @@ test('origin-badges: a hidden twitch copy still lends badges + colour to the row
   expect(lib.legBadgesOf(kick)).toEqual({
     badges: 'moderator/1,subscriber/12',
     color: '#ff8700',
-    room: { channel: 'mellen', platform: 'twitch' },
-    channel: 'mellen',
+    room: { channel: 'devown', platform: 'twitch' },
+    channel: 'devown',
     platform: 'twitch',
   })
   expect(lib.legBadgesChanged(kick)).toBe(true) // an already-drawn row is asked to repaint

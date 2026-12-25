@@ -6,7 +6,7 @@ import { bootSw, disposeAll, json, status } from './harness/sw.js'
 
 afterEach(disposeAll)
 
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const sender = { id: 'hs-test-extension-id', tab: { id: 7, url: TAB_URL }, frameId: 0, url: TAB_URL }
 const TW = { name: 'auth-token', value: 'tw-tok', domain: 'twitch.tv' }
 const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6IjEyMyJ9.c2lnbmF0dXJlLWJ5dGVzLWhlcmU'

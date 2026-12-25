@@ -481,7 +481,7 @@ describe('pcHandleModAction reaches the same GQL dispatch the rest of the extens
     )
 
     const btn = makeModBtn({
-      hsCardModChannel: 'forsen',
+      hsCardModChannel: 'strm_2',
       hsCardModPlatform: 'twitch',
       hsCardModLogin: 'someone',
       hsCardModMsgId: 'msg123',
@@ -492,7 +492,7 @@ describe('pcHandleModAction reaches the same GQL dispatch the rest of the extens
 
     expect(calls).toEqual([
       {
-        channel: 'forsen',
+        channel: 'strm_2',
         platform: 'twitch',
         action: 'timeout',
         target: 'someone',
@@ -538,7 +538,7 @@ describe('pcHandleModAction reaches the same GQL dispatch the rest of the extens
     )
 
     const btn = makeModBtn({
-      hsCardModChannel: 'forsen',
+      hsCardModChannel: 'strm_2',
       hsCardModPlatform: 'twitch',
       hsCardModLogin: 'someone',
       hsCardModRole: 'vip',

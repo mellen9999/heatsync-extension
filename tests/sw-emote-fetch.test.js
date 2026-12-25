@@ -13,9 +13,9 @@ import { bootSw, disposeAll, json, status, tabSender } from './harness/sw.js'
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok', domain: 'heatsync.org' }
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const TTL = 30 * 60 * 1000
-const KEY = 'twitch/kripp'
+const KEY = 'twitch/vorbo'
 const sender = tabSender(7, TAB_URL)
 /** the pending channel-emote retry, whatever round it is on: 'hs-emote-refetch' or 'hs-emote-refetch:3' */
 const waiting = (sw) => {
@@ -24,11 +24,11 @@ const waiting = (sw) => {
 }
 
 const EMOTES = {
-  hs: { name: 'hsKripp', url: 'https://cdn.heatsync.org/e/h1.webp', hash: 'h1' },
+  hs: { name: 'hsVorbo', url: 'https://cdn.heatsync.org/e/h1.webp', hash: 'h1' },
   bttv: { id: 'b1', code: 'BTTVone', animated: false },
   ffz: { id: 11, name: 'FFZone', urls: { 1: '//cdn.frankerfacez.com/emote/11/1' } },
   stv: { id: 's1', name: 'SEVENone', flags: 0, data: { animated: false } },
-  tw: { id: 't1', name: 'krippOne', url: 'https://static-cdn.jtvnw.net/emoticons/v2/t1/default/dark/1.0' },
+  tw: { id: 't1', name: 'vorboOne', url: 'https://static-cdn.jtvnw.net/emoticons/v2/t1/default/dark/1.0' },
 }
 
 /** routes for a channel whose five providers all answer. a test overrides one to break it. */
@@ -37,17 +37,17 @@ function providers(sw, over = {}) {
     hs: () => json({ emotes: [EMOTES.hs] }),
     bttv: () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] }),
     ffz: () => json({ sets: { 1: { emoticons: [EMOTES.ffz] } } }),
-    stv: () => json({ emote_set: { id: 'set-kripp', emotes: [EMOTES.stv] } }),
+    stv: () => json({ emote_set: { id: 'set-vorbo', emotes: [EMOTES.stv] } }),
     tw: () => json({ emotes: [EMOTES.tw], count: 1 }),
     ...over,
   }
-  sw.net.on(/^https:\/\/heatsync\.org\/api\/emotes\/user\/kripp(\?|$)/, (q) => r.hs(q))
+  sw.net.on(/^https:\/\/heatsync\.org\/api\/emotes\/user\/vorbo(\?|$)/, (q) => r.hs(q))
   sw.net.on('https://api.betterttv.net/3/cached/users/twitch/1', (q) => r.bttv(q))
-  sw.net.on('https://api.frankerfacez.com/v1/room/kripp', (q) => r.ffz(q))
+  sw.net.on('https://api.frankerfacez.com/v1/room/vorbo', (q) => r.ffz(q))
   sw.net.on('https://7tv.io/v3/users/twitch/1', (q) => r.stv(q))
-  sw.net.on('https://heatsync.org/api/emotes/twitch/channel/kripp', (q) => r.tw(q))
-  sw.net.on(/heatsync\.org\/api\/channel\/kripp\/emotes/, json({ emotes: [] }))
-  // the alarm refetch carries no channel id, so the worker resolves kripp -> 1 itself
+  sw.net.on('https://heatsync.org/api/emotes/twitch/channel/vorbo', (q) => r.tw(q))
+  sw.net.on(/heatsync\.org\/api\/channel\/vorbo\/emotes/, json({ emotes: [] }))
+  // the alarm refetch carries no channel id, so the worker resolves vorbo -> 1 itself
   sw.net.on('https://gql.twitch.tv/gql', () => json({ data: { user: { id: '1' } } }))
   return r
 }
@@ -55,10 +55,10 @@ function providers(sw, over = {}) {
 // sockets finish their own handshake: this file is about emotes, not about the connection
 const boot = (storage) => bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: TAB_URL }], storage, sockets: 'open' })
 
-const join = (sw) => sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, sender)
+const join = (sw) => sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, sender)
 const names = (list) => list.map((e) => e.name).sort()
 const lastUpdate = (sw) => sw.broadcasts('channel_emotes_update', 7).at(-1)?.message
-const ALL = ['BTTVone', 'FFZone', 'SEVENone', 'hsKripp', 'krippOne']
+const ALL = ['BTTVone', 'FFZone', 'SEVENone', 'hsVorbo', 'vorboOne']
 
 describe('a channel join fetches every provider', () => {
   test('all five land in one consolidated update, are persisted, and the 7TV set is subscribed', async () => {
@@ -68,7 +68,7 @@ describe('a channel join fetches every provider', () => {
     await sw.advance(2000)
 
     const update = lastUpdate(sw)
-    expect(update.channelOwner).toBe('kripp')
+    expect(update.channelOwner).toBe('vorbo')
     expect(update.platform).toBe('twitch')
     expect(names(update.emotes)).toEqual(ALL)
 
@@ -79,14 +79,14 @@ describe('a channel join fetches every provider', () => {
     const stored = sw.storage.local.snapshot()
     expect(stored.channel_emotes_map).toBeUndefined()
     expect(stored.channel_emotes_fetched_at).toBeUndefined()
-    expect(stored.seventv_emote_set_ids).toEqual({ [KEY]: 'set-kripp' })
+    expect(stored.seventv_emote_set_ids).toEqual({ [KEY]: 'set-vorbo' })
 
     // nothing failed, so nothing is queued to retry
     expect(sw.alarms.get('hs-emote-refetch')).toBeNull()
     // the live-update subscription is on the 7TV socket (op 35 = subscribe)
     expect(sw.socket('events.7tv.io').frames).toContainEqual({
       op: 35,
-      d: { type: 'emote_set.*', condition: { object_id: 'set-kripp' } },
+      d: { type: 'emote_set.*', condition: { object_id: 'set-vorbo' } },
     })
   })
 
@@ -95,12 +95,12 @@ describe('a channel join fetches every provider', () => {
     providers(sw)
     await join(sw)
     await sw.advance(2000)
-    const fetched = sw.net.callsTo('/api/emotes/user/kripp').length
+    const fetched = sw.net.callsTo('/api/emotes/user/vorbo').length
     const updates = sw.broadcasts('channel_emotes_update', 7).length
 
     await join(sw)
     await sw.advance(2000)
-    expect(sw.net.callsTo('/api/emotes/user/kripp')).toHaveLength(fetched)
+    expect(sw.net.callsTo('/api/emotes/user/vorbo')).toHaveLength(fetched)
     expect(sw.broadcasts('channel_emotes_update', 7).length).toBeGreaterThan(updates) // cached copy re-sent
     expect(names(lastUpdate(sw).emotes)).toEqual(ALL)
   })
@@ -125,13 +125,13 @@ describe('a provider fails during the first fetch', () => {
     await join(sw)
     await sw.advance(2000)
 
-    expect(names(lastUpdate(sw).emotes)).toEqual(['FFZone', 'SEVENone', 'hsKripp', 'krippOne'])
+    expect(names(lastUpdate(sw).emotes)).toEqual(['FFZone', 'SEVENone', 'hsVorbo', 'vorboOne'])
     const alarm = sw.alarms.get('hs-emote-refetch')
     expect(alarm).not.toBeNull()
     expect(alarm.periodInMinutes).toBeUndefined() // one-shot, not a poll
     expect(alarm.scheduledTime - sw.now()).toBeLessThanOrEqual(90_000)
     expect(alarm.scheduledTime - sw.now()).toBeGreaterThan(80_000)
-    expect(sw.eval(`seventvEmoteSetIds.get('${KEY}')`)).toBe('set-kripp')
+    expect(sw.eval(`seventvEmoteSetIds.get('${KEY}')`)).toBe('set-vorbo')
     // backdated so the next join (not just the alarm) refetches within a minute
     const at = sw.idb.snapshot('emotes')[KEY].at
     expect(sw.now() - at).toBeGreaterThan(TTL - 61_000)
@@ -173,7 +173,7 @@ describe('a provider fails during the first fetch', () => {
     await join(sw)
     await sw.advance(2000)
     await sw.advance(91_000) // first retry, BTTV still down
-    expect(sw.net.callsTo('/api/emotes/user/kripp').length).toBeGreaterThanOrEqual(2)
+    expect(sw.net.callsTo('/api/emotes/user/vorbo').length).toBeGreaterThanOrEqual(2)
     expect(waiting(sw)).not.toBeNull()
   })
 })
@@ -259,8 +259,8 @@ describe('a provider that stays down is asked less and less often', () => {
   // two channels open in two tabs: one healthy with a cache that has run out, one whose BTTV never answers.
   // whichever of the two finishes first inside a retry round, the waits are the same series
   describe.each([
-    ['healthy channel answers first', ['kripp', 'other']],
-    ['failing channel answers first', ['other', 'kripp']],
+    ['healthy channel answers first', ['vorbo', 'other']],
+    ['failing channel answers first', ['other', 'vorbo']],
   ])('two channels, one failing: %s', (_label, order) => {
     test('the waits armed go 90s, 3m, 6m, 12m, 24m, 30m, 30m: a healthy fetch beside it resets nothing', async () => {
       const OTHER = 'https://www.twitch.tv/other'
@@ -278,7 +278,7 @@ describe('a provider that stays down is asked less and less often', () => {
         slow
           ? new Promise((resolve) => sw.clock.schedule(() => resolve(answer()), order.indexOf(who) * 2000 + 500))
           : answer()
-      providers(sw, { bttv: () => held('kripp', () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] })) })
+      providers(sw, { bttv: () => held('vorbo', () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] })) })
       // the second channel: everything answers except BTTV, which never does
       sw.net.on(/^https:\/\/heatsync\.org\/api\/emotes\/user\/other(\?|$)/, () => json({ emotes: [] }))
       sw.net.on('https://api.betterttv.net/3/cached/users/twitch/2', () => held('other', () => status(500)))
@@ -292,7 +292,7 @@ describe('a provider that stays down is asked less and less often', () => {
       )
 
       await sw.send(
-        { type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' },
+        { type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' },
         tabSender(7, TAB_URL),
       )
       await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'other', channelId: '2' }, tabSender(8, OTHER))
@@ -326,7 +326,7 @@ describe('a provider that stays down is asked less and less often', () => {
     await sw.advance(2000)
     await nextRound(sw)
     await nextRound(sw) // waiting 6m now, the last try a moment ago
-    const calls = () => sw.net.callsTo('/api/emotes/user/kripp').length
+    const calls = () => sw.net.callsTo('/api/emotes/user/vorbo').length
     const before = calls()
 
     await sw.setOnline(true) // flapping network: too soon, costs nothing
@@ -348,7 +348,7 @@ describe('a provider that stays down is asked less and less often', () => {
     await nextRound(sw)
     await nextRound(sw)
     await sw.advance(100_000) // past the 90s floor since the last round
-    const calls = () => sw.net.callsTo('/api/emotes/user/kripp').length
+    const calls = () => sw.net.callsTo('/api/emotes/user/vorbo').length
     const before = calls()
 
     sw.chrome.tabs.onActivated.emit({ tabId: 7, windowId: 1 })
@@ -410,7 +410,7 @@ describe('the persisted sets (IndexedDB)', () => {
       tabs: [{ id: 7, url: TAB_URL }],
       sockets: 'open',
       idb: { emotes: { [KEY]: { emotes: OLD, at } } },
-      storage: { local: { seventv_emote_set_ids: { [KEY]: 'set-kripp' } } },
+      storage: { local: { seventv_emote_set_ids: { [KEY]: 'set-vorbo' } } },
       ...over,
     })
 
@@ -421,7 +421,7 @@ describe('the persisted sets (IndexedDB)', () => {
     await join(sw)
     await sw.advance(2000)
     expect(names(lastUpdate(sw).emotes)).toEqual(['oldEmote'])
-    expect(sw.net.callsTo('/api/emotes/user/kripp')).toHaveLength(0)
+    expect(sw.net.callsTo('/api/emotes/user/vorbo')).toHaveLength(0)
   })
 
   test('a stale set is still shown at once and refreshed behind it', async () => {
@@ -429,7 +429,7 @@ describe('the persisted sets (IndexedDB)', () => {
     providers(sw)
     await join(sw)
     await sw.advance(2000)
-    expect(sw.net.callsTo('/api/emotes/user/kripp').length).toBeGreaterThan(0)
+    expect(sw.net.callsTo('/api/emotes/user/vorbo').length).toBeGreaterThan(0)
     expect(names(lastUpdate(sw).emotes)).toEqual(ALL)
     expect(names(sw.idb.snapshot('emotes')[KEY].emotes)).toEqual(ALL)
   })
@@ -438,7 +438,7 @@ describe('the persisted sets (IndexedDB)', () => {
     const sw = await bootWith(NOW - 60_000)
     const all = await sw.send({ type: 'get_channel_emotes_map' }, sender)
     expect(Object.keys(all.map)).toEqual([KEY])
-    const one = await sw.send({ type: 'get_channel_emotes_map', channel: 'kripp', platform: 'twitch' }, sender)
+    const one = await sw.send({ type: 'get_channel_emotes_map', channel: 'vorbo', platform: 'twitch' }, sender)
     expect(names(one.map[KEY])).toEqual(['oldEmote'])
     const none = await sw.send({ type: 'get_channel_emotes_map', channel: 'nobody', platform: 'twitch' }, sender)
     expect(none.map).toEqual({})
@@ -491,14 +491,14 @@ describe('hs-emote-refetch alarm', () => {
       ],
     })
     providers(sw)
-    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, tabSender(7, TAB_URL))
-    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, tabSender(8, TAB_URL))
+    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, tabSender(7, TAB_URL))
+    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, tabSender(8, TAB_URL))
     await sw.advance(TTL + 1000) // the cache is now stale
-    const before = sw.net.callsTo('/api/emotes/user/kripp').length
+    const before = sw.net.callsTo('/api/emotes/user/vorbo').length
 
     fire(sw)
     await sw.settle()
-    expect(sw.net.callsTo('/api/emotes/user/kripp')).toHaveLength(before + 1)
+    expect(sw.net.callsTo('/api/emotes/user/vorbo')).toHaveLength(before + 1)
   })
 
   test('a fresh channel is left alone: the alarm costs no network', async () => {

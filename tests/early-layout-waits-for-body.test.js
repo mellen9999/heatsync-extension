@@ -58,7 +58,7 @@ const body = (document) => {
 const tick = () => new Promise((r) => setTimeout(r, 5))
 
 test('the layout classes land on a body that arrives late', async () => {
-  const { document } = start('https://www.twitch.tv/xqc')
+  const { document } = start('https://www.twitch.tv/zq7')
   expect(document.body).toBeNull()
   const b = body(document)
   await tick()
@@ -68,7 +68,7 @@ test('the layout classes land on a body that arrives late', async () => {
 })
 
 test('it waits for a child of <html> and nothing deeper, and lets go once it has the body', async () => {
-  const { document, seen } = start('https://www.twitch.tv/xqc')
+  const { document, seen } = start('https://www.twitch.tv/zq7')
   const waits = seen.filter((s) => s.target === document.documentElement)
   expect(waits.length).toBe(1)
   expect(waits[0].opts.childList).toBe(true)
@@ -85,7 +85,7 @@ test('it waits for a child of <html> and nothing deeper, and lets go once it has
 })
 
 test('a page that already has its body needs no watch at all', () => {
-  win = new Window({ url: 'https://www.twitch.tv/xqc' })
+  win = new Window({ url: 'https://www.twitch.tv/zq7' })
   const seen = []
   class SpyObserver extends win.MutationObserver {
     observe(target, opts) {

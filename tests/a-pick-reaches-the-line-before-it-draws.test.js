@@ -43,7 +43,7 @@ return { bgIrcLivePick, bgIrcHeldPick, bgKickBornWithPick, bgPendingTextKey, bgP
   )
   const api = make(
     'https://heatsync.org',
-    { channels: new Map([['nl_kripp', { getAll: () => buf }]]) },
+    { channels: new Map([['nl_vorbo', { getAll: () => buf }]]) },
     (p) => sent.push(p),
     () => {},
     (c) =>
@@ -60,7 +60,7 @@ return { bgIrcLivePick, bgIrcHeldPick, bgKickBornWithPick, bgPendingTextKey, bgP
 const frame = (text, over = {}) => ({
   type: 'chat:refs',
   platform: 'twitch',
-  channel: 'nl_kripp',
+  channel: 'nl_vorbo',
   user: 'zed',
   th: bg().bgPendingTextKey(text),
   refs: { YEPPERS: { p: '7tv', id: XMAS } },
@@ -68,7 +68,7 @@ const frame = (text, over = {}) => ({
 })
 const line = (text, over = {}) => ({
   id: 'm1',
-  channel: 'nl_kripp',
+  channel: 'nl_vorbo',
   login: 'zed',
   user: 'Zed',
   text,
@@ -100,7 +100,7 @@ describe('the pick first: the line is born with it, its first picture is the pic
   test('a reply carries "@parent " before the text: the typed body is the key', () => {
     const r = bg()
     r.bgIrcLivePick(frame('hi YEPPERS'))
-    const m = line('@kripp hi YEPPERS')
+    const m = line('@vorbo hi YEPPERS')
     r.bgIrcHeldPick(m)
     expect(m.hsEmotes.YEPPERS.url).toBe(XMAS_URL)
   })
@@ -130,7 +130,7 @@ describe('the line first: its row is redrawn once the pick lands', () => {
     r.buf.push(m)
     r.bgIrcLivePick(frame('hi YEPPERS'))
     expect(m.hsEmotes.YEPPERS.url).toBe(XMAS_URL)
-    expect(r.sent).toEqual([{ type: 'bg_irc_pick', channel: 'nl_kripp', id: 'm1', hsEmotes: m.hsEmotes }])
+    expect(r.sent).toEqual([{ type: 'bg_irc_pick', channel: 'nl_vorbo', id: 'm1', hsEmotes: m.hsEmotes }])
   })
 
   test("someone else's line of the same words is left alone", () => {
@@ -173,15 +173,15 @@ describe('the sender files it before the write', () => {
       (m) => sent.push(m),
       (r) => r, // the composer's lawStored: the refs as filed
     )
-    hsPendingRefsSend('hi YEPPERS', 'NL_Kripp', { YEPPERS: { p: '7tv', id: XMAS } })
-    hsPendingRefsSend('hi', 'nl_kripp', undefined)
+    hsPendingRefsSend('hi YEPPERS', 'NL_Vorbo', { YEPPERS: { p: '7tv', id: XMAS } })
+    hsPendingRefsSend('hi', 'nl_vorbo', undefined)
     expect(sent).toEqual([
       {
         type: 'ws_send',
         data: {
           type: 'chat:pending_refs',
           text: 'hi YEPPERS',
-          channel: 'nl_kripp',
+          channel: 'nl_vorbo',
           refs: { YEPPERS: { p: '7tv', id: XMAS } },
         },
       },

@@ -19,7 +19,7 @@ const MC = (f) => read('src/multichat', f)
 
 const matcher = ({ blocked = () => false, ignores = [] } = {}) => {
   const rig = gateRig({ blocked, ignores })
-  const g = { currentUsername: 'mellen', selfKickName: '', authState: { nick: null }, isEnabled: () => true }
+  const g = { currentUsername: 'devown', selfKickName: '', authState: { nick: null }, isEnabled: () => true }
   const api = new Function(
     ...Object.keys(g),
     'senderMayPing',
@@ -33,7 +33,7 @@ const matcher = ({ blocked = () => false, ignores = [] } = {}) => {
   )
   return { ...api, ruleAlertsMention, rig }
 }
-const line = (o = {}) => ({ user: 'someone', text: 'hey @mellen', platform: 'twitch', ...o })
+const line = (o = {}) => ({ user: 'someone', text: 'hey @devown', platform: 'twitch', ...o })
 
 describe('senderMayPing', () => {
   test('anyone may, until they are on the list', () => {
@@ -75,13 +75,13 @@ describe('the mention mark, the mentions list and the notice (isMention)', () =>
   test('a line from someone on the list that names you, or replies to you, is not a mention', () => {
     const { isMention } = matcher({ ignores: ['twitch:bob'] })
     expect(isMention(line({ user: 'bob' }))).toBe(false)
-    expect(isMention(line({ user: 'bob', text: 'yeah agreed', replyTo: { user: 'mellen' } }))).toBe(false)
+    expect(isMention(line({ user: 'bob', text: 'yeah agreed', replyTo: { user: 'devown' } }))).toBe(false)
   })
 
   test('everyone else still pings', () => {
     const { isMention } = matcher({ ignores: ['twitch:bob'] })
     expect(isMention(line({ user: 'amy' }))).toBe(true)
-    expect(isMention(line({ user: 'amy', text: 'ok', replyTo: { user: 'mellen' } }))).toBe(true)
+    expect(isMention(line({ user: 'amy', text: 'ok', replyTo: { user: 'devown' } }))).toBe(true)
     expect(isMention(line({ user: 'bob', platform: 'kick' }))).toBe(true)
   })
 

@@ -43,15 +43,15 @@ test('a mixed-case videoId resolves through oEmbed with its case intact', async 
 
 test('an @handle hint still wins over the name', async () => {
   const { fn, calls } = make()
-  await fn('AbCdEfGhIjK', 'https://www.youtube.com/@drdisrespect/live')
+  await fn('AbCdEfGhIjK', 'https://www.youtube.com/@streamer_d_3/live')
   expect(calls.handle).toEqual([])
-  expect(calls.fetched[0]).toBe('https://www.youtube.com/@drdisrespect')
+  expect(calls.fetched[0]).toBe('https://www.youtube.com/@streamer_d_3')
 })
 
 test('a bare handle is used directly', async () => {
   const { fn, calls } = make()
-  await fn('drdisrespect')
-  expect(calls.fetched[0]).toBe('https://www.youtube.com/@drdisrespect')
+  await fn('streamer_d_3')
+  expect(calls.fetched[0]).toBe('https://www.youtube.com/@streamer_d_3')
 })
 
 // ── native chat emotes stay on this chat's channel ──────────────────────────
@@ -73,6 +73,6 @@ test('owner matching ignores @ and case but never matches an empty key', () => {
   const m = yc.match(/const normOwner =[\s\S]*?const ownedByMe = [^\n]+/)
   const f = new Function('myOwnerKey', `${m[0]}; return ownedByMe`)
   expect(f('')('@abc')).toBe(false)
-  expect(f('@DrDisrespect')('drdisrespect')).toBe(true)
+  expect(f('@Streamer_d_3')('streamer_d_3')).toBe(true)
   expect(f('AbCdEfGhIjK')('zzzzzzzzzzz')).toBe(false)
 })

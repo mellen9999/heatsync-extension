@@ -200,14 +200,14 @@ describe('a vod can never be saved', () => {
   })
 
   test('move / remove / edit leave a vod id alone (no config row to act on)', () => {
-    const own = { config: { channels: [{ id: 'xqc' }, { id: 'a' }] }, getChannelById: () => null }
+    const own = { config: { channels: [{ id: 'zq7' }, { id: 'a' }] }, getChannelById: () => null }
     const r = runIn(
       own,
       `${fn(CM, 'moveChannelOrder')}\n${fn(CM, 'channelMoveOptions')}\n return [moveChannelOrder('vod', 1), channelMoveOptions('vod')]`,
     )
     expect(r[0]).toBe(false)
     expect(r[1]).toEqual([])
-    expect(own.config.channels.map((c) => c.id)).toEqual(['xqc', 'a'])
+    expect(own.config.channels.map((c) => c.id)).toEqual(['zq7', 'a'])
   })
 })
 

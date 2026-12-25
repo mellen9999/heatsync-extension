@@ -82,13 +82,13 @@ describe('chKey (composite channelEmotesMap key)', () => {
     expect(chKey('kick', null)).toBe('kick/')
   })
   test('kick platform is preserved (not defaulted away)', () => {
-    expect(chKey('kick', 'xqc')).toBe('kick/xqc')
+    expect(chKey('kick', 'zq7')).toBe('kick/zq7')
   })
 })
 
 describe('splitChKey (inverse of chKey)', () => {
   test('splits platform/channel on the first slash', () => {
-    expect(splitChKey('kick/xqc')).toEqual({ platform: 'kick', channel: 'xqc' })
+    expect(splitChKey('kick/zq7')).toEqual({ platform: 'kick', channel: 'zq7' })
   })
   test('round-trips through chKey for every platform', () => {
     for (const [platform, ch] of [
@@ -231,14 +231,14 @@ const { bgIrcParseLine, bgIrcRecordToExt } = new Function(
 describe('bgIrcParseLine — the gifs tag (twitch gif keyboard, captured live 2026-12-08)', () => {
   const url = 'https://media4.giphy.com/media/laZIDKBrsr3kc1Po9o/giphy.gif'
   const raw = (tag) =>
-    `@display-name=A;${tag}id=m1;tmi-sent-ts=1796788183041 :a!a@a.tmi.twitch.tv PRIVMSG #hasanabi :[Angry Music Video GIF by Korn]`
+    `@display-name=A;${tag}id=m1;tmi-sent-ts=1796788183041 :a!a@a.tmi.twitch.tv PRIVMSG #strm_h_7 :[Angry Music Video GIF by Korn]`
   test('a gifs tag lands on the line as [{text,url}]', () => {
-    expect(bgIrcParseLine(raw(`gifs=0-30|laZ|${url};`), 'hasanabi').gifs).toEqual([
+    expect(bgIrcParseLine(raw(`gifs=0-30|laZ|${url};`), 'strm_h_7').gifs).toEqual([
       { text: '[Angry Music Video GIF by Korn]', url },
     ])
   })
   test('no tag, no gifs', () => {
-    expect('gifs' in bgIrcParseLine(raw(''), 'hasanabi')).toBe(false)
+    expect('gifs' in bgIrcParseLine(raw(''), 'strm_h_7')).toBe(false)
   })
 })
 
@@ -263,9 +263,9 @@ describe('bgIrcParseLine — reply-parent-user-id threading (background.js live 
   })
   test('own reply from another client, parent given by login only → still a reply', () => {
     const raw =
-      '@display-name=mellen9999;user-id=1;id=own1;reply-parent-msg-id=85aef2f5-0000;reply-parent-user-login=wollip :mellen9999!mellen9999@mellen9999.tmi.twitch.tv PRIVMSG #nl_kripp :@wollip test sry'
-    const msg = bgIrcParseLine(raw, 'nl_kripp')
-    expect(msg.replyTo?.user).toBe('wollip')
+      '@display-name=devown9999;user-id=1;id=own1;reply-parent-msg-id=85aef2f5-0000;reply-parent-user-login=chat_a :devown9999!devown9999@devown9999.tmi.twitch.tv PRIVMSG #nl_vorbo :@chat_a test sry'
+    const msg = bgIrcParseLine(raw, 'nl_vorbo')
+    expect(msg.replyTo?.user).toBe('chat_a')
     expect(msg.replyTo.id).toBe('85aef2f5-0000')
   })
   test('no reply tags at all → replyTo is null', () => {
@@ -429,16 +429,16 @@ describe('fetchFFZChannelEmotes — YouTube identities never hit the FFZ room AP
   })
   test('login-shaped key in ytChannelIdCache STILL fetches — linked twitch channels resolve their yt id under the bare login, and gating on the cache killed FFZ for every linked channel', async () => {
     const h = makeFfzHarness({ responses: [ffz404()] })
-    h.ytChannelIdCache.set('ludwig', 'UCsomething12345678901234')
-    expect(await h.fetchFFZChannelEmotes('ludwig')).toEqual([])
+    h.ytChannelIdCache.set('strm_6', 'UCsomething12345678901234')
+    expect(await h.fetchFFZChannelEmotes('strm_6')).toEqual([])
     expect(h.calls.length).toBe(1)
-    expect(h.calls[0]).toContain('/v1/room/ludwig')
+    expect(h.calls[0]).toContain('/v1/room/strm_6')
   })
-  test('11-char twitch login (kripparrian shape) still fetches — NOT shape-blocked', async () => {
+  test('11-char twitch login (vorboarrian shape) still fetches — NOT shape-blocked', async () => {
     const h = makeFfzHarness({ responses: [ffz404()] })
-    await h.fetchFFZChannelEmotes('kripparrian')
+    await h.fetchFFZChannelEmotes('vorboarrian')
     expect(h.calls.length).toBe(1)
-    expect(h.calls[0]).toContain('/v1/room/kripparrian')
+    expect(h.calls[0]).toContain('/v1/room/vorboarrian')
   })
 })
 
@@ -501,7 +501,7 @@ describe('fetchFFZChannelEmotes — success path still parses sets', () => {
 // ── fetchKickChannelEmotes — channel+Global sets merged, Emojis skipped ─────
 //
 // GET https://kick.com/emotes/{slug} — verified live (2026-07-17, real Chrome
-// tab against kick.com/emotes/xqc) to return an array of 3 sets: the
+// tab against kick.com/emotes/zq7) to return an array of 3 sets: the
 // channel's own (no top-level "name" field — identified by slug/user
 // instead), "Global" ({id:"Global", name:"Global", emotes:[...]}), and
 // "Emojis" ({id:"Emoji", name:"Emojis", emotes:[...]}). Kick has no separate
@@ -544,8 +544,8 @@ const kickOk = (data) => ({ status: 200, ok: true, body: { cancel() {} }, json: 
 describe('fetchKickChannelEmotes', () => {
   test('fetches the public per-slug endpoint, no credentials', async () => {
     const h = makeKickHarness({ responses: [kick404()] })
-    await h.fetchKickChannelEmotes('xqc')
-    expect(h.calls).toEqual(['https://kick.com/emotes/xqc'])
+    await h.fetchKickChannelEmotes('zq7')
+    expect(h.calls).toEqual(['https://kick.com/emotes/zq7'])
   })
   test('404 → genuine empty (channel has no Kick emote sets)', async () => {
     const h = makeKickHarness({ responses: [kick404()] })
@@ -939,12 +939,12 @@ const recentOkBadJson = () => ({
 describe('fetchRecentArchiveRows', () => {
   test('builds the expected URL with platform/channel/limit', async () => {
     const h = makeRecentArchiveHarness({ responses: [recent404()] })
-    await h.fetchRecentArchiveRows('kick', 'xqc', 200)
-    expect(h.calls).toEqual(['https://heatsync.org/api/recent/kick/xqc?limit=200'])
+    await h.fetchRecentArchiveRows('kick', 'zq7', 200)
+    expect(h.calls).toEqual(['https://heatsync.org/api/recent/kick/zq7?limit=200'])
   })
   test('404 → empty array (endpoint not deployed yet — fail soft)', async () => {
     const h = makeRecentArchiveHarness({ responses: [recent404()] })
-    expect(await h.fetchRecentArchiveRows('kick', 'xqc')).toEqual([])
+    expect(await h.fetchRecentArchiveRows('kick', 'zq7')).toEqual([])
   })
   test('5xx → empty array', async () => {
     const h = makeRecentArchiveHarness({ responses: [recent500()] })
@@ -952,25 +952,25 @@ describe('fetchRecentArchiveRows', () => {
   })
   test('network throw (timeout/abort) → empty array, never rejects', async () => {
     const h = makeRecentArchiveHarness({ responses: [], throwOn: () => true })
-    await expect(h.fetchRecentArchiveRows('kick', 'xqc')).resolves.toEqual([])
+    await expect(h.fetchRecentArchiveRows('kick', 'zq7')).resolves.toEqual([])
   })
   test('malformed JSON body → empty array', async () => {
     const h = makeRecentArchiveHarness({ responses: [recentOkBadJson()] })
-    expect(await h.fetchRecentArchiveRows('kick', 'xqc')).toEqual([])
+    expect(await h.fetchRecentArchiveRows('kick', 'zq7')).toEqual([])
   })
   test('non-array messages field → empty array (defensive against API shape drift)', async () => {
     const h = makeRecentArchiveHarness({ responses: [recentOk({ messages: 'not an array' })] })
-    expect(await h.fetchRecentArchiveRows('kick', 'xqc')).toEqual([])
+    expect(await h.fetchRecentArchiveRows('kick', 'zq7')).toEqual([])
   })
   test('ok response with a messages array is returned verbatim', async () => {
     const rows = [{ id: '1', sender: 'a', text: 'hi', ts: 1 }]
     const h = makeRecentArchiveHarness({ responses: [recentOk({ messages: rows })] })
-    expect(await h.fetchRecentArchiveRows('kick', 'xqc')).toEqual(rows)
+    expect(await h.fetchRecentArchiveRows('kick', 'zq7')).toEqual(rows)
   })
   test('limit is clamped to [1, 800]', async () => {
     const h = makeRecentArchiveHarness({ responses: [recent404(), recent404()] })
-    await h.fetchRecentArchiveRows('kick', 'xqc', 5000)
-    await h.fetchRecentArchiveRows('kick', 'xqc', 0)
+    await h.fetchRecentArchiveRows('kick', 'zq7', 5000)
+    await h.fetchRecentArchiveRows('kick', 'zq7', 0)
     expect(h.calls[0]).toContain('limit=800')
     expect(h.calls[1]).toContain('limit=1')
   })
@@ -982,7 +982,7 @@ const { bgIrcSafeChannel } = new Function(`${extractFn('bgIrcSafeChannel')}\nret
 
 describe('bgIrcSafeChannel (JOIN/PART interpolate raw IRC lines)', () => {
   test('passes a normal twitch login through, lowercased', () => {
-    expect(bgIrcSafeChannel('NL_Kripp')).toBe('nl_kripp')
+    expect(bgIrcSafeChannel('NL_Vorbo')).toBe('nl_vorbo')
   })
   test('strips CRLF so a name cannot inject a second IRC command', () => {
     expect(bgIrcSafeChannel('x\r\nPRIVMSG #victim :hi')).toBe('xprivmsgvictimhi')
@@ -999,7 +999,7 @@ describe('bgIrcSafeChannel (JOIN/PART interpolate raw IRC lines)', () => {
     expect(bgIrcSafeChannel({})).toBe('')
   })
   test('a name that is already canonical is a fixed point (storage-restore guard relies on this)', () => {
-    for (const ch of ['xqc', 'nl_kripp', 'a1_b2']) expect(bgIrcSafeChannel(ch)).toBe(ch)
+    for (const ch of ['zq7', 'nl_vorbo', 'a1_b2']) expect(bgIrcSafeChannel(ch)).toBe(ch)
   })
 })
 
@@ -1281,16 +1281,16 @@ const { isValidSyncedChannel } = new Function(`${extractFn('isValidSyncedChannel
 describe('isValidSyncedChannel', () => {
   test('accepts what the website syncs: a bare youtube handle beside twitch + kick', () => {
     expect(
-      isValidSyncedChannel({ id: 't', twitch: 'drdisrespect', kick: 'drdisrespect', youtube: 'drdisrespect' }),
+      isValidSyncedChannel({ id: 't', twitch: 'streamer_d_3', kick: 'streamer_d_3', youtube: 'streamer_d_3' }),
     ).toBe(true)
-    expect(isValidSyncedChannel({ id: 't', youtube: 'lofigirl' })).toBe(true)
-    expect(isValidSyncedChannel({ id: 't', youtube: '@lofigirl' })).toBe(true)
+    expect(isValidSyncedChannel({ id: 't', youtube: 'strm_yt8' })).toBe(true)
+    expect(isValidSyncedChannel({ id: 't', youtube: '@strm_yt8' })).toBe(true)
   })
   test('still accepts a pasted youtube url', () => {
-    expect(isValidSyncedChannel({ id: 't', youtube: 'https://www.youtube.com/@lofigirl/live' })).toBe(true)
+    expect(isValidSyncedChannel({ id: 't', youtube: 'https://www.youtube.com/@strm_yt8/live' })).toBe(true)
   })
   test('rejects line breaks and non-youtube urls', () => {
-    expect(isValidSyncedChannel({ id: 't', youtube: 'lofigirl\r\nJOIN #x' })).toBe(false)
+    expect(isValidSyncedChannel({ id: 't', youtube: 'strm_yt8\r\nJOIN #x' })).toBe(false)
     expect(isValidSyncedChannel({ id: 't', youtube: 'https://evil.example/x' })).toBe(false)
     expect(isValidSyncedChannel({ id: 't', twitch: 'bad name' })).toBe(false)
     expect(isValidSyncedChannel({ id: 't', kick: 'x\ny' })).toBe(false)
@@ -1315,7 +1315,7 @@ describe("cleanSyncedMore (a synced tab's extra channels)", () => {
     const more = [
       { twitch: 'b' },
       { kick: 'c' },
-      { youtube: '@lofigirl' },
+      { youtube: '@strm_yt8' },
       { youtube: 'https://www.youtube.com/@x/live' },
     ]
     expect(cleanSyncedMore({ id: 't', twitch: 'a', more }).more).toEqual(more)

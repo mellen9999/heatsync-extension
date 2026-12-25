@@ -8,8 +8,8 @@
  *
  * Verified against production while this was written: the Twitch IRC `id` tag
  * is the same value the archive stores as message_id —
- *   id=eca4db81-…-edf805329077 from /api/recent-messages/xqc
- *   resolved through /api/archive/message/twitch/xqc?id=… to that exact line.
+ *   id=eca4db81-…-edf805329077 from /api/recent-messages/zq7
+ *   resolved through /api/archive/message/twitch/zq7?id=… to that exact line.
  * That equivalence is what makes a live row citable at all.
  */
 import { describe, expect, test } from 'bun:test'
@@ -41,7 +41,7 @@ const { buildLogPermalink, logPermalinkParts } = new Function(
 
 const MSG = {
   platform: 'twitch',
-  channel: 'xqc',
+  channel: 'zq7',
   messageId: 'eca4db81-e5a1-42e3-9173-edf805329077',
   time: 1786906443358, // tmi-sent-ts → 2026-08-16T18:54:03.358Z
 }
@@ -49,7 +49,7 @@ const MSG = {
 describe('buildLogPermalink', () => {
   test('mints the URL shape the server serves', () => {
     expect(buildLogPermalink(MSG)).toBe(
-      'https://heatsync.org/search/logs/twitch/xqc/2026-08-16?m=eca4db81-e5a1-42e3-9173-edf805329077',
+      'https://heatsync.org/search/logs/twitch/zq7/2026-08-16?m=eca4db81-e5a1-42e3-9173-edf805329077',
     )
   })
 
@@ -62,7 +62,7 @@ describe('buildLogPermalink', () => {
   })
 
   test('normalises the channel — a #-prefixed IRC channel is the same channel', () => {
-    expect(buildLogPermalink({ ...MSG, channel: '#XQC' })).toContain('/search/logs/twitch/xqc/')
+    expect(buildLogPermalink({ ...MSG, channel: '#ZQ7' })).toContain('/search/logs/twitch/zq7/')
   })
 
   test('refuses platforms the archive does not store', () => {
@@ -77,7 +77,7 @@ describe('buildLogPermalink', () => {
 
   test('still yields the day page when the message id is missing', () => {
     const url = buildLogPermalink({ ...MSG, messageId: '' })
-    expect(url).toBe('https://heatsync.org/search/logs/twitch/xqc/2026-08-16')
+    expect(url).toBe('https://heatsync.org/search/logs/twitch/zq7/2026-08-16')
     expect(url).not.toContain('?m=')
   })
 
@@ -91,7 +91,7 @@ describe('logPermalinkParts', () => {
   test('round-trips what buildLogPermalink minted', () => {
     expect(logPermalinkParts(buildLogPermalink(MSG))).toEqual({
       platform: 'twitch',
-      channel: 'xqc',
+      channel: 'zq7',
       messageId: MSG.messageId,
     })
   })
@@ -100,7 +100,7 @@ describe('logPermalinkParts', () => {
     // A message archived a few hundred ms the other side of UTC midnight gets
     // the neighbouring day in its URL. The quote must still resolve; only the
     // click-through lands one page over.
-    const wrongDay = `https://heatsync.org/search/logs/twitch/xqc/1999-01-01?m=${MSG.messageId}`
+    const wrongDay = `https://heatsync.org/search/logs/twitch/zq7/1999-01-01?m=${MSG.messageId}`
     expect(logPermalinkParts(wrongDay)?.messageId).toBe(MSG.messageId)
   })
 
@@ -108,18 +108,18 @@ describe('logPermalinkParts', () => {
     // The site 301s the old path now, but post content is immutable — a quote
     // pasted before the move still carries the bare /logs/... link, and it has
     // to keep resolving forever.
-    const legacy = `https://heatsync.org/logs/twitch/xqc/2026-08-16?m=${MSG.messageId}`
-    expect(logPermalinkParts(legacy)).toEqual({ platform: 'twitch', channel: 'xqc', messageId: MSG.messageId })
+    const legacy = `https://heatsync.org/logs/twitch/zq7/2026-08-16?m=${MSG.messageId}`
+    expect(logPermalinkParts(legacy)).toEqual({ platform: 'twitch', channel: 'zq7', messageId: MSG.messageId })
   })
 
   test('accepts subdomains of heatsync.org, rejects lookalikes', () => {
-    expect(logPermalinkParts('https://www.heatsync.org/search/logs/twitch/xqc/2026-08-16?m=x')).not.toBeNull()
-    expect(logPermalinkParts('https://heatsync.org.evil.com/search/logs/twitch/xqc/2026-08-16?m=x')).toBeNull()
-    expect(logPermalinkParts('https://notheatsync.org/search/logs/twitch/xqc/2026-08-16?m=x')).toBeNull()
+    expect(logPermalinkParts('https://www.heatsync.org/search/logs/twitch/zq7/2026-08-16?m=x')).not.toBeNull()
+    expect(logPermalinkParts('https://heatsync.org.evil.com/search/logs/twitch/zq7/2026-08-16?m=x')).toBeNull()
+    expect(logPermalinkParts('https://notheatsync.org/search/logs/twitch/zq7/2026-08-16?m=x')).toBeNull()
   })
 
   test('rejects a day page with no message to quote', () => {
-    expect(logPermalinkParts('https://heatsync.org/search/logs/twitch/xqc/2026-08-16')).toBeNull()
+    expect(logPermalinkParts('https://heatsync.org/search/logs/twitch/zq7/2026-08-16')).toBeNull()
   })
 
   test('rejects other heatsync pages and junk', () => {
@@ -154,16 +154,16 @@ const row = (dataset) => ({ dataset })
 describe('buildRowPermalink', () => {
   test('an empty platform is twitch — that is what a twitch row actually looks like', () => {
     const url = buildRowPermalink(
-      row({ msgPlatform: '', msgChannel: 'nl_kripp', msgId: MSG.messageId, msgTime: '1786906443358' }),
+      row({ msgPlatform: '', msgChannel: 'nl_vorbo', msgId: MSG.messageId, msgTime: '1786906443358' }),
     )
-    expect(url).toBe(`https://heatsync.org/search/logs/twitch/nl_kripp/2026-08-16?m=${MSG.messageId}`)
+    expect(url).toBe(`https://heatsync.org/search/logs/twitch/nl_vorbo/2026-08-16?m=${MSG.messageId}`)
   })
 
   test('a kick row is never mistaken for twitch', () => {
     const url = buildRowPermalink(
-      row({ msgPlatform: 'kick', msgChannel: 'nl_kripp', msgId: 'k1', msgTime: '1786906443358' }),
+      row({ msgPlatform: 'kick', msgChannel: 'nl_vorbo', msgId: 'k1', msgTime: '1786906443358' }),
     )
-    expect(url).toContain('/search/logs/kick/nl_kripp/')
+    expect(url).toContain('/search/logs/kick/nl_vorbo/')
   })
 
   test('a youtube row keeps its own platform too', () => {
@@ -174,10 +174,10 @@ describe('buildRowPermalink', () => {
   })
 
   test('a row whose id was made up here (a local mod notice, a share callout): its link is the day page', () => {
-    const at = { msgPlatform: '', msgChannel: 'nl_kripp', msgTime: '1786906443358' }
-    const day = 'https://heatsync.org/search/logs/twitch/nl_kripp/2026-08-16'
+    const at = { msgPlatform: '', msgChannel: 'nl_vorbo', msgTime: '1786906443358' }
+    const day = 'https://heatsync.org/search/logs/twitch/nl_vorbo/2026-08-16'
     expect(buildRowPermalink(row({ ...at, msgId: 'hs-pend-mb1x2c-9zq' }))).toBe(day)
-    expect(buildRowPermalink(row({ ...at, msgId: 'hs-synth-mod-timeout-nl_kripp-x-1786906443358' }))).toBe(day)
+    expect(buildRowPermalink(row({ ...at, msgId: 'hs-synth-mod-timeout-nl_vorbo-x-1786906443358' }))).toBe(day)
     // once the platform's copy has landed the row carries the real id
     expect(buildRowPermalink(row({ ...at, msgId: MSG.messageId }))).toBe(`${day}?m=${MSG.messageId}`)
     // an id that merely starts like ours is the platform's
@@ -185,7 +185,7 @@ describe('buildRowPermalink', () => {
   })
 
   test('a row with no send time yields nothing rather than a wrong day', () => {
-    expect(buildRowPermalink(row({ msgPlatform: '', msgChannel: 'nl_kripp', msgId: 'x' }))).toBeNull()
+    expect(buildRowPermalink(row({ msgPlatform: '', msgChannel: 'nl_vorbo', msgId: 'x' }))).toBeNull()
   })
 
   test('no row at all is not a crash', () => {
@@ -231,7 +231,7 @@ const { buildQuoteContent } = new Function(`${contentBuilder}\nreturn { buildQuo
 
 describe('buildQuoteContent', () => {
   const withPermalink = {
-    permalink: 'https://heatsync.org/search/logs/twitch/xqc/2026-08-16?m=abc',
+    permalink: 'https://heatsync.org/search/logs/twitch/zq7/2026-08-16?m=abc',
     text: 'poggers',
     user: 'someone',
   }
@@ -239,12 +239,12 @@ describe('buildQuoteContent', () => {
 
   test('words + permalink — the permalink trails the take on its own line', () => {
     expect(buildQuoteContent(withPermalink, 'this is wild')).toBe(
-      'this is wild\nhttps://heatsync.org/search/logs/twitch/xqc/2026-08-16?m=abc',
+      'this is wild\nhttps://heatsync.org/search/logs/twitch/zq7/2026-08-16?m=abc',
     )
   })
 
   test('permalink alone — an empty take is a valid thread', () => {
-    expect(buildQuoteContent(withPermalink, '')).toBe('https://heatsync.org/search/logs/twitch/xqc/2026-08-16?m=abc')
+    expect(buildQuoteContent(withPermalink, '')).toBe('https://heatsync.org/search/logs/twitch/zq7/2026-08-16?m=abc')
   })
 
   test('no permalink falls back to a textual quote, not a dropped citation', () => {

@@ -206,7 +206,7 @@ describe('the tap socket, opened in a kick.com frame', () => {
     for (const sender of [
       { id: 'other-ext', url: 'https://web.kick.com/robots.txt' },
       { id: RUNTIME_ID, url: 'https://web.kick.com/robots.txt', tab: { id: 4 } },
-      { id: RUNTIME_ID, url: 'https://kick.com/xqc' },
+      { id: RUNTIME_ID, url: 'https://kick.com/zq7' },
     ]) {
       const w = world({ sender })
       const ev = watch(w.host._kpOpenSocket('wss://a.platform.kick.com/x'))

@@ -17,7 +17,7 @@ afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-1', domain: 'heatsync.org' }
 const got = async (frame, type) => {
-  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }], sockets: 'open' })
+  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }], sockets: 'open' })
   sw.socket().receive(frame)
   await sw.settle()
   return sw.broadcasts(type).map((m) => m.message)

@@ -34,7 +34,7 @@ function setup({ scrolledUp }) {
   const calls = { render: 0, bottom: 0 }
   const timers = []
   const ring = []
-  const irc = { channels: new Map([['jynxzi', {}]]), getMessages: () => ring }
+  const irc = { channels: new Map([['st_r10', {}]]), getMessages: () => ring }
   const scope = {
     document: doc,
     t,

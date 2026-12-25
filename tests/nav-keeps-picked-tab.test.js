@@ -55,7 +55,7 @@ for (const [file, name] of [
   ['kick-host.js', 'softKickNav'],
 ]) {
   test(`${name}: a picked saved tab is not repainted with the page's channel`, () => {
-    expect(nav(file, name, 'caseoh_')).not.toContain('live')
+    expect(nav(file, name, 'strm_15')).not.toContain('live')
   })
   test(`${name}: the live tab still follows the page`, () => {
     expect(nav(file, name, 'live')).toContain('live')

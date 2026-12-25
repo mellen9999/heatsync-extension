@@ -28,7 +28,7 @@ function fn(src, name) {
   return src.slice(start, src.indexOf('\n}\n', start) + 2)
 }
 
-const SELF = { twitch: ['mellen'], kick: ['mellen'], youtube: [] }
+const SELF = { twitch: ['devown'], kick: ['devown'], youtube: [] }
 const own = { stripDupBypass: null, _unkickEmotes: null, isSelf: null }
 own.stripDupBypass = new Function(`const DUP_BYPASS_CHAR = '\\u{E0000}'
 ${fn(IRC, 'stripDupBypass')}
@@ -120,13 +120,13 @@ afterAll(() => {
   for (const k of Object.keys(own)) delete globalThis[k]
 })
 
-const TW_ID = '01TWITCHNLKRIPP00000000000'
+const TW_ID = '01TWITCHNLVORBO00000000000'
 const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
 const T0 = 1_700_000_000_000
 const line = (platform, over = {}) => ({
   platform,
-  user: 'mellen',
-  channel: 'nl_kripp',
+  user: 'devown',
+  channel: 'nl_vorbo',
   text: 'MANOFSTEEL',
   time: T0,
   badges: platform === 'twitch' ? 'moderator/1' : '',
@@ -146,8 +146,8 @@ beforeEach(() => {
   emoteCache.clear()
   lib.clearLegBadges()
   // the twitch room has the 7tv set; kick's channel has none
-  build('nl_kripp', [stv('MANOFSTEEL', TW_ID)], 'twitch')
-  build('nl_kripp', [], 'kick')
+  build('nl_vorbo', [stv('MANOFSTEEL', TW_ID)], 'twitch')
+  build('nl_vorbo', [], 'kick')
 })
 
 test('the kick copy stands, the twitch copy folds in: the row reads its word in the twitch room', () => {
@@ -165,12 +165,12 @@ test("anyone's folded send, not only yours", () => {
 test('a twitch copy with no badges and no colour still lends its room', () => {
   const { kick, tw } = kickFirst({}, { badges: '' })
   lib.foldSimulcastLegs([kick, tw])
-  expect(lib.legBadgesOf(kick)?.room).toEqual({ channel: 'nl_kripp', platform: 'twitch' })
+  expect(lib.legBadgesOf(kick)?.room).toEqual({ channel: 'nl_vorbo', platform: 'twitch' })
   expect(draws(computeMessageText(kick))).toBe(true)
 })
 
 test("the twitch copy's own channel is the room, whatever the kick copy's channel is called", () => {
-  const { kick, tw } = kickFirst({ channel: 'nl-kripp' })
+  const { kick, tw } = kickFirst({ channel: 'nl-vorbo' })
   lib.foldSimulcastLegs([kick, tw])
   expect(draws(computeMessageText(kick))).toBe(true)
 })
@@ -202,7 +202,7 @@ test("a kick-only view draws kick's copy in kick's room, before or after a folde
   lib.clearLegBadges()
   expect(draws(computeMessageText(kick))).toBe(false)
   expect(kick.text).toBe('MANOFSTEEL')
-  expect(kick.channel).toBe('nl_kripp')
+  expect(kick.channel).toBe('nl_vorbo')
   expect(kick.platform).toBe('kick')
 })
 

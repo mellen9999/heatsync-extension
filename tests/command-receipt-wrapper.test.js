@@ -46,24 +46,24 @@ function harness({ scope = 'global', currentTab = 'chan1' } = {}) {
 describe('runSlashCommandWithReceipt', () => {
   test('a side-effect command that succeeds gets a ✓ receipt', async () => {
     const h = harness()
-    const result = await h.fn('/ban xqc 10m', async () => true)
+    const result = await h.fn('/ban zq7 10m', async () => true)
     expect(result).toBe(true)
     expect(h.begun).toHaveLength(1)
-    expect(h.begun[0]).toEqual({ text: '/ban xqc 10m', onlyTab: undefined })
+    expect(h.begun[0]).toEqual({ text: '/ban zq7 10m', onlyTab: undefined })
     expect(h.settled).toHaveLength(1)
     expect(h.settled[0].ok).toBe(true)
     expect(h.stack).toHaveLength(0) // frame popped, no leak into the next command
   })
 
   test('channel scope opens the receipt onto the current tab', async () => {
-    const h = harness({ scope: 'channel', currentTab: 'xqc' })
-    await h.fn('/timeout xqc 60', async () => true)
-    expect(h.begun[0].onlyTab).toBe('xqc')
+    const h = harness({ scope: 'channel', currentTab: 'zq7' })
+    await h.fn('/timeout zq7 60', async () => true)
+    expect(h.begun[0].onlyTab).toBe('zq7')
   })
 
   test('an error toast fired mid-command marks the receipt ✗ with that reason', async () => {
     const h = harness()
-    const result = await h.fn('/ban xqc', async () => {
+    const result = await h.fn('/ban zq7', async () => {
       // Simulates showToast(msg, 'error') writing into the top capture frame
       // while the handler's own await chain is still in flight.
       h.stack[h.stack.length - 1].reason = 'not a moderator'
@@ -84,7 +84,7 @@ describe('runSlashCommandWithReceipt', () => {
   test('a thrown error marks the receipt failed and still rethrows', async () => {
     const h = harness()
     await expect(
-      h.fn('/ban xqc', async () => {
+      h.fn('/ban zq7', async () => {
         throw new Error('boom')
       }),
     ).rejects.toThrow('boom')

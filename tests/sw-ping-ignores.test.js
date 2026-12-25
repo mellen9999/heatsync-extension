@@ -9,7 +9,7 @@ import { bootSw, disposeAll, json, networkError, status, tabSender } from './har
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-abc', domain: 'heatsync.org' }
-const twitchTab = tabSender(7, 'https://www.twitch.tv/kripp')
+const twitchTab = tabSender(7, 'https://www.twitch.tv/vorbo')
 
 async function boot(opts = {}) {
   const sw = await bootSw({ tabs: [{ id: 7, url: twitchTab.tab.url }], ...opts })

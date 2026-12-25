@@ -19,9 +19,9 @@ const S20_CLICK =
   "kick: the leg crashed: click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#hs-mc-new-msgs')\n"
 const S28 = 's28 the other settings, reset, export / import and the local slash commands'
 const S28_MIX =
-  'kick: the controls show the stored mix: threw: click: Timeout 10000ms exceeded. [tab xqc, page undefined, 0 controls]'
+  'kick: the controls show the stored mix: threw: click: Timeout 10000ms exceeded. [tab zq7, page undefined, 0 controls]'
 const S28_SET =
-  'kick: /set from the composer: threw: click: Timeout 5000ms exceeded. [tab xqc, page undefined, 0 controls]'
+  'kick: /set from the composer: threw: click: Timeout 5000ms exceeded. [tab zq7, page undefined, 0 controls]'
 const DAY = '2026-12-16'
 
 test('the two kick findings of 12-15 are known on the runner, in their own scenarios only', () => {

@@ -54,8 +54,8 @@ describe('who wears what', () => {
 
 describe('logins and flair rows are validated', () => {
   test('logins', () => {
-    for (const ok of ['a', 'ennortix', 'user_01', 'x'.repeat(25)]) expect(hsMarksValidLogin(ok)).toBe(true)
-    for (const bad of ['', 'Ennortix', 'a b', 'a-b', 'é', 'x'.repeat(26), 'a\n', 5, null])
+    for (const ok of ['a', 'chat_i_1', 'user_01', 'x'.repeat(25)]) expect(hsMarksValidLogin(ok)).toBe(true)
+    for (const bad of ['', 'Chat_i_1', 'a b', 'a-b', 'é', 'x'.repeat(26), 'a\n', 5, null])
       expect(hsMarksValidLogin(bad)).toBe(false)
   })
   test('image allowlist', () => {

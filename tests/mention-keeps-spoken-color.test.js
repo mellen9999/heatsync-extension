@@ -31,30 +31,30 @@ test('setKnownColor: a real twitch color is never overwritten by a non-native on
   const start = m.indexOf('const _nativeTwitchColor = new Set()')
   const body = m.slice(start, m.indexOf('// Live username-color sync', start))
   const run = new Function(
-    `const knownColors = new Map(), knownUserIds = new Map(); let currentUsername = 'mellen'; const recolored = []; const recolorOwnLines = (u) => recolored.push(u); const persistOwnColor = (u, c) => persisted.push([u, c]); const persisted = []; ${body}; return { set: setKnownColor, knownColors, recolored, persisted }`,
+    `const knownColors = new Map(), knownUserIds = new Map(); let currentUsername = 'devown'; const recolored = []; const recolorOwnLines = (u) => recolored.push(u); const persistOwnColor = (u, c) => persisted.push([u, c]); const persisted = []; ${body}; return { set: setKnownColor, knownColors, recolored, persisted }`,
   )()
-  run.set('mellen', '#ff8700', null, 'twitch')
-  run.set('mellen', '#53fc18', null, 'kick') // kick speaker, same name
-  run.set('mellen', '#d7ff00', null, 'twitch', false) // heatsync pick
-  expect(run.knownColors.get('mellen')).toBe('#ff8700')
+  run.set('devown', '#ff8700', null, 'twitch')
+  run.set('devown', '#53fc18', null, 'kick') // kick speaker, same name
+  run.set('devown', '#d7ff00', null, 'twitch', false) // heatsync pick
+  expect(run.knownColors.get('devown')).toBe('#ff8700')
   run.set('bob', '#ffffff', null, 'twitch') // unset white is not native
   run.set('bob', '#d7ff00', null, 'twitch', false)
   expect(run.knownColors.get('bob')).toBe('#d7ff00')
   // your own name never takes a kick/pick/hash color, even before twitch's is heard
   const fresh = new Function(
-    `const knownColors = new Map(), knownUserIds = new Map(); let currentUsername = 'mellen'; const recolorOwnLines = () => {}; const persistOwnColor = () => {}; ${body}; return { set: setKnownColor, knownColors }`,
+    `const knownColors = new Map(), knownUserIds = new Map(); let currentUsername = 'devown'; const recolorOwnLines = () => {}; const persistOwnColor = () => {}; ${body}; return { set: setKnownColor, knownColors }`,
   )()
-  fresh.set('mellen', '#d7ff00', null, 'twitch', false) // old heatsync pick
-  fresh.set('mellen', '#53fc18', null, 'kick') // kick account
-  expect(fresh.knownColors.has('mellen')).toBe(false)
-  fresh.set('mellen', '#ff8700', null, 'twitch')
-  expect(fresh.knownColors.get('mellen')).toBe('#ff8700')
+  fresh.set('devown', '#d7ff00', null, 'twitch', false) // old heatsync pick
+  fresh.set('devown', '#53fc18', null, 'kick') // kick account
+  expect(fresh.knownColors.has('devown')).toBe(false)
+  fresh.set('devown', '#ff8700', null, 'twitch')
+  expect(fresh.knownColors.get('devown')).toBe('#ff8700')
   // learning YOUR real twitch color, or it changing, redraws your earlier lines
-  expect(run.recolored).toEqual(['mellen'])
-  run.set('mellen', '#ff8700', null, 'twitch') // same color again: nothing to redraw
-  expect(run.recolored).toEqual(['mellen'])
-  run.set('mellen', '#00ff00', null, 'twitch') // you changed color: redraw again
-  expect(run.recolored).toEqual(['mellen', 'mellen'])
+  expect(run.recolored).toEqual(['devown'])
+  run.set('devown', '#ff8700', null, 'twitch') // same color again: nothing to redraw
+  expect(run.recolored).toEqual(['devown'])
+  run.set('devown', '#00ff00', null, 'twitch') // you changed color: redraw again
+  expect(run.recolored).toEqual(['devown', 'devown'])
   // and the last color heard is remembered for the next page load
-  expect(run.persisted.at(-1)).toEqual(['mellen', '#00ff00'])
+  expect(run.persisted.at(-1)).toEqual(['devown', '#00ff00'])
 })

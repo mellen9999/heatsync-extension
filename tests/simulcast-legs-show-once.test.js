@@ -24,7 +24,7 @@ function fn(src, name) {
 
 // merged-tab.js reads these as bundle globals; the real module is imported
 // below so the fold runs as shipped (and counts toward coverage)
-const SELF = { twitch: ['mellen'], kick: ['mellen_k'], youtube: [] }
+const SELF = { twitch: ['devown'], kick: ['devown_k'], youtube: [] }
 globalThis.stripDupBypass = new Function(`const DUP_BYPASS_CHAR = '\\u{E0000}'
 ${fn(IRC, 'stripDupBypass')}
 return stripDupBypass`)()
@@ -42,17 +42,17 @@ const shown = (msgs) => lib.foldSimulcastLegs(msgs).map((m) => `${m.platform}:${
 
 test('your line on twitch and kick is one row, whichever names the platforms know you by', () => {
   expect(
-    shown([line('twitch', 'mellen', 'gm chat', 0, send('s1')), line('kick', 'mellen_k', 'gm chat', 900, send('s1'))]),
+    shown([line('twitch', 'devown', 'gm chat', 0, send('s1')), line('kick', 'devown_k', 'gm chat', 900, send('s1'))]),
   ).toEqual(['twitch:gm chat'])
 })
 
 test('the fold needs no announcement: legs replayed from history fold the same', () => {
   const history = [
-    line('twitch', 'mellen', 'one', 0, send('s1')),
-    line('kick', 'mellen_k', 'one', 1200, send('s1')),
+    line('twitch', 'devown', 'one', 0, send('s1')),
+    line('kick', 'devown_k', 'one', 1200, send('s1')),
     line('twitch', 'someone', 'hi', 1500),
-    line('twitch', 'mellen', 'two', 60_000, send('s2')),
-    line('kick', 'mellen_k', 'two', 60_700, send('s2')),
+    line('twitch', 'devown', 'two', 60_000, send('s2')),
+    line('kick', 'devown_k', 'two', 60_700, send('s2')),
   ]
   expect(shown(history)).toEqual(['twitch:one', 'twitch:hi', 'twitch:two'])
 })
@@ -60,9 +60,9 @@ test('the fold needs no announcement: legs replayed from history fold the same',
 test('three platforms, one row', () => {
   expect(
     shown([
-      line('kick', 'mellen_k', 'yo', 0, send('s1')),
-      line('twitch', 'mellen', 'yo', 300, send('s1')),
-      line('youtube', 'mellen', 'yo', 2000, send('s1')),
+      line('kick', 'devown_k', 'yo', 0, send('s1')),
+      line('twitch', 'devown', 'yo', 300, send('s1')),
+      line('youtube', 'devown', 'yo', 2000, send('s1')),
     ]),
   ).toEqual(['kick:yo'])
 })
@@ -70,18 +70,18 @@ test('three platforms, one row', () => {
 test('what one platform adds to the words does not split the legs', () => {
   const dupMark = 'same again \u{E0000}'
   expect(
-    shown([line('twitch', 'mellen', dupMark, 0, send('s1')), line('kick', 'mellen_k', 'same again', 400, send('s1'))]),
+    shown([line('twitch', 'devown', dupMark, 0, send('s1')), line('kick', 'devown_k', 'same again', 400, send('s1'))]),
   ).toEqual([`twitch:${dupMark}`])
   expect(
     shown([
-      line('kick', 'mellen_k', 'nice [emote:39251:KEKW]', 0, send('s2')),
-      line('twitch', 'mellen', 'nice KEKW', 400, send('s2')),
+      line('kick', 'devown_k', 'nice [emote:39251:KEKW]', 0, send('s2')),
+      line('twitch', 'devown', 'nice KEKW', 400, send('s2')),
     ]),
   ).toEqual(['kick:nice [emote:39251:KEKW]'])
 })
 
 test('saying it again on the same platform is a second row', () => {
-  expect(shown([line('twitch', 'mellen', 'gg'), line('twitch', 'mellen', 'gg', 1000)])).toEqual([
+  expect(shown([line('twitch', 'devown', 'gg'), line('twitch', 'devown', 'gg', 1000)])).toEqual([
     'twitch:gg',
     'twitch:gg',
   ])
@@ -90,43 +90,43 @@ test('saying it again on the same platform is a second row', () => {
 test('a repeat on a platform the row already stands for is a real repeat', () => {
   expect(
     shown([
-      line('twitch', 'mellen', 'gg', 0, send('s1')),
-      line('kick', 'mellen_k', 'gg', 500, send('s1')),
-      line('kick', 'mellen_k', 'gg', 1500, send('s1')),
+      line('twitch', 'devown', 'gg', 0, send('s1')),
+      line('kick', 'devown_k', 'gg', 500, send('s1')),
+      line('kick', 'devown_k', 'gg', 1500, send('s1')),
     ]),
   ).toEqual(['twitch:gg', 'kick:gg'])
 })
 
 test('the same words with no send id on them are separate lines, whoever says them', () => {
-  expect(shown([line('twitch', 'mellen', 'lol'), line('kick', 'stranger', 'lol', 500)])).toEqual([
+  expect(shown([line('twitch', 'devown', 'lol'), line('kick', 'stranger', 'lol', 500)])).toEqual([
     'twitch:lol',
     'kick:lol',
   ])
-  expect(shown([line('twitch', 'mellen', 'lol'), line('kick', 'mellen_k', 'lol', 500)])).toEqual([
+  expect(shown([line('twitch', 'devown', 'lol'), line('kick', 'devown_k', 'lol', 500)])).toEqual([
     'twitch:lol',
     'kick:lol',
   ])
-  expect(shown([line('twitch', 'xqc', 'W'), line('kick', 'xqc', 'W', 800)])).toEqual(['twitch:W', 'kick:W'])
+  expect(shown([line('twitch', 'zq7', 'W'), line('kick', 'zq7', 'W', 800)])).toEqual(['twitch:W', 'kick:W'])
 })
 
 test('two different send ids never fold, at any distance apart', () => {
   expect(
-    shown([line('twitch', 'mellen', 'gm', 0, send('s1')), line('kick', 'mellen_k', 'gm', 300, send('s2'))]),
+    shown([line('twitch', 'devown', 'gm', 0, send('s1')), line('kick', 'devown_k', 'gm', 300, send('s2'))]),
   ).toEqual(['twitch:gm', 'kick:gm'])
 })
 
 test('the buffers keep every leg: the fold never touches the messages', () => {
-  const a = line('twitch', 'mellen', 'keep', 0, send('s1'))
-  const b = line('kick', 'mellen_k', 'keep', 300, send('s1'))
+  const a = line('twitch', 'devown', 'keep', 0, send('s1'))
+  const b = line('kick', 'devown_k', 'keep', 300, send('s1'))
   lib.foldSimulcastLegs([a, b])
   expect(b.hidden).toBeUndefined()
   expect(Object.keys(b)).toEqual(['platform', 'user', 'text', 'time', 'hsSendId'])
 })
 
 test('the append path hands a leg of a send on screen to the render, and nothing else', () => {
-  const rows = [{ _hsMsg: line('twitch', 'mellen', 'gm', 0, send('s1')) }]
-  expect(lib.mayBeSimulcastLeg(line('kick', 'mellen_k', 'gm', 700, send('s1')), rows)).toBe(true)
-  expect(lib.mayBeSimulcastLeg(line('kick', 'mellen_k', 'gm', 700), rows)).toBe(false)
-  expect(lib.mayBeSimulcastLeg(line('kick', 'mellen_k', 'gm', 700, send('s2')), rows)).toBe(false)
-  expect(lib.mayBeSimulcastLeg(line('twitch', 'mellen', 'gm', 700, send('s1')), rows)).toBe(false)
+  const rows = [{ _hsMsg: line('twitch', 'devown', 'gm', 0, send('s1')) }]
+  expect(lib.mayBeSimulcastLeg(line('kick', 'devown_k', 'gm', 700, send('s1')), rows)).toBe(true)
+  expect(lib.mayBeSimulcastLeg(line('kick', 'devown_k', 'gm', 700), rows)).toBe(false)
+  expect(lib.mayBeSimulcastLeg(line('kick', 'devown_k', 'gm', 700, send('s2')), rows)).toBe(false)
+  expect(lib.mayBeSimulcastLeg(line('twitch', 'devown', 'gm', 700, send('s1')), rows)).toBe(false)
 })

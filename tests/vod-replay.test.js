@@ -34,7 +34,7 @@ function load(path = '/videos/2934223993', { link = true, listHtml = '', cap = 5
   const d = win.document
   d.body.innerHTML = `
     <div id="hs-mc-tabbar"><button data-tab="vod" style="display:none"></button></div>
-    ${link ? '<div class="channel-info-content"><a href="/nl_kripp">kripp</a></div>' : ''}
+    ${link ? '<div class="channel-info-content"><a href="/nl_vorbo">vorbo</a></div>' : ''}
     <video></video><div id="hs-mc-new-msgs"></div>
     <div class="video-chat"><div class="video-chat__message-list-wrapper"><ol>${listHtml}</ol></div></div>`
   calls = []
@@ -47,7 +47,7 @@ function load(path = '/videos/2934223993', { link = true, listHtml = '', cap = 5
     const SCROLLBACK_MAX = ${cap}
     const location = LOC
     const tabBarElement = document.getElementById('hs-mc-tabbar')
-    const twitchBadgeUrls = new Map([['subscriber/1', 'https://static-cdn.jtvnw.net/badges/v1/aaa-111/1'], ['nl_kripp:moderator/1', 'https://static-cdn.jtvnw.net/badges/v1/bbb-222/1']])
+    const twitchBadgeUrls = new Map([['subscriber/1', 'https://static-cdn.jtvnw.net/badges/v1/aaa-111/1'], ['nl_vorbo:moderator/1', 'https://static-cdn.jtvnw.net/badges/v1/bbb-222/1']])
     const sanitizeColor = (c) => c
     const t = (k) => k
     const escapeHtml = (x) => String(x).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
@@ -57,14 +57,14 @@ function load(path = '/videos/2934223993', { link = true, listHtml = '', cap = 5
     function liveTarget() { return 'feed' }
     function updatePopoutBtnVisibility() {}
     function mcIsReservedTab(id) { return ['feed', 'live', 'mentions'].includes(id) }
-    function getChannelById(id) { return id === 'xqc' ? { id } : null }
+    function getChannelById(id) { return id === 'zq7' ? { id } : null }
     // the pane's own contract: a scrolled-up reader's row is not appended, the caller renders
     function appendMessage(m, tab) { calls.push(['append', tab, m.id]); return !isScrolledUp }
     function renderMessages(tab, opts) { calls.push(['render', tab, vodBuffer.map((m) => m.text), opts]) }
     function _dropTabCache(tab) { calls.push(['drop', tab]) }
     async function fetchGlobalBadges() {}
     async function fetchChannelBadges(c) { calls.push(['badges', c]) }
-    const config = { channels: [{ id: 'xqc', twitch: 'xqc' }] }
+    const config = { channels: [{ id: 'zq7', twitch: 'zq7' }] }
     const joinExtraChannel = (p, c) => calls.push(['join', c])
     const leaveExtraChannel = (p, c) => calls.push(['leave', c])
     const safeSendMessage = (m) => { calls.push(['send', m.type, m.path]); return Promise.resolve(API(m)) }
@@ -91,7 +91,7 @@ function load(path = '/videos/2934223993', { link = true, listHtml = '', cap = 5
       obsMade.push(this)
     }
   }
-  const api = (_m) => ({ ok: true, data: { channel_login: 'nl_kripp' } })
+  const api = (_m) => ({ ok: true, data: { channel_login: 'nl_vorbo' } })
   h = new Function(
     'document',
     'getComputedStyle',
@@ -131,12 +131,12 @@ describe('a vod row becomes a message', () => {
   test('name, colour, text with twitch emotes kept, badges as twitch shows them', () => {
     load('/videos/1', { listHtml: row('Alice', kappa, { badge: 'https://static-cdn.jtvnw.net/badges/v1/bbb-222/3' }) })
     const el = win.document.querySelector('.vod-message')
-    const m = h.vodRowToMsg(el, 'nl_kripp', 'vod:1:0')
+    const m = h.vodRowToMsg(el, 'nl_vorbo', 'vod:1:0')
     expect(m).toMatchObject({
       user: 'Alice',
       login: 'alice',
       text: 'hi Kappa there',
-      channel: 'nl_kripp',
+      channel: 'nl_vorbo',
       id: 'vod:1:0',
       color: '#ff0000',
       badges: 'moderator/1',
@@ -145,7 +145,7 @@ describe('a vod row becomes a message', () => {
   })
   test('a third-party emote img contributes its code, never a twitch emote url', () => {
     load('/videos/1', { listHtml: row('Bob', `<span>yo </span><img alt="OMEGALUL" src="${BTTV}">`) })
-    const m = h.vodRowToMsg(win.document.querySelector('.vod-message'), 'nl_kripp', 'x')
+    const m = h.vodRowToMsg(win.document.querySelector('.vod-message'), 'nl_vorbo', 'x')
     expect(m.text).toBe('yo OMEGALUL')
     expect(m.twitchEmotes).toBeUndefined()
   })
@@ -163,8 +163,8 @@ describe('on a vod page', () => {
     expect(calls[0]).toEqual(['switch', 'vod', true])
     h.runTimers()
     await flush()
-    expect(has('join', 'nl_kripp')).toBe(true) // the owner's emote sets
-    expect(has('badges', 'nl_kripp')).toBe(true)
+    expect(has('join', 'nl_vorbo')).toBe(true) // the owner's emote sets
+    expect(has('badges', 'nl_vorbo')).toBe(true)
     expect(h.vodBuffer.map((m) => m.text)).toEqual(['one', 'two'])
     expect(has('render', 'vod')).toBe(true)
   })
@@ -222,7 +222,7 @@ describe('on a vod page', () => {
       await flush()
     }
     expect(has('send', 'api_fetch', '/api/twitch/vod/77')).toBe(true)
-    expect(has('join', 'nl_kripp')).toBe(true)
+    expect(has('join', 'nl_vorbo')).toBe(true)
     expect(h.vodBuffer).toHaveLength(1)
   })
 })
@@ -301,13 +301,13 @@ describe('the stamp is the video offset', () => {
       d.querySelector('[data-hs-seek]:last-of-type')?.dispatchEvent(new win.MouseEvent('click', { bubbles: true }))
       return d.querySelector('video').currentTime
     }
-    load('/nl_kripp')
+    load('/nl_vorbo')
     h.vodSync()
     expect(clickAt()).toBe(0) // a channel page: nothing is listening
     load('/videos/1')
     h.vodSync()
     expect(clickAt()).toBe(60)
-    h.loc.pathname = '/nl_kripp'
+    h.loc.pathname = '/nl_vorbo'
     h.vodSync()
     win.document.querySelector('video').currentTime = 0
     win.document.querySelector('[data-hs-seek]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }))
@@ -390,7 +390,7 @@ describe('a vod with no replay chat says so', () => {
     load('/videos/1')
     h.vodSync()
     playing()
-    h.loc.pathname = '/nl_kripp'
+    h.loc.pathname = '/nl_vorbo'
     h.vodSync()
     calls.length = 0
     h.runTimers()
@@ -520,16 +520,16 @@ describe("the reader's scroll", () => {
 describe('leaving the vod', () => {
   test('in-app hop to a channel: tab gone, watching stopped, reader back where they were', async () => {
     load('/videos/1', { listHtml: row('A', 'one') })
-    h.setTab('xqc')
+    h.setTab('zq7')
     h.vodSync()
     h.runTimers()
     await flush()
-    h.loc.pathname = '/nl_kripp'
+    h.loc.pathname = '/nl_vorbo'
     calls.length = 0
     h.vodSync()
     expect(win.document.querySelector('[data-tab=vod]').style.display).toBe('none')
-    expect(calls).toContainEqual(['switch', 'xqc', true])
-    expect(has('leave', 'nl_kripp')).toBe(true) // the extra we added goes
+    expect(calls).toContainEqual(['switch', 'zq7', true])
+    expect(has('leave', 'nl_vorbo')).toBe(true) // the extra we added goes
     expect(h.vodBuffer).toHaveLength(0)
     h.add(row('Z', 'late')) // twitch's list changes after: nothing is watching
     await flush()
@@ -548,7 +548,7 @@ describe('leaving the vod', () => {
 
   test('vod → vod keeps the tab and starts the new replay clean', async () => {
     load('/videos/1', { listHtml: row('A', 'one') })
-    h.setTab('xqc')
+    h.setTab('zq7')
     h.vodSync()
     h.runTimers()
     await flush()
@@ -563,15 +563,15 @@ describe('leaving the vod', () => {
     h.runTimers()
     await flush()
     expect(h.vodBuffer.map((m) => m.text)).toEqual(['new replay'])
-    h.loc.pathname = '/nl_kripp'
+    h.loc.pathname = '/nl_vorbo'
     h.vodSync()
-    expect(h.tab()).toBe('xqc') // back to the tab from before the first vod
+    expect(h.tab()).toBe('zq7') // back to the tab from before the first vod
   })
 })
 
 describe('off a vod', () => {
   test('a channel page allocates and observes nothing', () => {
-    load('/nl_kripp')
+    load('/nl_vorbo')
     h.vodSync()
     expect(h.obsMade).toHaveLength(0)
     expect(h.timers).toHaveLength(0)

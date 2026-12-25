@@ -40,20 +40,20 @@ test("two tabs' saves both survive", async () => {
   const store = { v: {} }
   const a = tab(store, {})
   const b = tab(store, {}) // loaded before a saved anything
-  a.set('xqc', { twitch: 'xqc', kick: 'xqc', youtube: '' })
-  await a.save('xqc')
-  b.set('kripp', { twitch: 'nl_kripp', kick: '', youtube: '' })
-  await b.save('kripp')
-  expect(Object.keys(store.v).sort()).toEqual(['kripp', 'xqc'])
-  expect(Object.keys(b.map()).sort()).toEqual(['kripp', 'xqc'])
+  a.set('zq7', { twitch: 'zq7', kick: 'zq7', youtube: '' })
+  await a.save('zq7')
+  b.set('vorbo', { twitch: 'nl_vorbo', kick: '', youtube: '' })
+  await b.save('vorbo')
+  expect(Object.keys(store.v).sort()).toEqual(['vorbo', 'zq7'])
+  expect(Object.keys(b.map()).sort()).toEqual(['vorbo', 'zq7'])
 })
 
 test('a reset removes only its own channel', async () => {
-  const store = { v: { xqc: { twitch: 'xqc' }, kripp: { twitch: 'nl_kripp' } } }
-  const a = tab(store, { xqc: { twitch: 'xqc' } })
-  a.set('xqc', null)
-  await a.save('xqc')
-  expect(store.v).toEqual({ kripp: { twitch: 'nl_kripp' } })
+  const store = { v: { zq7: { twitch: 'zq7' }, vorbo: { twitch: 'nl_vorbo' } } }
+  const a = tab(store, { zq7: { twitch: 'zq7' } })
+  a.set('zq7', null)
+  await a.save('zq7')
+  expect(store.v).toEqual({ vorbo: { twitch: 'nl_vorbo' } })
 })
 
 test('two saves in one tab do not interleave', async () => {

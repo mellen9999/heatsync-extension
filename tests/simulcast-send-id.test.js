@@ -12,7 +12,7 @@ const fn = (src, name) => {
   const start = src.indexOf(`function ${name}(`)
   return src.slice(start, src.indexOf('\n}\n', start) + 2)
 }
-const SELF = { twitch: ['mellen'], kick: ['mellen_k'], youtube: [] }
+const SELF = { twitch: ['devown'], kick: ['devown_k'], youtube: [] }
 globalThis.stripDupBypass = new Function(`const DUP_BYPASS_CHAR = '\\u{E0000}'
 ${fn(IRC, 'stripDupBypass')}
 return stripDupBypass`)()
@@ -44,18 +44,18 @@ test('the same send id folds at any distance, whatever the names and words', () 
 })
 
 test('different send ids never fold, even same words, same name, same second', () => {
-  expect(shown([row('twitch', 'mellen', 'gg', 0, 'send_2'), row('kick', 'mellen_k', 'gg', 100, 'send_3')])).toEqual([
+  expect(shown([row('twitch', 'devown', 'gg', 0, 'send_2'), row('kick', 'devown_k', 'gg', 100, 'send_3')])).toEqual([
     'twitch:gg',
     'kick:gg',
   ])
 })
 
 test('rows with no send id are separate lines, whoever says them', () => {
-  expect(shown([row('twitch', 'mellen', 'yo', 0), row('kick', 'mellen_k', 'yo', 500)])).toEqual([
+  expect(shown([row('twitch', 'devown', 'yo', 0), row('kick', 'devown_k', 'yo', 500)])).toEqual([
     'twitch:yo',
     'kick:yo',
   ])
-  expect(shown([row('twitch', 'mellen', 'yo', 0), row('kick', 'stranger', 'yo', 500)])).toEqual([
+  expect(shown([row('twitch', 'devown', 'yo', 0), row('kick', 'stranger', 'yo', 500)])).toEqual([
     'twitch:yo',
     'kick:yo',
   ])
@@ -72,7 +72,7 @@ test('one send id on three platforms is one row', () => {
 })
 
 test('a row with an id and one without are two lines: words and names prove nothing', () => {
-  expect(shown([row('twitch', 'mellen', 'mix', 0, 'send_5'), row('kick', 'mellen_k', 'mix', 400)])).toEqual([
+  expect(shown([row('twitch', 'devown', 'mix', 0, 'send_5'), row('kick', 'devown_k', 'mix', 400)])).toEqual([
     'twitch:mix',
     'kick:mix',
   ])

@@ -8,7 +8,7 @@ import { bootSw, disposeAll, json, networkError, status, tabSender } from './har
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-abc', domain: 'heatsync.org' }
-const twitchTab = tabSender(7, 'https://www.twitch.tv/kripp')
+const twitchTab = tabSender(7, 'https://www.twitch.tv/vorbo')
 
 async function boot(opts = {}) {
   const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: twitchTab.tab.url }], ...opts })
@@ -42,7 +42,7 @@ describe('sender gate', () => {
       'https://evil.example/',
       'https://twitch.tv.evil.example/',
       'https://eviltwitch.tv/',
-      'http://www.twitch.tv/kripp',
+      'http://www.twitch.tv/vorbo',
       'https://example.com/?next=https://www.twitch.tv/',
     ]) {
       const reply = await sw.send({ type: 'get_auth_state' }, tabSender(1, url))
@@ -154,7 +154,7 @@ describe('emotes_sent (a sent line tells the room its emotes)', () => {
     const ws = sw.socket()
     ws.receive({ type: 'authenticated', userId: 1 })
     await sw.advance(5000) // the connect burst drains at 80ms a frame
-    sw.eval("tabChannels.set(7, { channel: 'twitch/kripp', channelOwner: null })")
+    sw.eval("tabChannels.set(7, { channel: 'twitch/vorbo', channelOwner: null })")
     return { sw, ws, before: ws.frames.length }
   }
 
@@ -167,7 +167,7 @@ describe('emotes_sent (a sent line tells the room its emotes)', () => {
       {
         type: 'emotes:used',
         platform: 'twitch',
-        channel: 'kripp',
+        channel: 'vorbo',
         emotes: [
           { emoteName: 'e0', emoteData: { hash: 'h0' } },
           { emoteName: 'e1', emoteData: { hash: 'h1' } },
@@ -213,7 +213,7 @@ describe('emotes_sent (a sent line tells the room its emotes)', () => {
       success: false,
       reason: 'no_channel',
     })
-    sw.eval("tabChannels.set(7, { channel: 'twitch/kripp', channelOwner: null })")
+    sw.eval("tabChannels.set(7, { channel: 'twitch/vorbo', channelOwner: null })")
     expect((await sw.send({ type: 'emotes_sent', emotes: line(2) }, twitchTab)).reason).toBe('not_ready')
     await sw.advance(5000)
     expect(ws.frames.slice(before).filter((f) => f.type === 'emotes:used' || f.type === 'emote:used')).toEqual([])
@@ -282,7 +282,7 @@ describe('join_channel (a tab announcing the room it is in)', () => {
   test('bad platform or empty channel is rejected up front', async () => {
     const sw = await boot()
     const bad = { received: false, error: 'invalid platform/channel' }
-    expect(await sw.send({ type: 'join_channel', platform: 'myspace', channel: 'kripp' }, twitchTab)).toEqual(bad)
+    expect(await sw.send({ type: 'join_channel', platform: 'myspace', channel: 'vorbo' }, twitchTab)).toEqual(bad)
     expect(await sw.send({ type: 'join_channel', platform: 'twitch', channel: '' }, twitchTab)).toEqual(bad)
     expect(await sw.send({ type: 'join_channel', platform: 'twitch', channel: '!!!' }, twitchTab)).toEqual(bad)
   })
@@ -292,13 +292,13 @@ describe('join_channel (a tab announcing the room it is in)', () => {
     sw.net.on(/emotes\/user\//, json({ emotes: [] }))
     const ws = sw.socket()
     expect(
-      await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'KrIpP!!', channelId: '1' }, twitchTab),
+      await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'Vorbo!!', channelId: '1' }, twitchTab),
     ).toEqual({
       received: true,
     })
-    expect(sw.eval('tabChannels.get(7).channel')).toBe('twitch/kripp')
+    expect(sw.eval('tabChannels.get(7).channel')).toBe('twitch/vorbo')
     await sw.advance(5000)
-    expect(ws.frames).toContainEqual({ type: 'channel:join', platform: 'twitch', channel: 'kripp' })
+    expect(ws.frames).toContainEqual({ type: 'channel:join', platform: 'twitch', channel: 'vorbo' })
   })
 })
 
@@ -308,7 +308,7 @@ describe('join_channel (a tab announcing the room it is in)', () => {
 // own set left the in-use list (evictable), the retry alarm skipped it, and its emote use went
 // to the other channel's room.
 describe('a tab keeps its page channel while its panel joins others', () => {
-  const kickTab = tabSender(8, 'https://kick.com/coringa')
+  const kickTab = tabSender(8, 'https://kick.com/strm_23')
   const quiet = (sw) => {
     sw.net.on(/emotes\/user\//, json({ emotes: [] }))
     sw.net.on(/betterttv|frankerfacez|7tv\.io|helix|gql|emotes\/twitch|kick\.com|youtube/, status(404))
@@ -317,32 +317,32 @@ describe('a tab keeps its page channel while its panel joins others', () => {
   test('a saved channel joins as an extra: the kick page stays booked as kick', async () => {
     const sw = await boot()
     quiet(sw)
-    await sw.send({ type: 'join_channel', platform: 'kick', channel: 'coringa' }, kickTab)
-    await sw.send({ type: 'ws_send', data: { type: 'channel:join', platform: 'twitch', channel: 'jynxzi' } }, kickTab)
-    expect(sw.eval('tabChannels.get(8).channel')).toBe('kick/coringa')
-    expect(sw.eval('[...joinedExtraChannels]')).toEqual(['twitch/jynxzi'])
+    await sw.send({ type: 'join_channel', platform: 'kick', channel: 'strm_23' }, kickTab)
+    await sw.send({ type: 'ws_send', data: { type: 'channel:join', platform: 'twitch', channel: 'st_r10' } }, kickTab)
+    expect(sw.eval('tabChannels.get(8).channel')).toBe('kick/strm_23')
+    expect(sw.eval('[...joinedExtraChannels]')).toEqual(['twitch/st_r10'])
   })
 
   test('a join with book: false loads the set and the room without claiming the tab', async () => {
     const sw = await boot()
     quiet(sw)
     const ws = sw.socket()
-    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, twitchTab)
-    await sw.send({ type: 'join_channel', platform: 'youtube', channel: 'kripp', book: false }, twitchTab)
-    expect(sw.eval('tabChannels.get(7).channel')).toBe('twitch/kripp')
+    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, twitchTab)
+    await sw.send({ type: 'join_channel', platform: 'youtube', channel: 'vorbo', book: false }, twitchTab)
+    expect(sw.eval('tabChannels.get(7).channel')).toBe('twitch/vorbo')
     await sw.advance(5000)
-    expect(ws.frames).toContainEqual({ type: 'channel:join', platform: 'youtube', channel: 'kripp' })
+    expect(ws.frames).toContainEqual({ type: 'channel:join', platform: 'youtube', channel: 'vorbo' })
   })
 
   test('leaving a saved channel a page is still on keeps that page in its room', async () => {
     const sw = await boot()
     quiet(sw)
     const ws = sw.socket()
-    await sw.send({ type: 'join_channel', platform: 'kick', channel: 'coringa' }, kickTab)
-    for (const ch of ['coringa', 'other'])
+    await sw.send({ type: 'join_channel', platform: 'kick', channel: 'strm_23' }, kickTab)
+    for (const ch of ['strm_23', 'other'])
       await sw.send({ type: 'ws_send', data: { type: 'channel:join', platform: 'kick', channel: ch } }, twitchTab)
     await sw.advance(5000)
-    for (const ch of ['coringa', 'other'])
+    for (const ch of ['strm_23', 'other'])
       await sw.send({ type: 'ws_send', data: { type: 'channel:leave', platform: 'kick', channel: ch } }, twitchTab)
     await sw.advance(5000)
     expect(sw.eval('[...joinedExtraChannels]')).toEqual([])

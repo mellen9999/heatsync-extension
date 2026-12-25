@@ -7,7 +7,7 @@ import { bootSw, disposeAll, json, tabSender } from './harness/sw.js'
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok', domain: 'heatsync.org' }
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const sender = tabSender(7, TAB_URL)
 const row = (n, source, id) => ({
   custom_name: n,
@@ -26,7 +26,7 @@ const rig = async (cookies) => {
     json({
       emotes: [],
       subscriptionEmotes: [
-        row('KrippHey', 'follower', '99'),
+        row('VorboHey', 'follower', '99'),
         row('SubOne', 'subscription', '5'),
         row('Stray', 'follower', '7'),
       ],
@@ -38,21 +38,21 @@ const rig = async (cookies) => {
 describe('follower_emotes', () => {
   test("asks by the room id and keeps the room's own follower rows", async () => {
     const sw = await rig([AUTH])
-    const r = await sw.send({ type: 'follower_emotes', login: 'Kripp' }, sender)
-    expect(r.emotes.map((e) => e.name)).toEqual(['KrippHey'])
+    const r = await sw.send({ type: 'follower_emotes', login: 'Vorbo' }, sender)
+    expect(r.emotes.map((e) => e.name)).toEqual(['VorboHey'])
     expect(sw.net.callsTo('api/user/emotes?room=99').length).toBe(1)
   })
 
   test('a second ask inside the window is not a request', async () => {
     const sw = await rig([AUTH])
-    await sw.send({ type: 'follower_emotes', login: 'kripp' }, sender)
-    await sw.send({ type: 'follower_emotes', login: 'kripp' }, sender)
+    await sw.send({ type: 'follower_emotes', login: 'vorbo' }, sender)
+    await sw.send({ type: 'follower_emotes', login: 'vorbo' }, sender)
     expect(sw.net.callsTo('api/user/emotes?room=99').length).toBe(1)
   })
 
   test('signed out answers nothing and asks nothing', async () => {
     const sw = await rig([])
-    const r = await sw.send({ type: 'follower_emotes', login: 'kripp' }, sender)
+    const r = await sw.send({ type: 'follower_emotes', login: 'vorbo' }, sender)
     expect(r.emotes).toEqual([])
     expect(sw.net.callsTo('api/user/emotes').length).toBe(0)
   })

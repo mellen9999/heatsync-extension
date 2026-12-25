@@ -49,14 +49,14 @@ describe('wiring', () => {
     expect(BG).toContain("message.type === 'yt_channel_handle'")
     expect(BG).toMatch(/\^\[\\w-\]\{11\}\$/)
   })
-  // The website syncs a youtube-only tab as { id: 'tab-<ts>-<rand>', youtube: 'lofigirl' }
+  // The website syncs a youtube-only tab as { id: 'tab-<ts>-<rand>', youtube: 'strm_yt8' }
   // — a bare handle, and an id that is generated, not a name.
   test('a bare synced handle labels the tab, and a tab-<ts> id never does', () => {
     expect(MAIN).toContain('.match(/^([\\w.-]+)$/)')
     expect(MAIN).toContain('(linked|yt|kick|twitch|tab)[-_]\\d+')
     const handle = (y) => (y.match(/@([^/?]+)/) || y.match(/^([\w.-]+)$/))?.[1]
-    expect(handle('lofigirl')).toBe('lofigirl')
-    expect(handle('https://www.youtube.com/@lofigirl/live')).toBe('lofigirl')
+    expect(handle('strm_yt8')).toBe('strm_yt8')
+    expect(handle('https://www.youtube.com/@strm_yt8/live')).toBe('strm_yt8')
     expect(handle('https://www.youtube.com/watch?v=VGe-dpUmnos')).toBeUndefined()
   })
   test('youtube now has a duplicate guard like twitch and kick', () => {

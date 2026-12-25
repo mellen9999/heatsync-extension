@@ -6,7 +6,7 @@ import { bootSw, disposeAll } from './harness/sw.js'
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-1', domain: 'heatsync.org' }
-const boot = () => bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }], sockets: 'open' })
+const boot = () => bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }], sockets: 'open' })
 const got = async (frame, type) => {
   const sw = await boot()
   sw.socket().receive(frame)
@@ -16,8 +16,8 @@ const got = async (frame, type) => {
 
 describe('worker -> tabs', () => {
   test('stream:sub becomes a stream_event the overlay renders', async () => {
-    const [m] = await got({ type: 'stream:sub', platform: 'twitch', channel: 'kripp', user: 'Alice' }, 'stream_event')
-    expect(m).toMatchObject({ eventType: 'stream:sub', platform: 'twitch', channel: 'kripp', user: 'Alice' })
+    const [m] = await got({ type: 'stream:sub', platform: 'twitch', channel: 'vorbo', user: 'Alice' }, 'stream_event')
+    expect(m).toMatchObject({ eventType: 'stream:sub', platform: 'twitch', channel: 'vorbo', user: 'Alice' })
   })
   test('message:approved / message:flagged reach the tabs shaped', async () => {
     const [a] = await got({ type: 'message:approved', data: { id: '4a' } }, 'message_moderated')

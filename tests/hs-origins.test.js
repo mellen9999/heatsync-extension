@@ -121,7 +121,7 @@ test('the set is bounded', () => {
 // ── youtube: the origins key is the @handle (or UC id) in the tab's URL, never a video id,
 // display name or config id; the room is joined with it; rows carry it for the seed.
 test('the youtube origins key: handle without @, lowercase; legacy UC id; nothing else', () => {
-  expect(lib.hsYtOriginsKey('https://www.youtube.com/@MrBeast/live')).toBe('mrbeast')
+  expect(lib.hsYtOriginsKey('https://www.youtube.com/@Strm_m9/live')).toBe('strm_m9')
   expect(lib.hsYtOriginsKey('https://www.youtube.com/@some.name-1')).toBe('some.name-1')
   expect(lib.hsYtOriginsKey('https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv/live')).toBe(
     'ucabcdefghijklmnopqrstuv',

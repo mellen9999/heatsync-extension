@@ -18,22 +18,22 @@ const src = (f) => readFileSync(new URL(`../src/multichat/${f}`, import.meta.url
 
 describe('which channels are missing', () => {
   const tabs = [
-    { id: 'a', twitch: 'NL_Kripp' },
-    { id: 'b', twitch: 'elquaria', kick: 'elquaria' },
+    { id: 'a', twitch: 'NL_Vorbo' },
+    { id: 'b', twitch: 'strm_q20', kick: 'strm_q20' },
     { id: 'c', kick: 'x' },
   ]
 
   test('a saved tab the page no longer holds', () => {
-    expect(mcDroppedTwitch(tabs, new Set(['elquaria']))).toEqual(['nl_kripp'])
+    expect(mcDroppedTwitch(tabs, new Set(['strm_q20']))).toEqual(['nl_vorbo'])
   })
 
   test('nothing when everything is held', () => {
-    expect(mcDroppedTwitch(tabs, new Set(['nl_kripp', 'elquaria']))).toEqual([])
+    expect(mcDroppedTwitch(tabs, new Set(['nl_vorbo', 'strm_q20']))).toEqual([])
   })
 
   test('the page channel counts, once, and blanks are ignored', () => {
-    expect(mcDroppedTwitch(tabs, new Set(['nl_kripp']), ['xrohat', 'elquaria', null, ''])).toEqual([
-      'elquaria',
+    expect(mcDroppedTwitch(tabs, new Set(['nl_vorbo']), ['xrohat', 'strm_q20', null, ''])).toEqual([
+      'strm_q20',
       'xrohat',
     ])
   })
@@ -46,15 +46,15 @@ describe('which channels are missing', () => {
 
 describe('a name still shown elsewhere', () => {
   test('another tab with the same twitch name', () => {
-    expect(mcTwitchStillShown('NL_Kripp', [{ id: 'tab-1', twitch: 'nl_kripp' }])).toBe(true)
+    expect(mcTwitchStillShown('NL_Vorbo', [{ id: 'tab-1', twitch: 'nl_vorbo' }])).toBe(true)
   })
 
   test('the page channel', () => {
-    expect(mcTwitchStillShown('ohnepixel', [], ['OhnePixel'])).toBe(true)
+    expect(mcTwitchStillShown('strm_op_9', [], ['Strm_op_9'])).toBe(true)
   })
 
   test('nobody else', () => {
-    expect(mcTwitchStillShown('nl_kripp', [{ twitch: 'elquaria' }], ['xrohat', null])).toBe(false)
+    expect(mcTwitchStillShown('nl_vorbo', [{ twitch: 'strm_q20' }], ['xrohat', null])).toBe(false)
     expect(mcTwitchStillShown('', [{ twitch: '' }])).toBe(false)
   })
 })

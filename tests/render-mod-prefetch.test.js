@@ -24,7 +24,7 @@ function prefetched(id) {
 }
 
 describe('render prefetches mod state only for channel tabs', () => {
-  test('a channel tab is prefetched', () => expect(prefetched('forsen')).toEqual(['forsen']))
+  test('a channel tab is prefetched', () => expect(prefetched('strm_2')).toEqual(['strm_2']))
   for (const id of ['feed', 'live', 'add', 'settings', 'mentions', 'whispers'])
     test(`${id} is not a twitch login`, () => expect(prefetched(id)).toEqual([]))
 })

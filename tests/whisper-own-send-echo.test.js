@@ -24,7 +24,7 @@ function harness({ ok = true, currentTab = 'chan1' } = {}) {
   const appended = []
   const stubs = {
     whisperUsers: new Map([
-      ['twitch:rusticatedcharm', { platform: 'twitch', userId: '1', displayName: 'rusticatedcharm', color: '#fff' }],
+      ['twitch:chatter_d_00015', { platform: 'twitch', userId: '1', displayName: 'chatter_d_00015', color: '#fff' }],
     ]),
     whisperTimeline: [],
     trimWhisperTimeline: () => {},
@@ -55,7 +55,7 @@ function harness({ ok = true, currentTab = 'chan1' } = {}) {
 describe('own whisper echoes inline', () => {
   test('forced past the inline-DM toggle', async () => {
     const h = harness()
-    expect(await h.fn('twitch:rusticatedcharm', 'hi')).toBe(true)
+    expect(await h.fn('twitch:chatter_d_00015', 'hi')).toBe(true)
     expect(h.injected).toHaveLength(1)
     expect(h.injected[0].opts).toEqual({ force: true })
     expect(h.injected[0].msg.outgoing).toBe(true)
@@ -65,7 +65,7 @@ describe('own whisper echoes inline', () => {
 
   test('a failed send marks the receipt instead of leaving it claiming success', async () => {
     const h = harness({ ok: false })
-    expect(await h.fn('twitch:rusticatedcharm', 'hi')).toBe(false)
+    expect(await h.fn('twitch:chatter_d_00015', 'hi')).toBe(false)
     expect(h.injected[0].msg.failed).toBe(true)
     expect(h.marked[0][1]).toBe('hs-whisper-failed')
     expect(h.marked[0][0]).toContain(h.injected[0].msg.sendId)
@@ -73,7 +73,7 @@ describe('own whisper echoes inline', () => {
 
   test('a failed send says why, on the row itself', async () => {
     const h = harness({ ok: false })
-    await h.fn('twitch:rusticatedcharm', 'hi')
+    await h.fn('twitch:chatter_d_00015', 'hi')
     // the buffered message carries the reason for any later render…
     expect(h.injected[0].msg.error).toBe('nope')
     // …and the row already on screen gets the same mark a command receipt uses
@@ -84,7 +84,7 @@ describe('own whisper echoes inline', () => {
 
   test('on the whispers tab it renders there, no inline copy', async () => {
     const h = harness({ currentTab: 'whispers' })
-    await h.fn('twitch:rusticatedcharm', 'hi')
+    await h.fn('twitch:chatter_d_00015', 'hi')
     expect(h.injected).toHaveLength(0)
   })
 })

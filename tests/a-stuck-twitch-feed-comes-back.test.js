@@ -31,7 +31,7 @@ describe('server commands are read from the command position', () => {
 
   test('a chatter saying it is not a command', () => {
     const said = (text) =>
-      `@badge-info=;color=#FF0000;display-name=viewer :viewer!viewer@viewer.tmi.twitch.tv PRIVMSG #nl_kripp :${text}`
+      `@badge-info=;color=#FF0000;display-name=viewer :viewer!viewer@viewer.tmi.twitch.tv PRIVMSG #nl_vorbo :${text}`
     expect(bgIrcServerCommand(said('RECONNECT RECONNECT'))).toBe(null)
     expect(bgIrcServerCommand(said(':tmi.twitch.tv RECONNECT'))).toBe(null)
     expect(bgIrcServerCommand(said('Login authentication failed lol'))).toBe(null)

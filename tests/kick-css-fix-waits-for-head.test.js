@@ -18,7 +18,7 @@ let win
 afterEach(() => win?.close?.())
 
 function start({ withoutHtml = false } = {}) {
-  win = new Window({ url: 'https://kick.com/xqc' })
+  win = new Window({ url: 'https://kick.com/zq7' })
   const document = win.document
   document.documentElement.remove?.()
   if (!withoutHtml) {
@@ -75,7 +75,7 @@ test('a head that arrives late is found, and its stylesheet is swapped', async (
 })
 
 test('a head that was already there takes its sheets at once', async () => {
-  win = new Window({ url: 'https://kick.com/xqc' })
+  win = new Window({ url: 'https://kick.com/zq7' })
   const link = sheet(win.document)
   win.document.head.appendChild(link)
   const asked = []

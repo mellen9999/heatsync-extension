@@ -16,7 +16,7 @@ afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-1', domain: 'heatsync.org' }
 const got = async (frame) => {
-  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://kick.com/xqc' }], sockets: 'open' })
+  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://kick.com/zq7' }], sockets: 'open' })
   sw.socket().receive(frame)
   await sw.settle()
   return sw.broadcasts('kick_moderation').map((m) => m.message)
@@ -26,7 +26,7 @@ describe('the server frame reaches the tabs', () => {
   const frame = {
     type: 'kick-moderation',
     platform: 'kick',
-    channel: 'xqc',
+    channel: 'zq7',
     action: 'timeout',
     username: 'troll',
     userId: 99,
@@ -39,7 +39,7 @@ describe('the server frame reaches the tabs', () => {
       {
         type: 'kick_moderation',
         action: 'timeout',
-        channel: 'xqc',
+        channel: 'zq7',
         targetUser: 'troll',
         targetUserId: '99',
         banDuration: 600,
@@ -77,7 +77,7 @@ describe('the panel pairs the two witnesses', () => {
       'emitted',
       `class K {
          constructor() {
-           this.channels = new Map([['xqc', { getAll: () => [] }]])
+           this.channels = new Map([['zq7', { getAll: () => [] }]])
            this._modPairs = new Map()
          }
          emit(ev, m) { emitted.push([ev, m, m.text]) }
@@ -90,7 +90,7 @@ describe('the panel pairs the two witnesses', () => {
     const kinds = () => emitted.map(([ev, , text]) => (ev === 'message' ? `draw:${text}` : `by:${text}`))
     return { k, emitted, kinds }
   }
-  const tap = { type: 'kick_moderation', channel: 'xqc', action: 'timeout', targetUser: 'troll', banDuration: 598 }
+  const tap = { type: 'kick_moderation', channel: 'zq7', action: 'timeout', targetUser: 'troll', banDuration: 598 }
   const srv = { ...tap, banDuration: 600, moderator: 'modguy', fromServer: true }
 
   test("kick's socket first: its line is drawn, then learns the moderator; nothing is drawn twice", () => {

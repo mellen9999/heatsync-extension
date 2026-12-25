@@ -78,8 +78,8 @@ describe('send-status: the checklist', () => {
     doc = win.document
     doc.body.innerHTML = '<div id="hs-mc-messages"></div>'
     reads = {
-      twitch: () => ({ loggedIn: true, username: 'mellen' }),
-      kick: () => ({ loggedIn: true, username: 'mellenkick' }),
+      twitch: () => ({ loggedIn: true, username: 'devown' }),
+      kick: () => ({ loggedIn: true, username: 'devownkick' }),
       yt: () => ({ loggedIn: true }),
       chip: '',
     }
@@ -94,8 +94,8 @@ describe('send-status: the checklist', () => {
     pane().innerHTML = m.sendStatusGroupHtml()
     m.sendStatusFill(pane())
     await flush()
-    expect(state('twitch').textContent).toBe('✓ mc_send_in · mellen')
-    expect(state('kick').textContent).toBe('✓ mc_send_in · mellenkick')
+    expect(state('twitch').textContent).toBe('✓ mc_send_in · devown')
+    expect(state('kick').textContent).toBe('✓ mc_send_in · devownkick')
     expect(state('youtube').textContent).toBe('✓ mc_send_in')
     expect(pane().querySelectorAll('.hs-mc-send-go').length).toBe(0)
     for (const id of ['twitch', 'kick', 'youtube']) expect(state(id).classList.contains('in')).toBe(true)
@@ -276,7 +276,7 @@ describe('send-status: the checklist', () => {
       const n = asked.length
       pane().innerHTML = m.sendStatusGroupHtml() // the settings pane re-renders on every toggle
       // rendered straight from the last answer: no "…" flash
-      expect(state('twitch').textContent).toBe('✓ mc_send_in · mellen')
+      expect(state('twitch').textContent).toBe('✓ mc_send_in · devown')
       m.sendStatusFill(pane())
       await flush()
       expect(asked.length).toBe(n)

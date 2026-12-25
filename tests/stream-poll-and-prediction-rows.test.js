@@ -11,7 +11,7 @@ afterEach(disposeAll)
 const src = (...p) => readFileSync(join(import.meta.dir, '..', 'src', ...p), 'utf8')
 const AUTH = { name: 'auth', value: 'tok-1', domain: 'heatsync.org' }
 const got = async (frame) => {
-  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }], sockets: 'open' })
+  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }], sockets: 'open' })
   sw.socket().receive(frame)
   await sw.settle()
   return sw.broadcasts('stream_event').map((m) => m.message)
@@ -23,12 +23,12 @@ describe('worker -> tabs', () => {
       const [m] = await got({
         type,
         platform: 'twitch',
-        channel: 'kripp',
+        channel: 'vorbo',
         phase: 'end',
         id: '1',
         message: 'x'.repeat(900),
       })
-      expect(m).toMatchObject({ eventType: type, platform: 'twitch', channel: 'kripp', phase: 'end' })
+      expect(m).toMatchObject({ eventType: type, platform: 'twitch', channel: 'vorbo', phase: 'end' })
       expect(m.message.length).toBe(600)
     })
   }
@@ -38,11 +38,11 @@ describe('one opening, two feeds', () => {
   const said = () => new Function(`${src('multichat', 'room-note.js')}; return openingAlreadySaid`)()
   test('the second feed is quiet for a minute, the same feed and other kinds are not', () => {
     const f = said()
-    expect(f('Kripp', 'event-poll', 'page', 0)).toBe(false)
-    expect(f('kripp', 'event-poll', 'server', 1000)).toBe(true)
-    expect(f('kripp', 'event-pred', 'server', 1000)).toBe(false)
-    expect(f('kripp', 'event-poll', 'page', 2000)).toBe(false)
-    expect(f('kripp', 'event-poll', 'server', 70000)).toBe(false)
+    expect(f('Vorbo', 'event-poll', 'page', 0)).toBe(false)
+    expect(f('vorbo', 'event-poll', 'server', 1000)).toBe(true)
+    expect(f('vorbo', 'event-pred', 'server', 1000)).toBe(false)
+    expect(f('vorbo', 'event-poll', 'page', 2000)).toBe(false)
+    expect(f('vorbo', 'event-poll', 'server', 70000)).toBe(false)
   })
 })
 

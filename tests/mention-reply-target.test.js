@@ -56,19 +56,19 @@ function makeMatcher({ username, aliases = [], blocked = [], enabled = true }) {
   )
 }
 
-const isMention = makeMatcher({ username: 'mellen', aliases: ['mellenkick'] })
+const isMention = makeMatcher({ username: 'devown', aliases: ['devownkick'] })
 
 describe('isMention — reply targeting', () => {
   test('a twitch reply to you counts even with no @ in the text', () => {
-    expect(isMention({ user: 'someone', text: 'yeah agreed', replyTo: { user: 'mellen' } })).toBe(true)
+    expect(isMention({ user: 'someone', text: 'yeah agreed', replyTo: { user: 'devown' } })).toBe(true)
   })
 
   test('a reply to a linked platform handle counts', () => {
-    expect(isMention({ user: 'someone', text: 'nice', replyTo: { user: 'MellenKick' } })).toBe(true)
+    expect(isMention({ user: 'someone', text: 'nice', replyTo: { user: 'DevownKick' } })).toBe(true)
   })
 
   test('reply-target matching is case-insensitive', () => {
-    expect(isMention({ user: 'someone', text: 'ok', replyTo: { user: 'MELLEN' } })).toBe(true)
+    expect(isMention({ user: 'someone', text: 'ok', replyTo: { user: 'DEVOWN' } })).toBe(true)
   })
 
   test('a youtube line names people @handle: a reply to @you counts, your own line never pings you', () => {
@@ -83,22 +83,22 @@ describe('isMention — reply targeting', () => {
   })
 
   test('your own reply to yourself never pings you', () => {
-    expect(isMention({ user: 'mellen', text: 'adding to this', replyTo: { user: 'mellen' } })).toBe(false)
+    expect(isMention({ user: 'devown', text: 'adding to this', replyTo: { user: 'devown' } })).toBe(false)
   })
 
   test('a blocked user replying to you still cannot ping you', () => {
-    const m = makeMatcher({ username: 'mellen', blocked: ['troll'] })
-    expect(m({ user: 'troll', text: 'hi', platform: 'twitch', replyTo: { user: 'mellen' } })).toBe(false)
+    const m = makeMatcher({ username: 'devown', blocked: ['troll'] })
+    expect(m({ user: 'troll', text: 'hi', platform: 'twitch', replyTo: { user: 'devown' } })).toBe(false)
   })
 
   test('the subsystem toggle still kills reply mentions', () => {
-    const m = makeMatcher({ username: 'mellen', enabled: false })
-    expect(m({ user: 'someone', text: 'hi', replyTo: { user: 'mellen' } })).toBe(false)
+    const m = makeMatcher({ username: 'devown', enabled: false })
+    expect(m({ user: 'someone', text: 'hi', replyTo: { user: 'devown' } })).toBe(false)
   })
 
   test('a message with no replyTo is unaffected', () => {
     expect(isMention({ user: 'someone', text: 'unrelated chatter', replyTo: null })).toBe(false)
-    expect(isMention({ user: 'someone', text: 'hey @mellen', replyTo: null })).toBe(true)
+    expect(isMention({ user: 'someone', text: 'hey @devown', replyTo: null })).toBe(true)
   })
 
   test('a malformed replyTo does not throw', () => {
@@ -109,14 +109,14 @@ describe('isMention — reply targeting', () => {
 
 describe('isMention — text matching still holds', () => {
   test('@mention matches', () => {
-    expect(isMention({ user: 'someone', text: 'yo @mellen' })).toBe(true)
+    expect(isMention({ user: 'someone', text: 'yo @devown' })).toBe(true)
   })
 
   test('bare standalone name matches', () => {
-    expect(isMention({ user: 'someone', text: 'mellen you there' })).toBe(true)
+    expect(isMention({ user: 'someone', text: 'devown you there' })).toBe(true)
   })
 
   test('name inside a longer word does not match', () => {
-    expect(isMention({ user: 'someone', text: 'mellenium falcon' })).toBe(false)
+    expect(isMention({ user: 'someone', text: 'devownium falcon' })).toBe(false)
   })
 })

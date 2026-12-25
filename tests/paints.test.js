@@ -191,31 +191,31 @@ describe('applyHsPaintToElement — in-place DOM application (BUG #3 hardening)'
   test('splits letter-per-span and marks dataset.hsPaintSplit for a needs-split (wave) paint', () => {
     setHsPaintEntry(UID, WAVE_SPEC)
     const cls = getHsPaintClass(UID)
-    const el = fakeAnchor('@mellen')
+    const el = fakeAnchor('@devown')
     applyHsPaintToElement(el, UID)
     expect(el.classList.contains(cls)).toBe(true)
     expect(el.dataset.hsPaintSplit).toBe('1')
     expect(el.innerHTML).toContain('<span')
-    expect(el.innerHTML.replace(/<[^>]+>/g, '')).toBe('@mellen')
+    expect(el.innerHTML.replace(/<[^>]+>/g, '')).toBe('@devown')
   })
 
   test('a solid paint gets the name box, and no per-letter spans', () => {
-    // This asserted `innerHTML === '@mellen'` — bare text under the paint
+    // This asserted `innerHTML === '@devown'` — bare text under the paint
     // class — and passed for three days while that was exactly the bug: every
     // compiled rule addresses `.hsp-<hash>>.hs-name`, so a solid or gradient
     // paint matched none of its own and rendered as plain text. A test that
     // pins the defect is worse than no test, because it defends it.
     setHsPaintEntry(UID, SOLID_SPEC)
-    const el = fakeAnchor('@mellen')
+    const el = fakeAnchor('@devown')
     applyHsPaintToElement(el, UID)
     expect(el.classList.contains(getHsPaintClass(UID))).toBe(true)
     expect(el.dataset.hsPaintSplit, 'no per-letter shape to protect').toBeUndefined()
-    expect(el.innerHTML).toBe('<span class="hs-name">@mellen</span>')
+    expect(el.innerHTML).toBe('<span class="hs-name">@devown</span>')
   })
 
   test('clears a pre-existing inline color decl (precedence: class-based paint must win), but re-adds the phase-lock mount stamp', () => {
     setHsPaintEntry(UID, SOLID_SPEC)
-    const el = fakeAnchor('@mellen', { style: 'color:#fff' })
+    const el = fakeAnchor('@devown', { style: 'color:#fff' })
     expect(el.hasAttribute('style')).toBe(true)
     applyHsPaintToElement(el, UID)
     // The old inline color decl is gone — the class owns the fill now.
@@ -231,14 +231,14 @@ describe('applyHsPaintToElement — in-place DOM application (BUG #3 hardening)'
 
   test('stamps --hsp-t (phase-lock mount time) on an element with no pre-existing style', () => {
     setHsPaintEntry(UID, SOLID_SPEC)
-    const el = fakeAnchor('@mellen')
+    const el = fakeAnchor('@devown')
     applyHsPaintToElement(el, UID)
     expect(el.style.getPropertyValue('--hsp-t')).toMatch(/^\d+(\.\d+)?s$/)
   })
 
   test('never overwrites an already-stamped --hsp-t (idempotent mount time — a repaint must not re-phase an already-mounted copy)', () => {
     setHsPaintEntry(UID, SOLID_SPEC)
-    const el = fakeAnchor('@mellen')
+    const el = fakeAnchor('@devown')
     el.style.setProperty('--hsp-t', '123.456s')
     applyHsPaintToElement(el, UID)
     expect(el.style.getPropertyValue('--hsp-t')).toBe('123.456s')
@@ -251,9 +251,9 @@ describe('applyHsPaintToElement — in-place DOM application (BUG #3 hardening)'
 
   test('no-ops when the uid has no resolved paint', () => {
     setHsPaintEntry(UID, null)
-    const el = fakeAnchor('@mellen')
+    const el = fakeAnchor('@devown')
     applyHsPaintToElement(el, UID)
-    expect(el.innerHTML).toBe('@mellen')
+    expect(el.innerHTML).toBe('@devown')
     expect([...el.classList].length).toBe(0)
   })
 
@@ -272,7 +272,7 @@ describe('applyHsPaintToElement — in-place DOM application (BUG #3 hardening)'
 
   test('is idempotent — calling twice on an already-split element does not re-split or double-escape', () => {
     setHsPaintEntry(UID, WAVE_SPEC)
-    const el = fakeAnchor('@mellen')
+    const el = fakeAnchor('@devown')
     applyHsPaintToElement(el, UID)
     const firstHtml = el.innerHTML
     applyHsPaintToElement(el, UID)
@@ -368,13 +368,13 @@ describe('paint lookup id-space guard — structural invariant', () => {
 
 describe('picked name colour + youtube hash fallback', () => {
   test('hsUsernameColor matches the shared website/server contract', () => {
-    for (const name of ['mellen', 'xQc', 'ASKITTLEZ', 'a', 'UC1234567890abcdefghijkl', '日本語user', '']) {
+    for (const name of ['devown', 'zQ7', 'ASKITTLEZ', 'a', 'UC1234567890abcdefghijkl', '日本語user', '']) {
       expect(hsUsernameColor(name)).toBe(refUsernameColor(name))
     }
   })
 
   test('hsUsernameColor is case-insensitive and always a palette colour', () => {
-    expect(hsUsernameColor('MELLEN')).toBe(hsUsernameColor('mellen'))
+    expect(hsUsernameColor('DEVOWN')).toBe(hsUsernameColor('devown'))
     expect(REF_USERNAME_PALETTE).toContain(hsUsernameColor('somechatter'))
   })
 
@@ -595,7 +595,7 @@ describe('a compiled paint can select the markup the extension emits', () => {
       const selectors = compiledSelectors(compilePaintCss(spec, `.hsp-${hash}`, { hash }))
       expect(selectors.length).toBeGreaterThan(0)
 
-      const html = paintNameHtmlFor('ennortix', paintMarkupMode(spec))
+      const html = paintNameHtmlFor('chat_i_1', paintMarkupMode(spec))
 
       // Every class the sheet names UNDER the host has to exist in the markup.
       const needed = new Set()
@@ -682,7 +682,7 @@ describe('--hs-name-c — a painted name keeps the colour it would have worn, fo
 
   test('the in-place applier clears the inline style but keeps the colour as the property', () => {
     setHsPaintEntry('c1', SOLID_SPEC)
-    const el = fakeAnchor('@mellen', { style: 'color:#00afff' })
+    const el = fakeAnchor('@devown', { style: 'color:#00afff' })
     applyHsPaintToElement(el, 'c1')
     expect(el.style.getPropertyValue('color')).toBe('')
     expect(el.style.getPropertyValue('--hs-name-c')).toBe('#00afff')
@@ -690,14 +690,14 @@ describe('--hs-name-c — a painted name keeps the colour it would have worn, fo
 
   test('a colour an earlier pass already kept survives a second application', () => {
     setHsPaintEntry('c2', SOLID_SPEC)
-    const el = fakeAnchor('@mellen', { style: '--hs-name-c:#56a0ee' })
+    const el = fakeAnchor('@devown', { style: '--hs-name-c:#56a0ee' })
     applyHsPaintToElement(el, 'c2')
     expect(el.style.getPropertyValue('--hs-name-c')).toBe('#56a0ee')
   })
 
   test('clearing a paint takes the property with it', () => {
     setHsPaintEntry('c3', SOLID_SPEC)
-    const el = fakeAnchor('@mellen', { style: 'color:#00afff' })
+    const el = fakeAnchor('@devown', { style: 'color:#00afff' })
     applyHsPaintToElement(el, 'c3')
     clearHsPaintFromElement(el)
     expect(el.style.getPropertyValue('--hs-name-c')).toBe('')

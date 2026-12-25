@@ -46,7 +46,7 @@ function run(program, scope, exportsList) {
 const SET = '01FHJ0QDXG0000Z4X2TRBKR5FG'
 const CAT = '01H3JKSTXR000ENZBD66Q17TVN'
 const DOG = '01H3JKSTXR000ENZBD66Q17TVP'
-const actor = { display_name: 'mellen' }
+const actor = { display_name: 'devown' }
 const emote = (id, name, extra = {}) => ({ id, name, flags: 0, data: { animated: false, flags: 0 }, ...extra })
 const rename = {
   id: SET,
@@ -61,7 +61,7 @@ const room = () => [
 // ── the live socket ──────────────────────────────────────────────────────────
 
 const LIVE = between('function handle7TVEmoteSetUpdate(', '// ========== BTTV Live Socket')
-function live(map, setIds = [['twitch/nl_kripp', SET]]) {
+function live(map, setIds = [['twitch/nl_vorbo', SET]]) {
   const sent = []
   const refetched = []
   const persisted = []
@@ -82,33 +82,33 @@ function live(map, setIds = [['twitch/nl_kripp', SET]]) {
 
 describe('a rename on the live socket', () => {
   test('the emote keeps its place and takes the new name; the whole list goes out, and is saved', () => {
-    const map = { 'twitch/nl_kripp': room() }
+    const map = { 'twitch/nl_vorbo': room() }
     const { handle, sent, persisted } = live(map)
     handle(rename)
-    expect(map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
-    expect(map['twitch/nl_kripp'][0].hash).toBe(CAT)
+    expect(map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
+    expect(map['twitch/nl_vorbo'][0].hash).toBe(CAT)
     const full = sent.filter((m) => m.type === 'channel_emotes_update').at(-1)
     expect(full.emotes.map((e) => e.name)).toEqual(['Cat', 'Kappa'])
-    expect(persisted).toEqual(['twitch/nl_kripp'])
+    expect(persisted).toEqual(['twitch/nl_vorbo'])
   })
 
   test('one notice names who, from and to', () => {
-    const { handle, sent } = live({ 'twitch/nl_kripp': room() })
+    const { handle, sent } = live({ 'twitch/nl_vorbo': room() })
     handle(rename)
     const said = sent.filter((m) => m.type === 'channel_emote_renamed')
     expect(said.length).toBe(1)
     expect(said[0]).toMatchObject({
-      channel: 'nl_kripp',
+      channel: 'nl_vorbo',
       platform: 'twitch',
       from: 'cat',
-      actor: 'mellen',
+      actor: 'devown',
       emote: { name: 'Cat', hash: CAT },
-      message: 'mellen renamed 7TV emote cat → Cat',
+      message: 'devown renamed 7TV emote cat → Cat',
     })
   })
 
   test('the same event twice says it once and changes nothing the second time', () => {
-    const { handle, sent } = live({ 'twitch/nl_kripp': room() })
+    const { handle, sent } = live({ 'twitch/nl_vorbo': room() })
     handle(rename)
     handle(rename)
     expect(sent.filter((m) => m.type === 'channel_emote_renamed').length).toBe(1)
@@ -116,24 +116,24 @@ describe('a rename on the live socket', () => {
 
   test('only the 7tv entry moves: a same-named twitch emote is left alone', () => {
     const map = {
-      'twitch/nl_kripp': [
+      'twitch/nl_vorbo': [
         { name: 'cat', hash: 'twitchcat', source: 'twitch', url: 'u' },
         { name: 'cat', hash: CAT, source: '7tv', url: 'u' },
       ],
     }
     live(map).handle(rename)
-    expect(map['twitch/nl_kripp'].map((e) => [e.source, e.name])).toEqual([
+    expect(map['twitch/nl_vorbo'].map((e) => [e.source, e.name])).toEqual([
       ['twitch', 'cat'],
       ['7tv', 'Cat'],
     ])
   })
 
   test('an emote we do not hold is no rename of ours: no notice, no patch', () => {
-    const map = { 'twitch/nl_kripp': [{ name: 'Kappa', hash: 'k', source: 'twitch', url: 'u' }] }
+    const map = { 'twitch/nl_vorbo': [{ name: 'Kappa', hash: 'k', source: 'twitch', url: 'u' }] }
     const { handle, sent } = live(map)
     handle(rename)
     expect(sent).toEqual([])
-    expect(map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['Kappa'])
+    expect(map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['Kappa'])
   })
 
   test('with no list: announces it, leaves the map alone, refetches', () => {
@@ -141,29 +141,29 @@ describe('a rename on the live socket', () => {
     const { handle, sent, refetched } = live(map)
     handle(rename)
     expect(sent.map((m) => m.type)).toEqual(['channel_emote_renamed'])
-    expect(map['twitch/nl_kripp']).toBeUndefined()
-    expect(refetched).toEqual(['twitch/nl_kripp'])
+    expect(map['twitch/nl_vorbo']).toBeUndefined()
+    expect(refetched).toEqual(['twitch/nl_vorbo'])
   })
 
   test('the set renamed, an emote edited without a new name, a rename with no id: all nothing', () => {
-    const map = { 'twitch/nl_kripp': room() }
+    const map = { 'twitch/nl_vorbo': room() }
     const { handle, sent } = live(map)
     handle({ id: SET, actor, updated: [{ key: 'name', old_value: 'main', value: 'primary' }] })
     handle({ id: SET, actor, updated: [{ key: 'emotes', old_value: emote(CAT, 'cat'), value: emote(CAT, 'cat') }] })
     handle({ id: SET, actor, updated: [{ key: 'emotes', old_value: { name: 'cat' }, value: { name: 'Cat' } }] })
     handle({ id: SET, actor, updated: [{ key: 'emotes', old_value: emote(CAT, 'cat'), value: emote(CAT, '') }] })
     expect(sent).toEqual([])
-    expect(map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['cat', 'Kappa'])
+    expect(map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['cat', 'Kappa'])
   })
 
   test('a rename rides beside an add and a removal in one event', () => {
-    const map = { 'twitch/nl_kripp': [...room(), { name: 'Dog', hash: DOG, source: '7tv', url: 'u' }] }
+    const map = { 'twitch/nl_vorbo': [...room(), { name: 'Dog', hash: DOG, source: '7tv', url: 'u' }] }
     const { handle, sent } = live(map)
     handle({
       ...rename,
       pulled: [{ key: 'emotes', old_value: emote(DOG, 'Dog') }],
     })
-    expect(map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
+    expect(map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
     expect(sent.map((m) => m.type).filter((t) => t !== 'channel_emotes_update')).toEqual([
       'channel_emote_removed',
       'channel_emote_renamed',
@@ -177,14 +177,14 @@ const POLL = [fn('poll7TVEmoteSet'), fn('resolve7TVEmoteSet')].join('\n')
 function poller({ polled = true, healthy = false } = {}) {
   const sent = []
   const requests = []
-  const map = { 'twitch/nl_kripp': room() }
+  const map = { 'twitch/nl_vorbo': room() }
   const answer = {
     emote_set: { id: SET, emotes: [emote(CAT, 'Cat')] },
   }
   const env = {
-    seventvEmoteSetIds: new Map([['twitch/nl_kripp', SET]]),
+    seventvEmoteSetIds: new Map([['twitch/nl_vorbo', SET]]),
     seventvSubscribedSets: new Set(healthy ? [SET] : []),
-    seventvPolledChannels: new Set(polled ? ['twitch/nl_kripp'] : []),
+    seventvPolledChannels: new Set(polled ? ['twitch/nl_vorbo'] : []),
     seventvUnhealthySince: Date.now() - 10 * 60 * 1000,
     SEVENTV_UNHEALTHY_GRACE_MS: 60000,
     isSeventvEventApiHealthy: () => healthy,
@@ -192,7 +192,7 @@ function poller({ polled = true, healthy = false } = {}) {
     splitChKey: (k) => ({ platform: k.split('/')[0], channel: k.split('/')[1] }),
     channelOwnerKickId: new Map(),
     ytChannelIdCache: new Map(),
-    lookupTwitchUserId: async () => '29795919',
+    lookupTwitchUserId: async () => '10000002',
     fetchWithTimeout: async (url) => {
       requests.push(url)
       return { ok: true, status: 200, body: { cancel() {} }, json: async () => answer }
@@ -211,10 +211,10 @@ describe('a rename found by the poll', () => {
   test('the same id under a new name is a change: patched, said once, list sent', async () => {
     const { poll7TVEmoteSet, sent, map } = poller()
     await poll7TVEmoteSet()
-    expect(map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
+    expect(map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
     const said = sent.filter((m) => m.type === 'channel_emote_renamed')
     expect(said.length).toBe(1)
-    expect(said[0]).toMatchObject({ channel: 'nl_kripp', from: 'cat', emote: { name: 'Cat', hash: CAT } })
+    expect(said[0]).toMatchObject({ channel: 'nl_vorbo', from: 'cat', emote: { name: 'Cat', hash: CAT } })
     expect(
       sent
         .filter((m) => m.type === 'channel_emotes_update')
@@ -226,7 +226,7 @@ describe('a rename found by the poll', () => {
   test('the first look this session patches without a notice (a stale copy, not news)', async () => {
     const { poll7TVEmoteSet, sent, map } = poller({ polled: false })
     await poll7TVEmoteSet()
-    expect(map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
+    expect(map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
     expect(sent.filter((m) => m.type === 'channel_emote_renamed')).toEqual([])
   })
 
@@ -235,9 +235,9 @@ describe('a rename found by the poll', () => {
     await all.poll7TVEmoteSet()
     expect(all.requests).toEqual([])
     const one = poller({ healthy: true })
-    await one.poll7TVEmoteSet('twitch/nl_kripp')
+    await one.poll7TVEmoteSet('twitch/nl_vorbo')
     expect(one.requests.length).toBe(1)
-    expect(one.map['twitch/nl_kripp'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
+    expect(one.map['twitch/nl_vorbo'].map((e) => e.name)).toEqual(['Cat', 'Kappa'])
   })
 
   test('asked for a channel with no 7tv set, it does nothing', async () => {
@@ -261,7 +261,7 @@ const join = () =>
 function joiner({ ageMs, hasSet = true }) {
   const polled = []
   const now = 1_800_000_000_000
-  const key = 'twitch/nl_kripp'
+  const key = 'twitch/nl_vorbo'
   const env = {
     channelEmotesMap: { [key]: room() },
     channelEmotesFetchedAt: { [key]: now - ageMs },
@@ -282,20 +282,20 @@ function joiner({ ageMs, hasSet = true }) {
 describe('a reload inside the 30 minute TTL', () => {
   test('a copy a few minutes old is checked against 7tv, that one channel, once', async () => {
     const { fetchChannelOwnerEmotes, polled } = joiner({ ageMs: 10 * 60 * 1000 })
-    await fetchChannelOwnerEmotes('nl_kripp', null, 'twitch')
-    await fetchChannelOwnerEmotes('nl_kripp', null, 'twitch')
-    expect(polled).toEqual(['twitch/nl_kripp'])
+    await fetchChannelOwnerEmotes('nl_vorbo', null, 'twitch')
+    await fetchChannelOwnerEmotes('nl_vorbo', null, 'twitch')
+    expect(polled).toEqual(['twitch/nl_vorbo'])
   })
 
   test('a copy fetched a minute ago is left alone', async () => {
     const { fetchChannelOwnerEmotes, polled } = joiner({ ageMs: 60 * 1000 })
-    await fetchChannelOwnerEmotes('nl_kripp', null, 'twitch')
+    await fetchChannelOwnerEmotes('nl_vorbo', null, 'twitch')
     expect(polled).toEqual([])
   })
 
   test('a channel with no 7tv set asks 7tv nothing', async () => {
     const { fetchChannelOwnerEmotes, polled } = joiner({ ageMs: 10 * 60 * 1000, hasSet: false })
-    await fetchChannelOwnerEmotes('nl_kripp', null, 'twitch')
+    await fetchChannelOwnerEmotes('nl_vorbo', null, 'twitch')
     expect(polled).toEqual([])
   })
 })

@@ -27,7 +27,7 @@ test('another tab picking an emote changes the key', () => {
     `${KEY}\nreturn pickerCacheKey`,
   )(
     { getItem: (k) => store.get(k) ?? null },
-    'xqc',
+    'zq7',
     () => '',
     () => [],
     28,

@@ -39,7 +39,7 @@ function run({ open, lastRx }) {
     sendResponse: (r) => {
       calls.response = r
     },
-    message: { type: 'ws_force_reconnect', source: 'yt_watchdog', channel: 'nl_kripp' },
+    message: { type: 'ws_force_reconnect', source: 'yt_watchdog', channel: 'nl_vorbo' },
   }
   const names = Object.keys(env)
   const body = `

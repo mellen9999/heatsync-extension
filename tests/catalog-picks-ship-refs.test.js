@@ -27,7 +27,7 @@ const ANSWER = {
   results: {
     '7tv': [
       {
-        name: 'Binocumungus',
+        name: 'Chatter_f_12',
         url: 'https://cdn.7tv.app/emote/01GDTKGGR800098X7GNB35M38T/1x.webp',
         provider: '7tv',
         id: '01GDTKGGR800098X7GNB35M38T',
@@ -35,7 +35,7 @@ const ANSWER = {
         pop: 477,
       },
       {
-        name: 'Binocumungus',
+        name: 'Chatter_f_12',
         url: 'https://cdn.7tv.app/emote/01GSR3JHCR00009S59ZP7E2ASP/1x.webp',
         provider: '7tv',
         id: '01GSR3JHCR00009S59ZP7E2ASP',
@@ -59,7 +59,7 @@ const ANSWER = {
         animated: false,
       },
       {
-        name: 'Binocumungus',
+        name: 'Chatter_f_12',
         url: 'https://cdn.betterttv.net/emote/641f3920aec9133850ccbf3a/1x',
         provider: 'bttv',
         id: '641f3920aec9133850ccbf3a',
@@ -76,7 +76,7 @@ const ANSWER = {
         animated: false,
       },
       {
-        name: 'Binocumungus',
+        name: 'Chatter_f_12',
         url: 'https://cdn.frankerfacez.com/emote/721043/1',
         provider: 'ffz',
         id: '721043',
@@ -159,7 +159,7 @@ const CASES = [
   ['bttv', 'fLASh', { p: 'bttv', id: '6337e2d9e6cf26500b422eec' }],
   ['bttv', 'Flashe2', { p: 'bttv', id: '623dcef13c6f14b688438781' }],
   ['ffz', 'HeyQuags', { p: 'ffz', id: '111229' }],
-  ['7tv', 'Binocumungus', { p: '7tv', id: '01GDTKGGR800098X7GNB35M38T' }],
+  ['7tv', 'Chatter_f_12', { p: '7tv', id: '01GDTKGGR800098X7GNB35M38T' }],
 ]
 
 describe('a catalog pick ships its ref and its own row draws it', () => {
@@ -189,25 +189,25 @@ describe('a catalog pick ships its ref and its own row draws it', () => {
   }
 
   test('the same name in three catalogs: the tile clicked is the picture that ships', async () => {
-    const found = await hits('Binocumungus')
+    const found = await hits('Chatter_f_12')
     const w0 = world()
-    const tiles = w0.tiles('Binocumungus', found).filter((t) => t.name === 'Binocumungus')
+    const tiles = w0.tiles('Chatter_f_12', found).filter((t) => t.name === 'Chatter_f_12')
     expect(tiles.map((t) => t.source).sort()).toEqual(['7tv', '7tv', 'bttv', 'ffz'])
     for (const tile of tiles) {
       const w = world()
-      w.tiles('Binocumungus', found)
+      w.tiles('Chatter_f_12', found)
       w.clickTile(tile)
-      const out = leave(w.rig, 'Binocumungus')
-      expect(out.stored.Binocumungus).toEqual({ p: tile.source, id: tile.variant })
+      const out = leave(w.rig, 'Chatter_f_12')
+      expect(out.stored.Chatter_f_12).toEqual({ p: tile.source, id: tile.variant })
     }
   })
 
   test('Tab steps over one catalog copy onto another: the last step ships, not the one passed', async () => {
     const w = world()
-    const all = (await w.tab('Binocumungus')).filter((m) => m.name === 'Binocumungus')
+    const all = (await w.tab('Chatter_f_12')).filter((m) => m.name === 'Chatter_f_12')
     for (const m of all) w.track(m)
     const last = all[all.length - 1]
-    expect(leave(w.rig, 'Binocumungus').stored.Binocumungus.id).toBe(last.id)
+    expect(leave(w.rig, 'Chatter_f_12').stored.Chatter_f_12.id).toBe(last.id)
   })
 
   test('a line with a catalog pick and plain words files only the pick', async () => {

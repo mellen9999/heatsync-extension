@@ -90,38 +90,38 @@ function makeResolver() {
 describe('resolveBadgeImageUrl — badge fallback selection, loaded vs unloaded state', () => {
   test('unloaded state (the initial backfill race): no maps populated yet → null (renderer falls back to TEXT chip)', () => {
     const { resolveBadgeImageUrl } = makeResolver()
-    expect(resolveBadgeImageUrl(false, 'shroud', 'moderator', '1')).toBeNull()
+    expect(resolveBadgeImageUrl(false, 'strm_4', 'moderator', '1')).toBeNull()
   })
 
   test('loaded state, global-only: no channel-specific override yet, global "/1" star resolves', () => {
     const { resolveBadgeImageUrl, twitchBadgeUrls } = makeResolver()
     twitchBadgeUrls.set('moderator/1', 'https://cdn.twitch/mod.png')
-    expect(resolveBadgeImageUrl(false, 'shroud', 'moderator', '1')).toBe('https://cdn.twitch/mod.png')
+    expect(resolveBadgeImageUrl(false, 'strm_4', 'moderator', '1')).toBe('https://cdn.twitch/mod.png')
   })
 
   test('loaded state, channel-specific exact match wins over the global fallback', () => {
     const { resolveBadgeImageUrl, twitchBadgeUrls } = makeResolver()
     twitchBadgeUrls.set('moderator/1', 'https://cdn.twitch/mod-global.png')
-    twitchBadgeUrls.set('shroud:moderator/1', 'https://cdn.twitch/mod-ffz-override.png')
-    expect(resolveBadgeImageUrl(false, 'shroud', 'moderator', '1')).toBe('https://cdn.twitch/mod-ffz-override.png')
+    twitchBadgeUrls.set('strm_4:moderator/1', 'https://cdn.twitch/mod-ffz-override.png')
+    expect(resolveBadgeImageUrl(false, 'strm_4', 'moderator', '1')).toBe('https://cdn.twitch/mod-ffz-override.png')
   })
 
   test('channel-specific nearest-tier sub badge: exact 5mo missing, channel only defines 0/3/6 → picks 3', () => {
     const { resolveBadgeImageUrl, twitchBadgeUrls, channelBadgeVersions } = makeResolver()
-    channelBadgeVersions.set('shroud:subscriber', [0, 3, 6])
-    twitchBadgeUrls.set('shroud:subscriber/0', 'https://cdn.twitch/sub0.png')
-    twitchBadgeUrls.set('shroud:subscriber/3', 'https://cdn.twitch/sub3.png')
-    twitchBadgeUrls.set('shroud:subscriber/6', 'https://cdn.twitch/sub6.png')
-    expect(resolveBadgeImageUrl(false, 'shroud', 'subscriber', '5')).toBe('https://cdn.twitch/sub3.png')
+    channelBadgeVersions.set('strm_4:subscriber', [0, 3, 6])
+    twitchBadgeUrls.set('strm_4:subscriber/0', 'https://cdn.twitch/sub0.png')
+    twitchBadgeUrls.set('strm_4:subscriber/3', 'https://cdn.twitch/sub3.png')
+    twitchBadgeUrls.set('strm_4:subscriber/6', 'https://cdn.twitch/sub6.png')
+    expect(resolveBadgeImageUrl(false, 'strm_4', 'subscriber', '5')).toBe('https://cdn.twitch/sub3.png')
   })
 
   test('nearest-tier never crosses a sub tier boundary (2xxx vs 3xxx)', () => {
     const { resolveBadgeImageUrl, twitchBadgeUrls, channelBadgeVersions } = makeResolver()
-    channelBadgeVersions.set('shroud:subscriber', [1999, 3000])
-    twitchBadgeUrls.set('shroud:subscriber/1999', 'https://cdn.twitch/t1.png')
-    twitchBadgeUrls.set('shroud:subscriber/3000', 'https://cdn.twitch/t2.png')
+    channelBadgeVersions.set('strm_4:subscriber', [1999, 3000])
+    twitchBadgeUrls.set('strm_4:subscriber/1999', 'https://cdn.twitch/t1.png')
+    twitchBadgeUrls.set('strm_4:subscriber/3000', 'https://cdn.twitch/t2.png')
     // version 3005 (tier 2) must not fall back to the tier-1 1999 entry
-    expect(resolveBadgeImageUrl(false, 'shroud', 'subscriber', '3005')).toBe('https://cdn.twitch/t2.png')
+    expect(resolveBadgeImageUrl(false, 'strm_4', 'subscriber', '3005')).toBe('https://cdn.twitch/t2.png')
   })
 
   test('global exact match used when there is no channel entry at all', () => {
@@ -133,21 +133,21 @@ describe('resolveBadgeImageUrl — badge fallback selection, loaded vs unloaded 
   test('Kick: unloaded → null (never falls through to a Twitch URL, even if one exists for the same name/version)', () => {
     const { resolveBadgeImageUrl, twitchBadgeUrls } = makeResolver()
     twitchBadgeUrls.set('subscriber/1', 'https://cdn.twitch/would-be-wrong-tier.png')
-    expect(resolveBadgeImageUrl(true, 'xqc', 'subscriber', '1')).toBeNull()
+    expect(resolveBadgeImageUrl(true, 'zq7', 'subscriber', '1')).toBeNull()
   })
 
   test('Kick: loaded, exact month match', () => {
     const { resolveBadgeImageUrl, kickBadgeUrls } = makeResolver()
-    kickBadgeUrls.set('xqc:subscriber/3', 'https://cdn.kick/sub3.png')
-    expect(resolveBadgeImageUrl(true, 'xqc', 'subscriber', '3')).toBe('https://cdn.kick/sub3.png')
+    kickBadgeUrls.set('zq7:subscriber/3', 'https://cdn.kick/sub3.png')
+    expect(resolveBadgeImageUrl(true, 'zq7', 'subscriber', '3')).toBe('https://cdn.kick/sub3.png')
   })
 
   test('Kick: loaded, nearest-lower month when the exact month is missing', () => {
     const { resolveBadgeImageUrl, kickBadgeUrls, kickChannelBadgeVersions } = makeResolver()
-    kickChannelBadgeVersions.set('xqc:subscriber', [1, 3, 6, 12])
-    kickBadgeUrls.set('xqc:subscriber/1', 'https://cdn.kick/sub1.png')
-    kickBadgeUrls.set('xqc:subscriber/3', 'https://cdn.kick/sub3.png')
-    expect(resolveBadgeImageUrl(true, 'xqc', 'subscriber', '5')).toBe('https://cdn.kick/sub3.png')
+    kickChannelBadgeVersions.set('zq7:subscriber', [1, 3, 6, 12])
+    kickBadgeUrls.set('zq7:subscriber/1', 'https://cdn.kick/sub1.png')
+    kickBadgeUrls.set('zq7:subscriber/3', 'https://cdn.kick/sub3.png')
+    expect(resolveBadgeImageUrl(true, 'zq7', 'subscriber', '5')).toBe('https://cdn.kick/sub3.png')
   })
 
   test('Kick: no channel given → null (never a bare-global Kick lookup)', () => {

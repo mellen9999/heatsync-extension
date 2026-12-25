@@ -132,11 +132,11 @@ beforeEach(() => {
 })
 
 describe('tabAcceptsInput', () => {
-  const onChannelPage = makePredicates('xqc', ['nl_kripp'])
-  const onDirectory = makePredicates(null, ['nl_kripp'])
+  const onChannelPage = makePredicates('zq7', ['nl_vorbo'])
+  const onDirectory = makePredicates(null, ['nl_vorbo'])
 
   test('channel tabs and the live tab on a stream page can send', () => {
-    expect(onChannelPage.tabAcceptsInput('nl_kripp')).toBe(true)
+    expect(onChannelPage.tabAcceptsInput('nl_vorbo')).toBe(true)
     expect(onChannelPage.tabAcceptsInput('live')).toBe(true)
     expect(onChannelPage.tabSendsToChat('live')).toBe(true)
   })

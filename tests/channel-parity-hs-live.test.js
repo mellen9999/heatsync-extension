@@ -3,10 +3,10 @@ import { fillHsLiveLeg, parseYoutubeChannelType, ytHandleLiveUrl } from '../src/
 
 describe('fillHsLiveLeg', () => {
   test('a twitch-only tab gains the youtube leg from a youtube row', () => {
-    const e = { id: 'drdisrespect', twitch: 'drdisrespect', kick: '', youtube: '' }
-    expect(fillHsLiveLeg(e, 'yt', 'drdisrespect')).toBe(true)
-    expect(e.youtube).toBe('https://www.youtube.com/@drdisrespect/live')
-    expect(e.twitch).toBe('drdisrespect')
+    const e = { id: 'streamer_d_3', twitch: 'streamer_d_3', kick: '', youtube: '' }
+    expect(fillHsLiveLeg(e, 'yt', 'streamer_d_3')).toBe(true)
+    expect(e.youtube).toBe('https://www.youtube.com/@streamer_d_3/live')
+    expect(e.twitch).toBe('streamer_d_3')
   })
   test('never overwrites an existing leg', () => {
     const e = { id: 'x', twitch: 'x', kick: '', youtube: 'https://www.youtube.com/@other/live' }
@@ -22,12 +22,12 @@ describe('fillHsLiveLeg', () => {
 
 describe('ytHandleLiveUrl', () => {
   test('binds /@handle/live', () => {
-    expect(ytHandleLiveUrl('/@DrDisrespect/live')).toBe('https://www.youtube.com/@drdisrespect/live')
-    expect(ytHandleLiveUrl('/@drdisrespect/live/')).toBe('https://www.youtube.com/@drdisrespect/live')
+    expect(ytHandleLiveUrl('/@Streamer_d_3/live')).toBe('https://www.youtube.com/@streamer_d_3/live')
+    expect(ytHandleLiveUrl('/@streamer_d_3/live/')).toBe('https://www.youtube.com/@streamer_d_3/live')
   })
   test('ignores other pages', () => {
-    expect(ytHandleLiveUrl('/@drdisrespect')).toBe('')
-    expect(ytHandleLiveUrl('/@drdisrespect/streams')).toBe('')
+    expect(ytHandleLiveUrl('/@streamer_d_3')).toBe('')
+    expect(ytHandleLiveUrl('/@streamer_d_3/streams')).toBe('')
     expect(ytHandleLiveUrl('/watch')).toBe('')
     expect(parseYoutubeChannelType('/@a/live', '')).toBe('handle')
   })

@@ -5,7 +5,7 @@ import { bootSw, disposeAll, json, status, tabSender } from './harness/sw.js'
 
 afterEach(disposeAll)
 
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const tab = tabSender(7, TAB_URL)
 const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6IjEyMyJ9.c2lnbmF0dXJlLWJ5dGVzLWhlcmU'
 

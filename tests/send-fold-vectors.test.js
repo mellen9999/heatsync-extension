@@ -54,11 +54,11 @@ const STEP = {
 const LINE = ['leg', 'send', 'by', 'sid', 'said', 'words']
 const ROW = ['mark', 'legs', 'who', 'words']
 const ACCOUNTS = {
-  merged: { twitch: ['mellen'], kick: ['mellen_k'], youtube: ['@mellen_yt'] },
-  plain: { twitch: ['mellen'], kick: ['mellen'], youtube: ['@mellen'] },
+  merged: { twitch: ['devown'], kick: ['devown_k'], youtube: ['@devown_yt'] },
+  plain: { twitch: ['devown'], kick: ['devown'], youtube: ['@devown'] },
 }
 const STRANGER = { twitch: 'viewer', kick: 'viewer', youtube: '@viewer' }
-const MINE = new Set(['mellen', 'mellen_k', 'mellen_yt'])
+const MINE = new Set(['devown', 'devown_k', 'devown_yt'])
 
 const known = (obj, allowed, where) => {
   for (const k of Object.keys(obj))

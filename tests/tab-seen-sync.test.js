@@ -39,14 +39,14 @@ function rig({ token = 'tok', reply = { ok: true } } = {}) {
 describe('push', () => {
   test('a read posts the tab and time', async () => {
     const r = rig()
-    await r.pushTabSeen('nl_kripp', 1700000000000)
-    expect(r.posts).toEqual([{ path: '/api/user/tab-seen', body: { tab: 'nl_kripp', at: 1700000000000 } }])
+    await r.pushTabSeen('nl_vorbo', 1700000000000)
+    expect(r.posts).toEqual([{ path: '/api/user/tab-seen', body: { tab: 'nl_vorbo', at: 1700000000000 } }])
     expect(r.pending.size).toBe(0)
   })
 
   test('anonymous never posts', async () => {
     const r = rig({ token: false })
-    await r.pushTabSeen('nl_kripp', 5)
+    await r.pushTabSeen('nl_vorbo', 5)
     expect(r.posts).toEqual([])
   })
 

@@ -68,7 +68,7 @@ describe('crowd report wiring', () => {
   })
 
   test('a live-titled youtube link beats the first-listed main channel', () => {
-    // kaicenat publishes "youtube" (VOD channel) before "Youtube Live" (the
+    // strm_k19 publishes "youtube" (VOD channel) before "Youtube Live" (the
     // live channel) — position must not win over the live-titled link
     expect(fn).toContain('/\\blive\\b/i.test(')
     expect(fn).toContain('|| ytLinks[0]')

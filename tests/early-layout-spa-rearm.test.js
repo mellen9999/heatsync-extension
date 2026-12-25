@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs'
 const SRC = readFileSync(new URL('../src/content/early-layout.js', import.meta.url), 'utf8')
 
 /** Minimal DOM + window good enough for early-layout's document_start work. */
-function makeEnv({ path = '/xqc', panelWidth = null, hidden = false } = {}) {
+function makeEnv({ path = '/zq7', panelWidth = null, hidden = false } = {}) {
   const listeners = []
   const classes = new Set()
   const styles = new Map()
@@ -107,40 +107,40 @@ describe('early-layout SPA re-arm', () => {
   })
 
   test('arms on a chat page when nothing holds the column', () => {
-    const env = makeEnv({ path: '/xqc', panelWidth: null })
+    const env = makeEnv({ path: '/zq7', panelWidth: null })
     env.document.documentElement.classList.remove('hs-prepaint-active')
     env.styles.delete('hs-early-layout')
 
-    env.fire({ type: 'heatsync-nav', url: 'https://www.twitch.tv/xqc' })
+    env.fire({ type: 'heatsync-nav', url: 'https://www.twitch.tv/zq7' })
 
     expect(env.classes.has('hs-prepaint-active')).toBe(true)
     expect(env.styles.has('hs-early-layout')).toBe(true)
   })
 
   test('does NOT arm when a real panel is already on screen', () => {
-    const env = makeEnv({ path: '/xqc', panelWidth: 375 })
+    const env = makeEnv({ path: '/zq7', panelWidth: 375 })
     env.document.documentElement.classList.remove('hs-prepaint-active')
     env.styles.delete('hs-early-layout')
 
-    env.fire({ type: 'heatsync-nav', url: 'https://www.twitch.tv/xqc' })
+    env.fire({ type: 'heatsync-nav', url: 'https://www.twitch.tv/zq7' })
 
     expect(env.classes.has('hs-prepaint-active')).toBe(false)
     expect(env.styles.has('hs-early-layout')).toBe(false)
   })
 
   test('does NOT arm in a tab whose chat is hidden: there is no column to hold', () => {
-    const env = makeEnv({ path: '/xqc', panelWidth: 0, hidden: true })
+    const env = makeEnv({ path: '/zq7', panelWidth: 0, hidden: true })
     env.document.documentElement.classList.remove('hs-prepaint-active')
     env.styles.delete('hs-early-layout')
 
-    env.fire({ type: 'heatsync-nav', url: 'https://www.twitch.tv/xqc' })
+    env.fire({ type: 'heatsync-nav', url: 'https://www.twitch.tv/zq7' })
 
     expect(env.classes.has('hs-prepaint-active')).toBe(false)
     expect(env.styles.has('hs-early-layout')).toBe(false)
   })
 
   test('ignores messages from another origin', () => {
-    const env = makeEnv({ path: '/xqc', panelWidth: null })
+    const env = makeEnv({ path: '/zq7', panelWidth: null })
     env.document.documentElement.classList.remove('hs-prepaint-active')
     env.styles.delete('hs-early-layout')
 
@@ -150,7 +150,7 @@ describe('early-layout SPA re-arm', () => {
   })
 
   test('ignores unrelated message types', () => {
-    const env = makeEnv({ path: '/xqc', panelWidth: null })
+    const env = makeEnv({ path: '/zq7', panelWidth: null })
     env.document.documentElement.classList.remove('hs-prepaint-active')
     env.styles.delete('hs-early-layout')
 

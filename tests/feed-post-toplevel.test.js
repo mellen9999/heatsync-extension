@@ -121,7 +121,7 @@ describe('caller contracts (input.js source)', () => {
 describe('own post echoes into chat', () => {
   test('posting while on a chat tab injects the inline row', async () => {
     const { postFeedMessage, echoes } = harness({
-      currentTab: 'kripp',
+      currentTab: 'vorbo',
       posted: { base36_id: '00002p', created_at: '2026-07-30T19:00:00Z' },
     })
     await postFeedMessage('hello', { topLevel: true })
@@ -131,7 +131,7 @@ describe('own post echoes into chat', () => {
 
   test('the echo bypasses the inline-notif toggle — it is your own receipt', async () => {
     const { postFeedMessage, echoes } = harness({
-      currentTab: 'kripp',
+      currentTab: 'vorbo',
       posted: { base36_id: '00002p', created_at: '2026-07-30T19:00:00Z' },
     })
     await postFeedMessage('hello', { topLevel: true })
@@ -140,7 +140,7 @@ describe('own post echoes into chat', () => {
 
   test('a server row with no created_at still echoes', async () => {
     const { postFeedMessage, echoes } = harness({
-      currentTab: 'kripp',
+      currentTab: 'vorbo',
       posted: { base36_id: '00002p' },
     })
     await postFeedMessage('hello', { topLevel: true })

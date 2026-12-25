@@ -83,8 +83,8 @@ describe('ext column drive', () => {
     const origin = /const HS_CL_PUBLIC_ORIGIN\s*=.*/.exec(src)[0]
     const plats = /const HS_LOG_PLATFORMS\s*=.*/.exec(rd('multichat/feed-embed.js'))[0]
     const f = load('multichat/chat-logs.js', 'buildLogPermalink', `${origin}\n${plats}`)
-    const u = f({ platform: 'twitch', channel: '#xqc', messageId: 'abc', time: Date.UTC(2026, 10, 2, 12) })
-    expect(u).toMatch(/\/search\/logs\/twitch\/xqc\/2026-11-02\?m=abc$/)
+    const u = f({ platform: 'twitch', channel: '#zq7', messageId: 'abc', time: Date.UTC(2026, 10, 2, 12) })
+    expect(u).toMatch(/\/search\/logs\/twitch\/zq7\/2026-11-02\?m=abc$/)
     expect(f({ platform: 'nope', channel: 'x', time: 1 })).toBeNull()
   })
 

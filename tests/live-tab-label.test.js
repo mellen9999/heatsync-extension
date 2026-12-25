@@ -18,13 +18,13 @@ const block = main.slice(start, end)
 
 function make(o = {}) {
   const env = {
-    page: 'forsen',
+    page: 'strm_2',
     host: 'twitch',
     channels: [],
     hidden: new Set(),
     ytName: '',
     ytVideo: null,
-    path: '/forsen',
+    path: '/strm_2',
     search: '',
     armed: true,
     tab: 'live',
@@ -85,7 +85,7 @@ describe('label', () => {
   test('shows the page channel name, underlined class, temp tooltip', () => {
     const { f, btn } = make()
     f.updateLiveTabLabel()
-    expect(btn.textContent).toBe('forsen')
+    expect(btn.textContent).toBe('strm_2')
     expect(btn._c.has('hs-mc-tab-temp')).toBe(true)
     expect(btn.title).toBe('TEMP')
     expect(btn.style.display).toBe('')
@@ -108,26 +108,26 @@ describe('label', () => {
 
 describe('visibility', () => {
   test('hidden when a saved tab covers the page channel', () => {
-    const { f, btn } = make({ channels: [{ id: 'forsen', twitch: 'forsen', kick: '', youtube: '' }] })
+    const { f, btn } = make({ channels: [{ id: 'strm_2', twitch: 'strm_2', kick: '', youtube: '' }] })
     f.updateLiveTabLabel()
-    expect(f.liveCoverId()).toBe('forsen')
+    expect(f.liveCoverId()).toBe('strm_2')
     expect(btn.style.display).toBe('none')
   })
   test('a saved kick leg with the same name covers it too (same rule the live send uses)', () => {
-    const { f } = make({ channels: [{ id: 'a', twitch: 'other', kick: 'forsen', youtube: '' }] })
+    const { f } = make({ channels: [{ id: 'a', twitch: 'other', kick: 'strm_2', youtube: '' }] })
     expect(f.liveTabShown()).toBe(false)
   })
   test('a hidden saved tab does not cover: the temp tab stands in', () => {
-    const { f } = make({ channels: [{ id: 'forsen', twitch: 'forsen' }], hidden: new Set(['forsen']) })
+    const { f } = make({ channels: [{ id: 'strm_2', twitch: 'strm_2' }], hidden: new Set(['strm_2']) })
     expect(f.liveCoverId()).toBe(null)
     expect(f.liveTabShown()).toBe(true)
   })
   test('shown when the saved tabs are other channels', () => {
-    const { f } = make({ channels: [{ id: 'xqc', twitch: 'xqc', kick: 'xqc', youtube: '' }] })
+    const { f } = make({ channels: [{ id: 'zq7', twitch: 'zq7', kick: 'zq7', youtube: '' }] })
     expect(f.liveTabShown()).toBe(true)
   })
   test('hidden with no page channel', () => {
-    const { f, btn } = make({ page: null, channels: [{ id: 'xqc', twitch: 'xqc' }] })
+    const { f, btn } = make({ page: null, channels: [{ id: 'zq7', twitch: 'zq7' }] })
     f.updateLiveTabLabel()
     expect(btn.style.display).toBe('none')
     expect(f.liveTabShown()).toBe(false)
@@ -135,9 +135,9 @@ describe('visibility', () => {
   test('a youtube page is never covered by a same-name twitch tab', () => {
     const { f } = make({
       host: 'yt',
-      page: 'forsen',
-      path: '/@forsen',
-      channels: [{ id: 'forsen', twitch: 'forsen', kick: 'forsen', youtube: '' }],
+      page: 'strm_2',
+      path: '/@strm_2',
+      channels: [{ id: 'strm_2', twitch: 'strm_2', kick: 'strm_2', youtube: '' }],
     })
     expect(f.liveCoverId()).toBe(null)
   })
@@ -162,18 +162,18 @@ describe('visibility', () => {
 
 describe('liveTarget precedence', () => {
   const ch = [
-    { id: 'xqc', twitch: 'xqc' },
-    { id: 'forsen', twitch: 'forsen' },
+    { id: 'zq7', twitch: 'zq7' },
+    { id: 'strm_2', twitch: 'strm_2' },
   ]
   test('covering saved tab first', () => {
-    expect(make({ channels: ch }).f.liveTarget()).toBe('forsen')
+    expect(make({ channels: ch }).f.liveTarget()).toBe('strm_2')
   })
   test('then live when the page has a channel', () => {
     expect(make({ channels: [ch[0]] }).f.liveTarget()).toBe('live')
   })
   test('then the first saved tab, skipping hidden ones', () => {
-    expect(make({ page: null, channels: ch, hidden: new Set(['xqc']) }).f.liveTarget()).toBe('forsen')
-    expect(make({ page: null, channels: ch }).f.liveTarget()).toBe('xqc')
+    expect(make({ page: null, channels: ch, hidden: new Set(['zq7']) }).f.liveTarget()).toBe('strm_2')
+    expect(make({ page: null, channels: ch }).f.liveTarget()).toBe('zq7')
   })
   test('then the feed', () => {
     expect(make({ page: null }).f.liveTarget()).toBe('feed')
@@ -182,23 +182,23 @@ describe('liveTarget precedence', () => {
 
 describe('sync (auto moves are not persisted, and are handed back)', () => {
   test('off the temp tab when the page loses its channel, back when it returns', () => {
-    const { f, calls } = make({ page: null, channels: [{ id: 'xqc', twitch: 'xqc' }] })
+    const { f, calls } = make({ page: null, channels: [{ id: 'zq7', twitch: 'zq7' }] })
     f.syncLiveTab()
-    expect(calls.switched).toEqual([['xqc', true]])
-    expect(f.st().currentTab).toBe('xqc')
-    f.go({ page: 'forsen' })
+    expect(calls.switched).toEqual([['zq7', true]])
+    expect(f.st().currentTab).toBe('zq7')
+    f.go({ page: 'strm_2' })
     f.syncLiveTab()
     expect(calls.switched[1]).toEqual(['live', true])
   })
   test('a tab the user picked is never pulled back', () => {
-    const { f, calls } = make({ tab: 'xqc', channels: [{ id: 'xqc', twitch: 'xqc' }] })
+    const { f, calls } = make({ tab: 'zq7', channels: [{ id: 'zq7', twitch: 'zq7' }] })
     f.syncLiveTab()
     expect(calls.switched).toEqual([])
   })
   test('moves to the covering saved tab', () => {
-    const { f, calls } = make({ channels: [{ id: 'forsen', twitch: 'forsen' }] })
+    const { f, calls } = make({ channels: [{ id: 'strm_2', twitch: 'strm_2' }] })
     f.syncLiveTab()
-    expect(calls.switched).toEqual([['forsen', true]])
+    expect(calls.switched).toEqual([['strm_2', true]])
   })
   test('does nothing before boot has armed it', () => {
     const { f, calls } = make({ armed: false, page: null })
@@ -213,22 +213,22 @@ describe('boot', () => {
       page: null,
       tab: 'feed',
       boot: 'feed',
-      channels: [{ id: 'hasanabi', twitch: 'hasanabi' }],
+      channels: [{ id: 'strm_h_7', twitch: 'strm_h_7' }],
     })
     f.bootSwitch()
     expect(calls.switched).toEqual([['feed', true]])
     expect(f.st()._autoSwitching).toBe(false)
-    f.go({ page: 'hasanabi' })
+    f.go({ page: 'strm_h_7' })
     f.syncLiveTab()
-    expect(calls.switched[1]).toEqual(['hasanabi', true])
-    f.go({ page: 'caedrel' })
+    expect(calls.switched[1]).toEqual(['strm_h_7', true])
+    f.go({ page: 'strm_c4' })
     f.syncLiveTab()
     expect(calls.switched[2]).toEqual(['live', true])
   })
   test('a picked tab boots as a pick (persisted) and is never pulled away', () => {
-    const { f, calls } = make({ saved: 'xqc', boot: 'xqc', tab: 'feed', channels: [{ id: 'xqc', twitch: 'xqc' }] })
+    const { f, calls } = make({ saved: 'zq7', boot: 'zq7', tab: 'feed', channels: [{ id: 'zq7', twitch: 'zq7' }] })
     f.bootSwitch()
-    expect(calls.switched).toEqual([['xqc', false]])
+    expect(calls.switched).toEqual([['zq7', false]])
     f.syncLiveTab()
     expect(calls.switched.length).toBe(1)
   })
@@ -242,7 +242,7 @@ describe('keep tab', () => {
   test('promotes through resolveLiveCandidateToTab with the host platform', async () => {
     const { f, calls } = make()
     await f.keepLiveTab()
-    expect(calls.resolved).toEqual([{ name: 'forsen', platform: 'twitch' }])
+    expect(calls.resolved).toEqual([{ name: 'strm_2', platform: 'twitch' }])
   })
   test('a second keep while one is in flight is dropped', async () => {
     const { f, calls } = make()
@@ -250,7 +250,7 @@ describe('keep tab', () => {
     expect(calls.resolved.length).toBe(1)
   })
   test('nothing to keep when covered or channel-less', async () => {
-    const a = make({ channels: [{ id: 'forsen', twitch: 'forsen' }] })
+    const a = make({ channels: [{ id: 'strm_2', twitch: 'strm_2' }] })
     await a.f.keepLiveTab()
     const b = make({ page: null })
     await b.f.keepLiveTab()
@@ -401,12 +401,12 @@ async function boot(o) {
   return r
 }
 
-const saved = [{ id: 'xqc', twitch: 'xqc', kick: 'xqc', youtube: '' }]
+const saved = [{ id: 'zq7', twitch: 'zq7', kick: 'zq7', youtube: '' }]
 const shapes = [
-  ['twitch /popout/<ch>/chat', { host: 'twitch', path: '/popout/forsen/chat' }, 'forsen'],
-  ['twitch /embed/<ch>/chat', { host: 'twitch', path: '/embed/forsen/chat' }, 'forsen'],
-  ['kick /popout/<ch>/chat', { host: 'kick', path: '/popout/forsen/chat' }, 'forsen'],
-  ['kick /embed/<ch>/chat', { host: 'kick', path: '/embed/forsen/chat' }, 'forsen'],
+  ['twitch /popout/<ch>/chat', { host: 'twitch', path: '/popout/strm_2/chat' }, 'strm_2'],
+  ['twitch /embed/<ch>/chat', { host: 'twitch', path: '/embed/strm_2/chat' }, 'strm_2'],
+  ['kick /popout/<ch>/chat', { host: 'kick', path: '/popout/strm_2/chat' }, 'strm_2'],
+  ['kick /embed/<ch>/chat', { host: 'kick', path: '/embed/strm_2/chat' }, 'strm_2'],
   [
     'youtube live_chat popout',
     { host: 'yt', path: '/live_chat', search: '?is_popout=1&v=jfKfPfyJRdk' },
@@ -418,7 +418,7 @@ describe('popout windows: uncovered channel shows the selected temp tab', () => 
   for (const [name, o, label] of shapes) {
     test(name, async () => {
       // a stale override from another popout must never leak in (youtube has no channel in its path)
-      const { f, btn } = await boot({ ...o, channels: saved, stored: { activeTab: 'xqc', liveChannel: 'xqc' } })
+      const { f, btn } = await boot({ ...o, channels: saved, stored: { activeTab: 'zq7', liveChannel: 'zq7' } })
       expect(f.st().currentTab).toBe('live')
       expect(btn.style.display).toBe('')
       expect(btn.textContent).toBe(label)
@@ -428,11 +428,11 @@ describe('popout windows: uncovered channel shows the selected temp tab', () => 
 })
 
 describe('popout windows: a covering saved tab is selected, temp tab hidden', () => {
-  const cover = { id: 'forsen', twitch: 'forsen', kick: 'forsen', youtube: '' }
+  const cover = { id: 'strm_2', twitch: 'strm_2', kick: 'strm_2', youtube: '' }
   for (const [name, o] of shapes.slice(0, 4)) {
     test(name, async () => {
       const { f, btn, persisted } = await boot({ ...o, channels: [cover, ...saved] })
-      expect(f.st().currentTab).toBe('forsen')
+      expect(f.st().currentTab).toBe('strm_2')
       expect(btn.style.display).toBe('none')
       expect(persisted.some(([k]) => k === 'activeTab')).toBe(false) // the page's doing, not a pick
     })
@@ -447,7 +447,7 @@ describe('popout windows: a covering saved tab is selected, temp tab hidden', ()
 
 describe('popout windows: a popout never persists or restores the liveChannel override', () => {
   test('a stored override does not reach a youtube popout', async () => {
-    const { f } = await boot({ ...shapes[4][1], channels: saved, stored: { liveChannel: 'xqc', activeTab: 'xqc' } })
+    const { f } = await boot({ ...shapes[4][1], channels: saved, stored: { liveChannel: 'zq7', activeTab: 'zq7' } })
     expect(f.st().liveChannel).toBe(null)
     expect(f.st().currentTab).toBe('live')
   })
@@ -464,15 +464,15 @@ describe('popout windows: a popout never persists or restores the liveChannel ov
 describe('popout windows: keep tab', () => {
   test('keeps the popout channel with the host platform', async () => {
     for (const [host, path] of [
-      ['kick', '/popout/forsen/chat'],
-      ['twitch', '/popout/forsen/chat'],
+      ['kick', '/popout/strm_2/chat'],
+      ['twitch', '/popout/strm_2/chat'],
     ]) {
       const r = popout({ host, path, channels: saved })
       await r.f.loadActiveTab()
       r.f.bootSwitch()
       expect(r.f.liveTabShown()).toBe(true)
       await r.f.keepLiveTab()
-      expect(r.persisted.filter(([k]) => k === 'keep')).toEqual([['keep', 'forsen', host]])
+      expect(r.persisted.filter(([k]) => k === 'keep')).toEqual([['keep', 'strm_2', host]])
     }
   })
 })

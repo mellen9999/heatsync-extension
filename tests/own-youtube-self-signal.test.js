@@ -140,7 +140,7 @@ afterAll(() => {
 })
 beforeEach(() => {
   clock += 10_000
-  chip = 'mellenpvp'
+  chip = 'devownpvp'
   id = 0
   globalThis.setSelfHsNames({})
   globalThis.setSelfYtName('')
@@ -154,9 +154,9 @@ const confirmWith = async (text, rows) => {
 
 describe('what the confirm watcher says is ours', () => {
   test("our own row, the chip's name: learned", async () => {
-    const r = await confirmWith('gg', [['mellenpvp', 'gg']])
+    const r = await confirmWith('gg', [['devownpvp', 'gg']])
     expect(r.ok).toBe(true)
-    expect(r.ytSelf).toBe('mellenpvp')
+    expect(r.ytSelf).toBe('devownpvp')
   })
   test('a stranger\'s "gg wp" landing first: delivery still confirmed, nobody learned', async () => {
     const r = await confirmWith('gg', [['somebody', 'gg wp']])
@@ -167,13 +167,13 @@ describe('what the confirm watcher says is ours', () => {
   test('a stranger posting the identical words before ours: not learned', async () => {
     const r = await confirmWith('gg', [
       ['somebody', 'gg'],
-      ['mellenpvp', 'gg'],
+      ['devownpvp', 'gg'],
     ])
     expect(r.ytSelf).toBeUndefined()
   })
   test('no chip on the page (signed out, no input chip): nothing learned', async () => {
     chip = null
-    const r = await confirmWith('gg', [['mellenpvp', 'gg']])
+    const r = await confirmWith('gg', [['devownpvp', 'gg']])
     expect(r.ytSelf).toBeUndefined()
   })
 })
@@ -184,64 +184,64 @@ describe('what the composer does with the answer', () => {
     globalThis.__ytResp = { ok: true, ytUsername: 'somebody' }
     await d.sendYoutubeMessage('gg', 'vid')
     expect(globalThis.selfNamesFor('youtube')).not.toContain('somebody')
-    globalThis.__ytResp = { ok: true, ytUsername: 'mellenpvp', ytSelf: 'mellenpvp' }
+    globalThis.__ytResp = { ok: true, ytUsername: 'devownpvp', ytSelf: 'devownpvp' }
     await d.sendYoutubeMessage('gg', 'vid')
-    expect(globalThis.selfNamesFor('youtube')).toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).toContain('devownpvp')
   })
   test('another heatsync account forgets it', () => {
     chip = null
-    globalThis.setSelfYtName('mellenpvp')
-    expect(globalThis.selfNamesFor('youtube')).toContain('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
+    expect(globalThis.selfNamesFor('youtube')).toContain('devownpvp')
     globalThis.setSelfHsNames({ username: 'someoneelse' })
-    expect(globalThis.selfNamesFor('youtube')).not.toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).not.toContain('devownpvp')
   })
   test('the page signing in as another youtube account forgets it', () => {
     chip = null
-    globalThis.setSelfYtName('mellenpvp')
-    expect(globalThis.selfNamesFor('youtube')).toContain('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
+    expect(globalThis.selfNamesFor('youtube')).toContain('devownpvp')
     chip = 'newaccount'
     clock += 10_000
     globalThis.selfNamesFor('youtube') // reads the chip
-    expect(globalThis.selfNamesFor('youtube')).not.toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).not.toContain('devownpvp')
   })
 })
 
 describe('an empty chip and a changed account', () => {
   const settle = () => new Promise((r) => setTimeout(r, 0))
   test('an empty chip is no verdict: the name stays, nothing matches the empty', () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     chip = ''
     clock += 10_000
-    expect(globalThis.selfNamesFor('youtube')).toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).toContain('devownpvp')
     expect(globalThis.isSelf({ user: '' }, 'youtube')).toBe(false)
   })
   test('empty, then a different account: the old name is gone', () => {
-    chip = 'mellenpvp'
-    globalThis.setSelfYtName('mellenpvp')
+    chip = 'devownpvp'
+    globalThis.setSelfYtName('devownpvp')
     clock += 10_000
     chip = ''
-    expect(globalThis.selfNamesFor('youtube')).toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).toContain('devownpvp')
     clock += 10_000
     chip = 'newaccount'
-    expect(globalThis.selfNamesFor('youtube')).not.toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).not.toContain('devownpvp')
   })
   test('an empty chip with the youtube session gone is signed out: the name is forgotten', async () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     chip = ''
     clock += 10_000
     globalThis.__ytSession = false
     globalThis.forgetYtNameIfSignedOut()
     await settle()
-    expect(globalThis.selfNamesFor('youtube')).not.toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).not.toContain('devownpvp')
   })
   test('an empty chip with the session still there (slow mode, members-only) keeps it', async () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     chip = ''
     clock += 10_000
     globalThis.__ytSession = true
     globalThis.forgetYtNameIfSignedOut()
     await settle()
-    expect(globalThis.selfNamesFor('youtube')).toContain('mellenpvp')
+    expect(globalThis.selfNamesFor('youtube')).toContain('devownpvp')
   })
 })
 
@@ -252,7 +252,7 @@ describe('a stranger is never stamped or folded', () => {
     text,
     time: at,
     id: `r${++id}`,
-    channel: 'nl_kripp',
+    channel: 'nl_vorbo',
     ...extra,
   })
   const witness = (d, m) => {
@@ -266,28 +266,28 @@ describe('a stranger is never stamped or folded', () => {
     const d = mkInput(globalThis)
     d.trackSentMessage('gg', 'twitch', 'syn-a', 2, false, 's-a', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'gg', at + 100)
+    const t = row('twitch', 'devown', 'gg', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-a')
-    const stranger = row('youtube', 'somebody', 'gg', at + 4000, { originKey: 'nl_kripp' })
+    const stranger = row('youtube', 'somebody', 'gg', at + 4000, { originKey: 'nl_vorbo' })
     witness(d, stranger)
     expect(stranger.hsSendId).toBeUndefined()
     expect(users([t, stranger])).toHaveLength(2)
   })
 
   test('two identical sends 2s apart: the two echoes pair one to one, two rows in all', () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     const d = mkInput(globalThis)
     const at = Date.now()
     d.trackSentMessage('gg', 'twitch', 'syn-b1', 2, false, 's-b1', undefined, ['twitch', 'youtube'])
     d.trackSentMessage('gg', 'twitch', 'syn-b2', 2, false, 's-b2', undefined, ['twitch', 'youtube'])
     const entries = [at, at + 2000]
     // the two sends carry their own times
-    const t1 = row('twitch', 'mellen', 'gg', entries[0] + 100)
-    const t2 = row('twitch', 'mellen', 'gg', entries[1] + 100)
+    const t1 = row('twitch', 'devown', 'gg', entries[0] + 100)
+    const t2 = row('twitch', 'devown', 'gg', entries[1] + 100)
     origins.hsOriginNote('twitch', t1.id, 's-b1')
     origins.hsOriginNote('twitch', t2.id, 's-b2')
-    const y1 = row('youtube', '@mellenpvp', 'gg', at + 9000, { originKey: 'nl_kripp' })
-    const y2 = row('youtube', '@mellenpvp', 'gg', at + 11000, { originKey: 'nl_kripp' })
+    const y1 = row('youtube', '@devownpvp', 'gg', at + 9000, { originKey: 'nl_vorbo' })
+    const y2 = row('youtube', '@devownpvp', 'gg', at + 11000, { originKey: 'nl_vorbo' })
     witness(d, y1)
     witness(d, y2)
     witness(d, y1) // the same echo asking again gets the same answer
@@ -298,36 +298,36 @@ describe('a stranger is never stamped or folded', () => {
   })
 
   test('a send that went to twitch only pairs with no native youtube line', () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     const d = mkInput(globalThis)
     d.trackSentMessage('gg', 'twitch', 'syn-d', 2, false, 's-d', undefined, ['twitch'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'gg', at + 100)
+    const t = row('twitch', 'devown', 'gg', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-d')
-    const native = row('youtube', '@mellenpvp', 'gg', at + 20_000, { originKey: 'nl_kripp' })
+    const native = row('youtube', '@devownpvp', 'gg', at + 20_000, { originKey: 'nl_vorbo' })
     witness(d, native)
     origins.hsOriginStamp(native)
     expect(native.hsSendId).toBeUndefined()
     expect(users([t, native])).toHaveLength(2)
   })
   test("a local clock 20s ahead of youtube's still folds once", () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     const d = mkInput(globalThis)
     d.trackSentMessage('gg', 'twitch', 'syn-e', 2, false, 's-e', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'gg', at + 100)
+    const t = row('twitch', 'devown', 'gg', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-e')
     // arrives 9s after the send on the pane's clock; youtube's own stamp reads 11s before the send
-    const y = row('youtube', '@mellenpvp', 'gg', at - 11_000, { originKey: 'nl_kripp', arrive: at + 9000 })
+    const y = row('youtube', '@devownpvp', 'gg', at - 11_000, { originKey: 'nl_vorbo', arrive: at + 9000 })
     witness(d, y)
     expect(users([t, y])).toHaveLength(1)
   })
   test('a five-minute-old line with the same words on page load pairs with nothing', () => {
-    globalThis.setSelfYtName('mellenpvp')
+    globalThis.setSelfYtName('devownpvp')
     const d = mkInput(globalThis)
     d.trackSentMessage('gg', 'twitch', 'syn-f', 2, false, 's-f', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const old = row('youtube', '@mellenpvp', 'gg', at - 300_000, { originKey: 'nl_kripp', arrive: at + 2000 })
+    const old = row('youtube', '@devownpvp', 'gg', at - 300_000, { originKey: 'nl_vorbo', arrive: at + 2000 })
     witness(d, old)
     origins.hsOriginStamp(old)
     expect(old.hsSendId).toBeUndefined()

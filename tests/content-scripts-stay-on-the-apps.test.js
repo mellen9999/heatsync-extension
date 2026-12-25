@@ -42,7 +42,7 @@ const OFF_APP = [
   'https://dev.twitch.tv/docs/',
   'https://blog.twitch.tv/en/',
   'https://safety.twitch.tv/',
-  'https://m.twitch.tv/xqc',
+  'https://m.twitch.tv/zq7',
   'https://id.kick.com/',
   'https://kick.com/oauth/authorize?client_id=x',
   'https://kick.com/oauth2/authorize?client_id=x',
@@ -53,11 +53,11 @@ const OFF_APP = [
 ]
 
 const ON_APP = [
-  'https://www.twitch.tv/xqc',
+  'https://www.twitch.tv/zq7',
   'https://www.twitch.tv/directory',
-  'https://www.twitch.tv/popout/xqc/chat',
-  'https://dashboard.twitch.tv/u/xqc/stream-manager',
-  'https://kick.com/xqc',
+  'https://www.twitch.tv/popout/zq7/chat',
+  'https://dashboard.twitch.tv/u/zq7/stream-manager',
+  'https://kick.com/zq7',
   'https://kick.com/browse',
   'https://www.youtube.com/watch?v=jNQXAC9IVRw',
 ]
@@ -90,7 +90,7 @@ for (const browser of ['chrome', 'firefox']) {
     })
 
     test('embedded players still get the player-volume script', () => {
-      for (const url of ['https://player.twitch.tv/?channel=xqc&parent=heatsync.org', 'https://player.kick.com/xqc']) {
+      for (const url of ['https://player.twitch.tv/?channel=zq7&parent=heatsync.org', 'https://player.kick.com/zq7']) {
         expect(scriptsAt(manifest, url).has('player-volume.js'), url).toBe(true)
       }
     })

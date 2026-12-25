@@ -93,8 +93,8 @@ export function teardownDevices() {
 }
 
 // ── the pane model ──────────────────────────────────────────────────────────
-export const SELF = { twitch: ['mellen'], kick: ['mellen_k'], youtube: ['@mellen_yt'] }
-export const WHO = { twitch: 'mellen', kick: 'mellen_k', youtube: '@mellen_yt' }
+export const SELF = { twitch: ['devown'], kick: ['devown_k'], youtube: ['@devown_yt'] }
+export const WHO = { twitch: 'devown', kick: 'devown_k', youtube: '@devown_yt' }
 export const WHO_ELSE = { twitch: 'rando_t', kick: 'rando_k', youtube: '@rando_y' }
 export const OFFSET = { twitch: 0, kick: 150, youtube: 800 }
 export const TEXT = 'gm chat'

@@ -58,16 +58,16 @@ function harness(channels) {
 
 describe('channelAddError — one guard, three entry points', () => {
   test('a channel already in the cockpit is rejected', () => {
-    const h = harness([{ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }])
+    const h = harness([{ id: 'zq7', twitch: 'zq7', kick: '', youtube: '' }])
     // id is checked before the per-platform names, same order as the add form
     // always used — pinned here so the refactor that shared this guard can be
     // shown not to have reordered the messages a user sees.
-    expect(h.channelAddError('xqc', '', '')).toBe('mc_channel_exists')
+    expect(h.channelAddError('zq7', '', '')).toBe('mc_channel_exists')
   })
 
   test('the same twitch name under a different tab id still trips the twitch guard', () => {
-    const h = harness([{ id: 'yt-1', twitch: 'xqc', kick: '', youtube: 'u' }])
-    expect(h.channelAddError('xqc', '', '')).toBe('mc_twitch_exists')
+    const h = harness([{ id: 'yt-1', twitch: 'zq7', kick: '', youtube: 'u' }])
+    expect(h.channelAddError('zq7', '', '')).toBe('mc_twitch_exists')
   })
 
   test('a reserved tab id can never become a channel', () => {
@@ -83,8 +83,8 @@ describe('channelAddError — one guard, three entry points', () => {
   })
 
   test('a genuinely new channel passes', () => {
-    const h = harness([{ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }])
-    expect(h.channelAddError('forsen', '', '')).toBe(null)
+    const h = harness([{ id: 'zq7', twitch: 'zq7', kick: '', youtube: '' }])
+    expect(h.channelAddError('strm_2', '', '')).toBe(null)
   })
 })
 
@@ -102,20 +102,20 @@ describe('addChannelsBulk — one commit, not N', () => {
   })
 
   test('already-added channels are skipped, the rest still land', () => {
-    const h = harness([{ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }])
-    expect(h.addChannelsBulk([{ twitch: 'xqc' }, { twitch: 'forsen' }])).toBe(1)
-    expect(h.config.channels.map((c) => c.twitch)).toEqual(['xqc', 'forsen'])
+    const h = harness([{ id: 'zq7', twitch: 'zq7', kick: '', youtube: '' }])
+    expect(h.addChannelsBulk([{ twitch: 'zq7' }, { twitch: 'strm_2' }])).toBe(1)
+    expect(h.config.channels.map((c) => c.twitch)).toEqual(['zq7', 'strm_2'])
   })
 
   test('a duplicate inside the same batch is caught (config grows as we go)', () => {
     const h = harness([])
-    expect(h.addChannelsBulk([{ twitch: 'xqc' }, { twitch: 'xqc' }])).toBe(1)
+    expect(h.addChannelsBulk([{ twitch: 'zq7' }, { twitch: 'zq7' }])).toBe(1)
     expect(h.config.channels).toHaveLength(1)
   })
 
   test('adding nothing never touches storage', () => {
-    const h = harness([{ id: 'xqc', twitch: 'xqc', kick: '', youtube: '' }])
-    expect(h.addChannelsBulk([{ twitch: 'xqc' }])).toBe(0)
+    const h = harness([{ id: 'zq7', twitch: 'zq7', kick: '', youtube: '' }])
+    expect(h.addChannelsBulk([{ twitch: 'zq7' }])).toBe(0)
     expect(h.saves()).toBe(0)
   })
 

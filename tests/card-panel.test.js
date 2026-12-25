@@ -51,18 +51,18 @@ describe('pcBuildSocials — Kick bio socials as payload.socials', () => {
   })
 
   test('builds a plain `site @handle` entry per populated field, never an href', () => {
-    const out = pcBuildSocials({ _kick_socials: { twitter: 'xqc', instagram: 'xqc' } })
-    expect(out).toEqual([{ label: 'twitter @xqc' }, { label: 'instagram @xqc' }])
+    const out = pcBuildSocials({ _kick_socials: { twitter: 'zq7', instagram: 'zq7' } })
+    expect(out).toEqual([{ label: 'twitter @zq7' }, { label: 'instagram @zq7' }])
   })
 
   test('an absolute url is reduced to its handle', () => {
-    const out = pcBuildSocials({ _kick_socials: { youtube: 'https://youtube.com/@xqc' } })
-    expect(out).toEqual([{ label: 'youtube @xqc' }])
+    const out = pcBuildSocials({ _kick_socials: { youtube: 'https://youtube.com/@zq7' } })
+    expect(out).toEqual([{ label: 'youtube @zq7' }])
   })
 
   test('discord has no canonical URL shape — renders as a labeled entry with no href', () => {
-    const out = pcBuildSocials({ _kick_socials: { discord: 'xqc#0001' } })
-    expect(out).toEqual([{ label: 'discord: xqc#0001' }])
+    const out = pcBuildSocials({ _kick_socials: { discord: 'zq7#0001' } })
+    expect(out).toEqual([{ label: 'discord: zq7#0001' }])
     expect(out[0].href).toBeUndefined()
   })
 })
@@ -112,7 +112,7 @@ describe('pcBuildModGroups — mod actions as ctx.modGroups (pure data)', () => 
   }
 
   test('empty on your own profile — self-mod buttons are nonsense', () => {
-    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'forsen', id: 'm1', user: 'viewer' }] })
+    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'strm_2', id: 'm1', user: 'viewer' }] })
     expect(fn('viewer')).toEqual([])
   })
 
@@ -122,15 +122,15 @@ describe('pcBuildModGroups — mod actions as ctx.modGroups (pure data)', () => 
   })
 
   test('empty when you do not mod any channel the chatter posted in', () => {
-    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'forsen', id: 'm1', user: 'x' }], isMod: false })
+    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'strm_2', id: 'm1', user: 'x' }], isMod: false })
     expect(fn('x')).toEqual([])
   })
 
   test('one group per channel you mod, with the full action set', () => {
-    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'forsen', id: 'm1', user: 'x' }] })
+    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'strm_2', id: 'm1', user: 'x' }] })
     const groups = fn('x')
     expect(groups).toHaveLength(1)
-    expect(groups[0].channel).toBe('forsen')
+    expect(groups[0].channel).toBe('strm_2')
     expect(groups[0].platform).toBe('twitch')
     expect(groups[0].msgId).toBe('m1')
     expect(groups[0].actions.map((a) => a.action)).toEqual([
@@ -146,14 +146,14 @@ describe('pcBuildModGroups — mod actions as ctx.modGroups (pure data)', () => 
   })
 
   test('role grants (mod/vip) are twitch-only', () => {
-    const twitchFn = makeFn({ recent: [{ platform: 'twitch', channel: 'forsen', id: 'm1', user: 'x' }] })
+    const twitchFn = makeFn({ recent: [{ platform: 'twitch', channel: 'strm_2', id: 'm1', user: 'x' }] })
     expect(twitchFn('x')[0].roleActions.map((a) => a.kind)).toEqual(['mod', 'mod', 'vip', 'vip'])
-    const kickFn = makeFn({ recent: [{ platform: 'kick', channel: 'xqc', id: 'm1', user: 'x' }] })
+    const kickFn = makeFn({ recent: [{ platform: 'kick', channel: 'zq7', id: 'm1', user: 'x' }] })
     expect(kickFn('x')[0].roleActions).toEqual([])
   })
 
   test('a message with no id disables the delete action, not the whole group', () => {
-    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'forsen', id: null, user: 'x' }] })
+    const fn = makeFn({ recent: [{ platform: 'twitch', channel: 'strm_2', id: null, user: 'x' }] })
     const del = fn('x')[0].actions.find((a) => a.action === 'delete')
     expect(del.disabled).toBe(true)
   })

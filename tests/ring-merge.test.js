@@ -185,7 +185,7 @@ test('a history copy donates its reply context to a bare live copy of the same i
   const buf = new Ring()
   const live = row('e894ace2', 100, { ord: 100, replyTo: null, _renderedHtml: '<b>x</b>' })
   buf.push(live)
-  const replyTo = { user: 'wollip', text: 'Just flip heads.', id: '85aef2f5', threadId: '85aef2f5' }
+  const replyTo = { user: 'chat_a', text: 'Just flip heads.', id: '85aef2f5', threadId: '85aef2f5' }
   const grafted = mergeIntoRing(buf, [{ ...hist('e894ace2', 100), replyTo }])
   expect(grafted).toBe(1)
   expect(buf.items).toHaveLength(1)

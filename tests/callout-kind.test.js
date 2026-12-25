@@ -79,7 +79,7 @@ describe('the mod anniversary send', () => {
     const src = SRC.slice(from, SRC.indexOf('\n}', from) + 2)
     const calls = []
     const fn = new Function('resolveTwitchChannelId', 'gqlProxy', `${src}\nreturn _sendModiversaryNotice`)(
-      async (login) => (login === 'nl_kripp' ? '29795919' : null),
+      async (login) => (login === 'nl_vorbo' ? '10000002' : null),
       async (op, vars) => {
         calls.push([op, vars])
         return reply
@@ -90,18 +90,18 @@ describe('the mod anniversary send', () => {
 
   test('sends the typed text with the channel id', async () => {
     const { fn, calls } = send({ data: { sendUserModiversaryNotice: { error: null, modiversary: { months: 6 } } } })
-    await fn('nl_kripp', 'six months')
+    await fn('nl_vorbo', 'six months')
     expect(calls).toEqual([
-      ['SendUserModiversaryNotice', { input: { channelID: '29795919', noticeMessage: 'six months' } }],
+      ['SendUserModiversaryNotice', { input: { channelID: '10000002', noticeMessage: 'six months' } }],
     ])
   })
 
   test('a rejection, an error list, no result or no channel id all throw — the caller rescues the text', async () => {
     await expect(
-      send({ data: { sendUserModiversaryNotice: { error: 'ALREADY_SENT' } } }).fn('nl_kripp', 'x'),
+      send({ data: { sendUserModiversaryNotice: { error: 'ALREADY_SENT' } } }).fn('nl_vorbo', 'x'),
     ).rejects.toThrow('ALREADY_SENT')
-    await expect(send({ errors: [{ message: 'nope' }] }).fn('nl_kripp', 'x')).rejects.toThrow('nope')
-    await expect(send({ data: {} }).fn('nl_kripp', 'x')).rejects.toThrow()
+    await expect(send({ errors: [{ message: 'nope' }] }).fn('nl_vorbo', 'x')).rejects.toThrow('nope')
+    await expect(send({ data: {} }).fn('nl_vorbo', 'x')).rejects.toThrow()
     await expect(send({}).fn('someone_else', 'x')).rejects.toThrow('channel id unknown')
   })
 

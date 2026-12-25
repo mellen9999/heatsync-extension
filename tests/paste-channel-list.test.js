@@ -32,7 +32,7 @@ const KICK_OK = /^[a-z0-9_-]{1,25}$/
 
 describe('paste parsing', () => {
   test('newlines and commas both separate', () => {
-    expect(splitLines('xqc\nforsen, sodapoppin')).toEqual(['xqc', 'forsen', 'sodapoppin'])
+    expect(splitLines('zq7\nstrm_2, streamer12')).toEqual(['zq7', 'strm_2', 'streamer12'])
   })
 
   test('a space is NOT a separator — a pasted sentence stays one bad line', () => {
@@ -42,9 +42,9 @@ describe('paste parsing', () => {
   })
 
   test('a pasted twitch url reduces to the slug', () => {
-    expect(parseTwitchLoginValue('https://twitch.tv/xqc')).toBe('xqc')
-    expect(parseTwitchLoginValue('twitch.tv/popout/forsen/chat')).toBe('forsen')
-    expect(parseTwitchLoginValue('@Sodapoppin')).toBe('sodapoppin')
+    expect(parseTwitchLoginValue('https://twitch.tv/zq7')).toBe('zq7')
+    expect(parseTwitchLoginValue('twitch.tv/popout/strm_2/chat')).toBe('strm_2')
+    expect(parseTwitchLoginValue('@Streamer12')).toBe('streamer12')
   })
 
   test('a pasted kick url reduces to the slug', () => {
@@ -59,7 +59,7 @@ describe('paste parsing', () => {
 
 describe('partial success', () => {
   test('bad lines are counted, good lines still parse', () => {
-    const raw = 'xqc\nnot a name!\ntwitch.tv/forsen\n\nway_too_long_a_channel_name_for_twitch'
+    const raw = 'zq7\nnot a name!\ntwitch.tv/strm_2\n\nway_too_long_a_channel_name_for_twitch'
     const good = []
     const bad = []
     for (const line of splitLines(raw)) {
@@ -67,7 +67,7 @@ describe('partial success', () => {
       if (TWITCH_OK.test(v)) good.push(v)
       else bad.push(line)
     }
-    expect(good).toEqual(['xqc', 'forsen'])
+    expect(good).toEqual(['zq7', 'strm_2'])
     expect(bad).toEqual(['not a name!', 'way_too_long_a_channel_name_for_twitch'])
     // The rule that matters: a bad line never blocks a good one.
     expect(good.length).toBeGreaterThan(0)

@@ -24,7 +24,7 @@ const POLL = [
 ].join('\n')
 
 const SET = '01FHJ0QDXG0000Z4X2TRBKR5FG'
-const KEY = 'nl_kripp'
+const KEY = 'nl_vorbo'
 const GORE = '01AAAAAAAAAAAAAAAAAAAAAAAA'
 const CLEAN = '01BBBBBBBBBBBBBBBBBBBBBBBB'
 const BLOCKED = '01CCCCCCCCCCCCCCCCCCCCCCCC'
@@ -59,7 +59,7 @@ function world(answer, hold = null) {
 }
 const push = (...ids) => ({
   id: SET,
-  actor: { display_name: 'mellen' },
+  actor: { display_name: 'devown' },
   pushed: ids.map((id) => ({ value: { id, name: `E${id.slice(2, 4)}`, data: {} } })),
 })
 const drawn = (m) => m[KEY].map((e) => e.name)

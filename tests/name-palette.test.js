@@ -22,10 +22,10 @@ describe('the palette and the hash are the site byte for byte', () => {
       `const _USERNAME_PALETTE = ${palette}; ${fn.replace('export ', '')}; return usernameColor`,
     )()
     const names = [
-      'mellen',
-      'Mellen',
+      'devown',
+      'Devown',
       'a_b',
-      'xqc',
+      'zq7',
       '',
       'ünïcode',
       ...Array.from({ length: 400 }, (_, i) => `chatter_${i * 7919}`),
@@ -47,7 +47,7 @@ describe('hsRowNameColour: the last rung of the ladder', () => {
     expect(hsRowNameColour('kick', '#53fc18', 'someone')).toBe('#53fc18')
   })
   test('the hash is case-blind, so one login is one colour', () => {
-    expect(hsRowNameColour('twitch', '', 'MeLLen')).toBe(hsRowNameColour('twitch', '', 'mellen'))
+    expect(hsRowNameColour('twitch', '', 'Devown')).toBe(hsRowNameColour('twitch', '', 'devown'))
   })
   test('other platforms are left alone', () => {
     expect(hsRowNameColour('yt', '', 'x')).toBe('')

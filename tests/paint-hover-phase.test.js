@@ -63,8 +63,8 @@ describe('hover echo: every copy of the hovered name', () => {
   const el = (cls, username) => ({ classList: ['hs-mc-user', cls], dataset: username ? { username } : {} })
 
   test('a row name matches its paint and its username, plus copies with no username', () => {
-    expect(hsPaintEchoFor(el('hsp-abc', 'Ennortix'))).toBe(
-      '.hsp-abc:is([data-username="ennortix" i],:not([data-username]))',
+    expect(hsPaintEchoFor(el('hsp-abc', 'Chat_i_1'))).toBe(
+      '.hsp-abc:is([data-username="chat_i_1" i],:not([data-username]))',
     )
   })
 

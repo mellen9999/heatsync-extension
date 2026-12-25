@@ -73,30 +73,30 @@ function pane({ query = '', merged = false } = {}) {
 for (const merged of [false, true]) {
   const kind = merged ? 'a merged tab' : 'a single channel'
   test(`${kind}: a line the filter hides draws nothing and asks for nothing`, () => {
-    const p = pane({ query: 'cesii', merged })
-    expect(p.send('1', 'yolayzex', '@yostbl')).toBe(true)
+    const p = pane({ query: 'vorsii', merged })
+    expect(p.send('1', 'chat_m_1', '@chat_l')).toBe(true)
     expect(p.send('2', 'daybeenlive', 'W GTA 6')).toBe(true)
     expect([p.rows.length, p.seen.renders]).toEqual([0, 0])
   })
 
   test(`${kind}: a line the filter keeps goes to the render, by name or by text`, () => {
-    const p = pane({ query: 'cesii', merged })
-    expect(p.send('1', 'cesii', 'hello')).toBe(true)
-    expect(p.send('2', 'someone', 'hi Cesii')).toBe(true)
+    const p = pane({ query: 'vorsii', merged })
+    expect(p.send('1', 'vorsii', 'hello')).toBe(true)
+    expect(p.send('2', 'someone', 'hi Vorsii')).toBe(true)
     expect([p.rows.length, p.seen.renders]).toEqual([0, 2]) // the render draws it and counts it
   })
 }
 
 test('no filter: the line is appended as before, no render asked', () => {
   const p = pane()
-  expect(p.send('1', 'yolayzex', '@yostbl')).toBe(true)
+  expect(p.send('1', 'chat_m_1', '@chat_l')).toBe(true)
   expect([p.rows.length, p.seen.renders]).toEqual([1, 0])
 })
 
 test('one compiled matcher per query, a new one when the query changes', () => {
-  const a = liveSearchMatcherFor('/ce+sii/i')
-  expect(liveSearchMatcherFor('/ce+sii/i')).toBe(a)
-  expect(a.test({ user: 'CEEsii', text: '' })).toBe(true)
+  const a = liveSearchMatcherFor('/vo+rsii/i')
+  expect(liveSearchMatcherFor('/vo+rsii/i')).toBe(a)
+  expect(a.test({ user: 'VOOrsii', text: '' })).toBe(true)
   const b = liveSearchMatcherFor('@bob')
   expect(b).not.toBe(a)
   expect(b.test({ user: 'bob', text: 'x' })).toBe(buildLiveSearchMatcher('@bob').test({ user: 'bob', text: 'x' }))

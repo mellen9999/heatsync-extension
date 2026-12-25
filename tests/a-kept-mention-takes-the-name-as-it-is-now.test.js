@@ -104,16 +104,16 @@ function setup({ colours = new Map(), uids = new Map(), stv = () => '' } = {}) {
 
 describe('reconcileMentionNames', () => {
   test('a mention drawn before the colour was known takes it now', () => {
-    const { root, fn, mention } = setup({ colours: new Map([['ennortix', '#ff4444']]) })
-    const a = mention('ennortix')
+    const { root, fn, mention } = setup({ colours: new Map([['chat_i_1', '#ff4444']]) })
+    const a = mention('chat_i_1')
     fn(root)
     expect(a.style.color).toBe('#ff4444')
   })
 
   test('a mention drawn before the paint was known takes the paint, and finds the id on the way', () => {
     P.setHsPaintEntry('37005319', SPEC)
-    const { root, fn, mention } = setup({ uids: new Map([['twitch:ennortix', '37005319']]) })
-    const a = mention('ennortix')
+    const { root, fn, mention } = setup({ uids: new Map([['twitch:chat_i_1', '37005319']]) })
+    const a = mention('chat_i_1')
     fn(root)
     expect(a.className).toContain(P.getHsPaintClass('37005319'))
     expect(a.dataset.uid).toBe('37005319')

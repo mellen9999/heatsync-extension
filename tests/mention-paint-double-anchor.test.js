@@ -18,8 +18,8 @@
  * segment is already the entire content of an anchor) and wrapped it in a
  * SECOND <a>, nested inside the first:
  *
- *   <a class="hs-mc-user hs-mc-mention" ...>@mellen</a>          (pass 1)
- *   <a class="hs-mc-user hs-mc-mention" ...><a data-uid="…">@mellen</a></a>  (after pass 2)
+ *   <a class="hs-mc-user hs-mc-mention" ...>@devown</a>          (pass 1)
+ *   <a class="hs-mc-user hs-mc-mention" ...><a data-uid="…">@devown</a></a>  (after pass 2)
  *
  * Nested <a> is invalid HTML5. Verified live in Chrome (javascript_tool,
  * heatsync.org tab) that assigning this exact markup via innerHTML produces:
@@ -122,7 +122,7 @@ globalThis.getHsPlusTenureSince = () => null
 globalThis.queuePlusTenureLookup = () => {}
 
 const TEST_UID = '73266147'
-const TEST_LOWER = 'mellen'
+const TEST_LOWER = 'devown'
 
 /** A resolved letter-split HeatSync paint for TEST_UID; null for everyone else
  * — mirrors hsPaintRender's real contract (paints.js), stubbed here so this
@@ -158,7 +158,7 @@ describe('processEmotes + highlightMentionsInHtml double-render (blank painted u
   // — one anchor author, no wasted pass — this is just defence in depth.
   test('an already-anchored mention is never re-wrapped, even via the old call shape', () => {
     resetGlobals()
-    const passOne = processEmotes(escapeHtml('@mellen'), 'chan-a', null, null, null) // old call shape — skipMentions defaults false
+    const passOne = processEmotes(escapeHtml('@devown'), 'chan-a', null, null, null) // old call shape — skipMentions defaults false
     expect(passOne).toContain('<a ') // sanity: processEmotes really did wrap it
     const final = highlightMentionsInHtml(passOne, 'twitch')
     expect(final).not.toMatch(NESTED_ANCHOR_RE)
@@ -167,8 +167,8 @@ describe('processEmotes + highlightMentionsInHtml double-render (blank painted u
 
   test('GREEN (the fix): skipMentions=true means processEmotes never wraps @mentions, so highlightMentionsInHtml is the only anchor author and nesting is impossible', () => {
     resetGlobals()
-    const passOne = processEmotes(escapeHtml('@mellen'), 'chan-a', null, null, null, true)
-    expect(passOne).toBe('@mellen') // plain text — no anchor at all from this pass
+    const passOne = processEmotes(escapeHtml('@devown'), 'chan-a', null, null, null, true)
+    expect(passOne).toBe('@devown') // plain text — no anchor at all from this pass
     const final = highlightMentionsInHtml(passOne, 'twitch')
     expect(final).not.toMatch(NESTED_ANCHOR_RE)
     // The single anchor produced carries the real uid + paint — the username
@@ -178,7 +178,7 @@ describe('processEmotes + highlightMentionsInHtml double-render (blank painted u
     expect(final).toContain('data-hs-paint-split="1"')
     // Letter-split: the real text survives as per-glyph spans, not lost.
     expect(final).toContain('<span>@</span>')
-    expect(final.replace(/<[^>]+>/g, '')).toBe('@mellen')
+    expect(final.replace(/<[^>]+>/g, '')).toBe('@devown')
     // Exactly one anchor for the mention — no orphaned empty sibling.
     expect((final.match(/<a\b/g) || []).length).toBe(1)
   })
@@ -186,18 +186,18 @@ describe('processEmotes + highlightMentionsInHtml double-render (blank painted u
   test('a plain unpainted @mention still renders through cleanly with the fix (no regression for the common case)', () => {
     resetGlobals()
     globalThis.hsPaintRender = () => null // no paint cached yet — the pre-paint-resolution state
-    const passOne = processEmotes(escapeHtml('@mellen'), 'chan-a', null, null, null, true)
+    const passOne = processEmotes(escapeHtml('@devown'), 'chan-a', null, null, null, true)
     const final = highlightMentionsInHtml(passOne, 'twitch')
     expect(final).not.toMatch(NESTED_ANCHOR_RE)
-    expect(final).toContain('@mellen')
+    expect(final).toContain('@devown')
     expect((final.match(/<a\b/g) || []).length).toBe(1)
   })
 
   test('a message with no emotes loaded anywhere never even reaches the tokenizer (fast-path return) — @mention still gets exactly one anchor from highlightMentionsInHtml', () => {
     resetGlobals()
     delete channelEmoteCaches['chan-a']
-    const passOne = processEmotes(escapeHtml('@mellen'), 'chan-a', null, null, null, true)
-    expect(passOne).toBe('@mellen') // fast-path returned the raw text untouched
+    const passOne = processEmotes(escapeHtml('@devown'), 'chan-a', null, null, null, true)
+    expect(passOne).toBe('@devown') // fast-path returned the raw text untouched
     const final = highlightMentionsInHtml(passOne, 'twitch')
     expect((final.match(/<a\b/g) || []).length).toBe(1)
   })

@@ -42,8 +42,8 @@ function make(state) {
   return { fn, rendered, list, renders: () => fullRenders }
 }
 
-const base = () => ({ username: 'ennortix', platform: 'twitch', channel: null, query: '', rows: [] })
-const msg = (o = {}) => ({ user: 'ennortix', text: 'hello', channel: 'nl_kripp', time: 1700000000000, ...o })
+const base = () => ({ username: 'chat_i_1', platform: 'twitch', channel: null, query: '', rows: [] })
+const msg = (o = {}) => ({ user: 'chat_i_1', text: 'hello', channel: 'nl_vorbo', time: 1700000000000, ...o })
 
 describe('chatLogsLive', () => {
   test('their own line goes to the top of the rows and the list', () => {
@@ -53,8 +53,8 @@ describe('chatLogsLive', () => {
     t.fn(msg())
     expect(st.rows[0]).toMatchObject({
       message: 'hello',
-      username: 'ennortix',
-      channel: 'nl_kripp',
+      username: 'chat_i_1',
+      channel: 'nl_vorbo',
       live: true,
       platform: 'twitch',
     })
@@ -64,7 +64,7 @@ describe('chatLogsLive', () => {
 
   test('someone else, another platform, another channel, a search, a notice: ignored', () => {
     const st = base()
-    st.channel = 'nl_kripp'
+    st.channel = 'nl_vorbo'
     const t = make(st)
     t.fn(msg({ user: 'someoneelse' }))
     t.fn(msg({ platform: 'kick' }))

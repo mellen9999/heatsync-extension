@@ -127,14 +127,14 @@ function pane(over = {}) {
   return { build, calls }
 }
 
-const LINE = { id: 'a1', user: 'alice', login: 'alice', text: 'hi', channel: 'xqc', time: 1000, color: '#ff0000' }
+const LINE = { id: 'a1', user: 'alice', login: 'alice', text: 'hi', channel: 'zq7', time: 1000, color: '#ff0000' }
 const REPLAY = { ...LINE, id: 'vod:1:0', replay: true, replayAt: '2:00:14' }
 
 describe('a replay row draws without the live habits', () => {
   test('the first-message glow and the seen set: a live row is marked, a replay row is not, and is never entered', () => {
     const p = pane()
     expect(p.build({ ...LINE }, 'live').classList.contains('hs-first-msg')).toBe(true)
-    expect(p.calls.seen).toEqual([['xqc', 'alice']])
+    expect(p.calls.seen).toEqual([['zq7', 'alice']])
     p.calls.seen.length = 0
     const row = p.build({ ...REPLAY }, 'vod')
     expect(row.classList.contains('hs-first-msg')).toBe(false)
@@ -215,7 +215,7 @@ describe('isMention', () => {
        mentionAliases = new Set(_aliases)
        return isMention`,
     )(
-      'mellen',
+      'devown',
       [],
       () => true,
       () => true,
@@ -224,10 +224,10 @@ describe('isMention', () => {
     )
   test('a live line that names you pings; the same line replayed does not, nor a replayed reply to you', () => {
     const isMention = make()
-    expect(isMention({ user: 'a', text: 'hey @mellen' })).toBe(true)
-    expect(isMention({ user: 'a', text: 'hey @mellen', replay: true })).toBe(false)
-    expect(isMention({ user: 'a', text: 'ok', replyTo: { user: 'mellen' } })).toBe(true)
-    expect(isMention({ user: 'a', text: 'ok', replyTo: { user: 'mellen' }, replay: true })).toBe(false)
+    expect(isMention({ user: 'a', text: 'hey @devown' })).toBe(true)
+    expect(isMention({ user: 'a', text: 'hey @devown', replay: true })).toBe(false)
+    expect(isMention({ user: 'a', text: 'ok', replyTo: { user: 'devown' } })).toBe(true)
+    expect(isMention({ user: 'a', text: 'ok', replyTo: { user: 'devown' }, replay: true })).toBe(false)
   })
 })
 
@@ -332,7 +332,7 @@ describe('the render does not ask who "vod" is', () => {
     const real = {
       id,
       asked,
-      getLiveChannel: () => 'xqc',
+      getLiveChannel: () => 'zq7',
       hostPlatform: 'twitch',
       maybeShowMultistreamBanner: (c) => asked.push(c),
       getChannelById: () => null,
@@ -350,7 +350,7 @@ describe('the render does not ask who "vod" is', () => {
 // ── row actions ──────────────────────────────────────────────────────────────────────────────
 describe('hover reply and the row menu reach a replay row only for read-only actions', () => {
   const rowReplyState = new Function(`${fn(HOVER, 'rowReplyState')}\nreturn rowReplyState`)()
-  const row = (extra = {}) => ({ dataset: { msgId: 'm1', msgUser: 'alice', msgChannel: 'xqc', ...extra } })
+  const row = (extra = {}) => ({ dataset: { msgId: 'm1', msgUser: 'alice', msgChannel: 'zq7', ...extra } })
   test('reply: a live row has a target, a replay row has none (the menu, the hover button and row mode all read this)', () => {
     expect(rowReplyState(row())).toMatchObject({ msgId: 'm1', user: 'alice' })
     expect(rowReplyState(row({ hsReplay: '1' }))).toBeNull()
@@ -360,7 +360,7 @@ describe('hover reply and the row menu reach a replay row only for read-only act
   function menu(dataset, { mod = true } = {}) {
     let shown = null
     const el = {
-      dataset: { msgId: 'm1', msgUser: 'alice', msgLogin: 'alice', msgChannel: 'xqc', msgPlatform: '', ...dataset },
+      dataset: { msgId: 'm1', msgUser: 'alice', msgLogin: 'alice', msgChannel: 'zq7', msgPlatform: '', ...dataset },
       querySelector: () => null,
     }
     const real = {
@@ -381,7 +381,7 @@ describe('hover reply and the row menu reach a replay row only for read-only act
       isYtModForSync: () => false,
       getChannelLookup: () => ({ twitch: new Map(), kick: new Map(), byId: new Map() }),
       buildRowPermalink: () => 'https://heatsync.org/logs/x',
-      pinRoomOfRow: () => ({ platform: 'twitch', channel: 'xqc', room: 'twitch/xqc' }),
+      pinRoomOfRow: () => ({ platform: 'twitch', channel: 'zq7', room: 'twitch/zq7' }),
       pinCanAct: () => true,
       pinState: { pins: new Map() },
       hsNoteHas: () => false,
@@ -446,8 +446,8 @@ describe('the mod toolbar and the popout', () => {
   test('hovering a replay row never builds the mod toolbar, a live row does', () => {
     const msgs = win.document.createElement('div')
     msgs.innerHTML =
-      '<div class="hs-mc-msg" id="live" data-msg-id="m1" data-msg-user="alice" data-msg-channel="xqc"></div>' +
-      '<div class="hs-mc-msg" id="rep" data-msg-id="vod:1:0" data-msg-user="alice" data-msg-channel="xqc" data-hs-replay="1"></div>'
+      '<div class="hs-mc-msg" id="live" data-msg-id="m1" data-msg-user="alice" data-msg-channel="zq7"></div>' +
+      '<div class="hs-mc-msg" id="rep" data-msg-id="vod:1:0" data-msg-user="alice" data-msg-channel="zq7" data-hs-replay="1"></div>'
     const built = []
     const real = {
       _modRow: null,
@@ -477,12 +477,12 @@ describe('the mod toolbar and the popout', () => {
       // a saved channel that happens to be named vod (an old or imported config) must not get the button on the replay tab
       config: {
         channels: [
-          { id: 'xqc', twitch: 'xqc' },
+          { id: 'zq7', twitch: 'zq7' },
           { id: 'vod', twitch: 'vod' },
         ],
       },
       _isChatTab: (id) => id !== 'feed',
-      getLiveChannel: () => 'xqc',
+      getLiveChannel: () => 'zq7',
       hostPlatform: 'twitch',
     }
     const f = run(
@@ -493,7 +493,7 @@ describe('the mod toolbar and the popout', () => {
     f.updatePopoutBtnVisibility()
     expect(f.resolvePopoutContext()).toBeNull()
     expect(btn.hidden).toBe(true)
-    real.currentTab = 'xqc'
+    real.currentTab = 'zq7'
     f.updatePopoutBtnVisibility()
     expect(btn.hidden).toBe(false)
   })

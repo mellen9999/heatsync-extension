@@ -107,19 +107,19 @@ describe('trackJoin — the state behind "connecting…"', () => {
   })
 
   test('a twitch+kick tab stays "connecting…" until BOTH legs land', async () => {
-    const { trackJoin, joining } = build({ currentTab: 'asmongold247' })
+    const { trackJoin, joining } = build({ currentTab: 'strm_kk_6247' })
     let twitchDone, kickDone
-    trackJoin('asmongold247', new Promise((r) => (twitchDone = r)))
-    trackJoin('asmongold247', new Promise((r) => (kickDone = r)))
-    expect(joining.get('asmongold247')).toBe(2)
+    trackJoin('strm_kk_6247', new Promise((r) => (twitchDone = r)))
+    trackJoin('strm_kk_6247', new Promise((r) => (kickDone = r)))
+    expect(joining.get('strm_kk_6247')).toBe(2)
 
     twitchDone()
     await tick()
-    expect(joining.get('asmongold247')).toBe(1)
+    expect(joining.get('strm_kk_6247')).toBe(1)
 
     kickDone()
     await tick()
-    expect(joining.has('asmongold247')).toBe(false)
+    expect(joining.has('strm_kk_6247')).toBe(false)
   })
 
   test('the stall timer cannot double-decrement an already-settled join', async () => {
@@ -135,7 +135,7 @@ describe('trackJoin — the state behind "connecting…"', () => {
 
   test('a background tab does not repaint the visible one', async () => {
     const { trackJoin, rendered } = build({ currentTab: 'live' })
-    trackJoin('nl_kripp', Promise.resolve())
+    trackJoin('nl_vorbo', Promise.resolve())
     await tick()
     expect(rendered).toEqual([])
   })

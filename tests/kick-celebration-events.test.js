@@ -36,7 +36,7 @@ function makeBg() {
     const _kpEventStats = { subs: 0, gifts: 0, dropped: 0 }
     const sent = []
     function broadcastToTabs(m) { sent.push(m) }
-    function _kpSlugForChatroom(id) { return id === 1279951 ? 'chessbrah' : null }
+    function _kpSlugForChatroom(id) { return id === 1279951 ? 'strm_c_16' : null }
     ${extractFn(BG, 'kpStr')}
     ${extractFn(BG, 'giftNames')}
     ${extractFn(BG, '_kpEventParse')}
@@ -54,23 +54,23 @@ const frame = (data, channel = 'chatrooms.1279951.v2') => ({ channel, data: JSON
 describe('_kpHandleSubEvent', () => {
   test('a first-month sub broadcasts eventType new', () => {
     const bg = makeBg()
-    bg._kpHandleSubEvent(frame({ chatroom_id: 1279951, username: 'Glezzy1', months: 1 }))
+    bg._kpHandleSubEvent(frame({ chatroom_id: 1279951, username: 'Chat_e1', months: 1 }))
     expect(bg.sent).toHaveLength(1)
     expect(bg.sent[0]).toMatchObject({
       type: 'kick_sub_event',
-      channel: 'chessbrah',
+      channel: 'strm_c_16',
       eventType: 'new',
-      username: 'Glezzy1',
-      message: 'Glezzy1 subscribed!',
+      username: 'Chat_e1',
+      message: 'Chat_e1 subscribed!',
     })
   })
 
   test('months > 1 is a renewal and says so', () => {
     const bg = makeBg()
-    bg._kpHandleSubEvent(frame({ username: 'Glezzy1', months: 14 }))
+    bg._kpHandleSubEvent(frame({ username: 'Chat_e1', months: 14 }))
     expect(bg.sent[0].eventType).toBe('renewal')
     expect(bg.sent[0].months).toBe(14)
-    expect(bg.sent[0].message).toBe('Glezzy1 resubscribed for 14 months!')
+    expect(bg.sent[0].message).toBe('Chat_e1 resubscribed for 14 months!')
   })
 
   test('a nested user object still resolves a username', () => {
@@ -153,14 +153,14 @@ describe('celebration dedup', () => {
   `)()
 
   test('the same celebration from both transports renders once', () => {
-    const key = `s|chessbrah|gift|Big|0|3`
+    const key = `s|strm_c_16|gift|Big|0|3`
     expect(kickCelebrationFresh(key)).toBe(true)
     expect(kickCelebrationFresh(key)).toBe(false)
   })
 
   test('a different celebration in the same window still renders', () => {
-    expect(kickCelebrationFresh('s|chessbrah|new|Alice|1|0')).toBe(true)
-    expect(kickCelebrationFresh('s|chessbrah|new|Bob|1|0')).toBe(true)
+    expect(kickCelebrationFresh('s|strm_c_16|new|Alice|1|0')).toBe(true)
+    expect(kickCelebrationFresh('s|strm_c_16|new|Bob|1|0')).toBe(true)
   })
 })
 
@@ -189,7 +189,7 @@ describe('_kpHandlePinEvent', () => {
       const _kpEventStats = { subs: 0, gifts: 0, pins: 0, dropped: 0 }
       const sent = []
       function broadcastToTabs(m) { sent.push(m) }
-      function _kpSlugForChatroom(id) { return id === 1279951 ? 'chessbrah' : null }
+      function _kpSlugForChatroom(id) { return id === 1279951 ? 'strm_c_16' : null }
       ${extractFn(BG, 'kpStr')}
       ${extractFn(BG, '_kpEventParse')}
       ${extractFn(BG, '_kpEventSlug')}
@@ -201,8 +201,8 @@ describe('_kpHandlePinEvent', () => {
 
   test('a pin carries sender and text', () => {
     const bg = makePin()
-    bg._kpHandlePinEvent(frame({ message: { content: 'SPAM = BAN', sender: { username: 'Roi667' } } }), true)
-    expect(bg.sent[0]).toMatchObject({ type: 'kick_pin_event', channel: 'chessbrah', pinned: true, sender: 'Roi667' })
+    bg._kpHandlePinEvent(frame({ message: { content: 'SPAM = BAN', sender: { username: 'Chat_h' } } }), true)
+    expect(bg.sent[0]).toMatchObject({ type: 'kick_pin_event', channel: 'strm_c_16', pinned: true, sender: 'Chat_h' })
     expect(bg.sent[0].text).toBe('SPAM = BAN')
   })
 
@@ -216,7 +216,7 @@ describe('_kpHandlePinEvent', () => {
   test('an unpin needs no text', () => {
     const bg = makePin()
     bg._kpHandlePinEvent(frame({}), false)
-    expect(bg.sent[0]).toMatchObject({ pinned: false, channel: 'chessbrah' })
+    expect(bg.sent[0]).toMatchObject({ pinned: false, channel: 'strm_c_16' })
   })
 
   test('an empty pin is dropped, not rendered as "pinned:"', () => {
@@ -249,7 +249,7 @@ describe('kick send timeout is unconfirmed, never retried', () => {
        async ${extractFn(SEND, 'sendKickMessage')}
        return sendKickMessage`,
     )(counter)
-    expect(await sendKickMessage('chessbrah', 'hi')).toBe('kick_unconfirmed')
+    expect(await sendKickMessage('strm_c_16', 'hi')).toBe('kick_unconfirmed')
     expect(counter.n).toBe(1)
   })
 
@@ -270,7 +270,7 @@ describe('_kpHandleKicksEvent', () => {
       const _kpEventStats = { subs: 0, gifts: 0, pins: 0, kicks: 0, dropped: 0 }
       const sent = []
       function broadcastToTabs(m) { sent.push(m) }
-      function _kpSlugForChannelId(id) { return String(id) === '1286990' ? 'chessbrah' : null }
+      function _kpSlugForChannelId(id) { return String(id) === '1286990' ? 'strm_c_16' : null }
       ${extractFn(BG, 'kpStr')}
       ${extractFn(BG, '_kpEventParse')}
       ${extractFn(BG, '_kpHandleKicksEvent')}
@@ -280,7 +280,7 @@ describe('_kpHandleKicksEvent', () => {
   const LIVE = {
     gift_transaction_id: '33fa75e2-d436-4da6-994b-843e9ab9f580',
     message: '',
-    sender: { id: 86009526, username: 'EACreations', username_color: '#00F1FF' },
+    sender: { id: 10000003, username: 'Chatter_g11', username_color: '#00F1FF' },
     gift: { gift_id: 'skull_emoji', name: 'Skull Emoji', amount: 50, type: 'BASIC', tier: 'BASIC' },
     created_at: '2026-07-21T21:31:24.055153734Z',
   }
@@ -291,8 +291,8 @@ describe('_kpHandleKicksEvent', () => {
     bg._kpHandleKicksEvent(chanFrame(LIVE))
     expect(bg.sent[0]).toEqual({
       type: 'kick_kicks_event',
-      channel: 'chessbrah',
-      username: 'EACreations',
+      channel: 'strm_c_16',
+      username: 'Chatter_g11',
       amount: 50,
       giftName: 'Skull Emoji',
       message: '',
@@ -358,8 +358,8 @@ describe('a new sub from both transports draws once', () => {
     return { kickCelebrationFresh, kickSubKey }
   `)()
   // the server's frame, as kick-stream-webhooks.ts sends it; the tap's, as _kpHandleSubEvent builds it
-  const server = { channel: 'chessbrah', eventType: 'new', username: 'Alice' }
-  const tap = { channel: 'chessbrah', eventType: 'new', username: 'Alice', months: 1 }
+  const server = { channel: 'strm_c_16', eventType: 'new', username: 'Alice' }
+  const tap = { channel: 'strm_c_16', eventType: 'new', username: 'Alice', months: 1 }
 
   test('server + tap of one new sub share a key, and the second is dropped', () => {
     expect(kickSubKey(server)).toBe(kickSubKey(tap))

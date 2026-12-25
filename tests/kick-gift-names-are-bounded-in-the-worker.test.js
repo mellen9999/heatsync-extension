@@ -9,7 +9,7 @@ import { bootSw, disposeAll } from './harness/sw.js'
 afterEach(disposeAll)
 
 const TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6InUxIn0.c2lnbmF0dXJlMQ'
-const TAB_URL = 'https://kick.com/xqc'
+const TAB_URL = 'https://kick.com/zq7'
 
 async function giftFrame(giftees) {
   const sw = await bootSw({
@@ -20,7 +20,7 @@ async function giftFrame(giftees) {
   const ws = await sw.connect()
   ws.receive({
     type: 'kick-sub-event',
-    channel: 'xqc',
+    channel: 'zq7',
     eventType: 'gift',
     username: 'Big',
     gifter: 'Big',

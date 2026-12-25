@@ -10,7 +10,7 @@ const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'early-in
 const ORIGIN = 'https://www.twitch.tv'
 
 function boot() {
-  const win = new Window({ url: `${ORIGIN}/kripp` })
+  const win = new Window({ url: `${ORIGIN}/vorbo` })
   const replies = []
   win.addEventListener('message', (e) => {
     if (e.data?.type === 'heatsync-gql-response') replies.push(e.data)

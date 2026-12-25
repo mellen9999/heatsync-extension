@@ -633,7 +633,7 @@ describe('privacy: URL handling', () => {
   })
 
   test('normal prose message is NOT over-redacted', () => {
-    const safeMsg = 'failed to load emotes for channel xqc after 3 retries'
+    const safeMsg = 'failed to load emotes for channel zq7 after 3 retries'
     const { reporter, runTimers, chrome } = loadReporter()
     reporter.capture({
       ts: Date.now(),

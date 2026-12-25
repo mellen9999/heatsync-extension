@@ -12,7 +12,7 @@ import { bootSw, disposeAll, tabSender } from './harness/sw.js'
 afterEach(disposeAll)
 
 const TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6InUxIn0.c2lnbmF0dXJlMQ'
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const tab = tabSender(7, TAB_URL)
 
 async function boot(opts = {}) {
@@ -60,11 +60,11 @@ describe('ack:channels after a drop', () => {
     const sw = await boot()
     const first = await sw.connect()
     await join(sw, 'twitch', 'owner')
-    await join(sw, 'kick', 'xqc')
+    await join(sw, 'kick', 'zq7')
     await sw.advance(1_000)
     first.receive(origin('twitch/owner', 4, 'a'))
     first.receive(origin('twitch/owner', 5, 'b'))
-    first.receive(origin('kick/xqc', 9, 'c'))
+    first.receive(origin('kick/zq7', 9, 'c'))
     expect(acks(first)).toEqual([]) // the first connect asks for nothing
     const second = await dropAndReturn(sw)
     expect(second).not.toBe(first)
@@ -72,7 +72,7 @@ describe('ack:channels after a drop', () => {
     expect(ack.channels).toEqual(
       expect.arrayContaining([
         { channel: 'twitch/owner', lastSeq: 5 },
-        { channel: 'kick/xqc', lastSeq: 9 },
+        { channel: 'kick/zq7', lastSeq: 9 },
       ]),
     )
     expect(acks(second)).toHaveLength(1) // one frame, not one per room
@@ -113,9 +113,9 @@ describe('ack:channels after a drop', () => {
     await sw.advance(1_000)
     first.receive(origin('twitch/owner', 2, 'a'))
     const second = await dropAndReturn(sw)
-    await join(sw, 'kick', 'xqc')
+    await join(sw, 'kick', 'zq7')
     await sw.advance(1_000)
-    second.receive(origin('kick/xqc', 1, 'k'))
+    second.receive(origin('kick/zq7', 1, 'k'))
     expect(await drawn(sw)).toEqual(['a', 'k'])
     expect(acks(second)[0].channels).toEqual([{ channel: 'twitch/owner', lastSeq: 2 }])
   })
@@ -124,11 +124,11 @@ describe('ack:channels after a drop', () => {
     const sw = await boot()
     const first = await sw.connect()
     await join(sw, 'twitch', 'owner')
-    await join(sw, 'kick', 'xqc')
+    await join(sw, 'kick', 'zq7')
     await sw.advance(1_000)
     first.receive(origin('twitch/owner', 2, 'a'))
-    first.receive(origin('kick/xqc', 7, 'k'))
-    await sw.send({ type: 'ws_send', data: { type: 'channel:leave', platform: 'kick', channel: 'xqc' } }, tab)
+    first.receive(origin('kick/zq7', 7, 'k'))
+    await sw.send({ type: 'ws_send', data: { type: 'channel:leave', platform: 'kick', channel: 'zq7' } }, tab)
     await sw.advance(1_000)
     const second = await dropAndReturn(sw)
     expect(acks(second)[0].channels).toEqual([{ channel: 'twitch/owner', lastSeq: 2 }])

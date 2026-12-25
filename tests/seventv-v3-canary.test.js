@@ -549,12 +549,12 @@ describe('a twitch channel with no 7TV', () => {
   test('404 is an empty set, from one request', async () => {
     asked.length = 0
     const { fetch7TVChannelEmotes } = world(mk(), { fetchWithTimeout: fetcher(404) })
-    expect(await fetch7TVChannelEmotes('hasanabi', null, 'twitch')).toEqual([])
+    expect(await fetch7TVChannelEmotes('strm_h_7', null, 'twitch')).toEqual([])
     expect(asked).toEqual(['https://7tv.io/v3/users/twitch/1'])
   })
 
   test('a 5xx is still transient', async () => {
     const { fetch7TVChannelEmotes } = world(mk(), { fetchWithTimeout: fetcher(502) })
-    expect(await fetch7TVChannelEmotes('hasanabi', null, 'twitch')).toBe(null)
+    expect(await fetch7TVChannelEmotes('strm_h_7', null, 'twitch')).toBe(null)
   })
 })

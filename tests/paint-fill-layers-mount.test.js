@@ -262,7 +262,7 @@ describe('the fill block reaches a real name (extension runtime)', () => {
     const host = document.createElement('span')
     const box = document.createElement('span')
     box.className = NAME_BOX_CLASS
-    box.textContent = 'mellen'
+    box.textContent = 'devown'
     host.appendChild(box)
 
     const plan = compositedFillPlan(FILL_SPEC)
@@ -278,7 +278,7 @@ describe('the fill block reaches a real name (extension runtime)', () => {
     expect(layers[0].classList.contains(`${FILL_LAYER_CLASS}0`)).toBe(true)
     expect(layers[0].getAttribute('aria-hidden')).toBe('true')
     // The text node stays exactly what it was — copy/find-in-page rely on it.
-    expect(box.textContent).toBe('mellen')
+    expect(box.textContent).toBe('devown')
     expect(box.style.getPropertyValue('--nw')).toBeTruthy()
   })
 
@@ -291,7 +291,7 @@ describe('the fill block reaches a real name (extension runtime)', () => {
     const host = document.createElement('span')
     const box = document.createElement('span')
     box.className = NAME_BOX_CLASS
-    box.textContent = 'ennortix'
+    box.textContent = 'chat_i_1'
     host.appendChild(box)
     _applyHsGlyphMasksForTests(host, plan)
     expect(box.classList.contains(MASKED_CLASS)).toBe(true)
@@ -309,7 +309,7 @@ describe('the fill block reaches a real name (extension runtime)', () => {
     const host = document.createElement('span')
     const box = document.createElement('span')
     box.className = NAME_BOX_CLASS
-    box.textContent = 'mellen'
+    box.textContent = 'devown'
     host.appendChild(box)
     _applyHsGlyphMasksForTests(host, compositedFillPlan(FILL_SPEC))
     expect(box.classList.contains(MASKED_CLASS)).toBe(true)
@@ -317,6 +317,6 @@ describe('the fill block reaches a real name (extension runtime)', () => {
     unmountFillLayers(box, MASKED_CLASS)
     expect(box.classList.contains(MASKED_CLASS)).toBe(false)
     expect(box.querySelector(`i.${FILL_LAYER_CLASS}`)).toBeNull()
-    expect(box.textContent).toBe('mellen')
+    expect(box.textContent).toBe('devown')
   })
 })

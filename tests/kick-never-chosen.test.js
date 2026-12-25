@@ -24,7 +24,7 @@ function load({ twitchToken = true } = {}) {
   return { m, emitted }
 }
 
-const tab = (sendTargets) => ({ id: 'a', twitch: 'nl_kripp', kick: 'nl_kripp', sendTargets })
+const tab = (sendTargets) => ({ id: 'a', twitch: 'nl_vorbo', kick: 'nl_vorbo', sendTargets })
 const pick = (m, ch, live) => {
   const r = m.resolveSendTargets(ch.sendTargets, { twitch: true, kick: true }, { skip: m.legsSkipFor(ch), live })
   return Object.keys(r).filter((k) => r[k])

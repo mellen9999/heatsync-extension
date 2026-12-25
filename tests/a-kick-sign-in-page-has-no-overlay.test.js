@@ -21,13 +21,13 @@ describe('isKickChannelRoute', () => {
   })
 
   test('channel and popout routes mount', () => {
-    for (const p of ['/xqc', '/xqc/', '/Some_Streamer-1', '/popout/xqc/chat']) {
+    for (const p of ['/zq7', '/zq7/', '/Some_Streamer-1', '/popout/zq7/chat']) {
       expect(isKickChannelRoute(p)).toBe(true)
     }
   })
 
   test('urls kick answers 404 (embed, chatroom) are not chat surfaces', () => {
-    for (const p of ['/xqc/chatroom', '/embed/xqc/chat']) expect(isKickChannelRoute(p)).toBe(false)
+    for (const p of ['/zq7/chatroom', '/embed/zq7/chat']) expect(isKickChannelRoute(p)).toBe(false)
   })
 
   test('other non-channel routes never mount', () => {
@@ -35,7 +35,7 @@ describe('isKickChannelRoute', () => {
       expect(isKickChannelRoute(p)).toBe(false)
     }
     // nested channel sub-pages and reserved popout slugs are not chat surfaces
-    expect(isKickChannelRoute('/xqc/videos/123')).toBe(false)
+    expect(isKickChannelRoute('/zq7/videos/123')).toBe(false)
     expect(isKickChannelRoute('/popout/oauth/chat')).toBe(false)
   })
 })

@@ -162,7 +162,7 @@ describe('no sub-strip on channel tabs, /status is the hub', () => {
     expect(api.mcShowsRow('feed')).toBe(false)
     expect(api.mcShowsRow('discover')).toBe(false)
     expect(api.mcShowsRow('live')).toBe(false)
-    expect(api.mcShowsRow('xqc')).toBe(false)
+    expect(api.mcShowsRow('zq7')).toBe(false)
   })
 
   test('renderSubRow hides the row when the tab does not show it', () => {

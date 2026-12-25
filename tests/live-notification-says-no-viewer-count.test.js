@@ -8,13 +8,13 @@ afterEach(disposeAll)
 test('the live notification carries the name and the platform, and no viewer count', async () => {
   const sw = await bootSw()
   await sw.eval(
-    `fireLiveNotificationFromStream({ displayName: 'Wollip', viewerCount: 21, profileImageUrl: '' }, 'wollip', 'twitch')`,
+    `fireLiveNotificationFromStream({ displayName: 'Chat_a', viewerCount: 21, profileImageUrl: '' }, 'chat_a', 'twitch')`,
   )
   await sw.settle()
   const made = sw.notifications()
   expect(made).toHaveLength(1)
   const { opts } = made[0]
-  expect(opts.title).toContain('Wollip')
+  expect(opts.title).toContain('Chat_a')
   expect(opts.message).toBe('Twitch')
   expect(JSON.stringify(opts)).not.toMatch(/21|viewer/i)
 })

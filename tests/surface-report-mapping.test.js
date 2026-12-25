@@ -47,7 +47,7 @@ describe('_reportSurfaceOpen', () => {
   test('a channel tab reads as multichat', () => {
     const { report, sent } = makeReporter()
     report('live')
-    report('twitch:kripp')
+    report('twitch:vorbo')
     expect(sent.map((m) => m.surface)).toEqual(['multichat', 'multichat'])
   })
 
@@ -62,7 +62,7 @@ describe('_reportSurfaceOpen', () => {
 
   test('only ever sends names the server allowlist accepts', () => {
     const { report, sent } = makeReporter()
-    for (const id of ['feed', 'whispers', 'mentions', 'live', 'kick:xqc', 'settings']) report(id)
+    for (const id of ['feed', 'whispers', 'mentions', 'live', 'kick:zq7', 'settings']) report(id)
     const allowed = new Set(['multichat', 'feed', 'dm', 'mentions'])
     expect(sent.every((m) => allowed.has(m.surface))).toBe(true)
   })

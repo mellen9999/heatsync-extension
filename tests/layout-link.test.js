@@ -6,19 +6,19 @@ const t = (o) => ({ twitch: '', kick: '', youtube: '', ...o })
 
 describe('mcLayoutParse', () => {
   test('tabs, simulcast groups, platforms', () => {
-    expect(mcLayoutParse('t:xqc,k:xqc+t:asmongold+k:trainwreckstv')).toEqual([
-      t({ twitch: 'xqc', kick: 'xqc' }),
-      t({ twitch: 'asmongold' }),
-      t({ kick: 'trainwreckstv' }),
+    expect(mcLayoutParse('t:zq7,k:zq7+t:strm_kk_6+k:streamer_t_17')).toEqual([
+      t({ twitch: 'zq7', kick: 'zq7' }),
+      t({ twitch: 'strm_kk_6' }),
+      t({ kick: 'streamer_t_17' }),
     ])
   })
   test('accepts full link, path, query and hash', () => {
-    expect(mcLayoutParse('https://heatsync.org/m/t:xqc?x=1#a')).toEqual([t({ twitch: 'xqc' })])
-    expect(mcLayoutParse('/m/t:xqc')).toEqual([t({ twitch: 'xqc' })])
+    expect(mcLayoutParse('https://heatsync.org/m/t:zq7?x=1#a')).toEqual([t({ twitch: 'zq7' })])
+    expect(mcLayoutParse('/m/t:zq7')).toEqual([t({ twitch: 'zq7' })])
   })
   test('lowercases names, keeps UC id case, strips @', () => {
-    expect(mcLayoutParse(`T:XQC,y:@LofiGirl+y:${UC}`)).toEqual([
-      t({ twitch: 'xqc', youtube: 'lofigirl' }),
+    expect(mcLayoutParse(`T:ZQ7,y:@Strm_yt8+y:${UC}`)).toEqual([
+      t({ twitch: 'zq7', youtube: 'strm_yt8' }),
       t({ youtube: UC }),
     ])
   })
@@ -46,13 +46,13 @@ describe('mcLayoutBuild', () => {
   const yt = (h) => `https://www.youtube.com/@${h}/live`
   test('round trip', () => {
     const chans = [
-      { twitch: 'xqc', kick: 'xqc', youtube: '' },
-      { twitch: 'a', kick: '', youtube: yt('lofigirl') },
+      { twitch: 'zq7', kick: 'zq7', youtube: '' },
+      { twitch: 'a', kick: '', youtube: yt('strm_yt8') },
       { twitch: '', kick: '', youtube: mcLayoutYtUrl(UC) },
     ]
     const layout = mcLayoutBuild(chans)
-    expect(layout).toBe(`t:xqc,k:xqc+t:a,y:lofigirl+y:${UC}`)
-    expect(mcLayoutParse(layout).map((x) => x.twitch || x.kick || x.youtube)).toEqual(['xqc', 'a', UC])
+    expect(layout).toBe(`t:zq7,k:zq7+t:a,y:strm_yt8+y:${UC}`)
+    expect(mcLayoutParse(layout).map((x) => x.twitch || x.kick || x.youtube)).toEqual(['zq7', 'a', UC])
   })
   test('invalid legs and empty tabs skipped', () => {
     expect(mcLayoutBuild([{ twitch: 'Bad Name' }, { twitch: 'ok' }, {}, null])).toBe('t:ok')
@@ -71,6 +71,6 @@ describe('mcLayoutBuild', () => {
     expect(mcLayoutParse(out).length).toBeGreaterThan(0)
   })
   test('link has base', () => {
-    expect(mcLayoutLink([{ twitch: 'xqc' }])).toBe('https://heatsync.org/m/t:xqc')
+    expect(mcLayoutLink([{ twitch: 'zq7' }])).toBe('https://heatsync.org/m/t:zq7')
   })
 })

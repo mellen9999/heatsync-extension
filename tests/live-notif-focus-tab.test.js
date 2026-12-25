@@ -35,9 +35,9 @@ describe('went-live click → their tab', () => {
   test('focuses the tab already on that channel, case-insensitive', async () => {
     const m = load([
       { id: 1, windowId: 9, url: 'https://www.twitch.tv/other' },
-      { id: 2, windowId: 7, url: 'https://www.twitch.tv/Shroud?ref=x' },
+      { id: 2, windowId: 7, url: 'https://www.twitch.tv/Strm_4?ref=x' },
     ])
-    await m.focusOrOpenTab(m.channelPageUrl('twitch', 'shroud'))
+    await m.focusOrOpenTab(m.channelPageUrl('twitch', 'strm_4'))
     expect(m.calls).toEqual([
       ['update', 2, { active: true }],
       ['window', 7, { focused: true }],
@@ -45,20 +45,20 @@ describe('went-live click → their tab', () => {
   })
 
   test('a popout chat tab counts as their chat', async () => {
-    const m = load([{ id: 3, windowId: 1, url: 'https://www.twitch.tv/popout/shroud/chat?popout=' }])
-    await m.focusOrOpenTab(m.channelPageUrl('twitch', 'shroud'))
+    const m = load([{ id: 3, windowId: 1, url: 'https://www.twitch.tv/popout/strm_4/chat?popout=' }])
+    await m.focusOrOpenTab(m.channelPageUrl('twitch', 'strm_4'))
     expect(m.calls[0]).toEqual(['update', 3, { active: true }])
   })
 
   test('opens a new tab when none is on that channel', async () => {
-    const m = load([{ id: 1, windowId: 1, url: 'https://kick.com/shroud' }])
-    await m.focusOrOpenTab(m.channelPageUrl('twitch', 'shroud'))
-    expect(m.calls).toEqual([['create', 'https://www.twitch.tv/shroud']])
+    const m = load([{ id: 1, windowId: 1, url: 'https://kick.com/strm_4' }])
+    await m.focusOrOpenTab(m.channelPageUrl('twitch', 'strm_4'))
+    expect(m.calls).toEqual([['create', 'https://www.twitch.tv/strm_4']])
   })
 
   test('kick + youtube keys', () => {
     const m = load([])
-    expect(m.channelPageKey('https://kick.com/XQC/videos')).toBe('kick.com/xqc')
+    expect(m.channelPageKey('https://kick.com/ZQ7/videos')).toBe('kick.com/zq7')
     expect(m.channelPageKey('https://www.youtube.com/@Handle/live')).toBe('youtube.com/@handle')
     expect(m.channelPageKey(m.channelPageUrl('youtube', 'UCabc'))).toBe('youtube.com/ucabc')
   })

@@ -55,7 +55,7 @@ describe('applier', () => {
 test('worker forwards the frame; the panel routes it', async () => {
   const sw = await bootSw({
     cookies: [{ name: 'auth', value: 'tok-1', domain: 'heatsync.org' }],
-    tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }],
+    tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }],
     sockets: 'open',
   })
   const data = { platform: 'twitch', username: 'bob', ids: ['a'] }

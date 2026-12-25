@@ -135,7 +135,7 @@ afterAll(() => {
 const T0 = 1_700_000_000_000
 const line = (platform, over = {}) => ({
   platform,
-  user: 'mellen',
+  user: 'devown',
   channel: 'somechan',
   text: 'hey @chatterX look',
   time: T0,

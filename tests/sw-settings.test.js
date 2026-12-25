@@ -8,7 +8,7 @@ import { bootSw, disposeAll, tabSender } from './harness/sw.js'
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok-1', domain: 'heatsync.org' }
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const tab = tabSender(7, TAB_URL)
 
 const boot = (opts = {}) => bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: TAB_URL }], sockets: 'open', ...opts })

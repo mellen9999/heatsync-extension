@@ -117,9 +117,9 @@ describe('bare-word mentions — only names we actually heard speak', () => {
   })
 
   test('a real chatter still highlights bare', () => {
-    const { fn } = makeHighlighter({ colors: [['kripp', '#ff8700']], spoke: ['kripp'] })
-    const out = fn('kripp is cracked', 'twitch')
-    expect(anchorsFor(out, 'kripp')).toHaveLength(1)
+    const { fn } = makeHighlighter({ colors: [['vorbo', '#ff8700']], spoke: ['vorbo'] })
+    const out = fn('vorbo is cracked', 'twitch')
+    expect(anchorsFor(out, 'vorbo')).toHaveLength(1)
     expect(out).toContain('color:#ff8700')
   })
 
@@ -159,11 +159,11 @@ describe('bare-word mentions — everyday words are never a mention', () => {
     expect(anchorsFor(out, 'you')).toHaveLength(0)
   })
 
-  test('a name with a possessive or a quote after it is still the person (the html is escaped by now: wollip&#x27;s)', () => {
-    const { fn } = makeHighlighter({ colors: ['wollip'], spoke: ['wollip'] })
-    expect(anchorsFor(fn('wollip&#x27;s plan is bad', 'twitch'), 'wollip')).toHaveLength(1)
-    expect(anchorsFor(fn('&quot;wollip&quot; said so', 'twitch'), 'wollip')).toHaveLength(1)
-    expect(anchorsFor(fn('hey @wollip&#x27;s', 'twitch'), 'wollip')).toHaveLength(1)
+  test('a name with a possessive or a quote after it is still the person (the html is escaped by now: chat_a&#x27;s)', () => {
+    const { fn } = makeHighlighter({ colors: ['chat_a'], spoke: ['chat_a'] })
+    expect(anchorsFor(fn('chat_a&#x27;s plan is bad', 'twitch'), 'chat_a')).toHaveLength(1)
+    expect(anchorsFor(fn('&quot;chat_a&quot; said so', 'twitch'), 'chat_a')).toHaveLength(1)
+    expect(anchorsFor(fn('hey @chat_a&#x27;s', 'twitch'), 'chat_a')).toHaveLength(1)
   })
 
   test('the stopword list is lowercase-only — it is matched against a lowercased name', () => {
@@ -173,12 +173,12 @@ describe('bare-word mentions — everyday words are never a mention', () => {
 })
 
 describe('a tag that drops the underscores is still the person', () => {
-  test('@sleepyshaman draws as sleepyshaman___ in his color', () => {
-    const { fn } = makeHighlighter({ colors: [['sleepyshaman___', '#f54e00']], spoke: ['sleepyshaman___'] })
-    const out = fn('hi @SleepyShaman', 'twitch')
-    expect(anchorsFor(out, 'sleepyshaman___')).toHaveLength(1)
+  test('@chatter_k_12 draws as chatter_k_12___ in his color', () => {
+    const { fn } = makeHighlighter({ colors: [['chatter_k_12___', '#f54e00']], spoke: ['chatter_k_12___'] })
+    const out = fn('hi @Chatter_k_12', 'twitch')
+    expect(anchorsFor(out, 'chatter_k_12___')).toHaveLength(1)
     expect(out).toContain('color:#f54e00')
-    expect(out).toContain('>@SleepyShaman<')
+    expect(out).toContain('>@Chatter_k_12<')
   })
 
   test('a tag two chatters could mean stays as typed', () => {

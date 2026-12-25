@@ -72,7 +72,7 @@ const mark = (name, e) => /data-mark="([^"]*)"/.exec(emoteImgHtml([name, e]))?.[
 // the rows the server lists (GET /api/user/emotes): subscriptions carry `subscription`, an own
 // inventory row (saved from anyone) does not. as the overlay files them, by source
 const rows = [
-  { name: 'krippPride', url: tw('111', '3.0'), subscription: true },
+  { name: 'vorboPride', url: tw('111', '3.0'), subscription: true },
   { name: 'savedSub', url: tw('222'), subscription: false },
   { name: 'Sameword', url: tw('333'), subscription: true },
   { name: 'Sameword', url: tw('333', '1.0'), subscription: false },
@@ -89,7 +89,7 @@ describe('an inventory row is twitch when the viewer may use that twitch emote',
     expect(sourceOf(rows[1])).toBe('heatsync')
   })
   test('a saved copy at another size under the entitled word is that emote too (picture id, not size)', () => {
-    expect(sourceOf({ name: 'krippPride', url: tw('111', '1.0') })).toBe('twitch')
+    expect(sourceOf({ name: 'vorboPride', url: tw('111', '1.0') })).toBe('twitch')
   })
   test('the entitled picture under another word is theirs: twitch would draw only the bare word', () => {
     expect(sourceOf(rows[4])).toBe('heatsync')
@@ -105,12 +105,12 @@ describe('the tile mark in a twitch room', () => {
   }
   test('an entitled sub emote in the inventory is T', () => {
     rig.legs = { twitch: 'chan' }
-    expect(m('krippPride', tw('111', '3.0'))).toBe('T')
+    expect(m('vorboPride', tw('111', '3.0'))).toBe('T')
   })
   test('the same picture as a favorite or recent (another size, a variant tile) is T', () => {
     rig.legs = { twitch: 'chan' }
-    expect(m('krippPride', tw('111', '1.0'), { variant: 'twitch:111' })).toBe('T')
-    expect(m('krippPride', tw('111', '2.0'), { source: 'twitch', state: 'channel' })).toBe('T')
+    expect(m('vorboPride', tw('111', '1.0'), { variant: 'twitch:111' })).toBe('T')
+    expect(m('vorboPride', tw('111', '2.0'), { source: 'twitch', state: 'channel' })).toBe('T')
   })
   test('a twitch picture the viewer is not entitled to stays H', () => {
     rig.legs = { twitch: 'chan' }
@@ -122,12 +122,12 @@ describe('the tile mark in a kick-only room', () => {
   test('an entitled twitch emote is not T there (a pick ships as your picture: H)', () => {
     rig.legs = { kick: 'ks' }
     file(rows[0])
-    expect(mark(...tile('krippPride', tw('111', '3.0')))).not.toBe('T')
-    expect(mark(...tile('krippPride', tw('111', '3.0')))).toBe('H')
+    expect(mark(...tile('vorboPride', tw('111', '3.0')))).not.toBe('T')
+    expect(mark(...tile('vorboPride', tw('111', '3.0')))).toBe('H')
   })
   test('on the twitch leg of a merged tab it is T again', () => {
     rig.legs = { twitch: 'chan', kick: 'ks' }
-    expect(mark(...tile('krippPride', tw('111', '3.0')))).toBe('T')
+    expect(mark(...tile('vorboPride', tw('111', '3.0')))).toBe('T')
   })
 })
 
@@ -140,9 +140,9 @@ describe('sending an entitled twitch emote', () => {
       caches: { chan: new Map() },
       picks: null,
     })
-    const sent = globalThis.hsEmoteLaw.sendLine('hi krippPride', ctx)
+    const sent = globalThis.hsEmoteLaw.sendLine('hi vorboPride', ctx)
     expect(sent.refs).toEqual({})
-    expect(sent.wire.twitch).toBe('hi krippPride')
+    expect(sent.wire.twitch).toBe('hi vorboPride')
   })
 })
 
@@ -177,8 +177,8 @@ describe('one name, one picture, one tile in a room', () => {
     rig.legs = { twitch: 'chan' }
     setRoom([])
     file(rows[0])
-    expect(lawTileHidden('krippPride', own(stv('LOOK')))).toBe(true)
-    expect(lawTileHidden('krippPride', { url: tw('111', '3.0'), source: 'twitch' })).toBe(false)
+    expect(lawTileHidden('vorboPride', own(stv('LOOK')))).toBe(true)
+    expect(lawTileHidden('vorboPride', { url: tw('111', '3.0'), source: 'twitch' })).toBe(false)
   })
   test('a room with no legs (nothing sent anywhere) hides nothing', () => {
     rig.legs = {}

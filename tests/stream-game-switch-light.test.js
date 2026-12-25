@@ -61,10 +61,10 @@ describe('twitch leg', () => {
 })
 
 describe('kick leg', () => {
-  const k = (o) => upd({ platform: 'kick', channel: 'drdisrespect', ...o })
+  const k = (o) => upd({ platform: 'kick', channel: 'streamer_d_3', ...o })
   test('a go-live carries no game; the first category that follows only fills it in', () => {
     const { noteStreamGame } = fresh()
-    noteStreamGame({ eventType: 'stream:online', platform: 'kick', channel: 'drdisrespect', game: '' })
+    noteStreamGame({ eventType: 'stream:online', platform: 'kick', channel: 'streamer_d_3', game: '' })
     expect(noteStreamGame(k({ game: 'Just Chatting' }))).toBe('first')
   })
   test('the same category twice, and a title-only edit: no switch', () => {
@@ -86,7 +86,7 @@ describe('kick leg', () => {
 })
 
 describe('youtube leg', () => {
-  const y = (o) => upd({ platform: 'youtube', channel: 'drdisrespect', game: '', ...o })
+  const y = (o) => upd({ platform: 'youtube', channel: 'streamer_d_3', game: '', ...o })
   test('youtube has no category: a title edit never switches', () => {
     const { noteStreamGame } = fresh()
     expect(noteStreamGame(y({ title: 'a' }))).toBe('same')

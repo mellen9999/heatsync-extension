@@ -55,7 +55,7 @@ describe('panel joins never take the tab from its page', () => {
   test('a saved youtube channel loads its set without booking the tab', () => {
     for (const host of ['twitch', 'kick', 'yt']) {
       const { fn, joins } = ytSubscribeOn(host)
-      fn('yt-lofi', 'https://www.youtube.com/@LofiGirl/live', 'yt-lofi')
+      fn('yt-lofi', 'https://www.youtube.com/@Strm_yt8/live', 'yt-lofi')
       expect(joins()).toEqual([expect.objectContaining({ platform: 'youtube', channel: 'yt-lofi', book: false })])
     }
   })

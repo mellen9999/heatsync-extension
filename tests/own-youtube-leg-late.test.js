@@ -2,7 +2,7 @@
  * Your own youtube leg folds by its stamp however late youtube's echo comes back.
  *
  * 11-29: a send to a merged twitch + youtube tab drew twice, both [H]: the twitch echo with the owner's
- * badges, youtube's echo (`@mellenpvp`, the youtube name) bare. youtube's chat reaches the pane by poll,
+ * badges, youtube's echo (`@devownpvp`, the youtube name) bare. youtube's chat reaches the pane by poll,
  * 5-25s after the send; the own-echo witness asked for the send's id only inside the 10s dedup window,
  * so a late echo got no id, was never stamped and stayed a second row. The witness now matches the echo
  * on its own time (nearest send of those words within a minute), notes the stamp at once, and the youtube
@@ -90,7 +90,7 @@ const row = (platform, user, text, at, extra) => ({
   text,
   time: at,
   id: `y${++n}`,
-  channel: 'nl_kripp',
+  channel: 'nl_vorbo',
   ...extra,
 })
 const users = (rows) => lib.foldSimulcastLegs(rows, []).map((m) => m.user)
@@ -102,7 +102,7 @@ const witness = (d, m) => {
 }
 
 beforeEach(() => {
-  SELF = { twitch: ['mellen'], kick: [], youtube: [] }
+  SELF = { twitch: ['devown'], kick: [], youtube: [] }
   posted = []
 })
 
@@ -112,31 +112,31 @@ test("the social handler asks for the id on the echo's own time", () => {
 
 describe('a youtube echo that comes back late', () => {
   test('18s after the send, youtube name learned: stamped, one row', () => {
-    SELF.youtube = ['mellenpvp']
+    SELF.youtube = ['devownpvp']
     const d = mk(globalThis)
     d.trackSentMessage('ya just hit 40', 'twitch', 'syn-1', 2, false, 's-y1', undefined, ['twitch', 'youtube'])
     const entryTime = Date.now()
-    const t = row('twitch', 'mellen', 'ya just hit 40', entryTime + 200)
+    const t = row('twitch', 'devown', 'ya just hit 40', entryTime + 200)
     origins.hsOriginNote('twitch', t.id, 's-y1')
-    const y = row('youtube', '@mellenpvp', 'ya just hit 40', entryTime + 18_000, { originKey: 'nl_kripp' })
+    const y = row('youtube', '@devownpvp', 'ya just hit 40', entryTime + 18_000, { originKey: 'nl_vorbo' })
     witness(d, y)
-    expect(users([t, y])).toEqual(['mellen'])
+    expect(users([t, y])).toEqual(['devown'])
     expect(posted.map((b) => [b.platform, b.send_id])).toEqual([['youtube', 's-y1']])
   })
   test('a tab with no origins key still folds locally (a watch?v= url has none)', () => {
-    SELF.youtube = ['mellenpvp']
+    SELF.youtube = ['devownpvp']
     const d = mk(globalThis)
     d.trackSentMessage('no key', 'twitch', 'syn-2', 2, false, 's-y2', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'no key', at + 100)
+    const t = row('twitch', 'devown', 'no key', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y2')
-    const y = row('youtube', '@mellenpvp', 'no key', at + 12_000)
+    const y = row('youtube', '@devownpvp', 'no key', at + 12_000)
     witness(d, y)
-    expect(users([t, y])).toEqual(['mellen'])
+    expect(users([t, y])).toEqual(['devown'])
     expect(posted).toEqual([])
   })
   test('two identical sends a half minute apart: each echo takes the nearest send', () => {
-    SELF.youtube = ['mellenpvp']
+    SELF.youtube = ['devownpvp']
     const d = mk(globalThis)
     const at = Date.now()
     d.trackSentMessage('gm', 'twitch', 'syn-3', 2, false, 's-y3', undefined, ['twitch', 'youtube'])
@@ -144,7 +144,7 @@ describe('a youtube echo that comes back late', () => {
     expect(e1).toBe('s-y3')
   })
   test('a line of the same words long after any send gets no id', () => {
-    SELF.youtube = ['mellenpvp']
+    SELF.youtube = ['devownpvp']
     const d = mk(globalThis)
     d.trackSentMessage('old words', 'twitch', 'syn-4', 2, false, 's-y4', undefined, ['twitch', 'youtube'])
     expect(d.peekSentId('old words', Date.now() + 5 * 60_000, undefined, Date.now() + 5 * 60_000)).toBe('')
@@ -153,20 +153,20 @@ describe('a youtube echo that comes back late', () => {
     const d = mk(globalThis)
     d.trackSentMessage('who am i', 'twitch', 'syn-5', 2, false, 's-y5', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'who am i', at + 100)
+    const t = row('twitch', 'devown', 'who am i', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y5')
-    const y = row('youtube', '@mellenpvp', 'who am i', at + 9000, { originKey: 'nl_kripp' })
+    const y = row('youtube', '@devownpvp', 'who am i', at + 9000, { originKey: 'nl_vorbo' })
     witness(d, y)
     expect(users([t, y])).toHaveLength(2)
   })
   test('a stranger with the same words and no stamp stays visible', () => {
-    SELF.youtube = ['mellenpvp']
+    SELF.youtube = ['devownpvp']
     const d = mk(globalThis)
     d.trackSentMessage('lol', 'twitch', 'syn-6', 2, false, 's-y6', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'lol', at + 100)
+    const t = row('twitch', 'devown', 'lol', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y6')
-    const stranger = row('youtube', '@somebody', 'lol', at + 9000, { originKey: 'nl_kripp' })
+    const stranger = row('youtube', '@somebody', 'lol', at + 9000, { originKey: 'nl_vorbo' })
     witness(d, stranger)
     expect(users([t, stranger])).toHaveLength(2)
   })
@@ -175,19 +175,19 @@ describe('a youtube echo that comes back late', () => {
   // line under youtube's real id (40-char "Ch..."). The placeholder took the send's claim, so the real
   // echo got no id and drew as a second bare [H] row beside the twitch one.
   test('a placeholder id then the real id: the real echo takes the send too, one row', () => {
-    SELF.youtube = ['mellenpvp']
+    SELF.youtube = ['devownpvp']
     const d = mk(globalThis)
     d.trackSentMessage('lets get it', 'twitch', 'syn-7', 2, false, 's-y7', undefined, ['twitch', 'youtube'])
     const at = Date.now()
-    const t = row('twitch', 'mellen', 'lets get it', at + 100)
+    const t = row('twitch', 'devown', 'lets get it', at + 100)
     origins.hsOriginNote('twitch', t.id, 's-y7')
-    const mkY = (id, ms) => row('youtube', '@mellenpvp', 'lets get it', at + ms, { id, originKey: 'nl_kripp' })
+    const mkY = (id, ms) => row('youtube', '@devownpvp', 'lets get it', at + ms, { id, originKey: 'nl_vorbo' })
     const early = mkY('pending_local_echo_id_27ch', 50)
     const real = mkY(`ChwKGkNOe${'a'.repeat(31)}`, 5000)
     for (const y of [early, real]) {
       const sid = d.peekSentId(y.text, y.time, y.id, y.time)
       origins.hsWitnessOwnEcho('youtube', y.originKey, y.id, sid)
     }
-    expect(users([t, early, real])).toEqual(['mellen'])
+    expect(users([t, early, real])).toEqual(['devown'])
   })
 })

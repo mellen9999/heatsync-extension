@@ -84,12 +84,12 @@ describe('youtube asks leave at the server pace', () => {
   test('one leg has one ask waiting, and the newest url wins', () => {
     const { w, pacer } = rig()
     for (let i = 0; i < 4; i++) pacer.ask('https://www.youtube.com/@x/live', `busy${i}`)
-    pacer.ask('https://www.youtube.com/@kripparrian/live', 'kripp')
-    pacer.ask('https://www.youtube.com/@kripparrian/live', 'kripp')
-    pacer.ask('https://www.youtube.com/watch?v=abc', 'kripp')
+    pacer.ask('https://www.youtube.com/@vorboarrian/live', 'vorbo')
+    pacer.ask('https://www.youtube.com/@vorboarrian/live', 'vorbo')
+    pacer.ask('https://www.youtube.com/watch?v=abc', 'vorbo')
     w.run(13000)
-    expect(w.sent.filter((s) => s.channelId === 'kripp')).toEqual([
-      { url: 'https://www.youtube.com/watch?v=abc', channelId: 'kripp', at: 13000 },
+    expect(w.sent.filter((s) => s.channelId === 'vorbo')).toEqual([
+      { url: 'https://www.youtube.com/watch?v=abc', channelId: 'vorbo', at: 13000 },
     ])
   })
 

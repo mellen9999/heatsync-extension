@@ -16,7 +16,7 @@ afterEach(disposeAll)
 const TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6InUxIn0.c2lnbmF0dXJlMQ'
 const TOKEN_2 = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6InUyIn0.c2lnbmF0dXJlMg'
 const AUTH = { name: 'auth', value: TOKEN, domain: 'heatsync.org' }
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const twitchTab = tabSender(7, TAB_URL)
 
 const hsSockets = (sw) => sw.sockets.filter((s) => s.url.startsWith('wss://heatsync.org/ws'))
@@ -85,14 +85,14 @@ describe('connect', () => {
   test('a reconnect rejoins every room the tabs are in', async () => {
     const sw = await boot()
     const first = await sw.connect()
-    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, twitchTab)
+    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, twitchTab)
     await sw.advance(200)
     expect(sent(first, 'channel:join')).toHaveLength(1)
 
     const second = await expectRetryAfter(sw, () => first.drop(1006), 1000)
     second.open()
     await sw.advance(500)
-    expect(sent(second, 'channel:join')).toEqual([{ type: 'channel:join', platform: 'twitch', channel: 'kripp' }])
+    expect(sent(second, 'channel:join')).toEqual([{ type: 'channel:join', platform: 'twitch', channel: 'vorbo' }])
   })
 })
 

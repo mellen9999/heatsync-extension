@@ -91,7 +91,7 @@ describe('worker', () => {
   test('follows:changed tells the tabs, and profile:color still does', async () => {
     const sw = await bootSw({
       cookies: [{ name: 'auth', value: 'tok-1', domain: 'heatsync.org' }],
-      tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }],
+      tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }],
       sockets: 'open',
     })
     sw.socket().receive({ type: 'follows:changed' })
@@ -106,7 +106,7 @@ describe('profile:updated', () => {
   test('the worker forwards it as profile_updated; junk is dropped', async () => {
     const sw = await bootSw({
       cookies: [{ name: 'auth', value: 'tok-1', domain: 'heatsync.org' }],
-      tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }],
+      tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }],
       sockets: 'open',
     })
     sw.socket().receive({ type: 'profile:updated', userId: 'u1' })
@@ -174,10 +174,10 @@ return { pcAuthorSync, set: (o) => { activeProfileCard = o } }`,
   test('the worker joins/leaves the room beside the thread and re-joins on reconnect', async () => {
     const sw = await bootSw({
       cookies: [{ name: 'auth', value: 'tok-1', domain: 'heatsync.org' }],
-      tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }],
+      tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }],
       sockets: 'open',
     })
-    const tab = tabSender(7, 'https://www.twitch.tv/kripp')
+    const tab = tabSender(7, 'https://www.twitch.tv/vorbo')
     const ws = sw.socket()
     const rooms = () => ws.frames.filter((f) => f.type.startsWith('feed:') && f.feed !== 'new')
     await sw.send({ type: 'feed_thread', room: 'thread:abc' }, tab)

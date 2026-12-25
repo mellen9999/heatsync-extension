@@ -84,14 +84,14 @@ const subscribedSets = (sock) =>
 
 describe('7TV socket revival', () => {
   test('a first open subscribes the set (control)', () => {
-    const t = load([['twitch/mellen9999', SET]])
+    const t = load([['twitch/devown9999', SET]])
     t.subscribe7TVEmoteSet(SET)
     FakeSocket.all[0].open()
     expect(subscribedSets(FakeSocket.all[0])).toEqual([SET])
   })
 
   test('a socket the watchdog revives (bare ensure) carries every known set', () => {
-    const t = load([['twitch/mellen9999', SET]])
+    const t = load([['twitch/devown9999', SET]])
     t.subscribe7TVEmoteSet(SET)
     FakeSocket.all[0].open()
     FakeSocket.all[0].close() // dropped; the in-flight backoff timer died with the worker
@@ -101,7 +101,7 @@ describe('7TV socket revival', () => {
   })
 
   test('a revived socket delivers the dispatch that follows', () => {
-    const t = load([['twitch/mellen9999', SET]])
+    const t = load([['twitch/devown9999', SET]])
     t.ensure7TVConnection()
     const s = FakeSocket.all[0]
     s.open()
@@ -114,7 +114,7 @@ describe('7TV socket revival', () => {
   })
 
   test('a set already queued is not sent twice', () => {
-    const t = load([['twitch/mellen9999', SET]])
+    const t = load([['twitch/devown9999', SET]])
     t.subscribe7TVEmoteSet(SET)
     FakeSocket.all[0].open()
     expect(subscribedSets(FakeSocket.all[0])).toEqual([SET])

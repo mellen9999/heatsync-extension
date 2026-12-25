@@ -52,7 +52,7 @@ describe('t() never renders a raw key', () => {
   const t = makeT({ messages: MESSAGES })
 
   test('normal substitution works', () => {
-    expect(t('greet', ['mellen'])).toBe('hi mellen')
+    expect(t('greet', ['devown'])).toBe('hi devown')
   })
 
   // The exact live bug.

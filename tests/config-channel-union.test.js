@@ -41,89 +41,89 @@ const key = new Function(`${slice('const _cfgChannelKey =', '\nfunction _remembe
 describe('saveConfig cross-tab channel union', () => {
   test('adopts a channel another tab added (the lost-update this fixes)', async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch' }],
+      mine: [{ id: 'zq7', platform: 'twitch' }],
       theirs: [
-        { id: 'xqc', platform: 'twitch' },
-        { id: 'lirik', platform: 'twitch' },
+        { id: 'zq7', platform: 'twitch' },
+        { id: 'st_r7', platform: 'twitch' },
       ],
-      lastPersisted: new Set(['twitch:xqc']),
+      lastPersisted: new Set(['twitch:zq7']),
     })
-    expect(out.map(key).sort()).toEqual(['twitch:lirik', 'twitch:xqc'])
+    expect(out.map(key).sort()).toEqual(['twitch:st_r7', 'twitch:zq7'])
   })
 
   test('a channel WE removed stays removed (no zombie resurrection)', async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch' }],
+      mine: [{ id: 'zq7', platform: 'twitch' }],
       theirs: [
-        { id: 'xqc', platform: 'twitch' },
-        { id: 'lirik', platform: 'twitch' },
+        { id: 'zq7', platform: 'twitch' },
+        { id: 'st_r7', platform: 'twitch' },
       ],
-      lastPersisted: new Set(['twitch:xqc', 'twitch:lirik']), // we had lirik, then deleted it
+      lastPersisted: new Set(['twitch:zq7', 'twitch:st_r7']), // we had st_r7, then deleted it
     })
-    expect(out.map(key)).toEqual(['twitch:xqc'])
+    expect(out.map(key)).toEqual(['twitch:zq7'])
   })
 
   test('same channel on two platforms is not collapsed', async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch' }],
-      theirs: [{ id: 'xqc', platform: 'kick' }],
-      lastPersisted: new Set(['twitch:xqc']),
+      mine: [{ id: 'zq7', platform: 'twitch' }],
+      theirs: [{ id: 'zq7', platform: 'kick' }],
+      lastPersisted: new Set(['twitch:zq7']),
     })
-    expect(out.map(key).sort()).toEqual(['kick:xqc', 'twitch:xqc'])
+    expect(out.map(key).sort()).toEqual(['kick:zq7', 'twitch:zq7'])
   })
 
   test('no duplicates when both tabs hold the same list', async () => {
     const same = [
-      { id: 'xqc', platform: 'twitch' },
-      { id: 'lirik', platform: 'twitch' },
+      { id: 'zq7', platform: 'twitch' },
+      { id: 'st_r7', platform: 'twitch' },
     ]
     const out = await run({ mine: same, theirs: same, lastPersisted: new Set(same.map(key)) })
     expect(out).toHaveLength(2)
   })
 
   test('empty storage leaves our list untouched (first-ever write)', async () => {
-    const out = await run({ mine: [{ id: 'xqc', platform: 'twitch' }], theirs: [], lastPersisted: null })
-    expect(out.map(key)).toEqual(['twitch:xqc'])
+    const out = await run({ mine: [{ id: 'zq7', platform: 'twitch' }], theirs: [], lastPersisted: null })
+    expect(out.map(key)).toEqual(['twitch:zq7'])
   })
 
   test('null snapshot (first save this session) still adopts their additions', async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch' }],
-      theirs: [{ id: 'lirik', platform: 'twitch' }],
+      mine: [{ id: 'zq7', platform: 'twitch' }],
+      theirs: [{ id: 'st_r7', platform: 'twitch' }],
       lastPersisted: null,
     })
-    expect(out.map(key).sort()).toEqual(['twitch:lirik', 'twitch:xqc'])
+    expect(out.map(key).sort()).toEqual(['twitch:st_r7', 'twitch:zq7'])
   })
 })
 
 describe("a tab's extra channels through the union", () => {
-  const key1 = 'twitch:xqc'
+  const key1 = 'twitch:zq7'
   test("another tab's extras are taken by a tab that has no list of its own", async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch' }],
-      theirs: [{ id: 'xqc', platform: 'twitch', more: [{ twitch: 'poke' }] }],
+      mine: [{ id: 'zq7', platform: 'twitch' }],
+      theirs: [{ id: 'zq7', platform: 'twitch', more: [{ twitch: 'poke' }] }],
       lastPersisted: new Set([key1]),
     })
     expect(out[0].more).toEqual([{ twitch: 'poke' }])
   })
   test('a list we hold stays ours, an empty one (extras removed on purpose) included', async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch', more: [] }],
-      theirs: [{ id: 'xqc', platform: 'twitch', more: [{ twitch: 'poke' }] }],
+      mine: [{ id: 'zq7', platform: 'twitch', more: [] }],
+      theirs: [{ id: 'zq7', platform: 'twitch', more: [{ twitch: 'poke' }] }],
       lastPersisted: new Set([key1]),
     })
     expect(out[0].more).toEqual([])
     const kept = await run({
-      mine: [{ id: 'xqc', platform: 'twitch', more: [{ kick: 'a' }] }],
-      theirs: [{ id: 'xqc', platform: 'twitch', more: [{ twitch: 'poke' }] }],
+      mine: [{ id: 'zq7', platform: 'twitch', more: [{ kick: 'a' }] }],
+      theirs: [{ id: 'zq7', platform: 'twitch', more: [{ twitch: 'poke' }] }],
       lastPersisted: new Set([key1]),
     })
     expect(kept[0].more).toEqual([{ kick: 'a' }])
   })
   test('a tab nobody gave extras keeps none', async () => {
     const out = await run({
-      mine: [{ id: 'xqc', platform: 'twitch' }],
-      theirs: [{ id: 'xqc', platform: 'twitch' }],
+      mine: [{ id: 'zq7', platform: 'twitch' }],
+      theirs: [{ id: 'zq7', platform: 'twitch' }],
       lastPersisted: new Set([key1]),
     })
     expect('more' in out[0]).toBe(false)
@@ -138,27 +138,27 @@ describe('what the tab knew before its first write', () => {
      return (list) => { _rememberPersisted(list); return _lastPersistedChannelKeys }`,
   )()
   const both = [
-    { id: 'xqc', twitch: 'xqc' },
-    { id: 'lirik', twitch: 'lirik' },
+    { id: 'zq7', twitch: 'zq7' },
+    { id: 'st_r7', twitch: 'st_r7' },
   ]
 
   test('a tab that never saved removes a channel: it stays removed', async () => {
     const known = remember(both) // loaded at boot
     const out = await run({ mine: [both[0]], theirs: both, lastPersisted: known })
-    expect(out.map(key)).toEqual(['twitch:xqc'])
+    expect(out.map(key)).toEqual(['twitch:zq7'])
   })
 
   test("another tab's add it heard about, then removed here: stays removed", async () => {
-    remember([both[0]]) // loaded with xqc
-    const known = remember(both) // heard lirik arrive from another tab
+    remember([both[0]]) // loaded with zq7
+    const known = remember(both) // heard st_r7 arrive from another tab
     const out = await run({ mine: [both[0]], theirs: both, lastPersisted: known })
-    expect(out.map(key)).toEqual(['twitch:xqc'])
+    expect(out.map(key)).toEqual(['twitch:zq7'])
   })
 
   test('an add it never heard about is still adopted', async () => {
     const known = remember([both[0]])
     const out = await run({ mine: [both[0]], theirs: both, lastPersisted: known })
-    expect(out.map(key).sort()).toEqual(['twitch:lirik', 'twitch:xqc'])
+    expect(out.map(key).sort()).toEqual(['twitch:st_r7', 'twitch:zq7'])
   })
 
   test('loadConfig and the cross-tab handler both take the snapshot', () => {
@@ -175,7 +175,7 @@ describe('our own write coming back is told apart by content', () => {
     `${slice('const OWN_WRITES_KEPT', '// What this tab last knew storage to hold')}
      return { wrote: (v) => _noteOwnWrite(JSON.stringify(v)), is: _isOwnConfigEcho }`,
   )()
-  const a = { enabled: true, channels: [{ id: 'xqc', twitch: 'xqc' }] }
+  const a = { enabled: true, channels: [{ id: 'zq7', twitch: 'zq7' }] }
   const b = { enabled: true, channels: [] }
 
   test('our write is our echo; another tab’s is not', () => {

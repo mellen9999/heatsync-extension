@@ -45,8 +45,8 @@ describe('the shared rule: channels', () => {
     expect(F.setChannelsShown(full, ['c1'], true)).not.toBeNull()
   })
   test('a stored value is cleaned or refused whole', () => {
-    expect(F.normalizeFollowEventChannels({ mode: 'all', list: ['KaiCenat', 'kaicenat', 'kick/Trainwreck'] })).toEqual(
-      all(['kaicenat', 'kick/trainwreck']),
+    expect(F.normalizeFollowEventChannels({ mode: 'all', list: ['Strm_k19', 'strm_k19', 'kick/Trainwreck'] })).toEqual(
+      all(['strm_k19', 'kick/trainwreck']),
     )
     for (const bad of [
       null,
@@ -138,12 +138,12 @@ describe('the rows', () => {
     expect(r.feRows()).not.toBe(a)
   })
   test('a search needs every word in the name or the key', async () => {
-    const r = rig({ answers: { 'GET /api/twitch/followed-channels': follows('kaicenat', 'loltyler1', 'caseoh_') } })
+    const r = rig({ answers: { 'GET /api/twitch/followed-channels': follows('strm_k19', 'strm_lt_3', 'strm_15') } })
     await r.feLoadFollows()
     const rows = r.feRows()
     expect(r.feFilterRows(rows, '').length).toBe(3)
-    expect(r.feFilterRows(rows, 'KAI').map((x) => x.key)).toEqual(['kaicenat'])
-    expect(r.feFilterRows(rows, 'tyl 1').map((x) => x.key)).toEqual(['loltyler1'])
+    expect(r.feFilterRows(rows, 'K19').map((x) => x.key)).toEqual(['strm_k19'])
+    expect(r.feFilterRows(rows, 'lt 3').map((x) => x.key)).toEqual(['strm_lt_3'])
     expect(r.feFilterRows(rows, 'zzz')).toEqual([])
   })
   test('the window is what the scroll shows plus a few either side, never past the ends', () => {

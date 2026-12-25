@@ -57,13 +57,13 @@ function load() {
   )(10000)
 }
 
-const PARENT = { user: 'dongblob', text: 'na, he streaming early', id: 'abc-123', userId: '42' }
+const PARENT = { user: 'chat_b_1', text: 'na, he streaming early', id: 'abc-123', userId: '42' }
 
 describe('own-reply bar', () => {
   test('twitch echo — the platform prepends "@login ", the bar survives it', () => {
     const { rememberOwnReply, restoreOwnReplyBar } = load()
     rememberOwnReply('he is offline', PARENT)
-    const msg = { text: '@dongblob he is offline' }
+    const msg = { text: '@chat_b_1 he is offline' }
     restoreOwnReplyBar(msg)
     expect(msg.replyTo).toEqual(PARENT)
   })
@@ -81,9 +81,9 @@ describe('own-reply bar', () => {
     const { rememberOwnReply, restoreOwnReplyBar } = load()
     rememberOwnReply('he is offline', PARENT)
     // ytReplyText prepends the author; youtube has no reply field at all.
-    const msg = { text: '@dongblob he is offline' }
+    const msg = { text: '@chat_b_1 he is offline' }
     restoreOwnReplyBar(msg)
-    expect(msg.replyTo?.user).toBe('dongblob')
+    expect(msg.replyTo?.user).toBe('chat_b_1')
   })
 
   test('a /me reply is remembered as the unwrapped text, so its echo matches', () => {

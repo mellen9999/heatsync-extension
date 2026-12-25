@@ -19,7 +19,7 @@ function worker() {
   const timers = []
   const fetched = []
   const BG_IRC = {
-    channels: new Map([['xqc', {}]]),
+    channels: new Map([['zq7', {}]]),
     lastRobottyAt: new Map(),
     historyInFlight: new Map(),
     refillTimers: new Map(),
@@ -53,18 +53,18 @@ function worker() {
 describe('the refill a reconnect owes', () => {
   test('long after the last fetch it runs at once', () => {
     const w = worker()
-    w.bgIrcFetchRobotty('xqc') // the join
+    w.bgIrcFetchRobotty('zq7') // the join
     w.advance(5 * 60_000)
-    w.bgIrcRefillGap('xqc')
+    w.bgIrcRefillGap('zq7')
     expect(w.fetched.length).toBe(2)
     expect(w.timers.length).toBe(0)
   })
 
   test('a blip 20s after the join: the refill is put off to the cooldown end, not dropped', () => {
     const w = worker()
-    w.bgIrcFetchRobotty('xqc')
+    w.bgIrcFetchRobotty('zq7')
     w.advance(20_000)
-    w.bgIrcRefillGap('xqc') // the socket is back
+    w.bgIrcRefillGap('zq7') // the socket is back
     expect(w.fetched.length).toBe(1) // still polite: nothing inside the cooldown
     w.advance(COOLDOWN - 20_000 - 1)
     expect(w.fetched.length).toBe(1)
@@ -75,10 +75,10 @@ describe('the refill a reconnect owes', () => {
 
   test('a flapping socket owes one refill, not one per flap', () => {
     const w = worker()
-    w.bgIrcFetchRobotty('xqc')
+    w.bgIrcFetchRobotty('zq7')
     for (let i = 0; i < 6; i++) {
       w.advance(3000)
-      w.bgIrcRefillGap('xqc')
+      w.bgIrcRefillGap('zq7')
     }
     expect(w.timers.length).toBe(1)
     w.advance(COOLDOWN)
@@ -87,19 +87,19 @@ describe('the refill a reconnect owes', () => {
 
   test('a channel let go while the refill waited is never fetched', () => {
     const w = worker()
-    w.bgIrcFetchRobotty('xqc')
+    w.bgIrcFetchRobotty('zq7')
     w.advance(1000)
-    w.bgIrcRefillGap('xqc')
-    w.BG_IRC.channels.delete('xqc')
+    w.bgIrcRefillGap('zq7')
+    w.BG_IRC.channels.delete('zq7')
     w.advance(COOLDOWN)
     expect(w.fetched.length).toBe(1)
   })
 
   test('a timer that fires a hair early waits again, it never drops the refill', () => {
     const w = worker()
-    w.bgIrcFetchRobotty('xqc')
+    w.bgIrcFetchRobotty('zq7')
     w.advance(20_000)
-    w.bgIrcRefillGap('xqc')
+    w.bgIrcRefillGap('zq7')
     const t = w.timers.splice(0)[0]
     w.advance(COOLDOWN - 20_000 - 3) // 3ms short of the cooldown
     t.f()
@@ -112,7 +112,7 @@ describe('the refill a reconnect owes', () => {
   test('a refill that fails is still owed: twice more, a cooldown apart, then it gives up', async () => {
     const w = worker()
     w.BG_IRC.failing = true
-    w.bgIrcRefillGap('xqc')
+    w.bgIrcRefillGap('zq7')
     for (let i = 0; i < 6; i++) {
       await Promise.resolve()
       w.advance(COOLDOWN)
@@ -125,7 +125,7 @@ describe('the refill a reconnect owes', () => {
 
   test('a refill that worked is not asked for again', async () => {
     const w = worker()
-    w.bgIrcRefillGap('xqc')
+    w.bgIrcRefillGap('zq7')
     await Promise.resolve()
     w.advance(COOLDOWN * 3)
     expect(w.fetched.length).toBe(1)

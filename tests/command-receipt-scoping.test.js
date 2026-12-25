@@ -117,7 +117,7 @@ describe('global-scope receipt (account-level command)', () => {
 describe('channel-scope receipt (mod/broadcaster command)', () => {
   test('persists ONLY into the channel it was sent from', () => {
     const h = harness({ currentTab: 'chanA' })
-    const receipt = h.beginCmdReceipt('/ban xqc 10m', 'chanA')
+    const receipt = h.beginCmdReceipt('/ban zq7 10m', 'chanA')
     expect(h.ircBufs.get('chanA')).toContain(receipt)
     expect(h.ircBufs.get('chanB')).not.toContain(receipt)
     expect(h.appended).toEqual(['chanA'])
@@ -127,7 +127,7 @@ describe('channel-scope receipt (mod/broadcaster command)', () => {
     // Sent from chanA, but the panel has since switched to chanB before the
     // handler settles — must not paint a /ban into chanB's tab.
     const h = harness({ currentTab: 'chanB' })
-    h.beginCmdReceipt('/ban xqc 10m', 'chanA')
+    h.beginCmdReceipt('/ban zq7 10m', 'chanA')
     expect(h.appended).toEqual([])
     expect(h.ircBufs.get('chanA').length).toBe(1)
     expect(h.ircBufs.get('chanB').length).toBe(0)
@@ -135,7 +135,7 @@ describe('channel-scope receipt (mod/broadcaster command)', () => {
 
   test('a successful settle marks the ok state on every copy', () => {
     const h = harness({ currentTab: 'chanA' })
-    const receipt = h.beginCmdReceipt('/timeout xqc 60', 'chanA')
+    const receipt = h.beginCmdReceipt('/timeout zq7 60', 'chanA')
     h.settleCmdReceipt(receipt, true)
     expect(h.els[0].mark.textContent).toBe('✓')
     expect(h.els[0].mark.className).toBe('hs-cmd-mark hs-cmd-ok')

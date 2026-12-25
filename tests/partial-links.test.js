@@ -52,7 +52,7 @@ describe('linkifyPartialLinks — youtube watch refs', () => {
 })
 
 describe('linkifyPartialLinks — bare youtube path fragments', () => {
-  test("mellen's case: shorts/<id>", () => {
+  test("devown's case: shorts/<id>", () => {
     expect(linkifyPartialLinks('lol shorts/e2B1_DNpsV4')).toBe(
       `lol ${A('https://www.youtube.com/shorts/e2B1_DNpsV4', 'shorts/e2B1_DNpsV4')}`,
     )
@@ -164,7 +164,7 @@ describe('linkifyPartialLinks — bare hosts with no path', () => {
 })
 
 describe('linkifyPartialLinks — defanged domains', () => {
-  test('mellen case: https://heatsync (DOT) org', () => {
+  test('devown case: https://heatsync (DOT) org', () => {
     expect(linkifyPartialLinks('go to https://heatsync (DOT) org now')).toBe(
       `go to ${A('https://heatsync.org', 'https://heatsync (DOT) org')} now`,
     )

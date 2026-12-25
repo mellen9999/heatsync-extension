@@ -12,7 +12,7 @@ afterEach(disposeAll)
 const src = (...p) => readFileSync(join(import.meta.dir, '..', 'src', ...p), 'utf8')
 const AUTH = { name: 'auth', value: 'tok-1', domain: 'heatsync.org' }
 const got = async (frame) => {
-  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/kripp' }], sockets: 'open' })
+  const sw = await bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: 'https://www.twitch.tv/vorbo' }], sockets: 'open' })
   sw.socket().receive(frame)
   await sw.settle()
   return sw.broadcasts('stream_event').map((m) => m.message)
@@ -20,11 +20,11 @@ const got = async (frame) => {
 
 describe('worker -> tabs', () => {
   test('a hype train standing reaches the tabs with its level and percent', async () => {
-    const [m] = await got({ type: 'stream:hype-progress', platform: 'twitch', channel: 'kripp', level: 3, percent: 62 })
+    const [m] = await got({ type: 'stream:hype-progress', platform: 'twitch', channel: 'vorbo', level: 3, percent: 62 })
     expect(m).toMatchObject({
       eventType: 'stream:hype-progress',
       platform: 'twitch',
-      channel: 'kripp',
+      channel: 'vorbo',
       level: 3,
       percent: 62,
     })
@@ -33,7 +33,7 @@ describe('worker -> tabs', () => {
     const [out] = await got({
       type: 'stream:shoutout',
       platform: 'twitch',
-      channel: 'kripp',
+      channel: 'vorbo',
       dir: 'out',
       user: 'Beta',
       viewers: 120,
@@ -42,13 +42,13 @@ describe('worker -> tabs', () => {
     const [inn] = await got({
       type: 'stream:shoutout',
       platform: 'twitch',
-      channel: 'kripp',
+      channel: 'vorbo',
       dir: 'in',
       user: 'G'.repeat(200),
     })
     expect(inn.dir).toBe('in')
     expect(inn.user.length).toBe(40)
-    const [odd] = await got({ type: 'stream:shoutout', platform: 'twitch', channel: 'kripp', dir: 'sideways', user: 5 })
+    const [odd] = await got({ type: 'stream:shoutout', platform: 'twitch', channel: 'vorbo', dir: 'sideways', user: 5 })
     expect(odd).toMatchObject({ dir: 'out', user: '' })
   })
 })

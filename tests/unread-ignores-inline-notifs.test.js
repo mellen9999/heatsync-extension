@@ -14,7 +14,7 @@ const fnSrc = SRC.slice(
 
 function run(buffer) {
   const classes = new Set()
-  const tabEl = { dataset: { tab: 'dellor' }, classList: { add: (c) => classes.add(c) } }
+  const tabEl = { dataset: { tab: 'strm22' }, classList: { add: (c) => classes.add(c) } }
   const buf = { getAll: () => buffer }
   const fn = new Function(
     'currentTab',
@@ -29,9 +29,9 @@ function run(buffer) {
   )(
     'live',
     () => [],
-    { dellor: 1000 },
-    () => ({ twitch: 'dellor' }),
-    { channels: new Map([['dellor', buf]]) },
+    { strm22: 1000 },
+    () => ({ twitch: 'strm22' }),
+    { channels: new Map([['strm22', buf]]) },
     null,
     new Map(),
     () => false,

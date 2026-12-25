@@ -52,7 +52,7 @@ test('muted words hide anywhere in a message, matched literally', () => {
 })
 
 test('highlight words highlight whole words in the mention colour', () => {
-  const rules = legacyFilterRules({ keywordHighlights: 'pog\nmellen' })
+  const rules = legacyFilterRules({ keywordHighlights: 'pog\ndevown' })
   expect(verdict(rules, 'that was POG').highlight).toBe('#ffff00')
   expect(verdict(rules, 'pogchamp').highlight).toBeNull()
   expect(verdict(rules, 'pogchamp').hide).toBe(false)

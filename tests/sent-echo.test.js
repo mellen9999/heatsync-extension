@@ -91,11 +91,11 @@ test('dual-send twice: exactly two copies render out of four echoes', () => {
 
 test('REGRESSION: reply dual-send — twitch echo carries "@login " prefix, still dedups', () => {
   // Typed "theres no way lol" as a reply, dual-send twitch+yt. Twitch echoes
-  // "@coaoaba theres no way lol" (server-side prefix); yt echoes the raw text.
+  // "@chat_c1 theres no way lol" (server-side prefix); yt echoes the raw text.
   // Pre-fix the prefixed echo missed the entry → BOTH rows rendered.
   const entries = [{ text: 'theres no way lol', time: now(), synthId: 'a', echoes: 2, reply: true }]
   const isSentEcho = makeIsSentEcho(entries)
-  expect(isSentEcho('@coaoaba theres no way lol', 'twitch')).toBe(false) // first echo renders
+  expect(isSentEcho('@chat_c1 theres no way lol', 'twitch')).toBe(false) // first echo renders
   expect(isSentEcho('theres no way lol', 'youtube')).toBe(true) // yt duplicate suppressed
 })
 
@@ -110,13 +110,13 @@ test('REGRESSION: yt reply leg carries a synthetic "@author " mention, still ded
   const entries = [{ text: 'gg well played', time: now(), synthId: 'a', echoes: 2, reply: true }]
   const isSentEcho = makeIsSentEcho(entries)
   expect(isSentEcho('gg well played', 'twitch')).toBe(false) // first echo renders
-  expect(isSentEcho('@coaoaba gg well played', 'youtube')).toBe(true) // yt duplicate suppressed
+  expect(isSentEcho('@chat_c1 gg well played', 'youtube')).toBe(true) // yt duplicate suppressed
 })
 
 test('non-reply entry never strips a stranger\'s "@you " prefix', () => {
   const entries = [{ text: 'same text', time: now(), synthId: 'a', echoes: 1 }]
   const isSentEcho = makeIsSentEcho(entries)
-  expect(isSentEcho('@mellen same text', 'twitch')).toBe(false) // stranger's reply renders
+  expect(isSentEcho('@devown same text', 'twitch')).toBe(false) // stranger's reply renders
   expect(entries[0].seenPlatforms).toBeUndefined() // and never touched the entry
 })
 
@@ -222,6 +222,6 @@ test('dual-send reply: undercounted, prefixed twitch echo, still one row', () =>
   // server-side "@parent " prefix AND the entry undercounts its targets.
   const entries = [{ text: 'theres no way lol', time: now(), synthId: 'a', echoes: 1, reply: true }]
   const isSentEcho = makeIsSentEcho(entries)
-  expect(isSentEcho('@coaoaba theres no way lol', 'twitch')).toBe(false)
+  expect(isSentEcho('@chat_c1 theres no way lol', 'twitch')).toBe(false)
   expect(isSentEcho('theres no way lol', 'kick')).toBe(true)
 })

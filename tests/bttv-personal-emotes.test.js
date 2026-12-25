@@ -80,7 +80,7 @@ const ID_B = '5f1b0186cf6d2144653d2970'
 const push = (over = {}) => ({
   name: 'somechatter',
   providerId: '737809677',
-  channel: 'twitch:71092938',
+  channel: 'twitch:10000001',
   pro: true,
   subscribed: false,
   emotes: [
@@ -91,8 +91,8 @@ const push = (over = {}) => ({
       animated: false,
       width: 28,
       height: 27,
-      user: { id: '570ea7f8638b259658327cf0', name: 'zigrin', displayName: 'Zigrin', providerId: '21824378' },
-      channel: 'zigrin',
+      user: { id: '570ea7f8638b259658327cf0', name: 'chat_j', displayName: 'Chat_j', providerId: '10000005' },
+      channel: 'chat_j',
       urlTemplate: 'https://cdn.betterttv.net/emote/58493695987aab42df852e0f/{{image}}',
     },
     { id: ID_B, code: 'ZrehplaR', imageType: 'gif', animated: true, width: 56, height: 56 },

@@ -9,7 +9,7 @@ import { bootSw, disposeAll, tabSender } from './harness/sw.js'
 
 afterEach(disposeAll)
 
-const TAB_URL = 'https://www.twitch.tv/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
 const twitchTab = tabSender(7, TAB_URL)
 const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJpZCI6IjEyMyJ9.c2lnbmF0dXJlLWJ5dGVzLWhlcmU'
 const sent = (ws, type) => ws.frames.filter((f) => f.type === type)
@@ -44,10 +44,10 @@ describe('a cookie that is not a session token', () => {
 
   test('the socket still works as a viewer: rooms are joined and a queued frame goes out', async () => {
     const { sw, ws } = await connectWith('harnessauth0000')
-    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, twitchTab)
+    await sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, twitchTab)
     await sw.advance(500)
     expect(sent(ws, 'authenticate')).toEqual([])
-    expect(sent(ws, 'channel:join')).toEqual([{ type: 'channel:join', platform: 'twitch', channel: 'kripp' }])
+    expect(sent(ws, 'channel:join')).toEqual([{ type: 'channel:join', platform: 'twitch', channel: 'vorbo' }])
     expect(sent(ws, 'feed:join').length).toBeGreaterThan(0)
   })
 })

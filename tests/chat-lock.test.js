@@ -20,9 +20,9 @@ describe('chat lock', () => {
     expect(L.chatLockFromNotice('msg_subsonly', '', NOW).cause).toBe('subs')
   })
   test('a lock ends on its own', () => {
-    L.chatLockPut('Forsen', 'timeout', NOW + 1000)
-    expect(L.chatLockFor('forsen', NOW)?.cause).toBe('timeout')
-    expect(L.chatLockFor('forsen', NOW + 1000)).toBeNull()
+    L.chatLockPut('Strm_2', 'timeout', NOW + 1000)
+    expect(L.chatLockFor('strm_2', NOW)?.cause).toBe('timeout')
+    expect(L.chatLockFor('strm_2', NOW + 1000)).toBeNull()
     expect(L.chatLocks.size).toBe(0)
   })
   test('clearchat only locks when it names us and is fresh', () => {

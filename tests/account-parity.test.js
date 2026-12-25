@@ -25,9 +25,9 @@ function loadSelf(globals = {}) {
 
 describe('isSelf is keyed by platform', () => {
   test('twitch row matches the twitch login, not a same-named kick row', () => {
-    const s = loadSelf({ currentUsername: 'Mellen', authState: undefined })
-    expect(s.isSelf({ user: 'mellen' })).toBe(true)
-    expect(s.isSelf({ user: 'mellen', platform: 'kick' })).toBe(false)
+    const s = loadSelf({ currentUsername: 'Devown', authState: undefined })
+    expect(s.isSelf({ user: 'devown' })).toBe(true)
+    expect(s.isSelf({ user: 'devown', platform: 'kick' })).toBe(false)
   })
   test('kick row matches the kick session name with no twitch login at all', () => {
     const s = loadSelf({ currentUsername: null, authState: undefined })
@@ -65,9 +65,9 @@ describe('isSelf is keyed by platform', () => {
     expect(s.isSelf({ user: '@ChipGuy', platform: 'youtube' })).toBe(true)
   })
   test("the @ is youtube's alone: a twitch or kick name is compared as written", () => {
-    const s = loadSelf({ currentUsername: 'mellen', authState: undefined })
+    const s = loadSelf({ currentUsername: 'devown', authState: undefined })
     s.setSelfKickName('kickguy')
-    expect(s.isSelf({ user: '@mellen' })).toBe(false)
+    expect(s.isSelf({ user: '@devown' })).toBe(false)
     expect(s.isSelf({ user: '@kickguy', platform: 'kick' })).toBe(false)
   })
   test('no handler decides self from the bare twitch string any more', () => {
@@ -81,29 +81,29 @@ describe('isSelf is keyed by platform', () => {
 
 describe('emote auto-add says when the chat account is not the heatsync one', () => {
   test('twitch login with a youtube-only heatsync account is unlinked', () => {
-    const s = loadSelf({ currentUsername: 'mellen', authState: undefined })
-    s.setSelfHsNames({ username: 'mellenpvp', youtube_username: 'mellenpvp' })
-    expect(s.unlinkedSendAccounts(['twitch'])).toEqual([{ platform: 'twitch', name: 'mellen' }])
+    const s = loadSelf({ currentUsername: 'devown', authState: undefined })
+    s.setSelfHsNames({ username: 'devownpvp', youtube_username: 'devownpvp' })
+    expect(s.unlinkedSendAccounts(['twitch'])).toEqual([{ platform: 'twitch', name: 'devown' }])
   })
   test('a linked account on the send platform is not', () => {
-    const s = loadSelf({ currentUsername: 'Mellen', authState: undefined })
-    s.setSelfHsNames({ username: 'mellen', twitch_username: 'mellen' })
+    const s = loadSelf({ currentUsername: 'Devown', authState: undefined })
+    s.setSelfHsNames({ username: 'devown', twitch_username: 'devown' })
     expect(s.unlinkedSendAccounts(['twitch'])).toEqual([])
   })
   test('a different twitch login than the linked one is unlinked', () => {
     const s = loadSelf({ currentUsername: 'alt', authState: undefined })
-    s.setSelfHsNames({ username: 'mellen', twitch_username: 'mellen' })
+    s.setSelfHsNames({ username: 'devown', twitch_username: 'devown' })
     expect(s.unlinkedSendAccounts(['twitch'])).toEqual([{ platform: 'twitch', name: 'alt' }])
   })
   test('youtube only checks that heatsync has a youtube account — the chip is a display name', () => {
-    const s = loadSelf({ currentUsername: null, authState: undefined, ytSelfName: () => 'Mellen PvP' })
-    s.setSelfHsNames({ username: 'mellenpvp', youtube_username: 'mellenpvp' })
+    const s = loadSelf({ currentUsername: null, authState: undefined, ytSelfName: () => 'Devown PvP' })
+    s.setSelfHsNames({ username: 'devownpvp', youtube_username: 'devownpvp' })
     expect(s.unlinkedSendAccounts(['youtube'])).toEqual([])
-    s.setSelfHsNames({ username: 'mellen', twitch_username: 'mellen' })
-    expect(s.unlinkedSendAccounts(['youtube'])).toEqual([{ platform: 'youtube', name: 'mellen pvp' }])
+    s.setSelfHsNames({ username: 'devown', twitch_username: 'devown' })
+    expect(s.unlinkedSendAccounts(['youtube'])).toEqual([{ platform: 'youtube', name: 'devown pvp' }])
   })
   test('signed out of heatsync never warns — the add itself says log in', () => {
-    const s = loadSelf({ currentUsername: 'mellen', authState: undefined })
+    const s = loadSelf({ currentUsername: 'devown', authState: undefined })
     expect(s.unlinkedSendAccounts(['twitch'])).toEqual([])
   })
   test('the send path warns after resolving its targets', () => {

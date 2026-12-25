@@ -69,7 +69,7 @@ test('the name, channel tag and plus mark stay out, even with the name inside a 
   const msg = doc.createElement('div')
   msg.className = 'hs-mc-msg'
   msg.innerHTML =
-    '<span class="hs-mc-time">12:01</span><span class="hs-mc-badge">M</span><span class="hs-name-cut"><a class="hs-mc-user">alice</a></span><span class="hs-plus">+</span><span class="hs-mc-channel">forsen</span>: <span class="hs-mc-text">gg <img alt="Kappa"> wp</span>'
+    '<span class="hs-mc-time">12:01</span><span class="hs-mc-badge">M</span><span class="hs-name-cut"><a class="hs-mc-user">alice</a></span><span class="hs-plus">+</span><span class="hs-mc-channel">strm_2</span>: <span class="hs-mc-text">gg <img alt="Kappa"> wp</span>'
   expect(_extractMcMsgText(msg)).toBe('gg Kappa wp')
 })
 

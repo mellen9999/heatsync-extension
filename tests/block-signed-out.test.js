@@ -54,15 +54,15 @@ const isBlockedWith = (local) =>
 describe('a block while signed out', () => {
   test('stays in this browser, for the platform the name came from', async () => {
     const { block, calls } = harness({ ok: false, status: 401, error: 'unauthorized' })
-    await block('536754551', 'luzif6r', false, 'twitch')
-    expect(calls.local).toEqual([['luzif6r', 'twitch']])
+    await block('536754551', 'chat_p1', false, 'twitch')
+    expect(calls.local).toEqual([['chat_p1', 'twitch']])
     expect(calls.toasts).not.toContain('error')
   })
 
   test('the open card is drawn last, from the block set: it had kept offering "block"', async () => {
     const card = { data: { relationship: {} } }
     const { block, calls } = harness({ ok: false, status: 401, error: 'unauthorized' }, card)
-    await block('536754551', 'luzif6r', false, 'twitch')
+    await block('536754551', 'chat_p1', false, 'twitch')
     // first the optimistic word, then the block set changes, then the card is drawn
     // with no account block claimed in either direction
     expect(calls.order.at(-2)).toBe('block set')
@@ -70,8 +70,8 @@ describe('a block while signed out', () => {
   })
 
   test('the card reads a block kept in this browser as blocked, so the next press unblocks', () => {
-    const blocked = isBlockedWith(['twitch:luzif6r'])
-    expect(blocked({}, 'luzif6r', 'twitch')).toBe(true)
+    const blocked = isBlockedWith(['twitch:chat_p1'])
+    expect(blocked({}, 'chat_p1', 'twitch')).toBe(true)
     expect(blocked({}, 'someone', 'twitch')).toBe(false)
     expect(blocked({ isBlocked: true }, 'someone', 'twitch')).toBe(true)
     expect(blocked({ youBlock: true }, 'someone', 'kick')).toBe(true)

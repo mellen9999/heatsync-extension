@@ -24,12 +24,12 @@ function forms(channels) {
 
 test('a pasted link saves the name in it', () => {
   const ci = forms([])
-  expect(ci('https://www.twitch.tv/XQC?ref=x', 'https://kick.com/Sxb/videos', '')).toMatchObject({
-    twitchVal: 'xqc',
+  expect(ci('https://www.twitch.tv/ZQ7?ref=x', 'https://kick.com/Sxb/videos', '')).toMatchObject({
+    twitchVal: 'zq7',
     kickVal: 'sxb',
     err: null,
   })
-  expect(ci('@Shroud', '', '').twitchVal).toBe('shroud')
+  expect(ci('@Strm_4', '', '').twitchVal).toBe('strm_4')
 })
 
 test('a link that is not the channel page still gives its channel', () => {
@@ -38,15 +38,15 @@ test('a link that is not the channel page still gives its channel', () => {
   expect(ci('', 'https://kick.com/popout/Sxb/chat', '')).toMatchObject({ kickVal: 'sxb', err: null })
   expect(ci('', 'kick.com/sxb/chatroom', '').kickVal).toBe('sxb')
   expect(ci('', 'https://player.kick.com/sxb', '').kickVal).toBe('sxb')
-  expect(ci('https://www.twitch.tv/popout/xQc/chat?popout=', '', '')).toMatchObject({ twitchVal: 'xqc', err: null })
-  expect(ci('https://www.twitch.tv/embed/xqc/chat?parent=x', '', '').twitchVal).toBe('xqc')
-  expect(ci('https://www.twitch.tv/moderator/xqc', '', '').twitchVal).toBe('xqc')
-  expect(ci('https://dashboard.twitch.tv/u/xqc/stream-manager', '', '').twitchVal).toBe('xqc')
-  expect(ci('https://player.twitch.tv/?channel=xQc&parent=example.com', '', '')).toMatchObject({
-    twitchVal: 'xqc',
+  expect(ci('https://www.twitch.tv/popout/zQ7/chat?popout=', '', '')).toMatchObject({ twitchVal: 'zq7', err: null })
+  expect(ci('https://www.twitch.tv/embed/zq7/chat?parent=x', '', '').twitchVal).toBe('zq7')
+  expect(ci('https://www.twitch.tv/moderator/zq7', '', '').twitchVal).toBe('zq7')
+  expect(ci('https://dashboard.twitch.tv/u/zq7/stream-manager', '', '').twitchVal).toBe('zq7')
+  expect(ci('https://player.twitch.tv/?channel=zQ7&parent=example.com', '', '')).toMatchObject({
+    twitchVal: 'zq7',
     err: null,
   })
-  expect(ci('player.twitch.tv/?parent=example.com&channel=xqc', '', '').twitchVal).toBe('xqc')
+  expect(ci('player.twitch.tv/?parent=example.com&channel=zq7', '', '').twitchVal).toBe('zq7')
 })
 
 test('a link to a site page is refused, not saved as a channel of that name', () => {
@@ -74,17 +74,17 @@ test('a name no platform allows is refused', () => {
 })
 
 test('edit: its own names are fine, another tab’s are not', () => {
-  const a = { id: 'xqc', twitch: 'xqc', kick: 'xqc', youtube: '' }
-  const b = { id: 'kripp', twitch: 'nl_kripp', kick: '', youtube: '' }
+  const a = { id: 'zq7', twitch: 'zq7', kick: 'zq7', youtube: '' }
+  const b = { id: 'vorbo', twitch: 'nl_vorbo', kick: '', youtube: '' }
   const ci = forms([a, b])
-  expect(ci('xqc', 'xqc', '', a).err).toBe(null)
-  expect(ci('nl_kripp', '', '', a).err).toBe('mc_twitch_exists')
+  expect(ci('zq7', 'zq7', '', a).err).toBe(null)
+  expect(ci('nl_vorbo', '', '', a).err).toBe('mc_twitch_exists')
   // a new kick name that is another tab's id
-  expect(ci('', 'kripp', '', a).err).toBe('mc_channel_exists')
+  expect(ci('', 'vorbo', '', a).err).toBe('mc_channel_exists')
   // a reserved id
   expect(ci('live', '', '', a).err).toBe('mc_reserved_name')
   // and add (no self) still refuses a repeat
-  expect(ci('xqc', '', '').err).toBe('mc_channel_exists')
+  expect(ci('zq7', '', '').err).toBe('mc_channel_exists')
 })
 
 test('every form saves parsed names: add, edit, the live tab’s platforms', () => {

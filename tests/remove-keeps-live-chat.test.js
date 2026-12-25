@@ -40,36 +40,36 @@ function page(host, live, names) {
 }
 
 test("the kick stream's own saved tab removed: its room stays", () => {
-  const p = page('kick', 'maherco', { twitch: 'maherco', kick: 'maherco', youtube: '' })
-  p.fn('kick', 'maherco', [])
+  const p = page('kick', 'chat_n1', { twitch: 'chat_n1', kick: 'chat_n1', youtube: '' })
+  p.fn('kick', 'chat_n1', [])
   expect(p.parted).toEqual([])
 })
 
 test("the twitch stream's own saved tab removed: its room stays", () => {
-  const p = page('twitch', 'xqc', { twitch: 'xqc', kick: 'xqc', youtube: '' })
-  p.fn('twitch', 'xqc', [])
-  p.fn('kick', 'xqc', [])
+  const p = page('twitch', 'zq7', { twitch: 'zq7', kick: 'zq7', youtube: '' })
+  p.fn('twitch', 'zq7', [])
+  p.fn('kick', 'zq7', [])
   expect(p.parted).toEqual([])
   expect(p.left).toEqual([])
 })
 
 test('a linked leg the live tab reads stays (identity, not the same name)', () => {
-  const p = page('twitch', 'nl_kripp', { twitch: 'nl_kripp', kick: 'kripp', youtube: '' })
-  p.fn('kick', 'kripp', [])
+  const p = page('twitch', 'nl_vorbo', { twitch: 'nl_vorbo', kick: 'vorbo', youtube: '' })
+  p.fn('kick', 'vorbo', [])
   expect(p.parted).toEqual([])
 })
 
 test('a channel nothing else shows is left', () => {
-  const p = page('twitch', 'xqc', { twitch: 'xqc', kick: 'xqc', youtube: '' })
-  p.fn('twitch', 'tfue', [{ id: 'a', twitch: 'shroud' }])
-  p.fn('kick', 'sasatikk', [])
-  expect(p.parted).toEqual(['twitch:tfue', 'kick:sasatikk'])
-  expect(p.left).toEqual(['twitch:tfue'])
+  const p = page('twitch', 'zq7', { twitch: 'zq7', kick: 'zq7', youtube: '' })
+  p.fn('twitch', 'st11', [{ id: 'a', twitch: 'strm_4' }])
+  p.fn('kick', 'strm_k21', [])
+  expect(p.parted).toEqual(['twitch:st11', 'kick:strm_k21'])
+  expect(p.left).toEqual(['twitch:st11'])
 })
 
 test('another tab still naming it keeps it', () => {
   const p = page('kick', 'other', { twitch: 'other', kick: 'other', youtube: '' })
-  p.fn('kick', 'westcol', [{ id: 'w', kick: 'WestCol' }])
+  p.fn('kick', 'strm_14', [{ id: 'w', kick: 'Strm_14' }])
   expect(p.parted).toEqual([])
 })
 

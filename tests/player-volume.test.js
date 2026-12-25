@@ -28,9 +28,9 @@ const L = (hostname, pathname = '/', search = '') => ({ hostname, pathname, sear
 
 describe('channelKey — which channel is this frame playing', () => {
   test('twitch page, popout and moderator view', () => {
-    expect(core.channelKey(L('www.twitch.tv', '/NL_Kripp'))).toBe('twitch:nl_kripp')
-    expect(core.channelKey(L('www.twitch.tv', '/popout/kripp/chat'))).toBe('twitch:kripp')
-    expect(core.channelKey(L('www.twitch.tv', '/moderator/kripp'))).toBe('twitch:kripp')
+    expect(core.channelKey(L('www.twitch.tv', '/NL_Vorbo'))).toBe('twitch:nl_vorbo')
+    expect(core.channelKey(L('www.twitch.tv', '/popout/vorbo/chat'))).toBe('twitch:vorbo')
+    expect(core.channelKey(L('www.twitch.tv', '/moderator/vorbo'))).toBe('twitch:vorbo')
   })
 
   test('twitch pages that are not channels have no key', () => {
@@ -40,8 +40,8 @@ describe('channelKey — which channel is this frame playing', () => {
   })
 
   test('the twitch embed: ?channel= is a stream, ?video= is a vod (no memory)', () => {
-    expect(core.channelKey(L('player.twitch.tv', '/', '?channel=Kripp&parent=heatsync.org&muted=true'))).toBe(
-      'twitch:kripp',
+    expect(core.channelKey(L('player.twitch.tv', '/', '?channel=Vorbo&parent=heatsync.org&muted=true'))).toBe(
+      'twitch:vorbo',
     )
     expect(core.channelKey(L('player.twitch.tv', '/', '?video=123456&parent=heatsync.org'))).toBeNull()
     expect(core.channelKey(L('player.twitch.tv', '/', '?channel=../evil'))).toBeNull()
@@ -69,8 +69,8 @@ describe('channelKey — which channel is this frame playing', () => {
   })
 
   test('a lookalike host is never a player', () => {
-    expect(core.channelKey(L('twitch.tv.evil.com', '/kripp'))).toBeNull()
-    expect(core.channelKey(L('evil.com', '/kripp'))).toBeNull()
+    expect(core.channelKey(L('twitch.tv.evil.com', '/vorbo'))).toBeNull()
+    expect(core.channelKey(L('evil.com', '/vorbo'))).toBeNull()
   })
 })
 
@@ -207,8 +207,8 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
 
   test('a channel with a memory opens at it', async () => {
     await boot({
-      url: 'https://www.twitch.tv/kripp',
-      local: { hs_channel_volume: { v: 1, map: { 'twitch:kripp': [0.15, 1] } } },
+      url: 'https://www.twitch.tv/vorbo',
+      local: { hs_channel_volume: { v: 1, map: { 'twitch:vorbo': [0.15, 1] } } },
     })
     const v = fakeVideo(win, 1)
     win.document.body.appendChild(v)
@@ -219,8 +219,8 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
 
   test('the page restoring its own volume afterwards does not win', async () => {
     await boot({
-      url: 'https://www.twitch.tv/kripp',
-      local: { hs_channel_volume: { v: 1, map: { 'twitch:kripp': [0.15, 1] } } },
+      url: 'https://www.twitch.tv/vorbo',
+      local: { hs_channel_volume: { v: 1, map: { 'twitch:vorbo': [0.15, 1] } } },
     })
     const v = fakeVideo(win, 1)
     win.document.body.appendChild(v)
@@ -231,7 +231,7 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
   })
 
   test('the reader moving the slider is remembered, per channel', async () => {
-    await boot({ url: 'https://www.twitch.tv/kripp' })
+    await boot({ url: 'https://www.twitch.tv/vorbo' })
     const v = fakeVideo(win, 1)
     win.document.body.appendChild(v)
     await flush(5)
@@ -239,14 +239,14 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     input()
     v.volume = 0.3
     await flush(650)
-    expect(store.local.hs_channel_volume.map['twitch:kripp'][0]).toBe(0.3)
-    expect(Object.keys(store.local.hs_channel_volume.map)).toEqual(['twitch:kripp'])
+    expect(store.local.hs_channel_volume.map['twitch:vorbo'][0]).toBe(0.3)
+    expect(Object.keys(store.local.hs_channel_volume.map)).toEqual(['twitch:vorbo'])
   })
 
   test('unmuting is not a volume choice: the page rewriting its level on unmute loses', async () => {
     await boot({
-      url: 'https://www.twitch.tv/kripp',
-      local: { hs_channel_volume: { v: 1, map: { 'twitch:kripp': [0.15, 1] } } },
+      url: 'https://www.twitch.tv/vorbo',
+      local: { hs_channel_volume: { v: 1, map: { 'twitch:vorbo': [0.15, 1] } } },
     })
     const v = fakeVideo(win, 1)
     const btn = win.document.createElement('button')
@@ -259,11 +259,11 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     v.volume = 0.9 // twitch answers the unmute from its own state
     await flush(650)
     expect(v.volume).toBe(0.15)
-    expect(store.local.hs_channel_volume.map['twitch:kripp'][0]).toBe(0.15)
+    expect(store.local.hs_channel_volume.map['twitch:vorbo'][0]).toBe(0.15)
   })
 
   test('muting does not erase the level', async () => {
-    await boot({ url: 'https://www.twitch.tv/kripp' })
+    await boot({ url: 'https://www.twitch.tv/vorbo' })
     const v = fakeVideo(win, 0.4)
     win.document.body.appendChild(v)
     await flush(5)
@@ -295,8 +295,8 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
 
   test('the setting off: it neither restores nor remembers', async () => {
     await boot({
-      url: 'https://www.twitch.tv/kripp',
-      local: { hs_channel_volume: { v: 1, map: { 'twitch:kripp': [0.15, 1] } } },
+      url: 'https://www.twitch.tv/vorbo',
+      local: { hs_channel_volume: { v: 1, map: { 'twitch:vorbo': [0.15, 1] } } },
       sync: { ui_settings: { channelVolumeMemory: false } },
     })
     const v = fakeVideo(win, 1)
@@ -307,13 +307,13 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     input()
     v.volume = 0.5
     await flush(650)
-    expect(store.local.hs_channel_volume.map['twitch:kripp'][0]).toBe(0.15)
+    expect(store.local.hs_channel_volume.map['twitch:vorbo'][0]).toBe(0.15)
   })
 
   test('inside the twitch embed the key comes from ?channel=', async () => {
     await boot({
-      url: 'https://player.twitch.tv/?channel=kripp&parent=heatsync.org&muted=true',
-      local: { hs_channel_volume: { v: 1, map: { 'twitch:kripp': [0.2, 1] } } },
+      url: 'https://player.twitch.tv/?channel=vorbo&parent=heatsync.org&muted=true',
+      local: { hs_channel_volume: { v: 1, map: { 'twitch:vorbo': [0.2, 1] } } },
     })
     const v = fakeVideo(win, 1)
     win.document.body.appendChild(v)
@@ -325,10 +325,10 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
   // the page is not watched for added nodes: a <video> is met the moment it speaks, wherever and
   // whenever it mounted (a document-wide observer paid for every chat row twitch drew)
   describe('a player is found without watching the page', () => {
-    const remembered = { hs_channel_volume: { v: 1, map: { 'twitch:kripp': [0.15, 1] } } }
+    const remembered = { hs_channel_volume: { v: 1, map: { 'twitch:vorbo': [0.15, 1] } } }
 
     test('one that mounts late, deep inside a column the page draws later', async () => {
-      await boot({ url: 'https://www.twitch.tv/kripp', local: remembered })
+      await boot({ url: 'https://www.twitch.tv/vorbo', local: remembered })
       const column = win.document.createElement('div')
       win.document.body.appendChild(column)
       await flush(5)
@@ -343,7 +343,7 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     })
 
     test('the player twitch replaces on navigation: the new <video> gets the volume too', async () => {
-      await boot({ url: 'https://www.twitch.tv/kripp', local: remembered })
+      await boot({ url: 'https://www.twitch.tv/vorbo', local: remembered })
       const first = fakeVideo(win, 1)
       win.document.body.appendChild(first)
       await flush(5)
@@ -358,7 +358,7 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     })
 
     test('one that is already loaded when it first speaks (a re-parented player starting to play)', async () => {
-      await boot({ url: 'https://www.twitch.tv/kripp', local: remembered })
+      await boot({ url: 'https://www.twitch.tv/vorbo', local: remembered })
       const v = fakeVideo(win, 1)
       win.document.body.appendChild(v)
       await flush(5)
@@ -369,7 +369,7 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     test('one that is in the page before we start is found by the first look', async () => {
       let v
       await boot({
-        url: 'https://www.twitch.tv/kripp',
+        url: 'https://www.twitch.tv/vorbo',
         local: remembered,
         before: (w) => {
           v = fakeVideo(w, 1)
@@ -381,7 +381,7 @@ describe('the glue — a player mounts, the page races us, the reader decides', 
     })
 
     test('nothing observes the document', async () => {
-      await boot({ url: 'https://www.twitch.tv/kripp', local: remembered })
+      await boot({ url: 'https://www.twitch.tv/vorbo', local: remembered })
       const v = fakeVideo(win, 1)
       win.document.body.appendChild(v)
       await flush(5)

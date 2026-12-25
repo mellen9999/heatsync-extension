@@ -22,7 +22,7 @@ describe('tab registry', () => {
     for (const id of ['live', 'feed', 'mentions', 'whispers', 'discover', 'pinned', 'modlog', 'add', 'settings']) {
       expect(api.mcIsReservedTab(id)).toBe(true)
     }
-    expect(api.mcIsReservedTab('xqc')).toBe(false)
+    expect(api.mcIsReservedTab('zq7')).toBe(false)
     expect(api.mcIsReservedTab('popout')).toBe(false)
   })
 
@@ -39,7 +39,7 @@ describe('feed and discover', () => {
     expect(api.mcSubCells('discover')).toEqual([])
     expect(api.mcCellAddress('discover')).toEqual({ tab: 'discover', sub: undefined })
     expect(api.mcCellAddress('feed')).toEqual({ tab: 'feed', sub: undefined })
-    expect(api.mcCanonTab('xqc', 'logs')).toEqual({ id: 'xqc', sub: 'logs' })
+    expect(api.mcCanonTab('zq7', 'logs')).toEqual({ id: 'zq7', sub: 'logs' })
   })
 
   test('each owns its own button, and both sit in the strip feed first', () => {
@@ -69,17 +69,17 @@ describe('mcResolveSub', () => {
   })
 
   test('a channel tab has chat · summary · logs · status; live adds platforms; chat is home', () => {
-    expect(api.mcSubCells('xqc').map((c) => c.id)).toEqual(['chat', 'summary', 'logs', 'status'])
+    expect(api.mcSubCells('zq7').map((c) => c.id)).toEqual(['chat', 'summary', 'logs', 'status'])
     expect(api.mcSubCells('live').map((c) => c.id)).toEqual(['chat', 'summary', 'logs', 'status', 'platforms'])
   })
 
   test('asked cell wins, else the last used, else the first', () => {
-    expect(api.mcResolveSub('xqc', 'logs', {})).toBe('logs')
-    expect(api.mcResolveSub('xqc', undefined, { xqc: 'logs' })).toBe('logs')
-    expect(api.mcResolveSub('xqc', undefined, {})).toBe('chat')
+    expect(api.mcResolveSub('zq7', 'logs', {})).toBe('logs')
+    expect(api.mcResolveSub('zq7', undefined, { zq7: 'logs' })).toBe('logs')
+    expect(api.mcResolveSub('zq7', undefined, {})).toBe('chat')
   })
 
   test('an unknown cell never sticks', () => {
-    expect(api.mcResolveSub('xqc', 'nope', { xqc: 'gone' })).toBe('chat')
+    expect(api.mcResolveSub('zq7', 'nope', { zq7: 'gone' })).toBe('chat')
   })
 })

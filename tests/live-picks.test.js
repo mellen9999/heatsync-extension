@@ -37,7 +37,7 @@ return { bgIrcLivePick, bgIrcHeldPick }`,
   )
   const api = make(
     'https://heatsync.org',
-    { channels: new Map([['nl_kripp', { getAll: () => buf }]]) },
+    { channels: new Map([['nl_vorbo', { getAll: () => buf }]]) },
     (p) => sent.push(p),
     () => {},
     (c) =>
@@ -50,7 +50,7 @@ return { bgIrcLivePick, bgIrcHeldPick }`,
 const frame = (messageId, id = XMAS) => ({
   type: 'chat:refs',
   platform: 'twitch',
-  channel: 'nl_kripp',
+  channel: 'nl_vorbo',
   messageId,
   refs: { YEPPERS: { p: '7tv', id } },
 })
@@ -65,16 +65,16 @@ describe('background: chat:refs', () => {
     buf.push(row)
     bgIrcLivePick(frame('m1'))
     expect(row.hsEmotes.YEPPERS.url).toBe(`https://cdn.7tv.app/emote/${XMAS}/1x.webp`)
-    expect(sent).toEqual([{ type: 'bg_irc_pick', channel: 'nl_kripp', id: 'm1', hsEmotes: row.hsEmotes }])
+    expect(sent).toEqual([{ type: 'bg_irc_pick', channel: 'nl_vorbo', id: 'm1', hsEmotes: row.hsEmotes }])
   })
 
   test('a line that has not come yet is born with the pick', () => {
     const { bgIrcLivePick, bgIrcHeldPick } = bg()
     bgIrcLivePick(frame('m2'))
-    const later = { id: 'm2', channel: 'nl_kripp', text: 'YEPPERS' }
+    const later = { id: 'm2', channel: 'nl_vorbo', text: 'YEPPERS' }
     bgIrcHeldPick(later)
     expect(later.hsEmotes.YEPPERS.url).toBe(`https://cdn.7tv.app/emote/${XMAS}/1x.webp`)
-    const other = { id: 'm3', channel: 'nl_kripp', text: 'YEPPERS' }
+    const other = { id: 'm3', channel: 'nl_vorbo', text: 'YEPPERS' }
     bgIrcHeldPick(other)
     expect(other.hsEmotes).toBeUndefined()
   })
@@ -127,11 +127,11 @@ describe('tab: bg_irc_pick', () => {
       hsEmotes: { YEPPERS: { url: 'https://x/room.webp', provider: '7tv' } },
     }
     const { hsLivePick, count } = tab([row])
-    hsLivePick({ channel: 'nl_kripp', id: 'm1', hsEmotes: hs })
+    hsLivePick({ channel: 'nl_vorbo', id: 'm1', hsEmotes: hs })
     expect(row.hsEmotes.YEPPERS.url).toContain(XMAS)
     expect(row._renderedHtml).toBeNull()
     expect(count()).toBe(1)
-    hsLivePick({ channel: 'nl_kripp', id: 'm1', hsEmotes: hs })
+    hsLivePick({ channel: 'nl_vorbo', id: 'm1', hsEmotes: hs })
     expect(count()).toBe(1)
   })
 
@@ -139,7 +139,7 @@ describe('tab: bg_irc_pick', () => {
     const a = { id: 'm1' }
     const b = { id: 'm2' }
     const { hsLivePick } = tab([a, b])
-    hsLivePick({ channel: 'nl_kripp', id: 'm1', hsEmotes: hs })
+    hsLivePick({ channel: 'nl_vorbo', id: 'm1', hsEmotes: hs })
     expect(a.hsEmotes.YEPPERS.provider).toBe('7tv')
     expect(b.hsEmotes).toBeUndefined()
   })

@@ -35,7 +35,7 @@ const throws = () => {
 describe('_resolveTwitchChannelIdInner transient tagging', () => {
   test('GQL returns an id → found, not transient', async () => {
     const inner = makeInner({ gql: async () => ({ data: { user: { id: '123' } } }), relay: async () => ({}) })
-    expect(await inner('xqc')).toEqual({ id: '123', transient: false })
+    expect(await inner('zq7')).toEqual({ id: '123', transient: false })
   })
 
   test('GQL clean null, relay clean empty → DEFINITIVE not found', async () => {
@@ -45,17 +45,17 @@ describe('_resolveTwitchChannelIdInner transient tagging', () => {
 
   test('GQL throws, relay empty → TRANSIENT (the bug: was rendered "not found")', async () => {
     const inner = makeInner({ gql: throws, relay: async () => ({}) })
-    expect(await inner('xqc')).toEqual({ id: null, transient: true })
+    expect(await inner('zq7')).toEqual({ id: null, transient: true })
   })
 
   test('GQL throws, relay throws → transient', async () => {
     const inner = makeInner({ gql: throws, relay: throws })
-    expect(await inner('xqc')).toEqual({ id: null, transient: true })
+    expect(await inner('zq7')).toEqual({ id: null, transient: true })
   })
 
   test('GQL throws but relay resolves → found (fallback recovered)', async () => {
     const inner = makeInner({ gql: throws, relay: async () => ({ id: '999' }) })
-    expect(await inner('xqc')).toEqual({ id: '999', transient: false })
+    expect(await inner('zq7')).toEqual({ id: '999', transient: false })
   })
 
   test('empty login is not a transient failure', async () => {

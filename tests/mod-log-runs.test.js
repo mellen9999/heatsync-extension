@@ -15,7 +15,7 @@ import { t } from './en-t.js'
 const SLICE = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'mod-log-pane.js'), 'utf8')
 
 let n = 0
-const ev = (action, target, channel = 'forsen', platform = 'twitch', extra = {}) => ({
+const ev = (action, target, channel = 'strm_2', platform = 'twitch', extra = {}) => ({
   id: `${action}:${channel}:${target}:${n++}`,
   action,
   target,
@@ -55,7 +55,7 @@ describe('what counts as a run', () => {
       ev('timeout', 'a'),
       ev('timeout', 'b'),
       ev('timeout', 'c', 'other'),
-      ev('timeout', 'd', 'forsen', 'kick'),
+      ev('timeout', 'd', 'strm_2', 'kick'),
     ])
     expect(shape(items)).toEqual(['run2', 'timeout', 'timeout'])
   })
@@ -131,16 +131,16 @@ describe('the mod-log tab', () => {
 
   test('opens to every original line with its time, who and by whom, newest first; click again folds', () => {
     tab([
-      ev('timeout', 'a', 'forsen', 'twitch', { actor: 'modmo' }),
+      ev('timeout', 'a', 'strm_2', 'twitch', { actor: 'modmo' }),
       ev('timeout', 'b'),
-      ev('ban', 'c', 'forsen', 'twitch', { durationSec: 0 }),
+      ev('ban', 'c', 'strm_2', 'twitch', { durationSec: 0 }),
     ])
     head().click()
     expect(head().getAttribute('aria-expanded')).toBe('true')
     expect(head().textContent).toContain('▾')
     expect(subs()).toHaveLength(3)
     expect(subs().map((r) => r.querySelector('.hs-modlog-body').textContent)).toEqual([
-      modLogLine(ev('ban', 'c', 'forsen', 'twitch', { durationSec: 0 }), t),
+      modLogLine(ev('ban', 'c', 'strm_2', 'twitch', { durationSec: 0 }), t),
       modLogLine(ev('timeout', 'b'), t),
       modLogLine(ev('timeout', 'a'), t),
     ])

@@ -13,7 +13,7 @@ const SRC = mainSource()
 const s = SRC.indexOf('const _lclearCut = new Map()')
 const BLOCK = SRC.slice(s, SRC.indexOf('\nfunction buildMessageDiv', s))
 
-function harness(sources, live = { ch: 'xqc' }) {
+function harness(sources, live = { ch: 'zq7' }) {
   return new Function(
     'mergedTabSources',
     'getLiveChannel',
@@ -36,21 +36,21 @@ describe('/lclear marks the tab, not the room', () => {
   test('other tabs keep everything', () => {
     const l = harness({ live: [[{ time: 100 }], [], []] })
     l.lclearTab('live')
-    expect(l.lclearCutFor('xqc')).toBe(0)
+    expect(l.lclearCutFor('zq7')).toBe(0)
   })
 
   test("the live tab's mark stays with its stream", () => {
-    const live = { ch: 'xqc' }
+    const live = { ch: 'zq7' }
     const l = harness({ live: [[{ time: 100 }], [], []] }, live)
     l.lclearTab('live')
-    live.ch = 'lirik'
+    live.ch = 'st_r7'
     expect(l.lclearCutFor('live')).toBe(0)
-    live.ch = 'xqc'
+    live.ch = 'zq7'
     expect(l.lclearCutFor('live')).toBe(100)
   })
 
   test('an empty tab has nothing to clear', () => {
-    expect(harness({}).lclearTab('lirik')).toBe(false)
+    expect(harness({}).lclearTab('st_r7')).toBe(false)
   })
 })
 

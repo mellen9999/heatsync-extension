@@ -45,60 +45,60 @@ function load(map, setIds) {
 const SET = '01FHJ0QDXG0000Z4X2TRBKR5FG'
 const A = '01AAAAAAAAAAAAAAAAAAAAAAAA'
 const B = '01BBBBBBBBBBBBBBBBBBBBBBBB'
-const actor = { display_name: 'mellen' }
+const actor = { display_name: 'devown' }
 const add = { id: SET, actor, pushed: [{ value: { id: A, name: 'ArnoldSmile', data: {} } }] }
 const pull = { id: SET, actor, pulled: [{ old_value: { id: B, name: 'VinceArrive' } }] }
 
 describe('7TV live update', () => {
   test('with no list: announces the add, leaves the map alone, refetches', async () => {
     const map = {}
-    const { handle, sent, refetched } = load(map, [['nl_kripp', SET]])
+    const { handle, sent, refetched } = load(map, [['nl_vorbo', SET]])
     await handle(add)
     expect(sent.map((m) => m.type)).toEqual(['channel_emote_added'])
-    expect(sent[0]).toMatchObject({ channel: 'nl_kripp', message: 'mellen added 7TV emote ArnoldSmile' })
-    expect(map.nl_kripp).toBeUndefined()
-    expect(refetched).toEqual(['twitch/nl_kripp'])
+    expect(sent[0]).toMatchObject({ channel: 'nl_vorbo', message: 'devown added 7TV emote ArnoldSmile' })
+    expect(map.nl_vorbo).toBeUndefined()
+    expect(refetched).toEqual(['twitch/nl_vorbo'])
   })
 
   test('with no list: announces the removal too', () => {
-    const { handle, sent } = load({}, [['nl_kripp', SET]])
+    const { handle, sent } = load({}, [['nl_vorbo', SET]])
     handle(pull)
     expect(sent.map((m) => [m.type, m.emoteName])).toEqual([['channel_emote_removed', 'VinceArrive']])
   })
 
   test('mid-refetch: announces, keeps the loading sentinel, does not start a second fetch', async () => {
-    const map = { nl_kripp: 'loading' }
-    const { handle, sent, refetched } = load(map, [['nl_kripp', SET]])
+    const map = { nl_vorbo: 'loading' }
+    const { handle, sent, refetched } = load(map, [['nl_vorbo', SET]])
     await handle(add)
     expect(sent.map((m) => m.type)).toEqual(['channel_emote_added'])
-    expect(map.nl_kripp).toBe('loading')
+    expect(map.nl_vorbo).toBe('loading')
     expect(refetched).toEqual([])
   })
 
   test('with a list: patches it and sends the whole patched list', async () => {
     const map = {
-      nl_kripp: [
+      nl_vorbo: [
         { name: 'VinceArrive', hash: B, source: '7tv' },
         { name: 'Kappa', hash: 'k', source: 'twitch' },
       ],
     }
-    const { handle, sent } = load(map, [['nl_kripp', SET]])
+    const { handle, sent } = load(map, [['nl_vorbo', SET]])
     await handle(pull)
     await handle(add)
-    expect(map.nl_kripp.map((e) => e.name)).toEqual(['Kappa', 'ArnoldSmile'])
+    expect(map.nl_vorbo.map((e) => e.name)).toEqual(['Kappa', 'ArnoldSmile'])
     const full = sent.filter((m) => m.type === 'channel_emotes_update').at(-1)
     expect(full.emotes.map((e) => e.name)).toEqual(['Kappa', 'ArnoldSmile'])
   })
 
   test('every channel sharing the set hears it, not just the first', async () => {
-    const { handle, sent } = load({ nl_kripp: [], 'kick/kripp': [] }, [
-      ['nl_kripp', SET],
-      ['kick/kripp', SET],
+    const { handle, sent } = load({ nl_vorbo: [], 'kick/vorbo': [] }, [
+      ['nl_vorbo', SET],
+      ['kick/vorbo', SET],
     ])
     await handle(add)
     expect(sent.filter((m) => m.type === 'channel_emote_added').map((m) => `${m.platform}/${m.channel}`)).toEqual([
-      'twitch/nl_kripp',
-      'kick/kripp',
+      'twitch/nl_vorbo',
+      'kick/vorbo',
     ])
   })
 })

@@ -17,8 +17,8 @@ const IRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'irc.js
 const BG = bgSource()
 
 const queued = []
-const knownUserIds = new Map([['kick:quin', '71092938']]) // quin's LINKED twitch id, from chat
-const knownColors = new Map([['quin', '#112233']]) // a twitch "quin" colour
+const knownUserIds = new Map([['kick:usr9', '10000001']]) // usr9's LINKED twitch id, from chat
+const knownColors = new Map([['usr9', '#112233']]) // a twitch "usr9" colour
 const platSeenColors = new Map()
 const lookupColors = new Map()
 const G = {
@@ -59,7 +59,7 @@ const restore = (prev, keys) => {
 }
 afterAll(() => restore(saved, Object.keys(G)))
 
-const row = (o) => ns.hsNameParts({ name: 'quin', login: 'quin', exact: true, ...o })
+const row = (o) => ns.hsNameParts({ name: 'usr9', login: 'usr9', exact: true, ...o })
 
 describe('a kick line resolves with kick ids and colour, never twitch', () => {
   test('the kick id seats kick_<id>; the linked twitch id chat knows is not borrowed', () => {
@@ -71,9 +71,9 @@ describe('a kick line resolves with kick ids and colour, never twitch', () => {
   })
   test('a twitch colour for the same login never colours a kick line', () => {
     expect(row({ platform: 'kick' }).style).toBe('color:#PALETTE')
-    platSeenColors.set('kick:quin', '#abcdef')
+    platSeenColors.set('kick:usr9', '#abcdef')
     expect(row({ platform: 'kick' }).style).toBe('color:#abcdef')
-    platSeenColors.delete('kick:quin')
+    platSeenColors.delete('kick:usr9')
   })
   test('the kick profile lookup answers the id and the colour, and restyles the row', async () => {
     const el = {
@@ -128,25 +128,25 @@ describe('the frame userId seats the paint id at once', () => {
 
 describe('the colour chain order', () => {
   test('frame colour beats everything', () => {
-    platSeenColors.set('kick:quin', '#abcdef')
+    platSeenColors.set('kick:usr9', '#abcdef')
     expect(row({ platform: 'kick', userId: '77', colour: '#010203' }).style).toBe('color:#010203')
-    platSeenColors.delete('kick:quin')
+    platSeenColors.delete('kick:usr9')
   })
   test('kick: seen in kick chat -> kick profile -> picked -> palette', () => {
-    platSeenColors.set('kick:quin', '#abcdef')
+    platSeenColors.set('kick:usr9', '#abcdef')
     expect(row({ platform: 'kick', userId: '77' }).style).toBe('color:#abcdef')
-    platSeenColors.delete('kick:quin')
+    platSeenColors.delete('kick:usr9')
     expect(row({ platform: 'kick', userId: '77' }).style).toBe('color:#445566')
     expect(row({ platform: 'kick', userId: '78' }).style).toBe('color:#PALETTE')
   })
   test('twitch: chat-seen -> profile lookup -> palette', () => {
     expect(row({ platform: 'twitch', userId: '1' }).style).toBe('color:#112233')
-    knownColors.delete('quin')
-    lookupColors.set('quin', '#334455')
+    knownColors.delete('usr9')
+    lookupColors.set('usr9', '#334455')
     expect(row({ platform: 'twitch', userId: '1' }).style).toBe('color:#334455')
-    lookupColors.delete('quin')
+    lookupColors.delete('usr9')
     expect(row({ platform: 'twitch', userId: '1' }).style).toBe('color:#PALETTE')
-    knownColors.set('quin', '#112233')
+    knownColors.set('usr9', '#112233')
   })
   test('the row asks follow:colors before chat, only for twitch lines', () => {
     expect(MAIN).toContain("if (!userColor && evtPlat === 'twitch') userColor = streamColorMap.get(chLc) || ''")
@@ -207,26 +207,26 @@ describe('follow:history keeps each row colour and userId', () => {
 
 describe('went live at the stream start, in history', () => {
   const NOW = 1_700_000_000_000
-  const info = { start: NOW - 3_600_000, game: 'Just Chatting', userId: '71092938' }
+  const info = { start: NOW - 3_600_000, game: 'Just Chatting', userId: '10000001' }
   test('inserted only when the loaded history reaches back to the start', () => {
-    const e = historyWentLiveEvent('quin69', info, NOW - 4_000_000, NOW)
-    expect(e.text).toBe('[quin69] ◆ went live — Just Chatting')
+    const e = historyWentLiveEvent('usr_q9', info, NOW - 4_000_000, NOW)
+    expect(e.text).toBe('[usr_q9] ◆ went live — Just Chatting')
     expect(e.time).toBe(info.start)
     expect(e.eventClass).toBe('event-online')
-    expect(e.userId).toBe('71092938')
-    expect(historyWentLiveEvent('quin69', info, NOW - 1_000_000, NOW)).toBeNull()
-    expect(historyWentLiveEvent('quin69', info, undefined, NOW)).toBeNull()
-    expect(historyWentLiveEvent('quin69', { ...info, start: NOW + 5 }, NOW - 4_000_000, NOW)).toBeNull()
+    expect(e.userId).toBe('10000001')
+    expect(historyWentLiveEvent('usr_q9', info, NOW - 1_000_000, NOW)).toBeNull()
+    expect(historyWentLiveEvent('usr_q9', info, undefined, NOW)).toBeNull()
+    expect(historyWentLiveEvent('usr_q9', { ...info, start: NOW + 5 }, NOW - 4_000_000, NOW)).toBeNull()
   })
   test('the id is stable per stream, so it can never double', () => {
-    const a = historyWentLiveEvent('quin69', info, NOW - 4_000_000, NOW)
-    const b = historyWentLiveEvent('quin69', info, NOW - 9_000_000, NOW + 60_000)
+    const a = historyWentLiveEvent('usr_q9', info, NOW - 4_000_000, NOW)
+    const b = historyWentLiveEvent('usr_q9', info, NOW - 9_000_000, NOW + 60_000)
     expect(a.id).toBe(b.id)
-    expect(a.id).toBe(`went-live:quin69:${info.start}`)
+    expect(a.id).toBe(`went-live:usr_q9:${info.start}`)
   })
   test('no game: just "went live"; a hostile id is dropped', () => {
-    const e = historyWentLiveEvent('quin69', { start: info.start, userId: 'x<y' }, NOW - 4_000_000, NOW)
-    expect(e.text).toBe('[quin69] ◆ went live')
+    const e = historyWentLiveEvent('usr_q9', { start: info.start, userId: 'x<y' }, NOW - 4_000_000, NOW)
+    expect(e.text).toBe('[usr_q9] ◆ went live')
     expect(e.userId).toBe('')
   })
   test('gated by the online toggle, inserted by id, no notification or tab light', () => {

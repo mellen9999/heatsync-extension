@@ -24,7 +24,7 @@ const SRC = [
 const SET = '01K5TYZV0WRV2EBMKRN837ZJZ1'
 const A = '01AAAAAAAAAAAAAAAAAAAAAAAA'
 const PO = '01GRFD753000091TEC1A28HC2X'
-const KEY = 'twitch/mellen9999'
+const KEY = 'twitch/devown9999'
 
 function load() {
   const sent = []

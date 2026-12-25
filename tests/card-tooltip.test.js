@@ -70,8 +70,8 @@ const { renderProfileCard, hsExtRenderBio, computeSubTenureRow, computeFollowage
   makeCardL10n(t).hsCardHtmlL10n,
   hsCardRelativeTime,
   hsCardTenureMonths,
-  () => 'forsen',
-  new Map([['forsen', new Map([['x', 14]])]]),
+  () => 'strm_2',
+  new Map([['strm_2', new Map([['x', 14]])]]),
   'viewerlogin',
   (m) => m.user.toLowerCase() === 'viewerlogin',
   t,
@@ -142,11 +142,11 @@ describe('renderProfileCard runs through the shared card pipeline', () => {
 describe('renderProfileCard extras flow through the model, not a DOM patch', () => {
   test('extras.sheetRows lands in the sheet on the FIRST render, no post-render append needed', () => {
     const html = renderProfileCard(PROFILE, 'twitch', {
-      sheetRows: [{ k: 'ch-sub', label: 'ch sub', value: 'forsen 1y 2mo', tone: 'ch' }],
+      sheetRows: [{ k: 'ch-sub', label: 'ch sub', value: 'strm_2 1y 2mo', tone: 'ch' }],
     })
     expect(html).toContain('data-tone="ch"')
     expect(html).toContain('ch sub')
-    expect(html).toContain('forsen 1y 2mo')
+    expect(html).toContain('strm_2 1y 2mo')
   })
 
   test('extras.pronouns renders the pronoun chip inline, in .hs-card-identity', () => {
@@ -162,7 +162,7 @@ describe('renderProfileCard extras flow through the model, not a DOM patch', () 
 describe('computeSubTenureRow — sync, no fetch (host-only IRC data)', () => {
   test('a known chatter in a channel that is not you gets a "ch sub" row', () => {
     const row = computeSubTenureRow('x', null)
-    expect(row).toEqual({ k: 'sub-tenure', label: 'ch sub', value: 'forsen 1y 2mo', tone: 'ch' })
+    expect(row).toEqual({ k: 'sub-tenure', label: 'ch sub', value: 'strm_2 1y 2mo', tone: 'ch' })
   })
 
   test('an unknown chatter yields no row', () => {
@@ -170,7 +170,7 @@ describe('computeSubTenureRow — sync, no fetch (host-only IRC data)', () => {
   })
 
   test('msgChannel overrides the tab-level channel context when given', () => {
-    // getTooltipChannelContext is stubbed to always return 'forsen' here — a
+    // getTooltipChannelContext is stubbed to always return 'strm_2' here — a
     // msgChannel for a channel with no subTenureMap entry must still win
     // (never silently fall back to the tab context).
     expect(computeSubTenureRow('x', 'someotherchannel')).toBeNull()
@@ -179,19 +179,19 @@ describe('computeSubTenureRow — sync, no fetch (host-only IRC data)', () => {
 
 describe('computeFollowageRows — pure row-building from a resolved lookupFollowage() result', () => {
   test('not following renders a dim "not following" row, never a guess', () => {
-    const rows = computeFollowageRows('forsen', false, { followedAt: null })
-    expect(rows).toContainEqual({ k: 'ch-follow', label: 'ch follow', value: 'not following forsen', tone: 'dim' })
+    const rows = computeFollowageRows('strm_2', false, { followedAt: null })
+    expect(rows).toContainEqual({ k: 'ch-follow', label: 'ch follow', value: 'not following strm_2', tone: 'dim' })
   })
 
   test('following renders the ch-follow age', () => {
-    const rows = computeFollowageRows('forsen', false, { followedAt: new Date(Date.now() - 86400000).toISOString() })
+    const rows = computeFollowageRows('strm_2', false, { followedAt: new Date(Date.now() - 86400000).toISOString() })
     const row = rows.find((r) => r.k === 'ch-follow')
-    expect(row.value).toContain('forsen')
+    expect(row.value).toContain('strm_2')
     expect(row.tone).toBe('ch')
   })
 
   test('self-channel skips the literal ch-follow row (dedupes against the model rel row)', () => {
-    const rows = computeFollowageRows('forsen', true, {
+    const rows = computeFollowageRows('strm_2', true, {
       followedAt: '2020-01-01T00:00:00Z',
       channelFollowedAt: '2021-01-01T00:00:00Z',
     })
@@ -200,7 +200,7 @@ describe('computeFollowageRows — pure row-building from a resolved lookupFollo
   })
 
   test('follower count always renders when present, either way, through the real formatCompact', () => {
-    const rows = computeFollowageRows('forsen', true, { followerCount: 1234 })
+    const rows = computeFollowageRows('strm_2', true, { followerCount: 1234 })
     expect(rows.find((r) => r.k === 'followers').value).toBe('1.2K')
   })
 })

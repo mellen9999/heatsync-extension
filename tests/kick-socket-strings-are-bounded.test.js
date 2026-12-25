@@ -27,8 +27,8 @@ const rig = () =>
     function bgKickBroadcastMod(m) { mods.push(m) }
     function bgKickIngest(m) { ingested.push(m) }
     function _kickSrcBump() {}
-    function _kpSlugForChatroom(id) { return id === 1279951 ? 'chessbrah' : null }
-    function _kpSlugForChannelId(id) { return String(id) === '1286990' ? 'chessbrah' : null }
+    function _kpSlugForChatroom(id) { return id === 1279951 ? 'strm_c_16' : null }
+    function _kpSlugForChannelId(id) { return String(id) === '1286990' ? 'strm_c_16' : null }
     ${['kpStr', '_kpEventParse', '_kpEventSlug', '_kpPinPlainText', '_kpHandleChatEvent', '_kpHandleModEvent', '_kpHandleSubEvent', '_kpHandlePinEvent', '_kpHandleKicksEvent', '_kpHandleHostEvent', '_kpHandlePollEvent'].map((n) => extractFn(BG, n)).join('\n')}
     return { _kpHandleChatEvent, _kpHandleModEvent, _kpHandleSubEvent, _kpHandlePinEvent, _kpHandleKicksEvent, _kpHandleHostEvent, _kpHandlePollEvent, sent, mods, ingested }
   `)()
@@ -66,7 +66,7 @@ describe('chat line', () => {
       frame({
         id: 7,
         content: { a: 1 },
-        sender: { username: ['x'], id: 86009526, identity: { color: 5, badges: 'vip' } },
+        sender: { username: ['x'], id: 10000003, identity: { color: 5, badges: 'vip' } },
       }),
     )
     expect(r.sent[0].data).toMatchObject({
@@ -75,7 +75,7 @@ describe('chat line', () => {
       content: '',
       color: '',
       badges: [],
-      senderId: 86009526,
+      senderId: 10000003,
       id: '',
     })
     r._kpHandleChatEvent(

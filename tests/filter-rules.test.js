@@ -286,12 +286,12 @@ test('no match: hide=false, highlight=null', () => {
 test('scope: all-scope rule fires regardless of channelKey', () => {
   compileFilterRules([rule({ scope: 'all' })])
   expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), null).highlight).toBe('#ff0000')
-  expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), 'xqc').highlight).toBe('#ff0000')
+  expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), 'zq7').highlight).toBe('#ff0000')
 })
 
 test('scope: channel-scoped rule only fires for matching channelKey', () => {
-  compileFilterRules([rule({ scope: 'xqc' })])
-  expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), 'xqc').highlight).toBe('#ff0000')
+  compileFilterRules([rule({ scope: 'zq7' })])
+  expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), 'zq7').highlight).toBe('#ff0000')
   expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), 'other').highlight).toBe(null)
   expect(evaluateFilterRules(makeMsg({ text: 'hello world' }), null).highlight).toBe(null)
 })
@@ -299,12 +299,12 @@ test('scope: channel-scoped rule only fires for matching channelKey', () => {
 test('scope: all-scope + channel-scope both apply on matching channel', () => {
   compileFilterRules([
     rule({ id: 'a1', scope: 'all', action: 'highlight', color: '#ff0000' }),
-    rule({ id: 'a2', scope: 'xqc', action: 'highlight', color: '#00ff00' }),
+    rule({ id: 'a2', scope: 'zq7', action: 'highlight', color: '#00ff00' }),
   ])
   // all-scope fires for non-matching channel (first highlight wins)
   expect(evaluateFilterRules(makeMsg({ text: 'hello' }), 'other').highlight).toBe('#ff0000')
   // both fire for matching channel — first (all-scope) wins
-  expect(evaluateFilterRules(makeMsg({ text: 'hello' }), 'xqc').highlight).toBe('#ff0000')
+  expect(evaluateFilterRules(makeMsg({ text: 'hello' }), 'zq7').highlight).toBe('#ff0000')
 })
 
 // ── first highlight wins (not last) ──────────────────────────────────────────
@@ -500,10 +500,10 @@ test('expr: highlight action returns color', () => {
 // ── youtube rows: @handle authors and list-shaped badges ──────────────────────
 
 test('user rule matches a youtube @handle author with or without the @', () => {
-  compileFilterRules([rule({ match: { type: 'user', value: 'drdisrespect' } })])
-  expect(evaluateFilterRules(makeMsg({ user: '@DrDisrespect', platform: 'youtube' }), null).highlight).toBe('#ff0000')
-  compileFilterRules([rule({ match: { type: 'user', value: '@drdisrespect' } })])
-  expect(evaluateFilterRules(makeMsg({ user: '@DrDisrespect', platform: 'youtube' }), null).highlight).toBe('#ff0000')
+  compileFilterRules([rule({ match: { type: 'user', value: 'streamer_d_3' } })])
+  expect(evaluateFilterRules(makeMsg({ user: '@Streamer_d_3', platform: 'youtube' }), null).highlight).toBe('#ff0000')
+  compileFilterRules([rule({ match: { type: 'user', value: '@streamer_d_3' } })])
+  expect(evaluateFilterRules(makeMsg({ user: '@Streamer_d_3', platform: 'youtube' }), null).highlight).toBe('#ff0000')
 })
 
 test('badge rule matches youtube list badges (owner / moderator / mod alias)', () => {

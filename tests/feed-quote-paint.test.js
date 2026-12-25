@@ -2,7 +2,7 @@
  * Regression tests for the "quote/reply reference row missing HeatSync name
  * paint" bug (multichat overlay).
  *
- * The overlay's inline feed-post row — the `>>1w [OP] mellen: ...` quote row
+ * The overlay's inline feed-post row — the `>>1w [OP] devown: ...` quote row
  * that appears in twitch/kick/youtube chat when a followed user posts on the
  * HeatSync following feed (src/multichat/main.js, `m.type === 'feed-post'`
  * branch inside buildMessageDiv) — rendered the poster's name with a flat
@@ -68,22 +68,22 @@ const SOME_HS_PAINT = { cls: 'hsp-abc123', html: '<span>@</span><span>m</span>',
 
 describe('buildFeedQuoteUserLink — inline feed-post quote row username anchor', () => {
   test('no uid, no paint: falls back to plain per-post color, name escaped', () => {
-    const html = buildFeedQuoteUserLink('mellen', '', null, '', '#ff8700')
+    const html = buildFeedQuoteUserLink('devown', '', null, '', '#ff8700')
     expect(html).toContain('class="hs-mc-user hs-mc-mention hs-mention"')
     expect(html).not.toContain('data-uid')
     expect(html).toContain('style="color:#ff8700"')
-    expect(html).toContain('>mellen<')
+    expect(html).toContain('>devown<')
   })
 
   test('uid resolved but no paint cached yet: still plain color, but data-uid is present so a later paint retro-applies', () => {
-    const html = buildFeedQuoteUserLink('mellen', '73266147', null, '', '#ff8700')
+    const html = buildFeedQuoteUserLink('devown', '73266147', null, '', '#ff8700')
     expect(html).toContain('data-uid="73266147"')
     expect(html).toContain('style="color:#ff8700"')
     expect(html).not.toContain('hsp-')
   })
 
   test('HeatSync paint resolved: wins over color, adds the hsp-* class, clears inline style, uses paint html', () => {
-    const html = buildFeedQuoteUserLink('mellen', '73266147', SOME_HS_PAINT, '', '#ff8700')
+    const html = buildFeedQuoteUserLink('devown', '73266147', SOME_HS_PAINT, '', '#ff8700')
     expect(html).toContain('class="hs-mc-user hs-mc-mention hs-mention hsp-abc123"')
     expect(html).toContain('data-uid="73266147"')
     expect(html).toContain(' data-hs-paint-split="1"')
@@ -92,13 +92,13 @@ describe('buildFeedQuoteUserLink — inline feed-post quote row username anchor'
   })
 
   test('7TV paint style resolved but no HeatSync paint: 7TV style wins over the plain per-post color', () => {
-    const html = buildFeedQuoteUserLink('mellen', '73266147', null, 'color:#ff0000;text-shadow:0 0 2px #fff', '#ff8700')
+    const html = buildFeedQuoteUserLink('devown', '73266147', null, 'color:#ff0000;text-shadow:0 0 2px #fff', '#ff8700')
     expect(html).toContain('style="color:#ff0000;text-shadow:0 0 2px #fff"')
     expect(html).not.toContain('#ff8700')
   })
 
   test('HeatSync paint still wins even when a 7TV paintStyle is also present (precedence)', () => {
-    const html = buildFeedQuoteUserLink('mellen', '73266147', SOME_HS_PAINT, 'color:#ff0000', '#ff8700')
+    const html = buildFeedQuoteUserLink('devown', '73266147', SOME_HS_PAINT, 'color:#ff0000', '#ff8700')
     expect(html).toContain('style="--hsp-t:1720000000.000s;--hs-name-c:#ff8700;"')
     expect(html).not.toContain('#ff0000')
   })

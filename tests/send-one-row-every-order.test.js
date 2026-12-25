@@ -275,7 +275,7 @@ describe('a send with no send id', () => {
         noSendId: true,
       })
       const who = r.strict.map((m) => m.user).sort()
-      if (who.join() !== ['mellen', 'mellen_k', 'rando_k'].sort().join())
+      if (who.join() !== ['devown', 'devown_k', 'rando_k'].sort().join())
         bad.push(`${label(order)} => rows ${who.join(', ')}`)
       if (r.healed.length !== 3) bad.push(`${label(order)} => ${r.healed.length} rows after one more render`)
     }
@@ -317,9 +317,9 @@ describe('the duplicate paths, named', () => {
         plats,
         events: ['echo:twitch', 'echo:kick', 'origin:twitch', 'origin:kick'],
       })
-      expect(rows(byOrigin)).toEqual(['mellen:[H]'])
+      expect(rows(byOrigin)).toEqual(['devown:[H]'])
       const bySeed = await run({ kind, plats, events: ['echo:twitch', 'echo:kick', 'seed'] })
-      expect(rows(bySeed)).toEqual(['mellen:[H]'])
+      expect(rows(bySeed)).toEqual(['devown:[H]'])
     })
   }
 
@@ -329,7 +329,7 @@ describe('the duplicate paths, named', () => {
       plats: ['twitch', 'kick'],
       events: ['echo:twitch', 'echo:kick', 'origin:twitch', 'origin:kick'],
     })
-    expect(rows(r)).toEqual(['mellen:[H]'])
+    expect(rows(r)).toEqual(['devown:[H]'])
   })
 
   test('the notice after the twitch echo: the row it marks [H] keeps its twitch identity, so its origin finds it', async () => {
@@ -372,7 +372,7 @@ describe('the duplicate paths, named', () => {
     })
     // the dropped twitch echo asks for the render that folds it: the earliest leg (twitch's,
     // sent 800ms before youtube's) stands, one row, [H], with its twitch badges
-    expect(rows(b)).toEqual(['mellen:[H]'])
+    expect(rows(b)).toEqual(['devown:[H]'])
     expect(b.healed).toHaveLength(1)
   })
 
@@ -384,7 +384,7 @@ describe('the duplicate paths, named', () => {
       events: ['echo:twitch', 'other:kick'],
       strangers: ['kick'],
     })
-    expect(r.strict.map((m) => m.user).sort()).toEqual(['mellen', 'rando_k'])
+    expect(r.strict.map((m) => m.user).sort()).toEqual(['devown', 'rando_k'])
   })
 
   test("the notice does not hide a stranger's identical line", async () => {
@@ -394,7 +394,7 @@ describe('the duplicate paths, named', () => {
       events: ['other:kick', 'echo:twitch', 'notice'],
       strangers: ['kick'],
     })
-    expect(r.healed.map((m) => m.user).sort()).toEqual(['mellen', 'rando_k'])
+    expect(r.healed.map((m) => m.user).sort()).toEqual(['devown', 'rando_k'])
   })
 
   test('a line typed natively after the dedup window does not inherit the old send id', async () => {

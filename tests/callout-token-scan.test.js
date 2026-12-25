@@ -42,11 +42,11 @@ const tok = (u, c, n, k) => btoa(`${u}:${c}:${n}:${k}`)
 
 describe('decodeCalloutToken', () => {
   test('accepts a real sub-anniversary token and splits it', () => {
-    const got = decodeCalloutToken(tok('73266147', '29795919', 107, 'cumulative'))
+    const got = decodeCalloutToken(tok('73266147', '10000002', 107, 'cumulative'))
     expect(got).toEqual({
-      raw: tok('73266147', '29795919', 107, 'cumulative'),
+      raw: tok('73266147', '10000002', 107, 'cumulative'),
       userId: '73266147',
-      channelId: '29795919',
+      channelId: '10000002',
       count: 107,
       kind: 'cumulative',
     })
@@ -64,8 +64,8 @@ describe('decodeCalloutToken', () => {
       'chat-line-73266147',
       '3f8a1c92-0b41-4f0e-9a2f-1d6c7b2e5a10',
       btoa('not:a:token'),
-      btoa('73266147:29795919:107'),
-      btoa('73266147:29795919:107:cumulative:extra'),
+      btoa('73266147:10000002:107'),
+      btoa('73266147:10000002:107:cumulative:extra'),
       btoa('a:b:c:d'),
     ]) {
       expect(decodeCalloutToken(s)).toBeNull()
@@ -86,8 +86,8 @@ describe('fiberTokenScan', () => {
   }
 
   test('finds the token twitch hides in a react key', () => {
-    const t = tok('73266147', '29795919', 107, 'cumulative')
-    expect(fiberTokenScan(tree(t))).toMatchObject({ token: t, channelId: '29795919', count: 107, kind: 'cumulative' })
+    const t = tok('73266147', '10000002', 107, 'cumulative')
+    expect(fiberTokenScan(tree(t))).toMatchObject({ token: t, channelId: '10000002', count: 107, kind: 'cumulative' })
   })
 
   test('reports nothing rather than guessing when the tree has no token', () => {
@@ -170,7 +170,7 @@ describe('calloutTokenMatches', () => {
   test('a real scan result satisfies the real gate end to end', () => {
     // The join the rename exists to protect: whatever fiberTokenScan names its
     // fields, the gate has to read the same ones.
-    const t = tok('73266147', '29795919', 107, 'cumulative')
+    const t = tok('73266147', '10000002', 107, 'cumulative')
     const leaf = { key: t, child: null, sibling: null }
     const scan = fiberTokenScan({ __fiber: { key: null, child: leaf, sibling: null } })
     expect(calloutTokenMatches(scan, { kind: 'cumulative', count: 107 })).toBe(true)

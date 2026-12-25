@@ -54,8 +54,8 @@ const httpFail = () => ({ ok: false })
 
 describe('resolveTwitchLoginById', () => {
   test('resolves a numeric channel id to its login via the public GQL endpoint', async () => {
-    const h = makeHarness({ responses: [ok('asmongold')] })
-    expect(await h.resolveTwitchLoginById('123456')).toBe('asmongold')
+    const h = makeHarness({ responses: [ok('strm_kk_6')] })
+    expect(await h.resolveTwitchLoginById('123456')).toBe('strm_kk_6')
     expect(h.calls).toHaveLength(1)
     expect(h.calls[0].url).toBe('https://gql.twitch.tv/gql')
     expect(h.calls[0].body.query).toContain('id: "123456"')
@@ -63,15 +63,15 @@ describe('resolveTwitchLoginById', () => {
   })
 
   test('strips non-digit characters from the id before querying', async () => {
-    const h = makeHarness({ responses: [ok('mellen')] })
+    const h = makeHarness({ responses: [ok('devown')] })
     await h.resolveTwitchLoginById('abc123xyz')
     expect(h.calls[0].body.query).toContain('id: "123"')
   })
 
   test('a second lookup for the same id hits the cache, not the network', async () => {
-    const h = makeHarness({ responses: [ok('asmongold')] })
+    const h = makeHarness({ responses: [ok('strm_kk_6')] })
     await h.resolveTwitchLoginById('123456')
-    expect(await h.resolveTwitchLoginById('123456')).toBe('asmongold')
+    expect(await h.resolveTwitchLoginById('123456')).toBe('strm_kk_6')
     expect(h.calls).toHaveLength(1)
   })
 

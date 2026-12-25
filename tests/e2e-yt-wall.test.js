@@ -30,7 +30,7 @@ test("s9's youtube legs are named yt-live-x, yt-back-to-live: they are youtube f
     true,
   )
   expect(excusedByYtWall(S9, 'ff kick-hop-ramee: panel never mounted', undefined, true)).toBe(false)
-  expect(excusedByYtWall(S9, 'ff tw-hop-hasanabi: chat did not flow', undefined, true)).toBe(false)
+  expect(excusedByYtWall(S9, 'ff tw-hop-strm_h_7: chat did not flow', undefined, true)).toBe(false)
 })
 
 test('on a desk the wall still counts, and a twitch or kick finding in the same scenario always counts', async () => {

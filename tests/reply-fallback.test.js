@@ -21,8 +21,8 @@ const flush = async () => {
   for (let i = 0; i < 30; i++) await Promise.resolve()
 }
 
-const KICK_ROW = { msgId: 'k-1', user: 'mellen', platform: 'kick' }
-const TWITCH_ROW = { msgId: 't-1', user: 'mellen', platform: 'twitch' }
+const KICK_ROW = { msgId: 'k-1', user: 'devown', platform: 'kick' }
+const TWITCH_ROW = { msgId: 't-1', user: 'devown', platform: 'twitch' }
 
 /**
  * @param {{channel?: object, kick?: 'out'|'in'|'unknown', kickAnswer?: any, twitchIn?: boolean}} o
@@ -94,7 +94,7 @@ function rig(o = {}) {
     irc: null,
     kickChat: {
       channels: new Map([
-        ['streamerk', { getAll: () => [{ id: 'k-1', text: 'first message wasnt Hmm', user: 'mellen', userId: '42' }] }],
+        ['streamerk', { getAll: () => [{ id: 'k-1', text: 'first message wasnt Hmm', user: 'devown', userId: '42' }] }],
       ]),
     },
     sendIrcMessage: (channel, text, _tok, replyId) => {
@@ -131,7 +131,7 @@ describe('a reply to a kick line while you are signed out of kick', () => {
     const r = rig({ kick: 'out' })
     await r.send('first message wasnt Hmm', KICK_ROW)
     expect(r.calls.kick).toEqual([])
-    expect(r.calls.irc).toEqual([{ channel: 'streamer', text: '@mellen first message wasnt Hmm', replyId: null }])
+    expect(r.calls.irc).toEqual([{ channel: 'streamer', text: '@devown first message wasnt Hmm', replyId: null }])
     expect(r.calls.toasts).toEqual([['mc_send_skipped:twitch|kick', 'info']])
     expect(r.calls.failed).toEqual([])
   })
@@ -139,7 +139,7 @@ describe('a reply to a kick line while you are signed out of kick', () => {
   test('a /me reply keeps its action and takes the @name inside it', async () => {
     const r = rig({ kick: 'out' })
     await r.send('/me waves', KICK_ROW)
-    expect(r.calls.irc.map((c) => c.text)).toEqual(['\x01ACTION @mellen waves\x01'])
+    expect(r.calls.irc.map((c) => c.text)).toEqual(['\x01ACTION @devown waves\x01'])
   })
 
   test('the sent-lines history keeps what was typed, not the @name', async () => {
@@ -150,8 +150,8 @@ describe('a reply to a kick line while you are signed out of kick', () => {
 
   test('a name already typed is not doubled', async () => {
     const r = rig({ kick: 'out' })
-    await r.send('@Mellen gg', KICK_ROW)
-    expect(r.calls.irc.map((c) => c.text)).toEqual(['@Mellen gg'])
+    await r.send('@Devown gg', KICK_ROW)
+    expect(r.calls.irc.map((c) => c.text)).toEqual(['@Devown gg'])
   })
 
   test('a tab with a chosen set keeps it: the answered kick is not added, a leg turned off stays off', async () => {
@@ -160,7 +160,7 @@ describe('a reply to a kick line while you are signed out of kick', () => {
     })
     await r.send('gg', KICK_ROW)
     expect(r.calls.kick).toEqual([])
-    expect(r.calls.irc.map((c) => c.text)).toEqual(['@mellen gg'])
+    expect(r.calls.irc.map((c) => c.text)).toEqual(['@devown gg'])
   })
 
   test('nothing else to send on (a kick-only tab): the reply stays on kick and the send says how to sign in', async () => {
@@ -189,7 +189,7 @@ describe('a reply to a kick line while you are logged into kick', () => {
       {
         slug: 'streamerk',
         text: 'gg',
-        reply: { id: 'k-1', content: 'first message wasnt Hmm', senderId: '42', senderUsername: 'mellen' },
+        reply: { id: 'k-1', content: 'first message wasnt Hmm', senderId: '42', senderUsername: 'devown' },
       },
     ])
     expect(r.calls.toasts).toEqual([])
@@ -208,13 +208,13 @@ describe('kick answers "not logged in" to a reply nobody knew was unlinked', () 
     const r = rig({ kick: 'unknown', kickAnswer: 'kick_not_logged_in' })
     await r.send('gg', KICK_ROW)
     expect(r.calls.kick.length).toBe(1)
-    expect(r.calls.irc).toEqual([{ channel: 'streamer', text: '@mellen gg', replyId: null }])
+    expect(r.calls.irc).toEqual([{ channel: 'streamer', text: '@devown gg', replyId: null }])
     expect(r.calls.toasts).toEqual([['mc_send_skipped:twitch|kick', 'info']])
     expect(r.calls.failed).toEqual([])
     // and kick is skipped from now on: the next reply does not try it again
     await r.send('again', KICK_ROW)
     expect(r.calls.kick.length).toBe(1)
-    expect(r.calls.irc.map((c) => c.text)).toEqual(['@mellen gg', '@mellen again'])
+    expect(r.calls.irc.map((c) => c.text)).toEqual(['@devown gg', '@devown again'])
   })
 
   test('a chosen set is never handed off: a leg you turned off gets nothing', async () => {

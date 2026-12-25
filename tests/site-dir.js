@@ -31,7 +31,7 @@ export function siteDir(probe) {
   }
   const candidates = [
     ...['..', '../..', '../../..', '../../../..'].map((up) => resolve(HERE, up, 'heatsync')),
-    '/home/mellen/projects/heatsync',
+    `${process.env.HOME}/projects/heatsync`,
   ]
   return candidates.find((p) => existsSync(join(p, probe))) ?? null
 }

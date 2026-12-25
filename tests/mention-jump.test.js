@@ -38,7 +38,7 @@ function line(m, inner = '<span class="hs-mc-text">hello</span>') {
 const pane = () => doc.getElementById('hs-mc-messages')
 const marked = () => [...doc.querySelectorAll(`.${MARK}`)]
 
-const MENTION = { id: 'm1', user: 'bob', text: 'hey @me', channel: 'forsen', time: 5 }
+const MENTION = { id: 'm1', user: 'bob', text: 'hey @me', channel: 'strm_2', time: 5 }
 
 /**
  * env.tabs: tab id -> the rows that tab draws when it opens (and `older`: rows drawn one step
@@ -49,11 +49,11 @@ function rig(over = {}) {
   doc = win.document
   doc.body.innerHTML = '<div id="hs-mc-messages"></div><button id="hs-mc-new-msgs" style="display:none"></button>'
   env = {
-    lookup: { twitch: new Map([['forsen', { id: 'tab-forsen' }]]), kick: new Map(), byId: new Map() },
+    lookup: { twitch: new Map([['strm_2', { id: 'tab-strm_2' }]]), kick: new Map(), byId: new Map() },
     yt: new Map(),
     liveShown: false,
-    tabs: { 'tab-forsen': () => [line(MENTION)] },
-    buffers: { 'tab-forsen': [MENTION] },
+    tabs: { 'tab-strm_2': () => [line(MENTION)] },
+    buffers: { 'tab-strm_2': [MENTION] },
     older: [],
     switched: [],
     toasts: [],
@@ -138,7 +138,7 @@ describe('a click on a mention', () => {
     click(row.querySelector('.hs-mc-text'))
     await wait(20)
     const at = [...pane().children]
-    expect(env.switched).toEqual(['tab-forsen'])
+    expect(env.switched).toEqual(['tab-strm_2'])
     expect(at.length).toBe(1)
     expect(at[0].scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'instant' })
     expect(marked()).toEqual(at)
@@ -157,10 +157,10 @@ describe('a click on a mention', () => {
   })
 
   test('a second jump takes the mark off the first line', async () => {
-    const other = { id: 'm2', user: 'amy', text: '@me hi', channel: 'forsen', time: 6 }
+    const other = { id: 'm2', user: 'amy', text: '@me hi', channel: 'strm_2', time: 6 }
     const rows = [line(MENTION), line(other)]
-    env.tabs['tab-forsen'] = () => rows
-    env.buffers['tab-forsen'] = [MENTION, other]
+    env.tabs['tab-strm_2'] = () => rows
+    env.buffers['tab-strm_2'] = [MENTION, other]
     await api.mentionJump(mentionsPane())
     expect(marked()).toEqual([rows[0]])
     api.setTab('mentions')
@@ -196,7 +196,7 @@ describe('a click on a mention', () => {
 
   test('only the mentions tab: a click in a channel tab is not a jump', async () => {
     const row = mentionsPane()
-    api.setTab('tab-forsen')
+    api.setTab('tab-strm_2')
     click(row)
     await wait(20)
     expect(env.switched).toEqual([])
@@ -209,7 +209,7 @@ describe('where it was said', () => {
     const row = mentionsPane()
     expect(await api.mentionJump(row)).toBe(false)
     expect(env.switched).toEqual([])
-    expect(env.toasts).toEqual([['forsen is not open as a tab', 'info']])
+    expect(env.toasts).toEqual([['strm_2 is not open as a tab', 'info']])
     expect(marked()).toEqual([])
   })
 
@@ -223,9 +223,9 @@ describe('where it was said', () => {
   })
 
   test('a kick line reads the kick map', () => {
-    env.lookup.kick.set('xqc', { id: 'tab-xqc' })
-    expect(api.mentionSourceTab({ id: 'k', channel: 'xqc', platform: 'kick' })).toBe('tab-xqc')
-    expect(api.mentionSourceTab({ id: 'k', channel: 'forsen', platform: 'kick' })).toBe('')
+    env.lookup.kick.set('zq7', { id: 'tab-zq7' })
+    expect(api.mentionSourceTab({ id: 'k', channel: 'zq7', platform: 'kick' })).toBe('tab-zq7')
+    expect(api.mentionSourceTab({ id: 'k', channel: 'strm_2', platform: 'kick' })).toBe('')
   })
 
   test('a youtube line is found in the buffer of the tab it joined', () => {
@@ -244,9 +244,9 @@ describe('where it was said', () => {
 
 describe('when the line is not on screen', () => {
   test('older than the rows drawn: it draws further back, as scrolling to the top does', async () => {
-    const old = { id: 'old', user: 'bob', text: '@me', channel: 'forsen', time: 1 }
-    env.tabs['tab-forsen'] = () => [line({ id: 'x' })]
-    env.buffers['tab-forsen'] = [old, { id: 'x' }]
+    const old = { id: 'old', user: 'bob', text: '@me', channel: 'strm_2', time: 1 }
+    env.tabs['tab-strm_2'] = () => [line({ id: 'x' })]
+    env.buffers['tab-strm_2'] = [old, { id: 'x' }]
     env.older = [[line({ id: 'y' })], [line(old)]]
     const row = mentionsPane(old)
     expect(await api.mentionJump(row)).toBe(true)
@@ -257,11 +257,11 @@ describe('when the line is not on screen', () => {
   })
 
   test('gone from the buffer: the tab is left open at its tail, and it says so', async () => {
-    env.buffers['tab-forsen'] = [{ id: 'x' }]
-    env.tabs['tab-forsen'] = () => [line({ id: 'x' })]
+    env.buffers['tab-strm_2'] = [{ id: 'x' }]
+    env.tabs['tab-strm_2'] = () => [line({ id: 'x' })]
     const row = mentionsPane()
     expect(await api.mentionJump(row)).toBe(false)
-    expect(env.switched).toEqual(['tab-forsen'])
+    expect(env.switched).toEqual(['tab-strm_2'])
     expect(env.toasts).toEqual([['that line has scrolled out of its tab', 'info']])
     expect(marked()).toEqual([])
     expect(api.paused()).toBe(false) // nothing was held: the tail still follows
@@ -269,9 +269,9 @@ describe('when the line is not on screen', () => {
   })
 
   test('in the buffer but never drawn (a rule hides it): it stops asking, lets go of the pause, and says so', async () => {
-    const hidden = { id: 'h', user: 'bob', text: '@me', channel: 'forsen', time: 1 }
-    env.buffers['tab-forsen'] = [hidden, { id: 'x' }]
-    env.tabs['tab-forsen'] = () => [line({ id: 'x' })]
+    const hidden = { id: 'h', user: 'bob', text: '@me', channel: 'strm_2', time: 1 }
+    env.buffers['tab-strm_2'] = [hidden, { id: 'x' }]
+    env.tabs['tab-strm_2'] = () => [line({ id: 'x' })]
     env.older = [[line({ id: 'y' })], [line({ id: 'z' })]]
     const pill = doc.getElementById('hs-mc-new-msgs')
     pill.addEventListener('click', () => {
@@ -296,13 +296,13 @@ describe('keyboard and the row menu', () => {
     const item = api.mentionJumpItem(mentionsPane())
     expect(item.label).toBe('go to line')
     await item.fn()
-    expect(env.switched).toEqual(['tab-forsen'])
+    expect(env.switched).toEqual(['tab-strm_2'])
     expect(marked().length).toBe(1)
   })
 
   test('no such item on a chat row of any other tab, or on a row with no message', () => {
     const row = mentionsPane()
-    api.setTab('tab-forsen')
+    api.setTab('tab-strm_2')
     expect(api.mentionJumpItem(row)).toBeNull()
     api.setTab('mentions')
     const bare = doc.createElement('div')

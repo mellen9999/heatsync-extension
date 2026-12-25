@@ -187,15 +187,15 @@ test('youtubeSendErrorMessage falls back for unknown/undefined codes', () => {
 // survives on the YT leg via a prepended "@author " mention.
 
 test('ytReplyText prepends the reply author', () => {
-  expect(ytReplyText('gg well played', 'coaoaba')).toBe('@coaoaba gg well played')
+  expect(ytReplyText('gg well played', 'chat_c1')).toBe('@chat_c1 gg well played')
 })
 
 test("ytReplyText strips the author's own @ before prepending (yt handles carry it)", () => {
-  expect(ytReplyText('gg well played', '@coaoaba')).toBe('@coaoaba gg well played')
+  expect(ytReplyText('gg well played', '@chat_c1')).toBe('@chat_c1 gg well played')
 })
 
 test('ytReplyText @-author does not double when user already typed the mention', () => {
-  expect(ytReplyText('@coaoaba gg', '@coaoaba')).toBe('@coaoaba gg')
+  expect(ytReplyText('@chat_c1 gg', '@chat_c1')).toBe('@chat_c1 gg')
 })
 
 test('ytReplyText passes text through untouched when there is no reply author', () => {
@@ -205,20 +205,20 @@ test('ytReplyText passes text through untouched when there is no reply author', 
 })
 
 test('ytReplyText does not double-prepend when the user already typed the mention', () => {
-  expect(ytReplyText('@coaoaba gg well played', 'coaoaba')).toBe('@coaoaba gg well played')
+  expect(ytReplyText('@chat_c1 gg well played', 'chat_c1')).toBe('@chat_c1 gg well played')
 })
 
 test('ytReplyText mention match is case-insensitive', () => {
-  expect(ytReplyText('@CoAoAba gg well played', 'coaoaba')).toBe('@CoAoAba gg well played')
-  expect(ytReplyText('@coaoaba gg well played', 'CoAoAba')).toBe('@coaoaba gg well played')
+  expect(ytReplyText('@Chat_c1 gg well played', 'chat_c1')).toBe('@Chat_c1 gg well played')
+  expect(ytReplyText('@chat_c1 gg well played', 'Chat_c1')).toBe('@chat_c1 gg well played')
 })
 
 test('ytReplyText treats a bare "@author" with no trailing text as already-mentioned', () => {
-  expect(ytReplyText('@coaoaba', 'coaoaba')).toBe('@coaoaba')
+  expect(ytReplyText('@chat_c1', 'chat_c1')).toBe('@chat_c1')
 })
 
 test('ytReplyText does not treat "@authorxyz" as already mentioning "author"', () => {
-  expect(ytReplyText('@coaoabaXYZ gg', 'coaoaba')).toBe('@coaoaba @coaoabaXYZ gg')
+  expect(ytReplyText('@chat_c1XYZ gg', 'chat_c1')).toBe('@chat_c1 @chat_c1XYZ gg')
 })
 
 test('ytReplyText skips the prepend (never truncates) when it would exceed the 200-char cap', () => {
@@ -253,12 +253,12 @@ test('composerCharLimit: youtube leg caps at 200, twitch/kick and unknown stay 5
 
 test('an untouched tab opened for a live kick stream with an offline twitch namesake sends kick (liveLegsOf feeds live)', () => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'send-targets.js'), 'utf8')
-  const live = new Set(['kick:xqc'])
+  const live = new Set(['kick:zq7'])
   const m = new Function('isChannelLive', 'tabYtHandle', `${src}; return { liveLegsOf, resolveSendTargets }`)(
     (name, p) => live.has(`${p}:${name}`),
     () => '',
   )
-  const ch = { twitch: 'xqc', kick: 'xqc' }
+  const ch = { twitch: 'zq7', kick: 'zq7' }
   const linked = { twitch: true, kick: true }
   expect([...m.liveLegsOf(ch)]).toEqual(['kick'])
   expect(m.resolveSendTargets(undefined, linked, { live: m.liveLegsOf(ch) })).toEqual({

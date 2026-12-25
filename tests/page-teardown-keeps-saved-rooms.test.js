@@ -45,7 +45,7 @@ function kickPage(saved) {
 
 describe('a page tearing down', () => {
   test('leaves only the kick channels nothing saved names', () => {
-    const { kc, sent } = kickPage([{ id: 'mix', twitch: 'stableronaldo', kick: 'SXB' }])
+    const { kc, sent } = kickPage([{ id: 'mix', twitch: 'streamer_s_13', kick: 'SXB' }])
     kc.channels.set('sxb', {}) // saved: every tab shows it
     kc.channels.set('lifeismizzy', {}) // this page's own channel, not saved
     kc.destroy()
@@ -56,11 +56,11 @@ describe('a page tearing down', () => {
   test('the worker keeps a saved youtube channel history through the reinit unsubscribe', async () => {
     const sw = await bootSw()
     sw.eval(
-      `BG_YT.channels.set('yt-lofi', { getAll: () => [] }); youtubeChannelUrls['yt-lofi'] = 'https://www.youtube.com/@lofigirl'`,
+      `BG_YT.channels.set('yt-lofi', { getAll: () => [] }); youtubeChannelUrls['yt-lofi'] = 'https://www.youtube.com/@strm_yt8'`,
     )
     await sw.send({ type: 'youtube_ws_unsubscribe', channelId: 'yt-lofi', videoId: 'abcdefghijk', keep: true })
     expect(sw.eval(`BG_YT.channels.has('yt-lofi')`)).toBe(true)
-    expect(sw.eval(`youtubeChannelUrls['yt-lofi']`)).toBe('https://www.youtube.com/@lofigirl')
+    expect(sw.eval(`youtubeChannelUrls['yt-lofi']`)).toBe('https://www.youtube.com/@strm_yt8')
     // a real removal still clears it
     await sw.send({ type: 'youtube_ws_unsubscribe', channelId: 'yt-lofi', videoId: 'abcdefghijk' })
     expect(sw.eval(`BG_YT.channels.has('yt-lofi')`)).toBe(false)

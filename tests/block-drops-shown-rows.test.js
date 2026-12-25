@@ -25,26 +25,26 @@ function dropped(blocked, hidden) {
 }
 
 describe('who the render pass drops', () => {
-  const drop = dropped(['twitch:bob'], { xqc: ['twitch:carol'] })
+  const drop = dropped(['twitch:bob'], { zq7: ['twitch:carol'] })
   test('a blocked author, everywhere', () => {
-    expect(drop({ user: 'Bob', platform: 'twitch' }, 'xqc')).toBe(true)
-    expect(drop({ user: 'bob', platform: 'twitch' }, 'lirik')).toBe(true)
+    expect(drop({ user: 'Bob', platform: 'twitch' }, 'zq7')).toBe(true)
+    expect(drop({ user: 'bob', platform: 'twitch' }, 'st_r7')).toBe(true)
   })
   test('twitch chat, which carries no platform field, against a twitch:<name> block', () => {
-    expect(drop({ user: 'Bob' }, 'xqc')).toBe(true)
-    expect(drop({ user: 'carol' }, 'xqc')).toBe(true)
-    expect(drop({ user: 'dave' }, 'xqc')).toBe(false)
+    expect(drop({ user: 'Bob' }, 'zq7')).toBe(true)
+    expect(drop({ user: 'carol' }, 'zq7')).toBe(true)
+    expect(drop({ user: 'dave' }, 'zq7')).toBe(false)
   })
   test('a blocked actor (a redeem, an emote-set banner)', () => {
-    expect(drop({ type: 'stream-event', actor: 'bob', platform: 'twitch' }, 'xqc')).toBe(true)
+    expect(drop({ type: 'stream-event', actor: 'bob', platform: 'twitch' }, 'zq7')).toBe(true)
   })
   test('hidden only in the tab it was hidden in', () => {
-    expect(drop({ user: 'carol', platform: 'twitch' }, 'xqc')).toBe(true)
-    expect(drop({ user: 'carol', platform: 'twitch' }, 'lirik')).toBe(false)
+    expect(drop({ user: 'carol', platform: 'twitch' }, 'zq7')).toBe(true)
+    expect(drop({ user: 'carol', platform: 'twitch' }, 'st_r7')).toBe(false)
   })
   test('same name on another platform, and everyone else, stay', () => {
-    expect(drop({ user: 'bob', platform: 'kick' }, 'xqc')).toBe(false)
-    expect(drop({ user: 'dave', platform: 'twitch' }, 'xqc')).toBe(false)
+    expect(drop({ user: 'bob', platform: 'kick' }, 'zq7')).toBe(false)
+    expect(drop({ user: 'dave', platform: 'twitch' }, 'zq7')).toBe(false)
   })
 })
 

@@ -24,7 +24,7 @@ const fn = (src, name) => {
   const start = src.indexOf(`function ${name}(`)
   return src.slice(start, src.indexOf('\n}\n', start) + 2)
 }
-const SELF = { twitch: ['mellen'], kick: ['mellen'], youtube: [] }
+const SELF = { twitch: ['devown'], kick: ['devown'], youtube: [] }
 globalThis.stripDupBypass = new Function(`const DUP_BYPASS_CHAR = '\\u{E0000}'
 ${fn(IRC, 'stripDupBypass')}
 return stripDupBypass`)()
@@ -54,7 +54,7 @@ const line = (platform, user, text, dt, sendId) => {
     text,
     time: T0 + dt,
     id,
-    channel: 'nl_kripp',
+    channel: 'nl_vorbo',
     badges: platform === 'twitch' ? 'moderator/1' : '',
   }
 }
@@ -63,45 +63,45 @@ const shown = (msgs) => lib.foldSimulcastLegs(msgs).map((m) => `${m.platform}:${
 
 describe('the pane folds a line held twice into one row', () => {
   test('kick first, the twitch line twice: one row (the 11-28 doubles)', () => {
-    const k = line('kick', 'mellen', 'i wana do some shiiet', 0, 'send-a')
-    const t = line('twitch', 'mellen', 'i wana do some shiiet', 544, 'send-a')
+    const k = line('kick', 'devown', 'i wana do some shiiet', 0, 'send-a')
+    const t = line('twitch', 'devown', 'i wana do some shiiet', 544, 'send-a')
     expect(shown([k, t, copy(t)])).toEqual([`kick:${k.id}`])
   })
 
   test('the twitch line twice, then kick: one row', () => {
-    const t = line('twitch', 'mellen', 'they had to keep it under', 0, 'send-b')
-    const k = line('kick', 'mellen', 'they had to keep it under', 365, 'send-b')
+    const t = line('twitch', 'devown', 'they had to keep it under', 0, 'send-b')
+    const k = line('kick', 'devown', 'they had to keep it under', 365, 'send-b')
     expect(shown([t, copy(t), k])).toEqual([`twitch:${t.id}`])
   })
 
   test('held once, it already was one row (why WutFace showed once)', () => {
-    const k = line('kick', 'mellen', 'WutFace', 0, 'send-c')
-    const t = line('twitch', 'mellen', 'WutFace', 360, 'send-c')
+    const k = line('kick', 'devown', 'WutFace', 0, 'send-c')
+    const t = line('twitch', 'devown', 'WutFace', 360, 'send-c')
     expect(shown([k, t])).toEqual([`kick:${k.id}`])
   })
 
   test('no send id known yet: two lines (words prove nothing), the twitch line held twice still once', () => {
-    const k = line('kick', 'mellen', 'deadcock', 0)
-    const t = line('twitch', 'mellen', 'deadcock', 300)
+    const k = line('kick', 'devown', 'deadcock', 0)
+    const t = line('twitch', 'devown', 'deadcock', 300)
     expect(shown([k, t, copy(t)])).toEqual([`kick:${k.id}`, `twitch:${t.id}`])
   })
 
   test("somebody else's line held twice: one row", () => {
-    const t = line('twitch', 'dongblob', 'underkeep demo is super short', 0)
+    const t = line('twitch', 'chat_b_1', 'underkeep demo is super short', 0)
     expect(shown([t, copy(t)])).toEqual([`twitch:${t.id}`])
   })
 
   test('a removal that reached only the second copy still greys the row', () => {
-    const k = line('kick', 'mellen', 'test', 0, 'send-d')
-    const t = line('twitch', 'mellen', 'test', 400, 'send-d')
+    const k = line('kick', 'devown', 'test', 0, 'send-d')
+    const t = line('twitch', 'devown', 'test', 400, 'send-d')
     const [row] = lib.foldSimulcastLegs([k, t, { ...t, cleared: true, clearedReason: 'deleted' }])
     expect(row.id).toBe(k.id)
     expect(row.cleared).toBe(true)
   })
 
   test('the same words said twice are two lines (two ids are two messages)', () => {
-    const a = line('twitch', 'dongblob', 'urrghh', 0)
-    const b = line('twitch', 'dongblob', 'urrghh', 2000)
+    const a = line('twitch', 'chat_b_1', 'urrghh', 0)
+    const b = line('twitch', 'chat_b_1', 'urrghh', 2000)
     expect(shown([a, b])).toEqual([`twitch:${a.id}`, `twitch:${b.id}`])
   })
 
@@ -114,7 +114,7 @@ describe('the pane folds a line held twice into one row', () => {
 describe("the worker's history merge holds a line once", () => {
   const rec = (id, user, content, timestamp) => ({
     type: 'privmsg',
-    channel: 'nl_kripp',
+    channel: 'nl_vorbo',
     timestamp,
     username: user,
     displayName: user,
@@ -124,15 +124,15 @@ describe("the worker's history merge holds a line once", () => {
     emotes: '',
     id,
   })
-  const ids = (sw) => sw.eval(`BG_IRC.channels.get('nl_kripp').getAll().map((m) => m.id)`)
+  const ids = (sw) => sw.eval(`BG_IRC.channels.get('nl_vorbo').getAll().map((m) => m.id)`)
 
   test("the server's backlog naming a line twice adds it once", async () => {
-    const sw = await bootSw({ tabs: [{ id: 7, url: 'https://www.twitch.tv/nl_kripp' }], sockets: 'open' })
-    sw.eval(`BG_IRC.channelTabs.set('nl_kripp', new Set([7])); bgIrcEnsureChannel('nl_kripp')`)
+    const sw = await bootSw({ tabs: [{ id: 7, url: 'https://www.twitch.tv/nl_vorbo' }], sockets: 'open' })
+    sw.eval(`BG_IRC.channelTabs.set('nl_vorbo', new Set([7])); bgIrcEnsureChannel('nl_vorbo')`)
     const now = Date.now()
-    const a = rec('a1', 'mellen', 'i wana do some shiiet', now - 5000)
-    const b = rec('b1', 'dongblob', 'damn', now - 4000)
-    sw.socket().receive({ type: 'irc:backlog', channel: 'nl_kripp', messages: [a, a, b, b, rec('c1', 'x', 'hi', now)] })
+    const a = rec('a1', 'devown', 'i wana do some shiiet', now - 5000)
+    const b = rec('b1', 'chat_b_1', 'damn', now - 4000)
+    sw.socket().receive({ type: 'irc:backlog', channel: 'nl_vorbo', messages: [a, a, b, b, rec('c1', 'x', 'hi', now)] })
     await sw.settle()
     expect(ids(sw)).toEqual(['a1', 'b1', 'c1'])
   })

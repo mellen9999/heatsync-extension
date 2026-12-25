@@ -27,7 +27,7 @@ const EXEMPT = [
   [/var\(--hs-sel\)/, 'the cyan keyboard cursor: cyan bg + black text is the cursor convention (high contrast)'],
   [
     /background:\s*var\(--hs-plat-[a-z]+\);\s*border:\s*1px solid var\(--hs-plat-[a-z]+\);\s*color:\s*var\(--hs-bg\)/,
-    "the emote tooltip's provider label: a solid plate in the provider's colour with black text (mellen, 12-21; measured by tests/emote-source-label-fill.test.js)",
+    "the emote tooltip's provider label: a solid plate in the provider's colour with black text (devown, 12-21; measured by tests/emote-source-label-fill.test.js)",
   ],
 ]
 const SKIP =

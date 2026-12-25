@@ -40,17 +40,17 @@ describe('parse half — a real tagged reject NOTICE parses into a renderable ro
 
   test('duplicate-message NOTICE becomes a notice row with channel + reason text', () => {
     const line =
-      '@msg-id=msg_duplicate :tmi.twitch.tv NOTICE #nl_kripp :Your message was not sent because it is identical to the previous one you sent, less than 30 seconds ago.'
+      '@msg-id=msg_duplicate :tmi.twitch.tv NOTICE #nl_vorbo :Your message was not sent because it is identical to the previous one you sent, less than 30 seconds ago.'
     const msg = parseIrcLine(line)
     expect(msg?.type).toBe('notice')
-    expect(msg.channel).toBe('nl_kripp')
+    expect(msg.channel).toBe('nl_vorbo')
     expect(msg.noticeType).toBe('msg_duplicate')
     expect(msg.text).toContain('identical to the previous one')
   })
 
   test('automod rejection NOTICE parses the same way', () => {
     const line =
-      '@msg-id=msg_rejected_mandatory :tmi.twitch.tv NOTICE #nl_kripp :Your message wasn’t posted due to conflicts with the channel’s moderation settings.'
+      '@msg-id=msg_rejected_mandatory :tmi.twitch.tv NOTICE #nl_vorbo :Your message wasn’t posted due to conflicts with the channel’s moderation settings.'
     const msg = parseIrcLine(line)
     expect(msg?.type).toBe('notice')
     expect(msg.noticeType).toBe('msg_rejected_mandatory')

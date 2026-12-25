@@ -37,7 +37,7 @@ describe('acRemoteEligible — which searches the remote catalog can serve', () 
   })
 
   test('@user search is never eligible (mentions wrap immediately)', () => {
-    expect(acRemoteEligible('@wollip')).toBe(false)
+    expect(acRemoteEligible('@chat_a')).toBe(false)
   })
 
   test(':emoji search is never eligible (emoji wrap immediately)', () => {

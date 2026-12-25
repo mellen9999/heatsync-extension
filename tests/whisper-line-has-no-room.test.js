@@ -34,7 +34,7 @@ const drawn = (r, word) => (r.viewerPersonalEmotes.get(word) ?? r.emoteCache.get
 
 for (const settings of [{}, { holidayEmotesFirst: true }]) {
   describe(`holiday emotes first ${settings.holidayEmotesFirst ? 'on' : 'off'}`, () => {
-    for (const cmd of ['/r', '/w ennortix', '/whisper ennortix', '/dm ennortix']) {
+    for (const cmd of ['/r', '/w chat_i_1', '/whisper chat_i_1', '/dm chat_i_1']) {
       test(`${cmd} oh: Tab, the chip and the sent line are one picture`, () => {
         const r = rig(settings)
         r.box.textContent = `${cmd} oh`

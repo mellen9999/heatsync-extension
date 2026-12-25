@@ -112,11 +112,11 @@ const line = (id, text = CAPTION, extra = {}) => ({
   id,
   user: 'viewer',
   text,
-  channel: 'xqc',
+  channel: 'zq7',
   platform: 'twitch',
   ...extra,
 })
-const event = (messageId, gifs = [{ text: CAPTION, url: GIPHY }], channel = 'xqc') => ({
+const event = (messageId, gifs = [{ text: CAPTION, url: GIPHY }], channel = 'zq7') => ({
   type: 'chat_gif',
   platform: 'twitch',
   channel,
@@ -334,11 +334,11 @@ describe('the wires', () => {
       `${TICKET_LIB}\n${sliceFn(bg, 'bgIrcRecordToExt')}\nreturn { bgIrcRecordToExt }`,
     )((c) => c)
     const rec = { type: 'privmsg', id: 'r1', username: 'viewer', content: CAPTION, timestamp: 1 }
-    expect(bgIrcRecordToExt({ ...rec, gifs: [{ text: CAPTION, url: GIPHY }] }, 'xqc').gifs).toEqual([
+    expect(bgIrcRecordToExt({ ...rec, gifs: [{ text: CAPTION, url: GIPHY }] }, 'zq7').gifs).toEqual([
       { text: CAPTION, url: GIPHY },
     ])
     for (const gifs of [undefined, [], 'nope', { text: CAPTION }]) {
-      expect(bgIrcRecordToExt({ ...rec, gifs }, 'xqc')).not.toHaveProperty('gifs')
+      expect(bgIrcRecordToExt({ ...rec, gifs }, 'zq7')).not.toHaveProperty('gifs')
     }
   })
 

@@ -86,7 +86,7 @@ describe('early-layout on a bridge tab', () => {
   })
 
   test('twitch channel pages are untouched by the guard', () => {
-    expect(paints({ hostname: 'www.twitch.tv', pathname: '/xqc' })).toBe(true)
+    expect(paints({ hostname: 'www.twitch.tv', pathname: '/zq7' })).toBe(true)
   })
 })
 

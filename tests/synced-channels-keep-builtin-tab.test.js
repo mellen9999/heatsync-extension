@@ -16,7 +16,7 @@ const s = SRC.indexOf('function tabRemovedBySync(')
 const FN = SRC.slice(s, SRC.indexOf('\n}', s) + 2)
 const { removed, MC_TABS } = new Function(`${REG}\n${FN}\nreturn { removed: tabRemovedBySync, MC_TABS }`)()
 
-const saved = new Set(['xqc', 'shroud'])
+const saved = new Set(['zq7', 'strm_4'])
 
 test('no built-in tab is ever taken for a removed channel', () => {
   const builtins = MC_TABS.filter((t) => !t.util).map((t) => t.id)
@@ -27,9 +27,9 @@ test('no built-in tab is ever taken for a removed channel', () => {
 })
 
 test('a channel tab that is still saved stays, one that is gone moves', () => {
-  expect(removed('xqc', saved)).toBe(false)
-  expect(removed('summit1g', saved)).toBe(true)
-  expect(removed('xqc', new Set())).toBe(true)
+  expect(removed('zq7', saved)).toBe(false)
+  expect(removed('strm_s_8', saved)).toBe(true)
+  expect(removed('zq7', new Set())).toBe(true)
 })
 
 test('the storage listener asks it, with no tab list of its own', () => {

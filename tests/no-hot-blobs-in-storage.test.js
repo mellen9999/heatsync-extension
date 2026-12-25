@@ -106,7 +106,7 @@ describe('content gets that data by message, not from storage', () => {
 })
 
 const NOW = Date.UTC(2026, 10, 8, 12, 0, 0)
-const TAB = 'https://www.twitch.tv/kripp'
+const TAB = 'https://www.twitch.tv/vorbo'
 const sender = tabSender(7, TAB)
 const CONFIG = { heatsync_multichat: { channels: [{ id: 'c1', kick: 'abc' }] } }
 const boot = (over = {}) => bootSw({ tabs: [{ id: 7, url: TAB }], sockets: 'open', ...over })
@@ -339,16 +339,16 @@ describe('twitch rings: at most one put per channel per 30s, plus the one on rel
 describe('the saved mentions list', () => {
   test('a tab hands it over and reads it back; storage.local never holds it', async () => {
     const sw = await boot()
-    const msgs = [{ id: 'a', user: 'u', text: '@kripp hi', time: NOW }]
-    await sw.send({ type: 'bg_mentions_put', msgs, owner: 'kripp' }, sender)
+    const msgs = [{ id: 'a', user: 'u', text: '@vorbo hi', time: NOW }]
+    await sw.send({ type: 'bg_mentions_put', msgs, owner: 'vorbo' }, sender)
     const got = await sw.send({ type: 'bg_mentions_get' }, tabSender(8, 'https://kick.com/abc'))
-    expect(got.owner).toBe('kripp')
+    expect(got.owner).toBe('vorbo')
     expect(got.msgs.map((m) => m.id)).toEqual(['a'])
     expect(sw.storage.local.snapshot().hs_mentions_v2).toBeUndefined()
   })
 
   test('the list an older build kept in storage.local is adopted once and dropped', async () => {
-    const legacy = { msgs: [{ id: 'z', user: 'u', text: 'old' }], ts: NOW, owner: 'kripp' }
+    const legacy = { msgs: [{ id: 'z', user: 'u', text: 'old' }], ts: NOW, owner: 'vorbo' }
     const sw = await boot({ storage: { local: { hs_mentions_v2: legacy } } })
     const got = await sw.send({ type: 'bg_mentions_get' }, sender)
     expect(got.msgs.map((m) => m.id)).toEqual(['z'])

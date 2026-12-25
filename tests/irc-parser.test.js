@@ -209,9 +209,9 @@ test('parseIrcLine: reply-parent tags build replyTo object with \\s unescaped', 
 
 test('parseIrcLine: own reply from another client, parent given by login only → still a reply', () => {
   const raw =
-    '@display-name=mellen9999;user-id=1;id=own1;reply-parent-msg-id=85aef2f5-0000;reply-parent-user-login=wollip :mellen9999!mellen9999@mellen9999.tmi.twitch.tv PRIVMSG #nl_kripp :@wollip test sry'
-  const msg = parseIrcLine(raw, 'nl_kripp')
-  expect(msg.replyTo?.user).toBe('wollip')
+    '@display-name=devown9999;user-id=1;id=own1;reply-parent-msg-id=85aef2f5-0000;reply-parent-user-login=chat_a :devown9999!devown9999@devown9999.tmi.twitch.tv PRIVMSG #nl_vorbo :@chat_a test sry'
+  const msg = parseIrcLine(raw, 'nl_vorbo')
+  expect(msg.replyTo?.user).toBe('chat_a')
   expect(msg.replyTo.id).toBe('85aef2f5-0000')
   expect(msg.replyTo.threadId).toBe('85aef2f5-0000')
 })
@@ -545,11 +545,11 @@ test('CircularBuffer: getAll on empty buffer returns []', () => {
 
 test('parseIrcLine: colon-less single-word PRIVMSG (robotty history form) parses', () => {
   const msg = parseIrcLine(
-    '@display-name=Dongblob;user-id=371;id=abc;tmi-sent-ts=1786370000000 :dongblob!dongblob@dongblob.tmi.twitch.tv PRIVMSG #nl_kripp ELKEKO',
-    'nl_kripp',
+    '@display-name=Chat_b_1;user-id=371;id=abc;tmi-sent-ts=1786370000000 :chat_b_1!chat_b_1@chat_b_1.tmi.twitch.tv PRIVMSG #nl_vorbo ELKEKO',
+    'nl_vorbo',
   )
   expect(msg?.text).toBe('ELKEKO')
-  expect(msg?.login).toBe('dongblob')
+  expect(msg?.login).toBe('chat_b_1')
 })
 
 test('parseIrcLine: colon form with spaces still parses intact', () => {

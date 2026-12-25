@@ -70,9 +70,9 @@ describe('a youtube tab is named for its channel', () => {
     expect(name({ id: 'yt_1733593920000', youtube: `https://www.youtube.com/watch?v=${vid}` })).toBe('')
   })
   test('the resolved name wins, then the @handle in the url, then a name a person gave', () => {
-    const links = new Map([['a', { channelName: '@mellenpvp' }]])
-    expect(make(links)({ id: 'a', youtube: `https://www.youtube.com/watch?v=${vid}` })).toBe('@mellenpvp')
-    expect(make()({ id: 'a', youtube: 'https://www.youtube.com/@mellenpvp/live' })).toBe('mellenpvp')
+    const links = new Map([['a', { channelName: '@devownpvp' }]])
+    expect(make(links)({ id: 'a', youtube: `https://www.youtube.com/watch?v=${vid}` })).toBe('@devownpvp')
+    expect(make()({ id: 'a', youtube: 'https://www.youtube.com/@devownpvp/live' })).toBe('devownpvp')
     expect(make()({ id: 'mine', youtube: `https://www.youtube.com/watch?v=${vid}` })).toBe('mine')
   })
   test('the send placeholder reads the same name', () => {
@@ -86,7 +86,7 @@ describe('the live tab is only kept once the channel is known', () => {
     const body = carve(live, 'resolveLiveCandidateToTab', '\n  const lower = name.toLowerCase()')
     for (const [reply, expectName] of [
       [{ handle: null }, undefined],
-      [{ handle: '@mellenpvp' }, 'mellenpvp'],
+      [{ handle: '@devownpvp' }, 'devownpvp'],
     ]) {
       // run the guard alone: same text as the source, over a stubbed background
       const guard = body.slice(body.indexOf('  if (platform'), body.length)
@@ -110,7 +110,7 @@ describe('the popout tap lands in the stream’s own saved tab', () => {
   test('by id, or by the stream its url names (ids are lowercased, the video id is not)', () => {
     expect(ytTabHoldsVideo({ id: vid }, vid)).toBe(true)
     expect(ytTabHoldsVideo({ id: vid.toLowerCase() }, vid)).toBe(false)
-    expect(ytTabHoldsVideo({ id: 'mellenpvp', youtube: `https://www.youtube.com/watch?v=${vid}` }, vid)).toBe(true)
+    expect(ytTabHoldsVideo({ id: 'devownpvp', youtube: `https://www.youtube.com/watch?v=${vid}` }, vid)).toBe(true)
     expect(ytTabHoldsVideo({ id: 'other', youtube: 'https://www.youtube.com/@other/live' }, vid)).toBe(false)
     expect(ytTabHoldsVideo({ id: 'tw', twitch: 'tw', youtube: '' }, vid)).toBe(false)
   })

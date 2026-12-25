@@ -20,7 +20,7 @@ const CAPTION = '[Angry Music Video GIF by Korn]'
 const line = (
   gifs = `0-30|laZIDKBrsr3kc1Po9o|${URL1}?cid=095d7a5d03mx6i1qlweo7dvjzvq33l14ud6p93knl9vxd0wv&ep=v1_gifs_search`,
 ) =>
-  `@badge-info=;badges=;color=#008000;display-name=0R4C73;emotes=;first-msg=0;flags=;${gifs ? `gifs=${gifs};` : ''}id=ecb92c46;mod=0;room-id=207813352;tmi-sent-ts=1796788183041;user-id=706063343 :0r4c73!0r4c73@0r4c73.tmi.twitch.tv PRIVMSG #hasanabi :${CAPTION}`
+  `@badge-info=;badges=;color=#008000;display-name=0R4C73;emotes=;first-msg=0;flags=;${gifs ? `gifs=${gifs};` : ''}id=ecb92c46;mod=0;room-id=100000004;tmi-sent-ts=1796788183041;user-id=706063343 :0r4c73!0r4c73@0r4c73.tmi.twitch.tv PRIVMSG #strm_h_7 :${CAPTION}`
 
 // the background parser, carved out of the real source
 const src = bgSource()
@@ -43,14 +43,14 @@ afterEach(() => {
 })
 
 test('page parser: the captured line carries gifs [{text,url}], the row validates and drops the query', () => {
-  const m = parseIrcLine(line(), 'hasanabi')
+  const m = parseIrcLine(line(), 'strm_h_7')
   expect(m.text).toBe(CAPTION)
   expect(m.gifs).toEqual([{ text: CAPTION, url: URL1 }])
 })
 
 test('page parser: a plain line has no gifs, and a url off the trusted hosts is a caption', () => {
-  expect('gifs' in parseIrcLine(line(''), 'hasanabi')).toBe(false)
-  expect('gifs' in parseIrcLine(line('0-30|x|https://evil.example/a.gif'), 'hasanabi')).toBe(false)
+  expect('gifs' in parseIrcLine(line(''), 'strm_h_7')).toBe(false)
+  expect('gifs' in parseIrcLine(line('0-30|x|https://evil.example/a.gif'), 'strm_h_7')).toBe(false)
 })
 
 test('background parser: same slice, structure only (the row validates the host)', () => {

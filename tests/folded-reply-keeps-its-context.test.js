@@ -15,12 +15,12 @@ afterAll(() => {
 })
 
 const T0 = 1_700_000_000_000
-const REPLY = { id: 'parent-1', user: 'wollip', text: 'well, if it is not', userId: '77' }
+const REPLY = { id: 'parent-1', user: 'chat_a', text: 'well, if it is not', userId: '77' }
 const line = (platform, dt, extra = {}) => ({
   platform,
-  user: 'ennortix',
+  user: 'chat_i_1',
   channel: 'room',
-  text: '@wollip more for me',
+  text: '@chat_a more for me',
   time: T0 + dt,
   hsSendId: 'send-1',
   ...extra,

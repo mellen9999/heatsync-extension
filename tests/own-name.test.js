@@ -17,7 +17,7 @@ const hit = (o = {}) => ({
   channel: 'somechan',
   username: 'bob',
   display_name: 'Bob',
-  snippet: 'hey mellen',
+  snippet: 'hey devown',
   matched_at: new Date(NOW).toISOString(),
   url: '/logs/twitch/somechan?at=1',
   row: { message_html: '<img src=x onerror=alert(1)>' },

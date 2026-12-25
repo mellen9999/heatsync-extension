@@ -14,7 +14,7 @@ function fn(name) {
   return INPUT.slice(start, INPUT.indexOf('\n}\n', start) + 2)
 }
 
-const SELF = { twitch: ['mellen'], kick: ['mellen_k'], youtube: [] }
+const SELF = { twitch: ['devown'], kick: ['devown_k'], youtube: [] }
 const make = (names) =>
   new Function(
     'sent',
@@ -31,8 +31,8 @@ return peekOwnSentHost`,
 const peek = make(SELF)
 
 test('your own echo keeps the send host', () => {
-  expect(peek({ user: 'mellen_k', text: 'gm' }, 'kick')).toBe('twitch')
-  expect(peek({ user: 'Mellen', text: 'gm' }, 'twitch')).toBe('twitch')
+  expect(peek({ user: 'devown_k', text: 'gm' }, 'kick')).toBe('twitch')
+  expect(peek({ user: 'Devown', text: 'gm' }, 'twitch')).toBe('twitch')
 })
 
 test('a stranger typing the same words is not you', () => {

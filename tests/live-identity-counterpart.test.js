@@ -1,5 +1,5 @@
 /**
- * A simulcaster whose handles diverge (twitch zackrawrr / kick asmongold) is
+ * A simulcaster whose handles diverge (twitch strm_tw_5 / kick strm_kk_6) is
  * invisible to the same-name guess the live tab joins by default. The
  * counterpart helper is what turns heatsync's verified identity into the
  * handle the tab should join instead — and refuses everything else.
@@ -15,20 +15,20 @@ const ok = (twitch, kick) => ({ ok: true, identity: { twitch, kick, youtube: nul
 
 describe('liveIdentityCounterpart', () => {
   test('twitch page → the verified kick handle when it differs', () => {
-    expect(liveIdentityCounterpart('twitch', 'zackrawrr', ok('zackrawrr', 'asmongold'))).toEqual({
+    expect(liveIdentityCounterpart('twitch', 'strm_tw_5', ok('strm_tw_5', 'strm_kk_6'))).toEqual({
       twitch: '',
-      kick: 'asmongold',
+      kick: 'strm_kk_6',
     })
   })
   test('kick page → the verified twitch handle when it differs', () => {
-    expect(liveIdentityCounterpart('kick', 'asmongold', ok('zackrawrr', 'asmongold'))).toEqual({
-      twitch: 'zackrawrr',
+    expect(liveIdentityCounterpart('kick', 'strm_kk_6', ok('strm_tw_5', 'strm_kk_6'))).toEqual({
+      twitch: 'strm_tw_5',
       kick: '',
     })
   })
   test('same-name identity adds nothing — the guess already stands', () => {
-    expect(liveIdentityCounterpart('twitch', 'xqc', ok('xqc', 'xqc'))).toEqual({ twitch: '', kick: '' })
-    expect(liveIdentityCounterpart('twitch', 'XQC', ok('xqc', 'XQC'))).toEqual({ twitch: '', kick: '' })
+    expect(liveIdentityCounterpart('twitch', 'zq7', ok('zq7', 'zq7'))).toEqual({ twitch: '', kick: '' })
+    expect(liveIdentityCounterpart('twitch', 'ZQ7', ok('zq7', 'ZQ7'))).toEqual({ twitch: '', kick: '' })
   })
   test('never touches the host platform, never a youtube host', () => {
     expect(liveIdentityCounterpart('twitch', 'a', ok('b', 'c')).twitch).toBe('')

@@ -7,8 +7,8 @@
 //   import { bootSw, json, status } from './harness/sw.js'
 //
 //   const sw = await bootSw({ cookies: [{ name: 'auth', value: 'tok', domain: 'heatsync.org' }] })
-//   sw.net.on('https://heatsync.org/api/auth/me', { username: 'kripp' })     // value | Response | fn(req)
-//   sw.addTab({ id: 7, url: 'https://www.twitch.tv/kripp' })               // a tab with a content script
+//   sw.net.on('https://heatsync.org/api/auth/me', { username: 'vorbo' })     // value | Response | fn(req)
+//   sw.addTab({ id: 7, url: 'https://www.twitch.tv/vorbo' })               // a tab with a content script
 //   const reply = await sw.send({ type: 'get_auth_state' }, sw.tabSender(7))
 //   sw.socket().open()                                                    // the server accepts
 //   sw.socket().receive({ type: 'authenticated' })                        // a frame from the server

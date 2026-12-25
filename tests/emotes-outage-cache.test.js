@@ -8,17 +8,17 @@ import { bootSw, disposeAll, json, status, tabSender } from './harness/sw.js'
 afterEach(disposeAll)
 
 const AUTH = { name: 'auth', value: 'tok', domain: 'heatsync.org' }
-const TAB_URL = 'https://www.twitch.tv/kripp'
-const KEY = 'twitch/kripp'
+const TAB_URL = 'https://www.twitch.tv/vorbo'
+const KEY = 'twitch/vorbo'
 const DAY = 24 * 60 * 60 * 1000
 const sender = tabSender(7, TAB_URL)
 
 const EMOTES = {
-  hs: { name: 'hsKripp', url: 'https://cdn.heatsync.org/e/h1.webp', hash: 'h1' },
+  hs: { name: 'hsVorbo', url: 'https://cdn.heatsync.org/e/h1.webp', hash: 'h1' },
   bttv: { id: 'b1', code: 'BTTVone', animated: false },
   ffz: { id: 11, name: 'FFZone', urls: { 1: '//cdn.frankerfacez.com/emote/11/1' } },
   stv: { id: 's1', name: 'SEVENone', flags: 0, data: { animated: false } },
-  tw: { id: 't1', name: 'krippOne', url: 'https://static-cdn.jtvnw.net/emoticons/v2/t1/default/dark/1.0' },
+  tw: { id: 't1', name: 'vorboOne', url: 'https://static-cdn.jtvnw.net/emoticons/v2/t1/default/dark/1.0' },
 }
 
 function providers(sw, down = []) {
@@ -26,29 +26,29 @@ function providers(sw, down = []) {
     hs: () => json({ emotes: [EMOTES.hs] }),
     bttv: () => json({ channelEmotes: [EMOTES.bttv], sharedEmotes: [] }),
     ffz: () => json({ sets: { 1: { emoticons: [EMOTES.ffz] } } }),
-    stv: () => json({ emote_set: { id: 'set-kripp', emotes: [EMOTES.stv] } }),
+    stv: () => json({ emote_set: { id: 'set-vorbo', emotes: [EMOTES.stv] } }),
     tw: () => json({ emotes: [EMOTES.tw], count: 1 }),
   }
   for (const k of down) r[k] = () => status(503)
-  sw.net.on(/^https:\/\/heatsync\.org\/api\/emotes\/user\/kripp(\?|$)/, (q) => r.hs(q))
+  sw.net.on(/^https:\/\/heatsync\.org\/api\/emotes\/user\/vorbo(\?|$)/, (q) => r.hs(q))
   sw.net.on('https://api.betterttv.net/3/cached/users/twitch/1', (q) => r.bttv(q))
-  sw.net.on('https://api.frankerfacez.com/v1/room/kripp', (q) => r.ffz(q))
+  sw.net.on('https://api.frankerfacez.com/v1/room/vorbo', (q) => r.ffz(q))
   sw.net.on('https://7tv.io/v3/users/twitch/1', (q) => r.stv(q))
-  sw.net.on('https://heatsync.org/api/emotes/twitch/channel/kripp', (q) => r.tw(q))
-  sw.net.on(/heatsync\.org\/api\/channel\/kripp\/emotes/, json({ emotes: [] }))
+  sw.net.on('https://heatsync.org/api/emotes/twitch/channel/vorbo', (q) => r.tw(q))
+  sw.net.on(/heatsync\.org\/api\/channel\/vorbo\/emotes/, json({ emotes: [] }))
   sw.net.on('https://gql.twitch.tv/gql', () => json({ data: { user: { id: '1' } } }))
   return r
 }
 
 const boot = (more = {}) => bootSw({ cookies: [AUTH], tabs: [{ id: 7, url: TAB_URL }], sockets: 'open', ...more })
-const join = (sw) => sw.send({ type: 'join_channel', platform: 'twitch', channel: 'kripp', channelId: '1' }, sender)
+const join = (sw) => sw.send({ type: 'join_channel', platform: 'twitch', channel: 'vorbo', channelId: '1' }, sender)
 const names = (list) => list.map((e) => e.name).sort()
 // a restarted worker's broadcast log carries the old one's: only updates after `from` are this boot's
 const lastUpdate = (sw, from = 0) => sw.broadcasts('channel_emotes_update', 7).slice(from).at(-1)?.message
 const updates = (sw) => sw.broadcasts('channel_emotes_update', 7).length
 const TTL = 30 * 60 * 1000
 const reboot = (first) => first.restart({ cookies: [AUTH], tabs: [{ id: 7, url: TAB_URL }] })
-const ALL = ['BTTVone', 'FFZone', 'SEVENone', 'hsKripp', 'krippOne']
+const ALL = ['BTTVone', 'FFZone', 'SEVENone', 'hsVorbo', 'vorboOne']
 const ALL_DOWN = ['hs', 'bttv', 'ffz', 'stv', 'tw']
 
 async function stored() {
@@ -94,6 +94,6 @@ describe('the store is trimmed by age at boot', () => {
     })
     const woken = await reboot(first)
     await woken.advance(2000)
-    expect(Object.keys(woken.idb.snapshot('emotes')).sort()).toEqual(['twitch/kripp', 'twitch/recent'])
+    expect(Object.keys(woken.idb.snapshot('emotes')).sort()).toEqual(['twitch/recent', 'twitch/vorbo'])
   })
 })

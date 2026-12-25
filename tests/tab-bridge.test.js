@@ -119,8 +119,8 @@ describe('a youtube send never opens a window or a tab', () => {
   })
 
   test('a tab open on that stream takes the send and its answer comes back', async () => {
-    const w = world({ tabs: [ytTab(1, OTHER), ytTab(2, VID, () => ({ ok: true, ytUsername: 'mellen' }))] })
-    expect(await send(w)).toEqual({ ok: true, ytUsername: 'mellen' })
+    const w = world({ tabs: [ytTab(1, OTHER), ytTab(2, VID, () => ({ ok: true, ytUsername: 'devown' }))] })
+    expect(await send(w)).toEqual({ ok: true, ytUsername: 'devown' })
     expect(w.sent).toEqual([[2, 'youtube_send_relay']])
     expect(w.created).toEqual([])
   })

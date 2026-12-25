@@ -7,7 +7,7 @@ import { mainSource } from './main-src.js'
 /**
  * A profile card, a prediction view and a full-size picture each take the whole chat pane. They
  * wiped the rows and left every row key in the index, so the index watchdog saw drift each time
- * one opened (index_desync, dom 0 / idx 290-500, on twitch, kick and youtube:)
+ * one opened (index_desync, dom 0 / idx 290-500, on twitch, kick and youtube)
  * and "healed" it with a render, which redrew the open card under the reader. They now drop the
  * rows and the index in one step. The watchdog and the takeover run for real.
  */

@@ -1,5 +1,19 @@
 # changelog
 
+## [1.7.228] — 2026-12-25
+
+### changed
+- **the chat filter box is hidden until you ask for it**: ctrl+f in the chat, / when you're not typing, or the vi leader opens it. it stays up while it holds a filter, and esc on an empty box puts it away. "show the chat filter box" keeps it showing on every tab as before, and the tour teaches the keys.
+- **an emote's hover says heatsync only for a file heatsync hosts**: a saved copy, a bot's line or a ticket pick says what its address says, and one nothing places shows no provider.
+
+### added
+- **× on a live prediction or poll row closes that one.**
+- **anonymous feed posts wear their per-thread id.**
+
+### fixed
+- **a line that names you is red** even when it's a highlighted message, a redeem or a super chat, and on the twitch or kick page's own chat too.
+- **a "chat is exploding" row has no ¶ link**, as on the site: the row itself opens that chat.
+
 ## [1.7.227] — 2026-12-25
 
 ### changed

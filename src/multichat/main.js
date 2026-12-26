@@ -2054,6 +2054,7 @@ async function init() {
     () => {
       probeUnlinkedLegs(legLoggedIn, 2000).then((back) => back && updateSendStrip())
       forgetYtNameIfSignedOut()
+      refreshLoginHint()
     },
     { signal: mcSignal },
   )

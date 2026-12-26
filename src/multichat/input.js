@@ -1519,6 +1519,7 @@ function initInput() {
   input.addEventListener('mousedown', () => {
     if (acState.active) hideAutocomplete()
   })
+  input.addEventListener('focus', refreshLoginHint)
   input.addEventListener('blur', () => {
     setTimeout(hideAutocomplete, 150)
     setTimeout(hideEmojiDropdown, 150)
@@ -3466,6 +3467,15 @@ function _refreshKickHostSession() {
 }
 
 // the hint in place of "send to #channel" when nothing can send ('' when something can); twitch + kick name their own login
+let _loginHintShown = false // the box reads "log in to ..." right now
+// Back from logging in (the site's own login box on this page fires no event of ours, another tab's login comes back
+// as a window focus): the words are read again the moment the box is used, so a viewer who just logged in is not told
+// to log in. A no-op unless the hint is up.
+function refreshLoginHint() {
+  if (!_loginHintShown) return
+  _refreshKickHostSession()
+  updateInputPlaceholder()
+}
 function _composerLoginHint() {
   const hostSession =
     hostPlatform === 'twitch'
@@ -3476,6 +3486,7 @@ function _composerLoginHint() {
           ? true
           : null
   if (!composerNeedsLogin({ hsAuth: hsAuthToken, hostSession })) return ''
+  _loginHintShown = true
   return hostPlatform === 'twitch' || hostPlatform === 'kick'
     ? t('mc_input_login_to_chat', [hostPlatform])
     : t('mc_social_login_first')
@@ -3485,6 +3496,7 @@ function updateInputPlaceholder() {
   updateSendStrip()
   const input = document.getElementById('hs-mc-input')
   if (!input) return
+  _loginHintShown = false
 
   let placeholder
   if (quoteState) {

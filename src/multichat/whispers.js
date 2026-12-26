@@ -213,7 +213,7 @@ function whisperOldLists(stored) {
 async function whisperViewer() {
   const [tw, who] = await Promise.all([
     safeSendMessage({ type: 'twitch_viewer_id' }),
-    chrome.storage.local.get(['user_info']),
+    browser.storage.local.get(['user_info']),
   ])
   return { twitch: tw?.id || '', heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
 }
@@ -238,7 +238,7 @@ async function saveWhispers() {
         lastKey: whisperUsers.get(lastWhisperKey)?.platform === platform ? lastWhisperKey : null,
       }
     }
-    await chrome.storage.local.set(out)
+    await browser.storage.local.set(out)
     return true
   } catch (e) {
     warn('whispers save failed:', e?.message)
@@ -253,10 +253,10 @@ function loadWhispers() {
       const keys = Object.entries(me)
         .filter(([, id]) => id)
         .map(([platform, id]) => whisperKeyFor(platform, id))
-      const stored = keys.length ? await chrome.storage.local.get(keys) : {}
+      const stored = keys.length ? await browser.storage.local.get(keys) : {}
       let old = []
       if (me.twitch) {
-        old = whisperOldLists(await chrome.storage.local.get(['hs_whispers_v2', 'hs_whispers']))
+        old = whisperOldLists(await browser.storage.local.get(['hs_whispers_v2', 'hs_whispers']))
       }
       if (run !== whisperLoadRun) return // the login changed again while this read
       const heldBeforeRead = whisperTimeline.length
@@ -273,7 +273,7 @@ function loadWhispers() {
       whisperTimeline.sort((a, b) => a.time - b.time)
       // the old keys go only after their rows are written under this login
       if (old.length) {
-        if (await saveWhispers()) await chrome.storage.local.remove(['hs_whispers_v2', 'hs_whispers'])
+        if (await saveWhispers()) await browser.storage.local.remove(['hs_whispers_v2', 'hs_whispers'])
       } else if (heldBeforeRead) whisperSaveDebounced()
 
       // Re-derive latestAt from any unread on disk so red-dot survives boot.

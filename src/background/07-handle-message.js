@@ -1109,7 +1109,7 @@ async function handleMessage(message, sender, sendResponse) {
       return true
     }
     readTwitchSession()
-      .then((session) => sendResponse(session))
+      .then(({ token, username }) => sendResponse({ token, username }))
       .catch(() => sendResponse({ token: null, username: null }))
     return true
   } else if (message.type === 'get_inventory') {

@@ -314,6 +314,7 @@ describe('5 · whisper and dm words are held, who and when stay', () => {
       dmGroupsMarkRead() {},
       dmGroupsLoad() {},
       whisperSaveDebounced() {},
+      whisperCheckLogins: async () => {},
       whisperHint: () => 'hint',
       whisperTimeline: timeline,
       whisperUsers: new Map(),

@@ -19,7 +19,7 @@ function panel(disk, login) {
     for (const k of keys) delete disk[k]
   }
   return new Function(
-    'chrome',
+    'browser',
     'safeSendMessage',
     `const whisperTimeline = [], whisperUsers = new Map(), _whisperSeen = new Set(), _whisperRecent = [], dmThreads = new Map()
      let lastWhisperKey = null, armedReplyKey = null, whisperDmsLoaded = false, whisperServerLoaded = false, dmListAt = 0

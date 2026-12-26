@@ -453,24 +453,19 @@ const browser = globalThis.browser || chrome
     fbSend.disabled = true
     fbSend.textContent = t('popup_fb_sending')
     fbStatus.textContent = ''
-    let url = ''
+    // the page it was written on, for chat sites only and without query or hash: any other tab is nobody's business
+    let page = {}
     try {
       const [tab] = await browser.tabs.query({ active: true, currentWindow: true })
-      url = (tab?.url || '').slice(0, 2000)
+      const at = new URL(tab.url || '')
+      const site = /(?:^|\.)(twitch\.tv|kick\.com|youtube\.com)$/.exec(at.hostname)?.[1]
+      if (site) page = { url: at.origin + at.pathname, platform: site.split('.')[0] }
     } catch {}
-    const platform = /twitch\.tv/.test(url)
-      ? 'twitch'
-      : /kick\.com/.test(url)
-        ? 'kick'
-        : /youtube\.com/.test(url)
-          ? 'youtube'
-          : ''
     const context = {
       version: chrome.runtime.getManifest().version,
       ua: navigator.userAgent.slice(0, 500),
+      ...page,
     }
-    if (url) context.url = url
-    if (platform) context.platform = platform
     let res = null
     try {
       res = await browser.runtime.sendMessage({ type: 'bg_submit_feedback', kind: fbKind, body, context })

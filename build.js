@@ -414,6 +414,7 @@ const BG_PARTS = [
 // lib files the service worker shares with the page scripts, stripExports'd and put ahead of
 // the parts (one scope, so every part may read them). tests/bg-src.js mirrors this list.
 const BG_LIB = [
+  'block-toggle.js',
   'irc-tags.js',
   'ui-sync.js',
   'user-key.js',
@@ -780,6 +781,7 @@ const LIB_EXTRAS = {
 //     glyph (multichat/x-glyph.js), not a hand-typed character.
 const ENTRY_MODULES = {
   'youtube-content.js': [
+    'lib/stv-badge-url.js',
     'lib/paint-core.js',
     'lib/scene-spec.js',
     'lib/stv-paint-css.js',
@@ -787,6 +789,8 @@ const ENTRY_MODULES = {
     'multichat/emote-rungs.js',
   ],
   'content.js': [
+    'lib/stv-badge-url.js',
+    'lib/block-toggle.js',
     'lib/plus-tenure.js',
     'lib/sub-badge.js',
     'lib/kick-mod-wire.js',

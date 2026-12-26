@@ -2626,30 +2626,6 @@
       else im.removeAttribute('data-hs-name-blocked')
     }
   }
-  // Tracks user-initiated block/unblock per hash so a late `emote_blocked` /
-  // `emote_unblocked` broadcast (from server WS echo of the previous action)
-  // can't reverse a fresh local toggle. Symptom this fixes: scrolled-to-bottom
-  // chat keeps re-blocking emotes the user just unblocked because each new
-  // message runs processMessage with a stale blockedEmotes set.
-  const recentBlockToggle = new Map() // hash -> { state: 'blocked'|'unblocked', at: ms }
-  const BLOCK_TOGGLE_GRACE_MS = 5000
-  function markLocalBlockToggle(hash, state) {
-    if (!hash) return
-    recentBlockToggle.set(hash, { state, at: Date.now() })
-    if (recentBlockToggle.size > 200) {
-      const cutoff = Date.now() - BLOCK_TOGGLE_GRACE_MS
-      for (const [h, e] of recentBlockToggle) if (e.at < cutoff) recentBlockToggle.delete(h)
-    }
-  }
-  function recentBlockToggleState(hash) {
-    const e = recentBlockToggle.get(hash)
-    if (!e) return null
-    if (Date.now() - e.at > BLOCK_TOGGLE_GRACE_MS) {
-      recentBlockToggle.delete(hash)
-      return null
-    }
-    return e.state
-  }
   const mutedUsers = new Set()
   let blockedUsers = new Set()
   let followedByCurrentUser = new Set()
@@ -4935,11 +4911,11 @@
                 if (!hash) return // server can't (un)block without a hash
                 if (allBlocked) {
                   blockedEmotes.delete(hash)
-                  markLocalBlockToggle(hash, 'unblocked')
+                  markBlockToggle(hash, 'unblocked')
                   updateEmoteState(hash, name, globalNameSet.has(name) ? 'global' : 'neutral')
                 } else {
                   blockedEmotes.add(hash)
-                  markLocalBlockToggle(hash, 'blocked')
+                  markBlockToggle(hash, 'blocked')
                   updateEmoteState(hash, name, 'blocked')
                 }
                 applied.push({ hash, name, wrapper })
@@ -4972,11 +4948,11 @@
                 for (const f of failed) {
                   if (allBlocked) {
                     blockedEmotes.add(f.hash)
-                    markLocalBlockToggle(f.hash, 'blocked')
+                    markBlockToggle(f.hash, 'blocked')
                     updateEmoteState(f.hash, f.name, 'blocked')
                   } else {
                     blockedEmotes.delete(f.hash)
-                    markLocalBlockToggle(f.hash, 'unblocked')
+                    markBlockToggle(f.hash, 'unblocked')
                     updateEmoteState(f.hash, f.name, globalNameSet.has(f.name) ? 'global' : 'neutral')
                   }
                 }
@@ -5071,7 +5047,7 @@
                   safeSendMessage({ type: 'unblock_emote', hash }).then((result) => {
                     if (result?.success) {
                       blockedEmotes.delete(hash)
-                      markLocalBlockToggle(hash, 'unblocked')
+                      markBlockToggle(hash, 'unblocked')
                       updateEmoteState(hash, emoteName, 'neutral')
                     }
                     sayEmote('unblock', result, emoteName)
@@ -5126,12 +5102,12 @@
           if (isBlocked) {
             const restoredState = isGlobalEmote ? 'global' : 'neutral'
             blockedEmotes.delete(hash)
-            markLocalBlockToggle(hash, 'unblocked')
+            markBlockToggle(hash, 'unblocked')
             updateEmoteState(hash, emoteName, restoredState)
             safeSendMessage({ type: 'unblock_emote', hash }).then((result) => {
               if (!result?.success) {
                 blockedEmotes.add(hash)
-                markLocalBlockToggle(hash, 'blocked')
+                markBlockToggle(hash, 'blocked')
                 updateEmoteState(hash, emoteName, 'blocked')
               }
               sayEmote('unblock', result, emoteName)
@@ -5141,12 +5117,12 @@
             stack.classList.add('expanded')
           } else {
             blockedEmotes.add(hash)
-            markLocalBlockToggle(hash, 'blocked')
+            markBlockToggle(hash, 'blocked')
             updateEmoteState(hash, emoteName, 'blocked')
             safeSendMessage({ type: 'block_emote', hash }).then((result) => {
               if (!result?.success) {
                 blockedEmotes.delete(hash)
-                markLocalBlockToggle(hash, 'unblocked')
+                markBlockToggle(hash, 'unblocked')
                 updateEmoteState(hash, emoteName, inInv ? 'added' : isGlobalEmote ? 'global' : 'neutral')
               }
               sayEmote('block', result, emoteName)
@@ -6468,7 +6444,7 @@
             const result = await safeSendMessage({ type: 'unblock_emote', hash })
             if (result?.success) {
               blockedEmotes.delete(hash)
-              markLocalBlockToggle(hash, 'unblocked')
+              markBlockToggle(hash, 'unblocked')
               const restoredState = inventoryHashSet.has(hash)
                 ? 'added'
                 : globalNameSet.has(emoteName)
@@ -6573,21 +6549,21 @@
           pendingOperations.add(operationKey)
           const restoredState = inventoryHashSet.has(hash) ? 'added' : isGlobalEmote ? 'global' : 'neutral'
           blockedEmotes.delete(hash)
-          markLocalBlockToggle(hash, 'unblocked')
+          markBlockToggle(hash, 'unblocked')
           updateEmoteState(hash, emoteName, restoredState)
           try {
             const result = await safeSendMessage({ type: 'unblock_emote', hash })
             if (!result?.success) {
               // Rollback
               blockedEmotes.add(hash)
-              markLocalBlockToggle(hash, 'blocked')
+              markBlockToggle(hash, 'blocked')
               updateEmoteState(hash, emoteName, 'blocked')
             }
             sayEmote('unblock', result, emoteName)
           } catch (_) {
             if (!extensionContextValid) return
             blockedEmotes.add(hash)
-            markLocalBlockToggle(hash, 'blocked')
+            markBlockToggle(hash, 'blocked')
             updateEmoteState(hash, emoteName, 'blocked')
             sayEmote('unblock', null, emoteName)
           } finally {
@@ -6603,7 +6579,7 @@
 
           // Optimistically block
           blockedEmotes.add(hash)
-          markLocalBlockToggle(hash, 'blocked')
+          markBlockToggle(hash, 'blocked')
           updateEmoteState(hash, emoteName, 'blocked')
 
           try {
@@ -6611,7 +6587,7 @@
             if (!result?.success) {
               // Rollback on failure
               blockedEmotes.delete(hash)
-              markLocalBlockToggle(hash, 'unblocked')
+              markBlockToggle(hash, 'unblocked')
               updateEmoteState(hash, emoteName, 'neutral')
             }
             sayEmote('block', result, emoteName)
@@ -6619,7 +6595,7 @@
             if (!extensionContextValid) return // Don't rollback/show error if context invalidated
             // Rollback on error
             blockedEmotes.delete(hash)
-            markLocalBlockToggle(hash, 'unblocked')
+            markBlockToggle(hash, 'unblocked')
             updateEmoteState(hash, emoteName, 'neutral')
             sayEmote('block', null, emoteName)
           } finally {
@@ -7375,18 +7351,6 @@
         .join(' ')
     }
     el.dataset.hsPaintApplied = '1'
-  }
-
-  // Get the best URL from a 7TV badge host object
-  function get7TVBadgeUrl(badge) {
-    if (!badge?.host) return ''
-    const files = badge.host.files || []
-    const file =
-      files.find((f) => f.name?.endsWith('.webp')) || files.find((f) => f.name?.endsWith('.avif')) || files[0]
-    if (!file) return ''
-    const base = badge.host.url || ''
-    const fullBase = base.startsWith('//') ? `https:${base}` : base
-    return (fullBase.endsWith('/') ? fullBase : `${fullBase}/`) + file.name
   }
 
   // Apply BTTV/FFZ badges and 7TV paints/badges to a message element

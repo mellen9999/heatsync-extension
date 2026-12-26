@@ -12,7 +12,7 @@ import { Window } from 'happy-dom'
  */
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.js'), 'utf8')
 const s = SRC.indexOf('  const NATIVE_EMOTE_IMG =')
-const HELPERS = SRC.slice(s, SRC.indexOf('\n  // Tracks user-initiated block/unblock', s))
+const HELPERS = SRC.slice(s, SRC.indexOf('\n  const mutedUsers = new Set()', s))
 
 function tab(doc, own = []) {
   return new Function(

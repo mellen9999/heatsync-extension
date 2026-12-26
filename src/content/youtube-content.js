@@ -365,17 +365,6 @@
   const ytCosmeticsPending = new Map()
   let ytCosmeticsBatchTimer = null
 
-  function get7TVBadgeUrl(badge) {
-    if (!badge?.host) return ''
-    const files = badge.host.files || []
-    const file =
-      files.find((f) => f.name?.endsWith('.webp')) || files.find((f) => f.name?.endsWith('.avif')) || files[0]
-    if (!file) return ''
-    const base = badge.host.url || ''
-    const fullBase = base.startsWith('//') ? `https:${base}` : base
-    return (fullBase.endsWith('/') ? fullBase : `${fullBase}/`) + file.name
-  }
-
   function applyPaintToElement(el, paint) {
     if (!paint) return
     // 7TV paints stand down for a saved heatsync paint — inline style outranks

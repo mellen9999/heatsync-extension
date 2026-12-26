@@ -5,12 +5,13 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { bootSw, tabSender } from './harness/sw.js'
 
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const SRC = readFileSync(join(MC, 'whispers.js'), 'utf8')
 const BODY = SRC.slice(SRC.indexOf('// The inbox on this device'), SRC.indexOf('function handleIncomingWhisper('))
 
-function panel(disk, login, page = {}) {
+function panel(disk, login) {
   const get = async (keys) =>
     Object.fromEntries(keys.filter((k) => k in disk).map((k) => [k, structuredClone(disk[k])]))
   const set = async (o) => void Object.assign(disk, structuredClone(o))
@@ -20,7 +21,6 @@ function panel(disk, login, page = {}) {
   return new Function(
     'chrome',
     'safeSendMessage',
-    'localStorage',
     `const whisperTimeline = [], whisperUsers = new Map(), _whisperSeen = new Set(), _whisperRecent = [], dmThreads = new Map()
      let lastWhisperKey = null, armedReplyKey = null, whisperDmsLoaded = false, whisperServerLoaded = false, dmListAt = 0
      const currentTab = 'live', cleanup = { setTimeout: (f) => (f(), 1), clearTimeout() {} }
@@ -105,6 +105,20 @@ describe('whisper inbox per login', () => {
     expect(disk['hs_whispers_v3:twitch:100000001'].timeline.map((m) => m.text)).toEqual(['before'])
   })
 
+  test('a second load finds no old keys and changes nothing', async () => {
+    const disk = { hs_whispers_v2: { timeline: [line('before')], users: {} } }
+    const login = { twitch: '100000001' }
+    const first = panel(disk, login)
+    first.loadWhispers()
+    await settle()
+    const after = structuredClone(disk)
+    const second = panel(disk, login)
+    second.loadWhispers()
+    await settle()
+    expect(texts(second)).toEqual(['before'])
+    expect(disk).toEqual(after)
+  })
+
   test('signed out of heatsync, the twitch rows are kept and come back after a reload', async () => {
     const disk = {}
     const p = panel(disk, { twitch: '100000001' })
@@ -116,14 +130,6 @@ describe('whisper inbox per login', () => {
     again.loadWhispers()
     await settle()
     expect(texts(again)).toEqual(['kept'])
-  })
-
-  test("on twitch's page the id is read off the page, and the background is not asked", async () => {
-    const disk = { 'hs_whispers_v3:twitch:100000003': { timeline: [line('here')] } }
-    const p = panel(disk, { twitch: 'never asked' }, { 'twilight-user': '{"id":"100000003"}' })
-    p.loadWhispers()
-    await settle()
-    expect(texts(p)).toEqual(['here'])
   })
 
   test('the older per-conversation list is claimed the same way', async () => {
@@ -139,4 +145,30 @@ describe('whisper inbox per login', () => {
 test('a changed heatsync account reaches the inbox', () => {
   const storage = readFileSync(join(MC, 'main-storage.js'), 'utf8')
   expect(storage).toContain("if (String(was?.id ?? '') !== String(now?.id ?? '')) whisperAccountChanged()")
+})
+
+describe('which twitch login this browser holds, asked from a kick page', () => {
+  const KICK = 'https://kick.com/streamer_one'
+  const cookie = (name, value) => ({ name, value, domain: '.twitch.tv' })
+  async function ask(cookies) {
+    const sw = await bootSw({ cookies, tabs: [{ id: 8, url: KICK }] })
+    const before = sw.net.calls.length
+    const reply = await sw.send({ type: 'twitch_viewer_id' }, { ...tabSender(8, KICK), url: KICK, frameId: 0 })
+    expect(sw.net.calls.slice(before).filter((c) => String(c.url).includes('twitch.tv'))).toEqual([])
+    return reply
+  }
+  const token = cookie('auth-token', 'secret')
+  const name = cookie('name', 'Chatter_A')
+
+  test('the id in twitch’s own cookie, and never the token', async () => {
+    const twilight = cookie('twilight-user', encodeURIComponent('{"id":"100000001","login":"chatter_a"}'))
+    expect(await ask([token, name, twilight])).toEqual({ id: '100000001' })
+  })
+  test('a missing or broken cookie falls back to the login', async () => {
+    expect(await ask([token, name])).toEqual({ id: 'chatter_a' })
+    expect(await ask([token, name, cookie('twilight-user', '%7Bnot json')])).toEqual({ id: 'chatter_a' })
+  })
+  test('signed out of twitch: nothing', async () => {
+    expect(await ask([name])).toEqual({ id: '' })
+  })
 })

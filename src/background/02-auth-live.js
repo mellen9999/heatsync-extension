@@ -965,35 +965,29 @@ function twitchGqlAllowed(query) {
 // stored identity, not a fetchUserInfo() local, which was once a ReferenceError
 // here that read as "signed out".
 async function readTwitchSession() {
-  const [tokenCookie, nameCookie, stored] = await Promise.all([
+  const [tokenCookie, nameCookie, viewerCookie, stored] = await Promise.all([
     browser.cookies.get({ url: 'https://www.twitch.tv', name: 'auth-token' }),
     browser.cookies.get({ url: 'https://www.twitch.tv', name: 'name' }),
+    browser.cookies.get({ url: 'https://www.twitch.tv', name: 'twilight-user' }),
     browser.storage.local.get('user_info'),
   ])
+  const token = tokenCookie?.value || null
+  const login = nameCookie?.value ? decodeURIComponent(nameCookie.value).toLowerCase() : ''
   return {
-    token: tokenCookie?.value || null,
-    username: nameCookie?.value
-      ? decodeURIComponent(nameCookie.value).toLowerCase()
-      : stored?.user_info?.twitch_username || null,
+    token,
+    username: login || stored?.user_info?.twitch_username || null,
+    // whose twitch login this browser holds, never the heatsync-linked name: the whisper inbox is kept per login
+    viewerId: token ? twitchCookieUserId(viewerCookie?.value) || login : '',
   }
 }
 
-// Twitch's own id for the login this browser holds ('' signed out of twitch): the whisper inbox is kept per login.
-// Asked of twitch once per token and held in memory only.
-let twViewer = { token: '', id: '' }
-async function twitchViewerId() {
-  const { token } = await readTwitchSession()
-  if (!token) return ''
-  if (twViewer.token === token) return twViewer.id
-  const res = await fetchWithTimeout(
-    'https://id.twitch.tv/oauth2/validate',
-    { headers: { Authorization: `OAuth ${token}` } },
-    8000,
-  )
-  if (!res.ok) return ''
-  const id = String((await res.json()).user_id || '')
-  if (id) twViewer = { token, id }
-  return id
+/** the user id in twitch's `twilight-user` cookie, '' when it is missing or does not parse */
+function twitchCookieUserId(value) {
+  try {
+    return String(JSON.parse(decodeURIComponent(value)).id || '')
+  } catch (_) {
+    return ''
+  }
 }
 
 // Fetch user's emote inventory via HTTP

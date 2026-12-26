@@ -1089,8 +1089,8 @@ async function handleMessage(message, sender, sendResponse) {
       sendResponse({ id: '' })
       return true
     }
-    twitchViewerId()
-      .then((id) => sendResponse({ id }))
+    readTwitchSession()
+      .then(({ viewerId }) => sendResponse({ id: viewerId }))
       .catch(() => sendResponse({ id: '' }))
     return true
   } else if (message.type === 'get_twitch_auth_token') {

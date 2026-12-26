@@ -210,18 +210,12 @@ function whisperOldLists(stored) {
   }))
 }
 
-// twitch's own page keeps the viewer's id; on kick and youtube nothing does, so the background asks twitch
-async function whisperTwitchId() {
-  try {
-    const id = JSON.parse(localStorage.getItem('twilight-user'))?.id
-    if (id) return String(id)
-  } catch (_) {}
-  return (await safeSendMessage({ type: 'twitch_viewer_id' }))?.id || ''
-}
-
 async function whisperViewer() {
-  const [twitch, who] = await Promise.all([whisperTwitchId(), chrome.storage.local.get(['user_info'])])
-  return { twitch, heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
+  const [tw, who] = await Promise.all([
+    safeSendMessage({ type: 'twitch_viewer_id' }),
+    chrome.storage.local.get(['user_info']),
+  ])
+  return { twitch: tw?.id || '', heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
 }
 
 let _whisperSaveTimer = null

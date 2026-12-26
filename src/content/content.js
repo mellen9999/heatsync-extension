@@ -7404,6 +7404,8 @@
         const img = document.createElement('img')
         img.className = 'hs-ffz-badge hs-cosmetic-badge'
         img.src = b.url
+        const sharpF = badgeSrcset(b.url)
+        if (sharpF) img.srcset = sharpF
         img.title = b.title
         img.alt = b.title
         if (b.color && COLOR_RE.test(b.color)) img.style.backgroundColor = b.color
@@ -7418,6 +7420,8 @@
       const img = document.createElement('img')
       img.className = 'hs-chatterino-badge hs-cosmetic-badge'
       img.src = b.url
+      const sharpC = badgeSrcset(b.url)
+      if (sharpC) img.srcset = sharpC
       img.title = b.tooltip
       img.alt = b.tooltip
       nameEl.parentNode.insertBefore(img, nameEl)
@@ -7437,11 +7441,14 @@
             const img = document.createElement('img')
             img.className = 'hs-7tv-badge hs-cosmetic-badge'
             img.src = url
+            const sharp7 = badgeSrcset(url)
+            if (sharp7) img.srcset = sharp7
             img.title = cosmetic.badge.tooltip || cosmetic.badge.name || '7TV'
             img.alt = '7TV'
             nameEl.parentNode.insertBefore(img, nameEl)
           } else if (existing.src !== url) {
             existing.src = url
+            existing.srcset = badgeSrcset(url)
             existing.title = cosmetic.badge.tooltip || cosmetic.badge.name || '7TV'
           }
           el.dataset.hs7tvBadgeDone = '1'

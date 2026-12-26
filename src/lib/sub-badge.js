@@ -5,8 +5,8 @@
  * Who wears it, and the months, are not decided here: `since` is `plus_since`, present only while the member is
  * entitled, and months come from plusTenureMonths (lib/plus-tenure.js, the site's file), the step from its subBadgeTier. This file only draws.
  *
- * The art is the site's, on its own host (heatsync.org/assets/badges/sub/), never bundled: one png pair per step
- * (18px and 36px for hi-dpi), and for the steps from SUB_BADGE_MOVING_FROM months a webp pair that moves. Each tile
+ * The art is the site's, on its own host (heatsync.org/assets/badges/sub/), never bundled: one png trio per step
+ * (18px, 36px and 72px for hi-dpi), and for the steps from SUB_BADGE_MOVING_FROM months a webp trio that moves. Each tile
  * carries its own black ground, so it reads the same on the overlay's dark ground and on twitch's light chat. The
  * markup is a <picture>: the moving file is offered only to a viewer who has not asked for reduced motion, so the
  * choice follows the system setting with no script. Built with DOM setters; the overlay's row markup is the same
@@ -33,6 +33,11 @@ export function subBadgeUrl(tier, size, ext) {
   return `${CONFIG.API_URL}/assets/badges/sub/sub-${String(tier).padStart(3, '0')}-${size}.${ext}`
 }
 
+/** a step's three files as 1x, 2x and 4x (18, 36, 72px): a screen above 1x, or the panel's emote size, takes the denser one. */
+function subBadgeSet(tier, ext) {
+  return `${subBadgeUrl(tier, 18, ext)} 1x, ${subBadgeUrl(tier, 36, ext)} 2x, ${subBadgeUrl(tier, 72, ext)} 4x`
+}
+
 const SUB_BADGE_STYLE =
   'display:inline;width:var(--hs-badge-img,18px);height:var(--hs-badge-img,18px);vertical-align:text-bottom;margin:0 3px 0 1px;border-radius:0;cursor:default'
 
@@ -48,12 +53,12 @@ export function buildSubBadge(since) {
     const moving = document.createElement('source')
     moving.media = '(prefers-reduced-motion: no-preference)'
     moving.type = 'image/webp'
-    moving.srcset = `${subBadgeUrl(tier, 18, 'webp')} 1x, ${subBadgeUrl(tier, 36, 'webp')} 2x`
+    moving.srcset = subBadgeSet(tier, 'webp')
     pic.appendChild(moving)
   }
   const img = document.createElement('img')
   img.src = subBadgeUrl(tier, 18, 'png')
-  img.srcset = `${subBadgeUrl(tier, 18, 'png')} 1x, ${subBadgeUrl(tier, 36, 'png')} 2x`
+  img.srcset = subBadgeSet(tier, 'png')
   img.alt = ''
   img.width = 18
   img.height = 18

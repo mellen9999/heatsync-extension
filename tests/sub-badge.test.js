@@ -101,7 +101,9 @@ describe('the badge for an active member', () => {
     expect(el.querySelectorAll('source')).toHaveLength(0)
     const img = el.querySelector('img')
     expect(img.getAttribute('src')).toBe(`${ART}/sub-006-18.png`)
-    expect(img.getAttribute('srcset')).toBe(`${ART}/sub-006-18.png 1x, ${ART}/sub-006-36.png 2x`)
+    expect(img.getAttribute('srcset')).toBe(
+      `${ART}/sub-006-18.png 1x, ${ART}/sub-006-36.png 2x, ${ART}/sub-006-72.png 4x`,
+    )
   })
 
   test('the step just under the moving ones is still', () => {
@@ -121,7 +123,9 @@ describe('the badge for an active member', () => {
       expect(sources, `${months} months`).toHaveLength(1)
       expect(sources[0].getAttribute('media')).toBe('(prefers-reduced-motion: no-preference)')
       expect(sources[0].getAttribute('type')).toBe('image/webp')
-      expect(sources[0].getAttribute('srcset')).toBe(`${ART}/sub-${tier}-18.webp 1x, ${ART}/sub-${tier}-36.webp 2x`)
+      expect(sources[0].getAttribute('srcset')).toBe(
+        `${ART}/sub-${tier}-18.webp 1x, ${ART}/sub-${tier}-36.webp 2x, ${ART}/sub-${tier}-72.webp 4x`,
+      )
       expect(el.firstElementChild.tagName).toBe('SOURCE')
       expect(el.lastElementChild.tagName).toBe('IMG')
       // the png behind it is what reduced motion (and a browser with no webp) shows

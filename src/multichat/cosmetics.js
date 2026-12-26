@@ -589,6 +589,8 @@ function retryOrHideBadgeImg(img) {
     return
   }
   img.dataset.hsRetry = String(n + 1)
+  // a srcset outranks src: left on, the cache-busted retry below would never be asked for
+  if (img.srcset) img.removeAttribute('srcset')
   const base = img.dataset.hsSrc || (img.dataset.hsSrc = img.src.replace(/[?&]hsr=\d+$/, ''))
   cleanup.setTimeout(
     () => {
@@ -819,6 +821,8 @@ function updateCosmeticsInPlace(userIds) {
               img.title = cosmetic.badge.tooltip || '7TV'
               img.style.cssText = 'width:18px;height:18px;'
               img.dataset.hsSrc = url
+              const sharp7 = badgeSrcset(url)
+              if (sharp7) img.srcset = sharp7
               // Insert FIRST, then set src — so an immediate QUIC-drop error
               // fires while the img is already under msgsEl and the capture-phase
               // error handler (→ retryOrHideBadgeImg) catches it.
@@ -864,6 +868,8 @@ function updateThirdPartyBadgesInPlace() {
       // fires while the img is already under msgsEl and the capture-phase error
       // handler (retryOrHideBadgeImg) catches it. Mirrors updateCosmeticsInPlace.
       img.dataset.hsSrc = safe
+      const sharp = badgeSrcset(safe)
+      if (sharp) img.srcset = sharp
       return img
     }
     for (const [uid, divSet] of _uidIndex) {
@@ -967,6 +973,7 @@ function _patchBadgesInRoot(root, channelLogin) {
         }
         if (existingImg.getAttribute('src') !== safeU) {
           existingImg.dataset.hsSrc = safeU
+          existingImg.srcset = badgeSrcset(safeU)
           existingImg.src = safeU
         }
         continue
@@ -983,6 +990,8 @@ function _patchBadgesInRoot(root, channelLogin) {
       img.height = 18
       img.style.cssText = `width:18px;height:18px;${badgeBgStyle(name, isFFZ, isKick)}`
       img.dataset.hsSrc = safeU
+      const sharp = badgeSrcset(safeU)
+      if (sharp) img.srcset = sharp
       // Replace text-fallback span if present; else insert before anchor.
       // Set src after DOM insertion so the capture-phase retryOrHideBadgeImg
       // error handler fires while the img is already attached.

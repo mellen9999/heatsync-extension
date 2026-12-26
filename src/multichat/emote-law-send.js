@@ -93,6 +93,10 @@ function lawAll(map) {
  */
 function lawView(map, only) {
   if (!map?.size) return LAW_NO_NAMES
+  // `at` runs once per candidate of an offer, and checking the kept list against the whole map on each was a pass
+  // over the map per emote (a first Tab on a room of a few thousand took a tenth of a second or more). A walk
+  // (`values`) checks it and the lookups after it read that list: a view is made for one offer or one send
+  let all = null
   return {
     size: map.size,
     get(n) {
@@ -100,9 +104,10 @@ function lawView(map, only) {
       return e && (!only || only(e)) ? lawEmote(n, e) : undefined
     },
     *values() {
-      for (const e of lawAll(map).list) if (!only || only(e.raw)) yield e
+      all = lawAll(map)
+      for (const e of all.list) if (!only || only(e.raw)) yield e
     },
-    at: (key) => lawAll(map).byKey.get(key),
+    at: (key) => (all ||= lawAll(map)).byKey.get(key),
   }
 }
 

@@ -78,6 +78,10 @@ class TextNode {
 }
 
 class ElementNode {
+  // the stand-in reads the img's own window (a closed page has none)
+  get ownerDocument() {
+    return fakeDocument
+  }
   constructor(tag) {
     this.nodeType = ELEMENT_NODE
     this.tagName = tag.toUpperCase()
@@ -225,6 +229,7 @@ const fakeWindow = {
   }),
 }
 const fakeDocument = {
+  defaultView: { getComputedStyle: () => ({ color: 'rgb(255, 255, 255)' }) },
   createElement: (tag) => new ElementNode(tag),
   createTextNode: (t) => new TextNode(t),
   createRange: () => ({

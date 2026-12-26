@@ -688,10 +688,12 @@ function emoteIsBlocked(rawName, emote) {
 function wrapperIsEmote(w, hash, url) {
   if (!w || w.tagName === 'IMG') return true
   const wh = w.dataset?.emoteHash
-  if (wh && hash) return wh === String(hash)
+  if (wh && hash && wh === String(hash)) return true
+  // hashes are filed in different namespaces (a room's 7tv emote carries the 7tv id, a saved copy the
+  // server's sha of its url): two that differ only say "unknown", so the picture itself decides
   const wu = w.dataset?.emoteUrl
   if (wu && url) return emoteAssetKey(wu) === emoteAssetKey(url)
-  return true
+  return !(wh && hash)
 }
 
 // The picture behind an emote url, with the size file dropped (…/ID/2x.webp → …/ID),
@@ -730,10 +732,14 @@ function isViewerEmote(name, emote) {
   const mine = viewerPersonalEmotes.get(name)
   if (!mine) return true // inventory loaded, picture not yet — name is all there is
   if (mine === emote) return true
-  if (mine.hash && emote.hash) return String(mine.hash) === String(emote.hash)
+  if (mine.hash && emote.hash && String(mine.hash) === String(emote.hash)) return true
+  // a differing hash is no proof of a different emote: a room's 7tv emote carries the 7tv id, your saved
+  // copy of it the server's sha of its url (2026-12-26 HEH: the line drawn while the save was in flight
+  // said "saved", every row after it "7tv"). Two files are two emotes; one file is one emote.
   const a = emoteAssetKey(mine.url)
   const b = emoteAssetKey(emote.url)
-  return !a || !b || a === b
+  if (a && b) return a === b
+  return !(mine.hash && emote.hash)
 }
 
 // Wrapper-side form for the right-click path: a rendered wrapper carries its url and hash.
@@ -5087,5 +5093,6 @@ export {
   teardownHsEmoteIdleGate,
   viewerPersonalEmotes,
   whyEmote,
+  wrapperIsEmote,
   zeroWidthFromAnyCache,
 }

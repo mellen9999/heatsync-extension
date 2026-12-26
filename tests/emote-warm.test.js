@@ -123,20 +123,20 @@ beforeEach(() => {
 
 describe('the pictures load at idle, in order, in small chunks', () => {
   test('nothing starts when the sets load; the first slice at idle, the rest a moment apart', () => {
-    for (let i = 0; i < 25; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    for (let i = 0; i < 75; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
     rig.emoteWarmSchedule()
     expect(images).toHaveLength(0)
     expect(idle).toHaveLength(1)
     idleRun()
-    expect(images).toHaveLength(10)
+    expect(images).toHaveLength(30)
     tick(149)
     expect(idle).toHaveLength(0)
     tick(1)
     idleRun()
-    expect(images).toHaveLength(20)
+    expect(images).toHaveLength(60)
     tick(150)
     idleRun()
-    expect(images).toHaveLength(25)
+    expect(images).toHaveLength(75)
     expect(idle).toHaveLength(0)
     expect(timers).toHaveLength(0)
   })
@@ -152,6 +152,27 @@ describe('the pictures load at idle, in order, in small chunks', () => {
     rig.emoteWarmSchedule()
     drain()
     expect(images.map((u) => u.match(/pog|mine|k1|s1|b1|f1/)?.[0])).toEqual(['pog', 'mine', 'k1', 's1', 'b1', 'f1'])
+  })
+
+  test('each global set goes short names first, then by name, as the desktop and terminal apps: Kappa and 4Head are in the first slice', () => {
+    const tw = (id) => ({
+      url: `https://static-cdn.jtvnw.net/emoticons/v2/${id}/default/dark/1.0`,
+      source: 'twitch',
+      hash: String(id),
+    })
+    // twitch's own order: the newest (and longest) first, the classics last
+    for (let i = 0; i < 40; i++) world.emoteCache.set(`NewHolidayEmote${i}`, tw(`emotesv2_${i}`))
+    world.emoteCache.set('4Head', tw(354))
+    world.emoteCache.set('Kappa', tw(25))
+    world.emoteCache.set('S', e('7tv', 's1'))
+    rig.emoteWarmSchedule()
+    idleRun()
+    expect(images.slice(0, 2).map((u) => u.split('/')[5])).toEqual(['354', '25'])
+    drain()
+    // a set's own order never decides: by length, then by name, the same every time; 7tv still follows twitch
+    expect(images.slice(2, 5).map((u) => u.split('/')[5])).toEqual(['emotesv2_0', 'emotesv2_1', 'emotesv2_2'])
+    expect(images[12]).toContain('emotesv2_10') // the 17-letter names after the 16-letter ones
+    expect(images[42]).toContain('s1')
   })
 
   test("the file is the one the Tab step draws: the screen's rung, 7tv as webp, twitch at 1.0", () => {
@@ -211,7 +232,7 @@ describe('what is held stays within the cap, best first', () => {
 
 describe('the first slice is prompt', () => {
   test('a busy page starts the first slice within half a second, and every later slice within 300ms', () => {
-    for (let i = 0; i < 25; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    for (let i = 0; i < 75; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
     rig.emoteWarmSchedule()
     expect(idle[0].timeout).toBeLessThanOrEqual(500)
     idleRun()

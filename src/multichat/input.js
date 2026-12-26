@@ -5869,6 +5869,7 @@ function insertCompletionWysiwyg(match) {
 
 function placeCaretAfter(node, offset = 0) {
   const sel = window.getSelection()
+  if (!sel) return
   const range = document.createRange()
   if (node.nodeType === Node.TEXT_NODE) {
     range.setStart(node, Math.min(offset, node.length))

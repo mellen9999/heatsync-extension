@@ -11,9 +11,18 @@
 
 const WARM_MAX = 600 // files held at most: the globals + yours of a viewer are a few hundred
 const WARM_USED = 80 // of them, the names you send most come first
-const WARM_CHUNK = 10 // files started per idle slice
+const WARM_CHUNK = 30 // files started per idle slice: the globals (~450 small files) are held within about 3s of the sets landing
 const WARM_GAP_MS = 150 // between slices, so a few hundred small files never arrive as one burst
 const WARM_SOURCES = ['twitch', '7tv', 'bttv', 'ffz']
+
+/**
+ * A global set in the order a first Tab is likeliest to land on it, the same rule as the desktop and terminal apps:
+ * short names first (the ones typed most), then by name. Twitch lists its globals newest first, so in its own order
+ * Kappa (293rd of 313) and 4Head (270th) were reached seconds after the sets landed, and a Tab on a live page before
+ * that drew an empty square until the file came.
+ */
+const shortNamesFirst = (entries) =>
+  entries.sort((a, b) => a[0].length - b[0].length || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
 
 /** file -> the image holding it, so the browser keeps it ready for the chip (the chip finds it complete). Never more than WARM_MAX: a run keeps what it still wants and lets the rest go */
 let warmHeld = new Map()
@@ -47,7 +56,10 @@ function emoteWarmFiles() {
     }
   }
   for (const [name, e] of viewerPersonalEmotes) take(name, e)
-  for (const src of WARM_SOURCES) for (const [name, e] of emoteCache) if (e.source === src) take(name, e)
+  for (const src of WARM_SOURCES) {
+    const of = [...emoteCache].filter(([, e]) => e.source === src)
+    for (const [name, e] of shortNamesFirst(of)) take(name, e)
+  }
   for (const [name, e] of emoteCache) take(name, e)
   return out
 }

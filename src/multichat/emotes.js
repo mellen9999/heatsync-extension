@@ -638,14 +638,23 @@ function hsWantedRung() {
 // provider. Keys stored by older builds are such prefixes: they can't be mapped back to an
 // emote, so they simply stop matching anything (the name-keyed fallback keeps the hidden
 // word hidden until the user unblocks it, which files a correct key from then on).
+// url -> its block key. The law asks every candidate of a Tab whether it is blocked, and a btoa per url per Tab was
+// the biggest cost of the Tab's own work; a url's key never changes
+const _emoteUrlKeys = new Map()
 function emoteBlockKey(name, url, hash) {
   if (hash) return String(hash)
   if (typeof url === 'string' && url) {
-    try {
-      return btoa(url)
-    } catch {
-      return btoa(unescape(encodeURIComponent(url)))
+    let key = _emoteUrlKeys.get(url)
+    if (key === undefined) {
+      try {
+        key = btoa(url)
+      } catch {
+        key = btoa(unescape(encodeURIComponent(url)))
+      }
+      if (_emoteUrlKeys.size >= 5000) _emoteUrlKeys.delete(_emoteUrlKeys.keys().next().value)
+      _emoteUrlKeys.set(url, key)
     }
+    return key
   }
   return name
 }
@@ -655,10 +664,11 @@ function emoteBlockKey(name, url, hash) {
 // emote has no hash and no url to key by. Blocking 7tv W never hides bttv W or a friend's W.
 function emoteIsBlocked(rawName, emote) {
   const hash = emote?.hash ? String(emote.hash) : ''
-  const urlKey = emote?.url ? emoteBlockKey(rawName, emote.url) : ''
   if (hash && blockedEmoteHashes.has(hash)) return true
-  if (urlKey && blockedEmoteHashes.has(urlKey)) return true
+  // nothing blocked by key: the url's key is not worked out at all
+  if (emote?.url && blockedEmoteHashes.size && blockedEmoteHashes.has(emoteBlockKey(rawName, emote.url))) return true
   if (!blockedEmoteNames.has(rawName)) return false
+  const urlKey = emote?.url ? emoteBlockKey(rawName, emote.url) : ''
   const recs = blockedFallbacksForName(rawName)
   if (!recs.length) return !hash // no record of which emote was blocked: a hashed one the set doesn't list is not it
   for (const fb of recs) {

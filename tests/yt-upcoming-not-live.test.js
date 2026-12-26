@@ -36,6 +36,8 @@ test('the panel keeps an upcoming leg fed but dark', () => {
 })
 
 test('a waiting room line, and a re-render, never light the dot either', () => {
-  expect(SOCIAL).toMatch(/!youtubeLinks\.get\(targetChannelId\)\?\.wait\)\s*tabEl\.dataset\.live = 'true'/)
+  expect(SOCIAL).toMatch(
+    /!youtubeLinks\.get\(targetChannelId\)\?\.wait &&\s*ytRowSaysLive\(msg, Date\.now\(\)\)\s*\)\s*tabEl\.dataset\.live = 'true'/,
+  )
   expect(TABS).toMatch(/if \(ytLink\?\.videoId && !ytLink\.wait\) tab\.dataset\.live = 'true'/)
 })

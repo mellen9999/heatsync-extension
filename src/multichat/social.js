@@ -335,6 +335,20 @@ const YT_PACE_MAX_MS = 400 // cap — never delay a single msg longer than this
 const YT_PACE_BURST_MAX = 1500 // total projected backlog cap; overflow flushes synchronously
 const _ytPaceQueue = new Map() // channelId → ytMsg[] (in real-time order)
 const _ytPaceTimer = new Map() // channelId → timer handle
+// a youtube line this old is history, not a sign the channel is on air now
+const YT_LIVE_ROW_FRESH_MS = 120000
+/**
+ * Does this youtube line say its channel is live now? Not a replayed one: the background replays its buffer (old
+ * lines, `replay`) to every surface that subscribes, and that lit a youtube-only tab of a channel that ended days ago
+ * until the server's next not-live answer. Not one older than YT_LIVE_ROW_FRESH_MS either. A line with no time of
+ * its own is taken as now.
+ */
+function ytRowSaysLive(msg, now) {
+  if (!msg || msg.replay) return false
+  const t = Number(msg.time)
+  return !t || now - t < YT_LIVE_ROW_FRESH_MS
+}
+
 const _ytPaceLastEmit = new Map() // channelId → { time: ms, msgTime: real msg.time }
 
 // Drop all pacer state for a channel. MUST be called on every unsubscribe/
@@ -1407,8 +1421,13 @@ function handleYoutubeChatMsg(msg) {
         const isYtOnly = ch && !ch.twitch && !ch.kick && ch.youtube
         if (isYtOnly) {
           const tabEl = document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${CSS.escape(targetChannelId)}"]`)
-          // a waiting room has chat and no broadcast: its lines are not a live signal
-          if (tabEl && tabEl.dataset.live !== 'true' && !youtubeLinks.get(targetChannelId)?.wait)
+          // a waiting room has chat and no broadcast, and a replayed or old line is history: none of them is a live signal
+          if (
+            tabEl &&
+            tabEl.dataset.live !== 'true' &&
+            !youtubeLinks.get(targetChannelId)?.wait &&
+            ytRowSaysLive(msg, Date.now())
+          )
             tabEl.dataset.live = 'true'
         }
       } catch {}

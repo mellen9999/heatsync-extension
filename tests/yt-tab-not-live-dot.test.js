@@ -13,3 +13,27 @@ test('a not-live answer turns a youtube-only tab dark', () => {
   const block = SOCIAL.slice(at, SOCIAL.indexOf('upsertNotice', at))
   expect(block).toMatch(/msg\.status === 'not-live'\)\s*\{\s*if \(isYtOnly\) tabEl\.dataset\.live = 'false'/)
 })
+
+// a replayed line lit a youtube-only tab of a channel that ended days before (12-26: the background replays its
+// buffer, every line `replay`, to each surface that subscribes), until the server's next not-live answer
+const ytRowSaysLive = (() => {
+  const at = SOCIAL.indexOf('const YT_LIVE_ROW_FRESH_MS')
+  const end = SOCIAL.indexOf('const _ytPaceLastEmit', at)
+  return new Function(`${SOCIAL.slice(at, end)}; return ytRowSaysLive`)()
+})()
+
+test('a replayed or old youtube line is not a live signal; a fresh one is', () => {
+  const now = 1_800_000_000_000
+  expect(ytRowSaysLive({ replay: true, time: now }, now)).toBe(false)
+  expect(ytRowSaysLive({ time: now - 3 * 86400_000 }, now)).toBe(false)
+  expect(ytRowSaysLive({ time: now - 121_000 }, now)).toBe(false)
+  expect(ytRowSaysLive({ time: now - 5_000 }, now)).toBe(true)
+  expect(ytRowSaysLive({}, now)).toBe(true)
+  expect(ytRowSaysLive(null, now)).toBe(false)
+})
+
+test('the youtube-only tab lights only from a line that says live', () => {
+  const at = SOCIAL.indexOf('Instant-live signal for YT-only tabs')
+  const block = SOCIAL.slice(at, SOCIAL.indexOf("tabEl.dataset.live = 'true'", at))
+  expect(block).toContain('ytRowSaysLive(msg, Date.now())')
+})

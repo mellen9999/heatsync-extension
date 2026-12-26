@@ -61,6 +61,7 @@ import { tabCompleteCheck } from './render/tab-complete'
 import { tabLegsCheck, tabLegsYtModCheck } from './render/tab-legs'
 import { editLegsPlusCheck } from './render/edit-legs-plus'
 import { tourCheck } from './render/tour'
+import { tourPlatformsCheck } from './render/tour-platforms'
 import { twitchIrcCheck } from './render/twitch-send'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
 import { youtubeDockFitCheck } from './render/dock-fit'
@@ -223,6 +224,7 @@ try {
   // A fresh profile is a first run: the card must be there, change the real
   // chat through the real settings, and never come back once it is closed.
   await section('tourCheck', () => tourCheck())
+  await section('tourPlatformsCheck', () => tourPlatformsCheck())
 
   // ── highlight rule sounds: a picked file, a volume, one rate limit ───────
   // A rule's own audio file through the real Web Audio, the real autoplay

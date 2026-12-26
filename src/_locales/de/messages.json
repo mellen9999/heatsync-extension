@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "abonnieren — diesen kanal unterstützen"
   },
+  "mc_main_who_title": {
+    "message": "wer ist da"
+  },
   "mc_main_views_aria": {
     "message": "ansichten"
   },

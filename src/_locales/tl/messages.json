@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "mag-subscribe — suportahan ang channel na ito"
   },
+  "mc_main_who_title": {
+    "message": "sino ang nandito"
+  },
   "mc_main_views_aria": {
     "message": "mga view"
   },

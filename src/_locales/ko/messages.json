@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "구독 — 이 채널 후원"
   },
+  "mc_main_who_title": {
+    "message": "누가 있나"
+  },
   "mc_main_views_aria": {
     "message": "보기"
   },

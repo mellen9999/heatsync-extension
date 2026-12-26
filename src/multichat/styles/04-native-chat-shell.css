@@ -100,6 +100,11 @@
     body.hs-chat-hidden #hs-yt-resize-handle { display: none !important; }
     body.hs-chat-hidden .chat-shell.hs-native-hidden,
     body.hs-chat-hidden [class*="chat-shell"].hs-native-hidden { display: none !important; }
+    /* WHO'S HERE open: twitch's viewer list draws in its own chat column, so the column is handed back while it
+       is up — panel out of sight, twitch's header showing for its own button (top right) that shuts it again */
+    body.hs-who-open #hs-mc-container { display: none !important; }
+    body.hs-who-open .stream-chat-header { display: flex !important; }
+    body.hs-who-open .stream-chat-header [data-a-target="chat-room-header-label"] { display: block !important; }
     #hs-chat-restore-pill {
       position: fixed !important;
       background: var(--hs-fg) !important;

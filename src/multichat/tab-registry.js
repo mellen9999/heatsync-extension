@@ -59,6 +59,7 @@ const MC_TABS = [
     ].map(([id, labelKey]) => ({ id, labelKey })),
   },
   { id: 'popout', util: true },
+  { id: 'who', util: true },
   { id: 'collapse', util: true },
   { id: 'actions', util: true },
   { id: 'subscribe', util: true },

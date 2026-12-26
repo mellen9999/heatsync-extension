@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "abonner — støtt denne kanalen"
   },
+  "mc_main_who_title": {
+    "message": "hvem er her"
+  },
   "mc_main_views_aria": {
     "message": "visninger"
   },

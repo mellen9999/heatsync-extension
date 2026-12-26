@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "συνδρομή — στήριξε αυτό το κανάλι"
   },
+  "mc_main_who_title": {
+    "message": "ποιος είναι εδώ"
+  },
   "mc_main_views_aria": {
     "message": "προβολές"
   },

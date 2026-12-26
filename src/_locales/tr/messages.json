@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "abone ol — bu kanalı destekle"
   },
+  "mc_main_who_title": {
+    "message": "kim burada"
+  },
   "mc_main_views_aria": {
     "message": "görünümler"
   },

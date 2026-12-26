@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "підписатися — підтримати цей канал"
   },
+  "mc_main_who_title": {
+    "message": "хто тут"
+  },
   "mc_main_views_aria": {
     "message": "вигляди"
   },

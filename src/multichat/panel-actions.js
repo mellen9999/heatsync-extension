@@ -158,6 +158,77 @@ function updatePopoutBtnVisibility() {
   btn.hidden = !resolvePopoutContext()
 }
 
+// who's here: twitch's own viewer list, opened by pressing the button twitch already draws in its chat header
+// (the header is hidden, the button still answers a click). That list draws in twitch's chat column, which our
+// panel replaces, so for the moment it is open the column is handed back (panel out of sight, twitch's own chat
+// and header showing: its own button, top right, closes it) and ours returns the moment it is shut, on Escape,
+// or when the page's channel changes. Only on the channel the page itself shows — that button lists that room —
+// and only where the column is: docked left, top or bottom twitch's column is folded away, so no ☺ there.
+// kick and youtube show none. Nothing is fetched: the list is twitch's own, drawn by twitch's own page.
+const WHO_NATIVE_SEL = 'button[data-test-selector="chat-viewer-list"]'
+const WHO_LABEL_SEL = '[data-a-target="chat-room-header-label"]'
+let _whoOpen = null // { label, ch, ac, timer } while twitch's list has the column
+
+function whoHereAvailable() {
+  if (hostPlatform !== 'twitch') return false
+  if (chatPosition !== 'right' && !document.body.classList.contains('hs-popout')) return false
+  const tw = (resolvePopoutContext()?.twitch || '').toLowerCase()
+  return !!tw && tw === (getCurrentChannel() || '').toLowerCase()
+}
+
+function updateWhoBtnVisibility() {
+  const btn = tabBarElement?.querySelector('.hs-mc-who-btn')
+  if (btn) btn.hidden = !whoHereAvailable()
+}
+
+function closeWhoHere(paneShutByTwitch) {
+  const open = _whoOpen
+  if (!open) return
+  _whoOpen = null
+  open.ac.abort()
+  cleanup.clearInterval(open.timer)
+  // twitch's pane is still up (we closed on Escape or a page change): shut it, so the next open starts from chat
+  const native = document.querySelector(WHO_NATIVE_SEL)
+  if (!paneShutByTwitch && native && document.querySelector(WHO_LABEL_SEL)?.textContent !== open.label) native.click()
+  document.body.classList.remove('hs-who-open')
+  setNativeChatHidden(true)
+  updateWhoBtnVisibility()
+}
+
+function openWhoHere(btn) {
+  if (_whoOpen) return closeWhoHere()
+  // the page may have moved to another channel since the button was drawn: never list the wrong room
+  if (!whoHereAvailable()) return updateWhoBtnVisibility()
+  const native = document.querySelector(WHO_NATIVE_SEL)
+  if (!native) {
+    // twitch changed or has not drawn its header: the button hides itself instead of doing nothing
+    log('who: twitch viewer-list button not found')
+    if (btn) btn.hidden = true
+    return
+  }
+  const ac = new AbortController()
+  const ch = (getCurrentChannel() || '').toLowerCase()
+  _whoOpen = { label: document.querySelector(WHO_LABEL_SEL)?.textContent || '', ch, ac, timer: 0 }
+  document.body.classList.add('hs-who-open')
+  setNativeChatHidden(false)
+  native.click()
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && closeWhoHere(), {
+    capture: true,
+    signal: ac.signal,
+  })
+  // twitch's own button (top right) shuts its pane: ours follows, after twitch has handled the click
+  document.addEventListener(
+    'click',
+    (e) => e.target?.closest?.(WHO_NATIVE_SEL) && cleanup.setTimeout(() => closeWhoHere(true), 0),
+    { capture: true, signal: ac.signal },
+  )
+  // a page change or a vanished header while open must never leave the panel out of sight
+  _whoOpen.timer = cleanup.setInterval(() => {
+    if (!document.querySelector(WHO_NATIVE_SEL) || (getCurrentChannel() || '').toLowerCase() !== ch) closeWhoHere(true)
+  }, 1000)
+  cleanup.persistInterval(_whoOpen.timer)
+}
+
 // Platform subscribe deep-links for a channel tab. The money path must
 // never dead-end: twitch/kick land on the real checkout, youtube lands on
 // the channel with the subscribe confirm (join/membership sits right next

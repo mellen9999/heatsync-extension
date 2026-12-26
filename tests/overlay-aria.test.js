@@ -46,7 +46,7 @@ describe('overlay aria', () => {
   test('the utility buttons do NOT claim to be tabs', () => {
     // settings/collapse/popout/subscribe share the .hs-mc-tab class for styling
     // but they switch nothing — role="tab" on them would lie about the tablist.
-    for (const util of ['settings', 'collapse', 'popout', 'subscribe']) {
+    for (const util of ['settings', 'collapse', 'popout', 'who', 'subscribe']) {
       const row = MAIN.match(new RegExp(`<button[^>]*data-tab="${util}"[^>]*>`))
       expect(row, `no button for data-tab="${util}"`).toBeTruthy()
       expect(row[0]).not.toContain('role="tab"')

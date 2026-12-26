@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "odebírat — podpoř tento kanál"
   },
+  "mc_main_who_title": {
+    "message": "kdo je tady"
+  },
   "mc_main_views_aria": {
     "message": "pohledy"
   },

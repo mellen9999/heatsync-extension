@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "tilaa — tue tätä kanavaa"
   },
+  "mc_main_who_title": {
+    "message": "ketkä ovat täällä"
+  },
   "mc_main_views_aria": {
     "message": "näkymät"
   },

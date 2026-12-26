@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "абонирай се — подкрепи този канал"
   },
+  "mc_main_who_title": {
+    "message": "кой е тук"
+  },
   "mc_main_views_aria": {
     "message": "изгледи"
   },

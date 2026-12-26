@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "สมัครสมาชิก — สนับสนุนช่องนี้"
   },
+  "mc_main_who_title": {
+    "message": "ใครอยู่บ้าง"
+  },
   "mc_main_views_aria": {
     "message": "มุมมอง"
   },

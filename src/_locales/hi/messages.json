@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "सब्सक्राइब — इस चैनल को सपोर्ट करो"
   },
+  "mc_main_who_title": {
+    "message": "यहाँ कौन है"
+  },
   "mc_main_views_aria": {
     "message": "व्यू"
   },

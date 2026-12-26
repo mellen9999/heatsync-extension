@@ -4832,6 +4832,9 @@
   "mc_main_subscribe_title": {
     "message": "đăng ký — ủng hộ kênh này"
   },
+  "mc_main_who_title": {
+    "message": "ai đang ở đây"
+  },
   "mc_main_views_aria": {
     "message": "chế độ xem"
   },

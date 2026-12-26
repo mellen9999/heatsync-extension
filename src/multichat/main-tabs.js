@@ -1146,6 +1146,7 @@ function switchTab(id, sub, subOpts) {
     }
   }
   updatePopoutBtnVisibility()
+  updateWhoBtnVisibility()
   updateSubBtnVisibility()
 
   // Channel/tab switch flips which channel-emote cache the picker reads —

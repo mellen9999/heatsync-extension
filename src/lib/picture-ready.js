@@ -93,9 +93,10 @@ export function pictureWhenReady(img, src, srcset) {
   clearTimeout(img._hsCard)
   img._hsCard = setTimeout(() => {
     img._hsCard = 0
-    // the img's own window, not the global: a page that has closed (a popout, a finished test file) has none
+    // the img's own window, not the global: a page that has closed (a popout, a finished test file) has none,
+    // or one already torn down to a bare object with no getComputedStyle
     const view = img.ownerDocument?.defaultView
-    if (!view || img._hsWant !== src || !('pending' in img.dataset)) return
+    if (typeof view?.getComputedStyle !== 'function' || img._hsWant !== src || !('pending' in img.dataset)) return
     const name = img.alt || img.dataset.emoteName || ''
     const card = nameCard(name, view.getComputedStyle(img).color || 'white')
     if (card) {

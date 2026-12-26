@@ -7,7 +7,6 @@
 import { expect, test } from 'bun:test'
 import * as mods from '../src/lib/modifiers.js'
 import { escapeHtml, unescapeHtml } from '../src/lib/utils.js'
-import { mainSource } from './main-src.js'
 import './emote-rungs-globals.js'
 
 globalThis.escapeHtml = escapeHtml

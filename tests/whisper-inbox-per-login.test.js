@@ -10,6 +10,7 @@ import { bootSw, tabSender } from './harness/sw.js'
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const SRC = readFileSync(join(MC, 'whispers.js'), 'utf8')
 const BODY = SRC.slice(SRC.indexOf('// The inbox on this device'), SRC.indexOf('function handleIncomingWhisper('))
+const INCOMING = SRC.slice(SRC.indexOf('function handleIncomingWhisper('), SRC.indexOf('// The server\'s whisper:new push'))
 
 function panel(disk, login) {
   const get = async (keys) =>
@@ -26,8 +27,13 @@ function panel(disk, login) {
      const currentTab = 'live', cleanup = { setTimeout: (f) => (f(), 1), clearTimeout() {} }
      const warn = () => {}, noteSeenEvent = () => {}, refreshSeenBadges = () => {}, trimWhisperTimeline = () => {}
      const _whisperTimelineHasTwin = () => false
+     const gateAtBoot = () => true, bumpSeen = () => {}, renderWhispersTab = () => {}, injectInlineNotif = () => {}
+     const _whisperMarkSeen = () => false, _whisperTwinSeen = () => false, _whisperDedupKey = () => ''
+     const whisperUsersSet = (k, v) => whisperUsers.set(k, v)
      ${BODY}
-     return { loadWhispers, whisperAccountChanged, whisperCheckLogins, whisperSaveDebounced, whisperTimeline }`,
+     ${INCOMING}
+     return { loadWhispers, whisperAccountChanged, whisperCheckLogins, whisperSaveDebounced, handleIncomingWhisper,
+       whisperTimeline }`,
   )({ storage: { local: { get, set, remove } } }, async () => ({ id: login.twitch }), {
     getItem: (k) => page[k] ?? null,
   })
@@ -142,6 +148,57 @@ describe('whisper inbox per login', () => {
   })
 })
 
+describe('no readable twitch login (signed out, a refused cookie read, an odd cookie, kick only)', () => {
+  const incoming = (p, text) => p.handleIncomingWhisper({ user: 'chatter_a', text, time: 2, id: text })
+
+  for (const unreadable of ['', null]) {
+    test(`a whisper is shown and nothing is written (${JSON.stringify(unreadable)})`, async () => {
+      const disk = {}
+      const p = panel(disk, { twitch: unreadable })
+      p.loadWhispers()
+      await settle()
+      incoming(p, 'live')
+      await settle()
+      await p.whisperCheckLogins()
+      await settle()
+      expect(texts(p)).toEqual(['live'])
+      expect(disk).toEqual({})
+    })
+  }
+
+  test('a login read later keeps it on screen and still never writes it', async () => {
+    const disk = {}
+    const login = { twitch: null }
+    const p = panel(disk, login)
+    p.loadWhispers()
+    await settle()
+    incoming(p, 'unowned')
+    login.twitch = '100000001'
+    await p.whisperCheckLogins()
+    await settle()
+    incoming(p, 'mine')
+    await settle()
+    expect(texts(p)).toEqual(['unowned', 'mine'])
+    expect(disk['hs_whispers_v3:twitch:100000001'].timeline.map((m) => m.text)).toEqual(['mine'])
+  })
+
+  test('a read that fails later is not a new login: the list stays up and keeps saving', async () => {
+    const disk = {}
+    const login = { twitch: '100000001' }
+    const p = panel(disk, login)
+    p.loadWhispers()
+    await settle()
+    incoming(p, 'before')
+    login.twitch = null
+    await p.whisperCheckLogins()
+    await settle()
+    incoming(p, 'after')
+    await settle()
+    expect(texts(p)).toEqual(['before', 'after'])
+    expect(disk['hs_whispers_v3:twitch:100000001'].timeline.map((m) => m.text)).toEqual(['before', 'after'])
+  })
+})
+
 test('a changed heatsync account reaches the inbox', () => {
   const storage = readFileSync(join(MC, 'main-storage.js'), 'utf8')
   expect(storage).toContain("if (String(was?.id ?? '') !== String(now?.id ?? '')) whisperAccountChanged()")
@@ -167,6 +224,9 @@ describe('which twitch login this browser holds, asked from a kick page', () => 
   test('a missing or broken cookie falls back to the login', async () => {
     expect(await ask([token, name])).toEqual({ id: 'chatter_a' })
     expect(await ask([token, name, cookie('twilight-user', '%7Bnot json')])).toEqual({ id: 'chatter_a' })
+  })
+  test('signed in with no readable name: unknown, not signed out', async () => {
+    expect(await ask([token])).toEqual({ id: null })
   })
   test('signed out of twitch: nothing', async () => {
     expect(await ask([name])).toEqual({ id: '' })

@@ -215,7 +215,8 @@ async function whisperViewer() {
     safeSendMessage({ type: 'twitch_viewer_id' }),
     browser.storage.local.get(['user_info']),
   ])
-  return { twitch: tw?.id || '', heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
+  // null: it could not be read (no reply, a refused cookie read), so nothing is known to have changed
+  return { twitch: tw ? tw.id : null, heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
 }
 
 let _whisperSaveTimer = null
@@ -233,9 +234,12 @@ async function saveWhispers() {
     for (const [platform, id] of Object.entries(whisperLogins)) {
       if (!id) continue
       out[whisperKeyFor(platform, id)] = {
-        timeline: whisperTimeline.filter((m) => m.platform === platform),
-        users: Object.fromEntries([...whisperUsers].filter(([, u]) => u.platform === platform)),
-        lastKey: whisperUsers.get(lastWhisperKey)?.platform === platform ? lastWhisperKey : null,
+        timeline: whisperTimeline.filter((m) => m.platform === platform && !m.unkept),
+        users: Object.fromEntries([...whisperUsers].filter(([, u]) => u.platform === platform && !u.unkept)),
+        lastKey:
+          whisperUsers.get(lastWhisperKey)?.platform === platform && !whisperUsers.get(lastWhisperKey).unkept
+            ? lastWhisperKey
+            : null,
       }
     }
     await browser.storage.local.set(out)
@@ -289,6 +293,9 @@ function whisperAccountChanged() {
   if (!whisperLogins) return void (whisperLoadRun && loadWhispers())
   if (_whisperSaveTimer) cleanup.clearTimeout(_whisperSaveTimer)
   saveWhispers()
+  // twitch rows that arrived while no login could be read belong to no list: they stay on screen, never written
+  const unowned = whisperLogins.twitch ? [] : whisperTimeline.filter((m) => m.platform === 'twitch')
+  const unownedUsers = unowned.map((m) => [m.key, whisperUsers.get(m.key)])
   whisperLogins = null
   whisperTimeline.length = 0
   whisperUsers.clear()
@@ -300,6 +307,12 @@ function whisperAccountChanged() {
   armedReplyKey = null
   whisperDmsLoaded = false
   whisperServerLoaded = false
+  for (const m of unowned) {
+    m.unkept = true
+    whisperTimeline.push(m)
+    if (m.id) _whisperMarkSeen(_whisperDedupKey('twitch', m.id))
+  }
+  for (const [key, u] of unownedUsers) if (u) whisperUsers.set(key, { ...u, unkept: true })
   loadWhispers()
   if (currentTab === 'whispers') renderWhispersTab()
 }
@@ -308,7 +321,8 @@ function whisperAccountChanged() {
 async function whisperCheckLogins() {
   if (!whisperLogins) return
   const me = await whisperViewer()
-  if (whisperLogins && (me.twitch !== whisperLogins.twitch || me.heatsync !== whisperLogins.heatsync)) {
+  const twitchChanged = me.twitch !== null && me.twitch !== whisperLogins?.twitch
+  if (whisperLogins && (twitchChanged || me.heatsync !== whisperLogins.heatsync)) {
     whisperAccountChanged()
   }
 }

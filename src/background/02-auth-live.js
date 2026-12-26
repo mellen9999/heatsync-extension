@@ -977,7 +977,8 @@ async function readTwitchSession() {
     token,
     username: login || stored?.user_info?.twitch_username || null,
     // whose twitch login this browser holds, never the heatsync-linked name: the whisper inbox is kept per login
-    viewerId: token ? twitchCookieUserId(viewerCookie?.value) || login : '',
+    // '' is signed out of twitch; null is signed in with no readable name, which is not another person
+    viewerId: token ? twitchCookieUserId(viewerCookie?.value) || login || null : '',
   }
 }
 

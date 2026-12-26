@@ -1091,7 +1091,7 @@ async function handleMessage(message, sender, sendResponse) {
     }
     readTwitchSession()
       .then(({ viewerId }) => sendResponse({ id: viewerId }))
-      .catch(() => sendResponse({ id: '' }))
+      .catch(() => sendResponse({ id: null }))
     return true
   } else if (message.type === 'get_twitch_auth_token') {
     // The raw twitch login, for ONE job: the authed chat socket on a kick or

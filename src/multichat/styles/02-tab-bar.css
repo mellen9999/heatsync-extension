@@ -119,6 +119,7 @@
       background: var(--hs-bg) !important;
       color: var(--hs-fg) !important;
       border-color: var(--hs-border) !important;
+      font-weight: 700 !important; /* the desktop app: unread and active labels are bold, a fully read one is not */
     }
     /* Has-new hover */
     :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-new:not(.active):hover {
@@ -133,6 +134,7 @@
        red is the right register here. */
     .hs-mc-tab.has-mentions {
       color: var(--hs-danger) !important;
+      font-weight: 700 !important;
     }
     :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-mentions:not(.active):hover {
       background: var(--hs-fg) !important;
@@ -143,11 +145,13 @@
     .hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions):not(.active):not(:where(#hs-mc-container:not(.hs-hover-off)) :hover),
     .hs-mc-tab[data-tab="whispers"].has-new:not(.has-whispers):not(.active):not(:where(#hs-mc-container:not(.hs-hover-off)) :hover) {
       color: var(--hs-dim) !important;
+      font-weight: 400 !important; /* nothing unread for the tab: it reads as a fully read one */
     }
     /* Whispers — cyan when unseen. A DM is personal: the generic has-new
        white state was easy to miss ("whispers should be more obvious"). */
     .hs-mc-tab.has-whispers {
       color: var(--hs-reply) !important;
+      font-weight: 700 !important;
     }
     :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-whispers:not(.active):hover {
       background: var(--hs-fg) !important;
@@ -167,7 +171,7 @@
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;
       border-color: var(--hs-fg) !important;
-      font-weight: 400 !important;
+      font-weight: 700 !important;
     }
     /* Active ignores hover */
     .hs-mc-tab.active:hover {
@@ -182,6 +186,7 @@
       background: var(--hs-bg) !important;
       color: var(--hs-warn) !important;
       border-color: var(--hs-border) !important;
+      font-weight: 700 !important;
     }
     :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-stream-event:not(.active):hover {
       background: var(--hs-fg) !important;
@@ -210,6 +215,7 @@
       color: var(--hs-bg) !important;
       border-color: var(--hs-fg) !important;
     }
+    #hs-mc-tabbar .hs-mc-tab[data-tab="live"].active { font-weight: 700 !important; }
     /* Horizontal mode: 3 real flex sections at the top level of #hs-mc-tabbar.
        Section sizes to its content (flex 0 1 auto) so pf+util pack tight to
        the last channel tab — no gap when few tabs. Section can shrink + tabs

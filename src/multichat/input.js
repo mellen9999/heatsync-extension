@@ -3561,6 +3561,9 @@ function updateInputPlaceholder() {
   input.classList.toggle('hs-mc-lock-out', !!lock && !chatLockIsRule(lock))
   input.classList.toggle('hs-mc-lock-rule', chatLockIsRule(lock))
 
+  // a reply on a tab that reads several channels says where it goes in the hint, as the desktop app does; the
+  // inline `↪@nick ` prefix comes back with the first letter (11-input-composer.css)
+  input.toggleAttribute('data-reply-hint', !!replyState && !!sendStripTab())
   if (wysiwygEnabled) {
     input.dataset.placeholder = placeholder
   } else {
@@ -6281,28 +6284,25 @@ function setReplyState(state) {
   showInputBar()
   const bar = document.getElementById('hs-mc-inputbar')
   if (!bar) return
-  // Remove existing indicator
-  document.getElementById('hs-mc-reply-indicator')?.remove()
-  const indicator = document.createElement('div')
-  indicator.id = 'hs-mc-reply-indicator'
-  const label = document.createElement('span')
-  label.textContent = `\u21a9\ufe0e ${t('mc_input_replying_to', [String(state.user || '').replace(/^@+/, '')])}`
-  const cancel = hsXButton('hs-x-inline', t('mc_input_cancel_reply'), () => {
-    clearReplyState()
-    hideInputBar() // explicit cancel — ok to re-hide an empty composer
-  })
-  cancel.id = 'hs-mc-reply-cancel'
-  cancel.title = t('mc_input_cancel_reply')
-  indicator.appendChild(label)
-  indicator.appendChild(cancel)
-  bar.insertBefore(indicator, bar.firstChild)
+  // The reply is an inline dim `↪@nick ` at the start of the box, as the desktop app draws it: no strip, no
+  // button (Escape cancels). A CSS ::before reads the attribute, so it never joins the typed text.
+  const input = document.getElementById('hs-mc-input')
+  if (input) {
+    const nick = String(state.user || '').replace(/^@+/, '')
+    input.dataset.reply = `\u21aa\ufe0e@${nick} `
+    input.setAttribute('aria-description', t('mc_input_replying_to', [nick]))
+  }
   updateInputPlaceholder() // a tab with extra channels says which one the reply goes to
   document.getElementById('hs-mc-input')?.focus()
 }
 
 function clearReplyState() {
   replyState = null
-  document.getElementById('hs-mc-reply-indicator')?.remove()
+  const input = document.getElementById('hs-mc-input')
+  if (input) {
+    delete input.dataset.reply
+    input.removeAttribute('aria-description')
+  }
   if (sendStripTab()) updateInputPlaceholder() // the strip and the words take the channel choice back
   // NO hideInputBar here — sendMessage clears reply state on EVERY send, and
   // the hide nuked composer focus for auto-hide users (focus() can't reach an

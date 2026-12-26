@@ -233,9 +233,9 @@ export async function rowKeysCheck() {
 
     // ── 3. reply ────────────────────────────────────────────────────────────
     await press('r')
-    await p.waitForSelector('#hs-mc-reply-indicator', { timeout: 5000 })
+    await p.waitForSelector('#hs-mc-input[data-reply]', { timeout: 5000 })
     const reply = await p.evaluate(() => ({
-      text: document.getElementById('hs-mc-reply-indicator')?.textContent || '',
+      text: (document.getElementById('hs-mc-input') as HTMLElement | null)?.dataset.reply || '',
       focus: document.activeElement?.id || '',
       cursors: document.querySelectorAll('.hs-mc-row-cursor').length,
     }))
@@ -243,7 +243,7 @@ export async function rowKeysCheck() {
       fail(`r should reply to the row under the cursor, leave the mode and land in the composer: ${JSON.stringify(reply)}`)
     }
     ok(`r replies to the row under the cursor ("${reply.text.trim()}") and the composer has focus`)
-    await p.click('#hs-mc-reply-cancel')
+    await p.keyboard.press('Escape') // a reply is the box's inline prefix: Escape cancels it
 
     // ── 4. typing always types ──────────────────────────────────────────────
     await p.click('#hs-mc-input')

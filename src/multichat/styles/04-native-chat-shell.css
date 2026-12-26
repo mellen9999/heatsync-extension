@@ -6,14 +6,11 @@
       bottom: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      /* 3px black gutter framing the input — the input's own 1px border +
-         this bar's 1px top border already separate it from chat + panel
-         edges, so the gutter only needs to read as intentional, not breathe.
-         Row height is set by the tallest child (input ~29px), NOT this pad. */
-      padding: 3px;
+      gap: 0;
+      /* the desktop app's bar: no gutter, no frame, no line above. The row is the box's own height (one 20px line,
+         up to four, growing upward) and the buttons sit flush on its first line. */
+      padding: 0;
       background: var(--hs-bg);
-      border-top: 1px solid var(--hs-border);
       z-index: 1002;
       box-sizing: border-box;
     }

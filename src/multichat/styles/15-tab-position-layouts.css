@@ -175,9 +175,6 @@
       border-bottom: none;
       z-index: 1001;
     }
-    .hs-tabs-bottom #hs-mc-inputbar {
-      padding: 4px 8px;
-    }
     .hs-tabs-bottom #hs-mc-overlay {
       top: 0;
       bottom: 75px; /* tab bar + input bar */

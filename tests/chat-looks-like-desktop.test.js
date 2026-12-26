@@ -74,13 +74,82 @@ test('rows run edge to edge: 6px at the left (2px edge + 4px), 4px at the right'
 // ── input ───────────────────────────────────────────────────────────────────
 test('the input box is flat: no visible frame at rest, in focus or when locked', () => {
   const input = css('11-input-composer.css')
-  expect(decls(input, '#hs-mc-input')).toMatch(/border:\s*1px solid transparent/)
-  expect(decls(input, '#hs-mc-input:focus')).toMatch(/border-color:\s*transparent/)
+  expect(decls(input, '#hs-mc-input')).toMatch(/border:\s*0\b/)
+  expect(input).not.toMatch(/#hs-mc-input:focus\s*\{[^}]*border/)
   expect(input).not.toMatch(/#hs-mc-input\.hs-mc-lock-(out|rule)\s*\{\s*border-color/)
   // a lock is still said, in the hint's colour, as the desktop says it
   expect(input).toMatch(/lock-out::placeholder \{ color: var\(--hs-red\)/)
   expect(input).toMatch(/lock-rule::placeholder \{ color: var\(--hs-yellow\)/)
   // the over-limit overlay mirrors the box glyph for glyph
-  expect(decls(input, '#hs-mc-input')).toMatch(/padding:\s*5px 4px/)
-  expect(decls(input, '#hs-mc-input-highlight')).toMatch(/padding:\s*5px 4px/)
+  expect(decls(input, '#hs-mc-input')).toMatch(/padding:\s*0 0 0 4px/)
+  expect(decls(input, '#hs-mc-input-highlight')).toMatch(/padding:\s*0 0 0 4px/)
+})
+
+test('the box is the desktop app\'s size: one 20px line, up to four, 15px, buttons 30x20 flush', () => {
+  const input = css('11-input-composer.css')
+  const box = decls(input, '#hs-mc-input')
+  expect(box).toMatch(/min-height:\s*20px/)
+  expect(box).toMatch(/max-height:\s*80px/)
+  expect(box).toMatch(/line-height:\s*20px/)
+  expect(box).toMatch(/font-size:\s*var\(--hs-mc-base-size,\s*15px\)/)
+  for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
+    expect(decls(input, id)).toMatch(/width:\s*30px/)
+    expect(decls(input, id)).toMatch(/height:\s*20px/)
+  }
+  const bar = css('04-native-chat-shell.css')
+  const barRule = decls(bar, '#hs-mc-inputbar')
+  expect(barRule).toMatch(/padding:\s*0;/)
+  expect(barRule).toMatch(/gap:\s*0/)
+  expect(barRule).not.toMatch(/border-top/)
+  // the counter and the chips are 15px too, and a chip that is off is the dim gray
+  expect(input).toMatch(/#hs-mc-charcount \{[^}]*font-size: var\(--hs-mc-base-size, 15px\)/)
+  expect(input).toMatch(/\.hs-mc-send-chip \{ color: var\(--hs-dim\)/)
+})
+
+test('the placeholder is the desktop words in every language', () => {
+  const dir = join(import.meta.dir, '..', 'src', '_locales')
+  const { readdirSync } = require('node:fs')
+  const desk = (loc) => {
+    try {
+      return JSON.parse(readFileSync(join(process.env.HOME, 'projects/heatsync-chat/src/i18n/locales', `${loc}.json`), 'utf8'))
+    } catch {
+      return null
+    }
+  }
+  const en = JSON.parse(readFileSync(join(dir, 'en', 'messages.json'), 'utf8'))
+  expect(en.mc_input_send_message.message).toBe('type to chat')
+  expect(en.mc_input_send_channel.message).toBe('send to $CHANNEL$')
+  for (const loc of readdirSync(dir)) {
+    const m = JSON.parse(readFileSync(join(dir, loc, 'messages.json'), 'utf8'))
+    expect(m.mc_input_send_message.message).not.toMatch(/\.\.\./)
+    const d = desk(loc)
+    if (d?.['app.input.lead']) expect(m.mc_input_send_message.message).toBe(d['app.input.lead'])
+  }
+})
+
+test('a reply is an inline dim prefix on the box, not a strip, and Escape still cancels it', () => {
+  const src = mainSource()
+  const input = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
+  const fn = (name) => input.slice(input.indexOf(`function ${name}(`), input.indexOf('\n}\n', input.indexOf(`function ${name}(`)) + 2)
+  const el = { dataset: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v }, removeAttribute(k) { delete this.attrs[k] }, focus() {} }
+  const run = new Function(
+    'document', 'quoteState', 'clearQuoteState', 'showInputBar', 't', 'updateInputPlaceholder', 'sendStripTab',
+    `let replyState = null\n${fn('setReplyState')}\n${fn('clearReplyState')}\nreturn { setReplyState, clearReplyState, get: () => replyState }`,
+  )(
+    { getElementById: (id) => (id === 'hs-mc-input' || id === 'hs-mc-inputbar' ? el : null) },
+    null, () => {}, () => {}, (k, a) => `${k}:${a}`, () => {}, () => false,
+  )
+  run.setReplyState({ user: '@Alice' })
+  expect(el.dataset.reply).toBe('\u21aa\ufe0e@Alice ')
+  expect(el.attrs['aria-description']).toBeTruthy()
+  run.clearReplyState()
+  expect(el.dataset.reply).toBeUndefined()
+  expect(src).not.toContain("createElement('div')\n  indicator.id = 'hs-mc-reply-indicator'")
+  expect(input).not.toContain("indicator.id = 'hs-mc-reply-indicator'")
+  const css1 = readFileSync(join(STYLES, '11-input-composer.css'), 'utf8')
+  expect(css1).toMatch(/content: attr\(data-reply\)/)
+  expect(css1).toMatch(/color: var\(--hs-dim\)/)
+  // Escape on a reply clears it (handleInputKeydownInner)
+  const esc = input.slice(input.indexOf("// Escape - cancel reply/quote state"), input.indexOf("// Escape - cancel reply/quote state") + 500)
+  expect(esc).toContain('replyState')
 })

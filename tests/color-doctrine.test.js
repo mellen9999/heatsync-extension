@@ -515,7 +515,7 @@ describe('single-definition colours', () => {
     expect(js).toMatch(/HS_MOD_GREEN = '#00ad03'/)
   })
 
-  test("dim gray is used for exactly these roles: reply-context, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a blocked emote's dashed box in an expanded stack, and in a message menu a name inside a row", () => {
+  test("dim gray is used for exactly these roles: reply-context, the reply prefix in the message box, a send chip that is off, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a blocked emote's dashed box in an expanded stack, and in a message menu a name inside a row", () => {
     const users = []
     for (const f of readdirSync(STYLES).filter((x) => x.endsWith('.css'))) {
       const css = readFileSync(join(STYLES, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -525,6 +525,11 @@ describe('single-definition colours', () => {
     // readdirSync order is filesystem-defined (tmpfs ≠ btrfs) — compare as a set
     // settings panel: inactive buttons + scrollbar track, active/hover go white
     const expected = [
+      // the reply prefix `↪@nick ` at the start of the message box (the desktop app's dim)
+      '#hs-mc-input[contenteditable][data-reply]:not([data-reply-hint])::before, #hs-mc-input[contenteditable][data-reply][data-reply-hint]:not(:empty):not(:has(br:only-child))::before',
+      // a send chip that is off: dim, the weight never changes
+      '.hs-mc-send-chip',
+      '.hs-mc-send-chip.is-off',
       '.hs-cl-ch',
       // the message menu's colour map (shared/menu-actions.vectors.json): the name a row carries
       '.hs-mc-ctx .hs-mc-em-extra',

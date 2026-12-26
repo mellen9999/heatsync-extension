@@ -336,23 +336,6 @@
     }
     .hs-mod-btn:last-child { border-inline-end: 0; }
     .hs-mod-btn:hover { background: var(--hs-fg); color: var(--hs-bg); }
-    #hs-mc-reply-indicator {
-      flex: 1 0 100%;
-      order: -1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--hs-bg);
-      padding: 2px 6px;
-      font-size: 13px;
-      color: var(--hs-fg);
-      box-sizing: border-box;
-    }
-    #hs-mc-reply-indicator span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
     .hs-mc-muted {
       user-select: none;
     }

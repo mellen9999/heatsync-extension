@@ -170,7 +170,7 @@ export async function tabLegsCheck() {
     await p.hover('#hs-mc-messages .hs-mc-msg:has-text("hello from side")')
     await p.waitForSelector('#hs-mc-messages .hs-mc-msg:has-text("hello from side") .hs-mc-hover-reply', { timeout: 6000 })
     await p.click('#hs-mc-messages .hs-mc-msg:has-text("hello from side") .hs-mc-hover-reply')
-    await p.waitForSelector('#hs-mc-reply-indicator', { timeout: 5000 })
+    await p.waitForSelector('#hs-mc-input[data-reply]', { timeout: 5000 })
     if (!(await until(p, async () => /reply to @bob in sideroom/.test((await strip()).placeholder))))
       fail(`the box should say "reply to @bob in ${B}": ${JSON.stringify(await strip())}`)
     s = await strip()

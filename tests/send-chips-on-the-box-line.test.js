@@ -172,11 +172,11 @@ describe('the chips cost no row', () => {
     expect(BAR).not.toMatch(/hs-mc-send-(tag|lead|note)/)
   })
 
-  test('one line that scrolls in its own span when six do not fit, square, 13px, never bold', () => {
+  test('one line that scrolls in its own span when six do not fit, square, 15px like the desktop app, never bold', () => {
     const rule = CSS.match(/#hs-mc-send-strip \{[^}]*\}/)[0]
     expect(rule).not.toMatch(/flex-wrap|flex: 1 0 100%/)
     expect(rule).toMatch(/overflow-x: auto/)
-    expect(rule).toMatch(/font-size: 13px/)
+    expect(rule).toMatch(/font-size: var\(--hs-mc-base-size, 15px\)/)
     expect(CSS).not.toMatch(/\.hs-mc-send-(lead|note)|#hs-mc-send-tag/)
     const chips = CSS.split('\n')
       .filter((l) => /\.hs-mc-send-chip/.test(l))

@@ -1162,7 +1162,7 @@
        direct flex child (input itself is buried inside). */
     #hs-mc-inputbar {
       display: flex !important;
-      align-items: center !important;
+      align-items: flex-start !important;
       box-sizing: border-box !important;
     }
     /* 120px floor: without it min-width:0 let the fixed-width send chips +

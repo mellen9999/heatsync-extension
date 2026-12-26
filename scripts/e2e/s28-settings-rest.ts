@@ -36,6 +36,7 @@ type Def = {
   default: unknown
   control?: string
   noReset?: boolean
+  noRow?: boolean
   displayScale?: number
   options?: any
   invertDisplay?: boolean
@@ -57,7 +58,7 @@ const SKIP_KEYS = new Set(['hs_ui_locale', 'customFontName'])
 // grouped switches whose off state removes the panel itself
 const SKIP_SUBS = new Set(['subsystems:overlay-twitch'])
 // the set-to value where the first non-default one would not show the effect asked for
-const PICK: Record<string, unknown> = { fontSize: 18, timestampFormat: '12h' }
+const PICK: Record<string, unknown> = { fontSize: 18 }
 
 /**
  * Keys of the backup file that may differ between the file and the storage after an import, each
@@ -246,7 +247,7 @@ export async function s28SettingsRest() {
     }
     await p.bringToFront()
     await openSettings()
-    const eligible = DEFS.filter((d) => ['sync', 'local'].includes(d.scope || 'sync') && d.type !== 'bool' && d.type !== 'json' && d.control !== 'custom' && !d.noReset && !SKIP_KEYS.has(d.key) && d.apply !== 'goLiveMode')
+    const eligible = DEFS.filter((d) => ['sync', 'local'].includes(d.scope || 'sync') && d.type !== 'bool' && d.type !== 'json' && d.control !== 'custom' && !d.noRow && !d.noReset && !SKIP_KEYS.has(d.key) && d.apply !== 'goLiveMode')
     const cats = [...new Set(eligible.map((d) => d.category))]
     info(`non-bool settings to drive: ${eligible.length} in ${cats.length} categories`)
     for (const cat of cats) {
@@ -402,6 +403,18 @@ export async function s28SettingsRest() {
         }
         return why.slice(0, 6)
       })
+    // the clock is one pick over timestamps + timestampFormat (MERGED_ROWS.clock): timestampFormat has no row
+    // of its own (noRow), so the loop above leaves it out and the pick is driven here, through its row
+    const clockSel = 'button[data-set-merged="clock"][data-set-value="12h"]'
+    await step('merged clock 12h set through its row is stored', async () => {
+      const el = await find('display', clockSel)
+      if (!el) return ['no clock row on the display page']
+      await el.scrollIntoViewIfNeeded().catch(() => {})
+      await p.click(clockSel, { timeout: 5000 })
+      await sleep(300)
+      const s = await readAll()
+      return s.ui.timestamps === true && s.ui.timestampFormat === '12h' ? [] : [`stored timestamps=${s.ui.timestamps} timestampFormat=${s.ui.timestampFormat}`]
+    })
     // the volume record carries 0.4 already; the loop above left it at 0.4 too
     await closeSettings()
     // the effects that are cheap to see, on the chat itself

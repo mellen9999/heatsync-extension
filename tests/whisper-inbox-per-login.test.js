@@ -10,7 +10,10 @@ import { bootSw, tabSender } from './harness/sw.js'
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const SRC = readFileSync(join(MC, 'whispers.js'), 'utf8')
 const BODY = SRC.slice(SRC.indexOf('// The inbox on this device'), SRC.indexOf('function handleIncomingWhisper('))
-const INCOMING = SRC.slice(SRC.indexOf('function handleIncomingWhisper('), SRC.indexOf('// The server\'s whisper:new push'))
+const INCOMING = SRC.slice(
+  SRC.indexOf('function handleIncomingWhisper('),
+  SRC.indexOf("// The server's whisper:new push"),
+)
 
 function panel(disk, login) {
   const get = async (keys) =>

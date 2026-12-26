@@ -219,6 +219,10 @@
       "p50": 13,
       "p95": 21
     },
+    "chromium.twitch.tab-global": {
+      "p50": 35.2,
+      "p95": 45.4
+    },
     "chromium.twitch.tab-picture": {
       "p50": 36.9,
       "p95": 67.2

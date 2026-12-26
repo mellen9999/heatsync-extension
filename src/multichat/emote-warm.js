@@ -97,8 +97,8 @@ function emoteWarmSchedule() {
         img.decode?.().catch(() => {})
         warmHeld.set(file, img)
       }
-      if (files.length) setTimeout(() => warmIdle(step, 1000), WARM_GAP_MS)
+      if (files.length) setTimeout(() => warmIdle(step, 300), WARM_GAP_MS)
     }
     step()
-  }, 3000)
+  }, 1500)
 }

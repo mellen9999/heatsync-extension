@@ -82,6 +82,8 @@ export async function startChromiumRig(platform: Platform, opts: { cpu?: number 
     '--ignore-certificate-errors',
     '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests',
   ])
+  // HS_NETLOG: every request's time, for a run that asks when a picture was fetched (scripts read globalThis.__netlog)
+  if (process.env.HS_NETLOG) ctx.on('request', (r: any) => ((globalThis as any).__netlog ||= []).push([Date.now(), r.url()]))
   const close = async () => {
     await ctx.close().catch(() => {})
     irc.stop()
@@ -109,7 +111,8 @@ export async function startChromiumRig(platform: Platform, opts: { cpu?: number 
     })
     const picture = async (r: any) => {
       if (isCold(r.request().url())) await late(COLD_MS)
-      await r.fulfill({ status: 200, contentType: 'image/png', body: PNG })
+      // a cdn's picture is cacheable (twitch's, 7tv's: a day or a year); without it every new <img> of a url asks again
+      await r.fulfill({ status: 200, contentType: 'image/png', headers: { 'cache-control': 'public, max-age=86400' }, body: PNG })
     }
     await ctx.route('https://static-cdn.jtvnw.net/**', picture)
     await ctx.route('https://cdn.7tv.app/**', picture)

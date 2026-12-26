@@ -58,10 +58,15 @@
       text-overflow: ellipsis;
     }
     /* the + tab: a bigger glyph in the same box. line-height stays at the other
-       tabs' 13px so the row does not grow; only the plus itself is larger. */
+       tabs' 13px so the row does not grow; only the plus itself is larger. A plus
+       sits on the font's math axis, below the middle of its line, so the line is
+       lifted 1px (padding 1px over 3px, the box the same height): measured from a
+       screenshot, Noto Sans Mono's + then has 4px above and below, 12px each side
+       (it sat 1px low at 22px with even padding). */
     .hs-mc-tab[data-tab="add"] {
       color: var(--hs-fg) !important; /* white, not the idle tabs' gray; hover still inverts it */
-      font-size: 22px !important;
+      padding: 1px 10px 3px !important;
+      font-size: 20px !important;
       line-height: 13px !important;
       font-weight: 700 !important;
       justify-content: center;

@@ -9,3 +9,12 @@ test('the new-tab + is white at rest', () => {
   const rule = CSS.match(/\.hs-mc-tab\[data-tab="add"\]\s*\{([^}]*)\}/)?.[1] || ''
   expect(rule).toMatch(/color:\s*var\(--hs-fg\)\s*!important/)
 })
+
+// a + sits on the math axis, below the line's middle: the line is lifted 1px and the box keeps the
+// other tabs' height (2px + 2px padding there, 1px + 3px here). measured: 4px above and below in Noto Sans Mono
+test('the new-tab + is lifted 1px inside a box the same height as the other tabs', () => {
+  const rule = CSS.match(/\.hs-mc-tab\[data-tab="add"\]\s*\{([^}]*)\}/)?.[1] || ''
+  expect(rule).toMatch(/padding:\s*1px 10px 3px\s*!important/)
+  expect(rule).toMatch(/font-size:\s*20px\s*!important/)
+  expect(rule).toMatch(/line-height:\s*13px\s*!important/)
+})

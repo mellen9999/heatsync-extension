@@ -44,6 +44,8 @@ export async function whisperEmotesCheck() {
     await c.addCookies([
       { name: 'auth-token', value: 'harnesstoken0000', domain: '.twitch.tv', path: '/', secure: true },
       { name: 'login', value: 'probeuser', domain: '.twitch.tv', path: '/', secure: true },
+      // whose login it is, as twitch names it: the inbox is kept per login, so none means no list to read
+      { name: 'twilight-user', value: encodeURIComponent(JSON.stringify({ id: '999' })), domain: '.twitch.tv', path: '/', secure: true },
     ])
     let sw = c.serviceWorkers()[0]
     if (!sw) sw = await c.waitForEvent('serviceworker', { timeout: 20_000 })

@@ -1,6 +1,6 @@
 {
   "name": "heatsync-extension",
-  "version": "1.7.228",
+  "version": "1.7.229",
   "description": "twitch, kick and youtube live chat in one panel, plus your own saved emotes in any channel, no account needed",
   "private": true,
   "license": "MIT",

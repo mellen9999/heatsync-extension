@@ -1,5 +1,24 @@
 # changelog
 
+## [1.7.229] — 2026-12-26
+
+### changed
+- **tab is instant**: the first tab on a word no longer checks the whole room once per emote, and the pictures of the globals, your own emotes and the ones you send most load at idle, once per set load, so a tabbed emote draws its picture at once. nothing is searched or loaded while you type.
+- **the first-run tour is three cards**: look, menu, hide.
+- **settings are fewer and say more**: one clock pick (off, 24h or 12h) that every stamp and the hover card's recent logs follow; one follow switch for kick and twitch; youtube paid events are one row. the density, spellcheck, weapons, streamer sounds, crowd-mute count and subsystems rows are gone, and the five account privacy rows are one line to the site's privacy page. no saved value is removed.
+- **whispers kept on this device are per login**: switching twitch accounts no longer shows the other account's whispers.
+
+### fixed
+- **the feedback form names its page only on twitch, kick or youtube**, and then without the query or hash.
+- **youtube and other embeds play in the side panel**, not as a black box.
+- **a mention by bare name and a chatter's paint stay** when their colour leaves the cache.
+- **vi i, a, s and c on an empty box** switch to insert without typing themselves.
+- **the not-logged-in toast says what to do** (log into twitch.tv to chat), and the login hint is read again on focus.
+- **a whisper in chat is a chat line's size.**
+- **a season copy picked with tab** ships as the line's own pick, and /w, /dm and /r lines read no room.
+- **hovering heatsync's sub badge opens the big preview**, as every other badge does.
+- **a security fix** in how the extension handles messages from pages.
+
 ## [1.7.228] — 2026-12-25
 
 ### changed

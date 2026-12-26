@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "歡迎導覽"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "在每則訊息旁顯示時間"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "把滑鼠指向訊息，點 ⧉ 複製，點 ↪︎ 回覆"
-  },
-  "mc_tour_vi_tip": {
-    "message": "訊息框的 vim 按鍵：esc 移動，i 繼續輸入。不熟悉 vim 就跳過"
-  },
-  "mc_tour_mod_tip": {
-    "message": "指向訊息時會出現 x、10m 和 ⊘。更多按鈕可在設定裡選"
-  },
   "mc_tour_more": {
     "message": "更多在設定裡 →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "會打開選單：回覆、複製、靜音、追蹤等。在手機上，長按"
   },
-  "mc_tour_cmd_t": {
-    "message": "輸入 / 使用指令"
-  },
-  "mc_tour_cmd_d": {
-    "message": "在底部的輸入框裡。會跳出一個清單。/help 顯示全部"
-  },
-  "mc_tour_find_t": {
-    "message": "找一則訊息"
-  },
-  "mc_tour_find_d": {
-    "message": "按 ctrl+f 或 / 開啟篩選框。輸入一個詞或名字，只留下符合的訊息"
-  },
-  "mc_tour_tabs_t": {
-    "message": "更多頻道"
-  },
-  "mc_tour_tabs_d": {
-    "message": "點 + 新增頻道。alt+1 到 alt+9 在分頁之間跳轉"
-  },
-  "mc_tour_settings_t": {
-    "message": "設定"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎ 按鈕。裡面的 ? 有說明、登入檢查和再看一次這個導覽"
-  },
   "mc_tour_hide_t": {
     "message": "隱藏和顯示聊天"
   },
   "mc_tour_hide_d": {
     "message": "隱藏按鈕或 \\ 可以把它收起來。邊緣那條細白條能把它請回來"
-  },
-  "mc_tour_switches_t": {
-    "message": "這些一開始是關的。點一下就能開啟"
   },
   "mc_tour_look_t": {
     "message": "你的外觀。點一下試試"

@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "korte rondleiding"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "toont de tijd naast elk bericht"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "wijs naar een bericht en klik op ⧉ om te kopiëren of ↪︎ om te antwoorden"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim-toetsen voor het berichtvak: esc beweegt, i typt weer. sla over als vim nieuw voor je is"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m en ⊘ verschijnen als je naar een bericht wijst. meer knoppen vind je in instellingen"
-  },
   "mc_tour_more": {
     "message": "meer in instellingen →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "er opent een menu: antwoorden, kopiëren, dempen, volgen en meer. op een telefoon: houd ingedrukt"
   },
-  "mc_tour_cmd_t": {
-    "message": "typ / voor commando's"
-  },
-  "mc_tour_cmd_d": {
-    "message": "in het vak onderaan. er verschijnt een lijst. /help toont ze allemaal"
-  },
-  "mc_tour_find_t": {
-    "message": "vind een bericht"
-  },
-  "mc_tour_find_d": {
-    "message": "druk op ctrl+f of / om het filtervak te openen. typ een woord of een naam en alleen berichten die passen blijven staan"
-  },
-  "mc_tour_tabs_t": {
-    "message": "meer kanalen"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klik op + om een kanaal toe te voegen. met alt+1 tot alt+9 spring je tussen tabs"
-  },
-  "mc_tour_settings_t": {
-    "message": "instellingen"
-  },
-  "mc_tour_settings_d": {
-    "message": "de ⚙︎-knop. de ? daarin heeft hulp, je inlogcontroles en deze rondleiding nog eens"
-  },
   "mc_tour_hide_t": {
     "message": "verberg en toon de chat"
   },
   "mc_tour_hide_d": {
     "message": "de verbergknop, of \\, bergt hem op. de dunne witte streep aan de rand haalt hem terug"
-  },
-  "mc_tour_switches_t": {
-    "message": "deze staan eerst uit. klik op een schakelaar om hem aan te zetten"
   },
   "mc_tour_look_t": {
     "message": "jouw look. klik om te proberen"

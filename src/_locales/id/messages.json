@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "tur sambutan"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "tampilkan jam di samping setiap pesan"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "arahkan ke pesan, lalu klik ⧉ untuk menyalin atau ↪︎ untuk membalas"
-  },
-  "mc_tour_vi_tip": {
-    "message": "tombol vim untuk kotak pesan: esc untuk berpindah, i untuk mengetik lagi. lewati jika vim baru bagimu"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m, dan ⊘ muncul saat kamu mengarah ke pesan. tombol lain ada di pengaturan"
-  },
   "mc_tour_more": {
     "message": "lainnya di pengaturan →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "menu terbuka: balas, salin, bisukan, ikuti, dan lainnya. di ponsel, tekan dan tahan"
   },
-  "mc_tour_cmd_t": {
-    "message": "ketik / untuk perintah"
-  },
-  "mc_tour_cmd_d": {
-    "message": "di kotak paling bawah. daftar akan muncul. /help menampilkan semuanya"
-  },
-  "mc_tour_find_t": {
-    "message": "cari pesan"
-  },
-  "mc_tour_find_d": {
-    "message": "tekan ctrl+f atau / untuk membuka kotak filter. ketik kata atau nama, dan hanya pesan yang cocok yang tersisa"
-  },
-  "mc_tour_tabs_t": {
-    "message": "channel lainnya"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klik + untuk menambah channel. alt+1 sampai alt+9 berpindah antar tab"
-  },
-  "mc_tour_settings_t": {
-    "message": "pengaturan"
-  },
-  "mc_tour_settings_d": {
-    "message": "tombol ⚙︎. di dalamnya, ? berisi bantuan, cek masuk akunmu, dan tur ini lagi"
-  },
   "mc_tour_hide_t": {
     "message": "sembunyikan dan tampilkan chat"
   },
   "mc_tour_hide_d": {
     "message": "tombol sembunyikan, atau \\, menyimpannya. garis putih tipis di tepi memunculkannya lagi"
-  },
-  "mc_tour_switches_t": {
-    "message": "ini mati dulu. klik salah satu untuk menyalakannya"
   },
   "mc_tour_look_t": {
     "message": "tampilanmu. klik untuk mencoba"

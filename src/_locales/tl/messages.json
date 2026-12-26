@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "maikling tour"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "ipinapakita ang oras sa tabi ng bawat mensahe"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "ituro ang mensahe, tapos i-click ang ⧉ para kopyahin o ang ↪︎ para sagutin"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim keys para sa message box: esc para gumalaw, i para mag-type ulit. laktawan kung bago sa iyo ang vim"
-  },
-  "mc_tour_mod_tip": {
-    "message": "lalabas ang x, 10m at ⊘ kapag itinuro mo ang mensahe. mas maraming button sa settings"
-  },
   "mc_tour_more": {
     "message": "higit pa sa settings →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "may bubukas na menu: sagutin, kopyahin, i-mute, i-follow at iba pa. sa phone, pindutin nang matagal"
   },
-  "mc_tour_cmd_t": {
-    "message": "i-type ang / para sa mga command"
-  },
-  "mc_tour_cmd_d": {
-    "message": "sa kahon sa ibaba. may lalabas na listahan. ipinapakita ng /help ang lahat"
-  },
-  "mc_tour_find_t": {
-    "message": "maghanap ng mensahe"
-  },
-  "mc_tour_find_d": {
-    "message": "pindutin ang ctrl+f o / para buksan ang kahon ng filter. mag-type ng salita o pangalan at mga tugmang mensahe lang ang matitira"
-  },
-  "mc_tour_tabs_t": {
-    "message": "mas maraming channel"
-  },
-  "mc_tour_tabs_d": {
-    "message": "i-click ang + para magdagdag ng channel. nagpapalipat-lipat ng tab ang alt+1 hanggang alt+9"
-  },
-  "mc_tour_settings_t": {
-    "message": "settings"
-  },
-  "mc_tour_settings_d": {
-    "message": "ang ⚙︎ button. may tulong ang ? sa loob, mga check ng sign-in mo, at ang tour na ito ulit"
-  },
   "mc_tour_hide_t": {
     "message": "itago at ipakita ang chat"
   },
   "mc_tour_hide_d": {
     "message": "itinatago ito ng hide button, o \\. ibinabalik ito ng manipis na puting guhit sa gilid"
-  },
-  "mc_tour_switches_t": {
-    "message": "naka-off ang mga ito sa simula. i-click ang isa para i-on"
   },
   "mc_tour_look_t": {
     "message": "ang itsura mo. i-click para subukan"

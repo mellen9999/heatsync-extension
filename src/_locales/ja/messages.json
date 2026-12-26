@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "ウェルカムツアー"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "各メッセージの横に時刻を表示します"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "メッセージにカーソルを合わせて ⧉ でコピー、↪︎ で返信できます"
-  },
-  "mc_tour_vi_tip": {
-    "message": "メッセージ欄用の vim キー：esc で移動、i でまた入力。vim を知らなければスキップしてOK"
-  },
-  "mc_tour_mod_tip": {
-    "message": "メッセージにカーソルを合わせると x、10m、⊘ が出ます。ほかのボタンは設定で選べます"
-  },
   "mc_tour_more": {
     "message": "設定でもっと見る →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "メニューが開きます: 返信、コピー、ミュート、フォローなど。スマホは長押し"
   },
-  "mc_tour_cmd_t": {
-    "message": "/ でコマンド入力"
-  },
-  "mc_tour_cmd_d": {
-    "message": "画面下の入力欄で。リストが出ます。/help で全部見られます"
-  },
-  "mc_tour_find_t": {
-    "message": "メッセージを探す"
-  },
-  "mc_tour_find_d": {
-    "message": "ctrl+f か / を押すとフィルター欄が開きます。言葉か名前を入力すると、合うメッセージだけが残ります"
-  },
-  "mc_tour_tabs_t": {
-    "message": "ほかのチャンネル"
-  },
-  "mc_tour_tabs_d": {
-    "message": "+ を押してチャンネルを追加。alt+1 から alt+9 でタブを切り替え"
-  },
-  "mc_tour_settings_t": {
-    "message": "設定"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎ ボタン。中の ? にヘルプ、ログインの確認、このツアーがあります"
-  },
   "mc_tour_hide_t": {
     "message": "チャットを隠す・表示する"
   },
   "mc_tour_hide_d": {
     "message": "隠すボタン、または \\ でしまえます。端にある細い白い線で戻せます"
-  },
-  "mc_tour_switches_t": {
-    "message": "これらは最初オフ。押すとオンになります"
   },
   "mc_tour_look_t": {
     "message": "見た目。クリックして試す"

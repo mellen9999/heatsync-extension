@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "tour di benvenuto"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "mostra l'ora accanto a ogni messaggio"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "punta un messaggio e clicca ⧉ per copiarlo o ↪︎ per rispondere"
-  },
-  "mc_tour_vi_tip": {
-    "message": "tasti vim per la casella del messaggio: esc ti sposta, i scrive di nuovo. salta se vim è nuovo per te"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m e ⊘ compaiono quando punti un messaggio. altri pulsanti nelle impostazioni"
-  },
   "mc_tour_more": {
     "message": "altro nelle impostazioni →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "si apre un menu: rispondi, copia, silenzia, segui e altro. su telefono, tieni premuto"
   },
-  "mc_tour_cmd_t": {
-    "message": "scrivi / per i comandi"
-  },
-  "mc_tour_cmd_d": {
-    "message": "nella casella in basso. compare un elenco. /help li mostra tutti"
-  },
-  "mc_tour_find_t": {
-    "message": "trova un messaggio"
-  },
-  "mc_tour_find_d": {
-    "message": "premi ctrl+f o / per aprire la casella filtro. scrivi una parola o un nome e restano solo i messaggi che corrispondono"
-  },
-  "mc_tour_tabs_t": {
-    "message": "altri canali"
-  },
-  "mc_tour_tabs_d": {
-    "message": "clicca + per aggiungere un canale. da alt+1 a alt+9 salti da una scheda all'altra"
-  },
-  "mc_tour_settings_t": {
-    "message": "impostazioni"
-  },
-  "mc_tour_settings_d": {
-    "message": "il pulsante ⚙︎. dentro, ? ha l'aiuto, i controlli degli accessi e di nuovo questo tour"
-  },
   "mc_tour_hide_t": {
     "message": "nascondi e mostra la chat"
   },
   "mc_tour_hide_d": {
     "message": "il pulsante nascondi, o \\, la mette via. la sottile striscia bianca al bordo la fa tornare"
-  },
-  "mc_tour_switches_t": {
-    "message": "questi partono spenti. clicca su uno per accenderlo"
   },
   "mc_tour_look_t": {
     "message": "il tuo look. clicca per provare"

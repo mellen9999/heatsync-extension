@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "lawatan alu-aluan"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "tunjukkan masa di sebelah setiap mesej"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "halakan ke mesej, kemudian klik ⧉ untuk menyalin atau ↪︎ untuk membalas"
-  },
-  "mc_tour_vi_tip": {
-    "message": "kekunci vim untuk kotak mesej: esc untuk bergerak, i untuk menaip semula. langkau jika vim baharu bagi anda"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m dan ⊘ muncul apabila anda menghalakan ke mesej. lebih banyak butang ada dalam tetapan"
-  },
   "mc_tour_more": {
     "message": "lagi dalam tetapan →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "satu menu terbuka: balas, salin, senyap, ikut dan lagi. pada telefon, tekan dan tahan"
   },
-  "mc_tour_cmd_t": {
-    "message": "taip / untuk arahan"
-  },
-  "mc_tour_cmd_d": {
-    "message": "dalam kotak di bawah. satu senarai muncul. /help tunjukkan semuanya"
-  },
-  "mc_tour_find_t": {
-    "message": "cari mesej"
-  },
-  "mc_tour_find_d": {
-    "message": "tekan ctrl+f atau / untuk membuka kotak tapis. taip satu perkataan atau nama dan hanya mesej yang sepadan kekal"
-  },
-  "mc_tour_tabs_t": {
-    "message": "lebih banyak saluran"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klik + untuk tambah saluran. alt+1 hingga alt+9 untuk lompat antara tab"
-  },
-  "mc_tour_settings_t": {
-    "message": "tetapan"
-  },
-  "mc_tour_settings_d": {
-    "message": "butang ⚙︎. ? di dalamnya ada bantuan, semakan log masuk anda dan lawatan ini sekali lagi"
-  },
   "mc_tour_hide_t": {
     "message": "sorok dan tunjuk sembang"
   },
   "mc_tour_hide_d": {
     "message": "butang sorok, atau \\, menyimpannya. jalur putih nipis di tepi membawanya balik"
-  },
-  "mc_tour_switches_t": {
-    "message": "ini bermula dalam keadaan mati. klik satu untuk hidupkan"
   },
   "mc_tour_look_t": {
     "message": "rupa anda. klik untuk cuba"

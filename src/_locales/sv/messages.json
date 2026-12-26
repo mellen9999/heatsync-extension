@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "kort rundtur"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "visar klockslaget bredvid varje meddelande"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "peka på ett meddelande och klicka på ⧉ för att kopiera eller ↪︎ för att svara"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim-tangenter för meddelanderutan: esc flyttar dig, i skriver igen. hoppa över om vim är nytt för dig"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m och ⊘ dyker upp när du pekar på ett meddelande. fler knappar finns i inställningar"
-  },
   "mc_tour_more": {
     "message": "mer i inställningar →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "en meny öppnas: svara, kopiera, tysta, följ med mera. på mobil, tryck och håll"
   },
-  "mc_tour_cmd_t": {
-    "message": "skriv / för kommandon"
-  },
-  "mc_tour_cmd_d": {
-    "message": "i rutan längst ner. en lista dyker upp. /help visar alla"
-  },
-  "mc_tour_find_t": {
-    "message": "hitta ett meddelande"
-  },
-  "mc_tour_find_d": {
-    "message": "tryck ctrl+f eller / för att öppna filterrutan. skriv ett ord eller ett namn, så blir bara matchande meddelanden kvar"
-  },
-  "mc_tour_tabs_t": {
-    "message": "fler kanaler"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klicka på + för att lägga till en kanal. alt+1 till alt+9 hoppar mellan flikar"
-  },
-  "mc_tour_settings_t": {
-    "message": "inställningar"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎-knappen. ? där inne har hjälp, kontroll av din inloggning och den här rundturen igen"
-  },
   "mc_tour_hide_t": {
     "message": "dölj och visa chatten"
   },
   "mc_tour_hide_d": {
     "message": "dölj-knappen, eller \\, gömmer den. den smala vita remsan i kanten tar tillbaka den"
-  },
-  "mc_tour_switches_t": {
-    "message": "de här är avstängda från start. klicka på en för att slå på den"
   },
   "mc_tour_look_t": {
     "message": "ditt utseende. klicka för att prova"

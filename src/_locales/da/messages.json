@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "kort rundvisning"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "vis klokkeslættet ved siden af hver besked"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "peg på en besked og klik på ⧉ for at kopiere eller ↪︎ for at svare"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim-taster til beskedfeltet: esc flytter rundt, i skriver igen. spring over, hvis vim er nyt for dig"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m og ⊘ dukker op, når du peger på en besked. flere knapper findes i indstillinger"
-  },
   "mc_tour_more": {
     "message": "mere i indstillinger →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "en menu åbner: svar, kopiér, gør tavs, følg og mere. på en telefon: tryk og hold"
   },
-  "mc_tour_cmd_t": {
-    "message": "skriv / for kommandoer"
-  },
-  "mc_tour_cmd_d": {
-    "message": "i feltet nederst. en liste dukker op. /help viser dem alle"
-  },
-  "mc_tour_find_t": {
-    "message": "find en besked"
-  },
-  "mc_tour_find_d": {
-    "message": "tryk ctrl+f eller / for at åbne filterfeltet. skriv et ord eller et navn, så bliver kun de beskeder, der passer"
-  },
-  "mc_tour_tabs_t": {
-    "message": "flere kanaler"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klik på + for at tilføje en kanal. alt+1 til alt+9 hopper mellem faner"
-  },
-  "mc_tour_settings_t": {
-    "message": "indstillinger"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎-knappen. ? indeni har hjælp, dine login-tjek og denne rundvisning igen"
-  },
   "mc_tour_hide_t": {
     "message": "skjul og vis chatten"
   },
   "mc_tour_hide_d": {
     "message": "skjul-knappen, eller \\, gemmer den væk. den tynde hvide stribe i kanten henter den tilbage"
-  },
-  "mc_tour_switches_t": {
-    "message": "disse er slået fra. klik på en for at slå den til"
   },
   "mc_tour_look_t": {
     "message": "dit udseende. klik for at prøve"

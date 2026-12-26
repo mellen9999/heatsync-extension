@@ -237,13 +237,6 @@ describe('starter mod buttons', () => {
     await flush()
     expect(writes.length).toBe(1)
   })
-
-  test('the tour card offers the same starter set', () => {
-    const tour = read('src', 'multichat', 'tour.js')
-    const m = /const TOUR_MOD_STARTER = (\[[^\]]*\])/.exec(tour)
-    expect(m, 'TOUR_MOD_STARTER not found').toBeTruthy()
-    expect(JSON.parse(m[1].replaceAll("'", '"'))).toEqual(STARTER)
-  })
 })
 
 describe('youtube rows get the hover toolbar', () => {

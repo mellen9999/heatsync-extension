@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "환영 투어"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "모든 메시지 옆에 시간을 보여줘요"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "메시지에 마우스를 올리고 ⧉ 로 복사, ↪︎ 로 답장해요"
-  },
-  "mc_tour_vi_tip": {
-    "message": "메시지 입력칸용 vim 키: esc로 이동, i로 다시 입력. vim이 낯설면 건너뛰세요"
-  },
-  "mc_tour_mod_tip": {
-    "message": "메시지에 마우스를 올리면 x, 10m, ⊘ 가 나타나요. 더 많은 버튼은 설정에서 고르세요"
-  },
   "mc_tour_more": {
     "message": "설정에서 더 보기 →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "메뉴가 열려요: 답장, 복사, 뮤트, 팔로우 등. 폰에서는 길게 눌러요"
   },
-  "mc_tour_cmd_t": {
-    "message": "/ 를 입력하면 명령어"
-  },
-  "mc_tour_cmd_d": {
-    "message": "맨 아래 입력칸에서요. 목록이 떠요. /help 로 전부 볼 수 있어요"
-  },
-  "mc_tour_find_t": {
-    "message": "메시지 찾기"
-  },
-  "mc_tour_find_d": {
-    "message": "ctrl+f 또는 /를 누르면 필터 칸이 열려요. 단어나 이름을 입력하면 맞는 메시지만 남아요"
-  },
-  "mc_tour_tabs_t": {
-    "message": "다른 채널"
-  },
-  "mc_tour_tabs_d": {
-    "message": "+ 를 눌러 채널을 추가해요. alt+1 부터 alt+9 로 탭을 옮겨요"
-  },
-  "mc_tour_settings_t": {
-    "message": "설정"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎ 버튼이에요. 안의 ? 에 도움말, 로그인 확인, 이 투어가 있어요"
-  },
   "mc_tour_hide_t": {
     "message": "채팅 숨기기와 보이기"
   },
   "mc_tour_hide_d": {
     "message": "숨김 버튼이나 \\ 로 치워요. 가장자리의 얇은 흰 띠로 다시 불러와요"
-  },
-  "mc_tour_switches_t": {
-    "message": "이 스위치들은 꺼져 있어요. 눌러서 켜요"
   },
   "mc_tour_look_t": {
     "message": "내 화면 스타일. 눌러서 써 보기"

@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "üdvözlő túra"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "megmutatja az időt minden üzenet mellett"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "mutass egy üzenetre, és kattints a ⧉-ra a másoláshoz vagy a ↪︎-ra a válaszhoz"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim billentyűk az üzenetmezőhöz: az esc mozgat, az i újra ír. hagyd ki, ha a vim új neked"
-  },
-  "mc_tour_mod_tip": {
-    "message": "az x, 10m és ⊘ megjelennek, ha egy üzenetre mutatsz. több gomb a beállításokban"
-  },
   "mc_tour_more": {
     "message": "több a beállításokban →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "megnyílik egy menü: válasz, másolás, némítás, követés és még több. telefonon nyomd hosszan"
   },
-  "mc_tour_cmd_t": {
-    "message": "írj / jelet a parancsokhoz"
-  },
-  "mc_tour_cmd_d": {
-    "message": "az alsó mezőbe. felugrik egy lista. a /help mindet megmutatja"
-  },
-  "mc_tour_find_t": {
-    "message": "üzenet keresése"
-  },
-  "mc_tour_find_d": {
-    "message": "nyomd meg a ctrl+f-et vagy a /-t a szűrőmező megnyitásához. írj be egy szót vagy nevet, és csak a találatok maradnak"
-  },
-  "mc_tour_tabs_t": {
-    "message": "több csatorna"
-  },
-  "mc_tour_tabs_d": {
-    "message": "a + gombbal adhatsz hozzá csatornát. alt+1 – alt+9 lapot vált"
-  },
-  "mc_tour_settings_t": {
-    "message": "beállítások"
-  },
-  "mc_tour_settings_d": {
-    "message": "a ⚙︎ gomb. benne a ? súgót, a bejelentkezés-ellenőrzést és ezt a túrát mutatja újra"
-  },
   "mc_tour_hide_t": {
     "message": "rejtsd el és mutasd meg a chatet"
   },
   "mc_tour_hide_d": {
     "message": "az elrejtés gomb vagy a \\ eltünteti. a szélén lévő vékony fehér csík visszahozza"
-  },
-  "mc_tour_switches_t": {
-    "message": "ezek alapból ki vannak kapcsolva. kattints egyre a bekapcsoláshoz"
   },
   "mc_tour_look_t": {
     "message": "a te kinézeted. kattints a kipróbáláshoz"

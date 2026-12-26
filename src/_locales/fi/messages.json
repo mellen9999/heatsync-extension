@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "tervetuloesittely"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "näyttää kellonajan jokaisen viestin vieressä"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "osoita viestiä ja napsauta ⧉ kopioidaksesi tai ↪︎ vastataksesi"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim-näppäimet viestikenttään: esc liikuttaa, i kirjoittaa taas. ohita, jos vim on sinulle uusi"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m ja ⊘ ilmestyvät, kun osoitat viestiä. lisää nappeja löytyy asetuksista"
-  },
   "mc_tour_more": {
     "message": "lisää asetuksissa →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "valikko aukeaa: vastaa, kopioi, mykistä, seuraa ja muuta. puhelimella paina pitkään"
   },
-  "mc_tour_cmd_t": {
-    "message": "kirjoita / komentoja varten"
-  },
-  "mc_tour_cmd_d": {
-    "message": "alareunan kenttään. lista ponnahtaa esiin. /help näyttää kaikki"
-  },
-  "mc_tour_find_t": {
-    "message": "etsi viesti"
-  },
-  "mc_tour_find_d": {
-    "message": "avaa suodatuskenttä painamalla ctrl+f tai /. kirjoita sana tai nimi, niin vain osuvat viestit jäävät näkyviin"
-  },
-  "mc_tour_tabs_t": {
-    "message": "lisää kanavia"
-  },
-  "mc_tour_tabs_d": {
-    "message": "lisää kanava napsauttamalla +. alt+1 – alt+9 vaihtavat välilehteä"
-  },
-  "mc_tour_settings_t": {
-    "message": "asetukset"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎-nappi. sen sisällä ? näyttää ohjeen, kirjautumistarkistukset ja tämän esittelyn uudestaan"
-  },
   "mc_tour_hide_t": {
     "message": "piilota ja näytä chat"
   },
   "mc_tour_hide_d": {
     "message": "piilotusnappi tai \\ kätkee chatin. reunan ohut valkoinen kaista tuo sen takaisin"
-  },
-  "mc_tour_switches_t": {
-    "message": "nämä ovat aluksi pois päältä. napsauta yhtä laittaaksesi sen päälle"
   },
   "mc_tour_look_t": {
     "message": "sinun ulkoasusi. kokeile klikkaamalla"

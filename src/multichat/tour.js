@@ -1,25 +1,24 @@
 // first-run tour — one small card above the chat pane, shown once per device.
 //
 // The overlay replaces the site's own chat, so a new viewer could not see what it
-// does: the row menu, the commands, the search box, the tabs, where settings are, how to
-// hide the chat and get it back, and three useful switches that ship OFF (timestamps, vi
-// keys, the mod hover buttons; the hover copy + reply buttons ship ON, the card still offers the switch). The card walks through them one card at a time,
-// one idea each, one or two short lines; the last card holds the switches.
+// does. Three cards, one idea each: how the chat looks (three switches that ship OFF: the
+// site's own page background, zebra stripes, the 13px size), the row menu (right-click a
+// message), and how to hide the chat and get it back (the safety card, with a way on to
+// settings, where everything else lives: commands, search, tabs, timestamps, vim keys, mod buttons).
 //
 //   initTour()          read the seen flag + saved step, listen for changes (once)
 //   tourSync(tabId)     the tab on screen changed / the pane repainted: draw or
-//                       hide the card, and re-ask whether the mod row applies
+//                       hide the card
 //   tourReopen()        settings › ? › "show the tour again" (back to the first card)
 //
 // Progress: the step is kept in storage so a reload (or the next page) resumes where
 // the viewer stopped. "skip" and "got it" are the same thing, seen for good — Esc too.
+// A step saved by an older, longer tour resumes on the next card still in the tour (see TOUR_RETIRED).
 //
 // Each switch writes the REAL registry key through setSetting — the exact call the
 // settings panel makes — so the two can never disagree, in either direction. The
 // card repaints from getSetting, and from the storage change when settings (or
-// another tab) flips one. The mod row exists only where the hover buttons would
-// actually appear: the toolbar's own gate (twitch mod / kick mod of a room on the
-// tab on screen), so a switch is never shown that would do nothing.
+// another tab) flips one.
 //
 // The card sits beside #hs-mc-messages, never inside the scroller (bottom-follow
 // is untouched), and never takes focus on its own: it appears, it waits. Only an
@@ -27,7 +26,7 @@
 // go back / next; no bare printable key is used, the composer owns those.
 // The flag is per device (chrome.storage.local), not a synced setting.
 //
-// Each card but the last also points a big yellow arrow (▲▼◀▶, a body-level fixed node, never in
+// Each card but the first also points a big yellow arrow (▲▼◀▶, a body-level fixed node, never in
 // the scroller) at the thing it talks about. tourArrow() is the pure placement; the rest keeps it
 // on the target through step / tab / resize / scroll and drops it with the card.
 
@@ -39,18 +38,13 @@ const TOUR_STEP_KEY_OLD = 'hs_tour_step'
 // The cards, in order. A card's words are mc_tour_<id>_t (title) and mc_tour_<id>_d (one or
 // two short lines). A card that owns switches (TOUR_ROWS .card) has no line of its own: the
 // switches are its body. 'look' comes first: the chat's looks are judged in the first seconds.
-const TOUR_STEPS = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'hide', 'switches']
+const TOUR_STEPS = ['look', 'menu', 'hide']
 const TOUR_LAST = TOUR_STEPS.length - 1
-const TOUR_MOD_KEY = 'hs_mod_toolbar_buttons'
-// What the mod switch turns on. The full list stays off by default on purpose
-// (clutter); this is the smallest set a mod reaches for first, and the rest is
-// one tap away in settings › mod. Off clears the list, as unticking every chip does.
-const TOUR_MOD_STARTER = ['delete_message', 'timeout_10m', 'ban']
-const TOUR_MOD_RETRY_MS = 15000
+// The order of the longer tour this one replaced. A saved place on a card that is gone resumes on the
+// next card that is still here (none left after it = the first), so an old id never lands on a blank card.
+const TOUR_RETIRED = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'hide', 'switches']
 // key = the registry key, label = the SAME label settings shows for it, card = the card it lives on.
 // A row with `sizes` is the font size read as a switch: on = the first size, off = the second.
-// A row with `merged` is a settings row over several keys (MERGED_ROWS: the clock): key = its id, one tap goes to the
-// next of its options (off, 24h, 12h) and the state word is the option.
 const TOUR_ROWS = [
   { card: 'look', key: 'hs_page_bg', labelKey: 'mc_settings_page_bg', tipKey: 'mc_tour_page_bg_tip' },
   { card: 'look', key: 'zebra', labelKey: 'mc_settings_zebra', tipKey: 'mc_tour_zebra_tip' },
@@ -61,22 +55,6 @@ const TOUR_ROWS = [
     tipKey: 'mc_tour_font_size_tip',
     sizes: [13, 15],
   },
-  {
-    card: 'switches',
-    key: 'clock',
-    merged: true,
-    labelKey: 'mc_settings_timestamps',
-    tipKey: 'mc_tour_timestamps_tip',
-  },
-  { card: 'switches', key: 'hoverReply', labelKey: 'mc_settings_hover_reply', tipKey: 'mc_tour_hover_reply_tip' },
-  { card: 'switches', key: 'viMode', labelKey: 'mc_settings_vi_mode', tipKey: 'mc_tour_vi_tip' },
-  {
-    card: 'switches',
-    key: TOUR_MOD_KEY,
-    labelKey: 'mc_settings_mod_toolbar_buttons',
-    tipKey: 'mc_tour_mod_tip',
-    mod: true,
-  },
 ]
 const tourRowOf = (key) => TOUR_ROWS.find((r) => r.key === key)
 const tourHasRows = (id) => TOUR_ROWS.some((r) => r.card === id)
@@ -85,9 +63,6 @@ let tourSeen = null // null = flag not read yet, false = show the card, true = d
 let tourStep = 0 // index into TOUR_STEPS: the card on screen
 let tourWired = false
 let tourNode = null
-let tourModOk = false
-let tourModSig = ''
-let tourModAt = 0
 let tourArrowNode = null
 let tourObs = null
 const TOUR_ARROW = 32
@@ -129,8 +104,8 @@ function tourArrow(t, c, b, s = TOUR_ARROW) {
   return pick
 }
 
-// the real thing a card is about; null when it is not on screen (hidden composer, no search bar on
-// this tab, no rows yet), and the last card has none: it holds the switches itself
+// the real thing a card is about; null when it is not on screen (no rows yet, no hide button), and
+// the first card has none: it holds the switches itself
 function tourTargetRect(id) {
   const q = (sel) => document.querySelector(sel)
   if (id === 'menu') {
@@ -149,14 +124,7 @@ function tourTargetRect(id) {
     }
     return null
   }
-  const sel = {
-    cmd: '#hs-mc-input',
-    find: '#hs-mc-search-bar',
-    tabs: '.hs-mc-tabs-scroll .hs-mc-tab.active',
-    settings: '#hs-mc-tabbar [data-tab="settings"]',
-    hide: '#hs-mc-collapse-btn',
-  }[id]
-  const el = sel && (q(sel) ?? (id === 'tabs' ? q('.hs-mc-tabs-scroll') : null))
+  const el = id === 'hide' ? q('#hs-mc-collapse-btn') : null
   return el?.getBoundingClientRect() ?? null
 }
 
@@ -205,23 +173,15 @@ function tourEl(tag, cls, text) {
   return n
 }
 
-// a registry value read as a switch: bools as they are, the mod list is on when it has any button
+// a registry value read as a switch: bools as they are, the font size is on at its first size
 function tourIsOn(key) {
-  if (tourRowOf(key)?.merged) return getMerged(key) !== 'off'
   const v = getSetting(key)
   const sizes = tourRowOf(key)?.sizes
-  if (sizes) return v === sizes[0]
-  return Array.isArray(v) ? v.length > 0 : !!v
+  return sizes ? v === sizes[0] : !!v
 }
 
-// the word a row shows for its state: on / off, or for a merged row the option it is on (off, 24h, 12h)
-function tourWord(key, on) {
-  if (tourRowOf(key)?.merged) {
-    const o = (MERGED_ROWS[key]?.options || []).find((x) => x.value === getMerged(key))
-    if (o) return o.labelKey ? t(o.labelKey) : o.label
-  }
-  return t(on ? 'mc_cm_on' : 'mc_cm_off')
-}
+// the word a row shows for its state
+const tourWord = (on) => t(on ? 'mc_cm_on' : 'mc_cm_off')
 
 // the pane just got shorter or taller: keep the tail in view if it was
 function tourRepin() {
@@ -256,7 +216,6 @@ function tourNodeEnsure() {
     b.setAttribute('role', 'switch')
     b.dataset.tourKey = r.key
     b.dataset.tourCard = r.card
-    if (r.mod) b.dataset.tourMod = '1'
     b.hidden = true
     // the state word is for eyes; the switch role + aria-checked carry it for everything else
     const state = tourEl('span', 'hs-mc-tour-state')
@@ -310,9 +269,9 @@ function tourPaint() {
     n.querySelector('.hs-mc-tour-done').textContent = t(last ? 'mc_tour_done' : 'mc_tour_skip')
   }
   for (const b of n.querySelectorAll('.hs-mc-tour-row')) {
-    b.hidden = b.dataset.tourCard !== id || (!!b.dataset.tourMod && !tourModOk)
+    b.hidden = b.dataset.tourCard !== id
     const on = tourIsOn(b.dataset.tourKey)
-    const word = tourWord(b.dataset.tourKey, on)
+    const word = tourWord(on)
     if (b.getAttribute('aria-checked') === String(on) && b.firstChild.textContent === word) continue
     b.setAttribute('aria-checked', String(on))
     b.classList.toggle('on', on)
@@ -321,45 +280,10 @@ function tourPaint() {
   tourArrowPaint()
 }
 
-function tourModIn(rooms) {
-  // youtube mod status is one flag for the viewer (no per-room cache), and a youtube-only mod has no pin rooms at all
-  if (typeof isYtModForSync === 'function' && isYtModForSync()) return true
-  return rooms.some((room) => {
-    const [platform, channel] = room.split('/')
-    return platform === 'kick' ? isKickModForSync(channel) : isModForSync(channel)
-  })
-}
-
-// Is this viewer a mod of a room on the tab on screen? Answered from the caches
-// the hover toolbar uses; a cold cache is asked once per tab, and a "no" is asked
-// again every 15s while the card is up (twitch can answer "unknown" at boot).
-function tourAskMod(tabId) {
-  const rooms = typeof pinRoomsFor === 'function' ? pinRoomsFor(tabId) : []
-  const sig = `${tabId}|${rooms.join(',')}`
-  tourModOk = tourModIn(rooms)
-  const now = Date.now()
-  if (sig === tourModSig && (tourModOk || now - tourModAt < TOUR_MOD_RETRY_MS)) return
-  tourModSig = sig
-  tourModAt = now
-  Promise.all(
-    rooms.map((room) => {
-      const [platform, channel] = room.split('/')
-      return platform === 'kick' ? isKickModFor(channel) : isModFor(channel)
-    }),
-  )
-    .then(() => {
-      if (sig !== tourModSig || tourSeen !== false) return
-      tourModOk = tourModIn(rooms)
-      tourPaint()
-    })
-    .catch(() => {})
-}
-
-function tourSync(tabId) {
+function tourSync() {
   if (tourSeen !== false) return
   const n = tourNodeEnsure()
   if (!n) return
-  if (tourStep === TOUR_LAST) tourAskMod(tabId)
   if (n.hidden) {
     n.hidden = false
     tourRepin()
@@ -381,10 +305,15 @@ function tourSaveFailed() {
   } catch (_) {}
 }
 
-// a saved card is only trusted when it is one that exists (anything else starts over)
+// a saved card is only trusted when it is one that exists. One the tour has dropped resumes on the next
+// card that is still in it (a place after the last kept card, or anything unknown, starts over)
 function tourStepOf(id) {
   const i = TOUR_STEPS.indexOf(id)
-  return i < 0 ? 0 : i
+  if (i >= 0) return i
+  const old = TOUR_RETIRED.indexOf(id)
+  if (old < 0) return 0
+  const next = TOUR_RETIRED.slice(old + 1).find((k) => TOUR_STEPS.includes(k))
+  return next ? TOUR_STEPS.indexOf(next) : 0
 }
 
 // seen for good. Focus that was in the card goes back to the composer, not to nowhere.
@@ -406,7 +335,6 @@ function tourGo(step) {
   if (!n || next === tourStep) return
   const had = n.contains(document.activeElement)
   tourStep = next
-  if (tourStep === TOUR_LAST) tourAskMod(currentTab)
   tourPaint()
   tourRepin()
   const a = document.activeElement
@@ -427,14 +355,7 @@ function tourReopen() {
 function tourToggle(key) {
   const on = tourIsOn(key)
   const sizes = tourRowOf(key)?.sizes
-  let ok
-  if (tourRowOf(key)?.merged) {
-    const opts = (MERGED_ROWS[key]?.options || []).map((o) => o.value)
-    ok = setMerged(key, opts[(opts.indexOf(getMerged(key)) + 1) % opts.length])
-  } else {
-    ok = setSetting(key, sizes ? sizes[on ? 1 : 0] : key === TOUR_MOD_KEY ? (on ? [] : TOUR_MOD_STARTER.slice()) : !on)
-  }
-  if (!ok) tourSaveFailed()
+  if (!setSetting(key, sizes ? sizes[on ? 1 : 0] : !on)) tourSaveFailed()
   tourPaint()
   // the settings panel may be open underneath: its switch must flip too
   if (currentTab === 'settings' && typeof renderSettingsTab === 'function') renderSettingsTab()
@@ -494,7 +415,7 @@ function initTour() {
         tourStep = 0 // brought back from another tab or from settings: start over
         tourSync(currentTab)
       }
-    } else if (tourSeen === false && (changes.ui_settings || TOUR_MOD_KEY in changes)) {
+    } else if (tourSeen === false && changes.ui_settings) {
       // after settings' own listener has updated its cache
       cleanup.setTimeout(tourPaint, 0)
     }

@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "visite de bienvenue"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "affiche l'heure à côté de chaque message"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "pointe un message, puis clique sur ⧉ pour le copier ou sur ↪︎ pour y répondre"
-  },
-  "mc_tour_vi_tip": {
-    "message": "touches vim pour la zone de message : esc te déplace, i réécrit. passe si vim est nouveau pour toi"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m et ⊘ apparaissent quand tu pointes un message. d'autres boutons dans les réglages"
-  },
   "mc_tour_more": {
     "message": "plus dans les réglages →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "un menu s'ouvre : répondre, copier, muet, suivre et plus. sur téléphone, appuie longuement"
   },
-  "mc_tour_cmd_t": {
-    "message": "tape / pour les commandes"
-  },
-  "mc_tour_cmd_d": {
-    "message": "dans la zone en bas. une liste apparaît. /help les montre toutes"
-  },
-  "mc_tour_find_t": {
-    "message": "trouver un message"
-  },
-  "mc_tour_find_d": {
-    "message": "appuie sur ctrl+f ou / pour ouvrir la zone de filtre. tape un mot ou un nom et seuls les messages qui correspondent restent"
-  },
-  "mc_tour_tabs_t": {
-    "message": "plus de chaînes"
-  },
-  "mc_tour_tabs_d": {
-    "message": "clique sur + pour ajouter une chaîne. alt+1 à alt+9 passent d'un onglet à l'autre"
-  },
-  "mc_tour_settings_t": {
-    "message": "paramètres"
-  },
-  "mc_tour_settings_d": {
-    "message": "le bouton ⚙︎. dedans, ? montre l'aide, l'état de tes connexions et cette visite"
-  },
   "mc_tour_hide_t": {
     "message": "cache et montre le chat"
   },
   "mc_tour_hide_d": {
     "message": "le bouton cacher, ou \\, le range. la fine bande blanche au bord le fait revenir"
-  },
-  "mc_tour_switches_t": {
-    "message": "ceux-ci sont éteints au départ. clique sur un pour l'allumer"
   },
   "mc_tour_look_t": {
     "message": "ton look. clique pour essayer"

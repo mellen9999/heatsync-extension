@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "kurze tour"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "zeigt die Uhrzeit neben jeder Nachricht"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "zeig auf eine Nachricht und klick auf ⧉ zum Kopieren oder ↪︎ zum Antworten"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim-Tasten für das Nachrichtenfeld: esc bewegt dich, i schreibt wieder. lass es aus, wenn Vim neu für dich ist"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m und ⊘ erscheinen, wenn du auf eine Nachricht zeigst. mehr Buttons gibt es in den Einstellungen"
-  },
   "mc_tour_more": {
     "message": "mehr in den Einstellungen →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "ein Menü öffnet sich: antworten, kopieren, stummschalten, folgen und mehr. auf dem Handy: gedrückt halten"
   },
-  "mc_tour_cmd_t": {
-    "message": "tippe / für Befehle"
-  },
-  "mc_tour_cmd_d": {
-    "message": "im Feld ganz unten. eine Liste erscheint. /help zeigt alle"
-  },
-  "mc_tour_find_t": {
-    "message": "eine Nachricht finden"
-  },
-  "mc_tour_find_d": {
-    "message": "drücke ctrl+f oder /, um das filterfeld zu öffnen. tippe ein Wort oder einen Namen, dann bleiben nur passende Nachrichten"
-  },
-  "mc_tour_tabs_t": {
-    "message": "mehr Kanäle"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klick auf +, um einen Kanal hinzuzufügen. mit alt+1 bis alt+9 springst du zwischen den Tabs"
-  },
-  "mc_tour_settings_t": {
-    "message": "einstellungen"
-  },
-  "mc_tour_settings_d": {
-    "message": "der ⚙︎-Button. ? darin hat Hilfe, den Anmelde-Check und diese Tour noch einmal"
-  },
   "mc_tour_hide_t": {
     "message": "chat ausblenden und einblenden"
   },
   "mc_tour_hide_d": {
     "message": "der Ausblenden-Button oder \\ versteckt ihn. der dünne weiße Streifen am Rand holt ihn zurück"
-  },
-  "mc_tour_switches_t": {
-    "message": "diese sind am Anfang aus. klick auf einen zum Einschalten"
   },
   "mc_tour_look_t": {
     "message": "dein look. klick zum ausprobieren"

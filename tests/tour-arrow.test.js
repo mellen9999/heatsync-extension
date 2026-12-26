@@ -58,13 +58,9 @@ describe('tourArrow: placement', () => {
 })
 
 describe('tour arrow: targets', () => {
-  // the look card and the switches card hold switches, not a target: no arrow
-  const cards = mod.TOUR_STEPS.slice(1, -1)
+  // the look card holds switches, not a target: no arrow
+  const cards = mod.TOUR_STEPS.slice(1)
   const SEL = {
-    cmd: ['hs-mc-input'],
-    find: ['hs-mc-search-bar'],
-    tabs: ['hs-mc-tabs-scroll', 'hs-mc-tab'],
-    settings: ['hs-mc-tabbar', 'data-tab="settings"'],
     hide: ['hs-mc-collapse-btn'],
     menu: ['hs-mc-messages', 'hs-mc-msg'],
   }
@@ -73,7 +69,6 @@ describe('tour arrow: targets', () => {
       expect(SEL[id], id).toBeDefined()
       for (const k of SEL[id]) expect(MAIN, `${id}: ${k}`).toContain(k)
     }
-    expect(mod.tourTargetRect(mod.TOUR_STEPS.at(-1))).toBeNull()
     expect(mod.tourTargetRect('look')).toBeNull()
   })
 
@@ -100,7 +95,7 @@ describe('tour arrow: targets', () => {
   test('each card resolves to a live rect', () => {
     build()
     for (const id of cards) expect(mod.tourTargetRect(id), id).not.toBeNull()
-    expect(mod.tourTargetRect('tabs')).toEqual(rect(50, 0, 40, 30))
+    expect(mod.tourTargetRect('hide')).toEqual(rect(320, 0, 30, 30))
   })
   test('the row target is the newest visible row, clipped to the pane', () => {
     build()
@@ -109,23 +104,23 @@ describe('tour arrow: targets', () => {
     expect(r.bottom).toBe(400)
     expect(r.height).toBe(20)
   })
-  test('absent or zero-sized targets give no rect, hidden search bar gives no arrow', () => {
+  test('absent or zero-sized targets give no rect and no arrow', () => {
     build()
-    doc.querySelector('#hs-mc-search-bar').getBoundingClientRect = () => rect(0, 0, 0, 0)
-    mod.set(doc.querySelector('#hs-mc-tour'), mod.TOUR_STEPS.indexOf('find'))
+    doc.querySelector('#hs-mc-collapse-btn').getBoundingClientRect = () => rect(0, 0, 0, 0)
+    mod.set(doc.querySelector('#hs-mc-tour'), mod.TOUR_STEPS.indexOf('hide'))
     mod.tourArrowPaint()
     expect(doc.getElementById('hs-mc-tour-arrow')).toBeNull()
-    doc.querySelector('#hs-mc-input').remove()
-    expect(mod.tourTargetRect('cmd')).toBeNull()
+    doc.querySelector('#hs-mc-collapse-btn').remove()
+    expect(mod.tourTargetRect('hide')).toBeNull()
   })
 })
 
 describe('tour arrow: the node', () => {
   test('aria-hidden, drawn at the placement, dropped with the card', () => {
-    doc.body.innerHTML = '<div id="hs-mc-tour"></div><div id="hs-mc-input"></div>'
+    doc.body.innerHTML = '<div id="hs-mc-tour"></div><button id="hs-mc-collapse-btn"></button>'
     doc.querySelector('#hs-mc-tour').getBoundingClientRect = () => rect(0, 0, 400, 80)
-    doc.querySelector('#hs-mc-input').getBoundingClientRect = () => rect(0, 500, 400, 30)
-    mod.set(doc.querySelector('#hs-mc-tour'), mod.TOUR_STEPS.indexOf('cmd'))
+    doc.querySelector('#hs-mc-collapse-btn').getBoundingClientRect = () => rect(0, 500, 400, 30)
+    mod.set(doc.querySelector('#hs-mc-tour'), mod.TOUR_STEPS.indexOf('hide'))
     mod.tourArrowPaint()
     const a = doc.getElementById('hs-mc-tour-arrow')
     expect(a.getAttribute('aria-hidden')).toBe('true')

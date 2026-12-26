@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "tour chào mừng"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "hiện thời gian cạnh mỗi tin nhắn"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "trỏ vào tin nhắn rồi bấm ⧉ để sao chép hoặc ↪︎ để trả lời"
-  },
-  "mc_tour_vi_tip": {
-    "message": "phím vim cho ô tin nhắn: esc để di chuyển, i để gõ tiếp. bỏ qua nếu bạn chưa biết vim"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m và ⊘ hiện ra khi bạn trỏ vào tin nhắn. thêm nút khác trong cài đặt"
-  },
   "mc_tour_more": {
     "message": "thêm trong cài đặt →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "một menu mở ra: trả lời, sao chép, tắt tiếng, theo dõi và nhiều hơn. trên điện thoại, nhấn giữ"
   },
-  "mc_tour_cmd_t": {
-    "message": "gõ / để dùng lệnh"
-  },
-  "mc_tour_cmd_d": {
-    "message": "trong ô ở dưới cùng. một danh sách hiện ra. /help cho thấy tất cả"
-  },
-  "mc_tour_find_t": {
-    "message": "tìm một tin nhắn"
-  },
-  "mc_tour_find_d": {
-    "message": "nhấn ctrl+f hoặc / để mở ô lọc. gõ một từ hoặc một tên, chỉ tin nhắn khớp được giữ lại"
-  },
-  "mc_tour_tabs_t": {
-    "message": "nhiều kênh hơn"
-  },
-  "mc_tour_tabs_d": {
-    "message": "bấm + để thêm kênh. alt+1 đến alt+9 nhảy giữa các tab"
-  },
-  "mc_tour_settings_t": {
-    "message": "cài đặt"
-  },
-  "mc_tour_settings_d": {
-    "message": "nút ⚙︎. bên trong, ? có phần trợ giúp, kiểm tra đăng nhập và hướng dẫn này một lần nữa"
-  },
   "mc_tour_hide_t": {
     "message": "ẩn và hiện chat"
   },
   "mc_tour_hide_d": {
     "message": "nút ẩn, hoặc \\, sẽ giấu chat đi. dải trắng mỏng ở mép đưa nó trở lại"
-  },
-  "mc_tour_switches_t": {
-    "message": "mấy cái này lúc đầu đang tắt. bấm vào một cái để bật"
   },
   "mc_tour_look_t": {
     "message": "diện mạo của bạn. bấm để thử"

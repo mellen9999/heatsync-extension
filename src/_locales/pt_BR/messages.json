@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "tour de boas-vindas"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "mostra a hora ao lado de cada mensagem"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "aponte para uma mensagem e clique em ⧉ para copiar ou em ↪︎ para responder"
-  },
-  "mc_tour_vi_tip": {
-    "message": "teclas vim para a caixa de mensagem: esc move, i volta a digitar. pule se vim for novidade para você"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m e ⊘ aparecem quando você aponta para uma mensagem. mais botões nas configurações"
-  },
   "mc_tour_more": {
     "message": "mais nas configurações →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "abre um menu: responder, copiar, mutar, seguir e mais. no celular, toque e segure"
   },
-  "mc_tour_cmd_t": {
-    "message": "digite / para comandos"
-  },
-  "mc_tour_cmd_d": {
-    "message": "na caixa lá embaixo. aparece uma lista. /help mostra todos"
-  },
-  "mc_tour_find_t": {
-    "message": "ache uma mensagem"
-  },
-  "mc_tour_find_d": {
-    "message": "aperte ctrl+f ou / para abrir a caixa de filtro. digite uma palavra ou um nome e só ficam as mensagens que combinam"
-  },
-  "mc_tour_tabs_t": {
-    "message": "mais canais"
-  },
-  "mc_tour_tabs_d": {
-    "message": "clique em + para adicionar um canal. alt+1 até alt+9 pulam entre as abas"
-  },
-  "mc_tour_settings_t": {
-    "message": "configurações"
-  },
-  "mc_tour_settings_d": {
-    "message": "o botão ⚙︎. o ? lá dentro tem ajuda, a checagem dos seus logins e este tour de novo"
-  },
   "mc_tour_hide_t": {
     "message": "esconda e mostre o chat"
   },
   "mc_tour_hide_d": {
     "message": "o botão de esconder, ou \\, guarda ele. a faixa branca fina na borda traz de volta"
-  },
-  "mc_tour_switches_t": {
-    "message": "estes começam desligados. clique num para ligar"
   },
   "mc_tour_look_t": {
     "message": "seu visual. clique para testar"

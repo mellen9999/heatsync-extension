@@ -6718,18 +6718,6 @@
   "mc_tour_aria": {
     "message": "welcome tour"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "show the time next to every message"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "point at a message, then click ⧉ to copy it or ↪︎ to reply"
-  },
-  "mc_tour_vi_tip": {
-    "message": "vim keys for the message box: esc moves around, i types again. skip it if vim is new to you"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m and ⊘ pop up when you point at a message. pick more in settings"
-  },
   "mc_tour_more": {
     "message": "more in settings →"
   },
@@ -7564,38 +7552,11 @@
   "mc_tour_menu_d": {
     "message": "a menu opens: reply, copy, mute, follow and more. on a phone, press and hold"
   },
-  "mc_tour_cmd_t": {
-    "message": "type / for commands"
-  },
-  "mc_tour_cmd_d": {
-    "message": "in the box at the bottom. a list pops up. /help shows all of them"
-  },
-  "mc_tour_find_t": {
-    "message": "find a message"
-  },
-  "mc_tour_find_d": {
-    "message": "press ctrl+f or / to open the filter box. type a word or a name, only matches stay"
-  },
-  "mc_tour_tabs_t": {
-    "message": "more channels"
-  },
-  "mc_tour_tabs_d": {
-    "message": "click + to add a channel. alt+1 to alt+9 jump between tabs"
-  },
-  "mc_tour_settings_t": {
-    "message": "settings"
-  },
-  "mc_tour_settings_d": {
-    "message": "the ⚙︎ button. ? inside has help, your sign-in checks and this tour again"
-  },
   "mc_tour_hide_t": {
     "message": "hide and show the chat"
   },
   "mc_tour_hide_d": {
     "message": "the hide button, or \\, tucks it away. the thin white strip at the edge brings it back"
-  },
-  "mc_tour_switches_t": {
-    "message": "these start off. click one to turn it on"
   },
   "mc_tour_look_t": {
     "message": "your look. click to try it"

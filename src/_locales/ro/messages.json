@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "tur de bun venit"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "arată ora lângă fiecare mesaj"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "arată spre un mesaj și dă clic pe ⧉ ca să-l copiezi sau pe ↪︎ ca să răspunzi"
-  },
-  "mc_tour_vi_tip": {
-    "message": "taste vim pentru caseta de mesaj: esc te mută, i scrie din nou. sari peste dacă vim e nou pentru tine"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m și ⊘ apar când arăți spre un mesaj. mai multe butoane găsești în setări"
-  },
   "mc_tour_more": {
     "message": "mai multe în setări →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "se deschide un meniu: răspunde, copiază, mute, urmărește și altele. pe telefon, ține apăsat"
   },
-  "mc_tour_cmd_t": {
-    "message": "scrie / pentru comenzi"
-  },
-  "mc_tour_cmd_d": {
-    "message": "în caseta de jos. apare o listă. /help le arată pe toate"
-  },
-  "mc_tour_find_t": {
-    "message": "caută un mesaj"
-  },
-  "mc_tour_find_d": {
-    "message": "apasă ctrl+f sau / ca să deschizi caseta de filtrare. scrie un cuvânt sau un nume și rămân doar mesajele care se potrivesc"
-  },
-  "mc_tour_tabs_t": {
-    "message": "mai multe canale"
-  },
-  "mc_tour_tabs_d": {
-    "message": "dă clic pe + ca să adaugi un canal. alt+1 până la alt+9 sar între taburi"
-  },
-  "mc_tour_settings_t": {
-    "message": "setări"
-  },
-  "mc_tour_settings_d": {
-    "message": "butonul ⚙︎. ? dinăuntru are ajutor, verificările conectării tale și acest tur din nou"
-  },
   "mc_tour_hide_t": {
     "message": "ascunde și arată chatul"
   },
   "mc_tour_hide_d": {
     "message": "butonul de ascundere, sau \\, îl strânge. fâșia albă subțire de la margine îl aduce înapoi"
-  },
-  "mc_tour_switches_t": {
-    "message": "astea pornesc oprite. dă clic pe una ca s-o pornești"
   },
   "mc_tour_look_t": {
     "message": "aspectul tău. dă clic ca să încerci"

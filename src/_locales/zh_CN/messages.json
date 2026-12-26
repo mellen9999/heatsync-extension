@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "欢迎导览"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "在每条消息旁显示时间"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "把鼠标指向消息，点 ⧉ 复制，点 ↪︎ 回复"
-  },
-  "mc_tour_vi_tip": {
-    "message": "消息框的 vim 按键：esc 移动，i 继续输入。不熟悉 vim 就跳过"
-  },
-  "mc_tour_mod_tip": {
-    "message": "指向消息时会出现 x、10m 和 ⊘。更多按钮可在设置里选"
-  },
   "mc_tour_more": {
     "message": "更多在设置里 →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "会打开一个菜单：回复、复制、静音、关注等。在手机上，长按"
   },
-  "mc_tour_cmd_t": {
-    "message": "输入 / 使用命令"
-  },
-  "mc_tour_cmd_d": {
-    "message": "在底部的输入框里。会弹出一个列表。/help 显示全部"
-  },
-  "mc_tour_find_t": {
-    "message": "找一条消息"
-  },
-  "mc_tour_find_d": {
-    "message": "按 ctrl+f 或 / 打开筛选框。输入一个词或名字，只留下匹配的消息"
-  },
-  "mc_tour_tabs_t": {
-    "message": "更多频道"
-  },
-  "mc_tour_tabs_d": {
-    "message": "点 + 添加频道。alt+1 到 alt+9 在标签页之间跳转"
-  },
-  "mc_tour_settings_t": {
-    "message": "设置"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎ 按钮。里面的 ? 有帮助、登录检查和再看一遍这个导览"
-  },
   "mc_tour_hide_t": {
     "message": "隐藏和显示聊天"
   },
   "mc_tour_hide_d": {
     "message": "隐藏按钮或 \\ 可以把它收起来。边缘那条细白条能把它请回来"
-  },
-  "mc_tour_switches_t": {
-    "message": "这些一开始是关的。点一下就能打开"
   },
   "mc_tour_look_t": {
     "message": "你的外观。点一下试试"

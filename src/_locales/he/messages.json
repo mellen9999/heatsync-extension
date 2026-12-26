@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "סיור היכרות"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "מציג את השעה ליד כל הודעה"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "הצבע על הודעה ולחץ על ⧉ כדי להעתיק או על ↪︎ כדי להגיב"
-  },
-  "mc_tour_vi_tip": {
-    "message": "מקשי vim לתיבת ההודעה: esc לזוז, i לכתוב שוב. דלג אם vim חדש לך"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m ו-⊘ מופיעים כשמצביעים על הודעה. עוד כפתורים בהגדרות"
-  },
   "mc_tour_more": {
     "message": "עוד בהגדרות ←"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "נפתח תפריט: הגב, העתק, השתק, עקוב ועוד. בטלפון, לחץ והחזק"
   },
-  "mc_tour_cmd_t": {
-    "message": "הקלד / לפקודות"
-  },
-  "mc_tour_cmd_d": {
-    "message": "בתיבה שלמטה. תופיע רשימה. /help מראה את כולן"
-  },
-  "mc_tour_find_t": {
-    "message": "מצא הודעה"
-  },
-  "mc_tour_find_d": {
-    "message": "לחץ ctrl+f או / כדי לפתוח את תיבת הסינון. הקלד מילה או שם ורק הודעות מתאימות יישארו"
-  },
-  "mc_tour_tabs_t": {
-    "message": "עוד ערוצים"
-  },
-  "mc_tour_tabs_d": {
-    "message": "לחץ על + כדי להוסיף ערוץ. alt+1 עד alt+9 קופצים בין לשוניות"
-  },
-  "mc_tour_settings_t": {
-    "message": "הגדרות"
-  },
-  "mc_tour_settings_d": {
-    "message": "כפתור ⚙︎. בפנים, ? מראה עזרה, בדיקות התחברות ואת הסיור הזה שוב"
-  },
   "mc_tour_hide_t": {
     "message": "הסתר והצג את הצ'אט"
   },
   "mc_tour_hide_d": {
     "message": "כפתור ההסתרה, או \\, מחביא אותו. הפס הלבן הדק בקצה מחזיר אותו"
-  },
-  "mc_tour_switches_t": {
-    "message": "אלה כבויים בהתחלה. לחץ על אחד כדי להדליק אותו"
   },
   "mc_tour_look_t": {
     "message": "המראה שלך. לחץ כדי לנסות"

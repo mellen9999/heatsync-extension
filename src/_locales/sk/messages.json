@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "uvítacia prehliadka"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "zobrazí čas pri každej správe"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "ukáž na správu a klikni na ⧉ pre skopírovanie alebo na ↪︎ pre odpoveď"
-  },
-  "mc_tour_vi_tip": {
-    "message": "klávesy vimu pre pole správy: esc posúva, i znova píše. preskoč, ak vim nepoznáš"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m a ⊘ sa zobrazia, keď ukážeš na správu. viac tlačidiel nájdeš v nastaveniach"
-  },
   "mc_tour_more": {
     "message": "viac v nastaveniach →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "otvorí sa ponuka: odpovedať, kopírovať, stlmiť, nasledovať a ďalšie. na telefóne podrž prst"
   },
-  "mc_tour_cmd_t": {
-    "message": "napíš / pre príkazy"
-  },
-  "mc_tour_cmd_d": {
-    "message": "do políčka dole. objaví sa zoznam. /help ukáže všetky"
-  },
-  "mc_tour_find_t": {
-    "message": "nájdi správu"
-  },
-  "mc_tour_find_d": {
-    "message": "stlač ctrl+f alebo /, otvorí sa pole filtra. napíš slovo alebo meno a zostanú len zodpovedajúce správy"
-  },
-  "mc_tour_tabs_t": {
-    "message": "viac kanálov"
-  },
-  "mc_tour_tabs_d": {
-    "message": "klikni na + a pridaj kanál. alt+1 až alt+9 prepínajú medzi kartami"
-  },
-  "mc_tour_settings_t": {
-    "message": "nastavenia"
-  },
-  "mc_tour_settings_d": {
-    "message": "tlačidlo ⚙︎. ? vnútri má pomoc, kontrolu prihlásenia a túto prehliadku znova"
-  },
   "mc_tour_hide_t": {
     "message": "skry a zobraz chat"
   },
   "mc_tour_hide_d": {
     "message": "tlačidlo skryť alebo \\ chat schová. tenký biely pásik na okraji ho vráti"
-  },
-  "mc_tour_switches_t": {
-    "message": "tieto sú na začiatku vypnuté. klikni na jedno a zapni ho"
   },
   "mc_tour_look_t": {
     "message": "tvoj vzhľad. klikni a vyskúšaj"

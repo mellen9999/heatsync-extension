@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "hoş geldin turu"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "her mesajın yanında saati gösterir"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "bir mesajın üzerine gel; kopyalamak için ⧉, yanıtlamak için ↪︎ simgesine tıkla"
-  },
-  "mc_tour_vi_tip": {
-    "message": "mesaj kutusu için vim tuşları: esc ile gezinirsin, i ile yine yazarsın. vim sana yeniyse atla"
-  },
-  "mc_tour_mod_tip": {
-    "message": "bir mesajın üzerine gelince x, 10m ve ⊘ çıkar. daha fazla düğme ayarlarda"
-  },
   "mc_tour_more": {
     "message": "ayarlarda daha fazlası →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "bir menü açılır: yanıtla, kopyala, sustur, takip et ve daha fazlası. telefonda basılı tut"
   },
-  "mc_tour_cmd_t": {
-    "message": "komutlar için / yaz"
-  },
-  "mc_tour_cmd_d": {
-    "message": "en alttaki kutuya. bir liste açılır. /help hepsini gösterir"
-  },
-  "mc_tour_find_t": {
-    "message": "bir mesaj bul"
-  },
-  "mc_tour_find_d": {
-    "message": "filtre kutusunu açmak için ctrl+f veya / tuşuna bas. bir kelime veya isim yaz, sadece uyan mesajlar kalır"
-  },
-  "mc_tour_tabs_t": {
-    "message": "daha fazla kanal"
-  },
-  "mc_tour_tabs_d": {
-    "message": "kanal eklemek için + tıkla. alt+1 ile alt+9 sekmeler arasında atlar"
-  },
-  "mc_tour_settings_t": {
-    "message": "ayarlar"
-  },
-  "mc_tour_settings_d": {
-    "message": "⚙︎ düğmesi. içindeki ? yardımı, giriş kontrollerini ve bu turu tekrar gösterir"
-  },
   "mc_tour_hide_t": {
     "message": "sohbeti gizle ve göster"
   },
   "mc_tour_hide_d": {
     "message": "gizle düğmesi veya \\ onu saklar. kenardaki ince beyaz şerit geri getirir"
-  },
-  "mc_tour_switches_t": {
-    "message": "bunlar başta kapalı. açmak için birine tıkla"
   },
   "mc_tour_look_t": {
     "message": "görünümün. denemek için tıkla"

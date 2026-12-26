@@ -6688,18 +6688,6 @@
   "mc_tour_aria": {
     "message": "wycieczka powitalna"
   },
-  "mc_tour_timestamps_tip": {
-    "message": "pokazuje godzinę przy każdej wiadomości"
-  },
-  "mc_tour_hover_reply_tip": {
-    "message": "wskaż wiadomość i kliknij ⧉, by skopiować, lub ↪︎, by odpowiedzieć"
-  },
-  "mc_tour_vi_tip": {
-    "message": "klawisze vim dla pola wiadomości: esc porusza, i znów pisze. pomiń, jeśli vim jest dla ciebie nowy"
-  },
-  "mc_tour_mod_tip": {
-    "message": "x, 10m i ⊘ pojawiają się, gdy wskażesz wiadomość. więcej przycisków wybierzesz w ustawieniach"
-  },
   "mc_tour_more": {
     "message": "więcej w ustawieniach →"
   },
@@ -7533,38 +7521,11 @@
   "mc_tour_menu_d": {
     "message": "otworzy się menu: odpowiedz, kopiuj, wycisz, obserwuj i więcej. na telefonie przytrzymaj"
   },
-  "mc_tour_cmd_t": {
-    "message": "wpisz / dla komend"
-  },
-  "mc_tour_cmd_d": {
-    "message": "w polu na dole. pojawi się lista. /help pokaże wszystkie"
-  },
-  "mc_tour_find_t": {
-    "message": "znajdź wiadomość"
-  },
-  "mc_tour_find_d": {
-    "message": "naciśnij ctrl+f lub /, żeby otworzyć pole filtra. wpisz słowo lub nazwę, a zostaną tylko pasujące wiadomości"
-  },
-  "mc_tour_tabs_t": {
-    "message": "więcej kanałów"
-  },
-  "mc_tour_tabs_d": {
-    "message": "kliknij +, żeby dodać kanał. alt+1 do alt+9 przeskakują między kartami"
-  },
-  "mc_tour_settings_t": {
-    "message": "ustawienia"
-  },
-  "mc_tour_settings_d": {
-    "message": "przycisk ⚙︎. pod ? jest pomoc, sprawdzanie logowania i ta wycieczka jeszcze raz"
-  },
   "mc_tour_hide_t": {
     "message": "ukryj i pokaż czat"
   },
   "mc_tour_hide_d": {
     "message": "przycisk ukrywania lub \\ chowa czat. cienki biały pasek na brzegu go przywraca"
-  },
-  "mc_tour_switches_t": {
-    "message": "te są na początku wyłączone. kliknij, żeby włączyć"
   },
   "mc_tour_look_t": {
     "message": "twój wygląd. kliknij, by wypróbować"

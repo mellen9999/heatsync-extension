@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.231] — 2026-12-26
+
+### changed
+- **youtube previews are the desktop app's size**: a 320×180 still with a small centred play square, shrinking to fit a narrow chat.
+- **the new-tab + is white and sits in the middle of its button.**
+
+### fixed
+- **a painted name keeps animating** after a few hundred other painted names have shown.
+- **every copy of a saved emote says saved**, not only the one in the row it was saved from.
+
 ## [1.7.230] — 2026-12-26
 
 ### changed

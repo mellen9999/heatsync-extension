@@ -114,6 +114,9 @@ export async function startChromiumRig(platform: Platform, opts: { cpu?: number 
     await ctx.route((u: URL) => u.hostname === 'heatsync.org' && u.pathname === '/api/emotes/cdn', (r: any) =>
       r.fulfill({ status: 200, contentType: 'image/png', body: PNG }),
     )
+    // note: routes switch the browser's HTTP cache off, so every new <img> of a url refetches it and replaces the entry a warm
+    // held. A picture the chat rows keep drawing (Kappa, unless HS_LAT_NO_KAPPA_ROWS=1) therefore measures cold on its first
+    // Tab here, where a real browser serves it from memory/http cache. Pictures no row draws (Glob*, Fill*) measure the warm.
     const picture = async (r: any) => {
       if (down.has(r.request().url().match(/v2\/(\d+)\//)?.[1] || '')) return r.abort('failed')
       if (isCold(r.request().url())) await late(COLD_MS)

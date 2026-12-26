@@ -3761,6 +3761,7 @@ async function loadEmotes() {
     // click after page load opens the picker instantly (no parse on click).
     markPickerDirty()
     prebuildPickerIdle()
+    emoteWarmSchedule() // the pictures a first Tab lands on, at idle (emote-warm.js)
   } finally {
     _loadEmotesInFlight = false
     if (_loadEmotesRerun) {

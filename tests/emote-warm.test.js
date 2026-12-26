@@ -1,0 +1,258 @@
+/**
+ * The pictures a first Tab lands on are loaded before the Tab (emote-warm.js): what you use, your own, the global sets.
+ * At idle, once per set load, in small chunks, never while the page is hidden, never from a key. Real code, carved:
+ * emote-warm.js over the real rung ladders; stubs are the sets, an idle queue, a manual clock and Image.
+ */
+import { beforeEach, describe, expect, test } from 'bun:test'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { cwCatsOf } from '../src/lib/emote-cw.js'
+
+const SRC = join(import.meta.dir, '..', 'src')
+const ROOT = join(SRC, 'multichat')
+const WARM = readFileSync(join(ROOT, 'emote-warm.js'), 'utf8')
+const RUNGS = readFileSync(join(ROOT, 'emote-rungs.js'), 'utf8')
+
+let images
+let idle
+let timers
+let now
+let hidden
+let listeners
+let world
+let rig
+
+const e = (source, name, extra = {}) => ({
+  url:
+    source === 'twitch'
+      ? `https://static-cdn.jtvnw.net/emoticons/v2/${name}/default/dark/1.0`
+      : `https://cdn.${source}/e/${name}/1x.webp`,
+  source,
+  hash: name,
+  ...extra,
+})
+const set = (list) => new Map(list)
+const tick = (ms) => {
+  now += ms
+  for (const t of [...timers]) {
+    if (t.at <= now) {
+      timers.splice(timers.indexOf(t), 1)
+      t.fn()
+    }
+  }
+}
+/** the browser gets idle: the oldest asked idle callback runs */
+const idleRun = () => idle.shift()?.fn({ timeRemaining: () => 40 })
+/** everything the warm will do, idle slice after slice */
+const drain = () => {
+  for (let i = 0; i < 200 && (idle.length || timers.length); i++) {
+    if (idle.length) idleRun()
+    else tick(150)
+  }
+}
+
+beforeEach(() => {
+  images = []
+  idle = []
+  timers = []
+  now = 0
+  hidden = false
+  listeners = []
+  world = {
+    emoteCache: set([]),
+    yours: set([]),
+    room: set([]),
+    uses: new Map(),
+    blocked: new Set(),
+    hiddenFor: new Set(),
+    saveData: false,
+    rung: 1,
+  }
+  class FakeImage {
+    set src(v) {
+      images.push(v)
+    }
+    decode() {
+      return Promise.resolve()
+    }
+  }
+  rig = new Function(
+    'emoteCache',
+    'viewerPersonalEmotes',
+    'activeTabEmotePools',
+    'loadEmoteFrecency',
+    'hsEmoteHiddenForViewer',
+    'cwCatsOf',
+    'emoteIsBlocked',
+    'hsWantedRung',
+    'Image',
+    'document',
+    'window',
+    'navigator',
+    'setTimeout',
+    `${RUNGS}\nconst getChatResUrl = (u, v) => hsEmoteFileUrl(u, hsWantedRung(), v)\n${WARM}\nreturn { emoteWarmSchedule, emoteWarmFiles }`,
+  )(
+    world.emoteCache,
+    world.yours,
+    () => [world.room],
+    () => world.uses,
+    (em) => world.hiddenFor.has(em),
+    cwCatsOf,
+    (name) => world.blocked.has(name),
+    () => world.rung,
+    FakeImage,
+    {
+      get hidden() {
+        return hidden
+      },
+      addEventListener: (type, fn) => listeners.push({ type, fn }),
+    },
+    { requestIdleCallback: (fn) => idle.push({ fn }) },
+    {
+      get connection() {
+        return { saveData: world.saveData }
+      },
+    },
+    (fn, ms) => {
+      const t = { fn, at: now + ms }
+      timers.push(t)
+      return t
+    },
+  )
+})
+
+describe('the pictures load at idle, in order, in small chunks', () => {
+  test('nothing starts when the sets load; the first slice at idle, the rest a moment apart', () => {
+    for (let i = 0; i < 25; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    rig.emoteWarmSchedule()
+    expect(images).toHaveLength(0)
+    expect(idle).toHaveLength(1)
+    idleRun()
+    expect(images).toHaveLength(10)
+    tick(149)
+    expect(idle).toHaveLength(0)
+    tick(1)
+    idleRun()
+    expect(images).toHaveLength(20)
+    tick(150)
+    idleRun()
+    expect(images).toHaveLength(25)
+    expect(idle).toHaveLength(0)
+    expect(timers).toHaveLength(0)
+  })
+
+  test('the order: names you use, then yours, then twitch, 7tv, bttv, ffz', () => {
+    world.emoteCache.set('F', e('ffz', 'f1'))
+    world.emoteCache.set('B', e('bttv', 'b1'))
+    world.emoteCache.set('S', e('7tv', 's1'))
+    world.emoteCache.set('K', e('twitch', 'k1'))
+    world.yours.set('Mine', e('7tv', 'mine'))
+    world.room.set('Pog', e('7tv', 'pog'))
+    world.uses.set('Pog', 5) // a room emote you send
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images.map((u) => u.match(/pog|mine|k1|s1|b1|f1/)?.[0])).toEqual(['pog', 'mine', 'k1', 's1', 'b1', 'f1'])
+  })
+
+  test("the file is the one the Tab step draws: the screen's rung, 7tv as webp, twitch at 1.0", () => {
+    world.emoteCache.set(
+      'K',
+      e('twitch', 'k1', { url: 'https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/3.0' }),
+    )
+    world.emoteCache.set('S', { url: 'https://cdn.7tv.app/emote/01ABC/4x.avif', source: '7tv' })
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images).toEqual([
+      'https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/1.0',
+      'https://cdn.7tv.app/emote/01ABC/1x.webp',
+    ])
+  })
+
+  test('a blocked, hidden, flagged or non-https emote is never fetched', () => {
+    const hid = e('7tv', 'hid')
+    world.hiddenFor.add(hid)
+    world.emoteCache.set('Blocked', e('7tv', 'blocked'))
+    world.blocked.add('Blocked')
+    world.emoteCache.set('Hid', hid)
+    world.emoteCache.set('Flag', e('7tv', 'flag', { cwCats: ['sexual'] }))
+    world.emoteCache.set('Plain', { url: 'http://cdn.example/x.webp', source: '7tv' })
+    world.emoteCache.set('NoUrl', { source: '7tv' })
+    world.emoteCache.set('Ok', e('7tv', 'ok'))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images).toEqual(['https://cdn.7tv/e/ok/1x.webp'])
+  })
+
+  test('bounded: 600 files at most, however big the sets', () => {
+    for (let i = 0; i < 900; i++) world.emoteCache.set(`G${i}`, e('twitch', `g${i}`))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images).toHaveLength(600)
+  })
+})
+
+describe('once per set load', () => {
+  test('the same sets again is nothing; a changed set loads only what is new', () => {
+    world.emoteCache.set('A', e('twitch', 'a'))
+    rig.emoteWarmSchedule()
+    rig.emoteWarmSchedule()
+    expect(idle).toHaveLength(1)
+    drain()
+    expect(images).toHaveLength(1)
+    rig.emoteWarmSchedule() // nothing changed
+    expect(idle).toHaveLength(0)
+    world.emoteCache.set('B', e('twitch', 'b'))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images.map((u) => u.split('/').slice(-4)[0])).toEqual(['a', 'b'])
+  })
+
+  test('a page in the background loads nothing until it is shown, then goes on', () => {
+    for (let i = 0; i < 5; i++) world.emoteCache.set(`G${i}`, e('twitch', `g${i}`))
+    hidden = true
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images).toHaveLength(0)
+    expect(listeners.map((l) => l.type)).toEqual(['visibilitychange'])
+    hidden = false
+    listeners[0].fn()
+    drain()
+    expect(images).toHaveLength(5)
+  })
+
+  test('data saver on: nothing is fetched that was not asked for', () => {
+    world.emoteCache.set('A', e('twitch', 'a'))
+    world.saveData = true
+    rig.emoteWarmSchedule()
+    expect(idle).toHaveLength(0)
+    drain()
+    expect(images).toHaveLength(0)
+  })
+})
+
+describe('never from a key', () => {
+  const input = readFileSync(join(ROOT, 'input.js'), 'utf8')
+  test('input.js never names the warm: no key, no Tab, no input event reaches it', () => {
+    expect(input).not.toMatch(/emoteWarm/)
+  })
+
+  test('only the two places that load the sets ask for it', () => {
+    const callers = []
+    const walk = (dir) => {
+      for (const d of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, d.name)
+        if (d.isDirectory()) walk(p)
+        else if (d.name.endsWith('.js') && /emoteWarmSchedule\(/.test(readFileSync(p, 'utf8')))
+          callers.push(p.slice(SRC.length + 1))
+      }
+    }
+    walk(SRC)
+    expect(callers.sort()).toEqual(['multichat/emote-warm.js', 'multichat/emotes.js', 'multichat/main-storage.js'])
+  })
+
+  test('the per-key hook of the box (catalogWarm) never reaches it either', () => {
+    const CATALOG = readFileSync(join(ROOT, 'catalog-search.js'), 'utf8')
+    expect(CATALOG).not.toMatch(/emoteWarm/)
+    expect(WARM).not.toMatch(/addEventListener\('(key|input|beforeinput)/)
+  })
+})

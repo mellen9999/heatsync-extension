@@ -1070,6 +1070,7 @@ const MULTICHAT_MODULES = [
   'season-variants.js',
   'emote-law-offer.js',
   'catalog-search.js',
+  'emote-warm.js',
   'emotes.js',
   'emote-rename.js',
   'your-emotes.js',

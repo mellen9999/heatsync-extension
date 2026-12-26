@@ -3897,6 +3897,8 @@ function handleInputKeydownInner(e, input) {
         // synchronously, so the first tooltip already reads "searching 7tv…".
         fetchRemoteEmoteMatches(word)
         showCycleTooltip()
+        // the next steps' pictures start loading once this one is drawn (the cycle asked for them from its second press)
+        setTimeout(catalogPreloadAhead, 0)
       }
     }
     return

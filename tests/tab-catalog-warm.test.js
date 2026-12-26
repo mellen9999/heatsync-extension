@@ -241,3 +241,31 @@ describe('typing costs nothing per key', () => {
     expect(CATALOG).not.toMatch(/function tabWarmLocal/)
   })
 })
+
+describe('the first Tab never waits for the search', () => {
+  const input = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
+  const from = input.indexOf('// First Tab - find matches.')
+  const branch = input.slice(from, input.indexOf('\n  // Any other key resets autocomplete cycling', from))
+
+  test('the local match is put in before the catalog is asked, and nothing in the branch awaits', () => {
+    expect(from).toBeGreaterThan(-1)
+    expect(branch).not.toMatch(/\bawait\b|\.then\(/)
+    const put = branch.indexOf('insertCompletionKeepOpen(matches[0])')
+    const ask = branch.indexOf('fetchRemoteEmoteMatches(word)')
+    expect(put).toBeGreaterThan(-1)
+    expect(ask).toBeGreaterThan(put)
+  })
+
+  test('the ask starts with no hold of its own: its first await comes after the request is out', () => {
+    const fn = input.slice(input.indexOf('async function fetchRemoteEmoteMatches'))
+    const body = fn.slice(0, fn.indexOf('\n}\n'))
+    // everything before the first await is synchronous set-up: the three reads are started, never waited on first
+    const sync = body.slice(0, body.indexOf('await '))
+    expect(sync).toMatch(/askAll\(search, \{ page \}\)/)
+    expect(sync).not.toMatch(/setTimeout|requestAnimationFrame|requestIdleCallback/)
+  })
+
+  test("the next steps' pictures start after the press, not on a key", () => {
+    expect(branch).toMatch(/setTimeout\(catalogPreloadAhead, 0\)/)
+  })
+})

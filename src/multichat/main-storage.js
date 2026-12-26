@@ -669,6 +669,7 @@ function listenForSettingsChanges() {
       // Inventory just changed emoteCache contents — picker is stale.
       markPickerDirty()
       prebuildPickerIdle()
+      if (typeof emoteWarmSchedule === 'function') emoteWarmSchedule() // yours, at idle (emote-warm.js)
       // Background probe: for owned 7TV emotes whose zeroWidth ended up FALSE
       // (DB row predates the column AND no loaded channel set carries the flag
       // — e.g. an emote added via picker search without subscribing to a

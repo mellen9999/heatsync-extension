@@ -31,7 +31,15 @@ import {
   renderSpecOf,
 } from '../src/lib/paint-spec.js'
 import { escapeHtml } from '../src/lib/utils.js'
-import { _applyHsGlyphMasksForTests, setHsPaintEntry } from '../src/multichat/paints.js'
+import {
+  _applyHsGlyphMasksForTests,
+  _hsVisiblePaintedForTests,
+  getHsPaintClass,
+  remountAllHsFillLayers,
+  repairHsFillLayers,
+  setHsPaintEntry,
+  unmountAllHsFillLayers,
+} from '../src/multichat/paints.js'
 
 // ── a duck-typed DOM, just enough for glyph-mask.js + fill-layers.js ────────
 // Both are dependency-free leaves synced verbatim from the site (they only
@@ -40,6 +48,8 @@ import { _applyHsGlyphMasksForTests, setHsPaintEntry } from '../src/multichat/pa
 // small surface paints.test.js's fakeAnchor already covers for the simpler
 // (non-composited) paths.
 function matchesClause(el, clause) {
+  const attr = clause.trim().match(/^\[class\*="([^"]+)"\]$/)
+  if (attr) return [...el.classList].some((c) => c.includes(attr[1]))
   const m = clause.trim().match(/^([a-zA-Z]*)((?:\.[\w-]+)*)$/)
   if (!m) return false
   const [, tag, classes] = m
@@ -126,6 +136,10 @@ function makeFakeElement(tag) {
     querySelector(sel) {
       return el.querySelectorAll(sel)[0] || null
     },
+    closest(sel) {
+      for (let n = el; n; n = n.parentElement) if (matchesClause(n, sel)) return n
+      return null
+    },
   }
   return el
 }
@@ -150,9 +164,17 @@ function makeFakeCanvas() {
 }
 
 function makeFakeDocument() {
+  // Every element ever made, so the document can answer the two whole-page
+  // questions the runtime asks: a class lookup (glyph-mask's eviction takes the
+  // gate off every name wearing a mask) and a selector walk (the remount).
+  const made = []
   const doc = {
+    documentElement: { dataset: {} },
+    getElementsByClassName: (c) => made.filter((e) => e.classList?.contains?.(c)),
+    querySelectorAll: (sel) => made.filter((e) => e.classList && sel.split(',').some((cl) => matchesClause(e, cl))),
     createElement(tag) {
       const el = tag === 'canvas' ? makeFakeCanvas() : makeFakeElement(tag)
+      made.push(el)
       if (tag === 'style') {
         el.sheet = {
           rules: [],
@@ -318,5 +340,98 @@ describe('the fill block reaches a real name (extension runtime)', () => {
     expect(box.classList.contains(MASKED_CLASS)).toBe(false)
     expect(box.querySelector(`i.${FILL_LAYER_CLASS}`)).toBeNull()
     expect(box.textContent).toBe('devown')
+  })
+})
+
+// ── a name that loses its fill is put back ──────────────────────────────────
+//
+// An evicted mask (lib/glyph-mask.js caps whole-name masks at 256) takes the
+// `hs-masked` gate off every name still wearing it, which drops that name to the
+// compiler's clip-text rest frame — a name that no longer moves. Nothing mounted
+// it again: a name is adopted once, and the font-landing remount only visited
+// names still carrying the gate. Seen as "the name paint just stopped
+// animating", on a chat busy enough to mount a few hundred other painted names.
+describe('a painted name that loses its fill is mounted again', () => {
+  const CAP = 256 // glyph-mask.js TEXT_CACHE_MAX
+
+  /** A painted name: host wearing the real compiled class, with its name box. */
+  function paintedName(text, cls) {
+    const host = document.createElement('span')
+    host.className = cls
+    host.isConnected = true
+    const box = document.createElement('span')
+    box.className = NAME_BOX_CLASS
+    box.textContent = text
+    host.appendChild(box)
+    return { host, box }
+  }
+
+  const flushFrames = () => {
+    for (const fn of frames.splice(0)) fn()
+  }
+  const frames = []
+  beforeEach(() => {
+    frames.length = 0
+    globalThis.requestAnimationFrame = (fn) => frames.push(fn)
+  })
+  afterEach(() => {
+    delete globalThis.requestAnimationFrame
+    _hsVisiblePaintedForTests().clear()
+  })
+
+  function setup() {
+    setHsPaintEntry('fill-uid', FILL_SPEC)
+    const cls = getHsPaintClass('fill-uid')
+    expect(cls).toBeTruthy()
+    return { cls, plan: compositedFillPlan(FILL_SPEC) }
+  }
+
+  test('later mounts push its mask out of the cache; the next frame mounts it again', () => {
+    const { cls, plan } = setup()
+    const ennortix = paintedName('ennortix', cls)
+    _hsVisiblePaintedForTests().add(ennortix.host)
+    _applyHsGlyphMasksForTests(ennortix.host, plan)
+    expect(ennortix.box.classList.contains(MASKED_CLASS)).toBe(true)
+    flushFrames()
+
+    // a busy chat: more distinct painted names than the mask cache holds
+    for (let i = 0; i < CAP + 20; i++) _applyHsGlyphMasksForTests(paintedName(`chatter${i}`, cls).host, plan)
+    // the mechanism, stated: the eviction took the gate and the fill with it
+    expect(ennortix.box.classList.contains(MASKED_CLASS)).toBe(false)
+
+    flushFrames()
+    expect(ennortix.box.classList.contains(MASKED_CLASS)).toBe(true)
+    expect(ennortix.box.querySelector(`i.${FILL_LAYER_CLASS}`)).not.toBeNull()
+  })
+
+  test('paint motion off mounts nothing, whatever asks', () => {
+    const { cls, plan } = setup()
+    const a = paintedName('ennortix', cls)
+    _hsVisiblePaintedForTests().add(a.host)
+    document.documentElement.dataset.hsPaintAnim = 'never'
+    _applyHsGlyphMasksForTests(a.host, plan)
+    repairHsFillLayers()
+    remountAllHsFillLayers()
+    expect(a.box.classList.contains(MASKED_CLASS)).toBe(false)
+    expect(a.box.querySelector(`i.${FILL_LAYER_CLASS}`)).toBeNull()
+  })
+
+  test('paint motion off then on remounts every painted name, not only ones still gated', () => {
+    const { cls, plan } = setup()
+    const a = paintedName('ennortix', cls)
+    const b = paintedName('devown', cls)
+    for (const n of [a, b]) _applyHsGlyphMasksForTests(n.host, plan)
+    flushFrames()
+
+    document.documentElement.dataset.hsPaintAnim = 'never'
+    unmountAllHsFillLayers()
+    expect(a.box.classList.contains(MASKED_CLASS)).toBe(false)
+
+    document.documentElement.dataset.hsPaintAnim = 'always'
+    remountAllHsFillLayers()
+    for (const n of [a, b]) {
+      expect(n.box.classList.contains(MASKED_CLASS)).toBe(true)
+      expect(n.box.querySelector(`i.${FILL_LAYER_CLASS}`)).not.toBeNull()
+    }
   })
 })

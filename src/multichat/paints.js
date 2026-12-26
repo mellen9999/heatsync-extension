@@ -1088,6 +1088,9 @@ function hsPlanFor(el) {
  * rest frame, never a half-masked name. */
 function applyHsGlyphMasks(el, plan) {
   if (!plan || typeof supported !== 'function' || !supported()) return
+  // Paint motion off: unmountAllHsFillLayers dropped every mounted fill because
+  // nothing moves, and a mount here would put them straight back.
+  if (hsPaintAnimOff()) return
   // The legacy per-glyph sweep and the `fill` block are two different
   // populations (see HS_LEGACY_FILL_PLAN) — only the latter needs the full
   // canCompositeHsFills gate (mask-image AND the layer-sizing geometry).
@@ -1108,6 +1111,55 @@ function applyHsGlyphMasks(el, plan) {
   // The fill layers' animations start HERE, not with the row — anchor the host
   // so the name, its glyphs and these fills run on one clock (as the site does).
   anchorSoon(el)
+  // This mount may have pushed another name's mask out of the cache (below).
+  scheduleHsFillRepair()
+}
+
+/** Paint motion is switched off (settings: animatePaints = never). */
+function hsPaintAnimOff() {
+  return typeof document !== 'undefined' && document.documentElement?.dataset?.hsPaintAnim === 'never'
+}
+
+// ── a name that lost its fill is put back ───────────────────────────────────
+//
+// The masks are an LRU (lib/glyph-mask.js: 256 whole names, 512 glyphs), and an
+// evicted mask takes the `hs-masked` gate off every name still wearing it — by
+// design, a layer with no letterform to cut it would be a solid block. The name
+// falls back to the compiler's clip-text rest frame, which does not move. On a
+// busy chat that is a name on screen going still after a few hundred other
+// painted names have mounted, and nothing mounted it again: a name is adopted
+// once, and the font-landing remount only visited names that STILL carried the
+// gate, which is exactly what an eviction (or clearAll) had just taken off.
+//
+// So the gate is re-checked wherever it can have been lost: after any mount
+// (the cache only changes then), and when names come into view (one that lost
+// its mask while off screen). Only visible names — an offscreen one is
+// repaired the frame it scrolls in, and costs nothing until then.
+let hsFillRepairScheduled = false
+let hsFillRepairing = false
+
+function repairHsFillLayers() {
+  hsFillRepairing = true
+  try {
+    for (const el of hsVisiblePainted) {
+      if (!el.isConnected) continue
+      const plan = hsPlanFor(el)
+      if (plan) applyHsGlyphMasks(el, plan)
+    }
+  } finally {
+    hsFillRepairing = false
+  }
+}
+
+/** One repair pass per frame. A repair's own mounts never schedule another —
+ * more visible names than the cache holds would otherwise re-mount every frame. */
+function scheduleHsFillRepair() {
+  if (hsFillRepairScheduled || hsFillRepairing || typeof requestAnimationFrame !== 'function') return
+  hsFillRepairScheduled = true
+  requestAnimationFrame(() => {
+    hsFillRepairScheduled = false
+    repairHsFillLayers()
+  })
 }
 
 /** Test seam — the real call sites (discoverHsPaintedNames, applyHsPaintToElement)
@@ -1131,19 +1183,20 @@ function unmountAllHsFillLayers() {
   }
 }
 
-/** Unmount + remount every currently-masked fill, against whatever plan its
+/** Unmount + remount the fill of every painted name, against whatever plan its
  * host still carries. Used when webfonts land — every mask was drawn against
  * the wrong face — and when paint-anim flips back to 'always' after
- * unmountAllHsFillLayers dropped them. */
+ * unmountAllHsFillLayers dropped them. Walks the painted names, not the masked
+ * boxes: both of those moments are exactly when no box carries the gate. */
 function remountAllHsFillLayers() {
   hsGlyphBox = null
-  const boxes = new Set()
-  for (const el of document.querySelectorAll(`.${NAME_BOX_CLASS}.${MASKED_CLASS}`)) boxes.add(el)
-  for (const box of boxes) {
+  if (hsPaintAnimOff()) return
+  for (const host of document.querySelectorAll('[class*="hsp-"]')) {
+    const plan = hsPlanFor(host)
+    const box = plan && host.querySelector(`.${NAME_BOX_CLASS}`)
+    if (!box) continue
     unmountFillLayers(box, MASKED_CLASS)
-    const host = box.parentElement
-    const plan = host && hsPlanFor(host)
-    if (plan) applyHsGlyphMasks(host, plan)
+    applyHsGlyphMasks(host, plan)
   }
 }
 
@@ -1349,6 +1402,7 @@ function ensureHsVisibilityObserver() {
       for (const el of resume) hsVisiblePainted.add(el)
       for (const el of pause) hsVisiblePainted.delete(el)
       scheduleHsCrowdDial()
+      if (resume.length) scheduleHsFillRepair()
       regateInPhase(
         { pause, resume },
         {
@@ -1628,6 +1682,7 @@ export {
   queuePlusTenureLookup,
   reinjectHsPaintSheet,
   remountAllHsFillLayers,
+  repairHsFillLayers,
   scheduleHsPaintSweep,
   setHsColorEntry,
   setHsPaintEntry,

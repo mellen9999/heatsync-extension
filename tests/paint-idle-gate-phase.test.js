@@ -42,7 +42,7 @@ function sliceObserverFactory() {
   return SRC.slice(start, i + 1)
 }
 
-function makeGate(regateInPhase) {
+function makeGate(regateInPhase, scheduleHsFillRepair = () => {}) {
   const instances = []
   class FakeIntersectionObserver {
     constructor(cb, opts) {
@@ -62,11 +62,12 @@ function makeGate(regateInPhase) {
     'regateInPhase',
     'hsVisiblePainted',
     'scheduleHsCrowdDial',
+    'scheduleHsFillRepair',
     `let hsVisibilityObserver = null
      ${sliceObserverFactory()}
      return ensureHsVisibilityObserver()`,
   )
-  const observer = factory(FakeIntersectionObserver, regateInPhase, new Set(), () => {})
+  const observer = factory(FakeIntersectionObserver, regateInPhase, new Set(), () => {}, scheduleHsFillRepair)
   return { observer, instances }
 }
 
@@ -120,6 +121,20 @@ describe('the viewport gate goes through regateInPhase', () => {
     seen.onResume(on)
     expect(off.classList.contains('hs-mc-idle')).toBe(true)
     expect(on.classList.contains('hs-mc-idle')).toBe(false)
+  })
+
+  test('names coming into view are checked for a lost fill; names leaving are not', () => {
+    // A mask evicted while a name was off screen takes its fill with it (see
+    // paint-fill-layers-mount.test.js); this is what puts it back on the way in.
+    let repairs = 0
+    const { instances } = makeGate(
+      () => {},
+      () => repairs++,
+    )
+    instances[0].cb([{ target: fakeEl(), isIntersecting: false }])
+    expect(repairs).toBe(0)
+    instances[0].cb([{ target: fakeEl(), isIntersecting: true }])
+    expect(repairs).toBe(1)
   })
 
   test('a screenful of runway either side, so a scroll never uncovers a frozen name', () => {

@@ -74,6 +74,7 @@ function feedGate(entries) {
     'regateInPhase',
     'hsVisiblePainted',
     'scheduleHsCrowdDial',
+    'scheduleHsFillRepair',
     `let hsVisibilityObserver = null
      ${sliceObserverFactory()}
      return ensureHsVisibilityObserver()`,
@@ -85,6 +86,7 @@ function feedGate(entries) {
     () => {
       dialled = true
     },
+    () => {},
   )
   cb(entries)
   return dialled

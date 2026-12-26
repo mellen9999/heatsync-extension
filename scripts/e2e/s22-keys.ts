@@ -28,6 +28,7 @@
  */
 import { errorDetail, HOST_DIALOG_OPEN } from './click-box'
 import { bad, badAs, clearHostDialogOn, extStorage, info, launch, liveChannels, liveKickCalmer, liveYtVideo, ok, panel, ringSince, scenario, setUiSetting, sleep, tailFollows, saveChannels, shot, waitPanel, watchErrors } from './lib'
+import { heard, type Press, recordPlayer, stirred, stopPlayer } from './s22-leak'
 
 const SETTLE_MS = 12_000
 const KEYS = ['k', 'f', 't', 'm', ' ', 'j', 'l', 'c', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -106,10 +107,10 @@ const tailGap = (p: any): Promise<number> =>
 /** the composer must take a click. on the hosted runner kick's page stalls past 5s; a panel that cannot be clicked still fails */
 const COMPOSER_CLICK_MS = 30_000
 
-async function clearComposer(p: any) {
+async function clearComposer(p: any, key = (k: string) => p.keyboard.press(k)) {
   await p.click('#hs-mc-input', { timeout: COMPOSER_CLICK_MS })
-  await p.keyboard.press('Control+A')
-  await p.keyboard.press('Backspace')
+  await key('Control+A')
+  await key('Backspace')
   await sleep(200)
 }
 
@@ -613,55 +614,78 @@ async function site(env: any, name: string, url: string, popout: string, saved: 
   const normal = () => p.evaluate(() => document.getElementById('hs-mc-input')?.classList.contains('hs-vi-normal') || false)
   // the keys that edit, switch tabs and leave: the player is judged on these alone. Starts from the
   // composer in insert mode (a second round finds it in normal mode and goes back first)
+  // every key of this part, stamped on the page's clock, for the player to be judged against
+  let presses: Press[] = []
+  const stamp = () => p.evaluate(() => performance.now())
+  const key = async (k: string) => {
+    const from = await stamp()
+    await p.keyboard.press(k)
+    presses.push([from, await stamp(), k])
+  }
   const viKeys = async (fails: string[]) => {
     await p.click('#hs-mc-input', { timeout: COMPOSER_CLICK_MS })
-    if (await normal()) await p.keyboard.press('i')
-    await clearComposer(p)
-    await p.keyboard.type('hello', { delay: 30 })
-    await p.keyboard.press('Escape')
+    if (await normal()) await key('i')
+    await clearComposer(p, key)
+    for (const c of 'hello') await key(c)
+    await key('Escape')
     await sleep(300)
     if (!(await normal())) fails.push('Escape did not enter normal mode')
-    await p.keyboard.press('0')
-    await p.keyboard.press('x')
+    await key('0')
+    await key('x')
     await sleep(300)
     if ((await composerText(p)) !== 'ello') fails.push(`0 x left "${await composerText(p)}", wanted "ello"`)
-    await p.keyboard.press('i')
+    await key('i')
     await sleep(300)
     if (await normal()) fails.push('i did not go back to insert mode')
-    await p.keyboard.press('Escape')
+    await key('Escape')
     const at = await active(p)
     const ai = ids.indexOf(at || '')
-    await p.keyboard.press('Space')
-    await p.keyboard.press(']')
+    await key('Space')
+    await key(']')
     await sleep(800)
     if ((await active(p)) !== ids[(ai + 1) % ids.length]) fails.push(`<Space> ] landed on ${await active(p)}`)
-    await p.keyboard.press('Space')
-    await p.keyboard.press('[')
+    await key('Space')
+    await key('[')
     await sleep(800)
     if ((await active(p)) !== at) fails.push('<Space> [ did not come back')
-    await p.keyboard.press('i')
-    await clearComposer(p)
-    await p.keyboard.press('Escape')
+    await key('i')
+    await clearComposer(p, key)
+    await key('Escape')
     await sleep(300)
   }
   const startTab = await active(p)
   const v0 = await snap(p)
   await setUiSetting(env, 'viMode', true)
   await sleep(2500)
+  await p.evaluate(recordPlayer)
+  presses = []
+  const before = await snap(p)
   await viKeys(viFails)
-  let vd = diff(v0, await snap(p), rate)
-  // the window above runs ~15s: a live player that rebuffers or catches up to the edge in it reads as
-  // a seek (nightly 12-19, 12-20: "seek 6.3s" on twitch, 13.3s on kick, a rerun each time). Same rule
-  // as the keys above: a key the host really hears is heard every time, so a window that only
-  // moved the play state or the clock is asked once more, short, from a playing player
-  if (vd.length && vd.every((x) => x === 'paused' || x.startsWith('seek'))) {
+  const rec = await p.evaluate(stopPlayer)
+  const after = await snap(p)
+  // the clock is judged key by key (s22-leak.ts); everything else (paused, muted, theatre..) as a whole
+  let vd = diff(v0, after, rate).filter((x) => !x.startsWith('seek'))
+  if (vd.length && vd.every((x) => x === 'paused')) {
     await playing(p)
     const v1 = await snap(p)
     await viKeys([])
-    const vd2 = diff(v1, await snap(p), rate)
-    if (!vd2.length) info(`${name}: the player moved by itself while the vi keys ran (${vd.join('/')}), and held still when they ran again: not the keys`)
+    const vd2 = diff(v1, await snap(p), rate).filter((x) => !x.startsWith('seek'))
+    if (!vd2.length) info(`${name}: the player paused by itself while the vi keys ran, and held still when they ran again: not the keys`)
     vd = vd2
   }
+  let clock = rec ? heard(rec, presses) : []
+  if (clock.length) {
+    // the same length with no keys: a player that moves then too moved by itself
+    await p.evaluate(recordPlayer)
+    await sleep(after.w - before.w)
+    const idle = await p.evaluate(stopPlayer)
+    const own = idle ? stirred(idle) : []
+    if (own.length) {
+      info(`${name}: the player's own live catch-up, not the keys: with no key pressed it did ${own.join(', ')} (with them: ${clock.join(', ')})`)
+      clock = []
+    }
+  }
+  vd.push(...clock)
   if (vd.length) viFails.push(`the player heard the vi keys: ${vd.join('/')}`)
   // the settings pane: j k G gg move the row, only with vi on
   await p.click('#hs-mc-tabbar [data-tab="settings"]', { timeout: 5000 })

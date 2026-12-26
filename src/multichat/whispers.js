@@ -181,9 +181,9 @@ let whisperLogins = null // { twitch, heatsync }: the ids of what memory holds (
 let whisperLoadRun = 0
 const whisperKeyFor = (platform, id) => `hs_whispers_v3:${platform}:${id}`
 
-// The one list older builds kept names no side of its own. It goes once, to the first twitch login that reads it:
-// hs_whispers_claimed says whose it became, and the old keys stay as they were. Only its twitch rows: a heatsync
-// account's dms are the server's to send again.
+// The one list older builds kept names no side of its own. It goes once, to the first twitch login that reads it,
+// and the old keys are removed once its rows are written. Only its twitch rows: a heatsync account's dms are the
+// server's to send again.
 function whisperOldLists(stored) {
   const v2 = stored.hs_whispers_v2
   const v1 = { timeline: [], users: {} }
@@ -210,12 +210,18 @@ function whisperOldLists(stored) {
   }))
 }
 
+// twitch's own page keeps the viewer's id; on kick and youtube nothing does, so the background asks twitch
+async function whisperTwitchId() {
+  try {
+    const id = JSON.parse(localStorage.getItem('twilight-user'))?.id
+    if (id) return String(id)
+  } catch (_) {}
+  return (await safeSendMessage({ type: 'twitch_viewer_id' }))?.id || ''
+}
+
 async function whisperViewer() {
-  const [tw, who] = await Promise.all([
-    safeSendMessage({ type: 'twitch_viewer_id' }),
-    chrome.storage.local.get(['user_info']),
-  ])
-  return { twitch: tw?.id || '', heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
+  const [twitch, who] = await Promise.all([whisperTwitchId(), chrome.storage.local.get(['user_info'])])
+  return { twitch, heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
 }
 
 let _whisperSaveTimer = null
@@ -224,8 +230,9 @@ function whisperSaveDebounced() {
   _whisperSaveTimer = cleanup.setTimeout(saveWhispers, 500)
 }
 
-function saveWhispers() {
-  if (!whisperLogins) return // whose list this is is not known yet: the read writes what arrived before it
+/** true once written */
+async function saveWhispers() {
+  if (!whisperLogins) return false // whose list this is is not known yet: the read writes what arrived before it
   try {
     trimWhisperTimeline()
     const out = {}
@@ -237,9 +244,11 @@ function saveWhispers() {
         lastKey: whisperUsers.get(lastWhisperKey)?.platform === platform ? lastWhisperKey : null,
       }
     }
-    chrome.storage.local.set(out).catch((e) => warn('whispers save failed:', e?.message))
+    await chrome.storage.local.set(out)
+    return true
   } catch (e) {
     warn('whispers save failed:', e?.message)
+    return false
   }
 }
 
@@ -253,8 +262,7 @@ function loadWhispers() {
       const stored = keys.length ? await chrome.storage.local.get(keys) : {}
       let old = []
       if (me.twitch) {
-        const was = await chrome.storage.local.get(['hs_whispers_claimed', 'hs_whispers_v2', 'hs_whispers'])
-        if (!was.hs_whispers_claimed) old = whisperOldLists(was)
+        old = whisperOldLists(await chrome.storage.local.get(['hs_whispers_v2', 'hs_whispers']))
       }
       if (run !== whisperLoadRun) return // the login changed again while this read
       const heldBeforeRead = whisperTimeline.length
@@ -269,10 +277,9 @@ function loadWhispers() {
         if (data?.lastKey) lastWhisperKey = data.lastKey
       }
       whisperTimeline.sort((a, b) => a.time - b.time)
-      // the claim and the rows it brought are written now, together with anything that landed before the read
+      // the old keys go only after their rows are written under this login
       if (old.length) {
-        saveWhispers()
-        await chrome.storage.local.set({ hs_whispers_claimed: me.twitch })
+        if (await saveWhispers()) await chrome.storage.local.remove(['hs_whispers_v2', 'hs_whispers'])
       } else if (heldBeforeRead) whisperSaveDebounced()
 
       // Re-derive latestAt from any unread on disk so red-dot survives boot.

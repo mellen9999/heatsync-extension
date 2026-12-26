@@ -7,7 +7,7 @@
  * (e2e s16, the kick round). The real writer and the real echo test, on a fake storage.
  */
 import { describe, expect, test } from 'bun:test'
-import { mcMergeLegs } from '../src/multichat/seed-legs.js'
+import { mcMergeLegs, mcWriteLegsOff } from '../src/multichat/seed-legs.js'
 import { mainSource } from './main-src.js'
 
 const SRC = mainSource()
@@ -37,6 +37,7 @@ function tab(initial = []) {
     config: { channels: initial.map((c) => ({ ...c })), enabled: true },
     STORAGE_KEY: 'cfg',
     mcMergeLegs,
+    mcWriteLegsOff,
     _channelLookup: null,
     reconcileLegs() {},
     updateSendStrip() {},

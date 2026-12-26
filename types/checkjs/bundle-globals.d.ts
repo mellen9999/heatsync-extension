@@ -506,6 +506,7 @@ declare const mayBeSimulcastLeg: typeof import('../../src/multichat/merged-tab.j
 declare const mcDroppedTwitch: typeof import('../../src/multichat/rejoin.js').mcDroppedTwitch
 declare const mcGuessedKickLeg: typeof import('../../src/multichat/seed-legs.js').mcGuessedKickLeg
 declare const mcHealEntries: typeof import('../../src/multichat/seed-legs.js').mcHealEntries
+declare const mcHealKey: typeof import('../../src/multichat/seed-legs.js').mcHealKey
 declare const mcKickLegVerdict: typeof import('../../src/multichat/seed-legs.js').mcKickLegVerdict
 declare const mcKickSaved: typeof import('../../src/multichat/rejoin.js').mcKickSaved
 declare const mcKickStillShown: typeof import('../../src/multichat/rejoin.js').mcKickStillShown
@@ -513,13 +514,14 @@ declare const mcLayoutBuild: typeof import('../../src/multichat/layout-link.js')
 declare const mcLayoutLink: typeof import('../../src/multichat/layout-link.js').mcLayoutLink
 declare const mcLayoutParse: typeof import('../../src/multichat/layout-link.js').mcLayoutParse
 declare const mcLayoutYtUrl: typeof import('../../src/multichat/layout-link.js').mcLayoutYtUrl
+declare const mcLegsOffAfterEdit: typeof import('../../src/multichat/seed-legs.js').mcLegsOffAfterEdit
 declare const mcMergeLegs: typeof import('../../src/multichat/seed-legs.js').mcMergeLegs
 declare const mcMessageHistory: typeof import('../../src/multichat/sent-history.js').mcMessageHistory
 declare const mcPruneGhostKick: typeof import('../../src/multichat/seed-legs.js').mcPruneGhostKick
 declare const mcSeedAdoptLegs: typeof import('../../src/multichat/seed-legs.js').mcSeedAdoptLegs
-declare const mcSeedProbeLeg: typeof import('../../src/multichat/seed-legs.js').mcSeedProbeLeg
 declare const mcSentHistoryReady: typeof import('../../src/multichat/sent-history.js').mcSentHistoryReady
 declare const mcTwitchStillShown: typeof import('../../src/multichat/rejoin.js').mcTwitchStillShown
+declare const mcWriteLegsOff: typeof import('../../src/multichat/seed-legs.js').mcWriteLegsOff
 declare const mergeEmoteRefs: typeof import('../../src/lib/emote-refs.js').mergeEmoteRefs
 declare const mergeFilterRules: typeof import('../../src/multichat/filter-rules-legacy.js').mergeFilterRules
 declare const mergeModLogs: typeof import('../../src/multichat/mod-log.js').mergeModLogs

@@ -6,9 +6,9 @@
 // STORAGE
 // ============================================
 
-// First-run seed, second half: adopt the same-name other leg when heatsync
-// confirms the channel exists (never on a guess). Fire-and-forget; a failed
-// probe leaves the entry single-leg.
+// Seed and heal: adopt the other legs heatsync names for the channel (a twitch or kick one when it exists, a
+// youtube one when /api/live/info names it), never on a guess and never a leg the viewer cleared (seed-legs.js).
+// Fire-and-forget; a failed probe leaves the entry as it is.
 const _healAttempted = new Set()
 const _ghostChecked = new Set()
 async function _infoFetch(path) {
@@ -39,6 +39,13 @@ async function _adoptSeedLegs(entry) {
       joinExtraChannel('twitch', entry.twitch)
     }
     if (added.includes('kick') && isEnabled('chat-kick')) kickChat?.join(entry.kick)
+    if (added.includes('youtube') && isEnabled('chat-youtube')) {
+      youtubeLinks.set(entry.id, { url: entry.youtube, videoId: '', channelName: '' })
+      ytSubscribedUrls.set(entry.id, entry.youtube)
+      ytChanLastSeen.set(entry.id, Date.now())
+      ytSubscribe(entry.id, entry.youtube, entry.id)
+    }
+    updateTabBar()
   } catch (_) {}
 }
 
@@ -70,32 +77,33 @@ async function loadConfig() {
     if (config.channels.length !== _prePurge) needsSave = true
     if (needsSave) saveConfig()
     // First-run seed: no channels yet AND we're on a real Twitch/Kick channel
-    // page → add the current channel so the panel opens with working chat
-    // instead of a blank list. getCurrentChannel() returns null on home/
-    // directory/reserved pages, so this can never seed a garbage slug. YouTube
-    // is skipped (it needs a URL form, not a bare slug); the empty-state CTA
-    // covers that case.
+    // page, or a YouTube @handle page → add the current channel so the panel
+    // opens with working chat instead of a blank list. getCurrentChannel()
+    // returns null on home/directory/reserved pages, so this can never seed a
+    // garbage slug. A YouTube watch page names a video, not a channel: no seed.
     if (!config.channels.length) {
       try {
         const host = location.hostname
-        const onTwitch = host.includes('twitch.tv')
-        const onKick = host.includes('kick.com')
-        if (onTwitch || onKick) {
+        const plat = host.includes('twitch.tv')
+          ? 'twitch'
+          : host.includes('kick.com')
+            ? 'kick'
+            : host.includes('youtube.com')
+              ? 'yt'
+              : ''
+        if (plat) {
           const cur = getCurrentChannel()
-          if (cur) {
-            config.channels = [
-              onKick
-                ? { id: cur, twitch: '', kick: cur, youtube: '' }
-                : { id: cur, twitch: cur, kick: '', youtube: '' },
-            ]
+          if (cur && (plat !== 'yt' || parseYoutubeChannelType(location.pathname, location.search) === 'handle')) {
+            config.channels = [hsLiveChannelEntry(plat, cur)]
             saveConfig()
+            _healAttempted.add(mcHealKey(config.channels[0])) // asked here: the heal below does not ask again
             _adoptSeedLegs(config.channels[0])
           }
         }
       } catch (_) {}
     }
-    // Heal saved single-leg entries (the old seed left every existing user
-    // twitch-only or kick-only): same probe, once per session, 3 at a time.
+    // Heal saved entries missing a leg heatsync names (the old seed left every existing user
+    // twitch-only or kick-only): same probe, once per session per list, 3 at a time.
     void mcHealEntries(config.channels, _adoptSeedLegs, _healAttempted)
     void _pruneGhostKickLegs()
     // Subscribe per-channel YouTube links
@@ -169,6 +177,7 @@ let _saveConfigChain = Promise.resolve()
 
 function saveConfig() {
   _channelLookup = null
+  mcWriteLegsOff(config.channels) // every saved tab carries legsOff, [] when empty (the synced-list contract)
   reconcileLegs() // a tab's extra channels follow the list (tab-legs.js)
   if (typeof updateSendStrip === 'function') updateSendStrip()
   // Notify any open UI (profile card, etc.) that channel list may have changed
@@ -1300,6 +1309,8 @@ function listenForSettingsChanges() {
         _rememberPersisted(newChannels)
         _channelLookup = null
         reconcileLegs() // the tabs' extra channels join or part to match the list that arrived
+        // a list that arrived with fewer legs than the one healed (a stale copy from another device) is asked again
+        void mcHealEntries(config.channels, _adoptSeedLegs, _healAttempted)
         config.enabled = newConfig.enabled !== undefined ? newConfig.enabled : config.enabled
         updateTabBar()
         // If current tab was removed, fall back (temp tab or a saved one covering it)

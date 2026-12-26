@@ -1266,6 +1266,13 @@ function showEditChannelForm(tabId) {
     // the send choice keeps to the channels the tab still has (a channel that left takes its place in it with it)
     ch.sendTargets = tabKeepChoice(ch.sendTargets, tabJoinedLegs(ch))
     if (!ch.sendTargets) delete ch.sendTargets
+    // a leg cleared in the form stays cleared: heal does not adopt it back (seed-legs.js)
+    const legsOff = mcLegsOffAfterEdit(
+      ch.legsOff,
+      { twitch: oldTwitch, kick: oldKick, youtube: oldYt },
+      { twitch: twitchVal, kick: kickVal, youtube: ytVal },
+    )
+    ch.legsOff = legsOff // always written, [] when none: a save without the key reads as "did not look" (seed-legs.js)
     // a kick leg typed into the form is asked for, not guessed (shared/kick-leg.vectors.json)
     if (!kickVal) delete ch.kickExplicit
     else if (kickVal !== oldKick) ch.kickExplicit = true

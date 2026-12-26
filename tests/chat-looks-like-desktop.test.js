@@ -90,6 +90,8 @@ test('the box is the desktop app\'s size: one 20px line, up to four, 15px, butto
   const box = decls(input, '#hs-mc-input')
   expect(box).toMatch(/min-height:\s*20px/)
   expect(box).toMatch(/max-height:\s*80px/)
+  // a modified chip is held whole: the four-line cap is for text
+  expect(css('11-input-composer.css')).toMatch(/#hs-mc-input:has\(img\[data-hs-mods\]\) \{ max-height: none/)
   expect(box).toMatch(/line-height:\s*20px/)
   expect(box).toMatch(/font-size:\s*var\(--hs-mc-base-size,\s*15px\)/)
   for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {

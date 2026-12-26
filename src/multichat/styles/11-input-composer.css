@@ -38,6 +38,9 @@
       overflow-wrap: anywhere;
     }
     #hs-mc-input::-webkit-scrollbar { display: none; }
+    /* a modified chip (w! l! ...) paints bigger than its line and the box grows to hold it (composer-chip-fit.js):
+       the four-line cap is for text, it must not clip what the box was asked to hold */
+    #hs-mc-input:has(img[data-hs-mods]) { max-height: none; overflow-y: visible; }
     #hs-mc-input::placeholder {
       color: var(--hs-muted);
     }

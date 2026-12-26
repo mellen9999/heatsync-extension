@@ -318,6 +318,7 @@ declare const hsCardTenureMonths: typeof import('../../src/lib/card-time.js').hs
 declare const hsCheck: typeof import('../../src/lib/diag.js').hsCheck
 declare const hsComposerCombobox: typeof import('../../src/multichat/composer-attrs.js').hsComposerCombobox
 declare const hsEchoHeld: typeof import('../../src/multichat/hs-origins.js').hsEchoHeld
+declare const hsEntryMulti: typeof import('../../src/multichat/hs-origins.js').hsEntryMulti
 declare const hsGifEmptyHtml: typeof import('../../src/multichat/gifs.js').hsGifEmptyHtml
 declare const hsGifStatusHtml: typeof import('../../src/multichat/gifs.js').hsGifStatusHtml
 declare const hsGifTabHtml: typeof import('../../src/multichat/gifs.js').hsGifTabHtml
@@ -334,7 +335,7 @@ declare const hsListboxSelect: typeof import('../../src/multichat/composer-attrs
 declare const hsListboxSync: typeof import('../../src/multichat/composer-attrs.js').hsListboxSync
 declare const hsLiveChannelEntry: typeof import('../../src/lib/utils.js').hsLiveChannelEntry
 declare const hsLoadRecentGifs: typeof import('../../src/multichat/gifs.js').hsLoadRecentGifs
-declare const hsMarkBadgeHeatsync: typeof import('../../src/multichat/hs-origins.js').hsMarkBadgeHeatsync
+declare const hsMarkBadgeSet: typeof import('../../src/multichat/hs-origins.js').hsMarkBadgeSet
 declare const hsMarksBar: typeof import('../../src/multichat/name-marks.js').hsMarksBar
 declare const hsMarksFlair: typeof import('../../src/multichat/name-marks.js').hsMarksFlair
 declare const hsMarksHtml: typeof import('../../src/multichat/name-marks.js').hsMarksHtml
@@ -407,6 +408,7 @@ declare const hsRecordRecentGif: typeof import('../../src/multichat/gifs.js').hs
 declare const hsReleaseHeld: typeof import('../../src/multichat/hs-origins.js').hsReleaseHeld
 declare const hsReportOnce: typeof import('../../src/lib/diag.js').hsReportOnce
 declare const hsRowNameColour: typeof import('../../src/multichat/paints.js').hsRowNameColour
+declare const hsRowTag: typeof import('../../src/multichat/hs-origins.js').hsRowTag
 declare const hsSentHistoryClear: typeof import('../../src/multichat/sent-history.js').hsSentHistoryClear
 declare const hsSentHistoryPicks: typeof import('../../src/multichat/sent-history.js').hsSentHistoryPicks
 declare const hsSentHistoryRecord: typeof import('../../src/multichat/sent-history.js').hsSentHistoryRecord
@@ -623,6 +625,7 @@ declare const resumeDraftPicks: typeof import('../../src/lib/emote-refs.js').res
 declare const resumeInPhase: typeof import('../../src/lib/animation-phase.js').resumeInPhase
 declare const resyncAnimationPhase: typeof import('../../src/lib/animation-phase.js').resyncAnimationPhase
 declare const resyncAnimationPhases: typeof import('../../src/lib/animation-phase.js').resyncAnimationPhases
+declare const rowStandsForLegs: typeof import('../../src/multichat/merged-tab.js').rowStandsForLegs
 declare const runSetCommand: typeof import('../../src/multichat/set-command.js').runSetCommand
 declare const runtime: typeof import('../../src/lib/browser-api.js').runtime
 declare const safeAngle: typeof import('../../src/lib/paint-spec.js').safeAngle

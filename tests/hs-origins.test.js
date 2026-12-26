@@ -1,8 +1,7 @@
 /**
- * [H] for everyone, live: a line is heatsync-sent when its message id is in the
- * origin set (server seed + live chat:origin). Born [H] when the id is known
- * first, flipped in place when it arrives after the row, never by text, never
- * back to a platform mark.
+ * The server's word on a message id (seed + live chat:origin) gives the row its send id, the key the fold joins
+ * legs by, and nothing more: [H] is a row folded from 2+ legs of one send, never an id alone (origin-tag-rule.test.js).
+ * Keyed by id, never by text.
  */
 import { afterAll, beforeEach, expect, test } from 'bun:test'
 import { Window } from 'happy-dom'
@@ -27,7 +26,7 @@ beforeEach(() => {
   asked.length = 0
 })
 
-test('an id known before its row arrives: the row is born [H]', () => {
+test('an id known before its row arrives: the row takes its send id', () => {
   lib.hsOriginNote('kick', 'k-1', 'send_a')
   const m = { platform: 'kick', id: 'k-1', channel: 'room1', text: 'hi' }
   expect(lib.hsOriginStamp(m)).toBe(true)
@@ -75,8 +74,8 @@ test('the first row of a channel asks for its seed once; the answer stamps later
   await new Promise((r) => setTimeout(r, 0))
   expect(asked).toEqual([{ type: 'api_fetch', path: '/api/chat/origins?platform=kick&channel=seedroom&limit=500' }])
   await new Promise((r) => setTimeout(r, 0))
-  expect(row._hsMsg.hsOrigin).toBe(true)
-  expect(row.querySelector('.hs-mc-platform-badge').textContent).toBe('[H]')
+  expect(row._hsMsg.hsSendId).toBe('send_s')
+  expect(row.querySelector('.hs-mc-platform-badge').textContent).toBe('[K]') // one leg here: still its own chat's letter
   expect(lib.hsOriginStamp({ platform: 'kick', id: 'seed-2', channel: 'seedroom' })).toBe(false)
   host.remove()
 })
@@ -90,7 +89,7 @@ test('a failed seed is retried on a later row, not hammered', async () => {
   expect(asked).toHaveLength(1)
 })
 
-test('a live origin flips the row on screen in place, and no other row', () => {
+test('a live origin gives the row on screen its send id, and no other row; the letter stays its chat', () => {
   const host = document.createElement('div')
   host.id = 'hs-mc-messages'
   document.body.append(host)
@@ -105,9 +104,14 @@ test('a live origin flips the row on screen in place, and no other row', () => {
   const b = mk('live-2', 'twitch')
   lib.hsOriginLive({ platform: 'twitch', id: 'live-1', sendId: 'send_l' })
   const pb = a.querySelector('.hs-mc-platform-badge')
+  expect(pb.textContent).toBe('[T]')
+  expect(a._hsMsg.hsSendId).toBe('send_l')
+  expect(b._hsMsg.hsSendId).toBeUndefined()
+  // the send proving to have reached 2+ chats flips that row in place, and no other
+  a._hsMsg.hsMulti = true
+  lib.hsOriginRepaint()
   expect(pb.textContent).toBe('[H]')
   expect(pb.className).toContain('hs-mc-pb-heatsync')
-  expect(a._hsMsg.hsSendId).toBe('send_l')
   expect(b.querySelector('.hs-mc-platform-badge').textContent).toBe('[T]')
   host.remove()
 })
@@ -147,8 +151,8 @@ test('a youtube tab joins the room under its origins key, once, and rows are see
   lib.hsOriginStamp(row)
   await new Promise((r) => setTimeout(r, 0))
   expect(asked).toEqual([{ type: 'api_fetch', path: '/api/chat/origins?platform=youtube&channel=streamer&limit=500' }])
-  lib.hsOriginStamp(row) // the answer is in: the row is [H]
-  expect(row.hsOrigin).toBe(true)
+  lib.hsOriginStamp(row) // the answer is in: the row has its send id
+  expect(row.hsSendId).toBe('s9')
   asked.length = 0
   lib.hsOriginStamp({ platform: 'youtube', id: 'yt-10', channel: 'youtube' }) // no key: nothing to ask
   await new Promise((r) => setTimeout(r, 0))

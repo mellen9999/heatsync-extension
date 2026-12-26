@@ -204,7 +204,7 @@ async function sweepStrangers({ kind, host, plats, strangerOn, extra = [] }) {
     if (r.strict.length !== 2) problems.push(`${r.strict.length} rows after the last event`)
     if (mine.length !== 1) problems.push(`${mine.length} rows of yours`)
     if (theirs.length !== 1) problems.push('their line is gone')
-    else if (theirs[0].hsOrigin || theirs[0].platform === 'heatsync') problems.push('their line wears [H]')
+    else if (H.origins.hsRowTag(theirs[0]) === 'heatsync') problems.push('their line wears [H]')
     if (r.healed.length !== 2) problems.push(`${r.healed.length} rows after one more render`)
     if (problems.length) bad.push(`${label(order)} => ${problems.join('; ')}`)
   }

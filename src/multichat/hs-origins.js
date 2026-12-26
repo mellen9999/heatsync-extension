@@ -1,16 +1,15 @@
-// Which chat lines were sent THROUGH heatsync, by message id, for every viewer.
-// The server records an origin row per (platform, message id) and tells the room
-// (`chat:origin`) when a new one lands; the background relays it here and seeds a
-// channel's last 24h. A line whose id is in the set wears [H]: born [H] when it
-// renders after the origin is known, flipped in place when the origin arrives
-// after the row is on screen. [H] means the same to the sender as to everyone else: the server will
-// record it. A line of yours whose claim the server refused (signed out, or a 401 on the POST) keeps
-// its platform tag, and one already marked [H] takes the mark back; only its send id stays, for the fold.
-// Keyed by id, NEVER by text: someone else's "gm" is not yours.
+// What the tag before a line's name says, and which send a line belongs to.
+// [T] / [K] / [Y] is the one chat the line is in, whichever app sent it and signed in or not.
+// [H] is one send that reached two or more chats (one row folded from its legs, or your own
+// fan-out, known to the app that sent it), or a line that lives only on heatsync. A message id the
+// server names as heatsync-sent gives the row its SEND ID and nothing more: the fold by send id
+// is how the legs of a send become one row, and the fold is what earns [H]. Someone else's send
+// to a second chat is known here only when both legs are seen (a viewer of one chat cannot tell
+// without the server saying how many legs a send had). Keyed by id, NEVER by text.
 
 const HS_ORIGIN_CAP = 20000
 const hsOriginIds = new Map() // `${platform}:${id}` -> sendId ('' when none)
-const hsOriginLocal = new Set() // keys of lines only THIS screen knows are ours: they fold by send id, never wear [H]
+const hsOriginLegs = new Map() // `${platform}:${id}` -> the most chats the server said that send reached
 const hsOriginSeeded = {} // platform -> Map(channel -> time it may be asked again; Infinity once seeded or in flight)
 
 function hsOriginPlat(p) {
@@ -29,19 +28,24 @@ function hsYtSupersedes(claimedBy, echoId) {
   return !hsYtRealId(claimedBy) && hsYtRealId(echoId)
 }
 
-function hsOriginNote(platform, id, sendId, local) {
+function hsOriginNote(platform, id, sendId, legs) {
   if (!id) return
   const key = `${hsOriginPlat(platform)}:${id}`
-  // the server's own word (seed, live origin) clears a local-only claim
-  hsOriginLocal[local ? 'add' : 'delete'](key)
   const had = hsOriginIds.get(key)
-  if (had === undefined && hsOriginIds.size >= HS_ORIGIN_CAP) hsOriginIds.delete(hsOriginIds.keys().next().value)
+  if (had === undefined && hsOriginIds.size >= HS_ORIGIN_CAP) {
+    const oldest = hsOriginIds.keys().next().value
+    hsOriginIds.delete(oldest)
+    hsOriginLegs.delete(oldest)
+  }
+  // the server's count of chats a send reached: a later announce may raise it, a late lower one never lowers it,
+  // and a frame without the field (an older server) says nothing
+  if (Number.isInteger(legs) && legs > (hsOriginLegs.get(key) || 0)) hsOriginLegs.set(key, legs)
   // a send id once known is never lost to a later word of the same origin that carries none
   hsOriginIds.set(key, sendId ? String(sendId) : had || '')
 }
 
-// A send's echo keeps the chat it came from in m.platform; the host the user typed on is
-// m.sentHost and picks ONLY the visible [T]/[K]/[Y]/[H] tag.
+// A send's echo keeps the chat it came from in m.platform; m.sentHost names the host the user typed on
+// and says only that a tracked send explains the line. It never picks the tag.
 function stampSentHost(m, host) {
   // no host: the copy a dual-send drop keeps in the buffer, which the fold may stand for the row (the
   // EARLIEST leg stands, not the first to arrive): it takes the send's picks and no tag of its own
@@ -72,22 +76,31 @@ function normalizeLegacyRetag(m) {
   return m
 }
 
-// Stamp a row: m.hsOrigin (+ m.hsSendId) when its id is a known heatsync send.
-// Never un-stamps (M5). A row that is already [H] but has no send id yet (its origin
-// came without one) still takes the id when it arrives, or it would never join the
-// fold and its other leg would stay a second row. The first row of a channel also
-// asks for that channel's seed. Returns true when the row is [H].
+// The tag a row wears: 'heatsync' for [H], else its own chat. The ONE decision, same in every app.
+//  1. a line posted only on heatsync (platform 'heatsync')
+//  2. one row folded from 2+ legs of one send (merged-tab.js), or 3. your own send this app fanned
+//     out to 2+ chats (m.hsMulti, from the tracked send's leg count once the echo is proven ours; it
+//     also covers the first echo standing for the row before the other legs land)
+//  4. the server's own count: `legs` >= 2 on a chat:origin / seed row (anyone's line, a single-chat tab too).
+//     A missing field says nothing; a later announce can raise it, never lower it.
+//  5. else the chat the line is in. Signed in or not, sent through heatsync or not: no difference.
+function hsRowTag(m) {
+  if (!m) return 'twitch'
+  if (m.platform === 'heatsync') return 'heatsync'
+  if (m.hsMulti || (typeof rowStandsForLegs === 'function' && rowStandsForLegs(m))) return 'heatsync'
+  return m.platform || 'twitch'
+}
+
+// Take the send id the server named for a row's message id (m.hsSendId), the key the fold joins legs
+// by. A send id once known is never lost. The first row of a channel also asks for that channel's
+// seed. Returns true when the server (or our own proven echo) has named this message.
 function hsOriginStamp(m) {
-  if (!m || m.type || !m.id) return !!m?.hsOrigin
+  if (!m || m.type || !m.id) return false
   const plat = hsOriginPlat(m.platform)
-  if (!m.hsOrigin || !m.hsSendId) {
-    const sid = hsOriginIds.get(`${plat}:${m.id}`)
-    if (sid !== undefined) {
-      m.hsOrigin = true
-      if (sid) m.hsSendId = sid
-    }
-  }
-  if (m.hsOrigin && hsOriginLocal.has(`${plat}:${m.id}`)) m.hsOrigin = false // refused or signed out: folds, wears no [H]
+  const sid = hsOriginIds.get(`${plat}:${m.id}`)
+  if (sid && !m.hsSendId) m.hsSendId = sid
+  // the server says this message's send reached 2+ chats: [H] for anyone's line, in a single-chat tab too
+  if (!m.hsMulti && (hsOriginLegs.get(`${plat}:${m.id}`) || 0) >= 2) m.hsMulti = true
   // a youtube row's `channel` is a twitch/kick hint or a literal: its origins key rides on originKey
   const rawCh = plat === 'youtube' ? m.originKey : m.channel
   const ch = rawCh ? String(rawCh).toLowerCase().replace(/^@/, '') : ''
@@ -98,7 +111,7 @@ function hsOriginStamp(m) {
       hsOriginSeed(plat, ch)
     }
   }
-  return !!m.hsOrigin
+  return sid !== undefined || !!m.hsSendId
 }
 
 // One GET at a time through the background's api proxy (~10 channels must not trip the
@@ -114,7 +127,7 @@ function hsOriginSeed(platform, channel) {
         hsOriginSeeded[platform].set(channel, Date.now() + 60_000) // failed: one retry a minute, on a row
         return
       }
-      for (const o of list) if (o?.origin === 'heatsync') hsOriginNote(platform, o.message_id, o.send_id)
+      for (const o of list) if (o?.origin === 'heatsync') hsOriginNote(platform, o.message_id, o.send_id, o.legs)
       hsOriginRepaint()
     })
     .catch(() => hsOriginSeeded[platform].set(channel, Date.now() + 60_000))
@@ -208,13 +221,12 @@ function hsWitnessRefs(platform, text) {
 }
 function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
   if (!messageId || !sendId || hsWitnessed.has(messageId)) return
-  // known here the moment the line is proven ours: the fold does not wait for the server's word.
-  // Known signed out, the server will only answer 401 and record nothing: the line folds but wears no [H]
-  // (and there is nothing to say: the line's picks ride its ticket)
-  const out = typeof hsAuthToken !== 'undefined' && hsAuthToken === false
-  hsOriginNote(platform, messageId, sendId, out)
+  // known here the moment the line is proven ours: the fold does not wait for the server's word
+  // the line is proven ours, so its send's own count is known: 2+ chats makes this row [H], the first echo included
+  hsOriginNote(platform, messageId, sendId, typeof peekSentLegs === 'function' ? peekSentLegs(sendId) : 0)
   hsOriginRepaint()
-  if (!channel || out) return
+  // signed out the server would only answer 401 and record nothing (the line's picks ride its ticket)
+  if (!channel || (typeof hsAuthToken !== 'undefined' && hsAuthToken === false)) return
   hsWitnessed.add(messageId)
   if (hsWitnessed.size > 500) hsWitnessed.delete(hsWitnessed.values().next().value)
   Promise.resolve(
@@ -234,18 +246,17 @@ function hsWitnessOwnEcho(platform, channel, messageId, sendId, text) {
     }),
   )
     .then((res) => {
-      // a refused claim is taken back: the line goes on wearing its platform tag, as everyone else sees it
-      if (res?.ok === false) hsOriginNote(platform, messageId, sendId, true), hsOriginRepaint()
-      // told only to a session that was signed in and was refused: the one who is signed out already knows
+      // told only to a session that holds a login the server refused: the one who is signed out already knows
       if (res?.ok === false && res.status === 401 && typeof hsAuthToken !== 'undefined' && hsAuthToken)
         hsSignedOutNotice()
     })
     .catch(() => {})
 }
 
-// The server refused the origin of a line you sent (401): this extension holds no session. Your own screen already
-// marked the line [H], so nothing looked wrong, but the room sees a plain twitch line and your emote picks never reach
-// it (one account: 77 refusals, three hours of lines). Say it, once an hour, in the words the panels use.
+// The server refused the origin of a line you sent (401): this extension holds a login the server no
+// longer takes. The tag is not the loss (it never depends on the server's word for your own line); the
+// line's emote picks are: kick and youtube lines carry them on this very post, so the room draws a plain
+// word. Say it, once an hour, in the words the panels use.
 let hsSignedOutAt = 0
 function hsSignedOutNotice() {
   const now = Date.now()
@@ -267,16 +278,16 @@ function hsKickSendAck(slug, ack, sendId, text) {
 }
 
 // the one DOM patch for "this row is [H] now": the mark span's class, colour, text
-function hsMarkBadgeHeatsync(pb, plat = 'heatsync') {
+function hsMarkBadgeSet(pb, plat = 'heatsync') {
   const hm = platformMark(plat)
   pb.className = `hs-mc-platform-badge hs-mc-pb-${hm.cls}`
   pb.style.color = hm.color
   pb.textContent = hm.label
 }
 
-// flip every on-screen row whose id just became known. Two rows on screen that now
-// carry one send id are one send: the badge flip alone leaves both, so ask for the render
-// that folds them (the pane only folds legs when it renders).
+// flip every on-screen row whose id just became known, or whose send just proved to have 2+ legs. Two
+// rows on screen that now carry one send id are one send: the badge flip alone leaves both, so ask for
+// the render that folds them (the pane only folds legs when it renders).
 function hsOriginRepaint() {
   if (typeof document === 'undefined') return
   const rows = document.getElementById('hs-mc-messages')?.children
@@ -286,11 +297,11 @@ function hsOriginRepaint() {
   for (const div of rows) {
     const m = div._hsMsg
     if (!m) continue
-    const was = m.hsOrigin
     hsOriginStamp(m)
-    if (!m.hsOrigin !== !was) {
-      const pb = div.querySelector('.hs-mc-platform-badge')
-      if (pb) hsMarkBadgeHeatsync(pb, m.hsOrigin ? 'heatsync' : m.sentHost || m.platform || 'twitch')
+    const pb = div.querySelector('.hs-mc-platform-badge')
+    if (pb) {
+      const tag = hsRowTag(m)
+      if (!String(pb.className).includes(`hs-mc-pb-${platformMark(tag).cls}`)) hsMarkBadgeSet(pb, tag)
     }
     if (m.hsSendId) {
       if (sends.has(m.hsSendId)) twice = true
@@ -299,6 +310,14 @@ function hsOriginRepaint() {
   }
   // a waiting line has no row for this scan to find: the render is the way it comes out, once its origin is known
   if ((twice || hsHeld.size) && typeof scheduleMergedRender === 'function') scheduleMergedRender()
+}
+
+// the row standing for a tracked send proved to have 2+ legs: it wears [H] from now on
+function hsEntryMulti(entry, platform) {
+  const row = entry?.row
+  if (!row || row.hsMulti || (platform && entry.legs && !entry.legs.includes(platform))) return
+  row.hsMulti = true
+  hsOriginRepaint()
 }
 
 // A line of yours that no tracked send explains (typed on another device, the phone, the site) is not drawn the
@@ -348,17 +367,18 @@ function hsHeldRows() {
 
 // a live `chat:origin` (relayed by the background)
 function hsOriginLive(msg) {
-  hsOriginNote(msg.platform, msg.id, msg.sendId)
+  hsOriginNote(msg.platform, msg.id, msg.sendId, msg.legs)
   hsOriginRepaint()
 }
 
 export {
   HS_HOLD_MS,
   hsEchoHeld,
+  hsEntryMulti,
   hsHeldRows,
   hsHoldOwnEcho,
   hsKickSendAck,
-  hsMarkBadgeHeatsync,
+  hsMarkBadgeSet,
   hsNewSendId,
   hsOriginLive,
   hsOriginNote,
@@ -367,6 +387,7 @@ export {
   hsOriginsReseed,
   hsPendingRefsSend,
   hsReleaseHeld,
+  hsRowTag,
   hsTagTwitchSend,
   hsWitnessOwnEcho,
   hsYtOriginKeyOf,

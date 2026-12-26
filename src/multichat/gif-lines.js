@@ -15,7 +15,7 @@ const gifRoom = (m) =>
   String(m?.channel || '')
     .toLowerCase()
     .replace(/^#/, '')
-// a drawn [H] row is still the twitch line it was: its platform stays the chat it came from
+// a drawn [H] row (a send folded from 2+ chats) is still the twitch line it was: its platform stays the chat it came from
 const gifLineIs = (m, channel, id) =>
   !!m && m.id === id && (m.platform || 'twitch') === 'twitch' && gifRoom(m) === channel
 

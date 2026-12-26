@@ -1,7 +1,7 @@
 /**
- * An own echo keeps the chat it CAME FROM in m.platform; the host the user typed
- * on rides in m.sentHost and picks only the visible [T]/[K]/[Y]/[H] tag. Before,
- * the echo's platform was overwritten with the host, so the row's fire mark, profile
+ * An own echo keeps the chat it CAME FROM in m.platform, and the tag names that chat: the host the
+ * user typed on (m.sentHost) never picks it. [H] is for a send that reached 2+ chats (m.hsMulti).
+ * Before, the echo's platform was overwritten with the host, so the row's fire mark, profile
  * link, uid, paint and mod target all flipped with where the user happened to type.
  *
  * Real code, carved: the identity block of buildMessageDiv (main-messages.js), the
@@ -12,7 +12,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { platformMark } from '../src/lib/palette.js'
-import { normalizeLegacyRetag, stampSentHost } from '../src/multichat/hs-origins.js'
+import { hsRowTag, normalizeLegacyRetag, stampSentHost } from '../src/multichat/hs-origins.js'
 import { mainSource } from './main-src.js'
 
 // the tracker's lookup is a bundle global (input.js): no send is tracked here, so none carries picks
@@ -50,7 +50,8 @@ function identity(m) {
     userKey: (n, p) => `${p}:${n}`,
     platformMark,
     platformMarkHtml: (p) => `[${p}]`,
-    hsOriginStamp: (r) => !!r.hsOrigin,
+    hsOriginStamp: () => false,
+    hsRowTag,
     queueKickNameToCosmetics: (...a) => calls.kickLookup.push(a),
     renderThirdPartyBadges: (uid) => {
       calls.thirdParty.push(uid)
@@ -95,11 +96,11 @@ const SELF_ID = '4242'
 const KICK_ID = '99'
 
 describe('own echo identity vs visible tag', () => {
-  test('(a) own twitch echo typed on kick: [K] tag, twitch identity, marks kept', () => {
+  test('(a) own twitch echo typed on kick: still [T], twitch identity, marks kept', () => {
     const m = { user: 'me', userId: SELF_ID, text: 'gm' }
     stampSentHost(m, 'kick')
     const r = identity(m)
-    expect(r.platformBadge).toBe('[kick]')
+    expect(r.platformBadge).toBe('[twitch]')
     expect(r.marksHtml).toBe('marks')
     expect(r.calls.marks).toEqual([SELF_ID])
     expect(r.userHref).toBe('https://twitch.tv/me')
@@ -109,11 +110,11 @@ describe('own echo identity vs visible tag', () => {
     expect(r.calls.kickLookup).toEqual([]) // a twitch id is never fed to the kick resolver
   })
 
-  test('(b) own kick echo typed on twitch: raw kick id never reaches twitch-keyed maps', () => {
+  test('(b) own kick echo typed on twitch: still [K], raw kick id never reaches twitch-keyed maps', () => {
     const m = { user: 'me', userId: KICK_ID, platform: 'kick', text: 'gm' }
     stampSentHost(m, 'twitch')
     const r = identity(m)
-    expect(r.platformBadge).toBe('[twitch]')
+    expect(r.platformBadge).toBe('[kick]')
     // your own kick row wears your marks (a multi-chat send keeps whichever echo lands first)...
     expect(r.marksHtml).toBe('marks')
     expect(r.uidTwitch).toBe('')
@@ -133,10 +134,14 @@ describe('own echo identity vs visible tag', () => {
     expect(r.calls.selfMarks).toEqual([])
   })
 
-  test('heatsync-origin rows still wear [H] (hsOrigin beats sentHost)', () => {
-    const m = { user: 'me', userId: SELF_ID, hsOrigin: true }
+  test('a row of a send that reached 2+ chats wears [H], and only that does', () => {
+    const m = { user: 'me', userId: SELF_ID, hsMulti: true }
     stampSentHost(m, 'kick')
     expect(identity(m).platformBadge).toBe('[heatsync]')
+    // a send id, an origin, a host the line was typed on: none of them makes [H]
+    expect(identity({ user: 'me', userId: SELF_ID, hsSendId: 's1', sentHost: 'heatsync' }).platformBadge).toBe(
+      '[twitch]',
+    )
   })
 
   test('rows without sentHost are untouched', () => {
@@ -151,7 +156,7 @@ describe('retro-fold survivor keeps its chat identity, wears [H]', () => {
     expect(fold).not.toMatch(/\.platform\s*=\s*'heatsync'/)
     expect(fold).not.toContain('badgePlatform')
     expect(fold).toContain("m.sentHost = 'heatsync'")
-    const m = { user: 'me', userId: SELF_ID, platform: 'twitch', sentHost: 'heatsync' }
+    const m = { user: 'me', userId: SELF_ID, platform: 'twitch', sentHost: 'heatsync', hsMulti: true }
     const r = identity(m)
     expect(r.platformBadge).toBe('[heatsync]')
     expect(r.userHref).toBe('https://twitch.tv/me')

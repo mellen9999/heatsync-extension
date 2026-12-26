@@ -1,6 +1,6 @@
 /**
- * A send made from the extension is recorded server-side, so every viewer sees [H]
- * and the send counts: ONE send id per user send; twitch is tagged with
+ * A send made from the extension is recorded server-side, so every viewer folds its legs
+ * into one row and the send counts: ONE send id per user send; twitch is tagged with
  * chat:origin_tag after the socket write succeeded; kick and youtube go browser →
  * platform (not through the server), so their own echo is witnessed with its real
  * message id (POST /api/chat/origins) — only when the echo is provably ours.
@@ -126,8 +126,8 @@ test('kick and youtube echoes are witnessed only when provably ours', () => {
   )
 })
 
-// 2026-12-06: the ext held no session, every origin POST came back 401 (77 of them), the sender's own screen said
-// [H] and the room saw plain twitch lines. A refused witness says so once, in the panels' own log-in words.
+// 2026-12-06: the ext held a login the server refused, every origin POST came back 401 (77 of them) and the
+// room drew its emote picks as plain words. A refused witness says so once, in the panels' own log-in words.
 test('a witness refused with 401 shows the log-in notice once, a different failure shows nothing', async () => {
   const toasts = []
   const keep = [globalThis.safeSendMessage, globalThis.showToast, globalThis.t]
@@ -183,27 +183,28 @@ test('signed out: no origin POST and no notice; the stamp stays local; not-yet-r
   }
 })
 
-// 2026-12-07: signed out, the sender's own screen wore [H] for lines the server never recorded. [H] means the
-// same to the sender as to everyone else: the server will record it.
+// 12-26: the tag never depends on the server's word or on being signed in: a signed-out own echo keeps its
+// chat's letter and still carries the send id for the fold.
 test('signed out: the own echo keeps its platform tag but still carries the send id for the fold', () => {
   const keep = globalThis.hsAuthToken
   globalThis.hsAuthToken = false
   try {
     lib.hsWitnessOwnEcho('twitch', 'room', 'so-1', 'send-so')
     const m = { id: 'so-1', platform: 'twitch', text: 'gm' }
-    expect(lib.hsOriginStamp(m)).toBe(false)
-    expect(m.hsOrigin).toBeFalsy()
+    lib.hsOriginStamp(m)
+    expect(lib.hsRowTag(m)).toBe('twitch')
     expect(m.hsSendId).toBe('send-so')
     expect(sent).toEqual([])
-    // the server's own word later (another device, a seed) makes it [H] for real
+    // the server's own word later (another device, a seed) changes nothing about the letter
     lib.hsOriginNote('twitch', 'so-1', 'send-so')
     expect(lib.hsOriginStamp(m)).toBe(true)
+    expect(lib.hsRowTag(m)).toBe('twitch')
   } finally {
     globalThis.hsAuthToken = keep
   }
 })
 
-test('signed in: an accepted claim wears [H]; a refused one (401) takes it back', async () => {
+test('signed in: an accepted claim and a refused one (401) both keep the chat letter and the send id', async () => {
   const keep = [globalThis.safeSendMessage, globalThis.hsAuthToken]
   globalThis.hsAuthToken = true
   try {
@@ -212,13 +213,14 @@ test('signed in: an accepted claim wears [H]; a refused one (401) takes it back'
     await new Promise((r) => setImmediate(r))
     const ok = { id: 'si-ok', platform: 'kick', text: 'gm' }
     expect(lib.hsOriginStamp(ok)).toBe(true)
+    expect(lib.hsRowTag(ok)).toBe('kick')
 
     globalThis.safeSendMessage = () => Promise.resolve({ ok: false, status: 401, error: 'Unauthorized' })
     lib.hsWitnessOwnEcho('kick', 'room', 'si-401', 'send-401')
-    expect(lib.hsOriginStamp({ id: 'si-401', platform: 'kick' })).toBe(true) // claimed until the server answers
     await new Promise((r) => setImmediate(r))
     const no = { id: 'si-401', platform: 'kick', text: 'gm' }
-    expect(lib.hsOriginStamp(no)).toBe(false)
+    lib.hsOriginStamp(no)
+    expect(lib.hsRowTag(no)).toBe('kick')
     expect(no.hsSendId).toBe('send-401') // still folds by send id
   } finally {
     ;[globalThis.safeSendMessage, globalThis.hsAuthToken] = keep

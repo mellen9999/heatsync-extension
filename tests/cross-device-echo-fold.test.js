@@ -47,12 +47,12 @@ describe('live retro-fold', () => {
     // laggier timestamps — surviving them strands the [H] row rows-up.
     expect(FOLD).toContain("legs.find((l) => l.plat === 'twitch')")
     expect(FOLD).toContain("m.sentHost = 'heatsync'")
-    expect(FOLD).toContain('hsMarkBadgeHeatsync(pb)')
+    expect(FOLD).toContain('hsEntryMulti(entry)')
     expect(FOLD).toContain('leg.m.hidden = true')
     expect(FOLD).toContain('removeRow(leg.div)')
   })
 
-  test('claims are per-platform and never re-claim [H]/system rows', () => {
+  test('claims are per-platform and never re-claim claimed/system rows', () => {
     expect(FOLD).toContain("if (m.sentHost === 'heatsync' || m.type) continue")
     expect(FOLD).toContain('seen.includes(plat)')
   })
@@ -71,7 +71,7 @@ describe('hydration fold', () => {
   })
 
   test('per-tab bookkeeping is stripped before persist', () => {
-    expect(INPUT_SRC).toContain('hydratedPlatforms, claimedBy, legClaims, ...rest }')
+    expect(INPUT_SRC).toContain('hydratedPlatforms, claimedBy, legClaims, row, ...rest }')
   })
 })
 

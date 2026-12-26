@@ -1,9 +1,10 @@
 /**
- * A line of yours typed on another device (the rust app, the phone, the site) is drawn ONCE, already folded and
- * already [H]: it is not drawn the moment its echo lands. Before, the twitch echo drew a [T] row, kick's echo drew
- * a [K] row beside it, and a moment later the server's word turned one into [H] and took the other away: the row
- * you had just read changed under your eyes. Now it waits (up to HS_HOLD_MS) for the origin, the send's notice or
- * the seed, and the pane only ever grows with rows that stay.
+ * A line of yours typed on another device (the rust app, the phone, the site) is drawn ONCE, already folded:
+ * it is not drawn the moment its echo lands. Before, the twitch echo drew a [T] row, kick's echo drew a [K] row
+ * beside it, and a moment later the server's word turned one into [H] and took the other away: the row you had
+ * just read changed under your eyes. Now it waits (up to HS_HOLD_MS) for the origin, the send's notice or the
+ * seed, and the pane only ever grows with rows that stay. The tag is the chat's letter until a second chat's
+ * copy folds in: a row may turn [T] -> [H] when that leg lands, and never goes back.
  *
  * Every arrival order of the events a send brings to the OTHER device of its sender, on the real code the
  * one-send-one-row sweep runs (tests/helpers/send-fold-device.js), watching the pane after each event: a row that
@@ -67,13 +68,18 @@ async function play(events, { orderOf = (e) => e, plats = ['twitch', 'kick'] } =
   return { d, shots }
 }
 
-// the rows on screen only ever stay: nothing drawn is removed or re-marked by a later event
+// the rows on screen only ever stay: nothing drawn is removed, and a mark only ever turns into [H] (a fold)
 function flickers(shots) {
   const rows = (s) => (s.split(': ')[1] === '-' ? [] : s.split(': ')[1].split(' '))
   for (let i = 1; i < shots.length; i++) {
     const was = rows(shots[i - 1])
     const now = rows(shots[i])
-    for (const r of was) if (!now.includes(r)) return `${shots[i - 1]}  ->  ${shots[i]}`
+    for (const r of was) {
+      if (now.includes(r)) continue
+      const id = r.replace(/\[.\]$/, '')
+      if (!r.endsWith('[H]') && now.includes(`${id}[H]`)) continue // folded: its other chat's copy landed
+      return `${shots[i - 1]}  ->  ${shots[i]}`
+    }
   }
   return ''
 }
@@ -101,13 +107,14 @@ describe('your own line from another device', () => {
     expect(shots[0].endsWith(': -') && shots[1].endsWith(': -')).toBe(true)
   })
 
-  test('with the send known first (the notice beat the echoes) the first row is already [H], no wait', async () => {
+  test('with the send known first (the notice beat the echoes) the first row draws at once as its chat, [H] once kick folds in', async () => {
     const { shots } = await play([
       [0, 'notice'],
       [20, 'echo:twitch'],
       [60, 'echo:kick'],
     ])
-    expect(shots[1]).toMatch(/own-twitch-\d+\[H\]$/)
+    expect(shots[1]).toMatch(/own-twitch-\d+\[T\]$/) // the notice names no second chat: the chat's own letter
+    expect(shots[2]).toMatch(/own-twitch-\d+\[H\]/) // kick's copy answered the same send: the row is one send on 2 chats
     expect(flickers(shots)).toBe('')
   })
 

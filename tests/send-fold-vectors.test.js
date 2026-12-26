@@ -15,7 +15,7 @@
  * server relay's `_sendId`. A twitch client-nonce is not read: the extension learns a twitch leg's id
  * from chat:origin and its own tracked send, so the field is checked and not forwarded.
  *
- * Declared differences: see PENDING_IN_COMPOSER and ARRIVAL_ORDER below.
+ * Declared differences: see PENDING_IN_COMPOSER, ARRIVAL_ORDER and ONE_CHAT_KEEPS_ITS_LETTER below.
  * A kind, a field, a persona or a value this runner does not know is a failure, never a skip.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, setSystemTime, test } from 'bun:test'
@@ -35,6 +35,12 @@ const ARRIVAL_ORDER = true
 // server's word before it is drawn (hs-origins.js, tests/own-line-waits-for-its-origin.test.js). The contract's
 // rows are what is on screen once that wait is over, so a look on such a device is taken after it.
 const OWN_LINE_WAITS = true
+// A fourth, settled 12-26: the tag is the one chat a line is in; [H] is one send folded from 2+ chats, or your own
+// send fanned out to 2+ (known to the sending device from its first echo on). The vectors still say [H] for a
+// row standing for ONE leg (a send with no second chat, or a viewer who has seen one leg so far); here such a row
+// expects its chat's letter. Retire this when the site's copy of the vectors says it.
+const ONE_CHAT_KEEPS_ITS_LETTER = true
+const LETTER = { twitch: 'T', kick: 'K', youtube: 'Y' }
 
 const T0 = 1_800_000_000_000
 const PERSONAS = ['sender', 'other-device', 'viewer', 'anon']
@@ -219,9 +225,13 @@ function seen(d, wordsToo) {
   })
 }
 
-function check(_c, d, rows, where) {
+function check(c, d, rows, where) {
   for (const r of rows) known(r, ROW, `${where} row`)
   if (PENDING_IN_COMPOSER) rows = rows.filter((r) => r.legs.length)
+  if (ONE_CHAT_KEEPS_ITS_LETTER) {
+    const fanOut = c.who === 'sender' && c.room.length >= 2 // the sending device knows its own send went to 2+
+    rows = rows.map((r) => (r.mark === 'H' && r.legs.length === 1 && !fanOut ? { ...r, mark: LETTER[r.legs[0]] } : r))
+  }
   const wordsToo = rows.some((r) => 'words' in r)
   const want = rows.map((r) => ({ ...r, legs: [...r.legs].sort() }))
   const got = seen(d, wordsToo)

@@ -236,8 +236,19 @@ let _legBadges = new WeakMap()
 // The legs each row stands for, by the row's message: a delete has to reach every
 // copy (a folded twitch+kick send deleted on one platform stayed on the other).
 let _foldedLegs = new WeakMap()
-function noteFoldedLeg(folds, row, m) {
+// The rows that stand for 2+ chats in the LAST merged fold: they wear [H]. A single-chat view runs no fold,
+// so its rows never do (clearLegBadges).
+let _standRows = new WeakSet()
+const rowStandsForLegs = (m) => !!m && _standRows.has(m)
+// the row now stands for 2+ chats: its drawn div wears the platform tag still, the render redraws it once as [H]
+function noteStands(row, stand) {
+  if (stand.has(row)) return
+  stand.add(row)
+  if (!_standRows.has(row)) _legBadgesFresh.add(row)
+}
+function noteFoldedLeg(folds, row, m, stand) {
   const legs = folds.get(row) || []
+  noteStands(row, stand)
   legs.push({ platform: legPlatform(m), id: String(m.id || ''), channel: String(m.channel || '').toLowerCase() })
   folds.set(row, legs)
 }
@@ -303,6 +314,7 @@ function legBadgesChanged(m) {
 function clearLegBadges() {
   _legBadges = new WeakMap()
   _legTraits = new WeakMap()
+  _standRows = new WeakSet()
   _legBadgesFresh = new Set()
 }
 // A moderator removes ONE platform's copy, and the copy may be a leg that folded into
@@ -329,6 +341,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
   const prev = _legBadges
   const lent = new WeakMap()
   const folds = new WeakMap()
+  const stand = new WeakSet()
   const traits = new WeakMap()
   _legBadgesFresh = new Set()
   for (const m of msgs) {
@@ -351,7 +364,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
       carryCleared(standing, m)
       lendBadges(standing, m, lent, prev)
       lendTraits(standing, m, traits)
-      noteFoldedLeg(folds, standing, m)
+      noteFoldedLeg(folds, standing, m, stand)
       if (key) byMessage.set(key, standing)
       continue
     }
@@ -364,6 +377,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
     if (typeof hsOriginStamp === 'function') hsOriginStamp(m)
     const row = m.hsSendId ? bySend.get(m.hsSendId) : null
     if (row && row !== m && isSimulcastLeg(row, m, legs)) {
+      noteStands(row, stand)
       lendBadges(row, m, lent, prev)
       lendTraits(row, m, traits)
     }
@@ -371,6 +385,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
   _legBadges = lent
   _legTraits = traits
   _foldedLegs = folds
+  _standRows = stand
   return out
 }
 // A removal reached a buffer but may have hit a leg folded into another platform's
@@ -411,4 +426,5 @@ export {
   mtAppendOk,
   mtRegime,
   refoldSimulcastRows,
+  rowStandsForLegs,
 }

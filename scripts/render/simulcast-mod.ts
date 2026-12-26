@@ -97,6 +97,7 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
             .map((r) => ({
               cleared: r.classList.contains('hs-mc-msg-cleared'),
               plat: (r as HTMLElement).dataset.msgPlatform || '',
+              mark: (r.querySelector('.hs-mc-platform-badge')?.textContent || '').trim(),
               text: (r.textContent || '').trim().slice(0, 120),
             })),
         text,
@@ -165,6 +166,8 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
       await p.waitForTimeout(1200)
       const settled = await rowsWith(text)
       if (settled.length !== 1) fail(`send ${n} split after settling: ${JSON.stringify(settled)}`)
+      // one send on three chats is the one row [H]; the tag never waits on the server's word beyond the fold
+      if (settled[0].mark !== '[H]') fail(`send ${n} (${first} first) folded from three chats but wears ${settled[0].mark}: ${JSON.stringify(settled)}`)
       return { text, ids }
     }
     // dim on: the row stays, grey and readable. dim off: the row is gone.
@@ -213,9 +216,12 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
     await toTab({ type: 'kick_moderation', action: 'timeout', channel: CH, targetUser: 'twbystander', banDuration: 600 })
     await until(p, async () => /timed out/i.test(await p.evaluate(() => document.getElementById('hs-mc-messages')?.textContent || '')))
     await p.waitForTimeout(1500)
-    for (const t of ['kick is listening', 'youtube is listening', 'twitch is listening']) {
+    const letter: Record<string, string> = { 'kick is listening': '[K]', 'youtube is listening': '[Y]', 'twitch is listening': '[T]' }
+    for (const t of Object.keys(letter)) {
       const rows = await rowsWith(t)
       if (rows.length !== 1 || rows[0].cleared) missed.push(`a removal reached a bystander: ${JSON.stringify(rows)}`)
+      // a line on one chat wears that chat's letter, nothing else
+      else if (rows[0].mark !== letter[t]) missed.push(`a one-chat line wears ${rows[0].mark}, not ${letter[t]}: ${JSON.stringify(rows)}`)
     }
     if (missed.length) fail(`${missed.length} removal(s) went wrong:\n  ${missed.join('\n  ')}`)
     ok('a ban on one platform leaves the same name on another alone, and every other line too')

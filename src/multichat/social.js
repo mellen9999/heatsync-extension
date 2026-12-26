@@ -1492,7 +1492,7 @@ function listenForSocialEvents() {
     }
     if (msg.type === 'chat_origin_broadcast' && msg.text) {
       // Heatsync.org chat-tile sent a chat — record the origin so the
-      // upcoming platform echo gets tagged [H] via peekSentHost. Same
+      // upcoming platform echoes fold as one send (retroFoldOwnEchoes). Same
       // 10s dedup window as locally-tracked sends; chrome.storage sync
       // fans this out to other extension tabs automatically.
       try {

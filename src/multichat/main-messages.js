@@ -654,8 +654,9 @@ function buildMessageDiv(m, tabId) {
   if (m.hsPaintUid) queuePaintLookup(m.hsPaintUid)
   // twitch chat rows carry no platform (convention); anything else unknown renders [?]
   const mark = platformMark(m.platform || 'twitch') // origin: drives identity, not the tag
-  // sent through heatsync (by message id, any viewer's): [H] whatever platform echoed it
-  const markPlat = hsOriginStamp(m) ? 'heatsync' : m.sentHost || m.platform || 'twitch'
+  // the tag: the chat the line is in, or [H] for one send on 2+ chats / a heatsync-only line (hs-origins.js)
+  hsOriginStamp(m)
+  const markPlat = hsRowTag(m)
   const plat = mark.cls
   // after the chatterino badge, before the name: sub flair, sub badge, heat bar. twitch rows; kick and youtube rows wear
   // the sub badge only. your own line on any chat (the first echo of a multi-chat send is the one kept, often the kick or youtube copy)

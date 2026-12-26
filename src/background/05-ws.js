@@ -2634,6 +2634,7 @@ function handleWSMessage(msg) {
             channel: msg.channel,
             id: msg.messageId,
             sendId: msg.sendId,
+            legs: msg.legs, // how many chats the send reached (2+ = one send on several chats); absent on an older server
           })
         }
         break
@@ -2659,7 +2660,7 @@ function handleWSMessage(msg) {
       case 'chat:origin_broadcast':
         // User sent a chat message from the heatsync.org chat-tile on a
         // different device — fan out to all tabs so multichat can tag the
-        // upcoming platform-relay echo with [H] instead of [T]/[K].
+        // upcoming platform-relay echoes as one send (it wears [H] only once 2+ chats echoed it).
         wsDebugNote('origin_bcast', (msg.text || '').slice(0, 24))
         broadcastToTabs({
           type: 'chat_origin_broadcast',

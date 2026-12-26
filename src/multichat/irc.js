@@ -1120,8 +1120,8 @@ class IRC extends ChatClient {
       sendJoin(0)
     } catch {}
     // Pull initial buffer from BG (in-memory; instant on warm SW). Await the
-    // sent-message storage hydration first so own-message [K]/[H]/[Y] badges
-    // survive page refresh — otherwise peekSentHost can race with this load
+    // sent-message storage hydration first so own fan-out lines keep their [H]
+    // across a page refresh — otherwise peekSentHost can race with this load
     // and miss the host override, reverting the badge to the echo's actual
     // origin (twitch).
     try {

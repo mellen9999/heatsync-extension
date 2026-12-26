@@ -58,6 +58,8 @@ const GLOBALS = [
   '_unkickEmotes',
   'stripDupBypass',
   'peekSentRefs',
+  'peekSentLegs',
+  'rowStandsForLegs',
 ]
 
 export async function setupDevices() {
@@ -65,6 +67,7 @@ export async function setupDevices() {
   globalThis.platformMark = platformMark
   // the tracker's own lookup, of whichever device is under test (hs-origins.js reads it as a bundle global)
   globalThis.peekSentRefs = (...a) => H.cur?.inp?.peekSentRefs(...a)
+  globalThis.peekSentLegs = (...a) => H.cur?.inp?.peekSentLegs(...a) ?? 0
   globalThis.safeSendMessage = (m) => Promise.resolve(H.cur?.api(m) ?? { ok: true })
   globalThis.document = { getElementById: (id) => (id === 'hs-mc-messages' ? H.cur?.pane : null) }
   globalThis.isSelf = (m, p) => H.cur.isSelf(m, p)
@@ -79,6 +82,7 @@ export async function setupDevices() {
   H.origins = await import('../../src/multichat/hs-origins.js')
   globalThis.hsOriginStamp = H.origins.hsOriginStamp
   H.merged = await import('../../src/multichat/merged-tab.js')
+  globalThis.rowStandsForLegs = H.merged.rowStandsForLegs
   // the first row of a channel asks for its seed; ask now, with nothing to say, so no run is that one
   H.cur = { api: () => ({ data: { origins: [] } }), pane: { children: [] } }
   for (const p of ['twitch', 'kick', 'youtube'])
@@ -105,7 +109,7 @@ const makeInput = new Function(
     const _onceGuardsInput = {}
     ${STRIP_DUP}
     ${ECHO_DEDUP}
-    return { trackSentMessage, isSentEcho, retroFoldOwnEchoes, claimHydratedEcho, peekSentHost, peekSentId, peekOwnSentHost, peekSentRefs, entries: () => _recentSentMessages }
+    return { trackSentMessage, isSentEcho, retroFoldOwnEchoes, claimHydratedEcho, peekSentHost, peekSentId, peekOwnSentHost, peekSentRefs, peekSentLegs, entries: () => _recentSentMessages }
   }`,
 )
 
@@ -144,7 +148,8 @@ export function device({ kind, host, names = SELF }) {
     cleanup: { addListener() {} },
     document: globalThis.document,
     hostPlatform: host || 'twitch',
-    hsMarkBadgeHeatsync: H.origins.hsMarkBadgeHeatsync,
+    hsMarkBadgeSet: H.origins.hsMarkBadgeSet,
+    hsEntryMulti: H.origins.hsEntryMulti,
     stampSentHost: H.origins.stampSentHost,
     removeRow: (div) => div?.remove(),
     selfNamesFor: (p) => (self ? names[p] || [] : []),
@@ -157,7 +162,8 @@ export function device({ kind, host, names = SELF }) {
 
 export function buildRow(d, m) {
   const badge = { className: '', style: {}, textContent: '' }
-  const mk = platformMark(H.origins.hsOriginStamp(m) ? 'heatsync' : m.sentHost || m.platform || 'twitch')
+  H.origins.hsOriginStamp(m)
+  const mk = platformMark(H.origins.hsRowTag(m))
   badge.textContent = mk.label
   const row = {
     _hsMsg: m,
@@ -184,6 +190,12 @@ export function render(d) {
       )
   const keep = new Set(toRender)
   d.pane.children = d.pane.children.filter((r) => keep.has(r._hsMsg))
+  // a row drawn before a leg folded into it is drawn again (renderMessages: legBadgesChanged), now wearing [H]
+  for (const m of toRender) {
+    if (!H.merged.legBadgesChanged(m)) continue
+    const i = d.pane.children.findIndex((r) => r._hsMsg === m)
+    if (i >= 0) d.pane.children[i] = buildRow(d, m)
+  }
   for (const m of toRender) if (!d.pane.children.some((r) => r._hsMsg === m)) d.pane.children.push(buildRow(d, m))
 }
 // appendMessage for a merged tab: a line that may be another leg of one on screen waits for the render

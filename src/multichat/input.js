@@ -114,7 +114,7 @@ function trackSentMessage(text, hostOverride, synthId, echoes, reply, sendId, sh
     // make another tab suppress its FIRST (only rendered) copy of the message.
     chrome.storage.local.set({
       [RECENT_SENT_KEY]: _recentSentMessages.map(
-        ({ suppressed, seenPlatforms, rendered, hydratedPlatforms, claimedBy, legClaims, ...rest }) => rest,
+        ({ suppressed, seenPlatforms, rendered, hydratedPlatforms, claimedBy, legClaims, row, ...rest }) => rest,
       ),
     })
   } catch (_) {}
@@ -245,8 +245,11 @@ function isSentEcho(msgText, msgPlatform, msg) {
     // send is suppressed. The entry is kept (pruned at the 24h window) so
     // peekSentHost can still attribute badges.
     // the dropped copy stays in the buffer and may be the leg the fold stands: it takes the send's picks, no tag
-    if (entry.rendered) return (stampSentHost(msg, 0), true)
+    // a second chat answered the send: its standing row is one send on 2+ chats
+    if (entry.rendered)
+      return (typeof hsEntryMulti === 'function' && hsEntryMulti(entry, platform), stampSentHost(msg, 0), true)
     entry.rendered = true
+    if (msg) entry.row = msg // the tab's own row (never stored): a later leg retags it
     return false
   }
   return false
@@ -258,7 +261,7 @@ function isSentEcho(msgText, msgPlatform, msg) {
 // through THIS extension, so the local tap echo often beats the phone's
 // origin_tag round-trip and paints as a bare [K] row that isSentEcho never
 // saw. Called right after trackSentMessage stores a broadcast entry: the
-// earliest already-painted leg is retagged [H] and claims its platform; any
+// earliest already-painted leg claims the send; any
 // later leg is the dual-send duplicate — DOM row removed + msg.hidden (the
 // share-claim fold idiom) so buffer rebuilds don't resurrect it. Mirrors the
 // site's reconcile scan (heatsync 25646584).
@@ -298,15 +301,12 @@ function retroFoldOwnEchoes() {
   if (!entry.rendered) {
     entry.rendered = true
     const m = survivor.m
-    // the survivor keeps the chat it came from (cosmetics, profile link, mod target all key on it);
-    // only its visible tag becomes [H]. Twitch rows carry no platform, so name it: its origin
-    // (keyed by platform + message id) must be found to join the fold
+    // the survivor keeps the chat it came from (cosmetics, profile link, mod target all key on it); twitch
+    // rows carry no platform, so name it: its origin (platform + message id) must be found to join the fold
     m.platform = m.platform || 'twitch'
     m.sentHost = 'heatsync'
-    const pb = survivor.div?.querySelector('.hs-mc-platform-badge')
-    if (pb) {
-      hsMarkBadgeHeatsync(pb)
-    }
+    entry.row = m
+    if (legs.length >= 2 && typeof hsEntryMulti === 'function') hsEntryMulti(entry) // 2+ chats: [H]
   }
   for (const leg of legs) {
     hsReleaseHeld(leg.m) // the send explains a line that was waiting: it draws now, as the send says
@@ -342,6 +342,10 @@ function claimHydratedEcho(msgText, msgPlatform, msgTime) {
   return false
 }
 
+// how many chats OUR tracked send went to (0: none tracked)
+function peekSentLegs(sendId) {
+  return (sendId && _recentSentMessages.find((e) => e.sendId === sendId)?.legs?.length) || 0
+}
 // Peek a recent-sent entry by text WITHOUT consuming it. Used by the IRC/kick
 // handlers to attribute the badge platform on the displayed echo. Returns the
 // host platform string ('twitch' | 'kick' | 'yt') or null if no tracked send

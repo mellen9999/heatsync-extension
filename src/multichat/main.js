@@ -1087,8 +1087,7 @@ async function init() {
     // Own-message badge: only override when the echo matches a message we
     // tracked as sent FROM the extension input bar. That way echoes
     // originating from elsewhere (e.g. heatsync.org website) keep
-    // whatever platform tag the server attached — leaving room for a
-    // server-emitted [H] tag without us clobbering it.
+    // their own chat's platform tag.
     // peekSentHost only matches ext-input sends, so a hit IS the ownership
     // signal — and it works cross-origin (youtube.com/kick.com popout)
     // where currentUsername is null and a name guard would skip the retag,

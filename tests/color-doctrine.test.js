@@ -392,7 +392,7 @@ describe('colour doctrine — 8 colours', () => {
     ['src/background/10-kick-yt.js', [1, USER_COLOUR]],
     ['src/multichat/twitch-api.js', [11, USER_COLOUR]],
     ['src/multichat/input.js', [11, USER_COLOUR]],
-    ['src/multichat/main-messages.js', [7, USER_COLOUR]],
+    ['src/multichat/main-messages.js', [6, USER_COLOUR]],
     ['src/multichat/main-state.js', [1, USER_COLOUR]],
     ['src/multichat/main-live.js', [1, USER_COLOUR]],
     ['src/multichat/main-tabs.js', [3, USER_COLOUR]],

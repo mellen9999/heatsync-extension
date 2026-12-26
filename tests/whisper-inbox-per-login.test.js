@@ -71,15 +71,55 @@ describe('whisper inbox per login', () => {
     expect(disk['hs_whispers_v3:heatsync:7'].timeline.map((m) => m.text)).toEqual(['dm'])
   })
 
-  test('no login, or the old shared list: nothing is read and nothing written over', async () => {
-    const old = { timeline: [line('whose?')] }
+  test('the old list is claimed exactly once, by the first twitch login, and is not deleted', async () => {
+    const old = { timeline: [line('before'), line('old dm', 'heatsync')], users: {} }
     const disk = { hs_whispers_v2: structuredClone(old) }
-    const p = panel(disk, { twitch: '' })
+    const login = { twitch: '' }
+    const p = panel(disk, login)
     p.loadWhispers()
     await settle()
-    p.whisperSaveDebounced()
     expect(texts(p)).toEqual([])
     expect(disk).toEqual({ hs_whispers_v2: old })
+
+    login.twitch = '100000001'
+    p.whisperAccountChanged()
+    await settle()
+    expect(texts(p)).toEqual(['before'])
+    expect(disk.hs_whispers_claimed).toBe('100000001')
+    expect(disk['hs_whispers_v3:twitch:100000001'].timeline.map((m) => m.text)).toEqual(['before'])
+
+    login.twitch = '100000002'
+    await p.whisperCheckLogins()
+    await settle()
+    expect(texts(p)).toEqual([])
+    const fresh = panel(disk, login)
+    fresh.loadWhispers()
+    await settle()
+    expect(texts(fresh)).toEqual([])
+    expect(disk.hs_whispers_claimed).toBe('100000001')
+    expect(disk.hs_whispers_v2).toEqual(old)
+  })
+
+  test('signed out of heatsync, the twitch rows are kept and come back after a reload', async () => {
+    const disk = {}
+    const p = panel(disk, { twitch: '100000001' })
+    p.loadWhispers()
+    await settle()
+    p.whisperTimeline.push(line('kept'))
+    p.whisperSaveDebounced()
+    const again = panel(disk, { twitch: '100000001' })
+    again.loadWhispers()
+    await settle()
+    expect(texts(again)).toEqual(['kept'])
+  })
+
+  test('the older per-conversation list is claimed the same way', async () => {
+    const disk = { hs_whispers: { 'twitch:chatter_a': { msgs: [{ user: 'chatter_a', text: 'oldest', time: 1 }] } } }
+    const p = panel(disk, { twitch: '100000001' })
+    p.loadWhispers()
+    await settle()
+    expect(texts(p)).toEqual(['oldest'])
+    expect(disk.hs_whispers).toBeDefined()
   })
 })
 

@@ -177,10 +177,38 @@ function resolveSelfColor() {
 // The inbox on this device, one list per login: a twitch whisper belongs to the twitch account it was sent from or
 // to, a heatsync dm to the heatsync account, and neither is read under another. What is kept: the newest messages of
 // each conversation and the other person's name and colour, until trimmed, so the tab is still there after a reload.
-// The one list older builds kept (hs_whispers_v2, hs_whispers) names no side of its own: it is left as it is, unread.
 let whisperLogins = null // { twitch, heatsync }: the ids of what memory holds ('' = none); null until read
 let whisperLoadRun = 0
 const whisperKeyFor = (platform, id) => `hs_whispers_v3:${platform}:${id}`
+
+// The one list older builds kept names no side of its own. It goes once, to the first twitch login that reads it:
+// hs_whispers_claimed says whose it became, and the old keys stay as they were. Only its twitch rows: a heatsync
+// account's dms are the server's to send again.
+function whisperOldLists(stored) {
+  const v2 = stored.hs_whispers_v2
+  const v1 = { timeline: [], users: {} }
+  for (const [key, conv] of Object.entries(stored.hs_whispers || {})) {
+    if (!conv?.msgs) continue
+    const platform = conv.platform || (key.startsWith('hs:') ? 'heatsync' : 'twitch')
+    v1.users[key] = { platform, userId: conv.userId, displayName: conv.displayName, color: conv.color || '' }
+    for (const m of conv.msgs) {
+      v1.timeline.push({
+        user: m.self ? 'you' : m.user,
+        text: m.text,
+        color: m.color || '',
+        time: m.time,
+        self: !!m.self,
+        platform,
+        key,
+      })
+    }
+  }
+  return [v2, v1].filter(Boolean).map((data) => ({
+    timeline: (data.timeline || []).filter((m) => m.platform === 'twitch'),
+    users: Object.fromEntries(Object.entries(data.users || {}).filter(([, u]) => u.platform === 'twitch')),
+    lastKey: data.lastKey?.startsWith('twitch:') ? data.lastKey : null,
+  }))
+}
 
 async function whisperViewer() {
   const [tw, who] = await Promise.all([
@@ -223,10 +251,15 @@ function loadWhispers() {
         .filter(([, id]) => id)
         .map(([platform, id]) => whisperKeyFor(platform, id))
       const stored = keys.length ? await chrome.storage.local.get(keys) : {}
+      let old = []
+      if (me.twitch) {
+        const was = await chrome.storage.local.get(['hs_whispers_claimed', 'hs_whispers_v2', 'hs_whispers'])
+        if (!was.hs_whispers_claimed) old = whisperOldLists(was)
+      }
       if (run !== whisperLoadRun) return // the login changed again while this read
       const heldBeforeRead = whisperTimeline.length
       whisperLogins = me
-      for (const data of Object.values(stored)) {
+      for (const data of [...Object.values(stored), ...old]) {
         for (const msg of data?.timeline || []) {
           if (!_whisperTimelineHasTwin(whisperTimeline, msg)) whisperTimeline.push(msg)
         }
@@ -236,7 +269,11 @@ function loadWhispers() {
         if (data?.lastKey) lastWhisperKey = data.lastKey
       }
       whisperTimeline.sort((a, b) => a.time - b.time)
-      if (heldBeforeRead) whisperSaveDebounced()
+      // the claim and the rows it brought are written now, together with anything that landed before the read
+      if (old.length) {
+        saveWhispers()
+        await chrome.storage.local.set({ hs_whispers_claimed: me.twitch })
+      } else if (heldBeforeRead) whisperSaveDebounced()
 
       // Re-derive latestAt from any unread on disk so red-dot survives boot.
       const newest = whisperTimeline.reduce((mx, m) => (!m.self && m.time > mx ? m.time : mx), 0)

@@ -107,7 +107,7 @@ beforeEach(() => {
       },
       addEventListener: (type, fn) => listeners.push({ type, fn }),
     },
-    { requestIdleCallback: (fn) => idle.push({ fn }) },
+    { requestIdleCallback: (fn, o) => idle.push({ fn, timeout: o?.timeout }) },
     {
       get connection() {
         return { saveData: world.saveData }
@@ -206,6 +206,17 @@ describe('what is held stays within the cap, best first', () => {
     expect(images[600]).toContain('/mine/')
     expect(rig.emoteWarmFiles()).toHaveLength(600)
     expect(rig.emoteWarmFiles()[0]).toContain('/mine/')
+  })
+})
+
+describe('the first slice is prompt', () => {
+  test('a busy page starts the first slice within half a second, and every later slice within 300ms', () => {
+    for (let i = 0; i < 25; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    rig.emoteWarmSchedule()
+    expect(idle[0].timeout).toBeLessThanOrEqual(500)
+    idleRun()
+    tick(150)
+    expect(idle[0].timeout).toBeLessThanOrEqual(300)
   })
 })
 

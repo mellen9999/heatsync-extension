@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w χρήστης μήνυμα · /r μήνυμα · τα dm χρειάζονται λογαριασμό heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "συνδέσου στο twitch σε αυτόν τον browser για να δεις τα whispers σου στο twitch · τα dm χρειάζονται λογαριασμό heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "συνδέσου στο twitch ή στο kick σε αυτόν τον browser για να δεις ποιος λέει το όνομά σου"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← πίσω"
   },
-  "mc_misc_whisper_failed": {
-    "message": "το whisper απέτυχε"
-  },
   "mc_misc_hs_unreachable": {
     "message": "ο διακομιστής heatsync δεν είναι προσβάσιμος"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "δεν υπάρχει συνεδρία twitch"
   },
   "mc_misc_unknown_error": {
     "message": "άγνωστο σφάλμα"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "απαιτεί λογαριασμό heatsync συνδεδεμένο με το twitch · το ban, το timeout και η διαγραφή λειτουργούν και χωρίς αυτόν"
   },
-  "mc_whisper_open_twitch": {
-    "message": "άνοιξε μια καρτέλα twitch.tv για να στείλεις ψίθυρο"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "συνδέσου στο twitch.tv για να στείλεις ψίθυρο"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "συνδέσου στο twitch σε αυτόν τον browser για να εισαγάγεις τα follows σου, ταξινομημένα ανά ποιοι είναι live"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "άνοιγμα του πλαισίου φίλτρου συνομιλίας"
+  },
+  "wd_need": {
+    "message": "ψίθυροι χωρίς λογαριασμό heatsync: συνδέσου μία φορά στο twitch. τα λόγια σου πάνε απευθείας ανάμεσα σε εσένα και το twitch"
+  },
+  "wd_connect": {
+    "message": "σύνδεση ψιθύρων twitch"
+  },
+  "wd_more": {
+    "message": "οι ψίθυροι χρειάζονται μία ακόμη άδεια από το twitch"
+  },
+  "wd_steps": {
+    "message": "αντίγραψε τον κωδικό, πάτα άνοιγμα, επικόλλησέ τον εκεί και έγκρινε στο twitch"
+  },
+  "wd_copy": {
+    "message": "αντιγραφή κωδικού"
+  },
+  "wd_open": {
+    "message": "άνοιγμα heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "το twitch δεν κρατά ιστορικό ψιθύρων, οπότε εδώ φαίνονται οι ψίθυροι από τώρα"
+  },
+  "wd_connecting": {
+    "message": "σύνδεση με το twitch…"
+  },
+  "wd_disconnect": {
+    "message": "αποσύνδεση ψιθύρων"
+  },
+  "wd_revoked": {
+    "message": "το twitch διέκοψε την πρόσβαση στους ψιθύρους, συνδέσου ξανά"
+  },
+  "wd_err_heatsync": {
+    "message": "το heatsync δεν απαντά, δοκίμασε ξανά"
+  },
+  "wd_err_code": {
+    "message": "ο κωδικός έληξε, συνδέσου ξανά για νέο"
+  },
+  "wd_err_expired": {
+    "message": "η σύνδεση στο twitch έληξε, συνδέσου ξανά"
+  },
+  "wd_err_unreachable": {
+    "message": "το twitch δεν απαντά, δοκίμασε ξανά"
+  },
+  "wd_err_rejected": {
+    "message": "το twitch απέρριψε τον ψίθυρο: κενός, με απαγορευμένες λέξεις ή προς εσένα"
+  },
+  "wd_err_phone": {
+    "message": "το twitch θέλει επαληθευμένο τηλέφωνο στον λογαριασμό σου για αποστολή ψιθύρων: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "αυτό το άτομο δεν δέχεται ψιθύρους από εσένα ή ο λογαριασμός σου είναι περιορισμένος"
+  },
+  "wd_err_nouser": {
+    "message": "δεν υπάρχει τέτοιος χρήστης στο twitch"
+  },
+  "wd_err_rate": {
+    "message": "έφτασες το όριο ψιθύρων του twitch (40 νέα άτομα την ημέρα, 100 το λεπτό), περίμενε και δοκίμασε ξανά"
+  },
+  "wd_err_connect": {
+    "message": "σύνδεσε τους ψιθύρους twitch στην καρτέλα ψιθύρων και στείλε ξανά"
   }
 }

@@ -159,6 +159,29 @@
       padding: 20px;
       text-align: center;
     }
+    .hs-wd-status {
+      padding: 8px;
+      border-bottom: 1px solid var(--hs-border);
+    }
+    .hs-wd-code {
+      font-size: 20px;
+      font-weight: 700;
+      user-select: all;
+    }
+    .hs-wd-btn {
+      margin: 4px 6px 0 0;
+      padding: 2px 8px;
+      background: var(--hs-bg);
+      border: 1px solid var(--hs-border);
+      color: var(--hs-fg);
+      font: inherit;
+      cursor: pointer;
+    }
+    .hs-wd-btn:hover,
+    .hs-wd-btn:active {
+      background: var(--hs-fg);
+      color: var(--hs-bg);
+    }
     .hs-mc-empty-card {
       padding: 24px 16px;
       max-width: 360px;

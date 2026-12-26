@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w 使用者 訊息 · /r 訊息 · 私訊需要 heatsync 帳號"
   },
-  "mc_whisper_need_twitch": {
-    "message": "在此瀏覽器登入 twitch，即可查看你的 twitch 私語 · 私訊需要 heatsync 帳號"
-  },
   "mc_mentions_need_name": {
     "message": "在此瀏覽器登入 twitch 或 kick，即可看到誰提到了你的名字"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← 返回"
   },
-  "mc_misc_whisper_failed": {
-    "message": "私語傳送失敗"
-  },
   "mc_misc_hs_unreachable": {
     "message": "無法連線 heatsync 伺服器"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "無 twitch 工作階段"
   },
   "mc_misc_unknown_error": {
     "message": "未知錯誤"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "需要連結 twitch 的 heatsync 帳號 · 封鎖、禁言和刪除不需帳號也能用"
   },
-  "mc_whisper_open_twitch": {
-    "message": "開啟 twitch.tv 分頁才能發悄悄話"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "登入 twitch.tv 才能發悄悄話"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "在此瀏覽器登入 twitch，即可匯入你的追蹤，依直播中排序"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "開啟聊天篩選框"
+  },
+  "wd_need": {
+    "message": "不需 heatsync 帳號的悄悄話：登入一次 twitch 即可。內容在你和 twitch 之間直接傳送"
+  },
+  "wd_connect": {
+    "message": "連接 twitch 悄悄話"
+  },
+  "wd_more": {
+    "message": "悄悄話還需要一項 twitch 權限"
+  },
+  "wd_steps": {
+    "message": "複製代碼，按開啟，貼上後在 twitch 上核准"
+  },
+  "wd_copy": {
+    "message": "複製代碼"
+  },
+  "wd_open": {
+    "message": "開啟 heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch 不保存悄悄話紀錄，這裡只顯示從現在起的內容"
+  },
+  "wd_connecting": {
+    "message": "正在連接 twitch…"
+  },
+  "wd_disconnect": {
+    "message": "中斷悄悄話"
+  },
+  "wd_revoked": {
+    "message": "twitch 已終止悄悄話權限，請重新連接"
+  },
+  "wd_err_heatsync": {
+    "message": "無法連接 heatsync，請再試一次"
+  },
+  "wd_err_code": {
+    "message": "代碼已過期，請重新連接以取得新代碼"
+  },
+  "wd_err_expired": {
+    "message": "twitch 登入已過期，請重新連接"
+  },
+  "wd_err_unreachable": {
+    "message": "無法連接 twitch，請再試一次"
+  },
+  "wd_err_rejected": {
+    "message": "twitch 拒絕了這則悄悄話：內容空白、含封鎖字詞或傳給自己"
+  },
+  "wd_err_phone": {
+    "message": "傳送悄悄話需要在 twitch 帳號上驗證手機號碼：twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "對方不接收你的悄悄話，或你的帳號受到限制"
+  },
+  "wd_err_nouser": {
+    "message": "twitch 上沒有這位使用者"
+  },
+  "wd_err_rate": {
+    "message": "已達 twitch 悄悄話上限（每天 40 位新對象，每分鐘 100 則），請稍後再試"
+  },
+  "wd_err_connect": {
+    "message": "請在悄悄話分頁連接 twitch 悄悄話後再傳送"
   }
 }

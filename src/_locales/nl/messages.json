@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w gebruiker bericht · /r bericht · dm's hebben een heatsync-account nodig"
   },
-  "mc_whisper_need_twitch": {
-    "message": "log in op twitch in deze browser om je twitch-whispers te zien · dm's hebben een heatsync-account nodig"
-  },
   "mc_mentions_need_name": {
     "message": "log in op twitch of kick in deze browser om te zien wie je naam zegt"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← terug"
   },
-  "mc_misc_whisper_failed": {
-    "message": "whisper mislukt"
-  },
   "mc_misc_hs_unreachable": {
     "message": "heatsync-server onbereikbaar"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "geen twitch-sessie"
   },
   "mc_misc_unknown_error": {
     "message": "onbekende fout"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "heeft een heatsync-account nodig dat aan twitch gekoppeld is · ban, timeout en verwijderen werken ook zonder"
   },
-  "mc_whisper_open_twitch": {
-    "message": "open een twitch.tv-tab om te fluisteren"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "log in op twitch.tv om te fluisteren"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "log in op twitch in deze browser om je follows te importeren, gesorteerd op wie live is"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "open het filtervak van de chat"
+  },
+  "wd_need": {
+    "message": "fluisteren zonder heatsync-account: log één keer in bij twitch. je woorden gaan rechtstreeks tussen jou en twitch"
+  },
+  "wd_connect": {
+    "message": "twitch-fluisteren koppelen"
+  },
+  "wd_more": {
+    "message": "fluisteren vraagt nog één twitch-toestemming"
+  },
+  "wd_steps": {
+    "message": "kopieer de code, druk op openen, plak hem daar en keur goed op twitch"
+  },
+  "wd_copy": {
+    "message": "code kopiëren"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli openen"
+  },
+  "wd_history": {
+    "message": "twitch bewaart geen fluistergeschiedenis, dus hier zie je berichten vanaf nu"
+  },
+  "wd_connecting": {
+    "message": "verbinden met twitch…"
+  },
+  "wd_disconnect": {
+    "message": "fluisteren loskoppelen"
+  },
+  "wd_revoked": {
+    "message": "twitch heeft de toegang tot fluisteren beëindigd, koppel opnieuw"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync niet bereikbaar, probeer het opnieuw"
+  },
+  "wd_err_code": {
+    "message": "de code is verlopen, koppel opnieuw voor een nieuwe"
+  },
+  "wd_err_expired": {
+    "message": "de twitch-aanmelding is verlopen, koppel opnieuw"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch niet bereikbaar, probeer het opnieuw"
+  },
+  "wd_err_rejected": {
+    "message": "twitch weigerde dit bericht: leeg, geblokkeerde woorden of aan jezelf"
+  },
+  "wd_err_phone": {
+    "message": "twitch vraagt een geverifieerd telefoonnummer op je account om te fluisteren: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "deze persoon accepteert geen fluisterberichten van jou, of je account is beperkt"
+  },
+  "wd_err_nouser": {
+    "message": "twitch kent die gebruiker niet"
+  },
+  "wd_err_rate": {
+    "message": "fluisterlimiet van twitch bereikt (40 nieuwe mensen per dag, 100 per minuut), wacht en probeer opnieuw"
+  },
+  "wd_err_connect": {
+    "message": "koppel twitch-fluisteren in het fluistertabblad en verstuur opnieuw"
   }
 }

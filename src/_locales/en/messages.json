@@ -3407,9 +3407,6 @@
   "mc_whisper_empty_out": {
     "message": "/w user msg · /r msg · dms need a heatsync account"
   },
-  "mc_whisper_need_twitch": {
-    "message": "sign in to twitch in this browser to see your twitch whispers · dms need a heatsync account"
-  },
   "mc_mentions_need_name": {
     "message": "sign in to twitch or kick in this browser to see who says your name"
   },
@@ -4598,9 +4595,6 @@
   "mc_feed_back": {
     "message": "← back"
   },
-  "mc_misc_whisper_failed": {
-    "message": "whisper failed"
-  },
   "mc_misc_hs_unreachable": {
     "message": "heatsync server unreachable"
   },
@@ -4611,9 +4605,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "no twitch session"
   },
   "mc_misc_unknown_error": {
     "message": "unknown error"
@@ -8381,12 +8372,6 @@
   "mc_mod_needs_account": {
     "message": "needs a heatsync account linked to twitch · ban, timeout and delete work without one"
   },
-  "mc_whisper_open_twitch": {
-    "message": "open a twitch.tv tab to whisper"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "log in on twitch.tv to whisper"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "log in to twitch in this browser to import your follows, sorted by who's live"
   },
@@ -8803,5 +8788,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "open the chat filter box"
+  },
+  "wd_need": {
+    "message": "whispers with no heatsync account: log in to twitch once. your words go straight between you and twitch"
+  },
+  "wd_connect": {
+    "message": "connect twitch whispers"
+  },
+  "wd_more": {
+    "message": "whispers need one more twitch permission"
+  },
+  "wd_steps": {
+    "message": "copy the code, press open, paste it there, then approve on twitch"
+  },
+  "wd_copy": {
+    "message": "copy code"
+  },
+  "wd_open": {
+    "message": "open heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch keeps no whisper history, so this shows whispers from now on"
+  },
+  "wd_connecting": {
+    "message": "connecting to twitch…"
+  },
+  "wd_disconnect": {
+    "message": "disconnect whispers"
+  },
+  "wd_revoked": {
+    "message": "twitch ended whisper access, connect again"
+  },
+  "wd_err_heatsync": {
+    "message": "could not reach heatsync, try again"
+  },
+  "wd_err_code": {
+    "message": "that code ran out, connect again for a new one"
+  },
+  "wd_err_expired": {
+    "message": "the twitch login expired, connect again"
+  },
+  "wd_err_unreachable": {
+    "message": "could not reach twitch, try again"
+  },
+  "wd_err_rejected": {
+    "message": "twitch refused this whisper: empty, blocked words, or sent to yourself"
+  },
+  "wd_err_phone": {
+    "message": "twitch needs a verified phone on your account to send whispers: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "this person does not take whispers from you, or your account is restricted"
+  },
+  "wd_err_nouser": {
+    "message": "twitch has no such user"
+  },
+  "wd_err_rate": {
+    "message": "twitch whisper limit reached (40 new people a day, 100 a minute), wait and try again"
+  },
+  "wd_err_connect": {
+    "message": "connect twitch whispers in the whispers tab, then send again"
   }
 }

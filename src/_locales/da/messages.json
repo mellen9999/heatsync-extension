@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w bruger besked · /r besked · dm kræver en heatsync-konto"
   },
-  "mc_whisper_need_twitch": {
-    "message": "log ind på twitch i denne browser for at se dine twitch-whispers · dm kræver en heatsync-konto"
-  },
   "mc_mentions_need_name": {
     "message": "log ind på twitch eller kick i denne browser for at se, hvem der siger dit navn"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← tilbage"
   },
-  "mc_misc_whisper_failed": {
-    "message": "whisper mislykkedes"
-  },
   "mc_misc_hs_unreachable": {
     "message": "heatsync-serveren er utilgængelig"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "ingen twitch-session"
   },
   "mc_misc_unknown_error": {
     "message": "ukendt fejl"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "kræver en heatsync-konto knyttet til twitch · ban, timeout og slet virker uden"
   },
-  "mc_whisper_open_twitch": {
-    "message": "åbn en twitch.tv-fane for at hviske"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "log ind på twitch.tv for at hviske"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "log ind på twitch i denne browser for at importere dine følgere, sorteret efter hvem der er live"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "åbn chatfilterfeltet"
+  },
+  "wd_need": {
+    "message": "hviskninger uden heatsync-konto: log ind på twitch én gang. dine ord går direkte mellem dig og twitch"
+  },
+  "wd_connect": {
+    "message": "forbind twitch-hviskninger"
+  },
+  "wd_more": {
+    "message": "hviskninger kræver en tilladelse mere fra twitch"
+  },
+  "wd_steps": {
+    "message": "kopiér koden, tryk åbn, sæt den ind der, og godkend på twitch"
+  },
+  "wd_copy": {
+    "message": "kopiér kode"
+  },
+  "wd_open": {
+    "message": "åbn heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch gemmer ingen hviskehistorik, så her vises hviskninger fra nu af"
+  },
+  "wd_connecting": {
+    "message": "forbinder til twitch…"
+  },
+  "wd_disconnect": {
+    "message": "afbryd hviskninger"
+  },
+  "wd_revoked": {
+    "message": "twitch lukkede adgangen til hviskninger, forbind igen"
+  },
+  "wd_err_heatsync": {
+    "message": "kunne ikke nå heatsync, prøv igen"
+  },
+  "wd_err_code": {
+    "message": "koden udløb, forbind igen for at få en ny"
+  },
+  "wd_err_expired": {
+    "message": "twitch-login udløb, forbind igen"
+  },
+  "wd_err_unreachable": {
+    "message": "kunne ikke nå twitch, prøv igen"
+  },
+  "wd_err_rejected": {
+    "message": "twitch afviste hviskningen: tom, blokerede ord, eller sendt til dig selv"
+  },
+  "wd_err_phone": {
+    "message": "twitch kræver et bekræftet telefonnummer på din konto for at sende hviskninger: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "denne person tager ikke imod hviskninger fra dig, eller din konto er begrænset"
+  },
+  "wd_err_nouser": {
+    "message": "twitch har ingen bruger med det navn"
+  },
+  "wd_err_rate": {
+    "message": "grænsen for twitch-hviskninger er nået (40 nye personer om dagen, 100 i minuttet), vent og prøv igen"
+  },
+  "wd_err_connect": {
+    "message": "forbind twitch-hviskninger under fanen hviskninger, og send igen"
   }
 }

@@ -35,6 +35,10 @@ without them, and each leaves the browser on its own rather than on one command:
 - personalCommunications: heatsync DMs (/api/dm), Twitch whispers sent through
   heatsync.org (/api/twitch/whisper), heatsync feed posts and replies, and the
   sent-line report described below.
+  With no heatsync account, a person can connect Twitch whispers: words go
+  straight to Twitch (api.twitch.tv, eventsub.wss.twitch.tv) and are kept in
+  memory only; heatsync.org brokers the Twitch sign-in and its renewals and
+  stores no login. The token is kept encrypted on the device.
 - browsingActivity: which Twitch/Kick/YouTube channel is open, so heatsync.org
   can serve that channel's emotes, cosmetics, recent messages and live status
   and archive its public chat. Nothing outside those three sites.

@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w pengguna mesej · /r mesej · dm perlukan akaun heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "log masuk ke twitch dalam pelayar ini untuk melihat whisper twitch anda · dm perlukan akaun heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "log masuk ke twitch atau kick dalam pelayar ini untuk melihat siapa yang menyebut nama anda"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← kembali"
   },
-  "mc_misc_whisper_failed": {
-    "message": "whisper gagal"
-  },
   "mc_misc_hs_unreachable": {
     "message": "pelayan heatsync tak dapat dicapai"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "tiada sesi twitch"
   },
   "mc_misc_unknown_error": {
     "message": "ralat tak diketahui"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "perlukan akaun heatsync yang dipautkan ke twitch · ban, timeout dan padam berfungsi tanpanya"
   },
-  "mc_whisper_open_twitch": {
-    "message": "buka tab twitch.tv untuk berbisik"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "log masuk ke twitch.tv untuk berbisik"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "log masuk ke twitch dalam pelayar ini untuk mengimport ikutan anda, disusun mengikut siapa yang live"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "buka kotak tapis sembang"
+  },
+  "wd_need": {
+    "message": "bisikan tanpa akaun heatsync: log masuk twitch sekali sahaja. kata-kata anda terus antara anda dan twitch"
+  },
+  "wd_connect": {
+    "message": "sambung bisikan twitch"
+  },
+  "wd_more": {
+    "message": "bisikan perlukan satu lagi kebenaran twitch"
+  },
+  "wd_steps": {
+    "message": "salin kod, tekan buka, tampal di sana, kemudian luluskan di twitch"
+  },
+  "wd_copy": {
+    "message": "salin kod"
+  },
+  "wd_open": {
+    "message": "buka heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch tidak menyimpan sejarah bisikan, jadi di sini hanya bisikan mulai sekarang"
+  },
+  "wd_connecting": {
+    "message": "menyambung ke twitch…"
+  },
+  "wd_disconnect": {
+    "message": "putuskan bisikan"
+  },
+  "wd_revoked": {
+    "message": "twitch telah menamatkan akses bisikan, sambung semula"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync tidak dapat dihubungi, cuba lagi"
+  },
+  "wd_err_code": {
+    "message": "kod sudah tamat tempoh, sambung semula untuk kod baharu"
+  },
+  "wd_err_expired": {
+    "message": "log masuk twitch sudah tamat tempoh, sambung semula"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch tidak dapat dihubungi, cuba lagi"
+  },
+  "wd_err_rejected": {
+    "message": "twitch menolak bisikan ini: kosong, perkataan disekat, atau dihantar kepada diri sendiri"
+  },
+  "wd_err_phone": {
+    "message": "twitch perlukan telefon yang disahkan pada akaun anda untuk menghantar bisikan: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "orang ini tidak menerima bisikan anda, atau akaun anda dihadkan"
+  },
+  "wd_err_nouser": {
+    "message": "tiada pengguna itu di twitch"
+  },
+  "wd_err_rate": {
+    "message": "had bisikan twitch dicapai (40 orang baharu sehari, 100 seminit), tunggu dan cuba lagi"
+  },
+  "wd_err_connect": {
+    "message": "sambung bisikan twitch di tab bisikan, kemudian hantar semula"
   }
 }

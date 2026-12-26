@@ -137,12 +137,10 @@ function whisperHint() {
   return t(hasTwitch ? 'mc_whisper_hint' : 'mc_whisper_hint_dm')
 }
 
-// What the empty whispers tab says. Signed out of heatsync, twitch whispers still work (the browser's own twitch
-// login) but dms do not: it says which of the two is missing instead of a command line that cannot work yet.
+// What the empty whispers tab says. Signed out of heatsync, twitch whispers still work (connected in the box above)
+// but dms do not: it says so instead of a command line that cannot work yet.
 function whisperEmptyText() {
-  if (hsAuthToken) return whisperHint()
-  const hasTwitch = !!(currentUsername || (typeof authState !== 'undefined' && authState?.nick))
-  return t(hasTwitch ? 'mc_whisper_empty_out' : 'mc_whisper_need_twitch')
+  return hsAuthToken ? whisperHint() : t('mc_whisper_empty_out')
 }
 
 // Resolve own color from IRC buffers, chat DOM, or Twitch cookie color
@@ -230,14 +228,20 @@ async function saveWhispers() {
   if (!whisperLogins) return false // whose list this is is not known yet: the read writes what arrived before it
   try {
     trimWhisperTimeline()
+    // rows read straight from twitch on the device's own login (direct) are memory only, and so are the people
+    // known only from them
+    const memoryOnly = new Set(whisperTimeline.filter((m) => m.direct).map((m) => m.key))
+    for (const m of whisperTimeline) if (!m.direct && !m.unkept) memoryOnly.delete(m.key)
+    const kept = (key, u) => u.platform && !u.unkept && !memoryOnly.has(key)
     const out = {}
     for (const [platform, id] of Object.entries(whisperLogins)) {
       if (!id) continue
       out[whisperKeyFor(platform, id)] = {
-        timeline: whisperTimeline.filter((m) => m.platform === platform && !m.unkept),
-        users: Object.fromEntries([...whisperUsers].filter(([, u]) => u.platform === platform && !u.unkept)),
+        timeline: whisperTimeline.filter((m) => m.platform === platform && !m.unkept && !m.direct),
+        users: Object.fromEntries([...whisperUsers].filter(([k, u]) => u.platform === platform && kept(k, u))),
         lastKey:
-          whisperUsers.get(lastWhisperKey)?.platform === platform && !whisperUsers.get(lastWhisperKey).unkept
+          whisperUsers.get(lastWhisperKey)?.platform === platform &&
+          kept(lastWhisperKey, whisperUsers.get(lastWhisperKey))
             ? lastWhisperKey
             : null,
       }
@@ -334,6 +338,8 @@ function handleIncomingWhisper(msg) {
   // server's dm_new push (ungated). One check here covers both: a user who
   // switched whispers off gets none.
   if (gateAtBoot('whispers') === false) return
+  // one path at a time: while the device's own twitch socket reads whispers, the irc copy is not taken
+  if (msg.src === 'irc' && typeof wdLive === 'function' && wdLive()) return
   // Blocked users can't reach you via Twitch whisper — no timeline entry, no
   // red-dot/badge, no popup. (These are Twitch whispers, not HeatSync DMs,
   // so there is no server-side gate like DMs have.) Checked BEFORE the
@@ -366,6 +372,8 @@ function handleIncomingWhisper(msg) {
     id: msg.id || '',
     // whose emotes the words may read as (the sender's own set); rows saved before this carry none
     userId: msg.userId ? String(msg.userId) : '',
+    // read straight from twitch on this device's own login: memory only, never saved
+    ...(msg.direct && { direct: true }),
   })
   trimWhisperTimeline()
   lastWhisperKey = key
@@ -665,41 +673,23 @@ function handleDmTyping(userId, threadId) {
   setTimeout(() => row.remove(), WHISPER_TYPING_MS)
 }
 
-// Direct whisper using the page's twitch.tv session. Sends from whichever
-// Twitch acct is logged in on twitch.tv, independent of any HS JWT.
-//
-// Must ride Twitch's OWN Apollo client (MAIN-world apolloMutate). A direct
-// gql.twitch.tv POST — even with a freshly-minted Client-Integrity JWT — gets
-// rejected as "failed integrity check"; the token only validates when attached
-// via Apollo's link chain (fingerprint + session correlation). The SendWhisper
-// Document is loaded from Twitch's webpack by searchTerm. Mirrors _followMutation.
-async function sendTwitchWhisperDirect(toUserId, message) {
-  const { loggedIn } = await getTwitchLoginAsync()
-  if (!loggedIn) return { ok: false, noToken: true }
-  const nonce = crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2, 12)}`
-  const variables = { input: { recipientUserID: String(toUserId), message: String(message), nonce } }
-  const result = await apolloMutate({ searchTerm: 'SendWhisper', variables, resultField: 'sendWhisper' })
-  if (result?.ok) return { ok: true }
-  const errMsg = String(result?.error || t('mc_misc_whisper_failed'))
-  return { ok: false, error: errMsg, integrity: /integrity/i.test(errMsg) }
-}
+// A twitch whisper goes out one of three ways, in this order. Official twitch api only: never twitch's website api,
+// never the twitch.tv page's own login, so it is the same on twitch.tv, kick.com and youtube.com.
+//  (a) the browser's own twitch connection, made once in the whispers tab (whispers-direct.js): straight to twitch's
+//      Send Whisper, nothing passes through heatsync
+//  (b) heatsync's /api/twitch/whisper, when signed in with twitch linked (Send Whisper with the stored login)
+//  (c) neither: the whispers tab says to connect twitch
+// `key` is the conversation ("twitch:login"), for the sent row (a) draws.
+async function sendTwitchWhisper(toUserId, message, key = '') {
+  if (typeof wdCanSend === 'function' && wdCanSend()) return wdSend(toUserId, message, key)
 
-// Whisper send: heatsync server proxy (Helix /helix/whispers with the user's
-// stored Twitch OAuth + user:manage:whispers scope) is the primary path —
-// ToS-clean and works from any origin since it doesn't need Client-Integrity.
-//
-// Direct GQL fallback only runs on twitch.tv pages where the MAIN-world proxy
-// can mint a Client-Integrity JWT. Off twitch.tv (kick.com, youtube.com) the
-// integrity service rejects mutations as "failed integrity check" no matter
-// what, so the fallback is structurally dead and we short-circuit it to
-// surface the real proxy error (usually "log in to heatsync" / "link twitch")
-// instead of a misleading integrity message.
-//
-// On-twitch fallback still covers: (1) heatsync server unreachable, (2) the
-// user's heatsync-linked Twitch account differs from the active twitch.tv
-// session and they want to whisper-from the active session.
-async function sendTwitchWhisper(toUserId, message) {
-  const onTwitch = _isOnTwitchPage()
+  const connect = () => {
+    const emsg = t('wd_err_connect')
+    showToast(emsg, 'error')
+    if (typeof wdNeedConnect === 'function') wdNeedConnect()
+    return { ok: false, error: emsg, errorKind: 'auth' }
+  }
+  if (!hsAuthToken) return connect()
 
   let serverResp = null
   let serverThrew = false
@@ -715,73 +705,27 @@ async function sendTwitchWhisper(toUserId, message) {
 
   const respStatus = Number(serverResp?.status) || 0
   const respError = String(serverResp?.error || '')
-  const isAuthFail = respStatus === 401 && /no twitch token|not authenticated|re-login/i.test(respError)
-  // Distinct from auth: the account is logged in but its twitch OAuth is missing
-  // the user:manage:whispers scope. The server flags this structurally — the old
-  // regex missed it (says "re-link", not "re-login"), so it fell through to a
-  // generic "retry" that just re-hit the same failing endpoint forever. Needs a
-  // relink-with-scope CTA, not a retry.
-  // Belt-and-braces: also classify by error text — live responses have carried
-  // the "re-link" message without the structural flag (and non-401 statuses),
-  // which fell through to the dead-end generic retry span.
-  const needsRelink =
+  // the account has no twitch login for heatsync to send with
+  if (respStatus === 401 && /no twitch token|not authenticated|re-login/i.test(respError)) return connect()
+  // Distinct from auth: the account is logged in but its twitch OAuth is missing the user:manage:whispers scope.
+  // The server flags this structurally; also classified by error text, as live responses have carried the
+  // "re-link" message without the flag. Needs a relink-with-scope CTA, not a retry.
+  if (
     (respStatus === 401 && (serverResp?.relink_required || serverResp?.scope_pack === 'whispers')) ||
     /re-?link/i.test(respError)
-
-  // Off twitch.tv: direct GQL can't get integrity, so don't pretend to retry.
-  // Surface the real proxy error — actionable for the user.
-  if (!onTwitch) {
-    if (needsRelink) {
-      const emsg = respError || t('mc_whisper_not_enabled')
-      showToast(emsg, 'error')
-      return { ok: false, error: emsg, errorKind: 'relink' }
-    }
-    if (isAuthFail) {
-      // the heatsync route has no twitch token, and off twitch.tv there is no fallback: what
-      // sends a whisper is the browser's own twitch session, which only a twitch.tv tab has
-      showToast(t('mc_whisper_open_twitch'), 'error')
-      return { ok: false, error: t('mc_whisper_open_twitch'), errorKind: 'auth' }
-    }
-    if (serverThrew || respStatus >= 500 || !serverResp) {
-      const msg = t('mc_misc_hs_unreachable')
-      showToast(t('mc_whisper_failed', [msg]), 'error')
-      return { ok: false, error: msg, errorKind: 'server' }
-    }
-    const errText = respError || t('mc_misc_twitch_error', [String(respStatus)])
-    showToast(t('mc_whisper_failed', [errText]), 'error')
-    return { ok: false, error: errText }
+  ) {
+    const emsg = respError || t('mc_whisper_not_enabled')
+    showToast(emsg, 'error')
+    return { ok: false, error: emsg, errorKind: 'relink' }
   }
-
-  // On twitch.tv: direct GQL fallback. Integrity mintable here.
-  try {
-    const direct = await sendTwitchWhisperDirect(toUserId, message)
-    if (direct.ok) return { ok: true }
-    if (direct.noToken) {
-      showToast(t('mc_whisper_twitch_login'), 'error')
-      return { ok: false, error: t('mc_misc_no_twitch_session'), errorKind: 'auth' }
-    }
-    // The GQL fallback failed too — but if the PROXY already told us why
-    // (twitch OAuth missing user:manage:whispers), that's the only error the
-    // user can act on. Surfacing the fallback's internals instead
-    // ("apollo client or webpack module not found") buried the fix behind a
-    // dead-end retry: the off-twitch branch above gets this right, on-twitch
-    // skipped straight past it. Prefer the actionable reason + relink CTA.
-    if (needsRelink) {
-      const emsg = respError || t('mc_whisper_not_enabled')
-      showToast(emsg, 'error')
-      return { ok: false, error: emsg, errorKind: 'relink' }
-    }
-    showToast(t('mc_whisper_failed', [direct.error || t('mc_common_unknown')]), 'error')
-    return { ok: false, error: direct.error || t('mc_common_unknown') }
-  } catch (e) {
-    if (needsRelink) {
-      const emsg = respError || t('mc_whisper_not_enabled')
-      showToast(emsg, 'error')
-      return { ok: false, error: emsg, errorKind: 'relink' }
-    }
-    showToast(t('mc_whisper_failed', [e.message]), 'error')
-    return { ok: false, error: e.message }
+  if (serverThrew || respStatus >= 500 || !serverResp) {
+    const msg = t('mc_misc_hs_unreachable')
+    showToast(t('mc_whisper_failed', [msg]), 'error')
+    return { ok: false, error: msg, errorKind: 'server' }
   }
+  const errText = respError || t('mc_misc_twitch_error', [String(respStatus)])
+  showToast(t('mc_whisper_failed', [errText]), 'error')
+  return { ok: false, error: errText }
 }
 
 // One id per dm line (the server runs a send carrying it once, site: server/lib/dm-send-once.ts). The id belongs to
@@ -866,8 +810,14 @@ async function sendWhisperMessage(key, text, opts = {}) {
   let errorKind = ''
   try {
     if (key.startsWith('twitch:')) {
-      const resp = await sendTwitchWhisper(userInfo.userId, text)
+      const direct = typeof wdCanSend === 'function' && wdCanSend()
+      if (direct) msg.direct = true
+      const resp = await sendTwitchWhisper(userInfo.userId, text, key)
       ok = !!resp.ok
+      if (direct && resp.id) {
+        msg.id = resp.id
+        _whisperMarkSeen(_whisperDedupKey('twitch-sent', resp.id))
+      }
       errMsg = resp.error || ''
       errorKind = resp.errorKind || ''
     } else if (key.startsWith('hsg:')) {
@@ -1031,6 +981,9 @@ function renderWhispersTab() {
   // What the server kept while this device was closed (twitch whispers; signed out, nothing is asked)
   askServerWhispers()
 
+  if (typeof wdSync === 'function') wdSync()
+  const directStatus = typeof wdStatusEl === 'function' ? wdStatusEl() : null
+
   // Mark as read — server-backed, fans out to other clients via WS.
   bumpSeen('whispers')
   dmGroupsMarkRead()
@@ -1049,11 +1002,13 @@ function renderWhispersTab() {
       emptyDiv.textContent = whisperEmptyText()
     }
     msgsEl.appendChild(emptyDiv)
+    if (directStatus) msgsEl.prepend(directStatus)
     return
   }
 
   msgsEl.replaceChildren()
   const frag = document.createDocumentFragment()
+  if (directStatus) frag.appendChild(directStatus)
   const toRender = whisperTimeline.slice(-WHISPER_DRAWN_ROWS)
   let zebraCount = 0
 

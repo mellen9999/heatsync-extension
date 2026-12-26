@@ -207,7 +207,7 @@ describe('send: the body of the dm', () => {
   test('a twitch whisper is untouched: text only, nothing shipped, nothing asked of the law', async () => {
     const h = harness({ refs: SHIPPED })
     await h.sendWhisperMessage('twitch:b', 'hi MyEmote', { box: rig.box })
-    expect(h.calls).toEqual([['twitch', '9', 'hi MyEmote']])
+    expect(h.calls).toEqual([['twitch', '9', 'hi MyEmote', 'twitch:b']])
     expect(h.timeline[0].refs).toBeUndefined()
   })
 

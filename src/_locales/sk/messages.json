@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w používateľ správa · /r správa · dm potrebujú účet heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "prihlás sa na twitch v tomto prehliadači, aby si videl svoje whispery z twitchu · dm potrebujú účet heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "prihlás sa na twitch alebo kick v tomto prehliadači, aby si videl, kto hovorí tvoje meno"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← späť"
   },
-  "mc_misc_whisper_failed": {
-    "message": "šepot zlyhal"
-  },
   "mc_misc_hs_unreachable": {
     "message": "server heatsync je nedostupný"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "žiadna relácia twitchu"
   },
   "mc_misc_unknown_error": {
     "message": "neznáma chyba"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "vyžaduje účet heatsync prepojený s twitchom · ban, timeout a zmazanie fungujú aj bez neho"
   },
-  "mc_whisper_open_twitch": {
-    "message": "otvor kartu twitch.tv a pošli šepkanie"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "prihlás sa na twitch.tv a pošli šepkanie"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "prihlás sa v tomto prehliadači na twitch a naimportuj sledovaných, zoradených podľa toho, kto je naživo"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "otvoriť pole filtra chatu"
+  },
+  "wd_need": {
+    "message": "šepoty bez účtu heatsync: prihlás sa raz na twitch. tvoje slová idú priamo medzi tebou a twitchom"
+  },
+  "wd_connect": {
+    "message": "pripojiť šepoty z twitchu"
+  },
+  "wd_more": {
+    "message": "šepoty potrebujú ešte jedno povolenie od twitchu"
+  },
+  "wd_steps": {
+    "message": "skopíruj kód, stlač otvoriť, vlož ho tam a potvrď na twitchi"
+  },
+  "wd_copy": {
+    "message": "kopírovať kód"
+  },
+  "wd_open": {
+    "message": "otvoriť heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch neuchováva históriu šepotov, takže sa tu zobrazia šepoty odteraz"
+  },
+  "wd_connecting": {
+    "message": "pripájanie k twitchu…"
+  },
+  "wd_disconnect": {
+    "message": "odpojiť šepoty"
+  },
+  "wd_revoked": {
+    "message": "twitch ukončil prístup k šepotom, pripoj znova"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync je nedostupný, skús to znova"
+  },
+  "wd_err_code": {
+    "message": "kód vypršal, pripoj znova pre nový"
+  },
+  "wd_err_expired": {
+    "message": "prihlásenie na twitch vypršalo, pripoj znova"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch je nedostupný, skús to znova"
+  },
+  "wd_err_rejected": {
+    "message": "twitch tento šepot odmietol: prázdny, zakázané slová alebo poslaný sebe"
+  },
+  "wd_err_phone": {
+    "message": "twitch vyžaduje na posielanie šepotov overený telefón na účte: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "tento človek od teba šepoty neprijíma alebo je tvoj účet obmedzený"
+  },
+  "wd_err_nouser": {
+    "message": "taký používateľ na twitchi nie je"
+  },
+  "wd_err_rate": {
+    "message": "dosiahnutý limit šepotov na twitchi (40 nových ľudí denne, 100 za minútu), počkaj a skús to znova"
+  },
+  "wd_err_connect": {
+    "message": "pripoj šepoty z twitchu na karte šepotov a pošli znova"
   }
 }

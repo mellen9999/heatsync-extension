@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w ユーザー メッセージ · /r メッセージ · DMにはheatsyncアカウントが必要です"
   },
-  "mc_whisper_need_twitch": {
-    "message": "このブラウザでtwitchにログインすると、twitchのウィスパーが表示されます · DMにはheatsyncアカウントが必要です"
-  },
   "mc_mentions_need_name": {
     "message": "このブラウザでtwitchまたはkickにログインすると、あなたの名前を呼んだ人が表示されます"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← 戻る"
   },
-  "mc_misc_whisper_failed": {
-    "message": "ウィスパーに失敗"
-  },
   "mc_misc_hs_unreachable": {
     "message": "heatsync サーバーに接続できない"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "twitch セッションなし"
   },
   "mc_misc_unknown_error": {
     "message": "不明なエラー"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "twitch と連携した heatsync アカウントが必要です · ban・timeout・削除はアカウントなしで使えます"
   },
-  "mc_whisper_open_twitch": {
-    "message": "ささやくには twitch.tv のタブを開いてください"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "ささやくには twitch.tv にログインしてください"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "このブラウザで twitch にログインすると、フォロー中を配信中の順で取り込めます"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "チャットのフィルター欄を開く"
+  },
+  "wd_need": {
+    "message": "heatsync アカウントなしのウィスパー: twitch に一度ログインするだけ。内容はあなたと twitch の間で直接やり取りされます"
+  },
+  "wd_connect": {
+    "message": "twitch ウィスパーを接続"
+  },
+  "wd_more": {
+    "message": "ウィスパーには twitch の権限がもう一つ必要です"
+  },
+  "wd_steps": {
+    "message": "コードをコピーし、開くを押して貼り付け、twitch で承認してください"
+  },
+  "wd_copy": {
+    "message": "コードをコピー"
+  },
+  "wd_open": {
+    "message": "heatsync.org/cli を開く"
+  },
+  "wd_history": {
+    "message": "twitch はウィスパー履歴を残さないため、ここにはこれ以降の分が表示されます"
+  },
+  "wd_connecting": {
+    "message": "twitch に接続中…"
+  },
+  "wd_disconnect": {
+    "message": "ウィスパーを切断"
+  },
+  "wd_revoked": {
+    "message": "twitch がウィスパーへのアクセスを終了しました。もう一度接続してください"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync に接続できません。もう一度お試しください"
+  },
+  "wd_err_code": {
+    "message": "コードの期限が切れました。もう一度接続して新しいコードを取得してください"
+  },
+  "wd_err_expired": {
+    "message": "twitch のログインが期限切れです。もう一度接続してください"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch に接続できません。もう一度お試しください"
+  },
+  "wd_err_rejected": {
+    "message": "twitch がこのウィスパーを拒否しました: 空、禁止ワード、または自分宛てです"
+  },
+  "wd_err_phone": {
+    "message": "ウィスパーの送信には twitch アカウントの電話番号認証が必要です: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "この相手はあなたのウィスパーを受け付けないか、アカウントが制限されています"
+  },
+  "wd_err_nouser": {
+    "message": "そのユーザーは twitch にいません"
+  },
+  "wd_err_rate": {
+    "message": "twitch のウィスパー上限です (新しい相手は1日40人、1分100件)。少し待って再度お試しください"
+  },
+  "wd_err_connect": {
+    "message": "ウィスパータブで twitch ウィスパーを接続してから、もう一度送信してください"
   }
 }

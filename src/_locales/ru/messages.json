@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w ник сообщение · /r сообщение · для личных сообщений нужен аккаунт heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "войди в twitch в этом браузере, чтобы видеть свои шёпоты twitch · для личных сообщений нужен аккаунт heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "войди в twitch или kick в этом браузере, чтобы видеть, кто называет твоё имя"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← назад"
   },
-  "mc_misc_whisper_failed": {
-    "message": "не удалось отправить шёпот"
-  },
   "mc_misc_hs_unreachable": {
     "message": "сервер heatsync недоступен"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "нет сессии twitch"
   },
   "mc_misc_unknown_error": {
     "message": "неизвестная ошибка"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "нужен аккаунт heatsync, привязанный к twitch · бан, таймаут и удаление работают и без него"
   },
-  "mc_whisper_open_twitch": {
-    "message": "открой вкладку twitch.tv, чтобы отправить шёпот"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "войди на twitch.tv, чтобы отправить шёпот"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "войди в twitch в этом браузере, чтобы импортировать подписки, отсортированные по тому, кто в эфире"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "открыть поле фильтра чата"
+  },
+  "wd_need": {
+    "message": "личные сообщения без аккаунта heatsync: войдите в twitch один раз. ваши слова идут напрямую между вами и twitch"
+  },
+  "wd_connect": {
+    "message": "подключить личные сообщения twitch"
+  },
+  "wd_more": {
+    "message": "для личных сообщений нужно ещё одно разрешение twitch"
+  },
+  "wd_steps": {
+    "message": "скопируйте код, нажмите открыть, вставьте его там и подтвердите на twitch"
+  },
+  "wd_copy": {
+    "message": "копировать код"
+  },
+  "wd_open": {
+    "message": "открыть heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch не хранит историю личных сообщений, поэтому здесь видны сообщения с этого момента"
+  },
+  "wd_connecting": {
+    "message": "подключение к twitch…"
+  },
+  "wd_disconnect": {
+    "message": "отключить сообщения"
+  },
+  "wd_revoked": {
+    "message": "twitch закрыл доступ к личным сообщениям, подключите снова"
+  },
+  "wd_err_heatsync": {
+    "message": "не удалось связаться с heatsync, попробуйте ещё раз"
+  },
+  "wd_err_code": {
+    "message": "код истёк, подключите снова, чтобы получить новый"
+  },
+  "wd_err_expired": {
+    "message": "вход в twitch истёк, подключите снова"
+  },
+  "wd_err_unreachable": {
+    "message": "не удалось связаться с twitch, попробуйте ещё раз"
+  },
+  "wd_err_rejected": {
+    "message": "twitch отклонил сообщение: пустое, запрещённые слова или отправлено самому себе"
+  },
+  "wd_err_phone": {
+    "message": "для отправки личных сообщений twitch требует подтверждённый телефон в аккаунте: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "этот человек не принимает от вас сообщения, или ваш аккаунт ограничен"
+  },
+  "wd_err_nouser": {
+    "message": "такого пользователя в twitch нет"
+  },
+  "wd_err_rate": {
+    "message": "достигнут лимит twitch (40 новых собеседников в день, 100 в минуту), подождите и попробуйте снова"
+  },
+  "wd_err_connect": {
+    "message": "подключите сообщения twitch на вкладке личных сообщений и отправьте ещё раз"
   }
 }

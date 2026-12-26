@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w потребител съобщение · /r съобщение · личните съобщения изискват акаунт в heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "влез в twitch в този браузър, за да виждаш шепотите си в twitch · личните съобщения изискват акаунт в heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "влез в twitch или kick в този браузър, за да виждаш кой споменава името ти"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← назад"
   },
-  "mc_misc_whisper_failed": {
-    "message": "whisper не успя"
-  },
   "mc_misc_hs_unreachable": {
     "message": "heatsync сървърът е недостъпен"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "няма twitch сесия"
   },
   "mc_misc_unknown_error": {
     "message": "неизвестна грешка"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "изисква heatsync акаунт, свързан с twitch · бан, таймаут и изтриване работят и без него"
   },
-  "mc_whisper_open_twitch": {
-    "message": "отвори раздел twitch.tv, за да пишеш шепот"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "влез в twitch.tv, за да пишеш шепот"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "влез в twitch в този браузър, за да внесеш следваните си, подредени по кои са на живо"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "отваряне на полето за филтър на чата"
+  },
+  "wd_need": {
+    "message": "шепоти без акаунт в heatsync: влез в twitch веднъж. думите ти пътуват директно между теб и twitch"
+  },
+  "wd_connect": {
+    "message": "свържи шепотите на twitch"
+  },
+  "wd_more": {
+    "message": "шепотите искат още едно разрешение от twitch"
+  },
+  "wd_steps": {
+    "message": "копирай кода, натисни отвори, постави го там и одобри в twitch"
+  },
+  "wd_copy": {
+    "message": "копирай кода"
+  },
+  "wd_open": {
+    "message": "отвори heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch не пази история на шепотите, затова тук се виждат шепотите отсега нататък"
+  },
+  "wd_connecting": {
+    "message": "свързване с twitch…"
+  },
+  "wd_disconnect": {
+    "message": "прекъсни шепотите"
+  },
+  "wd_revoked": {
+    "message": "twitch спря достъпа до шепотите, свържи отново"
+  },
+  "wd_err_heatsync": {
+    "message": "heatsync не отговаря, опитай пак"
+  },
+  "wd_err_code": {
+    "message": "кодът изтече, свържи отново за нов"
+  },
+  "wd_err_expired": {
+    "message": "входът в twitch изтече, свържи отново"
+  },
+  "wd_err_unreachable": {
+    "message": "twitch не отговаря, опитай пак"
+  },
+  "wd_err_rejected": {
+    "message": "twitch отказа този шепот: празен, със забранени думи или до самия теб"
+  },
+  "wd_err_phone": {
+    "message": "twitch изисква потвърден телефон в акаунта ти за изпращане на шепоти: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "този човек не приема шепоти от теб или акаунтът ти е ограничен"
+  },
+  "wd_err_nouser": {
+    "message": "в twitch няма такъв потребител"
+  },
+  "wd_err_rate": {
+    "message": "достигнат е лимитът за шепоти в twitch (40 нови души на ден, 100 в минута), изчакай и опитай пак"
+  },
+  "wd_err_connect": {
+    "message": "свържи шепотите на twitch в раздела за шепоти и изпрати отново"
   }
 }

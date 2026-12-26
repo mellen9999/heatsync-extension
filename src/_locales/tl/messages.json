@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w user mensahe · /r mensahe · kailangan ng heatsync account ang dm"
   },
-  "mc_whisper_need_twitch": {
-    "message": "mag-sign in sa twitch sa browser na ito para makita ang mga twitch whisper mo · kailangan ng heatsync account ang dm"
-  },
   "mc_mentions_need_name": {
     "message": "mag-sign in sa twitch o kick sa browser na ito para makita kung sino ang bumabanggit ng pangalan mo"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← bumalik"
   },
-  "mc_misc_whisper_failed": {
-    "message": "nabigo ang whisper"
-  },
   "mc_misc_hs_unreachable": {
     "message": "hindi maabot ang heatsync server"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "walang twitch session"
   },
   "mc_misc_unknown_error": {
     "message": "hindi kilalang error"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "kailangan ng heatsync account na naka-link sa twitch · gumagana ang ban, timeout at delete kahit wala nito"
   },
-  "mc_whisper_open_twitch": {
-    "message": "magbukas ng twitch.tv tab para mag-whisper"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "mag-log in sa twitch.tv para mag-whisper"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "mag-log in sa twitch sa browser na ito para i-import ang mga follow mo, nakaayos ayon sa kung sino ang live"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "buksan ang kahon ng filter ng chat"
+  },
+  "wd_need": {
+    "message": "mga bulong na walang heatsync account: mag-log in sa twitch nang isang beses. diretso ang mga salita mo sa pagitan mo at ng twitch"
+  },
+  "wd_connect": {
+    "message": "ikonekta ang mga bulong ng twitch"
+  },
+  "wd_more": {
+    "message": "kailangan ng mga bulong ng isa pang pahintulot sa twitch"
+  },
+  "wd_steps": {
+    "message": "kopyahin ang code, pindutin ang buksan, i-paste doon, saka aprubahan sa twitch"
+  },
+  "wd_copy": {
+    "message": "kopyahin ang code"
+  },
+  "wd_open": {
+    "message": "buksan ang heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "walang itinatagong kasaysayan ng bulong ang twitch, kaya lalabas dito ang mga bulong simula ngayon"
+  },
+  "wd_connecting": {
+    "message": "kumokonekta sa twitch…"
+  },
+  "wd_disconnect": {
+    "message": "idiskonekta ang mga bulong"
+  },
+  "wd_revoked": {
+    "message": "tinapos ng twitch ang access sa mga bulong, ikonekta ulit"
+  },
+  "wd_err_heatsync": {
+    "message": "hindi maabot ang heatsync, subukan ulit"
+  },
+  "wd_err_code": {
+    "message": "nag-expire ang code, ikonekta ulit para sa bago"
+  },
+  "wd_err_expired": {
+    "message": "nag-expire ang login sa twitch, ikonekta ulit"
+  },
+  "wd_err_unreachable": {
+    "message": "hindi maabot ang twitch, subukan ulit"
+  },
+  "wd_err_rejected": {
+    "message": "tinanggihan ng twitch ang bulong: walang laman, may bawal na salita, o sa sarili mo ipinadala"
+  },
+  "wd_err_phone": {
+    "message": "kailangan ng twitch ng beripikadong telepono sa account mo para makapagbulong: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "hindi tumatanggap ng bulong mula sa iyo ang taong ito, o limitado ang account mo"
+  },
+  "wd_err_nouser": {
+    "message": "walang ganoong user sa twitch"
+  },
+  "wd_err_rate": {
+    "message": "naabot ang limit ng bulong sa twitch (40 bagong tao kada araw, 100 kada minuto), maghintay at subukan ulit"
+  },
+  "wd_err_connect": {
+    "message": "ikonekta ang mga bulong ng twitch sa tab ng bulong, saka magpadala ulit"
   }
 }

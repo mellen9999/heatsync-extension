@@ -19,11 +19,9 @@ const whisperText = (g) =>
   )(g.hsAuthToken, g.currentUsername, g.authState, t)
 
 describe('empty whispers tab', () => {
-  test('signed out, no twitch login in this browser: says to sign in to twitch, dms need an account', () => {
-    expect(whisperText({ hsAuthToken: false, currentUsername: null })).toBe('mc_whisper_need_twitch')
-  })
-  test('signed out with a twitch login: the twitch commands, and that dms need an account', () => {
-    expect(whisperText({ hsAuthToken: false, currentUsername: 'me' })).toBe('mc_whisper_empty_out')
+  test('signed out: the twitch commands, and that dms need an account (the connect box sits above)', () => {
+    for (const currentUsername of ['me', null])
+      expect(whisperText({ hsAuthToken: false, currentUsername })).toBe('mc_whisper_empty_out')
     expect(whisperText({ hsAuthToken: false, currentUsername: null, authState: { nick: 'me' } })).toBe(
       'mc_whisper_empty_out',
     )

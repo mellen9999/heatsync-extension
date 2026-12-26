@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w bruker melding · /r melding · dm krever en heatsync-konto"
   },
-  "mc_whisper_need_twitch": {
-    "message": "logg inn på twitch i denne nettleseren for å se twitch-whispersene dine · dm krever en heatsync-konto"
-  },
   "mc_mentions_need_name": {
     "message": "logg inn på twitch eller kick i denne nettleseren for å se hvem som sier navnet ditt"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← tilbake"
   },
-  "mc_misc_whisper_failed": {
-    "message": "whisper feilet"
-  },
   "mc_misc_hs_unreachable": {
     "message": "heatsync-serveren er utilgjengelig"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "ingen twitch-økt"
   },
   "mc_misc_unknown_error": {
     "message": "ukjent feil"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "krever en heatsync-konto koblet til twitch · ban, timeout og sletting fungerer uten"
   },
-  "mc_whisper_open_twitch": {
-    "message": "åpne en twitch.tv-fane for å hviske"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "logg inn på twitch.tv for å hviske"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "logg inn på twitch i denne nettleseren for å importere følgene dine, sortert etter hvem som er live"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "åpne filterboksen for chatten"
+  },
+  "wd_need": {
+    "message": "hvisking uten heatsync-konto: logg inn på twitch én gang. ordene dine går direkte mellom deg og twitch"
+  },
+  "wd_connect": {
+    "message": "koble til twitch-hvisking"
+  },
+  "wd_more": {
+    "message": "hvisking trenger én tillatelse til fra twitch"
+  },
+  "wd_steps": {
+    "message": "kopier koden, trykk åpne, lim den inn der og godkjenn på twitch"
+  },
+  "wd_copy": {
+    "message": "kopier kode"
+  },
+  "wd_open": {
+    "message": "åpne heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch lagrer ingen hviskehistorikk, så her vises hvisking fra nå av"
+  },
+  "wd_connecting": {
+    "message": "kobler til twitch…"
+  },
+  "wd_disconnect": {
+    "message": "koble fra hvisking"
+  },
+  "wd_revoked": {
+    "message": "twitch avsluttet tilgangen til hvisking, koble til igjen"
+  },
+  "wd_err_heatsync": {
+    "message": "fikk ikke kontakt med heatsync, prøv igjen"
+  },
+  "wd_err_code": {
+    "message": "koden har utløpt, koble til igjen for en ny"
+  },
+  "wd_err_expired": {
+    "message": "twitch-innloggingen har utløpt, koble til igjen"
+  },
+  "wd_err_unreachable": {
+    "message": "fikk ikke kontakt med twitch, prøv igjen"
+  },
+  "wd_err_rejected": {
+    "message": "twitch avviste hviskingen: tom, blokkerte ord eller sendt til deg selv"
+  },
+  "wd_err_phone": {
+    "message": "twitch krever et bekreftet telefonnummer på kontoen for å sende hvisking: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "denne personen tar ikke imot hvisking fra deg, eller kontoen din er begrenset"
+  },
+  "wd_err_nouser": {
+    "message": "twitch har ingen slik bruker"
+  },
+  "wd_err_rate": {
+    "message": "grensen for twitch-hvisking er nådd (40 nye personer om dagen, 100 i minuttet), vent og prøv igjen"
+  },
+  "wd_err_connect": {
+    "message": "koble til twitch-hvisking i hviskefanen og send på nytt"
   }
 }

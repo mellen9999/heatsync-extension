@@ -810,10 +810,6 @@
         // names — the short 'FollowUser'/'UnfollowUser' never matched anything.
         'FollowButton_FollowUser',
         'FollowButton_UnfollowUser',
-        // Whispers: same story as follow — a direct gql.twitch.tv POST gets
-        // "failed integrity check", so the send must ride Twitch's own Apollo
-        // link chain. SendWhisper Document is loaded from webpack by searchTerm.
-        'SendWhisper',
         // Mod actions (right-click → timeout/ban/unban/delete). These were
         // missed when this allowlist was introduced, silently breaking every
         // mod action: apolloMutate got "mutation not allowed" and the rawQuery

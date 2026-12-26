@@ -288,7 +288,8 @@ describe('the content scripts: the value is asked for by the chat socket and not
 
   test('presence checks use the status call', () => {
     for (const f of ['whispers.js', 'cross-follow.js']) expect(read(f)).not.toMatch(/getTwitchAuthTokenAsync/)
-    expect(read('whispers.js')).toContain('getTwitchLoginAsync')
+    // whispers.js asks for neither: a whisper never rides the twitch.tv login
+    expect(read('whispers.js')).not.toMatch(/getTwitchLoginAsync/)
     expect(read('cross-follow.js')).toContain('getTwitchLoginAsync')
   })
 })

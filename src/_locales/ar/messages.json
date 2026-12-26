@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w مستخدم رسالة · /r رسالة · الرسائل المباشرة تحتاج حساب heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "سجّل الدخول إلى twitch في هذا المتصفح لترى همسات twitch الخاصة بك · الرسائل المباشرة تحتاج حساب heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "سجّل الدخول إلى twitch أو kick في هذا المتصفح لترى من يذكر اسمك"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "→ رجوع"
   },
-  "mc_misc_whisper_failed": {
-    "message": "فشل الهمس"
-  },
   "mc_misc_hs_unreachable": {
     "message": "خادم heatsync لا يمكن الوصول إليه"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "لا جلسة twitch"
   },
   "mc_misc_unknown_error": {
     "message": "خطأ غير معروف"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "يحتاج إلى حساب heatsync مرتبط بتويتش · الحظر والكتم المؤقت والحذف تعمل بدونه"
   },
-  "mc_whisper_open_twitch": {
-    "message": "افتح تبويب twitch.tv لإرسال همسة"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "سجّل الدخول في twitch.tv لإرسال همسة"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "سجّل الدخول إلى twitch في هذا المتصفح لاستيراد متابعاتك، مرتبة حسب من هو مباشر"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "فتح مربع تصفية الدردشة"
+  },
+  "wd_need": {
+    "message": "الهمسات بدون حساب heatsync: سجّل الدخول إلى twitch مرة واحدة. كلامك يمر مباشرة بينك وبين twitch"
+  },
+  "wd_connect": {
+    "message": "ربط همسات twitch"
+  },
+  "wd_more": {
+    "message": "تحتاج الهمسات إلى إذن twitch إضافي"
+  },
+  "wd_steps": {
+    "message": "انسخ الرمز، اضغط فتح، الصقه هناك، ثم وافق على twitch"
+  },
+  "wd_copy": {
+    "message": "نسخ الرمز"
+  },
+  "wd_open": {
+    "message": "فتح heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "لا يحتفظ twitch بسجل للهمسات، لذا تظهر هنا الهمسات من الآن فصاعدًا"
+  },
+  "wd_connecting": {
+    "message": "جارٍ الاتصال بـ twitch…"
+  },
+  "wd_disconnect": {
+    "message": "فصل الهمسات"
+  },
+  "wd_revoked": {
+    "message": "أنهى twitch الوصول إلى الهمسات، اربط من جديد"
+  },
+  "wd_err_heatsync": {
+    "message": "تعذر الوصول إلى heatsync، حاول مرة أخرى"
+  },
+  "wd_err_code": {
+    "message": "انتهت صلاحية الرمز، اربط من جديد للحصول على رمز آخر"
+  },
+  "wd_err_expired": {
+    "message": "انتهى تسجيل دخول twitch، اربط من جديد"
+  },
+  "wd_err_unreachable": {
+    "message": "تعذر الوصول إلى twitch، حاول مرة أخرى"
+  },
+  "wd_err_rejected": {
+    "message": "رفض twitch هذه الهمسة: فارغة أو بها كلمات محظورة أو مرسلة إلى نفسك"
+  },
+  "wd_err_phone": {
+    "message": "يتطلب twitch هاتفًا موثقًا في حسابك لإرسال الهمسات: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "هذا الشخص لا يستقبل همساتك، أو أن حسابك مقيّد"
+  },
+  "wd_err_nouser": {
+    "message": "لا يوجد مستخدم بهذا الاسم على twitch"
+  },
+  "wd_err_rate": {
+    "message": "بلغت حد همسات twitch (40 شخصًا جديدًا يوميًا، 100 في الدقيقة)، انتظر ثم حاول مرة أخرى"
+  },
+  "wd_err_connect": {
+    "message": "اربط همسات twitch في تبويب الهمسات ثم أرسل من جديد"
   }
 }

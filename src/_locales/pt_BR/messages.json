@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w usuário msg · /r msg · dms precisam de uma conta heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "entre na twitch neste navegador para ver seus sussurros da twitch · dms precisam de uma conta heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "entre na twitch ou na kick neste navegador para ver quem diz seu nome"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← voltar"
   },
-  "mc_misc_whisper_failed": {
-    "message": "falha no sussurro"
-  },
   "mc_misc_hs_unreachable": {
     "message": "servidor do heatsync inacessível"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "sem sessão do twitch"
   },
   "mc_misc_unknown_error": {
     "message": "erro desconhecido"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "precisa de uma conta heatsync vinculada à twitch · banir, timeout e apagar funcionam sem ela"
   },
-  "mc_whisper_open_twitch": {
-    "message": "abra uma aba do twitch.tv para sussurrar"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "entre no twitch.tv para sussurrar"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "entre na twitch neste navegador para importar quem você segue, ordenado por quem está ao vivo"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "abrir a caixa de filtro do chat"
+  },
+  "wd_need": {
+    "message": "sussurros sem conta heatsync: entre na twitch uma vez. suas palavras vão direto entre você e a twitch"
+  },
+  "wd_connect": {
+    "message": "conectar sussurros da twitch"
+  },
+  "wd_more": {
+    "message": "os sussurros precisam de mais uma permissão da twitch"
+  },
+  "wd_steps": {
+    "message": "copie o código, toque em abrir, cole lá e aprove na twitch"
+  },
+  "wd_copy": {
+    "message": "copiar código"
+  },
+  "wd_open": {
+    "message": "abrir heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "a twitch não guarda histórico de sussurros, então aqui aparecem os sussurros de agora em diante"
+  },
+  "wd_connecting": {
+    "message": "conectando à twitch…"
+  },
+  "wd_disconnect": {
+    "message": "desconectar sussurros"
+  },
+  "wd_revoked": {
+    "message": "a twitch encerrou o acesso aos sussurros, conecte de novo"
+  },
+  "wd_err_heatsync": {
+    "message": "não foi possível acessar o heatsync, tente de novo"
+  },
+  "wd_err_code": {
+    "message": "o código expirou, conecte de novo para gerar outro"
+  },
+  "wd_err_expired": {
+    "message": "o login da twitch expirou, conecte de novo"
+  },
+  "wd_err_unreachable": {
+    "message": "não foi possível acessar a twitch, tente de novo"
+  },
+  "wd_err_rejected": {
+    "message": "a twitch recusou este sussurro: vazio, palavras bloqueadas ou enviado para você mesmo"
+  },
+  "wd_err_phone": {
+    "message": "a twitch exige um telefone verificado na sua conta para enviar sussurros: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "essa pessoa não aceita sussurros seus, ou sua conta está restrita"
+  },
+  "wd_err_nouser": {
+    "message": "esse usuário não existe na twitch"
+  },
+  "wd_err_rate": {
+    "message": "limite de sussurros da twitch atingido (40 pessoas novas por dia, 100 por minuto), espere e tente de novo"
+  },
+  "wd_err_connect": {
+    "message": "conecte os sussurros da twitch na aba de sussurros e envie de novo"
   }
 }

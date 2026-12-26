@@ -3402,9 +3402,6 @@
   "mc_whisper_empty_out": {
     "message": "/w משתמש הודעה · /r הודעה · הודעות פרטיות דורשות חשבון heatsync"
   },
-  "mc_whisper_need_twitch": {
-    "message": "התחבר ל-twitch בדפדפן הזה כדי לראות את הלחישות שלך ב-twitch · הודעות פרטיות דורשות חשבון heatsync"
-  },
   "mc_mentions_need_name": {
     "message": "התחבר ל-twitch או ל-kick בדפדפן הזה כדי לראות מי אומר את השם שלך"
   },
@@ -4579,9 +4576,6 @@
   "mc_feed_back": {
     "message": "← חזרה"
   },
-  "mc_misc_whisper_failed": {
-    "message": "ה-whisper נכשל"
-  },
   "mc_misc_hs_unreachable": {
     "message": "שרת heatsync לא זמין"
   },
@@ -4592,9 +4586,6 @@
         "content": "$1"
       }
     }
-  },
-  "mc_misc_no_twitch_session": {
-    "message": "אין סשן twitch"
   },
   "mc_misc_unknown_error": {
     "message": "שגיאה לא ידועה"
@@ -8350,12 +8341,6 @@
   "mc_mod_needs_account": {
     "message": "דורש חשבון heatsync מקושר ל-twitch · חסימה, טיימאאוט ומחיקה עובדים גם בלי"
   },
-  "mc_whisper_open_twitch": {
-    "message": "פתח לשונית twitch.tv כדי ללחוש"
-  },
-  "mc_whisper_twitch_login": {
-    "message": "התחבר ל-twitch.tv כדי ללחוש"
-  },
   "mc_fill_cockpit_twitch_login": {
     "message": "התחבר ל-twitch בדפדפן הזה כדי לייבא את העוקבים שלך, ממוינים לפי מי בשידור חי"
   },
@@ -8772,5 +8757,65 @@
   },
   "mc_set_h_filter_chat": {
     "message": "פתח את תיבת סינון הצ'אט"
+  },
+  "wd_need": {
+    "message": "לחישות בלי חשבון heatsync: התחבר ל-twitch פעם אחת. המילים שלך עוברות ישירות בינך לבין twitch"
+  },
+  "wd_connect": {
+    "message": "חיבור לחישות twitch"
+  },
+  "wd_more": {
+    "message": "לחישות דורשות עוד הרשאה אחת מ-twitch"
+  },
+  "wd_steps": {
+    "message": "העתק את הקוד, לחץ על פתיחה, הדבק אותו שם ואשר ב-twitch"
+  },
+  "wd_copy": {
+    "message": "העתקת הקוד"
+  },
+  "wd_open": {
+    "message": "פתיחת heatsync.org/cli"
+  },
+  "wd_history": {
+    "message": "twitch לא שומר היסטוריית לחישות, לכן כאן יופיעו לחישות מעכשיו"
+  },
+  "wd_connecting": {
+    "message": "מתחבר ל-twitch…"
+  },
+  "wd_disconnect": {
+    "message": "ניתוק לחישות"
+  },
+  "wd_revoked": {
+    "message": "twitch סגר את הגישה ללחישות, התחבר שוב"
+  },
+  "wd_err_heatsync": {
+    "message": "לא ניתן להגיע ל-heatsync, נסה שוב"
+  },
+  "wd_err_code": {
+    "message": "תוקף הקוד פג, התחבר שוב לקבלת קוד חדש"
+  },
+  "wd_err_expired": {
+    "message": "ההתחברות ל-twitch פגה, התחבר שוב"
+  },
+  "wd_err_unreachable": {
+    "message": "לא ניתן להגיע ל-twitch, נסה שוב"
+  },
+  "wd_err_rejected": {
+    "message": "twitch דחה את הלחישה: ריקה, מילים חסומות או שנשלחה לעצמך"
+  },
+  "wd_err_phone": {
+    "message": "twitch דורש טלפון מאומת בחשבון כדי לשלוח לחישות: twitch.tv/settings/security"
+  },
+  "wd_err_blocked": {
+    "message": "האדם הזה לא מקבל ממך לחישות, או שהחשבון שלך מוגבל"
+  },
+  "wd_err_nouser": {
+    "message": "אין משתמש כזה ב-twitch"
+  },
+  "wd_err_rate": {
+    "message": "הגעת למגבלת הלחישות של twitch (40 אנשים חדשים ביום, 100 בדקה), המתן ונסה שוב"
+  },
+  "wd_err_connect": {
+    "message": "חבר את לחישות twitch בלשונית הלחישות ושלח שוב"
   }
 }

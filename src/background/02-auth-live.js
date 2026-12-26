@@ -978,6 +978,24 @@ async function readTwitchSession() {
   }
 }
 
+// Twitch's own id for the login this browser holds ('' signed out of twitch): the whisper inbox is kept per login.
+// Asked of twitch once per token and held in memory only.
+let twViewer = { token: '', id: '' }
+async function twitchViewerId() {
+  const { token } = await readTwitchSession()
+  if (!token) return ''
+  if (twViewer.token === token) return twViewer.id
+  const res = await fetchWithTimeout(
+    'https://id.twitch.tv/oauth2/validate',
+    { headers: { Authorization: `OAuth ${token}` } },
+    8000,
+  )
+  if (!res.ok) return ''
+  const id = String((await res.json()).user_id || '')
+  if (id) twViewer = { token, id }
+  return id
+}
+
 // Fetch user's emote inventory via HTTP
 // Normalize a server added_at (ISO string / epoch ms) to epoch ms, 0 = unknown.
 // Unknown fails OPEN at render (the emote draws ungated), so a bad parse can

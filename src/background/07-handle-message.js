@@ -1083,6 +1083,16 @@ async function handleMessage(message, sender, sendResponse) {
       .then(({ token, username }) => sendResponse({ loggedIn: !!token, username }))
       .catch(() => sendResponse({ loggedIn: false, username: null }))
     return true
+  } else if (message.type === 'twitch_viewer_id') {
+    // the id only, never the token, and only to a page that may know the twitch login
+    if (!twitchSessionSenderOk(sender)) {
+      sendResponse({ id: '' })
+      return true
+    }
+    twitchViewerId()
+      .then((id) => sendResponse({ id }))
+      .catch(() => sendResponse({ id: '' }))
+    return true
   } else if (message.type === 'get_twitch_auth_token') {
     // The raw twitch login, for ONE job: the authed chat socket on a kick or
     // youtube page, which has to send `PASS oauth:<token>` from the page's own

@@ -174,6 +174,22 @@ function resolveSelfColor() {
   }
 }
 
+// The inbox on this device, one list per login: a twitch whisper belongs to the twitch account it was sent from or
+// to, a heatsync dm to the heatsync account, and neither is read under another. What is kept: the newest messages of
+// each conversation and the other person's name and colour, until trimmed, so the tab is still there after a reload.
+// The one list older builds kept (hs_whispers_v2, hs_whispers) names no side of its own: it is left as it is, unread.
+let whisperLogins = null // { twitch, heatsync }: the ids of what memory holds ('' = none); null until read
+let whisperLoadRun = 0
+const whisperKeyFor = (platform, id) => `hs_whispers_v3:${platform}:${id}`
+
+async function whisperViewer() {
+  const [tw, who] = await Promise.all([
+    safeSendMessage({ type: 'twitch_viewer_id' }),
+    chrome.storage.local.get(['user_info']),
+  ])
+  return { twitch: tw?.id || '', heatsync: who.user_info?.id ? String(who.user_info.id) : '' }
+}
+
 let _whisperSaveTimer = null
 function whisperSaveDebounced() {
   if (_whisperSaveTimer) cleanup.clearTimeout(_whisperSaveTimer)
@@ -181,88 +197,81 @@ function whisperSaveDebounced() {
 }
 
 function saveWhispers() {
-  const users = {}
-  for (const [key, u] of whisperUsers) users[key] = u
+  if (!whisperLogins) return // whose list this is is not known yet: the read writes what arrived before it
   try {
     trimWhisperTimeline()
-    chrome.storage.local
-      .set({
-        hs_whispers_v2: {
-          timeline: whisperTimeline.slice(),
-          users,
-          lastKey: lastWhisperKey,
-        },
-      })
-      .catch((e) => warn('whispers save failed:', e?.message))
+    const out = {}
+    for (const [platform, id] of Object.entries(whisperLogins)) {
+      if (!id) continue
+      out[whisperKeyFor(platform, id)] = {
+        timeline: whisperTimeline.filter((m) => m.platform === platform),
+        users: Object.fromEntries([...whisperUsers].filter(([, u]) => u.platform === platform)),
+        lastKey: whisperUsers.get(lastWhisperKey)?.platform === platform ? lastWhisperKey : null,
+      }
+    }
+    chrome.storage.local.set(out).catch((e) => warn('whispers save failed:', e?.message))
   } catch (e) {
     warn('whispers save failed:', e?.message)
   }
 }
 
 function loadWhispers() {
-  try {
-    chrome.storage.local
-      .get(['hs_whispers_v2', 'hs_whispers'])
-      .then((stored) => {
-        // Load v2 format (timeline)
-        const data = stored.hs_whispers_v2
-        if (data) {
-          if (Array.isArray(data.timeline)) {
-            for (const msg of data.timeline) {
-              if (!_whisperTimelineHasTwin(whisperTimeline, msg)) {
-                whisperTimeline.push(msg)
-              }
-            }
-          }
-          if (data.users) {
-            for (const [key, u] of Object.entries(data.users)) {
-              if (!whisperUsers.has(key)) whisperUsers.set(key, u)
-            }
-          }
-          if (data.lastKey) lastWhisperKey = data.lastKey
+  const run = ++whisperLoadRun
+  whisperViewer()
+    .then(async (me) => {
+      const keys = Object.entries(me)
+        .filter(([, id]) => id)
+        .map(([platform, id]) => whisperKeyFor(platform, id))
+      const stored = keys.length ? await chrome.storage.local.get(keys) : {}
+      if (run !== whisperLoadRun) return // the login changed again while this read
+      const heldBeforeRead = whisperTimeline.length
+      whisperLogins = me
+      for (const data of Object.values(stored)) {
+        for (const msg of data?.timeline || []) {
+          if (!_whisperTimelineHasTwin(whisperTimeline, msg)) whisperTimeline.push(msg)
         }
-
-        // Migrate v1 format (per-conversation) into timeline
-        const v1 = stored.hs_whispers
-        if (v1 && typeof v1 === 'object' && !v1.timeline) {
-          for (const [key, conv] of Object.entries(v1)) {
-            if (!conv?.msgs) continue
-            whisperUsersSet(key, {
-              platform: conv.platform || (key.startsWith('hs:') ? 'heatsync' : 'twitch'),
-              userId: conv.userId,
-              displayName: conv.displayName,
-              color: conv.color || '',
-            })
-            for (const m of conv.msgs) {
-              if (whisperTimeline.some((e) => e.time === m.time && e.text === m.text)) continue
-              whisperTimeline.push({
-                user: m.self ? 'you' : m.user,
-                text: m.text,
-                color: m.color || '',
-                time: m.time,
-                self: !!m.self,
-                platform: conv.platform || (key.startsWith('hs:') ? 'heatsync' : 'twitch'),
-                key,
-              })
-            }
-          }
-          whisperTimeline.sort((a, b) => a.time - b.time)
-          trimWhisperTimeline()
-          // Clean up v1
-          try {
-            chrome.storage.local.remove('hs_whispers')
-          } catch {}
-          whisperSaveDebounced()
+        for (const [key, u] of Object.entries(data?.users || {})) {
+          if (!whisperUsers.has(key)) whisperUsers.set(key, u)
         }
+        if (data?.lastKey) lastWhisperKey = data.lastKey
+      }
+      whisperTimeline.sort((a, b) => a.time - b.time)
+      if (heldBeforeRead) whisperSaveDebounced()
 
-        // Re-derive latestAt from any unread on disk so red-dot survives boot.
-        const newest = whisperTimeline.reduce((mx, m) => (!m.self && m.time > mx ? m.time : mx), 0)
-        if (newest > 0) noteSeenEvent('whispers', newest)
-        refreshSeenBadges()
-      })
-      .catch((e) => warn('whispers load (storage.get) failed:', e?.message))
-  } catch (e) {
-    warn('whispers load failed:', e?.message)
+      // Re-derive latestAt from any unread on disk so red-dot survives boot.
+      const newest = whisperTimeline.reduce((mx, m) => (!m.self && m.time > mx ? m.time : mx), 0)
+      if (newest > 0) noteSeenEvent('whispers', newest)
+      refreshSeenBadges()
+    })
+    .catch((e) => warn('whispers load failed:', e?.message))
+}
+
+/** Another login: what is held goes to its own lists, memory empties, the new login's are read. */
+function whisperAccountChanged() {
+  if (!whisperLogins) return void (whisperLoadRun && loadWhispers())
+  if (_whisperSaveTimer) cleanup.clearTimeout(_whisperSaveTimer)
+  saveWhispers()
+  whisperLogins = null
+  whisperTimeline.length = 0
+  whisperUsers.clear()
+  _whisperSeen.clear()
+  _whisperRecent.length = 0
+  dmThreads.clear()
+  dmListAt = 0
+  lastWhisperKey = null
+  armedReplyKey = null
+  whisperDmsLoaded = false
+  whisperServerLoaded = false
+  loadWhispers()
+  if (currentTab === 'whispers') renderWhispersTab()
+}
+
+/** A twitch account switched in another tab is heard by nobody here: the tab's opening asks who it is. */
+async function whisperCheckLogins() {
+  if (!whisperLogins) return
+  const me = await whisperViewer()
+  if (whisperLogins && (me.twitch !== whisperLogins.twitch || me.heatsync !== whisperLogins.heatsync)) {
+    whisperAccountChanged()
   }
 }
 
@@ -901,6 +910,7 @@ function renderWhispersTab() {
   const msgsEl = document.getElementById('hs-mc-messages')
   if (!msgsEl) return
   resolveSelfColor()
+  whisperCheckLogins().catch((e) => log('[whispers] login check failed:', e?.message || e))
 
   // Fetch HS DMs on first render to backfill timeline
   if (!whisperDmsLoaded && hsAuthToken) {

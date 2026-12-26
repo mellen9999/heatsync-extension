@@ -1180,6 +1180,8 @@ function listenForSettingsChanges() {
     // Identity switch — compare the fields render decisions actually read, so
     // an unrelated user_info refresh (avatar, heat) doesn't force a repaint.
     if (changes.user_info) {
+      const { oldValue: was, newValue: now } = changes.user_info
+      if (String(was?.id ?? '') !== String(now?.id ?? '')) whisperAccountChanged()
       const _identityOf = (v) => `${JSON.stringify(v?.sender_keys ?? null)}|${v?.username ?? ''}`
       if (_identityOf(changes.user_info.oldValue) !== _identityOf(changes.user_info.newValue)) {
         log('identity changed — repainting rows for the new account')

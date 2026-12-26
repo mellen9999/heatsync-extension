@@ -22,9 +22,11 @@ function makeCache() {
   const _ucDisplay = new Map()
   const factory = new Function(
     '_ucDisplay',
+    'cleanup',
+    'BARE_MENTION_STOPWORDS',
     `${MAIN_SRC.slice(start, end)}; return { usernameCache, addUsername, USERNAME_CACHE_MAX }`,
   )
-  const { usernameCache, addUsername, USERNAME_CACHE_MAX } = factory(_ucDisplay)
+  const { usernameCache, addUsername, USERNAME_CACHE_MAX } = factory(_ucDisplay, { setPageTimeout: () => 0 }, new Set())
   return { usernameCache, addUsername, USERNAME_CACHE_MAX, _ucDisplay }
 }
 

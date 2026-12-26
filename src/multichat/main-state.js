@@ -1614,7 +1614,10 @@ function addUsername(name) {
   // the "this name actually spoke" oracle that gates bare-word mentions. Keep
   // addUsername (fed only by real sender paths) its sole writer — seeding it
   // from a name lookup would re-open the "@you made every 'you' a link" bug.
-  _ucDisplay.set(name.toLowerCase().replace(/^@/, ''), name)
+  const lowerName = name.toLowerCase().replace(/^@/, '')
+  const firstHeard = !_ucDisplay.has(lowerName)
+  _ucDisplay.set(lowerName, name)
+  if (firstHeard) noteChatterHeard(lowerName)
   if (usernameCache.size > USERNAME_CACHE_MAX) {
     const iter = usernameCache.values()
     for (let i = 0; i < 500; i++) {
@@ -1626,6 +1629,23 @@ function addUsername(name) {
       if (_ucDisplay.get(key) === evicted) _ucDisplay.delete(key)
     }
   }
+}
+// A line drawn BEFORE its named chatter first spoke kept its words as plain text: a bare name is a mention only
+// once the person has been heard, and the line's html is drawn once and kept. A name just heard redraws the
+// drawn lines that carry it as a word, in place, once the burst of new names (a history replay) has settled.
+const _heardNames = new Set()
+let _heardTimer = null
+function noteChatterHeard(key) {
+  // an everyday word is never a bare mention (BARE_MENTION_STOPWORDS), so no line waits on it
+  if (key.length < 3 || key.length > 25 || BARE_MENTION_STOPWORDS.has(key)) return
+  _heardNames.add(key)
+  if (_heardTimer) return
+  _heardTimer = cleanup.setPageTimeout(() => {
+    _heardTimer = null
+    const names = new Set(_heardNames)
+    _heardNames.clear()
+    if (typeof redrawLinesNaming === 'function') redrawLinesNaming(names)
+  }, 600)
 }
 // Username → color map for @mention coloring (LRU-bounded)
 const knownColors = new Map()

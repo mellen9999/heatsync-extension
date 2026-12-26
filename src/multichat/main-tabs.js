@@ -1679,13 +1679,15 @@ function reconcileHeatsyncEmoteStates(root) {
 // flash. Instead, swap ONLY each rendered row's text span (.hs-mc-text), computed
 // by the SAME computeMessageText helper buildMessageDiv uses (byte-identical to a
 // rebuild), so the row/avatar/badges keep their identity and never reload.
-function reprocessEmoteTextInPlace() {
+function reprocessEmoteTextInPlace(only) {
   const msgsEl = document.getElementById('hs-mc-messages')
   if (!msgsEl) return
   // Snapshot rows ONCE — DOM may mutate across async chunks. Newest first: those are the
   // rows on screen, and they swap in one task; every older chunk lands above the viewport.
   // a whisper to you is a row of its own kind (no msg-key, no .hs-mc-text): its words are repainted too
-  const rows = [...msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key], .hs-mc-dm-inline')].reverse()
+  let rows = [...msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key], .hs-mc-dm-inline')].reverse()
+  // `only`: just the lines of these messages (a name just heard), every other row keeps its drawn text
+  if (only) rows = rows.filter((div) => only.has(div._hsMsg))
   if (rows.length === 0) return
 
   const CHUNK = 50
@@ -1770,6 +1772,35 @@ function reprocessEmoteTextInPlace() {
   // First chunk runs synchronously on the current frame; subsequent chunks
   // each get their own animation frame (~50 rows/frame, no stall).
   processChunk(0)
+}
+
+// Names just heard speak: every drawn line that carries one of them as a word is drawn again, in place — its
+// text kept the name plain because the person had not spoken yet. Buffered lines are cleared so a row built
+// later (a tab switch) reads the name too. One pass over the buffers and the rows, off the keystroke path.
+const _NAME_WORD_RE = /[A-Za-z0-9_]{3,25}/g
+function redrawLinesNaming(names) {
+  if (!names?.size) return
+  const hit = new Set()
+  const scan = (m) => {
+    if (!m || m._renderedHtml == null || !m.text) return
+    for (const w of m.text.toLowerCase().match(_NAME_WORD_RE) || []) {
+      if (names.has(w)) {
+        m._renderedHtml = null
+        hit.add(m)
+        return
+      }
+    }
+  }
+  const walk = (buf) => {
+    if (buf && typeof buf[Symbol.iterator] === 'function') for (const m of buf) scan(m)
+  }
+  if (irc?.channels) for (const ch of irc.channels.keys()) walk(irc.getMessages(ch))
+  if (kickChat?.channels) for (const ch of kickChat.channels.keys()) walk(kickChat.getMessages(ch))
+  if (typeof channelYtMessages !== 'undefined') channelYtMessages.forEach(walk)
+  walk(mentionsBuffer)
+  const msgsEl = document.getElementById('hs-mc-messages')
+  if (msgsEl) for (const div of msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key]')) scan(div._hsMsg)
+  if (hit.size) reprocessEmoteTextInPlace(hit)
 }
 
 // First-emote-load handler: clear cached HTML everywhere so every tab recomputes

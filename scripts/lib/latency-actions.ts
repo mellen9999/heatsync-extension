@@ -390,12 +390,32 @@ export const ACTIONS: Action[] = [
           const r = e.getBoundingClientRect()
           return r.top > pane.top + 20 && r.bottom < pane.bottom - 20
         })
-        const el = rows[Math.floor(rows.length / 2)]
-        if (!el) return null
-        const r = el.getBoundingClientRect()
-        return [r.x + r.width * 0.7, r.y + r.height / 2] as [number, number]
+        // a plain word of the line, never an emote (its right-click opens the emote menu) or a link: the fixture's rows
+        // draw a global (Kappa) as a picture, so a fixed spot in the row can land on one
+        const word = (el: Element) => {
+          const w = document.createTreeWalker(el.querySelector('.hs-mc-text') || el, NodeFilter.SHOW_TEXT)
+          for (let n = w.nextNode(); n; n = w.nextNode()) {
+            if (!n.textContent?.trim() || n.parentElement?.closest('a, .hs-mc-emote-wrapper, .hs-mc-emoji')) continue
+            const range = document.createRange()
+            const i = n.textContent.search(/\S/)
+            range.setStart(n, i)
+            range.setEnd(n, i + 1)
+            const r = range.getBoundingClientRect()
+            const x = r.x + r.width / 2
+            const y = r.y + r.height / 2
+            const hit = document.elementFromPoint(x, y)
+            if (r.width && hit && el.contains(hit) && !hit.closest('img, a, .hs-mc-emote-wrapper')) return [x, y] as [number, number]
+          }
+          return null
+        }
+        const mid = Math.floor(rows.length / 2)
+        for (const el of [...rows.slice(mid), ...rows.slice(0, mid)]) {
+          const at = word(el)
+          if (at) return at
+        }
+        return null
       })
-      if (!at) return fail('no row on screen')
+      if (!at) return fail('no plain word on screen')
       const s = await latency(
         c,
         { from: 'contextmenu', done: `!!document.getElementById('hs-mc-msg-ctx')` },

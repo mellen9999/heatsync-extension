@@ -26,7 +26,7 @@
   "kick.scroll": {
     "style": 1,
     "layout": 0.6,
-    "mut": 870,
+    "mut": 1410,
     "long": 1
   },
   "kick.scroll-first": {
@@ -44,8 +44,8 @@
   "kick.switch-channel": {
     "style": 24,
     "layout": 7,
-    "mut": 76,
-    "long": 1
+    "mut": 112,
+    "long": 2
   },
   "kick.tab-close": {
     "style": 18,
@@ -104,7 +104,7 @@
   "twitch.scroll": {
     "style": 1.4,
     "layout": 1,
-    "mut": 997,
+    "mut": 1500,
     "long": 1
   },
   "twitch.scroll-first": {

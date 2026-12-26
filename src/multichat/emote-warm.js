@@ -100,5 +100,5 @@ function emoteWarmSchedule() {
       if (files.length) setTimeout(() => warmIdle(step, 300), WARM_GAP_MS)
     }
     step()
-  }, 1500)
+  }, 2e3)
 }

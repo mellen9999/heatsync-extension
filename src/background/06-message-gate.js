@@ -154,9 +154,16 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   // Health check ping from content scripts
   if (message.type === 'extension_reload') {
-    // Dev hook so an automation/page can reload the extension without manual
-    // chrome://extensions clicking. Fired by content.js on receipt of
-    // window.postMessage({type:'heatsync-reload-extension'}).
+    // Dev hook so automation can reload a local build without chrome://extensions.
+    // Fired by content.js on window.postMessage({type:'heatsync-reload-extension'}).
+    // Refused in packaged builds (__HS_DEV_BUILD__ folds to false): a page script
+    // must never be able to restart a published extension and orphan every tab.
+    if (!(typeof __HS_DEV_BUILD__ !== 'undefined' ? __HS_DEV_BUILD__ : true)) {
+      try {
+        sendResponse({ ok: false })
+      } catch {}
+      return false
+    }
     log(' 🔁 extension_reload requested via page message')
     try {
       sendResponse({ ok: true })

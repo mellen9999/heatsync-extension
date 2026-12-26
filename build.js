@@ -1845,11 +1845,16 @@ function minifyDist(outDir) {
   // transform errors (warn + continue), so a failed fold would silently leave
   // the raw __HS_DEV_BUILD__ identifier in content.js → devBuild=true would ship
   // to real users. Refuse to build instead of risking it.
-  const _contentOut = join(outDir, 'content.js')
-  if (existsSync(_contentOut) && readFileSync(_contentOut, 'utf8').includes('__HS_DEV_BUILD__')) {
-    throw new Error(
-      'build: content.js still references __HS_DEV_BUILD__ after minify — dev-reload guard not folded; refusing to ship a build that could enable nonce-less reload for store users',
-    )
+  for (const f of ['content.js', 'background.js']) {
+    const p = join(outDir, f)
+    if (existsSync(p) && readFileSync(p, 'utf8').includes('__HS_DEV_BUILD__')) {
+      throw new Error(
+        `build: ${f} still references __HS_DEV_BUILD__ after minify — dev-reload guard not folded; refusing to ship a build a page could reload`,
+      )
+    }
+    if (existsSync(p) && readFileSync(p, 'utf8').includes('runtime.reload(')) {
+      throw new Error(`build: ${f} still calls chrome.runtime.reload() after minify — the dev-only reload hook shipped`)
+    }
   }
   // Fail-closed: the page-reachable hs-dbg-* diagnostic listeners (real authed
   // chat send via hs-dbg-test-send + private-state dumps) MUST be dead-code-

@@ -41,7 +41,13 @@ test('the panel draws the system monospace unless a pick says otherwise; a saved
 test('tab labels: unread and active are bold, a read tab keeps the idle gray at normal weight', () => {
   expect(decls(TABS, '.hs-mc-tab')).toMatch(/font-weight:\s*400\s*!important/)
   expect(decls(TABS, '.hs-mc-tab')).toMatch(/color:\s*var\(--hs-dim\)/)
-  for (const sel of ['.hs-mc-tab.has-new', '.hs-mc-tab.has-mentions', '.hs-mc-tab.has-whispers', '.hs-mc-tab.has-stream-event', '.hs-mc-tab.active']) {
+  for (const sel of [
+    '.hs-mc-tab.has-new',
+    '.hs-mc-tab.has-mentions',
+    '.hs-mc-tab.has-whispers',
+    '.hs-mc-tab.has-stream-event',
+    '.hs-mc-tab.active',
+  ]) {
     expect(decls(TABS, sel)).toMatch(/font-weight:\s*700\s*!important/)
   }
   // mentions / whispers carry has-new with nothing unread: they read as read
@@ -85,7 +91,7 @@ test('the input box is flat: no visible frame at rest, in focus or when locked',
   expect(decls(input, '#hs-mc-input-highlight')).toMatch(/padding:\s*0 0 0 4px/)
 })
 
-test('the box is the desktop app\'s size: one 20px line, up to four, 15px, buttons 30x20 flush', () => {
+test("the box is the desktop app's size: one 20px line, up to four, 15px, buttons 30x20 flush", () => {
   const input = css('11-input-composer.css')
   const box = decls(input, '#hs-mc-input')
   expect(box).toMatch(/min-height:\s*20px/)
@@ -113,7 +119,9 @@ test('the placeholder is the desktop words in every language', () => {
   const { readdirSync } = require('node:fs')
   const desk = (loc) => {
     try {
-      return JSON.parse(readFileSync(join(process.env.HOME, 'projects/heatsync-chat/src/i18n/locales', `${loc}.json`), 'utf8'))
+      return JSON.parse(
+        readFileSync(join(process.env.HOME, 'projects/heatsync-chat/src/i18n/locales', `${loc}.json`), 'utf8'),
+      )
     } catch {
       return null
     }
@@ -132,14 +140,36 @@ test('the placeholder is the desktop words in every language', () => {
 test('a reply is an inline dim prefix on the box, not a strip, and Escape still cancels it', () => {
   const src = mainSource()
   const input = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
-  const fn = (name) => input.slice(input.indexOf(`function ${name}(`), input.indexOf('\n}\n', input.indexOf(`function ${name}(`)) + 2)
-  const el = { dataset: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v }, removeAttribute(k) { delete this.attrs[k] }, focus() {} }
+  const fn = (name) =>
+    input.slice(input.indexOf(`function ${name}(`), input.indexOf('\n}\n', input.indexOf(`function ${name}(`)) + 2)
+  const el = {
+    dataset: {},
+    attrs: {},
+    setAttribute(k, v) {
+      this.attrs[k] = v
+    },
+    removeAttribute(k) {
+      delete this.attrs[k]
+    },
+    focus() {},
+  }
   const run = new Function(
-    'document', 'quoteState', 'clearQuoteState', 'showInputBar', 't', 'updateInputPlaceholder', 'sendStripTab',
+    'document',
+    'quoteState',
+    'clearQuoteState',
+    'showInputBar',
+    't',
+    'updateInputPlaceholder',
+    'sendStripTab',
     `let replyState = null\n${fn('setReplyState')}\n${fn('clearReplyState')}\nreturn { setReplyState, clearReplyState, get: () => replyState }`,
   )(
     { getElementById: (id) => (id === 'hs-mc-input' || id === 'hs-mc-inputbar' ? el : null) },
-    null, () => {}, () => {}, (k, a) => `${k}:${a}`, () => {}, () => false,
+    null,
+    () => {},
+    () => {},
+    (k, a) => `${k}:${a}`,
+    () => {},
+    () => false,
   )
   run.setReplyState({ user: '@Alice' })
   expect(el.dataset.reply).toBe('\u21aa\ufe0e@Alice ')
@@ -152,6 +182,9 @@ test('a reply is an inline dim prefix on the box, not a strip, and Escape still 
   expect(css1).toMatch(/content: attr\(data-reply\)/)
   expect(css1).toMatch(/color: var\(--hs-dim\)/)
   // Escape on a reply clears it (handleInputKeydownInner)
-  const esc = input.slice(input.indexOf("// Escape - cancel reply/quote state"), input.indexOf("// Escape - cancel reply/quote state") + 500)
+  const esc = input.slice(
+    input.indexOf('// Escape - cancel reply/quote state'),
+    input.indexOf('// Escape - cancel reply/quote state') + 500,
+  )
   expect(esc).toContain('replyState')
 })

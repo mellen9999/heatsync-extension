@@ -1,5 +1,15 @@
 # changelog
 
+## [1.7.230] — 2026-12-26
+
+### changed
+- **tab is instant for the room's own emotes too**: your sub, follower and unlocked emotes, the globals and the open room's 7tv, bttv and ffz sets all load at idle, short names first (Kappa and 4Head among the first), and switching rooms loads that room's.
+- **a tabbed emote paints in one frame**: the notification bar no longer redraws the whole page when the chat box grows.
+
+### fixed
+- **two tabs no longer both look selected** after the window loses focus with the pointer resting on a tab.
+- **a youtube-only tab no longer lights its live dot** from a replayed or old line.
+
 ## [1.7.229] — 2026-12-26
 
 ### changed

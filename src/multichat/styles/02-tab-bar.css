@@ -97,8 +97,12 @@
       margin-inline-start: 8px;
     }
 
-    /* Idle hover — subtle brighten */
-    .hs-mc-tab:not(.active):not(.has-new):hover {
+    /* Idle hover — subtle brighten. Every tab hover is off while the panel has
+       .hs-hover-off: the window lost focus or the pointer left the page, and the
+       browser keeps :hover on the tab the pointer last sat on, so it read as a
+       second selected tab next to the active one. The next pointer move turns
+       hover back on (main-overlay.js). */
+    :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab:not(.active):not(.has-new):hover {
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;
     }
@@ -109,7 +113,7 @@
       border-color: var(--hs-border) !important;
     }
     /* Has-new hover */
-    .hs-mc-tab.has-new:not(.active):hover {
+    :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-new:not(.active):hover {
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;
     }
@@ -122,14 +126,14 @@
     .hs-mc-tab.has-mentions {
       color: var(--hs-danger) !important;
     }
-    .hs-mc-tab.has-mentions:not(.active):hover {
+    :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-mentions:not(.active):hover {
       background: var(--hs-fg) !important;
       color: var(--hs-danger) !important;
     }
     /* Mentions and whispers are never plain-unread white: their unread colour
        is red / cyan (above), and with nothing unread they sit at the idle grey. */
-    .hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions):not(.active):not(:hover),
-    .hs-mc-tab[data-tab="whispers"].has-new:not(.has-whispers):not(.active):not(:hover) {
+    .hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions):not(.active):not(:where(#hs-mc-container:not(.hs-hover-off)) :hover),
+    .hs-mc-tab[data-tab="whispers"].has-new:not(.has-whispers):not(.active):not(:where(#hs-mc-container:not(.hs-hover-off)) :hover) {
       color: var(--hs-dim) !important;
     }
     /* Whispers — cyan when unseen. A DM is personal: the generic has-new
@@ -137,7 +141,7 @@
     .hs-mc-tab.has-whispers {
       color: var(--hs-reply) !important;
     }
-    .hs-mc-tab.has-whispers:not(.active):hover {
+    :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-whispers:not(.active):hover {
       background: var(--hs-fg) !important;
       color: var(--hs-cyan) !important;
     }
@@ -171,7 +175,7 @@
       color: var(--hs-warn) !important;
       border-color: var(--hs-border) !important;
     }
-    .hs-mc-tab.has-stream-event:not(.active):hover {
+    :where(#hs-mc-container:not(.hs-hover-off)) .hs-mc-tab.has-stream-event:not(.active):hover {
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;
     }
@@ -192,7 +196,7 @@
       border-color: var(--hs-border) !important;
       font-weight: 400 !important;
     }
-    #hs-mc-tabbar .hs-mc-tab[data-tab="live"]:hover,
+    :where(#hs-mc-container:not(.hs-hover-off)) #hs-mc-tabbar .hs-mc-tab[data-tab="live"]:hover,
     #hs-mc-tabbar .hs-mc-tab[data-tab="live"].active {
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;

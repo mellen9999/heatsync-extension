@@ -539,7 +539,7 @@ describe('single-definition colours', () => {
       '.hs-mc-set-subtab-body, .hs-mc-set-subtabs',
       '.hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track',
       '.hs-mc-tab',
-      '.hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions):not(.active):not(:hover), .hs-mc-tab[data-tab="whispers"].has-new:not(.has-whispers):not(.active):not(:hover)',
+      '.hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions):not(.active):not(:where(#hs-mc-container:not(.hs-hover-off)) :hover), .hs-mc-tab[data-tab="whispers"].has-new:not(.has-whispers):not(.active):not(:where(#hs-mc-container:not(.hs-hover-off)) :hover)',
     ]
     expect(users.sort()).toEqual(expected.sort())
     expect(readFileSync(join(STYLES, '08-message-rows.css'), 'utf8')).toMatch(

@@ -39,8 +39,11 @@
        controls that do invert (tabs, util buttons) each carry their own explicit
        hover rule, which is exactly the per-class allowlist this was meant to
        replace, and is why it went unnoticed. Targets #hs-mc-container now.
+       Hover is off while the panel has .hs-hover-off (window blurred or the
+       pointer left the page: the browser keeps :hover where the pointer last
+       was); keyboard focus still inverts.
        ============================================ */
-    #hs-mc-container :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [onclick], [data-hs-clickable]):not(:disabled):not([aria-disabled="true"]):not([data-hs-name-hover]):hover,
+    #hs-mc-container:where(:not(.hs-hover-off)) :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [onclick], [data-hs-clickable]):not(:disabled):not([aria-disabled="true"]):not([data-hs-name-hover]):hover,
     #hs-mc-container :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [onclick], [data-hs-clickable]):not(:disabled):not([aria-disabled="true"]):focus-visible {
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;
@@ -50,17 +53,17 @@
        the row stays as it is. Anywhere else on the row, the whole row inverts.
        main.js sets data-hs-name-hover on the row while the pointer is on the
        name — never a has-hover selector here, it restyled the whole panel per hover. */
-    #hs-mc-container [data-hs-clickable] :where(a, .hs-mc-user):hover {
+    #hs-mc-container:where(:not(.hs-hover-off)) [data-hs-clickable] :where(a, .hs-mc-user):hover {
       background: var(--hs-fg) !important;
       color: var(--hs-bg) !important;
       -webkit-text-fill-color: var(--hs-bg) !important;
       text-decoration: none !important;
     }
-    #hs-mc-container [data-hs-clickable] :where(a, .hs-mc-user):hover * {
+    #hs-mc-container:where(:not(.hs-hover-off)) [data-hs-clickable] :where(a, .hs-mc-user):hover * {
       color: var(--hs-bg) !important;
       -webkit-text-fill-color: var(--hs-bg) !important;
     }
-    #hs-mc-container :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [onclick], [data-hs-clickable]):not(:disabled):not([aria-disabled="true"]):not([data-hs-name-hover]):hover *,
+    #hs-mc-container:where(:not(.hs-hover-off)) :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [onclick], [data-hs-clickable]):not(:disabled):not([aria-disabled="true"]):not([data-hs-name-hover]):hover *,
     #hs-mc-container :where(button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [onclick], [data-hs-clickable]):not(:disabled):not([aria-disabled="true"]):focus-visible * {
       color: var(--hs-bg) !important;
       fill: var(--hs-bg) !important;
@@ -71,8 +74,8 @@
        inverts, the rule above turned the name black too: black on its black cutout read
        as a blacked-out bar over the name (switched-to / went-live). The name
        stays white on its cutout; on the name itself it still inverts alone (rule above). */
-    #hs-mc-container [data-hs-clickable]:not([data-hs-name-hover]):hover .hs-name-cut :where(a, .hs-mc-user):not(:hover),
-    #hs-mc-container [data-hs-clickable]:not([data-hs-name-hover]):hover .hs-name-cut :where(a, .hs-mc-user):not(:hover) *,
+    #hs-mc-container:where(:not(.hs-hover-off)) [data-hs-clickable]:not([data-hs-name-hover]):hover .hs-name-cut :where(a, .hs-mc-user):not(:hover),
+    #hs-mc-container:where(:not(.hs-hover-off)) [data-hs-clickable]:not([data-hs-name-hover]):hover .hs-name-cut :where(a, .hs-mc-user):not(:hover) *,
     #hs-mc-container .hs-filled[data-hs-clickable]:focus-visible .hs-name-cut :where(a, .hs-mc-user),
     #hs-mc-container .hs-filled[data-hs-clickable]:focus-visible .hs-name-cut :where(a, .hs-mc-user) * {
       color: var(--hs-fg) !important;

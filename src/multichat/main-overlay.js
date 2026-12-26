@@ -343,6 +343,26 @@ document.addEventListener(
   { signal: mcSignal },
 )
 
+// The browser keeps :hover where the pointer last sat after the window loses focus (and on some
+// systems after the pointer leaves the window), so a tab stayed white beside the active one: two
+// tabs that both read as selected. The panel drops hover then, and takes it back on the next move.
+let _hoverOff = false
+function hoverOff() {
+  _hoverOff = true
+  document.getElementById('hs-mc-container')?.classList.add('hs-hover-off')
+}
+window.addEventListener('blur', hoverOff, { passive: true, signal: mcSignal })
+document.documentElement.addEventListener('mouseleave', hoverOff, { passive: true, signal: mcSignal })
+document.addEventListener(
+  'pointermove',
+  () => {
+    if (!_hoverOff) return
+    _hoverOff = false
+    document.getElementById('hs-mc-container')?.classList.remove('hs-hover-off')
+  },
+  { passive: true, signal: mcSignal },
+)
+
 function createTabBar() {
   const container = document.createElement('div')
   container.id = 'hs-mc-tabbar'

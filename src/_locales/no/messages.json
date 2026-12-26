@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "send en melding... eller / for kommandoer"
+    "message": "skriv for å chatte"
   },
   "mc_input_attach": {
     "message": "legg ved bilde eller video"
@@ -696,7 +696,7 @@
     "message": "post på heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "send til #$CHANNEL$",
+    "message": "send til $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

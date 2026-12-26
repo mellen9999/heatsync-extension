@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "संदेश भेजें... या / कमांड के लिए"
+    "message": "चैट के लिए टाइप करो"
   },
   "mc_input_attach": {
     "message": "इमेज या वीडियो जोड़ो"
@@ -696,7 +696,7 @@
     "message": "heatsync पर पोस्ट करें..."
   },
   "mc_input_send_channel": {
-    "message": "#$CHANNEL$ को भेजें",
+    "message": "$CHANNEL$ को भेजें",
     "placeholders": {
       "channel": {
         "content": "$1"

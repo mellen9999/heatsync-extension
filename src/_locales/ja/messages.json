@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "メッセージを送信... または / でコマンド"
+    "message": "入力してチャット"
   },
   "mc_input_attach": {
     "message": "画像か動画を添付"
@@ -696,7 +696,7 @@
     "message": "heatsyncに投稿..."
   },
   "mc_input_send_channel": {
-    "message": "#$CHANNEL$に送信",
+    "message": "$CHANNEL$ に送信",
     "placeholders": {
       "channel": {
         "content": "$1"

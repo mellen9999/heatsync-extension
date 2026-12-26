@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "lähetä viesti... tai / komennoille"
+    "message": "kirjoita chattaaksesi"
   },
   "mc_input_attach": {
     "message": "liitä kuva tai video"
@@ -696,7 +696,7 @@
     "message": "julkaise heatsynciin..."
   },
   "mc_input_send_channel": {
-    "message": "lähetä kanavalle #$CHANNEL$",
+    "message": "lähetä kanavalle $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

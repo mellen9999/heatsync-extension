@@ -645,8 +645,8 @@ mc_input_reply_whisper_to	6cde4423	e73dcec0
 mc_input_replying_to	9915ac7f	1e5e4208
 mc_input_report_gift_sub	1ddfe216	c530fdf8
 mc_input_searching_7tv	e0c3569c	16d06ea1
-mc_input_send_channel	a58566fa	836db6fa
-mc_input_send_message	b89daa88	3c6b9efb
+mc_input_send_channel	c647ac3d	42a75a95
+mc_input_send_message	1389b458	b7167cd2
 mc_input_server_unreachable	5ff251cc	05bc8ca9
 mc_input_set_bool	945019d9	ecd849bc
 mc_input_set_complex	33fb7645	3eb63383

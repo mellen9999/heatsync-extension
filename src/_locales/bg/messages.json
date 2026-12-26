@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "изпрати съобщение... или / за команди"
+    "message": "пиши в чата"
   },
   "mc_input_attach": {
     "message": "прикачи снимка или видео"
@@ -696,7 +696,7 @@
     "message": "публикувай в heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "изпрати на #$CHANNEL$",
+    "message": "изпрати до $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

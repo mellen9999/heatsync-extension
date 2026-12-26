@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "invia un messaggio... o / per i comandi"
+    "message": "scrivi in chat"
   },
   "mc_input_attach": {
     "message": "allega immagine o video"
@@ -696,7 +696,7 @@
     "message": "posta su heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "invia a #$CHANNEL$",
+    "message": "invia a $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "发送消息... 或用 / 输入命令"
+    "message": "输入以聊天"
   },
   "mc_input_attach": {
     "message": "附加图片或视频"
@@ -696,7 +696,7 @@
     "message": "发布到 heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "发送到 #$CHANNEL$",
+    "message": "发送到 $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

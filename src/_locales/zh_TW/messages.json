@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "傳送訊息... 或用 / 輸入指令"
+    "message": "輸入內容聊天"
   },
   "mc_input_attach": {
     "message": "附加圖片或影片"
@@ -696,7 +696,7 @@
     "message": "發到 heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "傳送至 #$CHANNEL$",
+    "message": "傳送到 $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

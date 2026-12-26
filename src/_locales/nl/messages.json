@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "stuur een bericht... of / voor commando's"
+    "message": "typ om te chatten"
   },
   "mc_input_attach": {
     "message": "afbeelding of video bijvoegen"
@@ -696,7 +696,7 @@
     "message": "plaats op heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "stuur naar #$CHANNEL$",
+    "message": "verstuur naar $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

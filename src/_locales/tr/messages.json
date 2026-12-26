@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "mesaj gönder... veya komutlar için /"
+    "message": "sohbet için yaz"
   },
   "mc_input_attach": {
     "message": "resim veya video ekle"
@@ -696,7 +696,7 @@
     "message": "heatsync'e post at..."
   },
   "mc_input_send_channel": {
-    "message": "#$CHANNEL$ kanalına gönder",
+    "message": "$CHANNEL$ kanalına gönder",
     "placeholders": {
       "channel": {
         "content": "$1"

@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "gửi tin nhắn... hoặc / cho lệnh"
+    "message": "gõ để chat"
   },
   "mc_input_attach": {
     "message": "đính kèm ảnh hoặc video"
@@ -696,7 +696,7 @@
     "message": "đăng lên heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "gửi tới #$CHANNEL$",
+    "message": "gửi tới $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

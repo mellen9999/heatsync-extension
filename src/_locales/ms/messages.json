@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "hantar mesej... atau / untuk arahan"
+    "message": "taip untuk sembang"
   },
   "mc_input_attach": {
     "message": "lampirkan imej atau video"
@@ -696,7 +696,7 @@
     "message": "siar di heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "hantar ke #$CHANNEL$",
+    "message": "hantar ke $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

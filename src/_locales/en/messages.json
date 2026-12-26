@@ -669,7 +669,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "send a message... or / for commands"
+    "message": "type to chat"
   },
   "mc_input_attach": {
     "message": "attach image or video"
@@ -697,7 +697,7 @@
     "message": "post to heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "send to #$CHANNEL$",
+    "message": "send to $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

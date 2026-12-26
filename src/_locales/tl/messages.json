@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "magpadala ng message... o / para sa mga command"
+    "message": "mag-type para mag-chat"
   },
   "mc_input_attach": {
     "message": "mag-attach ng larawan o video"
@@ -696,7 +696,7 @@
     "message": "i-post sa heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "ipadala sa #$CHANNEL$",
+    "message": "ipadala sa $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

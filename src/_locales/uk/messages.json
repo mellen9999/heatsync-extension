@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "надіслати повідомлення... або / для команд"
+    "message": "пиши в чат"
   },
   "mc_input_attach": {
     "message": "додати зображення чи відео"
@@ -696,7 +696,7 @@
     "message": "опублікуй у heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "надіслати на #$CHANNEL$",
+    "message": "надіслати в $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

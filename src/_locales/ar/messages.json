@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "أرسل رسالة... أو / للأوامر"
+    "message": "اكتب للدردشة"
   },
   "mc_input_attach": {
     "message": "إرفاق صورة أو فيديو"
@@ -696,7 +696,7 @@
     "message": "انشر على heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "أرسل إلى #$CHANNEL$",
+    "message": "إرسال إلى $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

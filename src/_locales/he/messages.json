@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "שלח הודעה... או / לפקודות"
+    "message": "הקלד כדי לשוחח"
   },
   "mc_input_attach": {
     "message": "צרף תמונה או וידאו"
@@ -696,7 +696,7 @@
     "message": "פרסם ב-heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "שלח אל #$CHANNEL$",
+    "message": "שלח אל $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

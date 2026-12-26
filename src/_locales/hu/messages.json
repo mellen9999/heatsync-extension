@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "küldj üzenetet... vagy / a parancsokhoz"
+    "message": "írj a chatbe"
   },
   "mc_input_attach": {
     "message": "kép vagy videó csatolása"
@@ -696,7 +696,7 @@
     "message": "posztolás a heatsync-re..."
   },
   "mc_input_send_channel": {
-    "message": "küldés a #$CHANNEL$ csatornára",
+    "message": "küldés ide: $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

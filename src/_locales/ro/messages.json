@@ -668,7 +668,7 @@
     }
   },
   "mc_input_send_message": {
-    "message": "trimite un mesaj... sau / pentru comenzi"
+    "message": "scrie ca să vorbești"
   },
   "mc_input_attach": {
     "message": "atașează imagine sau video"
@@ -696,7 +696,7 @@
     "message": "postează pe heatsync..."
   },
   "mc_input_send_channel": {
-    "message": "trimite la #$CHANNEL$",
+    "message": "trimite către $CHANNEL$",
     "placeholders": {
       "channel": {
         "content": "$1"

@@ -40,12 +40,12 @@ import {
   waitPanel,
   watchErrors,
 } from './lib'
+import { TOUR_IDS } from './tour-ids'
 
 const RAW_KEY = /\b(mc|lib|btn|content|hsbtn|welcome|popup|common)_[a-z0-9_]{3,}\b/
 const MSG = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const L = (k: string): string => MSG[k]?.message ?? k
-// the cards in order (multichat/tour.js TOUR_STEPS); the one that holds switches has no line and no arrow
-const TOUR_IDS = ['look', 'menu', 'hide']
+// the one card that holds switches has no line and no arrow
 const ROW_CARDS = new Set(['look'])
 // tabs that are not a chat: whatever else is visible is the stream's own tab
 const NOT_CHAT = new Set(['feed', 'discover', 'whispers', 'mentions', 'pinned', 'modlog', 'add', 'settings', 'popout', 'collapse', 'actions', 'subscribe'])

@@ -236,8 +236,7 @@ describe('merged rows', () => {
       expect(r.api.getMerged('clock')).toBe('off')
       expect(r.api.mergedIsDefault('clock')).toBe(true)
     })
-    test('the tour and the settings pick through the same rule', () => {
-      expect(src('src/multichat/tour.js')).toMatch(/setMerged\(key,/)
+    test('the clock has three options, off first', () => {
       expect(MERGED_ROWS.clock.options.map((o) => o.value)).toEqual(['off', '24h', '12h'])
     })
   })

@@ -3468,9 +3468,7 @@ function _refreshKickHostSession() {
 
 // the hint in place of "send to #channel" when nothing can send ('' when something can); twitch + kick name their own login
 let _loginHintShown = false // the box reads "log in to ..." right now
-// Back from logging in (the site's own login box on this page fires no event of ours, another tab's login comes back
-// as a window focus): the words are read again the moment the box is used, so a viewer who just logged in is not told
-// to log in. A no-op unless the hint is up.
+// Back from logging in (the site's own login box fires no event of ours): the box re-reads the hint on focus.
 function refreshLoginHint() {
   if (!_loginHintShown) return
   _refreshKickHostSession()

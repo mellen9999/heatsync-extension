@@ -92,7 +92,7 @@ beforeEach(() => {
     'setTimeout',
     'clearTimeout',
     // the chip's file at the 1x rung: emotes.js getChatResUrl over the real ladders
-    `${RUNGS}\nconst getChatResUrl = (u, v) => hsEmoteFileUrl(u, 1, v)\n${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { catalogAsk, catalogWarm, catalogPreload, tabWarmLocal, mcSearch7tvApi, mcSearchBttvApi, mcSearchFfzApi }`,
+    `${RUNGS}\nconst getChatResUrl = (u, v) => hsEmoteFileUrl(u, 1, v)\n${CATALOG}\n${EMOTES.slice(from, to)}\nreturn { catalogAsk, catalogWarm, catalogPreload, mcSearch7tvApi, mcSearchBttvApi, mcSearchFfzApi }`,
   )(
     (w) => room.matches(w),
     (n) => (room.emotes[n] ? { emote: room.emotes[n] } : null),
@@ -230,60 +230,14 @@ describe('the next pictures load before the press', () => {
   })
 })
 
-describe("the room's own pictures load on the typing pause, never on the key", () => {
-  const roomEmote = (name) => ({ name, url: `https://cdn.example/room/${name}.webp` })
-  test("the first Tab picks of the word start loading once typing pauses, through the chip's own lookup", () => {
-    for (const n of ['Qux4', 'Qux40', 'Qux41']) room.emotes[n] = roomEmote(n)
-    room.matches = (w) =>
-      Object.keys(room.emotes)
-        .filter((n) => n.startsWith(w))
-        .map((name) => ({ type: 'emote', name }))
-    rig.tabWarmLocal(() => 'Qux4')
-    tick(119)
-    expect(images).toHaveLength(0)
-    tick(1)
-    expect(images).toEqual([
-      'https://cdn.example/room/Qux4.webp',
-      'https://cdn.example/room/Qux40.webp',
-      'https://cdn.example/room/Qux41.webp',
-    ])
-  })
-
-  test('a burst of keys costs nothing per key: no frame booked, no match read, until the pause, then one', () => {
-    // the match walks every emote of every open leg: read in the frame after each key, it held back the letter
-    // just typed, so every key drew late
-    let reads = 0
-    room.emotes.KEKw = roomEmote('KEKw')
-    room.matches = () => {
-      reads++
-      return [{ type: 'emote', name: 'KEKw' }]
-    }
-    for (let i = 0; i < 30; i++) {
-      rig.tabWarmLocal(() => 'KEKw'.slice(0, 1 + (i % 4)))
-      tick(40) // a fast typist: a key every 40ms
-    }
-    expect(frames).toHaveLength(0)
-    expect(reads).toBe(0)
-    tick(120)
-    expect(reads).toBe(1)
-    expect(images).toEqual(['https://cdn.example/room/KEKw.webp'])
-  })
-
-  test('emoji, a hidden emote and a name the lookup does not know are never fetched; no word asks nothing', () => {
-    room.emotes.KEKw = roomEmote('KEKw')
-    room.emotes.KEKflag = roomEmote('KEKflag')
-    room.hidden.add(room.emotes.KEKflag)
-    room.matches = () => [
-      { type: 'emoji', name: 'kek' },
-      { type: 'emote', name: 'KEKflag' },
-      { type: 'emote', name: 'KEKgone' },
-      { type: 'emote', name: 'KEKw' },
-    ]
-    rig.tabWarmLocal(() => 'KEK')
-    tick(120)
-    expect(images).toEqual(['https://cdn.example/room/KEKw.webp'])
-    rig.tabWarmLocal(() => '')
-    tick(120)
-    expect(images).toHaveLength(1)
+describe('typing costs nothing per key', () => {
+  test('the box searches no emotes while you type: the room list is read on Tab, not before', () => {
+    // a warm that read the whole tab list after each key (every open leg's emotes, a season ask) drew every letter late
+    const input = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
+    const start = input.indexOf("input.addEventListener('input', (e) => {")
+    expect(start).toBeGreaterThan(-1)
+    const handler = input.slice(start, input.indexOf('\n  })', start))
+    expect(handler).not.toMatch(/findEmoteMatches|lawTabList|tabWarmLocal/)
+    expect(CATALOG).not.toMatch(/function tabWarmLocal/)
   })
 })

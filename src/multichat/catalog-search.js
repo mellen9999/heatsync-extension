@@ -160,33 +160,6 @@ function catalogWarm(readWord) {
   }, CATALOG_WARM_IDLE_MS)
 }
 
-let tabWarmTimer = null
-const TAB_WARM_IDLE_MS = 120
-/**
- * The room's own pictures the first Tab presses would land on for the word being typed, loading before the press:
- * a room emote no row has drawn yet was a name in the box until its file came. Read on the typing pause, never on
- * the key: the match reads every emote of every open leg, and run in the frame after a key it held back the letter
- * just typed, so every key drew late. Through the same lookup the chip makes (createInputEmoteImg), so the file
- * warmed is the file drawn.
- * @param {() => string} readWord
- */
-function tabWarmLocal(readWord) {
-  clearTimeout(tabWarmTimer)
-  tabWarmTimer = setTimeout(() => {
-    tabWarmTimer = null
-    const word = readWord()
-    if (!word) return
-    const picks = []
-    for (const m of findEmoteMatches(word)) {
-      if (picks.length >= CATALOG_PRELOAD_IMAGES) break
-      if (m?.type === 'emoji') continue
-      const emote = lookupEmoteWithOverlay(m.name)?.emote
-      if (emote && !hsEmoteHiddenForViewer(emote)) picks.push(emote)
-    }
-    catalogPreload(picks)
-  }, TAB_WARM_IDLE_MS)
-}
-
 /**
  * One provider's page as the picker and Tab read it, from the server's single page: `exhausted` is set, so neither
  * asks for another. null = the server could not answer (the caller fails the search). Page 2 of a provider the

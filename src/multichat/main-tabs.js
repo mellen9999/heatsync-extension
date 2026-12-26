@@ -1687,7 +1687,7 @@ function reprocessEmoteTextInPlace(only) {
   // a whisper to you is a row of its own kind (no msg-key, no .hs-mc-text): its words are repainted too
   let rows = [...msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key], .hs-mc-dm-inline')].reverse()
   // `only`: just the lines of these messages (a name just heard), every other row keeps its drawn text
-  if (only) rows = rows.filter((div) => only.has(div._hsMsg))
+  if (only) rows = rows.filter((div) => only.has(/** @type {any} */ (div)._hsMsg))
   if (rows.length === 0) return
 
   const CHUNK = 50
@@ -1799,7 +1799,7 @@ function redrawLinesNaming(names) {
   if (typeof channelYtMessages !== 'undefined') channelYtMessages.forEach(walk)
   walk(mentionsBuffer)
   const msgsEl = document.getElementById('hs-mc-messages')
-  if (msgsEl) for (const div of msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key]')) scan(div._hsMsg)
+  if (msgsEl) for (const div of msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key]')) scan(/** @type {any} */ (div)._hsMsg)
   if (hit.size) reprocessEmoteTextInPlace(hit)
 }
 

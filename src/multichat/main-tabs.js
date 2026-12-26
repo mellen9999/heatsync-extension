@@ -1131,6 +1131,7 @@ function switchTab(id, sub, subOpts) {
   snapshotTabState(currentTab)
   currentTab = id
   renderEmoteOutage() // the saved-emotes line follows the tab's own rooms
+  if (typeof emoteWarmSchedule === 'function') emoteWarmSchedule() // the new room's pictures, at idle (emote-warm.js)
   resetScrollback() // new tab starts at the live tail, not prior scrollback depth
   markTabSeen(id)
 

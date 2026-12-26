@@ -47,7 +47,7 @@ const idleRun = () => idle.shift()?.fn({ timeRemaining: () => 40 })
 const drain = () => {
   for (let i = 0; i < 200 && (idle.length || timers.length); i++) {
     if (idle.length) idleRun()
-    else tick(150)
+    else tick(100)
   }
 }
 
@@ -67,6 +67,7 @@ beforeEach(() => {
     hiddenFor: new Set(),
     saveData: false,
     rung: 1,
+    asked: [],
   }
   class FakeImage {
     set src(v) {
@@ -90,6 +91,8 @@ beforeEach(() => {
     'window',
     'navigator',
     'setTimeout',
+    'lawPeople',
+    'lawTabList',
     `${RUNGS}\nconst getChatResUrl = (u, v) => hsEmoteFileUrl(u, hsWantedRung(), v)\n${WARM}\nreturn { emoteWarmSchedule, emoteWarmFiles }`,
   )(
     world.emoteCache,
@@ -118,25 +121,27 @@ beforeEach(() => {
       timers.push(t)
       return t
     },
+    (q) => world.asked.push(['people', q]),
+    (q) => world.asked.push(['list', q]),
   )
 })
 
 describe('the pictures load at idle, in order, in small chunks', () => {
   test('nothing starts when the sets load; the first slice at idle, the rest a moment apart', () => {
-    for (let i = 0; i < 75; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    for (let i = 0; i < 125; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
     rig.emoteWarmSchedule()
     expect(images).toHaveLength(0)
     expect(idle).toHaveLength(1)
     idleRun()
-    expect(images).toHaveLength(30)
-    tick(149)
+    expect(images).toHaveLength(50)
+    tick(99)
     expect(idle).toHaveLength(0)
     tick(1)
     idleRun()
-    expect(images).toHaveLength(60)
-    tick(150)
+    expect(images).toHaveLength(100)
+    tick(100)
     idleRun()
-    expect(images).toHaveLength(75)
+    expect(images).toHaveLength(125)
     expect(idle).toHaveLength(0)
     expect(timers).toHaveLength(0)
   })
@@ -175,6 +180,44 @@ describe('the pictures load at idle, in order, in small chunks', () => {
     expect(images[42]).toContain('s1')
   })
 
+  test("the open room's own set is warmed too, in turn with the globals, short names first, so neither waits behind the other", () => {
+    for (let i = 0; i < 5; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    world.room.set('roomLongestName', e('7tv', 'r-long'))
+    world.room.set('Pog', e('7tv', 'r-pog'))
+    world.room.set('catJAM', e('7tv', 'r-cat'))
+    rig.emoteWarmSchedule()
+    idleRun()
+    const id = (u) => u.match(/\/(g\d|r-\w+)\//)?.[1]
+    expect(images.map(id)).toEqual(['g0', 'r-pog', 'g1', 'r-cat', 'g2', 'r-long', 'g3', 'g4'])
+  })
+
+  test('yours, the globals and a big room each keep their own cap, none squeezing out another', () => {
+    for (let i = 0; i < 1000; i++) world.yours.set(`Y${i}`, e('twitch', `y${i}`))
+    for (let i = 0; i < 1000; i++) world.emoteCache.set(`G${i}`, e('7tv', `g${i}`))
+    for (let i = 0; i < 2000; i++) world.room.set(`R${i}`, e('7tv', `r${i}`))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images.filter((u) => /\/y\d+\//.test(u))).toHaveLength(800)
+    expect(images.filter((u) => /\/g\d+\//.test(u))).toHaveLength(800)
+    expect(images.filter((u) => /\/r\d+\//.test(u))).toHaveLength(1500)
+    // taken in turn: the first slice holds some of each
+    expect(images.slice(0, 3).map((u) => u.match(/\/([ygr])\d+\//)?.[1])).toEqual(['y', 'g', 'r'])
+  })
+
+  test("another room is another set: its pictures are loaded, the last room's let go", () => {
+    world.room.set('Pog', e('7tv', 'r-pog'))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images.some((u) => u.includes('r-pog'))).toBe(true)
+    world.room.clear()
+    world.room.set('Other', e('7tv', 'r-other'))
+    world.room.set('Two', e('7tv', 'r-two'))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images.filter((u) => u.includes('r-other') || u.includes('r-two'))).toHaveLength(2)
+    expect(images.filter((u) => u.includes('r-pog'))).toHaveLength(1)
+  })
+
   test("the file is the one the Tab step draws: the screen's rung, 7tv as webp, twitch at 1.0", () => {
     world.emoteCache.set(
       'K',
@@ -204,35 +247,50 @@ describe('the pictures load at idle, in order, in small chunks', () => {
     expect(images).toEqual(['https://cdn.7tv/e/ok/1x.webp'])
   })
 
-  test('bounded: 600 files at most, however big the sets', () => {
+  test('bounded: 800 global files at most, however big the sets', () => {
     for (let i = 0; i < 900; i++) world.emoteCache.set(`G${i}`, e('twitch', `g${i}`))
     rig.emoteWarmSchedule()
     drain()
-    expect(images).toHaveLength(600)
+    expect(images).toHaveLength(800)
   })
 })
 
 describe('what is held stays within the cap, best first', () => {
-  test('yours arriving after the globals filled the cap is loaded, and the last global is let go', () => {
-    for (let i = 0; i < 700; i++) world.emoteCache.set(`G${i}`, e('twitch', `g${i}`))
+  test('yours arriving after the globals filled their cap is loaded, and the globals already held are not asked again', () => {
+    for (let i = 0; i < 900; i++) world.emoteCache.set(`G${i}`, e('twitch', `g${i}`))
     rig.emoteWarmSchedule()
     drain()
-    expect(images).toHaveLength(600)
+    expect(images).toHaveLength(800)
     expect(images).not.toContain('https://static-cdn.jtvnw.net/emoticons/v2/mine/default/dark/1.0')
     world.yours.set('Mine', e('twitch', 'mine'))
     rig.emoteWarmSchedule()
     drain()
-    // yours leads the list, so it is loaded once; the globals already held are not asked again
-    expect(images).toHaveLength(601)
-    expect(images[600]).toContain('/mine/')
-    expect(rig.emoteWarmFiles()).toHaveLength(600)
+    expect(images).toHaveLength(801)
+    expect(images[800]).toContain('/mine/')
+    expect(rig.emoteWarmFiles()).toHaveLength(801)
     expect(rig.emoteWarmFiles()[0]).toContain('/mine/')
+  })
+})
+
+describe('the Tab list is run once before the first Tab', () => {
+  test('at idle, once per set load, never when the sets land', () => {
+    world.emoteCache.set('Kappa', e('twitch', '25'))
+    rig.emoteWarmSchedule()
+    expect(world.asked).toEqual([])
+    idleRun()
+    expect(world.asked).toEqual([
+      ['people', 'ka'],
+      ['list', 'ka'],
+    ])
+    rig.emoteWarmSchedule() // the same sets: nothing
+    drain()
+    expect(world.asked).toHaveLength(2)
   })
 })
 
 describe('the first slice is prompt', () => {
   test('a busy page starts the first slice within half a second, and every later slice within 300ms', () => {
-    for (let i = 0; i < 75; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
+    for (let i = 0; i < 125; i++) world.emoteCache.set(`Glob${i}`, e('twitch', `g${i}`))
     rig.emoteWarmSchedule()
     expect(idle[0].timeout).toBeLessThanOrEqual(500)
     idleRun()
@@ -286,7 +344,7 @@ describe('never from a key', () => {
     expect(input).not.toMatch(/emoteWarm/)
   })
 
-  test('only the two places that load the sets ask for it', () => {
+  test('only the places that load the sets, and the tab switch, ask for it', () => {
     const callers = []
     const walk = (dir) => {
       for (const d of readdirSync(dir, { withFileTypes: true })) {
@@ -297,7 +355,12 @@ describe('never from a key', () => {
       }
     }
     walk(SRC)
-    expect(callers.sort()).toEqual(['multichat/emote-warm.js', 'multichat/emotes.js', 'multichat/main-storage.js'])
+    expect(callers.sort()).toEqual([
+      'multichat/emote-warm.js',
+      'multichat/emotes.js',
+      'multichat/main-storage.js',
+      'multichat/main-tabs.js',
+    ])
   })
 
   test('the per-key hook of the box (catalogWarm) never reaches it either', () => {

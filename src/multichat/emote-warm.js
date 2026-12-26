@@ -1,7 +1,7 @@
 // emote-warm.js — the pictures a first Tab lands on, loaded before the Tab: the emotes you use, your own (sub and
-// inventory) and the global sets (twitch, 7tv, bttv, ffz), so Tab on "kappa" puts the picture in, not its name on a
-// card for the length of a download. The room's own set is not warmed (thousands of files; the next five steps of
-// every Tab are, catalogPreloadAhead).
+// inventory), the global sets (twitch, 7tv, bttv, ffz) and the open room's own set, so Tab on "kappa" or on the
+// room's emote puts the picture in, not an empty square for the length of a download. The room's set is taken in
+// turn with the globals, so neither waits behind the other, and follows the tab: switching rooms warms the new one.
 //
 // Never on a key: this runs once per set load, at idle, in small chunks a moment apart, and stops while the page is
 // hidden. Nothing in input.js, a key or a Tab reaches it. A picture is the one file the Tab step draws (getChatResUrl),
@@ -9,10 +9,12 @@
 //
 // No import/export: concatenated into the multichat bundle (build.js MULTICHAT_MODULES).
 
-const WARM_MAX = 600 // files held at most: the globals + yours of a viewer are a few hundred
-const WARM_USED = 80 // of them, the names you send most come first
-const WARM_CHUNK = 30 // files started per idle slice: the globals (~450 small files) are held within about 3s of the sets landing
-const WARM_GAP_MS = 150 // between slices, so a few hundred small files never arrive as one burst
+const WARM_USED = 80 // the names you send most, first of all
+const WARM_YOURS_MAX = 800 // yours: sub, follower and other unlocked twitch emotes, kick subs, your saved set
+const WARM_GLOBAL_MAX = 800 // the global sets: twitch ~310, 7tv, bttv, ffz, kick, heatsync
+const WARM_ROOM_MAX = 1500 // the open room's own set: a big 7tv room is a thousand or more
+const WARM_CHUNK = 50 // files started per idle slice: the globals and a big room (~2000 small files) are held ~4s after the sets land
+const WARM_GAP_MS = 100 // between slices, so a room of small files never arrives as one burst
 const WARM_SOURCES = ['twitch', '7tv', 'bttv', 'ffz']
 
 /**
@@ -24,17 +26,20 @@ const WARM_SOURCES = ['twitch', '7tv', 'bttv', 'ffz']
 const shortNamesFirst = (entries) =>
   entries.sort((a, b) => a[0].length - b[0].length || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
 
-/** file -> the image holding it, so the browser keeps it ready for the chip (the chip finds it complete). Never more than WARM_MAX: a run keeps what it still wants and lets the rest go */
+/** file -> the image holding it, so the browser keeps it ready for the chip (the chip finds it complete). Never more than the caps above: a run keeps what it still wants and lets the rest go */
 let warmHeld = new Map()
 let warmSig = ''
 let warmRun = 0
 
-/** the files to load, in the order a first Tab is likeliest to land on them: what you use, yours, then the globals */
+/**
+ * The files to load, in the order a first Tab is likeliest to land on them: what you send most, then yours, the
+ * globals and the open room's set in turn (one of each, so none waits behind another), every set short names first.
+ * Everything a Tab offers without asking a search: the catalog search's own results are not here.
+ */
 function emoteWarmFiles() {
-  const out = []
   const seen = new Set()
-  const take = (name, e) => {
-    if (out.length >= WARM_MAX) return
+  const into = (list, cap) => (name, e) => {
+    if (list.length >= cap) return
     const url = e?.url
     if (typeof url !== 'string' || !url.startsWith('https://')) return
     if (hsEmoteHiddenForViewer(e) || cwCatsOf(e)?.length || emoteIsBlocked(name, e)) return
@@ -42,26 +47,52 @@ function emoteWarmFiles() {
     const file = getChatResUrl(url)
     if (!file || seen.has(file)) return
     seen.add(file)
-    out.push(file)
+    list.push(file)
   }
-  const pools = [viewerPersonalEmotes, emoteCache, ...activeTabEmotePools()]
-  const used = [...loadEmoteFrecency()].sort((a, b) => b[1] - a[1]).slice(0, WARM_USED)
-  for (const [name] of used) {
+  const out = []
+  const rooms = activeTabEmotePools()
+  const pools = [viewerPersonalEmotes, emoteCache, ...rooms]
+  const takeUsed = into(out, WARM_USED)
+  for (const [name] of [...loadEmoteFrecency()].sort((a, b) => b[1] - a[1]).slice(0, WARM_USED)) {
     for (const m of pools) {
       const e = m.get(name)
       if (e) {
-        take(name, e)
+        takeUsed(name, e)
         break
       }
     }
   }
-  for (const [name, e] of viewerPersonalEmotes) take(name, e)
+  const yours = []
+  const takeYours = into(yours, WARM_YOURS_MAX)
+  for (const [name, e] of shortNamesFirst([...viewerPersonalEmotes])) takeYours(name, e)
+  const globals = []
+  const takeGlobal = into(globals, WARM_GLOBAL_MAX)
   for (const src of WARM_SOURCES) {
     const of = [...emoteCache].filter(([, e]) => e.source === src)
-    for (const [name, e] of shortNamesFirst(of)) take(name, e)
+    for (const [name, e] of shortNamesFirst(of)) takeGlobal(name, e)
   }
-  for (const [name, e] of emoteCache) take(name, e)
+  for (const [name, e] of shortNamesFirst([...emoteCache])) takeGlobal(name, e)
+  const room = []
+  const takeRoom = into(room, WARM_ROOM_MAX)
+  for (const m of rooms) for (const [name, e] of shortNamesFirst([...m])) takeRoom(name, e)
+  for (let i = 0; i < Math.max(yours.length, globals.length, room.length); i++) {
+    if (i < yours.length) out.push(yours[i])
+    if (i < globals.length) out.push(globals[i])
+    if (i < room.length) out.push(room[i])
+  }
   return out
+}
+
+/**
+ * The Tab's own list, asked once at idle for a word nobody typed, so the first Tab of a page is not the code's first
+ * run: it took twice a later Tab's time (~11ms against ~5ms on a live page: the law's code read and compiled, its
+ * first look at the sets). It only reads; nothing is shown, stored or fetched.
+ */
+function warmTabList() {
+  try {
+    lawPeople('ka')
+    lawTabList('ka', {})
+  } catch {}
 }
 
 function warmIdle(fn, timeout) {
@@ -79,13 +110,18 @@ function emoteWarmSchedule() {
   // a viewer on a metered connection asked the browser to save data: nothing is fetched that was not asked for
   // @ts-expect-error — not in every browser's types
   if (navigator.connection?.saveData) return
-  const sig = `${emoteCache.size}|${viewerPersonalEmotes.size}|${hsWantedRung()}`
+  // the open room is part of the sets: switching tabs, or the room's list landing, is a new set
+  const room = activeTabEmotePools()
+    .map((m) => m.size)
+    .join(',')
+  const sig = `${emoteCache.size}|${viewerPersonalEmotes.size}|${hsWantedRung()}|${typeof currentTab === 'undefined' ? '' : currentTab}:${room}`
   if (sig === warmSig) return
   warmSig = sig
   const run = ++warmRun
   warmIdle(() => {
     if (run !== warmRun) return
     // what this set wants, best first: what is held and still wanted stays, the rest is let go, the rest is loaded
+    warmTabList()
     const want = emoteWarmFiles()
     warmHeld = new Map(want.filter((f) => warmHeld.has(f)).map((f) => [f, warmHeld.get(f)]))
     const files = want.filter((f) => !warmHeld.has(f))

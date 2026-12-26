@@ -528,6 +528,7 @@ function listenForSettingsChanges() {
           }
         }
         _buildChannelEmoteCache(_ownerKey, msg.emotes, msg.platform)
+        if (typeof emoteWarmSchedule === 'function') emoteWarmSchedule() // a room's list landed: its pictures, at idle (emote-warm.js)
         noteEmoteOutage(msg)
         if (msg.platform === 'youtube') {
           // Alias the SAME Map under the shapes getCurrentChannel() yields on

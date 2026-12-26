@@ -226,7 +226,7 @@ describe('sanitizeEmoteList', () => {
 // as parseIrcLine already does.
 
 const { bgIrcParseLine, bgIrcRecordToExt } = new Function(
-  `${TICKET_LIB}\n${extractConstLine('BG_IRC_COLOR_RE')}\n${extractFn('bgIrcTagUnescape')}\n${extractFn('bgIrcParseTags')}\n${extractFn('bgIrcNameColor')}\n${extractFn('bgIrcParseEmotesTag')}\n${extractFn('bgIrcGifsFromTag')}\n${extractFn('bgIrcParseLine')}\n${extractFn('bgIrcRecordToExt')}\nreturn { bgIrcParseLine, bgIrcRecordToExt }`,
+  `${TICKET_LIB}\n${extractConstLine('BG_IRC_COLOR_RE')}\n${extractFn('ircTagUnescape')}\n${extractFn('bgIrcParseTags')}\n${extractFn('bgIrcNameColor')}\n${extractFn('parseTwitchEmotesTag')}\n${extractFn('bgIrcGifsFromTag')}\n${extractFn('bgIrcParseLine')}\n${extractFn('bgIrcRecordToExt')}\nreturn { bgIrcParseLine, bgIrcRecordToExt }`,
 )()
 
 describe('bgIrcParseLine — the gifs tag (twitch gif keyboard, captured live 2026-12-08)', () => {

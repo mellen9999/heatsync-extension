@@ -69,13 +69,13 @@ describe('twitch, live (irc.js parseIrcLine)', () => {
 })
 
 describe("twitch, the worker's two converters (09-irc.js)", () => {
-  const bg = read('background', '09-irc.js')
+  const bg = read('lib', 'irc-tags.js') + read('background', '09-irc.js')
   const { bgIrcParseLine, bgIrcRecordToExt } = new Function(
     `${TICKET_LIB}\n${slice(bg, 'const BG_IRC_COLOR_RE', '\n\n')}\n${[
-      'bgIrcTagUnescape',
+      'ircTagUnescape',
       'bgIrcParseTags',
       'bgIrcNameColor',
-      'bgIrcParseEmotesTag',
+      'parseTwitchEmotesTag',
       'bgIrcGifsFromTag',
       'bgIrcParseLine',
       'bgIrcRecordToExt',

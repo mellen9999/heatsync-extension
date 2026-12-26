@@ -31,26 +31,6 @@ function bgIrcNameColor(c) {
   return c && BG_IRC_COLOR_RE.test(c) ? c : ''
 }
 
-function bgIrcParseEmotesTag(emotesTag, text) {
-  if (!emotesTag) return null
-  // Twitch positions count code points; slice counts UTF-16 units. Parity
-  // copy of src/multichat/irc.js parseTwitchEmotesTag — keep in sync.
-  const cps = /[\uD800-\uDFFF]/.test(text) ? Array.from(text) : null
-  const out = {}
-  for (const part of emotesTag.split('/')) {
-    const [emoteId, posStr] = part.split(':')
-    if (!emoteId || !posStr) continue
-    const firstPos = posStr.split(',')[0]
-    const [start, end] = firstPos.split('-').map(Number)
-    if (Number.isNaN(start) || Number.isNaN(end)) continue
-    const name = cps ? cps.slice(start, end + 1).join('') : text.slice(start, end + 1)
-    if (name && !out[name]) {
-      out[name] = `https://static-cdn.jtvnw.net/emoticons/v2/${emoteId}/default/dark/2.0`
-    }
-  }
-  return Object.keys(out).length > 0 ? out : null
-}
-
 function bgIrcParseTags(tagStr) {
   const tags = {}
   for (const part of tagStr.split(';')) {
@@ -64,30 +44,6 @@ function bgIrcParseTags(tagStr) {
   return tags
 }
 
-// IRCv3 tag-value unescape: \s→space, \:→";", \\→"\", \r→CR, \n→LF.
-// Tag values are backslash-escaped, NOT percent-encoded — decodeURIComponent
-// throws URIError on any bare '%' (e.g. "im 100% sure") and silently corrupts
-// valid-looking sequences like '%20'.
-function bgIrcTagUnescape(v) {
-  if (!v || v.indexOf('\\') === -1) return v
-  let out = ''
-  for (let i = 0; i < v.length; i++) {
-    const c = v[i]
-    if (c !== '\\') {
-      out += c
-      continue
-    }
-    const n = v[++i]
-    if (n === 's') out += ' '
-    else if (n === ':') out += ';'
-    else if (n === '\\') out += '\\'
-    else if (n === 'r') out += '\r'
-    else if (n === 'n') out += '\n'
-    else if (n !== undefined) out += n
-  }
-  return out
-}
-
 // A twitch gif-keyboard line: the text is a caption and the IRC `gifs` tag (`start-end|id|url`, comma separated, end
 // inclusive, offsets in code points of the RAW text) names the picture. Structure only: the row validates the url
 // (https, giphy/tenor host, picture file) through hsChatGifs.chatGifs before it draws anything, so a bad one is a caption.
@@ -95,7 +51,7 @@ function bgIrcGifsFromTag(tag, rawText) {
   if (!tag || !rawText) return null
   const cps = Array.from(rawText)
   const out = []
-  for (const entry of bgIrcTagUnescape(tag).split(/,(?=\d+-\d+\|)/)) {
+  for (const entry of ircTagUnescape(tag).split(/,(?=\d+-\d+\|)/)) {
     const m = /^(\d+)-(\d+)\|[^|]*\|(.+)$/.exec(entry)
     if (!m) continue
     const start = Number(m[1])
@@ -143,9 +99,9 @@ function bgIrcParseLine(raw, channelHint) {
         replyTo:
           tags['reply-parent-display-name'] || tags['reply-parent-user-login']
             ? {
-                user: bgIrcTagUnescape(tags['reply-parent-display-name'] || tags['reply-parent-user-login']),
+                user: ircTagUnescape(tags['reply-parent-display-name'] || tags['reply-parent-user-login']),
                 text: tags['reply-parent-msg-body']
-                  ? stripWireMarks(bgIrcTagUnescape(tags['reply-parent-msg-body'])).text
+                  ? stripWireMarks(ircTagUnescape(tags['reply-parent-msg-body'])).text
                   : '',
                 id: tags['reply-parent-msg-id'] || '',
                 // Twitch-resolved id — lets the multichat renderer paint the reply
@@ -158,7 +114,7 @@ function bgIrcParseLine(raw, channelHint) {
             : null,
       }
       if (wired.ticket !== null) msg.ticket = ticketId(wired.ticket)
-      const twitchEmotes = bgIrcParseEmotesTag(tags.emotes, text)
+      const twitchEmotes = parseTwitchEmotesTag(tags.emotes, text)
       if (twitchEmotes) msg.twitchEmotes = twitchEmotes
       const gifs = bgIrcGifsFromTag(tags.gifs, privmsg[2])
       if (gifs) msg.gifs = gifs
@@ -188,10 +144,10 @@ function bgIrcParseLine(raw, channelHint) {
       const months = parseInt(tags['msg-param-cumulative-months'], 10) || parseInt(tags['msg-param-months'], 10) || 0
       const giftCount = parseInt(tags['msg-param-mass-gift-count'], 10) || 0
       const recipient = tags['msg-param-recipient-display-name']
-        ? bgIrcTagUnescape(tags['msg-param-recipient-display-name'])
+        ? ircTagUnescape(tags['msg-param-recipient-display-name'])
         : ''
       const raidViewers = parseInt(tags['msg-param-viewerCount'], 10) || 0
-      const raidFrom = tags['msg-param-displayName'] ? bgIrcTagUnescape(tags['msg-param-displayName']) : ''
+      const raidFrom = tags['msg-param-displayName'] ? ircTagUnescape(tags['msg-param-displayName']) : ''
       const announceColor = tags['msg-param-color'] || ''
       const bitsTier = parseInt(tags['msg-param-threshold'], 10) || 0
       const category = tags['msg-param-category'] || ''
@@ -199,11 +155,11 @@ function bgIrcParseLine(raw, channelHint) {
       const msgId = rawMsgId === 'viewermilestone' && category === 'watch-streak' ? 'watchstreak' : rawMsgId
       const streakCount = msgId === 'watchstreak' ? parseInt(tags['msg-param-value'], 10) || 0 : 0
       const userText = usernotice[2] || ''
-      const twitchEmotes = bgIrcParseEmotesTag(tags.emotes, userText)
+      const twitchEmotes = parseTwitchEmotesTag(tags.emotes, userText)
       return {
         user: displayName,
         text: userText,
-        systemMsg: bgIrcTagUnescape(tags['system-msg'] || ''),
+        systemMsg: ircTagUnescape(tags['system-msg'] || ''),
         color: bgIrcNameColor(tags.color),
         badges: tags.badges || '',
         channel: channelHint || usernotice[1].toLowerCase(),

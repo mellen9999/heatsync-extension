@@ -29,7 +29,7 @@ const carve = (name) => {
   if (s === -1) throw new Error(`"${name}" not found`)
   return src.slice(s, src.indexOf('\n}\n', s) + 3)
 }
-const bgGifs = new Function(`${carve('bgIrcTagUnescape')}\n${carve('bgIrcGifsFromTag')}\nreturn bgIrcGifsFromTag`)()
+const bgGifs = new Function(`${carve('ircTagUnescape')}\n${carve('bgIrcGifsFromTag')}\nreturn bgIrcGifsFromTag`)()
 
 beforeEach(() => {
   globalThis.sanitizeColor = (c) => c || '#fff'

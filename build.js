@@ -414,6 +414,7 @@ const BG_PARTS = [
 // lib files the service worker shares with the page scripts, stripExports'd and put ahead of
 // the parts (one scope, so every part may read them). tests/bg-src.js mirrors this list.
 const BG_LIB = [
+  'irc-tags.js',
   'ui-sync.js',
   'user-key.js',
   'emote-tier.js',
@@ -695,6 +696,7 @@ function stripExports(content) {
 // - font-grid before settings-schema: the schema's fontSize entry builds its
 //   options from FONT_GRID, and these are concatenated into one scope in order.
 const LIB_ORDER = [
+  'irc-tags.js',
   'error-reporter.js',
   'ctx-reload.js',
   'config.js',

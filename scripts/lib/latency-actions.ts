@@ -59,6 +59,7 @@ const CHIP_PAINTED = `(() => { const i = document.querySelector('#hs-mc-input im
 /** a fast typist: a key every 90ms, Tab 90ms after the last, timed from the Tab to the chip's picture on screen */
 const KEY_GAP_MS = 90
 let cold = 0
+let coldGlobal = 0
 async function typedThenTab(c: Ctx, word: string): Promise<Sample> {
   for (const ch of word) {
     await c.d.type(ch)
@@ -199,6 +200,19 @@ export const ACTIONS: Action[] = [
       await home(c)
       await clearInput(c)
       const s = await typedThenTab(c, `Qux${cold++ % 100}`)
+      await clearInput(c)
+      return s
+    },
+  },
+  {
+    id: 'tab-global',
+    label: 'tab a twitch global never drawn yet (Kappa and kin), typed at a fast pace (key to picture)',
+    kind: 'latency',
+    platforms: ['twitch'],
+    async run(c) {
+      await home(c)
+      await clearInput(c)
+      const s = await typedThenTab(c, `Glob${coldGlobal++ % 100}`)
       await clearInput(c)
       return s
     },

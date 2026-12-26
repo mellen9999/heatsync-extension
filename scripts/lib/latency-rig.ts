@@ -25,10 +25,17 @@ export const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAA
 /** a room's emote list: enough names that a search and a Tab have a real catalog to walk. The last 100 (Qux0..Qux99)
  * are pictures nobody has drawn yet, served COLD_MS late like a cdn's first fetch: the tab-picture action times them */
 export const EMOTES = Array.from({ length: 900 }, (_, i) => ({ id: String(9000 + i), name: i < 800 ? `Zork${i}` : `Qux${i - 800}`, url: `https://static-cdn.jtvnw.net/emoticons/v2/${9000 + i}/default/dark/1.0` }))
+/** the twitch globals (Kappa and its kin): a hundred names whose pictures nobody has drawn yet, each used by one first Tab,
+ * then `Fill0..` names so the set is as big as a real viewer's (HS_LAT_FILL, default 0: the other actions keep their baselines) */
+export const GLOBALS = [
+  { id: '25', name: 'Kappa', url: 'https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/1.0' },
+  ...Array.from({ length: 100 }, (_, i) => ({ id: String(7000 + i), name: `Glob${i}`, url: `https://static-cdn.jtvnw.net/emoticons/v2/${7000 + i}/default/dark/1.0` })),
+  ...Array.from({ length: Number(process.env.HS_LAT_FILL || 0) }, (_, i) => ({ id: String(20000 + i), name: `Fill${i}`, url: `https://static-cdn.jtvnw.net/emoticons/v2/${20000 + i}/default/dark/1.0` })),
+]
 /** a picture's first fetch from a cdn, and heatsync's catalog search answering: what a Tab on a new word waits on */
 export const COLD_MS = 150
 export const SEARCH_MS = 90
-const isCold = (url: string) => /\/emoticons\/v2\/98\d\d\//.test(url) || url.startsWith('https://cdn.7tv.app/')
+const isCold = (url: string) => /\/emoticons\/v2\/(98\d\d|70\d\d|25)\//.test(url) || url.startsWith('https://cdn.7tv.app/')
 const late = (ms: number) => new Promise((r) => setTimeout(r, ms))
 /** the catalog's answer for a word no room holds: ten 7tv rows, each a picture never fetched (its id is the word) */
 export function catalogRows(q: string) {
@@ -37,6 +44,8 @@ export function catalogRows(q: string) {
 }
 
 export const seedStorage = {
+  // the globals a viewer's device already holds (the page reads them at load; the background's own fetch races the routes)
+  global_emotes: GLOBALS.map((e) => ({ name: e.name, url: e.url, source: 'twitch', hash: e.id })),
   heatsync_multichat: { channels: CHANNELS.map((c) => ({ id: c, twitch: c, kick: '', youtube: '' })) },
   user_info: { username: 'probeuser' },
 }
@@ -84,6 +93,13 @@ export async function startChromiumRig(platform: Platform, opts: { cpu?: number 
     for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**']) await ctx.route(h, (r: any) => r.abort())
     await ctx.route('https://heatsync.org/api/emotes/twitch/channel/probechan', (r: any) =>
       r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ emotes: EMOTES }) }),
+    )
+    // the globals: the server's own list is empty here, twitch's come from their own route (what the background merges)
+    await ctx.route('https://heatsync.org/api/emotes/twitch/global', (r: any) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ emotes: GLOBALS }) }),
+    )
+    await ctx.route((u: URL) => u.hostname === 'heatsync.org' && u.pathname === '/api/emotes', (r: any) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ emotes: [] }) }),
     )
     await ctx.route((u: URL) => u.hostname === 'heatsync.org' && u.pathname === '/api/emote-search', async (r: any) => {
       const q = new URL(r.request().url()).searchParams.get('q') || ''
@@ -146,6 +162,7 @@ export async function startFirefoxRig(platform: Platform): Promise<Rig> {
   const web = startFixtureWeb({
     history: (chan) => Array.from({ length: ROWS }, (_, i) => ircRow(chan, i, ROWS)),
     roomEmotes: EMOTES,
+    globals: GLOBALS,
     pageExtra: NAV,
   })
   const s = await startSession(process.env.FF_EXT_DIR || FF_EXT_DIR, { profile: web.profile, prefs: web.prefs })

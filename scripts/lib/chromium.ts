@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** The built artifact — what actually goes in the zip. */
-export const EXT_DIR = join(import.meta.dir, '..', '..', 'dist', 'chrome')
+export const EXT_DIR = process.env.HS_EXT_DIR || join(import.meta.dir, '..', '..', 'dist', 'chrome')
 export const CHROME_BIN = process.env.CHROMIUM_BIN || `${process.env.HOME}/.local/bin/chromium`
 
 /**

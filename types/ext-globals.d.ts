@@ -23,3 +23,6 @@ declare const hsFollowEvt: any
 // irc.js: asks the worker to hold / drop one more room (not exported there, a bare name in the bundle)
 declare function joinExtraChannel(platform: string, channel: string, opts?: { scoped?: boolean }): void
 declare function leaveExtraChannel(platform: string, channel: string, opts?: { scoped?: boolean }): void
+// emotes.js: the screen's picture rung and the viewer's flagged-emote switches (not exported there, bare names in the bundle; emote-warm.js reads both)
+declare function hsWantedRung(): any
+declare function hsEmoteHiddenForViewer(emote: any): boolean

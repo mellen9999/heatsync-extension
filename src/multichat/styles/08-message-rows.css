@@ -829,20 +829,51 @@
       border-radius: 0;
       background: var(--hs-bg);
     }
+    /* the youtube still is the desktop's: 320x180 at most, never wider than the column, 16:9 kept as it
+       shrinks. the box is its own height (aspect-ratio) so the row is full size before the picture loads. */
     .hs-mc-media.hs-feed-embed-yt-thumb {
       position: relative;
-      width: max-content;
+      display: block;
+      width: min(320px, 100%);
       max-width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      container-type: inline-size;
       cursor: pointer;
     }
+    /* a short is portrait: the same 180 tall */
+    .hs-mc-media.hs-feed-embed-yt-thumb.hs-yt-portrait {
+      width: min(101px, 100%);
+      aspect-ratio: 9 / 16;
+    }
+    .hs-mc-media.hs-feed-embed-yt-thumb img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+    }
+    /* the desktop's mark: a small black square, white edge, white triangle, dead centre (a third of the
+       picture high, 48px at most), never a plate over the whole picture. hover turns it white (16-social-feed) */
     .hs-mc-media.hs-feed-embed-yt-thumb .hs-feed-embed-yt-play {
       position: absolute;
+      inset: auto;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+      width: clamp(12px, 18.75cqw, 48px);
+      aspect-ratio: 1;
+      box-sizing: border-box;
+      border: 1px solid var(--hs-fg);
+      background: var(--hs-bg);
       color: var(--hs-fg);
-      font-size: 22px;
+      font-size: clamp(8px, 9cqw, 24px);
+      line-height: 1;
+      transition: none;
       pointer-events: none;
+    }
+    .hs-mc-media.hs-feed-embed-yt-thumb.hs-yt-portrait .hs-feed-embed-yt-play {
+      width: 33cqw;
+      font-size: 16cqw;
     }
     /* pending/resolved rich cards reuse feed-embed styling; just cap + de-gap here */
     .hs-mc-media.hs-feed-embed-pending {
@@ -1092,11 +1123,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    /* yt thumbnail card: short wide strip, not a 190px slab */
-    .hs-mc-media.hs-feed-embed-yt-thumb img {
-      max-height: 72px;
-      width: auto;
     }
     /* docked mini-player — pinned to overlay bottom, outside the repaint zone */
     #hs-mc-player-dock {

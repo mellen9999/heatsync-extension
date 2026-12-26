@@ -5,7 +5,7 @@
 //   bun scripts/dump-settings-sync-vectors.js shared/settings-sync.vectors.json
 // then copy the file over the site's shared/ copy and append its sha256 to the site's .history ledger.
 import { SETTINGS } from '../../src/lib/settings-schema.js'
-import { DEVICE_LOCAL_KEYS, LARGE_KEY_SYNC_MAX, RETIRED_UI_KEYS, UI_SYNC_BLOCKLIST } from '../../src/lib/utils.js'
+import { DEVICE_LOCAL_KEYS, LARGE_KEY_SYNC_MAX, RETIRED_UI_KEYS, UI_SYNC_BLOCKLIST } from '../../src/lib/ui-sync.js'
 
 const byKey = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
 

@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from 'bun:test'
 import { SETTINGS } from '../src/lib/settings-schema.js'
-import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS } from '../src/lib/ui-sync.js'
 import { compileFilterRules, evaluateFilterRules, setRegexEngine } from '../src/multichat/filter-rules.js'
 import { LEGACY_LOCAL_KEYS, legacyFilterRules, mergeFilterRules } from '../src/multichat/filter-rules-legacy.js'
 import { mainSource } from './main-src.js'

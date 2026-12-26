@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { SETTINGS } from '../src/lib/settings-schema.js'
-import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS } from '../src/lib/ui-sync.js'
 
 // no spacing option (12-07: not even opt-in). lineHeight went first, messageDensity went after it:
 // rows keep the one gutter the brand tokens give them, nothing reads a choice. A stored messageDensity is kept.

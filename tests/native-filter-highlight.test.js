@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { createNativeFilterRules } from '../src/content/native-filter-rules.js'
-import { isLargeKeySyncEligible } from '../src/lib/utils.js'
+import { isLargeKeySyncEligible } from '../src/lib/ui-sync.js'
 import { compileFilterRules, evaluateFilterRules, setRegexEngine } from '../src/multichat/filter-rules.js'
 import {
   foldLegacyFilters,

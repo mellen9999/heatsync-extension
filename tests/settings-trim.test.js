@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { Window } from 'happy-dom'
 import { lintSettings, MERGED_ROWS, mergedWrites, SETTINGS } from '../src/lib/settings-schema.js'
-import { RETIRED_UI_KEYS, UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS, UI_SYNC_BLOCKLIST } from '../src/lib/ui-sync.js'
 import { mainSource } from './main-src.js'
 
 // the 12-24 settings audit: what was cut or merged, and that nothing still reads or writes what is gone.

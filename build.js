@@ -1842,7 +1842,7 @@ console.log()
 // budget, UI_SYNC_BLOCKLIST mismatches. Hard-fails before any bundling.
 {
   const { SETTINGS, lintSettings } = await import('./src/lib/settings-schema.js')
-  const { UI_SYNC_BLOCKLIST } = await import('./src/lib/utils.js')
+  const { UI_SYNC_BLOCKLIST } = await import('./src/lib/ui-sync.js')
   const problems = lintSettings(UI_SYNC_BLOCKLIST)
   if (problems.length) {
     for (const p of problems) console.error(`  x settings-schema: ${p}`)

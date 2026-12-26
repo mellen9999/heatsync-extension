@@ -248,7 +248,7 @@ async function bgIdbAll(store) {
     flushChain = flushChain
       .then(
         () =>
-          new Promise((resolve) => {
+          new Promise((/** @type {(v?: unknown) => void} */ resolve) => {
             try {
               browser.storage.local.get(KEY, (cur) => {
                 try {

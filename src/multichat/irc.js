@@ -1897,4 +1897,4 @@ class KickChat extends ChatClient {
   // getMessages/getCount/on/emit inherited from ChatClient
 }
 
-export { CircularBuffer, parseIrcLine, parseTags, parseTwitchEmotesTag }
+export { CircularBuffer, parseIrcLine, parseTags }

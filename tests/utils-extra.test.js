@@ -1,16 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { sanitizeUiSettings, UI_SYNC_BLOCKLIST } from '../src/lib/ui-sync.js'
 import {
   boostReadability,
   debounce,
   escapeHtml,
   NAME_STRIPE,
   safeUrl,
-  sanitizeUiSettings,
   throttle,
   truncateSafe,
-  UI_SYNC_BLOCKLIST,
 } from '../src/lib/utils.js'
 
 // DOM-dependent — covered by browser smoke test:

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { SETTINGS } from '../src/lib/settings-schema.js'
-import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS } from '../src/lib/ui-sync.js'
 
 // bttv, ffz and chatterino badges were three switches for one question: show
 // other tools' badges on chatters? One switch now; a viewer who turned any of

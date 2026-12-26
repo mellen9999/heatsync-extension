@@ -7,7 +7,7 @@ import {
   OVERFLOW_MIRROR_KEYS,
   sanitizeUiSettings,
   UI_SYNC_BLOCKLIST,
-} from '../src/lib/utils.js'
+} from '../src/lib/ui-sync.js'
 
 // ── edge inputs: must not throw ───────────────────────────────────────────────
 

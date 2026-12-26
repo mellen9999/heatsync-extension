@@ -13,7 +13,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { lintSettings, SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
-import { UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
+import { UI_SYNC_BLOCKLIST } from '../src/lib/ui-sync.js'
 import { t } from './en-t.js'
 
 const ROOT = join(import.meta.dir, '..')

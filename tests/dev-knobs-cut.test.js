@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { coerceSettingValue, SETTINGS, userSubsystemGates } from '../src/lib/settings-schema.js'
-import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS } from '../src/lib/ui-sync.js'
 import { mainSource } from './main-src.js'
 
 // Developer and tuning knobs left the settings page: each one's value is now

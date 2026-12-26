@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { SETTINGS } from '../src/lib/settings-schema.js'
-import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
+import { RETIRED_UI_KEYS } from '../src/lib/ui-sync.js'
 
 // The emote picker had a second settings panel that wrote chrome.storage.sync
 // alone (the boot merge reverted it) and duplicated the overlay's own rows.

@@ -14,7 +14,8 @@
  */
 
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { CircularBuffer, parseIrcLine, parseTags, parseTwitchEmotesTag } from '../src/multichat/irc.js'
+import { parseTwitchEmotesTag } from '../src/lib/irc-tags.js'
+import { CircularBuffer, parseIrcLine, parseTags } from '../src/multichat/irc.js'
 
 beforeEach(() => {
   globalThis.sanitizeColor = (c) => c || '#fff'

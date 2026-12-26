@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { coerceSettingValue, lintSettings, SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
-import { UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
+import { UI_SYNC_BLOCKLIST } from '../src/lib/ui-sync.js'
 
 // ── registry lint (same check the build runs) ────────────────────────────────
 

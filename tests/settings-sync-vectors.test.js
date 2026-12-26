@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { catalogText, syncCatalog } from '../scripts/lib/settings-sync-catalog.js'
 import { lintSettings, SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
-import { UI_SYNC_BLOCKLIST } from '../src/lib/utils.js'
+import { UI_SYNC_BLOCKLIST } from '../src/lib/ui-sync.js'
 
 const PATH = resolve(import.meta.dir, '..', 'shared', 'settings-sync.vectors.json')
 const text = readFileSync(PATH, 'utf8')

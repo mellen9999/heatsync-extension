@@ -9,7 +9,7 @@ import {
   LARGE_KEY_SYNC_MAX,
   OVERFLOW_MIRROR_KEYS,
   UI_SYNC_BLOCKLIST,
-} from '../src/lib/utils.js'
+} from '../src/lib/ui-sync.js'
 import { bgSource } from './bg-src.js'
 import { mainSource } from './main-src.js'
 

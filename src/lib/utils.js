@@ -1,15 +1,5 @@
 // @ts-check
 import { EMOTE_TIER_ORDER, rankEmotePool } from './emote-tier.js'
-import {
-  DEVICE_LOCAL_KEYS,
-  estimateSettingSize,
-  isLargeKeySyncEligible,
-  LARGE_KEY_SYNC_MAX,
-  OVERFLOW_MIRROR_KEYS,
-  RETIRED_UI_KEYS,
-  sanitizeUiSettings,
-  UI_SYNC_BLOCKLIST,
-} from './ui-sync.js'
 
 /**
  * Shared utilities for heatsync extension.
@@ -1319,14 +1309,6 @@ const utils = {
 
   // Storage hygiene
   namePaintsOn,
-  sanitizeUiSettings,
-  UI_SYNC_BLOCKLIST,
-  DEVICE_LOCAL_KEYS,
-  OVERFLOW_MIRROR_KEYS,
-  RETIRED_UI_KEYS,
-  LARGE_KEY_SYNC_MAX,
-  estimateSettingSize,
-  isLargeKeySyncEligible,
 }
 
 // Global export
@@ -1341,14 +1323,12 @@ export {
   classifyYtRendererType,
   composerNeedsLogin,
   createElement,
-  DEVICE_LOCAL_KEYS,
   debounce,
   EMOTE_THIRD_PARTY_PROVIDERS,
   EMOTE_TIER_ORDER,
   emoteProviderOrder,
   error,
   escapeHtml,
-  estimateSettingSize,
   fillHsLiveLeg,
   findComponent,
   findOrdInsertIndex,
@@ -1359,15 +1339,12 @@ export {
   getNameMinRatio,
   hsLiveChannelEntry,
   identityYtLiveUrl,
-  isLargeKeySyncEligible,
-  LARGE_KEY_SYNC_MAX,
   LIVE_WEAVE_SKEW_MS,
   liveIdentityCounterpart,
   liveOrd,
   log,
   NAME_STRIPE,
   namePaintsOn,
-  OVERFLOW_MIRROR_KEYS,
   ordOf,
   outsideTags,
   parseYoutubeChannel,
@@ -1375,14 +1352,12 @@ export {
   parseYtGiftCount,
   qsArray,
   qsaArray,
-  RETIRED_UI_KEYS,
   rankEmotePool,
   resolveEmoteProviderWinner,
   resolveTypedModChannel,
   resolveVolumeWheelStep,
   resolveYtLiveLabel,
   safeUrl,
-  sanitizeUiSettings,
   setNameMinRatio,
   sortedInsert,
   stepVolume,
@@ -1390,7 +1365,6 @@ export {
   streamEventUrl,
   throttle,
   truncateSafe,
-  UI_SYNC_BLOCKLIST,
   unescapeHtml,
   visualNowOrd,
   warn,

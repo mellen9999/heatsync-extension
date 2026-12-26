@@ -15,7 +15,7 @@ declare const CSP_MAX_REPORTS: typeof import('../../src/lib/diag.js').CSP_MAX_RE
 declare const CW_ACCOUNT_HALVES: typeof import('../../src/lib/emote-cw.js').CW_ACCOUNT_HALVES
 declare const CW_SETTING_BY_CAT: typeof import('../../src/lib/emote-cw.js').CW_SETTING_BY_CAT
 declare const CircularBuffer: typeof import('../../src/multichat/irc.js').CircularBuffer
-declare const DEVICE_LOCAL_KEYS: typeof import('../../src/lib/utils.js').DEVICE_LOCAL_KEYS
+declare const DEVICE_LOCAL_KEYS: typeof import('../../src/lib/ui-sync.js').DEVICE_LOCAL_KEYS
 declare const EARLY_SUPPORTER_CUTOFF: typeof import('../../src/lib/badge-catalogue.js').EARLY_SUPPORTER_CUTOFF
 declare const EASING_CURVES: typeof import('../../src/lib/paint-core.js').EASING_CURVES
 declare const EFFECTS: typeof import('../../src/lib/paint-spec.js').EFFECTS
@@ -59,7 +59,7 @@ declare const IMAGE_PAINT_WEIGHT: typeof import('../../src/lib/paint-spec.js').I
 declare const KICK_MAX_TIMEOUT_MIN: typeof import('../../src/lib/kick-mod-wire.js').KICK_MAX_TIMEOUT_MIN
 declare const KICK_POPOUT_PATH: typeof import('../../src/lib/reserved-paths.js').KICK_POPOUT_PATH
 declare const KICK_TIMEOUT_CAP_WORDS: typeof import('../../src/lib/kick-mod-wire.js').KICK_TIMEOUT_CAP_WORDS
-declare const LARGE_KEY_SYNC_MAX: typeof import('../../src/lib/utils.js').LARGE_KEY_SYNC_MAX
+declare const LARGE_KEY_SYNC_MAX: typeof import('../../src/lib/ui-sync.js').LARGE_KEY_SYNC_MAX
 declare const LEGACY_LOCAL_KEYS: typeof import('../../src/multichat/filter-rules-legacy.js').LEGACY_LOCAL_KEYS
 declare const LEGACY_UI_KEYS: typeof import('../../src/multichat/filter-rules-legacy.js').LEGACY_UI_KEYS
 declare const LIVE_WEAVE_SKEW_MS: typeof import('../../src/lib/utils.js').LIVE_WEAVE_SKEW_MS
@@ -106,7 +106,7 @@ declare const NAME_BOX_CLASS: typeof import('../../src/lib/paint-spec.js').NAME_
 declare const NAME_STRIPE: typeof import('../../src/lib/utils.js').NAME_STRIPE
 declare const NATIVE_HL_CLASS: typeof import('../../src/content/native-filter-rules.js').NATIVE_HL_CLASS
 declare const OUTLINE_WIDTH_STEP: typeof import('../../src/lib/paint-spec.js').OUTLINE_WIDTH_STEP
-declare const OVERFLOW_MIRROR_KEYS: typeof import('../../src/lib/utils.js').OVERFLOW_MIRROR_KEYS
+declare const OVERFLOW_MIRROR_KEYS: typeof import('../../src/lib/ui-sync.js').OVERFLOW_MIRROR_KEYS
 declare const PAINT_NAME_FLOOR_GREY: typeof import('../../src/lib/paint-authoring.js').PAINT_NAME_FLOOR_GREY
 declare const PAN_MAX_SCALE: typeof import('../../src/lib/paint-spec.js').PAN_MAX_SCALE
 declare const PAN_MIN_SCALE: typeof import('../../src/lib/paint-spec.js').PAN_MIN_SCALE
@@ -115,7 +115,7 @@ declare const PLATE_OVERHANG_Y: typeof import('../../src/lib/scene-spec.js').PLA
 declare const PLUS_MAX_EFFECTS: typeof import('../../src/lib/paint-authoring.js').PLUS_MAX_EFFECTS
 declare const REPLAY_WINDOW_MS: typeof import('../../src/lib/stream-event-text.js').REPLAY_WINDOW_MS
 declare const RESERVED_PATHS: typeof import('../../src/lib/reserved-paths.js').RESERVED_PATHS
-declare const RETIRED_UI_KEYS: typeof import('../../src/lib/utils.js').RETIRED_UI_KEYS
+declare const RETIRED_UI_KEYS: typeof import('../../src/lib/ui-sync.js').RETIRED_UI_KEYS
 declare const RULE_FILL: typeof import('../../src/lib/brand-tokens.js').RULE_FILL
 declare const SCENE_BACKDROPS_META: typeof import('../../src/lib/scene-spec.js').SCENE_BACKDROPS_META
 declare const SCENE_BACKDROP_IDS: typeof import('../../src/lib/scene-spec.js').SCENE_BACKDROP_IDS
@@ -154,7 +154,7 @@ declare const SettingDef: typeof import('../../src/lib/settings-schema.js').Sett
 declare const SettingOption: typeof import('../../src/lib/settings-schema.js').SettingOption
 declare const TICKET_SPACE: typeof import('../../src/lib/emote-ticket.js').TICKET_SPACE
 declare const TICKET_UNITS: typeof import('../../src/lib/emote-ticket.js').TICKET_UNITS
-declare const UI_SYNC_BLOCKLIST: typeof import('../../src/lib/utils.js').UI_SYNC_BLOCKLIST
+declare const UI_SYNC_BLOCKLIST: typeof import('../../src/lib/ui-sync.js').UI_SYNC_BLOCKLIST
 declare const UNDERLAY_NAME_FLOOR_GREY: typeof import('../../src/lib/paint-core.js').UNDERLAY_NAME_FLOOR_GREY
 declare const UNDERLAY_NAME_MIN_LUM: typeof import('../../src/lib/paint-core.js').UNDERLAY_NAME_MIN_LUM
 declare const UndoManager: typeof import('../../src/lib/undo-manager.js').UndoManager
@@ -252,7 +252,7 @@ declare const endDraftPicks: typeof import('../../src/lib/emote-refs.js').endDra
 declare const ensureHsEmoteIdleObserver: typeof import('../../src/multichat/emotes.js').ensureHsEmoteIdleObserver
 declare const error: typeof import('../../src/lib/utils.js').error
 declare const escapeHtml: typeof import('../../src/lib/utils.js').escapeHtml
-declare const estimateSettingSize: typeof import('../../src/lib/utils.js').estimateSettingSize
+declare const estimateSettingSize: typeof import('../../src/lib/ui-sync.js').estimateSettingSize
 declare const evaluateFilterRules: typeof import('../../src/multichat/filter-rules.js').evaluateFilterRules
 declare const evictOldestPaintEntry: typeof import('../../src/multichat/paints.js').evictOldestPaintEntry
 declare const explainKickMod: typeof import('../../src/lib/kick-mod-wire.js').explainKickMod
@@ -281,6 +281,7 @@ declare const foldedLegsOf: typeof import('../../src/multichat/merged-tab.js').f
 declare const forgetPickedEmote: typeof import('../../src/lib/emote-refs.js').forgetPickedEmote
 declare const formatDuration: typeof import('../../src/multichat/mod-log.js').formatDuration
 declare const frameNow: typeof import('../../src/lib/animation-phase.js').frameNow
+declare const get7TVBadgeUrl: typeof import('../../src/lib/stv-badge-url.js').get7TVBadgeUrl
 declare const getChatResUrl: typeof import('../../src/multichat/emotes.js').getChatResUrl
 declare const getEmoteState: typeof import('../../src/multichat/emotes.js').getEmoteState
 declare const getFiber: typeof import('../../src/lib/utils.js').getFiber
@@ -435,6 +436,7 @@ declare const installDiagHandle: typeof import('../../src/lib/diag.js').installD
 declare const installUndoManager: typeof import('../../src/lib/undo-manager.js').installUndoManager
 declare const invalidateHsCosmetics: typeof import('../../src/multichat/paints.js').invalidateHsCosmetics
 declare const inventoryEmotes: typeof import('../../src/multichat/emotes.js').inventoryEmotes
+declare const ircTagUnescape: typeof import('../../src/lib/irc-tags.js').ircTagUnescape
 declare const isBitmapFamily: typeof import('../../src/lib/font-grid.js').isBitmapFamily
 declare const isContextValid: typeof import('../../src/lib/browser-api.js').isContextValid
 declare const isFillColor: typeof import('../../src/lib/paint-spec.js').isFillColor
@@ -443,7 +445,7 @@ declare const isHsPaintHiddenForUser: typeof import('../../src/multichat/paints.
 declare const isIntInRange: typeof import('../../src/lib/paint-core.js').isIntInRange
 declare const isKickChannelRoute: typeof import('../../src/lib/reserved-paths.js').isKickChannelRoute
 declare const isKickPopout: typeof import('../../src/lib/reserved-paths.js').isKickPopout
-declare const isLargeKeySyncEligible: typeof import('../../src/lib/utils.js').isLargeKeySyncEligible
+declare const isLargeKeySyncEligible: typeof import('../../src/lib/ui-sync.js').isLargeKeySyncEligible
 declare const isLegacyFillLayer: typeof import('../../src/lib/paint-spec.js').isLegacyFillLayer
 declare const isLegiblePaintColor: typeof import('../../src/lib/paint-authoring.js').isLegiblePaintColor
 declare const isModNotice: typeof import('../../src/multichat/mod-log.js').isModNotice
@@ -489,6 +491,7 @@ declare const lookupPickedEmote: typeof import('../../src/lib/emote-refs.js').lo
 declare const lookupPublicEmote: typeof import('../../src/multichat/emotes.js').lookupPublicEmote
 declare const lookupRemoteEmoteRef: typeof import('../../src/lib/emote-refs.js').lookupRemoteEmoteRef
 declare const markAllHsCosmeticsStale: typeof import('../../src/multichat/paints.js').markAllHsCosmeticsStale
+declare const markBlockToggle: typeof import('../../src/lib/block-toggle.js').markBlockToggle
 declare const markPickerDirty: typeof import('../../src/multichat/emotes.js').markPickerDirty
 declare const maskFor: typeof import('../../src/lib/glyph-mask.js').maskFor
 declare const maskForText: typeof import('../../src/lib/glyph-mask.js').maskForText
@@ -561,7 +564,7 @@ declare const parseSlashLength: typeof import('../../src/multichat/slash-registr
 declare const parseTags: typeof import('../../src/multichat/irc.js').parseTags
 declare const parseTicketId: typeof import('../../src/lib/emote-ticket.js').parseTicketId
 declare const parseTimeoutArgs: typeof import('../../src/multichat/slash-registry.js').parseTimeoutArgs
-declare const parseTwitchEmotesTag: typeof import('../../src/multichat/irc.js').parseTwitchEmotesTag
+declare const parseTwitchEmotesTag: typeof import('../../src/lib/irc-tags.js').parseTwitchEmotesTag
 declare const parseYoutubeChannel: typeof import('../../src/lib/utils.js').parseYoutubeChannel
 declare const parseYoutubeChannelType: typeof import('../../src/lib/utils.js').parseYoutubeChannelType
 declare const parseYtGiftCount: typeof import('../../src/lib/utils.js').parseYtGiftCount
@@ -591,6 +594,7 @@ declare const queueNameColorLookup: typeof import('../../src/multichat/paints.js
 declare const queuePaintLookup: typeof import('../../src/multichat/paints.js').queuePaintLookup
 declare const queuePlusTenureLookup: typeof import('../../src/multichat/paints.js').queuePlusTenureLookup
 declare const reapHsIdleEmoteRows: typeof import('../../src/multichat/emotes.js').reapHsIdleEmoteRows
+declare const recentBlockToggleState: typeof import('../../src/lib/block-toggle.js').recentBlockToggleState
 declare const recordAnimationPhase: typeof import('../../src/lib/animation-phase.js').recordAnimationPhase
 declare const refOf: typeof import('../../src/lib/emote-refs.js').refOf
 declare const refoldSimulcastRows: typeof import('../../src/multichat/merged-tab.js').refoldSimulcastRows
@@ -625,7 +629,7 @@ declare const safeUrl: typeof import('../../src/lib/utils.js').safeUrl
 declare const sameGifs: typeof import('../../src/lib/chat-gifs.js').sameGifs
 declare const sampledEasing: typeof import('../../src/lib/paint-core.js').sampledEasing
 declare const sanitizeStoredModLog: typeof import('../../src/multichat/mod-log.js').sanitizeStoredModLog
-declare const sanitizeUiSettings: typeof import('../../src/lib/utils.js').sanitizeUiSettings
+declare const sanitizeUiSettings: typeof import('../../src/lib/ui-sync.js').sanitizeUiSettings
 declare const sceneAnimationCost: typeof import('../../src/lib/scene-spec.js').sceneAnimationCost
 declare const sceneBoxCounts: typeof import('../../src/lib/scene-spec.js').sceneBoxCounts
 declare const sceneHasBackdrop: typeof import('../../src/lib/scene-spec.js').sceneHasBackdrop

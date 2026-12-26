@@ -12,10 +12,12 @@
          this, so it only needs to clear one 13px line, not an emote. 28px =
          17px line + 5px*2 pad + 1px*2 border, tight but never clips a line. */
       min-height: 28px;
-      padding: 5px 12px;
+      padding: 5px 4px;
       background: var(--hs-bg);
       color: var(--hs-fg);
-      border: 1px solid var(--hs-border);
+      /* flat, as the desktop app's box is: black on black, no frame. the border stays (transparent) so the box
+         keeps its size and the over-limit overlay below still lines up glyph for glyph */
+      border: 1px solid transparent;
       border-radius: 0;
       font-size: 13px;
       font-family: inherit;
@@ -31,15 +33,13 @@
       overflow-wrap: anywhere;
     }
     #hs-mc-input:focus {
-      border-color: var(--hs-fg);
+      border-color: transparent;
     }
     #hs-mc-input::placeholder {
       color: var(--hs-muted);
     }
     /* shut for you here: red = out of the room, yellow = a rule of the room */
-    #hs-mc-input.hs-mc-lock-out { border-color: var(--hs-red); }
     #hs-mc-input.hs-mc-lock-out::placeholder { color: var(--hs-red); }
-    #hs-mc-input.hs-mc-lock-rule { border-color: var(--hs-yellow); }
     #hs-mc-input.hs-mc-lock-rule::placeholder { color: var(--hs-yellow); }
     #hs-mc-input.hs-mc-lock-out::before { color: var(--hs-red); }
     #hs-mc-input.hs-mc-lock-rule::before { color: var(--hs-yellow); }
@@ -375,7 +375,7 @@
       /* MUST match #hs-mc-input padding exactly — this overlay mirrors the
          typed text glyph-for-glyph for over-limit red coloring; any mismatch
          offsets the red text from what's actually typed. */
-      padding: 5px 12px;
+      padding: 5px 4px;
       font-size: 13px;
       font-family: inherit;
       /* Same value as #hs-mc-input — the glyph-for-glyph mirror only holds

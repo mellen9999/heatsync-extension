@@ -34,6 +34,7 @@ export const BG_PART_FILES = [
 
 /** lib files build.js puts ahead of the parts (BG_LIB), exports stripped */
 export const BG_LIB_FILES = [
+  'user-key.js',
   'emote-tier.js',
   'kick-send-wire.js',
   'kick-mod-wire.js',

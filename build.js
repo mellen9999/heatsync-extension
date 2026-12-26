@@ -413,6 +413,7 @@ const BG_PARTS = [
 // lib files the service worker shares with the page scripts, stripExports'd and put ahead of
 // the parts (one scope, so every part may read them). tests/bg-src.js mirrors this list.
 const BG_LIB = [
+  'user-key.js',
   'emote-tier.js',
   'kick-send-wire.js',
   'kick-mod-wire.js',
@@ -603,30 +604,6 @@ function checkUiSyncBlocklistParity() {
   }
 
   console.log('  UI-sync parity: blocklist + estimateSettingSize/sanitizeUiSettings match ✓')
-}
-
-// Guard: userKey / userSetMatches are inlined in 3 files (src/lib/user-key.js,
-// background.js, src/content/content.js) — the SW can't import and content.js
-// must load standalone. A drift here would ship silently. Fail the build.
-function checkUserKeyParity() {
-  const files = [
-    ['src/lib/user-key.js', readFileSync(join(__dirname, 'src', 'lib', 'user-key.js'), 'utf8')],
-    ['chrome/background.js', readBackgroundSource()],
-    ['src/content/content.js', readFileSync(join(__dirname, 'src', 'content', 'content.js'), 'utf8')],
-  ]
-  for (const name of ['userKey', 'userSetMatches']) {
-    const bodies = files.map(([label, src]) => [label, extractFnBody(src, name)])
-    for (const [label, body] of bodies) {
-      if (!body) throw new Error(`checkUserKeyParity: could not extract ${name} from ${label}`)
-    }
-    if (new Set(bodies.map(([, b]) => b)).size !== 1) {
-      throw new Error(
-        `checkUserKeyParity: ${name} drift across copies:\n` +
-          bodies.map(([label, b]) => `  ${label}: ${b}`).join('\n'),
-      )
-    }
-  }
-  console.log('  user-key parity: user-key.js ⇄ background.js ⇄ content.js match ✓')
 }
 
 // Guard: RESERVED_PATHS parity between src/lib/reserved-paths.js and the
@@ -1946,7 +1923,6 @@ checkScopeCollisions()
 checkMultichatCleanupBinding()
 checkErrorReporterParity()
 checkUiSyncBlocklistParity()
-checkUserKeyParity()
 checkReservedPathsParity()
 checkEscapeHtmlCoverage()
 checkNoRuntimeDeps()

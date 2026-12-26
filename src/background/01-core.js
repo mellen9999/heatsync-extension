@@ -354,39 +354,6 @@ async function bgIdbAll(store) {
   globalThis.__hsErrorReporterSw = { capture, flush, ver }
 })()
 
-// --- user-key.js (service worker) ---
-// Inlined here because lib/ is bundled into content scripts only.
-// Canonical source: src/lib/user-key.js — keep in sync if either changes.
-function canonPlatform(platform) {
-  return platform === 'yt' ? 'youtube' : platform
-}
-function userKey(username, platform) {
-  const u = String(username == null ? '' : username)
-    .toLowerCase()
-    .replace(/^@/, '')
-  if (!u) return ''
-  const p = canonPlatform(platform)
-  return p ? `${p}:${u}` : u
-}
-function userSetMatches(set, username, platform, aliasKeys) {
-  if (!set || set.size === 0) return false
-  const u = String(username == null ? '' : username)
-    .toLowerCase()
-    .replace(/^@/, '')
-  if (!u) return false
-  if (set.has(u)) return true
-  if (set.has(userKey(u, platform))) return true
-  // Legacy short-form keys: entries stored as `yt:<name>` before platform
-  // canonicalization must keep matching youtube rows.
-  if (canonPlatform(platform) === 'youtube' && set.has(`yt:${u}`)) return true
-  if (aliasKeys) {
-    for (const k of aliasKeys) {
-      if (k && set.has(k)) return true
-    }
-  }
-  return false
-}
-
 // Storage hygiene — sanitize ui_settings before merging into chrome.storage
 // .sync. Strips numeric-string keys (corruption marker), prototype-pollution
 // keys, blocklist keys (platformFilters / chatFilterRules

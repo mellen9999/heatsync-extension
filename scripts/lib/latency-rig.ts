@@ -109,7 +109,13 @@ export async function startChromiumRig(platform: Platform, opts: { cpu?: number 
       // partial: a short word's answer here is never the whole catalog, so a longer word is always asked (the slow path)
       await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: { '7tv': catalogRows(q), bttv: [], ffz: [] }, partial: true }) })
     })
+    // HS_LAT_DOWN=7005,7006: those pictures fail at the provider (a down cdn); heatsync's copy of them answers
+    const down = new Set((process.env.HS_LAT_DOWN || '').split(',').filter(Boolean))
+    await ctx.route((u: URL) => u.hostname === 'heatsync.org' && u.pathname === '/api/emotes/cdn', (r: any) =>
+      r.fulfill({ status: 200, contentType: 'image/png', body: PNG }),
+    )
     const picture = async (r: any) => {
+      if (down.has(r.request().url().match(/v2\/(\d+)\//)?.[1] || '')) return r.abort('failed')
       if (isCold(r.request().url())) await late(COLD_MS)
       // a cdn's picture is cacheable (twitch's, 7tv's: a day or a year); without it every new <img> of a url asks again
       await r.fulfill({ status: 200, contentType: 'image/png', headers: { 'cache-control': 'public, max-age=86400' }, body: PNG })

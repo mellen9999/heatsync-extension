@@ -274,3 +274,22 @@ describe('never from a key', () => {
     expect(WARM).not.toMatch(/addEventListener\('(key|input|beforeinput)/)
   })
 })
+
+describe('a warmed picture that fails changes nothing for the rows', () => {
+  test('the warm hears no error, writes no fallback or failure mark, and a failed file leaves the sets as they were', () => {
+    // the page-wide fallback and the comeback key on a row's <img> (the document error listener, dataset.hsEc*);
+    // a warmed Image is never in the page, so a provider that is down is the row's own first failure, as before
+    expect(WARM).not.toMatch(/['"]error['"]|onerror|hsEc|hsEmoteAsName|hsComeback|dataset/)
+    world.emoteCache.set('Down', e('twitch', 'down'))
+    const before = JSON.stringify([...world.emoteCache])
+    rig.emoteWarmSchedule()
+    idleRun()
+    expect(images).toHaveLength(1)
+    expect(JSON.stringify([...world.emoteCache])).toBe(before)
+    // the same file asked again is not held back by the failure: the next run keeps what it holds, nothing is marked
+    world.emoteCache.set('Other', e('twitch', 'other'))
+    rig.emoteWarmSchedule()
+    idleRun()
+    expect(images).toHaveLength(2)
+  })
+})

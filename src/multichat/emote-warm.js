@@ -15,8 +15,8 @@ const WARM_CHUNK = 10 // files started per idle slice
 const WARM_GAP_MS = 150 // between slices, so a few hundred small files never arrive as one burst
 const WARM_SOURCES = ['twitch', '7tv', 'bttv', 'ffz']
 
-/** file -> the image holding it, so the browser keeps it ready for the chip (the chip finds it complete) */
-const warmHeld = new Map()
+/** file -> the image holding it, so the browser keeps it ready for the chip (the chip finds it complete). Never more than WARM_MAX: a run keeps what it still wants and lets the rest go */
+let warmHeld = new Map()
 let warmSig = ''
 let warmRun = 0
 
@@ -31,7 +31,7 @@ function emoteWarmFiles() {
     if (hsEmoteHiddenForViewer(e) || cwCatsOf(e)?.length || emoteIsBlocked(name, e)) return
     // the file the Tab step draws (insertCompletionWysiwyg: the match's url at the screen's rung)
     const file = getChatResUrl(url)
-    if (!file || warmHeld.has(file) || seen.has(file)) return
+    if (!file || seen.has(file)) return
     seen.add(file)
     out.push(file)
   }
@@ -73,7 +73,10 @@ function emoteWarmSchedule() {
   const run = ++warmRun
   warmIdle(() => {
     if (run !== warmRun) return
-    let files = null
+    // what this set wants, best first: what is held and still wanted stays, the rest is let go, the rest is loaded
+    const want = emoteWarmFiles()
+    warmHeld = new Map(want.filter((f) => warmHeld.has(f)).map((f) => [f, warmHeld.get(f)]))
+    const files = want.filter((f) => !warmHeld.has(f))
     const step = () => {
       if (run !== warmRun || (typeof mcSignal !== 'undefined' && mcSignal.aborted)) return
       if (document.hidden) {
@@ -88,9 +91,7 @@ function emoteWarmSchedule() {
         )
         return
       }
-      files ||= emoteWarmFiles()
       for (const file of files.splice(0, WARM_CHUNK)) {
-        if (warmHeld.size >= WARM_MAX) warmHeld.delete(warmHeld.keys().next().value)
         const img = new Image()
         img.src = file
         img.decode?.().catch(() => {})

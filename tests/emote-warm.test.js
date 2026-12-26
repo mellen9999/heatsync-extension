@@ -191,6 +191,24 @@ describe('the pictures load at idle, in order, in small chunks', () => {
   })
 })
 
+describe('what is held stays within the cap, best first', () => {
+  test('yours arriving after the globals filled the cap is loaded, and the last global is let go', () => {
+    for (let i = 0; i < 700; i++) world.emoteCache.set(`G${i}`, e('twitch', `g${i}`))
+    rig.emoteWarmSchedule()
+    drain()
+    expect(images).toHaveLength(600)
+    expect(images).not.toContain('https://static-cdn.jtvnw.net/emoticons/v2/mine/default/dark/1.0')
+    world.yours.set('Mine', e('twitch', 'mine'))
+    rig.emoteWarmSchedule()
+    drain()
+    // yours leads the list, so it is loaded once; the globals already held are not asked again
+    expect(images).toHaveLength(601)
+    expect(images[600]).toContain('/mine/')
+    expect(rig.emoteWarmFiles()).toHaveLength(600)
+    expect(rig.emoteWarmFiles()[0]).toContain('/mine/')
+  })
+})
+
 describe('once per set load', () => {
   test('the same sets again is nothing; a changed set loads only what is new', () => {
     world.emoteCache.set('A', e('twitch', 'a'))

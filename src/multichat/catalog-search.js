@@ -160,24 +160,20 @@ function catalogWarm(readWord) {
   }, CATALOG_WARM_IDLE_MS)
 }
 
-let tabWarmBooked = false
+let tabWarmTimer = null
+const TAB_WARM_IDLE_MS = 120
 /**
- * The room's own pictures the first Tab presses would land on for the word being typed, loading on the key, not on
- * the press: a room emote no row has drawn yet was a name in the box until its file came. Read once a frame (a
- * timer beside the frame, so a frame the browser never draws cannot leave it booked for good), and through the same
- * lookup the chip makes (createInputEmoteImg), so the file warmed is the file drawn.
+ * The room's own pictures the first Tab presses would land on for the word being typed, loading before the press:
+ * a room emote no row has drawn yet was a name in the box until its file came. Read on the typing pause, never on
+ * the key: the match reads every emote of every open leg, and run in the frame after a key it held back the letter
+ * just typed, so every key drew late. Through the same lookup the chip makes (createInputEmoteImg), so the file
+ * warmed is the file drawn.
  * @param {() => string} readWord
  */
 function tabWarmLocal(readWord) {
-  if (tabWarmBooked) return
-  tabWarmBooked = true
-  let frame = 0
-  let timer = 0
-  const run = () => {
-    if (!tabWarmBooked) return
-    tabWarmBooked = false
-    if (frame && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame)
-    clearTimeout(timer)
+  clearTimeout(tabWarmTimer)
+  tabWarmTimer = setTimeout(() => {
+    tabWarmTimer = null
     const word = readWord()
     if (!word) return
     const picks = []
@@ -188,9 +184,7 @@ function tabWarmLocal(readWord) {
       if (emote && !hsEmoteHiddenForViewer(emote)) picks.push(emote)
     }
     catalogPreload(picks)
-  }
-  if (typeof requestAnimationFrame === 'function') frame = requestAnimationFrame(run)
-  timer = setTimeout(run, 100)
+  }, TAB_WARM_IDLE_MS)
 }
 
 /**

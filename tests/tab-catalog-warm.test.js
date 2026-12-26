@@ -230,25 +230,43 @@ describe('the next pictures load before the press', () => {
   })
 })
 
-describe("the room's own pictures load on the key", () => {
+describe("the room's own pictures load on the typing pause, never on the key", () => {
   const roomEmote = (name) => ({ name, url: `https://cdn.example/room/${name}.webp` })
-  test("the first Tab picks of the word start loading on the next frame, through the chip's own lookup, once a frame", () => {
+  test("the first Tab picks of the word start loading once typing pauses, through the chip's own lookup", () => {
     for (const n of ['Qux4', 'Qux40', 'Qux41']) room.emotes[n] = roomEmote(n)
     room.matches = (w) =>
       Object.keys(room.emotes)
         .filter((n) => n.startsWith(w))
         .map((name) => ({ type: 'emote', name }))
     rig.tabWarmLocal(() => 'Qux4')
-    rig.tabWarmLocal(() => 'Qux4') // a second key in the same frame adds nothing
-    expect(frames).toHaveLength(1)
+    tick(119)
     expect(images).toHaveLength(0)
-    frames.shift()()
-    tick(100) // the frame ran first: its timer does nothing
+    tick(1)
     expect(images).toEqual([
       'https://cdn.example/room/Qux4.webp',
       'https://cdn.example/room/Qux40.webp',
       'https://cdn.example/room/Qux41.webp',
     ])
+  })
+
+  test('a burst of keys costs nothing per key: no frame booked, no match read, until the pause, then one', () => {
+    // the match walks every emote of every open leg: read in the frame after each key, it held back the letter
+    // just typed, so every key drew late
+    let reads = 0
+    room.emotes.KEKw = roomEmote('KEKw')
+    room.matches = () => {
+      reads++
+      return [{ type: 'emote', name: 'KEKw' }]
+    }
+    for (let i = 0; i < 30; i++) {
+      rig.tabWarmLocal(() => 'KEKw'.slice(0, 1 + (i % 4)))
+      tick(40) // a fast typist: a key every 40ms
+    }
+    expect(frames).toHaveLength(0)
+    expect(reads).toBe(0)
+    tick(120)
+    expect(reads).toBe(1)
+    expect(images).toEqual(['https://cdn.example/room/KEKw.webp'])
   })
 
   test('emoji, a hidden emote and a name the lookup does not know are never fetched; no word asks nothing', () => {
@@ -262,20 +280,10 @@ describe("the room's own pictures load on the key", () => {
       { type: 'emote', name: 'KEKw' },
     ]
     rig.tabWarmLocal(() => 'KEK')
-    frames.shift()()
+    tick(120)
     expect(images).toEqual(['https://cdn.example/room/KEKw.webp'])
     rig.tabWarmLocal(() => '')
-    frames.shift()()
+    tick(120)
     expect(images).toHaveLength(1)
-  })
-
-  test('a frame the browser never draws (a hidden tab) cannot leave the warm booked: the timer runs it', () => {
-    room.emotes.KEKw = roomEmote('KEKw')
-    room.matches = () => [{ type: 'emote', name: 'KEKw' }]
-    rig.tabWarmLocal(() => 'KEK')
-    tick(100)
-    expect(images).toEqual(['https://cdn.example/room/KEKw.webp'])
-    rig.tabWarmLocal(() => 'KEK') // booked again
-    expect(frames).toHaveLength(2)
   })
 })

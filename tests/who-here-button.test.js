@@ -52,7 +52,10 @@ function run({
   let channel = page
   const intervals = []
   const cleanup = {
-    setInterval: (fn) => (intervals.push(fn), intervals.length),
+    setInterval: (fn) => {
+      intervals.push(fn)
+      return intervals.length
+    },
     clearInterval: () => {},
     persistInterval: () => {},
     setTimeout: (fn) => fn(),

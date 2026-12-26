@@ -188,7 +188,7 @@ function closeWhoHere(paneShutByTwitch) {
   open.ac.abort()
   cleanup.clearInterval(open.timer)
   // twitch's pane is still up (we closed on Escape or a page change): shut it, so the next open starts from chat
-  const native = document.querySelector(WHO_NATIVE_SEL)
+  const native = /** @type {HTMLElement | null} */ (document.querySelector(WHO_NATIVE_SEL))
   if (!paneShutByTwitch && native && document.querySelector(WHO_LABEL_SEL)?.textContent !== open.label) native.click()
   document.body.classList.remove('hs-who-open')
   setNativeChatHidden(true)
@@ -199,7 +199,7 @@ function openWhoHere(btn) {
   if (_whoOpen) return closeWhoHere()
   // the page may have moved to another channel since the button was drawn: never list the wrong room
   if (!whoHereAvailable()) return updateWhoBtnVisibility()
-  const native = document.querySelector(WHO_NATIVE_SEL)
+  const native = /** @type {HTMLElement | null} */ (document.querySelector(WHO_NATIVE_SEL))
   if (!native) {
     // twitch changed or has not drawn its header: the button hides itself instead of doing nothing
     log('who: twitch viewer-list button not found')
@@ -219,7 +219,9 @@ function openWhoHere(btn) {
   // twitch's own button (top right) shuts its pane: ours follows, after twitch has handled the click
   document.addEventListener(
     'click',
-    (e) => e.target?.closest?.(WHO_NATIVE_SEL) && cleanup.setTimeout(() => closeWhoHere(true), 0),
+    (e) =>
+      /** @type {Element | null} */ (e.target)?.closest?.(WHO_NATIVE_SEL) &&
+      cleanup.setTimeout(() => closeWhoHere(true), 0),
     { capture: true, signal: ac.signal },
   )
   // a page change or a vanished header while open must never leave the panel out of sight

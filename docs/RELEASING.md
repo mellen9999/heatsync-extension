@@ -2,6 +2,12 @@
 
 maintainer runbook. the stores and the github release are two legs of one release: **stores first, tag second.**
 
+## when
+
+- **once a week.** a regular release goes out 7 days after the last regular one, with everything green on main by then. fixes land on main all week and ride it.
+- **an urgent fix goes out at once**, on its own release, and does not move the weekly date. urgent = chat does not load or send, a crash, lost or wrong data, a security fix, or a store rejection.
+- a release in store review never holds the next one back: cancel the pending submission and submit the new version.
+
 ## the order that works
 
 1. pick the number: `curl -s https://addons.mozilla.org/api/v5/addons/addon/heatsync-chat/ | jq -r .current_version.version` and the newest tag (`git tag --sort=-v:refname | head -1`). amo numbers are single-use across channels, so a number amo already burned can never be reused, tag or no tag.

@@ -142,7 +142,7 @@ describe('vi normal-mode leader', () => {
   test('leader is consumed before the empty-composer types-the-key branch', () => {
     const consume = vi.indexOf('if (leaderPending) {')
     const arm = vi.indexOf("if (key === ' ' && !pendingCmd && !operator && !count) {")
-    const empty = vi.indexOf('if (len === 0 && !pendingCmd && !operator && !count && key.length === 1) {')
+    const empty = vi.indexOf('if (len === 0 && !pendingCmd && !operator && !count && key.length === 1 && ')
     expect(consume).toBeGreaterThan(-1)
     expect(arm).toBeGreaterThan(consume)
     expect(empty).toBeGreaterThan(arm)

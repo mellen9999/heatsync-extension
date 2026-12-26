@@ -688,7 +688,11 @@
       end = from
     }
 
-    if (start >= end) return
+    if (start >= end) {
+      // nothing to change (cw on an empty line): c still ends in insert, as in vim
+      if (op === 'c') enterInsert(el, start)
+      return
+    }
 
     register = isCE(el) ? getTextSlice(el, start, end) : text.slice(start, end)
 
@@ -845,7 +849,9 @@
     // char ourselves — must still blockEvent so the key can't leak to other
     // handlers (browser find, link-hint extensions, host-page `f`/`t` shortcuts)
     // and fire e.g. link hints alongside the typed character.
-    if (len === 0 && !pendingCmd && !operator && !count && key.length === 1) {
+    // The keys that enter insert mode (i a I A s S C, and c + motion) are not
+    // text: they go on to their own handling and only switch.
+    if (len === 0 && !pendingCmd && !operator && !count && key.length === 1 && !'iaIAsSCc'.includes(key)) {
       blockEvent(e)
       mode = 'insert'
       updateVisual()

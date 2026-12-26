@@ -1799,7 +1799,8 @@ function redrawLinesNaming(names) {
   if (typeof channelYtMessages !== 'undefined') channelYtMessages.forEach(walk)
   walk(mentionsBuffer)
   const msgsEl = document.getElementById('hs-mc-messages')
-  if (msgsEl) for (const div of msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key]')) scan(/** @type {any} */ (div)._hsMsg)
+  if (msgsEl)
+    for (const div of msgsEl.querySelectorAll('.hs-mc-msg[data-msg-key]')) scan(/** @type {any} */ (div)._hsMsg)
   if (hit.size) reprocessEmoteTextInPlace(hit)
 }
 

@@ -29,6 +29,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { errorDetail } from './click-box'
 import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, liveKickCalmer, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
+import { TOUR_IDS } from './tour-ids'
 
 const LOCALES_DIR = join(ROOT, 'src', '_locales')
 const load = (l: string): Record<string, { message: string }> =>
@@ -287,6 +288,30 @@ async function clickMiss(p: any, sel: string, e: unknown) {
   return `${at}\n${errorDetail(e)}`
 }
 
+/**
+ * A real pointer press at the button's middle when the button is on top there; null when it went, else where it
+ * was and what covered it. Not locator.click: on a busy kick room the page starves its frames, so playwright's
+ * "stable" wait and its after-click wait for kick's own scheduled navigations ran out while the press itself
+ * had landed (12-26 lacobraaa: every card moved on, every click "timed out"). The caller judges by what it did.
+ */
+async function press(p: any, sel: string): Promise<string | null> {
+  const at = await p
+    .evaluate((sel: string) => {
+      const el = document.querySelector(sel) as HTMLElement | null
+      if (!el) return null
+      const r = el.getBoundingClientRect()
+      const x = r.left + r.width / 2
+      const y = r.top + r.height / 2
+      const top = document.elementFromPoint(x, y)
+      return { x, y, onTop: !!top && el.contains(top) }
+    }, sel)
+    .catch(() => null)
+  if (!at) return 'not on the page'
+  if (!at.onTop) return clickMiss(p, sel, new Error('covered'))
+  await p.mouse.click(at.x, at.y)
+  return null
+}
+
 /** wheel up over the list until the chat pauses (rows stop sliding); true when it did */
 async function holdRows(p: any) {
   const mid = await p.evaluate(() => {
@@ -463,14 +488,21 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     const toured = await p.waitForSelector('#hs-mc-tour:not([hidden])', { timeout: 30_000 }).then(() => true, () => false)
     judge(`${tag}: the first-run tour shows`, !toured && 'it never showed')
     if (toured) {
-      for (let i = 1; i <= 6; i++) {
+      for (let i = 1; i < TOUR_IDS.length; i++) {
         await sleep(500)
         await look(p, `tour card ${i}`, '#hs-mc-tour', '#hs-mc-tour')
         const next = await p.$('.hs-mc-tour-next')
-        if (next && (await next.isVisible())) await next.click({ timeout: 5000 }).catch(async (e: unknown) => info(`${tag}: tour card ${i}'s next did not take a click: ${await clickMiss(p, '.hs-mc-tour-next', e)}`))
-        else break
+        if (!next || !(await next.isVisible())) break
+        const n = await p.evaluate(() => document.querySelector('.hs-mc-tour-n')?.textContent || '')
+        const miss = await press(p, '.hs-mc-tour-next')
+        const moved = !miss && (await p.waitForFunction((was: string) => (document.querySelector('.hs-mc-tour-n')?.textContent || '') !== was, n, { timeout: 5000 }).then(() => true, () => false))
+        if (!moved) info(`${tag}: tour card ${i}'s next did not take a click: ${miss || `still on ${n}`}`)
       }
-      const missed = await p.click('.hs-mc-tour-done', { timeout: 5000 }).then(() => null, (e: unknown) => clickMiss(p, '.hs-mc-tour-done', e))
+      await sleep(500)
+      await look(p, `tour card ${TOUR_IDS.length}`, '#hs-mc-tour', '#hs-mc-tour')
+      const miss = await press(p, '.hs-mc-tour-done')
+      const closed = !miss && (await p.waitForSelector('#hs-mc-tour', { state: 'hidden', timeout: 5000 }).then(() => true, () => false))
+      const missed = closed ? null : miss || 'the tour stayed open'
       judge(`${tag}: the tour's last button takes a click`, !!missed && 'it did not', missed)
       if (missed) {
         // Esc closes the tour too: without it the card stays over the panel and every later click is its echo

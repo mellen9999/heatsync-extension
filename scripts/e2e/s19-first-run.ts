@@ -40,15 +40,12 @@ import {
   waitPanel,
   watchErrors,
 } from './lib'
+import { TOUR_IDS } from './tour-ids'
 
 const RAW_KEY = /\b(mc|lib|btn|content|hsbtn|welcome|popup|common)_[a-z0-9_]{3,}\b/
 const MSG = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const L = (k: string): string => MSG[k]?.message ?? k
-// the cards in order, read from multichat/tour.js TOUR_STEPS so a new card can't leave this walk a card short;
-// the two that hold switches have no line and no arrow
-const TOUR_SRC = readFileSync(join(ROOT, 'src', 'multichat', 'tour.js'), 'utf8').match(/const TOUR_STEPS = \[([^\]]*)\]/)
-if (!TOUR_SRC) throw new Error('s19: TOUR_STEPS not found in src/multichat/tour.js')
-const TOUR_IDS = [...TOUR_SRC[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1])
+// the two cards that hold switches have no line and no arrow
 const ROW_CARDS = new Set(['look', 'switches'])
 // the filter box is hidden until ctrl+f or / (setting chatFilterBar): its card teaches the key and points at nothing
 const KEY_CARDS = new Set(['find'])

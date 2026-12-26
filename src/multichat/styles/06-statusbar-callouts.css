@@ -208,7 +208,8 @@
       /* Native callout stays hidden — our HsNotifs version (twitch-resub-share)
          renders the controlled UI from extracted data. The position-fixed bits
          below are inert as long as display:none from the base rule stands; kept
-         as a safety net in case the base rule is overridden upstream. */
+         as a safety net in case the base rule is overridden upstream. The vars
+         live on our layer's own box, not <html>, so here they fall back to 0. */
       position: fixed !important;
       top: auto !important;
       bottom: var(--hs-layer-chat-docked-bottom-bottom, 0px) !important;

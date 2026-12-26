@@ -381,20 +381,24 @@ const HsNotifs = (() => {
   function updateLayout(ctx) {
     if (ctx && 'activeChannels' in ctx) setActiveChannels(ctx.activeChannels)
     // Measure every layer, then write. Interleaved, each layer's rect read paid
-    // for the previous layer's root write with a whole-page restyle.
+    // for the previous write with a restyle. Each layer's vars go on the box its
+    // css reads them from (its own container, or the overlay for the statusbar),
+    // never <html>: the docked layer follows the input bar's height, so a Tab's
+    // emote chip or a wrapped line restyled the whole host page.
     const writes = []
     for (const [name, l] of layers) {
-      _ensureContainer(name, l)
+      const box = _ensureContainer(name, l)
       let geom = null
       try {
         geom = l.def.geometry?.(ctx || {})
       } catch (_) {}
-      if (geom) {
+      const host = l.def.varHost ? l.def.varHost(ctx || {}) : box
+      if (geom && host) {
         for (const [k, v] of Object.entries(geom))
-          writes.push([`--hs-layer-${name}-${k}`, v == null ? null : typeof v === 'number' ? `${v}px` : v])
+          writes.push([host, `--hs-layer-${name}-${k}`, v == null ? null : typeof v === 'number' ? `${v}px` : v])
       }
     }
-    for (const [cssName, v] of writes) setRootVar(cssName, v)
+    for (const [host, cssName, v] of writes) setVarOn(host, cssName, v)
   }
 
   // === STANDARD LAYERS ===
@@ -493,6 +497,8 @@ const HsNotifs = (() => {
     stack: 'replace',
     maxVisible: 1,
     external: true,
+    // read by #hs-mc-statusbar and the chat banner, both inside the overlay
+    varHost: ({ overlayElement }) => overlayElement || null,
     // The bar is absolutely positioned OVER the top of the messages area
     // (06-statusbar-callouts.css) so appearing/vanishing toasts can never
     // resize the messages column — chat rows must not move on a status line.

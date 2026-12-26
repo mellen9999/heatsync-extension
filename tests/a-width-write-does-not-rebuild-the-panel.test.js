@@ -25,7 +25,7 @@ describe('layout passes read before they write <html> vars', () => {
     const start = NOTIFS.indexOf('function updateLayout(ctx)')
     const body = NOTIFS.slice(start, NOTIFS.indexOf('\n  }\n', start))
     expect(body).not.toContain('style.setProperty')
-    expect(body.indexOf('for (const [cssName, v] of writes) setRootVar')).toBeGreaterThan(
+    expect(body.indexOf('for (const [host, cssName, v] of writes) setVarOn(host')).toBeGreaterThan(
       body.indexOf('l.def.geometry'),
     )
   })
@@ -36,6 +36,12 @@ describe('layout passes read before they write <html> vars', () => {
     expect(measured).toBeGreaterThan(-1)
     expect(body.indexOf('HsNotifs.updateLayout')).toBeLessThan(body.lastIndexOf('publishPanelWidth(panelW)'))
     expect(body.indexOf('syncPickerBox()')).toBeLessThan(body.indexOf('HsNotifs.updateLayout'))
+  })
+  test('no layer var is written on <html>: the docked layer follows the input bar, so it restyled the whole host page', () => {
+    const start = NOTIFS.indexOf('function updateLayout(ctx)')
+    const body = NOTIFS.slice(start, NOTIFS.indexOf('\n  }\n', start))
+    expect(body).not.toContain('setRootVar')
+    expect(body).not.toContain('documentElement')
   })
   test('setRootVar skips a write that changes nothing', () => {
     expect(BOOT).toMatch(/s\.getPropertyValue\(name\) !== value\) s\.setProperty\(name, value\)/)

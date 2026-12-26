@@ -1136,7 +1136,13 @@ const cleanup = {
 // Skip a write that changes nothing, so a layout pass that re-publishes the
 // same geometry costs no restyle at all. null removes.
 function setRootVar(name, value) {
-  const s = document.documentElement.style
+  setVarOn(document.documentElement, name, value)
+}
+
+// A var on <html> restyles every element of the host page (~7600 on a twitch channel, 64ms) when it
+// changes: one that only our own boxes read goes on the box that reads it.
+function setVarOn(el, name, value) {
+  const s = el.style
   if (value == null) {
     if (s.getPropertyValue(name) !== '') s.removeProperty(name)
   } else if (s.getPropertyValue(name) !== value) s.setProperty(name, value)

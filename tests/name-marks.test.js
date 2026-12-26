@@ -128,8 +128,7 @@ describe('wiring', () => {
     const s = read('src/lib/settings-schema.js')
     for (const k of ['subFlair', 'heatBars']) expect(s).toContain(`'${k}'`)
     expect(s).not.toContain("key: 'flame'")
-    expect(read('src/lib/utils.js')).toContain("'flame',")
-    expect(read('src/background/01-core.js')).toContain("'flame',")
+    expect(read('src/lib/ui-sync.js')).toContain("'flame',")
   })
   test('the background relay validates what it forwards', () => {
     const bg = bgSource()

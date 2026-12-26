@@ -29,6 +29,7 @@
 
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { encodeTicket } from '../src/lib/emote-ticket.js'
 import { bgSource } from './bg-src.js'
 import { KICK_WIRE_LIB, TICKET_LIB } from './helpers/ticket-lib.js'
@@ -276,17 +277,16 @@ describe('bgIrcParseLine — reply-parent-user-id threading (background.js live 
 
 // ── splitIncomingUiState (server ui-state fanout → sync vs overflow split) ──
 //
-// background.js's own duplicate of sanitizeUiSettings/UI_SYNC_BLOCKLIST/
-// DEVICE_LOCAL_KEYS/OVERFLOW_MIRROR_KEYS/LARGE_KEY_SYNC_MAX (kept in parity
-// with src/lib/utils.js by build.js's checkUiSyncBlocklistParity guard) feeds
+// src/lib/ui-sync.js (sanitizeUiSettings and the sync key lists) feeds
 // this splitter, used by the ui-state:update handler to
 // route large blocklist prefs (chatFilterRules) to their
 // chrome.storage.local overflow keys instead of chrome.storage.sync.
 
-const splitIncomingUiStateSrc =
-  sliceBetween('const UI_SYNC_BLOCKLIST =', 'function splitIncomingUiState(') +
-  extractFn('splitIncomingUiState') +
-  '\nreturn { splitIncomingUiState }'
+const UI_SYNC_LIB = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'ui-sync.js'), 'utf8').replace(
+  /^export \{[^}]*\}/m,
+  '',
+)
+const splitIncomingUiStateSrc = UI_SYNC_LIB + extractFn('splitIncomingUiState') + '\nreturn { splitIncomingUiState }'
 const { splitIncomingUiState } = new Function(splitIncomingUiStateSrc)()
 
 describe('splitIncomingUiState', () => {

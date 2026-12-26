@@ -34,6 +34,7 @@ export const BG_PART_FILES = [
 
 /** lib files build.js puts ahead of the parts (BG_LIB), exports stripped */
 export const BG_LIB_FILES = [
+  'ui-sync.js',
   'user-key.js',
   'emote-tier.js',
   'kick-send-wire.js',
@@ -62,6 +63,7 @@ export function bgLibSource() {
       (f) =>
         // as build.js's stripExports: exports go, and so do relative imports (the files share one scope)
         `${readFileSync(join(LIB_DIR, f), 'utf8')
+          .replace(/^export\s*\{[^}]*\}\s*;?\s*$/gm, '')
           .replace(/^export\s+/gm, '')
           .replace(/^import\s*\{[\s\S]*?\}\s*from\s*['"]\.\.?\/[^'"]+['"];?\s*$/gm, '')}\n`,
     ).join('')

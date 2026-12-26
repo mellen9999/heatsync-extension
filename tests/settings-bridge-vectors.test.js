@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { SETTINGS, validateSettingValue } from '../src/lib/settings-schema.js'
 import {
   DEVICE_LOCAL_KEYS,
@@ -27,10 +27,14 @@ const def = (k) => SETTINGS.find((d) => d.key === k)
 
 // the background's own receive path, carved out of the service worker source
 const BG = bgSource()
-const rs = BG.indexOf('const UI_SYNC_BLOCKLIST = new Set(')
+const UI_SYNC_LIB = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'ui-sync.js'), 'utf8').replace(
+  /^export \{[^}]*\}/m,
+  '',
+)
+const rs = BG.indexOf('function splitIncomingUiState(')
 const re = BG.indexOf('// The per-site overlay switches')
 if (rs < 0 || re < 0) throw new Error('carve: the ui-state receive helpers moved in src/background/01-core.js')
-const { splitIncomingUiState } = new Function(`${BG.slice(rs, re)}\nreturn { splitIncomingUiState }`)()
+const { splitIncomingUiState } = new Function(`${UI_SYNC_LIB}\n${BG.slice(rs, re)}\nreturn { splitIncomingUiState }`)()
 
 // the page's own send path (the same carve tests/settings-flush-on-leave.test.js runs)
 const MAIN = mainSource()

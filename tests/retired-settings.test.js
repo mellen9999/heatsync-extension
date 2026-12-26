@@ -1,4 +1,6 @@
 import { expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { SETTINGS } from '../src/lib/settings-schema.js'
 import { RETIRED_UI_KEYS } from '../src/lib/utils.js'
 import { bgSource } from './bg-src.js'
@@ -16,7 +18,10 @@ function extractFn(name) {
   if (start === -1) throw new Error(`${name} not found in background.js`)
   return BG.slice(start, BG.indexOf('\n}', start) + 2)
 }
-const between = BG.slice(BG.indexOf('const UI_SYNC_BLOCKLIST ='), BG.indexOf('function splitIncomingUiState('))
+const between = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'ui-sync.js'), 'utf8').replace(
+  /^export \{[^}]*\}/m,
+  '',
+)
 const { splitIncomingUiState } = new Function(
   `${between}\n${extractFn('splitIncomingUiState')}\nreturn { splitIncomingUiState }`,
 )()

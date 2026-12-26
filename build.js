@@ -278,6 +278,7 @@ function checkScopeCollisions() {
     'cleanup.js',
     'user-key.js',
     'emote-tier.js',
+    'ui-sync.js',
     'utils.js',
     'diag.js',
     'font-grid.js',
@@ -413,6 +414,7 @@ const BG_PARTS = [
 // lib files the service worker shares with the page scripts, stripExports'd and put ahead of
 // the parts (one scope, so every part may read them). tests/bg-src.js mirrors this list.
 const BG_LIB = [
+  'ui-sync.js',
   'user-key.js',
   'emote-tier.js',
   'kick-send-wire.js',
@@ -503,107 +505,6 @@ function checkErrorReporterParity() {
     )
 
   console.log('  Error reporter parity: scrub patterns match ✓')
-}
-
-// Guard 6: UI-sync-blocklist parity between src/lib/utils.js and
-// background.js. The service worker can't import lib/ (same reason as
-// checkErrorReporterParity above) so it keeps a hand-duplicated copy of
-// UI_SYNC_BLOCKLIST / DEVICE_LOCAL_KEYS / OVERFLOW_MIRROR_KEYS /
-// LARGE_KEY_SYNC_MAX. A silent drift here already caused a real bug once
-// (background.js's blocklist was missing 'chatFilterRules', so a value under
-// that key could reach chrome.storage.sync unsanitized) — this guard fails
-// the build the moment the two copies disagree.
-// Extract a top-level `function name(...){...}` body, whitespace-normalized,
-// for cross-file parity diffing (SW + standalone files can't share imports).
-function extractFnBody(src, name) {
-  const i = src.search(new RegExp(`function ${name}\\s*\\(`))
-  if (i < 0) return null
-  const open = src.indexOf('{', i)
-  let depth = 0
-  for (let j = open; j < src.length; j++) {
-    if (src[j] === '{') depth++
-    else if (src[j] === '}') {
-      depth--
-      if (depth === 0)
-        return src
-          .slice(open + 1, j)
-          .replace(/\s+/g, ' ')
-          .trim()
-    }
-  }
-  return null
-}
-
-function checkUiSyncBlocklistParity() {
-  const utilsSrc = readFileSync(join(__dirname, 'src', 'lib', 'utils.js'), 'utf8')
-  const bgSrc = readBackgroundSource()
-
-  function extractSet(src, name) {
-    const m = src.match(new RegExp(`const ${name}\\s*=\\s*new Set\\(\\[([\\s\\S]*?)\\]\\)`))
-    if (!m) return null
-    return m[1]
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .sort()
-      .join(',')
-  }
-  function extractObjectLiteral(src, name) {
-    const idx = src.search(new RegExp(`const ${name}\\s*=\\s*\\{`))
-    if (idx === -1) return null
-    const open = src.indexOf('{', idx)
-    let depth = 0
-    for (let i = open; i < src.length; i++) {
-      if (src[i] === '{') depth++
-      else if (src[i] === '}') {
-        depth--
-        if (depth === 0)
-          return src
-            .slice(open + 1, i)
-            .replace(/\s+/g, ' ')
-            .trim()
-      }
-    }
-    return null
-  }
-  function extractConstNumber(src, name) {
-    const m = src.match(new RegExp(`const ${name}\\s*=\\s*(\\d+)`))
-    return m ? m[1] : null
-  }
-
-  const checks = [
-    ['UI_SYNC_BLOCKLIST', extractSet(utilsSrc, 'UI_SYNC_BLOCKLIST'), extractSet(bgSrc, 'UI_SYNC_BLOCKLIST')],
-    ['DEVICE_LOCAL_KEYS', extractSet(utilsSrc, 'DEVICE_LOCAL_KEYS'), extractSet(bgSrc, 'DEVICE_LOCAL_KEYS')],
-    ['RETIRED_UI_KEYS', extractSet(utilsSrc, 'RETIRED_UI_KEYS'), extractSet(bgSrc, 'RETIRED_UI_KEYS')],
-    [
-      'OVERFLOW_MIRROR_KEYS',
-      extractObjectLiteral(utilsSrc, 'OVERFLOW_MIRROR_KEYS'),
-      extractObjectLiteral(bgSrc, 'OVERFLOW_MIRROR_KEYS'),
-    ],
-    [
-      'LARGE_KEY_SYNC_MAX',
-      extractConstNumber(utilsSrc, 'LARGE_KEY_SYNC_MAX'),
-      extractConstNumber(bgSrc, 'LARGE_KEY_SYNC_MAX'),
-    ],
-    // the consumers of those literals must also stay in lockstep (byte-identical, ungated until now)
-    [
-      'estimateSettingSize',
-      extractFnBody(utilsSrc, 'estimateSettingSize'),
-      extractFnBody(bgSrc, 'estimateSettingSize'),
-    ],
-    ['sanitizeUiSettings', extractFnBody(utilsSrc, 'sanitizeUiSettings'), extractFnBody(bgSrc, 'sanitizeUiSettings')],
-  ]
-
-  for (const [label, a, b] of checks) {
-    if (!a || !b) throw new Error(`checkUiSyncBlocklistParity: could not extract ${label} from both files`)
-    if (a !== b) {
-      throw new Error(
-        `checkUiSyncBlocklistParity: ${label} drift detected\n  src/lib/utils.js: ${a}\n  chrome/background.js: ${b}`,
-      )
-    }
-  }
-
-  console.log('  UI-sync parity: blocklist + estimateSettingSize/sanitizeUiSettings match ✓')
 }
 
 // Guard: RESERVED_PATHS parity between src/lib/reserved-paths.js and the
@@ -801,6 +702,7 @@ const LIB_ORDER = [
   'user-key.js',
   'reserved-paths.js',
   'emote-tier.js',
+  'ui-sync.js',
   'utils.js',
   'diag.js',
   'palette.js',
@@ -830,6 +732,7 @@ const LIB_CORE = new Set([
   'ctx-reload.js',
   'cleanup.js',
   'emote-tier.js',
+  'ui-sync.js',
   'utils.js',
   'diag.js',
   'browser-api.js',
@@ -1922,7 +1825,6 @@ checkManifestParity()
 checkScopeCollisions()
 checkMultichatCleanupBinding()
 checkErrorReporterParity()
-checkUiSyncBlocklistParity()
 checkReservedPathsParity()
 checkEscapeHtmlCoverage()
 checkNoRuntimeDeps()

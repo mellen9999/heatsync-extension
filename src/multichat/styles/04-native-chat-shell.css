@@ -105,6 +105,8 @@
     body.hs-who-open #hs-mc-container { display: none !important; }
     body.hs-who-open .stream-chat-header { display: flex !important; }
     body.hs-who-open .stream-chat-header [data-a-target="chat-room-header-label"] { display: block !important; }
+    body.hs-who-open .stream-chat-header { background: var(--hs-bg) !important; border-bottom: 1px solid var(--hs-border) !important; }
+    body.hs-who-open .stream-chat-header * { color: var(--hs-fg) !important; }
     #hs-chat-restore-pill {
       position: fixed !important;
       background: var(--hs-fg) !important;

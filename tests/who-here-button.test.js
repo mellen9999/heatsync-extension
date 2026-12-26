@@ -211,6 +211,8 @@ describe('who-here page rules', () => {
     expect(SHELL).toContain('body.hs-who-open #hs-mc-container { display: none !important; }')
     expect(SHELL).toContain('body.hs-who-open .stream-chat-header { display: flex !important; }')
     expect(SHELL).toContain('body.hs-who-open .stream-chat-header [data-a-target="chat-room-header-label"]')
+    // readable on the panel's black: twitch's own header text and button drew dark on it, so nobody could see how to close
+    expect(SHELL).toContain('body.hs-who-open .stream-chat-header * { color: var(--hs-fg) !important; }')
   })
   test('the header stays hidden the rest of the time', () => {
     const content = readFileSync(join(SRC, 'content', 'content.js'), 'utf8')

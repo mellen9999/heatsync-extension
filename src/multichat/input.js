@@ -2554,7 +2554,7 @@ async function _ctxMod(action, channel, platform, target, msgId, durationSec, la
     const { loggedIn } = await getTwitchLoginAsync()
     if (!loggedIn) {
       try {
-        HsNotifs.emit('twitch-auth-required', { text: t('mc_input_not_logged_in') || 'log into twitch.tv to chat' })
+        HsNotifs.emit('twitch-auth-required', {})
       } catch (_) {}
       return
     }
@@ -7179,7 +7179,7 @@ async function handleSlashCommand(text, input) {
     ])
     if (loggedIn) return true
     try {
-      HsNotifs.emit('twitch-auth-required', { text: t('mc_input_not_logged_in') || 'log into twitch.tv to chat' })
+      HsNotifs.emit('twitch-auth-required', {})
     } catch (_) {}
     return false
   }
@@ -9331,7 +9331,7 @@ async function sendMessage(retry) {
     if (handOff('auth_failed')) return
     markPendingFailed(_synthId, 'auth_failed')
     try {
-      HsNotifs.emit('twitch-auth-required', { text: t('mc_input_not_logged_in') || 'log into twitch.tv to chat' })
+      HsNotifs.emit('twitch-auth-required', {})
     } catch (_) {}
     return
   }

@@ -213,6 +213,13 @@ async function outageLeg(
   const feed = name === 'twitch' ? openFeed(channel) : null
   const check = (what: string, fails: string[], detail?: unknown) =>
     fails.length ? badAs(`${name}: ${what}`, fails.join('; '), detail) : ok(`${name}: ${what}`)
+  // an ended stream raids out and the site moves the page to the next room, whose list starts empty: what
+  // the leg reads then is that room's (12-26 jynxzi ended mid-outage: the list went empty, no line on both sides)
+  const movedTo = () => {
+    if (name === 'youtube') return ''
+    const here = new URL(p.url()).pathname.split('/')[1]?.toLowerCase() || ''
+    return here && here !== channel.toLowerCase() ? here : ''
+  }
   try {
     await p.goto(url, { waitUntil: 'domcontentloaded' })
     if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) {
@@ -242,6 +249,10 @@ async function outageLeg(
       const pn = await panel(p)
       during.push({ rows: pn.rows ?? 0, mounted: !!pn.mounted, status: await statusText(p) })
       samples.push(await rowsOf(p))
+    }
+    if (movedTo()) {
+      info(`${name} ${channel}: the page moved on to ${movedTo()} during the outage (a raid), not judged`)
+      return 'quiet'
     }
     const last = during.at(-1)
     // proof the outage bit: rows sent during it, and the worker's irc socket state at its end
@@ -278,6 +289,10 @@ async function outageLeg(
     } else {
       // wait out "20s past recovery" and 40s of window to compare in
       await sleep(Math.max(0, backAt + 80_000 - Date.now()))
+    }
+    if (movedTo()) {
+      info(`${name} ${channel}: the page moved on to ${movedTo()} after the outage (a raid), not judged`)
+      return 'quiet'
     }
     // the promise: every reconnect owes the channel one refill of its recent lines, at once or when the
     // 30s cooldown ends (background/09-irc.js). Judged by the worker's last-fetch stamp passing the

@@ -45,8 +45,16 @@ try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())
   for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**'])
     await c.route(h, (r: any) => r.abort())
+  // the room warm asks for the room's own pictures as soon as its list lands, seconds before any Tab: a SlowFrog
+  // answer is held until the first Tab, then counts its delay from there, so the walk is always onto a picture
+  // still on its way however early the warm asked
+  let tabbing: () => void = () => {}
+  const tabbed = new Promise<void>((res) => {
+    tabbing = res
+  })
   await c.route('https://cdn.7tv.app/**', async (r: any) => {
     const n = r.request().url().match(/SlowFrog(\d+)/)?.[1]
+    if (n) await tabbed
     await new Promise((res) => setTimeout(res, n ? (8 - Number(n)) * 400 : 1500))
     await r.fulfill(n ? { status: 200, contentType: 'image/svg+xml', body: svgOf(`SlowFrog${n}`) } : { status: 200, contentType: 'image/png', body: PNG })
   })
@@ -113,6 +121,7 @@ try {
   const judge = (s: Awaited<ReturnType<typeof look>>) => {
     if (s?.painted && s.natural !== widthOf(s.name)) stale.push(`${s.name}:${s.natural}`)
   }
+  tabbing()
   for (let i = 0; i < 7; i++) {
     await p.keyboard.press('Tab')
     await p.waitForTimeout(60)

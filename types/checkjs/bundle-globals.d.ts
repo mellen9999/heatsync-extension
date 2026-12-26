@@ -607,6 +607,7 @@ declare const removedEmoteFallback: typeof import('../../src/multichat/emotes.js
 declare const renderHotPicker: typeof import('../../src/multichat/hot-streams.js').renderHotPicker
 declare const renderHsBadgeToken: typeof import('../../src/multichat/badges.js').renderHsBadgeToken
 declare const renderSpecOf: typeof import('../../src/lib/paint-spec.js').renderSpecOf
+declare const repairHsFillLayers: typeof import('../../src/multichat/paints.js').repairHsFillLayers
 declare const repairStopCollisions: typeof import('../../src/lib/paint-spec.js').repairStopCollisions
 declare const replaceSenderEmotes: typeof import('../../src/multichat/emotes.js').replaceSenderEmotes
 declare const replayKeeps: typeof import('../../src/lib/stream-event-text.js').replayKeeps

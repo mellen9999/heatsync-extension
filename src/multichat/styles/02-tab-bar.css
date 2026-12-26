@@ -60,12 +60,14 @@
     /* the + tab: a bigger glyph in the same box. line-height stays at the other
        tabs' 13px so the row does not grow; only the plus itself is larger. A plus
        sits on the font's math axis, below the middle of its line, so the line is
-       lifted 1px (padding 1px over 3px, the box the same height): measured from a
-       screenshot, Noto Sans Mono's + then has 4px above and below, 12px each side
-       (it sat 1px low at 22px with even padding). */
+       lifted 0.75px (padding 1.25px over 2.75px, the box the same height).
+       measured from screenshots in Noto Sans Mono and DejaVu Sans Mono at 100%,
+       125%, 150% and 200% screen scale: within one device pixel of centred, bar
+       1px at 150%. a whole 1px lift sat 3 device px high at 125%; 22px with even
+       padding sat low. */
     .hs-mc-tab[data-tab="add"] {
       color: var(--hs-fg) !important; /* white, not the idle tabs' gray; hover still inverts it */
-      padding: 1px 10px 3px !important;
+      padding: 1.25px 10px 2.75px !important;
       font-size: 20px !important;
       line-height: 13px !important;
       font-weight: 700 !important;

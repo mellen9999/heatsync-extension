@@ -23,3 +23,11 @@
       -webkit-text-fill-color: var(--hs-fg) !important;
     }
     .hs-name-cut { background: var(--hs-bg); }
+
+    /* A chat row runs edge to edge, as the desktop app draws it: a 2px edge (the session-first bar sits in it) and
+       4px of padding, so the words start 6px in, not the site's 10px (--brand-row-pad-x stays the site's). Every
+       row kind: plain, filled, notice. */
+    #hs-mc-container .hs-mc-msg,
+    #hs-mc-container .hs-filled {
+      padding-inline: 6px 4px;
+    }

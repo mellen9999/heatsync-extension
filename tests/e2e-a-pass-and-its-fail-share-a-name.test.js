@@ -76,8 +76,8 @@ test("s14's fails inside the sweep carry the sweep's name, and only a clean swee
   const s14 = readFileSync(join(DIR, 's14-firefox-settings.ts'), 'utf8')
   expect(s14).toContain('const sweep = `${name}: all ${all.length} changes')
   expect(s14).toContain("${why.join('; ')}`, undefined, sweep)")
-  expect(s14).toContain('after their step was judged`, undefined, sweep)')
-  expect(s14).toContain('if (!broke.length && hsEnd <= hsBase) ok(sweep)')
+  expect(s14).toContain('after their step was judged: ${hsEnd.first}`, undefined, sweep)')
+  expect(s14).toContain('if (!broke.length && !hsEnd.n) ok(sweep)')
 })
 
 test("s13's fails inside the sweep carry the sweep's name too", () => {

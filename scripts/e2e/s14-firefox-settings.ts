@@ -20,7 +20,8 @@ import { HIDES_PANEL, steps } from './s13-settings-sweep'
 
 const FF_EXT = process.env.E2E_FF_EXT || join(ROOT, 'dist', 'firefox')
 
-// run in the add-on's page: write one setting the way the settings page does, answer hs_errors' length
+// run in the add-on's page: write one setting the way the settings page does, answer hs_errors as
+// [ts, what] pairs. Judged by time, not length: the ring holds 50, so a full ring never grows
 const WRITE = `
   const done = arguments[arguments.length - 1]
   const [k, s, v] = arguments
@@ -28,7 +29,11 @@ const WRITE = `
     ? browser.storage.local.set({ [k]: v })
     : browser.storage.sync.get('ui_settings').then((o) => browser.storage.sync.set({ ui_settings: { ...(o.ui_settings || {}), [k]: v } }))
   w.then(() => browser.storage.local.get('hs_errors'))
-    .then((o) => done((o.hs_errors || []).length), (e) => done(String(e)))`
+    .then((o) => done((o.hs_errors || []).map((e) => [e.ts || 0, [e.type, e.msg, String(e.stack || '').split('\\n')[0], e.file && e.file + ':' + e.line].filter(Boolean).join(' · ')])), (e) => done(String(e)))`
+
+type HsErr = [number, string][]
+// the entries newer than `seen`, and the newest time read; the finding names the first one, so a red night says what threw
+const fresh = (list: HsErr, seen: number) => ({ n: list.filter(([t]) => t > seen).length, first: list.find(([t]) => t > seen)?.[1].slice(0, 240), seen: Math.max(seen, ...list.map(([t]) => t)) })
 
 function look() {
   const r = document.getElementById('hs-mc-container')?.getBoundingClientRect()
@@ -60,12 +65,12 @@ export async function s14FirefoxSettings() {
       await ff.wd('POST', '/window', { handle: h })
       if (h === stream && (await ff.page<string>('return document.visibilityState')) !== 'visible') await ff.ensureVisible()
     }
-    // from the settings tab: the change, then back to the stream; answers hs_errors' length
+    // from the settings tab: the change, then back to the stream; answers hs_errors' entries
     const write = async (k: string, s: string, v: unknown) => {
       await front(settings)
-      const n = await ff.pageAsync<number | string>(WRITE, [k, s, v])
+      const n = await ff.pageAsync<HsErr | string>(WRITE, [k, s, v])
       await front(stream)
-      if (typeof n !== 'number') throw new Error(`write ${k}: ${n}`)
+      if (typeof n === 'string') throw new Error(`write ${k}: ${n}`)
       return n
     }
 
@@ -85,27 +90,27 @@ export async function s14FirefoxSettings() {
       // a pass of that name, so the rerun never counted as having held it (12-21 nightly)
       const sweep = `${name}: all ${all.length} changes from the settings tab, nothing threw, the panel stayed and drew rows`
       let errBase = (await ff.addonErrors()).length
-      let hsBase = await write('hs_e2e_probe', 'local', t0)
+      let hsSeen = fresh(await write('hs_e2e_probe', 'local', t0), 0).seen
       const broke: string[] = []
       for (const s of all) {
         const label = `${s.key}=${JSON.stringify(s.value)}`
         await write(s.key, s.scope, s.value)
         await sleep(1200)
         const on = await p.evaluate(look)
-        const hsNow = await write(s.key, s.scope, s.back)
+        const hsNow = fresh(await write(s.key, s.scope, s.back), hsSeen)
         await sleep(900)
         const off = await p.evaluate(look)
         const errs = await ff.addonErrors()
         const why: string[] = []
         if (errs.length > errBase) why.push(`add-on error: ${errs.at(-1)?.slice(0, 160)}`)
-        if (hsNow > hsBase) why.push(`${hsNow - hsBase} new in hs_errors`)
+        if (hsNow.n) why.push(`${hsNow.n} new in hs_errors: ${hsNow.first}`)
         if (HIDES_PANEL[s.key] !== s.value) {
           if (!on.mounted) why.push(`panel gone while set (${on.vis})`)
           else if (!on.rows) why.push('no rows while set')
         }
         if (!off.mounted || !off.rows) why.push(`set back: ${off.mounted ? 'no rows' : 'panel gone'}`)
         errBase = errs.length
-        hsBase = hsNow
+        hsSeen = hsNow.seen
         if (why.length) {
           broke.push(label)
           bad(`${name} ${label}: ${why.join('; ')}`, undefined, sweep)
@@ -115,9 +120,9 @@ export async function s14FirefoxSettings() {
       // tab's timers: the error log's 500ms write can land seconds later, after the step that caused
       // it was judged. Whatever arrived late is counted here
       await sleep(8000)
-      const hsEnd = await write('hs_e2e_probe', 'local', Date.now())
-      if (hsEnd > hsBase) bad(`${name}: ${hsEnd - hsBase} error(s) reached hs_errors after their step was judged`, undefined, sweep)
-      if (!broke.length && hsEnd <= hsBase) ok(sweep)
+      const hsEnd = fresh(await write('hs_e2e_probe', 'local', Date.now()), hsSeen)
+      if (hsEnd.n) bad(`${name}: ${hsEnd.n} error(s) reached hs_errors after their step was judged: ${hsEnd.first}`, undefined, sweep)
+      if (!broke.length && !hsEnd.n) ok(sweep)
       if (!(await rowsFlow(p, 90_000))) bad(`${name}: chat stopped after the sweep`, await panel(p))
       else ok(`${name}: chat still flows after the sweep`, `${name}: chat stopped after the sweep`)
       const ring = await ringSince(p, t0)

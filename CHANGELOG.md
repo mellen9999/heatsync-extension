@@ -1,5 +1,24 @@
 # changelog
 
+## [1.7.232] — 2026-12-27
+
+### changed
+- **chat looks like the desktop app**: rows run edge to edge with the words starting 6px in, the message box is flat with no frame, one line growing to four, 30x20 flush buttons, and says "type to chat" or "send to name" in every language. a reply is a dim prefix in the box (esc cancels). unread and active tab labels are bold.
+- **a who's here button** on the panel's tab row opens twitch's own viewer list.
+- **twitch whispers go through the browser's own twitch connection**: connect twitch once in the whispers tab, no heatsync account needed. nothing is saved, and the old website-api send is gone.
+- **the tag shows the chat a line is in**: [h] only for one send to 2+ chats or a heatsync-only line.
+- **the emote loading line shows only when a set really changed**, not on every refresh of a room you already have.
+
+### fixed
+- **badges are sharp on hidpi screens**: twitch, ffz, 7tv, chatterino and heatsync's sub badge offer their 2x and 4x files, in the native chat too.
+- **a signed-out youtube viewer's own handle pings**, from the chip or a confirmed send.
+- **a seeded or saved tab picks up the twitch, kick and youtube chats heatsync names**; one you clear in the dialog stays cleared.
+- **links and @mentions draw before any emote list has loaded**, in chat and whispers.
+- **a name in a line gets its colour and paint** once that person has spoken, even when the line was drawn first.
+- **the add and edit channel forms scroll in a short panel**, so the twitch row of the edit form can be reached.
+- **youtube live: the dead native chat card under the player is hidden**, and wheeling the chat down at its end no longer scrolls the page behind it.
+- **chat no longer stays stuck on an old moment** after a tab was behind another: a reader let go of returns to the live end.
+
 ## [1.7.231] — 2026-12-26
 
 ### changed

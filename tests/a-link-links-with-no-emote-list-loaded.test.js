@@ -27,7 +27,8 @@ globalThis.hsXButtonHtml = () => ''
 const { processEmotes, emoteCache, channelEmoteCaches } = await import('../src/multichat/emotes.js')
 
 const URL_TEXT = 'psst are you there https://example.org/x'
-const A = '<a href="https://example.org/x" target="_blank" rel="noopener noreferrer" class="hs-mc-link hs-link">https://example.org/x</a>'
+const A =
+  '<a href="https://example.org/x" target="_blank" rel="noopener noreferrer" class="hs-mc-link hs-link">https://example.org/x</a>'
 
 describe('no emote list loaded anywhere', () => {
   test('the state is really empty', () => {

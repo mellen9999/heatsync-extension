@@ -632,11 +632,14 @@ function canScrollUp(el) {
 function nearBottom(el) {
   return el.scrollHeight - el.scrollTop - el.clientHeight <= ATBOTTOM_PX
 }
-/** Back to following: the pill goes, the count is zero. */
+/** Back to following: the pill goes, the count is zero, and no older rows or pinned window stay. A
+ *  pause let go of with its pin left (a render saw the list at its tail before the scroll handler
+ *  did) cut every later line from the pane: the chat sat on the moment the reader paused. */
 function resumeFollow() {
   hoverHeld = false
   isScrolledUp = false
   newMessageCount = 0
+  resetScrollback()
   const pill = document.getElementById('hs-mc-new-msgs')
   if (pill) pill.style.display = 'none'
 }
@@ -1282,8 +1285,7 @@ function createOverlay() {
       if (!isScrolledUp) return
       if (!_userInputScroll && !stalePause(msgsEl)) return
       if (checkAtBottom()) {
-        resumeFollow()
-        resetScrollback() // back at the live tail — drop scrollback DOM
+        resumeFollow() // back at the live tail — drops scrollback DOM
       }
     }
 
@@ -1525,7 +1527,6 @@ function createOverlay() {
     const _stickyResizeObs = new ResizeObserver(() => {
       if (isScrolledUp && stalePause(msgsEl)) {
         resumeFollow()
-        resetScrollback()
       }
       if (isScrolledUp) return
       if (isStaticTab()) return

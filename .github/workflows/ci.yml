@@ -343,6 +343,7 @@ jobs:
           bun scripts/render-tab-cycle.ts
           bun scripts/render-tab-cycle-kick.ts
           bun scripts/render-tab-slow.ts
+          bun scripts/render-return-tail.ts
           bun scripts/render-ctx-reload.ts
 
   # What an action costs the page, in counts: style recalcs and layouts per action (per frame, for a drag), nodes

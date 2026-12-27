@@ -159,5 +159,5 @@ test('the render cuts before the fair merge and again before the cap; every way 
     .map((f) => readFileSync(join(MC, f), 'utf8'))
     .join('\n')
   expect(all.match(/_scrollbackWindow = 0\b/g)?.length).toBe(2) // the declaration and the reset
-  expect(all.match(/resetScrollback\(\) \/\/ /g)?.length).toBe(5) // tab switch, two channel navs, bottom reached, pill/End
+  expect(all.match(/resetScrollback\(\) \/\/ /g)?.length).toBe(4) // tab switch, two channel navs, pill/End (every other way back goes through resumeFollow, which resets)
 })

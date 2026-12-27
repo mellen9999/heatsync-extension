@@ -623,8 +623,8 @@ function cutSourcesAsOf(srcs, asOf) {
  *  have: a redraw then (a mute, a block, a closed confirm) redrew the live tail, and the rows
  *  being read slid away by however many lines had arrived since the pause. */
 function renderAsOf(msgsEl) {
+  if (!isScrolledUp) return null // a reader at the tail has no pin: any older rows loaded went with the pause
   if (_scrollbackWindow > 0 && _scrollbackAsOf !== null) return _scrollbackAsOf
-  if (!isScrolledUp) return null
   // no row on screen: a view had the pane and is handing it back (paneReturn)
   return newestOrdOnScreen(msgsEl) ?? (_paneBack?.tab === currentTab ? _paneBack.asOf : null)
 }

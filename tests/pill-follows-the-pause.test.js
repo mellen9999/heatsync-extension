@@ -66,6 +66,7 @@ beforeEach(() => {
       el.scrolledToBottom = true
     },
     rafOrTimeout: (fn) => fn(),
+    resetScrollback: () => {},
   }
   api = new Function(
     'scope',

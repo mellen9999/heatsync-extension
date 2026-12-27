@@ -156,10 +156,16 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     }
   }
   channelEmotesMap[key] = 'loading'
+  // A set the tabs already hold (even an empty one: a room with no emotes asks again every 5 minutes) is being
+  // revalidated (the 30min TTL, a rejoin, a retry round): that is no loading to announce, and an answer that matches
+  // what they hold says nothing. Only a cold fetch shows the status line in the overlay's bar.
+  const held = Array.isArray(prevCached)
+  const isRefresh = held && prevCached.length > 0
+  const heldStale = JSON.stringify(channelEmotesStale[key] || [])
 
   try {
     // Show loading indicator
-    broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_channel') })
+    if (!held) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_channel') })
 
     // Fetch heatsync emotes + resolve the platform channel ID in PARALLEL (both
     // needed before third-party fetch). IMPORTANT: each platform resolves its
@@ -206,7 +212,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // Fetch third-party emotes in PARALLEL — broadcast progressively as each provider
     // returns so the user sees BTTV/FFZ instantly while 7TV resolves (avoids "no emotes
     // until everything's done"). Keep slots fixed so priority order is stable.
-    broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_third') })
+    if (!held) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_third') })
     const slots = { bttv: [], ffz: [], sevenTV: [], twitch: [], kick: [] }
     const failed = { bttv: false, ffz: false, sevenTV: false, twitch: false, kick: false }
     let sevenTVResult = null
@@ -219,7 +225,6 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // brand-new on the next partial — false hadAdds → full-row reprocess →
     // the "random ~30min full-panel flash". Cold joins keep the progressive
     // paints: nothing is rendered yet, so there is nothing to flash.
-    const isRefresh = Array.isArray(prevCached) && prevCached.length > 0
     const broadcastCurrent = () => {
       if (isRefresh) return
       clearTimeout(coalesceTimer)
@@ -236,9 +241,11 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
         // a flag still on its way is not "clean": the partial waits for it, and what it cannot be told of stays out
         const flagsNow = await flagsAsk
         stampThirdPartyFlags(partial, flagsNow, prevCached)
+        const shown = withholdUnflagged(partial, flagsNow, prevCached)
+        if (held && sameEmoteList(prevCached, shown)) return // the tabs hold exactly this (an empty room stays empty)
         broadcastToTabs({
           type: 'channel_emotes_update',
-          emotes: withholdUnflagged(partial, flagsNow, prevCached),
+          emotes: shown,
           channelOwner: channelName,
           platform,
         })
@@ -447,16 +454,20 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     )
 
     // Hide loading indicator
-    broadcastToTabs({ type: 'loading_status', done: true })
+    if (!held) broadcastToTabs({ type: 'loading_status', done: true })
 
-    // Broadcast to content scripts (include channel owner name for filtering)
-    broadcastToTabs({
-      type: 'channel_emotes_update',
-      emotes,
-      channelOwner: channelName,
-      platform,
-      stale: channelEmotesStale[key],
-    })
+    // Broadcast to content scripts (include channel owner name for filtering). A refresh that found the very set the
+    // tabs hold (same rows, same outage line) tells nobody: the cached copy went out when this fetch began.
+    const unchanged =
+      held && heldStale === JSON.stringify(channelEmotesStale[key] || []) && sameEmoteList(prevCached, emotes)
+    if (!unchanged)
+      broadcastToTabs({
+        type: 'channel_emotes_update',
+        emotes,
+        channelOwner: channelName,
+        platform,
+        stale: channelEmotesStale[key],
+      })
 
     // Save per-channel map to storage for persistence (filter out 'loading' sentinels)
     await bgPersistChannelEmotes(key)
@@ -474,7 +485,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     startThirdPartyPolling()
   } catch (error) {
     log(' ❌ Channel emotes fetch failed:', error.message || error)
-    broadcastToTabs({ type: 'loading_status', done: true })
+    if (!held) broadcastToTabs({ type: 'loading_status', done: true })
     // A failed REFETCH must fall back to the stale copy, not erase it — the
     // old `delete` here threw away a restored cache on one transient 7TV/BTTV
     // flake during the post-reload herd, leaving the channel emote-less for
@@ -483,15 +494,8 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // so the next join retries the refresh.
     if (Array.isArray(prevCached)) {
       channelEmotesMap[key] = prevCached
-      // the whole read failed — that can be our own network, not a provider, so
-      // the line keeps whatever per-provider outage it already knew and names no new one
-      broadcastToTabs({
-        type: 'channel_emotes_update',
-        emotes: prevCached,
-        channelOwner: channelName,
-        platform,
-        stale: channelEmotesStale[key] || [],
-      })
+      // the whole read failed: the tabs keep the list they hold (it went out when this fetch began, with the outage
+      // line it already knew), so there is nothing new to tell them
     } else {
       // Nothing to fall back to — clear the sentinel so the next join retries.
       delete channelEmotesMap[key]
@@ -2055,6 +2059,8 @@ async function poll7TVEmoteSet(only) {
       // Build current 7TV emote map from fetched data
       const fetchedEmotes = new Map()
       for (const e of emoteSet.emotes) {
+        // the join's fetch drops a name the sanitizer refuses (empty, over 100 letters); the poll must too, or that emote reads as "added" at every look
+        if (typeof e?.name !== 'string' || !e.name || e.name.length > 100) continue
         fetchedEmotes.set(e.id, {
           name: e.name,
           url: `https://cdn.7tv.app/emote/${e.id}/1x.avif`,

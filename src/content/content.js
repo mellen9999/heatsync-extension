@@ -3231,7 +3231,15 @@
           window.postMessage({ type: 'heatsync-inventory-update', count: emoteInventory.length }, location.origin)
           break
 
-        case 'global_emotes_update':
+        case 'global_emotes_update': {
+          // the worker tells every tab at each start with the same sets it saved: the same list changes nothing, so
+          // no rebuild and no re-read of the chat's rows
+          const sameGlobals =
+            Array.isArray(message.emotes) &&
+            globalEmotes.length > 0 &&
+            globalEmotes.length === message.emotes.length &&
+            globalEmotes.every((e, i) => JSON.stringify(e) === JSON.stringify(message.emotes[i]))
+          if (sameGlobals) break
           globalEmotes = message.emotes
           allEmotesDirty = true
           emoteGeneration++
@@ -3245,6 +3253,7 @@
           debouncedProcessExistingMessages() // Re-process existing messages with new globals
           updateEmoteBridge() // Update Twitch autocomplete hook
           break
+        }
 
         case 'channel_emotes_update': {
           // Only accept emotes for THIS tab's channel and platform

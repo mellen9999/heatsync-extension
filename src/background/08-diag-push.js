@@ -384,7 +384,9 @@ async function initialize() {
   // Start WebSocket immediately (don't wait for API fetches)
   connectWebSocket().catch(() => {})
 
-  broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_emotes') })
+  // the status line is for a cold start; a worker that woke with the saved sets in hand refreshes them unannounced
+  const coldStart = globalEmotes.length === 0
+  if (coldStart) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_emotes') })
 
   // Fetch fresh data in parallel (updates warm cache)
   Promise.all([
@@ -398,7 +400,7 @@ async function initialize() {
   ])
     .then(() => {
       log(' ✓ All fetches complete - global:', globalEmotes.length, 'personal:', emoteInventory.length)
-      broadcastToTabs({ type: 'loading_status', done: true })
+      if (coldStart) broadcastToTabs({ type: 'loading_status', done: true })
       // Persist fresh data — single batched write (fire-and-forget, don't await).
       // emote_inventory is gated on inventoryFetchOK: if the API call failed
       // transiently, the in-memory array is the warm cache from storage and

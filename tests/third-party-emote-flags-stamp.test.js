@@ -160,7 +160,7 @@ describe('the join', () => {
     // a youtube room's set is named by its UC id, so the scan is asked of that
     expect(BG).toContain('idAsk.then((id) => fetchThirdPartyFlags(id, platform))')
     expect(BG).toMatch(
-      /stampThirdPartyFlags\(partial, flagsNow, prevCached\)\n\s+broadcastToTabs\(\{\n\s+type: 'channel_emotes_update',\n\s+emotes: withholdUnflagged\(partial, flagsNow, prevCached\)/,
+      /stampThirdPartyFlags\(partial, flagsNow, prevCached\)\n\s+const shown = withholdUnflagged\(partial, flagsNow, prevCached\)\n[^\n]*\n\s+broadcastToTabs\(\{\n\s+type: 'channel_emotes_update',\n\s+emotes: shown,/,
     )
     expect(BG).toMatch(/const emotes = withholdUnflagged\(ranked, flagsFinal, prevCached\)/)
     expect(BG).toMatch(/const anyFailed = [^\n]*!flagsKnown/)

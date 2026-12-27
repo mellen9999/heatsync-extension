@@ -4,9 +4,10 @@
 // and getLivePlatformNames/save+loadLivePlatformMap (read by the render engine
 // and init, not just this UI) stay in main.js.
 
-// the centred column every add/edit form sits in: one string, three forms
+// the centred column every add/edit form sits in: one string, three forms. `safe`: in a pane shorter than the form the
+// top of a plain centred column hangs above the scroll start and no scrolling reaches it (the twitch row of the edit form)
 const MC_FORM_PANE_CSS =
-  'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;color:var(--hs-fg);font-size:13px;padding:20px;box-sizing:border-box;'
+  'display:flex;flex-direction:column;align-items:center;justify-content:safe center;height:100%;gap:12px;color:var(--hs-fg);font-size:13px;padding:20px;box-sizing:border-box;'
 
 // Shared dialog button (add/edit/live-platform forms). White border = primary
 // action, gray = secondary; hover snaps to white bg + black text, no motion.

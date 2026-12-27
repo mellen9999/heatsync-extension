@@ -23,6 +23,8 @@ globalThis.linksEnabled = true
 globalThis.getSetting = () => undefined
 globalThis.t = (k) => k
 globalThis.hsXButtonHtml = () => ''
+globalThis.hsRowNameColour = () => '#fff'
+globalThis.knownColors = new Map()
 
 const { processEmotes, emoteCache, channelEmoteCaches } = await import('../src/multichat/emotes.js')
 
@@ -43,6 +45,14 @@ describe('no emote list loaded anywhere', () => {
   })
   test('a bare domain with a path is a link too', () => {
     expect(processEmotes('see example.org/x', null)).toContain('href="https://example.org/x"')
+  })
+  test('a prediction title (mentions not skipped) colours its @mention with no list loaded', () => {
+    const out = processEmotes('will @Zed win', null)
+    expect(out).toContain('class="hs-mc-user hs-mc-mention hs-mention"')
+    expect(out).toContain('data-username="zed"')
+  })
+  test('a whisper (mentions skipped) leaves its @word alone', () => {
+    expect(processEmotes('hey @zed', null, null, null, undefined, true)).toBe('hey @zed')
   })
   test('text with no url comes back as it is, the same string', () => {
     const plain = 'psst are you there'

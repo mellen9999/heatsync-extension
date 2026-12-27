@@ -145,8 +145,10 @@ jobs:
       # card, row menu, scroll, the resize bar's drag. Milliseconds on a shared runner are a reading, not a verdict: a
       # median past scripts/latency-budget.json (baseline + headroom) is a warning and a table on the job's summary
       # page, exit 0. The counts that DO gate are the per-push `latency` job in ci.yml.
+      # ~8 minutes on a hosted runner (7m54s on 12-26, 8m05s on 12-27, which cut the last lines off and went red on the
+      # clock, not on a drift): 12 leaves room for an action more
       - name: action latency (chromium, twitch + kick)
-        timeout-minutes: 8
+        timeout-minutes: 12
         run: bun scripts/latency-ext.ts --budget scripts/latency-budget.json
 
       # firefox, on trial: its numbers show on the summary, a red here does not turn the night red until it has run clean for a week

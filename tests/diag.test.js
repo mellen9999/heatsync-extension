@@ -85,6 +85,17 @@ describe('hsQuery', () => {
     expect(diagSnapshot().selectors['t:never'].reported).toBe(false)
   })
 
+  test("a stream's player that goes away on its page is not rot", () => {
+    // the player leaves with the stream (ended, offline, a mature or region gate) while the page and its chat stay
+    const live = fakeRoot({ '#injected-channel-player': { tag: 'div' } })
+    const gone = fakeRoot({})
+    hsQuery('kick:injected-channel-player', '#injected-channel-player', live)
+    rot('kick:injected-channel-player', '#injected-channel-player', gone)
+    rot('kick:injected-channel-player', '#injected-channel-player', gone)
+    expect(captured).toHaveLength(0)
+    expect(diagSnapshot().selectors['kick:injected-channel-player'].misses).toBeGreaterThan(0)
+  })
+
   test('a never-matched selector is not reported even when the path is unreadable', () => {
     // Isolates the `!lastHitAt` guard specifically. With a readable path the
     // navigation guard incidentally covers this case, so it has to be tested

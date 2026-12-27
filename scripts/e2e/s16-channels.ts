@@ -31,6 +31,7 @@ import {
   info,
   launch,
   liveChannels,
+  liveKickCalmer,
   ok,
   panel,
   ROOT,
@@ -91,7 +92,8 @@ async function watch(p: any, ms: number) {
 export async function s16Channels() {
   scenario('s16 channels added and removed from the panel')
   const [twA, twB] = await liveChannels('twitch', 2)
-  const [kkA, kkB, kkC] = await liveChannels('kick', 3)
+  // kick rooms past the busiest: the busiest starves its own page, and every click there timed out (lib.ts liveKickCalmer)
+  const [kkA, kkB, kkC] = await liveKickCalmer(3)
   // each round on a fresh profile of its own: a fresh install saves the first stream it opens (main-storage.js's
   // first-run seed, the same on twitch and kick), and the kick round used to start on the twitch round's saved
   // list, so its "a fresh install did not save the first stream" was the test's, never the add-on's (12-17..12-19)

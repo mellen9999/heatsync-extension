@@ -21,7 +21,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bad, info, liveChannels, liveYtVideo, ok, panel, ROOT, ringSince, rowsFlow, scenario, sleep } from './lib'
+import { bad, info, liveChannels, liveKickCalmer, liveYtVideo, ok, panel, ROOT, ringSince, rowsFlow, scenario, sleep } from './lib'
 import { channelsLeg } from './s30-channels'
 import { composerLeg } from './s30-composer'
 import { KEY, type Session, startSession, stepper, type Tab } from './s30-driver'
@@ -235,7 +235,7 @@ export async function s30FirefoxPanel() {
   await run('s16', async (s) => {
     scenario('s30 firefox channels added and removed from the panel')
     const [twA, twB] = await liveChannels('twitch', 2)
-    const kk = await liveChannels('kick', 3)
+    const kk = await liveKickCalmer(3)
     await channelsLeg(s, twA, twB, kk as [string, string, string])
   })
   await run('s17', muteBlockLeg)

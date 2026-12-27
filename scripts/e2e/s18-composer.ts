@@ -17,7 +17,7 @@
  *     untouched; and on the live tab of page 2's second channel the same
  *   - nothing threw on the page, the console, or the add-on's error log
  */
-import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, liveKickCalmer, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
 
 export const SETTLE_MS = 800
 
@@ -31,6 +31,8 @@ export const NAME = /^@?[a-z0-9_.-]+$/
 
 /** Two live streams on the platform: channel logins, or youtube video ids. */
 export async function twoLive(plat: Plat): Promise<string[] | null> {
+  // kick: rooms past the busiest, which starves its own page (lib.ts liveKickCalmer): page 2 read 485 rows and no new one for 45s
+  if (plat === 'kick') return liveKickCalmer(2)
   if (plat !== 'youtube') return liveChannels(plat, 2)
   const a = await liveYtVideo()
   if (!a) return null

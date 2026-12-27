@@ -67,6 +67,8 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
+      /* a wheel at the list's end must not scroll the youtube page behind it */
+      overscroll-behavior-y: contain;
       /* containing block for the in-place embed player, which is a child of
          this scroller (never of a row — rows are rebuilt on every batch) and
          is positioned in content coordinates so it scrolls along for free. */

@@ -335,7 +335,7 @@ test('wired: it starts with the page, and nothing hides the host chat again afte
   expect(read('main.js')).toContain('startPanelGuard()')
   expect(read('main-tabs.js')).toContain('if (hidden && _panelGaveBack) return')
   expect(readFileSync(join(import.meta.dir, '..', 'build.js'), 'utf8')).toContain("'panel-guard.js'")
-  // youtube's hide rules let go of it
+  // youtube's hide rules let go of it (the frame, its list item, the chat container, the live-chat card)
   const css = read('styles/17-platform-position.css')
-  expect(css.match(/:not\(\.hs-panel-gave-back\):has\(#hs-mc-container\)/g)).toHaveLength(3)
+  expect(css.match(/:not\(\.hs-panel-gave-back\):has\(#hs-mc-container\)/g)).toHaveLength(4)
 })

@@ -42,7 +42,7 @@ const KEPT = [
   ':has(#hs-mc-container) ytd-',
   ':has(#hs-mc-container) yt-live-chat-app',
   ':has(ytd-watch-flexy[fullscreen])',
-  ':has(ytd-live-chat-frame#chat[data-hs-hidden])',
+  ':has(#hs-mc-container) #teaser-carousel',
   ':has([data-a-target="top-nav-container"])',
 ]
 

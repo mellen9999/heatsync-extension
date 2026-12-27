@@ -27,11 +27,11 @@ const MISS_STREAK = 10
 // 10 queries inside one animation frame during a re-render is not rot.
 const MISS_MS = 30000
 
-// Names for an element the page itself takes away and puts back: a stream's player goes when the stream ends, is
+// The name of an element the page itself takes away and puts back: a stream's player goes when the stream ends, is
 // gated (mature, region) or the channel is offline, with the page and its chat still up. Its absence says nothing about
 // the selector, so a miss here is counted and never reported as rot. (host-canary names the player a required landmark
 // on a live page, which is the check that a rename gets caught by.)
-const COMES_AND_GOES = new Set(['kick:injected-channel-player'])
+const COMES_AND_GOES = 'kick:injected-channel-player'
 
 /** @type {Map<string, {hits:number, misses:number, streak:number, lastHitAt:number, path:string, reported:boolean, judgedAt?:number}>} */
 const _watch = new Map()
@@ -122,7 +122,7 @@ function _hit(name) {
 function _miss(name, selectors) {
   const s = _state(name)
   s.misses++
-  if (COMES_AND_GOES.has(name)) return
+  if (name === COMES_AND_GOES) return
   // Never matched here yet — nothing to conclude. A twitch selector on a kick
   // page misses forever and that is correct, not a defect.
   if (!s.lastHitAt) return

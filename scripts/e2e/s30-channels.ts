@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { bad, dbg, info, panel, ROOT, ringSince, rowsFlow, sleep } from './lib'
+import { bad, dbg, info, ok, panel, ROOT, ringSince, rowsFlow, sleep } from './lib'
 import { type Session, stepper, type Tab } from './s30-driver'
 
 const EN = JSON.parse(readFileSync(join(ROOT, 'src', '_locales', 'en', 'messages.json'), 'utf8'))

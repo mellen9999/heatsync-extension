@@ -19,7 +19,13 @@ const MC = (f) => read('src/multichat', f)
 
 const matcher = ({ blocked = () => false, ignores = [] } = {}) => {
   const rig = gateRig({ blocked, ignores })
-  const g = { currentUsername: 'devown', selfKickName: '', authState: { nick: null }, isEnabled: () => true }
+  const g = {
+    currentUsername: 'devown',
+    selfKickName: '',
+    selfYoutubeName: () => '',
+    authState: { nick: null },
+    isEnabled: () => true,
+  }
   const api = new Function(
     ...Object.keys(g),
     'senderMayPing',

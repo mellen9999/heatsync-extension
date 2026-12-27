@@ -13,6 +13,7 @@ function make({ me = 'devown', kick = '', nick = null, blocked = [], on = true, 
   const g = {
     currentUsername: me,
     selfKickName: kick,
+    selfYoutubeName: () => '',
     authState: { nick },
     isEnabled: () => on,
     senderMayPing: gateRig({ blocked: (u, p) => blocked.includes(`${p}:${(u || '').toLowerCase()}`) }).senderMayPing,

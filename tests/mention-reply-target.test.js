@@ -43,6 +43,7 @@ function makeMatcher({ username, aliases = [], blocked = [], enabled = true }) {
     'senderMayPing',
     'authState',
     'selfKickName',
+    'selfYoutubeName',
     `${MATCHER_SRC}
      mentionAliases = new Set(_aliases)
      return isMention`,
@@ -53,6 +54,7 @@ function makeMatcher({ username, aliases = [], blocked = [], enabled = true }) {
     gateRig({ blocked: (name) => blocked.includes((name || '').toLowerCase()) }).senderMayPing,
     { nick: null },
     '',
+    () => '',
   )
 }
 

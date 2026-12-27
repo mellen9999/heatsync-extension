@@ -211,6 +211,7 @@ describe('isMention', () => {
       'senderMayPing',
       'authState',
       'selfKickName',
+      'selfYoutubeName',
       `${MENTIONS.slice(MENTIONS.indexOf('function mentionWordHit('), MENTIONS.indexOf('// Browser notifications'))}
        mentionAliases = new Set(_aliases)
        return isMention`,
@@ -221,6 +222,7 @@ describe('isMention', () => {
       () => true,
       { nick: null },
       '',
+      () => '',
     )
   test('a live line that names you pings; the same line replayed does not, nor a replayed reply to you', () => {
     const isMention = make()

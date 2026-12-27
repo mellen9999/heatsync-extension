@@ -42,6 +42,9 @@ function getMentionTargets() {
   // Signed into kick but not heatsync: no user_info aliases, so the kick
   // session's own username is the only name that makes "@you" ping.
   if (selfKickName && !out.includes(selfKickName)) out.push(selfKickName)
+  // Signed into youtube but not heatsync: the handle this browser sends as (bare: a target is looked for as `@target`)
+  const yt = selfYoutubeName()
+  if (yt && !out.includes(yt)) out.push(yt)
   // currentUsername is null on cross-origin tabs (youtube.com/kick.com popout
   // — twitch storage unreachable). authState.nick is the twitch nick from the
   // auth-irc handshake and works everywhere; without it, "@you" tags on the

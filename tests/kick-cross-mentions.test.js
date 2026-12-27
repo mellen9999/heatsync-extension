@@ -1,6 +1,6 @@
 // who pings you across kick, twitch and youtube with no heatsync account: the names this browser knows (the twitch
-// irc nick, the kick session's own name) ping on every leg; a youtube-only viewer's name does not, until a heatsync
-// account lists it (gap kx-ext-yt-ping). Real source: src/multichat/mentions.js + self-identity.js, run against stubs.
+// irc nick, the kick session's own name) ping on every leg; a youtube-only viewer's name too (the chip or a
+// confirmed send). Real source: src/multichat/mentions.js + self-identity.js, run against stubs.
 import { beforeEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -72,11 +72,19 @@ test('a heatsync account lists every platform name: a twitch, kick or youtube ha
   for (const n of ['hsme', 'twme', 'kme', 'ytme']) expect(w.isMention(line('someone', `hey @${n}!`, 'kick'))).toBe(true)
 })
 
-// skipped: gap kx-ext-yt-ping, mentions.js getMentionTargets reads no youtube name without a heatsync account
-test.skip('a signed-out youtube viewer who sent from this browser: their own @handle on a kick line pings (gap kx-ext-yt-ping)', () => {
-  // self-identity.js knows the handle once a send was confirmed (setSelfYtName: the chip beside youtube's own input)
-  // and uses it to tell "my own line"; getMentionTargets never reads it, so nobody @-ing it ever reaches the mentions tab
+test('a signed-out youtube viewer who sent from this browser: their own @handle on a kick line pings (gap kx-ext-yt-ping)', () => {
+  // the handle comes from the chip beside youtube's own input or a confirmed send (setSelfYtName), no account needed
   w.setSelfYtName('@ytme')
   expect(w.isSelf({ user: '@ytme', platform: 'youtube' }, 'youtube')).toBe(true)
   expect(w.isMention(line('kickfan', 'hey @ytme you around', 'kick'))).toBe(true)
+  expect(w.isMention(line('kickfan', 'hey YTME you around', 'kick'))).toBe(true)
+  expect(w.isMention(line('kickfan', 'ytmeister is here', 'kick'))).toBe(false)
+  expect(w.isMention(line('@YtMe', 'note to @ytme', 'youtube'))).toBe(false) // your own line never pings you
+  expect(w.mentionsEmptyText()).toBe('mc_no_messages')
+})
+
+test('the youtube chip alone names you, a handle with or without its @', () => {
+  w.setScope('ytSelfName', () => '@ChipMe')
+  expect(w.getMentionTargets()).toEqual(['chipme'])
+  expect(w.isMention(line('kickfan', 'yo @chipme', 'twitch'))).toBe(true)
 })

@@ -60,6 +60,11 @@ function _selfYtChip() {
 // somebody else's: no filter exemption, no echo witness, the mod toolbar on your own row.
 const selfBare = (platform, name) => (platform === 'youtube' ? name.replace(/^@/, '') : name)
 
+// the youtube name this browser knows with no heatsync login (the chip, or the name a send was confirmed under), bare
+function selfYoutubeName() {
+  return selfBare('youtube', (_selfYtChip() || selfYtName).toLowerCase())
+}
+
 function selfNamesFor(platform) {
   const raw =
     platform === 'kick'

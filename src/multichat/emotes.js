@@ -4325,7 +4325,8 @@ function processEmotes(
     !channelEmoteCaches[channel] &&
     !extraCache?.size &&
     !senderEmotes?.size &&
-    !msgRefs?.size
+    !msgRefs?.size &&
+    text.indexOf('/') === -1 // no '/', no link: a url still draws as one with no emote list loaded
   )
     return text
   // Removed-emote render fallback applies ONLY to the viewer's own messages

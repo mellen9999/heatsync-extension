@@ -15,7 +15,7 @@
  * server relay's `_sendId`. A twitch client-nonce is not read: the extension learns a twitch leg's id
  * from chat:origin and its own tracked send, so the field is checked and not forwarded.
  *
- * Declared differences: see PENDING_IN_COMPOSER, ARRIVAL_ORDER and ONE_CHAT_KEEPS_ITS_LETTER below.
+ * Declared differences: see PENDING_IN_COMPOSER, ARRIVAL_ORDER and OWN_LINE_WAITS below.
  * A kind, a field, a persona or a value this runner does not know is a failure, never a skip.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, setSystemTime, test } from 'bun:test'
@@ -35,12 +35,6 @@ const ARRIVAL_ORDER = true
 // server's word before it is drawn (hs-origins.js, tests/own-line-waits-for-its-origin.test.js). The contract's
 // rows are what is on screen once that wait is over, so a look on such a device is taken after it.
 const OWN_LINE_WAITS = true
-// A fourth, settled 12-26: the tag is the one chat a line is in; [H] is one send folded from 2+ chats, or your own
-// send fanned out to 2+ (known to the sending device from its first echo on). The vectors still say [H] for a
-// row standing for ONE leg (a send with no second chat, or a viewer who has seen one leg so far); here such a row
-// expects its chat's letter. Retire this when the site's copy of the vectors says it.
-const ONE_CHAT_KEEPS_ITS_LETTER = true
-const LETTER = { twitch: 'T', kick: 'K', youtube: 'Y' }
 
 const T0 = 1_800_000_000_000
 const PERSONAS = ['sender', 'other-device', 'viewer', 'anon']
@@ -50,9 +44,9 @@ const CASE = ['name', 'about', 'room', 'who', 'account', 'steps', 'rows']
 const STEP = {
   place: ['at', 'in', 'send', 'words'],
   echo: ['at', 'in', 'leg', 'send', 'by', 'sid', 'said', 'words'],
-  origin: ['at', 'in', 'leg', 'send', 'by'],
+  origin: ['at', 'in', 'leg', 'send', 'by', 'legs'],
   tag: ['at', 'in', 'send', 'by', 'words'],
-  seed: ['at', 'in', 'send', 'by', 'sees'],
+  seed: ['at', 'in', 'send', 'by', 'sees', 'legs'],
   history: ['at', 'in', 'rows'],
   replay: ['at', 'in', 'rows'],
   look: ['at', 'in', 'rows'],
@@ -102,6 +96,7 @@ function build(c) {
   d.filed = []
   d.seen = new Set() // `${leg}:${id}`: a line delivered twice is one line (irc _seenId, youtube's replay id dedup)
   d.serverOrigins = d.filed
+  d.sends = {} // per send: the legs filed, the legs named, the highest count announced
   return d
 }
 
@@ -114,9 +109,26 @@ const msgOf = (leg, l, time, tagged) => {
   return m
 }
 
-function file_(d, leg, l) {
-  if (!d.filed.some((f) => f.message_id === l.id))
-    d.filed.push({ platform: leg, message_id: l.id, send_id: l.sid, origin: 'heatsync' })
+// the server posted these legs of a send: it names each with how many chats the send went to (`legs` when the case
+// says, else the legs filed so far in the case). when the count rises (or on a seed, always) it names the earlier
+// legs again with the new count; `top` only ever rises, a lower number arriving late is delivered and changes nothing
+function announce(c, no, d, s, legs, count, always, live) {
+  const g = `${s.send ?? 1}${s.by === 'stranger' ? 's' : 'm'}`
+  d.sends[g] ||= { filed: new Set(), named: new Set(), top: 0 }
+  const send = d.sends[g]
+  for (const p of legs) send.filed.add(p)
+  const n = count ?? send.filed.size
+  const earlier = [...send.named].filter((p) => !legs.includes(p))
+  const rose = n > send.top
+  send.top = Math.max(send.top, n)
+  for (const p of legs) send.named.add(p)
+  for (const p of rose || always ? [...legs, ...earlier] : legs) {
+    const l = line(c, no, { leg: p, send: s.send, by: s.by })
+    const was = d.filed.find((f) => f.message_id === l.id)
+    if (was) was.legs = n
+    else d.filed.push({ platform: p, message_id: l.id, send_id: l.sid, origin: 'heatsync', legs: n })
+    if (live) H.origins.hsOriginLive({ platform: p, channel: 'room', id: l.id, sendId: l.sid, legs: n })
+  }
 }
 
 // the wait is over: its timer asks the pane for a render
@@ -158,9 +170,8 @@ async function step(c, no, d, s) {
       return
     }
     case 'origin': {
-      const l = line(c, no, s)
-      file_(d, s.leg, l)
-      H.origins.hsOriginLive({ platform: s.leg, channel: 'room', id: l.id, sendId: l.sid })
+      line(c, no, s)
+      announce(c, no, d, s, [s.leg], s.legs, false, true)
       await settle(d)
       return
     }
@@ -172,7 +183,8 @@ async function step(c, no, d, s) {
       return
     }
     case 'seed': {
-      for (const p of s.sees) file_(d, p, line(c, no, { leg: p, send: s.send, by: s.by }))
+      for (const p of s.sees) line(c, no, { leg: p, send: s.send, by: s.by })
+      announce(c, no, d, s, s.sees, s.legs, true, false)
       H.origins.hsOriginsReseed()
       await settle(d, true)
       return
@@ -205,7 +217,7 @@ async function step(c, no, d, s) {
     case 'look':
       if (OWN_LINE_WAITS && d.kind === 'other') waitOver(d, T0 + s.at)
       await settle(d, true)
-      check(c, d, s.rows, `${c.name} at ${s.at}`)
+      check(d, s.rows, `${c.name} at ${s.at}`)
   }
 }
 
@@ -225,13 +237,9 @@ function seen(d, wordsToo) {
   })
 }
 
-function check(c, d, rows, where) {
+function check(d, rows, where) {
   for (const r of rows) known(r, ROW, `${where} row`)
   if (PENDING_IN_COMPOSER) rows = rows.filter((r) => r.legs.length)
-  if (ONE_CHAT_KEEPS_ITS_LETTER) {
-    const fanOut = c.who === 'sender' && c.room.length >= 2 // the sending device knows its own send went to 2+
-    rows = rows.map((r) => (r.mark === 'H' && r.legs.length === 1 && !fanOut ? { ...r, mark: LETTER[r.legs[0]] } : r))
-  }
   const wordsToo = rows.some((r) => 'words' in r)
   const want = rows.map((r) => ({ ...r, legs: [...r.legs].sort() }))
   const got = seen(d, wordsToo)
@@ -255,7 +263,7 @@ export async function runCase(c) {
   }
   if (OWN_LINE_WAITS && d.kind === 'other') waitOver(d, T0 + last)
   await settle(d, true)
-  check(c, d, c.rows, `${c.name} at the end`)
+  check(d, c.rows, `${c.name} at the end`)
 }
 
 beforeAll(setupDevices)
@@ -263,7 +271,7 @@ afterAll(teardownDevices)
 afterEach(() => setSystemTime())
 
 describe('send-fold.vectors.json', () => {
-  test('is a version this runner knows', () => expect(file.version).toBe(1))
+  test('is a version this runner knows', () => expect(file.version).toBe(2))
   test('has the cases the law needs', () => expect(file.cases.length).toBeGreaterThanOrEqual(60))
   test('names every case once', () => expect(new Set(file.cases.map((c) => c.name)).size).toBe(file.cases.length))
   for (const c of file.cases) test(c.name, () => runCase(c))

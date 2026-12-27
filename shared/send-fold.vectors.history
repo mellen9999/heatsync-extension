@@ -3,3 +3,4 @@
 # append a line whenever the vector file changes (tests/client/send-fold-vectors.test.js fails until you do).
 # scripts/api-contract-audit.mjs reads this to judge the copy each other client holds, as it does for the emote law.
 a6d8e731ebb9a8d8f1dd50fdc5aa244cb0413427881392a1085e671e82dd922c  2026-12-01  one send is one row on every client: 3 platforms, every arrival order, youtube late, cold tab, two same-word sends, strangers, history and replay
+e5e4a73851805b797810a9847587411276e375e620d2253d26799b7d91e7eaca  2026-12-26  the letter is the one chat a line is in; [H] only for one message sent to 2+ chats (the row's legs, the server's legs count on origin and seed, or the sender's own fan-out) or a line only on heatsync; signed in or not never changes it

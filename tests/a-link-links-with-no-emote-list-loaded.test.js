@@ -4,7 +4,7 @@
  * still draws the <a> before the globals arrive. The whisper row's white underline is its stylesheet's
  * (a link white and underlined, pinned in a-whisper-is-an-inline-row-never-a-popup.test.js).
  */
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import * as mods from '../src/lib/modifiers.js'
@@ -33,6 +33,20 @@ const A =
   '<a href="https://example.org/x" target="_blank" rel="noopener noreferrer" class="hs-mc-link hs-link">https://example.org/x</a>'
 
 describe('no emote list loaded anywhere', () => {
+  // the module is shared by every test file in the run: take its lists out for this file, put them back after
+  let heldGlobals
+  let heldRooms
+  beforeAll(() => {
+    heldGlobals = new Map(emoteCache)
+    heldRooms = { ...channelEmoteCaches }
+    emoteCache.clear()
+    for (const k of Object.keys(channelEmoteCaches)) delete channelEmoteCaches[k]
+    globalThis.linksEnabled = true
+  })
+  afterAll(() => {
+    for (const [k, v] of heldGlobals) emoteCache.set(k, v)
+    Object.assign(channelEmoteCaches, heldRooms)
+  })
   test('the state is really empty', () => {
     expect(emoteCache.size).toBe(0)
     expect(Object.keys(channelEmoteCaches).length).toBe(0)

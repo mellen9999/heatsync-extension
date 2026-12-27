@@ -38,8 +38,9 @@ try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())
   for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**'])
     await c.route(h, (r: any) => r.abort())
-  // one emote in the room, so there is an emote list: with none loaded no row linkifies (processEmotes returns the text as it is)
-  await c.route('https://heatsync.org/api/emotes/twitch/channel/probechan', (r: any) =>
+  // one global emote, so there is an emote list: a whisper has no room (dmBodyHtml passes none), and with no list
+  // loaded processEmotes returns the text as it is, so no row linkifies
+  await c.route('https://heatsync.org/api/emotes/twitch/global', (r: any) =>
     r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ emotes: [{ id: '9001', name: 'WHISPERPROBE', url: 'https://static-cdn.jtvnw.net/emoticons/v2/9001/default/dark/1.0' }] }) }),
   )
   await c.route('https://static-cdn.jtvnw.net/**', (r: any) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }))

@@ -83,6 +83,12 @@ describe('which mark', () => {
     expect(api.sendFailWhy('kick_not_logged_in')).toBe(t('mc_notif_r_kick_not_logged_in'))
   })
 
+  test("a send that never left (no network) says the connection failed, never the browser's raw words", () => {
+    for (const raw of ['Failed to fetch', 'NetworkError when attempting to fetch resource.', 'Load failed'])
+      expect(api.sendFailWhy(raw)).toBe(t('mc_notif_r_connect_failed'))
+    expect(api.sendMarkKind('Failed to fetch')).toBe('refused')
+  })
+
   test('a youtube leg with no tab says why, in the same words as the toast', () => {
     const words = {
       no_youtube_tab: 'open the stream on youtube, or sign in at heatsync.org and link youtube',

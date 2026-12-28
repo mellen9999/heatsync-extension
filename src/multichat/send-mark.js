@@ -52,6 +52,8 @@ function sendFailWhy(reason, platforms) {
     const detail = str.includes(':') ? str.slice(str.indexOf(':') + 1).toLowerCase() : ''
     return detail ? t('mc_notif_r_restricted_detail', [detail]) : t('mc_notif_r_restricted')
   }
+  // the browser's own words for a fetch that never left (no network): the existing "connection failed", not a raw error
+  if (/failed to fetch|networkerror|load failed/i.test(str)) return t('mc_notif_r_connect_failed')
   return str || t('mc_notif_r_unknown')
 }
 

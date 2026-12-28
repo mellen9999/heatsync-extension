@@ -91,7 +91,7 @@ test('the input box is flat: no visible frame at rest, in focus or when locked',
   expect(decls(input, '#hs-mc-input-highlight')).toMatch(/padding:\s*0 0 0 4px/)
 })
 
-test("the box is the desktop app's size: 20px lines no shorter than an emote's, 15px, buttons 30 wide flush", () => {
+test("the box is the desktop app's size: 20px lines no shorter than an emote's, 15px, buttons a square of the box's height, flush", () => {
   const input = css('11-input-composer.css')
   const box = decls(input, '#hs-mc-input')
   expect(box).toMatch(/min-height:\s*var\(--hs-box-row\)/)
@@ -101,7 +101,7 @@ test("the box is the desktop app's size: 20px lines no shorter than an emote's, 
   expect(box).toMatch(/line-height:\s*20px/)
   expect(box).toMatch(/font-size:\s*var\(--hs-mc-base-size,\s*15px\)/)
   for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
-    expect(decls(input, id)).toMatch(/width:\s*30px/)
+    expect(decls(input, id)).toMatch(/width:\s*var\(--hs-box-row\)/)
     expect(decls(input, id)).toMatch(/height:\s*var\(--hs-box-row\)/)
   }
   const bar = css('04-native-chat-shell.css')

@@ -420,15 +420,17 @@
       color: var(--hs-bg);
     }
 
-    /* Heatsync button — 2px pad keeps the 24px icon crisp while holding the
-       button to 28px so it never outgrows the input and inflates the bar
-       (align-items:center means the tallest child sets bar height). */
+    /* Both buttons are squares as wide as the box is tall (--hs-box-row: a line holding the chat's emote), so they fill
+       its height whatever the emote size is; the plus and the logo are two thirds and three quarters of it. The bar's
+       align-items:flex-start keeps them on the first line of a box that grew. Hover and press invert like
+       everything else. */
     #hs-mc-emote-btn {
-      width: 30px;
+      width: var(--hs-box-row);
       height: var(--hs-box-row);
       padding: 0;
       background: var(--hs-bg);
       border: none;
+      border-radius: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -437,32 +439,37 @@
       transition: none;
     }
     #hs-mc-emote-btn img {
-      width: 16px;
-      height: 16px;
+      width: calc(var(--hs-box-row) * 2 / 3);
+      height: calc(var(--hs-box-row) * 2 / 3);
       display: block;
     }
-    #hs-mc-emote-btn:hover {
+    #hs-mc-emote-btn:hover,
+    #hs-mc-emote-btn:active {
       background: var(--hs-fg);
     }
 
-    /* Attach button — same 28px square as the heatsync button; a big bold "+" as on
-       heatsync.org and the apps (text glyph, never an svg). Hover inverts like everything else. */
+    /* Attach button — a big bold "+" as on heatsync.org and the apps (text glyph, never an svg). */
     #hs-mc-attach-btn {
       padding: 0;
-      width: 30px;
+      width: var(--hs-box-row);
       height: var(--hs-box-row);
       background: var(--hs-bg);
       color: var(--hs-fg);
       border: none;
+      border-radius: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       transition: none;
-      font: 700 20px/1 monospace;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: calc(var(--hs-box-row) * 3 / 4);
+      line-height: 1;
     }
-    #hs-mc-attach-btn:hover {
+    #hs-mc-attach-btn:hover,
+    #hs-mc-attach-btn:active {
       background: var(--hs-fg);
       color: var(--hs-bg);
     }
@@ -609,5 +616,4 @@
     @media (pointer: coarse) {
       #hs-mc-input { font-size: 16px; }
       #hs-mc-input-highlight { font-size: 16px; }
-      #hs-mc-attach-btn, #hs-mc-emote-btn { min-width: 36px; }
     }

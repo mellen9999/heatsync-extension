@@ -29,3 +29,17 @@ test('the box is never shorter than a line holding an emote, and its cap follows
   // no later rule shrinks it back (a finger's used to say 32px)
   expect(input).not.toMatch(/#hs-mc-input \{[^}]*min-height:\s*\d/)
 })
+
+test('the + and the heatsync button fill the box: squares of its height, the glyphs big against it, hover and press white', () => {
+  for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
+    const d = decls(input, id)
+    expect(d).toContain('width: var(--hs-box-row);')
+    expect(d).toContain('height: var(--hs-box-row);')
+    expect(d).toContain('border-radius: 0;')
+    expect(input).toContain(`${id}:hover,\n    ${id}:active {\n      background: var(--hs-fg);`)
+  }
+  expect(decls(input, '#hs-mc-attach-btn')).toContain('font-size: calc(var(--hs-box-row) * 3 / 4);')
+  expect(decls(input, '#hs-mc-emote-btn img')).toContain('width: calc(var(--hs-box-row) * 2 / 3);')
+  // no later rule pins either back to a fixed size
+  expect(input).not.toMatch(/#hs-mc-(attach|emote)-btn \{[^}]*width:\s*\d/)
+})

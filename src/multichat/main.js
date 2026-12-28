@@ -1490,6 +1490,7 @@ async function init() {
           time: Date.now(),
           color: msg.color || '',
           userId: streamEventUserId(msg.platform, msg.userId),
+          title: streamRowLook(eventClass, text, msg.title)?.title || '',
           ...eventPlatformField(msg.platform),
         }
         if (msg.eventType === 'stream:hype-start' || msg.eventType === 'stream:hype-progress') noteHypeRow(channel, evt)
@@ -1777,6 +1778,7 @@ async function init() {
           time: Date.now(),
           color: msg.color || '',
           userId: streamEventUserId(msg.platform, msg.userId),
+          title: streamRowLook(eventClass, text, msg.title)?.title || '',
           ...eventPlatformField(msg.platform),
         }
 
@@ -1892,6 +1894,7 @@ async function init() {
         time: e.time,
         color: e.color || '',
         userId: streamEventUserId(e.platform, e.userId),
+        title: streamRowLook(eventClass, text, e.title)?.title || '',
         ...eventPlatformField(e.platform),
       }
       builtEvents.push(evt)

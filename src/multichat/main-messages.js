@@ -75,9 +75,11 @@ function buildMessageDiv(m, tabId) {
     // a channel the person hid (follow-event-hide.js): a line already in a buffer stays out of the pane
     if (hsFollowEventHidden(m)) return null
     const div = document.createElement('div')
-    const evFill = eventFill(m.eventClass)
+    // went live / switched to: the terminal's look (green / cyan words on the chat's black, no fill)
+    const look = streamRowLook(m.eventClass, m.text, m.title)
+    const evFill = look ? '' : eventFill(m.eventClass)
     if (m._rev) div.dataset.hsRev = String(m._rev)
-    div.className = `hs-mc-stream-event ${m.eventClass || ''}${evFill ? ` hs-filled hs-fill-${evFill} hs-row-label` : ''}`
+    div.className = `hs-mc-stream-event ${m.eventClass || ''}${evFill ? ` hs-filled hs-fill-${evFill} hs-row-label` : ''}${look ? ` hs-evt-look hs-evt-${look.kind}` : ''}`
     const tsVal = timestampsEnabled && m.time ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
     const isYtEvent = m.platform === 'youtube'
@@ -128,10 +130,16 @@ function buildMessageDiv(m, tabId) {
         ? `<span class="${evtCls}" data-username="${escapeHtml(ch)}"${platAttr}${evt.attrs} style="${escapeHtml(evt.style)}">${evt.inner}</span>`
         : `<a href="${escapeHtml(streamEventUrl(evtPlat, ch).replace(/#hs-live$/, ''))}" target="_blank" rel="noopener noreferrer" class="${evtCls}" data-username="${escapeHtml(ch)}"${platAttr}${evt.attrs} style="${escapeHtml(evt.style)}">${evt.inner}</a>`)
     const textAfterChannel = escapeHtml(m.text).replace(/^\[[^\]]+\]\s*/, '')
-    const actionHtml = textAfterChannel.replace(
-      /(switched to |now playing |went live \u2014 )(.+)$/,
-      '$1<span class="hs-evt-game">$2</span>',
-    )
+    const actionHtml = look
+      ? `<span class="hs-evt-what">${escapeHtml(look.glyph)} ${escapeHtml(look.what)}</span>${
+          look.title
+            ? `<span class="hs-evt-sep"> \u00B7 </span><span class="hs-evt-title">${escapeHtml(look.title)}</span>`
+            : ''
+        }`
+      : textAfterChannel.replace(
+          /(switched to |now playing |went live \u2014 )(.+)$/,
+          '$1<span class="hs-evt-game">$2</span>',
+        )
     // switched-to / went-live rows: the name sits on a black cutout (.hs-name-cut) so it
     // reads exactly as in chat, whatever its colour or paint
     const nameBlock = evFill ? `<span class="hs-name-cut">${userLink}</span>` : userLink

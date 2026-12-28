@@ -683,8 +683,10 @@ declare const steppedTiming: typeof import('../../src/lib/paint-core.js').steppe
 declare const storage: typeof import('../../src/lib/browser-api.js').storage
 declare const streamEventBody: typeof import('../../src/lib/stream-event-text.js').streamEventBody
 declare const streamEventPlatform: typeof import('../../src/lib/utils.js').streamEventPlatform
+declare const streamEventTitle: typeof import('../../src/multichat/stream-line-ids.js').streamEventTitle
 declare const streamEventUrl: typeof import('../../src/lib/utils.js').streamEventUrl
 declare const streamEventUserId: typeof import('../../src/multichat/stream-line-ids.js').streamEventUserId
+declare const streamRowLook: typeof import('../../src/multichat/stream-line-ids.js').streamRowLook
 declare const stripWireMarks: typeof import('../../src/lib/emote-ticket.js').stripWireMarks
 declare const stvHex: typeof import('../../src/lib/stv-paint-css.js').stvHex
 declare const stvPaintCss: typeof import('../../src/lib/stv-paint-css.js').stvPaintCss

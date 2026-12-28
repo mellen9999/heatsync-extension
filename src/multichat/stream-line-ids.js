@@ -1,5 +1,6 @@
 // What a stream line needs from its frame: the streamer's own id (validated per
-// platform) and the went-live row a twitch tab's history gets at the stream's start.
+// platform), the stream's title, how a went-live / switched-to row is worded on screen
+// and the went-live row a twitch tab's history gets at the stream's start.
 // Pure, so the tests import it; the bundle concatenates it with the other modules.
 
 /**
@@ -45,5 +46,42 @@ export function historyWentLiveEvent(channel, info, oldest, now = Date.now()) {
     color: '',
     userId: streamEventUserId('twitch', info.userId),
     histWentLive: true,
+  }
+}
+
+/** The most characters of a stream's title a row keeps (twitch's own cap is 140). */
+const TITLE_MAX = 140
+
+/**
+ * The stream's title as a row keeps it: a frame's words (hostile input), one line, capped.
+ * @param {unknown} raw
+ * @returns {string}
+ */
+export function streamEventTitle(raw) {
+  return typeof raw === 'string' ? raw.replace(/\s+/g, ' ').trim().slice(0, TITLE_MAX) : ''
+}
+
+/**
+ * How a went-live / switched-to row reads, the terminal's mentions-tab look: `● went live — game`
+ * in green, `→ switched to game` in cyan, then ` · ` dim and the stream's title in white. Null for
+ * every other row (they keep their fill). Stored rows predate the title field: they draw without one.
+ * @param {string} [eventClass]
+ * @param {string} [text] the row's text, `[channel] ◆ went live — game`
+ * @param {string} [title]
+ * @returns {{ kind: 'live'|'switch', glyph: string, what: string, title: string }|null}
+ */
+export function streamRowLook(eventClass, text, title) {
+  const classes = String(eventClass || '').split(/\s+/)
+  const online = classes.includes('event-online')
+  if (!online && !classes.includes('event-update')) return null
+  const what = String(text || '')
+    .replace(/^\[[^\]]+\]\s*/, '')
+    .replace(/^\u25C6\s*/, '')
+  if (!what.startsWith(online ? 'went live' : 'switched to ')) return null
+  return {
+    kind: online ? 'live' : 'switch',
+    glyph: online ? '\u25CF' : '\u2192',
+    what,
+    title: streamEventTitle(title),
   }
 }

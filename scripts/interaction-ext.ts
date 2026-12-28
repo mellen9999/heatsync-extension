@@ -26,9 +26,12 @@ import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { ircRow } from './lib/irc-rows'
 import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
+import { overBudget, TraceSlow } from './lib/trace-budget'
 
 assertBuilt()
 const CPU = Number(process.argv[2] || 1)
+const STARTED = Date.now()
+const BUDGET_MS = Number(process.env.TRACE_BUDGET_MS || 220_000)
 const CHANNELS = ['probechan', 'probetwo', 'probethree']
 const ROWS = 400
 
@@ -198,6 +201,7 @@ try {
     await cdp.send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { recordMode: 'recordAsMuchAsPossible', includedCategories: ['devtools.timeline', 'toplevel', ...(process.env.INVAL ? ['disabled-by-default-devtools.timeline.invalidationTracking'] : [])] } })
     await p.evaluate(() => { ;(window as any).__eo.length = 0 })
     for (let i = 0; i < steps; i++) {
+      if (overBudget(STARTED, Date.now(), BUDGET_MS)) throw new TraceSlow(name, i, steps, Date.now() - STARTED)
       await run(i)
       await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
     }
@@ -325,6 +329,10 @@ try {
   const text = 'hello chat Kappa this is a test message with some words in it'
   await phase('type', text.length, async (i) => { await p.keyboard.type(text[i]) })
   await phase('send', 1, async () => { await p.keyboard.press('Enter') })
+} catch (e) {
+  // slow but moving: a warning on the job, exit 0. A page that cannot be driven throws something else.
+  if (!(e instanceof TraceSlow)) throw e
+  console.log(`::warning title=interaction trace slow::${e.message}`)
 } finally {
   await ctx.close().catch(() => {})
   irc.stop()

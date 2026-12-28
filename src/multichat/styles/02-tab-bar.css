@@ -498,10 +498,10 @@
       font-size: var(--hs-chat-font, var(--brand-row-font));
       line-height: var(--brand-row-line);
     }
-    /* went live / switched to, on the olive row (21-brand-rows.css): the mark, the label and the game red (live) or cyan
-       (switch), the dot dim, the title white. the label colour sits over the row's own yellow one */
-    .hs-mc-stream-event.hs-evt-live   .hs-evt-what { color: var(--hs-red); }
-    .hs-mc-stream-event.hs-evt-switch .hs-evt-what { color: var(--hs-cyan); }
+    /* went live / switched to, on the olive row (21-brand-rows.css): the same look for both: the dot, the label and the
+       game green (red does not read on the olive; this overrides the row's own yellow label), the separator dim,
+       the title white */
+    .hs-mc-stream-event.hs-evt-look .hs-evt-what { color: var(--hs-green); }
     .hs-mc-stream-event.hs-evt-look .hs-evt-sep { color: var(--hs-dim); }
     .hs-mc-stream-event.hs-evt-look .hs-evt-title { color: var(--hs-fg); }
     /* YouTube event banners — superchat/sticker default to the amount-tier gold;

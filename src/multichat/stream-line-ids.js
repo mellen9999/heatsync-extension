@@ -62,8 +62,8 @@ export function streamEventTitle(raw) {
 }
 
 /**
- * How a went-live / switched-to row reads, as the terminal draws it: `● went live — game` in green,
- * then ` · ` dim and the stream's title in white; `→ switched to game` in cyan, no title. Null for
+ * How a went-live / switched-to row reads, as the terminal draws it: `● went live — game`, the dot and
+ * the words green, then ` · ` dim and the stream's title in white; `● switched to game` the same, no title. Null for
  * every other row. Stored rows predate the title field: they draw without one.
  * @param {string} [eventClass]
  * @param {string} [text] the row's text, `[channel] ◆ went live — game`
@@ -80,7 +80,7 @@ export function streamRowLook(eventClass, text, title) {
   if (!what.startsWith(online ? 'went live' : 'switched to ')) return null
   return {
     kind: online ? 'live' : 'switch',
-    glyph: online ? '\u25CF' : '\u2192',
+    glyph: '\u25CF',
     what,
     title: online ? streamEventTitle(title) : '',
   }

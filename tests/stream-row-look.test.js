@@ -1,5 +1,5 @@
-// A went-live row reads as the terminal draws it: `● went live — game` in red, then ` · ` and the stream's
-// title; a game switch `→ switched to game` in cyan, no title. Both stay on the olive stream-event row.
+// A went-live row reads as the terminal draws it: `● went live — game` with a green dot and words, then ` · `
+// and the stream's title; a game switch is the same look, `● switched to game`, no title. Both stay on the olive row.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -8,19 +8,20 @@ import { mainSource } from './main-src.js'
 
 const read = (...p) => readFileSync(join(import.meta.dir, '..', ...p), 'utf8')
 const MAIN = mainSource()
+const eventFill = new Function(`${read('src', 'multichat', 'fill-family.js')}\nreturn eventFill`)()
 const CSS = read('src', 'multichat', 'styles', '02-tab-bar.css')
 
 describe('streamRowLook', () => {
-  test('a went-live row is a red mark, label and game, and carries the title', () => {
+  test('a went-live row is a dot, a label and game (all green), and carries the title', () => {
     const l = streamRowLook('event-online', '[cyr] ◆ went live — Doom', 'speedruns all night')
     expect(l).toEqual({ kind: 'live', glyph: '●', what: 'went live — Doom', title: 'speedruns all night' })
   })
   test('a followed channel row (event-follow event-online) looks the same', () => {
     expect(streamRowLook('event-follow event-online', '[cyr] ◆ went live', 't')?.kind).toBe('live')
   })
-  test('a switch is a cyan label with the game and no title', () => {
+  test('a switch is the same dot and label with the game and no title', () => {
     const l = streamRowLook('event-update', '[cyr] ◆ switched to Elden Ring', 'night two')
-    expect(l).toEqual({ kind: 'switch', glyph: '→', what: 'switched to Elden Ring', title: '' })
+    expect(l).toEqual({ kind: 'switch', glyph: '●', what: 'switched to Elden Ring', title: '' })
   })
   test('a row stored before titles existed draws without one', () => {
     expect(streamRowLook('event-online', '[cyr] ◆ went live — Doom')?.title).toBe('')
@@ -51,10 +52,23 @@ describe('the row wears it', () => {
   test('the three producers store the title with the row', () => {
     expect(MAIN.match(/title: streamRowLook\(eventClass, text, (?:msg|e)\.title\)\?\.title \|\| ''/g)?.length).toBe(3)
   })
-  test('red for live (mark, label, game), cyan for a switch, white title, dim dot', () => {
-    expect(CSS).toMatch(/\.hs-evt-live\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-red\)/)
-    expect(CSS).toMatch(/\.hs-evt-switch\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-cyan\)/)
+  test('both rows: green dot, label and game, white title, dim separator; no row-kind colour left to differ', () => {
+    expect(CSS).toMatch(/\.hs-evt-look\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-green\)/)
+    expect(CSS).not.toContain('hs-evt-dot')
+    expect(CSS).not.toMatch(/\.hs-evt-(?:live|switch)\s+\.hs-evt-what/)
     expect(CSS).toMatch(/\.hs-evt-title\s*\{\s*color:\s*var\(--hs-fg\)/)
     expect(CSS).toMatch(/\.hs-evt-sep\s*\{\s*color:\s*var\(--hs-dim\)/)
+  })
+})
+
+describe('both rows wear the olive fill', () => {
+  test('went live, switched to, and their followed-channel twins are olive', () => {
+    for (const c of ['event-online', 'event-update', 'event-follow event-online', 'event-follow event-update'])
+      expect(eventFill(c)).toBe('olive')
+  })
+  test('the row class carries the fill and the look together', () => {
+    expect(MAIN).toContain('hs-filled hs-fill-${evFill} hs-row-label')
+    expect(MAIN).toContain('hs-evt-look hs-evt-${look.kind}')
+    expect(MAIN).toContain('<span class="hs-evt-what">${escapeHtml(look.glyph)} ')
   })
 })

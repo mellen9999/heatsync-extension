@@ -136,6 +136,27 @@ try {
   console.log(`ext overlay · twitch fixture · cpu x${CPU} · pane ${Math.round(geo.pane.w)}x${Math.round(geo.pane.h)} · rows ${geo.rows} · dom ${geo.dom} · tabs ${geo.tabs.length}`)
   console.log(`row children: ${JSON.stringify(geo.kids)}`)
 
+  // What else is alive on the page, and how fast it paints. A nightly runner that answers the
+  // extension's own network calls draws a toast or a looping animation here and every step
+  // below costs ten times more (timeout in 12-28 nightlies 52254365276, 52286697821); this
+  // line names it, so a slow run says what ran. Printed at the start and when a phase runs slow.
+  const scene = (label: string) =>
+    p.evaluate(async (l: string) => {
+      let frames = 0
+      const t0 = performance.now()
+      await new Promise<void>((done) => {
+        const tick = () => (performance.now() - t0 < 1000 ? (frames++, requestAnimationFrame(tick)) : done())
+        requestAnimationFrame(tick)
+      })
+      const anims = document.getAnimations().map((a) => {
+        const t = (a as any).effect?.target as Element | null
+        return `${(a as any).animationName || (a as any).transitionProperty || a.constructor.name}@${t?.tagName?.toLowerCase()}.${String(t?.className || '').slice(0, 30)}:${a.playState}`
+      })
+      const notifs = [...document.querySelectorAll('[class*="hs-notif"]')].map((e) => `${e.className.toString().slice(0, 40)}|${(e.textContent || '').trim().slice(0, 40)}`)
+      return `scene ${l}: ${frames} frames/s · ${document.visibilityState} · animations ${anims.length} ${JSON.stringify(anims.slice(0, 6))} · notif nodes ${notifs.length} ${JSON.stringify(notifs.slice(0, 6))}`
+    }, label)
+  console.log(await scene('start'))
+
   const rowAt = async (frac: number) =>
     p.evaluate((fr: number) => {
       const m = document.getElementById('hs-mc-messages')!
@@ -253,6 +274,7 @@ try {
   // its own (timers, observers, a background tab's rows) lands in every phase below,
   // so each phase is read against this line, not against zero.
   await phase('idle', 30, async () => { await p.waitForTimeout(120) })
+  console.log(await scene('after idle'))
   const pos = await rowAt(0.5)
   const cx = geo.pane.x + geo.pane.w * 0.4
   if (pos?.user) {

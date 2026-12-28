@@ -164,10 +164,19 @@ let removeNote = ''
 async function removeNewTab(c: Ctx) {
   await clickAt(c, tab(NEW), { right: true })
   const item = await removeItem(c)
+  const covering = item
+    ? await c.d.eval(([x, y]: [number, number]) => {
+        const e = document.elementFromPoint(x, y)
+        return e ? `${e.tagName.toLowerCase()}#${e.id}.${String(e.className).slice(0, 40)}` : 'none'
+      }, item)
+    : 'nothing'
   if (item) await c.d.click(item[0], item[1])
-  await sleep(500)
+  // the tab goes when the page has drawn: a page drawn once a second (backgrounded, busy) needs more than half a second
+  for (let i = 0; i < 20 && (await hasNew(c)); i++) await sleep(150)
+  await sleep(200)
   if (await hasNew(c)) {
     // still there: say what the menu held, and close it, or it sits over the + tab and no add can start
+    const hidden = await c.d.eval(() => `${document.visibilityState}${document.hasFocus() ? ' focused' : ' unfocused'}`).catch(() => 'unreadable')
     const menu = await c.d
       .eval(() =>
         [...document.querySelectorAll('#hs-mc-ctx-menu [role="menuitem"]')].map((e) => {
@@ -176,7 +185,7 @@ async function removeNewTab(c: Ctx) {
         }),
       )
       .catch(() => [] as string[])
-    removeNote = `the last remove did not take: clicked ${item ? item.map(Math.round).join(',') : 'nothing (no item found)'}, menu [${menu.join('; ')}]`
+    removeNote = `the last remove did not take: clicked ${item ? item.map(Math.round).join(',') : 'nothing (no item found)'} where ${covering} sat on top, page ${hidden}, menu [${menu.join('; ')}]`
     await c.d.press('Escape')
   } else removeNote = ''
 }

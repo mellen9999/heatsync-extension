@@ -34,6 +34,7 @@
  *             page chat never stops meanwhile. State comes from the worker's own globals
  *             (wsState, socket, reconnectAttempts) and the frames it sends.
  */
+import { openFeed } from './feed'
 import {
   bad,
   badAs,
@@ -58,59 +59,6 @@ const OFFLINE_S = 25
 const RECOVER_CEILING_S = 120 // see the header: 90s silence + the 20s beat, with room for a connect
 const SLOW_MOUNT_CEILING_S = 150
 const WORKER_RECONNECT_CEILING_S = 30 // 15s backoff cap + 1s jitter + 10s connect timeout
-
-// ── the independent feed ──────────────────────────────────────────────────────
-type Line = { id: string; ts: number; user: string }
-/** An anonymous read-only irc socket on a channel. Never sends a chat line. */
-function openFeed(channel: string) {
-  const lines: Line[] = []
-  const deletedIds = new Set<string>()
-  const clearedUsers = new Set<string>() // user ids a timeout or ban hit
-  const userOf = new Map<string, string>() // message id → user id
-  let alive = false
-  const ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443')
-  ws.onopen = () => {
-    ws.send('CAP REQ :twitch.tv/tags twitch.tv/commands\r\n')
-    ws.send(`NICK justinfan${Math.floor(10_000 + Math.random() * 89_999)}\r\n`)
-    ws.send(`JOIN #${channel}\r\n`)
-  }
-  ws.onmessage = (e) => {
-    for (const raw of String(e.data).split('\r\n')) {
-      if (!raw) continue
-      if (raw.startsWith('PING')) {
-        ws.send(raw.replace('PING', 'PONG') + '\r\n')
-        continue
-      }
-      if (!raw.startsWith('@')) continue
-      const sp = raw.indexOf(' ')
-      const tags: Record<string, string> = {}
-      for (const kv of raw.slice(1, sp).split(';')) {
-        const i = kv.indexOf('=')
-        tags[kv.slice(0, i)] = kv.slice(i + 1)
-      }
-      const rest = raw.slice(sp + 1)
-      const cmd = rest.split(' ')[rest.startsWith(':') ? 1 : 0]
-      if (cmd === 'PRIVMSG' && tags.id) {
-        alive = true
-        lines.push({ id: tags.id, ts: Number(tags['tmi-sent-ts']) || Date.now(), user: tags['user-id'] || '' })
-        userOf.set(tags.id, tags['user-id'] || '')
-      } else if (cmd === 'CLEARMSG' && tags['target-msg-id']) deletedIds.add(tags['target-msg-id'])
-      else if (cmd === 'CLEARCHAT' && tags['target-user-id']) clearedUsers.add(tags['target-user-id'])
-    }
-  }
-  return {
-    lines,
-    deletedIds,
-    clearedUsers,
-    isAlive: () => alive,
-    gone: (l: Line) => deletedIds.has(l.id) || (!!l.user && clearedUsers.has(l.user)),
-    close: () => {
-      try {
-        ws.close()
-      } catch {}
-    },
-  }
-}
 
 // ── reading the list ──────────────────────────────────────────────────────────
 type Row = { key: string; id: string; time: number; ord: number }
@@ -480,6 +428,7 @@ async function workerLeg(env: Env, channel: string, errs: string[]): Promise<'do
   const errs0 = errs.length
   const p = await env.ctx.newPage()
   watchErrors(p, 'worker', errs)
+  const feed = openFeed(channel)
   try {
     await p.goto(`https://www.twitch.tv/${channel}`, { waitUntil: 'domcontentloaded' })
     if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) {
@@ -524,13 +473,15 @@ async function workerLeg(env: Env, channel: string, errs: string[]): Promise<'do
     })
     const cutAt = Date.now()
     info('worker: heatsync socket closed and new ones refused for 20s')
-    let flows = true
-    const k0 = (await rowsOf(p)).at(-1)?.key
     await sleep(20_000)
     const mid = await workerSocket(env)
-    const kMid = (await rowsOf(p)).at(-1)?.key
-    if (kMid === k0) flows = false
-    if (flows) ok('worker: page chat kept flowing while the heatsync socket was cut')
+    // judged against what the room said: a quiet one (chess, 4 lines in 48s) read as "chat stopped"
+    const said = feed.lines.filter((l) => l.ts > cutAt + 1000 && l.ts < cutAt + 17_000 && !feed.gone(l))
+    const have = new Set((await rowsOf(p)).map((r) => r.id))
+    const drawn = said.filter((l) => have.has(l.id)).length
+    info(`worker: the room said ${said.length} lines during the cut, the list holds ${drawn}`)
+    if (!said.length) info('worker: the room was silent during the cut, flow not judged')
+    else if (drawn) ok('worker: page chat kept flowing while the heatsync socket was cut')
     else bad('worker: page chat stopped while only the heatsync socket was cut', await panel(p))
     info(`worker: during the cut: ${JSON.stringify({ wsState: mid.wsState, open: mid.open, attempts: mid.attempts })}; page says "${await statusText(p)}"`)
     if (mid.open === 1) bad('worker: the socket reads open during the cut: the cut did not hold', mid)
@@ -571,6 +522,7 @@ async function workerLeg(env: Env, channel: string, errs: string[]): Promise<'do
     if ((sw as any).errs?.length) info(`worker: hs_errors holds ${(sw as any).errs.length}: ${(sw as any).errs.slice(0, 2).join(' | ')}`)
     return 'done'
   } finally {
+    feed.close()
     await env
       .worker()
       .evaluate(() => {

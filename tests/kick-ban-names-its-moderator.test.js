@@ -52,8 +52,7 @@ describe('the server frame reaches the tabs', () => {
     const [m] = await got({ ...frame, action: 'ban', durationSec: 0 })
     expect(m).toMatchObject({ action: 'ban', banDuration: 0, moderator: 'modguy' })
   })
-  test("a delete (no moderator, kick's socket carries it), a bad room or no name reaches nobody", async () => {
-    expect(await got({ ...frame, action: 'delete', messageId: 'm1' })).toEqual([])
+  test('a bad room or no name reaches nobody', async () => {
     expect(await got({ ...frame, channel: '../x' })).toEqual([])
     expect(await got({ ...frame, username: '' })).toEqual([])
   })

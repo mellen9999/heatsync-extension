@@ -428,8 +428,17 @@ function shapeDmSent(f) {
 // The server's kick-moderation frame (ban or timeout) as the kick tap's own event shape, with who did it.
 // Bounded and checked: the frame is hostile.
 function shapeKickModeration(f) {
-  if (!f || typeof f !== 'object' || (f.action !== 'ban' && f.action !== 'timeout')) return null
+  if (!f || typeof f !== 'object' || (f.action !== 'ban' && f.action !== 'timeout' && f.action !== 'delete'))
+    return null
   const channel = typeof f.channel === 'string' ? f.channel.toLowerCase() : ''
+  // one deleted line, by the id it arrived with: a lull on kick's own socket must not leave it standing. The panel
+  // finds it already struck when kick's socket told it first
+  if (f.action === 'delete') {
+    const id =
+      typeof f.messageId === 'string' || typeof f.messageId === 'number' ? String(f.messageId).slice(0, 128) : ''
+    if (!/^[a-z0-9_-]{1,40}$/.test(channel) || !id) return null
+    return { action: 'delete', channel, targetMsgId: id, fromServer: true }
+  }
   const name = (v) =>
     typeof v === 'string'
       ? v

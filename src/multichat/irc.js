@@ -1401,12 +1401,13 @@ class KickChat extends ChatClient {
         }
       }
     } else if (action === 'delete' && message.targetMsgId) {
+      // kick's own socket and the server's frame both tell a delete: the second to arrive finds the line already struck
       for (const m of buf.getAll()) {
-        if (m.id === message.targetMsgId && !m.cleared) {
-          m.cleared = true
-          m.clearedReason = 'deleted'
-          break
-        }
+        if (m.id !== message.targetMsgId) continue
+        if (m.cleared) return
+        m.cleared = true
+        m.clearedReason = 'deleted'
+        break
       }
     } else if (action === 'unban' && targetLc) {
       // Best-effort un-dim: only lift ban/timeout dims (not deletes).

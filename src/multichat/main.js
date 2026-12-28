@@ -2260,6 +2260,7 @@ function startLayoutWatcher() {
 
   const reinject = () => {
     if (spaReinitializing) return
+    if (healTwitchPanel()) return
     if (document.getElementById('hs-mc-container')) return
     log('Container missing, re-injecting...')
     tabBarElement = null

@@ -109,6 +109,16 @@ function updateTwitchNoChannelClass() {
       }
     }
   }
+  // the column went and has not come back (healTwitchPanel): the panel waits as the fixed overlay a
+  // no-channel page gets, not in the page's flow
+  if (
+    !noChannel &&
+    !popout &&
+    _twitchShellGone &&
+    !document.querySelector(`.chat-shell, ${CONFIG.SELECTORS.TWITCH_CHAT_SHELL}`)
+  ) {
+    noChannel = true
+  }
   const prev = document.body.classList.contains('hs-twitch-no-channel')
   document.body.classList.toggle('hs-twitch-no-channel', noChannel)
   syncTwitchNoChannelEmpty()

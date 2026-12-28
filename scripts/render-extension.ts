@@ -63,6 +63,7 @@ import { editLegsPlusCheck } from './render/edit-legs-plus'
 import { tourCheck } from './render/tour'
 import { tourPlatformsCheck } from './render/tour-platforms'
 import { twitchIrcCheck } from './render/twitch-send'
+import { twitchColumnLostCheck } from './render/twitch-column-lost'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
 import { youtubeDockFitCheck } from './render/dock-fit'
 import { emoteUploadCheck } from './render/upload'
@@ -140,6 +141,8 @@ try {
   // the OFF one — hide — did not exist in the overlay until today.
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: true, full: true }))
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: false, full: false }))
+  // twitch drops the chat column for a moment: one panel comes out of it, in the column, on the newest line
+  await section('twitchColumnLostCheck', () => twitchColumnLostCheck())
   // a tab holding two twitch channels: the strip, the tiles, the default target, a reply to one channel
   await section('tabLegsCheck', () => tabLegsCheck())
   await section('tabLegsYtModCheck', () => tabLegsYtModCheck())

@@ -264,6 +264,48 @@ function watchTwitchLateChannel() {
   cleanup.setTimeout(tick, 250)
 }
 
+// The chat column twitch draws can go for a moment and come back as new nodes (a stream that drops and
+// returns, a channel page that remounts) and our panel goes with it. The 500ms watcher then built a
+// SECOND panel: with no column to sit in it landed on <body> in the page's flow (its tab bar and the
+// heatsync button wherever the page ended), the old node came back with the column and sat frozen, and
+// twitch's own chat showed in the column. The panel is kept, never rebuilt: its node still holds the
+// tabs, the rows and every watcher, so it is put back through the soft-nav path, and while the column is
+// away it is the fixed overlay a no-channel page gets. true = handled, the watcher has nothing to do.
+let _twitchShellGone = false
+function healTwitchPanel() {
+  if (hostPlatform !== 'twitch' || document.body.classList.contains('hs-popout')) return false
+  const c = document.getElementById('hs-mc-container')
+  if (c && c.parentElement !== document.body) {
+    _twitchShellGone = false // in its column: nothing to heal
+    return false
+  }
+  if (!c) {
+    // the column took the panel down: the node still holds the tabs, the rows and every watcher
+    if (typeof _hsMcContainerNode === 'undefined' || !_hsMcContainerNode || _hsMcContainerNode.isConnected) return false
+    _twitchShellGone = !document.querySelector(`.chat-shell, ${CONFIG.SELECTORS.TWITCH_CHAT_SHELL}`)
+    softTwitchNav(null)
+    return true
+  }
+  // on <body>. The nav's own hop and the off-screen fallback put it there on purpose; a column that came
+  // back after it left is where it belongs
+  const b = document.body.classList
+  if (b.contains('hs-mc-navigating')) return false
+  const shell = document.querySelector(`.chat-shell, ${CONFIG.SELECTORS.TWITCH_CHAT_SHELL}`)
+  if (!shell) {
+    if (!_twitchShellGone && document.querySelector('.channel-root')) {
+      _twitchShellGone = true
+      updateTwitchNoChannelClass() // the overlay, not the page's flow
+    }
+    return false
+  }
+  const wasGone = _twitchShellGone
+  _twitchShellGone = false
+  if (!wasGone && b.contains('hs-twitch-no-channel')) return false
+  if (shell.contains(c)) return false
+  softTwitchNav(null)
+  return true
+}
+
 let _twitchTopNavObs = null
 // Twitch's top nav (.top-nav) is 50px tall and lives in a sibling DOM tree
 // that paints above HS's chat container — even though HS has z-index 9999,

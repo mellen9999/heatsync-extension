@@ -120,7 +120,9 @@ export function emoteOnScreen(p: any, only: string[] | null = null): Promise<str
 async function openPicker(p: any) {
   await focusInput(p)
   await mustPress(p, '#hs-mc-emote-btn')
-  await p.waitForSelector('#hs-mc-emote-picker.visible', { timeout: 10_000 })
+  // polled on a timer, not on frames, and 30s: a starved runner's kick page timed waitForSelector out at 10s
+  // with the picker already visible (nightly 12-28; under 800ms on a desk)
+  await p.waitForFunction(() => !!document.querySelector('#hs-mc-emote-picker.visible'), null, { timeout: 30_000, polling: 200 })
 }
 async function closePicker(p: any) {
   await press(p, '#hs-mc-emote-btn')
@@ -144,7 +146,8 @@ async function channelEmote(p: any, env: any, ch: string): Promise<string | null
   // none drawn yet: any of the set will do, with no picker opened outside a step (a starved kick page
   // threw there and took the whole scenario down)
   if (drawn || set.length) return drawn || set[0]
-  await openPicker(p)
+  // a picker that will not open is this step's finding (no emote), not a crash that loses the rest
+  if (!(await openPicker(p).then(() => true, () => false))) return null
   await sleep(SETTLE_MS)
   const listed = await p.$$eval('#hs-mc-emote-picker img.hs-mc-picker-emote', (e: HTMLImageElement[]) => {
     const ok = e.find((x) => /^[A-Za-z0-9_]{4,20}$/.test(x.dataset.name || '') && ['7tv', 'bttv', 'ffz'].includes(x.dataset.source || ''))

@@ -75,7 +75,9 @@ describe('the panel pairs the two witnesses', () => {
       't',
       'modLenWords',
       'emitted',
-      `class K {
+      `let tick = 0
+       const visualNowOrd = () => ++tick
+       class K {
          constructor() {
            this.channels = new Map([['zq7', { getAll: () => [] }]])
            this._modPairs = new Map()

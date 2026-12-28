@@ -1446,6 +1446,7 @@ class KickChat extends ChatClient {
       color: '#808080',
       badges: '',
       time: Date.now(),
+      ord: visualNowOrd(), // this browser's clock, so the next tick of the visual one (see the kicks notice)
       id: `kickmod-${channel}-${target || message.targetMsgId || ''}-${noticeType}-${Date.now()}`,
       targetUser: target,
       targetUserId: message.targetUserId || '',
@@ -1675,6 +1676,9 @@ class KickChat extends ChatClient {
           badges: '',
           channel,
           time: Date.now(),
+          // a notice's time is this browser's clock, never a server's: it takes the next tick of the visual clock, so the
+          // row stays where it arrived (a youtube line drawn a moment later takes the tick after it, not one before)
+          ord: visualNowOrd(),
           type: 'usernotice',
           msgId: 'kicks_gifted',
           platform: 'kick',
@@ -1702,6 +1706,7 @@ class KickChat extends ChatClient {
           badges: '',
           channel,
           time: Date.now(),
+          ord: visualNowOrd(), // as the kicks notice above: the next tick of the visual clock
           type: 'usernotice',
           // noticeKind() (main-messages.js) styles kick subs off the server's webhook
           // event names, but the relay hands us the short form — so every kick

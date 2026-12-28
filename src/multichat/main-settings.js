@@ -657,8 +657,8 @@ const _APPLIERS = {
     if ((v || 'always') === 'never') unmountAllHsFillLayers()
     else remountAllHsFillLayers()
   },
-  locale: (v) => {
-    setI18nLocale(v).catch(() => {})
+  locale: () => {
+    reloadI18n().catch(() => {})
   },
   modToolbar: () => {
     if (typeof _modToolbar !== 'undefined' && _modToolbar) rebuildModToolbarButtons()

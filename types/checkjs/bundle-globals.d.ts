@@ -652,7 +652,7 @@ declare const setHsBadgeEntry: typeof import('../../src/multichat/badges.js').se
 declare const setHsColorEntry: typeof import('../../src/multichat/paints.js').setHsColorEntry
 declare const setHsPaintEntry: typeof import('../../src/multichat/paints.js').setHsPaintEntry
 declare const setHsPlusEntry: typeof import('../../src/multichat/paints.js').setHsPlusEntry
-declare const setI18nLocale: typeof import('../../src/lib/browser-api.js').setI18nLocale
+declare const reloadI18n: typeof import('../../src/lib/browser-api.js').reloadI18n
 declare const setLogger: typeof import('../../src/lib/glyph-mask.js').setLogger
 declare const setNameMinRatio: typeof import('../../src/lib/utils.js').setNameMinRatio
 declare const setRegexEngine: typeof import('../../src/multichat/filter-rules.js').setRegexEngine

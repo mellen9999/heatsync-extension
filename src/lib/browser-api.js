@@ -428,12 +428,22 @@ const I18N_LOCALE_NAMES = {
   zh_TW: '繁體中文',
 }
 
-async function setI18nLocale(loc) {
-  await storage.local.set({ [I18N_STORAGE_KEY]: loc || '' })
-  _i18nOverride = null
-  _i18nOverrideLocale = ''
-  _i18nInitPromise = null
-  await initI18n()
+/**
+ * The stored language changed: load its catalog again. It reads and never writes. setSetting has
+ * already stored the choice, and a tab that wrote it back on hearing of a change answered every other
+ * tab's write with its own — two quick picks left the tabs trading the two languages thousands of
+ * times a second until they ran out of memory.
+ */
+let _i18nReloads = Promise.resolve()
+function reloadI18n() {
+  // one at a time, so an older catalog never lands over a newer one
+  _i18nReloads = _i18nReloads.then(async () => {
+    _i18nOverride = null
+    _i18nOverrideLocale = ''
+    _i18nInitPromise = null
+    await initI18n()
+  })
+  return _i18nReloads
 }
 function bidiDir() {
   if (_i18nOverrideLocale) {
@@ -482,7 +492,7 @@ export {
   isContextValid,
   platform,
   runtime,
-  setI18nLocale,
+  reloadI18n,
   storage,
   t,
   tabs,

@@ -48,7 +48,7 @@ const {
   api: namedApi,
   platform,
   runtime,
-  setI18nLocale,
+  reloadI18n,
   storage,
   t,
   tabs,
@@ -81,7 +81,7 @@ describe('browser-api: exports', () => {
     expect(typeof hydrateI18n).toBe('function')
     expect(typeof initI18n).toBe('function')
     expect(typeof getI18nLocale).toBe('function')
-    expect(typeof setI18nLocale).toBe('function')
+    expect(typeof reloadI18n).toBe('function')
     expect(typeof bidiDir).toBe('function')
     expect(typeof isContextValid).toBe('function')
   })

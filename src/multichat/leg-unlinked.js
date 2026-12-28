@@ -18,6 +18,26 @@ const saidUnlinked = new Set() // `${tab}|${platform}` already told
 let unlinkedProbeAt = 0
 let sendProbing = false // a send is waiting on the probe: its repeats (Enter held, a click) are the same submit
 
+/**
+ * The message key for a twitch sign-in need: "log into twitch.tv to chat" for a browser with no twitch login (or one
+ * whose name cannot be read), "sign-in failed, log in again" only when a login exists and twitch turned it down.
+ * Asks the browser (getTwitchLoginAsync never rejects).
+ * @param {string} result the leg's answer ('auth_failed' | 'no_user')
+ * @returns {Promise<string>}
+ */
+const twitchLoginKey = (result) =>
+  getTwitchLoginAsync().then((r) =>
+    result === 'auth_failed' && r.loggedIn ? 'mc_input_auth_failed' : 'mc_notif_login_twitch',
+  )
+
+/** tell the twitch sign-in need through the toast (twitch-auth-required) */
+const emitTwitchLoginNeed = (result) =>
+  twitchLoginKey(result).then((k) => {
+    try {
+      HsNotifs.emit('twitch-auth-required', { text: t(k) })
+    } catch (_) {}
+  })
+
 /** is this leg's answer "not logged in" rather than a refusal of this line */
 function isUnlinkedResult(platform, result) {
   return typeof result === 'string' && !!UNLINKED_RESULTS[platform]?.has(result)
@@ -209,10 +229,14 @@ async function probeUnlinkedLegs(loggedIn, minGapMs = 0) {
 function quietUnlinkedLeg(leg, result, tab, asked = true) {
   if (!isUnlinkedResult(leg, result)) return false
   noteLegUnlinked(leg, tab, (p) => {
-    if (!asked) return
-    try {
-      HsNotifs.emit(`leg-unlinked-${p}`, { tab })
-    } catch (_) {}
+    if (!asked) return // twitch: a login that was refused says so; none says log in (the toast's own default)
+    const say = (textKey) => {
+      try {
+        HsNotifs.emit(`leg-unlinked-${p}`, { tab, textKey })
+      } catch (_) {}
+    }
+    if (p === 'twitch') twitchLoginKey(result).then(say)
+    else say()
   })
   updateSendStrip()
   return true

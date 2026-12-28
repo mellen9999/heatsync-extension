@@ -9221,9 +9221,8 @@ async function sendMessage(retry) {
             updateInputPlaceholder()
           }, 1500)
           markPendingFailed(_synthId, 'auth_failed')
-          try {
-            HsNotifs.emit('twitch-auth-required', { text: t('mc_input_auth_failed') || 'log into twitch.tv to chat' })
-          } catch (_) {}
+          // the same notice as the other failed sends: worded by whether a twitch login exists
+          emitTwitchLoginNeed('auth_failed')
           return
         }
 
@@ -9268,9 +9267,7 @@ async function sendMessage(retry) {
           }
           markPendingFailed(_synthId, reason)
           if (reason === 'auth_failed' || reason === 'no_user') {
-            try {
-              HsNotifs.emit('twitch-auth-required', { text: t('mc_input_auth_failed') || 'log into twitch.tv to chat' })
-            } catch (_) {}
+            emitTwitchLoginNeed(reason)
           }
         }
       })
@@ -9377,9 +9374,7 @@ async function sendMessage(retry) {
         }, 1500)
         markPendingFailed(_synthId, result || 'send_failed')
         if (result === 'auth_failed' || result === 'no_user') {
-          try {
-            HsNotifs.emit('twitch-auth-required', { text: t('mc_input_auth_failed') || 'log into twitch.tv to chat' })
-          } catch (_) {}
+          emitTwitchLoginNeed(result)
         }
       }
     })

@@ -889,16 +889,16 @@ const HsNotifs = (() => {
   // the way in. After it the leg is skipped quietly, so there is no row and no repeat.
   const LEG_LOGIN = {
     kick: { text: 'mc_notif_r_kick_not_logged_in', label: 'mc_notif_open_kick', url: 'https://kick.com/' },
-    twitch: { text: 'mc_input_auth_failed', label: 'mc_notif_open_twitch', url: 'https://www.twitch.tv/' },
+    twitch: { text: 'mc_notif_login_twitch', label: 'mc_notif_open_twitch', url: 'https://www.twitch.tv/' },
   }
   for (const [platform, login] of Object.entries(LEG_LOGIN)) {
     registerType(`leg-unlinked-${platform}`, {
       layer: 'toast-stack',
       dedupeKey: ({ tab }) => `leg-unlinked:${platform}:${tab}`,
-      render: () => {
+      render: ({ data }) => {
         const el = document.createElement('span')
         el.className = 'hs-notif-toast-text hs-notif-toast-warn'
-        el.textContent = t(login.text)
+        el.textContent = t(data.textKey || login.text)
         return el
       },
       actions: {

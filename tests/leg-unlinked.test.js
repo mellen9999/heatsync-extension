@@ -148,3 +148,29 @@ describe('wiring', () => {
     expect(ml('main.js')).toContain('probeUnlinkedLegs(legLoggedIn, 2000)')
   })
 })
+
+// someone who never had a twitch login is told to log in, in the login words; "again" is for a login that existed
+// and was turned down. the toast, the retry notice and the leg notice all say it the same way.
+describe('the twitch sign-in words', () => {
+  const EN = JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', 'en', 'messages.json'), 'utf8'))
+  const key = (result, loggedIn) =>
+    new Function('getTwitchLoginAsync', `${ml('leg-unlinked.js')}; return twitchLoginKey`)(async () => ({ loggedIn }))(
+      result,
+    )
+
+  test('no login on this browser says log in; a login that was refused says log in again', async () => {
+    expect(await key('auth_failed', false)).toBe('mc_notif_login_twitch')
+    expect(await key('no_user', false)).toBe('mc_notif_login_twitch')
+    expect(await key('auth_failed', true)).toBe('mc_input_auth_failed')
+    // a name that cannot be read is no refusal of a login
+    expect(await key('no_user', true)).toBe('mc_notif_login_twitch')
+    expect(EN.mc_notif_login_twitch.message).toBe('log into twitch.tv to chat')
+    expect(EN.mc_input_auth_failed.message).toContain('again')
+  })
+
+  test('every place that tells a twitch sign-in need asks the helper, none says "failed again" on its own', () => {
+    expect(INPUT).not.toMatch(/text: t\('mc_input_auth_failed'\)/)
+    const NOTIFS = ml('notifs.js')
+    expect(NOTIFS).toMatch(/twitch: \{ text: 'mc_notif_login_twitch'/)
+  })
+})

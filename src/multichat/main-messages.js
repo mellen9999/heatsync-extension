@@ -2,6 +2,9 @@
 // one scope with the other main-*.js parts and main.js at bundle time (build.js MAIN_PARTS, in list order).
 // no wrapper here: the IIFE is the bundle's.
 
+// the notices a moderator's act makes (a timeout, a ban, a lifted ban): rows with no sender that name a chat
+const MARKED_MOD_NOTICES = /^(?:timeout|ban|unban)_success$/
+
 // The mark that follows a name: the picked heatsync badge. A plus member wears the sub badge before the name
 // instead (subBadgeHtml; the chat row's is in name-marks-data.js) — one heatsync mark per name.
 function hsNameMarksHtml(since, badgeId) {
@@ -976,11 +979,14 @@ function buildMessageDiv(m, tabId) {
   const ts = showTs && !m.replay ? formatTimeFromTs(m.time) : ''
   // a replay row's stamp is the video's own time, and seeks it (vod-replay.js); never a wall clock
   const tsHtml = m.replay ? (timestampsEnabled ? vodStampHtml(m) : '') : ts ? `<span class="hs-mc-ts">${ts}</span>` : ''
+  // a row with no sender (a sub, a raid, a timeout) still says which chat it came from, as the site's rows do
+  const noticeMark =
+    m.type === 'usernotice' || (m.type === 'notice' && MARKED_MOD_NOTICES.test(m.noticeType || '')) ? platformBadge : ''
   const msgBody =
     (m.type === 'usernotice' || m.type === 'notice') && !m.text
-      ? `${tsHtml}${systemLine}`
+      ? `${tsHtml}${noticeMark}${systemLine}`
       : m.type === 'notice'
-        ? `${tsHtml}<span class="hs-mc-text">${processedText}</span>${m.noticeType === 'msg_rejected' ? hsXButtonHtml('hs-x-inline hs-mc-held-x', t('mc_main_dismiss'), `title="${t('mc_main_dismiss')}"`) : ''}`
+        ? `${tsHtml}${noticeMark}<span class="hs-mc-text">${processedText}</span>${m.noticeType === 'msg_rejected' ? hsXButtonHtml('hs-x-inline hs-mc-held-x', t('mc_main_dismiss'), `title="${t('mc_main_dismiss')}"`) : ''}`
         : isAction
           ? `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan} <span class="hs-mc-text" style="color:${sanitizeColor(m.color || '#fff')}">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`
           : `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan}: <span class="hs-mc-text">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`

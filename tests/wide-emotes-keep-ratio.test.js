@@ -70,10 +70,19 @@ describe('a stale pinned box heals to the picture', () => {
 })
 
 describe('the row picture draws at its true width, and every load re-snaps', () => {
-  test('.hs-mc-emote clears the host page max-width and sets width auto', () => {
+  test('.hs-mc-emote sets its own width cap (never the host page 100%) and width auto', () => {
     const b = body(read('multichat/styles/10-emotes.css'), '.hs-mc-emote')
-    expect(b).toMatch(/max-width\s*:\s*none/)
+    expect(b).toMatch(/max-width\s*:\s*calc\(/)
     expect(b).toMatch(/(?:^|[;\s])width\s*:\s*auto/)
+  })
+  // 7tv's alphabet-named emote is a 96x1 white line (aspect 96:1). At the row's height with width auto it
+  // drew a 3072x32 bar. The picture is fitted inside a box the site's cap wide (3:1, 96 x 32) and never
+  // stretched, so the line draws 96x1 and every 3:1-or-narrower emote is unchanged.
+  test('a picture too wide for the box is fitted inside it, not stretched to the row height', () => {
+    const b = body(read('multichat/styles/10-emotes.css'), '.hs-mc-emote')
+    expect(b).toMatch(/object-fit\s*:\s*contain/)
+    // the cap is the row's emote size x3, scaled by the same --hs-os and --hs-big as the height
+    expect(b).toContain('max-width: calc(var(--hs-emote-size, 32px) * 3 * var(--hs-os, 1) * var(--hs-big, 1));')
   })
   test('the chip snap listener is not once: a swapped src (avif to webp) snaps again', () => {
     const src = readFileSync(join(SRC, 'multichat', 'emotes.js'), 'utf8')

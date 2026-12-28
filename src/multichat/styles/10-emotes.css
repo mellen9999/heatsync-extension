@@ -13,13 +13,13 @@
          every size tier — 1x/2x/3x assets are exact multiples of the
          baseline, so no resampling blur. Default 1 = unchanged. */
       max-height: calc(var(--hs-emote-size, 32px) * var(--hs-os, 1) * var(--hs-big, 1));
-      /* The host page (Twitch/Kick) sets a global img{max-width:100%}. When the
-         wrapper carries a pinned width (wAttr from the box-width cache), that 100%
-         resolves against the pinned width and a WIDE emote gets scaled down to fit
-         it — the reported "chillWide renders squished". Clear it so a wide emote
-         always draws at its true width, exactly like .hs-mc-overlay-emote already
-         does. Harmless for normal emotes (never wider than their clamped height). */
-      max-width: none;
+      /* The width is the picture's own at the row's height, up to the site's 3:1 box (96 x 32): a wider
+         picture is fitted inside the box (object-fit), shrunk, never stretched to the row's height. 7tv's
+         alphabet-named emote is a 96x1 line; at 32px high it drew a 3072x32 bar. An explicit length also
+         beats the host page's global img{max-width:100%}, which resolved against a wrapper's pinned width
+         and squished a wide emote (chillWide). Same --hs-os and --hs-big as the height. */
+      max-width: calc(var(--hs-emote-size, 32px) * 3 * var(--hs-os, 1) * var(--hs-big, 1));
+      object-fit: contain;
       vertical-align: middle;
       margin: 0;
       padding: 2px;

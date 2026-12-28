@@ -20,7 +20,8 @@
  * and the composer are one code path for twitch, kick and youtube, so one platform
  * measures all three; only how rows ARRIVE differs.
  */
-import { rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, rmSync } from 'node:fs'
 import { assertBuilt, launchWithExtension } from './lib/chromium'
 import { ircRow } from './lib/irc-rows'
 import { startMockIrc } from './lib/mock-irc'
@@ -155,7 +156,17 @@ try {
       const notifs = [...document.querySelectorAll('[class*="hs-notif"]')].map((e) => `${e.className.toString().slice(0, 40)}|${(e.textContent || '').trim().slice(0, 40)}`)
       return `scene ${l}: ${frames} frames/s · ${document.visibilityState} · animations ${anims.length} ${JSON.stringify(anims.slice(0, 6))} · notif nodes ${notifs.length} ${JSON.stringify(notifs.slice(0, 6))}`
     }, label)
-  console.log(await scene('start'))
+  // Who else is using the cpu: the runner's load and its five busiest processes, by name only.
+  const busy = () => {
+    try {
+      const load = readFileSync('/proc/loadavg', 'utf8').split(' ').slice(0, 3).join(' ')
+      const top = execFileSync('ps', ['-eo', 'pcpu,comm', '--sort=-pcpu'], { encoding: 'utf8' }).split('\n').slice(1, 6).map((l) => l.trim().replace(/\s+/, ' ')).join(' | ')
+      return `load ${load} · busiest ${top}`
+    } catch {
+      return 'load unreadable'
+    }
+  }
+  console.log(`${await scene('start')} · ${busy()}`)
 
   const rowAt = async (frac: number) =>
     p.evaluate((fr: number) => {
@@ -274,7 +285,7 @@ try {
   // its own (timers, observers, a background tab's rows) lands in every phase below,
   // so each phase is read against this line, not against zero.
   await phase('idle', 30, async () => { await p.waitForTimeout(120) })
-  console.log(await scene('after idle'))
+  console.log(`${await scene('after idle')} · ${busy()}`)
   const pos = await rowAt(0.5)
   const cx = geo.pane.x + geo.pane.w * 0.4
   if (pos?.user) {

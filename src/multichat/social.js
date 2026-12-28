@@ -1764,8 +1764,9 @@ function listenForSocialEvents() {
             if (ytFeeding) {
               if (isYtOnly) {
                 tabEl.dataset.live = !ytUp
-                if (link.channelName && tabEl.textContent !== link.channelName) {
-                  tabEl.textContent = link.channelName
+                const shown = link.channelName ? link.channelName + tabMoreSuffix(ch) : ''
+                if (shown && tabEl.textContent !== shown) {
+                  tabEl.textContent = shown
                 }
               }
             } else if (msg.status === 'ended' || msg.status === 'error' || msg.status === 'not-live') {

@@ -54,8 +54,21 @@ describe('the extra legs of a tab', () => {
       ['kick:c', 2],
       ['twitch:d', 3],
     ])
-    expect(L.tabMoreSuffix(t)).toBe(' +3')
+    expect(L.tabMoreSuffix(t)).toBe('+4') // five channels: four beyond the first
     expect(L.tabMultiPlatforms(t)).toEqual(['twitch', 'kick'])
+  })
+  test('a tab reads name, name+1, name+2 as the terminal app does (same cases as its tablabel tests)', () => {
+    const label = (t) => `nl_kripp${L.tabMoreSuffix(t)}`
+    // one channel
+    expect(label(tab({ twitch: 'nl_kripp' }))).toBe('nl_kripp')
+    expect(label(tab({ twitch: '', youtube: '@kripp' }))).toBe('nl_kripp')
+    // twitch + youtube
+    expect(label(tab({ twitch: 'nl_kripp', youtube: '@kripp' }))).toBe('nl_kripp+1')
+    // twitch + kick + youtube
+    expect(label(tab({ twitch: 'nl_kripp', kick: 'kripp', youtube: '@kripp' }))).toBe('nl_kripp+2')
+    // two twitch + one youtube
+    expect(label(tab({ twitch: 'nl_kripp', youtube: '@kripp', more: [{ twitch: 'other' }] }))).toBe('nl_kripp+2')
+    expect(label(tab({ twitch: 'nl_kripp', more: [{ twitch: 'other' }, { youtube: '@kripp' }] }))).toBe('nl_kripp+2')
   })
   test('an extra that repeats a primary, or is malformed, is not a leg', () => {
     const t = tab({ more: [{ twitch: 'A' }, { twitch: 'bad name' }, { x: 'y' }, null, { twitch: 'b' }] })

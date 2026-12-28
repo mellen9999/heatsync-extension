@@ -129,10 +129,14 @@ function tabLegTitle(ch, m) {
   return `${platform} · ${name || ''}`
 }
 
-/** ` +N` for a tab's title when it has N extra legs; '' for none */
+/**
+ * `+N` right after a tab's name, N = every channel the tab reads beyond its first (primaries and extras alike), no
+ * space: `nl_kripp+1` for a twitch tab with a youtube leg. The terminal app's rule (tablabel.rs plus), so every app
+ * writes a merged tab the same; '' for a tab of one channel.
+ */
 function tabMoreSuffix(ch) {
-  const n = tabExtraLegs(ch).length
-  return n ? ` +${n}` : ''
+  const n = (ch?.twitch ? 1 : 0) + (ch?.kick ? 1 : 0) + (ch?.youtube ? 1 : 0) + tabExtraLegs(ch).length - 1
+  return n > 0 ? `+${n}` : ''
 }
 
 /**

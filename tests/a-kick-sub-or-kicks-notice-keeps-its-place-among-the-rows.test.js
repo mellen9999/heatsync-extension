@@ -5,9 +5,12 @@
  * stream's kick notices came out under the youtube lines that followed them). The notices now take the next tick of the
  * visual clock themselves, as the youtube pacer does.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { _resetVisualNow, liveOrd, ordOf, visualNowOrd } from '../src/lib/utils.js'
+
+// the visual clock is module state shared by every file in the run: leave it cold, as it was found
+afterEach(() => _resetVisualNow())
 
 const IRC = readFileSync(new URL('../src/multichat/irc.js', import.meta.url), 'utf8')
 

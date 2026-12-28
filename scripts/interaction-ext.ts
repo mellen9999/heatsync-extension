@@ -32,6 +32,8 @@ assertBuilt()
 const CPU = Number(process.argv[2] || 1)
 const STARTED = Date.now()
 const BUDGET_MS = Number(process.env.TRACE_BUDGET_MS || 220_000)
+// what the stop warning adds (runner load, busiest processes, storage writes); set once the page is up
+let stopFacts: () => Promise<string> = async () => ''
 const CHANNELS = ['probechan', 'probetwo', 'probethree']
 const ROWS = 400
 
@@ -169,7 +171,37 @@ try {
       return 'load unreadable'
     }
   }
-  console.log(`${await scene('start')} · ${busy()}`)
+  // Storage writes per second the extension makes, counted in its service worker for one second. A tab
+  // pair that writes one key back and forth (hs_ui_locale, 12-28) shows here as thousands a second.
+  const storageRate = async () => {
+    try {
+      return await sw.evaluate(
+        () =>
+          new Promise<string>((done) => {
+            const keys: Record<string, number> = {}
+            let n = 0
+            const on = (ch: Record<string, unknown>) => {
+              for (const k of Object.keys(ch)) {
+                n++
+                keys[k] = (keys[k] || 0) + 1
+              }
+            }
+            // @ts-ignore — extension service worker
+            chrome.storage.onChanged.addListener(on)
+            setTimeout(() => {
+              // @ts-ignore
+              chrome.storage.onChanged.removeListener(on)
+              const top = Object.entries(keys).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => `${k} ${v}`).join(', ')
+              done(`${n} storage writes/s${top ? ` (${top})` : ''}`)
+            }, 1000)
+          }),
+      )
+    } catch {
+      return 'storage writes unreadable'
+    }
+  }
+  stopFacts = async () => ` · ${busy()} · ${await storageRate()}`
+  console.log(`${await scene('start')} · ${busy()} · ${await storageRate()}`)
 
   const rowAt = async (frac: number) =>
     p.evaluate((fr: number) => {
@@ -289,7 +321,7 @@ try {
   // its own (timers, observers, a background tab's rows) lands in every phase below,
   // so each phase is read against this line, not against zero.
   await phase('idle', 30, async () => { await p.waitForTimeout(120) })
-  console.log(`${await scene('after idle')} · ${busy()}`)
+  console.log(`${await scene('after idle')} · ${busy()} · ${await storageRate()}`)
   const pos = await rowAt(0.5)
   const cx = geo.pane.x + geo.pane.w * 0.4
   if (pos?.user) {
@@ -332,7 +364,7 @@ try {
 } catch (e) {
   // slow but moving: a warning on the job, exit 0. A page that cannot be driven throws something else.
   if (!(e instanceof TraceSlow)) throw e
-  console.log(`::warning title=interaction trace slow::${e.message}`)
+  console.log(`::warning title=interaction trace slow::${e.message}${await stopFacts().catch(() => '')}`)
 } finally {
   await ctx.close().catch(() => {})
   irc.stop()

@@ -375,7 +375,11 @@ function youtubeSendErrorMessage(err) {
       return t('mc_yt_send_quota_exhausted')
     case 'yt_rate_limited':
       return t('mc_yt_send_rate_limited')
+    // the tab path's own sign-in need, and heatsync's answer to a youtube send with no session
+    // ({ok:false, error:'auth_required', reqId}): both say what to do, a bare code never reaches the toast
     case 'chat_disabled':
+    case 'auth_required':
+    case 'yt_auth_required':
       return t('mc_yt_send_login')
     case 'no_input':
       return t('mc_yt_send_loading')

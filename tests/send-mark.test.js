@@ -107,6 +107,12 @@ describe('which mark', () => {
     expect(api.sendFailWhy('chat_disabled')).toBe(t('mc_notif_r_chat_disabled'))
   })
 
+  test('a youtube send answered with no session says to sign in on its own row, and a bare auth_required stays plain', () => {
+    expect(api.sendFailWhy('yt_auth_required')).toBe('log into youtube to send')
+    // the same code from any other leg is not a youtube sign-in
+    expect(api.sendFailWhy('auth_required')).not.toBe('log into youtube to send')
+  })
+
   test('the row for a refused youtube send names the reason and keeps what you typed', () => {
     api.injectSendMark(entry({ platforms: ['yt'] }), 'yt_not_linked')
     expect(heard[0].text).toBe('✗ link youtube at heatsync.org to send here without its tab: "hello there"')

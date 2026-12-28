@@ -177,6 +177,14 @@ test('youtubeSendErrorMessage says why heatsync could not post for a stream with
   expect(youtubeSendErrorMessage('chat_disabled')).toBe('log into youtube to send')
 })
 
+test('a youtube send heatsync answers with no session says to sign in, read from either spelling', () => {
+  // site: chat:send_youtube_result { ok:false, error:'auth_required', reqId }; the http route's error_code reads as yt_<code>
+  expect(youtubeSendErrorMessage('auth_required')).toBe('log into youtube to send')
+  expect(youtubeSendErrorMessage('yt_auth_required')).toBe('log into youtube to send')
+  // other platforms' words are not touched: an unknown code is still the plain failure
+  expect(youtubeSendErrorMessage('auth_requiredx')).not.toBe('log into youtube to send')
+})
+
 test('youtubeSendErrorMessage falls back for unknown/undefined codes', () => {
   expect(youtubeSendErrorMessage('send_failed')).toBe('youtube send failed')
   expect(youtubeSendErrorMessage(undefined)).toBe('youtube send failed')

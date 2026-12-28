@@ -34,6 +34,8 @@ function sendFailWhy(reason, platforms) {
     yt_chat_disabled: 'mc_yt_send_chat_off',
     yt_quota_exhausted: 'mc_yt_send_quota_exhausted',
     yt_rate_limited: 'mc_yt_send_rate_limited',
+    // a youtube send heatsync answered with no session: the one platform this code is read for
+    yt_auth_required: 'mc_yt_send_login',
     no_input: 'mc_notif_r_no_input',
     chat_disabled: 'mc_notif_r_chat_disabled',
     send_disabled: 'mc_notif_r_send_disabled',

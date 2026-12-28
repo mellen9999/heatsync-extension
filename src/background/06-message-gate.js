@@ -77,6 +77,7 @@ const YT_API_REASONS = new Set([
   'chat_disabled',
   'quota_exhausted',
   'rate_limited',
+  'auth_required',
 ])
 
 // With no youtube tab on the stream, a send goes through heatsync's own route when the account has linked youtube

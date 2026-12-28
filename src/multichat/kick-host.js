@@ -530,6 +530,33 @@ function letGoOfKickPlayerGuard() {
   if (had) applyPlatformPositionOverrides()
 }
 
+// Kick can drop the column that holds the chatroom, and our panel beside it, and put it back as the same
+// node or a new one. The 500ms watcher then built a second panel on <body> with no layout rules (its
+// heatsync button above the window), beside the first that came back. The panel is kept, never rebuilt: its
+// node still holds the tabs, the rows and every watcher. It goes to <body> and the nav's own wait puts it
+// beside the chatroom the moment one is on screen. true = handled, the watcher has nothing to do.
+function healKickPanel() {
+  if (!isKick || document.body.classList.contains('hs-popout')) return false
+  const c = document.getElementById('hs-mc-container')
+  if (c && c.parentElement !== document.body) return false
+  if (!c) {
+    if (typeof _hsMcContainerNode === 'undefined' || !_hsMcContainerNode || _hsMcContainerNode.isConnected) return false
+    const container = _hsMcContainerNode
+    document.body.appendChild(container)
+    softKickNav(null)
+    return true
+  }
+  // on <body>: the nav's own hop and a page with no chatroom put it there on purpose; a chatroom on
+  // screen after it left is where it belongs
+  if (document.body.classList.contains('hs-mc-navigating')) return false
+  if (!kickChatroom()) {
+    if (!document.body.classList.contains('hs-kick-no-channel')) updateKickNoChannelClass() // the overlay
+    return false
+  }
+  softKickNav(null)
+  return true
+}
+
 function softKickNav(prevLiveCh) {
   try {
     letGoOfKickPlayerGuard()

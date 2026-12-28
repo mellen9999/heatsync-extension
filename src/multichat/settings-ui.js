@@ -639,16 +639,19 @@ function _renderSearchResults() {
   // action rows (export/import/defaults) — searchable buttons
   var actions = _SET_ACTION_ROWS.filter((a) => _rowMatches(a.hay, tokens))
   total += _SET_ACTION_ROWS.length
-  if (actions.length) {
-    count += actions.length
+  var backup = actions.filter((a) => a !== _SET_ACTION_ROWS[2])
+  count += actions.length
+  if (backup.length) {
     html +=
       '<div class="hs-mc-settings-group">' +
       '<div class="hs-mc-set-search-hdr" data-set-jump="system|backup / restore">' +
       escapeHtml(t('mc_set_system_backup')) +
       '</div>' +
-      actions.map((a) => a.html).join('') +
+      backup.map((a) => a.html).join('') +
       '</div>'
   }
+  // the reset keeps its place above everything in the results too
+  if (actions.includes(_SET_ACTION_ROWS[2])) html = _renderResetAllGroup() + html
   var helpActions = _setHelpActionRows()
   var helpHits = helpActions.filter((a) => _rowMatches(a.hay, tokens))
   total += helpActions.length
@@ -1014,11 +1017,13 @@ function _renderBackupGroup() {
     '</div>' +
     _SET_ACTION_ROWS[0].html +
     _SET_ACTION_ROWS[1].html +
-    '</div>' +
-    '<div class="hs-mc-settings-group">' +
-    _SET_ACTION_ROWS[2].html +
     '</div>'
   )
+}
+
+// reset everything: the first thing on the system page, above its first section
+function _renderResetAllGroup() {
+  return '<div class="hs-mc-settings-group">' + _SET_ACTION_ROWS[2].html + '</div>'
 }
 
 // The filter rules editor (rows, add/edit form, live count) is filter-rules-ui.js.
@@ -1079,6 +1084,7 @@ function _renderCategoryPaneInner(cat) {
   }
   if (cat === 'system') {
     return (
+      _renderResetAllGroup() +
       _regSections(cat, ['tabs', 'language', 'privacy']) +
       _renderMutedGroup() +
       _renderBlockedGroup() +

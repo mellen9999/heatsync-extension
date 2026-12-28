@@ -5762,6 +5762,17 @@
       }
     }
   },
+  "mc_ircx_timed_out_dur": {
+    "message": "$TARGET$ di-timeout selama $DUR$",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_ircx_banned": {
     "message": "$TARGET$ di-ban",
     "placeholders": {

@@ -236,7 +236,7 @@ function bgIrcParseLine(raw, channelHint) {
       const duration = tags['ban-duration']
       const text = target
         ? duration
-          ? `${target} timed out for ${duration}s`
+          ? bgT('mc_ircx_timed_out_dur', [target, bgLenWords(duration)])
           : `${target} was permanently banned`
         : 'chat cleared'
       const ch = channelHint || clearchat[1].toLowerCase()
@@ -1440,7 +1440,7 @@ function bgIrcRecordToExt(rec, channelHint) {
     const durationKnown = duration != null
     const text = target
       ? duration
-        ? `${target} timed out for ${duration}s`
+        ? bgT('mc_ircx_timed_out_dur', [target, bgLenWords(duration)])
         : durationKnown
           ? `${target} was permanently banned`
           : `${target} was removed from chat`

@@ -370,7 +370,7 @@ function parseIrcLine(raw, channel) {
       const duration = tags['ban-duration']
       const text = target
         ? duration
-          ? `${target} timed out for ${duration}s`
+          ? t('mc_ircx_timed_out_dur', [target, modLenWords(Number(duration))])
           : `${target} was permanently banned`
         : t('mc_irc_chat_cleared')
       const ch = channel || flatStr(clearchat[1].toLowerCase())
@@ -1468,8 +1468,8 @@ class KickChat extends ChatClient {
     if (action === 'unban') return t('mc_ircx_unbanned', [target])
     if (action === 'timeout') {
       return moderator
-        ? t('mc_ircx_timed_out_by', [target, `${sec || 1}s`, moderator])
-        : t('mc_ircx_timed_out', [target, String(sec || 1)])
+        ? t('mc_ircx_timed_out_by', [target, modLenWords(sec || 1), moderator])
+        : t('mc_ircx_timed_out_dur', [target, modLenWords(sec || 1)])
     }
     return moderator ? t('mc_ircx_banned_by', [target, moderator]) : t('mc_ircx_banned', [target])
   }

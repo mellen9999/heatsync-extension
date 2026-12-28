@@ -97,14 +97,14 @@ describe('the panel pairs the two witnesses', () => {
     const r = rig()
     r.k.ingestModeration(tap)
     r.k.ingestModeration(srv)
-    expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out:troll|598', 'by:mc_ircx_timed_out_by:troll|600s|modguy'])
+    expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out_dur:troll|598', 'by:mc_ircx_timed_out_by:troll|600|modguy'])
     expect(r.emitted[0][1]).toBe(r.emitted[1][1]) // the very line on screen
   })
   test("the server's frame first: it draws the line with the moderator, kick's socket then adds nothing", () => {
     const r = rig()
     r.k.ingestModeration(srv)
     r.k.ingestModeration(tap)
-    expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out_by:troll|600s|modguy'])
+    expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out_by:troll|600|modguy'])
   })
   test("the server's frame alone (kick's socket never told it) still draws the line", () => {
     const r = rig()
@@ -115,7 +115,7 @@ describe('the panel pairs the two witnesses', () => {
     const r = rig()
     r.k.ingestModeration(tap)
     r.k.ingestModeration({ ...srv, moderator: '' })
-    expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out:troll|598'])
+    expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out_dur:troll|598'])
   })
   test('a second timeout of the same person from the same source is a second action, drawn', () => {
     const r = rig()

@@ -20,10 +20,13 @@ import { CircularBuffer, parseIrcLine, parseTags } from '../src/multichat/irc.js
 beforeEach(() => {
   globalThis.sanitizeColor = (c) => c || '#fff'
   globalThis.t = (key, subs) => (Array.isArray(subs) ? `${key}:${subs.join(',')}` : key)
+  // the mod-log part's worded length (10m), a bundle global the parser reads
+  globalThis.modLenWords = (s) => (s % 60 === 0 ? `${s / 60}m` : `${s}s`)
 })
 afterEach(() => {
   globalThis.sanitizeColor = undefined
   globalThis.t = undefined
+  globalThis.modLenWords = undefined
 })
 
 // ── parseTags ─────────────────────────────────────────────────────────────
@@ -459,7 +462,7 @@ test('parseIrcLine: CLEARCHAT with ban-duration → timeout notice', () => {
   const raw = '@ban-duration=600;target-user-id=42;tmi-sent-ts=1700000000000 :tmi.twitch.tv CLEARCHAT #chan :baduser'
   const msg = parseIrcLine(raw, 'chan')
   expect(msg.noticeType).toBe('timeout_success')
-  expect(msg.text).toBe('baduser timed out for 600s')
+  expect(msg.text).toBe('mc_ircx_timed_out_dur:baduser,10m')
   expect(msg.targetUser).toBe('baduser')
   expect(msg.targetUserId).toBe('42')
   expect(msg.banDuration).toBe(600)

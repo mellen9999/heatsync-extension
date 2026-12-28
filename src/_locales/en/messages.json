@@ -5791,6 +5791,18 @@
       }
     }
   },
+  "mc_ircx_timed_out_dur": {
+    "message": "$TARGET$ timed out for $DUR$",
+    "description": "a mod-action row, the site's words: the length is already worded (10m, 2h)",
+    "placeholders": {
+      "target": {
+        "content": "$1"
+      },
+      "dur": {
+        "content": "$2"
+      }
+    }
+  },
   "mc_ircx_banned": {
     "message": "$TARGET$ was banned",
     "placeholders": {
@@ -5825,7 +5837,7 @@
     }
   },
   "mc_ircx_gift_kicks": {
-    "message": "$USER$ gifted $AMOUNT$ KICKs!",
+    "message": "$USER$ gifted $AMOUNT$ kicks!",
     "placeholders": {
       "user": {
         "content": "$1"
@@ -5836,7 +5848,7 @@
     }
   },
   "mc_ircx_gift_kicks_named": {
-    "message": "$USER$ gifted $AMOUNT$ KICKs ($GIFT$)!",
+    "message": "$USER$ gifted $AMOUNT$ kicks ($GIFT$)!",
     "placeholders": {
       "user": {
         "content": "$1"

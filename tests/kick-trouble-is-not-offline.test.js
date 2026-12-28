@@ -105,7 +105,7 @@ describe('updateLiveStatus keeps what it does not know', () => {
       const state = { liveChannelSet: new Set(before), applied: 0 }
       const fn = new Function(
         'ctx',
-        `const { config, getCurrentChannel, hostPlatform, _swLiveSet, liveSetHas, liveKey, tabExtraLegs, tabBarElement, fetchLiveStatusBatched, applyLiveDotsFromCache, getLiveChannel, syncLiveTab, _dropTabCache, currentTab, renderMessages } = ctx
+        `const { config, getCurrentChannel, hostPlatform, _swLiveSet, liveSetHas, liveKey, tabExtraLegs, tabBarElement, fetchLiveStatusBatched, applyLiveDotsFromCache, getLiveChannel, syncLiveTab, _dropTabCache, currentTab, renderMessages, keepTabRows, tellTabRows } = ctx
          let liveChannelSet = ctx.state.liveChannelSet, _liveStatusInFlight = false, _lastLiveStatusPoll = 0, liveChannel = null
          ${upd}
          return async () => { await updateLiveStatus(); return liveChannelSet }`,
@@ -127,6 +127,8 @@ describe('updateLiveStatus keeps what it does not know', () => {
         _dropTabCache() {},
         currentTab: 'a',
         renderMessages() {},
+        keepTabRows() {},
+        tellTabRows() {},
       })()
     }
     const kept = await run({ live: ['tw1'] }, ['twitch:old', 'kick:kk1'])
@@ -143,7 +145,7 @@ describe('updateLiveStatus keeps what it does not know', () => {
       const state = { liveChannelSet: new Set(before), applied: 0 }
       const fn = new Function(
         'ctx',
-        `const { config, getCurrentChannel, hostPlatform, _swLiveSet, liveSetHas, liveKey, tabExtraLegs, tabBarElement, fetchLiveStatusBatched, applyLiveDotsFromCache, getLiveChannel, syncLiveTab, _dropTabCache, currentTab, renderMessages } = ctx
+        `const { config, getCurrentChannel, hostPlatform, _swLiveSet, liveSetHas, liveKey, tabExtraLegs, tabBarElement, fetchLiveStatusBatched, applyLiveDotsFromCache, getLiveChannel, syncLiveTab, _dropTabCache, currentTab, renderMessages, keepTabRows, tellTabRows } = ctx
          let liveChannelSet = ctx.state.liveChannelSet, _liveStatusInFlight = false, _lastLiveStatusPoll = 0, liveChannel = null
          ${upd}
          return async () => { await updateLiveStatus(); return liveChannelSet }`,
@@ -170,6 +172,8 @@ describe('updateLiveStatus keeps what it does not know', () => {
         _dropTabCache() {},
         currentTab: 'a',
         renderMessages() {},
+        keepTabRows() {},
+        tellTabRows() {},
       })()
     }
     // x_q and fo_one were live and kick's ad_x was not: twitch could not be asked, kick answered it is live

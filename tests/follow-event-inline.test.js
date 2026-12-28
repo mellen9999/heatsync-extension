@@ -12,18 +12,21 @@ const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main.j
 const at = SRC.indexOf("withGoLivePairing('follow_stream_event'")
 const handler = SRC.slice(at, SRC.indexOf('// Handle color map from server', at))
 
+// the one place a stream row lands in the chat on screen (a followed channel's, and a channel open as another tab's)
+const helperAt = SRC.indexOf('const showInReadingChat = ')
+const helper = SRC.slice(helperAt, SRC.indexOf('// Handle stream events (game switch', helperAt))
+
 describe('follow stream events render inline', () => {
-  test('renders on the active tab without requiring it to be the streamer', () => {
-    const tail = handler.slice(handler.indexOf('const activeTab = currentTab'))
-    expect(tail).toContain('if (!appendMessage(evt, activeTab)) renderMessages(activeTab)')
-    expect(tail).not.toContain('tw === channel')
-    expect(tail).not.toContain('isLiveChannelMessage({ channel })) {')
+  test('the follow handler hands its row to the chat on screen, which renders on the active tab without requiring it to be the streamer', () => {
+    expect(handler).toContain('showInReadingChat(evt)')
+    expect(helper).toContain('if (!appendMessage(evt, currentTab)) renderMessages(currentTab)')
+    expect(helper).not.toContain('tw === channel')
+    expect(helper).not.toContain('isLiveChannelMessage({ channel })) {')
   })
 
   test('a channel tab keeps the row in its own buffer so a repaint does not drop it', () => {
-    const tail = handler.slice(handler.indexOf('const activeTab = currentTab'))
-    expect(tail).toContain('buf.push(evt)')
-    expect(tail).toContain("m.type === 'stream-event' && m.text === evt.text")
+    expect(helper).toContain('buf.push(evt)')
+    expect(helper).toContain("m.type === 'stream-event' && m.text === evt.text")
   })
 })
 

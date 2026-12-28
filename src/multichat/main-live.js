@@ -910,10 +910,10 @@ async function fetchLiveStatusBatched(twitchNames, kickNames) {
   ])
   if (un.length) out.unknownKeys = un
   // the game each live channel plays (tab-rows.js reads the changes between two answers as rows)
-  const merged = (key) =>
-    Object.assign({}, ...answers.map((a) => (a?.[key] && typeof a[key] === 'object' ? a[key] : {})))
-  out.games = merged('games')
-  out.kickGames = merged('kickGames')
+  for (const key of ['games', 'kickGames']) {
+    const g = Object.assign({}, ...answers.map((a) => (a?.[key] && typeof a[key] === 'object' ? a[key] : {})))
+    if (Object.keys(g).length) out[key] = g
+  }
   return out
 }
 
@@ -956,11 +956,9 @@ async function updateLiveStatus() {
   // Every open tab's name is asked, followed or not: the answer also names each channel's game, and the went-live /
   // switched-to / went-offline rows are read from it (tab-rows.js) — a room's own frame can miss a change.
   const twitchNames = twitchAll
-  const openKeys = new Set([
-    ...twitchAll.map((c) => tabRows.keyOf('twitch', c)),
-    ...kickAll.map((c) => tabRows.keyOf('kick', c)),
-  ])
-  tabRows.keep((k) => openKeys.has(k))
+  keepTabRows(
+    new Set([...twitchAll.map((c) => `twitch/${c.toLowerCase()}`), ...kickAll.map((c) => `kick/${c.toLowerCase()}`)]),
+  )
 
   _liveStatusInFlight = true
   _lastLiveStatusPoll = Date.now()
@@ -990,10 +988,8 @@ async function updateLiveStatus() {
     liveChannelSet = liveSet
     applyLiveDotsFromCache()
     // a platform whose list did not come back is no answer: its rows wait for the next one
-    const unknownNames = (plat) =>
-      (data?.unknownKeys || []).filter((k) => k.startsWith(`${plat}:`)).map((k) => k.slice(plat.length + 1))
-    if (!twitchUnknown) tellTabRows('twitch', twitchNames, data.live, data.games, unknownNames('twitch'))
-    if (!kickUnknown) tellTabRows('kick', kickAll, data.kickLive, data.kickGames, unknownNames('kick'))
+    if (!twitchUnknown) tellTabRows('twitch', twitchNames, data.live, data.games, data.unknownKeys)
+    if (!kickUnknown) tellTabRows('kick', kickAll, data.kickLive, data.kickGames, data.unknownKeys)
 
     // Update live tab's own red dot based on selected channel. On a YT
     // host page the "selected channel" is a videoId (e.g. jfKfPfyJRdk),

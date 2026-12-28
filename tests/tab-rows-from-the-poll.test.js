@@ -26,7 +26,7 @@ function page() {
       else if (msg.eventType === 'stream:offline') { sessionWentLiveSeen.delete(ch); rows.push(ch + ' went offline') }
     }
     const frame = keepPolledStreamEvent(handler)
-    return { rows, frame, tellTabRows, tabRows }
+    return { rows, frame, tellTabRows, keepTabRows }
   `)()
 }
 const live = (p, names, games, extra = []) => p.tellTabRows('twitch', ['lirik', 'x_q', ...extra], names, games, [])
@@ -103,7 +103,7 @@ describe('the poll makes the rows', () => {
     live(p, ['lirik'], { lirik: 'Chess' })
     live(p, ['lirik'], {})
     expect(p.rows).toEqual([])
-    for (let i = 0; i < 4; i++) p.tellTabRows('twitch', ['lirik'], [], {}, ['lirik'])
+    for (let i = 0; i < 4; i++) p.tellTabRows('twitch', ['lirik'], [], {}, ['twitch:lirik'])
     live(p, ['lirik'], { lirik: 'Chess' })
     expect(p.rows).toEqual([])
   })
@@ -111,7 +111,7 @@ describe('the poll makes the rows', () => {
   test('a closed tab leaves the book: coming back is a new baseline', () => {
     const p = page()
     live(p, ['lirik'], { lirik: 'Chess' })
-    p.tabRows.keep(() => false)
+    p.keepTabRows(new Set())
     live(p, ['lirik'], { lirik: 'Go' })
     expect(p.rows).toEqual([])
   })

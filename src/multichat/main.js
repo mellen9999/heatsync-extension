@@ -1327,23 +1327,17 @@ async function init() {
     return !!tabCh && (tabCh.twitch?.toLowerCase() === channel || tabCh.kick?.toLowerCase() === channel)
   }
 
-  // A went-live / switched-to / went-offline row of a channel open as another tab is for whichever chat you are
-  // reading, as a followed channel's row is (the follow listener below) and as the desktop app and the terminal
-  // draw it: it also lands in the chat on screen, or the news is only there when you look at that channel's tab.
+  // A went-live / switched-to / went-offline row is for whichever chat you are reading (a followed channel's, and a
+  // channel open as another tab's): it lands in the chat on screen too, or the next repaint drops it.
   const showInReadingChat = (evt) => {
-    const activeTab = currentTab
-    const tabCh = activeTab === 'live' ? null : getChannelById(activeTab)
+    const tabCh = currentTab === 'live' ? null : getChannelById(currentTab)
     const live = getLiveChannel()
-    const bufs =
-      activeTab === 'live'
-        ? [irc?.channels?.get(live), kickChat?.channels?.get(live)]
-        : [irc?.channels?.get(tabCh?.twitch?.toLowerCase()), kickChat?.channels?.get(tabCh?.kick?.toLowerCase())]
-    for (const buf of bufs) {
-      if (buf && !buf.getAll().some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+    const [tw, ki] = tabCh ? [tabCh.twitch, tabCh.kick] : [live, live]
+    for (const buf of [irc?.channels?.get(tw?.toLowerCase()), kickChat?.channels?.get(ki?.toLowerCase())]) {
+      if (buf && !buf.getAll().some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive))
         buf.push(evt)
-      }
     }
-    if (!appendMessage(evt, activeTab)) renderMessages(activeTab)
+    if (!appendMessage(evt, currentTab)) renderMessages(currentTab)
   }
 
   // Handle stream events (game switch, online/offline) from HeatSync WS
@@ -1836,25 +1830,8 @@ async function init() {
           litStreamTab(tabBarElement?.querySelector('[data-tab="live"]'))
         }
 
-        // A followed streamer going live / switching game is for whichever chat
-        // you're reading, not just the streamer's own tab (you have none open —
-        // that's why it's a follow event). The live tab already holds it via
-        // liveBuffer; a channel tab needs it in its own buffer or the next
-        // repaint drops the row.
-        const activeTab = currentTab
-        if (activeTab !== 'live') {
-          const tabCh = getChannelById(activeTab)
-          const tabBufs = [
-            irc?.channels?.get(tabCh?.twitch?.toLowerCase()),
-            kickChat?.channels?.get(tabCh?.kick?.toLowerCase()),
-          ]
-          for (const buf of tabBufs) {
-            if (!buf || buf === liveBuffer) continue
-            if (!buf.getAll().some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive))
-              buf.push(evt)
-          }
-        }
-        if (!appendMessage(evt, activeTab)) renderMessages(activeTab)
+        // for whichever chat you're reading, not just the streamer's own tab (you have none open)
+        showInReadingChat(evt)
       }),
     )
   }

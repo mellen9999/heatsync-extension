@@ -604,6 +604,7 @@ declare const recentBlockToggleState: typeof import('../../src/lib/block-toggle.
 declare const recordAnimationPhase: typeof import('../../src/lib/animation-phase.js').recordAnimationPhase
 declare const refOf: typeof import('../../src/lib/emote-refs.js').refOf
 declare const refoldSimulcastRows: typeof import('../../src/multichat/merged-tab.js').refoldSimulcastRows
+declare const refreshHsPaintMotion: typeof import('../../src/multichat/paints.js').refreshHsPaintMotion
 declare const regateInPhase: typeof import('../../src/lib/animation-phase.js').regateInPhase
 declare const registerRemoteEmoteRef: typeof import('../../src/lib/emote-refs.js').registerRemoteEmoteRef
 declare const reinjectHsPaintSheet: typeof import('../../src/multichat/paints.js').reinjectHsPaintSheet

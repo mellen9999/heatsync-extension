@@ -144,6 +144,8 @@ function markAllHsCosmeticsStale() {
 const hsPaintInjectedHashes = new Set()
 /** hash -> its <style> node, so a rule can be dropped without touching others. */
 const hsPaintRuleNodes = new Map()
+/** hash -> the spec its rule was compiled from, so the rule can be drawn again when paint motion is switched. */
+const hsPaintRuleSpecs = new Map()
 /** `hsp-<hash>` class -> how its composited `fill` mounts (see the runtime
  * section below), so the mask sweep knows which painted names are worth
  * building letterforms for. Cleared per-hash alongside hsPaintRuleNodes —
@@ -419,6 +421,28 @@ function ensureHsPaintSheet() {
   return hsPaintSheetEl
 }
 
+/** One paint's rule. `still` (animatePaints = never) is the site's own still compile
+ * (showNamePaints 'static'): no effect runs, the scene sits at its rest. Pausing the
+ * moving rule instead stopped a swing on its first keyframe, a tilted name. */
+function compileHsPaintRule(spec, hash, still) {
+  return compilePaintCss(spec, `.hsp-${hash}`, { hash, static: still })
+}
+
+/** The motion switch moved: draw every rule already on the page in the mode now in force.
+ * A rule already in that mode is not touched. */
+function refreshHsPaintMotion() {
+  const still = hsPaintAnimOff()
+  for (const [hash, node] of hsPaintRuleNodes) {
+    if ((node.dataset.hsStill === '1') === still) continue
+    const spec = hsPaintRuleSpecs.get(hash)
+    const css = spec && compileHsPaintRule(spec, hash, still)
+    if (!css) continue
+    node.textContent = css
+    if (still) node.dataset.hsStill = '1'
+    else delete node.dataset.hsStill
+  }
+}
+
 /**
  * Compile + append the CSS for `hash` if not already present. Idempotent.
  *
@@ -437,13 +461,16 @@ function ensureHsPaintSheet() {
 function ensureHsPaintRule(spec, hash) {
   if (hsPaintInjectedHashes.has(hash)) return
   ensureHsPaintSheet()
-  const css = compilePaintCss(spec, `.hsp-${hash}`, { hash })
+  const still = hsPaintAnimOff()
+  const css = compileHsPaintRule(spec, hash, still)
   if (!css) return
   const node = document.createElement('style')
   node.dataset.hsPaint = hash
+  if (still) node.dataset.hsStill = '1'
   node.textContent = css
   document.head.appendChild(typeof cleanup !== 'undefined' && cleanup.trackNode ? cleanup.trackNode(node) : node)
   hsPaintRuleNodes.set(hash, node)
+  hsPaintRuleSpecs.set(hash, spec)
   hsPaintInjectedHashes.add(hash)
   // Whether this paint got a composited fill is a property of what the
   // compiler actually emitted — asking the spec again would be a second
@@ -471,6 +498,7 @@ function dropHsPaintRule(hash) {
   const node = hsPaintRuleNodes.get(hash)
   if (node?.parentNode) node.parentNode.removeChild(node)
   hsPaintRuleNodes.delete(hash)
+  hsPaintRuleSpecs.delete(hash)
   hsPaintInjectedHashes.delete(hash)
   hsCompositedPaintClasses.delete(`hsp-${hash}`)
 }
@@ -505,6 +533,7 @@ function clearHsPaintSheet() {
     if (node?.parentNode) node.parentNode.removeChild(node)
   }
   hsPaintRuleNodes.clear()
+  hsPaintRuleSpecs.clear()
   hsPaintInjectedHashes.clear()
   hsCompositedPaintClasses.clear()
 }
@@ -1680,6 +1709,7 @@ export {
   queueNameColorLookup,
   queuePaintLookup,
   queuePlusTenureLookup,
+  refreshHsPaintMotion,
   reinjectHsPaintSheet,
   remountAllHsFillLayers,
   repairHsFillLayers,

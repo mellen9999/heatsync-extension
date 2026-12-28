@@ -4286,6 +4286,8 @@
   const hsPaintCache = new Map() // uid -> { spec: object|null, hash: string|null }
   const hsPaintPending = new Set()
   const hsPaintHashes = new Map() // hash -> compiled css rule
+  const hsPaintSpecs = new Map() // hash -> the spec behind it, to draw the rule again when paint motion is switched
+  let hsPaintStill = false // the rules in the sheet are the still compile (animatePaints = never)
   let hsPaintTimer = null
   let hsPaintSheet = null
   let hsPaintsEnabled = true // showNamePaints
@@ -7825,8 +7827,35 @@
       hsPaintSheet.id = 'hs-native-paints'
       hsPaintSheet.textContent = HS_PAINT_SHEET_BASE
       document.head.appendChild(cleanup.trackNode ? cleanup.trackNode(hsPaintSheet) : hsPaintSheet)
+      // the switch is the attribute multichat's setting stamps on <html>: never = a still name
+      cleanup.trackObserver(new MutationObserver(refreshHsNativePaintMotion)).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-hs-paint-anim'],
+      })
     }
     return hsPaintSheet
+  }
+
+  // animatePaints = never draws every effect at its rest pose, the site's own still compile; pausing
+  // the moving rule stopped a swing on its first keyframe, a tilted name
+  function hsNativePaintStill() {
+    return document.documentElement?.dataset?.hsPaintAnim === 'never'
+  }
+
+  function refreshHsNativePaintMotion() {
+    const still = hsNativePaintStill()
+    if (still === hsPaintStill) return
+    hsPaintStill = still
+    let css = HS_PAINT_SHEET_BASE
+    for (const [hash, spec] of hsPaintSpecs) {
+      let rule = null
+      try {
+        rule = hsPaintKit()?.compilePaintCss(spec, `.hsp-${hash}`, { hash, static: still })
+      } catch (_) {}
+      if (rule) hsPaintHashes.set(hash, rule)
+      css += hsPaintHashes.get(hash) || ''
+    }
+    if (hsPaintSheet) hsPaintSheet.textContent = css
   }
 
   // A hash outlives the uids that referenced it; rebuild the sheet from only
@@ -7838,7 +7867,10 @@
     let css = HS_PAINT_SHEET_BASE
     for (const h of [...hsPaintHashes.keys()]) {
       if (live.has(h)) css += hsPaintHashes.get(h)
-      else hsPaintHashes.delete(h)
+      else {
+        hsPaintHashes.delete(h)
+        hsPaintSpecs.delete(h)
+      }
     }
     if (hsPaintSheet) hsPaintSheet.textContent = css
   }
@@ -7885,10 +7917,13 @@
           try {
             hash = hsPaintKit().hashPaintSpec(spec)
             if (hash && !hsPaintHashes.has(hash)) {
-              const css = hsPaintKit().compilePaintCss(spec, `.hsp-${hash}`, { hash })
+              // a switch flipped since the last paint is caught up first, so the sheet has one mode
+              refreshHsNativePaintMotion()
+              const css = hsPaintKit().compilePaintCss(spec, `.hsp-${hash}`, { hash, static: hsNativePaintStill() })
               if (css) {
                 ensureHsNativePaintSheet().textContent += css
                 hsPaintHashes.set(hash, css)
+                hsPaintSpecs.set(hash, spec)
               } else hash = null
             }
           } catch (_) {

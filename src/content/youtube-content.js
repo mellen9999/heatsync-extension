@@ -458,6 +458,7 @@
       ytHsColorCache.clear()
       ytHsPaintPending.clear()
       ytHsPaintHashes.clear()
+      ytHsPaintSpecs.clear()
       ytHsPaintSheet = null
     },
     { once: true },
@@ -574,6 +575,8 @@
   const ytHsColorCache = new Map()
   const YT_HEX_RE = /^#[0-9a-fA-F]{6}$/
   const ytHsPaintHashes = new Map() // hash -> compiled css rule (Map, not Set, so a rebuild needn't recompile)
+  const ytHsPaintSpecs = new Map() // hash -> its spec, to draw the rule again when paint motion is switched
+  let ytHsPaintStill = false // the rules in the sheet are the still compile (animatePaints = never)
   let ytHsPaintTimer = null
   let ytHsPaintSheet = null
   const YT_HSPAINT_SHEET_BASE =
@@ -612,8 +615,34 @@
       // --force-prefers-reduced-motion froze every paint on the page forever.
       ytHsPaintSheet.textContent = YT_HSPAINT_SHEET_BASE
       document.head.appendChild(cleanup.trackNode ? cleanup.trackNode(ytHsPaintSheet) : ytHsPaintSheet)
+      cleanup.trackObserver(new MutationObserver(refreshYtHsPaintMotion)).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-hs-paint-anim'],
+      })
     }
     return ytHsPaintSheet
+  }
+
+  // animatePaints = never draws every effect at its rest pose, the site's own still compile; pausing
+  // the moving rule stopped a swing on its first keyframe, a tilted name
+  function ytHsPaintIsStill() {
+    return document.documentElement?.dataset?.hsPaintAnim === 'never'
+  }
+
+  function refreshYtHsPaintMotion() {
+    const still = ytHsPaintIsStill()
+    if (still === ytHsPaintStill) return
+    ytHsPaintStill = still
+    let css = YT_HSPAINT_SHEET_BASE
+    for (const [hash, spec] of ytHsPaintSpecs) {
+      let rule = null
+      try {
+        rule = compilePaintCss(spec, `.hsp-${hash}`, { hash, static: still })
+      } catch (_) {}
+      if (rule) ytHsPaintHashes.set(hash, rule)
+      css += ytHsPaintHashes.get(hash) || ''
+    }
+    if (ytHsPaintSheet) ytHsPaintSheet.textContent = css
   }
 
   function queueYtHsPaint(uid) {
@@ -672,10 +701,13 @@
           try {
             hash = hashPaintSpec(spec)
             if (hash && !ytHsPaintHashes.has(hash)) {
-              const css = compilePaintCss(spec, `.hsp-${hash}`, { hash })
+              // a switch flipped since the last paint is caught up first, so the sheet has one mode
+              refreshYtHsPaintMotion()
+              const css = compilePaintCss(spec, `.hsp-${hash}`, { hash, static: ytHsPaintIsStill() })
               if (css) {
                 ensureYtHsPaintSheet().textContent += css
                 ytHsPaintHashes.set(hash, css)
+                ytHsPaintSpecs.set(hash, spec)
               } else hash = null
             }
           } catch (_) {
@@ -734,6 +766,7 @@
     }
     ytHsPaintHashes.clear()
     for (const [hash, rule] of next) ytHsPaintHashes.set(hash, rule)
+    for (const hash of [...ytHsPaintSpecs.keys()]) if (!next.has(hash)) ytHsPaintSpecs.delete(hash)
     if (ytHsPaintSheet) ytHsPaintSheet.textContent = css
   }
 

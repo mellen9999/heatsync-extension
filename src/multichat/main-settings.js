@@ -647,6 +647,9 @@ const _APPLIERS = {
     // No re-render: the paints sheet is CSS-only, so the attribute flip is
     // the whole effect and every painted name on screen follows it live.
     document.documentElement.dataset.hsPaintAnim = v || 'always'
+    // never = a still name, every effect at its rest pose: the rules are compiled again that way
+    // (and back), on load too, since a paint that arrived before the setting was read is already drawn
+    refreshHsPaintMotion()
     if (onLoad) return
     // A composited fill's mounted mask/layers are pure overhead once every
     // animation is frozen — drop them; flipping back rebuilds from the

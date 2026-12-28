@@ -178,6 +178,7 @@ describe('every chip the box draws goes through it', () => {
       'lawScopeOf',
       'activeTabEmotePools',
       'emoteCache',
+      '_hsEmoteOversize',
       `${fn(EMOTES, 'createInputEmoteImg')}\nreturn createInputEmoteImg`,
     )(
       doc,
@@ -197,6 +198,7 @@ describe('every chip the box draws goes through it', () => {
       () => '',
       () => [],
       new Map(),
+      () => 0,
     )
     // the chip is built detached and not yet loaded
     Object.defineProperty(doc.defaultView.HTMLImageElement.prototype, 'complete', {

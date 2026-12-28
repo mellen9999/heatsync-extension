@@ -164,8 +164,8 @@
       display: inline-block;
       height: calc(var(--hs-emote-size, 32px) * var(--hs-os, 1));
       width: auto;
-      max-width: calc(100% - 4px);
-      vertical-align: middle;
+      max-width: 192px;
+      vertical-align: text-bottom;
       margin: 0 2px;
       object-fit: contain;
       cursor: pointer;

@@ -833,10 +833,34 @@ const HsNotifs = (() => {
     actions: { dismiss: {} },
   })
 
-  // failure reasons that mean "not signed in over there" → where to sign in
+  // failure reasons that mean "not signed in over there" → where to sign in. A youtube send with no tab on the stream
+  // and no heatsync session (no_youtube_tab) or one heatsync turned away for want of it ((yt_)auth_required) is a
+  // heatsync sign-in; the tab path's own chat_disabled is a youtube one
+  const HS_SIGN_IN = { label: t('mc_sign_in'), url: 'https://heatsync.org/login' }
   const PENDING_LOGIN_LINKS = {
     kick_not_logged_in: { label: t('mc_notif_open_kick'), url: 'https://kick.com/' },
     chat_disabled: { label: t('mc_notif_open_youtube'), url: 'https://www.youtube.com/' },
+    no_youtube_tab: HS_SIGN_IN,
+    yt_auth_required: HS_SIGN_IN,
+    auth_required: HS_SIGN_IN,
+  }
+
+  // the sign-in button of a login-shaped failure, or null: the same one on every notice that names a failed send
+  const loginButton = (reason) => {
+    const login = PENDING_LOGIN_LINKS[reason]
+    if (!login) return null
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'hs-notif-action hs-notif-action-secondary'
+    btn.textContent = login.label
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation()
+      e.preventDefault()
+      try {
+        window.open(login.url, '_blank', 'noopener')
+      } catch (_) {}
+    })
+    return btn
   }
 
   // Send-pending — fires when an outgoing chat message hasn't echoed back from
@@ -854,21 +878,8 @@ const HsNotifs = (() => {
       const snippet = String(data.text || '').slice(0, 60)
       el.textContent = t('mc_notif_pending_line', [why, `${snippet}${data.text?.length > 60 ? '…' : ''}`])
       // Login-shaped failures get a way in, like twitch-auth-required's "open twitch"
-      const login = PENDING_LOGIN_LINKS[data.reason]
-      if (login) {
-        const btn = document.createElement('button')
-        btn.type = 'button'
-        btn.className = 'hs-notif-action hs-notif-action-secondary'
-        btn.textContent = login.label
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation()
-          e.preventDefault()
-          try {
-            window.open(login.url, '_blank', 'noopener')
-          } catch (_) {}
-        })
-        el.append(' ', btn)
-      }
+      const btn = loginButton(data.reason)
+      if (btn) el.append(' ', btn)
       return el
     },
     actions: {
@@ -883,6 +894,24 @@ const HsNotifs = (() => {
       },
       dismiss: {},
     },
+  })
+
+  // Send-need — a line that could not leave at all and was never registered as sent (so there is nothing to retry:
+  // the words are still in the box). A 2s toast was the only word of it, gone before it was read. Stays until
+  // dismissed, says the reason in the words of the failed-send notice, and carries the way in when it is a login.
+  registerType('send-need', {
+    layer: 'toast-stack',
+    timeout: 15000,
+    dedupeKey: ({ reason }) => `send-need:${reason}`,
+    render: ({ data }) => {
+      const el = document.createElement('span')
+      el.className = 'hs-notif-toast-text hs-notif-toast-warn'
+      el.textContent = sendFailWhy(data.reason, data.platforms)
+      const btn = loginButton(data.reason)
+      if (btn) el.append(' ', btn)
+      return el
+    },
+    actions: { dismiss: {} },
   })
 
   // A leg of a merged tab that is signed out: said once per tab per session (leg-unlinked.js), with

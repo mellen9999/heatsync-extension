@@ -69,7 +69,10 @@ describe('youtubeModErrorMessage', () => {
 
 describe('the yt mirror-send leg reports the real reason', () => {
   const INPUT = readFileSync(join(ROOT, 'src', 'multichat', 'input.js'), 'utf8')
-  test('all three yt send failure sites use the same mapper', () => {
-    expect([...INPUT.matchAll(/showToast\(youtubeSendErrorMessage\(result\)/g)].length).toBe(3)
+  test('every yt send failure is one failed-send notice, worded by the same mapper', () => {
+    // no plain 2s toast beside it: the yt-only path marks its pending send, the legs beside twitch/kick go through ytLegFailed
+    expect(INPUT).not.toContain('showToast(youtubeSendErrorMessage(')
+    expect([...INPUT.matchAll(/ytLegFailed\(/g)].length).toBe(5)
+    expect(INPUT).toContain('markPendingFailed(_synthId, reason)')
   })
 })

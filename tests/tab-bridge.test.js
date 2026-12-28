@@ -193,7 +193,7 @@ describe("heatsync's own youtube route (no tab on the stream)", () => {
     expect(once.posts.length).toBe(1)
   })
 
-  test('a network error is null, never thrown', async () => {
+  test('a network error is a failed connection, never thrown and never "no tab / sign in"', async () => {
     const w = world()
     const boom = new Function(
       'browser',
@@ -215,7 +215,7 @@ describe("heatsync's own youtube route (no tab on the stream)", () => {
       async () => 'tok',
       async () => null,
     )
-    expect(await boom.sendYoutubeViaApi(VID, 'hi')).toBeNull()
+    expect(await boom.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: 'connect_failed' })
     expect(w.posts).toEqual([])
   })
 
@@ -245,6 +245,20 @@ describe("heatsync's own youtube route (no tab on the stream)", () => {
   ])('%s (%i) has no next step to name: send_failed', async (code, status) => {
     const w = world({ replies: [{ status, body: { error_code: code } }] })
     expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: 'send_failed' })
+  })
+
+  test("a refusal that carries youtube's own reason says it: chat_restricted with the reason, never a plain failure", async () => {
+    const w = world({ replies: [{ status: 422, body: { error_code: 'rejected', detail: 'liveChatBanned' } }] })
+    expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({
+      ok: false,
+      error: 'chat_restricted',
+      reason: 'liveChatBanned',
+    })
+    // a reason that is not text, or runs on, is bounded; an empty one is the plain failure
+    const odd = world({ replies: [{ status: 422, body: { error_code: 'rejected', detail: { a: 1 } } }] })
+    expect(await odd.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: false, error: 'send_failed' })
+    const long = world({ replies: [{ status: 422, body: { error_code: 'rejected', detail: 'x'.repeat(500) } }] })
+    expect((await long.sendYoutubeViaApi(VID, 'hi')).reason.length).toBe(80)
   })
 
   test('a body that is not json, or has no code, or a non-string one: send_failed', async () => {

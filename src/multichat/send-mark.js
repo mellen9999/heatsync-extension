@@ -36,6 +36,9 @@ function sendFailWhy(reason, platforms) {
     yt_rate_limited: 'mc_yt_send_rate_limited',
     // a youtube send heatsync answered with no session: the one platform this code is read for
     yt_auth_required: 'mc_yt_send_login',
+    // the line's youtube stream is not known yet, so there is nowhere to send it; or the tab's chat frame never answered
+    no_video: 'mc_yt_send_open_stream',
+    no_chat_frame: 'mc_yt_send_bridge_timeout',
     no_input: 'mc_notif_r_no_input',
     chat_disabled: 'mc_notif_r_chat_disabled',
     send_disabled: 'mc_notif_r_send_disabled',
@@ -56,6 +59,10 @@ function sendFailWhy(reason, platforms) {
   }
   // the browser's own words for a fetch that never left (no network): the existing "connection failed", not a raw error
   if (/failed to fetch|networkerror|load failed/i.test(str)) return t('mc_notif_r_connect_failed')
+  // a line owed only to youtube: a code of its own that has no words here reads as youtube's plain failure (and
+  // yt_auth_required's twin 'auth_required' as its sign-in), never as a bare code; a sentence stays as it came
+  if (str && platforms?.length && platforms.every((p) => p === 'yt') && /^[\w:-]+$/.test(str))
+    return typeof youtubeSendErrorMessage === 'function' ? youtubeSendErrorMessage(str) : str
   return str || t('mc_notif_r_unknown')
 }
 

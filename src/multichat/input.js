@@ -8892,7 +8892,7 @@ async function sendMessage(retry) {
   // ghost channel. Text stays in the box.
   if (ytWanted && !sendToYoutube && !sendToKick && !sendToTwitch) {
     flashInputError(input)
-    showToast(t('mc_yt_send_open_stream'), 'error')
+    HsNotifs.emit('send-need', { reason: 'no_video', platforms: ['yt'] })
     return
   }
   // a retry whose legs are no longer linked has nothing to send; never the twitch path by default
@@ -9091,6 +9091,15 @@ async function sendMessage(retry) {
     const wentTo = [sendToTwitch && 'twitch', sendToKick && 'kick', sendToYoutube && 'youtube'].filter(Boolean)
     showToast(t('mc_send_skipped', [wentTo.join(', '), asideLeg]), 'info')
   }
+  // a youtube leg that did not post is a failed send of its own: its reason, its retry, the same send id (never a 2s toast)
+  const ytLegFailed = (result) =>
+    markRestLegFailed(
+      { sendId: _sendId, text: restText },
+      { platform: 'youtube', id: 'youtube', channel: targetChannel },
+      result,
+    )
+  // wanted, but its stream is not known, while another leg sends: said, never left out without a word
+  if (ytWanted && !sendToYoutube && (sendToKick || sendToTwitch)) ytLegFailed('no_video')
 
   // The default leg answered "not logged in": skip it from now on and give this same line to the next joined leg, once.
   // True when it did, so the caller makes no failed row for it. Said only for a reply to that leg's platform: it goes
@@ -9185,14 +9194,9 @@ async function sendMessage(retry) {
     if (sendToYoutube) {
       sendYoutubeMessage(ytWire, ytVideoId)
         .then((result) => {
-          if (result !== true) {
-            // The mirror leg used to flatten every reason into "youtube send
-            // failed" while the yt-only path surfaced the real one — same
-            // failure, two different truths depending on which leg you were on.
-            showToast(youtubeSendErrorMessage(result), 'error')
-          }
+          if (result !== true) ytLegFailed(result)
         })
-        .catch(() => showToast(t('mc_yt_send_failed'), 'error'))
+        .catch(() => ytLegFailed('send_failed'))
     }
 
     Promise.all([kickPromise, twitchPromise])
@@ -9304,7 +9308,6 @@ async function sendMessage(retry) {
           // read; collapsing to 'send_failed' here hid WHY on every gated chat.
           const reason = String(result || 'send_failed')
           markPendingFailed(_synthId, reason)
-          showToast(youtubeSendErrorMessage(result), 'error')
         }
       })
       .catch((err) => {
@@ -9321,11 +9324,11 @@ async function sendMessage(retry) {
   if (sendToYoutube && sendToTwitch && !sendToKick) {
     ytLeg = sendYoutubeMessage(ytWire, ytVideoId)
       .then((result) => {
-        if (result !== true) showToast(youtubeSendErrorMessage(result), 'error')
+        if (result !== true) ytLegFailed(result)
         return result
       })
       .catch(() => {
-        showToast(t('mc_yt_send_failed'), 'error')
+        ytLegFailed('send_failed')
         return null
       })
     // fall through to Twitch path
@@ -9399,7 +9402,8 @@ function sendRestLegs(
 ) {
   const failed = (l, result) => {
     if (l.platform !== 'youtube' && quietUnlinkedLeg(l.platform, result, targetChannel, true)) return
-    showToast(t('mc_send_leg_failed', [l.channel]), 'error')
+    // a youtube leg's failed-send notice names why; the others are told here, their row being the rest
+    if (l.platform !== 'youtube') showToast(t('mc_send_leg_failed', [l.channel]), 'error')
     // it stays a failed send of its own: its retry goes to this channel alone
     markRestLegFailed({ sendId, text: restText }, l, result)
   }

@@ -16,6 +16,7 @@ const unlinkedLegs = new Set() // platforms known signed out, this session
 const linkedLegs = new Set() // platforms proven logged in, this page (seedUnlinkedLegs)
 const saidUnlinked = new Set() // `${tab}|${platform}` already told
 let unlinkedProbeAt = 0
+const SEND_PROBE_CAP_MS = 4000 // the most a send waits on the login probe (readyLegsForSend)
 let sendProbing = false // a send is waiting on the probe: its repeats (Enter held, a click) are the same submit
 
 /**
@@ -173,8 +174,15 @@ async function readyLegsForSend(ch, joined, answered = '') {
   if (sendProbing) return false
   sendProbing = true
   try {
-    await seedUnlinkedLegs(ask, legLoggedOut, legLoggedIn)
-    if ((await probeUnlinkedLegs(legLoggedIn)) || ask.length) updateSendStrip()
+    // bounded: a service worker that never answers must not hold every later send behind a probe that never ends (each
+    // would return here with no word, the box full and nothing sent). Past the cap the send goes on with what is known.
+    await Promise.race([
+      (async () => {
+        await seedUnlinkedLegs(ask, legLoggedOut, legLoggedIn)
+        if ((await probeUnlinkedLegs(legLoggedIn)) || ask.length) updateSendStrip()
+      })(),
+      new Promise((resolve) => setTimeout(resolve, SEND_PROBE_CAP_MS)),
+    ])
   } finally {
     sendProbing = false
   }

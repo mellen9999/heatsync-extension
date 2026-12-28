@@ -388,7 +388,10 @@ function youtubeSendErrorMessage(err) {
     case 'send_not_confirmed':
       return t('mc_yt_send_not_confirmed')
     case 'bridge_timeout':
+    case 'no_chat_frame':
       return t('mc_yt_send_bridge_timeout')
+    case 'connect_failed':
+      return t('mc_notif_r_connect_failed')
     default:
       return t('mc_yt_send_failed')
   }

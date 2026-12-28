@@ -137,7 +137,8 @@ describe('youtube send legs', () => {
   test('youtube-only with no resolved stream bails before anything is registered', () => {
     const bail = input.indexOf('if (ytWanted && !sendToYoutube && !sendToKick && !sendToTwitch)')
     expect(bail).toBeGreaterThan(0)
-    expect(input.slice(bail, bail + 200)).toContain("t('mc_yt_send_open_stream')")
+    // said by a notice that stays (the 2s toast was gone before it was read), the words kept in the box
+    expect(input.slice(bail, bail + 200)).toContain("HsNotifs.emit('send-need', { reason: 'no_video'")
     expect(input.indexOf('const _synthId = registerPendingSend({', bail)).toBeGreaterThan(bail)
   })
   test('twitch+youtube with no twitch session: a delivered youtube leg is success', () => {

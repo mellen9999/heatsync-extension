@@ -83,7 +83,7 @@ const YT_API_REASONS = new Set([
 // With no youtube tab on the stream, a send goes through heatsync's own route when the account has linked youtube
 // (the site's youtube chat route: the account's own grant, one shared daily quota). null = it cannot be tried,
 // the caller keeps its plain "open the stream" answer: no heatsync session (no token, or a 401 that survived the
-// token retry) or the route unreachable. Any other refusal is said: { ok:false, error:'yt_<code>' } for a reason
+// token retry). Any other refusal is said: { ok:false, error:'yt_<code>' } for a reason
 // the route names (not linked, no permission, not live, chat off, paused for today, too fast), else send_failed.
 // The body is read defensively (it may not be json) and never logged.
 async function sendYoutubeViaApi(videoId, text) {
@@ -106,10 +106,15 @@ async function sendYoutubeViaApi(videoId, text) {
     if (resp.status === 401) return null
     const body = await resp.json().catch(() => null)
     const code = typeof body?.error_code === 'string' ? body.error_code : ''
-    return { ok: false, error: YT_API_REASONS.has(code) ? `yt_${code}` : 'send_failed' }
+    if (YT_API_REASONS.has(code)) return { ok: false, error: `yt_${code}` }
+    // youtube refused this line and the route carries its own reason (blocked word, banned, members only…): said as
+    // the restricted code the tab path uses, with youtube's words, never flattened into a plain failure
+    const why = code === 'rejected' && typeof body?.detail === 'string' ? body.detail.slice(0, 80) : ''
+    return why ? { ok: false, error: 'chat_restricted', reason: why } : { ok: false, error: 'send_failed' }
   } catch (e) {
+    // the route never answered (offline, timed out): that is a failed connection, not "no tab / not signed in"
     log('youtube send via heatsync failed:', e?.message)
-    return null
+    return { ok: false, error: 'connect_failed' }
   }
 }
 

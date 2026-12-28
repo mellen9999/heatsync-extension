@@ -29,7 +29,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { assertFirefoxBuilt, FF_EXT_DIR, type Firefox, launchFirefox } from './lib/firefox'
+import { assertFirefoxBuilt, CONTEXT_GONE, FF_EXT_DIR, type Firefox, launchFirefox } from './lib/firefox'
 
 type Script = { world?: string; js: string[]; css?: string[] }
 const manifest: {
@@ -67,13 +67,13 @@ let ff: Firefox | null = null
 let base = ''
 
 /**
- * Everything firefox has logged as an error for the extension, canary aside. Two
+ * Everything firefox has logged as an error for the extension, canary and CONTEXT_GONE aside. Two
  * places, because firefox splits them: uncaught errors and CSP blocks go to its
  * console service (never stdout); console.error goes to stdout (the pref in lib/firefox.ts).
  */
 const errorsSeen = async (f: Firefox) => [
   ...(await f.consoleMessages(base))
-    .filter((m) => m.startsWith('[JavaScript Error:') && !m.includes(CANARY))
+    .filter((m) => m.startsWith('[JavaScript Error:') && !m.includes(CANARY) && !CONTEXT_GONE.test(m))
     .map(oneLine),
   ...f
     .log()
@@ -152,9 +152,8 @@ try {
     await ff.goto(`${base}${page}`)
     const title = await ff.title()
     if (!title) throw new Error(`${page} loaded with no title — it did not render`)
-    // let the page's own startup reads land before leaving it: navigating away mid-read makes
-    // firefox log "Promise resolved after context unloaded" for each one, an error this smoke
-    // caused rather than the page (red on a slow ci runner, 817c8e19)
+    // let the page's own startup reads land before leaving it; on a loaded runner some still
+    // resolve after the page is gone, which errorsSeen passes over (CONTEXT_GONE)
     await sleep(SETTLE_MS)
     console.log(`✓ ${page} loaded (${title})`)
   }

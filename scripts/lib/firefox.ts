@@ -21,6 +21,13 @@ export const FF_EXT_DIR = join(import.meta.dir, '..', '..', 'dist', 'firefox')
 
 const CALL_MS = 30_000
 
+/**
+ * Firefox's own note that a promise settled after its page went away: about the page's
+ * lifetime, not a fault in our code (a popup closed mid-read says the same). Both the
+ * smoke and the scenarios pass over it.
+ */
+export const CONTEXT_GONE = /Promise (rejected|resolved) (after context unloaded|while context is inactive)/
+
 export function assertFirefoxBuilt() {
   if (!existsSync(join(FF_EXT_DIR, 'manifest.json'))) {
     throw new Error(`no built extension at ${FF_EXT_DIR} — run \`bun run build.js firefox\` first`)
@@ -234,7 +241,7 @@ export async function launchFirefox(opts: { profile?: string; headed?: boolean; 
         (m) =>
           /error|exception|uncaught/i.test(m) &&
           !m.includes('(Report-Only policy)') &&
-          !/Promise (rejected|resolved) (after context unloaded|while context is inactive)/.test(m) &&
+          !CONTEXT_GONE.test(m) &&
           !m.includes('establish a connection to the server') &&
           !m.includes('was interrupted while the page was loading'),
       )

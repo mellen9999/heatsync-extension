@@ -75,7 +75,12 @@ test('a new row is marked as it is queued, not a frame later, and not lost to a 
     'MAX_QUEUE',
     'log',
     `let processingDropped = 0\n${carveInner('pushToQueue')}\nreturn pushToQueue`,
-  )((n) => marked.push(n), [], 1, () => {})
+  )(
+    (n) => marked.push(n),
+    [],
+    1,
+    () => {},
+  )
   push('a')
   push('b')
   expect(marked).toEqual(['a', 'b'])

@@ -207,10 +207,24 @@ function playFilterRuleSound(verdict) {
 // Tab title flash — when an @mention arrives while the tab is unfocused,
 // flip document.title between "@you ← original" and the original on a 1.2s
 // timer until the tab regains focus. Persists across many mentions (queue
-// the latest sender's name). Restores original on visibilitychange.
+// the latest sender's name). Restores original on focus.
+// The page owns its title: twitch rewrites it itself (a channel change, a stream going
+// live or offline, its own whisper flash) and holds it blank between two pages. So the
+// "original" is the page's title as the page last had it, never the one seen when the flash
+// began: a title that is not the one the flash wrote is the page's, taken at each tick and
+// left alone at the end. Teardown (a reload, a newer copy of this script taking over) puts
+// the title back too, or the next copy would take the flash text for the page's title.
 let _titleFlashOriginal = null
+let _titleFlashWrote = null
 let _titleFlashTimer = null
 let _titleFlashFrom = ''
+function _titleFlashSync() {
+  if (document.title !== _titleFlashWrote) _titleFlashOriginal = _titleFlashWrote = document.title
+}
+function _titleFlashWrite(text) {
+  document.title = text
+  _titleFlashWrote = document.title
+}
 function _titleFlashStop() {
   if (_titleFlashTimer) {
     cleanup.clearInterval(_titleFlashTimer)
@@ -218,17 +232,18 @@ function _titleFlashStop() {
   }
   if (_titleFlashOriginal != null) {
     try {
-      document.title = _titleFlashOriginal
+      if (document.title === _titleFlashWrote) document.title = _titleFlashOriginal
     } catch {}
     _titleFlashOriginal = null
   }
+  _titleFlashWrote = null
   _titleFlashFrom = ''
 }
 function _titleFlashStart(fromUser) {
   _titleFlashFrom = fromUser || 'mention'
   if (_titleFlashTimer) return // already flashing — let it pick up the new name on next tick
   try {
-    _titleFlashOriginal = document.title
+    _titleFlashOriginal = _titleFlashWrote = document.title
   } catch {
     return
   }
@@ -238,9 +253,10 @@ function _titleFlashStart(fromUser) {
       _titleFlashStop()
       return
     }
-    on = !on
     try {
-      document.title = on ? `@${_titleFlashFrom} ← ${_titleFlashOriginal}` : _titleFlashOriginal
+      _titleFlashSync()
+      on = !on
+      _titleFlashWrite(on ? `@${_titleFlashFrom} ← ${_titleFlashOriginal}` : _titleFlashOriginal)
     } catch {}
   }, 1200)
 }
@@ -248,6 +264,7 @@ function _titleFlashStart(fromUser) {
 if (!_onceGuardsMentions.titleFlashFocusWired) {
   _onceGuardsMentions.titleFlashFocusWired = true
   window.addEventListener('focus', _titleFlashStop, { signal: mcSignal })
+  mcSignal.addEventListener('abort', _titleFlashStop, { once: true })
   document.addEventListener(
     'visibilitychange',
     () => {

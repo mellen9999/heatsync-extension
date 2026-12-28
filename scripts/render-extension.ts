@@ -41,6 +41,7 @@ import { kickModCheck } from './render/kick-mod'
 import { modHoverCheck } from './render/mod-hover'
 import { kickSendCheck } from './render/kick-send'
 import { mentionJumpCheck } from './render/mention-jump'
+import { mentionTitleCheck } from './render/mention-title'
 import { copyMessageCheck } from './render/copy-message'
 import { emoteComebackCheck } from './render/emote-comeback'
 import { menuColoursCheck } from './render/menu-colours'
@@ -65,6 +66,7 @@ import { tourPlatformsCheck } from './render/tour-platforms'
 import { twitchIrcCheck } from './render/twitch-send'
 import { kickChatroomLostCheck } from './render/kick-chatroom-lost'
 import { twitchColumnLostCheck } from './render/twitch-column-lost'
+import { twitchStreamTitleCheck } from './render/twitch-stream-title'
 import { twitchTheatreHiddenCheck } from './render/twitch-theatre-hidden'
 import { youtubeDockFitCheck } from './render/dock-fit'
 import { emoteUploadCheck } from './render/upload'
@@ -144,6 +146,8 @@ try {
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: false, full: false }))
   // twitch drops the chat column for a moment: one panel comes out of it, in the column, on the newest line
   await section('twitchColumnLostCheck', () => twitchColumnLostCheck())
+  // the stream title under the player stays on screen beside the panel
+  await section('twitchStreamTitleCheck', () => twitchStreamTitleCheck())
   // and kick, whose panel sits beside the chatroom: the same, one panel, the one that was
   await section('kickChatroomLostCheck', () => kickChatroomLostCheck())
   // a tab holding two twitch channels: the strip, the tiles, the default target, a reply to one channel
@@ -220,6 +224,8 @@ try {
   // Click, Enter in row mode and the row menu each open the room's tab with the line scrolled
   // into view and marked in reverse video. Where it sits and what paints it are layout.
   await section('mentionJumpCheck', () => mentionJumpCheck())
+  // a mention's title flash gives the title back as the page has it now: never stale, never blank
+  await section('mentionTitleCheck', () => mentionTitleCheck())
 
   // ── a word alert previews its last 24h before it is armed ────────────────
   // The site shows what a word would have caught before you save it. The editor's button, enter in

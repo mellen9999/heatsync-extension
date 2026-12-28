@@ -135,8 +135,8 @@ function tabLegTitle(ch, m) {
  * writes a merged tab the same; '' for a tab of one channel.
  */
 function tabMoreSuffix(ch) {
-  const n = (ch?.twitch ? 1 : 0) + (ch?.kick ? 1 : 0) + (ch?.youtube ? 1 : 0) + tabExtraLegs(ch).length - 1
-  return n > 0 ? `+${n}` : ''
+  const n = [ch?.twitch, ch?.kick, ch?.youtube].filter(Boolean).length + tabExtraLegs(ch).length
+  return n > 1 ? `+${n - 1}` : ''
 }
 
 /**

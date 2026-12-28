@@ -94,8 +94,9 @@ async function kick(ff: FF, p: Page) {
   await sleep(1000)
   const tap = JSON.parse((await ff.page<string>('return document.documentElement.dataset.hsDbgKickTap || "{}"').catch(() => '{}')) || '{}')
   const last = (tap.tap || []).find(([s]: [string]) => s === a)?.[1]?.lastAt || 0
-  if (!tap.net?.connects || Date.now() - last > 30_000) bad(`ff kick: kick's own chat socket never delivered ${a}`, { net: tap.net, tap: tap.tap })
-  else ok(`ff kick: kick's own chat socket delivers ${a}`, `ff kick: kick's own chat socket never delivered ${a}`)
+  // the channel is quoted: a rerun picks its own, and a quoted name is masked from the check's identity
+  if (!tap.net?.connects || Date.now() - last > 30_000) bad(`ff kick: kick's own chat socket never delivered "${a}"`, { net: tap.net, tap: tap.tap })
+  else ok(`ff kick: kick's own chat socket delivers "${a}"`, `ff kick: kick's own chat socket never delivered "${a}"`)
   await ff.page(`document.querySelector('a[href="/browse"], a[href^="/browse"]')?.click(); return 1`)
   await sleep(8000)
   // a page with no chat shows no panel and keeps the whole window: the panel is hidden, not

@@ -32,6 +32,7 @@
 //   sw.storage.local.snapshot() / .seed()      what chrome.storage holds (JSON), .fail('set', err) injects a fault
 //   sw.idb.snapshot(store) / .seed(store, {k: v})   the worker's IndexedDB (rings, kick, emotes, ...)
 //   sw.tabMessages / sw.broadcasts(type)       what the worker told tabs
+//   sw.sleep(ms)               -> the machine slept: the clock leaps ms with every timer frozen, then the overdue ones run
 //   sw.restart()               -> a NEW worker on the same browser state (MV3 eviction): memory gone,
 //                                 storage / cookies / tabs / alarms / routes survive
 //   sw.eval(code)              read or call worker internals (top-level const/let/function are visible)
@@ -269,6 +270,11 @@ function build(opts) {
     now: () => clock.now(),
     settle: () => clock.settle(),
     advance: (ms) => clock.advance(ms),
+    /** sleep/suspend: the clock leaps `ms` with every timer frozen, then the overdue ones run (see clock.jump) */
+    async sleep(ms) {
+      clock.jump(ms)
+      await clock.advance(0)
+    },
 
     /** run code in the worker's scope (its top-level const/let/function are visible by name) */
     eval: (code) => vm.runInContext(code, ctx, { filename: 'harness-eval.js' }),

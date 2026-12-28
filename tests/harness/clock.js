@@ -78,6 +78,13 @@ export function createClock(start, probe = { busy: () => false }) {
       now = target
       await clock.settle()
     },
+    /**
+     * the machine slept: the wall clock is `ms` later and no timer ran meanwhile. what was due fires on
+     * the next advance (the browser runs overdue timers at once on wake), in due order.
+     */
+    jump(ms) {
+      now += ms
+    },
     /** the worker is gone: drop every timer and refuse new ones, so no callback can ever run again */
     dispose() {
       timers.clear()

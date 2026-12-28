@@ -1390,9 +1390,9 @@ async function init() {
           const _alreadyLive = isChannelLive(channel)
           const _inGrace = Date.now() - mcStartedAt < 90000
           sessionWentLiveSeen.add(channel)
-          // a poll-made go-live (msg.polled) is a vetted off->on between two answers: the poll that made it has
+          // a poll-made go-live (msg.vetted) is a vetted off->on between two answers: the poll that made it has
           // just put the channel in the live set, and it only speaks once its first answer has set the book
-          if (!msg.polled && (_alreadyLive || _inGrace)) return
+          if (!msg.vetted && (_alreadyLive || _inGrace)) return
           text = `[${channel}] \u25C6 ${streamEventBody('online', msg)}`
           eventClass = 'event-online'
         } else if (msg.eventType === 'stream:offline') {
@@ -1720,15 +1720,19 @@ async function init() {
         const channel = msg.channel?.toLowerCase()
         if (!channel) return
 
-        // Skip channels already in config — they get stream_event, avoid duplicates
+        // A channel already in config has its own room frame; the server sends this line too (every device gets a
+        // followed channel's line). Both go through the room's handler, which shows one change once
+        // (noteStreamGame, sessionWentLiveSeen, the text dedup), whichever arrives first.
         if (
           config.channels.some((ch) => {
             const id = ch.id?.toLowerCase()
             const tw = ch.twitch?.toLowerCase()
             return id === channel || tw === channel
           })
-        )
+        ) {
+          roomStreamEvent?.({ ...msg, type: 'stream_event', vetted: !!msg.fresh })
           return
+        }
         const gameMove = noteStreamGame(msg)
 
         // Build inline notification

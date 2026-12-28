@@ -134,7 +134,7 @@ describe('the wiring', () => {
   test('the stream_event handler is the one a poll row goes through, and a poll go-live skips the connect-snapshot guesses', () => {
     const main = ml('main.js')
     expect(main).toContain("return type === 'stream_event' ? keepPolledStreamEvent(wrapped) : wrapped")
-    expect(main).toContain('if (!msg.polled && (_alreadyLive || _inGrace)) return')
+    expect(main).toContain('if (!msg.vetted && (_alreadyLive || _inGrace)) return')
   })
   test('a went-live / switched-to / went-offline row of a channel open as another tab also lands in the chat on screen', () => {
     const main = ml('main.js')
@@ -142,5 +142,62 @@ describe('the wiring', () => {
     expect(main).toMatch(
       /else if \(eventClass === 'event-online' \|\| eventClass === 'event-update' \|\| eventClass === 'event-offline'\) \{\s*showInReadingChat\(evt\)/,
     )
+  })
+})
+
+// the server sends a followed channel's line to every device, the one reading that channel's chat too: for a channel
+// open as a tab the follow line is handed to the room's handler, and one change is one row whichever comes first
+describe('the room frame and the followed-channel line are one change', () => {
+  const room = (o) => ({ type: 'stream_event', platform: 'twitch', channel: 'lirik', title: '', ...o })
+  const follow = (o) => ({ ...room(o), vetted: false })
+  const sw = (game, prevGame) => ({ eventType: 'stream:update', game, prevGame })
+
+  test('the room frame first, then the follow line: one row (with and without a previous game)', () => {
+    const p = page()
+    p.frame(room(sw('Dark Souls', 'Just Chatting')))
+    p.frame(follow(sw('Dark Souls', 'Just Chatting')))
+    p.frame(follow(sw('Dark Souls', '')))
+    expect(p.rows).toEqual(['lirik switched to Dark Souls'])
+  })
+
+  test('the follow line first, then the room frame: one row', () => {
+    const p = page()
+    p.frame(follow(sw('Dark Souls', 'Just Chatting')))
+    p.frame(room(sw('Dark Souls', '')))
+    p.frame(room(sw('Dark Souls', 'Just Chatting')))
+    expect(p.rows).toEqual(['lirik switched to Dark Souls'])
+  })
+
+  test('with no follow line at all (before the server change) the room frame alone is a row', () => {
+    const p = page()
+    p.frame(room(sw('Dark Souls', 'Just Chatting')))
+    expect(p.rows).toEqual(['lirik switched to Dark Souls'])
+  })
+
+  test('a switch back to an earlier game is a new row, twins or not', () => {
+    const p = page()
+    p.frame(room(sw('Dark Souls', 'Just Chatting')))
+    p.frame(follow(sw('Dark Souls', 'Just Chatting')))
+    p.frame(follow(sw('Just Chatting', 'Dark Souls')))
+    p.frame(room(sw('Just Chatting', 'Dark Souls')))
+    p.frame(room(sw('Dark Souls', 'Just Chatting')))
+    p.frame(follow(sw('Dark Souls', 'Just Chatting')))
+    expect(p.rows).toEqual([
+      'lirik switched to Dark Souls',
+      'lirik switched to Just Chatting',
+      'lirik switched to Dark Souls',
+    ])
+  })
+
+  test('a go-live and a sign-off told by both are one row each', () => {
+    const p = page()
+    p.frame(follow({ eventType: 'stream:online', game: 'Chess' }))
+    p.frame(room({ eventType: 'stream:online', game: 'Chess' }))
+    expect(p.rows).toEqual(['lirik went live Chess'])
+  })
+
+  test('the follow handler hands a tab channel its line to the room handler instead of dropping it', () => {
+    const main = ml('main.js')
+    expect(main).toContain("roomStreamEvent?.({ ...msg, type: 'stream_event', vetted: !!msg.fresh })")
   })
 })

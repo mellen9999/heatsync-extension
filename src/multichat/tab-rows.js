@@ -7,19 +7,20 @@
 const tabRows = new Map()
 const TAB_ROWS_MAX = 512
 
-// the page's one stream-event handler (main.js), set where it is made; a poll-made row goes through it like a frame
-let polledStreamEvent = null
+// the page's one stream-event handler (main.js), set where it is made: a poll-made row and a followed-channel line for a
+// channel open as a tab go through it like the room's own frame, so one change is one row
+let roomStreamEvent = null
 
 /** wrap the stream_event handler: every frame it takes also moves the book, and the poll can reach it */
 function keepPolledStreamEvent(handler) {
-  polledStreamEvent = handler
-  return (msg) => {
+  roomStreamEvent = (msg) => {
     const e =
       msg?.type === 'stream_event' && !msg.polled && tabRows.get(`${msg.platform}/${String(msg.channel).toLowerCase()}`)
     if (e && msg.eventType === 'stream:online') Object.assign(e, { on: true, miss: 0, game: msg.game || e.game })
     else if (e && msg.eventType === 'stream:offline') Object.assign(e, { on: false, miss: 0 })
     return handler(msg)
   }
+  return roomStreamEvent
 }
 
 /** channels still open keep a place in the book (a Set of platform/channel) */
@@ -43,9 +44,10 @@ function tellTabRows(platform, asked, liveNames, games, unknownKeys) {
     const game = games?.[channel] || ''
     const e = tabRows.get(k)
     const say = (eventType, g, prevGame) =>
-      polledStreamEvent?.({
+      roomStreamEvent?.({
         type: 'stream_event',
         polled: true,
+        vetted: true,
         title: '',
         eventType,
         platform,

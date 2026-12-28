@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: relay penuh, coba lagi nanti"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: tidak sedang live"
+  },
   "mc_settings_hover_reply": {
     "message": "salin + balas saat hover"
   },

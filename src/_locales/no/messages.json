@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: relay er full, prøver igjen senere"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: ikke live akkurat nå"
+  },
   "mc_settings_hover_reply": {
     "message": "kopier + svar ved hover"
   },

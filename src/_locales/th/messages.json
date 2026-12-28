@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: รีเลย์เต็ม จะลองใหม่ภายหลัง"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: ตอนนี้ไม่ได้ไลฟ์"
+  },
   "mc_settings_hover_reply": {
     "message": "คัดลอก + ตอบกลับเมื่อวางเมาส์"
   },

@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: relay on täynnä, yritetään myöhemmin"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: ei livenä juuri nyt"
+  },
   "mc_settings_hover_reply": {
     "message": "kopioi + vastaa osoitettaessa"
   },

@@ -18,7 +18,7 @@ let win
 let saved
 let cfg
 let toasts
-function rig(channel, { skip = new Set(), reply = null } = {}) {
+function rig(channel, { skip = new Set(), reply = null, ytOff = false } = {}) {
   win = new Window()
   const d = win.document
   d.body.innerHTML = '<span id="hs-mc-send-strip" hidden></span>'
@@ -38,6 +38,7 @@ function rig(channel, { skip = new Set(), reply = null } = {}) {
     'updateInputPlaceholder',
     'showToast',
     'HsNotifs',
+    'ytLegIsOff',
     `${ml('send-targets.js')}\n${ml('tab-legs.js')}\n${ml('send-strip.js')}\nreturn { updateSendStrip, sendStripPlaceholder, sendStripKey, sendStripTab }`,
   )
   const api = make(
@@ -55,6 +56,7 @@ function rig(channel, { skip = new Set(), reply = null } = {}) {
     () => api.updateSendStrip(),
     (m) => toasts.push(m),
     { emit: () => {} },
+    () => ytOff,
   )
   api.updateSendStrip()
   const host = d.getElementById('hs-mc-send-strip')
@@ -183,5 +185,37 @@ describe('the chips cost no row', () => {
       .join('\n')
     expect(chips).not.toMatch(/font-weight|border-radius: [1-9]/)
     expect(chips).toMatch(/\.hs-mc-send-chip\.is-on \{ background: var\(--hs-fg\); color: var\(--hs-bg\); \}/)
+  })
+})
+
+describe('a chip is struck through while its line cannot go there', () => {
+  const struck = (r, leg) => r.chip(leg).classList.contains('is-unlinked') || r.chip(leg).classList.contains('is-off-air')
+  const size = (r, leg) => {
+    const b = r.chip(leg)
+    return `${b.textContent}|${b.className.replace(/ is-(unlinked|off-air)/g, '')}`
+  }
+  test('struck when unlinked, struck when youtube is not on air, plain when linked and live', () => {
+    const live = rig({ ...TKY })
+    expect(struck(live, 'youtube')).toBe(false)
+    const unlinked = rig({ ...TKY }, { skip: new Set(['youtube']) })
+    expect(unlinked.chip('youtube').classList.contains('is-unlinked')).toBe(true)
+    const off = rig({ ...TKY }, { ytOff: true })
+    expect(off.chip('youtube').classList.contains('is-off-air')).toBe(true)
+    expect(off.chip('youtube').title).toContain('mc_social_yt_not_live')
+    // only [Y] is ever struck for youtube's word: twitch and kick chats work with the stream off
+    expect(struck(off, 'twitch') || struck(off, 'kick')).toBe(false)
+  })
+  test('the strike changes no size: the same tile and the same classes but the strike, and the rule is a decoration only', () => {
+    const [a, b, c] = [rig({ ...TKY }), rig({ ...TKY }, { skip: new Set(['youtube']) }), rig({ ...TKY }, { ytOff: true })]
+    expect(size(b, 'youtube')).toBe(size(a, 'youtube'))
+    expect(size(c, 'youtube')).toBe(size(a, 'youtube'))
+    const rule = CSS.match(/\.hs-mc-send-chip\.is-unlinked, \.hs-mc-send-chip\.is-off-air\s*\{([^}]*)\}/)
+    expect(rule[1].split(';').map((d) => d.trim()).filter(Boolean)).toEqual(['text-decoration: line-through'])
+  })
+  test('it is read from youtube\'s last word, set when that word comes (the poll), not per key', () => {
+    const SOCIAL = ml('social.js')
+    expect(SOCIAL).toContain("return s === 'not-live' || s === 'ended'")
+    expect(SOCIAL).toContain('ytLegStatus.set(targetChannelId, msg.status)')
+    expect(ml('send-strip.js')).not.toMatch(/keydown|keyup|input'/)
   })
 })

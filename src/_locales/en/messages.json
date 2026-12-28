@@ -6702,6 +6702,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: relay is full, retrying later"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: not live right now"
+  },
   "mc_settings_hover_reply": {
     "message": "copy + reply on hover"
   },

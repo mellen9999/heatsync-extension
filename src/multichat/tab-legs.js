@@ -338,8 +338,9 @@ function tabYtLegVideoId(ch, leg) {
  * platform, [T2] when the tab holds two or more), on when the line goes there.
  * @param {any} ch the tab
  * @param {Record<string, boolean>} on every joined leg id → the line goes there
- * @param {{skip?: Set<string>|null, forced?: string, alone?: boolean}} [o] skip = legs this account cannot send on;
- *   forced = the leg a reply goes to; alone = the reply goes there and nowhere else
+ * @param {{skip?: Set<string>|null, forced?: string, alone?: boolean, ytOff?: boolean}} [o] skip = legs this account cannot
+ *   send on; forced = the leg a reply goes to; alone = the reply goes there and nowhere else; ytOff = youtube has said
+ *   the tab's channel is not on air (the chip is struck through, as it is for a leg that cannot be sent on)
  */
 function tabSendChips(ch, on, o = {}) {
   const legs = tabLegList(ch)
@@ -352,6 +353,7 @@ function tabSendChips(ch, on, o = {}) {
     channel: l.channel,
     on: !!on[l.id],
     unlinked: !!(o.skip?.has(l.id) || o.skip?.has(l.platform)),
+    offAir: l.id === 'youtube' && !!o.ytOff,
     locked: !!o.alone || (!!o.forced && o.forced === l.id),
   }))
 }

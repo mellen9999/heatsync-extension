@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: הריליי מלא, ננסה שוב מאוחר יותר"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: לא בלייב כרגע"
+  },
   "mc_settings_hover_reply": {
     "message": "העתקה + תגובה במעבר עכבר"
   },

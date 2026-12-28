@@ -31,7 +31,12 @@ function sendStripState(ch) {
   const forced = answered ? answeredSendLeg(Object.keys(joined), opts) || '' : ''
   const alone = !!forced && !!replyAloneLeg(Object.keys(joined), opts)
   return {
-    chips: tabSendChips(ch, resolveSendTargets(ch.sendTargets, joined, opts), { skip, forced, alone }),
+    chips: tabSendChips(ch, resolveSendTargets(ch.sendTargets, joined, opts), {
+      skip,
+      forced,
+      alone,
+      ytOff: typeof ytLegIsOff === 'function' && ytLegIsOff(ch.id),
+    }),
     lock: forced ? { leg: forced, alone, user: String(replyState?.user || '').replace(/^@+/, '') } : null,
   }
 }
@@ -53,8 +58,10 @@ function sendStripPlaceholder(ch) {
   return words.n > 1 ? t('mc_ph_send_to_many', [String(words.n), words.names]) : t('mc_ph_send_to', [words.text])
 }
 
-/** a chip's full words: the platform and channel it names, what it is now, what a click does, its key */
-const sendChipTitle = (c, i, chips, alone) => {
+/** a chip's full words: the platform and channel it names, what it is now, what a click does, its key; a youtube channel not on air says so first */
+const sendChipTitle = (c, i, chips, alone) =>
+  c.offAir ? `${t('mc_social_yt_not_live')} · ${sendChipDoes(c, i, chips, alone)}` : sendChipDoes(c, i, chips, alone)
+const sendChipDoes = (c, i, chips, alone) => {
   const key = i < STRIP_KEYS ? String(i + 1) : ''
   const name = (d) => `${d.platform}:${d.channel}`
   if (c.unlinked) return t('mc_send_chip_unlinked', [name(c)])
@@ -90,7 +97,7 @@ function paintSendStrip(host, chips, alone) {
   }
   chips.forEach((c, i) => {
     const b = host.children[i]
-    const cls = `hs-mc-send-chip ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}`
+    const cls = `hs-mc-send-chip ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}${c.offAir ? ' is-off-air' : ''}`
     if (b.className !== cls) b.className = cls
     const pressed = String(c.on)
     if (b.getAttribute('aria-pressed') !== pressed) b.setAttribute('aria-pressed', pressed)

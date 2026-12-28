@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: 中繼已滿，稍後重試"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: 目前未開播"
+  },
   "mc_settings_hover_reply": {
     "message": "懸停顯示複製 + 回覆"
   },

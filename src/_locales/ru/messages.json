@@ -6671,6 +6671,9 @@
   "mc_social_yt_no_slot": {
     "message": "youtube: релей полон, повторим позже"
   },
+  "mc_social_yt_not_live": {
+    "message": "youtube: сейчас не в эфире"
+  },
   "mc_settings_hover_reply": {
     "message": "копировать + ответить при наведении"
   },

@@ -5,6 +5,7 @@
  *   bun scripts/soak-frames.ts out.jsonl [lines] [seed]     (default 160000 lines, seed 1)
  *                                                            also writes out.bare.jsonl: just the frame, one a line
  *   SOAK_CHURN=1 bun scripts/soak-frames.ts ...              every chatter but the painted ones is a new name (cap test)
+ *   SOAK_POOL=300 bun scripts/soak-frames.ts ...             only 300 people ever talk (is growth about names?)
  *   bun scripts/soak-frames.ts --emotes                      the room catalogue, as json, on stdout
  *
  * Line: {"c": room tab, "f": the frame, "i": the same line as raw twitch irc (twitch rooms only)}.
@@ -78,6 +79,8 @@ export function* frames(seed = 1) {
     if (x < 0.1) return { i: Math.floor(rnd() * 40), painted: true }
     // SOAK_CHURN=1: every other chatter is a never-seen name, so every name-keyed cache is pushed to its cap
     if (process.env.SOAK_CHURN) return { i: fresh++, painted: false }
+    // SOAK_POOL=n: only n people ever talk, so any growth that is left is not about names
+    if (process.env.SOAK_POOL) return { i: 40 + Math.floor(rnd() * Number(process.env.SOAK_POOL)), painted: false }
     if (x < 0.75) return { i: 40 + Math.floor(rnd() * 360), painted: false }
     // a new person now and then, and a long tail of old ones coming back
     if (rnd() < 0.5 && fresh < 30000) return { i: fresh++, painted: false }

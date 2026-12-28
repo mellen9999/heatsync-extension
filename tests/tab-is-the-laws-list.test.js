@@ -3,6 +3,7 @@
 // one the open tab's line goes to. Before this the overlay had its own comparator and its own
 // merged map, and Tab's first answer for a name could differ from what typing it sent.
 import { describe, expect, test } from 'bun:test'
+import { SETTINGS } from '../src/lib/settings-schema.js'
 import { lawOfferRig } from './helpers/law-offer-rig.js'
 
 const e = (id, source = '7tv', more = {}) => ({
@@ -218,6 +219,25 @@ describe('name0 and the colon', () => {
     expect(names(rig.findEmoteMatches('cat'))).toEqual(['cat', 'catKISS', 'catJAM'])
     rig.settings.colonListOrder = 'sideways'
     expect(names(rig.findEmoteMatches(':cat'))).toEqual(['cat', ':cat:', 'catKISS', 'catJAM', ':smiley_cat:'])
+  })
+})
+
+describe('`:` with nothing set', () => {
+  const unset = SETTINGS.find((s) => s.key === 'colonListOrder').default
+
+  test('":night": the night emoji lead, prefix then inside, the emotes follow; Tab takes the top one', () => {
+    const rig = world({ room: { nightBot: e('r1') } })
+    rig.settings.colonListOrder = unset
+    rig.emoji.push({ name: 'bridge_at_night', emoji: '🌉' }, { name: 'night_with_stars', emoji: '🌃' })
+    expect(names(rig.findEmoteMatches(':night'))).toEqual([':night_with_stars:', ':bridge_at_night:', 'nightBot'])
+  })
+
+  test('":3" is still the word ":3", and a bare word is not changed', () => {
+    const rig = world({ room: { ':3': e('r1'), nightBot: e('r2') } })
+    rig.settings.colonListOrder = unset
+    rig.emoji.push({ name: 'night_with_stars', emoji: '🌃' })
+    expect(names(rig.findEmoteMatches(':3'))).toEqual([':3'])
+    expect(names(rig.findEmoteMatches('night'))).toEqual(['nightBot'])
   })
 })
 

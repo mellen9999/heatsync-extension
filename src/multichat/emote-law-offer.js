@@ -475,7 +475,7 @@ function findEmoteMatches(search, more, src) {
     }
   }
   // "`:` list shows": emoji first and emoji only are the `:` list's own; Tab and the Tab list never ask for them.
-  // a value this build does not know is neither (emotes first)
+  // emoji first is the default; a value this build does not know is emotes first
   const order = isColonSearch && !src ? getSetting('colonListOrder') : null
   const emojiFirst = isColonSearch && (src ? !!src.emojiFirst : order === 'emoji')
   const emojiOnly = isColonSearch && (src ? !!src.emojiOnly : order === 'emojiOnly')

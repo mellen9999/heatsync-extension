@@ -23,7 +23,7 @@
     "chatFilterRules": {"type":"text","scope":"local-mirror","default":"[]","maxLen":524288},
     "chatPosition": {"type":"enum","scope":"sync","default":"right","options":["right","bottom","left","top","hidden"]},
     "chatPositionPrevious": {"type":"enum","scope":"sync","default":"right","options":["right","bottom","left","top"]},
-    "colonListOrder": {"type":"enum","scope":"sync","default":"emotes","options":["emotes","emoji","emojiOnly"]},
+    "colonListOrder": {"type":"enum","scope":"sync","default":"emoji","options":["emotes","emoji","emojiOnly"]},
     "crossFollowKick": {"type":"bool","scope":"sync","default":true},
     "crossFollowTwitch": {"type":"bool","scope":"sync","default":true},
     "customFontName": {"type":"text","scope":"sync","default":"","maxLen":64},

@@ -910,7 +910,7 @@ const SETTINGS = [
     // the picker search keep the one order. Bridged to heatsync.org's colonListOrder (server/lib/settings-bridge.ts).
     key: 'colonListOrder',
     type: 'enum',
-    default: 'emotes',
+    default: 'emoji',
     scope: 'sync',
     category: 'chat',
     section: 'input',

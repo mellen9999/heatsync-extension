@@ -288,6 +288,7 @@ jobs:
           bun scripts/render-bare-names.ts
           bun scripts/render-overlay-emote.ts
           bun scripts/render-ctx-reload.ts
+          bun scripts/render-send-matrix.ts
 
   # What an action costs the page, in counts: style recalcs and layouts per action (per frame, for a
   # drag), nodes changed, long tasks over 50ms, each the LEAST of 5 repetitions against

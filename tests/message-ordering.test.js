@@ -37,6 +37,10 @@ import {
 import { CircularBuffer } from '../src/multichat/irc.js'
 import { mainSource } from './main-src.js'
 
+// the visual clock is module state shared by every test file in the run: one that leaves it on a
+// small or old time holds it there, and a live youtube row then orders before its own send time
+beforeEach(() => _resetVisualNow())
+
 const MAIN_SRC = mainSource()
 const SOCIAL_SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')
 

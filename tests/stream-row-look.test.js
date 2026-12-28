@@ -1,4 +1,4 @@
-// A went-live row reads as the terminal draws it: `● went live — game` in green, then ` · ` and the stream's
+// A went-live row reads as the terminal draws it: `● went live — game` in red, then ` · ` and the stream's
 // title; a game switch `→ switched to game` in cyan, no title. Both stay on the olive stream-event row.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -11,7 +11,7 @@ const MAIN = mainSource()
 const CSS = read('src', 'multichat', 'styles', '02-tab-bar.css')
 
 describe('streamRowLook', () => {
-  test('a went-live row is a green label with the game, and carries the title', () => {
+  test('a went-live row is a red mark, label and game, and carries the title', () => {
     const l = streamRowLook('event-online', '[cyr] ◆ went live — Doom', 'speedruns all night')
     expect(l).toEqual({ kind: 'live', glyph: '●', what: 'went live — Doom', title: 'speedruns all night' })
   })
@@ -51,8 +51,8 @@ describe('the row wears it', () => {
   test('the three producers store the title with the row', () => {
     expect(MAIN.match(/title: streamRowLook\(eventClass, text, (?:msg|e)\.title\)\?\.title \|\| ''/g)?.length).toBe(3)
   })
-  test('green for live, cyan for a switch, white title, dim dot', () => {
-    expect(CSS).toMatch(/\.hs-evt-live\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-green\)/)
+  test('red for live (mark, label, game), cyan for a switch, white title, dim dot', () => {
+    expect(CSS).toMatch(/\.hs-evt-live\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-red\)/)
     expect(CSS).toMatch(/\.hs-evt-switch\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-cyan\)/)
     expect(CSS).toMatch(/\.hs-evt-title\s*\{\s*color:\s*var\(--hs-fg\)/)
     expect(CSS).toMatch(/\.hs-evt-sep\s*\{\s*color:\s*var\(--hs-dim\)/)

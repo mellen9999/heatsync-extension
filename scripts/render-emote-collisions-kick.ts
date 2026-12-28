@@ -283,21 +283,29 @@ try {
   check(cats[0] === 'catJAM' && cats[1] === 'catKISS', `n. the room's catJAM, then your catKISS (got ${JSON.stringify(cats)})`)
   const colon = await typeIn(':catj')
   check(colon[0] === 'catJAM', `n. the \`:\` list offers emotes, the room's first (got ${JSON.stringify(colon)})`)
-  const colonAll = await typeIn(':cat')
   const isEmoji = (x: string) => x.startsWith(':emoji:')
+  // nothing set: emoji first
+  const unset = await typeIn(':cat')
+  // the box shows 8 rows: the cat emoji fill them
+  check(unset[0] === ':emoji::cat:' && unset.every(isEmoji), `n. with nothing set the \`:\` list leads with the emoji (got ${JSON.stringify(unset)})`)
+  const setOrder = async (order: string) => {
+    const pop = await c.newPage()
+    await pop.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
+    await pop.evaluate(async (colonListOrder: string) => {
+      // @ts-ignore — extension page
+      await chrome.storage.sync.set({ ui_settings: { subsystems: { 'overlay-kick': false }, colonListOrder } })
+    }, order)
+    await pop.close()
+    await p.waitForTimeout(800)
+  }
+  await setOrder('emotes')
+  const colonAll = await typeIn(':cat')
   const firstOther = colonAll.findIndex((x, i) => i > 0 && isEmoji(x))
   check(
     colonAll[0] === ':emoji::cat:' && colonAll[1] === 'catJAM' && firstOther > 1 && colonAll.slice(firstOther).every(isEmoji),
     `n. the \`:\` list leads with the emoji named exactly what was typed, then the emotes, then the other emoji (got ${JSON.stringify(colonAll)})`,
   )
-  const sy = await c.newPage()
-  await sy.goto(`chrome-extension://${id}/popup.html`, { waitUntil: 'load' })
-  await sy.evaluate(async () => {
-    // @ts-ignore — extension page
-    await chrome.storage.sync.set({ ui_settings: { subsystems: { 'overlay-kick': false }, colonListOrder: 'emoji' } })
-  })
-  await sy.close()
-  await p.waitForTimeout(800)
+  await setOrder('emoji')
   const emojiFirst = await typeIn(':cat')
   check(emojiFirst[0]?.startsWith(':emoji:'), `n. with the \`:\` setting on emoji first, every emoji leads (got ${JSON.stringify(emojiFirst)})`)
   const tabKeep = await typeIn('cat')

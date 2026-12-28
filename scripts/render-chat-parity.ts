@@ -158,7 +158,8 @@ function readRows() {
     }
     if (fill) row.fill = fill
     out.push(row)
-    raw.push(`${el.dataset.msgTime} ${el.outerHTML}`)
+    const m = (el as any)._hsMsg
+    raw.push(`${el.dataset.msgTime} hsEmotes=${Object.keys(m?.hsEmotes || {})} history=${!!m?.isHistory} ${el.outerHTML}`)
   }
   return { rows: out, whispers, raw }
 }
@@ -210,7 +211,7 @@ try {
       code = 1
       const n = Math.max(rows.length, want.length)
       for (let i = 0; i < n; i++) {
-        if (!same(want[i], rows[i])) console.error(`row ${i}\n  want  ${JSON.stringify(want[i])}\n  drawn ${JSON.stringify(rows[i])}`)
+        if (!same(want[i], rows[i])) console.error(`row ${i}\n  want  ${JSON.stringify(want[i])}\n  drawn ${JSON.stringify(rows[i])}\n  held  ${raw[i]?.slice(0, 900)}`)
       }
       if (!same(FIX.whispers, whispers)) console.error(`whispers\n  want  ${JSON.stringify(FIX.whispers)}\n  drawn ${JSON.stringify(whispers)}`)
     }

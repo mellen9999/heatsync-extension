@@ -22,6 +22,7 @@
     "test:parity": "bun run build.js chrome --minify && bun scripts/render-chat-parity.ts",
     "test:ctrlk": "bun run build.js chrome --minify && bun scripts/render-ctrlk.ts",
     "shots:store": "bun run build.js chrome --minify --no-test && bun scripts/render-store-shots.ts",
+    "test:tabbox": "bun run build.js chrome --minify --no-test && bun scripts/render-tab-box.ts",
     "test:paint-gate": "bun scripts/render-paint-gate.ts",
     "test:rtl": "bun run build.js chrome --minify && bun scripts/render-rtl.ts",
     "test:emotes": "bun run build.js chrome --minify && bun scripts/render-emote-collisions.ts && bun scripts/render-emote-collisions-native.ts && bun scripts/render-emote-collisions-kick.ts && bun scripts/render-emote-favorites.ts && bun scripts/render-emote-big.ts && bun scripts/render-emote-stack-open.ts && bun scripts/render-emote-clock.ts && bun scripts/render-tab-cycle.ts && bun scripts/render-tab-cycle-kick.ts && bun scripts/render-tab-slow.ts && bun scripts/render-return-tail.ts && bun scripts/render-bare-names.ts && bun scripts/render-name-paint-font.ts && bun scripts/render-overlay-emote.ts && bun scripts/render-picker-scroll.ts",

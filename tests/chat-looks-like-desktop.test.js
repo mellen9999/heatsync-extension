@@ -38,7 +38,9 @@ test('the panel draws the system monospace unless a pick says otherwise; a saved
 })
 
 // ── tabs ────────────────────────────────────────────────────────────────────
-test('tab labels: unread and active are bold, a read tab keeps the idle gray at normal weight', () => {
+// bold is a 0.6px stroke on the same glyphs, never font-weight: a bolder face (or the browser's made-up bold on a
+// face with none) is wider, and the tab moved when a state changed (scripts/render-tab-box.ts measures the box)
+test('tab labels: unread and active are bold, a read tab keeps the idle gray at normal weight, the box never moves', () => {
   expect(decls(TABS, '.hs-mc-tab')).toMatch(/font-weight:\s*400\s*!important/)
   expect(decls(TABS, '.hs-mc-tab')).toMatch(/color:\s*var\(--hs-dim\)/)
   for (const sel of [
@@ -48,13 +50,16 @@ test('tab labels: unread and active are bold, a read tab keeps the idle gray at 
     '.hs-mc-tab.has-stream-event',
     '.hs-mc-tab.active',
   ]) {
-    expect(decls(TABS, sel)).toMatch(/font-weight:\s*700\s*!important/)
+    expect(decls(TABS, sel)).toMatch(/-webkit-text-stroke:\s*0\.6px\s*!important/)
+    expect(decls(TABS, sel)).not.toMatch(/font-weight/)
   }
   // mentions / whispers carry has-new with nothing unread: they read as read
   const quiet = TABS.slice(TABS.indexOf('.hs-mc-tab[data-tab="mentions"].has-new:not(.has-mentions)'))
-  expect(quiet.slice(0, quiet.indexOf('}'))).toMatch(/font-weight:\s*400\s*!important/)
+  expect(quiet.slice(0, quiet.indexOf('}'))).toMatch(/-webkit-text-stroke:\s*0\s*!important/)
+  expect(quiet.slice(0, quiet.indexOf('}'))).not.toMatch(/font-weight/)
   // the selected live tab is bold as well
-  expect(TABS).toMatch(/\[data-tab="live"\]\.active \{ font-weight: 700 !important; \}/)
+  expect(TABS).toMatch(/\[data-tab="live"\]\.active \{ -webkit-text-stroke: 0\.6px !important; \}/)
+  expect(decls(TABS, '.hs-mc-tab')).not.toMatch(/font-weight:\s*[5-9]00/)
 })
 
 test('white background and black text stay the hover and active look', () => {

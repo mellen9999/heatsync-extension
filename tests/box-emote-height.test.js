@@ -31,14 +31,13 @@ test('the box is never shorter than a line holding an emote, and its cap follows
 })
 
 test('the + and the heatsync button fill the box: squares of its height, the glyphs big against it, hover and press white', () => {
-  for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
-    const d = decls(input, id)
-    expect(d).toContain('width: var(--hs-box-row);')
-    expect(d).toContain('height: var(--hs-box-row);')
-    expect(d).toContain('border-radius: 0;')
-    expect(input).toContain(`${id}:hover,\n    ${id}:active {\n      background: var(--hs-fg);`)
-  }
-  expect(decls(input, '#hs-mc-attach-btn')).toContain('font-size: calc(var(--hs-box-row) * 3 / 4);')
+  const both = decls(input, '#hs-mc-attach-btn, #hs-mc-emote-btn')
+  expect(both).toContain('width: var(--hs-box-row);')
+  expect(both).toContain('height: var(--hs-box-row);')
+  expect(decls(input, '#hs-mc-attach-btn:is(:hover, :active), #hs-mc-emote-btn:is(:hover, :active)')).toContain(
+    'background: var(--hs-fg);',
+  )
+  expect(decls(input, '#hs-mc-attach-btn')).toContain('font: 700 calc(var(--hs-box-row) * 3 / 4) / 1 monospace;')
   expect(decls(input, '#hs-mc-emote-btn img')).toContain('width: calc(var(--hs-box-row) * 2 / 3);')
   // no later rule pins either back to a fixed size
   expect(input).not.toMatch(/#hs-mc-(attach|emote)-btn \{[^}]*width:\s*\d/)

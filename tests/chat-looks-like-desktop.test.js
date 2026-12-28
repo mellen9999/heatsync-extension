@@ -100,10 +100,9 @@ test("the box is the desktop app's size: 20px lines no shorter than an emote's, 
   expect(css('11-input-composer.css')).toMatch(/#hs-mc-input:has\(img\[data-hs-mods\]\) \{ max-height: none/)
   expect(box).toMatch(/line-height:\s*20px/)
   expect(box).toMatch(/font-size:\s*var\(--hs-mc-base-size,\s*15px\)/)
-  for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
-    expect(decls(input, id)).toMatch(/width:\s*var\(--hs-box-row\)/)
-    expect(decls(input, id)).toMatch(/height:\s*var\(--hs-box-row\)/)
-  }
+  const buttons = decls(input, '#hs-mc-attach-btn, #hs-mc-emote-btn')
+  expect(buttons).toMatch(/width:\s*var\(--hs-box-row\)/)
+  expect(buttons).toMatch(/height:\s*var\(--hs-box-row\)/)
   const bar = css('04-native-chat-shell.css')
   const barRule = decls(bar, '#hs-mc-inputbar')
   expect(barRule).toMatch(/padding:\s*0;/)

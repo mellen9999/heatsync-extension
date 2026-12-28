@@ -421,55 +421,30 @@
     }
 
     /* Both buttons are squares as wide as the box is tall (--hs-box-row: a line holding the chat's emote), so they fill
-       its height whatever the emote size is; the plus and the logo are two thirds and three quarters of it. The bar's
-       align-items:flex-start keeps them on the first line of a box that grew. Hover and press invert like
-       everything else. */
-    #hs-mc-emote-btn {
+       its height whatever the emote size is; the plus ("+" as on heatsync.org and the apps, a text glyph, never an svg)
+       is three quarters of it and the logo two thirds. The bar's align-items:flex-start keeps them on the first line of a
+       box that grew. Hover and press invert like everything else. */
+    #hs-mc-attach-btn, #hs-mc-emote-btn {
       width: var(--hs-box-row);
       height: var(--hs-box-row);
       padding: 0;
-      background: var(--hs-bg);
-      border: none;
-      border-radius: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: none;
-    }
-    #hs-mc-emote-btn img {
-      width: calc(var(--hs-box-row) * 2 / 3);
-      height: calc(var(--hs-box-row) * 2 / 3);
-      display: block;
-    }
-    #hs-mc-emote-btn:hover,
-    #hs-mc-emote-btn:active {
-      background: var(--hs-fg);
-    }
-
-    /* Attach button — a big bold "+" as on heatsync.org and the apps (text glyph, never an svg). */
-    #hs-mc-attach-btn {
-      padding: 0;
-      width: var(--hs-box-row);
-      height: var(--hs-box-row);
       background: var(--hs-bg);
       color: var(--hs-fg);
       border: none;
-      border-radius: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       transition: none;
-      font-family: monospace;
-      font-weight: 700;
-      font-size: calc(var(--hs-box-row) * 3 / 4);
-      line-height: 1;
     }
-    #hs-mc-attach-btn:hover,
-    #hs-mc-attach-btn:active {
+    #hs-mc-attach-btn { font: 700 calc(var(--hs-box-row) * 3 / 4) / 1 monospace; }
+    #hs-mc-emote-btn img {
+      width: calc(var(--hs-box-row) * 2 / 3);
+      height: auto;
+      display: block;
+    }
+    #hs-mc-attach-btn:is(:hover, :active), #hs-mc-emote-btn:is(:hover, :active) {
       background: var(--hs-fg);
       color: var(--hs-bg);
     }

@@ -1,4 +1,5 @@
     /* Input styles (used in #hs-mc-inputbar) */
+    #hs-mc-inputbar { --hs-box-row: calc(var(--hs-emote-size, 32px) + 4px); }
     #hs-mc-input {
       flex: 1;
       /* Explicit floor + box model: without these the empty contenteditable
@@ -8,13 +9,12 @@
          right because Tailwind's *{box-sizing:border-box} happened to bleed
          in. Pin both so all platforms render one full line. */
       box-sizing: border-box;
-      /* floor is the empty/text-only height — emote chips grow the box past
-         this, so it only needs to clear one 13px line, not an emote. 28px =
-         17px line + 5px*2 pad + 1px*2 border, tight but never clips a line. */
-      min-height: 20px;
-      /* the desktop app's box: one 20px line growing upward to four, 4px in on the left, nothing above or below,
-         buttons flush on the right */
-      max-height: 80px;
+      /* what you type is what is sent: a chip is the chat row's picture at its height, and the box is never shorter
+         than a line holding one (the chat's 32px picture and its 2px above and below), so typing an emote moves
+         nothing. a text-only line sits in the middle of it. four 20px lines of text, or two of emotes. */
+      min-height: var(--hs-box-row);
+      align-content: safe center;
+      max-height: max(80px, calc(2 * var(--hs-box-row) + 8px));
       overflow-y: auto;
       scrollbar-width: none;
       padding: 0 0 0 4px;
@@ -131,7 +131,7 @@
       /* 3px past the 4px text origin: the caret of an empty box stands at the origin, so it never covers the hint's
          first letter (the desktop app parks its caret 3px left of the hint for the same reason) */
       inset-inline-start: 7px;
-      top: 0;
+      top: calc((var(--hs-box-row) - 20px) / 2);
       /* Single line — long placeholders (resub-share mode) were wrapping
          below the input box because absolute placement leaves the text
          unconstrained. Clip with ellipsis if it overflows. */
@@ -162,10 +162,10 @@
          explicit inline-block the bare chip breaks onto its own line and the
          input balloons. Twitch has no such reset, so this was Kick-only. */
       display: inline-block;
-      height: var(--hs-emote-size, 32px);
+      height: calc(var(--hs-emote-size, 32px) * var(--hs-os, 1));
       width: auto;
-      max-width: 192px;
-      vertical-align: text-bottom;
+      max-width: calc(100% - 4px);
+      vertical-align: middle;
       margin: 0 2px;
       object-fit: contain;
       cursor: pointer;
@@ -342,16 +342,16 @@
     .hs-mc-slash-row:hover .hs-mc-slash-name,
     .hs-mc-slash-row.selected .hs-mc-slash-name { color: var(--hs-bg); }
     /* n/limit — only within 10% of the cap; colored text, no fill */
-    #hs-mc-charcount { flex: 0 0 auto; align-self: flex-start; padding: 0 4px; font-size: var(--hs-mc-base-size, 15px); line-height: 20px; color: var(--hs-yellow); }
+    #hs-mc-charcount { flex: 0 0 auto; align-self: flex-start; padding: 0 4px; font-size: var(--hs-mc-base-size, 15px); line-height: var(--hs-box-row); color: var(--hs-yellow); }
     #hs-mc-charcount[hidden] { display: none; }
     /* the send chips (send-strip.js): `[T] [K] [Y]`, a square chip per leg of a tab with two or more, at the box's left
        edge on the box's own line (the desktop app's chips). On = reverse video (white behind black), off = dim; the
        weight never changes. No names (the chip's title has the words, the box's placeholder says where the line goes)
        and no row of its own, so the bar is no taller. Chips that do not fit scroll in their own span, never wrap. */
-    #hs-mc-send-strip { flex: 0 0 auto; align-self: stretch; display: flex; align-items: stretch; gap: 0; min-height: 20px; max-width: 45%; margin: 0; box-sizing: border-box; border: 0; background: var(--hs-bg); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; font-size: var(--hs-mc-base-size, 15px); line-height: 20px; }
+    #hs-mc-send-strip { flex: 0 0 auto; align-self: stretch; display: flex; align-items: stretch; gap: 0; min-height: var(--hs-box-row); max-width: 45%; margin: 0; box-sizing: border-box; border: 0; background: var(--hs-bg); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; font-size: var(--hs-mc-base-size, 15px); line-height: 20px; }
     #hs-mc-send-strip::-webkit-scrollbar { display: none; }
     #hs-mc-send-strip[hidden] { display: none; }
-    .hs-mc-send-chip { color: var(--hs-dim); flex: 0 0 auto; margin: 0; padding: 0 4px; border: 0; border-radius: 0; background: var(--hs-bg); font: inherit; line-height: 20px; cursor: pointer; white-space: nowrap; }
+    .hs-mc-send-chip { color: var(--hs-dim); flex: 0 0 auto; margin: 0; padding: 0 4px; border: 0; border-radius: 0; background: var(--hs-bg); font: inherit; line-height: var(--hs-box-row); cursor: pointer; white-space: nowrap; }
     .hs-mc-send-chip.is-off { color: var(--hs-dim); }
     .hs-mc-send-chip.is-on { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-mc-send-chip.is-locked { cursor: default; }
@@ -386,6 +386,7 @@
          typed text glyph-for-glyph for over-limit red coloring; any mismatch
          offsets the red text from what's actually typed. */
       padding: 0 0 0 4px;
+      align-content: safe center;
       font-size: var(--hs-mc-base-size, 15px);
       line-height: 20px;
       font-family: inherit;
@@ -418,7 +419,7 @@
        (align-items:center means the tallest child sets bar height). */
     #hs-mc-emote-btn {
       width: 30px;
-      height: 20px;
+      height: var(--hs-box-row);
       padding: 0;
       background: var(--hs-bg);
       border: none;
@@ -443,7 +444,7 @@
     #hs-mc-attach-btn {
       padding: 0;
       width: 30px;
-      height: 20px;
+      height: var(--hs-box-row);
       background: var(--hs-bg);
       color: var(--hs-fg);
       border: none;
@@ -600,9 +601,7 @@
     /* a finger needs more than the desktop's 20px line: the box and its buttons grow, and the text is 16px so a phone
        does not zoom into the field */
     @media (pointer: coarse) {
-      #hs-mc-input { min-height: 32px; padding-block: 6px; font-size: 16px; }
-      #hs-mc-input-highlight { padding-block: 6px; font-size: 16px; }
-      #hs-mc-attach-btn, #hs-mc-emote-btn { height: 32px; min-width: 36px; }
-      #hs-mc-send-strip { min-height: 32px; }
-      #hs-mc-charcount, .hs-mc-send-chip { line-height: 32px; }
+      #hs-mc-input { font-size: 16px; }
+      #hs-mc-input-highlight { font-size: 16px; }
+      #hs-mc-attach-btn, #hs-mc-emote-btn { min-width: 36px; }
     }

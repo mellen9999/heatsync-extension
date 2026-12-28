@@ -91,18 +91,18 @@ test('the input box is flat: no visible frame at rest, in focus or when locked',
   expect(decls(input, '#hs-mc-input-highlight')).toMatch(/padding:\s*0 0 0 4px/)
 })
 
-test("the box is the desktop app's size: one 20px line, up to four, 15px, buttons 30x20 flush", () => {
+test("the box is the desktop app's size: 20px lines no shorter than an emote's, 15px, buttons 30 wide flush", () => {
   const input = css('11-input-composer.css')
   const box = decls(input, '#hs-mc-input')
-  expect(box).toMatch(/min-height:\s*20px/)
-  expect(box).toMatch(/max-height:\s*80px/)
+  expect(box).toMatch(/min-height:\s*var\(--hs-box-row\)/)
+  expect(box).toMatch(/max-height:\s*max\(80px,/)
   // a modified chip is held whole: the four-line cap is for text
   expect(css('11-input-composer.css')).toMatch(/#hs-mc-input:has\(img\[data-hs-mods\]\) \{ max-height: none/)
   expect(box).toMatch(/line-height:\s*20px/)
   expect(box).toMatch(/font-size:\s*var\(--hs-mc-base-size,\s*15px\)/)
   for (const id of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
     expect(decls(input, id)).toMatch(/width:\s*30px/)
-    expect(decls(input, id)).toMatch(/height:\s*20px/)
+    expect(decls(input, id)).toMatch(/height:\s*var\(--hs-box-row\)/)
   }
   const bar = css('04-native-chat-shell.css')
   const barRule = decls(bar, '#hs-mc-inputbar')

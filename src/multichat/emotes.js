@@ -1808,6 +1808,9 @@ function createInputEmoteImg(emoteName) {
   const img = document.createElement('img')
   img.className = 'hs-input-emote'
   img.alt = emoteName
+  // a bttv emote taller than the baseline draws taller in a chat row (--hs-os): the chip draws the same
+  const os = _hsEmoteOversize(emote)
+  if (os) img.style.setProperty('--hs-os', os)
   // a picture still on its way shows the name in its place, never an empty box (hsPictureReady)
   hsPictureReady.pictureWhenReady(img, getChatResUrl(emote.url, emote.variants))
   img.dataset.emoteName = emoteName

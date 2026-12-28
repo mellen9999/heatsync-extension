@@ -136,10 +136,14 @@ async function channelEmote(p: any, env: any, ch: string): Promise<string | null
     const map = typeof channelEmotesMap !== 'undefined' ? channelEmotesMap : {}
     return Object.entries(map)
       .filter(([k, v]) => k.toLowerCase().endsWith(`/${ch.toLowerCase()}`) && Array.isArray(v))
-      .flatMap(([, v]) => (v as { name: string }[]).map((e) => e.name))
+      .flatMap(([, v]) => v as { name: string; source: string }[])
+      .filter((e) => /^[A-Za-z0-9_]{4,20}$/.test(e.name) && ['7tv', 'bttv', 'ffz'].includes(e.source))
+      .map((e) => e.name)
   }, ch)
   const drawn = await emoteOnScreen(p, set)
-  if (drawn) return drawn
+  // none drawn yet: any of the set will do, with no picker opened outside a step (a starved kick page
+  // threw there and took the whole scenario down)
+  if (drawn || set.length) return drawn || set[0]
   await openPicker(p)
   await sleep(SETTLE_MS)
   const listed = await p.$$eval('#hs-mc-emote-picker img.hs-mc-picker-emote', (e: HTMLImageElement[]) => {

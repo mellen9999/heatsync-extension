@@ -533,9 +533,8 @@ async function relayViaKickTab(message, { prefer = null, deadlineMs = 0, direct 
 // gives (kick-send-wire.js / kick-mod-wire.js). One fetch, never repeated:
 // whatever kick answers is final, a 401/403/419 included (its copy already says
 // to sign in again) and a timeout, a 429 or a 5xx, because the call may be done.
-// Only a fetch that threw a TypeError (network / cors) had no answer at all; it
-// reads as the sign-in prompt, whose button opens kick.com for the user — except while the browser itself
-// says it is offline: then it is the plain failure, never a prompt to log in again.
+// A fetch that threw a TypeError (network / cors) had no answer at all: the plain failure
+// (the page says "connection failed"), never the sign-in prompt. Only kick's own 401/403/419 says to sign in.
 /**
  * @param {{url: string, init: RequestInit}} req
  * @param {(r: Response) => Promise<any>} answer
@@ -546,11 +545,7 @@ async function kickFetchDirect(req, answer, thrown) {
   try {
     r = await fetch(req.url, req.init)
   } catch (e) {
-    // no answer at all reads as the sign-in prompt, unless the browser knows it has no network: a dead line is
-    // not a logout, and the words must not send the user to kick.com to log in again
-    return e?.name === 'TypeError' && navigator.onLine !== false
-      ? { ok: false, error: 'kick_not_logged_in' }
-      : thrown(e)
+    return thrown(e)
   }
   return answer(r)
 }

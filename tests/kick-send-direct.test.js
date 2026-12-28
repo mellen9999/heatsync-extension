@@ -4,7 +4,8 @@
  * popup per send): whatever the direct call meets, nothing is opened. One fetch,
  * never repeated: a 2xx, a 429, slow mode, a 400, a 5xx and a timeout are the
  * answer (the post may be in chat); a 401/403/419 is kick's own sign-in answer;
- * only a fetch that threw a TypeError (no answer at all) reads as "sign in".
+ * a fetch that threw a TypeError (no answer at all) is the plain failure, never a sign-in prompt: only kick's own
+ * 401/403/419 says to sign in.
  *
  * The real send code is carved out of the background parts (tests/kick-direct-world.js)
  * and run against a fake browser + a scripted fetch.
@@ -91,13 +92,13 @@ describe('kick send: never a window, never a second post', () => {
     })
   }
 
-  test('fetch threw before any answer (network / cors) → the sign-in prompt, nothing opened', async () => {
+  test('fetch threw before any answer (network / cors) → the plain failure, never a sign-in prompt, nothing opened', async () => {
     const w = world({
       fetchFn: async () => {
         throw new TypeError('Failed to fetch')
       },
     })
-    expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: false, error: 'kick_not_logged_in' })
+    expect(await w.sendKickMessageViaTab(555, 'hello')).toEqual({ ok: false, error: 'Failed to fetch' })
     expect(w.fetches.length).toBe(1)
     expect(w.opened.length).toBe(0)
   })

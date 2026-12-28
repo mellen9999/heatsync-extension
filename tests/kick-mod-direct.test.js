@@ -4,7 +4,7 @@
  * No kick window opens, ever (it used to be a kick.com/privacy-policy popup).
  * One fetch, never repeated: a 2xx, a 429, a 400, a 5xx and a timeout are the
  * answer; a 401/403/419 is kick's own refusal, handed back in words; a fetch that
- * threw a TypeError reads as the sign-in prompt. The tab's relay and the direct
+ * threw a TypeError (no answer at all) is the plain failure, never the sign-in prompt. The tab's relay and the direct
  * call build the same request from kick-mod-wire.js, so the two cannot drift.
  */
 
@@ -138,14 +138,14 @@ describe('kick mod: never a window, never a second call', () => {
     })
   }
 
-  test('fetch threw before any answer (network / cors) → the sign-in prompt, nothing opened', async () => {
+  test('fetch threw before any answer (network / cors) → the plain failure, never a sign-in prompt, nothing opened', async () => {
     const w = world({
       fetchFn: async () => {
         throw new TypeError('Failed to fetch')
       },
     })
     const r = await w.relayViaKickTab(CASES.ban, { direct: () => w.kickModDirect(CASES.ban) })
-    expect(r).toEqual({ ok: false, error: 'kick_not_logged_in' })
+    expect(r).toEqual({ ok: false, error: 'Failed to fetch' })
     expect(w.fetches.length).toBe(1)
     expect(w.opened.length).toBe(0)
   })
@@ -263,7 +263,7 @@ describe('kick chat mode, no kick tab: straight from the service worker', () => 
         throw new TypeError('Failed to fetch')
       },
     })
-    expect(await b.setKickChatModeViaTab(9, { x: 1 })).toEqual({ ok: false, error: 'kick_not_logged_in' })
+    expect(await b.setKickChatModeViaTab(9, { x: 1 })).toEqual({ ok: false, error: 'Failed to fetch' })
     for (const w of [a, b]) {
       expect(w.fetches.length).toBe(1)
       expect(w.opened.length).toBe(0)

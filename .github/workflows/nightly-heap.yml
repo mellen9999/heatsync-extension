@@ -377,7 +377,9 @@ jobs:
     # the 12-12 run, so 48.2 worst case + room
     timeout-minutes: 65
     # a shard on trial shows its own red and does not fail the night: its first runs on this runner
-    # are the measurement. the flag comes off after three clean runs in a row
+    # are the measurement. the flag comes off after three clean runs in a row, or on its `trial_until` day:
+    # until then the release gate prints a red trial shard as a warning, after it the shard is required
+    # (scripts/lib/release-gate.mjs). the day to come off: delete both `trial` and `trial_until` from its entry
     continue-on-error: ${{ matrix.trial == true }}
     strategy:
       # one shard's red must not cancel the other: each is its own answer
@@ -397,6 +399,7 @@ jobs:
           - shard: reader
             only: s20,s22
             trial: true
+            trial_until: '2027-01-27'
           - shard: oracle
             only: s25,s29
           - shard: words
@@ -406,6 +409,7 @@ jobs:
           - shard: native
             only: s24
             trial: true
+            trial_until: '2027-01-27'
           - shard: upgrade
             only: s26
             old: v1.7.126 v1.7.136

@@ -1,6 +1,8 @@
 // a store upload needs ci green AND a nightly green on the commit being released
 import { describe, expect, test } from 'bun:test'
-import { judgeGate, SKIP_STEP, SKIP_TITLE, shardSkips } from '../scripts/lib/release-gate.mjs'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { judgeGate, SKIP_STEP, SKIP_TITLE, shardSkips, trialReds, trialShards } from '../scripts/lib/release-gate.mjs'
 
 const SHA = 'a'.repeat(40)
 const run = (o) => ({
@@ -153,5 +155,61 @@ describe('shardSkips', () => {
         ],
       })[0].reason,
     ).toBe('yes')
+  })
+})
+
+describe('a shard on trial', () => {
+  const yaml = readFileSync(join(import.meta.dir, '..', '.github/workflows/nightly-heap.yml'), 'utf8')
+  const reds = (required) => [{ shard: 'reader', until: '2027-01-27', required, url: 'https://x/job/9' }]
+
+  test('every shard marked trial in the nightly has an end date, and only those', () => {
+    const trials = trialShards(yaml)
+    expect(Object.keys(trials).sort()).toEqual(['native', 'reader'])
+    const marked = [...yaml.matchAll(/- shard: (\w+)\n(?:(?!\s*- shard)[^\n]*\n)*?\s+trial: true/g)].map((m) => m[1])
+    expect(marked.sort()).toEqual(Object.keys(trials).sort())
+    for (const d of Object.values(trials)) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  test('a red trial job is read from the jobs; a green or unlisted one is not', () => {
+    const trials = { reader: '2027-01-27', native: '2027-01-27' }
+    const jobs = [
+      { name: 'e2e-live (reader)', conclusion: 'failure', url: 'u1' },
+      { name: 'e2e-live (native)', conclusion: 'success', url: 'u2' },
+      { name: 'e2e-live (words)', conclusion: 'failure', url: 'u3' },
+    ]
+    expect(trialReds(jobs, trials, '2026-12-28')).toEqual([
+      { shard: 'reader', until: '2027-01-27', required: false, url: 'u1' },
+    ])
+  })
+
+  test('the end day itself is still a trial; the day after, the shard is required', () => {
+    const jobs = [{ name: 'e2e-live (reader)', conclusion: 'failure', url: 'u' }]
+    expect(trialReds(jobs, { reader: '2027-01-27' }, '2027-01-27')[0].required).toBe(false)
+    expect(trialReds(jobs, { reader: '2027-01-27' }, '2027-01-28')[0].required).toBe(true)
+  })
+
+  test('before the end date a red trial shard is a printed warning and the gate stays open', () => {
+    const g = judgeGate({ sha: SHA, ci: [run()], nightly: [nightly({ trialReds: reds(false) })] })
+    expect(g.ok).toBe(true)
+    const w = g.lines.find((l) => l.warn)
+    expect(w.text).toContain('reader shard is red')
+    expect(w.text).toContain('on trial until 2027-01-27')
+    expect(w.text).toContain('https://x/job/9')
+  })
+
+  test('after the end date a red trial shard holds the release, like any shard', () => {
+    const g = judgeGate({ sha: SHA, ci: [run()], nightly: [nightly({ trialReds: reds(true) })] })
+    expect(g.ok).toBe(false)
+    expect(g.lines.find((l) => !l.ok).text).toContain('trial ended 2027-01-27')
+  })
+
+  test('a night whose trial shard was green wins over one where it was red and required', () => {
+    const g = judgeGate({
+      sha: SHA,
+      ci: [run()],
+      nightly: [nightly({ trialReds: reds(true) }), nightly({ databaseId: 2, trialReds: [] })],
+    })
+    expect(g.ok).toBe(true)
+    expect(g.lines.some((l) => l.warn)).toBe(false)
   })
 })

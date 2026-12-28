@@ -34,7 +34,7 @@ import { amoFetchWithRetry, amoHealthy } from './lib/amo-retry.js'
 import { disableOlderPending } from './lib/amo-supersede.js'
 import { publishChrome } from './lib/chrome-store.js'
 import { EDGE_LOCKED, EDGE_SAME, edgeClient } from './lib/edge-addons.js'
-import { CI_WORKFLOW, judgeGate, NIGHTLY_WORKFLOW, REPO, shardSkips } from './lib/release-gate.mjs'
+import { CI_WORKFLOW, judgeGate, NIGHTLY_WORKFLOW, REPO, shardSkips, trialReds, trialShards } from './lib/release-gate.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = dirname(__dirname)
@@ -807,8 +807,8 @@ function ghRuns(workflow, sha) {
   return JSON.parse(out)
 }
 
-/** the shards a green night skipped, with why: its jobs, and the annotations of the jobs that ran the skip step */
-function ghShardSkips(runId) {
+/** the shards a green night skipped (with why) and its trial shards that were red: its jobs, and the annotations of the jobs that ran the skip step */
+function ghNightShards(runId) {
   const gh = (...args) => JSON.parse(execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))
   const jobs = gh('run', 'view', String(runId), '-R', REPO, '--json', 'jobs').jobs
   const notes = {}
@@ -820,7 +820,9 @@ function ghShardSkips(runId) {
       // the reason cannot be read; shardSkips still names the shard
     }
   }
-  return shardSkips(jobs, notes)
+  const yaml = readFileSync(join(ROOT, '.github', 'workflows', NIGHTLY_WORKFLOW), 'utf8')
+  const today = new Date().toISOString().slice(0, 10)
+  return { skipped: shardSkips(jobs, notes), trialReds: trialReds(jobs, trialShards(yaml), today) }
 }
 
 /**
@@ -856,9 +858,13 @@ function releaseGateProblems(opts) {
   try {
     const nightly = ghRuns(NIGHTLY_WORKFLOW, sha)
     // a green night may have skipped a shard (no busy kick room): the gate counts that shard as not green
-    for (const r of nightly) if (r.status === 'completed' && r.conclusion === 'success') r.skipped = ghShardSkips(r.databaseId)
+    // and a trial shard may be red under a green night: a warning until its end date, required after it
+    for (const r of nightly) if (r.status === 'completed' && r.conclusion === 'success') Object.assign(r, ghNightShards(r.databaseId))
     const verdict = judgeGate({ sha, ci: ghRuns(CI_WORKFLOW, sha), nightly })
-    for (const l of verdict.lines) if (!l.ok) problems.push(l.text)
+    for (const l of verdict.lines) {
+      if (!l.ok) problems.push(l.text)
+      else if (l.warn) console.warn(`release gate: ${l.text}`)
+    }
     if (verdict.ok && !problems.length) console.log(`release gate: open. main ci and the nightly are green on ${sha.slice(0, 9)}`)
   } catch (e) {
     problems.push(`could not ask github for the runs (${String(e.message).split('\n')[0]}). is the github cli signed in? gh auth login`)

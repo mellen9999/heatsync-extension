@@ -9,6 +9,10 @@
  * job is green and says so in a step named SKIP_STEP, with the reason in an annotation. A skipped
  * shard is not a green shard: it holds the release, for its own line, with the reason printed. The
  * night's other shards stay green; a later night on the same commit with no skips opens the gate.
+ *
+ * A shard on trial (nightly-heap.yml: `trial: true` + `trial_until`) may be red without failing the night.
+ * Until its end date a red trial shard is a printed warning here, never a silent pass; after the date it is
+ * required, and a red one holds the release like any other.
  */
 
 export const REPO = 'mellen9999/heatsync-extension'
@@ -21,6 +25,27 @@ const done = (r) => r.status === 'completed'
 export const SKIP_STEP = 'shard skipped'
 /** the title of the annotation that carries the reason (scripts/e2e/run.ts) */
 export const SKIP_TITLE = 'e2e skipped'
+
+/** the e2e-live shards on trial, from the nightly workflow's matrix: shard -> last day of the trial (YYYY-MM-DD) */
+export function trialShards(yaml) {
+  const out = {}
+  for (const part of String(yaml).split(/^\s*- shard: /m).slice(1)) {
+    const until = /^\s*trial_until: '?(\d{4}-\d{2}-\d{2})/m.exec(part)?.[1]
+    if (until) out[/^\w+/.exec(part)[0]] = until
+  }
+  return out
+}
+
+/** the trial shards whose job was red on a night (`gh run view --json jobs`); `required` once `today` (YYYY-MM-DD) is past the end date */
+export function trialReds(jobs, trials, today) {
+  const out = []
+  for (const j of jobs) {
+    const shard = /^e2e-live \((.+)\)$/.exec(String(j.name))?.[1]
+    if (!shard || !(shard in trials) || !['failure', 'timed_out', 'cancelled'].includes(j.conclusion)) continue
+    out.push({ shard, until: trials[shard], required: today > trials[shard], url: j.url || '' })
+  }
+  return out
+}
 
 /**
  * The shards a night skipped, from its jobs (`gh run view --json jobs`) and each job's annotations
@@ -79,9 +104,10 @@ export function judgeGate({ sha, ci, nightly }) {
   // a green night with no skipped shard wins; among green nights that skipped, the one that skipped least
   const greens = nights.filter((r) => done(r) && r.conclusion === 'success')
   const skipsOf = (r) => r.skipped || []
-  const clean = greens.find((r) => !skipsOf(r).length)
-  const least = [...greens].sort((a, b) => skipsOf(a).length - skipsOf(b).length)[0]
-  const n = clean ? { state: 'green', run: clean } : least ? { state: 'green', run: least } : legOf(nights)
+  const redsOf = (r) => r.trialReds || []
+  const holds = (r) => skipsOf(r).length + redsOf(r).filter((t) => t.required).length
+  const best = [...greens].sort((a, b) => holds(a) - holds(b) || redsOf(a).length - redsOf(b).length)[0]
+  const n = best ? { state: 'green', run: best } : legOf(nights)
   lines.push({
     ok: n.state === 'green',
     text:
@@ -95,6 +121,20 @@ export function judgeGate({ sha, ci, nightly }) {
   })
 
   if (n.state === 'green') {
+    for (const t of redsOf(n.run)) {
+      lines.push(
+        t.required
+          ? {
+              ok: false,
+              text: `the nightly's ${t.shard} shard is red on ${at}, and its trial ended ${t.until}, so it is required now: ${t.url}. fix it, then dispatch the nightly again on the new commit`,
+            }
+          : {
+              ok: true,
+              warn: true,
+              text: `warning: the nightly's ${t.shard} shard is red on ${at} (${t.url}). it is on trial until ${t.until} and does not hold this release; after that date it will`,
+            },
+      )
+    }
     for (const k of skipsOf(n.run)) {
       lines.push({
         ok: false,

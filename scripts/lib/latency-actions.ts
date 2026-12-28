@@ -135,6 +135,8 @@ const tabSelected = (id: string) => `document.querySelector('${tab(id)}')?.getAt
 
 /** the add form open with the new channel typed in, Enter not yet pressed; the reason it could not be, or '' */
 async function typeNewChannel(c: Ctx): Promise<string> {
+  // a tab an earlier repetition could not remove would refuse this add as a duplicate
+  if (await c.d.eval((id: string) => !!document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${id}"]`), NEW)) await removeNewTab(c)
   await clickAt(c, tab('add'))
   await sleep(300)
   const at = await centre(c.d, '.hs-mc-ch-input')
@@ -144,12 +146,37 @@ async function typeNewChannel(c: Ctx): Promise<string> {
   return ''
 }
 
+/** the tab menu's remove item, once the menu is up: a fixed pause was too short on a slow hosted runner, and a failed remove left the tab for the next repetition to trip over */
+async function removeItem(c: Ctx): Promise<[number, number] | null> {
+  for (let i = 0; i < 20; i++) {
+    const item = await pointByText(c, '#hs-mc-ctx-menu [role="menuitem"]', 'remove|delete|close')
+    if (item) return item
+    await sleep(150)
+  }
+  return null
+}
+
 async function removeNewTab(c: Ctx) {
   await clickAt(c, tab(NEW), { right: true })
-  await sleep(250)
-  const item = await pointByText(c, '#hs-mc-ctx-menu [role="menuitem"]', 'remove|delete|close')
+  const item = await removeItem(c)
   if (item) await c.d.click(item[0], item[1])
   await sleep(500)
+}
+
+/** what the panel shows of the add flow, for the reason a tab never opened (the log keeps the first one) */
+async function addState(c: Ctx): Promise<string> {
+  const st = await c.d
+    .eval(
+      (id: string) => ({
+        tabs: [...document.querySelectorAll('#hs-mc-tabbar .hs-mc-tab[data-tab]')].map((t) => `${(t as HTMLElement).dataset.tab}${t.getAttribute('aria-selected') === 'true' ? '*' : ''}`).join(' '),
+        error: (document.querySelector('#hs-mc-messages [role="alert"]') as HTMLElement | null)?.textContent || '',
+        fields: [...document.querySelectorAll('.hs-mc-ch-input')].map((i) => (i as HTMLInputElement).value).join('|'),
+        has: !!document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${id}"]`),
+      }),
+      NEW,
+    )
+    .catch(() => null)
+  return st ? `tabs [${st.tabs}] error "${st.error}" fields "${st.fields}"` : 'panel state unreadable'
 }
 
 // the bar at the panel's left edge: on the twitch fixture the panel is body-mounted (no channel layout to dock in), whose bar is #hs-c-resize-handle
@@ -272,7 +299,8 @@ export const ACTIONS: Action[] = [
       await home(c)
       const typed = await typeNewChannel(c)
       if (typed) return fail(typed)
-      const s = await latency(c, { from: 'keydown', key: 'Enter', done: tabSelected(NEW) }, () => c.d.press('Enter'))
+      let s = await latency(c, { from: 'keydown', key: 'Enter', done: tabSelected(NEW) }, () => c.d.press('Enter'))
+      if (s.err) s = fail(`${s.err}: ${await addState(c)}`)
       await sleep(500)
       await removeNewTab(c)
       return s
@@ -289,9 +317,9 @@ export const ACTIONS: Action[] = [
       await c.d.press('Enter')
       await sleep(900)
       await clickAt(c, tab(NEW), { right: true })
-      await sleep(250)
-      const item = await pointByText(c, '#hs-mc-ctx-menu [role="menuitem"]', 'remove|delete|close')
+      const item = await removeItem(c)
       if (!item) return fail('no remove item in the tab menu')
+      await sleep(250) // the menu has settled before the click is counted
       const s = await latency(c, { from: 'click', done: `!document.querySelector('${tab(NEW)}')` }, () => c.d.click(item[0], item[1]))
       await sleep(400)
       return s

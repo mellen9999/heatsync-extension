@@ -137,10 +137,10 @@ const tabSelected = (id: string) => `document.querySelector('${tab(id)}')?.getAt
 async function typeNewChannel(c: Ctx): Promise<string> {
   // a tab an earlier repetition could not remove would refuse this add as a duplicate
   if (await c.d.eval((id: string) => !!document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${id}"]`), NEW)) await removeNewTab(c)
-  await clickAt(c, tab('add'))
+  const pressed = await clickAt(c, tab('add'))
   await sleep(300)
   const at = await centre(c.d, '.hs-mc-ch-input')
-  if (!at) return 'the add form did not open'
+  if (!at) return `the add form did not open (${pressed ? 'the + tab was pressed' : 'the + tab has no box'}): ${await addTabState(c)}`
   await c.d.click(at[0], at[1])
   await c.d.type(NEW)
   return ''
@@ -161,6 +161,30 @@ async function removeNewTab(c: Ctx) {
   const item = await removeItem(c)
   if (item) await c.d.click(item[0], item[1])
   await sleep(500)
+}
+
+/** where the + tab is and what sits on top of it, for a form that never opened (the log keeps the first reason) */
+async function addTabState(c: Ctx): Promise<string> {
+  const st = await c.d
+    .eval((sel: string) => {
+      const t = document.querySelector(sel) as HTMLElement | null
+      const bar = document.getElementById('hs-mc-tabbar')
+      const r = t?.getBoundingClientRect()
+      const b = bar?.getBoundingClientRect()
+      const top = r ? document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) : null
+      const sel2 = document.querySelector('#hs-mc-tabbar .hs-mc-tab[aria-selected="true"]') as HTMLElement | null
+      const n = (x: number | undefined) => Math.round(x ?? 0)
+      return {
+        tab: r ? `${n(r.x)},${n(r.y)} ${n(r.width)}x${n(r.height)}` : 'absent',
+        bar: b ? `${n(b.x)},${n(b.y)} ${n(b.width)}x${n(b.height)} scrolled ${n(bar?.scrollLeft)}` : 'absent',
+        top: top ? `${top.tagName.toLowerCase()}#${top.id}.${String(top.className).slice(0, 40)}` : 'none',
+        on: sel2?.dataset.tab || 'none',
+        inputs: document.querySelectorAll('.hs-mc-ch-input').length,
+        view: window.innerWidth + 'x' + window.innerHeight,
+      }
+    }, tab('add'))
+    .catch(() => null)
+  return st ? `+ tab at ${st.tab}, bar ${st.bar}, on top ${st.top}, selected ${st.on}, inputs ${st.inputs}, window ${st.view}` : 'panel state unreadable'
 }
 
 /** what the panel shows of the add flow, for the reason a tab never opened (the log keeps the first one) */

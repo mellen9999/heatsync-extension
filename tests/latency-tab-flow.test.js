@@ -26,3 +26,9 @@ test('an add that never opened its tab says what the panel showed', () => {
   expect(src).toContain('async function addState(c: Ctx)')
   expect(src).toContain('s = fail(`${s.err}: ${await addState(c)}`)')
 })
+
+test('an add form that never opened says where the + tab was and what sat on top of it', () => {
+  expect(src).toContain('async function addTabState(c: Ctx)')
+  expect(src).toContain('the add form did not open (')
+  expect(src).toContain('elementFromPoint')
+})

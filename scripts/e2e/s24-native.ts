@@ -158,6 +158,8 @@ const nativeCounts = (p: any, plat: Plat): Promise<[string, number][]> =>
     [ROWS[plat], NATIVE_IMG],
   )
 
+const GONE = 'no such emote in a row any more'
+
 /** the real right-click: the handler in content.js listens for contextmenu on the document */
 async function rightClickEmote(p: any, plat: Plat, name: string): Promise<string> {
   await p.bringToFront()
@@ -174,7 +176,7 @@ async function rightClickEmote(p: any, plat: Plat, name: string): Promise<string
       },
       [ROWS[plat], NATIVE_IMG, name],
     )
-    if (!found) return 'no such emote in a row any more'
+    if (!found) return GONE
     try {
       await p.locator('[data-e2e-rc]').click({ button: 'right', timeout: 4000 })
       return 'clicked'
@@ -465,20 +467,32 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
         }
         // the name both tabs hold most of: a fast chat moves its rows on under a name said once
         const common = shared(na, nb)
-        const X = common[0]
+        let X = common[0]
         const Y = common[1] ?? nb.map(([n]) => n).find((n) => n !== X)
         // tab B drew no site emote at all while A did: a chat that is quiet for emotes (it opened
         // later, so it holds fewer rows), the same "cannot judge" as the third-party check above. B
         // holding emotes and sharing none with A is still a finding
         if (!nb.length) info(`${name}: tab B held no native emote in 60s (tab A held ${na.length}): a quiet chat for emotes, the two-tab block is not judged`)
         else if (!X || !Y) bad(`${name}: the two tabs shared no native emote in 60s, cannot run the two-tab block`, { a: na.slice(0, 4).map(([n]) => n), b: nb.slice(0, 4).map(([n]) => n) })
-        else {
-          // snapshot which X pictures B already holds, so a later one is known as new
-          await b.evaluate(
-            ([sel, n]: [string, string]) => document.querySelectorAll(sel).forEach((i) => (i as HTMLImageElement).alt === n && i.setAttribute('data-e2e-old', '1')),
-            [NATIVE_IMG, X],
-          )
-          const how = await rightClickEmote(p, plat, X)
+        else twoTab: {
+          // a busy chat moves its rows on before the pointer gets there: aim at another name the tab
+          // still shows (nightly 12-28: nothing was clicked, and empty storage read as a lost block)
+          let how = GONE
+          for (const n of [X, ...(await nativeCounts(p, plat)).map(([n]) => n)]) {
+            if (n !== X && (priorNames || []).includes(n)) continue
+            X = n
+            // snapshot which X pictures B already holds, so a later one is known as new
+            await b.evaluate(
+              ([sel, n]: [string, string]) => document.querySelectorAll(sel).forEach((i) => (i as HTMLImageElement).alt === n && i.setAttribute('data-e2e-old', '1')),
+              [NATIVE_IMG, X],
+            )
+            how = await rightClickEmote(p, plat, X)
+            if (how !== GONE) break
+          }
+          if (how === GONE) {
+            info(`${name}: every emote in tab A scrolled off before it could be right-clicked: the two-tab block is not judged here`)
+            break twoTab
+          }
           await sleep(3000)
           const stored1 = (await readLocal(env, 'local_blocked_emote_names')) || []
           const onA = await blockedOnScreen(p, plat, X)
@@ -518,11 +532,11 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
 
           // the second name, from the other tab: both must be in storage, both tabs must show both
           await b.bringToFront()
-          let Y2 = Y
+          let Y2 = Y === X ? (nb.map(([n]) => n).find((n) => n !== X) ?? Y) : Y
           let how2 = await rightClickEmote(b, plat, Y2)
           // a busy chat moves its rows on: aim at another name the tab still shows
           for (const alt of (await nativeCounts(b, plat)).map(([n]) => n).filter((n) => n !== X && n !== Y)) {
-            if (how2 !== 'no such emote in a row any more') break
+            if (how2 !== GONE) break
             Y2 = alt
             how2 = await rightClickEmote(b, plat, Y2)
           }
@@ -534,7 +548,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
           const bX = await blockedOnScreen(b, plat, X)
           // nothing in tab B to right-click (a quiet chat drew no second emote): the second block
           // never happened, so only the first name is asked about
-          const noSecond = how2 === 'no such emote in a row any more'
+          const noSecond = how2 === GONE
           if (noSecond) info(`${name}: tab B shows no second emote to block: the two-tab write is not judged here`)
           check(
             noSecond ? `"${X}" is still blocked in storage and both tabs` : `"${Y2}" blocked from tab B leaves both names in storage and both tabs`,

@@ -62,7 +62,9 @@ describe('the notifiers wait on every job', () => {
   for (const file of ['workflows/ci.yml', 'workflows/nightly-heap.yml']) {
     test(`${file}: notify-failure needs every other job`, () => {
       const jobs = yaml(file).jobs
-      const others = Object.keys(jobs).filter((j) => j !== 'notify-failure')
+      // trace and standing are read on the run's summary page; the page itself goes out at once, so they are
+      // not waited on (the trace takes an hour). everything else must be
+      const others = Object.keys(jobs).filter((j) => !['notify-failure', 'trace', 'standing'].includes(j))
       const needs = [jobs['notify-failure'].needs].flat()
       expect(needs.sort(), 'a job the notifier does not wait on can fail without paging').toEqual(others.sort())
     })
@@ -71,8 +73,9 @@ describe('the notifiers wait on every job', () => {
   test('ci and the nightly both audit dependencies and scan for secrets', () => {
     for (const file of ['workflows/ci.yml', 'workflows/nightly-heap.yml']) {
       const text = read(file)
-      // the wrapper adds the dated accepted advisories (scripts/audit-allowlist.txt)
-      expect(text, file).toContain('run: scripts/audit-high.sh')
+      // the wrapper adds the dated accepted advisories (scripts/audit-allowlist.txt). a push audits only when
+      // the dependencies changed (the wrapper calls the same script); the nightly audits every night
+      expect(text, file).toMatch(/run: scripts\/audit-(high|if-deps-changed)\.sh/)
       expect(text, `${file} runs a bare bun audit that skips the allowlist`).not.toMatch(/run: bun audit/)
       expect(text, file).toMatch(/gitleaks\/gitleaks-action@[0-9a-f]{40}/)
     }

@@ -1,6 +1,9 @@
 name: nightly-heap
+# the 21:17Z fire is a heartbeat (see `on:`): the name says so, and a release or a red-night
+# comparison never takes a heartbeat for a full night
+run-name: nightly-heap${{ github.event.schedule == '17 21 * * *' && ' (heartbeat)' || '' }}
 
-# What a push-time run cannot afford to do, once or twice a day:
+# What a push-time run cannot afford to do, once a night (and by hand: `gh workflow run nightly-heap.yml --ref main`):
 #   heap-quick      the extension's memory on a page with no chat (ext-on minus
 #                   ext-off, budget in scripts/heap-budget.ts). ~9 min, no live
 #                   channels. The lived-in soak stays a manual run: it needs busy
@@ -9,6 +12,14 @@ name: nightly-heap
 #                   emote-collision renders, the interaction trace, and the
 #                   merged-tab bench against its recorded budget, and the action latency
 #                   (input to frame, twitch + kick pages, chromium + firefox) as a drift report.
+#   render          the real-browser render suite, four shards (it ran on every push; a push now
+#                   runs the unit suite, both builds and the smoke boot only).
+#   emotes          same-name emote collisions, favorites, big lines, the shared clock, tab cycling.
+#   latency-counts  style recalcs, layouts, nodes and long tasks per action, against scripts/latency-counts.json.
+#   range / trace   what changed since the last green night, written every night; on a red one the
+#                   failed checks run again on this commit and on the last green night's, and a
+#                   confirmed red is bisected to its commit (scripts/nightly/trace.ts). the answer is
+#                   on the trace job's summary page. the live-site shards are not run again: sites move.
 #   contracts       the three tests that compare this repo with the site repo,
 #                   run against the site's CURRENT main. A change on the site
 #                   side alone (no push here) turns this red within a day.
@@ -40,18 +51,54 @@ name: nightly-heap
 #                   s23 (row menu, cards, logs), s24 (overlay off) and s30 (the panel
 #                   in firefox) until each has three clean runs in a row. The reader
 #                   shard is on trial: its red shows on the job, not on the night.
-# Twice a day so the sentinel's 26h staleness window survives GitHub dropping
-# one cron fire (2026-10-19 did).
+# Twice a day so the sentinel's staleness window survives GitHub dropping one cron fire (2026-10-19
+# did): the 09:17Z fire runs the whole set, the 21:17Z fire is a heartbeat of contracts and
+# supply-chain only (~2 minutes), red for as long as the newest full night is (`standing`). A release
+# needs a full night green on its commit: by hand, or the 09:17Z one (docs/RELEASING.md).
 on:
   schedule:
-    - cron: '17 9,21 * * *'
+    # two entries, not '17 9,21': github tells a run which entry fired it (github.event.schedule),
+    # and the jobs below tell the full night from the heartbeat by it
+    - cron: '17 9 * * *'
+    - cron: '17 21 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # the commits and files since the last green night, written to the summary page every night (a
+  # green one too) and read by `trace` on a red one. Never reds the night: it is a reading, not a check
+  range:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      last_green: ${{ steps.range.outputs.last_green }}
+      words: ${{ steps.range.outputs.words }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # the range needs the history between two nights
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: commits and files since the last green night
+        id: range
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          HEAD_SHA: ${{ github.sha }}
+        run: bun scripts/nightly/range.ts
+
   heap-quick:
+    if: ${{ github.event.schedule != '17 21 * * *' }}
     runs-on: ubuntu-latest
     timeout-minutes: 28
     steps:
@@ -88,6 +135,7 @@ jobs:
         run: bun scripts/heap-budget.ts --quick
 
   browser-suites:
+    if: ${{ github.event.schedule != '17 21 * * *' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -160,6 +208,115 @@ jobs:
           bun run build.js firefox --minify --no-test
           bun scripts/latency-ext.ts --browser firefox --budget scripts/latency-budget.json
 
+  # The real-browser render suite (mock irc, all three platforms, picker, composer, per-site off
+  # switch), four shards. It ran on every push (8 minutes of wall); it runs here instead, and a
+  # release waits for it (docs/RELEASING.md). Unit k of the suite runs in shard (k mod 4) + 1
+  # (scripts/render/shard.ts, tests/render-shards-run-every-section-once.test.js).
+  render:
+    name: render ${{ matrix.shard }}/4
+    if: ${{ github.event.schedule != '17 21 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        run: bun install --frozen-lockfile
+
+      # same reason as heap-quick: playwright's own chromium, not branded chrome
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
+      - name: build
+        run: bun run build.js chrome --minify --no-test
+
+      - name: render (overlay geometry + behaviour in a real browser)
+        timeout-minutes: 25
+        env:
+          RENDER_SHARD: ${{ matrix.shard }}/4
+        run: bun scripts/render-extension.ts
+
+  # Same-name emote collisions (heatsync vs 7tv vs bttv vs ffz, overlay and native twitch + kick
+  # chat) against stand-in pages, then favorites, big opt-in lines, the one shared animation clock,
+  # tab cycling. `bun run test:emotes` locally.
+  emotes:
+    if: ${{ github.event.schedule != '17 21 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
+      - name: build
+        run: bun run build.js chrome --minify --no-test
+
+      - name: emote collisions + favorites (overlay, native twitch, native kick)
+        timeout-minutes: 15
+        run: |
+          bun scripts/render-emote-collisions.ts
+          bun scripts/render-emote-collisions-native.ts
+          bun scripts/render-emote-collisions-kick.ts
+          bun scripts/render-emote-favorites.ts
+          bun scripts/render-emote-big.ts
+          bun scripts/render-emote-stack-open.ts
+          bun scripts/render-emote-clock.ts
+          bun scripts/render-tab-cycle.ts
+          bun scripts/render-tab-cycle-kick.ts
+          bun scripts/render-tab-slow.ts
+          bun scripts/render-return-tail.ts
+          bun scripts/render-ctx-reload.ts
+
+  # What an action costs the page, in counts: style recalcs and layouts per action (per frame, for a
+  # drag), nodes changed, long tasks over 50ms, each the LEAST of 5 repetitions against
+  # scripts/latency-counts.json. No milliseconds here (the browser-suites job reports those).
+  # `bun scripts/latency-ext.ts --counts` locally.
+  latency-counts:
+    if: ${{ github.event.schedule != '17 21 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: install chromium
+        run: |
+          bunx playwright-core install chromium
+          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
+
+      - name: build
+        run: bun run build.js chrome --minify --no-test
+
+      - name: action counts (twitch + kick pages)
+        timeout-minutes: 10
+        run: bun scripts/latency-ext.ts --counts
+
   contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -211,6 +368,7 @@ jobs:
 
   e2e-live:
     name: e2e-live (${{ matrix.shard }})
+    if: ${{ github.event.schedule != '17 21 * * *' }}
     runs-on: ubuntu-latest
     # setup ~10 min + the scenarios step below (55) = 65. the step is sized for the longest shard
     # twice over (a failing scenario runs again): sites 24.1 min and settings 21.2 min measured on
@@ -323,7 +481,7 @@ jobs:
   notify-failure:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [heap-quick, browser-suites, contracts, supply-chain, e2e-live]
+    needs: [range, heap-quick, browser-suites, render, emotes, latency-counts, contracts, supply-chain, e2e-live]
     # Only the SCHEDULED run pages. A workflow_dispatch is somebody at a
     # terminal asking a question — they are reading the answer already, and a
     # red is their experiment's RESULT, not an incident. A hand dispatch once
@@ -374,12 +532,15 @@ jobs:
         env:
           OPS_INTAKE_KEY: ${{ secrets.OPS_INTAKE_KEY }}
           REASON: ${{ steps.words.outputs.reason }}
+          RANGE: ${{ needs.range.outputs.words }}
           WORKFLOW: ext ${{ github.workflow }}
           RUN_ID: ${{ github.run_id }}
           ATTEMPT: ${{ github.run_attempt }}
           BRANCH: ${{ github.ref_name }}
           SHA: ${{ github.sha }}
         run: |
+          # what changed since the last green night, said in the page (the reason's own 300 characters)
+          REASON=$(printf '%s' "${REASON}${RANGE:+ [$RANGE]}" | cut -c1-300)
           body=$(jq -n --arg workflow "$WORKFLOW" --arg run_id "$RUN_ID" --arg attempt "$ATTEMPT" --arg branch "$BRANCH" --arg sha "$SHA" --arg reason "$REASON" \
             '{workflow: $workflow, run_id: $run_id, attempt: $attempt, branch: $branch, sha: $sha, reason: $reason}')
           code=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' -X POST \
@@ -393,3 +554,57 @@ jobs:
           else
             echo "::error::ops-intake refused the ext alert (HTTP $code) — check that secrets.OPS_INTAKE_KEY matches OPS_INTAKE_KEY in prod's .env"
           fi
+
+  # The 21:17Z fire runs only contracts and supply-chain, so a green heartbeat must not wipe out a red
+  # full night from the sentinel's sight (it pages on red nights running): this job stays red for as
+  # long as the newest full night on main is red. It never pages itself (the full night already did).
+  standing:
+    if: ${{ github.event.schedule == '17 21 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: the newest full night on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list -R "$REPO" --workflow nightly-heap.yml --branch main --status completed -L 40 \
+            --json conclusion,displayTitle,url \
+            -q '[.[] | select((.displayTitle | contains("(heartbeat)") | not) and (.conclusion == "success" or .conclusion == "failure"))][0] | "\(.conclusion) \(.url)"')
+          echo "newest full night: $last"
+          case "$last" in
+            failure*) echo "::error::the newest full night is red, so this heartbeat is too: ${last#failure }"; exit 1 ;;
+          esac
+
+  # A red night, read: rerun each failed check on this commit and on the last green night's, and
+  # bisect a real red to its commit (scripts/nightly/trace.ts). The answer is on this job's summary
+  # page. Not in notify-failure's needs on purpose: the page goes out at once, the trace takes an hour.
+  trace:
+    needs: [range, heap-quick, browser-suites, render, emotes, latency-counts, contracts, supply-chain, e2e-live]
+    if: ${{ always() && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/site
+        with:
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: trace the red checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          HEAD_SHA: ${{ github.sha }}
+          LAST_GREEN: ${{ needs.range.outputs.last_green }}
+        run: bun scripts/nightly/trace.ts

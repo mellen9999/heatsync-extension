@@ -8538,6 +8538,9 @@
     let processingScheduled = false
     let processingDropped = 0
     function pushToQueue(node) {
+      // Marked here, before the row paints: the rest of the work waits for a frame, so a
+      // blocked emote showed until then, and a row the full queue dropped kept it for good.
+      markBlockedNativeEmotes(node)
       if (processingQueue.length >= MAX_QUEUE) {
         processingQueue.shift()
         processingDropped++

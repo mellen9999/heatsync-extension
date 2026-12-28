@@ -17,6 +17,13 @@ const carve = (name) => {
   return SRC.slice(a, b + 5)
 }
 
+const carveInner = (name) => {
+  const a = SRC.indexOf(`    function ${name}(`)
+  const b = SRC.indexOf('\n    }\n', a)
+  if (a < 0 || b < 0) throw new Error(`carve: ${name}`)
+  return SRC.slice(a, b + 7)
+}
+
 let win
 afterEach(() => win?.happyDOM.close())
 
@@ -58,4 +65,18 @@ test('processMessage marks before it can leave for want of a text element', () =
   const outAt = body.indexOf('if (textElements.length === 0) return')
   expect(markAt).toBeGreaterThan(0)
   expect(outAt).toBeGreaterThan(markAt)
+})
+
+test('a new row is marked as it is queued, not a frame later, and not lost to a full queue', () => {
+  const marked = []
+  const push = new Function(
+    'markBlockedNativeEmotes',
+    'processingQueue',
+    'MAX_QUEUE',
+    'log',
+    `let processingDropped = 0\n${carveInner('pushToQueue')}\nreturn pushToQueue`,
+  )((n) => marked.push(n), [], 1, () => {})
+  push('a')
+  push('b')
+  expect(marked).toEqual(['a', 'b'])
 })

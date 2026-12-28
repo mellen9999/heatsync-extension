@@ -1459,6 +1459,9 @@ class KickChat extends ChatClient {
     }
     if (message.moderator) notice.moderator = message.moderator
     this._modNote(channel, noticeType, targetLc, notice, message)
+    // into the room's buffer like every other kick line: a tab that reads two or more chats draws from the buffers, so a
+    // notice that was only emitted showed in a kick-only tab and nowhere else
+    if (!notice.hidden) buf.push(notice) // a delete is dim-only: no line to keep
     this.emit('message', notice)
     return
   }

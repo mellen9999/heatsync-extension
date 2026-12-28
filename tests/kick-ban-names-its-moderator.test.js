@@ -79,7 +79,8 @@ describe('the panel pairs the two witnesses', () => {
        const visualNowOrd = () => ++tick
        class K {
          constructor() {
-           this.channels = new Map([['zq7', { getAll: () => [] }]])
+           this.kept = []
+           this.channels = new Map([['zq7', { getAll: () => [], push: (m) => this.kept.push(m) }]])
            this._modPairs = new Map()
          }
          emit(ev, m) { emitted.push([ev, m, m.text]) }
@@ -118,6 +119,13 @@ describe('the panel pairs the two witnesses', () => {
     r.k.ingestModeration(tap)
     r.k.ingestModeration({ ...srv, moderator: '' })
     expect(r.kinds()).toEqual(['draw:mc_ircx_timed_out_dur:troll|598'])
+  })
+  test("a drawn line is kept in the room's buffer, where a tab of several chats reads it", () => {
+    const r = rig()
+    r.k.ingestModeration(tap)
+    expect(r.k.kept.map((m) => m.noticeType)).toEqual(['timeout_success'])
+    r.k.ingestModeration({ ...srv, moderator: '' }) // its other witness draws nothing and keeps nothing
+    expect(r.k.kept).toHaveLength(1)
   })
   test('a second timeout of the same person from the same source is a second action, drawn', () => {
     const r = rig()

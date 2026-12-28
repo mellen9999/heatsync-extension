@@ -2888,7 +2888,7 @@
     "message": "관리 도구에는 twitch 권한이 하나 더 필요해요"
   },
   "mc_dc_ask": {
-    "message": "$p1$에는 twitch 권한이 하나 더 필요해요 — 허용",
+    "message": "$p1$에는 twitch 권한이 필요해요 — 한 번에 모두 허용하면 다시 묻지 않아요",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2902,6 +2902,9 @@
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "다른 twitch 계정이에요 — 지금 로그인은 그대로 둘게요"
   },
   "mc_dc_code": {
     "message": "방금 열린 twitch 탭에 $p1$ 을(를) 입력하세요",

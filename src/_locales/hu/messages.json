@@ -2888,7 +2888,7 @@
     "message": "a moderátor eszközökhöz még egy twitch-engedély kell"
   },
   "mc_dc_ask": {
-    "message": "$p1$ egy további twitch-engedélyt kér — engedélyezés",
+    "message": "$p1$ twitch-engedélyeket kér — engedélyezd mindet egyszer, nem kérdezünk újra",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ kikapcsolva marad — a twitch-engedély nem lett megadva",
+    "message": "$p1$ kikapcsolva marad — a twitch-engedélyek nem lettek megadva",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "ez másik twitch-fiók — a bejelentkezésed marad, ahogy volt"
   },
   "mc_dc_code": {
     "message": "írd be ezt a most megnyílt twitch lapon: $p1$",

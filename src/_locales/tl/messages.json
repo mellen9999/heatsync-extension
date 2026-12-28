@@ -2888,7 +2888,7 @@
     "message": "kailangan pa ng mga mod tool ng isa pang pahintulot sa twitch"
   },
   "mc_dc_ask": {
-    "message": "kailangan ng $p1$ ng isa pang pahintulot ng twitch — payagan",
+    "message": "kailangan ng $p1$ ng mga pahintulot ng twitch — payagan lahat nang minsanan, hindi na itatanong ulit",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "nananatiling naka-off ang $p1$ — hindi ibinigay ang pahintulot ng twitch",
+    "message": "nananatiling naka-off ang $p1$ — hindi ibinigay ang mga pahintulot ng twitch",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "ibang twitch account iyan — mananatili ang iyong login gaya ng dati"
   },
   "mc_dc_code": {
     "message": "ilagay ang $p1$ sa twitch tab na kabubukas lang",

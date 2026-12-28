@@ -2888,7 +2888,7 @@
     "message": "les outils de modération demandent une autorisation twitch de plus"
   },
   "mc_dc_ask": {
-    "message": "$p1$ demande une autorisation twitch de plus — autoriser",
+    "message": "$p1$ demande des autorisations twitch — toutes les autoriser une fois, on ne redemande plus",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ reste désactivé — autorisation twitch non accordée",
+    "message": "$p1$ reste désactivé — autorisations twitch non accordées",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "c'est un autre compte twitch — la connexion actuelle reste telle quelle"
   },
   "mc_dc_code": {
     "message": "saisis $p1$ dans l'onglet twitch qui vient de s'ouvrir",

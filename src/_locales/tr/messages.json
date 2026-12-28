@@ -2888,7 +2888,7 @@
     "message": "mod araçları için bir twitch izni daha gerekli"
   },
   "mc_dc_ask": {
-    "message": "$p1$ için bir twitch izni daha gerekiyor — izin ver",
+    "message": "$p1$ için twitch izinleri gerekiyor — hepsine bir kez izin ver, bir daha sorulmaz",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ kapalı kalıyor — twitch izni verilmedi",
+    "message": "$p1$ kapalı kalıyor — twitch izinleri verilmedi",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "bu başka bir twitch hesabı — girişin olduğu gibi kalıyor"
   },
   "mc_dc_code": {
     "message": "yeni açılan twitch sekmesine $p1$ kodunu gir",

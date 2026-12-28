@@ -2888,7 +2888,7 @@
     "message": "alat mod perlukan satu lagi kebenaran twitch"
   },
   "mc_dc_ask": {
-    "message": "$p1$ perlukan satu lagi kebenaran twitch — benarkan",
+    "message": "$p1$ perlukan kebenaran twitch — benarkan semuanya sekali, tidak akan ditanya lagi",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2902,6 +2902,9 @@
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "itu akaun twitch lain — log masuk anda kekal seperti sedia ada"
   },
   "mc_dc_code": {
     "message": "masukkan $p1$ pada tab twitch yang baru dibuka",

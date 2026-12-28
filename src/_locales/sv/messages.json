@@ -2888,7 +2888,7 @@
     "message": "modverktygen behöver ett tillstånd till från twitch"
   },
   "mc_dc_ask": {
-    "message": "$p1$ kräver ett twitch-tillstånd till — tillåt",
+    "message": "$p1$ kräver twitch-tillstånd — tillåt alla på en gång, du blir inte tillfrågad igen",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ förblir av — twitch-tillståndet gavs inte",
+    "message": "$p1$ förblir av — twitch-tillstånden gavs inte",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "det är ett annat twitch-konto — din inloggning förblir som den var"
   },
   "mc_dc_code": {
     "message": "skriv in $p1$ på twitch-fliken som just öppnades",

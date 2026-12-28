@@ -2888,7 +2888,7 @@
     "message": "narzędzia moda potrzebują jeszcze jednego uprawnienia twitcha"
   },
   "mc_dc_ask": {
-    "message": "$p1$ wymaga jeszcze jednego uprawnienia twitch — zezwól",
+    "message": "$p1$ wymaga uprawnień twitch — zezwól na wszystkie raz, nie zapytamy ponownie",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ pozostaje wyłączone — nie przyznano uprawnienia twitch",
+    "message": "$p1$ pozostaje wyłączone — nie przyznano uprawnień twitch",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "to inne konto twitch — twoje logowanie zostaje bez zmian"
   },
   "mc_dc_code": {
     "message": "wpisz $p1$ w otwartej właśnie karcie twitch",

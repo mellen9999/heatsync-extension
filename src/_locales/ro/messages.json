@@ -2888,7 +2888,7 @@
     "message": "uneltele de mod mai au nevoie de o permisiune twitch"
   },
   "mc_dc_ask": {
-    "message": "$p1$ are nevoie de încă o permisiune twitch — permite",
+    "message": "$p1$ are nevoie de permisiuni twitch — permite-le pe toate o dată, nu se mai întreabă",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ rămâne oprit — permisiunea twitch nu a fost dată",
+    "message": "$p1$ rămâne oprit — permisiunile twitch nu au fost date",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "acesta e alt cont twitch — autentificarea ta rămâne cum era"
   },
   "mc_dc_code": {
     "message": "introdu $p1$ în fila twitch care tocmai s-a deschis",

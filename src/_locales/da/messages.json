@@ -2888,7 +2888,7 @@
     "message": "mod-værktøj mangler en twitch-tilladelse mere"
   },
   "mc_dc_ask": {
-    "message": "$p1$ kræver én twitch-tilladelse mere — tillad",
+    "message": "$p1$ kræver twitch-tilladelser — tillad dem alle én gang, du bliver ikke spurgt igen",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ forbliver slået fra — twitch-tilladelsen blev ikke givet",
+    "message": "$p1$ forbliver slået fra — twitch-tilladelserne blev ikke givet",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "det er en anden twitch-konto — dit login forbliver som det var"
   },
   "mc_dc_code": {
     "message": "indtast $p1$ i twitch-fanen, der lige åbnede",

@@ -2888,7 +2888,7 @@
     "message": "modtools hebben nog één twitch-toestemming nodig"
   },
   "mc_dc_ask": {
-    "message": "$p1$ heeft nog een twitch-toestemming nodig — toestaan",
+    "message": "$p1$ heeft twitch-toestemmingen nodig — sta ze allemaal één keer toe, je wordt niet opnieuw gevraagd",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ blijft uit — twitch-toestemming niet gegeven",
+    "message": "$p1$ blijft uit — twitch-toestemmingen niet gegeven",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "dat is een ander twitch-account — je login blijft zoals hij was"
   },
   "mc_dc_code": {
     "message": "voer $p1$ in op het twitch-tabblad dat net is geopend",

@@ -2888,7 +2888,7 @@
     "message": "alat mod butuh satu izin twitch lagi"
   },
   "mc_dc_ask": {
-    "message": "$p1$ butuh satu izin twitch lagi — izinkan",
+    "message": "$p1$ butuh izin twitch — izinkan semuanya sekali, tidak akan ditanya lagi",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2902,6 +2902,9 @@
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "itu akun twitch yang lain — loginmu tetap seperti semula"
   },
   "mc_dc_code": {
     "message": "masukkan $p1$ di tab twitch yang baru terbuka",

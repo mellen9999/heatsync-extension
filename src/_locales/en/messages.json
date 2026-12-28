@@ -2892,7 +2892,7 @@
     "message": "mod tools need one more twitch permission"
   },
   "mc_dc_ask": {
-    "message": "$p1$ needs one more twitch permission — allow",
+    "message": "$p1$ needs twitch permissions — allow them all once, never asked again",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2900,12 +2900,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ stays off — twitch permission not given",
+    "message": "$p1$ stays off — twitch permissions not given",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "that is a different twitch account — your login stays as it was"
   },
   "mc_dc_code": {
     "message": "enter $p1$ on the twitch tab that just opened",

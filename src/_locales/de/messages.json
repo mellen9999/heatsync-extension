@@ -2888,7 +2888,7 @@
     "message": "mod-tools brauchen eine weitere twitch-berechtigung"
   },
   "mc_dc_ask": {
-    "message": "$p1$ braucht eine weitere twitch-berechtigung — erlauben",
+    "message": "$p1$ braucht twitch-berechtigungen — alle auf einmal erlauben, du wirst nicht wieder gefragt",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ bleibt aus — twitch-berechtigung nicht erteilt",
+    "message": "$p1$ bleibt aus — twitch-berechtigungen nicht erteilt",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "das ist ein anderes twitch-konto — dein login bleibt, wie er war"
   },
   "mc_dc_code": {
     "message": "gib $p1$ im gerade geöffneten twitch-tab ein",

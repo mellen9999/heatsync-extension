@@ -2888,7 +2888,7 @@
     "message": "כלי הניהול דורשים עוד הרשאה אחת מ-twitch"
   },
   "mc_dc_ask": {
-    "message": "$p1$ צריך עוד הרשאת twitch אחת — לאשר",
+    "message": "$p1$ צריך הרשאות twitch — לאשר את כולן פעם אחת, לא נשאל שוב",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ נשאר כבוי — לא ניתנה הרשאת twitch",
+    "message": "$p1$ נשאר כבוי — לא ניתנו הרשאות twitch",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "זה חשבון twitch אחר — ההתחברות שלך נשארת כמו שהייתה"
   },
   "mc_dc_code": {
     "message": "הזינו $p1$ בלשונית twitch שנפתחה עכשיו",

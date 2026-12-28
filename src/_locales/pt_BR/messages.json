@@ -2888,7 +2888,7 @@
     "message": "as ferramentas de mod precisam de mais uma permissão do twitch"
   },
   "mc_dc_ask": {
-    "message": "$p1$ precisa de mais uma permissão da twitch — permitir",
+    "message": "$p1$ precisa de permissões da twitch — permitir todas uma vez, sem perguntar de novo",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ continua desligado — a permissão da twitch não foi dada",
+    "message": "$p1$ continua desligado — as permissões da twitch não foram dadas",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "essa é outra conta da twitch — seu login continua como estava"
   },
   "mc_dc_code": {
     "message": "digite $p1$ na aba da twitch que acabou de abrir",

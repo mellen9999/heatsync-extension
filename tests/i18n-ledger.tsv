@@ -345,9 +345,10 @@ mc_ctx_remove	db9215fd	5b1070ad
 mc_cycle_catalog	71ee0cae	bebe2d70
 mc_cycle_wont_show	f83212f9	084a6008
 mc_dc_allow	aeb1a832	6fb964ea
-mc_dc_ask	586a81df	0365d6c3
+mc_dc_ask	ffbd0b4d	a1598866
 mc_dc_code	ce3d18a6	65c1acb9
-mc_dc_off	2b8341d7	7b7fc78e
+mc_dc_off	a65bdd8c	50cefb27
+mc_dc_other	6fdab9bc	d18510db
 mc_dm_delete_ask	91f82ae6	64567e3d
 mc_dm_delete_failed	19653c7f	5d081df9
 mc_dmgroup_fallback	5fb91e8c	2e240c8c

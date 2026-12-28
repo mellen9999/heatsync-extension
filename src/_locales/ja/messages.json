@@ -2888,7 +2888,7 @@
     "message": "モツールには twitch の権限がもう1つ必要です"
   },
   "mc_dc_ask": {
-    "message": "$p1$にはtwitchの追加の権限が必要です — 許可する",
+    "message": "$p1$にはtwitchの権限が必要です — すべてを一度だけ許可します。二度と聞きません",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2902,6 +2902,9 @@
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "別のtwitchアカウントです — 今のログインはそのままです"
   },
   "mc_dc_code": {
     "message": "開いたtwitchのタブで $p1$ を入力してください",

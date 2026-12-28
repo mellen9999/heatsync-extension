@@ -1,6 +1,7 @@
 // The mod tools with no heatsync account (background/06-twitch-device.js): a missing permission is named before any
-// change is sent, an allowed tool goes to twitch's helix with the device's own token, the next login keeps what is
-// held, and a route with no twin here still says "needs an account".
+// change is sent, an allowed tool goes to twitch's helix with the device's own token, one login asks for the whole
+// set at once and replaces a held one only when it is the same person, and a route with no twin here still says
+// "needs an account".
 import { beforeEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -10,12 +11,16 @@ let store
 let calls
 let scopes
 let tokenAnswer
+let newcomer
 const json = (status, body) => new Response(JSON.stringify(body), { status })
 const fetchWithTimeout = async (url, init = {}) => {
   const u = new URL(url)
   const form = init.body instanceof URLSearchParams ? Object.fromEntries(init.body) : null
   calls.push({ host: u.host, path: u.pathname, method: init.method || 'GET', form, body: form ? null : init.body })
-  if (u.pathname === '/oauth2/validate') return json(200, { scopes, user_id: '7', login: 'me' })
+  // the token a finished login hands over is 'n'; whoever typed the code is `newcomer`
+  if (u.pathname === '/oauth2/validate')
+    return json(200, init.headers?.Authorization === 'OAuth n' ? newcomer : { scopes, user_id: '7', login: 'me' })
+  if (u.pathname === '/oauth2/revoke') return json(200, {})
   if (u.pathname === '/oauth2/device')
     return json(200, {
       device_code: 'd',
@@ -52,12 +57,24 @@ const slow = {
 }
 const grant = { access_token: 'a', refresh_token: 'r', expires_at: Date.now() + 3_600_000, user_id: '7', login: 'me' }
 let dev
+// the server's TWITCH_DEVICE_ALL_SCOPES (the same twenty; twitch does not read an order)
+const ALL =
+  'chat:read chat:edit user:read:emotes moderator:manage:banned_users moderator:manage:chat_messages user:read:moderated_channels user:manage:whispers user:read:follows moderator:manage:chat_settings moderator:read:shield_mode moderator:manage:shield_mode moderator:manage:announcements channel:manage:polls channel:manage:predictions channel:manage:vips channel:manage:moderators moderator:read:blocked_terms moderator:manage:blocked_terms moderator:manage:shoutouts channel:manage:raids'
+const asked = () =>
+  calls
+    .find((c) => c.path === '/oauth2/device')
+    .form.scopes.split(' ')
+    .sort()
+const done = () => {
+  tokenAnswer = () => json(200, { access_token: 'n', refresh_token: 'm', expires_in: 14000 })
+}
 
 beforeEach(() => {
   store = {}
   calls = []
   scopes = []
   tokenAnswer = () => json(400, { message: 'authorization_pending' })
+  newcomer = { scopes: ALL.split(' '), user_id: '7', login: 'me' }
   dev = load()
 })
 
@@ -87,18 +104,51 @@ test('a route with no twin here still needs an account', async () => {
   expect(calls).toEqual([])
 })
 
-test('the login asks for the held permissions plus the one, and keeps the token here', async () => {
-  store.twitch_device_grant = grant
-  scopes = ['moderator:manage:shoutouts', 'chat:read']
+test('one login asks for the whole set, whichever tool asked, and keeps the token here', async () => {
   const start = await dev.deviceLoginStart('chat_settings')
   expect(start).toMatchObject({ ok: true, code: 'ABCD' })
-  expect(calls.find((c) => c.path === '/oauth2/device').form.scopes).toBe(
-    'moderator:manage:shoutouts moderator:manage:chat_settings',
-  )
+  expect(asked()).toEqual(ALL.split(' ').sort())
+  expect(ALL.split(' ')).toHaveLength(20)
   expect((await dev.deviceLoginPoll()).state).toBe('wait')
-  tokenAnswer = () => json(200, { access_token: 'n', refresh_token: 'm', expires_in: 14000 })
+  done()
   expect((await dev.deviceLoginPoll()).state).toBe('ok')
-  expect(store.twitch_device_grant).toMatchObject({ access_token: 'n', refresh_token: 'm' })
+  expect(store.twitch_device_grant).toMatchObject({ access_token: 'n', refresh_token: 'm', user_id: '7' })
+})
+
+test('an old login asks for the same whole set, and the same person replaces it', async () => {
+  store.twitch_device_grant = grant
+  scopes = ['moderator:manage:shoutouts', 'chat:read']
+  await dev.deviceLoginStart('shield')
+  expect(asked()).toEqual(ALL.split(' ').sort())
+  done()
+  expect((await dev.deviceLoginPoll()).state).toBe('ok')
+  expect(store.twitch_device_grant).toMatchObject({ access_token: 'n', user_id: '7' })
+  expect(calls.some((c) => c.path === '/oauth2/revoke')).toBe(false)
+})
+
+test("another person's login is not kept: the held one stays and theirs is ended at twitch", async () => {
+  store.twitch_device_grant = grant
+  newcomer = { scopes: ALL.split(' '), user_id: '9', login: 'someone' }
+  await dev.deviceLoginStart('raids')
+  done()
+  expect((await dev.deviceLoginPoll()).state).toBe('other')
+  expect(store.twitch_device_grant).toEqual(grant)
+  const revoke = calls.find((c) => c.path === '/oauth2/revoke')
+  expect(revoke.form).toMatchObject({ token: 'n' })
+  // nothing pending is left to be finished by a second poll
+  expect((await dev.deviceLoginPoll()).state).toBe('no')
+})
+
+test('a token that holds the whole set is never asked again', async () => {
+  store.twitch_device_grant = grant
+  scopes = ALL.split(' ')
+  for (const route of ['chat-settings', 'shield', 'blocked-terms', 'shoutout']) {
+    const res = await dev.modFetch(null, `${api}/${route}?channel=chan&to_user=x`, {
+      method: 'POST',
+      body: '{"settings":{}}',
+    })
+    expect(res.status).toBeLessThan(400)
+  }
 })
 
 test('a no at twitch ends the wait; an unknown tool starts nothing', async () => {
@@ -107,6 +157,11 @@ test('a no at twitch ends the wait; an unknown tool starts nothing', async () =>
   expect((await dev.deviceLoginPoll()).state).toBe('no')
   expect(await dev.deviceLoginStart('whispers')).toEqual({ ok: false })
   expect(store.twitch_device_grant).toBeUndefined()
+  // a no never touches the login already held
+  store.twitch_device_grant = grant
+  await dev.deviceLoginStart('shield')
+  expect((await dev.deviceLoginPoll()).state).toBe('no')
+  expect(store.twitch_device_grant).toEqual(grant)
 })
 
 test('a raid asks for its own permission, then goes from this channel to the other', async () => {

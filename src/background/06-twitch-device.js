@@ -1,6 +1,9 @@
 // The mod tools with no heatsync account: chat modes, shield mode, shoutouts and blocked terms go straight to
-// twitch's helix with a twitch login this device holds (twitch's device code flow). Each tool adds its own
-// permission the first time it is used; the token stays in this browser's extension storage. A renewal goes through
+// twitch's helix with a twitch login this device holds (twitch's device code flow). One login asks for everything a
+// device login can do, in one consent (TD_ALL_SCOPES: chat, whispers, follows and every mod tool). A login made
+// before this holds fewer: it is asked once, with the whole set, when a tool needs a permission it lacks, and the new
+// login replaces it only when it is the same person. After the yes the token's own validate answer says what it
+// holds, so nothing asks again. The token stays in this browser's extension storage. A renewal goes through
 // heatsync's refresh door, which swaps the refresh token and stores nothing (twitch wants the app's secret for it).
 // Answers are shaped like heatsync's own /api/mod routes, so the handlers that call them map them as before.
 
@@ -16,6 +19,10 @@ const TD_TOOL_SCOPES = {
   shoutouts: ['moderator:manage:shoutouts'],
   raids: ['channel:manage:raids'],
 }
+// the widest a device login may be, asked whole: chat, the ban and delete scopes, whispers, follows, every mod tool
+// (the server's TWITCH_DEVICE_ALL_SCOPES, the same set; the refresh door passes no more). The tools above are listed
+// once; the rest of the set is the other tools' permissions.
+const TD_ALL_SCOPES = `chat:read chat:edit user:read:emotes moderator:manage:banned_users moderator:manage:chat_messages user:read:moderated_channels user:manage:whispers user:read:follows moderator:manage:announcements channel:manage:polls channel:manage:predictions channel:manage:vips channel:manage:moderators ${Object.values(TD_TOOL_SCOPES).flat().join(' ')}`
 const TD_ROUTES = {
   'chat-settings': 'chat_settings',
   shield: 'shield',
@@ -208,13 +215,10 @@ async function modFetch(authToken, url, init = {}) {
   return deviceModFetch(init.method || 'GET', url, init.body ? JSON.parse(init.body) : {})
 }
 
-/** Start twitch's device code login for what this device already holds plus one tool's permission. */
+/** Start twitch's device code login for the whole set, whichever tool asked (an unknown tool starts nothing). */
 async function deviceLoginStart(tool) {
   if (!TD_TOOL_SCOPES[tool]) return { ok: false }
-  const held = await tdGrant().catch(() => null)
-  const has = held ? (await tdValidate(held.access_token).catch(() => null))?.scopes || [] : []
-  const allowed = new Set(Object.values(TD_TOOL_SCOPES).flat())
-  const scopes = [...new Set([...has.filter((s) => allowed.has(s)), ...TD_TOOL_SCOPES[tool]])].join(' ')
+  const scopes = TD_ALL_SCOPES
   const res = await fetchWithTimeout(`${TD_ID}/device`, {
     method: 'POST',
     body: new URLSearchParams({ client_id: TD_CLIENT_ID, scopes }),
@@ -226,7 +230,17 @@ async function deviceLoginStart(tool) {
   return { ok: true, code: String(d.user_code), url, interval: Math.max(5, Number(d.interval) || 5) }
 }
 
-/** One poll of the pending login: {state: 'ok' | 'wait' | 'no'} */
+/** end a login nobody keeps (another person's): twitch is told, the answer does not matter */
+const tdRevoke = (token) =>
+  fetchWithTimeout(`${TD_ID}/revoke`, {
+    method: 'POST',
+    body: new URLSearchParams({ client_id: TD_CLIENT_ID, token }),
+  }).catch(() => null)
+
+/**
+ * One poll of the pending login: {state: 'ok' | 'wait' | 'no' | 'other'}. A login already held is replaced only by
+ * the same person's; another person's is ended at twitch and the held one stays exactly as it was ('other').
+ */
 async function deviceLoginPoll() {
   if (!tdPending || Date.now() > tdPending.until) return { state: 'no' }
   const res = await fetchWithTimeout(`${TD_ID}/token`, {
@@ -246,6 +260,12 @@ async function deviceLoginPoll() {
   }
   const who = await tdValidate(d.access_token)
   if (!who?.user_id || !d.refresh_token) return { state: 'no' }
+  const held = await tdRead()
+  if (held && String(held.user_id) !== String(who.user_id)) {
+    tdPending = null
+    await tdRevoke(d.access_token)
+    return { state: 'other' }
+  }
   await tdSave({
     access_token: d.access_token,
     refresh_token: d.refresh_token,

@@ -2888,7 +2888,7 @@
     "message": "管理工具還需要一項 twitch 權限"
   },
   "mc_dc_ask": {
-    "message": "$p1$需要再授予一項 twitch 權限 — 允許",
+    "message": "$p1$需要 twitch 權限 — 一次允許全部，不會再詢問",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2902,6 +2902,9 @@
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "這是另一個 twitch 帳號 — 你的登入維持不變"
   },
   "mc_dc_code": {
     "message": "在剛開啟的 twitch 分頁中輸入 $p1$",

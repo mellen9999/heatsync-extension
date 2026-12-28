@@ -2888,7 +2888,7 @@
     "message": "moderointityökalut tarvitsevat yhden twitch-luvan lisää"
   },
   "mc_dc_ask": {
-    "message": "$p1$ tarvitsee vielä yhden twitch-luvan — salli",
+    "message": "$p1$ tarvitsee twitch-lupia — salli ne kaikki kerralla, sinulta ei kysytä uudestaan",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ pysyy pois päältä — twitch-lupaa ei annettu",
+    "message": "$p1$ pysyy pois päältä — twitch-lupia ei annettu",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "tämä on toinen twitch-tili — kirjautumisesi pysyy ennallaan"
   },
   "mc_dc_code": {
     "message": "syötä $p1$ juuri avautuneeseen twitch-välilehteen",

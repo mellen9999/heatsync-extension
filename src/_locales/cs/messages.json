@@ -2888,7 +2888,7 @@
     "message": "mod nástroje potřebují ještě jedno oprávnění twitche"
   },
   "mc_dc_ask": {
-    "message": "$p1$ potřebuje ještě jedno oprávnění twitch — povolit",
+    "message": "$p1$ potřebuje oprávnění twitch — povolit všechna naráz, znovu se nezeptáme",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -2896,12 +2896,15 @@
     }
   },
   "mc_dc_off": {
-    "message": "$p1$ zůstává vypnuto — oprávnění twitch nebylo uděleno",
+    "message": "$p1$ zůstává vypnuto — oprávnění twitch nebyla udělena",
     "placeholders": {
       "p1": {
         "content": "$1"
       }
     }
+  },
+  "mc_dc_other": {
+    "message": "to je jiný účet twitch — tvé přihlášení zůstává, jak bylo"
   },
   "mc_dc_code": {
     "message": "zadejte $p1$ na právě otevřené kartě twitch",

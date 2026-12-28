@@ -22,9 +22,13 @@ const INFO =
   '<div data-a-target="stream-viewers"><span>1,234 viewers</span></div>' +
   '<a class="tw-tag" data-a-target="tag" href="/directory/all/tags/en"><span>English</span></a>' +
   '</div></div></div></div>'
+// twitch lays the page out as flex: the main column (player, then the info under it) and the right column beside it
 const BODY =
-  '<div id="root"><div class="channel-root channel-root--live"><div class="channel-root__player channel-root__player--with-chat" style="height:300px;width:900px"><div class="persistent-player"><video></video></div></div>' +
-  `${INFO}<div class="right-column right-column--beside" id="rcol" style="position:fixed;right:0;top:0;bottom:0;width:340px">${COLUMN}</div></div></div>`
+  '<div id="root"><div class="channel-root channel-root--live" style="display:flex;height:100vh">' +
+  '<div class="channel-root__main" style="flex:1 1 auto;min-width:0">' +
+  '<div class="channel-root__player channel-root__player--with-chat" style="height:300px;width:900px"><div class="persistent-player"><video></video></div></div>' +
+  `${INFO}</div>` +
+  `<div class="right-column right-column--beside" id="rcol" style="flex:0 0 340px;width:340px">${COLUMN}</div></div></div>`
 const HTML = `<!doctype html><html><head><title>fixture</title></head><body style="margin:0">${BODY}</body></html>`
 
 const SEEN = [

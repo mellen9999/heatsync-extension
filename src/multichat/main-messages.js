@@ -75,9 +75,9 @@ function buildMessageDiv(m, tabId) {
     // a channel the person hid (follow-event-hide.js): a line already in a buffer stays out of the pane
     if (hsFollowEventHidden(m)) return null
     const div = document.createElement('div')
-    // went live / switched to: the terminal's look (green / cyan words on the chat's black, no fill)
+    // went live / switched to: the terminal's words (a green / cyan label, the title after a go-live) on the olive row
     const look = streamRowLook(m.eventClass, m.text, m.title)
-    const evFill = look ? '' : eventFill(m.eventClass)
+    const evFill = eventFill(m.eventClass)
     if (m._rev) div.dataset.hsRev = String(m._rev)
     div.className = `hs-mc-stream-event ${m.eventClass || ''}${evFill ? ` hs-filled hs-fill-${evFill} hs-row-label` : ''}${look ? ` hs-evt-look hs-evt-${look.kind}` : ''}`
     const tsVal = timestampsEnabled && m.time ? formatTimeFromTs(m.time) : ''

@@ -498,17 +498,8 @@
       font-size: var(--hs-chat-font, var(--brand-row-font));
       line-height: var(--brand-row-line);
     }
-    /* went live / switched to: the terminal's look. green (live) or cyan (switch) words, " · " dim, the
-       stream's title white, on the chat's own black: no fill, no stripe, the row size of a chat line */
-    .hs-mc-stream-event.hs-evt-look {
-      border-left: 0;
-      border-bottom-width: 0;
-      padding: var(--brand-row-pad-y) var(--brand-row-pad-x);
-      font-size: var(--hs-chat-font, var(--brand-row-font));
-      line-height: var(--brand-row-line);
-      color: var(--hs-fg);
-    }
-    #hs-mc-container .hs-mc-stream-event.hs-evt-look { padding-inline: 6px 4px; } /* the words start where a chat row's do (21-site-slots.css) */
+    /* went live / switched to, on the olive row (21-brand-rows.css): the label and the game green (live) or cyan
+       (switch), the dot dim, the title white. the label colour sits over the row's own yellow one */
     .hs-mc-stream-event.hs-evt-live   .hs-evt-what { color: var(--hs-green); }
     .hs-mc-stream-event.hs-evt-switch .hs-evt-what { color: var(--hs-cyan); }
     .hs-mc-stream-event.hs-evt-look .hs-evt-sep { color: var(--hs-dim); }

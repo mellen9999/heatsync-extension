@@ -1,5 +1,5 @@
-// A went-live row reads like the terminal's mentions tab: `● went live — game` in green, then the stream's
-// title; a game switch `→ switched to game` in cyan. On the chat's black, no fill, no stripe.
+// A went-live row reads as the terminal draws it: `● went live — game` in green, then ` · ` and the stream's
+// title; a game switch `→ switched to game` in cyan, no title. Both stay on the olive stream-event row.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -18,14 +18,14 @@ describe('streamRowLook', () => {
   test('a followed channel row (event-follow event-online) looks the same', () => {
     expect(streamRowLook('event-follow event-online', '[cyr] ◆ went live', 't')?.kind).toBe('live')
   })
-  test('a switch is a cyan label with the game', () => {
+  test('a switch is a cyan label with the game and no title', () => {
     const l = streamRowLook('event-update', '[cyr] ◆ switched to Elden Ring', 'night two')
-    expect(l).toEqual({ kind: 'switch', glyph: '→', what: 'switched to Elden Ring', title: 'night two' })
+    expect(l).toEqual({ kind: 'switch', glyph: '→', what: 'switched to Elden Ring', title: '' })
   })
   test('a row stored before titles existed draws without one', () => {
-    expect(streamRowLook('event-update', '[cyr] ◆ switched to Doom')?.title).toBe('')
+    expect(streamRowLook('event-online', '[cyr] ◆ went live — Doom')?.title).toBe('')
   })
-  test('offline and every other event keep their fill', () => {
+  test('offline and every other event are not this look', () => {
     expect(streamRowLook('event-offline', '[cyr] ◆ went offline')).toBeNull()
     expect(streamRowLook('event-raid', '[cyr] ◆ raided x', 'y')).toBeNull()
     expect(streamRowLook('event-online', '[cyr] ◆ something else')).toBeNull()
@@ -43,20 +43,18 @@ describe('the row wears it', () => {
     MAIN.indexOf("if (m.type === 'stream-event') {"),
     MAIN.indexOf("if (m.type === 'feed-post') {"),
   )
-  test('a look row takes no fill, an escaped title and the dim dot', () => {
-    expect(branch).toContain("const evFill = look ? '' : eventFill(m.eventClass)")
+  test('a look row keeps the olive fill and its name cutout, with an escaped title and the dim dot', () => {
+    expect(branch).toContain('const evFill = eventFill(m.eventClass)')
     expect(branch).toContain('escapeHtml(look.title)')
     expect(branch).toContain('hs-evt-sep')
   })
   test('the three producers store the title with the row', () => {
     expect(MAIN.match(/title: streamRowLook\(eventClass, text, (?:msg|e)\.title\)\?\.title \|\| ''/g)?.length).toBe(3)
   })
-  test('green for live, cyan for a switch, white title, dim dot, no stripe', () => {
+  test('green for live, cyan for a switch, white title, dim dot', () => {
     expect(CSS).toMatch(/\.hs-evt-live\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-green\)/)
     expect(CSS).toMatch(/\.hs-evt-switch\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-cyan\)/)
     expect(CSS).toMatch(/\.hs-evt-title\s*\{\s*color:\s*var\(--hs-fg\)/)
     expect(CSS).toMatch(/\.hs-evt-sep\s*\{\s*color:\s*var\(--hs-dim\)/)
-    expect(CSS).toMatch(/\.hs-evt-look\s*\{\s*border-left:\s*0/)
-    expect(CSS).toMatch(/\.hs-evt-look\s*\{\s*padding-inline:\s*6px 4px/)
   })
 })

@@ -31,8 +31,6 @@ const KICK_FATAL_SEND_ERRORS = new Set([
 // went away.
 const KICK_SEND_TIMEOUT_MS = 30000
 const KICK_SEND_RETRY_BACKOFF_MS = [750, 1500]
-// what a fetch that never reached kick says (chrome, firefox, safari); see sendKickMessage
-const KICK_NEVER_LANDED = /failed to fetch|networkerror|load failed/i
 
 async function resolveKickChannelId(slug) {
   if (kickChannelIdCache.has(slug)) return kickChannelIdCache.get(slug)
@@ -132,12 +130,11 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed 
       // Unresolved, not failed — see KICK_SEND_TIMEOUT_MS. Never auto-retried.
       if (err === 'timeout') return 'kick_unconfirmed'
       if (KICK_FATAL_SEND_ERRORS.has(err)) return err
-      // Tried again only when the POST provably never landed: kick answered 4xx (refused it) or the
-      // connection never opened. Anything else — a 5xx from a gateway that already did the work, a
-      // worker that died between the POST and its answer — may well be in chat, and with no
-      // idempotency key a retry would post it twice.
-      const neverLanded = (resp?.status >= 400 && resp?.status < 500) || (!resp?.status && KICK_NEVER_LANDED.test(err))
-      if (!neverLanded) return 'kick_unconfirmed'
+      // Tried again only when kick answered 4xx (it refused the line, so it did not post). Anything else may be
+      // in chat and kick has no idempotency key: a 5xx, a worker that died mid-send, a fetch that threw (a
+      // cut after the request left reads the same). One post; the plain failure is told, the words stay.
+      if (!(resp?.status >= 400 && resp?.status < 500))
+        return resp?.status || !/failed to fetch|networkerror|load failed/i.test(err) ? 'kick_unconfirmed' : err
       if (attempt < KICK_SEND_RETRY_BACKOFF_MS.length) {
         await new Promise((r) => setTimeout(r, KICK_SEND_RETRY_BACKOFF_MS[attempt]))
         continue

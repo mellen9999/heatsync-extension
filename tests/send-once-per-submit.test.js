@@ -902,10 +902,10 @@ describe("kick's own retry never posts a second copy of a line that may be in ch
     expect(k.posts).toHaveLength(3)
   })
 
-  test('a post that never reached kick is tried again, and lands once', async () => {
+  test('a post whose fetch threw may have reached kick: told as it is, never posted again', async () => {
     const k = kick([{ ok: false, error: 'Failed to fetch' }, { ok: true }])
-    expect(await k.send()).toBe(true)
-    expect(k.posts).toHaveLength(2)
+    expect(await k.send()).toBe('Failed to fetch')
+    expect(k.posts).toHaveLength(1)
   })
 
   test('rate-limited is a refusal that did not post: tried again, three posts at most', async () => {

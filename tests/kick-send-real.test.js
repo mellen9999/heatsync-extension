@@ -100,13 +100,15 @@ describe('kick send answers', () => {
     expect(sent.length).toBe(1)
   })
 
-  test('a connection that never opened retries on the backoff, and a late success wins', async () => {
-    const { api, sent, waits } = load({
-      replies: [{ ok: false, error: 'Failed to fetch' }, { ok: false, error: 'NetworkError' }, { ok: true }],
-    })
-    expect(await api.sendKickMessage('c', 'hi')).toBe(true)
-    expect(sent.length).toBe(3)
-    expect(waits).toEqual([750, 1500])
+  // "Failed to fetch" is also what a connection cut after the request left says, and kick has no idempotency key:
+  // a second post could double the line. one post, the plain failure told, no wait
+  test('a fetch that threw is told as it is and never retried: one post, no waits', async () => {
+    for (const error of ['Failed to fetch', 'NetworkError when attempting to fetch resource.', 'Load failed']) {
+      const { api, sent, waits } = load({ replies: [{ ok: false, error }, { ok: true }] })
+      expect(await api.sendKickMessage('c', 'hi')).toBe(error)
+      expect(sent.length).toBe(1)
+      expect(waits).toEqual([])
+    }
   })
 
   test('a refused line (4xx) retries at most 3 times then reports the error', async () => {

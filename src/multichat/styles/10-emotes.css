@@ -188,25 +188,20 @@
       z-index: 2;
       pointer-events: auto;
     }
-    /* Overlay emote at native size, not constrained to base. max-height:none
-       is REQUIRED — without it the overlay inherits .hs-mc-emote's
-       max-height:var(--hs-emote-size) and a wide/tall overlay (e.g. rave0)
-       renders clamped + downscaled ("small/squished") instead of native.
-       Mirrors the input bar's .hs-input-overlay, which already does this.
-       The stack's fixed 36px height keeps line layout stable while a larger
-       native overlay bleeds above/below — the 7TV overlay look. */
+    /* Overlay emote: its own width at the chat's emote height at most. The height was left to the file
+       (height:auto, object-fit:none = the file's own pixels), which is right only when the file is the 1x:
+       a 2x screen asks for the 2x file and drew every overlay twice as big, and an upload with no smaller
+       copy (128px, the canonical file) drew 4x ("dogo lift0" with lift0 enormous). The cap is the emote
+       box's own max-height (--hs-os and --hs-big as .hs-mc-emote), so a 1x overlay (32px at most) is
+       exactly as it was, a wide one keeps its width through width:auto, and any bigger file is scaled
+       down to the box at its own proportions. Both max caps are cleared to the right values: the host
+       site's global img{max-width:100%} must not bind (it collapsed a wide overlay to its container's
+       width, ~12px, off-centre), and max-height is the cap above, not none. */
     .hs-mc-overlay-emote {
       width: auto !important;
       height: auto !important;
-      /* BOTH caps must be cleared. max-height:none alone lets the host site's
-         global img{max-width:100%} (Twitch sets this) become the binding
-         constraint, collapsing a wide overlay to its container width (renders
-         ~12px, looks off-center). Mirror native chat's content.js overlay rule
-         (width/height auto + max-width/height none + object-fit none) so the
-         overlay draws at true intrinsic size on every host. */
       max-width: none !important;
-      max-height: none !important;
-      object-fit: none !important;
+      max-height: calc(var(--hs-emote-size, 32px) * var(--hs-os, 1) * var(--hs-big, 1)) !important;
       margin: 0 !important;
       pointer-events: auto;
     }

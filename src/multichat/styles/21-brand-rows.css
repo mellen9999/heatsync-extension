@@ -48,5 +48,3 @@
 /* The mention row (a mention of you, or a reply to you): the dark red fill IS the "you were pinged" signal.
    It is a filled row (hs-filled hs-fill-red), so it never takes part in striping. */
 .hs-row-mention { background: var(--brand-fill-red) !important; }
-/* the session-first edge: a chatter you have not seen since this tab opened — a yellow bar on the left */
-.hs-row-seen { box-shadow: inset 2px 0 0 var(--brand-yellow); }

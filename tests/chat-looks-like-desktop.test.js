@@ -73,8 +73,8 @@ test('a long channel name still ends in an ellipsis inside its cap', () => {
 test('rows run edge to edge: 6px at the left (2px edge + 4px), 4px at the right', () => {
   const slots = css('21-site-slots.css')
   expect(slots).toMatch(/#hs-mc-container \.hs-mc-msg,\s*#hs-mc-container \.hs-filled\s*\{\s*padding-inline:\s*6px 4px/)
-  // the session-first bar is the same 2px edge the desktop draws
-  expect(css('21-brand-rows.css')).toMatch(/\.hs-row-seen\s*\{\s*box-shadow:\s*inset 2px 0 0 var\(--brand-yellow\)/)
+  // the yellow session-first bar is gone: no rule draws it
+  expect(css('21-brand-rows.css')).not.toContain('hs-row-seen')
 })
 
 // ── input ───────────────────────────────────────────────────────────────────

@@ -160,7 +160,8 @@ describe('first lines', () => {
     expect(row.innerHTML).not.toContain('hs-mc-first-label')
   })
 
-  test('nothing adds a yellow bar and no seen set is left', () => {
+  test('no yellow bar rule, nothing adds one and no seen set is left', () => {
+    expect(css('21-brand-rows.css')).not.toContain('hs-row-seen')
     expect(stripComments(MSG)).not.toMatch(/hs-row-seen|hs-first-msg|markChatterSeen/)
     expect(stripComments(read('main-overlay.js'))).not.toMatch(/seenChattersByChannel|markChatterSeen/)
   })

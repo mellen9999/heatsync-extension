@@ -18,7 +18,7 @@ test('a chip in the box and an emote in a chat row take their height from the sa
   expect(decls(css('10-emotes.css'), '.hs-mc-emote')).toContain(
     'height: calc(var(--hs-emote-size, 32px) * var(--hs-os, 1) * var(--hs-big, 1));',
   )
-  expect(chip).toContain('vertical-align: text-bottom')
+  expect(chip).toMatch(/vertical-align: round\(nearest, calc\(var\(--hs-mc-base-size, 15px\) \* 0\.33 - /)
 })
 
 test('the box is never shorter than a line holding an emote, and its cap follows the emote size', () => {

@@ -28,12 +28,13 @@ function ruleFor(selector) {
 describe('vertical: the chip must not sit on a half-pixel baseline', () => {
   const rule = ruleFor('#hs-mc-input .hs-input-emote {')
 
-  test('uses text-bottom', () => {
-    expect(rule).toMatch(/vertical-align:\s*text-bottom/)
+  // centred on the text like a chat row emote, by a length rounded to a whole pixel: the baseline stays on one
+  test('is lifted by a length rounded to a whole pixel', () => {
+    expect(rule).toMatch(/vertical-align:\s*round\(nearest,[^;]*,\s*1px\)/)
   })
 
-  // middle is the documented smear cause; bottom anchors to the line box, which
-  // sibling badges can place fractionally. Only text-bottom is immune.
+  // middle is the documented smear cause (a half-pixel x-height); bottom anchors to the line box, which
+  // sibling badges can place fractionally. A rounded length is immune.
   test('is not middle or bottom', () => {
     expect(rule).not.toMatch(/vertical-align:\s*middle/)
     expect(rule).not.toMatch(/vertical-align:\s*bottom\s*;/)

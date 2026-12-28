@@ -171,7 +171,9 @@
       height: calc(var(--hs-emote-size, 32px) * var(--hs-os, 1));
       width: auto;
       max-width: 192px;
-      vertical-align: text-bottom;
+      /* centred on the text, as a chat row centres it (10-emotes.css, 0.33 of the font size above the baseline): text-bottom
+         stood the picture's bottom on the text's, so the text and its caret sat 7px low beside a chip */
+      vertical-align: round(nearest, calc(var(--hs-mc-base-size, 15px) * 0.33 - var(--hs-emote-size, 32px) * var(--hs-os, 1) / 2), 1px);
       margin: 0 2px;
       object-fit: contain;
       cursor: pointer;

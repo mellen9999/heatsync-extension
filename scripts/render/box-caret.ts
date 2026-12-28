@@ -5,7 +5,8 @@
  *
  * The panel's own style sheets on a bare page (no extension, no network). The caret is painted red and read off
  * screenshots: empty, empty with the stray <br> a blur leaves, one character, text deleted again, and an empty
- * reply. Exit 1 on a miss. Headless firefox paints no caret into a screenshot: it is named as unread, not passed.
+ * reply, and a chip (the chat's 32px picture) with text after it. The caret is the same height and stands at the same
+ * place in all of them, within 1px. Exit 1 on a miss. Headless firefox paints no caret into a screenshot: it is named as unread, not passed.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -13,6 +14,7 @@ import { chromium, firefox, webkit, type Page } from 'playwright-core'
 
 const dir = process.argv[2] || join(import.meta.dir, '..', '..', 'src', 'multichat', 'styles')
 const sheets = ['08-message-rows.css', '10-emotes.css', '11-input-composer.css'].map((f) => readFileSync(join(dir, f), 'utf8')).join('\n')
+const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
 const html = `<!doctype html><style>*{box-sizing:border-box}body{margin:0;width:340px;background:#000;color:#fff;font:15px sans-serif}
 :root{--hs-bg:#000;--hs-fg:#fff;--hs-muted:#808080;--hs-dim:#808080}${sheets}
 #hs-mc-input{caret-color:#f00}#hs-mc-input::before{visibility:hidden}</style>
@@ -68,6 +70,17 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     box.focus()
   })
   seen.reply = await caret(page, reader)
+  // an emote chip, then text: the line is the picture's height, the text and its caret stay where they stand in a line of text
+  await page.evaluate(async (png) => {
+    const box = document.getElementById('hs-mc-input')!
+    box.removeAttribute('data-reply')
+    box.innerHTML = `<img class="hs-input-emote" src="${png}" alt="Kappa"> hi`
+    await Promise.all([...box.querySelectorAll('img')].map((i) => i.decode().catch(() => {})))
+    box.focus()
+    getSelection()!.selectAllChildren(box)
+    getSelection()!.collapseToEnd()
+  }, PNG)
+  seen.chip = await caret(page, reader)
   const box = await page.evaluate(() => document.getElementById('hs-mc-input')!.getBoundingClientRect().height)
   console.log(name, `box ${box}`, JSON.stringify(seen))
   if (name === 'firefox' && Object.values(seen).every((r) => !r)) {
@@ -75,7 +88,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     await browser.close()
     continue
   }
-  const off = Object.entries(seen).filter(([, r]) => !r || !seen.one || Math.abs(r[0] - seen.one[0]) > 1)
+  const off = Object.entries(seen).filter(([, r]) => !r || !seen.one || Math.abs(r[0] - seen.one[0]) > 1 || Math.abs(r[1] - seen.one[1]) > 1)
   if (off.length) {
     bad++
     console.log('  FAIL caret not where it is after a character:', off.map(([k]) => k).join(', '))

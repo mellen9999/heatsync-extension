@@ -73,6 +73,7 @@ function world() {
     findings,
     passKeys,
     passes,
+    skips: [],
     log: (l) => log.push(l),
     summary: (l) => summary.push(l),
     now: () => t,

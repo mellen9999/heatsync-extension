@@ -45,7 +45,7 @@ test('the kick legs of words and reader read on a busy kick room, not the busies
   // flows names to click. One helper picks it, so no leg picks its own
   const lib = read('scripts/e2e/lib.ts')
   expect(lib).toContain('export async function liveKickCalmer(n: number)')
-  expect(lib).toContain("liveChannels('kick', KICK_SKIP + n)")
+  expect(lib).toContain("liveNames('kick', KICK_SKIP + n)")
   expect(read('scripts/e2e/s27-locale.ts')).toContain('(await liveKickCalmer(1))[0]')
   expect(read('scripts/e2e/s20-scroll.ts')).toContain('await liveKickCalmer(3)')
   expect(read('scripts/e2e/s22-keys.ts')).toContain('await liveKickCalmer(4)')

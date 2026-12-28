@@ -445,6 +445,7 @@ jobs:
           echo "E2E_OLD_EXT=$dirs" >> "$GITHUB_ENV"
 
       - name: real-site scenarios
+        id: scenarios
         timeout-minutes: 55
         env:
           E2E_OUT: ${{ runner.temp }}/e2e
@@ -454,6 +455,14 @@ jobs:
           E2E_S1_MIN: '4'
           E2E_S11_MIN: '4'
         run: bun scripts/e2e/run.ts --only ${{ matrix.only }}
+
+      # a scenario that found no busy kick room to read on is SKIPPED, loud: it is neither a pass nor a red
+      # (the room was the problem), so the job stays green and says so here, in its summary and in an
+      # annotation carrying the reason. The release gate reads this step by name and holds the release for
+      # THIS shard only (scripts/lib/release-gate.mjs): dispatch the night again when kick has busy rooms
+      - name: shard skipped
+        if: ${{ !cancelled() && steps.scenarios.outputs.skipped != '' && steps.scenarios.outputs.skipped != '0' }}
+        run: echo "e2e-live (${{ matrix.shard }}) skipped ${{ steps.scenarios.outputs.skipped }} scenario(s) with no busy room to read on, the reason is in the annotation and the job summary"
 
       - name: report
         if: ${{ failure() }}

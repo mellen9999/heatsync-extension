@@ -27,9 +27,16 @@ a push to main runs the fast checks only (lint, types, the unit suite, both buil
 - no uncommitted changes to tracked files, and HEAD is on `origin/main`
 - `ci` on main is green for that commit (a push run, not a pull request)
 - the nightly (`nightly-heap`, the full 09:17Z set, not the 21:17Z heartbeat) ran on that commit and is green: render x4, emotes, action counts and budget, heap, browser suites, contracts against the site, `bun audit`, the live-site shards (the reader shard is on trial and does not fail the night)
+- no shard of that nightly was skipped (below)
 - `--version` is not passed with a number the commit does not already carry (a bump after the checks would ship something they never saw)
 
 the refusal says which of these is missing and the exact command (`gh workflow run nightly-heap.yml --ref main -R mellen9999/heatsync-extension`). it needs the github cli signed in (`gh auth login`). there is no flag to skip it. a retry of a store leg with `--zip` ships the zip a gated release already put on github, so it skips the gate.
+
+### a skipped shard is not a green shard
+
+the kick legs of the live-site shards (panel, reader, words) read on a kick room chosen at run time: from the live list past the busiest five, the first rooms that took 30 or more lines in the last minute (heatsync.org/api/recent, scripts/e2e/busy-room.ts). viewer count is not chat, so the list order alone is not trusted. when too few rooms are busy, the scenario is a loud SKIP, never a pass and never a finding: the shard's job stays green, its log says `SKIP [scenario] <reason>` with what each room took, the job summary has a "SKIPPED, not green" block, and the job carries an annotation with the same reason.
+
+the gate reads that back (a green night's e2e-live jobs that ran the `shard skipped` step, reason from the annotation) and refuses for that shard only, printing the reason. the rest of the night stays green. dispatch the nightly again when kick has busy rooms: a later night on the same commit with nothing skipped opens the gate.
 
 ## what the tag does
 

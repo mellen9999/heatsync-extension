@@ -7,6 +7,7 @@
  * unit-tested with fake scenarios (tests/e2e-confirm.test.js) and run for real by run.ts.
  */
 import { scrub } from './chat-scrub'
+import { isNoBusyRoom } from './busy-room'
 import { type Finding, type Rerun, decide, norm } from './confirm'
 
 export type Scenario = [id: string, run: () => Promise<unknown>]
@@ -15,6 +16,7 @@ export type Deps = {
   findings: Finding[] // shared with lib.ts: what the scenarios push into
   passKeys: string[] // shared with lib.ts: the checks that held
   passes: string[] // shared with lib.ts: the readable list of them
+  skips: { scenario: string; reason: string }[] // shared with lib.ts: scenarios that found no room to read on
   log: (line: string) => void
   summary: (line: string) => void // the job summary page (a no-op off CI)
   now: () => number
@@ -35,7 +37,7 @@ const netChanged = (e: unknown) => /ERR_NETWORK_CHANGED|ERR_INTERNET_DISCONNECTE
 
 export async function runConfirmed(picked: Scenario[], d: Deps): Promise<Outcome> {
   /** one run of one scenario; a throw is a finding named "scenario crashed", and `crashed` says so */
-  const once = async (id: string, run: () => Promise<unknown>): Promise<{ crashed: boolean }> => {
+  const once = async (id: string, run: () => Promise<unknown>): Promise<{ crashed: boolean; skipped?: boolean }> => {
     try {
       await run().catch(async (e: unknown) => {
         if (!netChanged(e)) throw e
@@ -44,6 +46,14 @@ export async function runConfirmed(picked: Scenario[], d: Deps): Promise<Outcome
       })
       return { crashed: false }
     } catch (e) {
+      // no busy room to read on (busy-room.ts): a loud SKIP, never a finding and never a pass. The room was
+      // the problem; the release gate reads the skip back and holds the release for its own shard
+      if (isNoBusyRoom(e)) {
+        const reason = (e as Error).message
+        d.skips.push({ scenario: id, reason })
+        d.log(`  ⊘ SKIP [${id}] ${reason}`)
+        return { crashed: false, skipped: true }
+      }
       // a driver's call log keeps all its lines: the last ones say what took the click
       const said = String((e as Error)?.message || e)
       const why = said.includes('Call log:') ? said : said.slice(0, 300)
@@ -84,6 +94,7 @@ export async function runConfirmed(picked: Scenario[], d: Deps): Promise<Outcome
       const passed = d.passKeys.splice(k0)
       d.passes.length = p0 // the readable list is the first run's; the rerun only judges
       if (r.crashed) rerun = { ran: false, why: 'it crashed' }
+      else if (r.skipped) rerun = { ran: false, why: 'no busy room to read on this time' }
       else {
         passed.push(norm(CRASH)) // it ran to its end: a first-run crash did not repeat
         rerun = { ran: true, findings: second, passed }

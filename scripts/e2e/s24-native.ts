@@ -22,6 +22,7 @@
  * Signed out, nothing is sent. Every key it touches is put back in a finally.
  */
 import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, ringSince, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { secondBlockFails } from './native-block'
 
 type Env = Awaited<ReturnType<typeof launch>>
 type Plat = 'twitch' | 'kick' | 'youtube'
@@ -537,12 +538,7 @@ async function site(env: Env, plat: Plat, url: string, errs: string[], known: Se
           if (noSecond) info(`${name}: tab B shows no second emote to block: the two-tab write is not judged here`)
           check(
             noSecond ? `"${X}" is still blocked in storage and both tabs` : `"${Y2}" blocked from tab B leaves both names in storage and both tabs`,
-            [
-              ...(stored2.includes(X) && (noSecond || stored2.includes(Y2)) ? [] : [`storage holds ${JSON.stringify(stored2)}`]),
-              ...(aY.n && aY.blocked < aY.n ? [`tab A shows ${aY.blocked}/${aY.n} "${Y2}" blocked`] : []),
-              ...(aX.n && aX.blocked < aX.n ? [`tab A lost "${X}": ${aX.blocked}/${aX.n}`] : []),
-              ...(bX.n && bX.blocked < bX.n ? [`tab B lost "${X}": ${bX.blocked}/${bX.n}`] : []),
-            ],
+            secondBlockFails({ stored: stored2, X, Y2, noSecond, aY, aX, bX }),
             { how2, stored2, aY, aX, bX },
           )
         }

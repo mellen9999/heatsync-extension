@@ -34,7 +34,7 @@ import { amoFetchWithRetry, amoHealthy } from './lib/amo-retry.js'
 import { disableOlderPending } from './lib/amo-supersede.js'
 import { publishChrome } from './lib/chrome-store.js'
 import { EDGE_LOCKED, EDGE_SAME, edgeClient } from './lib/edge-addons.js'
-import { CI_WORKFLOW, judgeGate, NIGHTLY_WORKFLOW, REPO } from './lib/release-gate.mjs'
+import { CI_WORKFLOW, judgeGate, NIGHTLY_WORKFLOW, REPO, shardSkips } from './lib/release-gate.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = dirname(__dirname)
@@ -807,6 +807,22 @@ function ghRuns(workflow, sha) {
   return JSON.parse(out)
 }
 
+/** the shards a green night skipped, with why: its jobs, and the annotations of the jobs that ran the skip step */
+function ghShardSkips(runId) {
+  const gh = (...args) => JSON.parse(execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))
+  const jobs = gh('run', 'view', String(runId), '-R', REPO, '--json', 'jobs').jobs
+  const notes = {}
+  for (const j of shardSkips(jobs.map((x) => ({ ...x, steps: x.steps || [] })))) {
+    const job = jobs.find((x) => x.name === `e2e-live (${j.shard})`)
+    try {
+      notes[job.databaseId] = gh('api', `repos/${REPO}/check-runs/${job.databaseId}/annotations`).map((a) => ({ title: a.title, message: a.message }))
+    } catch {
+      // the reason cannot be read; shardSkips still names the shard
+    }
+  }
+  return shardSkips(jobs, notes)
+}
+
 /**
  * A store upload waits for main's ci and a nightly, both green on the commit being released (the
  * nightly runs the slow real-browser checks a push no longer does). Returns the reasons it would
@@ -838,7 +854,10 @@ function releaseGateProblems(opts) {
     return [`git could not answer (${String(e.message).split('\n')[0]}). run this from the repo, on the commit to release.`]
   }
   try {
-    const verdict = judgeGate({ sha, ci: ghRuns(CI_WORKFLOW, sha), nightly: ghRuns(NIGHTLY_WORKFLOW, sha) })
+    const nightly = ghRuns(NIGHTLY_WORKFLOW, sha)
+    // a green night may have skipped a shard (no busy kick room): the gate counts that shard as not green
+    for (const r of nightly) if (r.status === 'completed' && r.conclusion === 'success') r.skipped = ghShardSkips(r.databaseId)
+    const verdict = judgeGate({ sha, ci: ghRuns(CI_WORKFLOW, sha), nightly })
     for (const l of verdict.lines) if (!l.ok) problems.push(l.text)
     if (verdict.ok && !problems.length) console.log(`release gate: open. main ci and the nightly are green on ${sha.slice(0, 9)}`)
   } catch (e) {

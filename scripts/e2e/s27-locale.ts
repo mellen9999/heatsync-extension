@@ -528,7 +528,14 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
         await p.keyboard.press('Escape')
         await sleep(400)
       }
-      judge(`${tag}: right-click on a ${what} opens a menu with items`, !seen && `none in 3 tries (${aimed} found something to aim at)`)
+      // nothing to aim at: say what the list held, so the next red proves itself a quiet room (few rows, none new) or the page's own
+      const held = !seen && !aimed
+        ? await p.evaluate(() => {
+            const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg[data-msg-key]')] as HTMLElement[]
+            return { rows: rows.length, named: rows.filter((r) => r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)') && !(r as HTMLElement).dataset.msgSelf).length }
+          })
+        : undefined
+      judge(`${tag}: right-click on a ${what} opens a menu with items`, !seen && `none in 3 tries (${aimed} found something to aim at)`, held)
     }
 
     // the profile card: a name's left click. The card is a pane over the list: it shows "name…" while its one

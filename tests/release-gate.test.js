@@ -1,6 +1,6 @@
 // a store upload needs ci green AND a nightly green on the commit being released
 import { describe, expect, test } from 'bun:test'
-import { judgeGate } from '../scripts/lib/release-gate.mjs'
+import { judgeGate, SKIP_STEP, SKIP_TITLE, shardSkips } from '../scripts/lib/release-gate.mjs'
 
 const SHA = 'a'.repeat(40)
 const run = (o) => ({
@@ -79,5 +79,79 @@ describe('judgeGate', () => {
       'is red',
     )
     expect(judgeGate({ sha: SHA, ci: [], nightly: [nightly()] }).lines[0].text).toContain('has no run')
+  })
+})
+
+describe('a skipped shard is not a green shard', () => {
+  const skipped = [{ shard: 'words', reason: 'no busy kick room: wanted 1 with 30+ lines' }]
+
+  test('a green night that skipped a shard holds the release, for that shard, with the reason and the way out', () => {
+    const g = judgeGate({ sha: SHA, ci: [run()], nightly: [nightly({ skipped })] })
+    expect(g.ok).toBe(false)
+    expect(g.lines[1].ok).toBe(true) // the night itself is green
+    const k = g.lines[2]
+    expect(k.ok).toBe(false)
+    expect(k.text).toContain('words shard was skipped')
+    expect(k.text).toContain('no busy kick room: wanted 1 with 30+ lines')
+    expect(k.text).toContain('gh workflow run nightly-heap.yml --ref main')
+  })
+
+  test('only the skipped shard is named: two shards skipped, two lines', () => {
+    const g = judgeGate({
+      sha: SHA,
+      ci: [run()],
+      nightly: [nightly({ skipped: [...skipped, { shard: 'reader', reason: 'r' }] })],
+    })
+    expect(g.lines.filter((l) => !l.ok).length).toBe(2)
+  })
+
+  test('a later night on the same commit with nothing skipped opens the gate', () => {
+    const g = judgeGate({
+      sha: SHA,
+      ci: [run()],
+      nightly: [nightly({ skipped }), nightly({ databaseId: 2, skipped: [] })],
+    })
+    expect(g.ok).toBe(true)
+  })
+
+  test('a red night is red, not "skipped"', () => {
+    const g = judgeGate({ sha: SHA, ci: [run()], nightly: [nightly({ conclusion: 'failure', skipped })] })
+    expect(g.lines.length).toBe(2)
+    expect(g.lines[1].text).toContain('is red')
+  })
+})
+
+describe('shardSkips', () => {
+  const job = (name, ran, id) => ({
+    name,
+    databaseId: id,
+    steps: [
+      { name: 'real-site scenarios', conclusion: 'success' },
+      ...(ran ? [{ name: SKIP_STEP, conclusion: 'success' }] : [{ name: SKIP_STEP, conclusion: 'skipped' }]),
+    ],
+  })
+
+  test('a shard whose skip step ran is skipped, a shard whose step was itself skipped is not', () => {
+    const jobs = [job('e2e-live (words)', true, 11), job('e2e-live (sites)', false, 12), job('range', true, 13)]
+    expect(shardSkips(jobs, { 11: [{ title: SKIP_TITLE, message: 'why' }] })).toEqual([
+      { shard: 'words', reason: 'why' },
+    ])
+  })
+
+  test('a reason that cannot be read still names the shard, and says where to look', () => {
+    const [k] = shardSkips([job('e2e-live (reader)', true, 5)], {})
+    expect(k.shard).toBe('reader')
+    expect(k.reason).toContain('job')
+  })
+
+  test('another annotation on the job is not the reason', () => {
+    expect(
+      shardSkips([job('e2e-live (words)', true, 1)], {
+        1: [
+          { title: 'something else', message: 'no' },
+          { title: SKIP_TITLE, message: 'yes' },
+        ],
+      })[0].reason,
+    ).toBe('yes')
   })
 })

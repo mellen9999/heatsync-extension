@@ -14,7 +14,7 @@
 import { appendFileSync } from 'node:fs'
 import { runConfirmed } from './confirm-run'
 import { scrub } from './chat-scrub'
-import { findings, knownHits, OUT, passes, passKeys, writeReport } from './lib'
+import { findings, knownHits, OUT, passes, passKeys, skips, writeReport } from './lib'
 import { s1Tabs } from './s1-tabs'
 import { s2Kick, s2Twitch, s2Youtube } from './s2-spa'
 import { s3Sw } from './s3-sw'
@@ -115,17 +115,32 @@ const outcome = await runConfirmed(picked, {
   findings,
   passKeys,
   passes,
+  skips,
   log: (l) => console.log(l),
   summary,
   now: Date.now,
   ceilingAt: startedAt + ceilingMs,
 })
 clearTimeout(ceiling)
-writeReport({ flakedOnce: outcome.flaked, failedOnlyOnRerun: outcome.fresh, reran: outcome.reran })
+writeReport({ flakedOnce: outcome.flaked, failedOnlyOnRerun: outcome.fresh, reran: outcome.reran, skips })
 console.log(
   `\n${findings.length ? '✗' : '✓'} e2e: ${passes.length} checks passed, ${findings.length} findings${outcome.flaked.length ? `, ${outcome.flaked.length} flaked once (not counted)` : ''}${knownHits.length ? `, ${knownHits.length} known (dated, not counted)` : ''} — ${OUT}`,
 )
 for (const f of findings) console.log(scrub(`  ✗ [${f.scenario}] ${f.what}`))
+// a scenario with no busy room to read on is not green and not red: SKIPPED, with the reason, on the log, the
+// job summary and a job annotation. The workflow's "shard skipped" step (keyed on this output) is what the
+// release gate looks for, and the annotation is where it reads the reason (scripts/lib/release-gate.mjs)
+if (skips.length) {
+  console.log(`\n⊘ ${skips.length} scenario(s) SKIPPED, nothing was read on them:`)
+  summary('### SKIPPED, not green')
+  for (const k of skips) {
+    console.log(`  ⊘ [${k.scenario}] ${k.reason}`)
+    summary(`- skipped [${k.scenario}]: ${k.reason}`)
+  }
+  const said = skips.map((k) => `[${k.scenario}] ${k.reason}`).join(' | ')
+  console.log(`::warning title=e2e skipped::${scrub(said).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`)
+}
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `skipped=${skips.length}\n`)
 for (const k of knownHits) summary(scrub(`- known until ${k.until} (not counted): [${k.scenario}] ${k.what}`))
 if (outcome.reran.length) summary(`e2e: ${findings.length} counted, ${outcome.flaked.length} flaked once, reran ${outcome.reran.join(', ')}`)
 process.exit(findings.length ? 1 : 0)

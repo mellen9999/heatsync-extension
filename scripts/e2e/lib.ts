@@ -20,6 +20,7 @@ import { join } from 'node:path'
 import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
 import { scrub, scrubDeep, noteChat } from './chat-scrub'
+import { linesInWindow, NoBusyRoom, noBusyReason, pickBusy } from './busy-room'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
 import { HOST_DIALOG_OPEN, isPanelTarget, lastClick, panelState, settleHostDialog, shownDetail, watchClicks } from './click-box'
@@ -47,6 +48,8 @@ export const passes: string[] = []
 export const knownHits: { scenario: string; what: string; until: string }[] = []
 /** the identity of every check that held (confirm.ts norm): what the second run is judged against */
 export const passKeys: string[] = []
+/** scenarios that could not run because the room they need was not there (busy-room.ts): said out loud, never a pass or a finding */
+export const skips: { scenario: string; reason: string }[] = []
 let _scenario = ''
 export function scenario(name: string) {
   _scenario = name
@@ -338,13 +341,13 @@ async function top(): Promise<Stream[]> {
   _top = ((await r.json()) as { streams: Stream[] }).streams
   return _top
 }
-/** The n busiest live channels on a platform — busy, so silence is never mistaken for a stall. */
-export async function liveChannels(platform: 'twitch' | 'kick', n: number): Promise<string[]> {
+/** every live channel on a platform, busiest viewers first; kick falls back to kick's own list when heatsync's is short of `atLeast` */
+async function liveNames(platform: 'twitch' | 'kick', atLeast: number): Promise<string[]> {
   let names = (await top())
     .filter((s) => s.platform === platform)
     .sort((a, b) => (b.viewerCount ?? 0) - (a.viewerCount ?? 0))
     .map((s) => s.username.toLowerCase())
-  if (platform === 'kick' && names.length < n) {
+  if (platform === 'kick' && names.length < atLeast) {
     const r = await fetch('https://kick.com/stream/livestreams/en?page=1&limit=25&sort=desc', {
       headers: { 'user-agent': UA },
     }).catch(() => null)
@@ -352,6 +355,11 @@ export async function liveChannels(platform: 'twitch' | 'kick', n: number): Prom
     for (const d of j?.data ?? []) if (d?.channel?.slug) names.push(String(d.channel.slug).toLowerCase())
     names = [...new Set(names)]
   }
+  return names
+}
+/** The n busiest live channels on a platform — busy, so silence is never mistaken for a stall. */
+export async function liveChannels(platform: 'twitch' | 'kick', n: number): Promise<string[]> {
+  const names = await liveNames(platform, n)
   if (names.length < n) throw new Error(`only ${names.length} live ${platform} channels found, wanted ${n}`)
   return names.slice(0, n)
 }
@@ -359,13 +367,25 @@ export async function liveChannels(platform: 'twitch' | 'kick', n: number): Prom
  * n kick channels to read a leg on: busy ones, but never the busiest. Kick's busiest room starves its
  * own page (the s25 known entry: kick re-checks its :has rules on every row), so on the runner every
  * click there times out and the read says nothing about the leg. The channels from the sixth busiest
- * on still flow names to click. Fewer than five rooms past the skip are live: the busiest, so a night
- * with a thin list still reads something. None live at all still throws, loud.
+ * on still flow names to click. With fewer than n rooms past the skip live, the whole list is asked.
+ *
+ * Busy is what a room says, not its viewer count (busy-room.ts): each candidate, in list order, is asked
+ * for its lines in the last minute, and only one with BUSY_LINES or more is read on. Fewer than n busy
+ * rooms (or none live) throws NoBusyRoom: the scenario is a loud SKIP (run.ts), never a pass.
  */
 export const KICK_SKIP = 5
 export async function liveKickCalmer(n: number): Promise<string[]> {
-  const past = await liveChannels('kick', KICK_SKIP + n).catch(() => null)
-  return past ? past.slice(KICK_SKIP) : liveChannels('kick', n)
+  const names = await liveNames('kick', KICK_SKIP + n).catch(() => [] as string[])
+  const candidates = names.length >= KICK_SKIP + n ? names.slice(KICK_SKIP) : names
+  const { busy, looked } = await pickBusy(candidates, n, kickLines)
+  if (busy.length < n) throw new NoBusyRoom(noBusyReason(n, busy.length, looked))
+  return busy
+}
+/** lines a kick room took in the last minute (heatsync's own recent-lines answer); null when it did not answer */
+async function kickLines(slug: string): Promise<number | null> {
+  const r = await fetch(`https://heatsync.org/api/recent/kick/${encodeURIComponent(slug)}`, { signal: AbortSignal.timeout(10_000) }).catch(() => null)
+  const j: any = r?.ok ? await r.json().catch(() => null) : null
+  return Array.isArray(j?.messages) ? linesInWindow(j.messages, Date.now()) : null
 }
 async function ytGet(url: string) {
   const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'en', cookie: 'SOCS=CAI' } }).catch(() => null)

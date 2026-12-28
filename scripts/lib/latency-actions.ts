@@ -136,7 +136,7 @@ const tabSelected = (id: string) => `document.querySelector('${tab(id)}')?.getAt
 /** the add form open with the new channel typed in, Enter not yet pressed; the reason it could not be, or '' */
 async function typeNewChannel(c: Ctx): Promise<string> {
   // a tab an earlier repetition could not remove would refuse this add as a duplicate
-  if (await c.d.eval((id: string) => !!document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${id}"]`), NEW)) await removeNewTab(c)
+  if (await hasNew(c)) await removeNewTab(c)
   const pressed = await clickAt(c, tab('add'))
   await sleep(300)
   const at = await centre(c.d, '.hs-mc-ch-input')
@@ -156,11 +156,29 @@ async function removeItem(c: Ctx): Promise<[number, number] | null> {
   return null
 }
 
+const hasNew = (c: Ctx) => c.d.eval((id: string) => !!document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${id}"]`), NEW)
+
+/** why the last remove did not take (the menu's items and where the click went), kept for the reason an add form never opened */
+let removeNote = ''
+
 async function removeNewTab(c: Ctx) {
   await clickAt(c, tab(NEW), { right: true })
   const item = await removeItem(c)
   if (item) await c.d.click(item[0], item[1])
   await sleep(500)
+  if (await hasNew(c)) {
+    // still there: say what the menu held, and close it, or it sits over the + tab and no add can start
+    const menu = await c.d
+      .eval(() =>
+        [...document.querySelectorAll('#hs-mc-ctx-menu [role="menuitem"]')].map((e) => {
+          const r = e.getBoundingClientRect()
+          return `${(e.textContent || '').trim().slice(0, 20)}@${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}`
+        }),
+      )
+      .catch(() => [] as string[])
+    removeNote = `the last remove did not take: clicked ${item ? item.map(Math.round).join(',') : 'nothing (no item found)'}, menu [${menu.join('; ')}]`
+    await c.d.press('Escape')
+  } else removeNote = ''
 }
 
 /** where the + tab is and what sits on top of it, for a form that never opened (the log keeps the first reason) */
@@ -184,7 +202,7 @@ async function addTabState(c: Ctx): Promise<string> {
       }
     }, tab('add'))
     .catch(() => null)
-  return st ? `+ tab at ${st.tab}, bar ${st.bar}, on top ${st.top}, selected ${st.on}, inputs ${st.inputs}, window ${st.view}` : 'panel state unreadable'
+  return st ? `+ tab at ${st.tab}, bar ${st.bar}, on top ${st.top}, selected ${st.on}, inputs ${st.inputs}, window ${st.view}${removeNote ? `; ${removeNote}` : ''}` : 'panel state unreadable'
 }
 
 /** what the panel shows of the add flow, for the reason a tab never opened (the log keeps the first one) */

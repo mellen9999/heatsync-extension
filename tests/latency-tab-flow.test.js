@@ -32,3 +32,9 @@ test('an add form that never opened says where the + tab was and what sat on top
   expect(src).toContain('the add form did not open (')
   expect(src).toContain('elementFromPoint')
 })
+
+test('a remove that did not take is said, and its menu closed so it cannot sit over the + tab', () => {
+  expect(src).toContain('the last remove did not take')
+  const fn = src.slice(src.indexOf('async function removeNewTab'), src.indexOf('/** where the + tab is'))
+  expect(fn).toContain("await c.d.press('Escape')")
+})

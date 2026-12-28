@@ -15,6 +15,7 @@
  * At the end: both tabs' chat flows, every watchdog stayed quiet.
  */
 import { readFileSync } from 'node:fs'
+import { freemem } from 'node:os'
 import { join } from 'node:path'
 import { SETTINGS } from '../../src/lib/settings-schema.js'
 import {
@@ -167,6 +168,8 @@ export async function s15SettingsUi() {
         if (want === undefined || String(want) === String(before) || (SKIP_VALUES[c.key] || []).includes(String(want))) continue
         if (HIDES_PANEL[c.key] === want) continue
         const label = `${c.key}=${JSON.stringify(want)}`
+        // said before the click: two nights lost the whole runner in this walk with no line saying where
+        info(`${sub} ${label} (${Math.round(freemem() / 1e6)}MB free)`)
         const pe = errs.length
         const ce = cons.length
         const act = async (v: unknown) => {

@@ -1000,6 +1000,32 @@ const HsNotifs = (() => {
     },
   })
 
+  // A permission this login lacks, said once as a line with a link (data: text, url on heatsync.org). Nothing opens
+  // until the person clicks it: a login is never started by itself.
+  registerType('relink', {
+    layer: 'toast-stack',
+    dedupeKey: ({ url }) => `relink:${url}`,
+    render: ({ data }) => {
+      const el = document.createElement('span')
+      el.className = 'hs-notif-toast-text hs-notif-toast-warn'
+      el.textContent = String(data?.text || '')
+      return el
+    },
+    actions: {
+      primary: {
+        label: t('mc_cm_link_btn'),
+        onClick: (data) => {
+          const url = String(data?.url || '')
+          try {
+            if (url.startsWith('https://heatsync.org/')) window.open(url, '_blank', 'noopener')
+          } catch (_) {}
+          return true
+        },
+      },
+      dismiss: {},
+    },
+  })
+
   // Plus is in trouble — payment failed, ending, ended (plus-notice.js builds the words). A card problem is not a 4s
   // toast: 20s, and the toast itself and its link open the plus page, where checkout, paypal and manage-subscription
   // already live. Once per notice per page (the same notice again collapses into the one on screen).

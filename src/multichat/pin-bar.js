@@ -111,10 +111,15 @@ function pinRoomOfRow(row) {
 function pinFail(res, room) {
   const e = res?.error
   if (e === 'relink_required') {
-    showToast(t('mc_cm_link'), 'error')
+    // one line with a link, never a login opened for the person: they click it, or they do not
     try {
-      window.open(PIN_RELINK_URLS[String(room).split('/')[0]] || PIN_RELINK_URLS.twitch, '_blank', 'noopener')
-    } catch (_) {}
+      HsNotifs.emit('relink', {
+        text: t('mc_cm_link'),
+        url: PIN_RELINK_URLS[String(room).split('/')[0]] || PIN_RELINK_URLS.twitch,
+      })
+    } catch (_) {
+      showToast(t('mc_cm_link'), 'error')
+    }
   } else if (e === 'auth_required') showToast(t('mc_mod_needs_account'), 'error')
   else if (e === 'not_moderator') showToast(t('mc_pin_denied'), 'error')
   // kick.com did not say who moderates: not a "no", ask again in a moment

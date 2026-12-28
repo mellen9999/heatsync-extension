@@ -39,6 +39,7 @@ const PIN = {
 let win
 let sent
 let toasts
+let notifs
 let reply
 let prevDocument
 let prevWindow
@@ -61,6 +62,7 @@ function mount(opts = {}) {
     ytSlotUrl,
     hostPlatform: 'twitch',
     showToast: (m, kind) => toasts.push([m, kind]),
+    HsNotifs: { emit: (type, data) => notifs.push([type, data]) },
     safeSendMessage: async (m) => {
       sent.push(m)
       return reply(m)
@@ -130,6 +132,7 @@ beforeEach(() => {
   win = new Window()
   sent = []
   toasts = []
+  notifs = []
   reply = (m) => (m.op === 'get' && m.platform === 'twitch' ? { ok: true, pin: PIN } : { ok: true, pin: null })
   prevDocument = globalThis.document
   prevWindow = globalThis.window
@@ -420,7 +423,7 @@ describe('pin bar', () => {
     expect(sent[0]).toMatchObject({ op: 'clear', platform: 'twitch', channel: 'somechan' })
   })
 
-  test('errors: 409 says try again, 403 denied, relink opens the mod scope', async () => {
+  test('errors: 409 says try again, 403 denied, a missing permission is a line with a link and opens nothing', async () => {
     const p = mount({ mods: ['twitch/somechan'] })
     await p.pinSync('chan')
     const opened = []
@@ -436,7 +439,12 @@ describe('pin bar', () => {
     }
     reply = () => ({ ok: false, error: 'relink_required' })
     await p.pinToggleRow(row('m8'))
-    expect(opened[0][0]).toContain('scopes=mod')
+    // a login is never opened by itself: one line with the link, and the click is the person's
+    expect(opened).toEqual([])
+    expect(notifs).toHaveLength(1)
+    expect(notifs[0][0]).toBe('relink')
+    expect(notifs[0][1]).toMatchObject({ text: 'mc_cm_link' })
+    expect(notifs[0][1].url).toContain('scopes=mod')
     expect(bar().hidden).toBe(false)
   })
 

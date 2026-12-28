@@ -136,8 +136,9 @@ export async function s16Channels() {
         })
       }
       const remove = async (id: string, on = p) => {
-        await mustPress(on, `.hs-mc-tab[data-tab="${id}"]`, { button: 'right' })
-        await mustPress(on, '#hs-mc-ctx-menu [role="menuitem"]', { text: REMOVE })
+        // long waits: the other site's page may be a busy kick room, which answers a probe late
+        await mustPress(on, `.hs-mc-tab[data-tab="${id}"]`, { button: 'right', timeout: 30_000 })
+        await mustPress(on, '#hs-mc-ctx-menu [role="menuitem"]', { text: REMOVE, timeout: 30_000 })
         await sleep(500)
       }
 
@@ -267,7 +268,9 @@ export async function s16Channels() {
             if ((await saved()).some((c) => c.id === oid)) why.push('still saved')
             const w = await watch(p, WATCH_MS)
             info(`${host}: after removing ${oid}: on ${w.tab}, longest still ${Math.round(w.still / 1000)}s, ${w.drew} new rows`)
-            if (w.tab !== 'live') why.push(`the panel went to ${w.tab}, not the stream`)
+            // the stream's own channel still saved (an earlier remove that never happened) has its own tab
+            const home = (await saved()).some((c) => c.id === id) ? id : 'live'
+            if (w.tab !== home) why.push(`the panel went to ${w.tab}, not the stream`)
             if (stalled(w)) why.push(`the stream's chat sat still ${Math.round(w.still / 1000)}s`)
             return why
           })

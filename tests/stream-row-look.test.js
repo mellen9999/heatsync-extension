@@ -1,4 +1,4 @@
-// A went-live row reads as the terminal draws it: `● went live — game` with a green dot and words, then ` · `
+// A went-live row reads as the terminal draws it: `● went live — game` with a green dot and words (a switch's cyan), then ` · `
 // and the stream's title; a game switch is the same look, `● switched to game`, no title. Both stay on the olive row.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -52,10 +52,14 @@ describe('the row wears it', () => {
   test('the three producers store the title with the row', () => {
     expect(MAIN.match(/title: streamRowLook\(eventClass, text, (?:msg|e)\.title\)\?\.title \|\| ''/g)?.length).toBe(3)
   })
-  test('both rows: green dot, label and game, white title, dim separator; no row-kind colour left to differ', () => {
-    expect(CSS).toMatch(/\.hs-evt-look\s+\.hs-evt-what\s*\{\s*color:\s*var\(--hs-green\)/)
+  test('went live is green and a switch is cyan, dot with label and game; white title, dim separator; no red', () => {
+    const rule = (kind) => CSS.match(new RegExp(`\\.hs-evt-${kind}\\s+\\.hs-evt-what\\s*\\{([^}]*)\\}`))?.[1] ?? ''
+    expect(rule('live')).toMatch(/color:\s*var\(--hs-green\)/)
+    expect(rule('live')).not.toContain('cyan')
+    expect(rule('switch')).toMatch(/color:\s*var\(--hs-cyan\)/)
+    expect(rule('switch')).not.toContain('green')
     expect(CSS).not.toContain('hs-evt-dot')
-    expect(CSS).not.toMatch(/\.hs-evt-(?:live|switch)\s+\.hs-evt-what/)
+    expect(CSS).not.toMatch(/\.hs-evt-what\s*\{[^}]*--hs-red/)
     expect(CSS).toMatch(/\.hs-evt-title\s*\{\s*color:\s*var\(--hs-fg\)/)
     expect(CSS).toMatch(/\.hs-evt-sep\s*\{\s*color:\s*var\(--hs-dim\)/)
   })

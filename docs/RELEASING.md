@@ -10,11 +10,26 @@ maintainer runbook. the stores and the github release are two legs of one releas
 
 ## the order that works
 
+a push to main runs the fast checks only (lint, types, the unit suite, both builds, the smoke boot, secrets). the slow ones (the real-browser render suite x4, emote collisions, action counts, the live-site scenarios, heap, bun audit) run in the nightly, and **a release needs both green on the exact commit it ships.** `scripts/publish.js` checks this itself and refuses to upload otherwise.
+
 1. pick the number: `curl -s https://addons.mozilla.org/api/v5/addons/addon/heatsync-chat/ | jq -r .current_version.version` and the newest tag (`git tag --sort=-v:refname | head -1`). amo numbers are single-use across channels, so a number amo already burned can never be reused, tag or no tag.
 2. add a `## [X.Y.Z] — yyyy-mm-dd` entry to `CHANGELOG.md`. the github release notes are cut from that block, and a test fails if a released version has no entry.
 3. `git diff <last tag> HEAD -- src/manifests/chrome.json` — a new permission needs its justification typed into the chrome web store dashboard (privacy practices tab) **before** publishing, or the chrome publish fails with a 400. there is no api for it.
-4. `bun scripts/publish.js --version X.Y.Z --publish` from the landed main. it bumps `package.json` and both manifests (the build syncs `chrome/manifest.json`; `tests/check-versions.js` holds all four together), builds, and uploads to all three stores (chrome, firefox, edge).
-5. tag the same commit and push the tag by name: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`. a lightweight tag is skipped by `git push --follow-tags`, and then no release runs.
+4. `bun scripts/publish.js --version X.Y.Z` (no `--publish`: it bumps `package.json` and both manifests, builds, and uploads nothing). commit the bump and the changelog as `chore(release): X.Y.Z`, push it to main, and wait for main ci to go green on it.
+5. run the nightly on that commit: `gh workflow run nightly-heap.yml --ref main -R mellen9999/heatsync-extension`, then `gh run watch` it (about 35 minutes). main must still be at that commit; if it moved, push a branch at the release commit and use `--ref <that branch>`. the scheduled 09:17Z night counts too, if it ran on that commit. a red night names what failed and the commit that did it on its job summary page (the `trace` job).
+6. `bun scripts/publish.js --publish` from that landed commit. it uploads to all three stores (chrome, firefox, edge). run it without `--publish` first to see the gate's answer: it prints `would refuse a real release` and why.
+7. tag the same commit and push the tag by name: `git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`. a lightweight tag is skipped by `git push --follow-tags`, and then no release runs.
+
+## the release gate
+
+`scripts/publish.js --publish` refuses, before anything is uploaded, unless all of these hold for the commit it is run on (HEAD):
+
+- no uncommitted changes to tracked files, and HEAD is on `origin/main`
+- `ci` on main is green for that commit (a push run, not a pull request)
+- the nightly (`nightly-heap`, the full 09:17Z set, not the 21:17Z heartbeat) ran on that commit and is green: render x4, emotes, action counts and budget, heap, browser suites, contracts against the site, `bun audit`, the live-site shards (the reader shard is on trial and does not fail the night)
+- `--version` is not passed with a number the commit does not already carry (a bump after the checks would ship something they never saw)
+
+the refusal says which of these is missing and the exact command (`gh workflow run nightly-heap.yml --ref main -R mellen9999/heatsync-extension`). it needs the github cli signed in (`gh auth login`). there is no flag to skip it. a retry of a store leg with `--zip` ships the zip a gated release already put on github, so it skips the gate.
 
 ## what the tag does
 
@@ -45,7 +60,7 @@ an outsider has no site repo beside the zip: the parity tests skip there (they f
 
 ```bash
 bun scripts/publish.js                                # dry-run, current version, all three stores
-bun scripts/publish.js --version 1.7.24 --publish      # bump + build + publish all three
+bun scripts/publish.js --version 1.7.24                # dry-run that bumps the version files and builds (the release commit)
 bun scripts/publish.js --chrome-only --publish
 bun scripts/publish.js --firefox-only --publish
 bun scripts/publish.js --edge-only --publish
@@ -55,6 +70,7 @@ bun scripts/publish.js --sync-summaries --publish      # push the per-language a
 
 what it does:
 
+- checks the release gate (above); a real release stops there if it is not open, a dry-run only prints what it would refuse
 - bumps `package.json` + both manifests when `--version` is passed, then runs the normal `build.js --package` build
 - **chrome**: refreshes an oauth access token, uploads the zip to the chrome web store, then publishes the item. review takes hours to days
 - **firefox**: uploads the zip to amo's `listed` channel (deliberate — unlisted uploads never reach the public listing), polls validation, creates the version with release notes (`git log` since the last tag, cut at amo's 3000-character cap) and reviewer notes (exact build steps), then attaches the source zip. review typically takes a few days

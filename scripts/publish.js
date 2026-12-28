@@ -16,6 +16,9 @@
 // call to a store api is skipped and logged instead. --dry-run forces that same
 // no-network behavior even if --publish is also passed.
 //
+// a real release also needs the release gate: main's ci AND a nightly, both green on the commit
+// being released (scripts/lib/release-gate.mjs). a dry-run only says what it would refuse.
+//
 // credentials live in ~/.config/heatsync/publish.env (chmod 600, never in the
 // repo). see docs/RELEASING.md for one-time setup.
 
@@ -31,6 +34,7 @@ import { amoFetchWithRetry, amoHealthy } from './lib/amo-retry.js'
 import { disableOlderPending } from './lib/amo-supersede.js'
 import { publishChrome } from './lib/chrome-store.js'
 import { EDGE_LOCKED, EDGE_SAME, edgeClient } from './lib/edge-addons.js'
+import { CI_WORKFLOW, judgeGate, NIGHTLY_WORKFLOW, REPO } from './lib/release-gate.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = dirname(__dirname)
@@ -792,6 +796,72 @@ async function amoReplacePreviews(creds, files) {
   console.log(`  firefox: listing now shows ${files.length} screenshots (${oldIds.length} old removed)`)
 }
 
+// ── release gate ─────────────────────────────────────────────────────────────
+
+function ghRuns(workflow, sha) {
+  const out = execFileSync(
+    'gh',
+    ['run', 'list', '-R', REPO, '--workflow', workflow, '--commit', sha, '-L', '30', '--json', 'databaseId,status,conclusion,event,headBranch,headSha,displayTitle,url'],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+  )
+  return JSON.parse(out)
+}
+
+/**
+ * A store upload waits for main's ci and a nightly, both green on the commit being released (the
+ * nightly runs the slow real-browser checks a push no longer does). Returns the reasons it would
+ * refuse, [] when the gate is open. Asks github, so it needs `gh` signed in.
+ */
+function releaseGateProblems(opts) {
+  const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  const problems = []
+  let sha
+  try {
+    sha = git('rev-parse', 'HEAD')
+    if (git('status', '--porcelain', '--untracked-files=no')) {
+      problems.push('files are changed but not committed. a release is a commit, not a working tree: commit them (or drop them) first.')
+    }
+    if (opts.version && opts.version !== getCurrentVersion()) {
+      problems.push(
+        `--version ${opts.version} would change files after the checks ran. put the bump in a release commit first: ` +
+          `bun scripts/publish.js --version ${opts.version} (no --publish) bumps and builds, commit that with the changelog, push it to main, ` +
+          'let ci and the nightly go green on it, then run this again without --version.',
+      )
+    }
+    git('fetch', '-q', 'origin', 'main')
+    try {
+      git('merge-base', '--is-ancestor', 'HEAD', 'origin/main')
+    } catch {
+      problems.push(`${sha.slice(0, 9)} is not on main yet. push it to main (git push origin HEAD:main), then let ci and the nightly run on it.`)
+    }
+  } catch (e) {
+    return [`git could not answer (${String(e.message).split('\n')[0]}). run this from the repo, on the commit to release.`]
+  }
+  try {
+    const verdict = judgeGate({ sha, ci: ghRuns(CI_WORKFLOW, sha), nightly: ghRuns(NIGHTLY_WORKFLOW, sha) })
+    for (const l of verdict.lines) if (!l.ok) problems.push(l.text)
+    if (verdict.ok && !problems.length) console.log(`release gate: open. main ci and the nightly are green on ${sha.slice(0, 9)}`)
+  } catch (e) {
+    problems.push(`could not ask github for the runs (${String(e.message).split('\n')[0]}). is the github cli signed in? gh auth login`)
+  }
+  return problems
+}
+
+/** the gate on a real release: refuses with the plain reasons. A dry-run only prints them. */
+function releaseGate(opts, willPublish) {
+  // a retry ships the zip a gated release already put on github: nothing new to gate
+  if (opts.zip) return
+  const problems = releaseGateProblems(opts)
+  if (!problems.length) return
+  console.error(`\nrelease gate: ${willPublish ? 'REFUSED' : 'would refuse a real release'}`)
+  for (const p of problems) console.error(`  - ${p}`)
+  if (willPublish) {
+    console.error('\nnothing was uploaded. get the checks green on this commit, then run it again.')
+    process.exit(1)
+  }
+  console.error('\n(dry-run: carrying on, nothing is uploaded)\n')
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -821,6 +891,7 @@ async function main() {
   const stores = opts.only ? [opts.only] : ['chrome', 'firefox', 'edge']
   const creds = loadCreds(REQUIRED_KEYS.filter((k) => stores.some((s) => k.startsWith(KEY_PREFIX[s]))))
   const willPublish = opts.publish && !opts.dryRun
+  releaseGate(opts, willPublish)
   console.log(
     `mode: ${willPublish ? 'LIVE — will publish to stores' : 'dry-run — no store network calls'}` +
       (!opts.publish && !opts.dryRun ? ' (pass --publish for a real release)' : ''),

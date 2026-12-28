@@ -104,16 +104,17 @@ export function screen(p: any, plat: Plat) {
 }
 
 /** A third-party emote drawn in chat right now, with a plain name. */
-export function emoteOnScreen(p: any): Promise<string | null> {
-  return p.evaluate(() => {
+export function emoteOnScreen(p: any, only: string[] | null = null): Promise<string | null> {
+  return p.evaluate((only: string[] | null) => {
     const seen = new Map<string, number>()
     for (const i of document.querySelectorAll('#hs-mc-messages img.hs-mc-emote') as any) {
       const n = i.dataset.emoteName || ''
       if (!/^[A-Za-z0-9_]{4,20}$/.test(n) || !['7tv', 'bttv', 'ffz'].includes(i.dataset.source)) continue
+      if (only && !only.includes(n)) continue
       seen.set(n, (seen.get(n) || 0) + 1)
     }
     return [...seen.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null
-  })
+  }, only)
 }
 
 async function openPicker(p: any) {
@@ -127,8 +128,17 @@ async function closePicker(p: any) {
 }
 
 /** A third-party emote this channel has: drawn in chat, else the first the picker lists. */
-async function channelEmote(p: any): Promise<string | null> {
-  const drawn = await emoteOnScreen(p)
+async function channelEmote(p: any, env: any, ch: string): Promise<string | null> {
+  // only a name of this channel's own set: a row also draws its sender's personal emotes, which nobody
+  // else can Tab to or find in the picker (a kick run picked one and failed both steps)
+  const set: string[] = await env.worker().evaluate((ch: string) => {
+    // @ts-ignore — service worker global
+    const map = typeof channelEmotesMap !== 'undefined' ? channelEmotesMap : {}
+    return Object.entries(map)
+      .filter(([k, v]) => k.toLowerCase().endsWith(`/${ch.toLowerCase()}`) && Array.isArray(v))
+      .flatMap(([, v]) => (v as { name: string }[]).map((e) => e.name))
+  }, ch)
+  const drawn = await emoteOnScreen(p, set)
   if (drawn) return drawn
   await openPicker(p)
   await sleep(SETTLE_MS)
@@ -186,7 +196,7 @@ async function s18Composer(plat: Plat) {
     }
 
     // ── Tab-complete ──
-    const emote = await channelEmote(p)
+    const emote = await channelEmote(p, env, ch)
     if (!emote) bad(`${ch}: no 7tv/bttv/ffz emote on screen or in the picker`)
     else
       await step(`"${emote}" typed and Tab: becomes that emote`, async () => {

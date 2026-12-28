@@ -9,7 +9,7 @@ run-name: nightly-heap${{ github.event.schedule == '17 21 * * *' && ' (heartbeat
 #                   channels. The lived-in soak stays a manual run: it needs busy
 #                   channels and an hour.
 #   browser-suites  the real-browser suites ci.yml does not run: rtl, the three
-#                   emote-collision renders, the interaction trace, and the
+#                   emote-collision renders, the shared-stream parity rows, the interaction trace, and the
 #                   merged-tab bench against its recorded budget, and the action latency
 #                   (input to frame, twitch + kick pages, chromium + firefox) as a drift report.
 #   render          the real-browser render suite, four shards (it ran on every push; a push now
@@ -175,6 +175,10 @@ jobs:
       - name: emote collisions (kick)
         timeout-minutes: 5
         run: bun scripts/render-emote-collisions-kick.ts
+
+      - name: chat parity (the shared stream, drawn as rows)
+        timeout-minutes: 6
+        run: bun scripts/render-chat-parity.ts
 
       # A trace, not a gate: it prints what a hover, a tab click, a keystroke and
       # a send cost the page's main thread. It fails only if the page cannot be

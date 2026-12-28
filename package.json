@@ -19,6 +19,7 @@
     "test:tab-zero:firefox": "bun run build.js firefox --minify && bun scripts/render-tab-zero-firefox.ts",
     "test:freshness:firefox": "bun run build.js firefox --minify && bun scripts/freshness-firefox.ts",
     "test:render": "bun run build.js chrome --minify && bun scripts/render-extension.ts",
+    "test:parity": "bun run build.js chrome --minify && bun scripts/render-chat-parity.ts",
     "test:ctrlk": "bun run build.js chrome --minify && bun scripts/render-ctrlk.ts",
     "shots:store": "bun run build.js chrome --minify --no-test && bun scripts/render-store-shots.ts",
     "test:paint-gate": "bun scripts/render-paint-gate.ts",

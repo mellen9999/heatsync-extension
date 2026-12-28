@@ -15,7 +15,7 @@ const NAMES = [
   'tabRowLeg',
   'tabLegNumber',
   'tabLegTitle',
-  'tabMoreSuffix',
+  'tabLegsTitle',
   'tabLegList',
   'tabJoinedLegs',
   'tabReplyLegId',
@@ -44,7 +44,7 @@ describe('the extra legs of a tab', () => {
   test('a tab with no extras answers from nothing and allocates nothing', () => {
     expect(L.tabExtraLegs(tab())).toBe(L.tabExtraLegs(tab({ more: [] })))
     expect(L.tabExtraLegs(null)).toEqual([])
-    expect(L.tabMoreSuffix(tab())).toBe('')
+    expect(L.tabLegsTitle(tab())).toBe('')
     expect(L.tabMultiPlatforms(tab())).toEqual([])
   })
   test('numbered per platform, the primary is 1', () => {
@@ -54,21 +54,18 @@ describe('the extra legs of a tab', () => {
       ['kick:c', 2],
       ['twitch:d', 3],
     ])
-    expect(L.tabMoreSuffix(t)).toBe('+4') // five channels: four beyond the first
+    expect(L.tabLegsTitle(t)).toBe('[T1] a · [K1] k · [T2] b · [K2] c · [T3] d')
     expect(L.tabMultiPlatforms(t)).toEqual(['twitch', 'kick'])
   })
-  test('a tab reads name, name+1, name+2 as the terminal app does (same cases as its tablabel tests)', () => {
-    const label = (t) => `nl_kripp${L.tabMoreSuffix(t)}`
-    // one channel
-    expect(label(tab({ twitch: 'nl_kripp' }))).toBe('nl_kripp')
-    expect(label(tab({ twitch: '', youtube: '@kripp' }))).toBe('nl_kripp')
-    // twitch + youtube
-    expect(label(tab({ twitch: 'nl_kripp', youtube: '@kripp' }))).toBe('nl_kripp+1')
-    // twitch + kick + youtube
-    expect(label(tab({ twitch: 'nl_kripp', kick: 'kripp', youtube: '@kripp' }))).toBe('nl_kripp+2')
-    // two twitch + one youtube
-    expect(label(tab({ twitch: 'nl_kripp', youtube: '@kripp', more: [{ twitch: 'other' }] }))).toBe('nl_kripp+2')
-    expect(label(tab({ twitch: 'nl_kripp', more: [{ twitch: 'other' }, { youtube: '@kripp' }] }))).toBe('nl_kripp+2')
+  test('a tab of several channels is its name alone; the hover lists every channel (mellen 12-28: name+N was bloat)', () => {
+    expect(L.tabLegsTitle(tab({ twitch: 'nl_kripp' }))).toBe('')
+    expect(L.tabLegsTitle(tab({ twitch: 'nl_kripp', youtube: '@kripp' }))).toBe('[T] nl_kripp · [Y] kripp')
+    expect(L.tabLegsTitle(tab({ twitch: 'nl_kripp', kick: 'kripp', youtube: '@kripp' }))).toBe(
+      '[T] nl_kripp · [K] kripp · [Y] kripp',
+    )
+    expect(L.tabLegsTitle(tab({ twitch: 'nl_kripp', youtube: '@kripp', more: [{ twitch: 'other' }] }))).toBe(
+      '[T1] nl_kripp · [Y] kripp · [T2] other',
+    )
   })
   test('an extra that repeats a primary, or is malformed, is not a leg', () => {
     const t = tab({ more: [{ twitch: 'A' }, { twitch: 'bad name' }, { x: 'y' }, null, { twitch: 'b' }] })

@@ -129,14 +129,10 @@ function tabLegTitle(ch, m) {
   return `${platform} · ${name || ''}`
 }
 
-/**
- * `+N` right after a tab's name, N = every channel the tab reads beyond its first (primaries and extras alike), no
- * space: `nl_kripp+1` for a twitch tab with a youtube leg. The terminal app's rule (tablabel.rs plus), so every app
- * writes a merged tab the same; '' for a tab of one channel.
- */
-function tabMoreSuffix(ch) {
-  const n = [ch?.twitch, ch?.kick, ch?.youtube].filter(Boolean).length + tabExtraLegs(ch).length
-  return n > 1 ? `+${n - 1}` : ''
+/** a tab's hover text when it holds several channels: each as its tile and name (`[T] nl_kripp · [Y] nlkripp`); '' for a tab of one. The label is the name alone */
+function tabLegsTitle(ch) {
+  const chips = tabSendChips(ch, {})
+  return chips.length > 1 ? chips.map((c) => `${c.tile} ${c.channel}`).join(' · ') : ''
 }
 
 /**

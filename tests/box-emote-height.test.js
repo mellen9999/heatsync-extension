@@ -37,8 +37,10 @@ test('the + and the heatsync button fill the box: squares of its height, the gly
   expect(decls(input, '#hs-mc-attach-btn:is(:hover, :active), #hs-mc-emote-btn:is(:hover, :active)')).toContain(
     'background: var(--hs-fg);',
   )
-  expect(decls(input, '#hs-mc-attach-btn')).toContain('font: 700 calc(var(--hs-box-row) * 3 / 4) / 1 monospace;')
-  expect(decls(input, '#hs-mc-emote-btn img')).toContain('width: calc(var(--hs-box-row) * 2 / 3);')
+  expect(decls(input, '#hs-mc-attach-btn')).toContain(
+    'font: 700 calc(var(--hs-box-row) * var(--hs-plus-k, 1.8)) / 1 monospace;',
+  )
+  expect(decls(input, '#hs-mc-emote-btn img')).toContain('width: calc(var(--hs-box-row) * 7 / 9);')
   // no later rule pins either back to a fixed size
   expect(input).not.toMatch(/#hs-mc-(attach|emote)-btn \{[^}]*width:\s*\d/)
 })

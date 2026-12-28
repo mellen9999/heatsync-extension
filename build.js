@@ -1007,6 +1007,7 @@ const MULTICHAT_MODULES = [
   'page-bg.js',
   'theme.js',
   'composer-chip-fit.js',
+  'plus-fit.js',
   'ctx-menu.js',
   'set-command.js',
   'input.js',

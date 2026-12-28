@@ -587,6 +587,7 @@ declare const placeHsBadgeToken: typeof import('../../src/multichat/badges.js').
 declare const platform: typeof import('../../src/lib/browser-api.js').platform
 declare const platformMark: typeof import('../../src/lib/palette.js').platformMark
 declare const platformMarkHtml: typeof import('../../src/lib/palette.js').platformMarkHtml
+declare const plusFit: typeof import('../../src/multichat/plus-fit.js').plusFit
 declare const plusTenureMonths: typeof import('../../src/lib/plus-tenure.js').plusTenureMonths
 declare const plusTenureTitle: typeof import('../../src/lib/plus-tenure.js').plusTenureTitle
 declare const previewFilterRule: typeof import('../../src/multichat/filter-rules.js').previewFilterRule

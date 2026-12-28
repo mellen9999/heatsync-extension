@@ -1296,7 +1296,7 @@ function createInputBar() {
     <button id="hs-mc-attach-btn" type="button" title="${t('mc_input_attach')}" aria-label="${t('mc_input_attach')}">+</button>
     <button id="hs-mc-emote-btn" title="${t('mc_input_emote_picker')}" aria-label="${t('mc_input_emote_picker')}"><img src="${iconUrl}" data-src="${iconUrl}" data-src-black="${iconBlackUrl}" alt="hs"></button>
   `
-
+  plusFit(bar)
   // Initialize input after DOM insertion. Icon hover-swap lives in initInput's
   // emote-btn block (single wiring source — survives rebuild/rewire paths).
   setTimeout(() => {

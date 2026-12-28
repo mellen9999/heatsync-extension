@@ -12,6 +12,7 @@ import { rmSync } from 'node:fs'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
+import { FILL, PLUS, readInk, ratios } from './render/box-button-ink'
 
 const html =
   '<!doctype html><html><head><title>fixture</title></head><body style="margin:0"><div id="host-content" style="height:100vh">host page</div><div class="right-column right-column--beside" id="rcol"></div></body></html>'
@@ -117,16 +118,35 @@ try {
     }
     for (const size of ['', '28px', '21px']) {
       const m = await measure(p, size)
+      const ink = await p.evaluate(readInk)
+      const r = ratios(ink)
+      console.log(`  ${name} ${size || '32px'} ink: plus ${ink.plusInk.h.toFixed(1)}x${ink.plusInk.w.toFixed(1)} in ${ink.plusBtn.h}px (range box ${ink.plusRange.h.toFixed(1)}) = ${(r.plusH * 100).toFixed(0)}%, logo ${ink.logoInk.h.toFixed(1)} = ${(r.logoH * 100).toFixed(0)}%`)
+      if (!before) {
+        check(r.plusH >= PLUS.min && r.plusH <= PLUS.max, `${name} ${size || '32px'}: the plus inks ${(r.plusH * 100).toFixed(0)}% of its button`)
+        check(r.logoH >= FILL.min && r.logoH <= FILL.max, `${name} ${size || '32px'}: the logo fills ${(r.logoH * 100).toFixed(0)}% of its button`)
+      }
       console.log(`  ${name} ${size || '32px'}: ${JSON.stringify(m)}`)
       if (before) continue
       const row = m.box.h
       check(m.plus.h === row && m.logo.h === row, `${name} ${size || '32px'}: both buttons are the box's height (${m.plus.h}, ${m.logo.h} vs ${row})`)
       check(m.plus.w === row && m.logo.w === row, `${name} ${size || '32px'}: both are square (${m.plus.w}, ${m.logo.w})`)
-      check(parseFloat(m.plusFont) >= row * 0.7, `${name} ${size || '32px'}: the plus is big (${m.plusFont} in ${row}px)`)
-      check(m.logoImg.h >= row * 0.6 && m.logoImg.h <= row * 0.75, `${name} ${size || '32px'}: the logo is big (${m.logoImg.h} in ${row}px)`)
       check(m.radius.every((r: string) => r === '0px'), `${name}: square corners`)
     }
     await p.evaluate(() => document.getElementById('hs-mc-inputbar')!.style.removeProperty('--hs-emote-size'))
+    if (name === 'overlay') {
+      // sizing aid: the plus's ink per em, so the font-size can be set from it
+      const per = await p.evaluate(() => {
+        const att = document.getElementById('hs-mc-attach-btn') as HTMLElement
+        const cx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+        cx.font = `${getComputedStyle(att).fontWeight} 100px ${getComputedStyle(att).fontFamily}`
+        const m = cx.measureText('+')
+        return { inkH: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, inkW: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, family: getComputedStyle(att).fontFamily }
+      })
+      console.log(`  plus ink per 100px of font: ${JSON.stringify(per)}`)
+      // HS_BOX_SHOTS=dir keeps a picture of each button, to look at where the glyph sits in it
+      if (process.env.HS_BOX_SHOTS)
+        for (const id of ['hs-mc-attach-btn', 'hs-mc-emote-btn']) await (await p.$(`#${id}`)).screenshot({ path: `${process.env.HS_BOX_SHOTS}/${id}.png` })
+    }
     for (const sel of ['#hs-mc-attach-btn', '#hs-mc-emote-btn']) {
       for (const how of ['hover', 'active'] as const) {
         const col = await colours(p, sel, how)

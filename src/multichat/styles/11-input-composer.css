@@ -422,7 +422,8 @@
 
     /* Both buttons are squares as wide as the box is tall (--hs-box-row: a line holding the chat's emote), so they fill
        its height whatever the emote size is; the plus ("+" as on heatsync.org and the apps, a text glyph, never an svg)
-       is three quarters of it and the logo two thirds. The bar's align-items:flex-start keeps them on the first line of a
+       is drawn so its ink is about 64% of the box (plus-fit.js reads how much of its em this font's "+" inks, and where) and the logo, which touches all
+       four sides of its square, is seven ninths of it. The bar's align-items:flex-start keeps them on the first line of a
        box that grew. Hover and press invert like everything else. */
     #hs-mc-attach-btn, #hs-mc-emote-btn {
       width: var(--hs-box-row);
@@ -438,9 +439,9 @@
       flex-shrink: 0;
       transition: none;
     }
-    #hs-mc-attach-btn { font: 700 calc(var(--hs-box-row) * 3 / 4) / 1 monospace; }
+    #hs-mc-attach-btn { font: 700 calc(var(--hs-box-row) * var(--hs-plus-k, 1.8)) / 1 monospace; padding: calc(max(0, var(--hs-plus-lift, 0) * -1) * 1em) 0 calc(max(0, var(--hs-plus-lift, 0)) * 1em); }
     #hs-mc-emote-btn img {
-      width: calc(var(--hs-box-row) * 2 / 3);
+      width: calc(var(--hs-box-row) * 7 / 9);
       height: auto;
       display: block;
     }

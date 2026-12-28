@@ -79,6 +79,13 @@ function selfNamesFor(platform) {
   return raw.map((n) => (n ? selfBare(platform, String(n).toLowerCase()) : '')).filter(Boolean)
 }
 
+// the message box's words for a chat that takes a line: "type to chat", and "as <name>" once the account on it is known
+function composerLead(platform) {
+  const lead = t('mc_input_send_message')
+  const name = selfNamesFor(platform)[0]
+  return name ? t('mc_ph_chat_as', [lead, name]) : lead
+}
+
 // platform: explicit when the caller knows the transport (an IRC handler); else
 // the row's own platform (irc rows leave both unset = twitch)
 function isSelf(msg, platform) {

@@ -97,7 +97,7 @@ describe('t() never renders a raw key', () => {
 describe('the caller that triggered it', () => {
   test('composer placeholder guards an unresolved channel name', () => {
     expect(INPUT).toContain(
-      "? sendStripPlaceholder(ch) || t('mc_input_send_channel', [chanName])\n      : t('mc_input_no_channel')",
+      "? sendStripPlaceholder(ch) || composerLead(ch.twitch ? 'twitch' : ch.kick ? 'kick' : 'youtube')\n      : t('mc_input_no_channel')",
     )
   })
 })

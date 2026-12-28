@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "julkaise heatsynciin..."
   },
-  "mc_input_send_channel": {
-    "message": "lähetä kanavalle $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "vastataan @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w käyttäjä viesti · /dm käyttäjä viesti · /r viesti"
+    "message": "/w käyttäjä viesti kuiskaa · /dm käyttäjä viesti lähettää DM:n"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch-käyttäjää \"$USER$\" ei löydy",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "ei kanavaa — valitse välilehti ylhäältä"
-  },
-  "mc_input_login_to_chat": {
-    "message": "kirjaudu: $PLATFORM$ tai heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "seuraa käyttäjää $USER$ lähettääksesi dm — seuraa + lähetä",
@@ -6609,10 +6593,10 @@
     "message": "äänestykset, ennusteet, bitsit"
   },
   "mc_lock_banned": {
-    "message": "sinulla on porttikielto tälle kanavalle"
+    "message": "olet bannattu tältä kanavalta"
   },
   "mc_lock_timed_out": {
-    "message": "olet jäähyllä · $TIME$",
+    "message": "olet timeoutissa · $TIME$ jäljellä",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "vain tilaajille — tilaa, niin voit chattailla"
+    "message": "vain subeille — subaa chatataksesi täällä"
   },
   "mc_lock_followers": {
-    "message": "vain seuraajille — seuraa, niin voit chattailla"
+    "message": "followers-only-tila — seuraa kanavaa chatataksesi"
   },
   "mc_lock_emote": {
-    "message": "vain emotet — täällä vain emotet"
+    "message": "emote-only-tila — viestin on oltava pelkkiä emoteja"
   },
   "mc_follows_title": {
     "message": "seuratut · livenä"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "yhdistä twitch-kuiskaukset kuiskausvälilehdellä ja lähetä uudelleen"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ nimellä $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "kirjaudu"
+  },
+  "mc_ph_mentions": {
+    "message": "enter tai klikkaus avaa rivin sen kanavalla"
   }
 }

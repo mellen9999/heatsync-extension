@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "發到 heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "傳送到 $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "回覆 @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "表情符號"
   },
   "mc_whisper_hint": {
-    "message": "/w 使用者 訊息 · /dm 使用者 訊息 · /r 訊息"
+    "message": "/w user msg 傳私語 · /dm user msg 傳私訊"
   },
   "mc_whisper_user_not_found": {
     "message": "找不到 Twitch 使用者「$USER$」",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "沒有頻道 — 請在上方選擇分頁"
-  },
-  "mc_input_login_to_chat": {
-    "message": "登入 $PLATFORM$ 或 heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "追蹤 $USER$ 才能傳 dm — 追蹤並傳送",
@@ -6612,7 +6596,7 @@
     "message": "你已被此頻道封鎖"
   },
   "mc_lock_timed_out": {
-    "message": "你已被禁言 · $TIME$",
+    "message": "你正處於禁言中 · 剩 $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "僅限訂閱者 — 訂閱後即可在此聊天"
+    "message": "僅限 sub — 成為 sub 才能在此聊天"
   },
   "mc_lock_followers": {
-    "message": "僅限追隨者 — 追隨後即可在此聊天"
+    "message": "僅追蹤者模式 — 追蹤頻道後才能聊天"
   },
   "mc_lock_emote": {
-    "message": "僅限表情 — 這裡只能發表情"
+    "message": "僅 emote 模式 — 訊息必須全是 emote"
   },
   "mc_follows_title": {
     "message": "已追隨 · 直播中"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "請在悄悄話分頁連接 twitch 悄悄話後再傳送"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$，身分 $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "登入"
+  },
+  "mc_ph_mentions": {
+    "message": "按 enter 或點擊，在其頻道中開啟該行"
   }
 }

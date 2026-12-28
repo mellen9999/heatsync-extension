@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "post på heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "send til $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "svarer på @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w bruger besked · /dm bruger besked · /r besked"
+    "message": "/w bruger besked for whisper · /dm bruger besked for dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch-bruger \"$USER$\" ikke fundet",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "ingen kanal — vælg en fane ovenfor"
-  },
-  "mc_input_login_to_chat": {
-    "message": "log ind på $PLATFORM$ eller heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "følg $USER$ for at skrive — følg + send",
@@ -6609,10 +6593,10 @@
     "message": "afstemninger, predictions, bits"
   },
   "mc_lock_banned": {
-    "message": "du er bandlyst fra denne kanal"
+    "message": "du er bannet fra denne kanal"
   },
   "mc_lock_timed_out": {
-    "message": "du er sat i timeout · $TIME$",
+    "message": "du er timeoutet · $TIME$ tilbage",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "kun for abonnenter — abonnér for at chatte her"
+    "message": "subscribers-only — sub for at chatte her"
   },
   "mc_lock_followers": {
-    "message": "kun for følgere — følg for at chatte her"
+    "message": "followers-only-tilstand — følg kanalen for at chatte"
   },
   "mc_lock_emote": {
-    "message": "kun emotes — kun emotes her"
+    "message": "emote-only-tilstand — beskeden skal kun være emotes"
   },
   "mc_follows_title": {
     "message": "følger · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "forbind twitch-hviskninger under fanen hviskninger, og send igen"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ som $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "log ind"
+  },
+  "mc_ph_mentions": {
+    "message": "enter eller et klik åbner linjen i sin kanal"
   }
 }

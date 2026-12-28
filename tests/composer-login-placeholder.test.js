@@ -30,11 +30,9 @@ test('input.js derives hostSession per platform; kick asks background', () => {
 test('input.js wires the hint into live + channel placeholders', () => {
   const src = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
   expect(src.match(/placeholder = _composerLoginHint\(\) \|\| placeholder/g)?.length).toBe(2)
-  // twitch and kick name their own login; elsewhere only heatsync.org can send
-  expect(src).toMatch(
-    /hostPlatform === 'twitch' \|\| hostPlatform === 'kick'\s*\?\s*t\('mc_input_login_to_chat', \[hostPlatform\]\)\s*:\s*t\('mc_social_login_first'\)/,
-  )
+  // the desktop app's words on every host: "log in · type to chat"
+  expect(src).toContain("return `${t('mc_ph_log_in')} · ${t('mc_input_send_message')}`")
   const en = JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', 'en', 'messages.json'), 'utf8'))
-  expect(en.mc_input_login_to_chat.message).toBe('log in to $PLATFORM$ or heatsync')
-  expect(en.mc_social_login_first.message).toBe('log in at heatsync.org first')
+  expect(en.mc_ph_log_in.message).toBe('log in')
+  expect(en.mc_input_send_message.message).toBe('type to chat')
 })

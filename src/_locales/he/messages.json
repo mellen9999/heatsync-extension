@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "פרסם ב-heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "שלח אל $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "תגובה ל-@$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "אימוג'י"
   },
   "mc_whisper_hint": {
-    "message": "/w משתמש הודעה · /dm משתמש הודעה · /r הודעה"
+    "message": "/w משתמש הודעה ל-whisper · /dm משתמש הודעה ל-DM"
   },
   "mc_whisper_user_not_found": {
     "message": "משתמש Twitch \"$USER$\" לא נמצא",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "אין ערוץ — בחר לשונית למעלה"
-  },
-  "mc_input_login_to_chat": {
-    "message": "התחבר ל-$PLATFORM$ או ל-heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "עקוב אחרי $USER$ כדי לשלוח dm — עקוב + שלח",
@@ -6609,10 +6593,10 @@
     "message": "סקרים, ניבויים, bits"
   },
   "mc_lock_banned": {
-    "message": "חסמו אותך בערוץ הזה"
+    "message": "אתה מבונן בערוץ הזה"
   },
   "mc_lock_timed_out": {
-    "message": "אתה בטיים-אאוט · $TIME$",
+    "message": "אתה ב-timeout · נותרו $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "למנויים בלבד — הירשם כדי לצ׳אטט כאן"
+    "message": "למנויים בלבד — היה sub כדי לצ'וטט כאן"
   },
   "mc_lock_followers": {
-    "message": "לעוקבים בלבד — עקוב כדי לצ׳אטט כאן"
+    "message": "מצב followers-only — עקוב אחרי הערוץ כדי לצ'וטט"
   },
   "mc_lock_emote": {
-    "message": "אמוטים בלבד — כאן רק אמוטים"
+    "message": "מצב emote-only — ההודעה חייבת להיות אימוטים בלבד"
   },
   "mc_follows_title": {
     "message": "במעקב · חי"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "חבר את לחישות twitch בלשונית הלחישות ושלח שוב"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ בתור $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "התחבר"
+  },
+  "mc_ph_mentions": {
+    "message": "enter או קליק פותחים את השורה בערוץ שלה"
   }
 }

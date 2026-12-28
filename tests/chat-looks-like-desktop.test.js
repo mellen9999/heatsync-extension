@@ -127,12 +127,55 @@ test('the placeholder is the desktop words in every language', () => {
   }
   const en = JSON.parse(readFileSync(join(dir, 'en', 'messages.json'), 'utf8'))
   expect(en.mc_input_send_message.message).toBe('type to chat')
-  expect(en.mc_input_send_channel.message).toBe('send to $CHANNEL$')
+  expect(en.mc_input_send_channel).toBeUndefined()
   for (const loc of readdirSync(dir)) {
     const m = JSON.parse(readFileSync(join(dir, loc, 'messages.json'), 'utf8'))
     expect(m.mc_input_send_message.message).not.toMatch(/\.\.\./)
     const d = desk(loc)
     if (d?.['app.input.lead']) expect(m.mc_input_send_message.message).toBe(d['app.input.lead'])
+  }
+})
+
+// the empty box's words, one set for the desktop app, the terminal app, the site and here: the desktop app's
+// (src/i18n/locales/*.json) is the source and its own test pins the english. $X$ here is {x} there.
+const BOX_WORDS = {
+  mc_input_send_message: ['app.input.lead', 'type to chat'],
+  mc_ph_chat_as: ['app.input.lead_as', '$LEAD$ as $NAME$'],
+  mc_ph_mentions: ['app.input.mentions', 'enter or click opens its channel'],
+  mc_whisper_hint: ['app.input.whisper', '/w user msg · /dm user msg'],
+  mc_input_post_heatsync: ['app.feed.hint_post', 'post to heatsync...'],
+  mc_lock_banned: ['chat1.lock.banned', 'you are banned from this channel'],
+  mc_lock_timed_out: ['chat1.lock.timeout_left', 'you are timed out · $TIME$ left'],
+  mc_lock_followers: ['chat1.lock.followers', 'followers-only mode — follow the channel to chat'],
+  mc_lock_subs: ['chat1.lock.subs', 'subscribers-only — sub to chat here'],
+  mc_lock_emote: ['chat1.lock.emote', 'emote-only mode — message must be all emotes'],
+  mc_ph_send_to: ['app.input.send_to', 'send to $TO$'],
+  mc_ph_send_to_many: ['app.input.send_to_many', 'send to $COUNT$: $NAMES$'],
+  mc_ph_reply_in: ['app.input.reply_in', 'reply to @$USER$ in $CHANNEL$'],
+}
+
+test('the empty box says the words every app says, in every language', () => {
+  const dir = join(import.meta.dir, '..', 'src', '_locales')
+  const { readdirSync } = require('node:fs')
+  const en = JSON.parse(readFileSync(join(dir, 'en', 'messages.json'), 'utf8'))
+  for (const [k, [, words]] of Object.entries(BOX_WORDS)) expect(en[k].message).toBe(words)
+  expect(en.mc_ph_log_in.message).toBe('log in') // the desktop app's "ctrl-l log in" without its key
+  const home = join(process.env.HOME, 'projects/heatsync-chat/src/i18n/locales')
+  for (const loc of readdirSync(dir)) {
+    let d
+    try {
+      d = JSON.parse(readFileSync(join(home, `${loc}.json`), 'utf8'))
+    } catch {
+      continue // no desktop checkout here: the english pins above still hold
+    }
+    const m = JSON.parse(readFileSync(join(dir, loc, 'messages.json'), 'utf8'))
+    // the holes are named by position in a call here and by name there; `left` there is $TIME$ here
+    const here = (k) => m[k].message.replace(/\$([A-Z]+)\$/g, (_, n) => `{${n.toLowerCase()}}`)
+    for (const [k, [dk]] of Object.entries(BOX_WORDS)) {
+      if (!d[dk] || k.startsWith('mc_ph_send_to') || k === 'mc_ph_reply_in') continue // pinned in english only
+      expect(here(k)).toBe(d[dk].replace('{left}', '{time}'))
+    }
+    expect(m.mc_ph_log_in.message).toBe(d['app.hint.login'].replace(/^ctrl-l /, ''))
   }
 })
 

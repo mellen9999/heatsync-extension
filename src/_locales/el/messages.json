@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "δημοσίευση στο heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "αποστολή σε $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "απάντηση σε @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w χρήστης μήνυμα · /dm χρήστης μήνυμα · /r μήνυμα"
+    "message": "/w user msg για whisper · /dm user msg για dm"
   },
   "mc_whisper_user_not_found": {
     "message": "ο χρήστης Twitch \"$USER$\" δεν βρέθηκε",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "κανένα κανάλι — διάλεξε καρτέλα από πάνω"
-  },
-  "mc_input_login_to_chat": {
-    "message": "συνδέσου στο $PLATFORM$ ή στο heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "κάνε follow τον/την $USER$ για dm — follow + αποστολή",
@@ -6609,10 +6593,10 @@
     "message": "δημοσκοπήσεις, προβλέψεις, bits"
   },
   "mc_lock_banned": {
-    "message": "έχεις αποκλειστεί από αυτό το κανάλι"
+    "message": "έχεις ban σε αυτό το κανάλι"
   },
   "mc_lock_timed_out": {
-    "message": "έχεις timeout · $TIME$",
+    "message": "είσαι σε timeout · απομένουν $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "μόνο για συνδρομητές — γίνε συνδρομητής για να γράφεις"
+    "message": "μόνο subs — γίνε sub για να γράψεις εδώ"
   },
   "mc_lock_followers": {
-    "message": "μόνο για followers — κάνε follow για να γράφεις"
+    "message": "λειτουργία followers-only — κάνε follow στο κανάλι για να γράψεις"
   },
   "mc_lock_emote": {
-    "message": "μόνο emotes — εδώ μόνο emotes"
+    "message": "λειτουργία emote-only — το μήνυμα πρέπει να είναι μόνο emotes"
   },
   "mc_follows_title": {
     "message": "ακολουθείς · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "σύνδεσε τους ψιθύρους twitch στην καρτέλα ψιθύρων και στείλε ξανά"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ ως $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "σύνδεση"
+  },
+  "mc_ph_mentions": {
+    "message": "enter ή κλικ ανοίγει τη γραμμή στο κανάλι της"
   }
 }

@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "heatsyncに投稿..."
   },
-  "mc_input_send_channel": {
-    "message": "$CHANNEL$ に送信",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "@$USER$ に返信",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "絵文字"
   },
   "mc_whisper_hint": {
-    "message": "/w ユーザー メッセージ · /dm ユーザー メッセージ · /r メッセージ"
+    "message": "/w user msg で whisper · /dm user msg で dm"
   },
   "mc_whisper_user_not_found": {
     "message": "twitchユーザー\"$USER$\"が見つかりません",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "チャンネルなし — 上のタブを選んで"
-  },
-  "mc_input_login_to_chat": {
-    "message": "$PLATFORM$かheatsyncにログイン",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "$USER$ に dm するにはフォローが必要 — フォロー + 送信",
@@ -6609,10 +6593,10 @@
     "message": "投票、予測、bits"
   },
   "mc_lock_banned": {
-    "message": "このチャンネルからBANされています"
+    "message": "このチャンネルで ban されている"
   },
   "mc_lock_timed_out": {
-    "message": "タイムアウト中 · $TIME$",
+    "message": "タイムアウト中 · 残り $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "サブスク限定 — ここで話すには登録してね"
+    "message": "sub 限定 — チャットするには sub して"
   },
   "mc_lock_followers": {
-    "message": "フォロワー限定 — ここで話すにはフォローしてね"
+    "message": "フォロワー限定モード — チャットするにはチャンネルをフォローして"
   },
   "mc_lock_emote": {
-    "message": "エモート限定 — ここはエモートのみ"
+    "message": "emote のみモード — メッセージは emote だけにして"
   },
   "mc_follows_title": {
     "message": "フォロー中 · ライブ"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "ウィスパータブで twitch ウィスパーを接続してから、もう一度送信してください"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ ($NAME$)",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "でログイン"
+  },
+  "mc_ph_mentions": {
+    "message": "enter かクリックでその行をチャンネルで開く"
   }
 }

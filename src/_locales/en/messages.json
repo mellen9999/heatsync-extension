@@ -696,14 +696,6 @@
   "mc_input_post_heatsync": {
     "message": "post to heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "send to $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "replying to @$USER$",
     "placeholders": {
@@ -761,7 +753,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w user msg · /dm user msg · /r msg"
+    "message": "/w user msg · /dm user msg"
   },
   "mc_whisper_user_not_found": {
     "message": "twitch user \"$USER$\" not found",
@@ -793,14 +785,6 @@
   },
   "mc_input_no_channel": {
     "message": "no channel — pick a tab above"
-  },
-  "mc_input_login_to_chat": {
-    "message": "log in to $PLATFORM$ or heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "follow $USER$ to dm them — follow + send",
@@ -6643,7 +6627,7 @@
     "message": "you are banned from this channel"
   },
   "mc_lock_timed_out": {
-    "message": "you are timed out · $TIME$",
+    "message": "you are timed out · $TIME$ left",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6654,10 +6638,10 @@
     "message": "subscribers-only — sub to chat here"
   },
   "mc_lock_followers": {
-    "message": "followers-only — follow to chat here"
+    "message": "followers-only mode — follow the channel to chat"
   },
   "mc_lock_emote": {
-    "message": "emote-only — emotes only here"
+    "message": "emote-only mode — message must be all emotes"
   },
   "mc_follows_title": {
     "message": "following · live"
@@ -8866,5 +8850,22 @@
   },
   "wd_err_connect": {
     "message": "connect twitch whispers in the whispers tab, then send again"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ as $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "log in"
+  },
+  "mc_ph_mentions": {
+    "message": "enter or click opens its channel"
   }
 }

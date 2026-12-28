@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "i-post sa heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "ipadala sa $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "sumasagot kay @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w user mensahe · /dm user mensahe · /r mensahe"
+    "message": "/w user msg para mag-whisper · /dm user msg para mag-dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch user na \"$USER$\" hindi nahanap",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "walang channel — pumili ng tab sa itaas"
-  },
-  "mc_input_login_to_chat": {
-    "message": "mag-login sa $PLATFORM$ o heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "i-follow si $USER$ para ma-dm siya — follow + ipadala",
@@ -6612,7 +6596,7 @@
     "message": "naka-ban ka sa channel na ito"
   },
   "mc_lock_timed_out": {
-    "message": "naka-timeout ka · $TIME$",
+    "message": "naka-timeout ka · $TIME$ pa",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "para sa subscribers lang — mag-subscribe para makapag-chat dito"
+    "message": "subscribers-only — mag-sub para makapag-chat dito"
   },
   "mc_lock_followers": {
-    "message": "para sa followers lang — mag-follow para makapag-chat dito"
+    "message": "followers-only mode — mag-follow sa channel para makapag-chat"
   },
   "mc_lock_emote": {
-    "message": "emote lang — emote lang dito"
+    "message": "emote-only mode — dapat puro emote ang mensahe"
   },
   "mc_follows_title": {
     "message": "sinusundan · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "ikonekta ang mga bulong ng twitch sa tab ng bulong, saka magpadala ulit"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ bilang $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "mag-log in"
+  },
+  "mc_ph_mentions": {
+    "message": "enter o click para buksan ang linya sa channel nito"
   }
 }

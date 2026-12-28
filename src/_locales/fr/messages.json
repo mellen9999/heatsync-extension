@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "publier sur heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "envoyer à $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "réponse à @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w pseudo msg · /dm pseudo msg · /r msg"
+    "message": "/w user msg pour chuchoter · /dm user msg pour un dm"
   },
   "mc_whisper_user_not_found": {
     "message": "utilisateur Twitch \"$USER$\" introuvable",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "pas de chaîne — choisis un onglet au-dessus"
-  },
-  "mc_input_login_to_chat": {
-    "message": "connecte-toi sur $PLATFORM$ ou heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "suis $USER$ pour lui écrire — suivre + envoyer",
@@ -6612,7 +6596,7 @@
     "message": "tu es banni de cette chaîne"
   },
   "mc_lock_timed_out": {
-    "message": "tu es en timeout · $TIME$",
+    "message": "tu es en timeout · $TIME$ restant",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "abonnés uniquement — abonne-toi pour écrire ici"
+    "message": "subs-only — abonne-toi pour écrire ici"
   },
   "mc_lock_followers": {
-    "message": "followers uniquement — suis pour écrire ici"
+    "message": "mode followers-only — suis la chaîne pour écrire"
   },
   "mc_lock_emote": {
-    "message": "emotes uniquement — ici que des emotes"
+    "message": "mode emote-only — le message doit être que des emotes"
   },
   "mc_follows_title": {
     "message": "suivis · en direct"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "connecte les chuchotements twitch dans l’onglet des chuchotements, puis renvoie"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ en tant que $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "connexion"
+  },
+  "mc_ph_mentions": {
+    "message": "entrée ou un clic ouvre la ligne dans sa chaîne"
   }
 }

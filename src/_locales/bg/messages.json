@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "публикувай в heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "изпрати до $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "отговор на @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "емоджи"
   },
   "mc_whisper_hint": {
-    "message": "/w потребител съобщение · /dm потребител съобщение · /r съобщение"
+    "message": "/w user msg за whisper · /dm user msg за dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch потребител \"$USER$\" не е намерен",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "няма канал — избери таб горе"
-  },
-  "mc_input_login_to_chat": {
-    "message": "влез в $PLATFORM$ или heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "последвай $USER$, за да му пишеш — последвай + изпрати",
@@ -6609,10 +6593,10 @@
     "message": "анкети, прогнози, bits"
   },
   "mc_lock_banned": {
-    "message": "баннат си от този канал"
+    "message": "имаш бан в този канал"
   },
   "mc_lock_timed_out": {
-    "message": "заглушен си · $TIME$",
+    "message": "в timeout си · остават $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "само за абонати — абонирай се, за да пишеш тук"
+    "message": "само за subscribers — стани sub, за да пишеш тук"
   },
   "mc_lock_followers": {
-    "message": "само за последователи — последвай, за да пишеш тук"
+    "message": "followers-only режим — последвай канала, за да пишеш"
   },
   "mc_lock_emote": {
-    "message": "само емотикони — тук само емотикони"
+    "message": "emote-only режим — съобщението трябва да е само от emotes"
   },
   "mc_follows_title": {
     "message": "следвани · на живо"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "свържи шепотите на twitch в раздела за шепоти и изпрати отново"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ като $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "вход"
+  },
+  "mc_ph_mentions": {
+    "message": "enter или клик отваря реда в неговия канал"
   }
 }

@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "发布到 heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "发送到 $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "回复 @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "表情符号"
   },
   "mc_whisper_hint": {
-    "message": "/w 用户 消息 · /dm 用户 消息 · /r 消息"
+    "message": "/w user msg 发悄悄话 · /dm user msg 发私信"
   },
   "mc_whisper_user_not_found": {
     "message": "找不到 twitch 用户 \"$USER$\"",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "没有频道 — 请在上方选择标签页"
-  },
-  "mc_input_login_to_chat": {
-    "message": "登录 $PLATFORM$ 或 heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "关注 $USER$ 才能发 dm — 关注并发送",
@@ -6612,7 +6596,7 @@
     "message": "你已被此频道封禁"
   },
   "mc_lock_timed_out": {
-    "message": "你已被禁言 · $TIME$",
+    "message": "你被禁言 · 剩余 $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "仅限订阅者 — 订阅后即可在此聊天"
+    "message": "仅限 sub — 成为 sub 才能在此聊天"
   },
   "mc_lock_followers": {
-    "message": "仅限关注者 — 关注后即可在此聊天"
+    "message": "仅粉丝模式 — 关注频道后才能聊天"
   },
   "mc_lock_emote": {
-    "message": "仅限表情 — 这里只能发表情"
+    "message": "仅 emote 模式 — 消息必须全是 emote"
   },
   "mc_follows_title": {
     "message": "已关注 · 直播中"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "请在悄悄话标签页连接 twitch 悄悄话后再发送"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$，身份 $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "登录"
+  },
+  "mc_ph_mentions": {
+    "message": "按 enter 或点击，在其频道中打开该消息"
   }
 }

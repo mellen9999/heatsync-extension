@@ -3490,9 +3490,7 @@ function _composerLoginHint() {
           : null
   if (!composerNeedsLogin({ hsAuth: hsAuthToken, hostSession })) return ''
   _loginHintShown = true
-  return hostPlatform === 'twitch' || hostPlatform === 'kick'
-    ? t('mc_input_login_to_chat', [hostPlatform])
-    : t('mc_social_login_first')
+  return `${t('mc_ph_log_in')} · ${t('mc_input_send_message')}`
 }
 
 function updateInputPlaceholder() {
@@ -3526,13 +3524,13 @@ function updateInputPlaceholder() {
     // your configured tabs, but the live tab has nothing selected). Saying "send a
     // message..." promises a send that can't happen: Enter just flashes red. Name
     // the actual state instead.
-    placeholder = channel ? t('mc_input_send_channel', [channel]) : t('mc_input_no_channel')
+    placeholder = channel ? composerLead(hostPlatform === 'yt' ? 'youtube' : hostPlatform) : t('mc_input_no_channel')
     if (channel) placeholder = _composerLoginHint() || placeholder
   } else if (currentTab === 'mentions') {
     // Mentions aggregates across channels, so sendMessage refuses every plain
     // send here — promising "send to #channel" was a lie regardless of whether
     // a channel resolved.
-    placeholder = t('mc_input_mentions_readonly')
+    placeholder = t('mc_ph_mentions')
   } else if (currentTab === 'whispers') {
     // armed target names the placeholder and must not flip when an incoming
     // whisper retargets lastWhisperKey out from under it
@@ -3551,7 +3549,7 @@ function updateInputPlaceholder() {
     // t() no longer leaks the raw key either way, but don't render "send to #".
     // a tab with extra channels names where the line goes: the channel, "2: a, b", or the one a reply answers
     placeholder = chanName
-      ? sendStripPlaceholder(ch) || t('mc_input_send_channel', [chanName])
+      ? sendStripPlaceholder(ch) || composerLead(ch.twitch ? 'twitch' : ch.kick ? 'kick' : 'youtube')
       : t('mc_input_no_channel')
     if (chanName) placeholder = _composerLoginHint() || placeholder
   }

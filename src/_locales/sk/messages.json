@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "publikuj na heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "odoslať do $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "odpoveď na @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w používateľ správa · /dm používateľ správa · /r správa"
+    "message": "/w user msg pre šepot · /dm user msg pre dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch používateľ \"$USER$\" nenájdený",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "žiadny kanál — vyber kartu hore"
-  },
-  "mc_input_login_to_chat": {
-    "message": "prihlás sa na $PLATFORM$ alebo heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "nasleduj $USER$, aby si mu mohol písať dm — nasledovať a odoslať",
@@ -6612,7 +6596,7 @@
     "message": "máš ban na tomto kanáli"
   },
   "mc_lock_timed_out": {
-    "message": "máš timeout · $TIME$",
+    "message": "máš timeout · zostáva $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "len pre odberateľov — odoberaj, aby si mohol písať"
+    "message": "len pre subov — daj si sub, aby si tu mohol písať"
   },
   "mc_lock_followers": {
-    "message": "len pre sledujúcich — sleduj, aby si mohol písať"
+    "message": "režim len pre followerov — nasleduj kanál, aby si mohol písať"
   },
   "mc_lock_emote": {
-    "message": "len emotes — tu len emotes"
+    "message": "režim len emotky — správa musí byť samé emotky"
   },
   "mc_follows_title": {
     "message": "sleduješ · naživo"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "pripoj šepoty z twitchu na karte šepotov a pošli znova"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ ako $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "prihlásiť"
+  },
+  "mc_ph_mentions": {
+    "message": "enter alebo klik otvorí riadok v jeho kanáli"
   }
 }

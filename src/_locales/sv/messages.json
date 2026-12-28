@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "posta på heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "skicka till $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "svarar på @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w användare meddelande · /dm användare meddelande · /r meddelande"
+    "message": "/w user msg för att viska · /dm user msg för dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch-användare \"$USER$\" hittades inte",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "ingen kanal — välj en flik ovan"
-  },
-  "mc_input_login_to_chat": {
-    "message": "logga in på $PLATFORM$ eller heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "följ $USER$ för att dm:a — följ + skicka",
@@ -6612,7 +6596,7 @@
     "message": "du är bannad från den här kanalen"
   },
   "mc_lock_timed_out": {
-    "message": "du är i timeout · $TIME$",
+    "message": "du har timeout · $TIME$ kvar",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "endast prenumeranter — prenumerera för att chatta här"
+    "message": "bara subs — bli sub för att chatta här"
   },
   "mc_lock_followers": {
-    "message": "endast följare — följ för att chatta här"
+    "message": "bara följare — följ kanalen för att chatta"
   },
   "mc_lock_emote": {
-    "message": "endast emotes — här bara emotes"
+    "message": "emote-only-läge — meddelandet måste bara vara emotes"
   },
   "mc_follows_title": {
     "message": "följer · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "anslut twitch-viskningar på viskningsfliken och skicka igen"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ som $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "logga in"
+  },
+  "mc_ph_mentions": {
+    "message": "enter eller ett klick öppnar raden i sin kanal"
   }
 }

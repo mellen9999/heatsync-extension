@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "auf heatsync posten..."
   },
-  "mc_input_send_channel": {
-    "message": "senden an $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "Antwort an @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "Emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w Nutzer Nachricht · /dm Nutzer Nachricht · /r Nachricht"
+    "message": "/w user msg zum Flüstern · /dm user msg für DM"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch-Nutzer \"$USER$\" nicht gefunden",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "kein Kanal — wähl oben einen Tab"
-  },
-  "mc_input_login_to_chat": {
-    "message": "bei $PLATFORM$ oder heatsync einloggen",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "folge $USER$, um zu schreiben — folgen + senden",
@@ -6609,10 +6593,10 @@
     "message": "umfragen, predictions, bits"
   },
   "mc_lock_banned": {
-    "message": "du bist in diesem kanal gebannt"
+    "message": "du bist in diesem Kanal gebannt"
   },
   "mc_lock_timed_out": {
-    "message": "du bist im timeout · $TIME$",
+    "message": "du bist im Timeout · noch $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "nur für abonnenten — abonniere, um hier zu chatten"
+    "message": "subscribers-only — werde sub, um hier zu chatten"
   },
   "mc_lock_followers": {
-    "message": "nur für follower — folge, um hier zu chatten"
+    "message": "followers-only-Modus — folge dem Kanal, um zu chatten"
   },
   "mc_lock_emote": {
-    "message": "nur emotes — hier nur emotes"
+    "message": "emote-only-Modus — Nachricht muss nur aus Emotes bestehen"
   },
   "mc_follows_title": {
     "message": "gefolgt · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "verbinde das twitch-flüstern im flüstern-tab und sende dann erneut"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ als $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "anmelden"
+  },
+  "mc_ph_mentions": {
+    "message": "enter oder ein Klick öffnet die Zeile in ihrem Kanal"
   }
 }

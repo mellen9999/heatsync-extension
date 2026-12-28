@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "postează pe heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "trimite către $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "răspuns la @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w utilizator mesaj · /dm utilizator mesaj · /r mesaj"
+    "message": "/w user msg pentru whisper · /dm user msg pentru dm"
   },
   "mc_whisper_user_not_found": {
     "message": "utilizator Twitch \"$USER$\" negăsit",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "niciun canal — alege un tab mai sus"
-  },
-  "mc_input_login_to_chat": {
-    "message": "autentifică-te pe $PLATFORM$ sau heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "urmărește-l pe $USER$ ca să-i dai dm — urmărește + trimite",
@@ -6612,7 +6596,7 @@
     "message": "ești banat de pe acest canal"
   },
   "mc_lock_timed_out": {
-    "message": "ești în timeout · $TIME$",
+    "message": "ești în timeout · mai rămân $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6623,10 +6607,10 @@
     "message": "doar abonați — abonează-te ca să scrii aici"
   },
   "mc_lock_followers": {
-    "message": "doar urmăritori — urmărește ca să scrii aici"
+    "message": "mod doar urmăritori — urmărește canalul ca să scrii"
   },
   "mc_lock_emote": {
-    "message": "doar emote-uri — aici doar emote-uri"
+    "message": "mod doar emote — mesajul trebuie să fie doar emote-uri"
   },
   "mc_follows_title": {
     "message": "urmărești · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "conectează șoaptele twitch în fila de șoapte, apoi trimite din nou"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ ca $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "conectare"
+  },
+  "mc_ph_mentions": {
+    "message": "enter sau un click deschide linia în canalul ei"
   }
 }

@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "انشر على heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "إرسال إلى $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "ردًّا على @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "إيموجي"
   },
   "mc_whisper_hint": {
-    "message": "/w مستخدم رسالة · /dm مستخدم رسالة · /r رسالة"
+    "message": "/w user msg للهمس · /dm user msg للرسالة الخاصة"
   },
   "mc_whisper_user_not_found": {
     "message": "مستخدم Twitch \"$USER$\" غير موجود",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "لا قناة — اختر تبويبًا من الأعلى"
-  },
-  "mc_input_login_to_chat": {
-    "message": "سجّل دخول على $PLATFORM$ أو heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "تابع $USER$ لمراسلته — متابعة + إرسال",
@@ -6612,7 +6596,7 @@
     "message": "أنت محظور من هذه القناة"
   },
   "mc_lock_timed_out": {
-    "message": "تم كتمك مؤقتًا · $TIME$",
+    "message": "أنت في timeout · بقي $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "للمشتركين فقط — اشترك للدردشة هنا"
+    "message": "للمشتركين فقط — اشترك (sub) لتكتب هنا"
   },
   "mc_lock_followers": {
-    "message": "للمتابعين فقط — تابع للدردشة هنا"
+    "message": "وضع followers-only — تابع القناة لتتمكن من الكتابة"
   },
   "mc_lock_emote": {
-    "message": "إيموجي فقط — الإيموجي فقط هنا"
+    "message": "وضع emote-only — يجب أن تكون الرسالة emotes فقط"
   },
   "mc_follows_title": {
     "message": "المتابَعون · مباشر"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "اربط همسات twitch في تبويب الهمسات ثم أرسل من جديد"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ باسم $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "سجّل الدخول"
+  },
+  "mc_ph_mentions": {
+    "message": "enter أو نقرة تفتح السطر في قناته"
   }
 }

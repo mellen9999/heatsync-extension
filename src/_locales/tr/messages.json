@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "heatsync'e post at..."
   },
-  "mc_input_send_channel": {
-    "message": "$CHANNEL$ kanalına gönder",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "@$USER$ adlı kişiye yanıt",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w kullanıcı mesaj · /dm kullanıcı mesaj · /r mesaj"
+    "message": "/w kullanıcı mesaj ile fısılda · /dm kullanıcı mesaj ile dm at"
   },
   "mc_whisper_user_not_found": {
     "message": "\"$USER$\" Twitch kullanıcısı bulunamadı",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "kanal yok — yukarıdan bir sekme seç"
-  },
-  "mc_input_login_to_chat": {
-    "message": "$PLATFORM$ ya da heatsync'te giriş yap",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "$USER$ kullanıcısına dm atmak için takip et — takip et + gönder",
@@ -6609,10 +6593,10 @@
     "message": "anketler, tahminler, bits"
   },
   "mc_lock_banned": {
-    "message": "bu kanaldan yasaklandın"
+    "message": "bu kanaldan banlısın"
   },
   "mc_lock_timed_out": {
-    "message": "zaman aşımındasın · $TIME$",
+    "message": "timeout'tasın · $TIME$ kaldı",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "sadece aboneler — burada yazmak için abone ol"
+    "message": "sadece subscriber'lar — burada sohbet için sub ol"
   },
   "mc_lock_followers": {
-    "message": "sadece takipçiler — burada yazmak için takip et"
+    "message": "sadece takipçi modu — sohbet için kanalı takip et"
   },
   "mc_lock_emote": {
-    "message": "sadece emote — burada sadece emote"
+    "message": "sadece emote modu — mesaj tamamen emotes olmalı"
   },
   "mc_follows_title": {
     "message": "takip edilenler · canlı"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "fısıltı sekmesinden twitch fısıltılarını bağla, sonra yeniden gönder"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$, $NAME$ olarak",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "giriş yap"
+  },
+  "mc_ph_mentions": {
+    "message": "enter veya tıklama satırı kendi kanalında açar"
   }
 }

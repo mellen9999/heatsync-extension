@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "đăng lên heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "gửi tới $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "đang trả lời @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w người tin · /dm người tin · /r tin"
+    "message": "/w user msg để whisper · /dm user msg để dm"
   },
   "mc_whisper_user_not_found": {
     "message": "không tìm thấy người dùng Twitch \"$USER$\"",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "chưa có kênh — chọn một tab phía trên"
-  },
-  "mc_input_login_to_chat": {
-    "message": "đăng nhập $PLATFORM$ hoặc heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "theo dõi $USER$ để nhắn dm — theo dõi + gửi",
@@ -6612,7 +6596,7 @@
     "message": "bạn bị cấm khỏi kênh này"
   },
   "mc_lock_timed_out": {
-    "message": "bạn đang bị timeout · $TIME$",
+    "message": "bạn đang bị timeout · còn $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "chỉ dành cho người đăng ký — đăng ký để chat ở đây"
+    "message": "chỉ dành cho sub — hãy sub để chat ở đây"
   },
   "mc_lock_followers": {
-    "message": "chỉ dành cho người theo dõi — theo dõi để chat ở đây"
+    "message": "chế độ chỉ người theo dõi — theo dõi kênh để chat"
   },
   "mc_lock_emote": {
-    "message": "chỉ emote — ở đây chỉ dùng emote"
+    "message": "chế độ chỉ emote — tin nhắn phải toàn emote"
   },
   "mc_follows_title": {
     "message": "đang theo dõi · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "kết nối thì thầm twitch ở tab thì thầm rồi gửi lại"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ với tên $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "đăng nhập"
+  },
+  "mc_ph_mentions": {
+    "message": "enter hoặc bấm để mở dòng trong kênh của nó"
   }
 }

@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "heatsync पर पोस्ट करें..."
   },
-  "mc_input_send_channel": {
-    "message": "$CHANNEL$ को भेजें",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "@$USER$ को जवाब",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "इमोजी"
   },
   "mc_whisper_hint": {
-    "message": "/w उपयोगकर्ता संदेश · /dm उपयोगकर्ता संदेश · /r संदेश"
+    "message": "/w यूज़र मैसेज से whisper · /dm यूज़र मैसेज से dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch उपयोगकर्ता \"$USER$\" नहीं मिला",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "कोई चैनल नहीं — ऊपर से टैब चुनो"
-  },
-  "mc_input_login_to_chat": {
-    "message": "$PLATFORM$ या heatsync पर लॉगिन करें",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "dm करने के लिए $USER$ को फ़ॉलो करो — फ़ॉलो + भेजो",
@@ -6609,10 +6593,10 @@
     "message": "पोल, प्रेडिक्शन, bits"
   },
   "mc_lock_banned": {
-    "message": "आप इस चैनल से बैन हैं"
+    "message": "तुम इस चैनल से बैन हो"
   },
   "mc_lock_timed_out": {
-    "message": "आप टाइमआउट में हैं · $TIME$",
+    "message": "तुम timeout पर हो · $TIME$ बाकी",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "केवल सब्सक्राइबर — यहाँ चैट के लिए सब्सक्राइब करें"
+    "message": "सिर्फ़ subs के लिए — यहाँ चैट के लिए sub बनो"
   },
   "mc_lock_followers": {
-    "message": "केवल फ़ॉलोअर — यहाँ चैट के लिए फ़ॉलो करें"
+    "message": "followers-only मोड — चैट के लिए चैनल को फ़ॉलो करो"
   },
   "mc_lock_emote": {
-    "message": "केवल इमोट — यहाँ सिर्फ़ इमोट"
+    "message": "emote-only मोड — मैसेज में सिर्फ़ emotes हों"
   },
   "mc_follows_title": {
     "message": "फ़ॉलो किए · लाइव"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "व्हिस्पर टैब में twitch व्हिस्पर जोड़ें, फिर दोबारा भेजें"
+  },
+  "mc_ph_chat_as": {
+    "message": "$NAME$ के रूप में $LEAD$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "लॉग इन"
+  },
+  "mc_ph_mentions": {
+    "message": "enter या क्लिक से लाइन अपने चैनल में खुलती है"
   }
 }

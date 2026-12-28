@@ -693,15 +693,7 @@
     }
   },
   "mc_input_post_heatsync": {
-    "message": "โพสต์ไป heatsync..."
-  },
-  "mc_input_send_channel": {
-    "message": "ส่งไปที่ $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
+    "message": "โพสต์ไปที่ heatsync..."
   },
   "mc_input_replying_to": {
     "message": "ตอบกลับ @$USER$",
@@ -760,7 +752,7 @@
     "message": "อีโมจิ"
   },
   "mc_whisper_hint": {
-    "message": "/w ผู้ใช้ ข้อความ · /dm ผู้ใช้ ข้อความ · /r ข้อความ"
+    "message": "/w user msg เพื่อกระซิบ · /dm user msg เพื่อ dm"
   },
   "mc_whisper_user_not_found": {
     "message": "ไม่พบผู้ใช้ Twitch \"$USER$\"",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "ไม่มีช่อง — เลือกแท็บด้านบน"
-  },
-  "mc_input_login_to_chat": {
-    "message": "เข้าสู่ระบบ $PLATFORM$ หรือ heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "ติดตาม $USER$ เพื่อ dm หา — ติดตาม + ส่ง",
@@ -6612,7 +6596,7 @@
     "message": "คุณถูกแบนจากช่องนี้"
   },
   "mc_lock_timed_out": {
-    "message": "คุณถูกไทม์เอาต์ · $TIME$",
+    "message": "คุณถูก timeout · เหลือ $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "เฉพาะผู้สมัครสมาชิก — สมัครเพื่อแชทที่นี่"
+    "message": "เฉพาะผู้ซับ — ซับเพื่อแชทที่นี่"
   },
   "mc_lock_followers": {
-    "message": "เฉพาะผู้ติดตาม — ติดตามเพื่อแชทที่นี่"
+    "message": "โหมดเฉพาะผู้ติดตาม — ติดตามช่องเพื่อแชท"
   },
   "mc_lock_emote": {
-    "message": "เฉพาะอีโมต — ที่นี่ใช้ได้แค่อีโมต"
+    "message": "โหมดอีโมตเท่านั้น — ข้อความต้องเป็นอีโมตทั้งหมด"
   },
   "mc_follows_title": {
     "message": "ติดตาม · ไลฟ์"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "เชื่อมต่อการกระซิบ twitch ในแท็บกระซิบ แล้วส่งอีกครั้ง"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ ในชื่อ $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "ล็อกอิน"
+  },
+  "mc_ph_mentions": {
+    "message": "enter หรือคลิกเพื่อเปิดข้อความในช่องของมัน"
   }
 }

@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "plaats op heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "verstuur naar $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "reactie op @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w gebruiker bericht · /dm gebruiker bericht · /r bericht"
+    "message": "/w user msg om te whisperen · /dm user msg voor een dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch-gebruiker \"$USER$\" niet gevonden",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "geen kanaal — kies hierboven een tab"
-  },
-  "mc_input_login_to_chat": {
-    "message": "log in op $PLATFORM$ of heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "volg $USER$ om te dm'en — volgen + sturen",
@@ -6609,10 +6593,10 @@
     "message": "polls, voorspellingen, bits"
   },
   "mc_lock_banned": {
-    "message": "je bent verbannen van dit kanaal"
+    "message": "je bent verbannen uit dit kanaal"
   },
   "mc_lock_timed_out": {
-    "message": "je zit in timeout · $TIME$",
+    "message": "je zit in timeout · nog $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "alleen abonnees — abonneer om hier te chatten"
+    "message": "alleen abonnees — sub om hier te chatten"
   },
   "mc_lock_followers": {
-    "message": "alleen volgers — volg om hier te chatten"
+    "message": "alleen-volgers-modus — volg het kanaal om te chatten"
   },
   "mc_lock_emote": {
-    "message": "alleen emotes — hier alleen emotes"
+    "message": "alleen-emotes-modus — bericht moet alleen emotes bevatten"
   },
   "mc_follows_title": {
     "message": "gevolgd · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "koppel twitch-fluisteren in het fluistertabblad en verstuur opnieuw"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ als $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "inloggen"
+  },
+  "mc_ph_mentions": {
+    "message": "enter of een klik opent de regel in zijn kanaal"
   }
 }

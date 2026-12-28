@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { composerNeedsLogin } from '../src/lib/utils.js'
 
 /**
- * A new viewer who is not logged in to twitch sees "log in to twitch or heatsync" in the box. They log in (the
+ * A new viewer who is not logged in to twitch sees "log in · type to chat" in the box. They log in (the
  * site's own login box, or another tab) and come back: the words must not still say "log in". The hint is read
  * again when the box takes focus or the window does. Real code, sliced out of input.js.
  */
@@ -15,6 +15,9 @@ const SLICE = INPUT.slice(
   INPUT.indexOf('let _loginHintShown = false'),
   INPUT.indexOf('function updateInputPlaceholder() {'),
 )
+
+// the rig's t() says each key and its arguments; the hint is the login words, then the lead
+const LOGIN = 'mc_ph_log_in: · mc_input_send_message:'
 
 function rig({ cookie = false } = {}) {
   const st = { cookie, kick: null, said: [], kickAsks: 0, hostPlatform: 'twitch', hsAuthToken: false }
@@ -39,7 +42,7 @@ describe('the login hint is read again when the viewer comes back', () => {
   test('logged out: the box says log in; after a login the next focus says send', () => {
     const r = rig()
     r.updateInputPlaceholder()
-    expect(r.st.said.at(-1)).toBe('mc_input_login_to_chat:twitch')
+    expect(r.st.said.at(-1)).toBe(LOGIN)
     r.st.cookie = true // the viewer logged in on twitch
     r.refreshLoginHint()
     expect(r.st.said.at(-1)).toBe('send to #chan')
@@ -49,7 +52,7 @@ describe('the login hint is read again when the viewer comes back', () => {
     const r = rig()
     r.updateInputPlaceholder()
     r.refreshLoginHint()
-    expect(r.st.said).toEqual(['mc_input_login_to_chat:twitch', 'mc_input_login_to_chat:twitch'])
+    expect(r.st.said).toEqual([LOGIN, LOGIN])
   })
 
   test('nothing is redrawn when the hint was never up (a logged-in viewer pays nothing per focus)', () => {

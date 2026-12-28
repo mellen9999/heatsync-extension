@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "publicar en heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "enviar a $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "respondiendo a @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w usuario msg · /dm usuario msg · /r msg"
+    "message": "/w user msg para susurrar · /dm user msg para dm"
   },
   "mc_whisper_user_not_found": {
     "message": "usuario de Twitch \"$USER$\" no encontrado",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "sin canal — elige una pestaña arriba"
-  },
-  "mc_input_login_to_chat": {
-    "message": "inicia sesión en $PLATFORM$ o heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "sigue a $USER$ para mandarle dm — seguir + enviar",
@@ -6612,7 +6596,7 @@
     "message": "estás baneado de este canal"
   },
   "mc_lock_timed_out": {
-    "message": "estás en timeout · $TIME$",
+    "message": "estás en timeout · faltan $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "solo suscriptores — suscríbete para chatear aquí"
+    "message": "solo subs — hazte sub para chatear aquí"
   },
   "mc_lock_followers": {
-    "message": "solo seguidores — sigue para chatear aquí"
+    "message": "modo solo seguidores — sigue el canal para chatear"
   },
   "mc_lock_emote": {
-    "message": "solo emotes — aquí solo emotes"
+    "message": "modo solo emotes — el mensaje debe ser solo emotes"
   },
   "mc_follows_title": {
     "message": "siguiendo · en vivo"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "conecta los susurros de twitch en la pestaña de susurros y envía otra vez"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ como $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "inicia sesión"
+  },
+  "mc_ph_mentions": {
+    "message": "enter o un clic abre la línea en su canal"
   }
 }

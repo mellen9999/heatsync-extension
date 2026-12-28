@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "постнуть в heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "отправить в $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "ответ @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "эмодзи"
   },
   "mc_whisper_hint": {
-    "message": "/w ник сообщение · /dm ник сообщение · /r сообщение"
+    "message": "/w user msg — шёпот · /dm user msg — лс"
   },
   "mc_whisper_user_not_found": {
     "message": "пользователь Twitch \"$USER$\" не найден",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "нет канала — выбери вкладку выше"
-  },
-  "mc_input_login_to_chat": {
-    "message": "войдите в $PLATFORM$ или heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "подпишись на $USER$, чтобы писать в лс — подписаться и отправить",
@@ -6609,10 +6593,10 @@
     "message": "опросы, прогнозы, битсы"
   },
   "mc_lock_banned": {
-    "message": "ты забанен на этом канале"
+    "message": "вы забанены на этом канале"
   },
   "mc_lock_timed_out": {
-    "message": "ты в таймауте · $TIME$",
+    "message": "вы в таймауте · осталось $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "только для подписчиков — подпишись, чтобы писать здесь"
+    "message": "только для сабов — оформите sub, чтобы писать здесь"
   },
   "mc_lock_followers": {
-    "message": "только для фолловеров — подпишись, чтобы писать здесь"
+    "message": "режим для подписчиков — подпишитесь на канал, чтобы писать"
   },
   "mc_lock_emote": {
-    "message": "только эмоуты — здесь только эмоуты"
+    "message": "режим только эмоуты — сообщение должно состоять из эмоутов"
   },
   "mc_follows_title": {
     "message": "подписки · в эфире"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "подключите сообщения twitch на вкладке личных сообщений и отправьте ещё раз"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ как $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "войти"
+  },
+  "mc_ph_mentions": {
+    "message": "enter или клик откроет строку в её канале"
   }
 }

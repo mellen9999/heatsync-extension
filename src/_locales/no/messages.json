@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "post på heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "send til $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "svarer på @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w bruker melding · /dm bruker melding · /r melding"
+    "message": "/w bruker msg for whisper · /dm bruker msg for dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch-bruker \"$USER$\" ikke funnet",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "ingen kanal — velg en fane over"
-  },
-  "mc_input_login_to_chat": {
-    "message": "logg inn på $PLATFORM$ eller heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "følg $USER$ for å dm'e — følg + send",
@@ -6609,10 +6593,10 @@
     "message": "avstemninger, prediksjoner, bits"
   },
   "mc_lock_banned": {
-    "message": "du er utestengt fra denne kanalen"
+    "message": "du er bannlyst fra denne kanalen"
   },
   "mc_lock_timed_out": {
-    "message": "du er i timeout · $TIME$",
+    "message": "du er i timeout · $TIME$ igjen",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "kun for abonnenter — abonner for å chatte her"
+    "message": "bare subs — sub for å chatte her"
   },
   "mc_lock_followers": {
-    "message": "kun for følgere — følg for å chatte her"
+    "message": "bare følgere-modus — følg kanalen for å chatte"
   },
   "mc_lock_emote": {
-    "message": "kun emotes — kun emotes her"
+    "message": "emote-only-modus — meldingen må bestå av bare emotes"
   },
   "mc_follows_title": {
     "message": "følger · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "koble til twitch-hvisking i hviskefanen og send på nytt"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ som $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "logg inn"
+  },
+  "mc_ph_mentions": {
+    "message": "enter eller et klikk åpner linjen i kanalen sin"
   }
 }

@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "опублікуй у heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "надіслати в $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "відповідь @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "емодзі"
   },
   "mc_whisper_hint": {
-    "message": "/w користувач повідомлення · /dm користувач повідомлення · /r повідомлення"
+    "message": "/w user msg — шепіт · /dm user msg — dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch користувач \"$USER$\" не знайдений",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "немає каналу — обери вкладку вгорі"
-  },
-  "mc_input_login_to_chat": {
-    "message": "увійди в $PLATFORM$ або heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "підпишись на $USER$, щоб написати dm — підписатися + надіслати",
@@ -6612,7 +6596,7 @@
     "message": "тебе забанено на цьому каналі"
   },
   "mc_lock_timed_out": {
-    "message": "ти в таймауті · $TIME$",
+    "message": "ти в таймауті · лишилось $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "лише для підписників — підпишись, щоб писати тут"
+    "message": "лише для sub — стань sub, щоб писати тут"
   },
   "mc_lock_followers": {
-    "message": "лише для фоловерів — підпишись, щоб писати тут"
+    "message": "режим лише для підписників — підпишись на канал, щоб писати"
   },
   "mc_lock_emote": {
-    "message": "лише емоути — тут лише емоути"
+    "message": "режим лише emotes — повідомлення має складатися з emotes"
   },
   "mc_follows_title": {
     "message": "підписки · в ефірі"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "підключіть повідомлення twitch на вкладці особистих повідомлень і надішліть ще раз"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ як $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "увійти"
+  },
+  "mc_ph_mentions": {
+    "message": "enter або клік відкриває рядок у його каналі"
   }
 }

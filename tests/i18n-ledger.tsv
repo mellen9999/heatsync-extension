@@ -581,7 +581,6 @@ mc_input_highlight_needs_twitch	15447cf7	2371aa1e
 mc_input_highlight_no_channel	84e5c3b0	97e2a214
 mc_input_highlight_sent	2b4f4e48	36ac90ba
 mc_input_highlight_unconfirmed	17b588a4	c8ccf13b
-mc_input_login_to_chat	ecb3a680	f2dbd461
 mc_input_mentions_readonly	ae4dd05b	74822c3d
 mc_input_message_copied	b74b5cb8	7457c0c7
 mc_input_mod_done	0a80b125	e9593a59
@@ -627,7 +626,7 @@ mc_input_poll_ended	3b708454	edad8e7b
 mc_input_poll_failed	3c5ec773	7328c87b
 mc_input_poll_failed_bc	bed45228	d4325e21
 mc_input_post_failed	bc86b314	c91d10d9
-mc_input_post_heatsync	2b3a7db1	ea3cd3b4
+mc_input_post_heatsync	2b3a7db1	a4fcd407
 mc_input_posted_to_feed	aa299c85	9cabeb9a
 mc_input_pp_login	8c3828da	db7dcac2
 mc_input_pp_needs_twitch	67fea66a	9bf19ab6
@@ -646,7 +645,6 @@ mc_input_reply_whisper_to	6cde4423	e73dcec0
 mc_input_replying_to	9915ac7f	1e5e4208
 mc_input_report_gift_sub	1ddfe216	c530fdf8
 mc_input_searching_7tv	e0c3569c	16d06ea1
-mc_input_send_channel	c647ac3d	42a75a95
 mc_input_send_message	1389b458	b7167cd2
 mc_input_server_unreachable	5ff251cc	05bc8ca9
 mc_input_set_bool	945019d9	ecd849bc
@@ -809,11 +807,11 @@ mc_local_import_twitch_down	53c8a78c	223e84ae
 mc_local_import_twitch_login	6342905f	a44bb3b8
 mc_local_import_twitch_said	12067521	c42a6ced
 mc_local_import_twitch_slow	33ddc047	e2985146
-mc_lock_banned	9ba0c735	7bcb4ebf
-mc_lock_emote	c74e269f	02e3d782
-mc_lock_followers	16106235	89f3f68c
-mc_lock_subs	9516bad6	6769ff40
-mc_lock_timed_out	c845ca37	d4d17ce3
+mc_lock_banned	9ba0c735	ca5e218e
+mc_lock_emote	814f4098	fd1ec0bc
+mc_lock_followers	5efba75e	b843bedd
+mc_lock_subs	9516bad6	e87e8e3b
+mc_lock_timed_out	b85b7600	f2ae521b
 mc_logs_all	13254bc4	c956f58f
 mc_logs_all_channels	a9da2bf4	1c3e1a80
 mc_logs_backfill	bd1fe77a	0e0d92d9
@@ -1205,6 +1203,9 @@ mc_pcard_session	c35f4cf7	2262511b
 mc_pcard_url_copied	9a5824b6	b84a3431
 mc_pcard_vip_grant	c8ddaa7a	417ad322
 mc_pcard_vip_remove	50167a0a	282a21ec
+mc_ph_chat_as	3c3ad49e	f5a36dec
+mc_ph_log_in	cd6e6cf0	406d3eca
+mc_ph_mentions	63ef10a2	e06f9aae
 mc_ph_reply_in	257a71d5	f01447c9
 mc_ph_reply_many	17d698ba	558a4bb5
 mc_ph_send_to	73f86817	69146d0a
@@ -1930,7 +1931,7 @@ mc_vod_seek	105392be	3f1b686a
 mc_whisper_empty_out	e18df61a	07ad09bb
 mc_whisper_failed	b311e46b	a95f3a69
 mc_whisper_follow_to_dm	27b8f9d9	c5b64a8d
-mc_whisper_hint	987fee3b	874f9a23
+mc_whisper_hint	be53f69a	c04f4243
 mc_whisper_hint_dm	e42d4034	b9d617cf
 mc_whisper_hs_not_found	81d9ae53	782c2879
 mc_whisper_hs_unreachable	e78038fe	f67fe36a

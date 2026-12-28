@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "posta su heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "invia a $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "risposta a @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w utente msg · /dm utente msg · /r msg"
+    "message": "/w utente msg per whisper · /dm utente msg per dm"
   },
   "mc_whisper_user_not_found": {
     "message": "utente Twitch \"$USER$\" non trovato",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "nessun canale — scegli una scheda sopra"
-  },
-  "mc_input_login_to_chat": {
-    "message": "accedi su $PLATFORM$ o heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "segui $USER$ per mandargli dm — segui + invia",
@@ -6612,7 +6596,7 @@
     "message": "sei bannato da questo canale"
   },
   "mc_lock_timed_out": {
-    "message": "sei in timeout · $TIME$",
+    "message": "sei in timeout · restano $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "solo iscritti — iscriviti per chattare qui"
+    "message": "solo sub — fai sub per scrivere qui"
   },
   "mc_lock_followers": {
-    "message": "solo follower — segui per chattare qui"
+    "message": "modalità solo follower — segui il canale per scrivere in chat"
   },
   "mc_lock_emote": {
-    "message": "solo emote — qui solo emote"
+    "message": "modalità solo emote — il messaggio deve essere tutto emote"
   },
   "mc_follows_title": {
     "message": "seguiti · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "collega i sussurri di twitch nella scheda sussurri, poi invia di nuovo"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ come $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "accedi"
+  },
+  "mc_ph_mentions": {
+    "message": "invio o un clic apre la riga nel suo canale"
   }
 }

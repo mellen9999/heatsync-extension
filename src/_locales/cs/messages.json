@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "publikuj na heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "odeslat do $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "odpovídám na @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w uživatel zpráva · /dm uživatel zpráva · /r zpráva"
+    "message": "/w user msg pro whisper · /dm user msg pro dm"
   },
   "mc_whisper_user_not_found": {
     "message": "Twitch uživatel \"$USER$\" nenalezen",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "žádný kanál — vyber tab nahoře"
-  },
-  "mc_input_login_to_chat": {
-    "message": "přihlas se na $PLATFORM$ nebo heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "sleduj $USER$ a napiš mu — sledovat + odeslat",
@@ -6609,10 +6593,10 @@
     "message": "ankety, předpovědi, bits"
   },
   "mc_lock_banned": {
-    "message": "máš ban na tomto kanálu"
+    "message": "máš v tomto kanálu ban"
   },
   "mc_lock_timed_out": {
-    "message": "máš timeout · $TIME$",
+    "message": "máš timeout · zbývá $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "jen pro odběratele — odebírej, abys mohl psát"
+    "message": "jen pro suby — subni se, abys tu mohl psát"
   },
   "mc_lock_followers": {
-    "message": "jen pro sledující — sleduj, abys mohl psát"
+    "message": "režim jen pro sledující — sleduj kanál, abys mohl psát"
   },
   "mc_lock_emote": {
-    "message": "jen emotes — tady jen emotes"
+    "message": "režim jen emotky — zpráva musí být jen z emotek"
   },
   "mc_follows_title": {
     "message": "sleduješ · živě"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "připoj šepoty z twitche na kartě šepotů a pošli znovu"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ jako $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "přihlásit"
+  },
+  "mc_ph_mentions": {
+    "message": "enter nebo klik otevře řádek v jeho kanálu"
   }
 }

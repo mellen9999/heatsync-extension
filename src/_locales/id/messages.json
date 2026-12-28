@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "post ke heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "kirim ke $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "membalas @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w user pesan · /dm user pesan · /r pesan"
+    "message": "/w user pesan untuk whisper · /dm user pesan untuk dm"
   },
   "mc_whisper_user_not_found": {
     "message": "user Twitch \"$USER$\" tidak ditemukan",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "tidak ada channel — pilih tab di atas"
-  },
-  "mc_input_login_to_chat": {
-    "message": "login di $PLATFORM$ atau heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "ikuti $USER$ untuk dm — ikuti + kirim",
@@ -6612,7 +6596,7 @@
     "message": "kamu dibanned dari channel ini"
   },
   "mc_lock_timed_out": {
-    "message": "kamu di-timeout · $TIME$",
+    "message": "kamu di-timeout · sisa $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "khusus subscriber — subscribe untuk chat di sini"
+    "message": "subscribers-only — sub untuk chat di sini"
   },
   "mc_lock_followers": {
-    "message": "khusus follower — follow untuk chat di sini"
+    "message": "mode followers-only — ikuti channel untuk chat"
   },
   "mc_lock_emote": {
-    "message": "khusus emote — di sini hanya emote"
+    "message": "mode emote-only — pesan harus berisi emote saja"
   },
   "mc_follows_title": {
     "message": "diikuti · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "hubungkan bisikan twitch di tab bisikan, lalu kirim lagi"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ sebagai $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "masuk"
+  },
+  "mc_ph_mentions": {
+    "message": "enter atau klik membuka baris di channel-nya"
   }
 }

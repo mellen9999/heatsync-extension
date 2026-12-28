@@ -695,14 +695,6 @@
   "mc_input_post_heatsync": {
     "message": "siar di heatsync..."
   },
-  "mc_input_send_channel": {
-    "message": "hantar ke $CHANNEL$",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
   "mc_input_replying_to": {
     "message": "membalas @$USER$",
     "placeholders": {
@@ -760,7 +752,7 @@
     "message": "emoji"
   },
   "mc_whisper_hint": {
-    "message": "/w pengguna mesej · /dm pengguna mesej · /r mesej"
+    "message": "/w user msg untuk whisper · /dm user msg untuk dm"
   },
   "mc_whisper_user_not_found": {
     "message": "pengguna Twitch \"$USER$\" tidak dijumpai",
@@ -792,14 +784,6 @@
   },
   "mc_input_no_channel": {
     "message": "tiada saluran — pilih tab di atas"
-  },
-  "mc_input_login_to_chat": {
-    "message": "log masuk di $PLATFORM$ atau heatsync",
-    "placeholders": {
-      "platform": {
-        "content": "$1"
-      }
-    }
   },
   "mc_whisper_follow_to_dm": {
     "message": "ikut $USER$ untuk dm — ikut + hantar",
@@ -6609,10 +6593,10 @@
     "message": "undian, ramalan, bits"
   },
   "mc_lock_banned": {
-    "message": "anda diharamkan daripada saluran ini"
+    "message": "anda diban dari saluran ini"
   },
   "mc_lock_timed_out": {
-    "message": "anda di-timeout · $TIME$",
+    "message": "anda sedang timeout · $TIME$ lagi",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -6620,13 +6604,13 @@
     }
   },
   "mc_lock_subs": {
-    "message": "pelanggan sahaja — langgan untuk sembang di sini"
+    "message": "pelanggan sahaja — langgan untuk bersembang di sini"
   },
   "mc_lock_followers": {
-    "message": "pengikut sahaja — ikut untuk sembang di sini"
+    "message": "mod pengikut sahaja — ikut saluran untuk bersembang"
   },
   "mc_lock_emote": {
-    "message": "emote sahaja — di sini emote sahaja"
+    "message": "mod emote sahaja — mesej mesti emote semata-mata"
   },
   "mc_follows_title": {
     "message": "diikuti · live"
@@ -8834,5 +8818,22 @@
   },
   "wd_err_connect": {
     "message": "sambung bisikan twitch di tab bisikan, kemudian hantar semula"
+  },
+  "mc_ph_chat_as": {
+    "message": "$LEAD$ sebagai $NAME$",
+    "placeholders": {
+      "lead": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_ph_log_in": {
+    "message": "log masuk"
+  },
+  "mc_ph_mentions": {
+    "message": "enter atau klik membuka baris itu dalam salurannya"
   }
 }

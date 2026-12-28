@@ -38,6 +38,12 @@
       overflow-wrap: anywhere;
     }
     #hs-mc-input::-webkit-scrollbar { display: none; }
+    /* an empty box has no line for align-content to move, so its caret stood at the top (a reply prefix, drawn by
+       ::before below, does not bring it down): place the line by hand, where a centred one stands */
+    #hs-mc-input[contenteditable]:empty {
+      align-content: normal;
+      padding-top: calc((var(--hs-box-row) - 20px) / 2);
+    }
     /* a modified chip (w! l! ...) paints bigger than its line and the box grows to hold it (composer-chip-fit.js):
        the four-line cap is for text, it must not clip what the box was asked to hold */
     #hs-mc-input:has(img[data-hs-mods]) { max-height: none; overflow-y: visible; }

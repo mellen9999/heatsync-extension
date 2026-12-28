@@ -611,6 +611,9 @@ const _APPLIERS = {
   },
   fonts: () => {
     applyFontSettings(getSetting('fontFamily'), getSetting('fontSize'), getSetting('customFontName'))
+    // a painted name's fill is cut to the width its mask was measured at, off a box read once in the font the
+    // chat had then: measured again against this face, on load too (a name drawn before the setting arrived)
+    remountAllHsFillLayers()
   },
   emoteSize: (_v, _def, onLoad) => {
     applyEmoteSize()

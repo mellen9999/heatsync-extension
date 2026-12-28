@@ -373,53 +373,14 @@
     if (el?.classList) {
       for (const c of el.classList) if (c.startsWith('hsp-')) return
     }
-    const fn = (paint.function || '').toLowerCase()
-    if (fn === 'url' && paint.image_url) {
-      if (!/^https:\/\//.test(paint.image_url)) return
-      const safeCssUrl = paint.image_url.replace(/[()'"\\]/g, encodeURIComponent)
-      el.style.backgroundImage = `url(${safeCssUrl})`
-      el.style.backgroundSize = 'cover'
-    } else if ((fn === 'linear-gradient' || fn === 'radial-gradient') && paint.stops?.length) {
-      const stops = paint.stops
-        .map((s) => {
-          const r = (s.color >>> 24) & 0xff
-          const g = (s.color >>> 16) & 0xff
-          const b = (s.color >>> 8) & 0xff
-          const a = (s.color & 0xff) / 255
-          return `rgba(${r},${g},${b},${a.toFixed(2)}) ${Math.round(s.at * 100)}%`
-        })
-        .join(', ')
-      const safeAngle = Number.isFinite(Number(paint.angle)) ? Number(paint.angle) : 0
-      const safeShape = /^(circle|ellipse)$/.test(paint.shape) ? paint.shape : 'circle'
-      if (fn === 'linear-gradient') {
-        el.style.backgroundImage = `linear-gradient(${safeAngle}deg, ${stops})` // doctrine: paint art
-      } else {
-        el.style.backgroundImage = `radial-gradient(${safeShape}, ${stops})` // doctrine: paint art
-      }
-    } else if (paint.color) {
-      const r = (paint.color >>> 24) & 0xff
-      const g = (paint.color >>> 16) & 0xff
-      const b = (paint.color >>> 8) & 0xff
-      const a = (paint.color & 0xff) / 255
-      el.style.color = `rgba(${r},${g},${b},${a.toFixed(2)})`
-      return
-    } else {
-      return
-    }
-    el.style.webkitBackgroundClip = 'text'
-    el.style.webkitTextFillColor = 'transparent'
-    el.style.backgroundClip = 'text'
-    if (paint.shadows?.length) {
-      el.style.filter = paint.shadows
-        .map((s) => {
-          const r = (s.color >>> 24) & 0xff
-          const g = (s.color >>> 16) & 0xff
-          const b = (s.color >>> 8) & 0xff
-          const a = (s.color & 0xff) / 255
-          return `drop-shadow(${Number(s.x_offset) || 0}px ${Number(s.y_offset) || 0}px ${Number(s.radius) || 0}px rgba(${r},${g},${b},${a.toFixed(2)}))`
-        })
-        .join(' ')
-    }
+    // 7TV's own drawing (lib/stv-paint-css.js): gradient, repeat, exact stops, the
+    // picture stretched 100% 100%, the name's colour underneath, the drop-shadow
+    // chain. `function` arrives as 7TV spells it (LINEAR_GRADIENT), which it reads.
+    const { style } = stvPaintCss(paint)
+    if (!style) return
+    el.style.cssText += `;${style}`
+    // a flat colour paint is only a colour: nothing of it to take back later
+    if (style.startsWith('color:')) return
     el.dataset.hsPaintApplied = '1'
   }
 

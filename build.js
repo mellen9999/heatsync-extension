@@ -792,6 +792,7 @@ const ENTRY_MODULES = {
   ],
   'content.js': [
     'lib/stv-badge-url.js',
+    'lib/stv-paint-css.js',
     'lib/block-toggle.js',
     'lib/plus-tenure.js',
     'lib/sub-badge.js',

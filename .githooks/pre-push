@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # pre-push gate — catches the exact drift that silently reddened CI (lint/tsc/version).
-# fast checks only (no smoke — that's release.yml's job + hangs headless). bypass: git push --no-verify
+# fast checks only: the slow real-browser suites (render, emotes, action counts, the live sites)
+# run in the nightly (.github/workflows/nightly-heap.yml) and a release waits for it green
+# (docs/RELEASING.md). no smoke here either — that's ci's job + hangs headless. bypass: git push --no-verify
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
@@ -13,7 +15,11 @@ run lint      "bunx @biomejs/biome check src/ tests/ build.js && bunx @biomejs/b
 run typecheck "bun run typecheck"
 run version   "bun tests/check-versions.js"
 run copywords "bun scripts/check-copy-words.ts"
-run bundle    "bun run build.js chrome --minify && bun run build.js firefox --minify && bun scripts/check-bundle-budget.ts"
+# --no-test: the unit suite runs once, in the `test` step below, not once per build
+run build     "bun run build.js chrome --minify --no-test && bun run build.js firefox --minify --no-test"
+# what --no-test skips: the post-build file check (required files, manifest fields, csp), on both builds
+run distcheck "HS_VERIFY_DIST=1 bun test tests/build.test.js"
+run bundle    "bun scripts/check-bundle-budget.ts"
 # what chrome/ still tracks (manifest, _locales) is built from src: a src edit pushed without
 # its rebuild reddened ci once (a merged pr that added strings). status, not diff: a
 # rebuild that is staged but not committed, or a new file nobody added, is still not pushed
@@ -29,6 +35,9 @@ if command -v gitleaks >/dev/null 2>&1; then
 else
   echo "  !! gitleaks not installed — the commits ci scans for secrets were not checked (paru -S gitleaks)"
 fi
+
+# bun audit: only when this push changes the dependencies; the nightly audits every night
+run audit     "scripts/audit-if-deps-changed.sh origin/main"
 
 # ci on main sat red for 24 commits once: every push landed on top and nobody looked.
 # Not a block (the push may be the fix), only said out loud.

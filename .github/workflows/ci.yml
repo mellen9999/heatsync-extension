@@ -14,31 +14,25 @@ permissions:
   contents: read
 
 jobs:
-  # One serial job ran 34 minutes (render 19, emotes 8, the rest 7). It is now a build per
-  # browser, handed on as artifacts, and the checks that only read a build run beside each
-  # other. Every step that ran before still runs, in one of these jobs; `build-and-test`
-  # at the bottom is the gate over all of them and keeps the name the run was known by.
+  # What a push must pass is what is fast or catches the usual breakage: lint, types, version sync, the
+  # unit suite and its coverage floor, both builds (with the file check on them), the bundle budget, the
+  # built extension booting in chrome and firefox, and secrets. The slow real-browser suites (render x4,
+  # emote collisions, action counts) run in nightly-heap.yml instead, and a release waits for that
+  # nightly green on its commit (docs/RELEASING.md, scripts/publish.js). `build-and-test` at the bottom
+  # is the gate over all of them and keeps the name the run was known by.
   #
   #   build-chrome  build-firefox  test  static        (no needs: start at once)
   #        |             |
   #        +-- bundle-budget, smoke           (both builds)
-  #        +-- render 1/4 .. 4/4, emotes     (the chrome build)
 
-  # The release-sized chrome build. build.js runs the bun suite as its pre-build gate and the
-  # build checks (settings, parity, dynamic code) before it bundles anything.
+  # The release-sized builds, both targets. The unit suite is not run here (--no-test): it has its
+  # own job below and used to run three times per push. What --no-test also skips is the post-build
+  # file check (required files, manifest fields, csp, version sync on dist/), so it is its own step.
   build-chrome:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      # The contract tests (ws-contract, paint-compiler-parity, site-copy-parity)
-      # read the private site repo, which has to sit beside this checkout. They
-      # no longer skip anywhere: no key, no run, and the step says how to add it.
-      # build.js runs the whole bun suite as its pre-build gate, so a build job needs it too.
-      - uses: ./.github/actions/site
-        with:
-          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -50,9 +44,16 @@ jobs:
         # release.yml; keep the two in sync.
         run: bun install --frozen-lockfile
 
-      # --minify is the release-sized build; the budget step measures it.
+      # --minify is the release-sized build; the budget step measures it. Both targets, no unit suite.
       - name: build
-        run: bun run build.js --minify
+        run: bun run build.js --minify --no-test
+
+      # build.js runs this itself after a full build with the suite on; with --no-test it does not,
+      # and it needs both dist/chrome and dist/firefox, which only this job has
+      - name: built files (required files, manifest, csp)
+        run: bun test tests/build.test.js
+        env:
+          HS_VERIFY_DIST: '1'
 
       # The bundles are gitignored build output; what chrome/ still tracks
       # (manifest.json, _locales) is generated from src/manifests and
@@ -75,14 +76,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # The contract tests (ws-contract, paint-compiler-parity, site-copy-parity)
-      # read the private site repo, which has to sit beside this checkout. They
-      # no longer skip anywhere: no key, no run, and the step says how to add it.
-      # build.js runs the whole bun suite as its pre-build gate, so a build job needs it too.
-      - uses: ./.github/actions/site
-        with:
-          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
-
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
@@ -94,7 +87,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: build
-        run: bun run build.js firefox --minify
+        run: bun run build.js firefox --minify --no-test
 
       - name: tracked outputs under chrome/ match this build
         run: git diff --exit-code --stat -- chrome/
@@ -130,8 +123,8 @@ jobs:
       - name: bundle size budget
         run: bun scripts/check-bundle-budget.ts
 
-  # The bun suite and its coverage floor. Reads source only: build.test.js skips unless build.js
-  # sets HS_VERIFY_DIST, so this needs no build.
+  # The bun suite and its coverage floor, once per push. Reads source only: build.test.js skips unless
+  # HS_VERIFY_DIST is set (build-chrome sets it), so this needs no build.
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -141,7 +134,6 @@ jobs:
       # The contract tests (ws-contract, paint-compiler-parity, site-copy-parity)
       # read the private site repo, which has to sit beside this checkout. They
       # no longer skip anywhere: no key, no run, and the step says how to add it.
-      # build.js runs the whole bun suite as its pre-build gate, so a build job needs it too.
       - uses: ./.github/actions/site
         with:
           ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
@@ -256,132 +248,10 @@ jobs:
         timeout-minutes: 3
         run: bun scripts/smoke-firefox.ts
 
-  # The real-browser render suite (mock irc, all three platforms, picker,
-  # composer, per-site off switch). Off CI it sat red for six days while
-  # three fixtures drifted from deliberate product changes — nobody ran it.
-  # Four shards: unit k of the suite runs in shard (k mod 4) + 1 (a unit is a section, or the eight that share
-  # one browser context and have to stay together), so every section is in exactly one (scripts/render/shard.ts, tests/render-shards-run-every-section-once.test.js).
-  # fail-fast off: a red shard must not hide what its siblings found.
-  render:
-    name: render ${{ matrix.shard }}/4
-    needs: build-chrome
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.4.4
-
-      - name: install dependencies
-        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
-        # fail the build loudly, not silently resolve to un-pinned deps. Matches
-        # release.yml; keep the two in sync.
-        run: bun install --frozen-lockfile
-
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: dist-chrome
-          path: dist/chrome
-      - name: install chromium
-        run: |
-          bunx playwright-core install chromium
-          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
-
-      - name: render (overlay geometry + behaviour in a real browser)
-        timeout-minutes: 25
-        env:
-          RENDER_SHARD: ${{ matrix.shard }}/4
-        run: bun scripts/render-extension.ts
-
-  # Same-name emote collisions (heatsync vs 7tv vs bttv vs ffz, overlay and
-  # native twitch + kick chat) against stand-in pages, then favorites (pin,
-  # unpin, the picker's section, Tab), big opt-in lines, the one shared
-  # animation clock (the desync guard) and tab cycling in the same browser. `bun run
-  # test:emotes` locally; off CI these were the browser suites nobody ran.
-  emotes:
-    needs: build-chrome
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.4.4
-
-      - name: install dependencies
-        # Strict frozen install — no fallback. A drifted/poisoned lockfile must
-        # fail the build loudly, not silently resolve to un-pinned deps. Matches
-        # release.yml; keep the two in sync.
-        run: bun install --frozen-lockfile
-
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: dist-chrome
-          path: dist/chrome
-      - name: install chromium
-        run: |
-          bunx playwright-core install chromium
-          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
-
-      - name: emote collisions + favorites (overlay, native twitch, native kick)
-        timeout-minutes: 15
-        run: |
-          bun scripts/render-emote-collisions.ts
-          bun scripts/render-emote-collisions-native.ts
-          bun scripts/render-emote-collisions-kick.ts
-          bun scripts/render-emote-favorites.ts
-          bun scripts/render-emote-big.ts
-          bun scripts/render-emote-stack-open.ts
-          bun scripts/render-emote-clock.ts
-          bun scripts/render-tab-cycle.ts
-          bun scripts/render-tab-cycle-kick.ts
-          bun scripts/render-tab-slow.ts
-          bun scripts/render-return-tail.ts
-          bun scripts/render-bare-names.ts
-          bun scripts/render-ctx-reload.ts
-
-  # What an action costs the page, in counts: style recalcs and layouts per action (per frame, for a drag), nodes
-  # changed, long tasks over 50ms, each the LEAST of 5 repetitions against scripts/latency-counts.json. No
-  # milliseconds here: a shared runner's clock is not the code's, so the times run in nightly-heap.yml and report a
-  # drift. `bun scripts/latency-ext.ts --counts` locally.
-  latency:
-    needs: build-chrome
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.4.4
-
-      - name: install dependencies
-        run: bun install --frozen-lockfile
-
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: dist-chrome
-          path: dist/chrome
-      - name: install chromium
-        run: |
-          bunx playwright-core install chromium
-          echo "CHROMIUM_BIN=$(bun -e "console.log(require('playwright-core').chromium.executablePath())")" >> "$GITHUB_ENV"
-
-      - name: action counts (twitch + kick pages)
-        timeout-minutes: 10
-        run: bun scripts/latency-ext.ts --counts
-
   # The one job that says whether the build-and-test checks passed, and the name the run
   # always had. Red when any of them is red, cancelled or never ran.
   build-and-test:
-    needs: [build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes, latency]
+    needs: [build-chrome, build-firefox, bundle-budget, test, static, smoke]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -395,8 +265,10 @@ jobs:
             [ "$r" = success ] || { echo "::error::a check finished $r — see its job"; exit 1; }
           done
 
-  # Dependencies with a known high/critical advisory, and secrets in the commits
-  # a push brings. The nightly runs the same two over the whole history.
+  # Dependencies with a known high/critical advisory (only when the push changes package.json or
+  # bun.lock: an advisory that appears on a quiet day reddened whichever innocent commit came next,
+  # so the nightly audits every night instead), and secrets in the commits a push brings. The
+  # nightly runs the same two over the whole history.
   supply-chain:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -418,8 +290,11 @@ jobs:
       # exits non-zero on any advisory at or above the level, minus the dated
       # accepted ones in scripts/audit-allowlist.txt; lower ones are listed by
       # the nightly and left for a human
-      - name: bun audit (high and critical fail)
-        run: scripts/audit-high.sh
+      - name: bun audit (high and critical fail), when the dependencies changed
+        env:
+          # a push: what it replaced; a pull request: where it branched; a hand dispatch: nothing (audits)
+          BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: scripts/audit-if-deps-changed.sh "$BASE"
 
       # config: .gitleaks.toml (public values and fixtures are allowlisted there,
       # each with the reason). on a push it scans the pushed commits only.
@@ -434,7 +309,7 @@ jobs:
   notify-failure:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [build-and-test, build-chrome, build-firefox, bundle-budget, test, static, smoke, render, emotes, latency, supply-chain]
+    needs: [build-and-test, build-chrome, build-firefox, bundle-budget, test, static, smoke, supply-chain]
     # A PR check is attended work — its author is looking at the red tick — so
     # the only run worth ringing a phone about is a merge that broke main.
     #

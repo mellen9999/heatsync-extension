@@ -43,6 +43,7 @@ describe('the nightly carries what moved out of ci', () => {
       'render-tab-cycle-kick',
       'render-tab-slow',
       'render-return-tail',
+      'render-bare-names',
       'render-ctx-reload',
     ]) {
       expect(runs('emotes'), s).toContain(`bun scripts/${s}.ts`)

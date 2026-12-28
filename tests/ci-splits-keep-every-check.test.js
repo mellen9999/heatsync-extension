@@ -1,6 +1,7 @@
-// ci.yml was one 34-minute job; it is now parallel jobs on shared build artifacts. Splitting a job is how
-// a check gets dropped without anyone deciding to: every command the serial job ran must still be a step
-// somewhere, and the one gate (`build-and-test`) must wait on every job that carries one.
+// ci.yml was one 34-minute job; it is now parallel jobs on shared build artifacts, and the slow real-browser
+// suites (render x4, emotes, action counts) run in nightly-heap.yml (tests/nightly-keeps-the-moved-checks.test.js
+// holds them there). Splitting a job is how a check gets dropped without anyone deciding to: every command a push
+// still runs must stay a step somewhere, and the one gate (`build-and-test`) must wait on every job that carries one.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -14,9 +15,11 @@ const runs = (job) =>
 
 // command -> the job that runs it
 const MUST_RUN = [
-  ['bun run build.js --minify', 'build-chrome'],
+  ['bun run build.js --minify --no-test', 'build-chrome'],
   ['git diff --exit-code --stat -- chrome/', 'build-chrome'],
-  ['bun run build.js firefox --minify', 'build-firefox'],
+  ['bun run build.js firefox --minify --no-test', 'build-firefox'],
+  // --no-test also skips the post-build file check, so it is a step of its own
+  ['bun test tests/build.test.js', 'build-chrome'],
   ['git diff --exit-code --stat -- chrome/', 'build-firefox'],
   ['bun scripts/check-bundle-budget.ts', 'bundle-budget'],
   ['bun test --coverage --coverage-reporter=lcov', 'test'],
@@ -29,20 +32,6 @@ const MUST_RUN = [
   ['node scripts/type-signal.mjs', 'smoke'],
   ['bun scripts/smoke-extension.ts', 'smoke'],
   ['bun scripts/smoke-firefox.ts', 'smoke'],
-  ['bun scripts/render-extension.ts', 'render'],
-  ...[
-    'render-emote-collisions',
-    'render-emote-collisions-native',
-    'render-emote-collisions-kick',
-    'render-emote-favorites',
-    'render-emote-big',
-    'render-emote-stack-open',
-    'render-emote-clock',
-    'render-tab-cycle',
-    'render-tab-cycle-kick',
-    'render-tab-slow',
-    'render-ctx-reload',
-  ].map((s) => [`bun scripts/${s}.ts`, 'emotes']),
 ]
 
 describe('ci.yml keeps every check the serial job ran', () => {
@@ -62,20 +51,31 @@ describe('ci.yml keeps every check the serial job ran', () => {
     )
   })
 
-  test('the render suite is four shards, and the job hands each its own', () => {
-    expect(ci.jobs.render.strategy.matrix.shard).toEqual([1, 2, 3, 4])
-    expect(ci.jobs.render.strategy['fail-fast']).toBe(false)
-    expect(steps('render').find((s) => s.run === 'bun scripts/render-extension.ts').env.RENDER_SHARD).toBe(
-      '${{ matrix.shard }}/4',
+  test('the unit suite runs once per push: in its own job, not inside a build', () => {
+    for (const job of ['build-chrome', 'build-firefox']) {
+      for (const step of steps(job).filter((x) => /build\.js/.test(x.run ?? '')))
+        expect(step.run, job).toContain('--no-test')
+    }
+    const suiteRuns = Object.keys(ci.jobs).filter((j) => /(^|\n)\s*bun test --coverage/.test(runs(j)))
+    expect(suiteRuns).toEqual(['test'])
+  })
+
+  test('the post-build file check still runs, on both builds, with its gate set', () => {
+    const step = steps('build-chrome').find((x) => x.run === 'bun test tests/build.test.js')
+    expect(step.env.HS_VERIFY_DIST).toBe('1')
+    expect(steps('build-chrome').findIndex((x) => x === step)).toBeGreaterThan(
+      steps('build-chrome').findIndex((x) => x.run === 'bun run build.js --minify --no-test'),
     )
+  })
+
+  test('the slow real-browser suites are not in ci: the nightly has them', () => {
+    for (const job of ['render', 'emotes', 'latency']) expect(ci.jobs[job], job).toBeUndefined()
   })
 
   test('every job that reads a build downloads it, and needs the job that made it', () => {
     const wants = {
       'bundle-budget': ['build-chrome', 'build-firefox'],
       smoke: ['build-chrome', 'build-firefox'],
-      render: ['build-chrome'],
-      emotes: ['build-chrome'],
     }
     for (const [job, builds] of Object.entries(wants)) {
       expect([ci.jobs[job].needs].flat().sort(), job).toEqual(builds.sort())

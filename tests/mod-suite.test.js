@@ -26,6 +26,7 @@ const PANEL = [
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n')
 const INPUT = read('src', 'multichat', 'input.js')
+const MENU_CAPS = read('src', 'multichat', 'menu-caps.js')
 const TOOLBAR = read('src', 'multichat', 'mod-toolbar.js')
 const BG = bgSource()
 const EN = JSON.parse(read('src', '_locales', 'en', 'messages.json'))
@@ -501,8 +502,11 @@ describe('mod suite wiring', () => {
   })
 
   test('the row menu gets mod tools + warn for twitch rows only', () => {
-    expect(INPUT).toContain('if (!isYt) mod.push(modToolsItem(isKick, modCh))')
-    expect(INPUT).toMatch(/if \(!isKick && !isYt && msgLogin\)/)
+    // twitch + kick get mod tools, twitch only the warn; menu-caps.js holds the rule (tools: not youtube, twitchOnly)
+    expect(INPUT).toContain('if (caps.tools) mod.push(modToolsItem(isKick, modCh))')
+    expect(INPUT).toMatch(/if \(caps\.twitchOnly && msgLogin\)/)
+    expect(MENU_CAPS).toMatch(/twitchOnly: mod && !yt && c\.plat !== 'kick'/)
+    expect(MENU_CAPS).toMatch(/tools: mod && !yt/)
     expect(INPUT).toContain("label: t('mc_input_warn'), fn: () => msWarnPrompt(modCh, msgLogin)")
   })
 

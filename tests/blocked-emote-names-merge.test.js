@@ -64,8 +64,11 @@ test('a list written by another tab marks and unmarks the emotes on this page', 
 })
 
 test('the right-click reads the stored list first, and the storage listener applies a change', () => {
-  const at = SRC.indexOf("'native-twitch-block-contextmenu'")
-  const handler = SRC.slice(SRC.lastIndexOf("'contextmenu'", at), at)
+  // the right-click's menu row runs setNativeEmoteBlocked: it reads the stored list, then writes it
+  const at = SRC.indexOf('async function setNativeEmoteBlocked(')
+  const handler = SRC.slice(at, SRC.indexOf('\n  }\n', at))
+  expect(at).toBeGreaterThan(-1)
+  expect(SRC).toMatch(/fn: \(\) => setNativeEmoteBlocked\(name, blocking\)/)
   expect(handler).toMatch(
     /storage\.local\.get\('local_blocked_emote_names'\)[\s\S]*blockedNamesWith\(stored, name, blocking\)[\s\S]*storage\.local\.set/,
   )

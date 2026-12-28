@@ -537,8 +537,10 @@ describe('the native page says the contract line', () => {
     expect(CONTENT).not.toMatch(/showToast\(\s*t\('cs_login_manage'/)
     for (const op of ['add', 'block', 'unblock']) expect(CONTENT, op).toContain(`sayEmote('${op}'`)
     // the right-click unblock was silent on success: it has a line now
-    const at = CONTENT.indexOf("const restoredState = isGlobalEmote ? 'global' : 'neutral'")
-    const rc = CONTENT.slice(at, CONTENT.indexOf('} else if (removeOwnedEmote(', at))
+    // (the menu's unblock row runs unblockPageEmote)
+    const at = CONTENT.indexOf('async function unblockPageEmote(')
+    const rc = CONTENT.slice(at, CONTENT.indexOf('async function blockPageEmote(', at))
+    expect(at).toBeGreaterThan(-1)
     expect(rc).toContain("sayEmote('unblock'")
   })
 

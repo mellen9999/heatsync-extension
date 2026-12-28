@@ -1802,7 +1802,7 @@
     )
   }
 
-  // ─── Right-click block on YT emotes ───────────────────────────────────────────
+  // ─── Right-click menu on YT emotes: block / unblock ───────────────────────────
 
   document.addEventListener(
     'contextmenu',
@@ -1823,16 +1823,36 @@
         }
         rebuildEmoteMap(lastInventory, lastGlobals)
       }
-      apply(!was)
-      Promise.all(hashes.map((hash) => safeSendMessage({ type: was ? 'unblock_emote' : 'block_emote', hash }))).then(
-        (results) => {
-          if (results.some((r) => r?.success === false)) {
-            apply(was)
-            showYtToast(t(was ? 'content_toast_unblock_failed' : 'content_toast_block_failed', [emote.name]))
-          } else {
-            showYtToast(t(was ? 'content_toast_unblocked' : 'content_toast_blocked', [emote.name]))
-          }
-        },
+      const toggle = () => {
+        apply(!was)
+        Promise.all(hashes.map((hash) => safeSendMessage({ type: was ? 'unblock_emote' : 'block_emote', hash }))).then(
+          (results) => {
+            if (results.some((r) => r?.success === false)) {
+              apply(was)
+              showYtToast(t(was ? 'content_toast_unblock_failed' : 'content_toast_block_failed', [emote.name]))
+            } else {
+              showYtToast(t(was ? 'content_toast_unblocked' : 'content_toast_blocked', [emote.name]))
+            }
+          },
+        )
+      }
+      hsPageMenu(
+        e.clientX,
+        e.clientY,
+        `:${emote.name}:`,
+        [
+          {
+            act: was ? 'unblock' : 'block_emote',
+            label: was ? t('mc_input_unblock') : t('content_card_block'),
+            fn: toggle,
+          },
+          {
+            act: 'copy_name',
+            label: t('mc_input_copy_emote_name'),
+            fn: () => navigator.clipboard?.writeText(`:${emote.name}:`).catch(() => {}),
+          },
+        ],
+        signal,
       )
     },
     { capture: true, signal },

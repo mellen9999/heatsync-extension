@@ -157,11 +157,14 @@ describe('subsystem chokepoints', () => {
 
   test('a switched-off feature is not re-offered by the context menu', () => {
     // A menu row that turns a disabled feature back on is the same lie in UI form.
-    expect(INPUT).toContain("if (gateAtBoot('whispers') !== false) {")
+    expect(INPUT).toContain("if (caps.person && gateAtBoot('whispers') !== false) {")
     expect(INPUT).toContain("if (gateAtBoot('profile-cards') !== false) {")
     expect(INPUT).toContain("if (msg && !replay && gateAtBoot('feed') !== false) {")
     // …and the rows no switch owns keep showing.
-    expect(INPUT).toContain("{ act: 'dm', label: t('mc_input_dm'), fn: () => _openDmFor(username, platform) }")
+    // (they answer to who the row is, menu-caps.js, never to a switch)
+    expect(INPUT).toContain(
+      "if (caps.dm) items.push({ act: 'dm', label: t('mc_input_dm'), fn: () => _openDmFor(username, platform) })",
+    )
     expect(INPUT).toContain(
       "{ act: 'mention', label: t('content_card_mention'), fn: () => _mentionInMcInput(username) }",
     )

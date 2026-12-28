@@ -16,7 +16,7 @@ const HS_MENU_ACTS = Object.fromEntries(
     reply: 'reply quote',
     mention: 'mention whisper dm',
     copy: 'copy_name copy_message copy_link copy_thread copy_to_input copy_emoji copy_shortcode share repost',
-    open: 'profile logs filter viewer_card open',
+    open: 'profile card logs filter viewer_card open',
     mod: 'timeout unban warn pin unpin blocked_terms mod_tools',
     danger: 'delete delete_message ban block report',
     plain:

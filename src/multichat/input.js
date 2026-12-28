@@ -1992,10 +1992,8 @@ function initInput() {
   function openEmoteCtxMenu(x, y, { emoteName, emoteUrl, state, source, targetEl, wrapper, hash }) {
     const hi = getHighResUrl(emoteUrl)
     const items = hsFavMenuItems({ emoteName, emoteUrl, source, targetEl, wrapper })
-    // Block/unblock + remove-from-set live here so the shift menu is the
-    // complete per-emote surface. Plain right-click is the fast path: unblock a
-    // blocked emote, remove an inventory one, block anything else — so for an
-    // inventory emote this menu is where 'block' (keeps the set) lives.
+    // Block/unblock + remove-from-set live here: the menu is the whole per-emote surface, and a
+    // right-click opens it. An inventory emote gets 'block' (keeps the set) and 'remove from set'.
     if (state === 'blocked') {
       items.push({
         act: 'unblock',
@@ -2138,7 +2136,7 @@ function initInput() {
       'contextmenu',
       (e) => {
         // Stack expand on right-click (plain, no modifier — shift falls through
-        // to the per-emote menu on whichever stack child the cursor's on).
+        // to the per-emote menu on whichever stack child the cursor's on; so does a right-click on an open stack).
         const collapsedStack = e.target.closest('.hs-mc-emote-stack:not(.expanded)')
         if (collapsedStack && !e.shiftKey) {
           e.preventDefault()
@@ -2166,32 +2164,16 @@ function initInput() {
         e.preventDefault()
         e.stopPropagation()
 
-        const { emoteName, emoteUrl, source, wrapper } = emoteInfo
+        const { wrapper } = emoteInfo
         const hash = wrapper?.dataset?.emoteHash || emoteInfo.hash || undefined
         // yours = this exact emote, never the name (rule 10): emotes.js emoteClickState
         const state = emoteClickState(emoteInfo, hash)
 
-        if (e.shiftKey) {
-          // targetEl: remove-from-set needs the clicked element so the
-          // picker-tile cleanup path can find and drop the right tile.
-          openEmoteCtxMenu(e.clientX, e.clientY, { ...emoteInfo, state, hash, targetEl: e.target })
-          return
-        }
-
-        // Race-guard against rapid clicking
-        if (pendingEmoteOps.has(emoteName)) return
-
-        // Right-click acts on what the emote IS to you: blocked → unblock, in
-        // your inventory → remove it from the inventory (what "inventory" on the
-        // emote promises), anything else → block. Blocking an owned emote is the
-        // shift menu's 'block' — it keeps the server row, removal does not.
-        if (state === 'blocked') {
-          unblockEmote(emoteName, { hash })
-        } else if (state === 'owned' && inventoryEmotes.has(emoteName)) {
-          removeEmoteFromInventory(emoteName, e.target)
-        } else {
-          blockEmote(emoteName, emoteUrl, source, { hash })
-        }
+        // A right-click opens the emote's menu and nothing else: block, unblock, remove from your set and
+        // the rest are rows in it (a block at once on a plain right-click was the one menu-less act left).
+        // targetEl: remove-from-set needs the clicked element so the picker-tile cleanup path can find and
+        // drop the right tile.
+        openEmoteCtxMenu(e.clientX, e.clientY, { ...emoteInfo, state, hash, targetEl: e.target })
       },
       { capture: true, signal: mcSignal },
     )
@@ -2604,30 +2586,45 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // re-scan needed.
   const rowPaintUid = msg?.dataset?.hsPaintUid || ''
   const followIds = rowPaintUid.startsWith('yt_') ? { youtubeChannelId: rowPaintUid.slice(3) } : {}
-  /** @type {HsCtxItem[]} */ const items = [
-    {
-      key: 'follow',
-      act: youFollow ? 'unfollow' : 'follow',
-      label: youFollow ? t('content_card_unfollow') : t('content_card_follow'),
-      fn: () => hsFollowFromMenu(username, platform, followIds),
-    },
-    {
-      key: 'block',
-      act: youBlock ? 'unblock' : 'block',
-      label: youBlock ? t('mc_input_unblock') : t('content_card_block'),
-      fn: () => hsBlockFromMenu(username, platform),
-    },
-    {
-      act: isMuted ? 'unmute' : 'mute',
-      label: isMuted ? t('mc_settings_unmute') : t('mc_input_mute_24h'),
-      fn: () => _toggleMcMute(username, platform),
-    },
-    ...pingMenuItems(username, platform, !!feedDiv),
-    typeof isUserHiddenInTab === 'function' && isUserHiddenInTab(username, platform, currentTab)
-      ? { act: 'unhide_in_tab', label: t('mc_input_unhide_in_tab'), fn: () => _tabHide(username, platform, 'toggle') }
-      : { act: 'hide_in_tab', label: t('mc_input_hide_in_tab'), fn: () => _tabHide(username, platform, 'toggle') },
-    'sep',
-  ]
+  // your own row has nobody to follow, block, mute or whisper; what needs an account hides without one
+  // (menu-caps.js). `caps` is asked again once the room's mod state is known, below
+  const rowPlat = msg?.dataset?.msgPlatform || platform || 'twitch'
+  const own =
+    (feedMsg ? isOwnFeedPost(feedMsg) : false) ||
+    isSelf({ user: username, platform: platform || rowPlat }) ||
+    (!!msg && isSelf({ user: msg.dataset?.msgUser, platform: rowPlat }))
+  const signedOut = typeof hsAuthToken !== 'undefined' && hsAuthToken === false
+  let caps = hsMenuCaps({ own, signedOut, mod: false, room: false, msgId: false, plat: rowPlat })
+  /** @type {HsCtxItem[]} */ const items = caps.person
+    ? [
+        {
+          key: 'follow',
+          act: youFollow ? 'unfollow' : 'follow',
+          label: youFollow ? t('content_card_unfollow') : t('content_card_follow'),
+          fn: () => hsFollowFromMenu(username, platform, followIds),
+        },
+        {
+          key: 'block',
+          act: youBlock ? 'unblock' : 'block',
+          label: youBlock ? t('mc_input_unblock') : t('content_card_block'),
+          fn: () => hsBlockFromMenu(username, platform),
+        },
+        {
+          act: isMuted ? 'unmute' : 'mute',
+          label: isMuted ? t('mc_settings_unmute') : t('mc_input_mute_24h'),
+          fn: () => _toggleMcMute(username, platform),
+        },
+        ...pingMenuItems(username, platform, !!feedDiv),
+        typeof isUserHiddenInTab === 'function' && isUserHiddenInTab(username, platform, currentTab)
+          ? {
+              act: 'unhide_in_tab',
+              label: t('mc_input_unhide_in_tab'),
+              fn: () => _tabHide(username, platform, 'toggle'),
+            }
+          : { act: 'hide_in_tab', label: t('mc_input_hide_in_tab'), fn: () => _tabHide(username, platform, 'toggle') },
+        'sep',
+      ]
+    : []
   // Row actions in the rust app's order (reply, op to feed, copy name, copy
   // message, copy link, copy → input). Reply and copy link live ONLY here: the
   // rows carry no hover buttons for them.
@@ -2724,19 +2721,18 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
     // a row of a tab's extra channel is moderated in that channel (the entry holds the primary)
     const onLeg = !isYt && typeof tabRowOnLeg === 'function' && tabRowOnLeg(entry, msgPlat, msgCh)
     const modCh = isYt ? msgCh || 'yt' : onLeg ? msgCh : isKick ? entry?.kick || msgCh : entry?.twitch || msgCh
-    // the viewer's name is a display name; compare against BOTH the login and the
-    // display name so a non-Latin-named mod can't be shown self-mod actions.
-    const notSelf =
-      !isSelf({ user: msgLogin, platform: msgPlat }) && !isSelf({ user: msg.dataset?.msgUser, platform: msgPlat })
     const amMod = isYt
       ? typeof isYtModForSync === 'function' && isYtModForSync()
       : isKick
         ? typeof isKickModForSync === 'function' && isKickModForSync(modCh)
         : typeof isModForSync === 'function' && isModForSync(modCh)
-    if (modCh && notSelf) {
+    // your own row (any of your names on it) is never moderated: twitch refuses a delete of a moderator's or the
+    // broadcaster's line, and a ban of yourself
+    caps = hsMenuCaps({ own, signedOut, mod: amMod, room: !!modCh, msgId: !!msgId, plat: msgPlat })
+    if (modCh && caps.person) {
       if (amMod) {
         const mod = []
-        if (msgId)
+        if (caps.del)
           mod.push({
             act: 'delete_message',
             label: t('mc_input_delete_msg'),
@@ -2763,14 +2759,14 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
               _ctxMod('unban', msgCh, msgPlat, msgLogin, msgId, 0, t('mc_mod_label_unbanned'), tabRowYtFeed(msg)),
           },
         )
-        if (!isKick && !isYt)
+        if (caps.twitchOnly)
           mod.push({
             act: 'blocked_terms',
             label: t('mc_settings_mod_btn_blocked_terms'),
             fn: () => openBlockedTerms(modCh),
           })
-        if (!isYt) mod.push(modToolsItem(isKick, modCh))
-        if (!isKick && !isYt && msgLogin)
+        if (caps.tools) mod.push(modToolsItem(isKick, modCh))
+        if (caps.twitchOnly && msgLogin)
           mod.push({ act: 'warn', label: t('mc_input_warn'), fn: () => msWarnPrompt(modCh, msgLogin) })
         modLead.push(...mod)
       } else {
@@ -2785,7 +2781,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // there. Only on a row of the channel tab on screen (the pin lives on its room).
   if (msg?.dataset?.msgId && !replay && typeof pinRoomOfRow === 'function') {
     const pr = pinRoomOfRow(msg)
-    if (pr && pinCanAct(pr.platform, pr.channel)) {
+    if (pr && caps.pin && pinCanAct(pr.platform, pr.channel)) {
       const isPin = pinState.pins.get(pr.room)?.message_id === msg.dataset.msgId
       modLead.push({
         act: isPin ? 'unpin' : 'pin',
@@ -2798,16 +2794,15 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // feature must not keep a menu entry that turns it straight back on. That is
   // how `profile-cards: false` still opened a profile card and `whispers:
   // false` still opened a whisper composer. `dm` and `mention` are named by no
-  // switch, so they always show.
-  if (gateAtBoot('whispers') !== false) {
+  // switch: they show for anyone else (a dm too needs a login), never on your own row (menu-caps.js).
+  if (caps.person && gateAtBoot('whispers') !== false) {
     items.push({ act: 'whisper', label: t('mc_input_whisper'), fn: () => _openWhisperFor(username, platform) })
   }
-  items.push(
-    { act: 'dm', label: t('mc_input_dm'), fn: () => _openDmFor(username, platform) },
-    { act: 'mention', label: t('content_card_mention'), fn: () => _mentionInMcInput(username) },
-  )
+  if (caps.dm) items.push({ act: 'dm', label: t('mc_input_dm'), fn: () => _openDmFor(username, platform) })
+  if (caps.person)
+    items.push({ act: 'mention', label: t('content_card_mention'), fn: () => _mentionInMcInput(username) })
   if (gateAtBoot('profile-cards') !== false) {
-    items.push({ act: 'profile', label: t('content_card_view_profile'), fn: () => openProfileCard(username, platform) })
+    items.push({ act: 'card', label: t('content_card_view_profile'), fn: () => openProfileCard(username, platform) })
   }
   items.push({
     act: 'note',
@@ -2854,7 +2849,7 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
   // Twitch-native actions we don't reimplement (report, gift sub) — the
   // official viewer-card popout carries both. Twitch rows with a known
   // channel only; window.open keeps twitch's own auth/session context.
-  if ((platform || 'twitch') === 'twitch') {
+  if (caps.person && (platform || 'twitch') === 'twitch') {
     const vcChannel = msg?.dataset?.msgChannel || (typeof getLiveChannel === 'function' ? getLiveChannel() : null)
     if (vcChannel) {
       items.push({
@@ -2924,11 +2919,17 @@ function openUserCtxMenu(x, y, username, platform, ctx = {}) {
       },
     })
   }
-  if (modLead.length) items.unshift(...modLead, 'sep')
-  if (leadItems?.length) items.unshift(...leadItems)
   const jumpItem = mentionJumpItem(msg) // a mentions row: go to where it was said
-  if (jumpItem) items.unshift(jumpItem, 'sep')
-  showHsCtxMenu(x, y, username, items, { keyboard })
+  if (feedMsg) {
+    // a feed post's rows keep the feed's own list (menu-order.js is the chat row's)
+    if (modLead.length) items.unshift(...modLead, 'sep')
+    if (leadItems?.length) items.unshift(...leadItems)
+    if (jumpItem) items.unshift(jumpItem, 'sep')
+    showHsCtxMenu(x, y, username, items, { keyboard })
+  } else {
+    const lead = jumpItem ? [jumpItem, ...(leadItems || [])] : leadItems || []
+    showHsCtxMenu(x, y, username, hsMenuOrder([...lead, ...modLead, ...items]), { keyboard })
+  }
   // Async warm-up: cache miss or stale → fetch fresh and patch the menu's
   // follow/block labels in place. Survives the typical case where the user's
   // first interaction with a sender is a right-click (no hover-warmed cache).

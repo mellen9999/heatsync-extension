@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'input.js'), 'utf8')
+const multichat = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
+const CAPS = `${multichat('menu-caps.js')}\n${multichat('menu-order.js')}`
 const SLICE = SRC.slice(SRC.indexOf('function openUserCtxMenu('), SRC.indexOf('// Expand a username/platform pair'))
 
 function labelsFor({ mod }) {
@@ -28,7 +30,7 @@ function labelsFor({ mod }) {
     gateAtBoot: () => true,
     resolveIdentity: undefined,
     pinRoomOfRow: () => null,
-    modToolsItem: () => ({ label: 'mod tools' }),
+    modToolsItem: () => ({ act: 'mod_tools', label: 'mod tools' }),
   }
   const scope = new Proxy(over, {
     has: (_, k) => typeof k === 'string' && k !== 'items' && k !== 'msg',
@@ -37,7 +39,7 @@ function labelsFor({ mod }) {
   const row = {
     dataset: { msgId: 'm1', msgChannel: 'chan', msgPlatform: 'twitch', msgLogin: 'viewer', msgUser: 'viewer' },
   }
-  const run = new Function('scope', `with (scope) { ${SLICE}; return openUserCtxMenu }`)(scope)
+  const run = new Function('scope', `with (scope) { ${CAPS}; ${SLICE}; return openUserCtxMenu }`)(scope)
   run(0, 0, 'viewer', 'twitch', { msg: row })
   return shown.map((i) => (i === 'sep' ? '-' : i.label))
 }
@@ -50,14 +52,14 @@ test('as a mod: delete, timeout, ban lead the menu', () => {
   expect(l.filter((x) => x === 'mc_input_delete_msg').length).toBe(1)
 })
 
-test('not a mod: the menu starts with follow, no mod rows', () => {
+test('not a mod: the menu starts with the talk rows, no mod rows', () => {
   const l = labelsFor({ mod: false })
-  expect(l[0]).toBe('content_card_follow')
+  expect(l[0]).toBe('content_card_mention')
   expect(l).not.toContain('mc_input_delete_msg')
   expect(l).not.toContain('content_card_ban')
 })
 
-test('a separator sits between the mod block and the person rows', () => {
+test('a separator sits between the mod block and the talk rows', () => {
   const l = labelsFor({ mod: true })
-  expect(l[l.indexOf('content_card_follow') - 1]).toBe('-')
+  expect(l[l.indexOf('content_card_mention') - 1]).toBe('-')
 })

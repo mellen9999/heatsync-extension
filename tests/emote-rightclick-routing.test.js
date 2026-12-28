@@ -1,13 +1,10 @@
 /**
- * Emote right-click routing — plain right-click acts on what the emote is to
- * you: blocked → unblock, in your inventory → remove from the inventory,
- * anything else → block. The shift menu keeps all three (block included, for an
- * inventory emote you want to hide but keep).
+ * Emote right-click routing — a right-click on an emote opens its menu and acts on nothing (mellen 2026-12-28:
+ * "right click menu on all, forget insta block"). The menu holds what the plain click used to do: blocked →
+ * unblock, in your inventory → block + remove from set, anything else → block.
  *
- * History: 2026-08-03 plain right-click became always-block (removal was a
- * silent server-side mutation). 2026-10-18 it was reversed for owned emotes:
- * an emote that says "inventory" must remove itself from the inventory, not
- * block. The handler is a document-level capture listener wired into the
+ * History: 2026-08-03 plain right-click became always-block; 2026-10-18 it removed an owned emote; 2026-12-28 it
+ * opens the menu (the shift menu is the menu now). The handler is a document-level capture listener wired into the
  * bundle — pinned at source level like the other reader-loop wiring tests.
  */
 
@@ -29,7 +26,7 @@ const menuStart = INPUT_SRC.indexOf('function openEmoteCtxMenu(')
 const menuEnd = INPUT_SRC.indexOf('function openEmojiCtxMenu(', menuStart)
 const MENU = INPUT_SRC.slice(menuStart, menuEnd)
 
-describe('plain right-click: unblock / remove from inventory / block', () => {
+describe('right-click: the menu, never an act', () => {
   test('carve markers found', () => {
     expect(handlerStart).toBeGreaterThan(-1)
     expect(handlerEnd).toBeGreaterThan(handlerStart)
@@ -37,27 +34,20 @@ describe('plain right-click: unblock / remove from inventory / block', () => {
     expect(menuEnd).toBeGreaterThan(menuStart)
   })
 
-  test('blocked → unblock, inventory → remove, everything else → block', () => {
-    expect(HANDLER).toContain("if (state === 'blocked')")
-    expect(HANDLER).toContain('unblockEmote(emoteName, {')
-    expect(HANDLER).toContain("state === 'owned' && inventoryEmotes.has(emoteName)")
-    expect(HANDLER).toContain('removeEmoteFromInventory(emoteName, e.target)')
-    expect(HANDLER).toContain('blockEmote(emoteName, emoteUrl, source, {')
+  test('the handler opens the menu for every emote and calls no block, unblock or remove itself', () => {
+    expect(HANDLER).toContain('openEmoteCtxMenu(e.clientX, e.clientY')
+    expect(HANDLER).not.toContain('unblockEmote(')
+    expect(HANDLER).not.toContain('removeEmoteFromInventory(')
+    expect(HANDLER).not.toContain('blockEmote(')
   })
 
-  test('the inventory branch comes before the block fallback', () => {
-    expect(HANDLER.indexOf('removeEmoteFromInventory')).toBeLessThan(HANDLER.indexOf('blockEmote(emoteName, emoteUrl'))
-  })
-
-  test('load-bearing guards survived: stack expand, emoji menu, race guard, shift menu', () => {
+  test('load-bearing guards survived: stack expand, emoji menu', () => {
     expect(HANDLER).toContain('.hs-mc-emote-stack:not(.expanded)')
     expect(HANDLER).toContain('openEmojiCtxMenu')
-    expect(HANDLER).toContain('pendingEmoteOps.has(emoteName)')
-    expect(HANDLER).toContain('openEmoteCtxMenu(e.clientX, e.clientY')
   })
 })
 
-describe('shift menu owns removal + block parity', () => {
+describe('the menu owns removal + block', () => {
   test('remove from set gated to genuine inventory emotes', () => {
     expect(MENU).toContain("state === 'owned' && inventoryEmotes.has(emoteName)")
     expect(MENU).toContain("label: t('mc_input_remove_from_set')")

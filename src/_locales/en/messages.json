@@ -253,7 +253,7 @@
     "message": "loading…"
   },
   "content_card_view_profile": {
-    "message": "view profile"
+    "message": "user card"
   },
   "content_card_follow": {
     "message": "follow"
@@ -3812,7 +3812,7 @@
     "message": "copy thread"
   },
   "mc_input_delete_msg": {
-    "message": "delete msg"
+    "message": "delete message"
   },
   "mc_input_timeout": {
     "message": "timeout"
@@ -3830,7 +3830,7 @@
     "message": "reply"
   },
   "mc_input_op_to_feed": {
-    "message": "op to feed"
+    "message": "quote to feed"
   },
   "mc_input_whisper": {
     "message": "whisper"
@@ -6158,7 +6158,7 @@
     }
   },
   "cs_copy_username": {
-    "message": "copy username"
+    "message": "copy name"
   },
   "cs_copy_message": {
     "message": "copy message"

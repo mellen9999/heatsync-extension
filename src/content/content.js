@@ -5088,8 +5088,8 @@
       )
 
       // Right-click on stack — capture phase so we beat Twitch React + bubble
-      // handlers. Instant block/unblock toggle on the wrapper under the cursor;
-      // stack auto-expands (lockStack) so siblings stay visible during the op.
+      // handlers. Opens the emote's menu on the wrapper under the cursor; the stack
+      // auto-expands (lockStack) so siblings stay visible while it is open.
       document.addEventListener(
         'contextmenu',
         (e) => {
@@ -5103,43 +5103,7 @@
           }
           const wrapper = e.target.closest('.heatsync-emote-wrapper')
           if (!wrapper) return
-          const hash = wrapper.dataset.emoteHash
-          const emoteName = wrapper.dataset.emoteName
-          if (!hash) return
-
-          const isBlocked = blockedEmotes.has(hash)
-          const isGlobalEmote = wrapper.classList.contains('emote-overlay-global') || globalNameSet.has(emoteName)
-          const inInv = inventoryHashSet.has(hash)
-          if (isBlocked) {
-            const restoredState = isGlobalEmote ? 'global' : 'neutral'
-            blockedEmotes.delete(hash)
-            markBlockToggle(hash, 'unblocked')
-            updateEmoteState(hash, emoteName, restoredState)
-            safeSendMessage({ type: 'unblock_emote', hash }).then((result) => {
-              if (!result?.success) {
-                blockedEmotes.add(hash)
-                markBlockToggle(hash, 'blocked')
-                updateEmoteState(hash, emoteName, 'blocked')
-              }
-              sayEmote('unblock', result, emoteName)
-              stack.classList.add('expanded')
-            })
-          } else if (removeOwnedEmote(wrapper, hash, emoteName)) {
-            stack.classList.add('expanded')
-          } else {
-            blockedEmotes.add(hash)
-            markBlockToggle(hash, 'blocked')
-            updateEmoteState(hash, emoteName, 'blocked')
-            safeSendMessage({ type: 'block_emote', hash }).then((result) => {
-              if (!result?.success) {
-                blockedEmotes.delete(hash)
-                markBlockToggle(hash, 'unblocked')
-                updateEmoteState(hash, emoteName, inInv ? 'added' : isGlobalEmote ? 'global' : 'neutral')
-              }
-              sayEmote('block', result, emoteName)
-              stack.classList.add('expanded')
-            })
-          }
+          openPageEmoteMenu(e, wrapper, () => stack.classList.add('expanded'))
         },
         { capture: true, signal },
       )
@@ -6495,11 +6459,12 @@
 
     // Right-click on native Twitch/Kick emotes (sub/follower/bits, Kick channel
     // emotes) — these never get wrapped, so no hash exists for server-side block.
-    // Instant local-block-by-name toggle (persisted to chrome.storage.local).
+    // Opens the emote's menu; its block row is the local block-by-name toggle
+    // (persisted to chrome.storage.local).
     cleanup.addEventListener(
       document,
       'contextmenu',
-      async (e) => {
+      (e) => {
         const img = e.target.closest('img')
         if (!img) return
         if (img.closest('.heatsync-emote-wrapper')) return
@@ -6514,15 +6479,20 @@
         e.stopPropagation()
 
         const blocking = !localBlockedEmoteNames.has(name)
-        try {
-          const { local_blocked_emote_names: stored } = await browser.storage.local.get('local_blocked_emote_names')
-          const next = blockedNamesWith(stored, name, blocking)
-          applyBlockedEmoteNames(next)
-          await browser.storage.local.set({ local_blocked_emote_names: next })
-        } catch {
-          // storage is gone (the add-on reloaded under this page): the toggle still shows here
-          applyBlockedEmoteNames(blockedNamesWith([...localBlockedEmoteNames], name, blocking))
-        }
+        hsPageMenu(
+          e.clientX,
+          e.clientY,
+          `:${name}:`,
+          [
+            {
+              act: blocking ? 'block_emote' : 'unblock',
+              label: blocking ? t('content_card_block') : t('mc_input_unblock'),
+              fn: () => setNativeEmoteBlocked(name, blocking),
+            },
+            copyEmoteNameRow(name),
+          ],
+          signal,
+        )
       },
       { capture: true },
       // Capture on purpose — preempts the page's own context menu.
@@ -6532,92 +6502,137 @@
     cleanup.addEventListener(
       document,
       'contextmenu',
-      async (e) => {
+      (e) => {
         const wrapper = e.target.closest('.heatsync-emote-wrapper')
         if (!wrapper) return
         // Stacks are handled by the capture-phase contextmenu handler in
-        // setupUsernameColoringObserver — bail so we don't double-toggle.
+        // setupUsernameColoringObserver — bail so we don't double-open.
         if (wrapper.closest('.heatsync-emote-stack')) return
 
         e.preventDefault()
         e.stopPropagation()
-
-        const hash = wrapper.dataset.emoteHash
-        const emoteName = wrapper.dataset.emoteName
-        const operationKey = `rightclick:${hash}`
-
-        // Prevent double-clicks while operation in progress
-        if (pendingOperations.has(operationKey)) {
-          return
-        }
-
-        const isBlocked = blockedEmotes.has(hash)
-        // Check if this is a global emote - globals can only be blocked, not added/removed from your set
-        const isGlobalEmote = wrapper.classList.contains('emote-overlay-global') || globalNameSet.has(emoteName)
-
-        if (isBlocked) {
-          // BLOCKED → restored state — optimistic so the UI doesn't lag the server roundtrip
-          pendingOperations.add(operationKey)
-          const restoredState = inventoryHashSet.has(hash) ? 'added' : isGlobalEmote ? 'global' : 'neutral'
-          blockedEmotes.delete(hash)
-          markBlockToggle(hash, 'unblocked')
-          updateEmoteState(hash, emoteName, restoredState)
-          try {
-            const result = await safeSendMessage({ type: 'unblock_emote', hash })
-            if (!result?.success) {
-              // Rollback
-              blockedEmotes.add(hash)
-              markBlockToggle(hash, 'blocked')
-              updateEmoteState(hash, emoteName, 'blocked')
-            }
-            sayEmote('unblock', result, emoteName)
-          } catch (_) {
-            if (!extensionContextValid) return
-            blockedEmotes.add(hash)
-            markBlockToggle(hash, 'blocked')
-            updateEmoteState(hash, emoteName, 'blocked')
-            sayEmote('unblock', null, emoteName)
-          } finally {
-            pendingOperations.delete(operationKey)
-          }
-        } else {
-          // blocked → unblock · in your set → remove (the channel/global twin takes
-          // over) · else → block. Same rule as the web.
-          if (removeOwnedEmote(wrapper, hash, emoteName)) return
-
-          // NEUTRAL/LAST-TIER → BLOCKED
-          pendingOperations.add(operationKey)
-
-          // Optimistically block
-          blockedEmotes.add(hash)
-          markBlockToggle(hash, 'blocked')
-          updateEmoteState(hash, emoteName, 'blocked')
-
-          try {
-            const result = await safeSendMessage({ type: 'block_emote', hash })
-            if (!result?.success) {
-              // Rollback on failure
-              blockedEmotes.delete(hash)
-              markBlockToggle(hash, 'unblocked')
-              updateEmoteState(hash, emoteName, 'neutral')
-            }
-            sayEmote('block', result, emoteName)
-          } catch (_) {
-            if (!extensionContextValid) return // Don't rollback/show error if context invalidated
-            // Rollback on error
-            blockedEmotes.delete(hash)
-            markBlockToggle(hash, 'unblocked')
-            updateEmoteState(hash, emoteName, 'neutral')
-            sayEmote('block', null, emoteName)
-          } finally {
-            pendingOperations.delete(operationKey)
-          }
-        }
+        openPageEmoteMenu(e, wrapper)
       },
       { capture: true },
       // Capture on purpose — preempts the page's own context menu.
       'emote-contextmenu',
     )
+  }
+
+  // a native emote's block, by name, kept on this device (the row of its right-click menu)
+  async function setNativeEmoteBlocked(name, blocking) {
+    try {
+      const { local_blocked_emote_names: stored } = await browser.storage.local.get('local_blocked_emote_names')
+      const next = blockedNamesWith(stored, name, blocking)
+      applyBlockedEmoteNames(next)
+      await browser.storage.local.set({ local_blocked_emote_names: next })
+    } catch {
+      // storage is gone (the add-on reloaded under this page): the toggle still shows here
+      applyBlockedEmoteNames(blockedNamesWith([...localBlockedEmoteNames], name, blocking))
+    }
+  }
+
+  function copyEmoteNameRow(name) {
+    return {
+      act: 'copy_name',
+      label: t('mc_input_copy_emote_name'),
+      fn: () => navigator.clipboard?.writeText(`:${name}:`).catch(() => {}),
+    }
+  }
+
+  // The right-click menu of a heatsync emote on the page: a right-click opens it and acts on nothing.
+  // blocked → unblock · in your set → block, remove from set · else → block (same rules as the panel's menu).
+  // `then` runs once a row has been taken (a stack stays open after it).
+  function openPageEmoteMenu(e, wrapper, then = () => {}) {
+    const hash = wrapper.dataset.emoteHash
+    const emoteName = wrapper.dataset.emoteName
+    if (!hash) return
+    const isGlobal = wrapper.classList.contains('emote-overlay-global') || globalNameSet.has(emoteName)
+    const rows = []
+    if (blockedEmotes.has(hash)) {
+      rows.push({
+        act: 'unblock',
+        label: t('mc_input_unblock'),
+        fn: () => unblockPageEmote(wrapper, hash, emoteName, isGlobal, then),
+      })
+    } else {
+      rows.push({
+        act: 'block_emote',
+        label: t('content_card_block'),
+        fn: () => blockPageEmote(wrapper, hash, emoteName, isGlobal, then),
+      })
+      if (inventoryHashSet.has(hash))
+        rows.push({
+          act: 'remove_from_set',
+          label: t('mc_input_remove_from_set'),
+          fn: () => {
+            removeOwnedEmote(wrapper, hash, emoteName)
+            then()
+          },
+        })
+    }
+    rows.push(copyEmoteNameRow(emoteName))
+    hsPageMenu(e.clientX, e.clientY, `:${emoteName}:`, rows, signal)
+  }
+
+  // BLOCKED → restored state — optimistic so the UI doesn't lag the server roundtrip
+  async function unblockPageEmote(wrapper, hash, emoteName, isGlobal, then) {
+    const operationKey = `rightclick:${hash}`
+    if (pendingOperations.has(operationKey)) return
+    pendingOperations.add(operationKey)
+    const restoredState = inventoryHashSet.has(hash) ? 'added' : isGlobal ? 'global' : 'neutral'
+    blockedEmotes.delete(hash)
+    markBlockToggle(hash, 'unblocked')
+    updateEmoteState(hash, emoteName, restoredState)
+    try {
+      const result = await safeSendMessage({ type: 'unblock_emote', hash })
+      if (!result?.success) {
+        // Rollback
+        blockedEmotes.add(hash)
+        markBlockToggle(hash, 'blocked')
+        updateEmoteState(hash, emoteName, 'blocked')
+      }
+      sayEmote('unblock', result, emoteName)
+    } catch (_) {
+      if (!extensionContextValid) return
+      blockedEmotes.add(hash)
+      markBlockToggle(hash, 'blocked')
+      updateEmoteState(hash, emoteName, 'blocked')
+      sayEmote('unblock', null, emoteName)
+    } finally {
+      pendingOperations.delete(operationKey)
+      then()
+    }
+  }
+
+  // anything else → BLOCKED, optimistic, rolled back when the server says no
+  async function blockPageEmote(wrapper, hash, emoteName, isGlobal, then) {
+    const operationKey = `rightclick:${hash}`
+    if (pendingOperations.has(operationKey)) return
+    pendingOperations.add(operationKey)
+    const before = inventoryHashSet.has(hash) ? 'added' : isGlobal ? 'global' : 'neutral'
+    blockedEmotes.add(hash)
+    markBlockToggle(hash, 'blocked')
+    updateEmoteState(hash, emoteName, 'blocked')
+    try {
+      const result = await safeSendMessage({ type: 'block_emote', hash })
+      if (!result?.success) {
+        // Rollback on failure
+        blockedEmotes.delete(hash)
+        markBlockToggle(hash, 'unblocked')
+        updateEmoteState(hash, emoteName, before)
+      }
+      sayEmote('block', result, emoteName)
+    } catch (_) {
+      if (!extensionContextValid) return // Don't rollback/show error if context invalidated
+      blockedEmotes.delete(hash)
+      markBlockToggle(hash, 'unblocked')
+      updateEmoteState(hash, emoteName, before)
+      sayEmote('block', null, emoteName)
+    } finally {
+      pendingOperations.delete(operationKey)
+      then()
+    }
   }
 
   // Right-click on an emote in your own set removes it (web parity); the

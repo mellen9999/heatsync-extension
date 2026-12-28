@@ -789,6 +789,7 @@ const ENTRY_MODULES = {
     'lib/stv-paint-css.js',
     'lib/paint-spec.js',
     'multichat/emote-rungs.js',
+    'content/page-menu.js',
   ],
   'content.js': [
     'lib/stv-badge-url.js',
@@ -804,6 +805,7 @@ const ENTRY_MODULES = {
     'content/site-nodes.js',
     'multichat/x-glyph.js',
     'multichat/emote-rungs.js',
+    'content/page-menu.js',
   ],
   'heatsync-button.js': [
     'multichat/x-glyph.js',
@@ -939,6 +941,8 @@ const MULTICHAT_MODULES = [
   'ping-mute.js',
   'mentions.js',
   'ping-gate.js',
+  'menu-caps.js',
+  'menu-order.js',
   'irc.js',
   'native-tap.js',
   'auth-irc.js',

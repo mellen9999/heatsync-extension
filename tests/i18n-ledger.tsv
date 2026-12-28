@@ -66,7 +66,7 @@ content_card_unban	df085d5f	bbf143b4
 content_card_unfollow	538faa07	7d1c8a03
 content_card_unmod	7acb5f5e	9bf9b8a7
 content_card_unvip	d1ad83e5	7fc1375f
-content_card_view_profile	37fc04cd	7dba7b96
+content_card_view_profile	fb2932a4	7dba7b96
 content_card_vip	781243b0	db2c7977
 content_toast_block_failed	f03de9a8	84e8d61e
 content_toast_blocked	63b3e5b0	52648693
@@ -81,7 +81,7 @@ cs_badge_owner	f5674cd4	3b4467a8
 cs_clear	5c6e1222	7ba4b22d
 cs_color_for	a83ad36c	4a66f880
 cs_copy_message	b1f27f6b	116aaf0c
-cs_copy_username	6c1b1ecc	a86604a3
+cs_copy_username	a8b8d8a7	a86604a3
 cs_file_too_large	aa7774aa	a2e6441c
 cs_login_manage	7f5855e5	acbfe191
 cs_mute_24h	bb04802d	08e21d99
@@ -554,7 +554,7 @@ mc_input_copy_thread	77bb1914	18b526f9
 mc_input_copy_to_input	7c8dedba	49c2d196
 mc_input_delete	67c2444a	6d6f8c19
 mc_input_delete_failed	67717ed5	6899f05e
-mc_input_delete_msg	a50f1d0b	acd3039f
+mc_input_delete_msg	466a36dd	acd3039f
 mc_input_delete_needs_channel_tab	730a4c4b	67e76ef2
 mc_input_delete_needs_platform_channel	e2705480	954a8910
 mc_input_dm	641cdb3a	44571135
@@ -617,7 +617,7 @@ mc_input_nuke_done	72455bc0	a142eb75
 mc_input_nuke_needs_channel_tab	0b20d41d	2c44abde
 mc_input_nuke_needs_platform_channel	8f0e1a1e	a5cc3414
 mc_input_nuke_no_matches	bd56c643	7f62da9e
-mc_input_op_to_feed	546ddbd9	4304496c
+mc_input_op_to_feed	de767888	4304496c
 mc_input_open_on	e7b70d9f	50314b03
 mc_input_ping_off	b761b336	305f5eb7
 mc_input_ping_on	33ace62e	be6cc79e

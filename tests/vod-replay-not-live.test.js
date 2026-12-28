@@ -432,6 +432,8 @@ describe('hover reply and the row menu reach a replay row only for read-only act
       feedBookmarks: new Map(),
       _extractMcChainText: () => null,
       _extractMcMsgText: () => 'hi',
+      hsMenuCaps: new Function(`${fn(read('menu-caps.js'), 'hsMenuCaps')}\nreturn hsMenuCaps`)(),
+      hsMenuOrder: new Function(`${read('menu-order.js')}\nreturn hsMenuOrder`)(),
     }
     const open = run(fn(INPUT, 'openUserCtxMenu'), scopeOf(real), 'openUserCtxMenu')
     open(0, 0, 'alice', 'twitch', { msg: el })

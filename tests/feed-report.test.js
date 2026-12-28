@@ -15,6 +15,7 @@ const read = (f) => readFileSync(join(SRC, f), 'utf8')
 const REPORT = read('feed-report.js')
 const MENU = ['overlay-keys.js', 'ctx-menu.js'].map(read).join('\n')
 const INPUT = read('input.js')
+const CAPS = `${read('menu-caps.js')}\n${read('menu-order.js')}`
 const SLICE = INPUT.slice(
   INPUT.indexOf('function openUserCtxMenu('),
   INPUT.indexOf('// Expand a username/platform pair'),
@@ -244,10 +245,16 @@ describe('who is offered it', () => {
       has: (_, k) => typeof k === 'string' && k !== 'items' && k !== 'msg',
       get: (o, k) => (k in o ? o[k] : k === 'document' ? doc : k in globalThis ? globalThis[k] : () => undefined),
     })
-    new Function('scope', `with (scope) { ${SLICE}; return openUserCtxMenu }`)(scope)(5, 6, 'bob', 'heatsync', {
-      feedDiv: {},
-      feedMsg: m,
-    })
+    new Function('scope', `with (scope) { ${CAPS}; ${SLICE}; return openUserCtxMenu }`)(scope)(
+      5,
+      6,
+      'bob',
+      'heatsync',
+      {
+        feedDiv: {},
+        feedMsg: m,
+      },
+    )
     return shown.filter((i) => i !== 'sep').map((i) => i.label)
   }
 

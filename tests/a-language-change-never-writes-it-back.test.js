@@ -84,7 +84,9 @@ describe('a language change heard from storage', () => {
         ${carve(API, 'let _i18nReloads', 'function bidiDir()')}
         return ({ ${applier} }).locale`,
       )
-      const apply = make(storage, { i18n: { getUILanguage: () => 'en' } }, 'hs_ui_locale', async (loc) => ({ from: loc }))
+      const apply = make(storage, { i18n: { getUILanguage: () => 'en' } }, 'hs_ui_locale', async (loc) => ({
+        from: loc,
+      }))
       tabs.push(apply)
     }
     const picks = 20

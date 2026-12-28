@@ -608,6 +608,7 @@ declare const refreshHsPaintMotion: typeof import('../../src/multichat/paints.js
 declare const regateInPhase: typeof import('../../src/lib/animation-phase.js').regateInPhase
 declare const registerRemoteEmoteRef: typeof import('../../src/lib/emote-refs.js').registerRemoteEmoteRef
 declare const reinjectHsPaintSheet: typeof import('../../src/multichat/paints.js').reinjectHsPaintSheet
+declare const reloadI18n: typeof import('../../src/lib/browser-api.js').reloadI18n
 declare const rememberBlockedEmote: typeof import('../../src/multichat/emotes.js').rememberBlockedEmote
 declare const remountAllHsFillLayers: typeof import('../../src/multichat/paints.js').remountAllHsFillLayers
 declare const removedEmoteFallback: typeof import('../../src/multichat/emotes.js').removedEmoteFallback
@@ -652,7 +653,6 @@ declare const setHsBadgeEntry: typeof import('../../src/multichat/badges.js').se
 declare const setHsColorEntry: typeof import('../../src/multichat/paints.js').setHsColorEntry
 declare const setHsPaintEntry: typeof import('../../src/multichat/paints.js').setHsPaintEntry
 declare const setHsPlusEntry: typeof import('../../src/multichat/paints.js').setHsPlusEntry
-declare const reloadI18n: typeof import('../../src/lib/browser-api.js').reloadI18n
 declare const setLogger: typeof import('../../src/lib/glyph-mask.js').setLogger
 declare const setNameMinRatio: typeof import('../../src/lib/utils.js').setNameMinRatio
 declare const setRegexEngine: typeof import('../../src/multichat/filter-rules.js').setRegexEngine

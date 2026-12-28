@@ -879,7 +879,10 @@ function refreshLiveStatusSoon() {
 // The live-status route takes 20 names per platform a call and drops the rest, so a tab past the
 // 20th read offline. Ask 20 at a time. A platform's list is in the answer only when EVERY call that
 // carried its names came back with one: a failed call is "unknown" (the caller keeps that platform's
-// last dots), never a short list that reads as offline.
+// last dots), never a short list that reads as offline. Inside a good answer the server may also name
+// the channels it could not ask about (`unknown`: twitch, `kickUnknown`: kick, a helix or kick outage in a
+// 200): those come back as `unknownKeys` (liveKey form, only when there are any), no answer either way, so
+// the caller keeps that name's last dot.
 const LIVE_DOT_BATCH = 20
 async function fetchLiveStatusBatched(twitchNames, kickNames) {
   const tw = [...new Set(twitchNames)]
@@ -901,6 +904,11 @@ async function fetchLiveStatusBatched(twitchNames, kickNames) {
   }
   gather('live', 'channels', tw)
   gather('kickLive', 'kickChannels', kk)
+  const un = answers.flatMap((a) => [
+    ...(a?.unknown ?? []).map((c) => liveKey('twitch', c)),
+    ...(a?.kickUnknown ?? []).map((c) => liveKey('kick', c)),
+  ])
+  if (un.length) out.unknownKeys = un
   return out
 }
 
@@ -968,11 +976,13 @@ async function updateLiveStatus() {
     // Kick-only tabs light up from kickLive, not the twitch set.
     // Poll-owned set ONLY. Folding _swLiveSet in here is what made a stale
     // snapshot entry survive every subsequent poll; isChannelLive() reads both.
+    // A name the server could not ask about (data.unknown / data.kickUnknown) is no answer: it keeps its last dot.
     const liveSet = new Set([
       ...(Array.isArray(data?.live) ? data.live.map((c) => liveKey('twitch', c)) : []),
       ...(Array.isArray(data?.kickLive) ? data.kickLive.map((c) => liveKey('kick', c)) : []),
       ...(twitchUnknown ? [...liveChannelSet].filter((k) => k.startsWith('twitch:')) : []),
       ...(kickUnknown ? [...liveChannelSet].filter((k) => k.startsWith('kick:')) : []),
+      ...[...liveChannelSet].filter((k) => data?.unknownKeys?.includes(k)),
     ])
     liveChannelSet = liveSet
     applyLiveDotsFromCache()
@@ -993,11 +1003,6 @@ async function updateLiveStatus() {
       syncLiveTab()
       _dropTabCache('live')
       if (currentTab === 'live') renderMessages('live')
-    }
-
-    // Auto-select if no override and URL channel isn't live but others are
-    if (!liveChannel && urlCh && !liveSetHas(liveSet, urlCh) && liveSet.size > 0) {
-      // Don't auto-override — user can pick via the menu
     }
   } catch (_) {
     // Network error — re-apply last known good snapshot so stale dots

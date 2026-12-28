@@ -17,9 +17,16 @@ const b = MAIN.indexOf('async function updateLiveStatus')
 if (a < 0 || b < a) throw new Error('live poll markers moved')
 
 const batched = (sendMessage) =>
-  new Function('browser', `${MAIN.slice(a, b)}; return fetchLiveStatusBatched`)({ runtime: { sendMessage } })
+  new Function('browser', 'liveKey', `${MAIN.slice(a, b)}; return fetchLiveStatusBatched`)(
+    { runtime: { sendMessage } },
+    (p, n) => `${p}:${String(n).toLowerCase()}`,
+  )
 
 const names = (p, n) => Array.from({ length: n }, (_, i) => `${p}${i}`)
+
+// the live-status route's answer when helix could not be asked: 200, nobody named live, the asked names under
+// `unknown` (server/routes/platform/top-streams.ts getLiveStatusBatch); kick answered
+const RECORDED = JSON.parse(readFileSync(join(import.meta.dir, 'fixtures', 'live-status-2026-12-28.json'), 'utf8'))
 
 describe('fetchLiveStatusBatched', () => {
   test('45 kick + 3 twitch names go out 20 at a time, every name once', async () => {
@@ -66,6 +73,19 @@ describe('fetchLiveStatusBatched', () => {
       throw new Error('worker gone')
     })
     expect(await f(['t1'], ['k1'])).toEqual({})
+  })
+  test('the names the server could not ask about come back flattened, only when there are any', async () => {
+    const f = batched(async (m) => ({ live: [], kickLive: m.kickChannels, unknown: m.channels }))
+    const out = await f(names('t', 25), ['k1'])
+    expect(out.unknownKeys.sort()).toEqual(
+      names('t', 25)
+        .map((n) => `twitch:${n}`)
+        .sort(),
+    )
+    const kk = batched(async () => ({ live: [], kickLive: [], kickUnknown: ['K1'] }))
+    expect((await kk([], ['k1'])).unknownKeys).toEqual(['kick:k1'])
+    const ok = batched(async () => ({ live: ['t1'], kickLive: [] }))
+    expect('unknownKeys' in (await ok(['t1'], ['k1']))).toBe(false)
   })
   test('an answer with the wrong shape (a string, an object) is not a list', async () => {
     const f = batched(async () => ({ live: 'x', kickLive: { a: 1 } }))
@@ -115,6 +135,49 @@ describe('updateLiveStatus keeps what it does not know', () => {
     expect([...answered]).toEqual([])
     const both = await run({}, ['twitch:old', 'kick:kk1'])
     expect([...both].sort()).toEqual(['kick:kk1', 'twitch:old'])
+  })
+  test('run: a name the server could not ask about keeps its dot, the ones it answered move', async () => {
+    // the route answers 200 with nobody live and the asked names under `unknown` when helix could not be asked
+    const down = RECORDED.twitch_down
+    const run = async (answer, before) => {
+      const state = { liveChannelSet: new Set(before), applied: 0 }
+      const fn = new Function(
+        'ctx',
+        `const { config, getCurrentChannel, hostPlatform, _swLiveSet, liveSetHas, liveKey, tabExtraLegs, tabBarElement, fetchLiveStatusBatched, applyLiveDotsFromCache, getLiveChannel, syncLiveTab, _dropTabCache, currentTab, renderMessages } = ctx
+         let liveChannelSet = ctx.state.liveChannelSet, _liveStatusInFlight = false, _lastLiveStatusPoll = 0, liveChannel = null
+         ${upd}
+         return async () => { await updateLiveStatus(); return liveChannelSet }`,
+      )
+      return fn({
+        state,
+        config: {
+          channels: [
+            { id: 'a', twitch: 'x_q', kick: 'ad_x' },
+            { id: 'b', twitch: 'fo_one' },
+          ],
+        },
+        getCurrentChannel: () => '',
+        hostPlatform: 'twitch',
+        _swLiveSet: null,
+        liveSetHas: () => false,
+        liveKey: (p, n) => `${p}:${String(n).toLowerCase()}`,
+        tabExtraLegs: () => [],
+        tabBarElement: { querySelector: () => null },
+        fetchLiveStatusBatched: async () => answer,
+        applyLiveDotsFromCache: () => state.applied++,
+        getLiveChannel: () => '',
+        syncLiveTab() {},
+        _dropTabCache() {},
+        currentTab: 'a',
+        renderMessages() {},
+      })()
+    }
+    // x_q and fo_one were live and kick's ad_x was not: twitch could not be asked, kick answered it is live
+    const out = await run({ ...down, unknownKeys: ['twitch:x_q', 'twitch:fo_one'] }, ['twitch:x_q', 'twitch:fo_one'])
+    expect([...out].sort()).toEqual(['kick:ad_x', 'twitch:fo_one', 'twitch:x_q'])
+    // a name it did answer for still clears, next to one it could not ask about
+    const mixed = await run({ live: [], kickLive: [], unknownKeys: ['twitch:x_q'] }, ['twitch:x_q', 'twitch:fo_one'])
+    expect([...mixed]).toEqual(['twitch:x_q'])
   })
 })
 

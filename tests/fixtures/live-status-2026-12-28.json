@@ -1,0 +1,4 @@
+{"recorded": "GET /api/platform/live-status on 2026-12-28 16:08Z, names made up: primevideo asked on both platforms, named in neither. twitch_down is the route's own answer when helix could not be asked (server/routes/platform/top-streams.ts getLiveStatusBatch): live empty, the asked names under unknown, kick answering",
+ "answer": {"live": ["x_q", "fo_one"], "kickLive": ["ad_x"], "games": {"x_q": "Virtual Casino", "fo_one": "Just Chatting"}, "kickGames": {"ad_x": "Slots & Casino"}},
+ "twitch_down": {"live": [], "kickLive": ["ad_x"], "unknown": ["primevideo", "x_q"], "kickGames": {"ad_x": "Slots & Casino"}}
+}

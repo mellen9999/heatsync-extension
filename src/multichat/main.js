@@ -1307,7 +1307,7 @@ async function init() {
         if (kind === 'update') handle(e)
       },
     })
-    return (msg) => {
+    const wrapped = (msg) => {
       const channel = msg.type === type ? msg.channel?.toLowerCase() : null
       if (channel) {
         if (msg.eventType === 'stream:update') return pairing.update(channel, msg)
@@ -1316,6 +1316,8 @@ async function init() {
       }
       return handle(msg)
     }
+    // the room's handler is also where a poll's rows go in (tab-rows.js), and what it hears moves the poll's book
+    return type === 'stream_event' ? keepPolledStreamEvent(wrapped) : wrapped
   }
 
   // is the tab on screen the one this channel's event belongs on (the live tab for the live channel, else its own tab)
@@ -1323,6 +1325,25 @@ async function init() {
     if (currentTab === 'live') return isLiveChannelMessage({ channel })
     const tabCh = getChannelById(currentTab)
     return !!tabCh && (tabCh.twitch?.toLowerCase() === channel || tabCh.kick?.toLowerCase() === channel)
+  }
+
+  // A went-live / switched-to / went-offline row of a channel open as another tab is for whichever chat you are
+  // reading, as a followed channel's row is (the follow listener below) and as the desktop app and the terminal
+  // draw it: it also lands in the chat on screen, or the news is only there when you look at that channel's tab.
+  const showInReadingChat = (evt) => {
+    const activeTab = currentTab
+    const tabCh = activeTab === 'live' ? null : getChannelById(activeTab)
+    const live = getLiveChannel()
+    const bufs =
+      activeTab === 'live'
+        ? [irc?.channels?.get(live), kickChat?.channels?.get(live)]
+        : [irc?.channels?.get(tabCh?.twitch?.toLowerCase()), kickChat?.channels?.get(tabCh?.kick?.toLowerCase())]
+    for (const buf of bufs) {
+      if (buf && !buf.getAll().some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+        buf.push(evt)
+      }
+    }
+    if (!appendMessage(evt, activeTab)) renderMessages(activeTab)
   }
 
   // Handle stream events (game switch, online/offline) from HeatSync WS
@@ -1375,7 +1396,9 @@ async function init() {
           const _alreadyLive = isChannelLive(channel)
           const _inGrace = Date.now() - mcStartedAt < 90000
           sessionWentLiveSeen.add(channel)
-          if (_alreadyLive || _inGrace) return
+          // a poll-made go-live (msg.polled) is a vetted off->on between two answers: the poll that made it has
+          // just put the channel in the live set, and it only speaks once its first answer has set the book
+          if (!msg.polled && (_alreadyLive || _inGrace)) return
           text = `[${channel}] \u25C6 ${streamEventBody('online', msg)}`
           eventClass = 'event-online'
         } else if (msg.eventType === 'stream:offline') {
@@ -1558,6 +1581,8 @@ async function init() {
         // Render only on tabs whose channel matches this event
         if (streamEventTabIsShown(channel)) {
           if (!appendMessage(evt, currentTab)) renderMessages(currentTab)
+        } else if (eventClass === 'event-online' || eventClass === 'event-update' || eventClass === 'event-offline') {
+          showInReadingChat(evt)
         }
       }),
     )

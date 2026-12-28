@@ -36,6 +36,17 @@ const lastStreamGame = new Map() // 'platform/channel' -> the game last announce
 const LAST_STREAM_GAME_MAX = 500
 
 /**
+ * Learn a channel's game from the live-status poll, never over one a frame already told: a later update whose
+ * server-side previous game is empty is then judged against this one (a switch), not called a first game.
+ */
+function seedStreamGame(platform, channel, game) {
+  const key = `${platform || ''}/${String(channel || '').toLowerCase()}`
+  if (!game || lastStreamGame.has(key)) return
+  lastStreamGame.set(key, game)
+  if (lastStreamGame.size > LAST_STREAM_GAME_MAX) lastStreamGame.delete(lastStreamGame.keys().next().value)
+}
+
+/**
  * Feed one stream event and learn what it did to the game.
  * 'switch': the game moved from a known one (light the tab, say so). 'same': nothing moved (a title edit, a
  * repeat, a replay, a youtube retitle). 'first': a game with no known one before it (a go-live's starting

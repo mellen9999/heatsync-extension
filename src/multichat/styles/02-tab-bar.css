@@ -361,7 +361,7 @@
     .hs-whisper-msg.hs-whisper-in { border-left: 3px solid var(--hs-reply); }
     /* a whisper's words are cyan in the whispers tab too, both ways, like the inline row; a link in them white and underlined */
     .hs-whisper-msg .hs-whisper-words { color: var(--hs-reply); }
-    .hs-whisper-msg .hs-whisper-words a { color: var(--hs-fg); text-decoration: underline; }
+    .hs-whisper-msg .hs-whisper-words a:not(.hs-hashtag) { color: var(--hs-fg); text-decoration: underline; }
     /* the whispers tab's arrow: the solid U+25BA pointer, bold, one line tall (the thin → needed a 24px box to read) */
     .hs-whisper-arrow {
       font-weight: 700;
@@ -539,7 +539,7 @@
     .hs-mc-dm-inline .hs-whisper-dir { color: var(--hs-reply); font-weight: 700; font-size: 1.15em; line-height: 1; }
     .hs-mc-dm-inline.hs-whisper-out .hs-whisper-dir { color: var(--hs-brand); }
     .hs-mc-dm-inline .hs-whisper-text { color: var(--hs-reply); }
-    .hs-mc-dm-inline .hs-whisper-text a { color: var(--hs-fg); text-decoration: underline; }
+    .hs-mc-dm-inline .hs-whisper-text a:not(.hs-hashtag) { color: var(--hs-fg); text-decoration: underline; }
     /* its words are chat words: the chat row's size and the chat-size setting, not the feed post's fixed 13px */
     .hs-mc-feed-inline.hs-mc-dm-inline { font-size: var(--hs-chat-font, 15px); line-height: 20px; }
     /* Slash-command receipt — the command as typed, pending, then a mark.

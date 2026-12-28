@@ -74,7 +74,9 @@ describe('no emote list loaded anywhere', () => {
   })
   test('the link class is the stylesheet one: white and underlined on a whisper row', () => {
     const css = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', '02-tab-bar.css'), 'utf8')
-    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)
+    expect(css).toMatch(
+      /\.hs-mc-dm-inline \.hs-whisper-text a:not\(\.hs-hashtag\) \{ color: var\(--hs-fg\); text-decoration: underline/,
+    )
     expect(A).toContain('class="hs-mc-link hs-link"')
   })
 })

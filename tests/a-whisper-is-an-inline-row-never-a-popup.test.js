@@ -80,7 +80,9 @@ describe('the row', () => {
     expect(css).toMatch(/\.hs-mc-dm-inline\.hs-whisper-out \.hs-whisper-dir \{ color: var\(--hs-brand\); \}/)
     expect(ML('whispers.js')).toContain("const dirColor = m.self ? 'var(--hs-brand)' : 'var(--hs-reply)'")
     expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text \{ color: var\(--hs-reply\)/)
-    expect(css).toMatch(/\.hs-mc-dm-inline \.hs-whisper-text a \{ color: var\(--hs-fg\); text-decoration: underline/)
+    expect(css).toMatch(
+      /\.hs-mc-dm-inline \.hs-whisper-text a:not\(\.hs-hashtag\) \{ color: var\(--hs-fg\); text-decoration: underline/,
+    )
   })
 })
 

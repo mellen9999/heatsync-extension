@@ -27,8 +27,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { errorDetail } from './click-box'
-import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, liveKickCalmer, ok, panel, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
+import { bad, badAs, clearHostDialogOn, info, launch, liveChannels, liveKickCalmer, ok, panel, press, ringSince, ROOT, rowsFlow, scenario, shot, sleep, tabBarHit, waitPanel, watchErrors } from './lib'
 import { TOUR_IDS } from './tour-ids'
 
 const LOCALES_DIR = join(ROOT, 'src', '_locales')
@@ -271,45 +270,6 @@ async function s27(plat: 'twitch' | 'kick') {
   const ch = plat === 'kick' ? (await liveKickCalmer(1))[0] : (await liveChannels(plat, 1))[0]
   info(`${plat} channel: ${ch}`)
   for (const lang of langs) await oneLocale(lang, plat, ch)
-}
-
-/** why a click missed: the driver's call log (its last lines name what took the click) and what sits at the button's middle */
-async function clickMiss(p: any, sel: string, e: unknown) {
-  const at = await p
-    .evaluate((sel: string) => {
-      const el = document.querySelector(sel) as HTMLElement | null
-      if (!el) return 'not on the page'
-      const r = el.getBoundingClientRect()
-      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) as HTMLElement | null
-      const name = (n: HTMLElement | null) => (n ? `${n.tagName.toLowerCase()}${n.id ? `#${n.id}` : ''}.${String(n.className).slice(0, 50)}` : 'nothing')
-      return `box ${[r.left, r.top, r.width, r.height].map(Math.round).join(',')} in a ${innerWidth}x${innerHeight} window, on top there: ${top && el.contains(top) ? 'the button' : name(top)}`
-    }, sel)
-    .catch(() => 'the page did not answer')
-  return `${at}\n${errorDetail(e)}`
-}
-
-/**
- * A real pointer press at the button's middle when the button is on top there; null when it went, else where it
- * was and what covered it. Not locator.click: on a busy kick room the page starves its frames, so playwright's
- * "stable" wait and its after-click wait for kick's own scheduled navigations ran out while the press itself
- * had landed (12-26 lacobraaa: every card moved on, every click "timed out"). The caller judges by what it did.
- */
-async function press(p: any, sel: string): Promise<string | null> {
-  const at = await p
-    .evaluate((sel: string) => {
-      const el = document.querySelector(sel) as HTMLElement | null
-      if (!el) return null
-      const r = el.getBoundingClientRect()
-      const x = r.left + r.width / 2
-      const y = r.top + r.height / 2
-      const top = document.elementFromPoint(x, y)
-      return { x, y, onTop: !!top && el.contains(top) }
-    }, sel)
-    .catch(() => null)
-  if (!at) return 'not on the page'
-  if (!at.onTop) return clickMiss(p, sel, new Error('covered'))
-  await p.mouse.click(at.x, at.y)
-  return null
 }
 
 /** wheel up over the list until the chat pauses (rows stop sliding); true when it did */
@@ -627,7 +587,7 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     await toTail(p)
 
     // the add-channel form
-    const addMiss = await p.click('.hs-mc-tab[data-tab="add"]', { timeout: 8000 }).then(() => null, (e: unknown) => clickMiss(p, '.hs-mc-tab[data-tab="add"]', e))
+    const addMiss = await press(p, '.hs-mc-tab[data-tab="add"]', { timeout: 8000 })
     const added = await p.waitForSelector('.hs-mc-add-pane', { timeout: 6000 }).then(() => true, () => false)
     judge(`${tag}: the + tab opens the add-channel form`, !added && 'no form', addMiss ?? undefined)
     if (added) await look(p, 'add-channel form', '#hs-mc-container')

@@ -17,7 +17,7 @@
  *     untouched; and on the live tab of page 2's second channel the same
  *   - nothing threw on the page, the console, or the add-on's error log
  */
-import { bad, badAs, extStorage, info, launch, liveChannels, liveKickCalmer, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, extStorage, info, launch, liveChannels, liveKickCalmer, liveYtVideo, mustPress, ok, panel, press, ringSince, rowsFlow, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
 
 export const SETTLE_MS = 800
 
@@ -62,15 +62,22 @@ export function inputText(p: any): Promise<string> {
 const chips = (p: any): Promise<string[]> =>
   p.$$eval('#hs-mc-input img', (e: HTMLImageElement[]) => e.map((x) => x.dataset.emoteName || x.alt))
 
+/** the input pressed like a pointer and holding the caret (page.click starves on a busy kick room: lib's press) */
+async function focusInput(p: any) {
+  await mustPress(p, '#hs-mc-input')
+  const held = await p.waitForFunction(() => document.activeElement?.id === 'hs-mc-input', undefined, { timeout: 5000, polling: 100 }).then(() => true, () => false)
+  if (!held) throw new Error(`press: #hs-mc-input took the press but not the caret (focus on ${await p.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || 'nothing').catch(() => '?')})`)
+}
+
 async function type(p: any, text: string) {
-  await p.click('#hs-mc-input', { timeout: 5000 })
+  await focusInput(p)
   await p.keyboard.press('Control+A')
   await p.keyboard.press('Backspace')
   await p.keyboard.type(text, { delay: 30 })
 }
 
 async function clear(p: any) {
-  await p.click('#hs-mc-input', { timeout: 5000 })
+  await focusInput(p)
   await p.keyboard.press('Control+A')
   await p.keyboard.press('Backspace')
   await sleep(200)
@@ -110,12 +117,12 @@ export function emoteOnScreen(p: any): Promise<string | null> {
 }
 
 async function openPicker(p: any) {
-  await p.click('#hs-mc-input', { timeout: 5000 })
-  await p.click('#hs-mc-emote-btn', { timeout: 5000 })
+  await focusInput(p)
+  await mustPress(p, '#hs-mc-emote-btn')
   await p.waitForSelector('#hs-mc-emote-picker.visible', { timeout: 10_000 })
 }
 async function closePicker(p: any) {
-  await p.click('#hs-mc-emote-btn', { timeout: 5000 }).catch(() => {})
+  await press(p, '#hs-mc-emote-btn')
   await sleep(300)
 }
 

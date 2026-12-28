@@ -32,6 +32,7 @@ import {
   launch,
   liveChannels,
   liveKickCalmer,
+  mustPress,
   ok,
   panel,
   ROOT,
@@ -135,8 +136,8 @@ export async function s16Channels() {
         })
       }
       const remove = async (id: string, on = p) => {
-        await on.click(`.hs-mc-tab[data-tab="${id}"]`, { button: 'right', timeout: 5000 })
-        await on.locator('#hs-mc-ctx-menu [role="menuitem"]', { hasText: new RegExp(`^${REMOVE}$`) }).click({ timeout: 5000 })
+        await mustPress(on, `.hs-mc-tab[data-tab="${id}"]`, { button: 'right' })
+        await mustPress(on, '#hs-mc-ctx-menu [role="menuitem"]', { text: REMOVE })
         await sleep(500)
       }
 
@@ -237,8 +238,8 @@ export async function s16Channels() {
           if (swapKick) {
             await step('its kick leg changed in the edit form by pasting a link', async () => {
               const why: string[] = []
-              await p.click(`.hs-mc-tab[data-tab="${oid}"]`, { button: 'right', timeout: 5000 })
-              await p.locator('#hs-mc-ctx-menu [role="menuitem"]', { hasText: new RegExp(`^${EDIT}$`) }).click({ timeout: 5000 })
+              await mustPress(p, `.hs-mc-tab[data-tab="${oid}"]`, { button: 'right' })
+              await mustPress(p, '#hs-mc-ctx-menu [role="menuitem"]', { text: EDIT })
               await p.fill('#hs-mc-messages input.hs-mc-ch-input[aria-label="kick"]', `https://kick.com/${swapKick}`)
               await p.locator('#hs-mc-messages button', { hasText: /^save$/ }).click({ timeout: 5000 })
               await sleep(1500)

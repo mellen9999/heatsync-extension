@@ -550,6 +550,45 @@ export async function waitPanel(p: any, ms = 30_000) {
     .catch(() => false)
 }
 
+/**
+ * A real pointer press at the element's middle once it is on the page with a box and on top there: null when the
+ * press went, else why not (never there, or what covered it). `text` picks the match whose words are exactly that.
+ * Not page.click: a busy kick room starves its frames, so playwright's "stable" wait (two frames, same box) and its
+ * after-click wait on kick's own scheduled navigations run out while the press itself would land (s27 12-26; s16's
+ * remove on a kick page and s18's composer on kick 12-28). The caller judges by what the press did.
+ */
+export async function press(p: any, sel: string, o: { button?: 'left' | 'right'; text?: string; timeout?: number } = {}): Promise<string | null> {
+  const find = ([sel, text]: [string, string | null]) => {
+    const el = ([...document.querySelectorAll(sel)] as HTMLElement[]).find((e) => text === null || (e.textContent || '').trim() === text)
+    if (!el) return null
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const r = el.getBoundingClientRect()
+    if (!r.width || !r.height) return null
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    const top = document.elementFromPoint(x, y) as HTMLElement | null
+    const over = top ? `${top.tagName.toLowerCase()}${top.id ? `#${top.id}` : ''}.${String(top.className).slice(0, 50)}` : 'nothing (off screen)'
+    return { x, y, onTop: !!top && el.contains(top), over }
+  }
+  const arg = [sel, o.text ?? null]
+  // polled on a timer, not on frames: a starved page still runs its tasks
+  const there = await p.waitForFunction(find, arg, { timeout: o.timeout ?? 5000, polling: 200 }).then(
+    () => true,
+    () => false,
+  )
+  const at = there ? await p.evaluate(find, arg).catch(() => null) : null
+  if (!at) return `${sel}${o.text ? ` "${o.text}"` : ''} never on the page with a box`
+  if (!at.onTop) return `${sel} covered by ${at.over}`
+  await p.mouse.click(at.x, at.y, { button: o.button ?? 'left' })
+  return null
+}
+
+/** press, and a miss thrown as the click it stands for */
+export async function mustPress(p: any, sel: string, o: Parameters<typeof press>[2] = {}) {
+  const miss = await press(p, sel, o)
+  if (miss) throw new Error(`press: ${miss}`)
+}
+
 /** Null when a pointer can reach the panel's tab bar; else what sits over it and how the page is laid out.
  *  (Twitch read as "no channel" off a page not drawn yet put the bar under twitch's own top bar, 11-18.) */
 export async function tabBarHit(p: any): Promise<null | Record<string, unknown>> {

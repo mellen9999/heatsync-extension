@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "completamento tab intelligente",
   "mc_settings_smart_completion_desc": "Chatter recenti ed emote di questo canale appaiono per primi nel completamento tab. Più veloce dell'alfabetico quando la chat scorre.",
   "mc_settings_first_chatter": "alone primo messaggio",
-  "mc_settings_first_chatter_desc": "Marker arancione sul bordo del primo messaggio che un utente invia in ogni canale in questa sessione. Rende visibili i nuovi arrivati nelle chat veloci.",
+  "mc_settings_first_chatter_desc": "anello magenta sul primo messaggio in assoluto di qualcuno nel canale",
   "mc_settings_keyword_highlights": "evidenzia parole chiave",
   "mc_settings_keyword_highlights_desc": "I messaggi contenenti una di queste parole prendono una tinta arancione, come una menzione personale. Una per riga, case-insensitive, parole intere.",
   "mc_settings_keyword_highlights_placeholder": "una parola chiave per riga",

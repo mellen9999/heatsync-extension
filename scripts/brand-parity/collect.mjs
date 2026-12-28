@@ -6,7 +6,6 @@ export function collect(sel) {
     const c = el.className
     if (el.dataset.fx) return `fx-${el.dataset.fx}`
     if (/hs-row-mention/.test(c)) return 'mention'
-    if (/hs-row-seen/.test(c) && !/hs-filled/.test(c)) return 'plain+seen'
     if (/user-intro/.test(c)) return 'user-intro'
     if (!/hs-filled/.test(c)) return /zebra/.test(c) ? 'plain-stripe' : 'plain'
     let m = /(?:chat|hs-mc)-notice-([a-z-]+)/.exec(c)

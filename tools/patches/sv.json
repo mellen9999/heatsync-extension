@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "smart tab-komplettering",
   "mc_settings_smart_completion_desc": "Senaste chatters och emotes från denna kanal visas först vid tab-komplettering. Snabbare än alfabetisk när chatten rusar.",
   "mc_settings_first_chatter": "förstameddelande-glow",
-  "mc_settings_first_chatter_desc": "Orange kantmarkör på första meddelandet en användare skickar i varje kanal denna session. Gör nykomlingar synliga i snabb chatt.",
+  "mc_settings_first_chatter_desc": "magenta ring runt någons allra första meddelande i kanalen",
   "mc_settings_keyword_highlights": "nyckelords-highlights",
   "mc_settings_keyword_highlights_desc": "Meddelanden med något av dessa ord får orange ton, som personligt omnämnande. En per rad, skiftlägesokänslig, hela ord.",
   "mc_settings_keyword_highlights_placeholder": "ett nyckelord per rad",

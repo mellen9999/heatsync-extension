@@ -529,7 +529,7 @@
     "message": "brilho da primeira mensagem"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "borda amarela na primeira mensagem por sessão"
+    "message": "anel magenta na primeira mensagem de alguém no canal"
   },
   "mc_settings_auto_claim": {
     "message": "recolher pontos automaticamente"

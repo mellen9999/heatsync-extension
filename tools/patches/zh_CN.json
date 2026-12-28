@@ -16,7 +16,7 @@
   "mc_settings_smart_completion": "智能 Tab 补全",
   "mc_settings_smart_completion_desc": "Tab 补全时，这个频道里最近聊天的人和表情会优先显示。聊天刷屏时比按字母排序更快。",
   "mc_settings_first_chatter": "首条消息高亮",
-  "mc_settings_first_chatter_desc": "本次会话中用户在每个频道发送的第一条消息边缘加橙色标记。让快速聊天中的新来者一眼可见。",
+  "mc_settings_first_chatter_desc": "频道里某人有史以来第一条消息带品红圈",
   "mc_settings_keyword_highlights": "关键词高亮",
   "mc_settings_keyword_highlights_desc": "包含其中任何一个词的消息会变成橙色，像个人提及一样。每行一个，不区分大小写，整词匹配。",
   "mc_settings_keyword_highlights_placeholder": "每行一个关键词",

@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "intelligens tab-kiegészítés",
   "mc_settings_smart_completion_desc": "A legutóbbi chattelők és a csatorna emote-jai elsőként jelennek meg tab-kiegészítésnél. Gyorsabb mint az ABC sorrend amikor a chat áramlik.",
   "mc_settings_first_chatter": "első üzenet ragyogás",
-  "mc_settings_first_chatter_desc": "Narancs szegély-jelzés egy felhasználó első üzenetén minden csatornán ebben a sessionben. Megkönnyíti az újoncok észlelését gyors chatben.",
+  "mc_settings_first_chatter_desc": "magenta gyűrű valaki csatornán írt legelső üzenetén",
   "mc_settings_keyword_highlights": "kulcsszó-kiemelések",
   "mc_settings_keyword_highlights_desc": "Az ezeket a szavakat tartalmazó üzenetek narancsszínűek lesznek, mint egy személyes említés. Soronként egy, kis-nagybetűt nem nézi, teljes szó.",
   "mc_settings_keyword_highlights_placeholder": "egy kulcsszó soronként",

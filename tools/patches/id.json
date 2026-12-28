@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "tab autocomplete pintar",
   "mc_settings_smart_completion_desc": "Penulis chat terbaru dan emote channel ini muncul lebih dulu saat tab autocomplete. Lebih cepat daripada alfabet saat chat berjalan.",
   "mc_settings_first_chatter": "kilau pesan pertama",
-  "mc_settings_first_chatter_desc": "Penanda oranye di tepi pesan pertama yang dikirim user di setiap channel di sesi ini. Memudahkan menyadari pendatang baru di chat cepat.",
+  "mc_settings_first_chatter_desc": "cincin magenta di pesan pertama seseorang di channel",
   "mc_settings_keyword_highlights": "sorot kata kunci",
   "mc_settings_keyword_highlights_desc": "Pesan yang mengandung salah satu kata ini mendapat tone oranye, seperti mention pribadi. Pisahkan baris, tidak peka huruf besar/kecil, kata utuh.",
   "mc_settings_keyword_highlights_placeholder": "satu kata kunci per baris",

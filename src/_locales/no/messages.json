@@ -529,7 +529,7 @@
     "message": "første-melding-glød"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "gul kant på første melding per økt"
+    "message": "magenta ring rundt noens aller første melding i kanalen"
   },
   "mc_settings_auto_claim": {
     "message": "hent kanalpoeng automatisk"

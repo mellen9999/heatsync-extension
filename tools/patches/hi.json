@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "स्मार्ट टैब कम्पलीशन",
   "mc_settings_smart_completion_desc": "टैब कम्पलीशन में इस चैनल के हाल के चैटर और इमोट पहले दिखाई देते हैं। चैट चलते समय वर्णानुक्रम से तेज़।",
   "mc_settings_first_chatter": "पहले संदेश की चमक",
-  "mc_settings_first_chatter_desc": "इस सत्र में हर चैनल में उपयोगकर्ता द्वारा भेजे गए पहले संदेश पर नारंगी किनारा मार्कर। तेज़ चैट में नवागंतुकों को देखना आसान।",
+  "mc_settings_first_chatter_desc": "चैनल में किसी के सबसे पहले मैसेज पर मैजेंटा रिंग",
   "mc_settings_keyword_highlights": "कीवर्ड हाइलाइट",
   "mc_settings_keyword_highlights_desc": "इन शब्दों में से किसी को भी रखने वाले संदेशों को व्यक्तिगत मेन्शन की तरह नारंगी रंग मिलता है। प्रति पंक्ति एक, केस-असंवेदनशील, पूरे शब्द।",
   "mc_settings_keyword_highlights_placeholder": "प्रति पंक्ति एक कीवर्ड",

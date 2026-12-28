@@ -529,7 +529,7 @@
     "message": "сяйво першого повідомлення"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "жовта рамка на першому повідомленні за сесію"
+    "message": "пурпурове кільце біля найпершого повідомлення людини в каналі"
   },
   "mc_settings_auto_claim": {
     "message": "авто-збір channel points"

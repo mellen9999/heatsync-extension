@@ -25,7 +25,7 @@
   "mc_settings_smart_completion": "completar con tab inteligente",
   "mc_settings_smart_completion_desc": "Chatters recientes y emotes de este canal aparecen primero al completar con tab. Más rápido que alfabético cuando el chat va a tope.",
   "mc_settings_first_chatter": "brillo de primera mensaje",
-  "mc_settings_first_chatter_desc": "Marca naranja en el borde del primer mensaje que un usuario envía en cada canal esta sesión. Facilita ver recién llegados en chats rápidos.",
+  "mc_settings_first_chatter_desc": "aro magenta en el primer mensaje de alguien en el canal",
   "mc_settings_keyword_highlights": "resaltar por palabra clave",
   "mc_settings_keyword_highlights_desc": "Los mensajes con cualquiera de estas palabras se tiñen de naranja, como una mención personal. Una por línea, sin distinguir mayúsculas, palabras completas.",
   "mc_settings_keyword_highlights_placeholder": "una palabra clave por línea",

@@ -33,7 +33,7 @@
   "mc_settings_smart_completion": "intelligente Tab-Vervollständigung",
   "mc_settings_smart_completion_desc": "Aktive Chatter und Emotes aus diesem Kanal erscheinen zuerst beim Tab-Vervollständigen. Schneller als alphabetisch, wenn der Chat tobt.",
   "mc_settings_first_chatter": "Erstmaliger-Chatter-Glow",
-  "mc_settings_first_chatter_desc": "Orange Randmarkierung für die erste Nachricht, die ein User in einem Kanal in dieser Session schickt. Macht Neuankömmlinge in schnellen Chats sichtbar.",
+  "mc_settings_first_chatter_desc": "magentafarbener Ring um die allererste Nachricht von jemandem im Kanal",
   "mc_settings_keyword_highlights": "Keyword-Highlights",
   "mc_settings_keyword_highlights_desc": "Nachrichten mit einem dieser Wörter bekommen einen orangen Ton, wie eine persönliche Erwähnung. Pro Zeile ein Wort, Groß-/Kleinschreibung egal, ganzes Wort.",
   "mc_settings_keyword_highlights_placeholder": "ein Keyword pro Zeile",

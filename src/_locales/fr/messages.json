@@ -529,7 +529,7 @@
     "message": "halo premier message"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "contour jaune sur le premier message par session"
+    "message": "anneau magenta sur le tout premier message de quelqu'un dans la chaîne"
   },
   "mc_settings_auto_claim": {
     "message": "réclamer les points automatiquement"

@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "إكمال Tab ذكي",
   "mc_settings_smart_completion_desc": "آخر من تحدّث وإيموتس هذه القناة تظهر أولًا عند الإكمال بـ Tab. أسرع من الترتيب الأبجدي حين تجري الدردشة.",
   "mc_settings_first_chatter": "توهّج أول رسالة",
-  "mc_settings_first_chatter_desc": "علامة برتقالية على حافة أول رسالة يرسلها مستخدم في كل قناة في هذه الجلسة. يجعل القادمين الجدد بارزين في الدردشات السريعة.",
+  "mc_settings_first_chatter_desc": "حلقة ماجنتا حول أول رسالة لشخص في القناة على الإطلاق",
   "mc_settings_keyword_highlights": "تمييز الكلمات المفتاحية",
   "mc_settings_keyword_highlights_desc": "الرسائل التي تحتوي أيًا من هذه الكلمات تأخذ صبغة برتقالية، كإشارة شخصية. كلمة لكل سطر، يتجاهل حالة الأحرف، تطابق كلمة كاملة.",
   "mc_settings_keyword_highlights_placeholder": "كلمة مفتاحية لكل سطر",

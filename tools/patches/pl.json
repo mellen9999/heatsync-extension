@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "inteligentne uzupełnianie tabem",
   "mc_settings_smart_completion_desc": "Ostatni piszący i emotki tego kanału pokazują się pierwsi przy uzupełnianiu tabem. Szybsze niż alfabetyczne gdy czat jedzie.",
   "mc_settings_first_chatter": "poświata pierwszej wiadomości",
-  "mc_settings_first_chatter_desc": "Pomarańczowy znacznik na krawędzi pierwszej wiadomości użytkownika w każdym kanale w tej sesji. Ułatwia zauważenie nowych w szybkim czacie.",
+  "mc_settings_first_chatter_desc": "magentowy pierścień przy pierwszej wiadomości kogoś na kanale w ogóle",
   "mc_settings_keyword_highlights": "podświetlanie słów kluczowych",
   "mc_settings_keyword_highlights_desc": "Wiadomości zawierające którekolwiek z tych słów dostają pomarańczowy odcień, jak osobista wzmianka. Po jednym na linię, ignoruje wielkość liter, całe słowa.",
   "mc_settings_keyword_highlights_placeholder": "jedno słowo na linię",

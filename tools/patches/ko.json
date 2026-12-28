@@ -17,7 +17,7 @@
   "mc_settings_smart_completion": "스마트 Tab 자동완성",
   "mc_settings_smart_completion_desc": "Tab 자동완성 시, 이 채널에서 최근 채팅한 사용자와 이모트가 먼저 표시됩니다. 채팅이 빠를 때 알파벳순보다 빠릅니다.",
   "mc_settings_first_chatter": "첫 메시지 글로우",
-  "mc_settings_first_chatter_desc": "이번 세션에서 각 채널에 사용자가 처음 보낸 메시지에 오렌지색 가장자리 표시. 빠른 채팅에서 새로 온 사람을 쉽게 알아볼 수 있습니다.",
+  "mc_settings_first_chatter_desc": "채널에서 처음 보낸 메시지에 마젠타 링",
   "mc_settings_keyword_highlights": "키워드 강조",
   "mc_settings_keyword_highlights_desc": "여기 지정한 단어를 포함하는 메시지는 오렌지색으로 표시되며 개인 멘션처럼 취급됩니다. 줄바꿈으로 구분, 대소문자 무시, 단어 단위 일치.",
   "mc_settings_keyword_highlights_placeholder": "한 줄에 키워드 하나",

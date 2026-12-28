@@ -822,27 +822,8 @@ function buildMessageDiv(m, tabId) {
   // (data-uid stays twitch-id-space only). Lets a kick-namespaced
   // HS paint resolution find this row in-place (updateHsPaintsInPlace).
   if (m.hsPaintUid) div.dataset.hsPaintUid = m.hsPaintUid
-  // First-time chatter highlight (this session, per channel). A replay row (a vod's own past chat) is
-  // never a first message and never enters the seen set: it would turn the live room's glow off.
-  if (
-    firstChatterGlow &&
-    !m.replay &&
-    m.user &&
-    m.channel &&
-    !isMembership &&
-    !isKicksEvent &&
-    m.type !== 'usernotice' &&
-    m.type !== 'notice'
-  ) {
-    // Mark seen regardless so the user's NEXT message isn't mis-flagged yellow,
-    // but channel-first (purple hs-mc-first-msg) outranks session-first — don't glow yellow over it.
-    const sessionFirst = markChatterSeen(m.channel, m.user)
-    if (sessionFirst && !m.isFirstMsg) {
-      div.classList.add('hs-first-msg', 'hs-row-seen')
-    }
-  }
-  // Twitch first-msg flag — brand new user to the channel (not just this session)
-  if (m.isFirstMsg) {
+  // Twitch first-msg flag — brand new user to the channel (not just this session); the switch turns the row off
+  if (m.isFirstMsg && firstChatterGlow) {
     div.classList.add('hs-mc-first-msg')
   }
   // Returning chatter — chatted before, back after a long absence (twitch tag).
@@ -978,7 +959,7 @@ function buildMessageDiv(m, tabId) {
     hsMarkBigRow(div, true)
   }
   let firstMsgLabel = ''
-  if (m.isFirstMsg) {
+  if (m.isFirstMsg && firstChatterGlow) {
     firstMsgLabel = `<span class="hs-mc-system-text hs-row-label hs-mc-first-label">\u25C7 ${t('mc_main_first_msg')}</span>`
   }
   // USERNOTICE system line (all values go through escapeHtml — same pattern as existing innerHTML above)
@@ -2496,7 +2477,7 @@ function zebraOfInsert(m, prevDiv) {
     prevDiv = prevDiv.previousElementSibling
   }
   if (!zebraEnabled || !prevDiv) return false
-  if (_NO_ZEBRA_TYPES.has(m.type) || m.isFirstMsg) return false
+  if (_NO_ZEBRA_TYPES.has(m.type) || (m.isFirstMsg && firstChatterGlow)) return false
   return !prevDiv.classList.contains('hs-mc-zebra')
 }
 

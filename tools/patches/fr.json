@@ -29,7 +29,7 @@
   "mc_settings_smart_completion": "complétion tab intelligente",
   "mc_settings_smart_completion_desc": "Chatteurs récents et emotes de ce canal apparaissent en premier dans la complétion tab. Plus rapide que l'ordre alphabétique quand le chat défile.",
   "mc_settings_first_chatter": "halo premier message",
-  "mc_settings_first_chatter_desc": "Marqueur orange sur le premier message qu'un user envoie dans chaque canal cette session. Rend les nouveaux arrivants visibles dans les chats rapides.",
+  "mc_settings_first_chatter_desc": "anneau magenta sur le tout premier message de quelqu'un dans la chaîne",
   "mc_settings_keyword_highlights": "surligner par mot-clé",
   "mc_settings_keyword_highlights_desc": "Les messages contenant un de ces mots prennent une teinte orange, comme une mention personnelle. Un par ligne, insensible à la casse, mots entiers.",
   "mc_settings_keyword_highlights_placeholder": "un mot-clé par ligne",

@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "autolengkap tab pintar",
   "mc_settings_smart_completion_desc": "Penyumbang chat terkini dan emote saluran ini muncul dahulu pada autolengkap tab. Lebih pantas daripada abjad apabila chat berjalan.",
   "mc_settings_first_chatter": "cahaya mesej pertama",
-  "mc_settings_first_chatter_desc": "Penanda jingga di tepi mesej pertama yang pengguna hantar di setiap saluran sesi ini. Mudahkan kenal pasti pendatang baru dalam chat pantas.",
+  "mc_settings_first_chatter_desc": "cincin magenta pada mesej pertama seseorang di saluran",
   "mc_settings_keyword_highlights": "serlah kata kunci",
   "mc_settings_keyword_highlights_desc": "Mesej yang mengandungi mana-mana kata ini dapat warna jingga, seperti sebutan peribadi. Satu sebaris, tidak kira huruf besar/kecil, perkataan penuh.",
   "mc_settings_keyword_highlights_placeholder": "satu kata kunci sebaris",

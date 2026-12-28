@@ -529,7 +529,7 @@
     "message": "phát sáng tin đầu"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "viền vàng trên tin nhắn đầu tiên mỗi phiên"
+    "message": "vòng magenta quanh tin nhắn đầu tiên từ trước tới nay của ai đó trong kênh"
   },
   "mc_settings_auto_claim": {
     "message": "tự nhận điểm kênh"

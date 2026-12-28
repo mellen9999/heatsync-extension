@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "smart tab-fullføring",
   "mc_settings_smart_completion_desc": "Nylige chattere og emotes fra denne kanalen vises først ved tab-fullføring. Raskere enn alfabetisk når chatten kjører.",
   "mc_settings_first_chatter": "første-melding-glød",
-  "mc_settings_first_chatter_desc": "Oransje kantmarkør på første melding en bruker sender per kanal denne sesjonen. Gjør nykommere synlige i rask chat.",
+  "mc_settings_first_chatter_desc": "magenta ring rundt noens aller første melding i kanalen",
   "mc_settings_keyword_highlights": "nøkkelords-highlights",
   "mc_settings_keyword_highlights_desc": "Meldinger med noen av disse ordene får en oransje tone, som personlig omtale. Én per linje, ufølsom for store/små bokstaver, hele ord.",
   "mc_settings_keyword_highlights_placeholder": "ett nøkkelord per linje",

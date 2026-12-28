@@ -529,7 +529,7 @@
     "message": "første-besked-glow"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "gul kant på første besked pr. session"
+    "message": "magenta ring om en persons første besked nogensinde i kanalen"
   },
   "mc_settings_auto_claim": {
     "message": "auto-hent kanalpoint"

@@ -529,7 +529,7 @@
     "message": "poświata pierwszej wiadomości"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "żółta ramka na pierwszej wiadomości na sesję"
+    "message": "magentowy pierścień przy pierwszej wiadomości kogoś na kanale w ogóle"
   },
   "mc_settings_auto_claim": {
     "message": "auto-zbieranie punktów kanału"

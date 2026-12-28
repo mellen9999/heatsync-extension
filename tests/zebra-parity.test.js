@@ -20,8 +20,9 @@ const NO_ZEBRA = new Set(['stream-event', 'feed-post', 'inline-dm', 'moment', 'c
 const zebraOfInsert = new Function(
   'zebraEnabled',
   '_NO_ZEBRA_TYPES',
+  'firstChatterGlow',
   `${sliceFn('zebraOfInsert')}; return zebraOfInsert`,
-)(true, NO_ZEBRA)
+)(true, NO_ZEBRA, true)
 const zebraRepaint = new Function('zebraEnabled', `${sliceFn('zebraRepaint')}; return zebraRepaint`)(true)
 const zebraRepaintUp = new Function(
   'zebraEnabled',

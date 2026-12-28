@@ -24,7 +24,7 @@
   "mc_settings_smart_completion": "akıllı Tab tamamlama",
   "mc_settings_smart_completion_desc": "Tab ile tamamlarken bu kanalda son sohbet edenler ve emoteler önce görünür. Sohbet hızlıyken alfabetik sıradan daha hızlı.",
   "mc_settings_first_chatter": "ilk mesaj ışıltısı",
-  "mc_settings_first_chatter_desc": "Bu oturumda her kanalda bir kullanıcının gönderdiği ilk mesajda turuncu kenar işareti. Hızlı sohbetlerde yeni gelenleri öne çıkarır.",
+  "mc_settings_first_chatter_desc": "birinin kanaldaki ilk mesajında macenta halka",
   "mc_settings_keyword_highlights": "anahtar kelime vurgusu",
   "mc_settings_keyword_highlights_desc": "Bu kelimelerden birini içeren mesajlar kişisel bir mention gibi turuncu olur. Satır başına bir kelime, büyük/küçük harf duyarsız, tam eşleşme.",
   "mc_settings_keyword_highlights_placeholder": "satır başına bir anahtar kelime",

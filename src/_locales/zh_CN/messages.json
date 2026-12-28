@@ -529,7 +529,7 @@
     "message": "首条消息高亮"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "每次会话首条消息显示黄色边框"
+    "message": "频道里某人有史以来第一条消息带品红圈"
   },
   "mc_settings_auto_claim": {
     "message": "自动领取频道积分"

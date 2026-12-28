@@ -529,7 +529,7 @@
     "message": "初発言の発光"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "セッション初回メッセージに黄色の縁取り"
+    "message": "チャンネルでその人が初めて送ったメッセージにマゼンタの輪"
   },
   "mc_settings_auto_claim": {
     "message": "チャンネルポイントを自動取得"

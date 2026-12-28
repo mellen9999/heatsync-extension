@@ -530,7 +530,7 @@
     "message": "first-message glow"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "yellow edge on someone's first message this session"
+    "message": "magenta ring on someone's first message ever in the channel"
   },
   "mc_settings_auto_claim": {
     "message": "auto-claim channel points"

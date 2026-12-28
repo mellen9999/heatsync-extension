@@ -529,7 +529,7 @@
     "message": "förstameddelande-glow"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "gul kant på första meddelandet per session"
+    "message": "magenta ring runt någons allra första meddelande i kanalen"
   },
   "mc_settings_auto_claim": {
     "message": "auto-claima channel points"

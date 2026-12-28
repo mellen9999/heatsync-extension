@@ -363,7 +363,7 @@
     }
     /* ANSI 0-15 semantic palette:
        red(9)=ban/blocked/error, green(10)=owned/untimeout/safe,
-       yellow(11)=first-seen/announcement/bits/DM/warn (attention),
+       yellow(11)=announcement/bits/DM/warn (attention),
        magenta(13)=raid/gift/mention/first-msg-ever (special event),
        cyan(14)=stream-hype/milestone (action-needed).
        var(--hs-fg) reserved for brand chrome only (buttons, frames, drag bars). */
@@ -644,7 +644,6 @@
       color: var(--hs-fg) !important;
       -webkit-text-fill-color: var(--hs-fg) !important;
     }
-    /* session-first edge: the shared .hs-row-seen (styles/21-brand-rows.css) */
     /* Mention red wins over a highlight rule when a row is both — "you got
        pinged" is the stronger signal. Higher specificity guarantees the
        override regardless of source order; drops the rule's ring too. */
@@ -677,9 +676,8 @@
        the ring and the words are one signal. Mod notices (ban, timeout,
        delete, mode, role changes) keep the rail: they arrive in bursts during
        a mod wave, and their text already says what happened.
-       The crowd-scale edges above (session-first, returning, raider) stay edges:
-       session-first alone marked ~60% of a big chat's rows, and boxing all of
-       them buried the rows that matter. Declared after them so a ring wins on a
+       The crowd-scale edges above (returning, raider) stay edges: boxing all of
+       them would bury the rows that matter. Declared after them so a ring wins on a
        row that is both.
        One ring per row: later colour wins. Keyword and filter rule outrank the
        events because those rows carry no label — the event's label still says

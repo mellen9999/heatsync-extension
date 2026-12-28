@@ -1,6 +1,6 @@
 // A replay row is not a live message. The vod tab draws twitch's own past chat through the pane's
-// ordinary append/build path, and that path is full of live-only habits: the first-message glow,
-// "seen" tracking, mention styling, highlight rules. A row marked
+// ordinary append/build path, and that path is full of live-only habits: mention styling, highlight
+// rules. A row marked
 // `replay` (vod-replay.js) trips none of them, and a live row is untouched by that.
 //
 // Real code, carved: buildMessageDiv + appendMessage (main-messages.js), isMention (mentions.js),
@@ -56,7 +56,7 @@ const run = (src, scope, ret) => new Function('scope', `with (scope) { ${src}\n 
 
 // ── buildMessageDiv: the row a replay line gets ──────────────────────────────────────────────
 function pane(over = {}) {
-  const calls = { seen: [], lookups: [] }
+  const calls = { lookups: [] }
   const real = {
     document: win.document,
     calls,
@@ -87,10 +87,6 @@ function pane(over = {}) {
     sanitizeColor: (c) => c,
     t: (k) => k,
     isMention: (m) => !!m.mentionsMe,
-    markChatterSeen: (ch, u) => {
-      calls.seen.push([ch, u])
-      return true
-    },
     evaluateFilterRules: (m) => ({ highlight: m.ruleColor || null }),
     ruleScopeOf: () => 'scope',
     ruleFillVar: (c) => c,
@@ -130,16 +126,52 @@ function pane(over = {}) {
 const LINE = { id: 'a1', user: 'alice', login: 'alice', text: 'hi', channel: 'zq7', time: 1000, color: '#ff0000' }
 const REPLAY = { ...LINE, id: 'vod:1:0', replay: true, replayAt: '2:00:14' }
 
-describe('a replay row draws without the live habits', () => {
-  test('the first-message glow and the seen set: a live row is marked, a replay row is not, and is never entered', () => {
-    const p = pane()
-    expect(p.build({ ...LINE }, 'live').classList.contains('hs-first-msg')).toBe(true)
-    expect(p.calls.seen).toEqual([['zq7', 'alice']])
-    p.calls.seen.length = 0
-    const row = p.build({ ...REPLAY }, 'vod')
-    expect(row.classList.contains('hs-first-msg')).toBe(false)
+// the yellow bar on a chatter's first line since the page opened is gone; twitch's own first-message-ever row stays
+describe('first lines', () => {
+  const FILL = new Function(
+    `${read('fill-family.js').match(/^const NAVY_NOTICES =[\s\S]*?\/\n/m)[0]}${read('fill-family.js').match(/^const HIGHLIGHT_KINDS = .*$/m)[0]}\n${fn(read('fill-family.js'), 'rowFill')}\nreturn rowFill`,
+  )()
+  const css = (f) => readFileSync(join(MC, 'styles', f), 'utf8')
+  const marks = (row) => [...row.classList].filter((c) => /seen|first/.test(c))
+
+  test('the first line a chatter sends since the page opened wears no mark', () => {
+    const p = pane({ rowFill: FILL })
+    const row = p.build({ ...LINE }, 'live')
+    expect(marks(row)).toEqual([])
+    expect(FILL(row)).toBe('')
+    // and the same chatter's next line looks the same
+    expect(marks(p.build({ ...LINE, id: 'a2' }, 'live'))).toEqual([])
+  })
+
+  test('twitch first-msg line keeps its purple row and label', () => {
+    const p = pane({ rowFill: FILL })
+    const row = p.build({ ...LINE, isFirstMsg: true }, 'live')
+    expect(row.classList.contains('hs-mc-first-msg')).toBe(true)
     expect(row.classList.contains('hs-row-seen')).toBe(false)
-    expect(p.calls.seen).toEqual([]) // a replayed chatter must not turn the live room's first-timer glow off
+    expect(FILL(row)).toBe('purple')
+    expect(row.innerHTML).toContain('hs-mc-first-label')
+    expect(css('01-brand-tokens.css')).toMatch(/--brand-fill-purple:\s*#800080/)
+  })
+
+  test('the first-message switch off: the same line is a plain row', () => {
+    const row = pane({ rowFill: FILL, firstChatterGlow: false }).build({ ...LINE, isFirstMsg: true }, 'live')
+    expect(marks(row)).toEqual([])
+    expect(FILL(row)).toBe('')
+    expect(row.innerHTML).not.toContain('hs-mc-first-label')
+  })
+
+  test('nothing adds a yellow bar and no seen set is left', () => {
+    expect(stripComments(MSG)).not.toMatch(/hs-row-seen|hs-first-msg|markChatterSeen/)
+    expect(stripComments(read('main-overlay.js'))).not.toMatch(/seenChattersByChannel|markChatterSeen/)
+  })
+})
+
+describe('a replay row draws without the live habits', () => {
+  test('a replay row is never a first message: no purple row, no mark of any kind', () => {
+    const p = pane()
+    const row = p.build({ ...REPLAY }, 'vod')
+    expect(row.classList.contains('hs-mc-first-msg')).toBe(false)
+    expect(row.classList.contains('hs-row-seen')).toBe(false)
   })
 
   test('mention styling: a live row that pings you is marked, a replay row that says the same is not', () => {
@@ -503,7 +535,7 @@ describe('the mod toolbar and the popout', () => {
 
 describe('the vod tab is its own buffer, off every live path', () => {
   const SRC = stripComments(VOD)
-  test('the module never touches a live buffer, the mentions list, the seen state, a counter or a relay', () => {
+  test('the module never touches a live buffer, the mentions list, a counter or a relay', () => {
     for (const name of [
       'irc.channels',
       'kickChat',
@@ -517,7 +549,6 @@ describe('the vod tab is its own buffer, off every live path', () => {
       'bumpTabActivity',
       'updateTabIndicator',
       'bumpStreamStats',
-      'markChatterSeen',
       'chatLogsLive',
       'chat:origin',
       'twitch:chat:relay',

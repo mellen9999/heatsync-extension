@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "älykäs sarkaintäydennys",
   "mc_settings_smart_completion_desc": "Viimeaikaiset chattaajat ja tämän kanavan emotet tulevat ensimmäisinä sarkaintäydennyksessä. Nopeampaa kuin aakkosellinen chat-vauhdissa.",
   "mc_settings_first_chatter": "ensimmäisen viestin hehku",
-  "mc_settings_first_chatter_desc": "Oranssi reunamerkki ensimmäisessä viestissä, jonka käyttäjä lähettää kullekin kanavalle tässä istunnossa. Tekee tulokkaista näkyviä nopeassa chatissä.",
+  "mc_settings_first_chatter_desc": "magenta kehä jonkun ensimmäisen viestin ympärillä kanavalla koskaan",
   "mc_settings_keyword_highlights": "avainsanahighlightit",
   "mc_settings_keyword_highlights_desc": "Viestit, jotka sisältävät jonkin näistä sanoista, saavat oranssin sävyn, kuten henkilökohtaisen maininnan. Yksi per rivi, kirjainkoosta riippumaton, koko sanat.",
   "mc_settings_keyword_highlights_placeholder": "yksi avainsana per rivi",

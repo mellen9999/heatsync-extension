@@ -529,7 +529,7 @@
     "message": "ensimmäisen viestin hehku"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "keltainen reuna ensimmäisessä viestissä per sessio"
+    "message": "magenta kehä jonkun ensimmäisen viestin ympärillä kanavalla koskaan"
   },
   "mc_settings_auto_claim": {
     "message": "automaattinen kanavapisteiden kerääminen"

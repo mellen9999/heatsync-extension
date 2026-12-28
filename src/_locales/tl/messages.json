@@ -529,7 +529,7 @@
     "message": "glow sa unang mensahe"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "dilaw na gilid sa unang mensahe bawat session"
+    "message": "magenta na singsing sa kauna-unahang mensahe ng isang tao sa channel"
   },
   "mc_settings_auto_claim": {
     "message": "auto-claim ng channel points"

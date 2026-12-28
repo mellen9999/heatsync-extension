@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "completare tab inteligentă",
   "mc_settings_smart_completion_desc": "Chatterii recenți și emote-urile acestui canal apar primii la completarea cu tab. Mai rapid decât alfabetic când chat-ul curge.",
   "mc_settings_first_chatter": "strălucire primul mesaj",
-  "mc_settings_first_chatter_desc": "Marcaj portocaliu la marginea primului mesaj pe care îl trimite un utilizator pe fiecare canal în această sesiune. Face nou-veniții vizibili în chat rapid.",
+  "mc_settings_first_chatter_desc": "inel magenta pe primul mesaj al cuiva pe canal vreodată",
   "mc_settings_keyword_highlights": "evidențiere cuvinte cheie",
   "mc_settings_keyword_highlights_desc": "Mesajele care conțin oricare dintre aceste cuvinte primesc o tentă portocalie, ca o mențiune personală. Câte unul pe linie, insensibil la majuscule, cuvinte întregi.",
   "mc_settings_keyword_highlights_placeholder": "un cuvânt cheie pe linie",

@@ -529,7 +529,7 @@
     "message": "első üzenet ragyogás"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "sárga keret az első üzeneten munkamenetenként"
+    "message": "magenta gyűrű valaki csatornán írt legelső üzenetén"
   },
   "mc_settings_auto_claim": {
     "message": "channel pointok auto-begyűjtése"

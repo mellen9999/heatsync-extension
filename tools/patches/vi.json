@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "tab thông minh",
   "mc_settings_smart_completion_desc": "Người chat gần đây và emote của kênh này hiện trước khi gõ tab. Nhanh hơn alphabet khi chat trôi.",
   "mc_settings_first_chatter": "phát sáng tin đầu",
-  "mc_settings_first_chatter_desc": "Đánh dấu cam ở viền của tin nhắn đầu tiên người dùng gửi mỗi kênh trong phiên này. Giúp người mới nổi bật trong chat nhanh.",
+  "mc_settings_first_chatter_desc": "vòng magenta quanh tin nhắn đầu tiên từ trước tới nay của ai đó trong kênh",
   "mc_settings_keyword_highlights": "làm nổi từ khoá",
   "mc_settings_keyword_highlights_desc": "Tin nhắn chứa bất kỳ từ nào trong này sẽ có tông cam, như nhắc cá nhân. Mỗi dòng một từ, không phân biệt hoa thường, khớp cả từ.",
   "mc_settings_keyword_highlights_placeholder": "một từ khoá mỗi dòng",

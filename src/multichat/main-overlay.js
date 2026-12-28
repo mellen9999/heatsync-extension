@@ -941,35 +941,8 @@ function keepComposerOpen(ms) {
 const autoHideEligible = () => autoHideInput && !isYtPopout
 const canAutoHideInput = () => autoHideEligible() && performance.now() >= _keepComposerOpenUntil
 
-// First-time chatter highlight — the first-message fill and label on first message from a user this session (default on)
+// First-message row — twitch's first message ever in the channel wears its purple row and label (default on)
 let firstChatterGlow = true
-// channelLower → Set<usernameLower> seen this session
-const seenChattersByChannel = new Map()
-function markChatterSeen(channel, username) {
-  if (!channel || !username) return false
-  const ch = channel.toLowerCase()
-  const u = username.toLowerCase()
-  let set = seenChattersByChannel.get(ch)
-  if (!set) {
-    set = new Set()
-    seenChattersByChannel.set(ch, set)
-    // Bound the OUTER map too: each unique channel ever visited (config +
-    // every SPA-nav target) otherwise keeps its ~5000-name Set for the whole
-    // session. Evict the oldest channel past a generous cap — mirrors the
-    // LRU on knownColors/knownUserIds/mcUserCosmetics.
-    if (seenChattersByChannel.size > 64) {
-      seenChattersByChannel.delete(seenChattersByChannel.keys().next().value)
-    }
-  }
-  if (set.has(u)) return false
-  set.add(u)
-  // LRU cap to 5000 per channel
-  if (set.size > 5000) {
-    const iter = set.values()
-    for (let i = 0; i < 1000; i++) set.delete(iter.next().value)
-  }
-  return true
-}
 
 // ═══ Inline notification routing ═══
 // Modular registry: each type can be toggled independently

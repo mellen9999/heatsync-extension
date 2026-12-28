@@ -529,7 +529,7 @@
     "message": "첫 메시지 글로우"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "세션 첫 메시지에 노란색 테두리"
+    "message": "채널에서 처음 보낸 메시지에 마젠타 링"
   },
   "mc_settings_auto_claim": {
     "message": "채널 포인트 자동 수령"

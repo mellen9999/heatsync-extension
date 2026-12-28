@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "智慧 Tab 補全",
   "mc_settings_smart_completion_desc": "Tab 補全時,本頻道最近的聊天者與表情會優先顯示。聊天刷屏時比按字母順序更快。",
   "mc_settings_first_chatter": "首訊息發光",
-  "mc_settings_first_chatter_desc": "本工作階段中使用者在每個頻道的首則訊息邊緣加橘色標記。讓快速聊天中的新加入者一目瞭然。",
+  "mc_settings_first_chatter_desc": "頻道裡某人有史以來第一則訊息帶洋紅圈",
   "mc_settings_keyword_highlights": "關鍵字醒目提示",
   "mc_settings_keyword_highlights_desc": "包含其中任一字詞的訊息會變橘色,如同個人提及。每行一個、不分大小寫、整字比對。",
   "mc_settings_keyword_highlights_placeholder": "每行一個關鍵字",

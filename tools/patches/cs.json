@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "chytré doplňování tabem",
   "mc_settings_smart_completion_desc": "Nedávní chatteři a emotky tohoto kanálu se zobrazí první při doplňování tabem. Rychlejší než abecední, když chat jede.",
   "mc_settings_first_chatter": "záře první zprávy",
-  "mc_settings_first_chatter_desc": "Oranžové orámování první zprávy, kterou uživatel pošle v každém kanálu v této session. Usnadňuje všimnout si nováčků v rychlém chatu.",
+  "mc_settings_first_chatter_desc": "purpurový kruh kolem první zprávy někoho v kanálu vůbec",
   "mc_settings_keyword_highlights": "zvýraznění klíčových slov",
   "mc_settings_keyword_highlights_desc": "Zprávy obsahující kterékoli z těchto slov dostanou oranžový odstín, jako osobní zmínka. Jedno na řádek, ignoruje velikost písmen, celá slova.",
   "mc_settings_keyword_highlights_placeholder": "jedno klíčové slovo na řádek",

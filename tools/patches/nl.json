@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "slimme tab-aanvulling",
   "mc_settings_smart_completion_desc": "Recente chatters en emotes uit dit kanaal staan eerst bij tab-aanvulling. Sneller dan alfabetisch als de chat snel gaat.",
   "mc_settings_first_chatter": "eerste-bericht-glow",
-  "mc_settings_first_chatter_desc": "Oranje randmarkering op het eerste bericht dat een gebruiker per kanaal in deze sessie stuurt. Maakt nieuwe gezichten zichtbaar in snelle chat.",
+  "mc_settings_first_chatter_desc": "magenta ring om iemands allereerste bericht in het kanaal",
   "mc_settings_keyword_highlights": "trefwoord-highlights",
   "mc_settings_keyword_highlights_desc": "Berichten met een van deze woorden krijgen een oranje tint, als persoonlijke vermelding. Per regel één, hoofdletterongevoelig, hele woorden.",
   "mc_settings_keyword_highlights_placeholder": "één trefwoord per regel",

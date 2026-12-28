@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "smart tab completion",
   "mc_settings_smart_completion_desc": "Recent chatters at emotes sa channel na ito ay lumalabas muna sa tab-completing. Mas mabilis kaysa sa alphabetical kapag mabilis ang chat.",
   "mc_settings_first_chatter": "first-message glow",
-  "mc_settings_first_chatter_desc": "Orange edge marker sa first message ng user sa bawat channel sa session na ito. Madali makita ang mga bago dating sa mabilis na chat.",
+  "mc_settings_first_chatter_desc": "magenta na singsing sa kauna-unahang mensahe ng isang tao sa channel",
   "mc_settings_keyword_highlights": "keyword highlights",
   "mc_settings_keyword_highlights_desc": "Mga messages na may kahit anong salita rito ay nagiging orange, parang personal mention. Hiwa-hiwalay ng linya, hindi case-sensitive, whole-word matches.",
   "mc_settings_keyword_highlights_placeholder": "isang keyword bawat linya",

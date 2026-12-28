@@ -529,7 +529,7 @@
     "message": "Erstmaliger-Chatter-Glow"
   },
   "mc_settings_first_chatter_desc": {
-    "message": "Gelber Rand auf erster Nachricht pro Session"
+    "message": "magentafarbener Ring um die allererste Nachricht von jemandem im Kanal"
   },
   "mc_settings_auto_claim": {
     "message": "channel points automatisch einlösen"

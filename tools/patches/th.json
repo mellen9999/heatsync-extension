@@ -198,7 +198,7 @@
   "mc_settings_smart_completion": "เติมคำแบบ Tab อัจฉริยะ",
   "mc_settings_smart_completion_desc": "ผู้พูดและอีโมตล่าสุดของช่องนี้ขึ้นก่อนเมื่อกด Tab เร็วกว่าตามตัวอักษรเมื่อแชทไหล",
   "mc_settings_first_chatter": "เรืองแสงข้อความแรก",
-  "mc_settings_first_chatter_desc": "เครื่องหมายส้มที่ขอบของข้อความแรกที่ผู้ใช้ส่งในแต่ละช่องในเซสชันนี้ ทำให้สังเกตคนใหม่ในแชทเร็วได้ง่าย",
+  "mc_settings_first_chatter_desc": "วงแหวนสีม่วงแดงที่ข้อความแรกสุดของใครสักคนในช่อง",
   "mc_settings_keyword_highlights": "ไฮไลต์คำสำคัญ",
   "mc_settings_keyword_highlights_desc": "ข้อความที่มีคำเหล่านี้จะมีโทนส้ม เหมือนการกล่าวถึงส่วนตัว แยกบรรทัด ไม่สนตัวพิมพ์ใหญ่/เล็ก คำเต็ม",
   "mc_settings_keyword_highlights_placeholder": "หนึ่งคำต่อบรรทัด",

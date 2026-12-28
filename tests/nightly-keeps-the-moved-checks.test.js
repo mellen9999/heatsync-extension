@@ -44,6 +44,7 @@ describe('the nightly carries what moved out of ci', () => {
       'render-tab-slow',
       'render-return-tail',
       'render-bare-names',
+      'render-picker-scroll',
       'render-ctx-reload',
       'render-send-matrix',
     ]) {

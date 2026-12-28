@@ -608,6 +608,7 @@ declare const refreshHsPaintMotion: typeof import('../../src/multichat/paints.js
 declare const regateInPhase: typeof import('../../src/lib/animation-phase.js').regateInPhase
 declare const registerRemoteEmoteRef: typeof import('../../src/lib/emote-refs.js').registerRemoteEmoteRef
 declare const reinjectHsPaintSheet: typeof import('../../src/multichat/paints.js').reinjectHsPaintSheet
+declare const releaseFarChunks: typeof import('../../src/multichat/picker-chunks.js').releaseFarChunks
 declare const reloadI18n: typeof import('../../src/lib/browser-api.js').reloadI18n
 declare const rememberBlockedEmote: typeof import('../../src/multichat/emotes.js').rememberBlockedEmote
 declare const remountAllHsFillLayers: typeof import('../../src/multichat/paints.js').remountAllHsFillLayers
@@ -739,6 +740,7 @@ declare const vodSync: typeof import('../../src/multichat/vod-replay.js').vodSyn
 declare const warn: typeof import('../../src/lib/utils.js').warn
 declare const wdSendError: typeof import('../../src/lib/whisper-direct.js').wdSendError
 declare const whyEmote: typeof import('../../src/multichat/emotes.js').whyEmote
+declare const wireChunkRelease: typeof import('../../src/multichat/picker-chunks.js').wireChunkRelease
 declare const withLegacyFallback: typeof import('../../src/lib/paint-authoring.js').withLegacyFallback
 declare const withLegacyGlow: typeof import('../../src/lib/paint-authoring.js').withLegacyGlow
 declare const withLegacyProjections: typeof import('../../src/lib/paint-authoring.js').withLegacyProjections

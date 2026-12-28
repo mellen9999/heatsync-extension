@@ -292,6 +292,7 @@ jobs:
           bun scripts/render-bare-names.ts
           bun scripts/render-name-paint-font.ts
           bun scripts/render-overlay-emote.ts
+          bun scripts/render-picker-scroll.ts
           bun scripts/render-ctx-reload.ts
           bun scripts/render-send-matrix.ts
 

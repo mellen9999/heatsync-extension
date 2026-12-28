@@ -95,11 +95,12 @@ function hsPickerNavTarget(count, cur, key, rectAt) {
  * Chunks fill as they near the viewport, which is too late for a cursor that
  * moves faster than the observer reports (a held arrow key, End). Keep the
  * chunk holding `tile` and the one on either side of it filled; no tile means
- * the last chunk, which is where End is headed.
+ * the last chunk, which is where End is headed, or chunk `from` when one is given
+ * (0: Home, and a first step with no cursor, once the first chunk was given back).
  */
-function hsPickerFillAround(grid, tile) {
+function hsPickerFillAround(grid, tile, from = -1) {
   const chunks = [...grid.querySelectorAll('.hs-mc-picker-chunk')]
-  const at = tile ? chunks.indexOf(tile.closest('.hs-mc-picker-chunk')) : chunks.length - 1
+  const at = from >= 0 ? from : tile ? chunks.indexOf(tile.closest('.hs-mc-picker-chunk')) : chunks.length - 1
   if (at < 0) return
   for (const c of [chunks[at - 1], chunks[at], chunks[at + 1]]) {
     if (c && !c.classList.contains('hs-mc-chunk-ready')) _fillChunk(c)
@@ -171,6 +172,8 @@ function hsPickerKey(e) {
   if (!hsPickerSel && e.key !== 'ArrowDown' && input.value) return
   // End must find its tile before the observer would have filled that far
   if (e.key === 'End') hsPickerFillAround(grid, null)
+  // no cursor, or Home: the step starts at the first tile, which is not there once the first chunk was given back
+  if (!hsPickerSel || e.key === 'Home') hsPickerFillAround(grid, null, 0)
   const tiles = [...grid.querySelectorAll(HS_PICKER_TILE)]
   const cur = hsPickerSel ? tiles.indexOf(hsPickerSel) : -1
   const next = hsPickerNavTarget(tiles.length, cur, e.key, (i) => tiles[i].getBoundingClientRect())

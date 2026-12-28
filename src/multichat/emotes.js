@@ -875,7 +875,6 @@ function _fillChunk(el) {
   el.innerHTML = data.map((tile) => emoteImgHtml(tile, pools)).join('')
   el.style.minHeight = ''
   el.classList.add('hs-mc-chunk-ready')
-  _chunkStore.delete(key)
   return true
 }
 
@@ -1518,6 +1517,7 @@ function showEmotePicker(tab = null) {
   }
 
   attachChunkObserver(picker)
+  wireChunkRelease(picker.querySelector('#hs-mc-emote-grid'), (grid) => _chunkObservers.get(grid))
 
   _pickerBuiltKey = pickerCacheKey()
 

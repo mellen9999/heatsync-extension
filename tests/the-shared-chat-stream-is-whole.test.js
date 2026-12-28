@@ -74,3 +74,12 @@ test('every settled difference says which app, what it does to which row, and wh
   const keys = FX.settled.filter((o) => o.op !== 'insert').map((o) => `${o.app}:${o.at}`)
   expect(new Set(keys).size).toBe(keys.length)
 })
+
+test("the three label lines read as the site's words: first and redeem take a glyph, highlight none", () => {
+  const labels = FX.rows.filter((r) => r.label).map((r) => `${r.flags.join(',')}=${r.label}`)
+  expect(labels).toEqual([
+    'first=◇ first message in this channel',
+    'highlight=highlighted message',
+    'redeem=◆ channel point redeem',
+  ])
+})

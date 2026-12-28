@@ -132,6 +132,9 @@ function readRows() {
       const bits = el.querySelector('.hs-mc-bits-badge')?.getAttribute('title')
       if (bits) flags.push(`bits:${Number.parseInt(bits, 10)}`)
       if (flags.length) row.flags = flags
+      const label = [...el.querySelectorAll('.hs-row-label')].map((l) => (l.textContent || '').trim()).filter(Boolean).join(' + ')
+      // a notice's headline is its own line (already read above); a label is the line over a said message
+      if (label && !system) row.label = label
       const bodyEl = el.querySelector('.hs-mc-text') as HTMLElement | null
       if (bodyEl && !(system && !nameEl)) {
         const toks: string[] = []

@@ -4255,7 +4255,8 @@ function renderBadges(badgesStr, channel, platform) {
       // _patchBadgesInRoot (cosmetics.js) is gated on the same flag, so the
       // late badge-fetch retro-paint can't swap these chips back to images
       // behind the setting's back.
-      const url = textBadgesEnabled ? null : resolveBadgeImageUrl(isKick, channel, name, version)
+      // a url the safe check turns down is no art: the word draws, never a picture with no source
+      const url = safeUrl(textBadgesEnabled ? null : resolveBadgeImageUrl(isKick, channel, name, version))
       if (!url && !isKick && !textBadgesEnabled) noteBadgeMiss(channel, name, version)
       if (url) {
         // Semantic bg so the slot shows the badge color even before/without the
@@ -4268,7 +4269,7 @@ function renderBadges(badgesStr, channel, platform) {
         // retro-paint (_patchBadgesInRoot) swaps the green text fallback for
         // this img, a lazy img wouldn't paint until the next reflow — so the
         // mod/vip/sub badge vanished until a new message or channel switch.
-        return `<img class="hs-mc-badge-img" data-badge="${escapeHtml(name)}/${escapeHtml(version)}" src="${escapeHtml(safeUrl(url) || '')}" alt="${escapeHtml(label)}" title="${escapeHtml(label)}" decoding="async" width="18" height="18"${badgeSrcsetAttr(url)} style="width:18px;height:18px;${bgStyle}">`
+        return `<img class="hs-mc-badge-img" data-badge="${escapeHtml(name)}/${escapeHtml(version)}" src="${escapeHtml(url)}" alt="${escapeHtml(label)}" title="${escapeHtml(label)}" decoding="async" width="18" height="18"${badgeSrcsetAttr(url)} style="width:18px;height:18px;${bgStyle}">`
       }
       // Text chip — the deliberate `textBadges` render, and the fallback when a
       // badge has no image url yet.

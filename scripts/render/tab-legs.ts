@@ -97,6 +97,7 @@ export async function tabLegsCheck() {
             return { left: c.right <= i.left + 1, level: c.top >= i.top - 1 && c.bottom <= i.bottom + 1, h: Math.round(c.height) }
           })(),
           tab: [...document.querySelectorAll('#hs-mc-tabbar [data-tab]')].map((t) => (t.textContent || '').trim()),
+          tabTitle: [...document.querySelectorAll('#hs-mc-tabbar [data-tab]')].map((t) => (t as HTMLElement).title || ''),
           placeholder:
             (document.getElementById('hs-mc-input') as any)?.dataset.placeholder ||
             (document.getElementById('hs-mc-input') as HTMLInputElement)?.placeholder ||
@@ -110,9 +111,11 @@ export async function tabLegsCheck() {
     if (s.chips.some((x) => x.text.includes(A) || x.text.includes(B))) fail(`chips carry no names: ${JSON.stringify(s.chips)}`)
     if (!s.chips[1].title.includes(`twitch:${B}`)) fail(`a chip's title names its channel: ${JSON.stringify(s.chips)}`)
     if (!s.line.left || !s.line.level) fail(`the chips sit left of the box, on its line: ${JSON.stringify(s.line)}`)
-    if (!s.tab.some((t) => /\+1/.test(t))) fail(`the tab title should carry +1: ${JSON.stringify(s.tab)}`)
+    // a tab of several channels reads its first channel's name alone (no +N); its hover lists every channel
+    if (s.tab.some((t) => /\+\d/.test(t))) fail(`the tab reads its name alone, no +N: ${JSON.stringify(s.tab)}`)
+    if (!s.tabTitle.some((t) => t.includes(A) && t.includes(B))) fail(`the tab's hover lists both channels: ${JSON.stringify(s.tabTitle)}`)
     if (s.tag) fail('the [TKY] tag shows beside the chips: one place says where a line goes')
-    ok('the chips show [T1] on, [T2] dim, no names, on the box line; the tab reads +1')
+    ok('the chips show [T1] on, [T2] dim, no names, on the box line; the tab is its name alone and its hover lists both')
 
     // ── 2. rows wear their channel's tile ──────────────────────────────────
     push(`@display-name=bob;color=#00FFFF;user-id=900;id=a-1 :bob!b@b.tmi.twitch.tv PRIVMSG #${A} :hello from main\r\n`)

@@ -22,6 +22,7 @@
  * Signed out, nothing is sent. Every key it touches is put back in a finally.
  */
 import { bad, badAs, extStorage, info, launch, liveChannels, liveYtVideo, ok, ringSince, scenario, shot, sleep, waitPanel, watchErrors } from './lib'
+import { pickEmoteMenuRow } from '../lib/emote-menu'
 import { secondBlockFails } from './native-block'
 
 type Env = Awaited<ReturnType<typeof launch>>
@@ -160,7 +161,8 @@ const nativeCounts = (p: any, plat: Plat): Promise<[string, number][]> =>
 
 const GONE = 'no such emote in a row any more'
 
-/** the real right-click: the handler in content.js listens for contextmenu on the document */
+/** the real right-click: the handler in content.js listens for contextmenu on the document. It opens the emote's menu
+ *  and acts on nothing: the block is its 'block' row, pressed here. */
 async function rightClickEmote(p: any, plat: Plat, name: string): Promise<string> {
   await p.bringToFront()
   for (let i = 0; i < 6; i++) {
@@ -179,15 +181,22 @@ async function rightClickEmote(p: any, plat: Plat, name: string): Promise<string
     if (!found) return GONE
     try {
       await p.locator('[data-e2e-rc]').click({ button: 'right', timeout: 4000 })
-      return 'clicked'
+      return (await blockRow(p)) || 'clicked'
     } catch {
       await sleep(500)
     }
   }
   // rows scroll away under the pointer: the same event the browser raises, aimed at the picture
   await p.evaluate(() => document.querySelector('[data-e2e-rc]')?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })))
-  return 'dispatched'
+  return (await blockRow(p)) || 'dispatched'
 }
+
+/** press the open menu's block row; a menu that never opened is told in the answer, and the check on storage reds */
+const blockRow = (p: any): Promise<string> =>
+  pickEmoteMenuRow(p, 'block').then(
+    () => '',
+    (e: Error) => `no menu: ${String(e.message).slice(0, 120)}`,
+  )
 
 const blockedNow = (p: any, plat: Plat, name: string) =>
   p.evaluate(

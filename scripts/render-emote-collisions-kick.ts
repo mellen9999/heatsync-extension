@@ -16,6 +16,7 @@
 import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
+import { rightClickEmote } from './lib/emote-menu'
 import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
 
@@ -224,7 +225,8 @@ try {
       const row = [...document.querySelectorAll('#chatroom-messages [data-index]')].find((r) => (r.textContent || '').includes(w))
       row?.querySelector('.heatsync-emote-wrapper img')?.setAttribute('data-hs-probe', t)
     }, [word, tag])
-    await p.click(`[data-hs-probe="${tag}"]`, { button: 'right' })
+    // a right-click opens the emote's menu; blocking is its first row
+    await rightClickEmote(p, `[data-hs-probe="${tag}"]`, 'block')
     // optimistic state only: the block call to the (refused) server rolls back after a moment
     await p.waitForTimeout(150)
   }

@@ -30,7 +30,7 @@
  *   h. the picker's recents                 -> the room's Wlol (the picture sent that this room reaches), and no tile
  *      anywhere in this room's picker is the viewer's own Wlol; no tile wears the red cross
  *   m. a line brought back with the up arrow keeps a pick made in another room (ArrowUp), sent from the next tab
- * A right-click on an emote in the box acts on the picture the box shows, as it does on a chat line:
+ * A right-click on an emote in the box opens its menu (the act is a row in it, pressed as a person would) and acts on the picture the box shows, as it does on a chat line:
  *   n. the channel's Wlol typed in the box (a name the viewer also owns) -> that picture is
  *      blocked, the viewer's own Wlol is NOT removed; a second right-click unblocks it
  *   o. blocking the channel's Wlol on a chat line never dashes a box chip of the viewer's own Wlol
@@ -71,6 +71,7 @@
 import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchWithExtension } from './lib/chromium'
+import { rightClickEmote } from './lib/emote-menu'
 import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
 
@@ -1087,11 +1088,12 @@ try {
     await p.bringToFront()
     return names
   }
-  const rightClickChip = () => p.click('#hs-mc-input img.hs-input-emote', { button: 'right' })
+  // a right-click opens the emote's menu; the act is a row in it (block, unblock, remove)
+  const rightClickChip = (row: string) => rightClickEmote(p, '#hs-mc-input img.hs-input-emote', row)
 
   await typeLine('box1 Wlol ')
   await until(p, async () => (await chipSrc()).includes('Wlol_room'), 5000)
-  await rightClickChip()
+  await rightClickChip('block')
   await until(p, async () => !!(await chip())?.blocked, 5000)
   const n1 = await chip()
   check(!!n1?.blocked && n1.pic.includes('Wlol_room'), `n. right-click the channel's Wlol in the box: that picture is blocked (got ${JSON.stringify(n1)})`)
@@ -1100,7 +1102,7 @@ try {
   await p.waitForTimeout(1200) // the block's own storage write re-reads the box
   const n2 = await chip()
   check(!!n2?.blocked && !n2.src.includes('Wlol_inv'), `n. the blocked chip stays a dashed box, never a look-alike of the name (got ${JSON.stringify(n2)})`)
-  await rightClickChip()
+  await rightClickChip('unblock')
   await until(p, async () => (await chip())?.blocked === false, 5000)
   const n3 = await chip()
   check(n3?.blocked === false && n3.src.includes('Wlol_room'), `n. a second right-click unblocks it and the picture is back (got ${JSON.stringify(n3)})`)
@@ -1113,7 +1115,7 @@ try {
       ;(row?.querySelector('.hs-mc-emote-wrapper') as HTMLElement | null)?.setAttribute('data-hs-probe', 'own1')
     })
   await probeOwn1()
-  await p.click('[data-hs-probe="own1"]', { button: 'right' })
+  await rightClickEmote(p, '[data-hs-probe="own1"]', 'block')
   await until(p, async () => (await imgOf('own1')).state === 'blocked', 5000)
   check((await imgOf('own1')).state === 'blocked', "o. the channel's Wlol is blocked on a chat line")
   await p.click('.hs-mc-tab[data-tab="probechan3"]', { timeout: 5000 })
@@ -1138,7 +1140,7 @@ try {
   })
   // p. removing it from the box: gone from their set, nothing else is. no other Wlol is held in this room, so the chip
   // is read again as the word it was typed as: text, which is what the line then ships
-  await rightClickChip()
+  await rightClickChip('remove')
   await until(p, async () => !(await chip()), 5000)
   const p1 = await chip()
   const invP = await inventory()
@@ -1160,7 +1162,7 @@ try {
   await p.click('.hs-mc-tab[data-tab="probechan"]', { timeout: 5000 })
   await until(p, async () => (await imgOf('own1')).state === 'blocked', 5000)
   await probeOwn1()
-  await p.click('[data-hs-probe="own1"]', { button: 'right' })
+  await rightClickEmote(p, '[data-hs-probe="own1"]', 'unblock')
   await until(p, async () => (await imgOf('own1')).state !== 'blocked', 5000)
   const o2 = await imgOf('own1')
   check(o2.state !== 'blocked' && o2.src.includes('Wlol_room'), `o. a right-click on its dashed box unblocks it: the row draws the channel's Wlol again (got ${JSON.stringify(o2)})`)
@@ -1171,7 +1173,7 @@ try {
   await typeLine('box3 Mine ')
   await until(p, async () => (await chipSrc()).includes('Mine_inv'), 5000)
   check((await chipSrc()).includes('Mine_inv'), 'q. setup: an emote only the viewer has is a chip as typed')
-  await rightClickChip()
+  await rightClickChip('remove')
   await until(p, async () => !(await chip()), 5000)
   const q1 = await p.evaluate(() => {
     const el = document.getElementById('hs-mc-input')
@@ -1220,7 +1222,7 @@ try {
     const row = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].find((r) => (r.textContent || '').includes('alpha'))
     ;(row?.querySelector('.hs-mc-emote-wrapper img') as HTMLElement | null)?.setAttribute('data-hs-probe', 'alice')
   })
-  await p.click('[data-hs-probe="alice"]', { button: 'right' })
+  await rightClickEmote(p, '[data-hs-probe="alice"]', 'block')
   await p.waitForTimeout(2500)
   const after = {
     a: await imgOf('alpha'),

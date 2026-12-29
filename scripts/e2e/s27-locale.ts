@@ -431,7 +431,9 @@ async function oneLocale(lang: string, plat: 'twitch' | 'kick', ch: string) {
     ok(`${tag}: panel mounted, chat flows`)
     const place = await p.evaluate(() => document.getElementById('hs-mc-input')?.getAttribute('data-placeholder') || '')
     // signed out the box says to sign in first: whichever line it shows must be this language's own words
-    judge(`${tag}: the composer's placeholder is this language's`, !isLocText(norm(place)) && `"${place}" is not a message of the ${lang} file`)
+    // (signed out it is two messages joined by " · ": log in · type to chat; each part is judged)
+    const placeParts = norm(place).split(' · ')
+    judge(`${tag}: the composer's placeholder is this language's`, !(isLocText(norm(place)) || placeParts.every(isLocText)) && `"${place}" is not a message of the ${lang} file`)
     if (lang === 'ar') {
       const pd = await p.evaluate(() => {
         const c = document.getElementById('hs-mc-container') as HTMLElement

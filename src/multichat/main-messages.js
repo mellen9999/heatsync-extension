@@ -961,6 +961,10 @@ function buildMessageDiv(m, tabId) {
     div._hsAppliedText = processedText
     hsMarkBigRow(div, true)
   }
+  if (filledRow) {
+    processedText = hsCutMentions(processedText)
+    div._hsAppliedText = processedText
+  }
   let firstMsgLabel = ''
   if (m.isFirstMsg && firstChatterGlow) {
     firstMsgLabel = `<span class="hs-mc-system-text hs-row-label hs-mc-first-label">\u25C7 ${t('mc_main_first_msg')}</span>`
@@ -1449,6 +1453,15 @@ function highlightMentionsInHtml(html, platform, room) {
       return `${lead}<a href="https://heatsync.org/user/${encodeURIComponent(lower)}" target="_blank" rel="noopener noreferrer" class="${mentionCls}" data-username="${safeLower}" data-platform="${escapeHtml(platform)}"${uidAttr}${splitAttr} style="${escapeHtml(style)}">${inner}</a>`
     },
   )
+}
+
+// A filled row (the red for-you row, an event, a rule) writes its words white, but a name in them keeps its colour
+// and paint on the black cutout the sender's name sits on (.hs-name-cut), as the terminal draws it: white on the
+// dim fill read as no name at all. Applied to a row's html after the draw, never to the kept html.
+function hsCutMentions(html) {
+  return html.includes('hs-mc-mention')
+    ? html.replace(/<a\s[^>]*\bhs-mc-mention\b[^>]*>.*?<\/a>/gs, '<span class="hs-name-cut">$&</span>')
+    : html
 }
 
 // A line's text html is drawn once and kept (m._renderedHtml): its @mentions keep the colour and paint

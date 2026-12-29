@@ -1716,6 +1716,7 @@ function reprocessEmoteTextInPlace(only) {
     const big = !dm && hsBigRowOk(m, div)
     if (big) html = computeMessageText(m, true)
     if (!dm) hsMarkBigRow(div, big)
+    if (!dm && div.classList.contains('hs-filled')) html = hsCutMentions(html)
     // No-op when the recompute produced identical HTML — innerHTML assignment
     // recreates every <img> even for byte-identical markup, and a recreated
     // emote paints its alt TEXT for a frame before the image decodes (the

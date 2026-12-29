@@ -109,9 +109,11 @@ describe("a whisper's sender wears the colour chat gives them", () => {
   const heard = new Map([['zed', '#ff8800']])
   beforeAll(() => {
     globalThis.knownColors = heard
+    globalThis._nativeTwitchColor = new Set(['zed'])
   })
   afterAll(() => {
     delete globalThis.knownColors
+    delete globalThis._nativeTwitchColor
   })
   const style = (colour) => ns.hsNameParts({ name: 'Zed', login: 'zed', platform: 'twitch', colour }).style
 

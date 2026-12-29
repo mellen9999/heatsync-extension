@@ -19,6 +19,7 @@ const BG = bgSource()
 const queued = []
 const knownUserIds = new Map([['kick:usr9', '10000001']]) // usr9's LINKED twitch id, from chat
 const knownColors = new Map([['usr9', '#112233']]) // a twitch "usr9" colour
+const _nativeTwitchColor = new Set(['usr9']) // heard from twitch itself, not a pick or an unset white
 const platSeenColors = new Map()
 const lookupColors = new Map()
 const G = {
@@ -29,6 +30,7 @@ const G = {
   getHsPickedColor: (uid) => (uid === 'kick_77' ? '#445566' : null),
   knownUserIds,
   knownColors,
+  _nativeTwitchColor,
   platSeenColors,
   _hsUserColorCache: lookupColors,
   userKey: (login, plat) => `${plat}:${login}`,

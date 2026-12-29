@@ -5267,12 +5267,19 @@ const _hsUserColorInflight = new Map()
 // see resolveMentionColor in main-messages.js.
 const _hsUserIdCache = new Map()
 
-// Persist cache across page reloads — colors don't change often. Loads at startup.
+// Persist cache across page reloads — colors don't change often. Loads at startup. The first key held twitch's
+// own hash palette for a name with no colour, which is not the colour any other heatsync chat gives them: it is
+// dropped, and what is kept now is only a colour somebody really set.
+try {
+  Promise.resolve((typeof api !== 'undefined' ? api : chrome).storage.local.remove('hs_user_color_cache')).catch(
+    () => {},
+  )
+} catch {}
 try {
   ;(typeof api !== 'undefined' ? api : chrome).storage.local
-    .get('hs_user_color_cache')
+    .get('hs_user_color_cache2')
     .then((d) => {
-      const obj = d?.hs_user_color_cache
+      const obj = d?.hs_user_color_cache2
       if (obj && typeof obj === 'object') {
         for (const k in obj) _hsUserColorCache.set(k, obj[k])
         while (_hsUserColorCache.size > 5000) _hsUserColorCache.delete(_hsUserColorCache.keys().next().value)
@@ -5289,7 +5296,7 @@ function _hsPersistUserColorCache() {
     const obj = {}
     for (const [k, v] of _hsUserColorCache) if (v) obj[k] = v // skip nulls
     try {
-      ;(typeof api !== 'undefined' ? api : chrome).storage.local.set({ hs_user_color_cache: obj })
+      ;(typeof api !== 'undefined' ? api : chrome).storage.local.set({ hs_user_color_cache2: obj })
     } catch {}
   }, 2000)
 }
@@ -5344,9 +5351,11 @@ function hsPrefetchUserColors(usernames) {
 }
 // Resolve a username's chat color, caching the result. Resolution order:
 //   1. twitch chat color via unauthed GQL, when the profile links a twitch account
-//   2. heatsync custom color (set on heatsync.org)
-//   3. twitch's 15 auto-assigned colors (deterministic hash of username)
-// So every user resolves to SOME color — never flat white — matching twitch.
+//   2. no colour of their own: heatsync's palette colour for the login (hsUsernameColor), the colour the
+//      site, the desktop app and the terminal give them — never cached, never filed as heard
+// A heatsync picked colour is not read here: on a twitch login the twitch colour is the paid perk, so the
+// site's rule (resolveNameColor) never lets a pick stand in for it.
+// So every user resolves to SOME color — never flat white.
 // Deduped via _hsUserColorInflight; persisted via _hsUserColorCache. Shared by
 // input chips (hsFetchUserColorAndApply) and message @mentions/reply links.
 function hsResolveUserColor(lower) {
@@ -5354,7 +5363,7 @@ function hsResolveUserColor(lower) {
   // unknown uid must still hit /api/profile, or the uid (which name paints
   // depend on) is starved forever by the color cache.
   if (_hsUserColorCache.has(lower) && _hsUserIdCache.has(lower)) {
-    return Promise.resolve(_hsUserColorCache.get(lower) || null)
+    return Promise.resolve(_hsUserColorCache.get(lower) || hsUsernameColor(lower))
   }
   let p = _hsUserColorInflight.get(lower)
   if (!p) {
@@ -5370,11 +5379,9 @@ function hsResolveUserColor(lower) {
         const uid = profile?.twitch_user_id || profile?.twitch_id || null
         _hsUserIdCache.set(lower, uid ? String(uid) : null)
         if (_hsUserIdCache.size > 5000) _hsUserIdCache.delete(_hsUserIdCache.keys().next().value)
-        // 1. twitch's own chat color via unauthed GQL (no scope needed) — a
-        //    linked twitch account keeps its twitch color; the heatsync pick
-        //    must not repaint it a beat after the prefetch painted it.
+        // 1. twitch's own chat color via unauthed GQL (no scope needed): the one a linked twitch
+        //    account really picked
         let c = null
-        let native = false
         if (profile?.twitch_username) {
           try {
             const gqlResp = await fetch('https://gql.twitch.tv/gql', {
@@ -5392,45 +5399,19 @@ function hsResolveUserColor(lower) {
             if (gqlResp.ok) {
               const j = await gqlResp.json()
               c = j?.data?.user?.chatColor || null
-              native = !!c
             }
           } catch {}
-        }
-        // 2. heatsync custom color (set on heatsync.org)
-        if (!c) c = profile?.color || profile?.user_color || profile?.userColor || null
-        // 3. fallback: Twitch's 15 auto-assigned colors (hash of username)
-        if (!c) {
-          const palette = [
-            '#FF0000',
-            '#0000FF',
-            '#008000',
-            '#B22222',
-            '#FF7F50',
-            '#9ACD32',
-            '#FF4500',
-            '#2E8B57',
-            '#DAA520',
-            '#D2691E',
-            '#5F9EA0',
-            '#1E90FF',
-            '#FF69B4',
-            '#8A2BE2',
-            '#00FF7F',
-          ]
-          let h = 0
-          for (let i = 0; i < lower.length; i++) h = (h * 31 + lower.charCodeAt(i)) | 0
-          c = palette[Math.abs(h) % palette.length]
         }
         _hsUserColorCache.set(lower, c || null)
         if (_hsUserColorCache.size > 5000) _hsUserColorCache.delete(_hsUserColorCache.keys().next().value)
         _hsPersistUserColorCache()
-        // setKnownColor refuses to overwrite a real twitch color with a pick/hash.
+        // only a colour twitch reports is filed as heard; the palette fallback never is
         if (c) {
           try {
-            setKnownColor(lower, c, undefined, 'twitch', native)
+            setKnownColor(lower, c, undefined, 'twitch', true)
           } catch {}
         }
-        return c
+        return c || hsUsernameColor(lower)
       } catch {
         return null
       }

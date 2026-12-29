@@ -133,8 +133,10 @@ describe('the rows look the colour up by login', () => {
   })
   test('end to end: a display name unlike the login still wears the colour chat heard for the login', () => {
     globalThis.knownColors = new Map([['bobby', '#00ff7f']])
+    globalThis._nativeTwitchColor = new Set(['bobby'])
     const p = hsNameParts({ name: 'Bob The Great', platform: 'twitch', colour: '', login: 'bobby' })
     expect(p.style).toContain('#00ff7f')
+    delete globalThis._nativeTwitchColor
   })
   test('the whispers tab keys its name links on the login too', () => {
     const src = ML('whispers.js')

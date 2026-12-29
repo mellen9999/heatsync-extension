@@ -8,10 +8,10 @@ import { mainSource } from './main-src.js'
 
 const src = (f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8')
 
-test('the profile lookup writes through setKnownColor, flagged native only for a twitch GQL color', () => {
+test('the profile lookup files only a twitch GQL colour as heard, never the palette fallback', () => {
   const body = src('input.js').split('function hsResolveUserColor(lower) {')[1].split('\nfunction ')[0]
-  expect(body).toContain("setKnownColor(lower, c, undefined, 'twitch', native)")
-  expect(body).toContain('native = !!c')
+  expect(body).toContain("setKnownColor(lower, c, undefined, 'twitch', true)")
+  expect(body).toContain('return c || hsUsernameColor(lower)')
 })
 
 test('a resolved mention repaints with the known color first', () => {
@@ -20,10 +20,10 @@ test('a resolved mention repaints with the known color first', () => {
   expect(m).toContain("setKnownColor(lower, knownColors.get(lower) || c || '#fff', resolvedUid, 'twitch', false)")
 })
 
-test('a linked twitch account resolves to its twitch color before the heatsync pick', () => {
+test('a linked twitch account resolves to its twitch color; a heatsync pick never stands in for it', () => {
   const body = src('input.js').split('function hsResolveUserColor(lower) {')[1].split('\nfunction ')[0]
   expect(body.indexOf('gql.twitch.tv')).toBeGreaterThan(-1)
-  expect(body.indexOf('gql.twitch.tv')).toBeLessThan(body.indexOf('profile?.color'))
+  expect(body).not.toContain('profile?.color')
 })
 
 test('setKnownColor: a real twitch color is never overwritten by a non-native one', () => {

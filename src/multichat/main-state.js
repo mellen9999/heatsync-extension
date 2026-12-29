@@ -1756,41 +1756,13 @@ function applyLiveProfileColor(usernames, color) {
 // Your own twitch color, from twitch itself, once per page. History replay and
 // lines sent from this panel carry no color tag, so without this your name
 // stays white until you happen to chat live. Same unauthed GQL lookup the
-// @mention colors use; anything unexpected leaves the name as it was.
-// Twitch's own page already knows how it draws your name — including the
-// default color it gives an account that never picked one, which no API
-// reports. Copy what the native chat actually shows; it wins over everything
-// else we could learn, so the panel and Twitch agree.
-function probeNativeOwnColor(me) {
-  try {
-    const el = document.querySelector(`.chat-line__message .chat-author__display-name[data-a-user="${CSS.escape(me)}"]`)
-    const c = el && getComputedStyle(el).color
-    const m = c && /^rgb\((\d+), (\d+), (\d+)\)$/.exec(c)
-    if (!m) return false
-    const hex = `#${[m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('')}`
-    if (_ownColorFromTwitch === me || _isUnsetWhite(hex)) return _ownColorFromTwitch === me
-    setKnownColor(me, hex, undefined, 'twitch', true)
-    return true
-  } catch {
-    return false
-  }
-}
-
-// A color twitch's lookup reports is one the account really picked (/color,
-// twitch settings): it beats the native page, which until your first message
-// can still draw the random default it gave you before you chose one.
-let _ownColorFromTwitch = ''
-
+// @mention colors use; anything unexpected leaves the name as it was. Only a
+// colour the account really picked counts: the default twitch's own page draws
+// for an account that never picked one is not a colour any other heatsync chat
+// shows, so the page is never read for it.
 async function seedOwnTwitchColor() {
   const me = currentUsername
   if (!me) return
-  // The native chat list renders a beat after we mount: look a few times.
-  let probes = 0
-  const probe = () => {
-    if (_ownColorFromTwitch === me || probeNativeOwnColor(me) || ++probes >= 6) return
-    cleanup.setTimeout(probe, 2500)
-  }
-  cleanup.setTimeout(probe, 1000)
   try {
     const resp = await fetch('https://gql.twitch.tv/gql', {
       method: 'POST',
@@ -1804,7 +1776,6 @@ async function seedOwnTwitchColor() {
     if (resp.ok) {
       const color = (await resp.json())?.data?.user?.chatColor
       if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) {
-        _ownColorFromTwitch = me
         setKnownColor(me, color.toLowerCase(), undefined, 'twitch', true)
         return
       }
@@ -1812,9 +1783,10 @@ async function seedOwnTwitchColor() {
   } catch {}
   if (_nativeTwitchColor.has(me)) return
   // No color picked on twitch: the last one this browser heard you speak with
-  // is the answer on every reload after the first time you chat.
+  // is the answer on every reload after the first time you chat. (The first key also held the
+  // default twitch's page drew for you; it is not read.)
   try {
-    const saved = (await browser.storage.local.get('hs_own_twitch_color')).hs_own_twitch_color
+    const saved = (await browser.storage.local.get('hs_own_twitch_color2')).hs_own_twitch_color2
     if (saved?.user === me && /^#[0-9a-f]{6}$/i.test(saved.color) && !_nativeTwitchColor.has(me)) {
       setKnownColor(me, saved.color, undefined, 'twitch', true)
     }
@@ -1823,7 +1795,7 @@ async function seedOwnTwitchColor() {
 
 function persistOwnColor(user, color) {
   try {
-    browser.storage.local.set({ hs_own_twitch_color: { user, color } }).catch(() => {})
+    browser.storage.local.set({ hs_own_twitch_color2: { user, color } }).catch(() => {})
   } catch {}
 }
 

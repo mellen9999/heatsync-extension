@@ -70,10 +70,17 @@ function hsNameQueue(uid, platform) {
   else queuePaintLookup(uid)
 }
 
-/** A colour already known for a twitch login (chat, or an earlier profile lookup), or ''. */
+/**
+ * A colour already known for a twitch login: the one twitch itself gave them, heard in chat, or an earlier
+ * profile lookup's (input.js). Or ''. knownColors alone is not enough: it also holds an unset white and a
+ * kick or pick colour, none of them a twitch colour.
+ */
 function hsNameHeardColour(login) {
   return (
-    (typeof knownColors !== 'undefined' && knownColors.get(login)) ||
+    (typeof knownColors !== 'undefined' &&
+      typeof _nativeTwitchColor !== 'undefined' &&
+      _nativeTwitchColor.has(login) &&
+      knownColors.get(login)) ||
     (typeof _hsUserColorCache !== 'undefined' && _hsUserColorCache.get(login)) ||
     ''
   )
@@ -101,10 +108,7 @@ function hsNameColour(o) {
   if (o.colour === null) return hsUsernameColor(login || o.name)
   const plat = o.platform || ''
   if (login && (plat === '' || plat === 'twitch')) {
-    // heard in chat, else the persisted profile-lookup colour (input.js)
-    const heard =
-      (typeof knownColors !== 'undefined' && knownColors.get(login)) ||
-      (typeof _hsUserColorCache !== 'undefined' && _hsUserColorCache.get(login))
+    const heard = hsNameHeardColour(login)
     if (heard) return sanitizeColor(heard)
   }
   if (login && plat === 'kick') {
@@ -114,6 +118,7 @@ function hsNameColour(o) {
       _hsKickProfile.get(login)?.colour
     if (heard) return sanitizeColor(heard)
   }
+  // a kick or youtube name's picked heatsync colour; never twitch's, where the native colour is the paid perk
   if (o.uid && !hsNameIsTwitchSpace(o.uid)) {
     const picked = getHsPickedColor(o.uid)
     if (picked) return picked

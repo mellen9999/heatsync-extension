@@ -104,6 +104,12 @@ const NOT_FOR_EXTENSION = new Map([
     'site-settings:patch',
     "the site's own setting names; the ext gets its keys translated through settings-bridge as ui-state:update",
   ],
+  // advisory capability frame: it says the server reads channel:join-many. the ext still sends one channel:join a room
+  // and the unknown-type default of handleWSMessage (05-ws.js) drops the frame with a log line; join-many is an open gap
+  [
+    'server:hello',
+    'advisory capability frame; the ext keeps one channel:join per room, join-many is not in this release',
+  ],
   // protocol plumbing, not features
   ['batch', 'declared in the union but never emitted — no send site exists'],
   ['pong', 'keepalive, consumed by the socket layer'],

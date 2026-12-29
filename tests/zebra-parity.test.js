@@ -21,22 +21,25 @@ const zebraOfInsert = new Function(
   'zebraEnabled',
   '_NO_ZEBRA_TYPES',
   'firstChatterGlow',
-  `${sliceFn('zebraOfInsert')}; return zebraOfInsert`,
+  `${sliceFn('zebraSkipped')}; ${sliceFn('zebraOfInsert')}; return zebraOfInsert`,
 )(true, NO_ZEBRA, true)
-const zebraRepaint = new Function('zebraEnabled', `${sliceFn('zebraRepaint')}; return zebraRepaint`)(true)
+const zebraRepaint = new Function(
+  'zebraEnabled',
+  `${sliceFn('zebraSkipped')}; ${sliceFn('zebraRepaint')}; return zebraRepaint`,
+)(true)
 const zebraRepaintUp = new Function(
   'zebraEnabled',
-  `${sliceFn('zebraRepaint')}; ${sliceFn('zebraRepaintUp')}; return zebraRepaintUp`,
+  `${sliceFn('zebraSkipped')}; ${sliceFn('zebraRepaint')}; ${sliceFn('zebraRepaintUp')}; return zebraRepaintUp`,
 )(true)
 const zebraSettleMid = new Function(
   'zebraEnabled',
-  `${sliceFn('zebraRepaint')}; ${sliceFn('zebraRepaintUp')}; ${sliceFn('zebraRowsShown')}; ${sliceFn('zebraSettleMid')}; return zebraSettleMid`,
+  `${sliceFn('zebraSkipped')}; ${sliceFn('zebraRepaint')}; ${sliceFn('zebraRepaintUp')}; ${sliceFn('zebraRowsShown')}; ${sliceFn('zebraSettleMid')}; return zebraSettleMid`,
 )(true)
 
 // minimal linked-list DOM: rows with classList + sibling pointers
 function fakeList(types) {
   const els = types.map((t, i) => {
-    const z = new Set(t === 'first' || t === 'mention' ? ['hs-filled'] : [])
+    const z = new Set(t === 'first' || t === 'mention' ? ['hs-filled'] : t === 'status' ? ['hs-mc-empty'] : [])
     return {
       id: '',
       dataset: { ...(NO_ZEBRA.has(t) ? { hsNz: '1' } : {}), ...(t === 'stream-event' ? { hsNotice: '1' } : {}) },
@@ -120,6 +123,67 @@ describe('zebra parity', () => {
     expect(zebraOfInsert({ type: 'chat' }, notice)).toBe(false) // after a striped row: plain
     counted.classList = { contains: () => false }
     expect(zebraOfInsert({ type: 'chat' }, notice)).toBe(true)
+  })
+
+  test('the youtube not-live row is not a line: a line under it alternates against the line over it', () => {
+    // a plain line over the row and a striped one over it: the next line used to read the row (no stripe) and take one
+    for (const above of [false, true]) {
+      const line = {
+        id: '',
+        dataset: {},
+        classList: { contains: (c) => c === 'hs-mc-zebra' && above },
+        previousElementSibling: null,
+      }
+      const status = {
+        id: '',
+        dataset: { hsYtStatus: '1' },
+        classList: { contains: (c) => c === 'hs-mc-empty' },
+        previousElementSibling: line,
+      }
+      expect(zebraOfInsert({ type: 'chat' }, status)).toBe(!above)
+    }
+  })
+
+  test('a status row between lines leaves the alternation as if it were not there, for every pass', () => {
+    const types = ['chat', 'chat', 'chat', 'status', 'chat', 'chat', 'chat', 'chat']
+    const { els, msgsEl } = fakeList(types)
+    zebraRepaint(msgsEl, null)
+    expect(
+      els.filter((e) => !e.classList.contains('hs-mc-empty')).map((e) => e.classList.contains('hs-mc-zebra')),
+    ).toEqual([false, true, false, true, false, true, false])
+    expect(els[3].classList.contains('hs-mc-zebra')).toBe(false)
+    // the upward pass reads the same list the same way
+    const up = fakeList(types)
+    zebraRepaintUp(up.msgsEl, null)
+    const lines = up.els
+      .filter((e) => !e.classList.contains('hs-mc-empty'))
+      .map((e) => e.classList.contains('hs-mc-zebra'))
+    for (let i = 1; i < lines.length; i++) expect(lines[i]).toBe(!lines[i - 1])
+    expect(up.els[3].classList.contains('hs-mc-zebra')).toBe(false)
+  })
+
+  test('lines come one after another with the status row last: each reads the line over the row, never the row', () => {
+    // the row sat at the bottom and every line was stamped under it: all of them took a stripe
+    const rows = []
+    const status = {
+      id: '',
+      dataset: {},
+      classList: { contains: (c) => c === 'hs-mc-empty' },
+      previousElementSibling: null,
+    }
+    for (let i = 0; i < 6; i++) {
+      const prev = rows.length ? rows.at(-1) : null
+      const under = { ...status, previousElementSibling: prev }
+      const z = zebraOfInsert({ type: 'chat' }, under)
+      rows.push({
+        id: '',
+        dataset: {},
+        classList: { contains: (c) => c === 'hs-mc-zebra' && z },
+        previousElementSibling: prev,
+        z,
+      })
+    }
+    expect(rows.map((r) => r.z)).toEqual([false, true, false, true, false, true])
   })
 
   test('filled rows (first message, notices) never take part: normal rows alternate among themselves', () => {

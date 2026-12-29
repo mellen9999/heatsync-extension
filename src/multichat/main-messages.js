@@ -2411,6 +2411,20 @@ const _NO_ZEBRA_TYPES = new Set([
   'cmd-receipt',
   'automod-hold',
 ])
+/**
+ * A child of the list that is not a chat line that can wear a stripe: the video player, a notice row (went live /
+ * switched to), a filled row, or a status row that is not a line at all (the youtube "not live right now" row, the
+ * empty-list words). It takes no stripe and is not counted: the stripe alternates across it, against the last row
+ * that was counted. Counted as a plain row it made the next line's stripe the same as the line above it.
+ */
+function zebraSkipped(el) {
+  return (
+    el.id === 'hs-mc-embed-player' ||
+    !!el.dataset?.hsNotice ||
+    !!el.classList?.contains('hs-filled') ||
+    !!el.classList?.contains('hs-mc-empty')
+  )
+}
 function stampZebra(div, m, prevDiv) {
   if (_NO_ZEBRA_TYPES.has(m.type)) div.dataset.hsNz = '1'
   // a notice row (went live / switched to) does not count: the stripe alternates
@@ -2427,14 +2441,13 @@ function stampZebra(div, m, prevDiv) {
 // twin below; this is left for that pass's rare never-striped-row case.
 function zebraRepaint(msgsEl, from) {
   let prev = from ? from.previousElementSibling : null
-  // the row to alternate against is the last counted one: not the player, not a notice
-  while (prev && (prev.id === 'hs-mc-embed-player' || prev.dataset?.hsNotice || prev.classList.contains('hs-filled')))
-    prev = prev.previousElementSibling
+  // the row to alternate against is the last counted one: not the player, not a notice, not a status row
+  while (prev && zebraSkipped(prev)) prev = prev.previousElementSibling
   for (let el = from || msgsEl.firstElementChild; el; el = el.nextElementSibling) {
     if (el.id === 'hs-mc-embed-player') continue
     // the top row has no row above to alternate against — it keeps its stripe
-    const filled = el.classList.contains('hs-filled')
-    const want = filled
+    const skipped = zebraSkipped(el)
+    const want = skipped
       ? false
       : prev
         ? zebraEnabled && !el.dataset.hsNz && !prev.classList.contains('hs-mc-zebra')
@@ -2443,8 +2456,8 @@ function zebraRepaint(msgsEl, from) {
       el.classList.toggle('hs-mc-zebra', want)
       el.classList.toggle('hs-zebra', want)
     }
-    // a notice or filled row is not a row for parity: the next one alternates against `prev`
-    if (el.dataset.hsNotice || filled) continue
+    // a notice, filled or status row is not a row for parity: the next one alternates against `prev`
+    if (skipped) continue
     prev = el
   }
 }
@@ -2455,7 +2468,7 @@ function zebraRepaint(msgsEl, from) {
 // A merged tab drops a fast platform's old rows from anywhere in the list on
 // every render, which used to leave two same-coloured rows touching.
 function zebraRepaintUp(msgsEl, anchor) {
-  const counted = (el) => el.id !== 'hs-mc-embed-player' && !el.dataset?.hsNotice && !el.classList.contains('hs-filled')
+  const counted = (el) => !zebraSkipped(el)
   const set = (el, want) => {
     if (el.classList.contains('hs-mc-zebra') === want) return
     el.classList.toggle('hs-mc-zebra', want)
@@ -2509,14 +2522,9 @@ function zebraRowsShown(msgsEl, el, up) {
   return n
 }
 function zebraOfInsert(m, prevDiv) {
-  // the video player sits in the list but is not a row — stripe off the row before it
-  // ...and neither does a notice row: stripe off the last row that was counted
-  while (
-    prevDiv &&
-    (prevDiv.id === 'hs-mc-embed-player' || prevDiv.dataset?.hsNotice || prevDiv.classList?.contains('hs-filled'))
-  ) {
-    prevDiv = prevDiv.previousElementSibling
-  }
+  // the video player sits in the list but is not a row, nor is a notice, a filled row or a status row:
+  // stripe off the last row that was counted
+  while (prevDiv && zebraSkipped(prevDiv)) prevDiv = prevDiv.previousElementSibling
   if (!zebraEnabled || !prevDiv) return false
   if (_NO_ZEBRA_TYPES.has(m.type) || (m.isFirstMsg && firstChatterGlow)) return false
   return !prevDiv.classList.contains('hs-mc-zebra')

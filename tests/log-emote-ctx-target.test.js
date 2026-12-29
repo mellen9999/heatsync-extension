@@ -40,8 +40,10 @@ test('a card still opens anonymously when the stored heatsync token is rejected 
 
 test('zebra: zebraOfInsert walks past the embed player to the real previous row', () => {
   const main = mainSource()
+  const skip = main.slice(main.indexOf('function zebraSkipped'), main.indexOf('function stampZebra'))
+  expect(skip).toMatch(/el\.id === 'hs-mc-embed-player'/)
   const fn = main.slice(main.indexOf('function zebraOfInsert'), main.indexOf('// ─── Multistream auto-detect'))
-  expect(fn).toMatch(/while \(\s*prevDiv &&\s*\(prevDiv\.id === 'hs-mc-embed-player'/)
+  expect(fn).toMatch(/while \(prevDiv && zebraSkipped\(prevDiv\)\)/)
   expect(fn).toMatch(/prevDiv = prevDiv\.previousElementSibling/)
 })
 

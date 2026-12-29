@@ -57,8 +57,8 @@ export function haveCertTools() {
 }
 
 /** Start the server and make a profile dir that trusts it. `prefs` go to launchFirefox, `profile` is its kept profile. */
-/** `imageDelayMs`: every picture host answers that much later (a slow cdn); `history`: the backlog a room sends on join; `roomEmotes`: the list a twitch room's emote route answers; `globals`: the twitch globals' route; `pageExtra`: html added to every fixture page */
-export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: string) => string[]; roomEmotes?: unknown[]; globals?: unknown[]; pageExtra?: string } = {}) {
+/** `imageDelayMs`: every picture host answers that much later (a slow cdn); `history`: the backlog a room sends on join; `recent`: the lines heatsync's recent-messages route answers for a room; `roomEmotes`: the list a twitch room's emote route answers; `globals`: the twitch globals' route; `pageExtra`: html added to every fixture page */
+export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: string) => string[]; recent?: (room: string) => string[]; roomEmotes?: unknown[]; globals?: unknown[]; pageExtra?: string } = {}) {
   const dir = mkTmp('hs-ext-ffweb-')
   const profile = join(dir, 'profile')
   execFileSync('mkdir', [profile])
@@ -121,6 +121,8 @@ export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: 
         // a room's own emote list, when the run gave one (the latency bench's catalog)
         if (opts.roomEmotes && /^\/api\/emotes\/twitch\/channel\/[^/]+$/.test(url.pathname)) return json({ emotes: opts.roomEmotes })
         if (opts.globals && url.pathname === '/api/emotes/twitch/global') return json({ emotes: opts.globals })
+        const recent = url.pathname.match(/^\/api\/recent-messages\/([^/]+)$/)
+        if (opts.recent && recent) return json({ messages: opts.recent(recent[1]).map((l) => l.trimEnd()) })
         if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'early_supporter' } })
         if (/\.(png|webp|gif)$/.test(url.pathname)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
         return json({}, 404)

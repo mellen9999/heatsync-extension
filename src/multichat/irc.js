@@ -790,7 +790,7 @@ class IRC extends ChatClient {
     if (!ch || !this.channels.has(ch)) return
     if (msg.user) {
       try {
-        addUsername(msg.user)
+        addUsername(msg.user, msg)
       } catch {}
       try {
         setKnownColor(msg.user.toLowerCase(), msg.color, msg.userId, 'twitch')
@@ -999,7 +999,7 @@ class IRC extends ChatClient {
           m.isHistory = true
           if (m.user) {
             try {
-              addUsername(m.user)
+              addUsername(m.user, m)
             } catch {}
             try {
               setKnownColor(m.user.toLowerCase(), m.color, m.userId, 'twitch')
@@ -1137,7 +1137,7 @@ class IRC extends ChatClient {
           m.isHistory = true
           if (m.user) {
             try {
-              addUsername(m.user)
+              addUsername(m.user, m)
             } catch {}
             try {
               setKnownColor(m.user.toLowerCase(), m.color, m.userId, 'twitch')
@@ -1357,7 +1357,7 @@ class KickChat extends ChatClient {
     // sorted by real timestamp instead of raw arrival.
     this.channels.get(channel).insertOrdered(msg)
     if (msg.user) {
-      addUsername(msg.user)
+      addUsername(msg.user, msg)
       setKnownColor(msg.user.toLowerCase(), msg.color, msg.userId, 'kick')
     }
     if (fromNativeTap) this._appendToBg(msg)
@@ -1761,7 +1761,7 @@ class KickChat extends ChatClient {
           kickNoticeFill(m)
           if (m.user && !noticed) {
             try {
-              addUsername(m.user)
+              addUsername(m.user, m)
             } catch {}
             try {
               setKnownColor(m.user.toLowerCase(), m.color, m.userId, 'kick')
@@ -1853,7 +1853,7 @@ class KickChat extends ChatClient {
           kickNoticeFill(m)
           if (m.user && !noticed) {
             try {
-              addUsername(m.user)
+              addUsername(m.user, m)
             } catch {}
             try {
               setKnownColor(m.user.toLowerCase(), m.color, m.userId, 'kick')

@@ -52,7 +52,7 @@ const STOPWORDS_SRC = sliceBetween(
   '// Highlight @mentions and bare known usernames',
 )
 const HIGHLIGHT_SRC = sliceBetween(
-  'function highlightMentionsInHtml(html, platform) {',
+  'function highlightMentionsInHtml(html, platform, room) {',
   '\n// DOM-node twin of highlightHashtagsInHtml',
 )
 

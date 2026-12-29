@@ -81,6 +81,15 @@ try {
   await p.keyboard.type('ennortix test histo', { delay: 30 })
   await p.keyboard.press('Enter')
   await sleep(2500)
+  // a name alone in the line, sent twice in a row (the second carries twitch's repeat-bypass mark), then at the edges of a line
+  say('Wollip', '', 'hello') // no colour set: twitch sends an empty tag, the name wears the palette colour
+  await sleep(700)
+  for (const t of ['wollip', 'wollip', 'wollip!', 'hey wollip', '(wollip) hi']) {
+    await p.click('#hs-mc-input')
+    await p.keyboard.type(t, { delay: 30 })
+    await p.keyboard.press('Enter')
+    await sleep(1800)
+  }
   const rows: { text: string; names: string[]; color: string; weight: string }[] = await p.evaluate(() =>
     [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].map((row) => {
       const a = [...row.querySelectorAll('.hs-mc-text a.hs-mc-mention')] as HTMLElement[]
@@ -93,6 +102,11 @@ try {
     }),
   )
   console.log(JSON.stringify(rows))
+  for (const t of ['wollip', 'wollip', 'wollip!', 'hey wollip', '(wollip) hi']) {
+    const rs = rows.filter((r) => r.text.replace(/[\u{E0000}\s]+$/u, '') === t)
+    check(rs.length >= 1, `"${t}" is on screen`)
+    for (const r of rs) check(r.names.includes('wollip') && !!r.color && r.color !== 'rgb(255, 255, 255)' && Number(r.weight) >= 600, `"${t}": wollip in a palette colour (never white), bold (${JSON.stringify(r)})`)
+  }
   check(rows.some((r) => r.text.startsWith('a foe doxxing')), 'the backlog line is on screen')
   const own = rows.find((r) => r.text === 'ennortix test histo')
   check(!!own, 'the viewer line is on screen')

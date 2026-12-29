@@ -1598,8 +1598,35 @@ function applyUnreadIndicatorForTab(tabEl) {
 // Username cache for tab completion — LRU-capped (Set preserves insertion order)
 const usernameCache = new Set()
 const USERNAME_CACHE_MAX = 5000
-function addUsername(name) {
+// room → the names that have spoken IN it (lowercase, newest last). usernameCache is one list for every room, so
+// the history of ten tabs opening (or one huge room) pushed a small room's chatters out of it while their lines
+// were still on screen, and a bare name stopped being a mention. Each room keeps its own, so a busy room only ever
+// forgets its own oldest speakers. Rooms are capped like the other per-room maps.
+const _spokeIn = new Map()
+const SPOKE_PER_ROOM = 3000
+const SPOKE_ROOMS = 300
+function noteSpoke(room, lower) {
+  let set = _spokeIn.get(room)
+  if (set)
+    set.delete(lower) // newest last
+  else {
+    set = new Set()
+    _spokeIn.set(room, set)
+    if (_spokeIn.size > SPOKE_ROOMS) _spokeIn.delete(_spokeIn.keys().next().value)
+  }
+  set.add(lower)
+  if (set.size > SPOKE_PER_ROOM) {
+    let n = SPOKE_PER_ROOM >> 3
+    for (const k of set) {
+      set.delete(k)
+      if (--n <= 0) break
+    }
+  }
+}
+function addUsername(name, msg) {
   if (!name) return
+  const room = msg ? String(msg.emoteChannel || msg.channel || '').toLowerCase() : ''
+  if (room) noteSpoke(room, name.toLowerCase().replace(/^@/, ''))
   if (usernameCache.has(name)) {
     usernameCache.delete(name)
     usernameCache.add(name)

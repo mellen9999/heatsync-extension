@@ -1359,7 +1359,7 @@ function taggedName(lower) {
 // Highlight @mentions and bare known usernames in rendered chat HTML.
 // Splits on tags so substitution only happens in text segments.
 // Applies 7TV paint cosmetics if the mentioned user's userId + paint are cached.
-function highlightMentionsInHtml(html, platform) {
+function highlightMentionsInHtml(html, platform, room) {
   // Twitch is the implicit default platform — m.platform is UNDEFINED on
   // twitch rows (same convention as buildMessageDiv's `!m.platform ||
   // m.platform === 'twitch'`). Without this, userKey(lower, undefined)
@@ -1389,7 +1389,9 @@ function highlightMentionsInHtml(html, platform) {
       // colour cache drops its oldest 500 names past 2000, and a line redrawn
       // after that (a set landing redraws the rows in place) lost a painted
       // name that had been a mention, back to plain text.
-      const known = _ucDisplay.has(lower) && !BARE_MENTION_STOPWORDS.has(lower)
+      const known =
+        (_ucDisplay.has(lower) || (room && typeof _spokeIn !== 'undefined' && _spokeIn.get(room)?.has(lower))) &&
+        !BARE_MENTION_STOPWORDS.has(lower)
       if (!at && !known) return m
       // a colour even for a name the cache dropped (asked again, async)
       const color = mentionColor(lower)

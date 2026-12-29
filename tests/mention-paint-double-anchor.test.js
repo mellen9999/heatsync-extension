@@ -98,12 +98,12 @@ function sliceBetween(startMarker, endMarker) {
 }
 
 const highlightSrc = sliceBetween(
-  'function highlightMentionsInHtml(html, platform) {',
+  'function highlightMentionsInHtml(html, platform, room) {',
   '\n// DOM-node twin of highlightHashtagsInHtml',
 )
 
 const { highlightMentionsInHtml } = new Function(
-  `function highlightMentionsInHtml(html, platform) {${highlightSrc.slice(highlightSrc.indexOf('{') + 1)}\nreturn { highlightMentionsInHtml }`,
+  `function highlightMentionsInHtml(html, platform, room) {${highlightSrc.slice(highlightSrc.indexOf('{') + 1)}\nreturn { highlightMentionsInHtml }`,
 )()
 
 globalThis.knownUserIds = new Map()
@@ -221,6 +221,6 @@ describe('computeMessageText call-site guard — structural invariant', () => {
   test('highlightMentionsInHtml still runs right after, in the same function (mention rendering is not silently dropped)', () => {
     const idx = MAIN_SRC.indexOf('let processedText = processEmotes(')
     const nextChunk = MAIN_SRC.slice(idx, idx + 800)
-    expect(nextChunk).toContain('highlightMentionsInHtml(processedText, room.platform)')
+    expect(nextChunk).toContain('highlightMentionsInHtml(processedText, room.platform,')
   })
 })

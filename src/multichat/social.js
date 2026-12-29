@@ -802,7 +802,7 @@ function ingestReplayYtMsg(targetChannelId, ytMsg) {
   sortedInsert(buf, ytMsg)
   if (ytMsg.user) {
     try {
-      addUsername(ytMsg.user)
+      addUsername(ytMsg.user, ytMsg)
     } catch {}
   }
   if (buf.length > MAX_BUFFER + 50) {
@@ -987,7 +987,7 @@ function commitPacedYtMsg(targetChannelId, ytMsg) {
   sortedInsert(buf, ytMsg)
   if (ytMsg.user) {
     try {
-      addUsername(ytMsg.user)
+      addUsername(ytMsg.user, ytMsg)
     } catch {}
   }
   // Keep the replay-dedup indexes aligned with the buffer so a later replay

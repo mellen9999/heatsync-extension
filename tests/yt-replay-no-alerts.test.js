@@ -49,22 +49,13 @@ function run(msg, { mention = true, verdict = { hide: false, sound: 'ping', noti
       calls.push(name)
       return typeof ret === 'function' ? ret(...a) : ret
     }
-  const mentionsBuffer = []
   const given = {
     config: { channels: [{ id: 'c1', twitch: 'streamer', youtube: '@streamer' }] },
     hostPlatform: 'twitch',
     location: { href: 'https://www.twitch.tv/streamer' },
     currentTab: 'c1',
     MAX_BUFFER: 500,
-    mentionsBuffer: {
-      push: (m) => {
-        calls.push('mentionsBuffer.push')
-        mentionsBuffer.push(m)
-      },
-      get length() {
-        return mentionsBuffer.length
-      },
-    },
+    mentionsAdd: rec('mentionsAdd', true),
     stripWireMarks,
     ticketIdOf,
     isYtDuplicate: () => false,
@@ -92,7 +83,7 @@ function run(msg, { mention = true, verdict = { hide: false, sound: 'ping', noti
 const line = (extra = {}) => ({ channelId: 'c1', user: 'alice', text: '@viewer hi', time: 1, id: 'yt1', ...extra })
 const ALERTS = [
   'playFilterRuleSound',
-  'mentionsBuffer.push',
+  'mentionsAdd',
   'persistMentions',
   'notifyMention',
   'noteSeenEvent',

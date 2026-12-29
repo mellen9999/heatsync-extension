@@ -72,7 +72,7 @@ test('nothing filtered: nothing touched', () => {
 })
 
 test('the restore fast path runs it before appending', () => {
-  const fast = SRC.slice(SRC.indexOf('  if (justRestored) {'))
+  const fast = SRC.slice(SRC.indexOf('  if (justRestored && !_slotted) {'))
   expect(fast.indexOf('dropRestoredFiltered(msgsEl, msgs, desiredSet)')).toBeGreaterThan(0)
   expect(fast.indexOf('dropRestoredFiltered(')).toBeLessThan(fast.indexOf('msgsEl.appendChild(div)'))
 })

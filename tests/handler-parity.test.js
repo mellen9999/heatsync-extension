@@ -75,7 +75,7 @@ const PIPELINE = [
   'isMention', // mention detection
   'ruleAlertsMention', // a highlight rule's "also notify me" counts as a mention
   'bumpStreamStats', // per-channel stats
-  'mentionsBuffer.push', // mention buffering
+  'mentionsAdd', // mention buffering
   'persistMentions',
   'notifyMention',
   'noteSeenEvent', // unread bookkeeping
@@ -84,7 +84,7 @@ const PIPELINE = [
 // The steps that alert the user about a line — a replay must never run them.
 const ALERT_STEPS = [
   'playFilterRuleSound',
-  'mentionsBuffer.push',
+  'mentionsAdd',
   'persistMentions',
   'notifyMention',
   'noteSeenEvent',

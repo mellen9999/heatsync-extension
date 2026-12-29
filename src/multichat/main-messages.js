@@ -1394,8 +1394,7 @@ function highlightMentionsInHtml(html, platform, room) {
       // after that (a set landing redraws the rows in place) lost a painted
       // name that had been a mention, back to plain text.
       const known =
-        (_ucDisplay.has(lower) || (room && typeof _spokeIn !== 'undefined' && _spokeIn.get(room)?.has(lower))) &&
-        !BARE_MENTION_STOPWORDS.has(lower)
+        (_ucDisplay.has(lower) || (room && _spokeIn.get(room)?.has(lower))) && !BARE_MENTION_STOPWORDS.has(lower)
       if (!at && !known) return m
       // a colour even for a name the cache dropped (asked again, async)
       const color = mentionColor(lower)
@@ -1459,9 +1458,7 @@ function highlightMentionsInHtml(html, platform, room) {
 // and paint on the black cutout the sender's name sits on (.hs-name-cut), as the terminal draws it: white on the
 // dim fill read as no name at all. Applied to a row's html after the draw, never to the kept html.
 function hsCutMentions(html) {
-  return html.includes('hs-mc-mention')
-    ? html.replace(/<a\s[^>]*\bhs-mc-mention\b[^>]*>.*?<\/a>/gs, '<span class="hs-name-cut">$&</span>')
-    : html
+  return html.replace(/<a\s[^>]*\bhs-mc-mention\b[^>]*>.*?<\/a>/gs, '<span class="hs-name-cut">$&</span>')
 }
 
 // A line's text html is drawn once and kept (m._renderedHtml): its @mentions keep the colour and paint

@@ -121,6 +121,7 @@ beforeEach(async () => {
     getSetting: () => undefined,
     knownColors: new Map([['ennortix', '#ff4444']]),
     _ucDisplay: new Map([['ennortix', 'ennortix']]),
+    _spokeIn: new Map(),
     knownUserIds: new Map([[userKey('ennortix', 'twitch'), UID]]),
     userKey,
     taggedName: (n) => n,

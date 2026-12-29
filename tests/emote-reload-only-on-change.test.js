@@ -139,6 +139,12 @@ describe('a set the tabs already hold, revalidated past its TTL', () => {
     const from = mark(sw)
     await join(sw)
     await sw.advance(5000)
+    // one failed answer is a blip: the saved list keeps drawing and the line says nothing yet
+    expect(told(sw, from)).toEqual({ channel_emotes_update: 1 }) // the held copy, as the fetch began
+    expect(sw.broadcasts('channel_emotes_update', 7).at(-1).message.stale || []).toEqual([])
+    await sw.advance(2 * MIN)
+    await join(sw)
+    await sw.advance(5000)
     const sent = sw.broadcasts('channel_emotes_update', 7)
     expect(told(sw, from).loading_status).toBeUndefined()
     expect(sent.at(-1).message.stale).toEqual(['7tv'])

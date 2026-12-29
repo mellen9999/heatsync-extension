@@ -74,6 +74,39 @@ function bgPersistChannelEmotes(key) {
 const OUTAGE_ORDER = ['7tv', 'bttv', 'ffz']
 const outageProviders = (held) => OUTAGE_ORDER.filter((p) => held.has(p))
 
+// One failed answer is a blip (a slow reply, a 5xx, a dropped connection): the saved list keeps drawing and nothing
+// is said. The line goes up when a provider's refetch has failed this many times in a row, and comes off the moment
+// it answers (a fetch, or a poll). "platform/channel" → Map(provider → failures in a row).
+const OUTAGE_AFTER = 2
+const providerFailRun = new Map()
+function noteProviderRun(key, src, failed) {
+  const run = providerFailRun.get(key) || new Map()
+  if (!failed) {
+    run.delete(src)
+    if (!run.size) providerFailRun.delete(key)
+    return 0
+  }
+  run.set(src, (run.get(src) || 0) + 1)
+  providerFailRun.set(key, run)
+  return run.get(src)
+}
+// a poll got a real answer from `src`: its run ends and a line that says it is down comes off at once
+function providerAnswered(key, src) {
+  noteProviderRun(key, src, false)
+  const held = channelEmotesStale[key]
+  if (!held?.includes(src)) return
+  channelEmotesStale[key] = held.filter((p) => p !== src)
+  const { platform, channel } = splitChKey(key)
+  broadcastToTabs({
+    type: 'channel_emotes_update',
+    emotes: channelEmotesMap[key] || [],
+    channelOwner: channel,
+    platform,
+    stale: channelEmotesStale[key],
+  })
+  bgPersistChannelEmotes(key)
+}
+
 // A streamer changed their emotes (the `emote:added|removed` push every socket gets, with the
 // account's platform tokens in `senderKeys`): a channel in use that is theirs reads its set
 // again now, not at the 30 minute TTL. twitch by the id resolved for the channel, kick by the
@@ -348,14 +381,18 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // the fetch timeout are the usual trigger). Stale beats missing, per
     // provider — same philosophy as the whole-fetch fallback in the catch
     // below. Third-party entries carry `source`; heatsync entries don't.
-    const salvaged = new Set()
+    const SALVAGE = { bttv: 'bttv', ffz: 'ffz', sevenTV: '7tv', twitch: 'twitch', kick: 'kick' }
+    // the run of failures a provider is on, for any fetch: an answer ends it
+    const runs = {}
+    for (const [slot, src] of Object.entries(SALVAGE)) runs[src] = noteProviderRun(key, src, !!failed[slot])
+    // what the line names: salvaged, and failed more than once running
+    const told = new Set()
     if (isRefresh) {
-      const SALVAGE = { bttv: 'bttv', ffz: 'ffz', sevenTV: '7tv', twitch: 'twitch', kick: 'kick' }
       for (const [slot, src] of Object.entries(SALVAGE)) {
         if (failed[slot] && slots[slot].length === 0) {
           slots[slot] = prevCached.filter((e) => e && e.source === src)
           if (slots[slot].length) {
-            salvaged.add(src)
+            if (runs[src] >= OUTAGE_AFTER) told.add(src)
             log(` ♻️ ${src} refetch failed — keeping ${slots[slot].length} stale entries`)
           }
         }
@@ -390,7 +427,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     if (!flagsKnown) failed.flags = true
     const anyFailed = failed.bttv || failed.ffz || failed.sevenTV || failed.twitch || failed.kick || !flagsKnown
     channelEmotesMap[key] = emotes
-    channelEmotesStale[key] = outageProviders(salvaged)
+    channelEmotesStale[key] = outageProviders(told)
     // If any provider had a transient failure, backdate fetchedAt so the next
     // channel join refetches within ~60s (regardless of empty/non-empty TTL).
     channelEmotesFetchedAt[key] = anyFailed ? Date.now() - CHANNEL_EMOTES_TTL + 60000 : Date.now()
@@ -422,6 +459,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
         delete channelEmotesMap[old]
         delete channelEmotesFetchedAt[old]
         delete channelEmotesStale[old]
+        providerFailRun.delete(old)
         bgIdbDelete(BG_IDB_EMOTES, old)
         const evictedSetId = seventvEmoteSetIds.get(old)
         seventvEmoteSetIds.delete(old)
@@ -1913,6 +1951,7 @@ async function pollThirdPartyEmotes() {
         const ffz = await fetchFFZChannelEmotes(channelName)
         if (Array.isArray(ffz)) {
           applyThirdPartyDiff(key, 'ffz', ffz)
+          providerAnswered(key, 'ffz')
           thirdPartyPolledChannels.add(`${key}|ffz`)
         }
       } catch {}
@@ -1929,6 +1968,7 @@ async function pollThirdPartyEmotes() {
         const bttv = await fetchBTTVChannelEmotes(channelName, ucid, platform)
         if (Array.isArray(bttv)) {
           applyThirdPartyDiff(key, 'bttv', bttv)
+          providerAnswered(key, 'bttv')
           thirdPartyPolledChannels.add(`${key}|bttv`)
         }
       } catch {}

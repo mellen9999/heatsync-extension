@@ -69,8 +69,8 @@ test("another room's outage does not show on this tab", () => {
 
 test('the background files the salvaged providers and broadcasts them with every set', () => {
   const part = SRC.slice(SRC.indexOf('async function fetchChannelOwnerEmotes('))
-  expect(part).toContain('salvaged.add(src)')
-  expect(part).toContain('channelEmotesStale[key] = outageProviders(salvaged)')
+  expect(part).toContain('told.add(src)') // salvaged AND failed twice running (tests/emote-outage-needs-a-real-outage.test.js)
+  expect(part).toContain('channelEmotesStale[key] = outageProviders(told)')
   expect((part.match(/type: 'channel_emotes_update'/g) || []).length).toBeGreaterThanOrEqual(3)
   expect((part.match(/stale: /g) || []).length).toBeGreaterThanOrEqual(2) // the held copy and the answer; a failed read sends nothing new
   expect(SRC).toContain('channelEmotesStale[key] = outageProviders(new Set(row.stale))') // boot restore

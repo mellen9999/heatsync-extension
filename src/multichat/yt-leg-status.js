@@ -26,8 +26,9 @@ function ytLegIsOff(tabId) {
  * @param {Element | null} msgsEl
  * @param {string} tabId
  * @param {string} words
+ * @param {Node | null} [before] the node it goes in front of; at the end when none
  */
-function ytNotLiveRow(msgsEl, tabId, words) {
+function ytNotLiveRow(msgsEl, tabId, words, before = null) {
   if (!msgsEl || msgsEl.querySelector('.hs-mc-empty[data-hs-yt-state="not-live"]')) return null
   for (const el of msgsEl.querySelectorAll('.hs-mc-empty[data-hs-yt-status]')) el.remove()
   const el = document.createElement('div')
@@ -37,39 +38,82 @@ function ytNotLiveRow(msgsEl, tabId, words) {
   el.dataset.hsYtStatusTab = String(tabId)
   el.style.color = 'var(--hs-dim)'
   el.innerHTML = `${noticeStampHtml(ytLegSince.get(tabId) || Date.now(), tabId)}${platformMarkHtml('youtube', { enabled: platformBadgesEnabled, host: hostPlatform })}${escapeHtml(words)}`
-  msgsEl.appendChild(el)
+  msgsEl.insertBefore(el, before)
   return el
 }
 
-/**
- * The tab's not-live row, said when youtube answers not-live and again whenever the tab is drawn with that answer still
- * standing (a restored panel, a switch back; the row went with the pane's last tab): once per open of the room, never
- * twice in one pane. Its words carry the handle the tab follows: "youtube: not live right now (@name)", as the terminal
- * and the desktop app say it.
- */
-function ytNotLiveShow(msgsEl, tabId) {
-  ytNotLiveSeen(msgsEl, tabId)
-  if (ytLegStatus.get(tabId) !== 'not-live') return
-  if (msgsEl.dataset.hsYtSaid === String(tabId)) return
-  const h = /(?:youtube\.com\/)?(@[\w.-]+)/i.exec(ytSubscribedUrls.get(tabId) || '')?.[1]
-  const words = t('mc_social_yt_not_live')
-  if (!ytNotLiveRow(msgsEl, tabId, h ? `${words} (${h})` : words)) return
-  msgsEl.dataset.hsYtSaid = String(tabId)
-  trimChildren(msgsEl, 150)
+/** where each tab's not-live row stands among the lines, by line key: the line above it and the line below it (null: none), kept while the same answer stands */
+const ytNotLiveAt = new Map()
+const YT_NOT_LIVE_ROW = '.hs-mc-empty[data-hs-yt-state="not-live"]'
+
+/** the key of the nearest chat line from `el` on, up the list when `up`, null when there is none */
+function ytLineKeyFrom(el, up) {
+  for (; el; el = up ? el.previousElementSibling : el.nextElementSibling)
+    if (el.dataset?.msgKey) return el.dataset.msgKey
+  return null
 }
 
 /**
- * The pane says a tab's not-live row once for as long as it holds that tab: a row trimmed off the top by the lines after
- * it is gone, not said again under them. Any draw of another tab ends that, so a switch back says it anew.
+ * Note where the row stands now, while it is in the list: what a draw from the buffer, which holds no row, puts it between.
+ * Called at every draw the row survives and as the pane is set aside for another tab.
  * @param {HTMLElement | null} msgsEl
  * @param {string} tabId
  */
-function ytNotLiveSeen(msgsEl, tabId) {
-  if (msgsEl && msgsEl.dataset.hsYtSaid !== undefined && msgsEl.dataset.hsYtSaid !== String(tabId))
-    delete msgsEl.dataset.hsYtSaid
+function ytNotLiveNote(msgsEl, tabId) {
+  /** @type {HTMLElement | null | undefined} */
+  const row = msgsEl?.querySelector(YT_NOT_LIVE_ROW)
+  if (row && row.dataset.hsYtStatusTab === String(tabId) && ytNotLiveAt.has(tabId))
+    ytNotLiveAt.set(tabId, {
+      above: ytLineKeyFrom(row.previousElementSibling, true),
+      below: ytLineKeyFrom(row.nextElementSibling, false),
+    })
 }
 
-/** youtube changed its word for a tab: the next not-live answer is said anew */
-function ytNotLiveForget() {
-  document.getElementById('hs-mc-messages')?.removeAttribute('data-hs-yt-said')
+/**
+ * What a row said before goes in front of when the pane is drawn again: under the line it stood under, else over the line
+ * it stood over. A row that stood alone goes before the first line, unless the draw left the oldest lines out. Returns
+ * undefined when its lines are off the top (it went with them, or comes when a later chunk of the list draws), null when
+ * it goes at the end.
+ * @param {HTMLElement} msgsEl
+ * @param {{ above: string | null, below: string | null }} at
+ * @param {boolean} clipped the draw holds only the newest lines of the tab's buffer
+ */
+function ytNotLiveBefore(msgsEl, at, clipped) {
+  const find = (key) => {
+    for (let el = msgsEl.lastElementChild; el; el = el.previousElementSibling)
+      if (el.getAttribute('data-msg-key') === key) return el
+    return null
+  }
+  if (at.above !== null) {
+    const line = find(at.above)
+    return line ? line.nextElementSibling : undefined
+  }
+  if (at.below !== null) return find(at.below) ?? undefined
+  const first = msgsEl.querySelector('[data-msg-key]')
+  return first && clipped ? undefined : first
+}
+
+/**
+ * The tab's not-live row: said where the answer came, between the lines it came between, and drawn there again whenever
+ * the tab is drawn with that answer still standing (a restored panel, a switch back), so the lines after it stay below it.
+ * Said once per answer: a row trimmed off the top by the lines after it is gone, not said again under them. Its words
+ * carry the handle the tab follows: "youtube: not live right now (@name)", as the terminal and the desktop app say it.
+ */
+function ytNotLiveShow(msgsEl, tabId, clipped = false) {
+  if (!msgsEl || ytLegStatus.get(tabId) !== 'not-live') return
+  if (msgsEl.querySelector(YT_NOT_LIVE_ROW)) return ytNotLiveNote(msgsEl, tabId)
+  const at = ytNotLiveAt.get(tabId)
+  const before = at ? ytNotLiveBefore(msgsEl, at, clipped) : null
+  if (before === undefined) return
+  const h = /(?:youtube\.com\/)?(@[\w.-]+)/i.exec(ytSubscribedUrls.get(tabId) || '')?.[1]
+  const words = t('mc_social_yt_not_live')
+  const above = at ? null : ytLineKeyFrom(msgsEl.lastElementChild, true)
+  if (!ytNotLiveRow(msgsEl, tabId, h ? `${words} (${h})` : words, before)) return
+  if (!at) ytNotLiveAt.set(tabId, { above, below: null })
+  else ytNotLiveNote(msgsEl, tabId)
+}
+
+/** youtube changed its word for a tab: the next not-live answer is said anew, where it comes */
+function ytNotLiveForget(tabId) {
+  ytNotLiveAt.delete(tabId)
 }

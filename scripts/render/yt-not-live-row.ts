@@ -8,7 +8,8 @@
  *      only falls
  *   c. a second not-live answer (the server asks again every 90s) adds no second row and does not move it
  *   d. after enough lines it has left the top of the list: a reader at the bottom can no longer see it
- *   e. a full redraw of the tab (a tab switch away and back) draws it at most once, never under the lines
+ *   e. a full redraw of the tab (a tab switch away and back) puts it back where it was said, above the later lines
+ *   f. cut off the top with the first lines, nothing puts it back: not a full draw, not youtube saying not-live again
  * Twice over: once with a line already in the list when youtube answers, once with the answer first (a tab just
  * opened, youtube answering before any line: the row is then the list's first child, and the first line must not take
  * it for the empty-list placeholder).
@@ -43,6 +44,9 @@ type Where = {
   order: string
   /** what the list did to the row since it was first watched: "+" put in, "-" taken out, with the index */
   log: string[]
+  /** the keys of the lines over the row and under it */
+  above: string[]
+  below: string[]
 }
 
 export async function notLiveRowChecks(d: NotLiveDriver, sent: () => number) {
@@ -77,6 +81,8 @@ async function pass(d: NotLiveDriver, sent: () => number, answerFirst: boolean, 
         words: row?.textContent || '',
         order: kids.map((k) => (k.matches('.hs-mc-empty[data-hs-yt-status]') ? 'Y' : k.classList.contains('hs-mc-msg') ? 'M' : '?')).join(''),
         log: (window as any).__ytRowLog || [],
+        above: row ? kids.slice(0, kids.indexOf(row)).map((k) => (k as HTMLElement).dataset.msgKey || '') : [],
+        below: row ? kids.slice(kids.indexOf(row) + 1).map((k) => (k as HTMLElement).dataset.msgKey || '') : [],
       }
     })
   const show = (w: Where) => console.log(`  ${JSON.stringify({ ...w, order: w.order.replace(/M{4,}/g, (m) => `M*${m.length}`) })}`)
@@ -148,23 +154,48 @@ async function pass(d: NotLiveDriver, sent: () => number, answerFirst: boolean, 
     `d. the row has scrolled off the top of the list (row bottom ${w2.rowBottom}, list top ${w2.boxTop}, scrollTop ${w2.scrollTop}/${w2.scrollHeight})`,
   )
 
-  if (answerFirst) return
-  // e: a tab switch away and back is a full draw
-  await d.evaluate((ch: string) => {
-    const other = [...document.querySelectorAll('#hs-mc-tabbar .hs-mc-tab')].find((t) => (t as HTMLElement).dataset.tab !== ch) as HTMLElement | undefined
-    other?.click()
-  }, ch)
+  // e: a tab switch away and back is a full draw from the buffer, which holds no row: the row is put back where it was
+  // said, between the lines it came between, and the lines after it stay below it
+  const away = () =>
+    d.evaluate((c: string) => {
+      const other = [...document.querySelectorAll('#hs-mc-tabbar .hs-mc-tab')].find((t) => (t as HTMLElement).dataset.tab !== c) as HTMLElement | undefined
+      other?.click()
+    }, ch)
+  const back = async () => {
+    await d.evaluate((c: string) => {
+      ;(document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${c}"]`) as HTMLElement | null)?.click()
+    }, ch)
+    await d.wait(600)
+  }
+  await away()
   await d.wait(600)
-  await d.evaluate((ch: string) => {
-    ;(document.querySelector(`#hs-mc-tabbar .hs-mc-tab[data-tab="${ch}"]`) as HTMLElement | null)?.click()
-  }, ch)
-  await d.wait(600)
-  const back = await lines()
-  for (let i = 0; i < 5; i++) d.line(ch)
-  await until(async () => (await lines()) >= back + 5)
+  await back()
   const w3 = await where()
   show(w3)
-  // a pane drawn anew has no place to put the row but the end, said once; it goes up with the lines after it
-  check(w3.rows <= 1, `e. a full draw of the tab shows the row at most once (got ${w3.rows})`)
-  check(w3.rows === 0 || w3.index < w3.kids - 1, `e. the lines after a full draw push the row up (index ${w3.index} of ${w3.kids})`)
+  check(w3.rows === 1, `e. a full draw of the tab shows the row once (got ${w3.rows})`)
+  // no line that stood under the row is over it now, and the row is not at the end
+  const crossed = w3.above.filter((k) => w2.below.includes(k))
+  check(w3.index < w3.kids - 1 && crossed.length === 0, `e. the row is above the lines that came after it, not at the end (${crossed.length} of ${w2.below.length} crossed it; index ${w3.index} of ${w3.kids})`)
+  const was = await lines()
+  for (let i = 0; i < 5; i++) d.line(ch)
+  await until(async () => (await lines()) >= was + 5)
+  const w4 = await where()
+  check(w4.rows === 1 && w4.below.length >= w3.below.length + 5, `e. the lines after a full draw land below it (${w3.below.length} under it, then ${w4.below.length})`)
+
+  // f: lines keep coming until the row is cut off the top with the first lines: nothing puts it back, not a full draw,
+  // not youtube saying not-live again
+  for (let r = 0; r < 14 && (await where()).rows > 0; r++) {
+    for (let i = 0; i < 50; i++) d.line(ch)
+    await d.wait(500)
+  }
+  await d.wait(800)
+  const w5 = await where()
+  check(w5.rows === 0, `f. the row went off the top with the first lines (rows ${w5.rows}, ${w5.kids} children)`)
+  await away()
+  await d.wait(600)
+  await back()
+  check((await where()).rows === 0, 'f. a full draw does not say it again under the lines')
+  await d.notLive(ch)
+  await d.wait(800)
+  check((await where()).rows === 0, 'f. youtube saying not-live again does not either')
 }

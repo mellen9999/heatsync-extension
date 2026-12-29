@@ -1697,7 +1697,7 @@ function listenForSocialEvents() {
       // the box's [Y] chip is struck through while the channel is not on air: redrawn when the word changes, never per key
       if (targetChannelId && targetChannelId !== 'global') {
         const wasOff = ytLegIsOff(targetChannelId)
-        if (ytLegStatus.get(targetChannelId) !== msg.status) ytNotLiveForget()
+        if (ytLegStatus.get(targetChannelId) !== msg.status) ytNotLiveForget(targetChannelId)
         ytLegSet(targetChannelId, msg.status)
         if (wasOff !== ytLegIsOff(targetChannelId) && typeof updateSendStrip === 'function') updateSendStrip()
       }

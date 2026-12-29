@@ -75,6 +75,7 @@ function rig(urls, status) {
     return LEG.slice(a, LEG.indexOf('\n}\n', a) + 3)
   }
   const ytLegStatus = new Map(status)
+  const ytNotLiveAt = new Map()
   const fn = new Function(
     'document',
     'escapeHtml',
@@ -87,7 +88,8 @@ function rig(urls, status) {
     'trimChildren',
     'noticeStampHtml',
     'ytLegSince',
-    `${grab('ytNotLiveSeen')}${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow }`,
+    'ytNotLiveAt',
+    `const YT_NOT_LIVE_ROW = '.hs-mc-empty[data-hs-yt-state="not-live"]'; ${grab('ytLineKeyFrom')}${grab('ytNotLiveNote')}${grab('ytNotLiveBefore')}${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow, ytNotLiveNote }`,
   )(
     doc,
     escapeHtml,
@@ -100,8 +102,9 @@ function rig(urls, status) {
     () => {},
     () => '',
     new Map(),
+    ytNotLiveAt,
   )
-  return fn
+  return Object.assign(fn, { ytNotLiveAt })
 }
 
 test("the words carry the tab's handle, from a url or a bare handle; none when it names none", () => {
@@ -151,7 +154,8 @@ test('a pane drawn for a tab whose answer is not-live gets the row once; another
 
 test('every draw of a tab ends on that check: the diff path, the restored path and the empty tab', () => {
   const LIVE = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-live.js'), 'utf8')
-  expect(LIVE.split('ytNotLiveShow(msgsEl, id)').length - 1).toBe(3)
+  expect(LIVE.split('ytNotLiveShow(msgsEl, id)').length - 1).toBe(1) // the empty tab: no lines, nothing clipped
+  expect(LIVE.split('ytNotLiveShow(msgsEl, id, _clipped)').length - 1).toBe(2) // the diff and restored paths say what the draw left out
 })
 
 // where it sits: a row of the message list, left aligned like a chat line, never a centered or pinned notice; it
@@ -223,21 +227,67 @@ test('the first line appended, and a line we sent, leave the not-live row in the
   expect(MESSAGES_SRC).toContain("msgsEl.querySelector('.hs-mc-empty:not([data-hs-yt-state])')?.remove()")
 })
 
-test('a row the lines trimmed off the top is not said again under them; another tab drawn, or another answer, says it anew', () => {
-  const r = rig(
-    [['a', '@kripparrian']],
-    [
-      ['a', 'not-live'],
-      ['b', 'connected'],
-    ],
-  )
+const line = (k) => {
+  const el = doc.createElement('div')
+  el.className = 'hs-mc-msg'
+  el.dataset.msgKey = k
+  return el
+}
+const paneOf = (...keys) => {
+  const pane = doc.createElement('div')
+  for (const k of keys) pane.appendChild(line(k))
+  return pane
+}
+const order = (pane) => [...pane.children].map((c) => c.dataset.msgKey ?? 'ROW').join(' ')
+
+test('the row keeps the spot it was said in: a pane drawn again puts it between the lines it came between', () => {
+  const r = rig([['a', '@kripparrian']], [['a', 'not-live']])
+  const pane = paneOf('m1', 'm2')
+  r.ytNotLiveShow(pane, 'a')
+  pane.appendChild(line('m3'))
+  pane.appendChild(line('m4'))
+  expect(order(pane)).toBe('m1 m2 ROW m3 m4')
+  // a switch away and back, a restore: the pane is drawn from the buffer, the row is not in it
+  const again = paneOf('m1', 'm2', 'm3', 'm4', 'm5')
+  r.ytNotLiveShow(again, 'a')
+  expect(order(again)).toBe('m1 m2 ROW m3 m4 m5')
+  r.ytNotLiveShow(again, 'a') // and a draw with the row standing adds nothing
+  expect(again.querySelectorAll('[data-hs-yt-state]').length).toBe(1)
+})
+
+test('a row said above every line goes over the first line that came after it, and goes with it when that line is cut', () => {
+  const r = rig([['a', '@kripparrian']], [['a', 'not-live']])
   const pane = doc.createElement('div')
   r.ytNotLiveShow(pane, 'a')
-  expect(pane.children.length).toBe(1)
-  pane.firstElementChild.remove() // trimmed off the top
-  r.ytNotLiveShow(pane, 'a')
-  expect(pane.children.length).toBe(0)
-  r.ytNotLiveShow(pane, 'b') // another tab is drawn in the pane
-  r.ytNotLiveShow(pane, 'a') // and back
-  expect(pane.children.length).toBe(1)
+  pane.appendChild(line('m1'))
+  pane.appendChild(line('m2'))
+  r.ytNotLiveShow(pane, 'a') // a draw the row survives notes the line under it
+  const again = paneOf('m1', 'm2', 'm3')
+  r.ytNotLiveShow(again, 'a')
+  expect(order(again)).toBe('ROW m1 m2 m3')
+  const cut = paneOf('m2', 'm3') // m1 went off the top, and the row with it
+  r.ytNotLiveShow(cut, 'a')
+  expect(order(cut)).toBe('m2 m3')
+})
+
+test('a row whose line went off the top is gone with it, not said again; another answer says it anew at the end', () => {
+  const r = rig([['a', '@kripparrian']], [['a', 'not-live']])
+  r.ytNotLiveShow(paneOf('m1', 'm2'), 'a')
+  const later = paneOf('m3', 'm4') // the pane keeps the last lines: m2 is cut
+  r.ytNotLiveShow(later, 'a')
+  expect(order(later)).toBe('m3 m4')
+  r.ytNotLiveAt.delete('a') // youtube said another word, and not-live again
+  r.ytNotLiveShow(later, 'a')
+  expect(order(later)).toBe('m3 m4 ROW')
+})
+
+test('a draw that holds only the newest lines leaves out a row that stood alone, and a later whole draw brings it', () => {
+  const r = rig([['a', '@kripparrian']], [['a', 'not-live']])
+  r.ytNotLiveShow(doc.createElement('div'), 'a')
+  const newest = paneOf('m400', 'm401')
+  r.ytNotLiveShow(newest, 'a', true)
+  expect(order(newest)).toBe('m400 m401')
+  const whole = paneOf('m1', 'm2')
+  r.ytNotLiveShow(whole, 'a', false)
+  expect(order(whole)).toBe('ROW m1 m2')
 })

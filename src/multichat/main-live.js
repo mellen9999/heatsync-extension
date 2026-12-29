@@ -66,7 +66,6 @@ function sweepPaneRows(msgsEl, id, desiredSet, existingByKey, detachedExtras) {
 
 function _renderMessagesImpl(id, opts) {
   if (editingChannel) return
-  ytNotLiveSeen(document.getElementById('hs-mc-messages'), id) // any tab drawn in the pane ends another's "said"
   // The pinned bar follows the tab on screen (same rooms inside 30s: a repaint only)
   if (typeof pinSync === 'function') pinSync(id)
   // The first-run tour card sits beside it; once it is seen this is one boolean check
@@ -366,6 +365,7 @@ function _renderMessagesImpl(id, opts) {
   }
   // …and nothing that joined the list on the way here (stream events, mentions) is newer either
   if (asOf !== null) toRender = toRender.filter((m) => ordOf(m) <= asOf)
+  const _clipped = toRender.length > _cap
   toRender = toRender.slice(-_cap)
   isProgrammaticScroll = true
 
@@ -517,7 +517,7 @@ function _renderMessagesImpl(id, opts) {
       plus: Math.round(_rp6 - _rp5),
       paintUids: _restoredPaintUids.length,
     }
-    ytNotLiveShow(msgsEl, id)
+    ytNotLiveShow(msgsEl, id, _clipped)
     cleanup.raf(() => {
       isProgrammaticScroll = false
     })
@@ -688,7 +688,7 @@ function _renderMessagesImpl(id, opts) {
 
   // Re-pin yt-status notices to the very end.
   for (const ex of detachedExtras) msgsEl.appendChild(ex)
-  ytNotLiveShow(msgsEl, id)
+  ytNotLiveShow(msgsEl, id, _clipped)
   // A mid insert restripes the side of it that shows fewer rows; an in-place
   // rebuild alone settles upward, the newest rows keeping their stripes.
   if (midTop) zebraSettleMid(msgsEl, midTop, midLow)

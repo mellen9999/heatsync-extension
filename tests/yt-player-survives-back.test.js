@@ -132,8 +132,20 @@ test('a tab switch snapshots the rows but leaves the player in the scroller', ()
     'isScrolledUp',
     'newMessageCount',
     '_TAB_CACHE_MAX',
+    'ytNotLiveNote',
     `${SNAP}\nreturn snapshotTabState`,
-  )(d, () => true, cache, new Set(), new Map(), new Map(), false, 0, 8)
+  )(
+    d,
+    () => true,
+    cache,
+    new Set(),
+    new Map(),
+    new Map(),
+    false,
+    0,
+    8,
+    () => {},
+  )
   snap('tab1')
   expect(cache.get('tab1').frag.children.length).toBe(2)
   expect(scroller.contains(frame)).toBe(true)

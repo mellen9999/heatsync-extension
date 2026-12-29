@@ -1176,6 +1176,7 @@ function snapshotTabState(tabId) {
     _tabCache.delete(tabId)
     return
   }
+  ytNotLiveNote(msgsEl, tabId) // the not-live row's place among the lines, before the pane goes to the cache
   // Capture scroll state BEFORE detaching children — once moved to a frag
   // the host's scrollHeight resets to 0 and the snapshot is useless.
   const scrollTop = msgsEl.scrollTop

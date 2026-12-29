@@ -10,10 +10,18 @@
     }
 
     .hs-mc-ts {
-      color: var(--hs-muted);
+      color: var(--hs-dim);
       font-size: 13px;
       margin-right: 4px;
       font-variant-numeric: tabular-nums;
+    }
+    /* the stamp is the dim gray on a plain row (the desktop app and the tui draw it so), the lighter gray on a zebra stripe,
+       and white on a row with a colour behind it (every fill, the red mention row, a stripe or not: same weight, later), where all text but the label is white */
+    .hs-mc-zebra .hs-mc-ts {
+      color: var(--hs-dim-stripe);
+    }
+    .hs-filled .hs-mc-ts, .hs-row-mention .hs-mc-ts {
+      color: var(--hs-fg);
     }
     /* a replay row's stamp seeks the video (vod-replay.js); the hover invert comes with role=button */
     .hs-mc-ts[data-hs-seek] {

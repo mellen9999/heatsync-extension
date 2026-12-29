@@ -579,6 +579,8 @@ function listenForSettingsChanges() {
             // rebuild (the flash). Additive-only outside the window, so a
             // removal never re-renders history ("history is sacred").
             if (hadAdds || _emoteColdLoad(pending)) reloadEmotesInPlace()
+            // a go-live row waiting on its streamer's set draws its title with it (stream-title-emotes.js)
+            streamTitlesRepaint()
             // the box reads this tab's emotes too: a chip whose picture changed or went follows
             rereadInputChips()
           })

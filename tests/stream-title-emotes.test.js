@@ -1,0 +1,273 @@
+// the stream's title on a went-live row draws the streamer's own emotes and the globals, at chat size, in
+// whichever tab the row sits. no set yet: the words, one ask a window, and a redraw when the set lands.
+import { beforeEach, describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import * as mods from '../src/lib/modifiers.js'
+import { EMOTE_TIER_ORDER, escapeHtml, resolveEmoteProviderWinner, unescapeHtml } from '../src/lib/utils.js'
+import './emote-rungs-globals.js'
+import { mainSource } from './main-src.js'
+
+globalThis.escapeHtml = escapeHtml
+globalThis.unescapeHtml = unescapeHtml
+globalThis.evictChannelEmoteCaches = () => {}
+globalThis.cleanup = { setIntervalIfVisible: () => {}, persistInterval: () => {} }
+globalThis.HS_MOD_TOKENS = mods.HS_MOD_TOKENS
+globalThis.hsModClassify = mods.hsModClassify
+globalThis.hsModBuildStyleAttr = mods.hsModBuildStyleAttr
+globalThis.hsModInjectWrapperStyle = mods.hsModInjectWrapperStyle
+globalThis.hsModComposeFilter = mods.hsModComposeFilter
+globalThis.hsModHexToHue = mods.hsModHexToHue
+globalThis.hsModPeelChain = mods.hsModPeelChain
+globalThis.HS_MOD_C_HEX_RE = /^c!#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
+globalThis.currentTab = 'other'
+globalThis.getCurrentChannel = () => 'other'
+globalThis.getLiveChannel = () => 'other'
+globalThis.linksEnabled = false
+globalThis.getSetting = () => undefined
+globalThis.resolveEmoteProviderWinner = resolveEmoteProviderWinner
+globalThis.EMOTE_TIER_ORDER = EMOTE_TIER_ORDER
+
+const {
+  _buildChannelEmoteCache: build,
+  channelEmoteCaches,
+  emoteCache,
+  inventoryEmotes,
+  processEmotes,
+  viewerPersonalEmotes,
+} = await import('../src/multichat/emotes.js')
+
+const read = (...p) => readFileSync(join(import.meta.dir, '..', ...p), 'utf8')
+const sent = []
+let hold = false // a background that has not answered yet
+let scrolled = 0
+const box = { scrollHeight: 100, scrollTop: 0 }
+const doc = { getElementById: () => box }
+const mod = new Function(
+  'escapeHtml',
+  'processEmotes',
+  'channelEmoteCaches',
+  'safeSendMessage',
+  'document',
+  'scrollMsgsToBottom',
+  'isScrolledUp',
+  'channelLegHeld',
+  `${read('src', 'multichat', 'stream-title-emotes.js')}\n` +
+    'return { streamTitleFresh, streamTitleRoom, streamTitleHtml, streamTitleAttrs, streamTitlesRepaint, streamTitleAsk, titleAsked, titleQueue }',
+)(
+  escapeHtml,
+  processEmotes,
+  channelEmoteCaches,
+  (m) => {
+    sent.push(m)
+    return hold ? new Promise(() => {}) : Promise.resolve({ ok: true })
+  },
+  doc,
+  () => scrolled++,
+  false,
+  globalThis.channelLegHeld, // emote-rooms.js, preloaded as the bundle global it is
+)
+const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
+const wait = () => new Promise((r) => setTimeout(r, 0))
+
+beforeEach(async () => {
+  for (const k of Object.keys(channelEmoteCaches)) delete channelEmoteCaches[k]
+  inventoryEmotes.clear()
+  viewerPersonalEmotes.clear()
+  emoteCache.clear()
+  mod.titleAsked.clear()
+  mod.titleQueue.length = 0
+  sent.length = 0
+  hold = false
+  scrolled = 0
+  await wait()
+})
+
+describe('the room a title reads', () => {
+  test('twitch and kick channel names; youtube and junk have none', () => {
+    expect(mod.streamTitleRoom('Cyr_7', 'twitch')).toEqual({
+      platform: 'twitch',
+      channel: 'cyr_7',
+      key: 'twitch/cyr_7',
+    })
+    expect(mod.streamTitleRoom('cyr-7', 'kick')?.platform).toBe('kick')
+    expect(mod.streamTitleRoom('cyr', undefined)?.platform).toBe('twitch')
+    expect(mod.streamTitleRoom('cyr', 'youtube')).toBeNull()
+    expect(mod.streamTitleRoom('a b', 'twitch')).toBeNull()
+    expect(mod.streamTitleRoom('', 'twitch')).toBeNull()
+  })
+})
+
+describe('a title draws the streamers own set, whatever tab the row sits in', () => {
+  test("the streamer's emote is a picture, the words around it stay words", () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    const html = mod.streamTitleHtml('hype PogU day', 'cyr', 'twitch')
+    expect(html).toContain('AAA')
+    expect(html).toContain('hype')
+    expect(html).toContain('day')
+    expect(html).not.toContain('>PogU<')
+  })
+  test("another room's emote of the same word is never borrowed: the tab you sit in does not decide", () => {
+    build('other', [stv('PogU', 'OTHER')], 'twitch')
+    build('cyr', [stv('Kappa', 'KKK')], 'twitch')
+    const html = mod.streamTitleHtml('PogU Kappa', 'cyr', 'twitch')
+    expect(html).not.toContain('OTHER')
+    expect(html).toContain('KKK')
+    expect(html).toContain('PogU')
+  })
+  test('a global draws', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    emoteCache.set('GLOBALWORD', { url: 'https://cdn.7tv.app/emote/GGG/2x.webp', source: '7tv', hash: 'GGG' })
+    expect(mod.streamTitleHtml('GLOBALWORD', 'cyr', 'twitch')).toContain('GGG')
+  })
+  test('a kick row reads the kick list, never the twitch list of the same name', () => {
+    build('cyr', [stv('PogU', 'TWITCHSIDE')], 'twitch')
+    build('cyr', [stv('PogU', 'KICKSIDE')], 'kick')
+    expect(mod.streamTitleHtml('PogU', 'cyr', 'kick')).toContain('KICKSIDE')
+    expect(mod.streamTitleHtml('PogU', 'cyr', 'kick')).not.toContain('TWITCHSIDE')
+  })
+  test('a sub emote the pool holds back stays its word (a title carries no platform tag)', () => {
+    build(
+      'cyr',
+      [
+        stv('PogU', 'AAA'),
+        {
+          name: 'cyr3Feets',
+          url: 'https://static-cdn.jtvnw.net/emoticons/v2/9/default/dark/3.0',
+          source: 'twitch',
+          tier: 1,
+        },
+      ],
+      'twitch',
+    )
+    const html = mod.streamTitleHtml('cyr3Feets', 'cyr', 'twitch')
+    expect(html).toBe('cyr3Feets')
+  })
+  test('hostile words stay escaped', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    const html = mod.streamTitleHtml('<img src=x onerror=1> PogU @bob', 'cyr', 'twitch')
+    expect(html).not.toContain('<img src=x')
+    expect(html).toContain('&lt;img')
+    expect(html).not.toContain('hs-mention')
+  })
+})
+
+describe('no set yet', () => {
+  test('the plain words, and the background is asked once per window', async () => {
+    expect(mod.streamTitleHtml('hello PogU', 'cyr', 'twitch')).toBe('hello PogU')
+    expect(mod.streamTitleHtml('hello PogU', 'cyr', 'twitch')).toBe('hello PogU')
+    await wait()
+    expect(sent).toEqual([{ type: 'stream_title_emotes', channel: 'cyr', platform: 'twitch' }])
+    expect(mod.streamTitleAsk(mod.streamTitleRoom('cyr', 'twitch'), Date.now() + 11 * 60_000)).toBe(true)
+  })
+  test('a line from history never asks and never waits: it draws what is held, else its words', async () => {
+    const old = Date.now() - 11 * 60_000
+    expect(mod.streamTitleFresh(old)).toBe(false)
+    expect(mod.streamTitleFresh(Date.now() - 60_000)).toBe(true)
+    expect(mod.streamTitleFresh(0)).toBe(false)
+    expect(mod.streamTitleFresh(undefined)).toBe(false)
+    expect(mod.streamTitleHtml('hello PogU', 'cyr', 'twitch', false)).toBe('hello PogU')
+    await wait()
+    expect(sent).toEqual([])
+    expect(mod.streamTitleAttrs('hello PogU', 'cyr', 'twitch', false)).toContain('data-hs-tdone="1"')
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    expect(mod.streamTitleHtml('hello PogU', 'cyr', 'twitch', false)).toContain('AAA')
+  })
+  test('a set already held is never asked', async () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    mod.streamTitleHtml('PogU', 'cyr', 'twitch')
+    await wait()
+    expect(sent).toEqual([])
+  })
+  test('a twitch list does not answer for a kick row: kick is asked', async () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    expect(mod.streamTitleHtml('PogU', 'cyr', 'kick')).toBe('PogU')
+    await wait()
+    expect(sent.map((m) => m.platform)).toEqual(['kick'])
+  })
+  test('youtube rows and rows with no title ask nothing', async () => {
+    mod.streamTitleHtml('PogU', 'cyr', 'youtube')
+    mod.streamTitleHtml('', 'cyr', 'twitch')
+    await wait()
+    expect(sent).toEqual([])
+  })
+  test('a burst of go-lives is bounded: the line and the memory both', async () => {
+    hold = true
+    for (let i = 0; i < 100; i++) mod.streamTitleHtml('x', `chan${i}`, 'twitch')
+    expect(mod.titleQueue.length).toBeLessThanOrEqual(12)
+    expect(mod.titleAsked.size).toBeLessThanOrEqual(40)
+    await wait()
+    expect(sent.length).toBe(1) // one at a time: the next waits for the background's answer
+  })
+})
+
+describe('the redraw when the set lands', () => {
+  const span = (title, platform = 'twitch') => {
+    const attrs = mod.streamTitleAttrs(title, 'cyr', platform)
+    const dataset = {}
+    for (const m of attrs.matchAll(/data-hs-(\w+)="([^"]*)"/g)) {
+      dataset[`hs${m[1][0].toUpperCase()}${m[1].slice(1)}`] = unescapeHtml(m[2])
+    }
+    return { dataset, innerHTML: escapeHtml(title) }
+  }
+  const root = (spans) => ({
+    querySelectorAll: (sel) => {
+      expect(sel).toBe('.hs-evt-title[data-hs-tch]:not([data-hs-tdone])')
+      return spans.filter((s) => !s.dataset.hsTdone)
+    },
+  })
+  test('a title that waited draws its pictures, once', () => {
+    const s = span('PogU time')
+    expect(s.dataset.hsTdone).toBeUndefined()
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    mod.streamTitlesRepaint(root([s]))
+    expect(s.innerHTML).toContain('AAA')
+    expect(s.dataset.hsTdone).toBe('1')
+    expect(scrolled).toBe(1)
+    const before = s.innerHTML
+    s.innerHTML = 'sentinel'
+    mod.streamTitlesRepaint(root([s]))
+    expect(s.innerHTML).toBe('sentinel') // history is sacred: drawn once with its set, never again
+    expect(before).toContain('AAA')
+  })
+  test('a title whose set has not landed stays words and keeps waiting', () => {
+    const s = span('PogU')
+    mod.streamTitlesRepaint(root([s]))
+    expect(s.innerHTML).toBe('PogU')
+    expect(s.dataset.hsTdone).toBeUndefined()
+    expect(scrolled).toBe(0)
+  })
+  test('a title drawn with its set in hand is marked done at once', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    expect(mod.streamTitleAttrs('PogU', 'cyr', 'twitch')).toContain('data-hs-tdone="1"')
+  })
+  test('the attributes carry words, never markup', () => {
+    const a = mod.streamTitleAttrs('say "hi" <b>', 'cyr', 'twitch')
+    expect(a).not.toContain('<b>')
+    expect(a).toContain('&quot;hi&quot;')
+    expect(mod.streamTitleAttrs('x', 'cyr', 'youtube')).toBe('')
+  })
+})
+
+describe('wired in', () => {
+  const MAIN = mainSource()
+  test('the went-live row draws its title through the streamers room and repaints on a landed set', () => {
+    expect(MAIN).toContain('streamTitleHtml(look.title, chLc, evtPlat, titleFresh)')
+    expect(MAIN).toContain('streamTitleAttrs(look.title, chLc, evtPlat, titleFresh)')
+    expect(MAIN).toContain('streamTitlesRepaint()')
+  })
+  test('the background reads the set the way a joined room does, quietly, for a twitch or kick name only', () => {
+    const bg = read('src', 'background', '07-handle-message.js')
+    const h = bg.slice(
+      bg.indexOf("message.type === 'stream_title_emotes'"),
+      bg.indexOf("message.type === 'get_picker_emotes'"),
+    )
+    expect(h).toContain('fetchChannelOwnerEmotes(channel, null, platform, true)')
+    expect(h).toContain("message.platform === 'kick'")
+    expect(h).toContain('^[a-z0-9_-]{1,64}$')
+  })
+  test('the module is in the bundle list, after the emote modules', () => {
+    const b = read('build.js')
+    expect(b.indexOf("'stream-title-emotes.js'")).toBeGreaterThan(b.indexOf("'emote-rooms.js'"))
+  })
+})

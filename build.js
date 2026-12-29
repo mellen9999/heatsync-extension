@@ -1028,6 +1028,7 @@ const MULTICHAT_MODULES = [
   'fill-family.js',
   'fill-touch.js',
   'stream-line-ids.js',
+  'stream-title-emotes.js',
   'name-marks.js',
   'name-marks-data.js',
   'mod-toolbar.js',

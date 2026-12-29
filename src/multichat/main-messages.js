@@ -144,10 +144,12 @@ function buildMessageDiv(m, tabId) {
         ? `<span class="${evtCls}" data-username="${escapeHtml(ch)}"${platAttr}${evt.attrs} style="${escapeHtml(evt.style)}">${evt.inner}</span>`
         : `<a href="${escapeHtml(streamEventUrl(evtPlat, ch).replace(/#hs-live$/, ''))}" target="_blank" rel="noopener noreferrer" class="${evtCls}" data-username="${escapeHtml(ch)}"${platAttr}${evt.attrs} style="${escapeHtml(evt.style)}">${evt.inner}</a>`)
     const textAfterChannel = escapeHtml(m.text).replace(/^\[[^\]]+\]\s*/, '')
+    // a line from history never asks for the streamer's set (stream-title-emotes.js); a go-live heard just now does
+    const titleFresh = streamTitleFresh(m.time)
     const actionHtml = look
       ? `<span class="hs-evt-what">${escapeHtml(look.glyph)} ${escapeHtml(look.what)}</span>${
           look.title
-            ? `<span class="hs-evt-sep"> \u00B7 </span><span class="hs-evt-title">${escapeHtml(look.title)}</span>`
+            ? `<span class="hs-evt-sep"> \u00B7 </span><span class="hs-evt-title"${streamTitleAttrs(look.title, chLc, evtPlat, titleFresh)}>${streamTitleHtml(look.title, chLc, evtPlat, titleFresh)}</span>`
             : ''
         }`
       : textAfterChannel.replace(

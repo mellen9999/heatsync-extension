@@ -52,7 +52,8 @@ describe('the row wears it', () => {
   )
   test('a look row keeps the olive fill and its name cutout, with an escaped title and the dim dot', () => {
     expect(branch).toContain('const evFill = eventFill(m.eventClass)')
-    expect(branch).toContain('escapeHtml(look.title)')
+    // the title is escaped inside streamTitleHtml (stream-title-emotes.js) before its emotes are drawn
+    expect(branch).toContain('streamTitleHtml(look.title, chLc, evtPlat, titleFresh)')
     expect(branch).toContain('hs-evt-sep')
   })
   test('the three producers store the title with the row', () => {

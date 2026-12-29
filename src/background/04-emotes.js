@@ -164,7 +164,8 @@ function refreshOwnerEmotes(senderKeys, wait = OWNER_REFRESH_MS) {
 }
 
 // Fetch channel owner's emotes (public API) + third-party channel emotes
-async function fetchChannelOwnerEmotes(channelName, channelId = null, platform = 'twitch') {
+// `quiet`: a read nobody asked to watch (a go-live row's title set) says nothing in the overlay's status bar
+async function fetchChannelOwnerEmotes(channelName, channelId = null, platform = 'twitch', quiet = false) {
   const key = chKey(platform, channelName)
   // Skip if already fetched, or currently loading (sentinel prevents race)
   const cached = channelEmotesMap[key]
@@ -198,7 +199,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
 
   try {
     // Show loading indicator
-    if (!held) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_channel') })
+    if (!held && !quiet) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_channel') })
 
     // Fetch heatsync emotes + resolve the platform channel ID in PARALLEL (both
     // needed before third-party fetch). IMPORTANT: each platform resolves its
@@ -245,7 +246,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     // Fetch third-party emotes in PARALLEL — broadcast progressively as each provider
     // returns so the user sees BTTV/FFZ instantly while 7TV resolves (avoids "no emotes
     // until everything's done"). Keep slots fixed so priority order is stable.
-    if (!held) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_third') })
+    if (!held && !quiet) broadcastToTabs({ type: 'loading_status', text: bgT('bg_loading_third') })
     const slots = { bttv: [], ffz: [], sevenTV: [], twitch: [], kick: [] }
     const failed = { bttv: false, ffz: false, sevenTV: false, twitch: false, kick: false }
     let sevenTVResult = null
@@ -492,7 +493,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     )
 
     // Hide loading indicator
-    if (!held) broadcastToTabs({ type: 'loading_status', done: true })
+    if (!held && !quiet) broadcastToTabs({ type: 'loading_status', done: true })
 
     // Broadcast to content scripts (include channel owner name for filtering). A refresh that found the very set the
     // tabs hold (same rows, same outage line) tells nobody: the cached copy went out when this fetch began.
@@ -524,7 +525,7 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
   } catch (error) {
     log(' ❌ Channel emotes fetch failed:', error.message || error)
     // a cold fetch that failed says so (the retry alarm below is already armed); a held set keeps drawing quietly
-    if (!held) broadcastToTabs({ type: 'loading_status', failed: true })
+    if (!held && !quiet) broadcastToTabs({ type: 'loading_status', failed: true })
     // A failed REFETCH must fall back to the stale copy, not erase it — the
     // old `delete` here threw away a restored cache on one transient 7TV/BTTV
     // flake during the post-reload herd, leaving the channel emote-less for

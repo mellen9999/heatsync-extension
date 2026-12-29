@@ -1309,6 +1309,19 @@ async function handleMessage(message, sender, sendResponse) {
       sendResponse({ count: totalEmotes })
     })()
     return true
+  } else if (message.type === 'stream_title_emotes') {
+    // a go-live row's title is drawn with its streamer's set (multichat/stream-title-emotes.js): read it the way a
+    // joined room's is. the set arrives as a channel_emotes_update; this answers when the fetch settles. a cached set
+    // is a no-op (the TTL inside), and the map is capped at 20 channels with the ones in use kept.
+    ;(async () => {
+      if (initPromise) await initPromise
+      const channel = String(message.channel || '').toLowerCase()
+      const platform = message.platform === 'kick' ? 'kick' : message.platform === 'twitch' ? 'twitch' : ''
+      if (!platform || !/^[a-z0-9_-]{1,64}$/.test(channel)) return sendResponse({ ok: false })
+      await fetchChannelOwnerEmotes(channel, null, platform, true).catch(() => {})
+      sendResponse({ ok: true })
+    })()
+    return true
   } else if (message.type === 'get_picker_emotes') {
     // Return immediately with whatever's cached. If channel emotes aren't
     // ready, trigger the fetch but DON'T poll-wait — fetchChannelOwnerEmotes

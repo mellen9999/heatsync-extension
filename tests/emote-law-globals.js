@@ -34,7 +34,9 @@ const { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit, lawNote
   `${READ}\nreturn { lawReadCtx, lawReadWord, hsMsgRefsMap, lawScopeOf, lawScopedHit, lawNoteTier }`,
 )(globalThis[LAW_GLOBAL])
 const ROOMS = readFileSync(join(ROOT, 'src', 'multichat', 'emote-rooms.js'), 'utf8')
-const rooms = new Function(`${ROOMS}\nreturn { channelLeg, channelRoomNames, channelLegPut, channelScanPut }`)()
+const rooms = new Function(
+  `${ROOMS}\nreturn { channelLeg, channelRoomNames, channelLegHeld, channelLegPut, channelScanPut }`,
+)()
 // `_acPicKey` (input.js: a picture across size, format and host) is what emote-law-send.js stamps as
 // the law's `pic`; a harness that carves that file gets it here as a global, as the bundle has it
 const INPUT = readFileSync(join(ROOT, 'src', 'multichat', 'input.js'), 'utf8')

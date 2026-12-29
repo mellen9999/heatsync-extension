@@ -32,6 +32,19 @@ function channelRoomNames(set, platform) {
 }
 
 /**
+ * Has this platform's own list landed in the set (a twitch list does not answer for a kick row). A set with no
+ * per-platform lists (the page scan's, a fixture) is one room: held when it holds anything.
+ * @param {Map|null|undefined} set a channelEmoteCaches entry
+ * @param {string} [platform] twitch | kick | youtube (yt)
+ */
+function channelLegHeld(set, platform) {
+  if (!(set instanceof Map)) return false
+  const legs = CHANNEL_LEGS.get(set)
+  const p = channelLeg(platform)
+  return legs && p ? !!legs.held[p] : set.size > 0
+}
+
+/**
  * File a platform's whole list and re-read the set from its lists, in place (callers hold the
  * Map): twitch's names, then kick's, then youtube's, then what the page scan found.
  * @param {Map} set

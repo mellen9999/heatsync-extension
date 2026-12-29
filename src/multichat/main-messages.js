@@ -2010,7 +2010,7 @@ function showYtSendingRow(id, text) {
     if (!div) return
     div.dataset.hsSending = id
     stampZebra(div, msg, msgsEl.lastElementChild)
-    msgsEl.querySelector('.hs-mc-empty')?.remove()
+    msgsEl.querySelector('.hs-mc-empty:not([data-hs-yt-state])')?.remove() // the not-live line is a row of the list, not the placeholder
     msgsEl.appendChild(div)
     scheduleScrollPin(msgsEl)
     const row = { id, text: _ytEchoKey(text), div, timer: null }
@@ -2096,9 +2096,10 @@ function appendMessage(msg, tabId) {
 
   // Remove "no messages" placeholder. It's always the sole/first child (see
   // isMsgsElEmpty), so an O(1) firstChild check beats a descendant querySelector
-  // on every appended message.
+  // on every appended message. The youtube not-live line is no placeholder: a row of the list
+  // that the lines after it push up, it goes when the list trims it.
   const first = msgsEl.firstElementChild
-  if (first?.classList.contains('hs-mc-empty')) first.remove()
+  if (first?.classList.contains('hs-mc-empty') && !first.hasAttribute('data-hs-yt-state')) first.remove()
 
   // Compute key first so we can skip if a node with this key already exists
   // (IRC reconnect, replay echo, dual-send race — all paths benefit from

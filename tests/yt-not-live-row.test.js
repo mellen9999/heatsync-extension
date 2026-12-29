@@ -87,7 +87,7 @@ function rig(urls, status) {
     'trimChildren',
     'noticeStampHtml',
     'ytLegSince',
-    `${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow }`,
+    `${grab('ytNotLiveSeen')}${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow }`,
   )(
     doc,
     escapeHtml,
@@ -175,4 +175,69 @@ test('the row is left aligned, a plain row of the message list that scrolls up w
   // new messages land after the row: it moves up the list as they come
   expect(box.firstElementChild).toBe(row)
   expect(row.nextElementSibling?.className).toBe('hs-mc-msg')
+})
+
+// 12-29 mellen: "the not-live line is not going up in chat like a normal message". Three things put it back at the bottom:
+// the render's sweep detached it to pin it again at the end, the first line appended took it for the empty-list
+// placeholder when it was the first child, and a row trimmed off the top was said again under the lines.
+const LIVE_SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-live.js'), 'utf8')
+const MESSAGES_SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-messages.js'), 'utf8')
+
+test('a render keeps the not-live row where it is; any other yt-status pin of the tab is pinned again at the end', () => {
+  const a = LIVE_SRC.indexOf('function sweepPaneRows(')
+  const sweep = new Function(
+    'removeRow',
+    '_msgKeyIndex',
+    `${LIVE_SRC.slice(a, LIVE_SRC.indexOf('\n}\n', a) + 3)}; return sweepPaneRows`,
+  )((el) => el.remove(), new Set())
+  const box = doc.createElement('div')
+  const row = (state) => {
+    const el = doc.createElement('div')
+    el.className = 'hs-mc-empty'
+    el.dataset.hsYtStatus = '1'
+    el.dataset.hsYtStatusTab = 't1'
+    if (state) el.dataset.hsYtState = state
+    return el
+  }
+  const msg = (k) => {
+    const el = doc.createElement('div')
+    el.className = 'hs-mc-msg'
+    el.dataset.msgKey = k
+    return el
+  }
+  const notLive = row('not-live')
+  const notice = row('')
+  for (const el of [msg('a'), notLive, msg('b'), notice]) box.appendChild(el)
+  const detached = []
+  const out = sweep(box, 't1', new Set(['a', 'b']), new Map(), detached)
+  expect(out.kept).toBe(1)
+  expect(detached).toEqual([notice])
+  expect([...box.children].map((c) => c.dataset.msgKey ?? 'row')).toEqual(['a', 'row', 'b'])
+  expect(box.children[1]).toBe(notLive)
+})
+
+test('the first line appended, and a line we sent, leave the not-live row in the list', () => {
+  expect(MESSAGES_SRC).toContain(
+    "if (first?.classList.contains('hs-mc-empty') && !first.hasAttribute('data-hs-yt-state')) first.remove()",
+  )
+  expect(MESSAGES_SRC).toContain("msgsEl.querySelector('.hs-mc-empty:not([data-hs-yt-state])')?.remove()")
+})
+
+test('a row the lines trimmed off the top is not said again under them; another tab drawn, or another answer, says it anew', () => {
+  const r = rig(
+    [['a', '@kripparrian']],
+    [
+      ['a', 'not-live'],
+      ['b', 'connected'],
+    ],
+  )
+  const pane = doc.createElement('div')
+  r.ytNotLiveShow(pane, 'a')
+  expect(pane.children.length).toBe(1)
+  pane.firstElementChild.remove() // trimmed off the top
+  r.ytNotLiveShow(pane, 'a')
+  expect(pane.children.length).toBe(0)
+  r.ytNotLiveShow(pane, 'b') // another tab is drawn in the pane
+  r.ytNotLiveShow(pane, 'a') // and back
+  expect(pane.children.length).toBe(1)
 })

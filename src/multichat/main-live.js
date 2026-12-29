@@ -3,13 +3,16 @@
 // no wrapper here: the IIFE is the bundle's.
 
 // PASS A of the render: the rows on screen, by key. A second copy of a key goes, a yt-status pin
-// of this tab is detached to be pinned again at the end, and a row the render no longer wants
-// goes. Returns whether a removal left the rows under it out of stripe phase, and from where.
+// of this tab is detached to be pinned again at the end (the not-live line is no pin: it is a row of the
+// list, it stays where it was said and scrolls up with the lines after it), and a row the render no
+// longer wants goes. Returns whether a removal left the rows under it out of stripe phase, and from where,
+// and how many such rows stayed.
 function sweepPaneRows(msgsEl, id, desiredSet, existingByKey, detachedExtras) {
   // a row removed below another leaves the rows under it a beat out of phase;
   // the lowest such gap is where the upward restripe starts
   let zebraGap = false
   let zebraGapBelow = null
+  let kept = 0
   const dropRow = (c) => {
     if (c.previousElementSibling) {
       zebraGap = true
@@ -26,6 +29,11 @@ function sweepPaneRows(msgsEl, id, desiredSet, existingByKey, detachedExtras) {
   for (let i = 0; i < msgsEl.children.length; ) {
     const c = msgsEl.children[i]
     if (c.dataset?.hsYtStatus && c.dataset?.hsYtStatusTab === String(id)) {
+      if (c.dataset.hsYtState === 'not-live') {
+        kept++
+        i++
+        continue
+      }
       detachedExtras.push(c)
       c.remove() // yt-status pins aren't tracked in indices
       continue
@@ -53,11 +61,12 @@ function sweepPaneRows(msgsEl, id, desiredSet, existingByKey, detachedExtras) {
     }
     i++
   }
-  return { zebraGap, zebraGapBelow }
+  return { zebraGap, zebraGapBelow, kept }
 }
 
 function _renderMessagesImpl(id, opts) {
   if (editingChannel) return
+  ytNotLiveSeen(document.getElementById('hs-mc-messages'), id) // any tab drawn in the pane ends another's "said"
   // The pinned bar follows the tab on screen (same rooms inside 30s: a repaint only)
   if (typeof pinSync === 'function') pinSync(id)
   // The first-run tour card sits beside it; once it is seen this is one boolean check
@@ -531,7 +540,7 @@ function _renderMessagesImpl(id, opts) {
   const existingByKey = _rmExistingByKey
   existingByKey.clear()
   const detachedExtras = []
-  const { zebraGap, zebraGapBelow } = sweepPaneRows(msgsEl, id, desiredSet, existingByKey, detachedExtras)
+  const { zebraGap, zebraGapBelow, kept } = sweepPaneRows(msgsEl, id, desiredSet, existingByKey, detachedExtras)
   if (zebraGap) zebraRepaintUp(msgsEl, zebraGapBelow?.isConnected ? zebraGapBelow : null)
 
   // Bulletproof sticky-bottom: if the user hasn't scrolled up via input,
@@ -690,7 +699,7 @@ function _renderMessagesImpl(id, opts) {
   // pins is a leak. trimMessagesEl removes from the front (oldest first)
   // and keeps indices in sync.
   const hardCap =
-    toRender.length + detachedExtras.length + (msgsEl.querySelector(':scope > #hs-mc-embed-player') ? 1 : 0)
+    toRender.length + detachedExtras.length + kept + (msgsEl.querySelector(':scope > #hs-mc-embed-player') ? 1 : 0)
   if (msgsEl.children.length > hardCap) trimMessagesEl(msgsEl, hardCap)
 
   // Re-apply expanded stacks (only relevant when full rebuild fired).

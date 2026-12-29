@@ -71,7 +71,7 @@ test('nothing to drop: nothing moves, no restripe asked for', () => {
   const r = rig(['a', 'b', 'c'])
   const out = r.sweepPaneRows(r.msgsEl, 'live', new Set(['a', 'b', 'c']), new Map(), [])
   expect(r.ids()).toEqual(['r0', 'r1', 'r2'])
-  expect(out).toEqual({ zebraGap: false, zebraGapBelow: null })
+  expect(out).toEqual({ zebraGap: false, zebraGapBelow: null, kept: 0 })
 })
 
 test("this tab's youtube status pin is set aside, another tab's goes, the docked player stays", () => {

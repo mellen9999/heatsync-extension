@@ -48,8 +48,28 @@ function ytNotLiveRow(msgsEl, tabId, words) {
  * and the desktop app say it.
  */
 function ytNotLiveShow(msgsEl, tabId) {
+  ytNotLiveSeen(msgsEl, tabId)
   if (ytLegStatus.get(tabId) !== 'not-live') return
+  if (msgsEl.dataset.hsYtSaid === String(tabId)) return
   const h = /(?:youtube\.com\/)?(@[\w.-]+)/i.exec(ytSubscribedUrls.get(tabId) || '')?.[1]
   const words = t('mc_social_yt_not_live')
-  if (ytNotLiveRow(msgsEl, tabId, h ? `${words} (${h})` : words)) trimChildren(msgsEl, 150)
+  if (!ytNotLiveRow(msgsEl, tabId, h ? `${words} (${h})` : words)) return
+  msgsEl.dataset.hsYtSaid = String(tabId)
+  trimChildren(msgsEl, 150)
+}
+
+/**
+ * The pane says a tab's not-live row once for as long as it holds that tab: a row trimmed off the top by the lines after
+ * it is gone, not said again under them. Any draw of another tab ends that, so a switch back says it anew.
+ * @param {HTMLElement | null} msgsEl
+ * @param {string} tabId
+ */
+function ytNotLiveSeen(msgsEl, tabId) {
+  if (msgsEl && msgsEl.dataset.hsYtSaid !== undefined && msgsEl.dataset.hsYtSaid !== String(tabId))
+    delete msgsEl.dataset.hsYtSaid
+}
+
+/** youtube changed its word for a tab: the next not-live answer is said anew */
+function ytNotLiveForget() {
+  document.getElementById('hs-mc-messages')?.removeAttribute('data-hs-yt-said')
 }

@@ -3,6 +3,7 @@
  *
  *   bun run test:picker-scroll   (builds dist/chrome in THIS checkout, then runs this)
  *   HS_PICKER_SECONDS=45 HS_PICKER_COUNT=4000 bun scripts/render-picker-scroll.ts   (the long soak)
+ *   HS_PICKER_CPU=3 bun scripts/render-picker-scroll.ts   (a slow runner's phase)
  *
  * A big set: the room's 7tv + bttv + ffz, your globals, your own set, favorites and recents. The picker is opened and
  * scrolled up and down by wheel and by scrollTop jumps. Each step reads, after the list has had a moment to settle:
@@ -214,6 +215,8 @@ try {
       const holes = [...g.querySelectorAll('.hs-mc-picker-chunk:not(.hs-mc-chunk-ready)')].filter(inView).length
       const mem = (performance as any).memory
       const first = tiles.find((t) => t.getBoundingClientRect().bottom > r.top + 30)
+      // the tile itself: a name is not enough, a favorite and its twin in the set carry one (see anchorY)
+      ;(window as any).__anchor = first || null
       return {
         top: g.scrollTop,
         max: g.scrollHeight - g.clientHeight,
@@ -233,6 +236,8 @@ try {
   // main-thread busy time (CDP), so idle cost can be read as a rate: what the page costs while nobody touches it
   const cdp = await c.newCDPSession(p)
   await cdp.send('Performance.enable')
+  // HS_PICKER_CPU=3: the page's main thread slowed that many times, a starved runner's phase on a desk (the soak lands its steps elsewhere)
+  if (process.env.HS_PICKER_CPU) await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.HS_PICKER_CPU) })
   const busy = async () => {
     const m = (await cdp.send('Performance.getMetrics')).metrics as { name: string; value: number }[]
     return m.find((x) => x.name === 'TaskDuration')?.value ?? 0
@@ -243,15 +248,14 @@ try {
     const b = await busy()
     return Math.round(((b - a) / (ms / 1000)) * 1000) // ms of main-thread work per second
   }
-  const yOf = (name: string) =>
-    p.evaluate(
-      ([g, n]: [string, string]) => {
-        const grid = document.querySelector(g) as HTMLElement
-        const t = [...grid.querySelectorAll('.hs-mc-picker-emote-wrap')].find((x) => (x as HTMLElement).dataset.name === n)
-        return t ? Math.round(t.getBoundingClientRect().top - grid.getBoundingClientRect().top) : null
-      },
-      [GRID, name] as [string, string],
-    )
+  // where the tile the last probe took as the reader's anchor stands now, in the grid; null once its chunk is given back.
+  // By the tile, never by its name: a favorite and its twin in the set share one (nightly 12-29: heatsync11 stood in two
+  // chunks 461px apart, and the name found the upper copy once its chunk was filled while the tile in hand had not moved)
+  const anchorY = () =>
+    p.evaluate((g: string) => {
+      const t = (window as any).__anchor as HTMLElement | null
+      return t?.isConnected ? Math.round(t.getBoundingClientRect().top - (document.querySelector(g) as HTMLElement).getBoundingClientRect().top) : null
+    }, GRID)
   const idle0 = await idleRate(3000)
   const rss0 = rssMB()
   let rssMax = rss0
@@ -301,8 +305,12 @@ try {
     if (now.anchor) {
       // what the reader is looking at must not move on its own once the list has settled (a chunk handed back above them)
       await p.waitForTimeout(500)
-      const y = await yOf(now.anchor)
-      if (y !== null) maxDrift = Math.max(maxDrift, Math.abs(y - now.anchorY))
+      const y = await anchorY()
+      if (y !== null) {
+        const d = Math.abs(y - now.anchorY)
+        if (d > 48) console.log(`drift ${d}px at step ${steps} (mode ${mode}, ${now.anchor}, y ${now.anchorY} -> ${y}, top ${now.top}, max ${now.max})`)
+        maxDrift = Math.max(maxDrift, d)
+      }
     }
     maxImgs = Math.max(maxImgs, now.imgs)
     maxNodes = Math.max(maxNodes, now.nodes)
@@ -312,6 +320,32 @@ try {
       check(false, `the picker stayed open (closed at step ${steps})`)
       break
     }
+  }
+  // two tiles of one name (a favorite and its twin in the set) are two tiles: the reader's anchor is the one in hand, so
+  // the one above it filling in or going out never reads as a jump. The twin pair is put on screen on purpose here: in the
+  // soak it is a matter of where a step lands (the nightly's 461px, in one run phase of ten)
+  await p.$eval(GRID, (g: HTMLElement) => (g.scrollTop = 0))
+  await p.waitForTimeout(1200)
+  const twin = await p.evaluate((g: string) => {
+    const grid = document.querySelector(g) as HTMLElement
+    const seen = new Map<string, HTMLElement>()
+    for (const t of grid.querySelectorAll('.hs-mc-picker-emote-wrap') as unknown as HTMLElement[]) {
+      const n = t.dataset.name || ''
+      const a = seen.get(n)
+      if (a) return { name: n, gap: Math.round(t.getBoundingClientRect().top - a.getBoundingClientRect().top), second: Math.round(t.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop) }
+      seen.set(n, t)
+    }
+    return null
+  }, GRID)
+  check(twin !== null, `two tiles share a name in the filled list${twin ? ` (${twin.name}, ${twin.gap}px apart)` : ''}`)
+  if (twin) {
+    await p.$eval(GRID, (g: HTMLElement, y: number) => (g.scrollTop = y - 31), twin.second) // the second copy is the first tile under the top edge
+    await p.waitForTimeout(900)
+    const at = await probe()
+    await p.waitForTimeout(900)
+    const y = await anchorY()
+    check(at.anchor === twin.name, `the reader's anchor is the second of the two (${at.anchor})`)
+    check(y !== null && Math.abs(y - at.anchorY) <= 48, `a tile with a twin holds its place (${at.anchorY} -> ${y})`)
   }
   // settle, then the last read
   await p.waitForTimeout(1500)

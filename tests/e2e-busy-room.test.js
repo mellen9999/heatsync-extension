@@ -6,7 +6,15 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { BUSY_LINES, linesInWindow, NoBusyRoom, noBusyReason, PROBES, pickBusy } from '../scripts/e2e/busy-room.ts'
+import {
+  BUSY_LINES,
+  HOT_LINES,
+  linesInWindow,
+  NoBusyRoom,
+  noBusyReason,
+  PROBES,
+  pickBusy,
+} from '../scripts/e2e/busy-room.ts'
 import { runConfirmed } from '../scripts/e2e/confirm-run.ts'
 
 const read = (f) => readFileSync(join(import.meta.dir, '..', f), 'utf8')
@@ -39,6 +47,14 @@ describe('pickBusy', () => {
       { slug: 'b', lines: 90 },
       { slug: 'c', lines: BUSY_LINES },
     ])
+  })
+
+  test('a hot room waits behind the calmer busy ones, and takes a seat only when they run out', async () => {
+    const m = { hot1: HOT_LINES, a: 40, hot2: HOT_LINES + 5, b: 120 }
+    expect((await pickBusy(['hot1', 'a', 'hot2', 'b'], 2, said(m))).busy).toEqual(['a', 'b'])
+    expect((await pickBusy(['hot1', 'a', 'hot2', 'b'], 3, said(m))).busy).toEqual(['a', 'b', 'hot1'])
+    expect((await pickBusy(['hot1', 'hot2'], 1, said(m))).busy).toEqual(['hot1'])
+    expect((await pickBusy(['hot1', 'a'], 2, said({ hot1: HOT_LINES, a: 3 }))).busy).toEqual(['hot1'])
   })
 
   test('a room that did not answer, or whose ask threw, is not busy', async () => {

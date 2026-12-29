@@ -19,6 +19,7 @@ import {
   ffYtWall,
   info,
   liveChannels,
+  liveKickCalmer,
   liveYtVideo,
   ok,
   panel,
@@ -111,11 +112,18 @@ async function kick(ff: FF, p: Page) {
   else if (!br.noChannel || br.shown || br.gutter > 2) bad(browseBad, br)
   else if (!br.mounted) bad('ff kick: browse took the panel out of the page (its state is kept hidden)', br)
   else ok('ff kick: browse reads as no channel, the panel hidden and the page whole', browseBad)
+  // the hop lands on a room that is busy by its lines: the first card on browse can be a quiet room (nightly 12-29: a
+  // chess channel that took 4 lines a minute read "chat did not flow in 45s" on both runs)
+  const busy = (await liveKickCalmer(3).catch(() => [] as string[])).filter((c) => c !== a)
   const to = await ff.page<string>(`
-    const h = [...document.querySelectorAll('a[href^="/"]')].map((x) => x.getAttribute('href') || '')
-      .filter((h) => /^\\/[A-Za-z0-9_-]{3,}$/.test(h) && !/^\\/(browse|categories|following|search|login|signup|terms|privacy|dmca)/.test(h) && h.slice(1).toLowerCase() !== '${a}')[0]
-    if (h) document.querySelector('a[href="' + h + '"]').click()
-    return (h || '').slice(1).toLowerCase()`)
+    const busy = ${JSON.stringify(busy)}
+    const cards = [...document.querySelectorAll('a[href^="/"]')].map((x) => x.getAttribute('href') || '')
+      .filter((h) => /^\\/[A-Za-z0-9_-]{3,}$/.test(h) && !/^\\/(browse|categories|following|search|login|signup|terms|privacy|dmca)/.test(h) && h.slice(1).toLowerCase() !== '${a}')
+    const h = cards.find((c) => busy.includes(c.slice(1).toLowerCase())) || (busy[0] ? '/' + busy[0] : cards[0])
+    if (!h) return ''
+    const card = document.querySelector('a[href="' + h + '"]')
+    if (card) card.click(); else window.next?.router?.push(h)
+    return h.slice(1).toLowerCase()`)
   if (!to) bad('ff kick: no channel card on browse')
   else {
     await sleep(4000)

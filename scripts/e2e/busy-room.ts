@@ -18,6 +18,14 @@
 /** lines in the last WINDOW_S seconds for a room to count as busy */
 export const BUSY_LINES = 30
 export const WINDOW_S = 60
+/**
+ * lines in the window at which a room is too hot to read a leg on: /api/recent answers its last 200
+ * lines, so a room whose whole answer sits inside the minute is at least that and may be many times it
+ * (nightly 12-29: cuffem filled it and flowed ~600 rows a 45s window against ~150 in a room that took
+ * 114 lines; the kick page starved, clicks and presses timed out in three jobs). A hot room is read on
+ * only when too few calmer busy ones are live.
+ */
+export const HOT_LINES = 200
 /** rooms asked about, in list order, before giving up */
 export const PROBES = 20
 
@@ -39,8 +47,10 @@ export function linesInWindow(messages: { ts?: string }[], now: number, windowS 
 export type Look = { slug: string; lines: number | null }
 
 /**
- * The first `n` candidates that are busy, asked in order and stopped at `n`. `ask` gives a room's lines
- * in the window, or null when it could not be asked (an unanswered room is not a busy one).
+ * The first `n` candidates that are busy, asked in order and stopped at `n`; a hot room (HOT_LINES or
+ * more) waits behind the calmer busy ones and fills a seat only when the list runs out of them. `ask`
+ * gives a room's lines in the window, or null when it could not be asked (an unanswered room is not a
+ * busy one).
  */
 export async function pickBusy(
   candidates: string[],
@@ -48,15 +58,17 @@ export async function pickBusy(
   ask: (slug: string) => Promise<number | null>,
   probes = PROBES,
 ): Promise<{ busy: string[]; looked: Look[] }> {
-  const busy: string[] = []
+  const calm: string[] = []
+  const hot: string[] = []
   const looked: Look[] = []
   for (const slug of candidates.slice(0, probes)) {
     const lines = await ask(slug).catch(() => null)
     looked.push({ slug, lines })
-    if (lines !== null && lines >= BUSY_LINES) busy.push(slug)
-    if (busy.length >= n) break
+    if (lines !== null && lines >= HOT_LINES) hot.push(slug)
+    else if (lines !== null && lines >= BUSY_LINES) calm.push(slug)
+    if (calm.length >= n) break
   }
-  return { busy, looked }
+  return { busy: [...calm, ...hot].slice(0, n), looked }
 }
 
 /** the reason a scenario is skipped: what was wanted, what was looked at and what each room said */

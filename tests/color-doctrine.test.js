@@ -515,7 +515,7 @@ describe('single-definition colours', () => {
     expect(js).toMatch(/HS_MOD_GREEN = '#00ad03'/)
   })
 
-  test("dim gray is used for exactly these roles: reply-context, the reply prefix in the message box, a send chip that is off, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a blocked emote's dashed box in an expanded stack, the dot between a went-live / switched row and its title (as the terminal draws it), and in a message menu a name inside a row", () => {
+  test("dim gray is used for exactly these roles: reply-context, the reply prefix in the message box, a send chip that is off, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a blocked emote's dashed box in an expanded stack, the dot between a went-live / switched row and its title (as the terminal draws it), in a message menu a name inside a row, and a user card's labels and meta", () => {
     const users = []
     for (const f of readdirSync(STYLES).filter((x) => x.endsWith('.css'))) {
       const css = readFileSync(join(STYLES, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -539,6 +539,8 @@ describe('single-definition colours', () => {
       '.hs-mc-msg.hs-mc-msg-cleared .hs-mc-text, .hs-mc-msg.hs-mc-msg-cleared .hs-mc-text *',
       '.hs-mc-msg:is(.hs-mc-notice-ban, .hs-mc-notice-timeout, .hs-mc-notice-unban, .hs-mc-notice-untimeout, .hs-mc-notice-mod-add, .hs-mc-notice-mod-remove, .hs-mc-notice-vip-add, .hs-mc-notice-vip-remove, .hs-mc-notice-delete, .hs-mc-notice-mode) .hs-mc-system-text',
       '.hs-mc-reply-ctx',
+      // a user card's labels and meta (21-site-slots.css): its values, buttons and links keep the card's white
+      ':is(.hs-card-sheet-row dt, .hs-card-plat, .hs-card-meta, .hs-card-pronouns, .hs-card-socials span, .hs-card-mutual-n, .hs-card-recent-head, .hs-card-log-ts, .hs-card-mod-ch)',
       '.hs-mc-set-range',
       '.hs-mc-set-range::-moz-range-track',
       '.hs-mc-set-subtab-body, .hs-mc-set-subtabs',

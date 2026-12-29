@@ -13,6 +13,12 @@
       --hs-card-danger: var(--hs-red);
       --hs-card-bg: var(--hs-bg);
     }
+    /* the card's labels and meta in the palette's dim gray (the desktop and the tui draw them so); its values, buttons
+       and links keep the card's white. the copy's --hs-card-dim also dims the buttons, so it cannot be the one to move.
+       same weight as the copy's rules, and this sheet comes after it */
+    :is(.hs-card-sheet-row dt, .hs-card-plat, .hs-card-meta, .hs-card-pronouns, .hs-card-socials span, .hs-card-mutual-n, .hs-card-recent-head, .hs-card-log-ts, .hs-card-mod-ch) {
+      color: var(--hs-dim);
+    }
 
     /* 21-brand-rows.css: the body text on a fill, the label of a plain rule row, and the name's cutout */
     .hs-filled,

@@ -69,6 +69,24 @@ test('a long channel name still ends in an ellipsis inside its cap', () => {
   expect(base).toMatch(/text-overflow:\s*ellipsis/)
 })
 
+// ── card ────────────────────────────────────────────────────────────────────
+test('the card draws its labels and meta in the palette dim gray, its values and buttons in white', () => {
+  const slots = css('21-site-slots.css')
+  const m = /\n\s*:is\(([^)]*)\)\s*\{\s*color:\s*var\(--hs-dim\)/.exec(slots)
+  expect(m).not.toBeNull()
+  const picked = m[1].split(',').map((x) => x.trim())
+  expect(picked).toContain('.hs-card-sheet-row dt')
+  // a value, a button or a link is not in the list; every name in it is a rule of the copied card sheet
+  expect(picked.join(' ')).not.toMatch(/\bdd\b|action|btn|link/)
+  const sheet = css('20-card.css')
+  for (const sel of picked) {
+    for (const cls of sel.match(/\.hs-card-[a-z-]+/g)) expect(sheet).toContain(cls)
+  }
+  // the slot the sheet's buttons read stays white (the dim gray is only for what the list names)
+  expect(slots).toMatch(/--hs-card-dim:\s*var\(--hs-fg\)/)
+  expect(css('01-brand-tokens.css')).toMatch(/--brand-dim:\s*#808080/)
+})
+
 // ── rows ────────────────────────────────────────────────────────────────────
 test('rows run edge to edge: 6px at the left (2px edge + 4px), 4px at the right', () => {
   const slots = css('21-site-slots.css')

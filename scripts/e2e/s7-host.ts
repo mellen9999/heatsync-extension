@@ -40,6 +40,9 @@ const CASES: Case[] = [
 /** Panel geometry against the video, and every text run's contrast against its backdrop. */
 async function look(p: any) {
   return p.evaluate(() => {
+    // the panel is fixed and the page is not: a page scrolled past the player has it under the panel by design
+    const scrolled = Math.round(scrollY) // said in the report: the cause of an overlap that scrolling away clears
+    scrollTo(0, 0)
     const ct = document.getElementById('hs-mc-container')
     if (!ct) return { mounted: false }
     const r = ct.getBoundingClientRect()
@@ -99,6 +102,11 @@ async function look(p: any) {
     return {
       mounted: true,
       box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+      video: vid ? [Math.round(vid.left), Math.round(vid.top), Math.round(vid.width), Math.round(vid.height)] : null,
+      scrollY: scrolled,
+      flexy: [...(document.querySelector('ytd-watch-flexy')?.attributes ?? [])]
+        .map((a) => a.name)
+        .filter((n) => /^(theater|fullscreen|is-two-columns_|default-layout|flexy-large-window_)$/.test(n)),
       inView: r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight,
       overlap: Math.round(overlap),
       checked,
@@ -133,7 +141,7 @@ async function runCase(site: 'twitch' | 'youtube' | 'kick', url: string, c: Case
     await rowsFlow(p, 30_000)
     await sleep(3000)
     const l: any = await look(p)
-    info(`${label}: ${JSON.stringify({ box: l.box, overlap: l.overlap, checked: l.checked, lowN: l.lowN })}`)
+    info(`${label}: ${JSON.stringify({ box: l.box, overlap: l.overlap, checked: l.checked, lowN: l.lowN, video: l.video })}`)
     const problems: string[] = []
     const shape = panelProblem(l)
     if (shape) problems.push(shape)
@@ -165,7 +173,7 @@ async function dockCase(site: 'twitch' | 'youtube' | 'kick', url: string) {
       await sleep(5000)
       const l: any = await look(p)
       const label = `${site} chat docked ${dock}`
-      info(`${label}: ${JSON.stringify({ box: l.box, overlap: l.overlap })}`)
+      info(`${label}: ${JSON.stringify({ box: l.box, overlap: l.overlap, video: l.video, scrollY: l.scrollY, flexy: l.flexy })}`)
       const shape = panelProblem(l, false)
       if (shape) bad(`${label}: ${shape}`)
       else if (l.overlap > 2000) {

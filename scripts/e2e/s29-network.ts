@@ -42,6 +42,7 @@ import {
   info,
   launch,
   liveChannels,
+  liveKickCalmer,
   liveYtVideo,
   ok,
   panel,
@@ -170,8 +171,19 @@ async function outageLeg(
   }
   try {
     await p.goto(url, { waitUntil: 'domcontentloaded' })
-    if (!(await waitPanel(p)) || !(await rowsFlow(p, 45_000))) {
+    if (!(await waitPanel(p))) {
       bad(`${name}: chat never flowed before the outage`, await panel(p))
+      return 'done'
+    }
+    if (!(await rowsFlow(p, 45_000))) {
+      // a panel with its history in and no new line for 45s is a quiet room, not a stall: the next room judges the leg
+      // (nightly 12-29: kick absi, 1 line in 20s on the rerun)
+      const now = await panel(p)
+      if (name !== 'youtube' && now.rows >= 30) {
+        info(`${name} ${channel}: ${now.rows} rows, none new in 45s, too quiet to judge`)
+        return 'quiet'
+      }
+      bad(`${name}: chat never flowed before the outage`, now)
       return 'done'
     }
     // 20s of watching: enough live rows to tell a stall from a quiet chat, and the feed time to join
@@ -539,7 +551,8 @@ async function workerLeg(env: Env, channel: string, errs: string[]): Promise<'do
 export async function s29Network() {
   scenario('s29 network: all of it off then on, a slow start, the worker socket cut')
   const tw = await liveChannels('twitch', 4)
-  const kk = await liveChannels('kick', 3)
+  // busy rooms (a room's own lines in the last minute), the way s16/s20/s22 pick; the top-viewer list when too few are busy
+  const kk = await liveKickCalmer(3).catch(() => liveChannels('kick', 3))
   const yt = await liveYtVideo()
   const env = await launch()
   const errs: string[] = []

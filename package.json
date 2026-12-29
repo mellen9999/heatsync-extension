@@ -56,6 +56,7 @@
   "overrides": {
     "adm-zip": "0.6.1",
     "image-size": "2.4.0",
+    "node-forge": "1.6.0",
     "parse5": "8.1.1",
     "shell-quote": "1.12.0"
   }

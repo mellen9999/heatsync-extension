@@ -956,15 +956,13 @@ function buildMessageDiv(m, tabId) {
   const saidUnder = filledRow && !!m.systemMsg && !!m.text && m.type !== 'notice'
   if (filledRow && !saidUnder && div.classList.contains('hs-mc-system')) div.classList.add('hs-row-label')
   // a plain line of only pictures draws them big (emote-big.js): the same words at the next rung up
-  if (hsBigRowOk(m, div)) {
+  const bigRow = hsBigRowOk(m, div)
+  if (bigRow) {
     processedText = computeMessageText(m, true)
-    div._hsAppliedText = processedText
     hsMarkBigRow(div, true)
   }
-  if (filledRow) {
-    processedText = hsCutMentions(processedText)
-    div._hsAppliedText = processedText
-  }
+  if (filledRow) processedText = hsCutMentions(processedText)
+  if (bigRow || filledRow) div._hsAppliedText = processedText
   let firstMsgLabel = ''
   if (m.isFirstMsg && firstChatterGlow) {
     firstMsgLabel = `<span class="hs-mc-system-text hs-row-label hs-mc-first-label">\u25C7 ${t('mc_main_first_msg')}</span>`

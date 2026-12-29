@@ -9,25 +9,28 @@ import { Window } from 'happy-dom'
 import { platformMarkHtml } from '../src/lib/palette.js'
 
 const SOCIAL = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')
+const LEG = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'yt-leg-status.js'), 'utf8')
 const EN = JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', 'en', 'messages.json'), 'utf8'))
 const win = new Window()
 const doc = win.document
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const at = SOCIAL.indexOf('function ytNotLiveRow(')
+const at = LEG.indexOf('function ytNotLiveRow(')
 const ytNotLiveRow = new Function(
   'document',
   'escapeHtml',
-  `${SOCIAL.slice(at, SOCIAL.indexOf('\n}\n', at) + 3)}; return ytNotLiveRow`,
-)(doc, escapeHtml)
-const mark = platformMarkHtml('youtube', { enabled: true, host: 'twitch' })
+  'platformMarkHtml',
+  'platformBadgesEnabled',
+  'hostPlatform',
+  `${LEG.slice(at, LEG.indexOf('\n}\n', at) + 3)}; return ytNotLiveRow`,
+)(doc, escapeHtml, platformMarkHtml, true, 'twitch')
 
-test('the copy is the desktop app\'s words, lowercase', () => {
+test("the copy is the desktop app's words, lowercase", () => {
   expect(EN.mc_social_yt_not_live.message).toBe('youtube: not live right now')
 })
 
 test('a not-live row reads [Y] then the words, in the dim gray token, with no fill', () => {
   const box = doc.createElement('div')
-  const row = ytNotLiveRow(box, 'yt1', mark, EN.mc_social_yt_not_live.message)
+  const row = ytNotLiveRow(box, 'yt1', EN.mc_social_yt_not_live.message)
   expect(row.textContent).toBe('[Y]youtube: not live right now')
   expect(row.style.color).toBe('var(--hs-dim)')
   expect(row.style.background).toBe('')
@@ -40,12 +43,12 @@ test('a not-live row reads [Y] then the words, in the dim gray token, with no fi
 test('it shows once: a second not-live adds nothing, another status lets it come back', () => {
   const box = doc.createElement('div')
   const words = EN.mc_social_yt_not_live.message
-  expect(ytNotLiveRow(box, 'yt1', mark, words)).not.toBeNull()
-  expect(ytNotLiveRow(box, 'yt1', mark, words)).toBeNull()
-  expect(ytNotLiveRow(box, 'yt1', mark, words)).toBeNull()
+  expect(ytNotLiveRow(box, 'yt1', words)).not.toBeNull()
+  expect(ytNotLiveRow(box, 'yt1', words)).toBeNull()
+  expect(ytNotLiveRow(box, 'yt1', words)).toBeNull()
   expect(box.querySelectorAll('[data-hs-yt-state="not-live"]').length).toBe(1)
   box.querySelector('[data-hs-yt-status]').remove() // connected / ended clears the row
-  expect(ytNotLiveRow(box, 'yt1', mark, words)).not.toBeNull()
+  expect(ytNotLiveRow(box, 'yt1', words)).not.toBeNull()
 })
 
 test('it takes the place of an older yt-status row, and the answer is wired to it', () => {
@@ -55,10 +58,92 @@ test('it takes the place of an older yt-status row, and the answer is wired to i
   old.dataset.hsYtStatus = '1'
   old.textContent = 'youtube: relay is full, retrying later'
   box.appendChild(old)
-  ytNotLiveRow(box, 'yt1', mark, 'youtube: not live right now')
+  ytNotLiveRow(box, 'yt1', 'youtube: not live right now')
   expect(box.querySelectorAll('[data-hs-yt-status]').length).toBe(1)
   expect(box.textContent).not.toContain('relay is full')
   expect(SOCIAL).toContain("if (msg.status === 'not-live') {")
-  expect(SOCIAL).toContain("ytNotLiveRow(msgsEl, targetChannelId, mark, t('mc_social_yt_not_live'))")
+  expect(SOCIAL).toContain('ytNotLiveShow(msgsEl, targetChannelId)')
 })
 
+// the row's words and when it is said, run from the source: the tab's handle after the words, and again for every pane
+// the tab is drawn in while the answer stands (restore included), once in each
+function rig(urls, status) {
+  const grab = (name) => {
+    const a = LEG.indexOf(`function ${name}(`)
+    return LEG.slice(a, LEG.indexOf('\n}\n', a) + 3)
+  }
+  const ytLegStatus = new Map(status)
+  const fn = new Function(
+    'document',
+    'escapeHtml',
+    'ytSubscribedUrls',
+    'ytLegStatus',
+    't',
+    'platformMarkHtml',
+    'platformBadgesEnabled',
+    'hostPlatform',
+    'trimChildren',
+    `${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow }`,
+  )(
+    doc,
+    escapeHtml,
+    new Map(urls),
+    ytLegStatus,
+    (k) => EN[k].message,
+    (p) => `[${p[0].toUpperCase()}]`,
+    true,
+    'twitch',
+    () => {},
+  )
+  return fn
+}
+
+test("the words carry the tab's handle, from a url or a bare handle; none when it names none", () => {
+  const r = rig(
+    [
+      ['a', 'https://www.youtube.com/@kripparrian/live'],
+      ['b', '@Other.Chan'],
+      ['c', 'https://www.youtube.com/watch?v=abcdefghijk'],
+    ],
+    ['a', 'b', 'c', 'nope'].map((id) => [id, 'not-live']),
+  )
+  const said = (id) => {
+    const pane = doc.createElement('div')
+    r.ytNotLiveShow(pane, id)
+    return pane.textContent
+  }
+  expect(said('a')).toBe('[Y]youtube: not live right now (@kripparrian)')
+  expect(said('b')).toBe('[Y]youtube: not live right now (@Other.Chan)')
+  expect(said('c')).toBe('[Y]youtube: not live right now')
+  expect(said('nope')).toBe('[Y]youtube: not live right now')
+})
+
+test('a pane drawn for a tab whose answer is not-live gets the row once; another answer, or no answer, adds none', () => {
+  const r = rig(
+    [['a', 'https://www.youtube.com/@kripparrian/live']],
+    [
+      ['a', 'not-live'],
+      ['b', 'connected'],
+      ['c', 'ended'],
+    ],
+  )
+  const pane = doc.createElement('div')
+  r.ytNotLiveShow(pane, 'a')
+  r.ytNotLiveShow(pane, 'a')
+  expect(pane.querySelectorAll('[data-hs-yt-state="not-live"]').length).toBe(1)
+  expect(pane.textContent).toBe('[Y]youtube: not live right now (@kripparrian)')
+  for (const id of ['b', 'c', 'never-asked']) {
+    const other = doc.createElement('div')
+    r.ytNotLiveShow(other, id)
+    expect(other.children.length, id).toBe(0)
+  }
+  // the next pane the tab is drawn in (a restore, a switch back) says it again
+  const again = doc.createElement('div')
+  r.ytNotLiveShow(again, 'a')
+  expect(again.querySelectorAll('[data-hs-yt-state="not-live"]').length).toBe(1)
+})
+
+test('every draw of a tab ends on that check: the diff path, the restored path and the empty tab', () => {
+  const LIVE = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-live.js'), 'utf8')
+  expect(LIVE.split('ytNotLiveShow(msgsEl, id)').length - 1).toBe(3)
+})

@@ -324,37 +324,6 @@ async function maybeCrowdReportSocials(urlCh) {
   }
 }
 
-/** youtube's last word per tab (`not-live`, `ended`, `connected`...), what strikes the box's [Y] chip while the channel is not on air */
-const ytLegStatus = new Map()
-/** youtube said the tab's channel is not on air (not live, or the stream ended): the site's rule (utils/youtube-leg.js ytLegOff) */
-function ytLegIsOff(tabId) {
-  const s = ytLegStatus.get(tabId)
-  return s === 'not-live' || s === 'ended'
-}
-
-/**
- * The one dim "youtube: not live right now" row of a tab (the desktop app's look: the platform mark, gray words,
- * no fill). Any other yt-status notice gives way to it; it is said once, so another not-live answer (the
- * server asks again every 90s) finds it there and adds nothing. Returns the row, or null when it was there.
- * @param {Element | null} msgsEl
- * @param {string} tabId
- * @param {string} markHtml the [Y] mark (platformMarkHtml), '' when the badges are off
- * @param {string} words
- */
-function ytNotLiveRow(msgsEl, tabId, markHtml, words) {
-  if (!msgsEl || msgsEl.querySelector('.hs-mc-empty[data-hs-yt-state="not-live"]')) return null
-  for (const el of msgsEl.querySelectorAll('.hs-mc-empty[data-hs-yt-status]')) el.remove()
-  const el = document.createElement('div')
-  el.className = 'hs-mc-empty'
-  el.dataset.hsYtStatus = '1'
-  el.dataset.hsYtState = 'not-live'
-  el.dataset.hsYtStatusTab = String(tabId)
-  el.style.color = 'var(--hs-dim)'
-  el.innerHTML = `${markHtml}${escapeHtml(words)}`
-  msgsEl.appendChild(el)
-  return el
-}
-
 // YT POLL SMOOTHING: server polls YouTube every ~5s and dispatches the whole
 // batch back-to-back over WS. Without smoothing, 10 msgs land in one rAF
 // frame and the chat flashes them all at once. We drip them per-channel using
@@ -1840,9 +1809,7 @@ function listenForSocialEvents() {
             // youtube's own "not live right now", in the dim gray with no fill (the desktop app's look): said
             // once, and again only after another status cleared it. It also replaces any stale notice: an
             // offline channel must not keep saying "relay is full".
-            const mark = platformMarkHtml('youtube', { enabled: platformBadgesEnabled, host: hostPlatform })
-            ytNotLiveRow(msgsEl, targetChannelId, mark, t('mc_social_yt_not_live'))
-            trimChildren(msgsEl, 150)
+            ytNotLiveShow(msgsEl, targetChannelId)
           } else if (ytFeeding || msg.status === 'ended') {
             // Live or ended → drop any stale yt-status notice: an
             // offline channel must not keep saying "relay is full". No "stream

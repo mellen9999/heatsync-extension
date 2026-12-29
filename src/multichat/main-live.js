@@ -263,6 +263,7 @@ function _renderMessagesImpl(id, opts) {
       empty.textContent = id === 'vod' ? vodEmptyText() : t('mc_no_messages')
     }
     msgsEl.appendChild(empty)
+    ytNotLiveShow(msgsEl, id)
     return
   }
 
@@ -507,6 +508,7 @@ function _renderMessagesImpl(id, opts) {
       plus: Math.round(_rp6 - _rp5),
       paintUids: _restoredPaintUids.length,
     }
+    ytNotLiveShow(msgsEl, id)
     cleanup.raf(() => {
       isProgrammaticScroll = false
     })
@@ -677,6 +679,7 @@ function _renderMessagesImpl(id, opts) {
 
   // Re-pin yt-status notices to the very end.
   for (const ex of detachedExtras) msgsEl.appendChild(ex)
+  ytNotLiveShow(msgsEl, id)
   // A mid insert restripes the side of it that shows fewer rows; an in-place
   // rebuild alone settles upward, the newest rows keeping their stripes.
   if (midTop) zebraSettleMid(msgsEl, midTop, midLow)

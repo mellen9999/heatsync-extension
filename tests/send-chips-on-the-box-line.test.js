@@ -189,7 +189,8 @@ describe('the chips cost no row', () => {
 })
 
 describe('a chip is struck through while its line cannot go there', () => {
-  const struck = (r, leg) => r.chip(leg).classList.contains('is-unlinked') || r.chip(leg).classList.contains('is-off-air')
+  const struck = (r, leg) =>
+    r.chip(leg).classList.contains('is-unlinked') || r.chip(leg).classList.contains('is-off-air')
   const size = (r, leg) => {
     const b = r.chip(leg)
     return `${b.textContent}|${b.className.replace(/ is-(unlinked|off-air)/g, '')}`
@@ -206,16 +207,27 @@ describe('a chip is struck through while its line cannot go there', () => {
     expect(struck(off, 'twitch') || struck(off, 'kick')).toBe(false)
   })
   test('the strike changes no size: the same tile and the same classes but the strike, and the rule is a decoration only', () => {
-    const [a, b, c] = [rig({ ...TKY }), rig({ ...TKY }, { skip: new Set(['youtube']) }), rig({ ...TKY }, { ytOff: true })]
+    const [a, b, c] = [
+      rig({ ...TKY }),
+      rig({ ...TKY }, { skip: new Set(['youtube']) }),
+      rig({ ...TKY }, { ytOff: true }),
+    ]
     expect(size(b, 'youtube')).toBe(size(a, 'youtube'))
     expect(size(c, 'youtube')).toBe(size(a, 'youtube'))
     const rule = CSS.match(/\.hs-mc-send-chip\.is-unlinked, \.hs-mc-send-chip\.is-off-air\s*\{([^}]*)\}/)
-    expect(rule[1].split(';').map((d) => d.trim()).filter(Boolean)).toEqual(['text-decoration: line-through'])
+    expect(
+      rule[1]
+        .split(';')
+        .map((d) => d.trim())
+        .filter(Boolean),
+    ).toEqual(['text-decoration: line-through'])
   })
-  test('it is read from youtube\'s last word, set when that word comes (the poll), not per key', () => {
+  test("it is read from youtube's last word, set when that word comes (the poll), not per key", () => {
     const SOCIAL = ml('social.js')
-    expect(SOCIAL).toContain("return s === 'not-live' || s === 'ended'")
+    expect(ml('yt-leg-status.js')).toContain("return s === 'not-live' || s === 'ended'")
     expect(SOCIAL).toContain('ytLegStatus.set(targetChannelId, msg.status)')
-    expect(ml('send-strip.js')).not.toMatch(/keydown|keyup|input'/)
+    // redrawn when the word flips, nowhere else: no listener of the strip's reads it on a typed key
+    expect(SOCIAL).toContain('if (wasOff !== ytLegIsOff(targetChannelId)')
+    expect(ml('send-strip.js')).not.toMatch(/ytLegStatus|keyup|'input'/)
   })
 })

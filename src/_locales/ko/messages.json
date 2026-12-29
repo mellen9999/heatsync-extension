@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "emote 불러오는 중…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "이모트를 불러오지 못했어요, 다시 시도 중"
+  },
   "mc_notif_rt_prefix": {
     "message": "구독"
   },

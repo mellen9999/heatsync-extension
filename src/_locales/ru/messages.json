@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "загрузка эмоутов…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "эмоции не загрузились, пробуем снова"
+  },
   "mc_notif_rt_prefix": {
     "message": "отмечает"
   },

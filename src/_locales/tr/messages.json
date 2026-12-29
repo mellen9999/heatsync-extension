@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "emote'lar yükleniyor…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emote'lar yüklenemedi, tekrar deneniyor"
+  },
   "mc_notif_rt_prefix": {
     "message": "abone olarak"
   },

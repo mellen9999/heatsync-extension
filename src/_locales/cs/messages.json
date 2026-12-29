@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "načítám emotky…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotikony se nenačetly, zkouším znovu"
+  },
   "mc_notif_rt_prefix": {
     "message": "slaví"
   },

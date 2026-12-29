@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "emotes laden…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotes niet geladen, opnieuw proberen"
+  },
   "mc_notif_rt_prefix": {
     "message": "viert"
   },

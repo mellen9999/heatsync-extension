@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "nilo-load ang mga emote…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "hindi nag-load ang mga emote, sinusubukan ulit"
+  },
   "mc_notif_rt_prefix": {
     "message": "nagdiriwang ng"
   },

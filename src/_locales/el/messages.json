@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "φόρτωση emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "τα emotes δεν φορτώθηκαν, νέα προσπάθεια"
+  },
   "mc_notif_rt_prefix": {
     "message": "γιορτάζει"
   },

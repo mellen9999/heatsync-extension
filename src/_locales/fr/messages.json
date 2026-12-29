@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "chargement des emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotes non chargés, nouvel essai"
+  },
   "mc_notif_rt_prefix": {
     "message": "fête"
   },

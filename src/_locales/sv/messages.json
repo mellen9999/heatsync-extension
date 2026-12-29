@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "laddar emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotes laddades inte, försöker igen"
+  },
   "mc_notif_rt_prefix": {
     "message": "firar"
   },

@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "wczytywanie emotek…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "nie wczytano emotek, ponawiam"
+  },
   "mc_notif_rt_prefix": {
     "message": "świętuje"
   },

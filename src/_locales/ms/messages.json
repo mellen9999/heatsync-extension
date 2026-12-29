@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "memuatkan emote…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emote gagal dimuatkan, mencuba semula"
+  },
   "mc_notif_rt_prefix": {
     "message": "meraikan"
   },

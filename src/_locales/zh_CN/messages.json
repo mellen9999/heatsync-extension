@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "正在加载表情…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "表情未能加载，正在重试"
+  },
   "mc_notif_rt_prefix": {
     "message": "已订阅"
   },

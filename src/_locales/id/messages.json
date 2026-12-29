@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "memuat emote…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emote gagal dimuat, mencoba lagi"
+  },
   "mc_notif_rt_prefix": {
     "message": "merayakan"
   },

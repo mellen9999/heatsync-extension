@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "エモートを読み込み中…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "エモートを読み込めませんでした、再試行中"
+  },
   "mc_notif_rt_prefix": {
     "message": "サブスク歴"
   },

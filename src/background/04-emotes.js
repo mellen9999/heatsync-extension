@@ -485,7 +485,8 @@ async function fetchChannelOwnerEmotes(channelName, channelId = null, platform =
     startThirdPartyPolling()
   } catch (error) {
     log(' ❌ Channel emotes fetch failed:', error.message || error)
-    if (!held) broadcastToTabs({ type: 'loading_status', done: true })
+    // a cold fetch that failed says so (the retry alarm below is already armed); a held set keeps drawing quietly
+    if (!held) broadcastToTabs({ type: 'loading_status', failed: true })
     // A failed REFETCH must fall back to the stale copy, not erase it — the
     // old `delete` here threw away a restored cache on one transient 7TV/BTTV
     // flake during the post-reload herd, leaving the channel emote-less for

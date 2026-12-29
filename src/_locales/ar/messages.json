@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "جارٍ تحميل الإيموتس…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "تعذّر تحميل الإيموجي، نعيد المحاولة"
+  },
   "mc_notif_rt_prefix": {
     "message": "يحتفل بـ"
   },

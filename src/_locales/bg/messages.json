@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "зареждам emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "емотиконите не се заредиха, опитваме пак"
+  },
   "mc_notif_rt_prefix": {
     "message": "празнува"
   },

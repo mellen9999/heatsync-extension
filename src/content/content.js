@@ -2499,17 +2499,68 @@
   // statusbar via the shared HsNotifs layer (set on window by multichat.js,
   // same isolated world). No floating box. On heatsync.org the overlay isn't
   // injected, so HsNotifs is absent and these calls no-op.
+  // A load that finishes inside the delay draws nothing (a warm page read it in ~2ms and flashed the line). Past
+  // it the line shows and updates in place; a failed load shows at once and stays until a load lands.
+  // loadingLine takes its three outside hands so a test can drive it with a fake clock.
+  const EMOTE_LINE_DELAY_MS = 1000
+  function loadingLine(emit, dismiss, delay, setT, clearT) {
+    let timer = null
+    let shown = false
+    let failed = false
+    let pending = ''
+    const stop = () => {
+      if (timer !== null) clearT(timer)
+      timer = null
+    }
+    return {
+      show(text) {
+        if (failed) return // a failed line outranks a retry's progress; the retry's end clears it
+        pending = text
+        if (shown) return emit({ text })
+        if (timer === null)
+          timer = setT(() => {
+            timer = null
+            shown = true
+            emit({ text: pending })
+          }, delay)
+      },
+      fail() {
+        stop()
+        failed = true
+        shown = true
+        emit({ failed: true })
+      },
+      hide() {
+        stop()
+        failed = false
+        if (!shown) return
+        shown = false
+        dismiss()
+      },
+    }
+  }
+  const emoteLine = loadingLine(
+    (data) => {
+      try {
+        window.HsNotifs?.emit('emote-loading', data)
+      } catch (_) {}
+    },
+    () => {
+      try {
+        window.HsNotifs?.dismissByKey('emote-loading', 'emote-loading')
+      } catch (_) {}
+    },
+    EMOTE_LINE_DELAY_MS,
+    (fn, ms) => setTimeout(fn, ms),
+    (id) => clearTimeout(id),
+  )
   function showLoadingStatus(text) {
     log(' showLoadingStatus:', text)
-    try {
-      window.HsNotifs?.emit('emote-loading', { text })
-    } catch (_) {}
+    emoteLine.show(text)
   }
 
   function hideLoadingStatus() {
-    try {
-      window.HsNotifs?.dismissByKey('emote-loading', 'emote-loading')
-    } catch (_) {}
+    emoteLine.hide()
   }
 
   let emoteInventory = []
@@ -3060,6 +3111,8 @@
         case 'loading_status':
           if (message.done) {
             hideLoadingStatus()
+          } else if (message.failed) {
+            emoteLine.fail()
           } else {
             showLoadingStatus(message.text)
           }

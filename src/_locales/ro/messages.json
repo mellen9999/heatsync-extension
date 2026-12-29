@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "se încarcă emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emote-urile nu s-au încărcat, încerc din nou"
+  },
   "mc_notif_rt_prefix": {
     "message": "sărbătorește"
   },

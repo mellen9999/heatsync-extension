@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "đang tải emote…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "không tải được emote, đang thử lại"
+  },
   "mc_notif_rt_prefix": {
     "message": "kỷ niệm"
   },

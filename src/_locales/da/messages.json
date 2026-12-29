@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "indlæser emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotes blev ikke indlæst, prøver igen"
+  },
   "mc_notif_rt_prefix": {
     "message": "fejrer"
   },

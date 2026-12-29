@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "emotes लोड हो रहे हैं…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "इमोट लोड नहीं हुए, फिर कोशिश कर रहे हैं"
+  },
   "mc_notif_rt_prefix": {
     "message": "मना रहे हैं"
   },

@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "laster emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotes ble ikke lastet, prøver igjen"
+  },
   "mc_notif_rt_prefix": {
     "message": "feirer"
   },

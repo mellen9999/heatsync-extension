@@ -560,14 +560,18 @@ const HsNotifs = (() => {
   // third-party emotes (BTTV/FFZ/7TV). Persistent (no timeout): content.js
   // dismisses it via dismissByKey when loading finishes. Single fixed key so
   // repeated progress updates ("loading… (2/5)") replace the text in place.
+  // content.js only draws it once a load runs past a second; `failed` is the
+  // plain line for a load that did not land (the worker is retrying).
   registerType('emote-loading', {
     layer: 'statusbar',
     dedupeKey: () => 'emote-loading',
     dedupePolicy: 'replace',
     render: ({ data }) => {
       const el = document.createElement('span')
-      el.className = 'hs-notif-toast-text hs-notif-toast-info'
-      el.textContent = (typeof data?.text === 'string' && data.text.trim()) || t('mc_notif_emotes_loading')
+      el.className = `hs-notif-toast-text hs-notif-toast-${data?.failed ? 'warn' : 'info'}`
+      el.textContent = data?.failed
+        ? t('mc_notif_emotes_failed')
+        : (typeof data?.text === 'string' && data.text.trim()) || t('mc_notif_emotes_loading')
       return el
     },
   })

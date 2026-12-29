@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "načítavam emotikony…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emotikony sa nenačítali, skúšam znova"
+  },
   "mc_notif_rt_prefix": {
     "message": "oslavuje"
   },

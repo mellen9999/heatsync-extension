@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "caricamento emote…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "emote non caricate, riprovo"
+  },
   "mc_notif_rt_prefix": {
     "message": "festeggia"
   },

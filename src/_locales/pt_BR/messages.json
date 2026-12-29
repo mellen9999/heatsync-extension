@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "carregando emotes…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "os emotes não carregaram, tentando de novo"
+  },
   "mc_notif_rt_prefix": {
     "message": "comemorando"
   },

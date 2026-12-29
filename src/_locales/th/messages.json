@@ -5035,6 +5035,9 @@
   "mc_notif_emotes_loading": {
     "message": "กำลังโหลดอีโมต…"
   },
+  "mc_notif_emotes_failed": {
+    "message": "โหลดอีโมตไม่สำเร็จ กำลังลองใหม่"
+  },
   "mc_notif_rt_prefix": {
     "message": "ฉลอง"
   },

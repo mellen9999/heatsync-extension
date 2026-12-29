@@ -988,8 +988,8 @@ function buildMessageDiv(m, tabId) {
       : m.type === 'notice'
         ? `${tsHtml}${noticeMark}<span class="hs-mc-text">${processedText}</span>${m.noticeType === 'msg_rejected' ? hsXButtonHtml('hs-x-inline hs-mc-held-x', t('mc_main_dismiss'), `title="${t('mc_main_dismiss')}"`) : ''}`
         : isAction
-          ? `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan} <span class="hs-mc-text" style="color:${sanitizeColor(m.color || '#fff')}">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`
-          : `${tsHtml}${systemLine}${platformBadge}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}${channelSpan}: <span class="hs-mc-text">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`
+          ? `${tsHtml}${systemLine}${platformBadge}${channelSpan}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml} <span class="hs-mc-text" style="color:${sanitizeColor(m.color || '#fff')}">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`
+          : `${tsHtml}${systemLine}${platformBadge}${channelSpan}${scBadge}${bitsBadge}${badges}${marksHtml}${avatarHtml}${filledRow ? `<span class="hs-name-cut">${userLink}</span>` : userLink}${hsPlusHtml}: <span class="hs-mc-text">${processedText}${bidiClosers(m.text)}</span>${stickerHtml}`
   div.innerHTML = `${replyBar}${msgBody}`
   if (keptHtml && processedText.includes('hs-mc-emote-wrapper')) hsReserveEmoteBoxes(div)
   if (keptHtml && processedText.includes('hs-mc-mention')) reconcileMentionNames(div)

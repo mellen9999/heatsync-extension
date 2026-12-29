@@ -6,6 +6,10 @@
  *   bun run build.js chrome --minify && bun scripts/merged-tab-bench.ts
  *   bun scripts/merged-tab-bench.ts --seconds 30 --twitch 30 --kick 6 --yt 3
  *   bun scripts/merged-tab-bench.ts --cpu-slowdown 8   # as starved as the 2-core ci runner
+ *   bun scripts/merged-tab-bench.ts --yt-batch 1       # youtube as the server sends it: a whole 5s poll back to back; the
+ *                                                      # pane must still take it a line at a time (max rows per batch)
+ *   bun scripts/merged-tab-bench.ts --kick-lag 300     # a fast chat whose kick leg is stamped 300ms before it arrives:
+ *                                                      # every row must still land at the bottom (mid inserts: 0)
  *   bun scripts/merged-tab-bench.ts --budget scripts/merged-tab-budget.json   # the nightly: fails over the limit
  *
  * Why it exists: a merged tab used to repaint the whole pane (the diff render,
@@ -34,6 +38,8 @@ const arg = (name: string, dflt: number) => {
   return i > -1 ? Number(process.argv[i + 1]) : dflt
 }
 const SECONDS = arg('seconds', 30)
+const KICK_LAG = arg('kick-lag', 0) // ms: kick's own timestamp trails twitch's, as the relay does
+const YT_BATCH = arg('yt-batch', 0) > 0 // youtube lands a whole poll (5s of lines) at once, not evenly
 const SLOWDOWN = arg('cpu-slowdown', 1) // e.g. 6: the page runs as starved as the 2-core ci runner
 const RATE = { twitch: arg('twitch', 30), kick: arg('kick', 6), yt: arg('yt', 3) }
 const JSON_OUT = process.argv.includes('--json')
@@ -91,7 +97,7 @@ try {
   await page.bringToFront()
   const drv = sw
   await drv.evaluate(
-    ({ chan }: { chan: string }) => {
+    ({ chan, kickLag, ytBatch }: { chan: string; kickLag: number; ytBatch: boolean }) => {
       const w = globalThis as any
       const words = 'chat pog lets go nice one that was clean again no way real gg ez clip it wow hype run first try'.split(' ')
       const names = Array.from({ length: 240 }, (_, i) => `viewer${i}`)
@@ -128,7 +134,7 @@ try {
               username: names[(seq * 3) % names.length],
               content: text(),
               color: '#00ff00',
-              timestamp: Date.now(),
+              timestamp: Date.now() - kickLag,
             },
           }
         },
@@ -155,7 +161,9 @@ try {
             const tick = () => {
               const el = performance.now() - t0
               for (const k of Object.keys(rates)) {
-                const due = Math.floor((rates[k] * Math.min(el, ms)) / 1000)
+                // youtube's poll: the whole 5s of lines in one go, at each poll
+                const at = ytBatch && k === 'yt' ? Math.floor(Math.min(el, ms) / 5000) * 5000 : Math.min(el, ms)
+                const due = Math.floor((rates[k] * at) / 1000)
                 while (sent[k] < due) {
                   sent[k]++
                   // @ts-ignore
@@ -169,7 +177,7 @@ try {
           })
         })
     },
-    { chan: CHAN },
+    { chan: CHAN, kickLag: KICK_LAG, ytBatch: YT_BATCH },
   )
 
   // fill all three buffers past the render cap so the window is full and every
@@ -184,14 +192,20 @@ try {
   await page.evaluate(() => {
     const el = document.getElementById('hs-mc-messages')!
     const w = window as any
-    w.__churn = { added: 0, removed: 0, batches: 0 }
+    w.__churn = { added: 0, removed: 0, batches: 0, mid: 0, maxBatch: 0 }
     w.__tasks = []
     new MutationObserver((recs) => {
       w.__churn.batches++
+      let inBatch = 0
       for (const r of recs) {
         w.__churn.added += r.addedNodes.length
+        inBatch += r.addedNodes.length
+        // a row put in above another row is a jump above the bottom: a live line must only ever append
+        const nx = r.nextSibling as HTMLElement | null
+        if (r.addedNodes.length && nx?.classList?.contains('hs-mc-msg')) w.__churn.mid += r.addedNodes.length
         w.__churn.removed += r.removedNodes.length
       }
+      if (inBatch > w.__churn.maxBatch) w.__churn.maxBatch = inBatch
     }).observe(el, { childList: true })
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) w.__tasks.push(Math.round(e.duration))
@@ -305,10 +319,14 @@ try {
       `main thread total: task ${result.totalMs.task}ms  script ${result.totalMs.script}ms  layout ${result.totalMs.layout}ms  style ${result.totalMs.style}ms`,
     )
     log(`long tasks (>=50ms): ${result.longTasks.count}, worst ${result.longTasks.maxMs}ms`)
-    log(`pane churn: ${churn.added} rows added, ${churn.removed} removed, in ${churn.batches} dom batches`)
+    log(`pane churn: ${churn.added} rows added, ${churn.removed} removed, in ${churn.batches} dom batches (most in one: ${churn.maxBatch}), ${churn.mid} put in above another row`)
     log(`rows on screen: ${before.length} before a full render, ${after.length} after`)
     log(`fast path vs full render: same rows ${sameSet}, same order ${sameOrder}, duplicates ${dupes}`)
     if (pageErrors.length) log(`page errors: ${pageErrors.join(' | ')}`)
+  }
+  if (KICK_LAG > 0 && churn.mid > 0) {
+    console.error(`FAIL: ${churn.mid} rows landed above the bottom (kick lag ${KICK_LAG}ms): a live line must only append`)
+    process.exitCode = 1
   }
   if (!sameSet || !sameOrder || dupes || pageErrors.length) {
     console.error('FAIL: the pane differs from a full render, or the page threw')

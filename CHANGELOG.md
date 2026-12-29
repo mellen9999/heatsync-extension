@@ -1,5 +1,10 @@
 # changelog
 
+## [1.7.234] — 2026-12-29
+
+### fixed
+- **a youtube channel that is not live says so in a left-aligned row of the chat**, like a chat line: it was centred with an empty-state notice's padding, and it scrolls up with the messages that come after it.
+
 ## [1.7.233] — 2026-12-29
 
 ### changed

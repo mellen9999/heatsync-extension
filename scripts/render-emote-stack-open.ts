@@ -133,6 +133,12 @@ try {
   for (let i = 0; i < stacks.length; i++) {
     const bb = (await stacks[i].boundingBox())!
     await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2, { button: 'right' })
+    // a loaded runner answers the event late: wait for the stack to open (the check below says if it never does)
+    await stacks[i].evaluate((s: Element) => new Promise<void>((done) => {
+      const end = Date.now() + 5000
+      const look = () => (s.classList.contains('expanded') || Date.now() > end ? done() : setTimeout(look, 50))
+      look()
+    }))
     await p.waitForTimeout(600)
     const m = await stacks[i].evaluate((s: Element) => {
       const inner = s.querySelector('.hs-mc-emote-stack-emotes')!

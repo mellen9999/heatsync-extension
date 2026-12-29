@@ -64,6 +64,7 @@ import { editLegsPlusCheck } from './render/edit-legs-plus'
 import { tourCheck } from './render/tour'
 import { tourPlatformsCheck } from './render/tour-platforms'
 import { twitchIrcCheck } from './render/twitch-send'
+import { followLinksCheck } from './render/follow-links'
 import { kickChatroomLostCheck } from './render/kick-chatroom-lost'
 import { twitchColumnLostCheck } from './render/twitch-column-lost'
 import { twitchStreamTitleCheck } from './render/twitch-stream-title'
@@ -144,6 +145,8 @@ try {
   // the OFF one — hide — did not exist in the overlay until today.
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: true, full: true }))
   await section('twitchIrcCheck', () => twitchIrcCheck({ dim: false, full: false }))
+  // follow on twitch / kick, subscribe on youtube: the card's links, and the link in a followers-only refusal
+  await section('followLinksCheck', () => followLinksCheck())
   // twitch drops the chat column for a moment: one panel comes out of it, in the column, on the newest line
   await section('twitchColumnLostCheck', () => twitchColumnLostCheck())
   // the stream title under the player stays on screen beside the panel

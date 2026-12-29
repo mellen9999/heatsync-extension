@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "άρση follow"
   },
+  "content_card_follow_twitch": {
+    "message": "ακολούθησε στο twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "ακολούθησε στο kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "εγγραφή στο youtube"
+  },
   "content_card_clipping": {
     "message": "δημιουργία clip…"
   },

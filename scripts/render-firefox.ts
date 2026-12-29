@@ -114,9 +114,9 @@ async function pickerOpens(s: Session, label: string) {
   await s.main.evaluate(() => document.getElementById('hs-mc-emote-btn')?.click())
 }
 
-async function leg(name: string, url: string, run: (s: Session, web: ReturnType<typeof startFixtureWeb>) => Promise<void>, seed: Record<string, unknown>) {
+async function leg(name: string, url: string, run: (s: Session, web: ReturnType<typeof startFixtureWeb>) => Promise<void>, seed: Record<string, unknown>, webOpts: Parameters<typeof startFixtureWeb>[0] = {}) {
   console.log(`\n── firefox ${name} ──`)
-  const web = startFixtureWeb()
+  const web = startFixtureWeb(webOpts)
   // a catalog emote no room holds: Tab finds it through heatsync's catalog search, and a send of it is a pick
   web.ffz.push({ id: 991, name: 'SENDPICK' })
   const t0 = Date.now()
@@ -369,6 +369,72 @@ await leg(
     }
   },
   { heatsync_multichat: { channels: [{ id: CH, twitch: CH, kick: 'renderkick', youtube: 'RENDERLIVEXX' }] }, user_info: { username: 'probeuser' } },
+)
+
+// "follow on twitch" / "follow on kick" / "subscribe on youtube": a card shows a link only for a platform the person
+// has, each a plain link to their own page; a followers-only refusal carries the room's twitch link
+const FOLLOW_YT = `UC${'a'.repeat(22)}`
+await leg(
+  'follow links',
+  `https://www.twitch.tv/${CH}`,
+  async (s, web) => {
+    check(await until(() => web.frames.includes(`JOIN #${CH}`), 30_000), 'follow links: the irc socket joins', 'follow links: the irc socket never joined', web.frames.slice(0, 6))
+    const say = (user: string, uid: number, id: string) =>
+      web.push(`@display-name=${user};color=#FFFF00;user-id=${uid};id=${id} :${user}!x@x.tmi.twitch.tv PRIVMSG #${CH} :hi from ${user}\r\n`)
+    const linksOf = () =>
+      s.main.evaluate(() =>
+        [...document.querySelectorAll('#hs-mc-messages .hs-card .hs-card-actions a[data-hs-follow-link]')].map((a) => ({
+          platform: (a as HTMLElement).dataset.hsFollowLink,
+          href: a.getAttribute('href'),
+          target: a.getAttribute('target'),
+          rel: a.getAttribute('rel'),
+          text: (a.textContent || '').trim(),
+        })),
+      )
+    const openCard = async (user: string, uid: number, id: string) => {
+      say(user, uid, id)
+      await s.main.el(`#hs-mc-messages .hs-mc-user[data-username="${user}"]`, {}, 20_000)
+      await s.main.click(`#hs-mc-messages .hs-mc-user[data-username="${user}"]`)
+      await s.main.el('#hs-mc-messages .hs-card', {}, 15_000)
+    }
+    await openCard('streamer', 11, 'f1')
+    const all = await until(async () => {
+      const l = await linksOf()
+      return l.length ? l : undefined
+    }, 15_000)
+    const want = [
+      ['twitch', 'https://www.twitch.tv/streamer', 'follow on twitch'],
+      ['kick', 'https://kick.com/streamer_k', 'follow on kick'],
+      ['youtube', `https://www.youtube.com/channel/${FOLLOW_YT}`, 'subscribe on youtube'],
+    ]
+    check(JSON.stringify((all || []).map((l) => [l.platform, l.href, l.text])) === JSON.stringify(want), 'follow links: a streamer with all three shows all three, each to their own page', 'follow links: the card did not show exactly the three links', all)
+    check((all || []).every((l) => l.target === '_blank' && /noopener/.test(l.rel || '')), 'follow links: each is a plain link to a new tab with rel noopener', 'follow links: a link is not a noopener new-tab link', all)
+    await s.main.evaluate(() => document.querySelector('#hs-mc-messages .hs-card')?.remove())
+
+    await openCard('kickonly', 12, 'f2')
+    const one = await until(async () => {
+      const l = await linksOf()
+      return l.length ? l : undefined
+    }, 15_000)
+    check(one?.length === 1 && one[0].platform === 'kick' && one[0].href === 'https://kick.com/kick-only', 'follow links: a streamer with only kick shows only the kick link', 'follow links: a kick-only streamer did not show only the kick link', one)
+
+    web.push(`@msg-id=msg_followersonly :tmi.twitch.tv NOTICE #${CH} :This room is in 10 minutes followers-only mode.\r\n`)
+    const seen = await until(
+      () => s.main.evaluate(() => {
+        const a = document.querySelector('.hs-notif-follow-needed a[data-hs-follow-link]')
+        return a ? { href: a.getAttribute('href'), rel: a.getAttribute('rel'), target: a.getAttribute('target') } : null
+      }),
+      15_000,
+    )
+    check(seen?.href === `https://www.twitch.tv/${CH}` && seen.target === '_blank' && /noopener/.test(seen.rel || ''), 'follow links: a followers-only refusal carries the room\'s twitch link', 'follow links: the followers-only refusal carried no twitch link', seen)
+  },
+  channels,
+  {
+    cards: {
+      streamer: { id: 11, username: 'streamer', twitch_username: 'streamer', kick_username: 'streamer_k', youtube_channel_id: FOLLOW_YT, display_name: 'streamer' },
+      kickonly: { id: 12, username: 'kickonly', kick_username: 'kick-only', display_name: 'kickonly' },
+    },
+  },
 )
 
 // ── firefox's own sidebar: the chat opened by the popup's button, as a person opens it ──

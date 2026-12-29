@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "slutt å følge"
   },
+  "content_card_follow_twitch": {
+    "message": "følg på twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "følg på kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "abonner på youtube"
+  },
   "content_card_clipping": {
     "message": "lager clip…"
   },

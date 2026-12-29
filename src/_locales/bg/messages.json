@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "спри следването"
   },
+  "content_card_follow_twitch": {
+    "message": "следвай в twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "следвай в kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "абонирай се в youtube"
+  },
   "content_card_clipping": {
     "message": "правя clip…"
   },

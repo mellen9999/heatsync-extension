@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "取消追蹤"
   },
+  "content_card_follow_twitch": {
+    "message": "在 twitch 追蹤"
+  },
+  "content_card_follow_kick": {
+    "message": "在 kick 追蹤"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "在 youtube 訂閱"
+  },
   "content_card_clipping": {
     "message": "正在建立 clip…"
   },

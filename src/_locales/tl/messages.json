@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "i-unfollow"
   },
+  "content_card_follow_twitch": {
+    "message": "i-follow sa twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "i-follow sa kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "mag-subscribe sa youtube"
+  },
   "content_card_clipping": {
     "message": "gumagawa ng clip…"
   },

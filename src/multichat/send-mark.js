@@ -184,6 +184,7 @@ function sendMarkMenu(row) {
   const entry = pendingSends.get(synthId)
   if (!entry || entry.state !== 'failed') return null
   const where = sendLegNames(sendOwedLegs(entry))
+  const follow = followLinkOfSend(entry.sendId) // refused for followers-only: the page to follow on
   return {
     header: where,
     items: [
@@ -191,6 +192,7 @@ function sendMarkMenu(row) {
         label: t('mc_send_again_item', [where]),
         fn: () => retryPendingSend(synthId),
       },
+      ...(follow ? [{ label: follow.label, fn: () => window.open(follow.url, '_blank', 'noopener,noreferrer') }] : []),
     ],
   }
 }

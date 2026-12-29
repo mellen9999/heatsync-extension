@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "إلغاء المتابعة"
   },
+  "content_card_follow_twitch": {
+    "message": "متابعة على twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "متابعة على kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "اشتراك على youtube"
+  },
   "content_card_clipping": {
     "message": "جارٍ إنشاء clip…"
   },

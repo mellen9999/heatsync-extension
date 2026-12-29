@@ -57,8 +57,8 @@ export function haveCertTools() {
 }
 
 /** Start the server and make a profile dir that trusts it. `prefs` go to launchFirefox, `profile` is its kept profile. */
-/** `imageDelayMs`: every picture host answers that much later (a slow cdn); `history`: the backlog a room sends on join; `recent`: the lines heatsync's recent-messages route answers for a room; `roomEmotes`: the list a twitch room's emote route answers (or a function of the room); `globals`: the twitch globals' route; `pageExtra`: html added to every fixture page */
-export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: string) => string[]; recent?: (room: string) => string[]; roomEmotes?: unknown[] | ((room: string) => unknown[]); globals?: unknown[]; pageExtra?: string } = {}) {
+/** `imageDelayMs`: every picture host answers that much later (a slow cdn); `history`: the backlog a room sends on join; `recent`: the lines heatsync's recent-messages route answers for a room; `roomEmotes`: the list a twitch room's emote route answers (or a function of the room); `globals`: the twitch globals' route; `pageExtra`: html added to every fixture page; `cards`: the profile a person's card route answers, by login */
+export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: string) => string[]; recent?: (room: string) => string[]; roomEmotes?: unknown[] | ((room: string) => unknown[]); globals?: unknown[]; pageExtra?: string; cards?: Record<string, unknown> } = {}) {
   const dir = mkTmp('hs-ext-ffweb-')
   const profile = join(dir, 'profile')
   execFileSync('mkdir', [profile])
@@ -126,6 +126,11 @@ export function startFixtureWeb(opts: { imageDelayMs?: number; history?: (chan: 
         if (opts.globals && url.pathname === '/api/emotes/twitch/global') return json({ emotes: opts.globals })
         const recent = url.pathname.match(/^\/api\/recent-messages\/([^/]+)$/)
         if (opts.recent && recent) return json({ messages: opts.recent(recent[1]).map((l) => l.trimEnd()) })
+        // a person's card: the profile a login maps to in the run's `cards`, none for anyone else
+        if (url.pathname === '/api/card' && req.method === 'POST' && opts.cards) {
+          const body = await req.json().catch(() => null)
+          return json({ profile: opts.cards[String(body?.login || '')] ?? null, followage: null, corpus: null, note: null, recent: null })
+        }
         if (url.pathname === '/api/paints') return json({ paints: {}, plus: {}, colors: {}, badges: { '77': 'early_supporter' } })
         if (/\.(png|webp|gif)$/.test(url.pathname)) return new Response(ONE_PX_PNG, { headers: { ...CORS, 'content-type': 'image/png' } })
         return json({}, 404)

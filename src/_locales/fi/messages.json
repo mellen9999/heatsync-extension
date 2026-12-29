@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "lopeta seuraaminen"
   },
+  "content_card_follow_twitch": {
+    "message": "seuraa palvelussa twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "seuraa palvelussa kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "tilaa palvelussa youtube"
+  },
   "content_card_clipping": {
     "message": "luodaan clip…"
   },

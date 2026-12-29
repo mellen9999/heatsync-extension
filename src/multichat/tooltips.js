@@ -14,7 +14,8 @@ const _onceGuardsTooltips = {}
 // chain re-enters this (each frame only ever reads/writes itself). Empty the
 // overwhelming rest of the time — the check below is a length read.
 const _cmdReceiptStack = []
-function showToast(msg, type) {
+/** @param {{platform: string, channel: string}} [follow] a followers-only refusal: the toast carries the link to follow */
+function showToast(msg, type, follow) {
   if (type === 'error' && _cmdReceiptStack.length) {
     const top = _cmdReceiptStack[_cmdReceiptStack.length - 1]
     if (!top.reason) top.reason = msg // first error wins — usually the root cause
@@ -22,7 +23,9 @@ function showToast(msg, type) {
   // Routed through HsNotifs (notifs.js) — single source of truth for layers,
   // dedup, lifecycle. Adding/removing notif types happens there.
   try {
-    HsNotifs.emit('toast', { text: msg, level: type })
+    if (follow)
+      HsNotifs.emit('follow-needed', { text: msg, platform: follow.platform, channel: follow.channel.toLowerCase() })
+    else HsNotifs.emit('toast', { text: msg, level: type })
   } catch (_) {
     // Fallback if manager somehow unavailable (shouldn't happen — same IIFE)
     console.warn('[heatsync-mc]', type || 'info', msg)

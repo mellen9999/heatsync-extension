@@ -1140,6 +1140,15 @@ function renderProfileCardView() {
     }
   }
 
+  // follow on twitch / follow on kick / subscribe on youtube — plain links to the streamer's own page on each
+  // platform they have (follow-links.js); the person follows there themselves, nothing is sent from here
+  {
+    const actionsRow = card.querySelector('.hs-card-actions')
+    if (actionsRow)
+      for (const link of followLinksOf(data, activeProfileCard))
+        actionsRow.appendChild(followLinkEl(link, 'hs-card-action'))
+  }
+
   // Notes — the ext's own local/chrome.storage system, now with server sync
   // (user-notes.js's hsNoteSyncOnOpen/hsNoteSave/hsNoteDelete): logged in +
   // a real heatsync profile id (kick/yt synth ids have no server row) →
@@ -1220,6 +1229,16 @@ function renderProfileCardErrorView(msgsEl, username, data, floating) {
       openProfileCard(username, activeProfileCard.platform, { anchorEl: activeProfileCard.anchorEl })
     })
     wrap.appendChild(retry)
+  }
+  // no heatsync profile still means a chatter on a platform: their page there is one press away
+  if (!data.transient) {
+    const links = followLinksOf(null, activeProfileCard)
+    if (links.length) {
+      const row = document.createElement('div')
+      row.className = 'hs-card-actions'
+      for (const link of links) row.appendChild(followLinkEl(link, 'hs-card-action'))
+      wrap.appendChild(row)
+    }
   }
   msgsEl.appendChild(wrap)
   if (activeProfileCard && !activeProfileCard.focusMoved) {

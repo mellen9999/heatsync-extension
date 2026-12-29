@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "követés megszüntetése"
   },
+  "content_card_follow_twitch": {
+    "message": "követés: twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "követés: kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "feliratkozás: youtube"
+  },
   "content_card_clipping": {
     "message": "clip készül…"
   },

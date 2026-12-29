@@ -54,6 +54,8 @@ content_card_clipping	62cd2529	8791b3ba
 content_card_copy_name	a8b8d8a7	06c5dc99
 content_card_dialog_label	cc8498cd	90a4ff32
 content_card_follow	5b6c4f70	ba345cf0
+content_card_follow_kick	13647379	bdb47c53
+content_card_follow_twitch	84a54688	77390d08
 content_card_loading	66612421	7df666b1
 content_card_mention	304a4b35	81afffc6
 content_card_mod	df9e7283	37ef1afb
@@ -62,6 +64,7 @@ content_card_mutual	f3347889	87718cd6
 content_card_mutual_sub	60ba439f	919063e1
 content_card_note_title	919a0c3d	0b92d757
 content_card_partner	63d10eb9	e918dcb3
+content_card_subscribe_youtube	65e3240d	d82bca4a
 content_card_unban	df085d5f	bbf143b4
 content_card_unfollow	538faa07	7d1c8a03
 content_card_unmod	7acb5f5e	9bf9b8a7

@@ -902,6 +902,7 @@ const MULTICHAT_MODULES = [
   'room-note.js',
   'dm-delete.js',
   'chat-lock.js',
+  'follow-links.js',
   'emoji-tab.js',
   'list-panel.js',
   'follows-view.js',

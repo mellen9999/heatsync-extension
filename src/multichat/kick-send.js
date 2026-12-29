@@ -100,6 +100,7 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed 
       const lock = typeof chatLockFromKickRefusal === 'function' ? chatLockFromKickRefusal(resp) : null
       if (lock && typeof chatLockSet === 'function') {
         chatLockSet(chatLockKey('kick', kickSlug), lock)
+        if (lock.cause === 'followers') followersRefusedNote(sendId, kickSlug) // the failed line names where to follow
         return err
       }
       // Kick VALIDATES emote tokens and 400s the WHOLE message on a bad one

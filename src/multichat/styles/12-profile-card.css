@@ -53,6 +53,8 @@
     #hs-mc-overlay.hs-pane-taken > #hs-mc-statusbar,
     #hs-mc-overlay.hs-pane-taken > #hs-mc-multistream-banner { display: none !important; }
     #hs-mc-messages > .hs-card-panel .hs-card-actions { margin-top: auto; }
+    /* follow on / subscribe on: a link in the action row, drawn as its cells */
+    a.hs-card-action { display: flex; align-items: center; justify-content: center; text-decoration: none; }
     /* the no-profile view's retry is one button, not a stretched action cell: it never fills the pane */
     #hs-mc-messages > .hs-card-empty .hs-card-action { flex: none; align-self: flex-start; }
 

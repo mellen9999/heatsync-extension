@@ -160,7 +160,11 @@ function handleAuthIrcMessage(event) {
           const lockCh = (line.match(/ NOTICE #(\w+)/) || [])[1]
           if (lockCh) chatLockSet(lockCh, chatLockFromNotice(msgId, line))
         } catch (_) {}
-        if (typeof showToast === 'function') showToast(t(TWITCH_SEND_REJECT_NOTICES.get(msgId)), 'error')
+        // followers-only: the same words, with a link to the streamer's own page where you follow
+        const noticeCh = (line.match(/ NOTICE #(\w+)/) || [])[1]
+        const follow =
+          msgId.startsWith('msg_followersonly') && noticeCh ? { platform: 'twitch', channel: noticeCh } : null
+        if (typeof showToast === 'function') showToast(t(TWITCH_SEND_REJECT_NOTICES.get(msgId)), 'error', follow)
         // ALSO a persistent inline red row in that channel's chat — the toast
         // alone lasts ~2s, and a rejected send otherwise leaves no trace: the
         // message simply "never appears" (a whole evening was lost to exactly this

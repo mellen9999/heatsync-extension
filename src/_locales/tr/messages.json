@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "takibi bırak"
   },
+  "content_card_follow_twitch": {
+    "message": "twitch üzerinde takip et"
+  },
+  "content_card_follow_kick": {
+    "message": "kick üzerinde takip et"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "youtube üzerinde abone ol"
+  },
   "content_card_clipping": {
     "message": "clip oluşturuluyor…"
   },

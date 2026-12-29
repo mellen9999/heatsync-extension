@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "팔로우 취소"
   },
+  "content_card_follow_twitch": {
+    "message": "twitch에서 팔로우"
+  },
+  "content_card_follow_kick": {
+    "message": "kick에서 팔로우"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "youtube에서 구독"
+  },
   "content_card_clipping": {
     "message": "clip 만드는 중…"
   },

@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "nesledovat"
   },
+  "content_card_follow_twitch": {
+    "message": "sledovat na twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "sledovat na kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "odebírat na youtube"
+  },
   "content_card_clipping": {
     "message": "vytvářím clip…"
   },

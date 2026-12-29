@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "הפסק לעקוב"
   },
+  "content_card_follow_twitch": {
+    "message": "לעקוב ב-twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "לעקוב ב-kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "להירשם ב-youtube"
+  },
   "content_card_clipping": {
     "message": "יוצר clip…"
   },

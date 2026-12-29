@@ -885,6 +885,9 @@ const HsNotifs = (() => {
       // Login-shaped failures get a way in, like twitch-auth-required's "open twitch"
       const btn = loginButton(data.reason)
       if (btn) el.append(' ', btn)
+      // refused for followers-only: the streamer's own page, where you follow
+      const follow = followLinkOfSend(data.sendId)
+      if (follow) el.append(' ', followLinkEl(follow, 'hs-notif-action hs-notif-action-secondary'))
       return el
     },
     actions: {
@@ -899,6 +902,23 @@ const HsNotifs = (() => {
       },
       dismiss: {},
     },
+  })
+
+  // A twitch room that takes only followers refused a line: the refusal in the room's own words, with the way to
+  // follow — the streamer's own page. Stays long enough to read and press; nothing is sent from here.
+  registerType('follow-needed', {
+    layer: 'toast-stack',
+    timeout: 15000,
+    dedupeKey: ({ channel }) => `follow-needed:${channel}`,
+    render: ({ data }) => {
+      const el = document.createElement('span')
+      el.className = 'hs-notif-toast-text hs-notif-toast-error'
+      el.textContent = data.text
+      const link = followLinkForRoom(data.platform, data.channel)
+      if (link) el.append(' ', followLinkEl(link, 'hs-notif-action hs-notif-action-secondary'))
+      return el
+    },
+    actions: { dismiss: {} },
   })
 
   // Send-need — a line that could not leave at all and was never registered as sent (so there is nothing to retry:

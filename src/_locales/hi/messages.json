@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "अनफ़ॉलो"
   },
+  "content_card_follow_twitch": {
+    "message": "twitch पर फ़ॉलो करें"
+  },
+  "content_card_follow_kick": {
+    "message": "kick पर फ़ॉलो करें"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "youtube पर सब्सक्राइब करें"
+  },
   "content_card_clipping": {
     "message": "clip बन रहा है…"
   },

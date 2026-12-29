@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "bỏ theo dõi"
   },
+  "content_card_follow_twitch": {
+    "message": "theo dõi trên twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "theo dõi trên kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "đăng ký trên youtube"
+  },
   "content_card_clipping": {
     "message": "đang tạo clip…"
   },

@@ -261,6 +261,15 @@
   "content_card_unfollow": {
     "message": "เลิกติดตาม"
   },
+  "content_card_follow_twitch": {
+    "message": "ติดตามบน twitch"
+  },
+  "content_card_follow_kick": {
+    "message": "ติดตามบน kick"
+  },
+  "content_card_subscribe_youtube": {
+    "message": "ติดตามบน youtube"
+  },
   "content_card_clipping": {
     "message": "กำลังสร้าง clip…"
   },

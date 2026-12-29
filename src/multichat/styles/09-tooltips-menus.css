@@ -159,6 +159,13 @@
       padding: 20px;
       text-align: center;
     }
+    /* a youtube status line is a chat row, not an empty-state notice: left, a row's padding and size, it scrolls up with the messages */
+    .hs-mc-empty[data-hs-yt-status] {
+      padding: var(--brand-row-pad-y) var(--brand-row-pad-x);
+      font-size: var(--hs-chat-font, 15px);
+      line-height: 20px;
+      text-align: left;
+    }
     .hs-wd-status {
       padding: 8px;
       border-bottom: 1px solid var(--hs-border);

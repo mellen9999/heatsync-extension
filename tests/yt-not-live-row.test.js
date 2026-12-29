@@ -147,3 +147,26 @@ test('every draw of a tab ends on that check: the diff path, the restored path a
   const LIVE = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'main-live.js'), 'utf8')
   expect(LIVE.split('ytNotLiveShow(msgsEl, id)').length - 1).toBe(3)
 })
+
+// where it sits: a row of the message list, left aligned like a chat line, never a centered or pinned notice; it
+// scrolls up with the messages that come after it
+test('the row is left aligned, a plain row of the message list that scrolls up with new messages', () => {
+  const CSS = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'styles', '09-tooltips-menus.css'), 'utf8')
+  const rule = /\.hs-mc-empty\[data-hs-yt-status\]\s*\{([^}]*)\}/.exec(CSS)?.[1] ?? ''
+  expect(rule).toContain('text-align: left')
+  expect(rule).not.toMatch(/center|sticky|fixed|absolute|position/)
+  const box = doc.createElement('div')
+  box.id = 'hs-mc-messages'
+  const row = ytNotLiveRow(box, 'yt1', 'youtube: not live right now')
+  expect(row.dataset.hsYtStatus).toBe('1') // the attribute the left rule keys on
+  expect(row.parentElement).toBe(box)
+  expect(row.style.position).toBe('')
+  for (let i = 0; i < 3; i++) {
+    const m = doc.createElement('div')
+    m.className = 'hs-mc-msg'
+    box.appendChild(m)
+  }
+  // new messages land after the row: it moves up the list as they come
+  expect(box.firstElementChild).toBe(row)
+  expect(row.nextElementSibling?.className).toBe('hs-mc-msg')
+})

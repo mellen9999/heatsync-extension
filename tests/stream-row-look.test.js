@@ -23,6 +23,12 @@ describe('streamRowLook', () => {
     const l = streamRowLook('event-update', '[cyr] ◆ switched to Elden Ring', 'night two')
     expect(l).toEqual({ kind: 'switch', glyph: '●', what: 'switched to Elden Ring', title: '' })
   })
+  test('a followed channel switch row never draws a title, a followed go-live keeps its own', () => {
+    expect(streamRowLook('event-follow event-update', '[cyr] ◆ switched to Doom', 'rip and tear')?.title).toBe('')
+    expect(streamRowLook('event-follow event-online', '[cyr] ◆ went live — Doom', 'rip and tear')?.title).toBe(
+      'rip and tear',
+    )
+  })
   test('a row stored before titles existed draws without one', () => {
     expect(streamRowLook('event-online', '[cyr] ◆ went live — Doom')?.title).toBe('')
   })

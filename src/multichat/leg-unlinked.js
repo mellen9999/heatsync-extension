@@ -31,6 +31,32 @@ const twitchLoginKey = (result) =>
     result === 'auth_failed' && r.loggedIn ? 'mc_input_auth_failed' : 'mc_notif_login_twitch',
   )
 
+/**
+ * The reason a twitch leg's failed send is recorded under. A twitch login that was never made is its own reason, so the
+ * retry toast, the red row and the way in all say "log into twitch.tv to chat" once, and nothing says a sign-in "failed"
+ * that was never tried. On kick.com the login a person can see is kick's, so that is the one named when kick is in the tab.
+ * A login that exists and was turned down keeps its own reason ("sign-in failed"). Anything else passes through.
+ * The browser is asked (getTwitchLoginAsync never rejects); one that does not answer in 1.5s is not proof of anything.
+ * @param {string} result the leg's answer
+ * @param {{ kick?: boolean }} joined the legs of the tab
+ * @returns {Promise<string>}
+ */
+async function twitchFailReason(result, joined) {
+  if (result !== 'auth_failed' && result !== 'no_user') return result
+  const out = await Promise.race([getTwitchLoginAsync(), new Promise((r) => setTimeout(r, 1500, { loggedIn: true }))])
+  if (out?.loggedIn) return result
+  return typeof hostPlatform !== 'undefined' && hostPlatform === 'kick' && joined?.kick
+    ? 'kick_not_logged_in'
+    : 'twitch_not_logged_in'
+}
+
+/** record a failed twitch leg under its reason (twitchFailReason) and, when a login is the way out, say so once */
+async function failTwitchSend(synthId, result, joined) {
+  const why = await twitchFailReason(result, joined)
+  markPendingFailed(synthId, why)
+  if (why === 'auth_failed' || why === 'no_user') emitTwitchLoginNeed(why)
+}
+
 /** tell the twitch sign-in need through the toast (twitch-auth-required) */
 const emitTwitchLoginNeed = (result) =>
   twitchLoginKey(result).then((k) => {

@@ -16,6 +16,8 @@ const SEND_MARK_UNCONFIRMED = new Set(['no_echo', 'kick_unconfirmed', 'send_not_
 function sendFailWhy(reason, platforms) {
   const key = {
     auth_failed: 'mc_notif_r_auth_failed',
+    // a twitch login that was never made (leg-unlinked.js twitchFailReason): the same words as the way in
+    twitch_not_logged_in: 'mc_notif_login_twitch',
     no_user: 'mc_notif_r_no_user',
     connect_failed: 'mc_notif_r_connect_failed',
     send_failed: 'mc_notif_r_send_failed',

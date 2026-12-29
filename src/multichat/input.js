@@ -9209,9 +9209,8 @@ async function sendMessage(retry) {
             input.style.borderColor = ''
             updateInputPlaceholder()
           }, 1500)
-          markPendingFailed(_synthId, 'auth_failed')
           // the same notice as the other failed sends: worded by whether a twitch login exists
-          emitTwitchLoginNeed('auth_failed')
+          failTwitchSend(_synthId, 'auth_failed', joinedLegs)
           return
         }
 
@@ -9254,10 +9253,7 @@ async function sendMessage(retry) {
           } else {
             reason = kickResult || 'send_failed'
           }
-          markPendingFailed(_synthId, reason)
-          if (reason === 'auth_failed' || reason === 'no_user') {
-            emitTwitchLoginNeed(reason)
-          }
+          failTwitchSend(_synthId, reason, joinedLegs)
         }
       })
       .catch((err) => {
@@ -9331,10 +9327,13 @@ async function sendMessage(retry) {
       return
     }
     if (handOff('auth_failed')) return
-    markPendingFailed(_synthId, 'auth_failed')
-    try {
-      HsNotifs.emit('twitch-auth-required', {})
-    } catch (_) {}
+    const why = await twitchFailReason('auth_failed', joinedLegs)
+    markPendingFailed(_synthId, why)
+    if (why === 'auth_failed') {
+      try {
+        HsNotifs.emit('twitch-auth-required', {})
+      } catch (_) {}
+    }
     return
   }
 
@@ -9360,10 +9359,7 @@ async function sendMessage(retry) {
           input.style.borderColor = ''
           updateInputPlaceholder()
         }, 1500)
-        markPendingFailed(_synthId, result || 'send_failed')
-        if (result === 'auth_failed' || result === 'no_user') {
-          emitTwitchLoginNeed(result)
-        }
+        failTwitchSend(_synthId, result || 'send_failed', joinedLegs)
       }
     })
     .catch((err) => {

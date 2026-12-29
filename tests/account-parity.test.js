@@ -147,7 +147,7 @@ describe('youtube send legs', () => {
     const body = input.slice(at, input.indexOf('return', at))
     expect(body).toContain("confirmPending(_synthId, 'twitch')")
     expect(body).not.toContain('markPendingFailed')
-    expect(at).toBeLessThan(input.indexOf("markPendingFailed(_synthId, 'auth_failed')", at))
+    expect(at).toBeLessThan(input.indexOf("twitchFailReason('auth_failed'", at))
   })
   test('youtube host never asks for a heatsync login', () => {
     expect(input).toMatch(/hostPlatform === 'yt'\s*\? true/)

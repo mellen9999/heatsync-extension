@@ -228,9 +228,43 @@ describe('the other legs keep their words and their way in', () => {
     await r.submit('hi')
     await flush()
     const n = p.notices()
+    // one notice, the login need in its own words with its way in: never "sign-in failed" for a sign-in never tried
+    expect(n.map((x) => x.type)).toEqual(['send-pending'])
+    expect(n[0].text).toContain(t('mc_notif_login_twitch'))
+    expect(n[0].text).not.toContain(t('mc_notif_r_auth_failed'))
+    expect(n[0].buttons).toContain(t('mc_notif_open_twitch'))
+    // and the row the chat keeps says the same
+    const row = [...r.pendingSends.values()].find((e) => e.state === 'failed')
+    expect(row.reason).toBe('twitch_not_logged_in')
+  })
+
+  test('twitch turning down a login that exists keeps its own words, and the sign-in notice beside them', async () => {
+    const p = page()
+    const r = rig({ channel: { id: 'c', twitch: 'drd' }, results: { twitch: 'auth_failed' } })
+    Object.assign(r.scope, { HsNotifs: p.HsNotifs, sendFailWhy: p.sendFailWhy, t })
+    r.scope.getTwitchLoginAsync = async () => ({ loggedIn: true })
+    await r.submit('hi')
+    await flush()
+    const n = p.notices()
+    expect(n.some((x) => x.text.includes(t('mc_notif_r_auth_failed')))).toBe(true)
+    expect(n.some((x) => x.text.includes(t('mc_input_auth_failed')))).toBe(true)
+  })
+
+  test('on kick.com, signed out of everything: the login named is kick, the one the person can see', async () => {
+    const p = page()
+    const r = rig({
+      channel: { id: 'c', twitch: 'drd', kick: 'drk' },
+      results: { twitch: 'auth_failed', kick: 'kick_not_logged_in' },
+    })
+    Object.assign(r.scope, { HsNotifs: p.HsNotifs, sendFailWhy: p.sendFailWhy, t, hostPlatform: 'kick' })
+    await r.submit('hi')
+    await flush()
+    const n = p.notices()
     expect(n.length).toBeGreaterThan(0)
-    expect(n.some((x) => x.text.includes(t('mc_notif_login_twitch')))).toBe(true)
-    expect(n.some((x) => x.buttons.includes(t('mc_notif_open_twitch')))).toBe(true)
+    expect(n.every((x) => !x.text.includes(t('mc_notif_r_auth_failed')))).toBe(true)
+    expect(
+      n.some((x) => x.text.includes(t('mc_notif_r_kick_not_logged_in')) && x.buttons.includes(t('mc_notif_open_kick'))),
+    ).toBe(true)
   })
 
   test('twitch refusing a line (a real refusal) is said, not skipped', async () => {

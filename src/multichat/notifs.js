@@ -843,6 +843,7 @@ const HsNotifs = (() => {
   const HS_SIGN_IN = { label: t('mc_sign_in'), url: 'https://heatsync.org/login' }
   const PENDING_LOGIN_LINKS = {
     kick_not_logged_in: { label: t('mc_notif_open_kick'), url: 'https://kick.com/' },
+    twitch_not_logged_in: { label: t('mc_notif_open_twitch'), url: 'https://www.twitch.tv/' },
     chat_disabled: { label: t('mc_notif_open_youtube'), url: 'https://www.youtube.com/' },
     no_youtube_tab: HS_SIGN_IN,
     yt_auth_required: HS_SIGN_IN,

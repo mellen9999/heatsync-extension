@@ -1086,11 +1086,10 @@ function firstPartialTweetUrl(text) {
 // ============================================
 // Every per-platform chat buffer (twitch, kick, youtube) is kept sorted
 // non-decreasing by ORD — a DISPLAY-order value, not a clock reading. For a
-// message that was live when it arrived, ord is just its real `time`, so the
-// platforms interleave truthfully. For one that arrived too stale to still be
-// part of the conversation, ord is the visual "now" instead (liveOrd below),
-// so it lands at the bottom rather than materializing in the middle of
-// scrollback the reader has already passed. `time` is NEVER rewritten — it
+// message that was live when it arrived, ord is its real `time` when that is
+// the newest so far and the visual "now" (one tick on) otherwise (liveOrd
+// below): a live line always lands at the bottom, in arrival order, and never
+// materializes above rows the reader has already seen. `time` is NEVER rewritten — it
 // stays the platform's true send timestamp for dedup, relay and display.
 //
 // `ord` is absent on history/backfill/replay rows (deliberately: history is
@@ -1103,14 +1102,9 @@ function ordOf(m) {
   return m?.ord ?? m?.time ?? 0
 }
 
-// How far behind the visual tail a live message may be and still weave into
-// chronological place. Sized for transport skew between platforms, not for
-// lag: twitch IRC lands in ~0ms, the kick relay in ~120ms, so a kick reply
-// must be free to render ABOVE the twitch line it answers. Anything staler
-// than this window was not part of the live conversation when it showed up.
-// Same rule and same constant as the site (LIVE_WEAVE_SKEW_MS in
-// client/managers/channel-buffer-manager.js) — the two surfaces must not
-// disagree about where a late message goes.
+// The render's window for "a live line that reached the list a beat late" (main-state.js
+// isLateLiveLine): such a line goes under the last row shown. liveOrd no longer weaves by send
+// time — a live line's ord is never below the newest one — so this only sizes that guard.
 const LIVE_WEAVE_SKEW_MS = 2000
 
 // The newest ord handed out so far — the overlay's idea of "now", and
@@ -1133,9 +1127,13 @@ const VISUAL_DRIFT_CAP_MS = 1000
  * recomputed — that is the whole guarantee: a row's position is decided when
  * it enters the buffer, so no later render can move it.
  *
- * Fresh enough to still be part of the conversation → its own `time`, and it
- * weaves chronologically with the other platforms. Staler than the window →
- * the visual now, i.e. the bottom.
+ * A live line ALWAYS lands at the bottom, in arrival order, whatever its send
+ * time says. Newer than everything so far → its own `time`. Anything else (a
+ * kick relay ~0.4s behind twitch's ~0.1s, a late copy, clocks that differ) →
+ * the visual now, one tick on. The platforms no longer interleave by send
+ * time: in a fast chat that put most kick lines above the bottom (a reader
+ * saw lines appear in the middle). Chat that is smooth and always starts new
+ * lines at the bottom beats order that is exact to the millisecond.
  *
  * History, backfill and replay rows must NOT come through here. They are
  * history, and history is chronological.
@@ -1144,8 +1142,8 @@ const VISUAL_DRIFT_CAP_MS = 1000
  * @returns {number} the ord to stamp
  */
 function liveOrd(time) {
-  if (Number.isFinite(time) && time > 0 && !(_visualNow && _visualNow - time > LIVE_WEAVE_SKEW_MS)) {
-    if (time > _visualNow) _visualNow = time
+  if (Number.isFinite(time) && time > 0 && time >= _visualNow) {
+    _visualNow = time
     if (time > _realNow) _realNow = time
     return time
   }

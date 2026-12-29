@@ -527,36 +527,29 @@ describe('YouTube ord/time split (src/multichat/social.js, real source)', () => 
 
 // ── liveOrd: where a late message goes (src/lib/utils.js, real import) ──────
 /**
- * The parity rule, shared with the site (LIVE_WEAVE_SKEW_MS in
- * client/managers/channel-buffer-manager.js): a live message's display
- * position is decided ONCE, at insert. Fresh enough to still be part of the
- * conversation → its own send time, so the platforms interleave truthfully.
- * Staler than the window → the visual now, so it lands at the bottom instead
- * of materializing in the middle of scrollback the reader already passed.
- *
- * Before this, the overlay ordered purely on send time, so a kick relay
- * running a minute behind spliced its backlog in a minute back — off-screen
- * for a reader sitting at the bottom, i.e. indistinguishable from dropped.
+ * The rule (mellen 12-29, shared with the site): a live message's display
+ * position is decided ONCE, at insert, and it is always the bottom, in arrival
+ * order, whatever its send time says. Twitch and kick keep different clocks
+ * and the kick relay runs behind twitch's IRC, so placing lines by send time
+ * put most kick lines of a fast chat above the bottom.
  */
 describe('liveOrd (src/lib/utils.js, real import)', () => {
   beforeEach(() => _resetVisualNow())
 
-  test('a fresh message keeps its real send time, so platforms interleave truthfully', () => {
+  test('a line sent earlier than the newest one still lands below it — the kick relay behind twitch', () => {
     const t0 = 1_700_000_000_000
-    // twitch IRC lands in ~0ms, the kick relay in ~120ms — the kick line was
-    // SENT first and must render above the twitch line it preceded.
     const tw = liveOrd(t0)
     const kick = liveOrd(t0 - 120)
     expect(tw).toBe(t0)
-    expect(kick).toBe(t0 - 120)
-    expect(kick).toBeLessThan(tw)
+    expect(kick).toBeGreaterThan(tw)
   })
 
-  test('the whole skew window weaves; one millisecond past it does not', () => {
+  test('every older line lands below, however small the gap', () => {
     const t0 = 1_700_000_000_000
     liveOrd(t0)
-    expect(liveOrd(t0 - LIVE_WEAVE_SKEW_MS)).toBe(t0 - LIVE_WEAVE_SKEW_MS)
-    expect(liveOrd(t0 - LIVE_WEAVE_SKEW_MS - 1)).toBeGreaterThanOrEqual(t0)
+    expect(liveOrd(t0 - LIVE_WEAVE_SKEW_MS)).toBeGreaterThan(t0)
+    expect(liveOrd(t0 - LIVE_WEAVE_SKEW_MS - 1)).toBeGreaterThan(t0)
+    expect(liveOrd(t0 - 1)).toBeGreaterThan(t0)
   })
 
   test('a message that arrives long after it was sent takes the tail, not its timestamp', () => {
@@ -580,34 +573,44 @@ describe('liveOrd (src/lib/utils.js, real import)', () => {
     for (let i = 1; i < ords.length; i++) expect(ords[i]).toBeGreaterThan(ords[i - 1])
   })
 
-  test('no ord ever lands more than the skew window below the newest one', () => {
-    // The bound that makes an insert-above safe: weaving is allowed (that is
-    // how a kick reply reaches the line it answers) but it can only ever reach
-    // back one window, never into old scrollback. Deliberately hostile
-    // arrival — fresh, far stale, fresh again, garbage.
+  test('no live ord is ever below the newest one — hostile arrival order', () => {
+    // Deliberately hostile arrival — fresh, far stale, fresh again, garbage.
     const t0 = Date.now()
     let newest = -Infinity
     for (const t of [t0, t0 - 90_000, t0 + 5, t0 - 1000, Number.NaN, t0 + 10, undefined, 0, t0 - 3000]) {
       const o = liveOrd(/** @type {number} */ (t))
-      expect(newest - o).toBeLessThanOrEqual(LIVE_WEAVE_SKEW_MS)
+      expect(o).toBeGreaterThanOrEqual(newest)
       if (o > newest) newest = o
     }
   })
 
-  test('a clock running an hour fast cannot kill the interleave for that user', () => {
+  test('a fast two-platform chat with the kick leg 400ms behind keeps arrival order', () => {
+    // twitch lands ~100ms after it was sent, kick ~400ms: 200 lines, alternating
+    const t0 = 1_700_000_000_000
+    const arrivals = []
+    for (let i = 0; i < 200; i++) {
+      const sent = t0 + i * 10
+      arrivals.push({ at: sent + (i % 2 ? 400 : 100), sent })
+    }
+    arrivals.sort((a, b) => a.at - b.at)
+    let prev = -Infinity
+    for (const a of arrivals) {
+      const o = liveOrd(a.sent)
+      expect(o).toBeGreaterThanOrEqual(prev)
+      prev = o
+    }
+  })
+
+  test('a clock running an hour fast cannot break the order for that user', () => {
     // visualNowOrd must never re-read the wall clock: one stale row would drag
-    // the visual now past every real server timestamp, so every later message
-    // would read as stale and clamp — the platforms would stop interleaving
-    // entirely, for the whole session, on that machine only.
+    // the visual now past every real server timestamp.
     const serverNow = Date.now() - 3_600_000 // local clock is an hour ahead of the platforms
     liveOrd(serverNow)
     liveOrd(serverNow - 60_000) // a stale row: takes the tail
-    // The next genuinely fresh pair must still weave on their own send times.
     const tw = liveOrd(serverNow + 1000)
     const kick = liveOrd(serverNow + 880)
     expect(tw).toBe(serverNow + 1000)
-    expect(kick).toBe(serverNow + 880)
-    expect(kick).toBeLessThan(tw)
+    expect(kick).toBeGreaterThan(tw) // arrived after: below
   })
 
   test('staleness is measured against message time, not the local clock', () => {
@@ -618,8 +621,8 @@ describe('liveOrd (src/lib/utils.js, real import)', () => {
     // interleave for that user. Simulate by feeding times far from now.
     const skewed = Date.now() + 3_600_000
     expect(liveOrd(skewed)).toBe(skewed)
-    expect(liveOrd(skewed - 500)).toBe(skewed - 500) // still weaves
-    expect(liveOrd(skewed - 60_000)).toBeGreaterThanOrEqual(skewed) // still clamps
+    expect(liveOrd(skewed - 500)).toBeGreaterThan(skewed) // arrived after: below
+    expect(liveOrd(skewed - 60_000)).toBeGreaterThanOrEqual(skewed) // far behind: below too
   })
 })
 
@@ -647,17 +650,17 @@ describe('late arrival, end to end through the render merge', () => {
     expect(bySendTime[0].id).toBe('kick-late')
   })
 
-  test('a kick row inside the skew window still renders above the twitch line it preceded', () => {
+  test('a kick row sent before the twitch line it arrived after still renders under it', () => {
     const { mergeSortedRuns } = loadMerge()
     const t0 = Date.now()
-    // Arrival order is twitch-then-kick; send order is the reverse.
+    // Arrival order is twitch-then-kick; send order is the reverse. arrival wins.
     const twOrd = liveOrd(t0)
     const kickOrd = liveOrd(t0 - 120)
     const merged = mergeSortedRuns([
       [msg({ id: 'tw', platform: 'twitch', time: t0, ord: twOrd })],
       [msg({ id: 'kick', platform: 'kick', time: t0 - 120, ord: kickOrd })],
     ])
-    expect(merged.map((m) => m.id)).toEqual(['kick', 'tw'])
+    expect(merged.map((m) => m.id)).toEqual(['tw', 'kick'])
   })
 
   test('history is left chronological — a backfill row is not dragged to the bottom', () => {
@@ -706,8 +709,9 @@ describe('visual clock drift cap', () => {
     const t = 1_000_000_000_000
     expect(liveOrd(t)).toBe(t)
     for (let i = 0; i < 5000; i++) liveOrd(t - 5000) // stale: each takes a tick
-    const fresh = liveOrd(t + 100)
-    expect(fresh).toBe(t + 100)
+    const fresh = liveOrd(t + 100) // sent inside the flood's span, arrived after it: below it
+    expect(fresh).toBeGreaterThanOrEqual(t + 1000) // at the cap it ties, and a tie keeps arrival order
+    expect(fresh).toBeLessThanOrEqual(t + 1001)
     expect(liveOrd(t - 5000)).toBeLessThanOrEqual(t + 1100)
   })
 

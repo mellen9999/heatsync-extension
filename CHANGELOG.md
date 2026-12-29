@@ -3,7 +3,7 @@
 ## [1.7.234] — 2026-12-29
 
 ### fixed
-- **a youtube channel that is not live says so in a left-aligned row of the chat**, a row of the message list like a message: it scrolls up with the chat after it and stays put on a redraw and the first line, where it was centred with an empty-state notice's padding and could jump back to the bottom.
+- **a youtube channel that is not live says so in a left-aligned row of the chat**, a row of the message list like a message: it scrolls up with the chat after it and stays put through a tab switch, a redraw and the first line, and goes off the top with the lines, where it was centred with an empty-state notice's padding and could jump back to the bottom.
 - **a youtube status row and a notice with no sender show the time** like a chat line, when timestamps are on.
 
 ## [1.7.233] — 2026-12-29

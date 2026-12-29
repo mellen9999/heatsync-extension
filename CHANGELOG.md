@@ -1,5 +1,36 @@
 # changelog
 
+## [1.7.233] — 2026-12-29
+
+### changed
+- **a switched-to row is cyan and shows no stream title**; went live stays green. a tab's went-live, switched-to and went-offline rows are also read from the live poll, so a missed room frame no longer hides one.
+- **one twitch login with no heatsync account asks for everything in one consent** (chat, whispers, follows, every mod tool). an older login is asked once, all together, and a no is not asked again. another person's login is never kept, and a login you already have keeps working until you say yes.
+- **a failed pin never opens a login by itself**: it shows one line with a link, and the click is yours.
+- **a row menu hides what cannot work for you**, in the same order everywhere. a right-click on an emote opens a menu instead of blocking it at once.
+- **the empty message box says the desktop app's words**: type to chat (as your name), log in · type to chat, and the lock, whisper and mentions hints.
+- **the + beside the box is 23px**, the same size in every app. the + and the logo ink most of their square button.
+- **a tab of several channels shows its name alone**, and hovering it lists every channel.
+- **the : list leads with emoji by default**; a picked "emotes first" is kept.
+- **reset everything sits at the top of the system settings page.**
+- **no yellow bar on a chatter's first line since the page opened**; the first-message switch keeps twitch's purple row.
+- **a kick timeout reads "timed out for 10m"** and a kicks gift "gifted 100 kicks", the site's words.
+
+### fixed
+- **a send always says why it failed, once, where it stays**: a youtube leg with no stream, a mirror leg that failed, a sign-in reason with no button, youtube's own reason, and a login check that never answered and held every later send.
+- **a twitch send with no twitch login says log into twitch.tv to chat**, not "sign-in failed"; a youtube send with no heatsync session says to log in.
+- **kick: a send with no network is a plain connection failure**, never the prompt to log in again, and a send that was cut is never posted twice.
+- **a mention's tab title flash gives the title back as the page has it**, never a stale or blank one.
+- **the emote picker gives tiles back as you scroll a big set**, so the list no longer jumps and the page stays light.
+- **a very wide emote fits the 3:1 box**, never stretched; an overlay emote is never taller than the chat's emote height.
+- **the panel survives twitch or kick dropping the chat column for a moment**, with no second panel and no button mid-page.
+- **hashtags stay plain magenta in a whisper row.**
+- **a name the server could not ask about keeps its last live dot** instead of reading offline.
+- **a followed channel's line and its room frame are one row**, whichever comes first, not two.
+- **a blocked emote is marked as its row arrives**; a kick deleted line is struck from the server's frame too; kick ban and timeout lines stay in a multi-chat tab.
+- **a painted name keeps its last letter when the chat font changes**, and with animations off every paint sits at its rest pose, not a tilted half-faded frame. 7tv paints with gradients draw on native twitch, kick and youtube rows.
+- **changing the language twice quickly no longer makes tabs trade writes until they run out of memory.**
+- **a right-click menu sits above notifications.** the caret of an empty box stands on its text line, and the box is never shorter than a line holding an emote.
+
 ## [1.7.232] — 2026-12-27
 
 ### changed

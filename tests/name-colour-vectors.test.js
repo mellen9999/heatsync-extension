@@ -54,10 +54,6 @@ describe('name-colour.vectors.json on the extension', () => {
       if (c.picked) picked.set(uid, c.picked)
       const login = c.login.toLowerCase()
       const want = c.colour
-      // a kick or youtube name with BOTH a platform colour and a pick: the chat row takes the pick first (the
-      // site's rule, main-messages.js); the stream-event name surfaces take the platform's own colour first
-      // (stream-line-ids.test.js 'frame colour beats everything'), so hsNameColour is not held to this one case
-      if (plat !== 'twitch' && c.native && c.picked) return
       const got = c.login
         ? ns.hsNameColour({ colour: c.native || undefined, platform: plat, login, uid, name: c.login })
         : ''

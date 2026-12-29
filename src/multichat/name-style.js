@@ -100,9 +100,15 @@ function hsWhisperColour(c) {
   return c && !/^#f{3}(f{3})?$/i.test(String(c)) ? c : ''
 }
 
-/** The name's flat colour: explicit, heard in chat, picked, or the palette. */
+/** The name's flat colour: a pick (kick, youtube), explicit, heard in chat, or the palette. */
 function hsNameColour(o) {
   const login = o.login ? String(o.login).toLowerCase() : ''
+  // the site's ladder (resolveNameColor): a kick or youtube name's picked heatsync colour first, then the
+  // colour the platform gave them, then the palette. Never a pick on twitch, where the native colour is the paid perk
+  if (o.uid && !hsNameIsTwitchSpace(o.uid)) {
+    const picked = getHsPickedColor(o.uid)
+    if (picked) return picked
+  }
   if (o.colour) return sanitizeColor(o.colour)
   // null = the server said "no colour" (a feed row): straight to the palette
   if (o.colour === null) return hsUsernameColor(login || o.name)
@@ -117,11 +123,6 @@ function hsNameColour(o) {
       (typeof platSeenColors !== 'undefined' && platSeenColors.get(`kick:${login}`)) ||
       _hsKickProfile.get(login)?.colour
     if (heard) return sanitizeColor(heard)
-  }
-  // a kick or youtube name's picked heatsync colour; never twitch's, where the native colour is the paid perk
-  if (o.uid && !hsNameIsTwitchSpace(o.uid)) {
-    const picked = getHsPickedColor(o.uid)
-    if (picked) return picked
   }
   // login first: the display text can carry an "@", the colour must not
   return hsUsernameColor(login || o.name)

@@ -129,16 +129,18 @@ describe('the frame userId seats the paint id at once', () => {
 })
 
 describe('the colour chain order', () => {
-  test('frame colour beats everything', () => {
+  // the site's ladder (resolveNameColor): a pick first on kick and youtube, never on twitch
+  test('a pick beats the frame colour on kick; the frame colour beats everything else', () => {
     platSeenColors.set('kick:usr9', '#abcdef')
-    expect(row({ platform: 'kick', userId: '77', colour: '#010203' }).style).toBe('color:#010203')
+    expect(row({ platform: 'kick', userId: '77', colour: '#010203' }).style).toBe('color:#445566')
+    expect(row({ platform: 'kick', userId: '78', colour: '#010203' }).style).toBe('color:#010203')
     platSeenColors.delete('kick:usr9')
   })
-  test('kick: seen in kick chat -> kick profile -> picked -> palette', () => {
+  test('kick: picked -> frame -> seen in kick chat -> kick profile -> palette', () => {
     platSeenColors.set('kick:usr9', '#abcdef')
-    expect(row({ platform: 'kick', userId: '77' }).style).toBe('color:#abcdef')
-    platSeenColors.delete('kick:usr9')
     expect(row({ platform: 'kick', userId: '77' }).style).toBe('color:#445566')
+    expect(row({ platform: 'kick', userId: '78' }).style).toBe('color:#abcdef')
+    platSeenColors.delete('kick:usr9')
     expect(row({ platform: 'kick', userId: '78' }).style).toBe('color:#PALETTE')
   })
   test('twitch: chat-seen -> profile lookup -> palette', () => {

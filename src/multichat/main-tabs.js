@@ -1538,7 +1538,13 @@ function computeMessageText(m, big) {
   // this render's, never the buffer's: the memo remembers the room it was read in, so a view that
   // shows only this copy never takes the folded view's html, and draws it in its own room
   const lentRoom = (typeof legBadgesOf === 'function' ? legBadgesOf(m)?.room : null) || null
-  const roomKey = lentRoom ? `${lentRoom.platform}:${lentRoom.channel}` : ''
+  // a reply's words without the `@parent ` its bar already names (reply-mention.js); the memo knows which it drew,
+  // a bar that lands later (a leg's, a history graft) must not hand back the other
+  const said = hsCutReplyMention(
+    m.text,
+    m.replyTo || (typeof legTraitsOf === 'function' ? legTraitsOf(m)?.replyTo : null),
+  )
+  const roomKey = (lentRoom ? `${lentRoom.platform}:${lentRoom.channel}` : '') + (said === m.text ? '' : '\u0001')
   if (!big && m._renderedHtml != null && (m._renderedRoom || '') === roomKey) return m._renderedHtml
   // the row's room: its own leg's, or the twitch leg's. twitch chat carries no platform: unnamed, the
   // row would read every platform's list at once
@@ -1607,7 +1613,7 @@ function computeMessageText(m, big) {
   // the sender's inventory emotes without any per-sender fetch.
   const hsMsgRefs = hsMsgRefsMap(m.hsEmotes)
   let processedText = processEmotes(
-    escapeHtml(m.text),
+    escapeHtml(said),
     room.channel,
     twitchExtra,
     senderEmotes,
@@ -1639,6 +1645,10 @@ function computeMessageText(m, big) {
   }
   // Cheermotes — only when twitch IRC tagged bits=N (server-confirmed cheer).
   if (m.bits) processedText = renderCheermotesInText(processedText, m.bits)
+  // the cut `@parent ` stays in the row, unseen: copy, search and the row's text read the whole line, as on the
+  // desktop app and the terminal
+  if (said !== m.text)
+    processedText = `<span class="hs-mc-reply-at" hidden>${escapeHtml(m.text.slice(0, m.text.length - said.length))}</span>${processedText}`
   if (big) return processedText
   m._hsBig = hsBigLine(line.read)
   m._renderedHtml = processedText

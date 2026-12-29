@@ -198,6 +198,7 @@ function _tapToMsg(m, channel) {
   if (rp && (rp.parentDisplayName || rp.parentUserLogin || rp.parentMsgId)) {
     replyTo = {
       user: rp.parentDisplayName || rp.parentUserLogin || '',
+      login: rp.parentUserLogin || '',
       text: rp.parentMessageBody || rp.parentMsgBody || '',
       id: rp.parentMsgId || '',
       userId: String(rp.parentUid || rp.parentUserID || rp.parentUserId || ''),

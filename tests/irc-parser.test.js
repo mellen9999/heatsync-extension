@@ -204,6 +204,7 @@ test('parseIrcLine: reply-parent tags build replyTo object with \\s unescaped', 
   const msg = parseIrcLine(raw, 'chan')
   expect(msg.replyTo).toEqual({
     user: 'Alice',
+    login: '',
     text: 'hello there',
     id: 'm1',
     userId: 'u1',

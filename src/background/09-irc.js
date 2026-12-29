@@ -100,6 +100,7 @@ function bgIrcParseLine(raw, channelHint) {
           tags['reply-parent-display-name'] || tags['reply-parent-user-login']
             ? {
                 user: ircTagUnescape(tags['reply-parent-display-name'] || tags['reply-parent-user-login']),
+                login: tags['reply-parent-user-login'] || '',
                 text: tags['reply-parent-msg-body']
                   ? stripWireMarks(ircTagUnescape(tags['reply-parent-msg-body'])).text
                   : '',
@@ -925,7 +926,10 @@ function bgIrcHandleLine(line) {
   // PRIVMSG, USERNOTICE, NOTICE → store + broadcast.
   // Plain chat with an id marks the cross-source dedupe set (server
   // irc:message fanout may deliver the same message).
-  if ((!msg.type || msg.type === 'usernotice') && msg.id && bgIrcSeenLiveId(`${msg.channel}:${msg.id}`)) return
+  if ((!msg.type || msg.type === 'usernotice') && msg.id && bgIrcSeenLiveId(`${msg.channel}:${msg.id}`)) {
+    bgIrcGraftReply(msg.channel, msg)
+    return
+  }
   bgIrcHeldPick(msg)
   if (buf && (!msg.type || msg.type === 'usernotice' || msg.type === 'notice')) {
     buf.push(msg)
@@ -1508,6 +1512,23 @@ function bgIrcMergeServerBacklog(ch, records) {
 // socket AND the heatsync server's EventSub-fed fanout (irc:message). FIFO.
 const _bgLiveIds = new Set()
 const _bgLiveIdOrder = []
+// The second copy of a line this worker already holds, with the reply context the first lacked (the server's copy of a
+// reply the direct reader had no tags for, or the reverse): the held line takes it and the open chats are told, which
+// rebuild the row. A line that has its parent already is left as it is. Replies only, and only the copy that is one.
+function bgIrcGraftReply(ch, copy) {
+  if (!copy?.id || !copy.replyTo?.user) return
+  const buf = BG_IRC.channels.get(ch)
+  if (!buf?.getAll) return
+  for (const m of buf.getAll()) {
+    if (m?.id !== copy.id) continue
+    if (m.replyTo?.user) return
+    m.replyTo = copy.replyTo
+    bgIrcPersistChannel(ch)
+    bgIrcBroadcast({ type: 'bg_irc_reply', channel: ch, id: copy.id, replyTo: copy.replyTo })
+    return
+  }
+}
+
 function bgIrcSeenLiveId(id) {
   if (!id) return false
   if (_bgLiveIds.has(id)) return true

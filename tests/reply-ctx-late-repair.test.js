@@ -20,6 +20,7 @@
 
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { mainSource } from './main-src.js'
 
 const IRC_SRC = readFileSync(new URL('../src/multichat/irc.js', import.meta.url), 'utf8')
@@ -43,6 +44,13 @@ describe('duplicate carrying reply context is not silently discarded', () => {
   })
 })
 
+// the handler's calls are declared in main.js's parts or in the files the bundle puts beside them
+const DECLARED_IN =
+  MAIN_SRC +
+  ['mentions.js', 'reply-mention.js', 'seen-state.js']
+    .map((f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8'))
+    .join('\n')
+
 describe('the repair actually repaints', () => {
   const handler = (() => {
     const start = MAIN_SRC.indexOf("irc.on('reply-ctx'")
@@ -50,8 +58,13 @@ describe('the repair actually repaints', () => {
     return MAIN_SRC.slice(start, MAIN_SRC.indexOf("irc.on('message'", start))
   })()
 
-  test('clears the cached html so the row re-renders', () => {
-    expect(handler).toMatch(/_renderedHtml = null/)
+  // the line takes it through hsAdoptReplyTo (reply-mention.js): the kept html dropped AND the revision moved, which is
+  // what makes the render diff rebuild a row already on screen (a late-reply-context-rebuilds-the-row.test.js)
+  test('the line takes it through the one helper that clears its html and moves its revision', () => {
+    expect(handler).toMatch(/hsAdoptReplyTo\(m, msg\.replyTo\)/)
+    const helper = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'reply-mention.js'), 'utf8')
+    expect(helper).toMatch(/_renderedHtml = null/)
+    expect(helper).toMatch(/_rev = /)
   })
 
   test('never overwrites reply context the winning copy already had', () => {
@@ -87,10 +100,10 @@ describe('the repair actually repaints', () => {
     // actual signal.
     const called = [...code.matchAll(/(^|[^.\w$])([a-zA-Z_$][\w$]*)\s*\(/g)]
       .map((m) => m[2])
-      .filter((n) => !['if', 'for', 'return', 'catch', 'try', 'typeof', 'Array'].includes(n))
+      .filter((n) => !['if', 'for', 'return', 'catch', 'try', 'typeof', 'Array', 'Map'].includes(n))
     const missing = called.filter((n) => {
       const declared = new RegExp(String.raw`(function\s+${n}\b|const\s+${n}\s*=|let\s+${n}\s*=)`)
-      return !declared.test(MAIN_SRC)
+      return !declared.test(DECLARED_IN)
     })
     expect(missing).toEqual([])
   })

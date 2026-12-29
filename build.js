@@ -941,6 +941,7 @@ const MULTICHAT_MODULES = [
   'sounds.js',
   'ping-mute.js',
   'mentions.js',
+  'reply-mention.js',
   'ping-gate.js',
   'menu-caps.js',
   'menu-order.js',

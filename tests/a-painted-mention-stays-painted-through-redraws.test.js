@@ -25,6 +25,7 @@ import {
   unescapeHtml,
 } from '../src/lib/utils.js'
 import './emote-rungs-globals.js'
+import { hsCutReplyMention } from './helpers/reply-mention.js'
 import { mainSource } from './main-src.js'
 
 const SPEC = JSON.parse(readFileSync(join(import.meta.dir, 'fixtures', 'hs-paint-diorama-solid-amber.json'), 'utf8'))
@@ -162,6 +163,7 @@ beforeEach(async () => {
     linkifyPartialLinks: (h) => h,
     renderCheermotesInText: (h) => h,
     legBadgesOf: () => null,
+    hsCutReplyMention,
     isSelf: () => true,
     hsBigRowOk: () => false,
     hsMarkBigRow: () => {},

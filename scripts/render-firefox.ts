@@ -181,6 +181,35 @@ await leg(
     const copied = await until(async () => (await clipboard(s)) || undefined, 8000)
     check(copied === 'hello from a viewer', 'twitch: copy puts exactly the line on the clipboard', 'twitch: copy put the wrong text on the clipboard', copied)
 
+    // a reply whose first copy came without its reply tags (the second copy has them): the late context repairs the DRAWN
+    // row, the bar, the cut @name and the red of a reply to you (nl_kripp 12-29)
+    const replyTags = (to: string) => `;reply-parent-msg-id=m-1;reply-parent-user-id=900;reply-parent-user-login=${to};reply-parent-display-name=${to};reply-parent-msg-body=hello\\sfrom\\sa\\sviewer`
+    const sayReply = (id: string, text: string, to = '') =>
+      web.push(`@display-name=ennortix;color=#FFFF00;user-id=901;id=${id}${to ? replyTags(to) : ''} :ennortix!x@x.tmi.twitch.tv PRIVMSG #${CH} :${text}\r\n`)
+    const replyRow = (id: string) =>
+      s.main.evaluate(
+        (id: string) => {
+          const r = document.querySelector(`#hs-mc-messages > .hs-mc-msg[data-msg-id="${id}"]`) as HTMLElement | null
+          return r ? { bar: !!r.querySelector('.hs-mc-reply-ctx'), words: ((r.querySelector(':scope > .hs-mc-text') as HTMLElement | null)?.innerText || '').trim(), cls: r.className } : null
+        },
+        id,
+      )
+    for (const [what, id, text, to, words, red] of [
+      ['an emote-only reply to you', 'lr-1', 'Kappa', 'probeuser', 'Kappa', true],
+      ['a reply to another chatter', 'lr-2', '@chatterbox he meant minecraft shaders', 'chatterbox', 'he meant minecraft shaders', false],
+      ['a reply to you with the @name in its words', 'lr-3', '@probeuser breathe.', 'probeuser', 'breathe.', true],
+    ] as Array<[string, string, string, string, string, boolean]>) {
+      sayReply(id, text)
+      const first = await until(() => replyRow(id).then((r) => r || undefined), 20_000)
+      check(!!first && !first.bar, `twitch: ${what} has no bar before its reply tags arrive`, `twitch: ${what} drew a bar with no reply tags`, first)
+      const late = await until(async () => {
+        sayReply(id, text, to)
+        const r = await replyRow(id)
+        return r?.bar ? r : undefined
+      }, 20_000)
+      check(!!late && late.words === words && (!red || /hs-fill-red/.test(late.cls)), `twitch: ${what}: the late reply context drew the bar, cut the @name${red ? ', wore the red' : ''}`, `twitch: ${what}: the late reply context did not repair the row`, late)
+    }
+
     // badges: user 77 carries a heatsync badge from the cosmetics batch (a mark after the name, its hover text on the
     // element); a twitch badge hovered shows the 4x tooltip with its name and a source chip
     for (let i = 0; i < 4; i++) {

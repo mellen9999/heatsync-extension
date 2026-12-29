@@ -250,6 +250,7 @@ describe('bgIrcParseLine — reply-parent-user-id threading (background.js live 
     const msg = bgIrcParseLine(raw, 'chan')
     expect(msg.replyTo).toEqual({
       user: 'Alice',
+      login: '',
       text: 'hello there',
       id: 'm1',
       userId: 'u1',

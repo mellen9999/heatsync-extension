@@ -449,6 +449,13 @@ function listenForSettingsChanges() {
         }
       } catch (_) {}
     }
+    // the reply context of a line the worker already holds without it (the second copy of one line had it): the
+    // panel's own repair for the same case (irc.js _handleMsg) takes it from here
+    if (msg.type === 'bg_irc_reply' && msg.id && msg.replyTo?.user) {
+      try {
+        irc?.emit?.('reply-ctx', { id: msg.id, channel: (msg.channel || '').toLowerCase(), replyTo: msg.replyTo })
+      } catch (_) {}
+    }
     // a sender's pick, told live by the server (live-picks.js)
     if (msg.type === 'bg_irc_pick') {
       try {

@@ -183,6 +183,7 @@ function parseIrcLine(raw, channel) {
           tags['reply-parent-display-name'] || tags['reply-parent-user-login']
             ? {
                 user: ircTagUnescape(tags['reply-parent-display-name'] || tags['reply-parent-user-login']),
+                login: tags['reply-parent-user-login'] || '',
                 text: tags['reply-parent-msg-body']
                   ? stripWireMarks(ircTagUnescape(tags['reply-parent-msg-body'])).text
                   : '',
@@ -592,11 +593,7 @@ function mergeIntoRing(buf, incoming, replaceHistory = false) {
       for (const k of keep) if (k?.id) liveById.set(k.id, k)
     }
     const live = liveById.get(m.id)
-    if (live && !live.replyTo?.user) {
-      live.replyTo = m.replyTo
-      live._renderedHtml = null
-      grafted++
-    }
+    if (hsAdoptReplyTo(live, m.replyTo)) grafted++
   }
   const all = fresh.concat(keep)
   all.sort((a, b) => ordOf(a) - ordOf(b))

@@ -10,6 +10,7 @@
 import { afterAll, expect, test } from 'bun:test'
 import { userKey } from '../src/lib/user-key.js'
 import { escapeHtml, outsideTags } from '../src/lib/utils.js'
+import { hsCutReplyMention } from './helpers/reply-mention.js'
 import { mainSource } from './main-src.js'
 
 const SRC = mainSource()
@@ -103,6 +104,7 @@ const computeMessageText = new Function(
   'linkifyPartialLinks',
   'renderCheermotesInText',
   'legBadgesOf',
+  'hsCutReplyMention',
   `${fn('computeMessageText')}\nreturn computeMessageText`,
 )(
   () => true,
@@ -126,6 +128,7 @@ const computeMessageText = new Function(
   (h) => h,
   (h) => h,
   lib.legBadgesOf,
+  hsCutReplyMention,
 )
 
 afterAll(() => {
@@ -164,4 +167,28 @@ test('a late id lands on the anchor by its own platform, not the folded row it s
   const start = SRC.indexOf('function resolveMentionColor(lower) {')
   const body = SRC.slice(start, start + 4200)
   expect(body).toContain("(a.getAttribute('data-platform') || row?._hsMsg?.platform || 'twitch') !== 'twitch'")
+})
+
+// a reply's `@parent ` is already named by its bar: the draw leaves it off the screen but keeps it in the row for copy
+// and search (reply-mention.js; nl_kripp 12-29, BazaarInfo answering dongblob)
+test('a reply is drawn without its leading @parent, which stays in the row unseen', () => {
+  const hidden = '<span class="hs-mc-reply-at" hidden>@chatterX </span>'
+  const said = line('twitch', {
+    id: 'r1',
+    hsSendId: '',
+    text: '@chatterX mellen, breathe.',
+    replyTo: { user: 'ChatterX', login: 'chatterx' },
+  })
+  const html = computeMessageText(said)
+  expect(html.startsWith(hidden)).toBe(true)
+  expect(html.slice(hidden.length)).not.toContain('@chatterX')
+  expect(html).toContain('mellen, breathe.')
+  // the memo of the cut draw is not handed to the same line once its bar is gone, nor the reverse
+  said.replyTo = null
+  expect(computeMessageText(said)).toContain('@chatterX')
+  expect(computeMessageText(said)).not.toContain('hs-mc-reply-at')
+  // a later name, and another name in front, stay
+  const other = line('twitch', { id: 'r2', hsSendId: '', text: '@carol hi', replyTo: { user: 'ChatterX' } })
+  expect(computeMessageText(other)).not.toContain('hs-mc-reply-at')
+  expect(computeMessageText(other)).toContain('carol')
 })

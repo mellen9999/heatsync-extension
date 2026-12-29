@@ -84,6 +84,7 @@ export async function copyMessageCheck() {
       ['a mention (filled row, name on a cutout)', 'cm3', '@probeuser hey there', () => twitch('cm3', '@probeuser hey there')],
       ['an action line', 'cm4', 'waves hello', () => twitch('cm4', '\x01ACTION waves hello\x01')],
       ['a reply', 'cm5', 'good point', () => twitch('cm5', 'good point', ';reply-parent-msg-id=cm1;reply-parent-user-id=100;reply-parent-user-login=alice;reply-parent-display-name=Alice;reply-parent-msg-body=plain\\swords')],
+      ['a reply that opens with its @name (the bar names it, copy keeps it)', 'cm7', '@alice good point', () => twitch('cm7', '@alice good point', ';reply-parent-msg-id=cm1;reply-parent-user-id=100;reply-parent-user-login=alice;reply-parent-display-name=Alice;reply-parent-msg-body=plain\\swords')],
       ['a sub with words (filled row)', 'cm6', 'love this stream', () => twitch('cm6', 'love this stream', ';msg-id=resub;system-msg=Alice\\ssubscribed\\sfor\\s3\\smonths', 'USERNOTICE')],
       ['a kick line', 'k-1', 'kick words here', () => toTab({ type: 'kick_chat_message', data: { channel: 'copychan', username: 'kickfan', content: 'kick words here', id: 'k-1', timestamp: at } })],
       ['a youtube line', 'y-1', 'youtube words here', () => toTab({ type: 'youtube_chat_batch', channelId: 'copychan', messages: [{ id: 'y-1', user: 'ytfan', text: 'youtube words here', time: at + 1, authorChannelId: 'UCcopyfan0000000000000000' }] })],
@@ -94,6 +95,39 @@ export async function copyMessageCheck() {
         await say()
         return (await p.locator(`#hs-mc-messages > .hs-mc-msg[data-msg-id="${id}"]`).count()) > 0
       }, 20_000)
+    }
+
+    // the bar names who a reply answers: its words do not say it again, and copy (below) still has it
+    const cm7 = await p.locator('#hs-mc-messages > .hs-mc-msg[data-msg-id="cm7"] > .hs-mc-text').evaluate((e: HTMLElement) => e.innerText.trim())
+    if (cm7 !== 'good point') fail(`a reply's words should not open with the @name its bar names, the row drew "${cm7}"`)
+    ok('a reply draws its words without the @name its bar names')
+    const cm5 = await p.locator('#hs-mc-messages > .hs-mc-msg[data-msg-id="cm1"] > .hs-mc-text').evaluate((e: HTMLElement) => e.innerText.trim())
+    if (cm5 !== 'plain words here') fail(`a plain line is drawn whole, the row drew "${cm5}"`)
+
+    // a reply whose first copy came without its reply tags (the other transport's copy has them): the second copy's
+    // context repairs the DRAWN row: the bar, the cut @name, and the red of a reply to you (nl_kripp 12-29)
+    const TAGS = (to: string) => `;reply-parent-msg-id=cm1;reply-parent-user-id=100;reply-parent-user-login=${to};reply-parent-display-name=${to};reply-parent-msg-body=plain\\swords`
+    const lateRow = (id: string) => p.locator(`#hs-mc-messages > .hs-mc-msg[data-msg-id="${id}"]`)
+    for (const [what, id, text, to, wantWords, red] of [
+      ['an emote-only reply to you', 'lt1', 'KEKW', 'probeuser', 'KEKW', true],
+      ['a reply to another chatter', 'lt2', '@ennortix he meant minecraft shaders', 'ennortix', 'he meant minecraft shaders', false],
+      ['a reply to you with the @name in its words', 'lt3', '@probeuser breathe.', 'probeuser', 'breathe.', true],
+    ] as Array<[string, string, string, string, string, boolean]>) {
+      await until(p, async () => {
+        twitch(id, text)
+        return (await lateRow(id).count()) > 0
+      }, 20_000)
+      const before = await lateRow(id).locator('.hs-mc-reply-ctx').count()
+      if (before !== 0) fail(`${what}: the line had no reply tags yet, its row should have no reply bar`)
+      await until(p, async () => {
+        twitch(id, text, TAGS(to))
+        return (await lateRow(id).locator('.hs-mc-reply-ctx').count()) > 0
+      }, 20_000)
+      const words = await lateRow(id).locator(':scope > .hs-mc-text').evaluate((e: HTMLElement) => e.innerText.trim())
+      if (words !== wantWords) fail(`${what}: after the reply context landed the row should read "${wantWords}", it read "${words}"`)
+      const cls = await lateRow(id).evaluate((e: HTMLElement) => e.className)
+      if (red && !/hs-fill-red/.test(cls)) fail(`${what}: a reply to you should wear the red once its context landed, the row has "${cls}"`)
+      ok(`${what}: the late reply context drew the bar${red ? ', the red' : ''} and cut the @name`)
     }
 
     const readClip = () => p.evaluate(() => navigator.clipboard.readText())

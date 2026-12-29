@@ -8,6 +8,7 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { hsAdoptReplyTo } from './helpers/reply-mention.js'
 import { mainSource } from './main-src.js'
 
 const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'irc.js'), 'utf8')
@@ -34,7 +35,11 @@ class Ring {
 }
 
 const ordOf = (m) => m?.ord ?? m?.time ?? 0
-const mergeIntoRing = new Function('ordOf', `${slice(/function mergeIntoRing\(/)}; return mergeIntoRing`)(ordOf)
+const mergeIntoRing = new Function(
+  'ordOf',
+  'hsAdoptReplyTo',
+  `${slice(/function mergeIntoRing\(/)}; return mergeIntoRing`,
+)(ordOf, hsAdoptReplyTo)
 
 const row = (id, time, extra = {}) => ({ id, time, ...extra })
 const hist = (id, time) => row(id, time, { isHistory: true })
@@ -191,6 +196,8 @@ test('a history copy donates its reply context to a bare live copy of the same i
   expect(buf.items).toHaveLength(1)
   expect(buf.items[0].replyTo).toEqual(replyTo)
   expect(buf.items[0]._renderedHtml).toBeNull()
+  // the row on screen is rebuilt by the diff: its revision moved
+  expect(buf.items[0]._rev).toBe(1)
 })
 
 test('a live copy that already has reply context is never overwritten by history', () => {

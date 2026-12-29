@@ -933,14 +933,18 @@ async function init() {
       // screen still holding the tap's context-free copy: no "replying to"
       // bar and, since a reply to you is a mention, no red — the exact
       // symptom this repair exists to prevent.
+      const mentionsNow = new Map() // by id: the buffer's copy and the drawn row's may be two objects
       const apply = (m) => {
         if (!m || m.id !== msg.id) return false
         if (m.replyTo?.user) return false // already had it — nothing to do
-        m.replyTo = msg.replyTo
-        // isMention(m) is recomputed per render and reads replyTo, so the
-        // reply bar and the red both come back from this one assignment;
-        // clearing the text cache lets the row rebuild.
-        m._renderedHtml = null
+        const was = isMention(m)
+        // isMention(m) is recomputed per render and reads replyTo, so the reply bar, the cut `@parent ` and the
+        // red come back from the row's rebuild (hsAdoptReplyTo moves its revision: a drawn row is otherwise
+        // reused as it is, and kept its plain look for good)
+        if (!hsAdoptReplyTo(m, msg.replyTo)) return false
+        // a reply to you that came in with no reply tags was no mention at the door: the mentions tab and the ping
+        // are told now, once
+        if (!was && isMention(m) && !mentionsNow.has(m.id)) mentionsNow.set(m.id, m)
         return true
       }
 
@@ -960,6 +964,16 @@ async function init() {
         for (const div of msgsEl.querySelectorAll('.hs-mc-msg')) {
           if (apply(div._hsMsg)) patched = true
         }
+      }
+      for (const m of mentionsNow.values()) {
+        if (!mentionsAdd(m)) continue
+        persistMentions()
+        notifyMention(m, false)
+        noteSeenEvent('mentions', m.time || Date.now())
+        if (currentTab === 'mentions') {
+          bumpSeen('mentions')
+          mentionsShow(m)
+        } else updateTabIndicator('mentions')
       }
       if (patched) scheduleRenderMessages()
     } catch (_) {}

@@ -18,6 +18,7 @@ import { join } from 'node:path'
 import * as mods from '../src/lib/modifiers.js'
 import { EMOTE_TIER_ORDER, escapeHtml, resolveEmoteProviderWinner, unescapeHtml } from '../src/lib/utils.js'
 import './emote-rungs-globals.js'
+import { hsCutReplyMention } from './helpers/reply-mention.js'
 import { mainSource } from './main-src.js'
 
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
@@ -91,6 +92,7 @@ const computeMessageText = new Function(
   'linkifyPartialLinks',
   'renderCheermotesInText',
   'legBadgesOf',
+  'hsCutReplyMention',
   `${fn(mainSource(), 'computeMessageText')}\nreturn computeMessageText`,
 )(
   own.isSelf,
@@ -114,6 +116,7 @@ const computeMessageText = new Function(
   identity,
   identity,
   lib.legBadgesOf,
+  hsCutReplyMention,
 )
 
 afterAll(() => {

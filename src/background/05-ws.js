@@ -2484,7 +2484,9 @@ function handleWSMessage(msg) {
           const ch = (msg.channel || '').toLowerCase()
           const ext = msg.message ? bgIrcRecordToExt(msg.message, ch) : null
           if (ch && ext && !bgIrcDupModNotice(BG_IRC.channels.get(ch), ext)) {
-            if (!(ext.id && bgIrcSeenLiveId(`${ch}:${ext.id}`))) {
+            const dupCopy = !!(ext.id && bgIrcSeenLiveId(`${ch}:${ext.id}`))
+            if (dupCopy) bgIrcGraftReply(ch, ext)
+            if (!dupCopy) {
               bgIrcHeldPick(ext)
               const buf = BG_IRC.channels.get(ch)
               if (buf) {

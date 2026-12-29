@@ -129,10 +129,10 @@ function tabLegTitle(ch, m) {
   return `${platform} · ${name || ''}`
 }
 
-/** a tab's hover text when it holds several channels: each as its tile and name (`[T] nl_kripp · [Y] nlkripp`); '' for a tab of one. The label is the name alone */
+/** a tab's hover text when it holds several channels: each as its tile and name, lowercase like the label (`[T] nl_kripp · [Y] nlkripp`); '' for a tab of one. The label is the name alone */
 function tabLegsTitle(ch) {
   const chips = tabSendChips(ch, {})
-  return chips.length > 1 ? chips.map((c) => `${c.tile} ${c.channel}`).join(' · ') : ''
+  return chips.length > 1 ? chips.map((c) => `${c.tile} ${c.channel.toLowerCase()}`).join(' · ') : ''
 }
 
 /**

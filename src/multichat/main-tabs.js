@@ -355,7 +355,9 @@ function updateTabBar() {
         if (videoId) resolveYtTabLabel(ch.id, videoId)
       }
     }
-    tab.textContent = label // a tab of several channels is its first channel's name; the hover lists them all
+    // a tab of several channels is its first channel's name; the hover lists them all. Lowercase at draw only: a
+    // display name (a youtube channel's) or an older saved name keeps its capitals in storage, the tab never shows them
+    tab.textContent = label.toLowerCase()
     tab.title = tabLegsTitle(ch)
     // Restore live dot from cached liveChannelSet (survives tab recreate).
     // Check BOTH twitch and kick slugs — a Kick-only channel or a paired
